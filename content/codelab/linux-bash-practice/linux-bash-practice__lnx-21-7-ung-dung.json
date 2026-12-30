@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-21-7-ung-dung",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-21-7-ung-dung"
+  },
+  "exercises": [
+    {
+      "title": "Linux 21.7 An IPv6 port number",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "cut",
+        "command substitution",
+        "parameter expansion"
+      ],
+      "prerequisites": [
+        "lnx-21-7-ung-dung"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>a='[::]:9000'\necho \"1: &lt;$(echo \"$a\" | cut -d: -f2)&gt;\"\necho \"2: &lt;${a##*:}&gt;\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>a='[::]:9000'\necho \"1: &lt;$(echo \"$a\" | cut -d: -f2)&gt;\"\necho \"2: &lt;${a##*:}&gt;\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 21.7 An IPv6 port number\n\nAnswer in the answer panel (no code needed).\n\n1. Newer addresses contain many colons. Which command gets the port right?Địa chỉ kiểu mới có nhiều dấu hai chấm. Lệnh nào lấy đúng số cổng?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\n1: <>\n2: <9000>\n\nThe second colon-separated field is empty in the IPv6 address. Removing everything through the final colon isolates the port.\n\nCắt ở dấu hai chấm thứ nhất thì phần thứ hai là chuỗi rỗng, nên lệnh đầu không lấy được gì. `${a##*:}` xoá từ đầu tới dấu hai chấm **cuối cùng**, còn lại đúng số cổng.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>1: &lt;&gt;\n2: &lt;9000&gt;</pre><p>The second colon-separated field is empty in the IPv6 address. Removing everything through the final colon isolates the port.</p>",
+      "solutionExplanationHtmlVi": "<pre>1: &lt;&gt;\n2: &lt;9000&gt;</pre><p>Cắt ở dấu hai chấm thứ nhất thì phần thứ hai là chuỗi rỗng, nên lệnh đầu không lấy được gì. <code>${a##*:}</code> xoá từ đầu tới dấu hai chấm <b>cuối cùng</b>, còn lại đúng số cổng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Newer addresses contain many colons. Which command gets the port right?</p><p style=\"opacity:.75;font-size:.92em\"><i>Địa chỉ kiểu mới có nhiều dấu hai chấm. Lệnh nào lấy đúng số cổng?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>1: &lt;&gt;\n2: &lt;9000&gt;</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>1: &lt;&gt;\n2: &lt;:9000&gt;</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>1: &lt;9000&gt;\n2: &lt;9000&gt;</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>1: &lt;[&gt;\n2: &lt;9000&gt;</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The second colon-separated field is empty in the IPv6 address. Removing everything through the final colon isolates the port.</p><p><i>VI: Cắt ở dấu hai chấm thứ nhất thì phần thứ hai là chuỗi rỗng, nên lệnh đầu không lấy được gì. <code>${a##*:}</code> xoá từ đầu tới dấu hai chấm <b>cuối cùng</b>, còn lại đúng số cổng.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 21.7 The app won't open: rename its settings, don't delete them",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "mv",
+        "bash",
+        "file paths",
+        "shell execution"
+      ],
+      "prerequisites": [
+        "lnx-21-7-ung-dung"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>May's drawing app closes the moment it opens, and a drawing is due tomorrow morning. Reinstalling twice did not help, because reinstalling <b>does not touch the broken settings</b>.<br><br>The app is simulated by <code>ve-nhanh.sh</code>. Try it: <code>bash ve-nhanh.sh</code>. It reads settings from <code>cau-hinh/ve-nhanh/</code>, and creates fresh ones if that folder is missing. May's drawings are in <code>du-lieu/</code>.<br><br>Make the app open, with two conditions:<br>- The old settings are <b>kept</b> as <code>cau-hinh/ve-nhanh.cu</code>, because they hold May's own color palette.<br>- Drawings in <code>du-lieu/</code> are untouched. Do not edit <code>ve-nhanh.sh</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Ứng dụng vẽ của May mở lên là tắt ngay, mà sáng mai phải nộp tranh. Cài lại hai lần vẫn vậy, vì cài lại <b>không đụng tới cấu hình</b> đã hỏng.<br><br>Ứng dụng ở đây được giả lập bằng <code>ve-nhanh.sh</code>. Chạy thử: <code>bash ve-nhanh.sh</code>. Nó đọc cấu hình trong <code>cau-hinh/ve-nhanh/</code>, và nếu thư mục đó không có thì tự tạo cấu hình mới. Tranh của May nằm trong <code>du-lieu/</code>.<br><br>Hãy làm cho ứng dụng mở được, với hai điều kiện:<br>- Cấu hình cũ được <b>giữ lại</b> dưới tên <code>cau-hinh/ve-nhanh.cu</code>, vì trong đó có bộ màu May tự pha.<br>- Tranh trong <code>du-lieu/</code> còn nguyên. Không sửa <code>ve-nhanh.sh</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Keep the old settings directory.|||Chạy ứng dụng từ terminal để đọc câu lỗi: nó nói đang vấp ở tệp nào.",
+        "Rename it before launching the application again.|||`mv` đổi tên được cả thư mục: `mv cau-hinh/ve-nhanh cau-hinh/ve-nhanh.cu`. Xong thì mở ứng dụng lại để nó tự tạo cấu hình mới."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-217-the-app-wont-open-rename-its-settin.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p cau-hinh/ve-nhanh du-lieu\nprintf 'co-chu=14\\nnen=\\n###hong giua chung' > cau-hinh/ve-nhanh/cai-dat.ini\nprintf 'xanh-bien #0a6b8f\\ncam-chieu-ta #ff7a1a\\n' > cau-hinh/ve-nhanh/bang-mau.txt\nprintf 'tranh con meo, 12 lop\\n' > du-lieu/con-meo.ve\ncat > ve-nhanh.sh <<'EOF'\n#!/usr/bin/env bash\n# Ung dung ve gia lap\nc=cau-hinh/ve-nhanh\nif [ ! -d \"$c\" ]; then mkdir -p \"$c\"; printf 'co-chu=12\\nnen=trang\\n' > \"$c/cai-dat.ini\"; fi\nif ! grep -q '^nen=.' \"$c/cai-dat.ini\" 2>/dev/null; then\n  echo \"LOI: khong doc duoc $c/cai-dat.ini (muc nen)\" >&2; exit 1\nfi\necho \"Ve Nhanh da mo, co $(ls du-lieu | wc -l | tr -d ' ') buc tranh\"\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-217-the-app-wont-open-rename-its-settin.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif ! grep -q 'muc nen' ve-nhanh.sh 2>/dev/null; then echo \"ve-nhanh.sh phải giữ nguyên.\"; exit 1; fi\nif ! grep -qx 'tranh con meo, 12 lop' du-lieu/con-meo.ve 2>/dev/null; then echo \"Tranh của May trong du-lieu/ đã mất hoặc bị đổi. Gõ luyen lam-lai để thử lại.\"; exit 1; fi\nif [ ! -d cau-hinh/ve-nhanh.cu ]; then echo \"Chưa thấy cấu hình cũ được giữ lại ở cau-hinh/ve-nhanh.cu.\"; exit 1; fi\nif ! grep -q 'cam-chieu-ta' cau-hinh/ve-nhanh.cu/bang-mau.txt 2>/dev/null; then echo \"cau-hinh/ve-nhanh.cu có rồi, nhưng thiếu bộ màu của May ngay bên trong.\"; exit 1; fi\nif ! grep -q 'hong giua chung' cau-hinh/ve-nhanh.cu/cai-dat.ini 2>/dev/null; then echo \"Trong cau-hinh/ve-nhanh.cu thiếu tệp cai-dat.ini cũ. Hãy giữ nguyên cả thư mục.\"; exit 1; fi\nif ! bash ve-nhanh.sh > /dev/null 2>&1; then echo \"Ứng dụng vẫn chưa mở được. Chạy bash ve-nhanh.sh để đọc câu lỗi.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đổi tên thì ứng dụng tưởng mình mới cài, còn đồ cũ vẫn ở đó\nmv cau-hinh/ve-nhanh cau-hinh/ve-nhanh.cu\nbash ve-nhanh.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Moving the settings preserves the previous state while allowing the application to create a fresh configuration.</p><pre>mv cau-hinh/ve-nhanh cau-hinh/ve-nhanh.cu\nbash ve-nhanh.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Một ứng dụng có ba phần: chương trình, cấu hình và dữ liệu. Cài lại chỉ thay phần đầu. Đổi tên thư mục cấu hình là phép thử vừa nhanh vừa lùi được: ứng dụng mở lên tức là cấu hình cũ có lỗi, không mở thì đổi tên lại như cũ. Bộ màu của May chép sang được ngay khi cần.</p><pre># Đổi tên thì ứng dụng tưởng mình mới cài, còn đồ cũ vẫn ở đó\nmv cau-hinh/ve-nhanh cau-hinh/ve-nhanh.cu\nbash ve-nhanh.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 21.7 Capturing a failed lookup",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "echo",
+        "command substitution",
+        "exit status",
+        "functions"
+      ],
+      "prerequisites": [
+        "lnx-21-7-ung-dung"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mo() { echo \"LOI: thieu tep\" &gt;&amp;2; return 1; }\nra=$(mo 2&gt;/dev/null)\necho \"ma $?, ra=[$ra]\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mo() { echo \"LOI: thieu tep\" &gt;&amp;2; return 1; }\nra=$(mo 2&gt;/dev/null)\necho \"ma $?, ra=[$ra]\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 21.7 Capturing a failed lookup\n\nAnswer in the answer panel (no code needed).\n\n1. The error goes to stderr. What does the variable receive?Lỗi nằm ở stderr. Biến nhận được gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nma 1, ra=[]\n\nThe function writes only to stderr, which is discarded. The assignment captures empty stdout and retains the failure status.\n\n`$(...)` chỉ bắt stdout, mà câu lỗi đi ra stderr và bị vứt đi bởi `2>/dev/null`. Mã thoát thì vẫn giữ là 1. Khi ứng dụng \"không nói gì\", hãy bỏ `2>/dev/null` để nghe nó nói.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>ma 1, ra=[]</pre><p>The function writes only to stderr, which is discarded. The assignment captures empty stdout and retains the failure status.</p>",
+      "solutionExplanationHtmlVi": "<pre>ma 1, ra=[]</pre><p><code>$(...)</code> chỉ bắt stdout, mà câu lỗi đi ra stderr và bị vứt đi bởi <code>2&gt;/dev/null</code>. Mã thoát thì vẫn giữ là 1. Khi ứng dụng \"không nói gì\", hãy bỏ <code>2&gt;/dev/null</code> để nghe nó nói.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The error goes to stderr. What does the variable receive?</p><p style=\"opacity:.75;font-size:.92em\"><i>Lỗi nằm ở stderr. Biến nhận được gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>ma 1, ra=[]</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>ma 1, ra=[LOI: thieu tep]</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>ma 0, ra=[LOI: thieu tep]</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>ma 0, ra=[]</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The function writes only to stderr, which is discarded. The assignment captures empty stdout and retains the failure status.</p><p><i>VI: <code>$(...)</code> chỉ bắt stdout, mà câu lỗi đi ra stderr và bị vứt đi bởi <code>2&gt;/dev/null</code>. Mã thoát thì vẫn giữ là 1. Khi ứng dụng \"không nói gì\", hãy bỏ <code>2&gt;/dev/null</code> để nghe nó nói.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 21.7 Which ports can the whole network see?",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "positional arguments",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-21-7-ung-dung"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An is taking a laptop to a café. May warns: \"Careful, the database on your machine may be open to everyone there.\" An sends you <code>cong.txt</code>, the list of ports waiting for connections.<br><br>The fourth column is the <b>address:port</b> each program listens on:<br>- <code>127.0.0.1</code> or <code>[::1]</code>: only that same machine can connect, safe.<br>- <code>0.0.0.0</code>, <code>[::]</code>, <code>*</code>, or a network address like <code>192.0.2.34</code>: other machines can connect too.<br><br>Write to <code>mo-ra-ngoai.txt</code> the ports other machines can reach, as <code>port program-name</code>, sorted by port number from small to large, <b>one line per port</b> even if it appears twice:</p><pre>80 vi-du</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>An sắp mang laptop ra quán cà phê làm việc. May nhắc: \"Coi chừng cơ sở dữ liệu trên máy bạn đang mở cho cả quán.\" An gửi bạn <code>cong.txt</code>, danh sách các cổng đang chờ khách trên máy.<br><br>Cột thứ tư là <b>địa chỉ:cổng</b> mà chương trình nghe:<br>- <code>127.0.0.1</code> hoặc <code>[::1]</code>: chỉ chính máy đó gọi được, an toàn.<br>- <code>0.0.0.0</code>, <code>[::]</code>, <code>*</code> hoặc một địa chỉ mạng như <code>192.0.2.34</code>: máy khác trong mạng cũng gọi tới được.<br><br>Ghi vào <code>mo-ra-ngoai.txt</code> những cổng máy khác gọi tới được, dạng <code>cổng tên-chương-trình</code>, xếp theo số cổng từ nhỏ tới lớn, <b>mỗi cổng một dòng</b> dù nó xuất hiện hai lần:</p><pre>80 vi-du</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Exclude the two loopback address forms.|||Loại những dòng có cột 4 bắt đầu bằng `127.` hoặc `[::1]` trước. Phần còn lại là danh sách cần báo.",
+        "Extract the port after the last colon and sort numerically.|||Số cổng là phần sau dấu hai chấm **cuối cùng**, vì địa chỉ kiểu `[::]` cũng có dấu hai chấm: trong awk, `n = split($4, a, \":\"); cong = a[n]`. Kết thúc bằng `sort -n -u`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-217-which-ports-can-the-whole-network-s.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > cong.txt <<'EOF'\nState  Recv-Q Send-Q Local              Program\nLISTEN 0      200    127.0.0.1:5432     postgres\nLISTEN 0      4096   0.0.0.0:27017      mongod\nLISTEN 0      128    0.0.0.0:22         sshd\nLISTEN 0      128    [::]:22            sshd\nLISTEN 0      511    [::1]:3000         node\nLISTEN 0      511    127.0.0.1:3000     node\nLISTEN 0      511    *:8080             java\nLISTEN 0      4096   192.0.2.34:631     cupsd\nLISTEN 0      10     127.0.0.53:53      systemd-resolve\nLISTEN 0      5      [::]:9000          python3\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-217-which-ports-can-the-whole-network-s.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s mo-ra-ngoai.txt ]; then echo \"Chưa có tệp mo-ra-ngoai.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < mo-ra-ngoai.txt | awk '{$1 = $1; print}')\nif printf '%s\\n' \"$co\" | grep -qE '^(5432|53|3000) '; then echo \"Có cổng chỉ nghe trong chính máy đó (127... hoặc ::1) lọt vào.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -qi 'program\\|local'; then echo \"Dòng tên cột bị tính như một cổng.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -qvE '^[0-9]+ [a-z0-9-]+$'; then echo \"Mỗi dòng cần đúng dạng: số cổng, dấu cách, tên chương trình.\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$co\" | grep -c '^22 ')\" -gt 1 ]; then echo \"Có cổng bị ghi hai lần.\"; exit 1; fi\nfor c in 22 631 8080 9000 27017; do if ! printf '%s\\n' \"$co\" | grep -q \"^$c \"; then echo \"Còn thiếu ít nhất một cổng máy khác gọi tới được. Xem đủ các kiểu địa chỉ: 0.0.0.0, [::], * và địa chỉ mạng.\"; exit 1; fi; done\nif [ \"$co\" != '22 sshd\n631 cupsd\n8080 java\n9000 python3\n27017 mongod' ]; then echo \"Đủ cổng rồi, nhưng tên chương trình hoặc thứ tự theo số chưa đúng.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lấy phần sau dấu hai chấm cuối cùng làm số cổng\nawk 'NR > 1 && $4 !~ /^127\\./ && $4 !~ /^\\[::1\\]/ { n = split($4, a, \":\"); print a[n], $5 }' cong.txt | sort -n -u > mo-ra-ngoai.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>IPv6 addresses contain colons. A non-loopback binding is evidence of potential exposure, not proof of network reachability.</p><pre>awk 'NR &gt; 1 &amp;&amp; $4 !~ /^127\\./ &amp;&amp; $4 !~ /^\\[::1\\]/ { n = split($4, a, \":\"); print a[n], $5 }' cong.txt | sort -n -u &gt; mo-ra-ngoai.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>mongod</code> ở cổng 27017 là thứ An cần sửa trước khi ra quán: đổi cấu hình cho nó chỉ nghe <code>127.0.0.1</code>. Mọi địa chỉ <code>127.x.x.x</code> đều là chính máy mình, kể cả <code>127.0.0.53</code>. Danh sách kiểu này lấy bằng <code>ss -tlnp</code> trên Linux, <code>lsof -nP -iTCP -sTCP:LISTEN</code> trên Mac.</p><pre># Lấy phần sau dấu hai chấm cuối cùng làm số cổng\nawk 'NR &gt; 1 &amp;&amp; $4 !~ /^127\\./ &amp;&amp; $4 !~ /^\\[::1\\]/ { n = split($4, a, \":\"); print a[n], $5 }' cong.txt | sort -n -u &gt; mo-ra-ngoai.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 21.7 Which library is missing, which package to install?",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "awk",
+        "cat",
+        "bash",
+        "sort"
+      ],
+      "prerequisites": [
+        "lnx-21-7-ung-dung"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The lab has many Linux machines, and each one complains about a different missing piece when opening a program. The person on duty wants a script that simply names the package to install.<br><br><code>thieu.txt</code> is the output of <code>ldd</code>, which lists the <b>libraries</b> (shared code) a program needs. Missing ones say <code>not found</code>:</p><pre>\tlibvang.so.3 =&gt; not found</pre><p><code>kho.tsv</code> says which package holds each library: library name, a tab, package name.<br><br>Write <code>bai.sh</code> taking both files: <code>bash bai.sh thieu.txt kho.tsv</code><br>- Print the <b>packages to install</b>, one per line, sorted, without repeats (two libraries may share a package).<br>- For a missing library the list does not know, print <code>khong ro: &lt;library&gt;</code> to <b>stderr</b>.<br>- Exit code: <code>0</code> if nothing is missing or every package is known, <code>1</code> if some library is unknown.<br><br>Names must match exactly: <code>liba.so.1</code> is not <code>liba.so.10</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Phòng tập có nhiều máy Linux, mỗi máy mở phần mềm lại báo thiếu một thứ khác nhau. Người trực muốn một script nói thẳng cần cài gói nào.<br><br><code>thieu.txt</code> là kết quả của <code>ldd</code>, lệnh liệt kê <b>thư viện</b> (phần mã dùng chung) mà một chương trình cần. Thư viện thiếu có chữ <code>not found</code>:</p><pre>\tlibvang.so.3 =&gt; not found</pre><p><code>kho.tsv</code> cho biết thư viện nằm trong gói nào: tên thư viện, dấu tab, tên gói.<br><br>Viết <code>bai.sh</code> nhận hai tệp đó: <code>bash bai.sh thieu.txt kho.tsv</code><br>- In tên các <b>gói cần cài</b>, mỗi gói một dòng, xếp theo chữ, không lặp (hai thư viện có thể chung một gói).<br>- Thư viện thiếu mà kho không có: in <code>khong ro: &lt;tên thư viện&gt;</code> ra <b>stderr</b>.<br>- Mã thoát: <code>0</code> nếu không thiếu gì hoặc biết hết gói cần cài, <code>1</code> nếu còn thư viện không rõ.<br><br>Tên thư viện phải khớp trọn vẹn: <code>liba.so.1</code> khác <code>liba.so.10</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Deduplicate the missing library names.|||`awk '/not found/ {print $1}' thieu.txt | sort -u` cho danh sách thư viện thiếu. Có tệp `ldd` ghi cùng một dòng hai lần.",
+        "Look up each complete name in the tab-separated inventory.|||Với mỗi thư viện, hỏi kho bằng phép so trọn vẹn: `awk -F'\\t' -v t=\"$tv\" '$1 == t {print $2}' kho.tsv`. `grep \"$tv\"` thì khớp cả tên dài hơn, và dấu chấm lại khớp ký tự bất kỳ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-217-which-library-is-missing-which-pack.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '\\tlinux-vdso.so.1 (0x00007ffd)\\n\\tlibanh.so.1 => not found\\n\\tlibc.so.6 => /lib64/libc.so.6 (0x00007f11)\\n\\tlibanh-phu.so.1 => not found\\n\\tlibtieng.so.2 => not found\\n\\tlibanh.so.1 => not found\\n\\tlibla.so.9 => not found\\n' > thieu.txt\nprintf 'libanh.so.10\\tanh-ban-moi\\nlibanh.so.1\\tthu-vien-anh\\nlibanh-phu.so.1\\tthu-vien-anh\\nlibc.so.6\\tglibc\\nlibtieng.so.2\\tam-thanh\\nlibphim.so.4\\tphim-anh\\n' > kho.tsv\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-217-which-library-is-missing-which-pack.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s bai.sh ]; then echo \"Chưa có tệp bai.sh, hoặc tệp đang trống.\"; exit 1; fi\ntrap 'rm -f .kiem-ra .kiem-loi .kiem-thieu .kiem-kho' EXIT\nbash bai.sh thieu.txt kho.tsv > .kiem-ra 2> .kiem-loi; ma=$?\nif grep -q 'anh-ban-moi' .kiem-ra; then echo \"Script chọn nhầm gói của libanh.so.10 trong khi máy thiếu libanh.so.1. Tên phải khớp trọn vẹn.\"; exit 1; fi\nif grep -q 'glibc' .kiem-ra; then echo \"Có thư viện không thiếu mà script vẫn bảo cài.\"; exit 1; fi\nif [ \"$(sort .kiem-ra | uniq -d)\" != \"\" ]; then echo \"Có gói bị in nhiều lần.\"; exit 1; fi\nif grep -q 'khong ro' .kiem-ra; then echo \"Câu khong ro cần đi ra stderr, không lẫn vào danh sách gói.\"; exit 1; fi\nif [ \"$(cat .kiem-ra)\" != 'am-thanh\nthu-vien-anh' ]; then echo \"Danh sách gói chưa đúng hoặc chưa xếp theo chữ. Script in: $(tr '\\n' ' ' < .kiem-ra)\"; exit 1; fi\nif [ \"$(cat .kiem-loi)\" != 'khong ro: libla.so.9' ]; then echo \"stderr cần đúng một dòng khong ro: cho thư viện mà kho không biết.\"; exit 1; fi\nif [ $ma != 1 ]; then echo \"Còn thư viện không rõ thì mã thoát phải là 1, hiện là $ma.\"; exit 1; fi\nprintf '\\tlibc.so.6 => /lib64/libc.so.6 (0x1)\\n' > .kiem-thieu\nbash bai.sh .kiem-thieu kho.tsv > .kiem-ra 2> .kiem-loi; ma=$?\nif [ $ma != 0 ] || [ -s .kiem-ra ] || [ -s .kiem-loi ]; then echo \"Khi máy không thiếu gì, script cần im lặng và thoát mã 0.\"; exit 1; fi\nprintf '\\tlibx.so.1 => not found\\n' > .kiem-thieu; printf 'libxxso.1\\tgoi-sai\\nlibx.so.1\\tgoi x\\n' > .kiem-kho\nbash bai.sh .kiem-thieu .kiem-kho > .kiem-ra 2> .kiem-loi; ma=$?\nif [ \"$(cat .kiem-ra)\" != 'goi x' ] || [ $ma != 0 ]; then echo \"Với một kho khác (tên thư viện gần giống nhau), kết quả chưa đúng. Coi chừng dấu chấm trong phép tìm.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# So $1 == t trong awk là so trọn vẹn, dấu chấm chỉ là dấu chấm\ncat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nkho=$2\ngoi=$(\n  awk '/not found/ {print $1}' \"$1\" | sort -u | while IFS= read -r tv; do\n    g=$(awk -F'\\t' -v t=\"$tv\" '$1 == t {print $2; exit}' \"$kho\")\n    if [ -n \"$g\" ]; then echo \"co $g\"; else echo \"thieu $tv\"; fi\n  done\n)\nprintf '%s\\n' \"$goi\" | sed -n 's/^co //p' | LC_ALL=C sort -u\nla=$(printf '%s\\n' \"$goi\" | sed -n 's/^thieu //p')\nif [ -n \"$la\" ]; then\n  printf '%s\\n' \"$la\" | sed 's/^/khong ro: /' >&2\n  exit 1\nfi\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Exact matching avoids confusing similar library versions. A package may satisfy more than one missing dependency.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nkho=$2\ngoi=$(\n  awk '/not found/ {print $1}' \"$1\" | sort -u | while IFS= read -r tv; do\n    g=$(awk -F'\\t' -v t=\"$tv\" '$1 == t {print $2; exit}' \"$kho\")\n    if [ -n \"$g\" ]; then echo \"co $g\"; else echo \"thieu $tv\"; fi\n  done\n)\nprintf '%s\\n' \"$goi\" | sed -n 's/^co //p' | LC_ALL=C sort -u\nla=$(printf '%s\\n' \"$goi\" | sed -n 's/^thieu //p')\nif [ -n \"$la\" ]; then\n  printf '%s\\n' \"$la\" | sed 's/^/khong ro: /' &gt;&amp;2\n  exit 1\nfi\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Danh sách gói đi ra stdout nên đưa thẳng được cho lệnh cài, còn lời than phiền đi ra stderr để không lẫn vào. Trong máy thật, câu hỏi \"thư viện này ở gói nào\" có sẵn lệnh trả lời: <code>dnf provides '*/libanh.so.1'</code> trên Fedora, <code>apt-file search</code> trên Ubuntu. Đừng tải tệp <code>.so</code> lẻ trên mạng về chép vào máy.</p><pre># So $1 == t trong awk là so trọn vẹn, dấu chấm chỉ là dấu chấm\ncat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nkho=$2\ngoi=$(\n  awk '/not found/ {print $1}' \"$1\" | sort -u | while IFS= read -r tv; do\n    g=$(awk -F'\\t' -v t=\"$tv\" '$1 == t {print $2; exit}' \"$kho\")\n    if [ -n \"$g\" ]; then echo \"co $g\"; else echo \"thieu $tv\"; fi\n  done\n)\nprintf '%s\\n' \"$goi\" | sed -n 's/^co //p' | LC_ALL=C sort -u\nla=$(printf '%s\\n' \"$goi\" | sed -n 's/^thieu //p')\nif [ -n \"$la\" ]; then\n  printf '%s\\n' \"$la\" | sed 's/^/khong ro: /' &gt;&amp;2\n  exit 1\nfi\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

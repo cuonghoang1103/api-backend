@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-14-2-hieu-nang",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-14-2-hieu-nang"
+  },
+  "exercises": [
+    {
+      "title": "Linux 14.2 Per-core CPU samples",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-14-2-hieu-nang"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'CPU %%usr %%sys %%steal %%idle\\nall 25.0 0.5 3.0 71.5\\n0 0.5 0.5 0.0 99.0\\n1 99.0 1.0 0.0 0.0\\n2 10.0 0.0 12.0 78.0\\n' \\\n  | awk '$1 ~ /^[0-9]+$/ &amp;&amp; ($5 + 0 &lt; 5 || $4 + 0 &gt; 5) { print $1, $4, $5 }'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'CPU %%usr %%sys %%steal %%idle\\nall 25.0 0.5 3.0 71.5\\n0 0.5 0.5 0.0 99.0\\n1 99.0 1.0 0.0 0.0\\n2 10.0 0.0 12.0 78.0\\n' \\\n  | awk '$1 ~ /^[0-9]+$/ &amp;&amp; ($5 + 0 &lt; 5 || $4 + 0 &gt; 5) { print $1, $4, $5 }'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 14.2 Per-core CPU samples\n\nAnswer in the answer panel (no code needed).\n\n1. The command below filters mpstat -P ALL-style data (columns: CPU, %usr, %sys, %steal, %idle). What is the output?Đoạn lệnh sau lọc dữ liệu kiểu mpstat -P ALL (các cột: CPU, %usr, %sys, %steal, %idle). Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n1 0.0 0.0\n2 12.0 78.0\n\nThe numeric test excludes the aggregate. One core has very low idle time and another has high wait time.\n\nĐiều kiện `$1 ~ /^[0-9]+$/` bỏ qua dòng tiêu đề `CPU` và dòng tổng `all`. Sau đó điều kiện `($5 + 0 < 5 || $4 + 0 > 5)` bắt được cả lõi `1` (có `%idle = 0.0 < 5`, đang kịch trần) lẫn lõi `2` (có `%steal = 12.0 > 5`, bị máy ảo khác trên cùng host giành CPU). Lệnh in ra `$1` (số lõi), `$4` (`%steal`) và `$5` (`%idle`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>1 0.0 0.0\n2 12.0 78.0</pre><p>The numeric test excludes the aggregate. One core has very low idle time and another has high wait time.</p>",
+      "solutionExplanationHtmlVi": "<pre>1 0.0 0.0\n2 12.0 78.0</pre><p>Điều kiện <code>$1 ~ /^[0-9]+$/</code> bỏ qua dòng tiêu đề <code>CPU</code> và dòng tổng <code>all</code>. Sau đó điều kiện <code>($5 + 0 &lt; 5 || $4 + 0 &gt; 5)</code> bắt được cả lõi <code>1</code> (có <code>%idle = 0.0 &lt; 5</code>, đang kịch trần) lẫn lõi <code>2</code> (có <code>%steal = 12.0 &gt; 5</code>, bị máy ảo khác trên cùng host giành CPU). Lệnh in ra <code>$1</code> (số lõi), <code>$4</code> (<code>%steal</code>) và <code>$5</code> (<code>%idle</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The command below filters <code>mpstat -P ALL</code>-style data (columns: <code>CPU</code>, <code>%usr</code>, <code>%sys</code>, <code>%steal</code>, <code>%idle</code>). What is the output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau lọc dữ liệu kiểu <code>mpstat -P ALL</code> (các cột: <code>CPU</code>, <code>%usr</code>, <code>%sys</code>, <code>%steal</code>, <code>%idle</code>). Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>all 3.0 71.5\n1 0.0 0.0\n2 12.0 78.0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>1 0.0 0.0</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>1 0.0 0.0\n2 12.0 78.0</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>1 99.0 0.0\n2 10.0 78.0</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The numeric test excludes the aggregate. One core has very low idle time and another has high wait time.</p><p><i>VI: Điều kiện <code>$1 ~ /^[0-9]+$/</code> bỏ qua dòng tiêu đề <code>CPU</code> và dòng tổng <code>all</code>. Sau đó điều kiện <code>($5 + 0 &lt; 5 || $4 + 0 &gt; 5)</code> bắt được cả lõi <code>1</code> (có <code>%idle = 0.0 &lt; 5</code>, đang kịch trần) lẫn lõi <code>2</code> (có <code>%steal = 12.0 &gt; 5</code>, bị máy ảo khác trên cùng host giành CPU). Lệnh in ra <code>$1</code> (số lõi), <code>$4</code> (<code>%steal</code>) và <code>$5</code> (<code>%idle</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 14.2 Find the maxed-out CPU core behind \"86% idle\"",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "positional arguments",
+        "short-circuit evaluation",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-14-2-hieu-nang"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An 8-vCPU order-processing server is sluggish even though the overall dashboard shows over 86% idle CPU. A teammate saved the output of <code>mpstat -P ALL 2 1</code> into <code>mpstat.txt</code>.<br><br>From the <code>Average:</code> lines in <code>mpstat.txt</code> (skipping the <code>CPU</code> header and the <code>all</code> summary line), find the single CPU core whose <code>%idle</code> is below <code>10</code>, and write one line to <code>ket-qua.txt</code> in this format:</p><pre>&lt;core_id&gt; &lt;%usr&gt; &lt;%idle&gt;</pre><p>Format example:</p><pre>0 95.00 2.00</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ xử lý đơn hàng (8 vCPU) đang chạy chậm, dù bảng giám sát tổng báo CPU rảnh hơn 86%. Đồng nghiệp đã chụp sẵn đầu ra của lệnh <code>mpstat -P ALL 2 1</code> vào tệp <code>mpstat.txt</code>.<br><br>Hãy đọc các dòng <code>Average:</code> trong <code>mpstat.txt</code> (bỏ qua dòng tiêu đề <code>CPU</code> và dòng tổng <code>all</code>), tìm lõi CPU đơn lẻ có <code>%idle</code> nhỏ hơn <code>10</code> và ghi kết quả vào tệp <code>ket-qua.txt</code> theo đúng một dòng:</p><pre>&lt;so_loi&gt; &lt;%usr&gt; &lt;%idle&gt;</pre><p>Ví dụ định dạng:</p><pre>0 95.00 2.00</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Select individual cores in the average rows.|||Trong `mpstat.txt` có hai khối số liệu: khối theo mốc giờ và khối `Average:`. Bạn cần lọc đúng các dòng bắt đầu bằng `Average:` và cột 2 là số nguyên (số hiệu lõi).",
+        "Check idle time in field twelve.|||Cột `%usr` là cột 3 và cột `%idle` là cột 12. Bạn có thể dùng một lệnh `awk` duy nhất kiểm tra `$1 == \"Average:\"`, `$2 ~ /^[0-9]+$/` và `($12 + 0) < 10`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-142-find-the-maxed-out-cpu-core-behind-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > mpstat.txt\nLinux 6.8.0-45-generic (donhang-01) \t2026-09-28 \t_x86_64_\t(8 CPU)\n\n14:10:01     CPU    %usr   %nice    %sys %iowait    %irq   %soft  %steal  %guest  %gnice   %idle\n14:10:03     all   12.88    0.00    0.38    0.12    0.00    0.25    0.00    0.00    0.00   86.37\n14:10:03       0    0.50    0.00    0.50    0.00    0.00    0.00    0.00    0.00    0.00   99.00\n14:10:03       1    0.50    0.00    0.00    0.00    0.00    0.50    0.00    0.00    0.00   99.00\n14:10:03       2    0.00    0.00    0.50    0.50    0.00    0.00    0.00    0.00    0.00   99.00\n14:10:03       3   99.50    0.00    0.50    0.00    0.00    0.00    0.00    0.00    0.00    0.00\n14:10:03       4    1.00    0.00    0.50    0.00    0.00    0.50    0.00    0.00    0.00   98.00\n14:10:03       5    0.50    0.00    0.50    0.00    0.00    0.50    0.00    0.00    0.00   98.50\n14:10:03       6    0.50    0.00    0.50    0.50    0.00    0.50    0.00    0.00    0.00   98.00\n14:10:03       7    0.50    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00   99.50\n\nAverage:     CPU    %usr   %nice    %sys %iowait    %irq   %soft  %steal  %guest  %gnice   %idle\nAverage:     all   12.88    0.00    0.38    0.12    0.00    0.25    0.00    0.00    0.00   86.37\nAverage:       0    0.50    0.00    0.50    0.00    0.00    0.00    0.00    0.00    0.00   99.00\nAverage:       1    0.50    0.00    0.00    0.00    0.00    0.50    0.00    0.00    0.00   99.00\nAverage:       2    0.00    0.00    0.50    0.50    0.00    0.00    0.00    0.00    0.00   99.00\nAverage:       3   99.50    0.00    0.50    0.00    0.00    0.00    0.00    0.00    0.00    0.00\nAverage:       4    1.00    0.00    0.50    0.00    0.00    0.50    0.00    0.00    0.00   98.00\nAverage:       5    0.50    0.00    0.50    0.00    0.00    0.50    0.00    0.00    0.00   98.50\nAverage:       6    0.50    0.00    0.50    0.50    0.00    0.50    0.00    0.00    0.00   98.00\nAverage:       7    0.50    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00   99.50\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-142-find-the-maxed-out-cpu-core-behind-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f ket-qua.txt ]; then\n  printf 'Chưa thấy tệp ket-qua.txt.\\n'\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 1 ]; then\n  printf 'Tệp ket-qua.txt phải có đúng 1 dòng (hiện có %s dòng); hãy kiểm tra xem bạn đã lọc riêng khối Average: chưa.\\n' \"$so_dong\"\n  exit 1\nfi\n\nread -r cot1 cot2 cot3 du < ket-qua.txt\nif [ -n \"$du\" ] || [ -z \"$cot3\" ]; then\n  printf 'Định dạng dòng chưa đúng: cần đúng 3 giá trị cách nhau bởi dấu cách (<so_loi> <%%usr> <%%idle>).\\n'\n  exit 1\nfi\n\nif [ \"$cot1\" != \"3\" ]; then\n  printf 'Số hiệu lõi CPU bị nghẽn chưa đúng.\\n'\n  loi=1\nfi\nif [ \"$cot2\" != \"99.50\" ]; then\n  printf 'Giá trị %%usr của lõi bị nghẽn chưa đúng.\\n'\n  loi=1\nfi\nif [ \"$cot3\" != \"0.00\" ]; then\n  printf 'Giá trị %%idle của lõi bị nghẽn chưa đúng.\\n'\n  loi=1\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc riêng khối Average:, bỏ tiêu đề và dòng all, tìm lõi có %idle dưới 10\nawk '$1 == \"Average:\" && $2 ~ /^[0-9]+$/ && ($12 + 0) < 10 { print $2, $3, $12 }' mpstat.txt > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A system-wide average can hide a saturated core. Per-core readings expose the imbalance.</p><pre>awk '$1 == \"Average:\" &amp;&amp; $2 ~ /^[0-9]+$/ &amp;&amp; ($12 + 0) &lt; 10 { print $2, $3, $12 }' mpstat.txt &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Dòng <code>all</code> của <code>mpstat</code> lấy trung bình trên cả 8 lõi nên một tiến trình đơn luồng đốt trọn 100% một lõi vẫn hiện 86.37% rảnh. Khi lọc theo từng lõi (<code>$2 ~ /^[0-9]+$/</code>) ở khối <code>Average:</code>, lõi 3 hiện rõ <code>%usr = 99.50</code> và <code>%idle = 0.00</code>. Lỗi hay gặp là quên giới hạn <code>$1 == \"Average:\"</code> khiến kết quả bị lặp hai lần, hoặc quên ép số (<code>$12 + 0</code>) khi so sánh.</p><pre># Lọc riêng khối Average:, bỏ tiêu đề và dòng all, tìm lõi có %idle dưới 10\nawk '$1 == \"Average:\" &amp;&amp; $2 ~ /^[0-9]+$/ &amp;&amp; ($12 + 0) &lt; 10 { print $2, $3, $12 }' mpstat.txt &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.2 Skipping a boot average",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-14-2-hieu-nang"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'procs ---cpu---\\n r b us sy id\\n 9 0  2  1 97\\n 4 0 95  3  2\\n 7 0 98  2  0\\n 2 0 30  2 68\\n 6 0 97  3  0\\n' \\\n  | awk 'NR &gt; 3 &amp;&amp; $1 &gt; 4 { c++ } END { print c + 0 }'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'procs ---cpu---\\n r b us sy id\\n 9 0  2  1 97\\n 4 0 95  3  2\\n 7 0 98  2  0\\n 2 0 30  2 68\\n 6 0 97  3  0\\n' \\\n  | awk 'NR &gt; 3 &amp;&amp; $1 &gt; 4 { c++ } END { print c + 0 }'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 14.2 Skipping a boot average\n\nAnswer in the answer panel (no code needed).\n\n1. The command below counts CPU-saturated seconds (on a 4-core machine) from vmstat-style output. What is the output?Đoạn lệnh sau mô phỏng việc đếm số giây bão hoà CPU (máy 4 lõi) từ đầu ra vmstat. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n2\n\nThe first data row is excluded as a boot average. Two remaining rows exceed the threshold.\n\nDòng 1 và 2 là tiêu đề, dòng 3 (`r = 9`, `id = 97`) là dòng trung bình từ lúc khởi động máy nên bị `NR > 3` bỏ qua. Từ dòng 4 trở đi có 4 mẫu: `r = 4` (không lớn hơn hẳn 4), `r = 7` (tính 1), `r = 2` (không tính), `r = 6` (tính 2). Tổng cộng chỉ có 2 giây bão hoà.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>2</pre><p>The first data row is excluded as a boot average. Two remaining rows exceed the threshold.</p>",
+      "solutionExplanationHtmlVi": "<pre>2</pre><p>Dòng 1 và 2 là tiêu đề, dòng 3 (<code>r = 9</code>, <code>id = 97</code>) là dòng trung bình từ lúc khởi động máy nên bị <code>NR &gt; 3</code> bỏ qua. Từ dòng 4 trở đi có 4 mẫu: <code>r = 4</code> (không lớn hơn hẳn 4), <code>r = 7</code> (tính 1), <code>r = 2</code> (không tính), <code>r = 6</code> (tính 2). Tổng cộng chỉ có 2 giây bão hoà.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The command below counts CPU-saturated seconds (on a 4-core machine) from <code>vmstat</code>-style output. What is the output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau mô phỏng việc đếm số giây bão hoà CPU (máy 4 lõi) từ đầu ra <code>vmstat</code>. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>3</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>2</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>1</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>4</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The first data row is excluded as a boot average. Two remaining rows exceed the threshold.</p><p><i>VI: Dòng 1 và 2 là tiêu đề, dòng 3 (<code>r = 9</code>, <code>id = 97</code>) là dòng trung bình từ lúc khởi động máy nên bị <code>NR &gt; 3</code> bỏ qua. Từ dòng 4 trở đi có 4 mẫu: <code>r = 4</code> (không lớn hơn hẳn 4), <code>r = 7</code> (tính 1), <code>r = 2</code> (không tính), <code>r = 6</code> (tính 2). Tổng cộng chỉ có 2 giây bão hoà.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 14.2 Count CPU-saturated seconds from vmstat",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "positional arguments",
+        "short-circuit evaluation",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-14-2-hieu-nang"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow project server has <b>4 CPU cores</b>. When the app started stuttering, you captured <code>vmstat 1 7</code> into <code>vmstat.txt</code>.<br><br>Read <code>vmstat.txt</code>, <b>skip</b> the 2 header lines and the <b>first data line</b> (which is an average since boot), and count how many seconds experienced CPU <b>saturation</b> (run queue <code>r</code> in column 1 <b>strictly greater</b> than the core count, i.e., <code>r &gt; 4</code>).<br><br>Write a single integer to <code>ket-qua.txt</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ đồ án LabFlow có <b>4 lõi CPU</b>. Khi ứng dụng bắt đầu giật, bạn đã chạy <code>vmstat 1 7</code> và lưu kết quả vào <code>vmstat.txt</code>.<br><br>Hãy đọc <code>vmstat.txt</code>, <b>bỏ qua</b> 2 dòng tiêu đề và <b>dòng số liệu đầu tiên</b> (vì đó là giá trị trung bình từ lúc khởi động máy), rồi đếm có bao nhiêu giây CPU bị <b>bão hoà</b> (hàng chờ <code>r</code> ở cột 1 <b>lớn hơn hẳn</b> số lõi CPU, tức <code>r &gt; 4</code>).<br><br>Ghi đúng một con số nguyên vào tệp <code>ket-qua.txt</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Exclude the header and boot average.|||Trong `vmstat.txt`, dòng 1 và dòng 2 là tiêu đề, dòng 3 là trung bình từ lúc khởi động. Các mẫu đo từng giây thật sự bắt đầu từ dòng 4 (`NR > 3` hoặc `tail -n +4`).",
+        "Count rows with more runnable tasks than cores.|||Khi `r == 4` trên máy 4 lõi nghĩa là cả 4 lõi đang bận nhưng chưa có tác vụ nào phải xếp hàng chờ; chỉ khi `r > 4` mới tính là bão hoà."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-142-count-cpu-saturated-seconds-from-vm.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > vmstat.txt\nprocs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu\n11  0  12288 646692 169138 287487    6    9    75   327 1148  980  2  1 97  0  0  0\n 2  0  12288 646200 169140 287500    0    0     0    12 1200 1400 35  3 62  0  0  0\n 7  0  12288 645900 169140 287510    0    0     0     0 4810 2910 98  2  0  0  0\n 9  0  12288 645100 169140 287512    0    0     0     0 5120 3100 99  1  0  0  0\n 4  0  12288 645300 169140 287512    0    0     0     0 3900 2200 95  3  2  0  0  0\n 6  0  12288 645000 169140 287512    0    0     0     0 4990 2850 97  3  0  0  0\n 1  0  12288 646100 169140 287512    0    0     0     8 1100 1320 20  2 78  0  0  0\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-142-count-cpu-saturated-seconds-from-vm.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  printf 'Chưa thấy tệp ket-qua.txt.\\n'\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 1 ]; then\n  printf 'Tệp ket-qua.txt phải chứa đúng 1 dòng.\\n'\n  exit 1\nfi\n\nkq=$(tr -d ' \\t\\r' < ket-qua.txt)\ncase \"$kq\" in\n  ''|*[!0-9]*)\n    printf 'Nội dung ket-qua.txt phải là một số nguyên.\\n'\n    exit 1\n    ;;\nesac\n\nif [ \"$kq\" = \"4\" ] || [ \"$kq\" = \"5\" ]; then\n  printf 'Số giây bão hoà đang hơi cao: kiểm tra xem bạn đã bỏ dòng trung bình từ lúc khởi động (dòng 3) và chỉ đếm khi r lớn hơn hẳn 4 chưa.\\n'\n  exit 1\nfi\n\nif [ \"$kq\" != \"3\" ]; then\n  printf 'Số giây bão hoà CPU chưa đúng.\\n'\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bỏ 2 dòng tiêu đề và dòng trung bình từ lúc boot (dòng 3), đếm số giây có r > 4\nawk 'NR > 3 && ($1 + 0) > 4 { dem++ } END { print dem + 0 }' vmstat.txt > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The runnable queue describes contention over the sampled seconds. The initial average describes a longer period.</p><pre>awk 'NR &gt; 3 &amp;&amp; ($1 + 0) &gt; 4 { dem++ } END { print dem + 0 }' vmstat.txt &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Dòng số liệu đầu tiên của <code>vmstat</code> (dòng 3 trong tệp) là số liệu trung bình kể từ khi máy khởi động, không phản ánh trạng thái hiện tại nên luôn phải bỏ qua (<code>NR &gt; 3</code>). Ngoài ra, trên máy 4 lõi thì <code>r = 4</code> nghĩa là vừa đủ việc cho 4 lõi, chỉ khi <code>r &gt; 4</code> mới có tiến trình phải chờ CPU (bão hoà).</p><pre># Bỏ 2 dòng tiêu đề và dòng trung bình từ lúc boot (dòng 3), đếm số giây có r &gt; 4\nawk 'NR &gt; 3 &amp;&amp; ($1 + 0) &gt; 4 { dem++ } END { print dem + 0 }' vmstat.txt &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.2 Free and available memory",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-14-2-hieu-nang"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '       total used free shared buff/cache available\\nMem:    8000 2200  400    100       5400      5600\\nSwap:   1024  120  904\\n' \\\n  | awk '$1 == \"Mem:\" { printf \"free=%d%% avail=%d%%\\n\", ($4*100)/$2, ($7*100)/$2 }'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '       total used free shared buff/cache available\\nMem:    8000 2200  400    100       5400      5600\\nSwap:   1024  120  904\\n' \\\n  | awk '$1 == \"Mem:\" { printf \"free=%d%% avail=%d%%\\n\", ($4*100)/$2, ($7*100)/$2 }'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 14.2 Free and available memory\n\nAnswer in the answer panel (no code needed).\n\n1. The command below calculates memory percentages from free -m-style output. What is the output?Đoạn lệnh sau tính tỉ lệ phần trăm bộ nhớ từ đầu ra free -m. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nfree=5% avail=70%\n\nThe free column measures unused memory. Available memory also estimates reclaimable space, producing a different percentage.\n\nTrên dòng `Mem:`, `$1` là `Mem:`, `$2` là `total` (8000), `$4` là `free` (400, tức 5%), còn `$7` là `available` (5600, tức 70%). Phần lớn bộ nhớ đang nằm ở `buff/cache` (5400 MB) và nhân Linux sẽ thu hồi ngay khi ứng dụng cần, nên `free` chỉ 5% nhưng `available` vẫn còn tới 70%.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>free=5% avail=70%</pre><p>The free column measures unused memory. Available memory also estimates reclaimable space, producing a different percentage.</p>",
+      "solutionExplanationHtmlVi": "<pre>free=5% avail=70%</pre><p>Trên dòng <code>Mem:</code>, <code>$1</code> là <code>Mem:</code>, <code>$2</code> là <code>total</code> (8000), <code>$4</code> là <code>free</code> (400, tức 5%), còn <code>$7</code> là <code>available</code> (5600, tức 70%). Phần lớn bộ nhớ đang nằm ở <code>buff/cache</code> (5400 MB) và nhân Linux sẽ thu hồi ngay khi ứng dụng cần, nên <code>free</code> chỉ 5% nhưng <code>available</code> vẫn còn tới 70%.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The command below calculates memory percentages from <code>free -m</code>-style output. What is the output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau tính tỉ lệ phần trăm bộ nhớ từ đầu ra <code>free -m</code>. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>free=5% avail=70%</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>free=27% avail=67%</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>free=5% avail=5%</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>free=5% avail=67%</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The free column measures unused memory. Available memory also estimates reclaimable space, producing a different percentage.</p><p><i>VI: Trên dòng <code>Mem:</code>, <code>$1</code> là <code>Mem:</code>, <code>$2</code> là <code>total</code> (8000), <code>$4</code> là <code>free</code> (400, tức 5%), còn <code>$7</code> là <code>available</code> (5600, tức 70%). Phần lớn bộ nhớ đang nằm ở <code>buff/cache</code> (5400 MB) và nhân Linux sẽ thu hồi ngay khi ứng dụng cần, nên <code>free</code> chỉ 5% nhưng <code>available</code> vẫn còn tới 70%.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 14.2 Find the top 3 Python functions in perf report",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "grep",
+        "awk",
+        "sort",
+        "head"
+      ],
+      "prerequisites": [
+        "lnx-14-2-hieu-nang"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A Python shipping-rate service is maxing out one CPU core. You ran <code>perf record -F 999 -g -- python3 -X perf src/cuoc.py</code> and saved <code>perf report --stdio --children --sort sym</code> into <code>perf-report.txt</code>.<br><br>Filter for Python functions (<code>py::</code>), <b>exclude</b> <code>&lt;module&gt;</code>, ignore internal C functions and stripped addresses (<code>0x...</code>), sort numerically descending by the <code>Children</code> percentage (column 1), take the <b>top 3 functions</b>, and write them to <code>ket-qua.txt</code> in this format:</p><pre>&lt;function_name&gt; &lt;children%&gt;</pre><p>Keep only the function name between <code>py::</code> and <code>:</code> (for example, <code>9.80% 0.40% [.] py::doc_bang_gia:src/cuoc.py</code> becomes <code>doc_bang_gia 9.80%</code>).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Dịch vụ tính cước đơn hàng bằng Python đang chiếm trọn một lõi CPU. Bạn đã chạy <code>perf record -F 999 -g -- python3 -X perf src/cuoc.py</code> và lưu đầu ra của <code>perf report --stdio --children --sort sym</code> vào tệp <code>perf-report.txt</code>.<br><br>Hãy lọc các hàm Python (có ký hiệu <code>py::</code>), <b>loại bỏ</b> <code>&lt;module&gt;</code>, bỏ qua các hàm C nội bộ và địa chỉ chưa có biểu tượng (<code>0x...</code>), sắp xếp giảm dần theo phần trăm ở cột <code>Children</code> (cột 1, theo giá trị <b>số</b>), lấy <b>3 hàm đứng đầu</b> và ghi vào <code>ket-qua.txt</code> mỗi dòng theo định dạng:</p><pre>&lt;ten_ham&gt; &lt;children%&gt;</pre><p>Trong đó <code>&lt;ten_ham&gt;</code> chỉ giữ tên hàm nằm giữa <code>py::</code> và dấu <code>:</code> (ví dụ từ dòng <code>9.80% 0.40% [.] py::doc_bang_gia:src/cuoc.py</code> ghi thành <code>doc_bang_gia 9.80%</code>).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Filter Python symbols and omit module frames.|||Lọc dòng chứa `py::` rồi loại `py::<module>:` bằng `grep` (hoặc ngay trong `awk`). Trong `awk`, bạn có thể dùng `sub(/^py::/, \"\", sym)` và `sub(/:.*/, \"\", sym)` để tách sạch tên hàm từ cột `$4`.",
+        "Strip symbol decorations and rank the samples.|||Khi sắp xếp theo cột phần trăm, nhớ dùng `sort -k2,2nr` (sắp xếp theo **số** giảm dần); nếu dùng `sort -r` theo chữ cái, `9.80%` sẽ nhảy lên trên `72.40%`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-142-find-the-top-3-python-functions-in-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > perf-report.txt\n# To display the perf.data header info, please use --header/--header-only options.\n#\n# Children      Self  Symbol\n# ........  ........  ......................................................\n#\n    98.40%     0.00%  [.] _start\n    97.10%     0.00%  [.] py::<module>:src/cuoc.py\n    14.60%     0.50%  [.] py::ap_ma_giam_gia:src/cuoc.py\n    95.80%     0.00%  [.] py::xu_ly_lo_hang:src/cuoc.py\n     9.80%     0.40%  [.] py::doc_bang_gia:src/cuoc.py\n    72.40%     1.20%  [.] py::tinh_khoang_cach:src/cuoc.py\n     6.10%     6.10%  [.] 0x000000000004a210\n     2.30%     2.30%  [.] PyObject_GetAttr\n     1.90%     0.20%  [.] py::ghi_nhat_ky:src/cuoc.py\n     0.85%     0.10%  [.] py::kiem_tra_ma:src/cuoc.py\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-142-find-the-top-3-python-functions-in-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  printf 'Chưa thấy tệp ket-qua.txt.\\n'\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 3 ]; then\n  printf 'Tệp ket-qua.txt phải có đúng 3 dòng (hiện có %s dòng).\\n' \"$so_dong\"\n  exit 1\nfi\n\nif grep -q '<module>' ket-qua.txt; then\n  printf 'Chưa loại bỏ <module> khỏi danh sách kết quả.\\n'\n  exit 1\nfi\n\nif grep -qE 'py::|:src/' ket-qua.txt; then\n  printf 'Tên hàm chưa được tách sạch phần py:: hoặc đường dẫn tệp phía sau dấu hai chấm.\\n'\n  exit 1\nfi\n\nchuan=$(awk '{ $1 = $1; print }' ket-qua.txt)\nmong_doi=$(printf 'xu_ly_lo_hang 95.80%%\\ntinh_khoang_cach 72.40%%\\nap_ma_giam_gia 14.60%%')\n\nif [ \"$chuan\" != \"$mong_doi\" ]; then\n  printf 'Thứ tự hoặc giá trị trong ket-qua.txt chưa đúng; kiểm tra lại cách lọc py:: và sắp xếp theo số giảm dần ở cột Children.\\n'\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc hàm Python, bỏ <module>, tách tên hàm giữa py:: và :, sắp giảm theo số cột 2 rồi lấy 3 dòng đầu\ngrep 'py::' perf-report.txt \\\n  | grep -v 'py::<module>:' \\\n  | awk '{\n      sym = $4\n      sub(/^py::/, \"\", sym)\n      sub(/:.*/, \"\", sym)\n      print sym, $1\n    }' \\\n  | sort -k2,2nr \\\n  | head -n 3 > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Cleaning labels before ranking makes the report focus on the requested functions.</p><pre>grep 'py::' perf-report.txt \\\n  | grep -v 'py::&lt;module&gt;:' \\\n  | awk '{\n      sym = $4\n      sub(/^py::/, \"\", sym)\n      sub(/:.*/, \"\", sym)\n      print sym, $1\n    }' \\\n  | sort -k2,2nr \\\n  | head -n 3 &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi chạy Python kèm <code>-X perf</code>, <code>perf report</code> hiển thị hàm Python dưới dạng <code>py::&lt;ten_ham&gt;:&lt;tep&gt;</code>. Loại bỏ <code>&lt;module&gt;</code> và các khung C hoặc địa chỉ stripped (<code>0x...</code>) giúp tập trung vào hàm thực sự cần tối ưu. Dùng <code>sort -k2,2nr</code> sắp theo giá trị số để <code>9.80%</code> không đứng trên <code>72.40%</code> như khi sắp theo chữ cái.</p><pre># Lọc hàm Python, bỏ &lt;module&gt;, tách tên hàm giữa py:: và :, sắp giảm theo số cột 2 rồi lấy 3 dòng đầu\ngrep 'py::' perf-report.txt \\\n  | grep -v 'py::&lt;module&gt;:' \\\n  | awk '{\n      sym = $4\n      sub(/^py::/, \"\", sym)\n      sub(/:.*/, \"\", sym)\n      print sym, $1\n    }' \\\n  | sort -k2,2nr \\\n  | head -n 3 &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.2 Diagnose slow disk with USE: skip the %util trap",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "head",
+        "grep"
+      ],
+      "prerequisites": [
+        "lnx-14-2-hieu-nang"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An image-storage server is getting slower at saving photos. You have 3 captured files: <code>iostat.txt</code> (from <code>iostat -xz</code>), <code>pidstat-d.txt</code> (from <code>pidstat -d</code>), and <code>kernel.log</code> (from <code>journalctl -k</code>).<br><br>Analyze the disk resource using the USE method and write these exact 3 lines to <code>ket-qua.txt</code>:</p><pre>DISK_BAO_HOA=&lt;device_name&gt;\nTIEN_TRINH_GHI=&lt;command&gt; &lt;pid&gt;\nSO_LOI_IO=&lt;line_count&gt;</pre><p>Rules:<br>- <code>DISK_BAO_HOA</code>: the device in <code>iostat.txt</code> with the highest <code>w_await</code> (column 7, above <code>20</code> ms). Do <b>not</b> pick by <code>%util</code>, because parallel NVMe drives can show nearly 100% <code>%util</code> while still being fast.<br>- <code>TIEN_TRINH_GHI</code>: the process (from <code>Average:</code> lines in <code>pidstat-d.txt</code>) with the highest <code>kB_wr/s</code> (column 5), formatted as <code>&lt;Command&gt; &lt;PID&gt;</code>.<br>- <code>SO_LOI_IO</code>: the number of lines containing <code>i/o error</code> (<b>case-insensitive</b>) in <code>kernel.log</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ lưu trữ thư mục ảnh lưu tệp ngày càng chậm. Bạn có 3 tệp dữ liệu đã thu thập sẵn: <code>iostat.txt</code> (từ <code>iostat -xz</code>), <code>pidstat-d.txt</code> (từ <code>pidstat -d</code>) và <code>kernel.log</code> (từ <code>journalctl -k</code>).<br><br>Hãy phân tích tài nguyên đĩa theo phương pháp USE và ghi đúng 3 dòng sau vào <code>ket-qua.txt</code>:</p><pre>DISK_BAO_HOA=&lt;ten_thiet_bi&gt;\nTIEN_TRINH_GHI=&lt;ten_lenh&gt; &lt;pid&gt;\nSO_LOI_IO=&lt;so_dong&gt;</pre><p>Quy tắc:<br>- <code>DISK_BAO_HOA</code>: thiết bị trong <code>iostat.txt</code> có độ trễ ghi <code>w_await</code> cao nhất (cột 7, lớn hơn <code>20</code> ms). <b>Không</b> chọn theo <code>%util</code> vì đĩa NVMe xử lý song song có thể đạt <code>%util</code> gần 100% mà vẫn rất nhanh.<br>- <code>TIEN_TRINH_GHI</code>: tiến trình (ở các dòng <code>Average:</code> trong <code>pidstat-d.txt</code>) có tốc độ ghi <code>kB_wr/s</code> (cột 5) cao nhất, ghi dạng <code>&lt;Command&gt; &lt;PID&gt;</code>.<br>- <code>SO_LOI_IO</code>: tổng số dòng chứa cụm <code>i/o error</code> (<b>không phân biệt chữ hoa, chữ thường</b>) trong <code>kernel.log</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Rank the disk and process metrics separately.|||Trong `iostat.txt`, dòng thiết bị bắt đầu từ dòng 4 (`NR > 3`), cột 7 là `w_await` và cột 8 là `aqu-sz`. Trong `pidstat-d.txt`, cột 3 là `PID`, cột 5 là `kB_wr/s` và cột 8 là `Command`.",
+        "Use numeric sorting for write rates and count kernel I/O errors without case sensitivity.|||Khi sắp xếp cột `kB_wr/s` nhớ dùng `sort -nr` theo giá trị số để `980.50` không đứng trên `96420.00`. Với `kernel.log`, dùng `grep -ic 'i/o error'` để đếm không phân biệt hoa thường."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-142-diagnose-slow-disk-with-use-skip-th.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > iostat.txt\nLinux 6.8.0-45-generic (anh-srv) \t2026-09-28 \t_x86_64_\t(8 CPU)\n\nDevice            r/s     rkB/s   r_await       w/s     wkB/s   w_await  aqu-sz  %util\nnvme0n1         12.00    192.00      0.15  42100.00 168400.00      0.21    1.45  98.40\nsda              4.00     64.00      1.10     18.00    288.00      1.80    0.04   3.20\nsdb              2.00     32.00      4.50    610.00  97600.00     54.30   16.80  87.60\nsdc              0.00      0.00      0.00     45.00    720.00      2.40    0.11   6.50\nEOF\n\ncat <<'EOF' > pidstat-d.txt\nLinux 6.8.0-45-generic (anh-srv) \t2026-09-28 \t_x86_64_\t(8 CPU)\n\nAverage:      UID       PID   kB_rd/s   kB_wr/s kB_ccwr/s iodelay  Command\nAverage:      104      1820     12.00    180.50      0.00       0  postgres\nAverage:     1000      2415     40.00  96420.00      0.00      14  nen-anh\nAverage:      101       912      4.00     64.00      0.00       0  nginx\nAverage:     1000      2490     16.00    980.50      0.00       1  rsync\nEOF\n\ncat <<'EOF' > kernel.log\nSep 28 15:01:02 anh-srv kernel: EXT4-fs (nvme0n1p1): mounted filesystem\nSep 28 15:14:11 anh-srv kernel: blk_update_request: I/O error, dev sdb, sector 9182736 op 0x1:(WRITE)\nSep 28 15:14:15 anh-srv kernel: sd 2:0:0:0: [sdb] tag#12 FAILED Result: hostbyte=DID_OK driverbyte=DRIVER_OK\nSep 28 15:14:16 anh-srv kernel: Buffer i/o error on dev sdb, logical block 1147842, lost async page write\nSep 28 15:14:22 anh-srv kernel: blk_update_request: I/O error, dev sdb, sector 9182800 op 0x1:(WRITE)\nSep 28 15:15:00 anh-srv kernel: nginx: worker process started\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-142-diagnose-slow-disk-with-use-skip-th.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  printf 'Chưa thấy tệp ket-qua.txt.\\n'\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 3 ]; then\n  printf 'Tệp ket-qua.txt phải có đúng 3 dòng (hiện có %s dòng).\\n' \"$so_dong\"\n  exit 1\nfi\n\nloi=0\nd_disk=$(awk -F= '$1 == \"DISK_BAO_HOA\" { print $2 }' ket-qua.txt | tr -d ' \\t\\r')\nd_proc=$(awk -F= '$1 == \"TIEN_TRINH_GHI\" { print $2 }' ket-qua.txt | awk '{ $1 = $1; print }')\nd_err=$(awk -F= '$1 == \"SO_LOI_IO\" { print $2 }' ket-qua.txt | tr -d ' \\t\\r')\n\nif [ \"$d_disk\" = \"nvme0n1\" ]; then\n  printf 'DISK_BAO_HOA chưa đúng: bạn đang chọn theo %%util thay vì độ trễ w_await và hàng chờ aqu-sz.\\n'\n  loi=1\nelif [ \"$d_disk\" != \"sdb\" ]; then\n  printf 'Giá trị DISK_BAO_HOA chưa đúng.\\n'\n  loi=1\nfi\n\nif [ \"$d_proc\" != \"nen-anh 2415\" ]; then\n  printf 'Giá trị TIEN_TRINH_GHI chưa đúng (nhớ sắp theo số cột kB_wr/s và ghi dạng <Command> <PID>).\\n'\n  loi=1\nfi\n\nif [ \"$d_err\" = \"2\" ]; then\n  printf 'SO_LOI_IO bị thiếu: hãy tìm kiếm không phân biệt chữ hoa, chữ thường.\\n'\n  loi=1\nelif [ \"$d_err\" != \"3\" ]; then\n  printf 'Giá trị SO_LOI_IO chưa đúng.\\n'\n  loi=1\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Chọn đĩa theo w_await cao nhất (cột 7), bỏ qua bẫy %util (cột 9)\ndisk=$(awk 'NR > 3 && NF >= 9 { print $7, $1 }' iostat.txt | sort -k1,1nr | head -n 1 | awk '{ print $2 }')\n\n# Tìm tiến trình ghi nhiều nhất theo kB_wr/s (cột 5) trong pidstat-d.txt\nproc=$(awk '$1 == \"Average:\" && $2 != \"UID\" { print $5, $8, $3 }' pidstat-d.txt | sort -k1,1nr | head -n 1 | awk '{ print $2, $3 }')\n\n# Đếm dòng lỗi I/O không phân biệt hoa thường\nloi=$(grep -ic 'i/o error' kernel.log || true)\n\nprintf 'DISK_BAO_HOA=%s\\nTIEN_TRINH_GHI=%s\\nSO_LOI_IO=%s\\n' \"$disk\" \"$proc\" \"$loi\" > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A busy disk is only one clue. Queueing, write activity and errors provide context for the observed latency.</p><pre>disk=$(awk 'NR &gt; 3 &amp;&amp; NF &gt;= 9 { print $7, $1 }' iostat.txt | sort -k1,1nr | head -n 1 | awk '{ print $2 }')\n\nproc=$(awk '$1 == \"Average:\" &amp;&amp; $2 != \"UID\" { print $5, $8, $3 }' pidstat-d.txt | sort -k1,1nr | head -n 1 | awk '{ print $2, $3 }')\n\nloi=$(grep -ic 'i/o error' kernel.log || true)\n\nprintf 'DISK_BAO_HOA=%s\\nTIEN_TRINH_GHI=%s\\nSO_LOI_IO=%s\\n' \"$disk\" \"$proc\" \"$loi\" &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trên SSD và NVMe, <code>%util</code> cao chỉ cho biết hầu như lúc nào cũng có ít nhất một yêu cầu đang chạy, nhưng <code>w_await = 0.21 ms</code> cho thấy <code>nvme0n1</code> vẫn rất nhanh. Đĩa thật sự nghẽn là <code>sdb</code> với <code>w_await = 54.30 ms</code> và hàng chờ <code>aqu-sz = 16.80</code>. Kết hợp <code>pidstat -d</code> (sắp xếp theo số trên <code>kB_wr/s</code>) tìm ra tiến trình <code>nen-anh</code> (PID 2415) và <code>grep -ic</code> đếm đủ cả 3 dòng lỗi I/O bất kể cách viết hoa thường.</p><pre># Chọn đĩa theo w_await cao nhất (cột 7), bỏ qua bẫy %util (cột 9)\ndisk=$(awk 'NR &gt; 3 &amp;&amp; NF &gt;= 9 { print $7, $1 }' iostat.txt | sort -k1,1nr | head -n 1 | awk '{ print $2 }')\n\n# Tìm tiến trình ghi nhiều nhất theo kB_wr/s (cột 5) trong pidstat-d.txt\nproc=$(awk '$1 == \"Average:\" &amp;&amp; $2 != \"UID\" { print $5, $8, $3 }' pidstat-d.txt | sort -k1,1nr | head -n 1 | awk '{ print $2, $3 }')\n\n# Đếm dòng lỗi I/O không phân biệt hoa thường\nloi=$(grep -ic 'i/o error' kernel.log || true)\n\nprintf 'DISK_BAO_HOA=%s\\nTIEN_TRINH_GHI=%s\\nSO_LOI_IO=%s\\n' \"$disk\" \"$proc\" \"$loi\" &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.2 Audit network health from sar, nstat, and ss",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "head",
+        "printf"
+      ],
+      "prerequisites": [
+        "lnx-14-2-hieu-nang"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A web proxy server is seeing slow API calls and occasional dropped connections. A teammate saved network snapshots into 4 files: <code>sar-dev.txt</code> (<code>sar -n DEV</code>), <code>sar-edev.txt</code> (<code>sar -n EDEV</code>), <code>nstat.txt</code> (<code>nstat -az</code>), and <code>ss-s.txt</code> (<code>ss -s</code>).<br><br>Extract the key network USE metrics and write these exact 4 lines to <code>ket-qua.txt</code>:</p><pre>IFACE_CHINH=&lt;interface_name&gt;\nIFACE_ROT_GOI=&lt;interface_name&gt;\nLISTEN_OVERFLOWS=&lt;integer&gt;\nTCP_ESTAB=&lt;integer&gt;</pre><p>Rules:<br>- <code>IFACE_CHINH</code>: the interface (from <code>Average:</code> lines in <code>sar-dev.txt</code>, skipping <code>IFACE</code> and <code>lo</code>) with the highest real throughput <code>rxkB/s + txkB/s</code> (column 5 + column 6). Do <b>not</b> trust <code>%ifutil</code>, as virtual <code>veth</code> interfaces can report nonsensical values above 100%.<br>- <code>IFACE_ROT_GOI</code>: the interface (from <code>Average:</code> lines in <code>sar-edev.txt</code>) with <code>rxdrop/s + txdrop/s</code> (column 6 + column 7) greater than <code>0</code>.<br>- <code>LISTEN_OVERFLOWS</code>: the value in column 2 of the <code>TcpExtListenOverflows</code> line in <code>nstat.txt</code>.<br>- <code>TCP_ESTAB</code>: the <code>estab</code> count on the <code>TCP:</code> summary line in <code>ss-s.txt</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ web proxy gặp hiện tượng khách gọi API bị chậm và đôi lúc đứt kết nối. Đồng nghiệp đã lưu kết quả các lệnh mạng vào 4 tệp: <code>sar-dev.txt</code> (<code>sar -n DEV</code>), <code>sar-edev.txt</code> (<code>sar -n EDEV</code>), <code>nstat.txt</code> (<code>nstat -az</code>) và <code>ss-s.txt</code> (<code>ss -s</code>).<br><br>Hãy trích các chỉ số USE quan trọng nhất cho mạng và ghi đúng 4 dòng sau vào tệp <code>ket-qua.txt</code>:</p><pre>IFACE_CHINH=&lt;ten_giao_dien&gt;\nIFACE_ROT_GOI=&lt;ten_giao_dien&gt;\nLISTEN_OVERFLOWS=&lt;so_nguyen&gt;\nTCP_ESTAB=&lt;so_nguyen&gt;</pre><p>Quy tắc:<br>- <code>IFACE_CHINH</code>: giao diện mạng (ở các dòng <code>Average:</code> của <code>sar-dev.txt</code>, bỏ qua <code>IFACE</code> và <code>lo</code>) có tổng lưu lượng thực <code>rxkB/s + txkB/s</code> (cột 5 + cột 6) cao nhất. <b>Không</b> dựa vào <code>%ifutil</code> vì giao diện ảo <code>veth</code> có thể báo số phần trăm vô nghĩa trên 100%.<br>- <code>IFACE_ROT_GOI</code>: giao diện (ở dòng <code>Average:</code> của <code>sar-edev.txt</code>) có tổng gói bị rớt <code>rxdrop/s + txdrop/s</code> (cột 6 + cột 7) lớn hơn <code>0</code>.<br>- <code>LISTEN_OVERFLOWS</code>: số ở cột 2 của dòng <code>TcpExtListenOverflows</code> trong <code>nstat.txt</code>.<br>- <code>TCP_ESTAB</code>: số kết nối <code>estab</code> nằm trong dòng <code>TCP:</code> của <code>ss-s.txt</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Exclude loopback and compare combined traffic rates.|||Trong `sar-dev.txt`, `$5` là `rxkB/s`, `$6` là `txkB/s`. Bạn tính tổng `($5 + $6)` với `awk`, sắp giảm dần theo số rồi lấy tên giao diện ở dòng đầu.",
+        "Extract the value following estab rather than the total TCP count.|||Trong `ss-s.txt`, dòng `TCP:` có dạng `TCP: 1820 (estab 1420, closed ...)`. Hãy lấy đúng con số ngay sau chữ `estab` (bỏ dấu phẩy đi kèm), đừng lấy nhầm số tổng `1820`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-142-audit-network-health-from-sar-nstat.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > sar-dev.txt\nLinux 6.8.0-45-generic (web-proxy) \t2026-09-28 \t_x86_64_\t(8 CPU)\n\n16:00:01        IFACE   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil\n16:00:02           lo    420.00    420.00     84.00     84.00      0.00      0.00      0.00      0.00\n16:00:02        veth0  12500.00  18400.00   4200.00  38100.00      0.00      0.00      0.00    412.50\n16:00:02         eth0  48200.00  51300.00  95400.00 184600.00      0.00      0.00      0.00     22.40\n\nAverage:        IFACE   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil\nAverage:           lo    420.00    420.00     84.00     84.00      0.00      0.00      0.00      0.00\nAverage:        veth0  12500.00  18400.00   4200.00  38100.00      0.00      0.00      0.00    412.50\nAverage:         eth0  48200.00  51300.00  95400.00 184600.00      0.00      0.00      0.00     22.40\nEOF\n\ncat <<'EOF' > sar-edev.txt\nLinux 6.8.0-45-generic (web-proxy) \t2026-09-28 \t_x86_64_\t(8 CPU)\n\nAverage:        IFACE   rxerr/s   txerr/s    coll/s  rxdrop/s  txdrop/s  txcarr/s  rxfram/s  rxfifo/s  txfifo/s\nAverage:           lo      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00\nAverage:        veth0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00\nAverage:         eth0      0.00      0.00      0.00     18.50      2.00      0.00      0.00      0.00      0.00\nEOF\n\ncat <<'EOF' > nstat.txt\n#kernel\nTcpRetransSegs                  428                0.0\nTcpExtListenOverflows           19                 0.0\nTcpExtListenDrops               19                 0.0\nEOF\n\ncat <<'EOF' > ss-s.txt\nTotal: 1940\nTCP:   1820 (estab 1420, closed 310, orphaned 4, timewait 295)\n\nTransport Total     IP        IPv6\nRAW       0         0         0\nUDP       14        10        4\nTCP       1510      1490      20\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-142-audit-network-health-from-sar-nstat.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  printf 'Chưa thấy tệp ket-qua.txt.\\n'\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 4 ]; then\n  printf 'Tệp ket-qua.txt phải có đúng 4 dòng (hiện có %s dòng).\\n' \"$so_dong\"\n  exit 1\nfi\n\nloi=0\nv_chinh=$(awk -F= '$1 == \"IFACE_CHINH\" { print $2 }' ket-qua.txt | tr -d ' \\t\\r')\nv_rot=$(awk -F= '$1 == \"IFACE_ROT_GOI\" { print $2 }' ket-qua.txt | tr -d ' \\t\\r')\nv_ovf=$(awk -F= '$1 == \"LISTEN_OVERFLOWS\" { print $2 }' ket-qua.txt | tr -d ' \\t\\r')\nv_estab=$(awk -F= '$1 == \"TCP_ESTAB\" { print $2 }' ket-qua.txt | tr -d ' \\t\\r')\n\nif [ \"$v_chinh\" = \"veth0\" ]; then\n  printf 'IFACE_CHINH chưa đúng: không nên tin %%ifutil trên giao diện ảo, hãy so tổng rxkB/s + txkB/s.\\n'\n  loi=1\nelif [ \"$v_chinh\" != \"eth0\" ]; then\n  printf 'Giá trị IFACE_CHINH chưa đúng.\\n'\n  loi=1\nfi\n\nif [ \"$v_rot\" != \"eth0\" ]; then\n  printf 'Giá trị IFACE_ROT_GOI chưa đúng.\\n'\n  loi=1\nfi\n\nif [ \"$v_ovf\" != \"19\" ]; then\n  printf 'Giá trị LISTEN_OVERFLOWS chưa đúng.\\n'\n  loi=1\nfi\n\nif [ \"$v_estab\" = \"1820\" ]; then\n  printf 'TCP_ESTAB đang lấy nhầm tổng số socket TCP thay vì giá trị đứng sau estab.\\n'\n  loi=1\nelif [ \"$v_estab\" != \"1420\" ]; then\n  printf 'Giá trị TCP_ESTAB chưa đúng.\\n'\n  loi=1\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Giao diện có tổng lưu lượng thực (rxkB/s + txkB/s) lớn nhất, không tin %ifutil\niface_chinh=$(awk '$1 == \"Average:\" && $2 != \"IFACE\" && $2 != \"lo\" { print ($5 + $6), $2 }' sar-dev.txt \\\n  | sort -k1,1nr | head -n 1 | awk '{ print $2 }')\n\n# Giao diện có gói bị rớt (rxdrop/s + txdrop/s > 0)\niface_rot=$(awk '$1 == \"Average:\" && $2 != \"IFACE\" && ($6 + $7) > 0 { print $2 }' sar-edev.txt | head -n 1)\n\n# Số lần tràn hàng chờ accept\noverflows=$(awk '$1 == \"TcpExtListenOverflows\" { print $2 }' nstat.txt)\n\n# Số kết nối TCP đang estab (bỏ dấu phẩy)\nestab=$(awk '/^TCP:/ {\n  for (i = 1; i <= NF; i++) {\n    if ($i == \"(estab\" || $i == \"estab\") {\n      gsub(/[^0-9]/, \"\", $(i + 1))\n      print $(i + 1)\n    }\n  }\n}' ss-s.txt)\n\nprintf 'IFACE_CHINH=%s\\nIFACE_ROT_GOI=%s\\nLISTEN_OVERFLOWS=%s\\nTCP_ESTAB=%s\\n' \\\n  \"$iface_chinh\" \"$iface_rot\" \"$overflows\" \"$estab\" > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Traffic volume identifies the main interface. Connection and retransmission figures describe different aspects of network health.</p><pre>iface_chinh=$(awk '$1 == \"Average:\" &amp;&amp; $2 != \"IFACE\" &amp;&amp; $2 != \"lo\" { print ($5 + $6), $2 }' sar-dev.txt \\\n  | sort -k1,1nr | head -n 1 | awk '{ print $2 }')\n\niface_rot=$(awk '$1 == \"Average:\" &amp;&amp; $2 != \"IFACE\" &amp;&amp; ($6 + $7) &gt; 0 { print $2 }' sar-edev.txt | head -n 1)\n\noverflows=$(awk '$1 == \"TcpExtListenOverflows\" { print $2 }' nstat.txt)\n\nestab=$(awk '/^TCP:/ {\n  for (i = 1; i &lt;= NF; i++) {\n    if ($i == \"(estab\" || $i == \"estab\") {\n      gsub(/[^0-9]/, \"\", $(i + 1))\n      print $(i + 1)\n    }\n  }\n}' ss-s.txt)\n\nprintf 'IFACE_CHINH=%s\\nIFACE_ROT_GOI=%s\\nLISTEN_OVERFLOWS=%s\\nTCP_ESTAB=%s\\n' \\\n  \"$iface_chinh\" \"$iface_rot\" \"$overflows\" \"$estab\" &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trên máy ảo và container, giao diện ảo <code>veth</code> khai báo tốc độ danh định không đúng thực tế khiến <code>%ifutil</code> vọt lên 412.50% dù lưu lượng thật thua xa <code>eth0</code> (42,300 kB/s so với 280,000 kB/s). Khi đánh giá mạng theo USE, luôn đọc lưu lượng tuyệt đối (<code>rxkB/s</code>, <code>txkB/s</code>), gói rớt (<code>sar -n EDEV</code>), kết nối bị từ chối do hàng chờ đầy (<code>TcpExtListenOverflows</code>) và số kết nối <code>estab</code> thực sự từ <code>ss -s</code>.</p><pre># Giao diện có tổng lưu lượng thực (rxkB/s + txkB/s) lớn nhất, không tin %ifutil\niface_chinh=$(awk '$1 == \"Average:\" &amp;&amp; $2 != \"IFACE\" &amp;&amp; $2 != \"lo\" { print ($5 + $6), $2 }' sar-dev.txt \\\n  | sort -k1,1nr | head -n 1 | awk '{ print $2 }')\n\n# Giao diện có gói bị rớt (rxdrop/s + txdrop/s &gt; 0)\niface_rot=$(awk '$1 == \"Average:\" &amp;&amp; $2 != \"IFACE\" &amp;&amp; ($6 + $7) &gt; 0 { print $2 }' sar-edev.txt | head -n 1)\n\n# Số lần tràn hàng chờ accept\noverflows=$(awk '$1 == \"TcpExtListenOverflows\" { print $2 }' nstat.txt)\n\n# Số kết nối TCP đang estab (bỏ dấu phẩy)\nestab=$(awk '/^TCP:/ {\n  for (i = 1; i &lt;= NF; i++) {\n    if ($i == \"(estab\" || $i == \"estab\") {\n      gsub(/[^0-9]/, \"\", $(i + 1))\n      print $(i + 1)\n    }\n  }\n}' ss-s.txt)\n\nprintf 'IFACE_CHINH=%s\\nIFACE_ROT_GOI=%s\\nLISTEN_OVERFLOWS=%s\\nTCP_ESTAB=%s\\n' \\\n  \"$iface_chinh\" \"$iface_rot\" \"$overflows\" \"$estab\" &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.2 Disk latency ranking",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "awk",
+        "sort",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-14-2-hieu-nang"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'Device w_await aqu-sz %%util\\nnvme0n1 0.20 1.10 98.50\\nsdb 42.00 12.40 85.00\\nsdc 110.00 24.00 72.00\\n' \\\n  | awk 'NR &gt; 1 &amp;&amp; ($2 + 0) &gt; 20 { print $1, $2 }' \\\n  | sort -k2,2nr</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'Device w_await aqu-sz %%util\\nnvme0n1 0.20 1.10 98.50\\nsdb 42.00 12.40 85.00\\nsdc 110.00 24.00 72.00\\n' \\\n  | awk 'NR &gt; 1 &amp;&amp; ($2 + 0) &gt; 20 { print $1, $2 }' \\\n  | sort -k2,2nr</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 14.2 Disk latency ranking\n\nAnswer in the answer panel (no code needed).\n\n1. The command below filters disks with high write latency from iostat -xz-style output and sorts them descending. What is the output?Đoạn lệnh sau lọc các đĩa bị độ trễ ghi cao từ đầu ra kiểu iostat -xz và sắp xếp giảm dần. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nsdc 110.00\nsdb 42.00\n\nThe filter uses latency rather than utilization. Sorting the surviving values numerically puts the slowest disk first.\n\nCột `$2` là `w_await` (không phải `%util`). Vì `nvme0n1` có `w_await = 0.20` nên bị loại dù `%util` lên tới 98.50%. Hai thiết bị còn lại (`sdb 42.00` và `sdc 110.00`) được sắp xếp theo **giá trị số** giảm dần bằng `sort -k2,2nr`, nên `110.00` đứng trước `42.00`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>sdc 110.00\nsdb 42.00</pre><p>The filter uses latency rather than utilization. Sorting the surviving values numerically puts the slowest disk first.</p>",
+      "solutionExplanationHtmlVi": "<pre>sdc 110.00\nsdb 42.00</pre><p>Cột <code>$2</code> là <code>w_await</code> (không phải <code>%util</code>). Vì <code>nvme0n1</code> có <code>w_await = 0.20</code> nên bị loại dù <code>%util</code> lên tới 98.50%. Hai thiết bị còn lại (<code>sdb 42.00</code> và <code>sdc 110.00</code>) được sắp xếp theo <b>giá trị số</b> giảm dần bằng <code>sort -k2,2nr</code>, nên <code>110.00</code> đứng trước <code>42.00</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The command below filters disks with high write latency from <code>iostat -xz</code>-style output and sorts them descending. What is the output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau lọc các đĩa bị độ trễ ghi cao từ đầu ra kiểu <code>iostat -xz</code> và sắp xếp giảm dần. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>nvme0n1 98.50\nsdb 85.00\nsdc 72.00</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>sdb 42.00\nsdc 110.00</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>sdc 110.00\nsdb 42.00</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>sdc 110.00\nsdb 42.00\nnvme0n1 0.20</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The filter uses latency rather than utilization. Sorting the surviving values numerically puts the slowest disk first.</p><p><i>VI: Cột <code>$2</code> là <code>w_await</code> (không phải <code>%util</code>). Vì <code>nvme0n1</code> có <code>w_await = 0.20</code> nên bị loại dù <code>%util</code> lên tới 98.50%. Hai thiết bị còn lại (<code>sdb 42.00</code> và <code>sdc 110.00</code>) được sắp xếp theo <b>giá trị số</b> giảm dần bằng <code>sort -k2,2nr</code>, nên <code>110.00</code> đứng trước <code>42.00</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 14.2 Write a full 4-resource USE triage script",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "printf"
+      ],
+      "prerequisites": [
+        "lnx-14-2-hieu-nang"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The night before the LabFlow demo, the booking API \"gets slow at random.\" Your team wants a reusable script to sweep all 4 resources (<b>CPU, Memory, Disk, Network</b>) with the USE method on any incident snapshot directory.<br><br>Write an executable script <code>bai.sh</code> (<code>chmod +x bai.sh</code>) that takes <b>1 argument</b>, the snapshot directory path:</p><pre>./bai.sh &lt;incident_dir&gt;</pre><p>If the argument is missing or not an existing directory, print an error to <code>stderr</code> and exit non-zero.<br><br>Every incident directory contains 7 files: <code>psi-cpu.txt</code>, <code>mpstat.txt</code>, <code>free.txt</code>, <code>vmstat.txt</code>, <code>iostat.txt</code>, <code>nstat.txt</code>, and <code>kernel.log</code> (<code>kernel.log</code> may be <b>empty</b>, and the directory name may contain <b>spaces</b>).<br><br>Print exactly 5 lines to <code>stdout</code> (each resource is either <code>OK</code> or <code>CANH_BAO</code>):</p><pre>CPU=&lt;OK|CANH_BAO&gt;\nMEM=&lt;OK|CANH_BAO&gt;\nDISK=&lt;OK|CANH_BAO&gt;\nNET=&lt;OK|CANH_BAO&gt;\nTONG_CANH_BAO=&lt;integer_0_to_4&gt;</pre><p>A resource is marked <code>CANH_BAO</code> if <b>at least one</b> condition holds:<br>1. <b>CPU</b>:<br>   - <code>some avg10</code> in <code>psi-cpu.txt</code> &gt; <code>10.0</code>, <b>or</b><br>   - Any individual core (<code>Average:</code> lines, skipping <code>all</code> and <code>CPU</code>) in <code>mpstat.txt</code> has <code>%idle</code> (col 12) &lt; <code>5.0</code> or <code>%steal</code> (col 9) &gt; <code>5.0</code>.<br>2. <b>MEM</b>:<br>   - <code>available / total</code> (col 7 / col 2 on the <code>Mem:</code> line of <code>free.txt</code>) &lt; <code>0.15</code> (do <b>not</b> use the <code>free</code> column), <b>or</b><br>   - Any sample in <code>vmstat.txt</code> (skipping the first 3 lines) has <code>si</code> (col 7) &gt; <code>0</code> or <code>so</code> (col 8) &gt; <code>0</code>, <b>or</b><br>   - <code>kernel.log</code> contains <code>Out of memory</code> or <code>Killed process</code> (case-insensitive).<br>3. <b>DISK</b>:<br>   - Any device in <code>iostat.txt</code> (from line 4 onward) has <code>w_await</code> (col 7) &gt; <code>20.0</code> <b>and</b> <code>aqu-sz</code> (col 8) &gt; <code>5.0</code> (do <b>not</b> use <code>%util</code>), <b>or</b><br>   - <code>kernel.log</code> contains <code>i/o error</code> (case-insensitive).<br>4. <b>NET</b>:<br>   - <code>TcpExtListenOverflows</code> &gt; <code>0</code> or <code>TcpRetransSegs</code> &gt; <code>100</code> in <code>nstat.txt</code>.<br><br>A sample directory <code>su-co-labflow</code> is ready for testing with <code>./bai.sh su-co-labflow</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đêm trước buổi demo đồ án LabFlow, hệ thống đặt lịch \"lâu lâu lại chậm\". Nhóm muốn có một script tái sử dụng được để quét nhanh cả 4 tài nguyên (<b>CPU, Bộ nhớ, Đĩa, Mạng</b>) theo phương pháp USE trên bất kỳ thư mục ảnh chụp sự cố nào.<br><br>Hãy viết script <code>bai.sh</code> (nhớ cấp quyền thực thi <code>chmod +x bai.sh</code>) nhận <b>1 tham số</b> là đường dẫn thư mục ảnh chụp sự cố:</p><pre>./bai.sh &lt;thu_muc_su_co&gt;</pre><p>Nếu thiếu tham số hoặc <code>&lt;thu_muc_su_co&gt;</code> không phải thư mục tồn tại, in thông báo lỗi ra <code>stderr</code> và thoát với mã khác <code>0</code>.<br><br>Trong mỗi thư mục sự cố luôn có 7 tệp: <code>psi-cpu.txt</code>, <code>mpstat.txt</code>, <code>free.txt</code>, <code>vmstat.txt</code>, <code>iostat.txt</code>, <code>nstat.txt</code>, <code>kernel.log</code> (riêng <code>kernel.log</code> có thể <b>rỗng</b>, và tên thư mục có thể chứa <b>dấu cách</b>).<br><br>Script phải in ra <code>stdout</code> đúng 5 dòng sau (mỗi tài nguyên mang giá trị <code>OK</code> hoặc <code>CANH_BAO</code>):</p><pre>CPU=&lt;OK|CANH_BAO&gt;\nMEM=&lt;OK|CANH_BAO&gt;\nDISK=&lt;OK|CANH_BAO&gt;\nNET=&lt;OK|CANH_BAO&gt;\nTONG_CANH_BAO=&lt;so_nguyen_0_den_4&gt;</pre><p>Ngưỡng đánh dấu <code>CANH_BAO</code> cho từng tài nguyên (chỉ cần thoả <b>ít nhất một</b> điều kiện):<br>1. <b>CPU</b>:<br>   - <code>some avg10</code> trong <code>psi-cpu.txt</code> lớn hơn <code>10.0</code>, <b>hoặc</b><br>   - Có lõi đơn lẻ (dòng <code>Average:</code>, bỏ <code>all</code> và <code>CPU</code>) trong <code>mpstat.txt</code> có <code>%idle</code> (cột 12) &lt; <code>5.0</code> hoặc <code>%steal</code> (cột 9) &gt; <code>5.0</code>.<br>2. <b>MEM</b>:<br>   - Tỉ lệ <code>available / total</code> (cột 7 chia cột 2 ở dòng <code>Mem:</code> trong <code>free.txt</code>) &lt; <code>0.15</code> (<b>không</b> dùng cột <code>free</code>), <b>hoặc</b><br>   - Trong <code>vmstat.txt</code> (bỏ 3 dòng đầu) có giây nào đó mà <code>si</code> (cột 7) &gt; <code>0</code> hoặc <code>so</code> (cột 8) &gt; <code>0</code>, <b>hoặc</b><br>   - <code>kernel.log</code> có dòng chứa <code>Out of memory</code> hoặc <code>Killed process</code> (không phân biệt hoa thường).<br>3. <b>DISK</b>:<br>   - Trong <code>iostat.txt</code> (từ dòng 4 trở đi) có thiết bị với <code>w_await</code> (cột 7) &gt; <code>20.0</code> <b>và</b> <code>aqu-sz</code> (cột 8) &gt; <code>5.0</code> (<b>không</b> xét <code>%util</code>), <b>hoặc</b><br>   - <code>kernel.log</code> có dòng chứa <code>i/o error</code> (không phân biệt hoa thường).<br>4. <b>NET</b>:<br>   - <code>TcpExtListenOverflows</code> &gt; <code>0</code> hoặc <code>TcpRetransSegs</code> &gt; <code>100</code> trong <code>nstat.txt</code>.<br><br>Thư mục mẫu <code>su-co-labflow</code> đã được chuẩn bị sẵn để bạn chạy thử <code>./bai.sh su-co-labflow</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read each resource snapshot independently.|||Luôn bọc `\"$dir/ten-tep\"` trong dấu nháy kép để không vỡ khi tên thư mục có dấu cách. Nếu bật `set -euo pipefail`, đặt `grep` và `awk` kiểm tra điều kiện trực tiếp trong `if ...; then` để tệp `kernel.log` rỗng không làm script dừng sớm.",
+        "Extract avg10 from the pressure record and skip the initial vmstat average.|||Trong `psi-cpu.txt`, bạn có thể tìm từ bắt đầu bằng `avg10=` trên dòng `some` rồi cắt bằng `substr($i, 7) + 0`. Nhớ dùng `NR > 3` khi kiểm tra `si`/`so` trong `vmstat.txt` để bỏ qua dòng trung bình từ lúc khởi động."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-142-write-a-full-4-resource-use-triage-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p su-co-labflow\n\ncat <<'EOF' > su-co-labflow/psi-cpu.txt\nsome avg10=28.40 avg60=7.10 avg300=2.20 total=509912285\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\nEOF\n\ncat <<'EOF' > su-co-labflow/mpstat.txt\nLinux 6.8.0-45-generic (labflow-01) \t2026-09-28 \t_x86_64_\t(4 CPU)\n\nAverage:     CPU    %usr   %nice    %sys %iowait    %irq   %soft  %steal  %guest  %gnice   %idle\nAverage:     all   18.50    0.00    1.25    0.25    0.00    0.25    2.12    0.00    0.00   77.63\nAverage:       0   12.00    0.00    1.00    0.00    0.00    0.50    0.00    0.00    0.00   86.50\nAverage:       1   15.00    0.00    1.00    0.50    0.00    0.00    0.00    0.00    0.00   83.50\nAverage:       2   35.00    0.00    2.00    0.50    0.00    0.50    8.50    0.00    0.00   53.50\nAverage:       3   12.00    0.00    1.00    0.00    0.00    0.00    0.00    0.00    0.00   87.00\nEOF\n\ncat <<'EOF' > su-co-labflow/free.txt\n               total        used        free      shared  buff/cache   available\nMem:            7934        2414         320          80        5100        5420\nSwap:           1023         120         903\nEOF\n\ncat <<'EOF' > su-co-labflow/vmstat.txt\nprocs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu\n 1  0  12288 327680 169138 287487    5    3    75   327 1148  980  2  1 97  0  0  0\n 6  0  12288 327680 169140 287500    0    0     0    12 2200 1800 45  4 51  0  0  0\n 8  0  12288 327680 169140 287500    0    0     0     0 2400 1900 50  5 45  0  0  0\nEOF\n\ncat <<'EOF' > su-co-labflow/iostat.txt\nLinux 6.8.0-45-generic (labflow-01) \t2026-09-28 \t_x86_64_\t(4 CPU)\n\nDevice            r/s     rkB/s   r_await       w/s     wkB/s   w_await  aqu-sz  %util\nnvme0n1         10.00    160.00      0.18  32000.00 128000.00      0.30    1.20  96.00\nEOF\n\ncat <<'EOF' > su-co-labflow/nstat.txt\n#kernel\nTcpRetransSegs                  45                 0.0\nTcpExtListenOverflows           12                 0.0\nEOF\n\ncat <<'EOF' > su-co-labflow/kernel.log\nSep 28 21:00:01 labflow-01 kernel: systemd[1]: Started LabFlow API.\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-142-write-a-full-4-resource-use-triage-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  printf 'Chưa thấy tệp bai.sh.\\n'\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  printf 'Tệp bai.sh chưa có quyền thực thi (cần chmod +x bai.sh).\\n'\n  exit 1\nfi\n\ntmp_dir=\".kiem_use_$$\"\ntrap 'rm -rf \"$tmp_dir\"' EXIT\nmkdir -p \"$tmp_dir/su co kho 2\" \"$tmp_dir/su co oom\"\n\n# Ca 1: thiếu tham số và thư mục không tồn tại phải thoát khác 0\nif ./bai.sh >/dev/null 2>&1; then\n  printf 'Script phải thoát khác 0 khi gọi mà thiếu tham số thư mục.\\n'\n  exit 1\nfi\nif ./bai.sh \"$tmp_dir/khong-ton-tai\" >/dev/null 2>&1; then\n  printf 'Script phải thoát khác 0 khi truyền thư mục không tồn tại.\\n'\n  exit 1\nfi\n\n# Ca 2: dữ liệu mặc định su-co-labflow (có bẫy free thấp, boot si/so, SSD %util cao)\nkq1=$(./bai.sh su-co-labflow 2>/dev/null)\nrc1=$?\nif [ \"$rc1\" -ne 0 ]; then\n  printf 'Chạy ./bai.sh su-co-labflow bị lỗi thoát khác 0.\\n'\n  exit 1\nfi\nmong1=$(printf 'CPU=CANH_BAO\\nMEM=OK\\nDISK=OK\\nNET=CANH_BAO\\nTONG_CANH_BAO=2')\nif [ \"$kq1\" != \"$mong1\" ]; then\n  printf 'Kết quả trên su-co-labflow chưa đúng; kiểm tra lại bẫy cột available (free -m), dòng đầu vmstat và %%util trên NVMe.\\n'\n  exit 1\nfi\n\n# Ca 3: tên thư mục có dấu cách + kernel.log rỗng + lỗi MEM và DISK thật\ncat <<'EOF' > \"$tmp_dir/su co kho 2/psi-cpu.txt\"\nsome avg10=0.40 avg60=0.20 avg300=0.10 total=1000\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\nEOF\ncat <<'EOF' > \"$tmp_dir/su co kho 2/mpstat.txt\"\nLinux 6.8.0-45-generic (srv-02) \t2026-09-28 \t_x86_64_\t(4 CPU)\n\nAverage:     CPU    %usr   %nice    %sys %iowait    %irq   %soft  %steal  %guest  %gnice   %idle\nAverage:     all    8.00    0.00    1.00    0.00    0.00    0.00    0.00    0.00    0.00   91.00\nAverage:       0   10.00    0.00    1.00    0.00    0.00    0.00    0.00    0.00    0.00   89.00\nAverage:       1    6.00    0.00    1.00    0.00    0.00    0.00    0.00    0.00    0.00   93.00\nEOF\ncat <<'EOF' > \"$tmp_dir/su co kho 2/free.txt\"\n               total        used        free      shared  buff/cache   available\nMem:            4096        3486         120          50         490         410\nSwap:           1024         200         824\nEOF\ncat <<'EOF' > \"$tmp_dir/su co kho 2/vmstat.txt\"\nprocs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu\n 1  0      0 122880  40000 100000    0    0     0     0  500  400  5  1 94  0  0  0\n 1  0      0 122880  40000 100000    0    0     0     0  500  400  5  1 94  0  0  0\nEOF\ncat <<'EOF' > \"$tmp_dir/su co kho 2/iostat.txt\"\nLinux 6.8.0-45-generic (srv-02) \t2026-09-28 \t_x86_64_\t(4 CPU)\n\nDevice            r/s     rkB/s   r_await       w/s     wkB/s   w_await  aqu-sz  %util\nsdb              1.00     16.00      3.00    500.00  80000.00     45.00   12.50  82.00\nEOF\ncat <<'EOF' > \"$tmp_dir/su co kho 2/nstat.txt\"\n#kernel\nTcpRetransSegs                  12                 0.0\nTcpExtListenOverflows           0                  0.0\nEOF\n: > \"$tmp_dir/su co kho 2/kernel.log\"\n\nkq2=$(./bai.sh \"$tmp_dir/su co kho 2\" 2>/dev/null)\nrc2=$?\nif [ \"$rc2\" -ne 0 ]; then\n  printf 'Script gặp lỗi khi tên thư mục có dấu cách hoặc tệp kernel.log rỗng.\\n'\n  exit 1\nfi\nmong2=$(printf 'CPU=OK\\nMEM=CANH_BAO\\nDISK=CANH_BAO\\nNET=OK\\nTONG_CANH_BAO=2')\nif [ \"$kq2\" != \"$mong2\" ]; then\n  printf 'Kết quả trên bộ dữ liệu kiểm thử thứ hai (thư mục có dấu cách, kernel.log rỗng) chưa đúng.\\n'\n  exit 1\nfi\n\n# Ca 4: lỗi OOM và I/O error chỉ xuất hiện trong kernel.log\ncp \"$tmp_dir/su co kho 2/psi-cpu.txt\" \"$tmp_dir/su co oom/\"\ncp \"$tmp_dir/su co kho 2/mpstat.txt\" \"$tmp_dir/su co oom/\"\ncp \"$tmp_dir/su co kho 2/vmstat.txt\" \"$tmp_dir/su co oom/\"\ncp \"$tmp_dir/su co kho 2/nstat.txt\" \"$tmp_dir/su co oom/\"\ncat <<'EOF' > \"$tmp_dir/su co oom/free.txt\"\n               total        used        free      shared  buff/cache   available\nMem:            4096        1000        1500          20        1596        2900\nEOF\ncat <<'EOF' > \"$tmp_dir/su co oom/iostat.txt\"\nLinux 6.8.0-45-generic (srv-03) \t2026-09-28 \t_x86_64_\t(4 CPU)\n\nDevice            r/s     rkB/s   r_await       w/s     wkB/s   w_await  aqu-sz  %util\nsda              2.00     32.00      1.00     10.00    160.00      1.50    0.10   5.00\nEOF\ncat <<'EOF' > \"$tmp_dir/su co oom/kernel.log\"\nSep 28 22:01:10 srv-03 kernel: Out of memory: Killed process 4412 (python3) total-vm:512000kB\nSep 28 22:01:12 srv-03 kernel: Buffer i/o error on dev sda, logical block 2048\nEOF\n\nkq3=$(./bai.sh \"$tmp_dir/su co oom\" 2>/dev/null)\nrc3=$?\nif [ \"$rc3\" -ne 0 ]; then\n  printf 'Script gặp lỗi khi kiểm tra các lỗi OOM và I/O trong kernel.log.\\n'\n  exit 1\nfi\nmong3=$(printf 'CPU=OK\\nMEM=CANH_BAO\\nDISK=CANH_BAO\\nNET=OK\\nTONG_CANH_BAO=2')\nif [ \"$kq3\" != \"$mong3\" ]; then\n  printf 'Script chưa bắt được lỗi OOM hoặc I/O error trong kernel.log.\\n'\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ $# -lt 1 ] || [ ! -d \"$1\" ]; then\n  printf 'Loi: can truyen vao mot thu muc su co hop le.\\n' >&2\n  exit 1\nfi\n\ndir=\"$1\"\n\n# 1. CPU: PSI some avg10 > 10.0 hoặc lõi đơn lẻ có %idle < 5.0 hoặc %steal > 5.0\ncpu_st=\"OK\"\nif awk '\n  $1 == \"some\" {\n    for (i = 2; i <= NF; i++) {\n      if (index($i, \"avg10=\") == 1 && (substr($i, 7) + 0) > 10.0) { found = 1 }\n    }\n  }\n  END { exit (found ? 0 : 1) }\n' \"$dir/psi-cpu.txt\"; then\n  cpu_st=\"CANH_BAO\"\nelif awk '\n  $1 == \"Average:\" && $2 ~ /^[0-9]+$/ {\n    if (($12 + 0) < 5.0 || ($9 + 0) > 5.0) { found = 1 }\n  }\n  END { exit (found ? 0 : 1) }\n' \"$dir/mpstat.txt\"; then\n  cpu_st=\"CANH_BAO\"\nfi\n\n# 2. MEM: available/total < 0.15, hoặc vmstat (bỏ 3 dòng đầu) có si/so > 0, hoặc OOM\nmem_st=\"OK\"\nif awk '\n  $1 == \"Mem:\" && ($2 + 0) > 0 {\n    if (($7 + 0) / ($2 + 0) < 0.15) { found = 1 }\n  }\n  END { exit (found ? 0 : 1) }\n' \"$dir/free.txt\"; then\n  mem_st=\"CANH_BAO\"\nelif awk '\n  NR > 3 && NF >= 8 {\n    if (($7 + 0) > 0 || ($8 + 0) > 0) { found = 1 }\n  }\n  END { exit (found ? 0 : 1) }\n' \"$dir/vmstat.txt\"; then\n  mem_st=\"CANH_BAO\"\nelif grep -qiE 'out of memory|killed process' \"$dir/kernel.log\"; then\n  mem_st=\"CANH_BAO\"\nfi\n\n# 3. DISK: iostat w_await > 20.0 và aqu-sz > 5.0 (không dùng %util), hoặc i/o error\ndisk_st=\"OK\"\nif awk '\n  NR > 3 && NF >= 9 {\n    if (($7 + 0) > 20.0 && ($8 + 0) > 5.0) { found = 1 }\n  }\n  END { exit (found ? 0 : 1) }\n' \"$dir/iostat.txt\"; then\n  disk_st=\"CANH_BAO\"\nelif grep -qi 'i/o error' \"$dir/kernel.log\"; then\n  disk_st=\"CANH_BAO\"\nfi\n\n# 4. NET: TcpExtListenOverflows > 0 hoặc TcpRetransSegs > 100\nnet_st=\"OK\"\nif awk '\n  $1 == \"TcpExtListenOverflows\" && ($2 + 0) > 0 { found = 1 }\n  $1 == \"TcpRetransSegs\" && ($2 + 0) > 100 { found = 1 }\n  END { exit (found ? 0 : 1) }\n' \"$dir/nstat.txt\"; then\n  net_st=\"CANH_BAO\"\nfi\n\ntong=0\nfor st in \"$cpu_st\" \"$mem_st\" \"$disk_st\" \"$net_st\"; do\n  if [ \"$st\" = \"CANH_BAO\" ]; then\n    tong=$((tong + 1))\n  fi\ndone\n\nprintf 'CPU=%s\\nMEM=%s\\nDISK=%s\\nNET=%s\\nTONG_CANH_BAO=%d\\n' \\\n  \"$cpu_st\" \"$mem_st\" \"$disk_st\" \"$net_st\" \"$tong\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Utilization, saturation and errors describe different conditions. Recent samples help distinguish current pressure from historical activity.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ $# -lt 1 ] || [ ! -d \"$1\" ]; then\n  printf 'Loi: can truyen vao mot thu muc su co hop le.\\n' &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\n\ncpu_st=\"OK\"\nif awk '\n  $1 == \"some\" {\n    for (i = 2; i &lt;= NF; i++) {\n      if (index($i, \"avg10=\") == 1 &amp;&amp; (substr($i, 7) + 0) &gt; 10.0) { found = 1 }\n    }\n  }\n  END { exit (found ? 0 : 1) }\n' \"$dir/psi-cpu.txt\"; then\n  cpu_st=\"CANH_BAO\"\nelif awk '\n  $1 == \"Average:\" &amp;&amp; $2 ~ /^[0-9]+$/ {\n    if (($12 + 0) &lt; 5.0 || ($9 + 0) &gt; 5.0) { found = 1 }\n  }\n  END { exit (found ? 0 : 1) }\n' \"$dir/mpstat.txt\"; then\n  cpu_st=\"CANH_BAO\"\nfi\n\nmem_st=\"OK\"\nif awk '\n  $1 == \"Mem:\" &amp;&amp; ($2 + 0) &gt; 0 {\n    if (($7 + 0) / ($2 + 0) &lt; 0.15) { found = 1 }\n  }\n  END { exit (found ? 0 : 1) }\n' \"$dir/free.txt\"; then\n  mem_st=\"CANH_BAO\"\nelif awk '\n  NR &gt; 3 &amp;&amp; NF &gt;= 8 {\n    if (($7 + 0) &gt; 0 || ($8 + 0) &gt; 0) { found = 1 }\n  }\n  END { exit (found ? 0 : 1) }\n' \"$dir/vmstat.txt\"; then\n  mem_st=\"CANH_BAO\"\nelif grep -qiE 'out of memory|killed process' \"$dir/kernel.log\"; then\n  mem_st=\"CANH_BAO\"\nfi\n\ndisk_st=\"OK\"\nif awk '\n  NR &gt; 3 &amp;&amp; NF &gt;= 9 {\n    if (($7 + 0) &gt; 20.0 &amp;&amp; ($8 + 0) &gt; 5.0) { found = 1 }\n  }\n  END { exit (found ? 0 : 1) }\n' \"$dir/iostat.txt\"; then\n  disk_st=\"CANH_BAO\"\nelif grep -qi 'i/o error' \"$dir/kernel.log\"; then\n  disk_st=\"CANH_BAO\"\nfi\n\nnet_st=\"OK\"\nif awk '\n  $1 == \"TcpExtListenOverflows\" &amp;&amp; ($2 + 0) &gt; 0 { found = 1 }\n  $1 == \"TcpRetransSegs\" &amp;&amp; ($2 + 0) &gt; 100 { found = 1 }\n  END { exit (found ? 0 : 1) }\n' \"$dir/nstat.txt\"; then\n  net_st=\"CANH_BAO\"\nfi\n\ntong=0\nfor st in \"$cpu_st\" \"$mem_st\" \"$disk_st\" \"$net_st\"; do\n  if [ \"$st\" = \"CANH_BAO\" ]; then\n    tong=$((tong + 1))\n  fi\ndone\n\nprintf 'CPU=%s\\nMEM=%s\\nDISK=%s\\nNET=%s\\nTONG_CANH_BAO=%d\\n' \\\n  \"$cpu_st\" \"$mem_st\" \"$disk_st\" \"$net_st\" \"$tong\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script đi đủ cả 4 hàng của bảng USE (CPU, bộ nhớ, đĩa, mạng) và kiểm tra đủ ba chiều mức dùng (Utilization), mức bão hoà (Saturation) và lỗi (Errors). Những cái bẫy thực tế đã được xử lý: dùng cột <code>available</code> thay vì <code>free</code> của <code>free -m</code>, bỏ qua dòng trung bình từ lúc khởi động của <code>vmstat</code>, đánh giá đĩa theo <code>w_await</code> và <code>aqu-sz</code> thay vì <code>%util</code>, bọc <code>\"$dir/...\"</code> trong dấu nháy kép cho đường dẫn có dấu cách, và đặt <code>grep</code> trong <code>if</code>/<code>elif</code> để tệp <code>kernel.log</code> rỗng không làm gãy script khi bật <code>set -e</code>.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ $# -lt 1 ] || [ ! -d \"$1\" ]; then\n  printf 'Loi: can truyen vao mot thu muc su co hop le.\\n' &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\n\n# 1. CPU: PSI some avg10 &gt; 10.0 hoặc lõi đơn lẻ có %idle &lt; 5.0 hoặc %steal &gt; 5.0\ncpu_st=\"OK\"\nif awk '\n  $1 == \"some\" {\n    for (i = 2; i &lt;= NF; i++) {\n      if (index($i, \"avg10=\") == 1 &amp;&amp; (substr($i, 7) + 0) &gt; 10.0) { found = 1 }\n    }\n  }\n  END { exit (found ? 0 : 1) }\n' \"$dir/psi-cpu.txt\"; then\n  cpu_st=\"CANH_BAO\"\nelif awk '\n  $1 == \"Average:\" &amp;&amp; $2 ~ /^[0-9]+$/ {\n    if (($12 + 0) &lt; 5.0 || ($9 + 0) &gt; 5.0) { found = 1 }\n  }\n  END { exit (found ? 0 : 1) }\n' \"$dir/mpstat.txt\"; then\n  cpu_st=\"CANH_BAO\"\nfi\n\n# 2. MEM: available/total &lt; 0.15, hoặc vmstat (bỏ 3 dòng đầu) có si/so &gt; 0, hoặc OOM\nmem_st=\"OK\"\nif awk '\n  $1 == \"Mem:\" &amp;&amp; ($2 + 0) &gt; 0 {\n    if (($7 + 0) / ($2 + 0) &lt; 0.15) { found = 1 }\n  }\n  END { exit (found ? 0 : 1) }\n' \"$dir/free.txt\"; then\n  mem_st=\"CANH_BAO\"\nelif awk '\n  NR &gt; 3 &amp;&amp; NF &gt;= 8 {\n    if (($7 + 0) &gt; 0 || ($8 + 0) &gt; 0) { found = 1 }\n  }\n  END { exit (found ? 0 : 1) }\n' \"$dir/vmstat.txt\"; then\n  mem_st=\"CANH_BAO\"\nelif grep -qiE 'out of memory|killed process' \"$dir/kernel.log\"; then\n  mem_st=\"CANH_BAO\"\nfi\n\n# 3. DISK: iostat w_await &gt; 20.0 và aqu-sz &gt; 5.0 (không dùng %util), hoặc i/o error\ndisk_st=\"OK\"\nif awk '\n  NR &gt; 3 &amp;&amp; NF &gt;= 9 {\n    if (($7 + 0) &gt; 20.0 &amp;&amp; ($8 + 0) &gt; 5.0) { found = 1 }\n  }\n  END { exit (found ? 0 : 1) }\n' \"$dir/iostat.txt\"; then\n  disk_st=\"CANH_BAO\"\nelif grep -qi 'i/o error' \"$dir/kernel.log\"; then\n  disk_st=\"CANH_BAO\"\nfi\n\n# 4. NET: TcpExtListenOverflows &gt; 0 hoặc TcpRetransSegs &gt; 100\nnet_st=\"OK\"\nif awk '\n  $1 == \"TcpExtListenOverflows\" &amp;&amp; ($2 + 0) &gt; 0 { found = 1 }\n  $1 == \"TcpRetransSegs\" &amp;&amp; ($2 + 0) &gt; 100 { found = 1 }\n  END { exit (found ? 0 : 1) }\n' \"$dir/nstat.txt\"; then\n  net_st=\"CANH_BAO\"\nfi\n\ntong=0\nfor st in \"$cpu_st\" \"$mem_st\" \"$disk_st\" \"$net_st\"; do\n  if [ \"$st\" = \"CANH_BAO\" ]; then\n    tong=$((tong + 1))\n  fi\ndone\n\nprintf 'CPU=%s\\nMEM=%s\\nDISK=%s\\nNET=%s\\nTONG_CANH_BAO=%d\\n' \\\n  \"$cpu_st\" \"$mem_st\" \"$disk_st\" \"$net_st\" \"$tong\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

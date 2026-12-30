@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-11-3-gia-co-may-chu",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-11-3-gia-co-may-chu"
+  },
+  "exercises": [
+    {
+      "title": "Linux 11.3 SSH configuration order",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "mkdir",
+        "printf",
+        "awk",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-11-3-gia-co-may-chu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p d\nprintf 'PasswordAuthentication yes\\n' &gt; d/50-cloud-init.conf\nprintf 'PasswordAuthentication no\\nPermitRootLogin no\\n' &gt; d/99-hardening.conf\nawk '!seen[$1]++ { print $1 \"=\" $2 }' d/*.conf</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p d\nprintf 'PasswordAuthentication yes\\n' &gt; d/50-cloud-init.conf\nprintf 'PasswordAuthentication no\\nPermitRootLogin no\\n' &gt; d/99-hardening.conf\nawk '!seen[$1]++ { print $1 \"=\" $2 }' d/*.conf</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 11.3 SSH configuration order\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below simulates how sshd reads sshd_config.d/*.conf (the first setting wins). What is the output?Đoạn lệnh sau mô phỏng cách sshd đọc thư mục sshd_config.d/*.conf (giá trị xuất hiện đầu tiên thắng). Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nPasswordAuthentication=yes\nPermitRootLogin=no\n\nThe first assignment for each key wins in this simulation. The earlier file supplies the password setting.\n\nShell khai triển `d/*.conf` theo thứ tự chữ cái nên `50-cloud-init.conf` được đọc trước `99-hardening.conf`. Biểu thức `!seen[$1]++` chỉ đúng ở lần đầu tiên gặp mỗi khoá: `PasswordAuthentication` lấy `yes` từ tệp `50-` và bỏ qua dòng `no` ở tệp `99-`, còn `PermitRootLogin` chưa từng xuất hiện nên vẫn lấy `no`. Đây chính là lý do cấu hình SSH phải đặt tên đầu số nhỏ (như `01-`) để đứng trước `50-cloud-init.conf`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>PasswordAuthentication=yes\nPermitRootLogin=no</pre><p>The first assignment for each key wins in this simulation. The earlier file supplies the password setting.</p>",
+      "solutionExplanationHtmlVi": "<pre>PasswordAuthentication=yes\nPermitRootLogin=no</pre><p>Shell khai triển <code>d/*.conf</code> theo thứ tự chữ cái nên <code>50-cloud-init.conf</code> được đọc trước <code>99-hardening.conf</code>. Biểu thức <code>!seen[$1]++</code> chỉ đúng ở lần đầu tiên gặp mỗi khoá: <code>PasswordAuthentication</code> lấy <code>yes</code> từ tệp <code>50-</code> và bỏ qua dòng <code>no</code> ở tệp <code>99-</code>, còn <code>PermitRootLogin</code> chưa từng xuất hiện nên vẫn lấy <code>no</code>. Đây chính là lý do cấu hình SSH phải đặt tên đầu số nhỏ (như <code>01-</code>) để đứng trước <code>50-cloud-init.conf</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below simulates how <code>sshd</code> reads <code>sshd_config.d/*.conf</code> (the first setting wins). What is the output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau mô phỏng cách <code>sshd</code> đọc thư mục <code>sshd_config.d/*.conf</code> (giá trị xuất hiện đầu tiên thắng). Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>PasswordAuthentication=no\nPermitRootLogin=no</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>PasswordAuthentication=yes</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>PasswordAuthentication=yes\nPasswordAuthentication=no\nPermitRootLogin=no</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>PasswordAuthentication=yes\nPermitRootLogin=no</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The first assignment for each key wins in this simulation. The earlier file supplies the password setting.</p><p><i>VI: Shell khai triển <code>d/*.conf</code> theo thứ tự chữ cái nên <code>50-cloud-init.conf</code> được đọc trước <code>99-hardening.conf</code>. Biểu thức <code>!seen[$1]++</code> chỉ đúng ở lần đầu tiên gặp mỗi khoá: <code>PasswordAuthentication</code> lấy <code>yes</code> từ tệp <code>50-</code> và bỏ qua dòng <code>no</code> ở tệp <code>99-</code>, còn <code>PermitRootLogin</code> chưa từng xuất hiện nên vẫn lấy <code>no</code>. Đây chính là lý do cấu hình SSH phải đặt tên đầu số nhỏ (như <code>01-</code>) để đứng trước <code>50-cloud-init.conf</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 11.3 Count failed SSH password attempts in logs",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "redirection",
+        "quoting",
+        "pattern matching"
+      ],
+      "prerequisites": [
+        "lnx-11-3-gia-co-may-chu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A web server has been exposed to the public internet for one hour. You exported the SSH service logs (from <code>journalctl -u ssh --since '1 hour ago'</code>) into <code>ssh-auth.log</code> in the current directory.<br><br>Count how many lines in <code>ssh-auth.log</code> contain <code>Failed password</code>, and write only that number to <code>ket-qua.txt</code>.<br><br>Example <code>ket-qua.txt</code> format (illustrative number):</p><pre>12</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Một máy chủ web vừa mở cổng ra Internet được một giờ. Bạn đã xuất log dịch vụ SSH (từ <code>journalctl -u ssh --since '1 hour ago'</code>) vào tệp <code>ssh-auth.log</code> trong thư mục hiện tại.<br><br>Hãy đếm xem có bao nhiêu dòng chứa chuỗi <code>Failed password</code> trong <code>ssh-auth.log</code>, rồi ghi duy nhất con số đó vào tệp <code>ket-qua.txt</code>.<br><br>Ví dụ nội dung <code>ket-qua.txt</code> (số chỉ là minh hoạ):</p><pre>12</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Match the exact failed-password phrase.|||Lệnh `grep -c` đếm trực tiếp số dòng khớp thay vì in nội dung các dòng đó.",
+        "Count matching lines with grep -c.|||Chạy `grep -c 'Failed password' ssh-auth.log > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-113-count-failed-ssh-password-attempts-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ssh-auth.log\nAug 22 17:10:01 web-1 sshd[9801]: Invalid user admin from 45.148.10.62 port 51200\nAug 22 17:10:02 web-1 sshd[9801]: Failed password for invalid user admin from 45.148.10.62 port 51200 ssh2\nAug 22 17:10:15 web-1 sshd[9812]: Failed password for root from 218.92.0.115 port 33180 ssh2\nAug 22 17:11:04 web-1 sshd[9825]: Invalid user postgres from 92.255.85.107 port 40022\nAug 22 17:11:05 web-1 sshd[9825]: Failed password for invalid user postgres from 92.255.85.107 port 40022 ssh2\nAug 22 17:11:40 web-1 sshd[9840]: Accepted publickey for deploy from 203.0.113.5 port 54012 ssh2\nAug 22 17:12:11 web-1 sshd[9851]: Failed password for root from 141.98.11.29 port 62112 ssh2\nAug 22 17:12:44 web-1 sshd[9863]: Invalid user oracle from 45.148.10.62 port 39900\nAug 22 17:12:45 web-1 sshd[9863]: Failed password for invalid user oracle from 45.148.10.62 port 39900 ssh2\nAug 22 17:13:02 web-1 sshd[9870]: Connection closed by authenticating user root 218.92.0.115 port 33199\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-113-count-failed-ssh-password-attempts-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Thiếu tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nval=$(tr -d ' \\t\\r\\n' < ket-qua.txt)\nif [ \"$lines\" -gt 1 ]; then\n  echo \"Tệp ket-qua.txt chỉ được chứa một dòng là số đếm.\"\n  err=1\nelif ! printf '%s\\n' \"$val\" | grep -qE '^[0-9]+$'; then\n  echo \"Nội dung ket-qua.txt phải là một số nguyên.\"\n  err=1\nelif [ \"$val\" != \"5\" ]; then\n  echo \"Số dòng khớp 'Failed password' trong ket-qua.txt chưa đúng.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng grep -c để đếm số dòng chứa 'Failed password' rồi chuyển hướng vào ket-qua.txt\ngrep -c 'Failed password' ssh-auth.log > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Counting only the relevant message excludes successful sessions and unrelated SSH events.</p><pre>grep -c 'Failed password' ssh-auth.log &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>grep -c 'Failed password' ssh-auth.log</code> trả về đúng số dòng khớp là <code>5</code> (cũng có thể dùng <code>grep 'Failed password' ssh-auth.log | wc -l</code>, nhưng <code>grep -c</code> gọn hơn và không có khoảng trắng đầu dòng trên macOS). Lỗi hay gặp là quên cờ <code>-c</code> khiến tệp kết quả chứa nguyên các dòng log, hoặc đếm luôn các dòng <code>Invalid user</code> và <code>Accepted publickey</code>.</p><pre># Dùng grep -c để đếm số dòng chứa 'Failed password' rồi chuyển hướng vào ket-qua.txt\ngrep -c 'Failed password' ssh-auth.log &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 11.3 Public listeners",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-11-3-gia-co-may-chu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'LISTEN 0 4096 0.0.0.0:22 0.0.0.0:* sshd\\nLISTEN 0 4096 127.0.0.1:5432 0.0.0.0:* postgres\\nLISTEN 0 4096 0.0.0.0:6379 0.0.0.0:* docker-proxy\\n' &gt; ss.txt\nawk '$4 ~ /^0\\.0\\.0\\.0:/ { print $4, $6 }' ss.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'LISTEN 0 4096 0.0.0.0:22 0.0.0.0:* sshd\\nLISTEN 0 4096 127.0.0.1:5432 0.0.0.0:* postgres\\nLISTEN 0 4096 0.0.0.0:6379 0.0.0.0:* docker-proxy\\n' &gt; ss.txt\nawk '$4 ~ /^0\\.0\\.0\\.0:/ { print $4, $6 }' ss.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 11.3 Public listeners\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below filters ss -tlnp-style output for services listening on the public 0.0.0.0 interface. What is the output?Đoạn lệnh sau lọc đầu ra dạng ss -tlnp để tìm các dịch vụ đang mở trên giao diện công khai 0.0.0.0. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n0.0.0.0:22 sshd\n0.0.0.0:6379 docker-proxy\n\nThe local wildcard test selects the SSH and Redis listeners. The database uses a loopback address.\n\nCột `$4` là địa chỉ cục bộ (`Local Address:Port`) còn cột `$6` là tên tiến trình. Chỉ hai dòng có `$4` bắt đầu bằng `0.0.0.0:` là `0.0.0.0:22` (`sshd`) và `0.0.0.0:6379` (`docker-proxy`). Dòng `127.0.0.1:5432` chỉ lắng nghe trên loopback nội bộ nên bị lọc bỏ, dù cột `$5` (`Peer Address`) của nó cũng là `0.0.0.0:*`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>0.0.0.0:22 sshd\n0.0.0.0:6379 docker-proxy</pre><p>The local wildcard test selects the SSH and Redis listeners. The database uses a loopback address.</p>",
+      "solutionExplanationHtmlVi": "<pre>0.0.0.0:22 sshd\n0.0.0.0:6379 docker-proxy</pre><p>Cột <code>$4</code> là địa chỉ cục bộ (<code>Local Address:Port</code>) còn cột <code>$6</code> là tên tiến trình. Chỉ hai dòng có <code>$4</code> bắt đầu bằng <code>0.0.0.0:</code> là <code>0.0.0.0:22</code> (<code>sshd</code>) và <code>0.0.0.0:6379</code> (<code>docker-proxy</code>). Dòng <code>127.0.0.1:5432</code> chỉ lắng nghe trên loopback nội bộ nên bị lọc bỏ, dù cột <code>$5</code> (<code>Peer Address</code>) của nó cũng là <code>0.0.0.0:*</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below filters <code>ss -tlnp</code>-style output for services listening on the public <code>0.0.0.0</code> interface. What is the output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau lọc đầu ra dạng <code>ss -tlnp</code> để tìm các dịch vụ đang mở trên giao diện công khai <code>0.0.0.0</code>. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>0.0.0.0:22 sshd\n127.0.0.1:5432 postgres\n0.0.0.0:6379 docker-proxy</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>0.0.0.0:22 0.0.0.0:*\n0.0.0.0:6379 0.0.0.0:*</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>127.0.0.1:5432 postgres</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>0.0.0.0:22 sshd\n0.0.0.0:6379 docker-proxy</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The local wildcard test selects the SSH and Redis listeners. The database uses a loopback address.</p><p><i>VI: Cột <code>$4</code> là địa chỉ cục bộ (<code>Local Address:Port</code>) còn cột <code>$6</code> là tên tiến trình. Chỉ hai dòng có <code>$4</code> bắt đầu bằng <code>0.0.0.0:</code> là <code>0.0.0.0:22</code> (<code>sshd</code>) và <code>0.0.0.0:6379</code> (<code>docker-proxy</code>). Dòng <code>127.0.0.1:5432</code> chỉ lắng nghe trên loopback nội bộ nên bị lọc bỏ, dù cột <code>$5</code> (<code>Peer Address</code>) của nó cũng là <code>0.0.0.0:*</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 11.3 Fix permissions on .ssh and authorized_keys",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "chmod",
+        "file permissions",
+        "SSH",
+        "Bash"
+      ],
+      "prerequisites": [
+        "lnx-11-3-gia-co-may-chu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On the photo storage server, the <code>deploy</code> account cannot log in with an SSH key even though the public key is in place. The server log reports: <code>Authentication refused: bad ownership or modes</code>.<br><br>The current directory contains a simulated <code>home/deploy/.ssh</code> directory and <code>home/deploy/.ssh/authorized_keys</code> file with overly broad permissions. Set the strict permissions required by <code>sshd</code>:<br>- <code>home/deploy/.ssh</code>: owner read, write, execute only (<code>700</code>).<br>- <code>home/deploy/.ssh/authorized_keys</code>: owner read and write only (<code>600</code>).<br><br>Do not modify the key content inside <code>authorized_keys</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên máy chủ lưu thư mục ảnh, tài khoản <code>deploy</code> không thể đăng nhập bằng khoá SSH dù khoá công khai đã chép đúng. Trong log máy chủ hiện dòng: <code>Authentication refused: bad ownership or modes</code>.<br><br>Thư mục hiện tại đang mô phỏng đường dẫn <code>home/deploy/.ssh</code> và tệp <code>home/deploy/.ssh/authorized_keys</code> với quyền quá rộng. Hãy chỉnh lại quyền đúng chuẩn mà <code>sshd</code> yêu cầu:<br>- Thư mục <code>home/deploy/.ssh</code>: chỉ chủ sở hữu có quyền đọc, ghi, vào thư mục (<code>700</code>).<br>- Tệp <code>home/deploy/.ssh/authorized_keys</code>: chỉ chủ sở hữu có quyền đọc và ghi (<code>600</code>).<br><br>Không thay đổi nội dung khoá bên trong <code>authorized_keys</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Distinguish directory traversal from file access.|||Đặt riêng quyền cho thư mục và tệp bằng hai lệnh `chmod`, tránh dùng `chmod -R` vì thư mục cần quyền `x` còn tệp thì không.",
+        "Use modes 700 and 600 respectively.|||Chạy `chmod 700 home/deploy/.ssh` rồi `chmod 600 home/deploy/.ssh/authorized_keys`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-113-fix-permissions-on-ssh-and-authoriz.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p home/deploy/.ssh\nprintf 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMockKeyForPhotoServerDeploy deploy@laptop\\n' > home/deploy/.ssh/authorized_keys\nchmod 755 home/deploy/.ssh\nchmod 644 home/deploy/.ssh/authorized_keys\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-113-fix-permissions-on-ssh-and-authoriz.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -d home/deploy/.ssh ]; then\n  echo \"Thiếu thư mục home/deploy/.ssh.\"\n  exit 1\nfi\ndir_perm=$(ls -ld home/deploy/.ssh | awk '{print substr($1, 1, 10)}')\nif [ \"$dir_perm\" != \"drwx------\" ]; then\n  echo \"Quyền thư mục home/deploy/.ssh chưa đúng yêu cầu của sshd.\"\n  err=1\nfi\nif [ -x home/deploy/.ssh ]; then\n  if [ ! -f home/deploy/.ssh/authorized_keys ]; then\n    echo \"Thiếu tệp home/deploy/.ssh/authorized_keys.\"\n    err=1\n  else\n    file_perm=$(ls -ld home/deploy/.ssh/authorized_keys | awk '{print substr($1, 1, 10)}')\n    if [ \"$file_perm\" != \"-rw-------\" ]; then\n      echo \"Quyền tệp home/deploy/.ssh/authorized_keys chưa đúng yêu cầu của sshd.\"\n      err=1\n    fi\n    if ! grep -q '^ssh-ed25519 ' home/deploy/.ssh/authorized_keys; then\n      echo \"Nội dung khoá trong authorized_keys đã bị thay đổi hoặc xoá.\"\n      err=1\n    fi\n  fi\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Thư mục .ssh cần 700 (chỉ chủ sở hữu vào và đọc/ghi được)\nchmod 700 home/deploy/.ssh\n# Tệp authorized_keys cần 600 (chỉ chủ sở hữu đọc/ghi, không có quyền thực thi)\nchmod 600 home/deploy/.ssh/authorized_keys\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>These restrictive modes give the owner access while denying group and other users.</p><pre>chmod 700 home/deploy/.ssh\nchmod 600 home/deploy/.ssh/authorized_keys</pre>",
+      "solutionExplanationHtmlVi": "<p><code>sshd</code> từ chối âm thầm nếu thư mục <code>.ssh</code> cho phép nhóm/người khác ghi hoặc tệp <code>authorized_keys</code> cho phép người khác đọc. Thư mục phải là <code>700</code> (<code>drwx------</code>) để chủ sở hữu đi qua được <code>x</code>, còn tệp khoá là <code>600</code> (<code>-rw-------</code>). Dùng <code>chmod -R 700</code> gán thừa bit thực thi cho tệp, còn <code>chmod -R 600</code> lại tước mất bit <code>x</code> khiến chính chủ sở hữu không truy cập được vào <code>.ssh</code>.</p><pre># Thư mục .ssh cần 700 (chỉ chủ sở hữu vào và đọc/ghi được)\nchmod 700 home/deploy/.ssh\n# Tệp authorized_keys cần 600 (chỉ chủ sở hữu đọc/ghi, không có quyền thực thi)\nchmod 600 home/deploy/.ssh/authorized_keys</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 11.3 Sudo include filenames",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "mkdir",
+        "touch",
+        "basename",
+        "command substitution"
+      ],
+      "prerequisites": [
+        "lnx-11-3-gia-co-may-chu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p sudoers.d\ntouch sudoers.d/app sudoers.d/deploy.conf sudoers.d/nginx-reload sudoers.d/temp~\nfor f in sudoers.d/*; do\n  case \"$(basename \"$f\")\" in *.*|*~) continue ;; esac\n  basename \"$f\"\ndone</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p sudoers.d\ntouch sudoers.d/app sudoers.d/deploy.conf sudoers.d/nginx-reload sudoers.d/temp~\nfor f in sudoers.d/*; do\n  case \"$(basename \"$f\")\" in *.*|*~) continue ;; esac\n  basename \"$f\"\ndone</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 11.3 Sudo include filenames\n\nAnswer in the answer panel (no code needed).\n\n1. Like cron.d, sudo ignores files in /etc/sudoers.d/ containing a dot . or ending with ~. Which filenames does this snippet print?Giống cron.d, sudo bỏ qua mọi tệp trong /etc/sudoers.d/ có dấu chấm . trong tên hoặc kết thúc bằng ~. Đoạn lệnh sau in ra những tệp nào được nạp?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\napp\nnginx-reload\n\nThe filename filter skips entries containing dots or ending in a tilde.\n\nVòng lặp duyệt bốn tệp theo thứ tự chữ cái: `app`, `deploy.conf`, `nginx-reload`, `temp~`. Nhánh `*.*|*~` khớp với `deploy.conf` (chứa dấu chấm) và `temp~` (kết thúc bằng `~`) rồi gọi `continue` để bỏ qua bước hiện tại chứ không dừng vòng lặp. Vì vậy chỉ `app` và `nginx-reload` được in ra — cũng là những tệp hợp lệ trong `/etc/sudoers.d/`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>app\nnginx-reload</pre><p>The filename filter skips entries containing dots or ending in a tilde.</p>",
+      "solutionExplanationHtmlVi": "<pre>app\nnginx-reload</pre><p>Vòng lặp duyệt bốn tệp theo thứ tự chữ cái: <code>app</code>, <code>deploy.conf</code>, <code>nginx-reload</code>, <code>temp~</code>. Nhánh <code>*.*|*~</code> khớp với <code>deploy.conf</code> (chứa dấu chấm) và <code>temp~</code> (kết thúc bằng <code>~</code>) rồi gọi <code>continue</code> để bỏ qua bước hiện tại chứ không dừng vòng lặp. Vì vậy chỉ <code>app</code> và <code>nginx-reload</code> được in ra — cũng là những tệp hợp lệ trong <code>/etc/sudoers.d/</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Like <code>cron.d</code>, <code>sudo</code> ignores files in <code>/etc/sudoers.d/</code> containing a dot <code>.</code> or ending with <code>~</code>. Which filenames does this snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Giống <code>cron.d</code>, <code>sudo</code> bỏ qua mọi tệp trong <code>/etc/sudoers.d/</code> có dấu chấm <code>.</code> trong tên hoặc kết thúc bằng <code>~</code>. Đoạn lệnh sau in ra những tệp nào được nạp?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>app\nnginx-reload</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>app\nnginx-reload\ntemp~</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>app\ndeploy.conf\nnginx-reload</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>app</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The filename filter skips entries containing dots or ending in a tilde.</p><p><i>VI: Vòng lặp duyệt bốn tệp theo thứ tự chữ cái: <code>app</code>, <code>deploy.conf</code>, <code>nginx-reload</code>, <code>temp~</code>. Nhánh <code>*.*|*~</code> khớp với <code>deploy.conf</code> (chứa dấu chấm) và <code>temp~</code> (kết thúc bằng <code>~</code>) rồi gọi <code>continue</code> để bỏ qua bước hiện tại chứ không dừng vòng lặp. Vì vậy chỉ <code>app</code> và <code>nginx-reload</code> được in ra — cũng là những tệp hợp lệ trong <code>/etc/sudoers.d/</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 11.3 Fix SSH drop-in precedence when hardening sshd",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "mv",
+        "cat",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-11-3-gia-co-may-chu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On the LabFlow team's new VPS, <code>etc/ssh/sshd_config.d/</code> currently contains two files:<br>- <code>50-cloud-init.conf</code> (shipped by the cloud image, setting <code>PasswordAuthentication yes</code>).<br>- <code>99-hardening.conf</code> (written earlier with the wrong numeric prefix so <code>sshd -T</code> still resolves <code>passwordauthentication yes</code>, and missing two directives).<br><br>In <code>sshd</code> configuration, <b>the FIRST setting wins</b>, not the last. Complete these steps:<br>1. Leave <code>etc/ssh/sshd_config.d/50-cloud-init.conf</code> untouched (do not delete or edit it).<br>2. Rename <code>etc/ssh/sshd_config.d/99-hardening.conf</code> to <code>etc/ssh/sshd_config.d/01-hardening.conf</code> so it is loaded before <code>50-cloud-init.conf</code>.<br>3. Add the missing directives so <code>etc/ssh/sshd_config.d/01-hardening.conf</code> contains all 7 settings:<br>   - <code>PasswordAuthentication no</code><br>   - <code>PermitRootLogin no</code><br>   - <code>KbdInteractiveAuthentication no</code><br>   - <code>PubkeyAuthentication yes</code><br>   - <code>AllowUsers deploy</code><br>   - <code>X11Forwarding no</code><br>   - <code>MaxAuthTries 3</code></p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên VPS mới của đồ án nhóm LabFlow, thư mục <code>etc/ssh/sshd_config.d/</code> có sẵn hai tệp:<br>- <code>50-cloud-init.conf</code> (do ảnh hệ điều hành tạo sẵn, bật <code>PasswordAuthentication yes</code>).<br>- <code>99-hardening.conf</code> (người đi trước viết nhưng đặt sai đầu số nên <code>sshd -T</code> vẫn ra <code>passwordauthentication yes</code>, đồng thời còn thiếu hai chỉ thị quan trọng).<br><br>Trong cấu hình <code>sshd</code>, <b>giá trị xuất hiện ĐẦU TIÊN thắng</b>, không phải giá trị cuối cùng. Hãy thực hiện:<br>1. Giữ nguyên <code>etc/ssh/sshd_config.d/50-cloud-init.conf</code> (không xoá, không sửa).<br>2. Đổi tên <code>etc/ssh/sshd_config.d/99-hardening.conf</code> thành <code>etc/ssh/sshd_config.d/01-hardening.conf</code> để tệp này được nạp trước <code>50-cloud-init.conf</code>.<br>3. Bổ sung các dòng còn thiếu để <code>etc/ssh/sshd_config.d/01-hardening.conf</code> có đủ 7 thiết lập sau:<br>   - <code>PasswordAuthentication no</code><br>   - <code>PermitRootLogin no</code><br>   - <code>KbdInteractiveAuthentication no</code><br>   - <code>PubkeyAuthentication yes</code><br>   - <code>AllowUsers deploy</code><br>   - <code>X11Forwarding no</code><br>   - <code>MaxAuthTries 3</code></p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check the order of the drop-in files.|||Đọc nội dung hai tệp hiện có trước, rồi dùng `mv` đổi tên `99-hardening.conf` thành `01-hardening.conf`.",
+        "Rename the local file and append the missing directives.|||Sau khi đổi tên, dùng `>>` hoặc `cat <<'EOF' >> etc/ssh/sshd_config.d/01-hardening.conf` để thêm `KbdInteractiveAuthentication no` và `AllowUsers deploy`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-113-fix-ssh-drop-in-precedence-when-har.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p etc/ssh/sshd_config.d\ncat <<'EOF' > etc/ssh/sshd_config.d/50-cloud-init.conf\nPasswordAuthentication yes\nEOF\ncat <<'EOF' > etc/ssh/sshd_config.d/99-hardening.conf\nPasswordAuthentication no\nPermitRootLogin no\nPubkeyAuthentication yes\nX11Forwarding no\nMaxAuthTries 3\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-113-fix-ssh-drop-in-precedence-when-har.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f etc/ssh/sshd_config.d/50-cloud-init.conf ] || ! grep -q '^PasswordAuthentication yes$' etc/ssh/sshd_config.d/50-cloud-init.conf; then\n  echo \"Không được xoá hoặc sửa tệp etc/ssh/sshd_config.d/50-cloud-init.conf.\"\n  err=1\nfi\nif [ -e etc/ssh/sshd_config.d/99-hardening.conf ]; then\n  echo \"Tệp etc/ssh/sshd_config.d/99-hardening.conf vẫn chưa được đổi tên.\"\n  err=1\nfi\nif [ ! -f etc/ssh/sshd_config.d/01-hardening.conf ]; then\n  echo \"Thiếu tệp etc/ssh/sshd_config.d/01-hardening.conf.\"\n  exit 1\nfi\n\nresolved=$(\n  LC_ALL=C\n  awk '\n    /^[[:space:]]*#/ || /^[[:space:]]*$/ { next }\n    {\n      key = tolower($1)\n      if (!(key in seen)) {\n        seen[key] = 1\n        out[key] = $2\n      }\n    }\n    END {\n      for (k in out) print k \"=\" out[k]\n    }\n  ' etc/ssh/sshd_config.d/*.conf\n)\n\ncheck_opt() {\n  if ! printf '%s\\n' \"$resolved\" | grep -qx \"$1=$2\"; then\n    echo \"Giá trị hiệu lực của '$1' chưa đúng (kiểm tra lại thứ tự tệp hoặc nội dung 01-hardening.conf).\"\n    err=1\n  fi\n}\n\ncheck_opt passwordauthentication no\ncheck_opt permitrootlogin no\ncheck_opt kbdinteractiveauthentication no\ncheck_opt pubkeyauthentication yes\ncheck_opt allowusers deploy\ncheck_opt x11forwarding no\ncheck_opt maxauthtries 3\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đổi tên từ 99- sang 01- để được nạp trước 50-cloud-init.conf (giá trị đầu tiên thắng)\nmv etc/ssh/sshd_config.d/99-hardening.conf etc/ssh/sshd_config.d/01-hardening.conf\n# Bổ sung hai chỉ thị còn thiếu vào cuối tệp\ncat <<'EOF' >> etc/ssh/sshd_config.d/01-hardening.conf\nKbdInteractiveAuthentication no\nAllowUsers deploy\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>For these settings the first value wins. Loading the local file before the cloud configuration gives it precedence.</p><pre>mv etc/ssh/sshd_config.d/99-hardening.conf etc/ssh/sshd_config.d/01-hardening.conf\ncat &lt;&lt;'EOF' &gt;&gt; etc/ssh/sshd_config.d/01-hardening.conf\nKbdInteractiveAuthentication no\nAllowUsers deploy\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Trên Ubuntu 22.04 trở lên, <code>/etc/ssh/sshd_config</code> nạp <code>sshd_config.d/*.conf</code> theo thứ tự chữ cái và giữ giá trị đầu tiên gặp được. Do <code>50</code> đứng trước <code>99</code>, tệp <code>99-hardening.conf</code> bị <code>50-cloud-init.conf</code> đè mất dòng <code>PasswordAuthentication</code>. Đổi tên sang <code>01-hardening.conf</code> giúp cấu hình gia cố được đọc trước, và trên máy thật bạn luôn kiểm chứng lại bằng <code>sudo sshd -T</code>.</p><pre># Đổi tên từ 99- sang 01- để được nạp trước 50-cloud-init.conf (giá trị đầu tiên thắng)\nmv etc/ssh/sshd_config.d/99-hardening.conf etc/ssh/sshd_config.d/01-hardening.conf\n# Bổ sung hai chỉ thị còn thiếu vào cuối tệp\ncat &lt;&lt;'EOF' &gt;&gt; etc/ssh/sshd_config.d/01-hardening.conf\nKbdInteractiveAuthentication no\nAllowUsers deploy\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 11.3 Detect publicly exposed ports from ss -tlnp output",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "uniq",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-11-3-gia-co-may-chu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The order-logging server has <code>ufw</code> enabled allowing only ports <code>22</code>, <code>80</code>, and <code>443</code>. However, Docker containers can bypass <code>ufw</code> when bound to <code>0.0.0.0</code> instead of <code>127.0.0.1</code>.<br><br>The file <code>ss-tlnp.txt</code> contains captured output from <code>sudo ss -tlnp</code>. Extract the <b>port numbers</b> in <code>LISTEN</code> state on a public interface (<code>0.0.0.0:</code> or <code>[::]:</code>), <b>excluding</b>:<br>- Localhost-only ports (<code>127.0.0.1:</code> and <code>[::1]:</code>).<br>- Allowed standard ports (<code>22</code>, <code>80</code>, <code>443</code>).<br><br>Remove duplicates (for example, a port listening on both <code>0.0.0.0</code> and <code>[::]</code>), sort numerically in ascending order, and save the result to <code>cong-lo.txt</code> (one port number per line).<br><br>Example <code>cong-lo.txt</code> format (illustrative numbers):</p><pre>8080\n9000</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ xử lý log đơn hàng đã bật <code>ufw</code> chỉ cho phép các cổng <code>22</code>, <code>80</code> và <code>443</code>. Tuy nhiên các container Docker có thể tự chèn luật vượt qua <code>ufw</code> nếu gắn cổng trên <code>0.0.0.0</code> thay vì <code>127.0.0.1</code>.<br><br>Tệp <code>ss-tlnp.txt</code> chứa kết quả chụp từ lệnh <code>sudo ss -tlnp</code>. Hãy lọc ra danh sách các <b>số cổng</b> đang ở trạng thái <code>LISTEN</code> trên giao diện công khai (<code>0.0.0.0:</code> hoặc <code>[::]:</code>), <b>loại bỏ</b>:<br>- Các cổng chỉ lắng nghe nội bộ (<code>127.0.0.1:</code> và <code>[::1]:</code>).<br>- Các cổng tiêu chuẩn được phép (<code>22</code>, <code>80</code>, <code>443</code>).<br><br>Loại bỏ các số cổng trùng lặp (ví dụ cổng nghe trên cả <code>0.0.0.0</code> và <code>[::]</code>), sắp xếp tăng dần theo giá trị số, rồi ghi vào tệp <code>cong-lo.txt</code> (mỗi dòng một số cổng).<br><br>Ví dụ định dạng <code>cong-lo.txt</code> (số chỉ là minh hoạ):</p><pre>8080\n9000</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check both IPv4 and IPv6 wildcard addresses.|||Cột địa chỉ cục bộ (`Local Address:Port`) là cột thứ 4 (`$4` trong `awk`). Chú ý phân biệt `[::]:` (công khai IPv6) với `[::1]:` (chỉ nội bộ IPv6).",
+        "Extract the final port and sort numerically without duplicates.|||Trong `awk`, kiểm tra `$1 == \"LISTEN\" && ($4 ~ /^0\\.0\\.0\\.0:/ || $4 ~ /^\\[::\\]:/)`, dùng `sub(/^.*:/, \"\", port)` để lấy phần sau dấu hai chấm cuối, rồi dẫn qua `sort -n | uniq > cong-lo.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-113-detect-publicly-exposed-ports-from-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ss-tlnp.txt\nState   Recv-Q Send-Q Local Address:Port   Peer Address:Port Process\nLISTEN  0      4096   0.0.0.0:22           0.0.0.0:*         users:((\"systemd\",pid=1,fd=51))\nLISTEN  0      4096   [::]:22              [::]:*            users:((\"systemd\",pid=1,fd=52))\nLISTEN  0      511    0.0.0.0:80           0.0.0.0:*         users:((\"nginx\",pid=410,fd=6))\nLISTEN  0      511    0.0.0.0:443          0.0.0.0:*         users:((\"nginx\",pid=410,fd=7))\nLISTEN  0      4096   127.0.0.1:3000       0.0.0.0:*         users:((\"node\",pid=812,fd=18))\nLISTEN  0      4096   0.0.0.0:5432         0.0.0.0:*         users:((\"docker-proxy\",pid=901,fd=4))\nLISTEN  0      4096   [::]:5432            [::]:*            users:((\"docker-proxy\",pid=908,fd=4))\nLISTEN  0      511    127.0.0.1:5433       0.0.0.0:*         users:((\"postgres\",pid=950,fd=5))\nLISTEN  0      4096   0.0.0.0:6379         0.0.0.0:*         users:((\"docker-proxy\",pid=992,fd=4))\nLISTEN  0      4096   [::1]:9090           [::]:*            users:((\"prometheus\",pid=1020,fd=8))\nLISTEN  0      128    0.0.0.0:9100         0.0.0.0:*         users:((\"node_exporter\",pid=1055,fd=3))\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-113-detect-publicly-exposed-ports-from-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f cong-lo.txt ]; then\n  echo \"Thiếu tệp cong-lo.txt.\"\n  exit 1\nfi\ncleaned=$(tr -d '\\r' < cong-lo.txt)\nif printf '%s\\n' \"$cleaned\" | grep -qE '^(3000|5433|9090)$'; then\n  echo \"Kết quả vẫn chứa cổng chỉ lắng nghe nội bộ (127.0.0.1 hoặc [::1]).\"\n  err=1\nfi\nif printf '%s\\n' \"$cleaned\" | grep -qE '^(22|80|443)$'; then\n  echo \"Kết quả vẫn chứa cổng tiêu chuẩn được phép (22, 80 hoặc 443).\"\n  err=1\nfi\norig_lines=$(printf '%s\\n' \"$cleaned\" | grep -c '.')\nuniq_lines=$(printf '%s\\n' \"$cleaned\" | grep '.' | sort -u | wc -l | tr -d ' ')\nif [ \"$orig_lines\" != \"$uniq_lines\" ]; then\n  echo \"Danh sách trong cong-lo.txt vẫn còn số cổng bị trùng lặp.\"\n  err=1\nfi\nexpected=$(printf '5432\\n6379\\n9100')\nif [ \"$cleaned\" != \"$expected\" ]; then\n  echo \"Danh sách hoặc thứ tự số cổng trong cong-lo.txt chưa đúng.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc các dòng LISTEN trên 0.0.0.0 hoặc [::], tách số cổng sau dấu ':' cuối,\n# loại các cổng được phép (22, 80, 443), rồi sắp xếp tăng dần và bỏ trùng\nawk '$1 == \"LISTEN\" && ($4 ~ /^0\\.0\\.0\\.0:/ || $4 ~ /^\\[::\\]:/) {\n  port = $4\n  sub(/^.*:/, \"\", port)\n  if (port != 22 && port != 80 && port != 443) print port\n}' ss-tlnp.txt | sort -n | uniq > cong-lo.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A local listener on a wildcard address can accept traffic on multiple interfaces. Loopback listeners are outside this report.</p><pre>awk '$1 == \"LISTEN\" &amp;&amp; ($4 ~ /^0\\.0\\.0\\.0:/ || $4 ~ /^\\[::\\]:/) {\n  port = $4\n  sub(/^.*:/, \"\", port)\n  if (port != 22 &amp;&amp; port != 80 &amp;&amp; port != 443) print port\n}' ss-tlnp.txt | sort -n | uniq &gt; cong-lo.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>ufw status</code> không thấy các cổng do Docker mở trực tiếp vào bảng lọc mạng, nên <code>sudo ss -tlnp</code> là cách kiểm tra trung thực nhất. Chỉ các dòng có cột <code>Local Address:Port</code> (<code>$4</code>) bắt đầu bằng <code>0.0.0.0:</code> hoặc <code>[::]:</code> mới lắng nghe công khai; <code>127.0.0.1:</code> và <code>[::1]:</code> chỉ mở cho chính máy chủ. Lỗi phổ biến là quên lọc địa chỉ nội bộ hoặc khớp nhầm <code>[::1]:</code> cùng với <code>[::]:</code>.</p><pre># Lọc các dòng LISTEN trên 0.0.0.0 hoặc [::], tách số cổng sau dấu ':' cuối,\n# loại các cổng được phép (22, 80, 443), rồi sắp xếp tăng dần và bỏ trùng\nawk '$1 == \"LISTEN\" &amp;&amp; ($4 ~ /^0\\.0\\.0\\.0:/ || $4 ~ /^\\[::\\]:/) {\n  port = $4\n  sub(/^.*:/, \"\", port)\n  if (port != 22 &amp;&amp; port != 80 &amp;&amp; port != 443) print port\n}' ss-tlnp.txt | sort -n | uniq &gt; cong-lo.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 11.3 Configure fail2ban safely in jail.local",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "tr",
+        "cat",
+        "command substitution",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-11-3-gia-co-may-chu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow web server recently moved SSH from port <code>22</code> to <code>2222</code> (via <code>ssh.socket</code>) and needs <code>fail2ban</code> enabled to ban persistent probers without locking out the team's office IP.<br><br>The current directory contains <code>etc/fail2ban/jail.conf</code> (the package default file) and <code>office-ip.txt</code> holding the office IP. Complete these steps:<br>1. <b>Do not edit</b> <code>etc/fail2ban/jail.conf</code> (package upgrades overwrite it).<br>2. Create <code>etc/fail2ban/jail.local</code> with an <code>[sshd]</code> section setting all of the following:<br>   - <code>enabled = true</code><br>   - <code>port = 2222</code> (matching the new SSH port so <code>fail2ban</code> bans the right port)<br>   - <code>maxretry = 3</code><br>   - <code>findtime = 10m</code><br>   - <code>bantime = 1h</code><br>   - <code>ignoreip</code> listing all three space-separated addresses: <code>127.0.0.1/8</code>, <code>::1</code>, and the IP from <code>office-ip.txt</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ web của LabFlow vừa chuyển cổng SSH từ <code>22</code> sang <code>2222</code> (qua <code>ssh.socket</code>) và cần bật <code>fail2ban</code> để tự động chặn các IP dò tìm liên tục mà không tự khoá IP văn phòng của nhóm.<br><br>Trong thư mục hiện tại đã có <code>etc/fail2ban/jail.conf</code> (tệp mặc định của gói) và tệp <code>office-ip.txt</code> chứa IP văn phòng. Hãy thực hiện:<br>1. <b>Không sửa</b> <code>etc/fail2ban/jail.conf</code> (vì tệp này sẽ bị ghi đè khi cập nhật gói).<br>2. Tạo tệp <code>etc/fail2ban/jail.local</code> có mục <code>[sshd]</code> với đầy đủ các thiết lập:<br>   - <code>enabled = true</code><br>   - <code>port = 2222</code> (khớp cổng SSH mới để <code>fail2ban</code> chặn đúng cổng)<br>   - <code>maxretry = 3</code><br>   - <code>findtime = 10m</code><br>   - <code>bantime = 1h</code><br>   - <code>ignoreip</code> liệt kê đủ ba địa chỉ cách nhau bằng dấu cách: <code>127.0.0.1/8</code>, <code>::1</code>, và IP đọc từ <code>office-ip.txt</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read the office address from the supplied file.|||Đọc IP trong `office-ip.txt` (có thể gán vào biến bằng `$(cat office-ip.txt)` hoặc đọc rồi viết trực tiếp vào `etc/fail2ban/jail.local`).",
+        "Use an expanding heredoc for the six settings.|||Dùng `cat <<EOF > etc/fail2ban/jail.local` (không bọc dấu nháy đơn quanh `EOF` nếu muốn shell thay biến IP) để viết mục `[sshd]` đủ 6 dòng thiết lập."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-113-configure-fail2ban-safely-in-jaillo.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p etc/fail2ban\ncat <<'EOF' > etc/fail2ban/jail.conf\n[DEFAULT]\nbantime = 10m\nfindtime = 10m\nmaxretry = 5\n\n[sshd]\nenabled = false\nport = ssh\nEOF\nprintf '203.0.113.50\\n' > office-ip.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-113-configure-fail2ban-safely-in-jaillo.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f etc/fail2ban/jail.conf ] \\\n  || ! grep -q '^maxretry = 5$' etc/fail2ban/jail.conf \\\n  || ! grep -q '^enabled = false$' etc/fail2ban/jail.conf \\\n  || grep -q '2222' etc/fail2ban/jail.conf; then\n  echo \"Không được sửa tệp mặc định etc/fail2ban/jail.conf.\"\n  err=1\nfi\nif [ ! -f etc/fail2ban/jail.local ]; then\n  echo \"Thiếu tệp etc/fail2ban/jail.local.\"\n  exit 1\nfi\n\nmsgs=$(awk '\n  /^[[:space:]]*[#;]/ || /^[[:space:]]*$/ { next }\n  /^[[:space:]]*\\[.*\\][[:space:]]*$/ {\n    sec = $0\n    sub(/^[[:space:]]*\\[/, \"\", sec)\n    sub(/\\][[:space:]]*$/, \"\", sec)\n    if (sec == \"sshd\") has_sshd = 1\n    next\n  }\n  index($0, \"=\") > 0 {\n    line = $0\n    pos = index(line, \"=\")\n    k = substr(line, 1, pos - 1)\n    v = substr(line, pos + 1)\n    gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", k)\n    gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", v)\n    k = tolower(k)\n    cfg[sec \":\" k] = v\n  }\n  END {\n    if (!has_sshd) {\n      print \"Thiếu mục [sshd] trong etc/fail2ban/jail.local.\"\n      exit 0\n    }\n    if (cfg[\"sshd:enabled\"] != \"true\") print \"Chưa đặt enabled = true trong mục [sshd].\"\n    if (cfg[\"sshd:port\"] != \"2222\") print \"Chưa đặt đúng cổng SSH mới trong mục [sshd].\"\n    mr = (\"sshd:maxretry\" in cfg) ? cfg[\"sshd:maxretry\"] : cfg[\"DEFAULT:maxretry\"]\n    ft = (\"sshd:findtime\" in cfg) ? cfg[\"sshd:findtime\"] : cfg[\"DEFAULT:findtime\"]\n    bt = (\"sshd:bantime\" in cfg) ? cfg[\"sshd:bantime\"] : cfg[\"DEFAULT:bantime\"]\n    ig = (\"sshd:ignoreip\" in cfg) ? cfg[\"sshd:ignoreip\"] : cfg[\"DEFAULT:ignoreip\"]\n    if (mr != \"3\") print \"Giá trị maxretry trong jail.local chưa đúng.\"\n    if (ft != \"10m\") print \"Giá trị findtime trong jail.local chưa đúng.\"\n    if (bt != \"1h\") print \"Giá trị bantime trong jail.local chưa đúng.\"\n    n = split(ig, a, /[[:space:]]+/)\n    h1 = h2 = h3 = 0\n    for (i = 1; i <= n; i++) {\n      if (a[i] == \"127.0.0.1/8\") h1 = 1\n      if (a[i] == \"::1\") h2 = 1\n      if (a[i] == \"203.0.113.50\") h3 = 1\n    }\n    if (!h1 || !h2 || !h3) print \"Thiếu địa chỉ cần loại trừ trong ignoreip.\"\n  }\n' etc/fail2ban/jail.local)\n\nif [ -n \"$msgs\" ]; then\n  printf '%s\\n' \"$msgs\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đọc IP văn phòng và tạo tệp jail.local riêng thay vì sửa jail.conf\noffice_ip=$(tr -d ' \\t\\r\\n' < office-ip.txt)\ncat <<EOF > etc/fail2ban/jail.local\n[sshd]\nenabled  = true\nport     = 2222\nmaxretry = 3\nfindtime = 10m\nbantime  = 1h\nignoreip = 127.0.0.1/8 ::1 $office_ip\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The local jail file keeps overrides separate from defaults. Expansion inserts the address into the exception list.</p><pre>office_ip=$(tr -d ' \\t\\r\\n' &lt; office-ip.txt)\ncat &lt;&lt;EOF &gt; etc/fail2ban/jail.local\n[sshd]\nenabled  = true\nport     = 2222\nmaxretry = 3\nfindtime = 10m\nbantime  = 1h\nignoreip = 127.0.0.1/8 ::1 $office_ip\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Cấu hình <code>fail2ban</code> phải đặt trong <code>jail.local</code> (hoặc <code>jail.d/*.local</code>) vì <code>jail.conf</code> sẽ bị ghi đè khi nâng cấp gói. Luôn khai báo <code>ignoreip</code> cho địa chỉ của mình để tránh gõ sai khoá vài lần là tự chặn bản thân, và nhớ cập nhật <code>port</code> trong jail mỗi khi đổi cổng SSH vì luật chặn của <code>nftables</code> gắn trực tiếp với số cổng.</p><pre># Đọc IP văn phòng và tạo tệp jail.local riêng thay vì sửa jail.conf\noffice_ip=$(tr -d ' \\t\\r\\n' &lt; office-ip.txt)\ncat &lt;&lt;EOF &gt; etc/fail2ban/jail.local\n[sshd]\nenabled  = true\nport     = 2222\nmaxretry = 3\nfindtime = 10m\nbantime  = 1h\nignoreip = 127.0.0.1/8 ::1 $office_ip\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 11.3 Repeated login failures",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "ip",
+        "echo",
+        "awk",
+        "sort"
+      ],
+      "prerequisites": [
+        "lnx-11-3-gia-co-may-chu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>for ip in 198.51.100.7 203.0.113.9 192.0.2.4 198.51.100.7 192.0.2.4 203.0.113.9 192.0.2.4 198.51.100.7 192.0.2.4; do\n  echo \"Failed from $ip\"\ndone | awk '{c[$3]++} END {for (ip in c) if (c[ip] &gt;= 3) print ip, c[ip]}' | LC_ALL=C sort</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>for ip in 198.51.100.7 203.0.113.9 192.0.2.4 198.51.100.7 192.0.2.4 203.0.113.9 192.0.2.4 198.51.100.7 192.0.2.4; do\n  echo \"Failed from $ip\"\ndone | awk '{c[$3]++} END {for (ip in c) if (c[ip] &gt;= 3) print ip, c[ip]}' | LC_ALL=C sort</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 11.3 Repeated login failures\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below simulates how fail2ban counts failed logins per IP and lists IPs reaching maxretry = 3. What is the output?Đoạn lệnh sau mô phỏng cách fail2ban đếm số lần đăng nhập thất bại theo từng IP và liệt kê các IP chạm ngưỡng maxretry = 3. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\n192.0.2.4 4\n198.51.100.7 3\n\nThe array counts failures by address. Only two addresses reach the threshold of three.\n\nSố lần xuất hiện của từng IP ở cột `$3` là: `192.0.2.4` (4 lần), `198.51.100.7` (3 lần), và `203.0.113.9` (2 lần). Điều kiện `c[ip] >= 3` giữ lại cả IP đạt đúng 3 lẫn 4 lần, loại `203.0.113.9`. Cuối cùng `LC_ALL=C sort` sắp xếp theo thứ tự chữ cái tăng dần của chuỗi IP nên `192.0.2.4 4` đứng trước `198.51.100.7 3`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>192.0.2.4 4\n198.51.100.7 3</pre><p>The array counts failures by address. Only two addresses reach the threshold of three.</p>",
+      "solutionExplanationHtmlVi": "<pre>192.0.2.4 4\n198.51.100.7 3</pre><p>Số lần xuất hiện của từng IP ở cột <code>$3</code> là: <code>192.0.2.4</code> (4 lần), <code>198.51.100.7</code> (3 lần), và <code>203.0.113.9</code> (2 lần). Điều kiện <code>c[ip] &gt;= 3</code> giữ lại cả IP đạt đúng 3 lẫn 4 lần, loại <code>203.0.113.9</code>. Cuối cùng <code>LC_ALL=C sort</code> sắp xếp theo thứ tự chữ cái tăng dần của chuỗi IP nên <code>192.0.2.4 4</code> đứng trước <code>198.51.100.7 3</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below simulates how <code>fail2ban</code> counts failed logins per IP and lists IPs reaching <code>maxretry = 3</code>. What is the output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau mô phỏng cách <code>fail2ban</code> đếm số lần đăng nhập thất bại theo từng IP và liệt kê các IP chạm ngưỡng <code>maxretry = 3</code>. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>192.0.2.4 4\n198.51.100.7 3</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>192.0.2.4 4</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>192.0.2.4 4\n198.51.100.7 3\n203.0.113.9 2</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>198.51.100.7 3\n192.0.2.4 4</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The array counts failures by address. Only two addresses reach the threshold of three.</p><p><i>VI: Số lần xuất hiện của từng IP ở cột <code>$3</code> là: <code>192.0.2.4</code> (4 lần), <code>198.51.100.7</code> (3 lần), và <code>203.0.113.9</code> (2 lần). Điều kiện <code>c[ip] &gt;= 3</code> giữ lại cả IP đạt đúng 3 lẫn 4 lần, loại <code>203.0.113.9</code>. Cuối cùng <code>LC_ALL=C sort</code> sắp xếp theo thứ tự chữ cái tăng dần của chuỗi IP nên <code>192.0.2.4 4</code> đứng trước <code>198.51.100.7 3</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 11.3 Write a server hardening and maintenance audit script",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-11-3-gia-co-may-chu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow operations team collects configuration snapshots of each VPS into a directory to audit before launch and weekly thereafter. Two sample snapshots are provided for testing: <code>vps-mau</code> (compliant) and <code>vps-loi</code> (non-compliant).<br><br>Write a script <code>bai.sh</code> taking <b>1 argument</b>, the snapshot directory path (e.g., <code>bash bai.sh vps-mau</code> or <code>bash bai.sh \"vps with spaces\"</code>):<br>1. If the argument is missing or not an existing directory, print an error message to <code>stderr</code> and exit with a non-zero status.<br>2. Check the following 6 items in order and print exactly 6 lines to <code>stdout</code>:<br>   - <code>ssh</code>: <code>&lt;dir&gt;/sshd-T.txt</code> exists and contains both <code>passwordauthentication no</code> and <code>permitrootlogin no</code> -&gt; <code>OK ssh</code>, else <code>FAIL ssh</code>.<br>   - <code>sudoers</code>: <code>&lt;dir&gt;/etc/sudoers.d</code> exists, contains NO file whose name includes a dot <code>.</code>, and NO active (non-<code>#</code>) line in its files contains <code>NOPASSWD: ALL</code>. An empty <code>etc/sudoers.d</code> directory counts as passing -&gt; <code>OK sudoers</code>, else <code>FAIL sudoers</code>.<br>   - <code>updates</code>: <code>&lt;dir&gt;/etc/apt/apt.conf.d/50unattended-upgrades</code> exists, has an active (non-<code>//</code>, non-<code>#</code>) line containing <code>Remove-Unused-Kernel-Packages \"true\"</code>, and has NO active line containing <code>-updates</code> -&gt; <code>OK updates</code>, else <code>FAIL updates</code>.<br>   - <code>swap</code>: <code>&lt;dir&gt;/etc/fstab</code> exists with an active (non-<code>#</code>) line whose 3rd column is <code>swap</code>, AND <code>&lt;dir&gt;/etc/sysctl.d/99-swap.conf</code> exists with an active line setting <code>vm.swappiness=10</code> (allowing spaces around <code>=</code>) -&gt; <code>OK swap</code>, else <code>FAIL swap</code>.<br>   - <code>clock</code>: <code>&lt;dir&gt;/timedatectl.txt</code> exists and contains <code>System clock synchronized: yes</code>, <code>NTP service: active</code>, and a <code>Time zone:</code> line containing <code>UTC</code> -&gt; <code>OK clock</code>, else <code>FAIL clock</code>.<br>   - <code>reboot</code>: if <code>&lt;dir&gt;/var/run/reboot-required</code> exists -&gt; <code>WARN reboot</code>, otherwise -&gt; <code>OK reboot</code>.<br>3. Exit status: exit <code>0</code> if there are no <code>FAIL</code> items (even if <code>WARN reboot</code> is printed); exit <code>1</code> if at least one item is <code>FAIL</code>.<br><br>Example output when all checks pass but a reboot is pending:</p><pre>OK ssh\nOK sudoers\nOK updates\nOK swap\nOK clock\nWARN reboot</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm vận hành LabFlow thu thập ảnh chụp (snapshot) cấu hình của từng VPS vào một thư mục để kiểm tra trước khi chạy thật và định kỳ mỗi tuần. Trong thư mục hiện tại đã có hai mẫu để bạn chạy thử: <code>vps-mau</code> (đạt chuẩn) và <code>vps-loi</code> (có nhiều lỗi).<br><br>Hãy viết script <code>bai.sh</code> nhận <b>1 tham số</b> là đường dẫn thư mục snapshot (ví dụ <code>bash bai.sh vps-mau</code> hoặc <code>bash bai.sh \"vps co dau cach\"</code>):<br>1. Nếu thiếu tham số hoặc tham số không phải thư mục tồn tại: in một dòng thông báo lỗi ra <code>stderr</code> và thoát với mã khác <code>0</code>.<br>2. Kiểm tra lần lượt 6 mục sau và in ra <code>stdout</code> đúng 6 dòng theo đúng thứ tự:<br>   - <code>ssh</code>: <code>&lt;dir&gt;/sshd-T.txt</code> tồn tại và chứa cả dòng <code>passwordauthentication no</code> lẫn <code>permitrootlogin no</code> -&gt; <code>OK ssh</code>, ngược lại <code>FAIL ssh</code>.<br>   - <code>sudoers</code>: thư mục <code>&lt;dir&gt;/etc/sudoers.d</code> tồn tại, KHÔNG có tệp nào chứa dấu chấm <code>.</code> trong tên tệp, và KHÔNG có dòng hiệu lực nào (không bắt đầu bằng <code>#</code>) trong các tệp đó chứa <code>NOPASSWD: ALL</code>. Thư mục <code>etc/sudoers.d</code> rỗng vẫn coi là đạt -&gt; <code>OK sudoers</code>, ngược lại <code>FAIL sudoers</code>.<br>   - <code>updates</code>: <code>&lt;dir&gt;/etc/apt/apt.conf.d/50unattended-upgrades</code> tồn tại, có dòng hiệu lực (không bắt đầu bằng <code>//</code> hay <code>#</code>) chứa <code>Remove-Unused-Kernel-Packages \"true\"</code>, và KHÔNG có dòng hiệu lực nào chứa <code>-updates</code> -&gt; <code>OK updates</code>, ngược lại <code>FAIL updates</code>.<br>   - <code>swap</code>: <code>&lt;dir&gt;/etc/fstab</code> tồn tại và có dòng hiệu lực (không bắt đầu bằng <code>#</code>) có cột thứ 3 là <code>swap</code>, ĐỒNG THỜI <code>&lt;dir&gt;/etc/sysctl.d/99-swap.conf</code> tồn tại và có dòng hiệu lực đặt <code>vm.swappiness=10</code> (cho phép khoảng trắng quanh <code>=</code>) -&gt; <code>OK swap</code>, ngược lại <code>FAIL swap</code>.<br>   - <code>clock</code>: <code>&lt;dir&gt;/timedatectl.txt</code> tồn tại và chứa đủ <code>System clock synchronized: yes</code>, <code>NTP service: active</code>, và dòng <code>Time zone:</code> có chứa <code>UTC</code> -&gt; <code>OK clock</code>, ngược lại <code>FAIL clock</code>.<br>   - <code>reboot</code>: nếu <code>&lt;dir&gt;/var/run/reboot-required</code> tồn tại -&gt; <code>WARN reboot</code>, nếu không tồn tại -&gt; <code>OK reboot</code>.<br>3. Mã thoát: thoát <code>0</code> nếu không có mục nào là <code>FAIL</code> (kể cả khi có <code>WARN reboot</code>); thoát <code>1</code> nếu có ít nhất một mục <code>FAIL</code>.<br><br>Ví dụ đầu ra khi mọi mục đều đạt nhưng cần khởi động lại:</p><pre>OK ssh\nOK sudoers\nOK updates\nOK swap\nOK clock\nWARN reboot</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Track failed checks independently of warnings.|||Luôn bọc `\"$dir\"` và `\"$f\"` trong dấu nháy kép để không vỡ khi tên thư mục có dấu cách. Với vòng lặp `for f in \"$dir/etc/sudoers.d\"/*`, nhớ thêm `[ -e \"$f\" ] || continue` để xử lý thư mục rỗng.",
+        "Keep the reboot warning separate from the final status.|||Dùng biến `failed=0`, mỗi khi một mục in `FAIL ...` thì gán `failed=1` (riêng `WARN reboot` không đổi `failed`), cuối script gọi `exit \"$failed\"`. Dùng `awk` kiểm tra các dòng không phải chú thích để tránh lỗi ống dẫn dưới `set -o pipefail`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-113-write-a-server-hardening-and-mainte.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p vps-mau/etc/sudoers.d vps-mau/etc/apt/apt.conf.d vps-mau/etc/sysctl.d vps-mau/var/run\ncat <<'EOF' > vps-mau/sshd-T.txt\nport 22\npermitrootlogin no\npubkeyauthentication yes\npasswordauthentication no\nallowusers deploy\nEOF\nprintf 'deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart app\\n' > vps-mau/etc/sudoers.d/deploy\ncat <<'EOF' > vps-mau/etc/apt/apt.conf.d/50unattended-upgrades\nUnattended-Upgrade::Allowed-Origins {\n        \"${distro_id}:${distro_codename}-security\";\n};\nUnattended-Upgrade::Remove-Unused-Kernel-Packages \"true\";\nUnattended-Upgrade::Automatic-Reboot \"false\";\nEOF\ncat <<'EOF' > vps-mau/etc/fstab\nUUID=1111-aaaa / ext4 defaults 0 1\n/swapfile none swap sw 0 0\nEOF\nprintf 'vm.swappiness=10\\n' > vps-mau/etc/sysctl.d/99-swap.conf\ncat <<'EOF' > vps-mau/timedatectl.txt\n               Local time: Fri 2026-08-22 18:21:07 UTC\n           Universal time: Fri 2026-08-22 18:21:07 UTC\n                Time zone: Etc/UTC (UTC, +0000)\nSystem clock synchronized: yes\n              NTP service: active\nEOF\n\nmkdir -p vps-loi/etc/sudoers.d vps-loi/etc/apt/apt.conf.d vps-loi/etc/sysctl.d vps-loi/var/run\ncat <<'EOF' > vps-loi/sshd-T.txt\nport 22\npermitrootlogin no\npasswordauthentication yes\nEOF\nprintf 'deploy ALL=(ALL) NOPASSWD: ALL\\n' > vps-loi/etc/sudoers.d/deploy.conf\ncat <<'EOF' > vps-loi/etc/apt/apt.conf.d/50unattended-upgrades\nUnattended-Upgrade::Allowed-Origins {\n        \"${distro_id}:${distro_codename}-security\";\n        \"${distro_id}:${distro_codename}-updates\";\n};\nUnattended-Upgrade::Remove-Unused-Kernel-Packages \"false\";\nEOF\nprintf 'UUID=2222-bbbb / ext4 defaults 0 1\\n' > vps-loi/etc/fstab\nprintf 'vm.swappiness=60\\n' > vps-loi/etc/sysctl.d/99-swap.conf\ncat <<'EOF' > vps-loi/timedatectl.txt\n                Time zone: Asia/Ho_Chi_Minh (+07, +0700)\nSystem clock synchronized: no\n              NTP service: inactive\nEOF\nprintf '*** System restart required ***\\n' > vps-loi/var/run/reboot-required\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-113-write-a-server-hardening-and-mainte.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f bai.sh ]; then\n  echo \"Thiếu tệp bai.sh.\"\n  exit 1\nfi\n\n_tmp=\".kiem_b6_$$\"\ntrap 'rm -rf \"$_tmp\"' EXIT\nmkdir -p \"$_tmp\"\n\nif bash bai.sh >/dev/null 2>&1; then\n  echo \"Script phải thoát khác 0 khi thiếu tham số thư mục.\"\n  err=1\nfi\n\nif bash bai.sh \"$_tmp/khong-ton-tai\" >/dev/null 2>&1; then\n  echo \"Script phải thoát khác 0 khi thư mục đầu vào không tồn tại.\"\n  err=1\nfi\n\nd1=\"$_tmp/vps-chuan\"\nmkdir -p \"$d1/etc/sudoers.d\" \"$d1/etc/apt/apt.conf.d\" \"$d1/etc/sysctl.d\" \"$d1/var/run\"\nprintf 'port 22\\npermitrootlogin no\\npasswordauthentication no\\n' > \"$d1/sshd-T.txt\"\nprintf 'deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart app\\n' > \"$d1/etc/sudoers.d/deploy\"\ncat <<'EOF' > \"$d1/etc/apt/apt.conf.d/50unattended-upgrades\"\nUnattended-Upgrade::Allowed-Origins {\n        \"${distro_id}:${distro_codename}-security\";\n};\nUnattended-Upgrade::Remove-Unused-Kernel-Packages \"true\";\nEOF\nprintf 'UUID=1 / ext4 defaults 0 1\\n/swapfile none swap sw 0 0\\n' > \"$d1/etc/fstab\"\nprintf 'vm.swappiness = 10\\n' > \"$d1/etc/sysctl.d/99-swap.conf\"\ncat <<'EOF' > \"$d1/timedatectl.txt\"\n                Time zone: Etc/UTC (UTC, +0000)\nSystem clock synchronized: yes\n              NTP service: active\nEOF\n\nout1=$(bash bai.sh \"$d1\" 2>/dev/null)\nrc1=$?\nexp1=$(printf 'OK ssh\\nOK sudoers\\nOK updates\\nOK swap\\nOK clock\\nOK reboot')\nif [ \"$rc1\" -ne 0 ]; then\n  echo \"Script phải thoát 0 khi bộ dữ liệu đạt mọi mục.\"\n  err=1\nfi\nif [ \"$out1\" != \"$exp1\" ]; then\n  echo \"Đầu ra với bộ dữ liệu đạt chuẩn chưa đúng.\"\n  err=1\nfi\n\nd2=\"$_tmp/vps co dau cach\"\nmkdir -p \"$d2/etc/sudoers.d\" \"$d2/etc/apt/apt.conf.d\" \"$d2/etc/sysctl.d\" \"$d2/var/run\"\nprintf 'port 22\\npermitrootlogin no\\npasswordauthentication yes\\n' > \"$d2/sshd-T.txt\"\nprintf 'deploy ALL=(root) NOPASSWD: /usr/bin/systemctl reload nginx\\n' > \"$d2/etc/sudoers.d/deploy.conf\"\n: > \"$d2/etc/apt/apt.conf.d/50unattended-upgrades\"\nprintf 'UUID=1 / ext4 defaults 0 1\\n' > \"$d2/etc/fstab\"\nprintf 'vm.swappiness=60\\n' > \"$d2/etc/sysctl.d/99-swap.conf\"\ncat <<'EOF' > \"$d2/timedatectl.txt\"\n                Time zone: Asia/Ho_Chi_Minh (+07, +0700)\nSystem clock synchronized: no\n              NTP service: inactive\nEOF\nprintf '*** System restart required ***\\n' > \"$d2/var/run/reboot-required\"\n\nout2=$(bash bai.sh \"$d2\" 2>/dev/null)\nrc2=$?\nexp2=$(printf 'FAIL ssh\\nFAIL sudoers\\nFAIL updates\\nFAIL swap\\nFAIL clock\\nWARN reboot')\nif [ \"$rc2\" -eq 0 ]; then\n  echo \"Script phải thoát khác 0 khi có ít nhất một mục FAIL.\"\n  err=1\nfi\nif [ \"$out2\" != \"$exp2\" ]; then\n  echo \"Script xử lý chưa đúng bộ dữ liệu khó (tên thư mục có dấu cách, tệp rỗng, lỗi dấu chấm trong sudoers.d).\"\n  err=1\nfi\n\nd3=\"$_tmp/vps warn reboot\"\nmkdir -p \"$d3/etc/sudoers.d\" \"$d3/etc/apt/apt.conf.d\" \"$d3/etc/sysctl.d\" \"$d3/var/run\"\nprintf 'permitrootlogin no\\npasswordauthentication no\\n' > \"$d3/sshd-T.txt\"\nprintf 'Unattended-Upgrade::Remove-Unused-Kernel-Packages \"true\";\\n' > \"$d3/etc/apt/apt.conf.d/50unattended-upgrades\"\nprintf '/swapfile none swap sw 0 0\\n' > \"$d3/etc/fstab\"\nprintf 'vm.swappiness=10\\n' > \"$d3/etc/sysctl.d/99-swap.conf\"\ncat <<'EOF' > \"$d3/timedatectl.txt\"\n                Time zone: Etc/UTC (UTC, +0000)\nSystem clock synchronized: yes\n              NTP service: active\nEOF\nprintf '*** System restart required ***\\n' > \"$d3/var/run/reboot-required\"\n\nout3=$(bash bai.sh \"$d3\" 2>/dev/null)\nrc3=$?\nexp3=$(printf 'OK ssh\\nOK sudoers\\nOK updates\\nOK swap\\nOK clock\\nWARN reboot')\nif [ \"$rc3\" -ne 0 ]; then\n  echo \"Khi chỉ có WARN reboot mà không có FAIL, script vẫn phải thoát 0.\"\n  err=1\nfi\nif [ \"$out3\" != \"$exp3\" ]; then\n  echo \"Script xử lý chưa đúng khi thư mục sudoers.d rỗng hoặc khi có tệp reboot-required.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo tệp script bai.sh kiểm tra đủ 6 mục gia cố và bảo trì máy chủ\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra tham số đầu vào\nif [ $# -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: bash bai.sh <thu-muc-snapshot>\" >&2\n  exit 1\nfi\n\ndir=\"$1\"\nfailed=0\n\n# 1. Kiểm tra kết quả sshd -T\nif [ -f \"$dir/sshd-T.txt\" ] \\\n  && grep -iqE '^[[:space:]]*passwordauthentication[[:space:]]+no[[:space:]]*$' \"$dir/sshd-T.txt\" \\\n  && grep -iqE '^[[:space:]]*permitrootlogin[[:space:]]+no[[:space:]]*$' \"$dir/sshd-T.txt\"; then\n  echo \"OK ssh\"\nelse\n  echo \"FAIL ssh\"\n  failed=1\nfi\n\n# 2. Kiểm tra sudoers.d: không dấu chấm trong tên tệp, không cấp NOPASSWD: ALL\nsudo_ok=1\nif [ ! -d \"$dir/etc/sudoers.d\" ]; then\n  sudo_ok=0\nelse\n  for f in \"$dir/etc/sudoers.d\"/*; do\n    [ -e \"$f\" ] || continue\n    case \"${f##*/}\" in\n      *.*) sudo_ok=0 ;;\n    esac\n    if [ -f \"$f\" ] && awk '!/^[ \\t]*#/ && /NOPASSWD:[ \\t]*ALL/ { found=1 } END { exit !found }' \"$f\"; then\n      sudo_ok=0\n    fi\n  done\nfi\nif [ \"$sudo_ok\" -eq 1 ]; then\n  echo \"OK sudoers\"\nelse\n  echo \"FAIL sudoers\"\n  failed=1\nfi\n\n# 3. Kiểm tra unattended-upgrades: dọn kernel cũ, chỉ dùng -security (không có -updates)\nupd=\"$dir/etc/apt/apt.conf.d/50unattended-upgrades\"\nif [ -f \"$upd\" ] \\\n  && awk '!/^[ \\t]*(\\/\\/|#)/ && /Remove-Unused-Kernel-Packages[ \\t]+\"true\"/ { found=1 } END { exit !found }' \"$upd\" \\\n  && ! awk '!/^[ \\t]*(\\/\\/|#)/ && /-updates/ { found=1 } END { exit !found }' \"$upd\"; then\n  echo \"OK updates\"\nelse\n  echo \"FAIL updates\"\n  failed=1\nfi\n\n# 4. Kiểm tra swap trong fstab và vm.swappiness=10\nif [ -f \"$dir/etc/fstab\" ] && [ -f \"$dir/etc/sysctl.d/99-swap.conf\" ] \\\n  && awk '!/^[ \\t]*#/ && $3 == \"swap\" { found=1 } END { exit !found }' \"$dir/etc/fstab\" \\\n  && awk '!/^[ \\t]*#/ && /^[ \\t]*vm\\.swappiness[ \\t]*=[ \\t]*10[ \\t]*$/ { found=1 } END { exit !found }' \"$dir/etc/sysctl.d/99-swap.conf\"; then\n  echo \"OK swap\"\nelse\n  echo \"FAIL swap\"\n  failed=1\nfi\n\n# 5. Kiểm tra đồng hồ: đã đồng bộ, NTP đang chạy và múi giờ UTC\nclk=\"$dir/timedatectl.txt\"\nif [ -f \"$clk\" ] \\\n  && grep -q 'System clock synchronized:[[:space:]]*yes' \"$clk\" \\\n  && grep -q 'NTP service:[[:space:]]*active' \"$clk\" \\\n  && grep -q 'Time zone:.*UTC' \"$clk\"; then\n  echo \"OK clock\"\nelse\n  echo \"FAIL clock\"\n  failed=1\nfi\n\n# 6. Kiểm tra cờ yêu cầu khởi động lại (chỉ cảnh báo, không làm hỏng mã thoát)\nif [ -f \"$dir/var/run/reboot-required\" ]; then\n  echo \"WARN reboot\"\nelse\n  echo \"OK reboot\"\nfi\n\nexit \"$failed\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A failed requirement must survive later successful checks. An advisory reboot message alone should not fail the audit.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ $# -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: bash bai.sh &lt;thu-muc-snapshot&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\nfailed=0\n\nif [ -f \"$dir/sshd-T.txt\" ] \\\n  &amp;&amp; grep -iqE '^[[:space:]]*passwordauthentication[[:space:]]+no[[:space:]]*$' \"$dir/sshd-T.txt\" \\\n  &amp;&amp; grep -iqE '^[[:space:]]*permitrootlogin[[:space:]]+no[[:space:]]*$' \"$dir/sshd-T.txt\"; then\n  echo \"OK ssh\"\nelse\n  echo \"FAIL ssh\"\n  failed=1\nfi\n\nsudo_ok=1\nif [ ! -d \"$dir/etc/sudoers.d\" ]; then\n  sudo_ok=0\nelse\n  for f in \"$dir/etc/sudoers.d\"/*; do\n    [ -e \"$f\" ] || continue\n    case \"${f##*/}\" in\n      *.*) sudo_ok=0 ;;\n    esac\n    if [ -f \"$f\" ] &amp;&amp; awk '!/^[ \\t]*#/ &amp;&amp; /NOPASSWD:[ \\t]*ALL/ { found=1 } END { exit !found }' \"$f\"; then\n      sudo_ok=0\n    fi\n  done\nfi\nif [ \"$sudo_ok\" -eq 1 ]; then\n  echo \"OK sudoers\"\nelse\n  echo \"FAIL sudoers\"\n  failed=1\nfi\n\nupd=\"$dir/etc/apt/apt.conf.d/50unattended-upgrades\"\nif [ -f \"$upd\" ] \\\n  &amp;&amp; awk '!/^[ \\t]*(\\/\\/|#)/ &amp;&amp; /Remove-Unused-Kernel-Packages[ \\t]+\"true\"/ { found=1 } END { exit !found }' \"$upd\" \\\n  &amp;&amp; ! awk '!/^[ \\t]*(\\/\\/|#)/ &amp;&amp; /-updates/ { found=1 } END { exit !found }' \"$upd\"; then\n  echo \"OK updates\"\nelse\n  echo \"FAIL updates\"\n  failed=1\nfi\n\nif [ -f \"$dir/etc/fstab\" ] &amp;&amp; [ -f \"$dir/etc/sysctl.d/99-swap.conf\" ] \\\n  &amp;&amp; awk '!/^[ \\t]*#/ &amp;&amp; $3 == \"swap\" { found=1 } END { exit !found }' \"$dir/etc/fstab\" \\\n  &amp;&amp; awk '!/^[ \\t]*#/ &amp;&amp; /^[ \\t]*vm\\.swappiness[ \\t]*=[ \\t]*10[ \\t]*$/ { found=1 } END { exit !found }' \"$dir/etc/sysctl.d/99-swap.conf\"; then\n  echo \"OK swap\"\nelse\n  echo \"FAIL swap\"\n  failed=1\nfi\n\nclk=\"$dir/timedatectl.txt\"\nif [ -f \"$clk\" ] \\\n  &amp;&amp; grep -q 'System clock synchronized:[[:space:]]*yes' \"$clk\" \\\n  &amp;&amp; grep -q 'NTP service:[[:space:]]*active' \"$clk\" \\\n  &amp;&amp; grep -q 'Time zone:.*UTC' \"$clk\"; then\n  echo \"OK clock\"\nelse\n  echo \"FAIL clock\"\n  failed=1\nfi\n\nif [ -f \"$dir/var/run/reboot-required\" ]; then\n  echo \"WARN reboot\"\nelse\n  echo \"OK reboot\"\nfi\n\nexit \"$failed\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script tổng hợp toàn bộ danh sách kiểm tra giờ đầu tiên và bảo trì định kỳ: xác minh cấu hình SSH đã giải quyết (<code>sshd -T</code>), quy tắc <code>sudoers.d</code> an toàn (không chứa dấu chấm <code>.</code> vì <code>sudo</code> bỏ qua, không mở rộng <code>NOPASSWD: ALL</code>), <code>unattended-upgrades</code> chỉ lấy bản vá bảo mật và dọn nhân cũ tránh đầy <code>/boot</code>, <code>swap</code> bền vững qua <code>fstab</code> với <code>vm.swappiness=10</code>, đồng hồ chạy UTC có NTP đồng bộ, và cờ <code>/var/run/reboot-required</code>. Các lỗi hay gặp là quên dấu nháy kép quanh <code>\"$dir\"</code> làm vỡ khi đường dẫn có dấu cách, quên <code>[ -e \"$f\" ] || continue</code> khi thư mục rỗng, và coi <code>WARN reboot</code> là <code>FAIL</code>.</p><pre># Tạo tệp script bai.sh kiểm tra đủ 6 mục gia cố và bảo trì máy chủ\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra tham số đầu vào\nif [ $# -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: bash bai.sh &lt;thu-muc-snapshot&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\nfailed=0\n\n# 1. Kiểm tra kết quả sshd -T\nif [ -f \"$dir/sshd-T.txt\" ] \\\n  &amp;&amp; grep -iqE '^[[:space:]]*passwordauthentication[[:space:]]+no[[:space:]]*$' \"$dir/sshd-T.txt\" \\\n  &amp;&amp; grep -iqE '^[[:space:]]*permitrootlogin[[:space:]]+no[[:space:]]*$' \"$dir/sshd-T.txt\"; then\n  echo \"OK ssh\"\nelse\n  echo \"FAIL ssh\"\n  failed=1\nfi\n\n# 2. Kiểm tra sudoers.d: không dấu chấm trong tên tệp, không cấp NOPASSWD: ALL\nsudo_ok=1\nif [ ! -d \"$dir/etc/sudoers.d\" ]; then\n  sudo_ok=0\nelse\n  for f in \"$dir/etc/sudoers.d\"/*; do\n    [ -e \"$f\" ] || continue\n    case \"${f##*/}\" in\n      *.*) sudo_ok=0 ;;\n    esac\n    if [ -f \"$f\" ] &amp;&amp; awk '!/^[ \\t]*#/ &amp;&amp; /NOPASSWD:[ \\t]*ALL/ { found=1 } END { exit !found }' \"$f\"; then\n      sudo_ok=0\n    fi\n  done\nfi\nif [ \"$sudo_ok\" -eq 1 ]; then\n  echo \"OK sudoers\"\nelse\n  echo \"FAIL sudoers\"\n  failed=1\nfi\n\n# 3. Kiểm tra unattended-upgrades: dọn kernel cũ, chỉ dùng -security (không có -updates)\nupd=\"$dir/etc/apt/apt.conf.d/50unattended-upgrades\"\nif [ -f \"$upd\" ] \\\n  &amp;&amp; awk '!/^[ \\t]*(\\/\\/|#)/ &amp;&amp; /Remove-Unused-Kernel-Packages[ \\t]+\"true\"/ { found=1 } END { exit !found }' \"$upd\" \\\n  &amp;&amp; ! awk '!/^[ \\t]*(\\/\\/|#)/ &amp;&amp; /-updates/ { found=1 } END { exit !found }' \"$upd\"; then\n  echo \"OK updates\"\nelse\n  echo \"FAIL updates\"\n  failed=1\nfi\n\n# 4. Kiểm tra swap trong fstab và vm.swappiness=10\nif [ -f \"$dir/etc/fstab\" ] &amp;&amp; [ -f \"$dir/etc/sysctl.d/99-swap.conf\" ] \\\n  &amp;&amp; awk '!/^[ \\t]*#/ &amp;&amp; $3 == \"swap\" { found=1 } END { exit !found }' \"$dir/etc/fstab\" \\\n  &amp;&amp; awk '!/^[ \\t]*#/ &amp;&amp; /^[ \\t]*vm\\.swappiness[ \\t]*=[ \\t]*10[ \\t]*$/ { found=1 } END { exit !found }' \"$dir/etc/sysctl.d/99-swap.conf\"; then\n  echo \"OK swap\"\nelse\n  echo \"FAIL swap\"\n  failed=1\nfi\n\n# 5. Kiểm tra đồng hồ: đã đồng bộ, NTP đang chạy và múi giờ UTC\nclk=\"$dir/timedatectl.txt\"\nif [ -f \"$clk\" ] \\\n  &amp;&amp; grep -q 'System clock synchronized:[[:space:]]*yes' \"$clk\" \\\n  &amp;&amp; grep -q 'NTP service:[[:space:]]*active' \"$clk\" \\\n  &amp;&amp; grep -q 'Time zone:.*UTC' \"$clk\"; then\n  echo \"OK clock\"\nelse\n  echo \"FAIL clock\"\n  failed=1\nfi\n\n# 6. Kiểm tra cờ yêu cầu khởi động lại (chỉ cảnh báo, không làm hỏng mã thoát)\nif [ -f \"$dir/var/run/reboot-required\" ]; then\n  echo \"WARN reboot\"\nelse\n  echo \"OK reboot\"\nfi\n\nexit \"$failed\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

@@ -130,16 +130,478 @@
       "description": "Luyện: 3.6 — awk: cả một ngôn ngữ gói trong một dòng · 10 đề"
     },
     {
+      "slug": "lnx-4-1-mo-hinh-quyen",
+      "name": "4.1 — The permission model, and what rwx means on a directory",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 4.1 — Mô hình quyền, và rwx nghĩa là gì trên một thư mục · 10 đề"
+    },
+    {
+      "slug": "lnx-4-3-bit-dac-biet",
+      "name": "4.3 — setuid, setgid and the sticky bit",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 4.3 — setuid, setgid và bit dính · 10 đề"
+    },
+    {
+      "slug": "lnx-4-4-nguoi-dung-nhom-sudo",
+      "name": "4.4 — Users, groups and sudo",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 4.4 — Người dùng, nhóm và sudo · 10 đề"
+    },
+    {
+      "slug": "lnx-4-5-chan-doan-permission-denied",
+      "name": "4.5 — Diagnosing \"Permission denied\" instead of reaching for sudo",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 4.5 — Chẩn đoán \"Permission denied\" thay vì vớ lấy sudo · 10 đề"
+    },
+    {
+      "slug": "lnx-5-1-tien-trinh-la-gi",
+      "name": "5.1 — What a process is, and how to look at one",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 5.1 — Tiến trình là gì, và nhìn vào nó bằng cách nào · 10 đề"
+    },
+    {
+      "slug": "lnx-5-2-top-tai-bo-nho",
+      "name": "5.2 — Watching a live system: top, load average and memory",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 5.2 — Nhìn một hệ thống đang chạy: top, tải trung bình và bộ nhớ · 10 đề"
+    },
+    {
+      "slug": "lnx-5-3-tin-hieu",
+      "name": "5.3 — Signals: what Ctrl-C actually sends",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 5.3 — Tín hiệu: Ctrl-C thật ra gửi cái gì · 10 đề"
+    },
+    {
+      "slug": "lnx-5-4-job-chay-nen",
+      "name": "5.4 — Jobs, background, and surviving a closed terminal",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 5.4 — Job, chạy nền, và sống sót khi terminal đóng lại · 10 đề"
+    },
+    {
+      "slug": "lnx-6-1-bien-thay-the-lenh",
+      "name": "6.1 — Variables, command substitution and arithmetic",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 6.1 — Biến, thay thế lệnh và số học · 10 đề"
+    },
+    {
+      "slug": "lnx-6-2-dau-nhay",
+      "name": "6.2 — Quoting: the one rule that stops scripts breaking",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 6.2 — Dấu nháy: luật duy nhất làm script thôi vỡ · 10 đề"
+    },
+    {
+      "slug": "lnx-6-3-khai-trien-tham-so",
+      "name": "6.3 — Parameter expansion: string work without leaving bash",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 6.3 — Khai triển tham số: xử lý chuỗi mà không phải rời khỏi bash · 10 đề"
+    },
+    {
+      "slug": "lnx-6-4-ma-thoat-dieu-kien",
+      "name": "6.4 — Exit codes, conditions and case",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 6.4 — Mã thoát, điều kiện và case · 10 đề"
+    },
+    {
+      "slug": "lnx-6-5-vong-lap-ham",
+      "name": "6.5 — Loops and functions",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 6.5 — Vòng lặp và hàm · 10 đề"
+    },
+    {
+      "slug": "lnx-7-1-khung-script",
+      "name": "7.1 — The skeleton: shebang, strict mode, and its traps",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 7.1 — Bộ khung: shebang, chế độ nghiêm ngặt, và những cái bẫy của nó · 10 đề"
+    },
+    {
+      "slug": "lnx-7-2-tham-so-kiem-tra",
+      "name": "7.2 — Arguments, options and validation",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 7.2 — Tham số, tuỳ chọn và kiểm tính hợp lệ · 10 đề"
+    },
+    {
+      "slug": "lnx-7-3-trap-don-dep",
+      "name": "7.3 — trap, temp files and locks: cleaning up no matter what",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 7.3 — trap, file tạm và khoá: dọn dẹp bất kể chuyện gì xảy ra · 10 đề"
+    },
+    {
+      "slug": "lnx-7-4-go-loi-script",
+      "name": "7.4 — Debugging a script without scattering echo",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 7.4 — Gỡ lỗi một script mà không phải rắc echo khắp nơi · 10 đề"
+    },
+    {
+      "slug": "lnx-7-5-script-hoan-chinh",
+      "name": "7.5 — A complete script, and when bash is the wrong tool",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 7.5 — Một script hoàn chỉnh, và khi nào bash là công cụ sai · 10 đề"
+    },
+    {
+      "slug": "lnx-8-1-path",
+      "name": "8.1 — PATH, and why \"command not found\"",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 8.1 — PATH, và vì sao có \"command not found\" · 10 đề"
+    },
+    {
+      "slug": "lnx-8-2-file-khoi-dong",
+      "name": "8.2 — Startup files: which one is actually read",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 8.2 — File khởi động: rốt cuộc file nào được đọc · 10 đề"
+    },
+    {
+      "slug": "lnx-8-4-tuy-bien-shell",
+      "name": "8.4 — Customising the shell: aliases, functions, prompt, history",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 8.4 — Tuỳ biến shell: bí danh, hàm, dấu nhắc, lịch sử · 10 đề"
+    },
+    {
+      "slug": "lnx-9-1-giao-dien-cong-dns",
+      "name": "9.1 — The network from the shell: interfaces, ports and DNS",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 9.1 — Mạng nhìn từ shell: giao diện, cổng và DNS · 10 đề"
+    },
+    {
+      "slug": "lnx-9-2-curl",
+      "name": "9.2 — curl: the flags that matter",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 9.2 — curl: những cờ thật sự quan trọng · 10 đề"
+    },
+    {
+      "slug": "lnx-9-4-scp-rsync",
+      "name": "9.4 — Moving files: scp, rsync and the trailing slash",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 9.4 — Chuyển file: scp, rsync và dấu gạch chéo cuối · 10 đề"
+    },
+    {
+      "slug": "lnx-9-5-tuong-lua",
+      "name": "9.5 — Firewalls, and where the packet actually stops",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 9.5 — Tường lửa, và gói tin thật ra dừng ở đâu · 10 đề"
+    },
+    {
+      "slug": "lnx-10-1-dia-day",
+      "name": "10.1 — The disk is full: finding out what filled it",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 10.1 — Đĩa đầy: tìm ra cái gì làm nó đầy · 10 đề"
+    },
+    {
+      "slug": "lnx-10-2-goi-phan-mem",
+      "name": "10.2 — Packages: apt, dnf, and what not to install globally",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 10.2 — Gói phần mềm: apt, dnf, và thứ không nên cài toàn cục · 10 đề"
+    },
+    {
+      "slug": "lnx-10-3-log-journalctl",
+      "name": "10.3 — Logs: journalctl, /var/log and rotation",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 10.3 — Log: journalctl, /var/log và việc xoay vòng · 10 đề"
+    },
+    {
+      "slug": "lnx-11-1-systemd-unit",
+      "name": "11.1 — systemd units: running your app as a service",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 11.1 — Unit của systemd: chạy ứng dụng của bạn như một dịch vụ · 10 đề"
+    },
+    {
+      "slug": "lnx-11-2-cron-timer",
+      "name": "11.2 — Scheduling: cron and systemd timers",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 11.2 — Hẹn giờ: cron và timer của systemd · 10 đề"
+    },
+    {
+      "slug": "lnx-11-3-gia-co-may-chu",
+      "name": "11.3 — Hardening a server: the first hour, and the routine after",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 11.3 — Gia cố một máy chủ: giờ đầu tiên, và nếp thường ngày sau đó · 10 đề"
+    },
+    {
+      "slug": "lnx-12-1-phuong-phap",
+      "name": "12.1 — A method for a machine you have never seen",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 12.1 — Một phương pháp cho cái máy bạn chưa từng thấy · 10 đề"
+    },
+    {
+      "slug": "lnx-12-2-no-chet",
+      "name": "12.2 — Cookbook: it is down",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 12.2 — Sách công thức: nó chết · 10 đề"
+    },
+    {
+      "slug": "lnx-12-3-no-cham",
+      "name": "12.3 — Cookbook: it is slow",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 12.3 — Sách công thức: nó chậm · 10 đề"
+    },
+    {
+      "slug": "lnx-12-4-no-la",
+      "name": "12.4 — Cookbook: it is weird",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 12.4 — Sách công thức: nó lạ · 10 đề"
+    },
+    {
+      "slug": "lnx-12-5-tong-ket",
+      "name": "12.5 — What you can do now, and what to learn next",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 12.5 — Giờ bạn làm được gì, và học tiếp cái gì · 10 đề"
+    },
+    {
+      "slug": "lnx-13-1-mang-mang-ket-hop",
+      "name": "13.1 — Indexed and associative arrays, mapfile and namerefs",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 13.1 — Mảng chỉ số, mảng kết hợp, mapfile và nameref · 10 đề"
+    },
+    {
+      "slug": "lnx-13-2-luong-nang-cao",
+      "name": "13.2 — Streams in depth: file descriptors, process substitution, here-docs, FIFOs and coproc",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 13.2 — Luồng nâng cao: file descriptor, process substitution, heredoc, fifo và coproc · 10 đề"
+    },
+    {
+      "slug": "lnx-13-3-song-song-toc-do",
+      "name": "13.3 — Parallel and fast: forks, xargs -P, wait -n, GNU parallel and measuring",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 13.3 — Chạy song song và nhanh: fork, xargs -P, wait -n, GNU parallel và cách đo · 10 đề"
+    },
+    {
+      "slug": "lnx-13-4-script-chuyen-nghiep",
+      "name": "13.4 — Expert-level scripts: long options, stack traces, logging, tests and linting",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 13.4 — Script mức chuyên gia: cờ dài, stack trace, log có mức, kiểm thử và lint · 10 đề"
+    },
+    {
+      "slug": "lnx-14-1-ben-trong-nhan",
+      "name": "14.1 — Inside the kernel: system calls, /proc, namespaces, cgroups and capabilities",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 14.1 — Bên trong nhân: system call, /proc, namespaces, cgroups và capabilities · 10 đề"
+    },
+    {
+      "slug": "lnx-14-2-hieu-nang",
+      "name": "14.2 — Performance with the USE method: CPU, memory, disk and network down to the function",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 14.2 — Hiệu năng theo phương pháp USE: CPU, bộ nhớ, đĩa và mạng, xuống tới từng hàm · 10 đề"
+    },
+    {
+      "slug": "lnx-14-3-luu-tru",
+      "name": "14.3 — Disks and filesystems: partitions, fstab, LVM, swap and checksums",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 14.3 — Đĩa và hệ thống file: phân vùng, fstab, LVM, swap và checksum · 10 đề"
+    },
+    {
+      "slug": "lnx-14-4-bao-mat-sau",
+      "name": "14.4 — Security in depth: SSH keys, nftables, fail2ban, SELinux, narrow sudo, lynis",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 14.4 — Bảo mật sâu: khoá SSH, nftables, fail2ban, SELinux, sudo hẹp, lynis · 10 đề"
+    },
+    {
+      "slug": "lnx-15-1-macos-zsh-bsd",
+      "name": "15.1 — macOS: a real Unix with zsh, bash 3.2 and BSD tools",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 15.1 — macOS: một Unix thật với zsh, bash 3.2 và công cụ BSD · 10 đề"
+    },
+    {
+      "slug": "lnx-15-2-macos-cong-cu",
+      "name": "15.2 — macOS tools: Homebrew, launchd, and the commands only a Mac has",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 15.2 — Công cụ của macOS: Homebrew, launchd và những lệnh chỉ Mac có · 10 đề"
+    },
+    {
+      "slug": "lnx-15-3-windows-wsl2",
+      "name": "15.3 — Windows: WSL2, Git Bash, and the CRLF bug from start to finish",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 15.3 — Windows: WSL2, Git Bash, và lỗi CRLF từ đầu tới cuối · 10 đề"
+    },
+    {
+      "slug": "lnx-15-4-powershell-cho-nguoi-biet-bash",
+      "name": "15.4 — PowerShell for people who already know bash",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 15.4 — PowerShell cho người đã biết bash · 10 đề"
+    },
+    {
+      "slug": "lnx-16-1-dung-may",
+      "name": "16.1 — Day 1: a fresh VPS set up by an idempotent bootstrap script",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 16.1 — Ngày 1: dựng VPS mới bằng một script bootstrap chạy lại không hỏng · 10 đề"
+    },
+    {
+      "slug": "lnx-16-2-deploy-script",
+      "name": "16.2 — A production deploy script, and the systemd unit that runs the app",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 16.2 — Script deploy mức production, và unit systemd chạy app · 10 đề"
+    },
+    {
+      "slug": "lnx-16-3-tu-dong-hoa-giam-sat",
+      "name": "16.3 — Automation and monitoring: backups, log rotation, alerts and a morning report",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 16.3 — Tự động hoá và giám sát: sao lưu, xoay vòng log, cảnh báo và báo cáo buổi sáng · 10 đề"
+    },
+    {
+      "slug": "lnx-16-4-su-co-tuan-dau",
+      "name": "16.4 — The first week in production: eight classic incidents, rebuilt for real",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 16.4 — Tuần đầu trên production: tám sự cố kinh điển, dựng lại thật · 10 đề"
+    },
+    {
+      "slug": "lnx-17-1-tam-lenh-con-thieu",
+      "name": "17.1 — The eight missing workhorse commands",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 17.1 — Tám lệnh còn thiếu khi đi làm · 10 đề"
+    },
+    {
+      "slug": "lnx-17-2-bang-tra-nhanh",
+      "name": "17.2 — Situation-based cheat sheet (172 commands)",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 17.2 — Bảng tra nhanh theo tình huống (172 lệnh) · 10 đề"
+    },
+    {
+      "slug": "lnx-17-3-hoc-lenh-moi-5-phut",
+      "name": "17.3 — Learn any new command in 5 minutes",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 17.3 — Học một lệnh mới trong 5 phút · 10 đề"
+    },
+    {
+      "slug": "lnx-18-1-ai-lam-gi-tren-may",
+      "name": "18.1 — Who does what on your computer",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 18.1 — Ai làm gì trên máy của bạn · 10 đề"
+    },
+    {
+      "slug": "lnx-18-2-ai-cham-vao-may",
+      "name": "18.2 — How an AI reaches your computer",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 18.2 — AI chạm vào máy bạn bằng cách nào · 10 đề"
+    },
+    {
       "slug": "lnx-18-3-mo-mot-lenh-dai",
       "name": "18.3 Take a long command apart",
       "level": "INTERMEDIATE",
-      "description": "Luyện: Cut a line into its commands · What does the program receive? · Which files will be written?"
+      "description": "Luyện: 18.3 — Mổ một lệnh dài · 13 đề"
     },
     {
       "slug": "lnx-18-4-nam-cau-hoi",
       "name": "18.4 Five questions before you say yes",
       "level": "INTERMEDIATE",
-      "description": "Luyện: Read, write or danger? · What did nobody order?"
+      "description": "Luyện: 18.4 — Năm câu hỏi trước khi gật đầu · 12 đề"
+    },
+    {
+      "slug": "lnx-19-1-du-an-la",
+      "name": "19.1 — Walking into an unfamiliar project: rg, fd, git grep and less",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 19.1 — Vào một dự án lạ: rg, fd, git grep và less · 5 đề"
+    },
+    {
+      "slug": "lnx-19-2-nano-vim",
+      "name": "19.2 — Editing files without a mouse: nano, and just enough vim",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 19.2 — Sửa tệp không cần chuột: nano, và vim vừa đủ dùng · 5 đề"
+    },
+    {
+      "slug": "lnx-19-3-vong-sua-thu",
+      "name": "19.3 — The working loop: small edit, run the test, read the error, look at the diff",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 19.3 — Vòng làm việc: sửa nhỏ, chạy test, đọc lỗi, xem diff · 5 đề"
+    },
+    {
+      "slug": "lnx-19-4-chay-du-an",
+      "name": "19.4 — Running a project: npm, mvn, environment variables, busy ports, background servers",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 19.4 — Chạy dự án: npm, mvn, biến môi trường, cổng bị chiếm, máy chủ chạy nền · 5 đề"
+    },
+    {
+      "slug": "lnx-19-5-ket-qua-dai",
+      "name": "19.5 — Reading long output: find the first error, keep and filter the log",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 19.5 — Đọc kết quả dài: tìm lỗi đầu tiên, lưu và lọc log · 5 đề"
+    },
+    {
+      "slug": "lnx-19-6-curl-jq",
+      "name": "19.6 — JSON and APIs: curl together with jq",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 19.6 — JSON và API: curl đi cùng jq · 5 đề"
+    },
+    {
+      "slug": "lnx-19-7-psql",
+      "name": "19.7 — A database from the terminal: psql",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 19.7 — Cơ sở dữ liệu từ terminal: psql · 5 đề"
+    },
+    {
+      "slug": "lnx-19-8-lab",
+      "name": "19.8 — 🧪 Lab 19: you are handed a strange, broken project",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 19.8 — 🧪 Lab 19: bạn được giao một dự án lạ đang hỏng · 5 đề"
+    },
+    {
+      "slug": "lnx-21-2-may-nay-la-may-gi",
+      "name": "21.2 — What machine is this, and is it still any good?",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 21.2 — Máy này là máy gì, còn dùng tốt không: CPU, RAM, ổ, pin, khoá tài khoản · 5 đề"
+    },
+    {
+      "slug": "lnx-21-3-may-cham-nong",
+      "name": "21.3 — Slow, hot, noisy: who is using up the machine",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 21.3 — Máy chậm, nóng, ồn: ai đang ăn hết sức máy (CPU, RAM, ổ đĩa, nhiệt) · 5 đề"
+    },
+    {
+      "slug": "lnx-21-4-o-day-o-hong",
+      "name": "21.4 — A full disk and a dying disk: data first",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 21.4 — Ổ đầy, và ổ sắp hỏng: cứu dữ liệu trước, dọn sau · 5 đề"
+    },
+    {
+      "slug": "lnx-21-5-mat-mang-wifi",
+      "name": "21.5 — \"The Internet is gone\": six layers, and a Wi-Fi that kept dropping",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 21.5 — \"Mất mạng rồi\": sáu lớp từ dây tới DNS, và ca Wi-Fi rớt liên tục · 5 đề"
+    },
+    {
+      "slug": "lnx-21-6-doc-log-ba-he",
+      "name": "21.6 — Reading three logs: restarts, crashes, blue screens",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 21.6 — Đọc log ba hệ: máy tự khởi động lại, ứng dụng văng, màn hình xanh · 5 đề"
+    },
+    {
+      "slug": "lnx-21-7-ung-dung",
+      "name": "21.7 — Apps that will not open: version, data, settings, ports",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 21.7 — Ứng dụng: từ đâu tới, để dữ liệu ở đâu, vì sao không mở, gỡ cho sạch · 5 đề"
+    },
+    {
+      "slug": "lnx-21-8-may-co-gi-la",
+      "name": "21.8 — Is something strange going on? Spotting malware safely",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 21.8 — Máy có gì lạ không: nhận ra mã độc, dọn an toàn, khi nào cài lại · 5 đề"
+    },
+    {
+      "slug": "lnx-21-9-khammay",
+      "name": "21.9 — Writing khammay: one check-up tool for three systems",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 21.9 — Tự viết khammay: một lệnh, một bản khám cho cả ba hệ · 5 đề"
+    },
+    {
+      "slug": "lnx-21-10-mot-du-an-ba-may",
+      "name": "21.10 — One project, three machines: \"but it works on mine\"",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 21.10 — Một dự án, ba máy: \"máy tớ chạy được mà\" · 5 đề"
+    },
+    {
+      "slug": "lnx-21-12-bang-tra",
+      "name": "21.12 — One-page reference: the same job on three systems",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 21.12 — Bảng tra một trang: cùng một việc, ba hệ gõ gì · 5 đề"
+    },
+    {
+      "slug": "lnx-22-5-linux-co-man-hinh",
+      "name": "22.5 — Linux with a screen, and what servers use instead",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 22.5 — Linux có màn hình, và máy chủ thì dùng gì thay · 5 đề"
+    },
+    {
+      "slug": "lnx-22-6-log-may-chu",
+      "name": "22.6 — Server logs: from error 500 to the exact line",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 22.6 — Log máy chủ: từ lỗi 500 về đúng dòng log · 5 đề"
     }
   ]
 }

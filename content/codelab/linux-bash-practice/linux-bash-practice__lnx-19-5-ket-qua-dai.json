@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-19-5-ket-qua-dai",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-19-5-ket-qua-dai"
+  },
+  "exercises": [
+    {
+      "title": "Linux 19.5 Test status through a pipe",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "bash",
+        "cat",
+        "echo",
+        "set"
+      ],
+      "prerequisites": [
+        "lnx-19-5-ket-qua-dai"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>bash -c 'exit 3' | cat\necho \"$?\"\nset -o pipefail\nbash -c 'exit 3' | cat\necho \"$?\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>bash -c 'exit 3' | cat\necho \"$?\"\nset -o pipefail\nbash -c 'exit 3' | cat\necho \"$?\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 19.5 Test status through a pipe\n\nAnswer in the answer panel (no code needed).\n\n1. Whose exit code does a pipeline return? What does this print?Ống dẫn trả về mã của ai? Đoạn này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n0\n3\n\nThe first pipeline reports the final command’s success. With pipefail the earlier status becomes visible.\n\nBình thường mã thoát là của lệnh cuối, ở đây `cat` thành công nên là `0`. Khi bật `pipefail`, chỉ cần một lệnh trong ống hỏng là cả ống báo hỏng, nên lần hai ra `3`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>0\n3</pre><p>The first pipeline reports the final command’s success. With pipefail the earlier status becomes visible.</p>",
+      "solutionExplanationHtmlVi": "<pre>0\n3</pre><p>Bình thường mã thoát là của lệnh cuối, ở đây <code>cat</code> thành công nên là <code>0</code>. Khi bật <code>pipefail</code>, chỉ cần một lệnh trong ống hỏng là cả ống báo hỏng, nên lần hai ra <code>3</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Whose exit code does a pipeline return? What does this print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Ống dẫn trả về mã của ai? Đoạn này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>0\n0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>3\n3</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>0\n3</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>3\n0</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The first pipeline reports the final command’s success. With pipefail the earlier status becomes visible.</p><p><i>VI: Bình thường mã thoát là của lệnh cuối, ở đây <code>cat</code> thành công nên là <code>0</code>. Khi bật <code>pipefail</code>, chỉ cần một lệnh trong ống hỏng là cả ống báo hỏng, nên lần hai ra <code>3</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 19.5 Find the first error in a long log",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "cut",
+        "sed",
+        "arithmetic"
+      ],
+      "prerequisites": [
+        "lnx-19-5-ket-qua-dai"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Last night's build failed and left <code>build.log</code>, more than 500 lines long. An scrolls to the bottom, sees a dozen <code>ERROR</code> lines, and has no idea where to start. Later errors are usually just fallout from the <b>first one</b>.<br><br>Cut a readable piece for An: write exactly <b>5 consecutive lines</b> of <code>build.log</code> to <code>trich.txt</code>: the 2 lines before the first error, that line itself, and the 2 lines after.<br><br>Careful: <code>0 error(s) so far</code> is good news, not an error. Real error lines start with the word <code>ERROR</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bản dựng tối qua hỏng, để lại <code>build.log</code> dài hơn 500 dòng. An kéo xuống cuối, thấy cả chục dòng <code>ERROR</code> và không biết bắt đầu từ đâu. Lỗi sau thường chỉ là hậu quả của <b>lỗi đầu tiên</b>.<br><br>Hãy cắt cho An một đoạn vừa đủ đọc: ghi vào <code>trich.txt</code> đúng <b>5 dòng liền nhau</b> của <code>build.log</code>, gồm 2 dòng trước lỗi đầu tiên, chính dòng đó, và 2 dòng sau.<br><br>Coi chừng: dòng <code>0 error(s) so far</code> là tin vui, không phải lỗi. Dòng lỗi thật bắt đầu bằng chữ <code>ERROR</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Locate the first error with a numbered search.|||`grep -n -m1 '^ERROR' build.log` in dòng khớp đầu tiên kèm số dòng rồi dừng. Dấu `^` nghĩa là \"ở đầu dòng\".",
+        "Print the range from two lines before through two lines after.|||`grep -m1 -B2 -A2` đủ dùng, nhưng cách chắc ăn hơn là `sed -n 'a,bp' build.log`, với a là số dòng trừ 2, b là số dòng cộng 2."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-195-find-the-first-error-in-a-long-log.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nawk 'BEGIN {\n  for (i = 1; i <= 540; i++) {\n    if (i == 120) print \"check: 0 error(s) so far\"\n    else if (i == 311) print \"step 311: doc tep cau hinh\"\n    else if (i == 312) print \"step 312: tim goi \\\"tinh-tien\\\"\"\n    else if (i == 313) print \"ERROR khong tim thay goi \\\"tinh-tien\\\" (cau-hinh/goi.txt dong 8)\"\n    else if (i == 314) print \"step 314: bo qua goi thieu\"\n    else if (i == 315) print \"step 315: dich tiep phan con lai\"\n    else if (i > 480 && i % 5 == 0) print \"ERROR khong dich duoc trang-\" i \".js\"\n    else print \"step \" i \": ok\"\n  }\n}' > build.log\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-195-find-the-first-error-in-a-long-log.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s trich.txt ]; then echo \"Chưa có tệp trich.txt, hoặc tệp đang trống.\"; exit 1; fi\nn=$(wc -l < trich.txt | tr -d ' ')\nmong=$(sed -n '311,315p' build.log)\nco=$(tr -d '\\r' < trich.txt)\nif [ \"$co\" = \"$mong\" ]; then exit 0; fi\ncase $co in *'0 error(s)'*) echo \"Bạn đang lấy dòng báo 0 lỗi. Dòng lỗi thật bắt đầu bằng chữ ERROR.\"; exit 1 ;; esac\nif ! printf '%s\\n' \"$co\" | grep -q 'tinh-tien\" (cau-hinh'; then echo \"Trong trich.txt chưa có dòng ERROR đầu tiên của build.log.\"; exit 1; fi\nif [ \"$n\" != 5 ]; then echo \"trich.txt cần đúng 5 dòng, hiện có $n.\"; exit 1; fi\necho \"Có dòng lỗi rồi, nhưng các dòng quanh nó chưa đúng: cần 2 dòng trước và 2 dòng sau, chép nguyên văn.\"; exit 1\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lấy số dòng của lỗi đầu tiên rồi cắt quanh nó\nn=$(grep -n -m1 '^ERROR' build.log | cut -d: -f1)\nsed -n \"$((n - 2)),$((n + 2))p\" build.log > trich.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first failure often explains subsequent errors. Its neighboring lines provide context without copying the whole log.</p><pre>n=$(grep -n -m1 '^ERROR' build.log | cut -d: -f1)\nsed -n \"$((n - 2)),$((n + 2))p\" build.log &gt; trich.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Mười hai dòng <code>ERROR</code> phía dưới đều do một gói bị thiếu ở dòng 313. Chữa dòng đó là các dòng kia tự hết. Vì vậy khi gặp nhật ký dài, hãy đi tìm lỗi <b>đầu tiên</b> và đọc vài dòng quanh nó, đừng đọc từ dưới lên.</p><pre># Lấy số dòng của lỗi đầu tiên rồi cắt quanh nó\nn=$(grep -n -m1 '^ERROR' build.log | cut -d: -f1)\nsed -n \"$((n - 2)),$((n + 2))p\" build.log &gt; trich.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 19.5 Counting versus stopping",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "grep",
+        "wc",
+        "tr"
+      ],
+      "prerequisites": [
+        "lnx-19-5-ket-qua-dai"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'ERROR a\\nok\\nERROR b\\nERROR c\\n' &gt; x.log\ngrep -c ERROR x.log\ngrep -m1 ERROR x.log | wc -l | tr -d ' '</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'ERROR a\\nok\\nERROR b\\nERROR c\\n' &gt; x.log\ngrep -c ERROR x.log\ngrep -m1 ERROR x.log | wc -l | tr -d ' '</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 19.5 Counting versus stopping\n\nAnswer in the answer panel (no code needed).\n\n1. With -m1 and -c together, what count do you get?Cờ -m1 đi cùng -c thì đếm được mấy?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n3\n1\n\nThe count includes all three errors. The limited search stops at the first one.\n\n`grep -c` đếm mọi dòng khớp, được 3. Cờ `-m1` dừng ngay sau dòng khớp đầu tiên, nên chỉ còn 1 dòng. Với nhật ký dài, `-m1` vừa nhanh vừa chỉ thẳng vào lỗi đầu tiên.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>3\n1</pre><p>The count includes all three errors. The limited search stops at the first one.</p>",
+      "solutionExplanationHtmlVi": "<pre>3\n1</pre><p><code>grep -c</code> đếm mọi dòng khớp, được 3. Cờ <code>-m1</code> dừng ngay sau dòng khớp đầu tiên, nên chỉ còn 1 dòng. Với nhật ký dài, <code>-m1</code> vừa nhanh vừa chỉ thẳng vào lỗi đầu tiên.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>With <code>-m1</code> and <code>-c</code> together, what count do you get?</p><p style=\"opacity:.75;font-size:.92em\"><i>Cờ <code>-m1</code> đi cùng <code>-c</code> thì đếm được mấy?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>3\n3</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>1\n1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>3\n1</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>4\n1</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The count includes all three errors. The limited search stops at the first one.</p><p><i>VI: <code>grep -c</code> đếm mọi dòng khớp, được 3. Cờ <code>-m1</code> dừng ngay sau dòng khớp đầu tiên, nên chỉ còn 1 dòng. Với nhật ký dài, <code>-m1</code> vừa nhanh vừa chỉ thẳng vào lỗi đầu tiên.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 19.5 Red tests, green report",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "tee",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-19-5-ket-qua-dai"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>This morning the team found out tests had been failing for three days without anyone noticing. The cause is <code>kiem-tra.sh</code>: it runs <code>bash thu.sh | tee ket-qua.log</code> to show and save at once, and it always exits with <code>0</code>.<br><br>The <b>exit code</b> is the number a command returns when it finishes: <code>0</code> is fine, anything else is trouble. Automation only looks at that number.<br><br>Fix <code>kiem-tra.sh</code> so that:<br>- It still prints the result on screen <b>and</b> saves it to <code>ket-qua.log</code>, error lines (stderr) included.<br>- It exits with the <b>exact code</b> <code>thu.sh</code> returned.<br><br>Do not edit <code>thu.sh</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Sáng nay nhóm phát hiện ba ngày liền test hỏng mà không ai hay. Lý do nằm ở <code>kiem-tra.sh</code>: nó chạy <code>bash thu.sh | tee ket-qua.log</code> để vừa xem vừa lưu, và lúc nào cũng thoát mã <code>0</code>.<br><br><b>Mã thoát</b> là con số lệnh trả về khi xong: <code>0</code> là ổn, số khác là có chuyện. Máy tự động chỉ nhìn con số này.<br><br>Sửa <code>kiem-tra.sh</code> sao cho:<br>- Vẫn in kết quả ra màn hình <b>và</b> lưu vào <code>ket-qua.log</code>, gồm cả dòng báo lỗi (stderr).<br>- Thoát với <b>đúng mã</b> mà <code>thu.sh</code> trả về.<br><br>Không sửa <code>thu.sh</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Capture the test status immediately after tee.|||Trong một ống dẫn, mã thoát là của lệnh **cuối cùng**, ở đây là `tee`, và `tee` luôn thành công.",
+        "Read the first element of PIPESTATUS.|||Thêm `set -o pipefail` ở đầu, hoặc lấy mã của lệnh đầu bằng `${PIPESTATUS[0]}` ngay sau ống dẫn. Gom cả stderr bằng `2>&1` đặt trước dấu `|`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-195-red-tests-green-report.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > thu.sh <<'EOF'\n#!/usr/bin/env bash\necho \"xanh  dang nhap\"\necho \"xanh  gio hang\"\necho \"DO    thanh toan: mong 180000, thuc te 199990\" >&2\nexit 3\nEOF\ncat > kiem-tra.sh <<'EOF'\n#!/usr/bin/env bash\nbash thu.sh | tee ket-qua.log\necho \"Da luu vao ket-qua.log\"\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-195-red-tests-green-report.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s kiem-tra.sh ]; then echo \"Không thấy kiem-tra.sh, hoặc tệp đang trống.\"; exit 1; fi\nif ! grep -q 'thuc te 199990\" >&2' thu.sh || ! grep -q '^exit 3' thu.sh; then echo \"thu.sh phải giữ nguyên.\"; exit 1; fi\nmkdir -p .kiem-tam && cp kiem-tra.sh .kiem-tam/ && cd .kiem-tam || exit 1\ntrap 'cd .. && rm -f .kiem-tam/kiem-tra.sh .kiem-tam/thu.sh .kiem-tam/ket-qua.log .kiem-tam/man-hinh; rmdir .kiem-tam 2>/dev/null' EXIT\nfor ma in 3 0 1; do\n  printf 'echo \"dong thuong %s\"\\necho \"dong loi %s\" >&2\\nexit %s\\n' $ma $ma $ma > thu.sh\n  rm -f ket-qua.log; bash kiem-tra.sh > man-hinh 2>&1; ra=$?\n  if [ \"$ra\" != \"$ma\" ]; then echo \"Khi thu.sh thoát mã $ma, kiem-tra.sh lại thoát mã $ra.\"; exit 1; fi\n  if ! grep -q \"dong thuong $ma\" ket-qua.log 2>/dev/null; then echo \"Kết quả chưa được lưu vào ket-qua.log.\"; exit 1; fi\n  if ! grep -q \"dong loi $ma\" ket-qua.log; then echo \"Dòng báo lỗi (stderr) chưa được lưu vào ket-qua.log.\"; exit 1; fi\n  if ! grep -q \"dong thuong $ma\" man-hinh || ! grep -q \"dong loi $ma\" man-hinh; then echo \"Kết quả vẫn phải hiện đủ ra màn hình.\"; exit 1; fi\ndone\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# PIPESTATUS[0] là mã của lệnh đầu ống dẫn; phải cất ngay vì lệnh kế tiếp sẽ đè mất\ncat > kiem-tra.sh <<'EOF'\n#!/usr/bin/env bash\nbash thu.sh 2>&1 | tee ket-qua.log\nma=${PIPESTATUS[0]}\necho \"Da luu vao ket-qua.log\"\nexit \"$ma\"\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The logger can succeed even when the test fails. Returning the test status keeps automated checks accurate.</p><pre>cat &gt; kiem-tra.sh &lt;&lt;'EOF'\nbash thu.sh 2&gt;&amp;1 | tee ket-qua.log\nma=${PIPESTATUS[0]}\necho \"Da luu vao ket-qua.log\"\nexit \"$ma\"\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Có hai cái bẫy chồng lên nhau. Ống dẫn trả về mã của <code>tee</code>, và sau đó câu <code>echo</code> lại đè thêm một mã <code>0</code> nữa. Muốn giữ được mã thật thì cất nó vào biến ngay sau ống dẫn, rồi <code>exit \"$ma\"</code> ở cuối. Bản dựng xanh giả nguy hiểm hơn bản dựng đỏ, vì không ai đi tìm lỗi.</p><pre># PIPESTATUS[0] là mã của lệnh đầu ống dẫn; phải cất ngay vì lệnh kế tiếp sẽ đè mất\ncat &gt; kiem-tra.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nbash thu.sh 2&gt;&amp;1 | tee ket-qua.log\nma=${PIPESTATUS[0]}\necho \"Da luu vao ket-qua.log\"\nexit \"$ma\"\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 19.5 Clean a log before sending it outside",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "sed",
+        "command substitution",
+        "parameter expansion"
+      ],
+      "prerequisites": [
+        "lnx-19-5-ket-qua-dai"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The payment provider is waiting for a log to help your team find a bug. But <code>may-chu.log</code> still holds passwords, access tokens, and color codes that make it unreadable.<br><br>From <code>may-chu.log</code>, create <code>gui-di.log</code> so that:<br>- <b>All color codes are gone</b> (pieces like <code>ESC[31m</code>, where ESC is one hidden character in the file).<br>- The values after <code>password=</code> and after <code>Bearer </code> are replaced with <code>[REDACTED]</code>. A value ends at a space or at the end of the line.<br>- Everything else stays word for word: same number of lines, same order.<br><br>For example <code>user=an password=abc123 ok</code> becomes <code>user=an password=[REDACTED] ok</code>. Do not change <code>may-chu.log</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bên cung cấp cổng thanh toán đang chờ nhật ký để tìm lỗi giúp nhóm bạn. Nhưng <code>may-chu.log</code> còn mật khẩu, khoá truy cập, và đầy ký tự tô màu làm chữ rối tung.<br><br>Từ <code>may-chu.log</code>, tạo <code>gui-di.log</code> sao cho:<br>- <b>Mất hết mã màu</b> (các đoạn kiểu <code>ESC[31m</code>, trong tệp ESC là một ký tự ẩn).<br>- Giá trị sau <code>password=</code> và sau <code>Bearer </code> được thay bằng <code>[REDACTED]</code>, nghĩa là \"đã che\". Giá trị kết thúc ở dấu cách hoặc cuối dòng.<br>- Mọi thứ khác giữ nguyên từng chữ, đủ số dòng, đúng thứ tự.<br><br>Ví dụ <code>user=an password=abc123 ok</code> thành <code>user=an password=[REDACTED] ok</code>. Không sửa <code>may-chu.log</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the escape characters with cat -v.|||Xem ký tự ẩn bằng `cat -v may-chu.log`: ESC hiện thành `^[`. Trong bash, `$'\\033'` tạo ra đúng ký tự ESC đó.",
+        "Remove color codes before masking password and bearer fields.|||Ba phép thay nối nhau trong một lệnh `sed`: `-e \"s/${ESC}\\[[0-9;]*m//g\"`, rồi `-e 's/password=[^ ]*/password=[REDACTED]/g'`, và một phép tương tự cho `Bearer `. Bỏ mã màu trước, vì có mật khẩu bị mã màu chen ngang."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-195-clean-a-log-before-sending-it-outsi.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nE=$(printf '\\033')\ncat > may-chu.log <<EOF\n09:00:01 ${E}[32mINFO${E}[0m may chu mo cua\n09:00:07 ${E}[32mINFO${E}[0m dang nhap user=an password=lua-xanh-88 ok\n09:00:09 ${E}[1;33mWARN${E}[0m mat khau yeu, nen doi password som\n09:01:15 ${E}[32mINFO${E}[0m goi cong thanh toan Authorization: Bearer tk_9f3ab27c rid=c1a3\n09:01:16 ${E}[31mERROR${E}[0m cong thanh toan tra 502 rid=c1a3\n09:02:40 ${E}[32mINFO${E}[0m dang nhap user=may password=${E}[31mbien${E}[0m-dem-7\n09:03:02 ${E}[32mINFO${E}[0m thu lai password=a1 roi password=b2 deu sai\nEOF\ncp may-chu.log .goc\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-195-clean-a-log-before-sending-it-outsi.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif ! cmp -s may-chu.log .goc; then echo \"may-chu.log đã bị đổi. Hãy ghi kết quả sang gui-di.log. Gõ luyen lam-lai để lấy lại bản gốc.\"; exit 1; fi\nif [ ! -s gui-di.log ]; then echo \"Chưa có tệp gui-di.log, hoặc tệp đang trống.\"; exit 1; fi\nE=$(printf '\\033')\nif grep -qE 'lua-xanh|bien|dem-7|=a1|=b2' gui-di.log; then echo \"Vẫn còn lộ một mật khẩu, hoặc một phần của nó. Xem kỹ từng dòng có password=.\"; exit 1; fi\nif grep -q 'tk_9f3ab27c' gui-di.log; then echo \"Khoá truy cập sau chữ Bearer vẫn còn.\"; exit 1; fi\nif grep -q \"$E\" gui-di.log; then echo \"Vẫn còn ký tự màu. Xem bằng cat -v gui-di.log.\"; exit 1; fi\nif grep -qE '\\[(0|3[0-9]|1;33)m' gui-di.log; then echo \"Mới bỏ ký tự ESC, phần đuôi kiểu [31m vẫn còn.\"; exit 1; fi\nif [ \"$(wc -l < gui-di.log | tr -d ' ')\" != 7 ]; then echo \"gui-di.log phải còn đủ 7 dòng. Che giá trị chứ đừng bỏ cả dòng.\"; exit 1; fi\nmong='09:00:01 INFO may chu mo cua\n09:00:07 INFO dang nhap user=an password=[REDACTED] ok\n09:00:09 WARN mat khau yeu, nen doi password som\n09:01:15 INFO goi cong thanh toan Authorization: Bearer [REDACTED] rid=c1a3\n09:01:16 ERROR cong thanh toan tra 502 rid=c1a3\n09:02:40 INFO dang nhap user=may password=[REDACTED]\n09:03:02 INFO thu lai password=[REDACTED] roi password=[REDACTED] deu sai'\nif [ \"$(cat gui-di.log)\" != \"$mong\" ]; then\n  n=1; while [ $n -le 7 ]; do if [ \"$(sed -n \"${n}p\" gui-di.log)\" != \"$(printf '%s\\n' \"$mong\" | sed -n \"${n}p\")\" ]; then echo \"Dòng $n chưa đúng, có chữ bị che thừa hoặc chưa đúng dạng [REDACTED]: $(sed -n \"${n}p\" gui-di.log)\"; exit 1; fi; n=$((n + 1)); done\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bỏ mã màu trước, nếu không mã màu nằm giữa mật khẩu sẽ làm phép che bị cắt ngang\nESC=$(printf '\\033')\nsed -e \"s/${ESC}\\[[0-9;]*m//g\" \\\n    -e 's/password=[^ ]*/password=[REDACTED]/g' \\\n    -e 's/Bearer [^ ]*/Bearer [REDACTED]/g' may-chu.log > gui-di.log\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A color sequence can interrupt a sensitive value. Cleaning formatting first allows the redaction patterns to see the complete field.</p><pre>ESC=$(printf '\\033')\nsed -e \"s/${ESC}\\[[0-9;]*m//g\" \\\n    -e 's/password=[^ ]*/password=[REDACTED]/g' \\\n    -e 's/Bearer [^ ]*/Bearer [REDACTED]/g' may-chu.log &gt; gui-di.log</pre>",
+      "solutionExplanationHtmlVi": "<p>Thứ tự rất quan trọng: bỏ màu trước, che sau. Dòng cuối có hai mật khẩu nên phải có chữ <code>g</code>, nếu không cái thứ hai vẫn lộ. Hãy tự đọc lại tệp trước khi bấm gửi, vì lệnh chỉ che những dạng bạn đã nghĩ tới. Khoá nào từng lộ ra ngoài thì phải đổi, che lại về sau không cứu được.</p><pre># Bỏ mã màu trước, nếu không mã màu nằm giữa mật khẩu sẽ làm phép che bị cắt ngang\nESC=$(printf '\\033')\nsed -e \"s/${ESC}\\[[0-9;]*m//g\" \\\n    -e 's/password=[^ ]*/password=[REDACTED]/g' \\\n    -e 's/Bearer [^ ]*/Bearer [REDACTED]/g' may-chu.log &gt; gui-di.log</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

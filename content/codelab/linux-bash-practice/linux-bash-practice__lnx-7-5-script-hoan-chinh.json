@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-7-5-script-hoan-chinh",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-7-5-script-hoan-chinh"
+  },
+  "exercises": [
+    {
+      "title": "Linux 7.5 Joining arguments under IFS",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "echo",
+        "positional arguments",
+        "functions"
+      ],
+      "prerequisites": [
+        "lnx-7-5-script-hoan-chinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>IFS=$'\\n\\t'\nrun() { printf '[dry-run] %s\\n' \"$*\"; }\nrun echo hello world</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>IFS=$'\\n\\t'\nrun() { printf '[dry-run] %s\\n' \"$*\"; }\nrun echo hello world</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 7.5 Joining arguments under IFS\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below sets IFS=$'\\n\\t' as in Lesson 7.5 and then calls run. What is printed to the screen?Đoạn lệnh dưới đây dùng IFS=$'\\n\\t' giống đầu script trong bài 7.5 rồi gọi hàm run. Kết quả in ra màn hình là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\n[dry-run] echo\nhello\nworld\n\nQuoted star joins arguments using the first IFS character, which is a newline here.\n\n`\"$*\"` ghép tất cả các đối số thành một chuỗi duy nhất bằng ký tự đầu tiên của `IFS`. Vì `IFS=$'\\n\\t'` có ký tự đầu là dấu xuống dòng thật (`\\n`), `\"$*\"` trở thành `echo` xuống dòng `hello` xuống dòng `world`, và `printf` chỉ gắn tiền tố `[dry-run] ` vào đầu chuỗi duy nhất đó.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>[dry-run] echo\nhello\nworld</pre><p>Quoted star joins arguments using the first IFS character, which is a newline here.</p>",
+      "solutionExplanationHtmlVi": "<pre>[dry-run] echo\nhello\nworld</pre><p><code>\"$*\"</code> ghép tất cả các đối số thành một chuỗi duy nhất bằng ký tự đầu tiên của <code>IFS</code>. Vì <code>IFS=$'\\n\\t'</code> có ký tự đầu là dấu xuống dòng thật (<code>\\n</code>), <code>\"$*\"</code> trở thành <code>echo</code> xuống dòng <code>hello</code> xuống dòng <code>world</code>, và <code>printf</code> chỉ gắn tiền tố <code>[dry-run] </code> vào đầu chuỗi duy nhất đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below sets <code>IFS=$'\\n\\t'</code> as in Lesson 7.5 and then calls <code>run</code>. What is printed to the screen?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh dưới đây dùng <code>IFS=$'\\n\\t'</code> giống đầu script trong bài 7.5 rồi gọi hàm <code>run</code>. Kết quả in ra màn hình là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>[dry-run] echo\nhello\nworld</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>[dry-run] echo hello world</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>[dry-run] echo\\nhello\\nworld</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>[dry-run] echo\n[dry-run] hello\n[dry-run] world</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Quoted star joins arguments using the first IFS character, which is a newline here.</p><p><i>VI: <code>\"$*\"</code> ghép tất cả các đối số thành một chuỗi duy nhất bằng ký tự đầu tiên của <code>IFS</code>. Vì <code>IFS=$'\\n\\t'</code> có ký tự đầu là dấu xuống dòng thật (<code>\\n</code>), <code>\"$*\"</code> trở thành <code>echo</code> xuống dòng <code>hello</code> xuống dòng <code>world</code>, và <code>printf</code> chỉ gắn tiền tố <code>[dry-run] </code> vào đầu chuỗi duy nhất đó.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 7.5 Syntax-check multiple scripts with bash -n",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "bash",
+        "basename",
+        "sort",
+        "loops"
+      ],
+      "prerequisites": [
+        "lnx-7-5-script-hoan-chinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> project team has a <code>scripts/</code> directory containing 4 <code>.sh</code> files. Some of them have syntax errors (missing closing keywords). Following the pre-commit checklist from Lesson 7.5, check their syntax <b>without executing</b> them (the valid scripts create files on disk if run).<br><br>Use <code>bash -n</code> to check every <code>scripts/*.sh</code> file and write the <b>filenames</b> (basename only, such as <code>deploy.sh</code>, without <code>scripts/</code>) of the scripts that <b>fail syntax checking</b> into <code>ket-qua.txt</code>, one per line, sorted alphabetically.<br><br>Example format for <code>ket-qua.txt</code>:</p><pre>a.sh\nb.sh</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm đồ án <b>LabFlow</b> có thư mục <code>scripts/</code> chứa 4 tệp <code>.sh</code>. Một vài tệp bị lỗi cú pháp (thiếu từ khoá đóng khối). Theo danh sách kiểm tra trước khi commit ở bài 7.5, bạn cần kiểm tra cú pháp mà <b>không chạy thật</b> các script đó (vì script hợp lệ có lệnh tạo tệp trên ổ đĩa).<br><br>Hãy dùng <code>bash -n</code> để kiểm tra tất cả tệp <code>scripts/*.sh</code>, rồi ghi <b>tên tệp</b> (chỉ tên tệp như <code>deploy.sh</code>, không kèm <code>scripts/</code>) của những tệp <b>bị lỗi cú pháp</b> vào tệp <code>ket-qua.txt</code>, mỗi tên một dòng và xếp theo thứ tự bảng chữ cái.<br><br>Ví dụ định dạng <code>ket-qua.txt</code>:</p><pre>a.sh\nb.sh</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Loop over the script files.|||`bash -n tep.sh` chỉ phân tích cú pháp và trả về mã thoát khác 0 nếu lỗi, không thực thi lệnh nào trong tệp.",
+        "Save the basenames of failed syntax checks and sort them.|||Kết hợp vòng lặp `for f in scripts/*.sh` với `bash -n \"$f\" 2>/dev/null || basename \"$f\"`, rồi đưa qua `sort > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-75-syntax-check-multiple-scripts-with-b.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p scripts\n\ncat <<'EOF' > scripts/backup.sh\n#!/usr/bin/env bash\nset -euo pipefail\ntouch da-chay-that.flag\necho \"backup ok\"\nEOF\n\ncat <<'EOF' > scripts/deploy.sh\n#!/usr/bin/env bash\nset -euo pipefail\nif [[ -n \"${1:-}\" ]]; then\n  echo \"deploy $1\"\nEOF\n\ncat <<'EOF' > scripts/health.sh\n#!/usr/bin/env bash\nset -euo pipefail\ntouch da-chay-that.flag\necho \"health ok\"\nEOF\n\ncat <<'EOF' > scripts/release.sh\n#!/usr/bin/env bash\nset -euo pipefail\nfor x in staging production; do\n  echo \"release $x\"\nEOF\n\nchmod +x scripts/*.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-75-syntax-check-multiple-scripts-with-b.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\ntrap 'rm -f .kiem_exp' EXIT\nerr=0\n\nif [[ -e da-chay-that.flag ]]; then\n  echo \"Có script đã bị chạy thật thay vì chỉ kiểm tra cú pháp bằng bash -n.\"\n  err=1\nfi\n\nif [[ ! -f ket-qua.txt ]]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\n\nprintf 'deploy.sh\\nrelease.sh\\n' > .kiem_exp\nif ! cmp -s .kiem_exp ket-qua.txt; then\n  echo \"Nội dung ket-qua.txt chưa đúng danh sách tên tệp bị lỗi cú pháp (chỉ lấy tên tệp, mỗi dòng một tên, đã sắp xếp).\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng bash -n để chỉ kiểm tra cú pháp mà không chạy script; chỉ lấy tên tệp lỗi và sắp xếp\nfor f in scripts/*.sh; do\n  bash -n \"$f\" 2>/dev/null || basename \"$f\"\ndone | sort > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>bash -n checks syntax without running code. The fallback action selects only invalid scripts.</p><pre>for f in scripts/*.sh; do\n  bash -n \"$f\" 2&gt;/dev/null || basename \"$f\"\ndone | sort &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>bash -n</code> (noexec) đọc và phân tích cú pháp toàn bộ script nhưng không thực thi bất kỳ lệnh nào. Nhờ vậy bạn phát hiện sớm lỗi thiếu <code>fi</code> hay <code>done</code> trước khi commit mà không gây tác dụng phụ. Lỗi hay gặp là gõ thiếu <code>-n</code>, làm chạy thật các script hợp lệ (trong bài này là tạo ra tệp <code>da-chay-that.flag</code>).</p><pre># Dùng bash -n để chỉ kiểm tra cú pháp mà không chạy script; chỉ lấy tên tệp lỗi và sắp xếp\nfor f in scripts/*.sh; do\n  bash -n \"$f\" 2&gt;/dev/null || basename \"$f\"\ndone | sort &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 7.5 Readonly assignment status",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "set",
+        "echo",
+        "command substitution",
+        "exit status"
+      ],
+      "prerequisites": [
+        "lnx-7-5-script-hoan-chinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>(set -e; readonly DIR=$(false); echo \"xong\")\necho \"exit=$?\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>(set -e; readonly DIR=$(false); echo \"xong\")\necho \"exit=$?\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 7.5 Readonly assignment status\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below enables set -e but combines readonly with command substitution $(false) (the SC2155 trap from Lesson 7.5). What is the output?Đoạn lệnh dưới đây chạy với set -e nhưng gộp readonly cùng phép thay thế lệnh $(false) (lỗi SC2155 trong bài 7.5). Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nxong\nexit=0\n\nreadonly masks the failed substitution with its own successful status.\n\nKhi viết gộp `readonly DIR=$(false)`, mã thoát cuối cùng của dòng lệnh là mã thoát của lệnh `readonly` (luôn là `0`), che mất mã thoát `1` của `false`. Do đó `set -e` không dừng script, `echo \"xong\"` vẫn chạy và subshell thoát `0`. Phải gán `DIR=$(...)` trước rồi mới `readonly DIR`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>xong\nexit=0</pre><p>readonly masks the failed substitution with its own successful status.</p>",
+      "solutionExplanationHtmlVi": "<pre>xong\nexit=0</pre><p>Khi viết gộp <code>readonly DIR=$(false)</code>, mã thoát cuối cùng của dòng lệnh là mã thoát của lệnh <code>readonly</code> (luôn là <code>0</code>), che mất mã thoát <code>1</code> của <code>false</code>. Do đó <code>set -e</code> không dừng script, <code>echo \"xong\"</code> vẫn chạy và subshell thoát <code>0</code>. Phải gán <code>DIR=$(...)</code> trước rồi mới <code>readonly DIR</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below enables <code>set -e</code> but combines <code>readonly</code> with command substitution <code>$(false)</code> (the SC2155 trap from Lesson 7.5). What is the output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh dưới đây chạy với <code>set -e</code> nhưng gộp <code>readonly</code> cùng phép thay thế lệnh <code>$(false)</code> (lỗi SC2155 trong bài 7.5). Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>exit=0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>xong\nexit=0</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>xong\nexit=1</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>exit=1</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>readonly masks the failed substitution with its own successful status.</p><p><i>VI: Khi viết gộp <code>readonly DIR=$(false)</code>, mã thoát cuối cùng của dòng lệnh là mã thoát của lệnh <code>readonly</code> (luôn là <code>0</code>), che mất mã thoát <code>1</code> của <code>false</code>. Do đó <code>set -e</code> không dừng script, <code>echo \"xong\"</code> vẫn chạy và subshell thoát <code>0</code>. Phải gán <code>DIR=$(...)</code> trước rồi mới <code>readonly DIR</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 7.5 Fix the IFS bug breaking [dry-run] output",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "printf"
+      ],
+      "prerequisites": [
+        "lnx-7-5-script-hoan-chinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The web server directory already contains <code>deploy.sh</code>, which sets <code>IFS=$'\\n\\t'</code> at the top and defines a <code>run()</code> wrapper for <code>--dry-run</code>. Running <code>./deploy.sh --dry-run</code> currently splits each <code>[dry-run]</code> command into one word per line because <code>\"$*\"</code> joins arguments using the first character of <code>IFS</code>, which is a newline (Bug 1 in Lesson 7.5).<br><br>Fix <code>run()</code> in <code>deploy.sh</code> so that:<br>- Global <code>IFS=$'\\n\\t'</code> remains unchanged at the top of the script.<br>- Running <code>./deploy.sh --dry-run</code> prints exactly 2 clean single-line entries to <code>stderr</code> (arguments separated by spaces) and nothing to <code>stdout</code>:</p><pre>[dry-run] echo build -t app:v1.4 ./src\n[dry-run] echo push app:v1.4</pre><p>- Running <code>./deploy.sh</code> (without <code>--dry-run</code>) still executes the commands normally.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục máy chủ web hiện có sẵn tệp <code>deploy.sh</code> dùng <code>IFS=$'\\n\\t'</code> ở đầu script và hàm <code>run()</code> để hỗ trợ <code>--dry-run</code>. Khi chạy thử <code>./deploy.sh --dry-run</code>, dòng <code>[dry-run]</code> bị vỡ thành mỗi từ một dòng vì <code>\"$*\"</code> nối đối số bằng ký tự đầu tiên của <code>IFS</code> là dấu xuống dòng (Bug 1 trong bài 7.5).<br><br>Hãy sửa hàm <code>run()</code> trong <code>deploy.sh</code> sao cho:<br>- Vẫn giữ nguyên <code>IFS=$'\\n\\t'</code> ở phạm vi toàn cục của script.<br>- Khi chạy <code>./deploy.sh --dry-run</code>, <code>stderr</code> in đúng 2 dòng gọn gàng (các đối số cách nhau bằng dấu cách) và <code>stdout</code> rỗng:</p><pre>[dry-run] echo build -t app:v1.4 ./src\n[dry-run] echo push app:v1.4</pre><p>- Khi chạy <code>./deploy.sh</code> (không có <code>--dry-run</code>), lệnh vẫn chạy bình thường.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check the first character of IFS.|||Khai triển `\"$*\"` dùng ký tự đầu tiên của `IFS` để ghép các tham số lại thành một chuỗi.",
+        "Set a local space separator inside the wrapper.|||Đặt `local IFS=' '` ngay bên trong nhánh `dry_run` của hàm `run()` trước lệnh `printf`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-75-fix-the-ifs-bug-breaking-dry-run-out.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > deploy.sh\n#!/usr/bin/env bash\nset -Eeuo pipefail\nIFS=$'\\n\\t'\n\ndry_run=0\n\nrun() {\n  if (( dry_run )); then\n    printf '[dry-run] %s\\n' \"$*\" >&2\n  else\n    \"$@\"\n  fi\n}\n\nmain() {\n  if [[ \"${1:-}\" == \"--dry-run\" ]]; then\n    dry_run=1\n  fi\n  run echo build -t app:v1.4 ./src\n  run echo push app:v1.4\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x deploy.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-75-fix-the-ifs-bug-breaking-dry-run-out.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\ntrap 'rm -f .kiem_out .kiem_err .kiem_exp' EXIT\nerr=0\n\nif [[ ! -f deploy.sh ]]; then\n  echo \"Không tìm thấy tệp deploy.sh.\"\n  exit 1\nfi\n\nif ! bash -n deploy.sh 2>/dev/null; then\n  echo \"Tệp deploy.sh có lỗi cú pháp.\"\n  exit 1\nfi\n\nif ! grep -Fq \"IFS=\\$'\\n\\t'\" deploy.sh; then\n  echo \"Cần giữ nguyên IFS=\\$'\\\\n\\\\t' ở phạm vi toàn cục của deploy.sh thay vì xoá bỏ.\"\n  err=1\nfi\n\nif ! bash deploy.sh --dry-run >.kiem_out 2>.kiem_err; then\n  echo \"Chạy deploy.sh --dry-run bị thoát lỗi.\"\n  err=1\nelse\n  if [[ -s .kiem_out ]]; then\n    echo \"Chế độ --dry-run phải in ra stderr, không được in ra stdout.\"\n    err=1\n  fi\n  printf '[dry-run] echo build -t app:v1.4 ./src\\n[dry-run] echo push app:v1.4\\n' > .kiem_exp\n  if ! cmp -s .kiem_exp .kiem_err; then\n    echo \"Đầu ra stderr của --dry-run chưa đúng 2 dòng gọn gàng ngăn bằng dấu cách.\"\n    err=1\n  fi\nfi\n\nif ! bash deploy.sh >.kiem_out 2>.kiem_err; then\n  echo \"Chạy deploy.sh không có --dry-run bị thoát lỗi.\"\n  err=1\nelse\n  printf 'build -t app:v1.4 ./src\\npush app:v1.4\\n' > .kiem_exp\n  if ! cmp -s .kiem_exp .kiem_out; then\n    echo \"Chế độ chạy bình thường không còn in đúng kết quả ra stdout.\"\n    err=1\n  fi\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Thêm local IFS=' ' trong hàm run() để \"$*\" nối bằng dấu cách mà không làm đổi IFS toàn cục\ncat <<'EOF' > deploy.sh\n#!/usr/bin/env bash\nset -Eeuo pipefail\nIFS=$'\\n\\t'\n\ndry_run=0\n\nrun() {\n  if (( dry_run )); then\n    local IFS=' '\n    printf '[dry-run] %s\\n' \"$*\" >&2\n  else\n    \"$@\"\n  fi\n}\n\nmain() {\n  if [[ \"${1:-}\" == \"--dry-run\" ]]; then\n    dry_run=1\n  fi\n  run echo build -t app:v1.4 ./src\n  run echo push app:v1.4\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x deploy.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Quoted star expansion joins arguments with the first IFS character. A local separator preserves the surrounding strict settings.</p><pre>cat &lt;&lt;'EOF' &gt; deploy.sh\nset -Eeuo pipefail\nIFS=$'\\n\\t'\n\ndry_run=0\n\nrun() {\n  if (( dry_run )); then\n    local IFS=' '\n    printf '[dry-run] %s\\n' \"$*\" &gt;&amp;2\n  else\n    \"$@\"\n  fi\n}\n\nmain() {\n  if [[ \"${1:-}\" == \"--dry-run\" ]]; then\n    dry_run=1\n  fi\n  run echo build -t app:v1.4 ./src\n  run echo push app:v1.4\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x deploy.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi script đặt <code>IFS=$'\\n\\t'</code>, ký tự đầu tiên của <code>IFS</code> là dấu xuống dòng (<code>\\n</code>), nên <code>\"$*\"</code> nối mọi đối số bằng <code>\\n</code>. Đặt <code>local IFS=' '</code> trong <code>run()</code> chỉ thay đổi dấu phân cách cục bộ trong hàm, giữ an toàn <code>IFS</code> toàn cục. Đổi sang <code>\"$@\"</code> là sai vì <code>printf</code> sẽ lặp lại khuôn dạng <code>[dry-run] %s\\n</code> cho từng từ riêng lẻ.</p><pre># Thêm local IFS=' ' trong hàm run() để \"$*\" nối bằng dấu cách mà không làm đổi IFS toàn cục\ncat &lt;&lt;'EOF' &gt; deploy.sh\n#!/usr/bin/env bash\nset -Eeuo pipefail\nIFS=$'\\n\\t'\n\ndry_run=0\n\nrun() {\n  if (( dry_run )); then\n    local IFS=' '\n    printf '[dry-run] %s\\n' \"$*\" &gt;&amp;2\n  else\n    \"$@\"\n  fi\n}\n\nmain() {\n  if [[ \"${1:-}\" == \"--dry-run\" ]]; then\n    dry_run=1\n  fi\n  run echo build -t app:v1.4 ./src\n  run echo push app:v1.4\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x deploy.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 7.5 Logging inside substitution",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "command substitution",
+        "positional arguments",
+        "functions"
+      ],
+      "prerequisites": [
+        "lnx-7-5-script-hoan-chinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>info() { printf '[INFO] %s\\n' \"$*\" &gt;&amp;2; }\nbuild() { info \"dang dung\"; printf 'app:v1\\n'; }\nimg=$(build 2&gt;/dev/null)\nprintf 'img=[%s]\\n' \"$img\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>info() { printf '[INFO] %s\\n' \"$*\" &gt;&amp;2; }\nbuild() { info \"dang dung\"; printf 'app:v1\\n'; }\nimg=$(build 2&gt;/dev/null)\nprintf 'img=[%s]\\n' \"$img\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 7.5 Logging inside substitution\n\nAnswer in the answer panel (no code needed).\n\n1. The build function below calls info (writing to stderr) and prints an image name to stdout. What does the last line output?Hàm build dưới đây vừa gọi info (ghi ra stderr) vừa in tên ảnh ra stdout. Kết quả in ra ở dòng cuối là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nimg=[app:v1]\n\nThe diagnostic goes to stderr and is discarded. Only the image name enters the variable.\n\n`info` ghi ra `stderr` (`>&2`) và đã được chuyển vào `/dev/null` bởi `2>/dev/null`, còn phép thay thế lệnh `$(...)` chỉ hứng `stdout` nên `img` nhận được đúng giá trị sạch `app:v1`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>img=[app:v1]</pre><p>The diagnostic goes to stderr and is discarded. Only the image name enters the variable.</p>",
+      "solutionExplanationHtmlVi": "<pre>img=[app:v1]</pre><p><code>info</code> ghi ra <code>stderr</code> (<code>&gt;&amp;2</code>) và đã được chuyển vào <code>/dev/null</code> bởi <code>2&gt;/dev/null</code>, còn phép thay thế lệnh <code>$(...)</code> chỉ hứng <code>stdout</code> nên <code>img</code> nhận được đúng giá trị sạch <code>app:v1</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The <code>build</code> function below calls <code>info</code> (writing to <code>stderr</code>) and prints an image name to <code>stdout</code>. What does the last line output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hàm <code>build</code> dưới đây vừa gọi <code>info</code> (ghi ra <code>stderr</code>) vừa in tên ảnh ra <code>stdout</code>. Kết quả in ra ở dòng cuối là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>img=[app:v1]</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>img=[]</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>img=[[INFO] dang dung\napp:v1]</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>[INFO] dang dung\nimg=[app:v1]</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The diagnostic goes to stderr and is discarded. Only the image name enters the variable.</p><p><i>VI: <code>info</code> ghi ra <code>stderr</code> (<code>&gt;&amp;2</code>) và đã được chuyển vào <code>/dev/null</code> bởi <code>2&gt;/dev/null</code>, còn phép thay thế lệnh <code>$(...)</code> chỉ hứng <code>stdout</code> nên <code>img</code> nhận được đúng giá trị sạch <code>app:v1</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 7.5 Separate stdout data from stderr logs in a packaging function",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "printf"
+      ],
+      "prerequisites": [
+        "lnx-7-5-script-hoan-chinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Write a script <code>bai.sh</code> to archive photo directories (<code>anh-goc/</code> and <code>anh su kien/</code> are provided, including filenames with spaces). This practices a core rule from Lesson 7.5: <b>functions return data on <code>stdout</code> and write human logs to <code>stderr</code></b>, so <code>goi=$(tao_goi ...)</code> captures a clean value.<br><br>Requirements for <code>bai.sh</code>:<br>- Enable <code>set -Eeuo pipefail</code> and <code>IFS=$'\\n\\t'</code>.<br>- Define logging functions (<code>info</code>, <code>die</code>) that write all messages to <code>stderr</code> (<code>&gt;&amp;2</code>).<br>- Usage: <code>./bai.sh &lt;photo_dir&gt; &lt;version&gt;</code><br>- If arguments are missing or <code>&lt;photo_dir&gt;</code> does not exist: write an error to <code>stderr</code> and exit non-zero (without creating an archive).<br>- Write a <code>tao_goi &lt;dir&gt; &lt;version&gt;</code> function that:<br>  - Creates <code>ban-luu/</code> if it does not exist.<br>  - Logs progress via <code>info</code> (to <code>stderr</code>).<br>  - Archives <code>&lt;dir&gt;</code> into <code>ban-luu/&lt;version&gt;.tar.gz</code>.<br>  - Prints <b>only 1 line</b> to <code>stdout</code>: <code>ban-luu/&lt;version&gt;.tar.gz</code>.<br>- In <code>main</code>, capture the result with <code>goi=$(tao_goi \"$src\" \"$ver\")</code>, log a completion message via <code>info</code> (to <code>stderr</code>), and print <code>$goi</code> to <code>stdout</code> (1 clean line, no <code>[INFO]</code> mixed in).<br>- Handle directory and file names containing spaces safely. (On macOS bash 3.2 with <code>set -u</code>, invoke <code>main ${1+\"$@\"}</code> on the last line to avoid an <code>unbound variable</code> error when called with no arguments.)<br><br>Example when running <code>./bai.sh anh-goc v1.0</code>:<br>- <code>stdout</code>: <code>ban-luu/v1.0.tar.gz</code><br>- <code>stderr</code>: <code>[INFO] ...</code> log lines</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn cần viết script <code>bai.sh</code> để đóng gói thư mục ảnh (có sẵn <code>anh-goc/</code> và <code>anh su kien/</code>, chứa tên tệp có dấu cách). Bài này luyện nguyên tắc cốt lõi của bài 7.5: <b>hàm trả dữ liệu qua <code>stdout</code> và ghi log cho người đọc qua <code>stderr</code></b>, để <code>goi=$(tao_goi ...)</code> hứng được giá trị sạch.<br><br>Yêu cầu cho <code>bai.sh</code>:<br>- Bật <code>set -Eeuo pipefail</code> và <code>IFS=$'\\n\\t'</code>.<br>- Viết hàm ghi log (<code>info</code>, <code>die</code>) đẩy toàn bộ thông báo ra <code>stderr</code> (<code>&gt;&amp;2</code>).<br>- Cách chạy: <code>./bai.sh &lt;thu_muc_anh&gt; &lt;phien_ban&gt;</code><br>- Nếu thiếu tham số hoặc <code>&lt;thu_muc_anh&gt;</code> không tồn tại: ghi thông báo lỗi ra <code>stderr</code> và thoát khác <code>0</code> (không tạo tệp nén).<br>- Viết hàm <code>tao_goi &lt;thu_muc&gt; &lt;phien_ban&gt;</code>:<br>  - Tự tạo thư mục <code>ban-luu/</code> nếu chưa có.<br>  - Ghi log tiến trình bằng <code>info</code> (ra <code>stderr</code>).<br>  - Nén <code>&lt;thu_muc&gt;</code> thành <code>ban-luu/&lt;phien_ban&gt;.tar.gz</code>.<br>  - Chỉ in <b>đúng 1 dòng</b> là <code>ban-luu/&lt;phien_ban&gt;.tar.gz</code> ra <code>stdout</code>.<br>- Trong <code>main</code>, hứng kết quả bằng <code>goi=$(tao_goi \"$src\" \"$ver\")</code>, ghi thêm một dòng <code>info</code> (ra <code>stderr</code>), và in đúng giá trị <code>$goi</code> ra <code>stdout</code> (chỉ 1 dòng duy nhất, không lẫn <code>[INFO]</code>).<br>- Xử lý an toàn tên thư mục và tệp có dấu cách. (Trên macOS bash 3.2 với <code>set -u</code>, gọi <code>main ${1+\"$@\"}</code> ở dòng cuối để không báo <code>unbound variable</code> khi thiếu tham số.)<br><br>Ví dụ khi chạy <code>./bai.sh anh-goc v1.0</code>:<br>- <code>stdout</code>: <code>ban-luu/v1.0.tar.gz</code><br>- <code>stderr</code>: các dòng log <code>[INFO] ...</code></p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Write log messages to stderr.|||Đặt `>&2` ở cuối hàm `log()` để mọi hàm `info()` và `die()` đều tự động ghi ra `stderr`.",
+        "Reserve stdout for the package name.|||Tách khai báo `local goi` và phép gán `goi=$(tao_goi \"$src\" \"$ver\")` thành 2 dòng để không che mã thoát lỗi nếu `tao_goi` thất bại."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-75-separate-stdout-data-from-stderr-log.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p anh-goc \"anh su kien\"\nprintf 'img1\\n' > \"anh-goc/anh ky yeu.jpg\"\nprintf 'img2\\n' > \"anh-goc/bia 01.png\"\nprintf 'img3\\n' > \"anh su kien/khai mac.jpg\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-75-separate-stdout-data-from-stderr-log.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\ntrap 'rm -f .kiem_out .kiem_err .kiem_exp ban-luu/kiem-v1.tar.gz ban-luu/kiem-v2.tar.gz ban-luu/kiem-v3.tar.gz; rmdir ban-luu 2>/dev/null || true' EXIT\nerr=0\n\nif [[ ! -f bai.sh ]]; then\n  echo \"Chưa tạo tệp bai.sh.\"\n  exit 1\nfi\n\nif ! bash -n bai.sh 2>/dev/null; then\n  echo \"Tệp bai.sh có lỗi cú pháp.\"\n  exit 1\nfi\n\n# Trường hợp 1: thư mục thường chứa tệp có dấu cách\nif ! bash bai.sh anh-goc kiem-v1 >.kiem_out 2>.kiem_err; then\n  echo \"Chạy bai.sh với thư mục hợp lệ anh-goc bị thất bại.\"\n  err=1\nelse\n  printf 'ban-luu/kiem-v1.tar.gz\\n' > .kiem_exp\n  if ! cmp -s .kiem_exp .kiem_out; then\n    echo \"stdout không chỉ chứa đúng 1 dòng đường dẫn tệp nén (có thể bị lẫn log).\"\n    err=1\n  fi\n  if [[ ! -s .kiem_err ]]; then\n    echo \"Chưa ghi thông báo tiến trình ra stderr.\"\n    err=1\n  fi\n  if [[ ! -f ban-luu/kiem-v1.tar.gz ]]; then\n    echo \"Không thấy tệp nén ban-luu/kiem-v1.tar.gz được tạo.\"\n    err=1\n  elif ! tar -tzf ban-luu/kiem-v1.tar.gz 2>/dev/null | grep -Fq \"anh ky yeu.jpg\"; then\n    echo \"Tệp nén không chứa đúng ảnh có dấu cách trong tên.\"\n    err=1\n  fi\nfi\n\n# Trường hợp 2: tên thư mục chứa dấu cách\nif ! bash bai.sh \"anh su kien\" kiem-v2 >.kiem_out 2>.kiem_err; then\n  echo \"Script bị lỗi khi tên thư mục chứa dấu cách.\"\n  err=1\nelse\n  printf 'ban-luu/kiem-v2.tar.gz\\n' > .kiem_exp\n  if ! cmp -s .kiem_exp .kiem_out; then\n    echo \"stdout chưa đúng khi đóng gói thư mục có dấu cách trong tên.\"\n    err=1\n  fi\n  if [[ ! -f ban-luu/kiem-v2.tar.gz ]] || ! tar -tzf ban-luu/kiem-v2.tar.gz 2>/dev/null | grep -Fq \"khai mac.jpg\"; then\n    echo \"Không đóng gói được nội dung của thư mục có dấu cách.\"\n    err=1\n  fi\nfi\n\n# Trường hợp 3: thiếu tham số\nif bash bai.sh >.kiem_out 2>.kiem_err; then\n  echo \"Thiếu tham số nhưng script vẫn thoát 0.\"\n  err=1\nelif [[ ! -s .kiem_err ]]; then\n  echo \"Khi thiếu tham số cần ghi thông báo lỗi ra stderr.\"\n  err=1\nfi\n\n# Trường hợp 4: thư mục không tồn tại\nif bash bai.sh khong-ton-tai kiem-v3 >.kiem_out 2>.kiem_err; then\n  echo \"Thư mục không tồn tại nhưng script vẫn thoát 0.\"\n  err=1\nelif [[ -f ban-luu/kiem-v3.tar.gz ]]; then\n  echo \"Thư mục không tồn tại nhưng vẫn tạo tệp nén.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Mọi log đi ra stderr (>&2), hàm tao_goi chỉ in đường dẫn gói sạch ra stdout\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -Eeuo pipefail\nIFS=$'\\n\\t'\n\nlog()  { local IFS=' '; printf '[%s] %s\\n' \"$1\" \"${*:2}\" >&2; }\ninfo() { log INFO \"$@\"; }\ndie()  { log ERROR \"$@\"; exit 1; }\n\ntao_goi() {\n  local src=$1 ver=$2\n  local out=\"ban-luu/${ver}.tar.gz\"\n  mkdir -p ban-luu\n  info \"dang dong goi $src thanh $out\"\n  tar -czf \"$out\" \"$src\"\n  printf '%s\\n' \"$out\"\n}\n\nmain() {\n  local src=${1:-} ver=${2:-}\n  [[ -n $src && -n $ver ]] || die \"thieu tham so: bai.sh <thu_muc> <phien_ban>\"\n  [[ -d $src ]] || die \"khong tim thay thu muc: $src\"\n\n  local goi\n  goi=$(tao_goi \"$src\" \"$ver\")\n  info \"da tao xong $goi\"\n  printf '%s\\n' \"$goi\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Command substitution captures stdout. Separating the streams prevents diagnostic text from corrupting the result.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -Eeuo pipefail\nIFS=$'\\n\\t'\n\nlog()  { local IFS=' '; printf '[%s] %s\\n' \"$1\" \"${*:2}\" &gt;&amp;2; }\ninfo() { log INFO \"$@\"; }\ndie()  { log ERROR \"$@\"; exit 1; }\n\ntao_goi() {\n  local src=$1 ver=$2\n  local out=\"ban-luu/${ver}.tar.gz\"\n  mkdir -p ban-luu\n  info \"dang dong goi $src thanh $out\"\n  tar -czf \"$out\" \"$src\"\n  printf '%s\\n' \"$out\"\n}\n\nmain() {\n  local src=${1:-} ver=${2:-}\n  [[ -n $src &amp;&amp; -n $ver ]] || die \"thieu tham so: bai.sh &lt;thu_muc&gt; &lt;phien_ban&gt;\"\n  [[ -d $src ]] || die \"khong tim thay thu muc: $src\"\n\n  local goi\n  goi=$(tao_goi \"$src\" \"$ver\")\n  info \"da tao xong $goi\"\n  printf '%s\\n' \"$goi\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Phép thay thế lệnh <code>$(tao_goi ...)</code> chỉ hứng <code>stdout</code> (fd 1) và để <code>stderr</code> (fd 2) đi thẳng ra màn hình cho người dùng đọc. Khi <code>log()</code> ghi ra <code>&gt;&amp;2</code>, biến <code>$goi</code> nhận được đúng duy nhất đường dẫn <code>ban-luu/v1.0.tar.gz</code>. Ngoài ra, việc tách <code>local goi</code> ra khỏi dòng <code>goi=$(...)</code> giúp không che mất mã lỗi nếu <code>tao_goi</code> thất bại, và bọc <code>\"$src\"</code> trong dấu nháy kép giữ nguyên tên thư mục có dấu cách.</p><pre># Mọi log đi ra stderr (&gt;&amp;2), hàm tao_goi chỉ in đường dẫn gói sạch ra stdout\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -Eeuo pipefail\nIFS=$'\\n\\t'\n\nlog()  { local IFS=' '; printf '[%s] %s\\n' \"$1\" \"${*:2}\" &gt;&amp;2; }\ninfo() { log INFO \"$@\"; }\ndie()  { log ERROR \"$@\"; exit 1; }\n\ntao_goi() {\n  local src=$1 ver=$2\n  local out=\"ban-luu/${ver}.tar.gz\"\n  mkdir -p ban-luu\n  info \"dang dong goi $src thanh $out\"\n  tar -czf \"$out\" \"$src\"\n  printf '%s\\n' \"$out\"\n}\n\nmain() {\n  local src=${1:-} ver=${2:-}\n  [[ -n $src &amp;&amp; -n $ver ]] || die \"thieu tham so: bai.sh &lt;thu_muc&gt; &lt;phien_ban&gt;\"\n  [[ -d $src ]] || die \"khong tim thay thu muc: $src\"\n\n  local goi\n  goi=$(tao_goi \"$src\" \"$ver\")\n  info \"da tao xong $goi\"\n  printf '%s\\n' \"$goi\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 7.5 Enable set -E, fix the ERR trap, and clean up temp dirs on failure",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "set",
+        "trap",
+        "rm",
+        "cat"
+      ],
+      "prerequisites": [
+        "lnx-7-5-script-hoan-chinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <code>don-hang/</code> directory holds order logs (<code>thang 10.log</code>, <code>toan-loi.log</code>, and <code>rong.log</code>). A starter <code>bai.sh</code> counts <code>STATUS=OK</code> orders using a temporary directory <code>./tmp.XXXXXX</code>, but suffers from classic Lesson 7.5 bugs:<br>1. Missing <code>-E</code> in <code>set</code>, so the <code>ERR</code> trap never fires when a command fails inside a function (Bug 2).<br>2. <code>cleanup</code> does not disable the <code>ERR</code> trap with <code>trap - ERR</code> (Bug 3) and forgets to remove <code>$tmpdir</code>.<br>3. <code>$tep</code> in <code>grep</code> is unquoted, breaking on filenames with spaces.<br><br>Fix <code>bai.sh</code> so that:<br>- It uses <code>set -Eeuo pipefail</code> and keeps the <code>ERR</code> trap format (<code>[ERROR] line $LINENO: $BASH_COMMAND</code>).<br>- <code>cleanup</code> saves <code>local rc=$?</code>, runs <code>trap - ERR</code> first, removes <code>$tmpdir</code> if non-empty (<code>[[ -n $tmpdir ]]</code>), logs <code>[WARN]</code> when <code>rc != 0</code>, and ends with <code>return \"$rc\"</code>.<br>- Running <code>./bai.sh &lt;log_file&gt;</code> on a file with <code>STATUS=OK</code> lines prints <b>1 integer</b> (count of <code>STATUS=OK</code> lines) to <code>stdout</code>, exits <code>0</code>, and leaves no <code>tmp.*</code> directory behind.<br>- Running on a file with no <code>STATUS=OK</code> lines or an empty file exits non-zero, prints <b>1</b> <code>[ERROR] line ...</code> line from the <code>ERR</code> trap and a <code>[WARN]</code> line from <code>cleanup</code> to <code>stderr</code>, and leaves <b>no <code>tmp.*</code> directory</b> behind.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục <code>don-hang/</code> chứa các tệp log đơn hàng (gồm <code>thang 10.log</code>, <code>toan-loi.log</code> và <code>rong.log</code>). Script <code>bai.sh</code> đã có sẵn để đếm số đơn <code>STATUS=OK</code> bằng thư mục tạm <code>./tmp.XXXXXX</code>, nhưng đang mắc các lỗi kinh điển trong bài 7.5:<br>1. Thiếu <code>-E</code> ở dòng <code>set</code> nên khi lệnh trong hàm thất bại, bẫy <code>ERR</code> không nổ (Bug 2).<br>2. Hàm <code>cleanup</code> chưa tắt bẫy <code>ERR</code> bằng <code>trap - ERR</code> (Bug 3) và chưa xoá thư mục tạm <code>$tmpdir</code>.<br>3. Biến <code>$tep</code> trong lệnh <code>grep</code> chưa được bọc dấu nháy kép nên gãy với tên tệp có dấu cách.<br><br>Hãy sửa <code>bai.sh</code> sao cho:<br>- Dùng <code>set -Eeuo pipefail</code> và giữ nguyên khuôn dạng bẫy <code>ERR</code> (<code>[ERROR] line $LINENO: $BASH_COMMAND</code>).<br>- Trong <code>cleanup</code>: lưu <code>local rc=$?</code>, gọi <code>trap - ERR</code> ngay đầu hàm, xoá <code>$tmpdir</code> nếu <code>$tmpdir</code> khác rỗng (<code>[[ -n $tmpdir ]]</code>), ghi <code>[WARN]</code> khi <code>rc != 0</code>, rồi <code>return \"$rc\"</code>.<br>- Khi chạy <code>./bai.sh &lt;tep_log&gt;</code> có đơn <code>STATUS=OK</code>: in đúng <b>1 số nguyên</b> (số dòng <code>STATUS=OK</code>) ra <code>stdout</code>, thoát <code>0</code>, không để lại thư mục <code>tmp.*</code> nào.<br>- Khi chạy với tệp không có dòng <code>STATUS=OK</code> hoặc tệp rỗng: thoát khác <code>0</code>, <code>stderr</code> có đúng <b>1 dòng</b> <code>[ERROR] line ...</code> từ bẫy <code>ERR</code> và dòng <code>[WARN]</code> từ <code>cleanup</code>, đồng thời <b>không để lại thư mục <code>tmp.*</code> nào</b>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Enable -E and initialize the temporary path.|||Đổi `set -euo pipefail` thành `set -Eeuo pipefail` để bẫy `ERR` được kế thừa vào bên trong các hàm.",
+        "Preserve status during cleanup and avoid a second ERR report.|||Trong `cleanup()`, đặt `trap - ERR` ngay sau `local rc=$?` rồi thêm `[[ -n $tmpdir ]] && rm -rf \"$tmpdir\"`. Đừng quên bọc `\"$tep\"` trong `grep`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-75-enable-set-e-fix-the-err-trap-and-cl.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p don-hang\n\ncat <<'EOF' > \"don-hang/thang 10.log\"\nSTATUS=OK id=101 total=250000\nSTATUS=FAIL id=102 total=120000\nSTATUS=OK id=103 total=89000\nSTATUS=OK id=104 total=410000\nEOF\n\ncat <<'EOF' > don-hang/toan-loi.log\nSTATUS=FAIL id=201 total=50000\nSTATUS=CANCEL id=202 total=75000\nEOF\n\n: > don-hang/rong.log\n\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\nIFS=$'\\n\\t'\n\ntmpdir=\"\"\n\nlog()  { local IFS=' '; printf '[%s] %s\\n' \"$1\" \"${*:2}\" >&2; }\nwarn() { log WARN \"$@\"; }\n\ncleanup() {\n  local rc=$?\n  if (( rc != 0 )); then\n    warn \"xu ly that bai (ma $rc)\"\n  fi\n  return \"$rc\"\n}\ntrap cleanup EXIT\ntrap 'log ERROR \"line $LINENO: $BASH_COMMAND\"' ERR\n\ndem_don_ok() {\n  local tep=$1\n  grep '^STATUS=OK' $tep > \"$tmpdir/ok.log\"\n  wc -l < \"$tmpdir/ok.log\" | tr -d ' '\n}\n\nmain() {\n  local tep=${1:-}\n  [[ -n $tep ]] || { log ERROR \"thieu duong dan tep log\"; exit 2; }\n  tmpdir=$(mktemp -d ./tmp.XXXXXX)\n  dem_don_ok \"$tep\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-75-enable-set-e-fix-the-err-trap-and-cl.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\ntrap 'rm -f .kiem_out .kiem_err .kiem_exp .kiem_tmp_before .kiem_tmp_after .kiem_tmp_new' EXIT\nerr=0\n\nif [[ ! -f bai.sh ]]; then\n  echo \"Không tìm thấy tệp bai.sh.\"\n  exit 1\nfi\n\nif ! bash -n bai.sh 2>/dev/null; then\n  echo \"Tệp bai.sh có lỗi cú pháp.\"\n  exit 1\nfi\n\nif ! grep -Eq \"trap[[:space:]]+(-|'')[[:space:]]+ERR\" bai.sh; then\n  echo \"Hàm cleanup cần tắt bẫy ERR bằng trap - ERR để tránh báo lỗi lặp.\"\n  err=1\nfi\n\nls -d tmp.* 2>/dev/null | LC_ALL=C sort > .kiem_tmp_before || true\n\n# Trường hợp 1: tệp hợp lệ có dấu cách trong tên\nif ! bash bai.sh \"don-hang/thang 10.log\" >.kiem_out 2>.kiem_err; then\n  echo \"Chạy bai.sh với tệp có dấu cách trong tên bị thất bại.\"\n  err=1\nelse\n  printf '3\\n' > .kiem_exp\n  if ! cmp -s .kiem_exp .kiem_out; then\n    echo \"Kết quả đếm số đơn OK từ don-hang/thang 10.log chưa đúng.\"\n    err=1\n  fi\nfi\n\n# Trường hợp 2: tệp không có dòng STATUS=OK (gây lỗi bên trong hàm)\nif bash bai.sh don-hang/toan-loi.log >.kiem_out 2>.kiem_err; then\n  echo \"Tệp không có dòng STATUS=OK nhưng script vẫn thoát 0.\"\n  err=1\nelse\n  if ! grep -Eq '\\[ERROR\\].*line [0-9]+' .kiem_err; then\n    echo \"Bẫy ERR không nổ trong hàm khi lệnh thất bại (kiểm tra cờ -E).\"\n    err=1\n  fi\n  err_lines=$(grep -c '\\[ERROR\\]' .kiem_err || true)\n  if (( err_lines > 1 )); then\n    echo \"Bẫy ERR nổ nhiều hơn một lần khi thất bại (kiểm tra trap - ERR trong cleanup).\"\n    err=1\n  fi\n  if ! grep -Fq '[WARN]' .kiem_err; then\n    echo \"Hàm cleanup chưa ghi cảnh báo [WARN] ra stderr khi thất bại.\"\n    err=1\n  fi\nfi\n\n# Trường hợp 3: tệp rỗng\nif bash bai.sh don-hang/rong.log >.kiem_out 2>.kiem_err; then\n  echo \"Tệp rỗng nhưng script vẫn thoát 0.\"\n  err=1\nfi\n\n# Trường hợp 4: thiếu tham số\nif bash bai.sh >.kiem_out 2>.kiem_err; then\n  echo \"Thiếu tham số nhưng script vẫn thoát 0.\"\n  err=1\nfi\n\n# Kiểm tra không phát sinh thêm thư mục tạm tmp.* còn sót lại\nls -d tmp.* 2>/dev/null | LC_ALL=C sort > .kiem_tmp_after || true\nLC_ALL=C comm -13 .kiem_tmp_before .kiem_tmp_after > .kiem_tmp_new\nif [[ -s .kiem_tmp_new ]]; then\n  echo \"Còn sót thư mục tạm tmp.* chưa được cleanup dọn dẹp.\"\n  err=1\n  while IFS= read -r d; do\n    if [[ -n \"$d\" ]]; then\n      rm -rf \"$d\"\n    fi\n  done < .kiem_tmp_new\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bật set -Eeuo pipefail, thêm trap - ERR và rm -rf \"$tmpdir\" trong cleanup, bọc dấu nháy cho \"$tep\"\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -Eeuo pipefail\nIFS=$'\\n\\t'\n\ntmpdir=\"\"\n\nlog()  { local IFS=' '; printf '[%s] %s\\n' \"$1\" \"${*:2}\" >&2; }\nwarn() { log WARN \"$@\"; }\n\ncleanup() {\n  local rc=$?\n  trap - ERR\n  if [[ -n $tmpdir ]]; then\n    rm -rf \"$tmpdir\"\n  fi\n  if (( rc != 0 )); then\n    warn \"xu ly that bai (ma $rc)\"\n  fi\n  return \"$rc\"\n}\ntrap cleanup EXIT\ntrap 'log ERROR \"line $LINENO: $BASH_COMMAND\"' ERR\n\ndem_don_ok() {\n  local tep=$1\n  grep '^STATUS=OK' \"$tep\" > \"$tmpdir/ok.log\"\n  wc -l < \"$tmpdir/ok.log\" | tr -d ' '\n}\n\nmain() {\n  local tep=${1:-}\n  [[ -n $tep ]] || { log ERROR \"thieu duong dan tep log\"; exit 2; }\n  tmpdir=$(mktemp -d ./tmp.XXXXXX)\n  dem_don_ok \"$tep\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The inherited trap catches nested errors. Cleanup removes temporary data without masking the failure.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -Eeuo pipefail\nIFS=$'\\n\\t'\n\ntmpdir=\"\"\n\nlog()  { local IFS=' '; printf '[%s] %s\\n' \"$1\" \"${*:2}\" &gt;&amp;2; }\nwarn() { log WARN \"$@\"; }\n\ncleanup() {\n  local rc=$?\n  trap - ERR\n  if [[ -n $tmpdir ]]; then\n    rm -rf \"$tmpdir\"\n  fi\n  if (( rc != 0 )); then\n    warn \"xu ly that bai (ma $rc)\"\n  fi\n  return \"$rc\"\n}\ntrap cleanup EXIT\ntrap 'log ERROR \"line $LINENO: $BASH_COMMAND\"' ERR\n\ndem_don_ok() {\n  local tep=$1\n  grep '^STATUS=OK' \"$tep\" &gt; \"$tmpdir/ok.log\"\n  wc -l &lt; \"$tmpdir/ok.log\" | tr -d ' '\n}\n\nmain() {\n  local tep=${1:-}\n  [[ -n $tep ]] || { log ERROR \"thieu duong dan tep log\"; exit 2; }\n  tmpdir=$(mktemp -d ./tmp.XXXXXX)\n  dem_don_ok \"$tep\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Không có <code>-E</code> (<code>errtrace</code>), bash không kế thừa bẫy <code>ERR</code> vào bên trong hàm, nên khi <code>grep</code> thất bại trong <code>dem_don_ok</code>, <code>set -e</code> kết thúc ngay script mà không in dòng lỗi. Khi bật <code>-E</code>, cần đặt <code>trap - ERR</code> ở đầu <code>cleanup()</code> để việc <code>return \"$rc\"</code> khác 0 không kích hoạt lại bẫy <code>ERR</code> lần thứ hai. Kiểm tra <code>[[ -n $tmpdir ]]</code> trước <code>rm -rf</code> giúp an toàn cả khi script thoát sớm trước lúc tạo thư mục tạm.</p><pre># Bật set -Eeuo pipefail, thêm trap - ERR và rm -rf \"$tmpdir\" trong cleanup, bọc dấu nháy cho \"$tep\"\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -Eeuo pipefail\nIFS=$'\\n\\t'\n\ntmpdir=\"\"\n\nlog()  { local IFS=' '; printf '[%s] %s\\n' \"$1\" \"${*:2}\" &gt;&amp;2; }\nwarn() { log WARN \"$@\"; }\n\ncleanup() {\n  local rc=$?\n  trap - ERR\n  if [[ -n $tmpdir ]]; then\n    rm -rf \"$tmpdir\"\n  fi\n  if (( rc != 0 )); then\n    warn \"xu ly that bai (ma $rc)\"\n  fi\n  return \"$rc\"\n}\ntrap cleanup EXIT\ntrap 'log ERROR \"line $LINENO: $BASH_COMMAND\"' ERR\n\ndem_don_ok() {\n  local tep=$1\n  grep '^STATUS=OK' \"$tep\" &gt; \"$tmpdir/ok.log\"\n  wc -l &lt; \"$tmpdir/ok.log\" | tr -d ' '\n}\n\nmain() {\n  local tep=${1:-}\n  [[ -n $tep ]] || { log ERROR \"thieu duong dan tep log\"; exit 2; }\n  tmpdir=$(mktemp -d ./tmp.XXXXXX)\n  dem_don_ok \"$tep\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 7.5 ERR inheritance",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "set",
+        "trap",
+        "echo",
+        "exit status"
+      ],
+      "prerequisites": [
+        "lnx-7-5-script-hoan-chinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>(set -e; trap 'echo \"bat-loi\"' ERR; f() { false; }; f)\necho \"khong-E=$?\"\n(set -Ee; trap 'echo \"bat-loi\"' ERR; f() { false; }; f)\necho \"co-E=$?\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>(set -e; trap 'echo \"bat-loi\"' ERR; f() { false; }; f)\necho \"khong-E=$?\"\n(set -Ee; trap 'echo \"bat-loi\"' ERR; f() { false; }; f)\necho \"co-E=$?\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 7.5 ERR inheritance\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below compares an ERR trap inside a function without -E versus with -E alongside set -e (Bug 2 in Lesson 7.5). What is the output?Đoạn lệnh dưới đây so sánh bẫy ERR bên trong hàm khi thiếu -E và khi có -E cùng set -e (Bug 2 trong bài 7.5). Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nkhong-E=1\nbat-loi\nco-E=1\n\nThe -E flag makes the function inherit the ERR trap. Both subshells still return failure.\n\nKhi chỉ bật `set -e` mà thiếu `-E`, hàm `f` không kế thừa bẫy `ERR`, nên `false` làm subshell thoát ngay với mã `1` mà không in `bat-loi`. Khi bật `set -Ee`, hàm `f` kế thừa bẫy `ERR` nên in `bat-loi` một lần ngay lúc `false` thất bại, rồi `set -e` vẫn kết thúc subshell với mã `1`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>khong-E=1\nbat-loi\nco-E=1</pre><p>The -E flag makes the function inherit the ERR trap. Both subshells still return failure.</p>",
+      "solutionExplanationHtmlVi": "<pre>khong-E=1\nbat-loi\nco-E=1</pre><p>Khi chỉ bật <code>set -e</code> mà thiếu <code>-E</code>, hàm <code>f</code> không kế thừa bẫy <code>ERR</code>, nên <code>false</code> làm subshell thoát ngay với mã <code>1</code> mà không in <code>bat-loi</code>. Khi bật <code>set -Ee</code>, hàm <code>f</code> kế thừa bẫy <code>ERR</code> nên in <code>bat-loi</code> một lần ngay lúc <code>false</code> thất bại, rồi <code>set -e</code> vẫn kết thúc subshell với mã <code>1</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below compares an <code>ERR</code> trap inside a function without <code>-E</code> versus with <code>-E</code> alongside <code>set -e</code> (Bug 2 in Lesson 7.5). What is the output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh dưới đây so sánh bẫy <code>ERR</code> bên trong hàm khi thiếu <code>-E</code> và khi có <code>-E</code> cùng <code>set -e</code> (Bug 2 trong bài 7.5). Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>bat-loi\nkhong-E=1\nbat-loi\nco-E=1</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>khong-E=1\nbat-loi\nco-E=1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>khong-E=1\nbat-loi\nco-E=0</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>khong-E=1\nbat-loi\nbat-loi\nco-E=1</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The -E flag makes the function inherit the ERR trap. Both subshells still return failure.</p><p><i>VI: Khi chỉ bật <code>set -e</code> mà thiếu <code>-E</code>, hàm <code>f</code> không kế thừa bẫy <code>ERR</code>, nên <code>false</code> làm subshell thoát ngay với mã <code>1</code> mà không in <code>bat-loi</code>. Khi bật <code>set -Ee</code>, hàm <code>f</code> kế thừa bẫy <code>ERR</code> nên in <code>bat-loi</code> một lần ngay lúc <code>false</code> thất bại, rồi <code>set -e</code> vẫn kết thúc subshell với mã <code>1</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 7.5 Build argument parsing and preflight guards for production",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "git",
+        "cat",
+        "bash",
+        "set"
+      ],
+      "prerequisites": [
+        "lnx-7-5-script-hoan-chinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> team is implementing the front-end checks of their deploy script following the three separated stages from Lesson 7.5: <b>argument parsing (<code>parse_args</code>) → validation → preconditions (<code>preflight</code>)</b>. A clean <code>git</code> repository is already initialized in the current directory along with <code>.env.staging</code> and <code>.env.production</code>.<br><br>Write <code>bai.sh</code> meeting all requirements below:<br>- Enable <code>set -Eeuo pipefail</code> and <code>IFS=$'\\n\\t'</code>.<br>- Usage: <code>./bai.sh [options] &lt;staging|production&gt;</code><br>- Options:<br>  - <code>-h</code> or <code>--help</code>: print usage (including <code>Usage:</code> and at least one example) to <code>stdout</code> and exit <code>0</code>.<br>  - <code>-t TAG</code>, <code>--tag TAG</code>, or <code>--tag=TAG</code>: set image tag (default: <code>latest</code>). If <code>-t</code>/<code>--tag</code> is missing its value, log an error to <code>stderr</code> and exit non-zero.<br>  - <code>-n</code> or <code>--dry-run</code>: enable dry-run mode (<code>dry_run=1</code>, default <code>0</code>).<br>  - Unknown option (<code>-*</code>): write an error to <code>stderr</code> and exit <b><code>2</code></b> (unifying exit code <code>2</code> for usage errors as suggested in Lesson 7.5).<br>- Validation:<br>  - Missing <code>&lt;env&gt;</code>: print usage and exit <b><code>2</code></b>.<br>  - <code>&lt;env&gt;</code> is neither <code>staging</code> nor <code>production</code>: write an error to <code>stderr</code> and exit non-zero.<br>  - <code>tag</code> does not match <code>^[a-zA-Z0-9._-]+$</code>: write an error to <code>stderr</code> and exit non-zero.<br>- <code>preflight</code> checks:<br>  - The <code>git</code> working tree must be clean (<code>git status --porcelain</code> is empty); otherwise log an error to <code>stderr</code> and exit non-zero.<br>  - <code>.env.&lt;env&gt;</code> must exist and contain a non-empty <code>DEPLOY_HOST=&lt;value&gt;</code> line.<br>  - <b>Floating tag guard</b>: if <code>env</code> is <code>production</code> and <code>tag</code> is <code>latest</code>, refuse with an error on <code>stderr</code> and exit non-zero.<br>- When all checks pass, print exactly <b>1 line</b> to <code>stdout</code> in this format and exit <code>0</code>:</p><pre>READY env=&lt;env&gt; tag=&lt;tag&gt; host=&lt;host&gt; dry_run=&lt;0|1&gt;</pre><p>(Note for macOS bash 3.2 with <code>set -u</code>: pass <code>${1+\"$@\"}</code> when calling <code>main</code> and <code>parse_args</code> to avoid an <code>unbound variable</code> error when invoked with no arguments.)</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm <b>LabFlow</b> đang xây dựng phần kiểm tra đầu vào cho script phát hành theo đúng 3 tầng tách biệt của bài 7.5: <b>phân tích tuỳ chọn (<code>parse_args</code>) → kiểm tra hợp lệ → kiểm tra điều kiện tiên quyết (<code>preflight</code>)</b>. Kho <code>git</code> tại thư mục hiện tại đã được khởi tạo sạch, kèm <code>.env.staging</code> và <code>.env.production</code>.<br><br>Hãy viết <code>bai.sh</code> đáp ứng đầy đủ các yêu cầu sau:<br>- Bật <code>set -Eeuo pipefail</code> và <code>IFS=$'\\n\\t'</code>.<br>- Cách gọi: <code>./bai.sh [tuỳ chọn] &lt;staging|production&gt;</code><br>- Các tuỳ chọn:<br>  - <code>-h</code> hoặc <code>--help</code>: in hướng dẫn (có chữ <code>Usage:</code> và ít nhất 1 ví dụ) ra <code>stdout</code>, thoát <code>0</code>.<br>  - <code>-t TAG</code>, <code>--tag TAG</code>, hoặc <code>--tag=TAG</code>: đặt thẻ ảnh (mặc định: <code>latest</code>). Nếu <code>-t</code>/<code>--tag</code> thiếu giá trị thì ghi lỗi ra <code>stderr</code> và thoát khác <code>0</code>.<br>  - <code>-n</code> hoặc <code>--dry-run</code>: bật chế độ chạy thử (<code>dry_run=1</code>, mặc định <code>0</code>).<br>  - Tuỳ chọn lạ (<code>-*</code>): ghi lỗi ra <code>stderr</code> và thoát <b><code>2</code></b> (thống nhất mã thoát <code>2</code> cho lỗi tham số như bài 7.5 gợi ý).<br>- Kiểm tra hợp lệ:<br>  - Thiếu <code>&lt;env&gt;</code>: in hướng dẫn và thoát <b><code>2</code></b>.<br>  - <code>&lt;env&gt;</code> không phải <code>staging</code> hoặc <code>production</code>: ghi lỗi ra <code>stderr</code> và thoát khác <code>0</code>.<br>  - <code>tag</code> không khớp biểu thức <code>^[a-zA-Z0-9._-]+$</code>: ghi lỗi ra <code>stderr</code> và thoát khác <code>0</code>.<br>- Kiểm tra <code>preflight</code>:<br>  - Kho <code>git</code> phải sạch (<code>git status --porcelain</code> rỗng); nếu còn tệp chưa commit thì báo lỗi ra <code>stderr</code> và thoát khác <code>0</code>.<br>  - Tệp <code>.env.&lt;env&gt;</code> phải tồn tại và có dòng <code>DEPLOY_HOST=&lt;giá trị không rỗng&gt;</code>.<br>  - <b>Chặn thẻ trôi nổi (floating tag guard)</b>: nếu <code>env</code> là <code>production</code> và <code>tag</code> là <code>latest</code>, từ chối ngay với thông báo lỗi ra <code>stderr</code> và thoát khác <code>0</code>.<br>- Nếu qua hết kiểm tra, in đúng <b>1 dòng</b> ra <code>stdout</code> theo định dạng sau rồi thoát <code>0</code>:</p><pre>READY env=&lt;env&gt; tag=&lt;tag&gt; host=&lt;host&gt; dry_run=&lt;0|1&gt;</pre><p>(Lưu ý trên macOS bash 3.2 với <code>set -u</code>: truyền <code>${1+\"$@\"}</code> khi gọi <code>main</code> và <code>parse_args</code> để tránh lỗi <code>unbound variable</code> khi không có tham số.)</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Validate the environment and production host.|||Dùng vòng lặp `while [[ $# -gt 0 ]]` kết hợp `case $1 in` để phân tích cả dạng `-t TAG`, `--tag TAG`, `--tag=TAG`, `-n|--dry-run`, `-h|--help` và `-*`.",
+        "Keep dry-run handling separate from execution.|||Khi đọc `DEPLOY_HOST` dưới `set -o pipefail`, thêm `|| true` sau ống dẫn `grep | cut` rồi kiểm tra `[[ -n $host ]] || die ...` để báo lỗi rõ ràng ra `stderr`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-75-build-argument-parsing-and-preflight.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > .gitignore\n.env.*\nbai.sh\n.kiem_*\nEOF\n\ncat <<'EOF' > .env.staging\nDEPLOY_HOST=web-stg\nEOF\n\ncat <<'EOF' > .env.production\nDEPLOY_HOST=web-prod\nEOF\n\nprintf 'LabFlow API\\n' > app.txt\n\ngit init -q\ngit add .gitignore app.txt\ngit -c user.name=labflow -c user.email=team@labflow.local commit -qm \"init\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-75-build-argument-parsing-and-preflight.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\ntrap 'if [[ -f .kiem_env_bak ]]; then mv .kiem_env_bak .env.staging; fi; rm -f .kiem_out .kiem_err .kiem_exp ban-nhap-chua-commit.tmp' EXIT\nerr=0\n\nif [[ ! -f bai.sh ]]; then\n  echo \"Chưa tạo tệp bai.sh.\"\n  exit 1\nfi\n\nif ! bash -n bai.sh 2>/dev/null; then\n  echo \"Tệp bai.sh có lỗi cú pháp.\"\n  exit 1\nfi\n\n# 1. --help\nif ! bash bai.sh --help >.kiem_out 2>.kiem_err; then\n  echo \"Tuỳ chọn --help phải thoát 0.\"\n  err=1\nelif ! grep -Fq \"Usage:\" .kiem_out; then\n  echo \"Đầu ra --help cần có dòng Usage: trên stdout.\"\n  err=1\nfi\n\n# 2. Thiếu tham số -> exit 2\nrc=0\nbash bai.sh >.kiem_out 2>.kiem_err || rc=$?\nif [[ \"$rc\" -ne 2 ]]; then\n  echo \"Khi không truyền tham số phải thoát với mã 2.\"\n  err=1\nfi\n\n# 3. Tuỳ chọn lạ -> exit 2\nrc=0\nbash bai.sh -x staging >.kiem_out 2>.kiem_err || rc=$?\nif [[ \"$rc\" -ne 2 ]]; then\n  echo \"Tuỳ chọn không hợp lệ (-x) phải thoát với mã 2.\"\n  err=1\nelif [[ ! -s .kiem_err ]]; then\n  echo \"Tuỳ chọn không hợp lệ cần ghi thông báo lỗi ra stderr.\"\n  err=1\nfi\n\n# 4. -t thiếu giá trị\nif bash bai.sh -t >.kiem_out 2>.kiem_err; then\n  echo \"Tuỳ chọn -t thiếu giá trị nhưng vẫn thoát 0.\"\n  err=1\nfi\n\n# 5. Môi trường không hợp lệ\nif bash bai.sh dev >.kiem_out 2>.kiem_err; then\n  echo \"Môi trường ngoài staging/production nhưng vẫn thoát 0.\"\n  err=1\nfi\n\n# 6. Tag không hợp lệ (dấu cách / ký tự đặc biệt)\nif bash bai.sh --tag \"v1.0 bad\" staging >.kiem_out 2>.kiem_err; then\n  echo \"Thẻ tag chứa dấu cách nhưng vẫn được chấp nhận.\"\n  err=1\nfi\nif bash bai.sh --tag \"v1;id\" staging >.kiem_out 2>.kiem_err; then\n  echo \"Thẻ tag chứa ký tự đặc biệt nhưng vẫn được chấp nhận.\"\n  err=1\nfi\n\n# 7. Chính sách chặn latest trên production\nif bash bai.sh production >.kiem_out 2>.kiem_err; then\n  echo \"Chưa chặn việc phát hành thẻ mặc định latest lên production.\"\n  err=1\nelif [[ ! -s .kiem_err ]]; then\n  echo \"Khi từ chối latest trên production cần ghi lỗi ra stderr.\"\n  err=1\nfi\n\n# 8. Kho git bẩn\n: > ban-nhap-chua-commit.tmp\nif bash bai.sh --tag v1.0 staging >.kiem_out 2>.kiem_err; then\n  echo \"Kho git còn tệp chưa commit nhưng preflight vẫn cho qua.\"\n  err=1\nfi\nrm -f ban-nhap-chua-commit.tmp\n\n# 9. Thiếu DEPLOY_HOST trong .env.staging\ncp .env.staging .kiem_env_bak\n: > .env.staging\nif bash bai.sh staging >.kiem_out 2>.kiem_err; then\n  echo \"Tệp .env.staging thiếu DEPLOY_HOST nhưng preflight vẫn thoát 0.\"\n  err=1\nfi\nmv .kiem_env_bak .env.staging\n\n# 10. Hợp lệ: staging mặc định\nif ! bash bai.sh staging >.kiem_out 2>.kiem_err; then\n  echo \"Gọi hợp lệ với staging nhưng script thoát lỗi.\"\n  err=1\nelse\n  printf 'READY env=staging tag=latest host=web-stg dry_run=0\\n' > .kiem_exp\n  if ! cmp -s .kiem_exp .kiem_out; then\n    echo \"Đầu ra stdout cho staging mặc định chưa đúng định dạng yêu cầu.\"\n    err=1\n  fi\nfi\n\n# 11. Hợp lệ: production với --dry-run --tag=v1.4\nif ! bash bai.sh --dry-run --tag=v1.4 production >.kiem_out 2>.kiem_err; then\n  echo \"Gọi hợp lệ với --dry-run --tag=v1.4 production nhưng script thoát lỗi.\"\n  err=1\nelse\n  printf 'READY env=production tag=v1.4 host=web-prod dry_run=1\\n' > .kiem_exp\n  if ! cmp -s .kiem_exp .kiem_out; then\n    echo \"Đầu ra stdout cho --dry-run --tag=v1.4 production chưa đúng định dạng yêu cầu.\"\n    err=1\n  fi\nfi\n\n# 12. Hợp lệ: production với -n -t v2.0\nif ! bash bai.sh -n -t v2.0 production >.kiem_out 2>.kiem_err; then\n  echo \"Gọi hợp lệ với -n -t v2.0 production nhưng script thoát lỗi.\"\n  err=1\nelse\n  printf 'READY env=production tag=v2.0 host=web-prod dry_run=1\\n' > .kiem_exp\n  if ! cmp -s .kiem_exp .kiem_out; then\n    echo \"Đầu ra stdout cho -n -t v2.0 production chưa đúng định dạng yêu cầu.\"\n    err=1\n  fi\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tách rõ 3 tầng: parse_args, kiểm tra hợp lệ, và preflight (git sạch, .env, chặn latest lên production)\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -Eeuo pipefail\nIFS=$'\\n\\t'\n\nreadonly SCRIPT_NAME=${0##*/}\n\nenv=\"\"\ntag=\"latest\"\ndry_run=0\nhost=\"\"\n\nlog() { local IFS=' '; printf '[%s] %s\\n' \"$1\" \"${*:2}\" >&2; }\ndie() { log ERROR \"$@\"; exit 1; }\n\nusage() {\n  cat <<USAGE\n${SCRIPT_NAME} — kiem tra truoc khi phat hanh LabFlow\n\nUsage:\n  ${SCRIPT_NAME} [options] <staging|production>\n\nOptions:\n  -t, --tag TAG   image tag (default: latest)\n  -n, --dry-run   dry-run mode\n  -h, --help      show this help\n\nExamples:\n  ${SCRIPT_NAME} --dry-run --tag v1.4 production\nUSAGE\n}\n\nparse_args() {\n  while [[ $# -gt 0 ]]; do\n    case $1 in\n      -h|--help)    usage; exit 0 ;;\n      -n|--dry-run) dry_run=1; shift ;;\n      -t|--tag)\n        [[ $# -ge 2 ]] || { log ERROR \"--tag can gia tri\"; exit 2; }\n        tag=$2; shift 2 ;;\n      --tag=*)      tag=${1#*=}; shift ;;\n      --)           shift; break ;;\n      -*)           log ERROR \"tuy chon khong hop le: $1\"; exit 2 ;;\n      *)            env=$1; shift ;;\n    esac\n  done\n\n  [[ -n $env ]] || { usage; exit 2; }\n  case $env in\n    staging|production) ;;\n    *) die \"moi truong phai la staging hoac production, nhan duoc: $env\" ;;\n  esac\n  [[ $tag =~ ^[a-zA-Z0-9._-]+$ ]] || die \"tag khong hop le: $tag\"\n}\n\npreflight() {\n  [[ -z $(git status --porcelain) ]] || die \"kho git dang ban — hay commit truoc\"\n  [[ -f \".env.$env\" ]] || die \"thieu tep .env.$env\"\n\n  if [[ $env == production && $tag == latest ]]; then\n    die \"tu choi phat hanh 'latest' len production — hay truyen --tag cu the\"\n  fi\n\n  host=$(grep -m1 '^DEPLOY_HOST=' \".env.$env\" | cut -d= -f2 || true)\n  [[ -n $host ]] || die \"DEPLOY_HOST chua duoc dat trong .env.$env\"\n}\n\nmain() {\n  parse_args ${1+\"$@\"}\n  preflight\n  printf 'READY env=%s tag=%s host=%s dry_run=%s\\n' \"$env\" \"$tag\" \"$host\" \"$dry_run\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Argument parsing establishes the target. Preflight checks prevent accidental deployment with incomplete settings.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -Eeuo pipefail\nIFS=$'\\n\\t'\n\nreadonly SCRIPT_NAME=${0##*/}\n\nenv=\"\"\ntag=\"latest\"\ndry_run=0\nhost=\"\"\n\nlog() { local IFS=' '; printf '[%s] %s\\n' \"$1\" \"${*:2}\" &gt;&amp;2; }\ndie() { log ERROR \"$@\"; exit 1; }\n\nusage() {\n  cat &lt;&lt;USAGE\n${SCRIPT_NAME} — kiem tra truoc khi phat hanh LabFlow\n\nUsage:\n  ${SCRIPT_NAME} [options] &lt;staging|production&gt;\n\nOptions:\n  -t, --tag TAG   image tag (default: latest)\n  -n, --dry-run   dry-run mode\n  -h, --help      show this help\n\nExamples:\n  ${SCRIPT_NAME} --dry-run --tag v1.4 production\nUSAGE\n}\n\nparse_args() {\n  while [[ $# -gt 0 ]]; do\n    case $1 in\n      -h|--help)    usage; exit 0 ;;\n      -n|--dry-run) dry_run=1; shift ;;\n      -t|--tag)\n        [[ $# -ge 2 ]] || { log ERROR \"--tag can gia tri\"; exit 2; }\n        tag=$2; shift 2 ;;\n      --tag=*)      tag=${1#*=}; shift ;;\n      --)           shift; break ;;\n      -*)           log ERROR \"tuy chon khong hop le: $1\"; exit 2 ;;\n      *)            env=$1; shift ;;\n    esac\n  done\n\n  [[ -n $env ]] || { usage; exit 2; }\n  case $env in\n    staging|production) ;;\n    *) die \"moi truong phai la staging hoac production, nhan duoc: $env\" ;;\n  esac\n  [[ $tag =~ ^[a-zA-Z0-9._-]+$ ]] || die \"tag khong hop le: $tag\"\n}\n\npreflight() {\n  [[ -z $(git status --porcelain) ]] || die \"kho git dang ban — hay commit truoc\"\n  [[ -f \".env.$env\" ]] || die \"thieu tep .env.$env\"\n\n  if [[ $env == production &amp;&amp; $tag == latest ]]; then\n    die \"tu choi phat hanh 'latest' len production — hay truyen --tag cu the\"\n  fi\n\n  host=$(grep -m1 '^DEPLOY_HOST=' \".env.$env\" | cut -d= -f2 || true)\n  [[ -n $host ]] || die \"DEPLOY_HOST chua duoc dat trong .env.$env\"\n}\n\nmain() {\n  parse_args ${1+\"$@\"}\n  preflight\n  printf 'READY env=%s tag=%s host=%s dry_run=%s\\n' \"$env\" \"$tag\" \"$host\" \"$dry_run\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Chính sách chặn <code>production</code> + <code>latest</code> biến một quy ước con người hay quên thành điều kiện bắt buộc mà script tự chặn trước khi chạm vào máy chủ. Thống nhất mã thoát <code>2</code> cho lỗi cú pháp (thiếu tham số, tuỳ chọn lạ) và mã <code>1</code> cho lỗi thực thi/preflight giúp người gọi script phân biệt rõ hai loại lỗi.</p><pre># Tách rõ 3 tầng: parse_args, kiểm tra hợp lệ, và preflight (git sạch, .env, chặn latest lên production)\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -Eeuo pipefail\nIFS=$'\\n\\t'\n\nreadonly SCRIPT_NAME=${0##*/}\n\nenv=\"\"\ntag=\"latest\"\ndry_run=0\nhost=\"\"\n\nlog() { local IFS=' '; printf '[%s] %s\\n' \"$1\" \"${*:2}\" &gt;&amp;2; }\ndie() { log ERROR \"$@\"; exit 1; }\n\nusage() {\n  cat &lt;&lt;USAGE\n${SCRIPT_NAME} — kiem tra truoc khi phat hanh LabFlow\n\nUsage:\n  ${SCRIPT_NAME} [options] &lt;staging|production&gt;\n\nOptions:\n  -t, --tag TAG   image tag (default: latest)\n  -n, --dry-run   dry-run mode\n  -h, --help      show this help\n\nExamples:\n  ${SCRIPT_NAME} --dry-run --tag v1.4 production\nUSAGE\n}\n\nparse_args() {\n  while [[ $# -gt 0 ]]; do\n    case $1 in\n      -h|--help)    usage; exit 0 ;;\n      -n|--dry-run) dry_run=1; shift ;;\n      -t|--tag)\n        [[ $# -ge 2 ]] || { log ERROR \"--tag can gia tri\"; exit 2; }\n        tag=$2; shift 2 ;;\n      --tag=*)      tag=${1#*=}; shift ;;\n      --)           shift; break ;;\n      -*)           log ERROR \"tuy chon khong hop le: $1\"; exit 2 ;;\n      *)            env=$1; shift ;;\n    esac\n  done\n\n  [[ -n $env ]] || { usage; exit 2; }\n  case $env in\n    staging|production) ;;\n    *) die \"moi truong phai la staging hoac production, nhan duoc: $env\" ;;\n  esac\n  [[ $tag =~ ^[a-zA-Z0-9._-]+$ ]] || die \"tag khong hop le: $tag\"\n}\n\npreflight() {\n  [[ -z $(git status --porcelain) ]] || die \"kho git dang ban — hay commit truoc\"\n  [[ -f \".env.$env\" ]] || die \"thieu tep .env.$env\"\n\n  if [[ $env == production &amp;&amp; $tag == latest ]]; then\n    die \"tu choi phat hanh 'latest' len production — hay truyen --tag cu the\"\n  fi\n\n  host=$(grep -m1 '^DEPLOY_HOST=' \".env.$env\" | cut -d= -f2 || true)\n  [[ -n $host ]] || die \"DEPLOY_HOST chua duoc dat trong .env.$env\"\n}\n\nmain() {\n  parse_args ${1+\"$@\"}\n  preflight\n  printf 'READY env=%s tag=%s host=%s dry_run=%s\\n' \"$env\" \"$tag\" \"$host\" \"$dry_run\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 7.5 Real-world scenario: build a complete 9-block release script with smoke test",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "cd"
+      ],
+      "prerequisites": [
+        "lnx-7-5-script-hoan-chinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> web operations team needs a complete, production-style <code>bai.sh</code> release script assembling all 9 blocks from Lesson 7.5. To test safely on both macOS and Linux without real Docker or network access, <code>./bin/</code> provides 3 stand-in tools:<br>- <code>mock-docker</code>: appends the invoked command to <code>run-history.log</code>.<br>- <code>mock-ssh</code>: appends the invoked command to <code>run-history.log</code>.<br>- <code>mock-http</code>: prints the HTTP status code from <code>mock-status.txt</code> (default <code>200</code>).<br>Both <code>.env.staging</code> and <code>.env.production</code> are provided (each defines <code>DEPLOY_HOST=...</code> and <code>HEALTH_URL=...</code>).<br><br>Write <code>bai.sh</code> with all 9 blocks:<br>1. <b>Strict mode</b>: <code>set -Eeuo pipefail</code> and <code>IFS=$'\\n\\t'</code>.<br>2. <b>Constants (assign first, <code>readonly</code> second to avoid SC2155)</b>: compute <code>SCRIPT_DIR</code> from <code>BASH_SOURCE[0]</code>, set <code>REGISTRY=registry.labflow.local/api</code>, <code>LOCK_DIR=\"$SCRIPT_DIR/deploy.lock\"</code>, and prepend <code>\"$SCRIPT_DIR/bin\"</code> to <code>PATH</code>.<br>3. <b>Logging to <code>stderr</code></b>: <code>log</code>, <code>info</code>, <code>warn</code>, <code>die</code> (use <code>local IFS=' '</code> inside <code>log</code>).<br>4. <b>Cleanup &amp; traps (<code>cleanup</code>, <code>EXIT</code>, <code>ERR</code>)</b>: capture <code>rc=$?</code>, run <code>trap - ERR</code>, remove <code>$tmpdir</code> if non-empty, remove <code>$LOCK_DIR</code> <b>only if this run acquired it</b> (<code>lock_held=1</code>), log <code>[WARN]</code> if <code>rc != 0</code>, and <code>return \"$rc\"</code>.<br>5. <b>Dry-run wrapper (<code>run</code>) &amp; <code>usage</code></b>: when <code>dry_run=1</code>, set <code>local IFS=' '</code> and print <code>[dry-run] &lt;single-line command&gt;</code> to <code>stderr</code>; otherwise run <code>\"$@\"</code>.<br>6. <b>Argument parsing (<code>parse_args</code>)</b>: support <code>-h|--help</code> (exit <code>0</code>, includes <code>Usage:</code>), <code>-n|--dry-run</code>, <code>-t|--tag TAG</code>, <code>--tag=TAG</code>; missing <code>&lt;env&gt;</code> or unknown option (<code>-*</code>) exits <b><code>2</code></b>; <code>&lt;env&gt;</code> must be <code>staging|production</code>; <code>tag</code> matches <code>^[a-zA-Z0-9._-]+$</code>.<br>7. <b>Concurrency lock (atomic directory lock, portable across macOS and Linux)</b>:<br>   <code>if mkdir \"$LOCK_DIR\" 2&gt;/dev/null; then lock_held=1; else warn \"another deploy is already running\"; exit 0; fi</code><br>8. <b><code>preflight</code> checks</b>: verify <code>command -v</code> for <code>mock-docker</code>, <code>mock-ssh</code>, <code>mock-http</code>; verify <code>.env.&lt;env&gt;</code> has non-empty <code>DEPLOY_HOST</code> and <code>HEALTH_URL</code>; refuse <code>production</code> with <code>latest</code>.<br>9. <b>Work &amp; <code>smoke_test</code> inside <code>main</code></b>:<br>   - Create temp dir via <code>tmpdir=$(mktemp -d \"$SCRIPT_DIR/tmp.XXXXXX\")</code>.<br>   - <code>build_and_push</code>: set <code>image=\"$REGISTRY:$tag\"</code>, call <code>run mock-docker build -t \"$image\" \"$SCRIPT_DIR\"</code> and <code>run mock-docker push \"$image\"</code>, log via <code>info</code>, print only <code>\"$image\"</code> to <code>stdout</code>.<br>   - <code>release \"$image\"</code>: read <code>DEPLOY_HOST</code> from <code>.env.&lt;env&gt;</code>, call <code>run mock-ssh \"$host\" \"deploy $image\"</code>.<br>   - <code>smoke_test \"$health_url\"</code>: if <code>dry_run=1</code>, print <code>[dry-run] mock-http $health_url</code> to <code>stderr</code> and return <code>0</code>; otherwise run <code>code=$(mock-http \"$health_url\" || echo 000)</code>: treat <code>200|401</code> as success (<code>info</code>), and call <code>die</code> on <code>404</code>, <code>000</code>, or any other status!<br>   - Pass <code>${1+\"$@\"}</code> to <code>main</code> and <code>parse_args</code> for bash 3.2 compatibility.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm vận hành máy chủ web <b>LabFlow</b> cần đưa vào kho mã một script phát hành hoàn chỉnh <code>bai.sh</code> lắp đủ 9 khối của bài 7.5. Để chạy và kiểm thử an toàn trên cả macOS lẫn Linux mà không cần Docker thật hay mạng, thư mục hiện tại đã chuẩn bị sẵn 3 lệnh giả lập trong <code>./bin/</code>:<br>- <code>mock-docker</code>: ghi lệnh đã gọi vào <code>run-history.log</code>.<br>- <code>mock-ssh</code>: ghi lệnh đã gọi vào <code>run-history.log</code>.<br>- <code>mock-http</code>: đọc mã trạng thái HTTP từ tệp <code>mock-status.txt</code> (mặc định <code>200</code>).<br>Ngoài ra có sẵn <code>.env.staging</code> và <code>.env.production</code> (mỗi tệp chứa <code>DEPLOY_HOST=...</code> và <code>HEALTH_URL=...</code>).<br><br>Hãy viết <code>bai.sh</code> lắp đủ 9 khối:<br>1. <b>Chế độ nghiêm ngặt</b>: <code>set -Eeuo pipefail</code> và <code>IFS=$'\\n\\t'</code>.<br>2. <b>Hằng số (gán trước, <code>readonly</code> sau để tránh lỗi SC2155)</b>: tính <code>SCRIPT_DIR</code> từ <code>BASH_SOURCE[0]</code>, đặt <code>REGISTRY=registry.labflow.local/api</code>, <code>LOCK_DIR=\"$SCRIPT_DIR/deploy.lock\"</code>, và thêm <code>\"$SCRIPT_DIR/bin\"</code> vào đầu <code>PATH</code>.<br>3. <b>Ghi log ra <code>stderr</code></b>: <code>log</code>, <code>info</code>, <code>warn</code>, <code>die</code> (nhớ dùng <code>local IFS=' '</code> trong <code>log</code>).<br>4. <b>Dọn dẹp &amp; bẫy (<code>cleanup</code>, <code>EXIT</code>, <code>ERR</code>)</b>: lưu <code>rc=$?</code>, gọi <code>trap - ERR</code>, xoá <code>$tmpdir</code> nếu khác rỗng, chỉ xoá <code>$LOCK_DIR</code> nếu <b>chính lượt chạy này</b> đã chiếm khoá (<code>lock_held=1</code>), cảnh báo <code>[WARN]</code> nếu <code>rc != 0</code>, rồi <code>return \"$rc\"</code>.<br>5. <b>Bọc chạy thử (<code>run</code>) &amp; hướng dẫn (<code>usage</code>)</b>: khi <code>dry_run=1</code>, đặt <code>local IFS=' '</code> và in <code>[dry-run] &lt;lệnh trên 1 dòng&gt;</code> ra <code>stderr</code>; nếu không thì chạy <code>\"$@\"</code>.<br>6. <b>Phân tích tham số (<code>parse_args</code>)</b>: hỗ trợ <code>-h|--help</code> (thoát <code>0</code>, có <code>Usage:</code>), <code>-n|--dry-run</code>, <code>-t|--tag TAG</code>, <code>--tag=TAG</code>; thiếu <code>&lt;env&gt;</code> hoặc tuỳ chọn lạ (<code>-*</code>) thoát <b><code>2</code></b>; <code>&lt;env&gt;</code> chỉ nhận <code>staging|production</code>; <code>tag</code> khớp <code>^[a-zA-Z0-9._-]+$</code>.<br>7. <b>Khoá chống chạy trùng (dùng thư mục nguyên tử để chạy được cả trên macOS lẫn Linux)</b>:<br>   <code>if mkdir \"$LOCK_DIR\" 2&gt;/dev/null; then lock_held=1; else warn \"another deploy is already running\"; exit 0; fi</code><br>8. <b>Kiểm tra <code>preflight</code></b>: kiểm tra <code>command -v</code> cho <code>mock-docker</code>, <code>mock-ssh</code>, <code>mock-http</code>; kiểm tra <code>.env.&lt;env&gt;</code> có <code>DEPLOY_HOST</code> và <code>HEALTH_URL</code> khác rỗng; từ chối <code>production</code> với <code>latest</code>.<br>9. <b>Công việc &amp; kiểm tra khói (<code>smoke_test</code>) trong <code>main</code></b>:<br>   - Tạo thư mục tạm bằng <code>tmpdir=$(mktemp -d \"$SCRIPT_DIR/tmp.XXXXXX\")</code>.<br>   - <code>build_and_push</code>: dựng <code>image=\"$REGISTRY:$tag\"</code>, gọi <code>run mock-docker build -t \"$image\" \"$SCRIPT_DIR\"</code> và <code>run mock-docker push \"$image\"</code>, ghi log bằng <code>info</code>, chỉ in <code>\"$image\"</code> ra <code>stdout</code>.<br>   - <code>release \"$image\"</code>: đọc <code>DEPLOY_HOST</code> từ <code>.env.&lt;env&gt;</code>, gọi <code>run mock-ssh \"$host\" \"deploy $image\"</code>.<br>   - <code>smoke_test \"$health_url\"</code>: nếu <code>dry_run=1</code> thì in <code>[dry-run] mock-http $health_url</code> ra <code>stderr</code> và trả <code>0</code>; ngược lại lấy <code>code=$(mock-http \"$health_url\" || echo 000)</code>: nhận <code>200|401</code> là đạt (<code>info</code>), còn <code>404</code>, <code>000</code> hoặc mã khác đều gọi <code>die</code> để dừng với mã thoát lỗi!<br>   - Nhớ truyền <code>${1+\"$@\"}</code> khi gọi <code>main</code> và <code>parse_args</code> để chạy tốt trên bash 3.2.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Resolve the script directory before running checks.|||Đặt biến cờ `lock_held=0` ở đầu script; chỉ bật `lock_held=1` sau khi `mkdir \"$LOCK_DIR\"` thành công, và trong `cleanup()` chỉ `rmdir \"$LOCK_DIR\"` khi `(( lock_held ))`.",
+        "Use explicit release stages and verify the result with the smoke test.|||Tách riêng `SCRIPT_DIR=$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd); readonly SCRIPT_DIR`, `local image; image=$(build_and_push)`, và nhớ đọc `HEALTH_URL` từ `.env.$env` để truyền vào `smoke_test`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-75-real-world-scenario-build-a-complete.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p bin\n\ncat <<'EOF' > bin/mock-docker\n#!/usr/bin/env bash\nset -euo pipefail\nIFS=' '\nROOT=$(cd \"$(dirname \"$0\")/..\" && pwd)\nprintf 'mock-docker %s\\n' \"$*\" >> \"$ROOT/run-history.log\"\nEOF\n\ncat <<'EOF' > bin/mock-ssh\n#!/usr/bin/env bash\nset -euo pipefail\nIFS=' '\nROOT=$(cd \"$(dirname \"$0\")/..\" && pwd)\nprintf 'mock-ssh %s\\n' \"$*\" >> \"$ROOT/run-history.log\"\nEOF\n\ncat <<'EOF' > bin/mock-http\n#!/usr/bin/env bash\nset -euo pipefail\nROOT=$(cd \"$(dirname \"$0\")/..\" && pwd)\nif [[ -f \"$ROOT/mock-status.txt\" ]]; then\n  cat \"$ROOT/mock-status.txt\"\nelse\n  printf '000\\n'\nfi\nEOF\n\nchmod +x bin/mock-docker bin/mock-ssh bin/mock-http\n\ncat <<'EOF' > .env.staging\nDEPLOY_HOST=stg-01\nHEALTH_URL=http://stg-01/api/health\nEOF\n\ncat <<'EOF' > .env.production\nDEPLOY_HOST=prod-01\nHEALTH_URL=http://prod-01/api/health\nEOF\n\nprintf '200\\n' > mock-status.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-75-real-world-scenario-build-a-complete.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\ntrap 'printf \"200\\n\" > mock-status.txt; rm -f .kiem_out .kiem_err .kiem_tmp_before .kiem_tmp_after .kiem_tmp_new run-history.log; rmdir deploy.lock 2>/dev/null || true' EXIT\nerr=0\n\nif [[ ! -f bai.sh ]]; then\n  echo \"Chưa tạo tệp bai.sh.\"\n  exit 1\nfi\n\nif ! bash -n bai.sh 2>/dev/null; then\n  echo \"Tệp bai.sh có lỗi cú pháp.\"\n  exit 1\nfi\n\nif grep -Eq 'readonly[[:space:]]+[A-Za-z_][A-Za-z0-9_]*=\\$\\(' bai.sh; then\n  echo \"Cần gán giá trị xong rồi mới đặt readonly để tránh che mã thoát lỗi (SC2155).\"\n  err=1\nfi\n\nls -d tmp.* 2>/dev/null | LC_ALL=C sort > .kiem_tmp_before || true\n\n# 1. --help\nif ! bash bai.sh --help >.kiem_out 2>.kiem_err; then\n  echo \"Tuỳ chọn --help phải thoát 0.\"\n  err=1\nelif ! grep -Fq \"Usage:\" .kiem_out; then\n  echo \"Đầu ra --help cần có dòng Usage:.\"\n  err=1\nfi\n\n# 2. Tuỳ chọn lạ -> exit 2\nrc=0\nbash bai.sh -z staging >.kiem_out 2>.kiem_err || rc=$?\nif [[ \"$rc\" -ne 2 ]]; then\n  echo \"Tuỳ chọn không hợp lệ (-z) phải thoát với mã 2.\"\n  err=1\nfi\n\n# 3. Chặn latest lên production\nrm -f run-history.log\nif bash bai.sh production >.kiem_out 2>.kiem_err; then\n  echo \"Chưa chặn phát hành thẻ latest lên production.\"\n  err=1\nelif [[ -s run-history.log ]]; then\n  echo \"Bị từ chối ở preflight nhưng lệnh triển khai vẫn chạy.\"\n  err=1\nfi\n\n# 4. Dry-run đầy đủ lên production với tag v2.1\nrm -f run-history.log\nif ! bash bai.sh --dry-run --tag v2.1 production >.kiem_out 2>.kiem_err; then\n  echo \"Chạy thử --dry-run --tag v2.1 production bị thoát lỗi.\"\n  err=1\nelse\n  if [[ -s run-history.log ]]; then\n    echo \"Chế độ --dry-run không được chạy thật mock-docker hay mock-ssh.\"\n    err=1\n  fi\n  if ! grep -Fq '[dry-run] mock-docker build -t registry.labflow.local/api:v2.1' .kiem_err; then\n    echo \"Dòng [dry-run] mock-docker build không nằm gọn trên một dòng (kiểm tra local IFS=' ').\"\n    err=1\n  fi\n  if ! grep -Fq '[dry-run] mock-docker push registry.labflow.local/api:v2.1' .kiem_err; then\n    echo \"Thiếu dòng [dry-run] mock-docker push trên stderr.\"\n    err=1\n  fi\n  if ! grep -Fq '[dry-run] mock-ssh prod-01 deploy registry.labflow.local/api:v2.1' .kiem_err; then\n    echo \"Thiếu dòng [dry-run] mock-ssh đúng định dạng trên stderr.\"\n    err=1\n  fi\n  if ! grep -Fq '[dry-run] mock-http http://prod-01/api/health' .kiem_err; then\n    echo \"Thiếu dòng [dry-run] mock-http trên stderr.\"\n    err=1\n  fi\nfi\n\n# 5. Chạy thật staging khi smoke test trả 200\nprintf '200\\n' > mock-status.txt\nrm -f run-history.log\nif ! bash bai.sh --tag=v2.1 staging >.kiem_out 2>.kiem_err; then\n  echo \"Phát hành staging khi smoke test trả 200 bị thoát lỗi.\"\n  err=1\nelse\n  if ! grep -Fq 'mock-docker build -t registry.labflow.local/api:v2.1' run-history.log; then\n    echo \"Không ghi nhận lệnh mock-docker build khi chạy thật.\"\n    err=1\n  fi\n  if ! grep -Fq 'mock-docker push registry.labflow.local/api:v2.1' run-history.log; then\n    echo \"Không ghi nhận lệnh mock-docker push khi chạy thật.\"\n    err=1\n  fi\n  if ! grep -Fq 'mock-ssh stg-01 deploy registry.labflow.local/api:v2.1' run-history.log; then\n    echo \"Không ghi nhận lệnh mock-ssh phát hành đúng ảnh lên stg-01.\"\n    err=1\n  fi\nfi\n\n# 6. Chạy thật staging khi smoke test trả 404 (bản dựng cũ/hỏng)\nprintf '404\\n' > mock-status.txt\nrm -f run-history.log\nif bash bai.sh --tag v2.2 staging >.kiem_out 2>.kiem_err; then\n  echo \"Smoke test nhận HTTP 404 nhưng script vẫn báo thành công (thoát 0).\"\n  err=1\nelif [[ ! -s .kiem_err ]]; then\n  echo \"Khi smoke test thất bại cần ghi thông báo lỗi ra stderr.\"\n  err=1\nfi\n\n# 7. Kiểm tra dọn dẹp thư mục tạm và khoá sau khi chạy\nls -d tmp.* 2>/dev/null | LC_ALL=C sort > .kiem_tmp_after || true\nLC_ALL=C comm -13 .kiem_tmp_before .kiem_tmp_after > .kiem_tmp_new\nif [[ -s .kiem_tmp_new ]]; then\n  echo \"Còn sót thư mục tạm tmp.* sau khi script kết thúc.\"\n  err=1\n  while IFS= read -r d; do\n    if [[ -n \"$d\" ]]; then\n      rm -rf \"$d\"\n    fi\n  done < .kiem_tmp_new\nfi\nif [[ -d deploy.lock ]]; then\n  echo \"Còn sót thư mục khoá deploy.lock sau khi script kết thúc.\"\n  err=1\nfi\n\n# 8. Chạy trùng khi đã có tiến trình khác giữ deploy.lock\nprintf '200\\n' > mock-status.txt\nrm -f run-history.log\nmkdir deploy.lock\nif ! bash bai.sh --tag v2.3 staging >.kiem_out 2>.kiem_err; then\n  echo \"Khi đã có deploy.lock, tiến trình thứ hai cần cảnh báo và thoát 0.\"\n  err=1\nelse\n  if [[ -s run-history.log ]]; then\n    echo \"Đã có khoá deploy.lock nhưng tiến trình thứ hai vẫn chạy triển khai.\"\n    err=1\n  fi\n  if [[ ! -d deploy.lock ]]; then\n    echo \"Tiến trình bị chặn bởi khoá không được xoá deploy.lock của tiến trình đang chạy.\"\n    err=1\n  fi\n  if [[ ! -s .kiem_err ]]; then\n    echo \"Khi gặp khoá đang bận cần ghi cảnh báo ra stderr.\"\n    err=1\n  fi\nfi\nrmdir deploy.lock 2>/dev/null || true\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Script phát hành 9 khối hoàn chỉnh theo bài 7.5, dùng khoá thư mục nguyên tử chạy được cả macOS và Linux\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -Eeuo pipefail\nIFS=$'\\n\\t'\n\nSCRIPT_DIR=$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd); readonly SCRIPT_DIR\nreadonly SCRIPT_NAME=${0##*/}\nreadonly LOCK_DIR=\"$SCRIPT_DIR/deploy.lock\"\nreadonly REGISTRY=\"registry.labflow.local/api\"\nPATH=\"$SCRIPT_DIR/bin:$PATH\"\n\nenv=\"\"\ntag=\"latest\"\ndry_run=0\ntmpdir=\"\"\nlock_held=0\n\nlog()  { local IFS=' '; printf '[%s] %s\\n' \"$1\" \"${*:2}\" >&2; }\ninfo() { log INFO \"$@\"; }\nwarn() { log WARN \"$@\"; }\ndie()  { log ERROR \"$@\"; exit 1; }\n\ncleanup() {\n  local rc=$?\n  trap - ERR\n  if [[ -n $tmpdir ]]; then\n    rm -rf \"$tmpdir\"\n  fi\n  if (( lock_held )); then\n    rmdir \"$LOCK_DIR\" 2>/dev/null || true\n  fi\n  if (( rc != 0 )); then\n    warn \"deploy failed with exit code $rc\"\n  fi\n  return \"$rc\"\n}\ntrap cleanup EXIT\ntrap 'log ERROR \"line $LINENO: $BASH_COMMAND\"' ERR\n\nrun() {\n  if (( dry_run )); then\n    local IFS=' '\n    printf '[dry-run] %s\\n' \"$*\" >&2\n  else\n    \"$@\"\n  fi\n}\n\nusage() {\n  cat <<USAGE\n${SCRIPT_NAME} — build, push and release LabFlow API\n\nUsage:\n  ${SCRIPT_NAME} [options] <staging|production>\n\nOptions:\n  -t, --tag TAG   image tag (default: latest)\n  -n, --dry-run   show what would run, change nothing\n  -h, --help      this help\n\nExamples:\n  ${SCRIPT_NAME} --dry-run --tag v2.1 production\nUSAGE\n}\n\nparse_args() {\n  while [[ $# -gt 0 ]]; do\n    case $1 in\n      -h|--help)    usage; exit 0 ;;\n      -n|--dry-run) dry_run=1; shift ;;\n      -t|--tag)\n        [[ $# -ge 2 ]] || { log ERROR \"--tag needs a value\"; exit 2; }\n        tag=$2; shift 2 ;;\n      --tag=*)      tag=${1#*=}; shift ;;\n      --)           shift; break ;;\n      -*)           log ERROR \"unknown option: $1\"; exit 2 ;;\n      *)            env=$1; shift ;;\n    esac\n  done\n\n  [[ -n $env ]] || { usage; exit 2; }\n  case $env in\n    staging|production) ;;\n    *) die \"environment must be staging or production, got: $env\" ;;\n  esac\n  [[ $tag =~ ^[a-zA-Z0-9._-]+$ ]] || die \"invalid tag: $tag\"\n}\n\npreflight() {\n  local cmd host url\n  for cmd in mock-docker mock-ssh mock-http; do\n    command -v \"$cmd\" >/dev/null || die \"$cmd is required\"\n  done\n\n  [[ -f \"$SCRIPT_DIR/.env.$env\" ]] || die \"missing .env.$env\"\n\n  if [[ $env == production && $tag == latest ]]; then\n    die \"refusing to deploy 'latest' to production — pass an explicit --tag\"\n  fi\n\n  host=$(grep -m1 '^DEPLOY_HOST=' \"$SCRIPT_DIR/.env.$env\" | cut -d= -f2 || true)\n  [[ -n $host ]] || die \"DEPLOY_HOST not set in .env.$env\"\n\n  url=$(grep -m1 '^HEALTH_URL=' \"$SCRIPT_DIR/.env.$env\" | cut -d= -f2 || true)\n  [[ -n $url ]] || die \"HEALTH_URL not set in .env.$env\"\n}\n\nbuild_and_push() {\n  local image=\"$REGISTRY:$tag\"\n  info \"building $image\"\n  run mock-docker build -t \"$image\" \"$SCRIPT_DIR\"\n  info \"pushing $image\"\n  run mock-docker push \"$image\"\n  printf '%s\\n' \"$image\"\n}\n\nrelease() {\n  local image=$1 host\n  host=$(grep -m1 '^DEPLOY_HOST=' \"$SCRIPT_DIR/.env.$env\" | cut -d= -f2 || true)\n  [[ -n $host ]] || die \"DEPLOY_HOST not set in .env.$env\"\n\n  info \"releasing to $host\"\n  run mock-ssh \"$host\" \"deploy $image\"\n}\n\nsmoke_test() {\n  local url=$1 code\n  info \"smoke-testing $url\"\n  if (( dry_run )); then\n    printf '[dry-run] mock-http %s\\n' \"$url\" >&2\n    return 0\n  fi\n\n  code=$(mock-http \"$url\" || echo 000)\n  case $code in\n    200|401) info \"route is live (HTTP $code)\" ;;\n    404)     die \"route returned 404 — stale or partial build\" ;;\n    000)     die \"no response from $url\" ;;\n    *)       die \"unexpected HTTP $code from $url\" ;;\n  esac\n}\n\nmain() {\n  parse_args ${1+\"$@\"}\n\n  if mkdir \"$LOCK_DIR\" 2>/dev/null; then\n    lock_held=1\n  else\n    warn \"another deploy is already running\"\n    exit 0\n  fi\n\n  preflight\n  tmpdir=$(mktemp -d \"$SCRIPT_DIR/tmp.XXXXXX\")\n\n  local image health_url\n  image=$(build_and_push)\n  release \"$image\"\n  health_url=$(grep -m1 '^HEALTH_URL=' \"$SCRIPT_DIR/.env.$env\" | cut -d= -f2 || true)\n  smoke_test \"$health_url\"\n\n  info \"deployed $tag to $env\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The entry point coordinates validation, preparation, execution and verification. An unsuccessful smoke test must remain visible to callers.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -Eeuo pipefail\nIFS=$'\\n\\t'\n\nSCRIPT_DIR=$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" &amp;&amp; pwd); readonly SCRIPT_DIR\nreadonly SCRIPT_NAME=${0##*/}\nreadonly LOCK_DIR=\"$SCRIPT_DIR/deploy.lock\"\nreadonly REGISTRY=\"registry.labflow.local/api\"\nPATH=\"$SCRIPT_DIR/bin:$PATH\"\n\nenv=\"\"\ntag=\"latest\"\ndry_run=0\ntmpdir=\"\"\nlock_held=0\n\nlog()  { local IFS=' '; printf '[%s] %s\\n' \"$1\" \"${*:2}\" &gt;&amp;2; }\ninfo() { log INFO \"$@\"; }\nwarn() { log WARN \"$@\"; }\ndie()  { log ERROR \"$@\"; exit 1; }\n\ncleanup() {\n  local rc=$?\n  trap - ERR\n  if [[ -n $tmpdir ]]; then\n    rm -rf \"$tmpdir\"\n  fi\n  if (( lock_held )); then\n    rmdir \"$LOCK_DIR\" 2&gt;/dev/null || true\n  fi\n  if (( rc != 0 )); then\n    warn \"deploy failed with exit code $rc\"\n  fi\n  return \"$rc\"\n}\ntrap cleanup EXIT\ntrap 'log ERROR \"line $LINENO: $BASH_COMMAND\"' ERR\n\nrun() {\n  if (( dry_run )); then\n    local IFS=' '\n    printf '[dry-run] %s\\n' \"$*\" &gt;&amp;2\n  else\n    \"$@\"\n  fi\n}\n\nusage() {\n  cat &lt;&lt;USAGE\n${SCRIPT_NAME} — build, push and release LabFlow API\n\nUsage:\n  ${SCRIPT_NAME} [options] &lt;staging|production&gt;\n\nOptions:\n  -t, --tag TAG   image tag (default: latest)\n  -n, --dry-run   show what would run, change nothing\n  -h, --help      this help\n\nExamples:\n  ${SCRIPT_NAME} --dry-run --tag v2.1 production\nUSAGE\n}\n\nparse_args() {\n  while [[ $# -gt 0 ]]; do\n    case $1 in\n      -h|--help)    usage; exit 0 ;;\n      -n|--dry-run) dry_run=1; shift ;;\n      -t|--tag)\n        [[ $# -ge 2 ]] || { log ERROR \"--tag needs a value\"; exit 2; }\n        tag=$2; shift 2 ;;\n      --tag=*)      tag=${1#*=}; shift ;;\n      --)           shift; break ;;\n      -*)           log ERROR \"unknown option: $1\"; exit 2 ;;\n      *)            env=$1; shift ;;\n    esac\n  done\n\n  [[ -n $env ]] || { usage; exit 2; }\n  case $env in\n    staging|production) ;;\n    *) die \"environment must be staging or production, got: $env\" ;;\n  esac\n  [[ $tag =~ ^[a-zA-Z0-9._-]+$ ]] || die \"invalid tag: $tag\"\n}\n\npreflight() {\n  local cmd host url\n  for cmd in mock-docker mock-ssh mock-http; do\n    command -v \"$cmd\" &gt;/dev/null || die \"$cmd is required\"\n  done\n\n  [[ -f \"$SCRIPT_DIR/.env.$env\" ]] || die \"missing .env.$env\"\n\n  if [[ $env == production &amp;&amp; $tag == latest ]]; then\n    die \"refusing to deploy 'latest' to production — pass an explicit --tag\"\n  fi\n\n  host=$(grep -m1 '^DEPLOY_HOST=' \"$SCRIPT_DIR/.env.$env\" | cut -d= -f2 || true)\n  [[ -n $host ]] || die \"DEPLOY_HOST not set in .env.$env\"\n\n  url=$(grep -m1 '^HEALTH_URL=' \"$SCRIPT_DIR/.env.$env\" | cut -d= -f2 || true)\n  [[ -n $url ]] || die \"HEALTH_URL not set in .env.$env\"\n}\n\nbuild_and_push() {\n  local image=\"$REGISTRY:$tag\"\n  info \"building $image\"\n  run mock-docker build -t \"$image\" \"$SCRIPT_DIR\"\n  info \"pushing $image\"\n  run mock-docker push \"$image\"\n  printf '%s\\n' \"$image\"\n}\n\nrelease() {\n  local image=$1 host\n  host=$(grep -m1 '^DEPLOY_HOST=' \"$SCRIPT_DIR/.env.$env\" | cut -d= -f2 || true)\n  [[ -n $host ]] || die \"DEPLOY_HOST not set in .env.$env\"\n\n  info \"releasing to $host\"\n  run mock-ssh \"$host\" \"deploy $image\"\n}\n\nsmoke_test() {\n  local url=$1 code\n  info \"smoke-testing $url\"\n  if (( dry_run )); then\n    printf '[dry-run] mock-http %s\\n' \"$url\" &gt;&amp;2\n    return 0\n  fi\n\n  code=$(mock-http \"$url\" || echo 000)\n  case $code in\n    200|401) info \"route is live (HTTP $code)\" ;;\n    404)     die \"route returned 404 — stale or partial build\" ;;\n    000)     die \"no response from $url\" ;;\n    *)       die \"unexpected HTTP $code from $url\" ;;\n  esac\n}\n\nmain() {\n  parse_args ${1+\"$@\"}\n\n  if mkdir \"$LOCK_DIR\" 2&gt;/dev/null; then\n    lock_held=1\n  else\n    warn \"another deploy is already running\"\n    exit 0\n  fi\n\n  preflight\n  tmpdir=$(mktemp -d \"$SCRIPT_DIR/tmp.XXXXXX\")\n\n  local image health_url\n  image=$(build_and_push)\n  release \"$image\"\n  health_url=$(grep -m1 '^HEALTH_URL=' \"$SCRIPT_DIR/.env.$env\" | cut -d= -f2 || true)\n  smoke_test \"$health_url\"\n\n  info \"deployed $tag to $env\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Một script phát hành hoàn chỉnh kết hợp đủ 9 khối để vừa an toàn trước khi chạy (<code>parse_args</code>, khoá, <code>preflight</code>), vừa quan sát được (<code>run</code> với <code>--dry-run</code>, <code>info</code> ra <code>stderr</code>), vừa dọn sạch khi gặp sự cố (<code>cleanup</code> chỉ xoá khoá khi <code>lock_held=1</code>), và kết thúc bằng <code>smoke_test</code> kiểm tra kết quả người dùng thật sự nhận được (chặn 404/000) thay vì chỉ tin rằng các bước trước đã xong.</p><pre># Script phát hành 9 khối hoàn chỉnh theo bài 7.5, dùng khoá thư mục nguyên tử chạy được cả macOS và Linux\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -Eeuo pipefail\nIFS=$'\\n\\t'\n\nSCRIPT_DIR=$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" &amp;&amp; pwd); readonly SCRIPT_DIR\nreadonly SCRIPT_NAME=${0##*/}\nreadonly LOCK_DIR=\"$SCRIPT_DIR/deploy.lock\"\nreadonly REGISTRY=\"registry.labflow.local/api\"\nPATH=\"$SCRIPT_DIR/bin:$PATH\"\n\nenv=\"\"\ntag=\"latest\"\ndry_run=0\ntmpdir=\"\"\nlock_held=0\n\nlog()  { local IFS=' '; printf '[%s] %s\\n' \"$1\" \"${*:2}\" &gt;&amp;2; }\ninfo() { log INFO \"$@\"; }\nwarn() { log WARN \"$@\"; }\ndie()  { log ERROR \"$@\"; exit 1; }\n\ncleanup() {\n  local rc=$?\n  trap - ERR\n  if [[ -n $tmpdir ]]; then\n    rm -rf \"$tmpdir\"\n  fi\n  if (( lock_held )); then\n    rmdir \"$LOCK_DIR\" 2&gt;/dev/null || true\n  fi\n  if (( rc != 0 )); then\n    warn \"deploy failed with exit code $rc\"\n  fi\n  return \"$rc\"\n}\ntrap cleanup EXIT\ntrap 'log ERROR \"line $LINENO: $BASH_COMMAND\"' ERR\n\nrun() {\n  if (( dry_run )); then\n    local IFS=' '\n    printf '[dry-run] %s\\n' \"$*\" &gt;&amp;2\n  else\n    \"$@\"\n  fi\n}\n\nusage() {\n  cat &lt;&lt;USAGE\n${SCRIPT_NAME} — build, push and release LabFlow API\n\nUsage:\n  ${SCRIPT_NAME} [options] &lt;staging|production&gt;\n\nOptions:\n  -t, --tag TAG   image tag (default: latest)\n  -n, --dry-run   show what would run, change nothing\n  -h, --help      this help\n\nExamples:\n  ${SCRIPT_NAME} --dry-run --tag v2.1 production\nUSAGE\n}\n\nparse_args() {\n  while [[ $# -gt 0 ]]; do\n    case $1 in\n      -h|--help)    usage; exit 0 ;;\n      -n|--dry-run) dry_run=1; shift ;;\n      -t|--tag)\n        [[ $# -ge 2 ]] || { log ERROR \"--tag needs a value\"; exit 2; }\n        tag=$2; shift 2 ;;\n      --tag=*)      tag=${1#*=}; shift ;;\n      --)           shift; break ;;\n      -*)           log ERROR \"unknown option: $1\"; exit 2 ;;\n      *)            env=$1; shift ;;\n    esac\n  done\n\n  [[ -n $env ]] || { usage; exit 2; }\n  case $env in\n    staging|production) ;;\n    *) die \"environment must be staging or production, got: $env\" ;;\n  esac\n  [[ $tag =~ ^[a-zA-Z0-9._-]+$ ]] || die \"invalid tag: $tag\"\n}\n\npreflight() {\n  local cmd host url\n  for cmd in mock-docker mock-ssh mock-http; do\n    command -v \"$cmd\" &gt;/dev/null || die \"$cmd is required\"\n  done\n\n  [[ -f \"$SCRIPT_DIR/.env.$env\" ]] || die \"missing .env.$env\"\n\n  if [[ $env == production &amp;&amp; $tag == latest ]]; then\n    die \"refusing to deploy 'latest' to production — pass an explicit --tag\"\n  fi\n\n  host=$(grep -m1 '^DEPLOY_HOST=' \"$SCRIPT_DIR/.env.$env\" | cut -d= -f2 || true)\n  [[ -n $host ]] || die \"DEPLOY_HOST not set in .env.$env\"\n\n  url=$(grep -m1 '^HEALTH_URL=' \"$SCRIPT_DIR/.env.$env\" | cut -d= -f2 || true)\n  [[ -n $url ]] || die \"HEALTH_URL not set in .env.$env\"\n}\n\nbuild_and_push() {\n  local image=\"$REGISTRY:$tag\"\n  info \"building $image\"\n  run mock-docker build -t \"$image\" \"$SCRIPT_DIR\"\n  info \"pushing $image\"\n  run mock-docker push \"$image\"\n  printf '%s\\n' \"$image\"\n}\n\nrelease() {\n  local image=$1 host\n  host=$(grep -m1 '^DEPLOY_HOST=' \"$SCRIPT_DIR/.env.$env\" | cut -d= -f2 || true)\n  [[ -n $host ]] || die \"DEPLOY_HOST not set in .env.$env\"\n\n  info \"releasing to $host\"\n  run mock-ssh \"$host\" \"deploy $image\"\n}\n\nsmoke_test() {\n  local url=$1 code\n  info \"smoke-testing $url\"\n  if (( dry_run )); then\n    printf '[dry-run] mock-http %s\\n' \"$url\" &gt;&amp;2\n    return 0\n  fi\n\n  code=$(mock-http \"$url\" || echo 000)\n  case $code in\n    200|401) info \"route is live (HTTP $code)\" ;;\n    404)     die \"route returned 404 — stale or partial build\" ;;\n    000)     die \"no response from $url\" ;;\n    *)       die \"unexpected HTTP $code from $url\" ;;\n  esac\n}\n\nmain() {\n  parse_args ${1+\"$@\"}\n\n  if mkdir \"$LOCK_DIR\" 2&gt;/dev/null; then\n    lock_held=1\n  else\n    warn \"another deploy is already running\"\n    exit 0\n  fi\n\n  preflight\n  tmpdir=$(mktemp -d \"$SCRIPT_DIR/tmp.XXXXXX\")\n\n  local image health_url\n  image=$(build_and_push)\n  release \"$image\"\n  health_url=$(grep -m1 '^HEALTH_URL=' \"$SCRIPT_DIR/.env.$env\" | cut -d= -f2 || true)\n  smoke_test \"$health_url\"\n\n  info \"deployed $tag to $env\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

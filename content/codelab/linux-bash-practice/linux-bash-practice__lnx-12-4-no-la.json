@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-12-4-no-la",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-12-4-no-la"
+  },
+  "exercises": [
+    {
+      "title": "Linux 12.4 Permission and lookup failures",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "chmod",
+        "echo",
+        "exit status"
+      ],
+      "prerequisites": [
+        "lnx-12-4-no-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '#!/bin/bash\\necho ok\\n' &gt; app.sh &amp;&amp; chmod 644 app.sh\n./app.sh 2&gt;/dev/null; echo \"a=$?\"\n./khong-co.sh 2&gt;/dev/null; echo \"b=$?\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '#!/bin/bash\\necho ok\\n' &gt; app.sh &amp;&amp; chmod 644 app.sh\n./app.sh 2&gt;/dev/null; echo \"a=$?\"\n./khong-co.sh 2&gt;/dev/null; echo \"b=$?\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.4 Permission and lookup failures\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\na=126\nb=127\n\nThe existing script lacks execute permission. The missing script cannot be found, producing a different status.\n\nTệp `app.sh` tồn tại nhưng có quyền `644` (thiếu bit thực thi `x`) nên shell không chạy được và trả mã thoát `126`. Còn `./khong-co.sh` không hề tồn tại nên shell trả mã thoát `127`. Phân biệt `126` (không được phép/không thể thực thi) với `127` (không tìm thấy tệp hoặc trình thông dịch) giúp khoanh vùng lỗi nhanh hơn.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>a=126\nb=127</pre><p>The existing script lacks execute permission. The missing script cannot be found, producing a different status.</p>",
+      "solutionExplanationHtmlVi": "<pre>a=126\nb=127</pre><p>Tệp <code>app.sh</code> tồn tại nhưng có quyền <code>644</code> (thiếu bit thực thi <code>x</code>) nên shell không chạy được và trả mã thoát <code>126</code>. Còn <code>./khong-co.sh</code> không hề tồn tại nên shell trả mã thoát <code>127</code>. Phân biệt <code>126</code> (không được phép/không thể thực thi) với <code>127</code> (không tìm thấy tệp hoặc trình thông dịch) giúp khoanh vùng lỗi nhanh hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>a=127\nb=126</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>a=126\nb=127</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>a=127\nb=127</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>a=1\nb=127</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The existing script lacks execute permission. The missing script cannot be found, producing a different status.</p><p><i>VI: Tệp <code>app.sh</code> tồn tại nhưng có quyền <code>644</code> (thiếu bit thực thi <code>x</code>) nên shell không chạy được và trả mã thoát <code>126</code>. Còn <code>./khong-co.sh</code> không hề tồn tại nên shell trả mã thoát <code>127</code>. Phân biệt <code>126</code> (không được phép/không thể thực thi) với <code>127</code> (không tìm thấy tệp hoặc trình thông dịch) giúp khoanh vùng lỗi nhanh hơn.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.4 Fix Windows CRLF line endings breaking a shebang",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "tr",
+        "mv",
+        "chmod",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-12-4-no-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the <b>LabFlow</b> group project, a teammate on Windows pushed <code>deploy.sh</code> into the current directory. The file already has execute permission (<code>+x</code>), yet running <code>./deploy.sh</code> fails with a missing file or bad interpreter error.<br><br>Tasks:<br>1. Inspect hidden characters on the first line of <code>deploy.sh</code> with <code>head -1 deploy.sh | od -c</code> (on Linux you can also use <code>file deploy.sh</code>).<br>2. Remove all <code>\\r</code> (carriage return) bytes from <code>deploy.sh</code>, keeping the filename <code>deploy.sh</code> and making sure it remains executable (<code>+x</code>).<br>3. Run <code>./deploy.sh</code> to verify it exits 0 and prints the exact single line:</p><pre>LabFlow deployed</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong đồ án nhóm <b>LabFlow</b>, một thành viên dùng Windows vừa đẩy tệp <code>deploy.sh</code> lên thư mục hiện tại. Tệp đã có sẵn quyền thực thi (<code>+x</code>), nhưng khi bạn chạy <code>./deploy.sh</code>, shell lại báo lỗi không tìm thấy tệp hoặc trình thông dịch.<br><br>Yêu cầu:<br>1. Kiểm tra ký tự ẩn ở dòng đầu của <code>deploy.sh</code> bằng <code>head -1 deploy.sh | od -c</code> (trên Linux bạn cũng có thể dùng <code>file deploy.sh</code>).<br>2. Xoá toàn bộ ký tự <code>\\r</code> (CR — carriage return) trong <code>deploy.sh</code>, giữ nguyên tên tệp <code>deploy.sh</code> và bảo đảm tệp vẫn có quyền thực thi (<code>+x</code>).<br>3. Chạy thử <code>./deploy.sh</code> để xác nhận lệnh thoát 0 và in ra đúng một dòng:</p><pre>LabFlow deployed</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Look for carriage returns in the script.|||Dùng `tr -d '\\r'` đọc từ `deploy.sh` và ghi sang một tệp tạm, rồi dùng `mv` thay thế `deploy.sh`. Đừng ghi thẳng đè vào chính `deploy.sh` trong cùng một lệnh vì shell sẽ xoá trắng tệp trước khi `tr` kịp đọc.",
+        "Write the clean version through a temporary file and restore execution permission.|||Sau khi tạo tệp mới bằng `mv`, tệp sẽ mất quyền thực thi; nhớ chạy thêm `chmod +x deploy.sh`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-124-fix-windows-crlf-line-endings-break.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '#!/bin/bash\\r\\necho \"LabFlow deployed\"\\r\\n' > deploy.sh\nchmod 755 deploy.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-124-fix-windows-crlf-line-endings-break.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nok=1\nif [ ! -f deploy.sh ]; then\n  echo \"Không tìm thấy tệp deploy.sh.\"\n  exit 1\nfi\ncr_count=$(tr -cd '\\r' < deploy.sh | wc -c | tr -d ' ')\nif [ \"$cr_count\" -ne 0 ]; then\n  echo \"Tệp deploy.sh vẫn còn ký tự xuống dòng kiểu Windows (CR).\"\n  ok=0\nfi\nif [ ! -x deploy.sh ]; then\n  echo \"Tệp deploy.sh chưa có quyền thực thi.\"\n  ok=0\nfi\nif [ \"$ok\" -eq 1 ]; then\n  out=$(./deploy.sh 2>/dev/null)\n  rc=$?\n  if [ \"$rc\" -ne 0 ]; then\n    echo \"Chạy ./deploy.sh thất bại với mã thoát khác 0.\"\n    ok=0\n  elif [ \"$out\" != \"LabFlow deployed\" ]; then\n    echo \"Kết quả chạy ./deploy.sh chưa khớp nội dung yêu cầu.\"\n    ok=0\n  fi\nfi\n[ \"$ok\" -eq 1 ]\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Xoá toàn bộ ký tự \\r sang tệp tạm rồi đổi tên lại (chạy ổn trên cả Mac và Linux)\ntr -d '\\r' < deploy.sh > deploy.sh.tmp && mv deploy.sh.tmp deploy.sh\n# Cấp lại quyền thực thi vì tệp mới tạo không tự có +x\nchmod +x deploy.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A CRLF shebang can point to a nonexistent interpreter. Removing carriage returns restores the expected path.</p><pre>tr -d '\\r' &lt; deploy.sh &gt; deploy.sh.tmp &amp;&amp; mv deploy.sh.tmp deploy.sh\nchmod +x deploy.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Dòng đầu của tệp là <code>#!/bin/bash\\r\\n</code>, nên nhân (kernel) đi tìm trình thông dịch tên <code>/bin/bash\\r</code> và báo không thấy tệp dù <code>deploy.sh</code> nằm ngay trước mắt. Dùng <code>tr -d '\\r'</code> qua tệp tạm rồi <code>chmod +x</code> xoá sạch ký tự thừa trên cả macOS và Linux (tránh <code>sed -i</code> vốn khác cú pháp giữa BSD và GNU). Lỗi hay gặp là chỉ chạy lại <code>chmod +x</code> hoặc chuyển hướng <code>tr -d '\\r' &lt; deploy.sh &gt; deploy.sh</code> làm rỗng tệp.</p><pre># Xoá toàn bộ ký tự \\r sang tệp tạm rồi đổi tên lại (chạy ổn trên cả Mac và Linux)\ntr -d '\\r' &lt; deploy.sh &gt; deploy.sh.tmp &amp;&amp; mv deploy.sh.tmp deploy.sh\n# Cấp lại quyền thực thi vì tệp mới tạo không tự có +x\nchmod +x deploy.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.4 Reading Windows text",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "read",
+        "echo",
+        "wc"
+      ],
+      "prerequisites": [
+        "lnx-12-4-no-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'ok\\r\\n' &gt; kq.txt\nread -r trang_thai &lt; kq.txt\n[ \"$trang_thai\" = \"ok\" ] &amp;&amp; echo \"khop\" || echo \"lech\"\nprintf '%s' \"$trang_thai\" | wc -c | tr -d ' '</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'ok\\r\\n' &gt; kq.txt\nread -r trang_thai &lt; kq.txt\n[ \"$trang_thai\" = \"ok\" ] &amp;&amp; echo \"khop\" || echo \"lech\"\nprintf '%s' \"$trang_thai\" | wc -c | tr -d ' '</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.4 Reading Windows text\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nlech\n3\n\nread removes the newline but retains the carriage return. The extra byte makes the comparison fail.\n\nLệnh `read` chỉ cắt ký tự xuống dòng `\\n`, còn ký tự `\\r` của chuẩn Windows (CRLF) vẫn dính lại cuối biến `trang_thai`. Vì vậy biến thật sự chứa 3 byte (`o`, `k`, `\\r`), nên so sánh bằng `\"ok\"` cho kết quả sai (`lech`) dù in ra màn hình nhìn y hệt nhau.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>lech\n3</pre><p>read removes the newline but retains the carriage return. The extra byte makes the comparison fail.</p>",
+      "solutionExplanationHtmlVi": "<pre>lech\n3</pre><p>Lệnh <code>read</code> chỉ cắt ký tự xuống dòng <code>\\n</code>, còn ký tự <code>\\r</code> của chuẩn Windows (CRLF) vẫn dính lại cuối biến <code>trang_thai</code>. Vì vậy biến thật sự chứa 3 byte (<code>o</code>, <code>k</code>, <code>\\r</code>), nên so sánh bằng <code>\"ok\"</code> cho kết quả sai (<code>lech</code>) dù in ra màn hình nhìn y hệt nhau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>khop\n2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>lech\n3</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>lech\n4</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>khop\n3</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>read removes the newline but retains the carriage return. The extra byte makes the comparison fail.</p><p><i>VI: Lệnh <code>read</code> chỉ cắt ký tự xuống dòng <code>\\n</code>, còn ký tự <code>\\r</code> của chuẩn Windows (CRLF) vẫn dính lại cuối biến <code>trang_thai</code>. Vì vậy biến thật sự chứa 3 byte (<code>o</code>, <code>k</code>, <code>\\r</code>), nên so sánh bằng <code>\"ok\"</code> cho kết quả sai (<code>lech</code>) dù in ra màn hình nhìn y hệt nhau.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.4 Find the parent PIDs of zombie processes",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "sort",
+        "positional arguments",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-12-4-no-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A <b>web server</b> has multiple <code>&lt;defunct&gt;</code> (zombie) processes that <code>kill -9</code> cannot remove. The admin saved the output of <code>ps -eo stat,pid,ppid,etime,cmd</code> to <code>ps-snapshot.txt</code> (column 1 is <code>STAT</code>, column 2 is <code>PID</code>, column 3 is <code>PPID</code>).<br><br>Task:<br>Filter all zombie processes (where the <code>STAT</code> column starts with <code>Z</code>), extract their unique <code>PPID</code>s (parent PIDs), sort them numerically in ascending order, and write the result to <code>ket-qua.txt</code>.<br><br>Format of <code>ket-qua.txt</code>: one <code>PPID</code> per line, no header line. Example:</p><pre>1\n2500</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Một <b>máy chủ web</b> đang có nhiều tiến trình <code>&lt;defunct&gt;</code> (zombie) mà <code>kill -9</code> không thể xoá. Quản trị viên đã lưu ảnh chụp lệnh <code>ps -eo stat,pid,ppid,etime,cmd</code> vào tệp <code>ps-snapshot.txt</code> (cột 1 là <code>STAT</code>, cột 2 là <code>PID</code>, cột 3 là <code>PPID</code>).<br><br>Yêu cầu:<br>Lọc tất cả tiến trình ở trạng thái zombie (cột <code>STAT</code> bắt đầu bằng <code>Z</code>), lấy danh sách <code>PPID</code> (mã tiến trình cha) duy nhất, sắp xếp tăng dần theo giá trị số và ghi vào tệp <code>ket-qua.txt</code>.<br><br>Định dạng <code>ket-qua.txt</code>: mỗi dòng một số <code>PPID</code>, không có dòng tiêu đề. Ví dụ:</p><pre>1\n2500</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check the state prefix.|||Dùng `awk` với điều kiện `NR > 1 && $1 ~ /^Z/` để bỏ dòng tiêu đề và chỉ chọn đúng trạng thái zombie, tránh dính các tiến trình trạng thái `D` có chữ `Z` trong tên lệnh.",
+        "Extract parent IDs and sort uniquely.|||In ra cột 3 (`$3`, tức `PPID` — không phải `$2`), rồi nối qua ống dẫn vào `sort -nu > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-124-find-the-parent-pids-of-zombie-proc.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ps-snapshot.txt\nSTAT PID PPID ELAPSED CMD\nSs 1 0 12-03:10:00 sleep infinity\nS 1042 1 02:15:11 nginx: master process\nZ 3630 1 04:10 [python3] <defunct>\nD 3655 1042 01:02 worker_Z_io\nZ 3664 1 03:46 [python3] <defunct>\nZs 3710 4210 00:58 [node] <defunct>\nR 4210 1 05:20:00 node worker-manager.js\nZ 3725 4210 00:41 [node] <defunct>\nS 5100 1 00:12:30 cron -f\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-124-find-the-parent-pids-of-zombie-proc.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q 'PPID' ket-qua.txt; then\n  echo \"Tệp ket-qua.txt không được chứa dòng tiêu đề.\"\n  exit 1\nfi\nif grep -qE '^(3630|3664|3710|3725)$' ket-qua.txt; then\n  echo \"Bạn đang lấy PID của tiến trình zombie thay vì PPID của tiến trình cha.\"\n  exit 1\nfi\nif grep -q '^1042$' ket-qua.txt; then\n  echo \"Kết quả có lẫn tiến trình không phải zombie (trạng thái ở cột STAT phải bắt đầu bằng Z).\"\n  exit 1\nfi\nexpected=$(printf '1\\n4210')\nactual=$(sed 's/[[:space:]]*$//' ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Danh sách PPID trong ket-qua.txt chưa đúng, chưa bỏ trùng hoặc chưa sắp xếp tăng dần theo số.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bỏ tiêu đề, lọc cột STAT bắt đầu bằng Z, lấy cột PPID rồi sắp xếp số và loại trùng\nawk 'NR > 1 && $1 ~ /^Z/ { print $3 }' ps-snapshot.txt | sort -nu > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Zombie processes have already stopped. The parent is responsible for collecting their exit status.</p><pre>awk 'NR &gt; 1 &amp;&amp; $1 ~ /^Z/ { print $3 }' ps-snapshot.txt | sort -nu &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Tiến trình zombie (<code>Z</code>, <code>Zs</code>) đã kết thúc nên <code>kill -9</code> lên <code>PID</code> của nó không có tác dụng; chỉ tiến trình cha (<code>PPID</code>) mới dọn được dòng đó trong bảng tiến trình (nếu <code>PPID</code> là <code>1</code> trong container thì cần chạy kèm <code>--init</code>). Cần lọc đúng cột <code>$1 ~ /^Z/</code> để không nhầm tiến trình trạng thái <code>D</code> (kẹt I/O) có chữ <code>Z</code> trong tên lệnh.</p><pre># Bỏ tiêu đề, lọc cột STAT bắt đầu bằng Z, lấy cột PPID rồi sắp xếp số và loại trùng\nawk 'NR &gt; 1 &amp;&amp; $1 ~ /^Z/ { print $3 }' ps-snapshot.txt | sort -nu &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.4 A changed release symlink",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "mkdir",
+        "echo",
+        "ln",
+        "cd"
+      ],
+      "prerequisites": [
+        "lnx-12-4-no-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p r1 r2 &amp;&amp; echo v1 &gt; r1/ver.txt &amp;&amp; echo v2 &gt; r2/ver.txt\nln -s r1 current\n( cd current\n  rm ../current &amp;&amp; ln -s r2 ../current\n  printf 'cwd=%s link=%s\\n' \"$(cat ver.txt)\" \"$(cat ../current/ver.txt)\" )</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p r1 r2 &amp;&amp; echo v1 &gt; r1/ver.txt &amp;&amp; echo v2 &gt; r2/ver.txt\nln -s r1 current\n( cd current\n  rm ../current &amp;&amp; ln -s r2 ../current\n  printf 'cwd=%s link=%s\\n' \"$(cat ver.txt)\" \"$(cat ../current/ver.txt)\" )</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.4 A changed release symlink\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\ncwd=v1 link=v2\n\nThe current directory still points to the original release. Looking up the symlink again follows the replacement.\n\nKhi subshell chạy `cd current`, thư mục làm việc thật của tiến trình đã gắn cố định vào `r1`. Sau đó dù symlink `current` được đổi sang trỏ vào `r2`, lệnh `cat ver.txt` bên trong tiến trình vẫn đọc tệp của `r1` (`v1`), trong khi `../current/ver.txt` đi qua symlink mới nên đọc `r2` (`v2`). Đó là lý do triển khai bản mới qua symlink mà không khởi động lại dịch vụ thì tiến trình cũ vẫn chạy mã cũ.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>cwd=v1 link=v2</pre><p>The current directory still points to the original release. Looking up the symlink again follows the replacement.</p>",
+      "solutionExplanationHtmlVi": "<pre>cwd=v1 link=v2</pre><p>Khi subshell chạy <code>cd current</code>, thư mục làm việc thật của tiến trình đã gắn cố định vào <code>r1</code>. Sau đó dù symlink <code>current</code> được đổi sang trỏ vào <code>r2</code>, lệnh <code>cat ver.txt</code> bên trong tiến trình vẫn đọc tệp của <code>r1</code> (<code>v1</code>), trong khi <code>../current/ver.txt</code> đi qua symlink mới nên đọc <code>r2</code> (<code>v2</code>). Đó là lý do triển khai bản mới qua symlink mà không khởi động lại dịch vụ thì tiến trình cũ vẫn chạy mã cũ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>cwd=v1 link=v2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>cwd=v2 link=v1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>cwd=v2 link=v2</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>cwd=v1 link=v1</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The current directory still points to the original release. Looking up the symlink again follows the replacement.</p><p><i>VI: Khi subshell chạy <code>cd current</code>, thư mục làm việc thật của tiến trình đã gắn cố định vào <code>r1</code>. Sau đó dù symlink <code>current</code> được đổi sang trỏ vào <code>r2</code>, lệnh <code>cat ver.txt</code> bên trong tiến trình vẫn đọc tệp của <code>r1</code> (<code>v1</code>), trong khi <code>../current/ver.txt</code> đi qua symlink mới nên đọc <code>r2</code> (<code>v2</code>). Đó là lý do triển khai bản mới qua symlink mà không khởi động lại dịch vụ thì tiến trình cũ vẫn chạy mã cũ.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.4 Trace the directory chain behind \"Permission denied\"",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "ls",
+        "echo",
+        "chmod",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-12-4-no-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the team's <b>photo directory</b>, <code>thu-muc-anh/kho/2026/xuat.sh</code> already has mode <code>755</code> (<code>-rwxr-xr-x</code>), yet another user (<code>other</code>) still gets <code>Permission denied</code> when running it.<br><br>Tasks:<br>1. Inspect the mode of every path component from top to bottom with <code>ls -ld thu-muc-anh thu-muc-anh/kho thu-muc-anh/kho/2026 thu-muc-anh/kho/2026/xuat.sh</code> (on Linux you can also use <code>namei -l thu-muc-anh/kho/2026/xuat.sh</code>).<br>2. Write the relative path of the directory that lacks the traverse (<code>x</code>) bit for <code>other</code> into <code>ket-qua.txt</code> (a single line with no trailing <code>/</code>, e.g. <code>a/b</code>).<br>3. Fix the permissions on that directory (<code>chmod 755</code> or <code>chmod o+x</code>) so <code>other</code> can traverse the entire chain to <code>xuat.sh</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong <b>thư mục ảnh</b> của nhóm, tệp <code>thu-muc-anh/kho/2026/xuat.sh</code> đã có quyền <code>755</code> (<code>-rwxr-xr-x</code>), nhưng người dùng khác (nhóm <code>other</code>) khi chạy vẫn nhận lỗi <code>Permission denied</code>.<br><br>Yêu cầu:<br>1. Kiểm tra quyền của từng mắt xích từ ngoài vào trong bằng <code>ls -ld thu-muc-anh thu-muc-anh/kho thu-muc-anh/kho/2026 thu-muc-anh/kho/2026/xuat.sh</code> (trên Linux bạn cũng có thể dùng <code>namei -l thu-muc-anh/kho/2026/xuat.sh</code>).<br>2. Ghi đúng đường dẫn tương đối của thư mục đang thiếu bit đi qua (traverse bit <code>x</code>) cho nhóm <code>other</code> vào tệp <code>ket-qua.txt</code> (một dòng duy nhất, không có dấu <code>/</code> ở cuối, ví dụ <code>a/b</code>).<br>3. Sửa quyền cho thư mục đó (<code>chmod 755</code> hoặc <code>chmod o+x</code>) sao cho nhóm <code>other</code> có đủ quyền đi qua toàn bộ chuỗi thư mục tới <code>xuat.sh</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect every directory using ls -ld.|||Nhìn cột quyền đầu tiên của lệnh `ls -ld`: ký tự thứ 10 là bit `x` của nhóm `other`. Một thư mục có quyền `drwxr-x---` sẽ chặn mọi người ngoài chủ sở hữu và nhóm sở hữu đi vào bên trong.",
+        "Record the missing traversal step before changing its mode.|||Ghi tên thư mục bị chặn vào `ket-qua.txt` bằng `echo ... > ket-qua.txt`, sau đó chạy `chmod 755` trên đúng thư mục đó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-124-trace-the-directory-chain-behind-pe.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p thu-muc-anh/kho/2026\ncat <<'EOF' > thu-muc-anh/kho/2026/xuat.sh\n#!/bin/bash\necho \"xuat anh thanh cong\"\nEOF\nchmod 755 thu-muc-anh\nchmod 755 thu-muc-anh/kho/2026\nchmod 755 thu-muc-anh/kho/2026/xuat.sh\nchmod 750 thu-muc-anh/kho\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-124-trace-the-directory-chain-behind-pe.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nok=1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  ok=0\nelse\n  ans=$(tr -d ' \\t\\r\\n' < ket-qua.txt)\n  if [ \"$ans\" != \"thu-muc-anh/kho\" ]; then\n    echo \"Đường dẫn thư mục gây chặn trong ket-qua.txt chưa đúng (chú ý không thêm dấu / ở cuối).\"\n    ok=0\n  fi\nfi\nfor p in thu-muc-anh thu-muc-anh/kho thu-muc-anh/kho/2026 thu-muc-anh/kho/2026/xuat.sh; do\n  if [ ! -e \"$p\" ]; then\n    echo \"Thiếu tệp hoặc thư mục $p.\"\n    ok=0\n    continue\n  fi\n  mode=$(ls -ld \"$p\" | awk '{print substr($1, 1, 10)}')\n  ox=$(printf '%s' \"$mode\" | cut -c10)\n  if [ \"$ox\" != \"x\" ]; then\n    echo \"Mắt xích $p vẫn thiếu quyền đi qua/thực thi (x) cho nhóm other.\"\n    ok=0\n  fi\ndone\n[ \"$ok\" -eq 1 ]\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Kiểm tra mọi thư mục cha trong đường dẫn để tìm nơi thiếu bit x của other\nls -ld thu-muc-anh thu-muc-anh/kho thu-muc-anh/kho/2026 thu-muc-anh/kho/2026/xuat.sh\n# Ghi lại thư mục gây chặn và mở quyền đi qua cho nhóm other\necho \"thu-muc-anh/kho\" > ket-qua.txt\nchmod 755 thu-muc-anh/kho\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Access to a nested file requires search permission on each ancestor. Changing only the script cannot repair a blocked path.</p><pre>ls -ld thu-muc-anh thu-muc-anh/kho thu-muc-anh/kho/2026 thu-muc-anh/kho/2026/xuat.sh\necho \"thu-muc-anh/kho\" &gt; ket-qua.txt\nchmod 755 thu-muc-anh/kho</pre>",
+      "solutionExplanationHtmlVi": "<p>Để chạm tới một tệp, người dùng cần bit <code>x</code> (traverse bit) trên <b>mọi</b> thư mục cha dọc đường dẫn. <code>ls -l</code> trên tệp đích không bao giờ cho thấy nút thắt ở phía trên; trên Linux ta dùng <code>namei -l</code>, còn trên macOS không có <code>namei</code> nên ta đi bộ bằng <code>ls -ld</code> từng cấp. Lỗi hay gặp là cứ <code>chmod</code> lại tệp đích vốn đã đủ quyền.</p><pre># Kiểm tra mọi thư mục cha trong đường dẫn để tìm nơi thiếu bit x của other\nls -ld thu-muc-anh thu-muc-anh/kho thu-muc-anh/kho/2026 thu-muc-anh/kho/2026/xuat.sh\n# Ghi lại thư mục gây chặn và mở quyền đi qua cho nhóm other\necho \"thu-muc-anh/kho\" &gt; ket-qua.txt\nchmod 755 thu-muc-anh/kho</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.4 Catch services still running an old release",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-12-4-no-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>order</b> processing cluster just deployed a new release, yet the new feature is still missing. The <code>dich-vu/</code> directory contains three snapshots from the server:<br>- <code>dich-vu/current-links.txt</code>: <code>&lt;service_name&gt; &lt;current_path&gt;</code> per line (target of the <code>current</code> symlink after deploy).<br>- <code>dich-vu/proc-cwd.txt</code>: <code>&lt;pid&gt; &lt;service_name&gt; &lt;cwd_path&gt;</code> per line (the running process's actual <code>/proc/&lt;pid&gt;/cwd</code>).<br>- <code>dich-vu/http-status.txt</code>: <code>&lt;service_name&gt; &lt;http_code&gt;</code> per line (unauthenticated <code>curl</code> check against the new route).<br><br>Task:<br>Find every service still running an old release (stale process: its <code>&lt;cwd_path&gt;</code> differs from <code>&lt;current_path&gt;</code>), sort by service name with <code>LC_ALL=C</code>, and write the result to <code>ket-qua.txt</code> with one entry per line:</p><pre>&lt;service_name&gt; &lt;pid&gt;</pre><p>Note: HTTP <code>401</code> means the route is live and asking for authentication; do not rely blindly on the HTTP status code.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hệ thống xử lý <b>đơn hàng</b> vừa triển khai bản mới nhưng tính năng mới vẫn không hoạt động. Thư mục <code>dich-vu/</code> chứa ảnh chụp 3 thông tin từ máy chủ:<br>- <code>dich-vu/current-links.txt</code>: mỗi dòng <code>&lt;ten_dich_vu&gt; &lt;duong_dan_current&gt;</code> (đích của symlink <code>current</code> sau khi triển khai).<br>- <code>dich-vu/proc-cwd.txt</code>: mỗi dòng <code>&lt;pid&gt; &lt;ten_dich_vu&gt; &lt;duong_dan_cwd&gt;</code> (thư mục làm việc thật lấy từ <code>/proc/&lt;pid&gt;/cwd</code> của tiến trình đang chạy).<br>- <code>dich-vu/http-status.txt</code>: mỗi dòng <code>&lt;ten_dich_vu&gt; &lt;ma_http&gt;</code> (kết quả gọi <code>curl</code> không xác thực tới đường dẫn mới).<br><br>Yêu cầu:<br>Tìm tất cả dịch vụ đang chạy bản cũ (tiến trình cũ — stale process: <code>&lt;duong_dan_cwd&gt;</code> của tiến trình <b>khác</b> <code>&lt;duong_dan_current&gt;</code>), sắp xếp theo tên dịch vụ (<code>LC_ALL=C</code>), và ghi vào <code>ket-qua.txt</code> theo định dạng mỗi dòng:</p><pre>&lt;ten_dich_vu&gt; &lt;pid&gt;</pre><p>Lưu ý: mã HTTP <code>401</code> nghĩa là đường dẫn đã lên bản mới và chỉ đang đòi xác thực; đừng dựa mù quáng vào mã HTTP.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read the active release mapping first.|||Đọc hai tệp `dich-vu/current-links.txt` và `dich-vu/proc-cwd.txt` bằng một lệnh `awk`: lưu mảng `cur[$1] = $2` khi đọc tệp đầu (`NR == FNR`), rồi sang tệp hai so sánh `$3 != cur[$2]`.",
+        "Compare each process directory against its service’s target.|||Khi thấy `$3 != cur[$2]`, in `$2, $1` (tên dịch vụ trước, PID sau) và chuyển qua `LC_ALL=C sort > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-124-catch-services-still-running-an-old.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p dich-vu\ncat <<'EOF' > dich-vu/current-links.txt\norder-api /srv/releases/order-api/2026-08-22\nbilling-api /srv/releases/billing-api/2026-08-22\nsearch-api /srv/releases/search-api/2026-08-20\nnotify-worker /srv/releases/notify-worker/2026-08-22\nEOF\ncat <<'EOF' > dich-vu/proc-cwd.txt\n41288 order-api /srv/releases/order-api/2026-08-19\n41305 billing-api /srv/releases/billing-api/2026-08-22\n41410 search-api /srv/releases/search-api/2026-08-20\n41522 notify-worker /srv/releases/notify-worker/2026-08-18\nEOF\ncat <<'EOF' > dich-vu/http-status.txt\norder-api 404\nbilling-api 401\nsearch-api 200\nnotify-worker 200\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-124-catch-services-still-running-an-old.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q 'billing-api' ket-qua.txt; then\n  echo \"Mã 401 ở billing-api chỉ báo cần xác thực, tiến trình của nó đang chạy đúng bản mới.\"\n  exit 1\nfi\nexpected=$(printf 'notify-worker 41522\\norder-api 41288')\nactual=$(sed 's/[[:space:]]*$//' ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Danh sách dịch vụ chạy bản cũ trong ket-qua.txt chưa đúng định dạng hoặc còn thiếu.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lưu đường dẫn bản mới từ symlink current, rồi tìm tiến trình có cwd khác bản đó\nawk 'NR == FNR { cur[$1] = $2; next } $3 != cur[$2] { print $2, $1 }' \\\n  dich-vu/current-links.txt dich-vu/proc-cwd.txt | LC_ALL=C sort > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A process retains its working directory when a release symlink changes. Comparing both snapshots exposes stale instances.</p><pre>awk 'NR == FNR { cur[$1] = $2; next } $3 != cur[$2] { print $2, $1 }' \\\n  dich-vu/current-links.txt dich-vu/proc-cwd.txt | LC_ALL=C sort &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Một tiến trình chỉ phân giải đường dẫn lúc khởi chạy; đổi symlink <code>current</code> mà không khởi động lại dịch vụ thì tiến trình vẫn đứng ở thư mục phát hành cũ. Đối chiếu <code>/proc/&lt;pid&gt;/cwd</code> với đích của <code>current</code> bắt được cả <code>order-api</code> (404) lẫn <code>notify-worker</code> (trả 200 nhưng vẫn chạy mã cũ), đồng thời không bắt nhầm <code>billing-api</code> (401 nghĩa là route mới đã lên và chỉ đòi đăng nhập).</p><pre># Lưu đường dẫn bản mới từ symlink current, rồi tìm tiến trình có cwd khác bản đó\nawk 'NR == FNR { cur[$1] = $2; next } $3 != cur[$2] { print $2, $1 }' \\\n  dich-vu/current-links.txt dich-vu/proc-cwd.txt | LC_ALL=C sort &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.4 Catch case-sensitivity mismatches before deploying to Linux",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "ls",
+        "awk",
+        "sort",
+        "rm"
+      ],
+      "prerequisites": [
+        "lnx-12-4-no-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The frontend build of the <b>LabFlow</b> project passes on macOS, yet fails with missing files inside a Linux container. The reason: macOS filesystems are case-insensitive by default, while Linux is case-sensitive.<br><br>In the current directory:<br>- <code>du-an/src/components/</code>: the actual component files on disk.<br>- <code>du-an/imports.txt</code>: the filenames referenced by the source code (one per line).<br><br>Task:<br>Find every filename in <code>du-an/imports.txt</code> that does <b>not</b> match any file in <code>du-an/src/components/</code> with exact case. Sort the result with <code>LC_ALL=C</code> (uppercase before lowercase) and write it to <code>ket-qua.txt</code>.<br><br>Note: do not test with <code>[ -f \"du-an/src/components/$name\" ]</code> because macOS reports the file as existing even when the case differs.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bản dựng giao diện của đồ án <b>LabFlow</b> chạy bình thường trên máy Mac, nhưng vừa đưa vào container Linux thì báo lỗi không tìm thấy tệp. Nguyên nhân: hệ thống tệp mặc định của macOS không phân biệt hoa/thường, còn Linux thì có.<br><br>Trong thư mục hiện tại có:<br>- <code>du-an/src/components/</code>: các tệp thành phần thật đang nằm trên đĩa.<br>- <code>du-an/imports.txt</code>: danh sách tên tệp mà mã nguồn đang gọi (mỗi dòng một tên).<br><br>Yêu cầu:<br>Tìm tất cả tên tệp trong <code>du-an/imports.txt</code> <b>không khớp chính xác chữ hoa/thường</b> với bất kỳ tệp nào trong <code>du-an/src/components/</code>. Sắp xếp kết quả theo chuẩn <code>LC_ALL=C</code> (chữ hoa đứng trước chữ thường) và ghi vào <code>ket-qua.txt</code>.<br><br>Lưu ý: đừng dùng kiểm tra <code>[ -f \"du-an/src/components/$ten\" ]</code> vì trên macOS kiểm tra đó sẽ trả về đúng ngay cả khi lệch chữ hoa/thường.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Build the list from actual filenames.|||Lấy danh sách tên tệp thật trên đĩa bằng `ls -1 du-an/src/components` ra một tệp tạm, sau đó đối chiếu chuỗi chính xác (có phân biệt hoa/thường) với `du-an/imports.txt`.",
+        "Compare imports as exact strings and sort in the C locale.|||Bạn có thể dùng `awk 'NR==FNR { co[$0]=1; next } !($0 in co)'` trên hai danh sách, rồi nối sang `LC_ALL=C sort > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-124-catch-case-sensitivity-mismatches-b.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p du-an/src/components\n: > du-an/src/components/Footer.js\n: > du-an/src/components/button.js\n: > du-an/src/components/navBar.js\n: > du-an/src/components/Modal.js\ncat <<'EOF' > du-an/imports.txt\nFooter.js\nButton.js\nchart.js\nNavbar.js\nModal.js\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-124-catch-case-sensitivity-mismatches-b.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif ! grep -qx 'Button.js' ket-qua.txt || ! grep -qx 'Navbar.js' ket-qua.txt; then\n  echo \"Bạn chưa bắt được các tên tệp lệch chữ hoa/thường so với tệp thật trên đĩa.\"\n  exit 1\nfi\nexpected=$(printf 'Button.js\\nNavbar.js\\nchart.js')\nactual=$(sed 's/[[:space:]]*$//' ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Danh sách trong ket-qua.txt chưa đúng hoặc chưa sắp xếp theo chuẩn LC_ALL=C.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Xuất tên tệp thật trên đĩa để so sánh chuỗi chính xác hoa/thường trên cả Mac và Linux\nls -1 du-an/src/components > ds-that.tmp\nawk 'NR == FNR { co[$0] = 1; next } !($0 in co)' ds-that.tmp du-an/imports.txt | LC_ALL=C sort > ket-qua.txt\nrm -f ds-that.tmp\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Case-insensitive filesystems can hide inconsistent spelling. Comparing names as text exposes mismatches before deployment.</p><pre>ls -1 du-an/src/components &gt; ds-that.tmp\nawk 'NR == FNR { co[$0] = 1; next } !($0 in co)' ds-that.tmp du-an/imports.txt | LC_ALL=C sort &gt; ket-qua.txt\nrm -f ds-that.tmp</pre>",
+      "solutionExplanationHtmlVi": "<p>Đọc tên tệp từ <code>ls -1</code> rồi so sánh chuỗi trong <code>awk</code> luôn phân biệt hoa/thường trên cả macOS lẫn Linux, khắc phục cái bẫy <code>[ -f ]</code> báo sai trên máy Mac. Dùng <code>LC_ALL=C sort</code> bảo đảm thứ tự sắp xếp cố định (chữ hoa <code>B</code>, <code>N</code> trước chữ thường <code>c</code>), không phụ thuộc locale của từng máy.</p><pre># Xuất tên tệp thật trên đĩa để so sánh chuỗi chính xác hoa/thường trên cả Mac và Linux\nls -1 du-an/src/components &gt; ds-that.tmp\nawk 'NR == FNR { co[$0] = 1; next } !($0 in co)' ds-that.tmp du-an/imports.txt | LC_ALL=C sort &gt; ket-qua.txt\nrm -f ds-that.tmp</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.4 Bytewise filename order",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "sort",
+        "pipelines",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-12-4-no-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'b.js\\nA.js\\na.js\\nB.js\\n' | LC_ALL=C sort</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'b.js\\nA.js\\na.js\\nB.js\\n' | LC_ALL=C sort</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.4 Bytewise filename order\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nA.js\nB.js\na.js\nb.js\n\nThe C locale orders byte values, placing uppercase letters before lowercase ones.\n\nVới `LC_ALL=C`, `sort` sắp xếp theo đúng mã byte ASCII: toàn bộ chữ in hoa (`A`–`Z`, mã 65–90) đứng trước toàn bộ chữ in thường (`a`–`z`, mã 97–122). Nhờ đặt `LC_ALL=C`, kết quả sắp xếp luôn giống nhau giữa máy cá nhân và máy chủ, không bị thay đổi theo ngôn ngữ hệ thống.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>A.js\nB.js\na.js\nb.js</pre><p>The C locale orders byte values, placing uppercase letters before lowercase ones.</p>",
+      "solutionExplanationHtmlVi": "<pre>A.js\nB.js\na.js\nb.js</pre><p>Với <code>LC_ALL=C</code>, <code>sort</code> sắp xếp theo đúng mã byte ASCII: toàn bộ chữ in hoa (<code>A</code>–<code>Z</code>, mã 65–90) đứng trước toàn bộ chữ in thường (<code>a</code>–<code>z</code>, mã 97–122). Nhờ đặt <code>LC_ALL=C</code>, kết quả sắp xếp luôn giống nhau giữa máy cá nhân và máy chủ, không bị thay đổi theo ngôn ngữ hệ thống.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>a.js\nb.js\nA.js\nB.js</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>A.js\na.js\nB.js\nb.js</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>A.js\nB.js\na.js\nb.js</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>a.js\nA.js\nb.js\nB.js</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The C locale orders byte values, placing uppercase letters before lowercase ones.</p><p><i>VI: Với <code>LC_ALL=C</code>, <code>sort</code> sắp xếp theo đúng mã byte ASCII: toàn bộ chữ in hoa (<code>A</code>–<code>Z</code>, mã 65–90) đứng trước toàn bộ chữ in thường (<code>a</code>–<code>z</code>, mã 97–122). Nhờ đặt <code>LC_ALL=C</code>, kết quả sắp xếp luôn giống nhau giữa máy cá nhân và máy chủ, không bị thay đổi theo ngôn ngữ hệ thống.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.4 Write a triage script for a server incident bundle",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "set",
+        "export",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-12-4-no-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You are on call for the <b>order log</b> web service. Whenever a server behaves strangely, teammates capture four diagnostics into a bundle directory (a sample <code>goi-su-co/</code> is provided).<br><br>Write an executable script <code>bai.sh</code> (<code>chmod +x bai.sh</code>) that takes one argument: the path to a bundle directory (which may contain spaces). If the argument is missing or the directory does not exist, print an error to <code>stderr</code> and exit non-zero.<br><br>Every bundle directory contains four files:<br>1. <code>mount.txt</code> — output of <code>findmnt -T</code> (line 1 is the header, line 2 has 4 columns, column 4 is a comma-separated list of options):<br>   - Exact option <code>noexec</code> present -&gt; <code>MOUNT=NOEXEC</code><br>   - No <code>noexec</code>, exact option <code>ro</code> present (do not match substrings like <code>errors=remount-ro</code>) -&gt; <code>MOUNT=READONLY</code><br>   - Otherwise -&gt; <code>MOUNT=OK</code><br>2. <code>dns.txt</code> — three lines <code>dig_public=...</code>, <code>dig_local=...</code>, <code>getent=...</code>:<br>   - <code>getent</code> differs from <code>dig_local</code> (<code>/etc/hosts</code> overrides local DNS) -&gt; <code>DNS=HOSTS_OVERRIDE</code><br>   - <code>getent</code> equals <code>dig_local</code> but differs from <code>dig_public</code> -&gt; <code>DNS=SPLIT_DNS</code><br>   - All three match -&gt; <code>DNS=OK</code><br>3. <code>tls.txt</code> — three lines <code>client_date=...</code>, <code>not_before=...</code>, <code>not_after=...</code> (all in <code>YYYY-MM-DD</code> format):<br>   - <code>client_date</code> earlier than <code>not_before</code> (client clock is behind) -&gt; <code>TLS=CLOCK_BEHIND</code><br>   - <code>client_date</code> later than <code>not_after</code> (certificate expired) -&gt; <code>TLS=CERT_EXPIRED</code><br>   - Otherwise -&gt; <code>TLS=OK</code><br>4. <code>script.sh</code> — a script file to inspect (may be empty):<br>   - Contains any <code>\\r</code> byte -&gt; <code>SCRIPT=CRLF_ERROR</code><br>   - Contains no <code>\\r</code> byte -&gt; <code>SCRIPT=OK</code><br><br>Print exactly four lines to <code>stdout</code> in this order:</p><pre>MOUNT=...\nDNS=...\nTLS=...\nSCRIPT=...</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn đang trực sự cố cho hệ thống <b>log đơn hàng</b> trên máy chủ web. Mỗi khi máy chủ có biểu hiện kỳ lạ, đồng nghiệp gom ảnh chụp 4 thông tin vào một thư mục gói (mẫu có sẵn là <code>goi-su-co/</code>).<br><br>Hãy viết script thực thi tên <code>bai.sh</code> (<code>chmod +x bai.sh</code>) nhận 1 tham số là đường dẫn tới thư mục gói (tên thư mục có thể chứa dấu cách). Nếu thiếu tham số hoặc thư mục không tồn tại, in thông báo lỗi ra <code>stderr</code> và thoát khác 0.<br><br>Bên trong thư mục gói luôn có 4 tệp sau:<br>1. <code>mount.txt</code> — đầu ra của <code>findmnt -T</code> (dòng 1 là tiêu đề, dòng 2 có 4 cột, cột 4 là các tuỳ chọn ngăn cách bằng dấu phẩy <code>,</code>):<br>   - Có đúng tuỳ chọn <code>noexec</code> -&gt; <code>MOUNT=NOEXEC</code><br>   - Không có <code>noexec</code> nhưng có đúng tuỳ chọn <code>ro</code> (chú ý không nhầm với chuỗi con như <code>errors=remount-ro</code>) -&gt; <code>MOUNT=READONLY</code><br>   - Ngược lại -&gt; <code>MOUNT=OK</code><br>2. <code>dns.txt</code> — gồm 3 dòng <code>dig_public=...</code>, <code>dig_local=...</code>, <code>getent=...</code>:<br>   - <code>getent</code> khác <code>dig_local</code> (hệ thống ưu tiên <code>/etc/hosts</code> khác DNS cục bộ) -&gt; <code>DNS=HOSTS_OVERRIDE</code><br>   - <code>getent</code> giống <code>dig_local</code> nhưng khác <code>dig_public</code> -&gt; <code>DNS=SPLIT_DNS</code><br>   - Cả ba giống nhau -&gt; <code>DNS=OK</code><br>3. <code>tls.txt</code> — gồm 3 dòng <code>client_date=...</code>, <code>not_before=...</code>, <code>not_after=...</code> (cùng định dạng <code>YYYY-MM-DD</code>):<br>   - <code>client_date</code> nhỏ hơn <code>not_before</code> (đồng hồ máy khách chạy chậm) -&gt; <code>TLS=CLOCK_BEHIND</code><br>   - <code>client_date</code> lớn hơn <code>not_after</code> (chứng chỉ đã hết hạn) -&gt; <code>TLS=CERT_EXPIRED</code><br>   - Ngược lại -&gt; <code>TLS=OK</code><br>4. <code>script.sh</code> — tệp script cần kiểm tra (có thể rỗng):<br>   - Có chứa ký tự <code>\\r</code> -&gt; <code>SCRIPT=CRLF_ERROR</code><br>   - Không chứa ký tự <code>\\r</code> -&gt; <code>SCRIPT=OK</code><br><br>Script in ra <code>stdout</code> đúng 4 dòng theo thứ tự sau:</p><pre>MOUNT=...\nDNS=...\nTLS=...\nSCRIPT=...</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Compare ISO dates in bytewise order.|||Luôn bọc dấu nháy kép quanh `\"$1\"` và `\"$dir/...\"` để không vỡ khi tên thư mục có dấu cách. Với cột tuỳ chọn mount `$opts`, bọc dấu phẩy hai đầu rồi dùng `case \",$opts,\" in *,noexec,*) ... *,ro,*) ...` để không dính chuỗi con `errors=remount-ro`.",
+        "Count carriage returns even for empty files.|||Vì các mốc ngày đều theo định dạng chuẩn `YYYY-MM-DD`, bạn có thể so sánh chuỗi trực tiếp bằng `[[ \"$client_date\" < \"$not_before\" ]]` (với `LC_ALL=C`) mà không cần dùng `date -d`. Kiểm tra `\\r` bằng `tr -cd '\\r' < \"$dir/script.sh\" | wc -c | tr -d ' '` vẫn an toàn khi tệp rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-124-write-a-triage-script-for-a-server-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p goi-su-co\ncat <<'EOF' > goi-su-co/mount.txt\nTARGET SOURCE    FSTYPE OPTIONS\n/tmp   tmpfs     tmpfs  rw,nosuid,nodev,noexec,relatime\nEOF\ncat <<'EOF' > goi-su-co/dns.txt\ndig_public=203.0.113.44\ndig_local=203.0.113.44\ngetent=10.0.0.9\nEOF\ncat <<'EOF' > goi-su-co/tls.txt\nclient_date=2020-01-01\nnot_before=2026-08-09\nnot_after=2026-11-07\nEOF\nprintf '#!/bin/bash\\r\\necho \"ok\"\\r\\n' > goi-su-co/script.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-124-write-a-triage-script-for-a-server-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa tạo tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (chmod +x).\"\n  exit 1\nfi\n\nif ./bai.sh >/dev/null 2>&1; then\n  echo \"Khi thiếu tham số, bai.sh phải thoát với mã khác 0.\"\n  exit 1\nfi\n\nif ./bai.sh \"thu-muc-khong-ton-tai-999\" >/dev/null 2>&1; then\n  echo \"Khi thư mục không tồn tại, bai.sh phải thoát với mã khác 0.\"\n  exit 1\nfi\n\nout1=$(./bai.sh goi-su-co 2>/dev/null)\nrc1=$?\nexp1=$(printf 'MOUNT=NOEXEC\\nDNS=HOSTS_OVERRIDE\\nTLS=CLOCK_BEHIND\\nSCRIPT=CRLF_ERROR')\nif [ \"$rc1\" -ne 0 ] || [ \"$out1\" != \"$exp1\" ]; then\n  echo \"Kết quả phân tích thư mục goi-su-co chưa đúng.\"\n  exit 1\nfi\n\ntmp_dir=\".kiem_b6_$$\"\ntrap 'rm -rf \"$tmp_dir\"' EXIT\n\ncase2=\"$tmp_dir/goi su co 2\"\nmkdir -p \"$case2\"\ncat <<'EOF' > \"$case2/mount.txt\"\nTARGET SOURCE    FSTYPE OPTIONS\n/var   /dev/vda2 ext4   ro,relatime,errors=remount-ro\nEOF\ncat <<'EOF' > \"$case2/dns.txt\"\ndig_public=203.0.113.44\ndig_local=10.0.0.9\ngetent=10.0.0.9\nEOF\ncat <<'EOF' > \"$case2/tls.txt\"\nclient_date=2026-12-01\nnot_before=2026-08-09\nnot_after=2026-11-07\nEOF\n: > \"$case2/script.sh\"\n\nout2=$(./bai.sh \"$case2\" 2>/dev/null)\nrc2=$?\nexp2=$(printf 'MOUNT=READONLY\\nDNS=SPLIT_DNS\\nTLS=CERT_EXPIRED\\nSCRIPT=OK')\nif [ \"$rc2\" -ne 0 ] || [ \"$out2\" != \"$exp2\" ]; then\n  echo \"Script gặp lỗi với thư mục có dấu cách, script.sh rỗng, hoặc phân loại READONLY/SPLIT_DNS/CERT_EXPIRED chưa đúng.\"\n  exit 1\nfi\n\ncase3=\"$tmp_dir/goi binh thuong\"\nmkdir -p \"$case3\"\ncat <<'EOF' > \"$case3/mount.txt\"\nTARGET SOURCE    FSTYPE OPTIONS\n/srv   /dev/vda1 ext4   rw,relatime,errors=remount-ro\nEOF\ncat <<'EOF' > \"$case3/dns.txt\"\ndig_public=203.0.113.44\ndig_local=203.0.113.44\ngetent=203.0.113.44\nEOF\ncat <<'EOF' > \"$case3/tls.txt\"\nclient_date=2026-09-15\nnot_before=2026-08-09\nnot_after=2026-11-07\nEOF\nprintf '#!/bin/bash\\necho \"ok\"\\n' > \"$case3/script.sh\"\n\nout3=$(./bai.sh \"$case3\" 2>/dev/null)\nrc3=$?\nexp3=$(printf 'MOUNT=OK\\nDNS=OK\\nTLS=OK\\nSCRIPT=OK')\nif [ \"$rc3\" -ne 0 ] || [ \"$out3\" != \"$exp3\" ]; then\n  echo \"Trường hợp mọi thứ bình thường chưa ra toàn bộ OK (kiểm tra bẫy chuỗi con ro trong errors=remount-ro).\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/bin/bash\nset -euo pipefail\nexport LC_ALL=C\n\n# Kiểm tra tham số và thư mục hợp lệ\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 <thu-muc-goi>\" >&2\n  exit 1\nfi\n\ndir=\"$1\"\n\n# 1. Kiểm tra tuỳ chọn mount theo đúng ranh giới dấu phẩy\nopts=$(awk 'NR == 2 { print $4 }' \"$dir/mount.txt\")\ncase \",$opts,\" in\n  *,noexec,*) mount_st=\"NOEXEC\" ;;\n  *,ro,*)     mount_st=\"READONLY\" ;;\n  *)          mount_st=\"OK\" ;;\nesac\n\n# 2. So sánh getent (đọc /etc/hosts) với dig cục bộ và dig công khai\ndig_public=$(awk -F= '$1 == \"dig_public\" { print $2 }' \"$dir/dns.txt\")\ndig_local=$(awk -F= '$1 == \"dig_local\" { print $2 }' \"$dir/dns.txt\")\ngetent_ip=$(awk -F= '$1 == \"getent\" { print $2 }' \"$dir/dns.txt\")\nif [ \"$getent_ip\" != \"$dig_local\" ]; then\n  dns_st=\"HOSTS_OVERRIDE\"\nelif [ \"$dig_local\" != \"$dig_public\" ]; then\n  dns_st=\"SPLIT_DNS\"\nelse\n  dns_st=\"OK\"\nfi\n\n# 3. Đối chiếu ngày máy khách với khoảng hiệu lực chứng chỉ (định dạng YYYY-MM-DD)\nclient_date=$(awk -F= '$1 == \"client_date\" { print $2 }' \"$dir/tls.txt\")\nnot_before=$(awk -F= '$1 == \"not_before\" { print $2 }' \"$dir/tls.txt\")\nnot_after=$(awk -F= '$1 == \"not_after\" { print $2 }' \"$dir/tls.txt\")\nif [[ \"$client_date\" < \"$not_before\" ]]; then\n  tls_st=\"CLOCK_BEHIND\"\nelif [[ \"$client_date\" > \"$not_after\" ]]; then\n  tls_st=\"CERT_EXPIRED\"\nelse\n  tls_st=\"OK\"\nfi\n\n# 4. Đếm số byte \\r trong script.sh (an toàn cả khi tệp rỗng)\ncr_bytes=$(tr -cd '\\r' < \"$dir/script.sh\" | wc -c | tr -d ' ')\nif [ \"$cr_bytes\" -gt 0 ]; then\n  script_st=\"CRLF_ERROR\"\nelse\n  script_st=\"OK\"\nfi\n\nprintf 'MOUNT=%s\\nDNS=%s\\nTLS=%s\\nSCRIPT=%s\\n' \"$mount_st\" \"$dns_st\" \"$tls_st\" \"$script_st\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Fixed-width dates sort chronologically. Literal byte counting detects Windows line endings independently of file length.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\nexport LC_ALL=C\n\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;thu-muc-goi&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\n\nopts=$(awk 'NR == 2 { print $4 }' \"$dir/mount.txt\")\ncase \",$opts,\" in\n  *,noexec,*) mount_st=\"NOEXEC\" ;;\n  *,ro,*)     mount_st=\"READONLY\" ;;\n  *)          mount_st=\"OK\" ;;\nesac\n\ndig_public=$(awk -F= '$1 == \"dig_public\" { print $2 }' \"$dir/dns.txt\")\ndig_local=$(awk -F= '$1 == \"dig_local\" { print $2 }' \"$dir/dns.txt\")\ngetent_ip=$(awk -F= '$1 == \"getent\" { print $2 }' \"$dir/dns.txt\")\nif [ \"$getent_ip\" != \"$dig_local\" ]; then\n  dns_st=\"HOSTS_OVERRIDE\"\nelif [ \"$dig_local\" != \"$dig_public\" ]; then\n  dns_st=\"SPLIT_DNS\"\nelse\n  dns_st=\"OK\"\nfi\n\nclient_date=$(awk -F= '$1 == \"client_date\" { print $2 }' \"$dir/tls.txt\")\nnot_before=$(awk -F= '$1 == \"not_before\" { print $2 }' \"$dir/tls.txt\")\nnot_after=$(awk -F= '$1 == \"not_after\" { print $2 }' \"$dir/tls.txt\")\nif [[ \"$client_date\" &lt; \"$not_before\" ]]; then\n  tls_st=\"CLOCK_BEHIND\"\nelif [[ \"$client_date\" &gt; \"$not_after\" ]]; then\n  tls_st=\"CERT_EXPIRED\"\nelse\n  tls_st=\"OK\"\nfi\n\ncr_bytes=$(tr -cd '\\r' &lt; \"$dir/script.sh\" | wc -c | tr -d ' ')\nif [ \"$cr_bytes\" -gt 0 ]; then\n  script_st=\"CRLF_ERROR\"\nelse\n  script_st=\"OK\"\nfi\n\nprintf 'MOUNT=%s\\nDNS=%s\\nTLS=%s\\nSCRIPT=%s\\n' \"$mount_st\" \"$dns_st\" \"$tls_st\" \"$script_st\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script tổng hợp 4 phép kiểm tra thực tế khi máy chủ hành xử lạ: tuỳ chọn mount <code>noexec</code>/<code>ro</code> (tách bằng ranh giới dấu phẩy để không dính <code>errors=remount-ro</code>), sự khác biệt giữa <code>getent</code> và <code>dig</code> (do <code>/etc/hosts</code> hoặc split-horizon DNS), chứng chỉ TLS so với đồng hồ máy khách, và ký tự <code>\\r</code> trong script. Đặt <code>LC_ALL=C</code> và bọc dấu nháy kép quanh mọi biến đường dẫn giúp script chạy ổn định trên cả macOS lẫn Linux và không gãy khi tên thư mục có dấu cách.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/bin/bash\nset -euo pipefail\nexport LC_ALL=C\n\n# Kiểm tra tham số và thư mục hợp lệ\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;thu-muc-goi&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\n\n# 1. Kiểm tra tuỳ chọn mount theo đúng ranh giới dấu phẩy\nopts=$(awk 'NR == 2 { print $4 }' \"$dir/mount.txt\")\ncase \",$opts,\" in\n  *,noexec,*) mount_st=\"NOEXEC\" ;;\n  *,ro,*)     mount_st=\"READONLY\" ;;\n  *)          mount_st=\"OK\" ;;\nesac\n\n# 2. So sánh getent (đọc /etc/hosts) với dig cục bộ và dig công khai\ndig_public=$(awk -F= '$1 == \"dig_public\" { print $2 }' \"$dir/dns.txt\")\ndig_local=$(awk -F= '$1 == \"dig_local\" { print $2 }' \"$dir/dns.txt\")\ngetent_ip=$(awk -F= '$1 == \"getent\" { print $2 }' \"$dir/dns.txt\")\nif [ \"$getent_ip\" != \"$dig_local\" ]; then\n  dns_st=\"HOSTS_OVERRIDE\"\nelif [ \"$dig_local\" != \"$dig_public\" ]; then\n  dns_st=\"SPLIT_DNS\"\nelse\n  dns_st=\"OK\"\nfi\n\n# 3. Đối chiếu ngày máy khách với khoảng hiệu lực chứng chỉ (định dạng YYYY-MM-DD)\nclient_date=$(awk -F= '$1 == \"client_date\" { print $2 }' \"$dir/tls.txt\")\nnot_before=$(awk -F= '$1 == \"not_before\" { print $2 }' \"$dir/tls.txt\")\nnot_after=$(awk -F= '$1 == \"not_after\" { print $2 }' \"$dir/tls.txt\")\nif [[ \"$client_date\" &lt; \"$not_before\" ]]; then\n  tls_st=\"CLOCK_BEHIND\"\nelif [[ \"$client_date\" &gt; \"$not_after\" ]]; then\n  tls_st=\"CERT_EXPIRED\"\nelse\n  tls_st=\"OK\"\nfi\n\n# 4. Đếm số byte \\r trong script.sh (an toàn cả khi tệp rỗng)\ncr_bytes=$(tr -cd '\\r' &lt; \"$dir/script.sh\" | wc -c | tr -d ' ')\nif [ \"$cr_bytes\" -gt 0 ]; then\n  script_st=\"CRLF_ERROR\"\nelse\n  script_st=\"OK\"\nfi\n\nprintf 'MOUNT=%s\\nDNS=%s\\nTLS=%s\\nSCRIPT=%s\\n' \"$mount_st\" \"$dns_st\" \"$tls_st\" \"$script_st\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

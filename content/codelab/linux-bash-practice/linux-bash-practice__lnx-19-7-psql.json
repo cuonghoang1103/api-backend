@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-19-7-psql",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-19-7-psql"
+  },
+  "exercises": [
+    {
+      "title": "Linux 19.7 Reading database rows",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "cut",
+        "pipelines",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-19-7-psql"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '1|an|180000\\n4|tiem hoa|75000\\n' | cut -d'|' -f2</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '1|an|180000\\n4|tiem hoa|75000\\n' | cut -d'|' -f2</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 19.7 Reading database rows\n\nAnswer in the answer panel (no code needed).\n\n1. psql -At separates columns with |. What does this print?Kết quả psql -At có cột cách nhau bằng dấu |. Lệnh này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nan\ntiem hoa\n\nThe vertical bar separates fields. Spaces inside the second field remain part of the value.\n\n`cut -d'|' -f2` cắt theo dấu `|` nên cột thứ hai giữ được cả dấu cách trong `tiem hoa`. Nếu cắt theo dấu cách bằng `awk` mặc định thì tên sẽ bị xẻ đôi.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>an\ntiem hoa</pre><p>The vertical bar separates fields. Spaces inside the second field remain part of the value.</p>",
+      "solutionExplanationHtmlVi": "<pre>an\ntiem hoa</pre><p><code>cut -d'|' -f2</code> cắt theo dấu <code>|</code> nên cột thứ hai giữ được cả dấu cách trong <code>tiem hoa</code>. Nếu cắt theo dấu cách bằng <code>awk</code> mặc định thì tên sẽ bị xẻ đôi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p><code>psql -At</code> separates columns with <code>|</code>. What does this print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Kết quả <code>psql -At</code> có cột cách nhau bằng dấu <code>|</code>. Lệnh này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>an\ntiem hoa</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>180000\n75000</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>1\n4</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>an\ntiem</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The vertical bar separates fields. Spaces inside the second field remain part of the value.</p><p><i>VI: <code>cut -d'|' -f2</code> cắt theo dấu <code>|</code> nên cột thứ hai giữ được cả dấu cách trong <code>tiem hoa</code>. Nếu cắt theo dấu cách bằng <code>awk</code> mặc định thì tên sẽ bị xẻ đôi.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 19.7 Ask the database: which orders are waiting?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "cat",
+        "redirection",
+        "quoting",
+        "Bash"
+      ],
+      "prerequisites": [
+        "lnx-19-7-psql"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>May at the counter asks: \"Which orders are still waiting, how much is each, biggest first please.\" Answer with one SQL statement.<br><br>You may not have PostgreSQL installed, so this folder includes <code>psql-nho</code>: a tiny practice version that runs real SQL on the file <code>quan.db</code>. Look at the <code>don</code> table:</p><pre>python3 psql-nho -At -c 'SELECT * FROM don;'</pre><p>The columns are <code>id</code>, <code>khach</code>, <code>thanh_pho</code>, <code>trang_thai</code>, <code>tong</code>.<br><br>Write to <code>cau-hoi.sql</code> <b>one SELECT statement</b> returning the three columns <code>id</code>, <code>khach</code>, <code>tong</code> for orders whose <code>trang_thai</code> is <code>cho</code>, with <code>tong</code> from largest to smallest. Try it: <code>python3 psql-nho -At -f cau-hoi.sql</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>May ở quầy hỏi: \"Đơn nào còn đang chờ, tổng tiền bao nhiêu, đơn lớn để lên trước nhé.\" Bạn trả lời bằng một câu SQL.<br><br>Máy bạn có thể chưa có PostgreSQL, nên thư mục này có sẵn <code>psql-nho</code>: bản tập nhỏ, chạy SQL thật trên tệp <code>quan.db</code>. Xem thử bảng <code>don</code>:</p><pre>python3 psql-nho -At -c 'SELECT * FROM don;'</pre><p>Các cột lần lượt là <code>id</code>, <code>khach</code>, <code>thanh_pho</code>, <code>trang_thai</code>, <code>tong</code>.<br><br>Viết vào tệp <code>cau-hoi.sql</code> <b>một câu SELECT</b> lấy ba cột <code>id</code>, <code>khach</code>, <code>tong</code> của các đơn có <code>trang_thai</code> là <code>cho</code>, xếp <code>tong</code> từ lớn tới nhỏ. Chạy thử: <code>python3 psql-nho -At -f cau-hoi.sql</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Select the required fields from the order table.|||Khung câu hỏi: `SELECT cột, cột FROM bảng WHERE điều kiện ORDER BY cột DESC;`. Chữ `DESC` là từ lớn tới nhỏ.",
+        "Filter by the waiting status and order by descending total.|||Chữ trong SQL đặt giữa hai dấu nháy **đơn**: `trang_thai = 'cho'`. Đừng quên dấu chấm phẩy ở cuối câu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-197-ask-the-database-which-orders-are-w.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > psql-nho <<'EOF'\n#!/usr/bin/env python3\n\"\"\"psql-nho: ban tap cua psql, chay SQL that tren tep quan.db.\"\"\"\nimport sys, sqlite3\na = sys.argv[1:]; dung = False; tep = None; lenh = None; i = 0\nwhile i < len(a):\n    if a[i] == '-v': i += 1; dung = dung or a[i] == 'ON_ERROR_STOP=1'\n    elif a[i] == '-f': i += 1; tep = a[i]\n    elif a[i] == '-c': i += 1; lenh = a[i]\n    elif a[i] in ('-X', '-At', '-q'): pass\n    else: sys.exit('psql-nho: khong hieu ' + a[i])\n    i += 1\ntry: chu = lenh if lenh is not None else open(tep).read() if tep else sys.stdin.read()\nexcept OSError: print('psql-nho: khong mo duoc tep', tep, file=sys.stderr); sys.exit(1)\ndb = sqlite3.connect('quan.db', isolation_level=None); db.execute('PRAGMA journal_mode=MEMORY')\nhong = False; cau = ''\nfor dong in chu.splitlines(True):\n    if not cau.strip() and dong.strip().startswith('--'): continue\n    cau += dong\n    if not sqlite3.complete_statement(cau): continue\n    try:\n        c = db.execute(cau); d = c.fetchall()\n        for x in d: print('|'.join('' if v is None else str(v) for v in x))\n        dau = cau.split()[0].upper()\n        if dau in ('UPDATE', 'DELETE', 'INSERT') and not d: print(dau, c.rowcount)\n    except sqlite3.Error as e:\n        hong = True; print('ERROR: ', e, file=sys.stderr)\n        if dung: sys.exit(3)\n    cau = ''\nif cau.strip(): print('ERROR:  cau cuoi thieu dau cham phay ;', file=sys.stderr); sys.exit(3 if dung or lenh else 0)\nsys.exit(1 if hong and lenh is not None else 0)\nEOF\ncat > tao.sql <<'EOF'\nCREATE TABLE don (id INTEGER PRIMARY KEY, khach TEXT, thanh_pho TEXT, trang_thai TEXT, tong INTEGER);\nINSERT INTO don VALUES (1,'an','Da Nang','cho',180000),(2,'may','Hue','xong',90000),(3,'an','Da Nang','xong',250000),(4,'tiem hoa','Hue','cho',75000),(5,'bep nho','Da Nang','cho',120000),(6,'may','Hue','huy',300000),(7,'an','Hue','xong',50000);\nEOF\npython3 psql-nho -X -q -f tao.sql > /dev/null\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-197-ask-the-database-which-orders-are-w.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s cau-hoi.sql ]; then echo \"Chưa có tệp cau-hoi.sql, hoặc tệp đang trống.\"; exit 1; fi\nmkdir -p .kiem-tam && cp psql-nho tao.sql cau-hoi.sql .kiem-tam/ && cd .kiem-tam || exit 1\ntrap 'cd .. && rm -f .kiem-tam/psql-nho .kiem-tam/tao.sql .kiem-tam/quan.db .kiem-tam/cau-hoi.sql .kiem-tam/loi; rmdir .kiem-tam 2>/dev/null' EXIT\nrm -f quan.db\npython3 psql-nho -q -f tao.sql > /dev/null\npython3 psql-nho -c \"INSERT INTO don VALUES (8,'quan xa','Hue','cho',990000);\" > /dev/null\nra=$(python3 psql-nho -X -v ON_ERROR_STOP=1 -At -f cau-hoi.sql 2> loi)\nif [ -s loi ]; then echo \"Câu SQL chưa chạy được. Máy báo: $(head -1 loi)\"; exit 1; fi\nif [ -z \"$ra\" ]; then echo \"Câu SQL chạy được nhưng không ra dòng nào. Xem lại điều kiện và dấu nháy.\"; exit 1; fi\nif [ \"$(python3 psql-nho -At -c 'SELECT count(*), sum(tong) FROM don;')\" != \"8|2055000\" ]; then echo \"Câu của bạn đã làm thay đổi dữ liệu. Ở đây chỉ cần hỏi, không cần sửa.\"; exit 1; fi\nif [ \"$ra\" = '8|quan xa|990000\n1|an|180000\n5|bep nho|120000\n4|tiem hoa|75000' ]; then exit 0; fi\nif printf '%s\\n' \"$ra\" | grep -qE '^(2|3|6|7)\\|'; then echo \"Có đơn không phải đang chờ lọt vào kết quả.\"; exit 1; fi\nif ! printf '%s\\n' \"$ra\" | grep -q '^8|'; then echo \"Khi quán có thêm một đơn chờ mới, câu của bạn không thấy nó. Hãy lọc theo trang_thai, đừng liệt kê số id.\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$ra\" | head -1 | awk -F'|' '{print NF}')\" != 3 ]; then echo \"Kết quả cần đúng ba cột: id, khach, tong.\"; exit 1; fi\necho \"Đủ đơn rồi, nhưng thứ tự dòng hoặc thứ tự cột chưa đúng yêu cầu của May.\"; exit 1\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# WHERE chọn dòng, ORDER BY ... DESC xếp từ lớn tới nhỏ\ncat > cau-hoi.sql <<'EOF'\nSELECT id, khach, tong FROM don WHERE trang_thai = 'cho' ORDER BY tong DESC;\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The WHERE clause selects the pending orders. The sort makes the highest-value order visible first.</p><pre>cat &gt; cau-hoi.sql &lt;&lt;'EOF'\nSELECT id, khach, tong FROM don WHERE trang_thai = 'cho' ORDER BY tong DESC;\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Đọc câu SQL như đọc tiếng Việt: lấy ba cột, từ bảng <code>don</code>, nơi trạng thái là <code>cho</code>, xếp theo tổng giảm dần. Cờ <code>-At</code> của <code>psql</code> in gọn, cột cách nhau bằng dấu <code>|</code>, rất tiện để đưa sang lệnh khác. Dấu nháy đơn là cho giá trị chữ, còn dấu nháy kép trong PostgreSQL lại chỉ tên cột.</p><pre># WHERE chọn dòng, ORDER BY ... DESC xếp từ lớn tới nhỏ\ncat &gt; cau-hoi.sql &lt;&lt;'EOF'\nSELECT id, khach, tong FROM don WHERE trang_thai = 'cho' ORDER BY tong DESC;\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 19.7 Quoting an SQL string",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "set",
+        "echo",
+        "id",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-19-7-psql"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>set -- 42\necho \"SELECT * FROM don WHERE id = $1;\"\necho 'SELECT * FROM don WHERE id = $1;'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>set -- 42\necho \"SELECT * FROM don WHERE id = $1;\"\necho 'SELECT * FROM don WHERE id = $1;'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 19.7 Quoting an SQL string\n\nAnswer in the answer panel (no code needed).\n\n1. Which quotes let bash replace $1? What does this print?Dấu nháy kép hay nháy đơn làm bash thay $1? Đoạn này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nSELECT * FROM don WHERE id = 42;\nSELECT * FROM don WHERE id = $1;\n\nDouble quotes expand the positional parameter. Single quotes preserve its literal spelling.\n\nTrong nháy kép, bash thay `$1` trước khi câu tới được cơ sở dữ liệu. Tiện, nhưng nguy hiểm nếu giá trị do người lạ gõ vào, vì họ chèn được cả câu SQL. Với `psql` thật, hãy đưa giá trị bằng `-v ten=...` và viết `:'ten'` trong tệp SQL.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>SELECT * FROM don WHERE id = 42;\nSELECT * FROM don WHERE id = $1;</pre><p>Double quotes expand the positional parameter. Single quotes preserve its literal spelling.</p>",
+      "solutionExplanationHtmlVi": "<pre>SELECT * FROM don WHERE id = 42;\nSELECT * FROM don WHERE id = $1;</pre><p>Trong nháy kép, bash thay <code>$1</code> trước khi câu tới được cơ sở dữ liệu. Tiện, nhưng nguy hiểm nếu giá trị do người lạ gõ vào, vì họ chèn được cả câu SQL. Với <code>psql</code> thật, hãy đưa giá trị bằng <code>-v ten=...</code> và viết <code>:'ten'</code> trong tệp SQL.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Which quotes let bash replace <code>$1</code>? What does this print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Dấu nháy kép hay nháy đơn làm bash thay <code>$1</code>? Đoạn này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>SELECT * FROM don WHERE id = $1;\nSELECT * FROM don WHERE id = 42;</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>SELECT * FROM don WHERE id = 42;\nSELECT * FROM don WHERE id = 42;</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>SELECT * FROM don WHERE id = 42;\nSELECT * FROM don WHERE id = $1;</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>SELECT * FROM don WHERE id = $1;\nSELECT * FROM don WHERE id = $1;</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Double quotes expand the positional parameter. Single quotes preserve its literal spelling.</p><p><i>VI: Trong nháy kép, bash thay <code>$1</code> trước khi câu tới được cơ sở dữ liệu. Tiện, nhưng nguy hiểm nếu giá trị do người lạ gõ vào, vì họ chèn được cả câu SQL. Với <code>psql</code> thật, hãy đưa giá trị bằng <code>-v ten=...</code> và viết <code>:'ten'</code> trong tệp SQL.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 19.7 Change real data and still be able to go back",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "redirection",
+        "variables",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-19-7-psql"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Two waiting orders in Da Nang have just been delivered. May asks you to change <code>trang_thai</code> to <code>xong</code> for orders that are <b><code>cho</code> in <code>Da Nang</code></b>. Last week someone forgot one condition and the whole table changed, so this time the team wants care.<br><br>The folder has <code>quan.db</code> and <code>psql-nho</code>, a tiny practice <code>psql</code> that runs real SQL:</p><pre>python3 psql-nho -At -c 'SELECT * FROM don;'</pre><p>Write two files:<br>- <code>thu.sql</code>: open a transaction with <code>BEGIN;</code>, run the <code>UPDATE</code>, then <code>ROLLBACK;</code> to <b>put everything back</b>. This is the rehearsal.<br>- <code>that.sql</code>: identical, but ending with <code>COMMIT;</code> to <b>save for real</b>.<br><br>The checker runs both on a copy of the data, so you do not have to run them on <code>quan.db</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hai đơn đang chờ ở Đà Nẵng vừa được giao xong. May nhờ bạn đổi <code>trang_thai</code> của các đơn <b>đang <code>cho</code> ở <code>Da Nang</code></b> thành <code>xong</code>. Tuần trước có người quên một điều kiện và cả bảng đổi theo, nên lần này nhóm muốn làm cẩn thận.<br><br>Thư mục có <code>quan.db</code> và <code>psql-nho</code>, bản tập nhỏ của <code>psql</code> chạy SQL thật:</p><pre>python3 psql-nho -At -c 'SELECT * FROM don;'</pre><p>Viết hai tệp:<br>- <code>thu.sql</code>: mở giao dịch bằng <code>BEGIN;</code>, chạy câu <code>UPDATE</code>, rồi <code>ROLLBACK;</code> để <b>trả lại như cũ</b>. Đây là lần chạy nháp.<br>- <code>that.sql</code>: giống hệt, nhưng kết thúc bằng <code>COMMIT;</code> để <b>ghi thật</b>.<br><br>Máy chấm tự chạy cả hai trên bản sao dữ liệu, bạn không bắt buộc phải chạy trên <code>quan.db</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Preview the target rows with SELECT.|||Viết điều kiện thành câu `SELECT` trước và nhìn xem có đúng hai dòng không. Rồi mới chép phần `WHERE` đó sang `UPDATE`.",
+        "Reuse the same conditions in the update and test inside a transaction.|||Dạng câu: `UPDATE don SET trang_thai = 'xong' WHERE ... AND ...;`. Máy in `UPDATE 2` là đúng hai đơn được đổi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-197-change-real-data-and-still-be-able-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > psql-nho <<'EOF'\n#!/usr/bin/env python3\n\"\"\"psql-nho: ban tap cua psql, chay SQL that tren tep quan.db.\"\"\"\nimport sys, sqlite3\na = sys.argv[1:]; dung = False; tep = None; lenh = None; i = 0\nwhile i < len(a):\n    if a[i] == '-v': i += 1; dung = dung or a[i] == 'ON_ERROR_STOP=1'\n    elif a[i] == '-f': i += 1; tep = a[i]\n    elif a[i] == '-c': i += 1; lenh = a[i]\n    elif a[i] in ('-X', '-At', '-q'): pass\n    else: sys.exit('psql-nho: khong hieu ' + a[i])\n    i += 1\ntry: chu = lenh if lenh is not None else open(tep).read() if tep else sys.stdin.read()\nexcept OSError: print('psql-nho: khong mo duoc tep', tep, file=sys.stderr); sys.exit(1)\ndb = sqlite3.connect('quan.db', isolation_level=None); db.execute('PRAGMA journal_mode=MEMORY')\nhong = False; cau = ''\nfor dong in chu.splitlines(True):\n    if not cau.strip() and dong.strip().startswith('--'): continue\n    cau += dong\n    if not sqlite3.complete_statement(cau): continue\n    try:\n        c = db.execute(cau); d = c.fetchall()\n        for x in d: print('|'.join('' if v is None else str(v) for v in x))\n        dau = cau.split()[0].upper()\n        if dau in ('UPDATE', 'DELETE', 'INSERT') and not d: print(dau, c.rowcount)\n    except sqlite3.Error as e:\n        hong = True; print('ERROR: ', e, file=sys.stderr)\n        if dung: sys.exit(3)\n    cau = ''\nif cau.strip(): print('ERROR:  cau cuoi thieu dau cham phay ;', file=sys.stderr); sys.exit(3 if dung or lenh else 0)\nsys.exit(1 if hong and lenh is not None else 0)\nEOF\ncat > tao.sql <<'EOF'\nCREATE TABLE don (id INTEGER PRIMARY KEY, khach TEXT, thanh_pho TEXT, trang_thai TEXT, tong INTEGER);\nINSERT INTO don VALUES (1,'an','Da Nang','cho',180000),(2,'may','Hue','xong',90000),(3,'an','Da Nang','xong',250000),(4,'tiem hoa','Hue','cho',75000),(5,'bep nho','Da Nang','cho',120000),(6,'may','Hue','huy',300000),(7,'an','Hue','xong',50000);\nEOF\npython3 psql-nho -X -q -f tao.sql > /dev/null\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-197-change-real-data-and-still-be-able-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nfor f in thu.sql that.sql; do if [ ! -s $f ]; then echo \"Chưa có tệp $f, hoặc tệp đang trống.\"; exit 1; fi; done\nmkdir -p .kiem-tam && cp psql-nho tao.sql thu.sql that.sql .kiem-tam/ && cd .kiem-tam || exit 1\ntrap 'cd .. && rm -f .kiem-tam/psql-nho .kiem-tam/tao.sql .kiem-tam/quan.db .kiem-tam/thu.sql .kiem-tam/that.sql .kiem-tam/loi .kiem-tam/ra; rmdir .kiem-tam 2>/dev/null' EXIT\nrm -f quan.db\nP=\"python3 psql-nho\"\n$P -q -f tao.sql > /dev/null\nxem() { $P -At -c \"SELECT group_concat(id || trang_thai) FROM (SELECT * FROM don ORDER BY id);\"; }\ngoc=$(xem)\n$P -v ON_ERROR_STOP=1 -f thu.sql > ra 2> loi\nif [ -s loi ]; then echo \"thu.sql chưa chạy được. Máy báo: $(head -1 loi)\"; exit 1; fi\nif [ \"$(xem)\" != \"$goc\" ]; then echo \"Chạy thu.sql xong thì dữ liệu đã bị đổi. Bản nháp phải trả lại như cũ.\"; exit 1; fi\nif ! grep -qE '^UPDATE [0-9]+$' ra && ! grep -q '|' ra; then echo \"thu.sql chưa có câu UPDATE nào chạy, nên chưa thử được gì.\"; exit 1; fi\nif grep -qE '^UPDATE [0-9]+$' ra && ! grep -qx 'UPDATE 2' ra; then echo \"Câu UPDATE trong thu.sql đụng tới $(sed -n 's/^UPDATE //p' ra | head -1) đơn, trong khi chỉ có 2 đơn cần đổi.\"; exit 1; fi\n$P -v ON_ERROR_STOP=1 -f that.sql > ra 2> loi\nif [ -s loi ]; then echo \"that.sql chưa chạy được. Máy báo: $(head -1 loi)\"; exit 1; fi\nsau=$(xem)\nif [ \"$sau\" = \"$goc\" ]; then echo \"Chạy that.sql xong mà dữ liệu vẫn như cũ. Có thể phần sửa chưa được ghi lại.\"; exit 1; fi\nif [ \"$($P -At -c \"SELECT trang_thai FROM don WHERE id = 6;\")\" != huy ]; then echo \"Một đơn đã huỷ cũng bị đổi thành xong. Câu UPDATE còn thiếu điều kiện.\"; exit 1; fi\nif [ \"$($P -At -c \"SELECT trang_thai FROM don WHERE id = 4;\")\" != cho ]; then echo \"Đơn đang chờ ở thành phố khác cũng bị đổi. Câu UPDATE còn thiếu điều kiện.\"; exit 1; fi\nif [ \"$sau\" != \"1xong,2xong,3xong,4cho,5xong,6huy,7xong\" ]; then echo \"Sau khi chạy that.sql, trạng thái các đơn chưa đúng như May nhờ.\"; exit 1; fi\nif [ \"$($P -At -c 'SELECT count(*), sum(tong) FROM don;')\" != \"7|1065000\" ]; then echo \"Ngoài trang_thai, các dữ liệu khác phải giữ nguyên.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Cùng một câu UPDATE, chỉ khác câu kết: nháp thì ROLLBACK, thật thì COMMIT\nsua=\"UPDATE don SET trang_thai = 'xong' WHERE trang_thai = 'cho' AND thanh_pho = 'Da Nang';\"\nprintf 'BEGIN;\\n%s\\nROLLBACK;\\n' \"$sua\" > thu.sql\nprintf 'BEGIN;\\n%s\\nCOMMIT;\\n' \"$sua\" > that.sql\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A rollback lets you inspect the impact without keeping it. The affected-row count verifies the intended scope.</p><pre>sua=\"UPDATE don SET trang_thai = 'xong' WHERE trang_thai = 'cho' AND thanh_pho = 'Da Nang';\"\nprintf 'BEGIN;\\n%s\\nROLLBACK;\\n' \"$sua\" &gt; thu.sql\nprintf 'BEGIN;\\n%s\\nCOMMIT;\\n' \"$sua\" &gt; that.sql</pre>",
+      "solutionExplanationHtmlVi": "<p><code>BEGIN</code> mở một khoảng nháp: mọi thay đổi trong đó chỉ thành thật khi có <code>COMMIT</code>. Nhìn con số sau chữ <code>UPDATE</code> là cách kiểm nhanh nhất: chờ 2 mà thấy 3 thì <code>ROLLBACK</code> ngay, chưa mất gì cả. Làm quen với nhịp hỏi trước, nháp, rồi mới ghi, bạn sẽ không sợ dữ liệu thật nữa.</p><pre># Cùng một câu UPDATE, chỉ khác câu kết: nháp thì ROLLBACK, thật thì COMMIT\nsua=\"UPDATE don SET trang_thai = 'xong' WHERE trang_thai = 'cho' AND thanh_pho = 'Da Nang';\"\nprintf 'BEGIN;\\n%s\\nROLLBACK;\\n' \"$sua\" &gt; thu.sql\nprintf 'BEGIN;\\n%s\\nCOMMIT;\\n' \"$sua\" &gt; that.sql</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 19.7 The upgrade failed, yet the script said \"done\"",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "echo",
+        "python3"
+      ],
+      "prerequisites": [
+        "lnx-19-7-psql"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Last night <code>nang-cap.sh</code> printed \"Nang cap xong\", but this morning the orders page is empty. The second SQL file has a broken statement in the middle. <code>psql</code> prints the error, <b>keeps running</b> the statements after it, and exits with <code>0</code>.<br><br>The folder has <code>psql-nho</code>, a tiny practice <code>psql</code> that behaves like the real one here. SQL files live in <code>sql/</code> and run in name order.<br><br>Fix <code>nang-cap.sh</code> so that:<br>1. It runs each file in <code>sql/</code> in name order with <code>python3 psql-nho</code>.<br>2. When a statement in a file fails, that file <b>stops at once</b> and every change made by that file is <b>undone</b>. Later files do not run.<br>3. On failure it prints <code>hong: &lt;file name&gt;</code>, for example <code>hong: 02-doi-gia.sql</code>, and exits with <code>1</code>.<br>4. When all is well it prints <code>xong</code> and exits with <code>0</code>.<br><br>Do not edit the files in <code>sql/</code>: they belong to someone else, and none contains <code>BEGIN</code> or <code>COMMIT</code>. <code>quan.db</code> here is only practice data, so experiment freely.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đêm qua <code>nang-cap.sh</code> in \"Nang cap xong\", nhưng sáng nay trang đơn hàng trống trơn. Tệp SQL thứ hai có một câu lỗi ở giữa. <code>psql</code> in lỗi rồi <b>vẫn chạy tiếp</b> các câu sau, và cuối cùng thoát mã <code>0</code>.<br><br>Thư mục có <code>psql-nho</code>, bản tập nhỏ của <code>psql</code>, xử sự giống bản thật ở điểm này. Các tệp SQL nằm trong <code>sql/</code>, chạy theo thứ tự tên.<br><br>Sửa <code>nang-cap.sh</code> để:<br>1. Chạy từng tệp trong <code>sql/</code> theo thứ tự tên bằng <code>python3 psql-nho</code>.<br>2. Một câu trong tệp hỏng thì <b>dừng tệp đó ngay</b>, và mọi thay đổi của riêng tệp đó được <b>trả lại như cũ</b>. Các tệp sau không chạy.<br>3. Khi hỏng: in <code>hong: &lt;tên tệp&gt;</code> ra màn hình, ví dụ <code>hong: 02-doi-gia.sql</code>, và thoát mã <code>1</code>.<br>4. Khi ổn cả: in <code>xong</code> và thoát mã <code>0</code>.<br><br>Không sửa các tệp trong <code>sql/</code>: chúng thuộc người khác, và chưa tệp nào có <code>BEGIN</code> hay <code>COMMIT</code>. <code>quan.db</code> ở đây chỉ là dữ liệu tập, bạn cứ thử thoải mái.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Enable stopping on the first database error.|||`-v ON_ERROR_STOP=1` khiến `psql` dừng ở lỗi đầu tiên và thoát mã khác `0`. Nhưng những câu đã chạy trước chỗ lỗi thì vẫn còn đó.",
+        "Wrap each migration in its own transaction.|||Bọc cả tệp vào một giao dịch: `{ echo 'BEGIN;'; cat \"$f\"; echo 'COMMIT;'; } | python3 psql-nho -v ON_ERROR_STOP=1`. Dừng giữa chừng thì `COMMIT` không bao giờ tới, và mọi thứ tự quay lại."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-197-the-upgrade-failed-yet-the-script-s.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > psql-nho <<'EOF'\n#!/usr/bin/env python3\n\"\"\"psql-nho: ban tap cua psql, chay SQL that tren tep quan.db.\"\"\"\nimport sys, sqlite3\na = sys.argv[1:]; dung = False; tep = None; lenh = None; i = 0\nwhile i < len(a):\n    if a[i] == '-v': i += 1; dung = dung or a[i] == 'ON_ERROR_STOP=1'\n    elif a[i] == '-f': i += 1; tep = a[i]\n    elif a[i] == '-c': i += 1; lenh = a[i]\n    elif a[i] in ('-X', '-At', '-q'): pass\n    else: sys.exit('psql-nho: khong hieu ' + a[i])\n    i += 1\ntry: chu = lenh if lenh is not None else open(tep).read() if tep else sys.stdin.read()\nexcept OSError: print('psql-nho: khong mo duoc tep', tep, file=sys.stderr); sys.exit(1)\ndb = sqlite3.connect('quan.db', isolation_level=None); db.execute('PRAGMA journal_mode=MEMORY')\nhong = False; cau = ''\nfor dong in chu.splitlines(True):\n    if not cau.strip() and dong.strip().startswith('--'): continue\n    cau += dong\n    if not sqlite3.complete_statement(cau): continue\n    try:\n        c = db.execute(cau); d = c.fetchall()\n        for x in d: print('|'.join('' if v is None else str(v) for v in x))\n        dau = cau.split()[0].upper()\n        if dau in ('UPDATE', 'DELETE', 'INSERT') and not d: print(dau, c.rowcount)\n    except sqlite3.Error as e:\n        hong = True; print('ERROR: ', e, file=sys.stderr)\n        if dung: sys.exit(3)\n    cau = ''\nif cau.strip(): print('ERROR:  cau cuoi thieu dau cham phay ;', file=sys.stderr); sys.exit(3 if dung or lenh else 0)\nsys.exit(1 if hong and lenh is not None else 0)\nEOF\ncat > tao.sql <<'EOF'\nCREATE TABLE don (id INTEGER PRIMARY KEY, khach TEXT, thanh_pho TEXT, trang_thai TEXT, tong INTEGER);\nINSERT INTO don VALUES (1,'an','Da Nang','cho',180000),(2,'may','Hue','xong',90000),(3,'an','Da Nang','xong',250000),(4,'tiem hoa','Hue','cho',75000),(5,'bep nho','Da Nang','cho',120000),(6,'may','Hue','huy',300000),(7,'an','Hue','xong',50000);\nEOF\npython3 psql-nho -X -q -f tao.sql > /dev/null\nmkdir sql\ncat > sql/01-them-cot.sql <<'EOF'\n-- them cot ghi chu\nALTER TABLE don ADD COLUMN ghi_chu TEXT;\nEOF\ncat > sql/02-doi-gia.sql <<'EOF'\n-- chuyen sang bang moi\nUPDATE don SET tong = tong + 5000 WHERE trang_thai = 'cho';\nINSERT INTO don_moi SELECT * FROM don;\nDELETE FROM don;\nEOF\ncat > sql/03-danh-dau.sql <<'EOF'\nUPDATE don SET ghi_chu = 'da nang cap';\nEOF\ncat > nang-cap.sh <<'EOF'\n#!/usr/bin/env bash\nfor f in sql/*.sql; do\n  python3 psql-nho -X -f \"$f\"\ndone\necho \"Nang cap xong\"\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-197-the-upgrade-failed-yet-the-script-s.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s nang-cap.sh ]; then echo \"Không thấy nang-cap.sh, hoặc tệp đang trống.\"; exit 1; fi\nif grep -qiE 'BEGIN|COMMIT' sql/*.sql || ! grep -q 'INSERT INTO don_moi' sql/02-doi-gia.sql; then echo \"Các tệp trong sql/ phải giữ nguyên.\"; exit 1; fi\nmkdir -p .kiem-tam/sql && cp psql-nho tao.sql nang-cap.sh .kiem-tam/ && cd .kiem-tam || exit 1\ntrap 'cd .. && rm -f .kiem-tam/sql/*.sql .kiem-tam/psql-nho .kiem-tam/tao.sql .kiem-tam/quan.db .kiem-tam/nang-cap.sh .kiem-tam/ra .kiem-tam/loi; rmdir .kiem-tam/sql .kiem-tam 2>/dev/null' EXIT\nP=\"python3 psql-nho\"\nmoi() { rm -f quan.db sql/*.sql; $P -q -f tao.sql > /dev/null; }\nhoi() { $P -At -c \"$1\"; }\nmoi\necho \"ALTER TABLE don ADD COLUMN mau TEXT;\" > sql/01-cot.sql\nprintf \"UPDATE don SET tong = 1;\\nINSERT INTO khong_co VALUES (1);\\nDELETE FROM don;\\n\" > \"sql/02-hong roi.sql\"\necho \"UPDATE don SET mau = 'do';\" > sql/03-sau.sql\nbash nang-cap.sh > ra 2> loi; ma=$?\nif [ \"$(hoi 'SELECT count(*) FROM don;')\" != 7 ]; then echo \"Tệp 02 hỏng ở giữa mà câu phía sau chỗ hỏng vẫn chạy, và bảng don đã bị xoá sạch.\"; exit 1; fi\nif [ \"$(hoi 'SELECT sum(tong) FROM don;')\" != 1065000 ]; then echo \"Đã dừng ở chỗ hỏng, nhưng câu chạy trước đó trong cùng tệp chưa được trả lại như cũ.\"; exit 1; fi\nif [ \"$(hoi 'SELECT count(mau) FROM don;' 2>/dev/null)\" = 7 ]; then echo \"Tệp 02 đã hỏng mà tệp 03 vẫn chạy.\"; exit 1; fi\nif [ $ma != 1 ]; then echo \"Khi có tệp hỏng, script cần thoát mã 1 nhưng lại thoát mã $ma.\"; exit 1; fi\nif ! grep -qx 'hong: 02-hong roi.sql' ra; then echo \"Khi hỏng, màn hình cần có dòng hong: kèm đúng tên tệp (không kèm thư mục).\"; exit 1; fi\nif grep -qx 'xong' ra; then echo \"Đã hỏng mà script vẫn in xong.\"; exit 1; fi\nif [ \"$(hoi \"SELECT count(*) FROM pragma_table_info('don') WHERE name = 'mau';\")\" != 1 ]; then echo \"Tệp 01 chạy tốt nên phần của nó phải được ghi lại.\"; exit 1; fi\nmoi\necho \"ALTER TABLE don ADD COLUMN mau TEXT;\" > sql/01-cot.sql\necho \"UPDATE don SET mau = 'do';\" > sql/02-to-mau.sql\nbash nang-cap.sh > ra 2> loi; ma=$?\nif [ $ma != 0 ] || ! grep -qx 'xong' ra; then echo \"Khi mọi tệp đều ổn, script cần in xong và thoát mã 0.\"; exit 1; fi\nif [ \"$(hoi 'SELECT count(mau) FROM don;' 2>/dev/null)\" != 7 ]; then echo \"Mọi tệp đều ổn nhưng thay đổi chưa được ghi lại.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bọc mỗi tệp trong một giao dịch: hỏng giữa chừng thì COMMIT không bao giờ tới\ncat > nang-cap.sh <<'EOF'\n#!/usr/bin/env bash\nfor f in sql/*.sql; do\n  if ! { echo 'BEGIN;'; cat \"$f\"; echo 'COMMIT;'; } | python3 psql-nho -X -v ON_ERROR_STOP=1; then\n    echo \"hong: $(basename \"$f\")\"\n    exit 1\n  fi\ndone\necho \"xong\"\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Stopping the client alone cannot undo earlier statements. A transaction prevents a partially applied file from being committed.</p><pre>cat &gt; nang-cap.sh &lt;&lt;'EOF'\nfor f in sql/*.sql; do\n  if ! { echo 'BEGIN;'; cat \"$f\"; echo 'COMMIT;'; } | python3 psql-nho -X -v ON_ERROR_STOP=1; then\n    echo \"hong: $(basename \"$f\")\"\n    exit 1\n  fi\ndone\necho \"xong\"\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Có hai lớp bảo vệ khác nhau. <code>ON_ERROR_STOP=1</code> ngăn các câu <b>phía sau</b> chỗ hỏng, nhờ vậy câu <code>DELETE</code> không chạy. Giao dịch lo phần <b>phía trước</b>: chưa <code>COMMIT</code> thì mọi thay đổi tự quay lại. Bản <code>psql</code> thật có cờ <code>-1</code> làm sẵn việc bọc này: <code>psql -1 -v ON_ERROR_STOP=1 -f tệp.sql</code>.</p><pre># Bọc mỗi tệp trong một giao dịch: hỏng giữa chừng thì COMMIT không bao giờ tới\ncat &gt; nang-cap.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nfor f in sql/*.sql; do\n  if ! { echo 'BEGIN;'; cat \"$f\"; echo 'COMMIT;'; } | python3 psql-nho -X -v ON_ERROR_STOP=1; then\n    echo \"hong: $(basename \"$f\")\"\n    exit 1\n  fi\ndone\necho \"xong\"\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

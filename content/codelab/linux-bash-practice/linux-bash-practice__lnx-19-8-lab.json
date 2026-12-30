@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-19-8-lab",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-19-8-lab"
+  },
+  "exercises": [
+    {
+      "title": "Linux 19.8 Port defaults",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "unset",
+        "echo",
+        "parameter expansion",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-19-8-lab"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>unset CONG; echo \"${CONG:-21510}\"\nCONG=; echo \"${CONG:-21510}\"\nCONG=4000; echo \"${CONG:-21510}\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>unset CONG; echo \"${CONG:-21510}\"\nCONG=; echo \"${CONG:-21510}\"\nCONG=4000; echo \"${CONG:-21510}\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 19.8 Port defaults\n\nAnswer in the answer panel (no code needed).\n\n1. Variable unset, empty, then set: what do these three lines print?Khi biến không có, biến có nhưng rỗng, và biến có giá trị: ba dòng này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\n21510\n21510\n4000\n\nThe colon form uses the default for unset and empty values. A populated value takes priority.\n\n`${CONG:-21510}` dùng giá trị dự phòng cả khi biến chưa có lẫn khi biến rỗng. Có giá trị thật thì giá trị đó thắng. Phần dự phòng chỉ dùng tại chỗ, không gán vào biến.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>21510\n21510\n4000</pre><p>The colon form uses the default for unset and empty values. A populated value takes priority.</p>",
+      "solutionExplanationHtmlVi": "<pre>21510\n21510\n4000</pre><p><code>${CONG:-21510}</code> dùng giá trị dự phòng cả khi biến chưa có lẫn khi biến rỗng. Có giá trị thật thì giá trị đó thắng. Phần dự phòng chỉ dùng tại chỗ, không gán vào biến.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Variable unset, empty, then set: what do these three lines print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Khi biến không có, biến có nhưng rỗng, và biến có giá trị: ba dòng này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>21510\n21510\n4000</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>21510\n\n4000</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>21510\n21510\n21510</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>4000\n4000\n4000</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The colon form uses the default for unset and empty values. A populated value takes priority.</p><p><i>VI: <code>${CONG:-21510}</code> dùng giá trị dự phòng cả khi biến chưa có lẫn khi biến rỗng. Có giá trị thật thì giá trị đó thắng. Phần dự phòng chỉ dùng tại chỗ, không gán vào biến.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 19.8 Take .env out of Git but keep it on disk",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "git",
+        "rm",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-19-8-lab"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An is about to share the shop project with the team. May glances at the file list and gasps: <code>.env</code>, which holds a secret key, is tracked by Git. An is waiting for you before sharing anything.<br><br>Make it so that:<br>- Git <b>no longer tracks</b> <code>.env</code>, and that change is in <b>a new commit</b>.<br>- <code>.env</code> is <b>still intact</b> on disk, because the project needs it to run.<br>- From now on <code>git add .</code> does not pick <code>.env</code> up again, thanks to a line in <code>.gitignore</code>.<br>- <code>.env.example</code> (the sample, no real key) is still tracked as before.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>An sắp mở dự án bán hàng cho cả nhóm xem. May nhìn qua danh sách tệp và giật mình: <code>.env</code>, nơi chứa khoá bí mật, đang được Git theo dõi. An chờ bạn xử lý rồi mới dám chia sẻ.<br><br>Hãy làm cho:<br>- Git <b>không còn theo dõi</b> <code>.env</code>, và phần đó đã nằm trong <b>một commit mới</b>.<br>- <code>.env</code> <b>vẫn còn nguyên</b> trên máy, vì dự án cần nó để chạy.<br>- Từ nay <code>git add .</code> không gom lại <code>.env</code> nữa, nhờ một dòng trong <code>.gitignore</code>.<br>- <code>.env.example</code> (tệp mẫu, không có khoá thật) vẫn được theo dõi như cũ.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Add the path to the ignore rules.|||Thêm dòng vào `.gitignore` là chưa đủ: tệp đã được theo dõi thì Git vẫn theo dõi tiếp. Cần một lệnh để Git \"quên\" nó.",
+        "Remove the tracked entry from the index only.|||`git rm --cached .env` bỏ tệp khỏi Git nhưng giữ trên đĩa. Thiếu `--cached` là tệp trên đĩa cũng mất. Sau đó `git add .gitignore` rồi commit."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-198-take-env-out-of-git-but-keep-it-on-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf 'CONG=21510\\nKHOA_DON_HANG=khoa-tap-luyen-khong-that\\n' > .env\nprintf 'CONG=21510\\nKHOA_DON_HANG=\\n' > .env.example\nprintf 'node_modules/\\n' > .gitignore\nprintf 'echo \"cua hang mo cua\"\\n' > chay.sh\ngit init -q -b main .\ngit config user.name \"An\"\ngit config user.email \"an@vi-du.example\"\ngit config commit.gpgsign false\ngit add . && git commit -q -m \"khoi tao\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-198-take-env-out-of-git-but-keep-it-on-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f .env ] || ! grep -qx 'KHOA_DON_HANG=khoa-tap-luyen-khong-that' .env; then echo \"Tệp .env trên máy đã mất hoặc bị đổi, dự án sẽ không chạy được. Gõ luyen lam-lai để thử lại.\"; exit 1; fi\nif git ls-files --error-unmatch .env > /dev/null 2>&1; then echo \"Git vẫn đang theo dõi .env.\"; exit 1; fi\nif git cat-file -e HEAD:.env 2>/dev/null; then echo \"Bạn đã bỏ .env khỏi vùng chuẩn bị, nhưng chưa commit.\"; exit 1; fi\nif ! git check-ignore -q .env; then echo \".env chưa bị bỏ qua: lần tới git add . sẽ gom nó lại.\"; exit 1; fi\nif ! git cat-file -e HEAD:.env.example 2>/dev/null || git check-ignore -q .env.example; then echo \".env.example phải vẫn được Git theo dõi, và không bị .gitignore bỏ qua.\"; exit 1; fi\nif ! git diff --quiet HEAD -- .gitignore; then echo \"Phần sửa .gitignore chưa được commit.\"; exit 1; fi\nif ! grep -qx 'node_modules/' .gitignore; then echo \"Dòng node_modules/ cũ trong .gitignore đã mất.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# --cached chỉ bỏ khỏi Git, tệp trên đĩa còn nguyên\necho '.env' >> .gitignore\ngit rm -q --cached .env\ngit add .gitignore\ngit commit -q -m \"ngung theo doi .env\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Ignore rules do not untrack an existing file. Removing the index entry preserves the local copy, but earlier history still contains it.</p><pre>echo '.env' &gt;&gt; .gitignore\ngit rm -q --cached .env\ngit add .gitignore\ngit commit -q -m \"ngung theo doi .env\"</pre>",
+      "solutionExplanationHtmlVi": "<p><code>.gitignore</code> chỉ có tác dụng với tệp Git <b>chưa</b> theo dõi, nên phải thêm bước <code>git rm --cached</code>. Còn một việc nữa ngoài đời: các commit cũ vẫn giữ nội dung <code>.env</code>. Nếu kho đã từng được đẩy lên mạng thì phải <b>đổi khoá mới</b>, xoá tệp không làm khoá cũ an toàn trở lại.</p><pre># --cached chỉ bỏ khỏi Git, tệp trên đĩa còn nguyên\necho '.env' &gt;&gt; .gitignore\ngit rm -q --cached .env\ngit add .gitignore\ngit commit -q -m \"ngung theo doi .env\"</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 19.8 Percentage arithmetic",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "echo",
+        "arithmetic",
+        "formatted output",
+        "Bash"
+      ],
+      "prerequisites": [
+        "lnx-19-8-lab"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>echo $((150 * 90 / 100))\necho $((90 / 100 * 150))</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>echo $((150 * 90 / 100))\necho $((90 / 100 * 150))</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 19.8 Percentage arithmetic\n\nAnswer in the answer panel (no code needed).\n\n1. Bash divides whole numbers. Do these two give the same result?Bash chia số nguyên. Hai cách viết này ra cùng một số không?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\n135\n0\n\nMultiplication first retains enough precision for integer division. Dividing ninety by one hundred first gives zero.\n\nBash bỏ hết phần lẻ sau mỗi phép chia. `90 / 100` ra `0`, nhân tiếp vẫn là `0`. Vì vậy khi tính phần trăm hãy nhân trước, chia sau.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>135\n0</pre><p>Multiplication first retains enough precision for integer division. Dividing ninety by one hundred first gives zero.</p>",
+      "solutionExplanationHtmlVi": "<pre>135\n0</pre><p>Bash bỏ hết phần lẻ sau mỗi phép chia. <code>90 / 100</code> ra <code>0</code>, nhân tiếp vẫn là <code>0</code>. Vì vậy khi tính phần trăm hãy nhân trước, chia sau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Bash divides whole numbers. Do these two give the same result?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bash chia số nguyên. Hai cách viết này ra cùng một số không?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>135\n0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>0\n135</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>135\n150</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>135\n135</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Multiplication first retains enough precision for integer division. Dividing ninety by one hundred first gives zero.</p><p><i>VI: Bash bỏ hết phần lẻ sau mỗi phép chia. <code>90 / 100</code> ra <code>0</code>, nhân tiếp vẫn là <code>0</code>. Vì vậy khi tính phần trăm hãy nhân trước, chia sau.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 19.8 Read the test report and fix order intake",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "echo",
+        "parameter expansion"
+      ],
+      "prerequisites": [
+        "lnx-19-8-lab"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The shop's order page calls <code>nhan-don.sh</code> for every customer. It says every order \"succeeded\", even with quantity 0, and the kitchen is in chaos. May sends you the test report in <code>bao-cao.txt</code>.<br><br><code>nhan-don.sh</code> takes two things, a dish name and a quantity, and prints 1 line with a <b>status code</b> and a message. The team's convention:<br>- Valid order: <code>201 da tao don: &lt;dish&gt; x&lt;quantity&gt;</code><br>- Missing dish name: <code>400 thieu ten mon</code><br>- Quantity is not a whole number from 1 to 20: <code>400 so luong phai tu 1 toi 20</code><br><br>If both are wrong, report the missing name first. The script always exits with <code>0</code>, because the page only reads the text. Fix <code>nhan-don.sh</code> to follow the convention.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trang đặt hàng của quán gọi <code>nhan-don.sh</code> mỗi khi có khách. Trang nói đơn nào cũng \"thành công\", kể cả đơn có số lượng 0, nên bếp đang rối. May gửi bạn báo cáo chấm trong <code>bao-cao.txt</code>.<br><br><code>nhan-don.sh</code> nhận hai thứ, tên món và số lượng, rồi in 1 dòng gồm <b>mã trạng thái</b> và lời nhắn. Quy ước của nhóm:<br>- Đơn hợp lệ: <code>201 da tao don: &lt;tên món&gt; x&lt;số lượng&gt;</code><br>- Thiếu tên món: <code>400 thieu ten mon</code><br>- Số lượng không phải số nguyên từ 1 tới 20: <code>400 so luong phai tu 1 toi 20</code><br><br>Nếu sai cả hai thì báo thiếu tên món trước. Script luôn thoát mã <code>0</code>, vì trang chỉ đọc dòng chữ. Hãy sửa <code>nhan-don.sh</code> cho đúng quy ước.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Reproduce the failing cases from the report.|||Đọc `bao-cao.txt`: mỗi dòng `DO` cho biết đã gọi gì, mong gì và thực tế ra gì. Gọi lại đúng lệnh đó để tự thấy.",
+        "Reject invalid text before comparing the quantity with its bounds.|||Kiểm bằng `case`: `case \"$so\" in ''|*[!0-9]*) ... ;; esac` bắt mọi thứ không phải chữ số. Sau đó mới so lớn nhỏ bằng `[ \"$so\" -lt 1 ] || [ \"$so\" -gt 20 ]`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-198-read-the-test-report-and-fix-order-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > nhan-don.sh <<'EOF'\n#!/usr/bin/env bash\n# dung: bash nhan-don.sh <ten mon> <so luong>\nmon=$1\nso=$2\nif [ \"$so\" -gt 20 ]; then\n  echo \"200 so luong qua lon\"\nelse\n  echo \"200 da tao don: $mon x$so\"\nfi\nEOF\ncat > bao-cao.txt <<'EOF'\nDO  nhan-don.sh \"Banh mi\" 2     mong: 201 da tao don: Banh mi x2          thuc te: 200 da tao don: Banh mi x2\nDO  nhan-don.sh \"\" 2            mong: 400 thieu ten mon                   thuc te: 200 da tao don:  x2\nDO  nhan-don.sh \"Banh mi\" 0     mong: 400 so luong phai tu 1 toi 20       thuc te: 200 da tao don: Banh mi x0\nDO  nhan-don.sh \"Banh mi\" hai   mong: 400 so luong phai tu 1 toi 20       thuc te: 200 da tao don: Banh mi xhai\n0 xanh, 4 do\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-198-read-the-test-report-and-fix-order-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s nhan-don.sh ]; then echo \"Không thấy nhan-don.sh, hoặc tệp đang trống.\"; exit 1; fi\nthu() {\n  ra=$(bash nhan-don.sh \"$2\" \"$3\" 2>&1); ma=$?\n  if [ \"$ra\" != \"$1\" ]; then echo \"Gọi nhan-don.sh \\\"$2\\\" \\\"$3\\\" thì script in ra: ${ra:-không có gì}. Chưa đúng quy ước.\"; exit 1; fi\n  if [ $ma != 0 ]; then echo \"Gọi nhan-don.sh \\\"$2\\\" \\\"$3\\\" thì script thoát mã $ma, trong khi đề cần mã 0.\"; exit 1; fi\n}\ns=\"400 so luong phai tu 1 toi 20\"\nthu \"201 da tao don: Banh mi x2\" \"Banh mi\" 2\nthu \"201 da tao don: Pho * dac biet x20\" \"Pho * dac biet\" 20\nthu \"201 da tao don: Che x1\" \"Che\" 1\nthu \"400 thieu ten mon\" \"\" 2\nthu \"400 thieu ten mon\" \"\" 0\nthu \"$s\" \"Che\" 0\nthu \"$s\" \"Che\" 21\nthu \"$s\" \"Che\" -3\nthu \"$s\" \"Che\" hai\nthu \"$s\" \"Che\" 1.5\nthu \"$s\" \"Che\" \"\"\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Kiểm lần lượt: tên món, có phải số không, rồi mới so lớn nhỏ\ncat > nhan-don.sh <<'EOF'\n#!/usr/bin/env bash\n# dung: bash nhan-don.sh <ten mon> <so luong>\nmon=${1:-}\nso=${2:-}\nloi=\"400 so luong phai tu 1 toi 20\"\nif [ -z \"$mon\" ]; then echo \"400 thieu ten mon\"; exit 0; fi\ncase \"$so\" in ''|*[!0-9]*) echo \"$loi\"; exit 0 ;; esac\nif [ \"$so\" -lt 1 ] || [ \"$so\" -gt 20 ]; then echo \"$loi\"; exit 0; fi\necho \"201 da tao don: $mon x$so\"\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Validation must distinguish a missing name from an invalid count. Numeric tests should receive only digits.</p><pre>cat &gt; nhan-don.sh &lt;&lt;'EOF'\nmon=${1:-}\nso=${2:-}\nloi=\"400 so luong phai tu 1 toi 20\"\nif [ -z \"$mon\" ]; then echo \"400 thieu ten mon\"; exit 0; fi\ncase \"$so\" in ''|*[!0-9]*) echo \"$loi\"; exit 0 ;; esac\nif [ \"$so\" -lt 1 ] || [ \"$so\" -gt 20 ]; then echo \"$loi\"; exit 0; fi\necho \"201 da tao don: $mon x$so\"\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Bản cũ hỏng ở hai chỗ: mã <code>200</code> cho mọi trường hợp, và phép so <code>-gt</code> gặp chữ <code>hai</code> thì chỉ kêu lỗi rồi rơi xuống nhánh \"đã tạo\". Báo cáo chấm chỉ nêu vài ví dụ, còn <b>quy ước</b> mới là thứ phải đúng. Hãy chữa theo quy ước, rồi thử thêm những giá trị ở hai mép như 1, 20, 0 và 21.</p><pre># Kiểm lần lượt: tên món, có phải số không, rồi mới so lớn nhỏ\ncat &gt; nhan-don.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\n# dung: bash nhan-don.sh &lt;ten mon&gt; &lt;so luong&gt;\nmon=${1:-}\nso=${2:-}\nloi=\"400 so luong phai tu 1 toi 20\"\nif [ -z \"$mon\" ]; then echo \"400 thieu ten mon\"; exit 0; fi\ncase \"$so\" in ''|*[!0-9]*) echo \"$loi\"; exit 0 ;; esac\nif [ \"$so\" -lt 1 ] || [ \"$so\" -gt 20 ]; then echo \"$loi\"; exit 0; fi\necho \"201 da tao don: $mon x$so\"\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 19.8 Final lab: three bugs, three commits",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "sed",
+        "mv",
+        "git",
+        "bash"
+      ],
+      "prerequisites": [
+        "lnx-19-8-lab"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The team demos the shop this afternoon and <code>bash cham.sh</code> is still red. An is away and left you this Git repo. The code has <b>three bugs in three files</b> under <code>src/</code>:<br>- <code>src/gia.sh</code> computes the price after a discount.<br>- <code>src/cong.sh</code> picks the port to run on.<br>- <code>src/don.sh</code> creates an order as JSON.<br><br>Read the report, make every line green, and make <b>one commit per bug</b>, each touching a single file in <code>src/</code>. If one fix causes trouble, the team can then revert just that one.<br><br>Do not edit <code>cham.sh</code>. The checker tries other numbers too, so do not hard-code results.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Chiều nay cả nhóm trình bày cửa hàng, mà <code>bash cham.sh</code> còn đỏ. An đi vắng, để lại kho Git này cho bạn. Mã có <b>ba lỗi ở ba tệp</b> trong <code>src/</code>:<br>- <code>src/gia.sh</code> tính tiền sau giảm giá.<br>- <code>src/cong.sh</code> chọn cổng để chạy.<br>- <code>src/don.sh</code> tạo đơn, dạng JSON.<br><br>Đọc báo cáo, sửa cho mọi dòng xanh, và chốt <b>mỗi lỗi một commit</b>, mỗi commit chỉ đụng một tệp trong <code>src/</code>. Nhờ vậy nếu một chỗ sửa gây chuyện, nhóm lùi đúng chỗ đó.<br><br>Không sửa <code>cham.sh</code>. Máy chấm còn thử thêm số khác, nên đừng viết chết kết quả.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Fix and test one file at a time.|||Sửa từng tệp một, theo vòng: `bash cham.sh`, đọc một dòng `DO`, sửa, chạy lại, `git diff`, `git commit`. Đừng sửa cả ba rồi mới commit.",
+        "Check discount arithmetic, port precedence and JSON value types separately.|||`gia.sh`: giảm giá thì phải lấy `100 - phan_tram`. `cong.sh`: `${CONG:-21510}` nghĩa là \"dùng CONG nếu có, không thì 21510\". `don.sh`: số trong JSON không nằm trong ngoặc kép, nên dùng `--argjson` cho nó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-198-final-lab-three-bugs-three-commits.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir src\ncat > src/gia.sh <<'EOF'\n#!/usr/bin/env bash\n# dung: bash src/gia.sh <tien> <phan tram giam>\necho $(($1 * (100 + $2) / 100))\nEOF\ncat > src/cong.sh <<'EOF'\n#!/usr/bin/env bash\n# In ra cong se chay. Muon doi thi dat bien CONG.\nCONG=21510\necho \"$CONG\"\nEOF\ncat > src/don.sh <<'EOF'\n#!/usr/bin/env bash\n# dung: bash src/don.sh <ten mon> <so luong>\njq -n -c --arg mon \"$1\" --arg so \"$2\" '{mon: $mon, so_luong: $so}'\nEOF\ncat > cham.sh <<'EOF'\n#!/usr/bin/env bash\ndo=0\nthu() { if [ \"$2\" = \"$3\" ]; then echo \"xanh  $1\"; else echo \"DO    $1: mong [$2], thuc te [$3]\"; do=$((do + 1)); fi; }\nthu \"giam 10 phan tram cua 200000\" 180000 \"$(bash src/gia.sh 200000 10)\"\nthu \"khong giam\" 50000 \"$(bash src/gia.sh 50000 0)\"\nthu \"cong mac dinh\" 21510 \"$(env -u CONG bash src/cong.sh)\"\nthu \"doi cong bang bien CONG\" 4000 \"$(CONG=4000 bash src/cong.sh)\"\nthu \"don la JSON, so luong la so\" '{\"mon\":\"Banh mi\",\"so_luong\":2}' \"$(bash src/don.sh 'Banh mi' 2)\"\necho \"con $do dong do\"\n[ \"$do\" = 0 ]\nEOF\ngit init -q -b main .\ngit config user.name \"An\"\ngit config user.email \"an@vi-du.example\"\ngit config commit.gpgsign false\ngit add . && git commit -q -m \"ban cua An\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-198-final-lab-three-bugs-three-commits.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\ngoc=$(git rev-list --max-parents=0 HEAD)\nif ! git diff --quiet \"$goc\" -- cham.sh; then echo \"cham.sh đã bị sửa. Hãy sửa mã trong src/.\"; exit 1; fi\nif ! bash cham.sh > /dev/null 2>&1; then echo \"bash cham.sh vẫn còn dòng DO.\"; exit 1; fi\nif [ \"$(bash src/gia.sh 80000 25)\" != 60000 ] || [ \"$(bash src/gia.sh 80000 100)\" != 0 ]; then echo \"src/gia.sh đúng với cham.sh nhưng sai với số khác.\"; exit 1; fi\nif [ \"$(CONG=5005 bash src/cong.sh)\" != 5005 ]; then echo \"src/cong.sh chưa nhận mọi giá trị của biến CONG.\"; exit 1; fi\nif [ \"$(bash src/don.sh 'Tra \"da\"' 7 | jq -r '.mon, (.so_luong + 1)' 2>/dev/null)\" != 'Tra \"da\"\n8' ]; then echo \"src/don.sh sai khi tên món có dấu ngoặc kép.\"; exit 1; fi\nif ! git diff --quiet HEAD -- src; then echo \"Còn phần sửa trong src/ chưa commit.\"; exit 1; fi\nfor f in src/gia.sh src/cong.sh src/don.sh; do\n  rieng=0\n  for c in $(git rev-list \"$goc\"..HEAD); do\n    if [ \"$(git diff-tree --no-commit-id --name-only -r \"$c\")\" = \"$f\" ]; then rieng=1; fi\n  done\n  if [ $rieng = 0 ]; then echo \"Chưa có commit nào chỉ chứa phần sửa của $f. Mỗi lỗi cần một commit riêng.\"; exit 1; fi\ndone\nfor c in $(git rev-list \"$goc\"..HEAD); do\n  if [ \"$(git diff-tree --no-commit-id --name-only -r \"$c\" | grep -c '^src/')\" -gt 1 ]; then echo \"Có một commit sửa nhiều tệp trong src/ cùng lúc.\"; exit 1; fi\ndone\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Mỗi lỗi: sửa, rồi commit đúng một tệp\nsed 's/100 + /100 - /' src/gia.sh > tam && mv tam src/gia.sh\ngit commit -q -m \"gia: giam gia phai tru di\" src/gia.sh\nsed 's/^CONG=21510$/CONG=${CONG:-21510}/' src/cong.sh > tam && mv tam src/cong.sh\ngit commit -q -m \"cong: nhan bien CONG tu ben ngoai\" src/cong.sh\nsed 's/--arg so/--argjson so/' src/don.sh > tam && mv tam src/don.sh\ngit commit -q -m \"don: so luong la so trong JSON\" src/don.sh\nbash cham.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each change addresses a distinct failure. Small verified changes make later review and reversal easier.</p><pre>sed 's/100 + /100 - /' src/gia.sh &gt; tam &amp;&amp; mv tam src/gia.sh\ngit commit -q -m \"gia: giam gia phai tru di\" src/gia.sh\nsed 's/^CONG=21510$/CONG=${CONG:-21510}/' src/cong.sh &gt; tam &amp;&amp; mv tam src/cong.sh\ngit commit -q -m \"cong: nhan bien CONG tu ben ngoai\" src/cong.sh\nsed 's/--arg so/--argjson so/' src/don.sh &gt; tam &amp;&amp; mv tam src/don.sh\ngit commit -q -m \"don: so luong la so trong JSON\" src/don.sh\nbash cham.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Đây là cả vòng làm việc thu nhỏ: báo cáo đỏ, tìm đúng tệp, sửa một chỗ, chạy lại, chốt một commit. Chia nhỏ như vậy thì <code>git revert</code> lùi được đúng một chỗ sửa mà không kéo theo hai chỗ kia. Lỗi thứ ba hay gặp ngoài đời: nhìn bằng mắt thấy số 2, nhưng máy phân biệt <code>2</code> với <code>\"2\"</code>.</p><pre># Mỗi lỗi: sửa, rồi commit đúng một tệp\nsed 's/100 + /100 - /' src/gia.sh &gt; tam &amp;&amp; mv tam src/gia.sh\ngit commit -q -m \"gia: giam gia phai tru di\" src/gia.sh\nsed 's/^CONG=21510$/CONG=${CONG:-21510}/' src/cong.sh &gt; tam &amp;&amp; mv tam src/cong.sh\ngit commit -q -m \"cong: nhan bien CONG tu ben ngoai\" src/cong.sh\nsed 's/--arg so/--argjson so/' src/don.sh &gt; tam &amp;&amp; mv tam src/don.sh\ngit commit -q -m \"don: so luong la so trong JSON\" src/don.sh\nbash cham.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

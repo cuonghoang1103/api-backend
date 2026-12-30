@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-8-4-tuy-bien-shell",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-8-4-tuy-bien-shell"
+  },
+  "exercises": [
+    {
+      "title": "Linux 8.4 Alias expansion timing",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "shopt",
+        "alias",
+        "echo",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-8-4-tuy-bien-shell"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>shopt -s expand_aliases\nalias chao='echo Xin chao'; { chao; } 2&gt;/dev/null || echo \"KHONG_THAY\"\nchao</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>shopt -s expand_aliases\nalias chao='echo Xin chao'; { chao; } 2&gt;/dev/null || echo \"KHONG_THAY\"\nchao</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 8.4 Alias expansion timing\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below enables alias expansion in a script, then defines and calls the chao alias. What is printed?Đoạn lệnh sau bật mở rộng bí danh trong script rồi định nghĩa và gọi bí danh chao. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nKHONG_THAY\nXin chao\n\nBash reads the entire line before executing the alias definition. Expansion begins on the following line.\n\nBash đọc và khai triển bí danh cho cả dòng trước khi thực thi bất kỳ lệnh nào trên dòng đó. Ở dòng 2, lúc bash phân tích `{ chao; }`, lệnh `alias chao=...` vẫn chưa chạy nên `chao` không tìm thấy và in `KHONG_THAY`. Sang dòng 3, bí danh đã có hiệu lực nên in `Xin chao`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>KHONG_THAY\nXin chao</pre><p>Bash reads the entire line before executing the alias definition. Expansion begins on the following line.</p>",
+      "solutionExplanationHtmlVi": "<pre>KHONG_THAY\nXin chao</pre><p>Bash đọc và khai triển bí danh cho cả dòng trước khi thực thi bất kỳ lệnh nào trên dòng đó. Ở dòng 2, lúc bash phân tích <code>{ chao; }</code>, lệnh <code>alias chao=...</code> vẫn chưa chạy nên <code>chao</code> không tìm thấy và in <code>KHONG_THAY</code>. Sang dòng 3, bí danh đã có hiệu lực nên in <code>Xin chao</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below enables alias expansion in a script, then defines and calls the <code>chao</code> alias. What is printed?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau bật mở rộng bí danh trong script rồi định nghĩa và gọi bí danh <code>chao</code>. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>KHONG_THAY\nKHONG_THAY</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>Xin chao\nXin chao</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>Xin chao\nKHONG_THAY</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>KHONG_THAY\nXin chao</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Bash reads the entire line before executing the alias definition. Expansion begins on the following line.</p><p><i>VI: Bash đọc và khai triển bí danh cho cả dòng trước khi thực thi bất kỳ lệnh nào trên dòng đó. Ở dòng 2, lúc bash phân tích <code>{ chao; }</code>, lệnh <code>alias chao=...</code> vẫn chưa chạy nên <code>chao</code> không tìm thấy và in <code>KHONG_THAY</code>. Sang dòng 3, bí danh đã có hiệu lực nên in <code>Xin chao</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 8.4 Bypass an alias for a single command call",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "mv",
+        "sed",
+        "ls",
+        "bash"
+      ],
+      "prerequisites": [
+        "lnx-8-4-tuy-bien-shell"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains an <code>anh/</code> folder with 3 image files and a script <code>liet-ke.sh</code>. A colleague defined an alias that shadows <code>ls</code> inside <code>liet-ke.sh</code>, causing <code>ls anh &gt; ket-qua.txt</code> to record the alias message instead of the actual image filenames.<br><br>Requirements:<br>- Edit the <code>ls</code> invocation line in <code>liet-ke.sh</code> to <b>bypass the alias for that single call</b> (keep the <code>alias ls=...</code> definition intact and do not use <code>unalias</code>).<br>- Run <code>bash liet-ke.sh</code> so <code>ket-qua.txt</code> contains the 3 filenames from <code>anh/</code>, one per line.<br><br>Example <code>ket-qua.txt</code>:</p><pre>bien.jpg\nnui.jpg\npho.jpg</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục hiện tại có thư mục <code>anh/</code> chứa 3 tệp ảnh và tệp <code>liet-ke.sh</code>. Đồng nghiệp đã thêm một bí danh (alias) che khuất lệnh <code>ls</code> bên trong <code>liet-ke.sh</code>, khiến lệnh <code>ls anh &gt; ket-qua.txt</code> ghi nhầm thông báo của bí danh thay vì danh sách ảnh thật.<br><br>Yêu cầu:<br>- Sửa dòng gọi <code>ls</code> trong <code>liet-ke.sh</code> để <b>bỏ qua bí danh cho đúng một lần gọi đó</b> (không xoá dòng <code>alias ls=...</code> và không dùng <code>unalias</code>).<br>- Chạy <code>bash liet-ke.sh</code> để tạo tệp <code>ket-qua.txt</code> chứa đúng 3 tên tệp trong <code>anh/</code>, mỗi tệp một dòng.<br><br>Ví dụ nội dung <code>ket-qua.txt</code>:</p><pre>bien.jpg\nnui.jpg\npho.jpg</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the alias in the script.|||Trong bash, bạn có thể thêm từ khoá `command` hoặc dấu gạch chéo ngược `\\` ngay trước tên lệnh để bỏ qua bí danh cho đúng lần gọi đó.",
+        "Use command before the single ls call.|||Đổi dòng `ls anh > ket-qua.txt` trong `liet-ke.sh` thành `command ls anh > ket-qua.txt` (hoặc `\\ls anh > ket-qua.txt`), rồi chạy `bash liet-ke.sh`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-84-bypass-an-alias-for-a-single-command.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p anh\n: > anh/bien.jpg\n: > anh/nui.jpg\n: > anh/pho.jpg\n\ncat <<'EOF' > liet-ke.sh\n#!/usr/bin/env bash\nshopt -s expand_aliases\nalias ls='echo \"[alias] ls da bi che\"'\nls anh > ket-qua.txt\nEOF\nchmod +x liet-ke.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-84-bypass-an-alias-for-a-single-command.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/usr/bin/env bash\nerr=0\n\nif [ ! -f liet-ke.sh ]; then\n  echo \"Thiếu tệp liet-ke.sh.\"\n  exit 1\nfi\n\nif ! bash -n liet-ke.sh 2>/dev/null; then\n  echo \"Tệp liet-ke.sh có lỗi cú pháp bash.\"\n  exit 1\nfi\n\nif ! grep -q '^[[:space:]]*alias ls=' liet-ke.sh; then\n  echo \"Bạn đã xoá hoặc đổi mất dòng định nghĩa alias ls trong liet-ke.sh.\"\n  err=1\nfi\n\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt; hãy chạy lại liet-ke.sh sau khi sửa.\"\n  err=1\nelse\n  expected=$(printf 'bien.jpg\\nnui.jpg\\npho.jpg')\n  actual=$(sort ket-qua.txt)\n  if [ \"$actual\" != \"$expected\" ]; then\n    echo \"Nội dung ket-qua.txt chưa khớp danh sách 3 tệp trong thư mục anh/.\"\n    err=1\n  fi\nfi\n\nmkdir -p .kiem_tmp\ntrap 'rm -rf .kiem_tmp' EXIT\ncp liet-ke.sh .kiem_tmp/\ncp -R anh .kiem_tmp/\n\nrc=0\n(\n  cd .kiem_tmp || exit 1\n  bash --norc -c '\n    . ./liet-ke.sh\n    alias ls >/dev/null 2>&1 || exit 2\n    expected=$(printf \"bien.jpg\\nnui.jpg\\npho.jpg\")\n    actual=$(sort ket-qua.txt 2>/dev/null)\n    [ \"$actual\" = \"$expected\" ] || exit 3\n  '\n) || rc=$?\n\nif [ \"$rc\" -ne 0 ]; then\n  if [ \"$rc\" -eq 2 ]; then\n    echo \"Bí danh ls đã bị gỡ sau khi chạy liet-ke.sh; cần giữ nguyên bí danh và chỉ bỏ qua cho một lần gọi.\"\n  else\n    echo \"Khi chạy lại liet-ke.sh trong môi trường sạch, ket-qua.txt chưa đúng.\"\n  fi\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng tệp tạm rồi mv thay cho sed -i để chạy được trên cả macOS (BSD) và Linux (GNU)\nsed 's/^ls anh/command ls anh/' liet-ke.sh > liet-ke.sh.tmp && mv liet-ke.sh.tmp liet-ke.sh\n# Chạy script để ghi danh sách ảnh thật vào ket-qua.txt\nbash liet-ke.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The command prefix bypasses alias expansion for that invocation while preserving the alias elsewhere.</p><pre>sed 's/^ls anh/command ls anh/' liet-ke.sh &gt; liet-ke.sh.tmp &amp;&amp; mv liet-ke.sh.tmp liet-ke.sh\nbash liet-ke.sh</pre>",
+      "solutionExplanationHtmlVi": "<p><code>command ls</code> (hoặc <code>\\ls</code>) yêu cầu bash bỏ qua bí danh <code>ls</code> đúng một lần mà không gỡ định nghĩa <code>alias ls</code> khỏi shell. Lỗi thường gặp là xoá hẳn dòng <code>alias</code> hoặc dùng <code>unalias ls</code>, làm mất bí danh cho các lệnh về sau.</p><pre># Dùng tệp tạm rồi mv thay cho sed -i để chạy được trên cả macOS (BSD) và Linux (GNU)\nsed 's/^ls anh/command ls anh/' liet-ke.sh &gt; liet-ke.sh.tmp &amp;&amp; mv liet-ke.sh.tmp liet-ke.sh\n# Chạy script để ghi danh sách ảnh thật vào ket-qua.txt\nbash liet-ke.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 8.4 Arguments in an alias",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "shopt",
+        "set",
+        "alias",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-8-4-tuy-bien-shell"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>shopt -s expand_aliases\nset --\nalias boc='printf \"[%s]-[%s]\\n\" \"$1\"'\nboc anh-01</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>shopt -s expand_aliases\nset --\nalias boc='printf \"[%s]-[%s]\\n\" \"$1\"'\nboc anh-01</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 8.4 Arguments in an alias\n\nAnswer in the answer panel (no code needed).\n\n1. The alias boc is written with $1 in the middle. What does this snippet print?Bí danh boc được viết với $1 ở giữa. Khi chạy đoạn lệnh sau, màn hình in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n[]-[anh-01]\n\nThe alias uses the shell’s empty first parameter. The appended argument becomes the second value passed to printf.\n\nBí danh chỉ thay chữ ở đầu lệnh chứ không phải hàm nhận tham số: `boc anh-01` được thay thành `printf \"[%s]-[%s]\\n\" \"$1\" anh-01`. Vì `set --` đã làm rỗng `$1`, tham số đầu là chuỗi rỗng còn `anh-01` rơi xuống cuối, nên kết quả là `[]-[anh-01]`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>[]-[anh-01]</pre><p>The alias uses the shell’s empty first parameter. The appended argument becomes the second value passed to printf.</p>",
+      "solutionExplanationHtmlVi": "<pre>[]-[anh-01]</pre><p>Bí danh chỉ thay chữ ở đầu lệnh chứ không phải hàm nhận tham số: <code>boc anh-01</code> được thay thành <code>printf \"[%s]-[%s]\\n\" \"$1\" anh-01</code>. Vì <code>set --</code> đã làm rỗng <code>$1</code>, tham số đầu là chuỗi rỗng còn <code>anh-01</code> rơi xuống cuối, nên kết quả là <code>[]-[anh-01]</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The alias <code>boc</code> is written with <code>$1</code> in the middle. What does this snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bí danh <code>boc</code> được viết với <code>$1</code> ở giữa. Khi chạy đoạn lệnh sau, màn hình in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>[anh-01]-[]</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>[$1]-[anh-01]</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>[anh-01]-[anh-01]</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>[]-[anh-01]</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The alias uses the shell’s empty first parameter. The appended argument becomes the second value passed to printf.</p><p><i>VI: Bí danh chỉ thay chữ ở đầu lệnh chứ không phải hàm nhận tham số: <code>boc anh-01</code> được thay thành <code>printf \"[%s]-[%s]\\n\" \"$1\" anh-01</code>. Vì <code>set --</code> đã làm rỗng <code>$1</code>, tham số đầu là chuỗi rỗng còn <code>anh-01</code> rơi xuống cuối, nên kết quả là <code>[]-[anh-01]</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 8.4 Configure Readline ergonomics in inputrc",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "set",
+        "cat",
+        "conditions",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-8-4-tuy-bien-shell"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>While working on the LabFlow team project, you frequently repeat long commands and use Tab completion.<br><br>Create a file named <code>inputrc</code> (simulating <code>~/.inputrc</code>) in the current directory containing all 4 Readline settings below:<br>1. Enable case-insensitive completion (<code>completion-ignore-case</code>).<br>2. Show all matches immediately when completion is ambiguous (<code>show-all-if-ambiguous</code>).<br>3. Bind the Up arrow key (<code>\"\\e[A\"</code>) to search history backward by prefix (<code>history-search-backward</code>).<br>4. Bind the Down arrow key (<code>\"\\e[B\"</code>) to search history forward by prefix (<code>history-search-forward</code>).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Khi làm đồ án nhóm LabFlow, bạn thường xuyên gõ lại các lệnh dài và hoàn thành tên tệp bằng phím Tab.<br><br>Hãy tạo tệp <code>inputrc</code> (mô phỏng <code>~/.inputrc</code>) ngay trong thư mục hiện tại với đủ 4 thiết lập Readline sau:<br>1. Bật hoàn thành tên không phân biệt chữ hoa, chữ thường (<code>completion-ignore-case</code>).<br>2. Bật hiển thị ngay mọi gợi ý khi có nhiều lựa chọn trùng tiền tố (<code>show-all-if-ambiguous</code>).<br>3. Gán phím mũi tên Lên (<code>\"\\e[A\"</code>) để tìm ngược lịch sử theo phần tiền tố đã gõ (<code>history-search-backward</code>).<br>4. Gán phím mũi tên Xuống (<code>\"\\e[B\"</code>) để tìm xuôi lịch sử theo phần tiền tố đã gõ (<code>history-search-forward</code>).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use Readline settings for completion.|||Trong tệp Readline (`inputrc`), các tuỳ chọn bật/tắt viết theo cú pháp `set <ten-tuy-chon> on`.",
+        "Bind the arrow sequences to history searches.|||Phím tắt viết theo cú pháp `\"<mã-phím>\": <tên-lệnh-readline>`, nhớ bọc `\\e[A` và `\\e[B` trong dấu nháy kép."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-84-configure-readline-ergonomics-in-inp.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\n# Thư mục trống sẵn sàng để tạo tệp inputrc\n:\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-84-configure-readline-ergonomics-in-inp.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/usr/bin/env bash\nerr=0\n\nif [ ! -f inputrc ]; then\n  echo \"Chưa tìm thấy tệp inputrc trong thư mục hiện tại.\"\n  exit 1\nfi\n\nif ! grep -Eiq '^[[:space:]]*set[[:space:]]+completion-ignore-case[[:space:]]+on[[:space:]]*(#.*)?$' inputrc; then\n  echo \"Thiếu hoặc viết sai thiết lập hoàn thành không phân biệt hoa thường.\"\n  err=1\nfi\n\nif ! grep -Eiq '^[[:space:]]*set[[:space:]]+show-all-if-ambiguous[[:space:]]+on[[:space:]]*(#.*)?$' inputrc; then\n  echo \"Thiếu hoặc viết sai thiết lập hiển thị ngay toàn bộ gợi ý khi trùng tiền tố.\"\n  err=1\nfi\n\nif ! grep -Eq '^[[:space:]]*\"(\\\\[eE]|\\\\033)\\[A\"[[:space:]]*:[[:space:]]*history-search-backward[[:space:]]*(#.*)?$' inputrc; then\n  echo \"Thiếu hoặc viết sai gán phím mũi tên Lên tìm ngược lịch sử theo tiền tố.\"\n  err=1\nfi\n\nif ! grep -Eq '^[[:space:]]*\"(\\\\[eE]|\\\\033)\\[B\"[[:space:]]*:[[:space:]]*history-search-forward[[:space:]]*(#.*)?$' inputrc; then\n  echo \"Thiếu hoặc viết sai gán phím mũi tên Xuống tìm xuôi lịch sử theo tiền tố.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo tệp inputrc với 2 tuỳ chọn set và 2 phím tắt lọc lịch sử theo tiền tố\ncat <<'EOF' > inputrc\nset completion-ignore-case on\nset show-all-if-ambiguous on\n\"\\e[A\": history-search-backward\n\"\\e[B\": history-search-forward\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Readline handles completion and key bindings. Prefix searches recall commands matching the current input.</p><pre>cat &lt;&lt;'EOF' &gt; inputrc\nset completion-ignore-case on\nset show-all-if-ambiguous on\n\"\\e[A\": history-search-backward\n\"\\e[B\": history-search-forward\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Readline đòi từ khoá <code>set</code> trước tên biến cấu hình (<code>set completion-ignore-case on</code>) và đòi dấu nháy kép bọc chuỗi thoát phím (<code>\"\\e[A\"</code>). Khi đặt ở <code>~/.inputrc</code>, cấu hình này tự áp dụng cho cả bash, <code>psql</code>, <code>python3</code> và mọi công cụ dùng thư viện Readline.</p><pre># Tạo tệp inputrc với 2 tuỳ chọn set và 2 phím tắt lọc lịch sử theo tiền tố\ncat &lt;&lt;'EOF' &gt; inputrc\nset completion-ignore-case on\nset show-all-if-ambiguous on\n\"\\e[A\": history-search-backward\n\"\\e[B\": history-search-forward\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 8.4 Bypassing an alias",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "shopt",
+        "alias",
+        "echo",
+        "command"
+      ],
+      "prerequisites": [
+        "lnx-8-4-tuy-bien-shell"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>shopt -s expand_aliases\nalias echo='printf \"BI_CHE:%s\\n\"'\necho mot\n\\echo hai\ncommand echo ba</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>shopt -s expand_aliases\nalias echo='printf \"BI_CHE:%s\\n\"'\necho mot\n\\echo hai\ncommand echo ba</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 8.4 Bypassing an alias\n\nAnswer in the answer panel (no code needed).\n\n1. The echo command is shadowed by an alias and then invoked in 3 different ways. What is printed?Lệnh echo bị che bởi một bí danh, sau đó được gọi theo 3 cách khác nhau. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nBI_CHE:mot\nhai\nba\n\nThe escaped name and the command prefix both prevent alias expansion.\n\nDòng `echo mot` dùng bí danh nên in `BI_CHE:mot`. Cả `\\echo` (thêm gạch chéo ngược) lẫn `command echo` đều bỏ qua bí danh cho đúng một lần gọi đó và chạy lệnh `echo` thật, nên hai dòng sau lần lượt in `hai` và `ba`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>BI_CHE:mot\nhai\nba</pre><p>The escaped name and the command prefix both prevent alias expansion.</p>",
+      "solutionExplanationHtmlVi": "<pre>BI_CHE:mot\nhai\nba</pre><p>Dòng <code>echo mot</code> dùng bí danh nên in <code>BI_CHE:mot</code>. Cả <code>\\echo</code> (thêm gạch chéo ngược) lẫn <code>command echo</code> đều bỏ qua bí danh cho đúng một lần gọi đó và chạy lệnh <code>echo</code> thật, nên hai dòng sau lần lượt in <code>hai</code> và <code>ba</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The <code>echo</code> command is shadowed by an alias and then invoked in 3 different ways. What is printed?</p><p style=\"opacity:.75;font-size:.92em\"><i>Lệnh <code>echo</code> bị che bởi một bí danh, sau đó được gọi theo 3 cách khác nhau. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>BI_CHE:mot\n\\echo hai\nba</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>BI_CHE:mot\nBI_CHE:hai\nba</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>BI_CHE:mot\nhai\nba</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>BI_CHE:mot\nhai\nBI_CHE:ba</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The escaped name and the command prefix both prevent alias expansion.</p><p><i>VI: Dòng <code>echo mot</code> dùng bí danh nên in <code>BI_CHE:mot</code>. Cả <code>\\echo</code> (thêm gạch chéo ngược) lẫn <code>command echo</code> đều bỏ qua bí danh cho đúng một lần gọi đó và chạy lệnh <code>echo</code> thật, nên hai dòng sau lần lượt in <code>hai</code> và <code>ba</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 8.4 Convert broken aliases into mkcd and extract functions",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "alias",
+        "echo",
+        "mkdir"
+      ],
+      "prerequisites": [
+        "lnx-8-4-tuy-bien-shell"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains a <code>don-hang/</code> folder with compressed order logs (<code>thang-01.tar.gz</code>, <code>thang-02.tgz</code>, <code>ghi-chu.txt.gz</code>, <code>la.bin</code>) and a file <code>loi-tat.sh</code> containing 3 broken or risky aliases.<br><br>Rewrite <code>loi-tat.sh</code> so that sourcing it (<code>source loi-tat.sh</code>), even in a shell where old aliases of the same names already exist, meets all 4 requirements:<br>1. Remove <code>alias rm='rm -i'</code> (do not shadow the real <code>rm</code>) and define a differently named safety alias <code>alias rmi='rm -i'</code>.<br>2. Before defining the functions, remove any existing aliases (<code>unalias mkcd 2&gt;/dev/null || true</code> and <code>unalias extract 2&gt;/dev/null || true</code>) to avoid a syntax error on name collision.<br>3. Define function <code>mkcd</code>: create a directory (including parents with <code>-p</code>) and <code>cd</code> into it, handling names with spaces; if no argument is given, print an error to stderr and <code>return 1</code>.<br>4. Define function <code>extract</code>: if the argument is missing or the file does not exist, print an error to stderr and <code>return 1</code>; use <code>case</code> to extract <code>*.tar.gz</code> and <code>*.tgz</code> (with <code>tar -xzf</code>) and <code>*.gz</code> (with <code>gunzip</code>); for unsupported formats, print an error to stderr and <code>return 1</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục hiện tại có thư mục <code>don-hang/</code> chứa các tệp nén log đơn hàng (<code>thang-01.tar.gz</code>, <code>thang-02.tgz</code>, <code>ghi-chu.txt.gz</code>, <code>la.bin</code>) và tệp <code>loi-tat.sh</code> có sẵn 3 bí danh bị lỗi hoặc gây rủi ro.<br><br>Hãy sửa lại tệp <code>loi-tat.sh</code> sao cho khi nạp bằng <code>source loi-tat.sh</code> (kể cả trong shell đang có sẵn bí danh cũ trùng tên) sẽ đáp ứng đủ 4 yêu cầu:<br>1. Bỏ <code>alias rm='rm -i'</code> (không che khuất lệnh <code>rm</code> thật) và đặt bí danh an toàn mang tên khác là <code>alias rmi='rm -i'</code>.<br>2. Trước khi định nghĩa hàm, gỡ bí danh cũ nếu có (<code>unalias mkcd 2&gt;/dev/null || true</code> và <code>unalias extract 2&gt;/dev/null || true</code>) để tránh lỗi cú pháp khi trùng tên.<br>3. Định nghĩa hàm <code>mkcd</code>: tạo thư mục (kể cả thư mục cha với <code>-p</code>) rồi <code>cd</code> vào đó, hoạt động đúng với tên có dấu cách; nếu thiếu tham số thì in thông báo lỗi ra stderr và <code>return 1</code>.<br>4. Định nghĩa hàm <code>extract</code>: nếu thiếu tham số hoặc tệp không tồn tại thì in lỗi ra stderr và <code>return 1</code>; dùng <code>case</code> giải nén đúng cho <code>*.tar.gz</code> và <code>*.tgz</code> (bằng <code>tar -xzf</code>), và <code>*.gz</code> (bằng <code>gunzip</code>); gặp định dạng khác thì in lỗi ra stderr và <code>return 1</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Replace aliases that need arguments with functions.|||Bí danh chỉ thay chữ ở đầu lệnh và không nhận `$1` ở giữa. Khi viết hàm, nhớ bọc `\"$1\"` trong nháy kép và dùng `--` trước `\"$1\"` với `mkdir` và `cd`.",
+        "Quote the directory and archive names.|||Trong `case \"$1\" in`, đặt nhánh `*.tar.gz|*.tgz)` trước nhánh `*.gz)` để tệp `.tar.gz` không bị rơi nhầm vào nhánh `.gz`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-84-convert-broken-aliases-into-mkcd-and.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p don-hang .tao_nen\nprintf 'DH001,120000\\n' > .tao_nen/don-01.txt\nprintf 'DH002,250000\\n' > .tao_nen/don-02.txt\ntar -czf don-hang/thang-01.tar.gz -C .tao_nen don-01.txt\ntar -czf don-hang/thang-02.tgz -C .tao_nen don-02.txt\nprintf 'Ghi chu thang 3\\n' > don-hang/ghi-chu.txt\ngzip don-hang/ghi-chu.txt\nprintf 'du lieu khong nen\\n' > don-hang/la.bin\nrm -rf .tao_nen\n\ncat <<'EOF' > loi-tat.sh\n# Cấu hình cũ bị lỗi từ đồng nghiệp:\nalias rm='rm -i'\nalias mkcd='mkdir -p $1 && cd $1'\nalias extract='tar -xzf $1'\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-84-convert-broken-aliases-into-mkcd-and.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/usr/bin/env bash\nerr=0\n\nif [ ! -f loi-tat.sh ]; then\n  echo \"Thiếu tệp loi-tat.sh.\"\n  exit 1\nfi\n\nif ! bash -n loi-tat.sh 2>/dev/null; then\n  echo \"Tệp loi-tat.sh có lỗi cú pháp bash.\"\n  exit 1\nfi\n\n# 1. Kiểm tra nạp được ngay cả khi shell đang có sẵn alias trùng tên\nif ! bash --norc -c '\n  shopt -s expand_aliases\n  alias mkcd=\"echo cu\"\n  alias extract=\"echo cu\"\n  . ./loi-tat.sh\n' >/dev/null 2>&1; then\n  echo \"Nạp loi-tat.sh bị lỗi khi shell đã có sẵn bí danh mkcd hoặc extract (quên gỡ bí danh trước khi định nghĩa hàm).\"\n  err=1\nfi\n\n# 2. Kiểm tra alias rmi có mặt và rm không bị che khuất\nrc=0\nbash --norc -c '\n  shopt -s expand_aliases\n  . ./loi-tat.sh\n  alias rmi 2>/dev/null | grep -q \"rm -i\" || exit 2\n  if alias rm >/dev/null 2>&1; then\n    exit 3\n  fi\n' || rc=$?\n\nif [ \"$rc\" -eq 2 ]; then\n  echo \"Chưa định nghĩa bí danh an toàn rmi cho lệnh rm -i.\"\n  err=1\nelif [ \"$rc\" -eq 3 ]; then\n  echo \"Không được che khuất lệnh rm gốc bằng alias rm.\"\n  err=1\nelif [ \"$rc\" -ne 0 ]; then\n  echo \"Không thể nạp loi-tat.sh để kiểm tra bí danh.\"\n  err=1\nfi\n\nmkdir -p .kiem_tmp\ntrap 'rm -rf .kiem_tmp' EXIT\n\n# 3. Kiểm tra hàm mkcd với ca thường, tên có dấu cách và thiếu tham số\nrc=0\nbash --norc -c '\n  . ./loi-tat.sh\n  goc=$(pwd)\n  mkcd \".kiem_tmp/don-hang/thang-04\" || exit 2\n  [ \"$(pwd)\" = \"$goc/.kiem_tmp/don-hang/thang-04\" ] || exit 2\n  cd \"$goc\" || exit 1\n  mkcd \".kiem_tmp/don hang co dau cach/con\" || exit 3\n  [ \"$(pwd)\" = \"$goc/.kiem_tmp/don hang co dau cach/con\" ] || exit 3\n  cd \"$goc\" || exit 1\n  if mkcd 2>/dev/null; then\n    exit 4\n  fi\n' || rc=$?\n\nif [ \"$rc\" -eq 2 ]; then\n  echo \"Hàm mkcd chưa tạo được thư mục lồng nhau và cd vào đó.\"\n  err=1\nelif [ \"$rc\" -eq 3 ]; then\n  echo \"Hàm mkcd bị lỗi khi tên thư mục có dấu cách (thiếu nháy kép quanh tham số).\"\n  err=1\nelif [ \"$rc\" -eq 4 ]; then\n  echo \"Hàm mkcd cần trả mã thoát khác 0 khi thiếu tham số.\"\n  err=1\nelif [ \"$rc\" -ne 0 ]; then\n  echo \"Kiểm tra hàm mkcd thất bại.\"\n  err=1\nfi\n\n# 4. Kiểm tra hàm extract trên bản sao trong .kiem_tmp (giữ nguyên don-hang/)\nmkdir -p .kiem_tmp/ex1 .kiem_tmp/ex2 .kiem_tmp/ex3 .kiem_tmp/ex4\ncp don-hang/thang-01.tar.gz .kiem_tmp/ex1/\ncp don-hang/thang-02.tgz .kiem_tmp/ex2/\ncp don-hang/ghi-chu.txt.gz .kiem_tmp/ex3/\ncp don-hang/thang-01.tar.gz \".kiem_tmp/ex4/log thang 01.tar.gz\"\ncp don-hang/la.bin .kiem_tmp/\n\nrc=0\nbash --norc -c '\n  . ./loi-tat.sh\n  (cd .kiem_tmp/ex1 && extract thang-01.tar.gz && [ -f don-01.txt ]) || exit 2\n  (cd .kiem_tmp/ex2 && extract thang-02.tgz && [ -f don-02.txt ]) || exit 3\n  (cd .kiem_tmp/ex3 && extract ghi-chu.txt.gz && [ -f ghi-chu.txt ]) || exit 4\n  (cd .kiem_tmp/ex4 && extract \"log thang 01.tar.gz\" && [ -f don-01.txt ]) || exit 5\n  err_msg=$(extract .kiem_tmp/khong-ton-tai.tar.gz 2>&1 >/dev/null)\n  rc_miss=$?\n  [ \"$rc_miss\" -ne 0 ] && [ -n \"$err_msg\" ] || exit 6\n  err_bad=$(extract .kiem_tmp/la.bin 2>&1 >/dev/null)\n  rc_bad=$?\n  [ \"$rc_bad\" -ne 0 ] && [ -n \"$err_bad\" ] || exit 7\n' || rc=$?\n\ncase \"$rc\" in\n  0) ;;\n  2) echo \"Hàm extract chưa giải nén đúng tệp .tar.gz.\"; err=1 ;;\n  3) echo \"Hàm extract chưa giải nén đúng tệp .tgz.\"; err=1 ;;\n  4) echo \"Hàm extract chưa giải nén đúng tệp .gz.\"; err=1 ;;\n  5) echo \"Hàm extract bị lỗi khi tên tệp nén có dấu cách.\"; err=1 ;;\n  6) echo \"Hàm extract cần in lỗi ra stderr và trả mã thoát khác 0 khi tệp không tồn tại.\"; err=1 ;;\n  7) echo \"Hàm extract cần in lỗi ra stderr và trả mã thoát khác 0 với định dạng không hỗ trợ.\"; err=1 ;;\n  *) echo \"Kiểm tra hàm extract thất bại.\"; err=1 ;;\nesac\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng bí danh an toàn khác tên, gỡ bí danh cũ trước khi khai báo hàm, và bọc nháy kép quanh \"$1\"\ncat <<'EOF' > loi-tat.sh\nalias rmi='rm -i'\n\nunalias mkcd 2>/dev/null || true\nmkcd() {\n  if [ -z \"${1:-}\" ]; then\n    echo \"Thieu ten thu muc\" >&2\n    return 1\n  fi\n  mkdir -p -- \"$1\" && cd -- \"$1\"\n}\n\nunalias extract 2>/dev/null || true\nextract() {\n  if [ -z \"${1:-}\" ] || [ ! -f \"$1\" ]; then\n    echo \"Khong co tep: ${1:-}\" >&2\n    return 1\n  fi\n  case \"$1\" in\n    *.tar.gz|*.tgz) tar -xzf \"$1\" ;;\n    *.gz)           gunzip \"$1\" ;;\n    *)\n      echo \"Khong ro dinh dang: $1\" >&2\n      return 1\n      ;;\n  esac\n}\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Functions receive positional arguments. Aliases only substitute command text and cannot bind their own parameters.</p><pre>cat &lt;&lt;'EOF' &gt; loi-tat.sh\nalias rmi='rm -i'\n\nunalias mkcd 2&gt;/dev/null || true\nmkcd() {\n  if [ -z \"${1:-}\" ]; then\n    echo \"Thieu ten thu muc\" &gt;&amp;2\n    return 1\n  fi\n  mkdir -p -- \"$1\" &amp;&amp; cd -- \"$1\"\n}\n\nunalias extract 2&gt;/dev/null || true\nextract() {\n  if [ -z \"${1:-}\" ] || [ ! -f \"$1\" ]; then\n    echo \"Khong co tep: ${1:-}\" &gt;&amp;2\n    return 1\n  fi\n  case \"$1\" in\n    *.tar.gz|*.tgz) tar -xzf \"$1\" ;;\n    *.gz)           gunzip \"$1\" ;;\n    *)\n      echo \"Khong ro dinh dang: $1\" &gt;&amp;2\n      return 1\n      ;;\n  esac\n}\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi cần nhận tham số <code>$1</code> hoặc rẽ nhánh <code>case</code>, ta phải viết hàm thay vì bí danh. Gọi <code>unalias</code> trước định nghĩa hàm ngăn lỗi cú pháp nếu shell hiện tại đã có bí danh trùng tên. Đặt <code>*.tar.gz|*.tgz)</code> trước <code>*.gz)</code> đảm bảo tệp <code>.tar.gz</code> không bị khớp nhầm vào <code>gunzip</code>, còn đặt tên <code>rmi</code> giữ nguyên hành vi mặc định của lệnh <code>rm</code>.</p><pre># Dùng bí danh an toàn khác tên, gỡ bí danh cũ trước khi khai báo hàm, và bọc nháy kép quanh \"$1\"\ncat &lt;&lt;'EOF' &gt; loi-tat.sh\nalias rmi='rm -i'\n\nunalias mkcd 2&gt;/dev/null || true\nmkcd() {\n  if [ -z \"${1:-}\" ]; then\n    echo \"Thieu ten thu muc\" &gt;&amp;2\n    return 1\n  fi\n  mkdir -p -- \"$1\" &amp;&amp; cd -- \"$1\"\n}\n\nunalias extract 2&gt;/dev/null || true\nextract() {\n  if [ -z \"${1:-}\" ] || [ ! -f \"$1\" ]; then\n    echo \"Khong co tep: ${1:-}\" &gt;&amp;2\n    return 1\n  fi\n  case \"$1\" in\n    *.tar.gz|*.tgz) tar -xzf \"$1\" ;;\n    *.gz)           gunzip \"$1\" ;;\n    *)\n      echo \"Khong ro dinh dang: $1\" &gt;&amp;2\n      return 1\n      ;;\n  esac\n}\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 8.4 Fix PS1 prompt wrapping and add a PRODUCTION warning banner",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "command substitution",
+        "parameter expansion",
+        "conditions"
+      ],
+      "prerequisites": [
+        "lnx-8-4-tuy-bien-shell"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The web server's <code>prompt-loi.sh</code> sets <code>PS1</code>, but has two bugs: ANSI colour codes are not wrapped in <code>\\[</code> and <code>\\]</code> (causing readline to miscount line width and break cursor positioning), and production hosts look identical to development machines.<br><br>Edit <code>prompt-loi.sh</code> (keeping <code>HOST_NAME=\"${HOST_NAME:-$(hostname)}\"</code> so different hostnames can be tested) to meet these requirements:<br>1. Use <code>case \"$HOST_NAME\" in</code> with two branches:<br>   - <code>*prod*</code>: set <code>PS1</code> containing <code>PRODUCTION</code> highlighted with ANSI colour codes (for example <code>\\e[41;97m</code> and <code>\\e[0m</code>), plus <code>\\u</code>, <code>\\h</code>, <code>\\w</code>, and <code>\\$</code>.<br>   - <code>*</code> (all other hosts): set <code>PS1</code> with ANSI colour codes, <code>\\u</code>, <code>\\h</code>, <code>\\w</code>, <code>\\$</code>, no <code>PRODUCTION</code>, and <code>${?#0}</code> to show the previous exit code only on failure.<br>2. Every ANSI colour escape (<code>\\e[...m</code> or <code>\\033[...m</code>) in <code>PS1</code> must be wrapped in <code>\\[</code> and <code>\\]</code>, while visible text such as <code>PRODUCTION</code> must stay outside <code>\\[</code> <code>\\]</code>.<br>3. Sourcing <code>prompt-loi.sh</code> must print nothing to stdout.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Tệp <code>prompt-loi.sh</code> của máy chủ web hiện đang cấu hình <code>PS1</code> nhưng có 2 vấn đề: thiếu <code>\\[</code> và <code>\\]</code> bọc các mã màu ANSI (làm readline đếm sai độ rộng dòng và lệch con trỏ) và chưa phân biệt máy chủ production với máy thường.<br><br>Hãy sửa tệp <code>prompt-loi.sh</code> (giữ dòng <code>HOST_NAME=\"${HOST_NAME:-$(hostname)}\"</code> để kiểm thử được nhiều tên máy) thoả mãn các yêu cầu sau:<br>1. Dùng <code>case \"$HOST_NAME\" in</code> chia hai nhánh:<br>   - Nhánh <code>*prod*</code>: đặt <code>PS1</code> chứa chữ <code>PRODUCTION</code> nổi bật bằng mã màu ANSI (ví dụ nền đỏ chữ trắng <code>\\e[41;97m</code> và tắt màu <code>\\e[0m</code>), cùng đủ các ký hiệu <code>\\u</code>, <code>\\h</code>, <code>\\w</code>, <code>\\$</code>.<br>   - Nhánh <code>*</code> (máy khác): đặt <code>PS1</code> có mã màu ANSI, có đủ <code>\\u</code>, <code>\\h</code>, <code>\\w</code>, <code>\\$</code>, không chứa chữ <code>PRODUCTION</code>, và có <code>${?#0}</code> để chỉ hiện mã thoát khi lệnh trước thất bại.<br>2. Mọi mã màu ANSI (<code>\\e[...m</code> hoặc <code>\\033[...m</code>) trong <code>PS1</code> ở cả hai nhánh phải được bọc trong <code>\\[</code> và <code>\\]</code>; ngược lại, các chữ hiển thị như <code>PRODUCTION</code> không được nằm trong <code>\\[</code> <code>\\]</code>.<br>3. Không in bất kỳ chữ nào ra stdout khi nạp <code>source prompt-loi.sh</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Mark nonprinting escape sequences in PS1.|||Mỗi đoạn mã màu mở và đóng màu đều cần bọc riêng trong `\\[` và `\\]`, ví dụ `\\[\\e[41;97m\\] PRODUCTION \\[\\e[0m\\]`.",
+        "Choose the warning banner from the hostname.|||Nhớ dùng dấu nháy đơn `'...'` khi gán `PS1` để `${?#0}` không bị khai triển sớm lúc nạp tệp, mà được đánh giá mỗi khi dấu nhắc hiện ra."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-84-fix-ps1-prompt-wrapping-and-add-a-pr.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > prompt-loi.sh\n# Đọc tên máy từ HOST_NAME nếu đã đặt sẵn, ngược lại lấy hostname thật\nHOST_NAME=\"${HOST_NAME:-$(hostname)}\"\nPS1='\\e[32m\\u@\\h\\e[0m:\\e[34m\\w\\e[0m\\$ '\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-84-fix-ps1-prompt-wrapping-and-add-a-pr.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/usr/bin/env bash\nerr=0\n\nif [ ! -f prompt-loi.sh ]; then\n  echo \"Thiếu tệp prompt-loi.sh.\"\n  exit 1\nfi\n\nif ! bash -n prompt-loi.sh 2>/dev/null; then\n  echo \"Tệp prompt-loi.sh có lỗi cú pháp bash.\"\n  exit 1\nfi\n\ncheck_ps1() {\n  local mode=\"$1\"\n  local host=\"$2\"\n  local out ps1_val\n\n  out=$(HOST_NAME=\"$host\" bash --norc -c 'PS1=\"\"; . ./prompt-loi.sh')\n  if [ -n \"$out\" ]; then\n    echo \"Không được in nội dung ra stdout khi nạp prompt-loi.sh.\"\n    return 1\n  fi\n\n  ps1_val=$(HOST_NAME=\"$host\" bash --norc -c 'PS1=\"\"; . ./prompt-loi.sh; printf \"%s\" \"$PS1\"')\n  PS1_VAL=\"$ps1_val\" python3 - \"$mode\" <<'PY'\nimport os, re, sys\n\nps1 = os.environ.get(\"PS1_VAL\", \"\")\nmode = sys.argv[1]\n\nfor tok in (r\"\\u\", r\"\\h\", r\"\\w\", r\"\\$\"):\n    if tok not in ps1:\n        print(f\"Thiếu ký hiệu {tok} trong PS1 ở nhánh {mode}.\")\n        sys.exit(1)\n\nansi_re = re.compile(r'(\\\\e|\\\\033|\\x1b)\\[[0-9;]*m')\nif not ansi_re.search(ps1):\n    print(f\"PS1 ở nhánh {mode} chưa có mã màu ANSI.\")\n    sys.exit(1)\n\ni = 0\nin_np = False\noutside = []\nwhile i < len(ps1):\n    if ps1[i:i+2] == r\"\\[\":\n        if in_np:\n            print(f\"Cặp \\\\[ \\\\] bị lồng nhau sai trong PS1 ở nhánh {mode}.\")\n            sys.exit(1)\n        in_np = True\n        i += 2\n    elif ps1[i:i+2] == r\"\\]\":\n        if not in_np:\n            print(f\"Có dấu \\\\] thừa trong PS1 ở nhánh {mode}.\")\n            sys.exit(1)\n        in_np = False\n        i += 2\n    else:\n        if not in_np:\n            outside.append(ps1[i])\n        i += 1\n\nif in_np:\n    print(f\"Thiếu dấu \\\\] đóng cặp trong PS1 ở nhánh {mode}.\")\n    sys.exit(1)\n\noutside_str = \"\".join(outside)\nif ansi_re.search(outside_str):\n    print(f\"Còn mã màu ANSI nằm ngoài cặp \\\\[ \\\\] trong PS1 ở nhánh {mode}.\")\n    sys.exit(1)\n\nif mode == \"prod\":\n    if \"PRODUCTION\" not in ps1:\n        print(\"Dấu nhắc máy chủ production thiếu chữ PRODUCTION.\")\n        sys.exit(1)\n    if \"PRODUCTION\" not in outside_str:\n        print(\"Chữ PRODUCTION là văn bản hiển thị nên không được đặt bên trong \\\\[ \\\\].\")\n        sys.exit(1)\nelse:\n    if \"PRODUCTION\" in ps1:\n        print(\"Dấu nhắc máy thường không được hiện chữ PRODUCTION.\")\n        sys.exit(1)\n    if \"${?#0}\" not in ps1:\n        print(\"Dấu nhắc máy thường thiếu biểu thức ${?#0} để hiện mã thoát khi lệnh lỗi.\")\n        sys.exit(1)\nPY\n}\n\ncheck_ps1 prod \"web-prod-01\" || err=1\ncheck_ps1 dev \"laptop-dev\" || err=1\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng nháy đơn giữ nguyên ${?#0} và bọc toàn bộ mã màu ANSI trong \\[ \\]\ncat <<'EOF' > prompt-loi.sh\nHOST_NAME=\"${HOST_NAME:-$(hostname)}\"\ncase \"$HOST_NAME\" in\n  *prod*)\n    PS1='\\[\\e[41;97m\\] PRODUCTION \\[\\e[0m\\] \\u@\\h:\\w\\$ '\n    ;;\n  *)\n    PS1='${?#0}\\[\\e[32m\\]\\u@\\h\\[\\e[0m\\]:\\[\\e[34m\\]\\w\\[\\e[0m\\]\\$ '\n    ;;\nesac\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Readline needs the visible prompt width to wrap correctly. Marking color codes prevents cursor drift.</p><pre>cat &lt;&lt;'EOF' &gt; prompt-loi.sh\nHOST_NAME=\"${HOST_NAME:-$(hostname)}\"\ncase \"$HOST_NAME\" in\n  *prod*)\n    PS1='\\[\\e[41;97m\\] PRODUCTION \\[\\e[0m\\] \\u@\\h:\\w\\$ '\n    ;;\n  *)\n    PS1='${?#0}\\[\\e[32m\\]\\u@\\h\\[\\e[0m\\]:\\[\\e[34m\\]\\w\\[\\e[0m\\]\\$ '\n    ;;\nesac\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Cặp <code>\\[</code> và <code>\\]</code> báo cho readline biết chuỗi bên trong không chiếm bề rộng hiển thị trên màn hình; chỉ bọc mã màu, không bọc chữ hiển thị như <code>PRODUCTION</code>. Dấu nháy đơn quanh <code>PS1</code> giữ nguyên <code>${?#0}</code> để bash chỉ tính lại giá trị <code>$?</code> mỗi lần vẽ dấu nhắc.</p><pre># Dùng nháy đơn giữ nguyên ${?#0} và bọc toàn bộ mã màu ANSI trong \\[ \\]\ncat &lt;&lt;'EOF' &gt; prompt-loi.sh\nHOST_NAME=\"${HOST_NAME:-$(hostname)}\"\ncase \"$HOST_NAME\" in\n  *prod*)\n    PS1='\\[\\e[41;97m\\] PRODUCTION \\[\\e[0m\\] \\u@\\h:\\w\\$ '\n    ;;\n  *)\n    PS1='${?#0}\\[\\e[32m\\]\\u@\\h\\[\\e[0m\\]:\\[\\e[34m\\]\\w\\[\\e[0m\\]\\$ '\n    ;;\nesac\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 8.4 Configure durable and secret-safe shell history",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "shopt",
+        "exit status",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-8-4-tuy-bien-shell"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>While working on the LabFlow project, you lost command history across multiple terminal tabs and once leaked a token command into your history file.<br><br>Create a file <code>10-history.sh</code> (simulating a drop-in file under <code>~/.bashrc.d/</code>) meeting all of these requirements:<br>1. Set <code>HISTSIZE</code> to an integer of at least <code>10000</code> (e.g. <code>100000</code>) and <code>HISTFILESIZE</code> to at least <code>20000</code> (e.g. <code>200000</code>).<br>2. Set <code>HISTCONTROL</code> to skip both leading-space lines and consecutive duplicates (<code>ignoreboth</code>, or both <code>ignorespace</code> and <code>ignoredups</code>, optionally with <code>erasedups</code>).<br>3. Set <code>HISTIGNORE</code> to ignore at least <code>ls</code>, <code>cd</code>, <code>pwd</code>, and <code>exit</code> (colon-separated).<br>4. Set <code>HISTTIMEFORMAT</code> to <code>'%F %T '</code>.<br>5. Enable both <code>histappend</code> and <code>cmdhist</code> via <code>shopt -s</code>.<br>6. Set <code>PROMPT_COMMAND</code> to include <code>history -a</code> so each command is persisted immediately.<br>7. Keep the file <b>idempotent</b>: sourcing <code>10-history.sh</code> twice prints nothing to stdout and does not duplicate <code>history -a</code> in <code>PROMPT_COMMAND</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Khi làm đồ án nhóm LabFlow, bạn từng bị mất lịch sử lệnh vì mở nhiều tab terminal cùng lúc và từng lỡ để lộ lệnh chứa token vào tệp lịch sử.<br><br>Hãy tạo tệp <code>10-history.sh</code> (mô phỏng một mảnh cấu hình trong <code>~/.bashrc.d/</code>) thoả mãn đủ các yêu cầu sau:<br>1. Đặt <code>HISTSIZE</code> là số nguyên từ <code>10000</code> trở lên (gợi ý <code>100000</code>) và <code>HISTFILESIZE</code> từ <code>20000</code> trở lên (gợi ý <code>200000</code>).<br>2. Đặt <code>HISTCONTROL</code> sao cho vừa bỏ qua lệnh bắt đầu bằng dấu cách vừa bỏ qua lệnh trùng liên tiếp (dùng <code>ignoreboth</code> hoặc ghép cả <code>ignorespace</code> và <code>ignoredups</code>, có thể kèm <code>erasedups</code>).<br>3. Đặt <code>HISTIGNORE</code> bỏ qua ít nhất các lệnh <code>ls</code>, <code>cd</code>, <code>pwd</code>, <code>exit</code> (ngăn cách nhau bằng dấu <code>:</code>).<br>4. Đặt <code>HISTTIMEFORMAT</code> theo định dạng ngày giờ <code>'%F %T '</code>.<br>5. Bật tuỳ chọn <code>histappend</code> và <code>cmdhist</code> bằng <code>shopt -s</code>.<br>6. Đặt <code>PROMPT_COMMAND</code> có chứa <code>history -a</code> để mỗi lệnh chạy xong được ghi ngay vào tệp lịch sử.<br>7. Tệp phải <b>luỹ đẳng</b> (idempotent): nạp <code>source 10-history.sh</code> hai lần liên tiếp không in gì ra stdout và không làm lặp <code>history -a</code> hai lần trong <code>PROMPT_COMMAND</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Set history limits and filtering rules.|||`HISTCONTROL=ignoreboth:erasedups` gom gọn cả `ignorespace`, `ignoredups` và xoá bản trùng cũ trong lịch sử.",
+        "Enable append mode and handle sensitive commands carefully.|||Gán trực tiếp `PROMPT_COMMAND='history -a'` (hoặc kiểm tra đã có `history -a` chưa trước khi nối thêm) để khi `source` lại nhiều lần không bị nhân đôi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-84-configure-durable-and-secret-safe-sh.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\n# Thư mục sạch để soạn tệp 10-history.sh\n:\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-84-configure-durable-and-secret-safe-sh.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/usr/bin/env bash\nerr=0\n\nif [ ! -f 10-history.sh ]; then\n  echo \"Chưa tìm thấy tệp 10-history.sh.\"\n  exit 1\nfi\n\nif ! bash -n 10-history.sh 2>/dev/null; then\n  echo \"Tệp 10-history.sh có lỗi cú pháp bash.\"\n  exit 1\nfi\n\nout=$(bash --norc -c '. ./10-history.sh')\nif [ -n \"$out\" ]; then\n  echo \"Không được in nội dung ra stdout khi nạp 10-history.sh.\"\n  err=1\nfi\n\nbash --norc -c '\n  err=0\n  unset HISTSIZE HISTFILESIZE HISTCONTROL HISTIGNORE HISTTIMEFORMAT PROMPT_COMMAND\n  shopt -u histappend cmdhist\n  . ./10-history.sh\n\n  case \"${HISTSIZE:-}\" in\n    \"\"|*[!0-9]*) echo \"HISTSIZE chưa phải là số nguyên hợp lệ.\"; err=1 ;;\n    *) [ \"$HISTSIZE\" -ge 10000 ] || { echo \"HISTSIZE cần từ 10000 trở lên.\"; err=1; } ;;\n  esac\n\n  case \"${HISTFILESIZE:-}\" in\n    \"\"|*[!0-9]*) echo \"HISTFILESIZE chưa phải là số nguyên hợp lệ.\"; err=1 ;;\n    *) [ \"$HISTFILESIZE\" -ge 20000 ] || { echo \"HISTFILESIZE cần từ 20000 trở lên.\"; err=1; } ;;\n  esac\n\n  hc=\":${HISTCONTROL:-}:\"\n  has_space=0\n  has_dups=0\n  case \"$hc\" in\n    *:ignoreboth:*) has_space=1; has_dups=1 ;;\n  esac\n  case \"$hc\" in\n    *:ignorespace:*) has_space=1 ;;\n  esac\n  case \"$hc\" in\n    *:ignoredups:*) has_dups=1 ;;\n  esac\n  if [ \"$has_space\" -ne 1 ] || [ \"$has_dups\" -ne 1 ]; then\n    echo \"HISTCONTROL cần bật cả bỏ dòng có dấu cách đầu và bỏ lệnh trùng liên tiếp.\"\n    err=1\n  fi\n\n  hi=\":${HISTIGNORE:-}:\"\n  for cmd in ls cd pwd exit; do\n    case \"$hi\" in\n      *:\"$cmd\":*) ;;\n      *) echo \"HISTIGNORE đang thiếu lệnh $cmd.\"; err=1 ;;\n    esac\n  done\n\n  case \"${HISTTIMEFORMAT:-}\" in\n    *%F*%T*) ;;\n    *) echo \"HISTTIMEFORMAT chưa có đủ định dạng ngày và giờ (%F %T ).\"; err=1 ;;\n  esac\n\n  if ! shopt -q histappend; then\n    echo \"Chưa bật tuỳ chọn histappend bằng shopt -s.\"\n    err=1\n  fi\n\n  if ! shopt -q cmdhist; then\n    echo \"Chưa bật tuỳ chọn cmdhist bằng shopt -s.\"\n    err=1\n  fi\n\n  case \"${PROMPT_COMMAND:-}\" in\n    *\"history -a\"*) ;;\n    *) echo \"PROMPT_COMMAND chưa có lệnh history -a để ghi lịch sử ngay lập tức.\"; err=1 ;;\n  esac\n\n  # Kiểm tính luỹ đẳng khi nạp lần thứ hai\n  out2=$(. ./10-history.sh)\n  if [ -n \"$out2\" ]; then\n    echo \"Nạp 10-history.sh lần hai không được in gì ra stdout.\"\n    err=1\n  fi\n  . ./10-history.sh\n  case \"${PROMPT_COMMAND:-}\" in\n    *\"history -a\"*\"history -a\"*)\n      echo \"PROMPT_COMMAND bị lặp history -a khi nạp 10-history.sh hai lần (chưa luỹ đẳng).\"\n      err=1\n      ;;\n  esac\n\n  exit \"$err\"\n' || err=1\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lưu lịch sử ngay sau mỗi lệnh, nối thêm thay vì ghi đè, và giấu dòng có dấu cách đầu\ncat <<'EOF' > 10-history.sh\nHISTSIZE=100000\nHISTFILESIZE=200000\nHISTCONTROL=ignoreboth:erasedups\nHISTIGNORE='ls:ll:cd:pwd:exit:clear:history'\nHISTTIMEFORMAT='%F %T '\nshopt -s histappend\nshopt -s cmdhist\nPROMPT_COMMAND='history -a'\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Appending preserves entries from multiple sessions. History filtering reduces accidental retention but cannot guarantee secrecy.</p><pre>cat &lt;&lt;'EOF' &gt; 10-history.sh\nHISTSIZE=100000\nHISTFILESIZE=200000\nHISTCONTROL=ignoreboth:erasedups\nHISTIGNORE='ls:ll:cd:pwd:exit:clear:history'\nHISTTIMEFORMAT='%F %T '\nshopt -s histappend\nshopt -s cmdhist\nPROMPT_COMMAND='history -a'\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Cặp <code>shopt -s histappend</code> và <code>PROMPT_COMMAND='history -a'</code> giúp mỗi lệnh được ghi xuống tệp lịch sử ngay khi chạy xong, tránh mất dữ liệu khi terminal tắt đột ngột hoặc mở nhiều phiên song song. <code>ignoreboth</code> bật đồng thời <code>ignorespace</code> và <code>ignoredups</code>, còn cách gán trực tiếp giữ tệp luỹ đẳng khi nạp lại nhiều lần.</p><pre># Lưu lịch sử ngay sau mỗi lệnh, nối thêm thay vì ghi đè, và giấu dòng có dấu cách đầu\ncat &lt;&lt;'EOF' &gt; 10-history.sh\nHISTSIZE=100000\nHISTFILESIZE=200000\nHISTCONTROL=ignoreboth:erasedups\nHISTIGNORE='ls:ll:cd:pwd:exit:clear:history'\nHISTTIMEFORMAT='%F %T '\nshopt -s histappend\nshopt -s cmdhist\nPROMPT_COMMAND='history -a'\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 8.4 Expanding a status value",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "echo",
+        "parameter expansion",
+        "exit status",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-8-4-tuy-bien-shell"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>true; echo \"A:${?#0}\"\nfalse; echo \"B:${?#0}\"\n(exit 2); echo \"C:${?#0}\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>true; echo \"A:${?#0}\"\nfalse; echo \"B:${?#0}\"\n(exit 2); echo \"C:${?#0}\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 8.4 Expanding a status value\n\nAnswer in the answer panel (no code needed).\n\n1. The ${?#0} expansion is often placed in PS1 to show the previous exit code. What does this snippet print?Biểu thức ${?#0} thường đặt trong PS1 để hiện mã thoát lệnh trước. Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nA:\nB:1\nC:2\n\nThe prefix-removal expression strips a leading zero from the status. Other values stay unchanged.\n\n`${?#0}` dùng phép cắt tiền tố `${bien#mau}` trên mã thoát `$?`: khi lệnh trước thành công (`true`, `$?=0`), số `0` bị cắt bỏ nên chỉ còn chuỗi rỗng (`A:`); khi lệnh thất bại (`false` có `$?=1`, `exit 2` có `$?=2`), tiền tố `0` không khớp nên giữ nguyên mã lỗi (`B:1`, `C:2`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>A:\nB:1\nC:2</pre><p>The prefix-removal expression strips a leading zero from the status. Other values stay unchanged.</p>",
+      "solutionExplanationHtmlVi": "<pre>A:\nB:1\nC:2</pre><p><code>${?#0}</code> dùng phép cắt tiền tố <code>${bien#mau}</code> trên mã thoát <code>$?</code>: khi lệnh trước thành công (<code>true</code>, <code>$?=0</code>), số <code>0</code> bị cắt bỏ nên chỉ còn chuỗi rỗng (<code>A:</code>); khi lệnh thất bại (<code>false</code> có <code>$?=1</code>, <code>exit 2</code> có <code>$?=2</code>), tiền tố <code>0</code> không khớp nên giữ nguyên mã lỗi (<code>B:1</code>, <code>C:2</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The <code>${?#0}</code> expansion is often placed in <code>PS1</code> to show the previous exit code. What does this snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Biểu thức <code>${?#0}</code> thường đặt trong <code>PS1</code> để hiện mã thoát lệnh trước. Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>A:\nB:1\nC:2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>A:1\nB:1\nC:1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>A:0\nB:0\nC:0</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>A:0\nB:1\nC:2</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The prefix-removal expression strips a leading zero from the status. Other values stay unchanged.</p><p><i>VI: <code>${?#0}</code> dùng phép cắt tiền tố <code>${bien#mau}</code> trên mã thoát <code>$?</code>: khi lệnh trước thành công (<code>true</code>, <code>$?=0</code>), số <code>0</code> bị cắt bỏ nên chỉ còn chuỗi rỗng (<code>A:</code>); khi lệnh thất bại (<code>false</code> có <code>$?=1</code>, <code>exit 2</code> có <code>$?=2</code>), tiền tố <code>0</code> không khớp nên giữ nguyên mã lỗi (<code>B:1</code>, <code>C:2</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 8.4 Refactor team dotfiles safely for LabFlow before Git publish",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "chmod",
+        "mkdir",
+        "cat"
+      ],
+      "prerequisites": [
+        "lnx-8-4-tuy-bien-shell"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow team is about to publish shared dotfiles to Git for both their production VPS and developer laptops. The current <code>bashrc</code> has several serious issues: it prints a greeting to stdout (breaking <code>scp</code>/<code>rsync</code>/<code>git push</code>), hardcodes <code>API_TOKEN</code> inside <code>bashrc</code>, lacks an interactive guard, shadows <code>rm</code>, defines <code>mkcd</code> as a broken alias, and lumps everything into one file.<br><br>Clean up and modularize the dotfiles inside the current directory (use relative paths only; never modify <code>$HOME</code>):<br>1. <b>Isolate secrets</b>:<br>   - Move <code>export API_TOKEN=\"sk-labflow-prod-9981\"</code> into a <code>secrets</code> file with permissions <code>600</code> (<code>-rw-------</code>).<br>   - Remove <code>sk-labflow-prod-9981</code> completely from <code>bashrc</code> (and keep it out of <code>bashrc.d/</code>).<br>   - Create <code>.gitignore</code> containing a <code>secrets</code> entry.<br>2. <b>Split settings into <code>bashrc.d/</code></b> (all files must be silent on stdout and idempotent):<br>   - <code>bashrc.d/10-history.sh</code>: set <code>HISTCONTROL</code> with <code>ignoreboth</code> (or both <code>ignorespace</code> and <code>ignoredups</code>), enable <code>shopt -s histappend</code>, and set <code>PROMPT_COMMAND</code> containing <code>history -a</code>.<br>   - <code>bashrc.d/20-prompt.sh</code>: keep <code>HOST_NAME=\"${HOST_NAME:-$(hostname)}\"</code>; for <code>*prod*</code>, set <code>PS1</code> containing <code>PRODUCTION</code>, <code>\\u</code>, <code>\\h</code>, <code>\\w</code>, <code>\\$</code> with all ANSI colours wrapped in <code>\\[</code> <code>\\]</code>; for other hosts, set <code>PS1</code> without <code>PRODUCTION</code>, with <code>\\u</code>, <code>\\h</code>, <code>\\w</code>, <code>\\$</code> and any ANSI colours wrapped in <code>\\[</code> <code>\\]</code>.<br>   - <code>bashrc.d/30-tools.sh</code>: set <code>alias rmi='rm -i'</code> (no <code>alias rm</code>), run <code>unalias mkcd 2&gt;/dev/null || true</code>, and define <code>mkcd</code> (handles spaces in names, returns non-zero when missing argument).<br>3. <b>Rewrite <code>bashrc</code></b>:<br>   - Put an <b>interactive guard</b> at the top (<code>case $- in *i*) ;; *) return ;; esac</code> or <code>[[ $- != *i* ]] &amp;&amp; return</code>) so non-interactive shells return immediately.<br>   - Remove the greeting <code>echo</code> (print nothing to stdout).<br>   - Source <code>./secrets</code> if readable (<code>[ -r ./secrets ] &amp;&amp; . ./secrets</code>).<br>   - Loop over <code>./bashrc.d/*.sh</code>, sourcing readable files, and <code>unset</code> the loop variable afterward.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm LabFlow chuẩn bị đưa bộ dotfiles lên Git để dùng chung trên VPS production và máy cá nhân. Tệp <code>bashrc</code> hiện tại đang chứa nhiều lỗi nguy hiểm: in lời chào ra stdout (làm hỏng <code>scp</code>/<code>rsync</code>/<code>git push</code>), viết cứng <code>API_TOKEN</code> ngay trong <code>bashrc</code>, thiếu chốt tương tác, che lệnh <code>rm</code>, viết sai <code>mkcd</code> bằng bí danh, và dồn hết vào một tệp.<br><br>Hãy dọn dẹp và tổ chức lại bộ cấu hình ngay trong thư mục hiện tại (chỉ dùng đường dẫn tương đối, không sửa <code>$HOME</code>):<br>1. <b>Tách bí mật an toàn</b>:<br>   - Đưa <code>export API_TOKEN=\"sk-labflow-prod-9981\"</code> sang tệp <code>secrets</code> và đặt quyền <code>600</code> (<code>-rw-------</code>).<br>   - Xoá hoàn toàn chuỗi <code>sk-labflow-prod-9981</code> khỏi <code>bashrc</code> (và không để trong <code>bashrc.d/</code>).<br>   - Tạo tệp <code>.gitignore</code> có dòng <code>secrets</code>.<br>2. <b>Chia cấu hình vào thư mục <code>bashrc.d/</code></b> (mọi tệp đều không in ra stdout và luỹ đẳng):<br>   - <code>bashrc.d/10-history.sh</code>: đặt <code>HISTCONTROL</code> có <code>ignoreboth</code> (hoặc cả <code>ignorespace</code> và <code>ignoredups</code>), bật <code>shopt -s histappend</code>, đặt <code>PROMPT_COMMAND</code> có <code>history -a</code>.<br>   - <code>bashrc.d/20-prompt.sh</code>: giữ <code>HOST_NAME=\"${HOST_NAME:-$(hostname)}\"</code>; với <code>*prod*</code> đặt <code>PS1</code> có <code>PRODUCTION</code>, <code>\\u</code>, <code>\\h</code>, <code>\\w</code>, <code>\\$</code> và mọi mã màu ANSI bọc trong <code>\\[</code> <code>\\]</code>; với máy khác đặt <code>PS1</code> không có <code>PRODUCTION</code>, có <code>\\u</code>, <code>\\h</code>, <code>\\w</code>, <code>\\$</code> và nếu có mã màu thì bọc trong <code>\\[</code> <code>\\]</code>.<br>   - <code>bashrc.d/30-tools.sh</code>: đặt <code>alias rmi='rm -i'</code> (không đặt <code>alias rm</code>), gỡ bí danh cũ nếu có (<code>unalias mkcd 2&gt;/dev/null || true</code>) rồi định nghĩa hàm <code>mkcd</code> (xử lý được tên có dấu cách, thiếu tham số thì <code>return 1</code>).<br>3. <b>Viết lại <code>bashrc</code> sạch sẽ</b>:<br>   - Đặt <b>chốt tương tác</b> ở đầu tệp (<code>case $- in *i*) ;; *) return ;; esac</code> hoặc <code>[[ $- != *i* ]] &amp;&amp; return</code>) để shell không tương tác thoát ngay mà không chạy phần bên dưới.<br>   - Bỏ dòng <code>echo</code> lời chào (không in gì ra stdout).<br>   - Nạp <code>./secrets</code> nếu tệp đọc được (<code>[ -r ./secrets ] &amp;&amp; . ./secrets</code>).<br>   - Dùng vòng lặp nạp các tệp đọc được trong <code>./bashrc.d/*.sh</code>, xong vòng lặp nhớ <code>unset f</code> (dọn biến lặp).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Separate sensitive settings from shared startup fragments.|||Đặt chốt tương tác ngay dòng đầu của `bashrc`, sau đó mới nạp `./secrets` và chạy vòng lặp `for f in ./bashrc.d/*.sh; do [ -r \"$f\" ] && . \"$f\"; done; unset f`.",
+        "Set restrictive permissions and exclude the local file from version control.|||Kiểm tra lại quyền tệp bí mật bằng `ls -l secrets` (phải bắt đầu bằng `-rw-------`) và thử nạp `bashrc` trong cả shell không tương tác (`bash --norc -c '. ./bashrc'`) lẫn shell tương tác (`bash --norc -i -c ...`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-84-refactor-team-dotfiles-safely-for-la.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > bashrc\n# Cấu hình cũ của nhóm LabFlow — cần dọn dẹp trước khi đưa lên Git\necho \"Chao mung den voi may chu LabFlow!\"\nexport API_TOKEN=\"sk-labflow-prod-9981\"\n\nalias rm='rm -i'\nalias mkcd='mkdir -p $1 && cd $1'\n\nHISTSIZE=500\nPS1='\\e[32m\\u@\\h\\e[0m:\\w\\$ '\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-84-refactor-team-dotfiles-safely-for-la.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/usr/bin/env bash\nerr=0\n\nfor req in bashrc secrets .gitignore bashrc.d/10-history.sh bashrc.d/20-prompt.sh bashrc.d/30-tools.sh; do\n  if [ ! -f \"$req\" ]; then\n    echo \"Thiếu tệp bắt buộc: $req.\"\n    err=1\n  fi\ndone\n\nif [ \"$err\" -ne 0 ]; then\n  exit 1\nfi\n\nfor shf in bashrc secrets bashrc.d/10-history.sh bashrc.d/20-prompt.sh bashrc.d/30-tools.sh; do\n  if ! bash -n \"$shf\" 2>/dev/null; then\n    echo \"Tệp $shf có lỗi cú pháp bash.\"\n    err=1\n  fi\ndone\n\n# 1. Kiểm tra tệp secrets, quyền 600, không lộ trong bashrc/bashrc.d và có trong .gitignore\nperm=$(ls -ld secrets | awk '{print substr($1, 1, 10)}')\nif [ \"$perm\" != \"-rw-------\" ]; then\n  echo \"Tệp secrets chưa đặt quyền 600 (hiện tại: $perm).\"\n  err=1\nfi\n\nif grep -rq 'sk-labflow-prod-9981' bashrc bashrc.d; then\n  echo \"Giá trị bí mật vẫn còn nằm trong bashrc hoặc bashrc.d/.\"\n  err=1\nfi\n\nif ! grep -Eq '^[[:space:]]*(\\./|/)?secrets[[:space:]]*$' .gitignore; then\n  echo \"Tệp .gitignore chưa có dòng loại trừ secrets.\"\n  err=1\nfi\n\n# 2. Kiểm tra trong shell KHÔNG tương tác (chốt tương tác phải dừng ngay, không in stdout)\nout_ni=$(bash --norc -c '. ./bashrc')\nif [ -n \"$out_ni\" ]; then\n  echo \"Khi nạp bashrc trong shell không tương tác không được in gì ra stdout.\"\n  err=1\nfi\n\ntok_ni=$(bash --norc -c 'unset API_TOKEN; . ./bashrc >/dev/null; printf \"%s\" \"${API_TOKEN:-}\"')\nif [ -n \"$tok_ni\" ]; then\n  echo \"Chốt tương tác ở đầu bashrc chưa chặn shell không tương tác chạy phần bên dưới.\"\n  err=1\nfi\n\nmkdir -p .kiem_tmp\ntrap 'rm -rf .kiem_tmp' EXIT\n\n# 3. Kiểm tra trong shell TƯƠNG TÁC trên máy chủ production\nout_i=$(HOST_NAME=\"vps-prod-01\" bash --norc -i -c '. ./bashrc' 2>/dev/null)\nif [ -n \"$out_i\" ]; then\n  echo \"Khi nạp bashrc không được in lời chào hay chữ thừa ra stdout.\"\n  err=1\nfi\n\nHOST_NAME=\"vps-prod-01\" bash --norc -i -c '\n  err=0\n  unset API_TOKEN HISTCONTROL PROMPT_COMMAND f\n  shopt -u histappend\n  alias mkcd=\"echo cu\"\n  . ./bashrc || { echo \"Nạp bashrc thất bại khi shell đã có sẵn alias mkcd.\"; exit 1; }\n\n  if [ \"${API_TOKEN:-}\" != \"sk-labflow-prod-9981\" ]; then\n    echo \"Biến API_TOKEN chưa được nạp đúng từ tệp secrets.\"\n    err=1\n  fi\n\n  hc=\":${HISTCONTROL:-}:\"\n  hs=0; hd=0\n  case \"$hc\" in *:ignoreboth:*) hs=1; hd=1 ;; esac\n  case \"$hc\" in *:ignorespace:*) hs=1 ;; esac\n  case \"$hc\" in *:ignoredups:*) hd=1 ;; esac\n  if [ \"$hs\" -ne 1 ] || [ \"$hd\" -ne 1 ]; then\n    echo \"10-history.sh chưa bật đủ ignorespace và ignoredups (hoặc ignoreboth) trong HISTCONTROL.\"\n    err=1\n  fi\n\n  if ! shopt -q histappend; then\n    echo \"10-history.sh chưa bật shopt -s histappend.\"\n    err=1\n  fi\n\n  case \"${PROMPT_COMMAND:-}\" in\n    *\"history -a\"*) ;;\n    *) echo \"10-history.sh chưa đặt history -a trong PROMPT_COMMAND.\"; err=1 ;;\n  esac\n\n  if ! alias rmi 2>/dev/null | grep -q \"rm -i\"; then\n    echo \"30-tools.sh chưa đặt bí danh rmi cho rm -i.\"\n    err=1\n  fi\n  if alias rm >/dev/null 2>&1; then\n    echo \"Không được giữ alias rm che khuất lệnh rm gốc.\"\n    err=1\n  fi\n\n  # Kiểm luỹ đẳng khi nạp lại bashrc lần hai\n  . ./bashrc\n  case \"${PROMPT_COMMAND:-}\" in\n    *\"history -a\"*\"history -a\"*)\n      echo \"PROMPT_COMMAND bị nhân đôi history -a khi nạp bashrc hai lần.\"\n      err=1\n      ;;\n  esac\n\n  # Kiểm hàm mkcd với ca thường, có dấu cách và thiếu tham số\n  goc=$(pwd)\n  if ! (mkcd \".kiem_tmp/nhom/lab\" && [ \"$(pwd)\" = \"$goc/.kiem_tmp/nhom/lab\" ]); then\n    echo \"Hàm mkcd chưa tạo và chuyển vào thư mục mới được.\"\n    err=1\n  fi\n  if ! (mkcd \".kiem_tmp/du an lab flow/moi\" && [ \"$(pwd)\" = \"$goc/.kiem_tmp/du an lab flow/moi\" ]); then\n    echo \"Hàm mkcd bị lỗi khi tên thư mục có dấu cách.\"\n    err=1\n  fi\n  if mkcd 2>/dev/null; then\n    echo \"Hàm mkcd cần trả mã thoát khác 0 khi thiếu tham số.\"\n    err=1\n  fi\n\n  exit \"$err\"\n' 2>/dev/null || err=1\n\n# 4. Kiểm tra PS1 ở cả máy production và máy thường\ncheck_prompt() {\n  local mode=\"$1\"\n  local host=\"$2\"\n  local ps1_val\n  ps1_val=$(HOST_NAME=\"$host\" bash --norc -i -c 'PS1=\"\"; . ./bashrc; printf \"%s\" \"$PS1\"' 2>/dev/null)\n  PS1_VAL=\"$ps1_val\" python3 - \"$mode\" <<'PY'\nimport os, re, sys\n\nps1 = os.environ.get(\"PS1_VAL\", \"\")\nmode = sys.argv[1]\n\nfor tok in (r\"\\u\", r\"\\h\", r\"\\w\", r\"\\$\"):\n    if tok not in ps1:\n        print(f\"20-prompt.sh thiếu ký hiệu {tok} trong PS1 (nhánh {mode}).\")\n        sys.exit(1)\n\nansi_re = re.compile(r'(\\\\e|\\\\033|\\x1b)\\[[0-9;]*m')\ni = 0\nin_np = False\noutside = []\nwhile i < len(ps1):\n    if ps1[i:i+2] == r\"\\[\":\n        if in_np:\n            print(f\"Cặp \\\\[ \\\\] bị lồng sai trong PS1 (nhánh {mode}).\")\n            sys.exit(1)\n        in_np = True\n        i += 2\n    elif ps1[i:i+2] == r\"\\]\":\n        if not in_np:\n            print(f\"Có dấu \\\\] thừa trong PS1 (nhánh {mode}).\")\n            sys.exit(1)\n        in_np = False\n        i += 2\n    else:\n        if not in_np:\n            outside.append(ps1[i])\n        i += 1\n\nif in_np:\n    print(f\"Thiếu dấu \\\\] đóng cặp trong PS1 (nhánh {mode}).\")\n    sys.exit(1)\n\noutside_str = \"\".join(outside)\nif ansi_re.search(outside_str):\n    print(f\"Có mã màu ANSI nằm ngoài \\\\[ \\\\] trong PS1 (nhánh {mode}).\")\n    sys.exit(1)\n\nif mode == \"prod\":\n    if not ansi_re.search(ps1):\n        print(\"PS1 máy production cần có mã màu ANSI nổi bật.\")\n        sys.exit(1)\n    if \"PRODUCTION\" not in outside_str:\n        print(\"PS1 máy production thiếu chữ PRODUCTION hiển thị ngoài \\\\[ \\\\].\")\n        sys.exit(1)\nelse:\n    if \"PRODUCTION\" in ps1:\n        print(\"PS1 máy thường không được hiển thị chữ PRODUCTION.\")\n        sys.exit(1)\nPY\n}\n\ncheck_prompt prod \"vps-prod-01\" || err=1\ncheck_prompt dev \"dev-laptop\" || err=1\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# 1. Tách bí mật ra tệp secrets quyền 600 và loại trừ trong .gitignore\nprintf 'export API_TOKEN=\"sk-labflow-prod-9981\"\\n' > secrets\nchmod 600 secrets\nprintf 'secrets\\n' > .gitignore\n\n# 2. Chia nhỏ cấu hình vào bashrc.d/\nmkdir -p bashrc.d\n\ncat <<'EOF' > bashrc.d/10-history.sh\nHISTSIZE=100000\nHISTFILESIZE=200000\nHISTCONTROL=ignoreboth:erasedups\nshopt -s histappend\nPROMPT_COMMAND='history -a'\nEOF\n\ncat <<'EOF' > bashrc.d/20-prompt.sh\nHOST_NAME=\"${HOST_NAME:-$(hostname)}\"\ncase \"$HOST_NAME\" in\n  *prod*)\n    PS1='\\[\\e[41;97m\\] PRODUCTION \\[\\e[0m\\] \\u@\\h:\\w\\$ '\n    ;;\n  *)\n    PS1='\\u@\\h:\\w\\$ '\n    ;;\nesac\nEOF\n\ncat <<'EOF' > bashrc.d/30-tools.sh\nalias rmi='rm -i'\n\nunalias mkcd 2>/dev/null || true\nmkcd() {\n  if [ -z \"${1:-}\" ]; then\n    echo \"Thieu ten thu muc\" >&2\n    return 1\n  fi\n  mkdir -p -- \"$1\" && cd -- \"$1\"\n}\nEOF\n\n# 3. Viết lại bashrc có chốt tương tác, không in stdout, nạp secrets và bashrc.d/*.sh\ncat <<'EOF' > bashrc\ncase $- in\n  *i*) ;;\n  *) return ;;\nesac\n\n[ -r ./secrets ] && . ./secrets\n\nfor f in ./bashrc.d/*.sh; do\n  [ -r \"$f\" ] && . \"$f\"\ndone\nunset f\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A private configuration file keeps credentials out of reusable dotfiles. Ignoring a file does not remove earlier history.</p><pre>printf 'export API_TOKEN=\"sk-labflow-prod-9981\"\\n' &gt; secrets\nchmod 600 secrets\nprintf 'secrets\\n' &gt; .gitignore\n\nmkdir -p bashrc.d\n\ncat &lt;&lt;'EOF' &gt; bashrc.d/10-history.sh\nHISTSIZE=100000\nHISTFILESIZE=200000\nHISTCONTROL=ignoreboth:erasedups\nshopt -s histappend\nPROMPT_COMMAND='history -a'\nEOF\n\ncat &lt;&lt;'EOF' &gt; bashrc.d/20-prompt.sh\nHOST_NAME=\"${HOST_NAME:-$(hostname)}\"\ncase \"$HOST_NAME\" in\n  *prod*)\n    PS1='\\[\\e[41;97m\\] PRODUCTION \\[\\e[0m\\] \\u@\\h:\\w\\$ '\n    ;;\n  *)\n    PS1='\\u@\\h:\\w\\$ '\n    ;;\nesac\nEOF\n\ncat &lt;&lt;'EOF' &gt; bashrc.d/30-tools.sh\nalias rmi='rm -i'\n\nunalias mkcd 2&gt;/dev/null || true\nmkcd() {\n  if [ -z \"${1:-}\" ]; then\n    echo \"Thieu ten thu muc\" &gt;&amp;2\n    return 1\n  fi\n  mkdir -p -- \"$1\" &amp;&amp; cd -- \"$1\"\n}\nEOF\n\ncat &lt;&lt;'EOF' &gt; bashrc\ncase $- in\n  *i*) ;;\n  *) return ;;\nesac\n\n[ -r ./secrets ] &amp;&amp; . ./secrets\n\nfor f in ./bashrc.d/*.sh; do\n  [ -r \"$f\" ] &amp;&amp; . \"$f\"\ndone\nunset f\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Chốt tương tác ở đầu <code>bashrc</code> giúp phiên SSH không tương tác (<code>scp</code>, <code>rsync</code>, <code>git push</code>) thoát sớm và không nhận dữ liệu lạ. Tách bí mật ra tệp <code>secrets</code> quyền <code>600</code> và liệt kê trong <code>.gitignore</code> ngăn lộ token lên Git, còn việc chia <code>bashrc.d/*.sh</code> giúp mỗi mảnh cấu hình gọn, dễ bảo trì và luỹ đẳng khi nạp lại.</p><pre># 1. Tách bí mật ra tệp secrets quyền 600 và loại trừ trong .gitignore\nprintf 'export API_TOKEN=\"sk-labflow-prod-9981\"\\n' &gt; secrets\nchmod 600 secrets\nprintf 'secrets\\n' &gt; .gitignore\n\n# 2. Chia nhỏ cấu hình vào bashrc.d/\nmkdir -p bashrc.d\n\ncat &lt;&lt;'EOF' &gt; bashrc.d/10-history.sh\nHISTSIZE=100000\nHISTFILESIZE=200000\nHISTCONTROL=ignoreboth:erasedups\nshopt -s histappend\nPROMPT_COMMAND='history -a'\nEOF\n\ncat &lt;&lt;'EOF' &gt; bashrc.d/20-prompt.sh\nHOST_NAME=\"${HOST_NAME:-$(hostname)}\"\ncase \"$HOST_NAME\" in\n  *prod*)\n    PS1='\\[\\e[41;97m\\] PRODUCTION \\[\\e[0m\\] \\u@\\h:\\w\\$ '\n    ;;\n  *)\n    PS1='\\u@\\h:\\w\\$ '\n    ;;\nesac\nEOF\n\ncat &lt;&lt;'EOF' &gt; bashrc.d/30-tools.sh\nalias rmi='rm -i'\n\nunalias mkcd 2&gt;/dev/null || true\nmkcd() {\n  if [ -z \"${1:-}\" ]; then\n    echo \"Thieu ten thu muc\" &gt;&amp;2\n    return 1\n  fi\n  mkdir -p -- \"$1\" &amp;&amp; cd -- \"$1\"\n}\nEOF\n\n# 3. Viết lại bashrc có chốt tương tác, không in stdout, nạp secrets và bashrc.d/*.sh\ncat &lt;&lt;'EOF' &gt; bashrc\ncase $- in\n  *i*) ;;\n  *) return ;;\nesac\n\n[ -r ./secrets ] &amp;&amp; . ./secrets\n\nfor f in ./bashrc.d/*.sh; do\n  [ -r \"$f\" ] &amp;&amp; . \"$f\"\ndone\nunset f\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

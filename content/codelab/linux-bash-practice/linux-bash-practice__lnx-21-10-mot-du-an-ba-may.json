@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-21-10-mot-du-an-ba-may",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-21-10-mot-du-an-ba-may"
+  },
+  "exercises": [
+    {
+      "title": "Linux 21.10 Spaces in a directory name",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "positional arguments",
+        "functions",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-21-10-mot-du-an-ba-may"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>d='so viec'\ndem() { echo \"$#\"; }\ndem $d/a.txt\ndem \"$d/a.txt\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>d='so viec'\ndem() { echo \"$#\"; }\ndem $d/a.txt\ndem \"$d/a.txt\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 21.10 Spaces in a directory name\n\nAnswer in the answer panel (no code needed).\n\n1. A variable with spaces and no quotes. What does this print?Biến có dấu cách mà quên ngoặc kép. Đoạn này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n2\n1\n\nThe unquoted path splits at the space. Quoting passes a single argument.\n\n`$#` là số thứ mà hàm nhận được. Không có ngoặc kép, bash cắt `so viec/a.txt` thành hai mảnh: `so` và `viec/a.txt`. Có ngoặc kép thì vẫn là một. Đây là lý do script hỏng khi thư mục có dấu cách.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>2\n1</pre><p>The unquoted path splits at the space. Quoting passes a single argument.</p>",
+      "solutionExplanationHtmlVi": "<pre>2\n1</pre><p><code>$#</code> là số thứ mà hàm nhận được. Không có ngoặc kép, bash cắt <code>so viec/a.txt</code> thành hai mảnh: <code>so</code> và <code>viec/a.txt</code>. Có ngoặc kép thì vẫn là một. Đây là lý do script hỏng khi thư mục có dấu cách.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>A variable with spaces and no quotes. What does this print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Biến có dấu cách mà quên ngoặc kép. Đoạn này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>1\n2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>1\n1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>2\n2</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>2\n1</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The unquoted path splits at the space. Quoting passes a single argument.</p><p><i>VI: <code>$#</code> là số thứ mà hàm nhận được. Không có ngoặc kép, bash cắt <code>so viec/a.txt</code> thành hai mảnh: <code>so</code> và <code>viec/a.txt</code>. Có ngoặc kép thì vẫn là một. Đây là lý do script hỏng khi thư mục có dấu cách.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 21.10 Works on the Mac, \"file not found\" on Linux",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "git",
+        "grep",
+        "read",
+        "printf"
+      ],
+      "prerequisites": [
+        "lnx-21-10-mot-du-an-ba-may"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>May writes the project on a Mac and everything runs. An pulls it onto a Linux machine and gets <code>Cannot find module</code>. Both stare at the same code and see nothing wrong.<br><br>A common reason: a Mac disk usually treats <code>Gia.js</code> and <code>gia.js</code> as <b>the same file</b>, while Linux sees <b>two different files</b>. In the code, every <code>import ... from './name.js'</code> must match, letter by letter, the file name Git keeps.<br><br>All files are in <code>src/</code>. Find the <code>import</code> line with the wrong letter case and write exactly 1 line to <code>sai-ten.txt</code>, as <code>file:line-number</code>:</p><pre>src/vi-du.js:9</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>May viết dự án trên Mac, mọi thứ đều chạy. An kéo về máy Linux thì gặp <code>Cannot find module</code>. Cả hai cùng nhìn vào một đoạn mã và không ai thấy sai.<br><br>Lý do hay gặp: ổ đĩa của Mac thường coi <code>Gia.js</code> và <code>gia.js</code> là <b>một tệp</b>, còn Linux coi là <b>hai tệp khác nhau</b>. Trong mã, mỗi dòng <code>import ... from './ten.js'</code> phải viết đúng từng chữ hoa, chữ thường như tên tệp mà Git giữ.<br><br>Mọi tệp nằm trong <code>src/</code>. Tìm dòng <code>import</code> viết sai kiểu chữ, rồi ghi vào <code>sai-ten.txt</code> đúng 1 dòng dạng <code>tệp:số-dòng</code>:</p><pre>src/vi-du.js:9</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Compare imported names against the tracked spelling.|||Đặt hai danh sách cạnh nhau: `git ls-files src` là tên thật, `git grep -n \"from './\" -- src` là tên được gọi.",
+        "Check the exact case of each path.|||Đi qua từng dòng `import` và hỏi: tên trong nháy có nằm y nguyên trong danh sách `git ls-files` không? Có một tệp viết hoa thật, và nó được gọi đúng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-2110-works-on-the-mac-file-not-found-on.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir src\nprintf 'export const nhan = 1;\\n' > src/GioHang.js\nprintf 'export const tinh = 2;\\n' > src/gia.js\nprintf 'export const luu = 3;\\n' > src/csdl.js\nprintf 'export const gui = 4;\\n' > src/thu-moi.js\nprintf \"// don hang\\nimport { nhan } from './GioHang.js';\\nimport { gui } from './thu-moi.js';\\nexport const don = nhan + gui;\\n\" > src/don.js\nprintf \"// diem bat dau\\nimport { don } from './don.js';\\nimport { tinh } from './gia.js';\\nimport { nhan } from './GioHang.js';\\n\\nimport { luu } from './Csdl.js';\\nconsole.log(don, tinh, nhan, luu);\\n\" > src/main.js\ngit init -q -b main .\ngit config user.name \"May\"\ngit config user.email \"may@vi-du.example\"\ngit config commit.gpgsign false\ngit add . && git commit -q -m \"du an cua May\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-2110-works-on-the-mac-file-not-found-on.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s sai-ten.txt ]; then echo \"Chưa có tệp sai-ten.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < sai-ten.txt | sed -e 's/[[:space:]]*$//' -e 's|^\\./||' | grep -v '^$')\nif [ \"$(printf '%s\\n' \"$co\" | wc -l | tr -d ' ')\" != 1 ]; then echo \"sai-ten.txt cần đúng 1 dòng.\"; exit 1; fi\ncase $co in\n  src/main.js:6) exit 0 ;;\n  src/main.js:6:*) echo \"Đúng dòng rồi, chỉ cần giữ tệp và số dòng.\"; exit 1 ;;\n  src/main.js:4|src/don.js:2) echo \"Tệp này viết hoa thật trong Git, nên dòng import đó đúng.\"; exit 1 ;;\n  src/main.js*) echo \"Đúng tệp rồi, nhưng chưa đúng dòng.\"; exit 1 ;;\n  src/csdl.js*|src/Csdl.js*) echo \"Đây là tệp được gọi. Cần ghi nơi gọi nó, tức là dòng import.\"; exit 1 ;;\n  *) echo \"Chưa đúng. So từng tên trong import với danh sách tên tệp Git đang giữ.\"; exit 1 ;;\nesac\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Với mỗi dòng import, hỏi Git xem tên đó có thật không (phân biệt hoa thường)\ngit ls-files src > ten-that.txt\ngit grep -n \"from './\" -- src | while IFS= read -r d; do\n  goi=$(printf '%s\\n' \"$d\" | sed \"s|.*from './\\([^']*\\)'.*|src/\\1|\")\n  grep -qxF \"$goi\" ten-that.txt || printf '%s\\n' \"$d\" | cut -d: -f1,2\ndone > sai-ten.txt\nrm ten-that.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A case-insensitive filesystem can conceal a mismatch. The index records the spelling that needs to match on Linux.</p><pre>git ls-files src &gt; ten-that.txt\ngit grep -n \"from './\" -- src | while IFS= read -r d; do\n  goi=$(printf '%s\\n' \"$d\" | sed \"s|.*from './\\([^']*\\)'.*|src/\\1|\")\n  grep -qxF \"$goi\" ten-that.txt || printf '%s\\n' \"$d\" | cut -d: -f1,2\ndone &gt; sai-ten.txt\nrm ten-that.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Git giữ tên <code>csdl.js</code> còn mã gọi <code>Csdl.js</code>. Trên Mac hai tên này dẫn tới cùng một tệp nên lỗi nằm im. Cách phòng rẻ nhất là cho máy chủ tự động chạy thử trên cả ba hệ mỗi lần đẩy mã. Khi cần đổi hoa thường tên tệp, hãy dùng <code>git mv</code> để Git thấy được thay đổi.</p><pre># Với mỗi dòng import, hỏi Git xem tên đó có thật không (phân biệt hoa thường)\ngit ls-files src &gt; ten-that.txt\ngit grep -n \"from './\" -- src | while IFS= read -r d; do\n  goi=$(printf '%s\\n' \"$d\" | sed \"s|.*from './\\([^']*\\)'.*|src/\\1|\")\n  grep -qxF \"$goi\" ten-that.txt || printf '%s\\n' \"$d\" | cut -d: -f1,2\ndone &gt; sai-ten.txt\nrm ten-that.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 21.10 Windows line endings",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "cat",
+        "echo",
+        "command substitution"
+      ],
+      "prerequisites": [
+        "lnx-21-10-mot-du-an-ba-may"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'xong\\r\\n' &gt; a.txt\nx=$(cat a.txt)\n[ \"$x\" = xong ] &amp;&amp; echo \"giong\" || echo \"khac, dai ${#x}\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'xong\\r\\n' &gt; a.txt\nx=$(cat a.txt)\n[ \"$x\" = xong ] &amp;&amp; echo \"giong\" || echo \"khac, dai ${#x}\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 21.10 Windows line endings\n\nAnswer in the answer panel (no code needed).\n\n1. A file written on Windows has a hidden character at line ends. How does this comparison go?Tệp soạn trên Windows có ký tự ẩn ở cuối dòng. So sánh này ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nkhac, dai 5\n\nCommand substitution removes the newline but keeps the carriage return. The extra character prevents equality.\n\nDòng kiểu Windows kết thúc bằng `\\r\\n`. `$(...)` chỉ bỏ `\\n`, còn `\\r` vẫn dính lại nên chuỗi dài 5 và không bằng `xong`. Nhìn trên màn hình thì y hệt nhau. Bỏ nó bằng `tr -d '\\r'`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>khac, dai 5</pre><p>Command substitution removes the newline but keeps the carriage return. The extra character prevents equality.</p>",
+      "solutionExplanationHtmlVi": "<pre>khac, dai 5</pre><p>Dòng kiểu Windows kết thúc bằng <code>\\r\\n</code>. <code>$(...)</code> chỉ bỏ <code>\\n</code>, còn <code>\\r</code> vẫn dính lại nên chuỗi dài 5 và không bằng <code>xong</code>. Nhìn trên màn hình thì y hệt nhau. Bỏ nó bằng <code>tr -d '\\r'</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>A file written on Windows has a hidden character at line ends. How does this comparison go?</p><p style=\"opacity:.75;font-size:.92em\"><i>Tệp soạn trên Windows có ký tự ẩn ở cuối dòng. So sánh này ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>khac, dai 5</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>khac, dai 4</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>khac, dai 6</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>giong</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Command substitution removes the newline but keeps the carriage return. The extra character prevents equality.</p><p><i>VI: Dòng kiểu Windows kết thúc bằng <code>\\r\\n</code>. <code>$(...)</code> chỉ bỏ <code>\\n</code>, còn <code>\\r</code> vẫn dính lại nên chuỗi dài 5 và không bằng <code>xong</code>. Nhìn trên màn hình thì y hệt nhau. Bỏ nó bằng <code>tr -d '\\r'</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 21.10 The script breaks on a folder named \"so viec cua toi\"",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "cd",
+        "dirname"
+      ],
+      "prerequisites": [
+        "lnx-21-10-mot-du-an-ba-may"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The project runs fine on May's machine. An downloads it into a folder with spaces in its name, and <code>chay.sh</code> reports <code>No such file or directory</code>. Running it from another folder breaks it in a different way.<br><br><code>chay.sh</code> must read <code>cau-hinh/ten.txt</code> and count the <code>.txt</code> files in <code>ghi-chu/</code>, <b>both sitting next to <code>chay.sh</code> itself</b>. Fix it so it works when:<br>- the project folder has spaces in its name;<br>- the user stands in <b>any folder</b> when calling it;<br>- <code>ghi-chu/</code> holds files with spaces in their names, or no <code>.txt</code> file at all (then the count is 0).<br><br>The script still prints exactly 1 line, for example: <code>So viec cua An: 3 ghi chu</code>. The name comes from <code>cau-hinh/ten.txt</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Dự án chạy tốt trên máy May. An tải về, đặt trong thư mục có dấu cách, và <code>chay.sh</code> báo <code>No such file or directory</code>. An cũng thử chạy nó từ một thư mục khác, lại hỏng kiểu khác.<br><br><code>chay.sh</code> cần đọc <code>cau-hinh/ten.txt</code> và đếm số tệp <code>.txt</code> trong <code>ghi-chu/</code>, <b>cả hai nằm cạnh chính <code>chay.sh</code></b>. Sửa để script chạy đúng khi:<br>- thư mục dự án có dấu cách trong tên;<br>- người dùng đứng ở <b>bất kỳ thư mục nào</b> khi gọi nó;<br>- <code>ghi-chu/</code> có tệp mang tên chứa dấu cách, hoặc không có tệp <code>.txt</code> nào (khi đó đếm là 0).<br><br>Script vẫn in đúng 1 dòng, ví dụ: <code>So viec cua An: 3 ghi chu</code>. Tên lấy từ <code>cau-hinh/ten.txt</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Resolve the script directory from BASH_SOURCE.|||Hai chuyện riêng: biến không có ngoặc kép thì bị cắt ở dấu cách, còn đường dẫn tương đối thì tính từ nơi người dùng đứng, không phải từ nơi đặt script.",
+        "Quote the paths and count text files below the notes directory.|||Thư mục chứa script: `goc=$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd)`. Đếm tệp bằng `find \"$goc/ghi-chu\" -name '*.txt' -type f | wc -l | tr -d ' '`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-2110-the-script-breaks-on-a-folder-name.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p cau-hinh ghi-chu\nprintf 'An\\n' > cau-hinh/ten.txt\nprintf 'a\\n' > ghi-chu/mua-sam.txt\nprintf 'b\\n' > 'ghi-chu/viec hom nay.txt'\nprintf 'c\\n' > ghi-chu/hoc-bai.txt\nprintf 'd\\n' > ghi-chu/anh.png\ncat > chay.sh <<'EOF'\n#!/usr/bin/env bash\ngoc=$(dirname $0)\nten=$(cat $goc/cau-hinh/ten.txt)\nso=0\nfor f in $(ls ghi-chu/*.txt); do so=$((so + 1)); done\necho \"So viec cua $ten: $so ghi chu\"\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-2110-the-script-breaks-on-a-folder-name.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s chay.sh ]; then echo \"Không thấy chay.sh, hoặc tệp đang trống.\"; exit 1; fi\nra=$(bash chay.sh 2>&1)\nif [ \"$ra\" != \"So viec cua An: 3 ghi chu\" ]; then echo \"Chạy ngay tại đây, script in: $ra. Có tệp mang tên chứa dấu cách trong ghi-chu/.\"; exit 1; fi\ndon_dep() {\n  rm -f '.kiem so viec/chay.sh' '.kiem so viec/cau-hinh/ten.txt' '.kiem so viec/ghi-chu/a b c.txt' '.kiem so viec/ghi-chu/d.txt'\n  rmdir '.kiem so viec/cau-hinh' '.kiem so viec/ghi-chu' '.kiem so viec' 2>/dev/null\n}\ntrap don_dep EXIT\nmkdir -p '.kiem so viec/cau-hinh' '.kiem so viec/ghi-chu'\ncp chay.sh '.kiem so viec/'; echo 'Ba May' > '.kiem so viec/cau-hinh/ten.txt'\n: > '.kiem so viec/ghi-chu/a b c.txt'; : > '.kiem so viec/ghi-chu/d.txt'\nra=$(cd '.kiem so viec' && bash chay.sh 2>&1)\nif [ \"$ra\" != \"So viec cua Ba May: 2 ghi chu\" ]; then echo \"Đặt dự án trong thư mục có dấu cách, script in: $ra\"; exit 1; fi\nra=$(bash '.kiem so viec/chay.sh' 2>&1)\nif [ \"$ra\" != \"So viec cua Ba May: 2 ghi chu\" ]; then echo \"Đứng ở thư mục khác rồi gọi script, nó in: $ra. Script phải tìm tệp cạnh chính nó, không phải cạnh người gọi.\"; exit 1; fi\nrm -f '.kiem so viec/ghi-chu/a b c.txt' '.kiem so viec/ghi-chu/d.txt'\nra=$(cd '.kiem so viec/cau-hinh' && bash ../chay.sh 2>&1)\nif [ \"$ra\" != \"So viec cua Ba May: 0 ghi chu\" ]; then echo \"Khi ghi-chu/ không có tệp .txt nào, script in: $ra. Cần đếm là 0 và không in lỗi.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Neo mọi đường dẫn vào nơi đặt script, và bọc biến trong ngoặc kép\ncat > chay.sh <<'EOF'\n#!/usr/bin/env bash\ngoc=$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd)\nten=$(cat \"$goc/cau-hinh/ten.txt\")\nso=$(find \"$goc/ghi-chu\" -name '*.txt' -type f | wc -l | tr -d ' ')\necho \"So viec cua $ten: $so ghi chu\"\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The script can be launched from another directory. Quoting preserves spaces throughout the path.</p><pre>cat &gt; chay.sh &lt;&lt;'EOF'\ngoc=$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" &amp;&amp; pwd)\nten=$(cat \"$goc/cau-hinh/ten.txt\")\nso=$(find \"$goc/ghi-chu\" -name '*.txt' -type f | wc -l | tr -d ' ')\necho \"So viec cua $ten: $so ghi chu\"\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Máy May tình cờ không có dấu cách và May luôn đứng trong thư mục dự án, nên hai lỗi này nằm im. Chỗ nào cũng có máy khác thói quen của mình. Cặp <code>\"$goc\"</code> và ngoặc kép chữa cả hai. Thử nhanh trước khi gửi: chép dự án vào một thư mục tên có dấu cách rồi chạy từ nơi khác.</p><pre># Neo mọi đường dẫn vào nơi đặt script, và bọc biến trong ngoặc kép\ncat &gt; chay.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\ngoc=$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" &amp;&amp; pwd)\nten=$(cat \"$goc/cau-hinh/ten.txt\")\nso=$(find \"$goc/ghi-chu\" -name '*.txt' -type f | wc -l | tr -d ' ')\necho \"So viec cua $ten: $so ghi chu\"\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 21.10 Merge JSON logs from three machines and see what breaks where",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "tr",
+        "jq"
+      ],
+      "prerequisites": [
+        "lnx-21-10-mot-du-an-ba-may"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The project runs on three machines, and before the meeting May asks: \"What breaks everywhere, and what breaks on only one machine?\" Broken everywhere usually means a bug in the code; broken on one usually means that machine.<br><br>Each machine's log is a file in <code>log/</code>, one JSON object per line:</p><pre>{\"luc\":\"2026-12-20T03:00:01Z\",\"duong\":\"/api/don\",\"ma\":500}</pre><p><code>windows.log</code> uses Windows line endings (an extra hidden <code>\\r</code>), and a few lines in the files are <b>not JSON</b> because the program also prints plain text. Skip the lines that are not JSON.<br><br>Write <code>bai.sh</code> taking a folder. For every <code>duong</code> (path) that ever returned a code of <code>400</code> or higher, print one line, sorted by path:</p><pre>/api/don 5 linux,mac,windows</pre><p>that is: the path, the <b>total number of failures</b> on all machines, and the machines that failed (file name without <code>.log</code>), sorted, comma-separated, without repeats.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Dự án chạy trên ba máy, và May hỏi trước giờ họp: \"Cái gì hỏng ở mọi máy, cái gì chỉ hỏng ở một máy?\" Hỏng ở mọi máy thường là lỗi trong mã, chỉ hỏng ở một máy thường là do máy đó.<br><br>Nhật ký mỗi máy là một tệp trong <code>log/</code>, mỗi dòng một JSON:</p><pre>{\"luc\":\"2026-12-20T03:00:01Z\",\"duong\":\"/api/don\",\"ma\":500}</pre><p>Tệp <code>windows.log</code> kết thúc dòng kiểu Windows (có thêm ký tự <code>\\r</code> ẩn), và vài dòng trong các tệp <b>không phải JSON</b>, vì chương trình in lẫn chữ thường. Hãy bỏ qua những dòng không phải JSON.<br><br>Viết <code>bai.sh</code> nhận một thư mục. Với mỗi <code>duong</code> từng trả mã từ <code>400</code> trở lên, in một dòng, xếp theo tên đường:</p><pre>/api/don 5 linux,mac,windows</pre><p>gồm: đường, <b>tổng số lần lỗi</b> trên mọi máy, và tên các máy có lỗi (tên tệp bỏ <code>.log</code>), xếp theo chữ, cách nhau bằng dấu phẩy, không lặp.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Clean carriage returns and parse one JSON record at a time.|||`jq -R 'fromjson?'` đọc từng dòng như chữ rồi thử hiểu nó là JSON, dòng nào không hiểu được thì lặng lẽ bỏ qua. Bỏ `\\r` trước bằng `tr -d '\\r'`.",
+        "Sort by path and machine before grouping errors.|||Bước một: với mỗi tệp, in ra `đường<tab>máy` cho mỗi lần lỗi. Bước hai: `sort` rồi dùng `awk` gom theo đường, đếm số dòng và nối tên máy khi nó khác tên máy vừa gặp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-2110-merge-json-logs-from-three-machine.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir log\ncat > log/mac.log <<'EOF'\ndang mo o cong 3000\n{\"luc\":\"2026-12-20T03:00:01Z\",\"duong\":\"/api/don\",\"ma\":500}\n{\"luc\":\"2026-12-20T03:00:02Z\",\"duong\":\"/api/mon\",\"ma\":200}\n{\"luc\":\"2026-12-20T03:00:09Z\",\"duong\":\"/api/don\",\"ma\":500}\n{\"luc\":\"2026-12-20T03:01:09Z\",\"duong\":\"/dang-nhap\",\"ma\":401}\nEOF\ncat > log/linux.log <<'EOF'\n{\"luc\":\"2026-12-20T03:10:01Z\",\"duong\":\"/api/don\",\"ma\":500}\n{\"luc\":\"2026-12-20T03:10:02Z\",\"duong\":\"/api/anh\",\"ma\":404}\ncanh bao: \"ma\":500 chi la chu in ra\n{\"luc\":\"2026-12-20T03:10:03Z\",\"duong\":\"/api/anh\",\"ma\":404}\n{\"luc\":\"2026-12-20T03:10:04Z\",\"duong\":\"/api/anh\",\"ma\":404}\n{\"luc\":\"2026-12-20T03:10:05Z\",\"duong\":\"/api/mon\",\"ma\":304}\nEOF\nprintf '{\"luc\":\"2026-12-20T03:20:01Z\",\"duong\":\"/api/don\",\"ma\":500}\\r\\n{\"luc\":\"2026-12-20T03:20:02Z\",\"duong\":\"/api/mon\",\"ma\":200}\\r\\nda mo\\r\\n{\"luc\":\"2026-12-20T03:20:07Z\",\"duong\":\"/dang-nhap\",\"ma\":401}\\r\\n{\"luc\":\"2026-12-20T03:20:08Z\",\"duong\":\"/api/don\",\"ma\":503}\\r\\n' > log/windows.log\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-2110-merge-json-logs-from-three-machine.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s bai.sh ]; then echo \"Chưa có tệp bai.sh, hoặc tệp đang trống.\"; exit 1; fi\nra=$(bash bai.sh log 2>/dev/null)\nif [ -z \"$ra\" ]; then echo \"bai.sh log không in ra gì. Có thể một dòng không phải JSON đã làm lệnh dừng giữa chừng.\"; exit 1; fi\nif printf '%s' \"$ra\" | tr '\\r' '#' | grep -q '#'; then echo \"Kết quả còn dính ký tự \\\\r ẩn từ tệp Windows.\"; exit 1; fi\nif printf '%s\\n' \"$ra\" | grep -q '^/api/mon '; then echo \"Có đường chưa từng trả mã từ 400 trở lên mà vẫn bị in ra.\"; exit 1; fi\nif ! printf '%s\\n' \"$ra\" | grep -qx '/api/anh 3 linux'; then echo \"Đường chỉ hỏng ở một máy chưa đúng (số lần, hoặc tên máy bị lặp).\"; exit 1; fi\nif ! printf '%s\\n' \"$ra\" | grep -qx '/api/don 5 linux,mac,windows'; then echo \"Đường hỏng ở cả ba máy chưa đúng. Script đang in: $(printf '%s\\n' \"$ra\" | grep '^/api/don ')\"; exit 1; fi\nif [ \"$ra\" != '/api/anh 3 linux\n/api/don 5 linux,mac,windows\n/dang-nhap 2 mac,windows' ]; then echo \"Còn thiếu hoặc thừa dòng, hoặc chưa xếp theo tên đường.\"; exit 1; fi\ntrap 'rm -f \".kiem may/a b.log\" \".kiem may/c.log\"; rmdir \".kiem may\" 2>/dev/null' EXIT\nmkdir -p '.kiem may'\nprintf 'xin chao\\n{\"duong\":\"/z\",\"ma\":400}\\n{\"duong\":\"/b\",\"ma\":399}' > '.kiem may/a b.log'\nprintf '{\"duong\":\"/z\",\"ma\":599}\\n{hong\\n{\"duong\":\"/a\",\"ma\":410}\\n' > '.kiem may/c.log'\nra=$(bash bai.sh '.kiem may' 2>/dev/null)\nif [ \"$ra\" != '/a 1 c\n/z 2 a b,c' ]; then echo \"Với một thư mục khác (tên máy có dấu cách, dòng JSON bị cắt dở), script in: ${ra:-không có gì}. Chưa đúng.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# fromjson? bỏ qua dòng không phải JSON thay vì dừng cả lệnh\ncat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nfor f in \"$1\"/*.log; do\n  tr -d '\\r' < \"$f\" | jq -R -r --arg may \"$(basename \"$f\" .log)\" \\\n    'fromjson? | select(type == \"object\" and .ma >= 400) | .duong + \"\\t\" + $may'\ndone | LC_ALL=C sort | awk -F'\\t' '\n$1 != duong { if (duong != \"\") print duong, so, ds; duong = $1; so = 0; ds = \"\"; cu = \"\" }\n{ so++; if ($2 != cu) { ds = (ds == \"\" ? $2 : ds \",\" $2); cu = $2 } }\nEND { if (duong != \"\") print duong, so, ds }'\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Invalid records can be skipped independently. Sorting brings equal paths together and makes duplicate machine names easy to suppress.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nfor f in \"$1\"/*.log; do\n  tr -d '\\r' &lt; \"$f\" | jq -R -r --arg may \"$(basename \"$f\" .log)\" \\\n    'fromjson? | select(type == \"object\" and .ma &gt;= 400) | .duong + \"\\t\" + $may'\ndone | LC_ALL=C sort | awk -F'\\t' '\n$1 != duong { if (duong != \"\") print duong, so, ds; duong = $1; so = 0; ds = \"\"; cu = \"\" }\n{ so++; if ($2 != cu) { ds = (ds == \"\" ? $2 : ds \",\" $2); cu = $2 } }\nEND { if (duong != \"\") print duong, so, ds }'\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Bảng trả lời ngay câu của May: <code>/api/don</code> hỏng ở cả ba máy, tức là lỗi trong mã. <code>/api/anh</code> chỉ hỏng trên Linux với mã 404, rất giống chuyện viết sai chữ hoa chữ thường trong tên tệp ảnh. Nhật ký ngoài đời luôn lẫn dòng lạ, nên lệnh đọc nhật ký phải biết bỏ qua chứ không được đứng lại.</p><pre># fromjson? bỏ qua dòng không phải JSON thay vì dừng cả lệnh\ncat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nfor f in \"$1\"/*.log; do\n  tr -d '\\r' &lt; \"$f\" | jq -R -r --arg may \"$(basename \"$f\" .log)\" \\\n    'fromjson? | select(type == \"object\" and .ma &gt;= 400) | .duong + \"\\t\" + $may'\ndone | LC_ALL=C sort | awk -F'\\t' '\n$1 != duong { if (duong != \"\") print duong, so, ds; duong = $1; so = 0; ds = \"\"; cu = \"\" }\n{ so++; if ($2 != cu) { ds = (ds == \"\" ? $2 : ds \",\" $2); cu = $2 } }\nEND { if (duong != \"\") print duong, so, ds }'\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

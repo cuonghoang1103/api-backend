@@ -22,13 +22,53 @@ const slugify = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replac
   .toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 
 function songNgu(vi, en = dich[vi]) {
-  if (!en?.trim() || !vi?.trim() || en === vi || /[À-ỹđĐ]/u.test(en)) return null;
+  if (!en?.trim() || !vi?.trim() || en === vi || /[À-ỹđĐ]/u.test(en.replace(/\x60[^\x60]*\x60|\*\*[^*]+\*\*|×|é/g, ''))) return null;
   return bi(en, vi);
 }
 
 function chu(s) {
-  return esc(s).replace(/\x60([^\x60\n]+)\x60/g, '<code>$1</code>')
-    .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replaceAll('\n', '<br>');
+  const ma = [];
+  const text = esc(s).replace(/\x60([^\x60\n]+)\x60/g, (_, code) => {
+    const id = ma.push(code) - 1;
+    return '\u0000' + id + '\u0000';
+  });
+  return text.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>')
+    .replace(/(?<![\w*])\*([^*\n]+)\*(?![\w*])/g, '<i>$1</i>')
+    .replace(/\u0000(\d+)\u0000/g, (_, id) => '<code>' + ma[id] + '</code>')
+    .replaceAll('\n', '<br>');
+}
+
+const lenh = new Set('awk sed grep cut sort uniq head tail cat wc tr find xargs ls cd pwd cp mv rm mkdir touch chmod chown chgrp umask ln readlink stat file du df tar gzip zgrep tee paste comm join diff type help command alias hash source export unset read printf echo bash shopt set trap wait kill jobs bg fg ps nice renice nohup setsid tmux ulimit id groups getent whoami uname date env basename dirname realpath git curl rsync ssh scp jq sqlite3 python3 perl test shift getopts flock mktemp sleep timeout systemctl journalctl ss ip dig nc lsof dd cmp make npm'.split(' '));
+
+function khaiNiem(ma) {
+  const ds = new Set();
+  for (const [mau, ten] of [
+    [/\$\(\(/, 'arithmetic'], [/\$\((?!\()/, 'command substitution'], [/\$\{/, 'parameter expansion'],
+    [/\$[@*#1-9]/, 'positional arguments'], [/\$\?|\bexit\b/, 'exit status'], [/\bPIPESTATUS\b/, 'PIPESTATUS'],
+    [/\bif\b|\bcase\b/, 'conditions'], [/\bfor\b|\bwhile\b/, 'loops'], [/\w+\(\)\s*\{/, 'functions'],
+    [/\[\[|\[\s/, 'file tests'], [/\bIFS\b/, 'IFS'], [/\bPATH\b/, 'PATH'], [/\|\| |&&/, 'short-circuit evaluation'],
+    [/\|(?!=|\|)/, 'pipelines'], [/[<>]\s*[^&]/, 'redirection'], [/\*\.[a-z]|\/\*|\*\*/, 'globbing'],
+    [/\w+=/, 'variables'], [/["']/, 'quoting'],
+  ]) if (mau.test(ma)) ds.add(ten);
+  const goi = ma.split(/[\s;&|()]+/).filter((t) => lenh.has(t));
+  for (const [mau, ten] of [
+    [/\bchmod\b|\binstall -m\b/, 'file permissions'], [/\b(?:ln|readlink)\b/, 'links'],
+    [/\brsync\b/, 'file synchronization'], [/\b(?:sha256sum|shasum)\b/, 'checksums'],
+    [/\b(?:mkdir|install -d)\b/, 'directory creation'], [/\b(?:mv|cp|rm)\b/, 'file paths'],
+    [/\bls\b/, 'directory listing'], [/\buname\b/, 'system information'], [/\bkill\b/, 'signals'],
+    [/\bulimit\b/, 'resource limits'], [/\b(?:mapfile|declare)\b/, 'arrays'],
+    [/\b(?:grep|zgrep)\b/, 'pattern matching'], [/\b(?:tar|gzip)\b/, 'archives'],
+    [/\b(?:git|restore)\b/, 'version control'], [/\bcolumn\b/, 'table formatting'],
+    [/\bcomm\b/, 'set comparison'], [/\b(?:pwd|cd)\b/, 'working directory'],
+    [/\b(?:ssh-keygen|ssh)\b/, 'SSH'], [/\bshred\b/, 'file removal'],
+    [/\b(?:sort|uniq)\b/, 'ordering'], [/\b(?:echo|printf)\b/, 'formatted output'],
+    [/\b(?:env|export)\b|\b[A-Z_]+=\S+\s+\.\//, 'environment variables'],
+    [/\b(?:wc|du)\b/, 'file size'], [/\b(?:head|tail)\b/, 'line selection'],
+    [/\b(?:jq|json)\b/, 'JSON'], [/\b(?:sed|awk)\b/, 'text processing'],
+    [/\b(?:find|xargs)\b/, 'path traversal'], [/\b(?:bash|sh)\b/, 'shell execution'],
+  ]) if (mau.test(ma)) ds.add(ten);
+  const tap = new Set([...goi, ...ds, 'Bash', 'shell commands']);
+  return [...tap].slice(0, 4);
 }
 
 // Giữ dữ liệu mẫu và yêu cầu. Những dòng làm sẵn một bước được đưa vào gợi ý.
@@ -54,12 +94,12 @@ function khoiDe(s) {
 
 function chuanHoa(d, i, ds, loai, lesson) {
   const nhan = lesson.slug.match(/^lnx-(\d+)-(\d+)/)?.slice(1).join('.') ?? lesson.slug;
-  const ten = loai === 'cau' ? 'Predict the output ' + (i + 1) : d.TEN_EN.replaceAll('\x60', '');
+  const ten = loai === 'cau' ? dich.ten?.[lesson.slug]?.[i] : d.TEN_EN.replaceAll('\x60', '');
   const tieuDe = 'Linux ' + nhan + ' ' + ten;
   const doKho = d.KHO ?? (ds.length === 4 ? ['EASY', 'EASY', 'MEDIUM', 'HARD'][i] : ['EASY', 'MEDIUM'][i]);
   const gt = songNgu(d.GIAI_THICH);
-  const chung = { tieuDe, doKho, phut: loai === 'cau' ? 2 : { EASY: 5, MEDIUM: 8, HARD: 12 }[doKho], the, tienQuyet: [lesson.slug] };
-  if (loai === 'cau') return { d, loai, chung, gt, du: !!gt && !!songNgu(d.HOI_VI, d.HOI_EN) };
+  const chung = { khaiNiem: khaiNiem(d.LENH ?? d.LOI_GIAI), tieuDe, doKho, phut: loai === 'cau' ? 2 : { EASY: 5, MEDIUM: 8, HARD: 12 }[doKho], the, tienQuyet: [lesson.slug] };
+  if (loai === 'cau') return { d, loai, chung, gt, du: !!ten && !!gt && !!songNgu(d.HOI_VI, d.HOI_EN) };
   const de = songNgu(d.DE_VI, d.DE_EN);
   const goiY = [d.GOI_Y1, d.GOI_Y2].map((h) => songNgu(h));
   return { d, loai, chung, gt, de, goiY, du: !!de && !!gt && goiY.every(Boolean) };
@@ -97,7 +137,7 @@ function tracNghiem({ d, chung, gt }) {
   }
   if (opts.length < 2) throw new Error(chung.tieuDe + ': không đủ phương án khác nhau');
   const cau = q('q1', [chu(d.HOI_EN.replace('What does the following commands', 'What do the following commands')), chu(d.HOI_VI)],
-    opts, [chu(gt.en), chu(gt.vi)]);
+    opts, [chu(gt.en), chu(gt.vi.replace(/\(\x60([a-z])\x60\)/g, '\x60$1\x60'))]);
   const de = tinh({
     ...chung,
     moTa: bi('<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p>' + pre(d.LENH),
@@ -118,7 +158,7 @@ function tracNghiem({ d, chung, gt }) {
   const { dapAn, luaChon } = de.tests.cauHoi[0];
   const dung = luaChon.find((o) => o.ma === dapAn[0]);
   de.loiGiai['answers.md'] = dung.ma + ')\n' + d.DUNG + '\n\n' + gt.en + '\n\n' + gt.vi;
-  de.giaiThich = bi(dung.noiDung + '<p>' + chu(gt.en) + '</p>', dung.noiDung + '<p>' + chu(gt.vi) + '</p>');
+  de.giaiThich = bi(dung.noiDung + '<p>' + chu(gt.en) + '</p>', dung.noiDung + '<p>' + chu(gt.vi.replace(/\(\x60([a-z])\x60\)/g, '\x60$1\x60')) + '</p>');
   return { ...de, the };
 }
 
@@ -137,11 +177,14 @@ function terminal({ d, chung, gt, de, goiY }) {
     "  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'",
     'fi',
   ].join('\n');
-  const ma = Buffer.from(KIEM).toString('base64');
   const kiem = [
+    '# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.',
     'if [ -z "${ct_lab:-}" ] || [ ! -d "$ct_lab" ] || [[ $ct_lab != */' + id + '.???????? ]]; then',
     "  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'",
-    "elif ct_check=$(printf '%s' '" + ma + "' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then",
+    'elif (',
+    '  cd -- "$ct_lab" || exit 1',
+    KIEM,
+    '); then',
     "  printf '%s\\n' 'ĐẠT'",
     'else',
     '  ct_status=$?',
@@ -152,17 +195,17 @@ function terminal({ d, chung, gt, de, goiY }) {
   const noiDung = (lang) => {
     const vi = lang === 'vi';
     const nen = linux ? (vi ? 'Hãy làm trên Linux hoặc Ubuntu trong Windows.' : 'Use Linux or Ubuntu on Windows.') : '';
-    const chuan = vi ? 'Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.' :
-      'Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.';
-    const k = vi ? 'Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.' :
-      'Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.';
+    const chuan = vi ? 'Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.' :
+      'Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.';
+    const k = vi ? 'Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.' :
+      'After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.';
     const batDau = vi ? 'Mở terminal mới, gõ bash rồi nhấn Enter.' : 'Open a new terminal, type bash and press Enter.';
     const lam = vi ? 'Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.' :
       'Type your own commands at the prompt in the printed directory. Paths in the task start there.';
     const them = CHUAN_BI.includes('python3 -c') ? (vi ? 'Cần có python3 để tạo dữ liệu mẫu.' : 'The setup requires python3 to create the sample files.') : '';
-    return '<p>' + batDau + ' ' + nen + ' ' + them + '</p><h4>' + (vi ? 'Chuẩn bị' : 'Setup') + '</h4><p>' + chuan + '</p>' + pre(chuanBi) +
+    return '<p>' + batDau + ' ' + nen + ' ' + them + '</p><h4>' + (vi ? 'Chuẩn bị' : 'Setup') + '</h4><p>' + chuan + '</p>' +
       '<h4>' + (vi ? 'Tự làm' : 'Your task') + '</h4><p>' + lam + '</p>' + khoiDe(deTap(d, lang, de[lang])) +
-      '<h4>' + (vi ? 'Kiểm tra' : 'Check') + '</h4><p>' + k + '</p>' + pre(kiem);
+      '<h4>' + (vi ? 'Kiểm tra' : 'Check') + '</h4><p>' + k + '</p>';
   };
   return {
     ...chung,
@@ -179,7 +222,7 @@ function terminal({ d, chung, gt, de, goiY }) {
     ],
     khoiDau: { 'setup.sh': chuanBi, 'check.sh': kiem },
     loiGiai: { 'solution.sh': LOI_GIAI },
-    giaiThich: bi('<p>' + chu(gt.en) + '</p>' + pre(LOI_GIAI.replace(/^#.*\n/gm, '')), '<p>' + chu(gt.vi) + '</p>' + pre(LOI_GIAI)),
+    giaiThich: bi('<p>' + chu(gt.en) + '</p>' + pre(LOI_GIAI.replace(/^#.*\n/gm, '')), '<p>' + chu(gt.vi.replace(/\(\x60([a-z])\x60\)/g, '\x60$1\x60')) + '</p>' + pre(LOI_GIAI)),
   };
 }
 

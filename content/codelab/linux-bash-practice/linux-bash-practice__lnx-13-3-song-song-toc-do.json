@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-13-3-song-song-toc-do",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-13-3-song-song-toc-do"
+  },
+  "exercises": [
+    {
+      "title": "Linux 13.3 Parallelism and batch size",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "xargs",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-13-3-song-song-toc-do"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '%s\\0' mot hai ba bon | xargs -0 -P4 sh -c 'echo \"$#:$1\"' _</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '%s\\0' mot hai ba bon | xargs -0 -P4 sh -c 'echo \"$#:$1\"' _</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 13.3 Parallelism and batch size\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command print when running xargs -0 -P4 without -n1?Đoạn lệnh sau in ra gì khi chạy xargs -0 -P4 nhưng quên cờ -n1?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n4:mot\n\nThe process limit does not force one argument per invocation. The four short inputs fit in one batch.\n\nKhi không có `-n1`, `xargs` dồn toàn bộ 4 phần tử (`mot`, `hai`, `ba`, `bon`) vào một lần gọi `sh -c` duy nhất nên `-P4` chỉ chạy đúng 1 tiến trình. Trong `sh -c '...' _ mot hai ba bon`, ký tự `_` làm `$0`, nên `$#` là `4` và `$1` là `mot`, kết quả in ra `4:mot`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>4:mot</pre><p>The process limit does not force one argument per invocation. The four short inputs fit in one batch.</p>",
+      "solutionExplanationHtmlVi": "<pre>4:mot</pre><p>Khi không có <code>-n1</code>, <code>xargs</code> dồn toàn bộ 4 phần tử (<code>mot</code>, <code>hai</code>, <code>ba</code>, <code>bon</code>) vào một lần gọi <code>sh -c</code> duy nhất nên <code>-P4</code> chỉ chạy đúng 1 tiến trình. Trong <code>sh -c '...' _ mot hai ba bon</code>, ký tự <code>_</code> làm <code>$0</code>, nên <code>$#</code> là <code>4</code> và <code>$1</code> là <code>mot</code>, kết quả in ra <code>4:mot</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command print when running <code>xargs -0 -P4</code> without <code>-n1</code>?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì khi chạy <code>xargs -0 -P4</code> nhưng quên cờ <code>-n1</code>?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>4:_</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>1:mot</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>4:mot</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>1:mot\n1:hai\n1:ba\n1:bon</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The process limit does not force one argument per invocation. The four short inputs fit in one batch.</p><p><i>VI: Khi không có <code>-n1</code>, <code>xargs</code> dồn toàn bộ 4 phần tử (<code>mot</code>, <code>hai</code>, <code>ba</code>, <code>bon</code>) vào một lần gọi <code>sh -c</code> duy nhất nên <code>-P4</code> chỉ chạy đúng 1 tiến trình. Trong <code>sh -c '...' _ mot hai ba bon</code>, ký tự <code>_</code> làm <code>$0</code>, nên <code>$#</code> là <code>4</code> và <code>$1</code> là <code>mot</code>, kết quả in ra <code>4:mot</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 13.3 Replace a per-line awk loop with a single awk pass",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "positional arguments",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-13-3-song-song-toc-do"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The web server left an <code>access.log</code> file (standard web log format where field 10 is the response size in bytes). The directory already contains <code>cham.sh</code>, which uses a <code>while read</code> loop calling <code>awk</code> on every line — spawning far too many child processes (forks).<br><br>Use <b>a single <code>awk</code> command</b> to read all of <code>access.log</code>, sum field 10, and write that single total to <code>ket-qua.txt</code>.<br><br>Format of <code>ket-qua.txt</code> (exactly 1 line containing only the total):</p><pre>123456</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ web để lại tệp nhật ký <code>access.log</code> (định dạng log web chuẩn, cột thứ 10 là số byte trả về cho mỗi yêu cầu). Trong thư mục đã có sẵn <code>cham.sh</code> dùng vòng lặp <code>while read</code> gọi <code>awk</code> cho từng dòng — cách này tạo quá nhiều tiến trình con (fork).<br><br>Hãy dùng <b>một lệnh <code>awk</code> duy nhất</b> đọc toàn bộ <code>access.log</code>, tính tổng cột thứ 10 và ghi con số tổng duy nhất đó vào tệp <code>ket-qua.txt</code>.<br><br>Định dạng <code>ket-qua.txt</code> (đúng 1 dòng, chỉ gồm con số tổng):</p><pre>123456</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use one awk program for the entire file.|||Trong `awk`, bạn cộng dồn cột 10 vào một biến qua từng dòng, rồi chỉ in kết quả một lần duy nhất trong khối `END { ... }`.",
+        "Accumulate field ten and print the total in END.|||Thử `awk '{s += $10} END {print s}' access.log > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-133-replace-a-per-line-awk-loop-with-a-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > access.log\n10.0.0.1 - - [28/Sep/2026:10:00:01 +0000] \"GET / HTTP/1.1\" 200 1240\n10.0.0.2 - - [28/Sep/2026:10:00:02 +0000] \"GET /api/users HTTP/1.1\" 200 4820\n10.0.0.1 - - [28/Sep/2026:10:00:03 +0000] \"POST /api/login HTTP/1.1\" 401 312\n10.0.0.3 - - [28/Sep/2026:10:00:04 +0000] \"GET /assets/app.js HTTP/1.1\" 200 58400\n10.0.0.4 - - [28/Sep/2026:10:00:05 +0000] \"GET /assets/style.css HTTP/1.1\" 200 12350\n10.0.0.2 - - [28/Sep/2026:10:00:06 +0000] \"GET /health HTTP/1.1\" 200 45\n10.0.0.5 - - [28/Sep/2026:10:00:07 +0000] \"GET /api/orders HTTP/1.1\" 200 9870\n10.0.0.3 - - [28/Sep/2026:10:00:08 +0000] \"GET /favicon.ico HTTP/1.1\" 404 198\n10.0.0.6 - - [28/Sep/2026:10:00:09 +0000] \"GET /api/items HTTP/1.1\" 200 15210\n10.0.0.1 - - [28/Sep/2026:10:00:10 +0000] \"GET /docs HTTP/1.1\" 200 6555\nEOF\n\ncat <<'EOF' > cham.sh\n#!/usr/bin/env bash\ntong=0\nwhile read -r line; do\n  b=$(echo \"$line\" | awk '{print $10}')\n  tong=$((tong + b))\ndone < access.log\necho \"$tong\"\nEOF\nchmod +x cham.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-133-replace-a-per-line-awk-loop-with-a-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 1 ]; then\n  echo \"Tệp ket-qua.txt phải có đúng 1 dòng chứa tổng số byte.\"\n  exit 1\nfi\n\ngia_tri=$(tr -d ' \\t\\r' < ket-qua.txt)\ndung=$(awk '{s += $10} END {print s}' access.log)\nif [ \"$gia_tri\" != \"$dung\" ]; then\n  echo \"Giá trị tổng trong ket-qua.txt chưa đúng với tổng cột thứ 10 của access.log.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng một tiến trình awk duy nhất đọc toàn bộ tệp thay vì gọi awk trên từng dòng\nawk '{s += $10} END {print s}' access.log > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One pass avoids launching a new process for each log line.</p><pre>awk '{s += $10} END {print s}' access.log &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Một lần chạy <code>awk '{s += $10} END {print s}' access.log</code> chỉ tạo đúng một tiến trình để đọc hết cả tệp, thay vì tạo hàng chục nghìn tiến trình <code>echo</code> và <code>awk</code> trong vòng lặp <code>while read</code>. Lỗi hay gặp là quên đặt <code>print s</code> trong khối <code>END</code> (làm in ra kết quả sau mỗi dòng) hoặc cộng nhầm sang cột <code>$9</code> (mã trạng thái HTTP).</p><pre># Dùng một tiến trình awk duy nhất đọc toàn bộ tệp thay vì gọi awk trên từng dòng\nawk '{s += $10} END {print s}' access.log &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.3 A bare wait",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "wait",
+        "echo",
+        "exit status",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-13-3-song-song-toc-do"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>(exit 3) &amp;\nfalse &amp;\nwait\necho \"ma=$?\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>(exit 3) &amp;\nfalse &amp;\nwait\necho \"ma=$?\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 13.3 A bare wait\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print when background jobs fail and a bare wait is called?Đoạn lệnh sau in ra gì khi các tiến trình chạy nền thất bại rồi gọi wait không tham số?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nma=0\n\nA bare wait collects all children and returns zero, hiding individual failures.\n\nLệnh `wait` trơn (không truyền PID và không có cờ `-n`) chỉ chờ mọi tiến trình nền kết thúc rồi luôn trả về mã thoát `0`, kể cả khi tất cả tiến trình nền đều thất bại. Vì vậy để phát hiện việc lỗi trong hàng đợi song song phải dùng `wait -n` (hoặc `wait \"$pid\"` cho từng PID).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>ma=0</pre><p>A bare wait collects all children and returns zero, hiding individual failures.</p>",
+      "solutionExplanationHtmlVi": "<pre>ma=0</pre><p>Lệnh <code>wait</code> trơn (không truyền PID và không có cờ <code>-n</code>) chỉ chờ mọi tiến trình nền kết thúc rồi luôn trả về mã thoát <code>0</code>, kể cả khi tất cả tiến trình nền đều thất bại. Vì vậy để phát hiện việc lỗi trong hàng đợi song song phải dùng <code>wait -n</code> (hoặc <code>wait \"$pid\"</code> cho từng PID).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print when background jobs fail and a bare <code>wait</code> is called?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì khi các tiến trình chạy nền thất bại rồi gọi <code>wait</code> không tham số?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>ma=0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>ma=2</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>ma=1</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>ma=3</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>A bare wait collects all children and returns zero, hiding individual failures.</p><p><i>VI: Lệnh <code>wait</code> trơn (không truyền PID và không có cờ <code>-n</code>) chỉ chờ mọi tiến trình nền kết thúc rồi luôn trả về mã thoát <code>0</code>, kể cả khi tất cả tiến trình nền đều thất bại. Vì vậy để phát hiện việc lỗi trong hàng đợi song song phải dùng <code>wait -n</code> (hoặc <code>wait \"$pid\"</code> cho từng PID).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 13.3 Run parallel jobs safely with xargs -0 -n1 -P",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "xargs",
+        "pipelines",
+        "globbing"
+      ],
+      "prerequisites": [
+        "lnx-13-3-song-song-toc-do"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <code>anh/</code> directory contains 6 <code>.jpg</code> files, several with spaces in their names (such as <code>anh ky yeu 02.jpg</code>). The current directory already provides <code>./tao-thumb.sh</code>: on each invocation it processes only the <b>single file</b> passed as <code>$1</code> and creates <code>&lt;file&gt;.thumb</code> next to it.<br><br>Use <code>printf '%s\\0'</code> (or <code>find ... -print0</code>) piped into <code>xargs -0 -n1 -P4</code> to run <code>./tao-thumb.sh</code> with up to 4 concurrent jobs across all <code>.jpg</code> files in <code>anh/</code>.<br><br>Expected result: every <code>anh/&lt;name&gt;.jpg</code> has its matching <code>anh/&lt;name&gt;.jpg.thumb</code> created beside it, with no stray <code>.thumb</code> files.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục <code>anh/</code> chứa 6 tệp ảnh <code>.jpg</code>, trong đó nhiều tên tệp có dấu cách (như <code>anh ky yeu 02.jpg</code>). Thư mục hiện tại đã có sẵn script <code>./tao-thumb.sh</code>: mỗi lần chạy, nó chỉ xử lý đúng <b>1 tệp</b> ở tham số đầu tiên (<code>$1</code>) và tạo tệp <code>&lt;ten-tep&gt;.thumb</code> ngay bên cạnh.<br><br>Hãy dùng <code>printf '%s\\0'</code> (hoặc <code>find ... -print0</code>) kết hợp với <code>xargs -0 -n1 -P4</code> để chạy <code>./tao-thumb.sh</code> song song tối đa 4 việc cùng lúc cho toàn bộ tệp <code>.jpg</code> trong <code>anh/</code>.<br><br>Kết quả mong đợi: mỗi tệp <code>anh/&lt;ten&gt;.jpg</code> đều có tệp <code>anh/&lt;ten&gt;.jpg.thumb</code> tương ứng được tạo ra bên cạnh, không sinh tệp <code>.thumb</code> lỗi nào khác.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Generate NUL-delimited arguments.|||Cờ `-0` bảo `xargs` tách từng tên tệp theo ký tự NUL để không bị vỡ khi tên có dấu cách; cờ `-n1` đảm bảo mỗi lần gọi `./tao-thumb.sh` chỉ nhận đúng 1 tệp để `-P4` có việc chia đều cho 4 luồng.",
+        "Combine -0, -n1 and -P4.|||Thử `printf '%s\\0' anh/*.jpg | xargs -0 -n1 -P4 ./tao-thumb.sh`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-133-run-parallel-jobs-safely-with-xargs.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p anh\nprintf 'anh-01-du-lieu\\n' > \"anh/anh 01.jpg\"\nprintf 'anh-ky-yeu-02-du-lieu-dai-hon\\n' > \"anh/anh ky yeu 02.jpg\"\nprintf 'anh-03\\n' > \"anh/anh 03.jpg\"\nprintf 'chup-ngoai-troi-04-raw\\n' > \"anh/chup ngoai troi 04.jpg\"\nprintf 'anh-05-du-lieu-them\\n' > \"anh/anh 05.jpg\"\nprintf 'su-kien-06-nhom-labflow\\n' > \"anh/su kien 06.jpg\"\n\ncat <<'EOF' > tao-thumb.sh\n#!/usr/bin/env bash\nf=$1\n[ -f \"$f\" ] || exit 1\nn=$(wc -c < \"$f\" | tr -d ' ')\nprintf 'thumb:%s\\n' \"$n\" > \"$f.thumb\"\nEOF\nchmod +x tao-thumb.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-133-run-parallel-jobs-safely-with-xargs.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nfor f in \"anh/anh 01.jpg\" \"anh/anh ky yeu 02.jpg\" \"anh/anh 03.jpg\" \"anh/chup ngoai troi 04.jpg\" \"anh/anh 05.jpg\" \"anh/su kien 06.jpg\"; do\n  if [ ! -f \"$f.thumb\" ]; then\n    echo \"Thiếu tệp kết quả cho một hoặc nhiều ảnh trong anh/ (kiểm tra lại cờ -0 và -n1).\"\n    exit 1\n  fi\n  ky_vong=\"thumb:$(wc -c < \"$f\" | tr -d ' ')\"\n  thuc_te=$(cat \"$f.thumb\")\n  if [ \"$thuc_te\" != \"$ky_vong\" ]; then\n    echo \"Nội dung tệp .thumb trong anh/ chưa đúng.\"\n    loi=1\n    break\n  fi\ndone\n\nif [ \"$loi\" -ne 0 ]; then\n  exit 1\nfi\n\ntong_thumb=$(find anh -maxdepth 1 -name '*.thumb' | wc -l | tr -d ' ')\nif [ \"$tong_thumb\" -ne 6 ]; then\n  echo \"Số lượng tệp .thumb trong anh/ không khớp với số ảnh gốc.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng NUL (-0) cho tên tệp có dấu cách và -n1 để mỗi lệnh chỉ nhận 1 ảnh khi chạy -P4\nprintf '%s\\0' anh/*.jpg | xargs -0 -n1 -P4 ./tao-thumb.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One filename per invocation permits parallel work. NUL separators protect names containing spaces.</p><pre>printf '%s\\0' anh/*.jpg | xargs -0 -n1 -P4 ./tao-thumb.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Nếu quên <code>-n1</code>, <code>xargs</code> gom toàn bộ danh sách đối số vào một lần gọi duy nhất nên <code>-P4</code> không có việc để chia và script chỉ xử lý được <code>$1</code>. Kết hợp <code>printf '%s\\0'</code> với <code>xargs -0</code> giúp tên tệp chứa dấu cách không bị cắt vụn, đồng thời mỗi việc ghi ra tệp <code>.thumb</code> riêng nên không bao giờ ghi đè lẫn nhau.</p><pre># Dùng NUL (-0) cho tên tệp có dấu cách và -n1 để mỗi lệnh chỉ nhận 1 ảnh khi chạy -P4\nprintf '%s\\0' anh/*.jpg | xargs -0 -n1 -P4 ./tao-thumb.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.3 Path manipulation with builtins",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "parameter expansion",
+        "globbing",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-13-3-song-song-toc-do"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>f=\"/srv/labflow/2026/app.tar.gz\"\nprintf -v ten '%s' \"${f##*/}\"\nprintf '%s\\n%s\\n' \"${f%/*}\" \"${ten/.tar.gz/.zip}\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>f=\"/srv/labflow/2026/app.tar.gz\"\nprintf -v ten '%s' \"${f##*/}\"\nprintf '%s\\n%s\\n' \"${f%/*}\" \"${ten/.tar.gz/.zip}\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 13.3 Path manipulation with builtins\n\nAnswer in the answer panel (no code needed).\n\n1. What does this fork-free snippet using printf -v and parameter expansion print?Đoạn lệnh dùng lệnh dựng sẵn printf -v và khai triển tham số (không fork) sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n/srv/labflow/2026\napp.zip\n\nThe longest prefix removal isolates the filename. The shortest suffix removal gives its directory and substitution changes the extension.\n\n`${f##*/}` xoá phần tiền tố dài nhất tới dấu `/` cuối cùng nên `ten` nhận `app.tar.gz`. `${f%/*}` xoá phần hậu tố ngắn nhất từ dấu `/` cuối trở về sau nên cho `/srv/labflow/2026` (không giữ `/` cuối), còn `${ten/.tar.gz/.zip}` thay chuỗi `.tar.gz` bằng `.zip` tạo ra `app.zip`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>/srv/labflow/2026\napp.zip</pre><p>The longest prefix removal isolates the filename. The shortest suffix removal gives its directory and substitution changes the extension.</p>",
+      "solutionExplanationHtmlVi": "<pre>/srv/labflow/2026\napp.zip</pre><p><code>${f##*/}</code> xoá phần tiền tố dài nhất tới dấu <code>/</code> cuối cùng nên <code>ten</code> nhận <code>app.tar.gz</code>. <code>${f%/*}</code> xoá phần hậu tố ngắn nhất từ dấu <code>/</code> cuối trở về sau nên cho <code>/srv/labflow/2026</code> (không giữ <code>/</code> cuối), còn <code>${ten/.tar.gz/.zip}</code> thay chuỗi <code>.tar.gz</code> bằng <code>.zip</code> tạo ra <code>app.zip</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this fork-free snippet using <code>printf -v</code> and parameter expansion print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh dùng lệnh dựng sẵn <code>printf -v</code> và khai triển tham số (không fork) sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>/srv/labflow/2026/\napp.zip</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>/srv/labflow/2026\napp.tar.gz</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>/srv\napp.zip</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>/srv/labflow/2026\napp.zip</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The longest prefix removal isolates the filename. The shortest suffix removal gives its directory and substitution changes the extension.</p><p><i>VI: <code>${f##*/}</code> xoá phần tiền tố dài nhất tới dấu <code>/</code> cuối cùng nên <code>ten</code> nhận <code>app.tar.gz</code>. <code>${f%/*}</code> xoá phần hậu tố ngắn nhất từ dấu <code>/</code> cuối trở về sau nên cho <code>/srv/labflow/2026</code> (không giữ <code>/</code> cuối), còn <code>${ten/.tar.gz/.zip}</code> thay chuỗi <code>.tar.gz</code> bằng <code>.zip</code> tạo ra <code>app.zip</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 13.3 Eliminate forks inside a loop using builtins and parameter expansion",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-13-3-song-song-toc-do"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> group project has a list of release paths in <code>ds.txt</code> (one full path per line, possibly with spaces in filenames). The old script called <code>$(basename)</code>, <code>$(dirname)</code>, <code>$(sed)</code>, and <code>$(printf)</code> inside a loop, causing thousands of forks.<br><br>Write a script <code>bai.sh</code> taking 1 argument (<code>./bai.sh &lt;list-file&gt;</code>), reading each line, and printing to <code>stdout</code> in the format:</p><pre>&lt;INDEX&gt;|&lt;directory&gt;|&lt;new-name&gt;</pre><p>Where:<br>- <code>&lt;INDEX&gt;</code>: 1-based line number zero-padded to 4 digits (<code>0001</code>, <code>0002</code>, ...) using bash arithmetic and <code>printf -v</code>.<br>- <code>&lt;directory&gt;</code>: the directory part of the path (removing the final filename with <code>${dong%/*}</code>).<br>- <code>&lt;new-name&gt;</code>: the base filename (<code>${dong##*/}</code>) with <code>.tar.gz</code> replaced by <code>.zip</code> via parameter expansion <code>${ten/.tar.gz/.zip}</code> (leave unchanged if <code>.tar.gz</code> is absent).<br>- <b>Required</b>: call no external programs (<code>basename</code>, <code>dirname</code>, <code>sed</code>, <code>awk</code>, <code>tr</code>, <code>expr</code>, <code>cat</code>, etc.) inside <code>bai.sh</code>. The grader will also run <code>bai.sh</code> with <code>PATH=\"\"</code> to verify this.<br>- Edge cases: if the argument is missing or the file does not exist, print an error to <code>stderr</code> and exit non-zero; if the file is empty, print nothing and exit <code>0</code>.<br><br>Example for <code>/srv/labflow/2026-09-28/api v2.tar.gz</code> on line 1:</p><pre>0001|/srv/labflow/2026-09-28|api v2.zip</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đồ án nhóm <b>LabFlow</b> có tệp danh sách đường dẫn bản phát hành <code>ds.txt</code> (mỗi dòng là một đường dẫn đầy đủ, có thể chứa dấu cách trong tên tệp). Script cũ dùng <code>$(basename)</code>, <code>$(dirname)</code>, <code>$(sed)</code> và <code>$(printf)</code> trong vòng lặp nên tạo hàng nghìn tiến trình con (fork).<br><br>Hãy viết script <code>bai.sh</code> nhận 1 tham số là đường dẫn tệp danh sách (<code>./bai.sh &lt;tep-danh-sach&gt;</code>), đọc từng dòng và in ra <code>stdout</code> theo định dạng:</p><pre>&lt;STT&gt;|&lt;thu-muc&gt;|&lt;ten-moi&gt;</pre><p>Trong đó:<br>- <code>&lt;STT&gt;</code>: số thứ tự bắt đầu từ 1, đệm số 0 đủ 4 chữ số (<code>0001</code>, <code>0002</code>, ...) — dùng phép tính số học bash và <code>printf -v</code>.<br>- <code>&lt;thu-muc&gt;</code>: phần thư mục của đường dẫn (bỏ tên tệp ở cuối, dùng <code>${dong%/*}</code>).<br>- <code>&lt;ten-moi&gt;</code>: phần tên tệp (dùng <code>${dong##*/}</code>) đã đổi <code>.tar.gz</code> thành <code>.zip</code> bằng khai triển tham số <code>${ten/.tar.gz/.zip}</code> (nếu không có <code>.tar.gz</code> thì giữ nguyên).<br>- <b>Bắt buộc</b>: không gọi bất kỳ chương trình ngoài nào (<code>basename</code>, <code>dirname</code>, <code>sed</code>, <code>awk</code>, <code>tr</code>, <code>expr</code>, <code>cat</code>...) bên trong <code>bai.sh</code>. Máy chấm sẽ chạy thử <code>bai.sh</code> với <code>PATH=\"\"</code> để kiểm tra.<br>- Xử lý ca biên: nếu thiếu tham số hoặc tệp không tồn tại, in thông báo lỗi ra <code>stderr</code> và thoát mã khác 0; nếu tệp rỗng, không in gì và thoát mã <code>0</code>.<br><br>Ví dụ với dòng <code>/srv/labflow/2026-09-28/api v2.tar.gz</code> ở dòng đầu tiên:</p><pre>0001|/srv/labflow/2026-09-28|api v2.zip</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use Bash parameter expansion for path components.|||Đọc từng dòng giữ nguyên dấu cách bằng `while IFS= read -r dong || [ -n \"$dong\" ]; do ... done < \"$1\"`. Tăng bộ đếm bằng `i=$((i + 1))` và định dạng vào biến bằng `printf -v stt '%04d' \"$i\"`.",
+        "Use printf -v for formatted variables.|||Tách thư mục bằng `${dong%/*}`, tách tên tệp bằng `${dong##*/}`, đổi đuôi bằng `${ten/.tar.gz/.zip}`. Mọi thao tác này đều là cú pháp/lệnh dựng sẵn của bash nên chạy tốt ngay cả khi `PATH=\"\"`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-133-eliminate-forks-inside-a-loop-using.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ds.txt\n/srv/labflow/releases/2026-09-28/api v2.tar.gz\n/srv/labflow/releases/2026-09-28/worker.tar.gz\n/srv/labflow/releases/2026-09-29/bao cao thang.tar.gz\n/srv/labflow/releases/2026-09-29/README.md\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-133-eliminate-forks-inside-a-loop-using.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\n\nBASH_BIN=$(command -v bash)\ntmp=\".kiem_tmp_$$\"\nmkdir -p \"$tmp\"\ntrap 'rm -rf \"$tmp\"' EXIT\n\ncat <<'EOF' > \"$tmp/ky_vong_1.txt\"\n0001|/srv/labflow/releases/2026-09-28|api v2.zip\n0002|/srv/labflow/releases/2026-09-28|worker.zip\n0003|/srv/labflow/releases/2026-09-29|bao cao thang.zip\n0004|/srv/labflow/releases/2026-09-29|README.md\nEOF\n\n\"$BASH_BIN\" ./bai.sh ds.txt > \"$tmp/out1.txt\" 2> \"$tmp/err1.txt\"\nrc=$?\nif [ \"$rc\" -ne 0 ]; then\n  echo \"Script thoát mã lỗi khi chạy với ds.txt hợp lệ.\"\n  exit 1\nfi\n\nif ! diff -u \"$tmp/ky_vong_1.txt\" \"$tmp/out1.txt\" >/dev/null 2>&1; then\n  echo \"Đầu ra của bai.sh với ds.txt chưa đúng định dạng <STT>|<thu-muc>|<ten-moi>.\"\n  exit 1\nfi\n\nPATH=\"\" \"$BASH_BIN\" ./bai.sh ds.txt > \"$tmp/out_nopath.txt\" 2> \"$tmp/err_nopath.txt\"\nrc=$?\nif [ \"$rc\" -ne 0 ] || ! diff -u \"$tmp/ky_vong_1.txt\" \"$tmp/out_nopath.txt\" >/dev/null 2>&1; then\n  echo \"Script vẫn gọi lệnh ngoài thay vì dùng hoàn toàn lệnh dựng sẵn và khai triển tham số của bash.\"\n  exit 1\nfi\n\ncat <<'EOF' > \"$tmp/du lieu kho.txt\"\n/opt/app web/ban 1/goi chinh.tar.gz\n/opt/app web/ban 2/ghi chu.txt\nEOF\n\ncat <<'EOF' > \"$tmp/ky_vong_2.txt\"\n0001|/opt/app web/ban 1|goi chinh.zip\n0002|/opt/app web/ban 2|ghi chu.txt\nEOF\n\nPATH=\"\" \"$BASH_BIN\" ./bai.sh \"$tmp/du lieu kho.txt\" > \"$tmp/out2.txt\" 2> \"$tmp/err2.txt\"\nrc=$?\nif [ \"$rc\" -ne 0 ] || ! diff -u \"$tmp/ky_vong_2.txt\" \"$tmp/out2.txt\" >/dev/null 2>&1; then\n  echo \"Script xử lý sai khi tên tệp đầu vào hoặc đường dẫn bên trong chứa nhiều dấu cách.\"\n  exit 1\nfi\n\n: > \"$tmp/rong.txt\"\nPATH=\"\" \"$BASH_BIN\" ./bai.sh \"$tmp/rong.txt\" > \"$tmp/out3.txt\" 2> \"$tmp/err3.txt\"\nrc=$?\nif [ \"$rc\" -ne 0 ] || [ -s \"$tmp/out3.txt\" ]; then\n  echo \"Với tệp rỗng, bai.sh phải không in gì và thoát mã 0.\"\n  exit 1\nfi\n\nif \"$BASH_BIN\" ./bai.sh >/dev/null 2>&1; then\n  echo \"Khi thiếu tham số, bai.sh phải thoát mã khác 0.\"\n  exit 1\nfi\n\nif \"$BASH_BIN\" ./bai.sh \"$tmp/khong-ton-tai.txt\" >/dev/null 2>&1; then\n  echo \"Khi tệp không tồn tại, bai.sh phải thoát mã khác 0.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -eu\n\nif [ \"$#\" -lt 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cach dung: $0 <tep-danh-sach>\" >&2\n  exit 1\nfi\n\n# Không dùng $(basename), $(dirname), $(sed) hay $(printf) để tránh fork\ni=0\nwhile IFS= read -r dong || [ -n \"$dong\" ]; do\n  i=$((i + 1))\n  printf -v stt '%04d' \"$i\"\n  thu_muc=${dong%/*}\n  ten=${dong##*/}\n  ten_moi=${ten/.tar.gz/.zip}\n  printf '%s|%s|%s\\n' \"$stt\" \"$thu_muc\" \"$ten_moi\"\ndone < \"$1\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Builtins avoid process creation in the loop. Prefix and suffix removal work even with an empty PATH.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -eu\n\nif [ \"$#\" -lt 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cach dung: $0 &lt;tep-danh-sach&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ni=0\nwhile IFS= read -r dong || [ -n \"$dong\" ]; do\n  i=$((i + 1))\n  printf -v stt '%04d' \"$i\"\n  thu_muc=${dong%/*}\n  ten=${dong##*/}\n  ten_moi=${ten/.tar.gz/.zip}\n  printf '%s|%s|%s\\n' \"$stt\" \"$thu_muc\" \"$ten_moi\"\ndone &lt; \"$1\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Các phép khai triển tham số <code>${dong%/*}</code>, <code>${dong##*/}</code>, <code>${ten/.tar.gz/.zip}</code>, phép tính <code>(( ... ))</code>/<code>$(( ... ))</code> và <code>printf -v</code> đều chạy trực tiếp trong tiến trình bash hiện tại mà không tạo tiến trình con (fork), nhanh hơn hàng trăm lần so với gọi <code>dirname</code>, <code>basename</code>, <code>sed</code> hay <code>expr</code> trong vòng lặp. Khi chạy thử với <code>PATH=\"\"</code>, mọi lệnh ngoài sẽ không tìm thấy, giúp xác nhận chắc chắn script thuần bash.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -eu\n\nif [ \"$#\" -lt 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cach dung: $0 &lt;tep-danh-sach&gt;\" &gt;&amp;2\n  exit 1\nfi\n\n# Không dùng $(basename), $(dirname), $(sed) hay $(printf) để tránh fork\ni=0\nwhile IFS= read -r dong || [ -n \"$dong\" ]; do\n  i=$((i + 1))\n  printf -v stt '%04d' \"$i\"\n  thu_muc=${dong%/*}\n  ten=${dong##*/}\n  ten_moi=${ten/.tar.gz/.zip}\n  printf '%s|%s|%s\\n' \"$stt\" \"$thu_muc\" \"$ten_moi\"\ndone &lt; \"$1\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.3 Analyze a GNU parallel --joblog to find the slowest failed jobs",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "positional arguments",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-13-3-song-song-toc-do"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The order-log pipeline just ran a batch with <code>parallel -j4 --joblog joblog.tsv ...</code> and exited with status <code>3</code> (meaning 3 jobs failed). The resulting <code>joblog.tsv</code> (Tab-separated, with GNU <code>parallel</code>'s standard 9 columns: <code>Seq</code>, <code>Host</code>, <code>Starttime</code>, <code>JobRuntime</code>, <code>Send</code>, <code>Receive</code>, <code>Exitval</code>, <code>Signal</code>, <code>Command</code>) is already in the directory.<br><br>Filter for failed jobs (<code>Exitval</code> not equal to <code>0</code>, skipping the header row), sort them by <code>JobRuntime</code> in <b>descending numeric order</b> (slowest first), and write to <code>ket-qua.txt</code> with 4 Tab-separated (<code>\\t</code>) columns per line:</p><pre>&lt;Seq&gt;\t&lt;Exitval&gt;\t&lt;JobRuntime&gt;\t&lt;Command&gt;</pre><p>Note that the <code>Command</code> column contains spaces, so you must split fields on Tab (<code>\\t</code>), not whitespace.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hệ thống xử lý log đơn hàng vừa chạy một đợt tác vụ bằng <code>parallel -j4 --joblog joblog.tsv ...</code> và trả về mã thoát <code>3</code> (nghĩa là có 3 việc thất bại). Tệp nhật ký <code>joblog.tsv</code> (phân cách bằng ký tự Tab <code>\\t</code>, đúng cấu trúc 9 cột chuẩn của GNU <code>parallel --joblog</code>: <code>Seq</code>, <code>Host</code>, <code>Starttime</code>, <code>JobRuntime</code>, <code>Send</code>, <code>Receive</code>, <code>Exitval</code>, <code>Signal</code>, <code>Command</code>) đã được tạo sẵn trong thư mục.<br><br>Hãy lọc ra các việc bị lỗi (<code>Exitval</code> khác <code>0</code>, bỏ dòng tiêu đề), sắp xếp theo <code>JobRuntime</code> <b>giảm dần theo giá trị số</b> (chậm nhất lên đầu), và ghi vào <code>ket-qua.txt</code> mỗi dòng gồm 4 cột cách nhau bằng ký tự Tab (<code>\\t</code>):</p><pre>&lt;Seq&gt;\t&lt;Exitval&gt;\t&lt;JobRuntime&gt;\t&lt;Command&gt;</pre><p>Chú ý cột <code>Command</code> có chứa dấu cách nên phải tách cột bằng Tab (<code>\\t</code>), không tách theo dấu cách.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Select jobs with a nonzero exit value.|||Trong `awk`, dùng `-F'\\t'` để tách cột đúng theo Tab; bỏ dòng đầu bằng `NR > 1` và lọc việc lỗi bằng `$7 != 0`, sau đó in ra `$1`, `$7`, `$4`, `$9` cách nhau bởi `\\t`.",
+        "Sort the third output column numerically in descending order.|||Nối sang `LC_ALL=C sort -t $'\\t' -k3,3nr > ket-qua.txt` để sắp xếp cột thứ 3 (`JobRuntime`) giảm dần theo giá trị số (không phải theo thứ tự chữ cái)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-133-analyze-a-gnu-parallel-joblog-to-fi.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf 'Seq\\tHost\\tStarttime\\tJobRuntime\\tSend\\tReceive\\tExitval\\tSignal\\tCommand\\n' > joblog.tsv\nprintf '1\\t:\\t1727500001.100\\t0.412\\t0\\t0\\t0\\t0\\tgzip -t don 01.gz\\n' >> joblog.tsv\nprintf '2\\t:\\t1727500001.105\\t1.850\\t0\\t0\\t1\\t0\\tgzip -t don 02.gz\\n' >> joblog.tsv\nprintf '3\\t:\\t1727500001.110\\t0.230\\t0\\t0\\t0\\t0\\tgzip -t don 03.gz\\n' >> joblog.tsv\nprintf '4\\t:\\t1727500001.115\\t11.240\\t0\\t0\\t2\\t0\\tgzip -t bao cao 04.gz\\n' >> joblog.tsv\nprintf '5\\t:\\t1727500001.520\\t0.510\\t0\\t0\\t0\\t0\\tgzip -t don 05.gz\\n' >> joblog.tsv\nprintf '6\\t:\\t1727500001.600\\t2.785\\t0\\t0\\t1\\t0\\tgzip -t don 06.gz\\n' >> joblog.tsv\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-133-analyze-a-gnu-parallel-joblog-to-fi.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\ntmp=\".kiem_tmp_$$\"\nmkdir -p \"$tmp\"\ntrap 'rm -rf \"$tmp\"' EXIT\n\nawk -F'\\t' 'NR > 1 && $7 != 0 {printf \"%s\\t%s\\t%s\\t%s\\n\", $1, $7, $4, $9}' joblog.tsv \\\n  | LC_ALL=C sort -t $'\\t' -k3,3nr > \"$tmp/ky_vong.txt\"\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 3 ]; then\n  echo \"Số dòng trong ket-qua.txt chưa đúng với số việc bị lỗi (cần bỏ dòng tiêu đề và chỉ giữ việc Exitval khác 0).\"\n  exit 1\nfi\n\nif ! diff -u \"$tmp/ky_vong.txt\" ket-qua.txt >/dev/null 2>&1; then\n  echo \"Nội dung hoặc thứ tự sắp xếp trong ket-qua.txt chưa đúng (kiểm tra ký tự tách Tab, đủ cột Command và sắp xếp số giảm dần theo JobRuntime).\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tách cột bằng Tab (-F'\\t') để không cắt mất phần lệnh có dấu cách, rồi sắp xếp số giảm dần theo cột 3\nawk -F'\\t' 'NR > 1 && $7 != 0 {printf \"%s\\t%s\\t%s\\t%s\\n\", $1, $7, $4, $9}' joblog.tsv \\\n  | LC_ALL=C sort -t $'\\t' -k3,3nr > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The tab separator preserves complete commands. Numeric ordering puts the longest failed jobs first.</p><pre>awk -F'\\t' 'NR &gt; 1 &amp;&amp; $7 != 0 {printf \"%s\\t%s\\t%s\\t%s\\n\", $1, $7, $4, $9}' joblog.tsv \\\n  | LC_ALL=C sort -t $'\\t' -k3,3nr &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Nhật ký <code>--joblog</code> của GNU <code>parallel</code> phân cách các cột bằng Tab (<code>\\t</code>), trong khi cột <code>Command</code> cuối cùng thường chứa dấu cách. Do đó cần <code>-F'\\t'</code> cho <code>awk</code> và <code>-t $'\\t'</code> cho <code>sort</code>, đồng thời dùng cờ <code>-n</code> (<code>-k3,3nr</code>) để <code>11.240</code> đứng trước <code>2.785</code> thay vì bị sắp theo thứ tự chữ cái.</p><pre># Tách cột bằng Tab (-F'\\t') để không cắt mất phần lệnh có dấu cách, rồi sắp xếp số giảm dần theo cột 3\nawk -F'\\t' 'NR &gt; 1 &amp;&amp; $7 != 0 {printf \"%s\\t%s\\t%s\\t%s\\n\", $1, $7, $4, $9}' joblog.tsv \\\n  | LC_ALL=C sort -t $'\\t' -k3,3nr &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.3 Arithmetic command status",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "echo",
+        "exit status",
+        "variables",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-13-3-song-song-toc-do"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>dang=0\n(( dang++ ))\necho \"lan1=$? dang=$dang\"\n(( dang++ ))\necho \"lan2=$? dang=$dang\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>dang=0\n(( dang++ ))\necho \"lan1=$? dang=$dang\"\n(( dang++ ))\necho \"lan2=$? dang=$dang\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 13.3 Arithmetic command status\n\nAnswer in the answer panel (no code needed).\n\n1. What does this snippet print when calling (( dang++ )) twice starting from dang=0?Đoạn lệnh sau in ra gì khi gọi (( dang++ )) hai lần bắt đầu từ dang=0?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nlan1=1 dang=1\nlan2=0 dang=2\n\nPost-increment returns the previous arithmetic value. Zero gives failure on the first call and the next value gives success.\n\nToán tử hậu tố `dang++` trả về giá trị cũ của `dang` rồi mới tăng biến lên `1`. Trong bash, biểu thức số học `(( ... ))` có giá trị bằng `0` sẽ trả mã thoát `1` (thất bại), còn khác `0` trả mã thoát `0` (thành công). Vì vậy lần đầu `dang` tăng từ `0` lên `1` nhưng `$?` là `1` (dễ làm script bật `set -e` dừng đột ngột trên bash 4+); lần hai giá trị cũ là `1` nên `$?` là `0` và `dang` lên `2`. Khi bật `set -e`, nên viết `dang=$((dang + 1))`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>lan1=1 dang=1\nlan2=0 dang=2</pre><p>Post-increment returns the previous arithmetic value. Zero gives failure on the first call and the next value gives success.</p>",
+      "solutionExplanationHtmlVi": "<pre>lan1=1 dang=1\nlan2=0 dang=2</pre><p>Toán tử hậu tố <code>dang++</code> trả về giá trị cũ của <code>dang</code> rồi mới tăng biến lên <code>1</code>. Trong bash, biểu thức số học <code>(( ... ))</code> có giá trị bằng <code>0</code> sẽ trả mã thoát <code>1</code> (thất bại), còn khác <code>0</code> trả mã thoát <code>0</code> (thành công). Vì vậy lần đầu <code>dang</code> tăng từ <code>0</code> lên <code>1</code> nhưng <code>$?</code> là <code>1</code> (dễ làm script bật <code>set -e</code> dừng đột ngột trên bash 4+); lần hai giá trị cũ là <code>1</code> nên <code>$?</code> là <code>0</code> và <code>dang</code> lên <code>2</code>. Khi bật <code>set -e</code>, nên viết <code>dang=$((dang + 1))</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this snippet print when calling <code>(( dang++ ))</code> twice starting from <code>dang=0</code>?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì khi gọi <code>(( dang++ ))</code> hai lần bắt đầu từ <code>dang=0</code>?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>lan1=1 dang=1\nlan2=0 dang=2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>lan1=0 dang=0\nlan2=1 dang=1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>lan1=0 dang=1\nlan2=0 dang=2</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>lan1=1 dang=0\nlan2=1 dang=0</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Post-increment returns the previous arithmetic value. Zero gives failure on the first call and the next value gives success.</p><p><i>VI: Toán tử hậu tố <code>dang++</code> trả về giá trị cũ của <code>dang</code> rồi mới tăng biến lên <code>1</code>. Trong bash, biểu thức số học <code>(( ... ))</code> có giá trị bằng <code>0</code> sẽ trả mã thoát <code>1</code> (thất bại), còn khác <code>0</code> trả mã thoát <code>0</code> (thành công). Vì vậy lần đầu <code>dang</code> tăng từ <code>0</code> lên <code>1</code> nhưng <code>$?</code> là <code>1</code> (dễ làm script bật <code>set -e</code> dừng đột ngột trên bash 4+); lần hai giá trị cũ là <code>1</code> nên <code>$?</code> là <code>0</code> và <code>dang</code> lên <code>2</code>. Khi bật <code>set -e</code>, nên viết <code>dang=$((dang + 1))</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 13.3 Write a wait -n -p job queue to detect corrupt archives",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-13-3-song-song-toc-do"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> project archives logs as <code>.gz</code> files in <code>kho-gz/</code> (some with spaces in their names, and some corrupt). You need a script that checks archive integrity with <code>gzip -t</code> under bounded concurrency, reports the exact corrupt filenames, and exits non-zero for cron/CI.<br><br>Write <code>bai.sh</code> (for Linux bash 5.1+) taking <code>./bai.sh &lt;directory&gt; [max]</code>:<br>- If <code>&lt;directory&gt;</code> is missing or not a directory, print an error to <code>stderr</code> and exit non-zero. <code>[max]</code> is the maximum concurrent jobs (default <code>3</code>).<br>- Iterate over all <code>*.gz</code> files in <code>&lt;directory&gt;</code> (handling spaces safely; if there are no <code>.gz</code> files, print nothing and exit <code>0</code>).<br>- Build a queue with <code>wait -n -p pid</code> and an associative array <code>declare -A</code> (mapping PID to filename) to keep at most <code>max</code> <code>gzip -t -- \"$f\" 2&gt;/dev/null</code> processes running at once.<br>- Whenever a check fails (non-zero exit status), print exactly one line <code>LOI: &lt;filename&gt;</code> to <code>stdout</code> (basename only, without directory path). Print nothing for valid archives.<br>- Exit <code>1</code> if at least one archive is corrupt; exit <code>0</code> if all are valid (or none exist).<br><br>Example output when two archives are corrupt:</p><pre>LOI: bao cao 02.gz\nLOI: don 04.gz</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đồ án nhóm <b>LabFlow</b> sao lưu log thành nhiều tệp <code>.gz</code> trong thư mục <code>kho-gz/</code> (có tên chứa dấu cách và có tệp bị hỏng). Bạn cần một script kiểm tra toàn vẹn bằng <code>gzip -t</code> chạy song song giới hạn số luồng, biết chính xác tệp nào hỏng và trả mã thoát lỗi cho cron/CI.<br><br>Hãy viết script <code>bai.sh</code> (chạy trên bash 5.1+ của Linux) nhận tham số <code>./bai.sh &lt;thu-muc&gt; [max]</code>:<br>- Nếu thiếu <code>&lt;thu-muc&gt;</code> hoặc <code>&lt;thu-muc&gt;</code> không phải thư mục, in thông báo lỗi ra <code>stderr</code> và thoát mã khác 0. Tham số <code>[max]</code> là số việc song song tối đa (mặc định <code>3</code>).<br>- Duyệt mọi tệp <code>*.gz</code> trong <code>&lt;thu-muc&gt;</code> (an toàn với dấu cách; nếu thư mục không có tệp <code>.gz</code> nào thì không in gì và thoát <code>0</code>).<br>- Dùng hàng đợi tự viết với <code>wait -n -p pid</code> và mảng kết hợp <code>declare -A</code> (ánh xạ PID sang tên tệp) để luôn chạy tối đa <code>max</code> tiến trình <code>gzip -t -- \"$f\" 2&gt;/dev/null</code> cùng lúc.<br>- Mỗi khi có tệp hỏng (mã thoát khác 0), in ra <code>stdout</code> đúng một dòng <code>LOI: &lt;ten-tep&gt;</code> (chỉ tên tệp gốc, không kèm đường dẫn thư mục). Không in gì cho tệp hợp lệ.<br>- Nếu có ít nhất một tệp hỏng, <code>bai.sh</code> thoát mã <code>1</code>; nếu mọi tệp đều hợp lệ (hoặc không có tệp <code>.gz</code>), thoát <code>0</code>.<br><br>Ví dụ đầu ra khi hai tệp hỏng:</p><pre>LOI: bao cao 02.gz\nLOI: don 04.gz</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use wait -n with -p to identify completed jobs.|||Khai báo `declare -A ten=()`, khi chạy nền `gzip -t -- \"$f\" 2>/dev/null &` thì lưu `ten[$!]=${f##*/}`. Khi số việc đang chạy đạt `max`, gọi hàm chờ một việc xong bằng `wait -n -p pid` để lấy mã thoát và biết PID nào vừa kết thúc.",
+        "Enable nullglob and preserve each exit status.|||Tránh hai bẫy trong bài học: không dùng `wait` trơn (vì nó luôn trả mã `0` dù có việc lỗi), và nếu bật `set -e` thì không viết `(( dang++ ))` khi `dang=0` (hãy viết `dang=$((dang + 1))`). Dùng `shopt -s nullglob` để xử lý thư mục không có tệp `.gz`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-133-write-a-wait-n-p-job-queue-to-detec.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p kho-gz\nprintf 'du lieu log 01 hop le\\n' | gzip -c > \"kho-gz/log 01.gz\"\nprintf 'tep nay bi hong khong dung dinh dang gzip\\n' > \"kho-gz/bao cao 02.gz\"\nprintf 'du lieu log 03 hop le\\n' | gzip -c > \"kho-gz/log-03.gz\"\nprintf 'du lieu bi cat cut hong\\n' > \"kho-gz/don 04.gz\"\nprintf 'du lieu log 05 hop le\\n' | gzip -c > \"kho-gz/log 05.gz\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-133-write-a-wait-n-p-job-queue-to-detec.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\n\ntmp=\".kiem_tmp_$$\"\nmkdir -p \"$tmp\"\ntrap 'rm -rf \"$tmp\"' EXIT\n\nbash ./bai.sh kho-gz 2 > \"$tmp/out1.txt\" 2> \"$tmp/err1.txt\"\nrc=$?\nif [ \"$rc\" -eq 0 ]; then\n  echo \"Script phải thoát mã khác 0 khi phát hiện tệp .gz bị hỏng (không dùng wait trơn).\"\n  exit 1\nfi\n\ncat <<'EOF' > \"$tmp/ky_vong_1.txt\"\nLOI: bao cao 02.gz\nLOI: don 04.gz\nEOF\n\nLC_ALL=C sort \"$tmp/out1.txt\" > \"$tmp/out1_sorted.txt\"\nif ! diff -u \"$tmp/ky_vong_1.txt\" \"$tmp/out1_sorted.txt\" >/dev/null 2>&1; then\n  echo \"Danh sách tệp hỏng in ra chưa đúng định dạng 'LOI: <ten-tep>' hoặc thiếu tệp lỗi.\"\n  exit 1\nfi\n\nmkdir -p \"$tmp/hop le\"\nprintf 'ok 1\\n' | gzip -c > \"$tmp/hop le/du lieu 1.gz\"\nprintf 'ok 2\\n' | gzip -c > \"$tmp/hop le/du lieu 2.gz\"\nprintf 'ok 3\\n' | gzip -c > \"$tmp/hop le/du-lieu-3.gz\"\n\nbash ./bai.sh \"$tmp/hop le\" 2 > \"$tmp/out2.txt\" 2> \"$tmp/err2.txt\"\nrc=$?\nif [ \"$rc\" -ne 0 ] || [ -s \"$tmp/out2.txt\" ]; then\n  echo \"Khi tất cả tệp .gz đều hợp lệ, script phải không in gì và thoát mã 0.\"\n  exit 1\nfi\n\nmkdir -p \"$tmp/rong\"\nbash ./bai.sh \"$tmp/rong\" > \"$tmp/out3.txt\" 2> \"$tmp/err3.txt\"\nrc=$?\nif [ \"$rc\" -ne 0 ] || [ -s \"$tmp/out3.txt\" ]; then\n  echo \"Khi thư mục không có tệp .gz nào, script phải không in gì và thoát mã 0.\"\n  exit 1\nfi\n\nif bash ./bai.sh >/dev/null 2>&1; then\n  echo \"Khi thiếu tham số thư mục, script phải thoát mã khác 0.\"\n  exit 1\nfi\n\nif bash ./bai.sh \"$tmp/khong-ton-tai\" >/dev/null 2>&1; then\n  echo \"Khi thư mục không tồn tại, script phải thoát mã khác 0.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -u\n\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cach dung: $0 <thu-muc> [max]\" >&2\n  exit 1\nfi\n\nthu_muc=$1\nmax=${2:-3}\nif ! [[ $max =~ ^[1-9][0-9]*$ ]]; then\n  echo \"Tham so max phai la so nguyen duong\" >&2\n  exit 1\nfi\n\nshopt -s nullglob\nfiles=(\"$thu_muc\"/*.gz)\nif (( ${#files[@]} == 0 )); then\n  exit 0\nfi\n\ndang=0\nloi=0\ndeclare -A ten=()\n\n# Chờ bất kỳ 1 tiến trình nền nào kết thúc, lấy PID và mã thoát thực sự của nó\ncho_mot() {\n  local pid rc\n  if wait -n -p pid; then\n    rc=0\n  else\n    rc=$?\n  fi\n  dang=$((dang - 1))\n  if (( rc != 0 )); then\n    printf 'LOI: %s\\n' \"${ten[$pid]}\"\n    loi=1\n  fi\n}\n\nfor f in \"${files[@]}\"; do\n  while (( dang >= max )); do\n    cho_mot\n  done\n  gzip -t -- \"$f\" 2>/dev/null &\n  ten[$!]=${f##*/}\n  dang=$((dang + 1))\ndone\n\nwhile (( dang > 0 )); do\n  cho_mot\ndone\n\nexit \"$loi\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A bare wait loses individual results. A bounded queue can associate each failure with its archive.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -u\n\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cach dung: $0 &lt;thu-muc&gt; [max]\" &gt;&amp;2\n  exit 1\nfi\n\nthu_muc=$1\nmax=${2:-3}\nif ! [[ $max =~ ^[1-9][0-9]*$ ]]; then\n  echo \"Tham so max phai la so nguyen duong\" &gt;&amp;2\n  exit 1\nfi\n\nshopt -s nullglob\nfiles=(\"$thu_muc\"/*.gz)\nif (( ${#files[@]} == 0 )); then\n  exit 0\nfi\n\ndang=0\nloi=0\ndeclare -A ten=()\n\ncho_mot() {\n  local pid rc\n  if wait -n -p pid; then\n    rc=0\n  else\n    rc=$?\n  fi\n  dang=$((dang - 1))\n  if (( rc != 0 )); then\n    printf 'LOI: %s\\n' \"${ten[$pid]}\"\n    loi=1\n  fi\n}\n\nfor f in \"${files[@]}\"; do\n  while (( dang &gt;= max )); do\n    cho_mot\n  done\n  gzip -t -- \"$f\" 2&gt;/dev/null &amp;\n  ten[$!]=${f##*/}\n  dang=$((dang + 1))\ndone\n\nwhile (( dang &gt; 0 )); do\n  cho_mot\ndone\n\nexit \"$loi\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p><code>wait -n -p pid</code> chờ tiến trình nền gần nhất kết thúc, ghi PID của nó vào biến <code>pid</code> và trả về đúng mã thoát của tiến trình đó. Tra <code>ten[$pid]</code> từ mảng kết hợp <code>declare -A</code> giúp báo chính xác tệp nào hỏng, đồng thời đặt <code>loi=1</code> để script trả mã lỗi cho CI/cron. Dùng <code>wait</code> trơn không tham số sẽ luôn trả về <code>0</code>, làm che giấu lỗi.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -u\n\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cach dung: $0 &lt;thu-muc&gt; [max]\" &gt;&amp;2\n  exit 1\nfi\n\nthu_muc=$1\nmax=${2:-3}\nif ! [[ $max =~ ^[1-9][0-9]*$ ]]; then\n  echo \"Tham so max phai la so nguyen duong\" &gt;&amp;2\n  exit 1\nfi\n\nshopt -s nullglob\nfiles=(\"$thu_muc\"/*.gz)\nif (( ${#files[@]} == 0 )); then\n  exit 0\nfi\n\ndang=0\nloi=0\ndeclare -A ten=()\n\n# Chờ bất kỳ 1 tiến trình nền nào kết thúc, lấy PID và mã thoát thực sự của nó\ncho_mot() {\n  local pid rc\n  if wait -n -p pid; then\n    rc=0\n  else\n    rc=$?\n  fi\n  dang=$((dang - 1))\n  if (( rc != 0 )); then\n    printf 'LOI: %s\\n' \"${ten[$pid]}\"\n    loi=1\n  fi\n}\n\nfor f in \"${files[@]}\"; do\n  while (( dang &gt;= max )); do\n    cho_mot\n  done\n  gzip -t -- \"$f\" 2&gt;/dev/null &amp;\n  ten[$!]=${f##*/}\n  dang=$((dang + 1))\ndone\n\nwhile (( dang &gt; 0 )); do\n  cho_mot\ndone\n\nexit \"$loi\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.3 Optimize parallel order-log processing and measure with time",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-13-3-song-song-toc-do"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The e-commerce system has a <code>don-hang/</code> directory with 6 branch <code>.log</code> files (some with spaces in their names and one empty file). Each line has 4 space-separated fields:</p><pre>&lt;date&gt; &lt;order-id&gt; &lt;status&gt; &lt;amount&gt;</pre><p>The directory includes <code>thong-ke-cham.sh</code>, which runs sequentially and invokes <code>awk</code> on every line.<br><br>Complete two steps:<br>1. Write <code>bai.sh &lt;log-dir&gt; &lt;out-dir&gt;</code> that works on both Mac and Linux:<br>   - If arguments are missing or <code>&lt;log-dir&gt;</code> is not a directory, print an error to <code>stderr</code> and exit non-zero. Create <code>&lt;out-dir&gt;</code> if it does not exist.<br>   - Determine CPU count portably with <code>getconf _NPROCESSORS_ONLN</code> (do not rely on <code>nproc</code>), then use <code>xargs -0 -n1 -P</code> to process all <code>*.log</code> files in <code>&lt;log-dir&gt;</code> <b>in parallel</b> (only invoke <code>xargs</code> when at least one <code>.log</code> file exists).<br>   - For each <code>.log</code> file, use <b>a single <code>awk</code> invocation</b> to count lines where field 3 equals <code>OK</code> and sum field 4 for those lines, writing to its <b>own file</b> <code>&lt;out-dir&gt;/&lt;stem&gt;.stat</code> (e.g. <code>chi nhanh 01.log</code> -&gt; <code>&lt;out-dir&gt;/chi nhanh 01.stat</code>) with 1 line <code>&lt;ok-count&gt; &lt;ok-sum&gt;</code> (<code>0 0</code> if empty or no <code>OK</code> orders). Never have parallel jobs write to a shared file.<br>   - After all parallel jobs finish, aggregate all <code>.stat</code> files into <code>&lt;out-dir&gt;/TONG.txt</code> with exactly 2 lines:</p><pre>     tong_don=&lt;total OK orders&gt;\n     tong_tien=&lt;total OK amount&gt;</pre><p>(If <code>&lt;log-dir&gt;</code> has no <code>.log</code> files, still create <code>&lt;out-dir&gt;/TONG.txt</code> with <code>tong_don=0</code> and <code>tong_tien=0</code>, and exit <code>0</code>.)<br>2. Run <code>bai.sh don-hang ket-qua</code> timed with bash's <code>time</code> keyword using <code>TIMEFORMAT=\"real=%R user=%U sys=%S\"</code>, saving the timing line to <code>thoi-gian.txt</code> (remember to group <code>{ time ...; } 2&gt; thoi-gian.txt</code>).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hệ thống thương mại điện tử có thư mục <code>don-hang/</code> chứa 6 tệp <code>.log</code> theo từng chi nhánh (có tệp tên chứa dấu cách và có tệp rỗng). Mỗi dòng có 4 cột cách nhau bằng dấu cách:</p><pre>&lt;ngay&gt; &lt;ma-don&gt; &lt;trang-thai&gt; &lt;so-tien&gt;</pre><p>Trong thư mục có sẵn <code>thong-ke-cham.sh</code> làm tuần tự và gọi <code>awk</code> cho từng dòng nên rất chậm.<br><br>Hãy làm 2 bước:<br>1. Viết script <code>bai.sh &lt;thu-muc-log&gt; &lt;thu-muc-ra&gt;</code> chạy được trên cả Mac và Linux:<br>   - Nếu thiếu tham số hoặc <code>&lt;thu-muc-log&gt;</code> không phải thư mục, báo lỗi ra <code>stderr</code> và thoát mã khác 0. Tự tạo <code>&lt;thu-muc-ra&gt;</code> nếu chưa có.<br>   - Lấy số nhân CPU một cách di động bằng <code>getconf _NPROCESSORS_ONLN</code> (không phụ thuộc <code>nproc</code>), sau đó dùng <code>xargs -0 -n1 -P</code> để xử lý <b>song song</b> mọi tệp <code>*.log</code> trong <code>&lt;thu-muc-log&gt;</code> (chỉ chạy <code>xargs</code> khi có ít nhất 1 tệp <code>.log</code>).<br>   - Với mỗi tệp <code>.log</code>, dùng <b>một lệnh <code>awk</code> duy nhất</b> đếm số đơn có cột 3 bằng <code>OK</code> và cộng tổng cột 4 của các đơn đó, ghi ra <b>tệp riêng</b> <code>&lt;thu-muc-ra&gt;/&lt;ten-goc&gt;.stat</code> (ví dụ <code>chi nhanh 01.log</code> -&gt; <code>&lt;thu-muc-ra&gt;/chi nhanh 01.stat</code>) theo đúng 1 dòng <code>&lt;so-don-OK&gt; &lt;tong-tien&gt;</code> (tệp rỗng hoặc không có đơn <code>OK</code> thì ghi <code>0 0</code>). Không để nhiều tiến trình song song cùng ghi vào một tệp chung.<br>   - Khi các việc song song xong hết, tổng hợp tất cả tệp <code>.stat</code> thành <code>&lt;thu-muc-ra&gt;/TONG.txt</code> gồm đúng 2 dòng:</p><pre>     tong_don=&lt;tổng số đơn OK&gt;\n     tong_tien=&lt;tổng tiền các đơn OK&gt;</pre><p>(Nếu <code>&lt;thu-muc-log&gt;</code> không có tệp <code>.log</code> nào, vẫn tạo <code>&lt;thu-muc-ra&gt;/TONG.txt</code> với <code>tong_don=0</code> và <code>tong_tien=0</code>, rồi thoát <code>0</code>.)<br>2. Chạy <code>bai.sh don-hang ket-qua</code> và đo thời gian bằng từ khoá <code>time</code> của bash với <code>TIMEFORMAT=\"real=%R user=%U sys=%S\"</code>, ghi dòng thời gian đo được vào tệp <code>thoi-gian.txt</code> (nhớ gom nhóm <code>{ time ...; } 2&gt; thoi-gian.txt</code>).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Write a separate result per input.|||Trong `bai.sh`, dùng `shopt -s nullglob; logs=(\"$thu_muc_log\"/*.log)` để kiểm tra số tệp trước khi chạy `printf '%s\\0' \"${logs[@]}\" | xargs -0 -n1 -P\"$luong\" sh -c '...' _ \"$thu_muc_ra\"`. Bên trong `sh -c`, lấy tên gốc bằng `${f##*/}` và `${ten%.log}` rồi ghi kết quả `awk` ra `\"$ra/$goc.stat\"`.",
+        "Set TIMEFORMAT and redirect a group containing time.|||Để bắt đầu ra của từ khoá `time` vào tệp, đặt `TIMEFORMAT=\"real=%R user=%U sys=%S\"` ở câu lệnh trước (cách bằng `;` hoặc xuống dòng), rồi gom nhóm `{ time ./bai.sh don-hang ket-qua; } 2> thoi-gian.txt`. Nếu viết `time ./bai.sh ... 2> thoi-gian.txt` không có `{ ...; }`, `2>` chỉ chuyển hướng lỗi của `bai.sh` chứ không bắt được đầu ra của `time`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-133-optimize-parallel-order-log-process.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p don-hang\n\ncat <<'EOF' > \"don-hang/chi nhanh 01.log\"\n2026-09-28 DH001 OK 150000\n2026-09-28 DH002 HUY 80000\n2026-09-28 DH003 OK 250000\nEOF\n\ncat <<'EOF' > \"don-hang/chi nhanh 02.log\"\n2026-09-28 DH004 OK 120000\n2026-09-28 DH005 OK 180000\n2026-09-28 DH006 OK 300000\nEOF\n\ncat <<'EOF' > \"don-hang/chi-nhanh-03.log\"\n2026-09-28 DH007 HUY 95000\n2026-09-28 DH008 LOI 45000\nEOF\n\n: > \"don-hang/chi nhanh 04.log\"\n\ncat <<'EOF' > \"don-hang/chi-nhanh-05.log\"\n2026-09-28 DH009 OK 500000\nEOF\n\ncat <<'EOF' > \"don-hang/chi-nhanh-06.log\"\n2026-09-28 DH010 OK 75000\n2026-09-28 DH011 OK 125000\nEOF\n\ncat <<'EOF' > thong-ke-cham.sh\n#!/usr/bin/env bash\ntong_don=0\ntong_tien=0\nfor f in don-hang/*.log; do\n  while read -r dong; do\n    tt=$(echo \"$dong\" | awk '{print $3}')\n    if [ \"$tt\" = \"OK\" ]; then\n      tien=$(echo \"$dong\" | awk '{print $4}')\n      tong_don=$((tong_don + 1))\n      tong_tien=$((tong_tien + tien))\n    fi\n  done < \"$f\"\ndone\nprintf 'tong_don=%d\\ntong_tien=%d\\n' \"$tong_don\" \"$tong_tien\"\nEOF\nchmod +x thong-ke-cham.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-133-optimize-parallel-order-log-process.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\n\nif [ ! -f ket-qua/TONG.txt ]; then\n  echo \"Chưa có tệp ket-qua/TONG.txt (hãy chạy bai.sh don-hang ket-qua).\"\n  exit 1\nfi\n\nif [ ! -f thoi-gian.txt ]; then\n  echo \"Chưa có tệp thoi-gian.txt.\"\n  exit 1\nfi\n\nso_dong_tg=$(wc -l < thoi-gian.txt | tr -d ' ')\nif [ \"$so_dong_tg\" -ne 1 ] || ! grep -Eq '^real=[0-9]+(\\.[0-9]+)? user=[0-9]+(\\.[0-9]+)? sys=[0-9]+(\\.[0-9]+)?$' thoi-gian.txt; then\n  echo \"Tệp thoi-gian.txt chưa đúng 1 dòng theo TIMEFORMAT='real=%R user=%U sys=%S' (kiểm tra lại cách gom nhóm { time ...; } 2>).\"\n  exit 1\nfi\n\ntmp=\".kiem_tmp_$$\"\nmkdir -p \"$tmp\"\ntrap 'rm -rf \"$tmp\"' EXIT\n\ncat <<'EOF' > \"$tmp/tong_1.txt\"\ntong_don=8\ntong_tien=1700000\nEOF\n\nif ! diff -u \"$tmp/tong_1.txt\" ket-qua/TONG.txt >/dev/null 2>&1; then\n  echo \"Nội dung ket-qua/TONG.txt chưa đúng.\"\n  exit 1\nfi\n\nkiem_stat() {\n  if [ ! -f \"$1\" ]; then\n    echo \"Thiếu tệp thống kê riêng cho một chi nhánh (kiểm tra xử lý tên tệp có dấu cách).\"\n    exit 1\n  fi\n  if [ \"$(cat \"$1\")\" != \"$2\" ]; then\n    echo \"Nội dung tệp .stat chưa đúng định dạng '<so-don-OK> <tong-tien>'.\"\n    exit 1\n  fi\n}\n\nkiem_stat \"ket-qua/chi nhanh 01.stat\" \"2 400000\"\nkiem_stat \"ket-qua/chi nhanh 02.stat\" \"3 600000\"\nkiem_stat \"ket-qua/chi-nhanh-03.stat\" \"0 0\"\nkiem_stat \"ket-qua/chi nhanh 04.stat\" \"0 0\"\nkiem_stat \"ket-qua/chi-nhanh-05.stat\" \"1 500000\"\nkiem_stat \"ket-qua/chi-nhanh-06.stat\" \"2 200000\"\n\n# Bộ dữ liệu thử thứ 2: thư mục đầu vào và đầu ra đều có dấu cách, kèm tệp rỗng\nmkdir -p \"$tmp/logs 2\"\ncat <<'EOF' > \"$tmp/logs 2/ca sang 1.log\"\n2026-09-29 DH101 OK 1000\n2026-09-29 DH102 HUY 500\nEOF\ncat <<'EOF' > \"$tmp/logs 2/ca toi 2.log\"\n2026-09-29 DH103 OK 2500\n2026-09-29 DH104 OK 500\nEOF\n: > \"$tmp/logs 2/ca trong 3.log\"\n\nif ! bash ./bai.sh \"$tmp/logs 2\" \"$tmp/ra 2\" >/dev/null 2>&1; then\n  echo \"bai.sh thất bại khi chạy trên bộ dữ liệu thứ hai có dấu cách trong tên thư mục và tệp.\"\n  exit 1\nfi\n\nkiem_stat \"$tmp/ra 2/ca sang 1.stat\" \"1 1000\"\nkiem_stat \"$tmp/ra 2/ca toi 2.stat\" \"2 3000\"\nkiem_stat \"$tmp/ra 2/ca trong 3.stat\" \"0 0\"\n\ncat <<'EOF' > \"$tmp/tong_2.txt\"\ntong_don=3\ntong_tien=4000\nEOF\n\nif ! diff -u \"$tmp/tong_2.txt\" \"$tmp/ra 2/TONG.txt\" >/dev/null 2>&1; then\n  echo \"TONG.txt sai khi chạy bai.sh trên bộ dữ liệu thứ hai.\"\n  exit 1\nfi\n\n# Bộ dữ liệu rỗng: không có tệp .log nào\nmkdir -p \"$tmp/rong\"\nif ! bash ./bai.sh \"$tmp/rong\" \"$tmp/ra_rong\" >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát mã 0 khi thư mục đầu vào không có tệp .log nào.\"\n  exit 1\nfi\n\ncat <<'EOF' > \"$tmp/tong_rong.txt\"\ntong_don=0\ntong_tien=0\nEOF\n\nif [ ! -f \"$tmp/ra_rong/TONG.txt\" ] || ! diff -u \"$tmp/tong_rong.txt\" \"$tmp/ra_rong/TONG.txt\" >/dev/null 2>&1; then\n  echo \"Khi thư mục log rỗng, bai.sh vẫn phải tạo TONG.txt với giá trị 0.\"\n  exit 1\nfi\n\n# Thiếu tham số hoặc thư mục không tồn tại\nif bash ./bai.sh >/dev/null 2>&1; then\n  echo \"Khi thiếu tham số, bai.sh phải thoát mã khác 0.\"\n  exit 1\nfi\n\nif bash ./bai.sh \"$tmp/khong-ton-tai\" \"$tmp/ra_loi\" >/dev/null 2>&1; then\n  echo \"Khi thư mục log không tồn tại, bai.sh phải thoát mã khác 0.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -e\n\nif [ \"$#\" -lt 2 ] || [ ! -d \"$1\" ]; then\n  echo \"Cach dung: $0 <thu-muc-log> <thu-muc-ra>\" >&2\n  exit 1\nfi\n\nthu_muc_log=$1\nthu_muc_ra=$2\nmkdir -p -- \"$thu_muc_ra\"\n\n# Lấy số nhân CPU chạy được trên cả Mac và Linux\nluong=$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)\nif [ \"$luong\" -gt 4 ]; then\n  luong=4\nfi\n\nshopt -s nullglob\nlogs=(\"$thu_muc_log\"/*.log)\n\nif [ \"${#logs[@]}\" -gt 0 ]; then\n  # Chạy song song từng tệp bằng một awk duy nhất, ghi ra tệp .stat riêng để tránh ghi đè\n  printf '%s\\0' \"${logs[@]}\" | xargs -0 -n1 -P\"$luong\" sh -c '\n    ra=$1\n    f=$2\n    ten=${f##*/}\n    goc=${ten%.log}\n    awk '\\''$3 == \"OK\" { d++; t += $4 } END { printf \"%d %d\\n\", d + 0, t + 0 }'\\'' \"$f\" > \"$ra/$goc.stat\"\n  ' _ \"$thu_muc_ra\"\nfi\n\n# Tổng hợp kết quả sau khi mọi tiến trình song song đã hoàn tất\nstats=(\"$thu_muc_ra\"/*.stat)\nif [ \"${#stats[@]}\" -gt 0 ]; then\n  awk '{ d += $1; t += $2 } END { printf \"tong_don=%d\\ntong_tien=%d\\n\", d + 0, t + 0 }' \"${stats[@]}\" > \"$thu_muc_ra/TONG.txt\"\nelse\n  printf 'tong_don=0\\ntong_tien=0\\n' > \"$thu_muc_ra/TONG.txt\"\nfi\nEOF\nchmod +x bai.sh\n\nTIMEFORMAT=\"real=%R user=%U sys=%S\"\n{ time ./bai.sh don-hang ket-qua; } 2> thoi-gian.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Independent outputs prevent workers from overwriting one another. Grouping captures the shell’s own timing report.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -e\n\nif [ \"$#\" -lt 2 ] || [ ! -d \"$1\" ]; then\n  echo \"Cach dung: $0 &lt;thu-muc-log&gt; &lt;thu-muc-ra&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nthu_muc_log=$1\nthu_muc_ra=$2\nmkdir -p -- \"$thu_muc_ra\"\n\nluong=$(getconf _NPROCESSORS_ONLN 2&gt;/dev/null || echo 2)\nif [ \"$luong\" -gt 4 ]; then\n  luong=4\nfi\n\nshopt -s nullglob\nlogs=(\"$thu_muc_log\"/*.log)\n\nif [ \"${#logs[@]}\" -gt 0 ]; then\n  # Chạy song song từng tệp bằng một awk duy nhất, ghi ra tệp .stat riêng để tránh ghi đè\n  printf '%s\\0' \"${logs[@]}\" | xargs -0 -n1 -P\"$luong\" sh -c '\n    ra=$1\n    f=$2\n    ten=${f##*/}\n    goc=${ten%.log}\n    awk '\\''$3 == \"OK\" { d++; t += $4 } END { printf \"%d %d\\n\", d + 0, t + 0 }'\\'' \"$f\" &gt; \"$ra/$goc.stat\"\n  ' _ \"$thu_muc_ra\"\nfi\n\nstats=(\"$thu_muc_ra\"/*.stat)\nif [ \"${#stats[@]}\" -gt 0 ]; then\n  awk '{ d += $1; t += $2 } END { printf \"tong_don=%d\\ntong_tien=%d\\n\", d + 0, t + 0 }' \"${stats[@]}\" &gt; \"$thu_muc_ra/TONG.txt\"\nelse\n  printf 'tong_don=0\\ntong_tien=0\\n' &gt; \"$thu_muc_ra/TONG.txt\"\nfi\nEOF\nchmod +x bai.sh\n\nTIMEFORMAT=\"real=%R user=%U sys=%S\"\n{ time ./bai.sh don-hang ket-qua; } 2&gt; thoi-gian.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Quy trình tối ưu chuẩn gồm: thay vòng lặp gọi lệnh từng dòng bằng một <code>awk</code> cho mỗi tệp, dùng <code>xargs -0 -n1 -P</code> với số luồng lấy từ <code>getconf _NPROCESSORS_ONLN</code> để chạy song song an toàn với tên có dấu cách, để mỗi việc ghi ra tệp <code>.stat</code> riêng rồi mới tổng hợp ra <code>TONG.txt</code>, và đo lại bằng từ khoá <code>time</code> trong khối <code>{ ...; } 2&gt; thoi-gian.txt</code> kèm <code>TIMEFORMAT</code>.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -e\n\nif [ \"$#\" -lt 2 ] || [ ! -d \"$1\" ]; then\n  echo \"Cach dung: $0 &lt;thu-muc-log&gt; &lt;thu-muc-ra&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nthu_muc_log=$1\nthu_muc_ra=$2\nmkdir -p -- \"$thu_muc_ra\"\n\n# Lấy số nhân CPU chạy được trên cả Mac và Linux\nluong=$(getconf _NPROCESSORS_ONLN 2&gt;/dev/null || echo 2)\nif [ \"$luong\" -gt 4 ]; then\n  luong=4\nfi\n\nshopt -s nullglob\nlogs=(\"$thu_muc_log\"/*.log)\n\nif [ \"${#logs[@]}\" -gt 0 ]; then\n  # Chạy song song từng tệp bằng một awk duy nhất, ghi ra tệp .stat riêng để tránh ghi đè\n  printf '%s\\0' \"${logs[@]}\" | xargs -0 -n1 -P\"$luong\" sh -c '\n    ra=$1\n    f=$2\n    ten=${f##*/}\n    goc=${ten%.log}\n    awk '\\''$3 == \"OK\" { d++; t += $4 } END { printf \"%d %d\\n\", d + 0, t + 0 }'\\'' \"$f\" &gt; \"$ra/$goc.stat\"\n  ' _ \"$thu_muc_ra\"\nfi\n\n# Tổng hợp kết quả sau khi mọi tiến trình song song đã hoàn tất\nstats=(\"$thu_muc_ra\"/*.stat)\nif [ \"${#stats[@]}\" -gt 0 ]; then\n  awk '{ d += $1; t += $2 } END { printf \"tong_don=%d\\ntong_tien=%d\\n\", d + 0, t + 0 }' \"${stats[@]}\" &gt; \"$thu_muc_ra/TONG.txt\"\nelse\n  printf 'tong_don=0\\ntong_tien=0\\n' &gt; \"$thu_muc_ra/TONG.txt\"\nfi\nEOF\nchmod +x bai.sh\n\nTIMEFORMAT=\"real=%R user=%U sys=%S\"\n{ time ./bai.sh don-hang ket-qua; } 2&gt; thoi-gian.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

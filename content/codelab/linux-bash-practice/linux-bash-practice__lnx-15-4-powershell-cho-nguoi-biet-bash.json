@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-15-4-powershell-cho-nguoi-biet-bash",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-15-4-powershell-cho-nguoi-biet-bash"
+  },
+  "exercises": [
+    {
+      "title": "Linux 15.4 Spaces in directory listings",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-15-4-powershell-cho-nguoi-biet-bash"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '%s\\n' '-rw-r--r-- 1 app staff 200 Jan 1 10:00 bao cao.log' | awk '{print $9}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '%s\\n' '-rw-r--r-- 1 app staff 200 Jan 1 10:00 bao cao.log' | awk '{print $9}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 15.4 Spaces in directory listings\n\nAnswer in the answer panel (no code needed).\n\n1. The command below simulates parsing a filename from an ls -l line with awk (the fragility that PowerShell's object pipeline avoids). What does it print?Đoạn lệnh sau mô phỏng cách tách tên tệp từ dòng ls -l bằng awk (vấn đề mà ống dẫn đối tượng của PowerShell giải quyết). Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nbao\n\nWhitespace splitting returns only the first word of the filename. Structured output would preserve the full name.\n\n`awk` mặc định tách trường theo mọi khoảng trắng: `$8` là `10:00`, `$9` là `bao`, còn `cao.log` bị đẩy sang `$10`. Vì vậy `awk '{print $9}'` làm mất phần sau dấu cách của tên tệp; đó là lý do PowerShell chuyền đối tượng `.NET` có thuộc tính `Name` nguyên vẹn thay vì dòng văn bản.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>bao</pre><p>Whitespace splitting returns only the first word of the filename. Structured output would preserve the full name.</p>",
+      "solutionExplanationHtmlVi": "<pre>bao</pre><p><code>awk</code> mặc định tách trường theo mọi khoảng trắng: <code>$8</code> là <code>10:00</code>, <code>$9</code> là <code>bao</code>, còn <code>cao.log</code> bị đẩy sang <code>$10</code>. Vì vậy <code>awk '{print $9}'</code> làm mất phần sau dấu cách của tên tệp; đó là lý do PowerShell chuyền đối tượng <code>.NET</code> có thuộc tính <code>Name</code> nguyên vẹn thay vì dòng văn bản.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The command below simulates parsing a filename from an <code>ls -l</code> line with <code>awk</code> (the fragility that PowerShell's object pipeline avoids). What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau mô phỏng cách tách tên tệp từ dòng <code>ls -l</code> bằng <code>awk</code> (vấn đề mà ống dẫn đối tượng của PowerShell giải quyết). Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>bao cao.log</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>cao.log</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>10:00</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>bao</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Whitespace splitting returns only the first word of the filename. Structured output would preserve the full name.</p><p><i>VI: <code>awk</code> mặc định tách trường theo mọi khoảng trắng: <code>$8</code> là <code>10:00</code>, <code>$9</code> là <code>bao</code>, còn <code>cao.log</code> bị đẩy sang <code>$10</code>. Vì vậy <code>awk '{print $9}'</code> làm mất phần sau dấu cách của tên tệp; đó là lý do PowerShell chuyền đối tượng <code>.NET</code> có thuộc tính <code>Name</code> nguyên vẹn thay vì dòng văn bản.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 15.4 Find the largest image from PowerShell JSON output",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "jq",
+        "redirection",
+        "quoting",
+        "JSON"
+      ],
+      "prerequisites": [
+        "lnx-15-4-powershell-cho-nguoi-biet-bash"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A teammate on Windows ran <code>Get-ChildItem anh | Select-Object Name, Length | ConvertTo-Json</code> on an image directory and sent you <code>anh.json</code>. Because PowerShell pipes objects, filenames containing spaces stay intact in the <code>Name</code> property, while the size is in the <code>Length</code> property.<br><br>Use <b>one</b> <code>jq</code> command to find the filename with the largest <code>Length</code> in <code>anh.json</code> and save it to <code>ket-qua.txt</code> (a single plain line with no surrounding double quotes).<br><br>Example <code>ket-qua.txt</code> format:</p><pre>image name.jpg</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đồng đội dùng Windows chạy <code>Get-ChildItem anh | Select-Object Name, Length | ConvertTo-Json</code> trên thư mục ảnh và gửi cho bạn tệp <code>anh.json</code>. Vì PowerShell chuyền đối tượng (object) nên tên tệp có dấu cách vẫn giữ nguyên trong thuộc tính <code>Name</code>, còn kích thước nằm ở thuộc tính <code>Length</code>.<br><br>Hãy dùng <b>một lệnh</b> <code>jq</code> để tìm tên tệp có <code>Length</code> lớn nhất trong <code>anh.json</code> và ghi kết quả vào <code>ket-qua.txt</code> (chỉ đúng 1 dòng là tên tệp, không có dấu ngoặc kép bao quanh).<br><br>Ví dụ định dạng <code>ket-qua.txt</code>:</p><pre>ten anh.jpg</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the Length property.|||Trong `jq`, bạn có thể tìm phần tử lớn nhất theo thuộc tính bằng `max_by(.Length)` (hoặc `sort_by(.Length) | last`).",
+        "Select the maximum object and return its Name.|||Thêm cờ `-r` (raw output) cho `jq` để bỏ dấu ngoặc kép JSON ở đầu ra trước khi ghi bằng `> ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-154-find-the-largest-image-from-powersh.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > anh.json\n[\n  {\n    \"Name\": \"avatar.png\",\n    \"Length\": 42150\n  },\n  {\n    \"Name\": \"banner tet 2026.jpg\",\n    \"Length\": 482010\n  },\n  {\n    \"Name\": \"anh du lich.jpg\",\n    \"Length\": 315400\n  },\n  {\n    \"Name\": \"thumb.png\",\n    \"Length\": 8192\n  }\n]\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-154-find-the-largest-image-from-powersh.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 1 ]; then\n  echo \"ket-qua.txt cần có đúng 1 dòng (hiện có $so_dong dòng).\"\n  loi=1\nfi\ndong=$(cat ket-qua.txt)\ncase \"$dong\" in\n  \\\"*\\\")\n    echo \"Tên tệp trong ket-qua.txt vẫn còn dấu ngoặc kép JSON.\"\n    loi=1\n    ;;\nesac\nif [ \"$loi\" -eq 0 ] && [ \"$dong\" != \"banner tet 2026.jpg\" ]; then\n  echo \"Tên tệp trong ket-qua.txt chưa phải tệp có Length lớn nhất hoặc bị cắt mất phần sau dấu cách.\"\n  loi=1\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lấy đối tượng có thuộc tính Length lớn nhất và xuất raw string không ngoặc kép\njq -r 'max_by(.Length).Name' anh.json > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The numeric length determines the largest image. Raw output returns the filename without JSON quotes.</p><pre>jq -r 'max_by(.Length).Name' anh.json &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>PowerShell chuyền đối tượng có thuộc tính <code>Name</code> và <code>Length</code>, nên khi xuất ra JSON bằng <code>ConvertTo-Json</code>, tên tệp chứa dấu cách (<code>banner tet 2026.jpg</code>) không bị vỡ như khi tách cột văn bản bằng <code>ls -l | awk</code>. Trên Linux/macOS, <code>jq -r 'max_by(.Length).Name'</code> đọc đúng thuộc tính và <code>-r</code> bỏ dấu ngoặc kép JSON; quên <code>-r</code> là lỗi rất hay gặp khi lấy chuỗi từ <code>jq</code>.</p><pre># Lấy đối tượng có thuộc tính Length lớn nhất và xuất raw string không ngoặc kép\njq -r 'max_by(.Length).Name' anh.json &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.4 Case-sensitive log matching",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "echo",
+        "grep",
+        "command substitution"
+      ],
+      "prerequisites": [
+        "lnx-15-4-powershell-cho-nguoi-biet-bash"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>data=$(printf 'ERROR db\\nError net\\nerror disk\\nINFO ok\\n')\necho \"grep=$(printf '%s\\n' \"$data\" | grep -c error)\"\necho \"select_string=$(printf '%s\\n' \"$data\" | grep -ic error)\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>data=$(printf 'ERROR db\\nError net\\nerror disk\\nINFO ok\\n')\necho \"grep=$(printf '%s\\n' \"$data\" | grep -c error)\"\necho \"select_string=$(printf '%s\\n' \"$data\" | grep -ic error)\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 15.4 Case-sensitive log matching\n\nAnswer in the answer panel (no code needed).\n\n1. This snippet compares default grep (case-sensitive) with PowerShell's Select-String default (equivalent to grep -i). What is printed?Đoạn lệnh sau so sánh hành vi mặc định của grep (phân biệt hoa/thường) và Select-String trong PowerShell (tương đương grep -i). Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\ngrep=1\nselect_string=3\n\nThe first search matches lowercase only. The second ignores case and counts all three forms.\n\n`grep -c error` phân biệt chữ hoa/thường nên chỉ khớp 1 dòng (`error disk`). `grep -ic error` (giống mặc định của `Select-String`) bỏ qua hoa/thường nên khớp cả 3 dòng `ERROR db`, `Error net` và `error disk`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>grep=1\nselect_string=3</pre><p>The first search matches lowercase only. The second ignores case and counts all three forms.</p>",
+      "solutionExplanationHtmlVi": "<pre>grep=1\nselect_string=3</pre><p><code>grep -c error</code> phân biệt chữ hoa/thường nên chỉ khớp 1 dòng (<code>error disk</code>). <code>grep -ic error</code> (giống mặc định của <code>Select-String</code>) bỏ qua hoa/thường nên khớp cả 3 dòng <code>ERROR db</code>, <code>Error net</code> và <code>error disk</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>This snippet compares default <code>grep</code> (case-sensitive) with PowerShell's <code>Select-String</code> default (equivalent to <code>grep -i</code>). What is printed?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau so sánh hành vi mặc định của <code>grep</code> (phân biệt hoa/thường) và <code>Select-String</code> trong PowerShell (tương đương <code>grep -i</code>). Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>grep=3\nselect_string=1</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>grep=1\nselect_string=1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>grep=1\nselect_string=3</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>grep=3\nselect_string=3</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The first search matches lowercase only. The second ignores case and counts all three forms.</p><p><i>VI: <code>grep -c error</code> phân biệt chữ hoa/thường nên chỉ khớp 1 dòng (<code>error disk</code>). <code>grep -ic error</code> (giống mặc định của <code>Select-String</code>) bỏ qua hoa/thường nên khớp cả 3 dòng <code>ERROR db</code>, <code>Error net</code> và <code>error disk</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 15.4 Filter logs matching Select-String default behavior",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "redirection",
+        "quoting",
+        "pattern matching"
+      ],
+      "prerequisites": [
+        "lnx-15-4-powershell-cho-nguoi-biet-bash"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains a web server log file <code>web.log</code>. In PowerShell, <code>Select-String -Pattern error -Path web.log</code> is <b>case-insensitive by default</b> — the opposite of <code>grep</code> in bash.<br><br>Run <b>one</b> <code>grep</code> command on your terminal to extract the exact lines in <code>web.log</code> that the <code>Select-String</code> command above would match, preserving line order, and save the result to <code>ket-qua.txt</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục hiện tại có tệp log máy chủ web <code>web.log</code>. Trong PowerShell, cmdlet <code>Select-String -Pattern error -Path web.log</code> mặc định <b>không phân biệt chữ hoa và chữ thường</b> — ngược với <code>grep</code> trong bash.<br><br>Hãy chạy <b>một lệnh</b> <code>grep</code> trên terminal của bạn để lọc ra đúng các dòng trong <code>web.log</code> mà lệnh <code>Select-String</code> ở trên sẽ khớp, giữ nguyên thứ tự dòng, và ghi kết quả vào <code>ket-qua.txt</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Compare capitalization in the log.|||Mặc định `grep` chỉ khớp đúng chữ hoa/thường (`error`), trong khi `Select-String` khớp cả `ERROR`, `Error` và `error`.",
+        "Use case-insensitive grep.|||Thêm cờ `-i` vào `grep` để tìm kiếm không phân biệt hoa/thường rồi chuyển hướng ra `ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-154-filter-logs-matching-select-string-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > web.log\n2026-04-01 08:00:01 INFO khoi dong nginx\n2026-04-01 08:01:12 ERROR mat ket noi db\n2026-04-01 08:02:05 WARN cham phan hoi api\n2026-04-01 08:03:40 Error het thoi gian cho\n2026-04-01 08:04:10 INFO da phuc hoi\n2026-04-01 08:05:22 error khong doc duoc cache\n2026-04-01 08:06:00 INFO yeu cau thanh cong\n2026-04-01 08:07:19 ERROR day o dia\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-154-filter-logs-matching-select-string-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nexpected=$(printf '%s\\n' \\\n  '2026-04-01 08:01:12 ERROR mat ket noi db' \\\n  '2026-04-01 08:03:40 Error het thoi gian cho' \\\n  '2026-04-01 08:05:22 error khong doc duoc cache' \\\n  '2026-04-01 08:07:19 ERROR day o dia')\nactual=$(cat ket-qua.txt)\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$actual\" = \"$expected\" ]; then\n  exit 0\nfi\nif [ \"$so_dong\" -eq 1 ]; then\n  echo \"Mới khớp 1 dòng chữ thường — nhớ rằng Select-String mặc định không phân biệt hoa/thường.\"\nelif [ \"$so_dong\" -ne 4 ]; then\n  echo \"Số dòng trong ket-qua.txt chưa đúng (cần 4 dòng, hiện có $so_dong dòng).\"\nelse\n  echo \"Nội dung hoặc thứ tự các dòng trong ket-qua.txt chưa khớp kết quả của Select-String.\"\nfi\nexit 1\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Select-String mặc định không phân biệt hoa/thường nên tương đương grep -i\ngrep -i 'error' web.log > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The default PowerShell search ignores case. The corresponding grep flag includes all three spellings.</p><pre>grep -i 'error' web.log &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>Select-String</code> trong PowerShell (cũng như các toán tử <code>-eq</code>, <code>-like</code>, <code>-match</code>) mặc định không phân biệt chữ hoa/thường, nên <code>Select-String error</code> khớp cả <code>ERROR</code>, <code>Error</code> và <code>error</code> — tương đương <code>grep -i</code>. Ngược lại, muốn <code>Select-String</code> hoạt động giống <code>grep</code> mặc định thì phải thêm cờ <code>-CaseSensitive</code>.</p><pre># Select-String mặc định không phân biệt hoa/thường nên tương đương grep -i\ngrep -i 'error' web.log &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.4 Text and command success",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "echo",
+        "short-circuit evaluation",
+        "pipelines",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-15-4-powershell-cho-nguoi-biet-bash"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>echo \"False\" &amp;&amp; echo \"co\" || echo \"khong\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>echo \"False\" &amp;&amp; echo \"co\" || echo \"khong\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 15.4 Text and command success\n\nAnswer in the answer panel (no code needed).\n\n1. In PowerShell 7, Test-Path /khongco && \"co\" || \"khong\" surprises bash users because printing False is still a successful command. What does this equivalent bash command print?Trong PowerShell 7, Test-Path /khongco && \"co\" || \"khong\" gây bất ngờ cho người quen bash vì lệnh in ra False nhưng vẫn thành công. Đoạn lệnh bash tương đương dưới đây in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nFalse\nco\n\nPrinting False succeeds. The conditional operator tests command status rather than interpreting the text.\n\nToán tử `&&` chỉ nhìn vào việc lệnh trước có **thành công** hay không (mã thoát `0` trong bash, `$?` là `True` trong PowerShell), chứ không nhìn chữ `False` in ra màn hình. `echo \"False\"` in `False` và thoát `0`, nên nhánh `&&` chạy `echo \"co\"`, còn nhánh `||` bị bỏ qua.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>False\nco</pre><p>Printing False succeeds. The conditional operator tests command status rather than interpreting the text.</p>",
+      "solutionExplanationHtmlVi": "<pre>False\nco</pre><p>Toán tử <code>&amp;&amp;</code> chỉ nhìn vào việc lệnh trước có <b>thành công</b> hay không (mã thoát <code>0</code> trong bash, <code>$?</code> là <code>True</code> trong PowerShell), chứ không nhìn chữ <code>False</code> in ra màn hình. <code>echo \"False\"</code> in <code>False</code> và thoát <code>0</code>, nên nhánh <code>&amp;&amp;</code> chạy <code>echo \"co\"</code>, còn nhánh <code>||</code> bị bỏ qua.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>In PowerShell 7, <code>Test-Path /khongco &amp;&amp; \"co\" || \"khong\"</code> surprises bash users because printing <code>False</code> is still a successful command. What does this equivalent bash command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Trong PowerShell 7, <code>Test-Path /khongco &amp;&amp; \"co\" || \"khong\"</code> gây bất ngờ cho người quen bash vì lệnh in ra <code>False</code> nhưng vẫn thành công. Đoạn lệnh bash tương đương dưới đây in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>False\nkhong</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>False\nco\nkhong</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>khong</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>False\nco</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Printing False succeeds. The conditional operator tests command status rather than interpreting the text.</p><p><i>VI: Toán tử <code>&amp;&amp;</code> chỉ nhìn vào việc lệnh trước có <b>thành công</b> hay không (mã thoát <code>0</code> trong bash, <code>$?</code> là <code>True</code> trong PowerShell), chứ không nhìn chữ <code>False</code> in ra màn hình. <code>echo \"False\"</code> in <code>False</code> và thoát <code>0</code>, nên nhánh <code>&amp;&amp;</code> chạy <code>echo \"co\"</code>, còn nhánh <code>||</code> bị bỏ qua.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 15.4 Fix a PowerShell script with alias and Test-Path && traps",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "exit status",
+        "conditions",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-15-4-powershell-cho-nguoi-biet-bash"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the LabFlow team project, a Windows teammate sent <code>kiem-tra.ps1</code>. It has two major problems when run cross-platform under PowerShell 7 (<code>pwsh</code>):<br>1. It uses <code>Test-Path $Dir &amp;&amp; \"OK\" || exit 1</code>: in PowerShell 7, <code>&amp;&amp;</code> checks whether the command <b>succeeded</b> (<code>$?</code>), not whether it returned <code>True</code> or <code>False</code>. Even when <code>$Dir</code> is missing, <code>Test-Path</code> succeeds in returning <code>False</code>, so <code>|| exit 1</code> never runs.<br>2. It uses Windows-only aliases (<code>ls</code>, <code>sort</code>, <code>cat</code>), so on Linux/macOS <code>ls</code> runs <code>/usr/bin/ls</code> (returning strings instead of objects) and <code>cat</code> has no alias.<br><br>Edit <code>kiem-tra.ps1</code> in place:<br>- Keep the <code>#!/usr/bin/env pwsh</code> shebang, the <code>param(...)</code> block with <code>$Dir</code>, and the <code>-CaseSensitive</code> flag on <code>Select-String</code>.<br>- Replace <code>Test-Path $Dir &amp;&amp; \"OK\" || exit 1</code> with an <code>if</code> statement checking <code>Test-Path $Dir</code>: when the directory does not exist, log an error with <code>Write-Error</code> and exit with <code>exit 1</code>.<br>- Replace all <code>ls</code>, <code>sort</code>, and <code>cat</code> aliases with their full Verb-Noun PowerShell cmdlet names.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong đồ án nhóm LabFlow, một bạn dùng Windows gửi sang tệp <code>kiem-tra.ps1</code>. Script này có hai vấn đề lớn khi chạy đa nền tảng bằng PowerShell 7 (<code>pwsh</code>):<br>1. Dùng <code>Test-Path $Dir &amp;&amp; \"OK\" || exit 1</code>: trong PowerShell 7, <code>&amp;&amp;</code> kiểm tra lệnh có <b>chạy thành công</b> hay không (<code>$?</code>), không kiểm tra giá trị <code>True</code>/<code>False</code> trả về. Dù <code>$Dir</code> không tồn tại, <code>Test-Path</code> vẫn chạy thành công khi trả về <code>False</code>, nên <code>|| exit 1</code> không bao giờ chạy.<br>2. Dùng các bí danh (alias) chỉ có trên Windows (<code>ls</code>, <code>sort</code>, <code>cat</code>), khiến trên Linux/macOS <code>ls</code> gọi <code>/usr/bin/ls</code> trả về chuỗi thay vì đối tượng và <code>cat</code> không tồn tại như alias.<br><br>Hãy sửa trực tiếp <code>kiem-tra.ps1</code>:<br>- Giữ nguyên dòng shebang <code>#!/usr/bin/env pwsh</code>, khối <code>param(...)</code> có <code>$Dir</code>, và cờ <code>-CaseSensitive</code> của <code>Select-String</code>.<br>- Thay dòng <code>Test-Path $Dir &amp;&amp; \"OK\" || exit 1</code> bằng câu lệnh <code>if</code> kiểm tra <code>Test-Path $Dir</code>: khi thư mục không tồn tại thì ghi lỗi bằng <code>Write-Error</code> và thoát với <code>exit 1</code>.<br>- Đổi tất cả bí danh <code>ls</code>, <code>sort</code>, <code>cat</code> sang tên cmdlet đầy đủ (Verb-Noun) tương ứng của PowerShell.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Test the Boolean value directly.|||Dùng cấu trúc `if (-not (Test-Path $Dir)) { Write-Error \"...\"; exit 1 }` thay cho `&&` và `||`.",
+        "Use the full cmdlet names for listing, sorting and reading.|||Ba cmdlet đầy đủ tương ứng với `ls`, `sort`, `cat` lần lượt là `Get-ChildItem`, `Sort-Object`, `Get-Content`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-154-fix-a-powershell-script-with-alias-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > kiem-tra.ps1\n#!/usr/bin/env pwsh\nparam(\n  [string]$Dir = 'logs'\n)\nTest-Path $Dir && \"OK\" || exit 1\nls $Dir | sort Length -Descending | Select-Object -First 1 -ExpandProperty Name\ncat \"$Dir/app.log\" | Select-String -Pattern 'ERROR' -CaseSensitive\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-154-fix-a-powershell-script-with-alias-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f kiem-tra.ps1 ]; then\n  echo \"Chưa thấy tệp kiem-tra.ps1.\"\n  exit 1\nfi\npython3 - <<'PY'\nimport re, sys\n\nwith open(\"kiem-tra.ps1\", \"r\", encoding=\"utf-8\") as f:\n    raw = f.read()\n\nlines = raw.splitlines()\nerrors = []\n\nif not lines or lines[0].strip() != \"#!/usr/bin/env pwsh\":\n    errors.append(\"Cần giữ nguyên dòng shebang #!/usr/bin/env pwsh ở dòng đầu.\")\n\ncode_lines = [ln for ln in lines if not ln.lstrip().startswith(\"#\")]\ncode = \"\\n\".join(code_lines)\n\nif not re.search(r'(?is)\\bparam\\s*\\(.*\\$Dir\\b', code):\n    errors.append(\"Cần giữ nguyên khối param(...) có tham số $Dir.\")\n\nif re.search(r'(?i)Test-Path[^\\n]*(&&|\\|\\|)', code):\n    errors.append(\"Vẫn còn dùng Test-Path kết hợp && hoặc || — cần đổi sang câu lệnh if.\")\n\nif not re.search(r'(?is)\\bif\\s*\\([^)]*Test-Path[^)]*\\$Dir[^)]*\\)', code):\n    errors.append(\"Chưa thấy câu lệnh if kiểm tra Test-Path $Dir.\")\n\nif not re.search(r'(?i)\\bWrite-Error\\b', code):\n    errors.append(\"Chưa thấy gọi Write-Error khi thư mục không tồn tại.\")\n\nif not re.search(r'(?i)\\bexit\\s+1\\b', code):\n    errors.append(\"Chưa thấy lệnh exit 1 khi thư mục không tồn tại.\")\n\nalias_pat = re.compile(r'(?i)(?:^|[|;(])\\s*(ls|cat|sort|dir|gci)(?:\\s|$)')\nfound_aliases = set()\nfor ln in code_lines:\n    for m in alias_pat.finditer(ln):\n        found_aliases.add(m.group(1).lower())\nif found_aliases:\n    errors.append(\"Vẫn còn bí danh không đa nền tảng trong script: \" + \", \".join(sorted(found_aliases)) + \".\")\n\nmissing_cmds = 0\nfor cmd in (\"Get-ChildItem\", \"Sort-Object\", \"Get-Content\"):\n    if not re.search(r'(?i)\\b' + re.escape(cmd) + r'\\b', code):\n        missing_cmds += 1\nif missing_cmds > 0:\n    errors.append(\"Chưa thấy đủ các cmdlet đầy đủ thay cho ls, sort và cat.\")\n\nif not re.search(r'(?i)Select-String[^\\n]*-CaseSensitive', code):\n    errors.append(\"Cần giữ nguyên lệnh Select-String với cờ -CaseSensitive.\")\n\nif code.count(\"{\") != code.count(\"}\") or code.count(\"(\") != code.count(\")\"):\n    errors.append(\"Dấu ngoặc () hoặc {} trong kiem-tra.ps1 chưa cân bằng.\")\n\nif errors:\n    for e in errors:\n        print(e)\n    sys.exit(1)\nPY\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng if (-not (Test-Path ...)) thay cho &&/|| và thay toàn bộ bí danh bằng cmdlet đầy đủ\ncat <<'EOF' > kiem-tra.ps1\n#!/usr/bin/env pwsh\nparam(\n  [string]$Dir = 'logs'\n)\nif (-not (Test-Path $Dir)) {\n  Write-Error \"Khong tim thay thu muc $Dir\"\n  exit 1\n}\nGet-ChildItem $Dir | Sort-Object Length -Descending | Select-Object -First 1 -ExpandProperty Name\nGet-Content \"$Dir/app.log\" | Select-String -Pattern 'ERROR' -CaseSensitive\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A successful command may return false. Testing the value avoids treating a missing directory as present.</p><pre>cat &lt;&lt;'EOF' &gt; kiem-tra.ps1\nparam(\n  [string]$Dir = 'logs'\n)\nif (-not (Test-Path $Dir)) {\n  Write-Error \"Khong tim thay thu muc $Dir\"\n  exit 1\n}\nGet-ChildItem $Dir | Sort-Object Length -Descending | Select-Object -First 1 -ExpandProperty Name\nGet-Content \"$Dir/app.log\" | Select-String -Pattern 'ERROR' -CaseSensitive\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong bash, <code>[ -d \"$dir\" ]</code> trả mã thoát 1 khi thư mục không tồn tại nên <code>&amp;&amp;</code> và <code>||</code> hoạt động đúng ý. Trong PowerShell, <code>Test-Path</code> trả dữ liệu <code>False</code> nhưng lệnh vẫn chạy thành công (<code>$?</code> là <code>True</code>), nên bắt buộc phải rẽ nhánh bằng <code>if</code>. Ngoài ra, script <code>.ps1</code> chạy đa nền tảng luôn viết tên cmdlet đầy đủ (<code>Get-ChildItem</code>, <code>Sort-Object</code>, <code>Get-Content</code>) để tránh phụ thuộc bí danh của Windows.</p><pre># Dùng if (-not (Test-Path ...)) thay cho &amp;&amp;/|| và thay toàn bộ bí danh bằng cmdlet đầy đủ\ncat &lt;&lt;'EOF' &gt; kiem-tra.ps1\n#!/usr/bin/env pwsh\nparam(\n  [string]$Dir = 'logs'\n)\nif (-not (Test-Path $Dir)) {\n  Write-Error \"Khong tim thay thu muc $Dir\"\n  exit 1\n}\nGet-ChildItem $Dir | Sort-Object Length -Descending | Select-Object -First 1 -ExpandProperty Name\nGet-Content \"$Dir/app.log\" | Select-String -Pattern 'ERROR' -CaseSensitive\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.4 Audit Execution Policy output and suggest safe remediation",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-15-4-powershell-cho-nguoi-biet-bash"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <code>policies/</code> directory contains <code>Get-ExecutionPolicy -List</code> outputs from machines on the LabFlow team. In PowerShell, the 5 scopes are listed from highest to lowest precedence (<code>MachinePolicy</code>, <code>UserPolicy</code>, <code>Process</code>, <code>CurrentUser</code>, <code>LocalMachine</code>); the effective policy is the first scope whose value is not <code>Undefined</code>.<br><br>Write a bash script <code>bai.sh</code> that accepts one argument — the path to a <code>Get-ExecutionPolicy -List</code> output file:<br>- If the argument is missing or the file does not exist: print an error message to stderr and exit with code <code>1</code>.<br>- Skip blank lines and the 2 header lines (<code>Scope ...</code>, <code>----- ...</code>), then find the highest-precedence scope whose value is not <code>Undefined</code>.<br>- If the file is empty or every scope is <code>Undefined</code>: print a single line <code>Undefined</code> and exit <code>0</code>.<br>- Otherwise, print <code>&lt;Scope&gt; &lt;Policy&gt;</code> (separated by one space) on line 1.<br>- If the effective <code>&lt;Policy&gt;</code> is <code>Restricted</code>, also print on line 2 the safe PowerShell remediation command that does not require Administrator privileges (setting <code>RemoteSigned</code> for <code>CurrentUser</code> only).<br><br>Example <code>bash bai.sh policies/may-dev1.txt</code>:</p><pre>LocalMachine Restricted\nSet-ExecutionPolicy RemoteSigned -Scope CurrentUser</pre><p>Example <code>bash bai.sh policies/may-dev2.txt</code>:</p><pre>CurrentUser RemoteSigned</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục <code>policies/</code> chứa kết quả lệnh <code>Get-ExecutionPolicy -List</code> thu từ các máy trong nhóm LabFlow. Trong PowerShell, 5 phạm vi (scope) được liệt kê từ độ ưu tiên cao nhất xuống thấp nhất (<code>MachinePolicy</code>, <code>UserPolicy</code>, <code>Process</code>, <code>CurrentUser</code>, <code>LocalMachine</code>); chính sách thực sự có hiệu lực là phạm vi đầu tiên có giá trị khác <code>Undefined</code>.<br><br>Hãy viết script bash <code>bai.sh</code> nhận 1 tham số là đường dẫn tới một tệp kết quả <code>Get-ExecutionPolicy -List</code>:<br>- Nếu thiếu tham số hoặc tệp không tồn tại: in thông báo lỗi ra stderr và thoát mã <code>1</code>.<br>- Bỏ qua dòng trống và 2 dòng tiêu đề (<code>Scope ...</code>, <code>----- ...</code>), tìm phạm vi ưu tiên cao nhất có giá trị khác <code>Undefined</code>.<br>- Nếu tệp rỗng hoặc tất cả các phạm vi đều là <code>Undefined</code>: in ra 1 dòng <code>Undefined</code> và thoát mã <code>0</code>.<br>- Ngược lại, in dòng 1 theo định dạng <code>&lt;Scope&gt; &lt;Policy&gt;</code> (một dấu cách ở giữa).<br>- Nếu <code>&lt;Policy&gt;</code> đang có hiệu lực là <code>Restricted</code>, in thêm dòng 2 là lệnh PowerShell khắc phục an toàn không cần quyền Administrator (đặt <code>RemoteSigned</code> cho riêng phạm vi <code>CurrentUser</code>).<br><br>Ví dụ chạy <code>bash bai.sh policies/may-dev1.txt</code>:</p><pre>LocalMachine Restricted\nSet-ExecutionPolicy RemoteSigned -Scope CurrentUser</pre><p>Ví dụ chạy <code>bash bai.sh policies/may-dev2.txt</code>:</p><pre>CurrentUser RemoteSigned</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect scopes in priority order.|||Nhớ bọc `\"$1\"` trong dấu ngoặc kép để xử lý an toàn tên tệp có dấu cách, và dùng `awk` đọc dòng đầu tiên thỏa `NF == 2` không phải tiêu đề và có `$2 != \"Undefined\"`.",
+        "Report a limited user-level remedy only for the specified policy.|||Khi chính sách hiệu lực là `Restricted`, lệnh mở khoá chuẩn là `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser` (tuyệt đối không dùng `Unrestricted` toàn máy)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-154-audit-execution-policy-output-and-s.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p policies\ncat <<'EOF' > policies/may-dev1.txt\n\n        Scope ExecutionPolicy\n        ----- ---------------\nMachinePolicy       Undefined\n   UserPolicy       Undefined\n      Process       Undefined\n  CurrentUser       Undefined\n LocalMachine      Restricted\nEOF\ncat <<'EOF' > policies/may-dev2.txt\n\n        Scope ExecutionPolicy\n        ----- ---------------\nMachinePolicy       Undefined\n   UserPolicy       Undefined\n      Process       Undefined\n  CurrentUser    RemoteSigned\n LocalMachine      Restricted\nEOF\ncat <<'EOF' > policies/may-ci.txt\n\n        Scope ExecutionPolicy\n        ----- ---------------\nMachinePolicy       Undefined\n   UserPolicy       Undefined\n      Process    Unrestricted\n  CurrentUser    RemoteSigned\n LocalMachine      Restricted\nEOF\ncat <<'EOF' > policies/may-linux.txt\n\n        Scope ExecutionPolicy\n        ----- ---------------\nMachinePolicy    Unrestricted\n   UserPolicy    Unrestricted\n      Process    Unrestricted\n  CurrentUser    Unrestricted\n LocalMachine    Unrestricted\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-154-audit-execution-policy-output-and-s.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\n\ntmp_dir=\".kiem_$$\"\ntrap 'rm -rf \"$tmp_dir\"' EXIT\nmkdir -p \"$tmp_dir\"\nloi=0\n\nif bash bai.sh >/dev/null 2>&1; then\n  echo \"bai.sh cần thoát khác 0 khi thiếu tham số.\"\n  loi=1\nfi\n\nif bash bai.sh \"$tmp_dir/khong-co.txt\" >/dev/null 2>&1; then\n  echo \"bai.sh cần thoát khác 0 khi tệp đầu vào không tồn tại.\"\n  loi=1\nfi\n\nout1=$(bash bai.sh policies/may-dev1.txt 2>/dev/null)\nrc1=$?\nexp1=$(printf '%s\\n%s' 'LocalMachine Restricted' 'Set-ExecutionPolicy RemoteSigned -Scope CurrentUser')\nif [ \"$rc1\" -ne 0 ] || [ \"$out1\" != \"$exp1\" ]; then\n  echo \"Kết quả với policies/may-dev1.txt chưa đúng (cần in scope hiệu lực và lệnh mở khoá an toàn).\"\n  loi=1\nfi\n\nout2=$(bash bai.sh policies/may-dev2.txt 2>/dev/null)\nrc2=$?\nif [ \"$rc2\" -ne 0 ] || [ \"$out2\" != \"CurrentUser RemoteSigned\" ]; then\n  echo \"Kết quả với policies/may-dev2.txt chưa đúng — cần chọn scope ưu tiên cao nhất khác Undefined.\"\n  loi=1\nfi\n\ncat <<'EOF' > \"$tmp_dir/may van phong.txt\"\n        Scope ExecutionPolicy\n        ----- ---------------\nMachinePolicy       Undefined\n   UserPolicy       Undefined\n      Process          Bypass\n  CurrentUser    RemoteSigned\n LocalMachine      Restricted\nEOF\nout3=$(bash bai.sh \"$tmp_dir/may van phong.txt\" 2>/dev/null)\nrc3=$?\nif [ \"$rc3\" -ne 0 ] || [ \"$out3\" != \"Process Bypass\" ]; then\n  echo \"bai.sh chưa xử lý đúng tệp có dấu cách trong tên.\"\n  loi=1\nfi\n\n: > \"$tmp_dir/rong.txt\"\nout4=$(bash bai.sh \"$tmp_dir/rong.txt\" 2>/dev/null)\nrc4=$?\nif [ \"$rc4\" -ne 0 ] || [ \"$out4\" != \"Undefined\" ]; then\n  echo \"bai.sh chưa xử lý đúng tệp rỗng (cần in Undefined và thoát 0).\"\n  loi=1\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra đủ tham số và tệp tồn tại\nif [ \"$#\" -lt 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Lỗi: cần truyền đường dẫn một tệp hợp lệ.\" >&2\n  exit 1\nfi\n\n# Tìm scope ưu tiên cao nhất có giá trị khác Undefined\nket_qua=$(awk '\n  NF == 2 && $1 != \"Scope\" && $1 !~ /^-+$/ && $2 != \"Undefined\" {\n    print $1, $2\n    found = 1\n    exit\n  }\n  END {\n    if (!found) print \"Undefined\"\n  }\n' \"$1\")\n\necho \"$ket_qua\"\n\n# Chỉ đề xuất lệnh mở khoá an toàn khi chính sách hiệu lực là Restricted\ncase \"$ket_qua\" in\n  *\" Restricted\")\n    echo \"Set-ExecutionPolicy RemoteSigned -Scope CurrentUser\"\n    ;;\nesac\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The highest defined scope determines the effective setting. A machine-wide change is unnecessary for this report.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -lt 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Lỗi: cần truyền đường dẫn một tệp hợp lệ.\" &gt;&amp;2\n  exit 1\nfi\n\nket_qua=$(awk '\n  NF == 2 &amp;&amp; $1 != \"Scope\" &amp;&amp; $1 !~ /^-+$/ &amp;&amp; $2 != \"Undefined\" {\n    print $1, $2\n    found = 1\n    exit\n  }\n  END {\n    if (!found) print \"Undefined\"\n  }\n' \"$1\")\n\necho \"$ket_qua\"\n\ncase \"$ket_qua\" in\n  *\" Restricted\")\n    echo \"Set-ExecutionPolicy RemoteSigned -Scope CurrentUser\"\n    ;;\nesac\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p><code>Get-ExecutionPolicy -List</code> in các phạm vi theo thứ tự ưu tiên giảm dần, nên <code>CurrentUser RemoteSigned</code> sẽ ghi đè <code>LocalMachine Restricted</code>. Dùng <code>awk</code> lấy dòng đầu tiên khác <code>Undefined</code> và kiểm tra <code>found</code> trong khối <code>END</code> giúp xử lý đúng cả tệp rỗng lẫn mọi thứ tự ưu tiên; khi bị <code>Restricted</code>, giải pháp chừng mực là <code>Set-ExecutionPolicy RemoteSigned -Scope CurrentUser</code> (thêm <code>Unblock-File</code> cho tệp vừa tải về) thay vì mở <code>Unrestricted</code> toàn máy.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra đủ tham số và tệp tồn tại\nif [ \"$#\" -lt 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Lỗi: cần truyền đường dẫn một tệp hợp lệ.\" &gt;&amp;2\n  exit 1\nfi\n\n# Tìm scope ưu tiên cao nhất có giá trị khác Undefined\nket_qua=$(awk '\n  NF == 2 &amp;&amp; $1 != \"Scope\" &amp;&amp; $1 !~ /^-+$/ &amp;&amp; $2 != \"Undefined\" {\n    print $1, $2\n    found = 1\n    exit\n  }\n  END {\n    if (!found) print \"Undefined\"\n  }\n' \"$1\")\n\necho \"$ket_qua\"\n\n# Chỉ đề xuất lệnh mở khoá an toàn khi chính sách hiệu lực là Restricted\ncase \"$ket_qua\" in\n  *\" Restricted\")\n    echo \"Set-ExecutionPolicy RemoteSigned -Scope CurrentUser\"\n    ;;\nesac\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.4 Write a cross-platform PowerShell 7 script to summarize order logs",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "chmod",
+        "exit status",
+        "conditions"
+      ],
+      "prerequisites": [
+        "lnx-15-4-powershell-cho-nguoi-biet-bash"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <code>don-hang/</code> directory holds order log files (including filenames with spaces). A teammate running the Windows CI runner asks you to write a portable PowerShell 7 script named <code>tom-tat.ps1</code> to summarize <code>*.log</code> files in a directory.<br><br>Create <code>tom-tat.ps1</code> meeting all requirements below:<br>1. Start with the shebang <code>#!/usr/bin/env pwsh</code>.<br>2. Declare parameters with <code>param(...)</code> using <code>[string]$Dir = 'don-hang'</code>.<br>3. Check that <code>$Dir</code> exists using <code>if</code> and <code>Test-Path</code> (no <code>&amp;&amp;</code>/<code>||</code>). List <code>*.log</code> files using <code>Get-ChildItem</code> with <code>-Filter</code>. If the directory does not exist or has no <code>.log</code> files, call <code>Write-Error</code> and exit with <code>exit 1</code>.<br>4. Compute 4 values using PowerShell cmdlets:<br>   - <code>FileCount</code>: number of <code>*.log</code> files<br>   - <code>TotalBytes</code>: total byte size using <code>Measure-Object</code> on <code>Length</code> with <code>-Sum</code><br>   - <code>LargestFile</code>: name of the largest file using <code>Sort-Object Length</code> and <code>Select-Object -First 1</code> (with <code>-Descending</code>) or <code>Select-Object -Last 1</code><br>   - <code>ErrorLines</code>: total number of lines matching exact-case <code>ERROR</code> using <code>Select-String</code><br>5. Output an object with the 4 properties <code>FileCount</code>, <code>TotalBytes</code>, <code>LargestFile</code>, and <code>ErrorLines</code> as JSON via <code>ConvertTo-Json</code>.<br>6. Do not use any Windows-only aliases (<code>ls</code>, <code>cat</code>, <code>sort</code>, <code>dir</code>, <code>gci</code>).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục <code>don-hang/</code> chứa các tệp log đơn hàng (có cả tên tệp chứa dấu cách). Đồng đội chạy máy CI Windows nhờ bạn viết một script PowerShell 7 chuẩn đa nền tảng đặt tên <code>tom-tat.ps1</code> để tổng hợp các tệp <code>*.log</code> trong một thư mục.<br><br>Hãy tạo <code>tom-tat.ps1</code> đáp ứng đủ các yêu cầu sau:<br>1. Dòng đầu tiên là shebang <code>#!/usr/bin/env pwsh</code>.<br>2. Khai báo tham số bằng <code>param(...)</code> với <code>[string]$Dir = 'don-hang'</code>.<br>3. Kiểm tra thư mục <code>$Dir</code> tồn tại bằng <code>if</code> và <code>Test-Path</code> (không dùng <code>&amp;&amp;</code>/<code>||</code>). Lấy danh sách tệp <code>*.log</code> bằng <code>Get-ChildItem</code> với cờ <code>-Filter</code>. Nếu thư mục không tồn tại hoặc không có tệp <code>.log</code> nào, gọi <code>Write-Error</code> và thoát bằng <code>exit 1</code>.<br>4. Tính 4 giá trị bằng các cmdlet PowerShell:<br>   - <code>FileCount</code>: số tệp <code>*.log</code><br>   - <code>TotalBytes</code>: tổng dung lượng bằng <code>Measure-Object</code> theo <code>Length</code> với <code>-Sum</code><br>   - <code>LargestFile</code>: tên tệp lớn nhất bằng <code>Sort-Object Length</code> kết hợp <code>Select-Object -First 1</code> (với <code>-Descending</code>) hoặc <code>Select-Object -Last 1</code><br>   - <code>ErrorLines</code>: tổng số dòng khớp đúng chữ <code>ERROR</code> (phân biệt hoa/thường!) bằng <code>Select-String</code><br>5. Xuất đối tượng chứa 4 thuộc tính <code>FileCount</code>, <code>TotalBytes</code>, <code>LargestFile</code>, <code>ErrorLines</code> sang JSON bằng <code>ConvertTo-Json</code>.<br>6. Không dùng bất kỳ bí danh chỉ có trên Windows nào (<code>ls</code>, <code>cat</code>, <code>sort</code>, <code>dir</code>, <code>gci</code>).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Collect the file statistics and error count.|||Dùng `@(Get-ChildItem -Path $Dir -Filter '*.log' -File)` để kết quả luôn là mảng (có thuộc tính `.Count` kể cả khi chỉ có 0 hoặc 1 tệp), và nhớ thêm `-CaseSensitive` cho `Select-String`.",
+        "Build a custom object and convert it to JSON.|||Gói 4 thuộc tính trong `[PSCustomObject]@{ FileCount = ...; TotalBytes = ...; LargestFile = ...; ErrorLines = ... } | ConvertTo-Json`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-154-write-a-cross-platform-powershell-7.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p don-hang\ncat <<'EOF' > don-hang/ca-sang.log\nINFO mo ca\nERROR loi thanh toan #101\nINFO don #102 thanh cong\nError canh bao nhe\nEOF\ncat <<'EOF' > \"don-hang/ca chieu.log\"\nINFO tiep tuc\nERROR mat ket noi kho\nERROR timeout cong thanh toan\nINFO dong ca\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-154-write-a-cross-platform-powershell-7.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f tom-tat.ps1 ]; then\n  echo \"Chưa có tệp tom-tat.ps1.\"\n  exit 1\nfi\npython3 - <<'PY'\nimport re, sys\n\nwith open(\"tom-tat.ps1\", \"r\", encoding=\"utf-8\") as f:\n    raw = f.read()\n\nlines = raw.splitlines()\nerrors = []\n\nif not lines or lines[0].strip() != \"#!/usr/bin/env pwsh\":\n    errors.append(\"Dòng đầu tiên của tom-tat.ps1 cần là shebang #!/usr/bin/env pwsh.\")\n\ncode_lines = [ln for ln in lines if not ln.lstrip().startswith(\"#\")]\ncode = \"\\n\".join(code_lines)\n\nif not re.search(r'(?is)\\bparam\\s*\\([^)]*\\[string\\]\\s*\\$Dir\\s*=\\s*[\\'\"]don-hang[\\'\"]', code):\n    errors.append(\"Cần khai báo param([string]$Dir = 'don-hang') đúng kiểu và giá trị mặc định.\")\n\nif re.search(r'(?i)Test-Path[^\\n]*(&&|\\|\\|)', code):\n    errors.append(\"Không dùng && hoặc || sau Test-Path — hãy dùng cấu trúc if.\")\n\nif not re.search(r'(?is)\\bif\\s*\\([^)]*Test-Path', code):\n    errors.append(\"Chưa kiểm tra thư mục tồn tại bằng if và Test-Path.\")\n\nif not re.search(r'(?i)\\bWrite-Error\\b', code) or not re.search(r'(?i)\\bexit\\s+1\\b', code):\n    errors.append(\"Cần gọi Write-Error và exit 1 khi thư mục hoặc tệp .log không hợp lệ.\")\n\nalias_pat = re.compile(r'(?i)(?:^|[|;(])\\s*(ls|cat|sort|dir|gci)(?:\\s|$)')\nfound_aliases = set()\nfor ln in code_lines:\n    for m in alias_pat.finditer(ln):\n        found_aliases.add(m.group(1).lower())\nif found_aliases:\n    errors.append(\"Không được dùng bí danh chỉ Windows có trong script: \" + \", \".join(sorted(found_aliases)) + \".\")\n\nif not re.search(r'(?i)\\bGet-ChildItem\\b[^\\n]*-Filter\\s+[\\'\"]?\\*\\.log[\\'\"]?', code):\n    errors.append(\"Chưa dùng Get-ChildItem với cờ -Filter lọc tệp *.log.\")\n\nif not re.search(r'(?i)\\bSort-Object\\b[^\\n]*\\bLength\\b', code):\n    errors.append(\"Chưa dùng Sort-Object theo thuộc tính Length để tìm tệp lớn nhất.\")\n\nif not re.search(r'(?i)\\bSelect-Object\\b[^\\n]*-(First|Last)\\s+1', code):\n    errors.append(\"Chưa dùng Select-Object với -First 1 hoặc -Last 1.\")\n\nif not re.search(r'(?i)\\bMeasure-Object\\b[^\\n]*\\bLength\\b[^\\n]*-Sum\\b|\\bMeasure-Object\\b[^\\n]*-Sum\\b[^\\n]*\\bLength\\b', code):\n    errors.append(\"Chưa dùng Measure-Object tính tổng Length với cờ -Sum.\")\n\nif not re.search(r'(?i)\\bSelect-String\\b', code):\n    errors.append(\"Chưa dùng Select-String để đếm dòng ERROR.\")\nelif not re.search(r'(?i)\\bSelect-String\\b[^\\n]*-CaseSensitive\\b', code):\n    errors.append(\"Select-String mặc định không phân biệt hoa/thường — cần thêm cờ để khớp đúng chữ ERROR.\")\n\nif not re.search(r'(?i)\\bConvertTo-Json\\b', code):\n    errors.append(\"Chưa dùng ConvertTo-Json để xuất kết quả JSON.\")\n\nfor key in (\"FileCount\", \"TotalBytes\", \"LargestFile\", \"ErrorLines\"):\n    if not re.search(r'\\b' + key + r'\\b', code):\n        errors.append(f\"Thiếu thuộc tính {key} trong đối tượng JSON đầu ra.\")\n\nif code.count(\"{\") != code.count(\"}\") or code.count(\"(\") != code.count(\")\"):\n    errors.append(\"Dấu ngoặc () hoặc {} trong tom-tat.ps1 chưa cân bằng.\")\n\nif errors:\n    for e in errors:\n        print(e)\n    sys.exit(1)\nPY\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Script PowerShell 7 đa nền tảng dùng cmdlet đầy đủ, -CaseSensitive và ConvertTo-Json\ncat <<'EOF' > tom-tat.ps1\n#!/usr/bin/env pwsh\nparam(\n  [string]$Dir = 'don-hang'\n)\n\nif (-not (Test-Path -Path $Dir)) {\n  Write-Error \"Thu muc khong ton tai: $Dir\"\n  exit 1\n}\n\n$files = @(Get-ChildItem -Path $Dir -Filter '*.log' -File)\nif ($files.Count -eq 0) {\n  Write-Error \"Khong co tep .log nao trong $Dir\"\n  exit 1\n}\n\n$largest = $files | Sort-Object Length -Descending | Select-Object -First 1 -ExpandProperty Name\n$totalBytes = ($files | Measure-Object Length -Sum).Sum\n$errors = @($files | Select-String -Pattern 'ERROR' -CaseSensitive)\n\n[PSCustomObject]@{\n  FileCount   = $files.Count\n  TotalBytes  = [int64]$totalBytes\n  LargestFile = $largest\n  ErrorLines  = $errors.Count\n} | ConvertTo-Json\nEOF\nchmod +x tom-tat.ps1\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Named properties preserve the structure of the report. Explicit checks handle missing and empty inputs.</p><pre>cat &lt;&lt;'EOF' &gt; tom-tat.ps1\nparam(\n  [string]$Dir = 'don-hang'\n)\n\nif (-not (Test-Path -Path $Dir)) {\n  Write-Error \"Thu muc khong ton tai: $Dir\"\n  exit 1\n}\n\n$files = @(Get-ChildItem -Path $Dir -Filter '*.log' -File)\nif ($files.Count -eq 0) {\n  Write-Error \"Khong co tep .log nao trong $Dir\"\n  exit 1\n}\n\n$largest = $files | Sort-Object Length -Descending | Select-Object -First 1 -ExpandProperty Name\n$totalBytes = ($files | Measure-Object Length -Sum).Sum\n$errors = @($files | Select-String -Pattern 'ERROR' -CaseSensitive)\n\n[PSCustomObject]@{\n  FileCount   = $files.Count\n  TotalBytes  = [int64]$totalBytes\n  LargestFile = $largest\n  ErrorLines  = $errors.Count\n} | ConvertTo-Json\nEOF\nchmod +x tom-tat.ps1</pre>",
+      "solutionExplanationHtmlVi": "<p>Một script PowerShell 7 chuẩn đa nền tảng khai báo tham số có kiểu bằng <code>param(...)</code>, dùng tên cmdlet đầy đủ (<code>Get-ChildItem</code>, <code>Sort-Object</code>, <code>Select-Object</code>, <code>Measure-Object</code>, <code>Select-String</code>, <code>ConvertTo-Json</code>), kiểm tra điều kiện bằng <code>if</code>, ghi lỗi bằng <code>Write-Error</code> kèm <code>exit 1</code>, và luôn nhớ <code>-CaseSensitive</code> khi cần đếm đúng <code>ERROR</code> phân biệt hoa/thường như <code>grep</code>.</p><pre># Script PowerShell 7 đa nền tảng dùng cmdlet đầy đủ, -CaseSensitive và ConvertTo-Json\ncat &lt;&lt;'EOF' &gt; tom-tat.ps1\n#!/usr/bin/env pwsh\nparam(\n  [string]$Dir = 'don-hang'\n)\n\nif (-not (Test-Path -Path $Dir)) {\n  Write-Error \"Thu muc khong ton tai: $Dir\"\n  exit 1\n}\n\n$files = @(Get-ChildItem -Path $Dir -Filter '*.log' -File)\nif ($files.Count -eq 0) {\n  Write-Error \"Khong co tep .log nao trong $Dir\"\n  exit 1\n}\n\n$largest = $files | Sort-Object Length -Descending | Select-Object -First 1 -ExpandProperty Name\n$totalBytes = ($files | Measure-Object Length -Sum).Sum\n$errors = @($files | Select-String -Pattern 'ERROR' -CaseSensitive)\n\n[PSCustomObject]@{\n  FileCount   = $files.Count\n  TotalBytes  = [int64]$totalBytes\n  LargestFile = $largest\n  ErrorLines  = $errors.Count\n} | ConvertTo-Json\nEOF\nchmod +x tom-tat.ps1</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.4 Exporting a local setting",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "unset",
+        "export",
+        "bash",
+        "parameter expansion"
+      ],
+      "prerequisites": [
+        "lnx-15-4-powershell-cho-nguoi-biet-bash"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>unset APP_LOCAL APP_ENV\nAPP_LOCAL=dev\nexport APP_ENV=prod\nbash -c 'echo \"local=${APP_LOCAL:-none} env=${APP_ENV:-none}\"'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>unset APP_LOCAL APP_ENV\nAPP_LOCAL=dev\nexport APP_ENV=prod\nbash -c 'echo \"local=${APP_LOCAL:-none} env=${APP_ENV:-none}\"'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 15.4 Exporting a local setting\n\nAnswer in the answer panel (no code needed).\n\n1. In PowerShell, $env:APP_ENV (like export in bash) crosses into child processes, whereas a regular variable does not. What does the snippet below print?Trong PowerShell, biến $env:APP_ENV (giống export trong bash) đi xuyên qua ranh giới tiến trình con, còn biến thường thì không. Đoạn lệnh dưới đây in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nlocal=none env=prod\n\nThe local assignment remains in the parent. Only the exported setting is inherited by the child.\n\n`APP_LOCAL=dev` không có `export` nên chỉ tồn tại trong shell hiện tại; tiến trình `bash -c` con không thấy biến này nên `${APP_LOCAL:-none}` trả về `none`. Ngược lại, `export APP_ENV=prod` đưa biến vào môi trường nên tiến trình con kế thừa và in `prod` (y hệt cách `$env:APP_ENV = \"prod\"` trong PowerShell truyền sang `bash -c`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>local=none env=prod</pre><p>The local assignment remains in the parent. Only the exported setting is inherited by the child.</p>",
+      "solutionExplanationHtmlVi": "<pre>local=none env=prod</pre><p><code>APP_LOCAL=dev</code> không có <code>export</code> nên chỉ tồn tại trong shell hiện tại; tiến trình <code>bash -c</code> con không thấy biến này nên <code>${APP_LOCAL:-none}</code> trả về <code>none</code>. Ngược lại, <code>export APP_ENV=prod</code> đưa biến vào môi trường nên tiến trình con kế thừa và in <code>prod</code> (y hệt cách <code>$env:APP_ENV = \"prod\"</code> trong PowerShell truyền sang <code>bash -c</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>In PowerShell, <code>$env:APP_ENV</code> (like <code>export</code> in bash) crosses into child processes, whereas a regular variable does not. What does the snippet below print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Trong PowerShell, biến <code>$env:APP_ENV</code> (giống <code>export</code> trong bash) đi xuyên qua ranh giới tiến trình con, còn biến thường thì không. Đoạn lệnh dưới đây in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>local=dev env=prod</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>local=none env=prod</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>local=none env=none</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>local=dev env=none</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The local assignment remains in the parent. Only the exported setting is inherited by the child.</p><p><i>VI: <code>APP_LOCAL=dev</code> không có <code>export</code> nên chỉ tồn tại trong shell hiện tại; tiến trình <code>bash -c</code> con không thấy biến này nên <code>${APP_LOCAL:-none}</code> trả về <code>none</code>. Ngược lại, <code>export APP_ENV=prod</code> đưa biến vào môi trường nên tiến trình con kế thừa và in <code>prod</code> (y hệt cách <code>$env:APP_ENV = \"prod\"</code> trong PowerShell truyền sang <code>bash -c</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 15.4 Write a bash script producing JSON matching a PowerShell CI report",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-15-4-powershell-cho-nguoi-biet-bash"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The order-logging team already runs a PowerShell script on their Windows CI runner and exported a reference report for <code>don-hang/</code> to <code>mau-windows.json</code>:</p><pre>{\n  \"FileCount\": 3,\n  \"TotalBytes\": 165,\n  \"LargestFile\": \"ca chieu.log\",\n  \"ErrorLines\": 3\n}</pre><p>On Ubuntu servers and developer Macs without <code>pwsh</code>, write a bash script <code>bai.sh</code> that takes one directory path argument and prints a valid JSON object to stdout with the <b>exact same 4 fields and values as PowerShell</b>:<br>- <code>FileCount</code> (integer): number of regular <code>.log</code> files directly inside the directory (ignore non-<code>.log</code> files such as <code>.txt</code>).<br>- <code>TotalBytes</code> (integer): total byte size across all those <code>.log</code> files.<br>- <code>LargestFile</code> (string): basename (filename only, without directory path) of the largest <code>.log</code> file.<br>- <code>ErrorLines</code> (integer): total lines containing exact-case <code>ERROR</code> across all <code>.log</code> files.<br><br>Production requirements:<br>- If the argument is missing, the directory does not exist, or there are no <code>.log</code> files in it: print an error to stderr and exit with code <code>1</code>.<br>- Handle spaces in directory and file names, as well as empty (0-byte) <code>.log</code> files.<br>- Work identically on both macOS (bash 3.2 + BSD) and Linux (bash 5 + GNU).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đội vận hành log đơn hàng đã có bản PowerShell chạy trên máy CI Windows và xuất báo cáo mẫu cho thư mục <code>don-hang/</code> vào tệp <code>mau-windows.json</code>:</p><pre>{\n  \"FileCount\": 3,\n  \"TotalBytes\": 165,\n  \"LargestFile\": \"ca chieu.log\",\n  \"ErrorLines\": 3\n}</pre><p>Trên máy chủ Ubuntu và máy Mac của lập trình viên không có <code>pwsh</code>, bạn cần viết script bash <code>bai.sh</code> nhận 1 tham số là đường dẫn thư mục log và in ra stdout một đối tượng JSON có <b>đúng 4 trường và giá trị tương đương hệt bản PowerShell</b>:<br>- <code>FileCount</code> (số nguyên): số tệp thường có đuôi <code>.log</code> ở cấp 1 của thư mục (bỏ qua tệp không phải <code>.log</code> như <code>.txt</code>).<br>- <code>TotalBytes</code> (số nguyên): tổng số byte của tất cả các tệp <code>.log</code> đó.<br>- <code>LargestFile</code> (chuỗi): tên tệp (chỉ tên tệp, không kèm đường dẫn thư mục) có dung lượng byte lớn nhất.<br>- <code>ErrorLines</code> (số nguyên): tổng số dòng chứa đúng chữ <code>ERROR</code> (phân biệt hoa/thường) trên tất cả các tệp <code>.log</code>.<br><br>Yêu cầu độ tin cậy khi đi làm thật:<br>- Nếu thiếu tham số, thư mục không tồn tại, hoặc thư mục không có tệp <code>.log</code> nào: in thông báo lỗi ra stderr và thoát mã <code>1</code>.<br>- Chạy an toàn khi tên thư mục hoặc tên tệp có dấu cách, và khi có tệp <code>.log</code> rỗng (0 byte).<br>- Chạy được trên cả macOS (bash 3.2 + BSD) và Linux (bash 5 + GNU).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Count errors without treating an empty match as a fatal failure.|||Bật `shopt -s nullglob` rồi duyệt `for f in \"$dir\"/*.log; do ... done` (nhớ `[ -f \"$f\" ] || continue`). Lấy kích thước byte đa nền tảng bằng `wc -c < \"$f\" | tr -d ' '` thay vì `stat -c`/`stat -f` hay tách cột `ls -l`.",
+        "Pass numeric and textual values to jq with their respective options.|||Khi dùng `set -e`, `grep -c 'ERROR' \"$f\"` trả mã thoát 1 nếu tệp không có dòng `ERROR` nào — hãy dùng `errs=$(grep -c 'ERROR' \"$f\" || true)`. Cuối cùng dùng `jq -n --argjson ... --arg ...` để xuất JSON an toàn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-154-write-a-bash-script-producing-json-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p don-hang\ncat <<'EOF' > don-hang/ca-sang.log\nINFO mo ca\nERROR loi thanh toan #101\nINFO don #102 ok\nError canh bao\nEOF\ncat <<'EOF' > \"don-hang/ca chieu.log\"\nINFO tiep tuc\nERROR mat ket noi kho\nERROR timeout thanh toan\nerror bo qua dong nay\nINFO dong ca\nEOF\n: > don-hang/trong.log\ncat <<'EOF' > don-hang/ghi-chu.txt\nERROR dong nay nam trong file txt khong duoc dem va khong tinh byte\nEOF\ncat <<'EOF' > mau-windows.json\n{\n  \"FileCount\": 3,\n  \"TotalBytes\": 165,\n  \"LargestFile\": \"ca chieu.log\",\n  \"ErrorLines\": 3\n}\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-154-write-a-bash-script-producing-json-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\n\ntmp_dir=\".kiem_$$\"\ntrap 'rm -rf \"$tmp_dir\"' EXIT\nmkdir -p \"$tmp_dir\"\nloi=0\n\nif bash bai.sh >/dev/null 2>&1; then\n  echo \"bai.sh cần thoát khác 0 khi thiếu tham số thư mục.\"\n  loi=1\nfi\n\nif bash bai.sh \"$tmp_dir/khong-ton-tai\" >/dev/null 2>&1; then\n  echo \"bai.sh cần thoát khác 0 khi thư mục không tồn tại.\"\n  loi=1\nfi\n\nmkdir -p \"$tmp_dir/rong\"\necho \"ERROR khong tinh\" > \"$tmp_dir/rong/note.txt\"\nif bash bai.sh \"$tmp_dir/rong\" >/dev/null 2>&1; then\n  echo \"bai.sh cần thoát khác 0 khi thư mục không có tệp .log nào.\"\n  loi=1\nfi\n\nout1=$(bash bai.sh don-hang 2>/dev/null)\nrc1=$?\nif [ \"$rc1\" -ne 0 ]; then\n  echo \"bai.sh thoát mã lỗi ($rc1) khi chạy trên thư mục don-hang.\"\n  loi=1\nelif ! printf '%s\\n' \"$out1\" | jq -e . >/dev/null 2>&1; then\n  echo \"Đầu ra trên don-hang không phải JSON hợp lệ.\"\n  loi=1\nelif ! printf '%s\\n' \"$out1\" | jq -e '(.FileCount|type)==\"number\" and (.TotalBytes|type)==\"number\" and (.ErrorLines|type)==\"number\" and (.LargestFile|type)==\"string\"' >/dev/null 2>&1; then\n  echo \"Kiểu dữ liệu của các trường JSON chưa đúng (3 trường số và 1 trường chuỗi).\"\n  loi=1\nelse\n  fc1=$(printf '%s\\n' \"$out1\" | jq -r '.FileCount')\n  tb1=$(printf '%s\\n' \"$out1\" | jq -r '.TotalBytes')\n  lf1=$(printf '%s\\n' \"$out1\" | jq -r '.LargestFile')\n  el1=$(printf '%s\\n' \"$out1\" | jq -r '.ErrorLines')\n  if [ \"$fc1\" != \"3\" ] || [ \"$tb1\" != \"165\" ] || [ \"$lf1\" != \"ca chieu.log\" ] || [ \"$el1\" != \"3\" ]; then\n    echo \"JSON trên don-hang chưa khớp mau-windows.json (kiểm tra lọc *.log, dấu cách trong tên tệp và phân biệt hoa/thường ERROR).\"\n    loi=1\n  fi\nfi\n\nmkdir -p \"$tmp_dir/log thang 4\"\n: > \"$tmp_dir/log thang 4/tep rong.log\"\nprintf 'INFO ok\\nerror chu thuong\\nError viet hoa dau\\n' > \"$tmp_dir/log thang 4/nho.log\"\nprintf 'ERROR loi 1\\nERROR loi 2\\nINFO ket thuc ca lam viec dai\\n' > \"$tmp_dir/log thang 4/bao cao lon.log\"\nprintf 'ERROR bo qua file txt\\n' > \"$tmp_dir/log thang 4/ignore.txt\"\n\nexp_bytes=$(( $(wc -c < \"$tmp_dir/log thang 4/nho.log\" | tr -d ' ') + $(wc -c < \"$tmp_dir/log thang 4/bao cao lon.log\" | tr -d ' ') ))\n\nout2=$(bash bai.sh \"$tmp_dir/log thang 4\" 2>/dev/null)\nrc2=$?\nif [ \"$rc2\" -ne 0 ]; then\n  echo \"bai.sh thất bại trên thư mục có dấu cách trong tên.\"\n  loi=1\nelif ! printf '%s\\n' \"$out2\" | jq -e . >/dev/null 2>&1; then\n  echo \"Đầu ra trên bộ dữ liệu kiểm thử thứ hai không phải JSON hợp lệ.\"\n  loi=1\nelse\n  fc2=$(printf '%s\\n' \"$out2\" | jq -r '.FileCount')\n  tb2=$(printf '%s\\n' \"$out2\" | jq -r '.TotalBytes')\n  lf2=$(printf '%s\\n' \"$out2\" | jq -r '.LargestFile')\n  el2=$(printf '%s\\n' \"$out2\" | jq -r '.ErrorLines')\n  if [ \"$fc2\" != \"3\" ] || [ \"$tb2\" != \"$exp_bytes\" ] || [ \"$lf2\" != \"bao cao lon.log\" ] || [ \"$el2\" != \"2\" ]; then\n    echo \"Kết quả trên bộ dữ liệu có dấu cách và tệp rỗng chưa đúng.\"\n    loi=1\n  fi\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra tham số và thư mục tồn tại\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Lỗi: cần truyền đường dẫn một thư mục hợp lệ.\" >&2\n  exit 1\nfi\n\ndir=\"$1\"\ncount=0\ntotal_bytes=0\nmax_bytes=-1\nlargest=\"\"\nerror_lines=0\n\n# nullglob tránh vòng lặp chạy với chuỗi nghĩa đen \"*.log\" khi không có tệp khớp\nshopt -s nullglob\nfor f in \"$dir\"/*.log; do\n  [ -f \"$f\" ] || continue\n  count=$((count + 1))\n\n  # wc -c + tr -d ' ' chạy giống nhau trên cả macOS (BSD) và Linux (GNU)\n  bytes=$(wc -c < \"$f\" | tr -d ' ')\n  total_bytes=$((total_bytes + bytes))\n\n  base=$(basename \"$f\")\n  if [ \"$bytes\" -gt \"$max_bytes\" ]; then\n    max_bytes=\"$bytes\"\n    largest=\"$base\"\n  fi\n\n  # grep -c thoát 1 khi 0 dòng khớp, thêm || true để không vấp set -e\n  errs=$(grep -c 'ERROR' \"$f\" || true)\n  error_lines=$((error_lines + errs))\ndone\n\nif [ \"$count\" -eq 0 ]; then\n  echo \"Lỗi: không có tệp .log nào trong $dir.\" >&2\n  exit 1\nfi\n\n# Dùng jq tạo JSON hợp lệ, đúng kiểu số/chuỗi và an toàn với dấu cách\njq -n \\\n  --argjson fc \"$count\" \\\n  --argjson tb \"$total_bytes\" \\\n  --arg lf \"$largest\" \\\n  --argjson el \"$error_lines\" \\\n  '{FileCount: $fc, TotalBytes: $tb, LargestFile: $lf, ErrorLines: $el}'\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Typed JSON arguments preserve numbers and escape filename characters. A zero count is valid data.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Lỗi: cần truyền đường dẫn một thư mục hợp lệ.\" &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\ncount=0\ntotal_bytes=0\nmax_bytes=-1\nlargest=\"\"\nerror_lines=0\n\nshopt -s nullglob\nfor f in \"$dir\"/*.log; do\n  [ -f \"$f\" ] || continue\n  count=$((count + 1))\n\n  # wc -c + tr -d ' ' chạy giống nhau trên cả macOS (BSD) và Linux (GNU)\n  bytes=$(wc -c &lt; \"$f\" | tr -d ' ')\n  total_bytes=$((total_bytes + bytes))\n\n  base=$(basename \"$f\")\n  if [ \"$bytes\" -gt \"$max_bytes\" ]; then\n    max_bytes=\"$bytes\"\n    largest=\"$base\"\n  fi\n\n  # grep -c thoát 1 khi 0 dòng khớp, thêm || true để không vấp set -e\n  errs=$(grep -c 'ERROR' \"$f\" || true)\n  error_lines=$((error_lines + errs))\ndone\n\nif [ \"$count\" -eq 0 ]; then\n  echo \"Lỗi: không có tệp .log nào trong $dir.\" &gt;&amp;2\n  exit 1\nfi\n\njq -n \\\n  --argjson fc \"$count\" \\\n  --argjson tb \"$total_bytes\" \\\n  --arg lf \"$largest\" \\\n  --argjson el \"$error_lines\" \\\n  '{FileCount: $fc, TotalBytes: $tb, LargestFile: $lf, ErrorLines: $el}'\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Để bản bash cho kết quả tin cậy ngang bản PowerShell chuyền đối tượng, script cần tránh tách cột <code>ls -l</code> (vỡ ngay khi tên tệp có dấu cách như <code>ca chieu.log</code>), luôn bọc biến đường dẫn trong ngoặc kép, dùng <code>wc -c</code> + <code>tr -d ' '</code> để chạy đồng nhất trên cả BSD và GNU, giữ <code>grep -c 'ERROR'</code> phân biệt hoa/thường kèm <code>|| true</code> khi tệp rỗng không có lỗi, và nhờ <code>jq -n</code> dựng JSON đúng kiểu.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra tham số và thư mục tồn tại\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Lỗi: cần truyền đường dẫn một thư mục hợp lệ.\" &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\ncount=0\ntotal_bytes=0\nmax_bytes=-1\nlargest=\"\"\nerror_lines=0\n\n# nullglob tránh vòng lặp chạy với chuỗi nghĩa đen \"*.log\" khi không có tệp khớp\nshopt -s nullglob\nfor f in \"$dir\"/*.log; do\n  [ -f \"$f\" ] || continue\n  count=$((count + 1))\n\n  # wc -c + tr -d ' ' chạy giống nhau trên cả macOS (BSD) và Linux (GNU)\n  bytes=$(wc -c &lt; \"$f\" | tr -d ' ')\n  total_bytes=$((total_bytes + bytes))\n\n  base=$(basename \"$f\")\n  if [ \"$bytes\" -gt \"$max_bytes\" ]; then\n    max_bytes=\"$bytes\"\n    largest=\"$base\"\n  fi\n\n  # grep -c thoát 1 khi 0 dòng khớp, thêm || true để không vấp set -e\n  errs=$(grep -c 'ERROR' \"$f\" || true)\n  error_lines=$((error_lines + errs))\ndone\n\nif [ \"$count\" -eq 0 ]; then\n  echo \"Lỗi: không có tệp .log nào trong $dir.\" &gt;&amp;2\n  exit 1\nfi\n\n# Dùng jq tạo JSON hợp lệ, đúng kiểu số/chuỗi và an toàn với dấu cách\njq -n \\\n  --argjson fc \"$count\" \\\n  --argjson tb \"$total_bytes\" \\\n  --arg lf \"$largest\" \\\n  --argjson el \"$error_lines\" \\\n  '{FileCount: $fc, TotalBytes: $tb, LargestFile: $lf, ErrorLines: $el}'\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

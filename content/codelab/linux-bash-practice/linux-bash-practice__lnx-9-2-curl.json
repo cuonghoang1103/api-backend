@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-9-2-curl",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-9-2-curl"
+  },
+  "exercises": [
+    {
+      "title": "Linux 9.2 Negating a transfer status",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "command substitution",
+        "exit status",
+        "conditions"
+      ],
+      "prerequisites": [
+        "lnx-9-2-curl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>fake_curl() { return 6; }\nif ! body=$(fake_curl); then\n  rc=$?\n  echo \"rc=$rc\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>fake_curl() { return 6; }\nif ! body=$(fake_curl); then\n  rc=$?\n  echo \"rc=$rc\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 9.2 Negating a transfer status\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet (simulating a curl DNS error exiting 6) print?Đoạn lệnh sau (mô phỏng curl lỗi DNS với mã thoát 6) in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nrc=0\n\nNegating the failing assignment makes the condition successful. The status inside the branch is therefore zero.\n\nToán tử `!` đảo mã thoát khác `0` của `body=$(fake_curl)` thành `0` để đi vào nhánh `then`. Vì vậy `$?` ngay trong nhánh `then` đã là `0`, không còn là mã thoát `6` ban đầu của `fake_curl`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>rc=0</pre><p>Negating the failing assignment makes the condition successful. The status inside the branch is therefore zero.</p>",
+      "solutionExplanationHtmlVi": "<pre>rc=0</pre><p>Toán tử <code>!</code> đảo mã thoát khác <code>0</code> của <code>body=$(fake_curl)</code> thành <code>0</code> để đi vào nhánh <code>then</code>. Vì vậy <code>$?</code> ngay trong nhánh <code>then</code> đã là <code>0</code>, không còn là mã thoát <code>6</code> ban đầu của <code>fake_curl</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet (simulating a <code>curl</code> DNS error exiting <code>6</code>) print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau (mô phỏng <code>curl</code> lỗi DNS với mã thoát <code>6</code>) in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>rc=1</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>rc=6</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>rc=</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>rc=0</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Negating the failing assignment makes the condition successful. The status inside the branch is therefore zero.</p><p><i>VI: Toán tử <code>!</code> đảo mã thoát khác <code>0</code> của <code>body=$(fake_curl)</code> thành <code>0</code> để đi vào nhánh <code>then</code>. Vì vậy <code>$?</code> ngay trong nhánh <code>then</code> đã là <code>0</code>, không còn là mã thoát <code>6</code> ban đầu của <code>fake_curl</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 9.2 Filter server responses from a curl -v trace",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "curl",
+        "grep",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-9-2-curl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains <code>trace.log</code>, which holds the full output of <code>curl -v https://shop.labflow.internal/health 2&gt;&amp;1</code> from a web server.<br><br>In <code>curl -v</code> output, each prefix has a distinct meaning:<br>- <code>* </code> is <code>curl</code>'s own notes (resolved IP, TLS handshake, certificate)<br>- <code>&gt; </code> is the request sent<br>- <code>&lt; </code> is the status line and headers returned by the server<br><br>Use a single command to extract only the server response lines (status and response headers, excluding HTML body lines and notes) from <code>trace.log</code> and write them to <code>phan-hoi.txt</code>.<br><br>Example format in <code>phan-hoi.txt</code>:</p><pre>&lt; HTTP/2 200\n&lt; server: nginx</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục hiện tại có tệp <code>trace.log</code> lưu lại toàn bộ phiên trao đổi khi chạy <code>curl -v https://shop.labflow.internal/health 2&gt;&amp;1</code> trên máy chủ web.<br><br>Trong kết quả của <code>curl -v</code>, mỗi chiều thông tin có tiền tố riêng:<br>- <code>* </code> là ghi chú của <code>curl</code> (IP, bắt tay TLS, chứng chỉ)<br>- <code>&gt; </code> là yêu cầu gửi đi<br>- <code>&lt; </code> là trạng thái và tiêu đề máy chủ trả về<br><br>Hãy dùng một lệnh để lọc ra đúng các dòng do máy chủ trả về (trạng thái và tiêu đề phản hồi, không lẫn phần thân HTML hay dòng ghi chú) từ <code>trace.log</code>, rồi ghi kết quả vào <code>phan-hoi.txt</code>.<br><br>Ví dụ định dạng các dòng trong <code>phan-hoi.txt</code>:</p><pre>&lt; HTTP/2 200\n&lt; server: nginx</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Look at the first character of each trace line.|||Nhớ phân biệt tiền tố dòng phản hồi của `curl -v` (`< ` có dấu cách phía sau) với thẻ HTML ở phần thân (bắt đầu bằng `<` nhưng không có dấu cách).",
+        "Keep lines beginning with a less-than sign and a space.|||Dùng `grep` với neo đầu dòng `^` và chuyển hướng `>` vào `phan-hoi.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-92-filter-server-responses-from-a-curl-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > trace.log <<'EOF'\n*   Trying 203.0.113.42:443...\n* Connected to shop.labflow.internal (203.0.113.42) port 443\n* ALPN: server accepted h2\n*  subject: CN=shop.labflow.internal\n*  start date: Jul 14 00:00:00 2026 GMT\n*  expire date: Oct 12 23:59:59 2026 GMT\n*  issuer: C=US; O=Let's Encrypt; CN=R11\n> GET /health HTTP/2\n> Host: shop.labflow.internal\n> user-agent: curl/8.5.0\n> accept: */*\n< HTTP/2 200\n< content-type: text/html; charset=utf-8\n< cache-control: no-store\n< server: nginx\n<!DOCTYPE html>\n<html><title>OK</title><body>healthy</body></html>\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-92-filter-server-responses-from-a-curl-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/bin/bash\nset -u\nif [[ ! -f phan-hoi.txt ]]; then\n  echo \"Chưa có tệp phan-hoi.txt.\"\n  exit 1\nfi\nif [[ ! -s phan-hoi.txt ]]; then\n  echo \"Tệp phan-hoi.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q '^> ' phan-hoi.txt; then\n  echo \"Tệp phan-hoi.txt đang chứa dòng yêu cầu gửi đi, không phải dòng máy chủ trả về.\"\n  exit 1\nfi\nif grep -Eq '^(<!DOCTYPE|<html)' phan-hoi.txt; then\n  echo \"Tệp phan-hoi.txt bị lẫn phần thân HTML, hãy kiểm tra kỹ tiền tố dòng phản hồi của curl -v.\"\n  exit 1\nfi\nif grep -q '^\\* ' phan-hoi.txt; then\n  echo \"Tệp phan-hoi.txt bị lẫn dòng ghi chú kết nối/TLS của curl.\"\n  exit 1\nfi\nexpected=$(grep '^< ' trace.log)\nactual=$(cat phan-hoi.txt)\nif [[ \"$actual\" != \"$expected\" ]]; then\n  echo \"Nội dung phan-hoi.txt chưa khớp đầy đủ các dòng phản hồi máy chủ trong trace.log.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Trong curl -v, dòng bắt đầu bằng \"< \" (có dấu cách) là trạng thái và tiêu đề máy chủ trả về\ngrep '^< ' trace.log > phan-hoi.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Verbose curl traces distinguish received headers from outgoing headers and connection messages.</p><pre>grep '^&lt; ' trace.log &gt; phan-hoi.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong kết quả <code>curl -v</code>, dấu <code>&gt; </code> chỉ dữ liệu <code>curl</code> gửi đi, dấu <code>&lt; </code> chỉ dòng trạng thái và tiêu đề máy chủ trả về, còn <code>* </code> là ghi chú nội bộ (như IP và ngày hết hạn chứng chỉ). Lọc theo <code>'^&lt; '</code> (có dấu cách) giúp không bị dính các thẻ HTML ở phần thân như <code>&lt;!DOCTYPE html&gt;</code> hay <code>&lt;html&gt;</code>.</p><pre># Trong curl -v, dòng bắt đầu bằng \"&lt; \" (có dấu cách) là trạng thái và tiêu đề máy chủ trả về\ngrep '^&lt; ' trace.log &gt; phan-hoi.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.2 An empty HTTP response code",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "echo",
+        "command substitution",
+        "functions"
+      ],
+      "prerequisites": [
+        "lnx-9-2-curl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>fake_curl() { printf '000'; return 7; }\ncode=$(fake_curl || echo 000)\necho \"code=$code\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>fake_curl() { printf '000'; return 7; }\ncode=$(fake_curl || echo 000)\necho \"code=$code\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 9.2 An empty HTTP response code\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet (simulating curl -s -o /dev/null -w '%{http_code}' on connection refused) print?Đoạn lệnh sau (mô phỏng curl -s -o /dev/null -w '%{http_code}' khi kết nối bị từ chối) in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\ncode=000000\n\nThe function prints 000 before returning failure. The fallback prints another 000, and substitution joins both strings.\n\nNgay cả khi kết nối thất bại (mã thoát `7`), `curl -w '%{http_code}'` đã tự in `000` ra `stdout`. Ghép thêm `|| echo 000` làm in thêm một chuỗi `000` nữa, khiến biến `code` nhận giá trị `000000`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>code=000000</pre><p>The function prints 000 before returning failure. The fallback prints another 000, and substitution joins both strings.</p>",
+      "solutionExplanationHtmlVi": "<pre>code=000000</pre><p>Ngay cả khi kết nối thất bại (mã thoát <code>7</code>), <code>curl -w '%{http_code}'</code> đã tự in <code>000</code> ra <code>stdout</code>. Ghép thêm <code>|| echo 000</code> làm in thêm một chuỗi <code>000</code> nữa, khiến biến <code>code</code> nhận giá trị <code>000000</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet (simulating <code>curl -s -o /dev/null -w '%{http_code}'</code> on connection refused) print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau (mô phỏng <code>curl -s -o /dev/null -w '%{http_code}'</code> khi kết nối bị từ chối) in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>code=000 000</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>code=000</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>code=7</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>code=000000</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The function prints 000 before returning failure. The fallback prints another 000, and substitution joins both strings.</p><p><i>VI: Ngay cả khi kết nối thất bại (mã thoát <code>7</code>), <code>curl -w '%{http_code}'</code> đã tự in <code>000</code> ra <code>stdout</code>. Ghép thêm <code>|| echo 000</code> làm in thêm một chuỗi <code>000</code> nữa, khiến biến <code>code</code> nhận giá trị <code>000000</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 9.2 Create a secure auth header file for curl -H @",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "curl",
+        "printf",
+        "cat",
+        "chmod"
+      ],
+      "prerequisites": [
+        "lnx-9-2-curl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow team wants to call an API without passing the token inline via <code>-H \"Authorization: Bearer $TOKEN\"</code>, which exposes secrets in <code>ps</code> and shell history.<br><br>The current directory contains <code>token.secret</code> with a single token line. Create <code>auth-header.txt</code> for use with <code>curl -H @auth-header.txt</code> such that:<br>- It has exactly 1 line in the format: <code>Authorization: Bearer &lt;token&gt;</code> (where <code>&lt;token&gt;</code> comes from <code>token.secret</code>).<br>- Its permissions are <code>600</code> (owner read/write only).<br>- <code>token.secret</code> is left unchanged.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm LabFlow muốn gọi API mà không truyền thẳng token qua <code>-H \"Authorization: Bearer $TOKEN\"</code> trên dòng lệnh, vì cách đó sẽ làm lộ bí mật trên <code>ps</code> và lịch sử shell.<br><br>Trong thư mục hiện tại có tệp <code>token.secret</code> chứa đúng một dòng token. Hãy tạo tệp <code>auth-header.txt</code> dùng cho <code>curl -H @auth-header.txt</code> với yêu cầu:<br>- Chứa đúng 1 dòng theo định dạng: <code>Authorization: Bearer &lt;token&gt;</code> (trong đó <code>&lt;token&gt;</code> lấy từ <code>token.secret</code>).<br>- Quyền tệp của <code>auth-header.txt</code> là <code>600</code> (chỉ chủ sở hữu được đọc và ghi).<br>- Không sửa hay xoá tệp <code>token.secret</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use printf to build the authorization line.|||Đọc nội dung `token.secret` bằng thay thế lệnh `$(cat token.secret)` rồi định dạng thành dòng `Authorization: Bearer ...` ghi vào `auth-header.txt`.",
+        "Restrict the output file to its owner.|||Sau khi tạo tệp, dùng `chmod 600 auth-header.txt` để ngăn người dùng khác trên cùng máy đọc bí mật."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-92-create-a-secure-auth-header-file-for.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf 'lf_live_9a8b7c6d5e4f\\n' > token.secret\nchmod 600 token.secret\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-92-create-a-secure-auth-header-file-for.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/bin/bash\nset -u\nif [[ ! -f token.secret ]]; then\n  echo \"Tệp token.secret đã bị xoá hoặc đổi tên.\"\n  exit 1\nfi\nif [[ ! -f auth-header.txt ]]; then\n  echo \"Chưa có tệp auth-header.txt.\"\n  exit 1\nfi\nlines=$(awk 'END {print NR}' auth-header.txt)\nif [[ \"$lines\" != \"1\" ]]; then\n  echo \"Tệp auth-header.txt phải có đúng 1 dòng.\"\n  exit 1\nfi\ntoken=$(tr -d '\\r\\n' < token.secret)\nexpected=\"Authorization: Bearer $token\"\nactual=$(tr -d '\\r\\n' < auth-header.txt)\nif [[ \"$actual\" != \"$expected\" ]]; then\n  echo \"Nội dung auth-header.txt chưa đúng định dạng tiêu đề xác thực HTTP cho curl -H @.\"\n  exit 1\nfi\nperm=$(ls -l auth-header.txt | awk '{print $1}')\ncase \"$perm\" in\n  -rw-------*) ;;\n  *)\n    echo \"Quyền của auth-header.txt chưa được đặt ở mức chỉ chủ sở hữu được đọc và ghi (600).\"\n    exit 1\n    ;;\nesac\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo tệp tiêu đề cho curl -H @auth-header.txt và khoá quyền 600 để bảo vệ bí mật\nprintf 'Authorization: Bearer %s\\n' \"$(cat token.secret)\" > auth-header.txt && chmod 600 auth-header.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A header file keeps the token out of command arguments. Protect the file itself from other users.</p><pre>printf 'Authorization: Bearer %s\\n' \"$(cat token.secret)\" &gt; auth-header.txt &amp;&amp; chmod 600 auth-header.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi dùng <code>curl -H @auth-header.txt</code>, <code>curl</code> đọc từng dòng tiêu đề nguyên văn từ tệp nên tệp phải ghi đầy đủ tên và giá trị tiêu đề (<code>Authorization: Bearer &lt;token&gt;</code>). Đặt quyền <code>600</code> giúp bí mật không bị lộ cho người dùng khác trên máy chủ dùng chung, tương tự tệp <code>.pgpass</code> hay <code>.netrc</code>.</p><pre># Tạo tệp tiêu đề cho curl -H @auth-header.txt và khoá quyền 600 để bảo vệ bí mật\nprintf 'Authorization: Bearer %s\\n' \"$(cat token.secret)\" &gt; auth-header.txt &amp;&amp; chmod 600 auth-header.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.2 Tracing response headers",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "grep",
+        "echo",
+        "command substitution"
+      ],
+      "prerequisites": [
+        "lnx-9-2-curl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>fake_curl_v() { printf '&lt; HTTP/2 200\\n' &gt;&amp;2; printf '{\"ok\":true}\\n'; }\nn1=$(fake_curl_v 2&gt;/dev/null | grep -c 'HTTP' || true)\nn2=$(fake_curl_v 2&gt;&amp;1 | grep -c 'HTTP' || true)\necho \"n1=$n1 n2=$n2\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>fake_curl_v() { printf '&lt; HTTP/2 200\\n' &gt;&amp;2; printf '{\"ok\":true}\\n'; }\nn1=$(fake_curl_v 2&gt;/dev/null | grep -c 'HTTP' || true)\nn2=$(fake_curl_v 2&gt;&amp;1 | grep -c 'HTTP' || true)\necho \"n1=$n1 n2=$n2\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 9.2 Tracing response headers\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet (simulating curl -v writing response headers to stderr and JSON body to stdout) print?Đoạn lệnh sau (mô phỏng curl -v in tiêu đề phản hồi ra stderr và thân JSON ra stdout) in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nn1=0 n2=1\n\nThe simulated trace goes to stderr. Discarding it hides the HTTP line, while merging it into the pipe makes it searchable.\n\n`curl -v` ghi các dòng `*`, `>`, `<` ra `stderr` chứ không phải `stdout`. Khi không có `2>&1`, ống dẫn `|` chỉ nhận phần thân JSON nên `grep -c` đếm được `0`; chỉ khi gộp `2>&1` thì `grep` mới thấy dòng `< HTTP/2 200`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>n1=0 n2=1</pre><p>The simulated trace goes to stderr. Discarding it hides the HTTP line, while merging it into the pipe makes it searchable.</p>",
+      "solutionExplanationHtmlVi": "<pre>n1=0 n2=1</pre><p><code>curl -v</code> ghi các dòng <code>*</code>, <code>&gt;</code>, <code>&lt;</code> ra <code>stderr</code> chứ không phải <code>stdout</code>. Khi không có <code>2&gt;&amp;1</code>, ống dẫn <code>|</code> chỉ nhận phần thân JSON nên <code>grep -c</code> đếm được <code>0</code>; chỉ khi gộp <code>2&gt;&amp;1</code> thì <code>grep</code> mới thấy dòng <code>&lt; HTTP/2 200</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet (simulating <code>curl -v</code> writing response headers to <code>stderr</code> and JSON body to <code>stdout</code>) print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau (mô phỏng <code>curl -v</code> in tiêu đề phản hồi ra <code>stderr</code> và thân JSON ra <code>stdout</code>) in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>n1=1 n2=0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>n1=1 n2=1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>n1=0 n2=0</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>n1=0 n2=1</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The simulated trace goes to stderr. Discarding it hides the HTTP line, while merging it into the pipe makes it searchable.</p><p><i>VI: <code>curl -v</code> ghi các dòng <code>*</code>, <code>&gt;</code>, <code>&lt;</code> ra <code>stderr</code> chứ không phải <code>stdout</code>. Khi không có <code>2&gt;&amp;1</code>, ống dẫn <code>|</code> chỉ nhận phần thân JSON nên <code>grep -c</code> đếm được <code>0</code>; chỉ khi gộp <code>2&gt;&amp;1</code> thì <code>grep</code> mới thấy dòng <code>&lt; HTTP/2 200</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 9.2 Compute four request stages from cumulative curl -w timings",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "printf",
+        "positional arguments",
+        "conditions"
+      ],
+      "prerequisites": [
+        "lnx-9-2-curl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The order and photo services are slow, so operations ran <code>curl -s -o /dev/null -w ...</code> against 4 services and saved the output to <code>timings.log</code>. Each line has the format:<br><code>&lt;name&gt; dns=&lt;sec&gt; connect=&lt;sec&gt; tls=&lt;sec&gt; ttfb=&lt;sec&gt; total=&lt;sec&gt;</code><br><br><code>curl -w</code> timing variables are <b>cumulative</b> from the start of the request:<br>- <code>dns</code> stage = <code>dns</code><br>- <code>tcp</code> stage = <code>connect - dns</code><br>- <code>tls</code> stage = <code>tls - connect</code> (for plain HTTP where <code>tls=0.000</code>, there is no TLS stage, so <code>tls</code> is <code>0</code> and <code>server</code> is <code>ttfb - connect</code>)<br>- <code>server</code> stage = <code>ttfb - tls</code> (with TLS) or <code>ttfb - connect</code> (when <code>tls=0</code>)<br><br>Compute each stage's own duration in integer milliseconds (multiply by <code>1000</code>, round with <code>%.0f</code>), find the slowest of the 4 stages (<code>dns</code>, <code>tcp</code>, <code>tls</code>, <code>server</code>), and write the result to <code>ket-qua.txt</code> in the same order as <code>timings.log</code>.<br><br>Format of each line in <code>ket-qua.txt</code>:</p><pre>&lt;name&gt; dns=&lt;ms&gt; tcp=&lt;ms&gt; tls=&lt;ms&gt; server=&lt;ms&gt; cham_nhat=&lt;stage&gt;</pre><p>Example for a hypothetical line:</p><pre>demo dns=4 tcp=17 tls=57 server=98 cham_nhat=server</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hệ thống đơn hàng và kho ảnh chạy chậm, đội vận hành đã chạy <code>curl -s -o /dev/null -w ...</code> trên 4 dịch vụ và lưu kết quả vào <code>timings.log</code>. Mỗi dòng có dạng:<br><code>&lt;ten&gt; dns=&lt;giay&gt; connect=&lt;giay&gt; tls=&lt;giay&gt; ttfb=&lt;giay&gt; total=&lt;giay&gt;</code><br><br>Các mốc thời gian của <code>curl -w</code> đều là <b>cộng dồn</b> từ lúc bắt đầu yêu cầu:<br>- Chặng <code>dns</code> = <code>dns</code><br>- Chặng <code>tcp</code> = <code>connect - dns</code><br>- Chặng <code>tls</code> = <code>tls - connect</code> (riêng với HTTP thuần khi <code>tls=0.000</code> thì không có bước TLS, nên chặng <code>tls</code> là <code>0</code> và chặng <code>server</code> phải tính bằng <code>ttfb - connect</code>)<br>- Chặng <code>server</code> = <code>ttfb - tls</code> (nếu có TLS) hoặc <code>ttfb - connect</code> (nếu <code>tls=0</code>)<br><br>Hãy tính thời gian riêng của từng chặng theo đơn vị mili-giây nguyên (nhân <code>1000</code>, làm tròn số nguyên <code>%.0f</code>), tìm chặng chậm nhất trong 4 chặng (<code>dns</code>, <code>tcp</code>, <code>tls</code>, <code>server</code>), và ghi kết quả vào <code>ket-qua.txt</code> theo đúng thứ tự trong <code>timings.log</code>.<br><br>Định dạng mỗi dòng trong <code>ket-qua.txt</code>:</p><pre>&lt;ten&gt; dns=&lt;ms&gt; tcp=&lt;ms&gt; tls=&lt;ms&gt; server=&lt;ms&gt; cham_nhat=&lt;chang&gt;</pre><p>Ví dụ cho một dòng giả định:</p><pre>demo dns=4 tcp=17 tls=57 server=98 cham_nhat=server</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Split the timing fields at the equals sign.|||Dùng `awk` duyệt từng trường `khoa=gia_tri` bằng `split($i, kv, \"=\")` để tách số cho `dns`, `connect`, `tls`, `ttfb`.",
+        "Subtract consecutive milestones and convert seconds to milliseconds.|||Nhớ rẽ nhánh `if (v[\"tls\"] == 0)` để xử lý dịch vụ HTTP thuần (`internal-http`), tránh làm chặng `tls` bị âm và `server` bị lệch."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-92-compute-four-request-stages-from-cum.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > timings.log <<'EOF'\nweb-home dns=0.008 connect=0.034 tls=0.072 ttfb=0.102 total=0.103\napi-orders dns=0.005 connect=0.025 tls=0.065 ttfb=0.415 total=0.420\ncdn-photos dns=0.180 connect=0.200 tls=0.240 ttfb=0.260 total=0.265\ninternal-http dns=0.004 connect=0.019 tls=0.000 ttfb=0.149 total=0.151\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-92-compute-four-request-stages-from-cum.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/bin/bash\nset -u\nif [[ ! -f ket-qua.txt ]]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [[ \"$lines\" != \"4\" ]]; then\n  echo \"Tệp ket-qua.txt phải có đúng 4 dòng ứng với 4 dịch vụ.\"\n  exit 1\nfi\nif grep -q 'tls=-' ket-qua.txt; then\n  echo \"Có giá trị tls âm: hãy xử lý riêng trường hợp HTTP thuần khi không có bước TLS.\"\n  exit 1\nfi\nif grep -q 'web-home dns=8 tcp=34' ket-qua.txt; then\n  echo \"Các mốc curl -w là cộng dồn, cần trừ mốc trước đó để lấy thời gian riêng từng chặng.\"\n  exit 1\nfi\nexpected=$(cat <<'EOF'\nweb-home dns=8 tcp=26 tls=38 server=30 cham_nhat=tls\napi-orders dns=5 tcp=20 tls=40 server=350 cham_nhat=server\ncdn-photos dns=180 tcp=20 tls=40 server=20 cham_nhat=dns\ninternal-http dns=4 tcp=15 tls=0 server=130 cham_nhat=server\nEOF\n)\nactual=$(cat ket-qua.txt)\nif [[ \"$actual\" != \"$expected\" ]]; then\n  echo \"Thời gian từng chặng hoặc tên chặng chậm nhất trong ket-qua.txt chưa đúng.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Trừ hai mốc cộng dồn liên tiếp; riêng HTTP thuần (tls=0) thì trừ ttfb từ connect\nawk '{\n  name = $1\n  for (i = 2; i <= NF; i++) {\n    split($i, kv, \"=\")\n    v[kv[1]] = kv[2] + 0\n  }\n  dns = v[\"dns\"] * 1000\n  tcp = (v[\"connect\"] - v[\"dns\"]) * 1000\n  if (v[\"tls\"] == 0) {\n    tls = 0\n    srv = (v[\"ttfb\"] - v[\"connect\"]) * 1000\n  } else {\n    tls = (v[\"tls\"] - v[\"connect\"]) * 1000\n    srv = (v[\"ttfb\"] - v[\"tls\"]) * 1000\n  }\n  max = dns; slow = \"dns\"\n  if (tcp > max) { max = tcp; slow = \"tcp\" }\n  if (tls > max) { max = tls; slow = \"tls\" }\n  if (srv > max) { max = srv; slow = \"server\" }\n  printf \"%s dns=%.0f tcp=%.0f tls=%.0f server=%.0f cham_nhat=%s\\n\", name, dns, tcp, tls, srv, slow\n}' timings.log > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The reported metrics are cumulative. Differences isolate each stage rather than counting earlier work twice.</p><pre>awk '{\n  name = $1\n  for (i = 2; i &lt;= NF; i++) {\n    split($i, kv, \"=\")\n    v[kv[1]] = kv[2] + 0\n  }\n  dns = v[\"dns\"] * 1000\n  tcp = (v[\"connect\"] - v[\"dns\"]) * 1000\n  if (v[\"tls\"] == 0) {\n    tls = 0\n    srv = (v[\"ttfb\"] - v[\"connect\"]) * 1000\n  } else {\n    tls = (v[\"tls\"] - v[\"connect\"]) * 1000\n    srv = (v[\"ttfb\"] - v[\"tls\"]) * 1000\n  }\n  max = dns; slow = \"dns\"\n  if (tcp &gt; max) { max = tcp; slow = \"tcp\" }\n  if (tls &gt; max) { max = tls; slow = \"tls\" }\n  if (srv &gt; max) { max = srv; slow = \"server\" }\n  printf \"%s dns=%.0f tcp=%.0f tls=%.0f server=%.0f cham_nhat=%s\\n\", name, dns, tcp, tls, srv, slow\n}' timings.log &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Các biến thời gian của <code>curl -w</code> đều đo từ thời điểm 0 (cộng dồn), nên muốn biết nghẽn ở đâu phải lấy hiệu hai mốc kề nhau. Với URL <code>http://</code> thuần, <code>time_appconnect</code> bằng <code>0</code> nên phải trừ <code>ttfb</code> từ <code>connect</code> thay vì trừ từ <code>tls</code>.</p><pre># Trừ hai mốc cộng dồn liên tiếp; riêng HTTP thuần (tls=0) thì trừ ttfb từ connect\nawk '{\n  name = $1\n  for (i = 2; i &lt;= NF; i++) {\n    split($i, kv, \"=\")\n    v[kv[1]] = kv[2] + 0\n  }\n  dns = v[\"dns\"] * 1000\n  tcp = (v[\"connect\"] - v[\"dns\"]) * 1000\n  if (v[\"tls\"] == 0) {\n    tls = 0\n    srv = (v[\"ttfb\"] - v[\"connect\"]) * 1000\n  } else {\n    tls = (v[\"tls\"] - v[\"connect\"]) * 1000\n    srv = (v[\"ttfb\"] - v[\"tls\"]) * 1000\n  }\n  max = dns; slow = \"dns\"\n  if (tcp &gt; max) { max = tcp; slow = \"tcp\" }\n  if (tls &gt; max) { max = tls; slow = \"tls\" }\n  if (srv &gt; max) { max = srv; slow = \"server\" }\n  printf \"%s dns=%.0f tcp=%.0f tls=%.0f server=%.0f cham_nhat=%s\\n\", name, dns, tcp, tls, srv, slow\n}' timings.log &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.2 Harden a curl config download and API POST script",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "curl",
+        "cat",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-9-2-curl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains a starter <code>bai.sh</code> for LabFlow that downloads a config file from <code>$1</code> and reports <code>{\"status\":\"ready\"}</code> to <code>$2</code>, but its <code>curl</code> flags are unsafe and broken.<br><br>Fix <code>bai.sh</code> to meet all of the following requirements:<br>1. If <code>$1</code> or <code>$2</code> is missing, print an error to <code>stderr</code> and exit non-zero.<br>2. The first <code>curl</code> call downloads <code>$1</code> and saves it to the fixed filename <code>config.json</code>:<br>   - Remove <code>-k</code> / <code>--insecure</code> and <code>-O</code> (do not trust remote filenames).<br>   - Enable silent mode with errors shown (<code>-sS</code>), fail on HTTP 4xx/5xx (<code>-f</code>), and follow redirects (<code>-L</code>).<br>   - Set a total timeout (<code>--max-time</code> or <code>-m</code>).<br>   - If step 1 fails, exit non-zero immediately and do NOT run step 2.<br>3. The second <code>curl</code> call sends the JSON body <code>{\"status\":\"ready\"}</code> to <code>$2</code> via <code>POST</code> (with <code>Content-Type: application/json</code>, or using <code>--json</code>):<br>   - Do NOT mix <code>-X GET</code> with <code>-d</code>.<br>   - Include <code>-sSf</code> and a timeout (<code>--max-time</code> or <code>-m</code>), and do NOT use <code>-k</code> / <code>--insecure</code>.<br>   - If step 2 fails, <code>bai.sh</code> must exit non-zero.<br>4. Quote URL variables properly so spaces in arguments do not break the script.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục hiện tại đã có sẵn <code>bai.sh</code> của dự án LabFlow dùng để tải tệp cấu hình từ <code>$1</code> rồi báo trạng thái JSON <code>{\"status\":\"ready\"}</code> tới <code>$2</code>. Tuy nhiên script đang dùng nhiều cờ <code>curl</code> nguy hiểm hoặc sai cách.<br><br>Hãy sửa <code>bai.sh</code> đáp ứng đủ các yêu cầu sau:<br>1. Nếu thiếu tham số <code>$1</code> hoặc <code>$2</code> thì in thông báo lỗi ra <code>stderr</code> và thoát khác <code>0</code>.<br>2. Lệnh <code>curl</code> thứ nhất tải nội dung từ <code>$1</code> và lưu vào tên tệp cố định <code>config.json</code>:<br>   - Bỏ <code>-k</code> / <code>--insecure</code> (không tắt kiểm tra chứng chỉ) và bỏ <code>-O</code> (không tin tên tệp từ URL).<br>   - Bật im lặng nhưng vẫn báo lỗi (<code>-sS</code>), thoát lỗi khi gặp HTTP 4xx/5xx (<code>-f</code>), theo chuyển hướng (<code>-L</code>).<br>   - Đặt giới hạn tổng thời gian (<code>--max-time</code> hoặc <code>-m</code>).<br>   - Nếu bước 1 thất bại thì thoát khác <code>0</code> ngay, KHÔNG chạy lệnh <code>curl</code> thứ hai.<br>3. Lệnh <code>curl</code> thứ hai gửi thân JSON <code>{\"status\":\"ready\"}</code> tới <code>$2</code> bằng phương thức <code>POST</code> (có tiêu đề <code>Content-Type: application/json</code>, hoặc dùng <code>--json</code>):<br>   - KHÔNG trộn <code>-X GET</code> với <code>-d</code>.<br>   - Có <code>-sSf</code>, có giới hạn thời gian (<code>--max-time</code> hoặc <code>-m</code>), KHÔNG dùng <code>-k</code> / <code>--insecure</code>.<br>   - Nếu bước 2 thất bại thì <code>bai.sh</code> thoát khác <code>0</code>.<br>4. Bọc biến URL trong dấu nháy kép để không vỡ khi tham số có dấu cách.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check both arguments and use strict mode.|||Dùng `set -euo pipefail` ở đầu script, đổi `-k -O` thành `-sSfL --max-time 10 -o config.json \"$url\"`.",
+        "Use a fixed output name, time limits and the required JSON header.|||Khi gửi dữ liệu bằng `-d`, `curl` đã tự dùng `POST` nên chỉ cần bỏ `-X GET` (hoặc đổi thành `-X POST`), thêm `-sSf --max-time 10`, và giữ tiêu đề `Content-Type: application/json`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-92-harden-a-curl-config-download-and-ap.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > bai.sh <<'EOF'\n#!/bin/bash\nset -uo pipefail\n\nurl=${1:-}\napi=${2:-}\nif [[ -z $url || -z $api ]]; then\n  echo \"Cach dung: bash bai.sh <url-tai-tep> <url-api>\" >&2\n  exit 2\nfi\n\ncurl -k -O \"$url\"\ncurl -X GET -H 'Content-Type: application/json' -d '{\"status\":\"ready\"}' \"$api\"\nEOF\nchmod +x bai.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-92-harden-a-curl-config-download-and-ap.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/bin/bash\nset -u\n\nif [[ ! -f bai.sh ]]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\n\ntrap 'rm -rf .kiem_e4' EXIT\nrm -rf .kiem_e4\nmkdir -p .kiem_e4/bin .kiem_e4/work\ncp bai.sh .kiem_e4/work/bai.sh\n\ncat > .kiem_e4/bin/curl <<'PYEOF'\n#!/usr/bin/env python3\nimport json, os, sys\n\nargs = sys.argv[1:]\nflags = set()\nmethod = None\nheaders = []\ndata = None\nout_file = None\nmax_time = None\nurls = []\n\nvalue_shorts = {'o', 'm', 'X', 'H', 'd', 'w', 'u', 'A', 'K', 'C', 'F', 'T'}\nvalue_longs = {\n    '--output', '--max-time', '--connect-timeout', '--request',\n    '--header', '--data', '--data-raw', '--data-binary', '--data-ascii',\n    '--json', '--write-out', '--config', '--retry', '--retry-delay',\n    '--resolve', '--user-agent'\n}\nbool_longs = {\n    '--silent': 's', '--show-error': 'S', '--fail': 'f', '--fail-with-body': 'f',\n    '--location': 'L', '--insecure': 'k', '--remote-name': 'O',\n    '--head': 'I', '--include': 'i', '--verbose': 'v',\n    '--create-dirs': 'create-dirs', '--http1.1': 'http1.1',\n    '--retry-all-errors': 'retry-all-errors'\n}\n\ni = 0\nwhile i < len(args):\n    a = args[i]\n    if a == '--':\n        urls.extend(args[i + 1:])\n        break\n    elif a.startswith('--'):\n        if '=' in a:\n            opt, val = a.split('=', 1)\n        else:\n            opt, val = a, None\n        if opt in bool_longs:\n            flags.add(bool_longs[opt])\n        elif opt in value_longs:\n            if val is None and i + 1 < len(args):\n                i += 1\n                val = args[i]\n            if opt == '--output':\n                out_file = val\n            elif opt == '--max-time':\n                max_time = val\n            elif opt == '--request':\n                method = val\n            elif opt == '--header':\n                headers.append(val)\n            elif opt in ('--data', '--data-raw', '--data-binary', '--data-ascii'):\n                data = val\n            elif opt == '--json':\n                data = val\n                flags.add('json')\n                headers.append('Content-Type: application/json')\n    elif a.startswith('-') and len(a) > 1:\n        j = 1\n        while j < len(a):\n            ch = a[j]\n            if ch in value_shorts:\n                if j + 1 < len(a):\n                    val = a[j + 1:]\n                elif i + 1 < len(args):\n                    i += 1\n                    val = args[i]\n                else:\n                    val = ''\n                if ch == 'o':\n                    out_file = val\n                elif ch == 'm':\n                    max_time = val\n                elif ch == 'X':\n                    method = val\n                elif ch == 'H':\n                    headers.append(val)\n                elif ch == 'd':\n                    data = val\n                break\n            else:\n                flags.add(ch)\n            j += 1\n    else:\n        urls.append(a)\n    i += 1\n\nif isinstance(data, str) and data.startswith('@') and os.path.isfile(data[1:]):\n    with open(data[1:], 'r', encoding='utf-8') as f:\n        data = f.read()\n\nlog_path = os.environ['MOCK_LOG']\ncall_no = 1\nif os.path.exists(log_path):\n    with open(log_path, 'r', encoding='utf-8') as f:\n        call_no = sum(1 for _ in f) + 1\n\nrec = {\n    'call': call_no,\n    'flags': sorted(flags),\n    'method': method,\n    'headers': headers,\n    'data': data,\n    'out_file': out_file,\n    'max_time': max_time,\n    'urls': urls,\n}\nwith open(log_path, 'a', encoding='utf-8') as f:\n    f.write(json.dumps(rec) + '\\n')\n\nmode = os.environ.get('MOCK_MODE', 'ok')\nif mode == 'fail1' and call_no == 1:\n    if 'f' in flags:\n        sys.exit(22)\n    if out_file:\n        with open(out_file, 'w', encoding='utf-8') as f:\n            f.write('<html>500</html>\\n')\n    else:\n        sys.stdout.write('<html>500</html>\\n')\n    sys.exit(0)\n\nif mode == 'fail2' and call_no == 2:\n    if 'f' in flags:\n        sys.exit(22)\n    sys.stdout.write('<html>500</html>\\n')\n    sys.exit(0)\n\nif call_no == 1:\n    payload = '{\"env\":\"prod\"}\\n'\n    if out_file:\n        with open(out_file, 'w', encoding='utf-8') as f:\n            f.write(payload)\n    else:\n        sys.stdout.write(payload)\nelse:\n    sys.stdout.write('{\"accepted\":true}\\n')\nsys.exit(0)\nPYEOF\nchmod +x .kiem_e4/bin/curl\n\n# Bộ kiểm 1: thiếu tham số\n( cd .kiem_e4/work && MOCK_MODE=ok MOCK_LOG=../calls1.jsonl PATH=\"../bin:$PATH\" bash ./bai.sh >/dev/null 2>&1 ) && rc=0 || rc=$?\nif [[ $rc -eq 0 ]]; then\n  echo \"Script phải thoát khác 0 khi thiếu tham số.\"\n  exit 1\nfi\nif [[ -s .kiem_e4/calls1.jsonl ]]; then\n  echo \"Không được gọi curl khi thiếu tham số đầu vào.\"\n  exit 1\nfi\n\n# Bộ kiểm 2: chạy thành công với URL có dấu cách\n( cd .kiem_e4/work && MOCK_MODE=ok MOCK_LOG=../calls2.jsonl PATH=\"../bin:$PATH\" bash ./bai.sh \"https://cfg.labflow.internal/app config.json\" \"https://api.labflow.internal/deploy\" >/dev/null 2>&1 ) && rc=0 || rc=$?\nif [[ $rc -ne 0 ]]; then\n  echo \"Script thoát lỗi trong trường hợp cả hai bước đều thành công.\"\n  exit 1\nfi\nif [[ ! -f .kiem_e4/work/config.json ]]; then\n  echo \"Bước tải cấu hình chưa lưu kết quả vào tệp config.json.\"\n  exit 1\nfi\ncfg_body=$(tr -d '\\r\\n' < .kiem_e4/work/config.json)\nif [[ \"$cfg_body\" != '{\"env\":\"prod\"}' ]]; then\n  echo \"Nội dung tệp config.json chưa đúng dữ liệu tải về.\"\n  exit 1\nfi\n\npython3 - .kiem_e4/calls2.jsonl <<'PYEOF' || exit 1\nimport json, sys\n\nwith open(sys.argv[1], 'r', encoding='utf-8') as f:\n    calls = [json.loads(line) for line in f if line.strip()]\n\nif len(calls) != 2:\n    print(\"Script phải gọi đúng 2 lệnh curl khi cả hai bước đều thành công.\")\n    sys.exit(1)\n\nc1, c2 = calls[0], calls[1]\nf1, f2 = set(c1['flags']), set(c2['flags'])\n\nif 'k' in f1 or 'k' in f2:\n    print(\"Không được dùng cờ -k hoặc --insecure trong script.\")\n    sys.exit(1)\nif 'O' in f1:\n    print(\"Không được dùng -O khi tải tệp; hãy chỉ định tên tệp cố định config.json.\")\n    sys.exit(1)\nif not {'s', 'S', 'f', 'L'}.issubset(f1):\n    print(\"Lệnh curl tải tệp còn thiếu một trong các cờ an toàn cơ bản (-s, -S, -f, -L).\")\n    sys.exit(1)\ntry:\n    if c1['max_time'] is None or float(c1['max_time']) <= 0:\n        raise ValueError\nexcept ValueError:\n    print(\"Lệnh curl tải tệp cần đặt giới hạn tổng thời gian hợp lệ (--max-time).\")\n    sys.exit(1)\nif c1['urls'] != ['https://cfg.labflow.internal/app config.json']:\n    print(\"URL tải tệp bị tách sai (hãy kiểm tra dấu nháy kép quanh biến URL).\")\n    sys.exit(1)\n\nif not {'s', 'S', 'f'}.issubset(f2):\n    print(\"Lệnh curl gửi API còn thiếu một trong các cờ an toàn (-s, -S, -f).\")\n    sys.exit(1)\ntry:\n    if c2['max_time'] is None or float(c2['max_time']) <= 0:\n        raise ValueError\nexcept ValueError:\n    print(\"Lệnh curl gửi API cần đặt giới hạn tổng thời gian hợp lệ (--max-time).\")\n    sys.exit(1)\nif c2['method'] is not None and c2['method'].upper() != 'POST':\n    print(\"Phương thức gửi JSON chưa đúng: không được trộn -X GET với dữ liệu gửi đi.\")\n    sys.exit(1)\nhas_json_hdr = any(\n    h.lower().startswith('content-type:') and 'application/json' in h.lower()\n    for h in c2['headers']\n)\nif not has_json_hdr:\n    print(\"Lệnh gửi JSON cần có tiêu đề Content-Type: application/json (hoặc cờ --json).\")\n    sys.exit(1)\ntry:\n    parsed = json.loads(c2['data'] or '')\nexcept Exception:\n    parsed = None\nif parsed != {'status': 'ready'}:\n    print(\"Thân JSON gửi tới API chưa đúng nội dung yêu cầu.\")\n    sys.exit(1)\nif c2['urls'] != ['https://api.labflow.internal/deploy']:\n    print(\"URL API gửi đi chưa khớp tham số thứ hai.\")\n    sys.exit(1)\nPYEOF\n\n# Bộ kiểm 3: bước 1 gặp HTTP 500 -> phải thoát khác 0 và không chạy bước 2\nrm -f .kiem_e4/work/config.json .kiem_e4/calls3.jsonl\n( cd .kiem_e4/work && MOCK_MODE=fail1 MOCK_LOG=../calls3.jsonl PATH=\"../bin:$PATH\" bash ./bai.sh \"https://cfg.labflow.internal/fail\" \"https://api.labflow.internal/deploy\" >/dev/null 2>&1 ) && rc=0 || rc=$?\nif [[ $rc -eq 0 ]]; then\n  echo \"Script phải thoát khác 0 khi bước tải tệp gặp lỗi HTTP.\"\n  exit 1\nfi\ncall_count=$(wc -l < .kiem_e4/calls3.jsonl | tr -d ' ')\nif [[ \"$call_count\" != \"1\" ]]; then\n  echo \"Khi bước tải tệp thất bại, script phải dừng ngay và không gọi lệnh curl thứ hai.\"\n  exit 1\nfi\n\n# Bộ kiểm 4: bước 2 gặp HTTP 500 -> phải thoát khác 0\nrm -f .kiem_e4/work/config.json .kiem_e4/calls4.jsonl\n( cd .kiem_e4/work && MOCK_MODE=fail2 MOCK_LOG=../calls4.jsonl PATH=\"../bin:$PATH\" bash ./bai.sh \"https://cfg.labflow.internal/ok\" \"https://api.labflow.internal/fail\" >/dev/null 2>&1 ) && rc=0 || rc=$?\nif [[ $rc -eq 0 ]]; then\n  echo \"Script phải thoát khác 0 khi bước gửi API gặp lỗi HTTP.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Ghi lại bai.sh với bộ cờ curl an toàn: -sSfL, --max-time, -o cố định, bỏ -k/-O/-X GET\ncat > bai.sh <<'EOF'\n#!/bin/bash\nset -euo pipefail\n\nurl=${1:-}\napi=${2:-}\nif [[ -z $url || -z $api ]]; then\n  echo \"Cach dung: bash bai.sh <url-tai-tep> <url-api>\" >&2\n  exit 2\nfi\n\ncurl -sSfL --connect-timeout 3 --max-time 10 -o config.json \"$url\"\n\ncurl -sSf --connect-timeout 3 --max-time 10 \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"status\":\"ready\"}' \\\n  \"$api\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>HTTP failures must stop the next request. Data submission already selects POST, and normal certificate checks protect the download.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nset -euo pipefail\n\nurl=${1:-}\napi=${2:-}\nif [[ -z $url || -z $api ]]; then\n  echo \"Cach dung: bash bai.sh &lt;url-tai-tep&gt; &lt;url-api&gt;\" &gt;&amp;2\n  exit 2\nfi\n\ncurl -sSfL --connect-timeout 3 --max-time 10 -o config.json \"$url\"\n\ncurl -sSf --connect-timeout 3 --max-time 10 \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"status\":\"ready\"}' \\\n  \"$api\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong script tự động, <code>curl -sSfL --max-time ... -o &lt;ten&gt;</code> giúp ẩn thanh tiến độ nhưng vẫn báo lỗi, dừng sớm khi gặp HTTP 4xx/5xx, đi theo chuyển hướng, không bị treo vô hạn và tránh lỗi lấy tên tệp nguy hiểm từ URL của <code>-O</code>. Bỏ <code>-k</code> giữ an toàn TLS, còn bỏ <code>-X GET</code> khi dùng <code>-d</code> giúp máy chủ nhận đúng yêu cầu <code>POST</code> kèm thân JSON.</p><pre># Ghi lại bai.sh với bộ cờ curl an toàn: -sSfL, --max-time, -o cố định, bỏ -k/-O/-X GET\ncat &gt; bai.sh &lt;&lt;'EOF'\n#!/bin/bash\nset -euo pipefail\n\nurl=${1:-}\napi=${2:-}\nif [[ -z $url || -z $api ]]; then\n  echo \"Cach dung: bash bai.sh &lt;url-tai-tep&gt; &lt;url-api&gt;\" &gt;&amp;2\n  exit 2\nfi\n\ncurl -sSfL --connect-timeout 3 --max-time 10 -o config.json \"$url\"\n\ncurl -sSf --connect-timeout 3 --max-time 10 \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"status\":\"ready\"}' \\\n  \"$api\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.2 Classify failure layers from curl exit codes (avoiding the if ! trap)",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "curl",
+        "cat",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-9-2-curl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The starter <code>bai.sh</code> checks an image server URL passed in <code>$1</code> and reports which layer failed based on <code>curl</code>'s exit code. However, it suffers from the <code>if !</code> trap: inside the <code>then</code> branch, <code>$?</code> is already <code>0</code>, so every failure prints <code>OTHER:0</code>.<br><br>Fix <code>bai.sh</code> so that:<br>1. If <code>$1</code> is missing, it prints an error to <code>stderr</code> and exits non-zero.<br>2. It runs <code>curl</code> with <code>-sSf</code>, discards the response body (e.g. <code>-o /dev/null</code>), sets a timeout (<code>--max-time</code> or <code>-m</code>), and double-quotes <code>\"$url\"</code>.<br>3. It captures <code>curl</code>'s real exit code <code>rc</code> and prints exactly 1 line to <code>stdout</code>:<br>   - <code>0</code> -&gt; print <code>OK</code> and exit <code>0</code><br>   - <code>6</code> -&gt; print <code>DNS</code> and exit <code>1</code><br>   - <code>7</code> -&gt; print <code>CONNECT</code> and exit <code>1</code><br>   - <code>22</code> -&gt; print <code>HTTP</code> and exit <code>1</code><br>   - <code>28</code> -&gt; print <code>TIMEOUT</code> and exit <code>1</code><br>   - <code>35</code> or <code>60</code> -&gt; print <code>TLS</code> and exit <code>1</code><br>   - Any other code -&gt; print <code>OTHER:&lt;rc&gt;</code> and exit <code>1</code></p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Script <code>bai.sh</code> dùng để kiểm tra máy chủ lưu ảnh từ URL truyền qua <code>$1</code> và báo rõ lỗi nằm ở tầng nào theo mã thoát của <code>curl</code>. Tuy nhiên script hiện tại đang mắc bẫy <code>if !</code>: bên trong nhánh <code>then</code>, <code>$?</code> đã bị đổi thành <code>0</code> nên mọi lỗi đều bị in thành <code>OTHER:0</code>.<br><br>Hãy sửa <code>bai.sh</code> sao cho:<br>1. Nếu thiếu tham số <code>$1</code> thì in thông báo lỗi ra <code>stderr</code> và thoát khác <code>0</code>.<br>2. Gọi <code>curl</code> với cờ <code>-sSf</code>, bỏ phần thân (ví dụ <code>-o /dev/null</code>), đặt giới hạn thời gian (<code>--max-time</code> hoặc <code>-m</code>), và bọc <code>\"$url\"</code> trong dấu nháy kép.<br>3. Bắt đúng mã thoát <code>rc</code> của <code>curl</code> và in đúng 1 dòng ra <code>stdout</code>:<br>   - Mã <code>0</code> -&gt; in <code>OK</code> và thoát <code>0</code><br>   - Mã <code>6</code> -&gt; in <code>DNS</code> và thoát <code>1</code><br>   - Mã <code>7</code> -&gt; in <code>CONNECT</code> và thoát <code>1</code><br>   - Mã <code>22</code> -&gt; in <code>HTTP</code> và thoát <code>1</code><br>   - Mã <code>28</code> -&gt; in <code>TIMEOUT</code> và thoát <code>1</code><br>   - Mã <code>35</code> hoặc <code>60</code> -&gt; in <code>TLS</code> và thoát <code>1</code><br>   - Mã khác -&gt; in <code>OTHER:&lt;rc&gt;</code> và thoát <code>1</code></p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Avoid negating the command before reading its status.|||Đừng dùng `if ! curl ...; then rc=$?` vì toán tử `!` đảo mã thoát khác `0` thành `0` trước khi chạy nhánh `then`.",
+        "Capture $? immediately in the failure branch.|||Dùng dạng `curl ... || { rc=$?; ...; exit 1; }` hoặc `curl ... && rc=0 || rc=$?` để lưu mã thoát ngay lập tức."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-92-classify-failure-layers-from-curl-ex.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > bai.sh <<'EOF'\n#!/bin/bash\nset -uo pipefail\n\nurl=${1:-}\nif [[ -z $url ]]; then\n  echo \"Thieu URL\" >&2\n  exit 2\nfi\n\nif ! curl -sSf --connect-timeout 3 --max-time 5 -o /dev/null \"$url\"; then\n  rc=$?\n  case $rc in\n    6)     echo \"DNS\" ;;\n    7)     echo \"CONNECT\" ;;\n    22)    echo \"HTTP\" ;;\n    28)    echo \"TIMEOUT\" ;;\n    35|60) echo \"TLS\" ;;\n    *)     echo \"OTHER:$rc\" ;;\n  esac\n  exit 1\nfi\necho \"OK\"\nEOF\nchmod +x bai.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-92-classify-failure-layers-from-curl-ex.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/bin/bash\nset -u\n\nif [[ ! -f bai.sh ]]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\n\ntrap 'rm -rf .kiem_e5' EXIT\nrm -rf .kiem_e5\nmkdir -p .kiem_e5/bin .kiem_e5/work\ncp bai.sh .kiem_e5/work/bai.sh\n\ncat > .kiem_e5/bin/curl <<'PYEOF'\n#!/usr/bin/env python3\nimport json, os, sys\n\nargs = sys.argv[1:]\nflags = set()\nout_file = None\nmax_time = None\nurls = []\n\nvalue_shorts = {'o', 'm', 'X', 'H', 'd', 'w', 'u', 'A', 'K', 'C', 'F', 'T'}\nvalue_longs = {\n    '--output', '--max-time', '--connect-timeout', '--request',\n    '--header', '--data', '--write-out', '--config', '--retry',\n    '--retry-delay', '--resolve'\n}\nbool_longs = {\n    '--silent': 's', '--show-error': 'S', '--fail': 'f', '--fail-with-body': 'f',\n    '--location': 'L', '--insecure': 'k', '--head': 'I'\n}\n\ni = 0\nwhile i < len(args):\n    a = args[i]\n    if a == '--':\n        urls.extend(args[i + 1:])\n        break\n    elif a.startswith('--'):\n        opt, val = (a.split('=', 1) if '=' in a else (a, None))\n        if opt in bool_longs:\n            flags.add(bool_longs[opt])\n        elif opt in value_longs:\n            if val is None and i + 1 < len(args):\n                i += 1\n                val = args[i]\n            if opt == '--output':\n                out_file = val\n            elif opt == '--max-time':\n                max_time = val\n    elif a.startswith('-') and len(a) > 1:\n        j = 1\n        while j < len(a):\n            ch = a[j]\n            if ch in value_shorts:\n                if j + 1 < len(a):\n                    val = a[j + 1:]\n                elif i + 1 < len(args):\n                    i += 1\n                    val = args[i]\n                else:\n                    val = ''\n                if ch == 'o':\n                    out_file = val\n                elif ch == 'm':\n                    max_time = val\n                break\n            else:\n                flags.add(ch)\n            j += 1\n    else:\n        urls.append(a)\n    i += 1\n\nlog_path = os.environ.get('MOCK_LOG')\nif log_path:\n    with open(log_path, 'w', encoding='utf-8') as f:\n        json.dump({'flags': sorted(flags), 'max_time': max_time, 'out_file': out_file, 'urls': urls}, f)\n\nif out_file is None:\n    sys.stdout.write('BODY_DATA\\n')\nsys.exit(int(os.environ.get('MOCK_RC', '0')))\nPYEOF\nchmod +x .kiem_e5/bin/curl\n\n# Bộ kiểm 1: thiếu tham số\n( cd .kiem_e5/work && PATH=\"../bin:$PATH\" bash ./bai.sh >/dev/null 2>&1 ) && rc=0 || rc=$?\nif [[ $rc -eq 0 ]]; then\n  echo \"Script phải thoát khác 0 khi thiếu tham số URL.\"\n  exit 1\nfi\n\n# Bộ kiểm 2: thành công với URL có dấu cách\nout=$( cd .kiem_e5/work && MOCK_RC=0 MOCK_LOG=../call.json PATH=\"../bin:$PATH\" bash ./bai.sh \"https://img.labflow.internal/anh mua he.jpg\" 2>/dev/null ) && rc=0 || rc=$?\nif [[ $rc -ne 0 || \"$out\" != \"OK\" ]]; then\n  echo \"Khi curl thành công (mã 0), script phải in đúng OK và thoát 0.\"\n  exit 1\nfi\n\npython3 - .kiem_e5/call.json <<'PYEOF' || exit 1\nimport json, sys\nwith open(sys.argv[1], 'r', encoding='utf-8') as f:\n    c = json.load(f)\nflags = set(c['flags'])\nif not {'s', 'S', 'f'}.issubset(flags):\n    print(\"Lệnh curl cần có đủ các cờ -s, -S, -f.\")\n    sys.exit(1)\ntry:\n    if c['max_time'] is None or float(c['max_time']) <= 0:\n        raise ValueError\nexcept ValueError:\n    print(\"Lệnh curl cần có giới hạn thời gian hợp lệ (--max-time).\")\n    sys.exit(1)\nif c['urls'] != ['https://img.labflow.internal/anh mua he.jpg']:\n    print(\"URL có dấu cách bị tách sai; hãy bọc biến URL trong dấu nháy kép.\")\n    sys.exit(1)\nPYEOF\n\n# Bộ kiểm 3: tất cả các mã thoát lỗi\ncheck_case() {\n  local mock_rc=$1 expect_out=$2\n  local got exit_rc\n  got=$( cd .kiem_e5/work && MOCK_RC=\"$mock_rc\" PATH=\"../bin:$PATH\" bash ./bai.sh \"https://img.labflow.internal/test\" 2>/dev/null ) && exit_rc=0 || exit_rc=$?\n  if [[ \"$got\" == \"OTHER:0\" ]]; then\n    echo \"Script đang đọc được mã thoát 0 khi curl lỗi: hãy tránh bẫy if ! làm ghi đè \\$?.\"\n    exit 1\n  fi\n  if [[ \"$got\" != \"$expect_out\" || $exit_rc -ne 1 ]]; then\n    echo \"Với mã thoát curl $mock_rc, kết quả in ra hoặc mã thoát của script chưa đúng.\"\n    exit 1\n  fi\n}\n\ncheck_case 6 DNS\ncheck_case 7 CONNECT\ncheck_case 22 HTTP\ncheck_case 28 TIMEOUT\ncheck_case 35 TLS\ncheck_case 60 TLS\ncheck_case 56 OTHER:56\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bắt $? ngay sau || để giữ nguyên mã thoát thật của curl (không bị ! đảo thành 0)\ncat > bai.sh <<'EOF'\n#!/bin/bash\nset -uo pipefail\n\nurl=${1:-}\nif [[ -z $url ]]; then\n  echo \"Thieu URL\" >&2\n  exit 2\nfi\n\ncurl -sSf --connect-timeout 3 --max-time 5 -o /dev/null \"$url\" || {\n  rc=$?\n  case $rc in\n    6)     echo \"DNS\" ;;\n    7)     echo \"CONNECT\" ;;\n    22)    echo \"HTTP\" ;;\n    28)    echo \"TIMEOUT\" ;;\n    35|60) echo \"TLS\" ;;\n    *)     echo \"OTHER:$rc\" ;;\n  esac\n  exit 1\n}\necho \"OK\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Negation turns failure into success. Saving the original status preserves the distinction between DNS, connection and HTTP errors.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nset -uo pipefail\n\nurl=${1:-}\nif [[ -z $url ]]; then\n  echo \"Thieu URL\" &gt;&amp;2\n  exit 2\nfi\n\ncurl -sSf --connect-timeout 3 --max-time 5 -o /dev/null \"$url\" || {\n  rc=$?\n  case $rc in\n    6)     echo \"DNS\" ;;\n    7)     echo \"CONNECT\" ;;\n    22)    echo \"HTTP\" ;;\n    28)    echo \"TIMEOUT\" ;;\n    35|60) echo \"TLS\" ;;\n    *)     echo \"OTHER:$rc\" ;;\n  esac\n  exit 1\n}\necho \"OK\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Toán tử <code>!</code> đảo mã thoát khác <code>0</code> của lệnh thành <code>0</code>, nên <code>$?</code> ở dòng đầu nhánh <code>then</code> luôn là <code>0</code>. Dùng <code>curl ... || { rc=$?; ... }</code> (hoặc <code>curl ... &amp;&amp; rc=0 || rc=$?</code>) giúp lưu nguyên vẹn mã thoát (<code>6</code> DNS, <code>7</code> kết nối, <code>22</code> HTTP, <code>28</code> hết giờ, <code>35</code>/<code>60</code> TLS) để phân biệt đúng tầng gặp sự cố.</p><pre># Bắt $? ngay sau || để giữ nguyên mã thoát thật của curl (không bị ! đảo thành 0)\ncat &gt; bai.sh &lt;&lt;'EOF'\n#!/bin/bash\nset -uo pipefail\n\nurl=${1:-}\nif [[ -z $url ]]; then\n  echo \"Thieu URL\" &gt;&amp;2\n  exit 2\nfi\n\ncurl -sSf --connect-timeout 3 --max-time 5 -o /dev/null \"$url\" || {\n  rc=$?\n  case $rc in\n    6)     echo \"DNS\" ;;\n    7)     echo \"CONNECT\" ;;\n    22)    echo \"HTTP\" ;;\n    28)    echo \"TIMEOUT\" ;;\n    35|60) echo \"TLS\" ;;\n    *)     echo \"OTHER:$rc\" ;;\n  esac\n  exit 1\n}\necho \"OK\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.2 A failed transfer in a pipeline",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "set",
+        "wc",
+        "echo",
+        "exit status"
+      ],
+      "prerequisites": [
+        "lnx-9-2-curl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>set -o pipefail\nfake_curl_f() { return 22; }\nfake_curl_f | wc -c &gt;/dev/null\necho \"exit=$?\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>set -o pipefail\nfake_curl_f() { return 22; }\nfake_curl_f | wc -c &gt;/dev/null\necho \"exit=$?\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 9.2 A failed transfer in a pipeline\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet (simulating a pipeline where curl -sSf hits an HTTP error and exits 22 under pipefail) print?Đoạn lệnh sau (mô phỏng ống dẫn có curl -sSf gặp lỗi HTTP trả mã 22 khi bật pipefail) in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nexit=22\n\nWith pipefail, the failing transfer determines the status even though the byte counter succeeds.\n\nKhi bật `set -o pipefail`, mã thoát của cả ống dẫn lấy theo lệnh cuối cùng khác `0` thay vì lệnh cuối cùng (`wc -c` vốn thoát `0`). Nhờ cờ `-f` khiến `curl` thoát `22` khi gặp HTTP 4xx/5xx, script phát hiện ngay lỗi thay vì im lặng nhận mã `0`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>exit=22</pre><p>With pipefail, the failing transfer determines the status even though the byte counter succeeds.</p>",
+      "solutionExplanationHtmlVi": "<pre>exit=22</pre><p>Khi bật <code>set -o pipefail</code>, mã thoát của cả ống dẫn lấy theo lệnh cuối cùng khác <code>0</code> thay vì lệnh cuối cùng (<code>wc -c</code> vốn thoát <code>0</code>). Nhờ cờ <code>-f</code> khiến <code>curl</code> thoát <code>22</code> khi gặp HTTP 4xx/5xx, script phát hiện ngay lỗi thay vì im lặng nhận mã <code>0</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet (simulating a pipeline where <code>curl -sSf</code> hits an HTTP error and exits <code>22</code> under <code>pipefail</code>) print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau (mô phỏng ống dẫn có <code>curl -sSf</code> gặp lỗi HTTP trả mã <code>22</code> khi bật <code>pipefail</code>) in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>exit=22</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>exit=0</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>exit=404</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>exit=1</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>With pipefail, the failing transfer determines the status even though the byte counter succeeds.</p><p><i>VI: Khi bật <code>set -o pipefail</code>, mã thoát của cả ống dẫn lấy theo lệnh cuối cùng khác <code>0</code> thay vì lệnh cuối cùng (<code>wc -c</code> vốn thoát <code>0</code>). Nhờ cờ <code>-f</code> khiến <code>curl</code> thoát <code>22</code> khi gặp HTTP 4xx/5xx, script phát hiện ngay lỗi thay vì im lặng nhận mã <code>0</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 9.2 Write a route health-check script with layer diagnosis and --resolve",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "curl",
+        "cat",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-9-2-curl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow team is migrating to a new server and needs <code>bai.sh</code> to health-check a list of routes from <code>$1</code> (sample in <code>routes.txt</code>), with an optional <code>$2</code> parameter to test the new IP before switching DNS.<br><br>Format of the routes file <code>$1</code>:<br>- Ignore empty lines and comment lines starting with <code>#</code>.<br>- Each valid line has <code>&lt;url&gt; &lt;expected_code&gt;</code> (if <code>&lt;expected_code&gt;</code> is omitted, default to <code>200</code>). Note: authenticated routes may expect <code>401</code> (a <code>404</code> means the route is not mounted).<br><br>Requirements for <code>bai.sh</code>:<br>1. If <code>$1</code> is missing or the file does not exist, print an error to <code>stderr</code> and exit non-zero. Handle spaces in <code>$1</code> and empty/comment-only files cleanly.<br>2. If optional <code>$2</code> is non-empty (in <code>HOST:PORT:IP</code> format, e.g. <code>labflow.internal:443:203.0.113.50</code>), pass <code>--resolve \"$2\"</code> to <code>curl</code> so the request goes to the new IP while keeping the real hostname for TLS and <code>Host</code>.<br>3. For each route, call <code>curl</code> with <code>-s -o /dev/null -w '%{http_code}'</code>, <code>--connect-timeout</code>, and <code>--max-time</code> (do NOT use <code>-f</code>, since <code>401</code> may be expected; do NOT append <code>|| echo 000</code>, which produces <code>000000</code>).<br>4. Print exactly 1 line to <code>stdout</code> per route:<br>   - If <code>curl</code> exited <code>0</code> and the status code matches <code>&lt;expected_code&gt;</code>:<br>     <code>OK &lt;url&gt; &lt;code&gt;</code><br>   - Otherwise:<br>     <code>FAIL &lt;url&gt; &lt;code&gt; expected=&lt;expected_code&gt; layer=&lt;layer&gt;</code><br>     where <code>&lt;layer&gt;</code> is <code>http</code> (<code>rc=0</code>), <code>dns</code> (<code>6</code>), <code>connect</code> (<code>7</code>), <code>timeout</code> (<code>28</code>), <code>tls</code> (<code>35</code> or <code>60</code>), or <code>curl-&lt;rc&gt;</code> otherwise.<br>5. Check every route in the file (do not abort on the first failure). Exit <code>0</code> if all pass, <code>1</code> if any route fails.<br><br>Example output:</p><pre>OK https://labflow.internal/ 200\nFAIL https://labflow.internal/api/v1/gifs 404 expected=401 layer=http\nFAIL https://down.internal/ 000 expected=200 layer=connect</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm LabFlow sắp chuyển tên miền sang máy chủ mới và cần script <code>bai.sh</code> để kiểm tra hàng loạt tuyến đường đọc từ tệp <code>$1</code> (mẫu sẵn trong <code>routes.txt</code>), đồng thời hỗ trợ kiểm thử trực tiếp máy chủ mới qua tham số tuỳ chọn <code>$2</code>.<br><br>Định dạng tệp danh sách tuyến đường <code>$1</code>:<br>- Bỏ qua dòng trống và dòng chú thích bắt đầu bằng <code>#</code>.<br>- Mỗi dòng hợp lệ có dạng <code>&lt;url&gt; &lt;ma_mong_doi&gt;</code> (nếu bỏ trống <code>&lt;ma_mong_doi&gt;</code> thì mặc định là <code>200</code>). Lưu ý: các tuyến cần đăng nhập có thể mong đợi mã <code>401</code> (nếu trả <code>404</code> tức là tuyến chưa được gắn).<br><br>Yêu cầu cho <code>bai.sh</code>:<br>1. Nếu thiếu <code>$1</code> hoặc tệp <code>$1</code> không tồn tại thì in lỗi ra <code>stderr</code> và thoát khác <code>0</code>. Hoạt động tốt cả khi tên tệp <code>$1</code> có dấu cách hoặc tệp không có tuyến đường nào.<br>2. Nếu tham số <code>$2</code> không rỗng (dạng <code>HOST:PORT:IP</code>, ví dụ <code>labflow.internal:443:203.0.113.50</code>), truyền thêm <code>--resolve \"$2\"</code> vào <code>curl</code> để gửi yêu cầu tới IP mới mà vẫn giữ nguyên tên miền cho TLS và tiêu đề <code>Host</code>.<br>3. Với mỗi tuyến đường, gọi <code>curl</code> lấy đúng mã HTTP bằng <code>-s -o /dev/null -w '%{http_code}'</code>, có <code>--connect-timeout</code> và <code>--max-time</code> (KHÔNG dùng <code>-f</code> vì mã như <code>401</code> có thể là đạt; KHÔNG ghép <code>|| echo 000</code> gây nối chuỗi <code>000000</code>).<br>4. In đúng 1 dòng ra <code>stdout</code> cho mỗi tuyến:<br>   - Nếu <code>curl</code> thoát <code>0</code> và mã HTTP bằng <code>&lt;ma_mong_doi&gt;</code>:<br>     <code>OK &lt;url&gt; &lt;code&gt;</code><br>   - Ngược lại:<br>     <code>FAIL &lt;url&gt; &lt;code&gt; expected=&lt;ma_mong_doi&gt; layer=&lt;tang&gt;</code><br>     với <code>&lt;tang&gt;</code> là: <code>http</code> (khi <code>curl</code> thoát <code>0</code> nhưng sai mã HTTP), <code>dns</code> (<code>6</code>), <code>connect</code> (<code>7</code>), <code>timeout</code> (<code>28</code>), <code>tls</code> (<code>35</code> hoặc <code>60</code>), hoặc <code>curl-&lt;rc&gt;</code> cho mã khác.<br>5. Kiểm tra hết mọi tuyến trong tệp (không dừng ở lỗi đầu tiên). Thoát <code>0</code> nếu mọi tuyến đều <code>OK</code>, thoát <code>1</code> nếu có ít nhất một tuyến <code>FAIL</code>.<br><br>Ví dụ đầu ra:</p><pre>OK https://labflow.internal/ 200\nFAIL https://labflow.internal/api/v1/gifs 404 expected=401 layer=http\nFAIL https://down.internal/ 000 expected=200 layer=connect</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Capture the printed HTTP code and the command status separately.|||Dùng `code=$(curl -s -o /dev/null -w '%{http_code}' --connect-timeout 3 --max-time 10 ...) && rc=0 || rc=$?` để vừa bắt được `code` (kể cả `000` khi mất kết nối) vừa giữ được mã thoát `rc` của `curl` mà không làm `set -e` dừng sớm.",
+        "Pass the optional mapping as a single quoted argument.|||Khi có tham số `$2`, dùng nhánh `if [[ -n $resolve_arg ]]; then ... --resolve \"$resolve_arg\" ...; else ...; fi` để gọi `curl` an toàn trên cả bash 3.2 (macOS) và bash 5 (Linux)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-92-write-a-route-health-check-script-wi.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > routes.txt <<'EOF'\n# Danh sach tuyen can kiem tra truoc khi doi DNS\nhttps://labflow.internal/ 200\nhttps://labflow.internal/api/v1/orders 401\nhttps://labflow.internal/api/v1/uploads 401\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-92-write-a-route-health-check-script-wi.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/bin/bash\nset -u\n\nif [[ ! -f bai.sh ]]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\n\ntrap 'rm -rf .kiem_e6' EXIT\nrm -rf .kiem_e6\nmkdir -p .kiem_e6/bin .kiem_e6/work\ncp bai.sh .kiem_e6/work/bai.sh\n\ncat > .kiem_e6/bin/curl <<'PYEOF'\n#!/usr/bin/env python3\nimport json, os, sys\n\nargs = sys.argv[1:]\nflags = set()\nout_file = None\nwrite_out = None\nmax_time = None\nconnect_timeout = None\nresolves = []\nurls = []\n\nvalue_shorts = {'o', 'm', 'X', 'H', 'd', 'w', 'u', 'A', 'K', 'C', 'F', 'T'}\nvalue_longs = {\n    '--output', '--max-time', '--connect-timeout', '--request',\n    '--header', '--data', '--write-out', '--config', '--retry',\n    '--retry-delay', '--resolve'\n}\nbool_longs = {\n    '--silent': 's', '--show-error': 'S', '--fail': 'f', '--fail-with-body': 'f',\n    '--location': 'L', '--insecure': 'k', '--head': 'I'\n}\n\ni = 0\nwhile i < len(args):\n    a = args[i]\n    if a == '--':\n        urls.extend(args[i + 1:])\n        break\n    elif a.startswith('--'):\n        opt, val = (a.split('=', 1) if '=' in a else (a, None))\n        if opt in bool_longs:\n            flags.add(bool_longs[opt])\n        elif opt in value_longs:\n            if val is None and i + 1 < len(args):\n                i += 1\n                val = args[i]\n            if opt == '--output':\n                out_file = val\n            elif opt == '--max-time':\n                max_time = val\n            elif opt == '--connect-timeout':\n                connect_timeout = val\n            elif opt == '--write-out':\n                write_out = val\n            elif opt == '--resolve':\n                resolves.append(val)\n    elif a.startswith('-') and len(a) > 1:\n        j = 1\n        while j < len(a):\n            ch = a[j]\n            if ch in value_shorts:\n                if j + 1 < len(a):\n                    val = a[j + 1:]\n                elif i + 1 < len(args):\n                    i += 1\n                    val = args[i]\n                else:\n                    val = ''\n                if ch == 'o':\n                    out_file = val\n                elif ch == 'm':\n                    max_time = val\n                elif ch == 'w':\n                    write_out = val\n                break\n            else:\n                flags.add(ch)\n            j += 1\n    else:\n        urls.append(a)\n    i += 1\n\nurl = urls[0] if urls else ''\nlog_path = os.environ.get('MOCK_LOG')\nif log_path:\n    with open(log_path, 'a', encoding='utf-8') as f:\n        f.write(json.dumps({\n            'flags': sorted(flags),\n            'out_file': out_file,\n            'write_out': write_out,\n            'max_time': max_time,\n            'connect_timeout': connect_timeout,\n            'resolves': resolves,\n            'url': url,\n        }) + '\\n')\n\nwith open(os.environ['MOCK_SCENARIO'], 'r', encoding='utf-8') as f:\n    scenario = json.load(f)\n\nentry = scenario.get(url, {'code': '404', 'rc': 0})\nreq_resolve = entry.get('require_resolve')\nif req_resolve and req_resolve not in resolves:\n    code, rc = '404', 0\nelse:\n    code, rc = str(entry['code']), int(entry['rc'])\n\nif 'f' in flags and rc == 0 and code.isdigit() and int(code) >= 400:\n    rc = 22\n\nif out_file is None:\n    sys.stdout.write('<html>body</html>\\n')\n\nif write_out is not None:\n    rendered = write_out.replace('%{http_code}', code).replace('\\\\n', '\\n')\n    sys.stdout.write(rendered)\n\nsys.exit(rc)\nPYEOF\nchmod +x .kiem_e6/bin/curl\n\ncat > .kiem_e6/scenario.json <<'EOF'\n{\n  \"https://labflow.internal/\": {\"code\": \"200\", \"rc\": 0},\n  \"https://labflow.internal/api/v1/orders\": {\"code\": \"401\", \"rc\": 0, \"require_resolve\": \"labflow.internal:443:203.0.113.50\"},\n  \"https://labflow.internal/api/v1/gifs\": {\"code\": \"404\", \"rc\": 0},\n  \"https://no-dns.internal/\": {\"code\": \"000\", \"rc\": 6},\n  \"https://down.internal/\": {\"code\": \"000\", \"rc\": 7},\n  \"https://slow.internal/\": {\"code\": \"000\", \"rc\": 28},\n  \"https://badcert.internal/\": {\"code\": \"000\", \"rc\": 60}\n}\nEOF\n\n# Bộ kiểm 1: thiếu tham số hoặc tệp không tồn tại\n( cd .kiem_e6/work && MOCK_SCENARIO=../scenario.json PATH=\"../bin:$PATH\" bash ./bai.sh >/dev/null 2>&1 ) && rc=0 || rc=$?\nif [[ $rc -eq 0 ]]; then\n  echo \"Script phải thoát khác 0 khi thiếu tham số tệp danh sách tuyến.\"\n  exit 1\nfi\n( cd .kiem_e6/work && MOCK_SCENARIO=../scenario.json PATH=\"../bin:$PATH\" bash ./bai.sh khong-ton-tai.txt >/dev/null 2>&1 ) && rc=0 || rc=$?\nif [[ $rc -eq 0 ]]; then\n  echo \"Script phải thoát khác 0 khi tệp danh sách tuyến không tồn tại.\"\n  exit 1\nfi\n\n# Bộ kiểm 2: tệp rỗng / chỉ có chú thích và tên tệp có dấu cách\ncat > \".kiem_e6/work/empty routes.txt\" <<'EOF'\n# Chi co chu thich\n\nEOF\nout=$( cd .kiem_e6/work && MOCK_SCENARIO=../scenario.json PATH=\"../bin:$PATH\" bash ./bai.sh \"empty routes.txt\" 2>/dev/null ) && rc=0 || rc=$?\nif [[ $rc -ne 0 || -n \"$out\" ]]; then\n  echo \"Tệp chỉ có dòng trống và chú thích (tên có dấu cách) phải thoát 0 và không in dòng kết quả.\"\n  exit 1\nfi\n\n# Bộ kiểm 3: tất cả đạt, tên tệp có dấu cách, có dòng mặc định 200, mã 401, và dùng --resolve\ncat > \".kiem_e6/work/ok routes.txt\" <<'EOF'\n# Kiem thu may chu moi truoc khi doi DNS\nhttps://labflow.internal/\nhttps://labflow.internal/api/v1/orders 401\nEOF\nout=$( cd .kiem_e6/work && MOCK_SCENARIO=../scenario.json MOCK_LOG=../calls_ok.jsonl PATH=\"../bin:$PATH\" bash ./bai.sh \"ok routes.txt\" \"labflow.internal:443:203.0.113.50\" 2>/dev/null ) && rc=0 || rc=$?\nexpected_ok=$(cat <<'EOF'\nOK https://labflow.internal/ 200\nOK https://labflow.internal/api/v1/orders 401\nEOF\n)\nif [[ $rc -ne 0 || \"$out\" != \"$expected_ok\" ]]; then\n  echo \"Kiểm thử với danh sách đạt (gồm mã mặc định 200, mã 401 và --resolve) chưa cho ra đúng kết quả hoặc mã thoát 0.\"\n  exit 1\nfi\n\npython3 - .kiem_e6/calls_ok.jsonl <<'PYEOF' || exit 1\nimport json, sys\nwith open(sys.argv[1], 'r', encoding='utf-8') as f:\n    calls = [json.loads(line) for line in f if line.strip()]\nif len(calls) != 2:\n    print(\"Số lần gọi curl chưa khớp số tuyến hợp lệ trong tệp.\")\n    sys.exit(1)\nfor c in calls:\n    flags = set(c['flags'])\n    if 'f' in flags:\n        print(\"Không nên dùng cờ -f khi kiểm tra tuyến có thể mong đợi mã 4xx như 401.\")\n        sys.exit(1)\n    if 's' not in flags or not c['write_out'] or '%{http_code}' not in c['write_out']:\n        print(\"Cần dùng -s và -w '%{http_code}' để lấy đúng mã trạng thái HTTP.\")\n        sys.exit(1)\n    try:\n        if c['max_time'] is None or float(c['max_time']) <= 0:\n            raise ValueError\n        if c['connect_timeout'] is None or float(c['connect_timeout']) <= 0:\n            raise ValueError\n    except ValueError:\n        print(\"Cần đặt đủ --connect-timeout và --max-time hợp lệ trong lệnh curl.\")\n        sys.exit(1)\n    if 'labflow.internal:443:203.0.113.50' not in c['resolves']:\n        print(\"Chưa truyền tham số thứ hai vào cờ --resolve của curl.\")\n        sys.exit(1)\nPYEOF\n\n# Bộ kiểm 4: nhiều loại lỗi trên cùng tệp (phải chạy hết, phân loại đúng tầng, thoát 1)\ncat > .kiem_e6/work/fail-routes.txt <<'EOF'\nhttps://labflow.internal/ 200\nhttps://labflow.internal/api/v1/gifs 401\nhttps://no-dns.internal/ 200\nhttps://down.internal/ 200\nhttps://slow.internal/ 200\nhttps://badcert.internal/ 200\nEOF\nout=$( cd .kiem_e6/work && MOCK_SCENARIO=../scenario.json PATH=\"../bin:$PATH\" bash ./bai.sh fail-routes.txt 2>/dev/null ) && rc=0 || rc=$?\nif printf '%s\\n' \"$out\" | grep -q '000000'; then\n  echo \"Mã HTTP bị nối thành 000000 khi kết nối lỗi: đừng ghép || echo 000 sau curl -w '%{http_code}'.\"\n  exit 1\nfi\nexpected_fail=$(cat <<'EOF'\nOK https://labflow.internal/ 200\nFAIL https://labflow.internal/api/v1/gifs 404 expected=401 layer=http\nFAIL https://no-dns.internal/ 000 expected=200 layer=dns\nFAIL https://down.internal/ 000 expected=200 layer=connect\nFAIL https://slow.internal/ 000 expected=200 layer=timeout\nFAIL https://badcert.internal/ 000 expected=200 layer=tls\nEOF\n)\nif [[ $rc -ne 1 ]]; then\n  echo \"Khi có ít nhất một tuyến FAIL, script phải thoát với mã 1.\"\n  exit 1\nfi\nif [[ \"$out\" != \"$expected_fail\" ]]; then\n  echo \"Kết quả kiểm tra nhiều tuyến lỗi chưa đúng định dạng hoặc phân loại sai tầng lỗi.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo bai.sh kiểm tra danh sách tuyến với -w '%{http_code}', bắt đúng mã thoát curl và hỗ trợ --resolve\ncat > bai.sh <<'EOF'\n#!/bin/bash\nset -uo pipefail\n\nroutes_file=${1:-}\nresolve_arg=${2:-}\n\nif [[ -z $routes_file || ! -f $routes_file ]]; then\n  echo \"Thieu hoac khong tim thay tep danh sach tuyen.\" >&2\n  exit 2\nfi\n\nlayer_name() {\n  case $1 in\n    0)     echo \"http\" ;;\n    6)     echo \"dns\" ;;\n    7)     echo \"connect\" ;;\n    28)    echo \"timeout\" ;;\n    35|60) echo \"tls\" ;;\n    *)     echo \"curl-$1\" ;;\n  esac\n}\n\noverall=0\nwhile read -r url expect _ || [[ -n ${url:-} ]]; do\n  [[ -z $url || $url == \\#* ]] && continue\n  expect=${expect:-200}\n\n  if [[ -n $resolve_arg ]]; then\n    code=$(curl -s -o /dev/null -w '%{http_code}' \\\n      --connect-timeout 3 --max-time 10 \\\n      --resolve \"$resolve_arg\" \"$url\") && rc=0 || rc=$?\n  else\n    code=$(curl -s -o /dev/null -w '%{http_code}' \\\n      --connect-timeout 3 --max-time 10 \"$url\") && rc=0 || rc=$?\n  fi\n\n  if [[ $rc -eq 0 && $code == \"$expect\" ]]; then\n    printf 'OK %s %s\\n' \"$url\" \"$code\"\n  else\n    layer=$(layer_name \"$rc\")\n    printf 'FAIL %s %s expected=%s layer=%s\\n' \"$url\" \"$code\" \"$expect\" \"$layer\"\n    overall=1\n  fi\ndone < \"$routes_file\"\n\nexit \"$overall\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A transport failure can produce 000. An HTTP response has its own status, which can be meaningful even when the request succeeds.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nset -uo pipefail\n\nroutes_file=${1:-}\nresolve_arg=${2:-}\n\nif [[ -z $routes_file || ! -f $routes_file ]]; then\n  echo \"Thieu hoac khong tim thay tep danh sach tuyen.\" &gt;&amp;2\n  exit 2\nfi\n\nlayer_name() {\n  case $1 in\n    0)     echo \"http\" ;;\n    6)     echo \"dns\" ;;\n    7)     echo \"connect\" ;;\n    28)    echo \"timeout\" ;;\n    35|60) echo \"tls\" ;;\n    *)     echo \"curl-$1\" ;;\n  esac\n}\n\noverall=0\nwhile read -r url expect _ || [[ -n ${url:-} ]]; do\n  [[ -z $url || $url == \\#* ]] &amp;&amp; continue\n  expect=${expect:-200}\n\n  if [[ -n $resolve_arg ]]; then\n    code=$(curl -s -o /dev/null -w '%{http_code}' \\\n      --connect-timeout 3 --max-time 10 \\\n      --resolve \"$resolve_arg\" \"$url\") &amp;&amp; rc=0 || rc=$?\n  else\n    code=$(curl -s -o /dev/null -w '%{http_code}' \\\n      --connect-timeout 3 --max-time 10 \"$url\") &amp;&amp; rc=0 || rc=$?\n  fi\n\n  if [[ $rc -eq 0 &amp;&amp; $code == \"$expect\" ]]; then\n    printf 'OK %s %s\\n' \"$url\" \"$code\"\n  else\n    layer=$(layer_name \"$rc\")\n    printf 'FAIL %s %s expected=%s layer=%s\\n' \"$url\" \"$code\" \"$expect\" \"$layer\"\n    overall=1\n  fi\ndone &lt; \"$routes_file\"\n\nexit \"$overall\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi kiểm tra sức khoẻ tuyến đường có thể mong đợi mã <code>401</code>, ta dùng <code>-s -o /dev/null -w '%{http_code}'</code> mà không dùng <code>-f</code>, đồng thời lưu cả <code>code</code> và <code>rc</code> bằng <code>&amp;&amp; rc=0 || rc=$?</code>. Vì <code>curl -w '%{http_code}'</code> đã tự in <code>000</code> khi không kết nối được, không được thêm <code>|| echo 000</code>. Cờ <code>--resolve</code> giúp kiểm thử IP máy chủ mới trước khi đổi DNS mà vẫn giữ đúng tên miền cho TLS và tiêu đề <code>Host</code>.</p><pre># Tạo bai.sh kiểm tra danh sách tuyến với -w '%{http_code}', bắt đúng mã thoát curl và hỗ trợ --resolve\ncat &gt; bai.sh &lt;&lt;'EOF'\n#!/bin/bash\nset -uo pipefail\n\nroutes_file=${1:-}\nresolve_arg=${2:-}\n\nif [[ -z $routes_file || ! -f $routes_file ]]; then\n  echo \"Thieu hoac khong tim thay tep danh sach tuyen.\" &gt;&amp;2\n  exit 2\nfi\n\nlayer_name() {\n  case $1 in\n    0)     echo \"http\" ;;\n    6)     echo \"dns\" ;;\n    7)     echo \"connect\" ;;\n    28)    echo \"timeout\" ;;\n    35|60) echo \"tls\" ;;\n    *)     echo \"curl-$1\" ;;\n  esac\n}\n\noverall=0\nwhile read -r url expect _ || [[ -n ${url:-} ]]; do\n  [[ -z $url || $url == \\#* ]] &amp;&amp; continue\n  expect=${expect:-200}\n\n  if [[ -n $resolve_arg ]]; then\n    code=$(curl -s -o /dev/null -w '%{http_code}' \\\n      --connect-timeout 3 --max-time 10 \\\n      --resolve \"$resolve_arg\" \"$url\") &amp;&amp; rc=0 || rc=$?\n  else\n    code=$(curl -s -o /dev/null -w '%{http_code}' \\\n      --connect-timeout 3 --max-time 10 \"$url\") &amp;&amp; rc=0 || rc=$?\n  fi\n\n  if [[ $rc -eq 0 &amp;&amp; $code == \"$expect\" ]]; then\n    printf 'OK %s %s\\n' \"$url\" \"$code\"\n  else\n    layer=$(layer_name \"$rc\")\n    printf 'FAIL %s %s expected=%s layer=%s\\n' \"$url\" \"$code\" \"$expect\" \"$layer\"\n    overall=1\n  fi\ndone &lt; \"$routes_file\"\n\nexit \"$overall\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-6-4-ma-thoat-dieu-kien",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-6-4-ma-thoat-dieu-kien"
+  },
+  "exercises": [
+    {
+      "title": "Linux 6.4 Pipeline status lifetime",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "parameter expansion",
+        "exit status",
+        "PIPESTATUS"
+      ],
+      "prerequisites": [
+        "lnx-6-4-ma-thoat-dieu-kien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>false | true\necho \"rc=$? pipe=${PIPESTATUS[*]}\"\nfalse\necho \"xong\"\necho \"sau=$?\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>false | true\necho \"rc=$? pipe=${PIPESTATUS[*]}\"\nfalse\necho \"xong\"\necho \"sau=$?\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 6.4 Pipeline status lifetime\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nrc=0 pipe=1 0\nxong\nsau=0\n\nThe pipeline reports its last status while PIPESTATUS contains both. The later successful echo replaces the previous failure.\n\nMặc định một ống dẫn (pipeline) trả về mã thoát của lệnh cuối cùng, nên `false | true` cho `$?=0`, trong khi mảng `PIPESTATUS` lưu mã thoát từng chặng là `1 0`. Ở hai dòng cuối, lệnh `echo \"xong\"` chạy thành công nên ghi đè `$?` từ `1` về `0` trước khi `echo \"sau=$?\"` được chạy.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>rc=0 pipe=1 0\nxong\nsau=0</pre><p>The pipeline reports its last status while PIPESTATUS contains both. The later successful echo replaces the previous failure.</p>",
+      "solutionExplanationHtmlVi": "<pre>rc=0 pipe=1 0\nxong\nsau=0</pre><p>Mặc định một ống dẫn (pipeline) trả về mã thoát của lệnh cuối cùng, nên <code>false | true</code> cho <code>$?=0</code>, trong khi mảng <code>PIPESTATUS</code> lưu mã thoát từng chặng là <code>1 0</code>. Ở hai dòng cuối, lệnh <code>echo \"xong\"</code> chạy thành công nên ghi đè <code>$?</code> từ <code>1</code> về <code>0</code> trước khi <code>echo \"sau=$?\"</code> được chạy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>rc=0 pipe=0 0\nxong\nsau=0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>rc=0 pipe=1 0\nxong\nsau=1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>rc=1 pipe=1 0\nxong\nsau=1</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>rc=0 pipe=1 0\nxong\nsau=0</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The pipeline reports its last status while PIPESTATUS contains both. The later successful echo replaces the previous failure.</p><p><i>VI: Mặc định một ống dẫn (pipeline) trả về mã thoát của lệnh cuối cùng, nên <code>false | true</code> cho <code>$?=0</code>, trong khi mảng <code>PIPESTATUS</code> lưu mã thoát từng chặng là <code>1 0</code>. Ở hai dòng cuối, lệnh <code>echo \"xong\"</code> chạy thành công nên ghi đè <code>$?</code> từ <code>1</code> về <code>0</code> trước khi <code>echo \"sau=$?\"</code> được chạy.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 6.4 Check exit code with grep -q and &&",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "echo",
+        "short-circuit evaluation",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-6-4-ma-thoat-dieu-kien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains a web server log file named <code>web.log</code>.<br><br>Run <b>one command</b> combining <code>grep -q</code> and <code>&amp;&amp;</code>: if <code>web.log</code> contains <code>500</code>, write a single line <code>CO LOI 500</code> into <code>canh-bao.txt</code> (with nothing else).<br><br>Expected format of <code>canh-bao.txt</code>:</p><pre>CO LOI 500</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục hiện tại có tệp log <code>web.log</code> của một máy chủ web.<br><br>Hãy chạy <b>một lệnh</b> kết hợp <code>grep -q</code> và toán tử <code>&amp;&amp;</code>: nếu <code>web.log</code> có chứa chuỗi <code>500</code> thì ghi đúng một dòng <code>CO LOI 500</code> vào tệp <code>canh-bao.txt</code> (không in thêm gì khác).<br><br>Ví dụ định dạng <code>canh-bao.txt</code>:</p><pre>CO LOI 500</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use grep -q for a status-only search.|||`grep -q` không in kết quả ra màn hình mà chỉ trả về mã thoát (exit code): `0` nếu tìm thấy, `1` nếu không tìm thấy.",
+        "Connect the notification with &&.|||Toán tử `&&` chỉ chạy vế sau khi lệnh ở vế trước thoát với mã `0`. Dùng `>` để ghi chuỗi vào `canh-bao.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-64-check-exit-code-with-grep-q-and-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > web.log\n2025-05-01 10:00:01 200 GET /\n2025-05-01 10:00:05 500 POST /api/orders\n2025-05-01 10:00:09 200 GET /health\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-64-check-exit-code-with-grep-q-and-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [[ ! -f canh-bao.txt ]]; then\n  echo \"Chưa thấy tệp canh-bao.txt.\"\n  exit 1\nfi\nif [[ ! -s canh-bao.txt ]]; then\n  echo \"Tệp canh-bao.txt đang rỗng.\"\n  exit 1\nfi\nok=0\nn=$(wc -l < canh-bao.txt | tr -d ' ')\nif [[ $n -ne 1 ]]; then\n  echo \"Tệp canh-bao.txt phải có đúng 1 dòng.\"\n  ok=1\nfi\nline=$(cat canh-bao.txt)\nif [[ $line != \"CO LOI 500\" ]]; then\n  echo \"Nội dung tệp canh-bao.txt chưa khớp yêu cầu.\"\n  ok=1\nfi\nexit $ok\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# grep -q thoát 0 khi tìm thấy \"500\", nên lệnh echo sau && được thực thi\ngrep -q \"500\" web.log && echo \"CO LOI 500\" > canh-bao.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The message is written only when grep finds a match.</p><pre>grep -q \"500\" web.log &amp;&amp; echo \"CO LOI 500\" &gt; canh-bao.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong shell, mã thoát <code>0</code> nghĩa là thành công. Khi <code>grep -q \"500\" web.log</code> tìm thấy chuỗi <code>500</code>, nó thoát với mã <code>0</code>, nên toán tử <code>&amp;&amp;</code> chạy vế sau để ghi <code>CO LOI 500</code> vào <code>canh-bao.txt</code>. Lỗi thường gặp là nhầm với ngôn ngữ lập trình khác (nghĩ <code>0</code> là sai) nên dùng <code>||</code>, khiến lệnh ghi tệp không bao giờ chạy khi có khớp.</p><pre># grep -q thoát 0 khi tìm thấy \"500\", nên lệnh echo sau &amp;&amp; được thực thi\ngrep -q \"500\" web.log &amp;&amp; echo \"CO LOI 500\" &gt; canh-bao.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 6.4 Conditional command lists",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "short-circuit evaluation",
+        "pipelines",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-6-4-ma-thoat-dieu-kien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>true &amp;&amp; false || echo \"A\"\nfalse &amp;&amp; echo \"B\" || echo \"C\"\ntrue &amp;&amp; echo \"D\" || echo \"E\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>true &amp;&amp; false || echo \"A\"\nfalse &amp;&amp; echo \"B\" || echo \"C\"\ntrue &amp;&amp; echo \"D\" || echo \"E\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 6.4 Conditional command lists\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nA\nC\nD\n\nThe fallback runs when the preceding list fails. Both a failed first command and a failed second command can trigger it.\n\n`a && b || c` không phải là `if/else`: ở dòng 1, `true` thành công nên chạy `false`, nhưng `false` thất bại (mã thoát `1`) nên vế sau `||` vẫn chạy và in `A`. Ở dòng 2, `false` thất bại nên bỏ qua `echo \"B\"` và chạy `echo \"C\"`. Ở dòng 3, cả `true` và `echo \"D\"` đều thành công nên `echo \"E\"` bị bỏ qua.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>A\nC\nD</pre><p>The fallback runs when the preceding list fails. Both a failed first command and a failed second command can trigger it.</p>",
+      "solutionExplanationHtmlVi": "<pre>A\nC\nD</pre><p><code>a &amp;&amp; b || c</code> không phải là <code>if/else</code>: ở dòng 1, <code>true</code> thành công nên chạy <code>false</code>, nhưng <code>false</code> thất bại (mã thoát <code>1</code>) nên vế sau <code>||</code> vẫn chạy và in <code>A</code>. Ở dòng 2, <code>false</code> thất bại nên bỏ qua <code>echo \"B\"</code> và chạy <code>echo \"C\"</code>. Ở dòng 3, cả <code>true</code> và <code>echo \"D\"</code> đều thành công nên <code>echo \"E\"</code> bị bỏ qua.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>A\nC\nD\nE</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>B\nE</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>C\nD</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>A\nC\nD</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The fallback runs when the preceding list fails. Both a failed first command and a failed second command can trigger it.</p><p><i>VI: <code>a &amp;&amp; b || c</code> không phải là <code>if/else</code>: ở dòng 1, <code>true</code> thành công nên chạy <code>false</code>, nhưng <code>false</code> thất bại (mã thoát <code>1</code>) nên vế sau <code>||</code> vẫn chạy và in <code>A</code>. Ở dòng 2, <code>false</code> thất bại nên bỏ qua <code>echo \"B\"</code> và chạy <code>echo \"C\"</code>. Ở dòng 3, cả <code>true</code> và <code>echo \"D\"</code> đều thành công nên <code>echo \"E\"</code> bị bỏ qua.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 6.4 Compare file modification times with -nt to update a build",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "cp",
+        "file tests",
+        "short-circuit evaluation",
+        "file paths"
+      ],
+      "prerequisites": [
+        "lnx-6-4-ma-thoat-dieu-kien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the <b>LabFlow</b> group project folder there are two files:<br>- <code>src/app.js</code>: newly edited source file.<br>- <code>dist/app.js</code>: older build output.<br><br>Run <b>one command</b> using the <code>-nt</code> file test inside <code>[[ ... ]]</code> combined with <code>&amp;&amp;</code>: if <code>src/app.js</code> is newer than <code>dist/app.js</code> by modification time, copy <code>src/app.js</code> over <code>dist/app.js</code>. Do not delete <code>src/app.js</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục đồ án nhóm <b>LabFlow</b> có hai tệp:<br>- <code>src/app.js</code>: mã nguồn mới vừa chỉnh sửa.<br>- <code>dist/app.js</code>: bản dựng cũ hơn.<br><br>Hãy chạy <b>một lệnh</b> dùng phép thử tệp <code>-nt</code> bên trong <code>[[ ... ]]</code> kết hợp <code>&amp;&amp;</code>: nếu <code>src/app.js</code> mới hơn <code>dist/app.js</code> theo thời gian sửa đổi (modification time) thì sao chép <code>src/app.js</code> đè lên <code>dist/app.js</code>. Không được xoá <code>src/app.js</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use the -nt file comparison.|||Cú pháp kiểm tra tệp `a` mới hơn tệp `b` là `[[ a -nt b ]]` (nhớ có dấu cách quanh `[[` và `]]`).",
+        "Copy only on success.|||Nối phép thử `[[ src/app.js -nt dist/app.js ]]` với lệnh `cp` bằng toán tử `&&`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-64-compare-file-modification-times-with.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p src dist\nprintf 'console.log(\"LabFlow v1\");\\n' > dist/app.js\nprintf 'console.log(\"LabFlow v2\");\\n' > src/app.js\ntouch -t 202501011000 dist/app.js\ntouch -t 202501021000 src/app.js\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-64-compare-file-modification-times-with.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [[ ! -f src/app.js ]]; then\n  echo \"Không thấy src/app.js — không được xoá hoặc di chuyển tệp nguồn.\"\n  exit 1\nfi\nif [[ ! -f dist/app.js ]]; then\n  echo \"Không thấy dist/app.js.\"\n  exit 1\nfi\nif ! cmp -s src/app.js dist/app.js; then\n  echo \"Tệp dist/app.js chưa được cập nhật giống nội dung src/app.js.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# -nt (newer than) thoát 0 khi src/app.js có thời gian sửa mới hơn dist/app.js\n[[ src/app.js -nt dist/app.js ]] && cp src/app.js dist/app.js\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Comparing modification times avoids overwriting a newer build with stale source.</p><pre>[[ src/app.js -nt dist/app.js ]] &amp;&amp; cp src/app.js dist/app.js</pre>",
+      "solutionExplanationHtmlVi": "<p>Phép thử <code>-nt</code> (newer than) kiểm tra xem tệp bên trái có thời gian sửa đổi mới hơn tệp bên phải hay không. Vì <code>src/app.js</code> mới hơn <code>dist/app.js</code>, <code>[[ src/app.js -nt dist/app.js ]]</code> trả về mã thoát <code>0</code> và kích hoạt <code>cp</code>. Người mới hay nhầm chiều sang <code>-ot</code> (older than) hoặc dùng <code>mv</code> làm mất tệp nguồn.</p><pre># -nt (newer than) thoát 0 khi src/app.js có thời gian sửa mới hơn dist/app.js\n[[ src/app.js -nt dist/app.js ]] &amp;&amp; cp src/app.js dist/app.js</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 6.4 String and numeric tests",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "echo",
+        "file tests",
+        "short-circuit evaluation",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-6-4-ma-thoat-dieu-kien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>a=10\nb=9\n[[ $a &gt; $b ]] &amp;&amp; echo \"S1\" || echo \"S2\"\n(( a &gt; b )) &amp;&amp; echo \"N1\" || echo \"N2\"\n[[ $a -gt khong_phai_so ]] &amp;&amp; echo \"T1\" || echo \"T2\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>a=10\nb=9\n[[ $a &gt; $b ]] &amp;&amp; echo \"S1\" || echo \"S2\"\n(( a &gt; b )) &amp;&amp; echo \"N1\" || echo \"N2\"\n[[ $a -gt khong_phai_so ]] &amp;&amp; echo \"T1\" || echo \"T2\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 6.4 String and numeric tests\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nS2\nN1\nT1\n\nString comparison is lexical. Arithmetic comparison uses numbers and an unset variable name evaluates to zero here.\n\nBên trong `[[ ]]`, dấu `>` so sánh chuỗi theo thứ tự từ điển nên `\"10\"` đứng trước `\"9\"`, cho kết quả sai và in `S2`. Ngược lại, `(( a > b ))` so sánh số nên `10 > 9` đúng và in `N1`. Ở dòng cuối, toán tử `-gt` trong `[[ ]]` đánh giá số học hai vế; `khong_phai_so` là biến chưa đặt nên có giá trị `0`, làm `10 -gt 0` đúng và in `T1`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>S2\nN1\nT1</pre><p>String comparison is lexical. Arithmetic comparison uses numbers and an unset variable name evaluates to zero here.</p>",
+      "solutionExplanationHtmlVi": "<pre>S2\nN1\nT1</pre><p>Bên trong <code>[[ ]]</code>, dấu <code>&gt;</code> so sánh chuỗi theo thứ tự từ điển nên <code>\"10\"</code> đứng trước <code>\"9\"</code>, cho kết quả sai và in <code>S2</code>. Ngược lại, <code>(( a &gt; b ))</code> so sánh số nên <code>10 &gt; 9</code> đúng và in <code>N1</code>. Ở dòng cuối, toán tử <code>-gt</code> trong <code>[[ ]]</code> đánh giá số học hai vế; <code>khong_phai_so</code> là biến chưa đặt nên có giá trị <code>0</code>, làm <code>10 -gt 0</code> đúng và in <code>T1</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>S1\nN1\nT1</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>S2\nN1\nT1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>S1\nN1\nT2</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>S2\nN1\nT2</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>String comparison is lexical. Arithmetic comparison uses numbers and an unset variable name evaluates to zero here.</p><p><i>VI: Bên trong <code>[[ ]]</code>, dấu <code>&gt;</code> so sánh chuỗi theo thứ tự từ điển nên <code>\"10\"</code> đứng trước <code>\"9\"</code>, cho kết quả sai và in <code>S2</code>. Ngược lại, <code>(( a &gt; b ))</code> so sánh số nên <code>10 &gt; 9</code> đúng và in <code>N1</code>. Ở dòng cuối, toán tử <code>-gt</code> trong <code>[[ ]]</code> đánh giá số học hai vế; <code>khong_phai_so</code> là biến chưa đặt nên có giá trị <code>0</code>, làm <code>10 -gt 0</code> đúng và in <code>T1</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 6.4 Classify order log severity with if/elif/else",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "echo",
+        "grep"
+      ],
+      "prerequisites": [
+        "lnx-6-4-ma-thoat-dieu-kien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains sample order logs (<code>don-loi.log</code>, <code>don-canh-bao.log</code>, <code>don-sach.log</code>, <code>don loi 2.log</code>, <code>don rong.log</code>).<br><br>Write a script <code>bai.sh</code> (starting with <code>#!/usr/bin/env bash</code>) that takes exactly 1 argument (a log file path) and behaves as follows:<br>1. If the argument count (<code>$#</code>) is not <code>1</code>: print an error message to stderr (<code>&gt;&amp;2</code>) and exit with code <code>2</code>.<br>2. If the argument is not an existing regular file (<code>-f</code>): print an error message to stderr (<code>&gt;&amp;2</code>) and exit with code <code>1</code>.<br>3. Otherwise, use <code>if</code> / <code>elif</code> / <code>else</code> testing <code>grep -q</code> directly (<code>ERROR</code> takes priority over <code>WARN</code>):<br>   - Contains <code>ERROR</code>: print <code>LOI</code> to stdout and exit <code>0</code>.<br>   - No <code>ERROR</code>, contains <code>WARN</code>: print <code>CANH BAO</code> to stdout and exit <code>0</code>.<br>   - Neither (including empty files): print <code>SACH</code> to stdout and exit <code>0</code>.<br><br>Note: the script must handle filenames with spaces (such as <code>don loi 2.log</code>). You can test it with <code>bash bai.sh don-loi.log</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục hiện tại có sẵn một số tệp log đơn hàng mẫu (<code>don-loi.log</code>, <code>don-canh-bao.log</code>, <code>don-sach.log</code>, <code>don loi 2.log</code>, <code>don rong.log</code>).<br><br>Hãy viết script <code>bai.sh</code> (dòng đầu là <code>#!/usr/bin/env bash</code>) nhận đúng 1 tham số là đường dẫn tệp log, và thực hiện:<br>1. Nếu số tham số (<code>$#</code>) khác <code>1</code>: in thông báo lỗi ra stderr (<code>&gt;&amp;2</code>) và thoát với mã <code>2</code>.<br>2. Nếu tham số không phải tệp thường tồn tại (<code>-f</code>): in thông báo lỗi ra stderr (<code>&gt;&amp;2</code>) và thoát với mã <code>1</code>.<br>3. Ngược lại, dùng <code>if</code> / <code>elif</code> / <code>else</code> kiểm tra trực tiếp mã thoát của <code>grep -q</code> (ưu tiên <code>ERROR</code> trước <code>WARN</code>):<br>   - Tệp có chứa <code>ERROR</code>: in <code>LOI</code> ra stdout và thoát <code>0</code>.<br>   - Không có <code>ERROR</code> nhưng có <code>WARN</code>: in <code>CANH BAO</code> ra stdout và thoát <code>0</code>.<br>   - Không có cả hai (kể cả tệp rỗng): in <code>SACH</code> ra stdout và thoát <code>0</code>.<br><br>Chú ý: script phải xử lý đúng tên tệp có dấu cách (như <code>don loi 2.log</code>). Bạn có thể tự thử bằng <code>bash bai.sh don-loi.log</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use grep directly as an if condition.|||`if` nhận trực tiếp một lệnh, ví dụ `if grep -q \"ERROR\" \"$log\"; then` — không cần viết dấu ngoặc vuông quanh `grep`.",
+        "Validate the argument and test higher severity first.|||Dùng `[[ ! -f $log ]]` để kiểm tra tệp và nhớ bọc `\"$log\"` trong dấu nháy kép khi truyền cho `grep -q` để tên có dấu cách không bị cắt từ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-64-classify-order-log-severity-with-ife.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > don-loi.log\n2025-05-01 INFO tao don #101\n2025-05-01 WARN ton kho thap\n2025-05-01 ERROR thanh toan that bai\nEOF\ncat <<'EOF' > don-canh-bao.log\n2025-05-01 INFO tao don #102\n2025-05-01 WARN giao hang cham\nEOF\ncat <<'EOF' > don-sach.log\n2025-05-01 INFO tao don #103\n2025-05-01 INFO da xac nhan\nEOF\ncat <<'EOF' > \"don loi 2.log\"\n2025-05-01 ERROR mat ket noi cong thanh toan\nEOF\n: > \"don rong.log\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-64-classify-order-log-severity-with-ife.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [[ ! -f bai.sh ]]; then\n  echo \"Chưa thấy tệp bai.sh.\"\n  exit 1\nfi\n\nok=0\ntrap 'rm -f .kiem_out .kiem_err' EXIT\n\nbash bai.sh don-loi.log >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 0 || $out != \"LOI\" ]]; then\n  echo \"Sai kết quả với tệp có cả WARN và ERROR (don-loi.log).\"\n  ok=1\nfi\n\nbash bai.sh don-canh-bao.log >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 0 || $out != \"CANH BAO\" ]]; then\n  echo \"Sai kết quả với tệp chỉ có WARN (don-canh-bao.log).\"\n  ok=1\nfi\n\nbash bai.sh don-sach.log >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 0 || $out != \"SACH\" ]]; then\n  echo \"Sai kết quả với tệp log sạch (don-sach.log).\"\n  ok=1\nfi\n\nbash bai.sh \"don loi 2.log\" >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 0 || $out != \"LOI\" || -s .kiem_err ]]; then\n  echo \"Script chưa xử lý đúng tên tệp có dấu cách (don loi 2.log).\"\n  ok=1\nfi\n\nbash bai.sh \"don rong.log\" >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 0 || $out != \"SACH\" || -s .kiem_err ]]; then\n  echo \"Script chưa xử lý đúng tệp rỗng có dấu cách trong tên (don rong.log).\"\n  ok=1\nfi\n\nbash bai.sh >.kiem_out 2>.kiem_err\nrc=$?\nif [[ $rc -ne 2 || ! -s .kiem_err ]]; then\n  echo \"Khi thiếu tham số, script phải in lỗi ra stderr và thoát mã 2.\"\n  ok=1\nfi\n\nbash bai.sh khong-ton-tai.log >.kiem_out 2>.kiem_err\nrc=$?\nif [[ $rc -ne 1 || ! -s .kiem_err ]]; then\n  echo \"Khi tệp không tồn tại, script phải in lỗi ra stderr và thoát mã 1.\"\n  ok=1\nfi\n\nexit $ok\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\n# Chốt chặn số lượng tham số: gọi sai cách trả về mã 2\nif [[ $# -ne 1 ]]; then\n  echo \"Cach dung: $0 <file-log>\" >&2\n  exit 2\nfi\n\nlog=\"$1\"\n# Kiểm tra tệp thường có tồn tại không\nif [[ ! -f $log ]]; then\n  echo \"Khong tim thay tep: $log\" >&2\n  exit 1\nfi\n\n# Kiểm tra trực tiếp mã thoát của grep -q, ưu tiên ERROR trước WARN\nif grep -q \"ERROR\" \"$log\"; then\n  echo \"LOI\"\nelif grep -q \"WARN\" \"$log\"; then\n  echo \"CANH BAO\"\nelse\n  echo \"SACH\"\nfi\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first matching branch determines the result. Missing files need a separate error path.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nif [[ $# -ne 1 ]]; then\n  echo \"Cach dung: $0 &lt;file-log&gt;\" &gt;&amp;2\n  exit 2\nfi\n\nlog=\"$1\"\nif [[ ! -f $log ]]; then\n  echo \"Khong tim thay tep: $log\" &gt;&amp;2\n  exit 1\nfi\n\nif grep -q \"ERROR\" \"$log\"; then\n  echo \"LOI\"\nelif grep -q \"WARN\" \"$log\"; then\n  echo \"CANH BAO\"\nelse\n  echo \"SACH\"\nfi\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p><code>if</code> thực thi thẳng lệnh đứng sau nó (<code>grep -q</code>) rồi rẽ nhánh theo mã thoát (<code>0</code> vào <code>then</code>, khác <code>0</code> sang <code>elif</code>/<code>else</code>). Dùng <code>[[ ! -f $log ]]</code> an toàn hơn <code>[ ! -f $1 ]</code> vì bên trong <code>[[ ]]</code> không cắt từ; tuy nhiên khi truyền <code>$log</code> cho lệnh ngoài như <code>grep</code>, vẫn bắt buộc bọc nháy kép <code>\"$log\"</code> để tên tệp có dấu cách (<code>don loi 2.log</code>) không bị tách thành ba tên tệp khác nhau.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\n# Chốt chặn số lượng tham số: gọi sai cách trả về mã 2\nif [[ $# -ne 1 ]]; then\n  echo \"Cach dung: $0 &lt;file-log&gt;\" &gt;&amp;2\n  exit 2\nfi\n\nlog=\"$1\"\n# Kiểm tra tệp thường có tồn tại không\nif [[ ! -f $log ]]; then\n  echo \"Khong tim thay tep: $log\" &gt;&amp;2\n  exit 1\nfi\n\n# Kiểm tra trực tiếp mã thoát của grep -q, ưu tiên ERROR trước WARN\nif grep -q \"ERROR\" \"$log\"; then\n  echo \"LOI\"\nelif grep -q \"WARN\" \"$log\"; then\n  echo \"CANH BAO\"\nelse\n  echo \"SACH\"\nfi\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 6.4 Numeric comparison and input validation for disk usage",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "echo",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-6-4-ma-thoat-dieu-kien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A web server needs a script to classify disk usage percentage (a non-negative integer).<br><br>Write a script <code>bai.sh</code> (starting with <code>#!/usr/bin/env bash</code>) taking exactly 1 argument (a non-negative integer such as <code>9</code>, <code>75</code>, <code>100</code>):<br>1. If <code>$#</code> is not <code>1</code>: print an error message to stderr (<code>&gt;&amp;2</code>) and exit with code <code>2</code>.<br>2. Validate that the argument consists only of digits <code>0-9</code> (using regex <code>^[0-9]+$</code> with <code>=~</code>). If invalid (e.g. <code>abc</code>, <code>-5</code>, empty <code>\"\"</code>): print an error message to stderr (<code>&gt;&amp;2</code>) and exit with code <code>2</code>.<br>3. Compare <b>numerically</b> (using <code>(( ... ))</code> or <code>-ge</code>/<code>-lt</code>):<br>   - <code>&gt;= 90</code>: print <code>NGUY HIEM</code> to stdout and exit <code>1</code>.<br>   - <code>70</code> to <code>89</code>: print <code>CANH BAO</code> to stdout and exit <code>0</code>.<br>   - <code>&lt; 70</code>: print <code>BINH THUONG</code> to stdout and exit <code>0</code>.<br><br>You can test with <code>bash bai.sh 9</code>, <code>bash bai.sh 100</code>, and <code>bash bai.sh abc</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Một máy chủ web cần script phân loại mức sử dụng ổ đĩa (tính theo phần trăm, số nguyên không âm).<br><br>Hãy viết script <code>bai.sh</code> (dòng đầu là <code>#!/usr/bin/env bash</code>) nhận đúng 1 tham số là một số nguyên không âm (ví dụ <code>9</code>, <code>75</code>, <code>100</code>):<br>1. Nếu số tham số (<code>$#</code>) khác <code>1</code>: in thông báo lỗi ra stderr (<code>&gt;&amp;2</code>) và thoát mã <code>2</code>.<br>2. Xác thực tham số chỉ gồm các chữ số <code>0-9</code> (dùng biểu thức chính quy <code>^[0-9]+$</code> với <code>=~</code>). Nếu không phải số hợp lệ (ví dụ <code>abc</code>, <code>-5</code>, chuỗi rỗng <code>\"\"</code>): in thông báo lỗi ra stderr (<code>&gt;&amp;2</code>) và thoát mã <code>2</code>.<br>3. So sánh theo <b>giá trị số</b> (dùng <code>(( ... ))</code> hoặc <code>-ge</code>/<code>-lt</code>):<br>   - Từ <code>90</code> trở lên: in <code>NGUY HIEM</code> ra stdout và thoát mã <code>1</code>.<br>   - Từ <code>70</code> đến <code>89</code>: in <code>CANH BAO</code> ra stdout và thoát mã <code>0</code>.<br>   - Dưới <code>70</code>: in <code>BINH THUONG</code> ra stdout và thoát mã <code>0</code>.<br><br>Bạn có thể tự kiểm tra với <code>bash bai.sh 9</code>, <code>bash bai.sh 100</code>, <code>bash bai.sh abc</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Validate digits using an unquoted regex.|||Kiểm tra chuỗi toàn chữ số bằng `[[ $pct =~ ^[0-9]+$ ]]`. Đừng bọc dấu nháy quanh biểu thức chính quy ở vế phải `=~`.",
+        "Compare the validated value numerically.|||Dùng `(( pct >= 90 ))` và `(( pct >= 70 ))` để so sánh số. Tránh dùng `>` bên trong `[[ ]]` vì nó so sánh theo thứ tự từ điển (`\"9\"` lớn hơn `\"70\"`, `\"100\"` nhỏ hơn `\"90\"`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-64-numeric-comparison-and-input-validat.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > nguong.txt\n<70: BINH THUONG (exit 0)\n70-89: CANH BAO (exit 0)\n>=90: NGUY HIEM (exit 1)\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-64-numeric-comparison-and-input-validat.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [[ ! -f bai.sh ]]; then\n  echo \"Chưa thấy tệp bai.sh.\"\n  exit 1\nfi\n\nok=0\ntrap 'rm -f .kiem_out .kiem_err' EXIT\n\nbash bai.sh 9 >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 0 || $out != \"BINH THUONG\" ]]; then\n  echo \"Sai kết quả với mức 9 (coi chừng nhầm sang so sánh chuỗi).\"\n  ok=1\nfi\n\nbash bai.sh 70 >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 0 || $out != \"CANH BAO\" ]]; then\n  echo \"Sai kết quả ở mốc biên 70.\"\n  ok=1\nfi\n\nbash bai.sh 89 >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 0 || $out != \"CANH BAO\" ]]; then\n  echo \"Sai kết quả với mức 89.\"\n  ok=1\nfi\n\nbash bai.sh 90 >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 1 || $out != \"NGUY HIEM\" ]]; then\n  echo \"Sai kết quả hoặc mã thoát ở mốc biên 90.\"\n  ok=1\nfi\n\nbash bai.sh 100 >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 1 || $out != \"NGUY HIEM\" ]]; then\n  echo \"Sai kết quả với mức 100 (so sánh chuỗi sẽ xếp 100 đứng trước 90).\"\n  ok=1\nfi\n\nbash bai.sh abc >.kiem_out 2>.kiem_err\nrc=$?\nif [[ $rc -ne 2 || ! -s .kiem_err ]]; then\n  echo \"Khi đầu vào không phải số (như abc), phải in lỗi ra stderr và thoát mã 2.\"\n  ok=1\nfi\n\nbash bai.sh \"\" >.kiem_out 2>.kiem_err\nrc=$?\nif [[ $rc -ne 2 || ! -s .kiem_err ]]; then\n  echo \"Khi tham số là chuỗi rỗng, phải in lỗi ra stderr và thoát mã 2.\"\n  ok=1\nfi\n\nbash bai.sh >.kiem_out 2>.kiem_err\nrc=$?\nif [[ $rc -ne 2 || ! -s .kiem_err ]]; then\n  echo \"Khi thiếu tham số, phải in lỗi ra stderr và thoát mã 2.\"\n  ok=1\nfi\n\nexit $ok\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\n# Kiểm tra có đúng 1 tham số\nif [[ $# -ne 1 ]]; then\n  echo \"Cach dung: $0 <phan-tram>\" >&2\n  exit 2\nfi\n\npct=\"$1\"\n# Xác thực chỉ gồm chữ số trước khi so sánh số\nif [[ ! $pct =~ ^[0-9]+$ ]]; then\n  echo \"Khong phai so nguyen khong am: $pct\" >&2\n  exit 2\nfi\n\n# Dùng (( )) để so sánh giá trị số\nif (( pct >= 90 )); then\n  echo \"NGUY HIEM\"\n  exit 1\nelif (( pct >= 70 )); then\n  echo \"CANH BAO\"\nelse\n  echo \"BINH THUONG\"\nfi\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Validation prevents arbitrary text from being interpreted as an arithmetic expression.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nif [[ $# -ne 1 ]]; then\n  echo \"Cach dung: $0 &lt;phan-tram&gt;\" &gt;&amp;2\n  exit 2\nfi\n\npct=\"$1\"\nif [[ ! $pct =~ ^[0-9]+$ ]]; then\n  echo \"Khong phai so nguyen khong am: $pct\" &gt;&amp;2\n  exit 2\nfi\n\nif (( pct &gt;= 90 )); then\n  echo \"NGUY HIEM\"\n  exit 1\nelif (( pct &gt;= 70 )); then\n  echo \"CANH BAO\"\nelse\n  echo \"BINH THUONG\"\nfi\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Có hai bẫy lớn khi so sánh số trong bash. Thứ nhất, dấu <code>&gt;</code> bên trong <code>[[ ]]</code> so sánh theo thứ tự từ điển (chuỗi), nên <code>\"9\"</code> lớn hơn <code>\"89\"</code> còn <code>\"100\"</code> lại nhỏ hơn <code>\"69\"</code>. Thứ hai, nếu không kiểm tra <code>^[0-9]+$</code> trước khi so sánh số, chuỗi như <code>abc</code> sẽ bị bash coi như tên biến chưa đặt (giá trị <code>0</code>) mà không hề báo lỗi. Dùng <code>=~</code> để xác thực trước và <code>(( ))</code> để so sánh tránh gọn cả hai lỗi này.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\n# Kiểm tra có đúng 1 tham số\nif [[ $# -ne 1 ]]; then\n  echo \"Cach dung: $0 &lt;phan-tram&gt;\" &gt;&amp;2\n  exit 2\nfi\n\npct=\"$1\"\n# Xác thực chỉ gồm chữ số trước khi so sánh số\nif [[ ! $pct =~ ^[0-9]+$ ]]; then\n  echo \"Khong phai so nguyen khong am: $pct\" &gt;&amp;2\n  exit 2\nfi\n\n# Dùng (( )) để so sánh giá trị số\nif (( pct &gt;= 90 )); then\n  echo \"NGUY HIEM\"\n  exit 1\nelif (( pct &gt;= 70 )); then\n  echo \"CANH BAO\"\nelse\n  echo \"BINH THUONG\"\nfi\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 6.4 Classify photo folder entries with file tests and case",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "echo",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-6-4-ma-thoat-dieu-kien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current photo folder contains images, video, notes, an empty file, a directory, and a symlink: <code>anh-bia.jpg</code>, <code>chuyen di 2025.png</code>, <code>clip.mp4</code>, <code>ghi-chu.md</code>, <code>du-lieu.bin</code>, <code>anh-hong.jpg</code>, <code>album</code>, <code>loi-tat.jpg</code>.<br><br>Write a script <code>bai.sh</code> (starting with <code>#!/usr/bin/env bash</code>) taking 1 argument (a path) and classifying it in this exact order:<br>1. If <code>$#</code> is not <code>1</code> or the argument is empty: print an error to stderr (<code>&gt;&amp;2</code>) and exit <code>2</code>.<br>2. If it is a symlink (<code>-L</code>): print <code>LIEN KET</code> and exit <code>0</code>.<br>3. If it is a directory (<code>-d</code>): print <code>THU MUC</code> and exit <code>0</code>.<br>4. If it is not an existing regular file (<code>-f</code>): print an error to stderr (<code>&gt;&amp;2</code>) and exit <code>1</code>.<br>5. If it is an empty regular file (<code>0</code> bytes, tested with <code>-s</code>): print <code>RONG</code> and exit <code>0</code>.<br>6. Otherwise (non-empty regular file), use <code>case</code> to match the filename extension and exit <code>0</code>:<br>   - <code>*.jpg</code>, <code>*.jpeg</code>, <code>*.png</code> → print <code>ANH</code><br>   - <code>*.mp4</code>, <code>*.mov</code> → print <code>VIDEO</code><br>   - <code>*.txt</code>, <code>*.md</code> → print <code>GHI CHU</code><br>   - anything else (<code>*</code>) → print <code>KHAC</code></p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục ảnh hiện tại có các tệp ảnh, video, ghi chú, tệp rỗng, thư mục con và liên kết tượng trưng (symlink): <code>anh-bia.jpg</code>, <code>chuyen di 2025.png</code>, <code>clip.mp4</code>, <code>ghi-chu.md</code>, <code>du-lieu.bin</code>, <code>anh-hong.jpg</code>, <code>album</code>, <code>loi-tat.jpg</code>.<br><br>Hãy viết script <code>bai.sh</code> (dòng đầu là <code>#!/usr/bin/env bash</code>) nhận đúng 1 tham số là đường dẫn tới một mục và phân loại theo đúng thứ tự ưu tiên sau:<br>1. Nếu số tham số khác <code>1</code> hoặc tham số rỗng: in lỗi ra stderr (<code>&gt;&amp;2</code>) và thoát mã <code>2</code>.<br>2. Nếu là liên kết tượng trưng (<code>-L</code>): in <code>LIEN KET</code> và thoát <code>0</code>.<br>3. Nếu là thư mục (<code>-d</code>): in <code>THU MUC</code> và thoát <code>0</code>.<br>4. Nếu không phải tệp thường tồn tại (<code>-f</code>): in lỗi ra stderr (<code>&gt;&amp;2</code>) và thoát mã <code>1</code>.<br>5. Nếu là tệp thường nhưng rỗng (<code>0</code> byte, kiểm tra bằng <code>-s</code>): in <code>RONG</code> và thoát <code>0</code>.<br>6. Nếu là tệp thường khác rỗng, dùng <code>case</code> phân loại theo đuôi tên tệp và thoát <code>0</code>:<br>   - <code>*.jpg</code>, <code>*.jpeg</code>, <code>*.png</code> → in <code>ANH</code><br>   - <code>*.mp4</code>, <code>*.mov</code> → in <code>VIDEO</code><br>   - <code>*.txt</code>, <code>*.md</code> → in <code>GHI CHU</code><br>   - mọi tên khác (<code>*</code>) → in <code>KHAC</code></p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Test -L before -f and -d.|||Phải kiểm tra `-L` trước `-f` và `-d`, vì `-f` và `-d` đi theo liên kết tượng trưng tới tệp đích.",
+        "Use case for the filename patterns.|||Trong `case \"$target\" in`, có thể gộp nhiều mẫu glob trên cùng một nhánh bằng dấu `|`, ví dụ `*.jpg|*.jpeg|*.png)`, và kết thúc mỗi nhánh bằng `;;`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-64-classify-photo-folder-entries-with-f.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p album\nprintf 'fake-jpg-data\\n' > anh-bia.jpg\nprintf 'fake-png-data\\n' > \"chuyen di 2025.png\"\nprintf 'fake-mp4-data\\n' > clip.mp4\nprintf 'Chuyen di Da Lat\\n' > ghi-chu.md\nprintf '010101\\n' > du-lieu.bin\n: > anh-hong.jpg\nln -s anh-bia.jpg loi-tat.jpg\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-64-classify-photo-folder-entries-with-f.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [[ ! -f bai.sh ]]; then\n  echo \"Chưa thấy tệp bai.sh.\"\n  exit 1\nfi\n\nok=0\ntrap 'rm -f .kiem_out .kiem_err' EXIT\n\nbash bai.sh loi-tat.jpg >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 0 || $out != \"LIEN KET\" ]]; then\n  echo \"Liên kết tượng trưng (loi-tat.jpg) chưa được nhận diện đúng — cần kiểm tra -L trước -f.\"\n  ok=1\nfi\n\nbash bai.sh album >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 0 || $out != \"THU MUC\" ]]; then\n  echo \"Thư mục (album) chưa được phân loại đúng.\"\n  ok=1\nfi\n\nbash bai.sh anh-hong.jpg >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 0 || $out != \"RONG\" ]]; then\n  echo \"Tệp rỗng 0 byte (anh-hong.jpg) chưa được phát hiện bằng -s.\"\n  ok=1\nfi\n\nbash bai.sh \"chuyen di 2025.png\" >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 0 || $out != \"ANH\" ]]; then\n  echo \"Tệp ảnh có dấu cách trong tên (chuyen di 2025.png) chưa xử lý đúng.\"\n  ok=1\nfi\n\nbash bai.sh clip.mp4 >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 0 || $out != \"VIDEO\" ]]; then\n  echo \"Tệp video (clip.mp4) chưa được phân loại đúng.\"\n  ok=1\nfi\n\nbash bai.sh ghi-chu.md >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 0 || $out != \"GHI CHU\" ]]; then\n  echo \"Tệp ghi chú (ghi-chu.md) chưa được phân loại đúng.\"\n  ok=1\nfi\n\nbash bai.sh du-lieu.bin >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 0 || $out != \"KHAC\" ]]; then\n  echo \"Nhánh mặc định (*) chưa hoạt động đúng với tệp đuôi khác.\"\n  ok=1\nfi\n\nbash bai.sh khong-co.jpg >.kiem_out 2>.kiem_err\nrc=$?\nif [[ $rc -ne 1 || ! -s .kiem_err ]]; then\n  echo \"Khi đường dẫn không tồn tại, phải in lỗi ra stderr và thoát mã 1.\"\n  ok=1\nfi\n\nbash bai.sh >.kiem_out 2>.kiem_err\nrc=$?\nif [[ $rc -ne 2 || ! -s .kiem_err ]]; then\n  echo \"Khi thiếu tham số, phải in lỗi ra stderr và thoát mã 2.\"\n  ok=1\nfi\n\nexit $ok\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\n# Chốt chặn tham số\nif [[ $# -ne 1 || -z $1 ]]; then\n  echo \"Cach dung: $0 <duong-dan>\" >&2\n  exit 2\nfi\n\ntarget=\"$1\"\n# Kiểm tra -L trước -f và -d vì -f/-d đi theo symlink\nif [[ -L $target ]]; then\n  echo \"LIEN KET\"\n  exit 0\nelif [[ -d $target ]]; then\n  echo \"THU MUC\"\n  exit 0\nelif [[ ! -f $target ]]; then\n  echo \"Khong ton tai tep: $target\" >&2\n  exit 1\nelif [[ ! -s $target ]]; then\n  echo \"RONG\"\n  exit 0\nfi\n\n# Phân loại đuôi tệp bằng case\ncase \"$target\" in\n  *.jpg|*.jpeg|*.png)\n    echo \"ANH\" ;;\n  *.mp4|*.mov)\n    echo \"VIDEO\" ;;\n  *.txt|*.md)\n    echo \"GHI CHU\" ;;\n  *)\n    echo \"KHAC\" ;;\nesac\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Regular file and directory tests follow links, so checking links first preserves their identity.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nif [[ $# -ne 1 || -z $1 ]]; then\n  echo \"Cach dung: $0 &lt;duong-dan&gt;\" &gt;&amp;2\n  exit 2\nfi\n\ntarget=\"$1\"\nif [[ -L $target ]]; then\n  echo \"LIEN KET\"\n  exit 0\nelif [[ -d $target ]]; then\n  echo \"THU MUC\"\n  exit 0\nelif [[ ! -f $target ]]; then\n  echo \"Khong ton tai tep: $target\" &gt;&amp;2\n  exit 1\nelif [[ ! -s $target ]]; then\n  echo \"RONG\"\n  exit 0\nfi\n\ncase \"$target\" in\n  *.jpg|*.jpeg|*.png)\n    echo \"ANH\" ;;\n  *.mp4|*.mov)\n    echo \"VIDEO\" ;;\n  *.txt|*.md)\n    echo \"GHI CHU\" ;;\n  *)\n    echo \"KHAC\" ;;\nesac\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Phép thử <code>-f</code> và <code>-d</code> luôn đi theo liên kết tượng trưng (symlink), nên với <code>loi-tat.jpg</code> trỏ tới <code>anh-bia.jpg</code>, <code>[[ -f loi-tat.jpg ]]</code> trả về đúng (<code>0</code>). Vì vậy phải kiểm tra <code>-L</code> trước. Ngoài ra <code>-f</code> vẫn đúng với tệp <code>0</code> byte nên cần kiểm tra thêm <code>-s</code> để phát hiện tệp rỗng trước khi đưa vào <code>case</code>.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\n# Chốt chặn tham số\nif [[ $# -ne 1 || -z $1 ]]; then\n  echo \"Cach dung: $0 &lt;duong-dan&gt;\" &gt;&amp;2\n  exit 2\nfi\n\ntarget=\"$1\"\n# Kiểm tra -L trước -f và -d vì -f/-d đi theo symlink\nif [[ -L $target ]]; then\n  echo \"LIEN KET\"\n  exit 0\nelif [[ -d $target ]]; then\n  echo \"THU MUC\"\n  exit 0\nelif [[ ! -f $target ]]; then\n  echo \"Khong ton tai tep: $target\" &gt;&amp;2\n  exit 1\nelif [[ ! -s $target ]]; then\n  echo \"RONG\"\n  exit 0\nfi\n\n# Phân loại đuôi tệp bằng case\ncase \"$target\" in\n  *.jpg|*.jpeg|*.png)\n    echo \"ANH\" ;;\n  *.mp4|*.mov)\n    echo \"VIDEO\" ;;\n  *.txt|*.md)\n    echo \"GHI CHU\" ;;\n  *)\n    echo \"KHAC\" ;;\nesac\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 6.4 Case patterns and captures",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "echo",
+        "parameter expansion",
+        "conditions",
+        "file tests"
+      ],
+      "prerequisites": [
+        "lnx-6-4-ma-thoat-dieu-kien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>f=\"app.error.log\"\ncase \"$f\" in *.log) echo \"LOG\" ;; *error*) echo \"ERR\" ;; esac\nre='^ERR([0-9]+)'\n[[ \"ERR404 ok\" =~ $re ]] &amp;&amp; echo \"${BASH_REMATCH[1]}\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>f=\"app.error.log\"\ncase \"$f\" in *.log) echo \"LOG\" ;; *error*) echo \"ERR\" ;; esac\nre='^ERR([0-9]+)'\n[[ \"ERR404 ok\" =~ $re ]] &amp;&amp; echo \"${BASH_REMATCH[1]}\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 6.4 Case patterns and captures\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nLOG\n404\n\ncase stops at the first match. The regex capture then extracts the numeric part.\n\nTrong `case`, các mẫu glob được thử theo thứ tự từ trên xuống và dừng ngay ở nhánh khớp đầu tiên nhờ `;;`, nên chỉ in `LOG` mà không chạy nhánh `*error*`. Ở lệnh sau, `=~` khớp biểu thức chính quy tại đầu chuỗi `\"ERR404 ok\"` (không đòi khớp toàn bộ chuỗi), còn `${BASH_REMATCH[1]}` chứa nhóm ngoặc tròn thứ nhất là `404` (phần tử `[0]` mới là cả đoạn `ERR404`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>LOG\n404</pre><p>case stops at the first match. The regex capture then extracts the numeric part.</p>",
+      "solutionExplanationHtmlVi": "<pre>LOG\n404</pre><p>Trong <code>case</code>, các mẫu glob được thử theo thứ tự từ trên xuống và dừng ngay ở nhánh khớp đầu tiên nhờ <code>;;</code>, nên chỉ in <code>LOG</code> mà không chạy nhánh <code>*error*</code>. Ở lệnh sau, <code>=~</code> khớp biểu thức chính quy tại đầu chuỗi <code>\"ERR404 ok\"</code> (không đòi khớp toàn bộ chuỗi), còn <code>${BASH_REMATCH[1]}</code> chứa nhóm ngoặc tròn thứ nhất là <code>404</code> (phần tử <code>[0]</code> mới là cả đoạn <code>ERR404</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>LOG</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>LOG\nERR404</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>LOG\nERR\n404</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>LOG\n404</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>case stops at the first match. The regex capture then extracts the numeric part.</p><p><i>VI: Trong <code>case</code>, các mẫu glob được thử theo thứ tự từ trên xuống và dừng ngay ở nhánh khớp đầu tiên nhờ <code>;;</code>, nên chỉ in <code>LOG</code> mà không chạy nhánh <code>*error*</code>. Ở lệnh sau, <code>=~</code> khớp biểu thức chính quy tại đầu chuỗi <code>\"ERR404 ok\"</code> (không đòi khớp toàn bộ chuỗi), còn <code>${BASH_REMATCH[1]}</code> chứa nhóm ngoặc tròn thứ nhất là <code>404</code> (phần tử <code>[0]</code> mới là cả đoạn <code>ERR404</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 6.4 Write a pre-deploy guard script for LabFlow",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "echo",
+        "awk"
+      ],
+      "prerequisites": [
+        "lnx-6-4-ma-thoat-dieu-kien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Last month on the <b>LabFlow</b> project, a teammate typed <code>prod</code> instead of <code>production</code>, ran a deploy with an empty <code>.env</code> file, and almost filled the disk. You need to write a pre-deploy guard script <code>bai.sh</code> (starting with <code>#!/usr/bin/env bash</code>) that refuses to proceed unless every precondition passes.<br><br>The current directory provides simulated server files:<br>- <code>.env.staging</code> (non-empty) and <code>.env.production</code> (empty).<br>- <code>scripts/release.sh</code> (release script, must be executable).<br>- <code>disk.txt</code> (simulated <code>df -P /</code> output: 2 lines, column 5 of line 2 is a percentage like <code>72%</code>).<br><br><code>bai.sh</code> takes 1 argument (environment name <code>$1</code>) and checks these preconditions in order; on any failure, print an error message to stderr (<code>&gt;&amp;2</code>) and exit immediately:<br>1. <b>Argument count</b>: must be exactly <code>1</code>. Otherwise → stderr + <code>exit 2</code>.<br>2. <b>Environment name</b>: use <code>case</code> to allow only <code>staging</code> or <code>production</code>. Anything else → stderr + <code>exit 2</code>.<br>3. <b>Deploy lock</b>: if <code>deploy.lock</code> exists (<code>-e</code>) → stderr + <code>exit 1</code>.<br>4. <b>Env file</b>: <code>.env.&lt;env&gt;</code> must be an existing regular file (<code>-f</code>) and non-empty (<code>-s</code>). Otherwise → stderr + <code>exit 1</code>.<br>5. <b>Release script</b>: <code>scripts/release.sh</code> must be a regular file (<code>-f</code>) and executable (<code>-x</code>). Otherwise → stderr + <code>exit 1</code>.<br>6. <b>Disk usage</b>: <code>disk.txt</code> must exist (<code>-f</code>); read column 5 of line 2, extract the integer before <code>%</code>, verify it is a valid non-negative integer, and require it to be <code>&lt; 90</code> numerically. If missing, invalid, or <code>&gt;= 90</code> → stderr + <code>exit 1</code>.<br>7. <b>All checks pass</b>: print <code>SAN SANG &lt;env&gt; (&lt;N&gt;%)</code> to stdout (e.g. <code>SAN SANG staging (72%)</code>) and exit <code>0</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Tháng trước trong dự án <b>LabFlow</b>, một thành viên gõ nhầm <code>prod</code> thay vì <code>production</code>, chạy triển khai khi tệp <code>.env</code> đang rỗng và ổ đĩa gần đầy. Nhóm giao bạn viết script chốt chặn (guard clause) <code>bai.sh</code> (dòng đầu <code>#!/usr/bin/env bash</code>) để từ chối chạy sớm khi bất kỳ điều kiện tiền đề nào chưa đạt.<br><br>Trong thư mục hiện tại có sẵn dữ liệu mô phỏng môi trường máy chủ:<br>- <code>.env.staging</code> (có nội dung) và <code>.env.production</code> (đang rỗng).<br>- <code>scripts/release.sh</code> (script phát hành, cần có quyền thực thi).<br>- <code>disk.txt</code> (mô phỏng đầu ra lệnh <code>df -P /</code>, gồm 2 dòng, cột 5 của dòng 2 là phần trăm kiểu <code>72%</code>).<br><br>Script <code>bai.sh</code> nhận 1 tham số là tên môi trường (<code>$1</code>) và kiểm tra lần lượt các điều kiện sau; hễ bước nào không đạt thì in thông báo lỗi ra stderr (<code>&gt;&amp;2</code>) và thoát ngay:<br>1. <b>Số tham số</b>: phải đúng <code>1</code> tham số. Nếu sai → stderr + <code>exit 2</code>.<br>2. <b>Tên môi trường</b>: dùng <code>case</code> chỉ cho phép <code>staging</code> hoặc <code>production</code>. Giá trị khác → stderr + <code>exit 2</code>.<br>3. <b>Khoá triển khai</b>: nếu tệp <code>deploy.lock</code> tồn tại (<code>-e</code>) → stderr + <code>exit 1</code>.<br>4. <b>Tệp cấu hình</b>: <code>.env.&lt;env&gt;</code> phải là tệp thường (<code>-f</code>) và khác rỗng (<code>-s</code>). Nếu không → stderr + <code>exit 1</code>.<br>5. <b>Script phát hành</b>: <code>scripts/release.sh</code> phải là tệp thường (<code>-f</code>) và có quyền thực thi (<code>-x</code>). Nếu không → stderr + <code>exit 1</code>.<br>6. <b>Dung lượng ổ đĩa</b>: <code>disk.txt</code> phải tồn tại (<code>-f</code>); đọc cột 5 dòng 2 của <code>disk.txt</code>, tách lấy phần số trước dấu <code>%</code>, kiểm tra chắc chắn là số nguyên không âm, và yêu cầu nhỏ hơn <code>90</code> theo so sánh số. Nếu thiếu tệp, dữ liệu không hợp lệ hoặc từ <code>90</code> trở lên → stderr + <code>exit 1</code>.<br>7. <b>Đạt toàn bộ</b>: in đúng một dòng <code>SAN SANG &lt;env&gt; (&lt;N&gt;%)</code> ra stdout (ví dụ <code>SAN SANG staging (72%)</code>) và thoát <code>0</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Extract the percentage from the second row.|||Đọc cột 5 dòng 2 của `disk.txt` bằng `awk 'NR==2 {print $5}' disk.txt`, rồi dùng regex `^([0-9]+)%$` với `=~` (lấy số qua `${BASH_REMATCH[1]}`) hoặc xoá `%` rồi kiểm tra `^[0-9]+$`.",
+        "Validate the number and choose the environment with case.|||Phân biệt mã thoát theo quy ước: sai cách gọi hoặc sai tên môi trường trả về `exit 2`; thiếu/rỗng `.env`, có `deploy.lock`, thiếu quyền `-x`, hoặc ổ đĩa đầy trả về `exit 1`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-64-write-a-pre-deploy-guard-script-for-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p scripts\nprintf 'API_URL=https://staging.labflow.local\\n' > .env.staging\n: > .env.production\nprintf '#!/usr/bin/env bash\\necho \"running release\"\\n' > scripts/release.sh\nchmod +x scripts/release.sh\ncat <<'EOF' > disk.txt\nFilesystem 512-blocks Used Available Capacity Mounted on\n/dev/sda1 104857600 75497472 29360128 72% /\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-64-write-a-pre-deploy-guard-script-for-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [[ ! -f bai.sh ]]; then\n  echo \"Chưa thấy tệp bai.sh.\"\n  exit 1\nfi\n\nok=0\ntrap 'rm -rf .kiem_work .kiem_out .kiem_err' EXIT\n\nrm -rf .kiem_work\nmkdir -p .kiem_work/scripts\ncp bai.sh .kiem_work/bai.sh\nprintf 'API_URL=https://staging.labflow.local\\n' > .kiem_work/.env.staging\n: > .kiem_work/.env.production\nprintf '#!/usr/bin/env bash\\necho ok\\n' > .kiem_work/scripts/release.sh\nchmod +x .kiem_work/scripts/release.sh\ncat <<'EOF' > .kiem_work/disk.txt\nFilesystem 512-blocks Used Available Capacity Mounted on\n/dev/sda1 104857600 75497472 29360128 72% /\nEOF\n\n(cd .kiem_work && bash bai.sh) >.kiem_out 2>.kiem_err\nrc=$?\nif [[ $rc -ne 2 || ! -s .kiem_err ]]; then\n  echo \"Khi thiếu tham số, script phải in lỗi ra stderr và thoát mã 2.\"\n  ok=1\nfi\n\n(cd .kiem_work && bash bai.sh prod) >.kiem_out 2>.kiem_err\nrc=$?\nif [[ $rc -ne 2 || ! -s .kiem_err ]]; then\n  echo \"Khi tên môi trường sai (như prod), script phải in lỗi ra stderr và thoát mã 2.\"\n  ok=1\nfi\n\n(cd .kiem_work && bash bai.sh staging) >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 0 || $out != \"SAN SANG staging (72%)\" ]]; then\n  echo \"Trường hợp hợp lệ (staging, 72%) chưa in đúng định dạng hoặc chưa thoát 0.\"\n  ok=1\nfi\n\n(cd .kiem_work && bash bai.sh production) >.kiem_out 2>.kiem_err\nrc=$?\nif [[ $rc -ne 1 || ! -s .kiem_err ]]; then\n  echo \"Khi tệp .env.<env> rỗng, script phải từ chối chạy (stderr + mã thoát 1).\"\n  ok=1\nfi\n\nprintf 'API_URL=https://labflow.local\\n' > .kiem_work/.env.production\n(cd .kiem_work && bash bai.sh production) >.kiem_out 2>.kiem_err\nrc=$?; out=$(cat .kiem_out)\nif [[ $rc -ne 0 || $out != \"SAN SANG production (72%)\" ]]; then\n  echo \"Khi .env.production hợp lệ, script phải chấp nhận môi trường production.\"\n  ok=1\nfi\n\n: > .kiem_work/deploy.lock\n(cd .kiem_work && bash bai.sh staging) >.kiem_out 2>.kiem_err\nrc=$?\nrm -f .kiem_work/deploy.lock\nif [[ $rc -ne 1 || ! -s .kiem_err ]]; then\n  echo \"Khi deploy.lock tồn tại, script phải từ chối chạy và thoát mã 1.\"\n  ok=1\nfi\n\nchmod a-x .kiem_work/scripts/release.sh\n(cd .kiem_work && bash bai.sh staging) >.kiem_out 2>.kiem_err\nrc=$?\nchmod +x .kiem_work/scripts/release.sh\nif [[ $rc -ne 1 || ! -s .kiem_err ]]; then\n  echo \"Khi scripts/release.sh không có quyền thực thi, script phải báo lỗi ra stderr và thoát mã 1.\"\n  ok=1\nfi\n\ncat <<'EOF' > .kiem_work/disk.txt\nFilesystem 512-blocks Used Available Capacity Mounted on\n/dev/sda1 104857600 104857600 0 100% /\nEOF\n(cd .kiem_work && bash bai.sh staging) >.kiem_out 2>.kiem_err\nrc=$?\nif [[ $rc -ne 1 || ! -s .kiem_err ]]; then\n  echo \"Khi ổ đĩa đạt 100%, script phải từ chối chạy và thoát mã 1.\"\n  ok=1\nfi\n\ncat <<'EOF' > .kiem_work/disk.txt\nFilesystem 512-blocks Used Available Capacity Mounted on\n/dev/sda1 104857600 0 0 N/A /\nEOF\n(cd .kiem_work && bash bai.sh staging) >.kiem_out 2>.kiem_err\nrc=$?\nif [[ $rc -ne 1 || ! -s .kiem_err ]]; then\n  echo \"Khi dữ liệu dung lượng trong disk.txt không phải số hợp lệ, script phải báo lỗi và thoát mã 1.\"\n  ok=1\nfi\n\nexit $ok\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\n# 1. Kiểm tra đúng 1 tham số\nif [[ $# -ne 1 ]]; then\n  echo \"Cach dung: $0 <staging|production>\" >&2\n  exit 2\nfi\n\nenv=\"$1\"\n# 2. Chỉ chấp nhận staging hoặc production\ncase \"$env\" in\n  staging|production) ;;\n  *)\n    echo \"Moi truong khong hop le: $env\" >&2\n    exit 2 ;;\nesac\n\n# 3. Từ chối nếu đang có tệp khoá\nif [[ -e deploy.lock ]]; then\n  echo \"Dang co dot trien khai khac (deploy.lock)\" >&2\n  exit 1\nfi\n\n# 4. Tệp cấu hình phải tồn tại và khác rỗng\nenv_file=\".env.$env\"\nif [[ ! -f $env_file || ! -s $env_file ]]; then\n  echo \"Thieu hoac rong tep cau hinh: $env_file\" >&2\n  exit 1\nfi\n\n# 5. Script phát hành phải tồn tại và chạy được\nif [[ ! -f scripts/release.sh || ! -x scripts/release.sh ]]; then\n  echo \"Khong the chay scripts/release.sh\" >&2\n  exit 1\nfi\n\n# 6. Đọc và xác thực phần trăm đĩa từ disk.txt, yêu cầu nhỏ hơn 90\nif [[ ! -f disk.txt ]]; then\n  echo \"Thieu tep disk.txt\" >&2\n  exit 1\nfi\nraw_pct=$(awk 'NR==2 {print $5}' disk.txt)\nre='^([0-9]+)%$'\nif [[ ! $raw_pct =~ $re ]]; then\n  echo \"Du lieu dung luong dia khong hop le: $raw_pct\" >&2\n  exit 1\nfi\nused=\"${BASH_REMATCH[1]}\"\nif (( used >= 90 )); then\n  echo \"O dia gan day: ${used}%\" >&2\n  exit 1\nfi\n\n# 7. Mọi chốt chặn đã qua\necho \"SAN SANG $env (${used}%)\"\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A deployment guard should reject invalid inputs before applying environment-specific rules.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nif [[ $# -ne 1 ]]; then\n  echo \"Cach dung: $0 &lt;staging|production&gt;\" &gt;&amp;2\n  exit 2\nfi\n\nenv=\"$1\"\ncase \"$env\" in\n  staging|production) ;;\n  *)\n    echo \"Moi truong khong hop le: $env\" &gt;&amp;2\n    exit 2 ;;\nesac\n\nif [[ -e deploy.lock ]]; then\n  echo \"Dang co dot trien khai khac (deploy.lock)\" &gt;&amp;2\n  exit 1\nfi\n\nenv_file=\".env.$env\"\nif [[ ! -f $env_file || ! -s $env_file ]]; then\n  echo \"Thieu hoac rong tep cau hinh: $env_file\" &gt;&amp;2\n  exit 1\nfi\n\nif [[ ! -f scripts/release.sh || ! -x scripts/release.sh ]]; then\n  echo \"Khong the chay scripts/release.sh\" &gt;&amp;2\n  exit 1\nfi\n\nif [[ ! -f disk.txt ]]; then\n  echo \"Thieu tep disk.txt\" &gt;&amp;2\n  exit 1\nfi\nraw_pct=$(awk 'NR==2 {print $5}' disk.txt)\nre='^([0-9]+)%$'\nif [[ ! $raw_pct =~ $re ]]; then\n  echo \"Du lieu dung luong dia khong hop le: $raw_pct\" &gt;&amp;2\n  exit 1\nfi\nused=\"${BASH_REMATCH[1]}\"\nif (( used &gt;= 90 )); then\n  echo \"O dia gan day: ${used}%\" &gt;&amp;2\n  exit 1\nfi\n\necho \"SAN SANG $env (${used}%)\"\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Mẫu chốt chặn (guard clause) đặt mọi điều kiện tiền đề ở đầu script và thoát sớm kèm thông báo trên <code>&gt;&amp;2</code> cùng mã thoát rõ ràng (<code>2</code> cho dùng sai tham số, <code>1</code> cho lỗi điều kiện chạy). Hai lỗi dễ gặp nhất trong thực tế là chỉ kiểm <code>-f</code> mà quên <code>-s</code> (để lọt tệp <code>.env</code> rỗng) và so sánh <code>[[ $used &lt; 90 ]]</code> theo chuỗi (khiến <code>\"100\"</code> đứng trước <code>\"90\"</code> và lọt qua chốt chặn).</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\n# 1. Kiểm tra đúng 1 tham số\nif [[ $# -ne 1 ]]; then\n  echo \"Cach dung: $0 &lt;staging|production&gt;\" &gt;&amp;2\n  exit 2\nfi\n\nenv=\"$1\"\n# 2. Chỉ chấp nhận staging hoặc production\ncase \"$env\" in\n  staging|production) ;;\n  *)\n    echo \"Moi truong khong hop le: $env\" &gt;&amp;2\n    exit 2 ;;\nesac\n\n# 3. Từ chối nếu đang có tệp khoá\nif [[ -e deploy.lock ]]; then\n  echo \"Dang co dot trien khai khac (deploy.lock)\" &gt;&amp;2\n  exit 1\nfi\n\n# 4. Tệp cấu hình phải tồn tại và khác rỗng\nenv_file=\".env.$env\"\nif [[ ! -f $env_file || ! -s $env_file ]]; then\n  echo \"Thieu hoac rong tep cau hinh: $env_file\" &gt;&amp;2\n  exit 1\nfi\n\n# 5. Script phát hành phải tồn tại và chạy được\nif [[ ! -f scripts/release.sh || ! -x scripts/release.sh ]]; then\n  echo \"Khong the chay scripts/release.sh\" &gt;&amp;2\n  exit 1\nfi\n\n# 6. Đọc và xác thực phần trăm đĩa từ disk.txt, yêu cầu nhỏ hơn 90\nif [[ ! -f disk.txt ]]; then\n  echo \"Thieu tep disk.txt\" &gt;&amp;2\n  exit 1\nfi\nraw_pct=$(awk 'NR==2 {print $5}' disk.txt)\nre='^([0-9]+)%$'\nif [[ ! $raw_pct =~ $re ]]; then\n  echo \"Du lieu dung luong dia khong hop le: $raw_pct\" &gt;&amp;2\n  exit 1\nfi\nused=\"${BASH_REMATCH[1]}\"\nif (( used &gt;= 90 )); then\n  echo \"O dia gan day: ${used}%\" &gt;&amp;2\n  exit 1\nfi\n\n# 7. Mọi chốt chặn đã qua\necho \"SAN SANG $env (${used}%)\"\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

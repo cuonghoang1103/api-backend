@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-19-1-du-an-la",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-19-1-du-an-la"
+  },
+  "exercises": [
+    {
+      "title": "Linux 19.1 Searching tracked files",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "git",
+        "cd",
+        "mkdir",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-19-1-du-an-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>git init -q kho &amp;&amp; cd kho\nmkdir src dist &amp;&amp; echo 'dist/' &gt; .gitignore\necho 'applyPromo' &gt; src/a.js; echo 'applyPromo' &gt; dist/b.js\ngit add .\ngit grep -l applyPromo</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>git init -q kho &amp;&amp; cd kho\nmkdir src dist &amp;&amp; echo 'dist/' &gt; .gitignore\necho 'applyPromo' &gt; src/a.js; echo 'applyPromo' &gt; dist/b.js\ngit add .\ngit grep -l applyPromo</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 19.1 Searching tracked files\n\nAnswer in the answer panel (no code needed).\n\n1. dist/ is listed in .gitignore. What does the last command print?Thư mục dist/ nằm trong .gitignore. Lệnh cuối in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nsrc/a.js\n\nThe ignored build directory never enters the index. The search finds the indexed source file.\n\n`git grep` chỉ tìm trong tệp Git đang theo dõi, nên `dist/b.js` không bao giờ hiện ra. Cờ `-l` chỉ in tên tệp, không in nội dung dòng.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>src/a.js</pre><p>The ignored build directory never enters the index. The search finds the indexed source file.</p>",
+      "solutionExplanationHtmlVi": "<pre>src/a.js</pre><p><code>git grep</code> chỉ tìm trong tệp Git đang theo dõi, nên <code>dist/b.js</code> không bao giờ hiện ra. Cờ <code>-l</code> chỉ in tên tệp, không in nội dung dòng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p><code>dist/</code> is listed in <code>.gitignore</code>. What does the last command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Thư mục <code>dist/</code> nằm trong <code>.gitignore</code>. Lệnh cuối in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>src/a.js:1:applyPromo</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>dist/b.js</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>src/a.js</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>dist/b.js\nsrc/a.js</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The ignored build directory never enters the index. The search finds the indexed source file.</p><p><i>VI: <code>git grep</code> chỉ tìm trong tệp Git đang theo dõi, nên <code>dist/b.js</code> không bao giờ hiện ra. Cờ <code>-l</code> chỉ in tên tệp, không in nội dung dòng.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 19.1 From an on-screen error back to the source line",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "git",
+        "grep",
+        "cut",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-19-1-du-an-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>May is testing the cart page and sends you a screenshot with the message <b>Giỏ hàng vượt quá 20 sản phẩm</b>. She is waiting for you to say where that text lives in the code.<br><br>This folder is a small Git repo. The message also appears in <code>dist/</code> (generated files, edits there get lost), so find the <b>source file under <code>src/</code></b>.<br><br>Write exactly 1 line to <code>cho-loi.txt</code> as <code>path:line-number</code>, for example:</p><pre>src/cart.js:12</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>May đang thử trang giỏ hàng và gửi bạn ảnh chụp, trên đó có câu: <b>Giỏ hàng vượt quá 20 sản phẩm</b>. May đợi bạn chỉ ra câu đó nằm ở đâu trong mã.<br><br>Thư mục này là một kho Git nhỏ. Câu lỗi có cả trong <code>dist/</code> (tệp máy tự tạo ra, sửa vào đó sẽ mất), nên hãy tìm <b>tệp nguồn trong <code>src/</code></b>.<br><br>Ghi vào <code>cho-loi.txt</code> đúng 1 dòng theo dạng <code>đường-dẫn:số-dòng</code>, ví dụ:</p><pre>src/cart.js:12</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Search the tracked source for the exact message.|||`git grep` chỉ tìm trong các tệp Git đang theo dõi nên tự bỏ qua `dist/`. Cờ `-n` in số dòng, cờ `-F` tìm nguyên văn.",
+        "Keep the path and line number from the result.|||`git grep -n -F \"Giỏ hàng vượt quá\" -- src` in ra `tệp:dòng:nội dung`. Giữ hai phần đầu bằng `cut -d: -f1,2`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-191-from-an-on-screen-error-back-to-the.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p src dist docs\nprintf 'dist/\\n' > .gitignore\ncat > src/messages.js <<'EOF'\nexport const MESSAGES = {\n  INVALID_QTY: 'Số lượng phải là số nguyên dương',\n  PROMO_INVALID: 'Mã giảm giá không hợp lệ',\n  MAX_ITEMS: 'Giỏ hàng vượt quá 20 sản phẩm',\n  NOT_FOUND: 'Không tìm thấy sản phẩm trong giỏ',\n};\nEOF\ncat > src/cart.js <<'EOF'\nimport { MESSAGES } from './messages.js';\nexport function addItem(cart, qty) {\n  if (cart.count + qty > 20) throw new Error(MESSAGES.MAX_ITEMS);\n  cart.count += qty;\n}\nEOF\ncat > dist/bundle.js <<'EOF'\nvar M={MAX_ITEMS:'Giỏ hàng vượt quá 20 sản phẩm'};\nEOF\nprintf 'Ghi chú: giỏ hàng có giới hạn số lượng.\\n' > docs/ghi-chu.txt\ngit init -q -b main .\ngit config user.name \"An\"\ngit config user.email \"an@vi-du.example\"\ngit config commit.gpgsign false\ngit add . && git commit -q -m \"khoi tao gio hang\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-191-from-an-on-screen-error-back-to-the.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s cho-loi.txt ]; then echo \"Chưa có tệp cho-loi.txt, hoặc tệp đang trống.\"; exit 1; fi\ntra=$(tr -d '\\r' < cho-loi.txt | sed 's/[[:space:]]*$//' | grep -v '^$')\nif [ \"$(printf '%s\\n' \"$tra\" | wc -l | tr -d ' ')\" != 1 ]; then echo \"cho-loi.txt cần đúng 1 dòng. Bạn đang ghi nhiều hơn một chỗ.\"; exit 1; fi\ntra=${tra#./}\ncase $tra in\n  dist/*) echo \"Bạn đang chỉ vào dist/, nơi chứa tệp máy tự tạo. Hãy tìm tệp nguồn trong src/.\"; exit 1 ;;\n  src/messages.js:4) exit 0 ;;\n  src/messages.js:4:*) echo \"Đúng chỗ rồi. Chỉ giữ lại đường dẫn và số dòng, bỏ phần nội dung phía sau.\"; exit 1 ;;\n  src/messages.js*) echo \"Đúng tệp rồi, nhưng số dòng chưa đúng hoặc còn thiếu.\"; exit 1 ;;\n  src/cart.js*) echo \"Tệp này dùng câu lỗi, nhưng câu chữ được viết ở một tệp khác.\"; exit 1 ;;\n  *) echo \"Chưa đúng dạng đường-dẫn:số-dòng, hoặc chưa đúng tệp chứa câu lỗi.\"; exit 1 ;;\nesac\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# git grep bỏ qua dist/ vì thư mục đó nằm trong .gitignore\ngit grep -n -F \"Giỏ hàng vượt quá 20 sản phẩm\" -- src | cut -d: -f1,2 > cho-loi.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A fixed-string search treats the message literally. Restricting the scope to source files excludes unrelated copies.</p><pre>git grep -n -F \"Giỏ hàng vượt quá 20 sản phẩm\" -- src | cut -d: -f1,2 &gt; cho-loi.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Câu chữ người dùng nhìn thấy là đầu mối tốt nhất khi vào một dự án lạ: tìm nguyên văn nó là tới đúng chỗ viết ra nó. <code>git grep</code> chỉ đọc các tệp Git theo dõi nên không lạc vào <code>dist/</code> hay <code>node_modules/</code>. Bước tiếp theo trong việc thật là tìm tên <code>MAX_ITEMS</code> để biết đoạn mã nào đã gọi câu này.</p><pre># git grep bỏ qua dist/ vì thư mục đó nằm trong .gitignore\ngit grep -n -F \"Giỏ hàng vượt quá 20 sản phẩm\" -- src | cut -d: -f1,2 &gt; cho-loi.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 19.1 Reading grep context",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "grep",
+        "pipelines",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-19-1-du-an-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'mot\\nhai\\nba\\n' | grep -n -A1 'hai'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'mot\\nhai\\nba\\n' | grep -n -A1 'hai'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 19.1 Reading grep context\n\nAnswer in the answer panel (no code needed).\n\n1. Watch the punctuation after the line number. What does this print?Để ý dấu câu đứng sau số dòng. Lệnh này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n2:hai\n3-ba\n\nThe matching line uses a colon after the number. The following context line uses a hyphen.\n\nCờ `-A1` in thêm 1 dòng **sau** dòng khớp. Dòng khớp thật có dấu hai chấm, dòng đi kèm có dấu gạch ngang. Nhờ vậy bạn không nhầm đâu là dòng mình tìm.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>2:hai\n3-ba</pre><p>The matching line uses a colon after the number. The following context line uses a hyphen.</p>",
+      "solutionExplanationHtmlVi": "<pre>2:hai\n3-ba</pre><p>Cờ <code>-A1</code> in thêm 1 dòng <b>sau</b> dòng khớp. Dòng khớp thật có dấu hai chấm, dòng đi kèm có dấu gạch ngang. Nhờ vậy bạn không nhầm đâu là dòng mình tìm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Watch the punctuation after the line number. What does this print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Để ý dấu câu đứng sau số dòng. Lệnh này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>2:hai\n3:ba</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>2:hai</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>2:hai\n3-ba</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>1-mot\n2:hai</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The matching line uses a colon after the number. The following context line uses a hyphen.</p><p><i>VI: Cờ <code>-A1</code> in thêm 1 dòng <b>sau</b> dòng khớp. Dòng khớp thật có dấu hai chấm, dòng đi kèm có dấu gạch ngang. Nhờ vậy bạn không nhầm đâu là dòng mình tìm.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 19.1 Which commit removed the promo code",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "git",
+        "redirection",
+        "quoting",
+        "version control"
+      ],
+      "prerequisites": [
+        "lnx-19-1-du-an-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Support writes: \"A customer says the code <code>TET2026</code> worked the other day and is rejected today. What do I tell them?\"<br><br>The current code no longer contains <code>TET2026</code>. Ask the Git history <b>which commit removed it from <code>src/ma-giam-gia.txt</code></b>.<br><br>Write exactly 1 line to <code>tra-loi.txt</code>: the commit id followed by its message, as printed by <code>git log --oneline</code>. Example:</p><pre>a1b2c3d them trang thanh toan</pre><p>Careful: another commit mentions <code>TET2026</code> in its message without touching the promo code itself.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn trực hỗ trợ nhắn: \"Khách nói mã <code>TET2026</code> hôm trước còn dùng được, hôm nay báo sai. Mình trả lời khách thế nào?\"<br><br>Trong mã hiện tại không còn chữ <code>TET2026</code> nào. Hãy hỏi lịch sử Git xem <b>commit nào đã gỡ mã này khỏi tệp <code>src/ma-giam-gia.txt</code></b>.<br><br>Ghi vào <code>tra-loi.txt</code> đúng 1 dòng: mã commit rồi tới lời nhắn của commit, như <code>git log --oneline</code> in ra. Ví dụ:</p><pre>a1b2c3d them trang thanh toan</pre><p>Coi chừng: có một commit khác nhắc tới <code>TET2026</code> trong lời nhắn mà không hề đụng vào mã giảm giá.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Search history for changes in the occurrence count.|||`git log -S \"chữ cần tìm\"` chỉ liệt kê những commit làm chữ đó xuất hiện thêm hoặc mất đi. Nó đọc nội dung tệp, không đọc lời nhắn.",
+        "Keep the most recent matching commit.|||Commit mới nhất nằm trên cùng: `git log -S \"TET2026\" --oneline -1`. Muốn chắc, xem thêm bằng `git show <mã commit>`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-191-which-commit-removed-the-promo-code.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p src docs\ngit init -q -b main .\ngit config user.name \"An\"\ngit config user.email \"an@vi-du.example\"\ngit config commit.gpgsign false\nn=1\nluu() { export GIT_AUTHOR_DATE=\"2026-11-0$n 09:00:00 +0700\" GIT_COMMITTER_DATE=\"2026-11-0$n 09:00:00 +0700\"; git add -A; git commit -q -m \"$1\"; n=$((n + 1)); }\nprintf 'FREESHIP10 10\\nTET2026 15\\n' > src/ma-giam-gia.txt\nluu \"khoi tao danh sach ma\"\nprintf 'phi ship 30000\\n' > src/phi-ship.txt\nluu \"them phi ship\"\nprintf 'FREESHIP10 10\\n' > src/ma-giam-gia.txt\nluu \"don dep danh sach ma het han\"\nprintf 'phi ship 25000\\n' > src/phi-ship.txt\nluu \"giam phi ship dip TET2026\"\nprintf 'huong dan van hanh\\n' > docs/van-hanh.txt\nluu \"them huong dan van hanh\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-191-which-commit-removed-the-promo-code.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s tra-loi.txt ]; then echo \"Chưa có tệp tra-loi.txt, hoặc tệp đang trống.\"; exit 1; fi\ntra=$(tr -d '\\r' < tra-loi.txt | grep -v '^[[:space:]]*$')\nif [ \"$(printf '%s\\n' \"$tra\" | wc -l | tr -d ' ')\" != 1 ]; then echo \"tra-loi.txt cần đúng 1 dòng, là commit đã gỡ mã.\"; exit 1; fi\nma=$(printf '%s\\n' \"$tra\" | awk '{print $1}')\nday=$(git rev-parse --verify -q \"$ma^{commit}\" 2>/dev/null)\nif [ -z \"$day\" ]; then echo \"Chữ đầu tiên trong tra-loi.txt không phải mã của một commit trong kho này.\"; exit 1; fi\nloi=$(git log -1 --format=%s \"$day\")\ncase $loi in\n  \"don dep danh sach ma het han\") ;;\n  \"giam phi ship dip TET2026\") echo \"Commit này chỉ nhắc tới TET2026 trong lời nhắn. Nó không gỡ mã nào.\"; exit 1 ;;\n  \"khoi tao danh sach ma\") echo \"Đây là commit đã thêm mã. Bạn cần commit làm mã biến mất.\"; exit 1 ;;\n  *) echo \"Commit này không đụng tới mã TET2026.\"; exit 1 ;;\nesac\ncase $tra in *\"$loi\"*) exit 0 ;; *) echo \"Đúng commit rồi, nhưng thiếu lời nhắn của commit ở phía sau.\"; exit 1 ;; esac\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# -S đếm số lần chữ xuất hiện trong tệp, commit nào làm số đó đổi thì hiện ra\ngit log -S \"TET2026\" --oneline -1 > tra-loi.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The pickaxe search identifies changes that added or removed the code. Reading the patch confirms which direction the change took.</p><pre>git log -S \"TET2026\" --oneline -1 &gt; tra-loi.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>git log -S</code> tìm theo <b>nội dung</b> bị thêm hay bớt, còn <code>git log --grep</code> tìm theo <b>lời nhắn</b>. Lời nhắn do người viết nên có thể nói một đằng, làm một nẻo. Giờ bạn trả lời khách được: mã hết hạn nên đã được gỡ có chủ ý, không phải lỗi. Cũng vì lịch sử nhớ mọi thứ như vậy, một mật khẩu lỡ commit rồi xoá đi vẫn còn nằm trong kho.</p><pre># -S đếm số lần chữ xuất hiện trong tệp, commit nào làm số đó đổi thì hiện ra\ngit log -S \"TET2026\" --oneline -1 &gt; tra-loi.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 19.1 Find environment variables missing from the sample file",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cut",
+        "git",
+        "grep",
+        "sort"
+      ],
+      "prerequisites": [
+        "lnx-19-1-du-an-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An joins the team today. An copies <code>.env.example</code> to <code>.env</code>, starts the project, and it dies because variables are missing. The team lead asks you to fix the sample file for the next person.<br><br>Code under <code>src/</code> reads environment variables as <code>process.env.NAME</code>. Find <b>every variable used in <code>src/</code> that <code>.env.example</code> does not list</b>, and append one line per variable with an empty value:</p><pre>NAME=</pre><p>Requirements:<br>- Keep the existing lines, and list each name only once.<br>- Do not add variables used by libraries in <code>node_modules/</code>; that is not the team's code.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hôm nay An vào nhóm. An chép <code>.env.example</code> thành <code>.env</code>, chạy dự án và nó chết vì thiếu biến. Trưởng nhóm nhờ bạn sửa tệp mẫu để người sau không vấp nữa.<br><br>Mã nguồn trong <code>src/</code> đọc biến môi trường bằng cách viết <code>process.env.TEN_BIEN</code>. Hãy tìm <b>mọi biến mà <code>src/</code> có dùng nhưng <code>.env.example</code> chưa có</b>, rồi thêm mỗi biến một dòng vào cuối <code>.env.example</code>, để trống giá trị:</p><pre>TEN_BIEN=</pre><p>Yêu cầu:<br>- Giữ nguyên các dòng cũ, mỗi tên biến chỉ xuất hiện một lần.<br>- Không thêm biến của thư viện trong <code>node_modules/</code>, vì đó không phải mã của nhóm.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Collect distinct names referenced in the source.|||Lấy danh sách tên biến trước: `git grep -ohE 'process\\.env\\.[A-Z_]+' -- src | sort -u`. Cờ `-o` chỉ in phần khớp, cờ `-h` bỏ tên tệp.",
+        "Compare them with the names before each equals sign in the example file.|||Cắt lấy tên bằng `cut -d. -f3`, rồi bỏ những tên đã có trong mẫu. `cut -d= -f1 .env.example > da-co.txt` cho danh sách đã có, và `grep -vxFf da-co.txt` giữ lại những dòng chưa có."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-191-find-environment-variables-missing-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p src node_modules/ghi-log\nprintf 'node_modules/\\n.env\\n' > .gitignore\nprintf 'PORT=21510\\nTIEN_TE=VND\\n' > .env.example\ncat > src/server.js <<'EOF'\nconst cong = Number(process.env.PORT || 21510);\nconst khoa = process.env.KHOA_DON_HANG;\nif (!khoa) throw new Error('Thieu KHOA_DON_HANG');\nconsole.log('dang nghe o cong', cong);\nEOF\ncat > src/gia.js <<'EOF'\nconst tien = process.env.TIEN_TE || 'VND';\nconst ship = Number(process.env.PHI_SHIP || 30000);\nexport const nhan = () => tien + ' ' + ship + ' ' + (process.env.KHOA_DON_HANG ? 'co khoa' : '');\nEOF\nprintf 'module.exports = process.env.MUC_GHI_LOG;\\n' > node_modules/ghi-log/index.js\ngit init -q -b main .\ngit config user.name \"An\"\ngit config user.email \"an@vi-du.example\"\ngit config commit.gpgsign false\ngit add . && git commit -q -m \"khoi tao\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-191-find-environment-variables-missing-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nf=.env.example\nif [ ! -s $f ]; then echo \"Không thấy tệp .env.example, hoặc tệp đang trống.\"; exit 1; fi\nsach=$(tr -d '\\r' < $f)\nco() { printf '%s\\n' \"$sach\" | grep -c \"^$1=\"; }\nif ! printf '%s\\n' \"$sach\" | grep -qx 'PORT=21510' || ! printf '%s\\n' \"$sach\" | grep -qx 'TIEN_TE=VND'; then echo \"Hai dòng cũ của .env.example phải còn nguyên.\"; exit 1; fi\nif [ \"$(co MUC_GHI_LOG)\" != 0 ]; then echo \"Trong mẫu có một biến của thư viện node_modules. Chỉ lấy biến mà src/ dùng.\"; exit 1; fi\nthieu=0\nfor b in KHOA_DON_HANG PHI_SHIP; do [ \"$(co $b)\" = 0 ] && thieu=$((thieu + 1)); done\nif [ $thieu -gt 0 ]; then echo \"Còn $thieu biến mà src/ dùng nhưng .env.example chưa có.\"; exit 1; fi\nlap=$(printf '%s\\n' \"$sach\" | grep '=' | cut -d= -f1 | sort | uniq -d | head -1)\nif [ -n \"$lap\" ]; then echo \"Biến $lap bị ghi nhiều lần trong .env.example.\"; exit 1; fi\nla=$(printf '%s\\n' \"$sach\" | grep -v '^[[:space:]]*#' | grep -v '^[[:space:]]*$' | grep -vE '^[A-Z_]+=' | head -1)\nif [ -n \"$la\" ]; then echo \"Có dòng không đúng dạng TEN_BIEN= : $la\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$sach\" | grep -cE '^[A-Z_]+=')\" != 4 ]; then echo \"Số biến trong .env.example chưa khớp với những gì src/ dùng.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Danh sách biến đang dùng, trừ đi danh sách đã có, phần còn lại thêm vào cuối\ncut -d= -f1 .env.example > da-co.txt\ngit grep -ohE 'process\\.env\\.[A-Z_]+' -- src | cut -d. -f3 | sort -u | grep -vxFf da-co.txt | sed 's/$/=/' >> .env.example\nrm da-co.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Extracting names first avoids comparing values. Exact whole-line exclusion identifies missing documentation entries.</p><pre>cut -d= -f1 .env.example &gt; da-co.txt\ngit grep -ohE 'process\\.env\\.[A-Z_]+' -- src | cut -d. -f3 | sort -u | grep -vxFf da-co.txt | sed 's/$/=/' &gt;&gt; .env.example\nrm da-co.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Đây là phép trừ hai danh sách: \"đang dùng\" trừ \"đã ghi\". <code>grep -vxFf</code> làm việc đó: <code>-f</code> đọc danh sách từ tệp, <code>-F</code> coi là chữ thường, <code>-x</code> khớp trọn dòng, <code>-v</code> giữ phần không khớp. Tệp mẫu để trống giá trị vì khoá thật không bao giờ được nằm trong Git.</p><pre># Danh sách biến đang dùng, trừ đi danh sách đã có, phần còn lại thêm vào cuối\ncut -d= -f1 .env.example &gt; da-co.txt\ngit grep -ohE 'process\\.env\\.[A-Z_]+' -- src | cut -d. -f3 | sort -u | grep -vxFf da-co.txt | sed 's/$/=/' &gt;&gt; .env.example\nrm da-co.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

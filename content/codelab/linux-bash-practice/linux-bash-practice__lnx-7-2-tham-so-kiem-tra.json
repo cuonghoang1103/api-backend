@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-7-2-tham-so-kiem-tra",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-7-2-tham-so-kiem-tra"
+  },
+  "exercises": [
+    {
+      "title": "Linux 7.2 Shifting quoted arguments",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "set",
+        "shift",
+        "printf",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-7-2-tham-so-kiem-tra"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>set -- staging \"bao cao.txt\" x\nshift\nfor a in \"$@\"; do printf '[%s]' \"$a\"; done; echo\nfor a in $@; do printf '[%s]' \"$a\"; done; echo</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>set -- staging \"bao cao.txt\" x\nshift\nfor a in \"$@\"; do printf '[%s]' \"$a\"; done; echo\nfor a in $@; do printf '[%s]' \"$a\"; done; echo</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 7.2 Shifting quoted arguments\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\n[bao cao.txt][x]\n[bao][cao.txt][x]\n\nshift discards staging. Quoting preserves the filename as one argument, while unquoted expansion splits it.\n\n`shift` bỏ tham số đầu `staging`, còn lại 2 tham số là `\"bao cao.txt\"` và `x`. Vòng đầu dùng `\"$@\"` nên giữ nguyên `\"bao cao.txt\"` thành một từ `[bao cao.txt][x]`. Vòng sau dùng `$@` trần không dấu nháy nên shell tách dấu cách thành `[bao][cao.txt][x]`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>[bao cao.txt][x]\n[bao][cao.txt][x]</pre><p>shift discards staging. Quoting preserves the filename as one argument, while unquoted expansion splits it.</p>",
+      "solutionExplanationHtmlVi": "<pre>[bao cao.txt][x]\n[bao][cao.txt][x]</pre><p><code>shift</code> bỏ tham số đầu <code>staging</code>, còn lại 2 tham số là <code>\"bao cao.txt\"</code> và <code>x</code>. Vòng đầu dùng <code>\"$@\"</code> nên giữ nguyên <code>\"bao cao.txt\"</code> thành một từ <code>[bao cao.txt][x]</code>. Vòng sau dùng <code>$@</code> trần không dấu nháy nên shell tách dấu cách thành <code>[bao][cao.txt][x]</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>[bao cao.txt][x]\n[bao][cao.txt][x]</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>[bao cao.txt x]\n[bao][cao.txt][x]</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>[bao cao.txt][x]\n[bao cao.txt][x]</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>[staging][bao cao.txt][x]\n[staging][bao][cao.txt][x]</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>shift discards staging. Quoting preserves the filename as one argument, while unquoted expansion splits it.</p><p><i>VI: <code>shift</code> bỏ tham số đầu <code>staging</code>, còn lại 2 tham số là <code>\"bao cao.txt\"</code> và <code>x</code>. Vòng đầu dùng <code>\"$@\"</code> nên giữ nguyên <code>\"bao cao.txt\"</code> thành một từ <code>[bao cao.txt][x]</code>. Vòng sau dùng <code>$@</code> trần không dấu nháy nên shell tách dấu cách thành <code>[bao][cao.txt][x]</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 7.2 Preserve photo names with spaces using shift and \"$@\"",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-7-2-tham-so-kiem-tra"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Write a small script to handle a list of photo filenames passed on the command line for a photo folder.<br><br>Create an executable script <code>bai.sh</code> (<code>chmod +x bai.sh</code>) accepting positional arguments:</p><pre>./bai.sh &lt;dest_dir&gt; &lt;photo_1&gt; [photo_2 ...]</pre><p>Requirements:<br>- If fewer than <code>2</code> arguments are provided, print an error message to <code>stderr</code> (<code>&gt;&amp;2</code>) and exit with code <code>2</code>.<br>- Otherwise:<br>  - Save the first argument as the destination folder and use <code>shift</code> to advance the remaining file arguments.<br>  - Print to <code>stdout</code> in the exact format below (preserving all spaces in both the destination folder and filenames):</p><pre>dich=&lt;dest_dir&gt;\nso_tep=&lt;remaining file count&gt;\ntep=[&lt;file 1&gt;]\ntep=[&lt;file 2&gt;]</pre><p>Example: running <code>./bai.sh album-he \"anh bien 01.jpg\" \"da lat.png\"</code> prints:</p><pre>dich=album-he\nso_tep=2\ntep=[anh bien 01.jpg]\ntep=[da lat.png]</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn cần viết một script nhỏ xử lý danh sách tệp ảnh truyền từ dòng lệnh cho thư mục ảnh gia đình.<br><br>Tạo tệp <code>bai.sh</code> và cấp quyền thực thi (<code>chmod +x bai.sh</code>) nhận tham số vị trí (positional arguments) theo dạng:</p><pre>./bai.sh &lt;thu_muc_dich&gt; &lt;tep_anh_1&gt; [tep_anh_2 ...]</pre><p>Yêu cầu:<br>- Nếu số lượng tham số ít hơn <code>2</code>, in một dòng thông báo lỗi ra <code>stderr</code> (<code>&gt;&amp;2</code>) và thoát với mã <code>2</code>.<br>- Nếu đủ tham số:<br>  - Lấy tham số đầu tiên làm thư mục đích, dùng <code>shift</code> để đẩy các tham số tệp ảnh còn lại lên.<br>  - In ra <code>stdout</code> đúng định dạng sau (giữ nguyên mọi dấu cách trong tên thư mục đích và tên tệp):</p><pre>dich=&lt;thu_muc_dich&gt;\nso_tep=&lt;số tệp ảnh còn lại&gt;\ntep=[&lt;tên tệp 1&gt;]\ntep=[&lt;tên tệp 2&gt;]</pre><p>Ví dụ khi chạy <code>./bai.sh album-he \"anh bien 01.jpg\" \"da lat.png\"</code>, kết quả là:</p><pre>dich=album-he\nso_tep=2\ntep=[anh bien 01.jpg]\ntep=[da lat.png]</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Save the destination before shifting.|||Kiểm tra số tham số bằng `[[ $# -lt 2 ]]`, lưu `dich=$1` rồi gọi `shift` để bỏ `$1`.",
+        "Iterate over quoted remaining arguments.|||Khi lặp qua các tệp còn lại, luôn bọc `\"$@\"` trong dấu nháy kép (`for f in \"$@\"; do`) để tên tệp có dấu cách không bị chẻ ra."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-72-preserve-photo-names-with-spaces-usi.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p anh\nprintf 'anh1\\n' > \"anh/anh bien 01.jpg\"\nprintf 'anh2\\n' > \"anh/da lat.png\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-72-preserve-photo-names-with-spaces-usi.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [[ ! -f bai.sh ]]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\nif [[ ! -x bai.sh ]]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (hãy chạy chmod +x bai.sh).\"\n  exit 1\nfi\n\nmkdir -p .kiem_tmp\ntrap 'rm -rf .kiem_tmp' EXIT\n\n./bai.sh album-he \"anh bien 01.jpg\" \"da lat.png\" > .kiem_tmp/out1 2> .kiem_tmp/err1\nrc1=$?\ncat <<'EOF' > .kiem_tmp/exp1\ndich=album-he\nso_tep=2\ntep=[anh bien 01.jpg]\ntep=[da lat.png]\nEOF\nif [[ $rc1 -ne 0 ]] || ! diff -u .kiem_tmp/exp1 .kiem_tmp/out1 >/dev/null 2>&1; then\n  echo \"Kết quả sai khi tên tệp ảnh có dấu cách.\"\n  err=1\nfi\n\n./bai.sh \"ky niem 2026\" \"chup  nhom.jpg\" > .kiem_tmp/out2 2> .kiem_tmp/err2\nrc2=$?\ncat <<'EOF' > .kiem_tmp/exp2\ndich=ky niem 2026\nso_tep=1\ntep=[chup  nhom.jpg]\nEOF\nif [[ $rc2 -ne 0 ]] || ! diff -u .kiem_tmp/exp2 .kiem_tmp/out2 >/dev/null 2>&1; then\n  echo \"Chưa giữ nguyên dấu cách trong tên thư mục đích hoặc tên tệp.\"\n  err=1\nfi\n\n./bai.sh > .kiem_tmp/out3 2> .kiem_tmp/err3\nrc3=$?\n./bai.sh album-he > .kiem_tmp/out4 2> .kiem_tmp/err4\nrc4=$?\nif [[ $rc3 -ne 2 || $rc4 -ne 2 ]]; then\n  echo \"Thiếu tham số (ít hơn 2) phải thoát với mã 2.\"\n  err=1\nelif [[ ! -s .kiem_tmp/err3 || ! -s .kiem_tmp/err4 ]]; then\n  echo \"Thiếu tham số phải in thông báo lỗi ra stderr.\"\n  err=1\nfi\n\nexit $err\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra đủ ít nhất 2 tham số (thư mục đích và ít nhất 1 tệp)\nif [[ $# -lt 2 ]]; then\n  echo \"Cách dùng: $0 <thu_muc_dich> <tep_anh>...\" >&2\n  exit 2\nfi\n\n# Lưu tham số đầu tiên rồi bỏ nó khỏi danh sách bằng shift\ndich=$1\nshift\n\necho \"dich=$dich\"\necho \"so_tep=$#\"\n# Luôn bọc \"$@\" trong dấu nháy kép để giữ nguyên từng tên tệp có dấu cách\nfor f in \"$@\"; do\n  echo \"tep=[$f]\"\ndone\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>shift removes the first parameter. Quoted @ keeps every filename intact.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [[ $# -lt 2 ]]; then\n  echo \"Cách dùng: $0 &lt;thu_muc_dich&gt; &lt;tep_anh&gt;...\" &gt;&amp;2\n  exit 2\nfi\n\ndich=$1\nshift\n\necho \"dich=$dich\"\necho \"so_tep=$#\"\nfor f in \"$@\"; do\n  echo \"tep=[$f]\"\ndone\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p><code>shift</code> bỏ <code>$1</code> và đẩy <code>$2</code>, <code>$3</code>... lên, đồng thời giảm <code>$#</code> đi 1. Khi lặp qua phần còn lại, <code>\"$@\"</code> giữ nguyên từng tham số như một từ riêng biệt; viết <code>$@</code> trần không dấu nháy kép sẽ khiến shell chẻ tên <code>\"anh bien 01.jpg\"</code> thành ba từ riêng.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra đủ ít nhất 2 tham số (thư mục đích và ít nhất 1 tệp)\nif [[ $# -lt 2 ]]; then\n  echo \"Cách dùng: $0 &lt;thu_muc_dich&gt; &lt;tep_anh&gt;...\" &gt;&amp;2\n  exit 2\nfi\n\n# Lưu tham số đầu tiên rồi bỏ nó khỏi danh sách bằng shift\ndich=$1\nshift\n\necho \"dich=$dich\"\necho \"so_tep=$#\"\n# Luôn bọc \"$@\" trong dấu nháy kép để giữ nguyên từng tên tệp có dấu cách\nfor f in \"$@\"; do\n  echo \"tep=[$f]\"\ndone\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 7.2 Grouped short options",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "set",
+        "getopts",
+        "shift",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-7-2-tham-so-kiem-tra"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>set -- -vf a.log -o kq.txt\nv=0; f=0; o=khong; OPTIND=1\nwhile getopts \":vo:f\" opt; do case $opt in v) v=1;; f) f=1;; o) o=$OPTARG;; esac; done\nshift $((OPTIND - 1))\necho \"v=$v f=$f o=$o con=$#:$1\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>set -- -vf a.log -o kq.txt\nv=0; f=0; o=khong; OPTIND=1\nwhile getopts \":vo:f\" opt; do case $opt in v) v=1;; f) f=1;; o) o=$OPTARG;; esac; done\nshift $((OPTIND - 1))\necho \"v=$v f=$f o=$o con=$#:$1\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 7.2 Grouped short options\n\nAnswer in the answer panel (no code needed).\n\n1. What does this getopts snippet print?Đoạn lệnh dùng getopts sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nv=1 f=1 o=khong con=3:a.log\n\ngetopts reads the grouped flags. Shifting past the consumed options leaves the operands starting with a.log.\n\n`getopts` hỗ trợ gộp cờ `-vf` nên đặt `v=1` và `f=1`, nhưng nó dừng ngay khi gặp tham số đầu tiên không phải cờ là `a.log` (đúng chuẩn POSIX). Do đó `-o kq.txt` phía sau không được phân tích, `o` giữ nguyên `khong`, và sau `shift $((OPTIND - 1))` còn 3 tham số bắt đầu từ `a.log`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>v=1 f=1 o=khong con=3:a.log</pre><p>getopts reads the grouped flags. Shifting past the consumed options leaves the operands starting with a.log.</p>",
+      "solutionExplanationHtmlVi": "<pre>v=1 f=1 o=khong con=3:a.log</pre><p><code>getopts</code> hỗ trợ gộp cờ <code>-vf</code> nên đặt <code>v=1</code> và <code>f=1</code>, nhưng nó dừng ngay khi gặp tham số đầu tiên không phải cờ là <code>a.log</code> (đúng chuẩn POSIX). Do đó <code>-o kq.txt</code> phía sau không được phân tích, <code>o</code> giữ nguyên <code>khong</code>, và sau <code>shift $((OPTIND - 1))</code> còn 3 tham số bắt đầu từ <code>a.log</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this <code>getopts</code> snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh dùng <code>getopts</code> sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>v=1 f=1 o=khong con=2:-o</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>v=1 f=1 o=khong con=3:a.log</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>v=0 f=0 o=khong con=4:-vf</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>v=1 f=1 o=kq.txt con=1:a.log</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>getopts reads the grouped flags. Shifting past the consumed options leaves the operands starting with a.log.</p><p><i>VI: <code>getopts</code> hỗ trợ gộp cờ <code>-vf</code> nên đặt <code>v=1</code> và <code>f=1</code>, nhưng nó dừng ngay khi gặp tham số đầu tiên không phải cờ là <code>a.log</code> (đúng chuẩn POSIX). Do đó <code>-o kq.txt</code> phía sau không được phân tích, <code>o</code> giữ nguyên <code>khong</code>, và sau <code>shift $((OPTIND - 1))</code> còn 3 tham số bắt đầu từ <code>a.log</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 7.2 Parse short flags with getopts for an order log tool",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "getopts"
+      ],
+      "prerequisites": [
+        "lnx-7-2-tham-so-kiem-tra"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Build a short-flag front door using the built-in <code>getopts</code> for an order-log filtering tool.<br><br>Create an executable script <code>bai.sh</code> (<code>chmod +x bai.sh</code>) supporting:<br>- <code>-v</code>: enable verbose mode (<code>verbose=1</code>, default <code>0</code>).<br>- <code>-o &lt;file&gt;</code>: set the output filename (<code>out=&lt;file&gt;</code>, default <code>stdout</code>).<br>- Use silent error mode (leading <code>:</code> in the <code>getopts</code> optstring):<br>  - Unknown option: print your own error message containing the option (e.g. <code>-z</code>) to <code>stderr</code> and exit <code>2</code>.<br>  - Missing value for <code>-o</code>: print your own error message containing <code>-o</code> to <code>stderr</code> and exit <code>2</code>.<br>- After the <code>getopts</code> loop, run <code>shift $((OPTIND - 1))</code> to drop parsed flags and keep the remaining log filenames (including names with spaces).<br><br>Print to <code>stdout</code> in the exact format:</p><pre>verbose=&lt;0 or 1&gt; out=&lt;out value&gt;\nso_tep=&lt;remaining file count&gt;\ntep=&lt;file 1&gt;\ntep=&lt;file 2&gt;</pre><p>Example: <code>./bai.sh -v -o kq.txt don-hang-1.log \"don hang 2.log\"</code> prints:</p><pre>verbose=1 out=kq.txt\nso_tep=2\ntep=don-hang-1.log\ntep=don hang 2.log</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn viết cửa trước nhận cờ ngắn (short flags) bằng lệnh dựng sẵn <code>getopts</code> cho công cụ lọc log đơn hàng.<br><br>Tạo tệp <code>bai.sh</code> và cấp quyền thực thi (<code>chmod +x bai.sh</code>) nhận các cờ sau:<br>- <code>-v</code>: bật chế độ chi tiết (<code>verbose=1</code>, mặc định <code>0</code>).<br>- <code>-o &lt;tep&gt;</code>: đặt tên tệp xuất (<code>out=&lt;tep&gt;</code>, mặc định <code>stdout</code>).<br>- Dùng chế độ báo lỗi im lặng (dấu <code>:</code> ở đầu chuỗi đặc tả của <code>getopts</code>):<br>  - Gặp cờ không hợp lệ: tự in thông báo lỗi có chứa tên cờ (ví dụ <code>-z</code>) ra <code>stderr</code> và thoát mã <code>2</code>.<br>  - Gặp <code>-o</code> nhưng thiếu giá trị: tự in thông báo lỗi có chứa <code>-o</code> ra <code>stderr</code> và thoát mã <code>2</code>.<br>- Sau vòng <code>getopts</code>, loại bỏ hết các cờ đã đọc bằng <code>shift $((OPTIND - 1))</code>, giữ lại các tệp log phía sau (kể cả tên có dấu cách).<br><br>In ra <code>stdout</code> đúng định dạng:</p><pre>verbose=&lt;0 hoặc 1&gt; out=&lt;giá trị out&gt;\nso_tep=&lt;số tệp còn lại&gt;\ntep=&lt;tên tệp 1&gt;\ntep=&lt;tên tệp 2&gt;</pre><p>Ví dụ khi chạy <code>./bai.sh -v -o kq.txt don-hang-1.log \"don hang 2.log\"</code>:</p><pre>verbose=1 out=kq.txt\nso_tep=2\ntep=don-hang-1.log\ntep=don hang 2.log</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use getopts with a required argument for -o.|||Chuỗi đặc tả là `\":vo:\"`: dấu `:` đầu tiên bật chế độ im lặng, dấu `:` sau `o` báo `-o` cần giá trị trong `$OPTARG`.",
+        "Read OPTARG and shift by OPTIND minus one.|||Đừng quên `shift $((OPTIND - 1))` sau vòng `while getopts`. Nếu dùng `set -u` trên macOS (bash 3.2), kiểm `if [[ $# -gt 0 ]]; then` trước khi lặp `for f in \"$@\"`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-72-parse-short-flags-with-getopts-for-a.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '2026-05-01 DH001 OK\\n' > don-hang-1.log\nprintf '2026-05-01 DH002 FAIL\\n' > \"don hang 2.log\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-72-parse-short-flags-with-getopts-for-a.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [[ ! -f bai.sh ]]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\nif [[ ! -x bai.sh ]]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (hãy chạy chmod +x bai.sh).\"\n  exit 1\nfi\n\nmkdir -p .kiem_tmp\ntrap 'rm -rf .kiem_tmp' EXIT\n\n./bai.sh -v -o kq.txt don-hang-1.log \"don hang 2.log\" > .kiem_tmp/out1 2> .kiem_tmp/err1\nrc1=$?\ncat <<'EOF' > .kiem_tmp/exp1\nverbose=1 out=kq.txt\nso_tep=2\ntep=don-hang-1.log\ntep=don hang 2.log\nEOF\nif [[ $rc1 -ne 0 ]] || ! diff -u .kiem_tmp/exp1 .kiem_tmp/out1 >/dev/null 2>&1; then\n  echo \"Phân tích -v, -o hoặc bỏ cờ bằng shift chưa đúng.\"\n  err=1\nfi\n\n./bai.sh -vo bao-cao.txt don-hang-1.log > .kiem_tmp/out2 2> .kiem_tmp/err2\nrc2=$?\ncat <<'EOF' > .kiem_tmp/exp2\nverbose=1 out=bao-cao.txt\nso_tep=1\ntep=don-hang-1.log\nEOF\n./bai.sh don-hang-1.log > .kiem_tmp/out3 2> .kiem_tmp/err3\nrc3=$?\ncat <<'EOF' > .kiem_tmp/exp3\nverbose=0 out=stdout\nso_tep=1\ntep=don-hang-1.log\nEOF\nif [[ $rc2 -ne 0 ]] || ! diff -u .kiem_tmp/exp2 .kiem_tmp/out2 >/dev/null 2>&1 || [[ $rc3 -ne 0 ]] || ! diff -u .kiem_tmp/exp3 .kiem_tmp/out3 >/dev/null 2>&1; then\n  echo \"Chưa xử lý đúng giá trị mặc định hoặc gộp cờ -vo.\"\n  err=1\nfi\n\n./bai.sh -z don-hang-1.log > .kiem_tmp/out4 2> .kiem_tmp/err4\nrc4=$?\nif [[ $rc4 -ne 2 ]] || ! grep -q -e '-z' .kiem_tmp/err4 || grep -qiE 'illegal option|invalid option' .kiem_tmp/err4; then\n  echo \"Cờ lạ (-z) phải dùng chế độ im lặng của getopts, tự in lỗi chứa -z ra stderr và thoát 2.\"\n  err=1\nfi\n\n./bai.sh -o > .kiem_tmp/out5 2> .kiem_tmp/err5\nrc5=$?\nif [[ $rc5 -ne 2 ]] || ! grep -q -e '-o' .kiem_tmp/err5; then\n  echo \"Cờ -o thiếu giá trị phải in lỗi nêu rõ -o ra stderr và thoát 2.\"\n  err=1\nfi\n\nexit $err\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nverbose=0\nout=\"stdout\"\n\n# Dấu : ở đầu chuỗi bật chế độ im lặng; o: nghĩa là -o nhận giá trị vào $OPTARG\nwhile getopts \":vo:\" opt; do\n  case $opt in\n    v) verbose=1 ;;\n    o) out=$OPTARG ;;\n    \\?) echo \"Tuỳ chọn không rõ: -$OPTARG\" >&2; exit 2 ;;\n    :)  echo \"Tuỳ chọn -$OPTARG cần một giá trị\" >&2; exit 2 ;;\n  esac\ndone\n# Bỏ toàn bộ cờ đã xử lý để \"$@\" chỉ còn các tệp log\nshift $((OPTIND - 1))\n\necho \"verbose=$verbose out=$out\"\necho \"so_tep=$#\"\nif [[ $# -gt 0 ]]; then\n  for f in \"$@\"; do\n    echo \"tep=$f\"\n  done\nfi\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The parser handles grouped flags and reports missing values. Shifting leaves only operands.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nverbose=0\nout=\"stdout\"\n\nwhile getopts \":vo:\" opt; do\n  case $opt in\n    v) verbose=1 ;;\n    o) out=$OPTARG ;;\n    \\?) echo \"Tuỳ chọn không rõ: -$OPTARG\" &gt;&amp;2; exit 2 ;;\n    :)  echo \"Tuỳ chọn -$OPTARG cần một giá trị\" &gt;&amp;2; exit 2 ;;\n  esac\ndone\nshift $((OPTIND - 1))\n\necho \"verbose=$verbose out=$out\"\necho \"so_tep=$#\"\nif [[ $# -gt 0 ]]; then\n  for f in \"$@\"; do\n    echo \"tep=$f\"\n  done\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p><code>getopts \":vo:\"</code> tự hỗ trợ gộp cờ <code>-vo</code> và chuyển lỗi sang nhánh <code>\\?</code> (cờ lạ) và <code>:</code> (thiếu giá trị). Lệnh <code>shift $((OPTIND - 1))</code> là bắt buộc — nếu quên, các cờ <code>-v</code>, <code>-o</code> và <code>kq.txt</code> vẫn còn nằm trong <code>\"$@\"</code> như tên tệp đầu vào.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nverbose=0\nout=\"stdout\"\n\n# Dấu : ở đầu chuỗi bật chế độ im lặng; o: nghĩa là -o nhận giá trị vào $OPTARG\nwhile getopts \":vo:\" opt; do\n  case $opt in\n    v) verbose=1 ;;\n    o) out=$OPTARG ;;\n    \\?) echo \"Tuỳ chọn không rõ: -$OPTARG\" &gt;&amp;2; exit 2 ;;\n    :)  echo \"Tuỳ chọn -$OPTARG cần một giá trị\" &gt;&amp;2; exit 2 ;;\n  esac\ndone\n# Bỏ toàn bộ cờ đã xử lý để \"$@\" chỉ còn các tệp log\nshift $((OPTIND - 1))\n\necho \"verbose=$verbose out=$out\"\necho \"so_tep=$#\"\nif [[ $# -gt 0 ]]; then\n  for f in \"$@\"; do\n    echo \"tep=$f\"\n  done\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 7.2 Ending long-option parsing",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "set",
+        "shift",
+        "echo",
+        "parameter expansion"
+      ],
+      "prerequisites": [
+        "lnx-7-2-tham-so-kiem-tra"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>set -- --tag=v2 -- --tag=v9 -x; tag=latest\nwhile [[ $# -gt 0 ]]; do\n  case $1 in --tag=*) tag=${1#*=}; shift;; --) shift; break;; *) break;; esac\ndone\necho \"tag=$tag con=$#:$1\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>set -- --tag=v2 -- --tag=v9 -x; tag=latest\nwhile [[ $# -gt 0 ]]; do\n  case $1 in --tag=*) tag=${1#*=}; shift;; --) shift; break;; *) break;; esac\ndone\necho \"tag=$tag con=$#:$1\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 7.2 Ending long-option parsing\n\nAnswer in the answer panel (no code needed).\n\n1. What does this long-option and -- loop print?Đoạn lệnh phân tích cờ dài và dấu -- sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\ntag=v2 con=2:--tag=v9\n\nThe parser stops at the terminator. The later tag-looking argument remains an operand.\n\nLượt đầu khớp `--tag=*`, `${1#*=}` lấy phần sau dấu `=` là `v2` rồi `shift`. Lượt hai gặp `--` nên `shift` bỏ chính dấu `--` đi và `break` thoát vòng lặp. Nhờ đó `--tag=v9` và `-x` không bị hiểu là cờ nữa, còn 2 tham số với `$1` là `--tag=v9`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>tag=v2 con=2:--tag=v9</pre><p>The parser stops at the terminator. The later tag-looking argument remains an operand.</p>",
+      "solutionExplanationHtmlVi": "<pre>tag=v2 con=2:--tag=v9</pre><p>Lượt đầu khớp <code>--tag=*</code>, <code>${1#*=}</code> lấy phần sau dấu <code>=</code> là <code>v2</code> rồi <code>shift</code>. Lượt hai gặp <code>--</code> nên <code>shift</code> bỏ chính dấu <code>--</code> đi và <code>break</code> thoát vòng lặp. Nhờ đó <code>--tag=v9</code> và <code>-x</code> không bị hiểu là cờ nữa, còn 2 tham số với <code>$1</code> là <code>--tag=v9</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this long-option and <code>--</code> loop print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh phân tích cờ dài và dấu <code>--</code> sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>tag=v2 con=3:--</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>tag=--tag con=2:--tag=v9</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>tag=v2 con=2:--tag=v9</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>tag=v9 con=1:-x</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The parser stops at the terminator. The later tag-looking argument remains an operand.</p><p><i>VI: Lượt đầu khớp <code>--tag=*</code>, <code>${1#*=}</code> lấy phần sau dấu <code>=</code> là <code>v2</code> rồi <code>shift</code>. Lượt hai gặp <code>--</code> nên <code>shift</code> bỏ chính dấu <code>--</code> đi và <code>break</code> thoát vòng lặp. Nhờ đó <code>--tag=v9</code> và <code>-x</code> không bị hiểu là cờ nữa, còn 2 tham số với <code>$1</code> là <code>--tag=v9</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 7.2 Parse long options, -- terminator, and usage() for LabFlow",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "basename"
+      ],
+      "prerequisites": [
+        "lnx-7-2-tham-so-kiem-tra"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow project team wants their release tool to accept both short and long options, support the <code>--</code> end-of-options marker for dash-prefixed filenames (such as <code>-draft.txt</code>), and include a clear <code>usage()</code> function.<br><br>Create an executable script <code>bai.sh</code> (<code>chmod +x bai.sh</code>) with syntax:</p><pre>./bai.sh [options] &lt;env&gt; [-- &lt;files&gt;...]</pre><p>Requirements:<br>- Use a <code>while [[ $# -gt 0 ]]</code> + <code>case $1 in</code> loop supporting:<br>  - <code>-h</code> or <code>--help</code>: call <code>usage()</code> to print help to <code>stdout</code> and exit <code>0</code>. Use an unquoted heredoc (so the script name expands automatically); output must contain <code>bai.sh</code>, <code>--tag</code>, <code>--dry-run</code>, and a <code>Ví dụ</code> (or <code>Example</code>) section.<br>  - <code>-n</code> or <code>--dry-run</code>: set <code>dry_run=1</code> (default <code>0</code>).<br>  - <code>-t &lt;TAG&gt;</code>, <code>--tag &lt;TAG&gt;</code>, or <code>--tag=&lt;TAG&gt;</code>: set <code>tag</code> (default <code>latest</code>). If <code>-t</code> or <code>--tag</code> is missing its value, print an error mentioning <code>tag</code> to <code>stderr</code> and exit non-zero.<br>  - <code>--</code>: stop parsing options (<code>shift; break</code>); everything after <code>--</code> is kept as file arguments even if it starts with <code>-</code>.<br>  - Any unknown <code>-*</code> option: print an error naming that option to <code>stderr</code> and exit <code>2</code>.<br>  - Positional argument before <code>--</code>: assign to <code>env</code> (required; if missing, print an error to <code>stderr</code>, print nothing to <code>stdout</code>, and exit non-zero).<br>- On success, print to <code>stdout</code>:</p><pre>env=&lt;env&gt; tag=&lt;tag&gt; dry_run=&lt;0 or 1&gt;\nso_tep=&lt;count of files after --&gt;\ntep=[&lt;file 1&gt;]\ntep=[&lt;file 2&gt;]</pre><p>Example: <code>./bai.sh -t v2 staging -- -draft.txt \"bao cao.txt\"</code> prints:</p><pre>env=staging tag=v2 dry_run=0\nso_tep=2\ntep=[-draft.txt]\ntep=[bao cao.txt]</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm đồ án LabFlow muốn công cụ phát hành chấp nhận cả cờ ngắn lẫn cờ dài (long options), hỗ trợ dấu kết thúc cờ <code>--</code> để truyền tệp bắt đầu bằng dấu gạch ngang (như <code>-draft.txt</code>), và có hàm <code>usage()</code> rõ ràng.<br><br>Tạo tệp <code>bai.sh</code> và cấp quyền thực thi (<code>chmod +x bai.sh</code>) theo cú pháp:</p><pre>./bai.sh [tùy chọn] &lt;môi_trường&gt; [-- &lt;tệp&gt;...]</pre><p>Yêu cầu:<br>- Dùng vòng <code>while [[ $# -gt 0 ]]</code> kết hợp <code>case $1 in</code> để nhận:<br>  - <code>-h</code> hoặc <code>--help</code>: gọi hàm <code>usage</code> in hướng dẫn ra <code>stdout</code> rồi thoát <code>0</code>. Nội dung hướng dẫn dùng heredoc không bọc nháy (để tự chèn tên script), phải có <code>bai.sh</code>, <code>--tag</code>, <code>--dry-run</code>, và mục <code>Ví dụ</code> (hoặc <code>Example</code>).<br>  - <code>-n</code> hoặc <code>--dry-run</code>: đặt <code>dry_run=1</code> (mặc định <code>0</code>).<br>  - <code>-t &lt;TAG&gt;</code>, <code>--tag &lt;TAG&gt;</code>, hoặc <code>--tag=&lt;TAG&gt;</code>: đặt <code>tag</code> (mặc định <code>latest</code>). Nếu <code>-t</code> hoặc <code>--tag</code> thiếu giá trị, in lỗi có chữ <code>tag</code> ra <code>stderr</code> và thoát khác <code>0</code>.<br>  - <code>--</code>: dừng đọc cờ (<code>shift; break</code>); mọi thứ sau <code>--</code> là danh sách tệp, kể cả tên bắt đầu bằng <code>-</code>.<br>  - Bất kỳ cờ lạ nào bắt đầu bằng <code>-</code>: in lỗi có chứa tên cờ đó ra <code>stderr</code> và thoát mã <code>2</code>.<br>  - Tham số không bắt đầu bằng <code>-</code> trước <code>--</code>: gán làm <code>env</code> (bắt buộc phải có; nếu thiếu <code>env</code>, in lỗi ra <code>stderr</code> và thoát khác <code>0</code>, không in gì ra <code>stdout</code>).<br>- Khi hợp lệ, in ra <code>stdout</code> đúng định dạng:</p><pre>env=&lt;env&gt; tag=&lt;tag&gt; dry_run=&lt;0 hoặc 1&gt;\nso_tep=&lt;số tệp sau --&gt;\ntep=[&lt;tệp 1&gt;]\ntep=[&lt;tệp 2&gt;]</pre><p>Ví dụ khi chạy <code>./bai.sh -t v2 staging -- -draft.txt \"bao cao.txt\"</code>:</p><pre>env=staging tag=v2 dry_run=0\nso_tep=2\ntep=[-draft.txt]\ntep=[bao cao.txt]</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use case to recognize long options.|||Với dạng `--tag=v1.4`, tách giá trị bằng khai triển tham số `tag=${1#*=}` rồi `shift`. Với dạng `-t v2`, dùng `tag=${2:?--tag cần giá trị}; shift 2`.",
+        "Stop at -- and report invalid options through usage.|||Nhánh `--)` phải đặt TRƯỚC nhánh `-*)`, chạy `shift; break` để dừng vòng lặp và giữ lại các tệp đứng sau `--` trong `\"$@\"`. Khi `$#` bằng 0 trên macOS bash 3.2 với `set -u`, hãy kiểm `if [[ $# -gt 0 ]]; then` trước `for f in \"$@\"`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-72-parse-long-options-terminator-and-us.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf 'ghi chu nhap\\n' > ./-draft.txt\nprintf 'bao cao nhom LabFlow\\n' > \"bao cao.txt\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-72-parse-long-options-terminator-and-us.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [[ ! -f bai.sh ]]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\nif [[ ! -x bai.sh ]]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (hãy chạy chmod +x bai.sh).\"\n  exit 1\nfi\n\nmkdir -p .kiem_tmp\ntrap 'rm -rf .kiem_tmp' EXIT\n\n./bai.sh --tag=v1.4 -n production > .kiem_tmp/out1 2> .kiem_tmp/err1\nrc1=$?\ncat <<'EOF' > .kiem_tmp/exp1\nenv=production tag=v1.4 dry_run=1\nso_tep=0\nEOF\nif [[ $rc1 -ne 0 ]] || ! diff -u .kiem_tmp/exp1 .kiem_tmp/out1 >/dev/null 2>&1; then\n  echo \"Chưa xử lý đúng dạng --tag=... và -n.\"\n  err=1\nfi\n\n./bai.sh -t v2 staging -- -draft.txt \"bao cao.txt\" > .kiem_tmp/out2 2> .kiem_tmp/err2\nrc2=$?\ncat <<'EOF' > .kiem_tmp/exp2\nenv=staging tag=v2 dry_run=0\nso_tep=2\ntep=[-draft.txt]\ntep=[bao cao.txt]\nEOF\nif [[ $rc2 -ne 0 ]] || ! diff -u .kiem_tmp/exp2 .kiem_tmp/out2 >/dev/null 2>&1; then\n  echo \"Chưa xử lý đúng dấu -- để giữ tệp bắt đầu bằng dấu gạch ngang hoặc có dấu cách.\"\n  err=1\nfi\n\n./bai.sh --help > .kiem_tmp/out3 2> .kiem_tmp/err3\nrc3=$?\nif [[ $rc3 -ne 0 ]] || ! grep -q 'bai\\.sh' .kiem_tmp/out3 || ! grep -q -e '--tag' .kiem_tmp/out3 || ! grep -q -e '--dry-run' .kiem_tmp/out3 || ! grep -qiE 'ví dụ|example' .kiem_tmp/out3; then\n  echo \"Cờ --help phải thoát 0 và in đủ tên script, --tag, --dry-run cùng mục Ví dụ ra stdout.\"\n  err=1\nfi\n\n./bai.sh --force staging > .kiem_tmp/out4 2> .kiem_tmp/err4\nrc4=$?\nif [[ $rc4 -ne 2 ]] || ! grep -q -e '--force' .kiem_tmp/err4; then\n  echo \"Cờ lạ (--force) phải in lỗi có tên cờ ra stderr và thoát mã 2.\"\n  err=1\nfi\n\n./bai.sh --tag > .kiem_tmp/out5 2> .kiem_tmp/err5\nrc5=$?\nif [[ $rc5 -eq 0 ]] || ! grep -qi 'tag' .kiem_tmp/err5; then\n  echo \"Cờ --tag thiếu giá trị phải thoát khác 0 và báo lỗi có chữ tag ra stderr.\"\n  err=1\nfi\n\n./bai.sh --tag v1 > .kiem_tmp/out6 2> .kiem_tmp/err6\nrc6=$?\nif [[ $rc6 -eq 0 ]] || [[ -s .kiem_tmp/out6 ]] || [[ ! -s .kiem_tmp/err6 ]]; then\n  echo \"Thiếu môi trường phải thoát khác 0, in lỗi ra stderr và không in ra stdout.\"\n  err=1\nfi\n\nexit $err\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nSCRIPT_NAME=$(basename \"$0\")\n\n# Heredoc không bọc nháy để ${SCRIPT_NAME} tự khai triển theo tên gọi thật\nusage() {\n  cat <<USAGE\n${SCRIPT_NAME} — chuẩn bị phát hành LabFlow\n\nCách dùng:\n  ${SCRIPT_NAME} [tùy chọn] <môi_trường> [-- <tệp>...]\n\nTùy chọn:\n  -t, --tag TAG    nhãn phiên bản (mặc định: latest)\n  -n, --dry-run    chạy thử, không thay đổi gì\n  -h, --help       hiển thị hướng dẫn này\n\nVí dụ:\n  ${SCRIPT_NAME} --tag=v1.4 -n production\n  ${SCRIPT_NAME} -t v2 staging -- -draft.txt\nUSAGE\n}\n\ndry_run=0\nenv=\"\"\ntag=\"latest\"\n\nwhile [[ $# -gt 0 ]]; do\n  case $1 in\n    -h|--help)    usage; exit 0 ;;\n    -n|--dry-run) dry_run=1; shift ;;\n    -t|--tag)     tag=${2:?--tag cần giá trị}; shift 2 ;;\n    --tag=*)      tag=${1#*=}; shift ;;\n    --)           shift; break ;;\n    -*)           echo \"Tuỳ chọn không rõ: $1\" >&2; exit 2 ;;\n    *)            env=$1; shift ;;\n  esac\ndone\n\necho \"env=${env:?thiếu môi trường} tag=$tag dry_run=$dry_run\"\necho \"so_tep=$#\"\nif [[ $# -gt 0 ]]; then\n  for f in \"$@\"; do\n    echo \"tep=[$f]\"\n  done\nfi\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The terminator separates switches from positional arguments, including names starting with a dash.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nSCRIPT_NAME=$(basename \"$0\")\n\nusage() {\n  cat &lt;&lt;USAGE\n${SCRIPT_NAME} — chuẩn bị phát hành LabFlow\n\nCách dùng:\n  ${SCRIPT_NAME} [tùy chọn] &lt;môi_trường&gt; [-- &lt;tệp&gt;...]\n\nTùy chọn:\n  -t, --tag TAG    nhãn phiên bản (mặc định: latest)\n  -n, --dry-run    chạy thử, không thay đổi gì\n  -h, --help       hiển thị hướng dẫn này\n\nVí dụ:\n  ${SCRIPT_NAME} --tag=v1.4 -n production\n  ${SCRIPT_NAME} -t v2 staging -- -draft.txt\nUSAGE\n}\n\ndry_run=0\nenv=\"\"\ntag=\"latest\"\n\nwhile [[ $# -gt 0 ]]; do\n  case $1 in\n    -h|--help)    usage; exit 0 ;;\n    -n|--dry-run) dry_run=1; shift ;;\n    -t|--tag)     tag=${2:?--tag cần giá trị}; shift 2 ;;\n    --tag=*)      tag=${1#*=}; shift ;;\n    --)           shift; break ;;\n    -*)           echo \"Tuỳ chọn không rõ: $1\" &gt;&amp;2; exit 2 ;;\n    *)            env=$1; shift ;;\n  esac\ndone\n\necho \"env=${env:?thiếu môi trường} tag=$tag dry_run=$dry_run\"\necho \"so_tep=$#\"\nif [[ $# -gt 0 ]]; then\n  for f in \"$@\"; do\n    echo \"tep=[$f]\"\n  done\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Vòng <code>while/case</code> xử lý được cả cờ dài (<code>--tag=v1.4</code>, <code>--dry-run</code>) lẫn dấu <code>--</code>. Đặt nhánh <code>--)</code> trước <code>-*)</code> giúp kết thúc phần cờ để các tên tệp như <code>-draft.txt</code> không bị hiểu nhầm là cờ lạ. Khai triển <code>${2:?--tag cần giá trị}</code> kiểm tra thiếu giá trị ngay trên một dòng mà không cần viết thêm <code>if</code>.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nSCRIPT_NAME=$(basename \"$0\")\n\n# Heredoc không bọc nháy để ${SCRIPT_NAME} tự khai triển theo tên gọi thật\nusage() {\n  cat &lt;&lt;USAGE\n${SCRIPT_NAME} — chuẩn bị phát hành LabFlow\n\nCách dùng:\n  ${SCRIPT_NAME} [tùy chọn] &lt;môi_trường&gt; [-- &lt;tệp&gt;...]\n\nTùy chọn:\n  -t, --tag TAG    nhãn phiên bản (mặc định: latest)\n  -n, --dry-run    chạy thử, không thay đổi gì\n  -h, --help       hiển thị hướng dẫn này\n\nVí dụ:\n  ${SCRIPT_NAME} --tag=v1.4 -n production\n  ${SCRIPT_NAME} -t v2 staging -- -draft.txt\nUSAGE\n}\n\ndry_run=0\nenv=\"\"\ntag=\"latest\"\n\nwhile [[ $# -gt 0 ]]; do\n  case $1 in\n    -h|--help)    usage; exit 0 ;;\n    -n|--dry-run) dry_run=1; shift ;;\n    -t|--tag)     tag=${2:?--tag cần giá trị}; shift 2 ;;\n    --tag=*)      tag=${1#*=}; shift ;;\n    --)           shift; break ;;\n    -*)           echo \"Tuỳ chọn không rõ: $1\" &gt;&amp;2; exit 2 ;;\n    *)            env=$1; shift ;;\n  esac\ndone\n\necho \"env=${env:?thiếu môi trường} tag=$tag dry_run=$dry_run\"\necho \"so_tep=$#\"\nif [[ $# -gt 0 ]]; then\n  for f in \"$@\"; do\n    echo \"tep=[$f]\"\n  done\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 7.2 Validate web server config values before writing a file",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-7-2-tham-so-kiem-tra"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A web server configuration generator must validate all inputs (Stage 2: Validate values) BEFORE creating <code>cau-hinh.conf</code>. If any value is invalid, the script must abort without creating <code>cau-hinh.conf</code>.<br><br>Create an executable script <code>bai.sh</code> (<code>chmod +x bai.sh</code>) taking exactly 4 positional arguments:</p><pre>./bai.sh &lt;env&gt; &lt;port&gt; &lt;tag&gt; &lt;thu_muc_web&gt;</pre><p>Validation rules:<br>- If argument count is not <code>4</code>: print an error to <code>stderr</code> and exit <code>2</code>.<br>- <code>env</code>: must be <code>staging</code> or <code>production</code> (using <code>case</code>). On failure, print an error containing <code>env</code> to <code>stderr</code> and exit <code>2</code>.<br>- <code>port</code>: must match <code>^[0-9]+$</code> and be between <code>1</code> and <code>65535</code> inclusive. On failure, print an error containing <code>port</code> to <code>stderr</code> and exit <code>2</code>.<br>- <code>tag</code>: must match <code>^v[0-9]+\\.[0-9]+\\.[0-9]+$</code> (e.g. <code>v1.4.2</code>). On failure, print an error containing <code>tag</code> to <code>stderr</code> and exit <code>2</code>.<br>- <code>thu_muc_web</code>: must be non-empty, must not contain <code>..</code>, and must not start with <code>/</code>. On failure, print an error containing <code>thu_muc_web</code> to <code>stderr</code> and exit <code>2</code>.<br><br>Only when all 4 checks pass, write <code>cau-hinh.conf</code> with exactly 4 lines:</p><pre>ENV=&lt;env&gt;\nPORT=&lt;port&gt;\nTAG=&lt;tag&gt;\nWEB_DIR=&lt;thu_muc_web&gt;</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Một script sinh cấu hình máy chủ web cần kiểm tra toàn bộ đầu vào (Stage 2: Validate values) TRƯỚC KHI tạo tệp <code>cau-hinh.conf</code>. Nếu bất kỳ giá trị nào sai, script phải từ chối chạy và không để lại tệp <code>cau-hinh.conf</code>.<br><br>Tạo tệp <code>bai.sh</code> và cấp quyền thực thi (<code>chmod +x bai.sh</code>) nhận đúng 4 tham số vị trí:</p><pre>./bai.sh &lt;env&gt; &lt;port&gt; &lt;tag&gt; &lt;thu_muc_web&gt;</pre><p>Luật kiểm tra:<br>- Nếu không đúng <code>4</code> tham số: in lỗi ra <code>stderr</code> và thoát mã <code>2</code>.<br>- <code>env</code>: chỉ được là <code>staging</code> hoặc <code>production</code> (dùng <code>case</code>). Nếu sai, in lỗi có chữ <code>env</code> ra <code>stderr</code> và thoát <code>2</code>.<br>- <code>port</code>: chỉ gồm chữ số (<code>^[0-9]+$</code>) và nằm trong khoảng <code>1</code> đến <code>65535</code>. Nếu sai, in lỗi có chữ <code>port</code> ra <code>stderr</code> và thoát <code>2</code>.<br>- <code>tag</code>: phải khớp mẫu phiên bản <code>^v[0-9]+\\.[0-9]+\\.[0-9]+$</code> (ví dụ <code>v1.4.2</code>). Nếu sai, in lỗi có chữ <code>tag</code> ra <code>stderr</code> và thoát <code>2</code>.<br>- <code>thu_muc_web</code>: không được rỗng, không được chứa <code>..</code>, và không được bắt đầu bằng <code>/</code>. Nếu sai, in lỗi có chữ <code>thu_muc_web</code> ra <code>stderr</code> và thoát <code>2</code>.<br><br>Chỉ khi cả 4 giá trị hợp lệ, mới tạo tệp <code>cau-hinh.conf</code> gồm đúng 4 dòng:</p><pre>ENV=&lt;env&gt;\nPORT=&lt;port&gt;\nTAG=&lt;tag&gt;\nWEB_DIR=&lt;thu_muc_web&gt;</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check the number of fields first.|||Dùng `[[ $port =~ ^[0-9]+$ ]]` rồi kiểm khoảng bằng `(( 10#$port >= 1 && 10#$port <= 65535 ))` (tiền tố `10#` tránh lỗi số bát phân nếu người dùng nhập `08`).",
+        "Validate every value before opening the output file.|||Kiểm đường dẫn an toàn bằng `case $web_dir in *..*|/*) ... ;; esac` và kiểm `[[ -z $web_dir ]]` cho chuỗi rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-72-validate-web-server-config-values-be.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p \"web/site 1\"\nprintf '<h1>May chu web</h1>\\n' > \"web/site 1/index.html\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-72-validate-web-server-config-values-be.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [[ ! -f bai.sh ]]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\nif [[ ! -x bai.sh ]]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (hãy chạy chmod +x bai.sh).\"\n  exit 1\nfi\n\nmkdir -p .kiem_tmp\ntrap 'rm -rf .kiem_tmp' EXIT\n\n# Ca hợp lệ (có dấu cách trong thu_muc_web)\nmkdir -p .kiem_tmp/t1\n(cd .kiem_tmp/t1 && ../../bai.sh production 8080 v1.4.2 \"web/site 1\") > .kiem_tmp/out1 2> .kiem_tmp/err1\nrc1=$?\ncat <<'EOF' > .kiem_tmp/exp1\nENV=production\nPORT=8080\nTAG=v1.4.2\nWEB_DIR=web/site 1\nEOF\nif [[ $rc1 -ne 0 ]] || [[ ! -f .kiem_tmp/t1/cau-hinh.conf ]] || ! diff -u .kiem_tmp/exp1 .kiem_tmp/t1/cau-hinh.conf >/dev/null 2>&1; then\n  echo \"Đầu vào hợp lệ phải thoát 0 và ghi đúng 4 dòng vào cau-hinh.conf.\"\n  err=1\nfi\n\n# Ca sai env\nmkdir -p .kiem_tmp/t2\n(cd .kiem_tmp/t2 && ../../bai.sh dev 8080 v1.0.0 web) >/dev/null 2> .kiem_tmp/err2\nrc2=$?\nif [[ $rc2 -ne 2 ]] || [[ -e .kiem_tmp/t2/cau-hinh.conf ]] || ! grep -qi 'env' .kiem_tmp/err2; then\n  echo \"env không hợp lệ phải thoát 2, nêu tên env ra stderr và không tạo cau-hinh.conf.\"\n  err=1\nfi\n\n# Ca sai port (chữ, 0, quá 65535)\nport_ok=1\nfor bad_port in abc 0 65536; do\n  d=\".kiem_tmp/tp_$bad_port\"\n  mkdir -p \"$d\"\n  (cd \"$d\" && ../../bai.sh staging \"$bad_port\" v1.0.0 web) >/dev/null 2> \"$d/err\"\n  rc=$?\n  if [[ $rc -ne 2 ]] || [[ -e \"$d/cau-hinh.conf\" ]] || ! grep -qi 'port' \"$d/err\"; then\n    port_ok=0\n  fi\ndone\nif [[ $port_ok -ne 1 ]]; then\n  echo \"port sai định dạng hoặc ngoài khoảng 1..65535 phải thoát 2, nêu port ra stderr và không tạo tệp.\"\n  err=1\nfi\n\n# Ca sai tag\ntag_ok=1\nfor bad_tag in 1.0.0 v1.2 v1.2.a; do\n  d=\".kiem_tmp/tt_$bad_tag\"\n  mkdir -p \"$d\"\n  (cd \"$d\" && ../../bai.sh staging 8080 \"$bad_tag\" web) >/dev/null 2> \"$d/err\"\n  rc=$?\n  if [[ $rc -ne 2 ]] || [[ -e \"$d/cau-hinh.conf\" ]] || ! grep -qi 'tag' \"$d/err\"; then\n    tag_ok=0\n  fi\ndone\nif [[ $tag_ok -ne 1 ]]; then\n  echo \"tag sai mẫu vX.Y.Z phải thoát 2, nêu tag ra stderr và không tạo tệp.\"\n  err=1\nfi\n\n# Ca thu_muc_web không an toàn (chứa .., bắt đầu bằng /, rỗng)\npath_ok=1\ni=0\nfor bad_path in \"../../etc\" \"/var/www\" \"\"; do\n  i=$((i + 1))\n  d=\".kiem_tmp/tw_$i\"\n  mkdir -p \"$d\"\n  (cd \"$d\" && ../../bai.sh staging 8080 v1.0.0 \"$bad_path\") >/dev/null 2> \"$d/err\"\n  rc=$?\n  if [[ $rc -ne 2 ]] || [[ -e \"$d/cau-hinh.conf\" ]] || ! grep -qi 'thu_muc_web' \"$d/err\"; then\n    path_ok=0\n  fi\ndone\nif [[ $path_ok -ne 1 ]]; then\n  echo \"thu_muc_web rỗng, chứa .. hoặc bắt đầu bằng / phải thoát 2, nêu thu_muc_web ra stderr và không tạo tệp.\"\n  err=1\nfi\n\n# Ca thiếu tham số\nmkdir -p .kiem_tmp/t_miss\n(cd .kiem_tmp/t_miss && ../../bai.sh staging 8080) >/dev/null 2> .kiem_tmp/err_miss\nrc_miss=$?\nif [[ $rc_miss -ne 2 ]] || [[ -e .kiem_tmp/t_miss/cau-hinh.conf ]] || [[ ! -s .kiem_tmp/err_miss ]]; then\n  echo \"Thiếu tham số phải thoát 2, in lỗi ra stderr và không tạo tệp.\"\n  err=1\nfi\n\nexit $err\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\ndie_usage() {\n  echo \"Lỗi: $*\" >&2\n  exit 2\n}\n\n# Phải nhận đúng 4 tham số vị trí\nif [[ $# -ne 4 ]]; then\n  die_usage \"cần đúng 4 tham số: <env> <port> <tag> <thu_muc_web>\"\nfi\n\nenv=$1\nport=$2\ntag=$3\nweb_dir=$4\n\n# 1. Tập giá trị cho phép của env\ncase $env in\n  staging|production) ;;\n  *) die_usage \"env phải là staging hoặc production, nhận được: $env\" ;;\nesac\n\n# 2. Port phải là số trong khoảng 1..65535\n[[ $port =~ ^[0-9]+$ ]] || die_usage \"port phải là số nguyên dương: $port\"\n(( 10#$port >= 1 && 10#$port <= 65535 )) || die_usage \"port ngoài khoảng 1..65535: $port\"\n\n# 3. Tag đúng định dạng vX.Y.Z\n[[ $tag =~ ^v[0-9]+\\.[0-9]+\\.[0-9]+$ ]] || die_usage \"tag phải có dạng vX.Y.Z: $tag\"\n\n# 4. Đường dẫn an toàn, không rỗng, không chứa .. và không bắt đầu bằng /\nif [[ -z $web_dir ]]; then\n  die_usage \"thu_muc_web không được rỗng\"\nfi\ncase $web_dir in\n  *..*|/*) die_usage \"thu_muc_web không an toàn: $web_dir\" ;;\nesac\n\n# Chỉ tạo tệp cấu hình sau khi mọi kiểm tra đều đạt\ncat <<CONF > cau-hinh.conf\nENV=$env\nPORT=$port\nTAG=$tag\nWEB_DIR=$web_dir\nCONF\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Rejecting bad inputs before redirection protects the previous configuration.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\ndie_usage() {\n  echo \"Lỗi: $*\" &gt;&amp;2\n  exit 2\n}\n\nif [[ $# -ne 4 ]]; then\n  die_usage \"cần đúng 4 tham số: &lt;env&gt; &lt;port&gt; &lt;tag&gt; &lt;thu_muc_web&gt;\"\nfi\n\nenv=$1\nport=$2\ntag=$3\nweb_dir=$4\n\ncase $env in\n  staging|production) ;;\n  *) die_usage \"env phải là staging hoặc production, nhận được: $env\" ;;\nesac\n\n[[ $port =~ ^[0-9]+$ ]] || die_usage \"port phải là số nguyên dương: $port\"\n(( 10#$port &gt;= 1 &amp;&amp; 10#$port &lt;= 65535 )) || die_usage \"port ngoài khoảng 1..65535: $port\"\n\n[[ $tag =~ ^v[0-9]+\\.[0-9]+\\.[0-9]+$ ]] || die_usage \"tag phải có dạng vX.Y.Z: $tag\"\n\nif [[ -z $web_dir ]]; then\n  die_usage \"thu_muc_web không được rỗng\"\nfi\ncase $web_dir in\n  *..*|/*) die_usage \"thu_muc_web không an toàn: $web_dir\" ;;\nesac\n\ncat &lt;&lt;CONF &gt; cau-hinh.conf\nENV=$env\nPORT=$port\nTAG=$tag\nWEB_DIR=$web_dir\nCONF\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Kiểm tra toàn bộ giá trị trước khi ghi tệp đảm bảo hệ thống không bị nửa vời. Dùng <code>case</code> cho tập cố định (<code>staging|production</code>), <code>[[ =~ ]]</code> cho biểu thức chính quy, và luôn chặn <code>*..*</code> lẫn <code>/*</code> ở đường dẫn truyền từ ngoài vào để tránh thoát khỏi thư mục gốc.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\ndie_usage() {\n  echo \"Lỗi: $*\" &gt;&amp;2\n  exit 2\n}\n\n# Phải nhận đúng 4 tham số vị trí\nif [[ $# -ne 4 ]]; then\n  die_usage \"cần đúng 4 tham số: &lt;env&gt; &lt;port&gt; &lt;tag&gt; &lt;thu_muc_web&gt;\"\nfi\n\nenv=$1\nport=$2\ntag=$3\nweb_dir=$4\n\n# 1. Tập giá trị cho phép của env\ncase $env in\n  staging|production) ;;\n  *) die_usage \"env phải là staging hoặc production, nhận được: $env\" ;;\nesac\n\n# 2. Port phải là số trong khoảng 1..65535\n[[ $port =~ ^[0-9]+$ ]] || die_usage \"port phải là số nguyên dương: $port\"\n(( 10#$port &gt;= 1 &amp;&amp; 10#$port &lt;= 65535 )) || die_usage \"port ngoài khoảng 1..65535: $port\"\n\n# 3. Tag đúng định dạng vX.Y.Z\n[[ $tag =~ ^v[0-9]+\\.[0-9]+\\.[0-9]+$ ]] || die_usage \"tag phải có dạng vX.Y.Z: $tag\"\n\n# 4. Đường dẫn an toàn, không rỗng, không chứa .. và không bắt đầu bằng /\nif [[ -z $web_dir ]]; then\n  die_usage \"thu_muc_web không được rỗng\"\nfi\ncase $web_dir in\n  *..*|/*) die_usage \"thu_muc_web không an toàn: $web_dir\" ;;\nesac\n\n# Chỉ tạo tệp cấu hình sau khi mọi kiểm tra đều đạt\ncat &lt;&lt;CONF &gt; cau-hinh.conf\nENV=$env\nPORT=$port\nTAG=$tag\nWEB_DIR=$web_dir\nCONF\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 7.2 Preflight checks and --dry-run mode with a run() wrapper",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-7-2-tham-so-kiem-tra"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Write a photo-folder backup script with preflight checks and a <code>--dry-run</code> mode powered by a <code>run()</code> wrapper.<br><br>Create an executable script <code>bai.sh</code> (<code>chmod +x bai.sh</code>) with syntax:</p><pre>./bai.sh [-n|--dry-run] &lt;source_dir&gt; &lt;dest_archive.tar.gz&gt;</pre><p>Requirements:<br>1. <b>Parse &amp; validate</b>:<br>   - Support <code>-n</code> or <code>--dry-run</code> (<code>dry_run=1</code>, default <code>0</code>).<br>   - Unknown <code>-*</code> option, or not exactly 2 positional arguments (<code>&lt;source_dir&gt;</code> and <code>&lt;dest_archive.tar.gz&gt;</code>): print an error to <code>stderr</code> and exit <code>2</code>.<br>   - If <code>&lt;source_dir&gt;</code> is <code>/</code>, starts with <code>/</code>, or contains <code>..</code>: print an error to <code>stderr</code> and exit <code>2</code>.<br>2. <b>Preflight</b> — check everything BEFORE creating any file:<br>   - Check <code>tar</code> is available with <code>command -v tar &gt;/dev/null</code> (exit <code>1</code> with error on <code>stderr</code> if missing).<br>   - Check <code>&lt;source_dir&gt;</code> exists, is a directory (<code>-d</code>), and is readable (<code>-r</code>) (exit <code>1</code> with error on <code>stderr</code> if not).<br>3. <b>Execute via <code>run()</code></b>:<br>   - When <code>dry_run=1</code>: <code>run</code> prints <code>[dry-run] &lt;command...&gt;</code> to <code>stderr</code> and does NOT create <code>&lt;dest_archive.tar.gz&gt;</code>.<br>   - When <code>dry_run=0</code>: <code>run</code> executes <code>\"$@\"</code> to run <code>tar -czf \"&lt;dest_archive.tar.gz&gt;\" \"&lt;source_dir&gt;\"</code> (preserving spaces in both directory and archive names).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn viết script nén sao lưu thư mục ảnh, có bước tiền kiểm (preflight) và chế độ chạy thử <code>--dry-run</code> qua hàm bọc <code>run()</code>.<br><br>Tạo tệp <code>bai.sh</code> và cấp quyền thực thi (<code>chmod +x bai.sh</code>) theo cú pháp:</p><pre>./bai.sh [-n|--dry-run] &lt;thu_muc_nguon&gt; &lt;tep_dich.tar.gz&gt;</pre><p>Yêu cầu:<br>1. <b>Phân tích tham số</b>:<br>   - Hỗ trợ <code>-n</code> hoặc <code>--dry-run</code> để bật chế độ chạy thử (<code>dry_run=1</code>, mặc định <code>0</code>).<br>   - Gặp cờ lạ bắt đầu bằng <code>-</code>, hoặc không đủ/thừa 2 tham số vị trí (<code>&lt;thu_muc_nguon&gt;</code> và <code>&lt;tep_dich.tar.gz&gt;</code>): in lỗi ra <code>stderr</code> và thoát mã <code>2</code>.<br>   - Nếu <code>&lt;thu_muc_nguon&gt;</code> là <code>/</code>, bắt đầu bằng <code>/</code>, hoặc chứa <code>..</code>: in lỗi ra <code>stderr</code> và thoát mã <code>2</code>.<br>2. <b>Tiền kiểm (preflight)</b> — thực hiện TRƯỚC khi tạo bất kỳ tệp nào:<br>   - Kiểm tra công cụ <code>tar</code> đã có sẵn bằng <code>command -v tar &gt;/dev/null</code>. Nếu thiếu, in lỗi ra <code>stderr</code> và thoát mã <code>1</code>.<br>   - Kiểm tra <code>&lt;thu_muc_nguon&gt;</code> tồn tại, là thư mục (<code>-d</code>) và đọc được (<code>-r</code>). Nếu không đạt, in lỗi ra <code>stderr</code> và thoát mã <code>1</code>.<br>3. <b>Thực thi qua hàm <code>run()</code></b>:<br>   - Khi <code>dry_run=1</code>: <code>run</code> in dòng <code>[dry-run] &lt;lệnh...&gt;</code> ra <code>stderr</code> và KHÔNG tạo <code>&lt;tep_dich.tar.gz&gt;</code>.<br>   - Khi <code>dry_run=0</code>: <code>run</code> thực thi <code>\"$@\"</code> để chạy <code>tar -czf \"&lt;tep_dich.tar.gz&gt;\" \"&lt;thu_muc_nguon&gt;\"</code> (giữ nguyên dấu cách trong cả tên thư mục lẫn tên tệp nén).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Parse the dry-run switch first.|||Dùng `command -v tar >/dev/null || die ...` thay cho `which`, vì `command -v` là lệnh dựng sẵn chạy giống nhau trên mọi shell.",
+        "Use a wrapper that prints or executes the original arguments.|||Trong hàm `run()`, nhánh thật phải gọi `\"$@\"` có dấu nháy kép; nếu viết `$@` trần, tên thư mục như `\"anh ky niem\"` sẽ bị chẻ và `tar` sẽ báo lỗi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-72-preflight-checks-and-dry-run-mode-wi.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p anh-du-lich\nprintf 'anh1\\n' > \"anh-du-lich/bien da nang.jpg\"\nprintf 'anh2\\n' > \"anh-du-lich/hoang-hon.jpg\"\nprintf 'khong phai thu muc\\n' > khong-phai-thu-muc.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-72-preflight-checks-and-dry-run-mode-wi.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [[ ! -f bai.sh ]]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\nif [[ ! -x bai.sh ]]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (hãy chạy chmod +x bai.sh).\"\n  exit 1\nfi\n\nmkdir -p .kiem_tmp\ntrap 'chmod -R u+rwx .kiem_tmp 2>/dev/null; rm -rf .kiem_tmp' EXIT\ncp -R anh-du-lich \".kiem_tmp/anh ky niem\"\ncp khong-phai-thu-muc.txt .kiem_tmp/tep.txt\n\n# Ca 1: --dry-run với tên có dấu cách\n(cd .kiem_tmp && ../bai.sh --dry-run \"anh ky niem\" \"sao luu.tar.gz\") > .kiem_tmp/out1 2> .kiem_tmp/err1\nrc1=$?\nif [[ $rc1 -ne 0 ]] || [[ -e \".kiem_tmp/sao luu.tar.gz\" ]] || ! grep -qF '[dry-run]' .kiem_tmp/err1 || ! grep -qF 'tar' .kiem_tmp/err1 || ! grep -qF 'anh ky niem' .kiem_tmp/err1; then\n  echo \"Chế độ --dry-run phải thoát 0, in [dry-run] kèm lệnh tar ra stderr và không tạo tệp nén.\"\n  err=1\nfi\n\n# Ca 2: chạy thật với tên thư mục và tên tệp đích đều có dấu cách\n(cd .kiem_tmp && ../bai.sh \"anh ky niem\" \"sao luu.tar.gz\") > .kiem_tmp/out2 2> .kiem_tmp/err2\nrc2=$?\nif [[ $rc2 -ne 0 ]] || [[ ! -f \".kiem_tmp/sao luu.tar.gz\" ]] || ! tar -tzf \".kiem_tmp/sao luu.tar.gz\" 2>/dev/null | grep -qF 'bien da nang.jpg'; then\n  echo \"Chạy thật chưa nén đúng thư mục có dấu cách vào tệp đích.\"\n  err=1\nfi\n\n# Ca 3: tiền kiểm thất bại (thư mục không tồn tại, hoặc là tệp thường)\n(cd .kiem_tmp && ../bai.sh khong-ton-tai out_miss.tar.gz) >/dev/null 2> .kiem_tmp/err3\nrc3=$?\n(cd .kiem_tmp && ../bai.sh tep.txt out_file.tar.gz) >/dev/null 2> .kiem_tmp/err4\nrc4=$?\nif [[ $rc3 -ne 1 || $rc4 -ne 1 ]] || [[ -e .kiem_tmp/out_miss.tar.gz || -e .kiem_tmp/out_file.tar.gz ]] || [[ ! -s .kiem_tmp/err3 || ! -s .kiem_tmp/err4 ]]; then\n  echo \"Nguồn không tồn tại hoặc không phải thư mục phải thoát mã 1, in lỗi ra stderr và không tạo tệp nén.\"\n  err=1\nfi\n\n# Ca 4: tiền kiểm thư mục không đọc được (bỏ qua nếu chạy bằng root)\nif [[ $(id -u) -ne 0 ]]; then\n  mkdir -p .kiem_tmp/bi-khoa\n  chmod 000 .kiem_tmp/bi-khoa\n  (cd .kiem_tmp && ../bai.sh bi-khoa out_perm.tar.gz) >/dev/null 2> .kiem_tmp/err5\n  rc5=$?\n  chmod 755 .kiem_tmp/bi-khoa\n  if [[ $rc5 -ne 1 ]] || [[ -e .kiem_tmp/out_perm.tar.gz ]] || [[ ! -s .kiem_tmp/err5 ]]; then\n    echo \"Thư mục không có quyền đọc phải thoát mã 1, in lỗi ra stderr và không tạo tệp nén.\"\n    err=1\n  fi\nfi\n\n# Ca 5: đường dẫn nguy hiểm (/ hoặc ..)\n(cd .kiem_tmp && ../bai.sh / out_root.tar.gz) >/dev/null 2> .kiem_tmp/err6\nrc6=$?\n(cd .kiem_tmp && ../bai.sh ../anh-du-lich out_dot.tar.gz) >/dev/null 2> .kiem_tmp/err7\nrc7=$?\nif [[ $rc6 -ne 2 || $rc7 -ne 2 ]] || [[ -e .kiem_tmp/out_root.tar.gz || -e .kiem_tmp/out_dot.tar.gz ]]; then\n  echo \"Đường dẫn nguồn là / hoặc chứa .. phải bị chặn với mã thoát 2.\"\n  err=1\nfi\n\n# Ca 6: cờ lạ và thiếu tham số\n(cd .kiem_tmp && ../bai.sh --la anh-du-lich x.tar.gz) >/dev/null 2> .kiem_tmp/err8\nrc8=$?\n(cd .kiem_tmp && ../bai.sh -n) >/dev/null 2> .kiem_tmp/err9\nrc9=$?\nif [[ $rc8 -ne 2 || $rc9 -ne 2 ]] || [[ ! -s .kiem_tmp/err8 || ! -s .kiem_tmp/err9 ]]; then\n  echo \"Cờ lạ hoặc thiếu tham số phải in lỗi ra stderr và thoát mã 2.\"\n  err=1\nfi\n\nexit $err\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\ndie() {\n  echo \"LỖI: $*\" >&2\n  exit 1\n}\n\ndry_run=0\nwhile [[ $# -gt 0 ]]; do\n  case $1 in\n    -n|--dry-run) dry_run=1; shift ;;\n    -*)           echo \"Tuỳ chọn không rõ: $1\" >&2; exit 2 ;;\n    *)            break ;;\n  esac\ndone\n\nif [[ $# -ne 2 ]]; then\n  echo \"Cách dùng: $0 [-n|--dry-run] <thu_muc_nguon> <tep_dich.tar.gz>\" >&2\n  exit 2\nfi\n\nsrc=$1\ndest=$2\n\n# Chặn đường dẫn nguồn không an toàn\ncase $src in\n  /|/*|*..*) echo \"Đường dẫn nguồn không an toàn: $src\" >&2; exit 2 ;;\nesac\n\n# Tiền kiểm (preflight): kiểm công cụ và quyền đọc trước khi đụng vào hệ thống\ncommand -v tar >/dev/null || die \"không tìm thấy lệnh tar\"\n[[ -d \"$src\" ]] || die \"nguồn không tồn tại hoặc không phải thư mục: $src\"\n[[ -r \"$src\" ]] || die \"không có quyền đọc thư mục nguồn: $src\"\n\n# Hàm bọc run() dùng \"$@\" để bảo toàn tên tệp/thư mục có dấu cách\nrun() {\n  if (( dry_run )); then\n    printf '[dry-run] %s\\n' \"$*\" >&2\n  else\n    \"$@\"\n  fi\n}\n\nrun tar -czf \"$dest\" \"$src\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Preflight checks apply in both modes. Quoted @ preserves paths during actual execution.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\ndie() {\n  echo \"LỖI: $*\" &gt;&amp;2\n  exit 1\n}\n\ndry_run=0\nwhile [[ $# -gt 0 ]]; do\n  case $1 in\n    -n|--dry-run) dry_run=1; shift ;;\n    -*)           echo \"Tuỳ chọn không rõ: $1\" &gt;&amp;2; exit 2 ;;\n    *)            break ;;\n  esac\ndone\n\nif [[ $# -ne 2 ]]; then\n  echo \"Cách dùng: $0 [-n|--dry-run] &lt;thu_muc_nguon&gt; &lt;tep_dich.tar.gz&gt;\" &gt;&amp;2\n  exit 2\nfi\n\nsrc=$1\ndest=$2\n\ncase $src in\n  /|/*|*..*) echo \"Đường dẫn nguồn không an toàn: $src\" &gt;&amp;2; exit 2 ;;\nesac\n\ncommand -v tar &gt;/dev/null || die \"không tìm thấy lệnh tar\"\n[[ -d \"$src\" ]] || die \"nguồn không tồn tại hoặc không phải thư mục: $src\"\n[[ -r \"$src\" ]] || die \"không có quyền đọc thư mục nguồn: $src\"\n\nrun() {\n  if (( dry_run )); then\n    printf '[dry-run] %s\\n' \"$*\" &gt;&amp;2\n  else\n    \"$@\"\n  fi\n}\n\nrun tar -czf \"$dest\" \"$src\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Hàm <code>run()</code> tách biệt rõ giữa chế độ xem trước (<code>[dry-run]</code> in ra <code>stderr</code>) và chạy thật (<code>\"$@\"</code>). Kiểm tra <code>command -v tar</code>, <code>-d</code> và <code>-r</code> ở bước tiền kiểm giúp tách mã thoát <code>1</code> (lỗi môi trường/dữ liệu) khỏi mã thoát <code>2</code> (gọi sai cách).</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\ndie() {\n  echo \"LỖI: $*\" &gt;&amp;2\n  exit 1\n}\n\ndry_run=0\nwhile [[ $# -gt 0 ]]; do\n  case $1 in\n    -n|--dry-run) dry_run=1; shift ;;\n    -*)           echo \"Tuỳ chọn không rõ: $1\" &gt;&amp;2; exit 2 ;;\n    *)            break ;;\n  esac\ndone\n\nif [[ $# -ne 2 ]]; then\n  echo \"Cách dùng: $0 [-n|--dry-run] &lt;thu_muc_nguon&gt; &lt;tep_dich.tar.gz&gt;\" &gt;&amp;2\n  exit 2\nfi\n\nsrc=$1\ndest=$2\n\n# Chặn đường dẫn nguồn không an toàn\ncase $src in\n  /|/*|*..*) echo \"Đường dẫn nguồn không an toàn: $src\" &gt;&amp;2; exit 2 ;;\nesac\n\n# Tiền kiểm (preflight): kiểm công cụ và quyền đọc trước khi đụng vào hệ thống\ncommand -v tar &gt;/dev/null || die \"không tìm thấy lệnh tar\"\n[[ -d \"$src\" ]] || die \"nguồn không tồn tại hoặc không phải thư mục: $src\"\n[[ -r \"$src\" ]] || die \"không có quyền đọc thư mục nguồn: $src\"\n\n# Hàm bọc run() dùng \"$@\" để bảo toàn tên tệp/thư mục có dấu cách\nrun() {\n  if (( dry_run )); then\n    printf '[dry-run] %s\\n' \"$*\" &gt;&amp;2\n  else\n    \"$@\"\n  fi\n}\n\nrun tar -czf \"$dest\" \"$src\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 7.2 Dry-run argument handling",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "echo",
+        "positional arguments",
+        "conditions"
+      ],
+      "prerequisites": [
+        "lnx-7-2-tham-so-kiem-tra"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>dry_run=1\nrun() { if (( dry_run )); then printf '[dry-run] %s\\n' \"$*\"; else \"$@\"; fi; }\nrun echo \"xin chao\"\ndry_run=0; run printf '&lt;%s&gt;' \"xin chao\" \"lab\"; echo</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>dry_run=1\nrun() { if (( dry_run )); then printf '[dry-run] %s\\n' \"$*\"; else \"$@\"; fi; }\nrun echo \"xin chao\"\ndry_run=0; run printf '&lt;%s&gt;' \"xin chao\" \"lab\"; echo</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 7.2 Dry-run argument handling\n\nAnswer in the answer panel (no code needed).\n\n1. What does this run() wrapper snippet print?Đoạn lệnh dùng hàm bọc run() sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n[dry-run] echo xin chao\n<xin chao><lab>\n\nThe preview joins the arguments for display. Execution passes each argument separately to printf.\n\nTrong số học `(( dry_run ))`, giá trị `1` là đúng (khác `0`) nên lần gọi đầu chỉ in `[dry-run] echo xin chao` mà không chạy `echo`. Khi đổi `dry_run=0`, `(( dry_run ))` là sai nên `run` thực thi `\"$@\"`, giữ nguyên `\"xin chao\"` và `\"lab\"` thành hai đối số riêng cho `printf` để in `<xin chao><lab>`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>[dry-run] echo xin chao\n&lt;xin chao&gt;&lt;lab&gt;</pre><p>The preview joins the arguments for display. Execution passes each argument separately to printf.</p>",
+      "solutionExplanationHtmlVi": "<pre>[dry-run] echo xin chao\n&lt;xin chao&gt;&lt;lab&gt;</pre><p>Trong số học <code>(( dry_run ))</code>, giá trị <code>1</code> là đúng (khác <code>0</code>) nên lần gọi đầu chỉ in <code>[dry-run] echo xin chao</code> mà không chạy <code>echo</code>. Khi đổi <code>dry_run=0</code>, <code>(( dry_run ))</code> là sai nên <code>run</code> thực thi <code>\"$@\"</code>, giữ nguyên <code>\"xin chao\"</code> và <code>\"lab\"</code> thành hai đối số riêng cho <code>printf</code> để in <code>&lt;xin chao&gt;&lt;lab&gt;</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this <code>run()</code> wrapper snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh dùng hàm bọc <code>run()</code> sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>xin chao\n&lt;xin chao&gt;&lt;lab&gt;</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>[dry-run] echo xin chao\n&lt;xin&gt;&lt;chao&gt;&lt;lab&gt;</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>[dry-run] echo xin chao\n&lt;xin chao&gt;&lt;lab&gt;</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>xin chao\n[dry-run] printf &lt;%s&gt; xin chao lab</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The preview joins the arguments for display. Execution passes each argument separately to printf.</p><p><i>VI: Trong số học <code>(( dry_run ))</code>, giá trị <code>1</code> là đúng (khác <code>0</code>) nên lần gọi đầu chỉ in <code>[dry-run] echo xin chao</code> mà không chạy <code>echo</code>. Khi đổi <code>dry_run=0</code>, <code>(( dry_run ))</code> là sai nên <code>run</code> thực thi <code>\"$@\"</code>, giữ nguyên <code>\"xin chao\"</code> và <code>\"lab\"</code> thành hai đối số riêng cho <code>printf</code> để in <code>&lt;xin chao&gt;&lt;lab&gt;</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 7.2 Full 4-gate front door for LabFlow's release backup script",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "basename"
+      ],
+      "prerequisites": [
+        "lnx-7-2-tham-so-kiem-tra"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the LabFlow group project, the old backup script took positional arguments in a hard-to-remember order and left half-created directories behind when it failed. Rebuild its front door following the 4-gate pattern (<b>Parse → Validate → Preflight → Execute</b>).<br><br>Create an executable script <code>bai.sh</code> (<code>chmod +x bai.sh</code>) with syntax:</p><pre>./bai.sh [options] [--] &lt;source_dir&gt;</pre><p>Requirements by stage:<br><br>1. <b>Gate 1 — Parse</b>:<br>   - <code>-h</code>, <code>--help</code>: call <code>usage()</code> to print help to <code>stdout</code> (containing <code>bai.sh</code>, <code>--env</code>, <code>--keep</code>, <code>--dry-run</code>, and a <code>Ví dụ</code> or <code>Example</code> section) and exit <code>0</code>.<br>   - <code>-e &lt;ENV&gt;</code>, <code>--env &lt;ENV&gt;</code>, <code>--env=&lt;ENV&gt;</code>: environment (default <code>staging</code>). Missing value prints an error naming <code>--env</code> to <code>stderr</code> and exits <code>2</code>.<br>   - <code>-k &lt;N&gt;</code>, <code>--keep &lt;N&gt;</code>, <code>--keep=&lt;N&gt;</code>: retention count (default <code>7</code>). Missing value prints an error naming <code>--keep</code> to <code>stderr</code> and exits <code>2</code>.<br>   - <code>-n</code>, <code>--dry-run</code>: enable dry-run mode (<code>dry_run=1</code>, default <code>0</code>).<br>   - <code>--</code>: end of options; following argument is <code>&lt;source_dir&gt;</code> even if it starts with <code>-</code> (such as <code>-nhap</code>).<br>   - Unknown <code>-*</code> option: print an error naming that option to <code>stderr</code> and exit <code>2</code>.<br><br>2. <b>Gate 2 — Validate</b> (on failure: print error to <code>stderr</code>, exit <code>2</code>, create NOTHING):<br>   - Exactly <code>1</code> positional argument <code>&lt;source_dir&gt;</code>.<br>   - <code>env</code> must be <code>staging</code> or <code>production</code> (error mentions <code>--env</code>).<br>   - <code>keep</code> must match <code>^[0-9]+$</code> and be within <code>1..90</code> (error mentions <code>--keep</code>).<br>   - <code>&lt;source_dir&gt;</code> must not be <code>/</code>, must not start with <code>/</code>, and must not contain <code>..</code>.<br><br>3. <b>Gate 3 — Preflight</b> (on failure: print error to <code>stderr</code>, exit <code>1</code>, MUST NOT create <code>ban-sao</code>):<br>   - <code>tar</code> is available (<code>command -v tar &gt;/dev/null</code>).<br>   - <code>&lt;source_dir&gt;</code> exists, is a directory (<code>-d</code>), and is readable (<code>-r</code>).<br>   - <code>.env.&lt;env&gt;</code> exists and is readable in the current directory (error mentions <code>.env.&lt;env&gt;</code>).<br><br>4. <b>Gate 4 — Execute via <code>run()</code></b>:<br>   - Create <code>ban-sao</code> via <code>run mkdir -p ban-sao</code>.<br>   - Archive <code>&lt;source_dir&gt;</code> to <code>ban-sao/&lt;env&gt;-keep&lt;keep&gt;.tar.gz</code> via <code>run tar -czf \"ban-sao/${env}-keep${keep}.tar.gz\" \"./$src\"</code> (or <code>\"$src\"</code>).<br>   - With <code>--dry-run</code>: print <code>[dry-run] ...</code> lines to <code>stderr</code> and create neither <code>ban-sao</code> nor the archive.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong nhóm đồ án LabFlow, script sao lưu cũ nhận tham số theo vị trí nên hay bị gọi nhầm và để lại thư mục rác mỗi khi lỗi giữa chừng. Bạn hãy xây dựng lại cửa trước hoàn chỉnh theo đúng 4 cổng (<b>Phân tích → Kiểm giá trị → Tiền kiểm → Thực thi</b>).<br><br>Tạo tệp <code>bai.sh</code> và cấp quyền thực thi (<code>chmod +x bai.sh</code>) theo cú pháp:</p><pre>./bai.sh [tùy chọn] [--] &lt;thu_muc_nguon&gt;</pre><p>Yêu cầu chi tiết theo 4 cổng:<br><br>1. <b>Cổng 1 — Phân tích tham số</b>:<br>   - <code>-h</code>, <code>--help</code>: gọi hàm <code>usage()</code> in hướng dẫn ra <code>stdout</code> (chứa <code>bai.sh</code>, <code>--env</code>, <code>--keep</code>, <code>--dry-run</code>, và mục <code>Ví dụ</code> hoặc <code>Example</code>) rồi thoát <code>0</code>.<br>   - <code>-e &lt;ENV&gt;</code>, <code>--env &lt;ENV&gt;</code>, <code>--env=&lt;ENV&gt;</code>: môi trường (mặc định <code>staging</code>). Thiếu giá trị thì báo lỗi nêu <code>--env</code> ra <code>stderr</code> và thoát <code>2</code>.<br>   - <code>-k &lt;N&gt;</code>, <code>--keep &lt;N&gt;</code>, <code>--keep=&lt;N&gt;</code>: số bản giữ lại (mặc định <code>7</code>). Thiếu giá trị thì báo lỗi nêu <code>--keep</code> ra <code>stderr</code> và thoát <code>2</code>.<br>   - <code>-n</code>, <code>--dry-run</code>: bật chế độ chạy thử (<code>dry_run=1</code>, mặc định <code>0</code>).<br>   - <code>--</code>: kết thúc phần cờ; tham số đứng sau là <code>&lt;thu_muc_nguon&gt;</code> kể cả khi tên bắt đầu bằng <code>-</code> (ví dụ <code>-nhap</code>).<br>   - Cờ lạ bắt đầu bằng <code>-</code>: in lỗi nêu tên cờ ra <code>stderr</code> và thoát <code>2</code>.<br><br>2. <b>Cổng 2 — Kiểm giá trị</b> (hỏng ở đây thoát mã <code>2</code>, in lỗi ra <code>stderr</code>, KHÔNG tạo gì):<br>   - Phải có đúng <code>1</code> tham số vị trí <code>&lt;thu_muc_nguon&gt;</code>.<br>   - <code>env</code> chỉ được là <code>staging</code> hoặc <code>production</code> (nếu sai, thông báo lỗi chứa <code>--env</code>).<br>   - <code>keep</code> phải khớp <code>^[0-9]+$</code> và nằm trong khoảng <code>1..90</code> (nếu sai, thông báo lỗi chứa <code>--keep</code>).<br>   - <code>&lt;thu_muc_nguon&gt;</code> không được là <code>/</code>, không bắt đầu bằng <code>/</code> và không chứa <code>..</code>.<br><br>3. <b>Cổng 3 — Tiền kiểm (preflight)</b> (hỏng ở đây thoát mã <code>1</code>, in lỗi ra <code>stderr</code>, KHÔNG được tạo thư mục <code>ban-sao</code>):<br>   - Công cụ <code>tar</code> có sẵn (<code>command -v tar &gt;/dev/null</code>).<br>   - <code>&lt;thu_muc_nguon&gt;</code> tồn tại, là thư mục (<code>-d</code>) và đọc được (<code>-r</code>).<br>   - Tệp cấu hình <code>.env.&lt;env&gt;</code> tồn tại và đọc được trong thư mục hiện tại (nếu thiếu, thông báo lỗi nêu tên <code>.env.&lt;env&gt;</code>).<br><br>4. <b>Cổng 4 — Thực thi qua hàm <code>run()</code></b>:<br>   - Tạo thư mục <code>ban-sao</code> bằng <code>run mkdir -p ban-sao</code>.<br>   - Nén <code>&lt;thu_muc_nguon&gt;</code> vào <code>ban-sao/&lt;env&gt;-keep&lt;keep&gt;.tar.gz</code> bằng <code>run tar -czf \"ban-sao/${env}-keep${keep}.tar.gz\" \"./$src\"</code> (hoặc <code>\"$src\"</code>).<br>   - Khi <code>--dry-run</code> bật: chỉ in các dòng <code>[dry-run] ...</code> ra <code>stderr</code>, KHÔNG tạo thư mục <code>ban-sao</code> hay tệp <code>.tar.gz</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check arguments and dependencies before backup.|||Đặt hết `mkdir -p ban-sao` và `tar` ở bước cuối cùng, SAU khi đã kiểm xong cả `.env.$env` lẫn thư mục nguồn. Để đếm tham số vị trí kể cả sau `--` mà không cần mảng (tránh lỗi bash 3.2), bạn có thể dùng một biến đếm `pos_count=$((pos_count + 1))`.",
+        "Keep usage errors separate from operational failures.|||Khi kiểm `--env` và `--keep` theo dạng hai từ (`-k 14`), kiểm `[[ $# -ge 2 ]]` trước khi lấy `$2` để chủ động thoát đúng mã `2` kèm thông báo gọi tên `--keep` hoặc `--env`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-72-full-4-gate-front-door-for-labflows-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf 'APP_ENV=staging\\n' > .env.staging\nprintf 'APP_ENV=production\\n' > .env.production\nmkdir -p du-lieu \"du lieu nhom\" ./-nhap\nprintf 'port=8080\\n' > du-lieu/app.conf\nprintf 'id,tong\\n1,500\\n' > du-lieu/don-hang.csv\nprintf 'bao cao tuan\\n' > \"du lieu nhom/bao cao.txt\"\nprintf 'nhap\\n' > ./-nhap/note.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-72-full-4-gate-front-door-for-labflows-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [[ ! -f bai.sh ]]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\nif [[ ! -x bai.sh ]]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (hãy chạy chmod +x bai.sh).\"\n  exit 1\nfi\n\nmkdir -p .kiem_tmp/work\ntrap 'rm -rf .kiem_tmp' EXIT\ncp .env.staging .kiem_tmp/work/.env.staging\ncp -R du-lieu .kiem_tmp/work/du-lieu\ncp -R \"du lieu nhom\" \".kiem_tmp/work/du lieu nhom\"\ncp -R ./-nhap .kiem_tmp/work/-nhap\n\n# 1. Kiểm --help\n(cd .kiem_tmp/work && ../../bai.sh --help) > .kiem_tmp/help.out 2> .kiem_tmp/help.err\nrc=$?\nif [[ $rc -ne 0 ]] || ! grep -q 'bai\\.sh' .kiem_tmp/help.out || ! grep -q -e '--env' .kiem_tmp/help.out || ! grep -q -e '--keep' .kiem_tmp/help.out || ! grep -q -e '--dry-run' .kiem_tmp/help.out || ! grep -qiE 'ví dụ|example' .kiem_tmp/help.out; then\n  echo \"Cờ --help phải thoát 0 và in đủ tên script, --env, --keep, --dry-run cùng mục Ví dụ.\"\n  err=1\nfi\n\n# 2. Cờ lạ\n(cd .kiem_tmp/work && ../../bai.sh --khong-co du-lieu) >/dev/null 2> .kiem_tmp/e_unk\nrc=$?\nif [[ $rc -ne 2 ]] || ! grep -q -e '--khong-co' .kiem_tmp/e_unk || [[ -e .kiem_tmp/work/ban-sao ]]; then\n  echo \"Cờ lạ phải in lỗi nêu tên cờ ra stderr, thoát mã 2 và không tạo ban-sao.\"\n  err=1\nfi\nrm -rf .kiem_tmp/work/ban-sao\n\n# 3. Giá trị --keep sai (chữ, 0, 91, thiếu giá trị)\nkeep_ok=1\n(cd .kiem_tmp/work && ../../bai.sh --keep abc du-lieu) >/dev/null 2> .kiem_tmp/ek1; rc1=$?\n(cd .kiem_tmp/work && ../../bai.sh --keep=0 du-lieu) >/dev/null 2> .kiem_tmp/ek2; rc2=$?\n(cd .kiem_tmp/work && ../../bai.sh -k 91 du-lieu) >/dev/null 2> .kiem_tmp/ek3; rc3=$?\n(cd .kiem_tmp/work && ../../bai.sh --keep) >/dev/null 2> .kiem_tmp/ek4; rc4=$?\nif [[ $rc1 -ne 2 || $rc2 -ne 2 || $rc3 -ne 2 || $rc4 -ne 2 ]] || [[ -e .kiem_tmp/work/ban-sao ]] || ! grep -qi 'keep' .kiem_tmp/ek1 || ! grep -qi 'keep' .kiem_tmp/ek2 || ! grep -qi 'keep' .kiem_tmp/ek3 || ! grep -qi 'keep' .kiem_tmp/ek4; then\n  keep_ok=0\nfi\nif [[ $keep_ok -ne 1 ]]; then\n  echo \"Kiểm tra --keep (số 1..90 hoặc thiếu giá trị) chưa đúng: phải thoát 2 và nêu --keep ra stderr.\"\n  err=1\nfi\nrm -rf .kiem_tmp/work/ban-sao\n\n# 4. Giá trị --env sai\n(cd .kiem_tmp/work && ../../bai.sh --env dev du-lieu) >/dev/null 2> .kiem_tmp/ee1\nrc=$?\nif [[ $rc -ne 2 ]] || [[ -e .kiem_tmp/work/ban-sao ]] || ! grep -qi 'env' .kiem_tmp/ee1; then\n  echo \"Giá trị --env không hợp lệ phải thoát 2, nêu --env ra stderr và không tạo ban-sao.\"\n  err=1\nfi\nrm -rf .kiem_tmp/work/ban-sao\n\n# 5. Đường dẫn nguy hiểm và sai số lượng nguồn\n(cd .kiem_tmp/work && ../../bai.sh /) >/dev/null 2> .kiem_tmp/ep1; rc1=$?\n(cd .kiem_tmp/work && ../../bai.sh ../du-lieu) >/dev/null 2> .kiem_tmp/ep2; rc2=$?\n(cd .kiem_tmp/work && ../../bai.sh du-lieu \"du lieu nhom\") >/dev/null 2> .kiem_tmp/ep3; rc3=$?\n(cd .kiem_tmp/work && ../../bai.sh -n) >/dev/null 2> .kiem_tmp/ep4; rc4=$?\nif [[ $rc1 -ne 2 || $rc2 -ne 2 || $rc3 -ne 2 || $rc4 -ne 2 ]] || [[ -e .kiem_tmp/work/ban-sao ]]; then\n  echo \"Đường dẫn nguồn không an toàn (/, ..) hoặc không đúng 1 thư mục nguồn phải thoát 2 và không tạo ban-sao.\"\n  err=1\nfi\nrm -rf .kiem_tmp/work/ban-sao\n\n# 6. Tiền kiểm thất bại: thiếu .env.production (cố tình không chép vào work)\n(cd .kiem_tmp/work && ../../bai.sh --env=production du-lieu) >/dev/null 2> .kiem_tmp/epf1\nrc=$?\nif [[ $rc -ne 1 ]] || ! grep -qF '.env.production' .kiem_tmp/epf1; then\n  echo \"Thiếu tệp .env.production ở bước tiền kiểm phải thoát 1 và nêu rõ .env.production ra stderr.\"\n  err=1\nfi\nif [[ -e .kiem_tmp/work/ban-sao ]]; then\n  echo \"Khi tiền kiểm thất bại (thiếu .env.production), script không được tạo thư mục ban-sao.\"\n  err=1\nfi\nrm -rf .kiem_tmp/work/ban-sao\n\n# 7. Tiền kiểm thất bại: thư mục nguồn không tồn tại\n(cd .kiem_tmp/work && ../../bai.sh khong-ton-tai) >/dev/null 2> .kiem_tmp/epf2\nrc=$?\nif [[ $rc -ne 1 ]] || [[ ! -s .kiem_tmp/epf2 ]] || [[ -e .kiem_tmp/work/ban-sao ]]; then\n  echo \"Thư mục nguồn không tồn tại phải thoát 1 ở bước tiền kiểm và không tạo ban-sao.\"\n  err=1\nfi\nrm -rf .kiem_tmp/work/ban-sao\n\n# 8. Dry-run với dấu -- và thư mục bắt đầu bằng dấu gạch ngang (-nhap)\n(cd .kiem_tmp/work && ../../bai.sh -n -k 3 -- -nhap) >/dev/null 2> .kiem_tmp/edry1\nrc=$?\nif [[ $rc -ne 0 ]] || [[ -e .kiem_tmp/work/ban-sao ]] || ! grep -qF '[dry-run]' .kiem_tmp/edry1 || ! grep -qF -e '-nhap' .kiem_tmp/edry1 || ! grep -qF 'staging-keep3.tar.gz' .kiem_tmp/edry1; then\n  echo \"Chế độ --dry-run với dấu -- và tên -nhap phải thoát 0, in [dry-run] ra stderr và không tạo ban-sao.\"\n  err=1\nfi\nrm -rf .kiem_tmp/work/ban-sao\n\n# 9. Chạy thật với tên thư mục có dấu cách\n(cd .kiem_tmp/work && ../../bai.sh --env=staging --keep=14 \"du lieu nhom\") >/dev/null 2> .kiem_tmp/ereal\nrc=$?\nif [[ $rc -ne 0 ]] || [[ ! -f .kiem_tmp/work/ban-sao/staging-keep14.tar.gz ]] || ! tar -tzf .kiem_tmp/work/ban-sao/staging-keep14.tar.gz 2>/dev/null | grep -qF 'bao cao.txt'; then\n  echo \"Chạy thật chưa tạo đúng tệp ban-sao/staging-keep14.tar.gz chứa dữ liệu từ thư mục có dấu cách.\"\n  err=1\nfi\n\nexit $err\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nSCRIPT_NAME=$(basename \"$0\")\n\nusage() {\n  cat <<USAGE\n${SCRIPT_NAME} — sao lưu dữ liệu phát hành LabFlow\n\nCách dùng:\n  ${SCRIPT_NAME} [tùy chọn] [--] <thu_muc_nguon>\n\nTùy chọn:\n  -e, --env ENV    môi trường: staging hoặc production (mặc định: staging)\n  -k, --keep N     số bản giữ lại trong khoảng 1..90 (mặc định: 7)\n  -n, --dry-run    in lệnh sẽ chạy mà không tạo tệp hay thư mục\n  -h, --help       hiển thị hướng dẫn này\n\nVí dụ:\n  ${SCRIPT_NAME} -n -k 14 du-lieu\n  ${SCRIPT_NAME} --env=production --keep=30 \"du lieu nhom\"\nUSAGE\n}\n\ndie_usage() {\n  echo \"Lỗi tham số: $*\" >&2\n  exit 2\n}\n\ndie() {\n  echo \"LỖI: $*\" >&2\n  exit 1\n}\n\n# Cổng 1: Phân tích tham số\nenv=\"staging\"\nkeep=\"7\"\ndry_run=0\nsrc=\"\"\npos_count=0\n\nwhile [[ $# -gt 0 ]]; do\n  case $1 in\n    -h|--help)    usage; exit 0 ;;\n    -n|--dry-run) dry_run=1; shift ;;\n    -e|--env)\n      [[ $# -ge 2 ]] || die_usage \"--env cần một giá trị\"\n      env=$2; shift 2\n      ;;\n    --env=*)      env=${1#*=}; shift ;;\n    -k|--keep)\n      [[ $# -ge 2 ]] || die_usage \"--keep cần một giá trị\"\n      keep=$2; shift 2\n      ;;\n    --keep=*)     keep=${1#*=}; shift ;;\n    --)           shift; break ;;\n    -*)           die_usage \"tuỳ chọn không rõ: $1\" ;;\n    *)\n      src=$1\n      pos_count=$((pos_count + 1))\n      shift\n      ;;\n  esac\ndone\n\n# Nhận nốt tham số vị trí đứng sau --\nif [[ $# -gt 0 ]]; then\n  for arg in \"$@\"; do\n    src=$arg\n    pos_count=$((pos_count + 1))\n  done\nfi\n\n# Cổng 2: Kiểm tra giá trị\nif [[ $pos_count -ne 1 ]]; then\n  die_usage \"cần đúng 1 thư mục nguồn\"\nfi\n\ncase $env in\n  staging|production) ;;\n  *) die_usage \"--env phải là staging hoặc production, nhận được: $env\" ;;\nesac\n\n[[ $keep =~ ^[0-9]+$ ]] || die_usage \"--keep phải là số nguyên: $keep\"\n(( 10#$keep >= 1 && 10#$keep <= 90 )) || die_usage \"--keep phải nằm trong khoảng 1..90: $keep\"\n\ncase $src in\n  /|/*|*..*) die_usage \"đường dẫn nguồn không an toàn: $src\" ;;\nesac\n\n# Cổng 3: Tiền kiểm (preflight) — thất bại ở đây thì hệ thống còn nguyên vẹn\ncommand -v tar >/dev/null || die \"không tìm thấy lệnh tar\"\n[[ -d \"$src\" && -r \"$src\" ]] || die \"thư mục nguồn không tồn tại hoặc không đọc được: $src\"\n[[ -f \".env.$env\" && -r \".env.$env\" ]] || die \"thiếu hoặc không đọc được tệp .env.$env\"\n\n# Cổng 4: Thực thi qua hàm bọc run()\nrun() {\n  if (( dry_run )); then\n    printf '[dry-run] %s\\n' \"$*\" >&2\n  else\n    \"$@\"\n  fi\n}\n\narchive=\"ban-sao/${env}-keep${keep}.tar.gz\"\nrun mkdir -p ban-sao\nrun tar -czf \"$archive\" \"./$src\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Early validation prevents partial archives and gives callers a meaningful status.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nSCRIPT_NAME=$(basename \"$0\")\n\nusage() {\n  cat &lt;&lt;USAGE\n${SCRIPT_NAME} — sao lưu dữ liệu phát hành LabFlow\n\nCách dùng:\n  ${SCRIPT_NAME} [tùy chọn] [--] &lt;thu_muc_nguon&gt;\n\nTùy chọn:\n  -e, --env ENV    môi trường: staging hoặc production (mặc định: staging)\n  -k, --keep N     số bản giữ lại trong khoảng 1..90 (mặc định: 7)\n  -n, --dry-run    in lệnh sẽ chạy mà không tạo tệp hay thư mục\n  -h, --help       hiển thị hướng dẫn này\n\nVí dụ:\n  ${SCRIPT_NAME} -n -k 14 du-lieu\n  ${SCRIPT_NAME} --env=production --keep=30 \"du lieu nhom\"\nUSAGE\n}\n\ndie_usage() {\n  echo \"Lỗi tham số: $*\" &gt;&amp;2\n  exit 2\n}\n\ndie() {\n  echo \"LỖI: $*\" &gt;&amp;2\n  exit 1\n}\n\nenv=\"staging\"\nkeep=\"7\"\ndry_run=0\nsrc=\"\"\npos_count=0\n\nwhile [[ $# -gt 0 ]]; do\n  case $1 in\n    -h|--help)    usage; exit 0 ;;\n    -n|--dry-run) dry_run=1; shift ;;\n    -e|--env)\n      [[ $# -ge 2 ]] || die_usage \"--env cần một giá trị\"\n      env=$2; shift 2\n      ;;\n    --env=*)      env=${1#*=}; shift ;;\n    -k|--keep)\n      [[ $# -ge 2 ]] || die_usage \"--keep cần một giá trị\"\n      keep=$2; shift 2\n      ;;\n    --keep=*)     keep=${1#*=}; shift ;;\n    --)           shift; break ;;\n    -*)           die_usage \"tuỳ chọn không rõ: $1\" ;;\n    *)\n      src=$1\n      pos_count=$((pos_count + 1))\n      shift\n      ;;\n  esac\ndone\n\nif [[ $# -gt 0 ]]; then\n  for arg in \"$@\"; do\n    src=$arg\n    pos_count=$((pos_count + 1))\n  done\nfi\n\nif [[ $pos_count -ne 1 ]]; then\n  die_usage \"cần đúng 1 thư mục nguồn\"\nfi\n\ncase $env in\n  staging|production) ;;\n  *) die_usage \"--env phải là staging hoặc production, nhận được: $env\" ;;\nesac\n\n[[ $keep =~ ^[0-9]+$ ]] || die_usage \"--keep phải là số nguyên: $keep\"\n(( 10#$keep &gt;= 1 &amp;&amp; 10#$keep &lt;= 90 )) || die_usage \"--keep phải nằm trong khoảng 1..90: $keep\"\n\ncase $src in\n  /|/*|*..*) die_usage \"đường dẫn nguồn không an toàn: $src\" ;;\nesac\n\ncommand -v tar &gt;/dev/null || die \"không tìm thấy lệnh tar\"\n[[ -d \"$src\" &amp;&amp; -r \"$src\" ]] || die \"thư mục nguồn không tồn tại hoặc không đọc được: $src\"\n[[ -f \".env.$env\" &amp;&amp; -r \".env.$env\" ]] || die \"thiếu hoặc không đọc được tệp .env.$env\"\n\nrun() {\n  if (( dry_run )); then\n    printf '[dry-run] %s\\n' \"$*\" &gt;&amp;2\n  else\n    \"$@\"\n  fi\n}\n\narchive=\"ban-sao/${env}-keep${keep}.tar.gz\"\nrun mkdir -p ban-sao\nrun tar -czf \"$archive\" \"./$src\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Cấu trúc 4 cổng (Phân tích → Kiểm giá trị → Tiền kiểm → Thực thi) bảo đảm mọi lỗi nhập liệu (mã <code>2</code>) và lỗi môi trường/tệp tin (mã <code>1</code>) đều dừng lại trước khi tạo bất kỳ thư mục hay tệp nén nào. Viết <code>mkdir -p ban-sao</code> sớm trước bước tiền kiểm là lỗi rất hay gặp khiến hệ thống bị đổi nửa vời khi thất bại.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nSCRIPT_NAME=$(basename \"$0\")\n\nusage() {\n  cat &lt;&lt;USAGE\n${SCRIPT_NAME} — sao lưu dữ liệu phát hành LabFlow\n\nCách dùng:\n  ${SCRIPT_NAME} [tùy chọn] [--] &lt;thu_muc_nguon&gt;\n\nTùy chọn:\n  -e, --env ENV    môi trường: staging hoặc production (mặc định: staging)\n  -k, --keep N     số bản giữ lại trong khoảng 1..90 (mặc định: 7)\n  -n, --dry-run    in lệnh sẽ chạy mà không tạo tệp hay thư mục\n  -h, --help       hiển thị hướng dẫn này\n\nVí dụ:\n  ${SCRIPT_NAME} -n -k 14 du-lieu\n  ${SCRIPT_NAME} --env=production --keep=30 \"du lieu nhom\"\nUSAGE\n}\n\ndie_usage() {\n  echo \"Lỗi tham số: $*\" &gt;&amp;2\n  exit 2\n}\n\ndie() {\n  echo \"LỖI: $*\" &gt;&amp;2\n  exit 1\n}\n\n# Cổng 1: Phân tích tham số\nenv=\"staging\"\nkeep=\"7\"\ndry_run=0\nsrc=\"\"\npos_count=0\n\nwhile [[ $# -gt 0 ]]; do\n  case $1 in\n    -h|--help)    usage; exit 0 ;;\n    -n|--dry-run) dry_run=1; shift ;;\n    -e|--env)\n      [[ $# -ge 2 ]] || die_usage \"--env cần một giá trị\"\n      env=$2; shift 2\n      ;;\n    --env=*)      env=${1#*=}; shift ;;\n    -k|--keep)\n      [[ $# -ge 2 ]] || die_usage \"--keep cần một giá trị\"\n      keep=$2; shift 2\n      ;;\n    --keep=*)     keep=${1#*=}; shift ;;\n    --)           shift; break ;;\n    -*)           die_usage \"tuỳ chọn không rõ: $1\" ;;\n    *)\n      src=$1\n      pos_count=$((pos_count + 1))\n      shift\n      ;;\n  esac\ndone\n\n# Nhận nốt tham số vị trí đứng sau --\nif [[ $# -gt 0 ]]; then\n  for arg in \"$@\"; do\n    src=$arg\n    pos_count=$((pos_count + 1))\n  done\nfi\n\n# Cổng 2: Kiểm tra giá trị\nif [[ $pos_count -ne 1 ]]; then\n  die_usage \"cần đúng 1 thư mục nguồn\"\nfi\n\ncase $env in\n  staging|production) ;;\n  *) die_usage \"--env phải là staging hoặc production, nhận được: $env\" ;;\nesac\n\n[[ $keep =~ ^[0-9]+$ ]] || die_usage \"--keep phải là số nguyên: $keep\"\n(( 10#$keep &gt;= 1 &amp;&amp; 10#$keep &lt;= 90 )) || die_usage \"--keep phải nằm trong khoảng 1..90: $keep\"\n\ncase $src in\n  /|/*|*..*) die_usage \"đường dẫn nguồn không an toàn: $src\" ;;\nesac\n\n# Cổng 3: Tiền kiểm (preflight) — thất bại ở đây thì hệ thống còn nguyên vẹn\ncommand -v tar &gt;/dev/null || die \"không tìm thấy lệnh tar\"\n[[ -d \"$src\" &amp;&amp; -r \"$src\" ]] || die \"thư mục nguồn không tồn tại hoặc không đọc được: $src\"\n[[ -f \".env.$env\" &amp;&amp; -r \".env.$env\" ]] || die \"thiếu hoặc không đọc được tệp .env.$env\"\n\n# Cổng 4: Thực thi qua hàm bọc run()\nrun() {\n  if (( dry_run )); then\n    printf '[dry-run] %s\\n' \"$*\" &gt;&amp;2\n  else\n    \"$@\"\n  fi\n}\n\narchive=\"ban-sao/${env}-keep${keep}.tar.gz\"\nrun mkdir -p ban-sao\nrun tar -czf \"$archive\" \"./$src\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

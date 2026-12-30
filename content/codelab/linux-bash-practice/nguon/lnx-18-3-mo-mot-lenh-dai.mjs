@@ -139,4 +139,7 @@ function filesWritten(line) {
   ],
 });
 
-export default doiDau({ slug: 'lnx-18-3-mo-mot-lenh-dai', ten: '18.3 Take a long command apart', khoa: KHOA, baiHoc: 'lnx-18-3-mo-mot-lenh-dai', de: [E1, E2, E3] });
+const moduleCu = doiDau({ slug: 'lnx-18-3-mo-mot-lenh-dai', ten: '18.3 Take a long command apart', khoa: KHOA, baiHoc: 'lnx-18-3-mo-mot-lenh-dai', de: [E1, E2, E3] });
+
+import { themLuyen } from "./_tu-luyen.mjs";
+export default themLuyen("lnx-18-3-mo-mot-lenh-dai", moduleCu);

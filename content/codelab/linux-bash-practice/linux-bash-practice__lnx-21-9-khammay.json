@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-21-9-khammay",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-21-9-khammay"
+  },
+  "exercises": [
+    {
+      "title": "Linux 21.9 An empty measurement",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "file tests",
+        "short-circuit evaluation",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-21-9-khammay"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>ram=\"\"\n[ \"$ram\" -lt 10 ] 2&gt;/dev/null &amp;&amp; echo LO || echo ok</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>ram=\"\"\n[ \"$ram\" -lt 10 ] 2&gt;/dev/null &amp;&amp; echo LO || echo ok</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 21.9 An empty measurement\n\nAnswer in the answer panel (no code needed).\n\n1. The number is empty. What does this && ... || ... line print?Con số bị rỗng. Dạng viết && ... || ... này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nok\n\nThe empty operand is invalid for integer comparison. The fallback runs even though the measurement is unknown.\n\nSo chuỗi rỗng với số là lỗi, nên vế đầu \"không đạt\", và nhánh sau `||` in `ok`. Máy nói ổn trong khi nó chẳng đo được gì. Vì vậy phải kiểm con số trước khi so.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>ok</pre><p>The empty operand is invalid for integer comparison. The fallback runs even though the measurement is unknown.</p>",
+      "solutionExplanationHtmlVi": "<pre>ok</pre><p>So chuỗi rỗng với số là lỗi, nên vế đầu \"không đạt\", và nhánh sau <code>||</code> in <code>ok</code>. Máy nói ổn trong khi nó chẳng đo được gì. Vì vậy phải kiểm con số trước khi so.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The number is empty. What does this <code>&amp;&amp; ... || ...</code> line print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Con số bị rỗng. Dạng viết <code>&amp;&amp; ... || ...</code> này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>ok</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>khong doc duoc</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>LO\nok</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>LO</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The empty operand is invalid for integer comparison. The fallback runs even though the measurement is unknown.</p><p><i>VI: So chuỗi rỗng với số là lỗi, nên vế đầu \"không đạt\", và nhánh sau <code>||</code> in <code>ok</code>. Máy nói ổn trong khi nó chẳng đo được gì. Vì vậy phải kiểm con số trước khi so.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 21.9 Twenty machines: which one needs a look now?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "jq",
+        "basename",
+        "command substitution",
+        "loops"
+      ],
+      "prerequisites": [
+        "lnx-21-9-khammay"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The person on duty ran <code>khammay --json</code> on every lab machine and collected the results in <code>phong/</code>, one file per machine. Class starts in 15 minutes and nobody has time to open each file.<br><br>Each file looks like <code>{\"muc\": 2, \"ket_qua\": [{\"ten\": \"o-dia\", \"muc\": 2, \"loi\": \"con 4 GB\"}, ...]}</code>, where <code>muc</code> is <code>0</code> fine, <code>1</code> keep an eye on it, <code>2</code> worrying.<br><br>Write to <code>xem-ngay.txt</code> one line per <b>item whose <code>muc</code> is 2</b>, in file-name order, as <code>machine: item: text</code>:</p><pre>may-99: o-dia: con 4 GB</pre><p>The machine name is the file name without <code>.json</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Người trực phòng tập chạy <code>khammay --json</code> trên từng máy và gom kết quả vào <code>phong/</code>, mỗi máy một tệp. Buổi học bắt đầu sau 15 phút, không ai kịp mở từng tệp.<br><br>Mỗi tệp có dạng <code>{\"muc\": 2, \"ket_qua\": [{\"ten\": \"o-dia\", \"muc\": 2, \"loi\": \"con 4 GB\"}, ...]}</code>, với <code>muc</code> là <code>0</code> ổn, <code>1</code> để ý, <code>2</code> lo.<br><br>Ghi vào <code>xem-ngay.txt</code> mỗi <b>mục có <code>muc</code> bằng 2</b> một dòng, theo thứ tự tên tệp, dạng <code>tên-máy: tên-mục: lời</code>:</p><pre>may-99: o-dia: con 4 GB</pre><p>Tên máy là tên tệp bỏ <code>.json</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect each machine’s JSON report.|||Lấy mục cần xem trong một tệp: `jq -r '.ket_qua[] | select(.muc == 2) | .ten + \": \" + .loi'`.",
+        "Pass its basename into jq and select the highest severity.|||Lặp qua `phong/*.json`, lấy tên máy bằng `basename \"$f\" .json`, rồi đưa vào jq bằng `--arg may \"$ten\"` để ghép `$may` ở đầu dòng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-219-twenty-machines-which-one-needs-a-l.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir phong\ni=1\nwhile [ $i -le 20 ]; do\n  so=$(printf '%02d' $i); m=0; o='{\"ten\":\"o-dia\",\"muc\":0,\"loi\":\"con 180 GB\"}'; r='{\"ten\":\"ram\",\"muc\":0,\"loi\":\"con dung duoc 61%\"}'; b='{\"ten\":\"bat-may\",\"muc\":0,\"loi\":\"1 ngay chua khoi dong lai\"}'\n  case $i in\n    4) m=1; r='{\"ten\":\"ram\",\"muc\":1,\"loi\":\"con dung duoc 22%\"}' ;;\n    7) m=2; o='{\"ten\":\"o-dia\",\"muc\":2,\"loi\":\"con 6 GB\"}'; r='{\"ten\":\"ram\",\"muc\":2,\"loi\":\"con dung duoc 4%\"}' ;;\n    12) m=1; b='{\"ten\":\"bat-may\",\"muc\":1,\"loi\":\"22 ngay chua khoi dong lai\"}' ;;\n    18) m=2; b='{\"ten\":\"bat-may\",\"muc\":2,\"loi\":\"97 ngay chua khoi dong lai\"}'; r='{\"ten\":\"ram\",\"muc\":1,\"loi\":\"khong doc duoc\"}' ;;\n  esac\n  echo \"{\\\"muc\\\":$m,\\\"ket_qua\\\":[$b,$o,$r]}\" > \"phong/may-$so.json\"\n  i=$((i + 1))\ndone\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-219-twenty-machines-which-one-needs-a-l.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s xem-ngay.txt ]; then echo \"Chưa có tệp xem-ngay.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < xem-ngay.txt | sed 's/[[:space:]]*$//')\nif printf '%s\\n' \"$co\" | grep -q '^may-04\\|^may-12\\|khong doc duoc'; then echo \"Có mục mới ở mức để ý (1) lọt vào. Chỉ lấy mục có muc bằng 2.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q 'con 180 GB\\|61%\\|: 1 ngay'; then echo \"Có mục đang ổn lọt vào. Hãy xét muc của từng mục, không phải của cả máy.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q 'json\\|phong/'; then echo \"Tên máy chỉ là tên tệp, bỏ thư mục và đuôi .json.\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$co\" | grep -c '^may-07: ')\" -lt 2 ]; then echo \"Có máy bị nhiều mục lo cùng lúc, danh sách mới ghi thiếu.\"; exit 1; fi\nif [ \"$co\" != 'may-07: o-dia: con 6 GB\nmay-07: ram: con dung duoc 4%\nmay-18: bat-may: 97 ngay chua khoi dong lai' ]; then echo \"Gần đúng rồi. Xem lại dạng từng dòng (máy: mục: lời) và thứ tự.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# --arg đưa tên máy vào trong jq để ghép dòng\nfor f in phong/*.json; do\n  jq -r --arg may \"$(basename \"$f\" .json)\" '.ket_qua[] | select(.muc == 2) | $may + \": \" + .ten + \": \" + .loi' \"$f\"\ndone > xem-ngay.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The machine name comes from the file rather than the record. Including it makes the finding actionable.</p><pre>for f in phong/*.json; do\n  jq -r --arg may \"$(basename \"$f\" .json)\" '.ket_qua[] | select(.muc == 2) | $may + \": \" + .ten + \": \" + .loi' \"$f\"\ndone &gt; xem-ngay.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Đây là lý do <code>khammay</code> có cờ <code>--json</code>: chữ trên màn hình cho người đọc, JSON cho lệnh khác đọc tiếp. Từ 20 tệp còn 3 dòng, người trực đi thẳng tới hai máy. Riêng máy 18 có mục <code>ram</code> ghi \"khong doc duoc\" ở mức 1: chưa gấp, nhưng nhớ quay lại xem.</p><pre># --arg đưa tên máy vào trong jq để ghép dòng\nfor f in phong/*.json; do\n  jq -r --arg may \"$(basename \"$f\" .json)\" '.ket_qua[] | select(.muc == 2) | $may + \": \" + .ten + \": \" + .loi' \"$f\"\ndone &gt; xem-ngay.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 21.9 State changes in a function",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "echo",
+        "command substitution",
+        "functions",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-21-9-khammay"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>xau=0\nf() { xau=2; echo \"do xong\"; }\nra=$(f); echo \"$ra, xau=$xau\"\nf &gt; /dev/null; echo \"xau=$xau\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>xau=0\nf() { xau=2; echo \"do xong\"; }\nra=$(f); echo \"$ra, xau=$xau\"\nf &gt; /dev/null; echo \"xau=$xau\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 21.9 State changes in a function\n\nAnswer in the answer panel (no code needed).\n\n1. Can a function run inside $(...) change a variable outside?Hàm chạy trong $(...) có đổi được biến bên ngoài không?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\ndo xong, xau=0\nxau=2\n\nCommand substitution runs in a subshell. The direct call updates the current shell’s variable even when its output is discarded.\n\n`$(...)` chạy trong một shell con, giống một bản photo: sửa trên bản photo thì bản gốc vẫn nguyên. Gọi hàm trực tiếp thì biến đổi thật. Đây là lý do các biến đếm hay \"biến mất\".\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>do xong, xau=0\nxau=2</pre><p>Command substitution runs in a subshell. The direct call updates the current shell’s variable even when its output is discarded.</p>",
+      "solutionExplanationHtmlVi": "<pre>do xong, xau=0\nxau=2</pre><p><code>$(...)</code> chạy trong một shell con, giống một bản photo: sửa trên bản photo thì bản gốc vẫn nguyên. Gọi hàm trực tiếp thì biến đổi thật. Đây là lý do các biến đếm hay \"biến mất\".</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Can a function run inside <code>$(...)</code> change a variable outside?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hàm chạy trong <code>$(...)</code> có đổi được biến bên ngoài không?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>do xong, xau=0\nxau=2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>do xong, xau=2\nxau=2</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>do xong, xau=2\nxau=0</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>do xong, xau=0\nxau=0</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Command substitution runs in a subshell. The direct call updates the current shell’s variable even when its output is discarded.</p><p><i>VI: <code>$(...)</code> chạy trong một shell con, giống một bản photo: sửa trên bản photo thì bản gốc vẫn nguyên. Gọi hàm trực tiếp thì biến đổi thật. Đây là lý do các biến đếm hay \"biến mất\".</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 21.9 Write a grading function that never lies",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "echo",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-21-9-khammay"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A home-made health check said RAM was \"ok\" while An's computer was about to freeze. The measuring command had failed, so the number was <b>empty</b>, and the script treated empty as fine. An asks you to rewrite the grading part.<br><br>Write <code>cham.sh</code> taking 5 things: item name, measured number, watch level, worry level, and a direction <code>cao</code> or <code>thap</code>:</p><pre>bash cham.sh o-dia 12 15 5 thap</pre><p>- <code>cao</code>: higher is worse. At the watch level or above is \"watch\", at the worry level or above is \"worry\".<br>- <code>thap</code>: lower is worse. At the watch level or below is \"watch\", at the worry level or below is \"worry\".<br><br>Print 1 line and exit with the matching code:<br>- fine: <code>[ ok ] o-dia 80</code>, code <code>0</code><br>- watch: <code>[ de y ] o-dia 12</code>, code <code>1</code><br>- worry: <code>[ LO ] o-dia 3</code>, code <code>2</code><br>- number empty or not a whole non-negative number: <code>[ de y ] o-dia khong doc duoc</code>, code <code>1</code><br>- too few or too many arguments, or a direction other than <code>cao</code>/<code>thap</code>: usage to stderr, code <code>64</code></p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Một bản khám máy tự viết của An báo RAM \"ok\" trong khi máy sắp treo. Hoá ra lệnh đo bị lỗi nên con số <b>rỗng</b>, và script coi rỗng là ổn. An nhờ bạn viết lại phần chấm.<br><br>Viết <code>cham.sh</code> nhận 5 thứ: tên mục, con số đo được, mức để ý, mức lo, và chiều <code>cao</code> hoặc <code>thap</code>:</p><pre>bash cham.sh o-dia 12 15 5 thap</pre><p>- <code>cao</code>: số càng cao càng xấu. Từ mức để ý trở lên là để ý, từ mức lo trở lên là lo.<br>- <code>thap</code>: số càng thấp càng xấu. Từ mức để ý trở xuống là để ý, từ mức lo trở xuống là lo.<br><br>In 1 dòng và thoát với mã tương ứng:<br>- ổn: <code>[ ok ] o-dia 80</code>, mã <code>0</code><br>- để ý: <code>[ de y ] o-dia 12</code>, mã <code>1</code><br>- lo: <code>[ LO ] o-dia 3</code>, mã <code>2</code><br>- con số rỗng hoặc không phải số nguyên không âm: <code>[ de y ] o-dia khong doc duoc</code>, mã <code>1</code><br>- gõ thiếu hoặc thừa thứ, hoặc chiều không phải <code>cao</code>/<code>thap</code>: báo cách dùng ra stderr, mã <code>64</code></p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check the argument count and direction before comparing values.|||Thứ tự rất quan trọng: đếm số tham số (`$#`) và kiểm chiều trước, rồi tới con số có đọc được không, sau cùng mới so sánh. Mức **lo** phải được xét trước mức để ý.",
+        "Validate digits and test the critical threshold first.|||Kiểm số bằng `case \"$so\" in ''|*[!0-9]*) ... ;; esac`. Với chiều `thap` dùng `-le`, chiều `cao` dùng `-ge`. `[ $# -eq 5 ]` đếm đủ cả khi con số là chuỗi rỗng `\"\"`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-219-write-a-grading-function-that-never.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > ban-cua-an.sh <<'EOF'\n#!/usr/bin/env bash\n# Ban cu cua An: ram rong thi so sanh loi, roi roi xuong nhanh ok\n[ \"$2\" -le \"$4\" ] && echo \"[ LO ] $1 $2\" || echo \"[ ok ] $1 $2\"\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-219-write-a-grading-function-that-never.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s cham.sh ]; then echo \"Chưa có tệp cham.sh, hoặc tệp đang trống.\"; exit 1; fi\nthu() { # $1 dong mong, $2 ma mong, con lai la tham so\n  mong=$1; mm=$2; shift 2\n  ra=$(bash cham.sh \"$@\" 2>/dev/null); ma=$?\n  if [ \"$ra\" != \"$mong\" ]; then echo \"Gọi cham.sh $(printf '[%s] ' \"$@\")thì in ra: ${ra:-không có gì}. Chưa đúng.\"; exit 1; fi\n  if [ $ma != \"$mm\" ]; then echo \"Gọi cham.sh $(printf '[%s] ' \"$@\")thì chữ in ra đúng, nhưng mã thoát là $ma thay vì $mm.\"; exit 1; fi\n}\nthu \"[ de y ] ram khong doc duoc\" 1 ram \"\" 25 10 thap\nthu \"[ de y ] ram khong doc duoc\" 1 ram -3 25 10 thap\nthu \"[ de y ] cpu khong doc duoc\" 1 cpu \"12 loi\" 100 200 cao\nthu \"[ ok ] o-dia 80\" 0 o-dia 80 15 5 thap\nthu \"[ ok ] o-dia 16\" 0 o-dia 16 15 5 thap\nthu \"[ de y ] o-dia 15\" 1 o-dia 15 15 5 thap\nthu \"[ LO ] o-dia 5\" 2 o-dia 5 15 5 thap\nthu \"[ LO ] o-dia 0\" 2 o-dia 0 15 5 thap\nthu \"[ ok ] bat-may 13\" 0 bat-may 13 14 45 cao\nthu \"[ de y ] bat-may 14\" 1 bat-may 14 14 45 cao\nthu \"[ LO ] bat-may 100\" 2 bat-may 100 14 45 cao\nthu \"\" 64 o-dia 80 15 5 ngang\nthu \"\" 64 o-dia 80 15\nthu \"\" 64 o-dia 80 15 5 thap thua\nif [ -z \"$(bash cham.sh o-dia 2>&1 >/dev/null)\" ]; then echo \"Khi gõ thiếu, script cần nói cách dùng ra stderr.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Kiểm cách gọi, rồi kiểm con số, sau cùng mới so; mức lo xét trước mức để ý\ncat > cham.sh <<'EOF'\n#!/usr/bin/env bash\ndung() { echo \"dung: cham.sh <ten> <so> <de y> <lo> cao|thap\" >&2; exit 64; }\n[ $# -eq 5 ] || dung\nten=$1; so=$2; dey=$3; lo=$4\ncase $5 in cao) phep=-ge ;; thap) phep=-le ;; *) dung ;; esac\ncase $so in ''|*[!0-9]*) echo \"[ de y ] $ten khong doc duoc\"; exit 1 ;; esac\nif [ \"$so\" \"$phep\" \"$lo\" ]; then echo \"[ LO ] $ten $so\"; exit 2; fi\nif [ \"$so\" \"$phep\" \"$dey\" ]; then echo \"[ de y ] $ten $so\"; exit 1; fi\necho \"[ ok ] $ten $so\"\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Invalid readings need a distinct outcome. The direction determines which comparison signals a problem.</p><pre>cat &gt; cham.sh &lt;&lt;'EOF'\ndung() { echo \"dung: cham.sh &lt;ten&gt; &lt;so&gt; &lt;de y&gt; &lt;lo&gt; cao|thap\" &gt;&amp;2; exit 64; }\n[ $# -eq 5 ] || dung\nten=$1; so=$2; dey=$3; lo=$4\ncase $5 in cao) phep=-ge ;; thap) phep=-le ;; *) dung ;; esac\ncase $so in ''|*[!0-9]*) echo \"[ de y ] $ten khong doc duoc\"; exit 1 ;; esac\nif [ \"$so\" \"$phep\" \"$lo\" ]; then echo \"[ LO ] $ten $so\"; exit 2; fi\nif [ \"$so\" \"$phep\" \"$dey\" ]; then echo \"[ de y ] $ten $so\"; exit 1; fi\necho \"[ ok ] $ten $so\"\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>\"Không đo được\" là một câu trả lời riêng, không phải là \"ổn\". Dạng viết <code>[ ... ] &amp;&amp; echo LO || echo ok</code> rất dễ sập bẫy này: phép so lỗi thì nhánh sau dấu <code>||</code> chạy. Nhờ mã thoát 0, 1, 2 khác nhau, một script khác có thể phản ứng mà không cần đọc chữ.</p><pre># Kiểm cách gọi, rồi kiểm con số, sau cùng mới so; mức lo xét trước mức để ý\ncat &gt; cham.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\ndung() { echo \"dung: cham.sh &lt;ten&gt; &lt;so&gt; &lt;de y&gt; &lt;lo&gt; cao|thap\" &gt;&amp;2; exit 64; }\n[ $# -eq 5 ] || dung\nten=$1; so=$2; dey=$3; lo=$4\ncase $5 in cao) phep=-ge ;; thap) phep=-le ;; *) dung ;; esac\ncase $so in ''|*[!0-9]*) echo \"[ de y ] $ten khong doc duoc\"; exit 1 ;; esac\nif [ \"$so\" \"$phep\" \"$lo\" ]; then echo \"[ LO ] $ten $so\"; exit 2; fi\nif [ \"$so\" \"$phep\" \"$dey\" ]; then echo \"[ de y ] $ten $so\"; exit 1; fi\necho \"[ ok ] $ten $so\"\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 21.9 Read measurements from a file without running stray commands",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "sed",
+        "cat",
+        "bash",
+        "tail"
+      ],
+      "prerequisites": [
+        "lnx-21-9-khammay"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The team's <code>khammay</code> will soon accept measurements sent from other machines, one <code>name=number</code> file per machine. The draft reads them with <code>. so-do.txt</code> because it is quick. May objects: \"So if someone sends <code>ram_pt=$(some command)</code>, our machine <b>runs</b> it?\" May is right, and the team is waiting for your rewrite.<br><br>Write <code>bai.sh</code> taking one measurement file and printing exactly <b>3 lines in this order</b>:</p><pre>[ ok ] bat-may 3\n[ de y ] o-dia 12\n[ LO ] ram 4</pre><p>- <code>bat-may</code> comes from <code>ngay</code>: 14 and up is \"watch\", 45 and up is \"worry\" (higher is worse).<br>- <code>o-dia</code> comes from <code>o_pt</code>: 15 and below is \"watch\", 5 and below is \"worry\". <b>When <code>o_gb</code> is a number below 10 it is always \"worry\"</b>, however nice the percentage looks.<br>- <code>ram</code> comes from <code>ram_pt</code>: 25 and below is \"watch\", 10 and below is \"worry\".<br>- A number that is missing, empty, or not a whole non-negative number: <code>[ de y ] ram khong doc duoc</code>.<br><br>The exit code is the <b>worst</b> level: <code>0</code> fine, <code>1</code> watch, <code>2</code> worry. Never execute the content of the file. Ignore lines with unknown names.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bản <code>khammay</code> của nhóm sắp nhận số đo từ máy khác gửi tới, mỗi máy một tệp <code>ten=số</code>. Bản nháp dùng <code>. so-do.txt</code> để đọc cho nhanh. May phản đối: \"Ai gửi <code>ram_pt=$(lệnh gì đó)</code> thì máy mình <b>chạy</b> lệnh đó à?\" May nói đúng, và nhóm chờ bạn viết lại.<br><br>Viết <code>bai.sh</code> nhận một tệp số đo, in đúng <b>3 dòng theo thứ tự này</b>:</p><pre>[ ok ] bat-may 3\n[ de y ] o-dia 12\n[ LO ] ram 4</pre><p>- <code>bat-may</code> lấy từ <code>ngay</code>: từ 14 là để ý, từ 45 là lo (càng cao càng xấu).<br>- <code>o-dia</code> lấy từ <code>o_pt</code>: từ 15 trở xuống là để ý, từ 5 trở xuống là lo. <b>Riêng khi <code>o_gb</code> là số nhỏ hơn 10 thì luôn là lo</b>, dù phần trăm còn đẹp.<br>- <code>ram</code> lấy từ <code>ram_pt</code>: từ 25 trở xuống là để ý, từ 10 trở xuống là lo.<br>- Số thiếu, rỗng hoặc không phải số nguyên không âm: <code>[ de y ] ram khong doc duoc</code>.<br><br>Mã thoát là mức <b>xấu nhất</b>: <code>0</code> ổn, <code>1</code> để ý, <code>2</code> lo. Tuyệt đối không được chạy nội dung của tệp. Dòng có tên lạ thì bỏ qua.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Treat the file as text and extract the last value for each field.|||Coi tệp là chữ thuần: `lay() { sed -n \"s/^$1=//p\" \"$tep\" | tail -n 1; }`, rồi `ram=$(lay ram_pt)`. Giá trị `$(...)` nằm trong tệp lúc này chỉ là chữ, bash không chạy nó.",
+        "Run the shared grading function in the current shell.|||Viết một hàm `cham` dùng chung cho cả ba mục, và giữ một biến `xau` cho mức tệ nhất: `[ \"$muc\" -gt \"$xau\" ] && xau=$muc`. Gọi hàm trực tiếp, đừng gọi trong `$(...)`, nếu không `xau` sẽ mất."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-219-read-measurements-from-a-file-witho.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf 'ngay=3\\no_pt=12\\no_gb=110\\nram_pt=4\\n' > so-do.txt\nprintf 'ngay=20\\no_pt=40\\no_gb=7\\nram_pt=$(touch bi-chay)\\nla=`touch bi-chay`\\n' > so-do-la.txt\ncat > ban-nhap.sh <<'EOF'\n#!/usr/bin/env bash\n. \"./$1\"\necho \"ram $ram_pt\"\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-219-read-measurements-from-a-file-witho.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s bai.sh ]; then echo \"Chưa có tệp bai.sh, hoặc tệp đang trống.\"; exit 1; fi\ntrap 'rm -f .kiem-so .kiem-bi-chay' EXIT\nrm -f .kiem-bi-chay\nthu() { # $1 mong, $2 ma, $3 mo ta\n  ra=$(bash bai.sh ./.kiem-so 2>/dev/null); ma=$?\n  if [ -e .kiem-bi-chay ]; then echo \"$3: script đã CHẠY một lệnh nằm trong tệp số đo. Hãy đọc tệp như chữ thuần.\"; exit 1; fi\n  if [ \"$ra\" != \"$1\" ]; then echo \"$3: kết quả chưa đúng. Script in:\"; printf '%s\\n' \"${ra:-không có gì}\" | head -4; exit 1; fi\n  if [ $ma != \"$2\" ]; then echo \"$3: ba dòng đúng rồi, nhưng mã thoát là $ma, cần $2.\"; exit 1; fi\n}\nprintf 'ngay=3\\no_pt=60\\no_gb=300\\nram_pt=71\\n' > .kiem-so\nthu '[ ok ] bat-may 3\n[ ok ] o-dia 60\n[ ok ] ram 71' 0 \"Máy khoẻ\"\nprintf 'ngay=20\\no_pt=40\\no_gb=7\\nram_pt=$(touch .kiem-bi-chay)\\nla=`touch .kiem-bi-chay`\\n' > .kiem-so\nthu '[ de y ] bat-may 20\n[ LO ] o-dia 40\n[ de y ] ram khong doc duoc' 2 \"Tệp có cài lệnh lạ, ổ chỉ còn 7 GB\"\nprintf 'ram_pt=25\\nxram_pt=99\\nngay=45\\no_pt=15\\no_gb=10\\n' > .kiem-so\nthu '[ LO ] bat-may 45\n[ de y ] o-dia 15\n[ de y ] ram 25' 2 \"Các số nằm đúng ở mức giới hạn, đổi thứ tự dòng\"\nprintf 'o_pt=80\\nngay=\\n' > .kiem-so\nthu '[ de y ] bat-may khong doc duoc\n[ ok ] o-dia 80\n[ de y ] ram khong doc duoc' 1 \"Tệp thiếu nhiều số\"\nprintf 'ngay=1\\no_pt=6\\no_gb=khong ro\\nram_pt=11' > .kiem-so\nthu '[ ok ] bat-may 1\n[ de y ] o-dia 6\n[ de y ] ram 11' 1 \"o_gb không phải số\"\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# sed chỉ đọc chữ sau dấu bằng, nên lệnh cài trong tệp không bao giờ chạy\ncat > bai.sh <<'EOF'\n#!/usr/bin/env bash\ntep=$1\nxau=0\nlay() { sed -n \"s/^$1=//p\" \"$tep\" | tail -n 1; }\nla_so() { case $1 in ''|*[!0-9]*) return 1 ;; esac; }\nghi() { echo \"$2 $3 $4\"; if [ \"$1\" -gt \"$xau\" ]; then xau=$1; fi; }\ncham() { # ten so dey lo phep\n  if ! la_so \"$2\"; then ghi 1 '[ de y ]' \"$1\" 'khong doc duoc'\n  elif [ \"$2\" \"$5\" \"$4\" ]; then ghi 2 '[ LO ]' \"$1\" \"$2\"\n  elif [ \"$2\" \"$5\" \"$3\" ]; then ghi 1 '[ de y ]' \"$1\" \"$2\"\n  else ghi 0 '[ ok ]' \"$1\" \"$2\"; fi\n}\ncham bat-may \"$(lay ngay)\" 14 45 -ge\no=$(lay o_pt); gb=$(lay o_gb)\nif la_so \"$o\" && la_so \"$gb\" && [ \"$gb\" -lt 10 ]; then ghi 2 '[ LO ]' o-dia \"$o\"; else cham o-dia \"$o\" 15 5 -le; fi\ncham ram \"$(lay ram_pt)\" 25 10 -le\nexit \"$xau\"\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Text extraction avoids executing embedded instructions. Calling the function directly preserves the highest severity across measurements.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\ntep=$1\nxau=0\nlay() { sed -n \"s/^$1=//p\" \"$tep\" | tail -n 1; }\nla_so() { case $1 in ''|*[!0-9]*) return 1 ;; esac; }\nghi() { echo \"$2 $3 $4\"; if [ \"$1\" -gt \"$xau\" ]; then xau=$1; fi; }\ncham() { # ten so dey lo phep\n  if ! la_so \"$2\"; then ghi 1 '[ de y ]' \"$1\" 'khong doc duoc'\n  elif [ \"$2\" \"$5\" \"$4\" ]; then ghi 2 '[ LO ]' \"$1\" \"$2\"\n  elif [ \"$2\" \"$5\" \"$3\" ]; then ghi 1 '[ de y ]' \"$1\" \"$2\"\n  else ghi 0 '[ ok ]' \"$1\" \"$2\"; fi\n}\ncham bat-may \"$(lay ngay)\" 14 45 -ge\no=$(lay o_pt); gb=$(lay o_gb)\nif la_so \"$o\" &amp;&amp; la_so \"$gb\" &amp;&amp; [ \"$gb\" -lt 10 ]; then ghi 2 '[ LO ]' o-dia \"$o\"; else cham o-dia \"$o\" 15 5 -le; fi\ncham ram \"$(lay ram_pt)\" 25 10 -le\nexit \"$xau\"\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Dấu chấm (<code>source</code>) không \"đọc\" tệp mà <b>chạy</b> nó. Với tệp của chính mình thì tiện, với tệp người khác gửi thì là mở cửa mời vào. Đọc bằng <code>sed</code> theo từng tên đã biết, giá trị lạ chỉ còn là chữ, rồi <code>la_so</code> chặn nó lại. Cách này gọi là danh sách cho phép: chỉ nhận đúng những gì mình chờ.</p><pre># sed chỉ đọc chữ sau dấu bằng, nên lệnh cài trong tệp không bao giờ chạy\ncat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\ntep=$1\nxau=0\nlay() { sed -n \"s/^$1=//p\" \"$tep\" | tail -n 1; }\nla_so() { case $1 in ''|*[!0-9]*) return 1 ;; esac; }\nghi() { echo \"$2 $3 $4\"; if [ \"$1\" -gt \"$xau\" ]; then xau=$1; fi; }\ncham() { # ten so dey lo phep\n  if ! la_so \"$2\"; then ghi 1 '[ de y ]' \"$1\" 'khong doc duoc'\n  elif [ \"$2\" \"$5\" \"$4\" ]; then ghi 2 '[ LO ]' \"$1\" \"$2\"\n  elif [ \"$2\" \"$5\" \"$3\" ]; then ghi 1 '[ de y ]' \"$1\" \"$2\"\n  else ghi 0 '[ ok ]' \"$1\" \"$2\"; fi\n}\ncham bat-may \"$(lay ngay)\" 14 45 -ge\no=$(lay o_pt); gb=$(lay o_gb)\nif la_so \"$o\" &amp;&amp; la_so \"$gb\" &amp;&amp; [ \"$gb\" -lt 10 ]; then ghi 2 '[ LO ]' o-dia \"$o\"; else cham o-dia \"$o\" 15 5 -le; fi\ncham ram \"$(lay ram_pt)\" 25 10 -le\nexit \"$xau\"\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

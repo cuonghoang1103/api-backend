@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-10-1-dia-day",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-10-1-dia-day"
+  },
+  "exercises": [
+    {
+      "title": "Linux 10.1 Sorting disk usage",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "sort",
+        "tail",
+        "awk"
+      ],
+      "prerequisites": [
+        "lnx-10-1-dia-day"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '165M\\tvar/lib\\n207M\\tvar\\n3.1M\\tvar/cache\\n40M\\tvar/log\\n' | sort | tail -n 1 | awk '{print $2}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '165M\\tvar/lib\\n207M\\tvar\\n3.1M\\tvar/cache\\n40M\\tvar/log\\n' | sort | tail -n 1 | awk '{print $2}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 10.1 Sorting disk usage\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nvar/log\n\nPlain sort compares text. The string beginning with 4 sorts after the line beginning with 3, regardless of the units.\n\nVì thiếu cờ `-h` trên `sort`, các dòng bị sắp xếp theo thứ tự chữ cái từng ký tự từ trái sang phải: `165M`, `207M`, `3.1M`, `40M`. Ký tự `4` đứng sau `3`, `2`, `1` nên `40M\tvar/log` nằm ở dòng cuối và bị chọn nhầm làm thư mục lớn nhất.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>var/log</pre><p>Plain sort compares text. The string beginning with 4 sorts after the line beginning with 3, regardless of the units.</p>",
+      "solutionExplanationHtmlVi": "<pre>var/log</pre><p>Vì thiếu cờ <code>-h</code> trên <code>sort</code>, các dòng bị sắp xếp theo thứ tự chữ cái từng ký tự từ trái sang phải: <code>165M</code>, <code>207M</code>, <code>3.1M</code>, <code>40M</code>. Ký tự <code>4</code> đứng sau <code>3</code>, <code>2</code>, <code>1</code> nên <code>40M\tvar/log</code> nằm ở dòng cuối và bị chọn nhầm làm thư mục lớn nhất.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>var</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>var/log</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>var/lib</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>var/cache</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Plain sort compares text. The string beginning with 4 sorts after the line beginning with 3, regardless of the units.</p><p><i>VI: Vì thiếu cờ <code>-h</code> trên <code>sort</code>, các dòng bị sắp xếp theo thứ tự chữ cái từng ký tự từ trái sang phải: <code>165M</code>, <code>207M</code>, <code>3.1M</code>, <code>40M</code>. Ký tự <code>4</code> đứng sau <code>3</code>, <code>2</code>, <code>1</code> nên <code>40M\tvar/log</code> nằm ở dòng cuối và bị chọn nhầm làm thư mục lớn nhất.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 10.1 Truncate an active log file without changing its inode",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "file",
+        "redirection",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-10-1-dia-day"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow web server has a growing log file at <code>logs/access.log</code>. The web process still holds this file open for writing; if you remove it with <code>rm</code>, the name disappears while the <b>inode</b> stays allocated, so <code>df</code> will not free any space.<br><br>Empty <code>logs/access.log</code> down to <b>0 bytes</b> while <b>keeping its original inode</b> (do not delete and recreate it).<br><br>Portable hint for both macOS and Linux: truncate in place with empty redirection (for example <code>: &gt; logs/access.log</code>). On Linux you can also use <code>truncate -s 0 logs/access.log</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ web của dự án LabFlow có file <code>logs/access.log</code> đang phình to. Tiến trình web vẫn đang mở file này để ghi; nếu bạn xóa nó bằng <code>rm</code>, tên file mất nhưng <b>inode</b> vẫn bị giữ mở nên dung lượng ổ đĩa (<code>df</code>) không giảm.<br><br>Hãy làm trống <code>logs/access.log</code> về <b>0 byte</b> nhưng <b>giữ nguyên inode</b> của file (không xóa rồi tạo lại).<br><br>Gợi ý cú pháp chạy được trên cả macOS và Linux: chuyển hướng ghi rỗng tại chỗ (ví dụ <code>: &gt; logs/access.log</code>). Trên Linux bạn cũng có thể dùng <code>truncate -s 0 logs/access.log</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use a shell redirection.|||Không dùng `rm`. Khi mở lại một file đã có bằng toán tử `>` (ví dụ `: > tệp`), shell cắt nội dung file về 0 byte ngay trên inode cũ.",
+        "Redirect the no-op command into access.log.|||Gõ đúng một lệnh `: > logs/access.log` rồi kiểm tra kích thước bằng `ls -lh logs/access.log`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-101-truncate-an-active-log-file-without.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p logs .meta\nawk 'BEGIN { for (i = 1; i <= 2000; i++) printf \"10.0.0.1 - - [2026-08-18:10:00:00] \\\"GET /api/orders/%d HTTP/1.1\\\" 200 512\\n\", i }' > logs/access.log\nln logs/access.log .meta/inode.ref\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-101-truncate-an-active-log-file-without.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -e logs/access.log ]; then\n  echo \"Không tìm thấy tệp logs/access.log; không được xóa mất file log đang mở.\"\n  exit 1\nfi\nif [ ! -f logs/access.log ] || [ -L logs/access.log ]; then\n  echo \"logs/access.log phải là file thường, không phải thư mục hay liên kết mềm (symlink).\"\n  exit 1\nfi\nif ! [ logs/access.log -ef .meta/inode.ref ]; then\n  echo \"Inode của logs/access.log đã bị thay đổi; hãy làm trống tại chỗ thay vì xóa rồi tạo lại.\"\n  exit 1\nfi\nif [ -s logs/access.log ]; then\n  echo \"logs/access.log vẫn còn dữ liệu, chưa được cắt về 0 byte.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Cắt file về 0 byte tại chỗ bằng chuyển hướng rỗng để giữ nguyên inode đang mở\n: > logs/access.log\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Truncation empties the existing inode. Open descriptors still refer to the same file.</p><pre>: &gt; logs/access.log</pre>",
+      "solutionExplanationHtmlVi": "<p>Lệnh <code>: &gt; logs/access.log</code> (cũng như <code>truncate -s 0</code> trên Linux) mở lại chính inode hiện tại với cờ cắt rỗng (<code>O_TRUNC</code>), giải phóng ngay các khối dữ liệu về 0 byte mà tiến trình đang ghi không bị đứt kết nối. Ngược lại, <code>rm</code> chỉ gỡ tên file; nếu có tiến trình đang giữ file mở, inode cũ cùng toàn bộ dung lượng vẫn còn nguyên trên đĩa trong khi file mới tạo lại mang inode khác.</p><pre># Cắt file về 0 byte tại chỗ bằng chuyển hướng rỗng để giữ nguyên inode đang mở\n: &gt; logs/access.log</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 10.1 Truncating a hard link",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "ln",
+        "wc",
+        "tr"
+      ],
+      "prerequisites": [
+        "lnx-10-1-dia-day"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'access\\n' &gt; a.log\nln a.log b.log\n: &gt; a.log\nwc -c &lt; b.log | tr -d ' '</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'access\\n' &gt; a.log\nln a.log b.log\n: &gt; a.log\nwc -c &lt; b.log | tr -d ' '</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 10.1 Truncating a hard link\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n0\n\nThe two names share an inode. Truncating through one name leaves zero bytes through the other.\n\n`ln a.log b.log` tạo hai tên cùng trỏ vào một inode duy nhất. Lệnh `: > a.log` cắt nội dung của chính inode đó về 0 byte tại chỗ (giống `truncate -s 0`), nên đọc qua `b.log` cũng cho kích thước `0` — khác với `rm a.log`, vốn chỉ gỡ tên `a.log` mà vẫn để nguyên 7 byte trên `b.log`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>0</pre><p>The two names share an inode. Truncating through one name leaves zero bytes through the other.</p>",
+      "solutionExplanationHtmlVi": "<pre>0</pre><p><code>ln a.log b.log</code> tạo hai tên cùng trỏ vào một inode duy nhất. Lệnh <code>: &gt; a.log</code> cắt nội dung của chính inode đó về 0 byte tại chỗ (giống <code>truncate -s 0</code>), nên đọc qua <code>b.log</code> cũng cho kích thước <code>0</code> — khác với <code>rm a.log</code>, vốn chỉ gỡ tên <code>a.log</code> mà vẫn để nguyên 7 byte trên <code>b.log</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>1</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>6</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>7</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>0</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The two names share an inode. Truncating through one name leaves zero bytes through the other.</p><p><i>VI: <code>ln a.log b.log</code> tạo hai tên cùng trỏ vào một inode duy nhất. Lệnh <code>: &gt; a.log</code> cắt nội dung của chính inode đó về 0 byte tại chỗ (giống <code>truncate -s 0</code>), nên đọc qua <code>b.log</code> cũng cho kích thước <code>0</code> — khác với <code>rm a.log</code>, vốn chỉ gỡ tên <code>a.log</code> mà vẫn để nguyên 7 byte trên <code>b.log</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 10.1 Find the largest subdirectory",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "du",
+        "sort",
+        "tail",
+        "awk"
+      ],
+      "prerequisites": [
+        "lnx-10-1-dia-day"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  The setup requires python3 to create the sample files.</p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The order server disk is nearly full. The <code>srv</code> directory contains four subdirectories: <code>srv/cache</code>, <code>srv/logs</code>, <code>srv/uploads</code>, and <code>srv/releases</code>.<br><br>Use <code>du</code> to measure the size of each first-level subdirectory in <code>srv</code>, sort them in human-readable size order (<code>sort -h</code>), and write <b>only the path of the largest subdirectory</b> to <code>ket-qua.txt</code> (1 line, format <code>srv/&lt;name&gt;</code>, with no size column and no trailing <code>/</code>).<br><br>Example <code>ket-qua.txt</code> format: <code>srv/logs</code><br><br>Note: on macOS use <code>du -sh srv/*</code> or <code>du -h -d 1 srv</code> (<code>--max-depth=1</code> is not supported on BSD <code>du</code>).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  Cần có python3 để tạo dữ liệu mẫu.</p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Ổ đĩa máy chủ đơn hàng sắp đầy. Trong thư mục <code>srv</code> có bốn thư mục con: <code>srv/cache</code>, <code>srv/logs</code>, <code>srv/uploads</code> và <code>srv/releases</code>.<br><br>Hãy dùng <code>du</code> để đo dung lượng từng thư mục con cấp 1 trong <code>srv</code>, sắp xếp theo kích thước người đọc được (<code>sort -h</code>), rồi ghi <b>duy nhất đường dẫn của thư mục con lớn nhất</b> vào tệp <code>ket-qua.txt</code> (1 dòng, dạng <code>srv/&lt;ten&gt;</code>, không kèm số dung lượng và không có dấu <code>/</code> ở cuối).<br><br>Ví dụ định dạng <code>ket-qua.txt</code>: <code>srv/logs</code><br><br>Lưu ý: trên macOS hãy dùng <code>du -sh srv/*</code> hoặc <code>du -h -d 1 srv</code> (không dùng <code>--max-depth=1</code>).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Summarize each directory with du -sh.|||Dùng `du -sh srv/*` để mỗi dòng chỉ là một thư mục con (không lẫn dòng tổng của chính `srv`), rồi đẩy qua `sort -h`.",
+        "Sort by human-readable sizes and extract the last path.|||Lấy dòng cuối cùng bằng `tail -n 1` và tách cột đường dẫn thứ 2 bằng `awk '{print $2}'`, sau đó ghi vào `ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-101-find-the-largest-subdirectory.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p srv/cache srv/logs srv/uploads srv/releases\npython3 -c '\nimport random\ndef make(path, chunks8k):\n    r = random.Random(path)\n    with open(path, \"wb\") as f:\n        for _ in range(chunks8k):\n            f.write(r.getrandbits(65536).to_bytes(8192, \"little\"))\nmake(\"srv/logs/app.bin\", 10)\nmake(\"srv/cache/pkg.bin\", 50)\nmake(\"srv/uploads/img.bin\", 112)\nmake(\"srv/releases/build.bin\", 256)\n'\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-101-find-the-largest-subdirectory.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 1 ]; then\n  echo \"ket-qua.txt cần có đúng 1 dòng (hiện có $lines dòng).\"\n  exit 1\nfi\nans=$(cat ket-qua.txt)\nif [ \"$ans\" = \"srv\" ]; then\n  echo \"Bạn đang ghi thư mục cha; đề yêu cầu thư mục con cấp 1 lớn nhất bên trong srv.\"\n  exit 1\nfi\nif [ \"$ans\" = \"srv/uploads\" ]; then\n  echo \"Chưa đúng thư mục lớn nhất — kiểm tra lại cờ -h của lệnh sort để tránh sắp xếp theo chữ cái.\"\n  exit 1\nfi\nif [ \"$ans\" != \"srv/releases\" ]; then\n  echo \"Nội dung ket-qua.txt chưa đúng định dạng srv/<tên> hoặc chưa phải thư mục lớn nhất.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đo dung lượng từng thư mục con, sắp xếp theo đơn vị người đọc được (-h) và lấy tên thư mục cuối cùng\ndu -sh srv/* | sort -h | tail -n 1 | awk '{print $2}' > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The human-readable comparison accounts for units. The final row identifies the largest subtree.</p><pre>du -sh srv/* | sort -h | tail -n 1 | awk '{print $2}' &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>du -sh srv/*</code> tính tổng dung lượng dạng dễ đọc (<code>K</code>, <code>M</code>) cho từng thư mục con mà không in dòng tổng của <code>srv</code>. Khi nối sang <code>sort -h</code>, <code>2.0M</code> được hiểu là lớn hơn <code>896K</code>. Nếu quên <code>-h</code>, <code>sort</code> so sánh từng ký tự từ trái sang phải (<code>8</code> lớn hơn <code>2</code>) và chọn nhầm <code>srv/uploads</code>.</p><pre># Đo dung lượng từng thư mục con, sắp xếp theo đơn vị người đọc được (-h) và lấy tên thư mục cuối cùng\ndu -sh srv/* | sort -h | tail -n 1 | awk '{print $2}' &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 10.1 Rounded free space",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "tail",
+        "tr",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-10-1-dia-day"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>avail_mb=$(printf 'Avail\\n 4120M\\n' | tail -n 1 | tr -dc '0-9')\navail_bg=$(( (avail_mb + 1023) / 1024 ))\n[ \"$avail_mb\" -ge 5120 ] &amp;&amp; echo \"MB:ok\" || echo \"MB:fail\"\n[ \"$avail_bg\" -ge 5 ] &amp;&amp; echo \"BG:ok\" || echo \"BG:fail\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>avail_mb=$(printf 'Avail\\n 4120M\\n' | tail -n 1 | tr -dc '0-9')\navail_bg=$(( (avail_mb + 1023) / 1024 ))\n[ \"$avail_mb\" -ge 5120 ] &amp;&amp; echo \"MB:ok\" || echo \"MB:fail\"\n[ \"$avail_bg\" -ge 5 ] &amp;&amp; echo \"BG:ok\" || echo \"BG:fail\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 10.1 Rounded free space\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nMB:fail\nBG:ok\n\nRounding up to whole units makes the second check pass despite insufficient exact capacity.\n\n`4120M` nhỏ hơn `5120M` (5 GiB) nên phép so sánh bằng MB trả về `MB:fail`. Tuy nhiên phép làm tròn lên giống `df -BG` biến `4120M` (4.02 GiB) thành `(4120 + 1023) / 1024 = 5` (5G), khiến phép kiểm tra theo GB lọt qua (`BG:ok`). Vì vậy script kiểm tra ổ đĩa phải luôn so sánh bằng MB (`-BM`) hoặc byte (`-B1`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>MB:fail\nBG:ok</pre><p>Rounding up to whole units makes the second check pass despite insufficient exact capacity.</p>",
+      "solutionExplanationHtmlVi": "<pre>MB:fail\nBG:ok</pre><p><code>4120M</code> nhỏ hơn <code>5120M</code> (5 GiB) nên phép so sánh bằng MB trả về <code>MB:fail</code>. Tuy nhiên phép làm tròn lên giống <code>df -BG</code> biến <code>4120M</code> (4.02 GiB) thành <code>(4120 + 1023) / 1024 = 5</code> (5G), khiến phép kiểm tra theo GB lọt qua (<code>BG:ok</code>). Vì vậy script kiểm tra ổ đĩa phải luôn so sánh bằng MB (<code>-BM</code>) hoặc byte (<code>-B1</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>MB:ok\nBG:ok</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>MB:fail\nBG:ok</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>MB:ok\nBG:fail</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>MB:fail\nBG:fail</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Rounding up to whole units makes the second check pass despite insufficient exact capacity.</p><p><i>VI: <code>4120M</code> nhỏ hơn <code>5120M</code> (5 GiB) nên phép so sánh bằng MB trả về <code>MB:fail</code>. Tuy nhiên phép làm tròn lên giống <code>df -BG</code> biến <code>4120M</code> (4.02 GiB) thành <code>(4120 + 1023) / 1024 = 5</code> (5G), khiến phép kiểm tra theo GB lọt qua (<code>BG:ok</code>). Vì vậy script kiểm tra ổ đĩa phải luôn so sánh bằng MB (<code>-BM</code>) hoặc byte (<code>-B1</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 10.1 Diagnose inode exhaustion and find the directory with the most files",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "file",
+        "find",
+        "ls"
+      ],
+      "prerequisites": [
+        "lnx-10-1-dia-day"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  The setup requires python3 to create the sample files.</p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The order service fails with <code>No space left on device</code>, even though <code>df-h.txt</code> shows more than half the disk is free. The admin saved <code>df -i</code> output to <code>df-i.txt</code> and copied the application directory tree into <code>app/</code>.<br><br>Diagnose the cause:<br>1. From <code>df-i.txt</code>, find the mount point (<code>Mounted on</code>) at <code>100%</code> inode usage (<code>IFree</code> is <code>0</code>).<br>2. Inside <code>app/</code>, find the first-level subdirectory holding the <b>most files</b> (count files, not bytes).<br>3. Write exactly 2 lines to <code>ket-qua.txt</code> in this format:<br><br>    mount=&lt;mount_point&gt;<br>    dir=&lt;directory_path&gt;<br><br>Example format:<br><br>    mount=/data<br>    dir=app/cache</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  Cần có python3 để tạo dữ liệu mẫu.</p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hệ thống đơn hàng báo <code>No space left on device</code>, dù xem tệp <code>df-h.txt</code> ổ đĩa vẫn còn trống hơn một nửa dung lượng. Quản trị viên đã xuất thêm đầu ra <code>df -i</code> vào tệp <code>df-i.txt</code> và chép cấu trúc thư mục ứng dụng vào <code>app/</code>.<br><br>Hãy thực hiện chẩn đoán:<br>1. Từ <code>df-i.txt</code>, tìm điểm gắn kết (<code>Mounted on</code>) đã dùng hết <code>100%</code> inode (<code>IFree</code> bằng <code>0</code>).<br>2. Trong thư mục <code>app/</code>, tìm thư mục con cấp 1 đang chứa <b>nhiều file nhất</b> (đếm số lượng file, không phải tổng dung lượng byte).<br>3. Ghi đúng 2 dòng vào <code>ket-qua.txt</code> theo định dạng:<br><br>    mount=&lt;diem_gan_ket&gt;<br>    dir=&lt;duong_dan_thu_muc&gt;<br><br>Ví dụ định dạng:<br><br>    mount=/data<br>    dir=app/cache</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Look for exhausted inodes in df-i.txt.|||Đọc `df-i.txt` và lọc dòng có cột `IFree` bằng `0` (hoặc `IUse%` bằng `100%`), lấy cột cuối cùng (`Mounted on`).",
+        "Count entries in each immediate child of app and rank the totals.|||Để đếm file trong từng thư mục con cấp 1 của `app/` chạy được trên cả Mac và Linux, dùng vòng lặp hoặc `find app -mindepth 1 -maxdepth 1 -type d -exec sh -c 'echo \"$(ls -A \"$1\" | wc -l | tr -d \" \") $1\"' _ {} \\; | sort -rn`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-101-diagnose-inode-exhaustion-and-find-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > df-h.txt\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/vda1        79G   31G   44G  42% /\n/dev/vdb1       200G   36G  154G  19% /data\ntmpfs           3.9G     0  3.9G   0% /dev/shm\nEOF\n\ncat <<'EOF' > df-i.txt\nFilesystem      Inodes   IUsed    IFree IUse% Mounted on\n/dev/vda1      5242880 5242880        0  100% /\n/dev/vdb1     13107200  655360 12451840    5% /data\ntmpfs          1012400       1  1012399    1% /dev/shm\nEOF\n\nmkdir -p app/media app/backups app/cache app/sessions\npython3 -c '\nimport random\ndef make(path, chunks8k):\n    r = random.Random(path)\n    with open(path, \"wb\") as f:\n        for _ in range(chunks8k):\n            f.write(r.getrandbits(65536).to_bytes(8192, \"little\"))\nmake(\"app/media/video1.bin\", 128)\nmake(\"app/media/video2.bin\", 128)\nmake(\"app/backups/db.bin\", 96)\n'\ni=1\nwhile [ \"$i\" -le 12 ]; do\n  : > \"app/cache/c_$i\"\n  i=$((i + 1))\ndone\ni=1\nwhile [ \"$i\" -le 140 ]; do\n  : > \"app/sessions/sess_$i\"\n  i=$((i + 1))\ndone\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-101-diagnose-inode-exhaustion-and-find-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 2 ]; then\n  echo \"ket-qua.txt cần có đúng 2 dòng theo mẫu mount=... và dir=... (hiện có $lines dòng).\"\n  exit 1\nfi\nl1=$(sed -n '1p' ket-qua.txt)\nl2=$(sed -n '2p' ket-qua.txt)\nif [ \"$l1\" != \"mount=/\" ]; then\n  echo \"Dòng 1 chưa đúng điểm gắn kết hết inode trong df-i.txt (định dạng mount=<điểm_gắn_kết>).\"\n  exit 1\nfi\nif [ \"$l2\" = \"dir=app/media\" ]; then\n  echo \"Dòng 2 đang chọn thư mục nhiều byte nhất, chưa phải thư mục chứa nhiều file (inode) nhất.\"\n  exit 1\nfi\nif [ \"$l2\" != \"dir=app/sessions\" ]; then\n  echo \"Dòng 2 chưa đúng thư mục con chứa nhiều file nhất trong app/ (định dạng dir=app/<tên>).\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tìm điểm gắn kết hết inode từ df-i.txt\nmnt=$(awk 'NR > 1 && ($4 == 0 || $5 == \"100%\") { print $6; exit }' df-i.txt)\n# Đếm số file trong từng thư mục con cấp 1 của app/ rồi chọn thư mục nhiều file nhất\ntop_dir=$(find app -mindepth 1 -maxdepth 1 -type d -exec sh -c 'printf \"%s %s\\n\" \"$(ls -A \"$1\" | wc -l | tr -d \" \")\" \"$1\"' _ {} \\; | sort -rn | head -n 1 | awk '{print $2}')\nprintf 'mount=%s\\ndir=%s\\n' \"$mnt\" \"$top_dir\" > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The inode table can be full even when space is available. The largest collection of entries is a useful starting point.</p><pre>mnt=$(awk 'NR &gt; 1 &amp;&amp; ($4 == 0 || $5 == \"100%\") { print $6; exit }' df-i.txt)\ntop_dir=$(find app -mindepth 1 -maxdepth 1 -type d -exec sh -c 'printf \"%s %s\\n\" \"$(ls -A \"$1\" | wc -l | tr -d \" \")\" \"$1\"' _ {} \\; | sort -rn | head -n 1 | awk '{print $2}')\nprintf 'mount=%s\\ndir=%s\\n' \"$mnt\" \"$top_dir\" &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Mỗi file (kể cả file rỗng 0 byte) đều tiêu tốn 1 inode. Khi <code>df -i</code> báo <code>IUse%</code> là <code>100%</code> (<code>IFree = 0</code>), việc xóa vài file lớn trong <code>app/media</code> chỉ giải phóng được vài inode và không khắc phục được lỗi. Phải đếm số file trong từng thư mục để tìm nơi sinh ra hàng loạt file nhỏ (<code>app/sessions</code>).</p><pre># Tìm điểm gắn kết hết inode từ df-i.txt\nmnt=$(awk 'NR &gt; 1 &amp;&amp; ($4 == 0 || $5 == \"100%\") { print $6; exit }' df-i.txt)\n# Đếm số file trong từng thư mục con cấp 1 của app/ rồi chọn thư mục nhiều file nhất\ntop_dir=$(find app -mindepth 1 -maxdepth 1 -type d -exec sh -c 'printf \"%s %s\\n\" \"$(ls -A \"$1\" | wc -l | tr -d \" \")\" \"$1\"' _ {} \\; | sort -rn | head -n 1 | awk '{print $2}')\nprintf 'mount=%s\\ndir=%s\\n' \"$mnt\" \"$top_dir\" &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 10.1 Find individual files exceeding a size threshold",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "file",
+        "wc",
+        "find",
+        "printf"
+      ],
+      "prerequisites": [
+        "lnx-10-1-dia-day"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  The setup requires python3 to create the sample files.</p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow <code>photos/</code> directory is growing fast. It contains both a folder of small thumbnails (40 KiB each) and a few large individual files buried in nested subdirectories.<br><br>Use <code>find</code> to locate all <b>regular files</b> (<code>-type f</code>) inside <code>photos/</code> larger than <code>500 KiB</code> (<code>-size +500k</code>), sort them by <b>byte size descending</b>, and write their paths (one path per line, without sizes) to <code>ket-qua.txt</code>.<br><br>Example <code>ket-qua.txt</code> format:<br><br>    photos/raw/clip.bin<br>    photos/tmp/backup.dat</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  Cần có python3 để tạo dữ liệu mẫu.</p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục ảnh <code>photos/</code> của dự án LabFlow tăng dung lượng nhanh. Bên trong có cả thư mục chứa nhiều ảnh thu nhỏ (mỗi ảnh chỉ 40 KiB) lẫn một số file đơn lẻ nặng nằm sâu ở nhiều thư mục con.<br><br>Hãy dùng <code>find</code> tìm tất cả <b>file thường</b> (<code>-type f</code>) trong <code>photos/</code> có kích thước lớn hơn <code>500 KiB</code> (<code>-size +500k</code>), sắp xếp theo <b>kích thước byte giảm dần</b>, rồi ghi danh sách đường dẫn (mỗi dòng một đường dẫn, không kèm số kích thước) vào <code>ket-qua.txt</code>.<br><br>Ví dụ định dạng <code>ket-qua.txt</code>:<br><br>    photos/raw/clip.bin<br>    photos/tmp/backup.dat</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use find with a regular-file test and a size threshold.|||Dùng `find photos -type f -size +500k` để lọc đúng các file đơn lẻ lớn hơn 500 KiB (chú ý chữ `k` thường để chạy giống nhau trên cả macOS và Linux).",
+        "Measure exact bytes and sort numerically before extracting paths.|||Đo kích thước byte của từng file tìm được (ví dụ `wc -c < \"$f\" | tr -d ' '`), ghép `<bytes> <đường_dẫn>`, sắp xếp giảm dần theo số bằng `sort -rn`, rồi giữ lại cột đường dẫn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-101-find-individual-files-exceeding-a-s.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p photos/raw photos/thumbs photos/exports/2026 photos/tmp\npython3 -c '\nimport random\ndef make(path, kb):\n    r = random.Random(path)\n    with open(path, \"wb\") as f:\n        for _ in range(kb):\n            f.write(r.getrandbits(8192).to_bytes(1024, \"little\"))\nmake(\"photos/raw/shoot-01.bin\", 1200)\nmake(\"photos/exports/2026/archive.tar\", 2100)\nmake(\"photos/tmp/dump.dat\", 650)\nmake(\"photos/raw/small.jpg\", 450)\nfor i in range(1, 25):\n    make(f\"photos/thumbs/t{i:02d}.jpg\", 40)\n'\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-101-find-individual-files-exceeding-a-s.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 3 ]; then\n  echo \"Số lượng file trong ket-qua.txt chưa đúng (cần lọc các file đơn lẻ lớn hơn 500 KiB, hiện có $lines dòng).\"\n  exit 1\nfi\nexpected=$(printf 'photos/exports/2026/archive.tar\\nphotos/raw/shoot-01.bin\\nphotos/tmp/dump.dat\\n')\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  first=$(sed -n '1p' ket-qua.txt)\n  if [ \"$first\" = \"photos/tmp/dump.dat\" ]; then\n    echo \"Thứ tự sắp xếp chưa đúng theo giá trị số giảm dần — kiểm tra lại cờ -rn của sort.\"\n    exit 1\n  fi\n  echo \"Danh sách hoặc thứ tự đường dẫn trong ket-qua.txt chưa đúng.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tìm các file đơn lẻ > 500 KiB, đo kích thước byte bằng wc -c, sắp giảm dần theo số (-rn)\nfind photos -type f -size +500k -exec sh -c 'for f; do printf \"%s\\t%s\\n\" \"$(wc -c < \"$f\" | tr -d \" \")\" \"$f\"; done' _ {} + \\\n  | sort -rn \\\n  | awk '{print $2}' \\\n  > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The size test narrows the candidates. Exact byte counts distinguish files that round to the same unit.</p><pre>find photos -type f -size +500k -exec sh -c 'for f; do printf \"%s\\t%s\\n\" \"$(wc -c &lt; \"$f\" | tr -d \" \")\" \"$f\"; done' _ {} + \\\n  | sort -rn \\\n  | awk '{print $2}' \\\n  &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>find photos -type f -size +500k</code> chỉ lấy các file thường có kích thước vượt 500 KiB nên tự động bỏ qua <code>small.jpg</code> (450 KiB) và 24 ảnh trong <code>photos/thumbs/</code> (mỗi ảnh 40 KiB, dù tổng thư mục gần 1 MiB). Khi sắp xếp theo số byte, bắt buộc dùng <code>sort -rn</code>; nếu chỉ dùng <code>sort -r</code>, <code>665600</code> sẽ đứng trước <code>2150400</code> vì ký tự <code>6</code> lớn hơn <code>2</code>.</p><pre># Tìm các file đơn lẻ &gt; 500 KiB, đo kích thước byte bằng wc -c, sắp giảm dần theo số (-rn)\nfind photos -type f -size +500k -exec sh -c 'for f; do printf \"%s\\t%s\\n\" \"$(wc -c &lt; \"$f\" | tr -d \" \")\" \"$f\"; done' _ {} + \\\n  | sort -rn \\\n  | awk '{print $2}' \\\n  &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 10.1 Track down a deleted file still held open by a process",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "head",
+        "printf"
+      ],
+      "prerequisites": [
+        "lnx-10-1-dia-day"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On the LabFlow web server, <code>df -h</code> reports <code>/</code> is nearly full, while <code>du</code> totals over 30 GB less. The admin captured open-file output into <code>lsof-open.txt</code> (using the same columns as <code>lsof +L1</code>, with a normal <code>NLINK != 0</code> row mixed in).<br><br>From <code>lsof-open.txt</code>:<br>1. Filter rows where <code>NLINK</code> is <code>0</code> (unlinked files still held open).<br>2. Find the process holding the largest <code>SIZE/OFF</code> value.<br>3. Write <b>1 single line</b> to <code>ket-qua.txt</code> giving the <code>/proc</code> file descriptor path used to truncate it without restarting the service, in the format <code>/proc/&lt;PID&gt;/fd/&lt;fd_number&gt;</code> (strip the trailing mode letter <code>r</code>/<code>w</code>/<code>u</code> from <code>FD</code>).<br><br>Example <code>ket-qua.txt</code> format: <code>/proc/412/fd/4</code></p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên máy chủ web LabFlow, <code>df -h</code> báo phân vùng <code>/</code> gần đầy, nhưng tổng dung lượng do <code>du</code> quét lại ít hơn hơn 30 GB. Quản trị viên đã ghi lại danh sách file đang mở vào tệp <code>lsof-open.txt</code> (cấu trúc cột giống đầu ra <code>lsof +L1</code>, nhưng có lẫn dòng bình thường có <code>NLINK</code> khác <code>0</code>).<br><br>Từ tệp <code>lsof-open.txt</code>, hãy:<br>1. Lọc các dòng có cột <code>NLINK</code> bằng <code>0</code> (file đã bị xóa tên nhưng tiến trình vẫn giữ mở).<br>2. Tìm tiến trình đang giữ file có cột <code>SIZE/OFF</code> lớn nhất.<br>3. Ghi <b>duy nhất 1 dòng</b> vào <code>ket-qua.txt</code> là đường dẫn file descriptor trong <code>/proc</code> để làm trống file đó khi không thể khởi động lại dịch vụ, theo dạng <code>/proc/&lt;PID&gt;/fd/&lt;so_fd&gt;</code> (bỏ ký tự chế độ <code>r</code>/<code>w</code>/<code>u</code> ở cuối cột <code>FD</code>).<br><br>Ví dụ định dạng <code>ket-qua.txt</code>: <code>/proc/412/fd/4</code></p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the link count in column eight.|||Xem dòng tiêu đề của `lsof-open.txt` để xác định đúng số thứ tự cột: `PID` là cột 2, `FD` là cột 4, `SIZE/OFF` là cột 7, `NLINK` là cột 8.",
+        "Rank the sizes and strip nonnumeric characters from the descriptor.|||Lọc `NR > 1 && $8 == 0` bằng `awk`, sắp giảm dần theo cột `SIZE/OFF` bằng `sort -rn`, rồi bỏ chữ cái không phải số ở cột `FD` (ví dụ `gsub(/[^0-9]/, \"\", fd)`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-101-track-down-a-deleted-file-still-hel.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > lsof-open.txt\nCOMMAND   PID USER     FD  TYPE DEVICE    SIZE/OFF NLINK NODE NAME\npostgres  412 postgres 4u  REG  252,1       524288     0 1091 /var/lib/postgresql/pg_sort.tmp (deleted)\nnginx     812 www-data 8w  REG  252,1  32212254720     0 4021 /var/log/nginx/access.log (deleted)\nmysqld    520 mysql    9u  REG  252,1  64424509440     1 3309 /var/lib/mysql/ibdata1\npython3  1204 app      5w  REG  252,1     10485760     0 8823 /var/log/app/worker.log (deleted)\nredis     615 redis    6u  REG  252,1       131072     0 2201 /var/lib/redis/temp.rdb (deleted)\njournald  301 root    12u  REG  252,1     67108864     0 1188 /var/log/journal/old.journal (deleted)\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-101-track-down-a-deleted-file-still-hel.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 1 ]; then\n  echo \"ket-qua.txt cần có đúng 1 dòng (hiện có $lines dòng).\"\n  exit 1\nfi\nans=$(cat ket-qua.txt)\ncase \"$ans\" in\n  /proc/*/fd/*[a-zA-Z])\n    echo \"Đường dẫn /proc vẫn còn ký tự chế độ (r/w/u) ở cuối số FD.\"\n    exit 1\n    ;;\n  /proc/520/fd/*)\n    echo \"Tiến trình bạn chọn có NLINK khác 0 (file đang hoạt động bình thường, chưa bị xóa).\"\n    exit 1\n    ;;\n  /proc/301/fd/*|/proc/412/fd/*)\n    echo \"Chưa phải file có SIZE/OFF lớn nhất — kiểm tra lại cách sắp xếp theo số.\"\n    exit 1\n    ;;\n  /proc/812/fd/8)\n    exit 0\n    ;;\n  *)\n    echo \"Kết quả trong ket-qua.txt chưa đúng định dạng /proc/<PID>/fd/<số_fd> hoặc chưa đúng tiến trình.\"\n    exit 1\n    ;;\nesac\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bỏ tiêu đề, lọc NLINK=0 (cột 8), sắp giảm dần theo SIZE/OFF (cột 7) và tách số FD\nawk 'NR > 1 && $8 == 0 { print $7, $2, $4 }' lsof-open.txt \\\n  | sort -rn \\\n  | head -n 1 \\\n  | awk '{ fd = $3; gsub(/[^0-9]/, \"\", fd); printf \"/proc/%s/fd/%s\\n\", $2, fd }' \\\n  > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An open file with zero links can still consume storage. The process and descriptor identify the surviving reference.</p><pre>awk 'NR &gt; 1 &amp;&amp; $8 == 0 { print $7, $2, $4 }' lsof-open.txt \\\n  | sort -rn \\\n  | head -n 1 \\\n  | awk '{ fd = $3; gsub(/[^0-9]/, \"\", fd); printf \"/proc/%s/fd/%s\\n\", $2, fd }' \\\n  &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong bảng <code>lsof</code>, <code>NLINK</code> bằng <code>0</code> cho biết file không còn tên nào trên hệ thống tệp nhưng vẫn bị tiến trình giữ mở (nên <code>mysqld</code> với <code>NLINK = 1</code> không phải nguyên nhân ẩn). Cột <code>FD</code> ghép số file descriptor cùng chế độ mở (<code>r</code>/<code>w</code>/<code>u</code>), vì vậy đường dẫn thật trong <code>/proc</code> phải bỏ chữ cái cuối (<code>8w</code> thành <code>/proc/812/fd/8</code>).</p><pre># Bỏ tiêu đề, lọc NLINK=0 (cột 8), sắp giảm dần theo SIZE/OFF (cột 7) và tách số FD\nawk 'NR &gt; 1 &amp;&amp; $8 == 0 { print $7, $2, $4 }' lsof-open.txt \\\n  | sort -rn \\\n  | head -n 1 \\\n  | awk '{ fd = $3; gsub(/[^0-9]/, \"\", fd); printf \"/proc/%s/fd/%s\\n\", $2, fd }' \\\n  &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 10.1 Finding files and directories",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "mkdir",
+        "touch",
+        "find",
+        "wc"
+      ],
+      "prerequisites": [
+        "lnx-10-1-dia-day"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p d/sess\ntouch d/sess/s1 d/sess/s2 d/sess/s3\nfind d -type f | wc -l | tr -d ' '\nfind d | wc -l | tr -d ' '</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p d/sess\ntouch d/sess/s1 d/sess/s2 d/sess/s3\nfind d -type f | wc -l | tr -d ' '\nfind d | wc -l | tr -d ' '</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 10.1 Finding files and directories\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n3\n5\n\nThe file test selects three files. The unrestricted traversal also counts both directories.\n\n`find d -type f` chỉ đếm 3 file thường (`s1`, `s2`, `s3`), còn `find d` liệt kê mọi mục trong cây gồm cả hai thư mục `d` và `d/sess` nên ra `5`. Điều này cũng phản ánh cách hệ thống tệp tiêu thụ inode: không chỉ file mà mỗi thư mục cũng tốn 1 inode.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>3\n5</pre><p>The file test selects three files. The unrestricted traversal also counts both directories.</p>",
+      "solutionExplanationHtmlVi": "<pre>3\n5</pre><p><code>find d -type f</code> chỉ đếm 3 file thường (<code>s1</code>, <code>s2</code>, <code>s3</code>), còn <code>find d</code> liệt kê mọi mục trong cây gồm cả hai thư mục <code>d</code> và <code>d/sess</code> nên ra <code>5</code>. Điều này cũng phản ánh cách hệ thống tệp tiêu thụ inode: không chỉ file mà mỗi thư mục cũng tốn 1 inode.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>5\n5</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>3\n5</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>3\n3</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>3\n4</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The file test selects three files. The unrestricted traversal also counts both directories.</p><p><i>VI: <code>find d -type f</code> chỉ đếm 3 file thường (<code>s1</code>, <code>s2</code>, <code>s3</code>), còn <code>find d</code> liệt kê mọi mục trong cây gồm cả hai thư mục <code>d</code> và <code>d/sess</code> nên ra <code>5</code>. Điều này cũng phản ánh cách hệ thống tệp tiêu thụ inode: không chỉ file mà mỗi thư mục cũng tốn 1 inode.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 10.1 Write a deploy disk-space guard script",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-10-1-dia-day"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>After an outage where a deploy build died halfway due to a full disk, the LabFlow team needs an executable guard script <code>bai.sh</code> (<code>chmod +x bai.sh</code>) to run before every deploy. It reads two pre-captured reports in <code>df -BM</code> and <code>df -i</code> formats, checking both available space (in <b>MB</b>, avoiding the <code>df -BG</code> round-up trap) and inode usage percentage.<br><br>Usage:<br><br>    ./bai.sh &lt;file_df_bm&gt; &lt;file_df_i&gt; &lt;mount_point&gt; &lt;min_mb&gt;<br><br>Sample report files are ready in <code>samples/</code> for testing.<br><br>Requirements:<br>1. Validate arguments: require exactly 4 arguments; both <code>&lt;file_df_bm&gt;</code> and <code>&lt;file_df_i&gt;</code> must be existing non-empty regular files (<code>-s</code>); <code>&lt;min_mb&gt;</code> must be a non-negative integer. Otherwise print an error to <code>stderr</code> (<code>&gt;&amp;2</code>) and exit non-zero.<br>2. Match the exact row whose last column (<code>Mounted on</code>) equals <code>&lt;mount_point&gt;</code> (skipping the header line):<br>   - From <code>&lt;file_df_bm&gt;</code>: extract <code>Available</code> (column 4, e.g., <code>4120M</code>) as integer MB (<code>4120</code>).<br>   - From <code>&lt;file_df_i&gt;</code>: extract <code>IUse%</code> (column 5, e.g., <code>32%</code>) as integer percentage (<code>32</code>).<br>   - If <code>&lt;mount_point&gt;</code> is missing from either file, print an error to <code>stderr</code> and exit non-zero.<br>3. Deploy is allowed only if <code>avail_mb &gt;= min_mb</code> (compare directly in MB, do not round up to GB) <b>AND</b> <code>iuse &lt; 95</code>.<br>   - If allowed: print exactly 1 line to <code>stdout</code>: <code>OK: &lt;mount_point&gt; con &lt;avail_mb&gt;MB, inode &lt;iuse&gt;%</code> and exit <code>0</code>.<br>   - If refused: print a message starting with <code>REFUSED:</code> to <code>stderr</code> (<code>&gt;&amp;2</code>) and exit non-zero.<br>4. Handle file paths containing spaces safely.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Sau sự cố bản build chết giữa chừng do hết ổ đĩa, nhóm LabFlow cần script thực thi <code>bai.sh</code> (đã cấp quyền <code>chmod +x bai.sh</code>) làm chốt kiểm tra trước mỗi lần deploy. Script đọc hai tệp báo cáo đã thu sẵn theo định dạng <code>df -BM</code> và <code>df -i</code>, kiểm tra đồng thời dung lượng trống (tính theo <b>MB</b>, tránh cái bẫy làm tròn lên của <code>df -BG</code>) và tỷ lệ inode đã dùng.<br><br>Cách gọi:<br><br>    ./bai.sh &lt;file_df_bm&gt; &lt;file_df_i&gt; &lt;mount_point&gt; &lt;min_mb&gt;<br><br>Trong thư mục hiện tại đã có sẵn các tệp mẫu trong <code>samples/</code> để bạn chạy thử.<br><br>Yêu cầu:<br>1. Kiểm tra đầu vào: phải nhận đúng 4 tham số; <code>&lt;file_df_bm&gt;</code> và <code>&lt;file_df_i&gt;</code> phải là file thường tồn tại và không rỗng (<code>-s</code>); <code>&lt;min_mb&gt;</code> phải là số nguyên không âm. Nếu sai, in thông báo lỗi ra <code>stderr</code> (<code>&gt;&amp;2</code>) và thoát mã khác <code>0</code>.<br>2. Tìm đúng dòng có cột cuối (<code>Mounted on</code>) khớp chính xác <code>&lt;mount_point&gt;</code> (bỏ dòng tiêu đề):<br>   - Ở <code>&lt;file_df_bm&gt;</code>: lấy cột <code>Available</code> (cột 4, ví dụ <code>4120M</code>) và tách phần số MB (<code>4120</code>).<br>   - Ở <code>&lt;file_df_i&gt;</code>: lấy cột <code>IUse%</code> (cột 5, ví dụ <code>32%</code>) và tách phần số (<code>32</code>).<br>   - Nếu không tìm thấy <code>&lt;mount_point&gt;</code> ở một trong hai tệp, in lỗi ra <code>stderr</code> và thoát khác <code>0</code>.<br>3. Điều kiện cho phép deploy: <code>avail_mb &gt;= min_mb</code> (so sánh trực tiếp bằng MB, không làm tròn lên theo GB) <b>VÀ</b> <code>iuse &lt; 95</code>.<br>   - Nếu đạt: in đúng 1 dòng ra <code>stdout</code>: <code>OK: &lt;mount_point&gt; con &lt;avail_mb&gt;MB, inode &lt;iuse&gt;%</code> và thoát <code>0</code>.<br>   - Nếu không đạt: in thông báo bắt đầu bằng <code>REFUSED:</code> ra <code>stderr</code> (<code>&gt;&amp;2</code>) và thoát khác <code>0</code>.<br>4. Chạy đúng kể cả khi đường dẫn tệp đầu vào có dấu cách.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Validate the four arguments.|||Dùng `awk -v m=\"$mnt\" 'NR > 1 && $NF == m { print $4; exit }' \"$df_bm\"` để khớp chính xác cột cuối `Mounted on` (tránh nhầm `/` với `/data`), rồi dùng `tr -dc '0-9'` để lấy phần số nguyên.",
+        "Quote paths and reject invalid thresholds before checking both tables.|||Luôn bọc mọi biến đường dẫn trong dấu nháy kép (`\"$df_bm\"`, `\"$df_i\"`), kiểm tra `case \"$min_mb\" in ''|*[!0-9]*) ...` và nhớ cấp quyền thực thi bằng `chmod +x bai.sh`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-101-write-a-deploy-disk-space-guard-scr.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p samples\n\ncat <<'EOF' > samples/ok-bm.txt\nFilesystem     1M-blocks   Used Available Use% Mounted on\n/dev/vda1         80896M 64200M    12400M  84% /\n/dev/vdb1        204800M 40960M   153600M  22% /data\nEOF\n\ncat <<'EOF' > samples/ok-i.txt\nFilesystem      Inodes   IUsed    IFree IUse% Mounted on\n/dev/vda1      5242880 1677721  3565159   32% /\n/dev/vdb1     13107200  655360 12451840    5% /data\nEOF\n\ncat <<'EOF' > samples/trap-4gb-bm.txt\nFilesystem     1M-blocks   Used Available Use% Mounted on\n/dev/vda1         80896M 72500M     4120M  95% /\n/dev/vdb1        204800M 40960M   153600M  22% /data\nEOF\n\ncat <<'EOF' > samples/full-inode-i.txt\nFilesystem      Inodes   IUsed    IFree IUse% Mounted on\n/dev/vda1      5242880 5138022   104858   98% /\n/dev/vdb1     13107200  655360 12451840    5% /data\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-101-write-a-deploy-disk-space-guard-scr.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa thấy tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"bai.sh chưa có quyền thực thi (hãy chạy chmod +x bai.sh).\"\n  exit 1\nfi\n\ntmp_dir=\".kiem_bai6_$$\"\nmkdir -p \"$tmp_dir\"\ntrap 'rm -rf \"$tmp_dir\"' EXIT\n\nif ! ./bai.sh samples/ok-bm.txt samples/ok-i.txt / 5120 >\"$tmp_dir/out\" 2>\"$tmp_dir/err\"; then\n  echo \"bai.sh từ chối sai khi / còn đủ dung lượng (12400MB >= 5120MB) và inode thấp (32%).\"\n  exit 1\nfi\ngot=$(cat \"$tmp_dir/out\")\nif [ \"$got\" != \"OK: / con 12400MB, inode 32%\" ]; then\n  echo \"Đầu ra stdout khi đạt chưa đúng mẫu: OK: <mount> con <avail>MB, inode <iuse>%\"\n  exit 1\nfi\n\nif ! ./bai.sh samples/ok-bm.txt samples/ok-i.txt /data 102400 >\"$tmp_dir/out\" 2>\"$tmp_dir/err\"; then\n  echo \"bai.sh xử lý sai khi kiểm tra điểm gắn kết /data.\"\n  exit 1\nfi\ngot=$(cat \"$tmp_dir/out\")\nif [ \"$got\" != \"OK: /data con 153600MB, inode 5%\" ]; then\n  echo \"bai.sh khớp nhầm dòng hoặc định dạng sai khi kiểm tra điểm gắn kết /data.\"\n  exit 1\nfi\n\nif ./bai.sh samples/trap-4gb-bm.txt samples/ok-i.txt / 5120 >\"$tmp_dir/out\" 2>\"$tmp_dir/err\"; then\n  echo \"bai.sh cho qua sai khi chỉ còn 4120MB nhưng yêu cầu 5120MB (đừng làm tròn lên theo GB).\"\n  exit 1\nfi\nif ! grep -q '^REFUSED:' \"$tmp_dir/err\"; then\n  echo \"Khi từ chối do thiếu dung lượng, cần in thông báo bắt đầu bằng REFUSED: ra stderr.\"\n  exit 1\nfi\n\nif ./bai.sh samples/ok-bm.txt samples/full-inode-i.txt / 5120 >\"$tmp_dir/out\" 2>\"$tmp_dir/err\"; then\n  echo \"bai.sh cho qua sai khi tỷ lệ inode đã đạt 98% (>= 95%), dù còn dư MB.\"\n  exit 1\nfi\nif ! grep -q '^REFUSED:' \"$tmp_dir/err\"; then\n  echo \"Khi từ chối do hết inode, cần in thông báo bắt đầu bằng REFUSED: ra stderr.\"\n  exit 1\nfi\n\ncp samples/ok-bm.txt \"$tmp_dir/df bm.txt\"\ncp samples/ok-i.txt \"$tmp_dir/df inode.txt\"\nif ! ./bai.sh \"$tmp_dir/df bm.txt\" \"$tmp_dir/df inode.txt\" / 5120 >\"$tmp_dir/out\" 2>\"$tmp_dir/err\"; then\n  echo \"bai.sh lỗi khi đường dẫn tệp đầu vào chứa dấu cách (hãy bọc biến trong dấu nháy kép).\"\n  exit 1\nfi\n\n: > \"$tmp_dir/rong.txt\"\nif ./bai.sh \"$tmp_dir/rong.txt\" samples/ok-i.txt / 5120 >\"$tmp_dir/out\" 2>\"$tmp_dir/err\"; then\n  echo \"bai.sh phải báo lỗi (mã thoát khác 0) khi tệp báo cáo rỗng.\"\n  exit 1\nfi\n\nif ./bai.sh samples/ok-bm.txt >\"$tmp_dir/out\" 2>\"$tmp_dir/err\"; then\n  echo \"bai.sh phải báo lỗi (mã thoát khác 0) khi thiếu tham số.\"\n  exit 1\nfi\n\nif ./bai.sh samples/ok-bm.txt samples/ok-i.txt /khong-ton-tai 100 >\"$tmp_dir/out\" 2>\"$tmp_dir/err\"; then\n  echo \"bai.sh phải báo lỗi (mã thoát khác 0) khi không tìm thấy điểm gắn kết.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 4 ]; then\n  echo \"Loi: can dung 4 tham so: <file_df_bm> <file_df_i> <mount_point> <min_mb>\" >&2\n  exit 2\nfi\n\ndf_bm=$1\ndf_i=$2\nmnt=$3\nmin_mb=$4\n\nif [ ! -f \"$df_bm\" ] || [ ! -s \"$df_bm\" ] || [ ! -f \"$df_i\" ] || [ ! -s \"$df_i\" ]; then\n  echo \"Loi: tep bao cao khong ton tai hoac rong.\" >&2\n  exit 2\nfi\n\ncase \"$min_mb\" in\n  ''|*[!0-9]*)\n    echo \"Loi: min_mb phai la so nguyen khong am.\" >&2\n    exit 2\n    ;;\nesac\n\n# Khớp chính xác cột cuối (Mounted on) để tránh nhầm / với /data\navail_raw=$(awk -v m=\"$mnt\" 'NR > 1 && $NF == m { print $4; exit }' \"$df_bm\")\niuse_raw=$(awk -v m=\"$mnt\" 'NR > 1 && $NF == m { print $5; exit }' \"$df_i\")\n\nif [ -z \"$avail_raw\" ] || [ -z \"$iuse_raw\" ]; then\n  echo \"Loi: khong tim thay diem gan ket $mnt trong bao cao.\" >&2\n  exit 2\nfi\n\navail_mb=$(printf '%s' \"$avail_raw\" | tr -dc '0-9')\niuse=$(printf '%s' \"$iuse_raw\" | tr -dc '0-9')\n\nif [ -z \"$avail_mb\" ] || [ -z \"$iuse\" ]; then\n  echo \"Loi: khong doc duoc gia tri so tu bao cao.\" >&2\n  exit 2\nfi\n\n# So sánh trực tiếp theo MB (không làm tròn lên theo GB) và kiểm tra ngưỡng inode\nif [ \"$avail_mb\" -lt \"$min_mb\" ]; then\n  echo \"REFUSED: $mnt chi con ${avail_mb}MB, can it nhat ${min_mb}MB\" >&2\n  exit 1\nfi\n\nif [ \"$iuse\" -ge 95 ]; then\n  echo \"REFUSED: $mnt da dung ${iuse}% inode (nguong cho phep < 95%)\" >&2\n  exit 1\nfi\n\necho \"OK: $mnt con ${avail_mb}MB, inode ${iuse}%\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Safe deployment requires enough free blocks and inodes on the intended mount.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -ne 4 ]; then\n  echo \"Loi: can dung 4 tham so: &lt;file_df_bm&gt; &lt;file_df_i&gt; &lt;mount_point&gt; &lt;min_mb&gt;\" &gt;&amp;2\n  exit 2\nfi\n\ndf_bm=$1\ndf_i=$2\nmnt=$3\nmin_mb=$4\n\nif [ ! -f \"$df_bm\" ] || [ ! -s \"$df_bm\" ] || [ ! -f \"$df_i\" ] || [ ! -s \"$df_i\" ]; then\n  echo \"Loi: tep bao cao khong ton tai hoac rong.\" &gt;&amp;2\n  exit 2\nfi\n\ncase \"$min_mb\" in\n  ''|*[!0-9]*)\n    echo \"Loi: min_mb phai la so nguyen khong am.\" &gt;&amp;2\n    exit 2\n    ;;\nesac\n\navail_raw=$(awk -v m=\"$mnt\" 'NR &gt; 1 &amp;&amp; $NF == m { print $4; exit }' \"$df_bm\")\niuse_raw=$(awk -v m=\"$mnt\" 'NR &gt; 1 &amp;&amp; $NF == m { print $5; exit }' \"$df_i\")\n\nif [ -z \"$avail_raw\" ] || [ -z \"$iuse_raw\" ]; then\n  echo \"Loi: khong tim thay diem gan ket $mnt trong bao cao.\" &gt;&amp;2\n  exit 2\nfi\n\navail_mb=$(printf '%s' \"$avail_raw\" | tr -dc '0-9')\niuse=$(printf '%s' \"$iuse_raw\" | tr -dc '0-9')\n\nif [ -z \"$avail_mb\" ] || [ -z \"$iuse\" ]; then\n  echo \"Loi: khong doc duoc gia tri so tu bao cao.\" &gt;&amp;2\n  exit 2\nfi\n\nif [ \"$avail_mb\" -lt \"$min_mb\" ]; then\n  echo \"REFUSED: $mnt chi con ${avail_mb}MB, can it nhat ${min_mb}MB\" &gt;&amp;2\n  exit 1\nfi\n\nif [ \"$iuse\" -ge 95 ]; then\n  echo \"REFUSED: $mnt da dung ${iuse}% inode (nguong cho phep &lt; 95%)\" &gt;&amp;2\n  exit 1\nfi\n\necho \"OK: $mnt con ${avail_mb}MB, inode ${iuse}%\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script đúng kiểm tra đầy đủ tham số, tệp rỗng, đường dẫn có dấu cách, khớp chính xác cột <code>Mounted on</code>, rồi so sánh trực tiếp theo đơn vị MB (<code>4120 &lt; 5120</code>) kèm kiểm tra tỷ lệ dùng inode (<code>&lt; 95%</code>). Lỗi hay gặp là đổi sang GB theo kiểu làm tròn lên của <code>df -BG</code> (khiến <code>4120M</code> = 4.02 GiB biến thành <code>5G</code> và vượt qua mốc yêu cầu <code>5G</code>), hoặc quên kiểm tra <code>df -i</code> khiến deploy vẫn chết khi cạn inode.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 4 ]; then\n  echo \"Loi: can dung 4 tham so: &lt;file_df_bm&gt; &lt;file_df_i&gt; &lt;mount_point&gt; &lt;min_mb&gt;\" &gt;&amp;2\n  exit 2\nfi\n\ndf_bm=$1\ndf_i=$2\nmnt=$3\nmin_mb=$4\n\nif [ ! -f \"$df_bm\" ] || [ ! -s \"$df_bm\" ] || [ ! -f \"$df_i\" ] || [ ! -s \"$df_i\" ]; then\n  echo \"Loi: tep bao cao khong ton tai hoac rong.\" &gt;&amp;2\n  exit 2\nfi\n\ncase \"$min_mb\" in\n  ''|*[!0-9]*)\n    echo \"Loi: min_mb phai la so nguyen khong am.\" &gt;&amp;2\n    exit 2\n    ;;\nesac\n\n# Khớp chính xác cột cuối (Mounted on) để tránh nhầm / với /data\navail_raw=$(awk -v m=\"$mnt\" 'NR &gt; 1 &amp;&amp; $NF == m { print $4; exit }' \"$df_bm\")\niuse_raw=$(awk -v m=\"$mnt\" 'NR &gt; 1 &amp;&amp; $NF == m { print $5; exit }' \"$df_i\")\n\nif [ -z \"$avail_raw\" ] || [ -z \"$iuse_raw\" ]; then\n  echo \"Loi: khong tim thay diem gan ket $mnt trong bao cao.\" &gt;&amp;2\n  exit 2\nfi\n\navail_mb=$(printf '%s' \"$avail_raw\" | tr -dc '0-9')\niuse=$(printf '%s' \"$iuse_raw\" | tr -dc '0-9')\n\nif [ -z \"$avail_mb\" ] || [ -z \"$iuse\" ]; then\n  echo \"Loi: khong doc duoc gia tri so tu bao cao.\" &gt;&amp;2\n  exit 2\nfi\n\n# So sánh trực tiếp theo MB (không làm tròn lên theo GB) và kiểm tra ngưỡng inode\nif [ \"$avail_mb\" -lt \"$min_mb\" ]; then\n  echo \"REFUSED: $mnt chi con ${avail_mb}MB, can it nhat ${min_mb}MB\" &gt;&amp;2\n  exit 1\nfi\n\nif [ \"$iuse\" -ge 95 ]; then\n  echo \"REFUSED: $mnt da dung ${iuse}% inode (nguong cho phep &lt; 95%)\" &gt;&amp;2\n  exit 1\nfi\n\necho \"OK: $mnt con ${avail_mb}MB, inode ${iuse}%\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

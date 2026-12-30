@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-4-5-chan-doan-permission-denied",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-4-5-chan-doan-permission-denied"
+  },
+  "exercises": [
+    {
+      "title": "Linux 4.5 Mount option boundaries",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "type",
+        "echo",
+        "grep"
+      ],
+      "prerequisites": [
+        "lnx-4-5-chan-doan-permission-denied"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '%s\\n' \\\n  'overlay on / type overlay (ro,relatime)' \\\n  '/dev/sda1 on /var type ext4 (rw,errors=remount-ro)' \\\n  '/dev/sdb1 on /bak type xfs (ro,noatime)' &gt; m.txt\necho \"A: $(grep ' ro,' m.txt | wc -l | tr -d ' ')\"\necho \"B: $(grep '(ro,' m.txt | wc -l | tr -d ' ')\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '%s\\n' \\\n  'overlay on / type overlay (ro,relatime)' \\\n  '/dev/sda1 on /var type ext4 (rw,errors=remount-ro)' \\\n  '/dev/sdb1 on /bak type xfs (ro,noatime)' &gt; m.txt\necho \"A: $(grep ' ro,' m.txt | wc -l | tr -d ' ')\"\necho \"B: $(grep '(ro,' m.txt | wc -l | tr -d ' ')\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 4.5 Mount option boundaries\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nA: 0\nB: 2\n\nThe option begins after an opening parenthesis. The space pattern misses it, and remount-ro is a different option.\n\nTrong đầu ra của `mount`, tùy chọn đầu tiên luôn đứng ngay sau dấu ngoặc mở `(` nên không bao giờ có dấu cách trước `ro,` (`A: 0`). Mẫu `'(ro,'` khớp đúng 2 dòng gắn chỉ-đọc và bỏ qua dòng `/var` đang gắn `rw` (dù có chuỗi `errors=remount-ro`), nên `B: 2`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>A: 0\nB: 2</pre><p>The option begins after an opening parenthesis. The space pattern misses it, and remount-ro is a different option.</p>",
+      "solutionExplanationHtmlVi": "<pre>A: 0\nB: 2</pre><p>Trong đầu ra của <code>mount</code>, tùy chọn đầu tiên luôn đứng ngay sau dấu ngoặc mở <code>(</code> nên không bao giờ có dấu cách trước <code>ro,</code> (<code>A: 0</code>). Mẫu <code>'(ro,'</code> khớp đúng 2 dòng gắn chỉ-đọc và bỏ qua dòng <code>/var</code> đang gắn <code>rw</code> (dù có chuỗi <code>errors=remount-ro</code>), nên <code>B: 2</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>A: 2\nB: 0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>A: 2\nB: 2</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>A: 0\nB: 3</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>A: 0\nB: 2</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The option begins after an opening parenthesis. The space pattern misses it, and remount-ro is a different option.</p><p><i>VI: Trong đầu ra của <code>mount</code>, tùy chọn đầu tiên luôn đứng ngay sau dấu ngoặc mở <code>(</code> nên không bao giờ có dấu cách trước <code>ro,</code> (<code>A: 0</code>). Mẫu <code>'(ro,'</code> khớp đúng 2 dòng gắn chỉ-đọc và bỏ qua dòng <code>/var</code> đang gắn <code>rw</code> (dù có chuỗi <code>errors=remount-ro</code>), nên <code>B: 2</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 4.5 Grant proper execute permission to a LabFlow script",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "chmod",
+        "file permissions",
+        "shell execution",
+        "Bash"
+      ],
+      "prerequisites": [
+        "lnx-4-5-chan-doan-permission-denied"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the <b>LabFlow</b> project workspace, there is a script named <code>chay-test.sh</code>. Running <code>./chay-test.sh</code> fails with <code>Permission denied</code> because the file is missing the execute bit (<code>x</code>).<br><br>Use <b>one</b> <code>chmod</code> command to make <code>chay-test.sh</code> executable so <code>./chay-test.sh</code> can run, while <b>not</b> granting write permission to everyone (never use <code>chmod 777</code>).<br><br>No output file is needed; the grader will inspect the permissions of <code>chay-test.sh</code> and execute it.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục làm việc của dự án <b>LabFlow</b> có sẵn tệp <code>chay-test.sh</code>. Khi chạy <code>./chay-test.sh</code>, shell báo <code>Permission denied</code> vì tệp mới tải về đang thiếu bit chạy (<code>x</code>).<br><br>Hãy dùng <b>một lệnh</b> <code>chmod</code> để cấp quyền chạy cho <code>chay-test.sh</code> sao cho bạn chạy được <code>./chay-test.sh</code>, nhưng <b>không</b> mở quyền ghi cho mọi người (tuyệt đối không dùng <code>chmod 777</code>).<br><br>Không cần tạo tệp kết quả mới; máy chấm sẽ tự kiểm tra quyền của <code>chay-test.sh</code> và chạy thử nó.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the file with ls -l.|||Kiểm tra quyền hiện tại của tệp bằng `ls -l chay-test.sh` để thấy bit nào đang thiếu.",
+        "Add execute permission with chmod u+x.|||Chỉ cần thêm bit chạy bằng `chmod +x chay-test.sh` hoặc `chmod u+x chay-test.sh`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-45-grant-proper-execute-permission-to-a.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '#!/bin/sh\\necho \"LabFlow test OK\"\\n' > chay-test.sh\nchmod 644 chay-test.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-45-grant-proper-execute-permission-to-a.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f chay-test.sh ]; then\n  echo \"Thiếu tệp chay-test.sh trong thư mục làm việc.\"\n  exit 1\nfi\nmode=$(ls -ld chay-test.sh | awk '{print substr($1, 1, 10)}')\nowner_x=$(printf '%s' \"$mode\" | cut -c4)\nother_w=$(printf '%s' \"$mode\" | cut -c9)\nif [ \"$owner_x\" != \"x\" ]; then\n  echo \"Tệp chay-test.sh vẫn chưa có quyền chạy (bit x) cho chủ sở hữu.\"\n  exit 1\nfi\nif [ \"$other_w\" = \"w\" ]; then\n  echo \"Không được mở quyền ghi cho mọi người (tránh dùng chmod 777).\"\n  exit 1\nfi\nout=$(./chay-test.sh 2>/dev/null)\nif [ \"$out\" != \"LabFlow test OK\" ]; then\n  echo \"Chạy ./chay-test.sh không ra đúng kết quả mong đợi.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Chỉ thêm bit chạy (x), giữ nguyên các quyền ghi an toàn sẵn có\nchmod +x chay-test.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Direct execution requires an execute bit. Restricting the change to the owner preserves other permissions.</p><pre>chmod +x chay-test.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Thiếu bit chạy <code>x</code> là nguyên nhân phổ biến nhất gây <code>Permission denied</code> khi chạy <code>./script.sh</code>. Lệnh <code>chmod +x chay-test.sh</code> (từ <code>644</code> lên <code>755</code>) hoặc <code>chmod u+x chay-test.sh</code> (lên <code>744</code>) giải quyết đúng một thứ đang thiếu. Lỗi hay gặp là gõ <code>chmod 777</code>, vừa mở quyền ghi cho mọi người dùng trên máy vừa không cho thấy nguyên nhân thật sự.</p><pre># Chỉ thêm bit chạy (x), giữ nguyên các quyền ghi an toàn sẵn có\nchmod +x chay-test.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.5 Direct execution versus sh",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "chmod",
+        "echo",
+        "exit status"
+      ],
+      "prerequisites": [
+        "lnx-4-5-chan-doan-permission-denied"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '#!/bin/sh\\necho chay\\n' &gt; a.sh\nchmod 644 a.sh\n./a.sh 2&gt;/dev/null; echo \"truc-tiep: $?\"\nsh a.sh; echo \"qua-sh: $?\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '#!/bin/sh\\necho chay\\n' &gt; a.sh\nchmod 644 a.sh\n./a.sh 2&gt;/dev/null; echo \"truc-tiep: $?\"\nsh a.sh; echo \"qua-sh: $?\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 4.5 Direct execution versus sh\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\ntruc-tiep: 126\nchay\nqua-sh: 0\n\nDirect execution fails with status 126 because the file lacks execute permission. sh can read and interpret it directly.\n\nTệp `a.sh` có quyền `644` (đọc được nhưng thiếu bit chạy `x`). Chạy trực tiếp `./a.sh` bị từ chối với mã thoát `126` (tìm thấy tệp nhưng không được phép chạy). Ngược lại, `sh a.sh` chỉ cần quyền đọc (`r`) để trình `sh` đọc nội dung và thực thi — giống hệt lý do gắn `noexec` chặn `./a.sh` nhưng không chặn `sh a.sh` — nên in `chay` và thoát `0`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>truc-tiep: 126\nchay\nqua-sh: 0</pre><p>Direct execution fails with status 126 because the file lacks execute permission. sh can read and interpret it directly.</p>",
+      "solutionExplanationHtmlVi": "<pre>truc-tiep: 126\nchay\nqua-sh: 0</pre><p>Tệp <code>a.sh</code> có quyền <code>644</code> (đọc được nhưng thiếu bit chạy <code>x</code>). Chạy trực tiếp <code>./a.sh</code> bị từ chối với mã thoát <code>126</code> (tìm thấy tệp nhưng không được phép chạy). Ngược lại, <code>sh a.sh</code> chỉ cần quyền đọc <code>r</code> để trình <code>sh</code> đọc nội dung và thực thi — giống hệt lý do gắn <code>noexec</code> chặn <code>./a.sh</code> nhưng không chặn <code>sh a.sh</code> — nên in <code>chay</code> và thoát <code>0</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>truc-tiep: 126\nchay\nqua-sh: 0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>truc-tiep: 126\nqua-sh: 126</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>chay\ntruc-tiep: 0\nchay\nqua-sh: 0</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>truc-tiep: 127\nchay\nqua-sh: 0</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Direct execution fails with status 126 because the file lacks execute permission. sh can read and interpret it directly.</p><p><i>VI: Tệp <code>a.sh</code> có quyền <code>644</code> (đọc được nhưng thiếu bit chạy <code>x</code>). Chạy trực tiếp <code>./a.sh</code> bị từ chối với mã thoát <code>126</code> (tìm thấy tệp nhưng không được phép chạy). Ngược lại, <code>sh a.sh</code> chỉ cần quyền đọc <code>r</code> để trình <code>sh</code> đọc nội dung và thực thi — giống hệt lý do gắn <code>noexec</code> chặn <code>./a.sh</code> nhưng không chặn <code>sh a.sh</code> — nên in <code>chay</code> và thoát <code>0</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 4.5 Find read-only filesystems in mount output",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "redirection",
+        "quoting",
+        "pattern matching"
+      ],
+      "prerequisites": [
+        "lnx-4-5-chan-doan-permission-denied"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On a <b>web server</b>, the application fails to write logs even though <code>ls -l</code> shows write permission. Suspecting the kernel remounted a disk read-only (<code>ro</code>), a teammate saved the output of <code>mount</code> into <code>mount.txt</code>.<br><br>Use <b>one</b> command to filter from <code>mount.txt</code> every line whose filesystem is mounted read-only (<code>ro</code>, immediately following the opening parenthesis <code>(</code> in the mount options) and write the result to <code>ket-qua.txt</code>. Do not accidentally match <code>rw</code> lines containing <code>remount-ro</code> or paths like <code>/proc</code>.<br><br>Example of a matching line in <code>ket-qua.txt</code>:</p><pre>/dev/sda1 on /var/log type ext4 (ro,relatime,errors=remount-ro)</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên <b>máy chủ web</b>, ứng dụng báo lỗi khi ghi nhật ký dù <code>ls -l</code> vẫn thấy đủ quyền ghi. Nghi ngờ đĩa bị nhân gắn lại ở chế độ chỉ-đọc (<code>ro</code>), đồng nghiệp đã lưu đầu ra lệnh <code>mount</code> vào tệp <code>mount.txt</code>.<br><br>Hãy dùng <b>một lệnh</b> lọc từ <code>mount.txt</code> tất cả các dòng hệ thống tệp đang được gắn ở chế độ chỉ-đọc (<code>ro</code>, nằm ngay sau dấu ngoặc mở <code>(</code> trong danh sách tùy chọn) và ghi kết quả vào <code>ket-qua.txt</code>. Chú ý không lọc nhầm các dòng <code>rw</code> có chữ <code>remount-ro</code> hay đường dẫn <code>/proc</code>.<br><br>Ví dụ một dòng đúng định dạng trong <code>ket-qua.txt</code>:</p><pre>/dev/sda1 on /var/log type ext4 (ro,relatime,errors=remount-ro)</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the character before ro,.|||Mở xem `cat mount.txt` để quan sát ký tự đứng ngay trước `ro,` trong danh sách tùy chọn gắn đĩa.",
+        "Search for the literal prefix (ro,.|||Tùy chọn đầu tiên trong `mount` luôn theo sau dấu ngoặc mở `(`, nên hãy dùng `grep '(ro,' mount.txt > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-45-find-read-only-filesystems-in-mount-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat << 'EOF' > mount.txt\n/dev/sda2 on / type ext4 (rw,relatime,errors=remount-ro)\nproc on /proc type proc (rw,nosuid,nodev,noexec,relatime)\n/dev/sda1 on /var/log type ext4 (ro,relatime,errors=remount-ro)\ntmpfs on /tmp type tmpfs (rw,nosuid,nodev,noexec,relatime)\noverlay on /srv/app type overlay (ro,relatime,lowerdir=/base)\n/dev/sdb1 on /srv/photos type ext4 (rw,noatime)\n/dev/nvme0n1p2 on /mnt/backup type xfs (ro,noatime)\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-45-find-read-only-filesystems-in-mount-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -eq 0 ]; then\n  echo \"Tệp ket-qua.txt đang rỗng (coi chừng tìm nhầm dấu cách trước ro, thay vì dấu ngoặc mở).\"\n  exit 1\nfi\nexpected=$(cat << 'EOF'\n/dev/sda1 on /var/log type ext4 (ro,relatime,errors=remount-ro)\noverlay on /srv/app type overlay (ro,relatime,lowerdir=/base)\n/dev/nvme0n1p2 on /mnt/backup type xfs (ro,noatime)\nEOF\n)\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung ket-qua.txt chưa đúng: chỉ giữ các hệ thống tệp đang gắn chế độ chỉ-đọc.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tùy chọn đầu tiên của mount luôn đứng ngay sau dấu ngoặc mở (\ngrep '(ro,' mount.txt > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The opening parenthesis distinguishes a read-only mount from an error policy containing remount-ro.</p><pre>grep '(ro,' mount.txt &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong đầu ra của <code>mount</code>, chế độ <code>ro</code> đứng ngay đầu danh sách tùy chọn sau dấu <code>(</code> như <code>(ro,relatime,...)</code>. Nếu tìm <code>' ro,'</code> sẽ ra 0 dòng, còn tìm <code>'ro'</code> chung chung sẽ dính nhầm <code>/proc</code> và <code>errors=remount-ro</code> của phân vùng đang ở chế độ <code>rw</code>.</p><pre># Tùy chọn đầu tiên của mount luôn đứng ngay sau dấu ngoặc mở (\ngrep '(ro,' mount.txt &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.5 Windows line endings",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "chmod",
+        "echo",
+        "tr"
+      ],
+      "prerequisites": [
+        "lnx-4-5-chan-doan-permission-denied"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '#!/bin/sh\\r\\necho chay\\r\\n' &gt; s.sh\nchmod +x s.sh\n./s.sh 2&gt;/dev/null &amp;&amp; echo \"A: OK\" || echo \"A: LOI\"\ntr -d '\\r' &lt; s.sh &gt; s2.sh &amp;&amp; chmod +x s2.sh\n./s2.sh &amp;&amp; echo \"B: OK\" || echo \"B: LOI\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '#!/bin/sh\\r\\necho chay\\r\\n' &gt; s.sh\nchmod +x s.sh\n./s.sh 2&gt;/dev/null &amp;&amp; echo \"A: OK\" || echo \"A: LOI\"\ntr -d '\\r' &lt; s.sh &gt; s2.sh &amp;&amp; chmod +x s2.sh\n./s2.sh &amp;&amp; echo \"B: OK\" || echo \"B: LOI\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 4.5 Windows line endings\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nA: LOI\nchay\nB: OK\n\nThe first interpreter path contains a carriage return. Removing that character and restoring execution permission lets the script run.\n\nDù `s.sh` đã có `chmod +x`, ký tự `\\r` ở cuối dòng shebang làm nhân đi tìm trình thông dịch `/bin/sh\\r` vốn không tồn tại, nên `./s.sh` thất bại và in `A: LOI`. Sau khi `tr -d '\\r'` loại bỏ ký tự `\\r` sang `s2.sh` và cấp `+x`, `./s2.sh` chạy bình thường: in `chay` rồi tới `B: OK`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>A: LOI\nchay\nB: OK</pre><p>The first interpreter path contains a carriage return. Removing that character and restoring execution permission lets the script run.</p>",
+      "solutionExplanationHtmlVi": "<pre>A: LOI\nchay\nB: OK</pre><p>Dù <code>s.sh</code> đã có <code>chmod +x</code>, ký tự <code>\\r</code> ở cuối dòng shebang làm nhân đi tìm trình thông dịch <code>/bin/sh\\r</code> vốn không tồn tại, nên <code>./s.sh</code> thất bại và in <code>A: LOI</code>. Sau khi <code>tr -d '\\r'</code> loại bỏ ký tự <code>\\r</code> sang <code>s2.sh</code> và cấp <code>+x</code>, <code>./s2.sh</code> chạy bình thường: in <code>chay</code> rồi tới <code>B: OK</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>A: LOI\nB: OK</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>chay\nA: OK\nchay\nB: OK</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>A: LOI\nB: LOI</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>A: LOI\nchay\nB: OK</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The first interpreter path contains a carriage return. Removing that character and restoring execution permission lets the script run.</p><p><i>VI: Dù <code>s.sh</code> đã có <code>chmod +x</code>, ký tự <code>\\r</code> ở cuối dòng shebang làm nhân đi tìm trình thông dịch <code>/bin/sh\\r</code> vốn không tồn tại, nên <code>./s.sh</code> thất bại và in <code>A: LOI</code>. Sau khi <code>tr -d '\\r'</code> loại bỏ ký tự <code>\\r</code> sang <code>s2.sh</code> và cấp <code>+x</code>, <code>./s2.sh</code> chạy bình thường: in <code>chay</code> rồi tới <code>B: OK</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 4.5 Diagnose and fix a CRLF error preventing a script from running",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "tr",
+        "mv",
+        "chmod",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-4-5-chan-doan-permission-denied"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In a <b>photo folder</b> sync project, a teammate edited <code>dong-bo-anh.sh</code> on Windows and sent it over. Even though the file is right there and the first line looks like <code>#!/bin/sh</code>, it has Windows line endings (<code>\\r\\n</code> — CRLF) and lacks the execute bit, causing an interpreter error (<code>bad interpreter</code> or <code>required file not found</code>) when executed directly.<br><br>Complete these steps:<br>1. Remove all <code>\\r</code> characters from <code>dong-bo-anh.sh</code> (use <code>tr -d '\\r'</code> into a temporary file, then <code>mv</code> it back over <code>dong-bo-anh.sh</code>; do not redirect directly onto the file being read).<br>2. Make <code>dong-bo-anh.sh</code> executable (do not make it world-writable / do not use <code>777</code>).<br>3. Run <code>./dong-bo-anh.sh</code> and save its output to <code>ket-qua.txt</code>.<br><br>Expected output format in <code>ket-qua.txt</code>:</p><pre>Da dong bo 3 anh</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong dự án quản lý <b>thư mục ảnh</b>, đồng nghiệp sửa tệp <code>dong-bo-anh.sh</code> trên Windows rồi gửi sang. Dù tệp nằm ngay đó và dòng đầu trông như <code>#!/bin/sh</code>, script lại bị dính ký tự kết thúc dòng kiểu Windows (<code>\\r\\n</code> — CRLF) và chưa có bit chạy, khiến khi chạy trực tiếp báo lỗi trình thông dịch (<code>bad interpreter</code> hoặc <code>required file not found</code>).<br><br>Hãy thực hiện các bước sau:<br>1. Xoá toàn bộ ký tự <code>\\r</code> trong <code>dong-bo-anh.sh</code> (dùng <code>tr -d '\\r'</code> ghi sang một tệp tạm rồi <code>mv</code> đè lại <code>dong-bo-anh.sh</code>; không chuyển hướng trực tiếp đè lên chính tệp đang đọc).<br>2. Cấp quyền chạy cho <code>dong-bo-anh.sh</code> (không mở quyền ghi cho mọi người / không dùng <code>777</code>).<br>3. Chạy <code>./dong-bo-anh.sh</code> và ghi đầu ra vào <code>ket-qua.txt</code>.<br><br>Ví dụ định dạng kết quả trong <code>ket-qua.txt</code>:</p><pre>Da dong bo 3 anh</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check the file type for CRLF.|||Bạn có thể kiểm tra tệp có CRLF không bằng `file dong-bo-anh.sh` (sẽ thấy chữ `CRLF`).",
+        "Remove carriage returns into a temporary file, replace the script and restore execute access.|||Dùng `tr -d '\\r' < dong-bo-anh.sh > tam.sh && mv tam.sh dong-bo-anh.sh`, sau đó `chmod +x dong-bo-anh.sh` rồi chạy `./dong-bo-anh.sh > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-45-diagnose-and-fix-a-crlf-error-preven.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p anh\ntouch anh/bien.jpg anh/nui.jpg anh/pho.jpg\nprintf '#!/bin/sh\\r\\nso=$(ls anh | wc -l | tr -d \" \")\\r\\necho \"Da dong bo $so anh\"\\r\\n' > dong-bo-anh.sh\nchmod 644 dong-bo-anh.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-45-diagnose-and-fix-a-crlf-error-preven.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f dong-bo-anh.sh ]; then\n  echo \"Thiếu tệp dong-bo-anh.sh.\"\n  exit 1\nfi\nif [ ! -s dong-bo-anh.sh ]; then\n  echo \"Tệp dong-bo-anh.sh đang bị rỗng (có thể đã chuyển hướng đè trực tiếp lên chính tệp đang đọc).\"\n  exit 1\nfi\ncr_count=$(tr -cd '\\r' < dong-bo-anh.sh | wc -c | tr -d ' ')\nif [ \"$cr_count\" -gt 0 ]; then\n  echo \"Tệp dong-bo-anh.sh vẫn còn ký tự kết thúc dòng Windows (CR).\"\n  exit 1\nfi\nmode=$(ls -ld dong-bo-anh.sh | awk '{print substr($1, 1, 10)}')\nowner_x=$(printf '%s' \"$mode\" | cut -c4)\nother_w=$(printf '%s' \"$mode\" | cut -c9)\nif [ \"$owner_x\" != \"x\" ]; then\n  echo \"Tệp dong-bo-anh.sh chưa có quyền chạy (bit x).\"\n  exit 1\nfi\nif [ \"$other_w\" = \"w\" ]; then\n  echo \"Không được mở quyền ghi cho mọi người trên dong-bo-anh.sh.\"\n  exit 1\nfi\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"Da dong bo 3 anh\" ]; then\n  echo \"Nội dung ket-qua.txt chưa khớp đầu ra khi chạy dong-bo-anh.sh.\"\n  exit 1\nfi\nretest=$(./dong-bo-anh.sh 2>/dev/null)\nif [ \"$retest\" != \"Da dong bo 3 anh\" ]; then\n  echo \"Chạy lại ./dong-bo-anh.sh chưa cho ra đúng kết quả.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Loại bỏ ký tự \\r qua tệp tạm rồi đổi tên lại để tránh làm rỗng tệp gốc\ntr -d '\\r' < dong-bo-anh.sh > dong-bo-anh.tmp\nmv dong-bo-anh.tmp dong-bo-anh.sh\n# Cấp bit chạy an toàn rồi chạy script và ghi đầu ra\nchmod +x dong-bo-anh.sh\n./dong-bo-anh.sh > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The carriage return can become part of the interpreter path. Replacing the file also changes its mode.</p><pre>tr -d '\\r' &lt; dong-bo-anh.sh &gt; dong-bo-anh.tmp\nmv dong-bo-anh.tmp dong-bo-anh.sh\nchmod +x dong-bo-anh.sh\n./dong-bo-anh.sh &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi dòng đầu tiên là <code>#!/bin/sh\\r</code>, nhân hệ điều hành đi tìm trình thông dịch mang tên <code>/bin/sh\\r</code> (có thêm ký tự <code>\\r</code> ở cuối) nên không tìm thấy dù <code>/bin/sh</code> có thật. Dùng <code>tr -d '\\r'</code> qua tệp tạm rồi <code>mv</code> sẽ bỏ <code>\\r</code> mà không bị lỗi shell cắt rỗng tệp gốc trước khi đọc.</p><pre># Loại bỏ ký tự \\r qua tệp tạm rồi đổi tên lại để tránh làm rỗng tệp gốc\ntr -d '\\r' &lt; dong-bo-anh.sh &gt; dong-bo-anh.tmp\nmv dong-bo-anh.tmp dong-bo-anh.sh\n# Cấp bit chạy an toàn rồi chạy script và ghi đầu ra\nchmod +x dong-bo-anh.sh\n./dong-bo-anh.sh &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.5 Inspect process identity, trace path traversal, and fix the one blocking directory",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "grep",
+        "head",
+        "awk",
+        "chmod"
+      ],
+      "prerequisites": [
+        "lnx-4-5-chan-doan-permission-denied"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On a <b>web server</b> running <b>LabFlow</b>, nginx reports <code>Permission denied</code> when reading <code>/srv/app/config/db.yml</code>, even though <code>db.yml</code> itself has mode <code>-rw-r--r--</code> (world-readable).<br><br>Two diagnostic snapshots from the server are provided:<br>- <code>ps-nginx.txt</code>: Step 1 output (which users the nginx processes actually run as).<br>- <code>namei-db.txt</code>: Step 2 output (<code>namei -l /srv/app/config/db.yml</code>).<br><br>A local copy of the directory tree <code>srv/app/config/db.yml</code> has also been created with the exact same permission bits as the server.<br><br>Complete these two tasks:<br>1. Write your diagnosis to <code>ket-qua.txt</code> with exactly <b>2 lines</b>:<br>   - Line 1: the username that actually runs the nginx <code>worker process</code>.<br>   - Line 2: the path component (last column in <code>namei-db.txt</code>) that blocks <code>other</code> from traversing the path.<br><br>   Format example:</p><pre>   username\n   dirname</pre><p>2. Apply <b>least privilege</b> to the local <code>srv/</code> tree: change permissions on <b>only the one blocking directory</b> so <code>other</code> can traverse it (<code>x</code>) without being able to list (<code>r</code>) or write (<code>w</code>) it. Leave all other components (<code>srv</code>, <code>srv/app/config</code>, <code>srv/app/config/db.yml</code>) untouched.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên <b>máy chủ web</b> chạy <b>LabFlow</b>, nginx báo <code>Permission denied</code> khi đọc tệp cấu hình <code>/srv/app/config/db.yml</code>, dù bản thân tệp <code>db.yml</code> đang có quyền <code>-rw-r--r--</code> (cả thế giới đọc được).<br><br>Bạn có sẵn hai bản chụp từ máy chủ:<br>- <code>ps-nginx.txt</code>: đầu ra bước 1 (các tiến trình nginx đang chạy bằng tài khoản nào).<br>- <code>namei-db.txt</code>: đầu ra bước 2 (<code>namei -l /srv/app/config/db.yml</code>).<br><br>Đồng thời, thư mục cục bộ <code>srv/app/config/db.yml</code> đã được dựng sẵn với đúng các bit quyền như trên máy chủ.<br><br>Hãy làm hai việc sau:<br>1. Ghi chẩn đoán vào <code>ket-qua.txt</code> gồm đúng <b>2 dòng</b>:<br>   - Dòng 1: tên người dùng thật sự chạy tiến trình thợ (<code>worker process</code>) của nginx.<br>   - Dòng 2: tên thành phần (cột cuối cùng trong <code>namei-db.txt</code>) đang chặn nhóm <code>other</code> đi xuyên qua.<br><br>   Ví dụ định dạng:</p><pre>   ten-user\n   ten-thu-muc</pre><p>2. Áp dụng nguyên tắc <b>quyền tối thiểu</b> (least privilege) lên bản sao cục bộ <code>srv/</code>: chỉ sửa quyền của <b>đúng thư mục đang chặn</b> để nhóm <code>other</code> có thể đi xuyên qua (<code>x</code>) mà <b>không</b> đọc được danh sách bên trong (<code>r</code>) và <b>không</b> ghi được (<code>w</code>). Giữ nguyên quyền của các thành phần còn lại (<code>srv</code>, <code>srv/app/config</code>, <code>srv/app/config/db.yml</code>).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Identify the worker rather than the master.|||Trong `ps-nginx.txt`, tiến trình `master` chạy bằng `root` nhưng tiến trình đi đọc tệp là `worker`. Trong `namei-db.txt`, hãy tìm dòng có 3 ký tự cuối của cột quyền là `---`.",
+        "Add only o+x to the blocking directory.|||Để cấp đúng quyền đi xuyên qua cho `other` mà không thêm `r` hay `w`, hãy dùng `chmod o+x` lên đúng thư mục bị chặn (từ `750` thành `751`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-45-inspect-process-identity-trace-path-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat << 'EOF' > ps-nginx.txt\nUSER     GROUP    PID CMD\nroot     root     812 nginx: master process\nwww-data www-data 813 nginx: worker process\nwww-data www-data 814 nginx: worker process\nEOF\n\ncat << 'EOF' > namei-db.txt\nf: /srv/app/config/db.yml\n dr-xr-xr-x root   root   /\n drwxr-xr-x root   root   srv\n drwxr-x--- deploy deploy app\n drwxr-xr-x deploy deploy config\n -rw-r--r-- deploy deploy db.yml\nEOF\n\nmkdir -p srv/app/config\nprintf 'db: prod\\n' > srv/app/config/db.yml\nchmod 755 srv\nchmod 750 srv/app\nchmod 755 srv/app/config\nchmod 644 srv/app/config/db.yml\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-45-inspect-process-identity-trace-path-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 2 ]; then\n  echo \"Tệp ket-qua.txt cần có đúng 2 dòng (dòng 1 là user chạy worker, dòng 2 là thư mục bị chặn).\"\n  exit 1\nfi\ndong1=$(sed -n '1p' ket-qua.txt | tr -d ' ')\ndong2=$(sed -n '2p' ket-qua.txt | tr -d ' ')\nif [ \"$dong1\" != \"www-data\" ]; then\n  echo \"Dòng 1 chưa đúng: tiến trình đi đọc tệp là worker, không phải master.\"\n  exit 1\nfi\nif [ \"$dong2\" != \"app\" ]; then\n  echo \"Dòng 2 chưa đúng: hãy đọc từng dòng trong namei-db.txt để tìm thư mục chặn nhóm other.\"\n  exit 1\nfi\nm_srv=$(ls -ld srv | awk '{print substr($1, 1, 10)}')\nm_app=$(ls -ld srv/app | awk '{print substr($1, 1, 10)}')\nm_cfg=$(ls -ld srv/app/config | awk '{print substr($1, 1, 10)}')\nm_db=$(ls -ld srv/app/config/db.yml | awk '{print substr($1, 1, 10)}')\nif [ \"$m_app\" != \"drwxr-x--x\" ]; then\n  echo \"Quyền của srv/app chưa đạt quyền tối thiểu: other chỉ cần bit đi xuyên qua (x), không cần r hay w.\"\n  exit 1\nfi\nif [ \"$m_srv\" != \"drwxr-xr-x\" ] || [ \"$m_cfg\" != \"drwxr-xr-x\" ] || [ \"$m_db\" != \"-rw-r--r--\" ]; then\n  echo \"Chỉ được sửa đúng một thư mục bị chặn, không thay đổi quyền các thành phần còn lại.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bước 1: đọc tài khoản chạy tiến trình worker (không phải root của master)\ngrep 'worker process' ps-nginx.txt | head -n 1 | awk '{print $1}' > ket-qua.txt\n# Bước 2: tìm thư mục đang có nhóm other là --- chặn đường đi\ngrep 'drwxr-x---' namei-db.txt | awk '{print $NF}' >> ket-qua.txt\n# Bước 6: chỉ mở bit x cho other trên đúng thư mục bị chặn (750 -> 751)\nchmod o+x srv/app\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The worker needs search access through each parent. Mode 751 grants traversal without exposing the directory listing.</p><pre>grep 'worker process' ps-nginx.txt | head -n 1 | awk '{print $1}' &gt; ket-qua.txt\ngrep 'drwxr-x---' namei-db.txt | awk '{print $NF}' &gt;&gt; ket-qua.txt\nchmod o+x srv/app</pre>",
+      "solutionExplanationHtmlVi": "<p>Tiến trình cha (<code>master</code>) của nginx chạy bằng <code>root</code>, nhưng các tiến trình <code>worker</code> đi đọc tệp chạy bằng <code>www-data</code>. Vì <code>www-data</code> không phải <code>deploy</code> và không thuộc nhóm <code>deploy</code>, nó áp dụng quyền <code>other</code> (<code>---</code>) trên thư mục <code>app</code> và bị chặn ngay đó. Sửa đúng một thư mục bằng <code>chmod o+x srv/app</code> (mode <code>751</code>, <code>drwxr-x--x</code>) cho phép <code>www-data</code> đi xuyên qua để mở <code>db.yml</code> mà vẫn không thể liệt kê (<code>ls</code>) nội dung bên trong <code>srv/app</code>.</p><pre># Bước 1: đọc tài khoản chạy tiến trình worker (không phải root của master)\ngrep 'worker process' ps-nginx.txt | head -n 1 | awk '{print $1}' &gt; ket-qua.txt\n# Bước 2: tìm thư mục đang có nhóm other là --- chặn đường đi\ngrep 'drwxr-x---' namei-db.txt | awk '{print $NF}' &gt;&gt; ket-qua.txt\n# Bước 6: chỉ mở bit x cho other trên đúng thư mục bị chặn (750 -&gt; 751)\nchmod o+x srv/app</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.5 Extract AppArmor denial events from kernel logs",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "grep",
+        "awk",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-4-5-chan-doan-permission-denied"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On the <b>order log</b> server, file permissions and path traversal bits look fine in <code>ls -l</code>, yet <code>mysqld</code> and <code>nginx</code> are still denied access to backup files and sockets. When the permission bits look right and access still fails (Step 5 — above the bits), you inspect the saved kernel log in <code>dmesg.log</code>.<br><br>Filter <b>only the AppArmor denial lines</b> (<code>apparmor=\"DENIED\"</code>) from <code>dmesg.log</code>, extract the 3 key fields needed to fix the policy — <code>profile</code>, <code>operation</code>, <code>name</code> (values inside the quotes only, separated by a single space, preserving log order) — and write them to <code>ket-qua.txt</code>.<br><br>Example line format in <code>ket-qua.txt</code>:</p><pre>/usr/sbin/mysqld open /srv/backup/orders.sql</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên máy chủ xử lý <b>log đơn hàng</b>, quyền tệp và đường dẫn nhìn trong <code>ls -l</code> đều hợp lệ nhưng <code>mysqld</code> và <code>nginx</code> vẫn bị từ chối khi mở tệp sao lưu và socket. Khi các bit quyền đã đúng mà vẫn hỏng (Bước 5 — lớp phía trên các bit), bạn kiểm tra nhật ký nhân đã lưu sẵn trong <code>dmesg.log</code>.<br><br>Hãy lọc <b>chỉ những dòng bị AppArmor từ chối</b> (<code>apparmor=\"DENIED\"</code>) trong <code>dmesg.log</code>, trích ra đúng 3 thông tin để gửi cho người sửa chính sách gồm: <code>profile</code>, <code>operation</code>, <code>name</code> (chỉ lấy giá trị bên trong dấu ngoặc kép, cách nhau đúng một dấu cách, giữ nguyên thứ tự xuất hiện trong nhật ký), rồi ghi vào <code>ket-qua.txt</code>.<br><br>Ví dụ định dạng mỗi dòng trong <code>ket-qua.txt</code>:</p><pre>/usr/sbin/mysqld open /srv/backup/orders.sql</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Select apparmor=\"DENIED\" records first.|||Lọc trước các dòng chứa `apparmor=\"DENIED\"` bằng `grep`, tránh lấy nhầm dòng `STATUS` hay `ALLOWED`.",
+        "Split on double quotes and extract the three requested values.|||Mỗi giá trị đều nằm trong dấu ngoặc kép `\"`, nên bạn có thể truyền sang `awk -F'\"'` rồi in đúng số thứ tự cột của `profile`, `operation`, `name`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-45-extract-apparmor-denial-events-from-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat << 'EOF' > dmesg.log\n[2026-08-22 12:01:00] audit: type=1400 apparmor=\"STATUS\" operation=\"profile_load\" profile=\"unconfined\" name=\"/usr/sbin/mysqld\"\n[2026-08-22 12:02:18] audit: type=1400 apparmor=\"ALLOWED\" operation=\"open\" profile=\"/usr/sbin/nginx\" name=\"/srv/web/index.html\"\n[2026-08-22 12:03:40] EXT4-fs (sda1): mounted filesystem with ordered data mode\n[2026-08-22 12:04:11] audit: type=1400 apparmor=\"DENIED\" operation=\"open\" profile=\"/usr/sbin/mysqld\" name=\"/srv/backup/orders.sql\" requested_mask=\"r\" denied_mask=\"r\"\n[2026-08-22 12:04:15] audit: type=1400 apparmor=\"DENIED\" operation=\"open\" profile=\"/usr/sbin/mysqld\" name=\"/srv/backup/invoices.csv\" requested_mask=\"r\" denied_mask=\"r\"\n[2026-08-22 12:05:02] audit: type=1400 apparmor=\"DENIED\" operation=\"connect\" profile=\"/usr/sbin/nginx\" name=\"/home/deploy/labflow.sock\" requested_mask=\"wr\" denied_mask=\"wr\"\n[2026-08-22 12:06:10] kernel: eth0 link up\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-45-extract-apparmor-denial-events-from-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 3 ]; then\n  echo \"Số dòng trong ket-qua.txt chưa đúng: chỉ lọc dòng bị AppArmor từ chối (DENIED), bỏ qua STATUS và ALLOWED.\"\n  exit 1\nfi\nexpected=$(cat << 'EOF'\n/usr/sbin/mysqld open /srv/backup/orders.sql\n/usr/sbin/mysqld open /srv/backup/invoices.csv\n/usr/sbin/nginx connect /home/deploy/labflow.sock\nEOF\n)\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung hoặc thứ tự cột trong ket-qua.txt chưa đúng (cần: profile operation name, không có dấu ngoặc kép).\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc đúng các dòng apparmor=\"DENIED\", tách cột theo dấu ngoặc kép để lấy profile ($6), operation ($4), name ($8)\ngrep 'apparmor=\"DENIED\"' dmesg.log | awk -F'\"' '{print $6, $4, $8}' > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Filtering excludes status messages and allowed operations. Quoted fields identify the affected profile, operation and path.</p><pre>grep 'apparmor=\"DENIED\"' dmesg.log | awk -F'\"' '{print $6, $4, $8}' &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>AppArmor là lớp kiểm soát truy cập bắt buộc (MAC) nằm phía trên các bit quyền, nên <code>ls -l</code> không hề báo hiệu gì. Khi đọc nhật ký nhân, cần lọc chính xác <code>apparmor=\"DENIED\"</code> để loại các dòng <code>STATUS</code>/<code>ALLOWED</code>, rồi trích ra <code>profile</code>, <code>operation</code>, và <code>name</code> — ba dữ kiện đủ để biết chương trình nào bị chặn khi làm thao tác gì trên đường dẫn nào.</p><pre># Lọc đúng các dòng apparmor=\"DENIED\", tách cột theo dấu ngoặc kép để lấy profile ($6), operation ($4), name ($8)\ngrep 'apparmor=\"DENIED\"' dmesg.log | awk -F'\"' '{print $6, $4, $8}' &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.5 Traversal permissions",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "mkdir",
+        "touch",
+        "chmod",
+        "ls"
+      ],
+      "prerequisites": [
+        "lnx-4-5-chan-doan-permission-denied"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p app/config &amp;&amp; touch app/config/db.yml\nchmod 750 app &amp;&amp; chmod 755 app/config &amp;&amp; chmod 644 app/config/db.yml\nchmod o+x app\nls -ld app app/config app/config/db.yml | awk '{print substr($1,1,10), $NF}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p app/config &amp;&amp; touch app/config/db.yml\nchmod 750 app &amp;&amp; chmod 755 app/config &amp;&amp; chmod 644 app/config/db.yml\nchmod o+x app\nls -ld app app/config app/config/db.yml | awk '{print substr($1,1,10), $NF}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 4.5 Traversal permissions\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\ndrwxr-x--x app\ndrwxr-xr-x app/config\n-rw-r--r-- app/config/db.yml\n\nOnly the app directory gains search permission for others. Its descendants retain their original modes.\n\nLệnh `chmod o+x app` không đệ quy và chỉ bật duy nhất bit đi xuyên qua (`x`) cho nhóm `other` trên thư mục `app`, đổi `750` (`drwxr-x---`) thành `751` (`drwxr-x--x`). Hai thành phần bên trong là `app/config` (`drwxr-xr-x`) và `app/config/db.yml` (`-rw-r--r--`) hoàn toàn không bị thay đổi.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>drwxr-x--x app\ndrwxr-xr-x app/config\n-rw-r--r-- app/config/db.yml</pre><p>Only the app directory gains search permission for others. Its descendants retain their original modes.</p>",
+      "solutionExplanationHtmlVi": "<pre>drwxr-x--x app\ndrwxr-xr-x app/config\n-rw-r--r-- app/config/db.yml</pre><p>Lệnh <code>chmod o+x app</code> không đệ quy và chỉ bật duy nhất bit đi xuyên qua <code>x</code> cho nhóm <code>other</code> trên thư mục <code>app</code>, đổi <code>750</code> (<code>drwxr-x---</code>) thành <code>751</code> (<code>drwxr-x--x</code>). Hai thành phần bên trong là <code>app/config</code> (<code>drwxr-xr-x</code>) và <code>app/config/db.yml</code> (<code>-rw-r--r--</code>) hoàn toàn không bị thay đổi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>drwxr-xr-x app\ndrwxr-xr-x app/config\n-rw-r--r-- app/config/db.yml</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>drwxr-x--x app\ndrwxr-xr-x app/config\n-rw-r--r-x app/config/db.yml</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>drwxr-x--x app\ndrwxr-xr-x app/config\n-rw-r--r-- app/config/db.yml</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>drwxr-x--- app\ndrwxr-xr-x app/config\n-rw-r--r-- app/config/db.yml</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Only the app directory gains search permission for others. Its descendants retain their original modes.</p><p><i>VI: Lệnh <code>chmod o+x app</code> không đệ quy và chỉ bật duy nhất bit đi xuyên qua <code>x</code> cho nhóm <code>other</code> trên thư mục <code>app</code>, đổi <code>750</code> (<code>drwxr-x---</code>) thành <code>751</code> (<code>drwxr-x--x</code>). Hai thành phần bên trong là <code>app/config</code> (<code>drwxr-xr-x</code>) và <code>app/config/db.yml</code> (<code>-rw-r--r--</code>) hoàn toàn không bị thay đổi.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 4.5 Post-deploy incident triage: SSH key permissions and 4 non-chmod failures",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "chmod",
+        "head",
+        "cat",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-4-5-chan-doan-permission-denied"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On Friday evening after deploying the <b>orders</b> and <b>LabFlow</b> services, several access errors arrive at once:<br><br>1. The local <b>SSH deployment key</b> inside <code>deploy/.ssh</code> triggers <code>WARNING: UNPROTECTED PRIVATE KEY FILE!</code> and SSH refuses to use it.<br>2. <b>Four incident tickets</b> in <code>su-co/</code> (<code>phieu-1.txt</code> through <code>phieu-4.txt</code>) contain real error messages and diagnostic outputs (<code>ls -l</code>, <code>lsattr</code>, <code>mount</code>, <code>df -h</code>, <code>df -i</code>). None of the four can be fixed with <code>chmod</code>.<br><br>Complete both parts using terminal commands:<br><br><b>Part 1 — Fix local SSH key permissions:</b><br>- Set <code>deploy/.ssh</code> to mode <code>700</code>.<br>- Set private key <code>deploy/.ssh/id_ed25519</code> to mode <code>600</code>.<br>- Leave public key <code>deploy/.ssh/id_ed25519.pub</code> at mode <code>644</code>.<br><br><b>Part 2 — Classify the 4 tickets into <code>bao-cao.txt</code>:</b><br>Inspect <code>su-co/phieu-1.txt</code> through <code>su-co/phieu-4.txt</code>, then write <code>bao-cao.txt</code> with exactly <b>4 lines</b> in order from <code>phieu-1</code> to <code>phieu-4</code>, formatted as <code>&lt;ticket-name&gt; &lt;cause&gt;</code>.<br><br>Choose <code>&lt;cause&gt;</code> from these 4 exact codes:<br>- <code>immutable</code>: file has the immutable attribute <code>i</code> in <code>lsattr</code> (<code>Operation not permitted</code> / <code>EPERM</code>, even as <code>root</code>)<br>- <code>ro</code>: filesystem mounted read-only <code>(ro,</code> (<code>Read-only file system</code> / <code>EROFS</code>)<br>- <code>noexec</code>: filesystem mounted with <code>noexec</code> (<code>Permission denied</code> / <code>EACCES</code>, exit code 126 despite having <code>x</code>)<br>- <code>inodes</code>: inode exhaustion in <code>df -i</code> even though <code>df -h</code> still shows free space<br><br>Format example for <code>bao-cao.txt</code> (order is illustrative only):</p><pre>phieu-1 immutable\nphieu-2 ro\nphieu-3 noexec\nphieu-4 inodes</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Tối thứ Sáu sau đợt triển khai hệ thống <b>đơn hàng</b> và <b>LabFlow</b>, bạn nhận liên tiếp các cảnh báo lỗi truy cập:<br><br>1. <b>Khoá SSH triển khai</b> trong thư mục cục bộ <code>deploy/.ssh</code> đang khiến SSH báo <code>WARNING: UNPROTECTED PRIVATE KEY FILE!</code> và từ chối kết nối.<br>2. <b>Bốn phiếu sự cố</b> trong thư mục <code>su-co/</code> (<code>phieu-1.txt</code> đến <code>phieu-4.txt</code>) ghi lại lỗi thật và đầu ra các lệnh chẩn đoán (<code>ls -l</code>, <code>lsattr</code>, <code>mount</code>, <code>df -h</code>, <code>df -i</code>). Cả 4 phiếu đều thuộc nhóm nguyên nhân mà <code>chmod</code> không chữa được.<br><br>Hãy thực hiện hai phần việc sau bằng các lệnh trong terminal:<br><br><b>Phần 1 — Sửa quyền khoá SSH cục bộ:</b><br>- Đặt quyền thư mục <code>deploy/.ssh</code> về đúng <code>700</code>.<br>- Đặt quyền khoá bí mật <code>deploy/.ssh/id_ed25519</code> về đúng <code>600</code>.<br>- Giữ nguyên khoá công khai <code>deploy/.ssh/id_ed25519.pub</code> ở quyền <code>644</code>.<br><br><b>Phần 2 — Phân loại 4 phiếu sự cố vào <code>bao-cao.txt</code>:</b><br>Đọc <code>su-co/phieu-1.txt</code> đến <code>su-co/phieu-4.txt</code>, rồi ghi tệp <code>bao-cao.txt</code> gồm đúng <b>4 dòng</b> theo thứ tự từ <code>phieu-1</code> đến <code>phieu-4</code>, định dạng <code>&lt;ten-phieu&gt; &lt;nguyen-nhan&gt;</code>.<br><br>Giá trị <code>&lt;nguyen-nhan&gt;</code> phải chọn đúng một trong 4 mã sau:<br>- <code>immutable</code>: tệp có thuộc tính bất biến <code>i</code> trong <code>lsattr</code> (gây <code>Operation not permitted</code> / <code>EPERM</code> ngay cả với <code>root</code>)<br>- <code>ro</code>: hệ thống tệp gắn chỉ-đọc <code>(ro,</code> (gây <code>Read-only file system</code> / <code>EROFS</code>)<br>- <code>noexec</code>: hệ thống tệp gắn cờ <code>noexec</code> (gây <code>Permission denied</code> / <code>EACCES</code> mã thoát 126 dù tệp đã có bit <code>x</code>)<br>- <code>inodes</code>: hết inode trong <code>df -i</code> dù <code>df -h</code> vẫn còn dung lượng trống<br><br>Ví dụ định dạng <code>bao-cao.txt</code> (thứ tự chỉ để minh hoạ):</p><pre>phieu-1 immutable\nphieu-2 ro\nphieu-3 noexec\nphieu-4 inodes</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Set separate modes for the directory, private key and public file.|||Đừng dùng `chmod -R` hay dấu `*` lên `deploy/.ssh`, vì thư mục cần `700`, khoá bí mật cần `600`, còn tệp `.pub` giữ nguyên `644`.",
+        "Compare the incident messages with mount, lsattr and df -i.|||Đọc từng phiếu bằng `head -n 20 su-co/phieu-*.txt`, đối chiếu câu báo lỗi (`Read-only file system`, `Operation not permitted`, `Permission denied`, `No space left`) với bằng chứng trong `mount`, `lsattr`, `df -i`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-45-post-deploy-incident-triage-ssh-key-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p deploy/.ssh su-co\nprintf 'PRIVATE-KEY-DEMO\\n' > deploy/.ssh/id_ed25519\nprintf 'PUBLIC-KEY-DEMO\\n' > deploy/.ssh/id_ed25519.pub\nchmod 755 deploy/.ssh\nchmod 644 deploy/.ssh/id_ed25519\nchmod 644 deploy/.ssh/id_ed25519.pub\n\ncat << 'EOF' > su-co/phieu-1.txt\nLoi: touch: cannot touch '/var/log/orders/app.log': Read-only file system\n$ ls -ld /var/log/orders\ndrwxr-xr-x 2 deploy deploy 4096 Aug 22 09:00 /var/log/orders\n$ mount | grep /var/log\n/dev/sdb1 on /var/log type ext4 (ro,relatime,errors=remount-ro)\nEOF\n\ncat << 'EOF' > su-co/phieu-2.txt\nLoi: rm: cannot remove '/mnt/tm/app.conf': Operation not permitted\n(Da thu bang root van bao loi nhu tren)\n$ ls -l /mnt/tm/app.conf\n-rw-r--r-- 1 root root 18 Aug 22 10:00 /mnt/tm/app.conf\n$ lsattr /mnt/tm/app.conf\n----i---------e------- /mnt/tm/app.conf\nEOF\n\ncat << 'EOF' > su-co/phieu-3.txt\nLoi: touch: cannot touch '/srv/orders/cache/job-91.tmp': No space left on device\n(Ung dung bao ghi tep that bai / tu choi ghi)\n$ df -h /srv/orders\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/sdc1        50G   19G   29G  40% /srv/orders\n$ df -i /srv/orders\nFilesystem      Inodes  IUsed IFree IUse% Mounted on\n/dev/sdc1       655360 655360     0  100% /srv/orders\nEOF\n\ncat << 'EOF' > su-co/phieu-4.txt\nLoi: bash: /mnt/nx/run-job.sh: Permission denied (exit code 126)\n$ ls -l /mnt/nx/run-job.sh\n-rwxr-xr-x 1 deploy deploy 42 Aug 22 10:05 /mnt/nx/run-job.sh\n$ mount | grep /mnt/nx\ntmpfs on /mnt/nx type tmpfs (rw,nosuid,nodev,noexec,relatime)\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-45-post-deploy-incident-triage-ssh-key-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -d deploy/.ssh ]; then\n  echo \"Thiếu thư mục deploy/.ssh.\"\n  exit 1\nfi\nm_dir=$(ls -ld deploy/.ssh | awk '{print substr($1, 1, 10)}')\nif [ \"$m_dir\" != \"drwx------\" ]; then\n  echo \"Thư mục deploy/.ssh cần đúng quyền 700 (chỉ chủ sở hữu truy cập).\"\n  exit 1\nfi\nm_priv=$(ls -ld deploy/.ssh/id_ed25519 | awk '{print substr($1, 1, 10)}')\nif [ \"$m_priv\" != \"-rw-------\" ]; then\n  echo \"Khoá bí mật deploy/.ssh/id_ed25519 cần đúng quyền 600 (chỉ chủ sở hữu đọc và ghi).\"\n  exit 1\nfi\nm_pub=$(ls -ld deploy/.ssh/id_ed25519.pub | awk '{print substr($1, 1, 10)}')\nif [ \"$m_pub\" != \"-rw-r--r--\" ]; then\n  echo \"Không được đổi quyền khoá công khai deploy/.ssh/id_ed25519.pub (giữ nguyên 644).\"\n  exit 1\nfi\nif [ ! -f bao-cao.txt ]; then\n  echo \"Chưa có tệp bao-cao.txt.\"\n  exit 1\nfi\nlines=$(wc -l < bao-cao.txt | tr -d ' ')\nif [ \"$lines\" -ne 4 ]; then\n  echo \"Tệp bao-cao.txt phải có đúng 4 dòng ứng với phieu-1 đến phieu-4.\"\n  exit 1\nfi\nexpected=$(cat << 'EOF'\nphieu-1 ro\nphieu-2 immutable\nphieu-3 inodes\nphieu-4 noexec\nEOF\n)\nactual=$(cat bao-cao.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung phân loại trong bao-cao.txt chưa chính xác hoặc sai thứ tự phiếu.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# 1. Đặt đúng quyền chuẩn SSH riêng cho thư mục và khoá bí mật, không đụng tệp .pub\nchmod 700 deploy/.ssh\nchmod 600 deploy/.ssh/id_ed25519\n\n# 2. Đọc 4 phiếu sự cố để kiểm chứng nguyên nhân\nhead -n 20 su-co/phieu-1.txt su-co/phieu-2.txt su-co/phieu-3.txt su-co/phieu-4.txt > /dev/null\n\n# 3. Ghi báo cáo phân loại theo đúng định dạng yêu cầu\ncat << 'EOF' > bao-cao.txt\nphieu-1 ro\nphieu-2 immutable\nphieu-3 inodes\nphieu-4 noexec\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Read-only mounts, immutable attributes and inode exhaustion require different remedies. A recursive chmod cannot resolve them.</p><pre>chmod 700 deploy/.ssh\nchmod 600 deploy/.ssh/id_ed25519\n\nhead -n 20 su-co/phieu-1.txt su-co/phieu-2.txt su-co/phieu-3.txt su-co/phieu-4.txt &gt; /dev/null\n\ncat &lt;&lt; 'EOF' &gt; bao-cao.txt\nphieu-1 ro\nphieu-2 immutable\nphieu-3 inodes\nphieu-4 noexec\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Khoá SSH chỉ chấp nhận khi thư mục chứa là <code>700</code> và khoá bí mật là <code>600</code>, còn khoá công khai <code>.pub</code> giữ <code>644</code>. Với 4 phiếu máy chủ: <code>phieu-1</code> là <code>ro</code> (<code>Read-only file system</code>, tùy chọn <code>(ro,</code>); <code>phieu-2</code> là <code>immutable</code> (<code>Operation not permitted</code> ngay cả với <code>root</code>, cờ <code>i</code> trong <code>lsattr</code>); <code>phieu-3</code> là <code>inodes</code> (<code>df -h</code> còn trống 60% nhưng <code>df -i</code> đã 100%); <code>phieu-4</code> là <code>noexec</code> (<code>Permission denied</code> mã 126 dù tệp đã <code>-rwxr-xr-x</code> vì <code>mount</code> có cờ <code>noexec</code>).</p><pre># 1. Đặt đúng quyền chuẩn SSH riêng cho thư mục và khoá bí mật, không đụng tệp .pub\nchmod 700 deploy/.ssh\nchmod 600 deploy/.ssh/id_ed25519\n\n# 2. Đọc 4 phiếu sự cố để kiểm chứng nguyên nhân\nhead -n 20 su-co/phieu-1.txt su-co/phieu-2.txt su-co/phieu-3.txt su-co/phieu-4.txt &gt; /dev/null\n\n# 3. Ghi báo cáo phân loại theo đúng định dạng yêu cầu\ncat &lt;&lt; 'EOF' &gt; bao-cao.txt\nphieu-1 ro\nphieu-2 immutable\nphieu-3 inodes\nphieu-4 noexec\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

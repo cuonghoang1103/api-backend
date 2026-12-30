@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-10-3-log-journalctl",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-10-3-log-journalctl"
+  },
+  "exercises": [
+    {
+      "title": "Linux 10.3 Grouping log messages",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "cut",
+        "sort",
+        "wc"
+      ],
+      "prerequisites": [
+        "lnx-10-3-log-journalctl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'Sep 28 15:22:54 vps app[163]: ERROR db\\nSep 28 15:22:59 vps app[170]: ERROR db\\nSep 28 15:23:04 vps app[175]: ERROR db\\n' &gt; j.log\ncut -d' ' -f5 j.log | sort -u | wc -l | tr -d ' '\ncut -d' ' -f6- j.log | sort -u | wc -l | tr -d ' '</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'Sep 28 15:22:54 vps app[163]: ERROR db\\nSep 28 15:22:59 vps app[170]: ERROR db\\nSep 28 15:23:04 vps app[175]: ERROR db\\n' &gt; j.log\ncut -d' ' -f5 j.log | sort -u | wc -l | tr -d ' '\ncut -d' ' -f6- j.log | sort -u | wc -l | tr -d ' '</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 10.3 Grouping log messages\n\nAnswer in the answer panel (no code needed).\n\n1. The following snippet extracts the process/PID field and the message field from a restart-loop log and counts unique values. What does it print?Đoạn lệnh sau tách cột tiến trình/PID và cột thông điệp từ một đoạn log vòng lặp khởi động lại (restart loop) rồi đếm số giá trị khác nhau. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n3\n1\n\nThe process field contains three distinct identifiers. The message field is identical across the records.\n\nCột 5 (`-f5`) là `app[163]:`, `app[170]:`, `app[175]:` — PID đổi sau mỗi lần khởi động lại nên có 3 giá trị khác nhau (`3`). Từ cột 6 trở đi (`-f6-`, tương tự `journalctl -o cat` đã bỏ ngày giờ, host và PID) cả ba dòng đều là `ERROR db` nên chỉ còn `1` giá trị duy nhất.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>3\n1</pre><p>The process field contains three distinct identifiers. The message field is identical across the records.</p>",
+      "solutionExplanationHtmlVi": "<pre>3\n1</pre><p>Cột 5 (<code>-f5</code>) là <code>app[163]:</code>, <code>app[170]:</code>, <code>app[175]:</code> — PID đổi sau mỗi lần khởi động lại nên có 3 giá trị khác nhau (<code>3</code>). Từ cột 6 trở đi (<code>-f6-</code>, tương tự <code>journalctl -o cat</code> đã bỏ ngày giờ, host và PID) cả ba dòng đều là <code>ERROR db</code> nên chỉ còn <code>1</code> giá trị duy nhất.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The following snippet extracts the process/PID field and the message field from a restart-loop log and counts unique values. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau tách cột tiến trình/PID và cột thông điệp từ một đoạn log vòng lặp khởi động lại (restart loop) rồi đếm số giá trị khác nhau. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>1\n1</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>3\n1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>3\n3</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>1\n3</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The process field contains three distinct identifiers. The message field is identical across the records.</p><p><i>VI: Cột 5 (<code>-f5</code>) là <code>app[163]:</code>, <code>app[170]:</code>, <code>app[175]:</code> — PID đổi sau mỗi lần khởi động lại nên có 3 giá trị khác nhau (<code>3</code>). Từ cột 6 trở đi (<code>-f6-</code>, tương tự <code>journalctl -o cat</code> đã bỏ ngày giờ, host và PID) cả ba dòng đều là <code>ERROR db</code> nên chỉ còn <code>1</code> giá trị duy nhất.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 10.3 Find failed logins across rotated and compressed logs",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "zgrep",
+        "redirection",
+        "quoting",
+        "pattern matching"
+      ],
+      "prerequisites": [
+        "lnx-10-3-log-journalctl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The web server has rotated its login logs in <code>var/log/</code>, leaving the current <code>auth.log</code>, yesterday's <code>auth.log.1</code>, and an older compressed <code>auth.log.2.gz</code>.<br><br>Use <b>one</b> <code>zgrep</code> command to find every line containing <code>Failed password</code> across all three <code>var/log/auth.log*</code> files and save the result to <code>ket-qua.txt</code>.<br><br>Format requirements:<br>- Keep each matching log line verbatim, with <b>no</b> filename prefix at the start of the line.<br>- Line order does not matter.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ web đã xoay vòng log đăng nhập (log rotation) trong thư mục <code>var/log/</code>, gồm tệp hiện tại <code>auth.log</code>, tệp hôm qua <code>auth.log.1</code>, và tệp cũ hơn đã nén <code>auth.log.2.gz</code>.<br><br>Hãy dùng <b>một lệnh</b> <code>zgrep</code> để tìm tất cả các dòng chứa chuỗi <code>Failed password</code> trong cả ba tệp <code>var/log/auth.log*</code> và ghi vào tệp <code>ket-qua.txt</code>.<br><br>Yêu cầu định dạng:<br>- Mỗi dòng trong <code>ket-qua.txt</code> giữ nguyên nội dung dòng log gốc, <b>không</b> kèm tên tệp ở đầu dòng.<br>- Thứ tự các dòng thế nào cũng được.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use zgrep across the rotated files.|||Lệnh `grep` thường không đọc được nội dung bên trong tệp `.gz`; hãy dùng `zgrep` trên mẫu `var/log/auth.log*`.",
+        "Suppress filename prefixes with -h.|||Khi tìm trên nhiều tệp, `zgrep` tự thêm tên tệp ở đầu dòng. Thêm cờ `-h` để bỏ tiền tố tên tệp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-103-find-failed-logins-across-rotated-a.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p var/log\ncat <<'EOF' > var/log/auth.log\nAug 22 09:01:12 web01 sshd[410]: Accepted publickey for deploy from 10.0.0.5\nAug 22 09:04:33 web01 sshd[418]: Failed password for invalid user admin from 203.0.113.10\nAug 22 09:05:01 web01 sudo: deploy : COMMAND=/usr/bin/systemctl status nginx\nEOF\ncat <<'EOF' > var/log/auth.log.1\nAug 21 22:11:04 web01 sshd[312]: Failed password for root from 198.51.100.7\nAug 21 22:15:40 web01 sshd[320]: Accepted publickey for deploy from 10.0.0.5\nEOF\ncat <<'EOF' > var/log/auth.log.2\nAug 20 03:18:22 web01 sshd[190]: Failed password for root from 198.51.100.7\nAug 20 03:18:29 web01 sshd[191]: Failed password for ubuntu from 203.0.113.44\nAug 20 04:00:01 web01 sshd[205]: Accepted publickey for deploy from 10.0.0.5\nEOF\ngzip -f var/log/auth.log.2\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-103-find-failed-logins-across-rotated-a.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q '^var/log/' ket-qua.txt; then\n  echo \"Kết quả vẫn còn tên tệp ở đầu dòng, cần bỏ tiền tố tên tệp.\"\n  exit 1\nfi\nif ! grep -q 'Aug 20 ' ket-qua.txt; then\n  echo \"Thiếu các dòng đăng nhập thất bại từ tệp log đã nén (.gz).\"\n  exit 1\nfi\nexpected=$(printf '%s\\n' \\\n  'Aug 20 03:18:22 web01 sshd[190]: Failed password for root from 198.51.100.7' \\\n  'Aug 20 03:18:29 web01 sshd[191]: Failed password for ubuntu from 203.0.113.44' \\\n  'Aug 21 22:11:04 web01 sshd[312]: Failed password for root from 198.51.100.7' \\\n  'Aug 22 09:04:33 web01 sshd[418]: Failed password for invalid user admin from 203.0.113.10')\nactual=$(LC_ALL=C sort ket-qua.txt)\nn=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$n\" -ne 4 ] || [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung ket-qua.txt chưa khớp đủ 4 dòng Failed password từ cả ba tệp log.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng zgrep đọc cả tệp thường lẫn .gz, -h bỏ tên tệp ở đầu mỗi dòng\nzgrep -h \"Failed password\" var/log/auth.log* > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The search handles compressed logs directly. The flag keeps only the original matching lines.</p><pre>zgrep -h \"Failed password\" var/log/auth.log* &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi <code>logrotate</code> xoay vòng log, các bản cũ (<code>.2.gz</code> trở đi) được nén bằng gzip. Dùng <code>grep</code> sẽ bỏ sót toàn bộ lịch sử cũ trong tệp nén; <code>zgrep</code> tự giải nén trên đường đọc và xử lý đồng thời cả tệp thường lẫn <code>.gz</code>. Cờ <code>-h</code> bỏ tiền tố tên tệp khi tìm trên nhiều tệp.</p><pre># Dùng zgrep đọc cả tệp thường lẫn .gz, -h bỏ tên tệp ở đầu mỗi dòng\nzgrep -h \"Failed password\" var/log/auth.log* &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 10.3 Open descriptors after rotation",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "rm",
+        "echo",
+        "mv",
+        "wc"
+      ],
+      "prerequisites": [
+        "lnx-10-3-log-journalctl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>rm -f app.log app.log.1; exec 3&gt;&gt;app.log\necho \"dong 1\" &gt;&amp;3\nmv app.log app.log.1 &amp;&amp; : &gt; app.log\necho \"dong 2\" &gt;&amp;3 &amp;&amp; exec 3&gt;&amp;-\necho \"new:$(wc -l &lt; app.log | tr -d ' ') old:$(wc -l &lt; app.log.1 | tr -d ' ')\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>rm -f app.log app.log.1; exec 3&gt;&gt;app.log\necho \"dong 1\" &gt;&amp;3\nmv app.log app.log.1 &amp;&amp; : &gt; app.log\necho \"dong 2\" &gt;&amp;3 &amp;&amp; exec 3&gt;&amp;-\necho \"new:$(wc -l &lt; app.log | tr -d ' ') old:$(wc -l &lt; app.log.1 | tr -d ' ')\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 10.3 Open descriptors after rotation\n\nAnswer in the answer panel (no code needed).\n\n1. This snippet simulates what happens when logrotate renames a log file still held open by a process (fd 3) and creates a new file without signaling a reopen. What does it print?Đoạn lệnh sau mô phỏng điều xảy ra khi logrotate đổi tên tệp log đang được tiến trình giữ mở (file descriptor 3) rồi tạo tệp mới mà không gửi tín hiệu mở lại. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nnew:0 old:2\n\nRenaming preserves the open descriptor’s inode. Both writes go to the rotated file.\n\nFile descriptor `3` gắn với **inode** chứ không gắn với tên tệp. Khi `mv app.log app.log.1` đổi tên tệp cũ và `: > app.log` tạo tệp mới, dòng `\"dong 2\"` vẫn được ghi vào inode cũ (nay mang tên `app.log.1`), nên `app.log` mới giữ nguyên `0` dòng còn `app.log.1` có `2` dòng. Đây là lý do cần `postrotate` (gửi `SIGUSR1`/`SIGHUP`) hoặc `copytruncate`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>new:0 old:2</pre><p>Renaming preserves the open descriptor’s inode. Both writes go to the rotated file.</p>",
+      "solutionExplanationHtmlVi": "<pre>new:0 old:2</pre><p>File descriptor <code>3</code> gắn với <b>inode</b> chứ không gắn với tên tệp. Khi <code>mv app.log app.log.1</code> đổi tên tệp cũ và <code>: &gt; app.log</code> tạo tệp mới, dòng <code>\"dong 2\"</code> vẫn được ghi vào inode cũ (nay mang tên <code>app.log.1</code>), nên <code>app.log</code> mới giữ nguyên <code>0</code> dòng còn <code>app.log.1</code> có <code>2</code> dòng. Đây là lý do cần <code>postrotate</code> (gửi <code>SIGUSR1</code>/<code>SIGHUP</code>) hoặc <code>copytruncate</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>This snippet simulates what happens when <code>logrotate</code> renames a log file still held open by a process (fd 3) and creates a new file without signaling a reopen. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau mô phỏng điều xảy ra khi <code>logrotate</code> đổi tên tệp log đang được tiến trình giữ mở (file descriptor 3) rồi tạo tệp mới mà không gửi tín hiệu mở lại. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>new:1 old:2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>new:2 old:0</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>new:1 old:1</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>new:0 old:2</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Renaming preserves the open descriptor’s inode. Both writes go to the rotated file.</p><p><i>VI: File descriptor <code>3</code> gắn với <b>inode</b> chứ không gắn với tên tệp. Khi <code>mv app.log app.log.1</code> đổi tên tệp cũ và <code>: &gt; app.log</code> tạo tệp mới, dòng <code>\"dong 2\"</code> vẫn được ghi vào inode cũ (nay mang tên <code>app.log.1</code>), nên <code>app.log</code> mới giữ nguyên <code>0</code> dòng còn <code>app.log.1</code> có <code>2</code> dòng. Đây là lý do cần <code>postrotate</code> (gửi <code>SIGUSR1</code>/<code>SIGHUP</code>) hoặc <code>copytruncate</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 10.3 Filter journald JSON logs by unit and err priority",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "jq",
+        "pipelines",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-10-3-log-journalctl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow team exported server logs with <code>journalctl -o json</code> into <code>journal.jsonl</code> (one JSON record per line with <code>_SYSTEMD_UNIT</code>, <code>_PID</code>, <code>PRIORITY</code>, and <code>MESSAGE</code>).<br><br>Filter <code>journal.jsonl</code> to match <code>journalctl -u labflow.service -p err -o cat</code>:<br>- Only unit <code>labflow.service</code> (<code>_SYSTEMD_UNIT</code> equals <code>\"labflow.service\"</code>).<br>- Priority <code>err</code> and worse (<code>PRIORITY</code> from <code>0</code> through <code>3</code>, i.e., numeric value <code>&lt;= 3</code>).<br>- Output only the raw <code>MESSAGE</code> field (no surrounding quotes), preserving original order, into <code>ket-qua.txt</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm đồ án LabFlow đã xuất nhật ký từ máy chủ bằng <code>journalctl -o json</code> vào tệp <code>journal.jsonl</code> (mỗi dòng là một bản ghi JSON gồm các trường <code>_SYSTEMD_UNIT</code>, <code>_PID</code>, <code>PRIORITY</code>, <code>MESSAGE</code>).<br><br>Hãy lọc từ <code>journal.jsonl</code> các bản ghi tương đương lệnh <code>journalctl -u labflow.service -p err -o cat</code>:<br>- Thuộc đúng unit <code>labflow.service</code> (<code>_SYSTEMD_UNIT</code> bằng <code>\"labflow.service\"</code>).<br>- Có mức độ ưu tiên từ <code>err</code> trở lên (<code>PRIORITY</code> từ <code>0</code> đến <code>3</code>, tức số nhỏ hơn hoặc bằng <code>3</code>).<br>- Chỉ xuất nội dung trường <code>MESSAGE</code> dạng chữ thô (không có dấu ngoặc kép bao quanh), giữ đúng thứ tự trong tệp, ghi vào <code>ket-qua.txt</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Select the target unit and convert the priority to a number.|||Trong `journald`, trường `PRIORITY` được lưu dưới dạng chuỗi số (`\"0\"` đến `\"7\"`), số càng nhỏ mức độ càng nghiêm trọng. Dùng `(.PRIORITY | tonumber) <= 3` trong `jq`.",
+        "Print MESSAGE with jq -r.|||Dùng cờ `-r` của `jq` để xuất chuỗi thô không có dấu ngoặc kép: `jq -r 'select(...) | .MESSAGE' journal.jsonl > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-103-filter-journald-json-logs-by-unit-a.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > journal.jsonl\n{\"_SYSTEMD_UNIT\":\"labflow.service\",\"_PID\":\"5012\",\"PRIORITY\":\"6\",\"MESSAGE\":\"listening on 127.0.0.1:3000\"}\n{\"_SYSTEMD_UNIT\":\"labflow.service\",\"_PID\":\"5012\",\"PRIORITY\":\"4\",\"MESSAGE\":\"slow query: 2300 ms (SELECT * FROM tasks)\"}\n{\"_SYSTEMD_UNIT\":\"labflow.service\",\"_PID\":\"5012\",\"PRIORITY\":\"3\",\"MESSAGE\":\"ERROR connection refused (db:5432)\"}\n{\"_SYSTEMD_UNIT\":\"nginx.service\",\"_PID\":\"1120\",\"PRIORITY\":\"3\",\"MESSAGE\":\"upstream timed out (110: Connection timed out)\"}\n{\"_SYSTEMD_UNIT\":\"labflow.service\",\"_PID\":\"5012\",\"PRIORITY\":\"2\",\"MESSAGE\":\"CRITICAL disk write failed on /data\"}\n{\"_SYSTEMD_UNIT\":\"labflow.service\",\"_PID\":\"5019\",\"PRIORITY\":\"5\",\"MESSAGE\":\"reloading worker config\"}\n{\"_SYSTEMD_UNIT\":\"labflow.service\",\"_PID\":\"5019\",\"PRIORITY\":\"3\",\"MESSAGE\":\"ERROR auth token store unreachable\"}\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-103-filter-journald-json-logs-by-unit-a.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q '^\"' ket-qua.txt; then\n  echo \"Kết quả còn dấu ngoặc kép của JSON, cần xuất chuỗi thô (raw).\"\n  exit 1\nfi\nif grep -q 'upstream timed out' ket-qua.txt; then\n  echo \"Kết quả bị lọt dòng của dịch vụ khác, cần lọc đúng unit labflow.service.\"\n  exit 1\nfi\nif grep -qE 'slow query|listening|reloading' ket-qua.txt; then\n  echo \"Kết quả bị lọt các dòng có mức ưu tiên nhẹ hơn err (warning/notice/info).\"\n  exit 1\nfi\nif ! grep -q 'CRITICAL disk write failed' ket-qua.txt; then\n  echo \"Thiếu dòng mức nghiêm trọng hơn err (crit có số PRIORITY nhỏ hơn 3).\"\n  exit 1\nfi\nexpected=$(printf '%s\\n' \\\n  'ERROR connection refused (db:5432)' \\\n  'CRITICAL disk write failed on /data' \\\n  'ERROR auth token store unreachable')\nactual=$(cat ket-qua.txt)\nn=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$n\" -ne 3 ] || [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung hoặc thứ tự các dòng trong ket-qua.txt chưa đúng.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc đúng unit và PRIORITY <= 3 (err trở lên: emerg 0, alert 1, crit 2, err 3), -r để bỏ dấu ngoặc kép\njq -r 'select(._SYSTEMD_UNIT == \"labflow.service\" and (.PRIORITY | tonumber) <= 3) | .MESSAGE' journal.jsonl > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Lower numbers indicate greater severity. Raw output removes JSON quoting from the message text.</p><pre>jq -r 'select(._SYSTEMD_UNIT == \"labflow.service\" and (.PRIORITY | tonumber) &lt;= 3) | .MESSAGE' journal.jsonl &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong <code>journalctl</code>, <code>-p err</code> có nghĩa là mức <code>err</code> (3) <b>và nghiêm trọng hơn</b> (<code>crit</code> 2, <code>alert</code> 1, <code>emerg</code> 0). Nếu chỉ lọc <code>.PRIORITY == \"3\"</code>, ta bỏ sót các sự cố nghiêm trọng nhất. Cờ <code>-r</code> của <code>jq</code> cho kết quả gọn giống <code>-o cat</code> của <code>journalctl</code>.</p><pre># Lọc đúng unit và PRIORITY &lt;= 3 (err trở lên: emerg 0, alert 1, crit 2, err 3), -r để bỏ dấu ngoặc kép\njq -r 'select(._SYSTEMD_UNIT == \"labflow.service\" and (.PRIORITY | tonumber) &lt;= 3) | .MESSAGE' journal.jsonl &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 10.3 Journal priority thresholds",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "echo",
+        "jq",
+        "wc"
+      ],
+      "prerequisites": [
+        "lnx-10-3-log-journalctl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '{\"PRIORITY\":\"6\",\"M\":\"started\"}\\n{\"PRIORITY\":\"5\",\"M\":\"oom killer\"}\\n{\"PRIORITY\":\"4\",\"M\":\"failed\"}\\n' &gt; o.jsonl\necho \"p3:$(jq -r 'select((.PRIORITY|tonumber)&lt;=3)|.M' o.jsonl | wc -l | tr -d ' ')\"\necho \"p5:$(jq -r 'select((.PRIORITY|tonumber)&lt;=5)|.M' o.jsonl | wc -l | tr -d ' ')\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '{\"PRIORITY\":\"6\",\"M\":\"started\"}\\n{\"PRIORITY\":\"5\",\"M\":\"oom killer\"}\\n{\"PRIORITY\":\"4\",\"M\":\"failed\"}\\n' &gt; o.jsonl\necho \"p3:$(jq -r 'select((.PRIORITY|tonumber)&lt;=3)|.M' o.jsonl | wc -l | tr -d ' ')\"\necho \"p5:$(jq -r 'select((.PRIORITY|tonumber)&lt;=5)|.M' o.jsonl | wc -l | tr -d ' ')\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 10.3 Journal priority thresholds\n\nAnswer in the answer panel (no code needed).\n\n1. This snippet filters a simulated journald OOM-kill JSON log at two PRIORITY thresholds (<= 3 for err and worse, <= 5 for notice and worse). What does it print?Đoạn lệnh sau lọc một tệp log JSON mô phỏng vụ OOM kill của journald theo hai ngưỡng PRIORITY (<= 3 là err trở lên, <= 5 là notice trở lên). Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\np3:0\np5:2\n\nThe stricter threshold excludes both records. The higher threshold includes them after numeric conversion.\n\nTrong `journald`, số `PRIORITY` càng nhỏ thì càng nghiêm trọng (`0` emerg đến `7` debug). Ba dòng mẫu có mức `6` (info), `5` (notice) và `4` (warning): không dòng nào `<= 3` nên `p3:0`, còn mức `<= 5` khớp hai dòng `5` và `4` nên `p5:2`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>p3:0\np5:2</pre><p>The stricter threshold excludes both records. The higher threshold includes them after numeric conversion.</p>",
+      "solutionExplanationHtmlVi": "<pre>p3:0\np5:2</pre><p>Trong <code>journald</code>, số <code>PRIORITY</code> càng nhỏ thì càng nghiêm trọng (<code>0</code> emerg đến <code>7</code> debug). Ba dòng mẫu có mức <code>6</code> (info), <code>5</code> (notice) và <code>4</code> (warning): không dòng nào <code>&lt;= 3</code> nên <code>p3:0</code>, còn mức <code>&lt;= 5</code> khớp hai dòng <code>5</code> và <code>4</code> nên <code>p5:2</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>This snippet filters a simulated <code>journald</code> OOM-kill JSON log at two <code>PRIORITY</code> thresholds (<code>&lt;= 3</code> for <code>err</code> and worse, <code>&lt;= 5</code> for <code>notice</code> and worse). What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau lọc một tệp log JSON mô phỏng vụ OOM kill của <code>journald</code> theo hai ngưỡng <code>PRIORITY</code> (<code>&lt;= 3</code> là <code>err</code> trở lên, <code>&lt;= 5</code> là <code>notice</code> trở lên). Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>p3:3\np5:1</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>p3:0\np5:2</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>p3:2\np5:3</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>p3:1\np5:2</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The stricter threshold excludes both records. The higher threshold includes them after numeric conversion.</p><p><i>VI: Trong <code>journald</code>, số <code>PRIORITY</code> càng nhỏ thì càng nghiêm trọng (<code>0</code> emerg đến <code>7</code> debug). Ba dòng mẫu có mức <code>6</code> (info), <code>5</code> (notice) và <code>4</code> (warning): không dòng nào <code>&lt;= 3</code> nên <code>p3:0</code>, còn mức <code>&lt;= 5</code> khớp hai dòng <code>5</code> và <code>4</code> nên <code>p5:2</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 10.3 Find an OOM kill missed by -p err",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "jq",
+        "pipelines",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-10-3-log-journalctl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The photo-processing service <code>image-worker.service</code> suddenly stopped. A teammate ran <code>journalctl -u image-worker -p err</code>, saw <code>-- No entries --</code>, and assumed there were no errors.<br><br><code>journal.jsonl</code> contains a full-machine <code>journalctl -o json</code> export (multiple services plus kernel messages where <code>_TRANSPORT == \"kernel\"</code>). Extract all evidence lines matching either condition (OR):<br>- <code>_SYSTEMD_UNIT == \"image-worker.service\"</code> with <code>PRIORITY</code> of <code>notice</code> or worse (<code>&lt;= 5</code>), <b>OR</b><br>- <code>_TRANSPORT == \"kernel\"</code> with <code>PRIORITY</code> of <code>err</code> or worse (<code>&lt;= 3</code>).<br><br>Write the output to <code>ket-qua.txt</code> as 3 tab-separated columns (<code>@tsv</code>), keeping chronological order:<br><br>    &lt;PRIORITY&gt;&lt;TAB&gt;&lt;SOURCE&gt;&lt;TAB&gt;&lt;MESSAGE&gt;<br><br>Where <code>&lt;SOURCE&gt;</code> is <code>_SYSTEMD_UNIT</code> when present, otherwise <code>kernel</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Dịch vụ xử lý thư mục ảnh <code>image-worker.service</code> bỗng ngừng chạy. Đồng đội chạy <code>journalctl -u image-worker -p err</code> chỉ nhận được <code>-- No entries --</code> nên tưởng dịch vụ không có lỗi.<br><br>Tệp <code>journal.jsonl</code> chứa bản xuất <code>journalctl -o json</code> toàn máy (gồm nhiều dịch vụ và cả thông điệp từ nhân <code>_TRANSPORT == \"kernel\"</code>). Hãy trích ra các dòng chứng cứ giải thích vụ sập theo đúng hai điều kiện gộp (OR):<br>- Thuộc <code>image-worker.service</code> và có <code>PRIORITY</code> từ <code>notice</code> trở lên (<code>&lt;= 5</code>), <b>HOẶC</b><br>- Thuộc nhân hệ điều hành (<code>_TRANSPORT == \"kernel\"</code>) và có <code>PRIORITY</code> từ <code>err</code> trở lên (<code>&lt;= 3</code>).<br><br>Ghi kết quả vào <code>ket-qua.txt</code> theo định dạng 3 cột cách nhau bởi phím Tab (<code>@tsv</code>), giữ đúng thứ tự thời gian:<br><br>    &lt;PRIORITY&gt;&lt;TAB&gt;&lt;NGUỒN&gt;&lt;TAB&gt;&lt;MESSAGE&gt;<br><br>Trong đó <code>&lt;NGUỒN&gt;</code> là giá trị <code>_SYSTEMD_UNIT</code> nếu bản ghi có trường này, ngược lại ghi <code>kernel</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Include the worker and kernel records.|||Trong `jq`, toán tử `or` dùng để gộp hai điều kiện khác nguồn (giống tư duy mở rộng từ unit sang log nhân `-k` khi điều tra sự cố).",
+        "Use a kernel fallback for a missing unit and format the three fields as TSV.|||Dùng `(._SYSTEMD_UNIT // \"kernel\")` để lấy tên unit hoặc rơi về `\"kernel\"` khi trường `_SYSTEMD_UNIT` không tồn tại, rồi đưa mảng 3 phần tử qua `| @tsv`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-103-find-an-oom-kill-missed-by-p-err.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > journal.jsonl\n{\"_SYSTEMD_UNIT\":\"image-worker.service\",\"_TRANSPORT\":\"journal\",\"PRIORITY\":\"6\",\"MESSAGE\":\"Started image-worker.service - Xu ly thu muc anh.\"}\n{\"_SYSTEMD_UNIT\":\"image-worker.service\",\"_TRANSPORT\":\"stdout\",\"PRIORITY\":\"6\",\"MESSAGE\":\"loading 4800 RAW photos into buffer\"}\n{\"_SYSTEMD_UNIT\":\"cron.service\",\"_TRANSPORT\":\"journal\",\"PRIORITY\":\"6\",\"MESSAGE\":\"Started daily cleanup job\"}\n{\"_TRANSPORT\":\"kernel\",\"PRIORITY\":\"6\",\"MESSAGE\":\"eth0: link is up 1000Mbps\"}\n{\"_TRANSPORT\":\"kernel\",\"PRIORITY\":\"3\",\"MESSAGE\":\"Memory cgroup out of memory: Killed process 64868 (python3) anon-rss:61232kB\"}\n{\"_SYSTEMD_UNIT\":\"image-worker.service\",\"_TRANSPORT\":\"journal\",\"PRIORITY\":\"5\",\"MESSAGE\":\"image-worker.service: A process of this unit has been killed by the OOM killer.\"}\n{\"_SYSTEMD_UNIT\":\"image-worker.service\",\"_TRANSPORT\":\"journal\",\"PRIORITY\":\"4\",\"MESSAGE\":\"image-worker.service: Main process exited, code=killed, status=9/KILL\"}\n{\"_SYSTEMD_UNIT\":\"image-worker.service\",\"_TRANSPORT\":\"journal\",\"PRIORITY\":\"4\",\"MESSAGE\":\"image-worker.service: Failed with result 'oom-kill'.\"}\n{\"_SYSTEMD_UNIT\":\"nginx.service\",\"_TRANSPORT\":\"journal\",\"PRIORITY\":\"4\",\"MESSAGE\":\"nginx.service: Reloading configuration\"}\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-103-find-an-oom-kill-missed-by-p-err.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng — có thể bạn lọc mức err quá chặt hoặc bỏ qua log nhân.\"\n  exit 1\nfi\nif ! grep -q 'Killed process 64868' ket-qua.txt; then\n  echo \"Thiếu dòng OOM kill mức err (3) từ log nhân (kernel).\"\n  exit 1\nfi\nif ! grep -q 'killed by the OOM killer' ket-qua.txt; then\n  echo \"Thiếu dòng mức notice (5) của systemd báo tiến trình bị OOM killer giết.\"\n  exit 1\nfi\nif ! grep -q \"Failed with result 'oom-kill'\" ket-qua.txt; then\n  echo \"Thiếu dòng mức warning (4) báo tiến trình thoát do oom-kill.\"\n  exit 1\nfi\nif grep -qE 'nginx\\.service|eth0|loading 4800|cron\\.service' ket-qua.txt; then\n  echo \"Kết quả bị lọt dòng nhiễu từ dịch vụ khác hoặc mức info (6).\"\n  exit 1\nfi\nexpected=$(printf '3\\tkernel\\tMemory cgroup out of memory: Killed process 64868 (python3) anon-rss:61232kB\\n5\\timage-worker.service\\timage-worker.service: A process of this unit has been killed by the OOM killer.\\n4\\timage-worker.service\\timage-worker.service: Main process exited, code=killed, status=9/KILL\\n4\\timage-worker.service\\timage-worker.service: Failed with result '\\''oom-kill'\\''.')\nactual=$(cat ket-qua.txt)\nn=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$n\" -ne 4 ] || [ \"$actual\" != \"$expected\" ]; then\n  echo \"Định dạng <PRIORITY><TAB><NGUỒN><TAB><MESSAGE> hoặc thứ tự các dòng chưa đúng.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Hạ ngưỡng unit xuống notice (<=5) để bắt dòng OOM của systemd và gộp log nhân mức err (<=3)\njq -r 'select((._SYSTEMD_UNIT == \"image-worker.service\" and (.PRIORITY | tonumber) <= 5) or (._TRANSPORT == \"kernel\" and (.PRIORITY | tonumber) <= 3)) | [.PRIORITY, (._SYSTEMD_UNIT // \"kernel\"), .MESSAGE] | @tsv' journal.jsonl > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The error threshold alone can miss important kernel messages. Filtering the two sources independently preserves relevant evidence.</p><pre>jq -r 'select((._SYSTEMD_UNIT == \"image-worker.service\" and (.PRIORITY | tonumber) &lt;= 5) or (._TRANSPORT == \"kernel\" and (.PRIORITY | tonumber) &lt;= 3)) | [.PRIORITY, (._SYSTEMD_UNIT // \"kernel\"), .MESSAGE] | @tsv' journal.jsonl &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi tiến trình bị OOM killer chấm dứt, systemd ghi dòng \"killed by the OOM killer\" ở mức <code>notice</code> (5) và dòng thoát ở mức <code>warning</code> (4), còn dòng chi tiết mức <code>err</code> (3) nằm ở log nhân (<code>journalctl -k</code>). Do đó lọc riêng unit ở mức <code>err</code> trả về rỗng; ta cần hạ ngưỡng ưu tiên của unit và xem thêm log nhân.</p><pre># Hạ ngưỡng unit xuống notice (&lt;=5) để bắt dòng OOM của systemd và gộp log nhân mức err (&lt;=3)\njq -r 'select((._SYSTEMD_UNIT == \"image-worker.service\" and (.PRIORITY | tonumber) &lt;= 5) or (._TRANSPORT == \"kernel\" and (.PRIORITY | tonumber) &lt;= 3)) | [.PRIORITY, (._SYSTEMD_UNIT // \"kernel\"), .MESSAGE] | @tsv' journal.jsonl &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 10.3 Cap journald disk usage and enable persistent storage",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "mkdir",
+        "redirection",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-10-3-log-journalctl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The web server shares a disk with the database. In <code>disk-check.txt</code>, you can see <code>journald</code> is using the default <code>max 4.0G</code> cap and storing logs under <code>/run/log/journal</code> (volatile mode — all logs are lost on reboot).<br><br>The current directory mirrors <code>etc/systemd/</code> and <code>var/log/</code>. Complete these 3 steps:<br>1. Do <b>not</b> edit the base <code>etc/systemd/journald.conf</code> file (so package upgrades will not overwrite your changes).<br>2. Create a drop-in config <code>etc/systemd/journald.conf.d/10-limit.conf</code> containing the <code>[Journal]</code> header and these exact 3 settings:<br>   - <code>SystemMaxUse=500M</code><br>   - <code>SystemMaxFileSize=50M</code><br>   - <code>MaxRetentionSec=1month</code><br>3. Create the <code>var/log/journal</code> directory so <code>journald</code> stores logs persistently on disk instead of RAM.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ web chạy chung ổ đĩa với cơ sở dữ liệu. Xem tệp <code>disk-check.txt</code>, bạn thấy <code>journald</code> đang dùng giới hạn mặc định <code>max 4.0G</code> và đang lưu trong <code>/run/log/journal</code> (chế độ tạm thời — mất sạch log khi khởi động lại máy).<br><br>Thư mục hiện tại mô phỏng cây cấu hình <code>etc/systemd/</code> và <code>var/log/</code>. Hãy thực hiện đủ 3 việc sau:<br>1. <b>Không sửa</b> tệp gốc <code>etc/systemd/journald.conf</code> (để không bị ghi đè khi nâng cấp hệ thống).<br>2. Tạo tệp cấu hình bổ sung (drop-in) <code>etc/systemd/journald.conf.d/10-limit.conf</code> có tiêu đề phần <code>[Journal]</code> và đúng 3 dòng thiết lập:<br>   - <code>SystemMaxUse=500M</code><br>   - <code>SystemMaxFileSize=50M</code><br>   - <code>MaxRetentionSec=1month</code><br>3. Tạo thư mục <code>var/log/journal</code> để <code>journald</code> lưu log bền vững trên đĩa thay vì RAM.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Create a journald drop-in.|||Đừng sửa `etc/systemd/journald.conf`; hãy ghi trực tiếp tệp mới vào `etc/systemd/journald.conf.d/10-limit.conf` bằng `cat <<'EOF' > ...` hoặc `printf`.",
+        "Include the Journal section and create the persistent log directory.|||Nhớ có dòng `[Journal]` đứng trước các khoá cấu hình, và chạy `mkdir -p var/log/journal` để bật lưu bền vững."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-103-cap-journald-disk-usage-and-enable-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p etc/systemd/journald.conf.d var/log\ncat <<'EOF' > etc/systemd/journald.conf\n[Journal]\n#Storage=auto\n#SystemMaxUse=\n#SystemMaxFileSize=\n#MaxRetentionSec=\nEOF\ncat <<'EOF' > disk-check.txt\nArchived and active journals take up 2.1G in the file system.\nsystemd-journald[302]: System Journal (/run/log/journal/c938a306) is 2.1G, max 4.0G, 1.9G free.\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-103-cap-journald-disk-usage-and-enable-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\norig=$(printf '[Journal]\\n#Storage=auto\\n#SystemMaxUse=\\n#SystemMaxFileSize=\\n#MaxRetentionSec=')\nif [ ! -f etc/systemd/journald.conf ] || [ \"$(cat etc/systemd/journald.conf)\" != \"$orig\" ]; then\n  echo \"Không được sửa trực tiếp etc/systemd/journald.conf, hãy đặt thiết lập vào tệp drop-in.\"\n  exit 1\nfi\nconf=etc/systemd/journald.conf.d/10-limit.conf\nif [ ! -f \"$conf\" ]; then\n  echo \"Chưa tạo tệp drop-in etc/systemd/journald.conf.d/10-limit.conf.\"\n  exit 1\nfi\nif ! grep -q '^\\[Journal\\][[:space:]]*$' \"$conf\"; then\n  echo \"Tệp drop-in thiếu dòng tiêu đề phần [Journal].\"\n  exit 1\nfi\ncheck_key() {\n  awk -v k=\"$1\" -v v=\"$2\" '\n    /^\\[Journal\\][[:space:]]*$/ { in_sec=1; next }\n    /^\\[/ { in_sec=0 }\n    in_sec && $0 ~ \"^\" k \"=\" v \"[[:space:]]*$\" { found=1 }\n    END { exit(found ? 0 : 1) }\n  ' \"$conf\"\n}\nif ! check_key \"SystemMaxUse\" \"500M\"; then\n  echo \"Thiếu hoặc sai thiết lập SystemMaxUse=500M trong phần [Journal].\"\n  exit 1\nfi\nif ! check_key \"SystemMaxFileSize\" \"50M\"; then\n  echo \"Thiếu hoặc sai thiết lập SystemMaxFileSize=50M trong phần [Journal].\"\n  exit 1\nfi\nif ! check_key \"MaxRetentionSec\" \"1month\"; then\n  echo \"Thiếu hoặc sai thiết lập MaxRetentionSec=1month trong phần [Journal].\"\n  exit 1\nfi\nif [ ! -d var/log/journal ]; then\n  echo \"Chưa tạo thư mục var/log/journal để lưu log bền vững trên đĩa.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng tệp drop-in để đặt giới hạn lâu dài mà không chạm vào tệp gốc\ncat <<'EOF' > etc/systemd/journald.conf.d/10-limit.conf\n[Journal]\nSystemMaxUse=500M\nSystemMaxFileSize=50M\nMaxRetentionSec=1month\nEOF\n# Tạo thư mục var/log/journal để bật chế độ lưu bền vững\nmkdir -p var/log/journal\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The limits control storage and retention. With automatic storage, the journal directory enables persistence.</p><pre>cat &lt;&lt;'EOF' &gt; etc/systemd/journald.conf.d/10-limit.conf\n[Journal]\nSystemMaxUse=500M\nSystemMaxFileSize=50M\nMaxRetentionSec=1month\nEOF\nmkdir -p var/log/journal</pre>",
+      "solutionExplanationHtmlVi": "<p>Đặt giới hạn trong thư mục drop-in <code>journald.conf.d/</code> giúp cấu hình bền qua các đợt nâng cấp gói (và kiểm chứng được bằng <code>systemd-analyze cat-config</code>). Ngoài ra, nếu thiếu <code>/var/log/journal</code>, <code>journald</code> chỉ lưu trong <code>/run</code> (RAM) nên khởi động lại máy sẽ mất hết lịch sử log để điều tra sự cố.</p><pre># Dùng tệp drop-in để đặt giới hạn lâu dài mà không chạm vào tệp gốc\ncat &lt;&lt;'EOF' &gt; etc/systemd/journald.conf.d/10-limit.conf\n[Journal]\nSystemMaxUse=500M\nSystemMaxFileSize=50M\nMaxRetentionSec=1month\nEOF\n# Tạo thư mục var/log/journal để bật chế độ lưu bền vững\nmkdir -p var/log/journal</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 10.3 Fix a logrotate config with stale-inode and pkill self-signal bugs",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "kill",
+        "cat",
+        "command substitution",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-10-3-log-journalctl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow web service writes to <code>/var/log/labflow/app.log</code> and reopens its log file upon receiving <code>SIGUSR1</code> (its PID is stored in <code>/run/labflow.pid</code>).<br><br>The current config at <code>etc/logrotate.d/labflow</code> has two bugs: it lacks delayed compression, and its <code>postrotate</code> uses <code>pkill -USR1 -f labflow</code>, which causes the shell running the script to signal itself.<br><br>Edit <code>etc/logrotate.d/labflow</code> to satisfy all requirements:<br>- Keep the <code>/var/log/labflow/*.log {</code> ... <code>}</code> block and the directives <code>daily</code>, <code>rotate 7</code>, <code>create 0640 www-data adm</code>.<br>- Add all 4 directives: <code>missingok</code>, <code>notifempty</code>, <code>compress</code>, <code>delaycompress</code>.<br>- Do <b>not</b> use <code>copytruncate</code> (the app already supports reopening via <code>SIGUSR1</code>).<br>- Inside <code>postrotate ... endscript</code>, remove <code>pkill</code> and use <code>kill</code> to send <code>USR1</code> to the exact PID read from <code>/run/labflow.pid</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Dịch vụ web của nhóm LabFlow ghi log vào <code>/var/log/labflow/app.log</code> và đã được lập trình để mở lại tệp log khi nhận tín hiệu <code>SIGUSR1</code> (PID của tiến trình lưu ở <code>/run/labflow.pid</code>).<br><br>Tệp cấu hình hiện tại ở <code>etc/logrotate.d/labflow</code> đang có hai vấn đề: thiếu nén có trễ và dùng <code>pkill -USR1 -f labflow</code> trong <code>postrotate</code> khiến chính shell chạy script tự bắn tín hiệu vào mình.<br><br>Hãy sửa <code>etc/logrotate.d/labflow</code> để đạt đủ các yêu cầu sau:<br>- Giữ nguyên đầu khối <code>/var/log/labflow/*.log {</code> ... <code>}</code> cùng các dòng <code>daily</code>, <code>rotate 7</code>, <code>create 0640 www-data adm</code>.<br>- Bổ sung đủ 4 tuỳ chọn: <code>missingok</code>, <code>notifempty</code>, <code>compress</code>, <code>delaycompress</code>.<br>- <b>Không</b> dùng <code>copytruncate</code> (vì tiến trình đã hỗ trợ mở lại tệp log an toàn qua <code>SIGUSR1</code>).<br>- Trong khối <code>postrotate ... endscript</code>, bỏ <code>pkill</code> và thay bằng lệnh <code>kill</code> gửi tín hiệu <code>USR1</code> tới đúng PID đọc từ tệp <code>/run/labflow.pid</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Replace the broad process match with the designated PID.|||Trong `postrotate`, bạn có thể đọc PID trực tiếp bằng thay thế lệnh: `kill -USR1 \"$(cat /run/labflow.pid)\"`.",
+        "Enable compression and delay it for the newest rotated file.|||Nhớ có cả `compress` lẫn `delaycompress` (để không nén ngay tệp vừa đổi tên khi tiến trình còn kịp ghi nốt vài dòng cuối) và xoá hẳn chữ `pkill`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-103-fix-a-logrotate-config-with-stale-i.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p etc/logrotate.d run var/log/labflow\necho \"4821\" > run/labflow.pid\n: > var/log/labflow/app.log\ncat <<'EOF' > etc/logrotate.d/labflow\n/var/log/labflow/*.log {\n    daily\n    rotate 7\n    create 0640 www-data adm\n    postrotate\n        pkill -USR1 -f labflow\n    endscript\n}\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-103-fix-a-logrotate-config-with-stale-i.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nf=etc/logrotate.d/labflow\nif [ ! -f \"$f\" ]; then\n  echo \"Không tìm thấy tệp etc/logrotate.d/labflow.\"\n  exit 1\nfi\nif ! grep -qE '^[[:space:]]*/var/log/labflow/\\*\\.log[[:space:]]*[{][[:space:]]*$' \"$f\"; then\n  echo \"Thiếu hoặc sai dòng mở khối /var/log/labflow/*.log {.\"\n  exit 1\nfi\nif ! grep -qE '^[[:space:]]*[}][[:space:]]*$' \"$f\"; then\n  echo \"Thiếu dấu đóng ngoặc } của khối cấu hình.\"\n  exit 1\nfi\nfor kw in daily missingok compress delaycompress notifempty; do\n  if ! grep -qE \"^[[:space:]]*${kw}[[:space:]]*$\" \"$f\"; then\n    echo \"Thiếu tuỳ chọn bắt buộc: $kw.\"\n    exit 1\n  fi\ndone\nif ! grep -qE '^[[:space:]]*rotate[[:space:]]+7[[:space:]]*$' \"$f\"; then\n  echo \"Thiếu hoặc sai dòng rotate 7.\"\n  exit 1\nfi\nif ! grep -qE '^[[:space:]]*create[[:space:]]+0640[[:space:]]+www-data[[:space:]]+adm[[:space:]]*$' \"$f\"; then\n  echo \"Thiếu hoặc sai dòng create 0640 www-data adm.\"\n  exit 1\nfi\nif grep -qE '^[[:space:]]*copytruncate([[:space:]]|$)' \"$f\"; then\n  echo \"Không dùng copytruncate khi tiến trình đã hỗ trợ mở lại log qua USR1.\"\n  exit 1\nfi\nif grep -q 'pkill' \"$f\"; then\n  echo \"Vẫn còn dùng pkill — dễ tự gửi tín hiệu cho chính shell chạy postrotate.\"\n  exit 1\nfi\npost=$(awk '/^[[:space:]]*postrotate[[:space:]]*$/ { p=1; next } /^[[:space:]]*endscript[[:space:]]*$/ { p=0 } p { print }' \"$f\")\nif [ -z \"$post\" ]; then\n  echo \"Thiếu khối postrotate ... endscript hoặc nội dung khối đang rỗng.\"\n  exit 1\nfi\nif ! printf '%s\\n' \"$post\" | grep -qE 'kill[[:space:]]+.*USR1' || ! printf '%s\\n' \"$post\" | grep -q '/run/labflow\\.pid'; then\n  echo \"Khối postrotate cần dùng kill gửi tín hiệu USR1 tới PID đọc từ /run/labflow.pid.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Thêm đủ tuỳ chọn xoay vòng an toàn và thay pkill -f bằng kill đọc đúng tệp PID\ncat <<'EOF' > etc/logrotate.d/labflow\n/var/log/labflow/*.log {\n    daily\n    missingok\n    rotate 7\n    compress\n    delaycompress\n    notifempty\n    create 0640 www-data adm\n    postrotate\n        kill -USR1 \"$(cat /run/labflow.pid)\"\n    endscript\n}\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A writer can keep the old inode open after rotation. Signalling the intended service lets it reopen the log without affecting unrelated processes.</p><pre>cat &lt;&lt;'EOF' &gt; etc/logrotate.d/labflow\n/var/log/labflow/*.log {\n    daily\n    missingok\n    rotate 7\n    compress\n    delaycompress\n    notifempty\n    create 0640 www-data adm\n    postrotate\n        kill -USR1 \"$(cat /run/labflow.pid)\"\n    endscript\n}\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Đổi tên tệp log đang mở không làm tiến trình chuyển sang tệp mới vì nó vẫn bám vào inode cũ — <code>postrotate</code> gửi <code>SIGUSR1</code> để tiến trình mở lại tệp log mà không mất dòng như <code>copytruncate</code>. Dùng tệp PID tránh cái bẫy <code>pkill -f</code> khớp luôn dòng lệnh của chính shell chạy <code>postrotate</code>, còn <code>delaycompress</code> lùi việc nén một chu kỳ để tránh tranh chấp khi xoay vòng.</p><pre># Thêm đủ tuỳ chọn xoay vòng an toàn và thay pkill -f bằng kill đọc đúng tệp PID\ncat &lt;&lt;'EOF' &gt; etc/logrotate.d/labflow\n/var/log/labflow/*.log {\n    daily\n    missingok\n    rotate 7\n    compress\n    delaycompress\n    notifempty\n    create 0640 www-data adm\n    postrotate\n        kill -USR1 \"$(cat /run/labflow.pid)\"\n    endscript\n}\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 10.3 Context around a first match",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "grep",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-10-3-log-journalctl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '01 start\\n02 slow query\\n03 pool full\\n04 ERROR db\\n05 retry\\n06 ERROR timeout\\n' &gt; app.log\ngrep -B 1 -m 1 \"ERROR\" app.log</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '01 start\\n02 slow query\\n03 pool full\\n04 ERROR db\\n05 retry\\n06 ERROR timeout\\n' &gt; app.log\ngrep -B 1 -m 1 \"ERROR\" app.log</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 10.3 Context around a first match\n\nAnswer in the answer panel (no code needed).\n\n1. This snippet runs grep -B 1 -m 1 (step 5 of the incident log workflow) on app.log. What does it print?Đoạn lệnh sau dùng grep -B 1 -m 1 (bước 5 trong quy trình đọc log sự cố) trên tệp app.log. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n03 pool full\n04 ERROR db\n\nThe match limit stops after the first error. The context option also prints the preceding line.\n\n`-m 1` bảo `grep` dừng lại ngay sau lần khớp **đầu tiên** (`04 ERROR db`, bỏ qua `06 ERROR timeout`), còn `-B 1` (Before) in thêm đúng 1 dòng ngay **trước** dòng khớp (`03 pool full`) để thấy nguyên nhân trực tiếp dẫn tới lỗi đầu tiên.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>03 pool full\n04 ERROR db</pre><p>The match limit stops after the first error. The context option also prints the preceding line.</p>",
+      "solutionExplanationHtmlVi": "<pre>03 pool full\n04 ERROR db</pre><p><code>-m 1</code> bảo <code>grep</code> dừng lại ngay sau lần khớp <b>đầu tiên</b> (<code>04 ERROR db</code>, bỏ qua <code>06 ERROR timeout</code>), còn <code>-B 1</code> (Before) in thêm đúng 1 dòng ngay <b>trước</b> dòng khớp (<code>03 pool full</code>) để thấy nguyên nhân trực tiếp dẫn tới lỗi đầu tiên.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>This snippet runs <code>grep -B 1 -m 1</code> (step 5 of the incident log workflow) on <code>app.log</code>. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau dùng <code>grep -B 1 -m 1</code> (bước 5 trong quy trình đọc log sự cố) trên tệp <code>app.log</code>. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>03 pool full\n04 ERROR db\n05 retry</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>04 ERROR db\n05 retry</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>03 pool full\n04 ERROR db\n--\n05 retry\n06 ERROR timeout</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>03 pool full\n04 ERROR db</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The match limit stops after the first error. The context option also prints the preceding line.</p><p><i>VI: <code>-m 1</code> bảo <code>grep</code> dừng lại ngay sau lần khớp <b>đầu tiên</b> (<code>04 ERROR db</code>, bỏ qua <code>06 ERROR timeout</code>), còn <code>-B 1</code> (Before) in thêm đúng 1 dòng ngay <b>trước</b> dòng khớp (<code>03 pool full</code>) để thấy nguyên nhân trực tiếp dẫn tới lỗi đầu tiên.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 10.3 Write a 3 a.m. incident triage script",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-10-3-log-journalctl"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>At 3 a.m., the <code>checkout.service</code> order service breaks. You have an incident log directory (sample provided in <code>su-co-03h/</code>) containing 3 files (any of which may be empty):<br>- <code>app.log</code>: output of <code>journalctl -u checkout.service</code><br>- <code>kernel.log</code>: output of <code>journalctl -k</code><br>- <code>apt-history.log</code>: a copy of <code>/var/log/apt/history.log</code><br><br>Write a script <code>bai.sh</code> that takes the incident directory path as its first argument (<code>$1</code>) and prints a triage report:<br><br>1. <b>Validate input</b>: if no argument is given or <code>$1</code> is not an existing directory, print an error message to <code>stderr</code> (<code>&gt;&amp;2</code>) and exit non-zero. Quote path variables so directory names containing spaces work.<br>2. <b>Print exactly 4 sections to <code>stdout</code> in this order</b>:<br>   - <code>=== ERROR_COUNT ===</code>, followed by the number of lines containing <code>ERROR</code> in <code>app.log</code> (a single integer with no leading spaces; <code>0</code> if empty or no match).<br>   - <code>=== FIRST_ERROR_CONTEXT ===</code>, followed by the first <code>ERROR</code> line in <code>app.log</code> plus up to 2 preceding lines (<code>grep -B 2 -m 1</code>). Print <code>NONE</code> if there is no <code>ERROR</code> line.<br>   - <code>=== KERNEL_ALERTS ===</code>, followed by lines in <code>kernel.log</code> matching (case-insensitive) <code>oom|killed process|i/o error|remount</code>. Print <code>NONE</code> if nothing matches.<br>   - <code>=== RECENT_PACKAGES ===</code>, followed by lines in <code>apt-history.log</code> starting with <code>Install:</code> or <code>Upgrade:</code>. Print <code>NONE</code> if nothing matches.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>3 giờ sáng, dịch vụ đặt hàng <code>checkout.service</code> gặp sự cố. Bạn có thư mục log thu thập từ máy chủ (mẫu sẵn tại <code>su-co-03h/</code>), bên trong luôn có 3 tệp (mỗi tệp có thể rỗng):<br>- <code>app.log</code>: đầu ra <code>journalctl -u checkout.service</code><br>- <code>kernel.log</code>: đầu ra <code>journalctl -k</code><br>- <code>apt-history.log</code>: bản sao <code>/var/log/apt/history.log</code><br><br>Hãy viết script <code>bai.sh</code> nhận đường dẫn thư mục sự cố làm tham số thứ nhất (<code>$1</code>) và tự động tổng hợp báo cáo chẩn đoán theo quy trình điều tra sự cố:<br><br>1. <b>Kiểm tra tham số</b>: nếu thiếu tham số hoặc <code>$1</code> không phải thư mục tồn tại, in thông báo lỗi ra <code>stderr</code> (<code>&gt;&amp;2</code>) và thoát với mã khác <code>0</code>. Nhớ bọc biến đường dẫn trong dấu ngoặc kép để chạy được khi tên thư mục có dấu cách.<br>2. <b>In ra <code>stdout</code> đúng 4 mục theo đúng thứ tự và tiêu đề sau</b>:<br>   - Dòng <code>=== ERROR_COUNT ===</code>, tiếp theo là số dòng chứa chuỗi <code>ERROR</code> trong <code>app.log</code> (một số nguyên, không có khoảng trắng thừa; nếu rỗng hoặc không có lỗi thì in <code>0</code>).<br>   - Dòng <code>=== FIRST_ERROR_CONTEXT ===</code>, tiếp theo là dòng chứa <code>ERROR</code> đầu tiên trong <code>app.log</code> cùng tối đa 2 dòng ngay trước nó (<code>grep -B 2 -m 1</code>). Nếu không có dòng <code>ERROR</code> nào thì in <code>NONE</code>.<br>   - Dòng <code>=== KERNEL_ALERTS ===</code>, tiếp theo là các dòng trong <code>kernel.log</code> khớp (không phân biệt hoa thường) với <code>oom|killed process|i/o error|remount</code>. Nếu không có dòng nào khớp thì in <code>NONE</code>.<br>   - Dòng <code>=== RECENT_PACKAGES ===</code>, tiếp theo là các dòng trong <code>apt-history.log</code> bắt đầu bằng <code>Install:</code> hoặc <code>Upgrade:</code>. Nếu không có dòng nào khớp thì in <code>NONE</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Handle zero matches explicitly.|||Nếu bật `set -e`, nhớ rằng `grep -c` thoát mã `1` khi đếm ra `0` — hãy viết `count=$(grep -c \"ERROR\" \"$app\" || true)` để script không bị dừng đột ngột khi `app.log` rỗng hoặc không có lỗi.",
+        "Check each file before printing context, kernel alerts and package changes.|||Với 3 mục còn lại, kiểm tra trước bằng `if grep -q ...; then grep ...; else echo \"NONE\"; fi` và luôn bọc `\"$dir/...\"` trong dấu ngoặc kép."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-103-write-a-3-am-incident-triage-script.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p su-co-03h\ncat <<'EOF' > su-co-03h/app.log\nAug 22 03:14:40 web01 checkout[4101]: listening on 127.0.0.1:4000\nAug 22 03:14:48 web01 deploy[4120]: release v2.8 deployed\nAug 22 03:14:50 web01 checkout[4101]: pool usage 98% (49/50 connections)\nAug 22 03:14:51 web01 checkout[4101]: ERROR connection refused (db:5432)\nAug 22 03:14:53 web01 systemd[1]: checkout.service: Failed with result 'exit-code'.\nAug 22 03:14:55 web01 checkout[4155]: ERROR connection refused (db:5432)\nEOF\ncat <<'EOF' > su-co-03h/kernel.log\nAug 22 03:10:01 web01 kernel: TCP: eth0 link up\nAug 22 03:14:52 web01 kernel: Out of memory: Killed process 5012 (postgres) anon-rss:1048576kB\nAug 22 03:14:52 web01 kernel: oom_reaper: reaped process 5012 (postgres), now anon-rss:0kB\nEOF\ncat <<'EOF' > su-co-03h/apt-history.log\nStart-Date: 2026-08-21  23:40:12\nCommandline: apt-get upgrade -y\nUpgrade: postgresql-16:amd64 (16.2-1, 16.4-1), libpq5:amd64 (16.2-1, 16.4-1)\nEnd-Date: 2026-08-21  23:41:05\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-103-write-a-3-am-incident-triage-script.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Không tìm thấy tệp bai.sh.\"\n  exit 1\nfi\ntmp=\".kiem_tmp_$$\"\ntrap 'rm -rf \"$tmp\"' EXIT\nmkdir -p \"$tmp/su co oom\"\n\nrc=0\nbash ./bai.sh su-co-03h >\"$tmp/out1\" 2>\"$tmp/err1\" || rc=$?\nif [ \"$rc\" -ne 0 ]; then\n  echo \"Script bai.sh thoát mã lỗi khi chạy với thư mục hợp lệ su-co-03h.\"\n  exit 1\nfi\ncat <<'EOF' >\"$tmp/exp1\"\n=== ERROR_COUNT ===\n2\n=== FIRST_ERROR_CONTEXT ===\nAug 22 03:14:48 web01 deploy[4120]: release v2.8 deployed\nAug 22 03:14:50 web01 checkout[4101]: pool usage 98% (49/50 connections)\nAug 22 03:14:51 web01 checkout[4101]: ERROR connection refused (db:5432)\n=== KERNEL_ALERTS ===\nAug 22 03:14:52 web01 kernel: Out of memory: Killed process 5012 (postgres) anon-rss:1048576kB\nAug 22 03:14:52 web01 kernel: oom_reaper: reaped process 5012 (postgres), now anon-rss:0kB\n=== RECENT_PACKAGES ===\nUpgrade: postgresql-16:amd64 (16.2-1, 16.4-1), libpq5:amd64 (16.2-1, 16.4-1)\nEOF\nif ! cmp -s \"$tmp/out1\" \"$tmp/exp1\"; then\n  echo \"Kết quả trên su-co-03h chưa khớp đúng tiêu đề hoặc nội dung yêu cầu.\"\n  exit 1\nfi\n\n: > \"$tmp/su co oom/app.log\"\n: > \"$tmp/su co oom/apt-history.log\"\ncat <<'EOF' >\"$tmp/su co oom/kernel.log\"\nAug 22 04:00:01 web01 kernel: eth0: link is up\nAug 22 04:01:10 web01 kernel: EXT4-fs (nvme0n1p1): Remounting filesystem read-only\nEOF\nrc=0\nbash ./bai.sh \"$tmp/su co oom\" >\"$tmp/out2\" 2>\"$tmp/err2\" || rc=$?\nif [ \"$rc\" -ne 0 ]; then\n  echo \"Script bai.sh bị lỗi khi tên thư mục có dấu cách hoặc có tệp log rỗng.\"\n  exit 1\nfi\ncat <<'EOF' >\"$tmp/exp2\"\n=== ERROR_COUNT ===\n0\n=== FIRST_ERROR_CONTEXT ===\nNONE\n=== KERNEL_ALERTS ===\nAug 22 04:01:10 web01 kernel: EXT4-fs (nvme0n1p1): Remounting filesystem read-only\n=== RECENT_PACKAGES ===\nNONE\nEOF\nif ! cmp -s \"$tmp/out2\" \"$tmp/exp2\"; then\n  echo \"Kết quả trên ca khó (tên thư mục có dấu cách, tệp rỗng) chưa đúng.\"\n  exit 1\nfi\n\nrc=0\nbash ./bai.sh >\"$tmp/out3\" 2>\"$tmp/err3\" || rc=$?\nif [ \"$rc\" -eq 0 ] || [ ! -s \"$tmp/err3\" ]; then\n  echo \"Khi thiếu tham số, bai.sh phải in lỗi ra stderr và thoát mã khác 0.\"\n  exit 1\nfi\nrc=0\nbash ./bai.sh \"$tmp/khong-ton-tai\" >\"$tmp/out4\" 2>\"$tmp/err4\" || rc=$?\nif [ \"$rc\" -eq 0 ] || [ ! -s \"$tmp/err4\" ]; then\n  echo \"Khi thư mục không tồn tại, bai.sh phải in lỗi ra stderr và thoát mã khác 0.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra đủ tham số và đường dẫn là thư mục tồn tại\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 <thu-muc-su-co>\" >&2\n  exit 1\nfi\n\ndir=\"$1\"\napp=\"$dir/app.log\"\nkern=\"$dir/kernel.log\"\napt=\"$dir/apt-history.log\"\n\necho \"=== ERROR_COUNT ===\"\n# grep -c thoát mã 1 khi đếm ra 0, thêm || true để an toàn với set -e\nif [ -f \"$app\" ]; then\n  count=$(grep -c \"ERROR\" \"$app\" || true)\n  printf '%s\\n' \"$count\" | tr -d ' '\nelse\n  echo \"0\"\nfi\n\necho \"=== FIRST_ERROR_CONTEXT ===\"\n# Đọc 2 dòng trước lỗi đầu tiên để thấy nguyên nhân dẫn tới triệu chứng\nif [ -f \"$app\" ] && grep -q \"ERROR\" \"$app\"; then\n  grep -B 2 -m 1 \"ERROR\" \"$app\"\nelse\n  echo \"NONE\"\nfi\n\necho \"=== KERNEL_ALERTS ===\"\n# Kiểm tra log nhân tìm OOM, lỗi I/O hoặc remount read-only\nif [ -f \"$kern\" ] && grep -iqE 'oom|killed process|i/o error|remount' \"$kern\"; then\n  grep -iE 'oom|killed process|i/o error|remount' \"$kern\"\nelse\n  echo \"NONE\"\nfi\n\necho \"=== RECENT_PACKAGES ===\"\n# Kiểm tra gói vừa cài hoặc nâng cấp trong lịch sử apt\nif [ -f \"$apt\" ] && grep -qE '^(Install|Upgrade):' \"$apt\"; then\n  grep -E '^(Install|Upgrade):' \"$apt\"\nelse\n  echo \"NONE\"\nfi\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A missing match should produce an empty result marker. The first error’s preceding lines and recent system events help correlate symptoms.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;thu-muc-su-co&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\napp=\"$dir/app.log\"\nkern=\"$dir/kernel.log\"\napt=\"$dir/apt-history.log\"\n\necho \"=== ERROR_COUNT ===\"\nif [ -f \"$app\" ]; then\n  count=$(grep -c \"ERROR\" \"$app\" || true)\n  printf '%s\\n' \"$count\" | tr -d ' '\nelse\n  echo \"0\"\nfi\n\necho \"=== FIRST_ERROR_CONTEXT ===\"\nif [ -f \"$app\" ] &amp;&amp; grep -q \"ERROR\" \"$app\"; then\n  grep -B 2 -m 1 \"ERROR\" \"$app\"\nelse\n  echo \"NONE\"\nfi\n\necho \"=== KERNEL_ALERTS ===\"\nif [ -f \"$kern\" ] &amp;&amp; grep -iqE 'oom|killed process|i/o error|remount' \"$kern\"; then\n  grep -iE 'oom|killed process|i/o error|remount' \"$kern\"\nelse\n  echo \"NONE\"\nfi\n\necho \"=== RECENT_PACKAGES ===\"\nif [ -f \"$apt\" ] &amp;&amp; grep -qE '^(Install|Upgrade):' \"$apt\"; then\n  grep -E '^(Install|Upgrade):' \"$apt\"\nelse\n  echo \"NONE\"\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script gộp trọn quy trình điều tra sự cố: xem ngữ cảnh ngay trước lỗi đầu tiên (<code>grep -B 2 -m 1</code>) để thấy nguyên nhân gốc thay vì chỉ nhìn triệu chứng, kiểm tra log nhân (nơi chứa OOM kill và remount read-only mà log ứng dụng không có), và đối chiếu <code>/var/log/apt/history.log</code> để trả lời câu hỏi \"hôm qua còn chạy\". Việc kiểm tra tham số, bọc <code>\"$dir/...\"</code> và xử lý tệp rỗng bảo đảm script không gãy giữa lúc trực sự cố thật.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra đủ tham số và đường dẫn là thư mục tồn tại\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;thu-muc-su-co&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\napp=\"$dir/app.log\"\nkern=\"$dir/kernel.log\"\napt=\"$dir/apt-history.log\"\n\necho \"=== ERROR_COUNT ===\"\n# grep -c thoát mã 1 khi đếm ra 0, thêm || true để an toàn với set -e\nif [ -f \"$app\" ]; then\n  count=$(grep -c \"ERROR\" \"$app\" || true)\n  printf '%s\\n' \"$count\" | tr -d ' '\nelse\n  echo \"0\"\nfi\n\necho \"=== FIRST_ERROR_CONTEXT ===\"\n# Đọc 2 dòng trước lỗi đầu tiên để thấy nguyên nhân dẫn tới triệu chứng\nif [ -f \"$app\" ] &amp;&amp; grep -q \"ERROR\" \"$app\"; then\n  grep -B 2 -m 1 \"ERROR\" \"$app\"\nelse\n  echo \"NONE\"\nfi\n\necho \"=== KERNEL_ALERTS ===\"\n# Kiểm tra log nhân tìm OOM, lỗi I/O hoặc remount read-only\nif [ -f \"$kern\" ] &amp;&amp; grep -iqE 'oom|killed process|i/o error|remount' \"$kern\"; then\n  grep -iE 'oom|killed process|i/o error|remount' \"$kern\"\nelse\n  echo \"NONE\"\nfi\n\necho \"=== RECENT_PACKAGES ===\"\n# Kiểm tra gói vừa cài hoặc nâng cấp trong lịch sử apt\nif [ -f \"$apt\" ] &amp;&amp; grep -qE '^(Install|Upgrade):' \"$apt\"; then\n  grep -E '^(Install|Upgrade):' \"$apt\"\nelse\n  echo \"NONE\"\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

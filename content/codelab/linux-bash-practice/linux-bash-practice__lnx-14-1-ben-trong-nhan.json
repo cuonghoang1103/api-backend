@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-14-1-ben-trong-nhan",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-14-1-ben-trong-nhan"
+  },
+  "exercises": [
+    {
+      "title": "Linux 14.1 A sysctl path",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "tr",
+        "parameter expansion",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-14-1-ben-trong-nhan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>p=\"/proc/sys/net/ipv4/ip_unprivileged_port_start\"\necho \"${p#/proc/sys/}\" | tr '/' '.'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>p=\"/proc/sys/net/ipv4/ip_unprivileged_port_start\"\necho \"${p#/proc/sys/}\" | tr '/' '.'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 14.1 A sysctl path\n\nAnswer in the answer panel (no code needed).\n\n1. The following snippet converts a /proc/sys/ path into its corresponding sysctl parameter name. What does it print?Đoạn lệnh sau chuyển một đường dẫn dưới /proc/sys/ thành tên tham số tương ứng của sysctl. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nnet.ipv4.ip_unprivileged_port_start\n\nThe prefix removal leaves the setting path. Translating slashes into dots gives its sysctl name.\n\nKhai triển `${p#/proc/sys/}` cắt bỏ chính xác tiền tố `/proc/sys/` ở đầu chuỗi, còn lại `net/ipv4/ip_unprivileged_port_start`. Sau đó `tr '/' '.'` đổi toàn bộ dấu `/` thành dấu `.`, tạo ra đúng tên tham số `sysctl` là `net.ipv4.ip_unprivileged_port_start`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>net.ipv4.ip_unprivileged_port_start</pre><p>The prefix removal leaves the setting path. Translating slashes into dots gives its sysctl name.</p>",
+      "solutionExplanationHtmlVi": "<pre>net.ipv4.ip_unprivileged_port_start</pre><p>Khai triển <code>${p#/proc/sys/}</code> cắt bỏ chính xác tiền tố <code>/proc/sys/</code> ở đầu chuỗi, còn lại <code>net/ipv4/ip_unprivileged_port_start</code>. Sau đó <code>tr '/' '.'</code> đổi toàn bộ dấu <code>/</code> thành dấu <code>.</code>, tạo ra đúng tên tham số <code>sysctl</code> là <code>net.ipv4.ip_unprivileged_port_start</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The following snippet converts a <code>/proc/sys/</code> path into its corresponding <code>sysctl</code> parameter name. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau chuyển một đường dẫn dưới <code>/proc/sys/</code> thành tên tham số tương ứng của <code>sysctl</code>. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>proc.sys.net.ipv4.ip_unprivileged_port_start</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>net.ipv4.ip_unprivileged_port_start</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>net.ipv4/ip_unprivileged_port_start</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>.net.ipv4.ip_unprivileged_port_start</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The prefix removal leaves the setting path. Translating slashes into dots gives its sysctl name.</p><p><i>VI: Khai triển <code>${p#/proc/sys/}</code> cắt bỏ chính xác tiền tố <code>/proc/sys/</code> ở đầu chuỗi, còn lại <code>net/ipv4/ip_unprivileged_port_start</code>. Sau đó <code>tr '/' '.'</code> đổi toàn bộ dấu <code>/</code> thành dấu <code>.</code>, tạo ra đúng tên tham số <code>sysctl</code> là <code>net.ipv4.ip_unprivileged_port_start</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 14.1 Read process details from a /proc status file",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "pipelines",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-14-1-ben-trong-nhan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On a web server under investigation, you need to quickly inspect the process name, state, resident memory (<code>VmRSS</code>), and effective capabilities mask (<code>CapEff</code>) of PID <code>4121</code>. A snapshot of <code>/proc/4121/status</code> is provided at <code>proc/4121/status</code>.<br><br>Use <b>one command</b> to filter the exact 4 lines starting with <code>Name:</code>, <code>State:</code>, <code>VmRSS:</code>, and <code>CapEff:</code> from <code>proc/4121/status</code> (preserving their original order) and save them to <code>ket-qua.txt</code>.<br><br>Example output format in <code>ket-qua.txt</code>:<br><br>    Name:\tnginx<br>    State:\tS (sleeping)<br>    VmRSS:\t   14820 kB<br>    CapEff:\t0000000000000400</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên máy chủ web đang chạy sự cố, bạn cần kiểm tra nhanh tên tiến trình, trạng thái chạy, bộ nhớ vật lý đang chiếm (<code>VmRSS</code>) và tập quyền hiệu lực (<code>CapEff</code>) của tiến trình PID <code>4121</code>. Bản chụp của <code>/proc/4121/status</code> đã được lưu sẵn tại tệp <code>proc/4121/status</code>.<br><br>Hãy dùng <b>một lệnh</b> lọc đúng 4 dòng bắt đầu bằng <code>Name:</code>, <code>State:</code>, <code>VmRSS:</code>, <code>CapEff:</code> từ <code>proc/4121/status</code> (giữ nguyên thứ tự xuất hiện trong tệp) và ghi vào tệp <code>ket-qua.txt</code>.<br><br>Ví dụ định dạng kết quả trong <code>ket-qua.txt</code>:<br><br>    Name:\tnginx<br>    State:\tS (sleeping)<br>    VmRSS:\t   14820 kB<br>    CapEff:\t0000000000000400</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Anchor the field names at the start.|||Dùng `grep -E` với toán tử `|` để khớp nhiều tên trường cùng lúc.",
+        "Use extended alternation for Name, State, VmRSS and CapEff.|||Nhớ neo đầu dòng bằng `^` trong biểu thức chính quy, ví dụ `^(Name|State|VmRSS|CapEff):`, rồi chuyển hướng vào `ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-141-read-process-details-from-a-proc-st.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p proc/4121\ncat <<'EOF' > proc/4121/status\nName:\tnginx\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t4121\nNgid:\t0\nPid:\t4121\nPPid:\t1\nUid:\t33\t33\t33\t33\nGid:\t33\t33\t33\t33\nVmPeak:\t  118420 kB\nVmSize:\t  116372 kB\nVmRSS:\t   14820 kB\nThreads:\t1\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000400\nCapEff:\t0000000000000400\nCapBnd:\t00000000a80425fb\nCapAmb:\t0000000000000000\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-141-read-process-details-from-a-proc-st.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 4 ]; then\n  echo \"Tệp ket-qua.txt cần có đúng 4 dòng, hiện đang có $lines dòng.\"\n  err=1\nfi\nexpected=$(grep -E '^(Name|State|VmRSS|CapEff):' proc/4121/status)\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung trong ket-qua.txt chưa khớp 4 dòng trạng thái cần lọc theo đúng thứ tự.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng grep -E với neo đầu dòng ^ để lọc đúng 4 trường cần kiểm tra mà giữ nguyên thứ tự gốc\ngrep -E '^(Name|State|VmRSS|CapEff):' proc/4121/status > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The status file combines identity, state, resident memory and effective capabilities. Anchoring avoids unrelated fields.</p><pre>grep -E '^(Name|State|VmRSS|CapEff):' proc/4121/status &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Tệp <code>/proc/PID/status</code> do nhân Linux sinh động khi bạn đọc, chứa hàng chục dòng thông tin. Dùng <code>grep -E '^(Name|State|VmRSS|CapEff):'</code> giúp rút gọn ngay về 4 trường quan trọng nhất (trong đó <code>CapEff: 0000000000000400</code> ứng với <code>CAP_NET_BIND_SERVICE</code>). Lỗi hay gặp là quên cờ <code>-E</code> khiến <code>|</code> và <code>(...)</code> không được hiểu là biểu thức chính quy mở rộng (extended regex), dẫn đến đầu ra rỗng.</p><pre># Dùng grep -E với neo đầu dòng ^ để lọc đúng 4 trường cần kiểm tra mà giữ nguyên thứ tự gốc\ngrep -E '^(Name|State|VmRSS|CapEff):' proc/4121/status &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.1 CPU quota arithmetic",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "read",
+        "echo",
+        "arithmetic",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-14-1-ben-trong-nhan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>read -r quota period &lt;&lt;&lt; \"20000 100000\"\necho \"A: $(( quota / period * 100 ))%\"\necho \"B: $(( quota * 100 / period ))%\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>read -r quota period &lt;&lt;&lt; \"20000 100000\"\necho \"A: $(( quota / period * 100 ))%\"\necho \"B: $(( quota * 100 / period ))%\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 14.1 CPU quota arithmetic\n\nAnswer in the answer panel (no code needed).\n\n1. In cgroup v2, cpu.max holds 20000 100000 (20 ms quota per 100 ms period). What does this CPU percentage snippet print?Trong cgroup v2, tệp cpu.max chứa 20000 100000 (quota 20 ms trên chu kỳ 100 ms). Đoạn lệnh tính phần trăm CPU sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nA: 0%\nB: 20%\n\nInteger division rounds the first ratio down to zero. Multiplying first preserves the percentage.\n\nSố học trong `$(( ... ))` của Bash là số nguyên (integer arithmetic). Ở dòng A, `20000 / 100000` bị cắt phần thập phân thành `0`, nhân `100` vẫn là `0%`. Ở dòng B, nhân `100` trước thành `2000000` rồi mới chia `100000` nên ra đúng `20%` (20% của một nhân CPU).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>A: 0%\nB: 20%</pre><p>Integer division rounds the first ratio down to zero. Multiplying first preserves the percentage.</p>",
+      "solutionExplanationHtmlVi": "<pre>A: 0%\nB: 20%</pre><p>Số học trong <code>$(( ... ))</code> của Bash là số nguyên (integer arithmetic). Ở dòng A, <code>20000 / 100000</code> bị cắt phần thập phân thành <code>0</code>, nhân <code>100</code> vẫn là <code>0%</code>. Ở dòng B, nhân <code>100</code> trước thành <code>2000000</code> rồi mới chia <code>100000</code> nên ra đúng <code>20%</code> (20% của một nhân CPU).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>In cgroup v2, <code>cpu.max</code> holds <code>20000 100000</code> (20 ms quota per 100 ms period). What does this CPU percentage snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Trong cgroup v2, tệp <code>cpu.max</code> chứa <code>20000 100000</code> (quota 20 ms trên chu kỳ 100 ms). Đoạn lệnh tính phần trăm CPU sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>A: 0%\nB: 200%</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>A: 0%\nB: 20%</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>A: 0.2%\nB: 20%</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>A: 20%\nB: 20%</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Integer division rounds the first ratio down to zero. Multiplying first preserves the percentage.</p><p><i>VI: Số học trong <code>$(( ... ))</code> của Bash là số nguyên (integer arithmetic). Ở dòng A, <code>20000 / 100000</code> bị cắt phần thập phân thành <code>0</code>, nhân <code>100</code> vẫn là <code>0%</code>. Ở dòng B, nhân <code>100</code> trước thành <code>2000000</code> rồi mới chia <code>100000</code> nên ra đúng <code>20%</code> (20% của một nhân CPU).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 14.1 Find OOM-killed services via cgroup v2 memory.events",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "sort",
+        "pipelines",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-14-1-ben-trong-nhan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Services in the <b>LabFlow</b> team project occasionally vanish with exit code <code>137</code> (<code>128 + 9</code>, <code>SIGKILL</code>) and no application log lines. A snapshot of the cgroup v2 tree is stored under <code>sys/fs/cgroup/system.slice/</code>, containing each service's <code>memory.events</code> file.<br><br>Use a <b>single command pipeline</b> to find every service that has been hit by the OOM killer — i.e., has an <code>oom_kill</code> line with a value <b>greater than 0</b> in <code>sys/fs/cgroup/system.slice/*/memory.events</code>. Save the result to <code>ket-qua.txt</code>, sorted alphabetically, with each line matching <code>grep</code>'s default multi-file format (<code>path:oom_kill &lt;count&gt;</code>).<br><br>Example line format in <code>ket-qua.txt</code>:<br><br>    sys/fs/cgroup/system.slice/api.service/memory.events:oom_kill 3</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Các dịch vụ của đồ án nhóm <b>LabFlow</b> trên máy chủ thỉnh thoảng tắt ngang với mã thoát <code>137</code> (<code>128 + 9</code>, bị <code>SIGKILL</code>) mà không để lại dòng log ứng dụng nào. Bản chụp cây cgroup v2 nằm trong thư mục <code>sys/fs/cgroup/system.slice/</code> với tệp <code>memory.events</code> của từng dịch vụ.<br><br>Hãy dùng <b>một chuỗi lệnh</b> tìm tất cả dịch vụ từng bị OOM killer giết — tức là có dòng <code>oom_kill</code> với giá trị <b>lớn hơn 0</b> trong <code>sys/fs/cgroup/system.slice/*/memory.events</code>. Ghi kết quả vào <code>ket-qua.txt</code>, sắp xếp theo thứ tự bảng chữ cái, mỗi dòng theo đúng định dạng đầu ra mặc định của <code>grep</code> trên nhiều tệp (<code>đường_dẫn:oom_kill &lt;số&gt;</code>).<br><br>Ví dụ định dạng một dòng trong <code>ket-qua.txt</code>:<br><br>    sys/fs/cgroup/system.slice/api.service/memory.events:oom_kill 3</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect each service’s memory.events.|||Trong `memory.events`, một dịch vụ chưa bị giết vẫn có dòng `oom_kill 0`; bạn cần lọc bỏ giá trị `0`.",
+        "Select positive oom_kill counts and retain filenames.|||Dùng `grep -E '^oom_kill [1-9]'` trên mẫu glob `sys/fs/cgroup/system.slice/*/memory.events`, rồi nối ống qua `LC_ALL=C sort` trước khi ghi vào `ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-141-find-oom-killed-services-via-cgroup.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nfor svc in api cron db worker; do\n  mkdir -p \"sys/fs/cgroup/system.slice/${svc}.service\"\ndone\n\ncat <<'EOF' > sys/fs/cgroup/system.slice/api.service/memory.events\nlow 0\nhigh 0\nmax 44\noom 3\noom_kill 3\noom_group_kill 0\nEOF\n\ncat <<'EOF' > sys/fs/cgroup/system.slice/cron.service/memory.events\nlow 0\nhigh 0\nmax 19\noom 1\noom_kill 1\noom_group_kill 0\nEOF\n\ncat <<'EOF' > sys/fs/cgroup/system.slice/db.service/memory.events\nlow 0\nhigh 2\nmax 12\noom 0\noom_kill 0\noom_group_kill 0\nEOF\n\ncat <<'EOF' > sys/fs/cgroup/system.slice/worker.service/memory.events\nlow 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-141-find-oom-killed-services-via-cgroup.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nexpected=$(printf '%s\\n' \\\n  \"sys/fs/cgroup/system.slice/api.service/memory.events:oom_kill 3\" \\\n  \"sys/fs/cgroup/system.slice/cron.service/memory.events:oom_kill 1\")\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 2 ]; then\n  echo \"Số dòng trong ket-qua.txt chưa đúng (chỉ giữ các dịch vụ có oom_kill lớn hơn 0).\"\n  err=1\nfi\nif grep -q 'oom_kill 0' ket-qua.txt; then\n  echo \"Kết quả vẫn còn chứa dịch vụ có oom_kill bằng 0.\"\n  err=1\nfi\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung, định dạng hoặc thứ tự dòng trong ket-qua.txt chưa đúng yêu cầu.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Khớp chính xác dòng oom_kill có chữ số đầu từ 1 đến 9 để bỏ qua giá trị 0, rồi sắp xếp ổn định\ngrep -E '^oom_kill [1-9]' sys/fs/cgroup/system.slice/*/memory.events | LC_ALL=C sort > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The event counter records kills even when the service has restarted. The source path identifies the affected group.</p><pre>grep -E '^oom_kill [1-9]' sys/fs/cgroup/system.slice/*/memory.events | LC_ALL=C sort &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong cgroup v2, tệp <code>memory.events</code> luôn liệt kê đầy đủ các bộ đếm (<code>low</code>, <code>high</code>, <code>max</code>, <code>oom</code>, <code>oom_kill</code>, <code>oom_group_kill</code>) ngay cả khi giá trị là <code>0</code>. Mẫu <code>^oom_kill [1-9]</code> neo đầu dòng và chỉ nhận giá trị dương (bắt đầu bằng chữ số khác <code>0</code>), nên loại sạch các dịch vụ bình thường. Lỗi hay gặp là chỉ chạy <code>grep 'oom_kill'</code> làm lẫn cả <code>oom_kill 0</code>.</p><pre># Khớp chính xác dòng oom_kill có chữ số đầu từ 1 đến 9 để bỏ qua giá trị 0, rồi sắp xếp ổn định\ngrep -E '^oom_kill [1-9]' sys/fs/cgroup/system.slice/*/memory.events | LC_ALL=C sort &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.1 Memory event labels",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "grep",
+        "wc",
+        "tr"
+      ],
+      "prerequisites": [
+        "lnx-14-1-ben-trong-nhan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>data=$(printf 'max 38\\noom 1\\noom_kill 1\\noom_group_kill 0\\n')\nprintf '%s\\n' \"$data\" | grep 'oom' | wc -l | tr -d ' '\nprintf '%s\\n' \"$data\" | grep '^oom ' | wc -l | tr -d ' '</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>data=$(printf 'max 38\\noom 1\\noom_kill 1\\noom_group_kill 0\\n')\nprintf '%s\\n' \"$data\" | grep 'oom' | wc -l | tr -d ' '\nprintf '%s\\n' \"$data\" | grep '^oom ' | wc -l | tr -d ' '</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 14.1 Memory event labels\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below counts matching lines in cgroup v2 memory.events content. What two numbers are printed?Đoạn lệnh sau đếm số dòng khớp mẫu trong nội dung tệp memory.events của cgroup v2. Hai con số in ra lần lượt là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n3\n1\n\nThe broad search matches three labels. Anchoring the exact name followed by a space selects one.\n\nLệnh `grep 'oom'` tìm chuỗi con `oom` ở bất kỳ đâu trên dòng nên khớp cả 3 dòng `oom 1`, `oom_kill 1` và `oom_group_kill 0` (in `3`). Lệnh `grep '^oom '` có neo đầu dòng và dấu cách ngay sau `oom`, nên chỉ khớp duy nhất dòng `oom 1` (in `1`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>3\n1</pre><p>The broad search matches three labels. Anchoring the exact name followed by a space selects one.</p>",
+      "solutionExplanationHtmlVi": "<pre>3\n1</pre><p>Lệnh <code>grep 'oom'</code> tìm chuỗi con <code>oom</code> ở bất kỳ đâu trên dòng nên khớp cả 3 dòng <code>oom 1</code>, <code>oom_kill 1</code> và <code>oom_group_kill 0</code> (in <code>3</code>). Lệnh <code>grep '^oom '</code> có neo đầu dòng và dấu cách ngay sau <code>oom</code>, nên chỉ khớp duy nhất dòng <code>oom 1</code> (in <code>1</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below counts matching lines in cgroup v2 <code>memory.events</code> content. What two numbers are printed?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau đếm số dòng khớp mẫu trong nội dung tệp <code>memory.events</code> của cgroup v2. Hai con số in ra lần lượt là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>3\n0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>1\n1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>3\n3</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>3\n1</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The broad search matches three labels. Anchoring the exact name followed by a space selects one.</p><p><i>VI: Lệnh <code>grep 'oom'</code> tìm chuỗi con <code>oom</code> ở bất kỳ đâu trên dòng nên khớp cả 3 dòng <code>oom 1</code>, <code>oom_kill 1</code> và <code>oom_group_kill 0</code> (in <code>3</code>). Lệnh <code>grep '^oom '</code> có neo đầu dòng và dấu cách ngay sau <code>oom</code>, nên chỉ khớp duy nhất dòng <code>oom 1</code> (in <code>1</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 14.1 Analyze failing syscalls from a strace -c summary table",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "positional arguments",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-14-1-ben-trong-nhan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>order log</b> aggregation script is unusually slow; a teammate ran <code>strace -c</code> and saved the summary table to <code>strace-don-hang.txt</code>. In <code>strace -c</code> output, the <code>errors</code> column is left blank for syscalls that had no errors.<br><br>Read <code>strace-don-hang.txt</code> and write to <code>ket-qua.txt</code> all syscalls with <b>errors greater than 0</b> (excluding the header, separator lines, and the <code>total</code> summary line), sorted by <b>error count descending</b>. Each line must contain 3 space-separated fields:<br><br>    &lt;syscall_name&gt; &lt;errors&gt; &lt;calls&gt;<br><br>Example:<br><br>    openat 1240 3000</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Script tổng hợp <b>log đơn hàng</b> chạy chậm bất thường; đồng nghiệp đã đo bằng <code>strace -c</code> và lưu bảng thống kê vào tệp <code>strace-don-hang.txt</code>. Cột <code>errors</code> trong bảng <code>strace -c</code> sẽ để trống với những lời gọi hệ thống (syscall) không có lỗi.<br><br>Hãy đọc <code>strace-don-hang.txt</code> và ghi vào <code>ket-qua.txt</code> danh sách các syscall <b>có số lỗi lớn hơn 0</b> (bỏ dòng tiêu đề, dòng gạch ngang và dòng tổng kết <code>total</code>), sắp xếp theo <b>số lỗi giảm dần</b>. Mỗi dòng có đúng 3 trường cách nhau bởi một dấu cách:<br><br>    &lt;ten_syscall&gt; &lt;so_loi&gt; &lt;so_lan_goi&gt;<br><br>Ví dụ:<br><br>    openat 1240 3000</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check the number of columns.|||Trong bảng `strace -c`, dòng không có lỗi chỉ có 5 cột (`NF == 5`), còn dòng có số lỗi sẽ có 6 cột (`NF == 6`: `$4` là số lần gọi, `$5` là số lỗi, `$6` là tên syscall).",
+        "Exclude totals and rank calls by the error count.|||Khi lọc `NF == 6` bằng `awk`, nhớ loại dòng tổng kết cuối bảng (`$6 != \"total\"`) và chỉ lấy dòng bắt đầu bằng chữ số (`$1 ~ /^[0-9]/`), sau đó nối qua `sort -k2,2nr`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-141-analyze-failing-syscalls-from-a-str.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > strace-don-hang.txt\n% time     seconds  usecs/call     calls    errors syscall\n------ ----------- ----------- --------- --------- ----------------\n 54.12    0.812400           8    100000           write\n 39.45    0.592100           6    100001           read\n  4.20    0.063000          21      3000      1240 openat\n  1.48    0.022200          18      1230        15 statx\n  0.55    0.008250           5      1650           close\n  0.20    0.003000          15       200         4 access\n------ ----------- ----------- --------- --------- ----------------\n100.00    1.500950           7    206081      1259 total\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-141-analyze-failing-syscalls-from-a-str.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nif grep -q '^total ' ket-qua.txt; then\n  echo \"Kết quả vẫn còn dính dòng tổng kết total ở cuối bảng.\"\n  err=1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 3 ]; then\n  echo \"Số lượng syscall có lỗi trong ket-qua.txt chưa đúng.\"\n  err=1\nfi\nexpected=$(printf '%s\\n' \\\n  \"openat 1240 3000\" \\\n  \"statx 15 1230\" \\\n  \"access 4 200\")\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung, thứ tự cột hoặc thứ tự sắp xếp giảm dần trong ket-qua.txt chưa đúng.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dòng có lỗi trong strace -c có đúng 6 trường; loại dòng total rồi sắp xếp giảm dần theo cột 2 (số lỗi)\nawk 'NF == 6 && $1 ~ /^[0-9]/ && $6 != \"total\" && $5 + 0 > 0 { print $6, $5, $4 }' strace-don-hang.txt \\\n  | sort -k2,2nr > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Rows without errors can omit the error column. Selecting complete rows prevents field shifts.</p><pre>awk 'NF == 6 &amp;&amp; $1 ~ /^[0-9]/ &amp;&amp; $6 != \"total\" &amp;&amp; $5 + 0 &gt; 0 { print $6, $5, $4 }' strace-don-hang.txt \\\n  | sort -k2,2nr &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Bảng <code>strace -c</code> để trống cột <code>errors</code> khi syscall không lỗi, nên dòng không lỗi có 5 trường còn dòng có lỗi có 6 trường (<code>$4</code> là <code>calls</code>, <code>$5</code> là <code>errors</code>, <code>$6</code> là tên syscall). Điều kiện <code>$6 != \"total\"</code> rất quan trọng vì dòng tổng kết cuối bảng cũng bắt đầu bằng số và có 6 trường. Nhiều lỗi <code>openat</code> thường cho thấy chương trình đang dò tìm hàng loạt đường dẫn tệp cấu hình không tồn tại.</p><pre># Dòng có lỗi trong strace -c có đúng 6 trường; loại dòng total rồi sắp xếp giảm dần theo cột 2 (số lỗi)\nawk 'NF == 6 &amp;&amp; $1 ~ /^[0-9]/ &amp;&amp; $6 != \"total\" &amp;&amp; $5 + 0 &gt; 0 { print $6, $5, $4 }' strace-don-hang.txt \\\n  | sort -k2,2nr &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.1 Detect containers sharing the host network namespace",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "command substitution",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-14-1-ben-trong-nhan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An <b>image directory</b> processing pipeline runs multiple containerized processes. Two processes share a namespace when their <code>NS</code> IDs match for the same <code>TYPE</code>. A snapshot of process namespaces is stored in <code>ns-anh.txt</code> (4 columns: <code>PID TYPE NS COMMAND</code>).<br><br>You suspect some services were misconfigured to share the host's <code>net</code> namespace (PID <code>1</code>). Read <code>ns-anh.txt</code> and find all processes <b>other than PID <code>1</code></b> whose <code>NS</code> ID for <code>TYPE=net</code> matches PID <code>1</code>'s <code>net</code> namespace ID.<br><br>Write the result to <code>ket-qua.txt</code>, sorted by <b>PID ascending</b>, with each line formatted as:<br><br>    &lt;PID&gt; &lt;COMMAND&gt;<br><br>Example:<br><br>    210 thumb-worker</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hệ thống xử lý <b>thư mục ảnh</b> chạy nhiều tiến trình trong container. Hai tiến trình dùng chung một namespace khi mã số <code>NS</code> của chúng ở cùng một loại (<code>TYPE</code>) trùng nhau. Bản trích xuất danh sách namespace của các tiến trình nằm trong tệp <code>ns-anh.txt</code> (gồm 4 cột: <code>PID TYPE NS COMMAND</code>).<br><br>Nghi ngờ có dịch vụ bị cấu hình nhầm nên dùng chung <code>net</code> namespace với máy chủ (PID <code>1</code>). Hãy đọc <code>ns-anh.txt</code>, tìm tất cả tiến trình <b>khác PID <code>1</code></b> có số <code>NS</code> ở dòng <code>TYPE=net</code> trùng với số <code>NS</code> ở dòng <code>TYPE=net</code> của PID <code>1</code>.<br><br>Ghi kết quả vào <code>ket-qua.txt</code>, sắp xếp theo <b>PID tăng dần</b>, mỗi dòng đúng định dạng:<br><br>    &lt;PID&gt; &lt;COMMAND&gt;<br><br>Ví dụ:<br><br>    210 thumb-worker</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read the network namespace ID for PID one.|||Trước hết tìm mã `NS` ứng với dòng có `$1 == \"1\"` và `$2 == \"net\"` để làm giá trị chuẩn của máy chủ.",
+        "Compare other network records against that reference.|||Sau đó lọc các dòng có `$1 != \"1\"`, `$2 == \"net\"` và `$3` bằng mã chuẩn vừa tìm, in ra `$1, $4` rồi sắp xếp tăng dần bằng `sort -k1,1n`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-141-detect-containers-sharing-the-host-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ns-anh.txt\nPID TYPE NS COMMAND\n1 pid 4026531836 systemd\n1 net 4026531992 systemd\n1 uts 4026531838 systemd\n1 mnt 4026531841 systemd\n210 pid 4026532401 thumb-worker\n210 net 4026531992 thumb-worker\n210 uts 4026532402 thumb-worker\n210 mnt 4026532403 thumb-worker\n305 pid 4026532510 exif-stripper\n305 net 4026532511 exif-stripper\n305 uts 4026532512 exif-stripper\n305 mnt 4026532513 exif-stripper\n412 pid 4026532601 gallery-sync\n412 net 4026531992 gallery-sync\n412 uts 4026531838 gallery-sync\n412 mnt 4026532604 gallery-sync\n520 pid 4026532701 webp-encoder\n520 net 4026532702 webp-encoder\n520 uts 4026532703 webp-encoder\n520 mnt 4026532704 webp-encoder\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-141-detect-containers-sharing-the-host-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nif grep -q '^1 ' ket-qua.txt; then\n  echo \"Không được đưa chính PID 1 của máy chủ vào ket-qua.txt.\"\n  err=1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 2 ]; then\n  echo \"Số tiến trình dùng chung net namespace trong ket-qua.txt chưa đúng.\"\n  err=1\nfi\nexpected=$(printf '%s\\n' \\\n  \"210 thumb-worker\" \\\n  \"412 gallery-sync\")\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Danh sách PID và tên lệnh trong ket-qua.txt chưa đúng hoặc chưa sắp xếp theo PID tăng dần.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bước 1: lấy mã NS mạng của PID 1; bước 2: tìm mọi tiến trình khác có cùng mã NS mạng và sắp xếp theo PID\nhost_net=$(awk '$1 == \"1\" && $2 == \"net\" { print $3 }' ns-anh.txt)\nawk -v h=\"$host_net\" '$1 != \"1\" && $2 == \"net\" && $3 == h { print $1, $4 }' ns-anh.txt \\\n  | sort -k1,1n > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Matching namespace identifiers mean the processes share the same network namespace.</p><pre>host_net=$(awk '$1 == \"1\" &amp;&amp; $2 == \"net\" { print $3 }' ns-anh.txt)\nawk -v h=\"$host_net\" '$1 != \"1\" &amp;&amp; $2 == \"net\" &amp;&amp; $3 == h { print $1, $4 }' ns-anh.txt \\\n  | sort -k1,1n &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Mỗi namespace trong Linux có một mã số duy nhất (như <code>lsns</code> hay <code>/proc/PID/ns/</code> hiển thị). Hai tiến trình ở cùng mạng khi số <code>NS</code> của loại <code>net</code> trùng nhau — giống như khi chạy container với <code>--network host</code>. Ta trích xuất mã <code>net</code> của PID 1 làm mốc, rồi đối chiếu tất cả tiến trình khác (<code>$1 != \"1\"</code>). Lỗi hay gặp là quên loại PID 1 hoặc không lọc đúng <code>TYPE == \"net\"</code> nên dính cả tiến trình chỉ trùng <code>uts</code>.</p><pre># Bước 1: lấy mã NS mạng của PID 1; bước 2: tìm mọi tiến trình khác có cùng mã NS mạng và sắp xếp theo PID\nhost_net=$(awk '$1 == \"1\" &amp;&amp; $2 == \"net\" { print $3 }' ns-anh.txt)\nawk -v h=\"$host_net\" '$1 != \"1\" &amp;&amp; $2 == \"net\" &amp;&amp; $3 == h { print $1, $4 }' ns-anh.txt \\\n  | sort -k1,1n &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.1 Harden a systemd drop-in with cgroup limits, OOMScoreAdjust, and capabilities",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "redirection",
+        "variables",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-14-1-ben-trong-nhan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <code>web-api</code> <b>web server</b> currently has an unsafe drop-in file at <code>systemd/web-api.service.d/override.conf</code>: it runs as <code>root</code>, allows too much RAM, and uses a positive OOM adjustment that makes it a preferred victim under memory pressure.<br><br>Edit <code>systemd/web-api.service.d/override.conf</code> so that the <code>[Service]</code> section contains all of the following directives (with no conflicting duplicate keys left behind):<br><br>- <code>User=app</code> — run as an unprivileged user instead of <code>root</code><br>- <code>AmbientCapabilities=CAP_NET_BIND_SERVICE</code> — grant only the privilege to bind ports below 1024<br>- <code>MemoryMax=256M</code> — hard 256M RAM ceiling<br>- <code>MemorySwapMax=0</code> — disable cgroup swap<br>- <code>CPUQuota=50%</code> — cap CPU usage at 50% of one core<br>- <code>TasksMax=100</code> — cap tasks/threads at 100 to stop fork bombs<br>- <code>OOMScoreAdjust=-500</code> — protect the service from the OOM killer</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Dịch vụ <b>máy chủ web</b> <code>web-api</code> hiện có tệp drop-in tại <code>systemd/web-api.service.d/override.conf</code> nhưng đang cấu hình thiếu an toàn: chạy bằng <code>root</code>, trần RAM quá cao, và điểm OOM dương khiến nó dễ bị giết đầu tiên khi máy thiếu bộ nhớ.<br><br>Hãy sửa tệp <code>systemd/web-api.service.d/override.conf</code> sao cho trong mục <code>[Service]</code> có đầy đủ các chỉ thị sau (không để lặp dòng cấu hình cũ gây xung đột):<br><br>- <code>User=app</code> — chạy dưới tài khoản thường thay vì <code>root</code><br>- <code>AmbientCapabilities=CAP_NET_BIND_SERVICE</code> — chỉ cấp duy nhất quyền mở cổng dưới 1024<br>- <code>MemoryMax=256M</code> — trần RAM cứng 256M<br>- <code>MemorySwapMax=0</code> — tắt swap của cgroup<br>- <code>CPUQuota=50%</code> — giới hạn 50% một nhân CPU<br>- <code>TasksMax=100</code> — giới hạn tối đa 100 tiến trình/luồng để chặn fork bomb<br>- <code>OOMScoreAdjust=-500</code> — ưu tiên bảo vệ khỏi OOM killer</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use a service drop-in.|||Bạn có thể ghi lại toàn bộ tệp `systemd/web-api.service.d/override.conf` bằng heredoc (`cat <<'EOF' > ...`) để tránh sót dòng cũ như `User=root` hay `MemoryMax=2G`.",
+        "Check the CAP_ prefix and the sign of OOMScoreAdjust.|||Kiểm tra kỹ hai chi tiết dễ nhầm: trong systemd, tên capability phải có tiền tố `CAP_` (`CAP_NET_BIND_SERVICE`), và muốn bảo vệ khỏi OOM killer thì `OOMScoreAdjust` phải là số âm (`-500`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-141-harden-a-systemd-drop-in-with-cgrou.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p systemd/web-api.service.d\ncat <<'EOF' > systemd/web-api.service.d/override.conf\n[Service]\nUser=root\nMemoryMax=2G\nOOMScoreAdjust=500\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-141-harden-a-systemd-drop-in-with-cgrou.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nf=\"systemd/web-api.service.d/override.conf\"\nif [ ! -f \"$f\" ]; then\n  echo \"Chưa thấy tệp $f.\"\n  exit 1\nfi\n\nawk '\nBEGIN { in_svc = 0; seen_svc = 0; err = 0 }\n/^[[:space:]]*$/ || /^[[:space:]]*[#;]/ { next }\n/^[[:space:]]*\\[.*\\][[:space:]]*$/ {\n  sec = $0\n  gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", sec)\n  if (sec == \"[Service]\") { in_svc = 1; seen_svc = 1 }\n  else { in_svc = 0 }\n  next\n}\nin_svc {\n  idx = index($0, \"=\")\n  if (idx == 0) next\n  k = substr($0, 1, idx - 1)\n  v = substr($0, idx + 1)\n  gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", k)\n  gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", v)\n  cnt[k]++\n  val[k] = v\n}\nEND {\n  if (!seen_svc) {\n    print \"Thiếu tiêu đề mục [Service] trong tệp drop-in.\"\n    err = 1\n  }\n  req[\"User\"] = \"app\"\n  req[\"AmbientCapabilities\"] = \"CAP_NET_BIND_SERVICE\"\n  req[\"MemoryMax\"] = \"256M\"\n  req[\"MemorySwapMax\"] = \"0\"\n  req[\"CPUQuota\"] = \"50%\"\n  req[\"TasksMax\"] = \"100\"\n  req[\"OOMScoreAdjust\"] = \"-500\"\n\n  msg[\"User\"] = \"Chỉ thị User trong [Service] chưa đúng (không được để root).\"\n  msg[\"AmbientCapabilities\"] = \"Chỉ thị AmbientCapabilities chưa đúng tên capability mở cổng dưới 1024.\"\n  msg[\"MemoryMax\"] = \"Chỉ thị MemoryMax chưa đúng mức giới hạn RAM yêu cầu.\"\n  msg[\"MemorySwapMax\"] = \"Thiếu hoặc sai chỉ thị MemorySwapMax để tắt swap.\"\n  msg[\"CPUQuota\"] = \"Chỉ thị CPUQuota chưa đúng giới hạn CPU yêu cầu.\"\n  msg[\"TasksMax\"] = \"Chỉ thị TasksMax chưa đúng giới hạn số tiến trình/luồng.\"\n  msg[\"OOMScoreAdjust\"] = \"Chỉ thị OOMScoreAdjust chưa đúng (kiểm tra lại dấu âm/dương).\"\n\n  order[1] = \"User\"\n  order[2] = \"AmbientCapabilities\"\n  order[3] = \"MemoryMax\"\n  order[4] = \"MemorySwapMax\"\n  order[5] = \"CPUQuota\"\n  order[6] = \"TasksMax\"\n  order[7] = \"OOMScoreAdjust\"\n\n  for (i = 1; i <= 7; i++) {\n    k = order[i]\n    if (cnt[k] > 1) {\n      printf \"Chỉ thị %s bị lặp nhiều lần trong [Service], hãy xoá dòng cũ.\\n\", k\n      err = 1\n    } else if (!(k in val) || val[k] != req[k]) {\n      print msg[k]\n      err = 1\n    }\n  }\n  exit err\n}\n' \"$f\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Ghi đè drop-in systemd với quyền tối thiểu, giới hạn cgroup v2 và điểm OOM âm để bảo vệ dịch vụ\ncat <<'EOF' > systemd/web-api.service.d/override.conf\n[Service]\nUser=app\nAmbientCapabilities=CAP_NET_BIND_SERVICE\nMemoryMax=256M\nMemorySwapMax=0\nCPUQuota=50%\nTasksMax=100\nOOMScoreAdjust=-500\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The memory limits constrain the service. A negative score adjustment reduces its likelihood of selection during an OOM event.</p><pre>cat &lt;&lt;'EOF' &gt; systemd/web-api.service.d/override.conf\n[Service]\nUser=app\nAmbientCapabilities=CAP_NET_BIND_SERVICE\nMemoryMax=256M\nMemorySwapMax=0\nCPUQuota=50%\nTasksMax=100\nOOMScoreAdjust=-500\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Trên máy chủ thật, <code>systemd</code> quản lý cây cgroup v2 và capabilities thay cho thao tác tay. <code>AmbientCapabilities=CAP_NET_BIND_SERVICE</code> đi cùng <code>User=app</code> cho phép ứng dụng mở cổng 80 mà không cần chạy <code>root</code> và không phải gắn <code>setcap</code> nguy hiểm lên trình thông dịch. <code>OOMScoreAdjust</code> chạy từ <code>-1000</code> (bảo vệ tối đa) tới <code>+1000</code> (giết đầu tiên). Lỗi hay gặp là nối thêm dòng mới bằng <code>&gt;&gt;</code> khiến <code>User=root</code> còn sót lại, quên tiền tố <code>CAP_</code>, hoặc nhầm dấu của <code>OOMScoreAdjust</code>.</p><pre># Ghi đè drop-in systemd với quyền tối thiểu, giới hạn cgroup v2 và điểm OOM âm để bảo vệ dịch vụ\ncat &lt;&lt;'EOF' &gt; systemd/web-api.service.d/override.conf\n[Service]\nUser=app\nAmbientCapabilities=CAP_NET_BIND_SERVICE\nMemoryMax=256M\nMemorySwapMax=0\nCPUQuota=50%\nTasksMax=100\nOOMScoreAdjust=-500\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.1 UID mapping ranges",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-14-1-ben-trong-nhan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '         0       1001          1\\n' | awk '{\n  printf \"trong=%d ngoai=%d so_luong=%d\\n\", $1, $2, $3\n  printf \"uid_cuoi_trong=%d\\n\", $1 + $3 - 1\n}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '         0       1001          1\\n' | awk '{\n  printf \"trong=%d ngoai=%d so_luong=%d\\n\", $1, $2, $3\n  printf \"uid_cuoi_trong=%d\\n\", $1 + $3 - 1\n}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 14.1 UID mapping ranges\n\nAnswer in the answer panel (no code needed).\n\n1. The input line below simulates /proc/self/uid_map under unshare --user --map-root-user. What does this awk command print?Dòng dữ liệu sau mô phỏng /proc/self/uid_map khi chạy unshare --user --map-root-user. Đoạn awk này in ra kết quả nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\ntrong=0 ngoai=1001 so_luong=1\nuid_cuoi_trong=0\n\nThe mapping starts at internal ID zero and covers one ID. Its inclusive endpoint is therefore also zero.\n\nMặc định `awk` bỏ qua khoảng trắng đầu dòng và gom nhiều dấu cách liền nhau thành một ranh giới cột, nên `$1=0` (UID đầu bên trong namespace), `$2=1001` (UID tương ứng bên ngoài) và `$3=1` (số lượng UID được ánh xạ). Vì chỉ có 1 UID bắt đầu từ `0`, UID cuối cùng bên trong là `0 + 1 - 1 = 0`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>trong=0 ngoai=1001 so_luong=1\nuid_cuoi_trong=0</pre><p>The mapping starts at internal ID zero and covers one ID. Its inclusive endpoint is therefore also zero.</p>",
+      "solutionExplanationHtmlVi": "<pre>trong=0 ngoai=1001 so_luong=1\nuid_cuoi_trong=0</pre><p>Mặc định <code>awk</code> bỏ qua khoảng trắng đầu dòng và gom nhiều dấu cách liền nhau thành một ranh giới cột, nên <code>$1=0</code> (UID đầu bên trong namespace), <code>$2=1001</code> (UID tương ứng bên ngoài) và <code>$3=1</code> (số lượng UID được ánh xạ). Vì chỉ có 1 UID bắt đầu từ <code>0</code>, UID cuối cùng bên trong là <code>0 + 1 - 1 = 0</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The input line below simulates <code>/proc/self/uid_map</code> under <code>unshare --user --map-root-user</code>. What does this <code>awk</code> command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Dòng dữ liệu sau mô phỏng <code>/proc/self/uid_map</code> khi chạy <code>unshare --user --map-root-user</code>. Đoạn <code>awk</code> này in ra kết quả nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>trong=0 ngoai=1001 so_luong=1\nuid_cuoi_trong=1</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>trong=1001 ngoai=0 so_luong=1\nuid_cuoi_trong=1001</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>trong=0 ngoai=0 so_luong=1001\nuid_cuoi_trong=1000</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>trong=0 ngoai=1001 so_luong=1\nuid_cuoi_trong=0</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The mapping starts at internal ID zero and covers one ID. Its inclusive endpoint is therefore also zero.</p><p><i>VI: Mặc định <code>awk</code> bỏ qua khoảng trắng đầu dòng và gom nhiều dấu cách liền nhau thành một ranh giới cột, nên <code>$1=0</code> (UID đầu bên trong namespace), <code>$2=1001</code> (UID tương ứng bên ngoài) và <code>$3=1</code> (số lượng UID được ánh xạ). Vì chỉ có 1 UID bắt đầu từ <code>0</code>, UID cuối cùng bên trong là <code>0 + 1 - 1 = 0</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 14.1 Write a script to audit cgroup v2 health and file capabilities",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-14-1-ben-trong-nhan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the <b>LabFlow</b> project, whenever a server slows down or a service dies unexpectedly, the team captures cgroup v2 counters and <code>getcap -r /</code> output into a snapshot directory for offline triage (a sample snapshot is provided at <code>chup-labflow</code>).<br><br>Write a script <code>bai.sh</code> that takes <b>1 argument</b> pointing to a snapshot directory (<code>bash bai.sh &lt;snapshot_dir&gt;</code>):<br><br>1. <b>Validate input</b>: if the argument is missing or is not an existing directory, print an error message to <code>stderr</code> and exit non-zero.<br>2. <b>Inspect cgroup v2</b> under <code>&lt;snapshot_dir&gt;/cgroup/</code> (each subdirectory is a service; both <code>&lt;snapshot_dir&gt;</code> and service names <b>may contain spaces</b>):<br>   - If <code>memory.events</code> exists and <code>oom_kill &gt; 0</code>: print <code>OOM &lt;service_name&gt; &lt;oom_kill_count&gt;</code><br>   - If <code>cpu.stat</code> exists and <code>nr_throttled &gt; 0</code>: print <code>CPU_THROTTLE &lt;service_name&gt; &lt;nr_throttled_count&gt;</code><br>3. <b>Audit capabilities</b> in <code>&lt;snapshot_dir&gt;/getcap.txt</code> (if present and non-empty; each line has <code>&lt;path&gt; &lt;capabilities&gt;</code>):<br>   - Print <code>CAP_RISK &lt;path&gt;</code> if the line triggers <b>at least one</b> rule:<br>     - The basename (part after the last <code>/</code>) is a general-purpose interpreter: <code>bash</code>, <code>sh</code>, <code>python</code>, <code>python3</code>, <code>python3.*</code> (starting with <code>python3.</code>), <code>perl</code>, <code>node</code>, or <code>ruby</code>.<br>     - The capabilities string contains <code>cap_sys_admin</code> or <code>cap_dac_override</code>.<br>   - Do not flag legitimate dedicated binaries such as <code>/usr/bin/ping cap_net_raw=ep</code> or <code>/usr/local/bin/py-web cap_net_bind_service=ep</code>.<br>4. <b>Output</b>: print warnings to <code>stdout</code> (line order does not matter). If no warnings are found, print a single line <code>OK</code>. Exit <code>0</code> on success.<br><br>Example output for <code>bash bai.sh chup-labflow</code>:<br><br>    OOM api 2<br>    CPU_THROTTLE worker 51<br>    CAP_RISK /usr/bin/python3.12<br>    CAP_RISK /usr/local/bin/mount-helper<br>    CAP_RISK /usr/local/bin/backup-agent</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong đồ án <b>LabFlow</b>, mỗi khi máy chủ chạy chậm hoặc có dịch vụ tự chết, nhóm sẽ chụp nhanh dữ liệu cgroup v2 và đầu ra <code>getcap -r /</code> vào một thư mục để mang về kiểm tra (có sẵn bản chụp mẫu <code>chup-labflow</code>).<br><br>Hãy viết script <code>bai.sh</code> nhận <b>1 tham số</b> là đường dẫn tới thư mục chụp (<code>bash bai.sh &lt;thu_muc_chup&gt;</code>):<br><br>1. <b>Kiểm tra đầu vào</b>: nếu thiếu tham số hoặc đường dẫn không phải thư mục tồn tại, in thông báo lỗi ra <code>stderr</code> và thoát khác <code>0</code>.<br>2. <b>Kiểm tra cgroup v2</b> trong <code>&lt;thu_muc_chup&gt;/cgroup/</code> (mỗi thư mục con là một dịch vụ; cả đường dẫn đầu vào lẫn tên thư mục dịch vụ đều <b>có thể chứa dấu cách</b>):<br>   - Nếu có tệp <code>memory.events</code> và <code>oom_kill &gt; 0</code>: in <code>OOM &lt;ten_dich_vu&gt; &lt;so_oom_kill&gt;</code><br>   - Nếu có tệp <code>cpu.stat</code> và <code>nr_throttled &gt; 0</code>: in <code>CPU_THROTTLE &lt;ten_dich_vu&gt; &lt;so_nr_throttled&gt;</code><br>3. <b>Kiểm toán capabilities</b> trong <code>&lt;thu_muc_chup&gt;/getcap.txt</code> (nếu tệp tồn tại và không rỗng; mỗi dòng dạng <code>&lt;duong_dan&gt; &lt;capabilities&gt;</code>):<br>   - In <code>CAP_RISK &lt;duong_dan&gt;</code> nếu dòng đó vi phạm <b>ít nhất một</b> trong hai quy tắc:<br>     - Tên tệp (phần sau dấu <code>/</code> cuối) là trình thông dịch tổng quát: <code>bash</code>, <code>sh</code>, <code>python</code>, <code>python3</code>, <code>python3.*</code> (bắt đầu bằng <code>python3.</code>), <code>perl</code>, <code>node</code>, hoặc <code>ruby</code>.<br>     - Phần capability chứa <code>cap_sys_admin</code> hoặc <code>cap_dac_override</code>.<br>   - Không gắn cờ cho tệp riêng hợp lệ như <code>/usr/bin/ping cap_net_raw=ep</code> hay <code>/usr/local/bin/py-web cap_net_bind_service=ep</code>.<br>4. <b>Đầu ra</b>: in các dòng cảnh báo ra <code>stdout</code> (thứ tự các dòng không bắt buộc). Nếu không có bất kỳ cảnh báo nào, in đúng một dòng <code>OK</code>. Thoát <code>0</code> khi chạy thành công.<br><br>Ví dụ đầu ra khi chạy <code>bash bai.sh chup-labflow</code>:<br><br>    OOM api 2<br>    CPU_THROTTLE worker 51<br>    CAP_RISK /usr/bin/python3.12<br>    CAP_RISK /usr/local/bin/mount-helper<br>    CAP_RISK /usr/local/bin/backup-agent</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read the group health records and capability inventory.|||Luôn bọc dấu nháy kép quanh mọi biến đường dẫn (`\"$1\"`, `\"$dir\"`, `\"$root/getcap.txt\"`), và dùng khai triển tham số `${dir##*/}` để lấy tên thư mục/tệp mà không sợ dấu cách.",
+        "Match interpreter basenames and flag sensitive capability names.|||Dùng `case \"$base\" in bash|sh|python|python3|python3.*|perl|node|ruby) ...` để kiểm tra trình thông dịch, dùng thêm một `case \"$caps\"` cho `*cap_sys_admin*|*cap_dac_override*`, và một biến cờ `found=0` để in `OK` khi cuối script vẫn là `0`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-141-write-a-script-to-audit-cgroup-v2-h.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p chup-labflow/cgroup/api chup-labflow/cgroup/worker chup-labflow/cgroup/db\n\ncat <<'EOF' > chup-labflow/cgroup/api/memory.events\nlow 0\nhigh 1\nmax 25\noom 2\noom_kill 2\noom_group_kill 0\nEOF\n\ncat <<'EOF' > chup-labflow/cgroup/api/cpu.stat\nusage_usec 4820100\nuser_usec 3900000\nsystem_usec 920100\nnr_periods 100\nnr_throttled 0\nthrottled_usec 0\nEOF\n\ncat <<'EOF' > chup-labflow/cgroup/worker/memory.events\nlow 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nEOF\n\ncat <<'EOF' > chup-labflow/cgroup/worker/cpu.stat\nusage_usec 1021854\nuser_usec 950000\nsystem_usec 71854\nnr_periods 55\nnr_throttled 51\nthrottled_usec 4063814\nEOF\n\ncat <<'EOF' > chup-labflow/cgroup/db/memory.events\nlow 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nEOF\n\ncat <<'EOF' > chup-labflow/cgroup/db/cpu.stat\nusage_usec 210000\nnr_periods 20\nnr_throttled 0\nthrottled_usec 0\nEOF\n\ncat <<'EOF' > chup-labflow/getcap.txt\n/usr/bin/ping cap_net_raw=ep\n/usr/local/bin/py-web cap_net_bind_service=ep\n/usr/bin/python3.12 cap_net_bind_service=ep\n/usr/local/bin/mount-helper cap_sys_admin=ep\n/usr/local/bin/backup-agent cap_dac_override=ep\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-141-write-a-script-to-audit-cgroup-v2-h.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f bai.sh ]; then\n  echo \"Chưa thấy tệp bai.sh.\"\n  exit 1\nfi\n\ntmp=\".kiem_tmp_$$\"\ntrap 'rm -rf \"$tmp\"' EXIT\nmkdir -p \"$tmp\"\n\nout1=$(bash bai.sh chup-labflow 2>\"$tmp/err1\")\nrc1=$?\nif [ \"$rc1\" -ne 0 ]; then\n  echo \"bai.sh thoát mã lỗi ($rc1) khi chạy trên thư mục chup-labflow hợp lệ.\"\n  err=1\nelse\n  got1=$(printf '%s\\n' \"$out1\" | LC_ALL=C sort)\n  exp1=$(printf '%s\\n' \\\n    \"CAP_RISK /usr/bin/python3.12\" \\\n    \"CAP_RISK /usr/local/bin/backup-agent\" \\\n    \"CAP_RISK /usr/local/bin/mount-helper\" \\\n    \"CPU_THROTTLE worker 51\" \\\n    \"OOM api 2\" | LC_ALL=C sort)\n  if [ \"$got1\" != \"$exp1\" ]; then\n    echo \"Kết quả trên chup-labflow chưa đúng (kiểm tra đủ OOM, CPU_THROTTLE, CAP_RISK và không gắn cờ tệp an toàn).\"\n    err=1\n  fi\nfi\n\nhard_dir=\"$tmp/bo du lieu kho\"\nmkdir -p \"$hard_dir/cgroup/worker anh\"\ncat <<'EOF' > \"$hard_dir/cgroup/worker anh/memory.events\"\noom 4\noom_kill 4\noom_group_kill 0\nEOF\ncat <<'EOF' > \"$hard_dir/cgroup/worker anh/cpu.stat\"\nnr_throttled 0\nEOF\n: > \"$hard_dir/getcap.txt\"\n\nout2=$(bash bai.sh \"$hard_dir\" 2>\"$tmp/err2\")\nrc2=$?\nif [ \"$rc2\" -ne 0 ] || [ \"$out2\" != \"OOM worker anh 4\" ]; then\n  echo \"bai.sh xử lý chưa đúng khi đường dẫn hoặc tên dịch vụ có dấu cách, hoặc getcap.txt rỗng.\"\n  err=1\nfi\n\nclean_dir=\"$tmp/bo-sach\"\nmkdir -p \"$clean_dir/cgroup/web\"\ncat <<'EOF' > \"$clean_dir/cgroup/web/memory.events\"\noom 0\noom_kill 0\nEOF\ncat <<'EOF' > \"$clean_dir/cgroup/web/cpu.stat\"\nnr_throttled 0\nEOF\nprintf '/usr/bin/ping cap_net_raw=ep\\n' > \"$clean_dir/getcap.txt\"\n\nout3=$(bash bai.sh \"$clean_dir\" 2>\"$tmp/err3\")\nrc3=$?\nif [ \"$rc3\" -ne 0 ] || [ \"$out3\" != \"OK\" ]; then\n  echo \"Khi không có cảnh báo nào, bai.sh cần in đúng một dòng OK và thoát 0.\"\n  err=1\nfi\n\nif bash bai.sh >/dev/null 2>\"$tmp/err4\"; then\n  echo \"bai.sh cần thoát khác 0 khi gọi thiếu tham số.\"\n  err=1\nelif [ ! -s \"$tmp/err4\" ]; then\n  echo \"Khi thiếu tham số, bai.sh cần in thông báo lỗi ra stderr.\"\n  err=1\nfi\n\nif bash bai.sh \"$tmp/khong-ton-tai\" >/dev/null 2>\"$tmp/err5\"; then\n  echo \"bai.sh cần thoát khác 0 khi thư mục truyền vào không tồn tại.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra tham số đầu vào phải là một thư mục tồn tại\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 <thu_muc_chup>\" >&2\n  exit 1\nfi\n\nroot=\"$1\"\nfound=0\n\n# Kiểm tra cgroup v2: oom_kill (bộ nhớ) và nr_throttled (bóp CPU)\nif [ -d \"$root/cgroup\" ]; then\n  for dir in \"$root/cgroup\"/*; do\n    [ -d \"$dir\" ] || continue\n    svc=\"${dir##*/}\"\n\n    if [ -f \"$dir/memory.events\" ]; then\n      oom=$(awk '$1 == \"oom_kill\" { print $2; exit }' \"$dir/memory.events\")\n      if [ -n \"$oom\" ] && [ \"$oom\" -gt 0 ] 2>/dev/null; then\n        printf 'OOM %s %s\\n' \"$svc\" \"$oom\"\n        found=1\n      fi\n    fi\n\n    if [ -f \"$dir/cpu.stat\" ]; then\n      thr=$(awk '$1 == \"nr_throttled\" { print $2; exit }' \"$dir/cpu.stat\")\n      if [ -n \"$thr\" ] && [ \"$thr\" -gt 0 ] 2>/dev/null; then\n        printf 'CPU_THROTTLE %s %s\\n' \"$svc\" \"$thr\"\n        found=1\n      fi\n    fi\n  done\nfi\n\n# Kiểm toán file capabilities: chặn trình thông dịch tổng quát và capability quá rộng\nif [ -f \"$root/getcap.txt\" ]; then\n  while read -r path caps || [ -n \"$path\" ]; do\n    [ -n \"$path\" ] || continue\n    base=\"${path##*/}\"\n    risk=0\n\n    case \"$base\" in\n      bash|sh|python|python3|python3.*|perl|node|ruby)\n        risk=1\n        ;;\n    esac\n\n    case \"$caps\" in\n      *cap_sys_admin*|*cap_dac_override*)\n        risk=1\n        ;;\n    esac\n\n    if [ \"$risk\" -eq 1 ]; then\n      printf 'CAP_RISK %s\\n' \"$path\"\n      found=1\n    fi\n  done < \"$root/getcap.txt\"\nfi\n\nif [ \"$found\" -eq 0 ]; then\n  echo \"OK\"\nfi\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The audit combines resource signals with privilege findings. A clean report requires both checks to pass.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;thu_muc_chup&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nroot=\"$1\"\nfound=0\n\nif [ -d \"$root/cgroup\" ]; then\n  for dir in \"$root/cgroup\"/*; do\n    [ -d \"$dir\" ] || continue\n    svc=\"${dir##*/}\"\n\n    if [ -f \"$dir/memory.events\" ]; then\n      oom=$(awk '$1 == \"oom_kill\" { print $2; exit }' \"$dir/memory.events\")\n      if [ -n \"$oom\" ] &amp;&amp; [ \"$oom\" -gt 0 ] 2&gt;/dev/null; then\n        printf 'OOM %s %s\\n' \"$svc\" \"$oom\"\n        found=1\n      fi\n    fi\n\n    if [ -f \"$dir/cpu.stat\" ]; then\n      thr=$(awk '$1 == \"nr_throttled\" { print $2; exit }' \"$dir/cpu.stat\")\n      if [ -n \"$thr\" ] &amp;&amp; [ \"$thr\" -gt 0 ] 2&gt;/dev/null; then\n        printf 'CPU_THROTTLE %s %s\\n' \"$svc\" \"$thr\"\n        found=1\n      fi\n    fi\n  done\nfi\n\nif [ -f \"$root/getcap.txt\" ]; then\n  while read -r path caps || [ -n \"$path\" ]; do\n    [ -n \"$path\" ] || continue\n    base=\"${path##*/}\"\n    risk=0\n\n    case \"$base\" in\n      bash|sh|python|python3|python3.*|perl|node|ruby)\n        risk=1\n        ;;\n    esac\n\n    case \"$caps\" in\n      *cap_sys_admin*|*cap_dac_override*)\n        risk=1\n        ;;\n    esac\n\n    if [ \"$risk\" -eq 1 ]; then\n      printf 'CAP_RISK %s\\n' \"$path\"\n      found=1\n    fi\n  done &lt; \"$root/getcap.txt\"\nfi\n\nif [ \"$found\" -eq 0 ]; then\n  echo \"OK\"\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script kết hợp ba dấu hiệu vận hành quan trọng nhất của bài 14.1: <code>oom_kill</code> trong <code>memory.events</code> chứng minh dịch vụ chết do trần RAM; <code>nr_throttled</code> trong <code>cpu.stat</code> cho thấy container chậm vì bị trần CPU bóp chứ không hẳn do code; và kiểm toán <code>getcap</code> phát hiện ngay lỗi gắn capability lên trình thông dịch tổng quát (như <code>python3.12</code>) hoặc cấp quyền quá rộng (<code>cap_sys_admin</code>, <code>cap_dac_override</code>). Bọc nháy kép mọi biến và dùng <code>${dir##*/}</code> đảm bảo script không vỡ khi gặp dấu cách trong tên thư mục.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra tham số đầu vào phải là một thư mục tồn tại\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;thu_muc_chup&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nroot=\"$1\"\nfound=0\n\n# Kiểm tra cgroup v2: oom_kill (bộ nhớ) và nr_throttled (bóp CPU)\nif [ -d \"$root/cgroup\" ]; then\n  for dir in \"$root/cgroup\"/*; do\n    [ -d \"$dir\" ] || continue\n    svc=\"${dir##*/}\"\n\n    if [ -f \"$dir/memory.events\" ]; then\n      oom=$(awk '$1 == \"oom_kill\" { print $2; exit }' \"$dir/memory.events\")\n      if [ -n \"$oom\" ] &amp;&amp; [ \"$oom\" -gt 0 ] 2&gt;/dev/null; then\n        printf 'OOM %s %s\\n' \"$svc\" \"$oom\"\n        found=1\n      fi\n    fi\n\n    if [ -f \"$dir/cpu.stat\" ]; then\n      thr=$(awk '$1 == \"nr_throttled\" { print $2; exit }' \"$dir/cpu.stat\")\n      if [ -n \"$thr\" ] &amp;&amp; [ \"$thr\" -gt 0 ] 2&gt;/dev/null; then\n        printf 'CPU_THROTTLE %s %s\\n' \"$svc\" \"$thr\"\n        found=1\n      fi\n    fi\n  done\nfi\n\n# Kiểm toán file capabilities: chặn trình thông dịch tổng quát và capability quá rộng\nif [ -f \"$root/getcap.txt\" ]; then\n  while read -r path caps || [ -n \"$path\" ]; do\n    [ -n \"$path\" ] || continue\n    base=\"${path##*/}\"\n    risk=0\n\n    case \"$base\" in\n      bash|sh|python|python3|python3.*|perl|node|ruby)\n        risk=1\n        ;;\n    esac\n\n    case \"$caps\" in\n      *cap_sys_admin*|*cap_dac_override*)\n        risk=1\n        ;;\n    esac\n\n    if [ \"$risk\" -eq 1 ]; then\n      printf 'CAP_RISK %s\\n' \"$path\"\n      found=1\n    fi\n  done &lt; \"$root/getcap.txt\"\nfi\n\nif [ \"$found\" -eq 0 ]; then\n  echo \"OK\"\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-17-3-hoc-lenh-moi-5-phut",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-17-3-hoc-lenh-moi-5-phut"
+  },
+  "exercises": [
+    {
+      "title": "Linux 17.3 Builtins and external tools",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "type",
+        "read",
+        "sort",
+        "ulimit"
+      ],
+      "prerequisites": [
+        "lnx-17-3-hoc-lenh-moi-5-phut"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>type -t read\ntype -t sort\ntype -t ulimit</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>type -t read\ntype -t sort\ntype -t ulimit</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 17.3 Builtins and external tools\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra kết quả gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nbuiltin\nfile\nbuiltin\n\nread and ulimit are builtins. sort is an external program.\n\n`type -t` in ra đúng loại của lệnh. Trong bash, cả `read` và `ulimit` đều là lệnh dựng sẵn của shell (`builtin`) nên cần tra cứu bằng `help read` / `help ulimit` thay vì `man`, còn `sort` là tệp thực thi ngoài đĩa (`file`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>builtin\nfile\nbuiltin</pre><p>read and ulimit are builtins. sort is an external program.</p>",
+      "solutionExplanationHtmlVi": "<pre>builtin\nfile\nbuiltin</pre><p><code>type -t</code> in ra đúng loại của lệnh. Trong bash, cả <code>read</code> và <code>ulimit</code> đều là lệnh dựng sẵn của shell (<code>builtin</code>) nên cần tra cứu bằng <code>help read</code> / <code>help ulimit</code> thay vì <code>man</code>, còn <code>sort</code> là tệp thực thi ngoài đĩa (<code>file</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra kết quả gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>file\nfile\nfile</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>builtin\nbuiltin\nfile</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>builtin\nfile\nfile</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>builtin\nfile\nbuiltin</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>read and ulimit are builtins. sort is an external program.</p><p><i>VI: <code>type -t</code> in ra đúng loại của lệnh. Trong bash, cả <code>read</code> và <code>ulimit</code> đều là lệnh dựng sẵn của shell (<code>builtin</code>) nên cần tra cứu bằng <code>help read</code> / <code>help ulimit</code> thay vì <code>man</code>, còn <code>sort</code> là tệp thực thi ngoài đĩa (<code>file</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 17.3 Align a microservice CSV list into a table with column",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "redirection",
+        "table formatting",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-17-3-hoc-lenh-moi-5-phut"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> project team just exported its microservice list to <code>services.csv</code> (comma-separated). Reading it raw in the terminal is messy because the columns do not line up.<br><br>Use <code>column</code> to format <code>services.csv</code> into an aligned table and save the output to <code>ket-qua.txt</code>.<br><br>Example expected format (aligned columns, no commas):</p><pre>service   port  stack\ngateway   8080  Spring</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm đồ án <b>LabFlow</b> vừa xuất danh sách các dịch vụ ra tệp <code>services.csv</code> (phân tách bằng dấu phẩy <code>,</code>). Nhìn trực tiếp trên terminal khá rối mắt vì các cột không thẳng hàng.<br><br>Hãy dùng lệnh <code>column</code> để biến <code>services.csv</code> thành bảng căn thẳng cột và lưu kết quả vào <code>ket-qua.txt</code>.<br><br>Ví dụ định dạng mong đợi (các cột thẳng hàng, không còn dấu phẩy):</p><pre>service   port  stack\ngateway   8080  Spring</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Choose comma as the input separator.|||Đọc tóm tắt hoặc `man column` để tìm cờ dựng bảng (`-t`) và cờ chỉ định ký tự phân tách cột (`-s`).",
+        "Use the table formatting option.|||Chạy `column -t -s, services.csv > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-173-align-a-microservice-csv-list-into-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > services.csv\nservice,port,stack\ngateway,8080,Spring\nauth,3001,Node\nbilling,4000,Go\npostgres,5432,DB\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-173-align-a-microservice-csv-list-into-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\n\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\n\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\n\nif grep -q ',' ket-qua.txt; then\n  echo \"Tệp ket-qua.txt vẫn còn dấu phẩy; bạn chưa tách cột theo dấu phẩy.\"\n  err=1\nfi\n\nlines=\"$(wc -l < ket-qua.txt | tr -d ' ')\"\nif [ \"$lines\" -ne 5 ]; then\n  echo \"Số dòng trong ket-qua.txt không khớp với 5 dòng của services.csv.\"\n  err=1\nfi\n\nif [ \"$err\" -eq 0 ]; then\n  awk '\n    BEGIN {\n      e1[1]=\"service\";  e2[1]=\"port\"; e3[1]=\"stack\"\n      e1[2]=\"gateway\";  e2[2]=\"8080\"; e3[2]=\"Spring\"\n      e1[3]=\"auth\";     e2[3]=\"3001\"; e3[3]=\"Node\"\n      e1[4]=\"billing\";  e2[4]=\"4000\"; e3[4]=\"Go\"\n      e1[5]=\"postgres\"; e2[5]=\"5432\"; e3[5]=\"DB\"\n      bad_val=0; bad_align=0\n    }\n    {\n      if (NF != 3 || $1 != e1[NR] || $2 != e2[NR] || $3 != e3[NR]) {\n        bad_val=1\n      }\n      match($0, /^[^ \\t]+[ \\t]+/)\n      c2 = RLENGTH + 1\n      match($0, /^[^ \\t]+[ \\t]+[^ \\t]+[ \\t]+/)\n      c3 = RLENGTH + 1\n      if (NR == 1) {\n        p2 = c2; p3 = c3\n      } else if (c2 != p2 || c3 != p3) {\n        bad_align=1\n      }\n    }\n    END {\n      if (bad_val) {\n        print \"Nội dung các cột trong ket-qua.txt chưa khớp với services.csv.\"\n        exit 1\n      }\n      if (bad_align) {\n        print \"Các cột trong ket-qua.txt chưa được căn thẳng hàng.\"\n        exit 1\n      }\n    }\n  ' ket-qua.txt || err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng -t để dựng bảng căn cột và -s, để chỉ định dấu phẩy là ký tự tách cột\ncolumn -t -s, services.csv > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The formatter aligns columns for display. It assumes simple fields without embedded commas.</p><pre>column -t -s, services.csv &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>column -t</code> tự tính độ rộng lớn nhất của mỗi cột rồi đệm khoảng trắng cho thẳng hàng, còn <code>-s,</code> báo cho <code>column</code> tách cột bằng dấu phẩy. Nếu quên <code>-s,</code>, <code>column</code> mặc định tách bằng khoảng trắng nên toàn bộ dòng CSV bị coi là một cột duy nhất và vẫn giữ nguyên dấu phẩy. Bộ cờ <code>-t -s,</code> chạy giống nhau trên cả bản BSD (macOS) và GNU/util-linux (Linux).</p><pre># Dùng -t để dựng bảng căn cột và -s, để chỉ định dấu phẩy là ký tự tách cột\ncolumn -t -s, services.csv &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 17.3 Comparing service names",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "comm",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-17-3-hoc-lenh-moi-5-phut"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'api\\ncache\\ndb\\n' &gt; a.txt\nprintf 'cache\\ndb\\nqueue\\n' &gt; b.txt\ncomm -23 a.txt b.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'api\\ncache\\ndb\\n' &gt; a.txt\nprintf 'cache\\ndb\\nqueue\\n' &gt; b.txt\ncomm -23 a.txt b.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 17.3 Comparing service names\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra kết quả gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\napi\n\nOnly api appears in the first list without an equivalent in the second.\n\nCác cờ `-1`, `-2`, `-3` của `comm` dùng để **ẩn** từng cột tương ứng: cột 1 chỉ có ở tệp 1, cột 2 chỉ có ở tệp 2, cột 3 là phần chung. Vì vậy `comm -23` ẩn cột 2 và cột 3, chỉ in lại dòng thuộc cột 1 (`api`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>api</pre><p>Only api appears in the first list without an equivalent in the second.</p>",
+      "solutionExplanationHtmlVi": "<pre>api</pre><p>Các cờ <code>-1</code>, <code>-2</code>, <code>-3</code> của <code>comm</code> dùng để <b>ẩn</b> từng cột tương ứng: cột 1 chỉ có ở tệp 1, cột 2 chỉ có ở tệp 2, cột 3 là phần chung. Vì vậy <code>comm -23</code> ẩn cột 2 và cột 3, chỉ in lại dòng thuộc cột 1 (<code>api</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra kết quả gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>api</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>cache\ndb</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>cache\ndb\nqueue</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>queue</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Only api appears in the first list without an equivalent in the second.</p><p><i>VI: Các cờ <code>-1</code>, <code>-2</code>, <code>-3</code> của <code>comm</code> dùng để <b>ẩn</b> từng cột tương ứng: cột 1 chỉ có ở tệp 1, cột 2 chỉ có ở tệp 2, cột 3 là phần chung. Vì vậy <code>comm -23</code> ẩn cột 2 và cột 3, chỉ in lại dòng thuộc cột 1 (<code>api</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 17.3 Use -- to search for a string starting with dashes",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "redirection",
+        "pattern matching",
+        "Bash"
+      ],
+      "prerequisites": [
+        "lnx-17-3-hoc-lenh-moi-5-phut"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The web server's <code>deploy.log</code> records the deploy commands executed today. You need to audit which deployments used the <code>--force</code> flag.<br><br>Find all lines containing <code>--force</code> in <code>deploy.log</code> and write them to <code>ket-qua.txt</code>, preserving exact content and order.<br><br>Apply the <code>--</code> (end of options in <b>SYNOPSIS</b>) rule so the search command does not mistake <code>--force</code> for one of its own flags.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhật ký triển khai <code>deploy.log</code> trên máy chủ web ghi lại các lệnh đã chạy trong ngày. Bạn cần kiểm tra những đợt triển khai nào đã dùng cờ <code>--force</code>.<br><br>Hãy tìm tất cả các dòng chứa chuỗi <code>--force</code> trong <code>deploy.log</code> và ghi vào <code>ket-qua.txt</code>, giữ nguyên nội dung và thứ tự dòng.<br><br>Áp dụng quy tắc <code>--</code> (kết thúc danh sách cờ trong mục <b>SYNOPSIS</b>) để lệnh tìm kiếm không hiểu nhầm <code>--force</code> là một cờ của chính nó.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "End option parsing before the pattern.|||Trong SYNOPSIS của hầu hết công cụ Unix, `--` đánh dấu kết thúc danh sách tuỳ chọn: mọi thứ đứng sau nó đều là dữ liệu hoặc tên tệp.",
+        "Search deploy.log for the literal flag.|||Chạy `grep -- --force deploy.log > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-173-use-to-search-for-a-string-starting.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > deploy.log\n2026-03-01 08:00:12 deploy api --dry-run\n2026-03-01 08:05:44 deploy auth --force\n2026-03-01 08:12:09 deploy billing --timeout=30\n2026-03-01 08:19:51 deploy worker --force --no-cache\n2026-03-01 08:25:03 deploy gateway --verbose\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-173-use-to-search-for-a-string-starting.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\n\nif [ ! -f deploy.log ] || [ \"$(wc -l < deploy.log | tr -d ' ')\" -ne 5 ]; then\n  echo \"Không được sửa hoặc xoá tệp nguồn deploy.log.\"\n  exit 1\nfi\n\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\n\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng; có thể lệnh của bạn hiểu nhầm --force là một cờ.\"\n  exit 1\nfi\n\nexpected=\"$(printf '2026-03-01 08:05:44 deploy auth --force\\n2026-03-01 08:19:51 deploy worker --force --no-cache\\n')\"\nactual=\"$(cat ket-qua.txt)\"\n\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung ket-qua.txt chưa khớp với các dòng chứa --force trong deploy.log.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng -- để báo hết danh sách cờ của grep, nhờ đó --force được hiểu là chuỗi cần tìm\ngrep -- --force deploy.log > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The separator prevents the leading hyphens from being parsed as grep options.</p><pre>grep -- --force deploy.log &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi một mẫu tìm kiếm hoặc tên tệp bắt đầu bằng <code>-</code>, lệnh sẽ tưởng đó là cờ của chính nó và báo lỗi (hoặc chạy sai ý). Đặt <code>--</code> phía trước theo đúng quy tắc SYNOPSIS sẽ kết thúc phần phân tích cờ, ép <code>grep</code> coi <code>--force</code> là chuỗi cần tìm.</p><pre># Dùng -- để báo hết danh sách cờ của grep, nhờ đó --force được hiểu là chuỗi cần tìm\ngrep -- --force deploy.log &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 17.3 Shared dependencies",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "comm",
+        "sort",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-17-3-hoc-lenh-moi-5-phut"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'redis\\nnginx\\nkafka\\n' &gt; old.txt\nprintf 'node\\nredis\\nnginx\\n' &gt; new.txt\ncomm -12 &lt;(sort old.txt) &lt;(sort new.txt)</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'redis\\nnginx\\nkafka\\n' &gt; old.txt\nprintf 'node\\nredis\\nnginx\\n' &gt; new.txt\ncomm -12 &lt;(sort old.txt) &lt;(sort new.txt)</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 17.3 Shared dependencies\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra kết quả gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nnginx\nredis\n\nBoth lists are sorted before comparison. The common column contains their two shared services.\n\n`<(sort ...)` sắp xếp từng tệp trước khi đưa vào `comm`. Cờ `-12` ẩn cột 1 (riêng `old.txt`) và cột 2 (riêng `new.txt`), nên chỉ giữ lại cột 3 gồm các dòng chung theo đúng thứ tự đã sắp xếp là `nginx` rồi `redis`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>nginx\nredis</pre><p>Both lists are sorted before comparison. The common column contains their two shared services.</p>",
+      "solutionExplanationHtmlVi": "<pre>nginx\nredis</pre><p><code>&lt;(sort ...)</code> sắp xếp từng tệp trước khi đưa vào <code>comm</code>. Cờ <code>-12</code> ẩn cột 1 (riêng <code>old.txt</code>) và cột 2 (riêng <code>new.txt</code>), nên chỉ giữ lại cột 3 gồm các dòng chung theo đúng thứ tự đã sắp xếp là <code>nginx</code> rồi <code>redis</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra kết quả gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>node</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>kafka\nnode</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>nginx\nredis</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>redis\nnginx</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Both lists are sorted before comparison. The common column contains their two shared services.</p><p><i>VI: <code>&lt;(sort ...)</code> sắp xếp từng tệp trước khi đưa vào <code>comm</code>. Cờ <code>-12</code> ẩn cột 1 (riêng <code>old.txt</code>) và cột 2 (riêng <code>new.txt</code>), nên chỉ giữ lại cột 3 gồm các dòng chung theo đúng thứ tự đã sắp xếp là <code>nginx</code> rồi <code>redis</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 17.3 Classify commands for help vs man using type",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "type",
+        "help",
+        "read",
+        "printf"
+      ],
+      "prerequisites": [
+        "lnx-17-3-hoc-lenh-moi-5-phut"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Following Step 1 of the 5-minute workflow, before opening docs you always check whether a command is a shell <b>builtin</b> or an external executable (<b>file</b>). For builtins (such as <code>read</code>, <code>ulimit</code>), running <code>man</code> often opens a C library call in section 2; you should use <code>help</code> instead.<br><br><code>commands.txt</code> lists 6 command names found in a <b>LabFlow</b> script. Use <code>type</code> to inspect each command in <code>commands.txt</code> and write the result to <code>ket-qua.txt</code> in the same order, one per line:<br>- <code>COMMAND:help</code> if it is a shell builtin<br>- <code>COMMAND:man</code> if it is an external binary<br><br>Example format:</p><pre>cd:help\nls:man</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Theo bước 1 của quy trình tự học lệnh trong 5 phút, trước khi mở tài liệu bạn luôn kiểm tra xem lệnh đó là lệnh dựng sẵn của shell (<b>builtin</b>) hay chương trình thực thi ngoài đĩa (<b>file</b>). Nếu là builtin (như <code>read</code>, <code>ulimit</code>), gõ <code>man</code> rất dễ mở nhầm trang hàm C ở mục 2; bạn phải tra bằng <code>help</code>.<br><br>Tệp <code>commands.txt</code> liệt kê 6 tên lệnh gặp trong script của dự án <b>LabFlow</b>. Hãy dùng <code>type</code> để kiểm tra từng lệnh trong <code>commands.txt</code> và ghi kết quả vào <code>ket-qua.txt</code> theo đúng thứ tự, mỗi dòng có dạng:<br>- <code>TEN_LENH:help</code> nếu lệnh là shell builtin<br>- <code>TEN_LENH:man</code> nếu lệnh là tệp thực thi ngoài đĩa<br><br>Ví dụ định dạng:</p><pre>cd:help\nls:man</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read one command name per line.|||Chạy `type -t TEN_LENH` sẽ in đúng một từ duy nhất: `builtin` nếu là lệnh dựng sẵn, `file` nếu là chương trình ngoài đĩa.",
+        "Use type -t and distinguish builtins from external tools.|||Dùng vòng lặp `while IFS= read -r cmd; do ... done < commands.txt` để kiểm tra `[ \"$(type -t \"$cmd\")\" = \"builtin\" ]` rồi ghi ra `ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-173-classify-commands-for-help-vs-man-u.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > commands.txt\ncd\nsort\nread\ncomm\nulimit\nawk\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-173-classify-commands-for-help-vs-man-u.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\n\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\n\nlines=\"$(wc -l < ket-qua.txt | tr -d ' ')\"\nif [ \"$lines\" -ne 6 ]; then\n  echo \"Tệp ket-qua.txt cần có đúng 6 dòng tương ứng với 6 lệnh trong commands.txt.\"\n  exit 1\nfi\n\nif grep -qvE '^[^:]+:(help|man)$' ket-qua.txt; then\n  echo \"Định dạng dòng trong ket-qua.txt chưa đúng mẫu TEN_LENH:help hoặc TEN_LENH:man.\"\n  exit 1\nfi\n\nactual_names=\"$(cut -d: -f1 ket-qua.txt)\"\nexpected_names=\"$(cat commands.txt)\"\nif [ \"$actual_names\" != \"$expected_names\" ]; then\n  echo \"Thứ tự hoặc tên lệnh trong ket-qua.txt chưa khớp với commands.txt.\"\n  err=1\nfi\n\nexpected=\"$(printf 'cd:help\\nsort:man\\nread:help\\ncomm:man\\nulimit:help\\nawk:man\\n')\"\nactual=\"$(cat ket-qua.txt)\"\nif [ \"$err\" -eq 0 ] && [ \"$actual\" != \"$expected\" ]; then\n  echo \"Có lệnh bị phân loại sai giữa help (builtin) và man (lệnh ngoài đĩa).\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng type -t để phân biệt builtin (tra bằng help) và chương trình ngoài đĩa (tra bằng man)\n: > ket-qua.txt\nwhile IFS= read -r cmd; do\n  if [ \"$(type -t \"$cmd\")\" = \"builtin\" ]; then\n    printf '%s:help\\n' \"$cmd\" >> ket-qua.txt\n  else\n    printf '%s:man\\n' \"$cmd\" >> ket-qua.txt\n  fi\ndone < commands.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Bash help documents builtins. External commands generally provide separate manual pages.</p><pre>: &gt; ket-qua.txt\nwhile IFS= read -r cmd; do\n  if [ \"$(type -t \"$cmd\")\" = \"builtin\" ]; then\n    printf '%s:help\\n' \"$cmd\" &gt;&gt; ket-qua.txt\n  else\n    printf '%s:man\\n' \"$cmd\" &gt;&gt; ket-qua.txt\n  fi\ndone &lt; commands.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>type -t</code> trả về <code>builtin</code> cho các lệnh dựng sẵn của bash (<code>cd</code>, <code>read</code>, <code>ulimit</code>) và <code>file</code> cho các tệp thực thi ngoài đĩa (<code>sort</code>, <code>comm</code>, <code>awk</code>). Trên macOS thậm chí tồn tại sẵn các tệp <code>/usr/bin/read</code> hay <code>/usr/bin/cd</code>, nên kiểm tra bằng <code>which</code> dễ đánh lừa bạn; chỉ có <code>type</code> mới cho biết chính xác shell sẽ chạy cái gì.</p><pre># Dùng type -t để phân biệt builtin (tra bằng help) và chương trình ngoài đĩa (tra bằng man)\n: &gt; ket-qua.txt\nwhile IFS= read -r cmd; do\n  if [ \"$(type -t \"$cmd\")\" = \"builtin\" ]; then\n    printf '%s:help\\n' \"$cmd\" &gt;&gt; ket-qua.txt\n  else\n    printf '%s:man\\n' \"$cmd\" &gt;&gt; ket-qua.txt\n  fi\ndone &lt; commands.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 17.3 Compare two service snapshots with comm and avoid the sort trap",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "comm",
+        "sort",
+        "redirection",
+        "set comparison"
+      ],
+      "prerequisites": [
+        "lnx-17-3-hoc-lenh-moi-5-phut"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> team has two service list snapshots before and after an upgrade: <code>deps-old.txt</code> and <code>deps-new.txt</code>. Note that both files are <b>unsorted</b>.<br><br>Use <code>sort</code> together with <code>comm</code> to produce 3 report files (one service name per line, sorted ascending, <b>without</b> modifying the original files):<br>- <code>removed.txt</code>: services only in <code>deps-old.txt</code> (removed)<br>- <code>added.txt</code>: services only in <code>deps-new.txt</code> (newly added)<br>- <code>common.txt</code>: services present in both files (unchanged)</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm <b>LabFlow</b> có hai bản chụp danh sách dịch vụ trước và sau khi nâng cấp: <code>deps-old.txt</code> và <code>deps-new.txt</code>. Lưu ý rằng hai tệp này <b>chưa được sắp xếp</b>.<br><br>Hãy dùng <code>sort</code> kết hợp với <code>comm</code> để tạo 3 tệp báo cáo (mỗi tên dịch vụ một dòng, theo thứ tự bảng chữ cái tăng dần, <b>không</b> sửa hai tệp gốc):<br>- <code>removed.txt</code>: các dịch vụ chỉ có ở <code>deps-old.txt</code> (đã bị gỡ bỏ)<br>- <code>added.txt</code>: các dịch vụ chỉ có ở <code>deps-new.txt</code> (mới thêm vào)<br>- <code>common.txt</code>: các dịch vụ có ở cả hai tệp (giữ nguyên)</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Sort both inputs before calling comm.|||`comm` so sánh theo hai con trỏ chạy song song nên bắt buộc đầu vào phải được `sort` trước; bạn có thể dùng tệp tạm đã `sort` hoặc thay thế tiến trình `<(sort ...)`.",
+        "Select each of its three columns separately.|||Cờ `-23` ẩn cột 2 và 3 (chỉ giữ dòng riêng của tệp 1), `-13` giữ dòng riêng của tệp 2, và `-12` giữ dòng chung của cả hai tệp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-173-compare-two-service-snapshots-with-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > deps-old.txt\nredis\nnginx\npostgres\nnode\nlegacy\nEOF\n\ncat <<'EOF' > deps-new.txt\npostgres\nkafka\nnode\nnginx\nworker\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-173-compare-two-service-snapshots-with-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\n\nfirst_old=\"$(head -n 1 deps-old.txt 2>/dev/null || true)\"\nfirst_new=\"$(head -n 1 deps-new.txt 2>/dev/null || true)\"\nif [ \"$first_old\" != \"redis\" ] || [ \"$first_new\" != \"postgres\" ]; then\n  echo \"Không được ghi đè hoặc sắp xếp trực tiếp hai tệp gốc deps-old.txt và deps-new.txt.\"\n  exit 1\nfi\n\nfor f in removed.txt added.txt common.txt; do\n  if [ ! -f \"$f\" ]; then\n    echo \"Chưa thấy tệp $f.\"\n    err=1\n  fi\ndone\n\nif [ \"$err\" -ne 0 ]; then\n  exit 1\nfi\n\nexp_removed=\"$(printf 'legacy\\nredis\\n')\"\nexp_added=\"$(printf 'kafka\\nworker\\n')\"\nexp_common=\"$(printf 'nginx\\nnode\\npostgres\\n')\"\n\nif [ \"$(cat removed.txt)\" != \"$exp_removed\" ]; then\n  echo \"Nội dung removed.txt chưa đúng (kiểm tra lại việc sắp xếp trước khi chạy comm và cờ ẩn cột).\"\n  err=1\nfi\n\nif [ \"$(cat added.txt)\" != \"$exp_added\" ]; then\n  echo \"Nội dung added.txt chưa đúng (kiểm tra lại việc sắp xếp trước khi chạy comm và cờ ẩn cột).\"\n  err=1\nfi\n\nif [ \"$(cat common.txt)\" != \"$exp_common\" ]; then\n  echo \"Nội dung common.txt chưa đúng (kiểm tra lại việc sắp xếp trước khi chạy comm và cờ ẩn cột).\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Sắp xếp từng tệp bằng process substitution rồi dùng các cờ ẩn cột của comm\ncomm -23 <(sort deps-old.txt) <(sort deps-new.txt) > removed.txt\ncomm -13 <(sort deps-old.txt) <(sort deps-new.txt) > added.txt\ncomm -12 <(sort deps-old.txt) <(sort deps-new.txt) > common.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first-only, second-only and common columns describe removals, additions and unchanged entries.</p><pre>comm -23 &lt;(sort deps-old.txt) &lt;(sort deps-new.txt) &gt; removed.txt\ncomm -13 &lt;(sort deps-old.txt) &lt;(sort deps-new.txt) &gt; added.txt\ncomm -12 &lt;(sort deps-old.txt) &lt;(sort deps-new.txt) &gt; common.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>comm</code> đọc song song từng dòng từ hai tệp và giả định cả hai đã sắp xếp tăng dần. Nếu bỏ qua bước <code>sort</code>, <code>comm</code> so sánh sai thứ tự và đẩy nhầm các dòng chung sang nhóm thêm/xoá. Với ba cờ <code>-23</code> (chỉ tệp 1), <code>-13</code> (chỉ tệp 2), <code>-12</code> (chung cả hai), ta lấy đủ 3 tập kết quả mà không chạm vào tệp gốc.</p><pre># Sắp xếp từng tệp bằng process substitution rồi dùng các cờ ẩn cột của comm\ncomm -23 &lt;(sort deps-old.txt) &lt;(sort deps-new.txt) &gt; removed.txt\ncomm -13 &lt;(sort deps-old.txt) &lt;(sort deps-new.txt) &gt; added.txt\ncomm -12 &lt;(sort deps-old.txt) &lt;(sort deps-new.txt) &gt; common.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 17.3 Filter man sections 1, 5, and 8 from apropos output and align as a table",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "awk",
+        "sort",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-17-3-hoc-lenh-moi-5-phut"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Inside a minimal container without <code>man-db</code>, a teammate exported a reference list from a standard server to <code>apropos-dump.txt</code> (each line has the form <code>name (section) - description</code>).<br><br>For daily web server work, you only want the 3 core man sections: <b>1</b> (user commands), <b>5</b> (config file formats), and <b>8</b> (admin commands) — excluding C library/syscall sections like <code>2</code> or <code>3p</code>.<br><br>Filter <code>apropos-dump.txt</code> to keep only sections <code>1</code>, <code>5</code>, and <code>8</code>, sort ascending by command name then section number, and write an aligned table (using <code>column</code>) to <code>ket-qua.txt</code> with 3 columns:<br>- Header row: <code>COMMAND</code>, <code>SECTION</code>, <code>SUMMARY</code><br>- Data rows: entry name, section number (without parentheses), and the short summary after <code>- </code>.<br><br>Example first 2 lines of <code>ket-qua.txt</code>:</p><pre>COMMAND      SECTION  SUMMARY\ncrontab      1        maintain crontab files for individual users</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong container tối giản không cài sẵn <code>man-db</code>, đồng đội đã xuất sẵn kết quả tra cứu từ máy chủ chuẩn sang tệp <code>apropos-dump.txt</code> (mỗi dòng có dạng <code>ten (muc) - mo ta</code>).<br><br>Khi vận hành máy chủ web, bạn chỉ cần 3 mục <code>man</code> hằng ngày: <b>1</b> (lệnh người dùng), <b>5</b> (định dạng tệp cấu hình), và <b>8</b> (lệnh quản trị) — bỏ qua mục hàm C như <code>2</code> hay <code>3p</code>.<br><br>Hãy lọc <code>apropos-dump.txt</code> để chỉ giữ các mục thuộc section <code>1</code>, <code>5</code>, <code>8</code>, sắp xếp tăng dần theo tên mục rồi đến số section, và ghi ra <code>ket-qua.txt</code> dưới dạng bảng căn thẳng cột (dùng <code>column</code>) gồm 3 cột:<br>- Dòng tiêu đề: <code>COMMAND</code>, <code>SECTION</code>, <code>SUMMARY</code><br>- Các dòng sau: tên mục, số section (không có dấu ngoặc đơn), và phần mô tả ngắn sau dấu <code>- </code>.<br><br>Ví dụ 2 dòng đầu của <code>ket-qua.txt</code>:</p><pre>COMMAND      SECTION  SUMMARY\ncrontab      1        maintain crontab files for individual users</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Extract the section number and preserve the description.|||Dùng `awk -F' - '` để tách vế trái (`ten (muc)`) và phần mô tả, chỉ giữ những dòng có phần trong ngoặc là `1`, `5`, hoặc `8`.",
+        "Sort by command and numeric section before formatting the table.|||Xuất dữ liệu tạm bằng dấu phân cách `|` (vì phần mô tả có chứa khoảng trắng), sắp xếp bằng `sort -t'|' -k1,1 -k2,2n`, thêm dòng tiêu đề `COMMAND|SECTION|SUMMARY` rồi đẩy qua `column -t -s'|'`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-173-filter-man-sections-1-5-and-8-from-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > apropos-dump.txt\ncrontab (1)          - maintain crontab files for individual users\ncrontab (5)          - tables for driving cron\nread (2)             - read from a file descriptor\nread (3p)            - read from a file\nsshd_config (5)      - OpenSSH daemon configuration file\nuseradd (8)          - create a new user or update default new user information\nuserdel (8)          - delete a user account and related files\ngetuid (2)           - get user identity\npasswd (1)           - change user password\npasswd (5)           - the password file\nmount (2)            - mount filesystem\nmount (8)            - mount a filesystem\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-173-filter-man-sections-1-5-and-8-from-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\n\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\n\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\n\nif grep -qE '[()]' ket-qua.txt; then\n  echo \"Cột SECTION vẫn còn dấu ngoặc đơn hoặc chưa tách đúng định dạng.\"\n  err=1\nfi\n\nlines=\"$(wc -l < ket-qua.txt | tr -d ' ')\"\nif [ \"$lines\" -ne 9 ]; then\n  echo \"Số dòng trong ket-qua.txt chưa đúng (cần 1 dòng tiêu đề và 8 mục thuộc section 1, 5, 8).\"\n  err=1\nfi\n\nif [ \"$err\" -eq 0 ]; then\n  awk '\n    BEGIN {\n      ec[1]=\"COMMAND\";     es[1]=\"SECTION\"; ed[1]=\"SUMMARY\"\n      ec[2]=\"crontab\";     es[2]=\"1\";       ed[2]=\"maintain crontab files for individual users\"\n      ec[3]=\"crontab\";     es[3]=\"5\";       ed[3]=\"tables for driving cron\"\n      ec[4]=\"mount\";       es[4]=\"8\";       ed[4]=\"mount a filesystem\"\n      ec[5]=\"passwd\";      es[5]=\"1\";       ed[5]=\"change user password\"\n      ec[6]=\"passwd\";      es[6]=\"5\";       ed[6]=\"the password file\"\n      ec[7]=\"sshd_config\"; es[7]=\"5\";       ed[7]=\"OpenSSH daemon configuration file\"\n      ec[8]=\"useradd\";     es[8]=\"8\";       ed[8]=\"create a new user or update default new user information\"\n      ec[9]=\"userdel\";     es[9]=\"8\";       ed[9]=\"delete a user account and related files\"\n      bad_align=0; bad_data=0\n    }\n    {\n      match($0, /^[^ \\t]+[ \\t]+/)\n      c2 = RLENGTH + 1\n      match($0, /^[^ \\t]+[ \\t]+[^ \\t]+[ \\t]+/)\n      c3 = RLENGTH + 1\n      if (NR == 1) {\n        p2 = c2; p3 = c3\n      } else if (c2 != p2 || c3 != p3) {\n        bad_align=1\n      }\n      s3 = substr($0, c3)\n      sub(/[ \\t]+$/, \"\", s3)\n      if ($1 != ec[NR] || $2 != es[NR] || s3 != ed[NR]) {\n        bad_data=1\n      }\n    }\n    END {\n      if (bad_align) {\n        print \"Các cột trong ket-qua.txt chưa được căn thẳng hàng.\"\n        exit 1\n      }\n      if (bad_data) {\n        print \"Nội dung hoặc thứ tự sắp xếp trong ket-qua.txt chưa khớp yêu cầu.\"\n        exit 1\n      }\n    }\n  ' ket-qua.txt || err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc đúng section 1, 5, 8, sắp xếp theo tên rồi số section, sau đó căn bảng bằng column\n{\n  printf 'COMMAND|SECTION|SUMMARY\\n'\n  awk -F' - ' '\n    {\n      left = $1\n      desc = $2\n      if (match(left, /\\([158]\\)/)) {\n        name = left\n        sub(/[ \\t]*\\(.*/, \"\", name)\n        sec = substr(left, RSTART + 1, 1)\n        printf \"%s|%s|%s\\n\", name, sec, desc\n      }\n    }\n  ' apropos-dump.txt | sort -t'|' -k1,1 -k2,2n\n} | column -t -s'|' > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A dedicated separator preserves spaces in summaries. Selecting the requested sections keeps commands, formats and administration entries.</p><pre>{\n  printf 'COMMAND|SECTION|SUMMARY\\n'\n  awk -F' - ' '\n    {\n      left = $1\n      desc = $2\n      if (match(left, /\\([158]\\)/)) {\n        name = left\n        sub(/[ \\t]*\\(.*/, \"\", name)\n        sec = substr(left, RSTART + 1, 1)\n        printf \"%s|%s|%s\\n\", name, sec, desc\n      }\n    }\n  ' apropos-dump.txt | sort -t'|' -k1,1 -k2,2n\n} | column -t -s'|' &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Biểu thức <code>\\([158]\\)</code> chỉ khớp đúng một chữ số thuộc nhóm <code>1</code>, <code>5</code> hoặc <code>8</code>, nhờ đó loại bỏ các mục lời gọi hệ thống/thư viện C như <code>(2)</code> và <code>(3p)</code>. Dùng ký tự phân cách <code>|</code> thay vì khoảng trắng giúp giữ nguyên toàn bộ khoảng trắng bên trong cột mô tả <code>SUMMARY</code> khi đưa qua <code>column -t -s'|'</code>.</p><pre># Lọc đúng section 1, 5, 8, sắp xếp theo tên rồi số section, sau đó căn bảng bằng column\n{\n  printf 'COMMAND|SECTION|SUMMARY\\n'\n  awk -F' - ' '\n    {\n      left = $1\n      desc = $2\n      if (match(left, /\\([158]\\)/)) {\n        name = left\n        sub(/[ \\t]*\\(.*/, \"\", name)\n        sec = substr(left, RSTART + 1, 1)\n        printf \"%s|%s|%s\\n\", name, sec, desc\n      }\n    }\n  ' apropos-dump.txt | sort -t'|' -k1,1 -k2,2n\n} | column -t -s'|' &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 17.3 Searching for an option-like string",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "grep",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-17-3-hoc-lenh-moi-5-phut"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'step1 -v\\nstep2 -x\\nstep3 -- -x\\n' &gt; cmd.log\ngrep -- -x cmd.log</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'step1 -v\\nstep2 -x\\nstep3 -- -x\\n' &gt; cmd.log\ngrep -- -x cmd.log</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 17.3 Searching for an option-like string\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra kết quả gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nstep2 -x\nstep3 -- -x\n\nThe option terminator makes -x a search pattern. Both lines containing that text match.\n\nKý hiệu `--` không phải một phần của chuỗi tìm kiếm; nó chỉ báo cho `grep` biết danh sách cờ đã kết thúc để `-x` được hiểu là mẫu cần tìm. Vì vậy `grep` khớp mọi dòng có chứa `-x` (`step2 -x` và `step3 -- -x`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>step2 -x\nstep3 -- -x</pre><p>The option terminator makes -x a search pattern. Both lines containing that text match.</p>",
+      "solutionExplanationHtmlVi": "<pre>step2 -x\nstep3 -- -x</pre><p>Ký hiệu <code>--</code> không phải một phần của chuỗi tìm kiếm; nó chỉ báo cho <code>grep</code> biết danh sách cờ đã kết thúc để <code>-x</code> được hiểu là mẫu cần tìm. Vì vậy <code>grep</code> khớp mọi dòng có chứa <code>-x</code> (<code>step2 -x</code> và <code>step3 -- -x</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra kết quả gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>step1 -v\nstep2 -x\nstep3 -- -x</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>step2 -x\nstep3 -- -x</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>step3 -- -x</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>step2 -x</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The option terminator makes -x a search pattern. Both lines containing that text match.</p><p><i>VI: Ký hiệu <code>--</code> không phải một phần của chuỗi tìm kiếm; nó chỉ báo cho <code>grep</code> biết danh sách cờ đã kết thúc để <code>-x</code> được hiểu là mẫu cần tìm. Vì vậy <code>grep</code> khớp mọi dòng có chứa <code>-x</code> (<code>step2 -x</code> và <code>step3 -- -x</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 17.3 Write bai.sh to diff two service snapshots and print an aligned report",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "bash",
+        "cat",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-17-3-hoc-lenh-moi-5-phut"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The order-service ops team needs a reusable script for each release to compare two service snapshot files (often unsorted, possibly containing blank lines, duplicates, and filenames with spaces).<br><br>Write an executable bash script <code>bai.sh</code> (with <code>#!/usr/bin/env bash</code>, <code>set -euo pipefail</code>, and <code>chmod +x bai.sh</code>) taking exactly 2 arguments:</p><pre>./bai.sh &lt;old_file&gt; &lt;new_file&gt;</pre><p>Requirements:<br>1. <b>Input validation</b>: if the argument count is not 2, or either file does not exist / is not a readable regular file, print an error message to <code>stderr</code> (<code>&gt;&amp;2</code>) and exit non-zero.<br>2. <b>Safe normalization</b>: do not modify source files; strip blank/whitespace-only lines, deduplicate, and sort ascending. If you create temp files, place them in the current directory (not <code>/tmp</code>) and remove them via <code>trap</code>.<br>3. <b>Diff with <code>comm</code> and align with <code>column</code></b>: print an aligned 2-column table (<code>STATUS</code> and <code>ITEM</code>) to <code>stdout</code>:<br>   - The first line is always the header <code>STATUS</code> and <code>ITEM</code>.<br>   - Then print <code>REMOVED</code> (only in <code>&lt;old_file&gt;</code>), <code>ADDED</code> (only in <code>&lt;new_file&gt;</code>), and <code>UNCHANGED</code> (in both), sorted ascending within each group.<br>   - If both input files are empty, still exit <code>0</code> and print only the header row.<br>4. Run <code>./bai.sh orders-v1.txt orders-v2.txt &gt; ket-qua.txt</code> to save the sample report.<br><br>Example output of <code>bai.sh</code>:</p><pre>STATUS     ITEM\nREMOVED    inventory\nREMOVED    redis\nADDED      search\nADDED      shipping\nUNCHANGED  nginx\nUNCHANGED  payment</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đội vận hành hệ thống đơn hàng cần một công cụ dùng lại được cho mỗi đợt nâng cấp để so sánh nhanh hai tệp ảnh chụp danh sách dịch vụ (thường chưa sắp xếp, có thể chứa dòng trống, dòng trùng, và tên tệp đôi khi có dấu cách).<br><br>Hãy viết script <code>bai.sh</code> (có shebang <code>#!/usr/bin/env bash</code>, bật <code>set -euo pipefail</code>, cấp quyền thực thi <code>chmod +x bai.sh</code>) nhận đúng 2 tham số:</p><pre>./bai.sh &lt;file_cu&gt; &lt;file_moi&gt;</pre><p>Yêu cầu chi tiết:<br>1. <b>Kiểm tra đầu vào</b>: nếu không truyền đúng 2 tham số, hoặc một trong hai tệp không tồn tại / không phải tệp thường đọc được, in một thông báo lỗi ra <code>stderr</code> (<code>&gt;&amp;2</code>) và thoát với mã khác <code>0</code>.<br>2. <b>Chuẩn hoá an toàn</b>: không sửa tệp gốc; bỏ các dòng trống (rỗng hoặc chỉ có khoảng trắng), sắp xếp tăng dần và loại dòng trùng. Nếu dùng tệp tạm, tạo trong thư mục hiện tại (không dùng <code>/tmp</code>) và dọn sạch bằng <code>trap</code>.<br>3. <b>So sánh bằng <code>comm</code> và căn bảng bằng <code>column</code></b>: in ra <code>stdout</code> bảng 2 cột <code>STATUS</code> và <code>ITEM</code> đã căn thẳng hàng:<br>   - Dòng đầu tiên luôn là tiêu đề <code>STATUS</code> và <code>ITEM</code>.<br>   - Tiếp theo lần lượt in các dòng <code>REMOVED</code> (chỉ có ở <code>&lt;file_cu&gt;</code>), <code>ADDED</code> (chỉ có ở <code>&lt;file_moi&gt;</code>), rồi <code>UNCHANGED</code> (có ở cả hai tệp), mỗi nhóm sắp xếp tăng dần.<br>   - Nếu cả hai tệp đều rỗng, vẫn thoát <code>0</code> và chỉ in dòng tiêu đề.<br>4. Chạy <code>./bai.sh orders-v1.txt orders-v2.txt &gt; ket-qua.txt</code> để lưu báo cáo mẫu cho cặp tệp có sẵn.<br><br>Ví dụ đầu ra của <code>bai.sh</code>:</p><pre>STATUS     ITEM\nREMOVED    inventory\nREMOVED    redis\nADDED      search\nADDED      shipping\nUNCHANGED  nginx\nUNCHANGED  payment</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Normalize and deduplicate the two input lists.|||Đặt ngoặc kép quanh mọi biến (`\"$old_file\"`, `\"$new_file\"`) để không vỡ khi tên tệp có dấu cách; dùng `awk 'NF { print }' \"$f\" | sort -u` thay vì `grep -v '^$'` để không bị thoát mã lỗi 1 khi gặp tệp rỗng dưới chế độ `set -euo pipefail`.",
+        "Use temporary files with cleanup and combine three comm results.|||Tạo 2 tệp tạm trong thư mục hiện tại bằng `mktemp ./snap_old.XXXXXX` và đặt `trap 'rm -f \"$tmp_old\" \"$tmp_new\"' EXIT`, sau đó ghép đầu ra của `comm -23`, `comm -13`, `comm -12` rồi đẩy qua `column -t -s,`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-173-write-baish-to-diff-two-service-sna.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > orders-v1.txt\nredis\npayment\n\nnginx\nredis\ninventory\nEOF\n\ncat <<'EOF' > orders-v2.txt\nnginx\nshipping\npayment\npayment\n\nsearch\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-173-write-baish-to-diff-two-service-sna.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nwork=\".kiem_work_$$\"\nmkdir -p \"$work\"\ntrap 'rm -rf \"$work\"' EXIT\n\nif [ ! -f bai.sh ]; then\n  echo \"Chưa thấy tệp bai.sh.\"\n  exit 1\nfi\n\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (cần chmod +x bai.sh).\"\n  exit 1\nfi\n\ncheck_table() {\n  out_file=\"$1\"\n  exp_file=\"$2\"\n  label=\"$3\"\n\n  if [ ! -s \"$out_file\" ]; then\n    echo \"Kết quả rỗng ở trường hợp kiểm thử: $label.\"\n    return 1\n  fi\n\n  awk '\n    NR == FNR {\n      es[NR] = $1\n      ei[NR] = $2\n      en = NR\n      next\n    }\n    {\n      an = FNR\n      if (NF != 2) {\n        bad_nf = 1\n      }\n      match($0, /^[^ \\t]+[ \\t]+/)\n      c2 = RLENGTH + 1\n      if (FNR == 1) {\n        p2 = c2\n      } else if (c2 != p2) {\n        bad_align = 1\n      }\n      if ($1 != es[FNR] || $2 != ei[FNR]) {\n        bad_val = 1\n      }\n    }\n    END {\n      if (an != en) {\n        printf \"Số dòng kết quả không đúng ở trường hợp kiểm thử: %s.\\n\", lbl\n        exit 1\n      }\n      if (bad_nf || bad_align) {\n        printf \"Bảng kết quả chưa căn thẳng 2 cột ở trường hợp kiểm thử: %s.\\n\", lbl\n        exit 1\n      }\n      if (bad_val) {\n        printf \"Nội dung hoặc thứ tự các nhóm REMOVED/ADDED/UNCHANGED chưa đúng ở trường hợp kiểm thử: %s.\\n\", lbl\n        exit 1\n      }\n    }\n  ' lbl=\"$label\" \"$exp_file\" \"$out_file\"\n}\n\ncat <<'EOF' > \"$work/exp1.txt\"\nSTATUS ITEM\nREMOVED inventory\nREMOVED redis\nADDED search\nADDED shipping\nUNCHANGED nginx\nUNCHANGED payment\nEOF\n\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt từ lần chạy mẫu với orders-v1.txt và orders-v2.txt.\"\n  err=1\nelse\n  check_table ket-qua.txt \"$work/exp1.txt\" \"ket-qua.txt\" || err=1\nfi\n\nif ./bai.sh orders-v1.txt orders-v2.txt > \"$work/out1.txt\" 2> \"$work/err1.txt\"; then\n  check_table \"$work/out1.txt\" \"$work/exp1.txt\" \"bộ dữ liệu chuẩn\" || err=1\nelse\n  echo \"Script bai.sh thoát lỗi khi chạy với bộ dữ liệu chuẩn.\"\n  err=1\nfi\n\nprintf 'beta\\n\\nalpha\\nbeta\\n' > \"$work/old list.txt\"\nprintf 'gamma\\nbeta\\n' > \"$work/new list.txt\"\ncat <<'EOF' > \"$work/exp2.txt\"\nSTATUS ITEM\nREMOVED alpha\nADDED gamma\nUNCHANGED beta\nEOF\n\nif ./bai.sh \"$work/old list.txt\" \"$work/new list.txt\" > \"$work/out2.txt\" 2> \"$work/err2.txt\"; then\n  check_table \"$work/out2.txt\" \"$work/exp2.txt\" \"tên tệp có dấu cách\" || err=1\nelse\n  echo \"Script bai.sh bị lỗi khi tên tệp chứa dấu cách.\"\n  err=1\nfi\n\n: > \"$work/empty.txt\"\nprintf 'api\\n' > \"$work/one.txt\"\ncat <<'EOF' > \"$work/exp3a.txt\"\nSTATUS ITEM\nADDED api\nEOF\ncat <<'EOF' > \"$work/exp3b.txt\"\nSTATUS ITEM\nEOF\n\nif ./bai.sh \"$work/empty.txt\" \"$work/one.txt\" > \"$work/out3a.txt\" 2> \"$work/err3a.txt\"; then\n  check_table \"$work/out3a.txt\" \"$work/exp3a.txt\" \"một tệp rỗng\" || err=1\nelse\n  echo \"Script bai.sh thoát lỗi khi một trong hai tệp đầu vào rỗng.\"\n  err=1\nfi\n\nif ./bai.sh \"$work/empty.txt\" \"$work/empty.txt\" > \"$work/out3b.txt\" 2> \"$work/err3b.txt\"; then\n  check_table \"$work/out3b.txt\" \"$work/exp3b.txt\" \"cả hai tệp rỗng\" || err=1\nelse\n  echo \"Script bai.sh thoát lỗi khi cả hai tệp đầu vào đều rỗng.\"\n  err=1\nfi\n\nif ./bai.sh orders-v1.txt > \"$work/out4a.txt\" 2> \"$work/err4a.txt\"; then\n  echo \"Script bai.sh phải thoát khác 0 khi thiếu tham số.\"\n  err=1\nelif [ ! -s \"$work/err4a.txt\" ]; then\n  echo \"Script bai.sh cần in thông báo lỗi ra stderr khi thiếu tham số.\"\n  err=1\nfi\n\nif ./bai.sh \"$work/khong-ton-tai.txt\" orders-v2.txt > \"$work/out4b.txt\" 2> \"$work/err4b.txt\"; then\n  echo \"Script bai.sh phải thoát khác 0 khi tệp đầu vào không tồn tại.\"\n  err=1\nelif [ ! -s \"$work/err4b.txt\" ]; then\n  echo \"Script bai.sh cần in thông báo lỗi ra stderr khi tệp đầu vào không tồn tại.\"\n  err=1\nfi\n\nif [ \"$(head -n 1 orders-v1.txt)\" != \"redis\" ] || [ \"$(head -n 1 orders-v2.txt)\" != \"nginx\" ]; then\n  echo \"Không được sửa nội dung của orders-v1.txt và orders-v2.txt.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Viết script bai.sh an toàn cho cả macOS (bash 3.2/BSD) và Linux (bash 5/GNU)\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ]; then\n  echo \"Cach dung: $0 <file_cu> <file_moi>\" >&2\n  exit 1\nfi\n\nold_file=\"$1\"\nnew_file=\"$2\"\n\nif [ ! -f \"$old_file\" ] || [ ! -r \"$old_file\" ]; then\n  echo \"Khong doc duoc tep: $old_file\" >&2\n  exit 1\nfi\n\nif [ ! -f \"$new_file\" ] || [ ! -r \"$new_file\" ]; then\n  echo \"Khong doc duoc tep: $new_file\" >&2\n  exit 1\nfi\n\n# Tạo tệp tạm trong thư mục hiện tại và tự dọn sạch khi thoát\ntmp_old=\"$(mktemp ./snap_old.XXXXXX)\"\ntmp_new=\"$(mktemp ./snap_new.XXXXXX)\"\ntrap 'rm -f \"$tmp_old\" \"$tmp_new\"' EXIT\n\n# Bỏ dòng trống (awk luôn thoát 0 kể cả tệp rỗng), loại trùng và sắp xếp\nawk 'NF { print }' \"$old_file\" | sort -u > \"$tmp_old\"\nawk 'NF { print }' \"$new_file\" | sort -u > \"$tmp_new\"\n\n# So sánh bằng comm rồi căn cột bằng column\n{\n  printf 'STATUS,ITEM\\n'\n  comm -23 \"$tmp_old\" \"$tmp_new\" | awk '{ printf \"REMOVED,%s\\n\", $0 }'\n  comm -13 \"$tmp_old\" \"$tmp_new\" | awk '{ printf \"ADDED,%s\\n\", $0 }'\n  comm -12 \"$tmp_old\" \"$tmp_new\" | awk '{ printf \"UNCHANGED,%s\\n\", $0 }'\n} | column -t -s,\nEOF\nchmod +x bai.sh\n./bai.sh orders-v1.txt orders-v2.txt > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Sorting prepares both sets for comparison. The labels distinguish changes from shared entries and the formatter aligns the result.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ]; then\n  echo \"Cach dung: $0 &lt;file_cu&gt; &lt;file_moi&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nold_file=\"$1\"\nnew_file=\"$2\"\n\nif [ ! -f \"$old_file\" ] || [ ! -r \"$old_file\" ]; then\n  echo \"Khong doc duoc tep: $old_file\" &gt;&amp;2\n  exit 1\nfi\n\nif [ ! -f \"$new_file\" ] || [ ! -r \"$new_file\" ]; then\n  echo \"Khong doc duoc tep: $new_file\" &gt;&amp;2\n  exit 1\nfi\n\ntmp_old=\"$(mktemp ./snap_old.XXXXXX)\"\ntmp_new=\"$(mktemp ./snap_new.XXXXXX)\"\ntrap 'rm -f \"$tmp_old\" \"$tmp_new\"' EXIT\n\nawk 'NF { print }' \"$old_file\" | sort -u &gt; \"$tmp_old\"\nawk 'NF { print }' \"$new_file\" | sort -u &gt; \"$tmp_new\"\n\n{\n  printf 'STATUS,ITEM\\n'\n  comm -23 \"$tmp_old\" \"$tmp_new\" | awk '{ printf \"REMOVED,%s\\n\", $0 }'\n  comm -13 \"$tmp_old\" \"$tmp_new\" | awk '{ printf \"ADDED,%s\\n\", $0 }'\n  comm -12 \"$tmp_old\" \"$tmp_new\" | awk '{ printf \"UNCHANGED,%s\\n\", $0 }'\n} | column -t -s,\nEOF\nchmod +x bai.sh\n./bai.sh orders-v1.txt orders-v2.txt &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Script kiểm tra đủ tham số và quyền đọc tệp trước khi chạy, trích dẫn mọi biến đường dẫn (<code>\"$old_file\"</code>, <code>\"$new_file\"</code>) để chịu được tên tệp chứa dấu cách, và dùng <code>awk 'NF { print }'</code> thay vì <code>grep -v '^$'</code> để không làm vỡ <code>set -euo pipefail</code> khi gặp tệp rỗng. Tệp tạm được tạo trong thư mục hiện tại và luôn được thu dọn qua <code>trap</code>, còn <code>comm</code> kết hợp <code>column -t -s,</code> xuất bảng gọn gàng giống nhau trên cả Mac và Linux.</p><pre># Viết script bai.sh an toàn cho cả macOS (bash 3.2/BSD) và Linux (bash 5/GNU)\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ]; then\n  echo \"Cach dung: $0 &lt;file_cu&gt; &lt;file_moi&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nold_file=\"$1\"\nnew_file=\"$2\"\n\nif [ ! -f \"$old_file\" ] || [ ! -r \"$old_file\" ]; then\n  echo \"Khong doc duoc tep: $old_file\" &gt;&amp;2\n  exit 1\nfi\n\nif [ ! -f \"$new_file\" ] || [ ! -r \"$new_file\" ]; then\n  echo \"Khong doc duoc tep: $new_file\" &gt;&amp;2\n  exit 1\nfi\n\n# Tạo tệp tạm trong thư mục hiện tại và tự dọn sạch khi thoát\ntmp_old=\"$(mktemp ./snap_old.XXXXXX)\"\ntmp_new=\"$(mktemp ./snap_new.XXXXXX)\"\ntrap 'rm -f \"$tmp_old\" \"$tmp_new\"' EXIT\n\n# Bỏ dòng trống (awk luôn thoát 0 kể cả tệp rỗng), loại trùng và sắp xếp\nawk 'NF { print }' \"$old_file\" | sort -u &gt; \"$tmp_old\"\nawk 'NF { print }' \"$new_file\" | sort -u &gt; \"$tmp_new\"\n\n# So sánh bằng comm rồi căn cột bằng column\n{\n  printf 'STATUS,ITEM\\n'\n  comm -23 \"$tmp_old\" \"$tmp_new\" | awk '{ printf \"REMOVED,%s\\n\", $0 }'\n  comm -13 \"$tmp_old\" \"$tmp_new\" | awk '{ printf \"ADDED,%s\\n\", $0 }'\n  comm -12 \"$tmp_old\" \"$tmp_new\" | awk '{ printf \"UNCHANGED,%s\\n\", $0 }'\n} | column -t -s,\nEOF\nchmod +x bai.sh\n./bai.sh orders-v1.txt orders-v2.txt &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

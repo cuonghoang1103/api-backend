@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-4-4-nguoi-dung-nhom-sudo",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-4-4-nguoi-dung-nhom-sudo"
+  },
+  "exercises": [
+    {
+      "title": "Linux 4.4 Accounts with UID zero",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-4-4-nguoi-dung-nhom-sudo"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'root:x:0:0:root:/root:/bin/bash\\nops:x:1001:0:Ops:/home/ops:/bin/bash\\nbackdoor:x:0:1002::/root:/bin/sh\\n' | awk -F: '$3 == 0 {print $1}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'root:x:0:0:root:/root:/bin/bash\\nops:x:1001:0:Ops:/home/ops:/bin/bash\\nbackdoor:x:0:1002::/root:/bin/sh\\n' | awk -F: '$3 == 0 {print $1}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 4.4 Accounts with UID zero\n\nAnswer in the answer panel (no code needed).\n\n1. The following command filters accounts with UID 0 from /etc/passwd-like data. What will it print?Đoạn lệnh sau lọc các tài khoản có UID bằng 0 từ dữ liệu giống /etc/passwd. Nó sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nroot\nbackdoor\n\nThe third field is the UID. Both matching accounts have UID zero, regardless of their GIDs.\n\nTrong định dạng `/etc/passwd` ngăn cách bằng dấu `:`, `$3` là **UID** (trường thứ 3) còn `$4` là **GID** (trường thứ 4). Cả `root` (`0:0`) và `backdoor` (`0:1002`) đều có `$3 == 0` nên đều được in ra — dù tên không phải `root` và GID khác 0. Tài khoản `ops` có UID `1001` và chỉ có GID bằng `0` nên không khớp.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>root\nbackdoor</pre><p>The third field is the UID. Both matching accounts have UID zero, regardless of their GIDs.</p>",
+      "solutionExplanationHtmlVi": "<pre>root\nbackdoor</pre><p>Trong định dạng <code>/etc/passwd</code> ngăn cách bằng dấu <code>:</code>, <code>$3</code> là <b>UID</b> (trường thứ 3) còn <code>$4</code> là <b>GID</b> (trường thứ 4). Cả <code>root</code> (<code>0:0</code>) và <code>backdoor</code> (<code>0:1002</code>) đều có <code>$3 == 0</code> nên đều được in ra — dù tên không phải <code>root</code> và GID khác 0. Tài khoản <code>ops</code> có UID <code>1001</code> và chỉ có GID bằng <code>0</code> nên không khớp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The following command filters accounts with UID 0 from <code>/etc/passwd</code>-like data. What will it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau lọc các tài khoản có UID bằng 0 từ dữ liệu giống <code>/etc/passwd</code>. Nó sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>root\nbackdoor</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>root\nops</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>root</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>root\nops\nbackdoor</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The third field is the UID. Both matching accounts have UID zero, regardless of their GIDs.</p><p><i>VI: Trong định dạng <code>/etc/passwd</code> ngăn cách bằng dấu <code>:</code>, <code>$3</code> là <b>UID</b> (trường thứ 3) còn <code>$4</code> là <b>GID</b> (trường thứ 4). Cả <code>root</code> (<code>0:0</code>) và <code>backdoor</code> (<code>0:1002</code>) đều có <code>$3 == 0</code> nên đều được in ra — dù tên không phải <code>root</code> và GID khác 0. Tài khoản <code>ops</code> có UID <code>1001</code> và chỉ có GID bằng <code>0</code> nên không khớp.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 4.4 Find all accounts with UID 0",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "positional arguments",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-4-4-nguoi-dung-nhom-sudo"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A copy of <code>/etc/passwd</code> from a web server suspected of being compromised has been placed at <code>etc/passwd</code> in the current directory.<br><br>On Linux, <b>UID 0 is root</b>, regardless of the username. Run a single command to filter <b>all lines</b> in <code>etc/passwd</code> whose <b>UID (field 3) is <code>0</code></b>, and write them to <code>ket-qua.txt</code>.<br><br>Example format of a line in <code>ket-qua.txt</code> (keep the original lines from <code>etc/passwd</code>):</p><pre>root:x:0:0:root:/root:/bin/bash</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Một máy chủ web nghi bị xâm nhập đã được sao chép tệp <code>/etc/passwd</code> về thành <code>etc/passwd</code> trong thư mục hiện tại.<br><br>Trên Linux, <b>UID 0 mới là root</b>, bất kể tên đăng nhập là gì. Hãy dùng một lệnh lọc ra <b>toàn bộ các dòng</b> trong <code>etc/passwd</code> có <b>UID (trường thứ 3) bằng <code>0</code></b> và ghi vào <code>ket-qua.txt</code>.<br><br>Ví dụ định dạng mỗi dòng trong <code>ket-qua.txt</code> (giữ nguyên dòng gốc từ <code>etc/passwd</code>):</p><pre>root:x:0:0:root:/root:/bin/bash</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "The colon-separated UID is field three.|||Tệp `etc/passwd` ngăn cách 7 trường bằng dấu hai chấm (`:`). UID nằm ở trường thứ 3 (`$3`), còn trường thứ 4 (`$4`) là GID nhóm chính.",
+        "Use awk -F: with $3 == 0.|||Dùng `awk -F:` với điều kiện `$3 == 0` trên `etc/passwd`, rồi chuyển hướng đầu ra bằng `> ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-44-find-all-accounts-with-uid-0.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p etc\ncat << 'EOF' > etc/passwd\nroot:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\nops:x:1001:0:Ops support:/home/ops:/bin/bash\nmaint:x:0:0:Maintenance:/root:/bin/bash\nbackup:x:1002:1002:Backup 0:/home/backup:/usr/sbin/nologin\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-44-find-all-accounts-with-uid-0.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -eq 0 ]; then\n  echo \"Tệp ket-qua.txt đang trống.\"\n  exit 1\nfi\n\nif grep -q '^ops:' ket-qua.txt; then\n  echo \"Có dòng không phải UID 0 bị lẫn vào (cẩn thận nhầm trường GID thứ 4 với UID thứ 3).\"\n  exit 1\nfi\n\nif [ \"$so_dong\" -ne 2 ]; then\n  echo \"Số dòng trong ket-qua.txt chưa đúng với số tài khoản có UID 0.\"\n  exit 1\nfi\n\nchuan=$(printf 'maint:x:0:0:Maintenance:/root:/bin/bash\\nroot:x:0:0:root:/root:/bin/bash\\n')\nthuc_te=$(LC_ALL=C sort ket-qua.txt)\nif [ \"$thuc_te\" != \"$chuan\" ]; then\n  echo \"Nội dung trong ket-qua.txt chưa khớp hoàn toàn với các dòng UID 0 trong etc/passwd.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc đúng các dòng có trường thứ 3 (UID) bằng 0 trong etc/passwd\nawk -F: '$3 == 0' etc/passwd > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Root privileges follow the numeric UID, regardless of the login name.</p><pre>awk -F: '$3 == 0' etc/passwd &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Hệ thống Linux kiểm tra quyền bằng con số UID (trường 3), không kiểm tra theo tên <code>root</code>. Lệnh <code>awk -F: '$3 == 0' etc/passwd</code> tách đúng 7 trường theo dấu <code>:</code> và chỉ in dòng có UID bằng 0 (<code>root</code> và tài khoản lạc chỗ <code>maint</code>).<br><br>Lỗi hay gặp là dùng <code>grep ':0:'</code>: chuỗi <code>:0:</code> khớp cả trường GID thứ 4 của tài khoản <code>ops</code> (<code>1001:0</code>), khiến kết quả bị thừa.</p><pre># Lọc đúng các dòng có trường thứ 3 (UID) bằng 0 trong etc/passwd\nawk -F: '$3 == 0' etc/passwd &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.4 System account shells",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-4-4-nguoi-dung-nhom-sudo"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'www-data:x:33:33::/var/www:/usr/sbin/nologin\\npostgres:x:114:119::/var/lib/postgresql:/bin/bash\\nan:x:1000:1000::/home/an:/bin/bash\\ndeploy:x:1001:1001::/home/deploy:/bin/bash\\n' | awk -F: '$3 &lt; 1000 {print $1, $7}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'www-data:x:33:33::/var/www:/usr/sbin/nologin\\npostgres:x:114:119::/var/lib/postgresql:/bin/bash\\nan:x:1000:1000::/home/an:/bin/bash\\ndeploy:x:1001:1001::/home/deploy:/bin/bash\\n' | awk -F: '$3 &lt; 1000 {print $1, $7}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 4.4 System account shells\n\nAnswer in the answer panel (no code needed).\n\n1. The following command filters system accounts (UID < 1000) from /etc/passwd-like data. What will it print?Đoạn lệnh sau lọc tài khoản hệ thống (UID < 1000) từ dữ liệu giống /etc/passwd. Nó sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nwww-data /usr/sbin/nologin\npostgres /bin/bash\n\nThe condition selects UIDs below 1000. The seventh field supplies the login shell.\n\nĐiều kiện `$3 < 1000` giữ lại `www-data` (UID `33`) và `postgres` (UID `114`), bỏ qua `an` (UID `1000`, không nhỏ hơn 1000) và `deploy` (UID `1001`). Dù `postgres` có shell `/bin/bash`, nó vẫn là tài khoản hệ thống vì UID dưới 1000. Ngoài ra, `-F:` chỉ đổi dấu phân cách **đầu vào**, nên `{print $1, $7}` vẫn in dấu cách giữa hai cột.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>www-data /usr/sbin/nologin\npostgres /bin/bash</pre><p>The condition selects UIDs below 1000. The seventh field supplies the login shell.</p>",
+      "solutionExplanationHtmlVi": "<pre>www-data /usr/sbin/nologin\npostgres /bin/bash</pre><p>Điều kiện <code>$3 &lt; 1000</code> giữ lại <code>www-data</code> (UID <code>33</code>) và <code>postgres</code> (UID <code>114</code>), bỏ qua <code>an</code> (UID <code>1000</code>, không nhỏ hơn 1000) và <code>deploy</code> (UID <code>1001</code>). Dù <code>postgres</code> có shell <code>/bin/bash</code>, nó vẫn là tài khoản hệ thống vì UID dưới 1000. Ngoài ra, <code>-F:</code> chỉ đổi dấu phân cách <b>đầu vào</b>, nên <code>{print $1, $7}</code> vẫn in dấu cách giữa hai cột.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The following command filters system accounts (<code>UID &lt; 1000</code>) from <code>/etc/passwd</code>-like data. What will it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau lọc tài khoản hệ thống (<code>UID &lt; 1000</code>) từ dữ liệu giống <code>/etc/passwd</code>. Nó sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>www-data:/usr/sbin/nologin\npostgres:/bin/bash</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>www-data /usr/sbin/nologin\npostgres /bin/bash\nan /bin/bash</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>www-data /usr/sbin/nologin</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>www-data /usr/sbin/nologin\npostgres /bin/bash</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The condition selects UIDs below 1000. The seventh field supplies the login shell.</p><p><i>VI: Điều kiện <code>$3 &lt; 1000</code> giữ lại <code>www-data</code> (UID <code>33</code>) và <code>postgres</code> (UID <code>114</code>), bỏ qua <code>an</code> (UID <code>1000</code>, không nhỏ hơn 1000) và <code>deploy</code> (UID <code>1001</code>). Dù <code>postgres</code> có shell <code>/bin/bash</code>, nó vẫn là tài khoản hệ thống vì UID dưới 1000. Ngoài ra, <code>-F:</code> chỉ đổi dấu phân cách <b>đầu vào</b>, nên <code>{print $1, $7}</code> vẫn in dấu cách giữa hai cột.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 4.4 List human user accounts",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "positional arguments",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-4-4-nguoi-dung-nhom-sudo"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> project team wants to audit human user accounts on their shared server using the local copy <code>etc/passwd</code> in the current directory.<br><br>On Linux (Ubuntu/Debian), system accounts have UIDs below <code>1000</code>, while human accounts start at <b>UID <code>1000</code> and above</b> (<code>&gt;= 1000</code>).<br><br>Run a single command to filter accounts with <code>UID &gt;= 1000</code> in <code>etc/passwd</code>, print 3 space-separated columns — <b>username</b>, <b>UID</b>, and <b>login shell</b> — and write the result to <code>ket-qua.txt</code>.<br><br>Example format of a line in <code>ket-qua.txt</code>:</p><pre>an 1000 /bin/bash</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm đồ án <b>LabFlow</b> muốn kiểm kê các tài khoản người dùng thật (human accounts) trên máy chủ nhóm từ bản sao <code>etc/passwd</code> trong thư mục hiện tại.<br><br>Trên Linux (Ubuntu/Debian), tài khoản hệ thống có UID dưới <code>1000</code>, còn tài khoản con người bắt đầu từ <b>UID <code>1000</code> trở lên</b> (<code>&gt;= 1000</code>).<br><br>Hãy dùng một lệnh lọc các tài khoản có <code>UID &gt;= 1000</code> trong <code>etc/passwd</code>, in ra 3 cột gồm <b>tên đăng nhập</b>, <b>UID</b> và <b>shell đăng nhập</b> cách nhau bằng một dấu cách, rồi ghi vào <code>ket-qua.txt</code>.<br><br>Ví dụ định dạng mỗi dòng trong <code>ket-qua.txt</code>:</p><pre>an 1000 /bin/bash</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Look at fields one, three and seven.|||Trong `etc/passwd`, tên đăng nhập là `$1`, UID là `$3`, còn shell đăng nhập là `$7`.",
+        "Select UID values of at least 1000 and print those fields.|||Dùng `awk -F:` với điều kiện `$3 >= 1000` và khối lệnh `{print $1, $3, $7}`, sau đó chuyển hướng vào `ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-44-list-human-user-accounts.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p etc\ncat << 'EOF' > etc/passwd\nroot:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\npostgres:x:114:119:PostgreSQL:/var/lib/postgresql:/bin/bash\nlabflow-api:x:999:999:LabFlow API:/srv/labflow:/usr/sbin/nologin\nan:x:1000:1000:An Nguyen:/home/an:/bin/bash\nbinh:x:1001:1001:Binh Tran:/home/binh:/bin/bash\ndeploy:x:1002:1002:Deploy user:/home/deploy:/bin/bash\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-44-list-human-user-accounts.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -eq 0 ]; then\n  echo \"Tệp ket-qua.txt đang trống.\"\n  exit 1\nfi\n\nif grep -Eq '^(root|daemon|www-data|postgres|labflow-api) ' ket-qua.txt; then\n  echo \"Có tài khoản hệ thống (UID dưới 1000) bị lẫn vào kết quả.\"\n  exit 1\nfi\n\nif ! grep -qx 'an 1000 /bin/bash' ket-qua.txt; then\n  echo \"Thiếu tài khoản người dùng đầu tiên (nhớ kiểm tra mốc UID từ 1000 trở lên).\"\n  exit 1\nfi\n\nif [ \"$so_dong\" -ne 3 ]; then\n  echo \"Số dòng trong ket-qua.txt chưa đúng với số tài khoản có UID từ 1000 trở lên.\"\n  exit 1\nfi\n\nchuan=$(printf 'an 1000 /bin/bash\\nbinh 1001 /bin/bash\\ndeploy 1002 /bin/bash\\n')\nthuc_te=$(LC_ALL=C sort ket-qua.txt)\nif [ \"$thuc_te\" != \"$chuan\" ]; then\n  echo \"Định dạng hoặc nội dung trong ket-qua.txt chưa đúng (cần tên, UID và shell cách nhau bằng dấu cách).\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc tài khoản con người (UID >= 1000) và in tên, UID, shell\nawk -F: '$3 >= 1000 {print $1, $3, $7}' etc/passwd > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The threshold is a convention for this dataset. A UID alone cannot prove that an account belongs to a person.</p><pre>awk -F: '$3 &gt;= 1000 {print $1, $3, $7}' etc/passwd &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trên Linux (Ubuntu/Debian), người dùng thật đầu tiên thường mang UID <code>1000</code>, nên điều kiện đúng phải là <code>$3 &gt;= 1000</code>. Khi in <code>{print $1, $3, $7}</code>, <code>awk</code> tự chèn một dấu cách giữa các cột.<br><br>Hai lỗi rất hay gặp là viết nhầm <code>$3 &gt; 1000</code> (bỏ sót tài khoản UID <code>1000</code>) hoặc lọc theo <code>grep '/bin/bash'</code> (dính cả tài khoản hệ thống như <code>root</code> và <code>postgres</code> vì chúng cũng dùng <code>/bin/bash</code>).</p><pre># Lọc tài khoản con người (UID &gt;= 1000) và in tên, UID, shell\nawk -F: '$3 &gt;= 1000 {print $1, $3, $7}' etc/passwd &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.4 Exact group membership",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-4-4-nguoi-dung-nhom-sudo"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'deploy:x:1001:\\ndevelopers:x:1002:an,deploy\\ndeploy-bot:x:1010:deploy-bot\\ndocker:x:999:deploy,binh\\n' | awk -F: '$4 ~ /(^|,)deploy(,|$)/ {print $1}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'deploy:x:1001:\\ndevelopers:x:1002:an,deploy\\ndeploy-bot:x:1010:deploy-bot\\ndocker:x:999:deploy,binh\\n' | awk -F: '$4 ~ /(^|,)deploy(,|$)/ {print $1}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 4.4 Exact group membership\n\nAnswer in the answer panel (no code needed).\n\n1. The following command searches /etc/group-like data for groups listing deploy as a secondary member. What will it print?Đoạn lệnh sau tìm các nhóm trong dữ liệu giống /etc/group có thành viên phụ là deploy. Nó sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\ndevelopers\ndocker\n\nThe comma boundaries match deploy as a whole member name and exclude deploy-bot.\n\nBiểu thức kiểm tra trường thứ 4 (`$4`, danh sách thành viên phụ). Nhóm chính `deploy:x:1001:` có `$4` rỗng nên không khớp (nhóm chính nằm trong `/etc/passwd`, không liệt kê ở đây). Dòng `deploy-bot` cũng không khớp vì sau `deploy` là `-` chứ không phải dấu phẩy hay hết dòng. Chỉ `developers` và `docker` khớp.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>developers\ndocker</pre><p>The comma boundaries match deploy as a whole member name and exclude deploy-bot.</p>",
+      "solutionExplanationHtmlVi": "<pre>developers\ndocker</pre><p>Biểu thức kiểm tra trường thứ 4 (<code>$4</code>, danh sách thành viên phụ). Nhóm chính <code>deploy:x:1001:</code> có <code>$4</code> rỗng nên không khớp (nhóm chính nằm trong <code>/etc/passwd</code>, không liệt kê ở đây). Dòng <code>deploy-bot</code> cũng không khớp vì sau <code>deploy</code> là <code>-</code> chứ không phải dấu phẩy hay hết dòng. Chỉ <code>developers</code> và <code>docker</code> khớp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The following command searches <code>/etc/group</code>-like data for groups listing <code>deploy</code> as a secondary member. What will it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau tìm các nhóm trong dữ liệu giống <code>/etc/group</code> có thành viên phụ là <code>deploy</code>. Nó sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>developers\ndocker</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>developers\ndeploy-bot\ndocker</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>deploy\ndevelopers\ndocker</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>deploy\ndevelopers\ndeploy-bot\ndocker</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The comma boundaries match deploy as a whole member name and exclude deploy-bot.</p><p><i>VI: Biểu thức kiểm tra trường thứ 4 (<code>$4</code>, danh sách thành viên phụ). Nhóm chính <code>deploy:x:1001:</code> có <code>$4</code> rỗng nên không khớp (nhóm chính nằm trong <code>/etc/passwd</code>, không liệt kê ở đây). Dòng <code>deploy-bot</code> cũng không khớp vì sau <code>deploy</code> là <code>-</code> chứ không phải dấu phẩy hay hết dòng. Chỉ <code>developers</code> và <code>docker</code> khớp.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 4.4 Find all primary and secondary groups for an account",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "positional arguments",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-4-4-nguoi-dung-nhom-sudo"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On the photo storage server, the <code>deploy</code> account hit a permission error when reading files. Copies of <code>etc/passwd</code> and <code>etc/group</code> are in the current directory.<br><br>Remember that a user's <b>primary group</b> is stored as a GID in field 4 of <code>etc/passwd</code> and does <b>not</b> appear in the member list in <code>etc/group</code>, while <b>secondary groups</b> live in field 4 of <code>etc/group</code>.<br><br>Find <b>all group names</b> that <code>deploy</code> belongs to (both primary and secondary), sorted alphabetically with no duplicates, one group name per line, and write them to <code>ket-qua.txt</code>.<br><br>Example format of <code>ket-qua.txt</code>:</p><pre>group-a\ngroup-b</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên máy chủ lưu thư mục ảnh, tài khoản <code>deploy</code> gặp lỗi quyền đọc tệp. Bạn có bản sao hai tệp <code>etc/passwd</code> và <code>etc/group</code> trong thư mục hiện tại.<br><br>Nhớ rằng <b>nhóm chính</b> (primary group) được ghi bằng GID ở trường thứ 4 của <code>etc/passwd</code> và <b>không</b> nằm trong danh sách thành viên ở <code>etc/group</code>, còn <b>nhóm phụ</b> (secondary groups) nằm ở trường thứ 4 của <code>etc/group</code>.<br><br>Hãy tìm <b>tất cả tên nhóm</b> mà tài khoản <code>deploy</code> thuộc về (cả nhóm chính lẫn nhóm phụ), sắp xếp theo thứ tự bảng chữ cái, không trùng lặp, mỗi tên nhóm một dòng, rồi ghi vào <code>ket-qua.txt</code>.<br><br>Ví dụ định dạng <code>ket-qua.txt</code>:</p><pre>nhom-a\nnhom-b</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Match the primary GID from passwd against group.|||Trước hết xem dòng của `deploy` trong `etc/passwd` để biết GID nhóm chính (trường thứ 4), sau đó tìm tên nhóm ứng với GID đó trong `etc/group`.",
+        "Match deploy as a complete member name and deduplicate.|||Khi lọc nhóm phụ ở trường 4 của `etc/group`, cẩn thận đừng khớp nhầm tài khoản khác có tên bắt đầu bằng `deploy` (như `deploy-bot`). Cuối cùng đưa qua `sort -u`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-44-find-all-primary-and-secondary-group.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p etc\ncat << 'EOF' > etc/passwd\nroot:x:0:0:root:/root:/bin/bash\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\nan:x:1000:1000:An Nguyen:/home/an:/bin/bash\ndeploy:x:1001:1001:Deploy media:/home/deploy:/bin/bash\ndeploy-bot:x:1002:1010:Bot:/srv/bot:/usr/sbin/nologin\nEOF\ncat << 'EOF' > etc/group\nroot:x:0:\nsudo:x:27:an,deploy\nwww-data:x:33:nginx\nan:x:1000:\ndeploy:x:1001:\ndevelopers:x:1002:an,deploy,binh\nmedia:x:1005:deploy,linh\ndeploy-bot:x:1010:deploy-bot\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-44-find-all-primary-and-secondary-group.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -eq 0 ]; then\n  echo \"Tệp ket-qua.txt đang trống.\"\n  exit 1\nfi\n\nif grep -qx 'deploy-bot' ket-qua.txt; then\n  echo \"Có nhóm của tài khoản khác (trùng tiền tố tên) bị lẫn vào ket-qua.txt.\"\n  exit 1\nfi\n\nif ! grep -qx 'deploy' ket-qua.txt; then\n  echo \"Thiếu nhóm chính của tài khoản (nhớ tra GID nhóm chính trong etc/passwd).\"\n  exit 1\nfi\n\nchuan=$(printf 'deploy\\ndevelopers\\nmedia\\nsudo\\n')\nthuc_te=$(cat ket-qua.txt)\nif [ \"$thuc_te\" != \"$chuan\" ]; then\n  if [ \"$(LC_ALL=C sort ket-qua.txt)\" = \"$chuan\" ]; then\n    echo \"Đủ các nhóm nhưng danh sách trong ket-qua.txt chưa được sắp xếp theo bảng chữ cái.\"\n  else\n    echo \"Danh sách nhóm trong ket-qua.txt chưa đầy đủ hoặc có tên nhóm thừa.\"\n  fi\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Xem etc/passwd thấy GID nhóm chính của deploy là 1001\n# Lấy tên nhóm có GID 1001 hoặc có đúng thành viên deploy trong danh sách phụ, rồi sắp xếp và lọc trùng\nawk -F: '$3 == 1001 || $4 ~ /(^|,)deploy(,|$)/ {print $1}' etc/group | sort -u > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The primary group need not list the account explicitly. A substring search also catches deploy-bot.</p><pre>awk -F: '$3 == 1001 || $4 ~ /(^|,)deploy(,|$)/ {print $1}' etc/group | sort -u &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trên Linux, <code>id deploy</code> hay <code>groups deploy</code> gộp hai nguồn: GID nhóm chính nằm ở <code>etc/passwd</code> (<code>1001</code>, ứng với nhóm <code>deploy</code> dù cột thành viên ở <code>etc/group</code> để trống) và các nhóm phụ nằm ở cột 4 của <code>etc/group</code> (<code>developers</code>, <code>media</code>, <code>sudo</code>).<br><br>Ngoài lỗi quên nhóm chính, một lỗi hay gặp khác là dùng <code>grep deploy etc/group</code> khiến dòng <code>deploy-bot</code> bị khớp nhầm; biểu thức <code>(^|,)deploy(,|$)</code> trên trường <code>$4</code> giúp khớp đúng tên thành viên tách bằng dấu phẩy.</p><pre># Xem etc/passwd thấy GID nhóm chính của deploy là 1001\n# Lấy tên nhóm có GID 1001 hoặc có đúng thành viên deploy trong danh sách phụ, rồi sắp xếp và lọc trùng\nawk -F: '$3 == 1001 || $4 ~ /(^|,)deploy(,|$)/ {print $1}' etc/group | sort -u &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.4 Fix filename, syntax, and permissions in sudoers.d",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "mv",
+        "sed",
+        "rm",
+        "chmod"
+      ],
+      "prerequisites": [
+        "lnx-4-4-nguoi-dung-nhom-sudo"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <code>sudoers.d/</code> directory in the current folder simulates <code>/etc/sudoers.d/</code> on the <b>LabFlow</b> project server. A teammate added a rule for the <code>ci</code> account, but <code>sudo</code> silently ignores it and the rule also has a syntax error.<br><br>Fix <code>sudoers.d/</code> with these 4 requirements:<br><br>1. Rename <code>sudoers.d/ci.conf</code> to <code>sudoers.d/ci</code> (<code>sudo</code> skips filenames containing a dot <code>.</code>).<br>2. Fix the syntax error in <code>sudoers.d/ci</code> (add the missing colon <code>:</code> right after <code>NOPASSWD</code>) so its content is:</p><pre>   ci ALL=(root) NOPASSWD: /usr/bin/systemctl restart labflow-api</pre><p>3. Delete the leftover backup file <code>sudoers.d/ci~</code> (names ending in <code>~</code> are also skipped by <code>sudo</code>).<br>4. Set permissions to <code>0440</code> on both <code>sudoers.d/ci</code> and <code>sudoers.d/developers</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục <code>sudoers.d/</code> trong thư mục hiện tại mô phỏng <code>/etc/sudoers.d/</code> trên máy chủ đồ án <b>LabFlow</b>. Một thành viên đã thêm quy tắc cho tài khoản <code>ci</code> nhưng <code>sudo</code> âm thầm bỏ qua và quy tắc cũng sai cú pháp.<br><br>Hãy sửa lại thư mục <code>sudoers.d/</code> theo đúng 4 yêu cầu sau:<br><br>1. Đổi tên <code>sudoers.d/ci.conf</code> thành <code>sudoers.d/ci</code> (vì <code>sudo</code> bỏ qua tệp có dấu chấm <code>.</code> trong tên).<br>2. Sửa lỗi cú pháp trong <code>sudoers.d/ci</code> (thêm dấu hai chấm <code>:</code> ngay sau <code>NOPASSWD</code>) để nội dung đúng là:</p><pre>   ci ALL=(root) NOPASSWD: /usr/bin/systemctl restart labflow-api</pre><p>3. Xoá tệp sao lưu thừa <code>sudoers.d/ci~</code> (tên kết thúc bằng <code>~</code> cũng bị <code>sudo</code> bỏ qua).<br>4. Đặt quyền <code>0440</code> cho cả hai tệp <code>sudoers.d/ci</code> và <code>sudoers.d/developers</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Rename the file, remove the backup and correct the rule.|||Dùng `mv` để đổi tên tệp, `rm` để xoá tệp `sudoers.d/ci~`, và dùng `sed` (ghi ra tệp tạm rồi `mv` đè lại) hoặc `printf`/`echo` để ghi lại dòng đúng vào `sudoers.d/ci`.",
+        "Apply chmod 0440 after editing.|||Nhớ chạy `chmod 0440` sau cùng (sau khi đã sửa xong nội dung tệp, vì quyền `0440` là chỉ đọc) và kiểm tra lại bằng `ls -l sudoers.d`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-44-fix-filename-syntax-and-permissions-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p sudoers.d\ncat << 'EOF' > sudoers.d/ci.conf\nci ALL=(root) NOPASSWD /usr/bin/systemctl restart labflow-api\nEOF\ncat << 'EOF' > sudoers.d/ci~\nci ALL=(root) NOPASSWD: /usr/bin/systemctl status labflow-api\nEOF\ncat << 'EOF' > sudoers.d/developers\n%developers ALL=(root) /usr/bin/journalctl -t sudo\nEOF\nchmod 0644 sudoers.d/ci.conf sudoers.d/ci~ sudoers.d/developers\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-44-fix-filename-syntax-and-permissions-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -d sudoers.d ]; then\n  echo \"Không thấy thư mục sudoers.d.\"\n  exit 1\nfi\n\nif [ -e sudoers.d/ci.conf ]; then\n  echo \"Tệp sudoers.d/ci.conf vẫn còn (tên chứa dấu chấm sẽ bị sudo bỏ qua).\"\n  exit 1\nfi\n\nif [ -e 'sudoers.d/ci~' ]; then\n  echo \"Tệp sao lưu sudoers.d/ci~ chưa được xoá.\"\n  exit 1\nfi\n\nif [ ! -f sudoers.d/ci ] || [ ! -f sudoers.d/developers ]; then\n  echo \"Thiếu tệp sudoers.d/ci hoặc sudoers.d/developers.\"\n  exit 1\nfi\n\ndem_tep=$(ls -1 sudoers.d | wc -l | tr -d ' ')\nif [ \"$dem_tep\" -ne 2 ]; then\n  echo \"Thư mục sudoers.d đang chứa tệp thừa.\"\n  exit 1\nfi\n\ndong_ci=$(tr -s ' ' < sudoers.d/ci | sed 's/^ //; s/ $//')\nif [ \"$dong_ci\" != \"ci ALL=(root) NOPASSWD: /usr/bin/systemctl restart labflow-api\" ] && \\\n   [ \"$dong_ci\" != \"ci ALL = (root) NOPASSWD: /usr/bin/systemctl restart labflow-api\" ]; then\n  echo \"Nội dung trong sudoers.d/ci chưa đúng cú pháp (kiểm tra kỹ dấu hai chấm sau NOPASSWD và đường dẫn lệnh).\"\n  exit 1\nfi\n\ndong_dev=$(tr -s ' ' < sudoers.d/developers | sed 's/^ //; s/ $//')\nif [ \"$dong_dev\" != \"%developers ALL=(root) /usr/bin/journalctl -t sudo\" ] && \\\n   [ \"$dong_dev\" != \"%developers ALL = (root) /usr/bin/journalctl -t sudo\" ]; then\n  echo \"Nội dung trong sudoers.d/developers đã bị thay đổi ngoài ý muốn.\"\n  exit 1\nfi\n\nquyen_ci=$(ls -ld sudoers.d/ci | awk '{print substr($1, 1, 10)}')\nif [ \"$quyen_ci\" != \"-r--r-----\" ]; then\n  echo \"Quyền của sudoers.d/ci chưa phải 0440.\"\n  exit 1\nfi\n\nquyen_dev=$(ls -ld sudoers.d/developers | awk '{print substr($1, 1, 10)}')\nif [ \"$quyen_dev\" != \"-r--r-----\" ]; then\n  echo \"Quyền của sudoers.d/developers chưa phải 0440.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đổi tên bỏ dấu chấm để sudo không bỏ qua\nmv sudoers.d/ci.conf sudoers.d/ci\n# Thêm dấu hai chấm sau NOPASSWD bằng tệp tạm (chạy được trên cả Mac và Linux)\nsed 's/NOPASSWD /NOPASSWD: /' sudoers.d/ci > sudoers.d/ci.tmp && mv sudoers.d/ci.tmp sudoers.d/ci\n# Xoá tệp sao lưu kết thúc bằng dấu ngã\nrm sudoers.d/ci~\n# Đặt quyền bắt buộc 0440 cho các tệp trong sudoers.d\nchmod 0440 sudoers.d/ci sudoers.d/developers\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The include directory skips certain filenames. The final mode keeps the configuration read-only.</p><pre>mv sudoers.d/ci.conf sudoers.d/ci\nsed 's/NOPASSWD /NOPASSWD: /' sudoers.d/ci &gt; sudoers.d/ci.tmp &amp;&amp; mv sudoers.d/ci.tmp sudoers.d/ci\nrm sudoers.d/ci~\nchmod 0440 sudoers.d/ci sudoers.d/developers</pre>",
+      "solutionExplanationHtmlVi": "<p>Các tệp trong <code>/etc/sudoers.d/</code> phải đáp ứng đủ ba điều kiện: tên không chứa dấu chấm <code>.</code> hay kết thúc bằng <code>~</code>, cú pháp hợp lệ (dấu <code>:</code> sau <code>NOPASSWD</code> là bắt buộc), và quyền tệp là <code>0440</code> (<code>-r--r-----</code>).<br><br>Trên máy chủ thật, luôn chỉnh sửa bằng <code>sudo visudo -f /etc/sudoers.d/&lt;tên&gt;</code> và kiểm tra lại bằng <code>sudo visudo -c</code>, vì chỉ một lỗi cú pháp nhỏ trong <code>sudoers</code> cũng có thể làm <code>sudo</code> ngừng hoạt động.</p><pre># Đổi tên bỏ dấu chấm để sudo không bỏ qua\nmv sudoers.d/ci.conf sudoers.d/ci\n# Thêm dấu hai chấm sau NOPASSWD bằng tệp tạm (chạy được trên cả Mac và Linux)\nsed 's/NOPASSWD /NOPASSWD: /' sudoers.d/ci &gt; sudoers.d/ci.tmp &amp;&amp; mv sudoers.d/ci.tmp sudoers.d/ci\n# Xoá tệp sao lưu kết thúc bằng dấu ngã\nrm sudoers.d/ci~\n# Đặt quyền bắt buộc 0440 cho các tệp trong sudoers.d\nchmod 0440 sudoers.d/ci sudoers.d/developers</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.4 Trace refused sudo commands in auth.log",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "grep",
+        "command",
+        "awk",
+        "sort"
+      ],
+      "prerequisites": [
+        "lnx-4-4-nguoi-dung-nhom-sudo"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You are auditing the authentication log <code>auth.log</code> from the <code>order-prod</code> server.<br><br>Filter all <code>sudo:</code> entries that were refused (containing <code>NOT in sudoers</code> or <code>command not allowed</code>), extract the <b>username</b> and the <b>attempted command</b> (everything after <code>COMMAND=</code>), sort the lines alphabetically, and write them to <code>ket-qua.txt</code>.<br><br>Format of each line in <code>ket-qua.txt</code>: <code>&lt;username&gt; &lt;attempted_command&gt;</code><br><br>Example:</p><pre>deploy /usr/bin/cat /etc/shadow</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn đang rà soát tệp nhật ký xác thực <code>auth.log</code> của máy chủ đơn hàng <code>order-prod</code>.<br><br>Hãy lọc ra tất cả các dòng của <code>sudo:</code> bị từ chối (có chứa <code>NOT in sudoers</code> hoặc <code>command not allowed</code>), trích xuất <b>tên tài khoản</b> và <b>lệnh mà họ định chạy</b> (phần đứng sau <code>COMMAND=</code>), sắp xếp theo bảng chữ cái và ghi vào <code>ket-qua.txt</code>.<br><br>Định dạng mỗi dòng trong <code>ket-qua.txt</code>: <code>&lt;tên_tài_khoản&gt; &lt;lệnh_định_chạy&gt;</code><br><br>Ví dụ:</p><pre>deploy /usr/bin/cat /etc/shadow</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Filter sudo records for either refusal message.|||Dùng `grep -E` để chỉ giữ các dòng vừa có `sudo:` vừa chứa `NOT in sudoers` hoặc `command not allowed`, tránh lẫn dòng `sshd` hoặc lệnh `sudo` chạy thành công.",
+        "Save field six before stripping the prefix through COMMAND=.|||Trong mỗi dòng `auth.log`, tên tài khoản là cột thứ 6 (`$6` trong `awk`). Có thể dùng `awk` lưu `u = $6`, dùng `sub(/.*COMMAND=/, \"\")` để bỏ phần đầu dòng, rồi `print u, $0` và đưa qua `sort`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-44-trace-refused-sudo-commands-in-authl.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat << 'EOF' > auth.log\nSep 23 09:05:10 order-prod sshd[1102]: Accepted publickey for an from 10.0.1.5 port 51200 ssh2\nSep 23 09:08:44 order-prod sshd[1140]: User guest from 10.0.1.99 not allowed because not listed in AllowUsers\nSep 23 09:10:01 order-prod sudo: deploy : TTY=pts/0 ; PWD=/srv/orders ; USER=root ; COMMAND=/usr/bin/systemctl status order-api\nSep 23 09:15:22 order-prod sudo: an : TTY=pts/1 ; PWD=/home/an ; USER=root ; COMMAND=/usr/bin/journalctl -t sudo\nSep 23 09:20:11 order-prod sudo: intern : user NOT in sudoers ; TTY=pts/2 ; PWD=/srv/orders ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow\nSep 23 09:22:45 order-prod sudo: deploy : command not allowed ; TTY=pts/0 ; PWD=/srv/orders ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow\nSep 23 09:24:00 order-prod CRON[2041]: pam_unix(cron:session): session opened for user root\nSep 23 09:25:03 order-prod sudo: intern : user NOT in sudoers ; TTY=pts/2 ; PWD=/srv/orders ; USER=root ; COMMAND=/usr/sbin/usermod -aG sudo intern\nSep 23 09:30:18 order-prod sudo: guest : user NOT in sudoers ; TTY=pts/3 ; PWD=/home/guest ; USER=root ; COMMAND=/usr/bin/chmod 777 /srv/orders\nSep 23 09:35:00 order-prod sudo: deploy : TTY=pts/0 ; PWD=/srv/orders ; USER=root ; COMMAND=/usr/bin/systemctl restart order-api\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-44-trace-refused-sudo-commands-in-authl.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -eq 0 ]; then\n  echo \"Tệp ket-qua.txt đang trống.\"\n  exit 1\nfi\n\nif grep -q 'systemctl' ket-qua.txt || grep -q 'journalctl' ket-qua.txt; then\n  echo \"Kết quả đang lẫn cả các lệnh sudo chạy thành công (chỉ lấy các lần bị từ chối).\"\n  exit 1\nfi\n\nif grep -q 'AllowUsers' ket-qua.txt; then\n  echo \"Kết quả đang lẫn dòng nhật ký từ sshd thay vì sudo.\"\n  exit 1\nfi\n\nif grep -q 'COMMAND=' ket-qua.txt; then\n  echo \"Cần bỏ tiền tố COMMAND=, chỉ giữ tên tài khoản và lệnh định chạy.\"\n  exit 1\nfi\n\nchuan=$(printf 'deploy /usr/bin/cat /etc/shadow\\nguest /usr/bin/chmod 777 /srv/orders\\nintern /usr/bin/cat /etc/shadow\\nintern /usr/sbin/usermod -aG sudo intern\\n')\nthuc_te=$(cat ket-qua.txt)\nif [ \"$thuc_te\" != \"$chuan\" ]; then\n  if [ \"$(LC_ALL=C sort ket-qua.txt)\" = \"$chuan\" ]; then\n    echo \"Đủ các dòng nhưng kết quả trong ket-qua.txt chưa được sắp xếp theo bảng chữ cái.\"\n  else\n    echo \"Nội dung hoặc định dạng trong ket-qua.txt chưa đúng.\"\n  fi\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc các dòng sudo bị từ chối, trích tên tài khoản ($6) và phần lệnh sau COMMAND=, rồi sắp xếp\ngrep -E 'sudo:.*(NOT in sudoers|command not allowed)' auth.log | awk '{u = $6; sub(/.*COMMAND=/, \"\"); print u, $0}' | sort > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The account and command come from separate parts of the record. Filtering first excludes successful commands and unrelated services.</p><pre>grep -E 'sudo:.*(NOT in sudoers|command not allowed)' auth.log | awk '{u = $6; sub(/.*COMMAND=/, \"\"); print u, $0}' | sort &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Một ưu điểm lớn của <code>sudo</code> là ghi nhật ký rõ ai đã chạy (hoặc cố chạy) lệnh gì và với quyền của ai. Khi dùng ống dẫn <code>grep -E</code> kết hợp <code>awk</code> và <code>sort</code>, bạn nhanh chóng khoanh vùng các lần bị từ chối mà không bị nhiễu bởi dòng <code>sshd</code> hay các lệnh hợp lệ của <code>deploy</code> và <code>an</code>.<br><br>Trên máy chủ dùng systemd, lưu ý tra nhật ký bằng <code>journalctl -t sudo</code> hoặc <code>journalctl _COMM=sudo</code> thay vì <code>journalctl -u sudo</code> (vì không có unit <code>sudo.service</code>).</p><pre># Lọc các dòng sudo bị từ chối, trích tên tài khoản ($6) và phần lệnh sau COMMAND=, rồi sắp xếp\ngrep -E 'sudo:.*(NOT in sudoers|command not allowed)' auth.log | awk '{u = $6; sub(/.*COMMAND=/, \"\"); print u, $0}' | sort &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.4 Ignored configuration filenames",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "grep",
+        "pipelines",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-4-4-nguoi-dung-nhom-sudo"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'README\\ndeploy\\ndeploy.bak\\nci~\\nbackup.conf\\ndevelopers\\n' | grep -Ev '\\.|~$'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'README\\ndeploy\\ndeploy.bak\\nci~\\nbackup.conf\\ndevelopers\\n' | grep -Ev '\\.|~$'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 4.4 Ignored configuration filenames\n\nAnswer in the answer panel (no code needed).\n\n1. sudo silently skips any file in /etc/sudoers.d/ whose name contains a dot (.) or ends with a tilde (~). What will this command simulating that filter print?sudo âm thầm bỏ qua mọi tệp trong /etc/sudoers.d/ có dấu chấm (.) trong tên hoặc kết thúc bằng dấu ngã (~). Đoạn lệnh mô phỏng quy tắc lọc đó dưới đây sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nREADME\ndeploy\ndevelopers\n\nThe inverted filter removes names containing a dot or ending in a tilde. It does not check file contents.\n\nCờ `-v` đảo ngược kết quả `grep`, nên `grep -Ev '\\.|~$'` loại bỏ mọi tên chứa dấu chấm (`deploy.bak`, `backup.conf`) hoặc kết thúc bằng `~` (`ci~`). Những tệp còn lại là `README`, `deploy` và `developers` — đó cũng là lý do `visudo -c` luôn kiểm tra cả tệp `/etc/sudoers.d/README`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>README\ndeploy\ndevelopers</pre><p>The inverted filter removes names containing a dot or ending in a tilde. It does not check file contents.</p>",
+      "solutionExplanationHtmlVi": "<pre>README\ndeploy\ndevelopers</pre><p>Cờ <code>-v</code> đảo ngược kết quả <code>grep</code>, nên <code>grep -Ev '\\.|~$'</code> loại bỏ mọi tên chứa dấu chấm (<code>deploy.bak</code>, <code>backup.conf</code>) hoặc kết thúc bằng <code>~</code> (<code>ci~</code>). Những tệp còn lại là <code>README</code>, <code>deploy</code> và <code>developers</code> — đó cũng là lý do <code>visudo -c</code> luôn kiểm tra cả tệp <code>/etc/sudoers.d/README</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p><code>sudo</code> silently skips any file in <code>/etc/sudoers.d/</code> whose name contains a dot (<code>.</code>) or ends with a tilde (<code>~</code>). What will this command simulating that filter print?</p><p style=\"opacity:.75;font-size:.92em\"><i><code>sudo</code> âm thầm bỏ qua mọi tệp trong <code>/etc/sudoers.d/</code> có dấu chấm (<code>.</code>) trong tên hoặc kết thúc bằng dấu ngã (<code>~</code>). Đoạn lệnh mô phỏng quy tắc lọc đó dưới đây sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>README\ndeploy\ndevelopers</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>README\ndeploy\nci~\ndevelopers</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>deploy.bak\nci~\nbackup.conf</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>README\ndeploy\nbackup.conf\ndevelopers</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The inverted filter removes names containing a dot or ending in a tilde. It does not check file contents.</p><p><i>VI: Cờ <code>-v</code> đảo ngược kết quả <code>grep</code>, nên <code>grep -Ev '\\.|~$'</code> loại bỏ mọi tên chứa dấu chấm (<code>deploy.bak</code>, <code>backup.conf</code>) hoặc kết thúc bằng <code>~</code> (<code>ci~</code>). Những tệp còn lại là <code>README</code>, <code>deploy</code> và <code>developers</code> — đó cũng là lý do <code>visudo -c</code> luôn kiểm tra cả tệp <code>/etc/sudoers.d/README</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 4.4 Recover groups after a usermod -G mistake, lock a service shell, and grant narrow CI sudo access",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "sed",
+        "mv",
+        "printf",
+        "chmod"
+      ],
+      "prerequisites": [
+        "lnx-4-4-nguoi-dung-nhom-sudo"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p><b>Real-world scenario</b>: On the <code>order-prod</code> server (whose config files have been copied to <code>etc/</code> in the current directory for remediation), a teammate accidentally ran <code>usermod -G docker an</code> (forgetting <code>-a</code>), wiping <code>an</code> from both <code>sudo</code> and <code>developers</code>. In addition, the service account <code>order-worker</code> still has <code>/bin/bash</code> as its shell, and the team needs a narrow <code>sudo</code> rule for <code>ci</code>.<br><br>Complete all 4 tasks using terminal commands:<br><br>1. In <code>etc/passwd</code>, change the login shell of the service account <code>order-worker</code> (UID <code>998</code>) from <code>/bin/bash</code> to <code>/usr/sbin/nologin</code>, keeping all other lines and fields unchanged.<br>2. In <code>etc/group</code>, restore <code>an</code> into the secondary groups <code>sudo</code> and <code>developers</code> <b>without removing <code>binh</code></b> from either group, and keep <code>an</code> in <code>docker</code>.<br>3. Create the rule file <code>etc/sudoers.d/ci</code> containing exactly one line:</p><pre>   ci ALL=(root) NOPASSWD: /usr/bin/systemctl restart order-api</pre><p>and set its permissions to <code>0440</code>.<br>4. After updating <code>etc/passwd</code> and <code>etc/group</code>, write to <code>bao-cao.txt</code> the complete list of all group names <code>an</code> belongs to (both <b>primary</b> and <b>secondary</b>), sorted alphabetically with no duplicates, one name per line.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p><b>Tình huống thực tế</b>: Trên máy chủ đơn hàng <code>order-prod</code> (bộ cấu hình đã được chép về thư mục <code>etc/</code> hiện tại để sửa trước khi áp dụng), một đồng nghiệp vừa chạy nhầm <code>usermod -G docker an</code> (quên cờ <code>-a</code>), làm <code>an</code> bị xoá khỏi nhóm <code>sudo</code> và <code>developers</code>. Ngoài ra, tài khoản dịch vụ <code>order-worker</code> vẫn đang có shell <code>/bin/bash</code>, và nhóm cần cấp quyền <code>sudo</code> hẹp cho tài khoản <code>ci</code>.<br><br>Hãy thực hiện đủ 4 việc sau bằng các lệnh terminal:<br><br>1. Trong <code>etc/passwd</code>, đổi shell đăng nhập của tài khoản dịch vụ <code>order-worker</code> (UID <code>998</code>) từ <code>/bin/bash</code> sang <code>/usr/sbin/nologin</code>, giữ nguyên mọi dòng và trường khác.<br>2. Trong <code>etc/group</code>, khôi phục <code>an</code> vào lại hai nhóm phụ <code>sudo</code> và <code>developers</code> mà <b>không làm mất <code>binh</code></b> ở cả hai nhóm, đồng thời vẫn giữ <code>an</code> trong nhóm <code>docker</code>.<br>3. Tạo tệp quy tắc <code>etc/sudoers.d/ci</code> chỉ chứa đúng một dòng:</p><pre>   ci ALL=(root) NOPASSWD: /usr/bin/systemctl restart order-api</pre><p>và đặt quyền <code>0440</code> cho tệp này.<br>4. Sau khi sửa xong <code>etc/passwd</code> và <code>etc/group</code>, ghi vào <code>bao-cao.txt</code> danh sách đầy đủ tất cả tên nhóm mà <code>an</code> thuộc về (cả <b>nhóm chính</b> lẫn <b>nhóm phụ</b>), sắp xếp theo bảng chữ cái, không trùng lặp, mỗi tên một dòng.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Write edits to temporary files before replacing the originals.|||Khi sửa `etc/passwd` và `etc/group` bằng `sed`, hãy ghi ra tệp tạm (ví dụ `etc/passwd.tmp`) rồi `mv` đè lại tệp gốc để lệnh chạy giống nhau trên cả Mac và Linux.",
+        "Keep binh, add an, set mode 0440 and include the primary group.|||Nhớ kiểm tra ba điểm dễ sót: (1) giữ nguyên `binh` khi thêm `an` vào `sudo` và `developers` (dạng `binh,an`), (2) `chmod 0440 etc/sudoers.d/ci`, và (3) `bao-cao.txt` phải có cả nhóm chính `an` (tra từ GID `1000` trong `etc/passwd`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-44-recover-groups-after-a-usermod-g-mis.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p etc/sudoers.d\ncat << 'EOF' > etc/passwd\nroot:x:0:0:root:/root:/bin/bash\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\norder-worker:x:998:998:Order worker:/srv/orders:/bin/bash\nan:x:1000:1000:An Nguyen:/home/an:/bin/bash\nbinh:x:1001:1001:Binh Tran:/home/binh:/bin/bash\nci:x:1002:1002:CI Deploy:/home/ci:/bin/bash\nEOF\ncat << 'EOF' > etc/group\nroot:x:0:\nsudo:x:27:binh\nwww-data:x:33:\norder-worker:x:998:\nan:x:1000:\nbinh:x:1001:\nci:x:1002:\ndevelopers:x:1005:binh\ndocker:x:999:an\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-44-recover-groups-after-a-usermod-g-mis.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f etc/passwd ]; then\n  echo \"Không thấy tệp etc/passwd.\"\n  exit 1\nfi\n\nso_dong_pw=$(wc -l < etc/passwd | tr -d ' ')\nif [ \"$so_dong_pw\" -ne 6 ]; then\n  echo \"Số dòng trong etc/passwd đã bị thay đổi (không được thêm hoặc xoá dòng).\"\n  exit 1\nfi\n\nif ! grep -qx 'order-worker:x:998:998:Order worker:/srv/orders:/usr/sbin/nologin' etc/passwd; then\n  echo \"Tài khoản dịch vụ order-worker trong etc/passwd chưa được đổi shell sang /usr/sbin/nologin đúng cách.\"\n  exit 1\nfi\n\nif ! grep -qx 'root:x:0:0:root:/root:/bin/bash' etc/passwd || \\\n   ! grep -qx 'www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin' etc/passwd || \\\n   ! grep -qx 'an:x:1000:1000:An Nguyen:/home/an:/bin/bash' etc/passwd || \\\n   ! grep -qx 'binh:x:1001:1001:Binh Tran:/home/binh:/bin/bash' etc/passwd || \\\n   ! grep -qx 'ci:x:1002:1002:CI Deploy:/home/ci:/bin/bash' etc/passwd; then\n  echo \"Một tài khoản khác trong etc/passwd đã bị sửa ngoài ý muốn.\"\n  exit 1\nfi\n\nif [ ! -f etc/group ]; then\n  echo \"Không thấy tệp etc/group.\"\n  exit 1\nfi\n\nso_dong_gr=$(wc -l < etc/group | tr -d ' ')\nif [ \"$so_dong_gr\" -ne 9 ]; then\n  echo \"Số dòng trong etc/group đã bị thay đổi (không được thêm hoặc xoá dòng).\"\n  exit 1\nfi\n\nchuan_ab=$(printf 'an\\nbinh\\n')\ntv_sudo=$(awk -F: '$1 == \"sudo\" && $3 == 27 {print $4}' etc/group | tr ',' '\\n' | LC_ALL=C sort)\nif [ \"$tv_sudo\" != \"$chuan_ab\" ]; then\n  echo \"Danh sách thành viên nhóm sudo trong etc/group chưa đúng (cần giữ đủ cả an và binh).\"\n  exit 1\nfi\n\ntv_dev=$(awk -F: '$1 == \"developers\" && $3 == 1005 {print $4}' etc/group | tr ',' '\\n' | LC_ALL=C sort)\nif [ \"$tv_dev\" != \"$chuan_ab\" ]; then\n  echo \"Danh sách thành viên nhóm developers trong etc/group chưa đúng (cần giữ đủ cả an và binh).\"\n  exit 1\nfi\n\ntv_docker=$(awk -F: '$1 == \"docker\" && $3 == 999 {print $4}' etc/group)\nif [ \"$tv_docker\" != \"an\" ]; then\n  echo \"Nhóm docker trong etc/group không còn giữ đúng thành viên an.\"\n  exit 1\nfi\n\nif [ ! -f etc/sudoers.d/ci ]; then\n  echo \"Chưa tạo tệp quy tắc etc/sudoers.d/ci.\"\n  exit 1\nfi\n\ndem_sudoers=$(ls -1 etc/sudoers.d | wc -l | tr -d ' ')\nif [ \"$dem_sudoers\" -ne 1 ]; then\n  echo \"Thư mục etc/sudoers.d đang chứa tệp thừa ngoài tệp ci.\"\n  exit 1\nfi\n\ndong_ci=$(tr -s ' ' < etc/sudoers.d/ci | sed 's/^ //; s/ $//')\nif [ \"$dong_ci\" != \"ci ALL=(root) NOPASSWD: /usr/bin/systemctl restart order-api\" ] && \\\n   [ \"$dong_ci\" != \"ci ALL = (root) NOPASSWD: /usr/bin/systemctl restart order-api\" ]; then\n  echo \"Nội dung quy tắc trong etc/sudoers.d/ci chưa đúng cú pháp hoặc sai lệnh.\"\n  exit 1\nfi\n\nquyen_ci=$(ls -ld etc/sudoers.d/ci | awk '{print substr($1, 1, 10)}')\nif [ \"$quyen_ci\" != \"-r--r-----\" ]; then\n  echo \"Quyền của etc/sudoers.d/ci chưa phải 0440.\"\n  exit 1\nfi\n\nif [ ! -f bao-cao.txt ]; then\n  echo \"Chưa có tệp bao-cao.txt.\"\n  exit 1\nfi\n\nif ! grep -qx 'an' bao-cao.txt; then\n  echo \"Tệp bao-cao.txt đang thiếu nhóm chính của an.\"\n  exit 1\nfi\n\nchuan_bc=$(printf 'an\\ndevelopers\\ndocker\\nsudo\\n')\nthuc_te_bc=$(cat bao-cao.txt)\nif [ \"$thuc_te_bc\" != \"$chuan_bc\" ]; then\n  if [ \"$(LC_ALL=C sort bao-cao.txt)\" = \"$chuan_bc\" ]; then\n    echo \"Tệp bao-cao.txt có đủ các nhóm nhưng chưa sắp xếp theo bảng chữ cái.\"\n  else\n    echo \"Danh sách nhóm trong bao-cao.txt chưa khớp với tất cả nhóm của an sau khi sửa.\"\n  fi\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# 1. Khoá đăng nhập tương tác cho tài khoản dịch vụ order-worker\nsed 's|^\\(order-worker:.*\\):/bin/bash$|\\1:/usr/sbin/nologin|' etc/passwd > etc/passwd.tmp && mv etc/passwd.tmp etc/passwd\n\n# 2. Khôi phục an vào lại nhóm phụ sudo và developers mà vẫn giữ binh và nhóm docker\nsed -e 's/^sudo:x:27:binh$/sudo:x:27:binh,an/' -e 's/^developers:x:1005:binh$/developers:x:1005:binh,an/' etc/group > etc/group.tmp && mv etc/group.tmp etc/group\n\n# 3. Tạo quy tắc sudoers hẹp cho tài khoản ci và đặt quyền 0440\nprintf 'ci ALL=(root) NOPASSWD: /usr/bin/systemctl restart order-api\\n' > etc/sudoers.d/ci\nchmod 0440 etc/sudoers.d/ci\n\n# 4. Ghi đủ nhóm chính (GID 1000) và nhóm phụ của an ra bao-cao.txt\nawk -F: '$3 == 1000 || $4 ~ /(^|,)an(,|$)/ {print $1}' etc/group | sort -u > bao-cao.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Replacing supplementary groups can remove existing access. The report must also resolve the primary GID.</p><pre>sed 's|^\\(order-worker:.*\\):/bin/bash$|\\1:/usr/sbin/nologin|' etc/passwd &gt; etc/passwd.tmp &amp;&amp; mv etc/passwd.tmp etc/passwd\n\nsed -e 's/^sudo:x:27:binh$/sudo:x:27:binh,an/' -e 's/^developers:x:1005:binh$/developers:x:1005:binh,an/' etc/group &gt; etc/group.tmp &amp;&amp; mv etc/group.tmp etc/group\n\nprintf 'ci ALL=(root) NOPASSWD: /usr/bin/systemctl restart order-api\\n' &gt; etc/sudoers.d/ci\nchmod 0440 etc/sudoers.d/ci\n\nawk -F: '$3 == 1000 || $4 ~ /(^|,)an(,|$)/ {print $1}' etc/group | sort -u &gt; bao-cao.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Chuỗi lệnh này gom đủ bốn thao tác quản trị tài khoản cốt lõi: khoá shell của tài khoản dịch vụ về <code>/usr/sbin/nologin</code>, khôi phục nhóm phụ sau tai nạn <code>usermod -G</code> (luôn dùng <code>usermod -aG</code> để nối thêm thay vì ghi đè), tạo quy tắc <code>sudoers</code> hẹp có quyền <code>0440</code> cho CI, và đối chiếu đủ cả nhóm chính lẫn nhóm phụ.<br><br>Trên máy chủ thật, sau khi thêm lại nhóm cho <code>an</code>, phiên shell đang mở vẫn giữ danh sách nhóm cũ — cần đăng nhập lại (hoặc chạy <code>newgrp</code>) rồi so sánh <code>id</code> với <code>id an</code> để chắc chắn nhóm mới đã có hiệu lực.</p><pre># 1. Khoá đăng nhập tương tác cho tài khoản dịch vụ order-worker\nsed 's|^\\(order-worker:.*\\):/bin/bash$|\\1:/usr/sbin/nologin|' etc/passwd &gt; etc/passwd.tmp &amp;&amp; mv etc/passwd.tmp etc/passwd\n\n# 2. Khôi phục an vào lại nhóm phụ sudo và developers mà vẫn giữ binh và nhóm docker\nsed -e 's/^sudo:x:27:binh$/sudo:x:27:binh,an/' -e 's/^developers:x:1005:binh$/developers:x:1005:binh,an/' etc/group &gt; etc/group.tmp &amp;&amp; mv etc/group.tmp etc/group\n\n# 3. Tạo quy tắc sudoers hẹp cho tài khoản ci và đặt quyền 0440\nprintf 'ci ALL=(root) NOPASSWD: /usr/bin/systemctl restart order-api\\n' &gt; etc/sudoers.d/ci\nchmod 0440 etc/sudoers.d/ci\n\n# 4. Ghi đủ nhóm chính (GID 1000) và nhóm phụ của an ra bao-cao.txt\nawk -F: '$3 == 1000 || $4 ~ /(^|,)an(,|$)/ {print $1}' etc/group | sort -u &gt; bao-cao.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

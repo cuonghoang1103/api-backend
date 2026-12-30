@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-12-5-tong-ket",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-12-5-tong-ket"
+  },
+  "exercises": [
+    {
+      "title": "Linux 12.5 Comparing strict modes",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "bash",
+        "echo",
+        "short-circuit evaluation",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-12-5-tong-ket"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>bash -c 'set -e; false | true; echo \"tiep-tuc\"'\nbash -c 'set -euo pipefail; false | true; echo \"tiep-tuc\"' || echo \"dung-lai\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>bash -c 'set -e; false | true; echo \"tiep-tuc\"'\nbash -c 'set -euo pipefail; false | true; echo \"tiep-tuc\"' || echo \"dung-lai\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.5 Comparing strict modes\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\ntiep-tuc\ndung-lai\n\nThe first pipeline ends successfully. With pipefail the earlier failure becomes visible and stops the second shell.\n\nKhi chỉ có `set -e` mà thiếu `pipefail`, mã thoát của đường ống `false | true` là mã thoát của lệnh cuối (`true` = 0), nên shell không dừng và in `tiep-tuc`. Khi thêm `set -euo pipefail`, lỗi từ `false` làm cả đường ống trả mã khác 0, shell dừng ngay trước `echo \"tiep-tuc\"` và nhánh `|| echo \"dung-lai\"` chạy.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>tiep-tuc\ndung-lai</pre><p>The first pipeline ends successfully. With pipefail the earlier failure becomes visible and stops the second shell.</p>",
+      "solutionExplanationHtmlVi": "<pre>tiep-tuc\ndung-lai</pre><p>Khi chỉ có <code>set -e</code> mà thiếu <code>pipefail</code>, mã thoát của đường ống <code>false | true</code> là mã thoát của lệnh cuối (<code>true</code> = 0), nên shell không dừng và in <code>tiep-tuc</code>. Khi thêm <code>set -euo pipefail</code>, lỗi từ <code>false</code> làm cả đường ống trả mã khác 0, shell dừng ngay trước <code>echo \"tiep-tuc\"</code> và nhánh <code>|| echo \"dung-lai\"</code> chạy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>tiep-tuc\ntiep-tuc</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>tiep-tuc\ndung-lai</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>dung-lai</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>tiep-tuc\ntiep-tuc\ndung-lai</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The first pipeline ends successfully. With pipefail the earlier failure becomes visible and stops the second shell.</p><p><i>VI: Khi chỉ có <code>set -e</code> mà thiếu <code>pipefail</code>, mã thoát của đường ống <code>false | true</code> là mã thoát của lệnh cuối (<code>true</code> = 0), nên shell không dừng và in <code>tiep-tuc</code>. Khi thêm <code>set -euo pipefail</code>, lỗi từ <code>false</code> làm cả đường ống trả mã khác 0, shell dừng ngay trước <code>echo \"tiep-tuc\"</code> và nhánh <code>|| echo \"dung-lai\"</code> chạy.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.5 Preview temp files in the photo folder before deleting",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "find",
+        "redirection",
+        "globbing",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-12-5-tong-ket"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Habit 1 in the terminal is <b>look before you change</b> (rehearsal mode): always print the list of affected files before deleting anything.<br><br>In the current directory, <code>anh-chup/</code> contains both real <code>.jpg</code> photos to keep and stray <code>.tmp</code> temp files nested across subdirectories (including filenames with spaces).<br><br>Use <b>one command</b> to find all regular <code>.tmp</code> files inside <code>anh-chup</code> and save their relative paths into <code>ket-qua.txt</code> (one path per line). Do <b>not</b> delete any files.<br><br>Example format of lines in <code>ket-qua.txt</code>:</p><pre>anh-chup/cache.tmp\nanh-chup/2026-08/bien.jpg.tmp</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thói quen số 1 khi làm việc trên terminal là <b>nhìn trước khi đổi</b> (rehearsal mode): luôn in ra danh sách tệp sẽ bị ảnh hưởng trước khi chạy lệnh xoá.<br><br>Trong thư mục hiện tại có thư mục <code>anh-chup/</code> chứa cả ảnh <code>.jpg</code> cần giữ lẫn các tệp tạm <code>.tmp</code> nằm rải rác ở nhiều thư mục con (có cả tên tệp chứa dấu cách).<br><br>Hãy dùng <b>một lệnh</b> để tìm tất cả tệp thường có đuôi <code>.tmp</code> bên trong <code>anh-chup</code>, rồi ghi danh sách đường dẫn tương đối vào tệp <code>ket-qua.txt</code> (mỗi đường dẫn một dòng). <b>Không được xoá</b> bất kỳ tệp nào.<br><br>Ví dụ định dạng các dòng trong <code>ket-qua.txt</code>:</p><pre>anh-chup/cache.tmp\nanh-chup/2026-08/bien.jpg.tmp</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use find with a quoted suffix pattern.|||Lệnh `find` tìm đệ quy qua mọi thư mục con, khác với dấu `*` chỉ khớp một tầng.",
+        "Save only regular file paths.|||Thử kết hợp `find anh-chup -type f -name '*.tmp'` với chuyển hướng `> ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-125-preview-temp-files-in-the-photo-fol.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p \"anh-chup/2026-08\" \"anh-chup/2026-09\"\nprintf 'jpg1\\n' > \"anh-chup/2026-08/bien.jpg\"\nprintf 'tmp1\\n' > \"anh-chup/2026-08/bien.jpg.tmp\"\nprintf 'jpg2\\n' > \"anh-chup/2026-09/nhom.jpg\"\nprintf 'tmp2\\n' > \"anh-chup/2026-09/anh nhap.tmp\"\nprintf 'tmp3\\n' > \"anh-chup/cache.tmp\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-125-preview-temp-files-in-the-photo-fol.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f ket-qua.txt ]; then\n    echo \"Chưa thấy tệp ket-qua.txt.\"\n    exit 1\nfi\nfor f in \"anh-chup/2026-08/bien.jpg\" \"anh-chup/2026-08/bien.jpg.tmp\" \"anh-chup/2026-09/nhom.jpg\" \"anh-chup/2026-09/anh nhap.tmp\" \"anh-chup/cache.tmp\"; do\n    if [ ! -f \"$f\" ]; then\n        echo \"Bạn đã xoá mất tệp trong anh-chup; bước diễn thử này chỉ được xem trước.\"\n        err=1\n        break\n    fi\ndone\ngot=$(sed 's|^\\./||' ket-qua.txt | sed '/^$/d' | sort)\nexp=$(printf 'anh-chup/2026-08/bien.jpg.tmp\\nanh-chup/2026-09/anh nhap.tmp\\nanh-chup/cache.tmp\\n' | sort)\nif [ \"$got\" != \"$exp\" ]; then\n    echo \"Danh sách tệp .tmp trong ket-qua.txt chưa khớp đủ các tệp .tmp nằm trong anh-chup.\"\n    err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng find để liệt kê toàn bộ tệp .tmp ở mọi tầng thư mục mà chưa xoá gì\nfind anh-chup -type f -name '*.tmp' > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The preview identifies candidates without modifying data. Quoting lets find evaluate the pattern.</p><pre>find anh-chup -type f -name '*.tmp' &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>find anh-chup -type f -name '*.tmp'</code> duyệt toàn bộ cây thư mục con, xử lý đúng tên có dấu cách và chỉ in danh sách để kiểm tra trước khi xoá. Lỗi hay gặp là dùng <code>ls anh-chup/*.tmp</code> khiến các tệp <code>.tmp</code> ở thư mục con bị bỏ sót, hoặc chạy luôn <code>rm</code> trước khi xem danh sách.</p><pre># Dùng find để liệt kê toàn bộ tệp .tmp ở mọi tầng thư mục mà chưa xoá gì\nfind anh-chup -type f -name '*.tmp' &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.5 Repeated memory limits",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-12-5-tong-ket"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'MemoryMax=512M\\nRestart=on-failure\\nMemoryMax=256M\\n' | \\\n  awk -F= '/^MemoryMax=/ { v = $2 } END { print v }'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'MemoryMax=512M\\nRestart=on-failure\\nMemoryMax=256M\\n' | \\\n  awk -F= '/^MemoryMax=/ { v = $2 } END { print v }'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.5 Repeated memory limits\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n256M\n\nEach matching assignment replaces the stored value. The last one is printed.\n\n`awk` tách mỗi dòng theo dấu `=` (`-F=`) nên `$2` là phần giá trị phía sau dấu `=`. Mỗi lần gặp dòng bắt đầu bằng `MemoryMax=`, biến `v` bị ghi đè, và khối `END` chỉ in một lần sau khi đọc hết dữ liệu, nên kết quả là giá trị sau cùng `256M`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>256M</pre><p>Each matching assignment replaces the stored value. The last one is printed.</p>",
+      "solutionExplanationHtmlVi": "<pre>256M</pre><p><code>awk</code> tách mỗi dòng theo dấu <code>=</code> (<code>-F=</code>) nên <code>$2</code> là phần giá trị phía sau dấu <code>=</code>. Mỗi lần gặp dòng bắt đầu bằng <code>MemoryMax=</code>, biến <code>v</code> bị ghi đè, và khối <code>END</code> chỉ in một lần sau khi đọc hết dữ liệu, nên kết quả là giá trị sau cùng <code>256M</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>MemoryMax=256M</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>256M</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>512M</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>512M\n256M</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Each matching assignment replaces the stored value. The last one is printed.</p><p><i>VI: <code>awk</code> tách mỗi dòng theo dấu <code>=</code> (<code>-F=</code>) nên <code>$2</code> là phần giá trị phía sau dấu <code>=</code>. Mỗi lần gặp dòng bắt đầu bằng <code>MemoryMax=</code>, biến <code>v</code> bị ghi đè, và khối <code>END</code> chỉ in một lần sau khi đọc hết dữ liệu, nên kết quả là giá trị sau cùng <code>256M</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.5 Read resolved state instead of raw configuration files",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "pipelines",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-12-5-tong-ket"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Habit 3 is <b>prefer boring, verifiable answers</b> (resolved state): ask the system what configuration is actually in effect instead of trusting raw config files, which can be overridden by <code>.d/</code> drop-ins.<br><br>This web server snapshot contains two files:<br>- <code>sshd_config</code>: raw config file with an <code>Include</code> directive pointing to overrides.<br>- <code>sshd-T.txt</code>: captured output of <code>sshd -T</code> showing the effective SSH settings.<br><br>Use <b>one command</b> to extract from <code>sshd-T.txt</code> only the two lines starting with <code>permitrootlogin </code> or <code>passwordauthentication </code>, and save them to <code>ket-qua.txt</code>.<br><br>Example format in <code>ket-qua.txt</code>:</p><pre>permitrootlogin ...\npasswordauthentication ...</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thói quen số 3 là <b>ưu tiên câu trả lời kiểm được</b> (resolved state): hỏi hệ thống nó đang áp dụng cấu hình nào thay vì chỉ đọc tệp cấu hình thô, vì tệp thô dễ bị ghi đè bởi các tệp trong thư mục <code>.d/</code>.<br><br>Trên máy chủ web này có hai tệp:<br>- <code>sshd_config</code>: tệp cấu hình gốc có dòng <code>Include</code> trỏ sang tệp ghi đè.<br>- <code>sshd-T.txt</code>: đầu ra thật của lệnh <code>sshd -T</code> cho biết cấu hình SSH đang có hiệu lực.<br><br>Hãy dùng <b>một lệnh</b> để lọc từ <code>sshd-T.txt</code> đúng hai dòng bắt đầu bằng <code>permitrootlogin </code> hoặc <code>passwordauthentication </code>, rồi ghi kết quả vào <code>ket-qua.txt</code>.<br><br>Ví dụ định dạng trong <code>ket-qua.txt</code>:</p><pre>permitrootlogin ...\npasswordauthentication ...</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use the supplied effective configuration snapshot.|||Đừng đọc `sshd_config`; hãy lọc trực tiếp trên tệp `sshd-T.txt`.",
+        "Match the two directive names at the start of each line.|||Dùng `grep -E` với mẫu `^(permitrootlogin|passwordauthentication) ` rồi ghi ra `ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-125-read-resolved-state-instead-of-raw-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > sshd_config\nInclude /etc/ssh/sshd_config.d/*.conf\nPort 22\n#PermitRootLogin prohibit-password\nPasswordAuthentication yes\nEOF\ncat <<'EOF' > sshd-T.txt\nport 2222\npermitrootlogin no\npasswordauthentication no\npubkeyauthentication yes\nkerberosauthentication no\nmaxauthtries 3\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-125-read-resolved-state-instead-of-raw-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f ket-qua.txt ]; then\n    echo \"Chưa thấy tệp ket-qua.txt.\"\n    exit 1\nfi\ngot=$(sed '/^$/d' ket-qua.txt | sort)\nexp=$(printf 'passwordauthentication no\\npermitrootlogin no\\n' | sort)\nif [ \"$got\" != \"$exp\" ]; then\n    if grep -qiE 'PasswordAuthentication|PermitRootLogin' ket-qua.txt && grep -qE 'yes|#' ket-qua.txt; then\n        echo \"Bạn đang lọc từ tệp cấu hình thô sshd_config thay vì trạng thái hiệu lực trong sshd-T.txt.\"\n    else\n        echo \"Nội dung ket-qua.txt chưa đúng hai dòng cấu hình hiệu lực cần lọc từ sshd-T.txt.\"\n    fi\n    err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc từ sshd-T.txt để lấy đúng giá trị hệ thống đang áp dụng, tránh bị đánh lừa bởi sshd_config\ngrep -E '^(permitrootlogin|passwordauthentication) ' sshd-T.txt > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Raw files can contain defaults and overrides. The resolved values describe the configuration actually selected.</p><pre>grep -E '^(permitrootlogin|passwordauthentication) ' sshd-T.txt &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>sshd -T</code> (đã lưu vào <code>sshd-T.txt</code>) cho thấy trạng thái hiệu lực sau khi ghép mọi tệp <code>Include</code> và giá trị mặc định. Thêm neo đầu dòng <code>^</code> và khoảng trắng sau tên khoá giúp tránh khớp nhầm các dòng như <code>kerberosauthentication</code> hay <code>pubkeyauthentication</code>.</p><pre># Lọc từ sshd-T.txt để lấy đúng giá trị hệ thống đang áp dụng, tránh bị đánh lừa bởi sshd_config\ngrep -E '^(permitrootlogin|passwordauthentication) ' sshd-T.txt &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.5 Grouping status codes",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "uniq",
+        "awk",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-12-5-tong-ket"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '500\\n200\\n500\\n500\\n' | uniq -c | awk '{print $1, $2}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '500\\n200\\n500\\n500\\n' | uniq -c | awk '{print $1, $2}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.5 Grouping status codes\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n1 500\n1 200\n2 500\n\nuniq counts adjacent runs, so separated occurrences of the same status form distinct groups.\n\n`uniq -c` chỉ gộp các dòng giống nhau nằm **liền kề** và đặt số đếm ở cột đầu tiên. Vì dữ liệu chưa qua `sort`, dòng `500` đầu tiên đứng riêng (đếm là 1), tiếp theo là `200` (1), rồi hai dòng `500` cuối đứng liền nhau mới được gộp thành 2.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>1 500\n1 200\n2 500</pre><p>uniq counts adjacent runs, so separated occurrences of the same status form distinct groups.</p>",
+      "solutionExplanationHtmlVi": "<pre>1 500\n1 200\n2 500</pre><p><code>uniq -c</code> chỉ gộp các dòng giống nhau nằm <b>liền kề</b> và đặt số đếm ở cột đầu tiên. Vì dữ liệu chưa qua <code>sort</code>, dòng <code>500</code> đầu tiên đứng riêng (đếm là 1), tiếp theo là <code>200</code> (1), rồi hai dòng <code>500</code> cuối đứng liền nhau mới được gộp thành 2.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>1 200\n3 500</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>1 500\n1 200\n2 500</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>3 500\n1 200</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>500 1\n200 1\n500 2</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>uniq counts adjacent runs, so separated occurrences of the same status form distinct groups.</p><p><i>VI: <code>uniq -c</code> chỉ gộp các dòng giống nhau nằm <b>liền kề</b> và đặt số đếm ở cột đầu tiên. Vì dữ liệu chưa qua <code>sort</code>, dòng <code>500</code> đầu tiên đứng riêng (đếm là 1), tiếp theo là <code>200</code> (1), rồi hai dòng <code>500</code> cuối đứng liền nhau mới được gộp thành 2.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.5 Compose a pipeline to rank 5xx errors in order logs",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "jq",
+        "sort",
+        "uniq",
+        "awk"
+      ],
+      "prerequisites": [
+        "lnx-12-5-tong-ket"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The core idea of the entire course is <b>composition</b>: joining small, single-purpose tools with pipes (<code>|</code>) instead of writing one big program.<br><br>The file <code>don-hang.jsonl</code> contains order-service logs where each line is a JSON object with <code>ts</code>, <code>status</code>, <code>endpoint</code>, and <code>ms</code>.<br><br>Compose a pipeline (<code>jq</code>, <code>sort</code>, <code>uniq -c</code>, <code>awk</code>, ...) to:<br>1. Keep only entries with <code>status &gt;= 500</code> (including 500, 502, 503, ...).<br>2. Count errors per <code>endpoint</code>.<br>3. Sort descending by error count and save to <code>ket-qua.txt</code>.<br><br>Each line in <code>ket-qua.txt</code> must be <code>&lt;count&gt; &lt;endpoint&gt;</code> (one space between them, <b>no</b> leading spaces):</p><pre>4 /api/checkout\n2 /api/payment</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Ý tưởng cốt lõi của toàn khoá là <b>ghép nối</b> (composition): nối các công cụ nhỏ bằng ống dẫn (<code>|</code>) thay vì viết một chương trình lớn.<br><br>Tệp <code>don-hang.jsonl</code> chứa log của dịch vụ đặt hàng, mỗi dòng là một đối tượng JSON có các trường <code>ts</code>, <code>status</code>, <code>endpoint</code>, <code>ms</code>.<br><br>Hãy ghép nối các công cụ (<code>jq</code>, <code>sort</code>, <code>uniq -c</code>, <code>awk</code>, ...) để:<br>1. Lọc các dòng có mã trạng thái <code>status &gt;= 500</code> (bao gồm 500, 502, 503, ...).<br>2. Đếm số lần lỗi theo từng <code>endpoint</code>.<br>3. Sắp xếp giảm dần theo số lần lỗi và ghi vào <code>ket-qua.txt</code>.<br><br>Định dạng mỗi dòng trong <code>ket-qua.txt</code> là <code>&lt;số_lần&gt; &lt;endpoint&gt;</code> (đúng một dấu cách ở giữa, <b>không</b> có khoảng trắng ở đầu dòng):</p><pre>4 /api/checkout\n2 /api/payment</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use jq to select server errors and extract endpoints.|||Dùng `jq -r 'select(.status >= 500) | .endpoint' don-hang.jsonl` để lấy danh sách endpoint bị lỗi 5xx.",
+        "Sort before counting and rank the totals numerically.|||Nhớ `sort` trước khi `uniq -c`, rồi `sort -rn`, và dùng `awk '{print $1, $2}'` để bỏ khoảng trắng đầu dòng do `uniq -c` thêm vào."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-125-compose-a-pipeline-to-rank-5xx-erro.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > don-hang.jsonl\n{\"ts\":\"2026-09-10T14:00:01Z\",\"status\":200,\"endpoint\":\"/api/checkout\",\"ms\":120}\n{\"ts\":\"2026-09-10T14:00:05Z\",\"status\":500,\"endpoint\":\"/api/checkout\",\"ms\":910}\n{\"ts\":\"2026-09-10T14:00:09Z\",\"status\":502,\"endpoint\":\"/api/payment\",\"ms\":1400}\n{\"ts\":\"2026-09-10T14:00:12Z\",\"status\":404,\"endpoint\":\"/api/checkout\",\"ms\":45}\n{\"ts\":\"2026-09-10T14:00:18Z\",\"status\":503,\"endpoint\":\"/api/inventory\",\"ms\":2010}\n{\"ts\":\"2026-09-10T14:00:21Z\",\"status\":502,\"endpoint\":\"/api/checkout\",\"ms\":880}\n{\"ts\":\"2026-09-10T14:00:25Z\",\"status\":200,\"endpoint\":\"/api/payment\",\"ms\":150}\n{\"ts\":\"2026-09-10T14:00:30Z\",\"status\":500,\"endpoint\":\"/api/payment\",\"ms\":1120}\n{\"ts\":\"2026-09-10T14:00:34Z\",\"status\":503,\"endpoint\":\"/api/checkout\",\"ms\":2500}\n{\"ts\":\"2026-09-10T14:00:40Z\",\"status\":400,\"endpoint\":\"/api/inventory\",\"ms\":30}\n{\"ts\":\"2026-09-10T14:00:45Z\",\"status\":500,\"endpoint\":\"/api/checkout\",\"ms\":990}\n{\"ts\":\"2026-09-10T14:00:50Z\",\"status\":200,\"endpoint\":\"/api/inventory\",\"ms\":95}\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-125-compose-a-pipeline-to-rank-5xx-erro.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n    echo \"Chưa thấy tệp ket-qua.txt.\"\n    exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n    echo \"Tệp ket-qua.txt đang rỗng.\"\n    exit 1\nfi\nif grep -qE '^[[:space:]]' ket-qua.txt; then\n    echo \"Các dòng trong ket-qua.txt vẫn còn khoảng trắng thừa ở đầu dòng.\"\n    exit 1\nfi\nexp=$(printf '4 /api/checkout\\n2 /api/payment\\n1 /api/inventory\\n')\ngot=$(cat ket-qua.txt)\nif [ \"$got\" != \"$exp\" ]; then\n    lines=$(wc -l < ket-qua.txt | tr -d ' ')\n    if [ \"$lines\" -gt 3 ]; then\n        echo \"Có endpoint bị lặp dòng trong ket-qua.txt; bạn có quên sắp xếp trước khi đếm không?\"\n    else\n        echo \"Số lần lỗi 5xx hoặc thứ tự giảm dần trong ket-qua.txt chưa đúng.\"\n    fi\n    exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Ghép nối 5 công cụ nhỏ: lọc JSON -> gom nhóm -> đếm -> xếp giảm dần -> chuẩn hoá khoảng trắng\njq -r 'select(.status >= 500) | .endpoint' don-hang.jsonl \\\n  | sort \\\n  | uniq -c \\\n  | sort -rn \\\n  | awk '{print $1, $2}' > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first sort groups requests by endpoint. Counting and ranking then exposes the most frequent failures.</p><pre>jq -r 'select(.status &gt;= 500) | .endpoint' don-hang.jsonl \\\n  | sort \\\n  | uniq -c \\\n  | sort -rn \\\n  | awk '{print $1, $2}' &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Mỗi công cụ làm đúng một việc: <code>jq</code> trích <code>endpoint</code> có lỗi <code>&gt;= 500</code>, <code>sort</code> xếp các dòng giống nhau đứng cạnh nhau để <code>uniq -c</code> đếm đúng, <code>sort -rn</code> đưa endpoint lỗi nhiều nhất lên đầu, và <code>awk '{print $1, $2}'</code> bỏ khoảng trắng căn lề mà <code>uniq -c</code> thêm vào (khác độ rộng giữa BSD và GNU). Lỗi phổ biến nhất là quên <code>sort</code> trước <code>uniq -c</code> hoặc chỉ lọc <code>status == 500</code> làm sót 502 và 503.</p><pre># Ghép nối 5 công cụ nhỏ: lọc JSON -&gt; gom nhóm -&gt; đếm -&gt; xếp giảm dần -&gt; chuẩn hoá khoảng trắng\njq -r 'select(.status &gt;= 500) | .endpoint' don-hang.jsonl \\\n  | sort \\\n  | uniq -c \\\n  | sort -rn \\\n  | awk '{print $1, $2}' &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.5 Summarize LabFlow server diagnostics into a runbook",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "cat",
+        "command substitution",
+        "parameter expansion"
+      ],
+      "prerequisites": [
+        "lnx-12-5-tong-ket"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> project team captured four diagnostic files from a troubled server:<br>- <code>df-h.txt</code> and <code>df-i.txt</code>: disk space and inode usage.<br>- <code>ss-tlnp.txt</code>: listening network sockets.<br>- <code>systemctl-cat.txt</code>: output of <code>systemctl cat labflow.service</code>, including both the base unit and its <code>override.conf</code> drop-in.<br><br>Practice <b>verifying resolved state</b> and <b>leaving documentation behind</b> by creating <code>runbook.txt</code> containing:<br>- At least <b>one comment line</b> starting with <code>#</code> (with a short note about the incident).<br>- These exact 3 <code>KEY=VALUE</code> lines:<br>  - <code>INODE_FULL_MOUNT=&lt;mount point at 100% IUse% in df-i.txt&gt;</code><br>  - <code>APP_LISTEN=&lt;local address:port where the node process is listening in ss-tlnp.txt&gt;</code><br>  - <code>EFFECTIVE_MEMORY_MAX=&lt;last effective MemoryMax value in systemctl-cat.txt&gt;</code><br><br>Example <code>runbook.txt</code> format:</p><pre># LabFlow incident diagnostic notes\nINODE_FULL_MOUNT=/some/path\nAPP_LISTEN=127.0.0.1:0000\nEFFECTIVE_MEMORY_MAX=128M</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm đồ án <b>LabFlow</b> vừa thu thập bốn tệp chẩn đoán từ máy chủ bị sự cố:<br>- <code>df-h.txt</code> và <code>df-i.txt</code>: dung lượng đĩa và mức dùng inode.<br>- <code>ss-tlnp.txt</code>: các cổng mạng đang mở.<br>- <code>systemctl-cat.txt</code>: kết quả <code>systemctl cat labflow.service</code> gồm cả tệp unit chính và tệp ghi đè <code>override.conf</code>.<br><br>Hãy áp dụng thói quen <b>kiểm chứng trạng thái hiệu lực</b> và <b>để lại tài liệu</b> bằng cách tạo tệp <code>runbook.txt</code> gồm:<br>- Ít nhất <b>một dòng chú thích</b> bắt đầu bằng <code>#</code> (có nội dung ngắn mô tả sự cố).<br>- Đúng 3 dòng dạng <code>KEY=VALUE</code> sau:<br>  - <code>INODE_FULL_MOUNT=&lt;điểm gắn phân vùng có IUse% là 100% trong df-i.txt&gt;</code><br>  - <code>APP_LISTEN=&lt;địa_chỉ:cổng mà tiến trình node đang lắng nghe trong ss-tlnp.txt&gt;</code><br>  - <code>EFFECTIVE_MEMORY_MAX=&lt;giá trị MemoryMax hiệu lực sau cùng trong systemctl-cat.txt&gt;</code><br><br>Ví dụ định dạng <code>runbook.txt</code>:</p><pre># Ghi chú chẩn đoán sự cố LabFlow\nINODE_FULL_MOUNT=/duong/dan\nAPP_LISTEN=127.0.0.1:0000\nEFFECTIVE_MEMORY_MAX=128M</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Extract the full mount, application listener and memory limit.|||Đĩa còn trống trên `df-h.txt` vẫn có thể báo đầy nếu hết inode trên `df-i.txt`. Với `systemctl cat`, dòng `MemoryMax=` xuất hiện sau cùng trong `override.conf` là giá trị hiệu lực.",
+        "Use the recorded values to fill the runbook.|||Bạn có thể dùng `awk` trên từng tệp để trích đúng giá trị rồi ghi kèm dòng `# ...` vào `runbook.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-125-summarize-labflow-server-diagnostic.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > df-h.txt\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/vda1        40G   17G   23G  42% /\n/dev/vdb1        10G  1.8G  8.2G  18% /var/spool\nEOF\ncat <<'EOF' > df-i.txt\nFilesystem     Inodes  IUsed  IFree IUse% Mounted on\n/dev/vda1      524288  62914 461374   12% /\n/dev/vdb1       65536  65536      0  100% /var/spool\nEOF\ncat <<'EOF' > ss-tlnp.txt\nState  Recv-Q Send-Q Local Address:Port Peer Address:Port Process\nLISTEN 0      511    0.0.0.0:80         0.0.0.0:*         users:((\"nginx\",pid=412,fd=6))\nLISTEN 0      511    127.0.0.1:8080     0.0.0.0:*         users:((\"node\",pid=891,fd=18))\nEOF\ncat <<'EOF' > systemctl-cat.txt\n# /etc/systemd/system/labflow.service\n[Unit]\nDescription=LabFlow API\n\n[Service]\nExecStart=/usr/bin/node /srv/labflow/server.js\nMemoryMax=512M\n\n# /etc/systemd/system/labflow.service.d/override.conf\n[Service]\nMemoryMax=256M\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-125-summarize-labflow-server-diagnostic.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f runbook.txt ]; then\n    echo \"Chưa thấy tệp runbook.txt.\"\n    exit 1\nfi\nif ! grep -qE '^#[[:space:]]*[^[:space:]]' runbook.txt; then\n    echo \"Tệp runbook.txt cần ít nhất một dòng chú thích bắt đầu bằng # có nội dung.\"\n    err=1\nfi\ncheck_kv() {\n    key=\"$1\"\n    expected=\"$2\"\n    msg=\"$3\"\n    cnt=$(grep -c \"^${key}=\" runbook.txt || true)\n    if [ \"$cnt\" -ne 1 ]; then\n        echo \"Thiếu hoặc bị trùng dòng ${key}= trong runbook.txt.\"\n        err=1\n        return\n    fi\n    val=$(grep \"^${key}=\" runbook.txt | sed \"s/^${key}=//\")\n    if [ \"$val\" != \"$expected\" ]; then\n        echo \"$msg\"\n        err=1\n    fi\n}\ncheck_kv \"INODE_FULL_MOUNT\" \"/var/spool\" \"Giá trị INODE_FULL_MOUNT chưa đúng phân vùng đạt 100% inode trong df-i.txt.\"\ncheck_kv \"APP_LISTEN\" \"127.0.0.1:8080\" \"Giá trị APP_LISTEN chưa đúng địa chỉ:cổng của tiến trình node trong ss-tlnp.txt.\"\ncheck_kv \"EFFECTIVE_MEMORY_MAX\" \"256M\" \"Giá trị EFFECTIVE_MEMORY_MAX chưa phản ánh đúng cấu hình ghi đè sau cùng trong systemctl-cat.txt.\"\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Trích đúng trạng thái hiệu lực từ các tệp chẩn đoán và ghi vào runbook.txt kèm dòng chú thích\nmount_full=$(awk '$5 == \"100%\" { print $6 }' df-i.txt)\napp_listen=$(awk '/\"node\"/ { print $4 }' ss-tlnp.txt)\nmem_max=$(awk -F= '/^MemoryMax=/ { v = $2 } END { print v }' systemctl-cat.txt)\n\ncat <<EOF > runbook.txt\n# Ghi chú sự cố LabFlow: hết inode và xác nhận cấu hình hiệu lực\nINODE_FULL_MOUNT=${mount_full}\nAPP_LISTEN=${app_listen}\nEFFECTIVE_MEMORY_MAX=${mem_max}\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The snapshots document distinct conditions. The runbook should preserve their specific values for follow-up.</p><pre>mount_full=$(awk '$5 == \"100%\" { print $6 }' df-i.txt)\napp_listen=$(awk '/\"node\"/ { print $4 }' ss-tlnp.txt)\nmem_max=$(awk -F= '/^MemoryMax=/ { v = $2 } END { print v }' systemctl-cat.txt)\n\ncat &lt;&lt;EOF &gt; runbook.txt\nINODE_FULL_MOUNT=${mount_full}\nAPP_LISTEN=${app_listen}\nEFFECTIVE_MEMORY_MAX=${mem_max}\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Bài này gộp ba kiểm tra kinh điển của Cung 4: <code>df -i</code> phát hiện cạn inode dù <code>df -h</code> vẫn còn trống, <code>ss -tlnp</code> xác nhận <code>node</code> nghe trên <code>127.0.0.1:8080</code>, và <code>systemctl cat</code> cho thấy <code>override.conf</code> ghi đè <code>MemoryMax</code> xuống <code>256M</code>. Lỗi hay gặp là dùng <code>head -n 1</code> lấy nhầm giá trị cũ ở unit gốc hoặc quên ghi chú thích để người sau (và chính mình sau này) hiểu bối cảnh.</p><pre># Trích đúng trạng thái hiệu lực từ các tệp chẩn đoán và ghi vào runbook.txt kèm dòng chú thích\nmount_full=$(awk '$5 == \"100%\" { print $6 }' df-i.txt)\napp_listen=$(awk '/\"node\"/ { print $4 }' ss-tlnp.txt)\nmem_max=$(awk -F= '/^MemoryMax=/ { v = $2 } END { print v }' systemctl-cat.txt)\n\ncat &lt;&lt;EOF &gt; runbook.txt\n# Ghi chú sự cố LabFlow: hết inode và xác nhận cấu hình hiệu lực\nINODE_FULL_MOUNT=${mount_full}\nAPP_LISTEN=${app_listen}\nEFFECTIVE_MEMORY_MAX=${mem_max}\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.5 Write a quick-sweep script that keeps going when a command is missing",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "set",
+        "cat",
+        "bash",
+        "printf"
+      ],
+      "prerequisites": [
+        "lnx-12-5-tong-ket"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>As in Lesson 12.5's practice, a quick diagnostic sweep script must <b>keep going even when a check command is missing on an unfamiliar machine</b> — unlike normal automation scripts that use <code>set -e</code> to abort on error.<br><br>Write an executable script <code>bai.sh</code> (starting with <code>#!/usr/bin/env bash</code>, <code>chmod +x bai.sh</code>, syntax-checked with <code>bash -n bai.sh</code>) that:<br>1. Accepts 1 optional target directory argument. If omitted, defaults to <code>.</code>. If the directory does not exist, prints an error to <code>stderr</code> (<code>&gt;&amp;2</code>) and exits non-zero.<br>2. Prints 4 sections to <code>stdout</code> in exact order:</p><pre>=== TARGET ===\n&lt;target directory path&gt;\n=== FILES ===\n&lt;total count of regular files inside the directory, recursively&gt;\n=== PROBE ===\n&lt;output of running: labflow-probe \"&lt;dir&gt;\" (must keep going if missing)&gt;\n=== DONE ===\nsweep complete</pre><p>3. Even when <code>labflow-probe</code> is not in <code>PATH</code>, the script must still print all 4 <code>=== ... ===</code> headers, print <code>sweep complete</code>, and exit <code>0</code>.<br><br><code>mau-du-lieu/</code> and <code>fake-bin/labflow-probe</code> are provided so you can test both cases:<br>- Tool present: <code>PATH=\"./fake-bin:$PATH\" ./bai.sh mau-du-lieu</code><br>- Tool missing: <code>./bai.sh mau-du-lieu</code></p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong phần thực hành của Bài 12.5, một script quét chẩn đoán nhanh (sweep) cần <b>chạy tiếp dù một lệnh kiểm tra bị thiếu trên máy lạ</b> — khác với script tự động hoá thông thường vốn dùng <code>set -e</code> để dừng ngay khi có lỗi.<br><br>Hãy viết script <code>bai.sh</code> (dòng đầu <code>#!/usr/bin/env bash</code>, đã cấp quyền <code>chmod +x bai.sh</code> và kiểm cú pháp bằng <code>bash -n bai.sh</code>) hoạt động như sau:<br>1. Nhận 1 tham số tuỳ chọn là đường dẫn thư mục cần quét. Nếu không truyền tham số, mặc định dùng <code>.</code>. Nếu thư mục không tồn tại, in lỗi ra <code>stderr</code> (<code>&gt;&amp;2</code>) và thoát mã khác 0.<br>2. In lần lượt 4 mục ra <code>stdout</code> theo đúng thứ tự:</p><pre>=== TARGET ===\n&lt;đường dẫn thư mục đang quét&gt;\n=== FILES ===\n&lt;tổng số tệp thường bên trong thư mục, kể cả thư mục con&gt;\n=== PROBE ===\n&lt;kết quả chạy lệnh: labflow-probe \"&lt;thư mục&gt;\" (nếu không tìm thấy lệnh này vẫn phải chạy tiếp)&gt;\n=== DONE ===\nsweep complete</pre><p>3. Kể cả khi <code>labflow-probe</code> không có trong <code>PATH</code>, script vẫn phải in đủ 4 tiêu đề <code>=== ... ===</code>, dòng <code>sweep complete</code> và thoát mã <code>0</code>.<br><br>Trong thư mục hiện tại có sẵn <code>mau-du-lieu/</code> và <code>fake-bin/labflow-probe</code> để bạn chạy thử cả hai trường hợp:<br>- Có lệnh: <code>PATH=\"./fake-bin:$PATH\" ./bai.sh mau-du-lieu</code><br>- Thiếu lệnh: <code>./bai.sh mau-du-lieu</code></p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check tool availability before each optional probe.|||Đừng đặt `set -e` toàn cục trong script quét; hoặc dùng `if command -v labflow-probe >/dev/null 2>&1; then ...` để kiểm tra an toàn trước khi gọi.",
+        "Quote the directory and count regular files.|||Luôn đặt `\"$dir\"` trong dấu nháy kép để không vỡ khi tên thư mục có dấu cách, và dùng `find \"$dir\" -type f | wc -l | tr -d ' '` để đếm tệp gọn trên cả Mac và Linux."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-125-write-a-quick-sweep-script-that-kee.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p \"mau-du-lieu/nhom a\" \"fake-bin\"\nprintf 'hello\\n' > \"mau-du-lieu/a.txt\"\nprintf 'world\\n' > \"mau-du-lieu/nhom a/b c.txt\"\ncat <<'EOF' > fake-bin/labflow-probe\n#!/usr/bin/env bash\nprintf 'probe-ok: %s\\n' \"${1:-}\"\nEOF\nchmod +x fake-bin/labflow-probe\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-125-write-a-quick-sweep-script-that-kee.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f bai.sh ]; then\n    echo \"Chưa thấy tệp bai.sh.\"\n    exit 1\nfi\nif ! head -n 1 bai.sh | grep -qE '^#!.*bash'; then\n    echo \"Dòng đầu tiên của bai.sh phải là shebang cho bash.\"\n    err=1\nfi\nif [ ! -x bai.sh ]; then\n    echo \"Tệp bai.sh chưa có quyền thực thi (chmod +x).\"\n    err=1\nfi\nif ! bash -n bai.sh >/dev/null 2>&1; then\n    echo \"Tệp bai.sh có lỗi cú pháp khi kiểm bằng bash -n.\"\n    exit 1\nfi\n\nwork=$(mktemp -d ./.kiem_ex5.XXXXXX)\ntrap 'rm -rf \"$work\"' EXIT\n\nd1=\"$work/du lieu co dau cach\"\nmkdir -p \"$d1/con mot\"\nprintf '1\\n' > \"$d1/mot.txt\"\nprintf '2\\n' > \"$d1/hai ba.txt\"\nprintf '3\\n' > \"$d1/con mot/bon.txt\"\n\nout1=\"$work/out1.txt\"\nif ! PATH=\"./fake-bin:$PATH\" ./bai.sh \"$d1\" >\"$out1\" 2>\"$work/err1.txt\"; then\n    echo \"Chạy bai.sh với thư mục có dấu cách khi có labflow-probe lại thoát lỗi.\"\n    err=1\nelse\n    exp1=$(printf '=== TARGET ===\\n%s\\n=== FILES ===\\n3\\n=== PROBE ===\\nprobe-ok: %s\\n=== DONE ===\\nsweep complete\\n' \"$d1\" \"$d1\")\n    got1=$(cat \"$out1\")\n    if [ \"$got1\" != \"$exp1\" ]; then\n        echo \"Kết quả chạy với thư mục có dấu cách chưa đúng đủ 4 mục hoặc bị vỡ tên có dấu cách.\"\n        err=1\n    fi\nfi\n\nd2=\"$work/thu muc rong\"\nmkdir -p \"$d2\"\nout2=\"$work/out2.txt\"\nif ! ./bai.sh \"$d2\" >\"$out2\" 2>\"$work/err2.txt\"; then\n    echo \"Khi thiếu lệnh labflow-probe, script quét vẫn phải chạy tiếp và thoát 0 thay vì dừng giữa chừng.\"\n    err=1\nelse\n    if ! grep -qx '=== TARGET ===' \"$out2\" || ! grep -qx '=== FILES ===' \"$out2\" || ! grep -qx '=== PROBE ===' \"$out2\" || ! grep -qx '=== DONE ===' \"$out2\" || ! grep -qx 'sweep complete' \"$out2\"; then\n        echo \"Khi thiếu lệnh labflow-probe, bai.sh chưa in đủ tất cả tiêu đề và dòng kết thúc.\"\n        err=1\n    fi\n    files_val=$(awk '/^=== FILES ===$/ { getline; print; exit }' \"$out2\")\n    if [ \"$files_val\" != \"0\" ]; then\n        echo \"Với thư mục rỗng, mục FILES phải in đúng số 0.\"\n        err=1\n    fi\nfi\n\nout3=\"$work/out3.txt\"\nif ! (cd \"$d2\" && ../../bai.sh) >\"$out3\" 2>\"$work/err3.txt\"; then\n    echo \"Chạy bai.sh không truyền tham số phải mặc định dùng thư mục hiện tại và thoát 0.\"\n    err=1\nelse\n    if ! grep -qx '=== DONE ===' \"$out3\"; then\n        echo \"Chạy bai.sh không truyền tham số chưa in đủ các mục quét.\"\n        err=1\n    fi\nfi\n\nif ./bai.sh \"$work/khong-ton-tai\" >\"$work/out4.txt\" 2>\"$work/err4.txt\"; then\n    echo \"Khi truyền thư mục không tồn tại, bai.sh phải thoát mã khác 0.\"\n    err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo script quét nhanh không bật set -e để luôn in hết các mục dù thiếu công cụ kiểm tra\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -u\n\ndir=\"${1:-.}\"\nif [ ! -d \"$dir\" ]; then\n    printf 'Thu muc khong ton tai: %s\\n' \"$dir\" >&2\n    exit 1\nfi\n\nprintf '=== TARGET ===\\n%s\\n' \"$dir\"\n\ncount=$(find \"$dir\" -type f | wc -l | tr -d ' ')\nprintf '=== FILES ===\\n%s\\n' \"$count\"\n\nprintf '=== PROBE ===\\n'\nif command -v labflow-probe >/dev/null 2>&1; then\n    labflow-probe \"$dir\" || true\nelse\n    printf 'labflow-probe: missing\\n'\nfi\n\nprintf '=== DONE ===\\n'\nprintf 'sweep complete\\n'\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A missing tool should affect only its own diagnostic. The remaining checks still provide useful evidence.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -u\n\ndir=\"${1:-.}\"\nif [ ! -d \"$dir\" ]; then\n    printf 'Thu muc khong ton tai: %s\\n' \"$dir\" &gt;&amp;2\n    exit 1\nfi\n\nprintf '=== TARGET ===\\n%s\\n' \"$dir\"\n\ncount=$(find \"$dir\" -type f | wc -l | tr -d ' ')\nprintf '=== FILES ===\\n%s\\n' \"$count\"\n\nprintf '=== PROBE ===\\n'\nif command -v labflow-probe &gt;/dev/null 2&gt;&amp;1; then\n    labflow-probe \"$dir\" || true\nelse\n    printf 'labflow-probe: missing\\n'\nfi\n\nprintf '=== DONE ===\\n'\nprintf 'sweep complete\\n'\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script quét chẩn đoán là ngoại lệ có chủ đích của <code>set -e</code>: trên một máy lạ hoặc container tối giản, vài công cụ có thể chưa được cài, nên script cần kiểm bằng <code>command -v</code> (hoặc cho phép lệnh lẻ thất bại) để vẫn thu thập được phần còn lại. Quên đặt <code>\"$dir\"</code> trong dấu nháy kép cũng sẽ làm hỏng các đường dẫn chứa dấu cách.</p><pre># Tạo script quét nhanh không bật set -e để luôn in hết các mục dù thiếu công cụ kiểm tra\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -u\n\ndir=\"${1:-.}\"\nif [ ! -d \"$dir\" ]; then\n    printf 'Thu muc khong ton tai: %s\\n' \"$dir\" &gt;&amp;2\n    exit 1\nfi\n\nprintf '=== TARGET ===\\n%s\\n' \"$dir\"\n\ncount=$(find \"$dir\" -type f | wc -l | tr -d ' ')\nprintf '=== FILES ===\\n%s\\n' \"$count\"\n\nprintf '=== PROBE ===\\n'\nif command -v labflow-probe &gt;/dev/null 2&gt;&amp;1; then\n    labflow-probe \"$dir\" || true\nelse\n    printf 'labflow-probe: missing\\n'\nfi\n\nprintf '=== DONE ===\\n'\nprintf 'sweep complete\\n'\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.5 Required environment values",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "bash",
+        "echo",
+        "parameter expansion",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-12-5-tong-ket"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>bash -c 'ENV=\"\"; echo \"A:${ENV:?thieu}\"; echo \"B\"' 2&gt;/dev/null || echo \"LOI\"\nbash -c 'ENV=\"prod\"; echo \"A:${ENV:?thieu}\"; echo \"B\"' 2&gt;/dev/null || echo \"LOI\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>bash -c 'ENV=\"\"; echo \"A:${ENV:?thieu}\"; echo \"B\"' 2&gt;/dev/null || echo \"LOI\"\nbash -c 'ENV=\"prod\"; echo \"A:${ENV:?thieu}\"; echo \"B\"' 2&gt;/dev/null || echo \"LOI\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.5 Required environment values\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nLOI\nA:prod\nB\n\nThe required-value check aborts expansion for the empty variable. The populated value allows both commands to run.\n\nCú pháp `${ENV:?thieu}` kiểm tra biến bắt buộc: nếu `ENV` chưa được đặt **hoặc đang rỗng**, shell phi tương tác lập tức báo lỗi ra `stderr` (ở đây bị ẩn bởi `2>/dev/null`) và thoát mã khác 0 ngay cả khi không bật `set -e`, nên `echo \"B\"` không chạy và nhánh `|| echo \"LOI\"` được thực thi. Ở dòng thứ hai, `ENV=\"prod\"` khác rỗng nên in lần lượt `A:prod` và `B`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>LOI\nA:prod\nB</pre><p>The required-value check aborts expansion for the empty variable. The populated value allows both commands to run.</p>",
+      "solutionExplanationHtmlVi": "<pre>LOI\nA:prod\nB</pre><p>Cú pháp <code>${ENV:?thieu}</code> kiểm tra biến bắt buộc: nếu <code>ENV</code> chưa được đặt <b>hoặc đang rỗng</b>, shell phi tương tác lập tức báo lỗi ra <code>stderr</code> (ở đây bị ẩn bởi <code>2&gt;/dev/null</code>) và thoát mã khác 0 ngay cả khi không bật <code>set -e</code>, nên <code>echo \"B\"</code> không chạy và nhánh <code>|| echo \"LOI\"</code> được thực thi. Ở dòng thứ hai, <code>ENV=\"prod\"</code> khác rỗng nên in lần lượt <code>A:prod</code> và <code>B</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>B\nA:prod\nB</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>LOI\nA:prod\nB</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>A:\nB\nA:prod\nB</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>A:thieu\nB\nA:prod\nB</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The required-value check aborts expansion for the empty variable. The populated value allows both commands to run.</p><p><i>VI: Cú pháp <code>${ENV:?thieu}</code> kiểm tra biến bắt buộc: nếu <code>ENV</code> chưa được đặt <b>hoặc đang rỗng</b>, shell phi tương tác lập tức báo lỗi ra <code>stderr</code> (ở đây bị ẩn bởi <code>2&gt;/dev/null</code>) và thoát mã khác 0 ngay cả khi không bật <code>set -e</code>, nên <code>echo \"B\"</code> không chạy và nhánh <code>|| echo \"LOI\"</code> được thực thi. Ở dòng thứ hai, <code>ENV=\"prod\"</code> khác rỗng nên in lần lượt <code>A:prod</code> và <code>B</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.5 Build a LabFlow maintenance script with --dry-run, trap, and resolved-state audit",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "trap",
+        "cat",
+        "bash",
+        "set"
+      ],
+      "prerequisites": [
+        "lnx-12-5-tong-ket"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You are the Linux owner for the <b>LabFlow</b> server. Combine all four course arcs and the five habits from Lesson 12.5 into a safe maintenance script <code>bai.sh</code> (<code>#!/usr/bin/env bash</code>, <code>set -euo pipefail</code>, <code>chmod +x bai.sh</code>).<br><br>Usage:</p><pre>./bai.sh [--dry-run] &lt;snapshot-dir&gt;</pre><p>Each snapshot directory (a sample <code>snapshot/</code> is provided) contains:<br>- <code>cache/</code>: <code>.tmp</code> files to clean and other files (like <code>.log</code>) to keep; may contain nested subdirectories and spaces in filenames.<br>- <code>service-cat.txt</code>: <code>systemctl cat</code> output that may contain multiple <code>MemoryMax=</code> lines (the last one is the effective value).<br>- <code>access.log</code>: space-separated web access log where column 3 is the HTTP status code (may be empty).<br><br>Requirements for <code>bai.sh</code>:<br>1. <b>Input validation (fail loudly)</b>: if <code>&lt;snapshot-dir&gt;</code> is missing, an unknown option or extra arg is passed, or <code>cache/</code>, <code>service-cat.txt</code>, or <code>access.log</code> is missing, print an error to <code>stderr</code> and exit non-zero.<br>2. <b>Rehearsal mode (look before you change)</b>:<br>   - Count all regular <code>*.tmp</code> files inside <code>&lt;snapshot-dir&gt;/cache</code> (<code>TMP_FILES</code>).<br>   - With <code>--dry-run</code>: set <code>MODE=dry-run</code> and do <b>not</b> delete any <code>.tmp</code> files.<br>   - Without <code>--dry-run</code>: set <code>MODE=apply</code> and <b>delete</b> all <code>*.tmp</code> files in <code>cache/</code> (leaving non-<code>.tmp</code> files untouched).<br>3. <b>Resolved state &amp; composition</b>:<br>   - <code>EFFECTIVE_MEMORY_MAX</code>: value from the <b>last</b> <code>MemoryMax=</code> line in <code>service-cat.txt</code> (or <code>unknown</code> if none exists).<br>   - <code>ERROR_5XX</code>: count of lines in <code>access.log</code> whose HTTP status (column 3) is <code>&gt;= 500</code> (or <code>0</code> if empty/none).<br>4. <b>Atomic report &amp; temp cleanup</b>:<br>   - Create a temp file in the current directory (do not use <code>/tmp</code>), register a <code>trap</code> to clean it up on exit, write the report to it, then <code>mv</code> it to <code>&lt;snapshot-dir&gt;/report.txt</code> with these exact 4 lines:</p><pre>MODE=dry-run\nTMP_FILES=3\nEFFECTIVE_MEMORY_MAX=256M\nERROR_5XX=4</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn là người phụ trách Linux cho máy chủ <b>LabFlow</b>. Hãy gộp các kỹ năng xuyên suốt cả 4 cung đường và 5 thói quen của Bài 12.5 để viết script bảo trì an toàn <code>bai.sh</code> (<code>#!/usr/bin/env bash</code>, bật <code>set -euo pipefail</code>, cấp quyền <code>chmod +x bai.sh</code>).<br><br>Cách chạy:</p><pre>./bai.sh [--dry-run] &lt;thu-muc-snapshot&gt;</pre><p>Mỗi thư mục snapshot (có sẵn mẫu <code>snapshot/</code> để bạn thử) chứa:<br>- <code>cache/</code>: có các tệp <code>.tmp</code> cần dọn và các tệp khác (như <code>.log</code>) cần giữ; có thể có thư mục con và dấu cách trong tên tệp.<br>- <code>service-cat.txt</code>: kết quả <code>systemctl cat</code> có thể chứa nhiều dòng <code>MemoryMax=</code> (dòng sau cùng mới là giá trị hiệu lực).<br>- <code>access.log</code>: log truy cập cách nhau bằng dấu cách, cột 3 là mã HTTP (có thể là tệp rỗng).<br><br>Yêu cầu cho <code>bai.sh</code>:<br>1. <b>Kiểm tra đầu vào (cho cái hỏng kêu to)</b>: nếu thiếu <code>&lt;thu-muc-snapshot&gt;</code>, có cờ lạ, thừa tham số, hoặc thiếu <code>cache/</code>, <code>service-cat.txt</code>, <code>access.log</code>, hãy in lỗi ra <code>stderr</code> và thoát mã khác 0.<br>2. <b>Chế độ diễn thử (nhìn trước khi đổi)</b>:<br>   - Đếm tất cả tệp thường <code>*.tmp</code> bên trong <code>&lt;thu-muc-snapshot&gt;/cache</code> (<code>TMP_FILES</code>).<br>   - Nếu có <code>--dry-run</code>: đặt <code>MODE=dry-run</code> và <b>không xoá</b> bất kỳ tệp <code>.tmp</code> nào.<br>   - Nếu không có <code>--dry-run</code>: đặt <code>MODE=apply</code> và <b>xoá hết</b> các tệp <code>*.tmp</code> trong <code>cache/</code> (giữ nguyên mọi tệp không phải <code>.tmp</code>).<br>3. <b>Trạng thái hiệu lực &amp; ghép nối</b>:<br>   - <code>EFFECTIVE_MEMORY_MAX</code>: giá trị của dòng <code>MemoryMax=</code> <b>cuối cùng</b> trong <code>service-cat.txt</code> (nếu không có dòng nào thì ghi <code>unknown</code>).<br>   - <code>ERROR_5XX</code>: số dòng trong <code>access.log</code> có mã HTTP (cột 3) <code>&gt;= 500</code> (nếu tệp rỗng hoặc không có lỗi thì ghi <code>0</code>).<br>4. <b>Ghi báo cáo nguyên tử &amp; dọn tệp tạm</b>:<br>   - Tạo tệp tạm ngay trong thư mục hiện tại (không dùng <code>/tmp</code>), dùng <code>trap</code> để luôn dọn tệp tạm khi thoát, ghi nội dung vào tệp tạm rồi <code>mv</code> sang <code>&lt;thu-muc-snapshot&gt;/report.txt</code> theo đúng 4 dòng:</p><pre>MODE=dry-run\nTMP_FILES=3\nEFFECTIVE_MEMORY_MAX=256M\nERROR_5XX=4</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Parse the preview switch and validate the snapshot.|||Xử lý `--dry-run` trước bằng `if [ \"${1:-}\" = \"--dry-run\" ]; then dry_run=1; shift; fi`, rồi kiểm `[ \"$#\" -eq 1 ]` và kiểm đủ `cache/`, `service-cat.txt`, `access.log`.",
+        "Use a temporary report and an EXIT trap.|||Dùng `find \"$dir/cache\" -type f -name '*.tmp' -exec rm -f -- {} +` để xoá an toàn tên có dấu cách; dùng `mktemp ./report.tmp.XXXXXX` kèm `trap 'rm -f \"$tmp_report\"' EXIT` để không bao giờ để lại tệp tạm thừa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-125-build-a-labflow-maintenance-script-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p \"snapshot/cache/sub\"\nprintf 'tmp1\\n' > \"snapshot/cache/old.tmp\"\nprintf 'tmp2\\n' > \"snapshot/cache/tam 1.tmp\"\nprintf 'tmp3\\n' > \"snapshot/cache/sub/temp 2.tmp\"\nprintf 'log1\\n' > \"snapshot/cache/keep.log\"\nprintf 'log2\\n' > \"snapshot/cache/server log.log\"\n\ncat <<'EOF' > snapshot/service-cat.txt\n# /etc/systemd/system/labflow.service\n[Service]\nExecStart=/usr/bin/node /srv/labflow/server.js\nMemoryMax=512M\n\n# /etc/systemd/system/labflow.service.d/override.conf\n[Service]\nMemoryMax=256M\nEOF\n\ncat <<'EOF' > snapshot/access.log\n2026-09-10 14:01:01 200 /api/health\n2026-09-10 14:01:05 500 /api/orders\n2026-09-10 14:01:09 404 /api/missing\n2026-09-10 14:01:12 502 /api/orders\n2026-09-10 14:01:18 503 /api/checkout\n2026-09-10 14:01:25 200 /api/orders\n2026-09-10 14:01:30 500 /api/payment\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-125-build-a-labflow-maintenance-script-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f bai.sh ]; then\n    echo \"Chưa thấy tệp bai.sh.\"\n    exit 1\nfi\nif ! head -n 1 bai.sh | grep -qE '^#!.*bash'; then\n    echo \"Dòng đầu tiên của bai.sh phải là shebang cho bash.\"\n    err=1\nfi\nif [ ! -x bai.sh ]; then\n    echo \"Tệp bai.sh chưa có quyền thực thi (chmod +x).\"\n    err=1\nfi\nif ! bash -n bai.sh >/dev/null 2>&1; then\n    echo \"Tệp bai.sh có lỗi cú pháp khi kiểm bằng bash -n.\"\n    exit 1\nfi\n\nwork=$(mktemp -d ./.kiem_ex6.XXXXXX)\ntrap 'rm -rf \"$work\"' EXIT\n\nbefore_root=$(ls -A | sort)\n\nif ./bai.sh >/dev/null 2>&1; then\n    echo \"Khi thiếu tham số, bai.sh phải thoát mã khác 0.\"\n    err=1\nfi\nif ./bai.sh --sai-co \"$work\" >/dev/null 2>&1; then\n    echo \"Khi gặp tuỳ chọn không hợp lệ, bai.sh phải thoát mã khác 0.\"\n    err=1\nfi\nif ./bai.sh \"$work/khong-ton-tai\" >/dev/null 2>&1; then\n    echo \"Khi thư mục snapshot không tồn tại, bai.sh phải thoát mã khác 0.\"\n    err=1\nfi\n\nd1=\"$work/may chu 1\"\nmkdir -p \"$d1/cache/thu muc con\"\nprintf 'a\\n' > \"$d1/cache/mot.tmp\"\nprintf 'b\\n' > \"$d1/cache/hai ba.tmp\"\nprintf 'c\\n' > \"$d1/cache/thu muc con/bon nam.tmp\"\nprintf 'k\\n' > \"$d1/cache/giu lai.log\"\ncat <<'EOF' > \"$d1/service-cat.txt\"\n# /etc/systemd/system/labflow.service\n[Service]\nMemoryMax=1G\n# /etc/systemd/system/labflow.service.d/override.conf\n[Service]\nMemoryMax=384M\nEOF\ncat <<'EOF' > \"$d1/access.log\"\n2026-09-10 10:00:01 200 /health\n2026-09-10 10:00:02 500 /orders\n2026-09-10 10:00:03 502 /orders\n2026-09-10 10:00:04 404 /nope\n2026-09-10 10:00:05 503 /pay\nEOF\n\nif ! ./bai.sh --dry-run \"$d1\" >/dev/null 2>&1; then\n    echo \"Chạy bai.sh ở chế độ --dry-run với thư mục có dấu cách bị lỗi.\"\n    err=1\nelse\n    if [ ! -f \"$d1/cache/mot.tmp\" ] || [ ! -f \"$d1/cache/hai ba.tmp\" ] || [ ! -f \"$d1/cache/thu muc con/bon nam.tmp\" ]; then\n        echo \"Chế độ --dry-run không được xoá bất kỳ tệp .tmp nào.\"\n        err=1\n    fi\n    exp_dry=$(printf 'MODE=dry-run\\nTMP_FILES=3\\nEFFECTIVE_MEMORY_MAX=384M\\nERROR_5XX=3\\n')\n    if [ ! -f \"$d1/report.txt\" ] || [ \"$(cat \"$d1/report.txt\")\" != \"$exp_dry\" ]; then\n        echo \"Nội dung report.txt ở chế độ --dry-run chưa đúng trạng thái hiệu lực hoặc số liệu.\"\n        err=1\n    fi\nfi\n\nif ! ./bai.sh \"$d1\" >/dev/null 2>&1; then\n    echo \"Chạy bai.sh ở chế độ apply với thư mục có dấu cách bị lỗi.\"\n    err=1\nelse\n    rem_tmp=$(find \"$d1/cache\" -type f -name '*.tmp' | wc -l | tr -d ' ')\n    if [ \"$rem_tmp\" -ne 0 ]; then\n        echo \"Chế độ apply chưa xoá hết các tệp .tmp (kể cả tệp có dấu cách trong tên).\"\n        err=1\n    fi\n    if [ ! -f \"$d1/cache/giu lai.log\" ]; then\n        echo \"Chế độ apply đã xoá nhầm tệp không phải .tmp.\"\n        err=1\n    fi\n    exp_apply=$(printf 'MODE=apply\\nTMP_FILES=3\\nEFFECTIVE_MEMORY_MAX=384M\\nERROR_5XX=3\\n')\n    if [ ! -f \"$d1/report.txt\" ] || [ \"$(cat \"$d1/report.txt\")\" != \"$exp_apply\" ]; then\n        echo \"Nội dung report.txt ở chế độ apply chưa đúng.\"\n        err=1\n    fi\nfi\n\nd2=\"$work/ca rong\"\nmkdir -p \"$d2/cache\"\nprintf '# /etc/systemd/system/labflow.service\\n[Service]\\nRestart=always\\n' > \"$d2/service-cat.txt\"\n: > \"$d2/access.log\"\n\nif ! ./bai.sh \"$d2\" >/dev/null 2>&1; then\n    echo \"Chạy bai.sh với access.log rỗng và cache không có tệp .tmp bị lỗi.\"\n    err=1\nelse\n    exp_empty=$(printf 'MODE=apply\\nTMP_FILES=0\\nEFFECTIVE_MEMORY_MAX=unknown\\nERROR_5XX=0\\n')\n    if [ ! -f \"$d2/report.txt\" ] || [ \"$(cat \"$d2/report.txt\")\" != \"$exp_empty\" ]; then\n        echo \"Kết quả report.txt cho ca rỗng (0 tệp .tmp, 0 lỗi, thiếu MemoryMax) chưa đúng.\"\n        err=1\n    fi\nfi\n\nafter_root=$(ls -A | sort)\nif [ \"$before_root\" != \"$after_root\" ]; then\n    echo \"Script bai.sh để lại tệp tạm thừa trong thư mục hiện tại.\"\n    err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Script bảo trì an toàn: bật chế độ nghiêm ngặt, kiểm tham số, hỗ trợ --dry-run và dọn tệp tạm bằng trap\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\ndry_run=0\nif [ \"${1:-}\" = \"--dry-run\" ]; then\n    dry_run=1\n    shift\nfi\n\nif [ \"$#\" -ne 1 ]; then\n    printf 'Cach dung: %s [--dry-run] <thu-muc-snapshot>\\n' \"$0\" >&2\n    exit 1\nfi\n\ndir=\"$1\"\nif [ ! -d \"$dir\" ] || [ ! -d \"$dir/cache\" ] || [ ! -f \"$dir/service-cat.txt\" ] || [ ! -f \"$dir/access.log\" ]; then\n    printf 'Thu muc snapshot khong hop le: %s\\n' \"$dir\" >&2\n    exit 1\nfi\n\ntmp_report=$(mktemp ./report.tmp.XXXXXX)\ntrap 'rm -f \"$tmp_report\"' EXIT\n\ntmp_count=$(find \"$dir/cache\" -type f -name '*.tmp' | wc -l | tr -d ' ')\n\nif [ \"$dry_run\" -eq 1 ]; then\n    mode=\"dry-run\"\nelse\n    mode=\"apply\"\n    find \"$dir/cache\" -type f -name '*.tmp' -exec rm -f -- {} +\nfi\n\nmem_max=$(awk -F= '/^MemoryMax=/ { v = $2 } END { print (v == \"\" ? \"unknown\" : v) }' \"$dir/service-cat.txt\")\nerr_5xx=$(awk '$3 ~ /^[0-9]+$/ && $3 >= 500 { c++ } END { print c + 0 }' \"$dir/access.log\")\n\n{\n    printf 'MODE=%s\\n' \"$mode\"\n    printf 'TMP_FILES=%s\\n' \"$tmp_count\"\n    printf 'EFFECTIVE_MEMORY_MAX=%s\\n' \"$mem_max\"\n    printf 'ERROR_5XX=%s\\n' \"$err_5xx\"\n} > \"$tmp_report\"\n\nmv \"$tmp_report\" \"$dir/report.txt\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Preview mode counts candidates without deletion. The final report combines cache counts, effective memory limits and server errors.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\ndry_run=0\nif [ \"${1:-}\" = \"--dry-run\" ]; then\n    dry_run=1\n    shift\nfi\n\nif [ \"$#\" -ne 1 ]; then\n    printf 'Cach dung: %s [--dry-run] &lt;thu-muc-snapshot&gt;\\n' \"$0\" &gt;&amp;2\n    exit 1\nfi\n\ndir=\"$1\"\nif [ ! -d \"$dir\" ] || [ ! -d \"$dir/cache\" ] || [ ! -f \"$dir/service-cat.txt\" ] || [ ! -f \"$dir/access.log\" ]; then\n    printf 'Thu muc snapshot khong hop le: %s\\n' \"$dir\" &gt;&amp;2\n    exit 1\nfi\n\ntmp_report=$(mktemp ./report.tmp.XXXXXX)\ntrap 'rm -f \"$tmp_report\"' EXIT\n\ntmp_count=$(find \"$dir/cache\" -type f -name '*.tmp' | wc -l | tr -d ' ')\n\nif [ \"$dry_run\" -eq 1 ]; then\n    mode=\"dry-run\"\nelse\n    mode=\"apply\"\n    find \"$dir/cache\" -type f -name '*.tmp' -exec rm -f -- {} +\nfi\n\nmem_max=$(awk -F= '/^MemoryMax=/ { v = $2 } END { print (v == \"\" ? \"unknown\" : v) }' \"$dir/service-cat.txt\")\nerr_5xx=$(awk '$3 ~ /^[0-9]+$/ &amp;&amp; $3 &gt;= 500 { c++ } END { print c + 0 }' \"$dir/access.log\")\n\n{\n    printf 'MODE=%s\\n' \"$mode\"\n    printf 'TMP_FILES=%s\\n' \"$tmp_count\"\n    printf 'EFFECTIVE_MEMORY_MAX=%s\\n' \"$mem_max\"\n    printf 'ERROR_5XX=%s\\n' \"$err_5xx\"\n} &gt; \"$tmp_report\"\n\nmv \"$tmp_report\" \"$dir/report.txt\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script này nối trọn vẹn 5 thói quen thực chiến: bật <code>set -euo pipefail</code> và kiểm tham số sớm để lỗi kêu to; tách rõ nhánh <code>--dry-run</code> để không bao giờ xoá nhầm khi diễn thử; dùng <code>find ... -exec rm -f -- {} +</code> để an toàn với tên có dấu cách; dùng <code>awk</code> lấy dòng <code>MemoryMax=</code> cuối cùng và xử lý sạch trường hợp tệp rỗng; cuối cùng ghi qua <code>mktemp</code> kèm <code>trap</code> rồi <code>mv</code> để không bỏ lại tệp tạm hay báo cáo dở dang.</p><pre># Script bảo trì an toàn: bật chế độ nghiêm ngặt, kiểm tham số, hỗ trợ --dry-run và dọn tệp tạm bằng trap\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\ndry_run=0\nif [ \"${1:-}\" = \"--dry-run\" ]; then\n    dry_run=1\n    shift\nfi\n\nif [ \"$#\" -ne 1 ]; then\n    printf 'Cach dung: %s [--dry-run] &lt;thu-muc-snapshot&gt;\\n' \"$0\" &gt;&amp;2\n    exit 1\nfi\n\ndir=\"$1\"\nif [ ! -d \"$dir\" ] || [ ! -d \"$dir/cache\" ] || [ ! -f \"$dir/service-cat.txt\" ] || [ ! -f \"$dir/access.log\" ]; then\n    printf 'Thu muc snapshot khong hop le: %s\\n' \"$dir\" &gt;&amp;2\n    exit 1\nfi\n\ntmp_report=$(mktemp ./report.tmp.XXXXXX)\ntrap 'rm -f \"$tmp_report\"' EXIT\n\ntmp_count=$(find \"$dir/cache\" -type f -name '*.tmp' | wc -l | tr -d ' ')\n\nif [ \"$dry_run\" -eq 1 ]; then\n    mode=\"dry-run\"\nelse\n    mode=\"apply\"\n    find \"$dir/cache\" -type f -name '*.tmp' -exec rm -f -- {} +\nfi\n\nmem_max=$(awk -F= '/^MemoryMax=/ { v = $2 } END { print (v == \"\" ? \"unknown\" : v) }' \"$dir/service-cat.txt\")\nerr_5xx=$(awk '$3 ~ /^[0-9]+$/ &amp;&amp; $3 &gt;= 500 { c++ } END { print c + 0 }' \"$dir/access.log\")\n\n{\n    printf 'MODE=%s\\n' \"$mode\"\n    printf 'TMP_FILES=%s\\n' \"$tmp_count\"\n    printf 'EFFECTIVE_MEMORY_MAX=%s\\n' \"$mem_max\"\n    printf 'ERROR_5XX=%s\\n' \"$err_5xx\"\n} &gt; \"$tmp_report\"\n\nmv \"$tmp_report\" \"$dir/report.txt\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

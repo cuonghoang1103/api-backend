@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-8-1-path",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-8-1-path"
+  },
+  "exercises": [
+    {
+      "title": "Linux 8.1 Function shadowing",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "tr",
+        "echo",
+        "type",
+        "command"
+      ],
+      "prerequisites": [
+        "lnx-8-1-path"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>tr() { echo \"tu-ham\"; }\ntype -t tr\ntr\necho \"a\" | command tr a b</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>tr() { echo \"tu-ham\"; }\ntype -t tr\ntr\necho \"a\" | command tr a b</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 8.1 Function shadowing\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì trên màn hình?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nfunction\ntu-ham\nb\n\nThe function shadows the external program. command bypasses it and runs the original tr.\n\nHàm shell đứng trước tệp trên `PATH` trong thứ tự tra cứu, nên `type -t tr` báo `function` và gọi `tr` chạy hàm in `tu-ham`. Ở dòng cuối, lệnh dựng sẵn `command` bỏ qua bí danh và hàm để chạy chương trình `tr` thật trên `PATH`, đổi `a` thành `b`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>function\ntu-ham\nb</pre><p>The function shadows the external program. command bypasses it and runs the original tr.</p>",
+      "solutionExplanationHtmlVi": "<pre>function\ntu-ham\nb</pre><p>Hàm shell đứng trước tệp trên <code>PATH</code> trong thứ tự tra cứu, nên <code>type -t tr</code> báo <code>function</code> và gọi <code>tr</code> chạy hàm in <code>tu-ham</code>. Ở dòng cuối, lệnh dựng sẵn <code>command</code> bỏ qua bí danh và hàm để chạy chương trình <code>tr</code> thật trên <code>PATH</code>, đổi <code>a</code> thành <code>b</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì trên màn hình?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>function\ntu-ham\ntu-ham</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>file\ntu-ham\nb</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>function\ntu-ham\nb</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>builtin\ntu-ham\nb</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The function shadows the external program. command bypasses it and runs the original tr.</p><p><i>VI: Hàm shell đứng trước tệp trên <code>PATH</code> trong thứ tự tra cứu, nên <code>type -t tr</code> báo <code>function</code> và gọi <code>tr</code> chạy hàm in <code>tu-ham</code>. Ở dòng cuối, lệnh dựng sẵn <code>command</code> bỏ qua bí danh và hàm để chạy chương trình <code>tr</code> thật trên <code>PATH</code>, đổi <code>a</code> thành <code>b</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 8.1 Find duplicate directories in PATH",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "uniq",
+        "tr",
+        "sort",
+        "PATH"
+      ],
+      "prerequisites": [
+        "lnx-8-1-path"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On the web server, a teammate added multiple <code>export PATH=...</code> lines to <code>~/.bashrc</code>, causing <code>PATH</code> to grow with duplicate entries across nested shells. That <code>PATH</code> value is saved in <code>du-lieu/web-path.txt</code>.<br><br>Run <b>one command</b> (using pipes <code>|</code>) to split the directories in <code>du-lieu/web-path.txt</code> on <code>:</code>, find the directories that appear <b>more than once</b> (each printed once, sorted alphabetically), and save the output to <code>ket-qua.txt</code>.<br><br>Example <code>ket-qua.txt</code> format:</p><pre>/path/a\n/path/b</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên máy chủ web, đồng nghiệp thêm nhiều dòng <code>export PATH=...</code> vào <code>~/.bashrc</code> khiến <code>PATH</code> phình to và lặp lại nhiều thư mục sau mỗi lần mở shell lồng nhau. Giá trị <code>PATH</code> đó đã được lưu sẵn trong tệp <code>du-lieu/web-path.txt</code>.<br><br>Hãy viết <b>một lệnh</b> (có thể nối ống dẫn <code>|</code>) tách các thư mục trong <code>du-lieu/web-path.txt</code> theo dấu <code>:</code>, tìm những thư mục xuất hiện <b>từ 2 lần trở lên</b> (mỗi thư mục chỉ in một lần, sắp xếp tăng dần theo bảng chữ cái), rồi ghi kết quả vào tệp <code>ket-qua.txt</code>.<br><br>Ví dụ định dạng <code>ket-qua.txt</code>:</p><pre>/duong/dan/a\n/duong/dan/b</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Split PATH at colons.|||Dùng `tr ':' '\\n'` để biến mỗi thư mục thành một dòng riêng trước khi xử lý tiếp.",
+        "Sort the components and select repeated lines.|||Nhớ đưa qua `sort` trước khi dùng `uniq -d`, vì `uniq` chỉ phát hiện các dòng trùng đứng liền kề nhau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-81-find-duplicate-directories-in-path.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p du-lieu\nprintf '%s\\n' '/home/deploy/.local/bin:/usr/local/bin:/opt/web/bin:/home/deploy/.local/bin:/usr/bin:/bin:/opt/web/bin:/usr/local/bin:/home/deploy/.local/bin' > du-lieu/web-path.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-81-find-duplicate-directories-in-path.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tìm thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng; nhớ sắp xếp (sort) trước khi lọc dòng trùng bằng uniq -d.\"\n  exit 1\nfi\nif grep -qx '/usr/bin' ket-qua.txt || grep -qx '/bin' ket-qua.txt; then\n  echo \"Kết quả vẫn chứa thư mục không bị lặp; chỉ giữ các thư mục xuất hiện từ 2 lần trở lên.\"\n  exit 1\nfi\ntmp_exp=\".kiem_exp_$$\"\ntrap 'rm -f \"$tmp_exp\"' EXIT\nprintf '%s\\n' '/home/deploy/.local/bin' '/opt/web/bin' '/usr/local/bin' > \"$tmp_exp\"\nif ! cmp -s ket-qua.txt \"$tmp_exp\"; then\n  echo \"Danh sách thư mục trùng trong ket-qua.txt chưa đúng nội dung hoặc thứ tự sắp xếp.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tách PATH theo dấu ':' thành từng dòng, sắp xếp để gom mục giống nhau lại rồi lọc mục lặp bằng uniq -d\ntr ':' '\\n' < du-lieu/web-path.txt | sort | uniq -d > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each component becomes a line. Sorting groups duplicates so uniq can identify them.</p><pre>tr ':' '\\n' &lt; du-lieu/web-path.txt | sort | uniq -d &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>tr ':' '\\n'</code> tách chuỗi <code>PATH</code> thành mỗi thư mục một dòng. <code>sort</code> xếp các dòng giống nhau đứng cạnh nhau, sau đó <code>uniq -d</code> chỉ in ra những dòng xuất hiện từ 2 lần trở lên (mỗi giá trị một lần). Lỗi phổ biến nhất là quên <code>sort</code> trước <code>uniq -d</code>, hoặc dùng <code>uniq</code> không có <code>-d</code> khiến cả các thư mục không trùng cũng lọt vào kết quả.</p><pre># Tách PATH theo dấu ':' thành từng dòng, sắp xếp để gom mục giống nhau lại rồi lọc mục lặp bằng uniq -d\ntr ':' '\\n' &lt; du-lieu/web-path.txt | sort | uniq -d &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 8.1 Stale command paths",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "mkdir",
+        "printf",
+        "chmod",
+        "rm"
+      ],
+      "prerequisites": [
+        "lnx-8-1-path"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p b1 b2\nprintf '#!/bin/sh\\necho v1\\n' &gt; b1/t &amp;&amp; printf '#!/bin/sh\\necho v2\\n' &gt; b2/t &amp;&amp; chmod +x b1/t b2/t\nPATH=\"$PWD/b1:$PWD/b2:$PATH\"\nt; rm b1/t; { t; } 2&gt;/dev/null; echo $?\nhash -r; t</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p b1 b2\nprintf '#!/bin/sh\\necho v1\\n' &gt; b1/t &amp;&amp; printf '#!/bin/sh\\necho v2\\n' &gt; b2/t &amp;&amp; chmod +x b1/t b2/t\nPATH=\"$PWD/b1:$PWD/b2:$PATH\"\nt; rm b1/t; { t; } 2&gt;/dev/null; echo $?\nhash -r; t</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 8.1 Stale command paths\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print when the executable in the first directory is deleted?Đoạn lệnh sau in ra gì khi tệp chạy trong thư mục đầu tiên bị xoá?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nv1\n127\nv2\n\nBash remembers the first executable path. After removal the cached invocation fails. Clearing the cache allows the second directory to supply the command.\n\nLần đầu chạy `t`, bash tìm thấy `b1/t`, in `v1` và lưu đường dẫn đó vào bảng băm. Sau khi xoá `b1/t` (không đổi `PATH`), lần gọi tiếp theo vẫn nhảy thẳng vào đường dẫn cũ đã nhớ và thất bại với mã thoát `127`. Sau khi `hash -r` xoá bảng băm, bash mới tìm lại `PATH` từ trái sang phải và chạy `b2/t` in `v2`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>v1\n127\nv2</pre><p>Bash remembers the first executable path. After removal the cached invocation fails. Clearing the cache allows the second directory to supply the command.</p>",
+      "solutionExplanationHtmlVi": "<pre>v1\n127\nv2</pre><p>Lần đầu chạy <code>t</code>, bash tìm thấy <code>b1/t</code>, in <code>v1</code> và lưu đường dẫn đó vào bảng băm. Sau khi xoá <code>b1/t</code> (không đổi <code>PATH</code>), lần gọi tiếp theo vẫn nhảy thẳng vào đường dẫn cũ đã nhớ và thất bại với mã thoát <code>127</code>. Sau khi <code>hash -r</code> xoá bảng băm, bash mới tìm lại <code>PATH</code> từ trái sang phải và chạy <code>b2/t</code> in <code>v2</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print when the executable in the first directory is deleted?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì khi tệp chạy trong thư mục đầu tiên bị xoá?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>v1\n1\nv2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>v1\n127\nv2</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>v1\n127\nv1</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>v1\nv2\n0\nv2</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Bash remembers the first executable path. After removal the cached invocation fails. Clearing the cache allows the second directory to supply the command.</p><p><i>VI: Lần đầu chạy <code>t</code>, bash tìm thấy <code>b1/t</code>, in <code>v1</code> và lưu đường dẫn đó vào bảng băm. Sau khi xoá <code>b1/t</code> (không đổi <code>PATH</code>), lần gọi tiếp theo vẫn nhảy thẳng vào đường dẫn cũ đã nhớ và thất bại với mã thoát <code>127</code>. Sau khi <code>hash -r</code> xoá bảng băm, bash mới tìm lại <code>PATH</code> từ trái sang phải và chạy <code>b2/t</code> in <code>v2</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 8.1 Classify commands with type -t",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "type",
+        "file",
+        "cd",
+        "awk"
+      ],
+      "prerequisites": [
+        "lnx-8-1-path"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the LabFlow team project, a newcomer asks why <code>which cd</code> finds nothing even though <code>cd</code> works normally. You need to show the actual kind of these 5 command names in exact order: <code>cd</code>, <code>for</code>, <code>awk</code>, <code>export</code>, <code>tr</code>.<br><br>Run <b>one command</b> using <code>type -t</code> on all 5 names in that exact order and write the output to <code>ket-qua.txt</code> (one kind word per line as printed by <code>type -t</code>, such as <code>builtin</code>, <code>keyword</code>, <code>file</code>).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong đồ án nhóm LabFlow, một bạn mới thắc mắc tại sao <code>which cd</code> không tìm thấy gì trong khi <code>cd</code> vẫn chạy bình thường. Bạn cần minh hoạ loại thực sự của 5 tên lệnh sau (đúng thứ tự): <code>cd</code>, <code>for</code>, <code>awk</code>, <code>export</code>, <code>tr</code>.<br><br>Hãy chạy <b>một lệnh</b> dùng <code>type -t</code> cho cả 5 tên lệnh trên theo đúng thứ tự và ghi kết quả vào <code>ket-qua.txt</code> (mỗi dòng một từ loại do <code>type -t</code> trả về, ví dụ <code>builtin</code>, <code>keyword</code>, <code>file</code>).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use type with the category flag.|||Lệnh `type -t` nhận nhiều tên lệnh cùng lúc và in ra loại của từng tên theo đúng thứ tự bạn truyền vào.",
+        "Pass the five names in order.|||Tránh dùng `which` vì nó là chương trình ngoài, không nhận ra lệnh dựng sẵn (builtin) hay từ khoá (keyword) của shell."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-81-classify-commands-with-type-t.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p du-lieu\nprintf '%s\\n' cd for awk export tr > du-lieu/danh-sach-lenh.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-81-classify-commands-with-type-t.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tìm thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q '/' ket-qua.txt; then\n  echo \"Kết quả đang chứa đường dẫn tệp; hãy dùng type -t thay vì which hoặc command -v.\"\n  exit 1\nfi\nif grep -q ' is ' ket-qua.txt; then\n  echo \"Kết quả đang ở dạng câu mô tả dài; hãy thêm cờ -t cho lệnh type.\"\n  exit 1\nfi\ntmp_exp=\".kiem_exp_$$\"\ntrap 'rm -f \"$tmp_exp\"' EXIT\nprintf '%s\\n' builtin keyword file builtin file > \"$tmp_exp\"\nif ! cmp -s ket-qua.txt \"$tmp_exp\"; then\n  echo \"Các dòng loại lệnh trong ket-qua.txt chưa khớp đúng loại hoặc thứ tự của 5 lệnh.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng type -t để in ngắn gọn loại của từng lệnh (builtin, keyword, file) theo đúng thứ tự\ntype -t cd for awk export tr > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Bash distinguishes builtins, keywords and external commands. The compact form prints just the category.</p><pre>type -t cd for awk export tr &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>type</code> là lệnh dựng sẵn của bash nên hiểu đủ 5 tầng tra cứu (alias, function, builtin, keyword, file). Cờ <code>-t</code> rút gọn kết quả thành đúng một từ loại cho mỗi tên lệnh. Ngược lại, <code>which</code> chỉ tìm tệp thực thi trên <code>PATH</code>, nên không thấy <code>cd</code>, <code>for</code>, <code>export</code>.</p><pre># Dùng type -t để in ngắn gọn loại của từng lệnh (builtin, keyword, file) theo đúng thứ tự\ntype -t cd for awk export tr &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 8.1 PATH membership",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "echo",
+        "conditions",
+        "loops",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-8-1-path"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>P=\"/opt/app/bin:/usr/bin\"\nfor d in \"/usr/bin\" \"/opt/app\"; do\n  case \":$P:\" in *\":$d:\"*) ;; *) P=\"$d:$P\" ;; esac\ndone\necho \"$P\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>P=\"/opt/app/bin:/usr/bin\"\nfor d in \"/usr/bin\" \"/opt/app\"; do\n  case \":$P:\" in *\":$d:\"*) ;; *) P=\"$d:$P\" ;; esac\ndone\necho \"$P\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 8.1 PATH membership\n\nAnswer in the answer panel (no code needed).\n\n1. What PATH string does the following snippet print?Đoạn lệnh sau in ra chuỗi PATH nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n/opt/app:/opt/app/bin:/usr/bin\n\nThe colon boundaries identify the existing directory exactly. The shorter prefix is a distinct entry.\n\nVòng lặp 1 thấy `/usr/bin` đã khớp nguyên mục `:/usr/bin:` nên bỏ qua, không tạo trùng. Vòng lặp 2 kiểm tra `:/opt/app:` — không khớp với `/opt/app/bin` vì có dấu `:` chặn hai đầu — nên chèn `/opt/app` lên **đầu** (`P=\"$d:$P\"`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>/opt/app:/opt/app/bin:/usr/bin</pre><p>The colon boundaries identify the existing directory exactly. The shorter prefix is a distinct entry.</p>",
+      "solutionExplanationHtmlVi": "<pre>/opt/app:/opt/app/bin:/usr/bin</pre><p>Vòng lặp 1 thấy <code>/usr/bin</code> đã khớp nguyên mục <code>:/usr/bin:</code> nên bỏ qua, không tạo trùng. Vòng lặp 2 kiểm tra <code>:/opt/app:</code> — không khớp với <code>/opt/app/bin</code> vì có dấu <code>:</code> chặn hai đầu — nên chèn <code>/opt/app</code> lên <b>đầu</b> (<code>P=\"$d:$P\"</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What <code>PATH</code> string does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra chuỗi <code>PATH</code> nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>/opt/app:/usr/bin:/opt/app/bin:/usr/bin</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>/opt/app/bin:/usr/bin:/opt/app</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>/opt/app/bin:/usr/bin</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>/opt/app:/opt/app/bin:/usr/bin</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The colon boundaries identify the existing directory exactly. The shorter prefix is a distinct entry.</p><p><i>VI: Vòng lặp 1 thấy <code>/usr/bin</code> đã khớp nguyên mục <code>:/usr/bin:</code> nên bỏ qua, không tạo trùng. Vòng lặp 2 kiểm tra <code>:/opt/app:</code> — không khớp với <code>/opt/app/bin</code> vì có dấu <code>:</code> chặn hai đầu — nên chèn <code>/opt/app</code> lên <b>đầu</b> (<code>P=\"$d:$P\"</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 8.1 Audit PATH entries for dot and empty components",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-8-1-path"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>During a web server security audit, you collected <code>du-lieu/cac-path.tsv</code> with 2 tab-separated (<code>\\t</code>) columns: column 1 is the service account name, and column 2 is its <code>PATH</code> string.<br><br>A <code>PATH</code> is unsafe if it contains:<br>- A standalone dot entry (<code>.</code> at the start, middle, or end)<br>- Or an empty entry (leading <code>:</code>, trailing <code>:</code>, or doubled <code>::</code> — equivalent to <code>.</code>)<br><br>Note: a dot <b>inside a directory name</b> (such as <code>.local</code> or <code>img.v2</code>) is safe and must not be flagged.<br><br>Extract the names of all accounts with an unsafe <code>PATH</code>, sort them alphabetically, and write them to <code>ket-qua.txt</code> (one account name per line).<br><br>Example <code>ket-qua.txt</code> format:</p><pre>account-1\naccount-2</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Khi kiểm tra bảo mật máy chủ web, bạn thu được tệp <code>du-lieu/cac-path.tsv</code> gồm 2 cột cách nhau bằng ký tự tab (<code>\\t</code>): cột 1 là tên tài khoản dịch vụ, cột 2 là chuỗi <code>PATH</code> của tài khoản đó.<br><br>Một <code>PATH</code> không an toàn nếu chứa:<br>- Dấu chấm đứng riêng làm một mục (<code>.</code> ở đầu, giữa, hoặc cuối)<br>- Hoặc mục rỗng (dấu <code>:</code> ở đầu, dấu <code>:</code> ở cuối, hoặc <code>::</code> đứng liền nhau — tương đương <code>.</code>)<br><br>Chú ý: dấu chấm nằm <b>bên trong tên thư mục</b> (như <code>.local</code> hay <code>img.v2</code>) thì vẫn an toàn, không được báo nhầm.<br><br>Hãy lọc ra tên các tài khoản có <code>PATH</code> không an toàn, sắp xếp theo bảng chữ cái và ghi vào <code>ket-qua.txt</code> (mỗi dòng một tên tài khoản).<br><br>Ví dụ định dạng <code>ket-qua.txt</code>:</p><pre>tai-khoan-1\ntai-khoan-2</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the second tab-separated field.|||Trong bài học có mẫu biểu thức chính quy mở rộng (ERE) bắt đủ cả `.` lẫn mục rỗng: `(^|:)(\\.)?(:|$)`.",
+        "Match a dot or empty component between boundaries.|||Bạn có thể dùng `awk -F '\\t'` để khớp cột 2 với biểu thức chính quy rồi in cột 1, sau đó nối qua `sort`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-81-audit-path-entries-for-dot-and-empty.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p du-lieu\n{\n  printf 'deploy\\t/usr/local/bin:/usr/bin:/bin\\n'\n  printf 'orderbot\\t.:/usr/local/bin:/usr/bin:/bin\\n'\n  printf 'webapi\\t/usr/local/bin::/usr/bin:/bin\\n'\n  printf 'cronjob\\t/usr/bin:/bin:\\n'\n  printf 'builder\\t:/usr/local/bin:/usr/bin\\n'\n  printf 'imgproc\\t/opt/img.v2/bin:/usr/local/bin:/usr/bin\\n'\n  printf 'backup\\t/usr/local/bin:.:/usr/bin\\n'\n  printf 'hidden\\t/home/app/.local/bin:/usr/bin:/bin\\n'\n} > du-lieu/cac-path.tsv\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-81-audit-path-entries-for-dot-and-empty.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tìm thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -qx 'imgproc' ket-qua.txt || grep -qx 'hidden' ket-qua.txt; then\n  echo \"Có tài khoản an toàn bị bắt nhầm vì tên thư mục chứa dấu chấm chứ không phải mục '.' đứng riêng.\"\n  exit 1\nfi\nif ! grep -qx 'webapi' ket-qua.txt || ! grep -qx 'cronjob' ket-qua.txt || ! grep -qx 'builder' ket-qua.txt; then\n  echo \"Còn bỏ sót tài khoản có mục rỗng trong PATH (dấu ':' ở đầu, cuối hoặc '::').\"\n  exit 1\nfi\ntmp_exp=\".kiem_exp_$$\"\ntrap 'rm -f \"$tmp_exp\"' EXIT\nprintf '%s\\n' backup builder cronjob orderbot webapi > \"$tmp_exp\"\nif ! cmp -s ket-qua.txt \"$tmp_exp\"; then\n  echo \"Danh sách tài khoản trong ket-qua.txt chưa đúng nội dung hoặc chưa được sắp xếp.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng awk tách cột bằng tab, kiểm tra cột 2 khớp mục '.' đứng riêng hoặc mục rỗng, rồi sắp xếp tên tài khoản\nawk -F '\\t' '$2 ~ /(^|:)(\\.)?(:|$)/ { print $1 }' du-lieu/cac-path.tsv | sort > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An empty path element searches the current directory just like a dot. Both can make command selection depend on location.</p><pre>awk -F '\\t' '$2 ~ /(^|:)(\\.)?(:|$)/ { print $1 }' du-lieu/cac-path.tsv | sort &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Biểu thức chính quy <code>(^|:)(\\.)?(:|$)</code> chỉ khớp khi trước và sau là đầu/cuối chuỗi hoặc dấu <code>:</code>, ở giữa là rỗng hoặc đúng một dấu <code>.</code>. Nhờ vậy nó bắt trọn <code>.:</code>, <code>:.</code>, <code>:.:</code>, <code>::</code>, <code>^:</code> và <code>:$</code> mà không đụng tới <code>.local</code> hay <code>img.v2</code>. Lỗi thường gặp là chỉ tìm dấu chấm bất kỳ bằng <code>grep '\\.'</code>.</p><pre># Dùng awk tách cột bằng tab, kiểm tra cột 2 khớp mục '.' đứng riêng hoặc mục rỗng, rồi sắp xếp tên tài khoản\nawk -F '\\t' '$2 ~ /(^|:)(\\.)?(:|$)/ { print $1 }' du-lieu/cac-path.tsv | sort &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 8.1 Diagnose and clear a stale hash entry with hash",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-8-1-path"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the project's image folder, the <code>imgtool</code> utility is being upgraded from <code>bin-cu</code> to <code>bin-moi</code> (sample files are prepared). When the old binary is deleted while <code>PATH</code> stays unchanged, bash keeps the stale path in its hash table and fails with exit code <code>127</code>.<br><br>Write a script <code>bai.sh</code> taking 3 arguments:</p><pre>./bai.sh &lt;cmd_name&gt; &lt;old_dir&gt; &lt;new_dir&gt;</pre><p>Requirements for <code>bai.sh</code>:<br>1. Validate that exactly 3 arguments are given, <code>&lt;cmd_name&gt;</code> is non-empty, and both <code>&lt;old_dir&gt;</code> and <code>&lt;new_dir&gt;</code> are existing directories; otherwise print an error to stderr and exit non-zero.<br>2. Convert <code>&lt;old_dir&gt;</code> and <code>&lt;new_dir&gt;</code> to absolute paths (using <code>cd</code> and <code>pwd</code> to stay safe with spaces and ensure bash hashes the command), then prepend them to <code>PATH</code> in order (<code>$old_abs:$new_abs:$PATH</code>).<br>3. Run the following sequence in the same shell and print exactly <b>5 lines</b> to stdout:<br>   - Line 1: output of running <code>&lt;cmd_name&gt;</code> the first time (old version).<br>   - Line 2: cached path from the hash table (<code>hash -t</code>).<br>   - Line 3: remove <code>&lt;old_dir&gt;/&lt;cmd_name&gt;</code>, run <code>&lt;cmd_name&gt;</code> again <b>before clearing the hash</b> (silence stderr), and print its exit code (<code>127</code>).<br>   - Line 4: clear the stale hash (<code>hash -r</code> or <code>hash -d</code>), then run <code>&lt;cmd_name&gt;</code> again (new version).<br>   - Line 5: updated cached path from the hash table (<code>hash -t</code>).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục ảnh của dự án, công cụ <code>imgtool</code> vừa được nâng cấp từ thư mục cũ <code>bin-cu</code> sang thư mục mới <code>bin-moi</code> (đã tạo sẵn dữ liệu mẫu). Khi xoá bản cũ trong lúc <code>PATH</code> giữ nguyên, bash vẫn nhớ đường dẫn cũ trong bảng băm (hash table) và báo lỗi mã thoát <code>127</code>.<br><br>Hãy viết script <code>bai.sh</code> nhận 3 tham số:</p><pre>./bai.sh &lt;ten_lenh&gt; &lt;thu_muc_cu&gt; &lt;thu_muc_moi&gt;</pre><p>Yêu cầu của <code>bai.sh</code>:<br>1. Kiểm tra đủ đúng 3 tham số, <code>&lt;ten_lenh&gt;</code> khác rỗng, và cả <code>&lt;thu_muc_cu&gt;</code> lẫn <code>&lt;thu_muc_moi&gt;</code> đều là thư mục tồn tại; nếu sai thì in lỗi ra stderr và thoát khác 0.<br>2. Đổi <code>&lt;thu_muc_cu&gt;</code> và <code>&lt;thu_muc_moi&gt;</code> sang đường dẫn tuyệt đối (dùng <code>cd</code> và <code>pwd</code> để giữ an toàn với dấu cách trong tên thư mục và để bash ghi vào bảng băm), rồi đưa lên đầu <code>PATH</code> theo thứ tự cũ trước, mới sau (<code>$old_abs:$new_abs:$PATH</code>).<br>3. Thực hiện tuần tự trong cùng một shell và in đúng <b>5 dòng</b> ra stdout:<br>   - Dòng 1: kết quả chạy <code>&lt;ten_lenh&gt;</code> lần đầu (bản cũ).<br>   - Dòng 2: đường dẫn đang được nhớ trong bảng băm (dùng <code>hash -t</code>).<br>   - Dòng 3: xoá tệp <code>&lt;thu_muc_cu&gt;/&lt;ten_lenh&gt;</code>, chạy lại <code>&lt;ten_lenh&gt;</code> <b>ngay khi chưa xoá bảng băm</b> (ẩn stderr) và in mã thoát của lệnh đó (sẽ là <code>127</code>).<br>   - Dòng 4: xoá bảng băm cũ (<code>hash -r</code> hoặc <code>hash -d</code>), rồi chạy lại <code>&lt;ten_lenh&gt;</code> (bản mới).<br>   - Dòng 5: đường dẫn mới trong bảng băm (dùng <code>hash -t</code>).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Run the command once to populate the hash table.|||Bash chỉ lưu lệnh vào bảng băm khi thư mục trong `PATH` là đường dẫn tuyệt đối. Hãy lấy đường dẫn tuyệt đối bằng `old_abs=\"$(cd \"$2\" && pwd)\"` và luôn bọc ngoặc kép quanh biến.",
+        "Check the remembered path and clear it before retrying.|||Nếu script bật `set -e`, hãy hứng mã thoát lỗi ở bước 3 bằng `code=0; { \"$cmd\"; } 2>/dev/null || code=$?` để script không dừng giữa chừng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-81-diagnose-and-clear-a-stale-hash-entr.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p bin-cu bin-moi\nprintf '#!/bin/sh\\necho \"imgtool-cu-1.0\"\\n' > bin-cu/imgtool\nprintf '#!/bin/sh\\necho \"imgtool-moi-2.0\"\\n' > bin-moi/imgtool\nchmod +x bin-cu/imgtool bin-moi/imgtool\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-81-diagnose-and-clear-a-stale-hash-entr.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa tìm thấy tệp bai.sh.\"\n  exit 1\nfi\n\ntmp=\".kiem_tmp_$$\"\ntrap 'rm -rf \"$tmp\"' EXIT\n\n# Bộ dữ liệu 1: tên thư mục thường\nmkdir -p \"$tmp/t1/cu\" \"$tmp/t1/moi\"\nprintf '#!/bin/sh\\necho \"phien-ban-1\"\\n' > \"$tmp/t1/cu/imgtool\"\nprintf '#!/bin/sh\\necho \"phien-ban-2\"\\n' > \"$tmp/t1/moi/imgtool\"\nchmod +x \"$tmp/t1/cu/imgtool\" \"$tmp/t1/moi/imgtool\"\n\nrc=0\nbash ./bai.sh imgtool \"$tmp/t1/cu\" \"$tmp/t1/moi\" > \"$tmp/out1\" 2> \"$tmp/err1\" || rc=$?\nif [ \"$rc\" -ne 0 ]; then\n  echo \"bai.sh thoát khác 0 với bộ dữ liệu chuẩn.\"\n  exit 1\nfi\nif [ -e \"$tmp/t1/cu/imgtool\" ]; then\n  echo \"bai.sh chưa xoá tệp lệnh cũ trong thư mục cũ trước bước kiểm tra bảng băm.\"\n  exit 1\nfi\nprintf '%s\\n' \\\n  'phien-ban-1' \\\n  \"$PWD/$tmp/t1/cu/imgtool\" \\\n  '127' \\\n  'phien-ban-2' \\\n  \"$PWD/$tmp/t1/moi/imgtool\" > \"$tmp/exp1\"\nif ! cmp -s \"$tmp/out1\" \"$tmp/exp1\"; then\n  echo \"Đầu ra 5 dòng của bai.sh chưa đúng; kiểm tra lại hash -t, mã thoát 127 và bước làm mới bảng băm (hash -r).\"\n  exit 1\nfi\n\n# Bộ dữ liệu 2 (ca khó): dấu cách trong tên thư mục\nmkdir -p \"$tmp/t2/thu muc cu\" \"$tmp/t2/thu muc moi\"\nprintf '#!/bin/sh\\necho \"anh-cu\"\\n' > \"$tmp/t2/thu muc cu/xu-ly-anh\"\nprintf '#!/bin/sh\\necho \"anh-moi\"\\n' > \"$tmp/t2/thu muc moi/xu-ly-anh\"\nchmod +x \"$tmp/t2/thu muc cu/xu-ly-anh\" \"$tmp/t2/thu muc moi/xu-ly-anh\"\n\nrc=0\nbash ./bai.sh xu-ly-anh \"$tmp/t2/thu muc cu\" \"$tmp/t2/thu muc moi\" > \"$tmp/out2\" 2> \"$tmp/err2\" || rc=$?\nif [ \"$rc\" -ne 0 ]; then\n  echo \"bai.sh bị lỗi khi tên thư mục có dấu cách.\"\n  exit 1\nfi\nprintf '%s\\n' \\\n  'anh-cu' \\\n  \"$PWD/$tmp/t2/thu muc cu/xu-ly-anh\" \\\n  '127' \\\n  'anh-moi' \\\n  \"$PWD/$tmp/t2/thu muc moi/xu-ly-anh\" > \"$tmp/exp2\"\nif ! cmp -s \"$tmp/out2\" \"$tmp/exp2\"; then\n  echo \"Kết quả sai khi tên thư mục chứa dấu cách; kiểm tra lại dấu ngoặc kép quanh biến đường dẫn.\"\n  exit 1\nfi\n\n# Ca khó: thiếu tham số hoặc thư mục không tồn tại\nif bash ./bai.sh >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thiếu tham số.\"\n  exit 1\nfi\nif bash ./bai.sh imgtool \"$tmp/khong-co\" \"$tmp/t1/moi\" >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thư mục đầu vào không tồn tại.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 3 ] || [ -z \"$1\" ] || [ ! -d \"$2\" ] || [ ! -d \"$3\" ]; then\n  echo \"Cach dung: $0 <ten_lenh> <thu_muc_cu> <thu_muc_moi>\" >&2\n  exit 1\nfi\n\ncmd=\"$1\"\n# Chuyển sang đường dẫn tuyệt đối để bash lưu vào bảng băm và xử lý đúng tên có dấu cách\nold_abs=\"$(cd \"$2\" && pwd)\"\nnew_abs=\"$(cd \"$3\" && pwd)\"\n\nPATH=\"$old_abs:$new_abs:$PATH\"\n\n# Lần 1: chạy bản cũ và ghi đường dẫn được nhớ trong bảng băm\n\"$cmd\"\nhash -t \"$cmd\"\n\n# Xoá bản cũ trong khi PATH không đổi -> bảng băm cũ làm lệnh thoát 127\nrm -f \"$old_abs/$cmd\"\nma_thoat=0\n{ \"$cmd\"; } 2>/dev/null || ma_thoat=$?\necho \"$ma_thoat\"\n\n# Làm mới bảng băm để bash tra lại PATH sang thư mục mới\nhash -r\n\"$cmd\"\nhash -t \"$cmd\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Bash caches executable locations. Removing a file can leave a stale entry until the cache is cleared.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nset -euo pipefail\n\nif [ \"$#\" -ne 3 ] || [ -z \"$1\" ] || [ ! -d \"$2\" ] || [ ! -d \"$3\" ]; then\n  echo \"Cach dung: $0 &lt;ten_lenh&gt; &lt;thu_muc_cu&gt; &lt;thu_muc_moi&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ncmd=\"$1\"\nold_abs=\"$(cd \"$2\" &amp;&amp; pwd)\"\nnew_abs=\"$(cd \"$3\" &amp;&amp; pwd)\"\n\nPATH=\"$old_abs:$new_abs:$PATH\"\n\n\"$cmd\"\nhash -t \"$cmd\"\n\nrm -f \"$old_abs/$cmd\"\nma_thoat=0\n{ \"$cmd\"; } 2&gt;/dev/null || ma_thoat=$?\necho \"$ma_thoat\"\n\nhash -r\n\"$cmd\"\nhash -t \"$cmd\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi tệp trong thư mục cũ bị xoá nhưng biến <code>PATH</code> giữ nguyên, bash không tìm lại từ đầu mà nhảy thẳng tới đường dẫn đã lưu trong bảng băm, gây mã thoát <code>127</code>. Gọi <code>hash -r</code> (hoặc <code>hash -d \"$cmd\"</code>) buộc bash quên mục cũ và tra cứu lại <code>PATH</code> từ trái sang phải để tìm bản mới. Việc bọc ngoặc kép quanh biến giúp script không vỡ khi tên thư mục có dấu cách.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 3 ] || [ -z \"$1\" ] || [ ! -d \"$2\" ] || [ ! -d \"$3\" ]; then\n  echo \"Cach dung: $0 &lt;ten_lenh&gt; &lt;thu_muc_cu&gt; &lt;thu_muc_moi&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ncmd=\"$1\"\n# Chuyển sang đường dẫn tuyệt đối để bash lưu vào bảng băm và xử lý đúng tên có dấu cách\nold_abs=\"$(cd \"$2\" &amp;&amp; pwd)\"\nnew_abs=\"$(cd \"$3\" &amp;&amp; pwd)\"\n\nPATH=\"$old_abs:$new_abs:$PATH\"\n\n# Lần 1: chạy bản cũ và ghi đường dẫn được nhớ trong bảng băm\n\"$cmd\"\nhash -t \"$cmd\"\n\n# Xoá bản cũ trong khi PATH không đổi -&gt; bảng băm cũ làm lệnh thoát 127\nrm -f \"$old_abs/$cmd\"\nma_thoat=0\n{ \"$cmd\"; } 2&gt;/dev/null || ma_thoat=$?\necho \"$ma_thoat\"\n\n# Làm mới bảng băm để bash tra lại PATH sang thư mục mới\nhash -r\n\"$cmd\"\nhash -t \"$cmd\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 8.1 Safely prepend or append a directory to PATH without duplicates",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-8-1-path"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow team needs a helper script to standardize adding directories to <code>PATH</code> in shell startup files (<code>~/.profile</code>, <code>~/.bashrc</code>), avoiding duplicate entries and blocking unsafe <code>.</code> or empty entries.<br><br>Write a script <code>bai.sh</code> accepting exactly 3 arguments:</p><pre>./bai.sh &lt;mode&gt; &lt;directory&gt; &lt;current_path&gt;</pre><p>Rules:<br>1. Validate input (on any violation, print an error to stderr and exit non-zero):<br>   - Must receive exactly 3 arguments.<br>   - <code>&lt;mode&gt;</code> must be either <code>prepend</code> (put first to take priority) or <code>append</code> (put last as fallback).<br>   - <code>&lt;directory&gt;</code> must not be empty, must not be <code>.</code>, and must not contain <code>:</code>.<br>2. Idempotency: if <code>&lt;directory&gt;</code> is <b>already an exact entry</b> in <code>&lt;current_path&gt;</code> (note: <code>/usr/bin</code> does NOT match <code>/usr/bin2</code>), print <code>&lt;current_path&gt;</code> unchanged and exit 0.<br>3. Otherwise:<br>   - If <code>&lt;current_path&gt;</code> is empty (<code>\"\"</code>), print only <code>&lt;directory&gt;</code> (no leading or trailing <code>:</code>).<br>   - If <code>&lt;mode&gt;</code> is <code>prepend</code>, print <code>&lt;directory&gt;:&lt;current_path&gt;</code>.<br>   - If <code>&lt;mode&gt;</code> is <code>append</code>, print <code>&lt;current_path&gt;:&lt;directory&gt;</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm LabFlow cần một tiện ích chuẩn hoá việc thêm thư mục vào <code>PATH</code> trong tệp khởi tạo shell (<code>~/.profile</code>, <code>~/.bashrc</code>), vừa tránh lặp lại mục đã có, vừa chặn việc vô tình đưa <code>.</code> hay mục rỗng vào <code>PATH</code>.<br><br>Hãy viết script <code>bai.sh</code> nhận đúng 3 tham số:</p><pre>./bai.sh &lt;che_do&gt; &lt;thu_muc&gt; &lt;path_hien_tai&gt;</pre><p>Quy tắc xử lý:<br>1. Kiểm tra đầu vào (nếu vi phạm thì in thông báo lỗi ra stderr và thoát khác 0):<br>   - Phải có đúng 3 tham số.<br>   - <code>&lt;che_do&gt;</code> chỉ được là <code>prepend</code> (chèn lên đầu để ưu tiên) hoặc <code>append</code> (nối xuống cuối để dự phòng).<br>   - <code>&lt;thu_muc&gt;</code> không được rỗng, không được là <code>.</code>, và không được chứa dấu <code>:</code>.<br>2. Tính lũy đẳng (idempotent): nếu <code>&lt;thu_muc&gt;</code> <b>đã là một mục trùng khớp hoàn toàn</b> trong <code>&lt;path_hien_tai&gt;</code> (lưu ý: <code>/usr/bin</code> KHÔNG khớp với <code>/usr/bin2</code>), in nguyên <code>&lt;path_hien_tai&gt;</code> và thoát 0.<br>3. Nếu chưa có trong <code>&lt;path_hien_tai&gt;</code>:<br>   - Nếu <code>&lt;path_hien_tai&gt;</code> đang rỗng (<code>\"\"</code>), chỉ in <code>&lt;thu_muc&gt;</code> (không thêm dấu <code>:</code> ở đầu hay cuối).<br>   - Nếu <code>&lt;che_do&gt;</code> là <code>prepend</code>, in <code>&lt;thu_muc&gt;:&lt;path_hien_tai&gt;</code>.<br>   - Nếu <code>&lt;che_do&gt;</code> là <code>append</code>, in <code>&lt;path_hien_tai&gt;:&lt;thu_muc&gt;</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Match complete colon-delimited components.|||Dùng mẫu `case \":$cur:\" in *\":$dir:\"*)` từ bài học để kiểm tra trùng lặp chính xác theo ranh giới dấu `:`.",
+        "Choose the requested end only if the directory is absent.|||Xử lý riêng trường hợp `$cur` rỗng để không sinh ra chuỗi như `/opt/bin:` (vì dấu `:` ở cuối tạo thành mục rỗng tương đương `.`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-81-safely-prepend-or-append-a-directory.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p du-lieu\nprintf '%s\\n' '/usr/local/bin:/usr/bin:/bin' > du-lieu/path-mau.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-81-safely-prepend-or-append-a-directory.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa tìm thấy tệp bai.sh.\"\n  exit 1\nfi\n\nout=\"$(bash ./bai.sh prepend \"/opt/node22/bin\" \"/usr/local/bin:/usr/bin:/bin\")\" || {\n  echo \"bai.sh thất bại ở trường hợp prepend cơ bản.\"\n  exit 1\n}\nif [ \"$out\" != \"/opt/node22/bin:/usr/local/bin:/usr/bin:/bin\" ]; then\n  echo \"Chế độ prepend chưa đặt thư mục mới lên đầu PATH.\"\n  exit 1\nfi\n\nout=\"$(bash ./bai.sh append \"/opt/tools/bin\" \"/usr/local/bin:/usr/bin:/bin\")\" || {\n  echo \"bai.sh thất bại ở trường hợp append cơ bản.\"\n  exit 1\n}\nif [ \"$out\" != \"/usr/local/bin:/usr/bin:/bin:/opt/tools/bin\" ]; then\n  echo \"Chế độ append chưa nối thư mục mới xuống cuối PATH.\"\n  exit 1\nfi\n\nout=\"$(bash ./bai.sh prepend \"/usr/bin\" \"/usr/local/bin:/usr/bin:/bin\")\" || {\n  echo \"bai.sh thất bại khi thư mục đã tồn tại trong PATH.\"\n  exit 1\n}\nif [ \"$out\" != \"/usr/local/bin:/usr/bin:/bin\" ]; then\n  echo \"Khi thư mục đã có sẵn trong PATH, script phải giữ nguyên và không được thêm trùng.\"\n  exit 1\nfi\n\nout=\"$(bash ./bai.sh prepend \"/usr/bin\" \"/usr/bin2:/bin\")\" || {\n  echo \"bai.sh thất bại ở trường hợp tên thư mục là chuỗi con của mục khác.\"\n  exit 1\n}\nif [ \"$out\" != \"/usr/bin:/usr/bin2:/bin\" ]; then\n  echo \"Kiểm tra trùng lặp bị khớp nhầm chuỗi con; cần bọc dấu ':' quanh cả hai vế.\"\n  exit 1\nfi\n\n# Ca khó: dấu cách trong tên thư mục\nout=\"$(bash ./bai.sh append \"/opt/lab flow/bin\" \"/usr/bin:/bin\")\" || {\n  echo \"bai.sh thất bại khi tên thư mục chứa dấu cách.\"\n  exit 1\n}\nif [ \"$out\" != \"/usr/bin:/bin:/opt/lab flow/bin\" ]; then\n  echo \"Kết quả sai khi tên thư mục có dấu cách.\"\n  exit 1\nfi\n\n# Ca khó: PATH hiện tại rỗng\nout=\"$(bash ./bai.sh prepend \"/opt/bin\" \"\")\" || {\n  echo \"bai.sh thất bại khi PATH hiện tại đang rỗng.\"\n  exit 1\n}\nif [ \"$out\" != \"/opt/bin\" ]; then\n  echo \"Khi PATH hiện tại rỗng, không được thêm dấu ':' ở đầu hoặc cuối.\"\n  exit 1\nfi\n\n# Ca khó: chặn giá trị nguy hiểm và tham số sai\nif bash ./bai.sh prepend \".\" \"/usr/bin:/bin\" >/dev/null 2>&1; then\n  echo \"bai.sh phải từ chối và thoát khác 0 khi thư mục là '.'.\"\n  exit 1\nfi\nif bash ./bai.sh prepend \"\" \"/usr/bin:/bin\" >/dev/null 2>&1; then\n  echo \"bai.sh phải từ chối và thoát khác 0 khi thư mục rỗng.\"\n  exit 1\nfi\nif bash ./bai.sh prepend \"/a:/b\" \"/usr/bin:/bin\" >/dev/null 2>&1; then\n  echo \"bai.sh phải từ chối khi tên thư mục chứa dấu ':'.\"\n  exit 1\nfi\nif bash ./bai.sh middle \"/opt/bin\" \"/usr/bin:/bin\" >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi chế độ không phải prepend hoặc append.\"\n  exit 1\nfi\nif bash ./bai.sh >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thiếu tham số.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 3 ]; then\n  echo \"Cach dung: $0 <prepend|append> <thu_muc> <path_hien_tai>\" >&2\n  exit 1\nfi\n\nmode=\"$1\"\ndir=\"$2\"\ncur=\"$3\"\n\ncase \"$mode\" in\n  prepend|append) ;;\n  *)\n    echo \"Che do khong hop le: $mode\" >&2\n    exit 1\n    ;;\nesac\n\n# Chặn thư mục rỗng, dấu chấm '.' hoặc có chứa dấu ':'\nif [ -z \"$dir\" ] || [ \"$dir\" = \".\" ]; then\n  echo \"Thu muc khong hop le hoac khong an toan\" >&2\n  exit 1\nfi\ncase \"$dir\" in\n  *:*)\n    echo \"Thu muc khong duoc chua dau ':'\" >&2\n    exit 1\n    ;;\nesac\n\n# Kiểm tra trùng nguyên mục bằng mẫu bọc dấu ':' để tránh khớp nhầm chuỗi con\ncase \":$cur:\" in\n  *\":$dir:\"*)\n    printf '%s\\n' \"$cur\"\n    exit 0\n    ;;\nesac\n\n# Xử lý riêng khi PATH hiện tại rỗng để không tạo mục rỗng\nif [ -z \"$cur\" ]; then\n  printf '%s\\n' \"$dir\"\nelif [ \"$mode\" = \"prepend\" ]; then\n  printf '%s:%s\\n' \"$dir\" \"$cur\"\nelse\n  printf '%s:%s\\n' \"$cur\" \"$dir\"\nfi\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Boundary checks prevent a longer directory name from matching a prefix. Repeated updates should leave PATH unchanged.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nset -euo pipefail\n\nif [ \"$#\" -ne 3 ]; then\n  echo \"Cach dung: $0 &lt;prepend|append&gt; &lt;thu_muc&gt; &lt;path_hien_tai&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nmode=\"$1\"\ndir=\"$2\"\ncur=\"$3\"\n\ncase \"$mode\" in\n  prepend|append) ;;\n  *)\n    echo \"Che do khong hop le: $mode\" &gt;&amp;2\n    exit 1\n    ;;\nesac\n\nif [ -z \"$dir\" ] || [ \"$dir\" = \".\" ]; then\n  echo \"Thu muc khong hop le hoac khong an toan\" &gt;&amp;2\n  exit 1\nfi\ncase \"$dir\" in\n  *:*)\n    echo \"Thu muc khong duoc chua dau ':'\" &gt;&amp;2\n    exit 1\n    ;;\nesac\n\ncase \":$cur:\" in\n  *\":$dir:\"*)\n    printf '%s\\n' \"$cur\"\n    exit 0\n    ;;\nesac\n\nif [ -z \"$cur\" ]; then\n  printf '%s\\n' \"$dir\"\nelif [ \"$mode\" = \"prepend\" ]; then\n  printf '%s:%s\\n' \"$dir\" \"$cur\"\nelse\n  printf '%s:%s\\n' \"$cur\" \"$dir\"\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Mẫu <code>case \":$cur:\" in *\":$dir:\"*)</code> bọc dấu <code>:</code> vào cả hai đầu của <code>PATH</code> lẫn thư mục cần tìm, nên mọi mục (kể cả mục đầu tiên và cuối cùng) đều có <code>:</code> kẹp hai bên và không bao giờ khớp nhầm chuỗi con như <code>/usr/bin</code> với <code>/usr/bin2</code>. Ngoài ra, khi <code>cur</code> rỗng ta in thẳng <code>$dir</code> để tránh tạo ra dấu <code>:</code> thừa gây lỗi bảo mật mục rỗng.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 3 ]; then\n  echo \"Cach dung: $0 &lt;prepend|append&gt; &lt;thu_muc&gt; &lt;path_hien_tai&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nmode=\"$1\"\ndir=\"$2\"\ncur=\"$3\"\n\ncase \"$mode\" in\n  prepend|append) ;;\n  *)\n    echo \"Che do khong hop le: $mode\" &gt;&amp;2\n    exit 1\n    ;;\nesac\n\n# Chặn thư mục rỗng, dấu chấm '.' hoặc có chứa dấu ':'\nif [ -z \"$dir\" ] || [ \"$dir\" = \".\" ]; then\n  echo \"Thu muc khong hop le hoac khong an toan\" &gt;&amp;2\n  exit 1\nfi\ncase \"$dir\" in\n  *:*)\n    echo \"Thu muc khong duoc chua dau ':'\" &gt;&amp;2\n    exit 1\n    ;;\nesac\n\n# Kiểm tra trùng nguyên mục bằng mẫu bọc dấu ':' để tránh khớp nhầm chuỗi con\ncase \":$cur:\" in\n  *\":$dir:\"*)\n    printf '%s\\n' \"$cur\"\n    exit 0\n    ;;\nesac\n\n# Xử lý riêng khi PATH hiện tại rỗng để không tạo mục rỗng\nif [ -z \"$cur\" ]; then\n  printf '%s\\n' \"$dir\"\nelif [ \"$mode\" = \"prepend\" ]; then\n  printf '%s:%s\\n' \"$dir\" \"$cur\"\nelse\n  printf '%s:%s\\n' \"$cur\" \"$dir\"\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 8.1 Empty path components",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "mkdir",
+        "printf",
+        "chmod",
+        "PATH"
+      ],
+      "prerequisites": [
+        "lnx-8-1-path"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p sub\nprintf '#!/bin/sh\\necho o-day\\n' &gt; demo &amp;&amp; chmod +x demo\nprintf '#!/bin/sh\\necho o-sub\\n' &gt; sub/demo &amp;&amp; chmod +x sub/demo\n( PATH=\":$PWD/sub:$PATH\"; demo )\n( PATH=\"$PWD/sub:$PATH\"; demo )</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p sub\nprintf '#!/bin/sh\\necho o-day\\n' &gt; demo &amp;&amp; chmod +x demo\nprintf '#!/bin/sh\\necho o-sub\\n' &gt; sub/demo &amp;&amp; chmod +x sub/demo\n( PATH=\":$PWD/sub:$PATH\"; demo )\n( PATH=\"$PWD/sub:$PATH\"; demo )</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 8.1 Empty path components\n\nAnswer in the answer panel (no code needed).\n\n1. Which two lines does the following snippet print?Đoạn lệnh sau in ra hai dòng nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\no-day\no-sub\n\nThe initial empty component means the current directory. Removing it gives the subdirectory priority.\n\nỞ dòng 4, dấu `:` đứng đầu `PATH` tạo ra một mục rỗng ở vị trí đầu tiên — shell coi mục rỗng tương đương `.` (thư mục hiện tại), nên chạy `./demo` và in `o-day`. Ở dòng 5 không còn mục rỗng ở đầu, nên thư mục đầu tiên `$PWD/sub` thắng và chạy `sub/demo`, in `o-sub`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>o-day\no-sub</pre><p>The initial empty component means the current directory. Removing it gives the subdirectory priority.</p>",
+      "solutionExplanationHtmlVi": "<pre>o-day\no-sub</pre><p>Ở dòng 4, dấu <code>:</code> đứng đầu <code>PATH</code> tạo ra một mục rỗng ở vị trí đầu tiên — shell coi mục rỗng tương đương <code>.</code> (thư mục hiện tại), nên chạy <code>./demo</code> và in <code>o-day</code>. Ở dòng 5 không còn mục rỗng ở đầu, nên thư mục đầu tiên <code>$PWD/sub</code> thắng và chạy <code>sub/demo</code>, in <code>o-sub</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Which two lines does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra hai dòng nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>o-sub\no-sub</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>o-day\no-day</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>o-day\no-sub</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>o-sub\no-day</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The initial empty component means the current directory. Removing it gives the subdirectory priority.</p><p><i>VI: Ở dòng 4, dấu <code>:</code> đứng đầu <code>PATH</code> tạo ra một mục rỗng ở vị trí đầu tiên — shell coi mục rỗng tương đương <code>.</code> (thư mục hiện tại), nên chạy <code>./demo</code> và in <code>o-day</code>. Ở dòng 5 không còn mục rỗng ở đầu, nên thư mục đầu tiên <code>$PWD/sub</code> thắng và chạy <code>sub/demo</code>, in <code>o-sub</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 8.1 Fix an order processing script for cron and secure_path environments",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-8-1-path"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The order-log pipeline has an old script <code>bao-cao-cu.sh</code> that works in your interactive shell, but fails under <code>cron</code> or <code>sudo</code> (a bare environment like <code>env -i</code> with a <code>secure_path</code> such as <code>sys-bin:/usr/bin:/bin</code>) in two ways:<br>- <code>order-cli</code> silently runs the outdated <code>1.0 (he-thong)</code> binary in <code>sys-bin/</code> instead of <code>2.4 (du-an)</code> in <code>app-bin/</code>.<br>- <code>order-export</code> fails with <code>command not found</code> because <code>app-bin/</code> is not in the minimal <code>PATH</code>.<br><br>Write a replacement script <code>bai.sh</code> that runs reliably in any environment (including <code>env -i PATH=...</code> and <code>env -i PATH=\"\"</code>), taking 2 arguments:</p><pre>./bai.sh &lt;app_bin_dir&gt; &lt;order_file&gt;</pre><p>Requirements:<br>1. Validate that 2 arguments are provided, <code>&lt;app_bin_dir&gt;</code> is an existing directory, and <code>&lt;order_file&gt;</code> is an existing readable regular file (<code>-f</code> and <code>-r</code>); otherwise print an error to stderr and exit <code>1</code>.<br>2. Resolve <code>&lt;app_bin_dir&gt;</code> to an absolute path (must work even when <code>PATH</code> is empty) and <b>prepend it to <code>PATH</code></b> so tools in <code>&lt;app_bin_dir&gt;</code> always win over older system binaries. If <code>PATH</code> is unset or empty, keep <code>/usr/bin:/bin</code> behind it (no trailing <code>:</code>).<br>3. Verify both <code>order-cli</code> and <code>order-export</code> using <code>command -v</code> (not <code>which</code>). If either is missing, print an error to stderr and exit with code <b><code>127</code></b>.<br>4. Print to stdout in this exact format:<br>   - Line 1: <code>CLI=&lt;full_path_of_order_cli&gt;</code><br>   - Line 2: <code>VERSION=&lt;output_of_order_cli&gt;</code> (invoked via the full path returned by <code>command -v</code>)<br>   - Remaining lines: read <code>&lt;order_file&gt;</code> line by line (preserving spaces, skipping empty lines) and run <code>order-export</code> with each line as its argument. If <code>&lt;order_file&gt;</code> is empty, print only the first 2 lines and exit <code>0</code>.<br><br>Example output when run with <code>app-bin</code> and <code>du-lieu/don-hang.txt</code>:</p><pre>CLI=/path/to/app-bin/order-cli\nVERSION=order-cli 2.4 (du-an)\nexport-ok:DH 001\nexport-ok:DH 002</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hệ thống xử lý log đơn hàng có script cũ <code>bao-cao-cu.sh</code> chạy tay trong terminal của bạn thì ổn, nhưng khi chạy bằng <code>cron</code> hoặc qua <code>sudo</code> (môi trường tối giản kiểu <code>env -i</code> với <code>secure_path</code> chỉ gồm <code>sys-bin:/usr/bin:/bin</code>) thì gặp hai sự cố:<br>- <code>order-cli</code> bị chạy nhầm bản cũ <code>1.0 (he-thong)</code> nằm trong <code>sys-bin/</code> thay vì bản mới <code>2.4 (du-an)</code> nằm trong <code>app-bin/</code>.<br>- <code>order-export</code> báo <code>command not found</code> vì <code>app-bin/</code> không có trong <code>PATH</code> tối giản.<br><br>Hãy viết script thay thế <code>bai.sh</code> chạy tin cậy trong mọi môi trường (kể cả khi chạy dưới <code>env -i PATH=...</code> hoặc <code>env -i PATH=\"\"</code>), nhận 2 tham số:</p><pre>./bai.sh &lt;thu_muc_app_bin&gt; &lt;tep_don_hang&gt;</pre><p>Yêu cầu chi tiết:<br>1. Kiểm tra đủ 2 tham số, <code>&lt;thu_muc_app_bin&gt;</code> là thư mục tồn tại và <code>&lt;tep_don_hang&gt;</code> là tệp thường đọc được (<code>-f</code> và <code>-r</code>); nếu sai thì in lỗi ra stderr và thoát <code>1</code>.<br>2. Lấy đường dẫn tuyệt đối của <code>&lt;thu_muc_app_bin&gt;</code> (chú ý: phải chạy được ngay cả khi <code>PATH</code> đang rỗng) và <b>đặt lên đầu <code>PATH</code></b> để công cụ trong <code>&lt;thu_muc_app_bin&gt;</code> luôn thắng bản cũ của hệ thống. Nếu <code>PATH</code> đang rỗng hoặc chưa đặt, vẫn giữ <code>/usr/bin:/bin</code> ở phía sau (không sinh dấu <code>:</code> thừa).<br>3. Kiểm tra sự tồn tại của cả hai lệnh <code>order-cli</code> và <code>order-export</code> bằng <code>command -v</code> (không dùng <code>which</code>). Nếu thiếu bất kỳ lệnh nào, in lỗi ra stderr và thoát đúng mã <b><code>127</code></b>.<br>4. In ra stdout đúng định dạng sau:<br>   - Dòng 1: <code>CLI=&lt;duong_dan_day_du_cua_order_cli&gt;</code><br>   - Dòng 2: <code>VERSION=&lt;ket_qua_chay_order_cli&gt;</code> (gọi trực tiếp qua đường dẫn đầy đủ tìm được từ <code>command -v</code>)<br>   - Các dòng tiếp theo: đọc từng dòng của <code>&lt;tep_don_hang&gt;</code> (giữ nguyên khoảng trắng trong mã đơn, bỏ qua dòng trống) và chạy <code>order-export</code> với dòng đó làm tham số. Nếu <code>&lt;tep_don_hang&gt;</code> rỗng thì chỉ in 2 dòng đầu và thoát <code>0</code>.<br><br>Ví dụ đầu ra khi chạy với <code>app-bin</code> và <code>du-lieu/don-hang.txt</code>:</p><pre>CLI=/duong/dan/toi/app-bin/order-cli\nVERSION=order-cli 2.4 (du-an)\nexport-ok:DH 001\nexport-ok:DH 002</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Validate the tool directory and input file.|||`cd`, `pwd`, `command`, `printf` đều là lệnh dựng sẵn (builtin) của bash, nên chạy được ngay cả khi `PATH` rỗng. Đặt `base_path=\"${PATH:-/usr/bin:/bin}\"` rồi chèn `$app_abs` lên đầu `PATH`.",
+        "Set the search order explicitly before invoking the tool.|||Lưu kết quả `command -v order-cli` vào biến `cli_path` (nhớ xử lý khi không tìm thấy nếu bật `set -e`), kiểm tra chuỗi rỗng để thoát `127`, và gọi `\"$cli_path\"` thay vì gọi tên trần."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-81-fix-an-order-processing-script-for-c.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p sys-bin app-bin du-lieu\nprintf '#!/bin/sh\\necho \"order-cli 1.0 (he-thong)\"\\n' > sys-bin/order-cli\nprintf '#!/bin/sh\\necho \"order-cli 2.4 (du-an)\"\\n' > app-bin/order-cli\nprintf '#!/bin/sh\\nprintf \"export-ok:%%s\\\\n\" \"$1\"\\n' > app-bin/order-export\nchmod +x sys-bin/order-cli app-bin/order-cli app-bin/order-export\nprintf 'DH 001\\n\\nDH 002\\n' > du-lieu/don-hang.txt\ncat > bao-cao-cu.sh <<'EOF'\n#!/usr/bin/env bash\n# Script cũ giả định PATH của shell tương tác và dùng which\nwhich order-cli\norder-cli\nwhile IFS= read -r dong; do\n  order-export \"$dong\"\ndone < du-lieu/don-hang.txt\nEOF\nchmod +x bao-cao-cu.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-81-fix-an-order-processing-script-for-c.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa tìm thấy tệp bai.sh.\"\n  exit 1\nfi\n\nbash_bin=\"$(command -v bash)\"\ntmp=\".kiem_tmp_$$\"\ntrap 'rm -rf \"$tmp\"' EXIT\nmkdir -p \"$tmp\"\n\n# Bộ kiểm 1: mô phỏng cron / sudo secure_path có bản cũ trong sys-bin\nrc=0\nenv -i PATH=\"$PWD/sys-bin:/usr/bin:/bin\" \"$bash_bin\" ./bai.sh app-bin du-lieu/don-hang.txt > \"$tmp/out1\" 2> \"$tmp/err1\" || rc=$?\nif [ \"$rc\" -ne 0 ]; then\n  echo \"bai.sh thất bại khi chạy dưới môi trường tối giản (env -i PATH=...).\"\n  exit 1\nfi\nif grep -q '1.0 (he-thong)' \"$tmp/out1\"; then\n  echo \"Đang chạy nhầm phiên bản order-cli cũ trong sys-bin; hãy đặt thư mục ứng dụng lên đầu PATH.\"\n  exit 1\nfi\nprintf '%s\\n' \\\n  \"CLI=$PWD/app-bin/order-cli\" \\\n  \"VERSION=order-cli 2.4 (du-an)\" \\\n  \"export-ok:DH 001\" \\\n  \"export-ok:DH 002\" > \"$tmp/exp1\"\nif ! cmp -s \"$tmp/out1\" \"$tmp/exp1\"; then\n  echo \"Đầu ra của bai.sh với bộ dữ liệu chuẩn chưa đúng định dạng yêu cầu.\"\n  exit 1\nfi\n\n# Bộ kiểm 2 (ca khó): PATH rỗng hoàn toàn, tên thư mục và tệp có dấu cách, tệp đơn hàng rỗng\nmkdir -p \"$tmp/thu muc bin\"\nprintf '#!/bin/sh\\necho \"order-cli 3.1\"\\n' > \"$tmp/thu muc bin/order-cli\"\nprintf '#!/bin/sh\\nprintf \"ok:%%s\\\\n\" \"$1\"\\n' > \"$tmp/thu muc bin/order-export\"\nchmod +x \"$tmp/thu muc bin/order-cli\" \"$tmp/thu muc bin/order-export\"\n: > \"$tmp/don trong.txt\"\n\nrc=0\nenv -i PATH=\"\" \"$bash_bin\" ./bai.sh \"$tmp/thu muc bin\" \"$tmp/don trong.txt\" > \"$tmp/out2\" 2> \"$tmp/err2\" || rc=$?\nif [ \"$rc\" -ne 0 ]; then\n  echo \"bai.sh thất bại khi PATH rỗng, tệp rỗng hoặc tên đường dẫn chứa dấu cách.\"\n  exit 1\nfi\nprintf '%s\\n' \\\n  \"CLI=$PWD/$tmp/thu muc bin/order-cli\" \\\n  \"VERSION=order-cli 3.1\" > \"$tmp/exp2\"\nif ! cmp -s \"$tmp/out2\" \"$tmp/exp2\"; then\n  echo \"Kết quả sai trong ca PATH rỗng, tệp rỗng và đường dẫn có dấu cách.\"\n  exit 1\nfi\n\n# Bộ kiểm 3 (ca khó): thiếu công cụ phải thoát đúng mã 127\nmkdir -p \"$tmp/bin-thieu\"\nprintf '#!/bin/sh\\necho \"chi-co-cli\"\\n' > \"$tmp/bin-thieu/order-cli\"\nchmod +x \"$tmp/bin-thieu/order-cli\"\nrc=0\nenv -i PATH=\"/usr/bin:/bin\" \"$bash_bin\" ./bai.sh \"$tmp/bin-thieu\" du-lieu/don-hang.txt >/dev/null 2>&1 || rc=$?\nif [ \"$rc\" -ne 127 ]; then\n  echo \"Khi thiếu order-cli hoặc order-export, bai.sh phải thoát đúng mã 127.\"\n  exit 1\nfi\n\n# Bộ kiểm 4 (ca khó): thiếu tham số hoặc tệp không tồn tại\nif \"$bash_bin\" ./bai.sh >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thiếu tham số.\"\n  exit 1\nfi\nif \"$bash_bin\" ./bai.sh app-bin \"$tmp/khong-ton-tai.txt\" >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi tệp đơn hàng không tồn tại.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ] || [ ! -d \"$1\" ] || [ ! -f \"$2\" ] || [ ! -r \"$2\" ]; then\n  echo \"Cach dung: $0 <thu_muc_app_bin> <tep_don_hang>\" >&2\n  exit 1\nfi\n\napp_dir=\"$1\"\norder_file=\"$2\"\n\n# Dùng builtin cd và pwd để lấy đường dẫn tuyệt đối ngay cả khi PATH đang rỗng\napp_abs=\"$(cd \"$app_dir\" && pwd)\"\n\n# Đặt app_abs lên đầu PATH để thắng bản hệ thống; giữ /usr/bin:/bin nếu PATH rỗng\nbase_path=\"${PATH:-/usr/bin:/bin}\"\ncase \"$base_path\" in\n  \"$app_abs\"|\"$app_abs:\"*) PATH=\"$base_path\" ;;\n  *) PATH=\"$app_abs:$base_path\" ;;\nesac\nexport PATH\n\n# Kiểm tra công cụ bằng command -v (chuẩn POSIX, không phụ thuộc which ngoài)\ncli_path=\"$(command -v order-cli || true)\"\nexport_path=\"$(command -v order-export || true)\"\nif [ -z \"$cli_path\" ] || [ -z \"$export_path\" ]; then\n  echo \"Thieu order-cli hoac order-export trong PATH\" >&2\n  exit 127\nfi\n\nprintf 'CLI=%s\\n' \"$cli_path\"\nprintf 'VERSION=%s\\n' \"$(\"$cli_path\")\"\n\nwhile IFS= read -r dong || [ -n \"$dong\" ]; do\n  [ -z \"$dong\" ] && continue\n  \"$export_path\" \"$dong\"\ndone < \"$order_file\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Cron and privileged commands can use different search paths. Explicit selection avoids running a stale version.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ] || [ ! -d \"$1\" ] || [ ! -f \"$2\" ] || [ ! -r \"$2\" ]; then\n  echo \"Cach dung: $0 &lt;thu_muc_app_bin&gt; &lt;tep_don_hang&gt;\" &gt;&amp;2\n  exit 1\nfi\n\napp_dir=\"$1\"\norder_file=\"$2\"\n\napp_abs=\"$(cd \"$app_dir\" &amp;&amp; pwd)\"\n\nbase_path=\"${PATH:-/usr/bin:/bin}\"\ncase \"$base_path\" in\n  \"$app_abs\"|\"$app_abs:\"*) PATH=\"$base_path\" ;;\n  *) PATH=\"$app_abs:$base_path\" ;;\nesac\nexport PATH\n\ncli_path=\"$(command -v order-cli || true)\"\nexport_path=\"$(command -v order-export || true)\"\nif [ -z \"$cli_path\" ] || [ -z \"$export_path\" ]; then\n  echo \"Thieu order-cli hoac order-export trong PATH\" &gt;&amp;2\n  exit 127\nfi\n\nprintf 'CLI=%s\\n' \"$cli_path\"\nprintf 'VERSION=%s\\n' \"$(\"$cli_path\")\"\n\nwhile IFS= read -r dong || [ -n \"$dong\" ]; do\n  [ -z \"$dong\" ] &amp;&amp; continue\n  \"$export_path\" \"$dong\"\ndone &lt; \"$order_file\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Dưới <code>cron</code> hay <code>sudo</code> (<code>secure_path</code>), <code>PATH</code> rất hẹp hoặc chứa sẵn phiên bản cũ trong thư mục hệ thống. Script tự chủ phải tự đặt thư mục công cụ dự án lên <b>đầu</b> <code>PATH</code> (prepend), kiểm tra bằng <code>command -v</code> thay vì <code>which</code>, trả mã thoát <code>127</code> khi thiếu lệnh, và gọi qua đường dẫn tuyệt đối tìm được (giống cách dùng <code>sudo \"$(command -v ...)\"</code>).</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ] || [ ! -d \"$1\" ] || [ ! -f \"$2\" ] || [ ! -r \"$2\" ]; then\n  echo \"Cach dung: $0 &lt;thu_muc_app_bin&gt; &lt;tep_don_hang&gt;\" &gt;&amp;2\n  exit 1\nfi\n\napp_dir=\"$1\"\norder_file=\"$2\"\n\n# Dùng builtin cd và pwd để lấy đường dẫn tuyệt đối ngay cả khi PATH đang rỗng\napp_abs=\"$(cd \"$app_dir\" &amp;&amp; pwd)\"\n\n# Đặt app_abs lên đầu PATH để thắng bản hệ thống; giữ /usr/bin:/bin nếu PATH rỗng\nbase_path=\"${PATH:-/usr/bin:/bin}\"\ncase \"$base_path\" in\n  \"$app_abs\"|\"$app_abs:\"*) PATH=\"$base_path\" ;;\n  *) PATH=\"$app_abs:$base_path\" ;;\nesac\nexport PATH\n\n# Kiểm tra công cụ bằng command -v (chuẩn POSIX, không phụ thuộc which ngoài)\ncli_path=\"$(command -v order-cli || true)\"\nexport_path=\"$(command -v order-export || true)\"\nif [ -z \"$cli_path\" ] || [ -z \"$export_path\" ]; then\n  echo \"Thieu order-cli hoac order-export trong PATH\" &gt;&amp;2\n  exit 127\nfi\n\nprintf 'CLI=%s\\n' \"$cli_path\"\nprintf 'VERSION=%s\\n' \"$(\"$cli_path\")\"\n\nwhile IFS= read -r dong || [ -n \"$dong\" ]; do\n  [ -z \"$dong\" ] &amp;&amp; continue\n  \"$export_path\" \"$dong\"\ndone &lt; \"$order_file\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

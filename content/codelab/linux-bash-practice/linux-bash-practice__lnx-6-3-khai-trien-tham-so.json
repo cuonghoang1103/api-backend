@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-6-3-khai-trien-tham-so",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-6-3-khai-trien-tham-so"
+  },
+  "exercises": [
+    {
+      "title": "Linux 6.3 Default values and assignment",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "unset",
+        "echo",
+        "parameter expansion",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-6-3-khai-trien-tham-so"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>a=\"\"\nunset b\necho \"${a:-mac_dinh}|${a-mac_dinh}\"\n: \"${b:=xanh}\"\necho \"${b}|${a:+co}\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>a=\"\"\nunset b\necho \"${a:-mac_dinh}|${a-mac_dinh}\"\n: \"${b:=xanh}\"\necho \"${b}|${a:+co}\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 6.3 Default values and assignment\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nmac_dinh|\nxanh|\n\nThe colon checks for empty values as well as unset ones. The assignment form stores a default, while the alternate form requires a nonempty value.\n\nBiến `a` đã được đặt với giá trị rỗng `\"\"`, nên `${a:-mac_dinh}` (có dấu `:`) dùng `mac_dinh`, còn `${a-mac_dinh}` (không có `:`) giữ nguyên chuỗi rỗng. Lệnh `: \"${b:=xanh}\"` gán luôn `xanh` vào `b` như một tác dụng phụ. Cuối cùng `${a:+co}` chỉ thay bằng `co` khi `a` đã đặt **và khác rỗng**, nên kết quả là rỗng.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>mac_dinh|\nxanh|</pre><p>The colon checks for empty values as well as unset ones. The assignment form stores a default, while the alternate form requires a nonempty value.</p>",
+      "solutionExplanationHtmlVi": "<pre>mac_dinh|\nxanh|</pre><p>Biến <code>a</code> đã được đặt với giá trị rỗng <code>\"\"</code>, nên <code>${a:-mac_dinh}</code> (có dấu <code>:</code>) dùng <code>mac_dinh</code>, còn <code>${a-mac_dinh}</code> (không có <code>:</code>) giữ nguyên chuỗi rỗng. Lệnh <code>: \"${b:=xanh}\"</code> gán luôn <code>xanh</code> vào <code>b</code> như một tác dụng phụ. Cuối cùng <code>${a:+co}</code> chỉ thay bằng <code>co</code> khi <code>a</code> đã đặt <b>và khác rỗng</b>, nên kết quả là rỗng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>mac_dinh|\nxanh|co</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>mac_dinh|\nxanh|</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>mac_dinh|\n|</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>mac_dinh|mac_dinh\nxanh|co</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The colon checks for empty values as well as unset ones. The assignment form stores a default, while the alternate form requires a nonempty value.</p><p><i>VI: Biến <code>a</code> đã được đặt với giá trị rỗng <code>\"\"</code>, nên <code>${a:-mac_dinh}</code> (có dấu <code>:</code>) dùng <code>mac_dinh</code>, còn <code>${a-mac_dinh}</code> (không có <code>:</code>) giữ nguyên chuỗi rỗng. Lệnh <code>: \"${b:=xanh}\"</code> gán luôn <code>xanh</code> vào <code>b</code> như một tác dụng phụ. Cuối cùng <code>${a:+co}</code> chỉ thay bằng <code>co</code> khi <code>a</code> đã đặt <b>và khác rỗng</b>, nên kết quả là rỗng.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 6.3 Default value for unset or empty input",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "cat",
+        "bash",
+        "printf",
+        "parameter expansion"
+      ],
+      "prerequisites": [
+        "lnx-6-3-khai-trien-tham-so"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>For the <b>LabFlow</b> CLI tool, write a small script named <code>bai.sh</code> that takes a user name via <code>$1</code> and prints a single greeting line:</p><pre>Xin chao, &lt;ten&gt;</pre><p>Requirements:<br>- If <code>$1</code> is omitted or empty (<code>\"\"</code>), fall back to <code>khach</code>.<br>- Preserve any spaces inside the name (for example <code>\"Nguyen  Van A\"</code>).<br>- Use parameter expansion without <code>if</code>.<br><br>Examples (also listed in <code>vi-du.txt</code>):</p><pre>bash bai.sh \"Lan\"        # Xin chao, Lan\nbash bai.sh \"\"           # Xin chao, khach\nbash bai.sh              # Xin chao, khach</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong công cụ dòng lệnh của đồ án <b>LabFlow</b>, bạn cần viết một script nhỏ tên <code>bai.sh</code> nhận tên người dùng qua tham số <code>$1</code> và in ra lời chào trên đúng một dòng:</p><pre>Xin chao, &lt;ten&gt;</pre><p>Yêu cầu:<br>- Nếu không truyền <code>$1</code> hoặc truyền chuỗi rỗng <code>\"\"</code>, dùng giá trị mặc định là <code>khach</code>.<br>- Nếu tên có nhiều khoảng trắng liên tiếp (ví dụ <code>\"Nguyen  Van A\"</code>), phải giữ nguyên toàn bộ khoảng trắng.<br>- Dùng khai triển tham số (parameter expansion), không dùng lệnh <code>if</code>.<br><br>Ví dụ chạy thử (xem thêm trong <code>vi-du.txt</code>):</p><pre>bash bai.sh \"Lan\"        # Xin chao, Lan\nbash bai.sh \"\"           # Xin chao, khach\nbash bai.sh              # Xin chao, khach</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use the colon form of default expansion.|||Toán tử `${1:-mac_dinh}` trả về giá trị mặc định cả khi `$1` chưa đặt lẫn khi `$1` là chuỗi rỗng.",
+        "Pass the result as a quoted printf argument.|||Nhớ bọc cả biểu thức `\"${1:-khach}\"` trong dấu nháy kép để không bị gộp khoảng trắng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-63-default-value-for-unset-or-empty-inp.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > vi-du.txt\nbash bai.sh \"Lan\"\nbash bai.sh \"Nguyen  Van A\"\nbash bai.sh \"\"\nbash bai.sh\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-63-default-value-for-unset-or-empty-inp.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\n\nif [ ! -f bai.sh ]; then\n  echo \"Không tìm thấy tệp bai.sh trong thư mục hiện tại.\"\n  exit 1\nfi\n\nout=$(bash bai.sh \"Lan\" 2>/dev/null)\nif [ \"$out\" != \"Xin chao, Lan\" ]; then\n  echo \"Chưa in đúng định dạng lời chào khi có tên người dùng bình thường.\"\n  err=$((err + 1))\nfi\n\nout=$(bash bai.sh \"Nguyen  Van A\" 2>/dev/null)\nif [ \"$out\" != \"Xin chao, Nguyen  Van A\" ]; then\n  echo \"Khoảng trắng trong tên người dùng không được giữ nguyên.\"\n  err=$((err + 1))\nfi\n\nout=$(bash bai.sh \"\" 2>/dev/null)\nif [ \"$out\" != \"Xin chao, khach\" ]; then\n  echo \"Chưa dùng giá trị mặc định khi tham số truyền vào là chuỗi rỗng.\"\n  err=$((err + 1))\nfi\n\nout=$(bash bai.sh 2>/dev/null)\nif [ \"$out\" != \"Xin chao, khach\" ]; then\n  echo \"Chưa dùng giá trị mặc định khi không truyền tham số.\"\n  err=$((err + 1))\nfi\n\n[ \"$err\" -eq 0 ]\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo bai.sh dùng :- để xử lý cả khi $1 chưa truyền và $1 rỗng; nháy kép giữ nguyên dấu cách\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nprintf 'Xin chao, %s\\n' \"${1:-khach}\"\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The colon treats both unset and empty input as missing, supplying the fallback name.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nprintf 'Xin chao, %s\\n' \"${1:-khach}\"\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p><code>${1:-khach}</code> có dấu <code>:</code> nên coi chuỗi rỗng <code>\"\"</code> giống như chưa đặt và trả về <code>khach</code>. Lỗi phổ biến nhất là viết thiếu <code>:</code> thành <code>${1-khach}</code> (khi truyền <code>\"\"</code> sẽ in ra <code>Xin chao, </code>), hoặc quên dấu nháy kép khiến shell gộp nhiều khoảng trắng liên tiếp thành một.</p><pre># Tạo bai.sh dùng :- để xử lý cả khi $1 chưa truyền và $1 rỗng; nháy kép giữ nguyên dấu cách\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nprintf 'Xin chao, %s\\n' \"${1:-khach}\"\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 6.3 Removing suffixes",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "parameter expansion",
+        "variables",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-6-3-khai-trien-tham-so"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>f=\"backup.2026.tar.gz\"\np=\"/srv/app/\"\necho \"${f%.*}\"\necho \"${f%%.*}\"\necho \"[${p##*/}]\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>f=\"backup.2026.tar.gz\"\np=\"/srv/app/\"\necho \"${f%.*}\"\necho \"${f%%.*}\"\necho \"[${p##*/}]\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 6.3 Removing suffixes\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nbackup.2026.tar\nbackup\n[]\n\nA single percent removes the shortest matching suffix. Two remove the longest. A trailing slash leaves an empty basename.\n\n`${f%.*}` bỏ khớp ngắn nhất từ bên phải (`.gz`) nên còn `backup.2026.tar`, còn `${f%%.*}` bỏ khớp dài nhất từ bên phải (`.2026.tar.gz`) nên còn `backup`. Với đường dẫn kết thúc bằng `/` như `/srv/app/`, `${p##*/}` ăn sạch mọi thứ tới dấu `/` cuối cùng nên cho chuỗi rỗng `[]` — khác với lệnh `basename` vốn trả về `app`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>backup.2026.tar\nbackup\n[]</pre><p>A single percent removes the shortest matching suffix. Two remove the longest. A trailing slash leaves an empty basename.</p>",
+      "solutionExplanationHtmlVi": "<pre>backup.2026.tar\nbackup\n[]</pre><p><code>${f%.*}</code> bỏ khớp ngắn nhất từ bên phải (<code>.gz</code>) nên còn <code>backup.2026.tar</code>, còn <code>${f%%.*}</code> bỏ khớp dài nhất từ bên phải (<code>.2026.tar.gz</code>) nên còn <code>backup</code>. Với đường dẫn kết thúc bằng <code>/</code> như <code>/srv/app/</code>, <code>${p##*/}</code> ăn sạch mọi thứ tới dấu <code>/</code> cuối cùng nên cho chuỗi rỗng <code>[]</code> — khác với lệnh <code>basename</code> vốn trả về <code>app</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>gz\n2026.tar.gz\n[app]</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>backup.2026.tar\nbackup\n[app]</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>backup.2026.tar\nbackup\n[]</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>backup\nbackup.2026.tar\n[]</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>A single percent removes the shortest matching suffix. Two remove the longest. A trailing slash leaves an empty basename.</p><p><i>VI: <code>${f%.*}</code> bỏ khớp ngắn nhất từ bên phải (<code>.gz</code>) nên còn <code>backup.2026.tar</code>, còn <code>${f%%.*}</code> bỏ khớp dài nhất từ bên phải (<code>.2026.tar.gz</code>) nên còn <code>backup</code>. Với đường dẫn kết thúc bằng <code>/</code> như <code>/srv/app/</code>, <code>${p##*/}</code> ăn sạch mọi thứ tới dấu <code>/</code> cuối cùng nên cho chuỗi rỗng <code>[]</code> — khác với lệnh <code>basename</code> vốn trả về <code>app</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 6.3 Split filename, directory, and extension in pure bash",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "bash",
+        "cat",
+        "printf",
+        "parameter expansion"
+      ],
+      "prerequisites": [
+        "lnx-6-3-khai-trien-tham-so"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On a <b>web server</b> storing static assets and archives, split a file path using pure bash parameter expansion (do not call <code>basename</code>, <code>dirname</code>, <code>sed</code>, <code>awk</code>, or <code>cut</code>).<br><br>Write <code>bai.sh</code> taking a file path in <code>$1</code> (always contains at least one <code>/</code> and one <code>.</code> in the filename, and has no trailing <code>/</code>). Print exactly <b>4 lines</b> in order:<br>1. Filename with extension<br>2. Parent directory path<br>3. Filename with <b>one</b> trailing extension removed<br>4. Last extension (without the dot)<br><br>Example for <code>/srv/web/static/banner.tar.gz</code> (more examples in <code>duong-dan-mau.txt</code>):</p><pre>banner.tar.gz\n/srv/web/static\nbanner.tar\ngz</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên <b>máy chủ web</b> chứa nhiều tệp tĩnh và tệp nén, bạn cần tách một đường dẫn nhanh gọn bằng bash thuần (không gọi <code>basename</code>, <code>dirname</code>, <code>sed</code>, <code>awk</code>, <code>cut</code>).<br><br>Viết script <code>bai.sh</code> nhận một đường dẫn tệp qua <code>$1</code> (luôn có ít nhất một dấu <code>/</code> và ít nhất một dấu <code>.</code> trong tên tệp, không kết thúc bằng <code>/</code>). In ra đúng <b>4 dòng</b> theo thứ tự:<br>1. Tên tệp kèm đuôi<br>2. Đường dẫn thư mục cha<br>3. Tên tệp sau khi bỏ <b>một</b> phần đuôi cuối cùng<br>4. Phần đuôi cuối cùng (không gồm dấu chấm)<br><br>Ví dụ với <code>/srv/web/static/banner.tar.gz</code> (xem thêm trong <code>duong-dan-mau.txt</code>):</p><pre>banner.tar.gz\n/srv/web/static\nbanner.tar\ngz</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Remove the longest prefix ending in a slash.|||`#` xén từ bên trái, `%` xén từ bên phải; nhân đôi (`##`, `%%`) là khớp dài nhất (tham lam).",
+        "Strip the shortest suffix or longest prefix around the final dot.|||Tách riêng tên tệp trước bằng `ten=\"${p##*/}\"`, rồi mới xén đuôi trên `ten` bằng `%.*` và `##*.`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-63-split-filename-directory-and-extensi.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > duong-dan-mau.txt\n/srv/web/static/banner.tar.gz\n/du lieu/anh 2026/ky niem.v1.2.png\n/var/log/orders.log\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-63-split-filename-directory-and-extensi.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nBASH_BIN=$(command -v bash)\n\nif [ ! -f bai.sh ]; then\n  echo \"Không tìm thấy tệp bai.sh trong thư mục hiện tại.\"\n  exit 1\nfi\n\nout1=$(bash bai.sh \"/srv/web/static/banner.tar.gz\" 2>/dev/null)\nexp1=$(printf '%s\\n' \"banner.tar.gz\" \"/srv/web/static\" \"banner.tar\" \"gz\")\nif [ \"$out1\" != \"$exp1\" ]; then\n  echo \"Kết quả tách 4 dòng chưa đúng với tệp có nhiều phần đuôi (.tar.gz).\"\n  err=$((err + 1))\nfi\n\nout2=$(bash bai.sh \"/du lieu/anh 2026/ky niem.v1.2.png\" 2>/dev/null)\nexp2=$(printf '%s\\n' \"ky niem.v1.2.png\" \"/du lieu/anh 2026\" \"ky niem.v1.2\" \"png\")\nif [ \"$out2\" != \"$exp2\" ]; then\n  echo \"Kết quả chưa đúng khi đường dẫn và tên tệp có khoảng trắng và nhiều dấu chấm.\"\n  err=$((err + 1))\nfi\n\nout3=$(bash bai.sh \"/var/log/orders.log\" 2>/dev/null)\nexp3=$(printf '%s\\n' \"orders.log\" \"/var/log\" \"orders\" \"log\")\nif [ \"$out3\" != \"$exp3\" ]; then\n  echo \"Kết quả chưa đúng với đường dẫn thông thường.\"\n  err=$((err + 1))\nfi\n\nif [ \"$err\" -eq 0 ]; then\n  pure=$(PATH=/nonexistent \"$BASH_BIN\" bai.sh \"/srv/web/static/banner.tar.gz\" 2>/dev/null)\n  if [ \"$pure\" != \"$exp1\" ]; then\n    echo \"Bài yêu cầu dùng khai triển tham số thuần bash, không gọi lệnh ngoài như basename, dirname hay sed.\"\n    err=$((err + 1))\n  fi\nfi\n\n[ \"$err\" -eq 0 ]\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo bai.sh dùng ##*/, %/*, %.* và ##*. để tách đường dẫn hoàn toàn trong bash\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\np=\"$1\"\n# ##*/ bỏ tới dấu / cuối (lấy tên tệp); %/* bỏ từ dấu / cuối về sau (lấy thư mục cha)\nten=\"${p##*/}\"\nprintf '%s\\n' \"$ten\"\nprintf '%s\\n' \"${p%/*}\"\n# %.* chỉ bỏ một đuôi ngắn nhất từ phải; ##*. bỏ mọi thứ tới dấu chấm cuối\nprintf '%s\\n' \"${ten%.*}\"\nprintf '%s\\n' \"${ten##*.}\"\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The two removal directions isolate the directory, filename, stem and extension without external tools.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\np=\"$1\"\nten=\"${p##*/}\"\nprintf '%s\\n' \"$ten\"\nprintf '%s\\n' \"${p%/*}\"\nprintf '%s\\n' \"${ten%.*}\"\nprintf '%s\\n' \"${ten##*.}\"\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p><code>${p##*/}</code> và <code>${p%/*}</code> thay thế hoàn toàn <code>basename</code> và <code>dirname</code> mà không cần khởi chạy tiến trình con. Trên tên tệp nhiều dấu chấm như <code>banner.tar.gz</code>, <code>%.*</code> chỉ bỏ phần khớp ngắn nhất ở cuối (<code>.gz</code>), còn <code>##*.</code> bỏ phần khớp dài nhất từ đầu tới dấu chấm cuối (<code>banner.tar.</code>) để lấy đúng <code>gz</code>. Người mới hay nhầm giữa một dấu (<code>%</code>, <code>#</code>) và hai dấu (<code>%%</code>, <code>##</code>).</p><pre># Tạo bai.sh dùng ##*/, %/*, %.* và ##*. để tách đường dẫn hoàn toàn trong bash\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\np=\"$1\"\n# ##*/ bỏ tới dấu / cuối (lấy tên tệp); %/* bỏ từ dấu / cuối về sau (lấy thư mục cha)\nten=\"${p##*/}\"\nprintf '%s\\n' \"$ten\"\nprintf '%s\\n' \"${p%/*}\"\n# %.* chỉ bỏ một đuôi ngắn nhất từ phải; ##*. bỏ mọi thứ tới dấu chấm cuối\nprintf '%s\\n' \"${ten%.*}\"\nprintf '%s\\n' \"${ten##*.}\"\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 6.3 Offsets and defaults",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "echo",
+        "parameter expansion",
+        "variables",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-6-3-khai-trien-tham-so"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>s=\"donhang99\"\necho \"${#s}\"\necho \"${s:3:4}\"\necho \"${s:-2}\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>s=\"donhang99\"\necho \"${#s}\"\necho \"${s:3:4}\"\necho \"${s:-2}\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 6.3 Offsets and defaults\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n9\nhang\ndonhang99\n\nThe string has nine characters. Slicing starts at offset three. The colon-minus expression supplies a default only for missing or empty values.\n\n`${#s}` trả về độ dài chuỗi là `9`. `${s:3:4}` cắt từ vị trí đánh số từ 0 là chỉ số `3` (chữ `h`) và lấy `4` ký tự nên ra `hang`. Ngược lại, `${s:-2}` không có dấu cách trước `-2` nên là toán tử giá trị mặc định chứ không phải cắt 2 ký tự cuối: vì `s` khác rỗng, nó trả về nguyên giá trị `donhang99`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>9\nhang\ndonhang99</pre><p>The string has nine characters. Slicing starts at offset three. The colon-minus expression supplies a default only for missing or empty values.</p>",
+      "solutionExplanationHtmlVi": "<pre>9\nhang\ndonhang99</pre><p><code>${#s}</code> trả về độ dài chuỗi là <code>9</code>. <code>${s:3:4}</code> cắt từ vị trí đánh số từ 0 là chỉ số <code>3</code> (chữ <code>h</code>) và lấy <code>4</code> ký tự nên ra <code>hang</code>. Ngược lại, <code>${s:-2}</code> không có dấu cách trước <code>-2</code> nên là toán tử giá trị mặc định chứ không phải cắt 2 ký tự cuối: vì <code>s</code> khác rỗng, nó trả về nguyên giá trị <code>donhang99</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>9\nhang\n99</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>9\nnhan\ndonhang99</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>9\nhang\n2</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>9\nhang\ndonhang99</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The string has nine characters. Slicing starts at offset three. The colon-minus expression supplies a default only for missing or empty values.</p><p><i>VI: <code>${#s}</code> trả về độ dài chuỗi là <code>9</code>. <code>${s:3:4}</code> cắt từ vị trí đánh số từ 0 là chỉ số <code>3</code> (chữ <code>h</code>) và lấy <code>4</code> ký tự nên ra <code>hang</code>. Ngược lại, <code>${s:-2}</code> không có dấu cách trước <code>-2</code> nên là toán tử giá trị mặc định chứ không phải cắt 2 ký tự cuối: vì <code>s</code> khác rỗng, nó trả về nguyên giá trị <code>donhang99</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 6.3 Normalize image URLs with pattern substitution",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "printf",
+        "parameter expansion"
+      ],
+      "prerequisites": [
+        "lnx-6-3-khai-trien-tham-so"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The web server's <b>image library</b> receives legacy image URLs that must be normalized before saving. Write <code>bai.sh</code> taking a URL in <code>$1</code> (always starting with <code>http://</code> or <code>https://</code>) and printing one normalized URL line following 3 rules:<br><br>1. If the URL starts with <code>http://</code>, change the <b>leading</b> scheme to <code>https://</code> (do not alter <code>http</code> elsewhere in the path).<br>2. Replace <b>all</b> spaces with <code>-</code>.<br>3. If the URL ends with <code>.jpeg</code>, replace the <b>trailing</b> <code>.jpeg</code> with <code>.jpg</code> (do not alter <code>.jpeg</code> in the middle of the filename).<br><br>Do not use external tools (<code>sed</code>, <code>tr</code>, <code>awk</code>, etc.).<br><br>Examples (more in <code>url-mau.txt</code>):</p><pre>Input:  http://media.labflow.vn/anh bia 01.jpeg\nOutput: https://media.labflow.vn/anh-bia-01.jpg\n\nInput:  https://cdn.labflow.vn/http/anh.jpeg  ban cu.jpeg\nOutput: https://cdn.labflow.vn/http/anh.jpeg--ban-cu.jpg</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hệ thống quản lý <b>thư mục ảnh</b> của máy chủ web nhận các đường dẫn ảnh cũ cần chuẩn hoá trước khi lưu vào cơ sở dữ liệu. Viết script <code>bai.sh</code> nhận một URL qua <code>$1</code> (luôn bắt đầu bằng <code>http://</code> hoặc <code>https://</code>) và in ra đúng một dòng URL đã chuẩn hoá theo 3 quy tắc:<br><br>1. Nếu URL bắt đầu bằng <code>http://</code>, đổi ở <b>đầu</b> chuỗi thành <code>https://</code> (không chạm tới chữ <code>http</code> nằm ở giữa đường dẫn).<br>2. Đổi <b>mọi</b> khoảng trắng trong URL thành dấu gạch nối <code>-</code>.<br>3. Nếu URL kết thúc bằng <code>.jpeg</code>, đổi ở <b>cuối</b> chuỗi thành <code>.jpg</code> (không chạm tới <code>.jpeg</code> nằm giữa tên tệp).<br><br>Không dùng lệnh ngoài (<code>sed</code>, <code>tr</code>, <code>awk</code>...).<br><br>Ví dụ (xem thêm trong <code>url-mau.txt</code>):</p><pre>Đầu vào:  http://media.labflow.vn/anh bia 01.jpeg\nĐầu ra:   https://media.labflow.vn/anh-bia-01.jpg\n\nĐầu vào:  https://cdn.labflow.vn/http/anh.jpeg  ban cu.jpeg\nĐầu ra:   https://cdn.labflow.vn/http/anh.jpeg--ban-cu.jpg</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Anchor the protocol replacement to the start.|||Dùng `/#` để neo phép thay thế vào đầu chuỗi và `/%` để neo vào cuối chuỗi.",
+        "Replace every space and anchor the extension to the end.|||Dùng `//` (hai dấu gạch chéo) để thay thế toàn bộ các dấu cách: `${u// /-}`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-63-normalize-image-urls-with-pattern-su.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > url-mau.txt\nhttp://media.labflow.vn/anh bia 01.jpeg\nhttps://cdn.labflow.vn/http/anh.jpeg  ban cu.jpeg\nhttp://static.labflow.vn/anh.jpeg.png\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-63-normalize-image-urls-with-pattern-su.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nBASH_BIN=$(command -v bash)\n\nif [ ! -f bai.sh ]; then\n  echo \"Không tìm thấy tệp bai.sh trong thư mục hiện tại.\"\n  exit 1\nfi\n\nout1=$(bash bai.sh \"http://media.labflow.vn/anh bia 01.jpeg\" 2>/dev/null)\nif [ \"$out1\" != \"https://media.labflow.vn/anh-bia-01.jpg\" ]; then\n  echo \"Chưa chuẩn hoá đúng URL cơ bản có http://, khoảng trắng và đuôi .jpeg.\"\n  err=$((err + 1))\nfi\n\nout2=$(bash bai.sh \"https://cdn.labflow.vn/http/anh.jpeg  ban cu.jpeg\" 2>/dev/null)\nif [ \"$out2\" != \"https://cdn.labflow.vn/http/anh.jpeg--ban-cu.jpg\" ]; then\n  echo \"Chưa neo đúng vị trí đầu/cuối hoặc chưa thay hết mọi khoảng trắng khi URL có nhiều chữ http và .jpeg.\"\n  err=$((err + 1))\nfi\n\nout3=$(bash bai.sh \"http://static.labflow.vn/anh.jpeg.png\" 2>/dev/null)\nif [ \"$out3\" != \"https://static.labflow.vn/anh.jpeg.png\" ]; then\n  echo \"Không được đổi .jpeg khi nó không nằm ở cuối URL.\"\n  err=$((err + 1))\nfi\n\nif [ \"$err\" -eq 0 ]; then\n  pure=$(PATH=/nonexistent \"$BASH_BIN\" bai.sh \"http://media.labflow.vn/anh bia 01.jpeg\" 2>/dev/null)\n  if [ \"$pure\" != \"https://media.labflow.vn/anh-bia-01.jpg\" ]; then\n    echo \"Bài yêu cầu dùng khai triển tham số thuần bash, không gọi lệnh ngoài như sed hay tr.\"\n    err=$((err + 1))\n  fi\nfi\n\n[ \"$err\" -eq 0 ]\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo bai.sh dùng /# (đầu chuỗi), // (toàn bộ) và /% (cuối chuỗi)\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nu=\"$1\"\n# /# chỉ khớp ở đầu chuỗi; đổi http: thành https: giữ nguyên //\nu=\"${u/#http:/https:}\"\n# // thay thế mọi khoảng trắng thành dấu gạch nối\nu=\"${u// /-}\"\n# /% chỉ khớp ở cuối chuỗi nên không đụng tới .jpeg nằm giữa tên tệp\nu=\"${u/%.jpeg/.jpg}\"\nprintf '%s\\n' \"$u\"\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Pattern substitution supports both global changes and changes restricted to a boundary.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nu=\"$1\"\nu=\"${u/#http:/https:}\"\nu=\"${u// /-}\"\nu=\"${u/%.jpeg/.jpg}\"\nprintf '%s\\n' \"$u\"\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p><code>${u/#mau/moi}</code> chỉ thay khi mẫu khớp ở đầu chuỗi, <code>${u/%mau/moi}</code> chỉ thay khi khớp ở cuối chuỗi, còn <code>${u//mau/moi}</code> thay mọi lần xuất hiện. Nếu dùng <code>/</code> (một gạch chéo) thì chỉ đổi khoảng trắng đầu tiên hoặc chữ <code>.jpeg</code> đầu tiên; nếu dùng <code>//http/https</code> thì <code>https://</code> bị biến thành <code>httpss://</code> và <code>/http/</code> giữa đường dẫn cũng bị đổi sai.</p><pre># Tạo bai.sh dùng /# (đầu chuỗi), // (toàn bộ) và /% (cuối chuỗi)\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nu=\"$1\"\n# /# chỉ khớp ở đầu chuỗi; đổi http: thành https: giữ nguyên //\nu=\"${u/#http:/https:}\"\n# // thay thế mọi khoảng trắng thành dấu gạch nối\nu=\"${u// /-}\"\n# /% chỉ khớp ở cuối chuỗi nên không đụng tới .jpeg nằm giữa tên tệp\nu=\"${u/%.jpeg/.jpg}\"\nprintf '%s\\n' \"$u\"\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 6.3 Measure length and mask order IDs with slicing (Bash 4.2+)",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "printf",
+        "parameter expansion"
+      ],
+      "prerequisites": [
+        "lnx-6-3-khai-trien-tham-so"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>When writing <b>order logs</b> (on Linux with Bash 4.2+), the system must validate input and mask order IDs in pure bash (do not call <code>wc</code>, <code>cut</code>, <code>sed</code>, or <code>awk</code>).<br><br>Write <code>bai.sh</code> taking an ASCII order ID (at least 8 characters long) in <code>$1</code>:<br>- If <code>$1</code> is unset or empty, abort immediately with a non-zero exit status and an error message on <code>stderr</code> (use <code>:?</code>).<br>- Otherwise, print exactly <b>3 lines</b>:<br>  1. Character length of the order ID<br>  2. First 3 characters<br>  3. Masked string: <code>***</code> followed immediately by the <b>last 4 characters</b><br><br>Example for <code>ORD-2026-884129</code> (more in <code>don-hang-mau.txt</code>):</p><pre>15\nORD\n***4129</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Khi ghi <b>log đơn hàng</b> (trên Linux với Bash 4.2+), hệ thống cần kiểm tra đầu vào và che bớt phần giữa của mã đơn hàng bằng bash thuần (không gọi <code>wc</code>, <code>cut</code>, <code>sed</code>, <code>awk</code>...).<br><br>Viết script <code>bai.sh</code> nhận mã đơn hàng dạng ký tự ASCII (dài ít nhất 8 ký tự) qua tham số <code>$1</code>:<br>- Nếu không truyền <code>$1</code> hoặc <code>$1</code> rỗng, dừng ngay lập tức với mã thoát khác <code>0</code> và in thông báo lỗi ra <code>stderr</code> (dùng toán tử <code>:?</code>).<br>- Nếu hợp lệ, in ra đúng <b>3 dòng</b>:<br>  1. Độ dài của mã đơn hàng (số ký tự)<br>  2. 3 ký tự đầu tiên của mã<br>  3. Chuỗi đã che gồm <code>***</code> nối liền với <b>4 ký tự cuối</b> của mã<br><br>Ví dụ với <code>ORD-2026-884129</code> (xem thêm trong <code>don-hang-mau.txt</code>):</p><pre>15\nORD\n***4129</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Require the order ID before slicing.|||Dùng `ma=\"${1:?thieu ma don hang}\"` ở đầu script để tự động thoát lỗi khi thiếu hoặc rỗng `$1`.",
+        "Use a space before the negative offset.|||`${#ma}` cho độ dài, `${ma:0:3}` lấy 3 ký tự đầu, và `${ma: -4}` lấy 4 ký tự cuối (bắt buộc có dấu cách trước `-4`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-63-measure-length-and-mask-order-ids-wi.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > don-hang-mau.txt\nORD-2026-884129\nA B-2026-0 42\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-63-measure-length-and-mask-order-ids-wi.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nBASH_BIN=$(command -v bash)\n\nif [ ! -f bai.sh ]; then\n  echo \"Không tìm thấy tệp bai.sh trong thư mục hiện tại.\"\n  exit 1\nfi\n\nout1=$(bash bai.sh \"ORD-2026-884129\" 2>/dev/null)\nrc1=$?\nexp1=$(printf '%s\\n' \"15\" \"ORD\" \"***4129\")\nif [ \"$rc1\" -ne 0 ] || [ \"$out1\" != \"$exp1\" ]; then\n  echo \"Kết quả 3 dòng (độ dài, 3 ký tự đầu, 4 ký tự cuối) chưa đúng với mã đơn hàng chuẩn.\"\n  err=$((err + 1))\nfi\n\nout2=$(bash bai.sh \"A B-2026-0 42\" 2>/dev/null)\nrc2=$?\nexp2=$(printf '%s\\n' \"13\" \"A B\" \"***0 42\")\nif [ \"$rc2\" -ne 0 ] || [ \"$out2\" != \"$exp2\" ]; then\n  echo \"Kết quả chưa đúng khi mã đơn hàng có khoảng trắng bên trong.\"\n  err=$((err + 1))\nfi\n\nerr3=$(bash bai.sh \"\" 2>&1 >/dev/null)\nrc3=$?\nif [ \"$rc3\" -eq 0 ] || [ -z \"$err3\" ]; then\n  echo \"Khi truyền chuỗi rỗng, bai.sh phải thoát khác 0 và in thông báo lỗi ra stderr.\"\n  err=$((err + 1))\nfi\n\nerr4=$(bash bai.sh 2>&1 >/dev/null)\nrc4=$?\nif [ \"$rc4\" -eq 0 ] || [ -z \"$err4\" ]; then\n  echo \"Khi không truyền tham số, bai.sh phải thoát khác 0 và in thông báo lỗi ra stderr.\"\n  err=$((err + 1))\nfi\n\nif [ \"$err\" -eq 0 ]; then\n  pure=$(PATH=/nonexistent \"$BASH_BIN\" bai.sh \"ORD-2026-884129\" 2>/dev/null)\n  if [ \"$pure\" != \"$exp1\" ]; then\n    echo \"Bài yêu cầu dùng khai triển tham số thuần bash, không gọi lệnh ngoài.\"\n    err=$((err + 1))\n  fi\nfi\n\n[ \"$err\" -eq 0 ]\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo bai.sh dùng :? kiểm tra tham số bắt buộc, rồi đo độ dài và cắt lát chuỗi\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\n# :? dừng script ngay với mã thoát khác 0 nếu thiếu hoặc rỗng $1\nma=\"${1:?thieu ma don hang}\"\nprintf '%s\\n' \"${#ma}\"\nprintf '%s\\n' \"${ma:0:3}\"\n# Bắt buộc có dấu cách trước -4 để lấy 4 ký tự cuối\nprintf '***%s\\n' \"${ma: -4}\"\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Length expansion counts characters. The space distinguishes a negative offset from default-value syntax.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nma=\"${1:?thieu ma don hang}\"\nprintf '%s\\n' \"${#ma}\"\nprintf '%s\\n' \"${ma:0:3}\"\nprintf '***%s\\n' \"${ma: -4}\"\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p><code>${ma: -4}</code> cần một dấu cách trước <code>-4</code> để bash hiểu là cắt từ cuối chuỗi lùi lại 4 ký tự (tính năng có từ Bash 4.2+, không chạy trên <code>/bin/bash</code> 3.2 của macOS). Nếu thiếu dấu cách, <code>${ma:-4}</code> lại trở thành toán tử giá trị mặc định (vì <code>ma</code> khác rỗng nên trả về nguyên chuỗi <code>ma</code> mà không hề báo lỗi). Ngoài ra <code>${1:?thông điệp}</code> giúp kiểm tra đầu vào bắt buộc ngay từ dòng đầu tiên.</p><pre># Tạo bai.sh dùng :? kiểm tra tham số bắt buộc, rồi đo độ dài và cắt lát chuỗi\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\n# :? dừng script ngay với mã thoát khác 0 nếu thiếu hoặc rỗng $1\nma=\"${1:?thieu ma don hang}\"\nprintf '%s\\n' \"${#ma}\"\nprintf '%s\\n' \"${ma:0:3}\"\n# Bắt buộc có dấu cách trước -4 để lấy 4 ký tự cuối\nprintf '***%s\\n' \"${ma: -4}\"\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 6.3 Normalize filenames and letter case (Bash 4+)",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "printf",
+        "parameter expansion"
+      ],
+      "prerequisites": [
+        "lnx-6-3-khai-trien-tham-so"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>For the project <b>photo folder</b> (running on Linux with Bash 4+), write <code>bai.sh</code> to normalize image filenames and category tags without <code>tr</code>, <code>sed</code>, or <code>awk</code>.<br><br>The script takes 2 required ASCII arguments (<code>$1</code> filename, <code>$2</code> category label):<br>- If <code>$1</code> or <code>$2</code> is unset or empty, exit non-zero immediately with an error message on <code>stderr</code>.<br>- Otherwise, print exactly <b>3 lines</b>:<br>  1. Filename with <b>all</b> spaces replaced by <code>_</code> and converted to <b>lowercase</b><br>  2. Label converted to <b>UPPERCASE</b><br>  3. Label with <b>only the first letter capitalized</b> and all remaining letters lowercase (even if <code>$2</code> was ALL CAPS)<br><br>Example (more in <code>anh-mau.txt</code>):</p><pre>bash bai.sh \"Hinh  Minh Hoa 02.PNG\" \"SAN PHAM MOI\"</pre><p>Output:</p><pre>hinh__minh_hoa_02.png\nSAN PHAM MOI\nSan pham moi</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong <b>thư mục ảnh</b> dự án (chạy trên Linux với Bash 4+), bạn cần viết <code>bai.sh</code> chuẩn hoá tên tệp ảnh và nhãn phân loại mà không dùng <code>tr</code>, <code>sed</code>, <code>awk</code>.<br><br>Script nhận 2 tham số bắt buộc (<code>$1</code> là tên tệp, <code>$2</code> là nhãn phân loại, đều là chữ không dấu):<br>- Nếu thiếu hoặc rỗng <code>$1</code> hoặc <code>$2</code>, dừng ngay với mã thoát khác <code>0</code> và thông báo lỗi ra <code>stderr</code>.<br>- Nếu đủ, in ra đúng <b>3 dòng</b>:<br>  1. Tên tệp sau khi đổi <b>mọi</b> khoảng trắng thành <code>_</code> và chuyển toàn bộ sang <b>chữ thường</b><br>  2. Nhãn chuyển toàn bộ sang <b>CHỮ HOA</b><br>  3. Nhãn ở dạng <b>chỉ viết hoa chữ cái đầu tiên</b>, các chữ còn lại đều là chữ thường (kể cả khi đầu vào <code>$2</code> đang viết HOA toàn bộ)<br><br>Ví dụ (xem thêm trong <code>anh-mau.txt</code>):</p><pre>bash bai.sh \"Hinh  Minh Hoa 02.PNG\" \"SAN PHAM MOI\"</pre><p>Đầu ra:</p><pre>hinh__minh_hoa_02.png\nSAN PHAM MOI\nSan pham moi</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Replace spaces with underscores.|||Trong Bash 4+, `${v,,}` đổi toàn bộ sang chữ thường, `${v^^}` đổi toàn bộ sang chữ hoa, và `${v^}` viết hoa ký tự đầu tiên.",
+        "Use case conversion on the name and label.|||Toán tử `${v^}` chỉ viết hoa ký tự đầu mà không hạ chữ thường phần còn lại; hãy chuyển `$2` sang chữ thường trước rồi mới dùng `^`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-63-normalize-filenames-and-letter-case-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > anh-mau.txt\n\"Anh Bia Du An.JPEG\" \"phong canh\"\n\"Hinh  Minh Hoa 02.PNG\" \"SAN PHAM MOI\"\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-63-normalize-filenames-and-letter-case-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nBASH_BIN=$(command -v bash)\n\nif [ ! -f bai.sh ]; then\n  echo \"Không tìm thấy tệp bai.sh trong thư mục hiện tại.\"\n  exit 1\nfi\n\nout1=$(bash bai.sh \"Anh Bia Du An.JPEG\" \"phong canh\" 2>/dev/null)\nrc1=$?\nexp1=$(printf '%s\\n' \"anh_bia_du_an.jpeg\" \"PHONG CANH\" \"Phong canh\")\nif [ \"$rc1\" -ne 0 ] || [ \"$out1\" != \"$exp1\" ]; then\n  echo \"Kết quả 3 dòng chưa đúng với đầu vào cơ bản.\"\n  err=$((err + 1))\nfi\n\nout2=$(bash bai.sh \"Hinh  Minh Hoa 02.PNG\" \"SAN PHAM MOI\" 2>/dev/null)\nrc2=$?\nexp2=$(printf '%s\\n' \"hinh__minh_hoa_02.png\" \"SAN PHAM MOI\" \"San pham moi\")\nif [ \"$rc2\" -ne 0 ] || [ \"$out2\" != \"$exp2\" ]; then\n  echo \"Kết quả chưa đúng khi tên tệp có nhiều khoảng trắng liên tiếp và nhãn đầu vào viết hoa toàn bộ.\"\n  err=$((err + 1))\nfi\n\nerr3=$(bash bai.sh \"anh.png\" 2>&1 >/dev/null)\nrc3=$?\nif [ \"$rc3\" -eq 0 ] || [ -z \"$err3\" ]; then\n  echo \"Khi thiếu tham số thứ hai, bai.sh phải thoát khác 0 và báo lỗi ra stderr.\"\n  err=$((err + 1))\nfi\n\nerr4=$(bash bai.sh \"\" \"phong canh\" 2>&1 >/dev/null)\nrc4=$?\nif [ \"$rc4\" -eq 0 ] || [ -z \"$err4\" ]; then\n  echo \"Khi tham số thứ nhất rỗng, bai.sh phải thoát khác 0 và báo lỗi ra stderr.\"\n  err=$((err + 1))\nfi\n\nif [ \"$err\" -eq 0 ]; then\n  pure=$(PATH=/nonexistent \"$BASH_BIN\" bai.sh \"Hinh  Minh Hoa 02.PNG\" \"SAN PHAM MOI\" 2>/dev/null)\n  if [ \"$pure\" != \"$exp2\" ]; then\n    echo \"Bài yêu cầu dùng khai triển tham số thuần bash, không gọi lệnh ngoài như tr hay sed.\"\n    err=$((err + 1))\n  fi\nfi\n\n[ \"$err\" -eq 0 ]\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo bai.sh chuẩn hoá tên tệp và đổi hoa thường bằng ,, ^^ và ^\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nten=\"${1:?thieu ten tep}\"\nnhan=\"${2:?thieu nhan}\"\n# Thay mọi khoảng trắng thành gạch dưới trước khi hạ chữ thường\nten=\"${ten// /_}\"\n# Hạ toàn bộ nhãn về chữ thường rồi mới viết hoa chữ cái đầu\nnhan_thuong=\"${nhan,,}\"\nprintf '%s\\n' \"${ten,,}\"\nprintf '%s\\n' \"${nhan^^}\"\nprintf '%s\\n' \"${nhan_thuong^}\"\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Bash 4 provides case modifiers directly in parameter expansion. The original name can be transformed without a pipeline.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nten=\"${1:?thieu ten tep}\"\nnhan=\"${2:?thieu nhan}\"\nten=\"${ten// /_}\"\nnhan_thuong=\"${nhan,,}\"\nprintf '%s\\n' \"${ten,,}\"\nprintf '%s\\n' \"${nhan^^}\"\nprintf '%s\\n' \"${nhan_thuong^}\"\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p><code>${v,,}</code> và <code>${v^^}</code> biến đổi toàn bộ chuỗi, còn <code>${v^}</code> chỉ viết hoa ký tự đầu tiên mà giữ nguyên phần còn lại. Vì vậy muốn ra dạng câu (<code>San pham moi</code>) ngay cả khi đầu vào là <code>SAN PHAM MOI</code>, bạn phải hạ về chữ thường bằng <code>,,</code> trước rồi mới áp dụng <code>^</code>. Lưu ý các toán tử hoa thường này có từ Bash 4 trở lên, không chạy trên <code>/bin/bash</code> 3.2 mặc định của macOS.</p><pre># Tạo bai.sh chuẩn hoá tên tệp và đổi hoa thường bằng ,, ^^ và ^\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nten=\"${1:?thieu ten tep}\"\nnhan=\"${2:?thieu nhan}\"\n# Thay mọi khoảng trắng thành gạch dưới trước khi hạ chữ thường\nten=\"${ten// /_}\"\n# Hạ toàn bộ nhãn về chữ thường rồi mới viết hoa chữ cái đầu\nnhan_thuong=\"${nhan,,}\"\nprintf '%s\\n' \"${ten,,}\"\nprintf '%s\\n' \"${nhan^^}\"\nprintf '%s\\n' \"${nhan_thuong^}\"\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 6.3 Substitution and indirection",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "echo",
+        "parameter expansion",
+        "variables",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-6-3-khai-trien-tham-so"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>code=\"ab12ab34\"\necho \"${code/ab/X}\"\necho \"${code//\\d/0}\"\nk=\"code\"\necho \"${!k}\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>code=\"ab12ab34\"\necho \"${code/ab/X}\"\necho \"${code//\\d/0}\"\nk=\"code\"\necho \"${!k}\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 6.3 Substitution and indirection\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nX12ab34\nab12ab34\nab12ab34\n\nThe first substitution replaces one occurrence. Bash glob patterns lack the regex digit shortcut. Indirection reads the variable named by k.\n\n`${code/ab/X}` dùng một dấu `/` nên chỉ thay lần khớp đầu tiên thành `X12ab34`. Mẫu trong khai triển tham số là glob chứ không phải biểu thức chính quy (regex), nên `\\d` không khớp chữ số — chuỗi giữ nguyên `ab12ab34` mà không báo lỗi. Cuối cùng `${!k}` là khai triển gián tiếp, đọc giá trị của biến có tên lưu trong `k` (tức biến `code`), in ra `ab12ab34`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>X12ab34\nab12ab34\nab12ab34</pre><p>The first substitution replaces one occurrence. Bash glob patterns lack the regex digit shortcut. Indirection reads the variable named by k.</p>",
+      "solutionExplanationHtmlVi": "<pre>X12ab34\nab12ab34\nab12ab34</pre><p><code>${code/ab/X}</code> dùng một dấu <code>/</code> nên chỉ thay lần khớp đầu tiên thành <code>X12ab34</code>. Mẫu trong khai triển tham số là glob chứ không phải biểu thức chính quy (regex), nên <code>\\d</code> không khớp chữ số — chuỗi giữ nguyên <code>ab12ab34</code> mà không báo lỗi. Cuối cùng <code>${!k}</code> là khai triển gián tiếp, đọc giá trị của biến có tên lưu trong <code>k</code> (tức biến <code>code</code>), in ra <code>ab12ab34</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>X12ab34\nab12ab34\ncode</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>X12X34\nab00ab00\nab12ab34</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>X12ab34\nab00ab00\nab12ab34</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>X12ab34\nab12ab34\nab12ab34</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The first substitution replaces one occurrence. Bash glob patterns lack the regex digit shortcut. Indirection reads the variable named by k.</p><p><i>VI: <code>${code/ab/X}</code> dùng một dấu <code>/</code> nên chỉ thay lần khớp đầu tiên thành <code>X12ab34</code>. Mẫu trong khai triển tham số là glob chứ không phải biểu thức chính quy (regex), nên <code>\\d</code> không khớp chữ số — chuỗi giữ nguyên <code>ab12ab34</code> mà không báo lỗi. Cuối cùng <code>${!k}</code> là khai triển gián tiếp, đọc giá trị của biến có tên lưu trong <code>k</code> (tức biến <code>code</code>), in ra <code>ab12ab34</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 6.3 Build a LabFlow CI deploy configuration script",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "printf",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-6-3-khai-trien-tham-so"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the <b>LabFlow</b> CI pipeline, write <code>bai.sh</code> to validate settings and output deployment parameters using pure parameter expansion (no <code>if</code>, no <code>sed</code>, <code>basename</code>, <code>dirname</code>, or <code>awk</code>).<br><br>Inputs to <code>bai.sh</code>:<br>- <code>$1</code> (required): Git ref (e.g. <code>refs/heads/feature/dang-nhap</code> or <code>release/v2/hotfix</code>).<br>- <code>$2</code> (required): config file path (e.g. <code>/srv/labflow/conf/app.prod.yml</code>).<br>- Env <code>REGISTRY</code> (required): if unset or empty, exit non-zero immediately with an error message on <code>stderr</code> mentioning <code>REGISTRY</code>.<br>- Env <code>PORT</code> and <code>DEFAULT_PORT</code> (optional): use <code>PORT</code>, else <code>DEFAULT_PORT</code>, else <code>8080</code>.<br>- Env <code>DEPLOY_ENV</code> (optional): if unset or empty, assign default <code>staging</code>.<br>- Env <code>VERBOSE</code> (optional): if non-empty, insert <code>--verbose</code> into the <code>rsync</code> line; otherwise omit it (no extra spaces).<br>- Env <code>TARGET_KEY</code> (optional, default <code>LAB_HOST</code>): name of another env variable holding the target host; read it indirectly, defaulting to <code>localhost</code> if unset or empty.<br>- Env variables prefixed with <code>LAB_</code>: list their names separated by a single space.<br><br>Output exactly <b>6 lines</b>:<br>1. <code>IMAGE=&lt;REGISTRY&gt;/labflow:&lt;tag&gt;</code> — <code>&lt;tag&gt;</code> is <code>$1</code> with leading <code>refs/heads/</code> stripped (if present) and <b>all</b> <code>/</code> replaced by <code>-</code>.<br>2. <code>CONFIG=&lt;filename without directory&gt;</code> (from <code>$2</code>).<br>3. <code>ENV=&lt;DEPLOY_ENV&gt;:&lt;PORT&gt;</code><br>4. <code>TARGET=&lt;indirect value of TARGET_KEY&gt;</code><br>5. <code>SYNC=rsync --verbose -a dist/ srv/</code> (if <code>VERBOSE</code> is non-empty) or <code>SYNC=rsync -a dist/ srv/</code> (otherwise).<br>6. <code>KEYS=&lt;space-separated names of variables starting with LAB_&gt;</code><br><br>See <code>vi-du-ci.txt</code> for a sample command. Example output:</p><pre>IMAGE=ghcr.io/nhom/labflow:feature-dang-nhap\nCONFIG=app.prod.yml\nENV=production:9000\nTARGET=10.0.0.9\nSYNC=rsync --verbose -a dist/ srv/\nKEYS=LAB_BACKUP LAB_DB</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong pipeline CI của đồ án nhóm <b>LabFlow</b>, bạn cần viết script <code>bai.sh</code> để kiểm tra cấu hình và sinh ra bảng thông số triển khai hoàn toàn bằng khai triển tham số (không dùng <code>if</code>, không gọi <code>sed</code>, <code>basename</code>, <code>dirname</code>, <code>awk</code>).<br><br>Đầu vào của <code>bai.sh</code>:<br>- Tham số <code>$1</code> (bắt buộc): tên nhánh Git (ví dụ <code>refs/heads/feature/dang-nhap</code> hoặc <code>release/v2/hotfix</code>).<br>- Tham số <code>$2</code> (bắt buộc): đường dẫn tệp cấu hình (ví dụ <code>/srv/labflow/conf/app.prod.yml</code>).<br>- Biến môi trường <code>REGISTRY</code> (bắt buộc): nếu thiếu hoặc rỗng, dừng ngay với mã thoát khác <code>0</code> và thông báo lỗi trên <code>stderr</code> có nhắc tên <code>REGISTRY</code>.<br>- Biến môi trường <code>PORT</code> và <code>DEFAULT_PORT</code> (tuỳ chọn): ưu tiên <code>PORT</code>; nếu rỗng hoặc chưa đặt thì lùi về <code>DEFAULT_PORT</code>; nếu vẫn rỗng/chưa đặt thì dùng <code>8080</code>.<br>- Biến môi trường <code>DEPLOY_ENV</code> (tuỳ chọn): nếu rỗng hoặc chưa đặt thì gán mặc định là <code>staging</code>.<br>- Biến môi trường <code>VERBOSE</code> (tuỳ chọn): nếu có giá trị khác rỗng thì thêm cờ <code>--verbose</code> vào dòng lệnh <code>rsync</code>, ngược lại bỏ qua (không được thừa khoảng trắng).<br>- Biến môi trường <code>TARGET_KEY</code> (tuỳ chọn, mặc định là <code>LAB_HOST</code>): tên của một biến môi trường khác chứa địa chỉ máy chủ đích; đọc gián tiếp giá trị biến đó, nếu biến đích chưa đặt hoặc rỗng thì dùng <code>localhost</code>.<br>- Các biến môi trường bắt đầu bằng tiền tố <code>LAB_</code>: liệt kê tên tất cả các biến này cách nhau bởi một khoảng trắng.<br><br>Đầu ra gồm đúng <b>6 dòng</b>:<br>1. <code>IMAGE=&lt;REGISTRY&gt;/labflow:&lt;tag&gt;</code> — trong đó <code>&lt;tag&gt;</code> là <code>$1</code> sau khi bỏ tiền tố <code>refs/heads/</code> ở đầu (nếu có) và đổi <b>mọi</b> dấu <code>/</code> thành <code>-</code>.<br>2. <code>CONFIG=&lt;tên tệp không kèm thư mục&gt;</code> (lấy từ <code>$2</code>).<br>3. <code>ENV=&lt;DEPLOY_ENV&gt;:&lt;PORT&gt;</code><br>4. <code>TARGET=&lt;giá trị máy chủ đích đọc gián tiếp từ TARGET_KEY&gt;</code><br>5. <code>SYNC=rsync --verbose -a dist/ srv/</code> (khi <code>VERBOSE</code> khác rỗng) hoặc <code>SYNC=rsync -a dist/ srv/</code> (khi <code>VERBOSE</code> rỗng/chưa đặt).<br>6. <code>KEYS=&lt;danh sách tên biến bắt đầu bằng LAB_&gt;</code><br><br>Xem ví dụ chạy thử trong <code>vi-du-ci.txt</code>. Ví dụ đầu ra:</p><pre>IMAGE=ghcr.io/nhom/labflow:feature-dang-nhap\nCONFIG=app.prod.yml\nENV=production:9000\nTARGET=10.0.0.9\nSYNC=rsync --verbose -a dist/ srv/\nKEYS=LAB_BACKUP LAB_DB</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Nest the port defaults and require REGISTRY.|||Dùng chuỗi lùi `${PORT:-${DEFAULT_PORT:-8080}}`, kiểm tra bắt buộc bằng `: \"${REGISTRY:?...}\"`, cờ có điều kiện bằng `${VERBOSE:+ --verbose}`, và đổi mọi `/` bằng `${tag//\\//-}`.",
+        "Use conditional expansion for the flag and replace slashes in the tag.|||Đọc gián tiếp bằng `key=\"${TARGET_KEY:-LAB_HOST}\"; target=\"${!key}\"; target=\"${target:-localhost}\"` và liệt kê tên biến bằng `echo \"KEYS=${!LAB_@}\"`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-63-build-a-labflow-ci-deploy-configurat.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p conf\ncat <<'EOF' > conf/app.prod.yml\napp: labflow\nenv: production\nEOF\n\ncat <<'EOF' > vi-du-ci.txt\nREGISTRY=ghcr.io/nhom DEFAULT_PORT=9000 DEPLOY_ENV=production VERBOSE=1 \\\n  TARGET_KEY=LAB_BACKUP LAB_DB=lab LAB_BACKUP=10.0.0.9 \\\n  bash bai.sh \"refs/heads/feature/dang-nhap\" \"/srv/labflow/conf/app.prod.yml\"\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-63-build-a-labflow-ci-deploy-configurat.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nBASH_BIN=$(command -v bash)\nENV_BIN=$(command -v env)\n\nif [ ! -f bai.sh ]; then\n  echo \"Không tìm thấy tệp bai.sh trong thư mục hiện tại.\"\n  exit 1\nfi\n\nout1=$(\"$ENV_BIN\" -i PATH=\"$PATH\" \\\n  REGISTRY=\"ghcr.io/nhom\" DEFAULT_PORT=\"9000\" DEPLOY_ENV=\"production\" \\\n  VERBOSE=\"1\" TARGET_KEY=\"LAB_BACKUP\" LAB_DB=\"lab\" LAB_BACKUP=\"10.0.0.9\" \\\n  \"$BASH_BIN\" bai.sh \"refs/heads/feature/dang-nhap\" \"/srv/labflow/conf/app.prod.yml\" 2>/dev/null)\nrc1=$?\nexp1=$(printf '%s\\n' \\\n  \"IMAGE=ghcr.io/nhom/labflow:feature-dang-nhap\" \\\n  \"CONFIG=app.prod.yml\" \\\n  \"ENV=production:9000\" \\\n  \"TARGET=10.0.0.9\" \\\n  \"SYNC=rsync --verbose -a dist/ srv/\" \\\n  \"KEYS=LAB_BACKUP LAB_DB\")\nif [ \"$rc1\" -ne 0 ] || [ \"$out1\" != \"$exp1\" ]; then\n  echo \"Đầu ra 6 dòng chưa khớp với bộ biến môi trường đầy đủ (có VERBOSE, DEFAULT_PORT và TARGET_KEY).\"\n  err=$((err + 1))\nfi\n\nout2=$(\"$ENV_BIN\" -i PATH=\"$PATH\" \\\n  REGISTRY=\"ghcr.io/nhom\" PORT=\"\" DEPLOY_ENV=\"\" VERBOSE=\"\" LAB_REGION=\"sg\" \\\n  \"$BASH_BIN\" bai.sh \"release/v2/hotfix\" \"/srv/labflow/thu muc moi/cau hinh.yml\" 2>/dev/null)\nrc2=$?\nexp2=$(printf '%s\\n' \\\n  \"IMAGE=ghcr.io/nhom/labflow:release-v2-hotfix\" \\\n  \"CONFIG=cau hinh.yml\" \\\n  \"ENV=staging:8080\" \\\n  \"TARGET=localhost\" \\\n  \"SYNC=rsync -a dist/ srv/\" \\\n  \"KEYS=LAB_REGION\")\nif [ \"$rc2\" -ne 0 ] || [ \"$out2\" != \"$exp2\" ]; then\n  echo \"Chưa xử lý đúng ca khó: đường dẫn có khoảng trắng, nhiều dấu / trong nhánh, hoặc các biến tuỳ chọn để rỗng.\"\n  err=$((err + 1))\nfi\n\nerr3=$(\"$ENV_BIN\" -i PATH=\"$PATH\" \\\n  \"$BASH_BIN\" bai.sh \"refs/heads/main\" \"/srv/a.yml\" 2>&1 >/dev/null)\nrc3=$?\nif [ \"$rc3\" -eq 0 ] || ! printf '%s\\n' \"$err3\" | grep -q 'REGISTRY'; then\n  echo \"Khi thiếu REGISTRY, bai.sh phải thoát khác 0 và in lỗi có nhắc tên REGISTRY ra stderr.\"\n  err=$((err + 1))\nfi\n\nerr4=$(\"$ENV_BIN\" -i PATH=\"$PATH\" REGISTRY=\"\" \\\n  \"$BASH_BIN\" bai.sh \"refs/heads/main\" \"/srv/a.yml\" 2>&1 >/dev/null)\nrc4=$?\nif [ \"$rc4\" -eq 0 ] || ! printf '%s\\n' \"$err4\" | grep -q 'REGISTRY'; then\n  echo \"Khi REGISTRY là chuỗi rỗng, bai.sh phải thoát khác 0 và in lỗi có nhắc tên REGISTRY ra stderr.\"\n  err=$((err + 1))\nfi\n\nerr5=$(\"$ENV_BIN\" -i PATH=\"$PATH\" REGISTRY=\"ghcr.io/nhom\" \\\n  \"$BASH_BIN\" bai.sh \"refs/heads/main\" 2>&1 >/dev/null)\nrc5=$?\nif [ \"$rc5\" -eq 0 ] || [ -z \"$err5\" ]; then\n  echo \"Khi thiếu tham số bắt buộc, bai.sh phải thoát khác 0 và báo lỗi ra stderr.\"\n  err=$((err + 1))\nfi\n\nif [ \"$err\" -eq 0 ]; then\n  pure=$(\"$ENV_BIN\" -i PATH=/nonexistent \\\n    REGISTRY=\"ghcr.io/nhom\" DEFAULT_PORT=\"9000\" DEPLOY_ENV=\"production\" \\\n    VERBOSE=\"1\" TARGET_KEY=\"LAB_BACKUP\" LAB_DB=\"lab\" LAB_BACKUP=\"10.0.0.9\" \\\n    \"$BASH_BIN\" bai.sh \"refs/heads/feature/dang-nhap\" \"/srv/labflow/conf/app.prod.yml\" 2>/dev/null)\n  if [ \"$pure\" != \"$exp1\" ]; then\n    echo \"Bài yêu cầu dùng khai triển tham số thuần bash, không gọi lệnh ngoài như sed hay basename.\"\n    err=$((err + 1))\n  fi\nfi\n\n[ \"$err\" -eq 0 ]\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo bai.sh kết hợp :?, :-, :=, :+, #, ##*/, //, gián tiếp ${!key} và liệt kê ${!LAB_@}\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\n# Kiểm tra tham số và biến môi trường bắt buộc ngay đầu script\nref=\"${1:?thieu ten nhanh git}\"\nfile=\"${2:?thieu duong dan tep cau hinh}\"\n: \"${REGISTRY:?can dat bien moi truong REGISTRY}\"\n\n# Xén tiền tố nhánh và đổi mọi dấu / thành -\ntag=\"${ref#refs/heads/}\"\ntag=\"${tag//\\//-}\"\n# Lấy tên tệp không gồm thư mục\ncfg=\"${file##*/}\"\n# Chuỗi phương án lùi cho PORT và gán mặc định cho DEPLOY_ENV\nport=\"${PORT:-${DEFAULT_PORT:-8080}}\"\n: \"${DEPLOY_ENV:=staging}\"\n# Đọc gián tiếp biến đích từ tên lưu trong TARGET_KEY\nkey=\"${TARGET_KEY:-LAB_HOST}\"\ntarget=\"${!key}\"\ntarget=\"${target:-localhost}\"\n\nprintf 'IMAGE=%s/labflow:%s\\n' \"$REGISTRY\" \"$tag\"\nprintf 'CONFIG=%s\\n' \"$cfg\"\nprintf 'ENV=%s:%s\\n' \"$DEPLOY_ENV\" \"$port\"\nprintf 'TARGET=%s\\n' \"$target\"\n# Đặt dấu cách bên trong phần thay thế của :+ để không thừa khoảng trắng khi VERBOSE rỗng\nprintf 'SYNC=rsync%s -a dist/ srv/\\n' \"${VERBOSE:+ --verbose}\"\necho \"KEYS=${!LAB_@}\"\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Fallbacks supply configuration values in order. Required variables stop an incomplete deployment before output is written.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nref=\"${1:?thieu ten nhanh git}\"\nfile=\"${2:?thieu duong dan tep cau hinh}\"\n: \"${REGISTRY:?can dat bien moi truong REGISTRY}\"\n\ntag=\"${ref#refs/heads/}\"\ntag=\"${tag//\\//-}\"\ncfg=\"${file##*/}\"\nport=\"${PORT:-${DEFAULT_PORT:-8080}}\"\n: \"${DEPLOY_ENV:=staging}\"\nkey=\"${TARGET_KEY:-LAB_HOST}\"\ntarget=\"${!key}\"\ntarget=\"${target:-localhost}\"\n\nprintf 'IMAGE=%s/labflow:%s\\n' \"$REGISTRY\" \"$tag\"\nprintf 'CONFIG=%s\\n' \"$cfg\"\nprintf 'ENV=%s:%s\\n' \"$DEPLOY_ENV\" \"$port\"\nprintf 'TARGET=%s\\n' \"$target\"\nprintf 'SYNC=rsync%s -a dist/ srv/\\n' \"${VERBOSE:+ --verbose}\"\necho \"KEYS=${!LAB_@}\"\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Script kết hợp trọn bộ các toán tử khai triển tham số cơ bản chạy tốt trên cả Bash 3.2 (macOS) và Bash 5 (Linux): <code>:?</code> chặn cấu hình thiếu ngay từ đầu, <code>:-</code> lồng nhau tạo chuỗi phương án lùi cho cổng, <code>:=</code> gán giá trị mặc định, <code>:+</code> chèn cờ <code>--verbose</code> kèm khoảng trắng đúng khi cần, <code>#</code> và <code>##*/</code> xén chuỗi, <code>//\\//-</code> đổi toàn bộ dấu gạch chéo (phải thoát <code>/</code> trong mẫu bằng <code>\\/</code>), còn <code>${!key}</code> và <code>${!LAB_@}</code> đọc gián tiếp và liệt kê tên biến theo tiền tố.</p><pre># Tạo bai.sh kết hợp :?, :-, :=, :+, #, ##*/, //, gián tiếp ${!key} và liệt kê ${!LAB_@}\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\n# Kiểm tra tham số và biến môi trường bắt buộc ngay đầu script\nref=\"${1:?thieu ten nhanh git}\"\nfile=\"${2:?thieu duong dan tep cau hinh}\"\n: \"${REGISTRY:?can dat bien moi truong REGISTRY}\"\n\n# Xén tiền tố nhánh và đổi mọi dấu / thành -\ntag=\"${ref#refs/heads/}\"\ntag=\"${tag//\\//-}\"\n# Lấy tên tệp không gồm thư mục\ncfg=\"${file##*/}\"\n# Chuỗi phương án lùi cho PORT và gán mặc định cho DEPLOY_ENV\nport=\"${PORT:-${DEFAULT_PORT:-8080}}\"\n: \"${DEPLOY_ENV:=staging}\"\n# Đọc gián tiếp biến đích từ tên lưu trong TARGET_KEY\nkey=\"${TARGET_KEY:-LAB_HOST}\"\ntarget=\"${!key}\"\ntarget=\"${target:-localhost}\"\n\nprintf 'IMAGE=%s/labflow:%s\\n' \"$REGISTRY\" \"$tag\"\nprintf 'CONFIG=%s\\n' \"$cfg\"\nprintf 'ENV=%s:%s\\n' \"$DEPLOY_ENV\" \"$port\"\nprintf 'TARGET=%s\\n' \"$target\"\n# Đặt dấu cách bên trong phần thay thế của :+ để không thừa khoảng trắng khi VERBOSE rỗng\nprintf 'SYNC=rsync%s -a dist/ srv/\\n' \"${VERBOSE:+ --verbose}\"\necho \"KEYS=${!LAB_@}\"\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

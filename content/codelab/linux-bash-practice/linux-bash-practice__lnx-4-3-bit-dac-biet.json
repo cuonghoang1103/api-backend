@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-4-3-bit-dac-biet",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-4-3-bit-dac-biet"
+  },
+  "exercises": [
+    {
+      "title": "Linux 4.3 Sticky bit notation",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "mkdir",
+        "chmod",
+        "ls",
+        "awk"
+      ],
+      "prerequisites": [
+        "lnx-4-3-bit-dac-biet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir cong-khai rieng-tu\nchmod 1777 cong-khai\nchmod 1770 rieng-tu\nls -ld cong-khai | awk '{print substr($1, 1, 10)}'\nls -ld rieng-tu | awk '{print substr($1, 1, 10)}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir cong-khai rieng-tu\nchmod 1777 cong-khai\nchmod 1770 rieng-tu\nls -ld cong-khai | awk '{print substr($1, 1, 10)}'\nls -ld rieng-tu | awk '{print substr($1, 1, 10)}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 4.3 Sticky bit notation\n\nAnswer in the answer panel (no code needed).\n\n1. What two permission strings does the following snippet print?Đoạn lệnh sau in ra hai chuỗi quyền nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\ndrwxrwxrwt\ndrwxrwx--T\n\nThe sticky bit appears as lowercase t when others can traverse the directory and uppercase T when they cannot.\n\nChữ số `1` ở đầu đặt bit dính (sticky bit) lên cả hai thư mục. Ở `cong-khai` (`1777`), nhóm `other` có đủ quyền `x` nên bit dính hiện chữ `t` thường (`drwxrwxrwt`). Ở `rieng-tu` (`1770`), nhóm `other` không có quyền `x` (`0`) nên bit dính hiện chữ `T` hoa (`drwxrwx--T`) như lời cảnh báo.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>drwxrwxrwt\ndrwxrwx--T</pre><p>The sticky bit appears as lowercase t when others can traverse the directory and uppercase T when they cannot.</p>",
+      "solutionExplanationHtmlVi": "<pre>drwxrwxrwt\ndrwxrwx--T</pre><p>Chữ số <code>1</code> ở đầu đặt bit dính (sticky bit) lên cả hai thư mục. Ở <code>cong-khai</code> (<code>1777</code>), nhóm <code>other</code> có đủ quyền <code>x</code> nên bit dính hiện chữ <code>t</code> thường (<code>drwxrwxrwt</code>). Ở <code>rieng-tu</code> (<code>1770</code>), nhóm <code>other</code> không có quyền <code>x</code> (<code>0</code>) nên bit dính hiện chữ <code>T</code> hoa (<code>drwxrwx--T</code>) như lời cảnh báo.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What two permission strings does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra hai chuỗi quyền nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>drwxrwxrwt\ndrwxrwx--t</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>drwxrwxrwx\ndrwxrwx---</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>drwxrwxrwT\ndrwxrwx--t</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>drwxrwxrwt\ndrwxrwx--T</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The sticky bit appears as lowercase t when others can traverse the directory and uppercase T when they cannot.</p><p><i>VI: Chữ số <code>1</code> ở đầu đặt bit dính (sticky bit) lên cả hai thư mục. Ở <code>cong-khai</code> (<code>1777</code>), nhóm <code>other</code> có đủ quyền <code>x</code> nên bit dính hiện chữ <code>t</code> thường (<code>drwxrwxrwt</code>). Ở <code>rieng-tu</code> (<code>1770</code>), nhóm <code>other</code> không có quyền <code>x</code> (<code>0</code>) nên bit dính hiện chữ <code>T</code> hoa (<code>drwxrwx--T</code>) như lời cảnh báo.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 4.3 Enable the sticky bit on a shared temporary image folder",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "chmod",
+        "file permissions",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-4-3-bit-dac-biet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <code>anh-tam</code> directory currently has <code>777</code> (<code>drwxrwxrwx</code>) permissions so everyone can upload draft images, which also lets anyone delete other people's files.<br><br>Use <b>one <code>chmod</code> command</b> to enable the sticky bit on <code>anh-tam</code> so everyone can still create files inside while only deleting their own (<code>drwxrwxrwt</code>). Do not remove the existing image files inside <code>anh-tam</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục <code>anh-tam</code> hiện có quyền <code>777</code> (<code>drwxrwxrwx</code>) để mọi người cùng tải ảnh nháp lên, nhưng ai cũng có thể xoá ảnh của người khác.<br><br>Hãy dùng <b>một lệnh <code>chmod</code></b> để bật bit dính (sticky bit) cho thư mục <code>anh-tam</code>, sao cho ai cũng vẫn tạo được tệp bên trong nhưng chỉ xoá được tệp của chính mình (<code>drwxrwxrwt</code>). Không xoá các tệp ảnh đang có trong <code>anh-tam</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use the leading octal digit 1 or +t.|||Chữ số thứ tư cho bit dính (sticky bit) là `1`, hoặc dùng dạng ký hiệu `+t`.",
+        "Check for drwxrwxrwt with ls -ld.|||Kiểm tra lại bằng `ls -ld anh-tam`: 10 ký tự đầu cần là `drwxrwxrwt` (chữ `t` thường ở cuối)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-43-enable-the-sticky-bit-on-a-shared-te.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p anh-tam\ntouch anh-tam/banner.jpg anh-tam/avatar.png\nchmod 644 anh-tam/banner.jpg anh-tam/avatar.png\nchmod 777 anh-tam\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-43-enable-the-sticky-bit-on-a-shared-te.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -d anh-tam ]; then\n  echo \"Không tìm thấy thư mục anh-tam.\"\n  exit 1\nfi\nquyen=$(ls -ld anh-tam | awk '{print substr($1, 1, 10)}')\nif [ \"$quyen\" != \"drwxrwxrwt\" ]; then\n  echo \"Quyền của anh-tam chưa đúng yêu cầu (hiện tại: $quyen).\"\n  loi=1\nfi\nif [ ! -f anh-tam/banner.jpg ] || [ ! -f anh-tam/avatar.png ]; then\n  echo \"Các tệp ảnh gốc trong anh-tam không được bị xoá.\"\n  loi=1\nfi\nexit $loi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bật bit dính (1) cùng quyền 777 để giữ quyền ghi cho mọi người nhưng chặn xoá tệp của người khác\nchmod 1777 anh-tam\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The sticky bit restricts removal of other users’ files in a shared directory.</p><pre>chmod 1777 anh-tam</pre>",
+      "solutionExplanationHtmlVi": "<p>Chữ số thứ tư <code>1</code> đặt bit dính (sticky bit) lên thư mục, hiển thị bằng chữ <code>t</code> ở cuối chuỗi quyền (<code>drwxrwxrwt</code>). Có thể viết <code>chmod 1777 anh-tam</code> hoặc <code>chmod +t anh-tam</code> (vì thư mục đã có sẵn quyền <code>777</code>). Lỗi hay gặp là nhầm số <code>2</code> (setgid) với <code>1</code> (sticky), hoặc để thiếu quyền <code>x</code> cho <code>other</code> khiến chữ <code>t</code> biến thành <code>T</code> hoa.</p><pre># Bật bit dính (1) cùng quyền 777 để giữ quyền ghi cho mọi người nhưng chặn xoá tệp của người khác\nchmod 1777 anh-tam</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.3 Finding sticky directories",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "mkdir",
+        "chmod",
+        "find",
+        "sort"
+      ],
+      "prerequisites": [
+        "lnx-4-3-bit-dac-biet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p kho/a kho/b kho/c\nchmod 755 kho &amp;&amp; chmod 1777 kho/a &amp;&amp; chmod 777 kho/b &amp;&amp; chmod 1770 kho/c\nfind kho -perm -1000 -type d | sort</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p kho/a kho/b kho/c\nchmod 755 kho &amp;&amp; chmod 1777 kho/a &amp;&amp; chmod 777 kho/b &amp;&amp; chmod 1770 kho/c\nfind kho -perm -1000 -type d | sort</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 4.3 Finding sticky directories\n\nAnswer in the answer panel (no code needed).\n\n1. Which lines does the final find command print?Lệnh find cuối cùng in ra những dòng nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nkho/a\nkho/c\n\nThe permission test selects directories carrying the sticky bit, regardless of the other bits.\n\nDấu `-` trong `-perm -1000` kiểm tra xem bit `1000` (sticky bit) có được bật hay không, bất kể các bit `rwx` khác là gì. Vì vậy cả `kho/a` (`1777`, hiện `t`) lẫn `kho/c` (`1770`, hiện `T`) đều khớp, còn `kho/b` (`777`) không có bit dính nên bị loại.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>kho/a\nkho/c</pre><p>The permission test selects directories carrying the sticky bit, regardless of the other bits.</p>",
+      "solutionExplanationHtmlVi": "<pre>kho/a\nkho/c</pre><p>Dấu <code>-</code> trong <code>-perm -1000</code> kiểm tra xem bit <code>1000</code> (sticky bit) có được bật hay không, bất kể các bit <code>rwx</code> khác là gì. Vì vậy cả <code>kho/a</code> (<code>1777</code>, hiện <code>t</code>) lẫn <code>kho/c</code> (<code>1770</code>, hiện <code>T</code>) đều khớp, còn <code>kho/b</code> (<code>777</code>) không có bit dính nên bị loại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Which lines does the final <code>find</code> command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Lệnh <code>find</code> cuối cùng in ra những dòng nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>kho/b</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>kho/a\nkho/b\nkho/c</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>kho/a</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>kho/a\nkho/c</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The permission test selects directories carrying the sticky bit, regardless of the other bits.</p><p><i>VI: Dấu <code>-</code> trong <code>-perm -1000</code> kiểm tra xem bit <code>1000</code> (sticky bit) có được bật hay không, bất kể các bit <code>rwx</code> khác là gì. Vì vậy cả <code>kho/a</code> (<code>1777</code>, hiện <code>t</code>) lẫn <code>kho/c</code> (<code>1770</code>, hiện <code>T</code>) đều khớp, còn <code>kho/b</code> (<code>777</code>) không có bit dính nên bị loại.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 4.3 Enable setgid on the shared LabFlow team directory",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "chmod",
+        "file permissions",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-4-3-bit-dac-biet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow project team shares the <code>labflow-chung</code> directory (currently <code>755</code>). You need to grant group write permission and enable the <code>setgid</code> bit so new files inherit the directory's group.<br><br>Use <b>one <code>chmod</code> command</b> to set <code>labflow-chung</code> to <code>drwxrwsr-x</code>. Do not delete <code>labflow-chung/README.md</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm đồ án LabFlow đang dùng chung thư mục <code>labflow-chung</code> (hiện có quyền <code>755</code>). Bạn cần bật quyền ghi cho nhóm và bật bit <code>setgid</code> để tệp mới tạo bên trong thừa kế đúng nhóm của thư mục.<br><br>Hãy dùng <b>một lệnh <code>chmod</code></b> để đổi quyền <code>labflow-chung</code> thành <code>drwxrwsr-x</code>. Không xoá tệp <code>labflow-chung/README.md</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use 2 for setgid and 775 for ordinary access.|||Chữ số thứ tư cho `setgid` là `2`; quyền đọc, ghi, vào thư mục cho chủ và nhóm, còn người khác chỉ đọc và vào là `775`.",
+        "Try chmod 2775 labflow-chung.|||Gõ `chmod 2775 labflow-chung` (hoặc `chmod g+ws labflow-chung`) rồi kiểm tra lại với `ls -ld labflow-chung`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-43-enable-setgid-on-the-shared-labflow-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p labflow-chung\ntouch labflow-chung/README.md\nchmod 644 labflow-chung/README.md\nchmod 755 labflow-chung\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-43-enable-setgid-on-the-shared-labflow-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -d labflow-chung ]; then\n  echo \"Không tìm thấy thư mục labflow-chung.\"\n  exit 1\nfi\nquyen=$(ls -ld labflow-chung | awk '{print substr($1, 1, 10)}')\nif [ \"$quyen\" != \"drwxrwsr-x\" ]; then\n  echo \"Quyền của labflow-chung chưa đúng yêu cầu (hiện tại: $quyen).\"\n  loi=1\nfi\nif [ ! -f labflow-chung/README.md ]; then\n  echo \"Tệp labflow-chung/README.md không được bị xoá.\"\n  loi=1\nfi\nexit $loi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bật bit setgid (2) cùng quyền 775 cho thư mục dùng chung\nchmod 2775 labflow-chung\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>New entries inherit the directory group, making collaboration easier.</p><pre>chmod 2775 labflow-chung</pre>",
+      "solutionExplanationHtmlVi": "<p>Chữ số <code>2</code> ở đầu trong <code>chmod 2775</code> bật bit <code>setgid</code> lên thư mục, hiện chữ <code>s</code> ở vị trí quyền thực thi của nhóm (<code>drwxrwsr-x</code>). Lỗi phổ biến là chỉ gõ <code>chmod 775</code>: nhóm ghi được nhưng tệp mới tạo ra không thừa kế nhóm của thư mục trên Linux.</p><pre># Bật bit setgid (2) cùng quyền 775 cho thư mục dùng chung\nchmod 2775 labflow-chung</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.3 Effective ACL entries",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "grep",
+        "cut",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-4-3-bit-dac-biet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '%s\\n' \\\n  'user:www-data:rwx #effective:r-x' \\\n  'user:backup:r-x' \\\n  'mask::r-x' | grep '#effective:' | cut -d: -f2,4</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '%s\\n' \\\n  'user:www-data:rwx #effective:r-x' \\\n  'user:backup:r-x' \\\n  'mask::r-x' | grep '#effective:' | cut -d: -f2,4</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 4.3 Effective ACL entries\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet reading a getfacl report print?Đoạn lệnh đọc báo cáo getfacl sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nwww-data:r-x\n\nOnly the first line has an effective annotation. Fields two and four give the user and the limited rights.\n\nTrần `mask::r-x` chỉ cắt quyền của `www-data` (từ `rwx` xuống `#effective:r-x`), còn `backup` chỉ có `r-x` nên không có chú thích `#effective:`. `grep '#effective:'` giữ lại đúng dòng đầu, và `cut -d: -f2,4` lấy cột tên người dùng (`www-data`) cùng cột quyền hiệu lực sau dấu hai chấm cuối (`r-x`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>www-data:r-x</pre><p>Only the first line has an effective annotation. Fields two and four give the user and the limited rights.</p>",
+      "solutionExplanationHtmlVi": "<pre>www-data:r-x</pre><p>Trần <code>mask::r-x</code> chỉ cắt quyền của <code>www-data</code> (từ <code>rwx</code> xuống <code>#effective:r-x</code>), còn <code>backup</code> chỉ có <code>r-x</code> nên không có chú thích <code>#effective:</code>. <code>grep '#effective:'</code> giữ lại đúng dòng đầu, và <code>cut -d: -f2,4</code> lấy cột tên người dùng (<code>www-data</code>) cùng cột quyền hiệu lực sau dấu hai chấm cuối (<code>r-x</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet reading a <code>getfacl</code> report print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh đọc báo cáo <code>getfacl</code> sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>www-data:r-x</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>www-data:rwx</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>www-data:r-x\nbackup:r-x</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>www-data:rwx #effective</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Only the first line has an effective annotation. Fields two and four give the user and the limited rights.</p><p><i>VI: Trần <code>mask::r-x</code> chỉ cắt quyền của <code>www-data</code> (từ <code>rwx</code> xuống <code>#effective:r-x</code>), còn <code>backup</code> chỉ có <code>r-x</code> nên không có chú thích <code>#effective:</code>. <code>grep '#effective:'</code> giữ lại đúng dòng đầu, và <code>cut -d: -f2,4</code> lấy cột tên người dùng (<code>www-data</code>) cùng cột quyền hiệu lực sau dấu hai chấm cuối (<code>r-x</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 4.3 Audit setuid files in a web server directory tree",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "find",
+        "sort",
+        "pipelines",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-4-3-bit-dac-biet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You just inherited a copy of a web server's <code>may-chu</code> directory and need to audit every <b>regular file</b> that has the <code>setuid</code> bit set (including files that have <code>setuid</code> without execute permission, shown as uppercase <code>S</code>).<br><br>Use <code>find</code> and <code>sort</code> to write the matching file paths to <code>ket-qua.txt</code>, one path per line starting with <code>may-chu/...</code>, sorted in ascending alphabetical order.<br><br>Example format for <code>ket-qua.txt</code>:</p><pre>may-chu/thu-muc/tep-a\nmay-chu/thu-muc/tep-b</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn vừa tiếp quản bản sao thư mục <code>may-chu</code> của một máy chủ web và cần rà soát mọi <b>tệp thường</b> đang bật bit <code>setuid</code> (kể cả tệp bật <code>setuid</code> nhưng thiếu quyền <code>x</code>, hiển thị chữ <code>S</code> hoa).<br><br>Hãy dùng <code>find</code> kết hợp <code>sort</code> để ghi danh sách đường dẫn các tệp đó vào <code>ket-qua.txt</code>, mỗi dòng một đường dẫn bắt đầu bằng <code>may-chu/...</code> và sắp xếp tăng dần theo thứ tự từ điển.<br><br>Ví dụ định dạng <code>ket-qua.txt</code>:</p><pre>may-chu/thu-muc/tep-a\nmay-chu/thu-muc/tep-b</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use find with -perm -4000.|||Dùng `-perm -4000` (có dấu `-` phía trước `4000`) để tìm mọi tệp có bật bit `setuid`, bất kể các bit `rwx` khác là gì.",
+        "Restrict the search to regular files and sort the paths.|||Kết hợp thêm `-type f` để loại bỏ thư mục, rồi nối ống dẫn sang `sort` và chuyển hướng vào `ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-43-audit-setuid-files-in-a-web-server-d.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p may-chu/app may-chu/bin may-chu/tmp may-chu/cache may-chu/upload\ntouch may-chu/bin/doi-mat-khau may-chu/bin/gui-thu may-chu/tmp/shell-la may-chu/app/luu-log may-chu/app/chay.sh\nchmod 4755 may-chu/bin/doi-mat-khau\nchmod 2755 may-chu/bin/gui-thu\nchmod 4755 may-chu/tmp/shell-la\nchmod 4644 may-chu/app/luu-log\nchmod 755 may-chu/app/chay.sh\nchmod 4755 may-chu/cache\nchmod 1777 may-chu/upload\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-43-audit-setuid-files-in-a-web-server-d.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nmong_doi=$(printf '%s\\n' \\\n  \"may-chu/app/luu-log\" \\\n  \"may-chu/bin/doi-mat-khau\" \\\n  \"may-chu/tmp/shell-la\")\nthuc_te=$(cat ket-qua.txt)\nif [ \"$thuc_te\" != \"$mong_doi\" ]; then\n  so_dong=$(wc -l < ket-qua.txt | tr -d ' ')\n  if [ \"$so_dong\" -lt 3 ]; then\n    echo \"Danh sách trong ket-qua.txt bị thiếu tệp có bit setuid (hãy kiểm tra lại điều kiện -perm).\"\n  elif [ \"$so_dong\" -gt 3 ]; then\n    echo \"Danh sách trong ket-qua.txt có mục không phải tệp thường mang bit setuid.\"\n  else\n    echo \"Nội dung hoặc thứ tự sắp xếp trong ket-qua.txt chưa đúng.\"\n  fi\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng -perm -4000 để bắt mọi tệp thường có bật bit setuid (cả 4755 lẫn 4644), lọc riêng tệp và sắp xếp\nfind may-chu -perm -4000 -type f | sort > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The minus sign tests for a required bit while allowing other permission bits to vary.</p><pre>find may-chu -perm -4000 -type f | sort &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Dấu <code>-</code> trong <code>-perm -4000</code> nghĩa là \"ít nhất bit <code>4000</code> (setuid) được bật\", nhờ đó bắt được cả tệp <code>4755</code> lẫn tệp <code>4644</code> (hiển thị <code>-rwSr--r--</code>). Tùy chọn <code>-type f</code> bỏ qua thư mục <code>may-chu/cache</code> dù nó cũng có bit <code>4000</code>, và <code>2755</code>/<code>1777</code> bị loại vì không có bit <code>4000</code>. Lỗi hay gặp là gõ <code>-perm 4755</code> (bỏ sót các mức quyền khác có setuid) hoặc quên <code>-type f</code>.</p><pre># Dùng -perm -4000 để bắt mọi tệp thường có bật bit setuid (cả 4755 lẫn 4644), lọc riêng tệp và sắp xếp\nfind may-chu -perm -4000 -type f | sort &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.3 Combine setgid and umask 002 for a LabFlow shared directory",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "umask",
+        "chmod",
+        "touch",
+        "file permissions"
+      ],
+      "prerequisites": [
+        "lnx-4-3-bit-dac-biet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <code>nhom-labflow</code> directory currently has <code>755</code> permissions and contains <code>nhom-labflow/cu.md</code> (<code>-rw-r--r--</code>, created under <code>umask 022</code> so teammates in the same group cannot edit it).<br><br>Complete the shared directory setup:<br>1. Change <code>nhom-labflow</code> to <code>2775</code> (<code>drwxrwsr-x</code>).<br>2. Set <code>umask 002</code> and create two new empty files <code>nhom-labflow/moi.md</code> and <code>nhom-labflow/bao-cao.md</code> so they are automatically group-writable (<code>-rw-rw-r--</code>).<br>3. Keep <code>nhom-labflow/cu.md</code> and its existing permissions untouched.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục <code>nhom-labflow</code> hiện có quyền <code>755</code> và bên trong đã có tệp <code>nhom-labflow/cu.md</code> (quyền <code>-rw-r--r--</code>, tạo ra khi <code>umask</code> là <code>022</code> nên đồng đội cùng nhóm không sửa được).<br><br>Hãy hoàn thành cấu hình dùng chung bằng chuỗi lệnh sau:<br>1. Đổi quyền <code>nhom-labflow</code> thành <code>2775</code> (<code>drwxrwsr-x</code>).<br>2. Đặt <code>umask 002</code> rồi tạo hai tệp rỗng mới là <code>nhom-labflow/moi.md</code> và <code>nhom-labflow/bao-cao.md</code> để chúng tự động có quyền cho nhóm ghi (<code>-rw-rw-r--</code>).<br>3. Giữ nguyên tệp <code>nhom-labflow/cu.md</code> và quyền hiện tại của nó.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Set the directory mode to 2775.|||Đặt `chmod 2775 nhom-labflow` chỉ quyết định nhóm của tệp mới, không tự cấp quyền ghi cho nhóm nếu `umask` đang là `022`.",
+        "Run umask 002 before creating the two files.|||Chạy `umask 002` trước khi chạy `touch nhom-labflow/moi.md nhom-labflow/bao-cao.md`, rồi kiểm tra lại bằng `ls -la nhom-labflow`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-43-combine-setgid-and-umask-002-for-a-l.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p nhom-labflow\ntouch nhom-labflow/cu.md\nchmod 644 nhom-labflow/cu.md\nchmod 755 nhom-labflow\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-43-combine-setgid-and-umask-002-for-a-l.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -d nhom-labflow ]; then\n  echo \"Không tìm thấy thư mục nhom-labflow.\"\n  exit 1\nfi\nquyen_dir=$(ls -ld nhom-labflow | awk '{print substr($1, 1, 10)}')\nif [ \"$quyen_dir\" != \"drwxrwsr-x\" ]; then\n  echo \"Quyền thư mục nhom-labflow chưa đúng (hiện tại: $quyen_dir).\"\n  loi=1\nfi\nfor f in nhom-labflow/moi.md nhom-labflow/bao-cao.md; do\n  if [ ! -f \"$f\" ]; then\n    echo \"Chưa tạo tệp $f.\"\n    loi=1\n  else\n    q=$(ls -ld \"$f\" | awk '{print substr($1, 1, 10)}')\n    if [ \"$q\" != \"-rw-rw-r--\" ]; then\n      echo \"Tệp $f chưa có quyền cho nhóm ghi đúng chuẩn (hiện tại: $q).\"\n      loi=1\n    fi\n  fi\ndone\nif [ ! -f nhom-labflow/cu.md ]; then\n  echo \"Không được xoá tệp nhom-labflow/cu.md.\"\n  loi=1\nelse\n  q_cu=$(ls -ld nhom-labflow/cu.md | awk '{print substr($1, 1, 10)}')\n  if [ \"$q_cu\" != \"-rw-r--r--\" ]; then\n    echo \"Không được sửa quyền của tệp nhom-labflow/cu.md.\"\n    loi=1\n  fi\nfi\nexit $loi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bật setgid trên thư mục, đổi umask sang 002 rồi mới tạo tệp để nhóm ghi được\nchmod 2775 nhom-labflow\numask 002\ntouch nhom-labflow/moi.md nhom-labflow/bao-cao.md\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Setgid controls group ownership. The creation mask determines whether new files retain group write access.</p><pre>chmod 2775 nhom-labflow\numask 002\ntouch nhom-labflow/moi.md nhom-labflow/bao-cao.md</pre>",
+      "solutionExplanationHtmlVi": "<p>Bit <code>setgid</code> (<code>2775</code>) chỉ khiến tệp mới nhận nhóm của thư mục; còn việc nhóm có được quyền ghi <code>w</code> hay không do <code>umask</code> quyết định. Với <code>umask 022</code>, quyền ghi của nhóm bị che đi nên tệp mới ra <code>-rw-r--r--</code>; đổi sang <code>umask 002</code> giúp <code>touch</code> tạo tệp <code>-rw-rw-r--</code> để đồng đội cùng nhóm chỉnh sửa được.</p><pre># Bật setgid trên thư mục, đổi umask sang 002 rồi mới tạo tệp để nhóm ghi được\nchmod 2775 nhom-labflow\numask 002\ntouch nhom-labflow/moi.md nhom-labflow/bao-cao.md</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.3 Detect directories hit by the ACL mask trap from a getfacl report",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-4-3-bit-dac-biet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On the order-processing server, a teammate ran <code>chmod</code> on several directories with POSIX ACLs (marked with <code>+</code> in <code>ls-output.txt</code>), unintentionally lowering the ACL <code>mask</code> so some services had their effective permissions capped (shown as <code>#effective:</code> in <code>getfacl-output.txt</code>).<br><br>Filter <code>getfacl-output.txt</code> to find the <b>directory paths</b> (the value after <code># file:</code>) that have at least one line restricted by the <code>mask</code> (containing <code>#effective:</code>). Write the result to <code>ket-qua.txt</code>, one path per line, <b>deduplicated</b> and sorted in ascending order.<br><br>Example format for <code>ket-qua.txt</code>:</p><pre>srv/don-hang/thu-muc-1\nsrv/don-hang/thu-muc-2</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên hệ thống xử lý đơn hàng, một đồng nghiệp chạy <code>chmod</code> lên vài thư mục có gắn POSIX ACL (đánh dấu <code>+</code> trong <code>ls-output.txt</code>), vô tình hạ trần <code>mask</code> khiến một số dịch vụ bị cắt bớt quyền hiệu lực (xuất hiện chú thích <code>#effective:</code> trong <code>getfacl-output.txt</code>).<br><br>Hãy lọc tệp <code>getfacl-output.txt</code> để tìm <b>đường dẫn các thư mục</b> (phần sau <code># file:</code>) đang có ít nhất một dòng bị giới hạn quyền bởi <code>mask</code> (chứa <code>#effective:</code>). Ghi kết quả vào <code>ket-qua.txt</code>, mỗi dòng một đường dẫn, <b>không trùng lặp</b> và sắp xếp tăng dần.<br><br>Ví dụ định dạng <code>ket-qua.txt</code>:</p><pre>srv/don-hang/thu-muc-1\nsrv/don-hang/thu-muc-2</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Each block starts with # file:.|||Mỗi khối trong `getfacl-output.txt` bắt đầu bằng dòng `# file: <duong-dan>`. Một thư mục có thể có nhiều dòng chứa `#effective:`.",
+        "Remember the third field in awk and print it for effective entries, then deduplicate.|||Dùng `awk` lưu cột thứ 3 mỗi khi gặp `/^# file: /`, và in nó ra mỗi khi gặp `/#effective:/`, sau đó nối qua `sort -u > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-43-detect-directories-hit-by-the-acl-ma.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ls-output.txt\ndrwxr-x---  2 an backend 4096 Sep 28 09:30 srv/don-hang/luu-tru\ndrwxrwx---+ 2 an backend 4096 Sep 28 09:32 srv/don-hang/hoa-don\ndrwxr-x---+ 2 an backend 4096 Sep 28 09:33 srv/don-hang/tam-ung\ndrwxr-x---+ 2 an backend 4096 Sep 28 09:34 srv/don-hang/anh-san-pham\ndrwxr-x---+ 2 an backend 4096 Sep 28 09:35 srv/don-hang/xuat-kho\ndrwxr-----+ 2 an backend 4096 Sep 28 09:36 srv/don-hang/upload\nEOF\n\ncat <<'EOF' > getfacl-output.txt\n# file: srv/don-hang/hoa-don\n# owner: an\n# group: backend\nuser::rwx\nuser:www-data:rwx\ngroup::r-x\nmask::rwx\nother::---\n\n# file: srv/don-hang/tam-ung\n# owner: an\n# group: backend\nuser::rwx\nuser:www-data:rwx\t#effective:r-x\ngroup::r-x\nmask::r-x\nother::---\n\n# file: srv/don-hang/anh-san-pham\n# owner: an\n# group: backend\nuser::rwx\nuser:nginx:rwx\t#effective:r-x\ngroup::r-x\nmask::r-x\nother::---\n\n# file: srv/don-hang/xuat-kho\n# owner: an\n# group: backend\nuser::rwx\nuser:worker:r-x\ngroup::r-x\nmask::r-x\nother::---\n\n# file: srv/don-hang/upload\n# owner: an\n# group: backend\nuser::rwx\nuser:worker:rw-\t#effective:r--\ngroup::r-x\t#effective:r--\nmask::r--\nother::---\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-43-detect-directories-hit-by-the-acl-ma.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nmong_doi=$(printf '%s\\n' \\\n  \"srv/don-hang/anh-san-pham\" \\\n  \"srv/don-hang/tam-ung\" \\\n  \"srv/don-hang/upload\")\nthuc_te=$(cat ket-qua.txt)\nif [ \"$thuc_te\" != \"$mong_doi\" ]; then\n  so_dong=$(wc -l < ket-qua.txt | tr -d ' ')\n  so_duy_nhat=$(sort -u ket-qua.txt | wc -l | tr -d ' ')\n  if [ \"$so_dong\" -ne \"$so_duy_nhat\" ]; then\n    echo \"Tệp ket-qua.txt có đường dẫn bị lặp lại.\"\n  else\n    echo \"Danh sách thư mục bị giới hạn bởi ACL mask trong ket-qua.txt chưa đúng hoặc chưa sắp xếp tăng dần.\"\n  fi\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Nhớ tên thư mục ở dòng \"# file:\" và in ra khi gặp dòng có \"#effective:\", rồi lọc trùng và sắp xếp\nawk '/^# file: /{f=$3} /#effective:/{print f}' getfacl-output.txt | sort -u > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An effective annotation indicates that the mask limits the listed rights. A directory can have several such entries.</p><pre>awk '/^# file: /{f=$3} /#effective:/{print f}' getfacl-output.txt | sort -u &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong ACL, <code>mask</code> chỉ là trần tối đa: thư mục <code>srv/don-hang/xuat-kho</code> có <code>mask::r-x</code> nhưng <code>worker</code> cũng chỉ cần <code>r-x</code> nên không bị cắt quyền. Ngược lại, <code>tam-ung</code>, <code>anh-san-pham</code> và <code>upload</code> đều có dòng kèm <code>#effective:</code> do <code>mask</code> thấp hơn quyền được cấp. Dùng <code>sort -u</code> giúp loại bỏ dòng lặp vì <code>upload</code> có tới hai mục bị <code>mask::r--</code> cắt quyền.</p><pre># Nhớ tên thư mục ở dòng \"# file:\" và in ra khi gặp dòng có \"#effective:\", rồi lọc trùng và sắp xếp\nawk '/^# file: /{f=$3} /#effective:/{print f}' getfacl-output.txt | sort -u &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.3 Resetting special bits",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "touch",
+        "mkdir",
+        "chmod",
+        "ls"
+      ],
+      "prerequisites": [
+        "lnx-4-3-bit-dac-biet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>touch tool &amp;&amp; mkdir scratch\nchmod 4755 tool &amp;&amp; chmod 1777 scratch\nchmod 755 tool &amp;&amp; chmod 777 scratch\nls -ld tool | awk '{print substr($1, 1, 10)}'\nls -ld scratch | awk '{print substr($1, 1, 10)}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>touch tool &amp;&amp; mkdir scratch\nchmod 4755 tool &amp;&amp; chmod 1777 scratch\nchmod 755 tool &amp;&amp; chmod 777 scratch\nls -ld tool | awk '{print substr($1, 1, 10)}'\nls -ld scratch | awk '{print substr($1, 1, 10)}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 4.3 Resetting special bits\n\nAnswer in the answer panel (no code needed).\n\n1. After running the two 3-digit chmod commands on line 3, what does this snippet print?Sau khi chạy hai lệnh chmod 3 chữ số ở dòng 3, đoạn lệnh in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n-rwxr-xr-x\ndrwxrwxrwx\n\nThe new modes clear the file’s setuid bit and the directory’s sticky bit.\n\nDùng `chmod` 3 chữ số trên **tệp thường** (`chmod 755 tool`) sẽ gỡ ngay bit `setuid`, đưa `tool` về `-rwxr-xr-x`. Trên thư mục có **bit dính**, cả Linux lẫn macOS đều không giữ lại bit dính khi chạy `chmod 777 scratch`, nên chữ `t` bị xoá mất và thư mục trở thành `drwxrwxrwx`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>-rwxr-xr-x\ndrwxrwxrwx</pre><p>The new modes clear the file’s setuid bit and the directory’s sticky bit.</p>",
+      "solutionExplanationHtmlVi": "<pre>-rwxr-xr-x\ndrwxrwxrwx</pre><p>Dùng <code>chmod</code> 3 chữ số trên <b>tệp thường</b> (<code>chmod 755 tool</code>) sẽ gỡ ngay bit <code>setuid</code>, đưa <code>tool</code> về <code>-rwxr-xr-x</code>. Trên thư mục có <b>bit dính</b>, cả Linux lẫn macOS đều không giữ lại bit dính khi chạy <code>chmod 777 scratch</code>, nên chữ <code>t</code> bị xoá mất và thư mục trở thành <code>drwxrwxrwx</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>After running the two 3-digit <code>chmod</code> commands on line 3, what does this snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Sau khi chạy hai lệnh <code>chmod</code> 3 chữ số ở dòng 3, đoạn lệnh in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>-rwsr-xr-x\ndrwxrwxrwx</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>-rwxr-xr-x\ndrwxrwxrwx</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>-rwxr-xr-x\ndrwxrwxrwt</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>-rwsr-xr-x\ndrwxrwxrwt</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The new modes clear the file’s setuid bit and the directory’s sticky bit.</p><p><i>VI: Dùng <code>chmod</code> 3 chữ số trên <b>tệp thường</b> (<code>chmod 755 tool</code>) sẽ gỡ ngay bit <code>setuid</code>, đưa <code>tool</code> về <code>-rwxr-xr-x</code>. Trên thư mục có <b>bit dính</b>, cả Linux lẫn macOS đều không giữ lại bit dính khi chạy <code>chmod 777 scratch</code>, nên chữ <code>t</code> bị xoá mất và thư mục trở thành <code>drwxrwxrwx</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 4.3 Audit and remediate special permission bits on an inherited web server",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "find",
+        "sort",
+        "chmod",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-4-3-bit-dac-biet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You just inherited the <code>srv-web</code> application directory on a web server. Before going live, complete the full audit and remediation workflow in order:<br><br>1. <b>Capture audit evidence before fixing</b>: find every regular file with the <code>setuid</code> bit under <code>srv-web</code> and write the sorted paths (starting with <code>srv-web/...</code>) to <code>truoc-khi-sua.txt</code>.<br>2. <b>Strip <code>setuid</code> from invalid files</b>:<br>   - <code>srv-web/scripts/deploy.sh</code> (shell script with an inert setuid bit) to <code>-rwxr-xr-x</code> (<code>0755</code>).<br>   - <code>srv-web/tmp/helper</code> (unexpected setuid file in temp dir) to <code>-rwxr-xr-x</code> (<code>0755</code>).<br>   - <code>srv-web/bin/su-check</code> (currently showing uppercase <code>S</code>) to <code>-rw-r--r--</code> (<code>0644</code>).<br>   - Leave <code>srv-web/bin/worker</code> untouched.<br>3. <b>Fix special bits on directories</b>:<br>   - Set both <code>srv-web/tmp</code> (currently <code>777</code> without sticky bit) and <code>srv-web/uploads</code> (currently showing uppercase <code>T</code>) to <code>drwxrwxrwt</code> (<code>1777</code>).<br>   - Set <code>srv-web/shared</code> (team shared folder) to <code>drwxrwsr-x</code> (<code>2775</code>).<br>   - Remove the <code>setgid</code> bit from <code>srv-web/archive</code> (no longer shared) so it becomes <code>drwxr-xr-x</code> (make sure your command clears <code>setgid</code> on both Linux and macOS).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn vừa tiếp quản thư mục ứng dụng <code>srv-web</code> trên máy chủ web. Trước khi mở dịch vụ, hãy làm trọn quy trình kiểm toán (audit) và sửa quyền theo đúng thứ tự:<br><br>1. <b>Lưu bằng chứng trước khi sửa</b>: tìm mọi tệp thường có bit <code>setuid</code> trong <code>srv-web</code> và ghi danh sách (đã sắp xếp tăng dần, dạng <code>srv-web/...</code>) vào <code>truoc-khi-sua.txt</code>.<br>2. <b>Gỡ bit <code>setuid</code> khỏi các tệp không hợp lệ</b>:<br>   - <code>srv-web/scripts/deploy.sh</code> (script shell gắn setuid vô ích) về <code>-rwxr-xr-x</code> (<code>0755</code>).<br>   - <code>srv-web/tmp/helper</code> (tệp lạ trong thư mục tạm) về <code>-rwxr-xr-x</code> (<code>0755</code>).<br>   - <code>srv-web/bin/su-check</code> (đang bị chữ <code>S</code> hoa) về <code>-rw-r--r--</code> (<code>0644</code>).<br>   - Giữ nguyên <code>srv-web/bin/worker</code>.<br>3. <b>Sửa bit đặc biệt trên các thư mục</b>:<br>   - <code>srv-web/tmp</code> (đang <code>777</code> thiếu bit dính) và <code>srv-web/uploads</code> (đang bị chữ <code>T</code> hoa) đều sửa thành <code>drwxrwxrwt</code> (<code>1777</code>).<br>   - <code>srv-web/shared</code> (thư mục dùng chung của nhóm) sửa thành <code>drwxrwsr-x</code> (<code>2775</code>).<br>   - <code>srv-web/archive</code> (kho lưu trữ cũ, không còn dùng chung) gỡ sạch bit <code>setgid</code> về <code>drwxr-xr-x</code> (chú ý dùng cách gỡ hoạt động trên cả Linux lẫn macOS).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Save the setuid listing before changing permissions.|||Làm bước `find srv-web -perm -4000 -type f | sort > truoc-khi-sua.txt` TRƯỚC KHI chạy `chmod` sửa các tệp, nếu không tệp báo cáo sẽ bị rỗng.",
+        "Use chmod g-s to clear setgid on archive.|||Trên Linux, `chmod 755` và `chmod 0755` không gỡ `setgid` khỏi thư mục; hãy dùng `chmod g-s srv-web/archive` (hoặc `chmod 00755 srv-web/archive`) để gỡ chắc chắn trên cả Linux lẫn macOS."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-43-audit-and-remediate-special-permissi.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p srv-web/bin srv-web/scripts srv-web/tmp srv-web/uploads srv-web/shared srv-web/archive\nprintf '#!/bin/sh\\necho deploy\\n' > srv-web/scripts/deploy.sh\nprintf 'binary-placeholder\\n' > srv-web/tmp/helper\nprintf 'check-placeholder\\n' > srv-web/bin/su-check\nprintf 'worker-placeholder\\n' > srv-web/bin/worker\nprintf 'old-log\\n' > srv-web/archive/2025.log\n\nchmod 4755 srv-web/scripts/deploy.sh\nchmod 4755 srv-web/tmp/helper\nchmod 4644 srv-web/bin/su-check\nchmod 755 srv-web/bin/worker\nchmod 644 srv-web/archive/2025.log\n\nchmod 777 srv-web/tmp\nchmod 1776 srv-web/uploads\nchmod 755 srv-web/shared\nchmod 2755 srv-web/archive\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-43-audit-and-remediate-special-permissi.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f truoc-khi-sua.txt ]; then\n  echo \"Chưa tạo tệp kiểm toán truoc-khi-sua.txt.\"\n  loi=1\nelse\n  mong_doi=$(printf '%s\\n' \\\n    \"srv-web/bin/su-check\" \\\n    \"srv-web/scripts/deploy.sh\" \\\n    \"srv-web/tmp/helper\")\n  thuc_te=$(cat truoc-khi-sua.txt)\n  if [ \"$thuc_te\" != \"$mong_doi\" ]; then\n    echo \"Danh sách tệp setuid trong truoc-khi-sua.txt chưa đầy đủ hoặc chưa sắp xếp đúng.\"\n    loi=1\n  fi\nfi\n\ncon_setuid=$(find srv-web -perm -4000 -type f)\nif [ -n \"$con_setuid\" ]; then\n  echo \"Vẫn còn tệp thường mang bit setuid trong srv-web.\"\n  loi=1\nfi\n\nq_dep=$(ls -ld srv-web/scripts/deploy.sh 2>/dev/null | awk '{print substr($1, 1, 10)}')\nif [ \"$q_dep\" != \"-rwxr-xr-x\" ]; then\n  echo \"Quyền của srv-web/scripts/deploy.sh chưa đúng (hiện tại: $q_dep).\"\n  loi=1\nfi\n\nq_hlp=$(ls -ld srv-web/tmp/helper 2>/dev/null | awk '{print substr($1, 1, 10)}')\nif [ \"$q_hlp\" != \"-rwxr-xr-x\" ]; then\n  echo \"Quyền của srv-web/tmp/helper chưa đúng (hiện tại: $q_hlp).\"\n  loi=1\nfi\n\nq_chk=$(ls -ld srv-web/bin/su-check 2>/dev/null | awk '{print substr($1, 1, 10)}')\nif [ \"$q_chk\" != \"-rw-r--r--\" ]; then\n  echo \"Quyền của srv-web/bin/su-check chưa đúng (hiện tại: $q_chk).\"\n  loi=1\nfi\n\nq_wrk=$(ls -ld srv-web/bin/worker 2>/dev/null | awk '{print substr($1, 1, 10)}')\nif [ \"$q_wrk\" != \"-rwxr-xr-x\" ]; then\n  echo \"Không được làm hỏng quyền hoặc xoá srv-web/bin/worker.\"\n  loi=1\nfi\n\nq_tmp=$(ls -ld srv-web/tmp 2>/dev/null | awk '{print substr($1, 1, 10)}')\nif [ \"$q_tmp\" != \"drwxrwxrwt\" ]; then\n  echo \"Thư mục srv-web/tmp chưa đúng quyền bảo vệ (hiện tại: $q_tmp).\"\n  loi=1\nfi\n\nq_upl=$(ls -ld srv-web/uploads 2>/dev/null | awk '{print substr($1, 1, 10)}')\nif [ \"$q_upl\" != \"drwxrwxrwt\" ]; then\n  echo \"Thư mục srv-web/uploads chưa sửa xong lỗi quyền (hiện tại: $q_upl).\"\n  loi=1\nfi\n\nq_shr=$(ls -ld srv-web/shared 2>/dev/null | awk '{print substr($1, 1, 10)}')\nif [ \"$q_shr\" != \"drwxrwsr-x\" ]; then\n  echo \"Thư mục dùng chung srv-web/shared chưa đúng quyền (hiện tại: $q_shr).\"\n  loi=1\nfi\n\nq_arc=$(ls -ld srv-web/archive 2>/dev/null | awk '{print substr($1, 1, 10)}')\nif [ \"$q_arc\" != \"drwxr-xr-x\" ]; then\n  echo \"Thư mục srv-web/archive chưa được gỡ sạch bit đặc biệt (hiện tại: $q_arc).\"\n  loi=1\nfi\n\nexit $loi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# 1. Ghi lại danh sách tệp setuid trước khi can thiệp\nfind srv-web -perm -4000 -type f | sort > truoc-khi-sua.txt\n\n# 2. Gỡ bit setuid khỏi script, tệp lạ trong tmp và tệp bị S hoa\nchmod 0755 srv-web/scripts/deploy.sh srv-web/tmp/helper\nchmod 0644 srv-web/bin/su-check\n\n# 3. Chuẩn hoá quyền các thư mục; dùng g-s để gỡ setgid an toàn trên cả Linux và macOS\nchmod 1777 srv-web/tmp srv-web/uploads\nchmod 2775 srv-web/shared\nchmod g-s srv-web/archive\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The initial audit preserves evidence. On Linux a three-digit mode can preserve directory setgid, so clear it explicitly.</p><pre>find srv-web -perm -4000 -type f | sort &gt; truoc-khi-sua.txt\n\nchmod 0755 srv-web/scripts/deploy.sh srv-web/tmp/helper\nchmod 0644 srv-web/bin/su-check\n\nchmod 1777 srv-web/tmp srv-web/uploads\nchmod 2775 srv-web/shared\nchmod g-s srv-web/archive</pre>",
+      "solutionExplanationHtmlVi": "<p>Quy trình chuẩn khi tiếp quản máy chủ là chụp lại danh sách kiểm toán (<code>find ... -perm -4000</code>) trước khi sửa. Trên tệp thường, <code>chmod 0755</code> và <code>chmod 0644</code> gỡ <code>setuid</code> ngay lập tức; còn trên thư mục có <code>setgid</code> như <code>srv-web/archive</code>, GNU <code>chmod</code> trên Linux giữ lại <code>setgid</code> ngay cả khi gõ <code>chmod 755</code> hay <code>chmod 0755</code>, nên <code>chmod g-s</code> là cách rõ ràng và chạy giống nhau trên cả Linux lẫn macOS.</p><pre># 1. Ghi lại danh sách tệp setuid trước khi can thiệp\nfind srv-web -perm -4000 -type f | sort &gt; truoc-khi-sua.txt\n\n# 2. Gỡ bit setuid khỏi script, tệp lạ trong tmp và tệp bị S hoa\nchmod 0755 srv-web/scripts/deploy.sh srv-web/tmp/helper\nchmod 0644 srv-web/bin/su-check\n\n# 3. Chuẩn hoá quyền các thư mục; dùng g-s để gỡ setgid an toàn trên cả Linux và macOS\nchmod 1777 srv-web/tmp srv-web/uploads\nchmod 2775 srv-web/shared\nchmod g-s srv-web/archive</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

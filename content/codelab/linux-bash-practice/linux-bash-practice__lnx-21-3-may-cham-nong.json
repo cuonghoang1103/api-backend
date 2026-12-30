@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-21-3-may-cham-nong",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-21-3-may-cham-nong"
+  },
+  "exercises": [
+    {
+      "title": "Linux 21.3 Numeric and lexical order",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "sort",
+        "head",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-21-3-may-cham-nong"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '9\\n100\\n25\\n' | sort | head -1\nprintf '9\\n100\\n25\\n' | sort -n | head -1</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '9\\n100\\n25\\n' | sort | head -1\nprintf '9\\n100\\n25\\n' | sort -n | head -1</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 21.3 Numeric and lexical order\n\nAnswer in the answer panel (no code needed).\n\n1. Sorting numbers with sort but no -n. What comes first?Xếp số bằng sort không có -n. Dòng đầu là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\n100\n9\n\nText sorting compares the initial digits. Numeric sorting compares the full values.\n\nKhông có `-n`, `sort` so từng chữ như xếp từ điển, nên `100` đứng trước vì bắt đầu bằng `1`. Có `-n` thì nó hiểu đó là số. Xếp phần trăm CPU mà quên `-n` là dễ bắt nhầm thủ phạm.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>100\n9</pre><p>Text sorting compares the initial digits. Numeric sorting compares the full values.</p>",
+      "solutionExplanationHtmlVi": "<pre>100\n9</pre><p>Không có <code>-n</code>, <code>sort</code> so từng chữ như xếp từ điển, nên <code>100</code> đứng trước vì bắt đầu bằng <code>1</code>. Có <code>-n</code> thì nó hiểu đó là số. Xếp phần trăm CPU mà quên <code>-n</code> là dễ bắt nhầm thủ phạm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Sorting numbers with <code>sort</code> but no <code>-n</code>. What comes first?</p><p style=\"opacity:.75;font-size:.92em\"><i>Xếp số bằng <code>sort</code> không có <code>-n</code>. Dòng đầu là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>100\n9</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>25\n9</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>9\n9</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>9\n100</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Text sorting compares the initial digits. Numeric sorting compares the full values.</p><p><i>VI: Không có <code>-n</code>, <code>sort</code> so từng chữ như xếp từ điển, nên <code>100</code> đứng trước vì bắt đầu bằng <code>1</code>. Có <code>-n</code> thì nó hiểu đó là số. Xếp phần trăm CPU mà quên <code>-n</code> là dễ bắt nhầm thủ phạm.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 21.3 Which program is heating up the laptop?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "sed",
+        "tail",
+        "sort",
+        "head"
+      ],
+      "prerequisites": [
+        "lnx-21-3-may-cham-nong"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An's laptop is loud and hot in the middle of an online class. An runs <code>top</code> twice in a row and sends you the result in <code>top.txt</code>.<br><br>The <b>first</b> sample from <code>top</code> is often misleading because it is computed since boot, so read the <b>second sample</b> (after the line <code>=== LAN DO 2 ===</code>).<br><br>Write exactly 1 line to <code>thu-pham.txt</code>: the PID and the name of the program using the most CPU in the second sample, separated by one space:</p><pre>1234 ten-chuong-trinh</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy của An kêu to và nóng ran giữa buổi học trực tuyến. An chạy <code>top</code> hai lần liền nhau rồi lưu vào <code>top.txt</code> gửi bạn.<br><br>Lần đo <b>đầu</b> của <code>top</code> hay sai vì nó tính từ lúc máy bật, nên hãy đọc <b>lần đo thứ hai</b> (sau dòng <code>=== LAN DO 2 ===</code>).<br><br>Ghi vào <code>thu-pham.txt</code> đúng 1 dòng: PID và tên chương trình tốn CPU nhất ở lần đo thứ hai, cách nhau một dấu cách:</p><pre>1234 ten-chuong-trinh</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use the second measurement.|||Bỏ phần đầu tệp: `sed -n '/LAN DO 2/,$p' top.txt` in từ dòng đó tới hết.",
+        "Sort numerically by CPU use and keep the first row.|||Danh sách không xếp sẵn. Xếp theo cột CPU bằng `sort -k3,3nr` rồi lấy dòng đầu: chữ `n` là xếp theo số, chữ `r` là lớn lên đầu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-213-which-program-is-heating-up-the-lap.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > top.txt <<'EOF'\n=== LAN DO 1 ===\n  PID COMMAND         %CPU  MEM\n  310 lap-chi-muc      96.0  80M\n 2204 hop-truc-tuyen   21.4  610M\n 5120 nen-anh           3.0  44M\n=== LAN DO 2 ===\n  PID COMMAND         %CPU  MEM\n  310 lap-chi-muc       0.4  80M\n 2204 hop-truc-tuyen   38.9  610M\n 1877 trinh-duyet       9.7  2100M\n 5120 nen-anh         388.2  46M\n  402 am-thanh          4.1  22M\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-213-which-program-is-heating-up-the-lap.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s thu-pham.txt ]; then echo \"Chưa có tệp thu-pham.txt, hoặc tệp đang trống.\"; exit 1; fi\ntra=$(tr -d '\\r' < thu-pham.txt | awk 'NF {$1 = $1; print}')\ncase $tra in\n  \"5120 nen-anh\") exit 0 ;;\n  *lap-chi-muc*) echo \"Chương trình này chỉ bận ở lần đo thứ nhất. Hãy đọc lần đo thứ hai.\"; exit 1 ;;\n  *trinh-duyet*) echo \"Chương trình này dùng nhiều bộ nhớ (MEM), không phải nhiều CPU.\"; exit 1 ;;\n  *am-thanh*|*hop-truc-tuyen*) echo \"Chưa phải chương trình tốn CPU nhất. Có thể bạn đang xếp số theo kiểu chữ.\"; exit 1 ;;\n  *nen-anh*) echo \"Đúng chương trình rồi, nhưng dòng cần có dạng PID rồi tới tên.\"; exit 1 ;;\n  *) echo \"Chưa khớp với chương trình nào ở lần đo thứ hai.\"; exit 1 ;;\nesac\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Chỉ lấy lần đo 2, bỏ hai dòng tiêu đề, xếp CPU theo số\nsed -n '/LAN DO 2/,$p' top.txt | tail -n +3 | sort -k3,3nr | head -1 | awk '{print $1, $2}' > thu-pham.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The later sample represents the requested period. Sorting avoids assuming the input is already ranked.</p><pre>sed -n '/LAN DO 2/,$p' top.txt | tail -n +3 | sort -k3,3nr | head -1 | awk '{print $1, $2}' &gt; thu-pham.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>nen-anh</code> dùng 388 phần trăm, nghe vô lý nhưng đúng: mỗi nhân CPU tính là 100, nên nó đang chiếm gần bốn nhân. Hãy hỏi An có đang nén ảnh thật không. Nếu có thì đợi nó xong, máy không hỏng gì cả.</p><pre># Chỉ lấy lần đo 2, bỏ hai dòng tiêu đề, xếp CPU theo số\nsed -n '/LAN DO 2/,$p' top.txt | tail -n +3 | sort -k3,3nr | head -1 | awk '{print $1, $2}' &gt; thu-pham.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 21.3 Decimal division",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "printf",
+        "quoting",
+        "formatted output"
+      ],
+      "prerequisites": [
+        "lnx-21-3-may-cham-nong"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>awk 'BEGIN { printf \"%.2f\\n\", 250 / 8 }'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>awk 'BEGIN { printf \"%.2f\\n\", 250 / 8 }'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 21.3 Decimal division\n\nAnswer in the answer panel (no code needed).\n\n1. A program uses 250 percent CPU on an 8-core machine. What share of the whole machine is that?Một chương trình dùng 250 phần trăm CPU trên máy 8 nhân. Nó chiếm bao nhiêu phần trăm cả máy?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n31.25\n\nawk division retains the fraction. The format prints two decimal places.\n\nMỗi nhân tính là 100, nên cả máy 8 nhân là 800. 250 trên 800 là khoảng 31 phần trăm. Vì vậy con số trên 100 không có nghĩa là máy hỏng.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>31.25</pre><p>awk division retains the fraction. The format prints two decimal places.</p>",
+      "solutionExplanationHtmlVi": "<pre>31.25</pre><p>Mỗi nhân tính là 100, nên cả máy 8 nhân là 800. 250 trên 800 là khoảng 31 phần trăm. Vì vậy con số trên 100 không có nghĩa là máy hỏng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>A program uses 250 percent CPU on an 8-core machine. What share of the whole machine is that?</p><p style=\"opacity:.75;font-size:.92em\"><i>Một chương trình dùng 250 phần trăm CPU trên máy 8 nhân. Nó chiếm bao nhiêu phần trăm cả máy?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>2.50</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>12.50</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>31.25</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>250.00</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>awk division retains the fraction. The format prints two decimal places.</p><p><i>VI: Mỗi nhân tính là 100, nên cả máy 8 nhân là 800. 250 trên 800 là khoảng 31 phần trăm. Vì vậy con số trên 100 không có nghĩa là máy hỏng.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 21.3 Add up the child processes to see who eats RAM",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "head",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-21-3-may-cham-nong"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>May complains the laptop is out of RAM, yet no single program in the list looks big. The reason: one browser starts dozens of small processes, each using a little. May is waiting to hear what to close first.<br><br>The file <code>ps.txt</code> has three columns: PID, memory in use (in KB), and program name (<b>names may contain spaces</b>). The first line holds column names.<br><br>Add up memory per name and write the <b>top three</b> programs to <code>top3.txt</code>, largest first, as <code>MB process-count name</code>, where MB = KB / 1024 without decimals:</p><pre>512 4 Ten Chuong Trinh</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>May than máy hết RAM, nhưng trong danh sách thì không chương trình nào dùng quá nhiều. Lý do: một trình duyệt mở mấy chục tiến trình nhỏ, mỗi cái một ít. May đang chờ để biết nên tắt gì trước.<br><br>Tệp <code>ps.txt</code> có ba cột: PID, bộ nhớ đang dùng (tính bằng KB), và tên chương trình (<b>tên có thể có dấu cách</b>). Dòng đầu là tên cột.<br><br>Cộng bộ nhớ theo từng tên, rồi ghi vào <code>top3.txt</code> <b>ba chương trình</b> dùng nhiều nhất, lớn trước, dạng <code>MB số-tiến-trình tên</code>, MB = KB / 1024, bỏ phần lẻ:</p><pre>512 4 Ten Chuong Trinh</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Remove the first two fields without splitting the remaining name.|||Trong `awk`, mảng theo tên cộng dồn được: `kb[ten] += $2; so[ten]++`. In ra ở khối `END`.",
+        "Accumulate memory and process counts by name.|||Lấy tên có dấu cách bằng cách xoá hai cột đầu: `ten = $0; sub(/^ *[0-9]+ +[0-9]+ +/, \"\", ten)`. Cuối cùng `sort -k1,1nr | head -3`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-213-add-up-the-child-processes-to-see-w.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nawk 'BEGIN {\n  print \"  PID    RSS COMMAND\"\n  for (i = 1; i <= 24; i++) printf \"%5d %6d %s\\n\", 2000 + i, 90000 + i * 700, \"Trinh Duyet\"\n  printf \"%5d %6d %s\\n\", 310, 912000, \"may-ao\"\n  printf \"%5d %6d %s\\n\", 411, 640000, \"Soan Thao\"\n  for (i = 1; i <= 6; i++) printf \"%5d %6d %s\\n\", 3000 + i, 81000 + i * 100, \"Soan Thao Phu\"\n  printf \"%5d %6d %s\\n\", 412, 330000, \"Soan Thao\"\n  printf \"%5d %6d %s\\n\", 90, 310000, \"tim-kiem\"\n}' > ps.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-213-add-up-the-child-processes-to-see-w.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s top3.txt ]; then echo \"Chưa có tệp top3.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < top3.txt | awk '{$1 = $1; print}')\nif printf '%s\\n' \"$co\" | grep -qiE 'RSS|COMMAND'; then echo \"Dòng tên cột bị tính như một chương trình.\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$co\" | wc -l | tr -d ' ')\" != 3 ]; then echo \"top3.txt cần đúng 3 dòng.\"; exit 1; fi\na=$(printf '%s\\n' \"$co\" | sed -n 1p); b=$(printf '%s\\n' \"$co\" | sed -n 2p); c=$(printf '%s\\n' \"$co\" | sed -n 3p)\ncase $a in *\"Trinh Duyet\") ;; *) echo \"Dòng 1 chưa phải chương trình dùng nhiều nhất. Bạn đã cộng các tiến trình cùng tên chưa? Tên phải còn đủ chữ.\"; exit 1 ;; esac\nif [ \"$a\" != \"2314 24 Trinh Duyet\" ]; then echo \"Dòng 1 đúng chương trình, nhưng số MB hoặc số tiến trình chưa đúng.\"; exit 1; fi\ncase $b in *\"Soan Thao Phu\") echo \"\\\"Soan Thao\\\" và \\\"Soan Thao Phu\\\" là hai chương trình khác nhau, đừng gộp hay nhầm chúng.\"; exit 1 ;; esac\nif [ \"$b\" != \"947 2 Soan Thao\" ]; then echo \"Dòng 2 chưa đúng: xem lại tên, số MB và số tiến trình.\"; exit 1; fi\nif [ \"$c\" != \"890 1 may-ao\" ]; then echo \"Dòng 3 chưa đúng: xem lại tên, số MB và số tiến trình.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Cắt hai cột đầu để giữ trọn tên, rồi cộng dồn theo tên\nawk 'NR > 1 {\n  ten = $0; sub(/^ *[0-9]+ +[0-9]+ +/, \"\", ten)\n  kb[ten] += $2; so[ten]++\n}\nEND { for (t in kb) print int(kb[t] / 1024), so[t], t }' ps.txt | sort -k1,1nr | head -3 > top3.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Grouping accounts for multiple processes belonging to one application. The sum of resident sizes can count shared pages more than once.</p><pre>awk 'NR &gt; 1 {\n  ten = $0; sub(/^ *[0-9]+ +[0-9]+ +/, \"\", ten)\n  kb[ten] += $2; so[ten]++\n}\nEND { for (t in kb) print int(kb[t] / 1024), so[t], t }' ps.txt | sort -k1,1nr | head -3 &gt; top3.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>24 tiến trình nhỏ cộng lại hơn 2 GB, nhiều hơn cả máy ảo. Giờ May biết nên đóng bớt thẻ trình duyệt trước. Có một điều nên nhớ: các tiến trình cùng nhà dùng chung một phần bộ nhớ, nên tổng này hơi cao hơn thực tế, nhưng đủ để biết ai đứng đầu.</p><pre># Cắt hai cột đầu để giữ trọn tên, rồi cộng dồn theo tên\nawk 'NR &gt; 1 {\n  ten = $0; sub(/^ *[0-9]+ +[0-9]+ +/, \"\", ten)\n  kb[ten] += $2; so[ten]++\n}\nEND { for (t in kb) print int(kb[t] / 1024), so[t], t }' ps.txt | sort -k1,1nr | head -3 &gt; top3.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 21.3 Is the bottleneck CPU, RAM, or disk?",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "echo",
+        "awk"
+      ],
+      "prerequisites": [
+        "lnx-21-3-may-cham-nong"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Three machines in the lab are all called \"slow\". The person on duty asks you for <code>bai.sh</code> so nobody has to guess.<br><br><code>vmstat</code> prints one line of numbers per second. Each machine has a saved file such as <code>may-a.txt</code>. The columns you need (counting from the left): column 1 <code>r</code> is how many jobs wait for the CPU, column 7 <code>si</code> and column 8 <code>so</code> are how much data is swapped between RAM and disk, and column 16 <code>wa</code> is the percentage of time the CPU waits for the disk.<br><br><code>bash bai.sh may-a.txt 4</code> takes a file name and the <b>number of CPU cores</b>, and prints exactly one word. Average the number lines, <b>skipping the first one</b> (it is computed since boot), then check in this order:<br>1. average of <code>si + so</code> above <code>100</code>: <code>ram</code><br>2. average <code>wa</code> above <code>20</code>: <code>o-dia</code><br>3. average <code>r</code> above the number of cores: <code>cpu</code><br>4. otherwise: <code>binh thuong</code><br><br>If the file does not exist: write an error to stderr and exit with code <code>2</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Ba máy trong phòng tập cùng bị chê \"chậm\". Người trực nhờ bạn viết <code>bai.sh</code> để khỏi phải đoán.<br><br><code>vmstat</code> in mỗi giây một dòng số. Mỗi máy có một tệp lưu sẵn, ví dụ <code>may-a.txt</code>. Các cột cần dùng (đếm từ trái): cột 1 <code>r</code> là số việc đang chờ CPU, cột 7 <code>si</code> và cột 8 <code>so</code> là lượng dữ liệu phải tráo giữa RAM và ổ đĩa, cột 16 <code>wa</code> là phần trăm thời gian CPU ngồi chờ ổ đĩa.<br><br><code>bash bai.sh may-a.txt 4</code> nhận tên tệp và <b>số nhân CPU</b>, in ra đúng một chữ. Tính trung bình các dòng số, <b>bỏ dòng số đầu tiên</b> (nó tính từ lúc máy bật), rồi xét theo thứ tự:<br>1. trung bình <code>si + so</code> lớn hơn <code>100</code>: <code>ram</code><br>2. trung bình <code>wa</code> lớn hơn <code>20</code>: <code>o-dia</code><br>3. trung bình <code>r</code> lớn hơn số nhân CPU: <code>cpu</code><br>4. còn lại: <code>binh thuong</code><br><br>Không tìm thấy tệp: báo lỗi ra stderr, thoát mã <code>2</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Skip the first three lines.|||Hai dòng đầu tệp là chữ, dòng thứ ba là dòng số cần bỏ. Vậy bạn cần các dòng từ thứ tư: `awk 'NR > 3 { ... }'`.",
+        "Pass the core count into awk and calculate averages in END.|||Đưa số nhân vào awk bằng `-v nhan=\"$2\"`. Cộng dồn `r += $1; s += $7 + $8; w += $16; n++`, rồi ở `END` chia cho `n` và dùng `if ... else if ...`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-213-is-the-bottleneck-cpu-ram-or-disk.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ndau() { echo 'procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------'; echo ' r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu'; }\n{ dau; echo ' 1  0      0 811200  90100 4100200    0    0    40    22  900 1500  9  3 87  1  0  0'; echo '11  0      0 802100  90100 4100300    0    0     0    16 5200 9100 91  8  1  0  0  0'; echo ' 9  0      0 801900  90100 4100300    0    0     0     0 5100 8800 93  6  1  0  0  0'; echo '10  0      0 801700  90100 4100400    0    0     4     0 5000 8700 92  7  1  0  0  0'; } > may-a.txt\n{ dau; echo ' 2  1 204800  61200   1200 210400    3    5    60    40  700 1200  6  2 91  1  0  0'; echo ' 6  5 912300  48100   1100 190300 4200 6100  4300  6200 6100 9900 12 20 20 48  0  0'; echo ' 5  6 954100  47900   1100 188200 3900 5800  4000  5900 6000 9700 11 21 19 49  0  0'; } > may-b.txt\n{ dau; echo '14  0      0 911200  90100 5100200    0    0  9000    22  900 1500 80 19  1  0  0  0'; echo ' 1  3      0 902100  90100 5100300    0    0 41200   160 1200 2100  4  3 51 42  0  0'; echo ' 0  4      0 901900  90100 5100300    0    0 39800    90 1100 2000  3  3 50 44  0  0'; } > may-c.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-213-is-the-bottleneck-cpu-ram-or-disk.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s bai.sh ]; then echo \"Chưa có tệp bai.sh, hoặc tệp đang trống.\"; exit 1; fi\nthu() { ra=$(bash bai.sh \"$1\" \"$2\" 2>/dev/null); if [ \"$ra\" != \"$3\" ]; then echo \"$4 (với $2 nhân CPU): script trả lời [${ra:-không in gì}], chưa đúng.\"; exit 1; fi; }\nthu may-a.txt 4 cpu \"may-a.txt\"\nthu may-a.txt 16 \"binh thuong\" \"may-a.txt\"\nthu may-b.txt 4 ram \"may-b.txt\"\nthu may-c.txt 8 o-dia \"may-c.txt\"\ntrap 'rm -f \".kiem tam.txt\"' EXIT\ndong() { echo \"$1  0      0 811200  90100 4100200    $2    $3    40    22  900 1500  9  3 87  $4  0  0\"; }\n{ echo 'procs'; echo ' r  b'; dong 90 9000 9000 90; dong 2 0 0 20; dong 6 200 0 20; } > '.kiem tam.txt'\nthu '.kiem tam.txt' 4 \"binh thuong\" \"Bộ thử nằm đúng ở các mức giới hạn\"\n{ echo 'procs'; echo ' r  b'; dong 0 0 0 0; dong 2 0 0 21; dong 6 60 50 20; } > '.kiem tam.txt'\nthu '.kiem tam.txt' 3 o-dia \"Bộ thử chờ ổ đĩa 20.5 phần trăm\"\nbash bai.sh khong-co.txt 4 > /dev/null 2>&1; ma=$?\nif [ $ma != 2 ]; then echo \"Khi không tìm thấy tệp, script cần thoát mã 2, hiện là $ma.\"; exit 1; fi\nif [ -n \"$(bash bai.sh khong-co.txt 4 2>/dev/null)\" ]; then echo \"Khi không tìm thấy tệp, câu báo lỗi phải đi ra stderr.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# NR > 3 bỏ hai dòng tiêu đề và dòng số đầu tiên\ncat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nif [ ! -f \"$1\" ]; then echo \"Khong tim thay tep: $1\" >&2; exit 2; fi\nawk -v nhan=\"$2\" 'NR > 3 { r += $1; s += $7 + $8; w += $16; n++ }\nEND {\n  if (n == 0) { print \"binh thuong\"; exit }\n  if (s / n > 100) print \"ram\"\n  else if (w / n > 20) print \"o-dia\"\n  else if (r / n > nhan + 0) print \"cpu\"\n  else print \"binh thuong\"\n}' \"$1\"\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Recent swap traffic, I/O wait and runnable tasks provide different clues. The exercise applies its thresholds in priority order.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nif [ ! -f \"$1\" ]; then echo \"Khong tim thay tep: $1\" &gt;&amp;2; exit 2; fi\nawk -v nhan=\"$2\" 'NR &gt; 3 { r += $1; s += $7 + $8; w += $16; n++ }\nEND {\n  if (n == 0) { print \"binh thuong\"; exit }\n  if (s / n &gt; 100) print \"ram\"\n  else if (w / n &gt; 20) print \"o-dia\"\n  else if (r / n &gt; nhan + 0) print \"cpu\"\n  else print \"binh thuong\"\n}' \"$1\"\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>RAM được xét trước vì khi thiếu RAM, máy phải tráo dữ liệu ra ổ đĩa, nên cột <code>wa</code> cũng tăng theo. Nếu xét ổ đĩa trước, bạn sẽ mua ổ mới cho một chiếc máy thiếu RAM. Còn <code>may-a</code> chỉ là \"đang bận\": trên máy 16 nhân, cùng những con số đó lại hoàn toàn bình thường.</p><pre># NR &gt; 3 bỏ hai dòng tiêu đề và dòng số đầu tiên\ncat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nif [ ! -f \"$1\" ]; then echo \"Khong tim thay tep: $1\" &gt;&amp;2; exit 2; fi\nawk -v nhan=\"$2\" 'NR &gt; 3 { r += $1; s += $7 + $8; w += $16; n++ }\nEND {\n  if (n == 0) { print \"binh thuong\"; exit }\n  if (s / n &gt; 100) print \"ram\"\n  else if (w / n &gt; 20) print \"o-dia\"\n  else if (r / n &gt; nhan + 0) print \"cpu\"\n  else print \"binh thuong\"\n}' \"$1\"\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

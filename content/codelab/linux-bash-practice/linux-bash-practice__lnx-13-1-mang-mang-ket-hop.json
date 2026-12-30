@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-13-1-mang-mang-ket-hop",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-13-1-mang-mang-ket-hop"
+  },
+  "exercises": [
+    {
+      "title": "Linux 13.1 Sparse array indices",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "unset",
+        "printf",
+        "echo",
+        "parameter expansion"
+      ],
+      "prerequisites": [
+        "lnx-13-1-mang-mang-ket-hop"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>a=(web db cache)\nunset 'a[1]'\na+=(mail)\nfor ((i=0; i&lt;${#a[@]}; i++)); do printf '[%s]' \"${a[i]}\"; done\necho</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>a=(web db cache)\nunset 'a[1]'\na+=(mail)\nfor ((i=0; i&lt;${#a[@]}; i++)); do printf '[%s]' \"${a[i]}\"; done\necho</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 13.1 Sparse array indices\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below iterates over a sparse array with a C-style loop. What does it print?Đoạn lệnh sau duyệt một mảng thưa bằng vòng lặp kiểu C. Nó in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\n[web][][cache]\n\nDeleting index one leaves a hole. Appending uses the next index, while the loop stops at the element count and misses the last index.\n\n`unset 'a[1]'` tạo lỗ hổng ở chỉ số `1` (không dồn mảng lại), rồi `a+=(mail)` nối sau chỉ số lớn nhất là `2` nên `mail` nằm ở chỉ số `3`. Mảng chỉ có 3 phần tử (`${#a[@]}` = `3`) ở các chỉ số `0`, `2`, `3`. Vòng lặp `i=0, 1, 2` in `[web]`, `[]` (lỗ hổng ở chỉ số 1), `[cache]` và bỏ sót hoàn toàn `mail` ở chỉ số `3`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>[web][][cache]</pre><p>Deleting index one leaves a hole. Appending uses the next index, while the loop stops at the element count and misses the last index.</p>",
+      "solutionExplanationHtmlVi": "<pre>[web][][cache]</pre><p><code>unset 'a[1]'</code> tạo lỗ hổng ở chỉ số <code>1</code> (không dồn mảng lại), rồi <code>a+=(mail)</code> nối sau chỉ số lớn nhất là <code>2</code> nên <code>mail</code> nằm ở chỉ số <code>3</code>. Mảng chỉ có 3 phần tử (<code>${#a[@]}</code> = <code>3</code>) ở các chỉ số <code>0</code>, <code>2</code>, <code>3</code>. Vòng lặp <code>i=0, 1, 2</code> in <code>[web]</code>, <code>[]</code> (lỗ hổng ở chỉ số 1), <code>[cache]</code> và bỏ sót hoàn toàn <code>mail</code> ở chỉ số <code>3</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below iterates over a sparse array with a C-style loop. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau duyệt một mảng thưa bằng vòng lặp kiểu C. Nó in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>[web][][cache]</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>[web][cache][mail]</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>[web][][cache][mail]</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>[web][mail][cache]</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Deleting index one leaves a hole. Appending uses the next index, while the loop stops at the element count and misses the last index.</p><p><i>VI: <code>unset 'a[1]'</code> tạo lỗ hổng ở chỉ số <code>1</code> (không dồn mảng lại), rồi <code>a+=(mail)</code> nối sau chỉ số lớn nhất là <code>2</code> nên <code>mail</code> nằm ở chỉ số <code>3</code>. Mảng chỉ có 3 phần tử (<code>${#a[@]}</code> = <code>3</code>) ở các chỉ số <code>0</code>, <code>2</code>, <code>3</code>. Vòng lặp <code>i=0, 1, 2</code> in <code>[web]</code>, <code>[]</code> (lỗ hổng ở chỉ số 1), <code>[cache]</code> và bỏ sót hoàn toàn <code>mail</code> ở chỉ số <code>3</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 13.1 Read the first 3 orders with mapfile and save array state",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "redirection",
+        "arrays",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-13-1-mang-mang-ket-hop"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains <code>don-hang.csv</code> with a header row <code>ma,khach,tong</code> followed by 5 order rows.<br><br>Use <code>mapfile</code> (or <code>readarray</code>) to read the <b>first 3 order rows</b> after the header into an indexed array named <code>ds</code> (stripping the trailing newline from each element), then save the definition of <code>ds</code> into <code>ket-qua.txt</code> using <code>declare -p</code>.<br><br>Expected result:<br>- <code>ket-qua.txt</code> can be loaded back with <code>source ./ket-qua.txt</code> to restore the indexed array <code>ds</code> with 3 elements (indices <code>0 1 2</code>) and no trailing <code>\\n</code> in any element.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục hiện tại có sẵn tệp <code>don-hang.csv</code> gồm dòng tiêu đề <code>ma,khach,tong</code> và 5 dòng đơn hàng.<br><br>Hãy dùng <code>mapfile</code> (hoặc <code>readarray</code>) để đọc <b>3 dòng đơn hàng đầu tiên</b> sau dòng tiêu đề vào mảng chỉ số tên <code>ds</code> (nhớ bỏ ký tự xuống dòng ở cuối mỗi phần tử), rồi lưu định nghĩa mảng <code>ds</code> vào tệp <code>ket-qua.txt</code> bằng <code>declare -p</code>.<br><br>Yêu cầu kết quả:<br>- Tệp <code>ket-qua.txt</code> có thể nạp lại bằng <code>source ./ket-qua.txt</code> để khôi phục đúng mảng chỉ số <code>ds</code> gồm 3 phần tử (chỉ số <code>0 1 2</code>), không còn ký tự <code>\\n</code> ở cuối mỗi phần tử.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Skip the header with mapfile -s.|||Xem lại các cờ của `mapfile`: `-t` bỏ ký tự xuống dòng, `-s N` bỏ `N` dòng đầu, `-n N` đọc tối đa `N` dòng.",
+        "Limit the read to three records and redirect input directly.|||Đừng đẩy dữ liệu vào `mapfile` qua ống dẫn (`|`) vì `mapfile` sẽ chạy trong subshell. Hãy chuyển hướng bằng `< don-hang.csv`, rồi chạy `declare -p ds > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-131-read-the-first-3-orders-with-mapfil.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > don-hang.csv\nma,khach,tong\nDH01,Nguyen An,150000\nDH02,Tran Binh,320000\nDH03,Le Chi,95000\nDH04,Pham Dung,410000\nDH05,Hoang Em,200000\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-131-read-the-first-3-orders-with-mapfil.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nif ! (\n  set -e\n  source ./ket-qua.txt\n  declare -p ds >/dev/null 2>&1\n); then\n  echo \"Tệp ket-qua.txt không khôi phục được mảng ds hợp lệ bằng declare -p.\"\n  exit 1\nfi\n\nkq=$(\n  source ./ket-qua.txt\n  case \"$(declare -p ds 2>/dev/null)\" in\n    \"declare -a \"*) ;;\n    *) echo \"LOAI\"; exit 0 ;;\n  esac\n  if [ \"${#ds[@]}\" -ne 3 ]; then\n    echo \"SO_LUONG:${#ds[@]}\"\n    exit 0\n  fi\n  if [ \"${!ds[*]}\" != \"0 1 2\" ]; then\n    echo \"CHI_SO:${!ds[*]}\"\n    exit 0\n  fi\n  case \"${ds[0]}\" in\n    *$'\\n'*) echo \"CON_NL\"; exit 0 ;;\n  esac\n  if [ \"${ds[0]}\" != \"DH01,Nguyen An,150000\" ] || [ \"${ds[1]}\" != \"DH02,Tran Binh,320000\" ] || [ \"${ds[2]}\" != \"DH03,Le Chi,95000\" ]; then\n    echo \"NOI_DUNG\"\n    exit 0\n  fi\n  echo \"OK\"\n)\n\ncase \"$kq\" in\n  OK) exit 0 ;;\n  LOAI) echo \"Biến ds cần là mảng chỉ số (declare -a).\"; exit 1 ;;\n  SO_LUONG:0) echo \"Mảng ds đang rỗng (kiểm tra xem bạn có đẩy pipe vào mapfile không).\"; exit 1 ;;\n  SO_LUONG:*) echo \"Mảng ds cần có đúng 3 phần tử đầu sau dòng tiêu đề.\"; exit 1 ;;\n  CHI_SO:*) echo \"Chỉ số của mảng ds cần là 0 1 2.\"; exit 1 ;;\n  CON_NL) echo \"Phần tử trong mảng ds vẫn còn ký tự xuống dòng ở cuối (thiếu cờ -t).\"; exit 1 ;;\n  NOI_DUNG) echo \"Nội dung 3 phần tử trong mảng ds chưa khớp với 3 đơn hàng đầu sau dòng tiêu đề.\"; exit 1 ;;\n  *) echo \"Không đọc được kết quả kiểm tra mảng ds.\"; exit 1 ;;\nesac\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng mapfile -t (bỏ \\n), -s 1 (bỏ dòng tiêu đề), -n 3 (lấy 3 dòng) và lưu bằng declare -p\nmapfile -t -s 1 -n 3 ds < don-hang.csv\ndeclare -p ds > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The -t flag strips newlines. Reading through a pipeline would populate an array in a subshell.</p><pre>mapfile -t -s 1 -n 3 ds &lt; don-hang.csv\ndeclare -p ds &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>mapfile -t -s 1 -n 3 ds &lt; don-hang.csv</code> bỏ 1 dòng tiêu đề (<code>-s 1</code>), đọc tối đa 3 dòng (<code>-n 3</code>) và cắt bỏ <code>\\n</code> cuối mỗi dòng (<code>-t</code>), đọc trực tiếp qua chuyển hướng <code>&lt;</code> nên mảng <code>ds</code> tồn tại ngay trong shell hiện tại. <code>declare -p ds</code> xuất định nghĩa mảng ở dạng bash có thể <code>source</code> lại được. Lỗi hay gặp nhất là viết <code>cat don-hang.csv | mapfile ...</code> khiến <code>mapfile</code> chạy trong subshell và mất sạch mảng khi ống dẫn kết thúc, hoặc quên <code>-t</code> làm mỗi phần tử còn dính <code>\\n</code>.</p><pre># Dùng mapfile -t (bỏ \\n), -s 1 (bỏ dòng tiêu đề), -n 3 (lấy 3 dòng) và lưu bằng declare -p\nmapfile -t -s 1 -n 3 ds &lt; don-hang.csv\ndeclare -p ds &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.1 Names as array subscripts",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "parameter expansion",
+        "variables",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-13-1-mang-mang-ket-hop"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>p[web]=3000\np[api]=4000\necho \"n=${#p[@]} web=${p[web]} api=${p[api]}\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>p[web]=3000\np[api]=4000\necho \"n=${#p[@]} web=${p[web]} api=${p[api]}\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 13.1 Names as array subscripts\n\nAnswer in the answer panel (no code needed).\n\n1. When declare -A is forgotten while assigning string keys, what does the following snippet print?Khi quên declare -A mà vẫn gán khoá bằng chữ, đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nn=1 web=4000 api=4000\n\nWithout an associative declaration the subscripts are arithmetic expressions. Both unset names resolve to zero and share one element.\n\nKhông có `declare -A`, `p` là mảng chỉ số bình thường, và chỉ số bên trong `[]` được đánh giá như biểu thức số học. Hai biến `web` và `api` chưa được gán nên đều có giá trị `0`. Cả `p[web]=3000` lẫn `p[api]=4000` đều ghi vào `p[0]` (ghi đè thành `4000`), và mọi lần đọc cũng đọc từ `p[0]`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>n=1 web=4000 api=4000</pre><p>Without an associative declaration the subscripts are arithmetic expressions. Both unset names resolve to zero and share one element.</p>",
+      "solutionExplanationHtmlVi": "<pre>n=1 web=4000 api=4000</pre><p>Không có <code>declare -A</code>, <code>p</code> là mảng chỉ số bình thường, và chỉ số bên trong <code>[]</code> được đánh giá như biểu thức số học. Hai biến <code>web</code> và <code>api</code> chưa được gán nên đều có giá trị <code>0</code>. Cả <code>p[web]=3000</code> lẫn <code>p[api]=4000</code> đều ghi vào <code>p[0]</code> (ghi đè thành <code>4000</code>), và mọi lần đọc cũng đọc từ <code>p[0]</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>When <code>declare -A</code> is forgotten while assigning string keys, what does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Khi quên <code>declare -A</code> mà vẫn gán khoá bằng chữ, đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>n=1 web=4000 api=4000</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>n=1 web=3000 api=</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>n=2 web=3000 api=4000</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>n=0 web= api=</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Without an associative declaration the subscripts are arithmetic expressions. Both unset names resolve to zero and share one element.</p><p><i>VI: Không có <code>declare -A</code>, <code>p</code> là mảng chỉ số bình thường, và chỉ số bên trong <code>[]</code> được đánh giá như biểu thức số học. Hai biến <code>web</code> và <code>api</code> chưa được gán nên đều có giá trị <code>0</code>. Cả <code>p[web]=3000</code> lẫn <code>p[api]=4000</code> đều ghi vào <code>p[0]</code> (ghi đè thành <code>4000</code>), và mọi lần đọc cũng đọc từ <code>p[0]</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 13.1 Safely remove a sparse array element and re-index",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "source",
+        "unset",
+        "parameter expansion",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-13-1-mang-mang-ket-hop"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains:<br>- <code>nguon.sh</code>, which defines the service array <code>dv=(web db \"cache redis\" worker)</code> and the variable <code>dv1=\"giu-lai\"</code>.<br>- An empty file named <code>dv1</code> (do not delete this file).<br><br>Load <code>source ./nguon.sh</code> and perform these 3 operations on <code>dv</code>:<br>1. Remove the element at index <code>1</code> (<code>db</code>) <b>without</b> losing the variable <code>dv1</code>.<br>2. Append <code>mail</code> to the end of <code>dv</code>.<br>3. Re-index from <code>0</code> (closing the hole left by <code>unset</code>) while keeping <code>\"cache redis\"</code> as a single element.<br><br>Finally, save both <code>dv1</code> and <code>dv</code> to <code>ket-qua.sh</code> with <code>declare -p dv1 dv &gt; ket-qua.sh</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục hiện tại có sẵn:<br>- Tệp <code>nguon.sh</code> khai báo mảng dịch vụ <code>dv=(web db \"cache redis\" worker)</code> và biến <code>dv1=\"giu-lai\"</code>.<br>- Một tệp rỗng tên <code>dv1</code> (không được xoá tệp này).<br><br>Hãy nạp <code>source ./nguon.sh</code> rồi thực hiện đúng 3 thao tác trên mảng <code>dv</code>:<br>1. Xoá phần tử ở chỉ số <code>1</code> (<code>db</code>) mà <b>không</b> làm mất biến <code>dv1</code>.<br>2. Nối thêm phần tử <code>mail</code> vào cuối mảng <code>dv</code>.<br>3. Đánh lại chỉ số liên tục từ <code>0</code> (vá lỗ hổng sau <code>unset</code>) mà vẫn giữ nguyên chuỗi <code>\"cache redis\"</code> là một phần tử.<br><br>Cuối cùng, lưu cả <code>dv1</code> và <code>dv</code> vào tệp <code>ket-qua.sh</code> bằng <code>declare -p dv1 dv &gt; ket-qua.sh</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Quote the subscript when unsetting it.|||Luôn bọc dấu nháy quanh `unset 'dv[1]'` để shell không khai triển glob `dv[1]` thành tên tệp `dv1`.",
+        "Append mail and rebuild the array with quoted @.|||Nối phần tử bằng `dv+=(mail)` và đánh lại chỉ số từ `0` bằng `dv=(\"${dv[@]}\")` (nhớ có dấu nháy kép quanh `\"${dv[@]}\"`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-131-safely-remove-a-sparse-array-elemen.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > nguon.sh\ndv=(web db \"cache redis\" worker)\ndv1=\"giu-lai\"\nEOF\ntouch dv1\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-131-safely-remove-a-sparse-array-elemen.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f dv1 ]; then\n  echo \"Không được xoá tệp dv1 trong thư mục.\"\n  exit 1\nfi\nif [ ! -f ket-qua.sh ]; then\n  echo \"Chưa có tệp ket-qua.sh.\"\n  exit 1\nfi\nkq=$(\n  dv1=\"\"\n  unset dv\n  if ! source ./ket-qua.sh 2>/dev/null; then\n    echo \"SYNTAX\"\n    exit 0\n  fi\n  if [ \"$dv1\" != \"giu-lai\" ]; then\n    echo \"MAT_DV1\"\n    exit 0\n  fi\n  if [ \"${#dv[@]}\" -ne 4 ]; then\n    echo \"SO_LUONG:${#dv[@]}\"\n    exit 0\n  fi\n  if [ \"${!dv[*]}\" != \"0 1 2 3\" ]; then\n    echo \"CHI_SO\"\n    exit 0\n  fi\n  if [ \"${dv[0]}\" != \"web\" ] || [ \"${dv[1]}\" != \"cache redis\" ] || [ \"${dv[2]}\" != \"worker\" ] || [ \"${dv[3]}\" != \"mail\" ]; then\n    echo \"NOI_DUNG\"\n    exit 0\n  fi\n  echo \"OK\"\n)\ncase \"$kq\" in\n  OK) exit 0 ;;\n  SYNTAX) echo \"Không thể nạp (source) tệp ket-qua.sh.\"; exit 1 ;;\n  MAT_DV1) echo \"Biến dv1 bị mất hoặc bị đổi giá trị (kiểm tra dấu nháy khi gọi unset).\"; exit 1 ;;\n  SO_LUONG:*) echo \"Mảng dv cần có đúng 4 phần tử (kiểm tra xem chuỗi có dấu cách có bị tách đôi không).\"; exit 1 ;;\n  CHI_SO) echo \"Mảng dv vẫn còn lỗ hổng chỉ số, chưa được đánh lại liên tục từ 0.\"; exit 1 ;;\n  NOI_DUNG) echo \"Nội dung các phần tử trong mảng dv chưa đúng thứ tự hoặc chưa xoá đúng phần tử chỉ số 1.\"; exit 1 ;;\n  *) echo \"Kiểm tra tệp ket-qua.sh thất bại.\"; exit 1 ;;\nesac\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bọc nháy 'dv[1]' để tránh glob trùng tệp dv1, nối thêm mail rồi chép lại mảng có nháy kép để vá lỗ hổng\nsource ./nguon.sh\nunset 'dv[1]'\ndv+=(mail)\ndv=(\"${dv[@]}\")\ndeclare -p dv1 dv > ket-qua.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Removing an index leaves a hole. Reassignment packs the remaining elements into consecutive indices.</p><pre>source ./nguon.sh\nunset 'dv[1]'\ndv+=(mail)\ndv=(\"${dv[@]}\")\ndeclare -p dv1 dv &gt; ket-qua.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi không bọc nháy, <code>dv[1]</code> là mẫu glob khớp với tệp <code>dv1</code> trong thư mục, nên <code>unset dv[1]</code> trở thành <code>unset dv1</code> — xoá nhầm biến <code>dv1</code> và giữ nguyên <code>db</code> trong mảng. Sau khi <code>unset 'dv[1]'</code> và <code>dv+=(mail)</code>, mảng có chỉ số <code>0 2 3 4</code> (mảng thưa); phép gán <code>dv=(\"${dv[@]}\")</code> đánh lại chỉ số thành <code>0 1 2 3</code> và dấu nháy kép giữ nguyên <code>\"cache redis\"</code> thành một phần tử duy nhất.</p><pre># Bọc nháy 'dv[1]' để tránh glob trùng tệp dv1, nối thêm mail rồi chép lại mảng có nháy kép để vá lỗ hổng\nsource ./nguon.sh\nunset 'dv[1]'\ndv+=(mail)\ndv=(\"${dv[@]}\")\ndeclare -p dv1 dv &gt; ket-qua.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.1 An unquoted unset target",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "touch",
+        "unset",
+        "echo",
+        "parameter expansion"
+      ],
+      "prerequisites": [
+        "lnx-13-1-mang-mang-ket-hop"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>touch a1\na1=GIU\na=(web db api)\nunset a[1]\necho \"a1=[$a1] a=(${a[*]})\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>touch a1\na1=GIU\na=(web db api)\nunset a[1]\necho \"a1=[$a1] a=(${a[*]})\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 13.1 An unquoted unset target\n\nAnswer in the answer panel (no code needed).\n\n1. When a file named a1 exists in the current directory, what does unquoted unset a[1] print?Khi thư mục hiện tại có tệp a1, gọi unset a[1] không có dấu nháy sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\na1=[] a=(web db api)\n\nThe shell expands the unquoted pattern to a1. unset removes that variable instead of the intended array entry.\n\nVì `a[1]` không được bọc nháy, shell khai triển nó như một mẫu glob khớp với tên tệp `a1` đang có trong thư mục, biến lệnh thành `unset a1`. Kết quả là biến `a1` bị xoá (trở thành rỗng), còn mảng `a` vẫn nguyên vẹn `web db api`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>a1=[] a=(web db api)</pre><p>The shell expands the unquoted pattern to a1. unset removes that variable instead of the intended array entry.</p>",
+      "solutionExplanationHtmlVi": "<pre>a1=[] a=(web db api)</pre><p>Vì <code>a[1]</code> không được bọc nháy, shell khai triển nó như một mẫu glob khớp với tên tệp <code>a1</code> đang có trong thư mục, biến lệnh thành <code>unset a1</code>. Kết quả là biến <code>a1</code> bị xoá (trở thành rỗng), còn mảng <code>a</code> vẫn nguyên vẹn <code>web db api</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>When a file named <code>a1</code> exists in the current directory, what does unquoted <code>unset a[1]</code> print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Khi thư mục hiện tại có tệp <code>a1</code>, gọi <code>unset a[1]</code> không có dấu nháy sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>a1=[GIU] a=(web api)</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>a1=[GIU] a=(web db api)</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>a1=[] a=(web api)</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>a1=[] a=(web db api)</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The shell expands the unquoted pattern to a1. unset removes that variable instead of the intended array entry.</p><p><i>VI: Vì <code>a[1]</code> không được bọc nháy, shell khai triển nó như một mẫu glob khớp với tên tệp <code>a1</code> đang có trong thư mục, biến lệnh thành <code>unset a1</code>. Kết quả là biến <code>a1</code> bị xoá (trở thành rỗng), còn mảng <code>a</code> vẫn nguyên vẹn <code>web db api</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 13.1 Look up LabFlow configuration with an associative array",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-13-1-mang-mang-ket-hop"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> team stores settings in a <code>key=value</code> file (<code>env.conf</code> is provided), where:<br>- Blank lines and <code>#</code> comment lines must be skipped.<br>- Keys may contain spaces (e.g., <code>redis cache=6379</code>).<br>- Some keys exist with an intentionally empty value (e.g., <code>debug=</code>).<br>- The last line may <b>lack</b> a trailing newline <code>\\n</code>.<br><br>Write <code>bai.sh</code> accepting 1 or 2 arguments: <code>bash bai.sh &lt;config_file&gt; [key_name]</code>.<br>- If <code>&lt;config_file&gt;</code> is missing or unreadable: print an error to <code>stderr</code> and exit <code>2</code>.<br>- Load all <code>key=value</code> pairs into an associative array (<code>declare -A</code>).<br>- If the second argument (<code>key_name</code>) is provided:<br>  - Key does not exist: print <code>KHONG_CO</code> to <code>stdout</code> and exit <code>1</code>.<br>  - Key exists with an empty value: print <code>RONG</code> to <code>stdout</code> and exit <code>0</code>.<br>  - Key exists with a non-empty value: print its value to <code>stdout</code> and exit <code>0</code>.<br>- If no second argument is given:<br>  - Print all <code>key=value</code> pairs sorted alphabetically by key. If the file has no keys, print nothing and exit <code>0</code>.<br><br>Example output for <code>bash bai.sh env.conf</code>:</p><pre>api=4000\ndb=5432\ndebug=\nredis cache=6379\nweb=3000</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm <b>LabFlow</b> lưu cấu hình trong tệp dạng <code>khoa=gia_tri</code> (có sẵn tệp <code>env.conf</code>), trong đó:<br>- Có dòng trống và dòng chú thích bắt đầu bằng <code>#</code> (cần bỏ qua).<br>- Khoá có thể chứa dấu cách (ví dụ <code>redis cache=6379</code>).<br>- Một số khoá tồn tại nhưng cố tình để giá trị rỗng (ví dụ <code>debug=</code>).<br>- Dòng cuối cùng có thể <b>không</b> có ký tự xuống dòng <code>\\n</code>.<br><br>Hãy viết script <code>bai.sh</code> nhận 1 hoặc 2 tham số: <code>bash bai.sh &lt;tep_cau_hinh&gt; [ten_khoa]</code>.<br>- Nếu thiếu tham số <code>&lt;tep_cau_hinh&gt;</code> hoặc tệp không đọc được: in thông báo lỗi ra <code>stderr</code> và thoát mã <code>2</code>.<br>- Đọc toàn bộ cặp <code>khoa=gia_tri</code> vào một mảng kết hợp (<code>declare -A</code>).<br>- Nếu <b>có</b> tham số thứ 2 (<code>ten_khoa</code>):<br>  - Khoá không có trong tệp: in <code>KHONG_CO</code> ra <code>stdout</code> và thoát mã <code>1</code>.<br>  - Khoá có trong tệp nhưng giá trị rỗng: in <code>RONG</code> ra <code>stdout</code> và thoát mã <code>0</code>.<br>  - Khoá có trong tệp và có giá trị: in đúng giá trị đó ra <code>stdout</code> và thoát mã <code>0</code>.<br>- Nếu <b>không có</b> tham số thứ 2:<br>  - In toàn bộ các cặp theo định dạng <code>khoa=gia_tri</code>, sắp xếp tăng dần theo thứ tự bảng chữ cái của khoá. Nếu tệp không có khoá nào thì không in gì và thoát mã <code>0</code>.<br><br>Ví dụ khi chạy <code>bash bai.sh env.conf</code>:</p><pre>api=4000\ndb=5432\ndebug=\nredis cache=6379\nweb=3000</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use an associative array for configuration.|||Khai báo `declare -A cfg=()` trước khi gán. Đọc tệp bằng `while IFS='=' read -r k v || [[ -n \"$k\" ]]; do ...; done < \"$1\"` để không mất dòng cuối không có `\\n`.",
+        "Test key existence with -v and sort keys one line at a time.|||Dùng `[[ -v cfg[$2] ]]` để kiểm tra khoá có tồn tại hay không (khác với `[[ -n ... ]]`). Khi sắp xếp khoá có dấu cách, dùng `while IFS= read -r k; do ...; done < <(printf '%s\\n' \"${!cfg[@]}\" | sort)` thay vì `for k in $(...)`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-131-look-up-labflow-configuration-with-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\n{\n  printf '# cấu hình LabFlow\\n'\n  printf 'web=3000\\n'\n  printf '\\n'\n  printf 'api=4000\\n'\n  printf 'debug=\\n'\n  printf 'redis cache=6379\\n'\n  printf 'db=5432'\n} > env.conf\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-131-look-up-labflow-configuration-with-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\n\ntrap 'rm -rf .kiem_tmp' EXIT\nmkdir -p \".kiem_tmp/thu muc\"\n: > \".kiem_tmp/rong.conf\"\nprintf 'alpha=1\\nbeta=\\ngamma delta=3' > \".kiem_tmp/thu muc/cau hinh 2.conf\"\n\nrc=0\nbash ./bai.sh >/dev/null 2>&1 || rc=$?\nif [ \"$rc\" -ne 2 ]; then\n  echo \"Khi thiếu tham số tệp cấu hình, bai.sh cần thoát với mã 2 (nhận được $rc).\"\n  exit 1\nfi\n\nrc=0\nbash ./bai.sh khong-ton-tai.conf >/dev/null 2>&1 || rc=$?\nif [ \"$rc\" -ne 2 ]; then\n  echo \"Khi tệp cấu hình không tồn tại, bai.sh cần thoát với mã 2 (nhận được $rc).\"\n  exit 1\nfi\n\nout=$(bash ./bai.sh env.conf) || { echo \"Chạy bai.sh env.conf bị lỗi.\"; exit 1; }\nexpected=$(printf 'api=4000\\ndb=5432\\ndebug=\\nredis cache=6379\\nweb=3000')\nif [ \"$out\" != \"$expected\" ]; then\n  echo \"Danh sách liệt kê từ env.conf chưa đúng thứ tự, bị tách khoá có dấu cách hoặc mất dòng cuối không có ký tự xuống dòng.\"\n  exit 1\nfi\n\nout=$(bash ./bai.sh env.conf \"redis cache\") || { echo \"Tra khoá có dấu cách không thành công.\"; exit 1; }\nif [ \"$out\" != \"6379\" ]; then\n  echo \"Tra khoá có dấu cách trả về giá trị sai.\"\n  exit 1\nfi\n\nrc=0\nout=$(bash ./bai.sh env.conf debug) || rc=$?\nif [ \"$rc\" -ne 0 ] || [ \"$out\" != \"RONG\" ]; then\n  echo \"Với khoá có trong tệp nhưng giá trị rỗng, cần in RONG và thoát mã 0 (gợi ý: dùng [[ -v ... ]]).\"\n  exit 1\nfi\n\nrc=0\nout=$(bash ./bai.sh env.conf mail) || rc=$?\nif [ \"$rc\" -ne 1 ] || [ \"$out\" != \"KHONG_CO\" ]; then\n  echo \"Với khoá không có trong tệp, cần in KHONG_CO và thoát mã 1.\"\n  exit 1\nfi\n\nrc=0\nout=$(bash ./bai.sh \".kiem_tmp/rong.conf\") || rc=$?\nif [ \"$rc\" -ne 0 ] || [ -n \"$out\" ]; then\n  echo \"Với tệp cấu hình rỗng, cần không in gì và thoát mã 0.\"\n  exit 1\nfi\n\nout=$(bash ./bai.sh \".kiem_tmp/thu muc/cau hinh 2.conf\") || { echo \"Lỗi khi đọc tệp có dấu cách trong đường dẫn.\"; exit 1; }\nexpected2=$(printf 'alpha=1\\nbeta=\\ngamma delta=3')\nif [ \"$out\" != \"$expected2\" ]; then\n  echo \"Kết quả sai khi đọc tệp cấu hình thứ hai có dấu cách trong tên đường dẫn.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif (( $# < 1 )) || [[ ! -r \"$1\" ]]; then\n  echo \"Thiếu hoặc không đọc được tệp cấu hình.\" >&2\n  exit 2\nfi\n\ndeclare -A cfg=()\n# || [[ -n \"$k\" ]] giữ lại dòng cuối dù không có ký tự xuống dòng\nwhile IFS='=' read -r k v || [[ -n \"$k\" ]]; do\n  [[ -z \"$k\" || \"$k\" == \\#* ]] && continue\n  cfg[$k]=$v\ndone < \"$1\"\n\nif (( $# >= 2 )); then\n  # -v kiểm tra khoá có tồn tại không, phân biệt được khoá rỗng và khoá thiếu\n  if [[ ! -v cfg[$2] ]]; then\n    echo \"KHONG_CO\"\n    exit 1\n  elif [[ -z \"${cfg[$2]}\" ]]; then\n    echo \"RONG\"\n    exit 0\n  else\n    printf '%s\\n' \"${cfg[$2]}\"\n    exit 0\n  fi\nfi\n\n# Sắp xếp khoá qua process substitution để không tách khoá có dấu cách\nif (( ${#cfg[@]} > 0 )); then\n  while IFS= read -r k; do\n    printf '%s=%s\\n' \"$k\" \"${cfg[$k]}\"\n  done < <(printf '%s\\n' \"${!cfg[@]}\" | LC_ALL=C sort)\nfi\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An empty value can still belong to an existing key. Line-based reading preserves spaces.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif (( $# &lt; 1 )) || [[ ! -r \"$1\" ]]; then\n  echo \"Thiếu hoặc không đọc được tệp cấu hình.\" &gt;&amp;2\n  exit 2\nfi\n\ndeclare -A cfg=()\nwhile IFS='=' read -r k v || [[ -n \"$k\" ]]; do\n  [[ -z \"$k\" || \"$k\" == \\#* ]] &amp;&amp; continue\n  cfg[$k]=$v\ndone &lt; \"$1\"\n\nif (( $# &gt;= 2 )); then\n  # -v kiểm tra khoá có tồn tại không, phân biệt được khoá rỗng và khoá thiếu\n  if [[ ! -v cfg[$2] ]]; then\n    echo \"KHONG_CO\"\n    exit 1\n  elif [[ -z \"${cfg[$2]}\" ]]; then\n    echo \"RONG\"\n    exit 0\n  else\n    printf '%s\\n' \"${cfg[$2]}\"\n    exit 0\n  fi\nfi\n\nif (( ${#cfg[@]} &gt; 0 )); then\n  while IFS= read -r k; do\n    printf '%s=%s\\n' \"$k\" \"${cfg[$k]}\"\n  done &lt; &lt;(printf '%s\\n' \"${!cfg[@]}\" | LC_ALL=C sort)\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p><code>declare -A cfg=()</code> bắt buộc phải có; nếu quên, bash coi <code>cfg</code> là mảng chỉ số và mọi tên khoá chữ đều thành chỉ số <code>0</code>. <code>[[ -v cfg[$2] ]]</code> phân biệt đúng giữa khoá không tồn tại (<code>KHONG_CO</code>) và khoá tồn tại nhưng giá trị rỗng (<code>RONG</code>). Khi cần thứ tự cố định, đọc danh sách khoá đã <code>sort</code> qua <code>while IFS= read -r k ... &lt; &lt;(...)</code> giúp không làm gãy khoá có dấu cách như <code>redis cache</code>.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif (( $# &lt; 1 )) || [[ ! -r \"$1\" ]]; then\n  echo \"Thiếu hoặc không đọc được tệp cấu hình.\" &gt;&amp;2\n  exit 2\nfi\n\ndeclare -A cfg=()\n# || [[ -n \"$k\" ]] giữ lại dòng cuối dù không có ký tự xuống dòng\nwhile IFS='=' read -r k v || [[ -n \"$k\" ]]; do\n  [[ -z \"$k\" || \"$k\" == \\#* ]] &amp;&amp; continue\n  cfg[$k]=$v\ndone &lt; \"$1\"\n\nif (( $# &gt;= 2 )); then\n  # -v kiểm tra khoá có tồn tại không, phân biệt được khoá rỗng và khoá thiếu\n  if [[ ! -v cfg[$2] ]]; then\n    echo \"KHONG_CO\"\n    exit 1\n  elif [[ -z \"${cfg[$2]}\" ]]; then\n    echo \"RONG\"\n    exit 0\n  else\n    printf '%s\\n' \"${cfg[$2]}\"\n    exit 0\n  fi\nfi\n\n# Sắp xếp khoá qua process substitution để không tách khoá có dấu cách\nif (( ${#cfg[@]} &gt; 0 )); then\n  while IFS= read -r k; do\n    printf '%s=%s\\n' \"$k\" \"${cfg[$k]}\"\n  done &lt; &lt;(printf '%s\\n' \"${!cfg[@]}\" | LC_ALL=C sort)\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.1 Pass arrays into functions using namerefs and variable attributes",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "read",
+        "printf",
+        "sort"
+      ],
+      "prerequisites": [
+        "lnx-13-1-mang-mang-ket-hop"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An order-reporting tool needs a shared function library <code>ham.sh</code> (loaded via <code>source ./ham.sh</code>; a sample script <code>mau-chay.sh</code> is provided for testing).<br><br>Write <code>ham.sh</code> defining two functions:<br><br>1. <code>them_doanh_thu &lt;table_name&gt; &lt;product&gt; &lt;amount&gt;</code>:<br>   - Takes the <b>name</b> of the caller's associative array (<code>declare -A</code>) in <code>$1</code>, product name in <code>$2</code> (may contain uppercase letters and spaces), and integer amount in <code>$3</code>.<br>   - If fewer than 3 arguments are passed, return <code>1</code>.<br>   - Normalize the product name to lowercase (e.g., <code>local -l</code>) and add the amount to that key directly in the caller's associative array via a <code>local -n</code> nameref.<br><br>2. <code>loc_cao &lt;table_name&gt; &lt;threshold&gt; &lt;out_array_name&gt;</code>:<br>   - Takes the <b>name</b> of the associative array in <code>$1</code>, minimum integer threshold in <code>$2</code>, and <b>name</b> of the output indexed array in <code>$3</code>.<br>   - If fewer than 3 arguments are passed, return <code>1</code>.<br>   - Clear the output array, then append all keys whose value is <code>&gt;= threshold</code>, sorted alphabetically (preserving keys with spaces). If the input table is empty, leave the output array empty and return <code>0</code>.<br><br>Note: prefix nameref variables with <code>_</code> (e.g., <code>_bang</code>, <code>_ra</code>) to avoid circular name reference warnings when the caller names its arrays <code>bang</code> or <code>ra</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hệ thống tổng hợp đơn hàng cần một tệp thư viện hàm <code>ham.sh</code> (để các script khác nạp bằng <code>source ./ham.sh</code>; trong thư mục có sẵn tệp <code>mau-chay.sh</code> để bạn tự chạy thử).<br><br>Hãy viết <code>ham.sh</code> định nghĩa hai hàm:<br><br>1. <code>them_doanh_thu &lt;ten_bang&gt; &lt;san_pham&gt; &lt;so_tien&gt;</code>:<br>   - Nhận <b>tên</b> mảng kết hợp (<code>declare -A</code>) của người gọi ở <code>$1</code>, tên sản phẩm ở <code>$2</code> (có thể có chữ hoa và dấu cách), và số tiền nguyên ở <code>$3</code>.<br>   - Nếu ít hơn 3 tham số: trả về mã <code>1</code>.<br>   - Chuẩn hoá tên sản phẩm sang chữ thường (ví dụ bằng <code>local -l</code>), rồi cộng dồn số tiền vào đúng khoá đó trong mảng kết hợp của người gọi (dùng <code>local -n</code> nameref).<br><br>2. <code>loc_cao &lt;ten_bang&gt; &lt;nguong&gt; &lt;ten_mang_ra&gt;</code>:<br>   - Nhận <b>tên</b> mảng kết hợp ở <code>$1</code>, ngưỡng số nguyên tối thiểu ở <code>$2</code>, và <b>tên</b> mảng chỉ số kết quả ở <code>$3</code>.<br>   - Nếu ít hơn 3 tham số: trả về mã <code>1</code>.<br>   - Xoá sạch nội dung cũ của mảng kết quả, rồi ghi vào đó mọi khoá có giá trị <code>&gt;= nguong</code>, sắp xếp tăng dần theo thứ tự bảng chữ cái (giữ nguyên khoá có dấu cách). Nếu bảng đầu vào rỗng, mảng kết quả cũng rỗng và hàm trả về <code>0</code>.<br><br>Lưu ý: đặt tên các biến nameref có tiền tố <code>_</code> (ví dụ <code>_bang</code>, <code>_ra</code>) để tránh cảnh báo tham chiếu vòng (circular name reference) khi người gọi đặt tên mảng là <code>bang</code> hoặc <code>ra</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Bind the caller’s array with a nameref.|||Trong hàm, dùng `local -n _bang=$1`, `local -l _ten=$2`, `local -i _tien=$3` để vừa trỏ thẳng vào mảng của người gọi, vừa tự đổi chữ thường và tính số nguyên.",
+        "Check for an empty array before printing its keys.|||Trong `loc_cao`, sau khi đặt `_ra=()`, kiểm tra `(( ${#_bang[@]} == 0 )) && return 0` trước khi gọi `printf '%s\\n' \"${!_bang[@]}\"` để tránh sinh ra một dòng trống khi bảng rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-131-pass-arrays-into-functions-using-na.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > mau-chay.sh\n#!/usr/bin/env bash\nset -euo pipefail\nsource ./ham.sh\ndeclare -A doanh_thu=()\nthem_doanh_thu doanh_thu \"Ca Phe\" 30\nthem_doanh_thu doanh_thu \"ca phe\" 20\nthem_doanh_thu doanh_thu \"Tra Dao\" 45\nthem_doanh_thu doanh_thu \"Banh Mi\" 15\nds_cao=()\nloc_cao doanh_thu 40 ds_cao\nprintf '%s\\n' \"${ds_cao[@]}\"\nEOF\nchmod +x mau-chay.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-131-pass-arrays-into-functions-using-na.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ham.sh ]; then\n  echo \"Chưa có tệp ham.sh.\"\n  exit 1\nfi\n\nkq=$(\n  source ./ham.sh 2>/dev/null || { echo \"SYNTAX\"; exit 0; }\n  declare -F them_doanh_thu >/dev/null || { echo \"THIEU_THEM\"; exit 0; }\n  declare -F loc_cao >/dev/null || { echo \"THIEU_LOC\"; exit 0; }\n\n  declare -A bang=()\n  them_doanh_thu bang \"Ca Phe\" 30 || { echo \"LOI_THEM\"; exit 0; }\n  them_doanh_thu bang \"ca phe\" 20 || { echo \"LOI_THEM\"; exit 0; }\n  them_doanh_thu bang \"Tra Dao\" 45 || { echo \"LOI_THEM\"; exit 0; }\n  them_doanh_thu bang \"Banh Mi\" 15 || { echo \"LOI_THEM\"; exit 0; }\n\n  if [ \"${#bang[@]}\" -ne 3 ]; then\n    echo \"SO_KHOA:${#bang[@]}\"\n    exit 0\n  fi\n  if [ \"${bang[ca phe]:-}\" != \"50\" ] || [ \"${bang[tra dao]:-}\" != \"45\" ] || [ \"${bang[banh mi]:-}\" != \"15\" ]; then\n    echo \"GIA_TRI\"\n    exit 0\n  fi\n\n  ra=(cu1 cu2)\n  loc_cao bang 40 ra || { echo \"LOI_LOC\"; exit 0; }\n  if [ \"${#ra[@]}\" -ne 2 ] || [ \"${ra[0]}\" != \"ca phe\" ] || [ \"${ra[1]}\" != \"tra dao\" ]; then\n    echo \"LOC_SAI\"\n    exit 0\n  fi\n\n  declare -A rong=()\n  ket=(cu)\n  loc_cao rong 10 ket || { echo \"LOC_RONG\"; exit 0; }\n  if [ \"${#ket[@]}\" -ne 0 ]; then\n    echo \"RONG_KHONG_SACH\"\n    exit 0\n  fi\n\n  if them_doanh_thu bang \"x\" 2>/dev/null; then\n    echo \"THIEU_TS_THEM\"\n    exit 0\n  fi\n  if loc_cao bang 10 2>/dev/null; then\n    echo \"THIEU_TS_LOC\"\n    exit 0\n  fi\n\n  echo \"OK\"\n)\n\nerr=$(\n  {\n    source ./ham.sh\n    declare -A bang=()\n    them_doanh_thu bang \"Nuoc Cam\" 25\n    ra=()\n    loc_cao bang 20 ra\n  } 2>&1 >/dev/null\n)\nif [[ \"$err\" == *\"circular\"* ]]; then\n  echo \"Phát hiện cảnh báo tham chiếu vòng (circular name reference) — hãy đặt tên biến nameref có tiền tố _.\"\n  exit 1\nfi\n\ncase \"$kq\" in\n  OK) exit 0 ;;\n  SYNTAX) echo \"Không thể nạp tệp ham.sh (kiểm tra lỗi cú pháp).\"; exit 1 ;;\n  THIEU_THEM) echo \"Chưa định nghĩa hàm them_doanh_thu trong ham.sh.\"; exit 1 ;;\n  THIEU_LOC) echo \"Chưa định nghĩa hàm loc_cao trong ham.sh.\"; exit 1 ;;\n  LOI_THEM) echo \"Hàm them_doanh_thu trả về mã lỗi với dữ liệu hợp lệ.\"; exit 1 ;;\n  SO_KHOA:0) echo \"Mảng kết hợp của người gọi không được cập nhật (kiểm tra nameref local -n).\"; exit 1 ;;\n  SO_KHOA:*) echo \"Số khoá trong bảng doanh thu chưa đúng (kiểm tra chuẩn hoá chữ thường bằng local -l).\"; exit 1 ;;\n  GIA_TRI) echo \"Giá trị cộng dồn trong bảng doanh thu chưa chính xác.\"; exit 1 ;;\n  LOI_LOC) echo \"Hàm loc_cao trả về mã lỗi với dữ liệu hợp lệ.\"; exit 1 ;;\n  LOC_SAI) echo \"Kết quả của loc_cao chưa đúng thứ tự bảng chữ cái, bị tách dấu cách hoặc chưa xoá phần tử cũ.\"; exit 1 ;;\n  LOC_RONG|RONG_KHONG_SACH) echo \"Khi bảng đầu vào rỗng, loc_cao cần để mảng kết quả rỗng và trả về 0.\"; exit 1 ;;\n  THIEU_TS_THEM) echo \"Hàm them_doanh_thu cần trả về khác 0 khi thiếu tham số.\"; exit 1 ;;\n  THIEU_TS_LOC) echo \"Hàm loc_cao cần trả về khác 0 khi thiếu tham số.\"; exit 1 ;;\n  *) echo \"Kiểm tra ham.sh thất bại.\"; exit 1 ;;\nesac\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > ham.sh\n# Thư viện hàm dùng nameref (local -n) và thuộc tính biến (-l, -i)\n\nthem_doanh_thu() {\n  (( $# < 3 )) && return 1\n  local -n _bang=$1\n  local -l _ten=$2\n  local -i _tien=$3\n  local -i _cu=${_bang[$_ten]:-0}\n  _bang[$_ten]=$(( _cu + _tien ))\n}\n\nloc_cao() {\n  (( $# < 3 )) && return 1\n  local -n _bang=$1\n  local -i _nguong=$2\n  local -n _ra=$3\n  _ra=()\n  (( ${#_bang[@]} == 0 )) && return 0\n\n  local k\n  local -i _val\n  while IFS= read -r k; do\n    _val=${_bang[$k]}\n    if (( _val >= _nguong )); then\n      _ra+=(\"$k\")\n    fi\n  done < <(printf '%s\\n' \"${!_bang[@]}\" | LC_ALL=C sort)\n}\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A nameref updates the caller’s data. Lowercase and integer attributes normalize inputs. An empty printf argument list can create an unwanted blank line.</p><pre>cat &lt;&lt;'EOF' &gt; ham.sh\n\nthem_doanh_thu() {\n  (( $# &lt; 3 )) &amp;&amp; return 1\n  local -n _bang=$1\n  local -l _ten=$2\n  local -i _tien=$3\n  local -i _cu=${_bang[$_ten]:-0}\n  _bang[$_ten]=$(( _cu + _tien ))\n}\n\nloc_cao() {\n  (( $# &lt; 3 )) &amp;&amp; return 1\n  local -n _bang=$1\n  local -i _nguong=$2\n  local -n _ra=$3\n  _ra=()\n  (( ${#_bang[@]} == 0 )) &amp;&amp; return 0\n\n  local k\n  local -i _val\n  while IFS= read -r k; do\n    _val=${_bang[$k]}\n    if (( _val &gt;= _nguong )); then\n      _ra+=(\"$k\")\n    fi\n  done &lt; &lt;(printf '%s\\n' \"${!_bang[@]}\" | LC_ALL=C sort)\n}\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p><code>local -n _bang=$1</code> biến <code>_bang</code> thành tên gọi khác của mảng kết hợp ở nơi gọi, nên mọi thay đổi đi thẳng vào mảng gốc mà không cần biến toàn cục. <code>local -l</code> tự đổi mọi lần gán về chữ thường, giúp <code>\"Ca Phe\"</code> và <code>\"ca phe\"</code> gộp chung một khoá. Trong <code>loc_cao</code>, kiểm tra <code>${#_bang[@]} == 0</code> tránh việc <code>printf '%s\\n'</code> không có đối số vẫn in ra một dòng trắng, và đặt tiền tố <code>_</code> tránh lỗi tham chiếu vòng nếu người gọi cũng đặt tên mảng là <code>bang</code> hay <code>ra</code>.</p><pre>cat &lt;&lt;'EOF' &gt; ham.sh\n# Thư viện hàm dùng nameref (local -n) và thuộc tính biến (-l, -i)\n\nthem_doanh_thu() {\n  (( $# &lt; 3 )) &amp;&amp; return 1\n  local -n _bang=$1\n  local -l _ten=$2\n  local -i _tien=$3\n  local -i _cu=${_bang[$_ten]:-0}\n  _bang[$_ten]=$(( _cu + _tien ))\n}\n\nloc_cao() {\n  (( $# &lt; 3 )) &amp;&amp; return 1\n  local -n _bang=$1\n  local -i _nguong=$2\n  local -n _ra=$3\n  _ra=()\n  (( ${#_bang[@]} == 0 )) &amp;&amp; return 0\n\n  local k\n  local -i _val\n  while IFS= read -r k; do\n    _val=${_bang[$k]}\n    if (( _val &gt;= _nguong )); then\n      _ra+=(\"$k\")\n    fi\n  done &lt; &lt;(printf '%s\\n' \"${!_bang[@]}\" | LC_ALL=C sort)\n}\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.1 Find the top 3 web server client IPs with awk",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-13-1-mang-mang-ket-hop"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The web server has an access log <code>access.log</code> (the first column on each line is the client IP). Lesson 13.1 showed that looping over large logs with <code>while read</code> + <code>declare -A</code> in bash is roughly 30× slower than <code>awk</code> — bulk counting belongs in <code>awk</code>.<br><br>Write <code>bai.sh</code> taking a log file path as <code>$1</code>:<br>- If the argument is missing or the file is unreadable: print an error to <code>stderr</code> and exit <code>1</code>.<br>- Use <code>awk</code> to count hits per IP (skipping blank lines), then print <b>at most the top 3 IPs</b>.<br>- Output format per line: <code>&lt;count&gt; &lt;ip&gt;</code> (separated by a single space).<br>- Ordering: descending by numeric <code>&lt;count&gt;</code>; break ties ascending by <code>&lt;ip&gt;</code>.<br>- If the log file is empty: print nothing to <code>stdout</code> and exit <code>0</code>.<br><br>Example format for <code>access.log</code>:</p><pre>12 10.0.1.20\n10 10.0.2.5\n9 10.0.9.9</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ web có tệp log truy cập <code>access.log</code> (cột đầu tiên trên mỗi dòng là địa chỉ IP). Trong Bài 13.1, ta đã thấy dùng vòng lặp <code>while read</code> kết hợp <code>declare -A</code> trong bash trên log lớn chậm hơn <code>awk</code> khoảng 30 lần — việc đếm dữ liệu hàng loạt nên giao cho <code>awk</code>.<br><br>Hãy viết script <code>bai.sh</code> nhận đường dẫn tệp log làm tham số <code>$1</code>:<br>- Nếu thiếu tham số hoặc tệp không đọc được: in thông báo lỗi ra <code>stderr</code> và thoát mã <code>1</code>.<br>- Dùng <code>awk</code> đếm số lượt truy cập của từng IP (bỏ qua dòng trống), sau đó in ra <b>tối đa 3 IP có số lượt nhiều nhất</b>.<br>- Định dạng mỗi dòng: <code>&lt;so_luot&gt; &lt;ip&gt;</code> (cách nhau đúng một dấu cách).<br>- Thứ tự: giảm dần theo <code>&lt;so_luot&gt;</code>; nếu cùng số lượt thì sắp xếp tăng dần theo chuỗi <code>&lt;ip&gt;</code>.<br>- Nếu tệp log rỗng: không in gì ra <code>stdout</code> và thoát mã <code>0</code>.<br><br>Ví dụ định dạng kết quả với <code>access.log</code>:</p><pre>12 10.0.1.20\n10 10.0.2.5\n9 10.0.9.9</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Count addresses in one awk pass.|||Trong `awk`, mảng kết hợp hoạt động ngay mà không cần khai báo trước: `awk 'NF > 0 { d[$1]++ } END { for (ip in d) print d[ip], ip }' \"$1\"`.",
+        "Sort by descending count and then ascending address.|||Để sắp xếp cột 1 giảm dần theo **số** và cột 2 tăng dần theo chữ khi bằng nhau, dùng `LC_ALL=C sort -k1,1nr -k2,2 | head -n 3`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-131-find-the-top-3-web-server-client-ip.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > access.log\n10.0.1.20 - - [28/Dec/2026:08:00:01 +0700] \"GET / HTTP/1.1\" 200 512\n10.0.1.20 - - [28/Dec/2026:08:00:02 +0700] \"GET /api HTTP/1.1\" 200 128\n10.0.1.20 - - [28/Dec/2026:08:00:03 +0700] \"GET /api HTTP/1.1\" 200 128\n10.0.1.20 - - [28/Dec/2026:08:00:04 +0700] \"GET /api HTTP/1.1\" 200 128\n10.0.1.20 - - [28/Dec/2026:08:00:05 +0700] \"GET /api HTTP/1.1\" 200 128\n10.0.1.20 - - [28/Dec/2026:08:00:06 +0700] \"GET /api HTTP/1.1\" 200 128\n10.0.1.20 - - [28/Dec/2026:08:00:07 +0700] \"GET /api HTTP/1.1\" 200 128\n10.0.1.20 - - [28/Dec/2026:08:00:08 +0700] \"GET /api HTTP/1.1\" 200 128\n10.0.1.20 - - [28/Dec/2026:08:00:09 +0700] \"GET /api HTTP/1.1\" 200 128\n10.0.1.20 - - [28/Dec/2026:08:00:10 +0700] \"GET /api HTTP/1.1\" 200 128\n10.0.1.20 - - [28/Dec/2026:08:00:11 +0700] \"GET /api HTTP/1.1\" 200 128\n10.0.1.20 - - [28/Dec/2026:08:00:12 +0700] \"GET /api HTTP/1.1\" 200 128\n10.0.2.5 - - [28/Dec/2026:08:00:13 +0700] \"GET /login HTTP/1.1\" 200 256\n10.0.2.5 - - [28/Dec/2026:08:00:14 +0700] \"GET /login HTTP/1.1\" 200 256\n10.0.2.5 - - [28/Dec/2026:08:00:15 +0700] \"GET /login HTTP/1.1\" 200 256\n10.0.2.5 - - [28/Dec/2026:08:00:16 +0700] \"GET /login HTTP/1.1\" 200 256\n10.0.2.5 - - [28/Dec/2026:08:00:17 +0700] \"GET /login HTTP/1.1\" 200 256\n10.0.2.5 - - [28/Dec/2026:08:00:18 +0700] \"GET /login HTTP/1.1\" 200 256\n10.0.2.5 - - [28/Dec/2026:08:00:19 +0700] \"GET /login HTTP/1.1\" 200 256\n10.0.2.5 - - [28/Dec/2026:08:00:20 +0700] \"GET /login HTTP/1.1\" 200 256\n10.0.2.5 - - [28/Dec/2026:08:00:21 +0700] \"GET /login HTTP/1.1\" 200 256\n10.0.2.5 - - [28/Dec/2026:08:00:22 +0700] \"GET /login HTTP/1.1\" 200 256\n10.0.9.9 - - [28/Dec/2026:08:00:23 +0700] \"GET /img.png HTTP/1.1\" 200 900\n10.0.9.9 - - [28/Dec/2026:08:00:24 +0700] \"GET /img.png HTTP/1.1\" 200 900\n10.0.9.9 - - [28/Dec/2026:08:00:25 +0700] \"GET /img.png HTTP/1.1\" 200 900\n10.0.9.9 - - [28/Dec/2026:08:00:26 +0700] \"GET /img.png HTTP/1.1\" 200 900\n10.0.9.9 - - [28/Dec/2026:08:00:27 +0700] \"GET /img.png HTTP/1.1\" 200 900\n10.0.9.9 - - [28/Dec/2026:08:00:28 +0700] \"GET /img.png HTTP/1.1\" 200 900\n10.0.9.9 - - [28/Dec/2026:08:00:29 +0700] \"GET /img.png HTTP/1.1\" 200 900\n10.0.9.9 - - [28/Dec/2026:08:00:30 +0700] \"GET /img.png HTTP/1.1\" 200 900\n10.0.9.9 - - [28/Dec/2026:08:00:31 +0700] \"GET /img.png HTTP/1.1\" 200 900\n10.0.3.1 - - [28/Dec/2026:08:00:32 +0700] \"GET /health HTTP/1.1\" 200 10\n10.0.3.1 - - [28/Dec/2026:08:00:33 +0700] \"GET /health HTTP/1.1\" 200 10\n10.0.4.7 - - [28/Dec/2026:08:00:34 +0700] \"GET /health HTTP/1.1\" 200 10\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-131-find-the-top-3-web-server-client-ip.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\n\ntrap 'rm -rf .kiem_tmp' EXIT\nmkdir -p \".kiem_tmp/log web\"\n: > \".kiem_tmp/log web/rong.log\"\ncat <<'EOF' > \".kiem_tmp/log web/tie break.log\"\n192.168.1.9 - - [28/Dec/2026:09:00:01 +0700] \"GET / HTTP/1.1\" 200 10\n192.168.1.2 - - [28/Dec/2026:09:00:02 +0700] \"GET / HTTP/1.1\" 200 10\n192.168.1.2 - - [28/Dec/2026:09:00:03 +0700] \"GET / HTTP/1.1\" 200 10\n192.168.1.9 - - [28/Dec/2026:09:00:04 +0700] \"GET / HTTP/1.1\" 200 10\n192.168.1.1 - - [28/Dec/2026:09:00:05 +0700] \"GET / HTTP/1.1\" 200 10\n192.168.1.1 - - [28/Dec/2026:09:00:06 +0700] \"GET / HTTP/1.1\" 200 10\n192.168.1.5 - - [28/Dec/2026:09:00:07 +0700] \"GET / HTTP/1.1\" 200 10\nEOF\n\nif bash ./bai.sh >/dev/null 2>&1; then\n  echo \"Khi thiếu tham số tệp log, bai.sh cần thoát khác 0.\"\n  exit 1\nfi\n\nif bash ./bai.sh khong-ton-tai.log >/dev/null 2>&1; then\n  echo \"Khi tệp log không tồn tại, bai.sh cần thoát khác 0.\"\n  exit 1\nfi\n\nout=$(bash ./bai.sh access.log) || { echo \"Chạy bai.sh access.log bị lỗi.\"; exit 1; }\nexpected=$(printf '12 10.0.1.20\\n10 10.0.2.5\\n9 10.0.9.9')\nif [ \"$out\" != \"$expected\" ]; then\n  echo \"Top 3 IP từ access.log chưa đúng định dạng '<so_luot> <ip>' hoặc chưa sắp xếp giảm dần theo số (dùng -k1,1nr).\"\n  exit 1\nfi\n\nout2=$(bash ./bai.sh \".kiem_tmp/log web/tie break.log\") || { echo \"Lỗi khi đọc tệp log có dấu cách trong đường dẫn.\"; exit 1; }\nexpected2=$(printf '2 192.168.1.1\\n2 192.168.1.2\\n2 192.168.1.9')\nif [ \"$out2\" != \"$expected2\" ]; then\n  echo \"Chưa xử lý đúng tên tệp có dấu cách hoặc quy tắc xếp tăng dần theo IP khi số lượt bằng nhau.\"\n  exit 1\nfi\n\nout3=$(bash ./bai.sh \".kiem_tmp/log web/rong.log\") || { echo \"Lỗi khi chạy với tệp log rỗng.\"; exit 1; }\nif [ -n \"$out3\" ]; then\n  echo \"Với tệp log rỗng, bai.sh cần không in gì ra stdout.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -eu\n\nif [ $# -lt 1 ] || [ ! -r \"$1\" ]; then\n  echo \"Thiếu hoặc không đọc được tệp log.\" >&2\n  exit 1\nfi\n\n# Dùng mảng kết hợp trong awk (chạy bằng C, nhanh hơn nhiều so với vòng lặp bash)\nawk 'NF > 0 { d[$1]++ } END { for (ip in d) print d[ip], ip }' \"$1\" \\\n  | LC_ALL=C sort -k1,1nr -k2,2 \\\n  | head -n 3\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Associative counters group records efficiently. The second key makes ties deterministic.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -eu\n\nif [ $# -lt 1 ] || [ ! -r \"$1\" ]; then\n  echo \"Thiếu hoặc không đọc được tệp log.\" &gt;&amp;2\n  exit 1\nfi\n\nawk 'NF &gt; 0 { d[$1]++ } END { for (ip in d) print d[ip], ip }' \"$1\" \\\n  | LC_ALL=C sort -k1,1nr -k2,2 \\\n  | head -n 3\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p><code>awk</code> cũng dùng mảng kết hợp (<code>d[$1]++</code>), nhưng chạy vòng lặp trong mã C biên dịch nên xử lý log lớn nhanh hơn bash rất nhiều và hoạt động giống nhau trên cả Mac lẫn Linux. Khi sắp xếp kết quả, <code>-k1,1nr</code> ép cột 1 xếp giảm dần theo <b>số</b> (tránh lỗi <code>\"9\"</code> đứng trên <code>\"12\"</code> của <code>sort -r</code>), còn <code>-k2,2</code> đảm bảo IP cùng số lượt xếp tăng dần ổn định.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -eu\n\nif [ $# -lt 1 ] || [ ! -r \"$1\" ]; then\n  echo \"Thiếu hoặc không đọc được tệp log.\" &gt;&amp;2\n  exit 1\nfi\n\n# Dùng mảng kết hợp trong awk (chạy bằng C, nhanh hơn nhiều so với vòng lặp bash)\nawk 'NF &gt; 0 { d[$1]++ } END { for (ip in d) print d[ip], ip }' \"$1\" \\\n  | LC_ALL=C sort -k1,1nr -k2,2 \\\n  | head -n 3\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.1 Integer attributes",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "echo",
+        "variables",
+        "quoting",
+        "arrays"
+      ],
+      "prerequisites": [
+        "lnx-13-1-mang-mang-ket-hop"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>declare -i n=5\nn+=3\ndeclare -i k=\"abc\"\ns=5; s+=3\necho \"n=$n k=$k s=$s\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>declare -i n=5\nn+=3\ndeclare -i k=\"abc\"\ns=5; s+=3\necho \"n=$n k=$k s=$s\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 13.1 Integer attributes\n\nAnswer in the answer panel (no code needed).\n\n1. How does the integer attribute declare -i affect += and non-numeric strings? What does the snippet print?Thuộc tính số nguyên declare -i ảnh hưởng thế nào đến phép += và chuỗi không phải số? Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nn=8 k=0 s=53\n\nInteger attributes cause arithmetic evaluation. The undefined name evaluates to zero, while ordinary string addition appends text.\n\nVới biến có thuộc tính `-i`, `n+=3` là phép cộng số học (`5 + 3 = 8`), còn gán `k=\"abc\"` đánh giá `\"abc\"` như tên biến trong ngữ cảnh số học — vì biến `abc` chưa được đặt nên ra `0`. Với biến thường `s` không có `-i`, `s+=3` là phép nối chuỗi nên ra `53`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>n=8 k=0 s=53</pre><p>Integer attributes cause arithmetic evaluation. The undefined name evaluates to zero, while ordinary string addition appends text.</p>",
+      "solutionExplanationHtmlVi": "<pre>n=8 k=0 s=53</pre><p>Với biến có thuộc tính <code>-i</code>, <code>n+=3</code> là phép cộng số học (<code>5 + 3 = 8</code>), còn gán <code>k=\"abc\"</code> đánh giá <code>\"abc\"</code> như tên biến trong ngữ cảnh số học — vì biến <code>abc</code> chưa được đặt nên ra <code>0</code>. Với biến thường <code>s</code> không có <code>-i</code>, <code>s+=3</code> là phép nối chuỗi nên ra <code>53</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>How does the integer attribute <code>declare -i</code> affect <code>+=</code> and non-numeric strings? What does the snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Thuộc tính số nguyên <code>declare -i</code> ảnh hưởng thế nào đến phép <code>+=</code> và chuỗi không phải số? Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>n=8 k=0 s=53</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>n=8 k=abc s=8</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>n=53 k=abc s=53</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>n=8 k= s=53</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Integer attributes cause arithmetic evaluation. The undefined name evaluates to zero, while ordinary string addition appends text.</p><p><i>VI: Với biến có thuộc tính <code>-i</code>, <code>n+=3</code> là phép cộng số học (<code>5 + 3 = 8</code>), còn gán <code>k=\"abc\"</code> đánh giá <code>\"abc\"</code> như tên biến trong ngữ cảnh số học — vì biến <code>abc</code> chưa được đặt nên ra <code>0</code>. Với biến thường <code>s</code> không có <code>-i</code>, <code>s+=3</code> là phép nối chuỗi nên ra <code>53</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 13.1 Pre-deploy port conflict checker for LabFlow",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-13-1-mang-mang-ket-hop"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Before each <b>LabFlow</b> deployment, services declare their ports across multiple <code>*.conf</code> files inside a directory (<code>services.d/</code> is provided, including a filename with a space <code>02-nhom phu.conf</code> and a last line without <code>\\n</code>). Each valid line has the form <code>service_name=port</code>; skip blank lines and <code>#</code> comments.<br><br>Write <code>bai.sh</code> accepting 1 argument (the config directory path):<br>1. If the argument is missing or is not an existing directory: print an error to <code>stderr</code> and exit <code>2</code>.<br>2. Load all top-level <code>*.conf</code> files in sorted filename order (hint: <code>find \"$dir\" -maxdepth 1 -type f -name '*.conf' -print0 | LC_ALL=C sort -z</code> with <code>mapfile -d '' -t</code> to handle spaces safely). If there are no <code>*.conf</code> files, print <code>TONG 0</code> to <code>stdout</code> and exit <code>0</code>.<br>3. Read every file (including a last line without <code>\\n</code>) using associative arrays (<code>declare -A</code>):<br>   - If the <b>service name</b> was already seen: print <code>TRUNG_DICH_VU &lt;name&gt;</code> to <code>stderr</code>, keep the original port (do <b>not</b> overwrite), and record an error.<br>   - Else if the <b>port</b> is already taken by another service: print <code>TRUNG_CONG &lt;port&gt; &lt;old_service&gt; &lt;new_service&gt;</code> to <code>stderr</code>, still store the new service in the table, and record an error.<br>4. After processing all files:<br>   - Print every service to <code>stdout</code> sorted alphabetically by service name, one per line: <code>&lt;service_name&gt; &lt;port&gt;</code>.<br>   - Print <code>TONG &lt;count&gt;</code> as the final line of <code>stdout</code>.<br>5. Exit code: <code>0</code> if there were no conflicts, <code>1</code> if any <code>TRUNG_DICH_VU</code> or <code>TRUNG_CONG</code> occurred.<br><br>Example for <code>services.d</code>:<br>- <code>stdout</code>:</p><pre>admin 3000\napi 4000\ndb 5432\nredis 6379\nweb 3000\nTONG 5</pre><p>- <code>stderr</code>:</p><pre>TRUNG_CONG 3000 web admin\nTRUNG_DICH_VU api</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trước mỗi lần deploy <b>LabFlow</b>, các dịch vụ khai báo cổng trong nhiều tệp <code>*.conf</code> nằm trong một thư mục (có sẵn thư mục <code>services.d/</code>, trong đó có tên tệp chứa dấu cách như <code>02-nhom phu.conf</code> và dòng cuối không có <code>\\n</code>). Mỗi dòng hợp lệ có dạng <code>ten_dich_vu=so_cong</code>, bỏ qua dòng trống và dòng chú thích bắt đầu bằng <code>#</code>.<br><br>Hãy viết script <code>bai.sh</code> nhận 1 tham số là đường dẫn thư mục cấu hình:<br>1. Nếu thiếu tham số hoặc tham số không phải thư mục tồn tại: in lỗi ra <code>stderr</code> và thoát mã <code>2</code>.<br>2. Đọc các tệp <code>*.conf</code> ở cấp 1 của thư mục đó theo thứ tự tên tệp tăng dần (gợi ý: <code>find \"$dir\" -maxdepth 1 -type f -name '*.conf' -print0 | LC_ALL=C sort -z</code> kết hợp <code>mapfile -d '' -t</code> để an toàn với dấu cách). Nếu không có tệp <code>*.conf</code> nào: in <code>TONG 0</code> ra <code>stdout</code> và thoát mã <code>0</code>.<br>3. Duyệt từng tệp (kể cả dòng cuối không có <code>\\n</code>) và dùng mảng kết hợp (<code>declare -A</code>) theo dõi:<br>   - Nếu <b>tên dịch vụ</b> đã xuất hiện trước đó: in ra <code>stderr</code> dòng <code>TRUNG_DICH_VU &lt;ten&gt;</code>, <b>không</b> ghi đè cổng cũ và đánh dấu có lỗi.<br>   - Nếu dịch vụ chưa trùng tên nhưng <b>cổng</b> đó đã thuộc về một dịch vụ khác: in ra <code>stderr</code> dòng <code>TRUNG_CONG &lt;so_cong&gt; &lt;dich_vu_cu&gt; &lt;dich_vu_moi&gt;</code>, vẫn ghi nhận dịch vụ mới vào bảng để in báo cáo và đánh dấu có lỗi.<br>4. Sau khi đọc hết các tệp:<br>   - In ra <code>stdout</code> danh sách dịch vụ theo thứ tự bảng chữ cái của tên dịch vụ, mỗi dòng: <code>&lt;ten_dich_vu&gt; &lt;so_cong&gt;</code>.<br>   - Dòng cuối cùng của <code>stdout</code> in: <code>TONG &lt;so_dich_vu&gt;</code>.<br>5. Mã thoát: <code>0</code> nếu không có lỗi trùng nào, <code>1</code> nếu có ít nhất một lỗi <code>TRUNG_DICH_VU</code> hoặc <code>TRUNG_CONG</code>.<br><br>Ví dụ với <code>services.d</code>:<br>- <code>stdout</code>:</p><pre>admin 3000\napi 4000\ndb 5432\nredis 6379\nweb 3000\nTONG 5</pre><p>- <code>stderr</code>:</p><pre>TRUNG_CONG 3000 web admin\nTRUNG_DICH_VU api</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Track names and ports in separate maps.|||Đưa danh sách tệp vào `mapfile -d '' -t tep_ds < <(find \"$1\" -maxdepth 1 -type f -name '*.conf' -print0 | LC_ALL=C sort -z)` — tuyệt đối không dùng dấu `|` trước `mapfile`.",
+        "Use existence checks and maintain an error flag.|||Dùng hai mảng kết hợp `declare -A cong=() ai_dung=()`, kiểm tra tồn tại bằng `[[ -v cong[$ten] ]]` và `[[ -v ai_dung[$so] ]]`, cùng `declare -i co_loi=0` để lưu trạng thái thoát."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-131-pre-deploy-port-conflict-checker-fo.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p services.d\ncat <<'EOF' > \"services.d/01-core.conf\"\n# dịch vụ lõi LabFlow\nweb=3000\napi=4000\n\ndb=5432\nEOF\n{\n  printf '# dịch vụ bổ sung\\n'\n  printf 'admin=3000\\n'\n  printf 'api=4001\\n'\n  printf 'redis=6379'\n} > \"services.d/02-nhom phu.conf\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-131-pre-deploy-port-conflict-checker-fo.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\n\ntrap 'rm -rf .kiem_tmp' EXIT\nmkdir -p \".kiem_tmp/cau hinh sach\" \".kiem_tmp/thu muc rong\"\ncat <<'EOF' > \".kiem_tmp/cau hinh sach/01-main.conf\"\nweb=3000\napi=4000\nEOF\nprintf 'redis=6379' > \".kiem_tmp/cau hinh sach/02-cache phu.conf\"\n\nrc=0\nbash ./bai.sh >/dev/null 2>&1 || rc=$?\nif [ \"$rc\" -ne 2 ]; then\n  echo \"Khi thiếu tham số thư mục, bai.sh cần thoát với mã 2 (nhận được $rc).\"\n  exit 1\nfi\n\nrc=0\nbash ./bai.sh khong-ton-tai-dir >/dev/null 2>&1 || rc=$?\nif [ \"$rc\" -ne 2 ]; then\n  echo \"Khi thư mục không tồn tại, bai.sh cần thoát với mã 2 (nhận được $rc).\"\n  exit 1\nfi\n\nrc=0\nbash ./bai.sh services.d > .kiem_tmp/out1 2> .kiem_tmp/err1 || rc=$?\nif [ \"$rc\" -ne 1 ]; then\n  echo \"Khi có trùng cổng hoặc trùng dịch vụ trong services.d, bai.sh cần thoát với mã 1 (nhận được $rc).\"\n  exit 1\nfi\nexpected1=$(printf 'admin 3000\\napi 4000\\ndb 5432\\nredis 6379\\nweb 3000\\nTONG 5')\nout1=$(cat .kiem_tmp/out1)\nif [ \"$out1\" != \"$expected1\" ]; then\n  echo \"Danh sách dịch vụ hoặc dòng TONG trên stdout của services.d chưa đúng (kiểm tra tên tệp có dấu cách, dòng cuối không có ký tự xuống dòng và không ghi đè dịch vụ trùng).\"\n  exit 1\nfi\nif ! grep -qxF \"TRUNG_CONG 3000 web admin\" .kiem_tmp/err1; then\n  echo \"Thiếu dòng cảnh báo trùng cổng đúng định dạng trên stderr cho services.d.\"\n  exit 1\nfi\nif ! grep -qxF \"TRUNG_DICH_VU api\" .kiem_tmp/err1; then\n  echo \"Thiếu dòng cảnh báo trùng dịch vụ đúng định dạng trên stderr cho services.d.\"\n  exit 1\nfi\n\nrc=0\nbash ./bai.sh \".kiem_tmp/cau hinh sach\" > .kiem_tmp/out2 2> .kiem_tmp/err2 || rc=$?\nif [ \"$rc\" -ne 0 ]; then\n  echo \"Khi cấu hình hợp lệ không trùng, bai.sh cần thoát với mã 0 (nhận được $rc).\"\n  exit 1\nfi\nif [ -s .kiem_tmp/err2 ]; then\n  echo \"Khi không có lỗi trùng, stderr phải trống.\"\n  exit 1\nfi\nexpected2=$(printf 'api 4000\\nredis 6379\\nweb 3000\\nTONG 3')\nout2=$(cat .kiem_tmp/out2)\nif [ \"$out2\" != \"$expected2\" ]; then\n  echo \"Kết quả trên thư mục có dấu cách trong tên chưa chính xác.\"\n  exit 1\nfi\n\nrc=0\nout3=$(bash ./bai.sh \".kiem_tmp/thu muc rong\" 2>/dev/null) || rc=$?\nif [ \"$rc\" -ne 0 ] || [ \"$out3\" != \"TONG 0\" ]; then\n  echo \"Với thư mục không có tệp .conf nào, cần in 'TONG 0' và thoát mã 0.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif (( $# < 1 )) || [[ ! -d \"$1\" ]]; then\n  echo \"Thiếu hoặc không tìm thấy thư mục cấu hình.\" >&2\n  exit 2\nfi\n\nreadonly THU_MUC=\"$1\"\n\n# Nạp danh sách tệp phân tách bằng NUL qua process substitution (không dùng pipe)\nmapfile -d '' -t tep_ds < <(find \"$THU_MUC\" -maxdepth 1 -type f -name '*.conf' -print0 | LC_ALL=C sort -z)\n\ndeclare -A cong=()\ndeclare -A ai_dung=()\ndeclare -i co_loi=0\n\nif (( ${#tep_ds[@]} > 0 )); then\n  for tep in \"${tep_ds[@]}\"; do\n    while IFS='=' read -r ten so || [[ -n \"$ten\" ]]; do\n      [[ -z \"$ten\" || \"$ten\" == \\#* ]] && continue\n      if [[ -v cong[$ten] ]]; then\n        printf 'TRUNG_DICH_VU %s\\n' \"$ten\" >&2\n        co_loi=1\n        continue\n      fi\n      if [[ -v ai_dung[$so] ]]; then\n        printf 'TRUNG_CONG %s %s %s\\n' \"$so\" \"${ai_dung[$so]}\" \"$ten\" >&2\n        co_loi=1\n      else\n        ai_dung[$so]=$ten\n      fi\n      cong[$ten]=$so\n    done < \"$tep\"\n  done\nfi\n\nif (( ${#cong[@]} > 0 )); then\n  while IFS= read -r k; do\n    printf '%s %s\\n' \"$k\" \"${cong[$k]}\"\n  done < <(printf '%s\\n' \"${!cong[@]}\" | LC_ALL=C sort)\nfi\nprintf 'TONG %d\\n' \"${#cong[@]}\"\n\nexit \"$co_loi\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two lookup directions reveal repeated names and conflicting ports. The final flag records whether any conflict occurred.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif (( $# &lt; 1 )) || [[ ! -d \"$1\" ]]; then\n  echo \"Thiếu hoặc không tìm thấy thư mục cấu hình.\" &gt;&amp;2\n  exit 2\nfi\n\nreadonly THU_MUC=\"$1\"\n\nmapfile -d '' -t tep_ds &lt; &lt;(find \"$THU_MUC\" -maxdepth 1 -type f -name '*.conf' -print0 | LC_ALL=C sort -z)\n\ndeclare -A cong=()\ndeclare -A ai_dung=()\ndeclare -i co_loi=0\n\nif (( ${#tep_ds[@]} &gt; 0 )); then\n  for tep in \"${tep_ds[@]}\"; do\n    while IFS='=' read -r ten so || [[ -n \"$ten\" ]]; do\n      [[ -z \"$ten\" || \"$ten\" == \\#* ]] &amp;&amp; continue\n      if [[ -v cong[$ten] ]]; then\n        printf 'TRUNG_DICH_VU %s\\n' \"$ten\" &gt;&amp;2\n        co_loi=1\n        continue\n      fi\n      if [[ -v ai_dung[$so] ]]; then\n        printf 'TRUNG_CONG %s %s %s\\n' \"$so\" \"${ai_dung[$so]}\" \"$ten\" &gt;&amp;2\n        co_loi=1\n      else\n        ai_dung[$so]=$ten\n      fi\n      cong[$ten]=$so\n    done &lt; \"$tep\"\n  done\nfi\n\nif (( ${#cong[@]} &gt; 0 )); then\n  while IFS= read -r k; do\n    printf '%s %s\\n' \"$k\" \"${cong[$k]}\"\n  done &lt; &lt;(printf '%s\\n' \"${!cong[@]}\" | LC_ALL=C sort)\nfi\nprintf 'TONG %d\\n' \"${#cong[@]}\"\n\nexit \"$co_loi\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Bài giải kết hợp đầy đủ các công cụ của Bài 13.1: <code>find -print0 | sort -z</code> nạp qua <code>&lt; &lt;(...)</code> vào <code>mapfile -d '' -t</code> giữ nguyên mọi tên tệp chứa dấu cách theo thứ tự cố định; hai bảng tra cứu <code>declare -A cong ai_dung</code> cùng <code>[[ -v ... ]]</code> phát hiện ngay cả trùng tên dịch vụ lẫn trùng cổng; <code>|| [[ -n \"$ten\" ]]</code> không làm rơi dòng cuối <code>redis=6379</code> thiếu <code>\\n</code>. Hai bẫy hay gặp nhất là đẩy pipe vào <code>mapfile</code> (mảng rỗng) và quên <code>declare -A</code> (mọi dịch vụ dồn vào chỉ số 0).</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif (( $# &lt; 1 )) || [[ ! -d \"$1\" ]]; then\n  echo \"Thiếu hoặc không tìm thấy thư mục cấu hình.\" &gt;&amp;2\n  exit 2\nfi\n\nreadonly THU_MUC=\"$1\"\n\n# Nạp danh sách tệp phân tách bằng NUL qua process substitution (không dùng pipe)\nmapfile -d '' -t tep_ds &lt; &lt;(find \"$THU_MUC\" -maxdepth 1 -type f -name '*.conf' -print0 | LC_ALL=C sort -z)\n\ndeclare -A cong=()\ndeclare -A ai_dung=()\ndeclare -i co_loi=0\n\nif (( ${#tep_ds[@]} &gt; 0 )); then\n  for tep in \"${tep_ds[@]}\"; do\n    while IFS='=' read -r ten so || [[ -n \"$ten\" ]]; do\n      [[ -z \"$ten\" || \"$ten\" == \\#* ]] &amp;&amp; continue\n      if [[ -v cong[$ten] ]]; then\n        printf 'TRUNG_DICH_VU %s\\n' \"$ten\" &gt;&amp;2\n        co_loi=1\n        continue\n      fi\n      if [[ -v ai_dung[$so] ]]; then\n        printf 'TRUNG_CONG %s %s %s\\n' \"$so\" \"${ai_dung[$so]}\" \"$ten\" &gt;&amp;2\n        co_loi=1\n      else\n        ai_dung[$so]=$ten\n      fi\n      cong[$ten]=$so\n    done &lt; \"$tep\"\n  done\nfi\n\nif (( ${#cong[@]} &gt; 0 )); then\n  while IFS= read -r k; do\n    printf '%s %s\\n' \"$k\" \"${cong[$k]}\"\n  done &lt; &lt;(printf '%s\\n' \"${!cong[@]}\" | LC_ALL=C sort)\nfi\nprintf 'TONG %d\\n' \"${#cong[@]}\"\n\nexit \"$co_loi\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

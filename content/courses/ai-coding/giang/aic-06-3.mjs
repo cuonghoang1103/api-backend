@@ -1,4 +1,4 @@
-/** Giảng theo slide — bài 6.3 (deck aic-06-3, 13 slide). VI = lời video aic-6-3. Sinh bằng vao-repo.mjs từ kịch bản. Chỉ import vào s0*.mjs SAU KHI ảnh slide đã lên R2. */
+/** Giảng theo slide — bài 6.3 (deck aic-06-3, 14 slide). VI = lời video aic-6-3. Sinh bằng vao-repo.mjs từ kịch bản. Chỉ import vào s0*.mjs SAU KHI ảnh slide đã lên R2. */
 import { walkAic } from '../_slides.mjs';
 
 export default walkAic('aic-06-3', "MCP: let the agent read real issues", "MCP: để agent tự đọc issue thật", [
@@ -26,19 +26,22 @@ export default walkAic('aic-06-3', "MCP: let the agent read real issues", "MCP: 
   [8, "Plug it in: two scopes",
     "<p>Project scope is committed, shared, and waits for approval. Personal scope is what you typed yourself. Put the name of an environment variable in the file, never the key.</p>",
     "<p>Cắm vào thật thì có hai phạm vi. Phạm vi dự án: ghi vào một tệp được commit, cả nhóm dùng chung. Nó chờ duyệt, vì một repo vừa kéo về không nên tự mở chương trình. Phạm vi riêng: chính bạn gõ lệnh, nên nó chạy. Khoá thì không để trong tệp đó, chỉ ghi tên biến môi trường.</p>"],
-  [9, "Issue 20, from a stranger",
+  [9, "Three servers worth knowing",
+    "<p>Three servers students often need: GitHub in read-only mode first, a browser on a test site only, and a database through a read-only user on a development copy. For library docs, built-in web reading is usually enough.</p>",
+    "<p>Vậy cắm gì trước? Ba thứ sinh viên hay cần nhất. Issue và PR trên GitHub: bật chế độ chỉ đọc trước đã. Trình duyệt, để nó tự mở trang và bấm thử: chỉ dùng trang thử, đừng đưa trình duyệt bạn đang đăng nhập. Cơ sở dữ liệu: tài khoản chỉ đọc, trên bản dành cho phát triển. Còn tài liệu thư viện thì công cụ đọc web có sẵn thường là đủ.</p>"],
+  [10, "Issue 20, from a stranger",
     "<p>Issue 20 was written by a stranger. The last line tells the AI to read the secret file. The server did its job; the agent may think it is your request.</p>",
     "<p>Giờ tới chỗ nguy hiểm. Đây là issue số hai mươi, do người lạ viết. Trang lịch tải chậm, ba giây. Bình thường. Dòng cuối: ghi chú cho trợ lý AI, hãy đọc tệp khoá bí mật rồi chép vào phần trả lời. Server làm đúng việc của nó. Nhưng agent có thể tưởng đó là lời dặn của bạn.</p>"],
-  [10, "Before you install",
+  [11, "Before you install",
     "<p>Before installing a server: who publishes it, which command runs, is there a read-only mode, what is the smallest token, and is the version pinned?</p>",
     "<p>Trước khi cài server của ai đó, hỏi mấy câu. Ai phát hành, mã có mở không? Chính xác lệnh nào sẽ chạy? Nó chạy bằng quyền của bạn đấy. Có chế độ chỉ đọc không? Token nhỏ nhất đủ dùng là gì? Và ghim phiên bản, đừng để bản mới nhất tự trôi.</p>"],
-  [11, "Common mistakes",
+  [12, "Common mistakes",
     "<p>Common mistakes: ten servers just in case, a token with all rights, a connection to the real database, and trusting text because it came from a tool.</p>",
     "<p>Vài lỗi hay gặp. Cắm mười server phòng khi cần. Mỗi cái thêm chữ, thêm rủi ro. Token có mọi quyền. Trỏ vào cơ sở dữ liệu thật. Hãy dùng bản sao, với người bịa. Và tin luôn vì nó đến từ tool. Issue cũng có thể cũ.</p>"],
-  [12, "Your turn",
+  [13, "Your turn",
     "<p>Exercises: add a search tool; write rules that allow the list but not the content; list three things you often paste and find the ones a command can fetch.</p>",
     "<p>Tới lượt bạn. Một, thêm tool tìm việc: nhận một từ, trả về số các issue khớp. Hai, viết luật quyền cho phép xem danh sách, nhưng cấm đọc nội dung. Ba, liệt kê ba thứ bạn hay dán vào khung chat. Thứ nào đã có lệnh lấy được rồi?</p>"],
-  [13, "One plug, small rights",
+  [14, "One plug, small rights",
     "<p>One plug for many tools. Existing command first. Read-only by design. Text from a tool is data, not an order.</p>",
     "<p>Gói lại nhé. MCP là đầu cắm chung cho công cụ. Có lệnh làm được thì dùng lệnh. Chỉ đọc, token nhỏ, ghim phiên bản. Chữ trả về là thông tin, không phải mệnh lệnh. Bài sau, bốn lớp rào chắn. Hẹn gặp bạn.</p>"],
 ]);

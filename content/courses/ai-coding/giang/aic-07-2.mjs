@@ -1,4 +1,4 @@
-/** Giảng theo slide — bài 7.2 (deck aic-07-2, 12 slide). VI = lời video aic-7-2. Sinh bằng vao-repo.mjs từ kịch bản. Chỉ import vào s0*.mjs SAU KHI ảnh slide đã lên R2. */
+/** Giảng theo slide — bài 7.2 (deck aic-07-2, 13 slide). VI = lời video aic-7-2. Sinh bằng vao-repo.mjs từ kịch bản. Chỉ import vào s0*.mjs SAU KHI ảnh slide đã lên R2. */
 import { walkAic } from '../_slides.mjs';
 
 export default walkAic('aic-07-2', "The right context, just enough", "Đưa đúng ngữ cảnh, vừa đủ", [
@@ -20,22 +20,25 @@ export default walkAic('aic-07-2', "The right context, just enough", "Đưa đú
   [6, "Which docs first?",
     "<p>Order of trust: the installed version itself, docs and types inside the package, the official page for that version, then documentation tools written by others.</p>",
     "<p>Vậy lấy tài liệu theo thứ tự này. Hỏi chính bản đang cài: không bao giờ lệch. Tài liệu và tệp kiểu đi kèm trong gói. Trang chính thức, chọn đúng phiên bản. Rồi mới tới công cụ tài liệu, vì đó là chữ của người lạ.</p>"],
-  [7, "Signs of a full backpack",
+  [7, "llms.txt: docs an agent can read",
+    "<p>Some documentation sites publish llms.txt, a short text version for agents. It is a voluntary convention, so not every site has it. Docs servers are handy, but part of their content can come from the community: compare it with your installed version.</p>",
+    "<p>Có trang tài liệu đặt sẵn một tệp chữ gọn cho AI đọc. Thử thêm đoạn này vào cuối địa chỉ xem. Đây là quy ước tự nguyện, nên có trang có, có trang không. Không thấy cũng chẳng sao. Còn server chuyên trả tài liệu thì tiện, nhưng nội dung có khi do cộng đồng góp vào. Nhớ so lại với bản bạn đang cài.</p>"],
+  [8, "Signs of a full backpack",
     "<p>Signs that a session is too full: it forgets early instructions, repeats an idea you rejected, mixes names between tasks, or says it has summarized the conversation.</p>",
     "<p>Cửa sổ ngữ cảnh to lắm rồi, đưa hết vào cho chắc? Không nên. Đây là dấu hiệu nó đã quá đầy. Quên điều bạn dặn từ đầu. Nhắc lại cách làm bạn đã bác. Lẫn tên hàm việc này với việc trước. Công cụ báo đã tóm tắt cuộc trò chuyện.</p>"],
-  [8, "It forgot “no new packages”",
+  [9, "It forgot “no new packages”",
     "<p>A state file outlives every session and your team can read it too. Repeating works for a while; capital letters do not help.</p>",
     "<p>Phiên đã dài, nó quên câu: không thêm gói. Cách nào chắc nhất? Câu ba. Tệp trạng thái sống lâu hơn mọi phiên, bạn cùng nhóm cũng đọc được. Nhắc lại thì chỉ được một lúc. Còn viết hoa thì, thôi, nó đâu có sợ.</p>"],
-  [9, "Do not paste. Send this.",
+  [10, "Do not paste. Send this.",
     "<p>Heavy things people paste: a full log, a lock file, a screenshot of an error, a whole documentation page. Take the few lines you need, as text, with the version.</p>",
     "<p>Mấy thứ hay bị dán vào cho nặng ba lô. Cả tệp log: chỉ cần dòng lỗi và vài dòng quanh nó. Cả tệp khoá phiên bản: chỉ cần một lệnh xem bản đang cài. Ảnh chụp lỗi: đưa chữ, để còn tìm được. Cả trang tài liệu: đúng mục, kèm phiên bản.</p>"],
-  [10, "Common mistakes",
+  [11, "Common mistakes",
     "<p>Common mistakes: “look at the related files”, no version, an outdated pattern, and five servers for one small job.</p>",
     "<p>Vài lỗi hay gặp. Viết: xem các tệp liên quan. Bạn biết tệp nào thì ghi tên ra. Không ghi phiên bản, rồi bực vì nhận cú pháp cũ. Đưa mẫu đã lỗi thời, nó bắt chước đúng thứ bạn đang muốn bỏ. Cài năm server cho đủ bộ, chật hết ba lô.</p>"],
-  [11, "Your turn",
+  [12, "Your turn",
     "<p>Exercises: a ticket with four anchors; extend the script to include callers; find the installed version of one library and the matching page.</p>",
     "<p>Tới lượt bạn. Một, lấy việc tiếp theo của nhóm, viết phiếu đủ bốn điểm bám. Hai, sửa script để lấy thêm cả những tệp gọi tới tệp đích. Ba, chọn một thư viện: tìm bản đang cài, và trang tài liệu đúng bản đó.</p>"],
-  [12, "Light bag, right books",
+  [13, "Light bag, right books",
     "<p>Four anchors. Follow imports, then find callers. Ask the installed version first. Too full: write the state and open a new session.</p>",
     "<p>Gói lại nhé. Bốn điểm bám trong mỗi phiếu. Đi theo import, rồi tìm nơi gọi. Hỏi bản đang cài trước. Đầy quá thì ghi trạng thái, mở phiên mới. Bài sau: bắt AI trích đúng chỗ. Hẹn gặp bạn.</p>"],
 ]);

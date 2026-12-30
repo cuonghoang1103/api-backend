@@ -1,0 +1,110 @@
+=== 64-1
+[vi]
+Tìm `Mic%`, có `Mic1` và `Mic2`, mà danh sách rỗng. Nhìn `where` trong câu SQL: `d1_0.label=?`. Với dấu `=`, ký tự `%` không còn là wildcard; database tìm nhãn **đúng bằng** bốn ký tự `Mic%`. Không có nhãn nào như vậy: đáp án **so bằng**.
+
+- **Thiếu JOIN**: chỉ có một bảng `device`, không có gì để nối.
+- **Trang thứ hai**: `PageRequest.of(0,1)` là trang **đầu**, vì đếm từ 0. Dễ chọn vì câu có `fetch first`.
+- **Sai projection**: `select d.label` trả đúng kiểu `String`; sai projection thường ném lỗi, không trả rỗng.
+
+`%` chỉ có nghĩa đặc biệt khi đứng sau `LIKE`.
+
+[en]
+Searching `Mic%` with `Mic1` and `Mic2` stored gives an empty list. Look at the SQL `where`: `d1_0.label=?`. With `=`, `%` is no longer a wildcard; the database looks for a label **exactly equal** to the four characters `Mic%`. There is none: the answer is **equality**.
+
+- **Missing join**: there is one table, `device`, nothing to join.
+- **Second page**: `PageRequest.of(0,1)` is the **first** page, counting from 0. Tempting because of `fetch first`.
+- **Wrong projection**: `select d.label` returns the right `String` type; a bad projection usually throws rather than returns nothing.
+
+`%` is special only after `LIKE`.
+
+=== 64-2
+[vi]
+Làm sao biết còn trang sau mà không đếm cả bảng? Xin **nhiều hơn một dòng** so với số cần hiện. Nhận được dòng thứ `size + 1` tức là còn; dòng đó chỉ làm tín hiệu, không hiển thị.
+
+Vì thế phải tính cờ từ số dòng **gốc**, còn phần hiện thì cắt tới `size`.
+[code]
+**Chạy tay** `2 8 9 10`: size 2, có ba id; hiện `8,9`; `3 > 2` đúng: `8,9:true`. `2 8 9`: `2 > 2` sai: `8,9:false`. `1`: không có id, `:false`. `1 8 9`: `8:true`.
+
+Dòng `2 8 9`, vừa đủ một trang, bắt lỗi `>=`: nó báo còn trang và người dùng bấm "Sau" ra trang trống. Cắt danh sách trước rồi mới đếm thì cờ luôn `false`. Bản đầu trả cả dòng nhập.
+
+Đây là cách `Slice` của Spring Data làm: xin `size+1`, không chạy `count`. `Page` có tổng số trang nhưng thường thêm một truy vấn đếm, đắt trên bảng lớn. Cuộn vô tận thì `Slice` đủ.
+
+[en]
+How do you know there is a next page without counting the table? Ask for **one row more** than you show. Receiving row `size + 1` means yes; that row is only a signal and is not displayed.
+
+So compute the flag from the **original** row count, and trim the visible part to `size`.
+[code]
+**Trace** `2 8 9 10`: size 2, three IDs; show `8,9`; `3 > 2` holds: `8,9:true`. `2 8 9`: `2 > 2` is false: `8,9:false`. `1`: no IDs, `:false`. `1 8 9`: `8:true`.
+
+`2 8 9`, exactly one page, catches `>=`: it promises another page and the user clicks "Next" into nothing. Trimming before counting makes the flag always `false`. The starter returns the input line.
+
+This is what Spring Data's `Slice` does: request `size+1`, run no `count`. `Page` gives the total but usually costs an extra count query, expensive on big tables. Infinite scrolling only needs `Slice`.
+
+=== 64-3
+[vi]
+Test `prefix` mong `[Mic1] next=true` nhưng nhận `[] next=false`. Dữ liệu có đủ `Mic2`, `Mic1`, `Lens`, pattern truyền vào là `Mic%`. Câu JPQL lại viết `d.label = :pattern`, nên `%` bị hiểu là chữ thường.
+
+Đổi `=` thành `like`. Phần còn lại giữ: projection `d.label`, `Slice`, `order by d.label, d.id`.
+[code]
+**Chạy tay:** `like 'Mic%'` khớp `Mic1`, `Mic2`; `Lens` không. Sắp theo nhãn: `Mic1` trước. Cỡ trang 1, Spring xin hai dòng, nhận đủ hai nên hiện `[Mic1]`, `next=true`. `Z%` không khớp gì, `next=false`.
+
+**Sửa nhầm:** bỏ `order by`. `Mic2` được lưu trước, database **có thể** trả nó trước; không có `order by` thì không có thứ tự nào được hứa, và phân trang có thể lặp hoặc sót dòng. `d.id` phá hoà khi hai nhãn trùng.
+
+**Đi làm:** nếu người dùng tự gõ từ khoá, `%` và `_` trong đó trở thành wildcard; phải escape. `like 'Mic%'` còn dùng được index, `like '%Mic%'` thì B-tree thường không giúp.
+
+[en]
+`prefix` expects `[Mic1] next=true` but gets `[] next=false`. The data has `Mic2`, `Mic1`, `Lens`, and the pattern is `Mic%`. The JPQL says `d.label = :pattern`, so `%` is read as an ordinary character.
+
+Change `=` to `like`. Keep the rest: the `d.label` projection, `Slice`, `order by d.label, d.id`.
+[code]
+**Trace:** `like 'Mic%'` matches `Mic1`, `Mic2`; not `Lens`. Sorted by label, `Mic1` first. With page size 1 Spring asks for two rows, gets both, shows `[Mic1]`, `next=true`. `Z%` matches nothing, `next=false`.
+
+**Wrong fix:** dropping `order by`. `Mic2` was saved first and the database **may** return it first; without `order by` no order is promised, and paging can repeat or skip rows. `d.id` breaks ties between equal labels.
+
+**At work,** if users type the keyword, their `%` and `_` become wildcards; escape them. `like 'Mic%'` can use an index, while `like '%Mic%'` usually gets no help from a B-tree.
+
+=== 64-4
+[vi]
+Câu hỏi có hai điều kiện thuộc **hai tầng**. "Đang mượn" là tính chất của từng phiếu, lọc trước khi gom (`WHERE`). "Tổng ít nhất 2" là tính chất của cả nhóm, lọc sau khi cộng (`HAVING`).
+[code]
+**Chạy tay** dữ liệu mẫu: `WHERE` giữ phiếu 11 (U2, 3 ngày) và 12 (U1, 1 ngày). U2 tổng 3, U1 tổng 1. `HAVING` chỉ giữ `U2, 3`.
+
+Thêm một phiếu mở 1 ngày cho U1: U1 thành 2 và xuất hiện. Cách viết `WHERE days >= 2` bỏ cả hai phiếu 1 ngày **trước khi cộng**, nên U1 mất. Đó là đầu vào bắt lỗi: nhiều phiếu nhỏ cộng lại đủ ngưỡng.
+
+Thêm phiếu 2 ngày thì U1 và U2 cùng 3; `ORDER BY total DESC, member` đặt U1 trước.
+
+Không viết được `WHERE sum(days) >= 2`: lúc `WHERE` chạy chưa có nhóm nào. Câu "`WHERE` khác `HAVING` thế nào" là câu phỏng vấn kinh điển; trả lời bằng thứ tự thực thi thì chắc nhất.
+
+[en]
+The question holds two conditions at **two levels**. "Open" describes each loan, filtered before grouping (`WHERE`). "Total at least 2" describes the group, filtered after summing (`HAVING`).
+[code]
+**Trace** the sample: `WHERE` keeps loans 11 (U2, 3 days) and 12 (U1, 1 day). U2 totals 3, U1 totals 1. `HAVING` leaves only `U2, 3`.
+
+Add one open 1-day loan for U1: U1 reaches 2 and appears. Writing `WHERE days >= 2` drops both 1-day loans **before summing**, so U1 is lost. That is the revealing input: several small loans that add up to the threshold.
+
+With a 2-day loan instead, U1 and U2 both have 3; `ORDER BY total DESC, member` puts U1 first.
+
+`WHERE sum(days) >= 2` is impossible: no groups exist when `WHERE` runs. "`WHERE` versus `HAVING`" is a classic interview question; answer with the execution order.
+
+=== 64-5
+[vi]
+Truy vấn cần phục vụ: lọc một `member`, chỉ phiếu mở, id giảm dần. Chỉ mục khớp đúng hình đó: `member` đứng đầu để khoanh một người, `id DESC` để đọc ra đã đúng thứ tự, và `WHERE NOT returned` để chỉ mục **không chứa** phiếu đã trả (partial index).
+[code]
+**Đọc ba kế hoạch đo trên PostgreSQL 14** (in ở phần đề): bảng 4 dòng, trước khi có chỉ mục là `Seq Scan` rồi `Sort`; tạo chỉ mục xong **vẫn vậy**, vì đọc thẳng vài dòng rẻ hơn. Sau khi thêm 10.001 phiếu và chạy `ANALYZE`, kế hoạch thành `Index Only Scan`, bước `Sort` biến mất.
+
+Vì thế đừng kết luận "chỉ mục hỏng" khi thử trên dữ liệu tí hon, và bài này kiểm catalog thay vì đo giờ.
+
+Lỗi hay mắc: chỉ mục toàn bảng (thiếu `WHERE`) chứa cả lịch sử; đảo thành `(id, member)` thì không nhảy thẳng tới một người được. Truy vấn phải có điều kiện `NOT returned` phù hợp thì planner mới dùng được chỉ mục riêng phần.
+
+Cái giá: mỗi lần ghi phải cập nhật thêm chỉ mục.
+
+[en]
+The query to serve: one `member`, open loans only, descending id. The index matches that shape: `member` first to isolate a borrower, `id DESC` so rows come out already ordered, and `WHERE NOT returned` so returned loans are **not in it** (a partial index).
+[code]
+**Read the three plans measured on PostgreSQL 14** (shown with the task): with 4 rows and no index it is `Seq Scan` then `Sort`; after creating the index it is **still the same**, since reading a few rows directly is cheaper. After adding 10,001 loans and running `ANALYZE`, the plan becomes `Index Only Scan` and the `Sort` step vanishes.
+
+So do not declare an index broken after testing on tiny data, and this exercise checks the catalogue rather than timing.
+
+Common mistakes: a full index (no `WHERE`) also stores history; reversing to `(id, member)` cannot jump to one borrower. The query needs a matching `NOT returned` condition for the planner to use a partial index.
+
+The price: every write must maintain the extra index.

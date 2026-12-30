@@ -1,0 +1,118 @@
+=== 63-1
+[vi]
+Ba phiếu, mỗi phiếu một thiết bị, truy vấn viết `join l.device` mà log vẫn đếm 4. Chữ `join` thường chỉ dùng để **nối** khi lọc; nó không nạp dữ liệu của `device`. Câu đầu lấy các phiếu, `device` vẫn là proxy vì `LAZY`. Vòng lặp gọi `label()` trên ba proxy khác nhau, mỗi lần một `SELECT`. Vậy **1 + 3**.
+
+- **1 + 1**: tưởng Hibernate gom ba id vào một câu; điều đó cần batch fetching, ở đây không cấu hình.
+- **3 + 3**: tưởng mỗi phiếu cũng được đọc riêng; thực ra cả danh sách đến trong một câu.
+- **4 + 3**: đếm luôn câu chèn hay tạo bảng, nhưng bộ đếm đã được `clear` trước khi gọi.
+
+Đây là lỗi **N+1**.
+
+[en]
+Three tickets with a device each, the query says `join l.device`, yet the count is 4. A plain `join` only **connects** tables for filtering; it does not load `device`. The first query fetches the tickets and `device` stays a `LAZY` proxy. The loop calls `label()` on three different proxies, one `SELECT` each. So **1 + 3**.
+
+- **1 + 1** assumes Hibernate groups three IDs into one query; that needs batch fetching, not configured here.
+- **3 + 3** assumes each ticket is read separately; the whole list arrives in one query.
+- **4 + 3** counts inserts or table creation, but the statistics were cleared before the call.
+
+This is the **N+1** problem.
+
+=== 63-2
+[vi]
+Vì sao hai phiếu cùng thiết bị chỉ tốn thêm một câu? Trong một persistence context, thiết bị đã nạp được giữ lại (cache cấp một) và dùng lại. Nên đếm số id **khác nhau**, không đếm số phiếu.
+
+Công thức: `JOIN` luôn là 1; `LAZY` là 1 cho trang, cộng số id khác nhau, bỏ dấu `-`.
+[code]
+**Chạy tay** `LAZY 3 3 - 4`: các id là `3, 3, -, 4`; bỏ `-`, loại trùng còn `3, 4`; tổng 3. `JOIN 2 3` ra 1. `LAZY -` ra 1: không có liên kết thì không có gì để tải. `LAZY 1 2 3` ra 4.
+
+Quên `distinct` thì dòng đầu ra 4. Quên bỏ `-` cũng tính thừa. Bản đầu luôn trả 1.
+
+Chính việc dùng chung này làm N+1 khó thấy khi phát triển: dữ liệu thử toàn một thiết bị thì chỉ có 2 câu, lên thật với hàng trăm thiết bị mới chậm. Khi test ngân sách truy vấn, hãy cho mỗi phiếu một thiết bị riêng.
+
+Phỏng vấn: nêu được N+1, cách đo (bật log SQL, `Statistics`) và các thuốc: `join fetch`, `@EntityGraph`, `@BatchSize`, projection.
+
+[en]
+Why do two tickets for one device cost only one extra query? Within a persistence context a loaded device is kept (first-level cache) and reused. So count **distinct** IDs, not tickets.
+
+The formula: `JOIN` is always 1; `LAZY` is 1 for the page plus the number of distinct IDs, ignoring `-`.
+[code]
+**Trace** `LAZY 3 3 - 4`: IDs `3, 3, -, 4`; drop `-`, deduplicate to `3, 4`; total 3. `JOIN 2 3` gives 1. `LAZY -` gives 1: no link, nothing to load. `LAZY 1 2 3` gives 4.
+
+Without `distinct` the first line gives 4. Keeping `-` also overcounts. The starter always returns 1.
+
+This sharing is what hides N+1 during development: test data with a single device costs 2 queries, and only production with hundreds is slow. In query budget tests give every ticket its own device.
+
+Interview: name N+1, how to measure it (SQL logging, `Statistics`) and the remedies: `join fetch`, `@EntityGraph`, `@BatchSize`, projections.
+
+=== 63-3
+[vi]
+`queryBudget` in đúng `[Mic, Lens, Tripod]` nhưng `statements=4` thay vì 1. Dữ liệu đúng nên chỉ có đếm câu lệnh mới lộ. Log: một `select` từ `loan`, rồi ba `select` từ `device` theo id.
+
+Đổi `join` thành `join fetch`: nối để lọc thành nối để **nạp luôn**. `LAZY` trên quan hệ vẫn giữ, chỉ truy vấn này lấy kèm.
+[code]
+**Chạy tay:** một câu trả về cả cột `l.*` và `d.*`. Hibernate dựng ba `Loan` với `device` đã sẵn; `label()` không phát thêm gì. `noLoans` vẫn rỗng.
+
+**Sửa nhầm:** đổi quan hệ sang `FetchType.EAGER`. Với truy vấn JPQL tự viết, Hibernate vẫn chạy câu của bạn rồi mới đi lấy từng `device`, và mọi nơi khác dùng `Loan` bị ép tải theo. Bỏ `@Transactional` thì tệ hơn: proxy không nạp được, ném `LazyInitializationException`.
+
+**Đi làm:** `join fetch` một quan hệ nhiều-một như đây rẻ. Fetch một **danh sách** con rồi phân trang là chuyện khác: Hibernate có thể phải phân trang trong bộ nhớ. Hãy biết giới hạn đó trước khi áp dụng khắp nơi.
+
+[en]
+`queryBudget` prints the right `[Mic, Lens, Tripod]` but `statements=4` instead of 1. The data is correct, so only counting statements exposes it. The log: one `select` from `loan`, then three from `device` by ID.
+
+Change `join` to `join fetch`: joining to filter becomes joining to **load**. The relation stays `LAZY`; only this query brings it along.
+[code]
+**Trace:** one statement returns both the `l.*` and `d.*` columns. Hibernate builds three `Loan`s with `device` already there; `label()` issues nothing. `noLoans` is still empty.
+
+**Wrong fix:** changing the relation to `FetchType.EAGER`. For a handwritten JPQL query Hibernate still runs your statement and then fetches each `device`, and every other use of `Loan` is forced to load too. Removing `@Transactional` is worse: the proxy cannot load and throws `LazyInitializationException`.
+
+**At work,** `join fetch` on a many-to-one like this is cheap. Fetching a child **collection** and paging is different: Hibernate may have to page in memory. Know that limit before applying it everywhere.
+
+=== 63-4
+[vi]
+"Mọi phiếu, kể cả phiếu thiếu thiết bị" quyết định kiểu nối. `JOIN` thường (inner) chỉ giữ dòng tìm được bạn ghép; phiếu có `device_id` rỗng không ghép được với ai nên mất. `LEFT JOIN` giữ mọi dòng bên trái và điền `NULL` vào `label`.
+
+Một câu này thay cho vòng lặp "đọc phiếu rồi hỏi từng thiết bị".
+[code]
+**Chạy tay:** phiếu 10 và 11 đều trỏ thiết bị 1, ra hai dòng `Mic`; 12 ra `Lens`; 13 ra `Mic` (thiết bị 4). Thêm phiếu 20 không có thiết bị: ra `(20, NULL)`.
+
+Dùng inner join, trên dữ liệu mẫu kết quả **giống hệt**, vì phiếu nào cũng có thiết bị. Chỉ khi thêm dòng rỗng mới lộ. Đừng kết luận từ một bộ dữ liệu đẹp.
+
+Đừng thêm `DISTINCT` theo `label`: hai phiếu của cùng một chiếc Mic là hai sự việc khác nhau.
+
+Đối chiếu với JPA: `join fetch` mặc định là inner; quan hệ có thể rỗng thì viết `left join fetch`. Phỏng vấn SQL gần như luôn hỏi khác nhau giữa `INNER` và `LEFT`.
+
+[en]
+"Every ticket, including those without a device" settles the join type. A plain (inner) `JOIN` keeps only rows that find a partner; a ticket with a null `device_id` matches nobody and is lost. `LEFT JOIN` keeps every left row and puts `NULL` in `label`.
+
+One statement replaces the loop "read the tickets, then ask for each device".
+[code]
+**Trace:** tickets 10 and 11 both point to device 1, giving two `Mic` rows; 12 gives `Lens`; 13 gives `Mic` (device 4). Adding ticket 20 without a device gives `(20, NULL)`.
+
+With an inner join the sample output is **identical**, because every ticket has a device. Only the added null row shows it. Do not conclude from a tidy dataset.
+
+Do not add `DISTINCT` on `label`: two loans of the same Mic are two different events.
+
+In JPA terms, `join fetch` is inner by default; for an optional relation write `left join fetch`. SQL interviews nearly always ask about `INNER` versus `LEFT`.
+
+=== 63-5
+[vi]
+"Còn rảnh" nghĩa là **không có** phiếu mở nào. Đó là câu hỏi về sự vắng mặt, nên đừng nối rồi lọc từng dòng: một thiết bị có thể có cả phiếu đã trả lẫn phiếu đang mở. `NOT EXISTS` hỏi đúng cho cả thiết bị.
+[code]
+**Chạy tay:** Mic 1 có phiếu 11 đang mở, loại. Lens 2 có phiếu 12 mở, loại. Tripod 3 chưa từng mượn, không có phiếu mở, lấy. Mic 4 chỉ có phiếu 13 đã trả, lấy. Kết quả 3 và 4.
+
+Câu `JOIN ... WHERE l.returned` sai hai lần: lấy Mic 1 vì nó **từng** được trả, và bỏ Tripod vì không có phiếu nào để nối. Thêm `DISTINCT` chỉ che dòng lặp, không sửa logic.
+
+Thêm một phiếu mở có `device_id` rỗng không làm đổi kết quả, trong khi `NOT IN` sẽ trả rỗng.
+
+Cách tương đương: `LEFT JOIN loan l ON l.device_id = d.id AND NOT l.returned WHERE l.id IS NULL`. Điều kiện trạng thái phải nằm trong `ON`; đưa xuống `WHERE` là sai.
+
+[en]
+"Available" means there is **no** open loan. That is a question about absence, so do not join and filter row by row: a device may have both returned and open loans. `NOT EXISTS` asks about the device as a whole.
+[code]
+**Trace:** Mic 1 has open loan 11, excluded. Lens 2 has open loan 12, excluded. Tripod 3 was never borrowed, no open loan, kept. Mic 4 has only returned loan 13, kept. Result 3 and 4.
+
+`JOIN ... WHERE l.returned` is wrong twice: it takes Mic 1 because it was **once** returned, and drops Tripod because there is nothing to join. `DISTINCT` hides repeats without fixing the logic.
+
+An extra open loan with a null `device_id` changes nothing, while `NOT IN` would return nothing.
+
+Equivalent: `LEFT JOIN loan l ON l.device_id = d.id AND NOT l.returned WHERE l.id IS NULL`. The state condition must be in `ON`; moving it to `WHERE` breaks it.

@@ -1,0 +1,110 @@
+=== 61-1
+[vi]
+Gọi `search("Mic")` nghe như tìm đúng chữ Mic. Nhưng tên phương thức bọc ngoài không quyết định gì; thân của nó gọi `findByLabelContaining`, và chữ `Containing` khiến Spring Data sinh `like` tìm **chuỗi con**. `Mic` nằm trong cả `Mic` lẫn `Mic2`, nên ra **2**.
+
+- **1**: đúng nếu `search` gọi `findByLabel`. Đây là đoán theo tên mà không đọc thân hàm.
+- **0**: tưởng Hibernate tìm chữ `%Mic%` theo nghĩa đen; thực ra dấu `%` là wildcard.
+- **Lỗi lúc bind**: phương thức có một tham số và được truyền đúng một giá trị, không có gì lệch.
+
+Muốn biết truy vấn suy từ tên làm gì, đọc dòng SQL trong log: `like ?` hay `= ?`.
+
+[en]
+`search("Mic")` sounds like an exact lookup. But the wrapper's name decides nothing; its body calls `findByLabelContaining`, and `Containing` makes Spring Data generate a `like` **substring** search. `Mic` occurs in both `Mic` and `Mic2`, so the answer is **2**.
+
+- **1** would be right if `search` called `findByLabel`. This guesses from the name without reading the body.
+- **0** assumes Hibernate looks for a literal `%Mic%`; in fact `%` is a wildcard.
+- **Binding error**: one parameter, one value passed, nothing mismatched.
+
+To learn what a derived query does, read the SQL in the log: `like ?` or `= ?`.
+
+=== 61-2
+[vi]
+Vì sao `save` cần đoán "mới hay cũ"? Vì nó chọn giữa `persist` (chèn) và `merge` (chép vào bản đã có, thường phải `SELECT` trước). Với id do bạn tự gán, id khác `null` không nói được gì. Khi entity có `@Version` kiểu `Long`, Spring Data nhìn **version trước**: `null` nghĩa là chưa từng lưu.
+
+Chỉ khi không có thuộc tính version mới xét tới id.
+[code]
+**Chạy tay** `7 -`: có version và đang rỗng, `PERSIST` dù đã có id. `7 X`: không có version, id khác rỗng, `MERGE`. `- X`: `PERSIST`. `8 0`: version 0 là một giá trị thật, `MERGE`.
+
+Dòng `7 -` bắt lỗi "chỉ nhìn id", vốn trả `MERGE`. Bản đầu trả `MERGE` cho mọi thứ.
+
+Đây là câu phỏng vấn hay gặp: "`save` trên id tự gán vì sao phát thêm `SELECT`?". Trả lời được bằng hai lựa chọn: thêm `@Version`, hoặc cho entity cài `Persistable` để tự khai `isNew`.
+
+[en]
+Why must `save` guess "new or existing"? Because it chooses between `persist` (insert) and `merge` (copy onto the existing one, usually after a `SELECT`). With an assigned ID, a non-null ID says nothing. When the entity has a `Long` `@Version`, Spring Data looks at **the version first**: `null` means never saved.
+
+Only without a version property does the ID count.
+[code]
+**Trace** `7 -`: a version property that is empty, `PERSIST` although the ID is set. `7 X`: no version, non-null ID, `MERGE`. `- X`: `PERSIST`. `8 0`: version 0 is a real value, `MERGE`.
+
+Line `7 -` catches "look at the ID only", which returns `MERGE`. The starter answers `MERGE` for everything.
+
+A frequent interview question: "why does `save` with an assigned ID issue an extra `SELECT`?". Two remedies to name: add `@Version`, or implement `Persistable` and declare `isNew` yourself.
+
+=== 61-3
+[vi]
+Test `exact` lưu `Mic` và `Mic2`, tìm `Mic`, mong 1 mà ra `matches=2`. Log cho thấy câu `select` dùng `like`, trong khi yêu cầu là so bằng. Vậy `search` đang gọi nhầm phương thức.
+
+Chỉ cần cho nó gọi `findByLabel`. Cả hai phương thức suy từ tên vẫn giữ lại.
+[code]
+**Chạy tay:** Spring Data đọc `findByLabel` thành `where label = ?`. `Mic` khớp, `Mic2` không, kết quả một dòng. Test `generated` không đổi vì việc sinh id không liên quan truy vấn.
+
+**Sửa nhầm:** đổi sang `findByLabelStartingWith`. Nghe chặt hơn `Containing`, nhưng `Mic2` cũng bắt đầu bằng `Mic`, vẫn ra 2. Sửa bằng cách lấy phần tử đầu danh sách thì chỉ đúng do may thứ tự. Dữ liệu chỉ có một `Mic` không lộ được lỗi nào cả: phải có một nhãn **gần giống**.
+
+Tên phương thức là một phần của truy vấn, nên đổi tên là đổi hành vi. Khi tên dài quá ba điều kiện, nhiều đội chuyển sang `@Query` cho dễ đọc.
+
+[en]
+`exact` saves `Mic` and `Mic2`, searches `Mic`, expects 1 and gets `matches=2`. The log shows the `select` using `like`, while the requirement is equality. So `search` calls the wrong method.
+
+Just make it call `findByLabel`. Both derived methods stay.
+[code]
+**Trace:** Spring Data reads `findByLabel` as `where label = ?`. `Mic` matches, `Mic2` does not, one row. `generated` is unaffected since ID generation has nothing to do with the query.
+
+**Wrong fix:** switching to `findByLabelStartingWith`. It sounds stricter than `Containing`, but `Mic2` also starts with `Mic`, still 2. Taking the first element of the list only works by lucky ordering. Data with a single `Mic` exposes nothing: you need a **near-match** label.
+
+The method name is part of the query, so renaming changes behaviour. Once a name grows past three conditions, many teams switch to `@Query` for readability.
+
+=== 61-4
+[vi]
+"Bắt buộc và duy nhất" là **hai** luật, không phải một. `UNIQUE` chỉ cấm hai giá trị bằng nhau, mà trong SQL `NULL` không bằng `NULL`, nên mặc định bao nhiêu dòng thiếu mã cũng lọt. `NOT NULL` lo phần còn lại. `PRIMARY KEY` trên `id` đã gồm cả hai.
+[code]
+**Chạy tay:** chèn `Mic` và `Mic2`: hai chuỗi khác nhau, được, chung tiền tố không sao. Chèn `A` hai lần: lỗi `23505` (trùng unique). Chèn `NULL`: `23502` (vi phạm not-null). Trùng `id`: `23505`.
+
+Lỗi hay mắc là viết `code text UNIQUE` rồi dừng. Mọi thử nghiệm với mã có chữ đều đúng; chỉ dòng `NULL` mới lộ.
+
+`UNIQUE` phân biệt hoa thường: `Mic` và `mic` là hai mã. Nếu hai máy quét gửi khác kiểu chữ, cần chuẩn hoá trước hoặc unique trên `lower(code)`.
+
+**Đi làm:** kiểm trùng bằng `SELECT` rồi mới `INSERT` trong Java không đủ, vì hai máy quét có thể cùng vượt qua bước kiểm. Ràng buộc ở database mới chốt được.
+
+[en]
+"Required and unique" is **two** rules, not one. `UNIQUE` only forbids equal values, and in SQL `NULL` does not equal `NULL`, so by default any number of rows without a code get in. `NOT NULL` covers that. `PRIMARY KEY` on `id` already includes both.
+[code]
+**Trace:** insert `Mic` and `Mic2`: different strings, accepted, a shared prefix is fine. Insert `A` twice: error `23505` (unique violation). Insert `NULL`: `23502` (not-null violation). Duplicate `id`: `23505`.
+
+The common mistake is writing `code text UNIQUE` and stopping. Every test with real text passes; only a `NULL` row reveals it.
+
+`UNIQUE` is case sensitive: `Mic` and `mic` are two codes. If the scanners differ in case, normalise first or make `lower(code)` unique.
+
+**At work** checking with `SELECT` and then `INSERT` in Java is not enough, since two scanners can both pass the check. Only the database constraint settles it.
+
+=== 61-5
+[vi]
+Đọc đề thành từng ràng buộc rồi gắn đúng từ khoá: phiếu có khoá riêng (`PRIMARY KEY`), thiết bị phải tồn tại (`REFERENCES`), thiết bị và số ngày đều không được thiếu (`NOT NULL`), số ngày trong 1–14 (`CHECK`).
+
+Điểm dễ lọt: `CHECK` chỉ chặn khi điều kiện **sai**. `NULL BETWEEN 1 AND 14` là *unknown*, không phải sai, nên được cho qua. Khoá ngoại cũng bỏ qua giá trị `NULL`.
+[code]
+**Chạy tay:** `(8,2,14)`: thiết bị 2 có, 14 đúng biên, nhận. `(8,99,1)`: `23503`. `(8,2,15)` và `(8,2,0)`: `23514`. `(8,2,NULL)`, `(8,NULL,1)`: `23502`. Hai phiếu cùng id 8: `23505`.
+
+Lỗi hay mắc là `days int CHECK(...)` không kèm `NOT NULL`. Phiếu 15 ngày vẫn bị chặn nên tưởng đã đủ; chỉ phiếu `NULL` mới lọt.
+
+API kiểm trước để người dùng nhận thông báo tử tế; database kiểm để job nhập hay lệnh tay không phá dữ liệu. Phỏng vấn hỏi "giữ toàn vẹn dữ liệu ở đâu" thì câu trả lời là cả hai, với lý do đó.
+
+[en]
+Turn the task into separate rules and give each its keyword: the ticket has its own key (`PRIMARY KEY`), the device must exist (`REFERENCES`), device and days are both required (`NOT NULL`), days lie in 1–14 (`CHECK`).
+
+The easy miss: `CHECK` rejects only when the condition is **false**. `NULL BETWEEN 1 AND 14` is *unknown*, not false, so it passes. A foreign key also ignores `NULL`.
+[code]
+**Trace:** `(8,2,14)`: device 2 exists, 14 is on the boundary, accepted. `(8,99,1)`: `23503`. `(8,2,15)` and `(8,2,0)`: `23514`. `(8,2,NULL)`, `(8,NULL,1)`: `23502`. Two tickets with id 8: `23505`.
+
+The common mistake is `days int CHECK(...)` without `NOT NULL`. A 15-day ticket is still blocked, so it looks complete; only a `NULL` ticket gets in.
+
+The API checks early so users get a friendly message; the database checks so imports and manual statements cannot damage data. Asked "where do you enforce integrity?", answer both, for that reason.

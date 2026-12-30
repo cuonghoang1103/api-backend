@@ -1,0 +1,26 @@
+=== 66-1
+[vi]
+Lượt đầu trả 201 đúng, đọc lại đúng. Nhưng gửi **lần hai** cho cùng Mic cũng được 201 (`id: 2`), trong khi phải là 409. Lần theo `issue`: tìm thiết bị, kiểm `available`, lưu phiếu, trả ticket. Kiểm thì có, nhưng không ai **đổi** `available` thành `false`.
+
+Thêm một dòng gán sau khi kiểm.
+[code]
+**Chạy tay:** lượt 1: `Mic` đang rảnh, gán `false`, lưu phiếu; commit, Hibernate thấy entity đổi và phát `update device set available=?`. Lượt 2 đọc `false`, ném `IllegalStateException`, handler trả 409, chỉ có một phiếu. `days: 0` vẫn 400 từ `@Valid`, chưa vào service.
+
+**Sửa nhầm:** đặt phép gán **trước** `if`: mọi lượt đều "bận", kể cả lượt đầu. Chỉ kiểm mã 201 thì không bao giờ phát hiện lỗi gốc; phải đọc lại trạng thái hoặc mượn lần hai.
+
+Không cần `save(device)`: entity đang được quản lý trong transaction.
+
+**Chỗ còn hở:** hai request cùng lúc có thể cùng đọc `true` và cùng tạo phiếu. Chặn bằng unique index riêng phần, `@Version`, hoặc `UPDATE ... WHERE available`. Test tuần tự xanh không nói gì về chuyện này.
+
+[en]
+The first request returns 201 and reads back fine. But a **second** one for the same Mic also gets 201 (`id: 2`) when it should be 409. Follow `issue`: find the device, check `available`, save the loan, return the ticket. It checks, but nobody **sets** `available` to `false`.
+
+Add one assignment after the check.
+[code]
+**Trace:** request 1: `Mic` is free, set `false`, save the loan; at commit Hibernate sees the changed entity and issues `update device set available=?`. Request 2 reads `false`, throws `IllegalStateException`, the handler returns 409, one loan exists. `days: 0` is still 400 from `@Valid`, never reaching the service.
+
+**Wrong fix:** assigning **before** the `if`: every request is "busy", even the first. Checking only for 201 never finds the original bug; read the state back or borrow twice.
+
+No `save(device)` is needed: the entity is managed inside the transaction.
+
+**Remaining gap:** two simultaneous requests can both read `true` and both create loans. Guard with a partial unique index, `@Version`, or `UPDATE ... WHERE available`. Green sequential tests say nothing about this.

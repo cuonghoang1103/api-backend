@@ -1,0 +1,26 @@
+=== m7-1
+[vi]
+Lạ ở chỗ mã vẫn có `device.available = false`, vậy mà lượt mượn thứ hai vẫn 201. Log không có câu `update device` nào. Thứ thiếu là `@Transactional` trên `issue`.
+
+Không có nó, `findById` chạy trong một transaction ngắn của riêng repository rồi đóng. `device` cầm trên tay đã **rời** persistence context. Gán `false` chỉ đổi đối tượng Java. `loans.save` mở một transaction khác, lưu phiếu, không biết gì về thay đổi kia.
+[code]
+**Chạy tay sau khi trả annotation:** một transaction bao cả đọc, kiểm, gán, lưu. `device` được quản lý tới commit, nên có `insert` phiếu **và** `update` thiết bị, cùng thành hoặc cùng bại. Lượt hai đọc `false`, 409. `days: 0` vẫn 400.
+
+**Sửa nhầm:** thêm `devices.save(device)`. Test xanh, nhưng đó là hai lần commit riêng: lỗi ở giữa để lại thiết bị bận mà không có phiếu, hoặc ngược lại, tuỳ thứ tự. Đặt `@Transactional` lên `find` cũng vô ích.
+
+Đừng dựa vào việc "trong app web có thể tự chạy": open-in-view có thể làm hành vi khác đi và che lỗi.
+
+**Phỏng vấn:** transaction cho tính nguyên tử, không tự chặn hai quầy chạy song song. Muốn chặn cần khoá, `@Version` hoặc ràng buộc unique; test tuần tự không chứng minh được.
+
+[en]
+The odd part: the code does contain `device.available = false`, yet a second loan still gets 201. The log has no `update device`. What is missing is `@Transactional` on `issue`.
+
+Without it, `findById` runs in the repository's own short transaction, which then closes. The `device` you hold has **left** the persistence context. Setting `false` changes a Java object only. `loans.save` opens another transaction, stores the loan and knows nothing of that change.
+[code]
+**Trace with the annotation restored:** one transaction covers read, check, assign and save. `device` stays managed until commit, so there is a loan `insert` **and** a device `update`, succeeding or failing together. The second request reads `false`, 409. `days: 0` is still 400.
+
+**Wrong fix:** adding `devices.save(device)`. Tests turn green, but that is two separate commits: a failure in between leaves a busy device without a loan, or the reverse, depending on order. `@Transactional` on `find` does nothing for this.
+
+Do not rely on "it may just work in the web app": open-in-view can change the behaviour and hide the bug.
+
+**Interview:** a transaction gives atomicity, it does not by itself stop two desks running in parallel. That needs a lock, `@Version` or a unique constraint; sequential tests cannot prove it.

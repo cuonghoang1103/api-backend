@@ -4,4 +4,7 @@ import S01 from './s01-dinh-tuyen.mjs';
 import S01B from './s01b-async-lab.mjs';
 import S02 from './s02-pydantic.mjs';
 import S03 from './s03-depends.mjs';
-export default [S00, [...S01, ...S01B], S02, S03];
+import S04A from './s04-csdl.mjs';
+import S04B from './s04-csdl-b.mjs';
+import S04C from './s04-csdl-c.mjs';
+export default [S00, [...S01, ...S01B], S02, S03, [...S04A, ...S04B, ...S04C]];

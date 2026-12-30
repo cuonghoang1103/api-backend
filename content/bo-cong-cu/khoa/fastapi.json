@@ -33,8 +33,13 @@
     {
       "id": "postgresql",
       "muc": "toi",
-      "bai": "fa-10-4-checkpoint-deploy",
-      "soBai": 4
+      "bai": "fa-4-1-sqlmodel-co-ban",
+      "soBai": 10,
+      "sanCo": true,
+      "ghiChu": {
+        "vi": "Bài 4.1 lấy về bằng một lệnh uv, nằm gọn trong thư mục dự án. Có sẵn PostgreSQL thì dùng bản của bạn cũng được.",
+        "en": "Lesson 4.1 fetches it with one uv command, inside the project folder. If you already have a PostgreSQL, you can use yours."
+      }
     },
     {
       "id": "docker-desktop",

@@ -10,3 +10,10 @@ entrypoint = "main:app"
 
 [dependency-groups]
 dev = ["pytest>=9.2", "ruff>=0.17"]
+db = [
+    "sqlalchemy[asyncio]>=2.1.10",
+    "sqlmodel>=0.0.51",
+    "psycopg[binary]>=3.3",
+    "alembic>=1.20.1",
+    "pixeltable-pgserver>=0.7.2",
+]

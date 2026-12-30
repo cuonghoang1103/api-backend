@@ -572,5 +572,257 @@
    "$ uv run check_lab3.py\n  5  health needs nobody and no desk\n  5  /v1/me for everybody\n  5  401 without a tag, with a wrong one, before all else\n  5  the card\n  5  everybody sees his own parcels, nothing betrays the others\n  5  403 for the wrong role, before the form is read\n  5  lost: status, event, time, name\n  5  a round of deliveries\n  5  forms that make no sense\n  5  all or nothing\n  5  one commit, and only when something was done\n  5  the stamp is missing, the pencil breaks\n  5  no desk free: 503; a crowd at two desks\n65 of 65 points",
    "$ uv run check_lab3.py\n  5  health needs nobody and no desk\n  5  /v1/me for everybody\n  5  401 without a tag, with a wrong one, before all else\n  5  the card\n  5  everybody sees his own parcels, nothing betrays the others\n  5  403 for the wrong role, before the form is read\n  5  lost: status, event, time, name\n  5  a round of deliveries\n  5  forms that make no sense\n  5  all or nothing\n  5  one commit, and only when something was done\n  5  the stamp is missing, the pencil breaks\n  5  no desk free: 503; a crowd at two desks\n65 of 65 points"
   ]
+ },
+ "4-3-n1": {
+  "bam": "b35e3f81cb5e87",
+  "ra": [
+   "$ uv run naive.py\nafter the list:    1\nwith last event:   121\nwith shop:         131\nSM-2120 delivered True\nWHERE %(param_1)s::VARCHAR = events.parcel ORDER BY events.at, events.id",
+   "$ uv run naive.py\nafter the list:    1\nwith last event:   121\nwith shop:         131\nSM-2120 delivered True\nWHERE %(param_1)s::VARCHAR = events.parcel ORDER BY events.at, events.id"
+  ]
+ },
+ "4-3-eager": {
+  "bam": "b2f92fbe872ef7",
+  "ra": [
+   "$ uv run eager.py\nlist, shop, events: 2\nraiseload: 'Parcel.events' is not available due to lazy='raise'\n{'delivered': 76, 'on_truck': 20, 'waiting': 13, 'returned': 8, 'lost': 3}\n[('Khung tranh Số 9', 16), ('Đồ da Thợ Hai', 14)]\ntwo reports: 2",
+   "$ uv run eager.py\nlist, shop, events: 2\nraiseload: 'Parcel.events' is not available due to lazy='raise'\n{'delivered': 76, 'on_truck': 20, 'waiting': 13, 'returned': 8, 'lost': 3}\n[('Khung tranh Số 9', 16), ('Đồ da Thợ Hai', 14)]\ntwo reports: 2"
+  ]
+ },
+ "4-3-hai-dau": {
+  "bam": "4748dd5c214d9b",
+  "ra": [
+   "$ uv run stamps.py\ntwo_stamps -> events_by_fkey\n    returned | history ends with on_truck\none_stamp -> events_by_fkey\n    on_truck | history ends with on_truck",
+   "$ uv run stamps.py\ntwo_stamps -> events_by_fkey\n    returned | history ends with on_truck\none_stamp -> events_by_fkey\n    on_truck | history ends with on_truck"
+  ]
+ },
+ "4-3-khong": {
+  "bam": "62021441c79527",
+  "ra": [
+   "$ uv run ask.py POST /parcels/SM-2078/events kind=on_truck by=D03\n201 Created\n{\n  \"number\": 335\n}\n$ uv run ask.py POST /parcels/SM-9999/events kind=on_truck by=D03\n404 Not Found\n{\n  \"detail\": \"no such parcel\"\n}\n$ uv run ask.py POST /parcels/SM-2078/events kind=on_truck by=D99\n422 Unprocessable Content\n{\n  \"detail\": \"no such person\"\n}\n$ uv run ask.py /parcels/SM-2078\n200 OK\n{\n  \"code\": \"SM-2078\",\n  \"status\": \"on_truck\",\n  \"shop\": {\n    \"name\": \"Mứt gừng Bà Tư\"\n  }\n}",
+   "$ uv run ask.py POST /parcels/SM-2078/events kind=on_truck by=D03\n201 Created\n{\n  \"number\": 335\n}\n$ uv run ask.py POST /parcels/SM-9999/events kind=on_truck by=D03\n404 Not Found\n{\n  \"detail\": \"no such parcel\"\n}\n$ uv run ask.py POST /parcels/SM-2078/events kind=on_truck by=D99\n422 Unprocessable Content\n{\n  \"detail\": \"no such person\"\n}\n$ uv run ask.py /parcels/SM-2078\n200 OK\n{\n  \"code\": \"SM-2078\",\n  \"status\": \"on_truck\",\n  \"shop\": {\n    \"name\": \"Mứt gừng Bà Tư\"\n  }\n}"
+  ]
+ },
+ "4-3-ro": {
+  "bam": "1b18b2f2774376",
+  "ra": [
+   "$ uv run ask.py /careless/SM-2078\n200 OK\n{\n  \"sender\": \"C05\",\n  \"receiver\": \"Đặng Thanh Dung\",\n  \"status\": \"on_truck\",\n  \"code\": \"SM-2078\",\n  \"depot\": \"SG\",\n  \"driver\": \"D03\"\n}\n$ uv run ask.py /careless/SM-2078 verbose==true\n200 OK\n{\n  \"sender\": \"C05\",\n  \"receiver\": \"Đặng Thanh Dung\",\n  \"status\": \"on_truck\",\n  \"code\": \"SM-2078\",\n  \"depot\": \"SG\",\n  \"driver\": \"D03\",\n  \"shop\": {\n    \"role\": \"customer\",\n    \"name\": \"Mứt gừng Bà Tư\",\n    \"email\": \"c05@tradon.example\",\n    \"id\": \"C05\"\n  }\n}",
+   "$ uv run ask.py /careless/SM-2078\n200 OK\n{\n  \"sender\": \"C05\",\n  \"receiver\": \"Đặng Thanh Dung\",\n  \"status\": \"on_truck\",\n  \"code\": \"SM-2078\",\n  \"depot\": \"SG\",\n  \"driver\": \"D03\"\n}\n$ uv run ask.py /careless/SM-2078 verbose==true\n200 OK\n{\n  \"sender\": \"C05\",\n  \"receiver\": \"Đặng Thanh Dung\",\n  \"status\": \"on_truck\",\n  \"code\": \"SM-2078\",\n  \"depot\": \"SG\",\n  \"driver\": \"D03\",\n  \"shop\": {\n    \"role\": \"customer\",\n    \"name\": \"Mứt gừng Bà Tư\",\n    \"email\": \"c05@tradon.example\",\n    \"id\": \"C05\"\n  }\n}"
+  ]
+ },
+ "4-3-lab": {
+  "bam": "217e93bac2b7a8",
+  "ra": [
+   "$ uv run try_run.py\nĐặng Ngọc Dung 5 parcels\n{'code': 'SM-2014', 'shop': 'Đồ da Thợ Hai', 'last': 'on_truck'}\nquestions: 3 ok\nD04/run/SM-2014 201\nD04/run/SM-2014 409\nD04/run/SM-2078 409\n4 left\n[404, 404]",
+   "$ uv run try_run.py\nĐặng Ngọc Dung 5 parcels\n{'code': 'SM-2014', 'shop': 'Đồ da Thợ Hai', 'last': 'on_truck'}\nquestions: 3 ok\nD04/run/SM-2014 201\nD04/run/SM-2014 409\nD04/run/SM-2078 409\n4 left\n[404, 404]"
+  ]
+ },
+ "4-4-im": {
+  "bam": "58ff8be47ae675",
+  "ra": [
+   "$ uv run silent.py\nno error; ['code', 'receiver']\ncolumn parcels.district does not exist",
+   "$ uv run silent.py\nno error; ['code', 'receiver']\ncolumn parcels.district does not exist"
+  ]
+ },
+ "4-4-khoi-dau": {
+  "bam": "a1144f2b0e4a75",
+  "ra": [
+   "$ uv run alembic init migrations\n…\nPlease edit configuration/connection/logging settings in /home/an/tra-don/lessons/4-4-alembic/alembic.ini before proceeding.",
+   "$ uv run alembic init migrations\n…\nPlease edit configuration/connection/logging settings in /home/an/tra-don/lessons/4-4-alembic/alembic.ini before proceeding."
+  ]
+ },
+ "4-4-dau-tien": {
+  "bam": "f7dcc607293840",
+  "ra": [
+   "$ uv run alembic revision --autogenerate -m parcels --rev-id 0001\nGenerating /home/an/tra-don/lessons/4-4-alembic/migrations/versions/0001_parcels.py ...  done\n$ uv run look.py 0001\ndef upgrade() -> None:\n    \"\"\"Upgrade schema.\"\"\"\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.create_table('parcels',\n    sa.Column('code', sa.String(), nullable=False),\n    sa.Column('receiver', sa.String(), nullable=False),\n    sa.Column('fee', sa.Integer(), nullable=False),\n    sa.PrimaryKeyConstraint('code')\n    )\n    # ### end Alembic commands ###\n\n\ndef downgrade() -> None:\n    \"\"\"Downgrade schema.\"\"\"\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.drop_table('parcels')\n    # ### end Alembic commands ###\n$ uv run alembic upgrade head\n$ uv run alembic current\n0001 (head)\n$ uv run pg.py \"INSERT INTO parcels VALUES ('SM-3001', 'Lan', 15000), ('SM-3002', 'Minh', 0)\"\ndone",
+   "$ uv run alembic revision --autogenerate -m parcels --rev-id 0001\nGenerating /home/an/tra-don/lessons/4-4-alembic/migrations/versions/0001_parcels.py ...  done\n$ uv run look.py 0001\ndef upgrade() -> None:\n    \"\"\"Upgrade schema.\"\"\"\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.create_table('parcels',\n    sa.Column('code', sa.String(), nullable=False),\n    sa.Column('receiver', sa.String(), nullable=False),\n    sa.Column('fee', sa.Integer(), nullable=False),\n    sa.PrimaryKeyConstraint('code')\n    )\n    # ### end Alembic commands ###\n\n\ndef downgrade() -> None:\n    \"\"\"Downgrade schema.\"\"\"\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.drop_table('parcels')\n    # ### end Alembic commands ###\n$ uv run alembic upgrade head\n$ uv run alembic current\n0001 (head)\n$ uv run pg.py \"INSERT INTO parcels VALUES ('SM-3001', 'Lan', 15000), ('SM-3002', 'Minh', 0)\"\ndone"
+  ]
+ },
+ "4-4-doi-ten": {
+  "bam": "67e6ab3901fe2e",
+  "ra": [
+   "$ uv run alembic revision --autogenerate -m recipient --rev-id 0002\nGenerating /home/an/tra-don/lessons/4-4-alembic/migrations/versions/0002_recipient.py ...  done\n$ uv run look.py 0002\ndef upgrade() -> None:\n    \"\"\"Upgrade schema.\"\"\"\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.add_column('parcels', sa.Column('recipient', sa.String(), nullable=False))\n    op.drop_column('parcels', 'receiver')\n    # ### end Alembic commands ###\n\n\ndef downgrade() -> None:\n    \"\"\"Downgrade schema.\"\"\"\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.add_column('parcels', sa.Column('receiver', sa.VARCHAR(), autoincrement=False, nullable=False))\n    op.drop_column('parcels', 'recipient')\n    # ### end Alembic commands ###",
+   "$ uv run alembic revision --autogenerate -m recipient --rev-id 0002\nGenerating /home/an/tra-don/lessons/4-4-alembic/migrations/versions/0002_recipient.py ...  done\n$ uv run look.py 0002\ndef upgrade() -> None:\n    \"\"\"Upgrade schema.\"\"\"\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.add_column('parcels', sa.Column('recipient', sa.String(), nullable=False))\n    op.drop_column('parcels', 'receiver')\n    # ### end Alembic commands ###\n\n\ndef downgrade() -> None:\n    \"\"\"Downgrade schema.\"\"\"\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.add_column('parcels', sa.Column('receiver', sa.VARCHAR(), autoincrement=False, nullable=False))\n    op.drop_column('parcels', 'recipient')\n    # ### end Alembic commands ###"
+  ]
+ },
+ "4-4-sua": {
+  "bam": "924c902eafb895",
+  "ra": [
+   "$ uv run alembic upgrade head\n$ uv run pg.py \"SELECT * FROM parcels\"\ncode     recipient  fee\n-------  ---------  -----\nSM-3001  Lan        15000\nSM-3002  Minh       0\n(2 rows)\n$ uv run alembic check\nNo new upgrade operations detected.",
+   "$ uv run alembic upgrade head\n$ uv run pg.py \"SELECT * FROM parcels\"\ncode     recipient  fee\n-------  ---------  -----\nSM-3001  Lan        15000\nSM-3002  Minh       0\n(2 rows)\n$ uv run alembic check\nNo new upgrade operations detected."
+  ]
+ },
+ "4-4-bat-buoc": {
+  "bam": "db4764de8eb2cf",
+  "ra": [
+   "$ uv run alembic revision --autogenerate -m district --rev-id 0003\nGenerating /home/an/tra-don/lessons/4-4-alembic/migrations/versions/0003_district.py ...  done\n$ uv run alembic upgrade head\n…\nsqlalchemy.exc.IntegrityError: (psycopg.errors.NotNullViolation) column \"district\" of relation \"parcels\" contains null values\n[SQL: ALTER TABLE parcels ADD COLUMN district VARCHAR NOT NULL]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)\n$ uv run alembic current\n0002",
+   "$ uv run alembic revision --autogenerate -m district --rev-id 0003\nGenerating /home/an/tra-don/lessons/4-4-alembic/migrations/versions/0003_district.py ...  done\n$ uv run alembic upgrade head\n…\nsqlalchemy.exc.IntegrityError: (psycopg.errors.NotNullViolation) column \"district\" of relation \"parcels\" contains null values\n[SQL: ALTER TABLE parcels ADD COLUMN district VARCHAR NOT NULL]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)\n$ uv run alembic current\n0002"
+  ]
+ },
+ "4-4-ba-buoc": {
+  "bam": "ea32ccfb4ee164",
+  "ra": [
+   "$ uv run alembic upgrade head\n$ uv run pg.py \"SELECT * FROM parcels\"\ncode     recipient  fee    district\n-------  ---------  -----  --------\nSM-3001  Lan        15000  unknown\nSM-3002  Minh       0      unknown\n(2 rows)\n$ uv run alembic check\nNo new upgrade operations detected.\n$ uv run alembic downgrade 0002\n$ uv run alembic current\n0002\n$ uv run alembic upgrade head",
+   "$ uv run alembic upgrade head\n$ uv run pg.py \"SELECT * FROM parcels\"\ncode     recipient  fee    district\n-------  ---------  -----  --------\nSM-3001  Lan        15000  unknown\nSM-3002  Minh       0      unknown\n(2 rows)\n$ uv run alembic check\nNo new upgrade operations detected.\n$ uv run alembic downgrade 0002\n$ uv run alembic current\n0002\n$ uv run alembic upgrade head"
+  ]
+ },
+ "4-4-bo-sot": {
+  "bam": "83ce4e25f42269",
+  "ra": [
+   "$ uv run blind.py\nadd_index ix_parcels_receiver",
+   "$ uv run blind.py\nadd_index ix_parcels_receiver"
+  ]
+ },
+ "4-4-quyen": {
+  "bam": "2739ca44129a4b",
+  "ra": [
+   "$ uv run roles.py\nok    INSERT INTO parcels VALUES ('SM-3001', 'Lan')\nok    UPDATE parcels SET receiver = 'Minh'\nno    DELETE FROM parcels -> permission denied for table parcels\nno    ALTER TABLE parcels DROP COLUMN receiver -> must be owner of table parcels\nno    DROP TABLE parcels -> must be owner of table parcels",
+   "$ uv run roles.py\nok    INSERT INTO parcels VALUES ('SM-3001', 'Lan')\nok    UPDATE parcels SET receiver = 'Minh'\nno    DELETE FROM parcels -> permission denied for table parcels\nno    ALTER TABLE parcels DROP COLUMN receiver -> must be owner of table parcels\nno    DROP TABLE parcels -> must be owner of table parcels"
+  ]
+ },
+ "4-4-lab": {
+  "bam": "7ba27ddd2d6c31",
+  "ra": [
+   "$ uv run alembic upgrade head\n$ uv run alembic check\nNo new upgrade operations detected.\n$ uv run alembic downgrade 0003\n$ uv run alembic upgrade head\n$ uv run alembic current\n0004 (head)\n$ uv run pg.py \"SELECT * FROM parcels\"\ncode     recipient  fee    district  cod\n-------  ---------  -----  --------  ---\nSM-3001  Lan        15000  unknown   0\nSM-3002  Minh       0      unknown   0\n(2 rows)\n$ uv run pg.py \"INSERT INTO parcels VALUES ('SM-3003', 'An', 0, 'Hue', -5)\"\nCheckViolation: new row for relation \"parcels\" violates check constraint \"cod_not_negative\"\nDETAIL:  Failing row contains (SM-3003, An, 0, Hue, -5).",
+   "$ uv run alembic upgrade head\n$ uv run alembic check\nNo new upgrade operations detected.\n$ uv run alembic downgrade 0003\n$ uv run alembic upgrade head\n$ uv run alembic current\n0004 (head)\n$ uv run pg.py \"SELECT * FROM parcels\"\ncode     recipient  fee    district  cod\n-------  ---------  -----  --------  ---\nSM-3001  Lan        15000  unknown   0\nSM-3002  Minh       0      unknown   0\n(2 rows)\n$ uv run pg.py \"INSERT INTO parcels VALUES ('SM-3003', 'An', 0, 'Hue', -5)\"\nCheckViolation: new row for relation \"parcels\" violates check constraint \"cod_not_negative\"\nDETAIL:  Failing row contains (SM-3003, An, 0, Hue, -5)."
+  ]
+ },
+ "4-5-dua": {
+  "bam": "6238ee41a88bc9",
+  "ra": [
+   "$ uv run ask_first.py\nask_first    booked: 20   places left: 0",
+   "$ uv run ask_first.py\nask_first    booked: 20   places left: 0"
+  ]
+ },
+ "4-5-sua": {
+  "bam": "45a87b14b1fa79",
+  "ra": [
+   "$ uv run safe.py\nin_one_go    booked:  1   places left: 0\nwith_lock    booked:  1   places left: 0",
+   "$ uv run safe.py\nin_one_go    booked:  1   places left: 0\nwith_lock    booked:  1   places left: 0"
+  ]
+ },
+ "4-5-phien-ban": {
+  "bam": "8035813be05b98",
+  "ra": [
+   "$ uv run ask.py /parcels/SM-2078\n200 OK\n{\n  \"address\": \"11 Bến Nước\",\n  \"note\": \"\",\n  \"version\": 1\n}\n$ uv run ask.py PUT /parcels/SM-2078 \"address=17 Bến Nước\" note= version:=1\n200 OK\n{\n  \"address\": \"17 Bến Nước\",\n  \"note\": \"\",\n  \"version\": 2\n}\n$ uv run ask.py PUT /parcels/SM-2078 \"address=11 Bến Nước\" \"note=has a dog\" version:=1\n409 Conflict\n{\n  \"detail\": \"somebody was faster; load it again\"\n}",
+   "$ uv run ask.py /parcels/SM-2078\n200 OK\n{\n  \"address\": \"11 Bến Nước\",\n  \"note\": \"\",\n  \"version\": 1\n}\n$ uv run ask.py PUT /parcels/SM-2078 \"address=17 Bến Nước\" note= version:=1\n200 OK\n{\n  \"address\": \"17 Bến Nước\",\n  \"note\": \"\",\n  \"version\": 2\n}\n$ uv run ask.py PUT /parcels/SM-2078 \"address=11 Bến Nước\" \"note=has a dog\" version:=1\n409 Conflict\n{\n  \"detail\": \"somebody was faster; load it again\"\n}"
+  ]
+ },
+ "4-5-khoa-cheo": {
+  "bam": "428e5b98a9ad87",
+  "ra": [
+   "$ uv run crossed.py\ncrossed: ['DeadlockDetected', 'ok']\nsorted:  ['ok', 'ok']",
+   "$ uv run crossed.py\ncrossed: ['DeadlockDetected', 'ok']\nsorted:  ['ok', 'ok']"
+  ]
+ },
+ "4-5-lab": {
+  "bam": "6a8fecad01f9d0",
+  "ra": [
+   "$ uv run try_wallet.py\ndifferent keys: {(201, None): 3, (409, 'not enough money'): 17}\nthe same key:   {(201, None): 1, (409, 'already paid'): 19}\nunknown shop:   (409, 'not enough money') (409, 'not enough money')\nmoney left:     {'C01': 10, 'C02': 70}\npayments:       4",
+   "$ uv run try_wallet.py\ndifferent keys: {(201, None): 3, (409, 'not enough money'): 17}\nthe same key:   {(201, None): 1, (409, 'already paid'): 19}\nunknown shop:   (409, 'not enough money') (409, 'not enough money')\nmoney left:     {'C01': 10, 'C02': 70}\npayments:       4"
+  ]
+ },
+ "4-6-mo": {
+  "bam": "b1491e4a673f00",
+  "ra": [
+   "$ uv run alembic init migrations\n…\nPlease edit configuration/connection/logging settings in /home/an/tra-don/lessons/4-6-lab/alembic.ini before proceeding.",
+   "$ uv run alembic init migrations\n…\nPlease edit configuration/connection/logging settings in /home/an/tra-don/lessons/4-6-lab/alembic.ini before proceeding."
+  ]
+ },
+ "4-6-cham": {
+  "bam": "d5c4c72a7a5517",
+  "ra": [
+   "$ uv run check_lab4.py\n  5  the migration builds everything, main.py nothing\n  5  alembic check, down to nothing and up again\n  5  the tables themselves refuse nonsense\n  5  the card\n  5  the list: filters, pages\n  5  at most 3 questions, however long the list\n  5  the numbers of a depot\n  5  a new parcel\n  5  the same code twelve times at once\n  5  a pickup\n  5  nine drivers, one parcel; a full truck\n  5  a round: all or nothing\n  5  crossed rounds, no transaction left open\n65 of 65 points",
+   "$ uv run check_lab4.py\n  5  the migration builds everything, main.py nothing\n  5  alembic check, down to nothing and up again\n  5  the tables themselves refuse nonsense\n  5  the card\n  5  the list: filters, pages\n  5  at most 3 questions, however long the list\n  5  the numbers of a depot\n  5  a new parcel\n  5  the same code twelve times at once\n  5  a pickup\n  5  nine drivers, one parcel; a full truck\n  5  a round: all or nothing\n  5  crossed rounds, no transaction left open\n65 of 65 points"
+  ]
+ },
+ "4-1-nho": {
+  "bam": "307a2bec45aafa",
+  "ra": [
+   "$ uv run pg.py --empty\nlesson_4_1_memory is empty now\n$ uv run visits.py\nlist: 1   table: 1\n$ uv run visits.py\nlist: 1   table: 2\n$ uv run visits.py\nlist: 1   table: 3",
+   "$ uv run pg.py --empty\nlesson_4_1_memory is empty now\n$ uv run visits.py\nlist: 1   table: 1\n$ uv run visits.py\nlist: 1   table: 2\n$ uv run visits.py\nlist: 1   table: 3"
+  ]
+ },
+ "4-1-nghe-len": {
+  "bam": "8a68693ace450e",
+  "ra": [
+   "$ uv run listen.py\ncreate_all\n    CREATE TABLE parcels ( code VARCHAR NOT NULL, receiver VARCHAR NOT NULL, fee INTEGER NOT NULL, promised DATE, PRIMARY KEY (code) ) \nadd\ncommit\n    INSERT INTO parcels (code, receiver, fee, promised) VALUES (%(code)s::VARCHAR, %(receiver)s::VARCHAR, %(fee)s::INTEGER, %(promised)s::DATE) {'code': 'SM-3001', 'receiver': 'Lan', 'fee': 15000, 'promised': None}\nlan.fee\n    SELECT parcels.code, parcels.receiver, parcels.fee, parcels.promised FROM parcels WHERE parcels.code = %(pk_1)s::VARCHAR {'pk_1': 'SM-3001'}\n  = 15000\nselect\n    SELECT parcels.code, parcels.receiver, parcels.fee, parcels.promised FROM parcels WHERE parcels.fee < %(fee_1)s::INTEGER ORDER BY parcels.code {'fee_1': 20000}\n  = ['Lan']",
+   "$ uv run listen.py\ncreate_all\n    CREATE TABLE parcels ( code VARCHAR NOT NULL, receiver VARCHAR NOT NULL, fee INTEGER NOT NULL, promised DATE, PRIMARY KEY (code) ) \nadd\ncommit\n    INSERT INTO parcels (code, receiver, fee, promised) VALUES (%(code)s::VARCHAR, %(receiver)s::VARCHAR, %(fee)s::INTEGER, %(promised)s::DATE) {'code': 'SM-3001', 'receiver': 'Lan', 'fee': 15000, 'promised': None}\nlan.fee\n    SELECT parcels.code, parcels.receiver, parcels.fee, parcels.promised FROM parcels WHERE parcels.code = %(pk_1)s::VARCHAR {'pk_1': 'SM-3001'}\n  = 15000\nselect\n    SELECT parcels.code, parcels.receiver, parcels.fee, parcels.promised FROM parcels WHERE parcels.fee < %(fee_1)s::INTEGER ORDER BY parcels.code {'fee_1': 20000}\n  = ['Lan']"
+  ]
+ },
+ "4-1-mot-lop": {
+  "bam": "c41066af63393b",
+  "ra": [
+   "$ uv run one_class.py\n200 \"saved\" {'code': 'SM-3001', 'receiver': 'Lan', 'weight_kg': 2.5}\n200 \"saved\" {'code': 'SM-3002', 'receiver': 'Minh', 'weight_kg': -2.5}\n200 \"saved\" {'code': 'XX-1', 'receiver': 'Ngọc', 'weight_kg': 9000}\n200 \"saved\" {'code': 'SM-3004', 'receiver': 'Sơn', 'weight_kg': 4, 'fee': 0, 'status': 'delivered'}\n500 Internal Server Error {'code': 'SM-3005', 'weight_kg': 1}\n$ uv run pg.py \"select * from parcels order by code\"\ncode     receiver  weight_kg  fee    status\n-------  --------  ---------  -----  ---------\nSM-3001  Lan       2.5        15000  waiting\nSM-3002  Minh      -2.5       15000  waiting\nSM-3004  Sơn       4.0        0      delivered\nXX-1     Ngọc      9000.0     15000  waiting\n(4 rows)",
+   "$ uv run one_class.py\n200 \"saved\" {'code': 'SM-3001', 'receiver': 'Lan', 'weight_kg': 2.5}\n200 \"saved\" {'code': 'SM-3002', 'receiver': 'Minh', 'weight_kg': -2.5}\n200 \"saved\" {'code': 'XX-1', 'receiver': 'Ngọc', 'weight_kg': 9000}\n200 \"saved\" {'code': 'SM-3004', 'receiver': 'Sơn', 'weight_kg': 4, 'fee': 0, 'status': 'delivered'}\n500 Internal Server Error {'code': 'SM-3005', 'weight_kg': 1}\n$ uv run pg.py \"select * from parcels order by code\"\ncode     receiver  weight_kg  fee    status\n-------  --------  ---------  -----  ---------\nSM-3001  Lan       2.5        15000  waiting\nSM-3002  Minh      -2.5       15000  waiting\nSM-3004  Sơn       4.0        0      delivered\nXX-1     Ngọc      9000.0     15000  waiting\n(4 rows)"
+  ]
+ },
+ "4-1-mot-nha": {
+  "bam": "2f4ab78e580462",
+  "ra": [
+   "$ uv run ask.py POST /parcels code=SM-3001 receiver=Lan weight_kg:=2.5\n201 Created\n{\n  \"code\": \"SM-3001\",\n  \"receiver\": \"Lan\",\n  \"weight_kg\": 2.5,\n  \"fee\": 21000,\n  \"status\": \"waiting\"\n}\n$ uv run ask.py POST /parcels code=SM-3001 receiver=Minh weight_kg:=1\n409 Conflict\n{\n  \"detail\": \"SM-3001 is taken\"\n}\n$ uv run ask.py POST /parcels code=SM-3002 receiver=Minh weight_kg:=-2.5\n…\n      ],\n      \"msg\": \"Input should be greater than 0\",\n      \"input\": -2.5,\n      \"ctx\": {\n        \"gt\": 0.0\n      }\n    }\n  ]\n}\n$ uv run ask.py POST /parcels code=SM-3004 receiver=Sơn weight_kg:=4 fee:=0\n…\n      \"loc\": [\n        \"body\",\n        \"fee\"\n      ],\n      \"msg\": \"Extra inputs are not permitted\",\n      \"input\": 0\n    }\n  ]\n}\n$ uv run ask.py POST /parcels code=XX-1 receiver=An weight_kg:=1\n…\n      ],\n      \"msg\": \"String should match pattern '^SM-[0-9]{4}$'\",\n      \"input\": \"XX-1\",\n      \"ctx\": {\n        \"pattern\": \"^SM-[0-9]{4}$\"\n      }\n    }\n  ]\n}\n$ uv run ask.py /parcels/SM-3001\n200 OK\n{\n  \"code\": \"SM-3001\",\n  \"receiver\": \"Lan\",\n  \"weight_kg\": 2.5,\n  \"fee\": 21000,\n  \"status\": \"waiting\"\n}",
+   "$ uv run ask.py POST /parcels code=SM-3001 receiver=Lan weight_kg:=2.5\n201 Created\n{\n  \"code\": \"SM-3001\",\n  \"receiver\": \"Lan\",\n  \"weight_kg\": 2.5,\n  \"fee\": 21000,\n  \"status\": \"waiting\"\n}\n$ uv run ask.py POST /parcels code=SM-3001 receiver=Minh weight_kg:=1\n409 Conflict\n{\n  \"detail\": \"SM-3001 is taken\"\n}\n$ uv run ask.py POST /parcels code=SM-3002 receiver=Minh weight_kg:=-2.5\n…\n      ],\n      \"msg\": \"Input should be greater than 0\",\n      \"input\": -2.5,\n      \"ctx\": {\n        \"gt\": 0.0\n      }\n    }\n  ]\n}\n$ uv run ask.py POST /parcels code=SM-3004 receiver=Sơn weight_kg:=4 fee:=0\n…\n      \"loc\": [\n        \"body\",\n        \"fee\"\n      ],\n      \"msg\": \"Extra inputs are not permitted\",\n      \"input\": 0\n    }\n  ]\n}\n$ uv run ask.py POST /parcels code=XX-1 receiver=An weight_kg:=1\n…\n      ],\n      \"msg\": \"String should match pattern '^SM-[0-9]{4}$'\",\n      \"input\": \"XX-1\",\n      \"ctx\": {\n        \"pattern\": \"^SM-[0-9]{4}$\"\n      }\n    }\n  ]\n}\n$ uv run ask.py /parcels/SM-3001\n200 OK\n{\n  \"code\": \"SM-3001\",\n  \"receiver\": \"Lan\",\n  \"weight_kg\": 2.5,\n  \"fee\": 21000,\n  \"status\": \"waiting\"\n}"
+  ]
+ },
+ "4-1-nhat-ky": {
+  "bam": "b62597d9fc7cde",
+  "ra": [
+   "$ uv run log.py\nhide_parameters = False\n        (psycopg.errors.NotNullViolation) null value in column \"code\" of r\n   LEAK DETAIL:  Failing row contains (null, Lan, 0000 123 456).\n        [SQL: INSERT INTO parcels (receiver, phone) VALUES (%(receiver)s, \n   LEAK [parameters: {'receiver': 'Lan', 'phone': '0000 123 456'}]\n        (Background on this error at: https://sqlalche.me/e/21/gkpj)\n   safe: NotNullViolation parcels code\nhide_parameters = True\n        (psycopg.errors.NotNullViolation) null value in column \"code\" of r\n   LEAK DETAIL:  Failing row contains (null, Lan, 0000 123 456).\n        [SQL: INSERT INTO parcels (receiver, phone) VALUES (%(receiver)s, \n        [SQL parameters hidden due to hide_parameters=True]\n        (Background on this error at: https://sqlalche.me/e/21/gkpj)\n   safe: NotNullViolation parcels code",
+   "$ uv run log.py\nhide_parameters = False\n        (psycopg.errors.NotNullViolation) null value in column \"code\" of r\n   LEAK DETAIL:  Failing row contains (null, Lan, 0000 123 456).\n        [SQL: INSERT INTO parcels (receiver, phone) VALUES (%(receiver)s, \n   LEAK [parameters: {'receiver': 'Lan', 'phone': '0000 123 456'}]\n        (Background on this error at: https://sqlalche.me/e/21/gkpj)\n   safe: NotNullViolation parcels code\nhide_parameters = True\n        (psycopg.errors.NotNullViolation) null value in column \"code\" of r\n   LEAK DETAIL:  Failing row contains (null, Lan, 0000 123 456).\n        [SQL: INSERT INTO parcels (receiver, phone) VALUES (%(receiver)s, \n        [SQL parameters hidden due to hide_parameters=True]\n        (Background on this error at: https://sqlalche.me/e/21/gkpj)\n   safe: NotNullViolation parcels code"
+  ]
+ },
+ "4-1-lab": {
+  "bam": "04b308c7eec2af",
+  "ra": [
+   "$ uv run try_garage.py\n201 {'plate': '29H-10001', 'depot': 'HN', 'load_kg': 900, 'mileage': 0}\n201 {'plate': '29H-10002', 'depot': 'HN', 'load_kg': 2500, 'mileage': 0}\n201 {'plate': '51C-30001', 'depot': 'SG', 'load_kg': 1500, 'mileage': 0}\n409 {'detail': '51C-30001 is taken'}\n422 ['depot']\n422 ['load_kg', 'mileage']\n422 ['plate']\n['29H-10002', '29H-10001']\n[2500, 1500, 900]\nstill lent out: 0",
+   "$ uv run try_garage.py\n201 {'plate': '29H-10001', 'depot': 'HN', 'load_kg': 900, 'mileage': 0}\n201 {'plate': '29H-10002', 'depot': 'HN', 'load_kg': 2500, 'mileage': 0}\n201 {'plate': '51C-30001', 'depot': 'SG', 'load_kg': 1500, 'mileage': 0}\n409 {'detail': '51C-30001 is taken'}\n422 ['depot']\n422 ['load_kg', 'mileage']\n422 ['plate']\n['29H-10002', '29H-10001']\n[2500, 1500, 900]\nstill lent out: 0"
+  ]
+ },
+ "4-2-hoi": {
+  "bam": "fcdc012b8d7113",
+  "ra": [
+   "$ uv run questions.py\nget         SM-2001 delivered 2026-12-25\nscalars     ['SM-2018', 'SM-2073', 'SM-2077', 'SM-2086', 'SM-2115']\nscalar      3\nexecute     [('SM-2005', 51000), ('SM-2006', 51000)]\nthe trap    Row 1 SM-2001\nnone        None",
+   "$ uv run questions.py\nget         SM-2001 delivered 2026-12-25\nscalars     ['SM-2018', 'SM-2073', 'SM-2077', 'SM-2086', 'SM-2115']\nscalar      3\nexecute     [('SM-2005', 51000), ('SM-2006', 51000)]\nthe trap    Row 1 SM-2001\nnone        None"
+  ]
+ },
+ "4-2-async": {
+  "bam": "0e751ae3bbb78e",
+  "ra": [
+   "$ uv run ask.py /depots/HN/waiting\n200 OK\n2\n$ uv run ask.py POST /parcels/SM-2014/lost\n200 OK\n{\n  \"code\": \"SM-2014\",\n  \"status\": \"lost\"\n}\n$ uv run ask.py POST /parcels/SM-2014/lost\n409 Conflict\n{\n  \"detail\": \"SM-2014 is lost\"\n}",
+   "$ uv run ask.py /depots/HN/waiting\n200 OK\n2\n$ uv run ask.py POST /parcels/SM-2014/lost\n200 OK\n{\n  \"code\": \"SM-2014\",\n  \"status\": \"lost\"\n}\n$ uv run ask.py POST /parcels/SM-2014/lost\n409 Conflict\n{\n  \"detail\": \"SM-2014 is lost\"\n}"
+  ]
+ },
+ "4-2-do": {
+  "bam": "edbf763a70aa3e",
+  "ra": [
+   "$ uv run many.py /def /await /await-wide\n/def                100 requests    0.80 s  {200: 100}\n/await              100 requests    0.75 s  {200: 100}\n/await-wide         100 requests    0.25 s  {200: 100}\n$ uv run many.py /def /await /await-wide\n/def                100 requests    0.79 s  {200: 100}\n/await              100 requests    0.74 s  {200: 100}\n/await-wide         100 requests    0.23 s  {200: 100}",
+   "$ uv run many.py /def /await /await-wide\n/def                100 requests    0.80 s  {200: 100}\n/await              100 requests    0.75 s  {200: 100}\n/await-wide         100 requests    0.25 s  {200: 100}\n$ uv run many.py /def /await /await-wide\n/def                100 requests    0.79 s  {200: 100}\n/await              100 requests    0.74 s  {200: 100}\n/await-wide         100 requests    0.23 s  {200: 100}"
+  ]
+ },
+ "4-2-tron": {
+  "bam": "608e535ceaba82",
+  "ra": [
+   "$ uv run many.py -n 20 /mixed\n/mixed               20 requests   11.70 s  {200: 15, 500: 5}\n$ uv run many.py -n 20 /mixed\n/mixed               20 requests    2.11 s  {200: 20}",
+   "$ uv run many.py -n 20 /mixed\n/mixed               20 requests   11.70 s  {200: 15, 500: 5}\n$ uv run many.py -n 20 /mixed\n/mixed               20 requests    2.11 s  {200: 20}"
+  ]
+ },
+ "4-2-vap": {
+  "bam": "9dbedd261e35c7",
+  "ra": [
+   "$ uv run stumble.py\n1. one session, three questions at the same time\n   120\n   This session is provisioning a new connection; concurrent operations are not permitted (Background on this error at: https://sqlalche.me/e/21/isce)\n   This session is provisioning a new connection; concurrent operations are not permitted (Background on this error at: https://sqlalche.me/e/21/isce)\n2. reading after the commit\n   (sqlalchemy.exc.MissingGreenlet) greenlet_spawn has not been called; can't call await_() here. Was IO attempted in an unexpected place?\n3. the forgotten await\n   coroutine\n   120",
+   "$ uv run stumble.py\n1. one session, three questions at the same time\n   120\n   This session is provisioning a new connection; concurrent operations are not permitted (Background on this error at: https://sqlalche.me/e/21/isce)\n   This session is provisioning a new connection; concurrent operations are not permitted (Background on this error at: https://sqlalche.me/e/21/isce)\n2. reading after the commit\n   (sqlalchemy.exc.MissingGreenlet) greenlet_spawn has not been called; can't call await_() here. Was IO attempted in an unexpected place?\n3. the forgotten await\n   coroutine\n   120"
+  ]
+ },
+ "4-2-tran": {
+  "bam": "a35025e1398cb7",
+  "ra": [
+   "$ uv run ask.py /report seconds==0.1\n200 OK\n\"here it is\"\n$ uv run ask.py /report seconds==20\n503 Service Unavailable\nretry-after: 2\n{\n  \"detail\": \"this question takes too long\"\n}\n$ uv run many.py -n 12 \"/report?seconds=0.4\"\n/report?seconds=0.4   12 requests    0.83 s  {200: 6, 503: 6}",
+   "$ uv run ask.py /report seconds==0.1\n200 OK\n\"here it is\"\n$ uv run ask.py /report seconds==20\n503 Service Unavailable\nretry-after: 2\n{\n  \"detail\": \"this question takes too long\"\n}\n$ uv run many.py -n 12 \"/report?seconds=0.4\"\n/report?seconds=0.4   12 requests    0.83 s  {200: 6, 503: 6}"
+  ]
+ },
+ "4-2-lab": {
+  "bam": "9526369abb5fb2",
+  "ra": [
+   "$ uv run try_board.py\n/drivers/D03/parcels?status=on_truck ['SM-2078', 'SM-2087']\n/drivers/D99/parcels []\n/depots/HUE/takings {'parcels': 12, 'fees': 324000}\n/depots/DN/takings {'parcels': 0, 'fees': 0}\n200 {'code': 'SM-2006', 'driver': 'D03', 'status': 'on_truck'}\n409 {'detail': 'SM-2006 is on_truck'}\n404 {'detail': 'no parcel SM-0001'}\n['SM-2006', 'SM-2078', 'SM-2087']\nstill lent out: 0",
+   "$ uv run try_board.py\n/drivers/D03/parcels?status=on_truck ['SM-2078', 'SM-2087']\n/drivers/D99/parcels []\n/depots/HUE/takings {'parcels': 12, 'fees': 324000}\n/depots/DN/takings {'parcels': 0, 'fees': 0}\n200 {'code': 'SM-2006', 'driver': 'D03', 'status': 'on_truck'}\n409 {'detail': 'SM-2006 is on_truck'}\n404 {'detail': 'no parcel SM-0001'}\n['SM-2006', 'SM-2078', 'SM-2087']\nstill lent out: 0"
+  ]
  }
 }

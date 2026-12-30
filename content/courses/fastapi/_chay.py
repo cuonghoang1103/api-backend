@@ -5,7 +5,7 @@ GOC = "/private/tmp/tra-don" if sys.platform == "darwin" else "/tmp/tra-don"
 NHA = "/home/an/tra-don"
 BIN = os.path.dirname(os.path.abspath(sys.executable))
 BO = os.environ["FA_BO"]
-ENV = {**{k: v for k, v in os.environ.items() if k in ("HOME", "LANG", "TMPDIR", "USER") or k.startswith("UV_")},
+ENV = {**{k: v for k, v in os.environ.items() if k in ("HOME", "LANG", "TMPDIR", "USER") or k.startswith("UV_") or k == "PG_SERVER"},   # PG_SERVER: cụm PostgreSQL riêng của người soạn (Chương 4), xem _ma/pg.py
        "PATH": BIN + ":" + os.environ["PATH"], "PYTHONUNBUFFERED": "1", "PYTHONUTF8": "1", "NO_COLOR": "1", "LC_ALL": "en_US.UTF-8",
        "PYTHONDONTWRITEBYTECODE": "1", "COLUMNS": "80", "UV_PROJECT_ENVIRONMENT": os.path.dirname(BIN), "UV_NO_SYNC": "1", "PYTHONHASHSEED": "0", "GIT_CONFIG_GLOBAL": "/dev/null", "DO_NOT_TRACK": "1", "OPENAI_AGENTS_DISABLE_TRACING": "1"}   # uv init chép tên và email từ git vào pyproject.toml
 
@@ -72,6 +72,10 @@ def chay_khoi(v):
         os.makedirs(os.path.dirname(os.path.join(O, ten)) or O, exist_ok=True)
         with open(os.path.join(O, ten), "w", encoding="utf-8", newline="") as f:
             f.write(nd)
+    if "pg.py" in v["tep"]:   # khối nào cũng bắt đầu với cơ sở dữ liệu trống của thư mục đó
+        if not ENV.get("PG_SERVER"):
+            raise RuntimeError("đặt PG_SERVER=postgresql://user@127.0.0.1:<cổng cụm riêng> trước khi chạy")
+        subprocess.run([sys.executable, "pg.py", "--empty"], cwd=O, env=ENV, stdout=subprocess.DEVNULL, check=True)
     if v.get("nen"):
         with contextlib.suppress(OSError), socket.create_connection(("127.0.0.1", v["nen"]["cong"]), 1):
             raise RuntimeError(f"cổng {v['nen']['cong']} đang có chương trình khác dùng, kết quả sẽ không đáng tin")

@@ -1951,5 +1951,117 @@
    "$ uv run try_it.py\nfee                fee ASC, code ASC\n-fee,weight        fee DESC, weight_kg ASC, code ASC\n-code              code DESC\nstatus,-code,fee   status ASC, code DESC, fee ASC\n10 of 10 refused",
    "$ uv run try_it.py\nfee                fee ASC, code ASC\n-fee,weight        fee DESC, weight_kg ASC, code ASC\n-code              code DESC\nstatus,-code,fee   status ASC, code DESC, fee ASC\n10 of 10 refused"
   ]
+ },
+ "13-2-lab": {
+  "bam": "ce5598469383e5",
+  "ra": [
+   "$ uv run try_it.py\nprice    connections held too long\nquote    threads waiting\nhistory  a slow question\nall      computing\nlist     too many questions\nquiet    not in here\nnot in here\nnot in here",
+   "$ uv run try_it.py\nprice    connections held too long\nquote    threads waiting\nhistory  a slow question\nall      computing\nlist     too many questions\nquiet    not in here\nnot in here\nnot in here"
+  ]
+ },
+ "13-2-bon": {
+  "bam": "55fbb57a4240dd",
+  "ra": [
+   "$ uv run fill.py\n$ uv run look.py\n/price/SM-7     136/s   pool  4.9  threads 38.3  loop_ms  1.1  cpu 0.13  sql  1.0  sql_ms  0.8\n/quote         1162/s   pool  0.0  threads 39.6  loop_ms  0.5  cpu 0.29  sql  0.0  sql_ms  0.0\n/history/SM-7   349/s   pool  4.9  threads 39.0  loop_ms  0.5  cpu 0.44  sql  1.0  sql_ms 13.4\n/all           1036/s   pool  0.0  threads 39.1  loop_ms  9.5  cpu  1.0  sql  0.0  sql_ms  0.0",
+   "$ uv run fill.py\n$ uv run look.py\n/price/SM-7     136/s   pool  4.9  threads 38.3  loop_ms  1.1  cpu 0.13  sql  1.0  sql_ms  0.8\n/quote         1162/s   pool  0.0  threads 39.6  loop_ms  0.5  cpu 0.29  sql  0.0  sql_ms  0.0\n/history/SM-7   349/s   pool  4.9  threads 39.0  loop_ms  0.5  cpu 0.44  sql  1.0  sql_ms 13.4\n/all           1036/s   pool  0.0  threads 39.1  loop_ms  9.5  cpu  1.0  sql  0.0  sql_ms  0.0"
+  ]
+ },
+ "13-2-mot": {
+  "bam": "49edf3cf5c876d",
+  "ra": [
+   "$ uv run fill.py\n$ uv run one.py\n                          price    quote  history      all\npool 5 -> 20                4.0      1.0      1.3      1.0\nthreads 40 -> 120           1.0      1.9      1.0      1.0\nconnection back early       7.9      1.0      0.9      1.0\nindex                       1.0      1.0      4.5      1.0\n50 instead of 3000          1.0      1.0      1.0      2.8\n4 workers                   4.2      1.8      1.1      1.8",
+   "$ uv run fill.py\n$ uv run one.py\n                          price    quote  history      all\npool 5 -> 20                4.0      1.0      1.3      1.0\nthreads 40 -> 120           1.0      1.9      1.0      1.0\nconnection back early       7.9      1.0      0.9      1.0\nindex                       1.0      1.0      4.5      1.0\n50 instead of 3000          1.0      1.0      1.0      2.8\n4 workers                   4.2      1.8      1.1      1.8"
+  ]
+ },
+ "13-3-lab": {
+  "bam": "65e9dfea6d9f7c",
+  "ra": [
+   "$ uv run try_it.py\n2 places, 3 in line, 9 come:    {200: 5, 503: 4}\na moment later:                 {200: 5}\nnobody waits 0.4 s:             {200: 1, 503: 3}\nno line, one after the other:   {200: 1} {200: 1}\na crash gives the place back:   {500: 1} {500: 1}\nthe place in line is free:      200 200",
+   "$ uv run try_it.py\n2 places, 3 in line, 9 come:    {200: 5, 503: 4}\na moment later:                 {200: 5}\nnobody waits 0.4 s:             {200: 1, 503: 3}\nno line, one after the other:   {200: 1} {200: 1}\na crash gives the place back:   {500: 1} {500: 1}\nthe place in line is free:      200 200"
+  ]
+ },
+ "13-3-sap": {
+  "bam": "be58913089c076",
+  "ra": [
+   "$ uv run evening.py\n80 per second\n  no ceiling    printed 400   received 400   p95   64 ms   /track failed 0 of 50\n  endless line  printed 400   received 400   p95   64 ms   /track failed 0 of 50\n  door          printed 400   received 400   p95   64 ms   /track failed 0 of 50\n200 per second\n  no ceiling    printed 548   received 163   p95  968 ms   /track failed 38 of 50\n  endless line  printed 546   received 158   p95  952 ms   /track failed 0 of 50\n  door          printed 465   received 465   p95  173 ms   /track failed 0 of 50",
+   "$ uv run evening.py\n80 per second\n  no ceiling    printed 400   received 400   p95   64 ms   /track failed 0 of 50\n  endless line  printed 400   received 400   p95   64 ms   /track failed 0 of 50\n  door          printed 400   received 400   p95   64 ms   /track failed 0 of 50\n200 per second\n  no ceiling    printed 548   received 163   p95  968 ms   /track failed 38 of 50\n  endless line  printed 546   received 158   p95  952 ms   /track failed 0 of 50\n  door          printed 465   received 465   p95  173 ms   /track failed 0 of 50"
+  ]
+ },
+ "13-3-uv": {
+  "bam": "ef9e83a0eb6fc7",
+  "ra": [
+   "$ uv run wall.py\nlabels:  {200: 470, 503: 530}\n/track:  {200: 5, 503: 45}",
+   "$ uv run wall.py\nlabels:  {200: 470, 503: 530}\n/track:  {200: 5, 503: 45}"
+  ]
+ },
+ "13-3-lai": {
+  "bam": "db2ba6151e5e83",
+  "ra": [
+   "$ uv run again.py\nin_two_seconds  all served after 19 s, 1100 knocks\nsomewhen        all served after 20 s,  387 knocks\nyour_turn       all served after 10 s,  380 knocks",
+   "$ uv run again.py\nin_two_seconds  all served after 19 s, 1100 knocks\nsomewhen        all served after 20 s,  387 knocks\nyour_turn       all served after 10 s,  380 knocks"
+  ]
+ },
+ "13-4-sau": {
+  "bam": "721a2b2209e16a",
+  "ra": [
+   "$ uv run check_lab13.py\n 15 of 15 the same answers as slow.py\n 10 of 10 list: at least 5 times   19.3 times\n 10 of 10 price: at least 3 times   5.0 times\n  5 of 5  report: at least 3 times   99.0 times\n 10 of 10 /health does not notice the report   p95 2 ms instead of 578\n 10 of 10 150 at once: yes or a polite no   40 served, 110 refused, all done in 0.5 s\n  5 of 5  at most 5 connections to PostgreSQL   5\n  5 of 5  nothing old, except the report: at most 5 s\n70 of 70 points; the other 30 are for the report",
+   "$ uv run check_lab13.py\n 15 of 15 the same answers as slow.py\n 10 of 10 list: at least 5 times   19.3 times\n 10 of 10 price: at least 3 times   5.0 times\n  5 of 5  report: at least 3 times   99.0 times\n 10 of 10 /health does not notice the report   p95 2 ms instead of 578\n 10 of 10 150 at once: yes or a polite no   40 served, 110 refused, all done in 0.5 s\n  5 of 5  at most 5 connections to PostgreSQL   5\n  5 of 5  nothing old, except the report: at most 5 s\n70 of 70 points; the other 30 are for the report"
+  ]
+ },
+ "13-4-truoc": {
+  "bam": "5ceef2a65d0261",
+  "ra": [
+   "$ uv run check_lab13.py slow\n 15 of 15 the same answers as slow.py\n  0 of 10 list: at least 5 times   0.9 times\n  0 of 10 price: at least 3 times   0.9 times\n  0 of 5  report: at least 3 times   1.0 times\n  0 of 10 /health does not notice the report   p95 588 ms instead of 524\n  0 of 10 150 at once: yes or a polite no   150 served, 0 refused, all done in 8.1 s\n  5 of 5  at most 5 connections to PostgreSQL   2\n  5 of 5  nothing old, except the report: at most 5 s\n25 of 70 points; the other 30 are for the report",
+   "$ uv run check_lab13.py slow\n 15 of 15 the same answers as slow.py\n  0 of 10 list: at least 5 times   0.9 times\n  0 of 10 price: at least 3 times   0.9 times\n  0 of 5  report: at least 3 times   1.0 times\n  0 of 10 /health does not notice the report   p95 588 ms instead of 524\n  0 of 10 150 at once: yes or a polite no   150 served, 0 refused, all done in 8.1 s\n  5 of 5  at most 5 connections to PostgreSQL   2\n  5 of 5  nothing old, except the report: at most 5 s\n25 of 70 points; the other 30 are for the report"
+  ]
+ },
+ "13-4-do": {
+  "bam": "775266ea74b63a",
+  "ra": [
+   "$ uv run riddle.py\n2 people: 9 good answers, 0 bad\n3 people: 2 good answers, 3 bad",
+   "$ uv run riddle.py\n2 people: 9 good answers, 0 bad\n3 people: 2 good answers, 3 bad"
+  ]
+ },
+ "13-1-lab": {
+  "bam": "68ac43b0420d01",
+  "ra": [
+   "$ uv run try_it.py\n[1, 1, 50, 95, 99, 100] 54\n7 2 2\n[90, 81, 85] [30, 44, 28] faster: 2.8 times\n[90, 81, 85] [84, 79, 80] cannot tell\n[90, 81, 85, 300] [70, 72, 75, 71] faster: 1.2 times\n[20, 22, 21] [61, 60, 64] slower: 2.9 times\n[90, 81] [9, 8] measure again\n[90, 81, 85] [81, 60, 60] cannot tell",
+   "$ uv run try_it.py\n[1, 1, 50, 95, 99, 100] 54\n7 2 2\n[90, 81, 85] [30, 44, 28] faster: 2.8 times\n[90, 81, 85] [84, 79, 80] cannot tell\n[90, 81, 85, 300] [70, 72, 75, 71] faster: 1.2 times\n[20, 22, 21] [61, 60, 64] slower: 2.9 times\n[90, 81] [9, 8] measure again\n[90, 81, 85] [81, 60, 60] cannot tell"
+  ]
+ },
+ "13-1-tb": {
+  "bam": "886c2e800012ee",
+  "ra": [
+   "$ uv run bus.py\nfive unlucky ones  mean   119   p50   20  p95   20  p99 2000   worst 2000\nsix unlucky ones   mean   139   p50   20  p95 2000  p99 2000   worst 2000\nall the same       mean   119   p50  119  p95  119  p99  119   worst 119",
+   "$ uv run bus.py\nfive unlucky ones  mean   119   p50   20  p95   20  p99 2000   worst 2000\nsix unlucky ones   mean   139   p50   20  p95 2000  p99 2000   worst 2000\nall the same       mean   119   p50  119  p95  119  p99  119   worst 119"
+  ]
+ },
+ "13-1-am": {
+  "bam": "0964edad47310a",
+  "ra": [
+   "$ uv run first.py\nthe first five: 329 9 6 8 7 ms\nwith the first  mean   9.5   worst  329 ms\nwithout         mean   7.9   worst   11 ms",
+   "$ uv run first.py\nthe first five: 329 9 6 8 7 ms\nwith the first  mean   9.5   worst  329 ms\nwithout         mean   7.9   worst   11 ms"
+  ]
+ },
+ "13-1-noi": {
+  "bam": "a877798a455d06",
+  "ra": [
+   "$ uv run both.py\nclosed     119/s   p50    13  p95    14  p99    15 ms   0 bad\nopen        50/s   p50    15  p95   820  p99   979 ms   0 bad",
+   "$ uv run both.py\nclosed     119/s   p50    13  p95    14  p99    15 ms   0 bad\nopen        50/s   p50    15  p95   820  p99   979 ms   0 bad"
+  ]
+ },
+ "13-1-lap": {
+  "bam": "ac226fef882f71",
+  "ra": [
+   "$ uv run five.py\n 2905/s   2686/s   “new” is -8%\n 2827/s   2872/s   “new” is +2%\n 2743/s   2867/s   “new” is +5%\n 2757/s   2865/s   “new” is +4%\n 2847/s   2787/s   “new” is -2%",
+   "$ uv run five.py\n 2905/s   2686/s   “new” is -8%\n 2827/s   2872/s   “new” is +2%\n 2743/s   2867/s   “new” is +5%\n 2757/s   2865/s   “new” is +4%\n 2847/s   2787/s   “new” is -2%"
+  ]
+ },
+ "14-1-lab": {
+  "bam": "e693aac0f52bfd",
+  "ra": [
+   "$ uv run cards.py sample.md\n 2  ok\n 5  no number in it\n19  sounds like a course, not like you\nmissing: 1 3 4 6 7 8 9 10 11 12 13 14 15 16 17 18 20",
+   "$ uv run cards.py sample.md\n 2  ok\n 5  no number in it\n19  sounds like a course, not like you\nmissing: 1 3 4 6 7 8 9 10 11 12 13 14 15 16 17 18 20"
+  ]
  }
 }

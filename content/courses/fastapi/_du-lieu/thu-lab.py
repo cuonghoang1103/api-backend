@@ -20,13 +20,13 @@ def cham_mot(viec):
         if SO in ("9", "11"):   # như máy người học: thư mục ví dụ nằm trong dự án có pyproject.toml (30/12/2026: bộ chấm từng hỏng đúng vì chỗ này)
             shutil.copy(DAY.parent / "pyproject.toml", t); t = Path(t) / "lessons" / Path(t).name; t.mkdir(parents=True)
         t = Path(t); shutil.copytree(DAY / bo, t, dirs_exist_ok=True); shutil.copytree(DATA, t / "data")
-        for f in ("world", "label", "desk", "pg", "stock", "breaker", "tour", "house", CHAM): (t / f"{f}.py").write_text(mot((MA / f"{f}.py").read_text(encoding="utf-8")), encoding="utf-8")
+        for f in ("world", "label", "desk", "pg", "stock", "breaker", "tour", "house", "load", "serve", "gauges", "slow", "partner", CHAM): (t / f"{f}.py").write_text(mot((MA / f"{f}.py").read_text(encoding="utf-8")), encoding="utf-8")
         if tep:
             s = (t / tep).read_text(encoding="utf-8"); assert s.count(cu) >= 1, f"không thấy chỗ cài: {ten}"; (t / tep).write_text(s.replace(cu, moi, 1), encoding="utf-8")
-        if SO in ("9", "11") or re.search("TestClient|Popen", (t / f"{CHAM}.py").read_text(encoding="utf-8")):   # bộ chấm tự nạp hay tự bật main.py
+        if SO in ("9", "11") or SO == "13" or re.search("TestClient|Popen", (t / f"{CHAM}.py").read_text(encoding="utf-8")):   # bộ chấm tự nạp hay tự bật main.py
             r = [subprocess.run([sys.executable, CHAM + ".py"], cwd=t, env=os.environ | {"PYTHONDONTWRITEBYTECODE": "1"}, capture_output=True, text=True, timeout=600, errors="replace") for _ in range(1 if tep else 2)]
             m = [re.search(r"(\d+) of (\d+) points", x.stdout + x.stderr) for x in r]
-            if (t / "tables.py").exists() or SO == "9":   # Lab 4, 9: mỗi lượt một cơ sở dữ liệu riêng trong PG_SERVER, xong thì bỏ
+            if (t / "tables.py").exists() or SO in ("9", "13"):   # Lab 4, 9: mỗi lượt một cơ sở dữ liệu riêng trong PG_SERVER, xong thì bỏ
                 subprocess.run([sys.executable, "-c", "import pg; pg._command('postgres', f'DROP DATABASE IF EXISTS {pg.NAME} WITH (FORCE)'); pg._command('postgres', f'DROP DATABASE IF EXISTS {pg.NAME}_test WITH (FORCE)')"], cwd=t, check=True)
             return viec, min(int(x[1]) - int(x[2]) for x in m) if all(m) else None, r[0].stdout + r[0].stderr[-500:]
         with socket.socket() as k: k.bind(("127.0.0.1", 0)); cong = k.getsockname()[1]

@@ -1,3 +1,4 @@
+import {explain} from './_giang.mjs';
 import {organize} from './_tach.mjs';
 import { doiDau } from '../../web-foundations-practice/nguon/_luoc-do.mjs';
 import { xaoCauHoi, loiGiaiTracNghiem } from '../../_chung/tracNghiem.mjs';
@@ -50,7 +51,8 @@ function describe(k) {
 
 export function build(kind,title,files,context,requirements,example,limit,steps,checks,extra={}) {
   const [input,output] = example;
-  const [first,next,trace,decision,trap,alternative] = steps;
+  const [first,next] = steps;
+  const [trace,decision,trap,alternative] = steps.slice(-4);
   const {start,solution,wrong,excerpt,roles} = files;
   const heading = (l,en,vi) => '<h4>'+(l==='en'?en:vi)+'</h4>';
   const moTa = both(l => [
@@ -65,7 +67,7 @@ export function build(kind,title,files,context,requirements,example,limit,steps,
     heading(l,'Notes','Lưu ý'),'<p>'+p(limit,l)+'</p>'
   ].join('\n'));
   const giaiThich = both(l => {
-    const items = [first,next,trace,decision].map(s=>p(s,l));
+    const items = steps.slice(0,-2).map(s=>p(s,l));
     const lead = extra.lead ?? (extra.quiz ? 'The order of these statements determines the answer.~Thứ tự thực hiện các câu lệnh sau quyết định kết quả.' : 'The change belongs at this point in the component.~Đây là chỗ trong component cần thay đổi.');
     return heading(l,'How to think','Cách nghĩ')+'<ol>'+items.map(s=>'<li>'+s+'</li>').join('')+'</ol>'+
       '<p>'+p(lead,l)+'</p><pre><code>'+html(excerpt)+'</code></pre>'+
@@ -150,7 +152,8 @@ export function addQuestions(ex,questions) {
 export function moduleOf(slug,minutes,levels,de) {
   const times = minutes.split(' ').map(Number);
   if (times.length!==de.length || levels.length!==de.length) throw Error(slug);
-  for (const ex of de) {
+  for (const [index,ex] of de.entries()) {
+    if (/^rx-(?:moc-)?[1-6](?:-|$)/.test(slug)) explain(ex,slug,index);
     organize(ex,slug);
     if (slug==='rx-3-2-react-hook-form' && ex.tests.loai==='react') {
       const note = pair('The web editor uses a local JavaScript function here. For React Hook Form and Zod, use the VS Code lab in this lesson.~Bài trên web dùng hàm JavaScript tự viết. Bài thực hành trong VS Code ở cuối mục này dùng React Hook Form và Zod.');

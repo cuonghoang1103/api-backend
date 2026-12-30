@@ -1,0 +1,33 @@
+import {create} from './_bo.mjs';
+
+export default create('11-1-virtual-dom','5 6 18','M',[
+"Display the next render value~Hiện giá trị của lượt render tiếp theo",
+"A developer traces a click. The debug label shows the initial value even after the state changes.~Lập trình viên theo dõi cú bấm. Nhãn gỡ lỗi vẫn hiện giá trị đầu dù state đã đổi.",
+"count",
+[1,2],
+"'Lượt '+count",
+"'Lượt 1'",
+"count+1",
+"Show Lượt followed by the current count.~Hiện “Lượt” kèm số hiện tại.",
+"React calls the function with a new snapshot. A label derived during that call describes this render rather than the next one.~React gọi hàm với ảnh chụp mới. Nhãn tính trong lời gọi mô tả lượt hiện tại thay vì lượt sau.",
+"Adding one anticipates a future update and fails the initial check.~Cộng thêm 1 đoán trước cập nhật tương lai nên trượt ca đầu.",
+"Use a ref in an effect to record commits separately from displayed state.~Bạn dùng ref trong effect để ghi lượt commit riêng với state hiển thị.",
+"Render work and DOM updates~Phân biệt render và cập nhật DOM",
+"Inspect the old and new text before counting DOM changes. React can call a component without changing its DOM output.~Bạn so chữ cũ và mới trước khi đếm thay đổi DOM. React có thể gọi component mà không đổi kết quả trên DOM.",
+["const before='Còn 3',after='Còn 3';\nbefore!==after","Does this text node need a write?~Có cần ghi lại nút chữ này không?","false|true|3|0","The text matches. The new render can reuse the previous DOM text.~Chữ trùng nhau. Lượt render mới có thể dùng lại chữ cũ trong DOM."],
+["const kind=['input','textarea'];\nkind[0]===kind[1]","Can React keep the same host element here?~React có thể giữ cùng phần tử HTML ở đây không?","false|true|input|textarea","The element type changes. React replaces the host node, so any local browser value may be lost.~Loại phần tử đổi. React thay nút HTML nên giá trị cục bộ của trình duyệt có thể mất."],
+"c",
+"Keep the editor node when a heading changes~Giữ ô nhập khi tiêu đề đổi",
+"An operator edits a note and toggles the heading. The unsaved text disappears after the toggle.~Nhân viên sửa ghi chú rồi đổi tiêu đề. Chữ chưa lưu biến mất sau thao tác.",
+["Keep the same input across heading changes.~Giữ cùng ô nhập khi đổi tiêu đề.","Preserve the typed value and update the heading.~Giữ chữ đã gõ và cập nhật tiêu đề."],
+["The clerk types A7 and switches the heading.~Nhân viên gõ A7 rồi đổi tiêu đề.","The input still holds A7.~Ô nhập vẫn chứa A7."],
+"Look at the element type returned by App. Switching wrapper types causes React to replace their entire subtree.~Bạn xem loại phần tử App trả về. Đổi loại thẻ bọc khiến React thay cả cây bên dưới.",
+"Initially the wrapper is a section and the browser owns the input value. Typing changes the DOM without adding React state.~Ban đầu thẻ bọc là section và trình duyệt giữ giá trị ô nhập. Gõ chữ đổi DOM mà không thêm state React.",
+"The click changes the heading. With different wrappers React discards the old input, even though the new JSX looks identical.~Cú bấm đổi tiêu đề. Với thẻ bọc khác loại, React bỏ ô cũ dù JSX mới trông giống hệt.",
+"Keep one wrapper and change only the heading text. React matches the input at the same position and reuses the node.~Bạn giữ một thẻ bọc rồi chỉ đổi chữ tiêu đề. React khớp ô nhập ở cùng vị trí và dùng lại nút DOM.",
+"Copying the text into state can hide replacement. The test compares the node reference as well as its value.~Chép chữ vào state có thể che lỗi thay nút. Test so cả tham chiếu nút lẫn giá trị.",
+"Use a controlled input if a parent needs the draft value for validation.~Bạn dùng ô điều khiển khi cha cần giá trị nháp để kiểm dữ liệu.",
+"import React from 'react';\nexport default function App(){\n  const [large,set]=React.useState(false);\n  const Wrapper='section';\n  return <Wrapper>\n    <h1>{large?'Chi tiết':'Tóm tắt'}</h1>\n    <label>Ghi chú<input /></label>\n    <button onClick={()=>set(!large)}>Đổi</button>\n  </Wrapper>;\n}",
+"test('reuse the node',async()=>{\n  render(<App />);\n  const field=screen.getByLabelText('Ghi chú');\n  const u=user();\n  await u.type(field,'A7');\n  await u.click(button('Đổi'));\n  expect(screen.getByRole('heading').textContent).toBe('Chi tiết');\n  expect(screen.getByLabelText('Ghi chú')).toBe(field);\n  expect(field.value).toBe('A7');\n});",
+["const Wrapper='section';","const Wrapper=large?'article':'section';","const Wrapper=large?'main':'div';"]
+]);

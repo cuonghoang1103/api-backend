@@ -1,0 +1,37 @@
+import {create} from './_bo.mjs';
+
+export default create('14-3-build-deploy','4 5 19','M',[
+"Check the bundle budget~Kiểm ngân sách dung lượng bản dựng",
+"A build report labels an oversized bundle as acceptable. The team misses a regression.~Báo cáo ghi gói quá lớn vẫn đạt. Nhóm bỏ sót lỗi tăng dung lượng.",
+"kb",
+[180,220],
+"kb<=200?'Đạt':'Vượt'",
+"'Đạt'",
+"'Vượt'",
+"Accept sizes up to and including 200 KB.~Chấp nhận dung lượng đến hết 200 KB.",
+"The budget applies to the measured size. Keep both the measurement and threshold in the same unit.~Ngân sách áp dụng cho số đã đo. Bạn giữ số đo và ngưỡng cùng đơn vị.",
+"A fixed success badge fails the oversized report.~Nhãn đạt cố định trượt báo cáo quá lớn.",
+"Choose a separate limit for the initial route when other chunks load only on demand.~Bạn đặt giới hạn riêng cho route đầu nếu gói khác chỉ tải khi cần.",
+"Production flags and bundle budgets~Đọc cờ production và ngân sách gói",
+"Inspect the build mode first. A production bundle should not start development mocks. These fixtures show a flag and a byte budget.~Bạn xem chế độ dựng trước. Bản production không nên khởi động dữ liệu giả phát triển. Hai mẫu minh họa cờ và ngân sách byte.",
+["const dev=false;\ndev?'mock':'real'","Which implementation starts in production?~Production khởi động bản nào?","real|mock|both|none","The development branch is disabled. A dynamic import inside that branch can be omitted from the production bundle.~Nhánh phát triển tắt. Import động trong nhánh ấy có thể được loại khỏi gói production."],
+["const bytes=204800;\nbytes/1024","How many KiB does the file occupy?~Tệp chiếm bao nhiêu KiB?","200|204.8|204800|20","A KiB contains 1024 bytes. Comparing raw bytes with a KiB budget would flag the wrong threshold.~Một KiB gồm 1024 byte. So byte thô với ngân sách KiB sẽ dùng nhầm ngưỡng."],
+"g",
+"Exclude development mocks from a Vite build~Loại dữ liệu giả khỏi bản dựng Vite",
+"The release team finds a mock worker marker in the production output. The entry file imports the mock unconditionally.~Nhóm phát hành thấy dấu hiệu worker giả trong bản dựng production. Tệp đầu vào import bản giả vô điều kiện.",
+["Load the local mock only in Vite development mode.~Chỉ tải bản giả cục bộ ở chế độ phát triển Vite.","Run the build check for the marker and the 200 KiB budget.~Chạy kiểm bản dựng để dò dấu hiệu và ngưỡng 200 KiB."],
+["The team runs npm test.~Nhóm chạy npm test.","The build check finds no mock marker and stays within budget.~Bộ kiểm không thấy dấu hiệu giả và dung lượng trong giới hạn."],
+"Start with the import in main.jsx. A top-level side effect can execute before the application checks its mode.~Bạn xem import trong main.jsx trước. Tác dụng phụ ở đầu tệp có thể chạy trước khi ứng dụng kiểm chế độ.",
+"Vite replaces import.meta.env.DEV during the build. The production value is false, so a guarded dynamic import can be removed.~Vite thay import.meta.env.DEV khi dựng. Giá trị production là false nên import động có điều kiện có thể được loại bỏ.",
+"The local mock records a distinctive marker. The build check reads every emitted JavaScript file, including any separate chunks.~Bản giả cục bộ ghi dấu hiệu riêng. Bộ kiểm đọc mọi tệp JavaScript được xuất, kể cả gói tách riêng.",
+"Guard the import and keep the ordinary render outside the branch. The test also sums the uncompressed JavaScript byte counts.~Bạn đặt điều kiện cho import và giữ render thường ngoài nhánh. Test cộng thêm số byte JavaScript chưa nén.",
+"Guarding only a render call leaves the unconditional mock import in the bundle. The marker check catches this.~Chỉ đặt điều kiện cho render vẫn để import giả trong gói. Kiểm dấu hiệu phát hiện lỗi này.",
+"Use a separate entry point if development tooling requires a different startup sequence.~Bạn dùng điểm vào riêng nếu công cụ phát triển cần trình tự khởi động khác.",
+"import React from 'react';\nexport default function App(){\n  return <h1>Kho</h1>;\n}",
+"import {readFileSync,readdirSync} from 'node:fs';\ntest('production assets',()=>{\n  const files=readdirSync('dist/assets').filter(x=>x.endsWith('.js'));\n  const chunks=files.map(x=>readFileSync('dist/assets/'+x));\n  expect(chunks.length).toBeGreaterThan(0);\n  expect(chunks.map(x=>x.toString()).join('')).not.toContain('MOCK_WORKER_ACTIVE');\n  expect(chunks.reduce((n,x)=>n+x.length,0)).toBeLessThanOrEqual(200*1024);\n});",
+["if(import.meta.env.DEV) import('./mock.js');","import './mock.js';","if(import.meta.env.PROD) import('./mock.js');"],
+{target:'src/main.jsx',deps:{vite:'6.3.5'},scripts:{test:'vite build && vitest run --environment jsdom'},files:{
+'index.html':'<!doctype html><html lang="vi"><title>Kho</title><div id="root"></div><script type="module" src="/src/main.jsx"></script></html>',
+'src/main.jsx':"import React from 'react';\nimport {createRoot} from 'react-dom/client';\nimport App from './App.jsx';\nif(import.meta.env.DEV) import('./mock.js');\ncreateRoot(document.getElementById('root')).render(<App />);",
+'src/mock.js':"window.mode='MOCK_WORKER_ACTIVE';"}}
+]);

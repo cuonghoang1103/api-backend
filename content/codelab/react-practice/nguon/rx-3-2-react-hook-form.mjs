@@ -5,7 +5,7 @@ import { warm, read, interview, moduleOf, text, prop, click, type, submit, hidde
 import { lab } from "./_lab.mjs";
 
 export default moduleOf('rx-3-2-react-hook-form', '4 5 15 10 16 32', 'EEMMMH', [
-warm('Validating a crate code with spaces~Kiểm mã thùng chứa khoảng trắng',`
+warm('Validating a crate code with spaces~Kiểm mã thùng có khoảng trắng ở hai đầu',`
 import {useState} from 'react';
 import {parseCode} from './code';
 export default function App() {
@@ -47,14 +47,14 @@ run().join(', ')`,
 'What does the log contain before blur, after blur and after the correction?~Nhật ký ghi gì trước khi rời ô, sau khi rời ô và sau khi sửa?',
 ['false, true, false~false, true, false','true, true, false~true, true, false','false, false, false~false, false, false','false, true, true~false, true, true'],
 ['Type AB without leaving the field.~Khi người dùng gõ AB nhưng chưa rời ô, form chưa báo lỗi.','The result is No error yet.~Kết quả hiển thị là Chưa có lỗi.'],
-['Read mode before reading the rule. React Hook Form uses onTouched to wait for the first blur, meaning the first time focus leaves.~Đọc mode trước luật. React Hook Form dùng onTouched để đợi blur đầu, tức lần đầu tiêu điểm rời ô.',
+['Read mode before reading the rule. React Hook Form 7.53.0 uses onTouched to wait for the first blur, meaning the first time focus leaves.~Đọc mode trước luật. React Hook Form 7.53.0 dùng onTouched để đợi blur đầu, tức lần đầu tiêu điểm rời ô.',
 'In this model the touched flag becomes true at the first blur. The check function reads it each time the user edits the value.~Trong mô hình này, biến touched chuyển thành true khi người dùng rời ô lần đầu. Hàm check đọc biến này mỗi lần người dùng sửa giá trị.',
 'AB has two characters. The first blur triggers validation and the minimum length of three fails at that point.~AB có hai ký tự. Lần rời ô đầu kích hoạt kiểm và giới hạn tối thiểu ba ký tự trượt lúc đó.',
 'After that first blur the field validates on changes. ABC has three characters and the length error clears as the user edits. The user can stay in the field.~Sau lần rời ô đầu, ô kiểm khi thay đổi. ABC có ba ký tự và lỗi độ dài hết lúc người dùng sửa.',
 'Expecting an error on the first keystroke confuses onTouched with onChange. The hidden answer check distinguishes the two sequences.~Đợi lỗi ngay phím đầu là nhầm onTouched với onChange. Ca kiểm ẩn đáp án phân biệt hai chuỗi thao tác.',
 'Use onSubmit if the user should see errors only after trying to save. The example uses onTouched for earlier feedback.~Dùng onSubmit nếu người dùng chỉ nên thấy lỗi sau khi thử lưu. Ví dụ dùng onTouched để phản hồi sớm hơn.']),
 `const values = [' A ', ' B C ', '  '];
-values.map(s => s.trim()).filter(s => s.length >= 2).join(', ')`,"Which strings pass after trimming?~Chuỗi nào đạt sau khi bỏ khoảng trắng hai đầu?",["B C~B C","A, B C~A, B C","BC~BC","A~A"],"The first and last values shrink below the minimum. The middle space survives, so the middle entry has three characters.~Giá trị thứ nhất và cuối đều ngắn hơn mức tối thiểu sau khi cắt. Dấu cách giữa hai chữ vẫn còn nên mục ở giữa có ba ký tự."),
+values.map(s => s.trim()).filter(s => s.length >= 2).join(', ')`,"Zod 3.23.8 applies trim before min in z.string().trim().min(2). Which input passes in this JavaScript model?~Zod 3.23.8 chạy trim trước min trong z.string().trim().min(2). Trong đoạn JavaScript mô phỏng, chuỗi nào đạt?",["B C~B C","A, B C~A, B C","BC~BC","A~A"],"With Zod 3.23.8 the order of the checks matters. The first and last values shrink below the minimum. The middle space survives, so the middle entry has three characters.~Trong Zod 3.23.8, thứ tự kiểm rất quan trọng. Giá trị thứ nhất và cuối đều ngắn hơn mức tối thiểu sau khi cắt. Dấu cách giữa hai chữ vẫn còn nên mục ở giữa có ba ký tự."),
 
 task('g','Preview and save disagree on code length~Xem trước và lưu dùng hai giới hạn độ dài',`
 import {useState} from 'react';

@@ -1,0 +1,118 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-moc-10",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-moc-10"
+  },
+  "exercises": [
+    {
+      "title": "Resume a multi-step booking draft after a reload",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 65,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Local lab",
+        "project"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "project",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Resume a multi-step booking draft after a reload</b> · Local lab</p><h4>Situation</h4>\n<p>A patient chooses a day and enters a contact name. Reloading the page loses the form, and moving to a different day can leave an unavailable time selected.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/lib/draft.js</code> Supplies the rules or test data used by the screen.</p>\n<p><code>src/components/BookingFields.jsx</code> Renders the controls and messages.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li><b>Stage 1</b> · Validate the name before moving to the time step. Keep the name when stepping back.</li><li><b>Stage 2</b> · Clear the time when the day changes. Require a valid slot before review.</li><li><b>Stage 3</b> · Restore the draft for the current account after a reload. Ignore invalid storage data.</li><li><b>Stage 4</b> · Submit once, remove the draft and show confirmation. Keep the draft on a 409 conflict and return to slot selection.</li></ol>\n<h4>Example action and result</h4>\n<p>A patient chooses 09:00 on Monday, then switches to Tuesday. The selected time clears. After a reload the same patient can choose 14:00 on Tuesday.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Tiếp tục đặt lịch nhiều bước từ bản nháp sau khi tải lại</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Khách chọn ngày rồi nhập tên liên hệ. Tải lại trang làm mất biểu mẫu. Khi đổi ngày, khách còn có thể giữ nhầm giờ đã hết.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/lib/draft.js</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>src/components/BookingFields.jsx</code> Hiện nút bấm và thông báo.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li><b>Chặng 1</b> · Kiểm tên trước khi sang bước chọn giờ. Giữ tên khi quay lại.</li><li><b>Chặng 2</b> · Xóa giờ khi đổi ngày. Yêu cầu giờ hợp lệ trước khi xem lại.</li><li><b>Chặng 3</b> · Khôi phục nháp của tài khoản hiện tại khi tải lại. Bỏ qua dữ liệu lưu sai.</li><li><b>Chặng 4</b> · Gửi một lần, xóa nháp rồi báo xác nhận. Khi gặp xung đột 409, giữ nháp và trở lại bước chọn giờ.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách chọn 09:00 thứ Hai rồi đổi sang thứ Ba. Giờ đã chọn bị xóa. Sau khi tải lại, khách đó có thể chọn 14:00 thứ Ba.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "A patient chooses 09:00 on Monday, then switches to Tuesday.|||Khách chọn 09:00 thứ Hai rồi đổi sang thứ Ba.",
+      "outputSpec": "The selected time clears. After a reload the same patient can choose 14:00 on Tuesday.|||Giờ đã chọn bị xóa. Sau khi tải lại, khách đó có thể chọn 14:00 thứ Ba.",
+      "constraints": "Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "A patient chooses 09:00 on Monday, then switches to Tuesday.|||Khách chọn 09:00 thứ Hai rồi đổi sang thứ Ba.",
+          "output": "The selected time clears. After a reload the same patient can choose 14:00 on Tuesday.|||Giờ đã chọn bị xóa. Sau khi tải lại, khách đó có thể chọn 14:00 thứ Ba.",
+          "explanation": "The Monday slot is valid until the day changes. Update the day and clear the time together so no render can save the old slot under the new day.|||Giờ thứ Hai hợp lệ đến khi đổi ngày. Bạn đổi ngày và xóa giờ cùng lúc để không có lượt render nào lưu giờ cũ dưới ngày mới."
+        }
+      ],
+      "hintsJson": [
+        "Start with the draft object in App. The day, time and step must agree when the user moves between screens or reopens the form.|||Bạn xem object nháp trong App trước. Ngày, giờ và bước phải khớp khi khách chuyển màn hình hoặc mở lại biểu mẫu.",
+        "On the first render the storage reader returns the empty draft. Typing a name updates one field, and pressing Next advances the step only after trimming the input.|||Lần render đầu hàm đọc kho trả nháp trống. Gõ tên cập nhật một trường. Bấm Tiếp chỉ chuyển bước sau khi bỏ khoảng trắng ngoài."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {read,slots} from './lib/draft.js';\nimport {BookingFields} from './components/BookingFields.jsx';\n\nexport default function App({account,save}){\n  const key='booking:'+account;\n  const [draft,set]=React.useState(()=>read(key));\n  const [done,finish]=React.useState(false);\n  const [conflict,warn]=React.useState(false);\n  React.useEffect(()=>{\n    if(done) return;\n    else localStorage.setItem(key,JSON.stringify(draft));\n  },[key,draft,done]);\n\n  function update(fields){\n    set(old=>({...old,...fields}));\n  }\n  function changeDay(day){\n    update({day});\n  }\n  function submit(){\n    if(save(draft)===409){\n      warn(true);\n      update({step:2});\n    }else{\n      finish(true);\n    }\n  }\n  if(done) return <h1>Đã đặt</h1>;\n  const {step,name,day,time}=draft;\n  const valid=step===1 ? name.trim() : slots[day].includes(time);\n  return <main>\n    <h1>Bước {step}</h1>\n    {conflict && <p role=\"alert\">Chọn giờ khác</p>}\n    <BookingFields draft={draft} update={update} changeDay={changeDay} />\n    {step>1 && <button onClick={()=>update({step:step-1})}>Quay lại</button>}\n    {step<3 ? <button disabled={!valid} onClick={()=>update({step:step+1})}>Tiếp</button>\n      : <button onClick={submit}>Đặt</button>}\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/lib/draft.js",
+          "language": "javascript",
+          "code": "export const slots={'Thứ Hai':['09:00','10:00'],'Thứ Ba':['14:00','15:00']};\nexport function read(key){\n  const blank={name:'',day:'Thứ Hai',time:'',step:1};\n  try{\n    const saved=JSON.parse(localStorage.getItem(key));\n    if(!saved || typeof saved.name!=='string' || !Object.hasOwn(slots,saved.day)) return blank;\n    if(![1,2,3].includes(saved.step) || (saved.step>1 && !saved.name.trim())) return blank;\n    if(saved.time!=='' && !slots[saved.day].includes(saved.time)) return blank;\n    if(saved.step===3 && !saved.time) return blank;\n    return saved;\n  }catch{\n    return blank;\n  }\n}\n"
+        },
+        {
+          "name": "src/components/BookingFields.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {slots} from '../lib/draft.js';\n\nexport function BookingFields({draft,update,changeDay}){\n  const {step,name,day,time}=draft;\n  if(step===1) return <label>Tên<input value={name} onChange={e=>update({name:e.target.value})} /></label>;\n  if(step===3) return <p>{name} · {day} · {time}</p>;\n  return <section>\n    <label>Ngày<select value={day} onChange={e=>changeDay(e.target.value)}>\n      {Object.keys(slots).map(d=><option key={d}>{d}</option>)}\n    </select></label>\n    <label>Giờ<select value={time} onChange={e=>update({time:e.target.value})}>\n      <option value=\"\">Chọn giờ</option>\n      {slots[day].map(t=><option key={t}>{t}</option>)}\n    </select></label>\n  </section>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nafterEach(()=>localStorage.clear());\ntest('resume and change day',async()=>{\n  const u=user();\n  const view=render(<App account=\"A\" save={()=>200} />);\n  expect(button('Tiếp').disabled).toBe(true);\n  await u.type(screen.getByLabelText('Tên'),'Mai');\n  await u.click(button('Tiếp'));\n  await u.selectOptions(screen.getByLabelText('Giờ'),'09:00');\n  await u.selectOptions(screen.getByLabelText('Ngày'),'Thứ Ba');\n  expect(button('Tiếp').disabled).toBe(true);\n  view.unmount();\n  render(<App account=\"A\" save={()=>200} />);\n  expect(screen.getByLabelText('Ngày').value).toBe('Thứ Ba');\n  await u.selectOptions(screen.getByLabelText('Giờ'),'14:00');\n  await u.click(button('Tiếp'));\n  expect(screen.getByText('Mai · Thứ Ba · 14:00')).toBeTruthy();\n  await u.click(button('Đặt'));\n  expect(screen.getByText('Đã đặt')).toBeTruthy();\n  expect(localStorage.getItem('booking:A')).toBeNull();\n});\ntest('conflict and account isolation',async()=>{\n  localStorage.setItem('booking:A',JSON.stringify({name:'Linh',day:'Thứ Hai',time:'09:00',step:3}));\n  const view=render(<App account=\"A\" save={()=>409} />);\n  await user().click(button('Đặt'));\n  expect(screen.getByRole('alert')).toBeTruthy();\n  expect(screen.getByLabelText('Giờ').value).toBe('');\n  view.unmount();\n  render(<App account=\"B\" />);\n  expect(screen.getByLabelText('Tên').value).toBe('');\n});\ntest('broken storage',()=>{\n  localStorage.setItem('booking:A','{');\n  render(<App account=\"A\" />);\n  expect(screen.getByLabelText('Tên').value).toBe('');\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {read,slots} from './lib/draft.js';\nimport {BookingFields} from './components/BookingFields.jsx';\n\nexport default function App({account,save}){\n  const key='booking:'+account;\n  const [draft,set]=React.useState(()=>read(key));\n  const [done,finish]=React.useState(false);\n  const [conflict,warn]=React.useState(false);\n  React.useEffect(()=>{\n    if(done) localStorage.removeItem(key);\n    else localStorage.setItem(key,JSON.stringify(draft));\n  },[key,draft,done]);\n\n  function update(fields){\n    set(old=>({...old,...fields}));\n  }\n  function changeDay(day){\n    update({day,time:''});\n  }\n  function submit(){\n    if(save(draft)===409){\n      warn(true);\n      update({step:2,time:''});\n    }else{\n      finish(true);\n    }\n  }\n  if(done) return <h1>Đã đặt</h1>;\n  const {step,name,day,time}=draft;\n  const valid=step===1 ? name.trim() : slots[day].includes(time);\n  return <main>\n    <h1>Bước {step}</h1>\n    {conflict && <p role=\"alert\">Chọn giờ khác</p>}\n    <BookingFields draft={draft} update={update} changeDay={changeDay} />\n    {step>1 && <button onClick={()=>update({step:step-1})}>Quay lại</button>}\n    {step<3 ? <button disabled={!valid} onClick={()=>update({step:step+1})}>Tiếp</button>\n      : <button onClick={submit}>Đặt</button>}\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/lib/draft.js",
+          "language": "javascript",
+          "code": "export const slots={'Thứ Hai':['09:00','10:00'],'Thứ Ba':['14:00','15:00']};\nexport function read(key){\n  const blank={name:'',day:'Thứ Hai',time:'',step:1};\n  try{\n    const saved=JSON.parse(localStorage.getItem(key));\n    if(!saved || typeof saved.name!=='string' || !Object.hasOwn(slots,saved.day)) return blank;\n    if(![1,2,3].includes(saved.step) || (saved.step>1 && !saved.name.trim())) return blank;\n    if(saved.time!=='' && !slots[saved.day].includes(saved.time)) return blank;\n    if(saved.step===3 && !saved.time) return blank;\n    return saved;\n  }catch{\n    return blank;\n  }\n}\n"
+        },
+        {
+          "name": "src/components/BookingFields.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {slots} from '../lib/draft.js';\n\nexport function BookingFields({draft,update,changeDay}){\n  const {step,name,day,time}=draft;\n  if(step===1) return <label>Tên<input value={name} onChange={e=>update({name:e.target.value})} /></label>;\n  if(step===3) return <p>{name} · {day} · {time}</p>;\n  return <section>\n    <label>Ngày<select value={day} onChange={e=>changeDay(e.target.value)}>\n      {Object.keys(slots).map(d=><option key={d}>{d}</option>)}\n    </select></label>\n    <label>Giờ<select value={time} onChange={e=>update({time:e.target.value})}>\n      <option value=\"\">Chọn giờ</option>\n      {slots[day].map(t=><option key={t}>{t}</option>)}\n    </select></label>\n  </section>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nafterEach(()=>localStorage.clear());\ntest('resume and change day',async()=>{\n  const u=user();\n  const view=render(<App account=\"A\" save={()=>200} />);\n  expect(button('Tiếp').disabled).toBe(true);\n  await u.type(screen.getByLabelText('Tên'),'Mai');\n  await u.click(button('Tiếp'));\n  await u.selectOptions(screen.getByLabelText('Giờ'),'09:00');\n  await u.selectOptions(screen.getByLabelText('Ngày'),'Thứ Ba');\n  expect(button('Tiếp').disabled).toBe(true);\n  view.unmount();\n  render(<App account=\"A\" save={()=>200} />);\n  expect(screen.getByLabelText('Ngày').value).toBe('Thứ Ba');\n  await u.selectOptions(screen.getByLabelText('Giờ'),'14:00');\n  await u.click(button('Tiếp'));\n  expect(screen.getByText('Mai · Thứ Ba · 14:00')).toBeTruthy();\n  await u.click(button('Đặt'));\n  expect(screen.getByText('Đã đặt')).toBeTruthy();\n  expect(localStorage.getItem('booking:A')).toBeNull();\n});\ntest('conflict and account isolation',async()=>{\n  localStorage.setItem('booking:A',JSON.stringify({name:'Linh',day:'Thứ Hai',time:'09:00',step:3}));\n  const view=render(<App account=\"A\" save={()=>409} />);\n  await user().click(button('Đặt'));\n  expect(screen.getByRole('alert')).toBeTruthy();\n  expect(screen.getByLabelText('Giờ').value).toBe('');\n  view.unmount();\n  render(<App account=\"B\" />);\n  expect(screen.getByLabelText('Tên').value).toBe('');\n});\ntest('broken storage',()=>{\n  localStorage.setItem('booking:A','{');\n  render(<App account=\"A\" />);\n  expect(screen.getByLabelText('Tên').value).toBe('');\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start with the draft object in App. The day, time and step must agree when the user moves between screens or reopens the form.</li><li>On the first render the storage reader returns the empty draft. Typing a name updates one field, and pressing Next advances the step only after trimming the input.</li><li>The Monday slot is valid until the day changes. Update the day and clear the time together so no render can save the old slot under the new day.</li><li>The storage effect writes the committed draft. A successful submission switches the screen to confirmation and removes the stored entry. A conflict keeps the name and asks for another slot.</li></ol><p>The day change and the submit handler both modify the same draft. Read them together to see which fields survive a conflict.</p><pre><code>import React from 'react';\nimport {read,slots} from './lib/draft.js';\nimport {BookingFields} from './components/BookingFields.jsx';\n\nexport default function App({account,save}){\n  const key='booking:'+account;\n  const [draft,set]=React.useState(()=&gt;read(key));\n  const [done,finish]=React.useState(false);\n  const [conflict,warn]=React.useState(false);\n  React.useEffect(()=&gt;{\n    if(done) localStorage.removeItem(key);\n    else localStorage.setItem(key,JSON.stringify(draft));\n  },[key,draft,done]);\n\n  function update(fields){\n    set(old=&gt;({...old,...fields}));\n  }\n  function changeDay(day){\n    update({day,time:''});\n  }\n  function submit(){\n    if(save(draft)===409){\n      warn(true);\n      update({step:2,time:''});\n    }else{\n      finish(true);\n    }\n  }\n  if(done) return &lt;h1&gt;Đã đặt&lt;/h1&gt;;\n  const {step,name,day,time}=draft;\n  const valid=step===1 ? name.trim() : slots[day].includes(time);\n  return &lt;main&gt;\n    &lt;h1&gt;Bước {step}&lt;/h1&gt;\n    {conflict &amp;&amp; &lt;p role=\"alert\"&gt;Chọn giờ khác&lt;/p&gt;}\n    &lt;BookingFields draft={draft} update={update} changeDay={changeDay} /&gt;\n    {step&gt;1 &amp;&amp; &lt;button onClick={()=&gt;update({step:step-1})}&gt;Quay lại&lt;/button&gt;}\n    {step&lt;3 ? &lt;button disabled={!valid} onClick={()=&gt;update({step:step+1})}&gt;Tiếp&lt;/button&gt;\n      : &lt;button onClick={submit}&gt;Đặt&lt;/button&gt;}\n  &lt;/main&gt;;\n}\n</code></pre><p>Using one storage key leaks names between accounts. Clearing storage in the click handler alone can also let the next effect recreate the draft.</p><p>For cross-device drafts, store the draft on the server with a version and an expiry date.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem object nháp trong App trước. Ngày, giờ và bước phải khớp khi khách chuyển màn hình hoặc mở lại biểu mẫu.</li><li>Lần render đầu hàm đọc kho trả nháp trống. Gõ tên cập nhật một trường. Bấm Tiếp chỉ chuyển bước sau khi bỏ khoảng trắng ngoài.</li><li>Giờ thứ Hai hợp lệ đến khi đổi ngày. Bạn đổi ngày và xóa giờ cùng lúc để không có lượt render nào lưu giờ cũ dưới ngày mới.</li><li>Effect lưu bản nháp đã cập nhật. Gửi thành công chuyển sang xác nhận và xóa mục đã lưu. Khi xung đột, ứng dụng giữ tên và yêu cầu chọn giờ khác.</li></ol><p>Hàm đổi ngày và hàm gửi cùng sửa một bản nháp. Bạn đọc cả hai để thấy trường nào còn sau xung đột.</p><pre><code>import React from 'react';\nimport {read,slots} from './lib/draft.js';\nimport {BookingFields} from './components/BookingFields.jsx';\n\nexport default function App({account,save}){\n  const key='booking:'+account;\n  const [draft,set]=React.useState(()=&gt;read(key));\n  const [done,finish]=React.useState(false);\n  const [conflict,warn]=React.useState(false);\n  React.useEffect(()=&gt;{\n    if(done) localStorage.removeItem(key);\n    else localStorage.setItem(key,JSON.stringify(draft));\n  },[key,draft,done]);\n\n  function update(fields){\n    set(old=&gt;({...old,...fields}));\n  }\n  function changeDay(day){\n    update({day,time:''});\n  }\n  function submit(){\n    if(save(draft)===409){\n      warn(true);\n      update({step:2,time:''});\n    }else{\n      finish(true);\n    }\n  }\n  if(done) return &lt;h1&gt;Đã đặt&lt;/h1&gt;;\n  const {step,name,day,time}=draft;\n  const valid=step===1 ? name.trim() : slots[day].includes(time);\n  return &lt;main&gt;\n    &lt;h1&gt;Bước {step}&lt;/h1&gt;\n    {conflict &amp;&amp; &lt;p role=\"alert\"&gt;Chọn giờ khác&lt;/p&gt;}\n    &lt;BookingFields draft={draft} update={update} changeDay={changeDay} /&gt;\n    {step&gt;1 &amp;&amp; &lt;button onClick={()=&gt;update({step:step-1})}&gt;Quay lại&lt;/button&gt;}\n    {step&lt;3 ? &lt;button disabled={!valid} onClick={()=&gt;update({step:step+1})}&gt;Tiếp&lt;/button&gt;\n      : &lt;button onClick={submit}&gt;Đặt&lt;/button&gt;}\n  &lt;/main&gt;;\n}\n</code></pre><p>Dùng chung khóa làm lộ tên giữa tài khoản. Chỉ xóa kho trong hàm bấm còn khiến effect sau tạo lại nháp.</p><p>Nếu cần dùng nháp trên nhiều thiết bị, bạn lưu trên máy chủ kèm phiên bản và ngày hết hạn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "Using one storage key leaks names between accounts. Clearing storage in the click handler alone can also let the next effect recreate the draft.|||Dùng chung khóa làm lộ tên giữa tài khoản. Chỉ xóa kho trong hàm bấm còn khiến effect sau tạo lại nháp."
+        },
+        {
+          "loi": "The storage effect writes the committed draft. A successful submission switches the screen to confirmation and removes the stored entry. A conflict keeps the name and asks for another slot.|||Effect lưu bản nháp đã cập nhật. Gửi thành công chuyển sang xác nhận và xóa mục đã lưu. Khi xung đột, ứng dụng giữ tên và yêu cầu chọn giờ khác."
+        }
+      ]
+    }
+  ]
+}

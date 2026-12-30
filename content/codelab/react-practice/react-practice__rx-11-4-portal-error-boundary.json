@@ -1,0 +1,327 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-11-4-portal-error-boundary",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-11-4-portal-error-boundary"
+  },
+  "exercises": [
+    {
+      "title": "Choose a dialog title for recovery",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Choose a dialog title for recovery</b> · Warm-up</p><h4>Situation</h4>\n<p>A user sees the normal title after a panel crashes. The retry action has no context.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show the error title only after a failure.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Báo lỗi once. The paragraph changes from Chi tiết to Lỗi bảng.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Chọn tiêu đề hộp thoại khôi phục</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Người dùng thấy tiêu đề thường khi bảng lỗi. Nút thử lại thiếu thông tin.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Chỉ hiện tiêu đề lỗi sau khi có lỗi.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Báo lỗi” một lần. Dòng chữ đổi từ Chi tiết sang Lỗi bảng.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The user clicks Báo lỗi once.|||Người dùng bấm “Báo lỗi” một lần.",
+      "outputSpec": "The paragraph changes from Chi tiết to Lỗi bảng.|||Dòng chữ đổi từ Chi tiết sang Lỗi bảng.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Báo lỗi once.|||Người dùng bấm “Báo lỗi” một lần.",
+          "output": "The paragraph changes from Chi tiết to Lỗi bảng.|||Dòng chữ đổi từ Chi tiết sang Lỗi bảng.",
+          "explanation": "On the first render failed is false. JavaScript evaluates the expression and React puts Chi tiết in the paragraph. Clicking Báo lỗi asks React to store true.|||Lần render đầu, failed bằng false. JavaScript tính biểu thức rồi React đưa Chi tiết vào đoạn văn. Khi người dùng bấm “Báo lỗi”, hàm xử lý yêu cầu React lưu true."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'Chi tiết' is what the paragraph reads, so check whether changing failed can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Chi tiết', nên hãy xem đổi failed có ảnh hưởng tới biểu thức ấy không.",
+        "The dialog title tells a reader which state the panel is in. The error flag changes after the failed render is handled.|||Tiêu đề hộp thoại cho biết trạng thái bảng. Cờ lỗi đổi sau khi xử lý lượt render hỏng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [failed, setValue] = React.useState(false);\n  const result = 'Chi tiết';\n  return <main>\n    <button onClick={() => setValue(true)}>Báo lỗi</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [failed, setValue] = React.useState(false);\n  const result = failed?'Lỗi bảng':'Chi tiết';\n  return <main>\n    <button onClick={() => setValue(true)}>Báo lỗi</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start at result. The initial expression 'Chi tiết' is what the paragraph reads, so check whether changing failed can affect that expression.</li><li>The dialog title tells a reader which state the panel is in. The error flag changes after the failed render is handled.</li><li>On the first render failed is false. JavaScript evaluates the expression and React puts Chi tiết in the paragraph. Clicking Báo lỗi asks React to store true.</li><li>When React calls App again, it reads true from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Lỗi bảng.</li></ol><p>The handler writes only failed. Put the calculation in App so it also works before anyone clicks. The paragraph reads result on each render without a second state variable. You can therefore change the input without synchronizing two values.</p><pre><code>export default function App() {\n  const [failed, setValue] = React.useState(false);\n  const result = failed?'Lỗi bảng':'Chi tiết';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(true)}&gt;Báo lỗi&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Always displaying the error title misleads the user before a failure.</p><p>Use a distinct fallback screen if there are several recovery actions.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Chi tiết', nên hãy xem đổi failed có ảnh hưởng tới biểu thức ấy không.</li><li>Tiêu đề hộp thoại cho biết trạng thái bảng. Cờ lỗi đổi sau khi xử lý lượt render hỏng.</li><li>Lần render đầu, failed bằng false. JavaScript tính biểu thức rồi React đưa Chi tiết vào đoạn văn. Khi người dùng bấm “Báo lỗi”, hàm xử lý yêu cầu React lưu true.</li><li>Khi React gọi lại App, hàm đọc true từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Lỗi bảng.</li></ol><p>Hàm xử lý chỉ ghi failed. Bạn đặt phép tính trong App để phép tính chạy cả trước khi khách bấm. Đoạn văn đọc result mỗi lần render mà không cần state thứ hai. Bạn đổi đầu vào mà không phải đồng bộ hai giá trị.</p><pre><code>export default function App() {\n  const [failed, setValue] = React.useState(false);\n  const result = failed?'Lỗi bảng':'Chi tiết';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(true)}&gt;Báo lỗi&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Luôn hiện tiêu đề lỗi khiến khách hiểu sai trước khi có lỗi.</p><p>Bạn dùng màn hình dự phòng riêng nếu có nhiều thao tác khôi phục.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Chi tiết",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Chi tiết",
+              "vi": "Chữ p Chi tiết"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Báo lỗi",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Báo lỗi",
+              "vi": "Chữ button Báo lỗi"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Lỗi bảng",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p Lỗi bảng",
+              "vi": "Bấm button → Chữ p Lỗi bảng"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Always displaying the error title misleads the user before a failure.|||Luôn hiện tiêu đề lỗi khiến khách hiểu sai trước khi có lỗi."
+        },
+        {
+          "loi": "When React calls App again, it reads true from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Lỗi bảng.|||Khi React gọi lại App, hàm đọc true từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Lỗi bảng."
+        }
+      ]
+    },
+    {
+      "title": "Portal events and boundary scope",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Portal events and boundary scope</b> · Code reading</p><h4>Situation</h4>\n<p>A user sees the normal title after a panel crashes. The retry action has no context.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>A portal belongs to a React parent named Card. A click can bubble to Card.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Đọc sự kiện portal và phạm vi bắt lỗi</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Người dùng thấy tiêu đề thường khi bảng lỗi. Nút thử lại thiếu thông tin.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Portal có cha React tên Card. Cú bấm có thể lan lên Card.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "A portal belongs to a React parent named Card.|||Portal có cha React tên Card.",
+      "outputSpec": "A click can bubble to Card.|||Cú bấm có thể lan lên Card.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "A portal belongs to a React parent named Card.|||Portal có cha React tên Card.",
+          "output": "A click can bubble to Card.|||Cú bấm có thể lan lên Card.",
+          "explanation": "The boundary replaces its failing subtree. The outer shell remains available to the user.|||Ranh giới thay cây con bị lỗi. Khung ngoài vẫn dùng được."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the React tree first. A portal changes DOM placement but retains React ancestry. These arrays represent two parent chains.|||Bạn xem cây React trước. Portal đổi vị trí DOM nhưng giữ cây cha React. Hai mảng biểu diễn hai chuỗi cha.",
+        "React events follow the component tree. A parent handler can receive a portal click even outside its DOM element.|||Sự kiện React theo cây component. Hàm cha có thể nhận cú bấm portal dù nút nằm ngoài phần tử DOM của cha."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 a Panel / Panel\nq2 d Shell / Shell\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the React tree first. A portal changes DOM placement but retains React ancestry. These arrays represent two parent chains.</li><li>React events follow the component tree. A parent handler can receive a portal click even outside its DOM element.</li><li>The boundary replaces its failing subtree. The outer shell remains available to the user.</li><li>Change the first input to check your prediction. A portal belongs to a React parent named Card. A click can bubble to Card. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.</li></ol><p>Which parent can receive the click?</p><pre><code>const react=['Dialog','Panel','App'];\nreact[1]</code></pre><p>Always displaying the error title misleads the user before a failure.</p><p>Use a distinct fallback screen if there are several recovery actions.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem cây React trước. Portal đổi vị trí DOM nhưng giữ cây cha React. Hai mảng biểu diễn hai chuỗi cha.</li><li>Sự kiện React theo cây component. Hàm cha có thể nhận cú bấm portal dù nút nằm ngoài phần tử DOM của cha.</li><li>Ranh giới thay cây con bị lỗi. Khung ngoài vẫn dùng được.</li><li>Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Portal có cha React tên Card. Cú bấm có thể lan lên Card. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác.</li></ol><p>Cha nào có thể nhận sự kiện bấm?</p><pre><code>const react=['Dialog','Panel','App'];\nreact[1]</code></pre><p>Luôn hiện tiêu đề lỗi khiến khách hiểu sai trước khi có lỗi.</p><p>Bạn dùng màn hình dự phòng riêng nếu có nhiều thao tác khôi phục.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const react=['Dialog','Panel','App'];\nreact[1]</code></pre><p>Which parent can receive the click? / Cha nào có thể nhận sự kiện bấm?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Panel / Panel"
+              },
+              {
+                "ma": "b",
+                "noiDung": "document / document"
+              },
+              {
+                "ma": "c",
+                "noiDung": "body / body"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Dialog / Dialog"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>React events follow the component tree. A parent handler can receive a portal click even outside its DOM element. / Sự kiện React theo cây component. Hàm cha có thể nhận cú bấm portal dù nút nằm ngoài phần tử DOM của cha.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const tree=['Shell','Boundary','Chart'];\ntree.slice(0,1).join()</code></pre><p>Which region survives a child render error? / Vùng nào còn khi con render lỗi?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "none / none"
+              },
+              {
+                "ma": "b",
+                "noiDung": "body / body"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Chart / Chart"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Shell / Shell"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The boundary replaces its failing subtree. The outer shell remains available to the user. / Ranh giới thay cây con bị lỗi. Khung ngoài vẫn dùng được.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Always displaying the error title misleads the user before a failure.|||Luôn hiện tiêu đề lỗi khiến khách hiểu sai trước khi có lỗi."
+        },
+        {
+          "loi": "Change the first input to check your prediction. A portal belongs to a React parent named Card. A click can bubble to Card. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Portal có cha React tên Card. Cú bấm có thể lan lên Card. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "A portal click also closes its parent panel",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "debugging"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "debugging",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A portal click also closes its parent panel</b> · Local lab</p><h4>Situation</h4>\n<p>The operator confirms a dialog. The entire parent panel closes before the operator can read the confirmation.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the panel open when confirming in the portal.</li><li>Still allow the outer close button to dismiss the panel.</li></ol>\n<h4>Example action and result</h4>\n<p>The operator clicks Xác nhận. The panel shows Đã nhận and remains open.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Cú bấm trong portal đóng luôn bảng cha</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Nhân viên xác nhận trong hộp thoại. Cả bảng cha đóng trước khi người dùng đọc được xác nhận.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ bảng mở khi xác nhận trong portal.</li><li>Vẫn cho nút đóng bên ngoài tắt bảng.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên bấm “Xác nhận”. Bảng hiện “Đã nhận” và vẫn mở.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The operator clicks Xác nhận.|||Nhân viên bấm “Xác nhận”.",
+      "outputSpec": "The panel shows Đã nhận and remains open.|||Bảng hiện “Đã nhận” và vẫn mở.",
+      "constraints": "Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The operator clicks Xác nhận.|||Nhân viên bấm “Xác nhận”.",
+          "output": "The panel shows Đã nhận and remains open.|||Bảng hiện “Đã nhận” và vẫn mở.",
+          "explanation": "React processes both updates together. The parent sets open to false, so the confirmation disappears with its panel.|||React xử lý hai cập nhật cùng lúc. Cha đặt open thành false nên xác nhận biến mất cùng bảng."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the parent click handler first. The portal button is outside its DOM node but still inside the React tree.|||Bạn xem hàm bấm ở cha trước. Nút portal nằm ngoài nút DOM của cha nhưng vẫn ở trong cây React.",
+        "The portal renders under document.body. Confirming changes the message and the same event bubbles to the enclosing section.|||Portal hiện dưới document.body. Xác nhận đổi thông báo rồi cùng sự kiện lan lên section bao ngoài."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {createPortal} from 'react-dom';\nexport default function App(){\n  const [open,set]=React.useState(true);\n  const [message,say]=React.useState('Chờ');\n  function confirm(e){\n    // allow bubbling\n    say('Đã nhận');\n  }\n  if(!open) return <p>Đã đóng</p>;\n  return <section onClick={()=>set(false)}>\n    <button>Đóng</button>\n    <p>{message}</p>\n    {createPortal(<button onClick={confirm}>Xác nhận</button>,document.body)}\n  </section>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('confirm then close',async()=>{\n  const u=user();\n  render(<App />);\n  await u.click(button('Xác nhận'));\n  expect(screen.getByText('Đã nhận')).toBeTruthy();\n  await u.click(button('Đóng'));\n  expect(screen.getByText('Đã đóng')).toBeTruthy();\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {createPortal} from 'react-dom';\nexport default function App(){\n  const [open,set]=React.useState(true);\n  const [message,say]=React.useState('Chờ');\n  function confirm(e){\n    e.stopPropagation();\n    say('Đã nhận');\n  }\n  if(!open) return <p>Đã đóng</p>;\n  return <section onClick={()=>set(false)}>\n    <button>Đóng</button>\n    <p>{message}</p>\n    {createPortal(<button onClick={confirm}>Xác nhận</button>,document.body)}\n  </section>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('confirm then close',async()=>{\n  const u=user();\n  render(<App />);\n  await u.click(button('Xác nhận'));\n  expect(screen.getByText('Đã nhận')).toBeTruthy();\n  await u.click(button('Đóng'));\n  expect(screen.getByText('Đã đóng')).toBeTruthy();\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the parent click handler first. The portal button is outside its DOM node but still inside the React tree.</li><li>The portal renders under document.body. Confirming changes the message and the same event bubbles to the enclosing section.</li><li>The browser path and the React path differ here. Checking only whether the section contains the button in the DOM would miss the parent handler entirely.</li><li>React processes both updates together. The parent sets open to false, so the confirmation disappears with its panel.</li><li>Stop propagation inside the confirmation handler before setting the message. The close button can still bubble normally.</li></ol><p>The event reaches confirm before the section handler. Stopping propagation there lets the local message update without closing the shared panel.</p><pre><code>import React from 'react';\nimport {createPortal} from 'react-dom';\nexport default function App(){\n  const [open,set]=React.useState(true);\n  const [message,say]=React.useState('Chờ');\n  function confirm(e){\n    e.stopPropagation();\n    say('Đã nhận');\n  }\n  if(!open) return &lt;p&gt;Đã đóng&lt;/p&gt;;\n  return &lt;section onClick={()=&gt;set(false)}&gt;\n    &lt;button&gt;Đóng&lt;/button&gt;\n    &lt;p&gt;{message}&lt;/p&gt;\n    {createPortal(&lt;button onClick={confirm}&gt;Xác nhận&lt;/button&gt;,document.body)}\n  &lt;/section&gt;;\n}\n</code></pre><p>Removing the parent handler makes the confirmation work but breaks the close button.</p><p>Attach the close handler only to a dedicated button when the surrounding region need not be clickable.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem hàm bấm ở cha trước. Nút portal nằm ngoài nút DOM của cha nhưng vẫn ở trong cây React.</li><li>Portal hiện dưới document.body. Xác nhận đổi thông báo rồi cùng sự kiện lan lên section bao ngoài.</li><li>Đường đi trong trình duyệt khác đường đi trong React. Chỉ xem section chứa nút trong DOM không sẽ bỏ sót hàm cha.</li><li>React xử lý hai cập nhật cùng lúc. Cha đặt open thành false nên xác nhận biến mất cùng bảng.</li><li>Bạn chặn lan truyền trong hàm xác nhận trước khi đặt thông báo. Nút đóng vẫn lan truyền bình thường.</li></ol><p>Sự kiện đến confirm trước hàm xử lý ở section. Chặn lan truyền tại đây cho phép đổi thông báo cục bộ mà không đóng bảng chung.</p><pre><code>import React from 'react';\nimport {createPortal} from 'react-dom';\nexport default function App(){\n  const [open,set]=React.useState(true);\n  const [message,say]=React.useState('Chờ');\n  function confirm(e){\n    e.stopPropagation();\n    say('Đã nhận');\n  }\n  if(!open) return &lt;p&gt;Đã đóng&lt;/p&gt;;\n  return &lt;section onClick={()=&gt;set(false)}&gt;\n    &lt;button&gt;Đóng&lt;/button&gt;\n    &lt;p&gt;{message}&lt;/p&gt;\n    {createPortal(&lt;button onClick={confirm}&gt;Xác nhận&lt;/button&gt;,document.body)}\n  &lt;/section&gt;;\n}\n</code></pre><p>Bỏ hàm cha giúp xác nhận hoạt động nhưng làm hỏng nút đóng.</p><p>Bạn chỉ gắn hàm đóng vào nút riêng khi vùng bao quanh không cần nhận bấm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Removing the parent handler makes the confirmation work but breaks the close button.|||Bỏ hàm cha giúp xác nhận hoạt động nhưng làm hỏng nút đóng."
+        },
+        {
+          "loi": "Stop propagation inside the confirmation handler before setting the message. The close button can still bubble normally.|||Bạn chặn lan truyền trong hàm xác nhận trước khi đặt thông báo. Nút đóng vẫn lan truyền bình thường."
+        }
+      ]
+    }
+  ]
+}

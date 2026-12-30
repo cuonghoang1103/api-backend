@@ -7,7 +7,7 @@
   "docsUrl": "https://react.dev/learn",
   "status": "DRAFT",
   "level": "BEGINNER",
-  "description": "Luyện React 18 qua tình huống công việc. Sáu chương đầu có 26 bài thường và 6 mốc dự án. Dữ liệu mẫu chạy tại chỗ.",
+  "description": "Luyện React qua 14 chương, từ component đến vận hành. Bài trên web dùng React 18. Bài VS Code kèm bộ kiểm cục bộ và phiên bản thư viện.",
   "modules": [
     {
       "slug": "rx-1-1-component",
@@ -200,6 +200,264 @@
       "name": "6.5 Mốc 6 · Danh bạ bến",
       "level": "INTERMEDIATE",
       "description": "Kết nối dịch vụ giả và kiểm khôi phục sau lỗi."
+    },
+    {
+      "slug": "rx-7-1-router",
+      "name": "7.1 React Router căn bản: route, link, tham số — và những gì đã đổi từ bản 6",
+      "level": "INTERMEDIATE",
+      "description": "React Router căn bản: route, link, tham số — và những gì đã đổi từ bản 6. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-7-2-layout",
+      "name": "7.2 Layout, route lồng nhau, lỗi theo route và trang cần đăng nhập",
+      "level": "INTERMEDIATE",
+      "description": "Layout, route lồng nhau, lỗi theo route và trang cần đăng nhập. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-7-3-cau-truc",
+      "name": "7.3 Cấu trúc dự án mở rộng được: thư mục theo tính năng, phụ thuộc một chiều",
+      "level": "INTERMEDIATE",
+      "description": "Cấu trúc dự án mở rộng được: thư mục theo tính năng, phụ thuộc một chiều. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-7-4-sang-nextjs",
+      "name": "7.4 Từ React sang Next.js: khác gì, khi nào cần, và route của ta chuyển sang thế nào",
+      "level": "INTERMEDIATE",
+      "description": "Từ React sang Next.js: khác gì, khi nào cần, và route của ta chuyển sang thế nào. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-7-5-du-an",
+      "name": "7.5 Tự dựng: bảy route, một layout, cổng đăng nhập và thư mục theo tính năng",
+      "level": "INTERMEDIATE",
+      "description": "Tự dựng: bảy route, một layout, cổng đăng nhập và thư mục theo tính năng. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-moc-7",
+      "name": "7.6 Mốc 7 · Trang, layout, chặn truy cập và cấu trúc mở rộng được",
+      "level": "ADVANCED",
+      "description": "Trang, layout, chặn truy cập và cấu trúc mở rộng được. Dự án VS Code có các chặng và ca nghiệm thu."
+    },
+    {
+      "slug": "rx-8-1-do",
+      "name": "8.1 Đo bằng React Profiler: 200 bác sĩ, một cú bấm, số đo thật",
+      "level": "INTERMEDIATE",
+      "description": "Đo bằng React Profiler: 200 bác sĩ, một cú bấm, số đo thật. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-8-2-memo",
+      "name": "8.2 memo, useMemo, useCallback — chỉ ở chỗ số đo bảo cần, và React Compiler",
+      "level": "INTERMEDIATE",
+      "description": "memo, useMemo, useCallback — chỉ ở chỗ số đo bảo cần, và React Compiler. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-8-3-lazy",
+      "name": "8.3 Chia nhỏ bundle và tải lười: route, Suspense, bẫy barrel và ảnh",
+      "level": "INTERMEDIATE",
+      "description": "Chia nhỏ bundle và tải lười: route, Suspense, bẫy barrel và ảnh. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-8-4-a11y",
+      "name": "8.4 Component dễ tiếp cận: HTML đúng nghĩa, bàn phím, ARIA và kiểm bằng axe",
+      "level": "INTERMEDIATE",
+      "description": "Component dễ tiếp cận: HTML đúng nghĩa, bàn phím, ARIA và kiểm bằng axe. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-moc-8",
+      "name": "8.5 Mốc 8 · Hiệu năng có số đo và một app ai cũng dùng được",
+      "level": "ADVANCED",
+      "description": "Hiệu năng có số đo và một app ai cũng dùng được. Dự án VS Code có các chặng và ca nghiệm thu."
+    },
+    {
+      "slug": "rx-9-1-testing-library",
+      "name": "9.1 Testing Library căn bản: hỏi theo vai trò, user-event, jest-dom",
+      "level": "INTERMEDIATE",
+      "description": "Testing Library căn bản: hỏi theo vai trò, user-event, jest-dom. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-9-2-async",
+      "name": "9.2 Test giao diện bất đồng bộ và gọi API: findBy, MSW, bốn trạng thái, act, đồng hồ giả",
+      "level": "INTERMEDIATE",
+      "description": "Test giao diện bất đồng bộ và gọi API: findBy, MSW, bốn trạng thái, act, đồng hồ giả. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-9-3-hook",
+      "name": "9.3 Test hook tự viết: renderHook, wrapper, hook TanStack Query và store",
+      "level": "INTERMEDIATE",
+      "description": "Test hook tự viết: renderHook, wrapper, hook TanStack Query và store. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-9-4-phong-van",
+      "name": "9.4 Độ phủ đo thật, test gì (và bỏ gì), và 20 câu hỏi phỏng vấn React",
+      "level": "INTERMEDIATE",
+      "description": "Độ phủ đo thật, test gì (và bỏ gì), và 20 câu hỏi phỏng vấn React. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-moc-9",
+      "name": "9.5 Mốc 9 · Test bắt được lỗi thật",
+      "level": "ADVANCED",
+      "description": "Test bắt được lỗi thật. Dự án VS Code có các chặng và ca nghiệm thu."
+    },
+    {
+      "slug": "rx-10-1-thiet-ke",
+      "name": "10.1 Từ thiết kế tới cây component: câu chuyện người dùng, mock-up, state, API",
+      "level": "INTERMEDIATE",
+      "description": "Từ thiết kế tới cây component: câu chuyện người dùng, mock-up, state, API. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-10-2-xay-dung",
+      "name": "10.2 Dựng tính năng: lịch tuần, đổi giờ và 409 qua bốn mốc",
+      "level": "INTERMEDIATE",
+      "description": "Dựng tính năng: lịch tuần, đổi giờ và 409 qua bốn mốc. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-10-3-chat-luong",
+      "name": "10.3 Hoàn thiện: Profiler, khả năng tiếp cận và test biết cắn",
+      "level": "INTERMEDIATE",
+      "description": "Hoàn thiện: Profiler, khả năng tiếp cận và test biết cắn. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-10-4-tong-ket",
+      "name": "10.4 Build, deploy, checklist cả khoá và rubric tự chấm",
+      "level": "INTERMEDIATE",
+      "description": "Build, deploy, checklist cả khoá và rubric tự chấm. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-moc-10",
+      "name": "10.5 Mốc 10 · Bản giữa khoá: câu chuyện chính chạy trọn, đã deploy",
+      "level": "ADVANCED",
+      "description": "Bản giữa khoá: câu chuyện chính chạy trọn, đã deploy. Dự án VS Code có các chặng và ca nghiệm thu."
+    },
+    {
+      "slug": "rx-11-1-virtual-dom",
+      "name": "11.1 React cập nhật màn hình thế nào: element, render và commit, reconciliation, fiber",
+      "level": "INTERMEDIATE",
+      "description": "React cập nhật màn hình thế nào: element, render và commit, reconciliation, fiber. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-11-2-key-identity",
+      "name": "11.2 key và danh tính component: khi nào React giữ state, khi nào vứt đi",
+      "level": "INTERMEDIATE",
+      "description": "key và danh tính component: khi nào React giữ state, khi nào vứt đi. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-11-3-strict-mode-ref",
+      "name": "11.3 StrictMode, useRef, useLayoutEffect: chạy hai lần, ref, đo trước khi vẽ",
+      "level": "INTERMEDIATE",
+      "description": "StrictMode, useRef, useLayoutEffect: chạy hai lần, ref, đo trước khi vẽ. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-11-4-portal-error-boundary",
+      "name": "11.4 Portal và error boundary: thoát thẻ cha, lỗi không làm trắng trang",
+      "level": "INTERMEDIATE",
+      "description": "Portal và error boundary: thoát thẻ cha, lỗi không làm trắng trang. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-11-5-du-an",
+      "name": "11.5 Tự dựng: năm nâng cấp “bên trong” cho app đặt lịch",
+      "level": "INTERMEDIATE",
+      "description": "Tự dựng: năm nâng cấp “bên trong” cho app đặt lịch. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-moc-11",
+      "name": "11.6 Mốc 11 · Nâng cấp từ bên trong: danh tính, ref, portal, ranh giới lỗi",
+      "level": "ADVANCED",
+      "description": "Nâng cấp từ bên trong: danh tính, ref, portal, ranh giới lỗi. Dự án VS Code có các chặng và ca nghiệm thu."
+    },
+    {
+      "slug": "rx-12-1-suspense-use",
+      "name": "12.1 Suspense cho dữ liệu và use(): để cây component chờ, không phải chuỗi if",
+      "level": "INTERMEDIATE",
+      "description": "Suspense cho dữ liệu và use(): để cây component chờ, không phải chuỗi if. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-12-2-transition",
+      "name": "12.2 useTransition và useDeferredValue: gõ phím là việc khẩn, danh sách thì chờ được",
+      "level": "INTERMEDIATE",
+      "description": "useTransition và useDeferredValue: gõ phím là việc khẩn, danh sách thì chờ được. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-12-3-actions",
+      "name": "12.3 Actions: useOptimistic, useActionState, useFormStatus và form action",
+      "level": "INTERMEDIATE",
+      "description": "Actions: useOptimistic, useActionState, useFormStatus và form action. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-12-4-compiler-rsc",
+      "name": "12.4 React Compiler cho cả app, và Server Components ở mức khái niệm",
+      "level": "INTERMEDIATE",
+      "description": "React Compiler cho cả app, và Server Components ở mức khái niệm. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-moc-12",
+      "name": "12.5 Mốc 12 · React 19 ở chỗ giúp được người dùng",
+      "level": "ADVANCED",
+      "description": "React 19 ở chỗ giúp được người dùng. Dự án VS Code có các chặng và ca nghiệm thu."
+    },
+    {
+      "slug": "rx-13-1-compound-headless",
+      "name": "13.1 Compound component, hook headless và prop \"as\" đa hình",
+      "level": "INTERMEDIATE",
+      "description": "Compound component, hook headless và prop \"as\" đa hình. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-13-2-hook-styling",
+      "name": "13.2 Custom hook tốt, và styling: CSS Modules hay Tailwind",
+      "level": "INTERMEDIATE",
+      "description": "Custom hook tốt, và styling: CSS Modules hay Tailwind. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-13-3-danh-sach-dai",
+      "name": "13.3 Danh sách dài: virtualize 5000 bác sĩ, đo trước và sau",
+      "level": "INTERMEDIATE",
+      "description": "Danh sách dài: virtualize 5000 bác sĩ, đo trước và sau. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-13-4-bao-mat-i18n",
+      "name": "13.4 HTML an toàn (XSS, dangerouslySetInnerHTML, DOMPurify) và i18n cơ bản với Intl",
+      "level": "INTERMEDIATE",
+      "description": "HTML an toàn (XSS, dangerouslySetInnerHTML, DOMPurify) và i18n cơ bản với Intl. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-moc-13",
+      "name": "13.5 Mốc 13 · Kiến trúc: mẫu dùng lại, danh sách dài, HTML an toàn, i18n",
+      "level": "ADVANCED",
+      "description": "Kiến trúc: mẫu dùng lại, danh sách dài, HTML an toàn, i18n. Dự án VS Code có các chặng và ca nghiệm thu."
+    },
+    {
+      "slug": "rx-14-1-xac-thuc",
+      "name": "14.1 Xác thực phía client: token, route bảo vệ, 401 → làm mới, đăng xuất mọi tab",
+      "level": "INTERMEDIATE",
+      "description": "Xác thực phía client: token, route bảo vệ, 401 → làm mới, đăng xuất mọi tab. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-14-2-api-that",
+      "name": "14.2 API thật: hết giờ, thử lại, mất mạng, idempotency, báo lỗi, biến môi trường Vite",
+      "level": "INTERMEDIATE",
+      "description": "API thật: hết giờ, thử lại, mất mạng, idempotency, báo lỗi, biến môi trường Vite. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-14-3-build-deploy",
+      "name": "14.3 Build và deploy: bỏ MSW, ngân sách bundle, header bảo mật, CSP, CI/CD",
+      "level": "INTERMEDIATE",
+      "description": "Build và deploy: bỏ MSW, ngân sách bundle, header bảo mật, CSP, CI/CD. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-14-4-phong-van",
+      "name": "14.4 Checklist production, checklist phỏng vấn middle và 15 câu kèm ý trả lời",
+      "level": "INTERMEDIATE",
+      "description": "Checklist production, checklist phỏng vấn middle và 15 câu kèm ý trả lời. Bài trên web, câu đọc mã và thực hành VS Code."
+    },
+    {
+      "slug": "rx-moc-14",
+      "name": "14.5 Mốc 14 · Bản production: xác thực, API client thật, bảo mật và deploy",
+      "level": "ADVANCED",
+      "description": "Bản production: xác thực, API client thật, bảo mật và deploy. Dự án VS Code có các chặng và ca nghiệm thu."
+    },
+    {
+      "slug": "rx-bao-ve-du-an",
+      "name": "14.6 Hoàn thiện và bảo vệ dự án cuối khoá",
+      "level": "ADVANCED",
+      "description": "Hoàn thiện và bảo vệ dự án cuối khoá. Dự án VS Code có các chặng và ca nghiệm thu."
     }
   ]
 }

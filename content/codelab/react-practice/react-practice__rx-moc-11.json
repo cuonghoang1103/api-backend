@@ -1,0 +1,118 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-moc-11",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-moc-11"
+  },
+  "exercises": [
+    {
+      "title": "Recover one failing appointment panel",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 40,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Local lab",
+        "project"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "project",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Recover one failing appointment panel</b> · Local lab</p><h4>Situation</h4>\n<p>A broken appointment record makes the whole console blank. The clerk still needs navigation and a way to open the next record.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/components/Boundary.jsx</code> Renders the controls and messages.</p>\n<p><code>src/components/Editor.jsx</code> Renders the controls and messages.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li><b>Stage 1</b> · Isolate render errors inside the record panel.</li><li><b>Stage 2</b> · Keep navigation and the switcher available.</li><li><b>Stage 3</b> · Reset the boundary on an ID change and focus the recovered editor.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk opens record B, then switches to A. Only the appointment panel shows an error and the next record loads normally.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Khôi phục riêng bảng lịch hẹn bị lỗi</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Một lịch hẹn lỗi làm cả màn hình trắng. Nhân viên vẫn cần điều hướng và cách mở hồ sơ tiếp theo.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/components/Boundary.jsx</code> Hiện nút bấm và thông báo.</p>\n<p><code>src/components/Editor.jsx</code> Hiện nút bấm và thông báo.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li><b>Chặng 1</b> · Cô lập lỗi render trong bảng hồ sơ.</li><li><b>Chặng 2</b> · Giữ điều hướng và bộ chuyển dùng được.</li><li><b>Chặng 3</b> · Đặt lại ranh giới khi đổi mã rồi đưa tiêu điểm tới trình sửa đã khôi phục.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên mở hồ sơ B rồi chuyển sang A. Chỉ bảng lịch hẹn báo lỗi, hồ sơ tiếp theo mở bình thường.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The clerk opens record B, then switches to A.|||Nhân viên mở hồ sơ B rồi chuyển sang A.",
+      "outputSpec": "Only the appointment panel shows an error and the next record loads normally.|||Chỉ bảng lịch hẹn báo lỗi, hồ sơ tiếp theo mở bình thường.",
+      "constraints": "Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The clerk opens record B, then switches to A.|||Nhân viên mở hồ sơ B rồi chuyển sang A.",
+          "output": "Only the appointment panel shows an error and the next record loads normally.|||Chỉ bảng lịch hẹn báo lỗi, hồ sơ tiếp theo mở bình thường.",
+          "explanation": "The switcher remains mounted because it is outside the boundary. Returning to A changes the key so React creates a fresh boundary with its initial state.|||Bộ chuyển vẫn được gắn vì nằm ngoài ranh giới. Về A đổi key nên React tạo ranh giới mới với state ban đầu."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the boundary placement first. React can replace a failing subtree with a fallback only when an ancestor catches the render error.|||Bạn xem vị trí ranh giới trước. React chỉ thay cây lỗi bằng nội dung dự phòng khi có tổ tiên bắt lỗi render.",
+        "Record A initially renders an editor. Selecting B causes the record component to throw. The boundary stores a failure flag and renders an alert instead.|||Hồ sơ A ban đầu hiện trình sửa. Chọn B khiến component hồ sơ ném lỗi. Ranh giới lưu cờ lỗi rồi hiện cảnh báo."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Boundary} from './components/Boundary.jsx';\nimport {Editor} from './components/Editor.jsx';\nexport default function App(){\n  const [id,set]=React.useState('A');\n  return <main>\n    <nav aria-label=\"Hồ sơ\">\n      <button onClick={()=>set('A')}>A</button>\n      <button onClick={()=>set('B')}>B</button>\n    </nav>\n    <Boundary>\n      <Editor id={id} />\n    </Boundary>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Boundary.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nexport class Boundary extends React.Component {\n  state={failed:false};\n  static getDerivedStateFromError(){\n    return {failed:true};\n  }\n  render(){\n    if(this.state.failed) return <p role=\"alert\">Không đọc được hồ sơ</p>;\n    return this.props.children;\n  }\n}\n"
+        },
+        {
+          "name": "src/components/Editor.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport function Editor({id}){\n  const field=React.useRef(null);\n  React.useEffect(()=>{void 0;},[]);\n  if(id==='B') throw Error('Invalid fixture');\n  return <label>Ghi chú<input ref={field} /></label>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('isolate and recover',async()=>{\n  const u=user();\n  render(<App />, {onCaughtError:()=>{}});\n  await u.click(button('B'));\n  expect(screen.getByRole('alert').textContent).toBe('Không đọc được hồ sơ');\n  expect(screen.getByRole('navigation')).toBeTruthy();\n  await u.click(button('A'));\n  expect(screen.queryByRole('alert')).toBeNull();\n  expect(document.activeElement).toBe(screen.getByLabelText('Ghi chú'));\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Boundary} from './components/Boundary.jsx';\nimport {Editor} from './components/Editor.jsx';\nexport default function App(){\n  const [id,set]=React.useState('A');\n  return <main>\n    <nav aria-label=\"Hồ sơ\">\n      <button onClick={()=>set('A')}>A</button>\n      <button onClick={()=>set('B')}>B</button>\n    </nav>\n    <Boundary key={id}>\n      <Editor id={id} />\n    </Boundary>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Boundary.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nexport class Boundary extends React.Component {\n  state={failed:false};\n  static getDerivedStateFromError(){\n    return {failed:true};\n  }\n  render(){\n    if(this.state.failed) return <p role=\"alert\">Không đọc được hồ sơ</p>;\n    return this.props.children;\n  }\n}\n"
+        },
+        {
+          "name": "src/components/Editor.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport function Editor({id}){\n  const field=React.useRef(null);\n  React.useEffect(()=>{field.current?.focus();},[]);\n  if(id==='B') throw Error('Invalid fixture');\n  return <label>Ghi chú<input ref={field} /></label>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('isolate and recover',async()=>{\n  const u=user();\n  render(<App />, {onCaughtError:()=>{}});\n  await u.click(button('B'));\n  expect(screen.getByRole('alert').textContent).toBe('Không đọc được hồ sơ');\n  expect(screen.getByRole('navigation')).toBeTruthy();\n  await u.click(button('A'));\n  expect(screen.queryByRole('alert')).toBeNull();\n  expect(document.activeElement).toBe(screen.getByLabelText('Ghi chú'));\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the boundary placement first. React can replace a failing subtree with a fallback only when an ancestor catches the render error.</li><li>Record A initially renders an editor. Selecting B causes the record component to throw. The boundary stores a failure flag and renders an alert instead.</li><li>The switcher remains mounted because it is outside the boundary. Returning to A changes the key so React creates a fresh boundary with its initial state.</li><li>After the recovered input mounts, the effect reads its ref and focuses it. A class is required here for the built-in error boundary API.</li></ol><p>The boundary surrounds only the record. The switcher and navigation remain outside it.</p><pre><code>import React from 'react';\nimport {Boundary} from './components/Boundary.jsx';\nimport {Editor} from './components/Editor.jsx';\nexport default function App(){\n  const [id,set]=React.useState('A');\n  return &lt;main&gt;\n    &lt;nav aria-label=\"Hồ sơ\"&gt;\n      &lt;button onClick={()=&gt;set('A')}&gt;A&lt;/button&gt;\n      &lt;button onClick={()=&gt;set('B')}&gt;B&lt;/button&gt;\n    &lt;/nav&gt;\n    &lt;Boundary key={id}&gt;\n      &lt;Editor id={id} /&gt;\n    &lt;/Boundary&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p>Keying only the editor cannot reset a boundary that has already stopped rendering its children. The recovery test catches this.</p><p>Use a boundary package with a reset callback when several failure states need explicit retry actions. The callback can also request a clean copy of the record.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem vị trí ranh giới trước. React chỉ thay cây lỗi bằng nội dung dự phòng khi có tổ tiên bắt lỗi render.</li><li>Hồ sơ A ban đầu hiện trình sửa. Chọn B khiến component hồ sơ ném lỗi. Ranh giới lưu cờ lỗi rồi hiện cảnh báo.</li><li>Bộ chuyển vẫn được gắn vì nằm ngoài ranh giới. Về A đổi key nên React tạo ranh giới mới với state ban đầu.</li><li>Sau khi ô khôi phục được gắn, effect đọc ref và đưa tiêu điểm vào ô. API ranh giới lỗi tích hợp ở đây cần class.</li></ol><p>Ranh giới chỉ bao hồ sơ. Bộ chuyển và điều hướng vẫn ở ngoài.</p><pre><code>import React from 'react';\nimport {Boundary} from './components/Boundary.jsx';\nimport {Editor} from './components/Editor.jsx';\nexport default function App(){\n  const [id,set]=React.useState('A');\n  return &lt;main&gt;\n    &lt;nav aria-label=\"Hồ sơ\"&gt;\n      &lt;button onClick={()=&gt;set('A')}&gt;A&lt;/button&gt;\n      &lt;button onClick={()=&gt;set('B')}&gt;B&lt;/button&gt;\n    &lt;/nav&gt;\n    &lt;Boundary key={id}&gt;\n      &lt;Editor id={id} /&gt;\n    &lt;/Boundary&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p>Chỉ đặt key cho trình sửa không đặt lại được ranh giới đã ngừng render con. Test khôi phục phát hiện lỗi này.</p><p>Bạn dùng thư viện ranh giới có callback đặt lại khi nhiều lỗi cần thao tác thử lại riêng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "Keying only the editor cannot reset a boundary that has already stopped rendering its children. The recovery test catches this.|||Chỉ đặt key cho trình sửa không đặt lại được ranh giới đã ngừng render con. Test khôi phục phát hiện lỗi này."
+        },
+        {
+          "loi": "After the recovered input mounts, the effect reads its ref and focuses it. A class is required here for the built-in error boundary API.|||Sau khi ô khôi phục được gắn, effect đọc ref và đưa tiêu điểm vào ô. API ranh giới lỗi tích hợp ở đây cần class."
+        }
+      ]
+    }
+  ]
+}

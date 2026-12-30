@@ -1,0 +1,337 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-10-1-thiet-ke",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-10-1-thiet-ke"
+  },
+  "exercises": [
+    {
+      "title": "Preview the selected booking slot",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Preview the selected booking slot</b> · Warm-up</p><h4>Situation</h4>\n<p>A patient selects a time. The booking summary displays a default appointment instead.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show Giờ followed by the selected slot.</li></ol>\n<h4>Example action and result</h4>\n<p>The user enters 14:30 in Giờ. The paragraph changes from Giờ 09:00 to Giờ 14:30.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Xem trước giờ đặt đã chọn</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Khách chọn giờ. Tóm tắt lịch hẹn lại hiện giờ mặc định.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện “Giờ” rồi đến giờ đã chọn.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng nhập 14:30 vào ô “Giờ”. Dòng chữ đổi từ Giờ 09:00 sang Giờ 14:30.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The user enters 14:30 in Giờ.|||Người dùng nhập 14:30 vào ô “Giờ”.",
+      "outputSpec": "The paragraph changes from Giờ 09:00 to Giờ 14:30.|||Dòng chữ đổi từ Giờ 09:00 sang Giờ 14:30.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The user enters 14:30 in Giờ.|||Người dùng nhập 14:30 vào ô “Giờ”.",
+          "output": "The paragraph changes from Giờ 09:00 to Giờ 14:30.|||Dòng chữ đổi từ Giờ 09:00 sang Giờ 14:30.",
+          "explanation": "Start with slot set to \"09:00\". The first calculation gives Giờ 09:00. When the user edits Giờ, onChange reads the new text.|||Ban đầu slot bằng \"09:00\" nên phép tính đầu cho Giờ 09:00. Khi người dùng sửa ô “Giờ”, onChange đọc chữ mới."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'Giờ 09:00' is what the paragraph reads, so check whether changing slot can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Giờ 09:00', nên hãy xem đổi slot có ảnh hưởng tới biểu thức ấy không.",
+        "The selection belongs to the booking form. The summary can derive its text from that selection every time the form renders.|||Lựa chọn thuộc form đặt lịch. Phần tóm tắt có thể tính chữ từ lựa chọn ấy mỗi lần form render."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [slot, setValue] = React.useState(\"09:00\");\n  const result = 'Giờ 09:00';\n  return <main>\n    <label>Giờ<input value={slot} onChange={e=>setValue(e.target.value)} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [slot, setValue] = React.useState(\"09:00\");\n  const result = 'Giờ '+slot;\n  return <main>\n    <label>Giờ<input value={slot} onChange={e=>setValue(e.target.value)} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start at result. The initial expression 'Giờ 09:00' is what the paragraph reads, so check whether changing slot can affect that expression.</li><li>The selection belongs to the booking form. The summary can derive its text from that selection every time the form renders.</li><li>Start with slot set to \"09:00\". The first calculation gives Giờ 09:00. When the user edits Giờ, onChange reads the new text.</li><li>When React calls App again, it reads \"14:30\" from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Giờ 14:30.</li></ol><p>The handler writes only slot. Put the calculation in App so it also works before anyone clicks. The paragraph reads result on each render without a second state variable. You can therefore change the input without synchronizing two values.</p><pre><code>export default function App() {\n  const [slot, setValue] = React.useState(\"09:00\");\n  const result = 'Giờ '+slot;\n  return &lt;main&gt;\n    &lt;label&gt;Giờ&lt;input value={slot} onChange={e=&gt;setValue(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>The fixed example passes at nine but fails after the second time is selected.</p><p>Pass the selected value to a separate summary when the form grows.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Giờ 09:00', nên hãy xem đổi slot có ảnh hưởng tới biểu thức ấy không.</li><li>Lựa chọn thuộc form đặt lịch. Phần tóm tắt có thể tính chữ từ lựa chọn ấy mỗi lần form render.</li><li>Ban đầu slot bằng \"09:00\" nên phép tính đầu cho Giờ 09:00. Khi người dùng sửa ô “Giờ”, onChange đọc chữ mới.</li><li>Khi React gọi lại App, hàm đọc \"14:30\" từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Giờ 14:30.</li></ol><p>Hàm xử lý chỉ ghi slot. Bạn đặt phép tính trong App để phép tính chạy cả trước khi khách bấm. Đoạn văn đọc result mỗi lần render mà không cần state thứ hai. Bạn đổi đầu vào mà không phải đồng bộ hai giá trị.</p><pre><code>export default function App() {\n  const [slot, setValue] = React.useState(\"09:00\");\n  const result = 'Giờ '+slot;\n  return &lt;main&gt;\n    &lt;label&gt;Giờ&lt;input value={slot} onChange={e=&gt;setValue(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Ví dụ cố định qua lúc 9 giờ nhưng trượt khi chọn giờ thứ hai.</p><p>Bạn truyền giá trị đã chọn xuống component tóm tắt khi form lớn hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Giờ 09:00",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Giờ 09:00",
+              "vi": "Chữ p Giờ 09:00"
+            }
+          },
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Giờ 14:30",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "14:30"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type 14:30 input → Text p Giờ 14:30",
+              "vi": "Gõ 14:30 input → Chữ p Giờ 14:30"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The fixed example passes at nine but fails after the second time is selected.|||Ví dụ cố định qua lúc 9 giờ nhưng trượt khi chọn giờ thứ hai."
+        },
+        {
+          "loi": "When React calls App again, it reads \"14:30\" from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Giờ 14:30.|||Khi React gọi lại App, hàm đọc \"14:30\" từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Giờ 14:30."
+        }
+      ]
+    },
+    {
+      "title": "Identify the owner of appointment state",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Identify the owner of appointment state</b> · Code reading</p><h4>Situation</h4>\n<p>A patient selects a time. The booking summary displays a default appointment instead.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The parent changes the slot to 10:00. The summary reads 10:00.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Xác định nơi giữ state lịch hẹn</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Khách chọn giờ. Tóm tắt lịch hẹn lại hiện giờ mặc định.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Cha đổi giờ sang 10:00. Tóm tắt đọc 10:00.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "The parent changes the slot to 10:00.|||Cha đổi giờ sang 10:00.",
+      "outputSpec": "The summary reads 10:00.|||Tóm tắt đọc 10:00.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "The parent changes the slot to 10:00.|||Cha đổi giờ sang 10:00.",
+          "output": "The summary reads 10:00.|||Tóm tắt đọc 10:00.",
+          "explanation": "Tuesday has only one listed time. The previous choice must be cleared before submission.|||Thứ Ba chỉ có một giờ. Cần xóa lựa chọn cũ trước khi gửi."
+        }
+      ],
+      "hintsJson": [
+        "Read the two consumers first. When a chooser and summary use the same value, their closest common parent can own it.|||Bạn xem hai nơi dùng trước. Khi bộ chọn và tóm tắt dùng cùng giá trị, cha chung gần nhất có thể giữ nó.",
+        "The function reads the current property at call time. No independent copy needs updating.|||Hàm đọc trường hiện tại lúc gọi. Không cần cập nhật bản sao riêng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 b 14:30 / 14:30\nq2 d false / false\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Read the two consumers first. When a chooser and summary use the same value, their closest common parent can own it.</li><li>The function reads the current property at call time. No independent copy needs updating.</li><li>Tuesday has only one listed time. The previous choice must be cleared before submission.</li><li>Change the first input to check your prediction. The parent changes the slot to 10:00. The summary reads 10:00. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.</li></ol><p>Which time does the summary read now?</p><pre><code>const state={slot:'09:00'};\nconst label=()=&gt;state.slot;\nstate.slot='14:30';\nlabel()</code></pre><p>The fixed example passes at nine but fails after the second time is selected.</p><p>Pass the selected value to a separate summary when the form grows.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem hai nơi dùng trước. Khi bộ chọn và tóm tắt dùng cùng giá trị, cha chung gần nhất có thể giữ nó.</li><li>Hàm đọc trường hiện tại lúc gọi. Không cần cập nhật bản sao riêng.</li><li>Thứ Ba chỉ có một giờ. Cần xóa lựa chọn cũ trước khi gửi.</li><li>Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Cha đổi giờ sang 10:00. Tóm tắt đọc 10:00. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác.</li></ol><p>Tóm tắt hiện đọc giờ nào?</p><pre><code>const state={slot:'09:00'};\nconst label=()=&gt;state.slot;\nstate.slot='14:30';\nlabel()</code></pre><p>Ví dụ cố định qua lúc 9 giờ nhưng trượt khi chọn giờ thứ hai.</p><p>Bạn truyền giá trị đã chọn xuống component tóm tắt khi form lớn hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const state={slot:'09:00'};\nconst label=()=&gt;state.slot;\nstate.slot='14:30';\nlabel()</code></pre><p>Which time does the summary read now? / Tóm tắt hiện đọc giờ nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "09:00 / 09:00"
+              },
+              {
+                "ma": "b",
+                "noiDung": "14:30 / 14:30"
+              },
+              {
+                "ma": "c",
+                "noiDung": "both / both"
+              },
+              {
+                "ma": "d",
+                "noiDung": "undefined / undefined"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The function reads the current property at call time. No independent copy needs updating. / Hàm đọc trường hiện tại lúc gọi. Không cần cập nhật bản sao riêng.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const day='T3',slot='09:00';\nconst times={T3:['14:30']};\ntimes[day].includes(slot)</code></pre><p>Is the previous time still valid? / Giờ cũ còn hợp lệ không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "true / true"
+              },
+              {
+                "ma": "b",
+                "noiDung": "T3 / T3"
+              },
+              {
+                "ma": "c",
+                "noiDung": "09:00 / 09:00"
+              },
+              {
+                "ma": "d",
+                "noiDung": "false / false"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Tuesday has only one listed time. The previous choice must be cleared before submission. / Thứ Ba chỉ có một giờ. Cần xóa lựa chọn cũ trước khi gửi.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The fixed example passes at nine but fails after the second time is selected.|||Ví dụ cố định qua lúc 9 giờ nhưng trượt khi chọn giờ thứ hai."
+        },
+        {
+          "loi": "Change the first input to check your prediction. The parent changes the slot to 10:00. The summary reads 10:00. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Cha đổi giờ sang 10:00. Tóm tắt đọc 10:00. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Share a selected slot between picker and summary",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Share a selected slot between picker and summary</b> · Local lab</p><h4>Situation</h4>\n<p>The receptionist picks an afternoon slot. The confirmation card still shows the morning time.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/components/Picker.jsx</code> Renders the controls and messages.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Move the selection to App and pass it to both children.</li><li>Keep the radio selection and summary consistent in both directions.</li></ol>\n<h4>Example action and result</h4>\n<p>The receptionist selects 14:30 and then 09:00. Both controls agree after each choice.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Chia sẻ giờ giữa bộ chọn và tóm tắt</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Lễ tân chọn giờ chiều. Thẻ xác nhận vẫn hiện giờ sáng.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/components/Picker.jsx</code> Hiện nút bấm và thông báo.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Đưa lựa chọn lên App rồi truyền xuống hai con.</li><li>Giữ nút chọn và tóm tắt khớp khi đổi qua lại.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Lễ tân chọn 14:30 rồi 09:00. Sau mỗi lần chọn, hai phần đều khớp.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The receptionist selects 14:30 and then 09:00.|||Lễ tân chọn 14:30 rồi 09:00.",
+      "outputSpec": "Both controls agree after each choice.|||Sau mỗi lần chọn, hai phần đều khớp.",
+      "constraints": "Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The receptionist selects 14:30 and then 09:00.|||Lễ tân chọn 14:30 rồi 09:00.",
+          "output": "Both controls agree after each choice.|||Sau mỗi lần chọn, hai phần đều khớp.",
+          "explanation": "Selecting 14:30 calls the setter in App. React renders the parent again and sends the new slot to both children.|||Chọn 14:30 gọi hàm cập nhật trong App. React render lại cha rồi cấp giờ mới cho cả hai con."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the source of the summary prop. The card can only show the latest selection if its parent sends that value.|||Bạn xem nguồn prop của tóm tắt. Thẻ chỉ hiện lựa chọn mới nếu cha truyền giá trị ấy xuống.",
+        "App starts at 09:00. The picker reads the same string to mark the morning radio as checked.|||App bắt đầu lúc 09:00. Bộ chọn đọc cùng chuỗi để đánh dấu giờ sáng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Picker,Summary} from './components/Picker.jsx';\n\nexport default function App(){\n  const [slot,choose]=React.useState('09:00');\n  return <main>\n    <Picker slot={slot} choose={choose} />\n    <Summary slot=\"09:00\" />\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Picker.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Picker({slot,choose}){\n  return <fieldset>\n    <legend>Giờ</legend>\n    {['09:00','14:30'].map(t=><label key={t}>\n      <input type=\"radio\" name=\"time\" checked={slot===t} onChange={()=>choose(t)} />\n      {t}\n    </label>)}\n  </fieldset>;\n}\nfunction Summary({slot}){\n  return <p role=\"status\">Giờ {slot}</p>;\n}\n\nexport {Picker,Summary};\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('both directions',async()=>{\n  const u=user();\n  render(<App />);\n  for(const name of ['14:30','09:00']){\n    const radio=screen.getByRole('radio',{name});\n    await u.click(radio);\n    expect(radio.checked).toBe(true);\n    expect(screen.getByRole('status').textContent).toBe('Giờ '+name);\n  }\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Picker,Summary} from './components/Picker.jsx';\n\nexport default function App(){\n  const [slot,choose]=React.useState('09:00');\n  return <main>\n    <Picker slot={slot} choose={choose} />\n    <Summary slot={slot} />\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Picker.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Picker({slot,choose}){\n  return <fieldset>\n    <legend>Giờ</legend>\n    {['09:00','14:30'].map(t=><label key={t}>\n      <input type=\"radio\" name=\"time\" checked={slot===t} onChange={()=>choose(t)} />\n      {t}\n    </label>)}\n  </fieldset>;\n}\nfunction Summary({slot}){\n  return <p role=\"status\">Giờ {slot}</p>;\n}\n\nexport {Picker,Summary};\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('both directions',async()=>{\n  const u=user();\n  render(<App />);\n  for(const name of ['14:30','09:00']){\n    const radio=screen.getByRole('radio',{name});\n    await u.click(radio);\n    expect(radio.checked).toBe(true);\n    expect(screen.getByRole('status').textContent).toBe('Giờ '+name);\n  }\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the source of the summary prop. The card can only show the latest selection if its parent sends that value.</li><li>App starts at 09:00. The picker reads the same string to mark the morning radio as checked.</li><li>Each radio compares its own time with slot. Returning to the first option clears the afternoon radio through the same comparison, without a second setter.</li><li>Selecting 14:30 calls the setter in App. React renders the parent again and sends the new slot to both children.</li><li>Remove the second copy in the summary. Its label can be derived from the prop during rendering.</li></ol><p>The children now receive the same slot from their parent. The only setter belongs to App, which can update the two views together.</p><pre><code>import React from 'react';\nimport {Picker,Summary} from './components/Picker.jsx';\n\nexport default function App(){\n  const [slot,choose]=React.useState('09:00');\n  return &lt;main&gt;\n    &lt;Picker slot={slot} choose={choose} /&gt;\n    &lt;Summary slot={slot} /&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p>Changing only the displayed text can leave the radio stale. The test checks both and switches back.</p><p>Use a reducer once changing a slot also needs to reset several related fields.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem nguồn prop của tóm tắt. Thẻ chỉ hiện lựa chọn mới nếu cha truyền giá trị ấy xuống.</li><li>App bắt đầu lúc 09:00. Bộ chọn đọc cùng chuỗi để đánh dấu giờ sáng.</li><li>Mỗi nút chọn so giờ riêng với slot. Quay lại giờ đầu bỏ chọn giờ chiều qua cùng phép so, không cần hàm cập nhật thứ hai.</li><li>Chọn 14:30 gọi hàm cập nhật trong App. React render lại cha rồi cấp giờ mới cho cả hai con.</li><li>Bạn bỏ bản sao thứ hai trong tóm tắt. Nhãn có thể tính từ prop lúc render.</li></ol><p>Hai con nhận cùng giờ từ cha. Chỉ App giữ hàm cập nhật nên có thể đổi cả hai phần hiển thị cùng lúc.</p><pre><code>import React from 'react';\nimport {Picker,Summary} from './components/Picker.jsx';\n\nexport default function App(){\n  const [slot,choose]=React.useState('09:00');\n  return &lt;main&gt;\n    &lt;Picker slot={slot} choose={choose} /&gt;\n    &lt;Summary slot={slot} /&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p>Chỉ đổi chữ có thể khiến nút chọn giữ giá trị cũ. Test kiểm cả hai rồi đổi lại.</p><p>Bạn dùng reducer khi đổi giờ còn phải đặt lại nhiều trường liên quan.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Changing only the displayed text can leave the radio stale. The test checks both and switches back.|||Chỉ đổi chữ có thể khiến nút chọn giữ giá trị cũ. Test kiểm cả hai rồi đổi lại."
+        },
+        {
+          "loi": "Remove the second copy in the summary. Its label can be derived from the prop during rendering.|||Bạn bỏ bản sao thứ hai trong tóm tắt. Nhãn có thể tính từ prop lúc render."
+        }
+      ]
+    }
+  ]
+}

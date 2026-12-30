@@ -1,0 +1,347 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-13-2-hook-styling",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-13-2-hook-styling"
+  },
+  "exercises": [
+    {
+      "title": "Choose the style for a selected tab",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Choose the style for a selected tab</b> · Warm-up</p><h4>Situation</h4>\n<p>A tab changes selection but keeps its inactive styling. The reader cannot tell which tab is open.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Choose active only for the selected state.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Chọn once. The paragraph changes from idle to active.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Chọn kiểu cho thẻ đang mở</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Thẻ đổi lựa chọn nhưng giữ kiểu chưa chọn. Người đọc không biết đang mở thẻ nào.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Chỉ chọn active khi thẻ đang được chọn.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Chọn” một lần. Dòng chữ đổi từ idle sang active.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The user clicks Chọn once.|||Người dùng bấm “Chọn” một lần.",
+      "outputSpec": "The paragraph changes from idle to active.|||Dòng chữ đổi từ idle sang active.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Chọn once.|||Người dùng bấm “Chọn” một lần.",
+          "output": "The paragraph changes from idle to active.|||Dòng chữ đổi từ idle sang active.",
+          "explanation": "On the first render selected is false. JavaScript evaluates the expression and React puts idle in the paragraph. Clicking Chọn asks React to store true.|||Lần render đầu, selected bằng false. JavaScript tính biểu thức rồi React đưa idle vào đoạn văn. Khi người dùng bấm “Chọn”, hàm xử lý yêu cầu React lưu true."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'idle' is what the paragraph reads, so check whether changing selected can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'idle', nên hãy xem đổi selected có ảnh hưởng tới biểu thức ấy không.",
+        "These labels stand for style keys. A CSS Module maps each key to a generated class name.|||Các nhãn này đại diện khóa kiểu. CSS Module ánh xạ từng khóa sang tên class được tạo."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [selected, setValue] = React.useState(false);\n  const result = 'idle';\n  return <main>\n    <button onClick={() => setValue(true)}>Chọn</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [selected, setValue] = React.useState(false);\n  const result = selected?'active':'idle';\n  return <main>\n    <button onClick={() => setValue(true)}>Chọn</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start at result. The initial expression 'idle' is what the paragraph reads, so check whether changing selected can affect that expression.</li><li>These labels stand for style keys. A CSS Module maps each key to a generated class name.</li><li>On the first render selected is false. JavaScript evaluates the expression and React puts idle in the paragraph. Clicking Chọn asks React to store true.</li><li>When React calls App again, it reads true from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives active.</li></ol><p>The handler writes only selected. Put the calculation in App so it also works before anyone clicks. The paragraph reads result on each render without a second state variable. You can therefore change the input without synchronizing two values.</p><pre><code>export default function App() {\n  const [selected, setValue] = React.useState(false);\n  const result = selected?'active':'idle';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(true)}&gt;Chọn&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>A fixed active key fails for the first unselected state.</p><p>Use an aria-selected selector when the component already exposes selection semantics.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem result trước. Đoạn văn đang đọc biểu thức 'idle', nên hãy xem đổi selected có ảnh hưởng tới biểu thức ấy không.</li><li>Các nhãn này đại diện khóa kiểu. CSS Module ánh xạ từng khóa sang tên class được tạo.</li><li>Lần render đầu, selected bằng false. JavaScript tính biểu thức rồi React đưa idle vào đoạn văn. Khi người dùng bấm “Chọn”, hàm xử lý yêu cầu React lưu true.</li><li>Khi React gọi lại App, hàm đọc true từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho active.</li></ol><p>Hàm xử lý chỉ ghi selected. Bạn đặt phép tính trong App để phép tính chạy cả trước khi khách bấm. Đoạn văn đọc result mỗi lần render mà không cần state thứ hai. Bạn đổi đầu vào mà không phải đồng bộ hai giá trị.</p><pre><code>export default function App() {\n  const [selected, setValue] = React.useState(false);\n  const result = selected?'active':'idle';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(true)}&gt;Chọn&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Khóa active cố định trượt trạng thái chưa chọn đầu tiên.</p><p>Bạn dùng bộ chọn aria-selected khi component đã công bố trạng thái chọn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "idle",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p idle",
+              "vi": "Chữ p idle"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Chọn",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Chọn",
+              "vi": "Chữ button Chọn"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "active",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p active",
+              "vi": "Bấm button → Chữ p active"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixed active key fails for the first unselected state.|||Khóa active cố định trượt trạng thái chưa chọn đầu tiên."
+        },
+        {
+          "loi": "When React calls App again, it reads true from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives active.|||Khi React gọi lại App, hàm đọc true từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho active."
+        }
+      ]
+    },
+    {
+      "title": "Hook reuse and CSS Module keys",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Hook reuse and CSS Module keys</b> · Code reading</p><h4>Situation</h4>\n<p>A tab changes selection but keeps its inactive styling. The reader cannot tell which tab is open.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>Only the second card increases its counter from 2. It now displays 3.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Đọc hook dùng lại và khóa CSS Module</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Thẻ đổi lựa chọn nhưng giữ kiểu chưa chọn. Người đọc không biết đang mở thẻ nào.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Chỉ thẻ thứ hai tăng số đếm từ 2. Thẻ ấy hiện 3.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "Only the second card increases its counter from 2.|||Chỉ thẻ thứ hai tăng số đếm từ 2.",
+      "outputSpec": "It now displays 3.|||Thẻ ấy hiện 3.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "Only the second card increases its counter from 2.|||Chỉ thẻ thứ hai tăng số đếm từ 2.",
+          "output": "It now displays 3.|||Thẻ ấy hiện 3.",
+          "explanation": "The imported map supplies a scoped name. A literal active would miss that generated class.|||Bảng import cấp tên có phạm vi riêng. Viết active trực tiếp sẽ bỏ qua class tạo ra."
+        }
+      ],
+      "hintsJson": [
+        "Check the hook call site first. Separate calls own separate state. The examples model independent values and scoped class mapping.|||Bạn xem chỗ gọi hook trước. Từng lời gọi giữ state riêng. Ví dụ mô phỏng giá trị độc lập và ánh xạ class.",
+        "Only the first instance changes. Sharing a hook implementation does not share its local state.|||Chỉ phiên bản đầu đổi. Dùng chung mã hook không đồng nghĩa dùng chung state cục bộ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 b 0 / 0\nq2 d tab_a7 / tab_a7\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Check the hook call site first. Separate calls own separate state. The examples model independent values and scoped class mapping.</li><li>Only the first instance changes. Sharing a hook implementation does not share its local state.</li><li>The imported map supplies a scoped name. A literal active would miss that generated class.</li><li>Change the first input to check your prediction. Only the second card increases its counter from 2. It now displays 3. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.</li></ol><p>What does the second instance display?</p><pre><code>const a={n:0},b={n:0};\na.n++;\nb.n</code></pre><p>A fixed active key fails for the first unselected state.</p><p>When two cards must open together, move the shared value to their common parent and pass it down as a prop. Reusing a hook alone gives each card its own state.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem chỗ gọi hook trước. Từng lời gọi giữ state riêng. Ví dụ mô phỏng giá trị độc lập và ánh xạ class.</li><li>Chỉ phiên bản đầu đổi. Dùng chung mã hook không đồng nghĩa dùng chung state cục bộ.</li><li>Bảng import cấp tên có phạm vi riêng. Viết active trực tiếp sẽ bỏ qua class tạo ra.</li><li>Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Chỉ thẻ thứ hai tăng số đếm từ 2. Thẻ ấy hiện 3. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác.</li></ol><p>Phiên bản thứ hai hiện gì?</p><pre><code>const a={n:0},b={n:0};\na.n++;\nb.n</code></pre><p>Khóa active cố định trượt trạng thái chưa chọn đầu tiên.</p><p>Khi hai thẻ phải mở cùng nhau, bạn đưa giá trị chung lên cha rồi truyền xuống qua prop. Chỉ dùng chung hook vẫn tạo state riêng cho từng thẻ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const a={n:0},b={n:0};\na.n++;\nb.n</code></pre><p>What does the second instance display? / Phiên bản thứ hai hiện gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "1 / 1"
+              },
+              {
+                "ma": "b",
+                "noiDung": "0 / 0"
+              },
+              {
+                "ma": "c",
+                "noiDung": "undefined / undefined"
+              },
+              {
+                "ma": "d",
+                "noiDung": "2 / 2"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Only the first instance changes. Sharing a hook implementation does not share its local state. / Chỉ phiên bản đầu đổi. Dùng chung mã hook không đồng nghĩa dùng chung state cục bộ.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const styles={active:'tab_a7'};\nstyles.active</code></pre><p>Which string should reach className? / Chuỗi nào cần đến className?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "styles / styles"
+              },
+              {
+                "ma": "b",
+                "noiDung": "active / active"
+              },
+              {
+                "ma": "c",
+                "noiDung": "undefined / undefined"
+              },
+              {
+                "ma": "d",
+                "noiDung": "tab_a7 / tab_a7"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The imported map supplies a scoped name. A literal active would miss that generated class. / Bảng import cấp tên có phạm vi riêng. Viết active trực tiếp sẽ bỏ qua class tạo ra.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixed active key fails for the first unselected state.|||Khóa active cố định trượt trạng thái chưa chọn đầu tiên."
+        },
+        {
+          "loi": "Change the first input to check your prediction. Only the second card increases its counter from 2. It now displays 3. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Chỉ thẻ thứ hai tăng số đếm từ 2. Thẻ ấy hiện 3. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Extract independent toggles into a custom hook",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Extract independent toggles into a custom hook</b> · Local lab</p><h4>Situation</h4>\n<p>Two cards use the same toggle logic. A refactor accidentally makes both cards open together.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/useToggle.js</code> Supplies the rules or test data used by the screen.</p>\n<p><code>src/Card.module.css</code> Supplies the rules or test data used by the screen.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Call useToggle once per card and preserve independent state.</li><li>Use the CSS Module for open cards and keep the accessible state accurate.</li></ol>\n<h4>Example action and result</h4>\n<p>The reader opens Địa chỉ only. The other card remains closed.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Tách nút bật tắt độc lập thành hook riêng</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Hai thẻ dùng cùng logic bật tắt. Khi sắp lại mã, cả hai lại mở cùng nhau.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/useToggle.js</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>src/Card.module.css</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Gọi useToggle một lần mỗi thẻ và giữ state riêng.</li><li>Dùng CSS Module cho thẻ mở và giữ trạng thái trợ năng chính xác.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người đọc chỉ mở “Địa chỉ”. Thẻ kia vẫn đóng.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The reader opens Địa chỉ only.|||Người đọc chỉ mở “Địa chỉ”.",
+      "outputSpec": "The other card remains closed.|||Thẻ kia vẫn đóng.",
+      "constraints": "Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The reader opens Địa chỉ only.|||Người đọc chỉ mở “Địa chỉ”.",
+          "output": "The other card remains closed.|||Thẻ kia vẫn đóng.",
+          "explanation": "Opening the first card should change only its local flag. The second card can reuse the hook code with its own state.|||Mở thẻ đầu chỉ nên đổi cờ cục bộ của nó. Thẻ thứ hai dùng lại mã hook với state riêng."
+        }
+      ],
+      "hintsJson": [
+        "Start at the hook call site. The component that calls the hook owns the resulting state.|||Bạn xem nơi gọi hook trước. Component gọi hook giữ state mà hook tạo ra.",
+        "The first render shows two closed cards. A single call in the parent gives both children the same value and setter.|||Lần đầu hiện hai thẻ đóng. Một lời gọi ở cha cấp cho hai con cùng giá trị và hàm cập nhật."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport styles from './Card.module.css';\nimport {useToggle} from './useToggle.js';\nfunction Card({title,shared}){\n  const {open,toggle}=shared;\n  return <button className={open?styles.active:undefined}\n    aria-expanded={open} onClick={toggle}>{title}</button>;\n}\nexport default function App(){\n  const shared=useToggle();\n  return <main><Card title=\"Địa chỉ\" shared={shared} /><Card title=\"Liên hệ\" shared={shared} /></main>;\n}\n"
+        },
+        {
+          "name": "src/useToggle.js",
+          "language": "javascript",
+          "code": "import {useState} from 'react';\nexport function useToggle(){\n  const [open,set]=useState(false);\n  return {open,toggle:()=>set(x=>!x)};\n}\n"
+        },
+        {
+          "name": "src/Card.module.css",
+          "language": "css",
+          "code": ".active { font-weight: bold; }\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {readFileSync} from 'node:fs';\ntest('independent cards',async()=>{\n  render(<App />);\n  await user().click(button('Địa chỉ'));\n  expect(button('Địa chỉ').getAttribute('aria-expanded')).toBe('true');\n  expect(button('Liên hệ').getAttribute('aria-expanded')).toBe('false');\n  expect(readFileSync('src/App.jsx','utf8')).toContain('styles.active');\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport styles from './Card.module.css';\nimport {useToggle} from './useToggle.js';\nfunction Card({title}){\n  const {open,toggle}=useToggle();\n  return <button className={open?styles.active:undefined}\n    aria-expanded={open} onClick={toggle}>{title}</button>;\n}\nexport default function App(){\n  return <main><Card title=\"Địa chỉ\" /><Card title=\"Liên hệ\" /></main>;\n}\n"
+        },
+        {
+          "name": "src/useToggle.js",
+          "language": "javascript",
+          "code": "import {useState} from 'react';\nexport function useToggle(){\n  const [open,set]=useState(false);\n  return {open,toggle:()=>set(x=>!x)};\n}\n"
+        },
+        {
+          "name": "src/Card.module.css",
+          "language": "css",
+          "code": ".active { font-weight: bold; }\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {readFileSync} from 'node:fs';\ntest('independent cards',async()=>{\n  render(<App />);\n  await user().click(button('Địa chỉ'));\n  expect(button('Địa chỉ').getAttribute('aria-expanded')).toBe('true');\n  expect(button('Liên hệ').getAttribute('aria-expanded')).toBe('false');\n  expect(readFileSync('src/App.jsx','utf8')).toContain('styles.active');\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start at the hook call site. The component that calls the hook owns the resulting state.</li><li>The first render shows two closed cards. A single call in the parent gives both children the same value and setter.</li><li>Inspect the two calls to Card in App. Each one creates a distinct component instance even though the markup and hook code are shared between them.</li><li>Opening the first card should change only its local flag. The second card can reuse the hook code with its own state.</li><li>Call the hook inside Card and derive the class from open. Both the visual style and aria-expanded now follow the same source.</li></ol><p>The two cards call the same hook implementation at two different positions. Each receives its own state and toggle function.</p><pre><code>import React from 'react';\nimport styles from './Card.module.css';\nimport {useToggle} from './useToggle.js';\nfunction Card({title}){\n  const {open,toggle}=useToggle();\n  return &lt;button className={open?styles.active:undefined}\n    aria-expanded={open} onClick={toggle}&gt;{title}&lt;/button&gt;;\n}\nexport default function App(){\n  return &lt;main&gt;&lt;Card title=\"Địa chỉ\" /&gt;&lt;Card title=\"Liên hệ\" /&gt;&lt;/main&gt;;\n}\n</code></pre><p>Keeping one parent toggle fails the second button check. Skipping the hook breaks the required reuse contract.</p><p>Lift the selection to the parent when a product requires only one open card at a time.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem nơi gọi hook trước. Component gọi hook giữ state mà hook tạo ra.</li><li>Lần đầu hiện hai thẻ đóng. Một lời gọi ở cha cấp cho hai con cùng giá trị và hàm cập nhật.</li><li>Bạn xem hai lời gọi Card trong App. Mỗi lời gọi tạo một phiên bản component riêng dù hai phần dùng chung HTML và mã hook.</li><li>Mở thẻ đầu chỉ nên đổi cờ cục bộ của nó. Thẻ thứ hai dùng lại mã hook với state riêng.</li><li>Bạn gọi hook trong Card rồi tính class theo open. Kiểu hiển thị và aria-expanded cùng theo một nguồn.</li></ol><p>Hai thẻ gọi cùng mã hook ở hai vị trí khác nhau. Mỗi thẻ nhận state và hàm bật tắt riêng.</p><pre><code>import React from 'react';\nimport styles from './Card.module.css';\nimport {useToggle} from './useToggle.js';\nfunction Card({title}){\n  const {open,toggle}=useToggle();\n  return &lt;button className={open?styles.active:undefined}\n    aria-expanded={open} onClick={toggle}&gt;{title}&lt;/button&gt;;\n}\nexport default function App(){\n  return &lt;main&gt;&lt;Card title=\"Địa chỉ\" /&gt;&lt;Card title=\"Liên hệ\" /&gt;&lt;/main&gt;;\n}\n</code></pre><p>Giữ một nút bật tắt ở cha trượt kiểm nút thứ hai. Bỏ hook phá hợp đồng dùng lại mã.</p><p>Bạn đưa lựa chọn lên cha khi sản phẩm chỉ cho mở một thẻ mỗi lần.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keeping one parent toggle fails the second button check. Skipping the hook breaks the required reuse contract.|||Giữ một nút bật tắt ở cha trượt kiểm nút thứ hai. Bỏ hook phá hợp đồng dùng lại mã."
+        },
+        {
+          "loi": "Call the hook inside Card and derive the class from open. Both the visual style and aria-expanded now follow the same source.|||Bạn gọi hook trong Card rồi tính class theo open. Kiểu hiển thị và aria-expanded cùng theo một nguồn."
+        }
+      ]
+    }
+  ]
+}

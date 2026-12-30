@@ -1,0 +1,327 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-11-1-virtual-dom",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-11-1-virtual-dom"
+  },
+  "exercises": [
+    {
+      "title": "Display the next render value",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Display the next render value</b> · Warm-up</p><h4>Situation</h4>\n<p>A developer traces a click. The debug label shows the initial value even after the state changes.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show Lượt followed by the current count.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Tăng once. The paragraph changes from Lượt 1 to Lượt 2.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Hiện giá trị của lượt render tiếp theo</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Lập trình viên theo dõi cú bấm. Nhãn gỡ lỗi vẫn hiện giá trị đầu dù state đã đổi.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện “Lượt” kèm số hiện tại.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Tăng” một lần. Dòng chữ đổi từ Lượt 1 sang Lượt 2.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The user clicks Tăng once.|||Người dùng bấm “Tăng” một lần.",
+      "outputSpec": "The paragraph changes from Lượt 1 to Lượt 2.|||Dòng chữ đổi từ Lượt 1 sang Lượt 2.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Tăng once.|||Người dùng bấm “Tăng” một lần.",
+          "output": "The paragraph changes from Lượt 1 to Lượt 2.|||Dòng chữ đổi từ Lượt 1 sang Lượt 2.",
+          "explanation": "On the first render count is 1. JavaScript evaluates the expression and React puts Lượt 1 in the paragraph. Clicking Tăng asks React to store 2.|||Lần render đầu, count bằng 1. JavaScript tính biểu thức rồi React đưa Lượt 1 vào đoạn văn. Khi người dùng bấm “Tăng”, hàm xử lý yêu cầu React lưu 2."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'Lượt 1' is what the paragraph reads, so check whether changing count can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Lượt 1', nên hãy xem đổi count có ảnh hưởng tới biểu thức ấy không.",
+        "React calls the function with a new snapshot. A label derived during that call describes this render rather than the next one.|||React gọi hàm với ảnh chụp mới. Nhãn tính trong lời gọi mô tả lượt hiện tại thay vì lượt sau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [count, setValue] = React.useState(1);\n  const result = 'Lượt 1';\n  return <main>\n    <button onClick={() => setValue(2)}>Tăng</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [count, setValue] = React.useState(1);\n  const result = 'Lượt '+count;\n  return <main>\n    <button onClick={() => setValue(2)}>Tăng</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start at result. The initial expression 'Lượt 1' is what the paragraph reads, so check whether changing count can affect that expression.</li><li>React calls the function with a new snapshot. A label derived during that call describes this render rather than the next one.</li><li>On the first render count is 1. JavaScript evaluates the expression and React puts Lượt 1 in the paragraph. Clicking Tăng asks React to store 2.</li><li>When React calls App again, it reads 2 from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Lượt 2.</li></ol><p>The handler writes only count. Put the calculation in App so it also works before anyone clicks. The paragraph reads result on each render without a second state variable. You can therefore change the input without synchronizing two values.</p><pre><code>export default function App() {\n  const [count, setValue] = React.useState(1);\n  const result = 'Lượt '+count;\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(2)}&gt;Tăng&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Adding one anticipates a future update and fails the initial check.</p><p>Use a ref in an effect to record commits separately from displayed state.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Lượt 1', nên hãy xem đổi count có ảnh hưởng tới biểu thức ấy không.</li><li>React gọi hàm với ảnh chụp mới. Nhãn tính trong lời gọi mô tả lượt hiện tại thay vì lượt sau.</li><li>Lần render đầu, count bằng 1. JavaScript tính biểu thức rồi React đưa Lượt 1 vào đoạn văn. Khi người dùng bấm “Tăng”, hàm xử lý yêu cầu React lưu 2.</li><li>Khi React gọi lại App, hàm đọc 2 từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Lượt 2.</li></ol><p>Hàm xử lý chỉ ghi count. Bạn đặt phép tính trong App để phép tính chạy cả trước khi khách bấm. Đoạn văn đọc result mỗi lần render mà không cần state thứ hai. Bạn đổi đầu vào mà không phải đồng bộ hai giá trị.</p><pre><code>export default function App() {\n  const [count, setValue] = React.useState(1);\n  const result = 'Lượt '+count;\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(2)}&gt;Tăng&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Cộng thêm 1 đoán trước cập nhật tương lai nên trượt ca đầu.</p><p>Bạn dùng ref trong effect để ghi lượt commit riêng với state hiển thị.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Lượt 1",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Lượt 1",
+              "vi": "Chữ p Lượt 1"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Tăng",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Tăng",
+              "vi": "Chữ button Tăng"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Lượt 2",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p Lượt 2",
+              "vi": "Bấm button → Chữ p Lượt 2"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding one anticipates a future update and fails the initial check.|||Cộng thêm 1 đoán trước cập nhật tương lai nên trượt ca đầu."
+        },
+        {
+          "loi": "When React calls App again, it reads 2 from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Lượt 2.|||Khi React gọi lại App, hàm đọc 2 từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Lượt 2."
+        }
+      ]
+    },
+    {
+      "title": "Render work and DOM updates",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Render work and DOM updates</b> · Code reading</p><h4>Situation</h4>\n<p>A developer traces a click. The debug label shows the initial value even after the state changes.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The text changes from Còn 3 to Còn 2. The text node needs an update.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Phân biệt render và cập nhật DOM</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Lập trình viên theo dõi cú bấm. Nhãn gỡ lỗi vẫn hiện giá trị đầu dù state đã đổi.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Chữ đổi từ “Còn 3” sang “Còn 2”. Nút chữ cần cập nhật.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "The text changes from Còn 3 to Còn 2.|||Chữ đổi từ “Còn 3” sang “Còn 2”.",
+      "outputSpec": "The text node needs an update.|||Nút chữ cần cập nhật.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "The text changes from Còn 3 to Còn 2.|||Chữ đổi từ “Còn 3” sang “Còn 2”.",
+          "output": "The text node needs an update.|||Nút chữ cần cập nhật.",
+          "explanation": "The element type changes. React replaces the host node, so any local browser value may be lost.|||Loại phần tử đổi. React thay nút HTML nên giá trị cục bộ của trình duyệt có thể mất."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the old and new text before counting DOM changes. React can call a component without changing its DOM output.|||Bạn so chữ cũ và mới trước khi đếm thay đổi DOM. React có thể gọi component mà không đổi kết quả trên DOM.",
+        "The text matches. The new render can reuse the previous DOM text.|||Chữ trùng nhau. Lượt render mới có thể dùng lại chữ cũ trong DOM."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 a false / false\nq2 d false / false\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the old and new text before counting DOM changes. React can call a component without changing its DOM output.</li><li>The text matches. The new render can reuse the previous DOM text.</li><li>The element type changes. React replaces the host node, so any local browser value may be lost.</li><li>Change the first input to check your prediction. The text changes from Còn 3 to Còn 2. The text node needs an update. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.</li></ol><p>Does this text node need a write?</p><pre><code>const before='Còn 3',after='Còn 3';\nbefore!==after</code></pre><p>Adding one anticipates a future update and fails the initial check.</p><p>Use a ref in an effect to record commits separately from displayed state.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn so chữ cũ và mới trước khi đếm thay đổi DOM. React có thể gọi component mà không đổi kết quả trên DOM.</li><li>Chữ trùng nhau. Lượt render mới có thể dùng lại chữ cũ trong DOM.</li><li>Loại phần tử đổi. React thay nút HTML nên giá trị cục bộ của trình duyệt có thể mất.</li><li>Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Chữ đổi từ “Còn 3” sang “Còn 2”. Nút chữ cần cập nhật. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác.</li></ol><p>Có cần ghi lại nút chữ này không?</p><pre><code>const before='Còn 3',after='Còn 3';\nbefore!==after</code></pre><p>Cộng thêm 1 đoán trước cập nhật tương lai nên trượt ca đầu.</p><p>Bạn dùng ref trong effect để ghi lượt commit riêng với state hiển thị.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const before='Còn 3',after='Còn 3';\nbefore!==after</code></pre><p>Does this text node need a write? / Có cần ghi lại nút chữ này không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "b",
+                "noiDung": "3 / 3"
+              },
+              {
+                "ma": "c",
+                "noiDung": "0 / 0"
+              },
+              {
+                "ma": "d",
+                "noiDung": "true / true"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The text matches. The new render can reuse the previous DOM text. / Chữ trùng nhau. Lượt render mới có thể dùng lại chữ cũ trong DOM.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const kind=['input','textarea'];\nkind[0]===kind[1]</code></pre><p>Can React keep the same host element here? / React có thể giữ cùng phần tử HTML ở đây không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "input / input"
+              },
+              {
+                "ma": "b",
+                "noiDung": "textarea / textarea"
+              },
+              {
+                "ma": "c",
+                "noiDung": "true / true"
+              },
+              {
+                "ma": "d",
+                "noiDung": "false / false"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The element type changes. React replaces the host node, so any local browser value may be lost. / Loại phần tử đổi. React thay nút HTML nên giá trị cục bộ của trình duyệt có thể mất.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding one anticipates a future update and fails the initial check.|||Cộng thêm 1 đoán trước cập nhật tương lai nên trượt ca đầu."
+        },
+        {
+          "loi": "Change the first input to check your prediction. The text changes from Còn 3 to Còn 2. The text node needs an update. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Chữ đổi từ “Còn 3” sang “Còn 2”. Nút chữ cần cập nhật. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Keep the editor node when a heading changes",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Keep the editor node when a heading changes</b> · Local lab</p><h4>Situation</h4>\n<p>An operator edits a note and toggles the heading. The unsaved text disappears after the toggle.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the same input across heading changes.</li><li>Preserve the typed value and update the heading.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk types A7 and switches the heading. The input still holds A7.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Giữ ô nhập khi tiêu đề đổi</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Nhân viên sửa ghi chú rồi đổi tiêu đề. Chữ chưa lưu biến mất sau thao tác.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ cùng ô nhập khi đổi tiêu đề.</li><li>Giữ chữ đã gõ và cập nhật tiêu đề.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên gõ A7 rồi đổi tiêu đề. Ô nhập vẫn chứa A7.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The clerk types A7 and switches the heading.|||Nhân viên gõ A7 rồi đổi tiêu đề.",
+      "outputSpec": "The input still holds A7.|||Ô nhập vẫn chứa A7.",
+      "constraints": "Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The clerk types A7 and switches the heading.|||Nhân viên gõ A7 rồi đổi tiêu đề.",
+          "output": "The input still holds A7.|||Ô nhập vẫn chứa A7.",
+          "explanation": "The click changes the heading. With different wrappers React discards the old input, even though the new JSX looks identical.|||Cú bấm đổi tiêu đề. Với thẻ bọc khác loại, React bỏ ô cũ dù JSX mới trông giống hệt."
+        }
+      ],
+      "hintsJson": [
+        "Look at the element type returned by App. Switching wrapper types causes React to replace their entire subtree.|||Bạn xem loại phần tử App trả về. Đổi loại thẻ bọc khiến React thay cả cây bên dưới.",
+        "Initially the wrapper is a section and the browser owns the input value. Typing changes the DOM without adding React state.|||Ban đầu thẻ bọc là section và trình duyệt giữ giá trị ô nhập. Gõ chữ đổi DOM mà không thêm state React."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [large,set]=React.useState(false);\n  const Wrapper=large?'article':'section';\n  return <Wrapper>\n    <h1>{large?'Chi tiết':'Tóm tắt'}</h1>\n    <label>Ghi chú<input /></label>\n    <button onClick={()=>set(!large)}>Đổi</button>\n  </Wrapper>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('reuse the node',async()=>{\n  render(<App />);\n  const field=screen.getByLabelText('Ghi chú');\n  const u=user();\n  await u.type(field,'A7');\n  await u.click(button('Đổi'));\n  expect(screen.getByRole('heading').textContent).toBe('Chi tiết');\n  expect(screen.getByLabelText('Ghi chú')).toBe(field);\n  expect(field.value).toBe('A7');\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [large,set]=React.useState(false);\n  const Wrapper='section';\n  return <Wrapper>\n    <h1>{large?'Chi tiết':'Tóm tắt'}</h1>\n    <label>Ghi chú<input /></label>\n    <button onClick={()=>set(!large)}>Đổi</button>\n  </Wrapper>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('reuse the node',async()=>{\n  render(<App />);\n  const field=screen.getByLabelText('Ghi chú');\n  const u=user();\n  await u.type(field,'A7');\n  await u.click(button('Đổi'));\n  expect(screen.getByRole('heading').textContent).toBe('Chi tiết');\n  expect(screen.getByLabelText('Ghi chú')).toBe(field);\n  expect(field.value).toBe('A7');\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Look at the element type returned by App. Switching wrapper types causes React to replace their entire subtree.</li><li>Initially the wrapper is a section and the browser owns the input value. Typing changes the DOM without adding React state.</li><li>The test compares object identity because two distinct inputs can display identical text. That check reveals whether React actually reused the browser element.</li><li>The click changes the heading. With different wrappers React discards the old input, even though the new JSX looks identical.</li><li>Keep one wrapper and change only the heading text. React matches the input at the same position and reuses the node.</li></ol><p>The wrapper stays a section on both renders. The heading can change without replacing the browser node holding the draft.</p><pre><code>import React from 'react';\nexport default function App(){\n  const [large,set]=React.useState(false);\n  const Wrapper='section';\n  return &lt;Wrapper&gt;\n    &lt;h1&gt;{large?'Chi tiết':'Tóm tắt'}&lt;/h1&gt;\n    &lt;label&gt;Ghi chú&lt;input /&gt;&lt;/label&gt;\n    &lt;button onClick={()=&gt;set(!large)}&gt;Đổi&lt;/button&gt;\n  &lt;/Wrapper&gt;;\n}\n</code></pre><p>Copying the text into state can hide replacement. The test compares the node reference as well as its value.</p><p>Use a controlled input if a parent needs the draft value for validation.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem loại phần tử App trả về. Đổi loại thẻ bọc khiến React thay cả cây bên dưới.</li><li>Ban đầu thẻ bọc là section và trình duyệt giữ giá trị ô nhập. Gõ chữ đổi DOM mà không thêm state React.</li><li>Test so danh tính object vì hai ô riêng có thể hiện cùng chữ. Phép so cho biết React có dùng lại phần tử trình duyệt không.</li><li>Cú bấm đổi tiêu đề. Với thẻ bọc khác loại, React bỏ ô cũ dù JSX mới trông giống hệt.</li><li>Bạn giữ một thẻ bọc rồi chỉ đổi chữ tiêu đề. React khớp ô nhập ở cùng vị trí và dùng lại nút DOM.</li></ol><p>Thẻ bọc vẫn là section ở cả hai lượt render. Tiêu đề có thể đổi mà không thay nút trình duyệt đang giữ bản nháp.</p><pre><code>import React from 'react';\nexport default function App(){\n  const [large,set]=React.useState(false);\n  const Wrapper='section';\n  return &lt;Wrapper&gt;\n    &lt;h1&gt;{large?'Chi tiết':'Tóm tắt'}&lt;/h1&gt;\n    &lt;label&gt;Ghi chú&lt;input /&gt;&lt;/label&gt;\n    &lt;button onClick={()=&gt;set(!large)}&gt;Đổi&lt;/button&gt;\n  &lt;/Wrapper&gt;;\n}\n</code></pre><p>Chép chữ vào state có thể che lỗi thay nút. Test so cả tham chiếu nút lẫn giá trị.</p><p>Bạn dùng ô điều khiển khi cha cần giá trị nháp để kiểm dữ liệu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Copying the text into state can hide replacement. The test compares the node reference as well as its value.|||Chép chữ vào state có thể che lỗi thay nút. Test so cả tham chiếu nút lẫn giá trị."
+        },
+        {
+          "loi": "Keep one wrapper and change only the heading text. React matches the input at the same position and reuses the node.|||Bạn giữ một thẻ bọc rồi chỉ đổi chữ tiêu đề. React khớp ô nhập ở cùng vị trí và dùng lại nút DOM."
+        }
+      ]
+    }
+  ]
+}

@@ -39,7 +39,7 @@
         }
       ],
       "hintsJson": [
-        "A designer wants a font size in a preview. The component currently displays the theme name instead. The settings object contains both a numeric size and a separate mode. Read the contract for the caller before picking a field.|||Người thiết kế cần thấy cỡ chữ trong bản xem trước. Component lại hiện tên giao diện. Object settings có cỡ chữ dạng số và chế độ riêng. Bạn đọc yêu cầu của nơi gọi trước khi chọn trường.",
+        "The settings object contains both a numeric size and a separate mode. Read the contract for the caller before picking a field.|||Object settings có cỡ chữ dạng số và chế độ riêng. Bạn đọc yêu cầu của nơi gọi trước khi chọn trường.",
         "Return the field directly. There is no need to allocate an object or convert the value into formatted text inside the selector.|||Bạn trả thẳng giá trị trường. Hàm chọn không cần tạo object hoặc chuyển số thành chữ đã định dạng."
       ],
       "starterCodeJson": [
@@ -56,8 +56,8 @@
           "code": "import React from 'react';\nconst settings={size:18,mode:'Sáng'};\nfunction select(state){\n  return state.size;\n}\nexport default function App(){\n  return <p>Cỡ chữ {select(settings)}</p>;\n}\n"
         }
       ],
-      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A designer wants a font size in a preview. The component currently displays the theme name instead. The settings object contains both a numeric size and a separate mode. Read the contract for the caller before picking a field.</li><li>Return the field directly. There is no need to allocate an object or convert the value into formatted text inside the selector.</li><li>The paragraph supplies the presentation label. The selector can therefore also serve a component that uses the same number as a style value.</li><li>The designer opens the preview. The line reads Cỡ chữ 18. The selected number should remain unchanged when an unrelated setting changes elsewhere in the store.</li></ol><p>The transition depends on this part of the code.</p><pre><code>state.size</code></pre><p>Adding one gives a plausible but incorrect size. The hidden exact text check expects the original numeric value from the supplied object.</p><p>Select multiple fields when the same view must display the entire theme. A single numeric value is enough for the size badge.</p>",
-      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Người thiết kế cần thấy cỡ chữ trong bản xem trước. Component lại hiện tên giao diện. Object settings có cỡ chữ dạng số và chế độ riêng. Bạn đọc yêu cầu của nơi gọi trước khi chọn trường.</li><li>Bạn trả thẳng giá trị trường. Hàm chọn không cần tạo object hoặc chuyển số thành chữ đã định dạng.</li><li>Đoạn văn cung cấp nhãn hiển thị. Component khác vẫn có thể dùng số do hàm chọn trả về để đặt kiểu chữ.</li><li>Người thiết kế mở bản xem trước. Dòng chữ hiện “Cỡ chữ 18”. Số được chọn phải giữ nguyên khi người dùng thay đổi một tùy chọn khác trong store.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>state.size</code></pre><p>Nếu cộng thêm một, cỡ chữ nhìn có vẻ hợp lý nhưng sai. Ca ẩn mong đợi đúng số trong object đầu vào.</p><p>Nếu cần hiện toàn bộ giao diện, bạn có thể chọn nhiều trường. Nhãn cỡ chữ chỉ cần một số.</p>",
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>The settings object contains both a numeric size and a separate mode. Read the contract for the caller before picking a field.</li><li>Return the field directly. There is no need to allocate an object or convert the value into formatted text inside the selector.</li><li>The paragraph supplies the presentation label. The selector can therefore also serve a component that uses the same number as a style value.</li><li>The selected number should remain unchanged when an unrelated setting changes elsewhere in the store.</li><li>The preview needs the size rather than the whole record. Selecting the primitive also avoids allocating a new wrapper object every time the selector runs.</li></ol><p>The selector returns one numeric field.</p><pre><code>function select(state){\n  return state.size;\n}</code></pre><p>Adding one gives a plausible but incorrect size. The hidden exact text check expects the original numeric value from the supplied object.</p><p>Select multiple fields when the same view must display the entire theme. A single numeric value is enough for the size badge.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Object settings có cỡ chữ dạng số và chế độ riêng. Bạn đọc yêu cầu của nơi gọi trước khi chọn trường.</li><li>Bạn trả thẳng giá trị trường. Hàm chọn không cần tạo object hoặc chuyển số thành chữ đã định dạng.</li><li>Đoạn văn cung cấp nhãn hiển thị. Component khác vẫn có thể dùng số do hàm chọn trả về để đặt kiểu chữ.</li><li>Số được chọn phải giữ nguyên khi người dùng thay đổi một tùy chọn khác trong store.</li><li>Bản xem trước chỉ cần cỡ chữ. Chọn trực tiếp số giúp tránh tạo thêm object bọc mỗi lần chạy hàm.</li></ol><p>Hàm chọn trả một trường dạng số.</p><pre><code>function select(state){\n  return state.size;\n}</code></pre><p>Nếu cộng thêm một, cỡ chữ nhìn có vẻ hợp lý nhưng sai. Ca ẩn mong đợi đúng số trong object đầu vào.</p><p>Nếu cần hiện toàn bộ giao diện, bạn có thể chọn nhiều trường. Nhãn cỡ chữ chỉ cần một số.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -105,7 +105,7 @@
           "loi": "Adding one gives a plausible but incorrect size. The hidden exact text check expects the original numeric value from the supplied object.|||Nếu cộng thêm một, cỡ chữ nhìn có vẻ hợp lý nhưng sai. Ca ẩn mong đợi đúng số trong object đầu vào."
         },
         {
-          "loi": "The designer opens the preview. The line reads Cỡ chữ 18. The selected number should remain unchanged when an unrelated setting changes elsewhere in the store.|||Người thiết kế mở bản xem trước. Dòng chữ hiện “Cỡ chữ 18”. Số được chọn phải giữ nguyên khi người dùng thay đổi một tùy chọn khác trong store."
+          "loi": "The selected number should remain unchanged when an unrelated setting changes elsewhere in the store.|||Số được chọn phải giữ nguyên khi người dùng thay đổi một tùy chọn khác trong store."
         }
       ]
     },
@@ -138,12 +138,12 @@
         {
           "input": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
           "output": "For a selector returning a number, two reads of 14 are equal.|||Nếu hàm chọn trả số 14, hai lần đọc đều cho cùng giá trị.",
-          "explanation": "A fresh wrapper has a distinct identity even when the selected property matches.|||Object bọc mới có tham chiếu riêng dù thuộc tính được chọn giống nhau."
+          "explanation": "Only the explicitly selected field is serialized. The temporary draft remains outside the stored record.|||Chương trình chỉ chuyển trường được chọn thành chuỗi. Nháp tạm thời nằm ngoài bản ghi đã lưu."
         }
       ],
       "hintsJson": [
-        "A reviewer inspects a selector after an unrelated update. A second test examines which preferences are persisted.|||Người duyệt kiểm selector sau một thay đổi không liên quan. Phép thử thứ hai xem thiết lập nào được lưu.",
-        "A selector reads a subset of the store. Returning an object introduces a new identity that a subscriber may treat as a change, even when the selected mode is unchanged.|||Selector là hàm chọn một phần dữ liệu trong store. Nếu hàm trả object mới, bên theo dõi có thể nhận thấy thay đổi dù chế độ vẫn như trước."
+        "A selector reads a subset of the store. Returning an object introduces a new identity that a subscriber may treat as a change, even when the selected mode is unchanged.|||Selector là hàm chọn một phần dữ liệu trong store. Nếu hàm trả object mới, bên theo dõi có thể nhận thấy thay đổi dù chế độ vẫn như trước.",
+        "A fresh wrapper has a distinct identity even when the selected property matches.|||Object bọc mới có tham chiếu riêng dù thuộc tính được chọn giống nhau."
       ],
       "starterCodeJson": [
         {
@@ -156,11 +156,11 @@
         {
           "name": "answers.md",
           "language": "text",
-          "code": "q1 b false / false\nq2 a {\"size\":14} / {\"size\":14}\n"
+          "code": "q1 b false / false\nq2 a size / size\n"
         }
       ],
-      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A reviewer inspects a selector after an unrelated update. A second test examines which preferences are persisted.</li><li>A selector reads a subset of the store. Returning an object introduces a new identity that a subscriber may treat as a change, even when the selected mode is unchanged.</li><li>A fresh wrapper has a distinct identity even when the selected property matches.</li><li>Only the explicitly selected field is serialized. The temporary draft remains outside the stored record.</li></ol><p>The first snippet shows the operation under review.</p><pre><code>const select=s=&gt;({mode:s.mode});\nconst s={mode:'A'};\nString(Object.is(select(s),select(s)))</code></pre><p>In the first test the wrapper itself changes even though its field is stable. In the second test the stored object is built explicitly, so no unselected fields can appear in the JSON string. The draft is deliberately excluded.</p><p>Use separate primitive selectors when consumers only need single values. For a group of fields, Zustand can compare the top-level values through useShallow.</p><p><b>1. false</b> </p><p><b>2. {\"size\":14}</b> </p>",
-      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Người duyệt kiểm selector sau một thay đổi không liên quan. Phép thử thứ hai xem thiết lập nào được lưu.</li><li>Selector là hàm chọn một phần dữ liệu trong store. Nếu hàm trả object mới, bên theo dõi có thể nhận thấy thay đổi dù chế độ vẫn như trước.</li><li>Object bọc mới có tham chiếu riêng dù thuộc tính được chọn giống nhau.</li><li>Chương trình chỉ chuyển trường được chọn thành chuỗi. Nháp tạm thời nằm ngoài bản ghi đã lưu.</li></ol><p>Đoạn mã đầu cho thấy thao tác mà người duyệt đang xem xét.</p><pre><code>const select=s=&gt;({mode:s.mode});\nconst s={mode:'A'};\nString(Object.is(select(s),select(s)))</code></pre><p>Trong phép thử đầu, object bọc đổi dù trường bên trong giữ nguyên. Ở phép thử sau, chương trình tạo object lưu bằng cách chọn trường cụ thể nên JSON không chứa các trường còn lại.</p><p>Bạn có thể dùng selector riêng cho từng giá trị đơn. Khi cần nhiều trường, Zustand có thể so các giá trị cấp đầu bằng useShallow.</p><p><b>1. false</b> </p><p><b>2. {\"size\":14}</b> </p>",
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Check the return value of select before comparing it. Two calls can return distinct objects from the same input. The selector creates a wrapper on each call. A selector reads a subset of the store. Returning an object introduces a new identity that a subscriber may treat as a change, even when the selected mode is unchanged.</li><li>A fresh wrapper has a distinct identity even when the selected property matches.</li><li>Only the explicitly selected field is serialized. The temporary draft remains outside the stored record.</li><li>For a selector returning a number, two reads of 14 are equal.</li><li>A change in object identity can trigger unnecessary updates. Zustand 5 provides useShallow for cases where top-level properties determine whether the result changed.</li></ol><p>Follow the arguments through the call below.</p><pre><code>const select=s=&gt;({mode:s.mode});\nconst s={mode:'A'};\nString(Object.is(select(s),select(s)))</code></pre><p>In the first test the wrapper itself changes even though its field is stable. In the second test the stored object is built explicitly, so the draft is not included in the saved record. The draft is deliberately excluded.</p><p>Use separate primitive selectors when consumers only need single values. For a group of fields, Zustand can compare the top-level values through useShallow.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem giá trị select trả về trước khi so sánh. Hai lần gọi có thể trả hai object riêng từ cùng đầu vào. Mỗi lần gọi, hàm chọn tạo object bọc mới. Selector là hàm chọn một phần dữ liệu trong store. Nếu hàm trả object mới, bên theo dõi có thể nhận thấy thay đổi dù chế độ vẫn như trước.</li><li>Object bọc mới có tham chiếu riêng dù thuộc tính được chọn giống nhau.</li><li>Chương trình chỉ chuyển trường được chọn thành chuỗi. Nháp tạm thời nằm ngoài bản ghi đã lưu.</li><li>Nếu hàm chọn trả số 14, hai lần đọc đều cho cùng giá trị.</li><li>Tham chiếu mới có thể khiến giao diện cập nhật thừa. Zustand 5 có useShallow để so sánh các trường cấp đầu khi chọn nhiều giá trị.</li></ol><p>Bạn lần theo từng đối số trong lời gọi dưới đây.</p><pre><code>const select=s=&gt;({mode:s.mode});\nconst s={mode:'A'};\nString(Object.is(select(s),select(s)))</code></pre><p>Trong phép thử đầu, object bọc đổi dù trường bên trong giữ nguyên. Ở phép thử sau, chương trình tạo object lưu bằng cách chọn trường cụ thể nên bản lưu không chứa trường nháp.</p><p>Bạn có thể dùng selector riêng cho từng giá trị đơn. Khi cần nhiều trường, Zustand có thể so các giá trị cấp đầu bằng useShallow.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -194,23 +194,23 @@
           },
           {
             "ma": "q2",
-            "de": "<pre><code>const s={size:14,draft:'A'};\nJSON.stringify({size:s.size})</code></pre><p>What is stored? / Chương trình lưu nội dung gì?</p>",
+            "de": "<pre><code>const s={size:14,draft:'A'};\nconst saved={size:s.size};\nObject.keys(saved).join(', ')</code></pre><p>Which setting can the store restore after a reload? / Sau khi tải lại, store có thể khôi phục trường nào?</p>",
             "luaChon": [
               {
                 "ma": "a",
-                "noiDung": "{\"size\":14} / {\"size\":14}"
+                "noiDung": "size / size"
               },
               {
                 "ma": "b",
-                "noiDung": "{\"size\":14,\"draft\":\"A\"} / {\"size\":14,\"draft\":\"A\"}"
+                "noiDung": "size, draft / size, draft"
               },
               {
                 "ma": "c",
-                "noiDung": "{\"draft\":\"A\"} / {\"draft\":\"A\"}"
+                "noiDung": "none / none"
               },
               {
                 "ma": "d",
-                "noiDung": "{} / {}"
+                "noiDung": "draft / draft"
               }
             ],
             "dapAn": [
@@ -224,10 +224,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "In the first test the wrapper itself changes even though its field is stable. In the second test the stored object is built explicitly, so no unselected fields can appear in the JSON string. The draft is deliberately excluded.|||Trong phép thử đầu, object bọc đổi dù trường bên trong giữ nguyên. Ở phép thử sau, chương trình tạo object lưu bằng cách chọn trường cụ thể nên JSON không chứa các trường còn lại."
+          "loi": "In the first test the wrapper itself changes even though its field is stable. In the second test the stored object is built explicitly, so the draft is not included in the saved record. The draft is deliberately excluded.|||Trong phép thử đầu, object bọc đổi dù trường bên trong giữ nguyên. Ở phép thử sau, chương trình tạo object lưu bằng cách chọn trường cụ thể nên bản lưu không chứa trường nháp."
         },
         {
-          "loi": "Only the explicitly selected field is serialized. The temporary draft remains outside the stored record.|||Chương trình chỉ chuyển trường được chọn thành chuỗi. Nháp tạm thời nằm ngoài bản ghi đã lưu."
+          "loi": "For a selector returning a number, two reads of 14 are equal.|||Nếu hàm chọn trả số 14, hai lần đọc đều cho cùng giá trị."
         }
       ]
     },
@@ -264,7 +264,7 @@
         }
       ],
       "hintsJson": [
-        "Two panels preview one shared setting. Both labels stay at the initial size after a user enlarges the text. The parent owns the size. Both Size components are descendants of the same provider, so they can read the same current number.|||Hai bảng xem trước dùng chung một thiết lập. Cả hai nhãn vẫn ghi cỡ ban đầu khi người dùng tăng chữ. Cha quản lý cỡ chữ. Hai component Size cùng nằm dưới một provider nên có thể đọc cùng một số.",
+        "The parent owns the size. Both Size components are descendants of the same provider, so they can read the same current number.|||Cha quản lý cỡ chữ. Hai component Size cùng nằm dưới một provider nên có thể đọc cùng một số.",
         "Read the context through the supplied hook. The hook calls the selector with the provider value, which now contains the newest size.|||Bạn đọc context qua hook đã cho. Hook gọi hàm chọn với giá trị provider chứa cỡ chữ mới nhất."
       ],
       "starterCodeJson": [
@@ -281,8 +281,8 @@
           "code": "import React from 'react';\nconst Store = React.createContext(null);\nfunction useSlice(select) {\n  return select(React.useContext(Store));\n}\nfunction Size(){\n  const size=useSlice(s=>s.size);\n  return <p>Cỡ {size}</p>;\n}\nexport default function App(){\n  const [size,setSize]=React.useState(12);\n  return <Store.Provider value={{size}}>\n    <Size />\n    <button onClick={()=>setSize(n=>n+2)}>Tăng</button>\n    <Size />\n  </Store.Provider>;\n}\n"
         }
       ],
-      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Two panels preview one shared setting. Both labels stay at the initial size after a user enlarges the text. The parent owns the size. Both Size components are descendants of the same provider, so they can read the same current number.</li><li>Read the context through the supplied hook. The hook calls the selector with the provider value, which now contains the newest size.</li><li>The button increments the shared number once. Each reader renders that number separately, so the number of readers cannot multiply the adjustment.</li><li>The user clicks Tăng twice. Both paragraphs read Cỡ 16. The second panel should agree with the first after every update, including consecutive changes to the same setting.</li></ol><p>The transition depends on this part of the code.</p><pre><code>useSlice(s=&gt;s.size)</code></pre><p>Adding two in the selector applies the adjustment twice on the first click. The hidden check expects both labels to equal sixteen after two clicks.</p><p>In Zustand use a selector on the store hook to subscribe to size. The local context here demonstrates the data contract without measuring render counts.</p>",
-      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Hai bảng xem trước dùng chung một thiết lập. Cả hai nhãn vẫn ghi cỡ ban đầu khi người dùng tăng chữ. Cha quản lý cỡ chữ. Hai component Size cùng nằm dưới một provider nên có thể đọc cùng một số.</li><li>Bạn đọc context qua hook đã cho. Hook gọi hàm chọn với giá trị provider chứa cỡ chữ mới nhất.</li><li>Nút tăng số chung một lần. Mỗi nơi đọc hiển thị riêng số đó nên số lượng bảng không làm phép tăng bị nhân lên.</li><li>Người dùng bấm “Tăng” hai lần. Cả hai dòng đều ghi “Cỡ 16”. Bảng thứ hai phải khớp với bảng đầu sau mọi lần cập nhật, kể cả khi người dùng tăng liên tiếp.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>useSlice(s=&gt;s.size)</code></pre><p>Nếu cộng hai trong selector, lần bấm đầu sẽ làm số tăng hai lượt. Ca ẩn mong đợi cả hai nhãn bằng 16 sau hai lần bấm.</p><p>Trong Zustand, bạn dùng selector trên hook của store để theo dõi size. Bài này dùng context cục bộ để luyện hợp đồng dữ liệu.</p>",
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>The parent owns the size. Both Size components are descendants of the same provider, so they can read the same current number.</li><li>Read the context through the supplied hook. The hook calls the selector with the provider value, which now contains the newest size.</li><li>The button increments the shared number once. Each reader renders that number separately, so the number of readers cannot multiply the adjustment.</li><li>The second panel should agree with the first after every update, including consecutive changes to the same setting.</li><li>This example models selection with a context. It does not reproduce Zustand subscriptions, so the number of component renders should not be inferred from it.</li></ol><p>Both readers use the same selector.</p><pre><code>function Size(){\n  const size=useSlice(s=&gt;s.size);\n  return &lt;p&gt;Cỡ {size}&lt;/p&gt;;\n}</code></pre><p>Adding two in the selector applies the adjustment twice on the first click. The hidden check expects both labels to equal sixteen after two clicks.</p><p>In Zustand use a selector on the store hook to subscribe to size. The local context here demonstrates the data contract without measuring render counts.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Cha quản lý cỡ chữ. Hai component Size cùng nằm dưới một provider nên có thể đọc cùng một số.</li><li>Bạn đọc context qua hook đã cho. Hook gọi hàm chọn với giá trị provider chứa cỡ chữ mới nhất.</li><li>Nút tăng số chung một lần. Mỗi nơi đọc hiển thị riêng số đó nên số lượng bảng không làm phép tăng bị nhân lên.</li><li>Bảng thứ hai phải khớp với bảng đầu sau mọi lần cập nhật, kể cả khi người dùng tăng liên tiếp.</li><li>Bài này mô phỏng cách chọn dữ liệu bằng context. Bạn không thể suy ra số lần render của Zustand từ ví dụ này vì cơ chế đăng ký khác nhau.</li></ol><p>Cả hai nơi đọc dùng cùng hàm chọn.</p><pre><code>function Size(){\n  const size=useSlice(s=&gt;s.size);\n  return &lt;p&gt;Cỡ {size}&lt;/p&gt;;\n}</code></pre><p>Nếu cộng hai trong selector, lần bấm đầu sẽ làm số tăng hai lượt. Ca ẩn mong đợi cả hai nhãn bằng 16 sau hai lần bấm.</p><p>Trong Zustand, bạn dùng selector trên hook của store để theo dõi size. Bài này dùng context cục bộ để luyện hợp đồng dữ liệu.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -352,7 +352,7 @@
           "loi": "Adding two in the selector applies the adjustment twice on the first click. The hidden check expects both labels to equal sixteen after two clicks.|||Nếu cộng hai trong selector, lần bấm đầu sẽ làm số tăng hai lượt. Ca ẩn mong đợi cả hai nhãn bằng 16 sau hai lần bấm."
         },
         {
-          "loi": "The user clicks Tăng twice. Both paragraphs read Cỡ 16. The second panel should agree with the first after every update, including consecutive changes to the same setting.|||Người dùng bấm “Tăng” hai lần. Cả hai dòng đều ghi “Cỡ 16”. Bảng thứ hai phải khớp với bảng đầu sau mọi lần cập nhật, kể cả khi người dùng tăng liên tiếp."
+          "loi": "The second panel should agree with the first after every update, including consecutive changes to the same setting.|||Bảng thứ hai phải khớp với bảng đầu sau mọi lần cập nhật, kể cả khi người dùng tăng liên tiếp."
         }
       ]
     },
@@ -389,7 +389,7 @@
         }
       ],
       "hintsJson": [
-        "A reader wants larger text on the next visit. The search term is temporary and must start empty after a reload. Identify the setting the reader wants to keep. The size initializer already looks up a browser storage key when the component mounts.|||Người đọc muốn giữ cỡ chữ lớn hơn ở lần truy cập sau. Từ tìm chỉ dùng tạm và phải rỗng khi tải lại. Bạn xác định thiết lập cần giữ. Khi component xuất hiện, hàm khởi tạo cỡ chữ đã đọc một khóa trong kho trình duyệt.",
+        "Identify the setting the reader wants to keep. The size initializer already looks up a browser storage key when the component mounts.|||Bạn xác định thiết lập cần giữ. Khi component xuất hiện, hàm khởi tạo cỡ chữ đã đọc một khóa trong kho trình duyệt.",
         "Write the committed size as a string under that exact key. The browser stores text and the initializer converts it back into a number.|||Bạn ghi cỡ chữ hiện tại dưới đúng khóa dưới dạng chuỗi. Trình duyệt lưu chữ và hàm khởi tạo chuyển chuỗi về số."
       ],
       "starterCodeJson": [
@@ -406,8 +406,8 @@
           "code": "import React from 'react';\nexport default function App(){\n  const [size,setSize]=React.useState(()=>Number(localStorage.getItem('size')??12));\n  const [query,setQuery]=React.useState('');\n  React.useEffect(()=>{\n    localStorage.setItem('size',String(size));\n  },[size]);\n  return <main>\n    <p>Cỡ {size}</p>\n    <button onClick={()=>setSize(size+2)}>Tăng</button>\n    <input aria-label=\"Tìm\" value={query} onChange={e=>setQuery(e.target.value)} />\n  </main>;\n}\n"
         }
       ],
-      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A reader wants larger text on the next visit. The search term is temporary and must start empty after a reload. Identify the setting the reader wants to keep. The size initializer already looks up a browser storage key when the component mounts.</li><li>Write the committed size as a string under that exact key. The browser stores text and the initializer converts it back into a number.</li><li>The search input reads a separate state value. Remounting the page resets that field without affecting the saved preference.</li><li>The reader increases the size once and reloads. The page displays Cỡ 14 and a blank search field. The initial value is twelve only when no stored size is present. A later session must recover the last actual user choice.</li></ol><p>The transition depends on this part of the code.</p><pre><code>localStorage.setItem('size',String(size));</code></pre><p>Writing the next size instead of the current one produces an extra increase on reload. The hidden check reloads after two changes.</p><p>Use Zustand persist with a field selection when the real store has many preferences. The local effect makes this storage boundary visible.</p>",
-      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Người đọc muốn giữ cỡ chữ lớn hơn ở lần truy cập sau. Từ tìm chỉ dùng tạm và phải rỗng khi tải lại. Bạn xác định thiết lập cần giữ. Khi component xuất hiện, hàm khởi tạo cỡ chữ đã đọc một khóa trong kho trình duyệt.</li><li>Bạn ghi cỡ chữ hiện tại dưới đúng khóa dưới dạng chuỗi. Trình duyệt lưu chữ và hàm khởi tạo chuyển chuỗi về số.</li><li>Ô tìm đọc một state riêng. Khi trang được gắn lại, ô này trở về rỗng mà không tác động tới thiết lập đã lưu.</li><li>Người đọc bấm “Tăng” một lần rồi tải lại trang. Trang ghi “Cỡ 14” và ô tìm trống. Số 12 chỉ là giá trị mặc định khi chưa có dữ liệu. Phiên sau cần nhận lựa chọn cuối cùng của người dùng.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>localStorage.setItem('size',String(size));</code></pre><p>Nếu lưu cỡ chữ kế tiếp, số sẽ tăng thêm khi tải lại. Ca ẩn tải lại sau hai lần thay đổi.</p><p>Với store chứa nhiều thiết lập, bạn có thể dùng persist của Zustand và chọn trường cần lưu. Effect cục bộ giúp bạn thấy rõ nơi ghi dữ liệu.</p>",
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Identify the setting the reader wants to keep. The size initializer already looks up a browser storage key when the component mounts.</li><li>Write the committed size as a string under that exact key. The browser stores text and the initializer converts it back into a number.</li><li>The search input reads a separate state value. Remounting the page resets that field without affecting the saved preference.</li><li>The initial value is twelve only when no stored size is present. A later session must recover the last actual user choice.</li><li>After two clicks the stored text is sixteen. Reloading converts that string to a number before the next increase, avoiding accidental string concatenation.</li></ol><p>The effect writes the committed size under the same key used on mount.</p><pre><code>  React.useEffect(()=&gt;{\n    localStorage.setItem('size',String(size));\n  },[size]);</code></pre><p>Writing the next size instead of the current one produces an extra increase on reload. The hidden check reloads after two changes.</p><p>Use Zustand persist with a field selection when the real store has many preferences. The local effect makes this storage boundary visible.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xác định thiết lập cần giữ. Khi component xuất hiện, hàm khởi tạo cỡ chữ đã đọc một khóa trong kho trình duyệt.</li><li>Bạn ghi cỡ chữ hiện tại dưới đúng khóa dưới dạng chuỗi. Trình duyệt lưu chữ và hàm khởi tạo chuyển chuỗi về số.</li><li>Ô tìm đọc một state riêng. Khi trang được gắn lại, ô này trở về rỗng mà không tác động tới thiết lập đã lưu.</li><li>Số 12 chỉ là giá trị mặc định khi chưa có dữ liệu. Phiên sau cần nhận lựa chọn cuối cùng của người dùng.</li><li>Sau hai cú bấm, kho chứa chuỗi “16”. Khi tải lại, hàm khởi tạo đổi chuỗi thành số để lần tăng sau không thành phép nối chuỗi.</li></ol><p>Effect ghi cỡ chữ dưới đúng khóa đã đọc lúc mở trang.</p><pre><code>  React.useEffect(()=&gt;{\n    localStorage.setItem('size',String(size));\n  },[size]);</code></pre><p>Nếu lưu cỡ chữ kế tiếp, số sẽ tăng thêm khi tải lại. Ca ẩn tải lại sau hai lần thay đổi.</p><p>Với store chứa nhiều thiết lập, bạn có thể dùng persist của Zustand và chọn trường cần lưu. Effect cục bộ giúp bạn thấy rõ nơi ghi dữ liệu.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -481,7 +481,7 @@
           "loi": "Writing the next size instead of the current one produces an extra increase on reload. The hidden check reloads after two changes.|||Nếu lưu cỡ chữ kế tiếp, số sẽ tăng thêm khi tải lại. Ca ẩn tải lại sau hai lần thay đổi."
         },
         {
-          "loi": "The reader increases the size once and reloads. The page displays Cỡ 14 and a blank search field. The initial value is twelve only when no stored size is present. A later session must recover the last actual user choice.|||Người đọc bấm “Tăng” một lần rồi tải lại trang. Trang ghi “Cỡ 14” và ô tìm trống. Số 12 chỉ là giá trị mặc định khi chưa có dữ liệu. Phiên sau cần nhận lựa chọn cuối cùng của người dùng."
+          "loi": "The initial value is twelve only when no stored size is present. A later session must recover the last actual user choice.|||Số 12 chỉ là giá trị mặc định khi chưa có dữ liệu. Phiên sau cần nhận lựa chọn cuối cùng của người dùng."
         }
       ]
     },
@@ -518,7 +518,7 @@
         }
       ],
       "hintsJson": [
-        "A preview changes after every search edit. The design team needs to distinguish actual theme changes from unrelated typing. Read the selected shape. The preview only needs the numeric size and the current mode, although the store also contains a query.|||Bản xem trước thay đổi sau mỗi lần sửa từ tìm. Nhóm thiết kế muốn phân biệt đổi giao diện thật với thao tác gõ chữ. Bạn xem dữ liệu đã chọn. Bản xem trước chỉ cần cỡ chữ và chế độ hiện tại, dù store còn chứa từ tìm.",
+        "Read the selected shape. The preview only needs the numeric size and the current mode, although the store also contains a query.|||Bạn xem dữ liệu đã chọn. Bản xem trước chỉ cần cỡ chữ và chế độ hiện tại, dù store còn chứa từ tìm.",
         "The selector constructs a fresh object each time. Compare the individual fields instead of comparing object references that are always distinct.|||Hàm chọn tạo object mới mỗi lần gọi. Bạn so từng trường thay vì so hai tham chiếu luôn khác nhau."
       ],
       "starterCodeJson": [
@@ -535,8 +535,8 @@
           "code": "import React from 'react';\nfunction select(state){\n  return {size:state.size,mode:state.mode};\n}\nfunction same(a,b){\n  return a.size===b.size && a.mode===b.mode;\n}\nexport default function App(){\n  const [s,set]=React.useState({size:12,mode:'Sáng',query:''});\n  const old=select({size:12,mode:'Sáng'});\n  return <main>\n    <button onClick={()=>set({...s,size:14})}>Tăng</button>\n    <button onClick={()=>set({...s,mode:'Tối'})}>Đổi nền</button>\n    <input aria-label=\"Tìm\" value={s.query} onChange={e=>set({...s,query:e.target.value})}/>\n    <p role=\"status\">{same(old,select(s))?'Giữ':'Đổi'}</p>\n  </main>;\n}\n"
         }
       ],
-      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A preview changes after every search edit. The design team needs to distinguish actual theme changes from unrelated typing. Read the selected shape. The preview only needs the numeric size and the current mode, although the store also contains a query.</li><li>The selector constructs a fresh object each time. Compare the individual fields instead of comparing object references that are always distinct.</li><li>Typing changes query alone, so both selected fields remain equal. Either button changes a field that the preview actually needs to display.</li><li>The user types a search term. The preview still reports Giữ. The reported decision compares the latest selection against the original pair, rather than comparing two consecutive edits.</li></ol><p>The transition depends on this part of the code.</p><pre><code>a.size===b.size &amp;&amp; a.mode===b.mode</code></pre><p>Checking only the size misses a mode change. The hidden background switch expects Đổi while the size is still twelve.</p><p>Use useShallow in a Zustand selector with similar flat fields. Here a direct comparison exposes the decisions without a store library.</p>",
-      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bản xem trước thay đổi sau mỗi lần sửa từ tìm. Nhóm thiết kế muốn phân biệt đổi giao diện thật với thao tác gõ chữ. Bạn xem dữ liệu đã chọn. Bản xem trước chỉ cần cỡ chữ và chế độ hiện tại, dù store còn chứa từ tìm.</li><li>Hàm chọn tạo object mới mỗi lần gọi. Bạn so từng trường thay vì so hai tham chiếu luôn khác nhau.</li><li>Khi gõ, chỉ query thay đổi nên cả hai trường vẫn bằng nhau. Mỗi nút thay một trường mà bản xem trước cần.</li><li>Người dùng gõ từ tìm kiếm. Bản xem trước vẫn báo “Giữ”. Kết quả so lựa chọn mới nhất với cặp ban đầu. Chương trình không so hai lần sửa liên tiếp.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>a.size===b.size &amp;&amp; a.mode===b.mode</code></pre><p>Nếu chỉ so cỡ chữ, chương trình bỏ sót lần đổi nền. Ca ẩn mong đợi “Đổi” khi cỡ chữ vẫn là 12.</p><p>Trong Zustand, bạn có thể dùng useShallow cho nhóm trường phẳng tương tự. Bài này dùng phép so trực tiếp để thấy rõ quy tắc.</p>",
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Read the selected shape. The preview only needs the numeric size and the current mode, although the store also contains a query.</li><li>The selector constructs a fresh object each time. Compare the individual fields instead of comparing object references that are always distinct.</li><li>Typing changes query alone, so both selected fields remain equal. Either button changes a field that the preview actually needs to display.</li><li>The reported decision compares the latest selection against the original pair, rather than comparing two consecutive edits.</li><li>The two objects are different allocations. The preview uses their contents to decide whether the theme changed, so an unrelated query update does not invalidate the comparison.</li></ol><p>The comparison checks both selected properties.</p><pre><code>function same(a,b){\n  return a.size===b.size &amp;&amp; a.mode===b.mode;\n}</code></pre><p>Checking only the size misses a mode change. The hidden background switch expects Đổi while the size is still twelve.</p><p>Use useShallow in a Zustand selector with similar flat fields. Here a direct comparison exposes the decisions without a store library.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem dữ liệu đã chọn. Bản xem trước chỉ cần cỡ chữ và chế độ hiện tại, dù store còn chứa từ tìm.</li><li>Hàm chọn tạo object mới mỗi lần gọi. Bạn so từng trường thay vì so hai tham chiếu luôn khác nhau.</li><li>Khi gõ, chỉ query thay đổi nên cả hai trường vẫn bằng nhau. Mỗi nút thay một trường mà bản xem trước cần.</li><li>Kết quả so lựa chọn mới nhất với cặp ban đầu. Chương trình không so hai lần sửa liên tiếp.</li><li>Hai object có tham chiếu khác nhau. Bản xem trước so nội dung nên việc sửa từ tìm không làm kết quả so sánh đổi.</li></ol><p>Phép so sánh xét cả hai trường đã chọn.</p><pre><code>function same(a,b){\n  return a.size===b.size &amp;&amp; a.mode===b.mode;\n}</code></pre><p>Nếu chỉ so cỡ chữ, chương trình bỏ sót lần đổi nền. Ca ẩn mong đợi “Đổi” khi cỡ chữ vẫn là 12.</p><p>Trong Zustand, bạn có thể dùng useShallow cho nhóm trường phẳng tương tự. Bài này dùng phép so trực tiếp để thấy rõ quy tắc.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -600,7 +600,7 @@
           "loi": "Checking only the size misses a mode change. The hidden background switch expects Đổi while the size is still twelve.|||Nếu chỉ so cỡ chữ, chương trình bỏ sót lần đổi nền. Ca ẩn mong đợi “Đổi” khi cỡ chữ vẫn là 12."
         },
         {
-          "loi": "The user types a search term. The preview still reports Giữ. The reported decision compares the latest selection against the original pair, rather than comparing two consecutive edits.|||Người dùng gõ từ tìm kiếm. Bản xem trước vẫn báo “Giữ”. Kết quả so lựa chọn mới nhất với cặp ban đầu. Chương trình không so hai lần sửa liên tiếp."
+          "loi": "The reported decision compares the latest selection against the original pair, rather than comparing two consecutive edits.|||Kết quả so lựa chọn mới nhất với cặp ban đầu. Chương trình không so hai lần sửa liên tiếp."
         }
       ]
     }

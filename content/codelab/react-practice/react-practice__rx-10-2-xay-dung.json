@@ -1,0 +1,337 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-10-2-xay-dung",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-10-2-xay-dung"
+  },
+  "exercises": [
+    {
+      "title": "Explain a booking conflict",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Explain a booking conflict</b> · Warm-up</p><h4>Situation</h4>\n<p>A patient chooses a slot another patient just took. The page calls it a network failure.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show Giờ đã hết for 409 and Lỗi for the other response.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Nhận phản hồi once. The paragraph changes from Lỗi to Giờ đã hết.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Giải thích xung đột khi đặt lịch</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Khách chọn giờ người khác vừa đặt. Trang báo lỗi mạng.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện “Giờ đã hết” cho 409 và “Lỗi” cho phản hồi còn lại.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Nhận phản hồi” một lần. Dòng chữ đổi từ Lỗi sang Giờ đã hết.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The user clicks Nhận phản hồi once.|||Người dùng bấm “Nhận phản hồi” một lần.",
+      "outputSpec": "The paragraph changes from Lỗi to Giờ đã hết.|||Dòng chữ đổi từ Lỗi sang Giờ đã hết.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Nhận phản hồi once.|||Người dùng bấm “Nhận phản hồi” một lần.",
+          "output": "The paragraph changes from Lỗi to Giờ đã hết.|||Dòng chữ đổi từ Lỗi sang Giờ đã hết.",
+          "explanation": "On the first render status is 500. JavaScript evaluates the expression and React puts Lỗi in the paragraph. Clicking Nhận phản hồi asks React to store 409.|||Lần render đầu, status bằng 500. JavaScript tính biểu thức rồi React đưa Lỗi vào đoạn văn. Khi người dùng bấm “Nhận phản hồi”, hàm xử lý yêu cầu React lưu 409."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'Lỗi' is what the paragraph reads, so check whether changing status can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Lỗi', nên hãy xem đổi status có ảnh hưởng tới biểu thức ấy không.",
+        "The service received the request but cannot honor the chosen slot. The user needs another time rather than another identical submission.|||Dịch vụ đã nhận yêu cầu nhưng không thể giữ giờ đã chọn. Khách cần chọn giờ khác thay vì gửi lại y hệt."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [status, setValue] = React.useState(500);\n  const result = 'Lỗi';\n  return <main>\n    <button onClick={() => setValue(409)}>Nhận phản hồi</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [status, setValue] = React.useState(500);\n  const result = status===409?'Giờ đã hết':'Lỗi';\n  return <main>\n    <button onClick={() => setValue(409)}>Nhận phản hồi</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start at result. The initial expression 'Lỗi' is what the paragraph reads, so check whether changing status can affect that expression.</li><li>The service received the request but cannot honor the chosen slot. The user needs another time rather than another identical submission.</li><li>On the first render status is 500. JavaScript evaluates the expression and React puts Lỗi in the paragraph. Clicking Nhận phản hồi asks React to store 409.</li><li>When React calls App again, it reads 409 from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Giờ đã hết.</li></ol><p>The handler writes only status. Put the calculation in App so it also works before anyone clicks. The paragraph reads result on each render without a second state variable. You can therefore change the input without synchronizing two values.</p><pre><code>export default function App() {\n  const [status, setValue] = React.useState(500);\n  const result = status===409?'Giờ đã hết':'Lỗi';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(409)}&gt;Nhận phản hồi&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Treating every error as a conflict fails the server error check.</p><p>If the service returns a specific error code, use it to distinguish other conflicts.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Lỗi', nên hãy xem đổi status có ảnh hưởng tới biểu thức ấy không.</li><li>Dịch vụ đã nhận yêu cầu nhưng không thể giữ giờ đã chọn. Khách cần chọn giờ khác thay vì gửi lại y hệt.</li><li>Lần render đầu, status bằng 500. JavaScript tính biểu thức rồi React đưa Lỗi vào đoạn văn. Khi người dùng bấm “Nhận phản hồi”, hàm xử lý yêu cầu React lưu 409.</li><li>Khi React gọi lại App, hàm đọc 409 từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Giờ đã hết.</li></ol><p>Hàm xử lý chỉ ghi status. Bạn đặt phép tính trong App để phép tính chạy cả trước khi khách bấm. Đoạn văn đọc result mỗi lần render mà không cần state thứ hai. Bạn đổi đầu vào mà không phải đồng bộ hai giá trị.</p><pre><code>export default function App() {\n  const [status, setValue] = React.useState(500);\n  const result = status===409?'Giờ đã hết':'Lỗi';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(409)}&gt;Nhận phản hồi&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Coi mọi lỗi là xung đột sẽ trượt ca lỗi máy chủ.</p><p>Nếu dịch vụ trả mã lỗi riêng, bạn dùng mã ấy để phân biệt các xung đột khác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Lỗi",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Lỗi",
+              "vi": "Chữ p Lỗi"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Nhận phản hồi",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Nhận phản hồi",
+              "vi": "Chữ button Nhận phản hồi"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Giờ đã hết",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p Giờ đã hết",
+              "vi": "Bấm button → Chữ p Giờ đã hết"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Treating every error as a conflict fails the server error check.|||Coi mọi lỗi là xung đột sẽ trượt ca lỗi máy chủ."
+        },
+        {
+          "loi": "When React calls App again, it reads 409 from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Giờ đã hết.|||Khi React gọi lại App, hàm đọc 409 từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Giờ đã hết."
+        }
+      ]
+    },
+    {
+      "title": "Read a weekly schedule after a conflict",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Read a weekly schedule after a conflict</b> · Code reading</p><h4>Situation</h4>\n<p>A patient chooses a slot another patient just took. The page calls it a network failure.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The schedule contains 8 and 10. Remove 10. Eight remains available.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Đọc lịch tuần sau xung đột</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Khách chọn giờ người khác vừa đặt. Trang báo lỗi mạng.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Lịch có 8 giờ và 10 giờ. Bạn bỏ 10 giờ. Giờ 8 vẫn còn trống.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "The schedule contains 8 and 10. Remove 10.|||Lịch có 8 giờ và 10 giờ. Bạn bỏ 10 giờ.",
+      "outputSpec": "Eight remains available.|||Giờ 8 vẫn còn trống.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "The schedule contains 8 and 10. Remove 10.|||Lịch có 8 giờ và 10 giờ. Bạn bỏ 10 giờ.",
+          "output": "Eight remains available.|||Giờ 8 vẫn còn trống.",
+          "explanation": "The selection fails the membership check. The form must ask for another choice.|||Lựa chọn trượt kiểm tra thành viên. Form cần yêu cầu chọn lại."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the selected slot and the replacement schedule. A refresh can remove the slot that the form still holds.|||Bạn xem giờ đã chọn và lịch mới. Lượt làm mới có thể bỏ giờ mà form vẫn giữ.",
+        "The refresh removes nine and leaves eleven. The previous selection no longer belongs to the list.|||Lượt làm mới bỏ 9 giờ và giữ 11 giờ. Lựa chọn cũ không còn trong danh sách."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 c 11 / 11\nq2 a false / false\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the selected slot and the replacement schedule. A refresh can remove the slot that the form still holds.</li><li>The refresh removes nine and leaves eleven. The previous selection no longer belongs to the list.</li><li>The selection fails the membership check. The form must ask for another choice.</li><li>Change the first input to check your prediction. The schedule contains 8 and 10. Remove 10. Eight remains available. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.</li></ol><p>Which time remains after another booking?</p><pre><code>const slots=['9','11'];\nslots.filter(t=&gt;t!=='9').join()</code></pre><p>Treating every error as a conflict fails the server error check.</p><p>Keep the selected date when another time is still available. Reload the full week if the server reports that several days have changed since the user first opened the schedule.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem giờ đã chọn và lịch mới. Lượt làm mới có thể bỏ giờ mà form vẫn giữ.</li><li>Lượt làm mới bỏ 9 giờ và giữ 11 giờ. Lựa chọn cũ không còn trong danh sách.</li><li>Lựa chọn trượt kiểm tra thành viên. Form cần yêu cầu chọn lại.</li><li>Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Lịch có 8 giờ và 10 giờ. Bạn bỏ 10 giờ. Giờ 8 vẫn còn trống. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác.</li></ol><p>Sau khi người khác đặt, giờ nào còn?</p><pre><code>const slots=['9','11'];\nslots.filter(t=&gt;t!=='9').join()</code></pre><p>Coi mọi lỗi là xung đột sẽ trượt ca lỗi máy chủ.</p><p>Bạn giữ ngày đã chọn nếu còn giờ khác. Tải lại cả tuần khi máy chủ báo nhiều ngày đã đổi từ lúc khách mở lịch.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const slots=['9','11'];\nslots.filter(t=&gt;t!=='9').join()</code></pre><p>Which time remains after another booking? / Sau khi người khác đặt, giờ nào còn?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "9 / 9"
+              },
+              {
+                "ma": "b",
+                "noiDung": "9,11 / 9,11"
+              },
+              {
+                "ma": "c",
+                "noiDung": "11 / 11"
+              },
+              {
+                "ma": "d",
+                "noiDung": "none / none"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The refresh removes nine and leaves eleven. The previous selection no longer belongs to the list. / Lượt làm mới bỏ 9 giờ và giữ 11 giờ. Lựa chọn cũ không còn trong danh sách.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const chosen='9';\n['11'].includes(chosen)</code></pre><p>Can the form submit this choice again? / Form có thể gửi lại lựa chọn này không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "b",
+                "noiDung": "11 / 11"
+              },
+              {
+                "ma": "c",
+                "noiDung": "true / true"
+              },
+              {
+                "ma": "d",
+                "noiDung": "9 / 9"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The selection fails the membership check. The form must ask for another choice. / Lựa chọn trượt kiểm tra thành viên. Form cần yêu cầu chọn lại.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Treating every error as a conflict fails the server error check.|||Coi mọi lỗi là xung đột sẽ trượt ca lỗi máy chủ."
+        },
+        {
+          "loi": "Change the first input to check your prediction. The schedule contains 8 and 10. Remove 10. Eight remains available. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Lịch có 8 giờ và 10 giờ. Bạn bỏ 10 giờ. Giờ 8 vẫn còn trống. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Release an occupied appointment after HTTP 409",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 23,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "debugging"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "debugging",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Release an occupied appointment after HTTP 409</b> · Local lab</p><h4>Situation</h4>\n<p>The desk receives a conflict and the old slot stays selected. A second click sends the same unavailable time.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/components/TimeList.jsx</code> Renders the controls and messages.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Remove the occupied time and clear the selection on 409.</li><li>Allow a replacement and show confirmation only on success.</li></ol>\n<h4>Example action and result</h4>\n<p>The patient tries 09:00 and then 11:00. The first request warns and the second confirms.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Bỏ giờ đã có người đặt sau HTTP 409</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Quầy nhận xung đột nhưng giờ cũ vẫn được chọn. Bấm lần hai gửi lại giờ đã hết.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/components/TimeList.jsx</code> Hiện nút bấm và thông báo.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bỏ giờ đã hết và xóa lựa chọn khi gặp 409.</li><li>Cho chọn giờ khác và chỉ báo xác nhận khi thành công.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách thử 09:00 rồi 11:00. Lần đầu báo lỗi, lần hai xác nhận.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The patient tries 09:00 and then 11:00.|||Khách thử 09:00 rồi 11:00.",
+      "outputSpec": "The first request warns and the second confirms.|||Lần đầu báo lỗi, lần hai xác nhận.",
+      "constraints": "Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The patient tries 09:00 and then 11:00.|||Khách thử 09:00 rồi 11:00.",
+          "output": "The first request warns and the second confirms.|||Lần đầu báo lỗi, lần hai xác nhận.",
+          "explanation": "The service rejects the first slot. Removing it from the list alone leaves the selected string in state, so the button can remain active.|||Dịch vụ từ chối giờ đầu. Chỉ bỏ khỏi danh sách vẫn để chuỗi đã chọn trong state nên nút có thể còn hoạt động."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the 409 branch in submit. It must update both the available times and the selected value.|||Bạn xem nhánh 409 trong submit. Nó phải cập nhật cả giờ còn trống lẫn lựa chọn.",
+        "The first render offers two slots. Choosing 09:00 enables the button and sends that exact value to the local service.|||Lượt đầu có hai giờ. Chọn 09:00 mở nút và gửi đúng giá trị ấy tới dịch vụ cục bộ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {TimeList} from './components/TimeList.jsx';\nexport default function App({book}){\n  const [times,set]=React.useState(['09:00','11:00']);\n  const [slot,select]=React.useState('');\n  const [message,say]=React.useState('');\n  function submit(){\n    if(book(slot)===409){\n      // keep stale choice\n      say('Giờ đã hết');\n    }else say('Đã đặt');\n  }\n  return <main>\n    <TimeList times={times} slot={slot} select={select} />\n    <button disabled={!slot} onClick={submit}>Đặt</button>\n    <p role=\"status\">{message}</p>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/TimeList.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nexport function TimeList({times,slot,select}){\n  return <section aria-label=\"Giờ còn trống\">\n    {times.map(time=><button key={time} aria-pressed={slot===time}\n      onClick={()=>select(time)}>{time}</button>)}\n  </section>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('conflict then success',async()=>{\n  const u=user();\n  render(<App book={slot=>slot==='09:00'?409:200} />);\n  await u.click(button('09:00'));\n  await u.click(button('Đặt'));\n  expect(screen.getByText('Giờ đã hết')).toBeTruthy();\n  expect(button('Đặt').disabled).toBe(true);\n  expect(screen.queryByRole('button',{name:'09:00'})).toBeNull();\n  await u.click(button('11:00'));\n  await u.click(button('Đặt'));\n  expect(screen.getByText('Đã đặt')).toBeTruthy();\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {TimeList} from './components/TimeList.jsx';\nexport default function App({book}){\n  const [times,set]=React.useState(['09:00','11:00']);\n  const [slot,select]=React.useState('');\n  const [message,say]=React.useState('');\n  function submit(){\n    if(book(slot)===409){\n      set(old=>old.filter(x=>x!==slot));\n      select('');\n      say('Giờ đã hết');\n    }else say('Đã đặt');\n  }\n  return <main>\n    <TimeList times={times} slot={slot} select={select} />\n    <button disabled={!slot} onClick={submit}>Đặt</button>\n    <p role=\"status\">{message}</p>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/TimeList.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nexport function TimeList({times,slot,select}){\n  return <section aria-label=\"Giờ còn trống\">\n    {times.map(time=><button key={time} aria-pressed={slot===time}\n      onClick={()=>select(time)}>{time}</button>)}\n  </section>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('conflict then success',async()=>{\n  const u=user();\n  render(<App book={slot=>slot==='09:00'?409:200} />);\n  await u.click(button('09:00'));\n  await u.click(button('Đặt'));\n  expect(screen.getByText('Giờ đã hết')).toBeTruthy();\n  expect(button('Đặt').disabled).toBe(true);\n  expect(screen.queryByRole('button',{name:'09:00'})).toBeNull();\n  await u.click(button('11:00'));\n  await u.click(button('Đặt'));\n  expect(screen.getByText('Đã đặt')).toBeTruthy();\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the 409 branch in submit. It must update both the available times and the selected value.</li><li>The first render offers two slots. Choosing 09:00 enables the button and sends that exact value to the local service.</li><li>The disabled condition reads slot rather than the number of available times. One remaining time does not mean the patient has already selected it.</li><li>The service rejects the first slot. Removing it from the list alone leaves the selected string in state, so the button can remain active.</li><li>Clear the choice in the same handler. React batches both changes and the next render asks the patient to choose again.</li></ol><p>Read the two updates in the conflict branch together. The filter removes the occupied slot and the setter clears the form selection.</p><pre><code>import React from 'react';\nimport {TimeList} from './components/TimeList.jsx';\nexport default function App({book}){\n  const [times,set]=React.useState(['09:00','11:00']);\n  const [slot,select]=React.useState('');\n  const [message,say]=React.useState('');\n  function submit(){\n    if(book(slot)===409){\n      set(old=&gt;old.filter(x=&gt;x!==slot));\n      select('');\n      say('Giờ đã hết');\n    }else say('Đã đặt');\n  }\n  return &lt;main&gt;\n    &lt;TimeList times={times} slot={slot} select={select} /&gt;\n    &lt;button disabled={!slot} onClick={submit}&gt;Đặt&lt;/button&gt;\n    &lt;p role=\"status\"&gt;{message}&lt;/p&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p>Clearing the choice alone leaves the bad slot available. The test checks that the old button disappeared.</p><p>Reload the entire schedule if the server can change several slots at once.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem nhánh 409 trong submit. Nó phải cập nhật cả giờ còn trống lẫn lựa chọn.</li><li>Lượt đầu có hai giờ. Chọn 09:00 mở nút và gửi đúng giá trị ấy tới dịch vụ cục bộ.</li><li>Điều kiện khóa nút đọc slot thay vì số giờ còn trống. Còn một giờ không có nghĩa là khách đã chọn nó.</li><li>Dịch vụ từ chối giờ đầu. Chỉ bỏ khỏi danh sách vẫn để chuỗi đã chọn trong state nên nút có thể còn hoạt động.</li><li>Bạn xóa lựa chọn trong cùng hàm. React gom hai thay đổi rồi lượt render sau yêu cầu chọn lại.</li></ol><p>Bạn đọc cùng lúc hai cập nhật trong nhánh xung đột. Bộ lọc bỏ giờ đã hết và hàm cập nhật xóa lựa chọn trên form.</p><pre><code>import React from 'react';\nimport {TimeList} from './components/TimeList.jsx';\nexport default function App({book}){\n  const [times,set]=React.useState(['09:00','11:00']);\n  const [slot,select]=React.useState('');\n  const [message,say]=React.useState('');\n  function submit(){\n    if(book(slot)===409){\n      set(old=&gt;old.filter(x=&gt;x!==slot));\n      select('');\n      say('Giờ đã hết');\n    }else say('Đã đặt');\n  }\n  return &lt;main&gt;\n    &lt;TimeList times={times} slot={slot} select={select} /&gt;\n    &lt;button disabled={!slot} onClick={submit}&gt;Đặt&lt;/button&gt;\n    &lt;p role=\"status\"&gt;{message}&lt;/p&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p>Chỉ xóa lựa chọn vẫn để giờ lỗi trong danh sách. Test kiểm nút cũ đã mất.</p><p>Bạn tải lại lịch nếu máy chủ có thể đổi nhiều giờ cùng lúc.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Clearing the choice alone leaves the bad slot available. The test checks that the old button disappeared.|||Chỉ xóa lựa chọn vẫn để giờ lỗi trong danh sách. Test kiểm nút cũ đã mất."
+        },
+        {
+          "loi": "Clear the choice in the same handler. React batches both changes and the next render asks the patient to choose again.|||Bạn xóa lựa chọn trong cùng hàm. React gom hai thay đổi rồi lượt render sau yêu cầu chọn lại."
+        }
+      ]
+    }
+  ]
+}

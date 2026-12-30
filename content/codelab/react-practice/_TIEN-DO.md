@@ -1,6 +1,136 @@
-# React · Chương 1–6
+# React · Chương 1–14
 
-Track `react-practice` ở trạng thái **DRAFT** chờ duyệt. Đã sửa 68 đề cũ, thêm bài thực hành VS Code ở 3.2 và viết 68 đề Chương 4–6. Tổng cộng 32 module, 137 đề. Mỗi bài học có 4 đề viết mã và 1 đề đọc mã gồm 2 câu `choice`. Bài 3.2 có thêm đề `manual`. Sáu mốc có dự án riêng. Mục lục lấy số chương từ tên module, còn đường dẫn bài học dùng đúng slug của khóa React.
+Track `react-practice` ở trạng thái **DRAFT**. Lượt này sửa 137 lời giải Chương 1–6 và thêm 111 đề Chương 7–14. Khóa có 60 bài học thường, 14 mốc và một bài bảo vệ cuối khóa. Mỗi bài học mới có một bài mở đầu trên web, hai câu đọc mã gộp thành một đề và một bài VS Code. Mỗi mốc mới có dự án chia chặng. Mục lục dùng tên chương trong `frontend/src/lib/codelabToc.ts`.
+
+## Số đề và độ khó
+
+Cột dạng ghi lần lượt **React trên web / choice / manual**. Cột độ khó ghi **EASY / MEDIUM / HARD**. Cột cuối đếm mã đầu có ít nhất ba tệp và 60–180 dòng, kể cả package.json và test. Chương 7–14 có 23 đề như vậy. Trong đó 21 đề có từ 3 đến 6 tệp.
+
+| Chương | Module | Đề | Dạng | Độ khó | Nhiều tệp |
+|---|---:|---:|---:|---:|---:|
+| 1 | 5 | 21 | 17 / 4 / 0 | 12 / 8 / 1 | 4 |
+| 2 | 6 | 26 | 21 / 5 / 0 | 12 / 10 / 4 | 7 |
+| 3 | 5 | 22 | 17 / 4 / 1 | 8 / 8 / 6 | 6 |
+| 4 | 5 | 21 | 17 / 4 / 0 | 8 / 8 / 5 | 2 |
+| 5 | 6 | 26 | 21 / 5 / 0 | 10 / 10 / 6 | 2 |
+| 6 | 5 | 21 | 17 / 4 / 0 | 8 / 8 / 5 | 2 |
+| 7 | 6 | 16 | 5 / 5 / 6 | 10 / 3 / 3 | 6 |
+| 8 | 5 | 13 | 4 / 4 / 5 | 8 / 4 / 1 | 1 |
+| 9 | 5 | 13 | 4 / 4 / 5 | 8 / 3 / 2 | 4 |
+| 10 | 5 | 13 | 4 / 4 / 5 | 8 / 4 / 1 | 3 |
+| 11 | 6 | 16 | 5 / 5 / 6 | 10 / 5 / 1 | 1 |
+| 12 | 5 | 13 | 4 / 4 / 5 | 8 / 3 / 2 | 2 |
+| 13 | 5 | 13 | 4 / 4 / 5 | 8 / 4 / 1 | 2 |
+| 14 | 6 | 14 | 4 / 4 / 6 | 8 / 2 / 4 | 4 |
+| Tổng | 75 | 248 | 144 / 60 / 44 | 126 / 80 / 42 | 46 |
+
+Khuôn biên soạn toàn bộ gồm 61 bài hợp đồng component, 60 đề đọc mã, 24 bài sắp lại mã, 22 bài thiết kế màn hình, 12 phiếu việc, 8 bài phỏng vấn, 14 bài sửa lỗi, 23 bài điều tra, 8 bài góp ý mã và 16 đề dự án. Bài 3.2 và phần bảo vệ cũng dùng khung dự án. Chương 9 có bốn bài viết test và mốc kiểm thử. Những bài này chạy test trên bản đúng rồi kiểm rằng bản cài lỗi bị phát hiện.
+
+## Thay đổi trong Chương 1–6
+
+Lời giải dẫn người học tới chỗ đọc đầu tiên trong mã, giải thích từng lượt thay đổi và trích nguyên hàm hoặc effect ngắn. Bài đọc mã có ví dụ để phân biệt quy tắc thư viện với mô hình JavaScript. Bài 3.2 thêm `npm test` để kiểm schema Zod 3.23.8. Bài 5.4 nêu quy tắc của React Router 8.4.0. Các bài 6.2–6.4 nói rõ hành vi của TanStack Query 5.103.2.
+
+**0 câu tình huống bị chép nguyên vào lời giải** trên cả 248 đề. Bộ kiểm bỏ thẻ HTML và khối mã, chuẩn hóa khoảng trắng rồi so từng câu tiếng Việt và tiếng Anh với toàn văn lời giải cùng tiếng. Phép dò này chỉ bắt câu trùng nguyên văn. Lời giải mỗi tiếng có 150–286 từ ngoài khối mã.
+
+## Chương 7–14
+
+Mỗi ô ghi phút / số tệp / số dòng mã khởi đầu. Ba số liệu của bài thường lần lượt ứng với bài mở đầu, đề đọc mã và bài VS Code. Tệp answers.md là khung trả lời cho hai câu đọc mã.
+
+| Bài | Nội dung thực hành trên máy | Phút / tệp / dòng |
+|---|---|---|
+| 7.1 | Mọi liên kết đều mở hồ sơ đầu tiên | 5/1/9 · 6/1/2 · 18/4/72 |
+| 7.2 | Báo cáo con biến mất sau đăng nhập | 4/1/9 · 6/1/2 · 24/4/80 |
+| 7.3 | Tách định dạng đơn hàng khỏi trang | 4/1/9 · 5/1/2 · 16/7/63 |
+| 7.4 | Tách bộ lọc thành component phía khách trong Next.js | 5/1/9 · 6/1/2 · 21/6/66 |
+| 7.5 | Thêm route thứ bảy cho hồ sơ nhân sự | 5/1/9 · 7/1/2 · 25/3/69 |
+| 7.6 | Bảng quản trị có đăng nhập, phân quyền và quay lại đúng trang | 55/5/109 |
+| 8.1 | Đếm lượt commit danh sách riêng với thanh công cụ | 5/1/9 · 6/1/2 · 20/3/58 |
+| 8.2 | Dòng dùng memo vẫn render mỗi lần bấm | 4/1/9 · 6/1/2 · 22/3/54 |
+| 8.3 | Giữ menu khi tải lười | 5/1/9 · 5/1/2 · 18/3/48 |
+| 8.4 | Mở bảng trợ giúp bằng bàn phím | 4/1/9 · 7/1/2 · 19/3/49 |
+| 8.5 | Đo thao tác lọc danh bạ bằng bàn phím | 38/5/72 |
+| 9.1 | Viết test bắt lỗi xóa nhầm dòng | 5/1/9 · 6/1/2 · 18/4/62 |
+| 9.2 | Viết test yêu cầu lỗi rồi thử lại thành công | 4/1/9 · 6/1/2 · 21/4/74 |
+| 9.3 | Kiểm hai lượt cập nhật hook trong một lần act | 5/1/9 · 6/1/2 · 17/4/69 |
+| 9.4 | Viết test bắt lỗi giảm giá ở điểm biên | 4/1/9 · 6/1/2 · 17/4/56 |
+| 9.5 | Viết test đặt lịch bắt lỗi xác nhận sai | 36/6/83 |
+| 10.1 | Chia sẻ giờ giữa bộ chọn và tóm tắt | 5/1/9 · 5/1/2 · 18/4/63 |
+| 10.2 | Bỏ giờ đã có người đặt sau HTTP 409 | 5/1/9 · 6/1/2 · 23/4/66 |
+| 10.3 | Khôi phục tiêu điểm sau khi đặt lịch bị từ chối | 4/1/9 · 6/1/2 · 20/3/52 |
+| 10.4 | Chặn phát hành khi thiếu phép kiểm bắt buộc | 4/1/9 · 5/1/2 · 15/3/42 |
+| 10.5 | Tiếp tục đặt lịch nhiều bước từ bản nháp sau khi tải lại | 65/5/134 |
+| 11.1 | Giữ ô nhập khi tiêu đề đổi | 5/1/9 · 6/1/2 · 18/3/48 |
+| 11.2 | Ghi chú chuyển sang kiện khác sau khi sắp xếp | 4/1/9 · 6/1/2 · 17/4/56 |
+| 11.3 | Thông báo đến hai lần khi bật Strict Mode | 5/1/9 · 6/1/2 · 20/3/47 |
+| 11.4 | Cú bấm trong portal đóng luôn bảng cha | 4/1/9 · 6/1/2 · 20/3/52 |
+| 11.5 | Chỉ đặt lại trình sửa khi đổi lịch hẹn | 5/1/9 · 6/1/2 · 21/4/58 |
+| 11.6 | Khôi phục riêng bảng lịch hẹn bị lỗi | 40/5/72 |
+| 12.1 | Đọc promise báo cáo ổn định bằng use của React 19 | 5/1/9 · 6/1/2 · 23/4/55 |
+| 12.2 | Hoãn danh sách kết quả mà vẫn gõ ngay | 4/1/9 · 6/1/2 · 21/3/52 |
+| 12.3 | Khóa nút gửi trong lúc lưu | 5/1/9 · 6/1/2 · 24/4/63 |
+| 12.4 | Bỏ sửa prop trước khi bật React Compiler | 5/1/9 · 6/1/2 · 22/3/49 |
+| 12.5 | Xem trước tên mới và khôi phục khi action bị từ chối | 42/5/76 |
+| 13.1 | Nối bảng và nút qua context | 5/1/9 · 6/1/2 · 22/4/61 |
+| 13.2 | Tách nút bật tắt độc lập thành hook riêng | 4/1/9 · 5/1/2 · 18/5/54 |
+| 13.3 | Render cửa sổ di động trên 5.000 dòng | 4/1/9 · 6/1/2 · 19/4/58 |
+| 13.4 | Giữ định dạng an toàn trong ghi chú đa ngôn ngữ | 5/1/9 · 6/1/2 · 20/3/45 |
+| 13.5 | Lọc 5.000 hồ sơ và khôi phục bộ lọc khi bấm Quay lại | 65/5/122 |
+| 14.1 | Dùng chung một lượt làm mới cho các yêu cầu hết phiên | 5/1/9 · 6/1/2 · 25/4/68 |
+| 14.2 | Thử lại đơn hết thời gian mà giữ nguyên khóa | 5/1/9 · 6/1/2 · 22/4/66 |
+| 14.3 | Loại dữ liệu giả khỏi bản dựng Vite | 4/1/9 · 5/1/2 · 19/6/48 |
+| 14.4 | Ngăn phản hồi muộn ghi đè hồ sơ đang mở | 5/1/9 · 6/1/2 · 21/3/57 |
+| 14.5 | Hoàn thiện client đặt hàng theo phiên đăng nhập | 48/7/118 |
+| 14.6 | Bảo vệ dự án cuối khóa bằng bằng chứng có thể chạy lại | 35/4/63 |
+
+Ba dự án chính có ca nghiệm thu theo chặng.
+
+- **Mốc 7** kiểm đường dẫn trực tiếp, đăng nhập, vai trò quản lý và nhân viên, đổi tài khoản và trang thiếu. Tài khoản mẫu chỉ mô phỏng phiên phía khách.
+- **Mốc 10** kiểm tên, ngày, giờ, nháp riêng từng tài khoản, dữ liệu lưu bị hỏng, xung đột 409 và xóa nháp sau xác nhận.
+- **Mốc 13** lọc 5.000 kiện, phân trang 25 dòng, giữ tham số khác, đọc liên kết trực tiếp và khôi phục bộ lọc khi quay lại. Bài 13.3 thực hành cửa sổ cuộn riêng.
+
+Các bài mới trên web dùng React 18.3.1 và dữ liệu cục bộ. Các bài VS Code ghim React 19.1.1, Vitest 3.2.4, Testing Library React 16.3.0 và jsdom 26.1.0. Bài định tuyến trên máy dùng React Router 7.9.4. Phiên bản trong các bài cục bộ khác ví dụ của khóa học. Bài 7.4 cần Next.js, bài 12.4 chạy plugin Babel của React Compiler. Các bài API mới dùng hàm dịch vụ truyền vào component hoặc promise điều khiển được. Bài 6 sử dụng fetchGia của web.
+
+## Kết quả kiểm lượt cuối
+
+| Lệnh | Kết quả |
+|---|---|
+| `node scripts/codelab-xuat-de.mjs --track react-practice` | Xuất 75 JSON, 248 đề sạch. |
+| `node scripts/codelab-xuat-de.mjs --track react-practice --kho` | 248 đề qua kiểm nguồn. |
+| `node scripts/codelab-kiem-noi-dung.mjs --track react-practice --chi rx- --chi-tiet` | 120 câu, 0 lỗi. Vị trí đúng a 31, b 27, c 34, d 28. |
+| `node content/codelab/react-practice/nguon/_kiem.mjs` | 75 module khớp khóa học. Chạy 120 đoạn mã đọc hiểu, kiểm đáp án đúng, sai và bỏ trống. So 6.338 tên đề. Phân tích cú pháp và đường dẫn import của 1.080 lượt tệp gồm mã đầu, lời giải và bài sai. Kiểm 34 bài mở đầu bằng JSX và mô hình state, cả 34 lời giải qua, mã đầu và bài sai đều trượt. |
+| `node content/codelab/react-practice/nguon/_kiem-lab.mjs` | Kiểm độc lập 8 tệp logic về quyền, nháp, đổi tên, lọc, cửa sổ cuộn, làm mới phiên, gửi lại đơn và hủy yêu cầu. Đạt. |
+| `node content/codelab/react-practice/nguon/_sai-mau.mjs --kiem` | Tạo 144 bài sai mẫu cho máy chấm React. |
+| `node scripts/codelab-kiem-bo-yeu.mjs --track react-practice` | 0 bộ thuộc loại script này kiểm được. |
+| `node --import ./.rx-load.mjs --test --test-reporter=spec src/services/codeLab.practice.test.ts src/services/codeLab.cham.test.ts frontend/src/lib/codelabToc.test.ts` | 58/58 đạt. Kiểm thêm 75 module nhận đúng 14 chương trong mục lục. |
+| `node --import ./.rx-load.mjs --test --test-reporter=spec frontend/src/components/code-lab/cham/{daNgon,dichThongBao,loiGoi,loiMayCham,loiNap}.test.ts` | 40/40 đạt. |
+| `git diff --check` | Đạt. |
+| `node scripts/codelab-kiem-cham-trinh-duyet.mjs --track react-practice` | Dừng khi nạp esbuild, chưa mở Chromium. |
+
+Hai lệnh test dùng Node 26.8.1 và loader tạm để phân giải đường dẫn TypeScript, bản TypeScript 6.0.3 có sẵn trong kho và `__dirname` cho test của máy chấm. Không sửa test. Có thể chạy lại bằng `npx tsx --test` trên máy đã có gói.
+
+**Chưa kiểm trên Chromium** trong lượt này. Bộ web hiện có 144 đề React với 516 kiểm, gồm 194 kiểm ẩn, cộng 60 đề choice với 120 câu. Lượt trước Claude đã chấm 136 đề và 466 kiểm. Kết quả cũ chỉ áp dụng cho bản trước khi sửa. Lần này chưa chạy 44 dự án VS Code với gói thật, chưa chạy Vitest, Next.js, Vite build, React Compiler hay kiểm giao diện trên trình duyệt. Các phép kiểm Node độc lập chỉ xác nhận phần logic đã nêu.
+
+Lệnh cho Claude trên máy đã có gói và Chromium.
+
+```sh
+npx tsx scripts/codelab-kiem-cham-trinh-duyet.mjs --track react-practice --chi-tiet
+node content/codelab/react-practice/nguon/_sai-mau.mjs --chi-tiet
+```
+
+Với từng đề manual, lấy các tệp trong `starterCodeJson` hoặc `solutionCodeJson` vào thư mục riêng. Dùng Node 22, chạy `npm install` rồi `npm test` trong từng dự án. Với bài 3.2, chạy thêm `npm run dev` để thử form và `npm run build`. Với bài 9, `npm run check` chạy cả bản đúng lẫn bản cài lỗi. Đề bảo vệ cần người duyệt xem bằng chứng thực của học viên.
+
+## Sáu đề cần xem kỹ
+
+1. **7.4 · Tách bộ lọc thành component phía khách trong Next.js**. Test nút chỉ chạy Filter. Cần build thật để xác nhận ranh giới máy chủ và khách.
+2. **8.1 · Đếm lượt commit danh sách riêng với thanh công cụ**. Đếm pha bằng Profiler, chưa đo thời lượng trên máy người học.
+3. **9.2 · Viết test yêu cầu lỗi rồi thử lại thành công**. Dịch vụ truyền qua prop nên chưa kiểm hợp đồng HTTP với MSW. Cần chạy cả bản cài lỗi.
+4. **12.4 · Bỏ sửa prop trước khi bật React Compiler**. Dò chuỗi import của runtime trong đầu ra Babel. Cần xác nhận plugin thực sự tối ưu component ở phiên bản đã ghim.
+5. **13.3 · Render cửa sổ di động trên 5.000 dòng**. Bộ kiểm gán scrollTop trong jsdom. Cần thử cuộn và đo khung nhìn thật với bàn phím và chuột.
+6. **Mốc 14 · Hoàn thiện client đặt hàng theo phiên đăng nhập**. Dùng dịch vụ giả và kiểm dấu hiệu trong bundle. Cần kiểm máy chủ thực thi chống trùng, hết phiên và quyền truy cập.
+
+## Lịch sử Chương 1–6
+
+Các bảng và số liệu bên dưới thuộc lượt trước, giữ để đối chiếu thời lượng và kích thước.
 
 ## Thời gian và kích thước
 

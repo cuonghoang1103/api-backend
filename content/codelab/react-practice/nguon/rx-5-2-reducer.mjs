@@ -27,7 +27,7 @@ q("const old={n:2};\nconst next={...old,n:3};\n[old.n,next.n,Object.is(old,next)
 'Check the skip action between the two additions. It leaves the intermediate result at four, so the next increment starts there. Mutating the first record would instead change both numbers and make the identity comparison true.~Bạn kiểm hành động skip nằm giữa hai lần cộng. Nó giữ số 4 để lần cộng sau bắt đầu từ đó. Nếu sửa trực tiếp bản ghi đầu, cả hai số sẽ đổi và phép so tham chiếu sẽ cho true.',
 'Returning the old object is useful for a rejected action. A real change should produce a fresh object rather than modifying the previous one.~Với hành động bị từ chối, bạn có thể trả object cũ. Khi dữ liệu đổi, hãy tạo object mới để giữ bản trước nguyên vẹn.'),
 [
-caseFile('a','Dispatching a named action~Gửi hành động có tên',`
+caseFile('a','Dispatching a named action~Gửi lệnh tăng số đếm cho reducer',`
 function reducer(n,action) {
   return action.type==='accept' ? n+1 : n;
 }

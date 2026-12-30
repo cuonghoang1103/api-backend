@@ -1,0 +1,337 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-14-2-api-that",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-14-2-api-that"
+  },
+  "exercises": [
+    {
+      "title": "Keep the same request key on retry",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Keep the same request key on retry</b> · Warm-up</p><h4>Situation</h4>\n<p>A payment confirmation times out. A second submission creates a second order.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show the same order key Đơn A for both attempts.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Thử lại once. The paragraph changes from Đơn A to Đơn A.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Giữ mã yêu cầu khi thử lại</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Xác nhận thanh toán hết thời gian. Lượt gửi lại tạo thêm một đơn.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện cùng mã “Đơn A” cho cả hai lượt.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Thử lại” một lần. Dòng chữ đổi từ Đơn A sang Đơn A.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The user clicks Thử lại once.|||Người dùng bấm “Thử lại” một lần.",
+      "outputSpec": "The paragraph changes from Đơn A to Đơn A.|||Dòng chữ đổi từ Đơn A sang Đơn A.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Thử lại once.|||Người dùng bấm “Thử lại” một lần.",
+          "output": "The paragraph changes from Đơn A to Đơn A.|||Dòng chữ đổi từ Đơn A sang Đơn A.",
+          "explanation": "On the first render attempt is {\"id\":\"A\",\"number\":1}. JavaScript evaluates the expression and React puts Đơn A in the paragraph. Clicking Thử lại asks React to store {\"id\":\"A\",\"number\":2}.|||Lần render đầu, attempt bằng {\"id\":\"A\",\"number\":1}. JavaScript tính biểu thức rồi React đưa Đơn A vào đoạn văn. Khi người dùng bấm “Thử lại”, hàm xử lý yêu cầu React lưu {\"id\":\"A\",\"number\":2}."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'Đơn '+attempt.number is what the paragraph reads, so check whether changing attempt can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Đơn '+attempt.number, nên hãy xem đổi attempt có ảnh hưởng tới biểu thức ấy không.",
+        "The idempotency key identifies one logical operation. The server can use it to recognize a repeated request.|||Khóa chống lặp xác định một thao tác. Máy chủ có thể dùng nó để nhận ra yêu cầu gửi lại."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [attempt, setValue] = React.useState({\"id\":\"A\",\"number\":1});\n  const result = 'Đơn '+attempt.number;\n  return <main>\n    <button onClick={() => setValue({\"id\":\"A\",\"number\":2})}>Thử lại</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [attempt, setValue] = React.useState({\"id\":\"A\",\"number\":1});\n  const result = 'Đơn '+attempt.id;\n  return <main>\n    <button onClick={() => setValue({\"id\":\"A\",\"number\":2})}>Thử lại</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start at result. The initial expression 'Đơn '+attempt.number is what the paragraph reads, so check whether changing attempt can affect that expression.</li><li>The idempotency key identifies one logical operation. The server can use it to recognize a repeated request.</li><li>On the first render attempt is {\"id\":\"A\",\"number\":1}. JavaScript evaluates the expression and React puts Đơn A in the paragraph. Clicking Thử lại asks React to store {\"id\":\"A\",\"number\":2}.</li><li>When React calls App again, it reads {\"id\":\"A\",\"number\":2} from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Đơn A.</li></ol><p>The handler writes only attempt. Put the calculation in App so it also works before anyone clicks. The paragraph reads result on each render without a second state variable. You can therefore change the input without synchronizing two values.</p><pre><code>export default function App() {\n  const [attempt, setValue] = React.useState({\"id\":\"A\",\"number\":1});\n  const result = 'Đơn '+attempt.id;\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue({\"id\":\"A\",\"number\":2})}&gt;Thử lại&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>A key based on the attempt changes precisely when the service needs to recognize the duplicate.</p><p>Generate a new key for a genuinely new order, even if its contents match.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Đơn '+attempt.number, nên hãy xem đổi attempt có ảnh hưởng tới biểu thức ấy không.</li><li>Khóa chống lặp xác định một thao tác. Máy chủ có thể dùng nó để nhận ra yêu cầu gửi lại.</li><li>Lần render đầu, attempt bằng {\"id\":\"A\",\"number\":1}. JavaScript tính biểu thức rồi React đưa Đơn A vào đoạn văn. Khi người dùng bấm “Thử lại”, hàm xử lý yêu cầu React lưu {\"id\":\"A\",\"number\":2}.</li><li>Khi React gọi lại App, hàm đọc {\"id\":\"A\",\"number\":2} từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Đơn A.</li></ol><p>Hàm xử lý chỉ ghi attempt. Bạn đặt phép tính trong App để phép tính chạy cả trước khi khách bấm. Đoạn văn đọc result mỗi lần render mà không cần state thứ hai. Bạn đổi đầu vào mà không phải đồng bộ hai giá trị.</p><pre><code>export default function App() {\n  const [attempt, setValue] = React.useState({\"id\":\"A\",\"number\":1});\n  const result = 'Đơn '+attempt.id;\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue({\"id\":\"A\",\"number\":2})}&gt;Thử lại&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Khóa theo số lượt đổi đúng lúc dịch vụ cần nhận ra yêu cầu trùng.</p><p>Bạn tạo khóa mới cho đơn mới thật sự dù nội dung trùng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đơn A",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Đơn A",
+              "vi": "Chữ p Đơn A"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Thử lại",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Thử lại",
+              "vi": "Chữ button Thử lại"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đơn A",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p Đơn A",
+              "vi": "Bấm button → Chữ p Đơn A"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A key based on the attempt changes precisely when the service needs to recognize the duplicate.|||Khóa theo số lượt đổi đúng lúc dịch vụ cần nhận ra yêu cầu trùng."
+        },
+        {
+          "loi": "When React calls App again, it reads {\"id\":\"A\",\"number\":2} from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Đơn A.|||Khi React gọi lại App, hàm đọc {\"id\":\"A\",\"number\":2} từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Đơn A."
+        }
+      ]
+    },
+    {
+      "title": "Retry limits and offline requests",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Retry limits and offline requests</b> · Code reading</p><h4>Situation</h4>\n<p>A payment confirmation times out. A second submission creates a second order.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The first response is 403. The retry policy rejects it.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Đọc giới hạn thử lại và trạng thái mất mạng</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Xác nhận thanh toán hết thời gian. Lượt gửi lại tạo thêm một đơn.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Phản hồi đầu là 403. Quy tắc từ chối thử lại.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "The first response is 403.|||Phản hồi đầu là 403.",
+      "outputSpec": "The retry policy rejects it.|||Quy tắc từ chối thử lại.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "The first response is 403.|||Phản hồi đầu là 403.",
+          "output": "The retry policy rejects it.|||Quy tắc từ chối thử lại.",
+          "explanation": "The operation stays pending locally. Sending again immediately would not restore connectivity.|||Thao tác chờ cục bộ. Gửi ngay lần nữa không khôi phục được kết nối."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the retry condition before counting attempts. The application policy below permits one retry for a temporary server error.|||Bạn xem điều kiện thử lại trước khi đếm lượt. Quy tắc ứng dụng dưới đây cho thử thêm một lần khi lỗi máy chủ tạm thời.",
+        "The first attempt is below the limit. A second failure reaches the limit and stops the loop.|||Lượt đầu dưới giới hạn. Lỗi thứ hai đạt giới hạn nên dừng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 d true / true\nq2 d wait / wait\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the retry condition before counting attempts. The application policy below permits one retry for a temporary server error.</li><li>The first attempt is below the limit. A second failure reaches the limit and stops the loop.</li><li>The operation stays pending locally. Sending again immediately would not restore connectivity.</li><li>Change the first input to check your prediction. The first response is 403. The retry policy rejects it. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.</li></ol><p>Can the first failure be retried?</p><pre><code>const status=503,attempt=1;\nstatus===503 &amp;&amp; attempt&lt;2</code></pre><p>A key based on the attempt changes precisely when the service needs to recognize the duplicate.</p><p>Generate a new key for a genuinely new order, even if its contents match.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem điều kiện thử lại trước khi đếm lượt. Quy tắc ứng dụng dưới đây cho thử thêm một lần khi lỗi máy chủ tạm thời.</li><li>Lượt đầu dưới giới hạn. Lỗi thứ hai đạt giới hạn nên dừng.</li><li>Thao tác chờ cục bộ. Gửi ngay lần nữa không khôi phục được kết nối.</li><li>Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Phản hồi đầu là 403. Quy tắc từ chối thử lại. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác.</li></ol><p>Lỗi đầu có thể thử lại không?</p><pre><code>const status=503,attempt=1;\nstatus===503 &amp;&amp; attempt&lt;2</code></pre><p>Khóa theo số lượt đổi đúng lúc dịch vụ cần nhận ra yêu cầu trùng.</p><p>Bạn tạo khóa mới cho đơn mới thật sự dù nội dung trùng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const status=503,attempt=1;\nstatus===503 &amp;&amp; attempt&lt;2</code></pre><p>Can the first failure be retried? / Lỗi đầu có thể thử lại không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "503 / 503"
+              },
+              {
+                "ma": "b",
+                "noiDung": "2 / 2"
+              },
+              {
+                "ma": "c",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "d",
+                "noiDung": "true / true"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The first attempt is below the limit. A second failure reaches the limit and stops the loop. / Lượt đầu dưới giới hạn. Lỗi thứ hai đạt giới hạn nên dừng.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const online=false;\nonline?'send':'wait'</code></pre><p>What happens while offline? / Khi mất mạng thì sao?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "error / error"
+              },
+              {
+                "ma": "b",
+                "noiDung": "send / send"
+              },
+              {
+                "ma": "c",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "d",
+                "noiDung": "wait / wait"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The operation stays pending locally. Sending again immediately would not restore connectivity. / Thao tác chờ cục bộ. Gửi ngay lần nữa không khôi phục được kết nối.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A key based on the attempt changes precisely when the service needs to recognize the duplicate.|||Khóa theo số lượt đổi đúng lúc dịch vụ cần nhận ra yêu cầu trùng."
+        },
+        {
+          "loi": "Change the first input to check your prediction. The first response is 403. The retry policy rejects it. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Phản hồi đầu là 403. Quy tắc từ chối thử lại. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Retry a timed-out order without changing its key",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 22,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Local lab",
+        "requirements"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "requirements",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Retry a timed-out order without changing its key</b> · Local lab</p><h4>Situation</h4>\n<p>The store wants a retry after timeout. Asked about duplicate orders, the backend team confirms it deduplicates by the operation key.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/lib/order.js</code> Supplies the rules or test data used by the screen.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Send the same key on the first attempt and one retry.</li><li>Stop on a second timeout or a different failure.</li></ol>\n<h4>Example action and result</h4>\n<p>The first call times out and the second succeeds. Two calls use key A7 and the page confirms once.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Thử lại đơn hết thời gian mà giữ nguyên khóa</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Cửa hàng cần thử lại sau khi hết giờ. Khi được hỏi về đơn trùng, nhóm máy chủ xác nhận họ loại trùng theo khóa thao tác.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/lib/order.js</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Gửi cùng khóa ở lượt đầu và một lượt thử lại.</li><li>Dừng khi hết giờ lần hai hoặc gặp lỗi khác.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Lượt đầu hết giờ và lượt sau thành công. Hai lượt dùng khóa A7 và trang xác nhận một lần.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The first call times out and the second succeeds.|||Lượt đầu hết giờ và lượt sau thành công.",
+      "outputSpec": "Two calls use key A7 and the page confirms once.|||Hai lượt dùng khóa A7 và trang xác nhận một lần.",
+      "constraints": "Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The first call times out and the second succeeds.|||Lượt đầu hết giờ và lượt sau thành công.",
+          "output": "Two calls use key A7 and the page confirms once.|||Hai lượt dùng khóa A7 và trang xác nhận một lần.",
+          "explanation": "A second call with A7 lets the service recognize the same operation. The policy stops after that call even if it also times out.|||Lượt hai với A7 giúp dịch vụ nhận ra cùng thao tác. Quy tắc dừng sau lượt ấy dù lại hết giờ."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the key passed to send. It belongs to the logical order and should outlive an individual attempt.|||Bạn xem khóa truyền cho send. Khóa thuộc đơn hàng và phải tồn tại qua từng lượt gửi.",
+        "The first call receives A7. A timeout leaves the server outcome unknown, so retrying with a fresh key risks creating a duplicate.|||Lượt đầu nhận A7. Hết giờ khiến kết quả phía máy chủ chưa rõ nên thử với khóa mới có thể tạo đơn trùng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {order} from './lib/order.js';\n\nexport default function App({send}){\n  const [result,set]=React.useState('Chờ');\n  async function submit(){\n    set('Đang gửi');\n    try{set(await order(send,'A7'));}catch{set('Lỗi');}\n  }\n  return <main><button disabled={result==='Đang gửi'} onClick={submit}>Gửi</button>\n    <p role=\"status\">{result}</p></main>;\n}\n"
+        },
+        {
+          "name": "src/lib/order.js",
+          "language": "javascript",
+          "code": "export async function order(send,key){\n  for(let attempt=1;attempt<=2;attempt++){\n    try{return await send(key+attempt);}\n    catch(error){\n      if(error.name!=='TimeoutError'||attempt===2) throw error;\n    }\n  }\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {order} from './lib/order.js';\nconst timeout=()=>Object.assign(new Error('timeout'),{name:'TimeoutError'});\ntest('retry once',async()=>{\n  const keys=[];\n  render(<App send={async key=>{\n    keys.push(key);\n    if(keys.length===1) throw timeout();\n    return 'Đã nhận';\n  }} />);\n  await user().click(button('Gửi'));\n  expect(await screen.findByText('Đã nhận')).toBeTruthy();\n  expect(keys).toEqual(['A7','A7']);\n});\ntest.each([['TimeoutError',2],['AbortError',1]])('stop on %s',async(name,count)=>{\n  let calls=0;\n  await expect(order(async()=>{calls++; throw Object.assign(new Error(),{name});},'A7')).rejects.toThrow();\n  expect(calls).toBe(count);\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {order} from './lib/order.js';\n\nexport default function App({send}){\n  const [result,set]=React.useState('Chờ');\n  async function submit(){\n    set('Đang gửi');\n    try{set(await order(send,'A7'));}catch{set('Lỗi');}\n  }\n  return <main><button disabled={result==='Đang gửi'} onClick={submit}>Gửi</button>\n    <p role=\"status\">{result}</p></main>;\n}\n"
+        },
+        {
+          "name": "src/lib/order.js",
+          "language": "javascript",
+          "code": "export async function order(send,key){\n  for(let attempt=1;attempt<=2;attempt++){\n    try{return await send(key);}\n    catch(error){\n      if(error.name!=='TimeoutError'||attempt===2) throw error;\n    }\n  }\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {order} from './lib/order.js';\nconst timeout=()=>Object.assign(new Error('timeout'),{name:'TimeoutError'});\ntest('retry once',async()=>{\n  const keys=[];\n  render(<App send={async key=>{\n    keys.push(key);\n    if(keys.length===1) throw timeout();\n    return 'Đã nhận';\n  }} />);\n  await user().click(button('Gửi'));\n  expect(await screen.findByText('Đã nhận')).toBeTruthy();\n  expect(keys).toEqual(['A7','A7']);\n});\ntest.each([['TimeoutError',2],['AbortError',1]])('stop on %s',async(name,count)=>{\n  let calls=0;\n  await expect(order(async()=>{calls++; throw Object.assign(new Error(),{name});},'A7')).rejects.toThrow();\n  expect(calls).toBe(count);\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the key passed to send. It belongs to the logical order and should outlive an individual attempt.</li><li>The first call receives A7. A timeout leaves the server outcome unknown, so retrying with a fresh key risks creating a duplicate.</li><li>The server may have completed the first write before the timeout. A client-side retry limit alone cannot prevent a duplicate if the service ignores the key.</li><li>A second call with A7 lets the service recognize the same operation. The policy stops after that call even if it also times out.</li><li>Keep key outside the loop and limit retries to timeout errors. The local fixture supplies each outcome directly.</li></ol><p>The order key is a parameter of the whole operation. Both loop iterations send the same value, while attempt only controls when to stop.</p><pre><code>export async function order(send,key){\n  for(let attempt=1;attempt&lt;=2;attempt++){\n    try{return await send(key);}\n    catch(error){\n      if(error.name!=='TimeoutError'||attempt===2) throw error;\n    }\n  }\n}</code></pre><p>Appending the attempt number passes the success message check but fails the captured key comparison.</p><p>For a service without deduplication, query the order status before offering another submission.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem khóa truyền cho send. Khóa thuộc đơn hàng và phải tồn tại qua từng lượt gửi.</li><li>Lượt đầu nhận A7. Hết giờ khiến kết quả phía máy chủ chưa rõ nên thử với khóa mới có thể tạo đơn trùng.</li><li>Máy chủ có thể ghi xong trước khi hết giờ. Chỉ giới hạn lượt thử ở khách không ngăn được đơn trùng nếu dịch vụ bỏ qua khóa.</li><li>Lượt hai với A7 giúp dịch vụ nhận ra cùng thao tác. Quy tắc dừng sau lượt ấy dù lại hết giờ.</li><li>Bạn giữ khóa ngoài vòng lặp và chỉ thử lại lỗi hết giờ. Dữ liệu thử cấp trực tiếp từng kết quả.</li></ol><p>Khóa đơn là tham số của toàn thao tác. Cả hai lượt lặp gửi cùng giá trị, còn attempt chỉ quyết định lúc dừng.</p><pre><code>export async function order(send,key){\n  for(let attempt=1;attempt&lt;=2;attempt++){\n    try{return await send(key);}\n    catch(error){\n      if(error.name!=='TimeoutError'||attempt===2) throw error;\n    }\n  }\n}</code></pre><p>Nối số lượt qua kiểm thông báo thành công nhưng trượt so khóa đã ghi.</p><p>Với dịch vụ chưa loại trùng, bạn tra trạng thái đơn trước khi cho gửi lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Appending the attempt number passes the success message check but fails the captured key comparison.|||Nối số lượt qua kiểm thông báo thành công nhưng trượt so khóa đã ghi."
+        },
+        {
+          "loi": "Keep key outside the loop and limit retries to timeout errors. The local fixture supplies each outcome directly.|||Bạn giữ khóa ngoài vòng lặp và chỉ thử lại lỗi hết giờ. Dữ liệu thử cấp trực tiếp từng kết quả."
+        }
+      ]
+    }
+  ]
+}

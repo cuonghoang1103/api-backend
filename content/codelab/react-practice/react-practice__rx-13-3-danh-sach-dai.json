@@ -1,0 +1,337 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-13-3-danh-sach-dai",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-13-3-danh-sach-dai"
+  },
+  "exercises": [
+    {
+      "title": "Find the first visible row",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Find the first visible row</b> · Warm-up</p><h4>Situation</h4>\n<p>A list scrolls by 65 pixels. The renderer skips a partially visible row.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Return the zero-based index for a row height of twenty.</li></ol>\n<h4>Example action and result</h4>\n<p>The user enters 65 in Vị trí. The paragraph changes from 0 to 3.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Tìm dòng đầu đang thấy</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Danh sách cuộn 65 pixel. Màn hình bỏ qua dòng đang hiện một phần.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Trả chỉ số từ 0 với chiều cao dòng là 20.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng nhập 65 vào ô “Vị trí”. Dòng chữ đổi từ 0 sang 3.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The user enters 65 in Vị trí.|||Người dùng nhập 65 vào ô “Vị trí”.",
+      "outputSpec": "The paragraph changes from 0 to 3.|||Dòng chữ đổi từ 0 sang 3.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The user enters 65 in Vị trí.|||Người dùng nhập 65 vào ô “Vị trí”.",
+          "output": "The paragraph changes from 0 to 3.|||Dòng chữ đổi từ 0 sang 3.",
+          "explanation": "Start with offset set to 0. The first calculation gives 0. When the user edits Vị trí, onChange reads the new text and converts it to a number.|||Ban đầu offset bằng 0 nên phép tính đầu cho 0. Khi người dùng sửa ô “Vị trí”, onChange đọc chữ mới rồi đổi sang số."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 0 is what the paragraph reads, so check whether changing offset can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 0, nên hãy xem đổi offset có ảnh hưởng tới biểu thức ấy không.",
+        "A partial row still occupies the top of the viewport. Dividing by height tells you how many complete rows have passed.|||Dòng hiện một phần vẫn nằm trên đầu khung. Chia cho chiều cao cho biết bao nhiêu dòng đã qua hẳn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [offset, setValue] = React.useState(0);\n  const result = 0;\n  return <main>\n    <label>Vị trí<input value={offset} onChange={e=>setValue(Number(e.target.value))} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [offset, setValue] = React.useState(0);\n  const result = Math.floor(offset/20);\n  return <main>\n    <label>Vị trí<input value={offset} onChange={e=>setValue(Number(e.target.value))} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start at result. The initial expression 0 is what the paragraph reads, so check whether changing offset can affect that expression.</li><li>A partial row still occupies the top of the viewport. Dividing by height tells you how many complete rows have passed.</li><li>Start with offset set to 0. The first calculation gives 0. When the user edits Vị trí, onChange reads the new text and converts it to a number.</li><li>When React calls App again, it reads 65 from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives 3.</li></ol><p>The handler writes only offset. Put the calculation in App so it also works before anyone clicks. The paragraph reads result on each render without a second state variable. You can therefore change the input without synchronizing two values.</p><pre><code>export default function App() {\n  const [offset, setValue] = React.useState(0);\n  const result = Math.floor(offset/20);\n  return &lt;main&gt;\n    &lt;label&gt;Vị trí&lt;input value={offset} onChange={e=&gt;setValue(Number(e.target.value))} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Rounding up skips the row that contains pixel 65.</p><p>Use measured positions if rows can have different heights.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem result trước. Đoạn văn đang đọc biểu thức 0, nên hãy xem đổi offset có ảnh hưởng tới biểu thức ấy không.</li><li>Dòng hiện một phần vẫn nằm trên đầu khung. Chia cho chiều cao cho biết bao nhiêu dòng đã qua hẳn.</li><li>Ban đầu offset bằng 0 nên phép tính đầu cho 0. Khi người dùng sửa ô “Vị trí”, onChange đọc chữ mới rồi đổi sang số.</li><li>Khi React gọi lại App, hàm đọc 65 từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho 3.</li></ol><p>Hàm xử lý chỉ ghi offset. Bạn đặt phép tính trong App để phép tính chạy cả trước khi khách bấm. Đoạn văn đọc result mỗi lần render mà không cần state thứ hai. Bạn đổi đầu vào mà không phải đồng bộ hai giá trị.</p><pre><code>export default function App() {\n  const [offset, setValue] = React.useState(0);\n  const result = Math.floor(offset/20);\n  return &lt;main&gt;\n    &lt;label&gt;Vị trí&lt;input value={offset} onChange={e=&gt;setValue(Number(e.target.value))} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Làm tròn lên bỏ qua dòng chứa pixel 65.</p><p>Bạn dùng vị trí đo được nếu các dòng có chiều cao khác nhau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "0",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p 0",
+              "vi": "Chữ p 0"
+            }
+          },
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "3",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "65"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type 65 input → Text p 3",
+              "vi": "Gõ 65 input → Chữ p 3"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Rounding up skips the row that contains pixel 65.|||Làm tròn lên bỏ qua dòng chứa pixel 65."
+        },
+        {
+          "loi": "When React calls App again, it reads 65 from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives 3.|||Khi React gọi lại App, hàm đọc 65 từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho 3."
+        }
+      ]
+    },
+    {
+      "title": "Visible ranges and overscan",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Visible ranges and overscan</b> · Code reading</p><h4>Situation</h4>\n<p>A list scrolls by 65 pixels. The renderer skips a partially visible row.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The window starts at 2 and stops before 5. Three rows are included.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Đọc vùng nhìn thấy và dòng đệm</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Danh sách cuộn 65 pixel. Màn hình bỏ qua dòng đang hiện một phần.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Cửa sổ bắt đầu ở 2 và dừng trước 5. Có ba dòng.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "The window starts at 2 and stops before 5.|||Cửa sổ bắt đầu ở 2 và dừng trước 5.",
+      "outputSpec": "Three rows are included.|||Có ba dòng.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "The window starts at 2 and stops before 5.|||Cửa sổ bắt đầu ở 2 và dừng trước 5.",
+          "output": "Three rows are included.|||Có ba dòng.",
+          "explanation": "Padding would cross the start of the list. Clamping prevents a negative index from selecting rows at the end.|||Phần đệm vượt đầu danh sách. Giới hạn tránh chỉ số âm chọn nhầm dòng cuối."
+        }
+      ],
+      "hintsJson": [
+        "Check the first index and exclusive end. A virtual list renders a window and may include extra rows on both sides.|||Bạn xem chỉ số đầu và điểm cuối không tính. Danh sách ảo render một cửa sổ và có thể thêm dòng đệm hai phía.",
+        "The end is excluded. The visible indexes are three through six.|||Điểm cuối bị loại. Chỉ số hiện từ 3 đến 6."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 b 4 / 4\nq2 d 0 / 0\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Check the first index and exclusive end. A virtual list renders a window and may include extra rows on both sides.</li><li>The end is excluded. The visible indexes are three through six.</li><li>Padding would cross the start of the list. Clamping prevents a negative index from selecting rows at the end.</li><li>Change the first input to check your prediction. The window starts at 2 and stops before 5. Three rows are included. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.</li></ol><p>How many rows does this window contain?</p><pre><code>const start=3,end=7;\nend-start</code></pre><p>Rounding up skips the row that contains pixel 65.</p><p>For a short list, render the whole array. A window is useful when the work of mounting every item outweighs the extra calculations needed to track the visible range.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem chỉ số đầu và điểm cuối không tính. Danh sách ảo render một cửa sổ và có thể thêm dòng đệm hai phía.</li><li>Điểm cuối bị loại. Chỉ số hiện từ 3 đến 6.</li><li>Phần đệm vượt đầu danh sách. Giới hạn tránh chỉ số âm chọn nhầm dòng cuối.</li><li>Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Cửa sổ bắt đầu ở 2 và dừng trước 5. Có ba dòng. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác.</li></ol><p>Cửa sổ có bao nhiêu dòng?</p><pre><code>const start=3,end=7;\nend-start</code></pre><p>Làm tròn lên bỏ qua dòng chứa pixel 65.</p><p>Với danh sách ngắn, bạn render cả mảng. Cửa sổ hữu ích khi công gắn mọi mục lớn hơn phần tính toán để theo dõi vùng đang thấy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const start=3,end=7;\nend-start</code></pre><p>How many rows does this window contain? / Cửa sổ có bao nhiêu dòng?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "3 / 3"
+              },
+              {
+                "ma": "b",
+                "noiDung": "4 / 4"
+              },
+              {
+                "ma": "c",
+                "noiDung": "7 / 7"
+              },
+              {
+                "ma": "d",
+                "noiDung": "5 / 5"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The end is excluded. The visible indexes are three through six. / Điểm cuối bị loại. Chỉ số hiện từ 3 đến 6.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const start=1,extra=3;\nMath.max(0,start-extra)</code></pre><p>Where does the padded window start? / Vùng có đệm bắt đầu ở đâu?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "3 / 3"
+              },
+              {
+                "ma": "b",
+                "noiDung": "-2 / -2"
+              },
+              {
+                "ma": "c",
+                "noiDung": "1 / 1"
+              },
+              {
+                "ma": "d",
+                "noiDung": "0 / 0"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Padding would cross the start of the list. Clamping prevents a negative index from selecting rows at the end. / Phần đệm vượt đầu danh sách. Giới hạn tránh chỉ số âm chọn nhầm dòng cuối.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Rounding up skips the row that contains pixel 65.|||Làm tròn lên bỏ qua dòng chứa pixel 65."
+        },
+        {
+          "loi": "Change the first input to check your prediction. The window starts at 2 and stops before 5. Three rows are included. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Cửa sổ bắt đầu ở 2 và dừng trước 5. Có ba dòng. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Render a moving window over 5,000 rows",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 19,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Render a moving window over 5,000 rows</b> · Local lab</p><h4>Situation</h4>\n<p>A warehouse tablet mounts every result. The team wants a fixed-height scrolling viewport with a small DOM.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/lib/window.js</code> Supplies the rules or test data used by the screen.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Show at most six rows of height 20 in a 100 pixel viewport.</li><li>Keep the full scroll height and show the last item at the end.</li></ol>\n<h4>Example action and result</h4>\n<p>The user scrolls to pixel 65. Row 4 is first and six rows are mounted.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Render cửa sổ di động trên 5.000 dòng</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Máy tính bảng ở kho gắn mọi kết quả. Nhóm cần khung cuộn cao cố định với DOM nhỏ.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/lib/window.js</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện tối đa sáu dòng cao 20 trong khung 100 pixel.</li><li>Giữ chiều cao cuộn và hiện mục cuối khi cuộn hết.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng cuộn tới pixel 65. Dòng 4 đứng đầu và có sáu dòng được gắn.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The user scrolls to pixel 65.|||Người dùng cuộn tới pixel 65.",
+      "outputSpec": "Row 4 is first and six rows are mounted.|||Dòng 4 đứng đầu và có sáu dòng được gắn.",
+      "constraints": "Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The user scrolls to pixel 65.|||Người dùng cuộn tới pixel 65.",
+          "output": "Row 4 is first and six rows are mounted.|||Dòng 4 đứng đầu và có sáu dòng được gắn.",
+          "explanation": "At 65 the first three rows are above the viewport. The next row starts at 60, which is five pixels above the visible top.|||Tại 65 ba dòng đầu ở trên khung. Dòng tiếp theo bắt đầu ở 60, cao hơn mép trên 5 pixel."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the starting index and spacer height. The list needs a small rendered window but a full scrollable area.|||Bạn xem chỉ số đầu và chiều cao vùng đệm. Danh sách cần cửa sổ nhỏ nhưng vùng cuộn đầy đủ.",
+        "At zero the list renders six items. The sixth covers the next partial row when the user scrolls a few pixels.|||Tại 0 danh sách render sáu mục. Mục thứ sáu bù dòng hiện một phần khi người dùng cuộn vài pixel."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {rows,windowAt} from './lib/window.js';\nexport default function App(){\n  const [top,set]=React.useState(0);\n  const visible=windowAt(top);\n  return <section aria-label=\"Kho\" style={{height:100,overflowY:'auto'}}\n    onScroll={e=>set(e.currentTarget.scrollTop)}>\n    <div role=\"list\" style={{height:rows.length*20,position:'relative'}}>\n      {visible.map(id=><div key={id} role=\"listitem\"\n        style={{height:20,position:'absolute',top:(id-1)*20}}>Dòng {id}</div>)}\n    </div>\n  </section>;\n}\n"
+        },
+        {
+          "name": "src/lib/window.js",
+          "language": "javascript",
+          "code": "export const rows=Array.from({length:5000},(_,i)=>i+1);\n\nexport function windowAt(top){\n  const first=Math.floor(top/20);\n  return rows;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {fireEvent} from '@testing-library/react';\ntest('scroll window',()=>{\n  render(<App />);\n  const view=screen.getByRole('region',{name:'Kho'});\n  expect(screen.getAllByRole('listitem')).toHaveLength(6);\n  expect(screen.getByRole('list').style.height).toBe('100000px');\n  fireEvent.scroll(view,{target:{scrollTop:65}});\n  expect(screen.getAllByRole('listitem')[0].textContent).toBe('Dòng 4');\n  fireEvent.scroll(view,{target:{scrollTop:99900}});\n  expect(screen.getByText('Dòng 5000')).toBeTruthy();\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {rows,windowAt} from './lib/window.js';\nexport default function App(){\n  const [top,set]=React.useState(0);\n  const visible=windowAt(top);\n  return <section aria-label=\"Kho\" style={{height:100,overflowY:'auto'}}\n    onScroll={e=>set(e.currentTarget.scrollTop)}>\n    <div role=\"list\" style={{height:rows.length*20,position:'relative'}}>\n      {visible.map(id=><div key={id} role=\"listitem\"\n        style={{height:20,position:'absolute',top:(id-1)*20}}>Dòng {id}</div>)}\n    </div>\n  </section>;\n}\n"
+        },
+        {
+          "name": "src/lib/window.js",
+          "language": "javascript",
+          "code": "export const rows=Array.from({length:5000},(_,i)=>i+1);\n\nexport function windowAt(top){\n  const first=Math.floor(top/20);\n  return rows.slice(first,first+6);\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {fireEvent} from '@testing-library/react';\ntest('scroll window',()=>{\n  render(<App />);\n  const view=screen.getByRole('region',{name:'Kho'});\n  expect(screen.getAllByRole('listitem')).toHaveLength(6);\n  expect(screen.getByRole('list').style.height).toBe('100000px');\n  fireEvent.scroll(view,{target:{scrollTop:65}});\n  expect(screen.getAllByRole('listitem')[0].textContent).toBe('Dòng 4');\n  fireEvent.scroll(view,{target:{scrollTop:99900}});\n  expect(screen.getByText('Dòng 5000')).toBeTruthy();\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the starting index and spacer height. The list needs a small rendered window but a full scrollable area.</li><li>At zero the list renders six items. The sixth covers the next partial row when the user scrolls a few pixels.</li><li>The top offset comes from the original row ID, so each new window keeps its place in the full list.</li><li>At 65 the first three rows are above the viewport. The next row starts at 60, which is five pixels above the visible top.</li><li>Slice from the first visible index and offset the rows inside a full-height container. The last slice can contain fewer rows.</li></ol><p>The slice limits the mounted nodes. The outer spacer still represents all records, so the browser can scroll to the last row.</p><pre><code>export const rows=Array.from({length:5000},(_,i)=&gt;i+1);\n\nexport function windowAt(top){\n  const first=Math.floor(top/20);\n  return rows.slice(first,first+6);\n}</code></pre><p>Always slicing the first six rows fails the scroll check. Removing the spacer would prevent normal scrolling in a browser.</p><p>Use a virtualization library for variable heights and keyboard navigation across unmounted items.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem chỉ số đầu và chiều cao vùng đệm. Danh sách cần cửa sổ nhỏ nhưng vùng cuộn đầy đủ.</li><li>Tại 0 danh sách render sáu mục. Mục thứ sáu bù dòng hiện một phần khi người dùng cuộn vài pixel.</li><li>Độ lệch lấy từ mã dòng gốc nên mỗi cửa sổ giữ vị trí trong danh sách đầy đủ.</li><li>Tại 65 ba dòng đầu ở trên khung. Dòng tiếp theo bắt đầu ở 60, cao hơn mép trên 5 pixel.</li><li>Bạn cắt từ chỉ số đầu đang thấy rồi đặt dòng trong khung cao đầy đủ. Lát cuối có thể ít dòng hơn.</li></ol><p>Phép cắt giới hạn số nút được gắn. Vùng đệm ngoài vẫn đại diện mọi hồ sơ nên trình duyệt có thể cuộn đến dòng cuối.</p><pre><code>export const rows=Array.from({length:5000},(_,i)=&gt;i+1);\n\nexport function windowAt(top){\n  const first=Math.floor(top/20);\n  return rows.slice(first,first+6);\n}</code></pre><p>Luôn cắt sáu dòng đầu trượt kiểm cuộn. Bỏ vùng đệm sẽ cản thao tác cuộn thật trên trình duyệt.</p><p>Bạn dùng thư viện ảo hóa khi chiều cao thay đổi và cần điều hướng bàn phím qua mục chưa gắn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Always slicing the first six rows fails the scroll check. Removing the spacer would prevent normal scrolling in a browser.|||Luôn cắt sáu dòng đầu trượt kiểm cuộn. Bỏ vùng đệm sẽ cản thao tác cuộn thật trên trình duyệt."
+        },
+        {
+          "loi": "Slice from the first visible index and offset the rows inside a full-height container. The last slice can contain fewer rows.|||Bạn cắt từ chỉ số đầu đang thấy rồi đặt dòng trong khung cao đầy đủ. Lát cuối có thể ít dòng hơn."
+        }
+      ]
+    }
+  ]
+}

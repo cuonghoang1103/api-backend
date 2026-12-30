@@ -1,0 +1,33 @@
+import {create} from './_bo.mjs';
+
+export default create('8-4-a11y','4 7 19','M',[
+"Label the mute control~Đặt nhãn cho nút tắt tiếng",
+"A listener uses a screen reader. The audio control always announces the same action.~Người nghe dùng trình đọc màn hình. Nút âm thanh luôn đọc cùng một hành động.",
+"muted",
+[false,true],
+"muted ? 'Bật tiếng' : 'Tắt tiếng'",
+"'Tắt tiếng'",
+"muted ? 'Tắt tiếng' : 'Bật tiếng'",
+"Name the next action, first Tắt tiếng and then Bật tiếng.~Ghi hành động tiếp theo, đầu tiên là “Tắt tiếng” rồi “Bật tiếng”.",
+"The action is the opposite of the current sound state. Ask what the next activation should do before choosing the label.~Hành động ngược với trạng thái âm thanh hiện tại. Bạn hỏi lần bấm sau cần làm gì trước khi chọn nhãn.",
+"Reversing the labels fails at the first check. Keeping a fixed label fails after the toggle.~Đảo nhãn trượt ca đầu. Giữ nhãn cố định trượt sau khi đổi.",
+"Use a fixed name and aria-pressed for a toggle whose name stays the same.~Bạn dùng tên cố định và aria-pressed cho nút bật tắt có tên không đổi.",
+"Keyboard controls and accessible names~Đọc tên trợ năng và phím kích hoạt",
+"Look for the element type and the label source. A native button has keyboard activation and can take its name from visible text. These snippets model the markup.~Bạn xem loại phần tử và nguồn nhãn. Nút HTML có sẵn thao tác bàn phím và lấy tên từ chữ hiển thị. Hai đoạn mô phỏng HTML.",
+["const control={tag:'button',text:'Lưu'};\ncontrol.text","What name can a screen reader announce?~Trình đọc có thể đọc tên nào?","Lưu|button|text|none","The text supplies a name. The button role describes how to interact with the element.~Chữ cấp tên. Vai trò nút mô tả cách tương tác với phần tử."],
+["const keys=['Enter',' '];\nkeys.includes(' ')","Does Space activate a focused native button?~Phím cách có kích hoạt nút HTML đang có tiêu điểm không?","true|false|Enter|Tab","Space activates the button on release. Tab only moves focus to another control.~Phím cách kích hoạt nút khi nhả phím. Tab chỉ di chuyển tiêu điểm."],
+"e",
+"Open a help panel with the keyboard~Mở bảng trợ giúp bằng bàn phím",
+"A keyboard user tabs through a form. The help icon never receives focus.~Người dùng bàn phím nhấn Tab qua biểu mẫu. Biểu tượng trợ giúp không nhận tiêu điểm.",
+["Use a named button that opens and closes the panel.~Dùng nút có tên để mở và đóng bảng.","Expose the expanded state and keep the form unsent.~Công bố trạng thái mở và giữ form chưa gửi."],
+["The user tabs to the control and presses Space.~Người dùng nhấn Tab đến nút rồi nhấn phím cách.","The hint appears and the button reports true.~Gợi ý hiện ra và nút báo true."],
+"Look at the clickable element first. Its HTML type determines whether the browser offers keyboard behavior.~Bạn xem phần tử nhận bấm trước. Loại HTML quyết định trình duyệt có hỗ trợ bàn phím không.",
+"Initially open is false and the hint is absent. A div with a click handler has no built-in keyboard activation.~Ban đầu open là false và chưa có gợi ý. Div có hàm bấm vẫn thiếu thao tác bàn phím mặc định.",
+"A native button handles Space and Enter. Its handler flips open, so the next render adds the hint and sets aria-expanded to true.~Nút HTML xử lý phím cách và Enter. Hàm bấm đảo open nên lượt render sau thêm gợi ý và đặt aria-expanded thành true.",
+"Set type to button inside the form. The default submit behavior would interrupt the editing flow.~Bạn đặt type là button trong form. Hành vi gửi mặc định sẽ làm gián đoạn việc nhập.",
+"Adding a role to div still fails the focus check. Omitting type fails the submit count.~Thêm role vào div vẫn trượt kiểm tiêu điểm. Bỏ type trượt kiểm số lần gửi.",
+"Use details and summary for a disclosure that does not need controlled state.~Bạn dùng details và summary khi phần mở rộng không cần state điều khiển.",
+"import React from 'react';\nexport default function App({submit}){\n  const [open,set]=React.useState(false);\n  return <form onSubmit={e=>{e.preventDefault();submit();}}>\n    <button type=\"button\" aria-expanded={open} onClick={()=>set(!open)}>Giúp</button>\n    {open && <p>Điền mã đơn</p>}\n  </form>;\n}",
+"test('keyboard disclosure',async()=>{\n  let sent=0;\n  render(<App submit={()=>sent++} />);\n  const u=user();\n  await u.tab();\n  expect(document.activeElement).toBe(button('Giúp'));\n  await u.keyboard(' ');\n  expect(screen.getByText('Điền mã đơn')).toBeTruthy();\n  expect(button('Giúp').getAttribute('aria-expanded')).toBe('true');\n  await u.keyboard('{Enter}');\n  expect(screen.queryByText('Điền mã đơn')).toBeNull();\n  expect(sent).toBe(0);\n});",
+["<button type=\"button\" aria-expanded={open} onClick={()=>set(!open)}>Giúp</button>","<div onClick={()=>set(!open)}>Giúp</div>","<button aria-expanded={open} onClick={()=>set(!open)}>Giúp</button>"]
+]);

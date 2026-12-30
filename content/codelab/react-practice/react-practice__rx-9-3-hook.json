@@ -1,0 +1,337 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-9-3-hook",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-9-3-hook"
+  },
+  "exercises": [
+    {
+      "title": "Bound a reservation count",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Bound a reservation count</b> · Warm-up</p><h4>Situation</h4>\n<p>The ticket desk lets the count exceed capacity. The operator needs a preview of accepted seats.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Display at most five seats from the requested count.</li></ol>\n<h4>Example action and result</h4>\n<p>The user enters 7 in Số chỗ. The paragraph changes from 2 to 5.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Giới hạn số chỗ đặt</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Quầy vé cho phép vượt số chỗ. Nhân viên cần xem số chỗ được nhận.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện tối đa năm chỗ từ số chỗ yêu cầu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng nhập 7 vào ô “Số chỗ”. Dòng chữ đổi từ 2 sang 5.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The user enters 7 in Số chỗ.|||Người dùng nhập 7 vào ô “Số chỗ”.",
+      "outputSpec": "The paragraph changes from 2 to 5.|||Dòng chữ đổi từ 2 sang 5.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The user enters 7 in Số chỗ.|||Người dùng nhập 7 vào ô “Số chỗ”.",
+          "output": "The paragraph changes from 2 to 5.|||Dòng chữ đổi từ 2 sang 5.",
+          "explanation": "Start with requested set to 2. The first calculation gives 2. When the user edits Số chỗ, onChange reads the new text and converts it to a number.|||Ban đầu requested bằng 2 nên phép tính đầu cho 2. Khi người dùng sửa ô “Số chỗ”, onChange đọc chữ mới rồi đổi sang số."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression requested is what the paragraph reads, so check whether changing requested can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức requested, nên hãy xem đổi requested có ảnh hưởng tới biểu thức ấy không.",
+        "The smaller value is the accepted count. The hook can then use this rule without depending on a screen.|||Số nhỏ hơn là số được nhận. Hook có thể dùng quy tắc này độc lập với màn hình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [requested, setValue] = React.useState(2);\n  const result = requested;\n  return <main>\n    <label>Số chỗ<input value={requested} onChange={e=>setValue(Number(e.target.value))} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [requested, setValue] = React.useState(2);\n  const result = Math.min(requested,5);\n  return <main>\n    <label>Số chỗ<input value={requested} onChange={e=>setValue(Number(e.target.value))} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start at result. The initial expression requested is what the paragraph reads, so check whether changing requested can affect that expression.</li><li>The smaller value is the accepted count. The hook can then use this rule without depending on a screen.</li><li>Start with requested set to 2. The first calculation gives 2. When the user edits Số chỗ, onChange reads the new text and converts it to a number.</li><li>When React calls App again, it reads 7 from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives 5.</li></ol><p>The handler writes only requested. Put the calculation in App so it also works before anyone clicks. The paragraph reads result on each render without a second state variable. You can therefore change the input without synchronizing two values.</p><pre><code>export default function App() {\n  const [requested, setValue] = React.useState(2);\n  const result = Math.min(requested,5);\n  return &lt;main&gt;\n    &lt;label&gt;Số chỗ&lt;input value={requested} onChange={e=&gt;setValue(Number(e.target.value))} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Always showing five fails when only two seats are requested.</p><p>For a variable limit pass capacity as a hook argument and test it separately.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem result trước. Đoạn văn đang đọc biểu thức requested, nên hãy xem đổi requested có ảnh hưởng tới biểu thức ấy không.</li><li>Số nhỏ hơn là số được nhận. Hook có thể dùng quy tắc này độc lập với màn hình.</li><li>Ban đầu requested bằng 2 nên phép tính đầu cho 2. Khi người dùng sửa ô “Số chỗ”, onChange đọc chữ mới rồi đổi sang số.</li><li>Khi React gọi lại App, hàm đọc 7 từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho 5.</li></ol><p>Hàm xử lý chỉ ghi requested. Bạn đặt phép tính trong App để phép tính chạy cả trước khi khách bấm. Đoạn văn đọc result mỗi lần render mà không cần state thứ hai. Bạn đổi đầu vào mà không phải đồng bộ hai giá trị.</p><pre><code>export default function App() {\n  const [requested, setValue] = React.useState(2);\n  const result = Math.min(requested,5);\n  return &lt;main&gt;\n    &lt;label&gt;Số chỗ&lt;input value={requested} onChange={e=&gt;setValue(Number(e.target.value))} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Luôn hiện năm sẽ trượt khi khách chỉ yêu cầu hai chỗ.</p><p>Khi giới hạn thay đổi, bạn truyền sức chứa vào hook và kiểm riêng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "2",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p 2",
+              "vi": "Chữ p 2"
+            }
+          },
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "5",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "7"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type 7 input → Text p 5",
+              "vi": "Gõ 7 input → Chữ p 5"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Always showing five fails when only two seats are requested.|||Luôn hiện năm sẽ trượt khi khách chỉ yêu cầu hai chỗ."
+        },
+        {
+          "loi": "When React calls App again, it reads 7 from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives 5.|||Khi React gọi lại App, hàm đọc 7 từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho 5."
+        }
+      ]
+    },
+    {
+      "title": "Hook snapshots and rerenders",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Hook snapshots and rerenders</b> · Code reading</p><h4>Situation</h4>\n<p>The ticket desk lets the count exceed capacity. The operator needs a preview of accepted seats.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>Read result.current after updating the count to five. The current count is five.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Đọc giá trị hook qua các lần render</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Quầy vé cho phép vượt số chỗ. Nhân viên cần xem số chỗ được nhận.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Bạn đọc result.current sau khi cập nhật số đếm thành 5. Số hiện tại là 5.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "Read result.current after updating the count to five.|||Bạn đọc result.current sau khi cập nhật số đếm thành 5.",
+      "outputSpec": "The current count is five.|||Số hiện tại là 5.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "Read result.current after updating the count to five.|||Bạn đọc result.current sau khi cập nhật số đếm thành 5.",
+          "output": "The current count is five.|||Số hiện tại là 5.",
+          "explanation": "The initial count is one. Each functional update receives the previous result even if both updates run in the same batch.|||Ban đầu có 1. Mỗi hàm cập nhật nhận kết quả trước dù hai cập nhật chạy cùng đợt."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the reference saved before the update. React returns a snapshot of state on each render. These objects stand in for two snapshots.|||Bạn xem tham chiếu lưu trước cập nhật. React trả ảnh chụp state ở mỗi lượt render. Hai object đại diện hai ảnh chụp.",
+        "The old object still contains one. Reading the latest hook value requires a fresh access to result.current.|||Object cũ vẫn giữ 1. Muốn đọc giá trị hook mới nhất bạn phải truy cập result.current lần nữa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 c 1 / 1\nq2 c 3 / 3\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the reference saved before the update. React returns a snapshot of state on each render. These objects stand in for two snapshots.</li><li>The old object still contains one. Reading the latest hook value requires a fresh access to result.current.</li><li>The initial count is one. Each functional update receives the previous result even if both updates run in the same batch.</li><li>Change the first input to check your prediction. Read result.current after updating the count to five. The current count is five. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.</li></ol><p>What does the saved object contain?</p><pre><code>const result={current:{n:1}};\nconst before=result.current;\nresult.current={n:2};\nbefore.n</code></pre><p>Always showing five fails when only two seats are requested.</p><p>For a variable limit pass capacity as a hook argument and test it separately.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem tham chiếu lưu trước cập nhật. React trả ảnh chụp state ở mỗi lượt render. Hai object đại diện hai ảnh chụp.</li><li>Object cũ vẫn giữ 1. Muốn đọc giá trị hook mới nhất bạn phải truy cập result.current lần nữa.</li><li>Ban đầu có 1. Mỗi hàm cập nhật nhận kết quả trước dù hai cập nhật chạy cùng đợt.</li><li>Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Bạn đọc result.current sau khi cập nhật số đếm thành 5. Số hiện tại là 5. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác.</li></ol><p>Object đã lưu chứa số nào?</p><pre><code>const result={current:{n:1}};\nconst before=result.current;\nresult.current={n:2};\nbefore.n</code></pre><p>Luôn hiện năm sẽ trượt khi khách chỉ yêu cầu hai chỗ.</p><p>Khi giới hạn thay đổi, bạn truyền sức chứa vào hook và kiểm riêng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const result={current:{n:1}};\nconst before=result.current;\nresult.current={n:2};\nbefore.n</code></pre><p>What does the saved object contain? / Object đã lưu chứa số nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "0 / 0"
+              },
+              {
+                "ma": "b",
+                "noiDung": "2 / 2"
+              },
+              {
+                "ma": "c",
+                "noiDung": "1 / 1"
+              },
+              {
+                "ma": "d",
+                "noiDung": "undefined / undefined"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The old object still contains one. Reading the latest hook value requires a fresh access to result.current. / Object cũ vẫn giữ 1. Muốn đọc giá trị hook mới nhất bạn phải truy cập result.current lần nữa.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const counts=[1,2,3];\ncounts.at(-1)</code></pre><p>Which count follows two increments? / Sau hai lần tăng, số nào là mới nhất?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "4 / 4"
+              },
+              {
+                "ma": "b",
+                "noiDung": "2 / 2"
+              },
+              {
+                "ma": "c",
+                "noiDung": "3 / 3"
+              },
+              {
+                "ma": "d",
+                "noiDung": "1 / 1"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The initial count is one. Each functional update receives the previous result even if both updates run in the same batch. / Ban đầu có 1. Mỗi hàm cập nhật nhận kết quả trước dù hai cập nhật chạy cùng đợt.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Always showing five fails when only two seats are requested.|||Luôn hiện năm sẽ trượt khi khách chỉ yêu cầu hai chỗ."
+        },
+        {
+          "loi": "Change the first input to check your prediction. Read result.current after updating the count to five. The current count is five. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Bạn đọc result.current sau khi cập nhật số đếm thành 5. Số hiện tại là 5. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Check two hook updates in one act call",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 17,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Check two hook updates in one act call</b> · Local lab</p><h4>Situation</h4>\n<p>The desk reports one extra seat after two increments. A test with isolated clicks misses the failure.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n<p><code>check.mjs</code> Runs the normal and deliberately faulty versions.</p>\n\n<h4>What to do</h4>\n<ol><li>Write a renderHook test using one act call for both updates.</li><li>Read result.current again and run npm run check.</li></ol>\n<h4>Example action and result</h4>\n<p>The count starts at one and the user adds twice. The latest count is three.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Kiểm hai lượt cập nhật hook trong một lần act</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Quầy báo chỉ tăng một chỗ sau hai lần cộng. Test bấm riêng từng lần bỏ sót lỗi.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n<p><code>check.mjs</code> Chạy bản đúng và bản cố ý cài lỗi.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Viết test renderHook dùng một lần act cho cả hai cập nhật.</li><li>Đọc lại result.current rồi chạy npm run check.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Số ban đầu là 1 và người dùng thêm hai lần. Số mới nhất là 3.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The count starts at one and the user adds twice.|||Số ban đầu là 1 và người dùng thêm hai lần.",
+      "outputSpec": "The latest count is three.|||Số mới nhất là 3.",
+      "constraints": "Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The count starts at one and the user adds twice.|||Số ban đầu là 1 và người dùng thêm hai lần.",
+          "output": "The latest count is three.|||Số mới nhất là 3.",
+          "explanation": "The functional updater instead receives one and then two. React processes the queue before act returns to the test.|||Hàm cập nhật nhận lần lượt 1 rồi 2. React xử lý hàng đợi trước khi act trả quyền cho test."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the update function returned by useSeats. Two calls in the same event share a render snapshot.|||Bạn xem hàm cập nhật do useSeats trả về. Hai lời gọi trong cùng sự kiện dùng chung ảnh chụp render.",
+        "The hook starts with one. In the faulty version both calls request two because the closure still sees one.|||Hook bắt đầu với 1. Bản lỗi yêu cầu 2 cả hai lần vì hàm vẫn nhìn thấy 1."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"node check.mjs\",\n    \"test:normal\": \"vitest run --environment jsdom\",\n    \"check\": \"node check.mjs\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport function useSeats(){\n  const [count,set]=React.useState(1);\n  function add(){\n    if(process.env.MUTANT) set(count+1);\n    else set(n=>n+1);\n  }\n  return {count,add};\n}\nexport default function App(){\n  const {count,add}=useSeats();\n  return <button onClick={add}>{count}</button>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {renderHook} from '@testing-library/react';\nimport {useSeats} from './App.jsx';\ntest('batch',()=>{\n  const {result}=renderHook(useSeats);\n  act(()=>{\n    result.current.add();\n  });\n  expect(result.current.count).toBe(2);\n});\n"
+        },
+        {
+          "name": "check.mjs",
+          "language": "javascript",
+          "code": "import {spawnSync} from 'node:child_process';\nimport {strict as assert} from 'node:assert';\n\nfunction run(mutant){\n  const result=spawnSync(process.execPath,\n    ['node_modules/vitest/vitest.mjs','run','--environment','jsdom'],\n    {env:{...process.env,MUTANT:mutant},encoding:'utf8'});\n  if(result.error) throw result.error;\n  console.log(result.stdout);\n  console.error(result.stderr);\n  return result;\n}\nassert.equal(run('').status,0,'Expected the original to pass');\nconst mutant=run('1');\nassert.equal(mutant.status,1,'Expected the test to reject the mutant');\nassert.match(mutant.stderr+mutant.stdout,/AssertionError|TestingLibraryElementError/);\nconsole.log('Original passed and mutant failed');\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"node check.mjs\",\n    \"test:normal\": \"vitest run --environment jsdom\",\n    \"check\": \"node check.mjs\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport function useSeats(){\n  const [count,set]=React.useState(1);\n  function add(){\n    if(process.env.MUTANT) set(count+1);\n    else set(n=>n+1);\n  }\n  return {count,add};\n}\nexport default function App(){\n  const {count,add}=useSeats();\n  return <button onClick={add}>{count}</button>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {renderHook} from '@testing-library/react';\nimport {useSeats} from './App.jsx';\ntest('batch',()=>{\n  const {result}=renderHook(useSeats);\n  act(()=>{\n    result.current.add();\n    result.current.add();\n  });\n  expect(result.current.count).toBe(3);\n});\n"
+        },
+        {
+          "name": "check.mjs",
+          "language": "javascript",
+          "code": "import {spawnSync} from 'node:child_process';\nimport {strict as assert} from 'node:assert';\n\nfunction run(mutant){\n  const result=spawnSync(process.execPath,\n    ['node_modules/vitest/vitest.mjs','run','--environment','jsdom'],\n    {env:{...process.env,MUTANT:mutant},encoding:'utf8'});\n  if(result.error) throw result.error;\n  console.log(result.stdout);\n  console.error(result.stderr);\n  return result;\n}\nassert.equal(run('').status,0,'Expected the original to pass');\nconst mutant=run('1');\nassert.equal(mutant.status,1,'Expected the test to reject the mutant');\nassert.match(mutant.stderr+mutant.stdout,/AssertionError|TestingLibraryElementError/);\nconsole.log('Original passed and mutant failed');\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the update function returned by useSeats. Two calls in the same event share a render snapshot.</li><li>The hook starts with one. In the faulty version both calls request two because the closure still sees one.</li><li>A saved copy of result.current would still contain the initial count. The hook returns a different object when React renders it again.</li><li>The functional updater instead receives one and then two. React processes the queue before act returns to the test.</li><li>Call add twice inside act and read the latest count outside it. The next render supplies the new object.</li></ol><p>Read the two add calls inside the same act block. The assertion outside the block observes the render that follows both queued updates.</p><pre><code>import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name =&gt; screen.getByRole('button', {name});\nconst user = () =&gt; userEvent.setup();\nimport {renderHook} from '@testing-library/react';\nimport {useSeats} from './App.jsx';\ntest('batch',()=&gt;{\n  const {result}=renderHook(useSeats);\n  act(()=&gt;{\n    result.current.add();\n    result.current.add();\n  });\n  expect(result.current.count).toBe(3);\n});\n</code></pre><p>Separate act calls can hide stale state. The mutant run must reject that weak test.</p><p>Use the visible controls for an integration test when the hook is internal to a single screen.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem hàm cập nhật do useSeats trả về. Hai lời gọi trong cùng sự kiện dùng chung ảnh chụp render.</li><li>Hook bắt đầu với 1. Bản lỗi yêu cầu 2 cả hai lần vì hàm vẫn nhìn thấy 1.</li><li>Bản lưu result.current vẫn chứa số ban đầu. Hook trả object khác khi React render lại.</li><li>Hàm cập nhật nhận lần lượt 1 rồi 2. React xử lý hàng đợi trước khi act trả quyền cho test.</li><li>Bạn gọi add hai lần trong act và đọc số mới bên ngoài. Lượt render sau cấp object mới.</li></ol><p>Bạn xem hai lời gọi add trong cùng khối act. Dòng kiểm bên ngoài quan sát lượt render sau khi React xử lý cả hai cập nhật trong hàng đợi.</p><pre><code>import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name =&gt; screen.getByRole('button', {name});\nconst user = () =&gt; userEvent.setup();\nimport {renderHook} from '@testing-library/react';\nimport {useSeats} from './App.jsx';\ntest('batch',()=&gt;{\n  const {result}=renderHook(useSeats);\n  act(()=&gt;{\n    result.current.add();\n    result.current.add();\n  });\n  expect(result.current.count).toBe(3);\n});\n</code></pre><p>Hai lần act riêng có thể che state cũ. Lượt chạy bản cài lỗi phải phát hiện test yếu ấy.</p><p>Bạn dùng nút hiển thị để kiểm tích hợp khi hook chỉ dùng trong một màn hình.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Separate act calls can hide stale state. The mutant run must reject that weak test.|||Hai lần act riêng có thể che state cũ. Lượt chạy bản cài lỗi phải phát hiện test yếu ấy."
+        },
+        {
+          "loi": "Call add twice inside act and read the latest count outside it. The next render supplies the new object.|||Bạn gọi add hai lần trong act và đọc số mới bên ngoài. Lượt render sau cấp object mới."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-8-4-a11y",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-8-4-a11y"
+  },
+  "exercises": [
+    {
+      "title": "Label the mute control",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Label the mute control</b> · Warm-up</p><h4>Situation</h4>\n<p>A listener uses a screen reader. The audio control always announces the same action.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Name the next action, first Tắt tiếng and then Bật tiếng.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Tắt tiếng once. The paragraph changes from Tắt tiếng to Bật tiếng.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Đặt nhãn cho nút tắt tiếng</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Người nghe dùng trình đọc màn hình. Nút âm thanh luôn đọc cùng một hành động.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Ghi hành động tiếp theo, đầu tiên là “Tắt tiếng” rồi “Bật tiếng”.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Tắt tiếng” một lần. Dòng chữ đổi từ Tắt tiếng sang Bật tiếng.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The user clicks Tắt tiếng once.|||Người dùng bấm “Tắt tiếng” một lần.",
+      "outputSpec": "The paragraph changes from Tắt tiếng to Bật tiếng.|||Dòng chữ đổi từ Tắt tiếng sang Bật tiếng.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Tắt tiếng once.|||Người dùng bấm “Tắt tiếng” một lần.",
+          "output": "The paragraph changes from Tắt tiếng to Bật tiếng.|||Dòng chữ đổi từ Tắt tiếng sang Bật tiếng.",
+          "explanation": "On the first render muted is false. JavaScript evaluates the expression and React puts Tắt tiếng in the paragraph. Clicking Tắt tiếng asks React to store true.|||Lần render đầu, muted bằng false. JavaScript tính biểu thức rồi React đưa Tắt tiếng vào đoạn văn. Khi người dùng bấm “Tắt tiếng”, hàm xử lý yêu cầu React lưu true."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'Tắt tiếng' is what the paragraph reads, so check whether changing muted can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Tắt tiếng', nên hãy xem đổi muted có ảnh hưởng tới biểu thức ấy không.",
+        "The action is the opposite of the current sound state. Ask what the next activation should do before choosing the label.|||Hành động ngược với trạng thái âm thanh hiện tại. Bạn hỏi lần bấm sau cần làm gì trước khi chọn nhãn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [muted, setValue] = React.useState(false);\n  const result = 'Tắt tiếng';\n  return <main>\n    <button onClick={() => setValue(true)}>Tắt tiếng</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [muted, setValue] = React.useState(false);\n  const result = muted ? 'Bật tiếng' : 'Tắt tiếng';\n  return <main>\n    <button onClick={() => setValue(true)}>Tắt tiếng</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start at result. The initial expression 'Tắt tiếng' is what the paragraph reads, so check whether changing muted can affect that expression.</li><li>The action is the opposite of the current sound state. Ask what the next activation should do before choosing the label.</li><li>On the first render muted is false. JavaScript evaluates the expression and React puts Tắt tiếng in the paragraph. Clicking Tắt tiếng asks React to store true.</li><li>When React calls App again, it reads true from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Bật tiếng.</li></ol><p>The handler writes only muted. Put the calculation in App so it also works before anyone clicks. The paragraph reads result on each render without a second state variable. You can therefore change the input without synchronizing two values.</p><pre><code>export default function App() {\n  const [muted, setValue] = React.useState(false);\n  const result = muted ? 'Bật tiếng' : 'Tắt tiếng';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(true)}&gt;Tắt tiếng&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Reversing the labels fails at the first check. Keeping a fixed label fails after the toggle.</p><p>Use a fixed name and aria-pressed for a toggle whose name stays the same.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Tắt tiếng', nên hãy xem đổi muted có ảnh hưởng tới biểu thức ấy không.</li><li>Hành động ngược với trạng thái âm thanh hiện tại. Bạn hỏi lần bấm sau cần làm gì trước khi chọn nhãn.</li><li>Lần render đầu, muted bằng false. JavaScript tính biểu thức rồi React đưa Tắt tiếng vào đoạn văn. Khi người dùng bấm “Tắt tiếng”, hàm xử lý yêu cầu React lưu true.</li><li>Khi React gọi lại App, hàm đọc true từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Bật tiếng.</li></ol><p>Hàm xử lý chỉ ghi muted. Bạn đặt phép tính trong App để phép tính chạy cả trước khi khách bấm. Đoạn văn đọc result mỗi lần render mà không cần state thứ hai. Bạn đổi đầu vào mà không phải đồng bộ hai giá trị.</p><pre><code>export default function App() {\n  const [muted, setValue] = React.useState(false);\n  const result = muted ? 'Bật tiếng' : 'Tắt tiếng';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(true)}&gt;Tắt tiếng&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Đảo nhãn trượt ca đầu. Giữ nhãn cố định trượt sau khi đổi.</p><p>Bạn dùng tên cố định và aria-pressed cho nút bật tắt có tên không đổi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Tắt tiếng",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Tắt tiếng",
+              "vi": "Chữ p Tắt tiếng"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Tắt tiếng",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Tắt tiếng",
+              "vi": "Chữ button Tắt tiếng"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Bật tiếng",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p Bật tiếng",
+              "vi": "Bấm button → Chữ p Bật tiếng"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reversing the labels fails at the first check. Keeping a fixed label fails after the toggle.|||Đảo nhãn trượt ca đầu. Giữ nhãn cố định trượt sau khi đổi."
+        },
+        {
+          "loi": "When React calls App again, it reads true from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Bật tiếng.|||Khi React gọi lại App, hàm đọc true từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Bật tiếng."
+        }
+      ]
+    },
+    {
+      "title": "Keyboard controls and accessible names",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 7,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Keyboard controls and accessible names</b> · Code reading</p><h4>Situation</h4>\n<p>A listener uses a screen reader. The audio control always announces the same action.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>A native button contains the visible text Gửi. Its accessible name is Gửi.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Đọc tên trợ năng và phím kích hoạt</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Người nghe dùng trình đọc màn hình. Nút âm thanh luôn đọc cùng một hành động.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nút HTML chứa chữ “Gửi”. Tên trợ năng là “Gửi”.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "A native button contains the visible text Gửi.|||Nút HTML chứa chữ “Gửi”.",
+      "outputSpec": "Its accessible name is Gửi.|||Tên trợ năng là “Gửi”.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "A native button contains the visible text Gửi.|||Nút HTML chứa chữ “Gửi”.",
+          "output": "Its accessible name is Gửi.|||Tên trợ năng là “Gửi”.",
+          "explanation": "Space activates the button on release. Tab only moves focus to another control.|||Phím cách kích hoạt nút khi nhả phím. Tab chỉ di chuyển tiêu điểm."
+        }
+      ],
+      "hintsJson": [
+        "Look for the element type and the label source. A native button has keyboard activation and can take its name from visible text. These snippets model the markup.|||Bạn xem loại phần tử và nguồn nhãn. Nút HTML có sẵn thao tác bàn phím và lấy tên từ chữ hiển thị. Hai đoạn mô phỏng HTML.",
+        "The text supplies a name. The button role describes how to interact with the element.|||Chữ cấp tên. Vai trò nút mô tả cách tương tác với phần tử."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 b Lưu / Lưu\nq2 a true / true\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Look for the element type and the label source. A native button has keyboard activation and can take its name from visible text. These snippets model the markup.</li><li>The text supplies a name. The button role describes how to interact with the element.</li><li>Space activates the button on release. Tab only moves focus to another control.</li><li>Change the first input to check your prediction. A native button contains the visible text Gửi. Its accessible name is Gửi. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.</li></ol><p>What name can a screen reader announce?</p><pre><code>const control={tag:'button',text:'Lưu'};\ncontrol.text</code></pre><p>Reversing the labels fails at the first check. Keeping a fixed label fails after the toggle.</p><p>Use a fixed name and aria-pressed for a toggle whose name stays the same.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem loại phần tử và nguồn nhãn. Nút HTML có sẵn thao tác bàn phím và lấy tên từ chữ hiển thị. Hai đoạn mô phỏng HTML.</li><li>Chữ cấp tên. Vai trò nút mô tả cách tương tác với phần tử.</li><li>Phím cách kích hoạt nút khi nhả phím. Tab chỉ di chuyển tiêu điểm.</li><li>Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Nút HTML chứa chữ “Gửi”. Tên trợ năng là “Gửi”. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác.</li></ol><p>Trình đọc có thể đọc tên nào?</p><pre><code>const control={tag:'button',text:'Lưu'};\ncontrol.text</code></pre><p>Đảo nhãn trượt ca đầu. Giữ nhãn cố định trượt sau khi đổi.</p><p>Bạn dùng tên cố định và aria-pressed cho nút bật tắt có tên không đổi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const control={tag:'button',text:'Lưu'};\ncontrol.text</code></pre><p>What name can a screen reader announce? / Trình đọc có thể đọc tên nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "text / text"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Lưu / Lưu"
+              },
+              {
+                "ma": "c",
+                "noiDung": "none / none"
+              },
+              {
+                "ma": "d",
+                "noiDung": "button / button"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The text supplies a name. The button role describes how to interact with the element. / Chữ cấp tên. Vai trò nút mô tả cách tương tác với phần tử.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const keys=['Enter',' '];\nkeys.includes(' ')</code></pre><p>Does Space activate a focused native button? / Phím cách có kích hoạt nút HTML đang có tiêu điểm không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "true / true"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Enter / Enter"
+              },
+              {
+                "ma": "c",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Tab / Tab"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Space activates the button on release. Tab only moves focus to another control. / Phím cách kích hoạt nút khi nhả phím. Tab chỉ di chuyển tiêu điểm.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reversing the labels fails at the first check. Keeping a fixed label fails after the toggle.|||Đảo nhãn trượt ca đầu. Giữ nhãn cố định trượt sau khi đổi."
+        },
+        {
+          "loi": "Change the first input to check your prediction. A native button contains the visible text Gửi. Its accessible name is Gửi. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Nút HTML chứa chữ “Gửi”. Tên trợ năng là “Gửi”. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Open a help panel with the keyboard",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 19,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Open a help panel with the keyboard</b> · Local lab</p><h4>Situation</h4>\n<p>A keyboard user tabs through a form. The help icon never receives focus.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Use a named button that opens and closes the panel.</li><li>Expose the expanded state and keep the form unsent.</li></ol>\n<h4>Example action and result</h4>\n<p>The user tabs to the control and presses Space. The hint appears and the button reports true.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Mở bảng trợ giúp bằng bàn phím</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Người dùng bàn phím nhấn Tab qua biểu mẫu. Biểu tượng trợ giúp không nhận tiêu điểm.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Dùng nút có tên để mở và đóng bảng.</li><li>Công bố trạng thái mở và giữ form chưa gửi.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng nhấn Tab đến nút rồi nhấn phím cách. Gợi ý hiện ra và nút báo true.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The user tabs to the control and presses Space.|||Người dùng nhấn Tab đến nút rồi nhấn phím cách.",
+      "outputSpec": "The hint appears and the button reports true.|||Gợi ý hiện ra và nút báo true.",
+      "constraints": "Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The user tabs to the control and presses Space.|||Người dùng nhấn Tab đến nút rồi nhấn phím cách.",
+          "output": "The hint appears and the button reports true.|||Gợi ý hiện ra và nút báo true.",
+          "explanation": "A native button handles Space and Enter. Its handler flips open, so the next render adds the hint and sets aria-expanded to true.|||Nút HTML xử lý phím cách và Enter. Hàm bấm đảo open nên lượt render sau thêm gợi ý và đặt aria-expanded thành true."
+        }
+      ],
+      "hintsJson": [
+        "Look at the clickable element first. Its HTML type determines whether the browser offers keyboard behavior.|||Bạn xem phần tử nhận bấm trước. Loại HTML quyết định trình duyệt có hỗ trợ bàn phím không.",
+        "Initially open is false and the hint is absent. A div with a click handler has no built-in keyboard activation.|||Ban đầu open là false và chưa có gợi ý. Div có hàm bấm vẫn thiếu thao tác bàn phím mặc định."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App({submit}){\n  const [open,set]=React.useState(false);\n  return <form onSubmit={e=>{e.preventDefault();submit();}}>\n    <div onClick={()=>set(!open)}>Giúp</div>\n    {open && <p>Điền mã đơn</p>}\n  </form>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('keyboard disclosure',async()=>{\n  let sent=0;\n  render(<App submit={()=>sent++} />);\n  const u=user();\n  await u.tab();\n  expect(document.activeElement).toBe(button('Giúp'));\n  await u.keyboard(' ');\n  expect(screen.getByText('Điền mã đơn')).toBeTruthy();\n  expect(button('Giúp').getAttribute('aria-expanded')).toBe('true');\n  await u.keyboard('{Enter}');\n  expect(screen.queryByText('Điền mã đơn')).toBeNull();\n  expect(sent).toBe(0);\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App({submit}){\n  const [open,set]=React.useState(false);\n  return <form onSubmit={e=>{e.preventDefault();submit();}}>\n    <button type=\"button\" aria-expanded={open} onClick={()=>set(!open)}>Giúp</button>\n    {open && <p>Điền mã đơn</p>}\n  </form>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('keyboard disclosure',async()=>{\n  let sent=0;\n  render(<App submit={()=>sent++} />);\n  const u=user();\n  await u.tab();\n  expect(document.activeElement).toBe(button('Giúp'));\n  await u.keyboard(' ');\n  expect(screen.getByText('Điền mã đơn')).toBeTruthy();\n  expect(button('Giúp').getAttribute('aria-expanded')).toBe('true');\n  await u.keyboard('{Enter}');\n  expect(screen.queryByText('Điền mã đơn')).toBeNull();\n  expect(sent).toBe(0);\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Look at the clickable element first. Its HTML type determines whether the browser offers keyboard behavior.</li><li>Initially open is false and the hint is absent. A div with a click handler has no built-in keyboard activation.</li><li>Check document.activeElement after Tab and before Space. That separates a focus problem from a broken activation handler when the panel fails to open.</li><li>A native button handles Space and Enter. Its handler flips open, so the next render adds the hint and sets aria-expanded to true.</li><li>Set type to button inside the form. The default submit behavior would interrupt the editing flow.</li></ol><p>The HTML button handles keyboard input. Its type keeps the activation local to the panel even though the button sits inside a form.</p><pre><code>import React from 'react';\nexport default function App({submit}){\n  const [open,set]=React.useState(false);\n  return &lt;form onSubmit={e=&gt;{e.preventDefault();submit();}}&gt;\n    &lt;button type=\"button\" aria-expanded={open} onClick={()=&gt;set(!open)}&gt;Giúp&lt;/button&gt;\n    {open &amp;&amp; &lt;p&gt;Điền mã đơn&lt;/p&gt;}\n  &lt;/form&gt;;\n}\n</code></pre><p>Adding a role to div still fails the focus check. Omitting type fails the submit count.</p><p>Use details and summary for a disclosure that does not need controlled state.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem phần tử nhận bấm trước. Loại HTML quyết định trình duyệt có hỗ trợ bàn phím không.</li><li>Ban đầu open là false và chưa có gợi ý. Div có hàm bấm vẫn thiếu thao tác bàn phím mặc định.</li><li>Bạn xem document.activeElement sau Tab và trước phím cách. Nhờ vậy bạn phân biệt lỗi tiêu điểm với lỗi hàm kích hoạt khi bảng không mở.</li><li>Nút HTML xử lý phím cách và Enter. Hàm bấm đảo open nên lượt render sau thêm gợi ý và đặt aria-expanded thành true.</li><li>Bạn đặt type là button trong form. Hành vi gửi mặc định sẽ làm gián đoạn việc nhập.</li></ol><p>Nút HTML xử lý bàn phím. Thuộc tính type giữ thao tác trong bảng dù nút nằm bên trong form.</p><pre><code>import React from 'react';\nexport default function App({submit}){\n  const [open,set]=React.useState(false);\n  return &lt;form onSubmit={e=&gt;{e.preventDefault();submit();}}&gt;\n    &lt;button type=\"button\" aria-expanded={open} onClick={()=&gt;set(!open)}&gt;Giúp&lt;/button&gt;\n    {open &amp;&amp; &lt;p&gt;Điền mã đơn&lt;/p&gt;}\n  &lt;/form&gt;;\n}\n</code></pre><p>Thêm role vào div vẫn trượt kiểm tiêu điểm. Bỏ type trượt kiểm số lần gửi.</p><p>Bạn dùng details và summary khi phần mở rộng không cần state điều khiển.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding a role to div still fails the focus check. Omitting type fails the submit count.|||Thêm role vào div vẫn trượt kiểm tiêu điểm. Bỏ type trượt kiểm số lần gửi."
+        },
+        {
+          "loi": "Set type to button inside the form. The default submit behavior would interrupt the editing flow.|||Bạn đặt type là button trong form. Hành vi gửi mặc định sẽ làm gián đoạn việc nhập."
+        }
+      ]
+    }
+  ]
+}

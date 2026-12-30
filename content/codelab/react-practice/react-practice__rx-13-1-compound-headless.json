@@ -1,0 +1,337 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-13-1-compound-headless",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-13-1-compound-headless"
+  },
+  "exercises": [
+    {
+      "title": "Choose a label for a disclosure trigger",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Choose a label for a disclosure trigger</b> · Warm-up</p><h4>Situation</h4>\n<p>A reusable panel keeps the same action label when expanded. Staff cannot tell how to close it.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show Mở rộng when closed and Thu gọn when open.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Mở once. The paragraph changes from Mở rộng to Thu gọn.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Chọn nhãn nút mở rộng</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Bảng dùng chung giữ nguyên nhãn khi mở. Nhân viên không biết cách đóng.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện “Mở rộng” khi đóng và “Thu gọn” khi mở.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Mở” một lần. Dòng chữ đổi từ Mở rộng sang Thu gọn.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The user clicks Mở once.|||Người dùng bấm “Mở” một lần.",
+      "outputSpec": "The paragraph changes from Mở rộng to Thu gọn.|||Dòng chữ đổi từ Mở rộng sang Thu gọn.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Mở once.|||Người dùng bấm “Mở” một lần.",
+          "output": "The paragraph changes from Mở rộng to Thu gọn.|||Dòng chữ đổi từ Mở rộng sang Thu gọn.",
+          "explanation": "On the first render open is false. JavaScript evaluates the expression and React puts Mở rộng in the paragraph. Clicking Mở asks React to store true.|||Lần render đầu, open bằng false. JavaScript tính biểu thức rồi React đưa Mở rộng vào đoạn văn. Khi người dùng bấm “Mở”, hàm xử lý yêu cầu React lưu true."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'Mở rộng' is what the paragraph reads, so check whether changing open can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Mở rộng', nên hãy xem đổi open có ảnh hưởng tới biểu thức ấy không.",
+        "The trigger and content need the same boolean. A shared owner lets both parts respond to a single change.|||Nút và nội dung cần cùng cờ đúng sai. Chỗ giữ chung giúp cả hai phần phản ứng với một thay đổi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [open, setValue] = React.useState(false);\n  const result = 'Mở rộng';\n  return <main>\n    <button onClick={() => setValue(true)}>Mở</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [open, setValue] = React.useState(false);\n  const result = open?'Thu gọn':'Mở rộng';\n  return <main>\n    <button onClick={() => setValue(true)}>Mở</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start at result. The initial expression 'Mở rộng' is what the paragraph reads, so check whether changing open can affect that expression.</li><li>The trigger and content need the same boolean. A shared owner lets both parts respond to a single change.</li><li>On the first render open is false. JavaScript evaluates the expression and React puts Mở rộng in the paragraph. Clicking Mở asks React to store true.</li><li>When React calls App again, it reads true from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Thu gọn.</li></ol><p>The handler writes only open. Put the calculation in App so it also works before anyone clicks. The paragraph reads result on each render without a second state variable. You can therefore change the input without synchronizing two values.</p><pre><code>export default function App() {\n  const [open, setValue] = React.useState(false);\n  const result = open?'Thu gọn':'Mở rộng';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(true)}&gt;Mở&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>A fixed action becomes misleading on the next render.</p><p>Use a fixed name and aria-expanded if the trigger label identifies a region.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Mở rộng', nên hãy xem đổi open có ảnh hưởng tới biểu thức ấy không.</li><li>Nút và nội dung cần cùng cờ đúng sai. Chỗ giữ chung giúp cả hai phần phản ứng với một thay đổi.</li><li>Lần render đầu, open bằng false. JavaScript tính biểu thức rồi React đưa Mở rộng vào đoạn văn. Khi người dùng bấm “Mở”, hàm xử lý yêu cầu React lưu true.</li><li>Khi React gọi lại App, hàm đọc true từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Thu gọn.</li></ol><p>Hàm xử lý chỉ ghi open. Bạn đặt phép tính trong App để phép tính chạy cả trước khi khách bấm. Đoạn văn đọc result mỗi lần render mà không cần state thứ hai. Bạn đổi đầu vào mà không phải đồng bộ hai giá trị.</p><pre><code>export default function App() {\n  const [open, setValue] = React.useState(false);\n  const result = open?'Thu gọn':'Mở rộng';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(true)}&gt;Mở&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Hành động cố định gây hiểu sai ở lượt render sau.</p><p>Bạn dùng tên cố định và aria-expanded nếu nhãn xác định một vùng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Mở rộng",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Mở rộng",
+              "vi": "Chữ p Mở rộng"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Mở",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Mở",
+              "vi": "Chữ button Mở"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Thu gọn",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p Thu gọn",
+              "vi": "Bấm button → Chữ p Thu gọn"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixed action becomes misleading on the next render.|||Hành động cố định gây hiểu sai ở lượt render sau."
+        },
+        {
+          "loi": "When React calls App again, it reads true from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Thu gọn.|||Khi React gọi lại App, hàm đọc true từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Thu gọn."
+        }
+      ]
+    },
+    {
+      "title": "Compound components and element choice",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Compound components and element choice</b> · Code reading</p><h4>Situation</h4>\n<p>A reusable panel keeps the same action label when expanded. Staff cannot tell how to close it.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The shared flag is false. The panel remains hidden.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Đọc component ghép và loại phần tử</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Bảng dùng chung giữ nguyên nhãn khi mở. Nhân viên không biết cách đóng.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Cờ dùng chung là false. Bảng vẫn ẩn.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "The shared flag is false.|||Cờ dùng chung là false.",
+      "outputSpec": "The panel remains hidden.|||Bảng vẫn ẩn.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "The shared flag is false.|||Cờ dùng chung là false.",
+          "output": "The panel remains hidden.|||Bảng vẫn ẩn.",
+          "explanation": "An anchor with href expresses navigation and supports native link interactions.|||Thẻ a có href thể hiện điều hướng và hỗ trợ thao tác liên kết gốc."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the shared owner and the semantic element. A compound component coordinates several children. A headless hook supplies behavior without choosing markup.|||Bạn xem nơi giữ chung và loại thẻ. Component ghép phối hợp nhiều con. Hook headless cấp hành vi mà không chọn HTML.",
+        "The content reads the same open flag as the trigger. It does not need a second setter.|||Nội dung đọc cùng cờ open với nút. Nó không cần hàm cập nhật thứ hai."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 b visible / visible\nq2 d a / a\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the shared owner and the semantic element. A compound component coordinates several children. A headless hook supplies behavior without choosing markup.</li><li>The content reads the same open flag as the trigger. It does not need a second setter.</li><li>An anchor with href expresses navigation and supports native link interactions.</li><li>Change the first input to check your prediction. The shared flag is false. The panel remains hidden. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.</li></ol><p>What should the panel do after the trigger updates shared state?</p><pre><code>const shared={open:false};\nshared.open=true;\nshared.open?'visible':'hidden'</code></pre><p>A fixed action becomes misleading on the next render.</p><p>Use a fixed name and aria-expanded if the trigger label identifies a region.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem nơi giữ chung và loại thẻ. Component ghép phối hợp nhiều con. Hook headless cấp hành vi mà không chọn HTML.</li><li>Nội dung đọc cùng cờ open với nút. Nó không cần hàm cập nhật thứ hai.</li><li>Thẻ a có href thể hiện điều hướng và hỗ trợ thao tác liên kết gốc.</li><li>Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Cờ dùng chung là false. Bảng vẫn ẩn. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác.</li></ol><p>Bảng làm gì khi nút đổi state chung?</p><pre><code>const shared={open:false};\nshared.open=true;\nshared.open?'visible':'hidden'</code></pre><p>Hành động cố định gây hiểu sai ở lượt render sau.</p><p>Bạn dùng tên cố định và aria-expanded nếu nhãn xác định một vùng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const shared={open:false};\nshared.open=true;\nshared.open?'visible':'hidden'</code></pre><p>What should the panel do after the trigger updates shared state? / Bảng làm gì khi nút đổi state chung?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "b",
+                "noiDung": "visible / visible"
+              },
+              {
+                "ma": "c",
+                "noiDung": "hidden / hidden"
+              },
+              {
+                "ma": "d",
+                "noiDung": "undefined / undefined"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The content reads the same open flag as the trigger. It does not need a second setter. / Nội dung đọc cùng cờ open với nút. Nó không cần hàm cập nhật thứ hai.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const props={as:'a',href:'/stock'};\nprops.as</code></pre><p>Which element receives the link destination? / Thẻ nào nhận đích liên kết?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "div / div"
+              },
+              {
+                "ma": "b",
+                "noiDung": "button / button"
+              },
+              {
+                "ma": "c",
+                "noiDung": "span / span"
+              },
+              {
+                "ma": "d",
+                "noiDung": "a / a"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>An anchor with href expresses navigation and supports native link interactions. / Thẻ a có href thể hiện điều hướng và hỗ trợ thao tác liên kết gốc.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixed action becomes misleading on the next render.|||Hành động cố định gây hiểu sai ở lượt render sau."
+        },
+        {
+          "loi": "Change the first input to check your prediction. The shared flag is false. The panel remains hidden. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Cờ dùng chung là false. Bảng vẫn ẩn. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Connect a panel and trigger through context",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 22,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Connect a panel and trigger through context</b> · Local lab</p><h4>Situation</h4>\n<p>A team splits a disclosure into two components. Clicking the trigger changes its label but the content stays hidden.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/components/Disclosure.jsx</code> Renders the controls and messages.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Share one open flag within each disclosure.</li><li>Keep two independent instances and expose aria-expanded.</li></ol>\n<h4>Example action and result</h4>\n<p>The user opens the first panel only. The second stays closed.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Nối bảng và nút qua context</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Nhóm tách khối mở rộng thành hai component. Bấm nút đổi nhãn nhưng nội dung vẫn ẩn.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/components/Disclosure.jsx</code> Hiện nút bấm và thông báo.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Dùng chung một cờ open trong từng khối.</li><li>Giữ hai phiên bản độc lập và công bố aria-expanded.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng chỉ mở bảng đầu. Bảng thứ hai vẫn đóng.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The user opens the first panel only.|||Người dùng chỉ mở bảng đầu.",
+      "outputSpec": "The second stays closed.|||Bảng thứ hai vẫn đóng.",
+      "constraints": "Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The user opens the first panel only.|||Người dùng chỉ mở bảng đầu.",
+          "output": "The second stays closed.|||Bảng thứ hai vẫn đóng.",
+          "explanation": "The first content now sees true. The second still reads false because it has a separate provider.|||Nội dung đầu giờ đọc true. Nội dung hai vẫn đọc false vì có provider riêng."
+        }
+      ],
+      "hintsJson": [
+        "Look at the Provider value. Both children must read the state owned by their own parent instance.|||Bạn xem giá trị Provider. Cả hai con cần đọc state thuộc phiên bản cha của chúng.",
+        "Both panels initially have open false. The trigger in the first panel calls its own toggle and updates that provider.|||Ban đầu cả hai bảng có open false. Nút bảng đầu gọi toggle của nó rồi cập nhật provider ấy."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Disclosure,Trigger,Content} from './components/Disclosure.jsx';\n\nexport default function App(){\n  return <main>\n    <Disclosure><Trigger>Kho</Trigger><Content>Hàng</Content></Disclosure>\n    <Disclosure><Trigger>Đơn</Trigger><Content>Ngày</Content></Disclosure>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Disclosure.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst Panel=React.createContext(null);\nfunction Disclosure({children}){\n  const [open,set]=React.useState(false);\n  return <Panel.Provider value={{open,toggle:()=>set(x=>!x)}}>{children}</Panel.Provider>;\n}\nfunction Trigger({children}){\n  const {open,toggle}=React.useContext(Panel);\n  return <button aria-expanded={open} onClick={toggle}>{children}</button>;\n}\nfunction Content({children}){\n  const {open}=React.useContext(Panel);\n  return null;\n}\n\nexport {Disclosure,Trigger,Content};\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('independent panels',async()=>{\n  render(<App />);\n  expect(screen.queryByText('Hàng')).toBeNull();\n  await user().click(button('Kho'));\n  expect(screen.getByText('Hàng')).toBeTruthy();\n  expect(screen.queryByText('Ngày')).toBeNull();\n  expect(button('Kho').getAttribute('aria-expanded')).toBe('true');\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Disclosure,Trigger,Content} from './components/Disclosure.jsx';\n\nexport default function App(){\n  return <main>\n    <Disclosure><Trigger>Kho</Trigger><Content>Hàng</Content></Disclosure>\n    <Disclosure><Trigger>Đơn</Trigger><Content>Ngày</Content></Disclosure>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Disclosure.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst Panel=React.createContext(null);\nfunction Disclosure({children}){\n  const [open,set]=React.useState(false);\n  return <Panel.Provider value={{open,toggle:()=>set(x=>!x)}}>{children}</Panel.Provider>;\n}\nfunction Trigger({children}){\n  const {open,toggle}=React.useContext(Panel);\n  return <button aria-expanded={open} onClick={toggle}>{children}</button>;\n}\nfunction Content({children}){\n  const {open}=React.useContext(Panel);\n  return open ? <p>{children}</p> : null;\n}\n\nexport {Disclosure,Trigger,Content};\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('independent panels',async()=>{\n  render(<App />);\n  expect(screen.queryByText('Hàng')).toBeNull();\n  await user().click(button('Kho'));\n  expect(screen.getByText('Hàng')).toBeTruthy();\n  expect(screen.queryByText('Ngày')).toBeNull();\n  expect(button('Kho').getAttribute('aria-expanded')).toBe('true');\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Look at the Provider value. Both children must read the state owned by their own parent instance.</li><li>Both panels initially have open false. The trigger in the first panel calls its own toggle and updates that provider.</li><li>The second provider creates a separate scope for the next card. When the first setter runs, React delivers the changed context value only to consumers within that scope.</li><li>The first content now sees true. The second still reads false because it has a separate provider.</li><li>Read open from context in Content. The trigger and content then render from the same source.</li></ol><p>Both Trigger and Content read the nearest Panel provider. The flag comes from the same instance even though the children render different elements.</p><pre><code>import React from 'react';\nconst Panel=React.createContext(null);\nfunction Disclosure({children}){\n  const [open,set]=React.useState(false);\n  return &lt;Panel.Provider value={{open,toggle:()=&gt;set(x=&gt;!x)}}&gt;{children}&lt;/Panel.Provider&gt;;\n}\nfunction Trigger({children}){\n  const {open,toggle}=React.useContext(Panel);\n  return &lt;button aria-expanded={open} onClick={toggle}&gt;{children}&lt;/button&gt;;\n}\nfunction Content({children}){\n  const {open}=React.useContext(Panel);\n  return open ? &lt;p&gt;{children}&lt;/p&gt; : null;\n}\n\nexport {Disclosure,Trigger,Content};</code></pre><p>Rendering children unconditionally fails the initial visibility check. A global flag would open both panels.</p><p>For a fixed two-part layout, plain props can be easier to follow than context because the owner can pass the flag and callback directly.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem giá trị Provider. Cả hai con cần đọc state thuộc phiên bản cha của chúng.</li><li>Ban đầu cả hai bảng có open false. Nút bảng đầu gọi toggle của nó rồi cập nhật provider ấy.</li><li>Provider thứ hai tạo phạm vi riêng cho thẻ tiếp theo. Khi hàm cập nhật đầu chạy, React chỉ cấp context mới cho nơi đọc trong phạm vi ấy.</li><li>Nội dung đầu giờ đọc true. Nội dung hai vẫn đọc false vì có provider riêng.</li><li>Bạn đọc open từ context trong Content. Nút và nội dung render từ cùng nguồn.</li></ol><p>Trigger và Content cùng đọc provider Panel gần nhất. Cờ đến từ cùng phiên bản dù hai con render các phần tử khác nhau.</p><pre><code>import React from 'react';\nconst Panel=React.createContext(null);\nfunction Disclosure({children}){\n  const [open,set]=React.useState(false);\n  return &lt;Panel.Provider value={{open,toggle:()=&gt;set(x=&gt;!x)}}&gt;{children}&lt;/Panel.Provider&gt;;\n}\nfunction Trigger({children}){\n  const {open,toggle}=React.useContext(Panel);\n  return &lt;button aria-expanded={open} onClick={toggle}&gt;{children}&lt;/button&gt;;\n}\nfunction Content({children}){\n  const {open}=React.useContext(Panel);\n  return open ? &lt;p&gt;{children}&lt;/p&gt; : null;\n}\n\nexport {Disclosure,Trigger,Content};</code></pre><p>Hiện con vô điều kiện trượt kiểm lúc đầu. Cờ toàn cục sẽ mở cả hai bảng.</p><p>Với layout hai phần cố định, prop thường có thể dễ theo dõi hơn context.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Rendering children unconditionally fails the initial visibility check. A global flag would open both panels.|||Hiện con vô điều kiện trượt kiểm lúc đầu. Cờ toàn cục sẽ mở cả hai bảng."
+        },
+        {
+          "loi": "Read open from context in Content. The trigger and content then render from the same source.|||Bạn đọc open từ context trong Content. Nút và nội dung render từ cùng nguồn."
+        }
+      ]
+    }
+  ]
+}

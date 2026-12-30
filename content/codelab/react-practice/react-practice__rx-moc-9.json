@@ -1,0 +1,128 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-moc-9",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-moc-9"
+  },
+  "exercises": [
+    {
+      "title": "Write a booking test that rejects a faulty confirmation",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 36,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Local lab",
+        "project"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "project",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Write a booking test that rejects a faulty confirmation</b> · Local lab</p><h4>Situation</h4>\n<p>The team has a passing test for the booking screen. A release still confirmed a slot that the server had rejected.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/lib/service.js</code> Supplies the rules or test data used by the screen.</p>\n<p><code>src/components/Result.jsx</code> Renders the controls and messages.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n<p><code>check.mjs</code> Runs the normal and deliberately faulty versions.</p>\n\n<h4>What to do</h4>\n<ol><li><b>Stage 1</b> · Exercise a rejected appointment with the supplied service.</li><li><b>Stage 2</b> · Check the alert and the absence of confirmation.</li><li><b>Stage 3</b> · Choose another slot and verify the final confirmation.</li><li><b>Stage 4</b> · Run npm run check and verify that the deliberately faulty version fails.</li></ol>\n<h4>Example action and result</h4>\n<p>A patient selects a taken slot and then an available one. The first attempt shows an alert and only the second shows confirmation.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Viết test đặt lịch bắt lỗi xác nhận sai</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Nhóm có test đạt cho màn hình đặt lịch. Một bản phát hành vẫn xác nhận giờ mà máy chủ đã từ chối.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/lib/service.js</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>src/components/Result.jsx</code> Hiện nút bấm và thông báo.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n<p><code>check.mjs</code> Chạy bản đúng và bản cố ý cài lỗi.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li><b>Chặng 1</b> · Thử lịch bị từ chối bằng dịch vụ có sẵn.</li><li><b>Chặng 2</b> · Kiểm cảnh báo và việc chưa có xác nhận.</li><li><b>Chặng 3</b> · Chọn giờ khác rồi kiểm xác nhận cuối.</li><li><b>Chặng 4</b> · Chạy npm run check và xác nhận bản cài lỗi bị phát hiện.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách chọn giờ đã hết rồi chọn giờ còn trống. Lượt đầu hiện cảnh báo và chỉ lượt hai có xác nhận.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "A patient selects a taken slot and then an available one.|||Khách chọn giờ đã hết rồi chọn giờ còn trống.",
+      "outputSpec": "The first attempt shows an alert and only the second shows confirmation.|||Lượt đầu hiện cảnh báo và chỉ lượt hai có xác nhận.",
+      "constraints": "Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "A patient selects a taken slot and then an available one.|||Khách chọn giờ đã hết rồi chọn giờ còn trống.",
+          "output": "The first attempt shows an alert and only the second shows confirmation.|||Lượt đầu hiện cảnh báo và chỉ lượt hai có xác nhận.",
+          "explanation": "The service returns 409. React renders an alert, so the test should look for that alert before trying another time.|||Dịch vụ trả 409. React hiện cảnh báo nên test cần tìm cảnh báo trước khi thử giờ khác."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the branch that maps 409 to the visible status. The faulty version skips this branch and announces success for every response.|||Bạn xem nhánh chuyển 409 thành trạng thái hiển thị. Bản lỗi bỏ qua nhánh này và báo thành công với mọi phản hồi.",
+        "Initially neither time is selected and the submit button is disabled. Selecting 09:00 makes it possible to send the first request.|||Ban đầu chưa chọn giờ và nút gửi bị khóa. Chọn 09:00 cho phép gửi lần đầu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"node check.mjs\",\n    \"test:normal\": \"vitest run --environment jsdom\",\n    \"check\": \"node check.mjs\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {book} from './lib/service.js';\nimport {Result} from './components/Result.jsx';\nexport default function App(){\n  const [slot,select]=React.useState('');\n  const [status,set]=React.useState(0);\n  function choose(time){\n    select(time);\n    set(0);\n  }\n  return <main>\n    {['09:00','11:00'].map(t=><button key={t} onClick={()=>choose(t)}>{t}</button>)}\n    <button disabled={!slot} onClick={()=>set(book(slot))}>Đặt</button>\n    <Result status={status} slot={slot} />\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/lib/service.js",
+          "language": "javascript",
+          "code": "export function book(slot){\n  if(process.env.MUTANT) return 200;\n  return slot==='09:00' ? 409 : 200;\n}\n"
+        },
+        {
+          "name": "src/components/Result.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport function Result({slot,status}){\n  if(status===409) return <p role=\"alert\">Hết giờ</p>;\n  if(status===200) return <h1>Đã đặt {slot}</h1>;\n  return null;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('recover from a conflict',async()=>{\n  render(<App />);\n  const u=user();\n  expect(button('Đặt').disabled).toBe(true);\n  // add a conflict case\n  await u.click(button('11:00'));\n  await u.click(button('Đặt'));\n  expect(screen.getByRole('heading').textContent).toBe('Đã đặt 11:00');\n  expect(screen.queryByRole('alert')).toBeNull();\n});\n"
+        },
+        {
+          "name": "check.mjs",
+          "language": "javascript",
+          "code": "import {spawnSync} from 'node:child_process';\nimport {strict as assert} from 'node:assert';\n\nfunction run(mutant){\n  const result=spawnSync(process.execPath,\n    ['node_modules/vitest/vitest.mjs','run','--environment','jsdom'],\n    {env:{...process.env,MUTANT:mutant},encoding:'utf8'});\n  if(result.error) throw result.error;\n  console.log(result.stdout);\n  console.error(result.stderr);\n  return result;\n}\nassert.equal(run('').status,0,'Expected the original to pass');\nconst mutant=run('1');\nassert.equal(mutant.status,1,'Expected the test to reject the mutant');\nassert.match(mutant.stderr+mutant.stdout,/AssertionError|TestingLibraryElementError/);\nconsole.log('Original passed and mutant failed');\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"node check.mjs\",\n    \"test:normal\": \"vitest run --environment jsdom\",\n    \"check\": \"node check.mjs\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {book} from './lib/service.js';\nimport {Result} from './components/Result.jsx';\nexport default function App(){\n  const [slot,select]=React.useState('');\n  const [status,set]=React.useState(0);\n  function choose(time){\n    select(time);\n    set(0);\n  }\n  return <main>\n    {['09:00','11:00'].map(t=><button key={t} onClick={()=>choose(t)}>{t}</button>)}\n    <button disabled={!slot} onClick={()=>set(book(slot))}>Đặt</button>\n    <Result status={status} slot={slot} />\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/lib/service.js",
+          "language": "javascript",
+          "code": "export function book(slot){\n  if(process.env.MUTANT) return 200;\n  return slot==='09:00' ? 409 : 200;\n}\n"
+        },
+        {
+          "name": "src/components/Result.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport function Result({slot,status}){\n  if(status===409) return <p role=\"alert\">Hết giờ</p>;\n  if(status===200) return <h1>Đã đặt {slot}</h1>;\n  return null;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('recover from a conflict',async()=>{\n  render(<App />);\n  const u=user();\n  expect(button('Đặt').disabled).toBe(true);\n  await u.click(button('09:00'));\n  await u.click(button('Đặt'));\n  expect(screen.getByRole('alert').textContent).toBe('Hết giờ');\n  expect(screen.queryByRole('heading')).toBeNull();\n  await u.click(button('11:00'));\n  await u.click(button('Đặt'));\n  expect(screen.getByRole('heading').textContent).toBe('Đã đặt 11:00');\n  expect(screen.queryByRole('alert')).toBeNull();\n});\n"
+        },
+        {
+          "name": "check.mjs",
+          "language": "javascript",
+          "code": "import {spawnSync} from 'node:child_process';\nimport {strict as assert} from 'node:assert';\n\nfunction run(mutant){\n  const result=spawnSync(process.execPath,\n    ['node_modules/vitest/vitest.mjs','run','--environment','jsdom'],\n    {env:{...process.env,MUTANT:mutant},encoding:'utf8'});\n  if(result.error) throw result.error;\n  console.log(result.stdout);\n  console.error(result.stderr);\n  return result;\n}\nassert.equal(run('').status,0,'Expected the original to pass');\nconst mutant=run('1');\nassert.equal(mutant.status,1,'Expected the test to reject the mutant');\nassert.match(mutant.stderr+mutant.stdout,/AssertionError|TestingLibraryElementError/);\nconsole.log('Original passed and mutant failed');\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the branch that maps 409 to the visible status. The faulty version skips this branch and announces success for every response.</li><li>Initially neither time is selected and the submit button is disabled. Selecting 09:00 makes it possible to send the first request.</li><li>The service returns 409. React renders an alert, so the test should look for that alert before trying another time.</li><li>The next selection clears the previous message. On 11:00 the service accepts the booking and the heading confirms that slot.</li></ol><p>Read the test in the same order as the patient’s actions. The two assertions after the first click distinguish the versions.</p><pre><code>import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name =&gt; screen.getByRole('button', {name});\nconst user = () =&gt; userEvent.setup();\ntest('recover from a conflict',async()=&gt;{\n  render(&lt;App /&gt;);\n  const u=user();\n  expect(button('Đặt').disabled).toBe(true);\n  await u.click(button('09:00'));\n  await u.click(button('Đặt'));\n  expect(screen.getByRole('alert').textContent).toBe('Hết giờ');\n  expect(screen.queryByRole('heading')).toBeNull();\n  await u.click(button('11:00'));\n  await u.click(button('Đặt'));\n  expect(screen.getByRole('heading').textContent).toBe('Đã đặt 11:00');\n  expect(screen.queryByRole('alert')).toBeNull();\n});\n</code></pre><p>A test that tries only 11:00 passes both versions. Running against the mutant shows whether the test distinguishes a true confirmation from a false one.</p><p>If the service becomes asynchronous, wait for the alert and heading with findByRole before checking their text. Keep the first assertion before the retry.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem nhánh chuyển 409 thành trạng thái hiển thị. Bản lỗi bỏ qua nhánh này và báo thành công với mọi phản hồi.</li><li>Ban đầu chưa chọn giờ và nút gửi bị khóa. Chọn 09:00 cho phép gửi lần đầu.</li><li>Dịch vụ trả 409. React hiện cảnh báo nên test cần tìm cảnh báo trước khi thử giờ khác.</li><li>Lựa chọn tiếp theo xóa thông báo cũ. Với 11:00 dịch vụ nhận lịch và tiêu đề xác nhận giờ ấy.</li></ol><p>Bạn đọc test theo thứ tự thao tác của khách. Hai dòng kiểm sau cú bấm đầu phân biệt hai phiên bản.</p><pre><code>import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name =&gt; screen.getByRole('button', {name});\nconst user = () =&gt; userEvent.setup();\ntest('recover from a conflict',async()=&gt;{\n  render(&lt;App /&gt;);\n  const u=user();\n  expect(button('Đặt').disabled).toBe(true);\n  await u.click(button('09:00'));\n  await u.click(button('Đặt'));\n  expect(screen.getByRole('alert').textContent).toBe('Hết giờ');\n  expect(screen.queryByRole('heading')).toBeNull();\n  await u.click(button('11:00'));\n  await u.click(button('Đặt'));\n  expect(screen.getByRole('heading').textContent).toBe('Đã đặt 11:00');\n  expect(screen.queryByRole('alert')).toBeNull();\n});\n</code></pre><p>Test chỉ thử 11:00 qua cả hai bản. Chạy với bản cài lỗi cho biết test có phân biệt xác nhận đúng và sai không.</p><p>Nếu dịch vụ chuyển sang bất đồng bộ, bạn đợi cảnh báo và tiêu đề bằng findByRole trước khi kiểm chữ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "A test that tries only 11:00 passes both versions. Running against the mutant shows whether the test distinguishes a true confirmation from a false one.|||Test chỉ thử 11:00 qua cả hai bản. Chạy với bản cài lỗi cho biết test có phân biệt xác nhận đúng và sai không."
+        },
+        {
+          "loi": "The next selection clears the previous message. On 11:00 the service accepts the booking and the heading confirms that slot.|||Lựa chọn tiếp theo xóa thông báo cũ. Với 11:00 dịch vụ nhận lịch và tiêu đề xác nhận giờ ấy."
+        }
+      ]
+    }
+  ]
+}

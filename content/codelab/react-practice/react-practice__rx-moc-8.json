@@ -1,0 +1,118 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-moc-8",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-moc-8"
+  },
+  "exercises": [
+    {
+      "title": "Measure keyboard filtering in a directory",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 38,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Local lab",
+        "project"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "project",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Measure keyboard filtering in a directory</b> · Local lab</p><h4>Situation</h4>\n<p>The help desk has 200 contacts. Opening an explanation redraws every row, and keyboard users cannot tell how many results remain.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/components/Directory.jsx</code> Renders the controls and messages.</p>\n<p><code>src/lib/contacts.js</code> Supplies the rules or test data used by the screen.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li><b>Stage 1</b> · Record the initial number of row renders and the count after help opens.</li><li><b>Stage 2</b> · Keep the list stable during a help toggle.</li><li><b>Stage 3</b> · Expose a named search field and a status with the number of matches.</li><li><b>Stage 4</b> · Use keyboard interactions to verify the count for a matching and a missing term.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk opens help and filters for B1. Opening help adds no row renders and the count updates after filtering.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Đo thao tác lọc danh bạ bằng bàn phím</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Bàn hỗ trợ có 200 liên hệ. Mở hướng dẫn làm vẽ lại mọi dòng. Người dùng bàn phím không biết còn bao nhiêu kết quả.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/components/Directory.jsx</code> Hiện nút bấm và thông báo.</p>\n<p><code>src/lib/contacts.js</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li><b>Chặng 1</b> · Ghi số lượt render dòng ban đầu và sau khi mở trợ giúp.</li><li><b>Chặng 2</b> · Giữ danh sách ổn định khi bật tắt trợ giúp.</li><li><b>Chặng 3</b> · Cấp tên cho ô tìm và hiện số kết quả qua status.</li><li><b>Chặng 4</b> · Dùng bàn phím kiểm số lượng với từ khóa có và không có kết quả.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên mở trợ giúp rồi lọc B1. Mở trợ giúp không thêm lượt render dòng. Số lượng đổi sau khi lọc.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The clerk opens help and filters for B1.|||Nhân viên mở trợ giúp rồi lọc B1.",
+      "outputSpec": "Opening help adds no row renders and the count updates after filtering.|||Mở trợ giúp không thêm lượt render dòng. Số lượng đổi sau khi lọc.",
+      "constraints": "Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The clerk opens help and filters for B1.|||Nhân viên mở trợ giúp rồi lọc B1.",
+          "output": "Opening help adds no row renders and the count updates after filtering.|||Mở trợ giúp không thêm lượt render dòng. Số lượng đổi sau khi lọc.",
+          "explanation": "React can skip Directory with memo when query and record keep the same values. A new callback created inside App would break that comparison.|||React có thể bỏ qua Directory nhờ memo khi query và record giữ nguyên. Callback mới trong App sẽ làm phép so này thất bại."
+        }
+      ],
+      "hintsJson": [
+        "Start with the props passed to Directory. The count is a measure of calls, so it identifies repeated rendering without relying on the speed of the machine.|||Bạn xem props truyền cho Directory trước. Bộ đếm đo số lời gọi nên phát hiện lượt render lặp mà không phụ thuộc tốc độ máy.",
+        "The first render shows 200 contacts. A help toggle changes only the parent flag. The current list inputs still describe the same directory.|||Lần đầu hiện 200 liên hệ. Bật trợ giúp chỉ đổi cờ ở cha. Đầu vào danh sách vẫn mô tả cùng danh bạ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Directory} from './components/Directory.jsx';\n\nexport default function App({record}){\n  const [query,set]=React.useState('');\n  const [help,toggle]=React.useState(false);\n  return <main>\n    <button onClick={()=>toggle(!help)} aria-expanded={help}>Giúp</button>\n    {help && <p>Nhập mã liên hệ</p>}\n    <label><input value={query} onChange={e=>set(e.target.value)} /></label>\n    <Directory query={query} record={record} />\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Directory.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {contacts} from '../lib/contacts.js';\n\nfunction Row({id,record}){\n  record(id);\n  return <li>{id}</li>;\n}\n\nexport const Directory=(function Directory({query,record}){\n  const visible=contacts.filter(id=>id.includes(query));\n  return <section>\n    <p role=\"status\">{visible.length} kết quả</p>\n    <ul>{visible.map(id=><Row key={id} id={id} record={record} />)}</ul>\n  </section>;\n});\n"
+        },
+        {
+          "name": "src/lib/contacts.js",
+          "language": "javascript",
+          "code": "export const contacts=Array.from({length:200},(_,i)=>'B'+(i+1));\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('keyboard and render counts',async()=>{\n  const log=[];\n  render(<App record={id=>log.push(id)} />);\n  expect(log).toHaveLength(200);\n  const u=user();\n  await u.tab();\n  await u.keyboard('{Enter}');\n  expect(log).toHaveLength(200);\n  await u.tab();\n  expect(document.activeElement).toBe(screen.getByLabelText('Tìm'));\n  await u.keyboard('B1');\n  expect(screen.getByRole('status').textContent).toBe('111 kết quả');\n  await u.keyboard('X');\n  expect(screen.getByRole('status').textContent).toBe('0 kết quả');\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Directory} from './components/Directory.jsx';\n\nexport default function App({record}){\n  const [query,set]=React.useState('');\n  const [help,toggle]=React.useState(false);\n  return <main>\n    <button onClick={()=>toggle(!help)} aria-expanded={help}>Giúp</button>\n    {help && <p>Nhập mã liên hệ</p>}\n    <label>Tìm<input value={query} onChange={e=>set(e.target.value)} /></label>\n    <Directory query={query} record={record} />\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Directory.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {contacts} from '../lib/contacts.js';\n\nfunction Row({id,record}){\n  record(id);\n  return <li>{id}</li>;\n}\n\nexport const Directory=React.memo(function Directory({query,record}){\n  const visible=contacts.filter(id=>id.includes(query));\n  return <section>\n    <p role=\"status\">{visible.length} kết quả</p>\n    <ul>{visible.map(id=><Row key={id} id={id} record={record} />)}</ul>\n  </section>;\n});\n"
+        },
+        {
+          "name": "src/lib/contacts.js",
+          "language": "javascript",
+          "code": "export const contacts=Array.from({length:200},(_,i)=>'B'+(i+1));\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('keyboard and render counts',async()=>{\n  const log=[];\n  render(<App record={id=>log.push(id)} />);\n  expect(log).toHaveLength(200);\n  const u=user();\n  await u.tab();\n  await u.keyboard('{Enter}');\n  expect(log).toHaveLength(200);\n  await u.tab();\n  expect(document.activeElement).toBe(screen.getByLabelText('Tìm'));\n  await u.keyboard('B1');\n  expect(screen.getByRole('status').textContent).toBe('111 kết quả');\n  await u.keyboard('X');\n  expect(screen.getByRole('status').textContent).toBe('0 kết quả');\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start with the props passed to Directory. The count is a measure of calls, so it identifies repeated rendering without relying on the speed of the machine.</li><li>The first render shows 200 contacts. A help toggle changes only the parent flag. The current list inputs still describe the same directory.</li><li>React can skip Directory with memo when query and record keep the same values. A new callback created inside App would break that comparison.</li><li>Typing B changes the query and the list must render again. The named field and status let the keyboard user follow this change without inspecting the rows.</li></ol><p>Compare the two child components and their inputs before deciding which subtree to measure.</p><pre><code>import React from 'react';\nimport {contacts} from '../lib/contacts.js';\n\nfunction Row({id,record}){\n  record(id);\n  return &lt;li&gt;{id}&lt;/li&gt;;\n}\n\nexport const Directory=React.memo(function Directory({query,record}){\n  const visible=contacts.filter(id=&gt;id.includes(query));\n  return &lt;section&gt;\n    &lt;p role=\"status\"&gt;{visible.length} kết quả&lt;/p&gt;\n    &lt;ul&gt;{visible.map(id=&gt;&lt;Row key={id} id={id} record={record} /&gt;)}&lt;/ul&gt;\n  &lt;/section&gt;;\n});</code></pre><p>A comparison that always returns true fixes the help measurement but freezes the list. The missing search test exposes the stale count.</p><p>Use the Profiler to measure actual render duration when you need to decide whether the saved calls justify memoization.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem props truyền cho Directory trước. Bộ đếm đo số lời gọi nên phát hiện lượt render lặp mà không phụ thuộc tốc độ máy.</li><li>Lần đầu hiện 200 liên hệ. Bật trợ giúp chỉ đổi cờ ở cha. Đầu vào danh sách vẫn mô tả cùng danh bạ.</li><li>React có thể bỏ qua Directory nhờ memo khi query và record giữ nguyên. Callback mới trong App sẽ làm phép so này thất bại.</li><li>Gõ B đổi từ khóa nên danh sách cần render lại. Ô có tên và status giúp khách dùng bàn phím theo dõi thay đổi mà không đọc hết các dòng.</li></ol><p>Bạn so hai component con và đầu vào trước khi chọn cây cần đo.</p><pre><code>import React from 'react';\nimport {contacts} from '../lib/contacts.js';\n\nfunction Row({id,record}){\n  record(id);\n  return &lt;li&gt;{id}&lt;/li&gt;;\n}\n\nexport const Directory=React.memo(function Directory({query,record}){\n  const visible=contacts.filter(id=&gt;id.includes(query));\n  return &lt;section&gt;\n    &lt;p role=\"status\"&gt;{visible.length} kết quả&lt;/p&gt;\n    &lt;ul&gt;{visible.map(id=&gt;&lt;Row key={id} id={id} record={record} /&gt;)}&lt;/ul&gt;\n  &lt;/section&gt;;\n});</code></pre><p>Phép so luôn trả true sửa số đo lúc mở trợ giúp nhưng làm danh sách đứng yên. Ca tìm không có kết quả phát hiện số cũ.</p><p>Bạn dùng Profiler đo thời gian render thực khi cần quyết định số lời gọi tiết kiệm được có đáng dùng memo không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "A comparison that always returns true fixes the help measurement but freezes the list. The missing search test exposes the stale count.|||Phép so luôn trả true sửa số đo lúc mở trợ giúp nhưng làm danh sách đứng yên. Ca tìm không có kết quả phát hiện số cũ."
+        },
+        {
+          "loi": "Typing B changes the query and the list must render again. The named field and status let the keyboard user follow this change without inspecting the rows.|||Gõ B đổi từ khóa nên danh sách cần render lại. Ô có tên và status giúp khách dùng bàn phím theo dõi thay đổi mà không đọc hết các dòng."
+        }
+      ]
+    }
+  ]
+}

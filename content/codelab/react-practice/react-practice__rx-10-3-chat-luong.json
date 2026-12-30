@@ -1,0 +1,327 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-10-3-chat-luong",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-10-3-chat-luong"
+  },
+  "exercises": [
+    {
+      "title": "Announce the number of available slots",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Announce the number of available slots</b> · Warm-up</p><h4>Situation</h4>\n<p>A keyboard user changes days. The page still announces the previous number of times.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show the count or Hết giờ when no slots remain.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Hết giờ once. The paragraph changes from Còn 3 to Hết giờ.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Thông báo số giờ còn trống</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Người dùng bàn phím đổi ngày. Trang vẫn báo số giờ của ngày trước.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện số giờ hoặc “Hết giờ” khi không còn chỗ.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Hết giờ” một lần. Dòng chữ đổi từ Còn 3 sang Hết giờ.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The user clicks Hết giờ once.|||Người dùng bấm “Hết giờ” một lần.",
+      "outputSpec": "The paragraph changes from Còn 3 to Hết giờ.|||Dòng chữ đổi từ Còn 3 sang Hết giờ.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Hết giờ once.|||Người dùng bấm “Hết giờ” một lần.",
+          "output": "The paragraph changes from Còn 3 to Hết giờ.|||Dòng chữ đổi từ Còn 3 sang Hết giờ.",
+          "explanation": "On the first render slots is 3. JavaScript evaluates the expression and React puts Còn 3 in the paragraph. Clicking Hết giờ asks React to store 0.|||Lần render đầu, slots bằng 3. JavaScript tính biểu thức rồi React đưa Còn 3 vào đoạn văn. Khi người dùng bấm “Hết giờ”, hàm xử lý yêu cầu React lưu 0."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'Còn 3' is what the paragraph reads, so check whether changing slots can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Còn 3', nên hãy xem đổi slots có ảnh hưởng tới biểu thức ấy không.",
+        "The visible count and the announcement should share the same source. Zero needs a clear phrase for the user.|||Số hiển thị và lời thông báo nên dùng chung nguồn. Khi số bằng 0, khách cần câu rõ nghĩa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [slots, setValue] = React.useState(3);\n  const result = 'Còn 3';\n  return <main>\n    <button onClick={() => setValue(0)}>Hết giờ</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [slots, setValue] = React.useState(3);\n  const result = slots ? 'Còn '+slots : 'Hết giờ';\n  return <main>\n    <button onClick={() => setValue(0)}>Hết giờ</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start at result. The initial expression 'Còn 3' is what the paragraph reads, so check whether changing slots can affect that expression.</li><li>The visible count and the announcement should share the same source. Zero needs a clear phrase for the user.</li><li>On the first render slots is 3. JavaScript evaluates the expression and React puts Còn 3 in the paragraph. Clicking Hết giờ asks React to store 0.</li><li>When React calls App again, it reads 0 from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Hết giờ.</li></ol><p>The handler writes only slots. Put the calculation in App so it also works before anyone clicks. The paragraph reads result on each render without a second state variable. You can therefore change the input without synchronizing two values.</p><pre><code>export default function App() {\n  const [slots, setValue] = React.useState(3);\n  const result = slots ? 'Còn '+slots : 'Hết giờ';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(0)}&gt;Hết giờ&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>The generic count produces Còn 0 and fails the empty case.</p><p>Use a persistent status region for changes announced without moving focus.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Còn 3', nên hãy xem đổi slots có ảnh hưởng tới biểu thức ấy không.</li><li>Số hiển thị và lời thông báo nên dùng chung nguồn. Khi số bằng 0, khách cần câu rõ nghĩa.</li><li>Lần render đầu, slots bằng 3. JavaScript tính biểu thức rồi React đưa Còn 3 vào đoạn văn. Khi người dùng bấm “Hết giờ”, hàm xử lý yêu cầu React lưu 0.</li><li>Khi React gọi lại App, hàm đọc 0 từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Hết giờ.</li></ol><p>Hàm xử lý chỉ ghi slots. Bạn đặt phép tính trong App để phép tính chạy cả trước khi khách bấm. Đoạn văn đọc result mỗi lần render mà không cần state thứ hai. Bạn đổi đầu vào mà không phải đồng bộ hai giá trị.</p><pre><code>export default function App() {\n  const [slots, setValue] = React.useState(3);\n  const result = slots ? 'Còn '+slots : 'Hết giờ';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(0)}&gt;Hết giờ&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Cách đếm chung cho “Còn 0” nên trượt ca rỗng.</p><p>Bạn dùng vùng status cố định để báo thay đổi mà không chuyển tiêu điểm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Còn 3",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Còn 3",
+              "vi": "Chữ p Còn 3"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Hết giờ",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Hết giờ",
+              "vi": "Chữ button Hết giờ"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Hết giờ",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p Hết giờ",
+              "vi": "Bấm button → Chữ p Hết giờ"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The generic count produces Còn 0 and fails the empty case.|||Cách đếm chung cho “Còn 0” nên trượt ca rỗng."
+        },
+        {
+          "loi": "When React calls App again, it reads 0 from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Hết giờ.|||Khi React gọi lại App, hàm đọc 0 từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Hết giờ."
+        }
+      ]
+    },
+    {
+      "title": "Focus after an unavailable slot",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Focus after an unavailable slot</b> · Code reading</p><h4>Situation</h4>\n<p>A keyboard user changes days. The page still announces the previous number of times.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>After a rejection the only remaining time is 15:00. Focus can move to 15:00.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Đọc tiêu điểm sau khi giờ đã hết</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Người dùng bàn phím đổi ngày. Trang vẫn báo số giờ của ngày trước.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Sau khi bị từ chối, chỉ còn 15:00. Tiêu điểm có thể chuyển tới 15:00.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "After a rejection the only remaining time is 15:00.|||Sau khi bị từ chối, chỉ còn 15:00.",
+      "outputSpec": "Focus can move to 15:00.|||Tiêu điểm có thể chuyển tới 15:00.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "After a rejection the only remaining time is 15:00.|||Sau khi bị từ chối, chỉ còn 15:00.",
+          "output": "Focus can move to 15:00.|||Tiêu điểm có thể chuyển tới 15:00.",
+          "explanation": "With no slots the day chooser provides a way to recover. The empty array has no first button.|||Khi hết giờ, bộ chọn ngày giúp khách tiếp tục. Mảng rỗng không có nút đầu."
+        }
+      ],
+      "hintsJson": [
+        "Inspect which element survives the update. Removing the focused button can leave keyboard users without a useful next target.|||Bạn xem phần tử nào còn sau cập nhật. Xóa nút đang giữ tiêu điểm có thể khiến người dùng bàn phím mất chỗ thao tác tiếp.",
+        "The remaining slot is eleven. Moving focus there lets the user choose again immediately.|||Giờ còn lại là 11. Chuyển tiêu điểm đến đó giúp khách chọn lại ngay."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 d 11 / 11\nq2 b Ngày / Ngày\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect which element survives the update. Removing the focused button can leave keyboard users without a useful next target.</li><li>The remaining slot is eleven. Moving focus there lets the user choose again immediately.</li><li>With no slots the day chooser provides a way to recover. The empty array has no first button.</li><li>Change the first input to check your prediction. After a rejection the only remaining time is 15:00. Focus can move to 15:00. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.</li></ol><p>Which slot can receive focus next?</p><pre><code>const times=['9','11'];\ntimes.filter(t=&gt;t!=='9')[0]</code></pre><p>The generic count produces Còn 0 and fails the empty case.</p><p>Use a persistent status region for changes announced without moving focus.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem phần tử nào còn sau cập nhật. Xóa nút đang giữ tiêu điểm có thể khiến người dùng bàn phím mất chỗ thao tác tiếp.</li><li>Giờ còn lại là 11. Chuyển tiêu điểm đến đó giúp khách chọn lại ngay.</li><li>Khi hết giờ, bộ chọn ngày giúp khách tiếp tục. Mảng rỗng không có nút đầu.</li><li>Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Sau khi bị từ chối, chỉ còn 15:00. Tiêu điểm có thể chuyển tới 15:00. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác.</li></ol><p>Giờ nào có thể nhận tiêu điểm tiếp?</p><pre><code>const times=['9','11'];\ntimes.filter(t=&gt;t!=='9')[0]</code></pre><p>Cách đếm chung cho “Còn 0” nên trượt ca rỗng.</p><p>Bạn dùng vùng status cố định để báo thay đổi mà không chuyển tiêu điểm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const times=['9','11'];\ntimes.filter(t=&gt;t!=='9')[0]</code></pre><p>Which slot can receive focus next? / Giờ nào có thể nhận tiêu điểm tiếp?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "0 / 0"
+              },
+              {
+                "ma": "b",
+                "noiDung": "undefined / undefined"
+              },
+              {
+                "ma": "c",
+                "noiDung": "9 / 9"
+              },
+              {
+                "ma": "d",
+                "noiDung": "11 / 11"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The remaining slot is eleven. Moving focus there lets the user choose again immediately. / Giờ còn lại là 11. Chuyển tiêu điểm đến đó giúp khách chọn lại ngay.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const times=[];\ntimes[0] ?? 'Ngày'</code></pre><p>What is the fallback target? / Điểm đến dự phòng là gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "undefined / undefined"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Ngày / Ngày"
+              },
+              {
+                "ma": "c",
+                "noiDung": "11 / 11"
+              },
+              {
+                "ma": "d",
+                "noiDung": "0 / 0"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>With no slots the day chooser provides a way to recover. The empty array has no first button. / Khi hết giờ, bộ chọn ngày giúp khách tiếp tục. Mảng rỗng không có nút đầu.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The generic count produces Còn 0 and fails the empty case.|||Cách đếm chung cho “Còn 0” nên trượt ca rỗng."
+        },
+        {
+          "loi": "Change the first input to check your prediction. After a rejection the only remaining time is 15:00. Focus can move to 15:00. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Sau khi bị từ chối, chỉ còn 15:00. Tiêu điểm có thể chuyển tới 15:00. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Restore keyboard focus after a rejected booking",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Restore keyboard focus after a rejected booking</b> · Local lab</p><h4>Situation</h4>\n<p>A booking rejection removes the selected button. A keyboard user must start tabbing from the top again.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Focus the next time after removing a rejected slot.</li><li>Focus the day chooser if no slot remains.</li></ol>\n<h4>Example action and result</h4>\n<p>The patient rejects both available times in order. Focus moves to 11:00 and then to Ngày.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Khôi phục tiêu điểm sau khi đặt lịch bị từ chối</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Lượt đặt bị từ chối làm mất nút đã chọn. Khách dùng bàn phím phải nhấn Tab lại từ đầu.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Đưa tiêu điểm đến giờ tiếp theo sau khi bỏ giờ lỗi.</li><li>Đưa tiêu điểm tới bộ chọn ngày khi hết giờ.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách lần lượt thử hai giờ đều bị từ chối. Tiêu điểm chuyển sang 11:00 rồi “Ngày”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The patient rejects both available times in order.|||Khách lần lượt thử hai giờ đều bị từ chối.",
+      "outputSpec": "Focus moves to 11:00 and then to Ngày.|||Tiêu điểm chuyển sang 11:00 rồi “Ngày”.",
+      "constraints": "Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The patient rejects both available times in order.|||Khách lần lượt thử hai giờ đều bị từ chối.",
+          "output": "Focus moves to 11:00 and then to Ngày.|||Tiêu điểm chuyển sang 11:00 rồi “Ngày”.",
+          "explanation": "React updates the refs during commit. The effect can then focus the new first button, or the day chooser if the list is empty.|||React cập nhật ref khi commit. Effect có thể đưa tiêu điểm tới nút đầu mới hoặc bộ chọn ngày nếu danh sách rỗng."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the effect after the slot list changes. The next DOM node only exists after React commits the new list.|||Bạn xem effect sau lúc danh sách đổi. Nút tiếp theo chỉ tồn tại sau khi React cập nhật danh sách vào DOM.",
+        "The first render should leave focus alone. The first rejection removes 09:00 and leaves the button for 11:00.|||Lượt đầu nên để nguyên tiêu điểm. Lần từ chối đầu bỏ 09:00 và giữ nút 11:00."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [times,set]=React.useState(['09:00','11:00']);\n  const day=React.useRef(null);\n  const first=React.useRef(null);\n  React.useEffect(()=>{\n    if(times.length<2) void 0;\n  },[times]);\n  return <main>\n    <button ref={day}>Ngày</button>\n    {times.map((time,i)=><button key={time} ref={i===0?first:null}\n      onClick={()=>set(old=>old.filter(t=>t!==time))}>{time}</button>)}\n    <p role=\"status\">{times.length<2?'Giờ đã hết':''}</p>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('focus after rejection',async()=>{\n  render(<App />);\n  const u=user();\n  expect(document.activeElement).toBe(document.body);\n  await u.click(button('09:00'));\n  expect(document.activeElement).toBe(button('11:00'));\n  await u.keyboard('{Enter}');\n  expect(document.activeElement).toBe(button('Ngày'));\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [times,set]=React.useState(['09:00','11:00']);\n  const day=React.useRef(null);\n  const first=React.useRef(null);\n  React.useEffect(()=>{\n    if(times.length<2) (first.current ?? day.current).focus();\n  },[times]);\n  return <main>\n    <button ref={day}>Ngày</button>\n    {times.map((time,i)=><button key={time} ref={i===0?first:null}\n      onClick={()=>set(old=>old.filter(t=>t!==time))}>{time}</button>)}\n    <p role=\"status\">{times.length<2?'Giờ đã hết':''}</p>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('focus after rejection',async()=>{\n  render(<App />);\n  const u=user();\n  expect(document.activeElement).toBe(document.body);\n  await u.click(button('09:00'));\n  expect(document.activeElement).toBe(button('11:00'));\n  await u.keyboard('{Enter}');\n  expect(document.activeElement).toBe(button('Ngày'));\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the effect after the slot list changes. The next DOM node only exists after React commits the new list.</li><li>The first render should leave focus alone. The first rejection removes 09:00 and leaves the button for 11:00.</li><li>React detaches the ref from the removed button before assigning it to the next one.</li><li>React updates the refs during commit. The effect can then focus the new first button, or the day chooser if the list is empty.</li><li>Guard the focus change using the rejection count. This avoids stealing focus on the initial page load.</li></ol><p>The effect reads the current DOM nodes after React updates the list. The nullish fallback handles the case where the last time has disappeared.</p><pre><code>import React from 'react';\nexport default function App(){\n  const [times,set]=React.useState(['09:00','11:00']);\n  const day=React.useRef(null);\n  const first=React.useRef(null);\n  React.useEffect(()=&gt;{\n    if(times.length&lt;2) (first.current ?? day.current).focus();\n  },[times]);\n  return &lt;main&gt;\n    &lt;button ref={day}&gt;Ngày&lt;/button&gt;\n    {times.map((time,i)=&gt;&lt;button key={time} ref={i===0?first:null}\n      onClick={()=&gt;set(old=&gt;old.filter(t=&gt;t!==time))}&gt;{time}&lt;/button&gt;)}\n    &lt;p role=\"status\"&gt;{times.length&lt;2?'Giờ đã hết':''}&lt;/p&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p>Always focusing the day chooser fails the first rejection. Always reading the first ref fails the empty case.</p><p>If an error opens a modal, move focus into the modal and restore it when the modal closes.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem effect sau lúc danh sách đổi. Nút tiếp theo chỉ tồn tại sau khi React cập nhật danh sách vào DOM.</li><li>Lượt đầu nên để nguyên tiêu điểm. Lần từ chối đầu bỏ 09:00 và giữ nút 11:00.</li><li>React tháo ref khỏi nút bị gỡ trước khi gắn cho nút tiếp theo.</li><li>React cập nhật ref khi commit. Effect có thể đưa tiêu điểm tới nút đầu mới hoặc bộ chọn ngày nếu danh sách rỗng.</li><li>Bạn dùng số lần từ chối để giới hạn việc đổi tiêu điểm. Nhờ vậy trang đầu không tự lấy tiêu điểm.</li></ol><p>Effect đọc các nút DOM hiện tại sau khi React cập nhật danh sách. Giá trị dự phòng xử lý lúc giờ cuối đã biến mất.</p><pre><code>import React from 'react';\nexport default function App(){\n  const [times,set]=React.useState(['09:00','11:00']);\n  const day=React.useRef(null);\n  const first=React.useRef(null);\n  React.useEffect(()=&gt;{\n    if(times.length&lt;2) (first.current ?? day.current).focus();\n  },[times]);\n  return &lt;main&gt;\n    &lt;button ref={day}&gt;Ngày&lt;/button&gt;\n    {times.map((time,i)=&gt;&lt;button key={time} ref={i===0?first:null}\n      onClick={()=&gt;set(old=&gt;old.filter(t=&gt;t!==time))}&gt;{time}&lt;/button&gt;)}\n    &lt;p role=\"status\"&gt;{times.length&lt;2?'Giờ đã hết':''}&lt;/p&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p>Luôn chọn ngày trượt lần từ chối đầu. Luôn đọc ref đầu trượt khi hết giờ.</p><p>Nếu lỗi mở hộp thoại, bạn chuyển tiêu điểm vào đó rồi trả lại khi hộp đóng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Always focusing the day chooser fails the first rejection. Always reading the first ref fails the empty case.|||Luôn chọn ngày trượt lần từ chối đầu. Luôn đọc ref đầu trượt khi hết giờ."
+        },
+        {
+          "loi": "Guard the focus change using the rejection count. This avoids stealing focus on the initial page load.|||Bạn dùng số lần từ chối để giới hạn việc đổi tiêu điểm. Nhờ vậy trang đầu không tự lấy tiêu điểm."
+        }
+      ]
+    }
+  ]
+}

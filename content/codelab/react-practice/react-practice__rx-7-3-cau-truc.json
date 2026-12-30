@@ -1,0 +1,367 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-7-3-cau-truc",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-7-3-cau-truc"
+  },
+  "exercises": [
+    {
+      "title": "Show the display name from a profile",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Show the display name from a profile</b> · Warm-up</p><h4>Situation</h4>\n<p>The support desk receives account codes and names. Its greeting exposes the internal code.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Render the profile name in the greeting.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Hồ sơ tiếp once. The paragraph changes from An to Mây.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Hiện tên từ hồ sơ</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Bàn hỗ trợ nhận mã tài khoản và tên. Lời chào lại hiện mã nội bộ.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện tên hồ sơ trong lời chào.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Hồ sơ tiếp” một lần. Dòng chữ đổi từ An sang Mây.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The user clicks Hồ sơ tiếp once.|||Người dùng bấm “Hồ sơ tiếp” một lần.",
+      "outputSpec": "The paragraph changes from An to Mây.|||Dòng chữ đổi từ An sang Mây.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Hồ sơ tiếp once.|||Người dùng bấm “Hồ sơ tiếp” một lần.",
+          "output": "The paragraph changes from An to Mây.|||Dòng chữ đổi từ An sang Mây.",
+          "explanation": "On the first render profile is {\"id\":4,\"name\":\"An\"}. JavaScript evaluates the expression and React puts An in the paragraph. Clicking Hồ sơ tiếp asks React to store {\"id\":8,\"name\":\"Mây\"}.|||Lần render đầu, profile bằng {\"id\":4,\"name\":\"An\"}. JavaScript tính biểu thức rồi React đưa An vào đoạn văn. Khi người dùng bấm “Hồ sơ tiếp”, hàm xử lý yêu cầu React lưu {\"id\":8,\"name\":\"Mây\"}."
+        }
+      ],
+      "hintsJson": [
+        "Look at the fields on profile first. The code and the name have different jobs.|||Bạn xem các trường của profile trước. Mã và tên phục vụ hai việc khác nhau.",
+        "The screen receives an object from the account feature. Its public contract provides name for display and id for lookup.|||Màn hình nhận object từ tính năng tài khoản. Hợp đồng công khai cấp name để hiển thị và id để tra cứu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [profile, setValue] = React.useState({\"id\":4,\"name\":\"An\"});\n  const result = profile.id;\n  return <main>\n    <button onClick={() => setValue({\"id\":8,\"name\":\"Mây\"})}>Hồ sơ tiếp</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [profile, setValue] = React.useState({\"id\":4,\"name\":\"An\"});\n  const result = profile.name;\n  return <main>\n    <button onClick={() => setValue({\"id\":8,\"name\":\"Mây\"})}>Hồ sơ tiếp</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Look at the fields on profile first. The code and the name have different jobs.</li><li>The screen receives an object from the account feature. Its public contract provides name for display and id for lookup.</li><li>On the first render profile is {\"id\":4,\"name\":\"An\"}. JavaScript evaluates the expression and React puts An in the paragraph. Clicking Hồ sơ tiếp asks React to store {\"id\":8,\"name\":\"Mây\"}.</li><li>When React calls App again, it reads {\"id\":8,\"name\":\"Mây\"} from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Mây.</li></ol><p>The handler writes only profile. Put the calculation in App so it also works before anyone clicks. The paragraph reads result on each render without a second state variable. You can therefore change the input without synchronizing two values.</p><pre><code>export default function App() {\n  const [profile, setValue] = React.useState({\"id\":4,\"name\":\"An\"});\n  const result = profile.name;\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue({\"id\":8,\"name\":\"Mây\"})}&gt;Hồ sơ tiếp&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>A fixed name fails when the next account arrives. The initial check also catches the internal ID.</p><p>Use a separate label formatter when several screens need the same title and punctuation.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem các trường của profile trước. Mã và tên phục vụ hai việc khác nhau.</li><li>Màn hình nhận object từ tính năng tài khoản. Hợp đồng công khai cấp name để hiển thị và id để tra cứu.</li><li>Lần render đầu, profile bằng {\"id\":4,\"name\":\"An\"}. JavaScript tính biểu thức rồi React đưa An vào đoạn văn. Khi người dùng bấm “Hồ sơ tiếp”, hàm xử lý yêu cầu React lưu {\"id\":8,\"name\":\"Mây\"}.</li><li>Khi React gọi lại App, hàm đọc {\"id\":8,\"name\":\"Mây\"} từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Mây.</li></ol><p>Hàm xử lý chỉ ghi profile. Bạn đặt phép tính trong App để phép tính chạy cả trước khi khách bấm. Đoạn văn đọc result mỗi lần render mà không cần state thứ hai. Bạn đổi đầu vào mà không phải đồng bộ hai giá trị.</p><pre><code>export default function App() {\n  const [profile, setValue] = React.useState({\"id\":4,\"name\":\"An\"});\n  const result = profile.name;\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue({\"id\":8,\"name\":\"Mây\"})}&gt;Hồ sơ tiếp&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Tên cố định trượt khi đổi tài khoản. Ca đầu cũng phát hiện mã nội bộ.</p><p>Bạn tách hàm định dạng khi nhiều màn hình cần cùng kiểu tiêu đề và dấu câu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "An",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p An",
+              "vi": "Chữ p An"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Hồ sơ tiếp",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Hồ sơ tiếp",
+              "vi": "Chữ button Hồ sơ tiếp"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Mây",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p Mây",
+              "vi": "Bấm button → Chữ p Mây"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixed name fails when the next account arrives. The initial check also catches the internal ID.|||Tên cố định trượt khi đổi tài khoản. Ca đầu cũng phát hiện mã nội bộ."
+        },
+        {
+          "loi": "When React calls App again, it reads {\"id\":8,\"name\":\"Mây\"} from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Mây.|||Khi React gọi lại App, hàm đọc {\"id\":8,\"name\":\"Mây\"} từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Mây."
+        }
+      ]
+    },
+    {
+      "title": "Feature imports and circular dependencies",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Feature imports and circular dependencies</b> · Code reading</p><h4>Situation</h4>\n<p>The support desk receives account codes and names. Its greeting exposes the internal code.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>Page imports List, which imports Format. The second hop reaches Format.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Đọc phụ thuộc giữa các tính năng</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Bàn hỗ trợ nhận mã tài khoản và tên. Lời chào lại hiện mã nội bộ.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Page import List, List import Format. Bước thứ hai đến Format.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "Page imports List, which imports Format.|||Page import List, List import Format.",
+      "outputSpec": "The second hop reaches Format.|||Bước thứ hai đến Format.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "Page imports List, which imports Format.|||Page import List, List import Format.",
+          "output": "The second hop reaches Format.|||Bước thứ hai đến Format.",
+          "explanation": "Only Card is listed. In an ES module a named import requires a corresponding export, even if the file defines other helpers.|||Danh sách chỉ có Card. Với ES module, import theo tên cần export tương ứng dù tệp còn khai báo hàm khác."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the arrows from each importer to its dependency. A cycle exists when following those arrows brings you back to the start.|||Bạn nhìn mũi tên từ nơi import đến nơi được dùng. Nếu đi theo các mũi tên mà quay lại điểm đầu thì có vòng phụ thuộc.",
+        "The page imports orders, which imports shared. The third edge completes a cycle that makes initialization order matter.|||Trang gọi orders, orders gọi shared. Cạnh thứ ba tạo vòng khiến thứ tự khởi tạo trở nên quan trọng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 c page / page\nq2 a false / false\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the arrows from each importer to its dependency. A cycle exists when following those arrows brings you back to the start.</li><li>The page imports orders, which imports shared. The third edge completes a cycle that makes initialization order matter.</li><li>Only Card is listed. In an ES module a named import requires a corresponding export, even if the file defines other helpers.</li><li>Change the first input to check your prediction. Page imports List, which imports Format. The second hop reaches Format. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.</li></ol><p>Where does the third import lead?</p><pre><code>const imports={page:'orders',orders:'shared',shared:'page'};\nimports[imports[imports.page]]</code></pre><p>A fixed name fails when the next account arrives. The initial check also catches the internal ID.</p><p>Use a separate label formatter when several screens need the same title and punctuation.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn nhìn mũi tên từ nơi import đến nơi được dùng. Nếu đi theo các mũi tên mà quay lại điểm đầu thì có vòng phụ thuộc.</li><li>Trang gọi orders, orders gọi shared. Cạnh thứ ba tạo vòng khiến thứ tự khởi tạo trở nên quan trọng.</li><li>Danh sách chỉ có Card. Với ES module, import theo tên cần export tương ứng dù tệp còn khai báo hàm khác.</li><li>Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Page import List, List import Format. Bước thứ hai đến Format. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác.</li></ol><p>Lần import thứ ba dẫn đến đâu?</p><pre><code>const imports={page:'orders',orders:'shared',shared:'page'};\nimports[imports[imports.page]]</code></pre><p>Tên cố định trượt khi đổi tài khoản. Ca đầu cũng phát hiện mã nội bộ.</p><p>Bạn tách hàm định dạng khi nhiều màn hình cần cùng kiểu tiêu đề và dấu câu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const imports={page:'orders',orders:'shared',shared:'page'};\nimports[imports[imports.page]]</code></pre><p>Where does the third import lead? / Lần import thứ ba dẫn đến đâu?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "undefined / undefined"
+              },
+              {
+                "ma": "b",
+                "noiDung": "shared / shared"
+              },
+              {
+                "ma": "c",
+                "noiDung": "page / page"
+              },
+              {
+                "ma": "d",
+                "noiDung": "orders / orders"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The page imports orders, which imports shared. The third edge completes a cycle that makes initialization order matter. / Trang gọi orders, orders gọi shared. Cạnh thứ ba tạo vòng khiến thứ tự khởi tạo trở nên quan trọng.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const api={Card:1};\nObject.hasOwn(api,'format')</code></pre><p>Can a named import see the private formatter through this public surface? / Qua API công khai này, import theo tên có thấy hàm format riêng không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "b",
+                "noiDung": "format / format"
+              },
+              {
+                "ma": "c",
+                "noiDung": "1 / 1"
+              },
+              {
+                "ma": "d",
+                "noiDung": "true / true"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Only Card is listed. In an ES module a named import requires a corresponding export, even if the file defines other helpers. / Danh sách chỉ có Card. Với ES module, import theo tên cần export tương ứng dù tệp còn khai báo hàm khác.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixed name fails when the next account arrives. The initial check also catches the internal ID.|||Tên cố định trượt khi đổi tài khoản. Ca đầu cũng phát hiện mã nội bộ."
+        },
+        {
+          "loi": "Change the first input to check your prediction. Page imports List, which imports Format. The second hop reaches Format. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Page import List, List import Format. Bước thứ hai đến Format. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Move order formatting out of the page",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 16,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Move order formatting out of the page</b> · Local lab</p><h4>Situation</h4>\n<p>The orders team wants to reuse a card on a second page. Its formatter currently imports the first page and creates a cycle.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/orders/index.js</code> Supplies the rules or test data used by the screen.</p>\n<p><code>src/shared.js</code> Supplies the rules or test data used by the screen.</p>\n<p><code>src/orders/Order.jsx</code> Supplies the rules or test data used by the screen.</p>\n<p><code>src/orders/format.js</code> Supplies the rules or test data used by the screen.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the prefix in a shared module and remove the feature import of App.</li><li>Preserve the public Order export and both labels.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk opens order 12. The heading reads Đơn 12.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Tách định dạng đơn hàng khỏi trang</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Nhóm đơn hàng muốn dùng lại thẻ ở trang thứ hai. Hàm định dạng đang import trang đầu và tạo vòng phụ thuộc.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/orders/index.js</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>src/shared.js</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>src/orders/Order.jsx</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>src/orders/format.js</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Đặt tiền tố trong module chung và bỏ import App từ tính năng.</li><li>Giữ export công khai Order và cả hai nhãn.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên mở đơn 12. Tiêu đề ghi “Đơn 12”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The clerk opens order 12.|||Nhân viên mở đơn 12.",
+      "outputSpec": "The heading reads Đơn 12.|||Tiêu đề ghi “Đơn 12”.",
+      "constraints": "Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The clerk opens order 12.|||Nhân viên mở đơn 12.",
+          "output": "The heading reads Đơn 12.|||Tiêu đề ghi “Đơn 12”.",
+          "explanation": "The shared module already owns this text. Let the feature import it directly so a second page can use the same public entry.|||Module chung đã giữ chữ này. Bạn cho tính năng import trực tiếp để trang thứ hai dùng cùng điểm vào công khai."
+        }
+      ],
+      "hintsJson": [
+        "Trace the imports from App through the feature index. The return edge is easy to miss because the label looks like a plain string.|||Bạn lần theo import từ App qua index của tính năng. Cạnh quay ngược dễ bị bỏ sót vì nhãn trông như chuỗi thường.",
+        "App asks for Order. Order imports the formatter, which needs a prefix. Reading that prefix from the page makes every consumer depend on the same page.|||App cần Order. Order gọi hàm định dạng cần tiền tố. Đọc tiền tố từ trang khiến mọi nơi dùng thẻ phải phụ thuộc trang ấy."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Order} from './orders/index.js';\nimport {prefix} from './shared.js';\n\nexport {prefix};\nexport default function App({id=12}) {\n  return <main aria-label={prefix}>\n    <Order id={id} />\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/orders/index.js",
+          "language": "javascript",
+          "code": "export {Order} from './Order.jsx';\n"
+        },
+        {
+          "name": "src/shared.js",
+          "language": "javascript",
+          "code": "export const prefix='Đơn';\n"
+        },
+        {
+          "name": "src/orders/Order.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {label} from './format.js';\n\nexport function Order({id}) {\n  return <h1>{label(id)}</h1>;\n}\n"
+        },
+        {
+          "name": "src/orders/format.js",
+          "language": "javascript",
+          "code": "import {prefix} from '../App.jsx';\n\nexport function label(id) {\n  return prefix+' '+id;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {readFileSync} from 'node:fs';\ntest('public card',()=>{\n  const view=render(<App />);\n  expect(screen.getByRole('heading').textContent).toBe('Đơn 12');\n  view.rerender(<App id={7} />);\n  expect(screen.getByRole('heading').textContent).toBe('Đơn 7');\n});\ntest('feature reads the shared module',()=>{\n  const src=readFileSync('src/orders/format.js','utf8');\n  expect(src).toContain('../shared.js');\n  expect(src).not.toContain('App');\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Order} from './orders/index.js';\nimport {prefix} from './shared.js';\n\nexport {prefix};\nexport default function App({id=12}) {\n  return <main aria-label={prefix}>\n    <Order id={id} />\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/orders/index.js",
+          "language": "javascript",
+          "code": "export {Order} from './Order.jsx';\n"
+        },
+        {
+          "name": "src/shared.js",
+          "language": "javascript",
+          "code": "export const prefix='Đơn';\n"
+        },
+        {
+          "name": "src/orders/Order.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {label} from './format.js';\n\nexport function Order({id}) {\n  return <h1>{label(id)}</h1>;\n}\n"
+        },
+        {
+          "name": "src/orders/format.js",
+          "language": "javascript",
+          "code": "import {prefix} from '../shared.js';\n\nexport function label(id) {\n  return prefix+' '+id;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {readFileSync} from 'node:fs';\ntest('public card',()=>{\n  const view=render(<App />);\n  expect(screen.getByRole('heading').textContent).toBe('Đơn 12');\n  view.rerender(<App id={7} />);\n  expect(screen.getByRole('heading').textContent).toBe('Đơn 7');\n});\ntest('feature reads the shared module',()=>{\n  const src=readFileSync('src/orders/format.js','utf8');\n  expect(src).toContain('../shared.js');\n  expect(src).not.toContain('App');\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Trace the imports from App through the feature index. The return edge is easy to miss because the label looks like a plain string.</li><li>App asks for Order. Order imports the formatter, which needs a prefix. Reading that prefix from the page makes every consumer depend on the same page.</li><li>The shared module already owns this text. Let the feature import it directly so a second page can use the same public entry.</li><li>Keep the formatting call in Order. On a render with id 12 the function joins the shared prefix and that number. A different id needs no new configuration.</li></ol><p>The formatter imports one string from shared. This removes the return edge from the feature to the page that uses it.</p><pre><code>import {prefix} from '../shared.js';\n\nexport function label(id) {\n  return prefix+' '+id;\n}</code></pre><p>Copying the prefix passes the text test but misses the dependency check. The test also changes the ID to catch a hardcoded heading.</p><p>Pass a formatter as a prop when each page needs its own naming policy.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn lần theo import từ App qua index của tính năng. Cạnh quay ngược dễ bị bỏ sót vì nhãn trông như chuỗi thường.</li><li>App cần Order. Order gọi hàm định dạng cần tiền tố. Đọc tiền tố từ trang khiến mọi nơi dùng thẻ phải phụ thuộc trang ấy.</li><li>Module chung đã giữ chữ này. Bạn cho tính năng import trực tiếp để trang thứ hai dùng cùng điểm vào công khai.</li><li>Bạn giữ lời gọi định dạng trong Order. Khi render với id 12, hàm ghép tiền tố chung với số ấy. Đổi id không cần cấu hình lại.</li></ol><p>Hàm định dạng lấy một chuỗi từ shared. Nhờ vậy tính năng không còn phụ thuộc ngược vào trang đang dùng nó.</p><pre><code>import {prefix} from '../shared.js';\n\nexport function label(id) {\n  return prefix+' '+id;\n}</code></pre><p>Chép tiền tố qua ca chữ nhưng trượt kiểm phụ thuộc. Bộ kiểm còn đổi mã để phát hiện tiêu đề cố định.</p><p>Bạn truyền hàm định dạng qua prop khi từng trang có quy tắc đặt tên riêng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Copying the prefix passes the text test but misses the dependency check. The test also changes the ID to catch a hardcoded heading.|||Chép tiền tố qua ca chữ nhưng trượt kiểm phụ thuộc. Bộ kiểm còn đổi mã để phát hiện tiêu đề cố định."
+        },
+        {
+          "loi": "Keep the formatting call in Order. On a render with id 12 the function joins the shared prefix and that number. A different id needs no new configuration.|||Bạn giữ lời gọi định dạng trong Order. Khi render với id 12, hàm ghép tiền tố chung với số ấy. Đổi id không cần cấu hình lại."
+        }
+      ]
+    }
+  ]
+}

@@ -71,3 +71,30 @@ export function verifyFirst(slug,source) {
   const expected=question.luaChon[0].noiDung.split(' / ')[0];
   assert.equal(String(value),expected,slug);
 }
+
+// Kiểm phụ cho bài mở đầu một state. Dùng JSX thật và gọi handler trực tiếp.
+// Không dựng DOM, không thay thế lượt chấm trên Chromium.
+export function verifyWarmup(ex){
+  const checks=ex.tests.kiem;
+  const action=checks.find(c=>c.an).truoc[0];
+  const run=files=>{
+    const src=files['src/App.jsx'].replace(/^import React from .*\n/,'').replace('export default function','function');
+    const js=dichJSX(src+'\nApp');
+    let value;
+    const mock={...React,useState(initial){
+      if(value===undefined) value=initial;
+      return [value,next=>{value=next;}];
+    }};
+    const App=vm.runInNewContext(js,{React:mock},{timeout:500});
+    const [control,paragraph]=App().props.children;
+    const input=control.type==='label'?control.props.children[1]:control;
+    const first=paragraph.props.children;
+    if(action.hanhDong==='nhap') input.props.onChange({target:{value:action.giaTri}});
+    else input.props.onClick();
+    const second=App().props.children[1].props.children;
+    return first===checks[0].giaTri && second===checks[2].giaTri;
+  };
+  assert.ok(run(ex.loiGiai),ex.tieuDe.en+' · lời giải');
+  assert.ok(!run(ex.khoiDau),ex.tieuDe.en+' · mã đầu');
+  assert.ok(!run(ex._review.wrong),ex.tieuDe.en+' · bài sai');
+}

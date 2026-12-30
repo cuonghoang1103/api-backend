@@ -1,0 +1,33 @@
+import {create} from './_bo.mjs';
+
+export default create('8-3-lazy','5 5 18','M',[
+"Choose the loading message~Chọn thông báo khi đang tải",
+"A reader opens a report. The page shows a blank panel until the report arrives.~Người đọc mở báo cáo. Trang để khung trống đến khi báo cáo về.",
+"ready",
+[false,true],
+"ready ? 'Báo cáo' : 'Đang tải'",
+"''",
+"'Đang tải'",
+"Show a waiting message until the report is ready.~Hiện lời nhắc đợi đến khi báo cáo sẵn sàng.",
+"The flag describes whether data is available. A blank panel gives no feedback while it is false.~Cờ này cho biết có dữ liệu chưa. Khung trống không báo gì khi cờ là false.",
+"A permanent loading label never yields to the report. The second check catches that.~Nhãn chờ cố định không nhường chỗ cho báo cáo. Ca thứ hai phát hiện lỗi đó.",
+"For a lazy module use a Suspense fallback around the part that can wait.~Với module tải lười, bạn đặt fallback của Suspense quanh phần có thể chờ.",
+"Dynamic imports and fallback regions~Đọc import động và vùng chờ",
+"Inspect the import site first. React 19.1.1 lazy calls its loader when the component first renders. The JavaScript examples model the request and visible regions.~Bạn xem chỗ import trước. React 19.1.1 lazy gọi hàm tải khi component render lần đầu. Hai ví dụ mô phỏng yêu cầu và vùng hiển thị.",
+["const open=false;\nopen ? 'load' : 'skip'","Does a closed lazy panel request its module?~Khung tải lười đang đóng có yêu cầu module không?","skip|load|both|error","The branch never renders the panel. Declaring the lazy component alone does not request the module.~Nhánh này chưa render khung. Chỉ khai báo component lazy chưa gửi yêu cầu."],
+["const waiting=true;\n['Menu', waiting?'Chờ':'Bảng'].join(' ')","What remains outside the boundary?~Ngoài ranh giới còn thấy gì?","Menu Chờ|Chờ|Menu Bảng|Bảng","The menu is outside the waiting region. Only its sibling is replaced by the fallback.~Menu nằm ngoài vùng chờ. Fallback chỉ thay phần bên cạnh."],
+"e",
+"Keep the menu visible during lazy loading~Giữ menu khi tải lười",
+"A reader opens a chart. The menu disappears until the chart code arrives.~Người đọc mở biểu đồ. Menu biến mất đến khi mã biểu đồ về.",
+["Keep the menu available during loading.~Giữ menu dùng được khi tải.","Show Đang tải before the chart appears.~Hiện “Đang tải” trước khi biểu đồ xuất hiện."],
+["The reader opens the chart.~Người đọc mở biểu đồ.","The menu stays available beside the waiting message.~Menu vẫn dùng được bên cạnh thông báo chờ."],
+"Inspect the Suspense children first. Everything inside this boundary can be replaced while a child waits.~Bạn xem con của Suspense trước. Mọi thứ bên trong ranh giới có thể bị thay khi một con chờ.",
+"Initially open is false. Clicking the button mounts Chart, so lazy calls the loader. The pending promise makes React use the nearest fallback.~Ban đầu open là false. Bấm nút gắn Chart nên lazy gọi hàm tải. Promise đang chờ khiến React dùng fallback gần nhất.",
+"The test holds the promise until it has inspected the menu. It releases the module explicitly, so no timing assumption is needed.~Ca kiểm giữ promise đến lúc xem xong menu. Nó chủ động trả module nên không cần đoán thời gian.",
+"Move the button outside Suspense and keep Chart inside. On resolution the default export replaces the waiting text.~Bạn chuyển nút ra ngoài Suspense và giữ Chart bên trong. Khi hoàn tất, export mặc định thay chữ chờ.",
+"An empty fallback preserves the menu but leaves a blank region. The waiting assertion catches it.~Fallback rỗng giữ menu nhưng để trống khung. Dòng kiểm lúc chờ bắt được lỗi.",
+"Use a route boundary when the entire page can wait independently of the application shell.~Bạn dùng ranh giới ở route khi cả trang có thể chờ riêng với khung ứng dụng.",
+"import React from 'react';\nexport default function App({Chart}){\n  const [open,set]=React.useState(false);\n  return <main>\n    <button onClick={()=>set(true)}>Mở</button>\n    <React.Suspense fallback={<p>Đang tải</p>}>\n      {open && <Chart />}\n    </React.Suspense>\n  </main>;\n}",
+"test('waiting and ready',async()=>{\n  let release;\n  const Chart=React.lazy(()=>new Promise(resolve=>{release=resolve;}));\n  render(<App Chart={Chart} />);\n  await user().click(button('Mở'));\n  expect(screen.getByText('Đang tải')).toBeTruthy();\n  expect(button('Mở')).toBeTruthy();\n  await act(async()=>release({default:()=> <h1>Biểu đồ</h1>}));\n  expect(screen.getByRole('heading').textContent).toBe('Biểu đồ');\n});",
+["<button onClick={()=>set(true)}>Mở</button>\n    <React.Suspense fallback={<p>Đang tải</p>}>","<React.Suspense fallback={<p>Đang tải</p>}>\n      <button onClick={()=>set(true)}>Mở</button>","<button onClick={()=>set(true)}>Mở</button>\n    <React.Suspense fallback={null}>"]
+]);

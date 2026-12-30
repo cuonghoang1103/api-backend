@@ -1,0 +1,33 @@
+import {create} from './_bo.mjs';
+
+export default create('14-4-phong-van','5 6 21','M',[
+"Choose a recovery action for a failed save~Chọn thao tác khôi phục khi lưu lỗi",
+"A clerk loses a draft after a save error. The recovery banner suggests closing the page.~Nhân viên mất nháp sau lỗi lưu. Thông báo khuyên đóng trang.",
+"saved",
+[false,true],
+"saved?'Đóng':'Thử lại'",
+"'Đóng'",
+"'Thử lại'",
+"Offer a retry on failure and close only after success.~Cho thử lại khi lỗi và chỉ đóng sau khi thành công.",
+"A recovery action should reflect whether the server confirmed the write. An unsuccessful write leaves the draft useful.~Thao tác khôi phục cần theo xác nhận của máy chủ. Ghi lỗi thì nháp vẫn hữu ích.",
+"A permanent retry action fails the confirmed case.~Nút thử lại cố định trượt ca đã xác nhận.",
+"Offer an explicit discard action if the user needs to abandon the draft.~Bạn thêm thao tác bỏ nháp rõ ràng nếu khách cần bỏ bản nháp.",
+"Interview scenarios for stale responses~Tình huống phỏng vấn về phản hồi cũ",
+"Inspect the request identifier on each completion. Response order can differ from the order in which the user selected records.~Bạn xem mã yêu cầu khi từng lượt hoàn tất. Thứ tự phản hồi có thể khác thứ tự người dùng chọn hồ sơ.",
+["const latest=2,finished=1;\nlatest===finished","May the old response update the screen?~Phản hồi cũ được cập nhật màn hình không?","false|true|1|2","Request one finished after the user started request two. Its result is obsolete for the selected record.~Yêu cầu 1 hoàn tất sau khi khách mở yêu cầu 2. Kết quả cũ không còn hợp với hồ sơ đang chọn."],
+["const ids=[1,2,3];\nids.filter(id=>id===3).length","How many responses belong to the latest request?~Bao nhiêu phản hồi thuộc yêu cầu mới nhất?","1|3|2|0","Only the final ID matches. A unique sequence number distinguishes repeated requests for the same record.~Chỉ mã cuối khớp. Số thứ tự riêng phân biệt nhiều lượt yêu cầu cùng hồ sơ."],
+"h",
+"Prevent late responses from overwriting the active record~Ngăn phản hồi muộn ghi đè hồ sơ đang mở",
+"An interviewer asks for a record switcher. The follow-up says the service cannot cancel a pending request.~Người phỏng vấn yêu cầu bộ chuyển hồ sơ. Câu tiếp theo cho biết dịch vụ không thể hủy yêu cầu đang chờ.",
+["Show the result of the newest request even if it finishes first.~Hiện kết quả lượt mới nhất dù nó hoàn tất trước.","Handle repeated requests for the same ID and preserve the current error state.~Xử lý nhiều lượt cùng mã và giữ trạng thái lỗi hiện tại."],
+["The user opens A, then B, and A finishes last.~Người dùng mở A rồi B, sau đó A về cuối.","B remains visible.~B vẫn hiện."],
+"Inspect the completion handler. It still runs after another click because the service cannot cancel the old promise.~Bạn xem hàm nhận kết quả. Nó vẫn chạy sau cú bấm khác vì dịch vụ không hủy được promise cũ.",
+"The handler for A captures ticket one. The next click increments the ref to two and the handler for B captures that number.~Hàm xử lý A giữ số 1. Cú bấm sau tăng ref lên 2 và hàm xử lý B giữ số ấy.",
+"B completes first and updates the screen. When A completes, comparing its ticket with the current ref rejects the obsolete result.~B về trước và cập nhật màn hình. Khi A về, phép so số lượt với ref hiện tại loại kết quả cũ.",
+"Use the same check for success and failure. A ref holds the latest ticket across renders without making it visible state.~Bạn kiểm giống nhau khi thành công lẫn thất bại. Ref giữ số lượt mới nhất qua render mà không biến nó thành state hiển thị.",
+"Comparing only record IDs fails two requests for A. The second test deliberately repeats that ID.~Chỉ so mã hồ sơ trượt khi yêu cầu A hai lần. Test thứ hai cố tình lặp mã ấy.",
+"When cancellation is supported, abort the previous operation as well to save unnecessary work.~Khi dịch vụ hỗ trợ hủy, bạn hủy thêm thao tác trước để tiết kiệm công xử lý.",
+"import React from 'react';\nexport default function App({read}){\n  const latest=React.useRef(0);\n  const [value,set]=React.useState('Chờ');\n  async function load(id){\n    const ticket=++latest.current;\n    set('Đang tải');\n    try{\n      const result=await read(id);\n      if(ticket===latest.current) set(result);\n    }catch{\n      if(ticket===latest.current) set('Lỗi');\n    }\n  }\n  return <main>\n    {['A','B'].map(id=><button key={id} onClick={()=>load(id)}>{id}</button>)}\n    <p role=\"status\">{value}</p>\n  </main>;\n}",
+"test.each(['B','A'])('late first response, next %s',async next=>{\n  const pending=[];\n  render(<App read={()=>new Promise(resolve=>pending.push(resolve))} />);\n  const u=user();\n  await u.click(button('A'));\n  await u.click(button(next));\n  await act(async()=>pending[1]('Mới'));\n  await act(async()=>pending[0]('Cũ'));\n  expect(screen.getByText('Mới')).toBeTruthy();\n});",
+["if(ticket===latest.current) set(result);","set(result);","if(ticket<=latest.current) set(result);"]
+]);

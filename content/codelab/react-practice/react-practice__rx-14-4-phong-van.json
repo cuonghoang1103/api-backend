@@ -1,0 +1,327 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-14-4-phong-van",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-14-4-phong-van"
+  },
+  "exercises": [
+    {
+      "title": "Choose a recovery action for a failed save",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Choose a recovery action for a failed save</b> · Warm-up</p><h4>Situation</h4>\n<p>A clerk loses a draft after a save error. The recovery banner suggests closing the page.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Offer a retry on failure and close only after success.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Xác nhận once. The paragraph changes from Thử lại to Đóng.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Chọn thao tác khôi phục khi lưu lỗi</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Nhân viên mất nháp sau lỗi lưu. Thông báo khuyên đóng trang.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Cho thử lại khi lỗi và chỉ đóng sau khi thành công.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Xác nhận” một lần. Dòng chữ đổi từ Thử lại sang Đóng.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The user clicks Xác nhận once.|||Người dùng bấm “Xác nhận” một lần.",
+      "outputSpec": "The paragraph changes from Thử lại to Đóng.|||Dòng chữ đổi từ Thử lại sang Đóng.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Xác nhận once.|||Người dùng bấm “Xác nhận” một lần.",
+          "output": "The paragraph changes from Thử lại to Đóng.|||Dòng chữ đổi từ Thử lại sang Đóng.",
+          "explanation": "On the first render saved is false. JavaScript evaluates the expression and React puts Thử lại in the paragraph. Clicking Xác nhận asks React to store true.|||Lần render đầu, saved bằng false. JavaScript tính biểu thức rồi React đưa Thử lại vào đoạn văn. Khi người dùng bấm “Xác nhận”, hàm xử lý yêu cầu React lưu true."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'Đóng' is what the paragraph reads, so check whether changing saved can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Đóng', nên hãy xem đổi saved có ảnh hưởng tới biểu thức ấy không.",
+        "A recovery action should reflect whether the server confirmed the write. An unsuccessful write leaves the draft useful.|||Thao tác khôi phục cần theo xác nhận của máy chủ. Ghi lỗi thì nháp vẫn hữu ích."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [saved, setValue] = React.useState(false);\n  const result = 'Đóng';\n  return <main>\n    <button onClick={() => setValue(true)}>Xác nhận</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [saved, setValue] = React.useState(false);\n  const result = saved?'Đóng':'Thử lại';\n  return <main>\n    <button onClick={() => setValue(true)}>Xác nhận</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start at result. The initial expression 'Đóng' is what the paragraph reads, so check whether changing saved can affect that expression.</li><li>A recovery action should reflect whether the server confirmed the write. An unsuccessful write leaves the draft useful.</li><li>On the first render saved is false. JavaScript evaluates the expression and React puts Thử lại in the paragraph. Clicking Xác nhận asks React to store true.</li><li>When React calls App again, it reads true from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Đóng.</li></ol><p>The handler writes only saved. Put the calculation in App so it also works before anyone clicks. The paragraph reads result on each render without a second state variable. You can therefore change the input without synchronizing two values.</p><pre><code>export default function App() {\n  const [saved, setValue] = React.useState(false);\n  const result = saved?'Đóng':'Thử lại';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(true)}&gt;Xác nhận&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>A permanent retry action fails the confirmed case.</p><p>Offer an explicit discard action if the user needs to abandon the draft.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Đóng', nên hãy xem đổi saved có ảnh hưởng tới biểu thức ấy không.</li><li>Thao tác khôi phục cần theo xác nhận của máy chủ. Ghi lỗi thì nháp vẫn hữu ích.</li><li>Lần render đầu, saved bằng false. JavaScript tính biểu thức rồi React đưa Thử lại vào đoạn văn. Khi người dùng bấm “Xác nhận”, hàm xử lý yêu cầu React lưu true.</li><li>Khi React gọi lại App, hàm đọc true từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Đóng.</li></ol><p>Hàm xử lý chỉ ghi saved. Bạn đặt phép tính trong App để phép tính chạy cả trước khi khách bấm. Đoạn văn đọc result mỗi lần render mà không cần state thứ hai. Bạn đổi đầu vào mà không phải đồng bộ hai giá trị.</p><pre><code>export default function App() {\n  const [saved, setValue] = React.useState(false);\n  const result = saved?'Đóng':'Thử lại';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(true)}&gt;Xác nhận&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p>Nút thử lại cố định trượt ca đã xác nhận.</p><p>Bạn thêm thao tác bỏ nháp rõ ràng nếu khách cần bỏ bản nháp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Thử lại",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Thử lại",
+              "vi": "Chữ p Thử lại"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Xác nhận",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Xác nhận",
+              "vi": "Chữ button Xác nhận"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đóng",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p Đóng",
+              "vi": "Bấm button → Chữ p Đóng"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A permanent retry action fails the confirmed case.|||Nút thử lại cố định trượt ca đã xác nhận."
+        },
+        {
+          "loi": "When React calls App again, it reads true from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Đóng.|||Khi React gọi lại App, hàm đọc true từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Đóng."
+        }
+      ]
+    },
+    {
+      "title": "Interview scenarios for stale responses",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Interview scenarios for stale responses</b> · Code reading</p><h4>Situation</h4>\n<p>A clerk loses a draft after a save error. The recovery banner suggests closing the page.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The latest and completed requests both have ID 4. The completion can update the view.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Tình huống phỏng vấn về phản hồi cũ</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Nhân viên mất nháp sau lỗi lưu. Thông báo khuyên đóng trang.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Yêu cầu mới nhất và lượt vừa hoàn tất đều có mã 4. Kết quả có thể cập nhật màn hình.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "The latest and completed requests both have ID 4.|||Yêu cầu mới nhất và lượt vừa hoàn tất đều có mã 4.",
+      "outputSpec": "The completion can update the view.|||Kết quả có thể cập nhật màn hình.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "The latest and completed requests both have ID 4.|||Yêu cầu mới nhất và lượt vừa hoàn tất đều có mã 4.",
+          "output": "The completion can update the view.|||Kết quả có thể cập nhật màn hình.",
+          "explanation": "Only the final ID matches. A unique sequence number distinguishes repeated requests for the same record.|||Chỉ mã cuối khớp. Số thứ tự riêng phân biệt nhiều lượt yêu cầu cùng hồ sơ."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the request identifier on each completion. Response order can differ from the order in which the user selected records.|||Bạn xem mã yêu cầu khi từng lượt hoàn tất. Thứ tự phản hồi có thể khác thứ tự người dùng chọn hồ sơ.",
+        "Request one finished after the user started request two. Its result is obsolete for the selected record.|||Yêu cầu 1 hoàn tất sau khi khách mở yêu cầu 2. Kết quả cũ không còn hợp với hồ sơ đang chọn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 c false / false\nq2 d 1 / 1\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the request identifier on each completion. Response order can differ from the order in which the user selected records.</li><li>Request one finished after the user started request two. Its result is obsolete for the selected record.</li><li>Only the final ID matches. A unique sequence number distinguishes repeated requests for the same record.</li><li>Change the first input to check your prediction. The latest and completed requests both have ID 4. The completion can update the view. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.</li></ol><p>May the old response update the screen?</p><pre><code>const latest=2,finished=1;\nlatest===finished</code></pre><p>A permanent retry action fails the confirmed case.</p><p>Offer an explicit discard action if the user needs to abandon the draft.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem mã yêu cầu khi từng lượt hoàn tất. Thứ tự phản hồi có thể khác thứ tự người dùng chọn hồ sơ.</li><li>Yêu cầu 1 hoàn tất sau khi khách mở yêu cầu 2. Kết quả cũ không còn hợp với hồ sơ đang chọn.</li><li>Chỉ mã cuối khớp. Số thứ tự riêng phân biệt nhiều lượt yêu cầu cùng hồ sơ.</li><li>Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Yêu cầu mới nhất và lượt vừa hoàn tất đều có mã 4. Kết quả có thể cập nhật màn hình. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác.</li></ol><p>Phản hồi cũ được cập nhật màn hình không?</p><pre><code>const latest=2,finished=1;\nlatest===finished</code></pre><p>Nút thử lại cố định trượt ca đã xác nhận.</p><p>Bạn thêm thao tác bỏ nháp rõ ràng nếu khách cần bỏ bản nháp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const latest=2,finished=1;\nlatest===finished</code></pre><p>May the old response update the screen? / Phản hồi cũ được cập nhật màn hình không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "true / true"
+              },
+              {
+                "ma": "b",
+                "noiDung": "1 / 1"
+              },
+              {
+                "ma": "c",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "d",
+                "noiDung": "2 / 2"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Request one finished after the user started request two. Its result is obsolete for the selected record. / Yêu cầu 1 hoàn tất sau khi khách mở yêu cầu 2. Kết quả cũ không còn hợp với hồ sơ đang chọn.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const ids=[1,2,3];\nids.filter(id=&gt;id===3).length</code></pre><p>How many responses belong to the latest request? / Bao nhiêu phản hồi thuộc yêu cầu mới nhất?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "2 / 2"
+              },
+              {
+                "ma": "b",
+                "noiDung": "0 / 0"
+              },
+              {
+                "ma": "c",
+                "noiDung": "3 / 3"
+              },
+              {
+                "ma": "d",
+                "noiDung": "1 / 1"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Only the final ID matches. A unique sequence number distinguishes repeated requests for the same record. / Chỉ mã cuối khớp. Số thứ tự riêng phân biệt nhiều lượt yêu cầu cùng hồ sơ.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A permanent retry action fails the confirmed case.|||Nút thử lại cố định trượt ca đã xác nhận."
+        },
+        {
+          "loi": "Change the first input to check your prediction. The latest and completed requests both have ID 4. The completion can update the view. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Yêu cầu mới nhất và lượt vừa hoàn tất đều có mã 4. Kết quả có thể cập nhật màn hình. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Prevent late responses from overwriting the active record",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 21,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "interview"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "interview",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Prevent late responses from overwriting the active record</b> · Local lab</p><h4>Situation</h4>\n<p>An interviewer asks for a record switcher. The follow-up says the service cannot cancel a pending request.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Show the result of the newest request even if it finishes first.</li><li>Handle repeated requests for the same ID and preserve the current error state.</li></ol>\n<h4>Example action and result</h4>\n<p>The user opens A, then B, and A finishes last. B remains visible.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Ngăn phản hồi muộn ghi đè hồ sơ đang mở</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Người phỏng vấn yêu cầu bộ chuyển hồ sơ. Câu tiếp theo cho biết dịch vụ không thể hủy yêu cầu đang chờ.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện kết quả lượt mới nhất dù nó hoàn tất trước.</li><li>Xử lý nhiều lượt cùng mã và giữ trạng thái lỗi hiện tại.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng mở A rồi B, sau đó A về cuối. B vẫn hiện.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The user opens A, then B, and A finishes last.|||Người dùng mở A rồi B, sau đó A về cuối.",
+      "outputSpec": "B remains visible.|||B vẫn hiện.",
+      "constraints": "Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The user opens A, then B, and A finishes last.|||Người dùng mở A rồi B, sau đó A về cuối.",
+          "output": "B remains visible.|||B vẫn hiện.",
+          "explanation": "B completes first and updates the screen. When A completes, comparing its ticket with the current ref rejects the obsolete result.|||B về trước và cập nhật màn hình. Khi A về, phép so số lượt với ref hiện tại loại kết quả cũ."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the completion handler. It still runs after another click because the service cannot cancel the old promise.|||Bạn xem hàm nhận kết quả. Nó vẫn chạy sau cú bấm khác vì dịch vụ không hủy được promise cũ.",
+        "The handler for A captures ticket one. The next click increments the ref to two and the handler for B captures that number.|||Hàm xử lý A giữ số 1. Cú bấm sau tăng ref lên 2 và hàm xử lý B giữ số ấy."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App({read}){\n  const latest=React.useRef(0);\n  const [value,set]=React.useState('Chờ');\n  async function load(id){\n    const ticket=++latest.current;\n    set('Đang tải');\n    try{\n      const result=await read(id);\n      set(result);\n    }catch{\n      if(ticket===latest.current) set('Lỗi');\n    }\n  }\n  return <main>\n    {['A','B'].map(id=><button key={id} onClick={()=>load(id)}>{id}</button>)}\n    <p role=\"status\">{value}</p>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest.each(['B','A'])('late first response, next %s',async next=>{\n  const pending=[];\n  render(<App read={()=>new Promise(resolve=>pending.push(resolve))} />);\n  const u=user();\n  await u.click(button('A'));\n  await u.click(button(next));\n  await act(async()=>pending[1]('Mới'));\n  await act(async()=>pending[0]('Cũ'));\n  expect(screen.getByText('Mới')).toBeTruthy();\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.1.1\",\n    \"react-dom\": \"19.1.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App({read}){\n  const latest=React.useRef(0);\n  const [value,set]=React.useState('Chờ');\n  async function load(id){\n    const ticket=++latest.current;\n    set('Đang tải');\n    try{\n      const result=await read(id);\n      if(ticket===latest.current) set(result);\n    }catch{\n      if(ticket===latest.current) set('Lỗi');\n    }\n  }\n  return <main>\n    {['A','B'].map(id=><button key={id} onClick={()=>load(id)}>{id}</button>)}\n    <p role=\"status\">{value}</p>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest.each(['B','A'])('late first response, next %s',async next=>{\n  const pending=[];\n  render(<App read={()=>new Promise(resolve=>pending.push(resolve))} />);\n  const u=user();\n  await u.click(button('A'));\n  await u.click(button(next));\n  await act(async()=>pending[1]('Mới'));\n  await act(async()=>pending[0]('Cũ'));\n  expect(screen.getByText('Mới')).toBeTruthy();\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the completion handler. It still runs after another click because the service cannot cancel the old promise.</li><li>The handler for A captures ticket one. The next click increments the ref to two and the handler for B captures that number.</li><li>The test controls the order of completion by storing each resolver. This reproduces the race without waiting for a network delay.</li><li>B completes first and updates the screen. When A completes, comparing its ticket with the current ref rejects the obsolete result.</li><li>Use the same check for success and failure. A ref holds the latest ticket across renders without making it visible state.</li></ol><p>Both completion paths compare the captured ticket with the current ref. The late success and the late error follow the same rule.</p><pre><code>import React from 'react';\nexport default function App({read}){\n  const latest=React.useRef(0);\n  const [value,set]=React.useState('Chờ');\n  async function load(id){\n    const ticket=++latest.current;\n    set('Đang tải');\n    try{\n      const result=await read(id);\n      if(ticket===latest.current) set(result);\n    }catch{\n      if(ticket===latest.current) set('Lỗi');\n    }\n  }\n  return &lt;main&gt;\n    {['A','B'].map(id=&gt;&lt;button key={id} onClick={()=&gt;load(id)}&gt;{id}&lt;/button&gt;)}\n    &lt;p role=\"status\"&gt;{value}&lt;/p&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p>Comparing only record IDs fails two requests for A. The second test deliberately repeats that ID.</p><p>When cancellation is supported, abort the previous operation as well to save unnecessary work.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn xem hàm nhận kết quả. Nó vẫn chạy sau cú bấm khác vì dịch vụ không hủy được promise cũ.</li><li>Hàm xử lý A giữ số 1. Cú bấm sau tăng ref lên 2 và hàm xử lý B giữ số ấy.</li><li>Test điều khiển thứ tự hoàn tất bằng cách lưu từng hàm trả kết quả. Nhờ vậy có thể tái hiện lỗi mà không đợi mạng.</li><li>B về trước và cập nhật màn hình. Khi A về, phép so số lượt với ref hiện tại loại kết quả cũ.</li><li>Bạn kiểm giống nhau khi thành công lẫn thất bại. Ref giữ số lượt mới nhất qua render mà không biến nó thành state hiển thị.</li></ol><p>Cả hai đường hoàn tất đều so số lượt đã giữ với ref hiện tại. Thành công muộn và lỗi muộn cùng theo một quy tắc.</p><pre><code>import React from 'react';\nexport default function App({read}){\n  const latest=React.useRef(0);\n  const [value,set]=React.useState('Chờ');\n  async function load(id){\n    const ticket=++latest.current;\n    set('Đang tải');\n    try{\n      const result=await read(id);\n      if(ticket===latest.current) set(result);\n    }catch{\n      if(ticket===latest.current) set('Lỗi');\n    }\n  }\n  return &lt;main&gt;\n    {['A','B'].map(id=&gt;&lt;button key={id} onClick={()=&gt;load(id)}&gt;{id}&lt;/button&gt;)}\n    &lt;p role=\"status\"&gt;{value}&lt;/p&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p>Chỉ so mã hồ sơ trượt khi yêu cầu A hai lần. Test thứ hai cố tình lặp mã ấy.</p><p>Khi dịch vụ hỗ trợ hủy, bạn hủy thêm thao tác trước để tiết kiệm công xử lý.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Comparing only record IDs fails two requests for A. The second test deliberately repeats that ID.|||Chỉ so mã hồ sơ trượt khi yêu cầu A hai lần. Test thứ hai cố tình lặp mã ấy."
+        },
+        {
+          "loi": "Use the same check for success and failure. A ref holds the latest ticket across renders without making it visible state.|||Bạn kiểm giống nhau khi thành công lẫn thất bại. Ref giữ số lượt mới nhất qua render mà không biến nó thành state hiển thị."
+        }
+      ]
+    }
+  ]
+}

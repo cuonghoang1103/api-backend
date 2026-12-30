@@ -11,8 +11,7 @@ export function quiz(title,context,examples,questions,steps) {
     examples,'The snippets use plain JavaScript to isolate one rule.~Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.',steps,[],{quiz:true,lead:'The first snippet shows the operation under review.~Đoạn mã đầu cho thấy thao tác mà người duyệt đang xem xét.'});
   const original = ex.giaiThich;
   addQuestions(ex,questions.map(([code,ask,answers,why],i)=>question(code,ask,answers,why,'q'+(i+1))));
-  ex.giaiThich = both(l=>original[l]+questions.map(([code,ask,answers,why],i)=>
-    '<p><b>'+(i+1)+'. '+p(answers[0],l)+'</b> '+(steps.includes(why)?'':p(why,l))+'</p>').join(''));
+  ex.giaiThich = both(l=>steps.includes(questions[1][3])?original[l]:original[l].replace('</ol>','<li>'+p(questions[1][3],l)+'</li></ol>'));
   ex._review.probe = questions.map(([code,ask,answers])=>({code,expected:pair(answers[0]).en}));
   return ex;
 }
@@ -58,9 +57,8 @@ export function worked(kind,title,code,patch,story,goal,example,reason,checks,ex
 export function brief(kind,title,code,patch,context,action,result,rule,trace,edge,error,alternative,checks,extra={}) {
   const [goal,extraGoal] = rule;
   const [source,change,transition,verify] = trace;
-  const scenario = both(l=>'<p>'+p(action,l)+' '+p(result,l)+'</p>');
   return worked(kind,title,code,patch,context,[goal,extraGoal],[action,result],
-    [source,change,transition,verify,error,alternative],checks,{...extra,lead:edge,note:extra.note??scenario});
+    [source,change,transition,verify,error,alternative],checks,{...extra,lead:edge,note:extra.note});
 }
 function contrastExample(title) {
   const examples = {
@@ -70,7 +68,7 @@ function contrastExample(title) {
     'Reading missing and repeated URL parameters':'For zone=C, get returns C.~Với chuỗi zone=C, hàm get trả C.',
     'Changing a station during a reservation':'A new draft with no slot displays an empty time.~Nháp mới chưa chọn giờ sẽ hiện ô giờ trống.',
     'HTTP errors and late responses':'A response with status 200 has ok set to true.~Với mã 200, thuộc tính ok có giá trị true.',
-    'Query identity and freshness':'Two keys built with the same numeric id serialize identically.~Hai khóa cùng dùng mã dạng số cho cùng chuỗi sau khi mã hóa.',
+    'Query identity and freshness':'Two keys built with the same numeric id identify the same query.~Hai khóa chứa cùng mã dạng số đại diện cho cùng một truy vấn.',
     'Optimistic changes and rollback':'A successful reservation keeps the reduced quantity.~Nếu máy chủ chấp nhận lượt giữ, số lượng đã giảm được giữ nguyên.',
     'Choosing whether to retry and what to display':'An initial 500 response meets the retry rule.~Nếu phản hồi đầu có mã 500, quy tắc cho phép thử lại.',
     'Storage defaults and delayed search':'A missing entry with value null gives A for both fallbacks.~Nếu giá trị là null, cả hai biểu thức dự phòng đều cho A.'
@@ -85,8 +83,9 @@ export function readingPair(title,story,first,second,steps) {
 
 export function topic(title,context,first,second,contrast,trap,alternative) {
   const steps = [
-    context,contrast,first[3],
+    contrast,first[3],
     second[3],
+    contrastExample(title),
     trap,
     alternative
   ];
@@ -95,19 +94,10 @@ export function topic(title,context,first,second,contrast,trap,alternative) {
 }
 export function exerciseCard(kind,title,code,patch,context,goals,sample,steps,checks,extra={}) {
   const [origin,change,result,edge,trap,alternative] = steps;
-  const lead = extra.lead??'The decisive code is where the current value reaches the next operation.~Đoạn mã sau cho thấy chương trình dùng giá trị hiện tại cho thao tác kế tiếp như thế nào.';
-  return worked(kind,title,code,patch,context,goals,sample,[origin,change,result,edge,trap,alternative],checks,
-    {...extra,lead,note:extra.note??both(l=>'<p>'+p(sample[0],l)+' '+p(sample[1],l)+'</p>')});
+  return worked(kind,title,code,patch,context,goals,sample,steps,checks,extra);
 }
 
 export function caseFile(kind,title,code,patch,story,goal,example,notes,checks,extra={}) {
   const [source,rule,change,edge,trap,alt] = notes;
-  const first = both(l=>p(story,l));
-  const result = both(l=>p(example[0],l)+' '+p(example[1],l));
-  const lead = extra.lead ?? 'The transition depends on this part of the code.~Đoạn mã sau quyết định cách chương trình chuyển trạng thái.';
-  const steps = [source,change,edge,rule,trap,alt];
-  const ex = worked(kind,title,code,patch,story,goal,example,steps,checks,{...extra,lead});
-  ex[6][0]=first.en+' '+source.split('~')[0]+'~'+first.vi+' '+source.split('~')[1];
-  ex[6][3]=result.en+' '+rule.split('~')[0]+'~'+result.vi+' '+rule.split('~')[1];
-  return ex;
+  return worked(kind,title,code,patch,story,goal,example,[source,change,edge,rule,trap,alt],checks,extra);
 }

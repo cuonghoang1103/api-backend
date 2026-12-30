@@ -3,6 +3,8 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-system-design/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-06T05:27. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import G02_3 from './giang/sysd-02-3.mjs';
+
 export default {
   title: "Chapter 2 — From one server to a million users|||Chương 2 — Từ một máy chủ tới một triệu người dùng",
   description: "Mỗi bước nâng cấp: khi nào cần, làm gì, trả giá gì.",
@@ -2220,6 +2222,7 @@ ssh deploy@vps-prod "flock -n /tmp/labflow-deploy.lock /opt/labflow/swap-and-ver
       isFreePreview: true,
       description: "Mở rộng ngang tầng ứng dụng từ một máy chủ lên nhiều app server không trạng thái sau load balancer: phiên ra Redis/JWT, upload thẳng lên object storage, rolling deploy không rơi request và cron chỉ chạy một nơi.",
       content: `
+${G02_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.3 · Horizontal scaling &amp; stateless app tier</span>
 <h2>Stage 3: stateless app servers behind a load balancer</h2>

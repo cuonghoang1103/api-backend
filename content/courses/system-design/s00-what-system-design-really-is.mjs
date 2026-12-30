@@ -3,6 +3,9 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-system-design/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-01T20:43. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import G00_8 from './giang/sysd-00-8.mjs';
+import G00_9 from './giang/sysd-00-9.mjs';
+
 export default {
   title: "Section 0 — What system design really is|||Mục 0 — System design thật ra là gì",
   description: "Không phải vẽ hộp — là ra quyết định có số liệu và chịu trách nhiệm với nó.",
@@ -15,6 +18,7 @@ export default {
       description: "Hiểu system design bằng hình ảnh bếp ăn 10 lên 10.000 suất/ngày, lịch sử từ mainframe tới cloud, các vụ ra mắt sập thật, chạy mô phỏng quá tải bằng Node và chọn đề tài dự án xuyên khoá.",
       // tiêu đề Gemini đề xuất (chưa dùng): Start here (1/2) — System design in plain words, history, and collapsed launches|||Bắt đầu tại đây (1/2) — System design đời thường, lịch sử, và những lần ra mắt sập
       content: `
+${G00_8}
 <div class="ml-en">
 <span class="eyebrow">Section 0 · Start here (1/2) · What system design really is</span>
 <h2>System design is not drawing boxes — it is making numbered decisions so your system survives real traffic</h2>
@@ -933,6 +937,7 @@ SLO 99.99% / thang 30 ngay (43,200 phut) -&gt; duoc phep gian doan toi da: 4.32 
       isFreePreview: true,
       description: "Phân biệt thiết kế hệ thống thực chiến với khung phỏng vấn 45 phút qua demo SQLite và mô hình chi phí, vạch rõ lộ trình 3 khoá và nhịp học tạo Design Doc nộp được sau mỗi chương.",
       content: `
+${G00_9}
 <div class="ml-en">
 <span class="eyebrow">Section 0 · Start here (2/2) · Outcomes, gap from interviews, and study method</span>
 <h2>Whiteboard boxes are only the opening 20% — after this course, you can hand over a design with schemas, cost math, failure plans, and a runnable prototype</h2>

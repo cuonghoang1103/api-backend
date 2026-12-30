@@ -1,0 +1,26 @@
+/** Bài nào có phần "học theo slide" (sinh bằng công cụ, chỉ thêm khi ảnh slide đã lên R2). */
+import G00_1 from './agt-00-1.mjs';
+import G00_2 from './agt-00-2.mjs';
+import G00_3 from './agt-00-3.mjs';
+import G00_8 from './agt-00-8.mjs';
+import G00_9 from './agt-00-9.mjs';
+import G01_1 from './agt-01-1.mjs';
+import G01_2 from './agt-01-2.mjs';
+import G01_3 from './agt-01-3.mjs';
+import G01_4 from './agt-01-4.mjs';
+import G01_5 from './agt-01-5.mjs';
+import G01_6 from './agt-01-6.mjs';
+
+export const GIANG = {
+  'agt-0-1-vong-lap-agent': G00_1,
+  'agt-0-2-khi-nao-can-agent': G00_2,
+  'agt-0-3-phong-lab': G00_3,
+  'agt-0-8-bat-dau-tai-day': G00_8,
+  'agt-0-9-bat-dau-khi-khong-co': G00_9,
+  'agt-1-1-tu-viet-loop': G01_1,
+  'agt-1-2-trang-thai': G01_2,
+  'agt-1-3-diem-dung': G01_3,
+  'agt-1-4-framework-vs-tu-viet': G01_4,
+  'agt-1-5-langchain-llamaindex-sdk': G01_5,
+  'agt-1-6-lab': G01_6,
+};

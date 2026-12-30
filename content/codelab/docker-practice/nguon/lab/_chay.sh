@@ -41,6 +41,13 @@ don() {
 trap don EXIT
 trap 'exit 1' TERM INT
 if [ -n "$(docker ps -aq --filter "name=dkp-$DKP_LAB")" ]; then echo "Đã có container tên dkp-$DKP_LAB" >&2; DON=''; exit 1; fi
+if [[ $DKP_LAB =~ ^c[456] ]] && [ -n "$(docker images -q --filter "reference=dkp-$DKP_LAB:*")" ]; then
+  echo "Đã có ảnh tên dkp-$DKP_LAB" >&2
+  trap - EXIT
+  cd /
+  rm -r "$work"
+  exit 1
+fi
 khoi() { echo "### $1"; }
 im() { eval "$1" >&2; _ma=$?; }
 _dat() { return "$_ma"; }

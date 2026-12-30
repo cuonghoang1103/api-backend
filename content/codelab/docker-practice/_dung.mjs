@@ -42,8 +42,12 @@ export function images(lab) {
 
 const choices = lessons.flatMap(m => m.tasks.filter(t => t.options))
 function positionsForTrack() {
+  // Giữ thứ tự đáp án đã xuất của ba chương đầu khi thêm bài mới.
+  const first = lessons.filter(m => Number(m.number[0]) <= 3).flatMap(m => m.tasks.filter(t => t.options)).length
+  const old = xaoTheoKhoa(Array.from({ length: first }, (_, i) => i % 4), 'docker-practice-1')
+  const extra = choices.slice(first).map((_, i) => (first + i) % 4)
   for (let salt = 0; salt < 1024; salt++) {
-    const list = xaoTheoKhoa(choices.map((_, i) => i % 4), 'docker-practice-' + salt)
+    const list = [...old, ...xaoTheoKhoa(extra, 'docker-practice-next-' + salt)]
     if (!coMauLap(list.map(n => ({ dapAn: ['abcd'[n]], luaChon: [1, 2, 3, 4] })))) return list
   }
   throw Error('Không xáo được')
@@ -146,13 +150,13 @@ export function build(m, d) {
 export function lesson(url) {
   const slug = url.split('/').at(-1).slice(0, -4)
   const m = lessons.find(l => l.slug === slug)
-  return { slug, ten: m.ten, khoa: 'docker', baiHoc: slug, gonTruong: true, de: m.tasks.map(d => build(m, d)) }
+  return { slug, ten: m.ten, khoa: 'docker', baiHoc: m.baiHoc ?? slug, gonTruong: true, de: m.tasks.map(d => build(m, d)) }
 }
 if (process.argv[1] === import.meta.filename) {
   const track = {
     groupSlug: 'cuongthai', slug: 'docker-practice', name: 'Docker · Luyện tập', language: 'text', color: '#2496ED',
     status: 'PUBLISHED', capNhatMoTa: true, level: 'BEGINNER',
-    description: 'Chương 1–3. Theo dõi vòng đời container, đọc log, kiểm tra giới hạn và xác định bản ảnh đang chạy.',
+    description: 'Chương 1–6. Theo dõi container, đọc log, viết Dockerfile, kiểm tra cache và dựng ảnh nhỏ, an toàn.',
     modules: lessons.map(m => ({ slug: m.slug, name: m.ten, level: 'BEGINNER', description: m.tasks.length + ' đề · ' + m.tasks.map(t => t.title[1]).join(' · ') })),
   }
   for (const m of lessons) writeFileSync(file('nguon/' + m.slug + '.mjs'),

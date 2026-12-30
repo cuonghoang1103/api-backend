@@ -20,16 +20,42 @@ case ${1:-} in
       if [ "$prev" = -p ]; then case $a in 127.0.0.1:28[0-9][0-9][0-9]:*|127.0.0.1::*) ;; *) no "cổng $a" ;; esac; fi
       prev=$a
     done
-    extra=(--pull=never --cpus 0.5 --label "dkp.lab=$lab")
+    extra=()
+    case " $* " in *' --pull=never '*) ;; *) extra+=(--pull=never) ;; esac
+    case " $* " in *' --cpus 0.5 '*) ;; *) extra+=(--cpus 0.5) ;; esac
+    case " $* " in *" --label dkp.lab=$lab "*) ;; *) extra+=(--label "dkp.lab=$lab") ;; esac
     case " $* " in *' --memory '*) ;; *) extra+=(--memory 128m) ;; esac
     exec "$real" "$verb" "${extra[@]}" "$@" ;;
   ps|images)
     case " $* " in *"$mine"*|*"dkp.lab=$lab"*) ;; *) no "liệt kê phải lọc theo $mine" ;; esac ;;
-  rm|stop|kill|start|restart|update|rename|exec|cp|pause|unpause|commit|save|build) own "$@" ;;
+  build)
+    shift
+    tag='' label='' prev=''
+    for a in "$@"; do
+      case $prev in
+        -t) tag=$a ;;
+        --label) label=$a ;;
+        --cache-to) [[ $lab =~ ^c54[ab]$ && $a = type=local,dest=dkp-$lab-cache,mode=max ]] || no "đích cache" ;;
+        --cache-from) [[ $lab = c54b && $a = type=local,src=dkp-$lab-cache ]] || no "nguồn cache" ;;
+      esac
+      case $a in
+        --pull*|--tag*|-t?*|--label=*|--output*|-o*|--push|--cache-to=*|--cache-from=*|--builder*|--build-context*|--file*|-f?*) no "$a" ;;
+      esac
+      prev=$a
+    done
+    [[ $tag =~ ^dkp-$lab:[a-z0-9]+$ && $label = "dkp.lab=$lab" && $prev = ctx ]] || no "build: tên, nhãn hoặc ngữ cảnh"
+    if old=$("$real" image inspect "$tag" --format '{{index .Config.Labels "dkp.lab"}}' 2>/dev/null); then
+      [ "$old" = "$lab" ] || no "ảnh $tag đã có chủ"
+    fi ;;
+  rm|stop|kill|start|restart|update|rename|exec|cp|pause|unpause|commit|save) own "$@" ;;
   tag) own "${@: -1}" ;;
   image)
     case ${2:-} in
-      rm) own "$@" ;;
+      rm)
+        if [[ $lab =~ ^c[456] ]]; then
+          [[ $# = 3 && $3 =~ ^dkp-$lab:[a-z0-9]+$ ]] || no "tên ảnh"
+          [ "$("$real" image inspect "$3" --format '{{index .Config.Labels "dkp.lab"}}')" = "$lab" ] || no "nhãn ảnh"
+        else own "$@"; fi ;;
       inspect) ;;
       *) no "image ${2:-}" ;;
     esac ;;

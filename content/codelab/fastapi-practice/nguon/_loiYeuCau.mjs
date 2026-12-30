@@ -40,7 +40,7 @@ Viết \`repair(form)\` cho POST /repairs. ~Nhận contact chứa chuỗi name k
 Chuông báo im lặng
 Sửa \`rename\` ở PATCH /bells/{room}. ~Đọc room nguyên từ đường dẫn. ~Đọc ring kiểu boolean từ query, mặc định false. ~Đọc chuỗi label bắt buộc từ thân JSON. ~Trả 200 với {"room":room,"ring":ring,"label":label}. ~Thiếu nhãn hoặc sai kiểu nhận 422.|Fix \`rename\` at PATCH /bells/{room}. ~Read integer room from the path. ~Read boolean ring from the query, default false. ~Require string label in the JSON body. ~Return 200 with {"room":room,"ring":ring,"label":label}. ~Missing labels and bad types get 422.
 Danh sách tập dượt
-Ghi hai từ điển JSON đầu tiên và mã HTTP của lượt cuối.|Record the first two JSON objects and the final HTTP status.
+Ghi hai từ điển JSON đầu tiên và mã HTTP của lượt cuối. \`client\` ở đây được tạo với \`raise_server_exceptions=False\`, nên lỗi phía máy chủ trở thành một mã HTTP như khách thật nhìn thấy.|Record the first two JSON objects and the final HTTP status. This \`client\` was created with \`raise_server_exceptions=False\`, so a server error arrives as an HTTP status, just as a real caller would see it.
 Mục lục công khai
 Viết \`catalogue()\` cho GET /art. ~Dùng model đầu ra để trả 200 với danh sách \`rows\` theo thứ tự. ~Mỗi dòng chỉ có \`title\` dạng chữ và \`year\` nguyên. ~OpenAPI phải mô tả câu trả lời là mảng.|Write \`catalogue()\` for GET /art. ~Use a response model and return 200 with \`rows\` in order. ~Expose only string \`title\` and integer \`year\`. ~OpenAPI should describe an array.
 Bảng cây giống

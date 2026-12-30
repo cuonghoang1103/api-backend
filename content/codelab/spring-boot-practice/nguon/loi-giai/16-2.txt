@@ -1,0 +1,67 @@
+=== 162-1
+[vi]
+Khóa riêng loại được chuyện hai người tranh cùng một khóa. Nhưng ở dòng 4, luồng vẫn đang giữ một monitor khi gọi sleep. Trên Java 21, chính việc đó khiến luồng mang bị giữ lại.
+
+**Thử bỏ khối synchronized** quanh sleep khi không có dữ liệu chung. Luồng ảo có thể nhường luồng mang lúc chờ. Nếu cần bảo vệ dữ liệu, chỉ giữ khóa ở đoạn thật sự sửa dữ liệu.
+
+Đừng áp nguyên kết luận này cho mọi bản Java. Từ Java 24, synchronized thông thường không còn gây kiểu ghim này. Kiểm bản JDK trước khi đề xuất đổi khóa.
+
+[en]
+A private lock rules out competition for that lock. At line 4 the thread still holds a monitor when it sleeps. On Java 21 that keeps the carrier occupied.
+
+**Try removing synchronized** around sleep when no data is shared. The virtual thread can release its carrier while waiting. If state needs protection, lock only the section that changes it.
+
+This conclusion depends on the JDK. Starting in Java 24 ordinary synchronized blocks no longer cause this form of pinning. Check the version before proposing a lock change.
+
+=== 162-2
+[vi]
+Vẽ ba chỗ trống. Đợt đầu nhận 1, 2, 3. Đợt hai nhận 4, 5, 6. Khách thứ 7 vẫn phải chờ thêm 40 ms dù hai chỗ còn lại bỏ trống.
+
+[code]
+
+Vì sao cộng số luồng trừ một? Với 7 khách, cộng 2 thành 9, chia 3 được 3 đợt. Với 6 khách, cộng 2 thành 8, chia nguyên vẫn ra 2. **Cộng một đợt vô điều kiện** sẽ làm 8 4 25 thành 75 thay vì 50.
+
+Khi chuyển sang luồng ảo, mô hình này không còn mô tả đúng việc chờ I/O có thể nhường luồng mang. Bạn cần xem thêm giới hạn từ dịch vụ ngoài.
+
+[en]
+Draw three slots. The first wave takes 1, 2, 3. The second takes 4, 5, 6. Customer seven still waits another 40 ms even with two empty slots.
+
+[code]
+
+Why add the thread count minus one? Seven plus two makes nine, giving three waves. Six plus two makes eight, still two waves after integer division. **Always adding one wave** makes 8 4 25 take 75 instead of 50.
+
+Virtual threads can release carriers during compatible blocking I/O, so this model no longer fits. Check the downstream service’s limits too.
+
+=== 162-3
+[vi]
+Trước tiên hãy gạch dưới chữ JDBC trong đề. Dù Tomcat nhận bao nhiêu lượt, một lượt muốn vào kho phải có một trong tám kết nối.
+
+Một kết nối phục vụ 1000 chia 100 bằng 10 lượt mỗi giây. Tám kết nối cho **80 lượt mỗi giây**. Nếu lấy 400 nhân 10, bạn đã giả sử mỗi luồng có một kết nối riêng.
+
+Bật luồng ảo có thể giúp nhận thêm yêu cầu đang chờ. Khi pool đã đầy, điều đó còn có thể làm hàng đợi dài hơn. Đo thời gian giữ kết nối trước khi quyết định tăng pool.
+
+[en]
+Underline JDBC in the question. However many requests Tomcat accepts, each database operation needs one of eight connections.
+
+One connection serves 1000 divided by 100, or ten requests per second. Eight give **80 requests per second**. Multiplying by 400 would assume one connection per thread.
+
+Virtual threads can accommodate more waiting callers. With a full pool that can lengthen the queue. Measure hold times before increasing pool size.
+
+=== 162-4
+[vi]
+Hãy tưởng tượng tám ghế, ba ghế đã dành trước. Còn năm ghế cho 12 người, vậy nhận năm. Nếu chỉ có ba người thì ghế trống không tự tạo thêm khách.
+
+[code]
+
+**Hai đầu vào bắt hai lỗi khác nhau**. 10 2 3 cho 3, bản đầu in 8. Với 5 7 3, phép trừ cho -2, cần chặn về 0 trước khi chọn số nhỏ hơn.
+
+Ở máy chủ thật, tính được số này chưa đủ để giữ chỗ khi hai luồng vào cùng lúc. Bạn cần cơ chế cấp quyền đồng thời như Semaphore và trả quyền ngay khi xong.
+
+[en]
+Picture eight seats with three reserved. Five remain for twelve customers, so admit five. If only three people wait, empty seats do not create more customers.
+
+[code]
+
+**Two inputs expose different bugs.** For 10 2 3 the answer is 3, while the starter prints 8. For 5 7 3 subtraction gives -2. Clamp to zero before taking the smaller number.
+
+On a server, this calculation alone cannot reserve slots for simultaneous callers. Use a concurrency mechanism such as Semaphore and release permits when work finishes.

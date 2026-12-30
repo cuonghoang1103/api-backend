@@ -1,0 +1,67 @@
+=== 153-1
+[vi]
+Cùng mức INFO, cùng mẫu có hai ô, nhưng dòng đầu ở luồng HTTP còn dòng sau ở task-2. Điểm cần kiểm là chỗ giao việc cho executor.
+
+**Thử tìm 840173ac**. Bạn chỉ thấy dòng đầu. Tăng mức log có thể cho thêm dòng nhưng chẳng điền được hai ô trống. Khi bật truyền ngữ cảnh, traceId có thể đi theo, còn requestId tự đặt cần đăng ký cách lấy và phục hồi riêng.
+
+Nếu thư được gửi qua hàng đợi, hãy cân nhắc mang mã liên kết trong bản tin. Cách đó đi qua được ranh giới tiến trình, đổi lại cần quy ước chung giữa bên gửi và nhận.
+
+[en]
+Both lines use INFO and the same two slots. The first runs on an HTTP thread, the second on task-2. Inspect the handoff to the executor.
+
+**Search for 840173ac.** Only the first line matches. More logging cannot fill empty slots. Context propagation can carry traceId, while a custom requestId needs its own capture and restoration mechanism.
+
+For queued mail, consider carrying a correlation ID in the message. That crosses process boundaries but requires a shared contract between producer and consumer.
+
+=== 153-2
+[vi]
+Đọc T1 đầu tiên như câu hỏi, phần sau mới là dữ liệu. Vậy vòng lặp bắt đầu ở 1. Mỗi cặp tách thành hai phần, dùng mã để quyết định và dùng tên bước để in.
+
+[code]
+
+T1:read khớp, T10:wait bị bỏ, T1:save khớp. Nếu dùng startsWith thì bạn thấy read,wait,save và tưởng lần lưu đã bị chậm. **Một chữ số thừa đủ đổi kết luận.**
+
+Khi có hệ thống tìm kiếm log, hãy lọc theo trường traceId đầy đủ. Mã rút gọn tiện nhìn trên màn hình nhưng hai lượt có thể trùng đoạn đầu.
+
+[en]
+Read the initial T1 as the question. The data starts at index 1. Split each pair, use the ID to decide and the step to print.
+
+[code]
+
+T1:read matches, T10:wait is skipped, T1:save matches. With startsWith you see read,wait,save and may blame a delay on checkout. **One extra digit changes the conclusion.**
+
+In a log search tool, filter by the complete traceId field. Short IDs fit the screen but distinct requests can share a prefix.
+
+=== 153-3
+[vi]
+Hãy hỏi người giao việc họ cần trả lời câu hỏi nào. Nếu chỉ cần tìm lần cấp máy thất bại, T7 và BUSY đã nối được các dòng liên quan. Nếu cần phân biệt phòng, hỏi thêm mã phòng có được phép ghi không.
+
+**Vì sao hỏi trước?** Một đối tượng request có thể có thêm trường sau lần nâng cấp. In cả đối tượng hôm nay tưởng an toàn, ngày mai lại kéo theo token. DEBUG cũng có thể được bật đúng lúc trực đêm.
+
+Chọn trường ngay nơi ghi. Bộ lọc tập trung vẫn hữu ích để phát hiện sai sót, nhưng khi đó thông tin đã rời khỏi nơi tạo log.
+
+[en]
+Ask what support needs to establish. For a failed checkout, T7 and BUSY may already link the relevant records. If they need a room, ask whether its identifier is approved.
+
+**Why ask first?** A request object can gain fields during an upgrade. Printing the whole object may look safe today and include a token tomorrow. DEBUG can be enabled during the incident itself.
+
+Select fields at the logging call. Central filters can catch mistakes, but the data has already left the logging site by then.
+
+=== 153-4
+[vi]
+Đừng bắt đầu bằng câu hỏi “có những trường nhạy cảm nào?”. Bạn không biết biểu mẫu tháng sau có gì. Hãy hỏi “quầy đã duyệt trường nào?”. Chỉ có hai tên.
+
+[code]
+
+**Chạy tay** traceIdExtra=Z traceId=T2. Tên đầu gần giống nhưng không nằm trong tập. Chỉ in traceId=T2. So tiền tố sẽ giữ cả Z. Bản đầu còn giữ token=X trong ca mẫu.
+
+Mô hình này giả sử giá trị đã được kiểm. Trong ứng dụng thật, mã theo dõi phải đúng định dạng và log cần xử lý ký tự xuống dòng. Một kiểu riêng cho sự kiện giúp người duyệt nhìn thấy ngay trường nào được đưa ra.
+
+[en]
+Start with the fields the desk has approved. You cannot predict every sensitive field a future form might add. Here you have exactly two approved names.
+
+[code]
+
+**Trace** traceIdExtra=Z traceId=T2. The first name looks similar but is absent from the set. Print only traceId=T2. Prefix matching also retains Z. The starter leaks token=X in the sample.
+
+This model assumes validated values. In production, validate trace IDs and handle line breaks in logs. A dedicated event type lets reviewers see exactly which fields leave the application.

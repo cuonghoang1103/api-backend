@@ -63,6 +63,8 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 12() { return dich('API cho frontend', 'Frontend APIs'); },
     get 13() { return dich('Bộ nhớ đệm', 'Caching'); },
     get 14() { return dich('Việc nền', 'Background jobs'); },
+    get 15() { return dich('Quan sát hệ thống', 'Observability'); },
+    get 16() { return dich('Hiệu năng', 'Performance'); },
   },
   'java-core-practice': {
     get 0() { return dich('Học Java Core chuyên sâu thế nào', 'How to learn Java Core in depth'); },

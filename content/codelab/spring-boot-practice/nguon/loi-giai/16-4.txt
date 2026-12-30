@@ -1,0 +1,67 @@
+=== 164-1
+[vi]
+Giả sử trả danh sách cần 3 ms, kiểm quyền thêm 2 ms. Chỉ riêng bước kiểm quyền đã tạo chênh lệch, dù hai nền tảng xử lý danh sách nhanh ngang nhau.
+
+Vì vậy hãy cho cả hai kiểm cùng quyền, đọc cùng dữ liệu, trả cùng nội dung và ghi cùng loại số đo. Sau đó mới so thời gian và tỷ lệ lỗi.
+
+**Đo tối giản có vô ích không?** Không. Nó trả lời câu hỏi khác, chi phí cho một đường đi ngắn nhất. Khi chọn nền tảng cho quầy, bạn cần biết chi phí trên đường đi mà khách thật sẽ dùng.
+
+[en]
+Suppose listing takes 3 ms and authorization adds 2 ms. Authorization alone creates a gap even if both platforms list equally fast.
+
+Give both implementations the same permissions, dataset, response and instrumentation. Then compare duration and error rates.
+
+**Is a minimal test useless?** No. It answers a different question about the shortest path. Choosing a desk platform calls for measuring the path real customers use.
+
+=== 164-2
+[vi]
+Bạn đến cùng lúc với ba khách khác nhưng đứng cuối. Sau 20 ms khách đầu xong, sau 25 ms khách thứ hai xong. Đến 35 ms mới tới bạn.
+
+[code]
+
+Số 3 ở đầu chỉ nói có bao nhiêu khách. Cộng cả số ấy ra 38. **Lấy max** có vẻ hợp lý nếu cả ba chạy song song, nhưng đề chỉ có một luồng. Với 2 11 12, max cho 12 thay vì 23.
+
+Đây là mô hình của đoạn xử lý đồng bộ. Lúc chờ I/O bất đồng bộ, vòng lặp có thể chạy việc khác. Với việc nặng CPU, hãy đo chi phí chuyển sang worker trước khi quyết định.
+
+[en]
+You arrive with three other customers and stand last. The first finishes at 20 ms, the second at 25 ms. Your turn comes at 35 ms.
+
+[code]
+
+The opening 3 is a count. Adding it gives 38. **Taking the maximum** would make sense for parallel work, but this model has one thread. For 2 11 12, max gives 12 instead of 23.
+
+This models synchronous callbacks. During asynchronous I/O the loop can process other work. For CPU-heavy tasks, measure the cost of handing work to a worker.
+
+=== 164-3
+[vi]
+Hãy vẽ hai hộp, mỗi hộp có bảy chỗ. Cả hai cùng nói chuyện với một kho, nên kho có thể thấy 14 kết nối.
+
+Nghe “cùng cổng” dễ tưởng cùng pool. Cổng HTTP nhận khách ở phía trước. Kết nối JDBC hay pg đi ra phía sau, do từng tiến trình quản lý.
+
+Khi tính ngân sách thật, cộng cả các máy Spring và tác vụ nền. Đặt trần nhỏ cho mỗi tiến trình bảo vệ kho nhưng có thể tăng thời gian chờ lúc đông khách.
+
+[en]
+Draw two boxes of seven slots each. Both talk to the same database, which can therefore see fourteen connections.
+
+Sharing a port sounds like sharing a pool. The HTTP port is on the incoming side. JDBC or pg connections go out to storage and each process manages its own.
+
+For a real budget, include Spring instances and background jobs too. Small per-process limits protect storage at the cost of longer waits at peak times.
+
+=== 164-4
+[vi]
+Làm ngược từ con số định cấp. Nếu mỗi máy nhận 5 chỗ, bốn máy cần 20, cộng ba chỗ quản trị thành 23. Vượt trần. Với 4 chỗ thì tổng là 19, còn dư một.
+
+[code]
+
+**Chạy tay** 11 2 3. Còn 9, chia hết cho 3. Bản làm tròn lên cũng đúng ở đây, vậy phải có ca 20 3 4 mới lộ lỗi. Nếu dành hết 4 chỗ cho quản trị thì kết quả là 0.
+
+Số 0 là thông tin để báo lại nhóm triển khai. Bạn phải giảm số tiến trình hoặc đổi ngân sách. Chia không đều có thể tận dụng chỗ dư, nhưng cần biết tiến trình nào thực sự bận.
+
+[en]
+Work backwards from a proposed cap. Five slots per worker means twenty for four workers, plus three administration slots. That exceeds the limit. Four per worker gives nineteen total with one spare.
+
+[code]
+
+**Trace** 11 2 3. Nine slots divide evenly by three. Rounding up passes here, which is why 20 3 4 matters. Reserving all four slots for administration gives zero.
+
+Zero is a signal for deployment planning. Reduce process count or revise the budget. Unequal allocations can use spare slots if you know which workers are busiest.

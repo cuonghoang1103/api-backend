@@ -1,0 +1,22 @@
+=== 154-1
+[vi]
+Đọc test outage trước. Nó gọi check(false) rồi hỏi health. Bản đầu ghi false vào available nhưng lại rẽ nhánh theo hằng true, nên người trực thấy UP. Hãy dùng chính available để chọn Health.up() hoặc Health.down().
+
+**Đọc tiếp counters**. Ba lần kiểm có thứ tự false, true, true. Nhãn của từng lần phải lấy từ reachable. Ghi cố định ok khiến dòng ok lên 3 và không có bộ đếm failed.
+
+[code]
+
+Dòng recovered=UP đúng ngay từ bản đầu. Vì sao vẫn cần test đó? Nếu bạn sửa theo kiểu “đã từng lỗi thì mãi DOWN”, outage qua nhưng recovery trượt.
+
+Khi đưa vào Spring Boot, Actuator tổng hợp các chỉ báo sức khỏe. Test này kiểm riêng một chỉ báo và dữ liệu xuất từ registry, chưa kiểm chính sách mở cổng. Nếu muốn xem tỷ lệ lỗi theo phút, dùng tốc độ tăng của hai bộ đếm, đừng chia số tích lũy từ lúc khởi động.
+
+[en]
+Read outage first. It calls check(false), then health. The starter stores false in available but branches on a constant true, so support sees UP. Use available to choose Health.up() or Health.down().
+
+**Now read counters.** The checks run in the order false, true, true. Each tag must come from reachable. Hardcoding ok produces three successes and no failed counter.
+
+[code]
+
+The starter already reports recovered=UP. Why keep that test? A fix that stays DOWN after any failure passes outage but fails recovery.
+
+In Spring Boot, Actuator combines health contributors. This test isolates one contributor and the registry output. It does not exercise endpoint exposure. For a per-minute failure ratio, use the rates of the two counters instead of dividing totals since startup.

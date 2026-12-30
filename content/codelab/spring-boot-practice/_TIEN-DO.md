@@ -1,3 +1,29 @@
+## Chương 15 và 16
+
+| Bài | Chọn | Java | PostgreSQL | Maven |
+|---|---:|---:|---:|---:|
+| 15.1 Actuator | 2 | 2 | 0 | 0 |
+| 15.2 Micrometer | 1 | 2 | 1 | 0 |
+| 15.3 Trace | 2 | 2 | 0 | 0 |
+| 15.4 Lab | 0 | 0 | 0 | 1 |
+| 16.1 HikariCP | 2 | 2 | 0 | 0 |
+| 16.2 Luồng ảo | 2 | 2 | 0 | 0 |
+| 16.3 Đo tải | 2 | 1 | 1 | 0 |
+| 16.4 Spring và Node | 2 | 2 | 0 | 0 |
+| 16.5 Lab | 0 | 0 | 0 | 1 |
+
+30 đề mới. Từ gốc repo, đặt D là `content/codelab/spring-boot-practice/nguon`.
+
+- `node "$D/_maven.mjs" 154 165` chạy riêng từng dự án. Sáu test đạt, hai bản đầu và hai bản sai trượt đúng như dự kiến. Actuator và Micrometer dùng registry Prometheus thật trong bộ nhớ. HikariCP dùng H2 2.3.232.
+- `java -Djdk.tracePinnedThreads=short "$D/_Pin.java"` ghi reason:MONITOR tại dòng 4 trên Java 21.
+- `node "$D/_dung.mjs"` và `node scripts/codelab-xuat-de.mjs --track spring-boot-practice --chi <slug>` dựng từng bài. Với hai bài SQL dùng `node "$D/_pg.mjs" --track spring-boot-practice --chi <slug>` thay lệnh xuất. PostgreSQL 14.19 qua 6 ca mới, kiểm lại 96 ca toàn bộ.
+- `node scripts/kiem-java-vao-ra.mjs --bo spring-boot-practice --chi __<slug>.json --song 1` qua 52 ca mới hai lần. Bản đầu và lỗi mẫu đều bị bắt. `node "$D/_soat-java.mjs"` rà 134 bài, đối chiếu 199 ca, không có sai lệch.
+- `node --import tsx "$D/_soat.mjs"` và `node "$D/_chu.mjs"` qua 369 đề, 2.214 gợi ý, không có câu trùng. `node --import tsx --test frontend/src/lib/codelabToc.test.ts src/services/codeLab.practice.test.ts` qua 40 test. `git diff --check` sạch.
+
+Năm đề cần duyệt kỹ gồm 15.1-2 vì mô hình bỏ ngưỡng kiểm lặp, 15.2-2 vì giả định thời điểm đặt lại, 15.3-4 vì đầu vào đã chuẩn hóa, 16.1-1 vì biểu đồ giả lập và 16.4-2 vì chỉ mô phỏng việc đồng bộ. Chưa chạy trình duyệt hoặc đo tải Tomcat.
+
+Bài 16.1 trong `content/courses/spring-boot/s16-hieu-nang.mjs` có hai điểm lệch giữa số đo và lời giảng. Dòng 18, OUT161A ghi active 0 idle 10 pending 0, nhưng dòng 200 mô tả active 9–10, idle 0–1, pending 90. Cũng trong OUT161A, lỗi chờ ghi 2001 ms và waiting=87, còn dòng 206 trích 2000 ms và waiting=88. Giá trị 90 có thể dùng làm ước tính khi 100 lượt cùng cần 10 kết nối, cần phân biệt với ảnh chụp thật.
+
 ## Vòng 3
 
 | Chương | Chọn | Java | PostgreSQL | Maven | Tổng |

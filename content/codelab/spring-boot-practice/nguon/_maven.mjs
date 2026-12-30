@@ -12,6 +12,7 @@ import './_p8.mjs';
 import './_p9.mjs';
 import './_p11.mjs';
 import './_p4v.mjs';
+import './_p5v.mjs';
 
 const root = path.resolve(dir,'../../../..');
 const temp = fs.mkdtempSync(path.join(dir,'_mvn-'));

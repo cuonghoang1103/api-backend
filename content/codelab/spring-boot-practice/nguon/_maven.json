@@ -1012,6 +1012,55 @@
       ]
     }
   },
+  "154": {
+    "start": {
+      "count": 3,
+      "failed": [
+        "counters",
+        "outage"
+      ],
+      "trace": [
+        "OBS UP",
+        "OBS desk_checks_total{result=\"ok\"} 3.0",
+        "OBS recovered=UP"
+      ]
+    },
+    "solved": {
+      "count": 3,
+      "failed": [],
+      "trace": [
+        "OBS DOWN",
+        "OBS desk_checks_total{result=\"failed\"} 1.0",
+        "OBS desk_checks_total{result=\"ok\"} 2.0",
+        "OBS recovered=UP"
+      ]
+    }
+  },
+  "165": {
+    "start": {
+      "count": 3,
+      "failed": [
+        "twice"
+      ],
+      "trace": [
+        "OBS at lab.Desk.count(Desk.java:28)",
+        "OBS empty=0",
+        "OBS first=2",
+        "OBS java.sql.SQLTransientConnectionException: HikariPool-3 - Connection is not available, request timed out after 306ms (total=1, active=1, idle=0, waiting=0)",
+        "OBS loans=2"
+      ]
+    },
+    "solved": {
+      "count": 3,
+      "failed": [],
+      "trace": [
+        "OBS empty=0",
+        "OBS first=2",
+        "OBS loans=2",
+        "OBS second=2"
+      ]
+    }
+  },
   "m4": {
     "start": {
       "count": 3,

@@ -17,6 +17,7 @@ import './_p8.mjs';
 import './_p9.mjs';
 import './_p11.mjs';
 import './_p4v.mjs';
+import './_p5v.mjs';
 import course from '../../../courses/spring-boot.mjs';
 
 const json = name => JSON.parse(fs.readFileSync(new URL(name, import.meta.url)));

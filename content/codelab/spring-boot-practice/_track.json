@@ -8,7 +8,7 @@
   "status": "PUBLISHED",
   "capNhatMoTa": true,
   "level": "INTERMEDIATE",
-  "description": "Chương 3–14 · Spring Boot 4.1.2, JDK 21. Luyện Java và PostgreSQL trên web, chạy dự án Maven trên máy. Kiến thức Java hiện đại ở bộ Java Core chuyên sâu.",
+  "description": "Chương 3–16 · Spring Boot 4.1.2, JDK 21. Luyện Java và PostgreSQL trên web, chạy dự án Maven trên máy. Kiến thức Java hiện đại ở bộ Java Core chuyên sâu.",
   "modules": [
     {
       "slug": "sb-3-0-ban-do-request",
@@ -531,6 +531,60 @@
       "name": "14.8 Gửi email: xác nhận địa chỉ, đặt lại mật khẩu",
       "level": "INTERMEDIATE",
       "description": "Hộp thư thử · Báo cáo gửi thư · Thư đến quá sớm · Lượt thử còn lại · Thư báo lỗi vĩnh viễn"
+    },
+    {
+      "slug": "sb-15-1-actuator",
+      "name": "15.1 Spring Boot Actuator, an toàn",
+      "level": "INTERMEDIATE",
+      "description": "Ba đèn lúc nửa đêm · Quyết định cho một máy · Cổng quản trị · Danh sách công khai"
+    },
+    {
+      "slug": "sb-15-2-micrometer-prometheus",
+      "name": "15.2 Số đo với Micrometer và Prometheus",
+      "level": "INTERMEDIATE",
+      "description": "Quầy nào cần xem trước? · Giây sau lần khởi động · Nhãn theo từng phiếu · Tuyến nào hay lỗi"
+    },
+    {
+      "slug": "sb-15-3-logging-traceid",
+      "name": "15.3 Log có cấu trúc và tracing",
+      "level": "INTERMEDIATE",
+      "description": "Dòng thư bị lạc · Chọn dòng của một lượt · Phiếu hỗ trợ lúc 02:00 · Dữ liệu ngoài hợp đồng"
+    },
+    {
+      "slug": "sb-15-4-lab-15",
+      "name": "15.4 Lab chương 15 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Hai đèn lệch nhau"
+    },
+    {
+      "slug": "sb-16-1-hikari-pool",
+      "name": "16.1 Kích thước pool kết nối với HikariCP",
+      "level": "INTERMEDIATE",
+      "description": "Bảng trực lúc 00:15 · Trần phục vụ · Lần mượn thứ hai · Thời gian trong hệ thống"
+    },
+    {
+      "slug": "sb-16-2-virtual-threads-tomcat",
+      "name": "16.2 Virtual thread trong server Spring Boot",
+      "level": "INTERMEDIATE",
+      "description": "Khóa riêng vẫn chậm · Lượt chờ cùng lúc · Đổi cấu hình Tomcat · Chỗ trống cho việc nền"
+    },
+    {
+      "slug": "sb-16-3-do-tai",
+      "name": "16.3 Đo tải và profiling",
+      "level": "INTERMEDIATE",
+      "description": "Khoảng trống trong phép đo · Ngưỡng phát hành · Bản đo công bằng · Truy vấn đáng ưu tiên"
+    },
+    {
+      "slug": "sb-16-4-spring-vs-node",
+      "name": "16.4 Spring Boot vs Node.js dưới tải",
+      "level": "INTERMEDIATE",
+      "description": "Hai hệ thống khác việc · Một vòng xử lý · Nhiều tiến trình hơn · Ngân sách kết nối"
+    },
+    {
+      "slug": "sb-16-5-lab-16",
+      "name": "16.5 Lab chương 16 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Kết nối bị giữ lại"
     }
   ]
 }

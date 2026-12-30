@@ -1,0 +1,67 @@
+=== 151-1
+[vi]
+Đọc từ dòng cuối lên. Readiness trả 200 nghĩa là máy được phép nhận khách theo cấu hình hiện tại. Liveness cũng 200, chưa có dấu hiệu tiến trình bị treo.
+
+Vậy 503 ở đâu ra? Đèn tổng tính cả dịch vụ gửi thư. Hãy kiểm tra hàng đợi và nơi gửi trước. Ba mã riêng lẻ chưa đủ để kết luận máy chủ thư hỏng.
+
+**Bẫy lúc trực** là nối đèn tổng vào liveness. Chỉ cần thư chậm, máy đang cấp thiết bị cũng bị khởi động lại. Nếu thư là điều kiện bắt buộc để nhận phiếu, hãy đổi tiêu chí readiness và chấp nhận dừng nhận khách khi thư lỗi.
+
+[en]
+Start at the bottom. Readiness says 200, so this configuration permits traffic. Liveness also says 200. Nothing here suggests a stuck process.
+
+Where does the 503 come from? Overall health includes mail. Check the queue and sender first. The three statuses alone cannot prove that the mail server failed.
+
+**The on-call trap** is wiring overall health into liveness. A delayed email then restarts a working desk. If mail delivery is essential to checkout, include it in readiness and accept that a mail outage will halt new loans.
+
+=== 151-2
+[vi]
+Bạn thử che số đầu bằng tay. Với 503 200 503, còn lại 200 503. Máy sống, vậy bỏ qua nhánh khởi động lại. Máy chưa sẵn sàng, trả DRAIN.
+
+[code]
+
+**Thử đổi đúng một số**. 503 200 200 khác ca đầu ở readiness. Kết quả phải chuyển sang ROUTE. Nếu dùng codes[0] cho nhánh thứ hai, cả hai ca đều ra DRAIN.
+
+Khi viết cấu hình thật, bạn còn phải quyết định chịu được bao nhiêu lần kiểm thất bại liên tiếp. Đợi thêm giúp tránh phản ứng với một lần mất mạng ngắn, đổi lại máy lỗi có thể nhận thêm khách.
+
+[en]
+Cover the first number in 503 200 503. You have 200 503 left. The process is alive, so skip the restart. It is unready, so return DRAIN.
+
+[code]
+
+**Change just one number.** In 503 200 200, readiness has recovered. The result should switch to ROUTE. Reading codes[0] for the second branch produces DRAIN both times.
+
+In production you also choose how many consecutive failures to tolerate. Waiting filters brief network glitches at the cost of sending more traffic to a failing instance.
+
+=== 151-3
+[vi]
+Tách hai câu hỏi. Máy giám sát cần đọc gì? Hai điểm, vậy ghi rõ health,prometheus. Ai được kết nối? Chỉ mạng giám sát, vậy giới hạn đường vào cổng quản trị.
+
+Dấu sao nghe tiện lúc tìm lỗi. Nhưng nếu một bản nâng cấp thêm điểm mới, nó cũng có thể được mở. Đổi 8081 thành 9091 vẫn để nguyên chuyện đó.
+
+Khi nhiều nhóm cùng dùng mạng nội bộ, bạn có thể kiểm thêm danh tính từng máy gọi, đổi lại phải lo cấp và thay thông tin xác thực.
+
+[en]
+Ask two questions. What does the monitor need? Two endpoints, so list health,prometheus. Who can connect? Only the monitoring network, so restrict access to the management port.
+
+The wildcard feels convenient during debugging. A later upgrade can expose a newly added endpoint too. Moving from 8081 to 9091 leaves that risk intact.
+
+On a shared internal network, authenticating individual callers adds protection and requires credential management.
+
+=== 151-4
+[vi]
+Bạn cần trả về một danh sách có thứ tự. Vậy cứ đi theo danh sách đầu. Tập thứ hai chỉ dùng để hỏi nhanh tên này có bị loại không.
+
+[code]
+
+**Chạy tay** với loggers,env,health env,loggers. Hai tên đầu đều có trong tập loại, chỉ còn health. Bản sai coi cả chuỗi env,loggers là một tên. Nó qua ca mẫu chỉ có một tên loại, nhưng ca này lại giữ cả ba.
+
+Ở quầy thật, kiểm danh sách mới chỉ là bước đầu. Điểm quản trị còn phải tồn tại, được phép truy cập và có quy tắc bảo vệ phù hợp.
+
+[en]
+You need an ordered result, so follow the first list. The second set answers one question quickly. Is this name excluded?
+
+[code]
+
+**Trace** loggers,env,health env,loggers. Both initial names are excluded, leaving health. A faulty version treats env,loggers as a single name. It passes the one-exclusion example but keeps all three here.
+
+For a deployed desk, exposure is only the first check. The endpoint must exist, be accessible and have appropriate authorization.

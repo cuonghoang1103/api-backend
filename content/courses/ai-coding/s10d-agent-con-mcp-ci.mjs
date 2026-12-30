@@ -118,6 +118,10 @@ jobs:
           MOC: \${{ github.base_ref }}
           ANTHROPIC_API_KEY: \${{ secrets.ANTHROPIC_API_KEY }}`;
 
+import G10_8 from './giang/aic-10-8.mjs';
+import G10_9 from './giang/aic-10-9.mjs';
+import G10_10 from './giang/aic-10-10.mjs';
+
 export default {
   lessons: [
     {
@@ -127,6 +131,7 @@ export default {
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358. Nhiệm vụ 10 phút: viết agent soát mã chưa đọc cuộc trò chuyện nào, để nó tìm lỗi trong bản sửa bạn vừa khen. Đo thật: giao agent con thì túi nhẹ hơn mà hoá đơn nặng hơn, hai agent chung một thư mục thì chẳng ai commit được, hai worktree thì đụng nhau lúc gộp.',
       content: `
+${G10_8}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Claude Code</span>
 <h2>Subagents and worktrees: more than one at a time</h2>
@@ -345,6 +350,7 @@ ${ds(['Để một người chưa đọc cuộc trò chuyện soát bản sửa.
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358. Nhiệm vụ 10 phút: cho agent tự đọc danh sách việc của nhóm qua một MCP server 53 dòng chỉ đọc. Đo thật: 40 tool nặng thêm bao nhiêu, luật quyền cho tool MCP viết thế nào, gặp chữ của người lạ trong danh sách thì sao. Rồi gói skill, hook, agent của chương này thành một plugin.',
       content: `
+${G10_9}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Claude Code</span>
 <h2>MCP and plugins: plug in tools, share your kit</h2>
@@ -565,6 +571,7 @@ ${ds(['Lệnh có sẵn trước, không có mới dùng server.', 'Cho server q
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358. Nhiệm vụ 10 phút: một lệnh npm run soat đưa bản sửa cho Claude, nhận lại danh sách lỗi theo khuôn và một mã thoát. Đo thật: test xanh mà lỗi vẫn lọt, AI thấy lỗi nhưng xếp nhẹ nên cổng vẫn mở, mất mạng và hết tiền thì phải đóng. Rồi đặt nó vào GitHub Actions sau bước test.',
       content: `
+${G10_10}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Claude Code</span>
 <h2>Scripts and CI: Claude without a keyboard</h2>

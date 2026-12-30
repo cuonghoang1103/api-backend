@@ -6,6 +6,10 @@
 import G00_8 from './giang/sysd-00-8.mjs';
 import G00_9 from './giang/sysd-00-9.mjs';
 
+import G00_1 from './giang/sysd-00-1.mjs';
+import G00_2 from './giang/sysd-00-2.mjs';
+import G00_3 from './giang/sysd-00-3.mjs';
+
 export default {
   title: "Section 0 — What system design really is|||Mục 0 — System design thật ra là gì",
   description: "Không phải vẽ hộp — là ra quyết định có số liệu và chịu trách nhiệm với nó.",
@@ -2048,6 +2052,7 @@ Gia dinh don gia: egress = $0.09/GB | AI 1 luot = $0.002/cau | he so agent loop 
       isFreePreview: true,
       description: "Chuẩn bị 4 công cụ thực chiến cho System Design: vẽ sơ đồ C4 bằng Excalidraw/draw.io/Mermaid, bảng ước lượng dùng lại bằng mã, stack Docker Compose (nginx, Express/Spring Boot, PostgreSQL, Redis, MinIO giả R2) và thử tải nhẹ bằng k6.",
       content: `
+${G00_1}
 <div class="ml-en">
 <span class="eyebrow">Section 0 · Lesson 0.1 · Toolbox &amp; Local Stack</span>
 <h2>Build your system design workbench: C4 diagrams, a reusable estimation sheet, a local Docker stack, and k6</h2>
@@ -3622,6 +3627,7 @@ Nguong dat ra: p95 &lt;= 200ms | p99 &lt;= 500ms | non-2xx &lt;= 1%
       isFreePreview: true,
       description: "Biến ý tưởng mơ hồ thành bản yêu cầu kỹ thuật đo được: chức năng & phi mục tiêu, ai/bao nhiêu/ở đâu, p99/SLO/RPO/RTO, ràng buộc tiền-đội-thời gian và 6 nhóm yêu cầu ngầm.",
       content: `
+${G00_2}
 <div class="ml-en">
 <span class="eyebrow">Section 0 · Lesson 0.2 · Requirements &amp; SLOs</span>
 <h2>Turn a vague idea into an engineering contract: functional, non-functional, SLOs, and constraints</h2>
@@ -5160,6 +5166,7 @@ Trang thai cuoi cung trong CSDL:
       isFreePreview: true,
       description: "Tổng hợp toàn bộ Chương 0 qua bài lab thực chiến kiểm toán hệ thống UniPrint (ước lượng tải/chi phí, gỡ xung đột SLO/RPO, chốt hộp cát, SQLite chống đặt trùng & chỉ mục p99) và hoàn thành Mốc dự án 0 cho đề tài xuyên khoá của bạn.",
       content: `
+${G00_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 0 · Lesson 0.3 · Lab &amp; Project Milestone 0</span>
 <h2>Lab 0 &amp; Milestone 0: Turn a vague brief into a verified Stage-1 blueprint</h2>

@@ -1090,5 +1090,152 @@
    "$ uv run try_reports.py\n202 {'job': 1} /jobs/1\n202 {'job': 2} /jobs/2\n202 {'job': 1} /jobs/1\n422 {'detail': [{'type': 'literal_error', 'loc': ['body', 'depot'], 'msg': \"Input should be 'HN', 'HUE' or 'SG'\", 'input': 'DN', 'ctx': {'expected': \"'HN', 'HUE' or 'SG'\"}}]} None\nTrue {'state': 'waiting'}\ndone: True {'state': 'done', 'result': {'lost': 1, 'waiting': 2, 'on_truck': 12, 'returned': 1, 'delivered': 29}}\ndone: True done\ndone: False\n202 {'job': 3} /jobs/3\na new one now: True\n404",
    "$ uv run try_reports.py\n202 {'job': 1} /jobs/1\n202 {'job': 2} /jobs/2\n202 {'job': 1} /jobs/1\n422 {'detail': [{'type': 'literal_error', 'loc': ['body', 'depot'], 'msg': \"Input should be 'HN', 'HUE' or 'SG'\", 'input': 'DN', 'ctx': {'expected': \"'HN', 'HUE' or 'SG'\"}}]} None\nTrue {'state': 'waiting'}\ndone: True {'state': 'done', 'result': {'lost': 1, 'waiting': 2, 'on_truck': 12, 'returned': 1, 'delivered': 29}}\ndone: True done\ndone: False\n202 {'job': 3} /jobs/3\na new one now: True\n404"
   ]
+ },
+ "7-3-chuyen": {
+  "bam": "2eaefd8060d0a9",
+  "ra": [
+   "$ uv run listen.py POST /whole text=where\n 1.62 s  200 application/json\n 1.62 s  {\"text\":\"Your parcel is on the truck and will be with you today before six . \"}\n 1.62 s  (the end)\n$ uv run listen.py POST /chat text=where\n…\n 1.40 s  \n 1.50 s  event: word\n 1.50 s  data: \"six \"\n 1.50 s  \n 1.60 s  event: word\n 1.60 s  data: \". \"\n 1.60 s  \n 1.60 s  event: done\n 1.60 s  data: {\"tokens\": 15}\n 1.60 s  \n 1.60 s  (the end)",
+   "$ uv run listen.py POST /whole text=where\n 1.62 s  200 application/json\n 1.62 s  {\"text\":\"Your parcel is on the truck and will be with you today before six . \"}\n 1.62 s  (the end)\n$ uv run listen.py POST /chat text=where\n…\n 1.40 s  \n 1.50 s  event: word\n 1.50 s  data: \"six \"\n 1.50 s  \n 1.60 s  event: word\n 1.60 s  data: \". \"\n 1.60 s  \n 1.60 s  event: done\n 1.60 s  data: {\"tokens\": 15}\n 1.60 s  \n 1.60 s  (the end)"
+  ]
+ },
+ "7-3-bo-di": {
+  "bam": "1a0f019dbaf056",
+  "ra": [
+   "$ uv run leave.py\n/chat: 10 words when the reader left, 10 two seconds later; still open: 0\n/plain: 10 words when the reader left, 29 two seconds later; still open: 1",
+   "$ uv run leave.py\n/chat: 10 words when the reader left, 10 two seconds later; still open: 0\n/plain: 10 words when the reader left, 29 two seconds later; still open: 1"
+  ]
+ },
+ "7-3-hong": {
+  "bam": "517f9e6ae637b7",
+  "ra": [
+   "$ uv run four.py\nbusy     0 words, 0.1 s, {'reason': 'busy'}\nfreeze   5 words, 1.5 s, {'reason': 'silent'}\ncut      5 words, 0.6 s, {'reason': 'cut_off'}\nlong    39 words, 4.0 s, {'reason': 'too_long'}\n{'tokens': 49, 'open': 0}",
+   "$ uv run four.py\nbusy     0 words, 0.1 s, {'reason': 'busy'}\nfreeze   5 words, 1.5 s, {'reason': 'silent'}\ncut      5 words, 0.6 s, {'reason': 'cut_off'}\nlong    39 words, 4.0 s, {'reason': 'too_long'}\n{'tokens': 49, 'open': 0}"
+  ]
+ },
+ "7-3-lab": {
+  "bam": "cb3c051c74e266",
+  "ra": [
+   "$ uv run try_relay.py\nwhere    done {'words': 15, 'stop': 'end'}  open: 0\nlong     done {'words': 20, 'stop': 'length'}  open: 0\nlong     done {'words': 3, 'stop': 'length'}  open: 0\nlong     failed {'reason': 'too_long', 'words': 12}  open: 0\nfreeze   failed {'reason': 'silent', 'words': 5}  open: 0\ncut      failed {'reason': 'cut_off', 'words': 5}  open: 0\nbusy     failed {'reason': 'busy', 'words': 0}  open: 0\nnervous  done {'words': 15, 'stop': 'end'}  open: 0\nclosed early, open: 0",
+   "$ uv run try_relay.py\nwhere    done {'words': 15, 'stop': 'end'}  open: 0\nlong     done {'words': 20, 'stop': 'length'}  open: 0\nlong     done {'words': 3, 'stop': 'length'}  open: 0\nlong     failed {'reason': 'too_long', 'words': 12}  open: 0\nfreeze   failed {'reason': 'silent', 'words': 5}  open: 0\ncut      failed {'reason': 'cut_off', 'words': 5}  open: 0\nbusy     failed {'reason': 'busy', 'words': 0}  open: 0\nnervous  done {'words': 15, 'stop': 'end'}  open: 0\nclosed early, open: 0"
+  ]
+ },
+ "7-4-radio": {
+  "bam": "c71907f1790a3f",
+  "ra": [
+   "▸ open the page /\n1 received\n2 packed\n(line broke, I come back)\n3 on_truck\n4 at_the_door\n(line broke, I come back)\n5 delivered\nthat was all\n▸ open /diary\n[\"somebody listens, already has 0\",\"somebody listens, already has 2\",\"somebody listens, already has 4\"]",
+   "▸ mở trang /\n1 received\n2 packed\n(đứt dây, tôi quay lại)\n3 on_truck\n4 at_the_door\n(đứt dây, tôi quay lại)\n5 delivered\nhết rồi\n▸ mở /diary\n[\"somebody listens, already has 0\",\"somebody listens, already has 2\",\"somebody listens, already has 4\"]"
+  ]
+ },
+ "7-4-chat": {
+  "bam": "0a8fd08e657272",
+  "ra": [
+   "▸ open the page, press Ask, look after 0.45 seconds\nSM-2052 is on the\n▸ look again at the end\nSM-2052 is on the truck and will be with you today before six.\n▸ press Ask again, after 0.45 seconds press Stop\nSM-2052 is on the (stopped)\n▸ words the server has spoken in total, 1.5 seconds later\n17",
+   "▸ open the page, press Ask, look after 0.45 seconds\nSM-2052 is on the\n▸ look again at the end\nSM-2052 is on the truck and will be with you today before six.\n▸ press Ask again, after 0.45 seconds press Stop\nSM-2052 is on the (stopped)\n▸ words the server has spoken in total, 1.5 seconds later\n17"
+  ]
+ },
+ "7-4-lab": {
+  "bam": "2542a8f97d5812",
+  "ra": [
+   "▸ open the page /\nnormal: done, \"Đơn đang tới Huế.\", open 0\nfail: failed, \"Đơn đang tới Huế.\", open 0\ncut: broken, \"Đơn đang tới Huế.\", open 0\nempty question: refused, \"\", open 0\nstop after 2: stopped, \"Đơn đang \", open 0\nno network: broken, \"\", open 0\nthat was all",
+   "▸ mở trang /\nnormal: done, \"Đơn đang tới Huế.\", open 0\nfail: failed, \"Đơn đang tới Huế.\", open 0\ncut: broken, \"Đơn đang tới Huế.\", open 0\nempty question: refused, \"\", open 0\nstop after 2: stopped, \"Đơn đang \", open 0\nno network: broken, \"\", open 0\nthat was all"
+  ]
+ },
+ "7-5-day": {
+  "bam": "6d024c95816a58",
+  "ra": [
+   "$ uv run drive.py\n{\"lat\": 16.0, \"lon\": 108.2}  -> {\"nearest\":\"HUE\"}\n{\"lat\": 11.9, \"lon\": 108.4}  -> {\"nearest\":\"SG\"}\n{\"lat\": 48.9, \"lon\": 2.4}    -> {\"error\":\"Input should be less than or equal to 24\"}\nI am here                    -> {\"error\":\"Invalid JSON: expected ident at line 1 column 2\"}\n{\"lat\": 20.4, \"lon\": 106.2}  -> {\"nearest\":\"HN\"}\n['D05: 3 reports, hung up with code 1000']",
+   "$ uv run drive.py\n{\"lat\": 16.0, \"lon\": 108.2}  -> {\"nearest\":\"HUE\"}\n{\"lat\": 11.9, \"lon\": 108.4}  -> {\"nearest\":\"SG\"}\n{\"lat\": 48.9, \"lon\": 2.4}    -> {\"error\":\"Input should be less than or equal to 24\"}\nI am here                    -> {\"error\":\"Invalid JSON: expected ident at line 1 column 2\"}\n{\"lat\": 20.4, \"lon\": 106.2}  -> {\"nearest\":\"HN\"}\n['D05: 3 reports, hung up with code 1000']"
+  ]
+ },
+ "7-5-phong": {
+  "bam": "7756b2c1348ede",
+  "ra": [
+   "$ uv run jam.py\n/naive: 200 messages spoken, the listener heard 30\n/room: 200 messages spoken, the listener heard 200\n{'naive': 3, 'room': 2}",
+   "$ uv run jam.py\n/naive: 200 messages spoken, the listener heard 30\n/room: 200 messages spoken, the listener heard 200\n{'naive': 3, 'room': 2}"
+  ]
+ },
+ "7-5-worker": {
+  "bam": "268af6dd78a5a8",
+  "ra": [
+   "$ uv run ten.py\nof 10 people, so many heard it: [1, 3, 10, 10, 10, 5, 10, 7, 10, 10]",
+   "$ uv run ten.py\nof 10 people, so many heard it: [1, 3, 10, 10, 10, 5, 10, 7, 10, 10]"
+  ]
+ },
+ "7-5-goc": {
+  "bam": "2716b0f8632828",
+  "ra": [
+   "$ uv run foreign.py\n/open     from http://127.0.0.1:8000  good morning P02, what shall I do?\n/open     from http://prizes.example  good morning P02, what shall I do?\n/checked  from http://127.0.0.1:8000  good morning P02, what shall I do?\n/checked  from http://prizes.example  403",
+   "$ uv run foreign.py\n/open     from http://127.0.0.1:8000  good morning P02, what shall I do?\n/open     from http://prizes.example  good morning P02, what shall I do?\n/checked  from http://127.0.0.1:8000  good morning P02, what shall I do?\n/checked  from http://prizes.example  403"
+  ]
+ },
+ "7-5-lab": {
+  "bam": "c56374ed2110c4",
+  "ra": [
+   "$ uv run try_live.py\nforeign page: 403\nno name: closed with 1008\nname too long: closed with 1008\nAn hears {\"came\": \"An\"}\nAn hears {\"came\": \"Bình\"} | Bình hears {\"came\": \"Bình\"}\nChi hears {\"came\": \"Chi\"} | {'HUE': 2, 'SG': 1}\nAn hears {\"from\": \"An\", \"text\": \"where are you?\"} | Bình hears {\"from\": \"An\", \"text\": \"where are you?\"}\nBình hears {\"error\": \"Invalid JSON: e\nAn hears {\"from\": \"Bình\", \"text\": \"at the bridge\"}\nAn hears {\"left\": \"Bình\"}\nall gone: {}\nwith a sleeper in the room Em heard 20 thousand\n{'HN': 2}",
+   "$ uv run try_live.py\nforeign page: 403\nno name: closed with 1008\nname too long: closed with 1008\nAn hears {\"came\": \"An\"}\nAn hears {\"came\": \"Bình\"} | Bình hears {\"came\": \"Bình\"}\nChi hears {\"came\": \"Chi\"} | {'HUE': 2, 'SG': 1}\nAn hears {\"from\": \"An\", \"text\": \"where are you?\"} | Bình hears {\"from\": \"An\", \"text\": \"where are you?\"}\nBình hears {\"error\": \"Invalid JSON: e\nAn hears {\"from\": \"Bình\", \"text\": \"at the bridge\"}\nAn hears {\"left\": \"Bình\"}\nall gone: {}\nwith a sleeper in the room Em heard 20 thousand\n{'HN': 2}"
+  ]
+ },
+ "7-6-cham": {
+  "bam": "27fed9e11da260",
+  "ra": [
+   "$ uv run check_lab7.py\n  5  ask, listen, look\n  5  each word when it is spoken, not at the end\n  5  404 and 422 are real status codes\n  5  the tunnel: gone after word 4, back again\n  5  one tunnel after the other\n  5  much too late, and 204 when there is nothing left\n  5  three screens and a sleeper, one model\n  5  nobody listens: the model stops\n  5  back in time: the model goes on\n  5  the stop button\n  5  busy, silent, cut off\n  5  the model that never ends\n  5  spring cleaning\n       40 left alone, 0 still speaking, 0 remembered\n65 of 65 points",
+   "$ uv run check_lab7.py\n  5  ask, listen, look\n  5  each word when it is spoken, not at the end\n  5  404 and 422 are real status codes\n  5  the tunnel: gone after word 4, back again\n  5  one tunnel after the other\n  5  much too late, and 204 when there is nothing left\n  5  three screens and a sleeper, one model\n  5  nobody listens: the model stops\n  5  back in time: the model goes on\n  5  the stop button\n  5  busy, silent, cut off\n  5  the model that never ends\n  5  spring cleaning\n       40 left alone, 0 still speaking, 0 remembered\n65 of 65 points"
+  ]
+ },
+ "7-1-do": {
+  "bam": "f7217b7ff2c57c",
+  "ra": [
+   "$ uv run measure.py\n/wall     first byte  0.29 s, last  0.29 s, 3.5 MB sent, memory 16.8 MB\n/bricks   first byte  0.00 s, last 14.04 s, 3.5 MB sent, memory 5.0 MB\n/pallets  first byte  0.00 s, last  0.31 s, 3.5 MB sent, memory 5.2 MB",
+   "$ uv run measure.py\n/wall     first byte  0.29 s, last  0.29 s, 3.5 MB sent, memory 16.8 MB\n/bricks   first byte  0.00 s, last 14.04 s, 3.5 MB sent, memory 5.0 MB\n/pallets  first byte  0.00 s, last  0.31 s, 3.5 MB sent, memory 5.2 MB"
+  ]
+ },
+ "7-1-muon": {
+  "bam": "a4d0539bf4e9bb",
+  "ra": [
+   "$ uv run listen.py /late/DN\n 0.04 s  200 \n 0.05 s  (the line went dead)\n$ uv run listen.py /broken\n 0.03 s  200 \n 0.03 s  parcel 0\n 0.03 s  parcel 1\n 0.03 s  (the line went dead)\n$ uv run listen.py /checked/DN\n 0.04 s  404 application/json\n 0.04 s  {\"detail\":\"no such depot\"}\n 0.04 s  (the end)\n$ uv run listen.py /checked/HUE\n 0.03 s  200 \n 0.03 s  parcel 0\n 0.03 s  parcel 1\n 0.03 s  parcel 2\n 0.03 s  # complete\n 0.03 s  (the end)",
+   "$ uv run listen.py /late/DN\n 0.04 s  200 \n 0.05 s  (the line went dead)\n$ uv run listen.py /broken\n 0.03 s  200 \n 0.03 s  parcel 0\n 0.03 s  parcel 1\n 0.03 s  (the line went dead)\n$ uv run listen.py /checked/DN\n 0.04 s  404 application/json\n 0.04 s  {\"detail\":\"no such depot\"}\n 0.04 s  (the end)\n$ uv run listen.py /checked/HUE\n 0.03 s  200 \n 0.03 s  parcel 0\n 0.03 s  parcel 1\n 0.03 s  parcel 2\n 0.03 s  # complete\n 0.03 s  (the end)"
+  ]
+ },
+ "7-1-bo": {
+  "bam": "4da409e3209cb8",
+  "ra": [
+   "$ uv run leave.py\nasync def: cleaned up after 5",
+   "$ uv run leave.py\nasync def: cleaned up after 5"
+  ]
+ },
+ "7-1-lab": {
+  "bam": "76366f43f37907",
+  "ra": [
+   "$ uv run try_export.py\ncode,note\nSM-1,\"a \"\"small\"\", red box\"\nSM-2,'=1+1\nSM-3,\n# complete: 3 rows\npieces: 6 small ones: 1\nlines: 1002\n# broken off after 3 rows\n# broken off after 3 rows\nclosed: [1000, 9, 9, 50]",
+   "$ uv run try_export.py\ncode,note\nSM-1,\"a \"\"small\"\", red box\"\nSM-2,'=1+1\nSM-3,\n# complete: 3 rows\npieces: 6 small ones: 1\nlines: 1002\n# broken off after 3 rows\n# broken off after 3 rows\nclosed: [1000, 9, 9, 50]"
+  ]
+ },
+ "7-2-dang": {
+  "bam": "3d4836276b68e6",
+  "ra": [
+   "$ uv run ask.py /simple\n200 OK\ndata: {\"code\":\"SM-2052\",\"status\":\"waiting\"}\n\ndata: {\"code\":\"SM-2052\",\"status\":\"on_truck\"}\n$ uv run ask.py /full\n200 OK\n: hello, line is open\nretry: 2000\n\nevent: step\ndata: {\"code\":\"SM-2052\",\"status\":\"on_truck\"}\nid: 17\n\nevent: note\ndata: \"two\\nlines\"\n\nevent: note\ndata: two\ndata: lines\n\nevent: done\ndata: [DONE]",
+   "$ uv run ask.py /simple\n200 OK\ndata: {\"code\":\"SM-2052\",\"status\":\"waiting\"}\n\ndata: {\"code\":\"SM-2052\",\"status\":\"on_truck\"}\n$ uv run ask.py /full\n200 OK\n: hello, line is open\nretry: 2000\n\nevent: step\ndata: {\"code\":\"SM-2052\",\"status\":\"on_truck\"}\nid: 17\n\nevent: note\ndata: \"two\\nlines\"\n\nevent: note\ndata: two\ndata: lines\n\nevent: done\ndata: [DONE]"
+  ]
+ },
+ "7-2-im": {
+  "bam": "43b1e806e5de10",
+  "ra": [
+   "$ uv run listen.py /depot\n 0.04 s  200 text/event-stream\n 0.04 s  data: {\"arrived\": \"SM-2001\"}\n 0.04 s  \n 1.05 s  : ping\n 1.05 s  \n 2.05 s  : ping\n 2.05 s  \n 2.54 s  data: {\"arrived\": \"SM-2002\"}\n 2.54 s  \n 2.54 s  (the end)",
+   "$ uv run listen.py /depot\n 0.04 s  200 text/event-stream\n 0.04 s  data: {\"arrived\": \"SM-2001\"}\n 0.04 s  \n 1.05 s  : ping\n 1.05 s  \n 2.05 s  : ping\n 2.05 s  \n 2.54 s  data: {\"arrived\": \"SM-2002\"}\n 2.54 s  \n 2.54 s  (the end)"
+  ]
+ },
+ "7-2-ket": {
+  "bam": "003d5caedef7ab",
+  "ra": [
+   "$ uv run listen.py /careless\n 0.04 s  200 text/event-stream\n 0.04 s  data: {\"found\": \"SM-2001\"}\n 0.04 s  \n 0.05 s  (the line went dead)\n$ uv run listen.py /careful\n 0.03 s  200 text/event-stream\n 0.03 s  event: found\n 0.03 s  data: {\"found\": \"SM-2001\"}\n 0.03 s  \n 0.03 s  event: found\n 0.03 s  data: {\"found\": \"SM-2002\"}\n 0.03 s  \n 0.03 s  event: failed\n 0.03 s  data: {\"code\": \"scanner_gone\", \"again\": true}\n 0.03 s  \n 0.03 s  (the end)",
+   "$ uv run listen.py /careless\n 0.04 s  200 text/event-stream\n 0.04 s  data: {\"found\": \"SM-2001\"}\n 0.04 s  \n 0.05 s  (the line went dead)\n$ uv run listen.py /careful\n 0.03 s  200 text/event-stream\n 0.03 s  event: found\n 0.03 s  data: {\"found\": \"SM-2001\"}\n 0.03 s  \n 0.03 s  event: found\n 0.03 s  data: {\"found\": \"SM-2002\"}\n 0.03 s  \n 0.03 s  event: failed\n 0.03 s  data: {\"code\": \"scanner_gone\", \"again\": true}\n 0.03 s  \n 0.03 s  (the end)"
+  ]
+ },
+ "7-2-lab": {
+  "bam": "5814a0861578c8",
+  "ra": [
+   "$ uv run try_reader.py\nEvent(kind='step', data='đã tới Huế', id='7')\nEvent(kind='message', data='one\\n two', id='7')\nEvent(kind='message', data='last', id='8')\ncut into 1: True\ncut into 2: True\ncut into 3: True\ncut into 7: True\nat once: 1 | still waiting: 1\nby hand: ['note', 'done']\njson:    ['note']\nraw:     ['note']\nevent with a line break: refused",
+   "$ uv run try_reader.py\nEvent(kind='step', data='đã tới Huế', id='7')\nEvent(kind='message', data='one\\n two', id='7')\nEvent(kind='message', data='last', id='8')\ncut into 1: True\ncut into 2: True\ncut into 3: True\ncut into 7: True\nat once: 1 | still waiting: 1\nby hand: ['note', 'done']\njson:    ['note']\nraw:     ['note']\nevent with a line break: refused"
+  ]
  }
 }

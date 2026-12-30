@@ -36,7 +36,7 @@ export const terms = {
   context: ['the folder at the end of the build command. COPY can only read files from it.', 'thư mục ghi ở cuối lệnh dựng, tiếng Việt gọi là ngữ cảnh dựng. COPY chỉ đọc được tệp trong đó.', 'folder', 'thư mục', 'COPY'],
   BuildKit: ['the part of Docker that builds images. It decides which steps have to run.', 'bộ phận của Docker lo việc dựng ảnh. Nó quyết định bước nào phải chạy.', 'build', 'dựng'],
   lockfile: ['a file with the exact version of every package, such as package-lock.json.', 'tệp ghi chính xác phiên bản của từng thư viện, chẳng hạn package-lock.json.', 'tệp khoá', 'package-lock.json'],
-  pipefail: ['a Bash setting: a chain of commands fails as soon as one of them fails.', 'thiết lập của Bash: cả chuỗi lệnh nối bằng dấu | bị coi là hỏng khi một lệnh trong đó hỏng.', 'pipe'],
+  pipefail: ['a shell setting: a chain of commands counts as failed when any command in it fails.', 'thiết lập của shell: cả chuỗi lệnh nối bằng dấu | bị coi là hỏng khi một lệnh trong đó hỏng.', 'pipe'],
   heredoc: ['several lines handed to a command, between <<EOF and EOF.', 'nhiều dòng đưa cho một lệnh, nằm giữa <<EOF và EOF.', 'EOF'],
   CRLF: ['the line ending of Windows, two characters. Linux uses one, LF.', 'kiểu xuống dòng của Windows, gồm hai ký tự. Linux chỉ dùng một ký tự là LF.', 'line ending', 'xuống dòng'],
   ARG: ['a value that is only known while the image is being built.', 'giá trị chỉ có trong lúc dựng ảnh.', '--build-arg', 'build-arg'],

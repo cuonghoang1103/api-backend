@@ -1,12 +1,18 @@
-// _lab-bo-sung.mjs — SINH TỰ ĐỘNG bởi ghep-lab.mjs (scratchpad agy-a-lab-linux-bash, 06/12/2026). KHÔNG sửa tay.
+// _lab-bo-sung.mjs — SINH TỰ ĐỘNG bởi ghep-lab.mjs (scratchpad agy-a-lab-linux-bash, 06/12/2026). Lab 4–7 và 2 thêm tay 30/12/2026.
 // Bài LAB/ĐỀ DỰ ÁN bổ sung cho khoá đã có bài dạy + video. Bài cũ, thứ tự bài cũ và slug cũ GIỮ NGUYÊN; chỉ CHÈN thêm.
 import b_lnx_lab_1 from './lab/lnx-lab-1.mjs';
 import b_lnx_lab_3 from './lab/lnx-lab-3.mjs';
+import b_lnx_lab_4 from './lab/lnx-lab-4.mjs';
+import b_lnx_lab_5 from './lab/lnx-lab-5.mjs';
+import b_lnx_lab_6 from './lab/lnx-lab-6.mjs';
 
 // neo = slug bài ĐẦU của chương (không phụ thuộc chỉ số chương). Lab đứng trước bài QUIZ cuối chương (không có quiz ⇒ cuối chương).
 const LAB = [
   { neo: "lnx-1-0-slides", bai: b_lnx_lab_1 },
   { neo: "lnx-3-0-slides", bai: b_lnx_lab_3 },
+  { neo: "lnx-4-0-slides", bai: b_lnx_lab_4 },
+  { neo: "lnx-5-0-slides", bai: b_lnx_lab_5 },
+  { neo: "lnx-6-0-slides", bai: b_lnx_lab_6 },
 ];
 const DA = null;
 

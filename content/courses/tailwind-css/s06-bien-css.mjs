@@ -1,3 +1,8 @@
+import G06_1 from './giang/twc-06-1.mjs';
+import G06_2 from './giang/twc-06-2.mjs';
+import G06_3 from './giang/twc-06-3.mjs';
+import G06_4 from './giang/twc-06-4.mjs';
+import G06_5 from './giang/twc-06-5.mjs';
 const REF = '?ref=%2Fcourses%2Ftailwind-css%2Flearn&reflabel=Tailwind%20CSS';
 /**
  * Tailwind CSS — Chương 6: Biến CSS làm cơ chế theme.
@@ -19,6 +24,7 @@ export default {
       type: 'VIDEO',
       description: 'Chương 5 cho thấy bảng-màu-cặp THẤT BẠI (bốn màu sáng dùng 0 lần). Đây là cái đã thắng: đặt `var(--x)` vào config, để giá trị phân giải LÚC CHẠY, và một tên lớp duy nhất đúng ở mọi theme. Dùng 5.558 lần.',
       content: `
+${G06_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 6 · Lesson 6.1</span>
 <h2>One class, correct in both themes</h2>
@@ -246,6 +252,7 @@ lightbg / lightcard / lightsurface / lightborder    0
       type: 'VIDEO',
       description: 'Dạng `var(--x)` hiển nhiên làm HỎNG bổ từ độ mờ — `bg-x/50` KHÔNG được phát sinh chút nào. Kho này viết 91 lớp như thế. Chín mươi mốt chỗ chữ được viết ở 30-80% độ mờ đang hiện ra ĐẶC 100%.',
       content: `
+${G06_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 6 · Lesson 6.2</span>
 <h2>The alpha-value trap: 91 classes that do not exist</h2>
@@ -519,6 +526,7 @@ $ grep -rhoE '\\b[a-z-]+-(text|cat)-[a-z-]+/[0-9]+' src --include="*.tsx" | sort
       type: 'VIDEO',
       description: 'Ba khối, ba vai trò: `:root` giữ 42 giá trị SÁNG làm mặc định, `html.theme-dark` đè 40, `html.light` đè 19. Bài này đọc cấu trúc ấy, giải thích vì sao con số bất đối xứng, và vì sao khối thứ ba KHÔNG thừa.',
       content: `
+${G06_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 6 · Lesson 6.3</span>
 <h2>Where the 197 variables live</h2>
@@ -746,6 +754,7 @@ Con lai: chi voi toi duoc tu CSS thuong
       type: 'VIDEO',
       description: 'Biến CSS giải quyết theme rất tốt đến mức người ta bắt đầu dùng chúng cho MỌI thứ. Bốn ca mà chúng là câu trả lời SAI — gồm cả một ca chúng âm thầm phá luôn khả năng khử trùng lặp mà Chương 4 đã bảo vệ.',
       content: `
+${G06_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 6 · Lesson 6.4</span>
 <h2>When a variable is the wrong tool</h2>
@@ -947,6 +956,7 @@ const cls = 'flex items-center';
       type: 'VIDEO',
       description: 'Gom ba phát hiện lại thành một kế hoạch có thứ tự: 91 lớp chết vì alpha, 767 lượt dùng ngoặc lẽ ra là mục config, và 2.677 lượt màu đặt-tên-theo-theme. Xếp theo TÁC ĐỘNG chia cho RỦI RO, không theo cái nào khó chịu nhất.',
       content: `
+${G06_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 6 · Lesson 6.5</span>
 <h2>The migration this repository still owes</h2>

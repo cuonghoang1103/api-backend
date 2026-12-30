@@ -67,7 +67,7 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'nodejs': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '96/96 bài có video giọng mới · Code Lab 114 bài · quiz 18 chương · đề FE/PE/PT' },
   'server-side-development-nodejs-express-mongodb': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '38/38 bài có video giọng mới · SDN302 · Code Lab 35 bài · quiz 8 chương · 7 đề FE, 25 đề PE' },
   'software-testing': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '95/95 bài có video giọng mới · SWT301 · Code Lab 77 bài · quiz 19 · 25 đề FE, 32 đề PE' },
-  'spring-boot': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '127/127 bài giảng có video giọng mới · Code Lab 339 đề (Chương 3–14) · quiz 22 chương · đề FE/PE/PT' },
+  'spring-boot': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '127/127 bài giảng có video giọng mới · Code Lab 443 đề (Chương 3–17, 19–21) · quiz 22 chương · đề FE/PE/PT' },
   'introduction-to-databases': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '92/92 bài có video giọng mới · DBI202 · Code Lab 102 bài · quiz 16 · 32 đề FE, 11 đề PE' },
   'typescript': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '86/86 bài có video giọng mới · Code Lab 83 bài · quiz 17 chương · đề FE/PE/PT' },
   'web-foundations': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '92/92 bài có video giọng mới · Code Lab 67 bài · quiz 16 · đề FE/PE/PT' },

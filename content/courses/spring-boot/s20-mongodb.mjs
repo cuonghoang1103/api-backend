@@ -122,7 +122,7 @@ ${O1}
 <tr><td>${T('Cost', 'Cái giá')}</td><td>${T('Copy of data; a document is capped at 16 MB', 'Dữ liệu bị chép; một document tối đa 16 MB')}</td><td>${T('A second query or $lookup; no integrity check', 'Thêm một truy vấn hoặc $lookup; không ai kiểm toàn vẹn')}</td></tr>
 </tbody>
 </table>
-<p>${T('The 16 MB cap is not theory. Pushing 1 MB replies into one document:', 'Trần 16 MB không phải lý thuyết. Đẩy câu trả lời 1 MB vào cùng một document:')}</p>
+<p>${T('The 16 MB cap is not theory. To be exact it is 16 MiB, or 16,777,216 bytes, the number you will see in the error. Pushing 1 MB replies into one document:', 'Trần 16 MB không phải lý thuyết. Nói chính xác là 16 MiB, tức 16.777.216 byte, đúng con số bạn sẽ thấy trong báo lỗi. Đẩy câu trả lời 1 MB vào cùng một document:')}</p>
 ${O1_16MB}
 <p>${T(
   'A comment thread that can grow forever must not be an embedded array; put comments in their own collection with a <code>reviewId</code>, or embed only the latest few.',

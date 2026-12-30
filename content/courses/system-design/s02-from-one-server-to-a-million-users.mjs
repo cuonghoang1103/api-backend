@@ -3,6 +3,14 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-system-design/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-06T05:27. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import G02_3 from './giang/sysd-02-3.mjs';
+
+import G02_1 from './giang/sysd-02-1.mjs';
+import G02_2 from './giang/sysd-02-2.mjs';
+import G02_4 from './giang/sysd-02-4.mjs';
+import G02_5 from './giang/sysd-02-5.mjs';
+import G02_6 from './giang/sysd-02-6.mjs';
+
 export default {
   title: "Chapter 2 — From one server to a million users|||Chương 2 — Từ một máy chủ tới một triệu người dùng",
   description: "Mỗi bước nâng cấp: khi nào cần, làm gì, trả giá gì.",
@@ -14,6 +22,7 @@ export default {
       isFreePreview: true,
       description: "Phân tích kiến trúc một VPS của cuongthai.com bằng số liệu: ngân sách RAM/đĩa, giới hạn chịu tải, ma trận điểm hỏng đơn (SPOF) và dựng thật quy trình sao lưu – kiểm chứng phục hồi.",
       content: `
+${G02_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.1 · Stage 1 — Single-VPS Architecture</span>
 <h2>Stage 1: everything on one VPS — how far one machine really goes, where it breaks, and why backups come first</h2>
@@ -1100,6 +1109,7 @@ aws s3 cp "$OUT.age.sha256" "s3://labflow-backups-prod/pg/" --endpoint-url "$R2_
       isFreePreview: true,
       description: "Quyết định tách PostgreSQL (Managed hay tự vận hành bằng TCO & độ trễ mạng), đẩy ảnh/video lên R2 + CDN bằng số đo giảm tải origin, và tách hẳn máy build ảnh Docker khỏi VPS chạy production.",
       content: `
+${G02_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.2 · Stage 2 — Split DB, CDN &amp; Off-Box Build</span>
 <h2>Stage 2: split the database, add CDN and object storage — and keep builds off your production server</h2>
@@ -2220,6 +2230,7 @@ ssh deploy@vps-prod "flock -n /tmp/labflow-deploy.lock /opt/labflow/swap-and-ver
       isFreePreview: true,
       description: "Mở rộng ngang tầng ứng dụng từ một máy chủ lên nhiều app server không trạng thái sau load balancer: phiên ra Redis/JWT, upload thẳng lên object storage, rolling deploy không rơi request và cron chỉ chạy một nơi.",
       content: `
+${G02_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.3 · Horizontal scaling &amp; stateless app tier</span>
 <h2>Stage 3: stateless app servers behind a load balancer</h2>
@@ -2330,7 +2341,7 @@ Ket luan so lieu:
 <ul>
   <li><strong>Round-Robin blindly sends 25.0% of all requests to the slow Node 4:</strong> Even though the cluster as a whole has spare capacity (<code>3 &times; 134 + 45 &approx; 447 req/s &gt; 360 req/s</code>), Round-Robin keeps pushing <code>90 req/s</code> into Node 4 (which can only drain <code>~45 req/s</code>) until its queue balloons to <strong>1,461 in-flight requests</strong> and tail latency explodes to <strong>30,913.9 ms p99</strong>!</li>
   <li><strong>IP Hash (sticky IP) collapses on campus/corporate Wi-Fi:</strong> On SWP391 demo day at FPTU — or inside an office NAT — dozens or hundreds of users share a single public IP. Hashing that IP pins <strong>51.3%</strong> of all traffic onto Node 3 alone, wrecking even median latency (<strong>3,146.3 ms p50</strong>).</li>
-  <li><strong>Least-Connections and Power-of-Two-Choices (P2C) self-heal automatically:</strong> Because slow Node 4 finishes requests slower, its active connection count rises, so Least-Connections and P2C naturally shift load down to <strong>10.1%–11.7%</strong> on Node 4 and ~30% on each healthy node. Result: max queue stays at <strong>15–16</strong> and p99 drops from <strong>30.9 seconds</strong> down to <strong>~688 ms</strong> (over 44&times; better!). Note that <strong>P2C</strong> (used inside Envoy and nginx's <code>random two least_conn</code>) avoids scanning every node on huge clusters and prevents "herd" bursts when multiple LB processes run in parallel.</li>
+  <li><strong>Least-Connections and Power-of-Two-Choices (P2C) self-heal automatically:</strong> Because slow Node 4 finishes requests slower, its active connection count rises, so Least-Connections and P2C naturally shift load down to <strong>10.1%–11.7%</strong> on Node 4 and ~30% on each healthy node. Result: max queue stays at <strong>15–16</strong> and p99 drops from <strong>30.9 seconds</strong> down to <strong>~688 ms</strong> (over 44&times; better!). Note that <strong>P2C</strong> (nginx's <code>random two least_conn</code>, and what Envoy's <code>LEAST_REQUEST</code> policy does when all weights are equal; Envoy's default policy is still <code>ROUND_ROBIN</code>) avoids scanning every node on huge clusters and prevents "herd" bursts when multiple LB processes run in parallel.</li>
 </ul>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — turning on Sticky Sessions (session affinity) to "fix" broken logins after adding a second server.</strong> Sticky sessions pin each user to one backend via a cookie or IP hash. It hides stateful bugs for a week — until a rolling deploy restarts that node and logs out one-third of your users, or a university Wi-Fi NAT floods one server while two others sit idle, or an autoscaler scales down and destroys pinned carts. Sticky sessions are only justified for legacy stateful protocols or short-lived WebSocket handshakes (see <a href="/courses/system-design/learn?lessonSlug=sysd-7-1-ket-noi">Lesson 7.1</a>), never to avoid moving HTTP sessions out of RAM.</p></div>
@@ -2714,7 +2725,7 @@ Ket luan: Dung 1 luot chay thanh cong; node treo tu phuc hoi; node tinh day muon
     <br><em>Common mistake:</em> Only mentioning "run <code>pm2 reload</code>" or "put nginx in front" without explaining readiness draining and the LB detection gap.</li>
   <li><strong>Mid-level (1–2 years): "Why might Round-Robin or IP Hash degrade p99 latency on 4 identical app servers, and what do you use instead?"</strong>
     <br><em>Model answer:</em> Even identical servers have transient slowdowns (GC pauses, noisy cloud neighbors, mixed fast/heavy endpoints). Round-Robin keeps sending 25% of traffic to a struggling node until its queue explodes; IP Hash pins everyone behind a corporate or campus NAT IP onto a single node. Least-Connections or Power-of-Two-Choices (P2C) inspect active in-flight counts and automatically divert traffic away from slow nodes, keeping queues shallow and p99 low.
-    <br><em>Follow-up "why":</em> "Why do large distributed proxies like Envoy prefer P2C over global Least-Connections?" &rarr; When multiple LB instances run in parallel, global Least-Connections can cause herd effects (every LB sees the same "emptiest" node and floods it simultaneously) and scans O(N) nodes; sampling 2 random nodes and picking the lighter one is O(1) and breaks synchronization herds.
+    <br><em>Follow-up "why":</em> "Why does Envoy's <code>LEAST_REQUEST</code> policy pick two random hosts instead of scanning all of them?" &rarr; When multiple LB instances run in parallel, global Least-Connections can cause herd effects (every LB sees the same "emptiest" node and floods it simultaneously) and scans O(N) nodes; sampling 2 random nodes and picking the lighter one is O(1) and breaks synchronization herds.
     <br><em>Common mistake:</em> Saying "Round-Robin is always balanced because every server gets equal request counts" — equal count &ne; equal work or equal speed.</li>
   <li><strong>Senior (3+ years): "You have 6 stateless API replicas and a daily billing cron job. How do you ensure it runs once even if a node crashes or freezes mid-run?"</strong>
     <br><em>Model answer:</em> First, decouple scheduling from web replicas (external scheduler or dedicated singleton worker pushing to a queue). Second, enforce single active execution with an atomic lease in PostgreSQL/Redis that issues a strictly increasing <strong>fencing token</strong> (with heartbeat renewal if the job runs long). Third — most importantly — make the target write <strong>idempotent</strong> and fencing-aware (<code>WHERE last_fencing_token &lt; :token</code> plus <code>UNIQUE(job_name, run_window)</code>), because a TTL lock alone cannot stop a GC-paused node from waking up late and overwriting clean data. Add a Dead-Man's Switch alert so silent failures page on-call.
@@ -2886,7 +2897,7 @@ Ket luan so lieu:
 <ul>
   <li><strong>Round-Robin (xoay vòng đều) nhồi mù quáng đúng 25,0% lưu lượng vào Node 4 đang chậm:</strong> Dù tổng sức chịu của cả cụm dư sức gánh 360 req/s (<code>3 &times; 134 + 45 &approx; 447 req/s</code>), Round-Robin vẫn đều đặn đẩy <code>90 req/s</code> vào Node 4 đang chỉ xử lý được <code>~45 req/s</code>. Kết quả là hàng đợi trên Node 4 phình lên <strong>1.461 request tồn đọng</strong> và độ trễ đuôi vọt tới <strong>30.913,9 ms (gần 31 giây) ở p99</strong>!</li>
   <li><strong>IP Hash (băm theo IP — dính theo IP) vỡ trận ngay trong phòng thi / Wi-Fi trường:</strong> Ngày bảo vệ đồ án SWP391 tại FPTU — hay trong một văn phòng FPT Software — hàng chục, hàng trăm người đi ra internet qua <strong>chung một IP NAT công cộng</strong>. Băm IP đó sẽ ghim <strong>51,3%</strong> toàn bộ lưu lượng vào duy nhất Node 3, làm vỡ luôn cả trung vị p50 (<strong>3.146,3 ms</strong>).</li>
-  <li><strong>Least-Connections (ít kết nối nhất) và Power-of-Two-Choices (P2C — chọn ngẫu nhiên 2 máy lấy máy nhẹ hơn) tự chữa lành:</strong> Vì Node 4 chậm nên số kết nối đang xử lý (<em>in-flight</em>) trên nó tăng lên; cả hai thuật toán tự động rút tỉ lệ chia của Node 4 xuống chỉ còn <strong>10,1%–11,7%</strong> và đẩy sang 3 máy khoẻ (~30% mỗi máy). Hàng đợi tối đa giữ gọn ở <strong>15–16</strong> và p99 rơi từ <strong>30,9 giây</strong> xuống còn <strong>~688 ms</strong> (nhanh hơn 44 lần!). Đáng chú ý, <strong>P2C</strong> (dùng mặc định trong Envoy và cấu hình <code>random two least_conn</code> của nginx) không phải quét toàn bộ danh sách máy chủ ở cụm lớn và tránh được hiện tượng "đàn cừu" khi nhiều tiến trình Load Balancer cùng đổ dồn vào một máy rảnh nhất cùng lúc.</li>
+  <li><strong>Least-Connections (ít kết nối nhất) và Power-of-Two-Choices (P2C — chọn ngẫu nhiên 2 máy lấy máy nhẹ hơn) tự chữa lành:</strong> Vì Node 4 chậm nên số kết nối đang xử lý (<em>in-flight</em>) trên nó tăng lên; cả hai thuật toán tự động rút tỉ lệ chia của Node 4 xuống chỉ còn <strong>10,1%–11,7%</strong> và đẩy sang 3 máy khoẻ (~30% mỗi máy). Hàng đợi tối đa giữ gọn ở <strong>15–16</strong> và p99 rơi từ <strong>30,9 giây</strong> xuống còn <strong>~688 ms</strong> (nhanh hơn 44 lần!). Đáng chú ý, <strong>P2C</strong> (cấu hình <code>random two least_conn</code> của nginx, cũng là cách chính sách <code>LEAST_REQUEST</code> của Envoy làm khi các máy có trọng số bằng nhau; mặc định của Envoy thì vẫn là xoay vòng <code>ROUND_ROBIN</code>) không phải quét toàn bộ danh sách máy chủ ở cụm lớn và tránh được hiện tượng "đàn cừu" khi nhiều tiến trình Load Balancer cùng đổ dồn vào một máy rảnh nhất cùng lúc.</li>
 </ul>
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — bật Sticky Session (phiên dính) để "chữa cháy" lỗi văng đăng nhập khi thêm máy chủ thứ hai.</strong> Sticky session ép Load Balancer ghim một người dùng vào đúng một app server theo cookie hoặc IP. Nó chỉ che giấu lỗi lập trình có trạng thái (stateful) được vài ngày — cho tới khi bạn deploy cuốn chiếu khởi động lại máy đó làm 1/3 người dùng mất sạch giỏ hàng/đăng nhập, hoặc cả lớp 40 sinh viên chung Wi-Fi trường ghim chặt một máy trong khi hai máy kia ngồi chơi. Sticky session chỉ hợp lý cho giao thức cũ không sửa được hoặc bước bắt tay WebSocket ngắn (xem <a href="/courses/system-design/learn?lessonSlug=sysd-7-1-ket-noi">Bài 7.1</a>), tuyệt đối không dùng để né việc đưa phiên HTTP ra khỏi RAM.</p></div>
@@ -3270,7 +3281,7 @@ Ket luan: Dung 1 luot chay thanh cong; node treo tu phuc hoi; node tinh day muon
     <br><em>Lỗi hay gặp:</em> Chỉ trả lời "chạy <code>pm2 reload</code>" hoặc "có nginx ở trước là tự mượt" mà không giải thích readiness drain và khoảng trễ của LB.</li>
   <li><strong>Mid-level (1–2 năm): "Vì sao Round-Robin hay IP Hash có thể làm p99 tăng vọt trên 4 app server cấu hình giống hệt nhau, và em đổi sang thuật toán nào?"</strong>
     <br><em>Trả lời mẫu:</em> Ngay cả 4 máy cấu hình giống hệt nhau vẫn có lúc một máy bị chậm cục bộ (GC pause, hàng xóm cloud ăn CPU, hoặc lỡ gánh nhiều request nặng hơn). Round-Robin vẫn nhồi đều 25% lưu lượng vào máy đang hụt hơi khiến hàng đợi phình to; còn IP Hash ghim cả một văn phòng/trường học dùng chung IP NAT vào một máy duy nhất. Least-Connections hoặc Power-of-Two-Choices (P2C) nhìn vào số kết nối đang xử lý để tự động rút tải khỏi máy chậm, giữ hàng đợi nông và p99 ổn định.
-    <br><em>Câu đào sâu "vì sao":</em> "Vì sao các proxy lớn như Envoy lại chuộng P2C hơn Least-Connections toàn cục?" &rarr; Khi nhiều LB chạy song song, Least-Connections toàn cục tốn O(N) duyệt danh sách và dễ gây hiệu ứng đàn cừu (mọi LB cùng nhìn thấy 1 máy rảnh nhất rồi đổ dồn vào đó cùng lúc); bốc ngẫu nhiên 2 máy lấy máy nhẹ hơn vừa O(1) vừa phá được hiệu ứng dồn tải.
+    <br><em>Câu đào sâu "vì sao":</em> "Vì sao chính sách <code>LEAST_REQUEST</code> của Envoy chỉ bốc hai máy mà không duyệt hết danh sách?" &rarr; Khi nhiều LB chạy song song, Least-Connections toàn cục tốn O(N) duyệt danh sách và dễ gây hiệu ứng đàn cừu (mọi LB cùng nhìn thấy 1 máy rảnh nhất rồi đổ dồn vào đó cùng lúc); bốc ngẫu nhiên 2 máy lấy máy nhẹ hơn vừa O(1) vừa phá được hiệu ứng dồn tải.
     <br><em>Lỗi hay gặp:</em> Khẳng định "Round-Robin chia đều nhất vì mỗi máy nhận số request bằng nhau" — số request bằng nhau không có nghĩa là khối lượng việc hay tốc độ xử lý bằng nhau.</li>
   <li><strong>Senior (3+ năm): "Hệ thống có 6 bản sao API không trạng thái và một job cron chốt hoá đơn mỗi sáng. Thiết kế sao để job chạy đúng 1 lần ngay cả khi một máy sập hoặc bị treo giữa chừng?"</strong>
     <br><em>Trả lời mẫu:</em> Thứ nhất, tách lịch cron khỏi các container web (dùng bộ lập lịch ngoài hoặc worker đơn lẻ đẩy việc vào hàng đợi). Thứ hai, điều phối quyền chạy bằng khoá thuê nguyên tử (atomic lease) trong PostgreSQL/Redis có cấp <strong>fencing token</strong> tăng đơn điệu (và gia hạn bằng heartbeat nếu job chạy lâu). Thứ ba — quan trọng nhất — bảo vệ chính kho đích bằng cơ chế chống lặp và kiểm fencing token (<code>WHERE last_fencing_token &lt; :token</code> cùng <code>UNIQUE(job_name, run_window)</code>), vì một khoá TTL đơn thuần không chặn được máy bị đứng hình GC tỉnh dậy muộn ghi đè dữ liệu sạch. Cuối cùng gắn Dead-Man's Switch để báo động nếu job âm thầm không chạy.
@@ -3341,6 +3352,7 @@ Ket luan: Dung 1 luot chay thanh cong; node treo tu phuc hoi; node tinh day muon
       isFreePreview: true,
       description: "Gỡ nút thắt cơ sở dữ liệu chính ở Giai đoạn 4 bằng cache nhiều tầng có số đo hit rate, bản sao đọc kèm định tuyến đọc-sau-ghi, hàng đợi san phẳng đỉnh tải và xử lý cái giá nhất quán cuối cùng.",
       content: `
+${G02_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.4 · Relieving the primary database</span>
 <h2>Stage 4: caching, read replicas and queues</h2>
@@ -4532,6 +4544,7 @@ Ket luan so lieu:
       isFreePreview: true,
       description: "Biết chính xác khi nào thật sự cần phân mảnh (sharding), cân bằng lại mảnh và tránh hot shard; so sánh Active-Passive với Active-Active bằng số đo; dùng kiến trúc cell để giới hạn vùng ảnh hưởng; và hiểu vì sao đa số sản phẩm không bao giờ nên bước lên Giai đoạn 5.",
       content: `
+${G02_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.5 · Breaking the single-primary &amp; single-region ceiling</span>
 <h2>Stage 5: sharding, multi-region and cells</h2>
@@ -5623,6 +5636,7 @@ node chay/sysd-2-5-shard-multiregion/03-kien-truc-cell-va-vung-anh-huong.mjs</co
       isFreePreview: true,
       description: "Tổng hợp toàn bộ Chương 2 qua bài lab thực chiến kiểm toán lộ trình 5 giai đoạn của StudySpot (1 VPS & PITR, TCO tách DB + R2/CDN, Stateless + Rolling Deploy + Cron Fencing, Multi-tier Cache + Replica LSN + 2-lane Queue/Outbox, Thang kiểm 5 cửa Sharding + Geo-Pinned + Cell) và hoàn thành Mốc dự án 2.",
       content: `
+${G02_6}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.6 · Lab &amp; Project Milestone 2</span>
 <h2>Lab 2 &amp; Milestone 2: Audit a 5-stage scaling roadmap from one VPS to one million users</h2>

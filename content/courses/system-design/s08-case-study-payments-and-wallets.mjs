@@ -3,6 +3,12 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-system-design/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-07T03:31. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import G08_1 from './giang/sysd-08-1.mjs';
+import G08_2 from './giang/sysd-08-2.mjs';
+import G08_3 from './giang/sysd-08-3.mjs';
+import G08_4 from './giang/sysd-08-4.mjs';
+import G08_5 from './giang/sysd-08-5.mjs';
+
 export default {
   title: "Chapter 8 — Case study: payments and wallets|||Chương 8 — Case study: thanh toán và ví",
   description: "Tiền không được mất, không được nhân đôi.",
@@ -14,6 +20,7 @@ export default {
       isFreePreview: true,
       description: "Thiết kế sổ cái bút toán kép bất biến (append-only) với đơn vị tiền nguyên BIGINT, bảng đệm số dư O(1) chống số dư âm và deadlock, xử lý Hot Account và làm lại Ví điểm 1:1 của cuongthai.com.",
       content: `
+${G08_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.1 · Case study: payments and wallets</span>
 <h2>Money must never be overwritten: designing a double-entry ledger for payments and wallets</h2>
@@ -1303,6 +1310,7 @@ node chay/sysd-8-1-so-cai/03-so-cai-vi-diem-cuongthai.mjs</code></pre>
       isFreePreview: true,
       description: "Thiết kế máy trạng thái thanh toán (pending → succeeded/failed/expired), xử lý cuộc đua webhook đến trước/sau redirect và expiry, tích hợp đa cổng VNPay/MoMo/Stripe qua tầng Adapter và nối chuẩn vào sổ cái bút toán kép.",
       content: `
+${G08_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.2 · Case study: payments and wallets</span>
 <h2>A payment is not a single HTTP call: mastering state machines and external providers</h2>
@@ -2662,6 +2670,7 @@ node chay/sysd-8-2-luong-thanh-toan/03-adapter-da-cong-va-bo-quet-trang-thai.mjs
       isFreePreview: true,
       description: "Thiết kế idempotency key đầu-cuối theo pha nguyên tử (recovery points), xử lý sập tiến trình giữa chừng, nối mẫu outbox/saga với hệ phân tán và xây bộ máy đối soát 3 chiều hằng ngày giữa sổ cái, cổng thanh toán và sao kê ngân hàng.",
       content: `
+${G08_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.3 · Case study: payments and wallets</span>
 <h2>Exactly-once money movement is built, not wished for: end-to-end idempotency and daily reconciliation</h2>
@@ -3883,6 +3892,7 @@ node chay/sysd-8-3-nhat-quan/03-doi-soat-ba-chieu-sao-ke.mjs</code></pre>
       isFreePreview: true,
       description: "Thiết kế bảng nhật ký kiểm toán chỉ ghi thêm có chuỗi băm và mốc neo WORM, hệ thống hạn mức tiền theo ngày kết hợp cửa sổ trượt 24 giờ chống race condition, và móc chấm điểm rủi ro tiền phê duyệt với Shadow Mode và chính sách suy giảm an toàn.",
       content: `
+${G08_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.4 · Case study: payments and wallets</span>
 <h2>A balanced ledger still leaks money without audit trails, monetary limits, and pre-approval fraud hooks</h2>
@@ -5299,6 +5309,7 @@ node chay/sysd-8-4-kiem-toan/03-moc-chong-gian-lan-va-shadow-mode.mjs</code></pr
       isFreePreview: true,
       description: "Tổng hợp trọn vẹn Chương 8 qua bài lab kiểm toán hệ thanh toán và ví CraftPay chạy thật trên node:sqlite và node:crypto (sổ cái bút toán kép 4 bảng + Penny Allocation + Hot Account sub-accounts + R2, máy trạng thái Intent/Attempt + HMAC + SAVEPOINT chống Double Capture + Poller + Late Webhook, Idempotency đầu-cuối Pha nguyên tử + fencing lock_token + đối soát 3 chiều, và nhật ký kiểm toán chuỗi băm neo WORM + hạn mức hai cửa sổ + móc chống gian lận theo chiều dòng tiền & Shadow Mode) cùng Mốc dự án 8.",
       content: `
+${G08_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.5 · Hands-on Lab &amp; Course Project Milestone 8</span>
 <h2>Auditing and rescuing a payments &amp; wallet engine across four live verification gates</h2>

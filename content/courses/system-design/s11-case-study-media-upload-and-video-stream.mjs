@@ -3,6 +3,11 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-system-design/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-28T09:45. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import G11_1 from './giang/sysd-11-1.mjs';
+import G11_2 from './giang/sysd-11-2.mjs';
+import G11_3 from './giang/sysd-11-3.mjs';
+import G11_4 from './giang/sysd-11-4.mjs';
+
 export default {
   title: "Chapter 11 — Case study: media upload and video streaming|||Chương 11 — Case study: tải lên media và phát video",
   description: "Byte lớn, băng thông lớn, chi phí lớn.",
@@ -14,6 +19,7 @@ export default {
       isFreePreview: true,
       description: "Thiết kế hệ thống tải lên media nhiều gigabyte nối tiếp được thẳng vào R2/S3 (Multipart Presigned JIT và giao thức tus 1.0.0), cách ly quét định dạng/mã độc hai bucket và bàn giao luỹ đẳng sang pipeline chuyển mã.",
       content: `
+${G11_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 11 · Lesson 11.1 · Case study: media upload and video streaming</span>
 <h2>Resumable uploads straight to object storage</h2>
@@ -1074,6 +1080,7 @@ node chay/sysd-11-1-upload/03-kiem-dinh-dang-va-quarantine.mjs</code></pre>
       isFreePreview: true,
       description: "Thiết kế hệ thống chuyển mã video quy mô lớn: kiến trúc DAG chia đoạn, hàng đợi việc nặng có vách ngăn và lease/fencing token, bài toán kinh tế máy GPU ở nhà vs Cloud Spot vs dịch vụ quản lý sẵn, và hiển thị trạng thái phát sớm cho người dùng.",
       content: `
+${G11_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 11 · Lesson 11.2 · Case study: media upload and video streaming</span>
 <h2>Transcoding pipelines: heavy queues, home vs cloud GPUs, and user-facing status</h2>
@@ -2136,6 +2143,7 @@ node chay/sysd-11-2-xu-ly/03-trang-thai-tien-do-va-fanout.mjs</code></pre>
       isFreePreview: true,
       description: "Thiết kế hệ thống phát video thích ứng ở quy mô lớn: thang bitrate và Per-Title Encoding, thuật toán ABR Dual-EWMA + vùng đệm, đóng gói chung CMAF cho HLS/DASH, xác thực tại biên không phá cache CDN và bài toán kinh tế egress miễn phí của Cloudflare R2.",
       content: `
+${G11_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 11 · Lesson 11.3 · Case study: media upload and video streaming</span>
 <h2>Adaptive streaming at scale: HLS/DASH, CMAF packaging, ABR control, and how R2 zero egress rewrites CDN economics</h2>
@@ -3264,6 +3272,7 @@ node chay/sysd-11-3-phat/03-cdn-cache-key-va-edge-auth.mjs</code></pre>
       isFreePreview: true,
       description: "Tổng hợp trọn vẹn Chương 11 qua bài lab kiểm toán 3 cửa cho nền tảng dạy nghề CraftClass chạy độc lập trên node:sqlite WAL, node:crypto và tệp đĩa thật (Resumable Multipart JIT + tus 1.0.0 + Two-Bucket Quarantine chống TOCTOU + Outbox, kinh tế GPU + Bulkhead + DAG/Lease Fencing/DLQ + High-Water Mark Fan-out, hợp nhất CMAF + Hybrid ABR + kinh tế R2 Zero Egress + Edge Auth chuẩn hoá Cache Key chống DoW) cùng Mốc dự án 11 và ADR-012.",
       content: `
+${G11_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 11 · Lesson 11.4 · Capstone Lab &amp; Course Project Milestone 11</span>
 <h2>Auditing a media upload, transcoding, and adaptive streaming pipeline across three runnable verification gates</h2>

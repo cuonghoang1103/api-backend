@@ -3,6 +3,12 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-system-design/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-28T09:45. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import G12_1 from './giang/sysd-12-1.mjs';
+import G12_2 from './giang/sysd-12-2.mjs';
+import G12_3 from './giang/sysd-12-3.mjs';
+import G12_4 from './giang/sysd-12-4.mjs';
+import G12_5 from './giang/sysd-12-5.mjs';
+
 export default {
   title: "Chapter 12 — Design docs, reviews and evolving architecture|||Chương 12 — Tài liệu thiết kế, review và tiến hoá kiến trúc",
   description: "Thiết kế ở công ty trông như thế nào.",
@@ -14,6 +20,7 @@ export default {
       isFreePreview: true,
       description: "Cách viết tài liệu thiết kế (design doc) ngắn gọn, có số liệu mà tech lead và đồng đội thật sự đọc hết: chốt Bối cảnh, Mục tiêu đo được và Phi mục tiêu chặn trượt phạm vi; trình bày Phương án đã loại kèm đánh đổi thật; viết Kế hoạch triển khai Expand-Contract, ngưỡng dừng khẩn cấp và quy trình rollback kiểm chứng được trên SQLite.",
       content: `
+${G12_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 12 · Lesson 12.1 · Design docs, reviews and evolving architecture</span>
 <h2>Write a design doc your tech lead finishes in 20 minutes — and your on-call self trusts at 2 AM</h2>
@@ -1204,6 +1211,7 @@ node chay/sysd-12-1-design-doc/03-mo-phong-rollout-va-rollback-sqlite.mjs</code>
       isFreePreview: true,
       description: "Cách viết và vận hành ADR (Architecture Decision Record) từ ghế người thiết kế hệ thống bên cạnh design doc: phân tích con số chống quên quyết định, phân loại cửa hai chiều vs một chiều, giải phẫu hai ADR thật của cuongthai.com (build Docker ngoài VPS và bỏ push-to-deploy), mô phỏng có 2 cơ chế SQLite chạy thật, tự động hoá bộ kiểm định 9 chốt trên CI, và bản đồ gọn về mẫu Nygard, C4 và arc42 dẫn sang khoá Software Architecture.",
       content: `
+${G12_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 12 · Lesson 12.2 · Design docs, reviews and evolving architecture</span>
 <h2>Record the &ldquo;why&rdquo; next to your design doc — so nobody removes a life-saving guardrail six months later</h2>
@@ -2296,6 +2304,7 @@ node chay/sysd-12-2-adr/03-mo-phong-tranh-chap-deploy-va-chot-adr.mjs</code></pr
       isFreePreview: true,
       description: "Đánh đổi trung thực giữa Modular Monolith và Microservices bằng con số: lượng hoá thuế vận hành theo cỡ đội, nhân xác suất sẵn sàng nối tiếp và khuếch đại độ trễ đuôi trên 10.000 request, khoá ranh giới mã + quyền sở hữu dữ liệu bằng CI linter không cần gói ngoài, mô phỏng Strangler Fig 4 pha (Shadow Parity + Canary + Kill-Switch) trên 2 tệp SQLite tách biệt, và quy tắc Định luật Conway cho đội nhỏ.",
       content: `
+${G12_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 12 · Lesson 12.3 · Design docs, reviews and evolving architecture</span>
 <h2>Modular monolith vs. microservices, honestly — pay the distributed tax only when the numbers demand it</h2>
@@ -3366,6 +3375,7 @@ node chay/sysd-12-3-monolith-micro/03-mo-phong-strangler-fig-sqlite.mjs</code></
       isFreePreview: true,
       description: "6 nhóm câu hỏi reviewer luôn xoáy trong buổi Design Review, kịch bản di chuyển dữ liệu sống từ Pha 0 đến Pha 5 (Rà đường ghi & khoá version → Dual-write → Keyset Backfill có Version Guard & Checkpoint → Đối soát 2 chiều liên tục → Chuyển đọc từng nấc có cổng kiểm & bảo vệ đọc-sau-ghi → Đảo quyền ghi chính kèm Pha 5A ghi kép ngược) chứng minh trên 2 tệp SQLite tách biệt, cùng hệ thống Feature Flag SHA-256 tất định, circuit-breaker/kill-switch và cổng CI chặn nợ cờ.",
       content: `
+${G12_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 12 · Lesson 12.4 · Design docs, reviews and evolving architecture</span>
 <h2>Design reviews and large migrations — catch cracks on paper, then move live data without stopping the system</h2>
@@ -4495,6 +4505,7 @@ node chay/sysd-12-4-review-migration/03-feature-flag-va-cong-review.mjs</code></
       isFreePreview: true,
       description: "Tổng hợp trọn vẹn Chương 12 qua bài lab kiểm toán 4 cửa cho hệ điều phối bảo dưỡng xe FleetGrid chạy thật trên node:sqlite và node:crypto (Design Doc 8 chốt & Expand-Contract rollback, sổ ADR 8 chốt + đồ thị Supersedes 2 chiều + khoá deploy 2 kết nối chốt SHA, Fitness Function Modular Monolith + Strangler Fig 2 CSDL, và ngân sách IOPS backfill + di chuyển sống 5 pha có Version Guard/Checkpoint/Đối soát 2 chiều/Circuit-Breaker + Feature Flag SHA-256 & Flag-Debt Linter) cùng Mốc dự án 12 sẵn sàng cho Capstone Chương 13.",
       content: `
+${G12_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 12 · Lesson 12.5 · Lab &amp; Course Project Milestone 12</span>
 <h2>Auditing Design Docs, ADRs, Modular Monolith Boundaries, and 5-Phase Live Migrations Through 4 Executable Gates</h2>

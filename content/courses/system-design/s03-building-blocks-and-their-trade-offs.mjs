@@ -3,6 +3,13 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-system-design/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-06T08:14. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import G03_1 from './giang/sysd-03-1.mjs';
+import G03_2 from './giang/sysd-03-2.mjs';
+import G03_3 from './giang/sysd-03-3.mjs';
+import G03_4 from './giang/sysd-03-4.mjs';
+import G03_5 from './giang/sysd-03-5.mjs';
+import G03_6 from './giang/sysd-03-6.mjs';
+
 export default {
   title: "Chapter 3 — Building blocks and their trade-offs|||Chương 3 — Các khối xây dựng và đánh đổi",
   description: "Chọn công cụ bằng đặc tính, không bằng độ nổi tiếng.",
@@ -14,6 +21,7 @@ export default {
       isFreePreview: true,
       description: "Chọn cơ sở dữ liệu bằng mẫu truy cập và con số thay vì phong trào: đo tận mắt B-Tree vs LSM-Tree vs Columnar, biết PostgreSQL đơn gánh được tới đâu, và nắm chính xác khi nào mới nên thêm Document, Key-Value, Cassandra/DynamoDB, TimescaleDB hay ClickHouse.",
       content: `
+${G03_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 3 · Lesson 3.1 · Pick by access pattern, never by hype</span>
 <h2>Choosing a database: relational, document, key-value, wide-column, time-series</h2>
@@ -1031,6 +1039,7 @@ node chay/sysd-3-1-csdl/03-mo-hinh-du-lieu-theo-mau-truy-cap.mjs</code></pre>
       isFreePreview: true,
       description: "Đi sâu vào thiết kế tầng cache ở quy mô nhiều máy chủ: định lượng 4 mẫu cache bằng node:sqlite, gom yêu cầu xuyên cụm (request coalescing), ghép L1 RAM + L2 Redis với vô hiệu hoá theo sự kiện chống lỗi đua, và xử lý hot key / big key trên Redis Cluster.",
       content: `
+${G03_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 3 · Lesson 3.2 · Speed with a consistency contract</span>
 <h2>Cache patterns: aside, read/write-through, write-behind; stampede and hot keys</h2>
@@ -2074,6 +2083,7 @@ node chay/sysd-3-2-cache/03-l1-l2-va-vo-hieu-hoa-su-kien.mjs</code></pre>
       isFreePreview: true,
       description: "Phân biệt bản chất Work Queue, Append-Only Log và Pub/Sub trên node:sqlite thật; định cỡ RAM/đĩa/partition để chọn BullMQ, Redis Streams hay Kafka theo tải; và thiết kế Backpressure + Load Shedding chống OOM và sụp đổ goodput.",
       content: `
+${G03_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 3 · Lesson 3.3 · Decoupling at scale with math, not hype</span>
 <h2>Queues vs logs vs pub/sub</h2>
@@ -3223,6 +3233,7 @@ node chay/sysd-3-3-hang-doi/03-backpressure-va-tai-tran.mjs</code></pre>
       isFreePreview: true,
       description: "Thiết kế tầng lưu trữ đối tượng R2/S3 ở quy mô hệ thống: tách Control Plane và Data Plane bằng presigned URL, mô phỏng vòng đời lưu trữ 36 tháng với bẫy Infrequent Access, và xây dựng bộ dọn file mồ côi Two-Pass Mark-and-Sweep kèm Circuit Breaker chống race condition trên node:sqlite thật.",
       content: `
+${G03_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 3 · Lesson 3.4 · Binary data at scale: control plane vs data plane</span>
 <h2>Object storage, blobs and presigned URLs</h2>
@@ -4336,6 +4347,7 @@ node chay/sysd-3-4-luu-tru/03-don-file-mo-coi-va-race-condition.mjs</code></pre>
       isFreePreview: true,
       description: "Thiết kế hệ thống sinh định danh ở quy mô lớn: so sánh Sequence, Snowflake (Twitter 2010), UUIDv7 (RFC 9562) và ULID theo thứ tự thời gian, đo tác động thật của UUIDv4 lên chỉ mục B-tree và bộ nhớ đệm trên node:sqlite, giải phẫu bẫy 53-bit JSON / NTP nhảy ngược đồng hồ, và chống lộ số lượng kinh doanh qua Dual-ID / Feistel Bijection.",
       content: `
+${G03_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 3 · Lesson 3.5 · Distributed identity, B-tree locality &amp; ID security</span>
 <h2>ID generation: UUIDv7, Snowflake, ULID, sequences</h2>
@@ -5525,6 +5537,7 @@ node chay/sysd-3-5-dinh-danh/03-ro-ri-thong-tin-va-che-dau.mjs</code></pre>
       isFreePreview: true,
       description: "Tổng hợp toàn bộ Chương 3 qua bài lab thực chiến kiểm toán 5 khối xây dựng của ParcelBay (chọn CSDL theo mẫu truy cập & Postgres-first, mẫu Cache/Coalescing/L1+L2/Hot-Big Key, Hàng đợi vs Nhật ký vs Pub/Sub & Backpressure, Object Storage Presigned/Lifecycle/Orphan GC, và Định danh phân tán B-tree/Snowflake/UUIDv7/Feistel) cùng Mốc dự án 3.",
       content: `
+${G03_6}
 <div class="ml-en">
 <span class="eyebrow">Chapter 3 · Lesson 3.6 · Lab &amp; Course Project Milestone 3</span>
 <h2>Lab 3 &amp; Milestone 3: Auditing five core building blocks by numbers, not hype</h2>

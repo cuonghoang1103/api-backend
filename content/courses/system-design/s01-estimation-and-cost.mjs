@@ -3,6 +3,12 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-system-design/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-02T02:44. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import G01_1 from './giang/sysd-01-1.mjs';
+import G01_2 from './giang/sysd-01-2.mjs';
+import G01_3 from './giang/sysd-01-3.mjs';
+import G01_4 from './giang/sysd-01-4.mjs';
+import G01_5 from './giang/sysd-01-5.mjs';
+
 export default {
   title: "Chapter 1 — Estimation and cost|||Chương 1 — Ước lượng và chi phí",
   description: "Số liệu trước, sơ đồ sau.",
@@ -14,6 +20,7 @@ export default {
       isFreePreview: true,
       description: "Tự đo tốc độ RAM, CPU, SQLite và đĩa thật trên máy/VPS của bạn rồi tính DAU sang QPS trung bình/đỉnh và dung lượng 5 năm có tính chỉ mục, bloat, WAL và sao lưu.",
       content: `
+${G01_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 1 · Lesson 1.1 · Estimation &amp; Capacity</span>
 <h2>Back-of-the-envelope estimation anchored to real hardware measurements</h2>
@@ -1856,6 +1863,7 @@ Xau nhat (x2 DAU, peak x10, overhead x4.0)     | Y5 DAU=1,215,000 | Peak=  8719 
       isFreePreview: true,
       description: "Dùng Định luật Little để tính trần thông lượng và điểm gãy hàng đợi, nhận diện dấu vân tay của 5 loại nút thắt (CPU, bộ nhớ, đĩa, mạng, kết nối) và đo thực tế một endpoint trước khi sửa.",
       content: `
+${G01_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 1 · Lesson 1.2 · Bottlenecks &amp; Queuing</span>
 <h2>Finding the real bottleneck: Little's Law, connection pools, and measuring an endpoint</h2>
@@ -4205,6 +4213,7 @@ Kiem chung Dinh luat Little tren V3 (mo hinh dong, c = 32):
       isFreePreview: true,
       description: "Lập mô hình chi phí hệ thống từ tiền máy, lưu trữ, băng thông ra (egress), R2 so với S3, chi phí LLM theo lượt và bảng chi phí trên 1.000 người dùng.",
       content: `
+${G01_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 1 · Lesson 1.3 · Cost Modelling &amp; Unit Economics</span>
 <h2>Cost modelling: why egress and LLM loops eat your bill long before CPU does</h2>
@@ -6298,6 +6307,7 @@ export function assertSafeStorageEnv(nodeEnv: string, endpointUrl: string, bucke
       isFreePreview: true,
       description: "Tính ngân sách lỗi (99,9% = 43,2 phút/tháng), tốc độ đốt (burn rate), nhân xác suất phụ thuộc nối tiếp/song song/shared fate, cầu dao ngắt mạch, vách ngăn bulkhead, suy giảm theo tầng và bàn giao sang ứng phó sự cố.",
       content: `
+${G01_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 1 · Lesson 1.4 · Reliability, Error Budgets &amp; Failure Architecture</span>
 <h2>SLOs, error budgets, and designing for failure: why 100% is the wrong target and how systems stay standing when dependencies die</h2>
@@ -7581,6 +7591,7 @@ dependencies:
       isFreePreview: true,
       description: "Tổng hợp trọn vẹn Chương 1 qua bài lab thực chiến kiểm toán hệ thống xe buýt nội khu DormShuttle (ước lượng sóng 06:55 và 5 năm, Định luật Little + đo SQLite 30.000 dòng, mô hình chi phí TCO + chốt AI 4 lớp, toán học Shared Fate + Bulkhead/Circuit Breaker) và hoàn thành Mốc dự án 1.",
       content: `
+${G01_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 1 · Lesson 1.5 · Lab &amp; Project Milestone 1</span>
 <h2>Lab 1 &amp; Milestone 1: Audit capacity, bottlenecks, TCO cost, and SLOs before scaling</h2>

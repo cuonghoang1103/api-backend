@@ -3,6 +3,11 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-system-design/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-28T09:45. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import G10_1 from './giang/sysd-10-1.mjs';
+import G10_2 from './giang/sysd-10-2.mjs';
+import G10_3 from './giang/sysd-10-3.mjs';
+import G10_4 from './giang/sysd-10-4.mjs';
+
 export default {
   title: "Chapter 10 — Case study: search, recommendations and leaderboards|||Chương 10 — Case study: tìm kiếm, gợi ý và bảng xếp hạng",
   description: "Đọc nhiều, tính nặng, trả lời nhanh.",
@@ -14,6 +19,7 @@ export default {
       isFreePreview: true,
       description: "Thiết kế tìm kiếm và gợi ý gõ (typeahead) như một hệ thống hoàn chỉnh: ước lượng bội số phím gõ và chi phí, đồng bộ chỉ mục không lệch bằng Transactional Outbox và Version Guard, reindex không downtime bằng Alias Swap, so sánh Trie Top-K vs Edge N-gram với tiếng Việt không dấu.",
       content: `
+${G10_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Lesson 10.1 · Case study: search, recommendations and leaderboards</span>
 <h2>Search and typeahead as a system: decoupled indexes, drift-free sync, and sub-50 ms responses on every keystroke</h2>
@@ -1179,6 +1185,7 @@ node chay/sysd-10-1-tim-kiem/03-typeahead-trie-vs-edge-ngram.mjs</code></pre>
       isFreePreview: true,
       description: "Thiết kế hệ thống gợi ý và tìm kiếm vector cho bài học tương tự: ước lượng tính toán và RAM vector (float32 vs halfvec), pipeline tính trước offline kèm tráo phiên bản nguyên tử, lọc online có over-fetch và phòng thủ đầu độc, so sánh Exact Scan vs IVF ANN và tránh bẫy post-filter đa trường.",
       content: `
+${G10_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Lesson 10.2 · Case study: search, recommendations and leaderboards</span>
 <h2>Recommendations as a system: offline pipelines, atomic serving swaps, and vector search for &quot;similar lessons&quot;</h2>
@@ -2369,6 +2376,7 @@ node chay/sysd-10-2-goi-y/03-vector-search-bai-hoc-tuong-tu.mjs</code></pre>
       isFreePreview: true,
       description: "Thiết kế bảng xếp hạng và bộ đếm thời gian thực ở quy mô lớn: ước lượng RAM và tải ghi DB bằng mã, Redis Sorted Set với phá hoà 53-bit và Around-Me, đếm lượt xem duy nhất bằng HyperLogLog kèm PFMERGE, gom lô bộ đếm với Double-Buffer RENAME và idempotency chống cộng trùng, cùng phục hồi sau sự cố và chống bot.",
       content: `
+${G10_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Lesson 10.3 · Case study: search, recommendations and leaderboards</span>
 <h2>Real-time leaderboards and counters at scale: Sorted Sets, HyperLogLog, and batched database writes</h2>
@@ -3465,6 +3473,7 @@ node chay/sysd-10-3-bang-xep-hang/03-bo-dem-gom-lo-va-chong-gian-lan.mjs</code><
       isFreePreview: true,
       description: "Tổng hợp trọn vẹn Chương 10 qua bài lab kiểm toán 3 cửa cho hệ học lập trình & thi đấu SkillArena chạy thật trên node:sqlite, node:crypto và redis-server 8.2.2 (Outbox + Bulk + Alias Swap v1→v2 + Typeahead Việt-Anh, pipeline gợi ý 3 tầng + Quality Gate + chống shilling + Vector IVF/Pre-Filter đa trường, bảng xếp hạng 53-bit Lua + HyperLogLog PFMERGE 3 ngày + bộ đếm Double-Buffer RENAME luỹ đẳng + dựng lại sau FLUSHALL) cùng Mốc dự án 10 và ADR-011.",
       content: `
+${G10_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Lesson 10.4 · Lab &amp; Course Project Milestone 10</span>
 <h2>Auditing a search, recommendation, and real-time leaderboard platform across three runnable verification gates</h2>

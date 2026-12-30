@@ -1,0 +1,31 @@
+### loi
+$ docker build --progress=plain -t dkp-c42b:notes notes 2>&1 | tail -12
+ > [2/2] RUN mkdir /var/lib/notes:
+0.303 mkdir: can't create directory '/var/lib/notes': Permission denied
+------
+Dockerfile:3
+--------------------
+   1 |     FROM alpine:3.20
+   2 |     USER 1001
+   3 | >>> RUN mkdir /var/lib/notes
+   4 |     CMD ["ls", "/var/lib/notes"]
+   5 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c mkdir /var/lib/notes" did not complete successfully: exit code: 1
+### truoc
+$ docker run --rm dkp-c42b:old
+==> /orders.txt <==
+
+==> /receipt.txt <==
+import finished
+### kiem
+$ bash check.sh
+==> /orders.txt <==
+bun 1
+com 5
+pho 2
+
+==> /receipt.txt <==
+import finished
+without orders.txt: exit code: 2
+ĐẠT

@@ -1,9 +1,24 @@
 #!/usr/bin/env bash
 set -eu
-cd "$(dirname "$0")"
-ZONE=east docker compose -p dkp-c94a config
-sed 's/echo [$]ZONE/echo $$ZONE/' compose.yaml > next.yaml
-mv next.yaml compose.yaml
-ZONE=east docker compose -p dkp-c94a up -d --pull never --no-build
-docker wait dkp-c94a-job-1
-docker logs dkp-c94a-job-1 > zone.txt
+cat > compose.yaml <<'YAML'
+name: dkp-c94a
+
+services:
+  api:
+    image: alpine:3.20
+    labels: [dkp.lab=c94a]
+    command: ["sh", "-c", "echo mode=$$MODE; exec sleep 1d"]
+    environment:
+      DB_PASS: "${DB_PASS:?set DB_PASS in .env}"
+      MODE: "${MODE:-dev}"
+
+networks:
+  default:
+    labels: [dkp.lab=c94a]
+YAML
+printf 'DB_PASS=practice-only\n' > .env
+printf 'DB_PASS=\nMODE=\n' > .env.example
+docker compose --env-file .env.example config -q || true
+docker compose config | grep -A 2 environment
+docker compose up -d
+MODE=test docker compose config | grep MODE

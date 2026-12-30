@@ -1,0 +1,5 @@
+### kiem
+$ bash check.sh
+GET /api/health   v1
+GET /api/tickets  1
+ĐẠT

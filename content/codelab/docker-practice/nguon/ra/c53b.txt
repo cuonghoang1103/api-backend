@@ -1,0 +1,19 @@
+### loi
+$ cat index/Dockerfile
+FROM alpine:3.20
+COPY words.txt /words.txt
+RUN --mount=type=cache,id=dkp-c53b-index,target=/out \
+    sort /words.txt > /out/index.txt && ls /out
+CMD ["cat", "/out/index.txt"]
+$ docker build --no-cache --progress=plain -t dkp-c53b:index index 2>&1 | grep -E '^#[0-9]+ [0-9.]+ [a-z]'
+#7 0.342 index.txt
+$ docker run --rm dkp-c53b:index
+cat: can't open '/out/index.txt': No such file or directory
+### hong
+$ docker build --progress=plain -t dkp-c53b:ok visit 2>&1 | grep -E '^#[0-9]+ [0-9.]+ '
+#7 0.272 /bin/sh: can't create /cache/log: Permission denied
+### kiem
+$ bash check.sh
+built by user 1001
+build with --no-cache: ok
+ĐẠT

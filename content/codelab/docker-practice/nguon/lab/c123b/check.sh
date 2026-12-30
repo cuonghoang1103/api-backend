@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
-set -eu
-fail() { echo "CHƯA ĐẠT · $1"; echo "Not yet · $2"; exit 1; }
-docker inspect dkp-c123b-worker-1 -f '{{.State.Running}} {{.RestartCount}}' | grep -x 'true 0' || fail "Worker vẫn lỗi" "Worker still failing"
-docker logs dkp-c123b-worker-1 | grep -x connected || fail "Chưa kết nối" "No connection"
-docker compose --project-name dkp-c123b exec -T worker printenv CACHE_HOST | grep -x cache || fail "Sai tên" "Wrong name"
+set -u
+fail() { echo "CHƯA ĐẠT · $1"; echo "Not yet  · $2"; exit 1; }
+xem() { docker container inspect dkp-c123b-worker-1 --format "$1" 2>/dev/null; }
+sleep 2
+[ "$(xem '{{.State.Running}} {{.RestartCount}}')" = 'true 0' ] || fail "worker đang là: $(xem '{{.State.Status}}'), đã bật lại $(xem '{{.RestartCount}}') lần" "worker is: $(xem '{{.State.Status}}'), restarted $(xem '{{.RestartCount}}') times"
+docker compose logs --no-log-prefix worker 2>/dev/null | grep -q 'cache connected' || fail "worker chưa nối được tới cache" "worker has not connected to the cache"
+docker compose ps --format 'table {{.Service}}\t{{.Status}}'
+docker compose logs --no-log-prefix worker
 echo ĐẠT

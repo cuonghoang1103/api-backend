@@ -1,0 +1,17 @@
+### before
+$ docker compose logs web
+web-1  | listens on web:3000
+$ docker compose exec web wget -qO- http://127.0.0.1:3000
+wget: can't connect to remote host (127.0.0.1): Connection refused
+$ docker compose exec reader wget -qO- http://web:3000
+page
+$ docker compose ps --format 'table {{.Service}}\t{{.Status}}'
+SERVICE   STATUS
+reader    Up 6 seconds
+web       Up 6 seconds (unhealthy)
+### kiem
+$ bash check.sh
+web, 127.0.0.1:3000   page
+reader, web:3000      page
+health                healthy
+ĐẠT

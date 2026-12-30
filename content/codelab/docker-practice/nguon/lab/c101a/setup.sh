@@ -1,64 +1,61 @@
 #!/usr/bin/env bash
 set -eu
-for anh in node:22-alpine nginx:1.27-alpine; do
+# 1. Ảnh bài này cần, và tên chưa ai dùng / The images this lab needs, and free names
+for anh in alpine:3.20 node:22-alpine nginx:1.27-alpine; do
   docker image inspect "$anh" >/dev/null 2>&1 || {
-    echo "Thiếu ảnh hoặc Docker chưa bật / Missing image or Docker is down"
-    echo "docker pull $anh"
+    echo "Chưa dựng được: máy bạn thiếu ảnh $anh, hoặc Docker chưa bật. Hãy chạy: docker pull $anh"
+    echo "Cannot start: the image $anh is missing, or Docker is not running. Run: docker pull $anh"
     exit 1
   }
 done
-for type in network volume; do
-  [ -z "$(docker "$type" ls -q --filter name=dkp-c101a)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-done
-[ -z "$(docker ps -aq --filter name=dkp-c101a)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-[ -z "$(docker images -q --filter 'reference=dkp-c101a:*')" ] || { echo "Ảnh đã có / Image exists"; exit 1; }
-mkdir conf
-cat > server.js <<'END_FILE'
-require('http').createServer((q,r)=>{
-  if(q.url==='/api') return r.end('price')
-  r.statusCode=404
-  r.end()
+if [ -n "$(docker ps -aq --filter name=dkp-c101a)$(docker network ls -q --filter name=dkp-c101a)" ]; then
+  echo "Đã có thứ mang tên dkp-c101a từ lần trước. Hãy chạy: bash cleanup.sh --yes"
+  echo "Something named dkp-c101a is left from an earlier try. Run: bash cleanup.sh --yes"
+  exit 1
+fi
+# 2. Cửa hàng ba dịch vụ. nginx đã có trang chào, chưa có đường tới api
+#    A shop with three services. nginx has a welcome page, but no route to the api yet
+mkdir -p conf
+cat > server.js <<'TXT'
+require('http').createServer((req, res) => {
+  if (req.url === '/api/price') return res.end('tea 25000\n')
+  res.statusCode = 404
+  res.end('api: no such path ' + req.url + '\n')
 }).listen(3000)
-END_FILE
-cat > conf/site.conf <<'END_FILE'
-server { listen 80; location / { return 200 "shop"; } }
-END_FILE
-cat > compose.yaml <<'END_FILE'
+TXT
+cat > conf/site.conf <<'TXT'
+server {
+  listen 80;
+  location / { return 200 "welcome\n"; }
+}
+TXT
+cat > compose.yaml <<'YAML'
 name: dkp-c101a
+
 services:
   nginx:
     image: nginx:1.27-alpine
-    labels: {dkp.lab: c101a}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
+    labels: [dkp.lab=c101a]
     ports: ["127.0.0.1:28101:80"]
     volumes: ["./conf:/etc/nginx/conf.d:ro"]
     networks: [front]
   api:
     image: node:22-alpine
-    labels: {dkp.lab: c101a}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
-    command: [node, /server.js]
+    labels: [dkp.lab=c101a]
+    command: node /server.js
     volumes: ["./server.js:/server.js:ro"]
     networks: [front, back]
   db:
-    image: node:22-alpine
-    labels: {dkp.lab: c101a}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
-    command: [sleep, 1d]
+    image: alpine:3.20
+    labels: [dkp.lab=c101a]
+    command: sleep 1d
     networks: [back]
+
 networks:
   front:
-    name: dkp-c101a-front
-    labels: {dkp.lab: c101a}
+    labels: [dkp.lab=c101a]
   back:
-    name: dkp-c101a-back
-    labels: {dkp.lab: c101a}
     internal: true
-END_FILE
-docker compose --project-name dkp-c101a up -d --pull never --no-build
+    labels: [dkp.lab=c101a]
+YAML
+docker compose up -d

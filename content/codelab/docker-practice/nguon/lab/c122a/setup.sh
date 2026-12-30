@@ -1,55 +1,19 @@
 #!/usr/bin/env bash
 set -eu
-for anh in alpine:3.20; do
-  docker image inspect "$anh" >/dev/null 2>&1 || {
-    echo "Thiếu ảnh hoặc Docker chưa bật / Missing image or Docker is down"
-    echo "docker pull $anh"
-    exit 1
-  }
-done
-for type in network volume; do
-  [ -z "$(docker "$type" ls -q --filter name=dkp-c122a)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-done
-[ -z "$(docker ps -aq --filter name=dkp-c122a)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-[ -z "$(docker images -q --filter 'reference=dkp-c122a:*')" ] || { echo "Ảnh đã có / Image exists"; exit 1; }
+# 1. Ảnh bài này cần, và tên chưa ai dùng / The images this lab needs, and free names
+anh=alpine:3.20
+docker image inspect "$anh" >/dev/null 2>&1 || {
+  echo "Chưa dựng được: máy bạn thiếu ảnh $anh, hoặc Docker chưa bật. Hãy chạy: docker pull $anh"
+  echo "Cannot start: the image $anh is missing, or Docker is not running. Run: docker pull $anh"
+  exit 1
+}
+if [ -n "$(docker ps -aq --filter name=dkp-c122a)" ]; then
+  echo "Đã có thứ mang tên dkp-c122a từ lần trước. Hãy chạy: bash cleanup.sh --yes"
+  echo "Something named dkp-c122a is left from an earlier try. Run: bash cleanup.sh --yes"
+  exit 1
+fi
+# 2. Script giao hàng soạn trên máy Windows, có quyền chạy / A shipping script written on Windows, it may be executed
 printf '#!/bin/sh\r\necho shipped\r\n' > send.sh
 chmod +x send.sh
-cat > compose.yaml <<'END_FILE'
-name: dkp-c122a
-services:
-  old:
-    image: alpine:3.20
-    labels: {dkp.lab: c122a}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
-    command: ["/send.sh"]
-    networks: [front]
-    volumes: ["./send.sh:/send.sh:ro"]
-networks:
-  front:
-    name: dkp-c122a-front
-    labels: {dkp.lab: c122a}
-END_FILE
-if docker compose --project-name dkp-c122a run --no-deps --name dkp-c122a-old old > launch.txt 2>&1; then exit 1; fi
-cat > retry.sh <<'END_FILE'
-set -eu
-cat > compose.yaml <<'MODEL'
-name: dkp-c122a
-services:
-  fixed:
-    image: alpine:3.20
-    labels: {dkp.lab: c122a}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
-    command: /send.sh
-    networks: [front]
-    volumes: ["./send.sh:/send.sh:ro"]
-networks:
-  front:
-    name: dkp-c122a-front
-    labels: {dkp.lab: c122a}
-MODEL
-docker compose --project-name dkp-c122a run --no-deps --name dkp-c122a-fixed fixed
-END_FILE
+docker run --name dkp-c122a-old --label dkp.lab=c122a -v "$PWD/send.sh:/send.sh:ro" alpine:3.20 /send.sh > launch.txt 2>&1 || true
+cat launch.txt

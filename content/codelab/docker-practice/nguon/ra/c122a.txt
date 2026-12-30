@@ -1,0 +1,14 @@
+### bytes
+$ cat launch.txt
+exec /send.sh: no such file or directory
+$ ls -l send.sh | cut -c 1-10
+-rwxr-xr-x
+$ head -1 send.sh | od -c
+0000000   #   !   /   b   i   n   /   s   h  \r  \n
+0000013
+### kiem
+$ bash check.sh
+0000000   #   !   /   b   i   n   /   s   h  \n
+0000012
+shipped
+ĐẠT

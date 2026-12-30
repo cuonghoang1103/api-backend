@@ -1,0 +1,11 @@
+### symptom
+$ docker ps -a --filter name=dkp-c125d --format 'table {{.Names}}\t{{.Status}}'
+NAMES           STATUS
+dkp-c125d-old   Exited (137) Less than a second ago
+$ docker logs --tail 2 dkp-c125d-old
+batch 5 written
+batch 6 written
+### kiem
+$ bash check.sh
+10 batches and 'export complete' under 64 MiB, exit code 0
+ĐẠT

@@ -1,0 +1,21 @@
+### doc
+$ docker exec dkp-c75a-src sh -c 'cd /data && tar -czf /tmp/one.tgz * && tar -tzf /tmp/one.tgz'
+dump.bin
+list.csv
+$ docker exec dkp-c75a-src sh -c 'tar -C /data -czf /tmp/two.tgz . && tar -tzf /tmp/two.tgz'
+./
+./list.csv
+./.index
+./dump.bin
+### doan
+$ docker exec dkp-c75a-src cat /data/dump.bin > plain.bin
+$ docker exec -t dkp-c75a-src cat /data/dump.bin > tty.bin
+$ wc -c plain.bin tty.bin
+ 6 plain.bin
+ 9 tty.bin
+15 total
+### kiem
+$ bash check.sh
+./orders.csv
+./.index
+ĐẠT

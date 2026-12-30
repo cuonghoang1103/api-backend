@@ -1,0 +1,18 @@
+### bad
+$ TAG=bad docker compose up -d --wait > up.log 2>&1; echo "exit code $?"
+exit code 1
+$ tail -1 up.log
+container dkp-c114a-price-1 is unhealthy
+$ docker compose ps --format 'table {{.Service}}\t{{.Status}}'
+SERVICE   STATUS
+price     Up 3 seconds (unhealthy)
+### gap
+$ bash ask.sh > codes.txt & sleep 1; docker compose up -d --force-recreate 2> /dev/null; wait
+$ uniq -c codes.txt
+     15 200
+     23 000
+     92 200
+### kiem
+$ bash check.sh
+deploy.sh bad: exit code 1, visitors get good, deployed.txt says good
+ĐẠT

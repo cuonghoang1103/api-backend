@@ -1,0 +1,9 @@
+### before
+$ bash probe.sh
+answer: 
+exit code of the api: 0
+### kiem
+$ bash check.sh
+answer: invoice 17
+exit code of the api: 0
+ĐẠT

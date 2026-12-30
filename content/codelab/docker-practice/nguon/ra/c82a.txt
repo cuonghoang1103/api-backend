@@ -1,0 +1,19 @@
+### doc
+$ docker image inspect nginx:1.27-alpine -f '{{json .Config.ExposedPorts}}'
+{"80/tcp":{}}
+$ docker ps --filter name=dkp-c82a-api --format '{{.Names}} · {{.Ports}}'
+dkp-c82a-api · 80/tcp
+$ docker port dkp-c82a-api | wc -l
+0
+### doan
+$ docker port dkp-c82a-swap
+8080/tcp -> 127.0.0.1:28201
+$ curl -sS http://127.0.0.1:28201; echo "exit=$?"
+curl: (56) Recv failure: Connection reset by peer
+exit=56
+$ docker exec dkp-c82a-swap netstat -lnt | grep -c ":80 "
+2
+### kiem
+$ bash check.sh
+<title>Welcome to nginx!</title>
+ĐẠT

@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
-set -eu
-cd "$(dirname "$0")"
-fail() { echo "CHƯA ĐẠT · $1"; exit 1; }
-
-[ "$(docker volume inspect dkp-c75b-new -f '{{index .Labels "dkp.lab"}}')" = c75b ] || fail 'Tạo kho mới có nhãn / Create labeled volume'
-[ -s hashes.txt ] || fail 'Thiếu mã kiểm / Missing hashes'
-docker run --label dkp.lab=c75b --name dkp-c75b-check --rm -v dkp-c75b-old:/old:ro -v dkp-c75b-new:/new:ro -v "$PWD:/src:ro" alpine:3.20 sh -ec 'cd /new; test "$(ls -A | wc -l)" = 2; sha256sum -c /src/hashes.txt; cd /old; sha256sum -c /src/hashes.txt' || fail 'Kiểm tra số tệp và mã kiểm / Check count and hashes'
-[ "$(wc -l < hashes.txt)" -eq 2 ] && grep -q '  ./a$' hashes.txt && grep -q '  ./b$' hashes.txt || fail 'Cần hai mã kiểm / Need two hashes'
+set -u
+fail() { echo "CHƯA ĐẠT · $1"; echo "Not yet  · $2"; exit 1; }
+xem() { docker container inspect "$1" --format "$2" 2>/dev/null; }
+nhan=$(docker volume inspect dkp-c75b-test -f '{{index .Labels "dkp.lab"}}' 2>/dev/null) || fail "Chưa có volume dkp-c75b-test" "The volume dkp-c75b-test does not exist yet"
+[ "$nhan" = c75b ] || fail "dkp-c75b-test thiếu nhãn dkp.lab=c75b" "dkp-c75b-test has no label dkp.lab=c75b"
+for ten in live test; do
+  that=$(docker run --rm --name dkp-c75b-check --label dkp.lab=c75b -v "dkp-c75b-$ten:/d:ro" alpine:3.20 sh -c 'cd /d && find . -type f -exec sha256sum {} + | sort -k2')
+  [ -f "$ten.sum" ] || fail "Chưa có tệp $ten.sum" "The file $ten.sum is missing"
+  [ "$that" = "$(cat "$ten.sum")" ] || fail "$ten.sum không khớp với volume dkp-c75b-$ten (đủ ba tệp chưa?)" "$ten.sum does not match the volume dkp-c75b-$ten (are all three files in it?)"
+done
+cmp live.sum test.sum || fail "Hai volume khác nhau" "The two volumes differ"
+wc -l < test.sum | tr -d ' '
 echo ĐẠT

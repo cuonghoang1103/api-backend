@@ -1,0 +1,22 @@
+### doc
+$ docker inspect dkp-c81a-menu -f '{{.HostConfig.NetworkMode}}'
+bridge
+$ docker run --rm --name dkp-c81a-ask nginx:1.27-alpine curl -sS http://dkp-c81a-menu | grep title
+curl: (6) Could not resolve host: dkp-c81a-menu
+$ docker inspect dkp-c81a-till -f '{{.HostConfig.NetworkMode}}'
+dkp-c81a-cafe
+$ docker run --rm --name dkp-c81a-ask --network dkp-c81a-cafe nginx:1.27-alpine curl -sS http://dkp-c81a-till | grep title
+<title>Welcome to nginx!</title>
+### doan
+$ docker exec dkp-c81a-box ls /sys/class/net
+eth0
+lo
+$ docker network connect dkp-c81a-two dkp-c81a-box
+$ docker exec dkp-c81a-box ls /sys/class/net
+eth0
+eth1
+lo
+### kiem
+$ bash check.sh
+ready
+ĐẠT

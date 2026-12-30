@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
-set -eu
 source "$(dirname "$0")/../_chay.sh"
+{
+mkdir try && cd try
 cat > compose.yaml <<'YAML'
 name: dkp-c92a
 services:
-  panel:
-    image: alpine:3.20
-    labels: {dkp.lab: c92a}
-    mem_limit: 64m
-    cpus: 0.5
-    command: ["sleep", "1d"]
-    ports: ["127.0.0.1:28292:8080"]
-    environment: {ZIP: 012}
-networks:
-  default:
-    name: dkp-c92a-net
-    labels: {dkp.lab: c92a}
+  web:
+    image: nginx:1.27-alpine
+    labels: [dkp.lab=c92a]
+    ports: ["127.0.0.1:28321:80"]
+    environment:
+      ZIP: 0755
+      RATE: 1.50
+      CODE: "0755"
 YAML
+} >&2
 khoi doc
-chay 'docker compose -p dkp-c92a config | grep -E '\''host_ip|published|target|protocol'\'''
+chay 'grep ports compose.yaml'
+chay "docker compose config | sed -n '/ports:/,/protocol/p'"
 khoi doan
-chay 'docker compose -p dkp-c92a config | grep ZIP'
+chay "docker compose config | sed -n '/environment:/,/ZIP/p'"
+cd ..
 hoc

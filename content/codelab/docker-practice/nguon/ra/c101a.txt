@@ -1,0 +1,16 @@
+### door
+$ docker compose ps --format 'table {{.Service}}\t{{.Ports}}'
+SERVICE   PORTS
+api       
+db        
+nginx     127.0.0.1:28101->80/tcp
+### route
+$ docker compose exec api sh -c 'ip route | grep -c default'
+1
+$ docker compose exec db sh -c 'ip route | grep -c default'
+0
+### kiem
+$ bash check.sh
+/           welcome
+/api/price  tea 25000
+ĐẠT

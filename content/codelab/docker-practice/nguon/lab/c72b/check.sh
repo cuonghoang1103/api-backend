@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-set -eu
-cd "$(dirname "$0")"
-fail() { echo "CHƯA ĐẠT · $1"; exit 1; }
-
-[ "$(docker inspect dkp-c72b-reader -f '{{range .Mounts}}{{.Name}} {{.Destination}} {{.RW}}{{end}}')" = 'dkp-c72b-load /in false' ] || fail 'Gắn /in chỉ đọc / Mount /in read-only'
-[ "$(docker exec dkp-c72b-reader cat /in/list)" = "$(printf 'box1\nbox2')" ] || fail 'Cần hai dòng / Need both lines'
-[ "$(docker exec dkp-c72b-writer cat /out/list)" = "$(printf 'box1\nbox2')" ] || fail 'Kiểm tra bên ghi / Check the writer'
-[ "$(docker inspect dkp-c72b-reader -f '{{index .Config.Labels "dkp.lab"}}')" = c72b ] || fail 'Kiểm tra nhãn reader / Check reader label'
+set -u
+fail() { echo "CHƯA ĐẠT · $1"; echo "Not yet  · $2"; exit 1; }
+xem() { docker container inspect "$1" --format "$2" 2>/dev/null; }
+gan=$(xem dkp-c72b-reader '{{range .Mounts}}{{.Name}} {{.Destination}} {{.RW}}{{end}}') || fail "Không thấy container dkp-c72b-reader" "The container dkp-c72b-reader is missing"
+[ "$gan" = 'dkp-c72b-cargo /in false' ] || fail "Phép gắn đang là: $gan (chữ cuối phải là false)" "The mount is: $gan (the last word must be false)"
+docker exec dkp-c72b-reader grep -x box1 /in/list || fail "Bên đọc không thấy box1" "The reader does not see box1"
+docker exec dkp-c72b-reader grep -x box2 /in/list || fail "Bên đọc chưa thấy box2" "The reader does not see box2 yet"
+[ "$(xem dkp-c72b-reader '{{index .Config.Labels "dkp.lab"}}')" = c72b ] || fail "dkp-c72b-reader thiếu nhãn dkp.lab=c72b" "dkp-c72b-reader has no label dkp.lab=c72b"
 echo ĐẠT

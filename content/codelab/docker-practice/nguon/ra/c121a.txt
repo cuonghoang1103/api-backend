@@ -1,0 +1,12 @@
+### state
+$ docker ps -a --filter name=dkp-c121a --format 'table {{.Names}}\t{{.Status}}'
+NAMES             STATUS
+dkp-c121a-tally   Created
+$ docker logs dkp-c121a-tally | wc -c
+0
+### kiem
+$ bash check.sh
+NAMES             STATUS
+dkp-c121a-fixed   Exited (0) Less than a second ago
+dkp-c121a-tally   Created
+ĐẠT

@@ -1,0 +1,11 @@
+### loi
+$ docker exec dkp-c83b-stock nc -w 2 127.0.0.1 4000
+ready
+$ docker run --rm --name dkp-c83b-call --network dkp-c83b-lab nginx:1.27-alpine curl -sS -m 3 telnet://dkp-c83b-stock:4000
+curl: (7) Failed to connect to dkp-c83b-stock port 4000 after 0 ms: Could not connect to server
+$ docker exec dkp-c83b-stock netstat -lnt | grep 4000
+tcp        0      0 127.0.0.1:4000          0.0.0.0:*               LISTEN      
+### kiem
+$ bash check.sh
+<title>Welcome to nginx!</title>
+ĐẠT

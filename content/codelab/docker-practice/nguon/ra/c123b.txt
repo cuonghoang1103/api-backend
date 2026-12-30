@@ -1,0 +1,21 @@
+### symptom
+$ docker compose ps -a --format 'table {{.Service}}\t{{.Status}}'
+SERVICE   STATUS
+cache     Up 21 seconds
+worker    Exited (1) Less than a second ago
+$ docker compose logs --no-log-prefix --tail 2 worker
+cannot reach cashe:6379, ENOTFOUND
+cannot reach cashe:6379, ENOTFOUND
+### refuse
+$ grep CACHE_ compose.yaml
+      CACHE_HOST: cache
+      CACHE_PORT: "6380"
+$ docker compose logs --no-log-prefix --tail 1 worker
+cannot reach cache:6380, ECONNREFUSED
+### kiem
+$ bash check.sh
+SERVICE   STATUS
+cache     Up 31 seconds
+worker    Up 3 seconds
+cache connected, waiting for parcels
+ĐẠT

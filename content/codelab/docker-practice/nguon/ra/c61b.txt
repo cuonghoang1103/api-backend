@@ -1,0 +1,11 @@
+### doan
+$ docker run --rm dkp-c61b:kitdev ls /kit
+run
+sample
+$ docker run --rm dkp-c61b:kitprod ls /kit
+run
+### kiem
+$ bash check.sh
+dev:  report.sh samples
+prod: report.sh
+ĐẠT

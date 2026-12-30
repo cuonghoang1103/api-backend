@@ -1,0 +1,11 @@
+### cpu
+$ docker stats --no-stream --format 'table {{.CPUPerc}}\t{{.MemUsage}}' dkp-c112b-calc-1
+CPU %     MEM USAGE / LIMIT
+50.94%    384KiB / 64MiB
+$ docker compose ps --format 'table {{.Service}}\t{{.Status}}'
+SERVICE   STATUS
+calc      Up 6 seconds
+### kiem
+$ bash check.sh
+NanoCpus=500000000 Memory=67108864 MemorySwap=67108864 PidsLimit=32
+ĐẠT

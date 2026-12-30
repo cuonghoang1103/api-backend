@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../_chay.sh"
-bash setup.sh >&2 || exit 1
-if bash check.sh >/dev/null 2>&1; then echo "Đạt khi chưa làm" >&2; exit 1; fi
-bash solution.sh >&2 || exit 1
+DON=dkp-c112a-sim
+im "docker run -d --name dkp-c112a-sim --label dkp.lab=c112a --memory 64m node:22-alpine sleep 60"
 khoi limit
-chay 'docker inspect dkp-c112a-leak -f '\''Memory={{.HostConfig.Memory}} MemorySwap={{.HostConfig.MemorySwap}}'\'''
-khoi kiem
-chay 'bash check.sh'
-[ "$_ma" = 0 ] || exit 1
+chay "docker inspect dkp-c112a-sim -f 'Memory={{.HostConfig.Memory}} MemorySwap={{.HostConfig.MemorySwap}}'"
+im 'docker rm -f dkp-c112a-sim'
+hoc

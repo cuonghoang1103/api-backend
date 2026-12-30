@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -eu
-cd "$(dirname "$0")"
-docker run --label dkp.lab=c84b --name dkp-c84b-client -d --network dkp-c84b-net --add-host dkp-c84b-host:host-gateway alpine:3.20 sleep 1d
-docker exec dkp-c84b-client grep dkp-c84b-host /etc/hosts > mapping.txt
+docker exec dkp-c84b-app sh -c 'curl -sS "$API_URL"' || true
+docker rm -f dkp-c84b-app
+docker run -d --name dkp-c84b-app --label dkp.lab=c84b --network dkp-c84b-net -e API_URL=http://dkp-c84b-api nginx:1.27-alpine sleep 1d
+docker exec dkp-c84b-app sh -c 'curl -sS "$API_URL"' | grep title

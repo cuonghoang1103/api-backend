@@ -1,48 +1,47 @@
 #!/usr/bin/env bash
 set -eu
-for anh in node:22-alpine alpine:3.20; do
+# 1. Ảnh bài này cần, và tên chưa ai dùng / The images this lab needs, and free names
+for anh in alpine:3.20 node:22-alpine; do
   docker image inspect "$anh" >/dev/null 2>&1 || {
-    echo "Thiếu ảnh hoặc Docker chưa bật / Missing image or Docker is down"
-    echo "docker pull $anh"
+    echo "Chưa dựng được: máy bạn thiếu ảnh $anh, hoặc Docker chưa bật. Hãy chạy: docker pull $anh"
+    echo "Cannot start: the image $anh is missing, or Docker is not running. Run: docker pull $anh"
     exit 1
   }
 done
-for type in network volume; do
-  [ -z "$(docker "$type" ls -q --filter name=dkp-c104b)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-done
-[ -z "$(docker ps -aq --filter name=dkp-c104b)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-[ -z "$(docker images -q --filter 'reference=dkp-c104b:*')" ] || { echo "Ảnh đã có / Image exists"; exit 1; }
-cat > server.js <<'END_FILE'
-require('http').createServer((q,r)=>r.end('web')).listen(3000,process.env.HOSTNAME || '0.0.0.0')
-END_FILE
-cat > compose.yaml <<'END_FILE'
+if [ -n "$(docker ps -aq --filter name=dkp-c104b)$(docker network ls -q --filter name=dkp-c104b)" ]; then
+  echo "Đã có thứ mang tên dkp-c104b từ lần trước. Hãy chạy: bash cleanup.sh --yes"
+  echo "Something named dkp-c104b is left from an earlier try. Run: bash cleanup.sh --yes"
+  exit 1
+fi
+# 2. Máy chủ nghe ở địa chỉ ghi trong HOSTNAME, như server.js của Next.js standalone
+#    The server listens on the address in HOSTNAME, like server.js of a Next.js standalone build
+cat > server.js <<'TXT'
+const host = process.env.HOSTNAME || '0.0.0.0'
+require('http').createServer((req, res) => res.end('page\n')).listen(3000, host, () => console.log('listens on ' + host + ':3000'))
+TXT
+cat > compose.yaml <<'YAML'
 name: dkp-c104b
+
 services:
   web:
     image: node:22-alpine
-    labels: {dkp.lab: c104b}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
-    command: [node, /app/server.js]
-    environment: {HOSTNAME: web}
-    volumes: ["./server.js:/app/server.js:ro"]
-    networks: [front]
+    labels: [dkp.lab=c104b]
+    command: node /server.js
+    environment:
+      HOSTNAME: web
+    volumes: ["./server.js:/server.js:ro"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000"]
+      interval: 1s
+      timeout: 3s
+      retries: 3
   reader:
     image: alpine:3.20
-    labels: {dkp.lab: c104b}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
-    command: [sleep, 1d]
-    networks: [front]
+    labels: [dkp.lab=c104b]
+    command: sleep 1d
+
 networks:
-  front:
-    name: dkp-c104b-front
-    labels: {dkp.lab: c104b}
-END_FILE
-docker compose --project-name dkp-c104b up -d --pull never --no-build
-for i in {1..20}; do
-  if docker compose --project-name dkp-c104b exec -T reader wget -qO- http://web:3000 >/dev/null; then break; fi
-  sleep 1
-done
+  default:
+    labels: [dkp.lab=c104b]
+YAML
+docker compose up -d

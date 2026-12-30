@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
-set -eu
-fail() { echo "CHƯA ĐẠT · $1"; echo "Not yet · $2"; exit 1; }
-docker compose --project-name dkp-c101b exec -T api ping -c 1 -W 2 store >/dev/null || fail "api chưa tới store" "api cannot reach store"
-docker compose --project-name dkp-c101b exec -T web ping -c 1 -W 2 api >/dev/null || fail "web chưa tới api" "web cannot reach api"
-if docker compose --project-name dkp-c101b exec -T web ping -c 1 -W 2 store >/dev/null 2>&1; then fail "web còn thấy store" "web still sees store"; fi
-[ "$(docker inspect dkp-c101b-store-1 -f '{{len .NetworkSettings.Networks}}')" = 1 ] || fail "store còn ở nhiều mạng" "store still has multiple networks"
+set -u
+fail() { echo "CHƯA ĐẠT · $1"; echo "Not yet  · $2"; exit 1; }
+thay() { docker compose exec -T "$1" ping -c 1 -W 2 "$2" >/dev/null 2>&1; }
+for ten in web api store; do
+  [ "$(docker container inspect "dkp-c101b-$ten-1" --format '{{.State.Running}}' 2>/dev/null)" = true ] || fail "Dịch vụ $ten chưa chạy" "The service $ten is not running"
+done
+thay web api || fail "web không gọi được api nữa" "web cannot reach the api any more"
+thay api store || fail "api chưa gọi được store" "The api cannot reach the store yet"
+! thay web store || fail "web vẫn gọi được store" "web can still reach the store"
+echo 'web -> api    ok'
+echo 'api -> store  ok'
+echo 'web -> store  blocked'
 echo ĐẠT

@@ -1,0 +1,5 @@
+### kiem
+$ bash check.sh
+BRANCH=fix-typo -> reads cache-svc, writes nothing
+BRANCH=main     -> reads cache-svc, writes it again
+ĐẠT

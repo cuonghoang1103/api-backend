@@ -1,9 +1,15 @@
 #!/usr/bin/env bash
-set -eu
 source "$(dirname "$0")/../_chay.sh"
-docker run --label dkp.lab=c82b --name dkp-c82b-one -d -p 127.0.0.1:28206:9000 alpine:3.20 sleep 1d
+{
+mkdir empty
+(cd empty && exec python3 -m http.server 28206 --bind 127.0.0.1) >/dev/null 2>&1 &
+may=$!
+sleep 1
+} >&2
 khoi loi
-chay 'docker run --label dkp.lab=c82b --name dkp-c82b-two -d -p 127.0.0.1:28206:8000 alpine:3.20 sleep 1d'
-chay 'docker ps -a --filter label=dkp.lab=c82b --format '\''{{.Names}} {{.Ports}}'\'''
-im 'docker rm -f dkp-c82b-one dkp-c82b-two'
+chay "docker run -d --name dkp-c82b-news -p 127.0.0.1:28206:80 nginx:1.27-alpine 2>&1 | grep -o 'failed to bind.*'"
+chay 'docker ps --filter name=dkp-c82b --filter publish=28206 | wc -l'
+chay "ss -ltnp 'sport = :28206'"
+im 'docker rm -f dkp-c82b-news'
+kill "$may"
 hoc

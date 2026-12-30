@@ -1,0 +1,9 @@
+### symptom
+$ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:28125/report
+404
+$ cat release.txt
+Release v2 is live since 18:00. New page: /report, for signed-in staff only.
+### kiem
+$ bash check.sh
+release v2, /report answers 401, gate.sh stops v1 with exit code 1
+ĐẠT

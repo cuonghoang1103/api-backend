@@ -1,70 +1,64 @@
 #!/usr/bin/env bash
 set -eu
+# 1. Ảnh bài này cần, và tên chưa ai dùng / The images this lab needs, and free names
 for anh in node:22-alpine nginx:1.27-alpine; do
   docker image inspect "$anh" >/dev/null 2>&1 || {
-    echo "Thiếu ảnh hoặc Docker chưa bật / Missing image or Docker is down"
-    echo "docker pull $anh"
+    echo "Chưa dựng được: máy bạn thiếu ảnh $anh, hoặc Docker chưa bật. Hãy chạy: docker pull $anh"
+    echo "Cannot start: the image $anh is missing, or Docker is not running. Run: docker pull $anh"
     exit 1
   }
 done
-for type in network volume; do
-  [ -z "$(docker "$type" ls -q --filter name=dkp-c125a)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-done
-[ -z "$(docker ps -aq --filter name=dkp-c125a)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-[ -z "$(docker images -q --filter 'reference=dkp-c125a:*')" ] || { echo "Ảnh đã có / Image exists"; exit 1; }
-cat > Dockerfile <<'END_FILE'
+if [ -n "$(docker ps -aq --filter name=dkp-c125a)$(docker network ls -q --filter name=dkp-c125a)$(docker images -q --filter 'reference=dkp-c125a:*')" ]; then
+  echo "Đã có thứ mang tên dkp-c125a từ lần trước. Hãy chạy: bash cleanup.sh --yes"
+  echo "Something named dkp-c125a is left from an earlier try. Run: bash cleanup.sh --yes"
+  exit 1
+fi
+# 2. Hai bản của ứng dụng, một nginx đứng trước / Two releases of the app, with nginx in front
+mkdir -p app conf
+cat > app/server.js <<'TXT'
+const release = process.env.RELEASE
+require('http').createServer((req, res) => {
+  console.log(req.method + ' ' + req.url)
+  if (req.url === '/health') return res.end(release + '\n')
+  res.statusCode = req.url === '/report' && release === 'v2' ? 401 : 404
+  res.end()
+}).listen(3000)
+TXT
+cat > app/Dockerfile <<'DOCKER'
 FROM node:22-alpine
-WORKDIR /app
-COPY server.js ./
+COPY server.js /server.js
 ARG RELEASE
 ENV RELEASE=$RELEASE
 USER node
-CMD ["node","server.js"]
-END_FILE
-cat > server.js <<'END_FILE'
-const version=process.env.RELEASE
-require('http').createServer((q,r)=>{
-  console.log(q.url)
-  if(q.url==='/health') return r.end(version)
-  if(q.url==='/report' && version==='v2') r.statusCode=401
-  else r.statusCode=404
-  r.end()
-}).listen(3000)
-END_FILE
-docker build --network=none --pull=false --label dkp.lab=c125a -t dkp-c125a:v1 --build-arg RELEASE=v1 .
-docker build --network=none --pull=false --label dkp.lab=c125a -t dkp-c125a:v2 --build-arg RELEASE=v2 .
-mkdir -p conf
-cat > conf/site.conf <<'END_FILE'
-server { listen 80; location / { proxy_pass http://api:3000; } }
-END_FILE
-cat > compose.yaml <<'END_FILE'
+CMD ["node", "/server.js"]
+DOCKER
+docker build --label dkp.lab=c125a -q --build-arg RELEASE=v1 -t dkp-c125a:v1 app
+docker build --label dkp.lab=c125a -q --build-arg RELEASE=v2 -t dkp-c125a:v2 app
+cat > conf/site.conf <<'TXT'
+server {
+  listen 80;
+  location / { proxy_pass http://api:3000; }
+}
+TXT
+cat > compose.yaml <<'YAML'
 name: dkp-c125a
+
 services:
   api:
     image: dkp-c125a:v1
-    labels: {dkp.lab: c125a}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
-    networks: [front]
+    labels: [dkp.lab=c125a]
+
   nginx:
     image: nginx:1.27-alpine
-    labels: {dkp.lab: c125a}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
+    labels: [dkp.lab=c125a]
     ports: ["127.0.0.1:28125:80"]
     volumes: ["./conf:/etc/nginx/conf.d:ro"]
-    networks: [front]
+    depends_on: [api]
+
 networks:
-  front:
-    name: dkp-c125a-front
-    labels: {dkp.lab: c125a}
-END_FILE
-echo v2 > release.txt
-docker compose --project-name dkp-c125a up -d --pull never --no-build
-for i in {1..20}; do
-  if curl -fsS http://127.0.0.1:28125/health >/dev/null 2>&1; then break; fi
-  sleep 1
-done
-curl -sS -o /dev/null http://127.0.0.1:28125/report
+  default:
+    labels: [dkp.lab=c125a]
+YAML
+echo 'Release v2 is live since 18:00. New page: /report, for signed-in staff only.' > release.txt
+docker compose up -d
+for i in {1..20}; do curl -fsS http://127.0.0.1:28125/health >/dev/null 2>&1 && break; sleep 1; done

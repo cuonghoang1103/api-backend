@@ -1,6 +1,6 @@
 # Docker thực hành: tiến độ và cách viết chương sau
 
-Chương 1–3 xong 109 đề song ngữ ở 15 bài. Đây là bản mẫu, chương sau làm y như vậy.
+Chương 1–3 có 109 đề song ngữ ở 15 bài. Đây là bản mẫu, chương sau làm y như vậy. Chương 4–6 có 111 đề ở 18 bài, Chương 7–9 có 105 đề ở 15 bài, Chương 10–12 có 102 đề ở 15 bài, làm theo mẫu đó. Cả bộ 427 đề.
 
 | Bài | Đọc | Dự đoán | Sắp | Máy | Sự cố | Phỏng vấn | Tổng |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -19,7 +19,64 @@ Chương 1–3 xong 109 đề song ngữ ở 15 bài. Đây là bản mẫu, ch�
 | 3.3 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
 | 3.4 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
 | 3.5 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
-| Tổng | 15 | 16 | 12 | 30 | 21 | 15 | 109 |
+| Cộng Chương 1–3 | 15 | 16 | 12 | 30 | 21 | 15 | 109 |
+| 4.1 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 4.2 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 4.3 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 4.4 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 4.5 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 4.7 | 0 | 0 | 0 | 2 | 0 | 0 | 2 |
+| 5.1 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 5.2 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 5.3 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 5.4 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 5.5 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 5.7 | 0 | 0 | 0 | 2 | 0 | 0 | 2 |
+| 6.1 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 6.2 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 6.3 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 6.4 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 6.5 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 6.7 | 0 | 0 | 0 | 2 | 0 | 0 | 2 |
+| Cộng Chương 4–6 | 15 | 15 | 15 | 36 | 15 | 15 | 111 |
+| 7.1 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 7.2 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 7.3 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 7.4 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 7.5 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 8.1 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 8.2 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 8.3 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 8.4 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 8.5 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 9.1 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 9.2 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 9.3 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 9.4 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 9.5 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| Cộng Chương 7–9 | 15 | 15 | 15 | 30 | 15 | 15 | 105 |
+| 10.1 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 10.2 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 10.3 | 1 | 1 | 1 | 2 | 2 | 1 | 8 |
+| 10.4 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 10.5 | 0 | 0 | 0 | 3 | 0 | 0 | 3 |
+| 11.1 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 11.2 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 11.3 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 11.4 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 11.5 | 1 | 1 | 1 | 2 | 2 | 1 | 8 |
+| 12.1 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 12.2 | 1 | 1 | 1 | 2 | 2 | 1 | 8 |
+| 12.3 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 12.4 | 1 | 1 | 1 | 2 | 2 | 1 | 8 |
+| 12.5 | 0 | 0 | 0 | 4 | 0 | 0 | 4 |
+| Cộng Chương 10–12 | 13 | 13 | 13 | 33 | 17 | 13 | 102 |
+
+`_soat.mjs` tính tổng theo danh sách bài, nên ghép thêm chương không phải sửa con số nào. Riêng số đề đã duyệt của từng nhóm Chương 1–3, 4–6, 7–9, 10–12 thì được khoá cứng.
+
+Bài .7 của Chương 4, 5, 6 là hai bài máy ghép kiến thức cả chương, gắn vào slide .0 vì khoá không có bài giảng .7.
+
+Bài 10.5 (3 đề) và 12.5 (4 đề) chỉ có bài máy: 10.5 dựng và sửa cả hệ thống, 12.5 là bốn ca trực.
 
 ## Một bài gồm những gì
 
@@ -59,7 +116,7 @@ Mỗi bài là một tệp `nguon/bai/<chương><bài>.mjs`, khai trong `nguon/_
 | `terms` | tối đa 3 khoá trong `_tu.mjs`; từ chỉ được giải thích ở đề đầu tiên của bài dùng nó |
 | `show` | `'c11a#doc'` để lấy output thật, hoặc chuỗi lệnh khi đề hỏi dự đoán |
 | `options` | 4 lựa chọn, câu đúng viết đầu tiên, `_dung.mjs` tự xáo. Cặp là lời, chuỗi trơn là lệnh |
-| `steps` | order: chuỗi lệnh theo thứ tự đúng. manual: các việc cần làm, dạng cặp |
+| `steps` | order: theo thứ tự đúng, chuỗi trơn là lệnh, cặp [EN, VI] là sự kiện. manual: các việc cần làm, dạng cặp |
 | `lab`, `hide` | tên lab của bài máy. `hide:true` khi output tự kiểm làm lộ đáp án |
 | `after` | khối output thật cho xem trong lời giải |
 | `answer`, `hints`, `mistakes` | danh sách cặp |
@@ -77,7 +134,13 @@ Mỗi lab ở `nguon/lab/<tên>/`. Lab của bài máy có `setup.sh`, `check.sh
 - Tên bắt đầu bằng `dkp-<lab>`, nhãn `dkp.lab=<lab>`, cổng trong khoảng `127.0.0.1:28xxx`.
 - `bash nguon/_thu-docker.sh <lab>` chạy trên Docker thật và ghi nguyên văn vào `nguon/ra/`. Mã container, giờ, căn cột giữ như Docker in. Script từ chối ghi nếu lộ tên máy, người dùng, thư mục nhà hoặc IP nội bộ.
 - `bash nguon/_thu-docker.sh --so <cũ> <mới>` so hai lượt thu, chỉ lúc này mã và giờ mới được chuẩn hoá.
-- `nguon/lab/_docker.sh` đứng trước lệnh docker khi thu: thêm giới hạn RAM, CPU và chặn prune, pull, push, volume, network. Chương 4 trở đi cần volume, network hay build thì mở đúng lệnh đó, có kiểm tên.
+- `nguon/lab/_docker.sh` đứng trước lệnh docker khi thu: thêm giới hạn RAM, CPU và chặn prune, pull, push. Từ Chương 7, volume, network và compose dùng được, nhưng tên phải bắt đầu bằng `dkp-<lab>` và thứ tạo ra phải mang nhãn. Chương 4–6 mở thêm `build`, xem dòng dưới.
+- Lab dựng ảnh: mọi lệnh `docker build` có `-t dkp-<lab>:…` và `--label dkp.lab=<lab>`, ảnh nền chỉ là alpine:3.20, nginx:1.27-alpine hoặc `scratch`, không bước nào ra mạng. `cleanup.sh` xoá ảnh theo nhãn và tên, không đụng build cache. Không bao giờ gõ `docker builder prune` hay `system prune` trên máy thu.
+- Lab về cache: cache mount do `setup.sh` hay lời giải viết sẵn thì có `id` bắt đầu bằng `dkp-<lab>`. `check.sh` xét chữ CACHED hoặc kết quả in ra, không bấm giờ, vì máy bận thì giờ nào cũng sai.
+- `RUN --mount` dùng được từ Chương 4. `docker run --mount` và `-v` vẫn phải đợi Chương 7.
+- Lab Compose: dịch vụ, volume và mạng `default` trong `compose.yaml` đều ghi `labels: [dkp.lab=<lab>]`, vì `cleanup.sh` tìm đồ để xoá theo nhãn. Tên dự án là `dkp-<lab>` hoặc bắt đầu bằng `dkp-<lab>-`.
+- Từ Chương 10 lab dùng thêm node:22-alpine, postgres:17-alpine, redis:8-alpine và tự dựng ảnh của mình. Compose chỉ gắn tệp trong thư mục lab ở chế độ chỉ đọc (`./x:/đích:ro`). Vị trí đáp án của từng nhóm chương được chia riêng, nên thêm chương mới không làm đổi JSON chương cũ.
+- Lab trước Chương 7 mà dùng `-v`, `--mount`, hay trước Chương 9 mà dùng Compose thì `_soat.mjs` báo lỗi.
 - Thêm ảnh mới thì đo cột CONTENT SIZE rồi khai trong `pullSize` của `_dung.mjs`.
 
 ## Kiểm trước khi giao

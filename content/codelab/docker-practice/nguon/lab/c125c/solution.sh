@@ -1,16 +1,15 @@
 #!/usr/bin/env bash
 set -eu
-docker compose --project-name dkp-c125c ps -a
-docker inspect dkp-c125c-ledger-1 -f '{{.State.ExitCode}} {{json .Mounts}}'
-docker logs dkp-c125c-ledger-1
-docker compose --project-name dkp-c125c run --rm --no-deps --name dkp-c125c-restore restore < handover.txt
-awk '/^  ledger:/{in_ledger=1} in_ledger && /^    networks:/{print "    volumes: [\"data:/book\"]"} {print}' compose.yaml > edited
-cat edited > compose.yaml
-cat > gate.sh <<'END_FILE'
-set -eu
-docker compose --project-name dkp-c125c exec -T ledger cat /book/day | cmp - handover.txt
-END_FILE
-docker compose --project-name dkp-c125c up -d --pull never --no-build ledger
+docker compose ps -a
+docker compose logs ledger
+docker inspect dkp-c125c-ledger-1 -f '{{range .Mounts}}{{.Type}} {{.Destination}}{{println}}{{end}}'
+sed 's|data:/books|data:/book|' compose.yaml > compose.new && cat compose.new > compose.yaml
+docker compose up -d
+docker compose exec -T ledger sh -c 'cat > /book/day' < handover.txt
+cat > gate.sh <<'TXT'
+docker compose exec -T ledger cat /book/day | cmp - handover.txt
+TXT
 bash gate.sh
-docker compose --project-name dkp-c125c up -d --pull never --no-build --force-recreate ledger
+docker compose up -d --force-recreate
 bash gate.sh
+echo 'The volume was mounted at /books, the app writes to /book. gate.sh compares the book after a new container.' > incident.txt

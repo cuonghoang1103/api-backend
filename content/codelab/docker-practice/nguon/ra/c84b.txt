@@ -1,0 +1,13 @@
+### loi
+$ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:28243
+200
+$ docker run --rm --name dkp-c84b-try --add-host host.docker.internal:host-gateway nginx:1.27-alpine curl -sS -m 3 http://host.docker.internal:28243
+curl: (7) Failed to connect to host.docker.internal port 28243 after 0 ms: Could not connect to server
+$ ss -ltn 'sport = :28243'
+State  Recv-Q Send-Q Local Address:Port  Peer Address:Port
+LISTEN 0      5          127.0.0.1:28243      0.0.0.0:*   
+### kiem
+$ bash check.sh
+API_URL=http://dkp-c84b-api
+<title>Welcome to nginx!</title>
+ĐẠT

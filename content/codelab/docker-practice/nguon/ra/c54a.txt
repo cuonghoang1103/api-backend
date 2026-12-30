@@ -1,0 +1,28 @@
+### doc
+$ cat label/Dockerfile
+FROM alpine:3.20 AS prep
+RUN head -c 4000000 /dev/urandom > /raw.bin
+RUN sha256sum /raw.bin | cut -c1-12 > /label.txt
+
+FROM alpine:3.20
+COPY --from=prep /label.txt /label.txt
+CMD ["cat", "/label.txt"]
+$ ls cache-min cache-max
+cache-max:
+blobs
+index.json
+ingest
+oci-layout
+
+cache-min:
+blobs
+index.json
+ingest
+oci-layout
+$ du -sh cache-min cache-max
+3.5M	cache-min
+7.4M	cache-max
+### kiem
+$ bash check.sh
+cache-label: blobs index.json ingest oci-layout · 7 MB
+ĐẠT

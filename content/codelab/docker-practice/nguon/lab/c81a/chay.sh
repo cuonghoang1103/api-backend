@@ -1,15 +1,23 @@
 #!/usr/bin/env bash
-set -eu
 source "$(dirname "$0")/../_chay.sh"
-docker network create --label dkp.lab=c81a dkp-c81a-net
-docker network create --label dkp.lab=c81a dkp-c81a-side
-docker run --label dkp.lab=c81a --name dkp-c81a-demo -d --network dkp-c81a-net alpine:3.20 sleep 1d
+{
+docker run -d --name dkp-c81a-menu nginx:1.27-alpine
+docker network create --label dkp.lab=c81a dkp-c81a-cafe
+docker run -d --name dkp-c81a-till --network dkp-c81a-cafe nginx:1.27-alpine
+docker network create --label dkp.lab=c81a dkp-c81a-one
+docker network create --label dkp.lab=c81a dkp-c81a-two
+docker run -d --name dkp-c81a-box --network dkp-c81a-one alpine:3.20 sleep 1d
+sleep 1
+} >&2
 khoi doc
-chay 'docker exec dkp-c81a-demo sh -c "ip -o -4 addr | awk '\''{print \$2}'\''"'
-chay 'docker network connect dkp-c81a-side dkp-c81a-demo'
-chay 'docker exec dkp-c81a-demo sh -c "ip -o -4 addr | awk '\''{print \$2}'\''"'
+chay "docker inspect dkp-c81a-menu -f '{{.HostConfig.NetworkMode}}'"
+chay 'docker run --rm --name dkp-c81a-ask nginx:1.27-alpine curl -sS http://dkp-c81a-menu | grep title'
+chay "docker inspect dkp-c81a-till -f '{{.HostConfig.NetworkMode}}'"
+chay 'docker run --rm --name dkp-c81a-ask --network dkp-c81a-cafe nginx:1.27-alpine curl -sS http://dkp-c81a-till | grep title'
 khoi doan
-chay 'docker run --label dkp.lab=c81a --name dkp-c81a-dns --rm --network dkp-c81a-net alpine:3.20 grep -c '\''nameserver 127.0.0.11'\'' /etc/resolv.conf'
-im 'docker rm -f dkp-c81a-demo'
-im 'docker network rm dkp-c81a-net dkp-c81a-side'
+chay 'docker exec dkp-c81a-box ls /sys/class/net'
+chay 'docker network connect dkp-c81a-two dkp-c81a-box'
+chay 'docker exec dkp-c81a-box ls /sys/class/net'
+im 'docker rm -f dkp-c81a-menu dkp-c81a-till dkp-c81a-box'
+im 'docker network rm dkp-c81a-cafe dkp-c81a-one dkp-c81a-two'
 hoc

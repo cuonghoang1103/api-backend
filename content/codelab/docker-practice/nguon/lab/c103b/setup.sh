@@ -1,50 +1,52 @@
 #!/usr/bin/env bash
 set -eu
-for anh in node:22-alpine; do
-  docker image inspect "$anh" >/dev/null 2>&1 || {
-    echo "Thiếu ảnh hoặc Docker chưa bật / Missing image or Docker is down"
-    echo "docker pull $anh"
-    exit 1
-  }
-done
-for type in network volume; do
-  [ -z "$(docker "$type" ls -q --filter name=dkp-c103b)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-done
-[ -z "$(docker ps -aq --filter name=dkp-c103b)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-[ -z "$(docker images -q --filter 'reference=dkp-c103b:*')" ] || { echo "Ảnh đã có / Image exists"; exit 1; }
-cat > server.js <<'END_FILE'
-require('http').createServer((q,r)=>{
-  r.statusCode=require('fs').existsSync('/ready')?200:503
-  r.end('delivery')
+# 1. Ảnh bài này cần, và tên chưa ai dùng / The images this lab needs, and free names
+anh=node:22-alpine
+docker image inspect "$anh" >/dev/null 2>&1 || {
+  echo "Chưa dựng được: máy bạn thiếu ảnh $anh, hoặc Docker chưa bật. Hãy chạy: docker pull $anh"
+  echo "Cannot start: the image $anh is missing, or Docker is not running. Run: docker pull $anh"
+  exit 1
+}
+if [ -n "$(docker ps -aq --filter name=dkp-c103b)$(docker network ls -q --filter name=dkp-c103b)" ]; then
+  echo "Đã có thứ mang tên dkp-c103b từ lần trước. Hãy chạy: bash cleanup.sh --yes"
+  echo "Something named dkp-c103b is left from an earlier try. Run: bash cleanup.sh --yes"
+  exit 1
+fi
+# 2. /health trả 503 cho tới khi trong container có tệp /tmp/ready
+#    /health answers 503 until the file /tmp/ready exists in the container
+mkdir -p app
+cat > app/server.js <<'TXT'
+const fs = require('fs')
+require('http').createServer((req, res) => {
+  res.statusCode = fs.existsSync('/tmp/ready') ? 200 : 503
+  res.end('status ' + res.statusCode + '\n')
 }).listen(3000)
-END_FILE
-cat > probe.js <<'END_FILE'
-fetch('http://127.0.0.1:3000/health').then(()=>process.exit(0))
-END_FILE
-cat > compose.yaml <<'END_FILE'
+TXT
+cat > app/probe.js <<'TXT'
+fetch('http://127.0.0.1:3000/health').then(() => process.exit(0))
+TXT
+cat > compose.yaml <<'YAML'
 name: dkp-c103b
+
 services:
   api:
     image: node:22-alpine
-    labels: {dkp.lab: c103b}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
-    command: [node, /app/server.js]
-    volumes: ["./server.js:/app/server.js:ro", "./probe.js:/app/probe.js:ro"]
+    labels: [dkp.lab=c103b]
+    command: node /app/server.js
+    volumes: ["./app:/app:ro"]
     healthcheck:
       test: ["CMD", "curl", "-f", "http://127.0.0.1:3000/health"]
       interval: 1s
-      timeout: 2s
+      timeout: 3s
       retries: 2
-    networks: [front]
+
 networks:
-  front:
-    name: dkp-c103b-front
-    labels: {dkp.lab: c103b}
-END_FILE
-docker compose --project-name dkp-c103b up -d --pull never --no-build
+  default:
+    labels: [dkp.lab=c103b]
+YAML
+docker compose up -d
 for i in {1..20}; do
-  if docker inspect dkp-c103b-api-1 -f '{{.State.Health.Status}}' | grep -qx unhealthy; then break; fi
+  [ "$(docker container inspect dkp-c103b-api-1 --format '{{.State.Health.Status}}')" = unhealthy ] && break
   sleep 1
 done
+docker compose ps --format 'table {{.Service}}\t{{.Status}}'

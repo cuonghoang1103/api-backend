@@ -1,16 +1,18 @@
 #!/usr/bin/env bash
-set -eu
 source "$(dirname "$0")/../_chay.sh"
-docker image inspect nginx:1.27-alpine >/dev/null
-mkdir -p empty
-echo old > rule
-echo new > next
+{
+mkdir conf
+echo old > rule.txt
+} >&2
 khoi doc
-chay 'docker run --label dkp.lab=c73a --name dkp-c73a-base --rm nginx:1.27-alpine ls /etc/nginx'
-chay 'docker run --label dkp.lab=c73a --name dkp-c73a-test --rm -v "$PWD/empty:/etc/nginx:ro" nginx:1.27-alpine ls /etc/nginx'
+chay 'ls -A conf | wc -l'
+chay 'docker run --rm --name dkp-c73a-web -v "$PWD/conf:/etc/nginx:ro" nginx:1.27-alpine ls /etc/nginx | wc -l'
+chay 'docker run --rm --name dkp-c73a-web nginx:1.27-alpine ls /etc/nginx | wc -l'
 khoi doan
-im 'docker run --label dkp.lab=c73a --name dkp-c73a-single -d -v "$PWD/rule:/rule:ro" alpine:3.20 sleep 1d'
-chay 'mv next rule'
-chay 'docker exec dkp-c73a-single cat /rule'
-im 'docker rm -f dkp-c73a-single'
+im 'docker run -d --name dkp-c73a-one -v "$PWD/rule.txt:/rule.txt:ro" alpine:3.20 sleep 1d'
+chay 'echo new > next.txt && mv next.txt rule.txt'
+chay 'docker exec dkp-c73a-one cat /rule.txt'
+chay 'docker restart -t 1 dkp-c73a-one'
+chay 'docker exec dkp-c73a-one cat /rule.txt'
+im 'docker rm -f dkp-c73a-one'
 hoc

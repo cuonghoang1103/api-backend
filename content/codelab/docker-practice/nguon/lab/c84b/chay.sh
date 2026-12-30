@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-set -eu
 source "$(dirname "$0")/../_chay.sh"
-docker network create --label dkp.lab=c84b dkp-c84b-one
-docker network create --label dkp.lab=c84b dkp-c84b-two
-docker run --label dkp.lab=c84b --name dkp-c84b-app -d --network dkp-c84b-one alpine:3.20 httpd -f -p 127.0.0.1:9000
-docker run --label dkp.lab=c84b --name dkp-c84b-tool -d --network dkp-c84b-two alpine:3.20 sleep 1d
+{
+mkdir empty
+(cd empty && exec python3 -m http.server 28243 --bind 127.0.0.1) >/dev/null 2>&1 &
+may=$!
+sleep 1
+} >&2
 khoi loi
-chay 'docker inspect dkp-c84b-app dkp-c84b-tool -f '\''{{.Name}} {{.HostConfig.NetworkMode}}'\'''
-chay 'docker exec dkp-c84b-app netstat -lnt'
-chay 'docker exec dkp-c84b-tool wget -qO- http://127.0.0.1:9000/'
-im 'docker rm -f dkp-c84b-app dkp-c84b-tool'
-im 'docker network rm dkp-c84b-one dkp-c84b-two'
+chay "curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:28243"
+chay "docker run --rm --name dkp-c84b-try --add-host host.docker.internal:host-gateway nginx:1.27-alpine curl -sS -m 3 http://host.docker.internal:28243"
+chay "ss -ltn 'sport = :28243'"
+kill "$may"
 hoc

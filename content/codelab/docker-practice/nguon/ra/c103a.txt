@@ -1,0 +1,20 @@
+### roles
+$ docker inspect dkp-c103a-migrate-1 dkp-c103a-api-1 dkp-c103a-worker-1 -f '{{slice .Image 0 19}}  {{join .Config.Cmd " "}}'
+sha256:02a006990d15  node migrate.js
+sha256:02a006990d15  node api.js
+sha256:02a006990d15  node worker.js
+### gate
+$ docker compose up -d 2>&1 | tail -1
+service "migrate" didn't complete successfully: exit 1
+$ docker compose ps -a --format 'table {{.Service}}\t{{.Status}}'
+SERVICE   STATUS
+api       Created
+migrate   Exited (1) Less than a second ago
+worker    Created
+### kiem
+$ bash check.sh
+SERVICE   STATUS
+api       Up 1 second
+migrate   Exited (0) 1 second ago
+worker    Up 1 second
+ĐẠT

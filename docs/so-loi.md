@@ -5,6 +5,27 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Web — Khoá Docker: ba chỗ sai ở bài 11.2, 11.5 và 12.4 (WEB-103)
+- **Triệu chứng:** Bài 12.4 dạy lấy shell bằng `--target build` trong khi bước hỏng nằm ngay trong stage `build`, làm theo thì gặp lại đúng lỗi cũ. Bài 11.5 bảo `docker container prune --filter until=24h` xoá container đã dừng hơn một ngày. Bài 11.2 và 12.3 coi `OOMKilled=false` là chắc chắn không phải hết RAM.
+- **Nguyên nhân:** `content/courses/docker/s12-chan-doan.mjs`, `s11-production.mjs`: ví dụ `--target` ghép lại chứ không chạy thật; `until` tính theo giờ TẠO container, không phải giờ dừng; nhiều khả năng cờ OOMKilled tới trễ hơn lúc container biến mất.
+- **Cách sửa (commit cùng mục này):** Tách bước hỏng ra stage riêng rồi `--target src` (đã chạy thật: `build` thoát 1, `src` thoát 0). Ghi rõ `until` theo giờ tạo (lấy từ tài liệu Docker, không chạy `prune` trên máy dùng chung). Thêm số đo 4/30 lượt chạy ngắn ra 137 mà cờ là `false`. Sửa cả hai thứ tiếng.
+- **Ảnh hưởng:** Các bài đang trên web, đúng lại ở lượt lên web kế tiếp. Video và slide chưa dựng lại.
+- **Bài học:** Bộ lọc và cờ trạng thái phải tra đúng nghĩa trong tài liệu; ví dụ sửa lỗi thì phải thử trên một lỗi thật.
+
+### 31/12/2026 — Web — Khoá Docker: các chỗ sai ở Chương 4, 5, 6 và tên máy thật lọt vào output (WEB-101)
+- **Triệu chứng:** Lệnh cache cho apk ở bài 5.3 có `--no-cache` nên kho luôn trống; `npm ci` với bind mount vào `/src` báo `EUSAGE`. Chương 4 bảo file xoá trong cùng một `RUN` vẫn nằm trong tầng. Chương 6 bảo người dùng thường không mở được cổng 80 trong container, và Alpine luôn phải biên dịch gói Python. Bài 1.1 và 8.4 in tên máy thật.
+- **Nguyên nhân:** `content/courses/docker/s04-dockerfile.mjs`, `s05-cache.mjs`, `s06-anh-nho-an-toan.mjs`: viết theo hiểu biết cũ, không chạy lại từng lệnh. `s01-mo-hinh.mjs`, `s08-mang.mjs`: dán nguyên output `hostname`.
+- **Cách sửa (commit cùng mục này):** Chạy lại trên Docker 29.6.2 rồi viết theo kết quả: apk cất gói ở `/etc/apk/cache`; gắn đúng hai file vào `WORKDIR`; Docker đặt `ip_unprivileged_port_start=0`; nhiều gói Python nay có wheel `musllinux`. Tên máy đổi thành `my-server`. Sửa cả hai thứ tiếng.
+- **Ảnh hưởng:** Các bài đang trên web, đúng lại ở lượt lên web kế tiếp. Video chưa dựng lại.
+- **Bài học:** Lệnh trong bài mà không kèm output đo thật là chỗ dễ sai nhất; soạn tới đâu chạy tới đó.
+
+### 31/12/2026 — Web — Khoá Docker: bốn chỗ sai ở bài 7.2, 8.4, 9.2 và 9.4 (WEB-100)
+- **Triệu chứng:** 7.2 bảo đọc danh sách mà `docker volume prune` in ra trước khi xác nhận, nhưng lệnh chỉ in tên sau khi đã xoá. 8.4 nói host networking trên Mac không dùng được. 9.2 nói Compose biến `22:22` thành số. 9.4 không nói `environment` và `env_file` bên nào thắng.
+- **Nguyên nhân:** `content/courses/docker/s07-du-lieu.mjs`, `s08-mang.mjs`, `s09-compose.mjs`: viết theo hiểu biết cũ, phần đo ngay bên dưới nói khác mà không ai đối chiếu.
+- **Cách sửa (commit cùng mục này):** Xem trước bằng `docker volume ls --filter dangling=true`; ghi rõ công tắc của Docker Desktop từ 4.34; thay ví dụ bằng `1.10` thành `1.1` và `0755` thành `493`; thêm quy tắc `environment` luôn thắng. Sửa cả hai thứ tiếng.
+- **Ảnh hưởng:** Bốn bài đang trên web, đúng lại ở lượt lên web kế tiếp. Video chưa dựng lại.
+- **Bài học:** Soạn bài tập từ bài giảng thì chạy lại từng câu khẳng định của bài giảng, vì đó là lúc rẻ nhất để bắt lỗi.
+
 ### 30/12/2026 — Web — Bài Git giải nghĩa từ không có trong đề, ô dán kết quả trùng mã định danh (WEB-95)
 - Triệu chứng: đề Git 1.1 mở đầu bằng nghĩa của "Lease" dù bài nói về vùng chờ; bấm nhãn ô "Dán kết quả" thì con trỏ nhảy vào nút thẻ.
 - Nguyên nhân: `nguon/_tu.mjs` dò thuật ngữ bằng regex không có ranh giới từ ("release" chứa "lease", "ahead" chứa "HEAD"); `KhungDan.tsx` đặt `id="cl-kb-dan"` trùng id của nút thẻ trong `KiemBai.tsx`.

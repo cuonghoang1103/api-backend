@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -eu
-sed 's|"curl", "-f"|"wget", "-qO-"|g' compose.yaml > edited
-cat edited > compose.yaml
-docker compose --project-name dkp-c123a up -d --pull never --no-build --wait
+docker compose exec -T web wget -qO- http://127.0.0.1:3000/status
+docker inspect dkp-c123a-web-1 -f '{{(index .State.Health.Log 0).Output}}'
+docker compose exec -T web cat /etc/hosts
+sed 's|localhost|127.0.0.1|' compose.yaml > compose.new && cat compose.new > compose.yaml
+docker compose up -d --wait

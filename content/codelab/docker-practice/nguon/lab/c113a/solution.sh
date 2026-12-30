@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -eu
-sed 's|--log-driver json-file|--log-driver json-file --log-opt max-size=1m --log-opt max-file=2|g' write.sh > edited
-cat edited > write.sh
-bash write.sh
-docker logs dkp-c113a-writer | sed -n '1p;$p'
+docker run --name dkp-c113a-new --label dkp.lab=c113a --log-driver json-file --log-opt max-size=1m --log-opt max-file=2 -v "$PWD/scan.sh:/scan.sh:ro" alpine:3.20 sh /scan.sh > /dev/null
+docker logs dkp-c113a-new | head -1
+docker logs dkp-c113a-new | tail -1
+docker logs dkp-c113a-new | wc -c

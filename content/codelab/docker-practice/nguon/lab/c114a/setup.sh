@@ -1,62 +1,59 @@
 #!/usr/bin/env bash
 set -eu
-for anh in node:22-alpine; do
-  docker image inspect "$anh" >/dev/null 2>&1 || {
-    echo "Thiếu ảnh hoặc Docker chưa bật / Missing image or Docker is down"
-    echo "docker pull $anh"
-    exit 1
-  }
-done
-for type in network volume; do
-  [ -z "$(docker "$type" ls -q --filter name=dkp-c114a)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-done
-[ -z "$(docker ps -aq --filter name=dkp-c114a)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-[ -z "$(docker images -q --filter 'reference=dkp-c114a:*')" ] || { echo "Ảnh đã có / Image exists"; exit 1; }
-cat > Dockerfile <<'END_FILE'
+# 1. Ảnh bài này cần, và tên chưa ai dùng / The images this lab needs, and free names
+anh=node:22-alpine
+docker image inspect "$anh" >/dev/null 2>&1 || {
+  echo "Chưa dựng được: máy bạn thiếu ảnh $anh, hoặc Docker chưa bật. Hãy chạy: docker pull $anh"
+  echo "Cannot start: the image $anh is missing, or Docker is not running. Run: docker pull $anh"
+  exit 1
+}
+if [ -n "$(docker ps -aq --filter name=dkp-c114a)$(docker network ls -q --filter name=dkp-c114a)$(docker images -q --filter 'reference=dkp-c114a:*')" ]; then
+  echo "Đã có thứ mang tên dkp-c114a từ lần trước. Hãy chạy: bash cleanup.sh --yes"
+  echo "Something named dkp-c114a is left from an earlier try. Run: bash cleanup.sh --yes"
+  exit 1
+fi
+# 2. Bản good chạy tốt, bản bad trả lỗi 500 / The release good works, the release bad answers 500
+mkdir -p app
+cat > app/server.js <<'TXT'
+require('http').createServer((req, res) => {
+  if (process.env.RELEASE === 'bad') res.statusCode = 500
+  res.end(process.env.RELEASE + '\n')
+}).listen(3000)
+TXT
+cat > app/Dockerfile <<'DOCKER'
 FROM node:22-alpine
-WORKDIR /app
-COPY server.js ./
+COPY server.js /server.js
 ARG RELEASE
 ENV RELEASE=$RELEASE
 USER node
-CMD ["node","server.js"]
-END_FILE
-cat > server.js <<'END_FILE'
-const version=process.env.RELEASE
-require('http').createServer((q,r)=>{
-  if(version==='bad')r.statusCode=503
-  r.end(version)
-}).listen(3000)
-END_FILE
-docker build --network=none --pull=false --label dkp.lab=c114a -t dkp-c114a:good --build-arg RELEASE=good .
-docker build --network=none --pull=false --label dkp.lab=c114a -t dkp-c114a:bad --build-arg RELEASE=bad .
-cat > compose.yaml <<'END_FILE'
+CMD ["node", "/server.js"]
+DOCKER
+docker build --label dkp.lab=c114a -q --build-arg RELEASE=good -t dkp-c114a:good app
+docker build --label dkp.lab=c114a -q --build-arg RELEASE=bad -t dkp-c114a:bad app
+cat > compose.yaml <<'YAML'
 name: dkp-c114a
+
 services:
-  api:
+  price:
     image: dkp-c114a:${TAG:-good}
-    labels: {dkp.lab: c114a}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
-    networks: [front]
+    labels: [dkp.lab=c114a]
     ports: ["127.0.0.1:28114:3000"]
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000"]
       interval: 1s
-      timeout: 2s
-      retries: 2
+      timeout: 3s
+      retries: 3
+
 networks:
-  front:
-    name: dkp-c114a-front
-    labels: {dkp.lab: c114a}
-END_FILE
-cat > deploy.sh <<'END_FILE'
-set -eu
-old=$(cat deployed.txt)
-# Chờ khoẻ rồi ghi tag, nếu lỗi thì phục hồi / Wait, record or restore
-# Nếu phục hồi thành công, ghi restored vào result.txt / Write restored to result.txt on recovery
-TAG=$1 docker compose --project-name dkp-c114a up -d --pull never --no-build
-END_FILE
+  default:
+    labels: [dkp.lab=c114a]
+YAML
+cat > deploy.sh <<'TXT'
+#!/usr/bin/env bash
+# bash deploy.sh <tag>. deployed.txt giữ tag tốt gần nhất / deployed.txt holds the last good tag
+export TAG=$1
+docker compose up -d
+echo "$TAG" > deployed.txt
+TXT
+docker compose up -d --wait
 echo good > deployed.txt
-docker compose --project-name dkp-c114a up -d --pull never --no-build --wait

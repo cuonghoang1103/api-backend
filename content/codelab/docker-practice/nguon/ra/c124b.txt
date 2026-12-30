@@ -1,0 +1,4 @@
+### kiem
+$ bash check.sh
+CSV files in the image: /input/rates.csv /rates.csv 
+ĐẠT

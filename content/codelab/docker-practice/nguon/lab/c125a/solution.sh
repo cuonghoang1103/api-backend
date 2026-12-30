@@ -1,26 +1,19 @@
 #!/usr/bin/env bash
 set -eu
-docker compose --project-name dkp-c125a ps -a
-docker inspect dkp-c125a-api-1 -f '{{.State.ExitCode}} {{.State.OOMKilled}} {{.Config.Image}}'
-docker logs dkp-c125a-api-1 --tail 5
-docker compose --project-name dkp-c125a exec -T nginx wget -qO- http://api:3000/health
-cat > gate.sh <<'END_FILE'
+docker compose ps -a
+curl -s http://127.0.0.1:28125/health
+cat release.txt
+docker inspect dkp-c125a-api-1 -f '{{.Config.Image}}'
+docker compose logs --tail 3 api
+sed 's|dkp-c125a:v1|dkp-c125a:v2|' compose.yaml > compose.new && cat compose.new > compose.yaml
+docker compose up -d api
+docker compose exec -T nginx nginx -s reload
+sleep 2
+cat > gate.sh <<'TXT'
+# bash gate.sh <url>
 set -eu
-base=http://127.0.0.1:28125
-[ "$(curl -fsS "$base/health")" = v2 ]
-[ "$(curl -sS -o /dev/null -w '%{http_code}' "$base/report")" = 401 ]
-END_FILE
-if bash gate.sh; then exit 1; fi
-sed 's|dkp-c125a:v1|dkp-c125a:v2|g' compose.yaml > edited
-cat edited > compose.yaml
-docker compose --project-name dkp-c125a up -d --pull never --no-build api
-docker compose --project-name dkp-c125a exec -T nginx nginx -t
-docker compose --project-name dkp-c125a exec -T nginx nginx -s reload
-for i in {1..20}; do
-  if bash gate.sh 2>/dev/null; then break; fi
-  sleep 1
-done
-cat > incident.txt <<'END_FILE'
-Bản v1 thiếu /report. Kiểm v2 và mã 401 trước khi chốt.
-v1 lacked /report. Require v2 and 401 before approval.
-END_FILE
+[ "$(curl -fsS "$1/health")" = v2 ]
+[ "$(curl -s -o /dev/null -w '%{http_code}' "$1/report")" = 401 ]
+TXT
+bash gate.sh http://127.0.0.1:28125
+echo 'compose.yaml still named v1, so /report did not exist. gate.sh now checks the release and /report.' > incident.txt

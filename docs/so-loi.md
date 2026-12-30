@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Web Code Lab — Hai CuongMini cùng lúc, con to đè bảng so, cười bay tim lúc bài sai, tô khác nhau nửa chữ (LOITRONGKHUNG3012)
+- **Triệu chứng:** vừa so xong, robot to và bong bóng đứng trên bảng so, nói lại y dòng đỏ đã có; bài sai mà mắt cười, ngực có tim; "false" với "true" chỉ tô "fals" với "tru"; lúc đạt có hai con, pháo giấy bay qua chữ "Accepted".
+- **Nguyên nhân:** mọi kết quả đi qua `baoTinhHuong` kiểu nhảy ra to, bài đạt còn gọi thêm `baoHoc('xong')`. Kho động tác "sai" có `votCuoi`, `aiUi`. `khacNhauTrongDong` cắt theo ký tự. Khung vẽ pháo giấy rộng 2,7 lần robot.
+- **Cách sửa:** (commit cùng mục này) `kiemBai/LoiCuongMini.tsx`: robot nhỏ có chỗ riêng ở đầu dòng nhận xét, thấy nó thì con ở góc ẩn (lớp `co-mini-khung`); cờ `trongKhung` bỏ cú nhảy ra to và dùng kho `SUY_NGHI`; bỏ `baoHoc('xong')`; so theo từ hoặc số trọn vẹn; cắt pháo giấy trong cột robot; `--cl-cho-robot` chừa chiều cao robot.
+- **Ảnh hưởng:** trang làm bài Code Lab, máy tính và điện thoại. Trang khác giữ nguyên bong bóng.
+- **Bài học:** một sự kiện chỉ báo cho CuongMini ở một chỗ. Kết quả đang hiện thì trợ lý đứng trong khung kết quả, không nổi lên trên.
+
 ### 30/12/2026 — Web Code Lab — Bong bóng CuongMini đè lên khung code, chữ `->` hiện thành mũi tên (KIEMBAI3012)
 - **Triệu chứng:** mở bài trên máy tính, bong bóng chào che ba dòng cuối của khung code; trong bảng so kết quả, `->` hiện thành một mũi tên nên khó đối chiếu từng ký tự.
 - **Nguyên nhân:** `PhanUngLon.tsx` chỉ thử một chỗ bên trái robot, vướng khung code là đặt thẳng lên đầu. Phông JetBrains Mono tự nối ký tự, còn `font:` rút gọn trả `font-variant-ligatures` về mặc định.

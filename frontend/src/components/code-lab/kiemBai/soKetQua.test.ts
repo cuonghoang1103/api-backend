@@ -89,8 +89,8 @@ describe('so kết quả console', () => {
   });
 
   it('khoanh đúng đoạn chữ khác nhau trong một dòng', () => {
-    assert.deepEqual(khacNhauTrongDong('Lan Anh: 650', 'Lan Anh: 660'), { mong: [10, 11], thay: [10, 11] });
-    assert.deepEqual(khacNhauTrongDong('abc', 'abXc'), { mong: [2, 2], thay: [2, 3] });
+    assert.deepEqual(khacNhauTrongDong('Lan Anh: 650', 'Lan Anh: 660'), { mong: [9, 12], thay: [9, 12] });
+    assert.deepEqual(khacNhauTrongDong('abc', 'abXc'), { mong: [0, 3], thay: [0, 4] });
     // không cắt đôi một emoji
     const k = khacNhauTrongDong('ok 😀', 'ok 😁'); assert.deepEqual(k, { mong: [3, 5], thay: [3, 5] });
   });
@@ -119,5 +119,9 @@ describe('so kết quả console', () => {
   it('bài viết hàm: mẫu là GIÁ TRỊ trả về, cách console in giá trị đó không tính là lệch', () => {
     const k = (m: string, t: string) => soKetQua(m, t, { giaTri: true }).khop; for (const [m, t] of [['"J4"', 'J4'], ['[1,2]', '[ 1, 2 ]'], ['{"a":[1,"x"]}', "{ a: [ 1, 'x' ] }"], ['true', 'True'], ['null', 'None']]) assert.ok(k(m, t), `${m} ${t}`);
     for (const [m, t] of [['"J4"', 'J3'], ['[1,2]', '[1,2,3]'], ['"a b"', 'ab'], ['12', '1 2'], ['"True story"', 'true story']]) assert.ok(!k(m, t), `${m} ${t}`); assert.ok(!soKetQua('"J4"', 'J4').khop); assert.equal(soKetQua('"J4"', 'J5', { giaTri: true }).lech?.thay, 'J5');
+  });
+  it('tô theo TỪ hoặc số trọn vẹn, không cắt đôi chữ', () => {
+    const k = (a: string, b: string) => { const r = khacNhauTrongDong(a, b); return [a.slice(...r.mong), b.slice(...r.thay)]; };
+    for (const [a, b, x, y] of [['withdraw 1 -> false', 'withdraw 1 -> true', 'false', 'true'], ['  A=50000 B=0', '  A=49999 B=0', '50000', '49999'], ['Tổng: 1.250.000đ', 'Tổng: 1.350.000đ', '1.250.000', '1.350.000'], ['x = -5', 'x = 5', '-5', '5'], ['Nguyễn An', 'Nguyen An', 'Nguyễn', 'Nguyen'], ['"J4"', '"J5"', 'J4', 'J5'], ['a b', 'a  b', '', ' '], ['a, b', 'a b', ',', '']]) assert.deepEqual(k(a, b), [x, y], `${a} | ${b}`);
   });
 });

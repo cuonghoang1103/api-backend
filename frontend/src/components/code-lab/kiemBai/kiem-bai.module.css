@@ -39,6 +39,9 @@
 .kq[data-khop='true'] { border-color: #16a34a; }
 .kq[data-khop='false'] { border-color: #dc2626; }
 .kq b { font-weight: 600; color: var(--text-primary); }
+.loi { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; } .loi > .kq { grid-column: 2; padding-block: 3px; } .loi p { margin: 0; }
+/* chỗ riêng của CuongMini: giữ nguyên bề ngang dù nó đang diễn gì, nên chữ không xê dịch */
+.mini { position: relative; flex: none; display: grid; place-items: center; width: 50px; height: 50px; } /* pháo giấy chỉ bay trong cột của robot (khung vẽ rộng 2,7 lần robot), không tới được chữ bên cạnh */ .mini canvas[data-cm-phao] { pointer-events: none; clip-path: inset(0 30%); }
 .so { min-width: 0; }
 .dauSo, .hang { display: grid; grid-template-columns: 30px minmax(0, 1fr); }
 .so[data-co] .dauSo, .so[data-co] .hang { grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1fr); }

@@ -28,7 +28,6 @@
  * (đã đăng nhập, app desktop, backend lỗi tạm) ⇒ trang tự tải hết như cũ.
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import { baoTinhHuong, chuyenChamXong, thoiTinhHuong } from '@/components/cuongmini/gan/tinhHuong';
 import Link from 'next/link';
 import { useParams, usePathname, useRouter, useSearchParams } from 'next/navigation';
@@ -73,7 +72,7 @@ import { dichThongBao } from '@/components/code-lab/cham/dichThongBao';
 import { chuMayChu, dich, ngonDich, vung } from '@/lib/dich';
 import { KiemBai } from '@/components/code-lab/kiemBai/KiemBai';
 import type { NapVaoKhung } from '@/components/code-lab/kiemBai/KhungMo';
-import { dangBai, keoCham, loiChao } from '@/components/code-lab/kiemBai/banHoc';
+import { dangBai, loiChao } from '@/components/code-lab/kiemBai/banHoc';
 
 /** Đề đa ngôn ngữ (07/12/2026): mọi tệp ở chung `files` (lưu/nộp một lần), editor chỉ hiện tệp của ngôn ngữ đang chọn — `laTepCua` (luotNop.ts). */
 const TEP_KHOI_DAU: Record<Exclude<NgonLam, 'javascript'>, string> = { java: 'Solution.java', python: 'solution.py' };
@@ -306,7 +305,7 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
     if (cham.dang) { dangChamTruoc.current = true; baoTinhHuong(cham.dang === 'nop' ? 'codelab.hoiHop' : 'codelab.cham'); return; } if (!dangChamTruoc.current) return; dangChamTruoc.current = false;
     if (!cham.ketQua && !cham.loiNap) { if (cham.loi) baoTinhHuong('may.loi'); else { thoiTinhHuong('codelab.cham'); thoiTinhHuong('codelab.hoiHop'); } return; } // máy chấm hỏng, không phải code người học sai
     const loi = !!cham.loiNap; const dat = !loi && (cham.dat === cham.tong || (cham.cheDo === 'nop' && !!cham.ketQua && chapNhan(tj, cham.ketQua))) && cham.tong > 0; saiLien.current = dat ? 0 : saiLien.current + 1;
-    baoTinhHuong(chuyenChamXong({ dat: dat ? cham.tong : cham.dat, tong: cham.tong, loi, saiLien: saiLien.current }), { keo: dat ? undefined : keoCham(cham) ?? undefined });
+    baoTinhHuong(chuyenChamXong({ dat: dat ? cham.tong : cham.dat, tong: cham.tong, loi, saiLien: saiLien.current }), { trongKhung: true }); // câu chỉ chỗ nằm ở dòng kết luận của TestPanel, robot không nổi lên che kết quả, và cũng không báo thêm "xong bài": một con, một tiếng
   }, [cham, tj]);
   useEffect(() => { lanGo.current += 1; /* mấy lần đầu là nạp bài; gõ đủ một lúc mới kể là đang viết mã */ if (lanGo.current > 25) { lanGo.current = 5; baoTinhHuong('codelab.go'); } }, [files]);
   useEffect(() => () => { thoiTinhHuong(); }, []);
@@ -335,7 +334,7 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
       });
       if (d.luu) {
         setStatus(d.luu.status);
-        if (d.luu.submission.accepted) { baoHoc('xong'); toast.success(dich('Accepted — bài đã được tính là ĐÃ GIẢI 🎉', 'Accepted — this problem now counts as SOLVED 🎉')); }
+        if (d.luu.submission.accepted) { toast.success(dich('Accepted — bài đã được tính là ĐÃ GIẢI 🎉', 'Accepted — this problem now counts as SOLVED 🎉')); }
         setLuotNop((ds) => (ds ? [d.luu!.submission, ...ds] : ds));
       }
     } catch (e) {
@@ -395,7 +394,7 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
         const dat = ketQua.filter((k) => k.dat).length;
         setCham({ ...CHAM_RONG, cheDo: 'nop', ketQua, diem: d.diem ?? tinhDiem(tjDu, ketQua), dat, tong: ketQua.length, ms, daLuu: true, loiNap: laTinh ? null : r.loiNap });
         setStatus(d.status);
-        if (d.submission.accepted) { baoHoc('xong'); toast.success(dich('Accepted — bài đã được tính là ĐÃ GIẢI 🎉', 'Accepted — this problem now counts as SOLVED 🎉')); }
+        if (d.submission.accepted) { toast.success(dich('Accepted — bài đã được tính là ĐÃ GIẢI 🎉', 'Accepted — this problem now counts as SOLVED 🎉')); }
         setLuotNop((ds) => (ds ? [d.submission, ...ds] : ds));
       } catch (e) {
         const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;

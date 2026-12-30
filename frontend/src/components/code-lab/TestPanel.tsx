@@ -8,7 +8,7 @@
  *    Nộp) CHỈ báo đạt/trượt + gợi ý chung, không lộ đáp án. Đề có thang điểm ⇒ bảng điểm theo chức
  *    năng như bảng điểm PE ("2. Search 1.5/1.5").
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, XCircle, Loader2, Lock, MinusCircle, ChevronRight, Trophy, Timer, FlaskConical, ListChecks } from 'lucide-react';
 import { loiGoiDep } from './cham/loiGoi';
 import type { Diem, Kiem, KetQuaKiem, TestsJson } from './cham/kieu';
@@ -21,6 +21,9 @@ import { dichThongBao } from './cham/dichThongBao';
 import { dich, ngonDich } from '@/lib/dich';
 import { ChuDanh } from './kiemBai/SoHaiBen';
 import { doanLech } from './kiemBai/soKetQua';
+import { keoCham } from './kiemBai/banHoc';
+import LoiCuongMini, { RobotLoi } from './kiemBai/LoiCuongMini';
+import { layGiam } from '@/components/cuongmini/kichBan';
 
 export type CheDoCham = 'chay' | 'nop';
 
@@ -99,10 +102,12 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
   const laMut = tj?.loai === 'mutation';
   const mut = laMut && st.ketQua ? demDotBien(tj, st.ketQua) : null;
   const tatCaDat = !!st.ketQua && st.tong > 0 && (laMut ? chapNhan(tj, st.ketQua) : st.dat === st.tong);
+  /* lời CuongMini nằm trong khung: một câu chỉ chỗ, hiện ngay ở dòng kết luận */ const keo = st.dang || tatCaDat ? null : keoCham(st); const goc = useRef<HTMLElement>(null);
+  useEffect(() => { if (!st.ketQua || st.dang) return; goc.current?.querySelector('.cl-tp-verdict')?.scrollIntoView({ block: 'nearest', behavior: layGiam() ? 'auto' : 'smooth' }); }, [st.ketQua, st.dang]);
   const rubric = st.diem && st.diem.nhom.length > 0 ? st.diem : null;
 
   return (
-    <section className="cl-tp" aria-label={tr('Kiểm thử', 'Tests')}>
+    <section ref={goc} className="cl-tp" aria-label={tr('Kiểm thử', 'Tests')}>
       <div className="cl-tp-head" role="tablist">
         {!chiKetQua && (
           <button type="button" role="tab" aria-selected={tabNow === 'mau'} onClick={() => setTab('mau')}>
@@ -169,13 +174,14 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
         <div className="cl-tp-body" aria-live="polite">
           {st.dang && (
             <p className="cl-tp-run">
-              <Loader2 size={15} className="animate-spin" /> {st.dang === 'nop' ? tr('Đang chấm toàn bộ kiểm…', 'Running every test…') : tr('Đang chạy kiểm mẫu…', 'Running the sample tests…')}
+              <RobotLoi trang="cho" /> <Loader2 size={15} className="animate-spin" /> {st.dang === 'nop' ? tr('Đang chấm toàn bộ kiểm…', 'Running every test…') : tr('Đang chạy kiểm mẫu…', 'Running the sample tests…')}
               {st.tienDo && st.tienDo.tong > 0 && <span className="tabular-nums"> {Math.min(st.tienDo.xong, st.tienDo.tong)}/{st.tienDo.tong}</span>}
             </p>
           )}
           {st.loi && <p className="cl-tp-loi">{dichThongBao(st.loi)}</p>}
           {st.bienDich && !st.dang && (
             <>
+              {keo && <LoiCuongMini trang="sai" lan={st.bienDich}><p>{tr(keo[0], keo[1])}</p></LoiCuongMini>}
               <p className="cl-tp-loi"><b>Compile Error</b> {tr('— javac từ chối code, chưa chạy kiểm nào.', '— javac rejected the code, so no test has run.')}</p>
               <pre className="cl-tp-biendich">{st.bienDich}</pre>
             </>
@@ -190,7 +196,7 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
           )}
           {st.ketQua && !st.dang && !st.bienDich && (
             <div className={`cl-tp-verdict ${tatCaDat ? 'is-ok' : 'is-bad'}`}>
-              {tatCaDat ? <CheckCircle2 size={20} /> : <XCircle size={20} />}
+              <RobotLoi trang={tatCaDat ? 'dat' : 'sai'} lan={st.ketQua} thay={tatCaDat ? <CheckCircle2 size={20} /> : <XCircle size={20} />} />
               <div className="min-w-0">
                 <div className="cl-tp-verdict-t">
                   {mut ? (
@@ -208,6 +214,7 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
                   {st.cheDo === 'nop' && st.daLuu === true && tr(' · đã lưu vào Lượt nộp', ' · saved to Submissions')}
                   {st.cheDo === 'nop' && st.daLuu === false && tr(' · đăng nhập để lưu kết quả & tiến độ', ' · log in to save your results and progress')}
                 </div>
+                {keo && <p className="cl-tp-keo">{tr(keo[0], keo[1])}</p>}
                 {!tatCaDat && videoHref && (
                   <a href={videoHref} className="cl-tp-video">{tr('📺 Xem lại đoạn bài giảng của phần này', '📺 Watch this part of the lecture again')}</a>
                 )}

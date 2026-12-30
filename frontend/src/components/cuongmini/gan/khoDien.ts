@@ -21,10 +21,12 @@ export const KHO_DIEN: Record<Exclude<Chuyen, 'ranh' | 'choc'>, readonly TenDong
   nghi: ['vuonVai', 'caCao', 'ngap'],
   videoHet: ['voTay', 'nghiRa', 'coVu'],
 };
+/** Chưa đúng ở chỗ đã có lời nhận xét ngay cạnh: nghĩ cùng, soi cùng. Không cười tít mắt, không tim. */
+export const SUY_NGHI: readonly TenDongTac[] = ['saiXemLai', 'toMo', 'hoi'];
 /** Đưa chuột lên nó. */
 export const KHI_TRO: readonly TenDongTac[] = ['chao', 'vayHaiTay', 'nhayMat', 'thaTim'];
 /** Dài bao lâu (ms); động tác lặp thì trọn một vòng. gan.test.ts đối chiếu với JSON. */
-export const DAI_DONG: Partial<Record<TenDongTac, number>> = { dung: 1900, voTay: 2800, nhayMat: 2600, phanKhich: 3400, thaTim: 3000, coVu: 3800, nhayXoay: 3000, muaMung: 3800, xongBai: 3800, ngai: 5200, anUi: 3400, gaiDau: 3000, toMo: 4200, nghiRa: 2100, hoi: 5200, ruHoc: 4600, chao: 3000, vayHaiTay: 3000, vuonVai: 4200, caCao: 6300, ngap: 4000 };
+export const DAI_DONG: Partial<Record<TenDongTac, number>> = { dung: 1900, voTay: 2800, nhayMat: 2600, phanKhich: 3400, thaTim: 3000, coVu: 3800, nhayXoay: 3000, muaMung: 3800, xongBai: 3800, ngai: 5200, anUi: 3400, gaiDau: 3000, toMo: 4200, nghiRa: 2100, hoi: 5200, ruHoc: 4600, chao: 3000, vayHaiTay: 3000, vuonVai: 4200, caCao: 6300, ngap: 4000, saiXemLai: 5000 };
 
 const vong = new Map<string, number>(); let vua: TenDongTac | null = null;
 /** Động tác kế tiếp của chuyện `khoa`. Lần đầu bắt đầu ở chỗ ngẫu nhiên để mỗi lần mở trang mỗi khác. */

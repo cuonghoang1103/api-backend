@@ -51,11 +51,12 @@ export function boPhanGo(thay: string, mong: string, nhap: string): { chu: strin
   return { chu: ra, bo: k };
 }
 
-const nuaDoi = (s: string, i: number): boolean => i > 0 && i < s.length && /[\ud800-\udbff]/.test(s[i - 1]) && /[\udc00-\udfff]/.test(s[i]);
-/** Bỏ phần đầu và phần cuối giống nhau, còn lại là chỗ khác. */
+/** Số trọn vẹn (cả dấu âm, dấu ngăn nghìn), từ trọn vẹn, hoặc một ký hiệu. */
+const MANH = /-?\d+(?:[.,]\d+)*|[\p{L}\p{M}\p{N}_]+|[\s\S]/gu;
+/** Bỏ các mảnh đầu và cuối giống nhau, còn lại là chỗ khác: "false" với "true", không phải "fals" với "tru". */
 export function khacNhauTrongDong(a: string, b: string): DoanKhac {
-  let d = 0; while (d < a.length && d < b.length && a[d] === b[d]) d += 1; if (nuaDoi(a, d) || nuaDoi(b, d)) d -= 1;
-  let c = 0; while (c < a.length - d && c < b.length - d && a[a.length - 1 - c] === b[b.length - 1 - c]) c += 1; if (nuaDoi(a, a.length - c) || nuaDoi(b, b.length - c)) c -= 1;
+  const x = a.match(MANH) ?? []; const y = b.match(MANH) ?? []; let i = 0; let d = 0; while (i < x.length && i < y.length && x[i] === y[i]) { d += x[i].length; i += 1; }
+  let k = 0; let c = 0; while (k < x.length - i && k < y.length - i && x[x.length - 1 - k] === y[y.length - 1 - k]) { k += 1; c += x[x.length - k].length; }
   return { mong: [d, a.length - c], thay: [d, b.length - c] };
 }
 /** Hai giá trị có phần giống nhau thì trả chỗ khác để tô. Khác hẳn, hoặc một bên trống, thì null: tô hết cũng như không tô. */

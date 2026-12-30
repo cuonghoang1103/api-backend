@@ -502,7 +502,7 @@ a.cl-navbtn:hover, button.cl-navbtn:hover { border-color: color-mix(in srgb, var
 @media (max-width: 1023.98px) {
   .cl-ws[data-pane="code"] .cl-ws-left { display: none; }
   .cl-ws[data-pane="de"] .cl-ws-right { display: none; }
-  .cl-ws-right { padding-top: 2px; }
+  .cl-ws-right { padding-top: 2px; padding-bottom: var(--cl-cho-robot); }
 }
 @media (min-width: 1024px) {
   .cl-ws-mtabs { display: none; }
@@ -539,7 +539,7 @@ a.cl-navbtn:hover, button.cl-navbtn:hover { border-color: color-mix(in srgb, var
   .cl-ws:not(.ct-cl-khung *) .cl-ws-right {
     min-height: 0; min-width: 0;
     overflow-y: auto; overscroll-behavior: contain;
-    padding: 12px 14px;
+    padding: 12px 14px var(--cl-cho-robot);
     border-radius: 16px;
     border: 1px solid var(--border-color);
     background: var(--bg-card);
@@ -752,6 +752,11 @@ html.theme-dark .cl-accepted-next { color: #bbf7d0; background: rgba(22, 163, 74
 .cl-gloss-why { color: #64748b; }
 
 /* ————— khung kiểm thử dưới editor ————— */
+/* CuongMini đứng ở góc dưới phải: cuộn hết cột thì dòng cuối phải nằm trên đầu nó. */
+.cl-ws { --cl-cho-robot: 100px; }
+@media (max-width: 1023px) { .cl-ws { --cl-cho-robot: 132px; } }
+/* màn cảm ứng: trang làm bài không có con ở góc (DT_CHE) nên không cần chừa */
+@media (pointer: coarse) { .cl-ws { --cl-cho-robot: 40px; } }
 .cl-tp { margin-top: 12px; border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg-card); overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
 @media (min-width: 1024px) { .cl-ws:not(.ct-cl-khung *) .cl-tp { max-height: var(--cl-tp-h, 260px); flex: none; } }
 .cl-tp-head { display: flex; align-items: center; gap: 2px; padding: 4px 6px; border-bottom: 1px solid var(--border-color); background: var(--bg-surface); flex: none; }
@@ -791,6 +796,8 @@ html.theme-dark .cl-tp-verdict.is-ok { color: #bbf7d0; background: rgba(22, 163,
 html.theme-dark .cl-tp-verdict.is-bad { color: #fecaca; background: rgba(239, 68, 68, .12); border-color: rgba(239, 68, 68, .35); }
 .cl-tp-verdict-t { font-size: 15px; font-weight: 700; }
 .cl-tp-verdict-s { font-size: 12px; opacity: .85; }
+.cl-tp-keo { margin: 3px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-primary); }
+.cl-tp-verdict { scroll-margin: 12px 0 var(--cl-cho-robot); }
 .cl-tp-score { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
 .cl-tp-rubric { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 0 0 10px; }
 .cl-tp-rubric th { text-align: left; font-size: 11px; color: var(--text-muted); text-transform: uppercase; padding: 4px 8px; border-bottom: 1px solid var(--border-color); }

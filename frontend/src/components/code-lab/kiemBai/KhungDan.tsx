@@ -9,8 +9,9 @@ import { baoTinhHuong } from '@/components/cuongmini/gan/tinhHuong';
 import type { ChuKiemBai } from './chu';
 import css from './kiem-bai.module.css';
 import { soMau, timCa, type Mau } from './mauKetQua';
+import LoiCuongMini from './LoiCuongMini';
 import SoHaiBen from './SoHaiBen';
-import { DAT_VI, dm, docTuKiem, goiY, laTuKiem } from './soKetQua';
+import { DAT_VI, docTuKiem, goiY, laTuKiem } from './soKetQua';
 
 export interface DaDoiChieu { dat: number; tong: number }
 const khoa = (id: number) => `codelab.doiChieu.${id}`;
@@ -30,15 +31,15 @@ export default function KhungDan({ mau, nhapLieu, runOut, exId, tuDoiChieu, isAu
 
   const tuKiem = tuDoiChieu && laTuKiem(m.ra); const tk = useMemo(() => (tuKiem && daSo[ca] !== undefined ? docTuKiem(daSo[ca]) : null), [tuKiem, daSo, ca]);
   const soVoi = (s: string, tuNhay = true) => {
-    if (tuKiem) { const r = docTuKiem(s); setDaSo((x) => ({ ...x, [ca]: s })); setBao(r.dat === null ? t.tkKhong : ''); setKhop(new Set(r.dat ? [ca] : [])); if (r.dat !== null) baoTinhHuong(r.dat ? 'codelab.khopMau' : 'codelab.lechMau', r.dat ? {} : { keo: r.truoc[0] ? dm(`Khối kiểm nói: ${r.truoc[0].slice(0, 90)}`, `The check said: ${r.truoc[0].slice(0, 90)}`) : dm('Chạy lại khối kiểm, đọc dòng báo đầu tiên.', 'Run the check again and read its first message.') }); return; }
+    if (tuKiem) { const r = docTuKiem(s); setDaSo((x) => ({ ...x, [ca]: s })); setBao(r.dat === null ? t.tkKhong : ''); setKhop(new Set(r.dat ? [ca] : [])); if (r.dat !== null) baoTinhHuong(r.dat ? 'codelab.khopMau' : 'codelab.lechMau', { trongKhung: true }); return; }
     const i = tuNhay ? timCa(mau, s, ca) : ca; setBao(i !== ca ? t.sangCa(i + 1) : ''); if (i !== ca) { setCa(i); setChu((x) => ({ ...x, [ca]: '', [i]: s })); } setDaSo((x) => ({ ...x, [i]: s }));
     const r = soMau(mau[i], s); if (r.trong) { setBao(t.trong); return; } setKhop((k) => { const n = new Set(k); if (r.khop) n.add(i); else n.delete(i); return n; });
-    if (r.lech) baoTinhHuong('codelab.lechMau', { keo: goiY(r.lech) }); else baoTinhHuong('codelab.khopMau');
+    baoTinhHuong(r.lech ? 'codelab.lechMau' : 'codelab.khopMau', { trongKhung: true });
   };
   /* Chữ trong ô đã khác lần so trước: bỏ kết luận cũ, đừng để "giống mẫu" đứng cạnh chữ chưa so. */
   const boSo = (i: number) => { setDaSo((x) => { if (!(i in x)) return x; const n = { ...x }; delete n[i]; return n; }); setKhop((k) => { if (!k.has(i)) return k; const n = new Set(k); n.delete(i); return n; }); };
   const nhanAnh = async (f: File | null | undefined) => {
-    if (!f || docAnh) return; if (!isAuthed) { setBao(t.canDangNhap); return; } if (f.size > 25 * 1024 * 1024) { setBao(t.loiAnh.CODELAB_ANH_QUA_LON); return; } setDocAnh(true); setBao(t.dangDocAnh); baoTinhHuong('codelab.nhanAnh');
+    if (!f || docAnh) return; if (!isAuthed) { setBao(t.canDangNhap); return; } if (f.size > 25 * 1024 * 1024) { setBao(t.loiAnh.CODELAB_ANH_QUA_LON); return; } setDocAnh(true); setBao(''); baoTinhHuong('codelab.nhanAnh');
     try { const r = await codeLabApi.docAnhConsole(await thuNho(f)); if (!song.current) return; const d = r.data.data; setChu((x) => ({ ...x, [ca]: d.chu })); boSo(ca); setBao(`${t.anhXong} ${t.anhCon(d.con)}`); oDan.current?.focus(); }
     catch (e) { if (song.current) setBao(t.loiAnh[(e as { response?: { data?: { code?: string } } })?.response?.data?.code ?? ''] ?? t.loiAnhKhac); } finally { if (song.current) setDocAnh(false); }
   };
@@ -61,14 +62,15 @@ export default function KhungDan({ mau, nhapLieu, runOut, exId, tuDoiChieu, isAu
         </div>
         <p className={css.nho}>{t.anhGhi}</p>
       </div>}
+      {docAnh && <LoiCuongMini trang="cho"><p>{t.dangDocAnh}</p></LoiCuongMini>}
       {bao && <p role="status">{bao}</p>}
-      {tuKiem && (tk && tk.dat !== null ? <div className={css.kq} data-khop={tk.dat} data-cm-tranh role="status">
+      {tuKiem && (tk && tk.dat !== null ? <LoiCuongMini trang={tk.dat ? 'dat' : 'sai'} lan={tk}>
         <p><b>{tk.dat ? t.tkDat : t.tkChua}</b></p>{!tk.dat && tk.truoc.length > 0 && <><p>{t.tkVi}</p><ul className={css.ds}>{tk.truoc.map((x, i) => <li key={i}><code>{x}</code></li>)}</ul></>}<p className={css.nho}>{tk.dat ? t.tkDatGhi : t.tkBuoc}</p>
-      </div> : <p>{t.tkDung} <code>{DAT_VI}</code>.</p>)}
-      {!tuKiem && !kq.trong && <div className={css.kq} data-khop={kq.khop} data-cm-tranh role="status">
+      </LoiCuongMini> : <p>{t.tkDung} <code>{DAT_VI}</code>.</p>)}
+      {!tuKiem && !kq.trong && <LoiCuongMini trang={kq.khop ? 'dat' : 'sai'} lan={kq}>
         {l ? <><p><b>{t.lech(l.dong, l.kieu)}</b> {kq.soLech > 1 && t.conLech(kq.soLech - 1)}</p><p>{goiY(l)[en ? 1 : 0]}</p></> : <><p><b>{t.khop(soDongMau)}</b></p><p className={css.nho}>{t.khopGhi}</p></>}
         {kq.boGo > 0 && <p className={css.nho}>{t.boGo}</p>}
-      </div>}
+      </LoiCuongMini>}
       {!tuKiem && <SoHaiBen kq={kq} t={t} />}
       {!tuKiem && kq.trong && <p className={css.nho}>{t.choDan}</p>}
       {tuDoiChieu && (ghi || khop.size > 0) && <div className={css.hangNut}>

@@ -403,6 +403,8 @@ html.ui-v2.co-ngan-mo body .ai-robot-fab {
 }
 /* Trang bài có CuongMini riêng (cột bên phải, nút "Hỏi" ở thanh nhanh): robot nổi chung đè lên nút Gửi và đáp án ở đúng góc đó. */
 html.co-vo-bai body .ai-robot-fab { display: none; }
+/* Code Lab: CuongMini đang đứng trong khung kết quả thì con ở góc nhường chỗ, cả trang chỉ một con (kiemBai/LoiCuongMini.tsx). */
+html.co-mini-khung body .ai-robot-fab, html.co-mini-khung body [data-loi-nhan] { display: none !important; }
 @media (max-width: 1279px) {
   /* Thanh nhanh. Điện thoại (< 640px) có thanh web cố định ở đáy (cao --app-bottom-nav-h, tự ẩn khi cuộn xuống: html.chrome-hidden)
      ⇒ nằm sát trên nó, thanh web ẩn thì xuống đáy. Thanh nhạc đứng trên thanh nhanh (cao 66px). */

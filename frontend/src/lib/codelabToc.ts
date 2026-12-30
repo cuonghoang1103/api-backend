@@ -40,6 +40,7 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
   'csd201-practice': 'data-structures-and-algorithms',
   'python-practice': 'python',
   'linux-bash-practice': 'linux-bash',
+  'git-practice': 'git',
   'rag-practice': 'rag-vector-search',
   'agents-practice': 'ai-agents',
 });
@@ -50,6 +51,26 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
  * `GET /courses/web-foundations` nặng ~300 KB chỉ để lấy 15 dòng tên. Thiếu tên ⇒ "Chương N".
  */
 export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>>>> = Object.freeze({
+  'git-practice': {
+    get 1() { return dich('Mô hình: ảnh chụp, không phải bản khác biệt', 'The model: snapshots, not diffs'); },
+    get 2() { return dich('Đọc lịch sử: khảo cổ trên chính mã của bạn', 'Reading history: archaeology on your own code'); },
+    get 3() { return dich('Nhánh & hợp nhất', 'Branching & merging'); },
+    get 4() { return dich('Hoàn tác: lưới an toàn', 'Undo: the safety net'); },
+    get 5() { return dich('Remote & GitHub', 'Remotes & GitHub'); },
+    get 6() { return dich('Pull request & code review', 'Pull requests & code review'); },
+    get 7() { return dich('Quy trình nhóm, tag & phát hành', 'Team workflows, tags & releases'); },
+    get 8() { return dich('Viết lại lịch sử an toàn', 'Rewriting history safely'); },
+    get 9() { return dich('Bên dưới nắp capo: kho đối tượng', 'Under the hood: the object database'); },
+    get 10() { return dich('Kho mã lớn & quy trình nâng cao', 'Big repositories & advanced workflows'); },
+    get 11() { return dich('Nền tảng GitHub', 'The GitHub platform'); },
+    get 12() { return dich('Hook, ký commit & tự động hoá', 'Hooks, signing & automation'); },
+    get 13() { return dich('Cứu hộ & Git trong quy trình thật', 'Disaster recovery & Git in a real workflow'); },
+    get 14() { return dich('Git trong công cụ hằng ngày', 'Git in everyday tools'); },
+    get 15() { return dich('Hồ sơ, portfolio & mã nguồn mở', 'Profile, portfolio & open source'); },
+    get 16() { return dich('Vận hành dự án nhóm', 'Running a team project'); },
+    get 17() { return dich('Khởi động nhanh trên Windows & Mac', 'Quick start on Windows & Mac'); },
+    get 18() { return dich('Tai nạn nhóm & cách cứu hộ', 'Team accidents & recovery'); },
+  },
   'spring-boot-practice': {
     get 3() { return dich('Lõi Spring, nhìn từ bên trong', 'Spring core, from the inside'); },
     get 4() { return dich('REST controller', 'REST controllers'); },

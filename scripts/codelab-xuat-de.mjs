@@ -177,6 +177,14 @@ function kiemTruong(ex) {
   return loi;
 }
 
+function gonTheoTruong({ exercises, ...meta }) {
+  const truong = (obj, indent) => Object.entries(obj)
+    .map(([key, value]) => indent + JSON.stringify(key) + ': ' + JSON.stringify(value))
+    .join(',\n');
+  const de = exercises.map(ex => '    {\n' + truong(ex, '      ') + '\n    }');
+  return '{\n' + truong(meta, '  ') + ',\n  "exercises": [\n' + de.join(',\n') + '\n  ]\n}';
+}
+
 const tepNguon = fs.readdirSync(NGUON).filter((f) => f.endsWith('.mjs') && !f.startsWith('_')).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
 let soLoi = 0, soDe = 0;
 for (const f of tepNguon) {
@@ -269,7 +277,8 @@ for (const f of tepNguon) {
     else console.log(`  ✓ [${m.slug}] ${ex.kind} ${ex.difficulty} "${ex.title}" — ${ex.testsJson.kiem?.length ?? '?'} kiểm${ex.demoHtml ? ` · demo ${(ex.demoHtml.length / 1024).toFixed(0)} KB` : ''}${tomTatMut.get(ex) ? ` · ${tomTatMut.get(ex)}` : ''}`);
   }
   const tep = path.join(THU_MUC, `${TRACK}__${m.slug}.json`);
-  const moi = `${JSON.stringify(payload, null, 2)}\n`;
+  // Với module nhiều câu ngắn, giữ mỗi trường của đề trên một dòng để dễ rà bản xuất.
+  const moi = (m.gonTruong ? gonTheoTruong(payload) : JSON.stringify(payload, null, 2)) + '\n';
   if (!CHI_KIEM) fs.writeFileSync(tep, moi);
   else if (!fs.existsSync(tep) || fs.readFileSync(tep, 'utf8') !== moi) { soLoi++; console.log(`  ✗ ${path.relative(GOC, tep)} lệch nguồn — chạy không có --kho`); }
 }

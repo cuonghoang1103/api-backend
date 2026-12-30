@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Web — GitHub CI — kiểm thử cổng lọc link đỏ lúc có lúc không (WEB-102)
+- **Triệu chứng:** GitHub báo đỏ 4 bài "trạm…" và "máy GPU…" với `ENOENT … cong-loc-…`; trên máy nhà và lúc deploy lại xanh.
+- **Nguyên nhân:** `tools/long-tieng-tram/congLoc.test.ts:199` có `await import(...)` ở giữa tệp. Các bài khai phía trên chạy xong trong lúc chờ nạp thì `test.after` chạy ngay và xoá thư mục tạm mà các bài sau còn dùng.
+- **Cách sửa (commit cùng mục này):** nạp mô-đun bên trong bài kiểm, mọi bài được khai liền một lượt. Đã làm chậm lần nạp để tái hiện đúng 4 lỗi, bản sửa qua 13/13.
+- **Ảnh hưởng:** chỉ kiểm thử, web không bị gì.
+- **Bài học:** đừng `await` ở mức ngoài cùng sau khi đã khai bài kiểm đầu tiên.
+
 ### 31/12/2026 — Web — khoá Docker — bài 3.5 nói sai ảnh nào bị `prune -a` xoá (WEB-99)
 - **Triệu chứng:** phần tóm tắt và ô RECLAIMABLE ghi `-a` gỡ ảnh mà không container **đang chạy** nào dùng; bảng trong cùng bài lại nói đúng.
 - **Nguyên nhân:** `content/courses/docker/s03-anh-registry.mjs` gộp chung `docker image prune -a` với `docker system prune -a`.

@@ -196,11 +196,12 @@ http.get({host:p.hostname,port:p.port,path:a.at(-1),headers:{'proxy-authorizatio
 chmodSync(GIA, 0o755);
 process.env.LT_API = `http://127.0.0.1:${CONG_WEB}`; process.env.LT_TOKEN = 'thu'; process.env.LT_LAM = path.join(TAM, 'lam'); process.env.LT_YTDLP = GIA; process.env.LT_GPU = 'local';
 process.env.NO_PROXY = '*';
-const { _chiDeThu: t } = await import('./tram.mts');
+// Nạp lúc cần, KHÔNG `await` ở giữa tệp: bài khai trước chạy hết trong lúc chờ ⇒ `test.after` dọn TAM sớm (WEB-102).
+const nap = async () => (await import('./tram.mts'))._chiDeThu;
 const DA_CHAY = path.join(TAM, 'da-chay.json');
 const layVideo = (url: string) => {
   const LAM = mkdtempSync(path.join(TAM, 'viec-')); rmSync(DA_CHAY, { force: true });
-  return t.layVideo({ job: { id: 'v', url } } as never, LAM).then(() => 'OK', (e: Error) => e.message);
+  return nap().then((t) => t.layVideo({ job: { id: 'v', url } } as never, LAM)).then(() => 'OK', (e: Error) => e.message);
 };
 
 test('trạm: link nội bộ bị từ chối trước khi gọi yt-dlp', async () => {
@@ -224,7 +225,8 @@ test('trạm: cổng không mở được ⇒ KHÔNG tải (fail-closed)', async
   assert.ok(!existsSync(DA_CHAY));
 });
 
-test('máy GPU: mã gửi sang chạy bằng node trần, chặn nội bộ và báo lý do; gọi thiếu lệnh ⇒ không chạy gì', () => {
+test('máy GPU: mã gửi sang chạy bằng node trần, chặn nội bộ và báo lý do; gọi thiếu lệnh ⇒ không chạy gì', async () => {
+  const t = await nap();
   const R = path.join(TAM, 'gpu'); mkdirSync(R, { recursive: true }); rmSync(DA_CHAY, { force: true });
   // `npm test` đặt NODE_OPTIONS=--import=./scripts/… (đường tương đối): cwd khác là node con chết trước khi chạy, mà mã thoát cũng 1.
   const env = { ...process.env, NODE_OPTIONS: '' };

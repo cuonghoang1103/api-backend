@@ -113,6 +113,10 @@ const NHAC = `
   }
 }`;
 
+import G10_5 from './giang/aic-10-5.mjs';
+import G10_6 from './giang/aic-10-6.mjs';
+import G10_7 from './giang/aic-10-7.mjs';
+
 export default {
   lessons: [
     {
@@ -122,6 +126,7 @@ export default {
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358. Nhiệm vụ 10 phút: đo xem mỗi việc làm túi ngữ cảnh to lên bao nhiêu (một lệnh git log -p nặng gấp năm lần cả tệp server). /context, /compact, /clear, /btw, đặt tên và mở lại phiên. Vì sao câu dặn trong chat rơi mất sau khi nén, và để nó ở đâu cho khỏi rơi.',
       content: `
+${G10_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Claude Code</span>
 <h2>Context and sessions: what the agent carries</h2>
@@ -312,6 +317,7 @@ ${ds(['Mỗi bước là gửi lại tất cả.', 'Xin những dòng giúp quy�
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358. Nhiệm vụ 10 phút: viết skill /chot mười hai dòng, chốt một việc trước khi commit, rồi so với lúc không có. Mô tả vào lúc nào, thân vào lúc nào, dòng lệnh chèn chạy ra sao, ai được khởi động. Vì sao skill tải trên mạng phải đọc như đọc mã.',
       content: `
+${G10_6}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Claude Code</span>
 <h2>Skills: turn a habit into a command</h2>
@@ -524,6 +530,7 @@ ${ds(['Câu nào nói tới lần thứ hai thì cho vào tệp.', 'Mô tả quy
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358. Nhiệm vụ 10 phút: viết hook hai mươi dòng bịt lỗ git -C . push mà luật deny ở bài 10.2 để lọt. Hook kiểm cú pháp ngay sau mỗi lần sửa. Đo thật: mã thoát 1 không chặn, tệp hook thiếu thì cửa mở toang, hook hăng quá chặn cả lệnh commit, hook Stop trả về tám lần thì thôi.',
       content: `
+${G10_7}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Claude Code</span>
 <h2>Hooks: what must happen every time</h2>

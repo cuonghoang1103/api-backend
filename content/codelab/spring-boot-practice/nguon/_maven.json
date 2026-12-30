@@ -423,23 +423,29 @@
   },
   "57": {
     "start": {
-      "count": 3,
+      "count": 5,
       "failed": [
+        "complete",
         "forged",
-        "signature"
+        "signature",
+        "truncated"
       ],
       "trace": [
+        "OBS 200 png-header",
+        "OBS 200 png-header",
         "OBS 200 png-header",
         "OBS 413 ",
         "OBS 415 "
       ]
     },
     "solved": {
-      "count": 3,
+      "count": 5,
       "failed": [],
       "trace": [
+        "OBS 200 decoded",
         "OBS 200 png-header",
         "OBS 413 ",
+        "OBS 415 ",
         "OBS 415 "
       ]
     }

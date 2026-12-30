@@ -1,0 +1,114 @@
+30-1|Mapping nối địa chỉ với hàm xử lý.~A mapping links an address to its handler.
+30-2|Dấu vết request ghi các trạm mà yêu cầu đã đi qua.~A request trace records visited stages.
+30-3|Path variable là phần thay đổi trong địa chỉ, như số hộp.~A path variable is a changing URL segment, such as a box number.
+30-4|MockMvc gửi yêu cầu thử mà không cần mở cổng mạng.~MockMvc sends test requests without opening a port.
+30-5|Repository tìm bản ghi theo mã đã kiểm tra.~A repository looks up records by validated ID.
+31-1|Bean definition là công thức dựng đối tượng của Spring.~A bean definition tells Spring how to construct an object.
+31-2|Dependency là đối tượng mà một lớp cần để hoạt động.~A dependency is an object another class needs to work.
+31-3|ApplicationContext cho phép tìm bean theo tên hoặc kiểu.~ApplicationContext provides bean lookup by name or type.
+31-4|Lazy initialization trì hoãn việc tạo đối tượng đến khi cần.~Lazy initialization delays construction until needed.
+31-5|Vòng phụ thuộc khiến đối tượng đang dựng phải chờ chính nó.~A dependency cycle makes construction wait for itself.
+32-1|Spring tìm đối tượng phù hợp với kiểu tham số để tiêm vào lớp.~Spring injects objects by matching parameter types.
+32-2|Qualifier giúp thu hẹp danh sách ứng viên tại điểm tiêm.~A qualifier narrows candidates at an injection point.
+32-3|Metadata là thông tin đi kèm mã đã biên dịch, như tên tham số.~Metadata accompanies compiled code and can include parameter names.
+32-4|Hai bean cùng kiểu cần thêm chỉ dẫn để Spring chọn một.~Two beans of one type require a way to choose between them.
+32-5|Thứ tự tiêm danh sách quyết định bộ lọc nào chạy trước.~Injected list order determines which filter runs first.
+33-1|Trong cấu hình lite, lời gọi giữa các hàm tạo bean hoạt động như Java thông thường.~In lite configuration, calls between factories behave like ordinary Java calls.
+33-2|Component scan tìm lớp trong gói gốc và các gói con.~Component scanning searches a package and its descendants.
+33-3|Factory method là hàm tạo hoặc lấy đối tượng cho nơi khác dùng.~A factory method creates or obtains an object for clients.
+33-4|Spring truyền bean vào tham số của hàm tạo bean khác.~Spring can supply a bean to another factory through a parameter.
+33-5|Singleton của Spring thuộc về một nơi quản lý bean, gọi là context.~A Spring singleton belongs to one bean container, called a context.
+34-1|Thread là luồng thực thi độc lập, có thể cùng sửa dữ liệu với luồng khác.~A thread is an independent execution path that may share data with others.
+34-2|Callback hủy là hàm dọn tài nguyên khi đối tượng hết vòng đời.~A destruction callback releases resources at the end of an object’s life.
+34-3|Prototype cấp đối tượng mới mỗi lần bên dùng xin bean.~Prototype scope supplies a fresh object per lookup.
+34-4|ObjectProvider cho phép dịch vụ xin bean vào lúc cần.~ObjectProvider lets a service request a bean on demand.
+34-5|Bộ đệm giữ chữ tạm thời khi chương trình ghép nội dung phiếu.~A buffer holds text while the program assembles a slip.
+35-1|Proxy có thể mở giao dịch trước khi chuyển lời gọi đến dịch vụ.~A proxy can start a transaction before forwarding a call.
+35-3|Checked exception là lỗi Java yêu cầu bắt hoặc khai báo trên chữ ký hàm.~Java requires checked exceptions to be handled or declared.
+35-4|Giao dịch bao quanh cả những lời gọi bên trong dịch vụ.~A transaction can cover calls inside the service.
+35-5|Runnable là tác vụ có thể gọi bằng run mà không cần đối số.~A Runnable is a task invoked through run without arguments.
+36-1|Auto-configuration cho phép Boot bổ sung mặc định khi ứng dụng chưa chọn riêng.~Auto-configuration lets Boot supply defaults when the application provides none.
+36-2|Điều kiện cấu hình giúp Boot quyết định có tạo bean hay không.~A configuration condition lets Boot decide whether to register a bean.
+36-3|JAR đóng gói lớp Java cùng tài nguyên như danh sách lớp cấu hình.~A JAR bundles Java classes and resources such as configuration lists.
+36-4|ApplicationContextRunner mở môi trường Spring nhỏ để thử từng cấu hình.~ApplicationContextRunner creates a small Spring environment for testing configuration.
+36-5|Báo cáo điều kiện giúp người trực hiểu vì sao một tính năng bị tắt.~A condition report explains why a feature is disabled.
+37-1|Annotation là nhãn trên mã Java để thư viện biết quy tắc cần áp dụng.~An annotation marks Java code with a rule for a library to apply.
+37-2|Độ ưu tiên quyết định nguồn nào thắng khi nhiều nơi đặt cùng thuộc tính.~Precedence decides which source wins when several define one property.
+37-3|Profile giúp Spring chọn thành phần phù hợp với môi trường đang chạy.~A profile helps Spring select components for the current environment.
+37-4|Binding chuyển giá trị cấu hình thành thuộc tính của đối tượng Java.~Binding turns settings into properties of a Java object.
+37-5|Tệp theo profile có thể ghi đè một phần cấu hình gốc.~A profile file can override part of the base configuration.
+41-1|Spring chọn mẫu URL cụ thể nhất trong các mẫu cùng khớp.~Spring prefers the most specific matching URL pattern.
+41-2|Đường dẫn là phần sau tên máy chủ, gồm các đoạn ngăn bằng dấu gạch chéo.~The path follows the host and contains slash-separated segments.
+41-3|@GetMapping chỉ định địa chỉ mà hàm sẽ nhận khi khách gọi GET.~@GetMapping assigns a GET address to a method.
+41-4|Path variable truyền số thiết bị từ URL vào hàm tìm kiếm.~A path variable passes the device number from the URL into a lookup.
+41-5|Smoke test kiểm nhanh các đường quan trọng sau khi phát hành.~A smoke test quickly checks critical routes after release.
+42-1|Jackson ghi các trường của đối tượng thực tế thành JSON.~Jackson serializes the actual object’s properties to JSON.
+42-2|DTO là bản dữ liệu chỉ mang các trường bên nhận cần.~A DTO carries only the fields the recipient needs.
+42-3|Record là kiểu Java khai báo gọn các thành phần của một bản dữ liệu.~A Java record declares the components of a data value concisely.
+42-4|Projection là kết quả truy vấn chỉ lấy các cột màn hình cần.~A projection selects just the columns required by a screen.
+42-5|Danh sách cho phép giới hạn các trường khách có quyền sửa.~An allowlist limits which fields a client may edit.
+43-1|Jackson đọc JSON và tạo đối tượng Java từ những giá trị trong thân yêu cầu.~Jackson reads JSON and constructs Java objects from request bodies.
+43-2|Offset cho biết giờ địa phương lệch bao nhiêu so với UTC.~An offset measures how far local time differs from UTC.
+43-3|@RequestBody yêu cầu Spring đọc dữ liệu từ thân HTTP.~@RequestBody tells Spring to read from the HTTP body.
+43-4|Mảng JSON giữ thứ tự các phần tử được ghi vào nó.~A JSON array preserves the order of its elements.
+43-5|Content-Type mô tả dữ liệu gửi đi, còn Accept cho biết bên nhận đọc được gì.~Content-Type describes the input. Accept describes supported responses.
+44-1|Commit phản hồi nghĩa là máy chủ đã gửi phần đầu và không thể thay đổi header nữa.~Committing a response sends its headers and prevents further changes.
+44-2|Trace ID là mã dùng để tìm các dòng nhật ký của cùng yêu cầu.~A trace ID groups log entries from one request.
+44-3|Filter chạy trước và sau khi chuyển yêu cầu tới hàm xử lý.~A filter runs before and after dispatch to the handler.
+44-4|Repository là nơi ứng dụng truy vấn dữ liệu của kho.~A repository is where the application queries inventory.
+44-5|ThreadLocal giữ một giá trị riêng cho mỗi luồng xử lý.~ThreadLocal stores a separate value for each execution thread.
+45-1|HTTP status là mã số cho bên gọi biết kết quả thao tác.~An HTTP status code describes the outcome of an operation.
+45-2|Offset là số dòng bỏ qua trước khi lấy trang cần xem.~An offset counts rows skipped before the requested page.
+45-3|ResponseEntity cho phép chọn mã trạng thái, phần đầu và thân phản hồi.~ResponseEntity lets you choose response status, headers and body.
+45-4|Con trỏ trang lưu khóa của dòng cuối để tìm các dòng tiếp theo.~A page cursor stores the last row’s key to locate subsequent rows.
+45-5|Idempotency giúp việc gửi lại cùng yêu cầu không tạo thêm tác dụng phụ.~Idempotency prevents a retry from repeating side effects.
+51-1|Kiểm lồng cho phép Spring xét cả đối tượng nằm bên trong form.~Cascading validation lets Spring check objects inside a form.
+51-2|UTF-16 dùng một hoặc hai đơn vị để biểu diễn một điểm mã Unicode.~UTF-16 encodes a Unicode code point in one or two units.
+51-3|@Valid đánh dấu nơi cần kiểm dữ liệu theo các ràng buộc đã khai báo.~@Valid marks a value for constraint checking.
+51-4|NULL trong SQL biểu thị giá trị chưa biết hoặc bị thiếu.~SQL NULL represents a missing or unknown value.
+51-5|Ca biên kiểm các giá trị sát điểm chuyển giữa hợp lệ và không hợp lệ.~A boundary case tests values near the transition between valid and invalid.
+52-1|ProblemDetail mô tả một lỗi HTTP bằng mã trạng thái, thông tin và địa chỉ xảy ra lỗi.~ProblemDetail describes an HTTP error with status, detail and occurrence identifier.
+52-2|Exception handler là hàm nhận lỗi và quyết định cách phản hồi.~An exception handler receives a failure and decides how to respond.
+52-3|Controller advice tập trung cách xử lý lỗi cho nhiều endpoint.~Controller advice centralizes error handling across endpoints.
+52-4|HTTP 4xx báo vấn đề với yêu cầu, còn 5xx báo lỗi phía máy chủ.~HTTP 4xx indicates a request problem, while 5xx indicates a server failure.
+52-5|BindingResult chứa danh sách lỗi Spring phát hiện khi đọc form.~BindingResult contains the errors Spring finds while reading a form.
+53-1|@AssertTrue yêu cầu thuộc tính boolean nhận giá trị đúng.~@AssertTrue requires a boolean property to be true.
+53-2|Khoảng nửa mở chứa đầu mút đầu tiên và loại đầu mút cuối.~A half-open interval includes its start and excludes its end.
+53-3|Kiểm liên trường đối chiếu hai giá trị có liên quan trên cùng form.~Cross-field validation compares related values on one form.
+53-4|Hai khoảng giao nhau khi chúng cùng chứa ít nhất một thời điểm.~Two intervals overlap when they share at least one instant.
+53-5|Validator tùy biến kiểm quy tắc riêng của ứng dụng.~A custom validator checks an application-specific rule.
+54-1|Validation group chọn những quy tắc cần chạy cho một thao tác.~A validation group selects rules for an operation.
+54-2|PATCH chỉ thay đổi phần dữ liệu mà khách gửi lên.~PATCH updates only the supplied parts of a resource.
+54-3|Default là nhóm dùng cho ràng buộc không khai báo nhóm riêng.~Default applies to constraints without an explicit group.
+54-4|JSONB là kiểu dữ liệu PostgreSQL cho phép kiểm tra sự có mặt của khóa JSON.~PostgreSQL JSONB supports checking whether a JSON key exists.
+54-5|PUT thay thế tài nguyên, còn PATCH sửa một phần theo hợp đồng của quầy.~Under this desk’s contract, PUT replaces a resource and PATCH edits part of it.
+57-1|MIME là loại nội dung mà máy gửi khai báo cho tệp.~The MIME type is the media type declared by the sender.
+57-2|MultipartFile mang cả nội dung và tên tệp do bên gửi cung cấp.~MultipartFile carries file contents and the sender’s filename.
+57-3|Chữ ký PNG là tám byte đầu giúp nhận diện định dạng trước khi giải mã.~A PNG signature identifies the format from the first eight bytes before decoding.
+57-4|Tham chiếu là mã liên kết ảnh với bản ghi đang sử dụng nó.~A reference links a photo to a record that uses it.
+57-5|Pixel là một điểm ảnh, tổng số điểm ảnh quyết định lượng bộ nhớ cần khi giải mã.~A pixel is one point in an image. Pixel count affects decoding memory.
+61-1|Spring Data suy ra điều kiện tìm từ tên phương thức repository.~Spring Data derives lookup conditions from repository method names.
+61-2|Version là số phiên bản bản ghi mà Spring có thể dùng để nhận ra dữ liệu mới.~A version field can help Spring detect a new record.
+61-3|Derived query là truy vấn Spring tạo từ tên hàm và thuộc tính entity.~A derived query comes from a method name and entity properties.
+61-4|Khóa chính phân biệt từng dòng, còn UNIQUE ngăn các giá trị trùng nhau.~A primary key identifies rows. UNIQUE prevents duplicate values.
+61-5|Khóa ngoại buộc mã thiết bị trên phiếu phải tồn tại trong bảng thiết bị.~A foreign key requires a loan’s device ID to exist in inventory.
+62-1|Detach là thao tác tách đối tượng khỏi vùng Hibernate theo dõi.~Detaching removes an object from Hibernate’s management.
+62-2|Flush gửi các thay đổi đang chờ xuống cơ sở dữ liệu.~A flush sends pending changes to the database.
+62-3|Dirty checking giúp Hibernate phát hiện thay đổi trên đối tượng đang quản lý.~Dirty checking detects changes to managed objects.
+62-4|Bulk update sửa nhiều dòng bằng một lệnh SQL.~A bulk update changes multiple rows with one SQL statement.
+62-5|Cache là bản sao giữ tạm để tránh đọc lại dữ liệu mỗi lần.~A cache keeps a temporary copy to avoid repeated reads.
+63-1|N+1 là tình huống một câu lấy danh sách kéo theo nhiều câu lấy dữ liệu liên quan.~N+1 occurs when a list query triggers separate lookups for related data.
+63-2|Cache cấp một cho phép dùng lại đối tượng đã tải trong cùng phiên quản lý.~The first-level cache reuses loaded objects within one persistence context.
+63-3|Fetch join yêu cầu Hibernate tải cả dữ liệu liên quan trong cùng truy vấn.~A fetch join requests related data in the same query.
+63-4|LEFT JOIN giữ dòng bên trái ngay cả khi thiếu dòng tương ứng bên phải.~LEFT JOIN preserves left-side rows without matching right-side rows.
+63-5|NOT EXISTS kiểm xem có dòng nào thỏa điều kiện hay không và chỉ nhận trường hợp không có.~NOT EXISTS succeeds when no row matches a condition.
+64-1|JPQL dùng tên thuộc tính Java để mô tả điều kiện truy vấn.~JPQL describes query conditions using Java property names.
+64-2|Slice trả một phần danh sách và cho biết còn trang sau hay không.~A Slice reports a portion of the list and whether another page exists.
+64-3|Pageable mang số trang, kích thước và cách sắp xếp vào truy vấn.~Pageable supplies page number, size and ordering to a query.
+64-4|HAVING lọc theo kết quả tổng hợp của cả nhóm.~HAVING filters groups based on aggregate results.
+64-5|Chỉ mục riêng phần chỉ lưu khóa của các dòng thỏa điều kiện.~A partial index stores keys only for rows satisfying its predicate.
+65-1|Commit là bước xác nhận các thay đổi của giao dịch.~Commit makes the changes in a transaction permanent.
+65-2|Một giao dịch cho cả kiện cho phép hoàn tác tất cả các dòng khi một dòng lỗi.~A shipment-wide transaction can undo every row when one fails.
+65-3|Rollback là bước hoàn tác các thao tác trong giao dịch hiện tại.~Rollback undoes the operations in the current transaction.
+65-4|UPDATE có điều kiện kiểm tra trạng thái ngay lúc ghi.~A conditional UPDATE checks state at write time.
+65-5|Chỉ mục duy nhất ngăn hai dòng cùng mang một khóa trong phạm vi được lập chỉ mục.~A unique index prevents duplicate keys among indexed rows.

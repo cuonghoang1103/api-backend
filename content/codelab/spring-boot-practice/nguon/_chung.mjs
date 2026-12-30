@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { teach } from './_day.mjs';
 import { strict as assert } from 'node:assert';
 import { CAN_GHI, deJava, pre, esc } from '../../pro192-practice/nguon/_chung.mjs';
 import { hai, lap, cap } from '../../java-core-practice/nguon/_chung.mjs';
@@ -182,6 +183,6 @@ export function lesson(url,ds) {
   const name=item.title.split('|||')[1].replace(' — ',' ');
   const ten=key.startsWith('m') ? section+'.'+(section===3?9:section===4?7:section===5?6:7)+' '+name.replace('🛠 ','') : name;
   const topic=item.title.split('|||')[0].replace(/^\d+\.\d+ — /,'');
-  const de=ds.map((s,i)=>build(key,topic,s,i));
+  const de=ds.map((s,i)=>teach(build(key,topic,s,i),s,key,i,slug,answers['sb-'+key+'-'+(i+1)]));
   return {slug,ten,khoa:'spring-boot',ngonNgu:'java',de};
 }

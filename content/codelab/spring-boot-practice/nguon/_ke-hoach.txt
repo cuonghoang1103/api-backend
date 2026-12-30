@@ -1,0 +1,10 @@
+Sort
+  Sort Key: id DESC
+  ->  Seq Scan on loan
+        Filter: ((NOT returned) AND (member = 'U1'::text))
+Sort
+  Sort Key: id DESC
+  ->  Seq Scan on loan
+        Filter: ((NOT returned) AND (member = 'U1'::text))
+Index Only Scan using active_member on loan
+  Index Cond: (member = 'U1'::text)

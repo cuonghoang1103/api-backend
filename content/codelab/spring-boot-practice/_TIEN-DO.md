@@ -1,3 +1,19 @@
+## Vòng 2
+
+Đã viết lại 123 đề song ngữ. `node content/codelab/spring-boot-practice/nguon/_kiem.mjs` thoát 0. Java đạt 164 ca, PostgreSQL 14.19 đạt 66 kiểm, Maven đạt 86 test. Backend qua TypeScript, frontend thiếu Next.js. Chưa chạy PGlite.
+
+`node content/codelab/spring-boot-practice/nguon/_chu.mjs` đối chiếu 519c20b51. Giữ đáp án và ca chấm. Dự án ảnh thêm hai test. Có 738 gợi ý riêng biệt. Dò câu nguyên văn từ 22 ký tự ngoài khối mã, không phát hiện câu trùng giữa các đề.
+
+| Bài | Trước | Sau |
+|---|---|---|
+| 3.4 | In A rồi B | Hai luồng cùng đọc AB khi A tạm dừng |
+| 3.6 | Nhớ tên tệp | Tìm lớp thiếu trong JAR |
+| 4.2 | MIC | Tách USB MIC khỏi mã tủ |
+| 5.7 | Kiểm chữ ký | Ảnh cụt trả 415 khi full=true |
+| 6.4 | Kiểm chỉ mục | So ba kế hoạch EXPLAIN |
+
+## Vòng 1
+
 # Spring Boot · Quầy mượn thiết bị
 
 Bản DRAFT cho 31 bài học, gồm 23 bài thường, 4 lab và 4 mốc dự án. Mỗi bài thường có 5 đề, mỗi lab và mốc có một dự án. Tổng 123 đề song ngữ. Bỏ qua quiz và phần Java hiện đại của Chương 1–2. Bài 3.0 và 5.7 có trong bộ này.

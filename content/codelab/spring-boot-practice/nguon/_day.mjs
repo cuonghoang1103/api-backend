@@ -1,0 +1,127 @@
+import fs from 'node:fs';
+import { strict as assert } from 'node:assert';
+import { esc, pre } from '../../pro192-practice/nguon/_chung.mjs';
+import { hai, lap } from '../../java-core-practice/nguon/_chung.mjs';
+
+const samples=JSON.parse(fs.readFileSync(new URL('_mau-sql.json',import.meta.url)));
+const concepts=new Map(fs.readFileSync(new URL('_khai-niem.txt',import.meta.url),'utf8').trim().split('\n').map(line=>{
+  const [key,text]=line.split('|');
+  return [key,hai(text)];
+}));
+const reasoning=new Map(fs.readFileSync(new URL('_lap-luan.txt',import.meta.url),'utf8').trim().split('\n').map(line=>{
+  const [key,text]=line.split('|');
+  return [key,hai(text)];
+}));
+const notes = new Map();
+for (const n of [3,4,5,6]) {
+  const file = new URL('_huong-dan-'+n+'.txt',import.meta.url);
+  if (!fs.existsSync(file)) continue;
+  for (const line of fs.readFileSync(file,'utf8').trim().split('\n')) {
+    const [id,...fields]=line.split('|');
+    assert.ok(!notes.has(id),id);
+    assert.equal(fields.length,id.includes('-') ? 5 : 1,id);
+    notes.set(id,fields.map(hai));
+  }
+}
+const p = s => '<p>'+esc(s)+'</p>';
+const h = s => '<h4>'+s+'</h4>';
+const pieces = text => text.split(/(?<=[.?!]) (?=[A-ZÀ-Ỹ0-9@])/u);
+export function teach(ex,s,key,i,slug,proof) {
+  const tag=key+'-'+(i+1);
+  assert.ok(notes.has(tag),tag);
+  const concept=concepts.get(tag)??notes.get(key)[0];
+  const [scene,question,guide,near,trace]=notes.get(tag);
+  const manual=s.type==='manual';
+  const java=s.type==='java';
+  const choice=s.type==='choice';
+  const sql=s.type==='sql-pg';
+  const old=ex.moTa;
+  const story=hai(s.story);
+  const walk=s.walk.map(hai);
+  const trap=hai(s.trap), alt=hai(s.alt);
+  const request=hai(s.ask);
+  const req=lap(l=>pieces(request[l]).map(esc));
+  const first=ex.viDu?.[0];
+  const sample=first?.output;
+  const prompt=lap(l=>{
+    const vi=l==='vi';
+    const link='<a href="/courses/spring-boot/learn?lessonSlug='+slug+'">'+(vi?'Xem bài học':'Open lesson')+'</a>';
+    const intro=p(scene[l])+(['35-2','37-5','42-5','46-1','54-5','55-1','66-1'].includes(tag)?p(story[l]):'')+'<p>'+esc(concept[l])+' '+link+'</p>';
+
+
+    if(tag==='34-1')req[l].push(vi?'Nếu hai luồng cùng in, bạn có thể đảm bảo kết quả như lần chạy tuần tự không? Giải thích bằng một cách xen kẽ thao tác.':'Can two simultaneous prints guarantee the sequential result? Explain using one possible interleaving.');
+    if(tag==='42-2')req[l].push(vi?'Tự thử trên giấy với tên USB MIC. Hãy đề xuất cách truyền tên nhiều từ mà vẫn giữ kín mã tủ.':'Trace USB MIC on paper. Propose a way to send multiword names without exposing the locker.');
+    if(tag==='36-3')req[l].push(vi?'Giả sử tệp có đúng tên nhưng thiếu lab.Desk. Bạn kiểm gì trong JAR trước khi sửa điều kiện trên bean?':'Suppose the filename is correct but lab.Desk is missing. What would you inspect in the JAR before changing the bean condition?');
+    if(tag==='64-5')req[l].push(vi?'Đọc ba kế hoạch bên dưới. Hãy giải thích vì sao chỉ mục có thể đúng mà PostgreSQL vẫn quét bảng.':'Compare the three plans below. Explain why PostgreSQL may scan the table even with the correct index.');
+    const file=java?' · Task.java → Task.solve':sql?' · query.sql':choice?' · '+(vi?'Chọn một đáp án':'Pick one answer'):' · Desk.java';
+    const task=h((vi?'Việc của bạn':'Your task')+file)+'<ul>'+req[l].map(t=>'<li>'+t+'</li>').join('')+'</ul>';
+    let material='';
+    if (choice) material=pre(s.code)+h(vi?'Trường hợp đối chiếu':'Comparison case')+pre(first.input+'\n'+first.output)+p(trace[l]);
+    if (java) {
+      const input=s.inputs[0],output=proof?.ra[0]??'';
+      material=p(hai(s.scope)[l])+(proof?.observed?pre(proof.observed):'')+
+        h(vi?'Thử với dữ liệu này':'Try this input')+pre(input)+pre(output)+p(trace[l]);
+    }
+    if (sql) {
+      const result=samples[tag];
+      const example=ex.tests.kiem[0].thu??ex.tests.kiem[0].kiemTra??s.db;
+      const value=result.includes('|||')?result.split('|||')[vi?1:0]:result;
+      material=pre(s.db)+h(vi?'Kết quả trên dữ liệu mẫu':'Sample result')+
+        (example===s.db?'':pre(example))+pre(value)+p(trace[l]);
+      ex.viDu=[{input:example,output:result,explanation:trace}];
+    }
+    if (manual) {
+      const files=Object.keys(ex.khoiDau);
+      const map=files.map(f=>{
+        const base=f.split('/').at(-1);
+        const role={
+          'pom.xml':'Maven · JDK 21 · Spring Boot 4.1.2 · JUnit',
+          'App.java':vi?'Điểm khởi động của Spring Boot trong gói lab':'Spring Boot entry point in the lab package',
+          'application.properties':'127.0.0.1:8090 · desk.days=14',
+          'DeskTest.java':guide[l],
+          'Desk.java':near[l]
+        }[base];
+        return '<li><code>'+f+'</code> '+esc(role)+'</li>';
+      });
+      map.sort((a,b)=>Number(b.includes('DeskTest'))-Number(a.includes('DeskTest'))||Number(b.includes('Desk.java'))-Number(a.includes('Desk.java')));
+      const verdict=ex.dauRa[l].split(vi?' So kết quả':' Compare the results')[0];
+      const observed=old[l].slice(old[l].indexOf(vi?'<h4>Bản đầu':'<h4>Starter'));
+      const instructions=vi?'IntelliJ hoặc VS Code · Mở thư mục chứa pom.xml · Chạy mvn test trước và sau khi sửa Desk.java · Giữ nguyên DeskTest.java':'IntelliJ or VS Code · Open the folder containing pom.xml · Run mvn test before and after editing Desk.java · Leave DeskTest.java intact';
+      const failed=verdict.split('.')[0];
+      const firstTest=failed.match(/(?:trượt |Initially )(\w+)/)?.[1];
+      const read=vi?'DeskTest.'+firstTest+' · Dòng đỏ đầu tiên cần tìm tên phép kiểm, expected (kỳ vọng) và actual (thực tế) hoặc Caused by (nguyên nhân) nếu Spring dừng sớm':'DeskTest.'+firstTest+' · On the first red line look for the test name and expected versus actual, or Caused by if startup fails';
+      material=h(vi?'Tự hỏi trước khi chạy':'Predict before running')+p(question[l])+h(vi?'Mở tệp theo thứ tự này':'Where to start')+'<ol>'+map.join('')+'</ol>'+p(instructions)+p(read)+p(ex.tieuDe[l]+' · '+verdict.replace('. ',' → '))+
+        (old[l].includes('H2 2.3.232')?p(vi?'H2 2.3.232 trong bộ nhớ · SQL do Hibernate tạo cho H2':'H2 2.3.232 in memory · Hibernate SQL for H2'):'')+
+        observed+p(trace[l])+p(vi?'Kiểm bài · Dán log hoặc ảnh chụp, rồi gửi trợ giảng qua chat kèm tên '+ex.tieuDe.vi:'Check panel · Paste a log or screenshot, then send it to the tutor in chat with the title '+ex.tieuDe.en);
+    }
+    if(tag==='64-5'){
+      const plans=fs.readFileSync(new URL('_ke-hoach.txt',import.meta.url),'utf8');
+      material+=h(vi?'PostgreSQL 14.19 · Trước chỉ mục, sau chỉ mục, sau khi thêm 10.001 dòng':'PostgreSQL 14.19 · Before indexing, after indexing, after 10,001 more rows')+pre(plans);
+    }
+    return intro+task+material;
+  });
+  const explanation=lap(l=>{
+    const vi=l==='vi';
+    const work=vi?'Đi làm gặp ở đâu':'On the job';
+    const evidence=java && proof?.wrongInput ? pre(s.wrong[0]+' → '+s.wrong[1])+pre(proof.wrongInput+'\n'+proof.wrongOutput.trimEnd()+' → '+proof.expected.trimEnd()):'';
+    const program=java?pre(s.body):sql?pre(s.query):manual?pre(sample):'';
+    const extension={
+      '34-1':vi?'Ví dụ, A nối chữ rồi tạm dừng trước khi chuyển sang String. B nối tiếp và đọc AB. Khi A tiếp tục, cả hai đều có thể nhận AB. Nếu A đọc trước khi B nối thì A nhận A. Phép thử tuần tự không đủ để chứng minh an toàn.':'For example, A appends and pauses before converting to String. B appends and reads AB. When A resumes, both can receive AB. If A reads before B appends, A gets A. Sequential testing cannot prove safety.',
+      '36-3':vi?'Một tệp đúng tên nhưng thiếu lab.Desk khiến Boot không có ứng viên này để xét. Kiểm nội dung tệp trong JAR trước khi sửa điều kiện tạo chuông. Một phép thử đăng ký trực tiếp có thể xanh trong khi JAR vẫn thiếu danh sách.':'A correctly named file missing lab.Desk leaves Boot without that candidate. Inspect the packaged list before changing the bell condition. Direct registration can pass even when the JAR lacks the list.',
+      '42-2':vi?'Nếu tên có khoảng trắng, hãy nhận đối tượng có trường label riêng. Với tên USB MIC, bản công khai cần id 7, label usb mic và số lượt 3. Ánh xạ từng trường sang View để B1 không lọt ra ngoài.':'For names with spaces, accept an object with a separate label field. USB MIC should yield ID 7, label usb mic and count 3. Map fields explicitly into View to keep B1 private.',
+      '64-5':vi?'Hai kế hoạch đầu đều ghi Seq Scan rồi Sort. Bốn dòng quá ít để việc đọc chỉ mục có lợi rõ rệt. Sau khi thêm 10.001 phiếu của người khác và cập nhật thống kê bằng ANALYZE, PostgreSQL chọn Index Only Scan. Điều kiện member thu hẹp vùng đọc, còn thứ tự id trong chỉ mục giúp bỏ bước Sort.':'The first two plans use Seq Scan and Sort. Four rows offer little benefit from an index. After adding 10,001 loans for other borrowers and refreshing statistics with ANALYZE, PostgreSQL chooses Index Only Scan. The member condition narrows the scan, and indexed ID order removes the Sort step.'
+    }[tag];
+    const firstStep=reasoning.get(tag)?.[l]??walk[0][l];
+    return h(vi?'Cách nghĩ':'How to reason')+p(firstStep)+p(walk[1][l])+program+p(trace[l])+(extension?p(extension):'')+h(vi?'Khi nào sai':'Where it goes wrong')+p(trap[l])+evidence+
+      h(vi?'Cách khác':'Another approach')+p(alt[l])+h(work)+p(story[l]);
+  });
+  ex.moTa=prompt;
+  ex.yeuCau=[];
+  ex.goiY=[question,guide,near];
+  ex.loiHayGap=[trap,lap(l=>question[l]+' '+guide[l])];
+  ex.giaiThich=explanation;
+  if(choice)ex.tests.cauHoi[0].giaiThich=explanation.en+'|||'+explanation.vi;
+  if(first)first.explanation=trace;
+  if(java)ex.dauVao=lap(l=>pieces(request[l])[0]);
+  return ex;
+}

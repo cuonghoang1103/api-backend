@@ -141,7 +141,8 @@ project('57',j`
 @RestController
 class Desk {
     @PostMapping("/photo")
-    ResponseEntity<String> upload(@RequestParam("file") org.springframework.web.multipart.MultipartFile file)
+    ResponseEntity<String> upload(@RequestParam("file") org.springframework.web.multipart.MultipartFile file,
+            @RequestParam(defaultValue="false") boolean full)
             throws java.io.IOException {
         if (file.isEmpty()) return ResponseEntity.badRequest().build();
         if (file.getSize() > 1024) return ResponseEntity.status(413).build();
@@ -150,10 +151,20 @@ class Desk {
             byte[] png = {(byte)137,80,78,71,13,10,26,10};
             if (!Arrays.equals(prefix, png)) return ResponseEntity.status(415).build();
         }
+        if (full) {
+            try (var stream = file.getInputStream()) {
+                var image = javax.imageio.ImageIO.read(stream);
+                if (image == null) return ResponseEntity.status(415).build();
+            } catch (javax.imageio.IIOException damaged) {
+                return ResponseEntity.status(415).build();
+            }
+            return ResponseEntity.ok("decoded");
+        }
         return ResponseEntity.ok("png-header");
     }
 }
-`,[['!Arrays.equals(prefix, png)','!"image/png".equals(file.getContentType())']],j`
+`,[['!Arrays.equals(prefix, png)','!"image/png".equals(file.getContentType())'],
+    ['if (full) {','if (false) {']],j`
     ResultActions send(byte[] bytes, String type) throws Exception {
         var file = new MockMultipartFile("file", "probe.png", type, bytes);
         return log(mvc(new Desk()).perform(multipart("/photo").file(file)));
@@ -168,4 +179,18 @@ class Desk {
     @Test void oversized() throws Exception {
         send(new byte[1025], "image/png").andExpect(status().is(413));
     }
-`,'forged signature');
+    @Test void truncated() throws Exception {
+        var file = new MockMultipartFile("file", "cut.png", "image/png",
+            new byte[]{(byte)137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82});
+        log(mvc(new Desk()).perform(multipart("/photo").file(file).param("full","true")))
+            .andExpect(status().isUnsupportedMediaType());
+    }
+    @Test void complete() throws Exception {
+        var bytes = new java.io.ByteArrayOutputStream();
+        var image = new java.awt.image.BufferedImage(1,1,java.awt.image.BufferedImage.TYPE_INT_RGB);
+        javax.imageio.ImageIO.write(image, "png", bytes);
+        var file = new MockMultipartFile("file", "ok.png", "image/png", bytes.toByteArray());
+        log(mvc(new Desk()).perform(multipart("/photo").file(file).param("full","true")))
+            .andExpect(status().isOk()).andExpect(content().string("decoded"));
+    }
+`,'forged signature truncated complete');

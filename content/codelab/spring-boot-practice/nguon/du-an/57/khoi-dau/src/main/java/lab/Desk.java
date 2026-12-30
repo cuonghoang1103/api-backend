@@ -17,7 +17,8 @@ import jakarta.validation.constraints.*;
 @RestController
 class Desk {
     @PostMapping("/photo")
-    ResponseEntity<String> upload(@RequestParam("file") org.springframework.web.multipart.MultipartFile file)
+    ResponseEntity<String> upload(@RequestParam("file") org.springframework.web.multipart.MultipartFile file,
+            @RequestParam(defaultValue="false") boolean full)
             throws java.io.IOException {
         if (file.isEmpty()) return ResponseEntity.badRequest().build();
         if (file.getSize() > 1024) return ResponseEntity.status(413).build();
@@ -25,6 +26,15 @@ class Desk {
             byte[] prefix = stream.readNBytes(8);
             byte[] png = {(byte)137,80,78,71,13,10,26,10};
             if (!"image/png".equals(file.getContentType())) return ResponseEntity.status(415).build();
+        }
+        if (false) {
+            try (var stream = file.getInputStream()) {
+                var image = javax.imageio.ImageIO.read(stream);
+                if (image == null) return ResponseEntity.status(415).build();
+            } catch (javax.imageio.IIOException damaged) {
+                return ResponseEntity.status(415).build();
+            }
+            return ResponseEntity.ok("decoded");
         }
         return ResponseEntity.ok("png-header");
     }

@@ -48,10 +48,24 @@ try {
   ok(run('initdb',['-D',data,'--locale=C','--encoding=UTF8','--auth=trust']));
   ctl('-l',path.join(work,'server.log'),'-o',"-c listen_addresses='' -k "+work,'start');
   console.log('SQL',ok(run('postgres',['-V'])).trim());
+  const {db}=await import('./_db.mjs');
+  const {default:lesson}=await import('./sb-6-4-jpql-query.mjs');
+  const index=lesson.de[4].loiGiai['query.sql'];
+  const explain="EXPLAIN (COSTS OFF) SELECT id FROM loan WHERE member='U1' AND NOT returned ORDER BY id DESC;";
+  const sql=['BEGIN;',db,'ANALYZE loan;',explain,index,'ANALYZE loan;',explain,
+    "INSERT INTO loan SELECT n,1,'U'||n,1,false FROM generate_series(100,10100) n;",
+    'ANALYZE loan;',explain,'ROLLBACK;'].join('\n');
+  const result=ok(run('psql',['-X','-qAt','-h',work,'-d','postgres','-v','ON_ERROR_STOP=1'],sql));
+  console.log(result);
+  if(process.argv.includes('--plan')) {
+    fs.writeFileSync(new URL('_ke-hoach.txt',import.meta.url),result);
+  } else {
   const worker=new Worker(new URL(import.meta.url),{workerData:work,argv:process.argv.slice(2)});
   const status=await new Promise((resolve,reject)=>worker.once('error',reject).once('exit',resolve));
   assert.equal(status,0);
   }
+  }
+  if(!process.argv.includes('--plan')){
   globalThis.localPostgres=pg;
   const hook=registerHooks({load(url,ctx,next){
     const loaded=next(url,ctx);
@@ -80,6 +94,7 @@ try {
     }
     console.log('SQL kiểm lại',checked);
   } finally { hook.deregister(); }
+  }
 } finally {
   if(isMainThread){
   if(fs.existsSync(path.join(data,'postmaster.pid'))) ctl('-m','fast','stop');

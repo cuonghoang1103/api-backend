@@ -1,0 +1,130 @@
+=== 144-1
+[vi]
+Phiếu đã nằm trong kho, còn ý định "phải gửi thông báo" thì chỉ nằm trong RAM của tiến trình vừa chết. Bật lại, không ai nhớ. Vậy hãy viết ý định đó xuống *cùng chỗ, cùng lúc* với phiếu: **ghi outbox**, một dòng trong bảng, trong cùng giao dịch.
+
+Cùng giao dịch là điểm mấu chốt. Commit thì có cả phiếu lẫn việc cần gửi. Rollback thì mất cả hai (trường hợp đối chiếu ra 0 dòng). Không có trạng thái nửa vời.
+
+- **Tạo thread**: thread cũng chết theo tiến trình.
+- **Ghi console**: người đọc được, máy khởi động lại thì không đọc lại log để gửi.
+- **Đợi một giây**: chỉ dời thời điểm xui.
+
+Vì sao không gửi luôn trong giao dịch? Vì cơ sở dữ liệu và máy chủ tin nhắn không chung một nút "chốt". Gửi trước thì có thể rollback sau; lưu trước thì có thể chết trước khi gửi. Outbox biến bài toán hai nơi thành một nơi, rồi để một tác vụ khác đọc bảng và gửi dần.
+
+[en]
+The loan is safely stored, but the intention "a notification must go out" lived only in the memory of the process that just died. After a restart nobody remembers. So write that intention down in the *same place at the same time* as the loan: **insert an outbox row**, in the same transaction.
+
+The same transaction is the crux. Commit, and you have both the loan and the job. Roll back, and both are gone (the comparison case shows 0 rows). There is no halfway state.
+
+- **Start thread**: the thread dies with the process.
+- **Print to console**: a human can read it, but a restarted program does not re-read its log to send things.
+- **Wait a second** only moves the unlucky moment.
+
+Why not send inside the transaction? Because the database and the message broker do not share one "commit" button. Send first and you may roll back; save first and you may die before sending. The outbox turns a two-place problem into a one-place problem and leaves another task to read the table and send at its own pace.
+
+=== 144-2
+[vi]
+Hai yêu cầu cùng lúc: *không trùng* và *giữ thứ tự nhận*. `Set` nói "không trùng". Chữ `Linked` nói "nhớ thứ tự thêm vào". Ghép lại thành `LinkedHashSet`, và bài xong trong một dòng.
+
+Bản đầu dùng `ArrayList`, giữ thứ tự nhưng giữ luôn bản trùng: `A B A` in `A,B,A`.
+[code]
+**Chạy tay** `B C C A`: thêm B, thêm C, C đã có nên bỏ qua, thêm A. In `B,C,A`.
+
+**Chọn nhầm loại Set**
+- `TreeSet` tự sắp theo bảng chữ cái: `C B A` thành `A,B,C`. Ca `A B A` không lộ, vì A, B vốn đã đúng thứ tự.
+- `HashSet` nguy hiểm hơn: không hứa thứ tự nào cả, nhưng với vài chữ cái đơn thì *tình cờ* ra thứ tự đẹp. Test xanh trên máy bạn không chứng minh được gì.
+
+**Đem ý này ra thật:** hàng đợi tin có thể giao một tin hai lần, và người nhận phải chịu được. `Set` trong RAM quên sạch khi khởi động lại, nên người ta dùng một bảng có khoá duy nhất trên mã sự kiện, chèn mã đó *trong cùng giao dịch* với việc xử lý. Chèn trùng thì bỏ qua cả việc. Nhờ vậy gửi lại bao nhiêu lần cũng ra một kết quả, đó là idempotency.
+
+[en]
+Two demands at once: *no duplicates* and *arrival order kept*. `Set` says "no duplicates". `Linked` says "remember insertion order". Together they are `LinkedHashSet`, and the exercise is one line.
+
+The starter uses `ArrayList`, which keeps order and also keeps the repeats: `A B A` prints `A,B,A`.
+[code]
+**Trace** `B C C A`: add B, add C, C is already there so skip it, add A. Print `B,C,A`.
+
+**Picking the wrong Set**
+- `TreeSet` sorts alphabetically: `C B A` becomes `A,B,C`. The input `A B A` hides it, since A and B are already in order.
+- `HashSet` is more dangerous: it promises no order, but with a few single letters it *happens* to look tidy. A green test on your machine proves nothing.
+
+**Taking the idea to production:** a message queue may deliver one message twice, and the receiver must cope. An in-memory `Set` forgets everything on restart, so people use a table with a unique key on the event ID and insert that ID *in the same transaction* as the work. A duplicate insert means skip the work. However many times the message is resent, the outcome is the same; that is idempotency.
+
+=== 144-3
+[vi]
+Tua lại: tin *đã bay đi*, tiến trình chết, dòng trong bảng vẫn ghi "đang chờ". Bật lại, máy quét nhìn bảng, thấy đang chờ, gửi lần nữa. Người nhận có hai bản: **nhận trùng**.
+
+- **Mất phiếu**, **Đổi tên**, **Hủy giao dịch**: phiếu đã commit từ trước, việc gửi lại không đụng tới nó.
+
+Vậy đánh dấu *trước* rồi mới gửi thì hết trùng? Hết thật, nhưng đổi lấy thứ tệ hơn: đánh dấu xong rồi chết thì tin *mất hẳn*, mà bảng lại ghi là đã gửi. Giữa trùng và mất, người ta chọn trùng, vì trùng thì chữa được.
+
+Tên gọi của lựa chọn này là "giao ít nhất một lần" (at-least-once). Nó luôn đi kèm một nghĩa vụ cho bên nhận: kiểm mã sự kiện, đã xử lý thì bỏ qua.
+
+Phỏng vấn hay gài: "làm sao để giao *đúng một lần*?". Câu trả lời tốt là: qua mạng thì không bảo đảm được; ta giao ít nhất một lần và làm cho việc xử lý lặp lại trở nên vô hại.
+
+[en]
+Rewind: the message *has gone out*, the process dies, the row still says "pending". On restart the scanner looks at the table, sees pending, and sends again. The receiver has two copies: **duplicate delivery**.
+
+- **Lost loan**, **Renamed item**, **Rollback**: the loan was committed long before, and resending does not touch it.
+
+So mark it *first* and then send? Duplicates do disappear, in exchange for something worse: mark, die, and the message is *lost for good* while the table claims it was sent. Between duplicate and lost, people choose duplicate, because that can be repaired.
+
+The name for this choice is at-least-once delivery. It always comes with a duty for the receiver: check the event ID and skip what was already handled.
+
+A favourite interview trap is "how do you deliver *exactly once*?" A good answer: across a network you cannot guarantee it; you deliver at least once and make repeated processing harmless.
+
+=== 144-4
+[vi]
+`P` là pending, đang chờ. `S` là sent, đã gửi. Máy trực hỏi "còn bao nhiêu việc?", nên chỉ đếm `P`.
+
+Bản đầu lọc `S`, tức trả lời ngược: đã xong bao nhiêu. Với `P S P` nó in 1, còn đáp án là 2.
+[code]
+**Chạy tay** `S S`: không dòng nào là P, `count()` cho 0. Bảng trống việc là tin tốt, không cần xử lý riêng.
+
+**Đếm tất cả** thì `P S P` ra 3 và con số chỉ tăng chứ không bao giờ giảm, vì dòng đã gửi vẫn nằm lại trong bảng. Với toàn `P` thì cách này *vẫn đúng*, nên dữ liệu thử phải trộn cả hai loại.
+
+**Con số này dùng để làm gì?** Nó là nhiệt kế của outbox. Bình thường nó dao động quanh 0. Tăng đều có nghĩa phần gửi đã chết hoặc chậm hơn tốc độ tạo việc. Nên báo động theo *tuổi* của dòng chờ lâu nhất hơn là theo số lượng: 500 dòng mới tạo trong một giây là bình thường, một dòng nằm đó hai tiếng thì không.
+
+Trong PostgreSQL, bảng này phình dần toàn dòng `S`. Một chỉ mục riêng phần `CREATE INDEX ... WHERE status = 'P'` nhỏ và nhanh, vì chỉ chứa phần cần tìm. Dòng đã gửi thì dọn định kỳ.
+
+[en]
+`P` is pending, `S` is sent. The person on call asks "how much is left?", so count only `P`.
+
+The starter filters `S` and answers the opposite question, how much is done. For `P S P` it prints 1 where the answer is 2.
+[code]
+**Trace** `S S`: no row is P and `count()` gives 0. An empty backlog is good news and needs no special case.
+
+**Counting everything** gives 3 for `P S P`, and the number only ever grows, because sent rows stay in the table. On input made purely of `P` this version *is still right*, so test data must mix the two kinds.
+
+**What is the number for?** It is the outbox's thermometer. Normally it hovers around 0. A steady climb means the sender has died or is slower than work arrives. Alert on the *age* of the oldest waiting row rather than on the count: 500 rows created within a second is normal, one row sitting for two hours is not.
+
+In PostgreSQL this table slowly fills with `S` rows. A partial index, `CREATE INDEX ... WHERE status = 'P'`, stays small and fast because it holds only what you search for. Clean out the sent rows on a schedule.
+
+=== 144-5
+[vi]
+Hai tiến trình cùng *nhìn* dòng 7 và cùng thấy `P`. Nhìn thì bao nhiêu người cũng nhìn được. Cần một hành động mà chỉ một người làm được:
+
+`UPDATE outbox SET status = 'RUNNING' WHERE id = 7 AND status = 'P'`
+
+Cơ sở dữ liệu cho hai câu lệnh này lần lượt chạy trên cùng dòng. Người đầu sửa được 1 dòng, người sau thấy trạng thái không còn là `P` nên sửa 0 dòng và bỏ qua. Đó là **UPDATE có điều kiện**.
+
+- **Đọc hai lần**: cả hai cùng đọc hai lần, vẫn cùng thấy `P`.
+- **Đổi thứ tự**: ít đụng hơn chứ không hết.
+- **Tăng số máy**: thêm người tranh.
+
+Phần người ta hay quên là `AND status = 'P'`. Không có nó thì cả hai đều sửa được, đều nhận số 1. Phần thứ hai hay quên: máy giành được dòng rồi chết thì `RUNNING` kẹt lại mãi. Hãy ghi kèm giờ nhận, quá vài phút thì cho người khác nhận lại.
+
+PostgreSQL còn cách khác là `SELECT ... FOR UPDATE SKIP LOCKED`: mỗi máy lấy những dòng chưa ai khoá.
+
+[en]
+Two processes *look at* row 7 and both see `P`. Any number of people can look. You need an action only one can perform:
+
+`UPDATE outbox SET status = 'RUNNING' WHERE id = 7 AND status = 'P'`
+
+The database runs the two statements on that row one after the other. The first changes 1 row; the second finds the status is no longer `P`, changes 0 rows and moves on. This is claiming a row by **conditional update**.
+
+- **Read twice**: both read twice and both still see `P`.
+- **Reorder** makes collisions rarer without ending them.
+- **Add workers** adds competitors.
+
+The part people forget is `AND status = 'P'`. Without it both updates succeed and both get 1. The second forgotten part: if the winner crashes, `RUNNING` is stuck forever. Store the claim time as well and let others reclaim the row after a few minutes.
+
+PostgreSQL offers another way, `SELECT ... FOR UPDATE SKIP LOCKED`: each worker takes the rows nobody else has locked.

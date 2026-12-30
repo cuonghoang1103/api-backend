@@ -1,0 +1,118 @@
+=== 148-1
+[vi]
+Bạn muốn *nhìn thấy* bức thư nhưng không muốn ai ngoài nhóm nhận được. **SMTP giả** làm đúng việc đó: nó nói chuyện với ứng dụng như máy chủ thư thật, nhận thư, rồi giữ lại để bạn mở xem trên trình duyệt. Mailpit là một công cụ như vậy.
+
+- **SMTP thật**: chỉ cần dữ liệu thử còn sót địa chỉ của một người mượn là thư bay tới họ. Đã gửi thì không thu lại được.
+- **Hộp thư cá nhân**: thư vẫn ra ngoài Internet, và mỗi bạn trong nhóm lại phải sửa cấu hình riêng.
+- **Danh sách lớp**: cả lớp nhận thư thử, không ai vui.
+
+Trong Spring, đặt ở `application-local.properties`: `spring.mail.host=localhost` cùng cổng của máy chủ giả. Mã gửi thư giữ nguyên, chỉ cấu hình khác nhau theo profile.
+
+Dùng mock cho `JavaMailSender` nhanh hơn và hợp với unit test, nhưng mock không cho bạn thấy tiêu đề tiếng Việt bị vỡ dấu hay nút bấm lệch chỗ. Hai cách bổ sung cho nhau.
+
+[en]
+You want to *see* the message without anyone outside the team receiving it. A **fake SMTP server** does that: it talks to your application like a real mail server, accepts the message, and keeps it for you to open in a browser. Mailpit is one such tool.
+
+- **Live SMTP**: one real borrower's address left in the test data and the mail flies to them. Once sent, it cannot be recalled.
+- **Personal mailbox**: the mail still crosses the Internet, and every teammate has to edit the configuration.
+- **Class list**: the whole class gets test messages and nobody is pleased.
+
+In Spring, put `spring.mail.host=localhost` and the fake server's port in `application-local.properties`. The sending code stays the same; only the configuration differs by profile.
+
+Mocking `JavaMailSender` is faster and suits unit tests, but a mock will not show you a subject with broken accents or a button out of place. The two complement each other.
+
+=== 148-2
+[vi]
+Báo cáo hỏi "bao nhiêu thư máy chủ *đã nhận*". Có ba trạng thái và chỉ một trạng thái nghĩa là đã nhận: `OK`. `TEMP` là "lúc này chưa được, thử lại sau", `BAD` là "không bao giờ được". Cả hai đều là chưa.
+
+Bản đầu có vòng lặp và điều kiện đúng, nhưng cộng thêm 0, nên báo cáo lúc nào cũng 0 thư.
+[code]
+**Chạy tay** `OK TEMP OK`: đếm 1, bỏ qua, đếm 2. `BAD TEMP`: không có lần nào, in `0`.
+
+**Lọc bằng cách loại trừ** (`khác BAD thì đếm`) cho ra 3 ở ca đầu: thư đang chờ gửi lại được tính là xong. Nguyên tắc nhỏ mà đáng nhớ: đếm thành công thì so với *đúng* giá trị thành công. Ngày mai có thêm trạng thái `QUEUED`, cách loại trừ lại đếm nhầm tiếp, còn cách so đúng vẫn an toàn.
+
+**"Đã nhận" chưa phải "đã tới".** Máy chủ thư nhận thư rồi có thể vẫn trả lại sau đó vì hộp đầy, hoặc thư rơi vào mục rác. Vì vậy trên màn hình đừng ghi "Người mượn đã nhận được thư" chỉ dựa vào con số này. Viết "đã chuyển cho máy chủ thư" thì đúng những gì bạn biết. Muốn biết xa hơn phải nghe thông báo trả lại (bounce) từ nhà cung cấp.
+
+[en]
+The report asks how many messages the server *accepted*. There are three states and only one means accepted: `OK`. `TEMP` is "not now, try later" and `BAD` is "never". Both are a no.
+
+The starter has the right loop and condition but adds 0, so the report always claims 0 messages.
+[code]
+**Trace** `OK TEMP OK`: count 1, skip, count 2. `BAD TEMP`: never, print `0`.
+
+**Filtering by exclusion** ("anything but BAD counts") gives 3 for the first input: a message waiting to be retried is treated as done. A small principle worth keeping: to count successes, compare with *the* success value. If a `QUEUED` state appears tomorrow, exclusion miscounts again while the exact comparison stays safe.
+
+**"Accepted" is not "arrived".** A mail server can take a message and bounce it later because the mailbox is full, or it can land in spam. So do not write "The borrower received the email" on the screen from this number alone. "Handed to the mail server" says exactly what you know. To learn more you have to listen for bounce notices from the provider.
+
+=== 148-3
+[vi]
+Xếp ba việc theo giờ: `send → read → commit`. Thư tới lúc phiếu còn nằm trong giao dịch chưa chốt. Người khác đọc thì cơ sở dữ liệu chỉ cho thấy dữ liệu *đã chốt*, nên trang báo "không tìm thấy". Vài mili giây sau thì có. Nguyên nhân: **gửi sớm**.
+
+- **Sai tên**, **Sai tiêu đề**, **Thiếu chữ ký**: đều là nội dung thư. Nội dung có sai thì phiếu cũng không vì thế mà biến mất.
+
+Chữ "ngay sau đó" trong đề là dấu hiệu của lỗi thời điểm. Bấm lại lần nữa là thấy phiếu, nên khách báo lỗi mà bạn thử mãi không ra.
+
+Chèn `sleep(1000)` trước khi gửi có vẻ chữa được, nhưng hôm nào giao dịch mất hai giây thì lỗi quay lại. Đừng canh giờ, hãy chờ đúng *sự kiện*: gửi trong `@TransactionalEventListener`, lúc đã commit.
+
+Còn một trường hợp nặng hơn cùng gốc: thư gửi rồi mà giao dịch bị huỷ. Khi đó phiếu không chậm, nó không bao giờ có.
+
+[en]
+Put the three steps in time order: `send → read → commit`. The mail arrives while the loan is still inside an open transaction. The database shows other readers only *committed* data, so the page says "not found". A few milliseconds later it is there. The cause: **early dispatch**.
+
+- **Wrong name**, **Wrong subject**, **Missing signature** all concern the content of the mail. Even if that were wrong, the loan would not vanish because of it.
+
+"Immediately afterwards" in the story is the mark of a timing bug. Click again and the loan appears, so customers report it and you can never reproduce it.
+
+A `sleep(1000)` before sending seems to help until the day a transaction takes two seconds. Do not guess at time; wait for the *event*: send from a `@TransactionalEventListener`, once committed.
+
+The same root has a worse form: the mail goes out and the transaction is rolled back. Then the loan is not late. It never exists.
+
+=== 148-4
+[vi]
+Còn lại = giới hạn trừ đã dùng. Hai chỗ để vấp: ô nào đứng trước, và chuyện gì xảy ra khi dùng *quá* giới hạn.
+
+Đề cho số đã dùng *trước*, giới hạn *sau*. Bản đầu trừ ngược, `3 - 5 = -2`, rồi `max` kéo về 0, nên báo hết lượt trong khi còn hai. Để ý `Math.max` đã che mất dấu âm, thứ đáng ra giúp bạn phát hiện lỗi.
+[code]
+**Chạy tay** `1 3`: còn 2. `5 5`: hết, 0. `7 5`: -2, kéo về 0.
+
+**Ca** `7 5` **có thật không?** Có. Hôm qua giới hạn là 10, máy đã thử 7 lần, hôm nay ai đó hạ giới hạn xuống 5. Mã nào chỉ kiểm `đã dùng == giới hạn` sẽ không bao giờ dừng, vì nó đã vượt qua mốc bằng nhau. Dùng `>=` hoặc chặn dưới như ở đây thì không sao.
+
+**Cần thống nhất trong nhóm:** "giới hạn 5" là 5 lượt *tính cả lần đầu* (như bài này), hay 1 lần gửi cộng 5 lần thử lại? Hai cách hiểu lệch nhau đúng một thư. Nhiều thư viện dùng cả hai chữ, `max-attempts` và `max-retries`, nên đọc tài liệu trước khi điền số.
+
+Hết lượt rồi thì ghi lại cho người trực, đừng chỉ dừng trong im lặng.
+
+[en]
+Remaining = limit minus used. Two places to trip: which cell comes first, and what happens when you go *over* the limit.
+
+The task gives used *first* and the limit *second*. The starter subtracts backwards, `3 - 5 = -2`, and `max` lifts that to 0, so it reports no attempts left while there are two. Notice how `Math.max` hid the minus sign that would have revealed the bug.
+[code]
+**Trace** `1 3`: 2 left. `5 5`: none, 0. `7 5`: -2, lifted to 0.
+
+**Can** `7 5` **really happen?** Yes. Yesterday the limit was 10 and the machine tried 7 times; today someone lowered it to 5. Code that checks only `used == limit` will never stop, because it has already passed the point of equality. `>=`, or a floor like this one, is fine.
+
+**Agree on it as a team:** does "limit 5" mean 5 attempts *including the first*, as here, or 1 send plus 5 retries? The readings differ by exactly one message. Libraries use both `max-attempts` and `max-retries`, so read the documentation before filling in a number.
+
+When attempts run out, record it for a person to handle; do not just stop in silence.
+
+=== 148-5
+[vi]
+Máy chủ thư nói: không có người nhận này. Gửi lại phút sau, địa chỉ có tự đúng lên không? Không. Cần một con người sửa dữ liệu, vậy **dừng và rà địa chỉ**.
+
+- **Thử ngay**: nhận lại đúng câu trả lời cũ. Tệ hơn, cứ gửi mãi tới địa chỉ không tồn tại thì nhà cung cấp hạ uy tín tên miền của bạn, và thư gửi đúng người cũng vào mục rác.
+- **Đổi tiêu đề**: phong bì sai địa chỉ thì viết lại lá thư cũng không tới.
+- **Tăng luồng**: sai nhanh hơn.
+
+SMTP phân biệt sẵn hai loại bằng chữ số đầu: mã 4xx là *tạm thời* (hộp đang bận, thử lại sau), mã 5xx là *vĩnh viễn* (550 thường là không có hộp thư này). Mã của bạn nên đọc chữ số ấy trước khi quyết định.
+
+Trong thực tế, đánh dấu địa chỉ là không dùng được, hiện lời nhắc cho người mượn ở lần đăng nhập sau, và ngừng gửi mọi loại thư tới đó cho tới khi họ sửa. Biểu thức kiểm email lúc nhập chỉ bắt lỗi gõ thiếu `@`, không biết hộp thư có thật hay không.
+
+[en]
+The mail server says: no such recipient. Will the address become right if you send again in a minute? No. A person has to correct the data, so **stop and review**.
+
+- **Retry now** gets the same answer. Worse, repeated mail to addresses that do not exist lowers your domain's reputation, and then mail to real people lands in spam too.
+- **Change subject**: with the wrong address on the envelope, rewriting the letter does not help it arrive.
+- **Add threads** is being wrong faster.
+
+SMTP separates the two kinds by the first digit: 4xx is *temporary* (busy, try later), 5xx is *permanent* (550 usually means there is no such mailbox). Have your code read that digit before deciding.
+
+In practice, mark the address as unusable, show the borrower a prompt at the next login, and stop every kind of mail to it until they fix it. An email pattern at input time only catches a missing `@`; it cannot know whether the mailbox exists.

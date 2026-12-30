@@ -58,7 +58,7 @@ export default lesson(import.meta.url, [
   { ...choice(
     "Lưu nhật ký sau commit~Post-commit audit",
     "Quầy ghi thêm một dòng sau commit. Hàm chạy nhưng dòng mới không được lưu bền vững.~The desk writes a new audit row after commit. The method runs but the row is not persisted.",
-    "Chọn cách ghi qua một bean khác có proxy giao dịch.~Choose how to write through a separate transactional bean.",
+    "Dòng mới được ghi bằng JPA qua một bean khác và cần lần commit của riêng nó. Chọn propagation cho hàm ghi.~The new row is written with JPA through another bean and needs a commit of its own. Choose the propagation for the writing method.",
     "AFTER_COMMIT",
     ["REQUIRES_NEW","SUPPORTS","NEVER","NOT_SUPPORTED"],
     ["REQUIRES_NEW tạo giao dịch có lần commit riêng.~REQUIRES_NEW creates a separate commit.","Tạo phạm vi giao dịch riêng.~Start a separate transaction."],

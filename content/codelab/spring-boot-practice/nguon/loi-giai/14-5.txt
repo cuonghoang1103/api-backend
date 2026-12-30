@@ -1,0 +1,126 @@
+=== 145-1
+[vi]
+ACK giống chữ ký nhận hàng. Ký xong, bưu tá (RabbitMQ) xoá đơn và đi. Trong đề, máy quầy ký rồi mới mở hàng, và ngã giữa đường: `receive → ACK → crash`. Không còn bản nào để giao lại. Vậy chỉ ký khi kết quả đã an toàn: ACK **sau khi lưu**.
+
+- **Khi nhận**: đang làm thế, và đang mất.
+- **Khi kết nối**, **Trước khi đọc**: còn sớm hơn, lúc ấy chưa biết tin nói gì.
+
+Bạn được gì? Máy chết trước khi lưu thì tin chưa ký, RabbitMQ giao lại cho máy khác.
+
+Mất gì? Máy chết *giữa* lưu và ký thì tin cũng được giao lại, và việc bị làm hai lần. Không tránh được, nên bên nhận phải kiểm mã sự kiện. Hai ý này luôn đi thành cặp, nói thiếu một ý khi phỏng vấn là chưa đủ.
+
+Với Spring AMQP, chế độ mặc định `AUTO` tự ký sau khi hàm `@RabbitListener` chạy xong không lỗi. Đa số dự án dùng thế là đủ. Chỉ đừng đẩy việc sang `@Async` bên trong hàm đó: hàm xong ngay, tin được ký, còn việc thì chưa làm.
+
+[en]
+An ACK is like signing for a parcel. Once you sign, the courier (RabbitMQ) closes the order and leaves. In the story the desk signs before opening the parcel and falls over on the way: `receive → ACK → crash`. No copy is left to redeliver. So sign only when the result is safe: ACK **after saving**.
+
+- **On receipt** is what happens now, and what loses messages.
+- **On connect** and **Before reading** are earlier still, before you even know what the message says.
+
+What do you gain? If the machine dies before saving, the message is unsigned and RabbitMQ hands it to another consumer.
+
+What does it cost? If it dies *between* saving and signing, the message is redelivered too and the work happens twice. That cannot be avoided, so the receiver must check event IDs. The two ideas travel as a pair; mentioning just one in an interview is half an answer.
+
+With Spring AMQP the default `AUTO` mode signs after your `@RabbitListener` method returns without error, which suits most projects. Just do not hand the work to `@Async` inside that method: it returns at once, the message is signed, and the work is still undone.
+
+=== 145-2
+[vi]
+Viết dãy ra trước khi viết mã. Chờ ban đầu 2: lần thất bại 1 chờ 2, lần 2 chờ 4, lần 3 chờ 8. Vậy lần thứ `n` đã nhân đôi `n - 1` lần. Lần đầu *không* nhân.
+
+Bản đầu cho vòng lặp chạy từ 0, thừa một lần nhân, `2 3` ra 16. Sai một nhịp ở mọi ca.
+[code]
+**Chạy tay** `5 4`: 5, 10, 20, 40. `10 5`: 10, 20, 40, rồi 80 bị chặn còn 60, và 60 nhân đôi lại bị chặn về 60. In `60`.
+
+**Quên trần 60** thì ca đó ra 160. Ở đây trần nằm *trong* vòng lặp nên số không bao giờ lớn. Nếu chặn một lần ở cuối, kết quả vẫn đúng với giới hạn của đề (tối đa 60 × 128), nhưng với số lần thử lớn hơn nhiều, `int` sẽ tràn thành số âm trước khi kịp chặn.
+
+**Vì sao phải tăng dần?** Dịch vụ đang quỵ mà ai cũng gõ cửa liên tục thì nó không gượng dậy nổi. Khoảng chờ tăng cho nó thời gian.
+
+**Đi làm thêm một chút ngẫu nhiên (jitter).** Một nghìn tin cùng hỏng lúc 9:00 sẽ cùng thử lại lúc 9:01, rồi 9:03. Cộng thêm vài phần trăm ngẫu nhiên thì chúng tản ra. Trong Spring, phần này khai bằng cấu hình thử lại (`initial-interval`, `multiplier`, `max-interval`), đúng ba con số bạn vừa dùng.
+
+[en]
+Write the sequence before the code. Starting at 2: failure 1 waits 2, failure 2 waits 4, failure 3 waits 8. So failure number `n` has doubled `n - 1` times. The first one does *not* double.
+
+The starter begins its loop at 0, doubles once too often, and gives 16 for `2 3`. Every input is one beat off.
+[code]
+**Trace** `5 4`: 5, 10, 20, 40. `10 5`: 10, 20, 40, then 80 is capped to 60, and doubling 60 is capped to 60 again. Print `60`.
+
+**Without the 60 cap** that input gives 160. Here the cap sits *inside* the loop, so the number never grows large. Capping once at the end still works within this task's limits (at most 60 × 128), but with many more attempts `int` would overflow to a negative number before the cap applies.
+
+**Why grow at all?** When a service is on its knees and everyone keeps knocking, it cannot get up. Longer waits give it time.
+
+**In real systems add a little randomness (jitter).** A thousand messages that fail at 9:00 all retry at 9:01 and again at 9:03. A few random percent spreads them out. In Spring this is retry configuration (`initial-interval`, `multiplier`, `max-interval`), the same three numbers you just used.
+
+=== 145-3
+[vi]
+Tin thiếu mã phiếu. Thử lại lần hai, mã có tự mọc ra không? Không. Đây là lỗi *vĩnh viễn*, nên đừng đưa tin về hàng đợi cũ. `reject(false)` nghĩa là "tôi từ chối, và *đừng* xếp lại". Vì đã cấu hình đường chuyển tin lỗi, RabbitMQ đưa nó sang hàng đợi riêng cho người trực xem.
+
+- `ack()`: báo là xử lý xong. Tin biến mất, không ai biết từng có lỗi.
+- `reject(true)`: xếp lại ngay, nhận lại ngay, hỏng lại ngay. Đây chính là vòng lặp đang ngốn CPU trong đề.
+- `retry forever`: cùng kết cục, chỉ khác tên.
+
+Hai điều phải nhớ khi làm thật. Một: nếu *chưa* cấu hình đường chuyển tin lỗi thì `reject(false)` làm tin bị bỏ luôn. Hai: trong Spring AMQP, hàm nghe ném ngoại lệ bất kỳ thì mặc định tin được xếp lại. Muốn đi thẳng sang hàng đợi lỗi, hãy ném `AmqpRejectAndDontRequeueException`.
+
+Và nhớ đặt cảnh báo cho hàng đợi lỗi. Chỗ chứa mà không ai ngó tới thì cũng như vứt đi.
+
+[en]
+The message has no loan ID. Will one grow on the second attempt? No. This is a *permanent* fault, so do not put it back on the same queue. `reject(false)` means "I refuse this, and *do not* requeue it". Because dead-letter routing is configured, RabbitMQ moves it to a separate queue for a person to inspect.
+
+- `ack()` claims it was handled. The message disappears and nobody learns there was a problem.
+- `reject(true)` requeues at once, redelivers at once, fails at once. That is the very loop burning CPU in the story.
+- `retry forever` ends the same way under another name.
+
+Two things to remember in real work. First, with *no* dead-letter routing configured, `reject(false)` simply drops the message. Second, in Spring AMQP any exception thrown by the listener requeues by default. To go straight to the dead-letter queue, throw `AmqpRejectAndDontRequeueException`.
+
+And put an alert on the dead-letter queue. A box nobody looks into is no better than a bin.
+
+=== 145-4
+[vi]
+Ba kết cục, và thứ tự hỏi quyết định đúng sai:
+- Thành công chưa? `OK` thì `ACK`, *bất kể* là lượt thứ mấy.
+- Còn hy vọng không? `BAD` là lỗi vĩnh viễn, hoặc đã hết 3 lượt, thì `DEAD`.
+- Còn lại là lỗi tạm và vẫn còn lượt: `RETRY`.
+[code]
+**Chạy tay** `3 TEMP`: không OK; không BAD nhưng `3 >= 3`, `DEAD`. `2 BAD`: chưa hết lượt nhưng thử nữa cũng vậy, `DEAD`.
+
+**Viết** `> 3` thì tin được chạy lượt thứ tư, trái với "tối đa ba lần". Đề đếm *lượt đã chạy*, nên khi số đó bằng 3 là hết.
+
+**Đảo hai dòng** `if` là lỗi khó thấy hơn: hỏi số lượt trước thì `3 OK` thành `DEAD`, một tin xử lý thành công bị đưa vào hàng đợi lỗi. Bốn ca chấm không có `3 OK`; bạn hãy tự thêm vào khi thử.
+
+**Mẫu này ở đâu cũng gặp:** gửi thư, gọi cổng thanh toán, đồng bộ dữ liệu. Phần khó không phải ba dòng `if`, mà là quyết định lỗi nào thuộc `TEMP`. Mất kết nối, quá giờ, 503 thì đáng thử lại. JSON hỏng, thiếu trường, 400 thì không. Xếp nhầm lỗi vĩnh viễn vào `TEMP` chỉ tốn ba lượt; xếp nhầm chiều kia là mất cơ hội cứu một tin vẫn còn tốt.
+
+[en]
+Three outcomes, and the order of the questions decides everything:
+- Did it succeed? `OK` means `ACK`, *whatever* the attempt number.
+- Is there hope? `BAD` is permanent, or all 3 attempts are used, so `DEAD`.
+- What remains is a temporary fault with attempts left: `RETRY`.
+[code]
+**Trace** `3 TEMP`: not OK; not BAD, but `3 >= 3`, `DEAD`. `2 BAD`: attempts remain, yet another try changes nothing, `DEAD`.
+
+**Writing** `> 3` grants a fourth run, against "at most three". The task counts attempts *already made*, so 3 means none left.
+
+**Swapping the two** `if` **lines** is harder to notice: ask about the attempt first and `3 OK` becomes `DEAD`, sending a successful message to the dead-letter queue. The four graded inputs do not include `3 OK`; add it when you test.
+
+**You will meet this pattern everywhere:** sending mail, calling a payment gateway, syncing data. The hard part is not three `if` lines but deciding which failures are `TEMP`. Lost connections, timeouts and 503 deserve another try. Broken JSON, missing fields and 400 do not. Filing a permanent fault under `TEMP` wastes three attempts; the opposite mistake throws away a message that could have been saved.
+
+=== 145-5
+[vi]
+100 tin "chưa xác nhận" nằm ở đâu? Không còn trong hàng đợi, mà đang nằm trong tay *một* máy. RabbitMQ giao sẵn cho máy này cả nắm, máy khác tới thì chẳng còn gì để lấy. Số tin tối đa được giao sẵn như vậy là **prefetch**; giảm nó thì mỗi máy giữ ít đi, phần còn lại ở hàng đợi cho người rảnh.
+
+- `TTL`: tin được sống bao lâu, không phải chia cho ai.
+- `port`: địa chỉ kết nối.
+- `routing key`: quyết định tin vào *hàng đợi nào*. Các máy ở đây đang cùng nghe một hàng đợi.
+
+Spring AMQP mặc định prefetch là 250. Với việc nhanh vài mili giây thì tốt, đỡ đi lại. Với việc nặng vài giây như dựng PDF, 250 tin nghĩa là một máy ôm việc cho hàng chục phút. Khi đó đặt `spring.rabbitmq.listener.simple.prefetch=1` hoặc vài đơn vị.
+
+Đừng nhầm với tăng số máy. Thêm máy mà prefetch vẫn cao thì máy mới đứng chơi, đúng cảnh trong đề.
+
+[en]
+Where are those 100 "unacknowledged" messages? No longer in the queue but in the hands of *one* consumer. RabbitMQ handed it a whole armful in advance, and the others arrive to find nothing. The maximum handed out in advance is the **prefetch**; lower it and each consumer holds less, leaving the rest in the queue for whoever is free.
+
+- `TTL` is how long a message lives, not who gets it.
+- `port` is a connection address.
+- `routing key` decides *which queue* a message enters. The consumers here all listen to one queue.
+
+Spring AMQP's default prefetch is 250. For tasks of a few milliseconds that is good, with fewer round trips. For heavy tasks of several seconds, such as building a PDF, 250 messages means one machine hoarding many minutes of work. Then set `spring.rabbitmq.listener.simple.prefetch=1`, or a small number.
+
+Do not confuse this with adding machines. With a high prefetch the new ones stand idle, which is the scene in the story.

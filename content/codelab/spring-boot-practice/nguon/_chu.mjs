@@ -33,7 +33,7 @@ for(const file of fs.readdirSync(base).filter(f=>f.startsWith('spring-boot-pract
         assert.ok(!hints.has(hint[l]),hint[l]);
         hints.add(hint[l]);
       }
-      for(const sentence of (statement+' '+answer.replace(/<p>(?:Lời giải đang được biên soạn\.|The solution walkthrough is in preparation\.)<\/p>/g,'')).replace(/<pre>[\s\S]*?<\/pre>/g,' ').replace(/<[^>]+>/g,' ').split(/(?<=[.!?])\s+/)){
+      for(const sentence of (statement+' '+answer).replace(/<pre>[\s\S]*?<\/pre>/g,' ').replace(/<[^>]+>/g,' ').split(/(?<=[.!?])\s+/)){
         const value=sentence.trim();
         if(value.length<22)continue;
         const names=seen.get(value)??new Set();

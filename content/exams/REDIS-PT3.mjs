@@ -133,7 +133,7 @@ export default {
           ),
           options: [
             B('<code>volatile-lru</code> tracks access time less accurately, so it needed more samples before it could pick a victim', '<code>volatile-lru</code> theo dõi thời điểm truy cập kém chính xác hơn, nên nó cần thêm mẫu mới chọn được nạn nhân'),
-            B('Every <code>volatile-*</code> policy considers only keys that have a TTL, so with none it behaves exactly like <code>noeviction</code>', 'Mọi chính sách <code>volatile-*</code> chỉ xét những khoá CÓ TTL, nên khi không có cái nào nó hành xử đúng như <code>noeviction</code>'),
+            B('Every <code>volatile-*</code> policy considers only keys that have a TTL, so with none it behaves exactly like <code>noeviction</code>', 'Mọi chính sách <code>volatile-*</code> chỉ xét khoá CÓ TTL, nên khi không có khoá nào nó hệt <code>noeviction</code>'),
             B('<code>volatile-lru</code> requires <code>maxmemory-samples</code> to be raised above its default of 5 before it evicts anything', '<code>volatile-lru</code> đòi phải nâng <code>maxmemory-samples</code> lên trên mặc định là 5 thì mới đẩy được khoá nào'),
             B('The OOM errors came from the write being larger than the free space, and a smaller value would have succeeded', 'Lỗi OOM đến từ việc lượt ghi lớn hơn chỗ trống còn lại, và một giá trị nhỏ hơn thì đã thành công'),
           ],
@@ -152,7 +152,7 @@ export default {
           options: [
             B('<code>OBJECT FREQ</code> reports accesses per minute, so 200 reads inside one minute are compressed into that range', '<code>OBJECT FREQ</code> báo số lượt truy cập mỗi phút, nên 200 lượt đọc trong một phút bị nén về khoảng đó'),
             B('The counter saturates at 16, which is why a hot key and a lukewarm key become indistinguishable at scale', 'Bộ đếm bão hoà ở 16, vì thế một khoá nóng và một khoá âm ấm trở nên không phân biệt được ở quy mô lớn'),
-            B('The counter is logarithmic and decays over time, and a new key starts at 5 so it is not evicted immediately', 'Bộ đếm là logarit và suy giảm theo thời gian, còn khoá mới bắt đầu ở 5 để không bị đẩy đi ngay lập tức'),
+            B('The counter is logarithmic and decays, and a new key starts at 5 so it is not evicted at once', 'Bộ đếm là logarit và suy giảm theo thời gian, còn khoá mới bắt đầu ở 5 để không bị đẩy đi ngay lập tức'),
             B('The 5 is a placeholder shown until the first access; the real counter only begins after a key is read once', 'Số 5 chỉ là chỗ giữ hiện ra tới lần truy cập đầu tiên; bộ đếm thật chỉ bắt đầu sau khi khoá được đọc một lần'),
           ],
           correct: 2,
@@ -170,7 +170,7 @@ export default {
           options: [
             B('It cancels the running save, because the AOF is authoritative on startup and takes priority', 'Nó huỷ lượt lưu đang chạy, vì AOF mới là thứ có thẩm quyền lúc khởi động nên được ưu tiên'),
             B('It forks a second child, since the two children write different files and cannot conflict', 'Nó fork thêm một tiến trình con thứ hai, vì hai tiến trình con ghi hai file khác nhau nên không thể xung đột'),
-            B('It defers the rewrite (<code>aof_pending_rewrite</code>), because two children copying pages at once can OOM the host', 'Nó hoãn lượt viết lại (<code>aof_pending_rewrite</code>), vì hai tiến trình con cùng sao chép trang có thể làm máy chủ hết bộ nhớ'),
+            B('It defers the rewrite (<code>aof_pending_rewrite</code>): two children copying pages can OOM the host', 'Nó hoãn lượt viết lại (<code>aof_pending_rewrite</code>): hai tiến trình con cùng sao trang có thể làm hết bộ nhớ'),
             B('It performs the rewrite in the main thread instead, which is slower but avoids the memory spike entirely', 'Nó viết lại ngay trong luồng chính, chậm hơn nhưng tránh hẳn được cú vọt bộ nhớ'),
           ],
           correct: 2,
@@ -189,7 +189,7 @@ export default {
             B('The incr file is not compressed, so the difference is disk throughput and a faster disk removes it', 'File incr không được nén, nên chênh lệch là do thông lượng đĩa và một cái đĩa nhanh hơn sẽ xoá bỏ nó'),
             B('The incr file is verified with a CRC64 checksum per command, which dominates the load time', 'File incr được kiểm bằng tổng kiểm CRC64 cho từng lệnh, và việc đó chiếm phần lớn thời gian nạp'),
             B('The base file is loaded lazily in the background, so its 1.2 s is only the time to open it', 'File nền được nạp lười ở chế độ nền, nên 1,2 giây kia chỉ là thời gian mở nó ra'),
-            B('The base file is an RDB that is deserialised, while the incr file is a command log that is re-executed', 'File nền là một RDB được giải tuần tự hoá, còn file incr là nhật ký lệnh phải được THỰC THI LẠI'),
+            B('The base is an RDB that is deserialised; the incr file is a command log that is re-executed', 'File nền là một RDB được giải tuần tự hoá, còn file incr là nhật ký lệnh phải được THỰC THI LẠI'),
           ],
           correct: 3,
           explanation: EX(
@@ -211,7 +211,7 @@ export default {
             B('Run <code>FLUSHDB ASYNC</code> to free disk space, which is what the save is short of', 'Chạy <code>FLUSHDB ASYNC</code> để giải phóng chỗ đĩa, đúng thứ mà lượt lưu đang thiếu'),
             B('Set <code>stop-writes-on-bgsave-error no</code> so writes resume while you investigate calmly', 'Đặt <code>stop-writes-on-bgsave-error no</code> để lệnh ghi chạy lại trong lúc bạn bình tĩnh điều tra'),
             B('Restart Redis, because the error clears on startup and the save points are re-evaluated', 'Khởi động lại Redis, vì lỗi này tự hết khi khởi động và các mốc lưu được xét lại'),
-            B('Read the real error from the Redis log, check the data directory\'s disk and ownership, then fix that', 'Đọc lỗi thật trong log của Redis, kiểm tra đĩa và quyền sở hữu của thư mục dữ liệu, rồi sửa đúng chỗ đó'),
+            B('Read the real error in the Redis log, then check the disk and the directory\'s owner', 'Đọc lỗi thật trong log của Redis, rồi kiểm tra đĩa và chủ sở hữu thư mục dữ liệu'),
           ],
           correct: 3,
           explanation: EX(
@@ -279,7 +279,7 @@ export default {
             ) + 'Sau đó một nhóm đặt <code>requirepass</code>. Cái gì đã đổi và cái gì thì không?',
           ),
           options: [
-            B('A password is now required, and the default user\'s permissions are still every command on every key and channel', 'Giờ phải có mật khẩu, còn quyền của user default vẫn là mọi lệnh trên mọi khoá và mọi kênh'),
+            B('A password is now required, but <code>default</code> still has every command on every key and channel', 'Giờ phải có mật khẩu, nhưng <code>default</code> vẫn có mọi lệnh trên mọi khoá và kênh'),
             B('<code>requirepass</code> creates a separate authenticated user, so <code>default</code> is automatically disabled', '<code>requirepass</code> tạo ra một user đã xác thực riêng, nên <code>default</code> tự động bị tắt'),
             B('Setting a password narrows the default user to <code>+@read +@write</code>, removing the dangerous commands', 'Đặt mật khẩu sẽ thu hẹp user default về <code>+@read +@write</code>, gỡ bỏ các lệnh nguy hiểm'),
             B('Nothing changes at all: <code>requirepass</code> is only honoured when <code>protected-mode</code> is <code>no</code>', 'Chẳng đổi gì cả: <code>requirepass</code> chỉ có hiệu lực khi <code>protected-mode</code> là <code>no</code>'),
@@ -311,7 +311,7 @@ export default {
           options: [
             B('<code>-@dangerous</code> is only honoured when it is the last rule, so u2 needs it repeated at the end', '<code>-@dangerous</code> chỉ có hiệu lực khi nó là luật cuối cùng, nên u2 phải lặp lại nó ở cuối'),
             B('u2 inherited its permissions from <code>default</code>, because a subtraction cannot be its first rule', 'u2 thừa hưởng quyền từ <code>default</code>, vì một phép trừ không thể là luật đầu tiên của user'),
-            B('Rules are applied left to right, so u2\'s trailing <code>+@all</code> granted the dangerous commands back', 'Luật được áp từ trái sang phải, nên <code>+@all</code> đứng cuối của u2 đã cấp lại các lệnh nguy hiểm'),
+            B('Rules are applied left to right, so u2\'s trailing <code>+@all</code> granted the dangerous ones back', 'Luật được áp từ trái sang phải, nên <code>+@all</code> đứng cuối của u2 đã cấp lại các lệnh nguy hiểm'),
             B('<code>~*</code> before the command rules resets them, and only u1 happened to survive the reset intact', '<code>~*</code> đứng trước các luật lệnh sẽ đặt lại chúng, và tình cờ chỉ u1 sống sót qua lần đặt lại đó'),
           ],
           correct: 2,
@@ -345,7 +345,7 @@ export default {
           options: [
             B('It is an audit trail of successful privileged commands, kept for compliance and written to disk', 'Nó là dấu vết kiểm toán các lệnh đặc quyền THÀNH CÔNG, giữ lại để tuân thủ và được ghi xuống đĩa'),
             B('It queues denied commands so they can be replayed once the permission is granted', 'Nó xếp hàng các lệnh bị từ chối để chạy lại khi quyền được cấp'),
-            B('It is a ring buffer of denials — deploy a restrictive user, then read it to find the rules you got wrong', 'Nó là một vùng đệm vòng ghi các lần từ chối — cứ triển khai user hạn chế rồi đọc nó để tìm luật bạn đặt sai'),
+            B('It is a ring buffer of denials: deploy a strict user, then read which rules you got wrong', 'Nó là vùng đệm vòng ghi các lần từ chối: triển khai user hạn chế rồi đọc xem luật nào sai'),
             B('It reports which users are currently connected, so a denial entry means that user is still online', 'Nó báo những user nào đang kết nối, nên một mục từ chối nghĩa là user đó vẫn đang trực tuyến'),
           ],
           correct: 2,
@@ -371,7 +371,7 @@ export default {
             ) + '<code>%R~</code> diễn đạt điều gì, và vì sao nó tồn tại?',
           ),
           options: [
-            B('Read-only access to a key pattern, so a dashboard can read data it must not be able to corrupt', 'Quyền CHỈ ĐỌC trên một mẫu khoá, để một bảng điều khiển đọc được dữ liệu mà nó không được phép làm hỏng'),
+            B('Read-only access to a key pattern, so a dashboard can read data it must not be able to corrupt', 'Quyền CHỈ ĐỌC trên một mẫu khoá, để bảng điều khiển đọc được mà không làm hỏng dữ liệu'),
             B('A regular-expression key pattern, as opposed to <code>~</code> which only matches a literal prefix', 'Một mẫu khoá dạng biểu thức chính quy, khác với <code>~</code> vốn chỉ khớp một tiền tố nguyên văn'),
             B('A rate-limited pattern: reads are unlimited while writes are throttled to a fixed number per second', 'Một mẫu có giới hạn tần suất: đọc thì thoải mái còn ghi bị bóp về một số lượng cố định mỗi giây'),
             B('A replica-only pattern, allowing the keys to be accessed on replicas but not on the primary', 'Một mẫu chỉ dành cho replica, cho phép truy cập các khoá đó trên replica chứ không trên máy chính'),
@@ -396,7 +396,7 @@ export default {
           ),
           options: [
             B('Renaming is enforced only for authenticated users, while ACLs also apply to unauthenticated connections', 'Đổi tên chỉ áp cho user đã xác thực, còn ACL thì áp cả với các kết nối chưa xác thực'),
-            B('Renaming is global and needs a restart, hides the new name in the config, and breaks tooling for everyone', 'Đổi tên là toàn cục và cần khởi động lại, giấu cái tên mới ngay trong file cấu hình, và làm hỏng công cụ cho tất cả'),
+            B('Renaming is global, needs a restart, leaves the new name in the config, and breaks shared tools', 'Đổi tên là toàn cục, cần khởi động lại, để lộ tên mới trong file cấu hình và làm hỏng công cụ chung'),
             B('Renaming does not survive a replica resync, so the original names come back on the promoted node', 'Đổi tên không sống sót qua một lần đồng bộ lại replica, nên tên gốc quay về trên nút được thăng cấp'),
             B('ACLs are checked before the command table, so they are measurably faster on every command dispatch', 'ACL được kiểm trước bảng lệnh, nên nó nhanh hơn đo được ở mọi lượt điều phối lệnh'),
           ],
@@ -416,7 +416,7 @@ export default {
             B('<code>CLIENT PAUSE</code> and <code>CLIENT UNPAUSE</code>, to freeze writes so the keyspace stops moving under you', '<code>CLIENT PAUSE</code> và <code>CLIENT UNPAUSE</code>, để đóng băng lệnh ghi cho không gian khoá đứng yên'),
             B('<code>CLIENT REPLY OFF</code> and <code>CLIENT SETNAME</code>, so your commands cost the server nothing at all', '<code>CLIENT REPLY OFF</code> và <code>CLIENT SETNAME</code>, để lệnh của bạn không tốn gì của máy chủ'),
             B('<code>CLIENT KILL SKIPME</code> and <code>CLIENT ID</code>, which together reserve a connection slot above <code>maxclients</code>', '<code>CLIENT KILL SKIPME</code> và <code>CLIENT ID</code>, hai cái này cùng nhau giữ chỗ một kết nối vượt trên <code>maxclients</code>'),
-            B('<code>CLIENT NO-EVICT on</code> and <code>CLIENT NO-TOUCH on</code>, so you are not dropped and your reads do not skew LRU/LFU', '<code>CLIENT NO-EVICT on</code> và <code>CLIENT NO-TOUCH on</code>, để bạn không bị ngắt và phép đọc của bạn không làm lệch LRU/LFU'),
+            B('<code>CLIENT NO-EVICT on</code> and <code>CLIENT NO-TOUCH on</code>: you stay connected and do not skew LRU/LFU', '<code>CLIENT NO-EVICT on</code> và <code>CLIENT NO-TOUCH on</code>: bạn không bị ngắt và không làm lệch LRU/LFU'),
           ],
           correct: 3,
           explanation: EX(
@@ -463,7 +463,7 @@ export default {
           ),
           options: [
             B('A partial resync, because the backlog is a ring buffer sized in time rather than in bytes', 'Một lần đồng bộ một phần, vì vùng tồn đọng là bộ đệm vòng đo bằng THỜI GIAN chứ không phải byte'),
-            B('A full resync — 1 MB of backlog covers about one second here — so raise <code>repl-backlog-size</code>', 'Một lần đồng bộ TOÀN PHẦN — 1 MB tồn đọng ở đây chỉ phủ khoảng một giây — nên hãy nâng <code>repl-backlog-size</code>'),
+            B('A full resync — 1 MB of backlog covers about one second here — so raise <code>repl-backlog-size</code>', 'Đồng bộ TOÀN PHẦN — 1 MB tồn đọng chỉ phủ khoảng một giây — nên hãy nâng <code>repl-backlog-size</code>'),
             B('Nothing at all: the replica keeps its old dataset and simply resumes streaming from the current offset', 'Chẳng có gì: replica giữ nguyên dữ liệu cũ và cứ thế chảy tiếp từ vị trí hiện tại'),
             B('The primary refuses the reconnect until <code>repl-backlog-ttl</code> elapses and the buffer is released', 'Máy chính từ chối lần nối lại cho tới khi hết <code>repl-backlog-ttl</code> và vùng đệm được giải phóng'),
           ],
@@ -498,7 +498,7 @@ export default {
             ) + 'Cách đọc ĐÚNG về <code>WAIT</code> là gì?',
           ),
           options: [
-            B('It returns how many replicas actually acknowledged — an answer your code must check, not a guarantee', 'Nó trả về số replica THẬT SỰ đã xác nhận — một câu trả lời mà mã của bạn phải kiểm, không phải một bảo đảm'),
+            B('It returns how many replicas acknowledged — an answer to check, not a guarantee', 'Nó trả về số replica đã xác nhận — một câu trả lời phải kiểm, không phải một bảo đảm'),
             B('It errors when the requested count cannot be met, so a return value always means full success', 'Nó báo lỗi khi không đạt được số lượng yêu cầu, nên có giá trị trả về nghĩa là thành công trọn vẹn'),
             B('It makes the preceding write synchronous, so after <code>WAIT 1 100</code> the write cannot be lost', 'Nó biến lượt ghi ngay trước đó thành đồng bộ, nên sau <code>WAIT 1 100</code> thì lượt ghi không thể mất'),
             B('It blocks until the timeout in every case, so the three calls above took 100 ms each regardless', 'Nó luôn chặn cho hết hạn chờ, nên ba lệnh trên đều tốn 100 ms mỗi lệnh bất kể thế nào'),
@@ -529,7 +529,7 @@ export default {
             B('It makes replication synchronous, so any write that is accepted has certainly reached a replica', 'Nó làm cho nhân bản trở thành đồng bộ, nên mọi lượt ghi được nhận đều chắc chắn đã tới một replica'),
             B('It applies to reads as well once the lag threshold is crossed, which is why the GET returned a stale value', 'Nó áp cả cho lệnh đọc khi vượt ngưỡng trễ, và đó là lý do lệnh GET trả về một giá trị cũ'),
             B('It measures lag by replication offset, so a connected replica that is far behind on data stops counting', 'Nó đo độ trễ theo vị trí nhân bản, nên một replica đang nối nhưng tụt xa về dữ liệu sẽ không được tính'),
-            B('It is a CAP decision — and with a single replica it doubles your failure modes, so run at least two', 'Nó là một quyết định CAP — và với chỉ một replica thì nó nhân đôi số cách hỏng, nên hãy chạy ít nhất hai'),
+            B('It is a CAP decision — and with a single replica it doubles your failure modes, so run at least two', 'Nó là một quyết định CAP — chỉ một replica thì nhân đôi số cách hỏng, nên hãy chạy ít nhất hai'),
           ],
           correct: 3,
           explanation: EX(
@@ -574,7 +574,7 @@ export default {
             ) + 'Năm dòng này xác lập điều gì?',
           ),
           options: [
-            B('Only the text inside the first braces is hashed, so a hash tag is what forces keys into one slot', 'Chỉ phần chữ nằm trong cặp ngoặc nhọn ĐẦU TIÊN được băm, nên thẻ băm là thứ ép các khoá vào cùng một slot'),
+            B('Only the text inside the first braces is hashed, so a hash tag is what forces keys into one slot', 'Chỉ phần chữ trong cặp ngoặc ĐẦU TIÊN được băm, nên thẻ băm ép các khoá vào cùng một slot'),
             B('Slots are assigned in insertion order, so two keys written together always land in the same slot', 'Slot được cấp theo thứ tự ghi vào, nên hai khoá ghi cùng lúc luôn rơi vào cùng một slot'),
             B('The braces are stripped and the remaining text is hashed, which is why line 5 differs from line 3', 'Cặp ngoặc bị gỡ đi rồi phần chữ còn lại mới được băm, vì thế dòng 5 khác dòng 3'),
             B('Slot numbers are stable only within one node; another node would report different values for the same keys', 'Số slot chỉ ổn định trong phạm vi một nút; một nút khác sẽ báo giá trị khác cho cùng những khoá đó'),
@@ -594,7 +594,7 @@ export default {
           options: [
             B('All three work unchanged; Cluster only affects commands that name more than one key at a time', 'Cả ba chạy y nguyên; Cluster chỉ ảnh hưởng tới các lệnh gọi tên nhiều hơn một khoá cùng lúc'),
             B('<code>SELECT</code> is emulated per node, <code>KEYS</code> is proxied to every node, and <code>PUBLISH</code> is sharded automatically', '<code>SELECT</code> được mô phỏng trên từng nút, <code>KEYS</code> được uỷ tới mọi nút, và <code>PUBLISH</code> tự động được chia mảnh'),
-            B('Only database 0 exists, <code>KEYS</code> answers for one node, and classic <code>PUBLISH</code> is broadcast to every node', 'Chỉ tồn tại database 0, <code>KEYS</code> chỉ trả lời cho một nút, và <code>PUBLISH</code> cổ điển bị phát tán tới mọi nút'),
+            B('Only database 0 exists, <code>KEYS</code> answers for one node, and <code>PUBLISH</code> is broadcast to every node', 'Chỉ tồn tại database 0, <code>KEYS</code> chỉ trả lời cho một nút, và <code>PUBLISH</code> bị phát tán tới mọi nút'),
             B('<code>SELECT</code> and <code>KEYS</code> are unchanged, while <code>PUBLISH</code> is removed entirely in favour of <code>SPUBLISH</code>', '<code>SELECT</code> và <code>KEYS</code> giữ nguyên, còn <code>PUBLISH</code> bị bỏ hẳn để thay bằng <code>SPUBLISH</code>'),
           ],
           correct: 2,
@@ -613,7 +613,7 @@ export default {
           options: [
             B('A fork — confirm with <code>latest_fork_usec</code>, <code>rdb_last_cow_size</code> and <code>LATENCY LATEST</code>', 'Một cú fork — xác nhận bằng <code>latest_fork_usec</code>, <code>rdb_last_cow_size</code> và <code>LATENCY LATEST</code>'),
             B('A blocking command that finished just under the slowlog threshold, so raise <code>slowlog-max-len</code>', 'Một lệnh chặn vừa vặn dưới ngưỡng slowlog, nên hãy nâng <code>slowlog-max-len</code>'),
-            B('A connection leak — confirm with <code>connected_clients</code> and <code>rejected_connections</code>', 'Một chỗ rò kết nối — xác nhận bằng <code>connected_clients</code> và <code>rejected_connections</code>'),
+            B('A connection leak — confirm with <code>connected_clients</code> and <code>rejected_connections</code>', 'Một chỗ rò kết nối từ client — xác nhận bằng <code>connected_clients</code> và <code>rejected_connections</code>'),
             B('Eviction pressure — confirm with <code>evicted_keys</code> and <code>maxmemory_policy</code>', 'Áp lực đẩy khoá — xác nhận bằng <code>evicted_keys</code> và <code>maxmemory_policy</code>'),
           ],
           correct: 0,
@@ -637,7 +637,7 @@ export default {
           options: [
             B('Milliseconds; the log holds 1024 entries by default and is written to the AOF alongside the commands', 'Mili giây; nhật ký giữ 1024 mục theo mặc định và được ghi vào AOF cùng với các câu lệnh'),
             B('The number of keys touched; the log is unbounded and must be trimmed with <code>SLOWLOG RESET</code>', 'Số khoá bị chạm tới; nhật ký không có giới hạn và phải cắt bớt bằng <code>SLOWLOG RESET</code>'),
-            B('Microseconds; the log is in memory, holds 128 entries by default, and is lost on every restart', 'Micro giây; nhật ký nằm trong bộ nhớ, giữ 128 mục theo mặc định, và mất sạch sau mỗi lần khởi động lại'),
+            B('Microseconds; the log is in memory, holds 128 entries by default, and is lost on every restart', 'Micro giây; nhật ký nằm trong bộ nhớ, giữ 128 mục theo mặc định và mất sau mỗi lần khởi động lại'),
             B('Seconds since the command started; the log is per-connection and resets when that client disconnects', 'Số giây kể từ khi lệnh bắt đầu; nhật ký theo từng kết nối và bị đặt lại khi client đó ngắt kết nối'),
           ],
           correct: 2,
@@ -666,7 +666,7 @@ export default {
           ),
           options: [
             B('The instance has had no latency events since it started, which is what an empty array means', 'Instance chưa gặp sự kiện độ trễ nào từ lúc khởi động, và mảng rỗng nghĩa là như vậy'),
-            B('The latency monitor is off by default and records nothing — set the threshold today, before an incident', 'Bộ theo dõi độ trễ mặc định tắt và không ghi gì cả — hãy đặt ngưỡng ngay hôm nay, trước khi có sự cố'),
+            B('The latency monitor is off by default and records nothing — set the threshold before an incident', 'Bộ theo dõi độ trễ mặc định tắt — hãy đặt ngưỡng ngay hôm nay, trước khi có sự cố'),
             B('<code>LATENCY LATEST</code> requires an LFU policy, exactly like <code>OBJECT FREQ</code> and <code>--hotkeys</code>', '<code>LATENCY LATEST</code> đòi chính sách LFU, y hệt <code>OBJECT FREQ</code> và <code>--hotkeys</code>'),
             B('A threshold of 0 means "record everything", so the empty array proves the instance is perfectly healthy', 'Ngưỡng bằng 0 nghĩa là "ghi tất cả", nên mảng rỗng chứng minh instance hoàn toàn khoẻ mạnh'),
           ],
@@ -686,7 +686,7 @@ export default {
             B('They are aliases of the same scan; the second name exists only for readability in scripts', 'Chúng là hai tên của cùng một phép quét; tên thứ hai chỉ tồn tại cho dễ đọc trong script'),
             B('<code>--bigkeys</code> is exact and <code>--memkeys</code> is sampled, so only the first can be trusted for a decision', '<code>--bigkeys</code> là chính xác còn <code>--memkeys</code> là lấy mẫu, nên chỉ cái đầu mới đáng tin để ra quyết định'),
             B('<code>--bigkeys</code> uses <code>KEYS</code> internally and must not be run on production; <code>--memkeys</code> uses <code>SCAN</code>', '<code>--bigkeys</code> bên trong dùng <code>KEYS</code> nên không được chạy trên production; <code>--memkeys</code> thì dùng <code>SCAN</code>'),
-            B('<code>--bigkeys</code> ranks by element count and <code>--memkeys</code> by bytes; the second is usually the question you meant', '<code>--bigkeys</code> xếp theo SỐ PHẦN TỬ còn <code>--memkeys</code> xếp theo BYTE; cái thứ hai thường mới là câu bạn định hỏi'),
+            B('<code>--bigkeys</code> ranks by element count, <code>--memkeys</code> by bytes; usually you meant the second', '<code>--bigkeys</code> xếp theo SỐ PHẦN TỬ, <code>--memkeys</code> theo BYTE; thường bạn cần cái thứ hai'),
           ],
           correct: 3,
           explanation: EX(
@@ -704,7 +704,7 @@ export default {
             B('<code>MONITOR</code> shows only write commands, so it cannot answer a question about read-heavy load', '<code>MONITOR</code> chỉ hiện các lệnh ghi, nên nó không trả lời được câu hỏi về tải nặng phần đọc'),
             B('<code>MONITOR</code> requires the <code>@admin</code> category, which application users do not have anyway', '<code>MONITOR</code> đòi nhóm quyền <code>@admin</code>, mà user ứng dụng thì vốn không có'),
             B('<code>commandstats</code> is reset by <code>CONFIG RESETSTAT</code>, so two samples give an exact per-second rate', '<code>commandstats</code> bị <code>CONFIG RESETSTAT</code> đặt lại, nên hai lần lấy mẫu cho tỷ lệ mỗi giây chính xác'),
-            B('<code>MONITOR</code> streams every command, costing throughput and buffer memory, and exposes every value', '<code>MONITOR</code> phát ra mọi câu lệnh, tốn thông lượng và bộ nhớ đệm, và phơi bày mọi giá trị'),
+            B('<code>MONITOR</code> streams every command, costing throughput and memory, and exposes all values', '<code>MONITOR</code> phát ra mọi câu lệnh, tốn thông lượng và bộ nhớ đệm, và phơi bày mọi giá trị'),
           ],
           correct: 3,
           explanation: EX(
@@ -737,7 +737,7 @@ export default {
             ),
           ),
           options: [
-            B('Some commands are flagged <code>movablekeys</code>: their key positions depend on the arguments, so guessing fails', 'Một số lệnh được gắn cờ <code>movablekeys</code>: vị trí khoá của chúng phụ thuộc vào tham số, nên đoán là hỏng'),
+            B('Some commands are flagged <code>movablekeys</code>: key positions depend on the arguments', 'Một số lệnh có cờ <code>movablekeys</code>: vị trí khoá phụ thuộc vào tham số, đoán là hỏng'),
             B('It validates that the named keys exist, which is why a missing key would be omitted from the reply', 'Nó kiểm tra các khoá được nêu có tồn tại không, vì thế một khoá thiếu sẽ bị lược khỏi câu trả lời'),
             B('It computes the cluster slot for each key, replacing <code>CLUSTER KEYSLOT</code> for multi-key commands', 'Nó tính slot cluster cho từng khoá, thay cho <code>CLUSTER KEYSLOT</code> ở các lệnh nhiều khoá'),
             B('It exists only for <code>redis-cli</code> to colourise output, and has no use inside an application', 'Nó chỉ tồn tại để <code>redis-cli</code> tô màu kết quả, và không có tác dụng gì bên trong một ứng dụng'),
@@ -767,7 +767,7 @@ export default {
           options: [
             B('C and D: they catch degradation early, while A and B only fire once damage has already been done', 'C và D: chúng bắt được sự suy giảm từ sớm, còn A và B chỉ kêu khi thiệt hại đã xảy ra rồi'),
             B('All four, because more coverage is strictly safer than less on a component this central', 'Cả bốn, vì phủ nhiều hơn thì chắc chắn an toàn hơn phủ ít, với một thành phần trung tâm như thế này'),
-            B('A and B: alert before the wall and on a counter moving; C has no units and D spikes on healthy instances', 'A và B: cảnh báo TRƯỚC khi chạm tường và khi một bộ đếm nhúc nhích; C không có đơn vị còn D vọt lên cả trên máy khoẻ'),
+            B('A and B: alert before the wall and on a counter moving; C has no units and D spikes on healthy instances', 'A và B: kêu TRƯỚC khi chạm tường và khi bộ đếm nhích; C không có đơn vị, D vọt cả khi máy khoẻ'),
             B('B and D only, because a percentage-of-limit alert duplicates what the eviction counter already tells you', 'Chỉ B và D, vì cảnh báo theo phần trăm của trần chỉ lặp lại điều mà bộ đếm đẩy khoá đã nói'),
           ],
           correct: 2,
@@ -784,7 +784,7 @@ export default {
           ),
           options: [
             B('They are not Redis problems, so a correctly configured Redis makes all three impossible by construction', 'Chúng không phải vấn đề của Redis, nên một Redis cấu hình đúng làm cả ba trở thành bất khả về mặt cấu tạo'),
-            B('Server metrics say whether Redis is healthy; only your own instrumentation says whether your use of it is', 'Chỉ số phía máy chủ nói Redis có khoẻ không; chỉ phần đo đạc của CHÍNH BẠN mới nói cách bạn dùng nó có ổn không'),
+            B('Server metrics say whether Redis is healthy; only your own say whether your use of it is', 'Chỉ số máy chủ nói Redis có khoẻ không; chỉ phép đo CỦA BẠN mới nói bạn dùng nó có ổn không'),
             B('They are visible in <code>INFO</code> if you sample it often enough, since all three eventually move a counter', 'Chúng vẫn thấy được trong <code>INFO</code> nếu lấy mẫu đủ dày, vì cả ba rốt cuộc đều làm một bộ đếm nhúc nhích'),
             B('They can only occur on a managed Redis, where you cannot see the underlying host or its metrics', 'Chúng chỉ xảy ra trên Redis có người quản trị hộ, nơi bạn không nhìn thấy máy chủ bên dưới và chỉ số của nó'),
           ],

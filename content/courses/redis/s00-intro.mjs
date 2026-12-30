@@ -900,7 +900,7 @@ OK</div>
 "hashtable"
 (integer) 312
 (integer) 7</div>
-<div class="callout ok"><strong>The encoding changed underneath you, and that is Redis's most useful trick.</strong> A small hash is stored as a <em>listpack</em> — a compact array scanned linearly, which is faster and far smaller than a hash table at these sizes. Once a value crosses 64 bytes or the hash passes 128 fields, Redis silently converts it to a real hash table. Same commands, same results, radically different memory. Chapter 5 measures the difference; it is often 5–10× and it is why "just use a hash" is usually good advice.</div>
+<div class="callout ok"><strong>The encoding changed underneath you, and that is Redis's most useful trick.</strong> A small hash is stored as a <em>listpack</em> — a compact array scanned linearly, which is faster and far smaller than a hash table at these sizes. Once a value crosses 64 bytes or the hash passes 512 fields, Redis silently converts it to a real hash table. Same commands, same results, radically different memory. Chapter 5 measures the difference; it is often 5–10× and it is why "just use a hash" is usually good advice.</div>
 
 <h3>Two commands to never run on production, and their replacements</h3>
 <div class="kv-grid">
@@ -1065,7 +1065,7 @@ OK</div>
 "hashtable"
 (integer) 312
 (integer) 7</div>
-<div class="callout ok"><strong>Cách mã hoá đã đổi ngay dưới chân bạn, và đó là mẹo hữu ích nhất của Redis.</strong> Một hash nhỏ được lưu dưới dạng <em>listpack</em> — một mảng gọn được quét tuyến tính, thứ vừa nhanh hơn vừa nhỏ hơn nhiều so với một bảng băm ở kích thước này. Một khi một giá trị vượt 64 byte hoặc cái hash vượt 128 trường, Redis lặng lẽ chuyển nó thành một bảng băm thật. Cùng câu lệnh, cùng kết quả, bộ nhớ khác nhau một trời một vực. Chương 5 đo khác biệt đó; nó thường là 5–10 lần và đó là lý do "cứ dùng hash đi" thường là lời khuyên tốt.</div>
+<div class="callout ok"><strong>Cách mã hoá đã đổi ngay dưới chân bạn, và đó là mẹo hữu ích nhất của Redis.</strong> Một hash nhỏ được lưu dưới dạng <em>listpack</em> — một mảng gọn được quét tuyến tính, thứ vừa nhanh hơn vừa nhỏ hơn nhiều so với một bảng băm ở kích thước này. Một khi một giá trị vượt 64 byte hoặc cái hash vượt 512 trường, Redis lặng lẽ chuyển nó thành một bảng băm thật. Cùng câu lệnh, cùng kết quả, bộ nhớ khác nhau một trời một vực. Chương 5 đo khác biệt đó; nó thường là 5–10 lần và đó là lý do "cứ dùng hash đi" thường là lời khuyên tốt.</div>
 
 <h3>Hai câu lệnh đừng bao giờ chạy trên production, và thứ thay thế</h3>
 <div class="kv-grid">

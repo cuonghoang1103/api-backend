@@ -84,6 +84,7 @@ time redis-cli PING</code></pre>
 PONG
 
 real	0m3.014s</div>
+<div class="callout note"><strong>On Redis 7 and later</strong> <code>DEBUG</code> is refused by default (<code>ERR DEBUG command not allowed</code>). To repeat this experiment, start a throw-away server with <code>redis-server --port 7777 --enable-debug-command local</code> and never turn that on in production.</div>
 <div class="callout warn"><strong>A <code>PING</code> took three seconds, and Redis was not busy — it was blocked.</strong> This is the entire trade. One slow command is not slow for one client; it is slow for <em>every</em> client, including your healthcheck and your connection pool. That is why the complexity notes in the command reference are not academic, why <code>KEYS</code> is dangerous, and why the rest of this course keeps returning to the same question: <em>how long does this command hold the thread?</em></div>
 <div class="kv-grid">
   <div class="kv"><span class="k">O(1) commands</span><span class="v"><code>GET</code>, <code>SET</code>, <code>INCR</code>, <code>HGET</code>, <code>SADD</code>, <code>LPUSH</code>, <code>ZSCORE</code>. Constant time regardless of size. These are safe at any scale, and they are most of what you should be running.</span></div>
@@ -194,6 +195,7 @@ time redis-cli PING</code></pre>
 PONG
 
 real	0m3.014s</div>
+<div class="callout note"><strong>Từ Redis 7</strong>, lệnh <code>DEBUG</code> mặc định bị từ chối (<code>ERR DEBUG command not allowed</code>). Muốn làm lại thí nghiệm này, hãy chạy một máy chủ nháp bằng <code>redis-server --port 7777 --enable-debug-command local</code>, và đừng bao giờ bật nó trên production.</div>
 <div class="callout warn"><strong>Một lệnh <code>PING</code> mất ba giây, và Redis không hề bận — nó bị CHẶN.</strong> Đây là toàn bộ cuộc đánh đổi. Một câu lệnh chậm không phải là chậm với một client; nó chậm với <em>MỌI</em> client, kể cả cái healthcheck và cái bể kết nối của bạn. Đó là lý do những ghi chú về độ phức tạp trong trang tra cứu không hề mang tính hàn lâm, là lý do <code>KEYS</code> nguy hiểm, và là lý do phần còn lại của khoá này cứ quay về đúng một câu hỏi: <em>câu lệnh này giữ cái luồng đó bao lâu?</em></div>
 <div class="kv-grid">
   <div class="kv"><span class="k">Câu lệnh O(1)</span><span class="v"><code>GET</code>, <code>SET</code>, <code>INCR</code>, <code>HGET</code>, <code>SADD</code>, <code>LPUSH</code>, <code>ZSCORE</code>. Thời gian hằng số bất kể kích thước. Chúng an toàn ở mọi quy mô, và chúng chiếm phần lớn những gì bạn nên chạy.</span></div>

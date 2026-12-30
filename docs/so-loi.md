@@ -5,6 +5,48 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Khoá Redis bài 5.2, 5.3, 5.4 — Ngưỡng 128 trường, số byte và mã trả về của HEXPIRE đều khác máy thật (RD-HASH-512)
+- **Triệu chứng:** Bài dạy hash đổi mã hoá khi quá 128 trường, JSON nhỏ hơn hash, `HEXPIRE … XX GT` chạy được, khoá thiếu thì văng lỗi, sự kiện `hexpired` mang tên trường; đề và video đo ra ngược lại.
+- **Nguyên nhân:** content/courses/redis/s05-hash.mjs viết theo trí nhớ (128 là ngưỡng của set và sorted set), khối kết quả gõ tay chứ không dán từ máy.
+- **Cách sửa:** Đo lại trên Redis 7.4 và 8.2.2: ngưỡng hash là 512, JSON 176 byte so với hash 160 byte, chỉ nhận một cờ, khoá thiếu trả -2, sự kiện mang tên khoá, số âm bị từ chối; sửa cả bài lẫn phần giảng theo slide.
+- **Ảnh hưởng:** Người học chia gáo theo ngưỡng sai, chép lệnh `XX GT` là lỗi cú pháp, bắt lỗi cho một trường hợp không bao giờ xảy ra.
+- **Bài học:** Khối "kết quả" trong bài phải dán từ lượt chạy thật, kèm phiên bản; số gõ tay luôn lộ ra khi có người chạy lại.
+
+### 30/12/2026 — Khoá Redis bài 4.4 — Khuyên gói ZREM và RPUSH trong MULTI để khỏi mất việc (RD-MULTI-ZREM)
+- **Triệu chứng:** Làm theo bài thì 200 việc với 20 worker sinh ra 3.801 lần đẩy, tức mỗi việc chạy gần 20 lần.
+- **Nguyên nhân:** content/courses/redis/s04-list-set-zset.mjs coi MULTI như Lua; trong giao dịch không đọc được kết quả `ZREM` nên không rẽ nhánh được.
+- **Cách sửa:** Bài và phần giảng slide chuyển sang script Lua: `ZREM` trả 1 thì mới `RPUSH`.
+- **Ảnh hưởng:** Hoá đơn hay thư bị gửi lặp hàng chục lần khi có nhiều worker.
+- **Bài học:** Cần "đọc kết quả rồi mới quyết định" thì phải là Lua hoặc WATCH; MULTI chỉ gom lệnh.
+
+### 30/12/2026 — Khoá Redis bài 7.2 — "Hết hạn tự nhiên không huỷ WATCH" đã lỗi thời (RD-WATCH-HETHAN)
+- **Triệu chứng:** Bài nói từ 6.0.9 khoá tự hết hạn không làm EXEC trả nil; đo trên 7.4 và 8.2 thì có.
+- **Nguyên nhân:** content/courses/redis/s07-nguyen-tu.mjs hiểu ngược ghi chú phát hành: ngoại lệ chỉ dành cho khoá đã hết hạn từ TRƯỚC lúc gọi WATCH.
+- **Cách sửa:** Sửa bài, phần giảng slide, và lời giải PT2 câu 24 nói rõ trước và sau 6.0.9.
+- **Ảnh hưởng:** Vòng lặp thử lại trên khoá TTL ngắn gặp nil mà không hiểu vì sao.
+- **Bài học:** Ghi chú phát hành phải thử lại bằng một kịch bản hai kết nối rồi mới viết vào bài.
+
+### 30/12/2026 — Khoá Redis bài 11.4 — Số ô băm trong ví dụ Cluster là số bịa (RD-KEYSLOT)
+- **Triệu chứng:** Bài in `KEYSLOT user:1042` = 9842, `session:abc` = 3009, `{u1042}` = 4011; tính CRC16 thật ra 10999, 14788, 15977.
+- **Nguyên nhân:** Khối kết quả ở content/courses/redis/s11-mo-rong.mjs gõ tay, trong khi KEYSLOT là hàm thuần ai cũng tính lại được.
+- **Cách sửa:** Thay bằng số thật, đổi nút sở hữu cho khớp dải ô, đổi khoá ví dụ cục bộ sang `session:a1` (ô 2407 ở nút đầu).
+- **Ảnh hưởng:** Người học chạy thử ra số khác, tưởng máy mình cấu hình sai.
+- **Bài học:** Giá trị tất định thì không có lý do gì để không tính thật.
+
+### 30/12/2026 — Khoá Redis bài 1.1, 4.1, 9.2, 10.2, 10.3 — Hành vi mặc định đổi từ Redis 7 mà bài chưa theo (RD-MACDINH-7)
+- **Triệu chứng:** `DEBUG SLEEP` và `CONFIG SET dir` bị từ chối khi làm theo bài; user ACL mẫu gọi `PING` báo NOPERM; `LINDEX` bị xếp vào lệnh gây nghẽn.
+- **Nguyên nhân:** Bài viết theo Redis 6: chưa có `enable-debug-command`, `enable-protected-configs`; ACL mẫu quên `+@connection`; độ phức tạp trên giấy bị đọc thành thời gian thật.
+- **Cách sửa:** Thêm ghi chú phiên bản, thêm `+@connection`, thay ví dụ nghẽn bằng `LREM`, `LPOS`, `LRANGE 0 -1` có số đo; quiz 10.2 viết lại đáp án.
+- **Ảnh hưởng:** Thí nghiệm đầu khoá hỏng ngay bước một; tài khoản ứng dụng chết vì thư viện khách gửi PING.
+- **Bài học:** Mỗi đời lớn của phần mềm phải chạy lại toàn bộ lệnh trong bài.
+
+### 30/12/2026 — Đề REDIS PT1, PT2, FE, PE — Bốn chỗ lời giải sai và ba câu trùng quiz (RD-DE)
+- **Triệu chứng:** PT1 câu 23 coi LINDEX trên 5 triệu phần tử là lệnh gây nghẽn; FE câu 4 đếm "Cường" là 7 byte; PT2 câu 28 cộng sai; PE câu 5 nói XAUTOCLAIM không trả về mục nào; PT2 câu 3, 8, 9 trùng quiz.
+- **Nguyên nhân:** content/exams/REDIS-*.mjs có câu suy từ lý thuyết thay vì đo, và không đối chiếu với quiz khi soạn.
+- **Cách sửa:** Đo lại trên redis-server 8.2.2 rồi sửa: `LREM` 425 ms so với LINDEX 33 µs; "Cường" 8 byte; thay ba câu trùng; giải lại 140/140 câu.
+- **Ảnh hưởng:** Thí sinh trả lời đúng theo máy thật mà bị chấm sai.
+- **Bài học:** Mọi con số trong đề phải có một lệnh sinh ra nó.
+
 ### 30/12/2026 — Khoá Prisma ORM bài 2.1, 8.4, 9.5 — Danh sách bỏ trống lưu NULL, và extension theo khách thuê làm hỏng createMany (PR-LIST-NULL)
 - **Triệu chứng:** Bài 2.1 nói danh sách rỗng "không bao giờ là NULL", trong khi đề PT1 đo ra NULL; mã mẫu bài 8.4 gọi `createMany` là hỏng; bài 9.5 không nhắc `reltuples` bằng -1.
 - **Nguyên nhân:** Người soạn đề đo thật và chỉ ghi chỗ lệch vào chú thích đầu tệp đề; bài 8.4 trải (`...`) một mảng vào đối tượng nên `data` của `createMany` thành `{0:…,1:…}`.

@@ -53,7 +53,7 @@ console.log(Buffer.byteLength(app) + 1, Buffer.byteLength(wrapped) + 1);
 sau khi Docker bọc lại        255 byte
 hệ số phình                   1.62×
 dấu ngoặc kép bị escape        28 lần (mỗi lần +1 byte)</div>
-<p><strong>1.62×.</strong> Every disk estimate you make from the size of your own log line is off by 62% before anything else happens. Here is what that does at realistic traffic:</p>
+<p><strong>1.62×.</strong> For this 157-byte line, a disk estimate made from its own size is off by 62% before anything else happens. The factor is not a constant: the envelope adds about 70 fixed bytes plus one per escaped quote, so shorter lines bloat more (a 28-byte line measured 3.79×, a 102-byte one 1.86×). Here is what that does at realistic traffic:</p>
 <div class="out">$ node m8.mjs
  50 rps ×  1 dòng/req =    4.3 triệu dòng/ngày  →  thô   0.63 GB  ·  sau bọc   1.03 GB/ngày
  50 rps ×  5 dòng/req =   21.6 triệu dòng/ngày  →  thô   3.16 GB  ·  sau bọc   5.13 GB/ngày
@@ -181,7 +181,7 @@ console.log(Buffer.byteLength(app) + 1, Buffer.byteLength(wrapped) + 1);
 sau khi Docker bọc lại        255 byte
 hệ số phình                   1.62×
 dấu ngoặc kép bị escape        28 lần (mỗi lần +1 byte)</div>
-<p><strong>1,62×.</strong> Mọi ước lượng đĩa bạn tính từ kích thước dòng log của chính mình đều lệch 62% trước khi có bất cứ chuyện gì khác xảy ra. Đây là hệ quả ở mức lưu lượng thực tế:</p>
+<p><strong>1,62×.</strong> Với dòng 157 byte này, ước lượng đĩa tính từ kích thước dòng log lệch 62% trước khi có bất cứ chuyện gì khác xảy ra. Hệ số này không phải hằng số: phong bì thêm khoảng 70 byte cố định, cộng một byte cho mỗi dấu ngoặc kép bị thoát, nên dòng càng ngắn càng phình (đo thật: dòng 28 byte phình 3,79×, dòng 102 byte phình 1,86×). Đây là hệ quả ở mức lưu lượng thực tế:</p>
 <div class="out">$ node m8.mjs
  50 rps ×  1 dòng/req =    4.3 triệu dòng/ngày  →  thô   0.63 GB  ·  sau bọc   1.03 GB/ngày
  50 rps ×  5 dòng/req =   21.6 triệu dòng/ngày  →  thô   3.16 GB  ·  sau bọc   5.13 GB/ngày
@@ -653,14 +653,14 @@ include_images = ["cuonghoangdev_backend"] # ⚠ see the pitfall below
 type = "remap"
 inputs = ["docker"]
 source = '''
-  . = parse_json!(.message)                # ⚠ the ! means: DROP on failure
+  . = parse_json!(.message)                # ⚠ the ! means: ERROR on failure
 '''
 
 [sinks.console]
 type = "console"                           # swap for loki/s3/elasticsearch
 inputs = ["parse"]
 encoding.codec = "json"</code></pre>
-<p>Two characters in that file decide whether it works in production. <code>parse_json!</code> with the bang aborts the event when the line is not valid JSON — and your container emits plenty of non-JSON: Node's startup banner, an unhandled stack trace, Prisma's migration output. All of it silently vanishes. The safe form keeps the line either way:</p>
+<p>Two characters in that file decide whether it works in production. <code>parse_json!</code> with the bang makes the whole program fail when the line is not valid JSON — and your container emits plenty of non-JSON: Node's startup banner, an unhandled stack trace, Prisma's migration output. What happens next depends on one setting. By default (<code>drop_on_error = false</code>) Vector passes the event through <em>unparsed</em> and logs an error for every such line; set <code>drop_on_error = true</code> and all of it vanishes. The explicit form does not depend on that setting, keeps the line, and flags it so you can query for it:</p>
 <pre><code class="language-toml">source = '''
   parsed, err = parse_json(.message)       # no bang → returns an error
   if err == null {
@@ -805,14 +805,14 @@ include_images = ["cuonghoangdev_backend"] # ⚠ xem cái bẫy bên dưới
 type = "remap"
 inputs = ["docker"]
 source = '''
-  . = parse_json!(.message)                # ⚠ dấu ! nghĩa là: HỎNG thì VỨT
+  . = parse_json!(.message)                # ⚠ dấu ! nghĩa là: HỎNG thì LỖI
 '''
 
 [sinks.console]
 type = "console"                           # đổi sang loki/s3/elasticsearch
 inputs = ["parse"]
 encoding.codec = "json"</code></pre>
-<p>Hai ký tự trong file đó quyết định nó có chạy được trên production hay không. <code>parse_json!</code> với dấu chấm than sẽ huỷ sự kiện khi dòng log không phải JSON hợp lệ — mà container của bạn phát ra khối thứ không phải JSON: dòng chào lúc Node khởi động, một stack trace không bắt được, đầu ra của Prisma lúc migrate. Tất cả biến mất trong im lặng. Dạng an toàn giữ lại dòng log trong cả hai trường hợp:</p>
+<p>Hai ký tự trong file đó quyết định nó có chạy được trên production hay không. <code>parse_json!</code> với dấu chấm than làm cả đoạn chương trình báo lỗi khi dòng log không phải JSON hợp lệ — mà container của bạn phát ra khối thứ không phải JSON: dòng chào lúc Node khởi động, một stack trace không bắt được, đầu ra của Prisma lúc migrate. Chuyện xảy ra tiếp theo tuỳ một thiết lập. Mặc định (<code>drop_on_error = false</code>) Vector cho sự kiện đi qua ở dạng <em>chưa bóc</em> và ghi một lỗi cho mỗi dòng như vậy; đặt <code>drop_on_error = true</code> thì tất cả biến mất. Dạng viết tường minh dưới đây không phụ thuộc thiết lập đó, luôn giữ dòng log và gắn cờ để bạn truy vấn được:</p>
 <pre><code class="language-toml">source = '''
   parsed, err = parse_json(.message)       # không có ! → trả về lỗi
   if err == null {

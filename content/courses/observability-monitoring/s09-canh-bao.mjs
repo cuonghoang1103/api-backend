@@ -357,15 +357,15 @@ chính xác về cái chỉ số.</code></pre>
 <pre><code>Take "alert when p99 &gt; 500ms" against the distribution
 measured in lesson 4.2:
 
-  p50 15.2ms · p95 21.7ms · p99 989.4ms
+  p50 18.3ms · p95 27.6ms · p99 1,098ms
 
   The alert is ALREADY FIRING. It has been firing since
-  the day it was created, because 989 &gt; 500, and 989 is
+  the day it was created, because 1,098 &gt; 500, and that is
   this service's NORMAL p99.
 
   Two outcomes, both bad:
     · It gets muted (lesson 9.1's pitfall), permanently.
-    · Or the threshold is raised to 1200ms to stop the
+    · Or the threshold is raised to 1500ms to stop the
       noise — a number now chosen by "make the alert stop"
       rather than by anything about users.
 
@@ -382,7 +382,7 @@ quantile_over_time(0.99,
   histogram_quantile(0.99,
     sum by (le) (rate(http_request_duration_seconds_bucket[5m])))[14d:1h])</code></pre>
 <pre><code>Say that returns 1.31s as the worst hour in two weeks,
-with a typical hour around 0.99s.
+with a typical hour around 1.1s.
 
   threshold = worst normal × 1.5  = ~2.0s
 
@@ -407,8 +407,8 @@ current behaviour is not acceptable in the first place.
    type over the top of a save that has not landed."
 
   → threshold 1s, regardless of what p99 is today.
-  → and today's p99 of 989ms means you are one bad
-    day away from breaking that promise, which is
+  → and today's p99 of 1,098ms means that promise is
+    already broken for 1 request in 100, which is
     itself worth knowing.
 
 The difference between the two methods:
@@ -534,14 +534,14 @@ fires are the same amount of information: none.</code></pre>
 <pre><code>Hãy lấy "cảnh báo khi p99 &gt; 500ms" đặt cạnh cái phân bố đo được
 ở bài 4.2:
 
-  p50 15,2ms · p95 21,7ms · p99 989,4ms
+  p50 18,3ms · p95 27,6ms · p99 1.098ms
 
   Cái cảnh báo ĐANG NỔ SẴN. Nó nổ từ cái ngày nó được tạo ra, vì
-  989 &gt; 500, mà 989 chính là p99 BÌNH THƯỜNG của dịch vụ này.
+  1.098 &gt; 500, mà đó chính là p99 BÌNH THƯỜNG của dịch vụ này.
 
   Hai kết cục, cả hai đều tệ:
     · Nó bị tắt tiếng (cái bẫy ở bài 9.1), vĩnh viễn.
-    · Hoặc cái ngưỡng được nâng lên 1200ms để dập tiếng ồn —
+    · Hoặc cái ngưỡng được nâng lên 1500ms để dập tiếng ồn —
       một con số giờ được chọn theo tiêu chí "làm cho cảnh báo
       im đi" chứ không theo bất cứ điều gì về người dùng.
 
@@ -558,7 +558,7 @@ quantile_over_time(0.99,
   histogram_quantile(0.99,
     sum by (le) (rate(http_request_duration_seconds_bucket[5m])))[14d:1h])</code></pre>
 <pre><code>Giả sử nó trả về 1,31s là giờ tệ nhất trong hai tuần, với một giờ
-điển hình quanh 0,99s.
+điển hình quanh 1,1s.
 
   ngưỡng = bình thường tệ nhất × 1,5  = ~2,0s
 
@@ -582,8 +582,8 @@ chấp nhận được ngay từ đầu.
    ta gõ đè lên một lần lưu chưa kịp đáp."
 
   → ngưỡng 1s, bất kể hôm nay p99 là bao nhiêu.
-  → và cái p99 989ms của hôm nay nghĩa là bạn chỉ cách một ngày
-    xấu trời là phá vỡ lời hứa đó, mà tự nó cũng đáng biết.
+  → và cái p99 1.098ms của hôm nay nghĩa là lời hứa đó đã vỡ
+    với 1 trên 100 request, mà tự nó cũng đáng biết.
 
 Khác biệt giữa hai cách:
 
@@ -775,7 +775,7 @@ tỉ lệ lỗi   hệ số đốt   cạn ngân sách sau
   cửa sổ 6 giờ   hệ số đốt ≥    6  = tỉ lệ lỗi 0.60%  → gọi ngay — 5% ngân sách trong 6 giờ
   cửa sổ 3 ngày  hệ số đốt ≥    1  = tỉ lệ lỗi 0.10%  → mở phiếu — 10% ngân sách trong 3 ngày</div>
 <pre><code class="language-yaml">- alert: ErrorBudgetBurningFast
-  # Two windows: the short one detects, the long one confirms.
+  # Two windows: the long one says it matters, the short one says it is STILL happening.
   # Both must be over threshold, which kills single-spike noise.
   expr: |
     (
@@ -798,7 +798,7 @@ tỉ lệ lỗi   hệ số đốt   cạn ngân sách sau
     summary: "10% of the monthly budget spent over 3 days"</code></pre>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Two rules cover the whole severity range</span><span class="lz-d">A catastrophic outage and a slow bleed both get caught, by the same metric, with no separate thresholds for &quot;a bit broken&quot; and &quot;very broken&quot;.</span></div>
-  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">The short-window clause is what prevents late alerts</span><span class="lz-d">A 1-hour window alone takes ~20 minutes to cross its threshold during a total outage. Requiring the 5-minute window too means it fires in about 5.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">The short-window clause is what makes the alert stop</span><span class="lz-d">In a total outage both windows cross in about a minute (1.44% of an hour is only 52 seconds of errors), so the short one does not speed anything up: an AND is never true before its later half. It earns its place after the fix. The 1-hour window keeps burning for most of an hour; the 5-minute one clears within minutes, and the page goes quiet.</span></div>
   <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">The long-window clause is what prevents false alerts</span><span class="lz-d">A 30-second blip moves the 5-minute window but not the 1-hour one. Both must agree, so transients are filtered without a <code>for:</code> delay.</span></div>
   <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Every threshold traces back to one decision</span><span class="lz-d">The 0.001 is the SLO. Change the SLO and every number moves consistently. No individual threshold has to be defended again.</span></div>
 </div>
@@ -862,8 +862,8 @@ real decision.</code></pre>
   <div class="kv"><span class="k">SLI</span><span class="v">Service Level Indicator — the measured fraction of good events (e.g. fast, non-error requests).</span></div>
   <div class="kv"><span class="k">SLO</span><span class="v">Service Level Objective — the target for the SLI, e.g. 99.9% over 30 days.</span></div>
   <div class="kv"><span class="k">Error budget</span><span class="v">The allowed badness: 100% minus the SLO, expressed as time or request count.</span></div>
-  <div class="kv"><span class="k">Burn rate</span><span class="v">How fast you are consuming the error budget; high burn over a short window = page.</span></div>
-  <div class="kv"><span class="k">Multi-window alert</span><span class="v">Pairing a short fast-burn and a long slow-burn window to catch both sharp and slow failures.</span></div>
+  <div class="kv"><span class="k">Burn rate</span><span class="v">How fast you are consuming the error budget; 14.4× over an hour = page, 1× over three days = ticket.</span></div>
+  <div class="kv"><span class="k">Multi-window alert</span><span class="v">Requiring a long and a short window together: the long one ignores blips, the short one ends the alert soon after the fix.</span></div>
 </div>
 
 <h3>📌 Summary</h3>
@@ -980,7 +980,7 @@ tỉ lệ lỗi   hệ số đốt   cạn ngân sách sau
     summary: "Đã tiêu 10% ngân sách tháng trong 3 ngày"</code></pre>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Hai cái luật phủ trọn dải mức độ nghiêm trọng</span><span class="lz-d">Một sự cố thảm hoạ và một cú rỉ máu chậm đều bị bắt, bằng cùng một chỉ số, không cần ngưỡng riêng cho &quot;hơi hỏng&quot; và &quot;hỏng nặng&quot;.</span></div>
-  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Mệnh đề cửa-sổ-ngắn là thứ ngăn cảnh báo tới muộn</span><span class="lz-d">Chỉ mình cửa sổ 1 giờ thì mất ~20 phút mới vượt được ngưỡng của nó trong một sự cố toàn phần. Đòi cả cửa sổ 5 phút nữa nghĩa là nó nổ trong khoảng 5 phút.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Mệnh đề cửa-sổ-ngắn là thứ làm cảnh báo TẮT đúng lúc</span><span class="lz-d">Trong một sự cố toàn phần, cả hai cửa sổ đều vượt ngưỡng sau khoảng một phút (1,44% của một giờ chỉ là 52 giây lỗi), nên cửa sổ ngắn không làm nó nổ sớm hơn: một phép VÀ không bao giờ đúng trước vế tới muộn hơn. Nó có ích SAU khi đã sửa xong. Cửa sổ 1 giờ còn đỏ gần một giờ nữa; cửa sổ 5 phút sạch trong vài phút, và cảnh báo im.</span></div>
   <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Mệnh đề cửa-sổ-dài là thứ ngăn cảnh báo giả</span><span class="lz-d">Một cái chớp 30 giây làm nhúc nhích cửa sổ 5 phút nhưng không nhúc nhích cửa sổ 1 giờ. Cả hai phải đồng thuận, nên thứ thoáng qua bị lọc mà không cần một khoảng trễ <code>for:</code>.</span></div>
   <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Mọi ngưỡng đều lần ngược về MỘT quyết định</span><span class="lz-d">Cái 0.001 chính là SLO. Đổi SLO thì mọi con số dịch chuyển một cách nhất quán. Không có cái ngưỡng riêng lẻ nào phải đi bảo vệ lại.</span></div>
 </div>
@@ -1043,8 +1043,8 @@ cái thứ ba cho tới khi hai cái đầu đã dẫn tới một quyết đị
   <div class="kv"><span class="k">SLI</span><span class="v">Chỉ báo mức dịch vụ — tỷ lệ sự kiện tốt đo được (ví dụ request nhanh, không lỗi).</span></div>
   <div class="kv"><span class="k">SLO</span><span class="v">Mục tiêu mức dịch vụ — đích của SLI, ví dụ 99,9% trên 30 ngày.</span></div>
   <div class="kv"><span class="k">Ngân sách lỗi</span><span class="v">Phần hỏng được phép: 100% trừ đi SLO, tính theo thời gian hoặc số request.</span></div>
-  <div class="kv"><span class="k">Burn rate (tốc độ đốt)</span><span class="v">Bạn đang tiêu ngân sách lỗi nhanh tới đâu; đốt mạnh trong cửa sổ ngắn = page.</span></div>
-  <div class="kv"><span class="k">Cảnh báo đa cửa sổ</span><span class="v">Ghép một cửa sổ ngắn đốt-nhanh và một cửa sổ dài đốt-chậm để bắt cả hỏng gắt lẫn hỏng chậm.</span></div>
+  <div class="kv"><span class="k">Burn rate (tốc độ đốt)</span><span class="v">Bạn đang tiêu ngân sách lỗi nhanh tới đâu; 14,4 lần trong một giờ = page, 1 lần trong ba ngày = ticket.</span></div>
+  <div class="kv"><span class="k">Cảnh báo đa cửa sổ</span><span class="v">Đòi cả cửa sổ dài lẫn cửa sổ ngắn cùng vượt ngưỡng: cửa sổ dài bỏ qua cú chớp, cửa sổ ngắn tắt cảnh báo sớm sau khi sửa xong.</span></div>
 </div>
 
 <h3>📌 Tóm tắt</h3>
@@ -1480,7 +1480,7 @@ những cảnh báo duy nhất có một lý do tồn tại đã được chứn
           {
             question: 'You copy "alert when p99 > 500ms" onto a service whose normal p99 is 989ms. What happens?|||Bạn chép "cảnh báo khi p99 > 500ms" vào một dịch vụ có p99 bình thường là 989ms. Chuyện gì xảy ra?',
             options: [
-              'It fires from the day it is created and never stops, so it gets muted permanently or raised to 1200ms — a number now chosen to make the noise stop rather than by anything about users. A threshold with no derivation cannot be defended, tuned or explained.|||Nó nổ từ ngày được tạo ra và không bao giờ ngừng, nên nó bị tắt tiếng vĩnh viễn hoặc bị nâng lên 1200ms — một con số giờ được chọn để dập tiếng ồn chứ không theo bất cứ điều gì về người dùng. Một cái ngưỡng không có nguồn gốc thì không bảo vệ được, không chỉnh được, không giải thích được.',
+              'It fires from the day it is created and never stops, so it gets muted permanently or raised to 1500ms — a number now chosen to make the noise stop rather than by anything about users. A threshold with no derivation cannot be defended, tuned or explained.|||Nó nổ từ ngày được tạo ra và không bao giờ ngừng, nên nó bị tắt tiếng vĩnh viễn hoặc bị nâng lên 1500ms — một con số giờ được chọn để dập tiếng ồn chứ không theo bất cứ điều gì về người dùng. Một cái ngưỡng không có nguồn gốc thì không bảo vệ được, không chỉnh được, không giải thích được.',
               'It correctly catches the service being slow|||Nó bắt đúng việc dịch vụ đang chậm',
               'Nothing — 500ms is a widely accepted standard|||Không gì cả — 500ms là một chuẩn được chấp nhận rộng rãi',
               'It fires only during traffic spikes|||Nó chỉ nổ trong những cơn dồn lưu lượng',
@@ -1502,7 +1502,7 @@ những cảnh báo duy nhất có một lý do tồn tại đã được chứn
           {
             question: 'Why does a burn-rate alert use two windows — 5 minutes AND 1 hour — that must both be over threshold?|||Vì sao một cảnh báo tốc-độ-đốt dùng HAI cửa sổ — 5 phút VÀ 1 giờ — mà cả hai đều phải vượt ngưỡng?',
             options: [
-              'The short window detects fast: a 1-hour window alone takes about 20 minutes to cross its threshold during a total outage, while requiring the 5-minute one too fires in about 5. The long window confirms: a 30-second blip moves the short window but not the long one, so transients are filtered without a "for:" delay.|||Cửa sổ ngắn PHÁT HIỆN nhanh: chỉ mình cửa sổ 1 giờ thì mất khoảng 20 phút mới vượt ngưỡng trong một sự cố toàn phần, còn đòi thêm cửa sổ 5 phút thì nó nổ trong khoảng 5 phút. Cửa sổ dài XÁC NHẬN: một cái chớp 30 giây làm nhúc nhích cửa sổ ngắn nhưng không nhúc nhích cửa sổ dài, nên thứ thoáng qua bị lọc mà không cần một khoảng trễ "for:".',
+              'The long window filters: a 30-second blip moves the short window but not the long one, so transients never page, without a "for:" delay. The short window makes it stop: after the fix the 1-hour window stays above its threshold for most of an hour, while the 5-minute one clears in minutes. It does not make the alert fire sooner.|||Cửa sổ dài LỌC: một cái chớp 30 giây làm nhúc nhích cửa sổ ngắn nhưng không nhúc nhích cửa sổ dài, nên thứ thoáng qua không gọi ai dậy, mà không cần khoảng trễ "for:". Cửa sổ ngắn làm cảnh báo TẮT: sửa xong thì cửa sổ 1 giờ còn vượt ngưỡng gần một giờ, còn cửa sổ 5 phút sạch sau vài phút. Nó không làm cảnh báo nổ sớm hơn.',
               'To reduce the query load on Prometheus|||Để giảm tải truy vấn cho Prometheus',
               'Because Alertmanager requires at least two expressions|||Vì Alertmanager đòi ít nhất hai biểu thức',
               'To alert separately on fast and slow burns|||Để cảnh báo riêng cho đốt nhanh và đốt chậm',

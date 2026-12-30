@@ -421,6 +421,11 @@ A gap looks like "traffic stopped". It is much more often
     scraped yet.
   · Prometheus itself was down.
 
+And sometimes there is no gap to see at all. rate(...[1m])
+still has old samples in its window, so a 50-second outage
+measured in this course drew a DIP, as if traffic had fallen
+by two thirds. Only the raw counter showed the hole.
+
 Distinguishing them takes one panel: up{job="backend"}.
   up = 0 → we could not scrape. The gap is OURS.
   up = 1 with a flat zero → traffic really stopped.
@@ -432,7 +437,7 @@ that tells you whether to trust the other fourteen.</code></pre>
 <pre><code>Grafana's default "Mean" legend calculation, and the
 default single-line latency panel, are both averages —
 which lesson 4.2 measured as describing nobody: mean
-39.5ms against a p50 of 15.2 and a p99 of 989.
+47.6ms against a p50 of 18.3 and a p99 of 1,098.
 
 The subtle version: a legend that shows Mean while the
 LINE shows p99. The line is honest and the number under
@@ -580,6 +585,11 @@ là "chúng ta đã ngừng NHẬN ĐƯỢC dữ liệu" hơn nhiều:
   · Container khởi động lại và cái mới chưa được quét.
   · Chính Prometheus chết.
 
+Và có khi chẳng có khoảng trống nào để mà thấy. rate(...[1m])
+vẫn còn mẫu cũ trong cửa sổ, nên một lần dừng 50 giây đo trong
+khoá này hiện ra thành một cú TỤT, như thể lưu lượng giảm hai
+phần ba. Chỉ counter thô mới lộ ra chỗ trống.
+
 Phân biệt chúng chỉ tốn một cái ô: up{job="backend"}.
   up = 0 → chúng ta không quét được. Cái khoảng trống là CỦA TA.
   up = 1 mà phẳng ở không → lưu lượng thật sự đã dừng.
@@ -590,7 +600,7 @@ nên tin mười bốn cái kia hay không.</code></pre>
 <h3>Nói dối 6 — cái trung bình nấp trong một đồ thị bạn không chọn</h3>
 <pre><code>Phép tính chú giải "Mean" mặc định của Grafana, và cái ô độ trễ
 một-đường mặc định, đều là TRUNG BÌNH — thứ mà bài 4.2 đo được là
-mô tả KHÔNG AI: trung bình 39,5ms so với p50 15,2 và p99 989.
+mô tả KHÔNG AI: trung bình 47,6ms so với p50 18,3 và p99 1.098.
 
 Bản tinh vi hơn: một chú giải hiện Mean trong khi ĐƯỜNG thì hiện
 p99. Cái đường thì trung thực còn con số bên dưới nó thì không,

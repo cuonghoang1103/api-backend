@@ -180,7 +180,7 @@ export default {
             B('Only (a) is really needed; (b) is a habit carried over from HTTP polling UIs', 'Thật ra chỉ cần (a); (b) là thói quen mang từ giao diện HTTP polling sang'),
             B('(b) is a fallback for (a): if the throttle timer drifts, the receiver corrects it', '(b) là phương án dự phòng cho (a): nếu bộ đếm throttle trôi thì người nhận sẽ chỉnh lại'),
             B('(a) is about correctness, (b) is about cost: (b) lets the server skip the fan-out entirely', '(a) là chuyện đúng đắn, (b) là chuyện chi phí: (b) cho phép máy chủ bỏ hẳn việc toả gói'),
-            B('(a) is about cost, (b) is about correctness: without (b) the indicator stays lit when the "stop" never arrives', '(a) là chuyện chi phí, (b) là chuyện đúng đắn: không có (b) thì chỉ báo sáng mãi khi tín hiệu "dừng" không bao giờ tới'),
+            B('(a) is about cost, (b) is about correctness: a lost "stop" would leave it lit forever', '(a) là chuyện chi phí, (b) là chuyện đúng đắn: mất tín hiệu "dừng" là nó sáng mãi'),
           ],
           correct: 3,
           explanation: EX(
@@ -197,7 +197,7 @@ export default {
           options: [
             B('DELIVERED means the DB write committed; READ means the packet reached the recipient socket', 'DELIVERED nghĩa là lệnh ghi cơ sở dữ liệu đã commit; READ nghĩa là gói tin đã tới socket người nhận'),
             B('They are the same event; READ is just the label used once the sender has been notified', 'Chúng là cùng một sự kiện; READ chỉ là cái nhãn dùng sau khi người gửi đã được báo'),
-            B('DELIVERED means the recipient socket acked the packet; READ means a human actually looked at it', 'DELIVERED nghĩa là socket người nhận đã ack gói tin; READ nghĩa là một con người đã thật sự nhìn thấy nó'),
+            B('DELIVERED means the socket acked the packet; READ means a person actually looked', 'DELIVERED nghĩa là socket đã ack gói tin; READ nghĩa là có người thật sự nhìn thấy'),
             B('DELIVERED is emitted by the sender optimistically; READ is the only one the server records', 'DELIVERED do người gửi tự phát một cách lạc quan; READ là cái duy nhất máy chủ có ghi lại'),
           ],
           correct: 2,
@@ -258,7 +258,7 @@ export default {
             'Một ứng dụng được nhân từ một tiến trình lên bốn bản Docker với sticky session đã cấu hình đúng, nhưng không có adapter. Triệu chứng là gì?',
           ),
           options: [
-            B('Roughly a quarter of the intended recipients get each message, and no error appears anywhere', 'Chừng một phần tư số người cần nhận nhận được mỗi tin, và không có lỗi nào xuất hiện ở đâu cả'),
+            B('About a quarter of the recipients get each message, with no error', 'Chừng một phần tư người nhận được mỗi tin, không báo lỗi gì'),
             B('Every emit throws <code>ERR_NO_ADAPTER</code> until you attach one', 'Mọi lệnh emit ném <code>ERR_NO_ADAPTER</code> cho tới khi bạn gắn một adapter'),
             B('Polling clients get HTTP 400 and WebSocket clients are fine', 'Client polling nhận HTTP 400, còn client WebSocket vẫn ổn'),
             B('Everything works: sticky sessions already keep each conversation on one worker', 'Mọi thứ vẫn chạy: sticky session đã giữ mỗi cuộc trò chuyện trên một worker'),
@@ -303,7 +303,7 @@ export default {
             B('It calls <code>cb(null, [])</code> straight away, since there are no other servers to ask', 'Nó gọi <code>cb(null, [])</code> ngay lập tức, vì không còn máy chủ nào khác để hỏi'),
             B('It throws synchronously, so a <code>try/catch</code> around the call is enough to detect it', 'Nó ném lỗi đồng bộ, nên bọc lời gọi trong <code>try/catch</code> là đủ để phát hiện'),
             B('It calls <code>cb(err)</code> after the ack timeout with a "not supported" message', 'Nó gọi <code>cb(err)</code> sau khi hết giờ ack, kèm thông điệp "không hỗ trợ"'),
-            B('It logs "this adapter does not support the serverSideEmit() functionality" and the callback never runs', 'Nó ghi log "this adapter does not support the serverSideEmit() functionality" và callback không bao giờ chạy'),
+            B('It logs that the adapter does not support it, and the callback never runs', 'Nó ghi log rằng adapter không hỗ trợ, và callback không bao giờ chạy'),
           ],
           correct: 3,
           explanation: EX(
@@ -319,14 +319,14 @@ export default {
           ),
           options: [
             B('The callback receives three responses, not four — the sender never answers itself', 'Callback nhận ba phản hồi chứ không phải bốn — người gửi không bao giờ tự trả lời chính mình'),
-            B('If one worker is slow you get an error and NO partial results at all', 'Nếu một worker chậm thì bạn nhận lỗi và KHÔNG có kết quả từng phần nào cả'),
+            B('If one worker is slow you get an error plus only the answers that had arrived', 'Nếu một worker chậm thì bạn nhận lỗi kèm đúng những câu trả lời đã về'),
             B('The responses arrive sorted by worker pid, so you can identify who answered', 'Các phản hồi về theo thứ tự pid của worker, nên bạn nhận diện được ai đã trả lời'),
             B('You may pass a callback as an argument; the adapter will invoke it on each worker', 'Bạn được phép truyền một hàm callback làm tham số; adapter sẽ gọi nó trên từng worker'),
           ],
           correct: [0, 1],
           explanation: EX(
-            'The sender is excluded, so a four-worker cluster gives three answers and you must add your own local number to get a total — forgetting that is a dashboard that is quietly 25% low. The callback is all-or-nothing: one slow worker turns the whole thing into an error with no partial data, which is why this belongs on an admin page and never on a user path. Arguments must serialise, so functions are out, and nothing about the ordering is promised.',
-            'Người gửi bị loại ra, nên cụm bốn worker cho ba câu trả lời và bạn phải tự cộng thêm con số cục bộ của mình mới ra tổng — quên điều đó là có một bảng điều khiển âm thầm thiếu 25%. Callback theo lối được-tất-cả-hoặc-không-gì: một worker chậm biến cả lời gọi thành lỗi mà không có dữ liệu từng phần, nên thứ này thuộc về trang quản trị chứ không bao giờ nằm trên đường đi của người dùng. Tham số phải tuần tự hoá được nên hàm thì không, và không có lời hứa nào về thứ tự.',
+            'The sender is excluded, so a four-worker cluster gives three answers and you must add your own local number to get a total — forgetting that is a dashboard that is quietly 25% low. One slow worker makes the callback wait out the timeout (5 seconds by default) and then hands you an error together with a short array, so check the error before you sum. That wait is why this belongs on an admin page and never on a user path. Arguments must serialise, so functions are out, and nothing about the ordering is promised.',
+            'Người gửi bị loại ra, nên cụm bốn worker cho ba câu trả lời và bạn phải tự cộng thêm con số cục bộ của mình mới ra tổng — quên điều đó là có một bảng điều khiển âm thầm thiếu 25%. Một worker chậm làm callback chờ hết hạn (mặc định 5 giây) rồi đưa bạn một lỗi kèm một mảng thiếu, nên phải kiểm lỗi trước khi cộng. Chính khoảng chờ đó khiến thứ này thuộc về trang quản trị chứ không bao giờ nằm trên đường đi của người dùng. Tham số phải tuần tự hoá được nên hàm thì không, và không có lời hứa nào về thứ tự.',
           ),
         }),
 
@@ -355,7 +355,7 @@ export default {
           ),
           options: [
             B('It is not required — revoking the token invalidates the socket on its next heartbeat', 'Không cần — thu hồi token làm socket mất hiệu lực ở nhịp tim kế tiếp'),
-            B('Because a socket authenticated an hour ago keeps receiving events; the token is only checked at handshake', 'Vì một socket đã xác thực từ một giờ trước vẫn nhận sự kiện; token chỉ được kiểm lúc bắt tay'),
+            B('Because the token is only checked at handshake; an open socket keeps receiving', 'Vì token chỉ được kiểm lúc bắt tay; socket đang mở vẫn nhận sự kiện'),
             B('Because it forces the client to reload, which clears the token from <code>localStorage</code>', 'Vì nó buộc client tải lại trang, nhờ đó xoá token khỏi <code>localStorage</code>'),
             B('Because the adapter refuses to route to a socket whose token is no longer in the database', 'Vì adapter từ chối định tuyến tới một socket có token không còn trong cơ sở dữ liệu'),
           ],
@@ -393,7 +393,7 @@ export default {
             B('The Postgres adapter is the safest default here: it reuses the database and has no payload limit', 'Postgres adapter là lựa chọn mặc định an toàn nhất ở đây: nó tái dùng cơ sở dữ liệu và không giới hạn kích thước payload'),
             B('No adapter is needed on one machine: workers under <code>node:cluster</code> share memory', 'Không cần adapter khi ở trên một máy: worker dưới <code>node:cluster</code> dùng chung bộ nhớ'),
             B('Only the Redis adapter can work, because <code>node:cluster</code> workers are separate processes', 'Chỉ Redis adapter chạy được, vì các worker của <code>node:cluster</code> là những tiến trình riêng'),
-            B('Either the cluster adapter or the Redis adapter works; Redis wins as soon as a second machine appears', 'Cả cluster adapter lẫn Redis adapter đều dùng được; Redis thắng ngay khi có máy thứ hai xuất hiện'),
+            B('The cluster adapter or Redis both work; Redis wins once a second machine appears', 'Cluster adapter hay Redis đều được; Redis thắng khi có máy thứ hai'),
           ],
           correct: 3,
           explanation: EX(
@@ -409,7 +409,7 @@ export default {
             'Một client chạy <code>socket.timeout(100).emit("cham", "x", cb)</code> nhắm vào một handler mãi 400 ms sau mới gọi lại. <code>cb</code> nhận đúng những gì?',
           ),
           options: [
-            B('<code>cb(err)</code> where <code>err.message</code> is <code>"operation has timed out"</code>, and the second argument is <code>undefined</code>', '<code>cb(err)</code> với <code>err.message</code> là <code>"operation has timed out"</code>, và tham số thứ hai là <code>undefined</code>'),
+            B('<code>cb(err)</code> with <code>err.message</code> equal to <code>"operation has timed out"</code>', '<code>cb(err)</code> với <code>err.message</code> là <code>"operation has timed out"</code>'),
             B('<code>cb(err)</code> where <code>err.message</code> is <code>"ETIMEDOUT"</code>', '<code>cb(err)</code> với <code>err.message</code> là <code>"ETIMEDOUT"</code>'),
             B('Nothing — a timed-out emit drops the callback entirely to avoid a late double call', 'Không gì cả — một emit hết giờ sẽ bỏ hẳn callback để tránh gọi trùng về sau'),
             B('<code>cb(null, undefined)</code>, and you are expected to detect the timeout yourself', '<code>cb(null, undefined)</code>, và bạn phải tự phát hiện việc hết giờ'),
@@ -517,7 +517,7 @@ export default {
             'Socket.IO thật sự cho bảo đảm nào về thứ tự?',
           ),
           options: [
-            B('Order is preserved for one socket only; across two sockets, two workers, or a reconnect it is not', 'Thứ tự được giữ trong phạm vi một socket; giữa hai socket, hai worker, hay qua một lần nối lại thì không'),
+            B('Within one socket only; not across two sockets, two workers or a reconnect', 'Chỉ trong một socket; không giữa hai socket, hai worker hay qua lần nối lại'),
             B('Order is preserved globally per room, because the adapter serialises the room queue', 'Thứ tự được giữ toàn cục theo từng room, vì adapter tuần tự hoá hàng đợi của room'),
             B('Order is preserved only on WebSocket; polling may reorder because each poll is its own request', 'Thứ tự chỉ được giữ trên WebSocket; polling có thể đảo thứ tự vì mỗi lượt poll là một request riêng'),
             B('No ordering guarantee at all — TCP reorders, so you must always add sequence numbers', 'Không có bảo đảm thứ tự nào cả — TCP đảo thứ tự, nên bạn luôn phải thêm số thứ tự'),
@@ -538,7 +538,7 @@ export default {
           options: [
             B('Audio goes over the socket and video goes peer-to-peer, because audio is small enough', 'Âm thanh đi qua socket còn video đi ngang hàng, vì âm thanh đủ nhỏ'),
             B('Both signalling and media go over the socket; WebRTC only handles encoding', 'Cả tín hiệu lẫn nội dung đều đi qua socket; WebRTC chỉ lo việc mã hoá'),
-            B('Only signalling: SDP offer, SDP answer and ICE candidates. Media goes peer-to-peer over RTP/UDP', 'Chỉ tín hiệu: SDP offer, SDP answer và ICE candidate. Nội dung đi ngang hàng qua RTP/UDP'),
+            B('Only signalling: SDP and ICE candidates. Media goes peer-to-peer over UDP', 'Chỉ tín hiệu: SDP và ICE candidate. Hình tiếng đi ngang hàng qua UDP'),
             B('Only ICE candidates; the SDP is exchanged directly between browsers via STUN', 'Chỉ ICE candidate; SDP được hai trình duyệt trao đổi trực tiếp qua STUN'),
           ],
           correct: 2,
@@ -557,7 +557,7 @@ export default {
             B('H.264 is not a valid codec in an SDP <code>m=video</code> line, so the rewrite cannot be expressed', 'H.264 không phải bộ mã hoá hợp lệ trong dòng <code>m=video</code> của SDP, nên không viết được phép sửa đó'),
             B('The SDP is encrypted end-to-end by DTLS, so the server cannot read it in the first place', 'SDP được DTLS mã hoá đầu-cuối nên máy chủ vốn không đọc được'),
             B('It would work but costs CPU, so it should be done in a worker thread', 'Nó sẽ chạy được nhưng tốn CPU, nên phải làm trong một worker thread'),
-            B('SDP munging on the server breaks negotiation for everyone else, and the fix belongs on the client', 'Sửa SDP ở máy chủ làm hỏng đàm phán cho tất cả những người khác, và chỗ sửa đúng là ở client'),
+            B('It breaks negotiation for everyone else; the fix belongs on the client', 'Nó làm hỏng đàm phán của mọi người khác; chỗ sửa là ở client'),
           ],
           correct: 3,
           explanation: EX(
@@ -592,7 +592,7 @@ export default {
           options: [
             B('Full-cone NAT, because it maps every destination to a different port', 'Full-cone NAT, vì nó ánh xạ mỗi đích tới một cổng khác nhau'),
             B('Port-restricted NAT, because it blocks UDP entirely and forces a TCP fallback', 'Port-restricted NAT, vì nó chặn hẳn UDP và ép phải lùi về TCP'),
-            B('Symmetric NAT, because the external port differs per destination so STUN cannot predict it — those calls need TURN', 'Symmetric NAT, vì cổng bên ngoài khác nhau theo từng đích nên STUN không đoán được — những cuộc gọi đó cần TURN'),
+            B('Symmetric NAT, because the external port differs per destination; it needs TURN', 'Symmetric NAT, vì cổng ngoài khác nhau theo từng đích; phải dùng TURN'),
             B('Carrier-grade NAT, because it assigns IPv6 addresses that browsers refuse for WebRTC', 'Carrier-grade NAT, vì nó cấp địa chỉ IPv6 mà trình duyệt từ chối dùng cho WebRTC'),
           ],
           correct: 2,
@@ -611,12 +611,12 @@ export default {
             B('56 connections; the breaking point is the server, which must relay all of them', '56 kết nối; điểm gãy là máy chủ, vì nó phải relay hết ngần ấy'),
             B('8 connections, one per participant; the breaking point is the signalling channel', '8 kết nối, mỗi người một cái; điểm gãy là kênh tín hiệu'),
             B('64 connections; the breaking point is browser memory', '64 kết nối; điểm gãy là bộ nhớ trình duyệt'),
-            B('28 connections; the breaking point is each participant\'s UPLOAD, which must carry 7 copies of their own stream', '28 kết nối; điểm gãy là băng thông TẢI LÊN của từng người, phải chở 7 bản sao dòng của chính họ'),
+            B('28 connections; the breaking point is each participant\'s upload of 7 copies', '28 kết nối; điểm gãy là mỗi người phải tải lên 7 bản'),
           ],
           correct: 3,
           explanation: EX(
-            'A mesh is a complete graph, so the connection count is N(N-1)/2 = 28, not N(N-1) = 56 — the course quotes the directed figure, which counts each link twice. But the number that actually kills the feature is per-participant upload: everyone sends their own camera to seven other people, so a stream that costs one unit becomes seven units of upstream on a home connection that has far less upstream than downstream. An SFU fixes exactly that: each peer uploads once and the server forwards.',
-            'Mạng lưới đầy đủ là một đồ thị đầy đủ, nên số kết nối là N(N-1)/2 = 28, không phải N(N-1) = 56 — giáo trình trích con số có hướng, tức là đếm mỗi liên kết hai lần. Nhưng con số thật sự giết tính năng này là băng thông tải lên của từng người: ai cũng gửi camera của mình cho bảy người khác, nên một dòng tốn một đơn vị thành bảy đơn vị đường lên trên một kết nối gia đình vốn có đường lên ít hơn hẳn đường xuống. SFU chữa đúng chỗ đó: mỗi peer tải lên một lần và máy chủ chuyển tiếp.',
+            'A mesh is a complete graph, so the connection count is N(N-1)/2 = 28, not N(N-1) = 56 — 56 is the number of one-way streams, which counts each link twice. But the number that actually kills the feature is per-participant upload: everyone sends their own camera to seven other people, so a stream that costs one unit becomes seven units of upstream on a home connection that has far less upstream than downstream. An SFU fixes exactly that: each peer uploads once and the server forwards.',
+            'Mạng lưới đầy đủ là một đồ thị đầy đủ, nên số kết nối là N(N-1)/2 = 28, không phải N(N-1) = 56 — 56 là số luồng một chiều, tức là đếm mỗi liên kết hai lần. Nhưng con số thật sự giết tính năng này là băng thông tải lên của từng người: ai cũng gửi camera của mình cho bảy người khác, nên một dòng tốn một đơn vị thành bảy đơn vị đường lên trên một kết nối gia đình vốn có đường lên ít hơn hẳn đường xuống. SFU chữa đúng chỗ đó: mỗi peer tải lên một lần và máy chủ chuyển tiếp.',
           ),
         }),
 
@@ -626,7 +626,7 @@ export default {
             'Khác nhau giữa SFU và MCU là gì, và socket.io đứng ở đâu?',
           ),
           options: [
-            B('An SFU forwards each stream without decoding; an MCU decodes and mixes into one. socket.io stays the control plane in both', 'SFU chuyển tiếp từng dòng mà không giải mã; MCU giải mã rồi trộn thành một. socket.io vẫn là mặt điều khiển trong cả hai'),
+            B('An SFU forwards without decoding; an MCU mixes. socket.io only does control', 'SFU chuyển tiếp không giải mã; MCU trộn lại. socket.io chỉ lo điều khiển'),
             B('An SFU mixes streams to save client bandwidth; an MCU forwards them to save server CPU', 'SFU trộn các dòng để tiết kiệm băng thông client; MCU chuyển tiếp chúng để tiết kiệm CPU máy chủ'),
             B('They are two names for the same thing; the choice is only which vendor you buy from', 'Đó là hai tên gọi của cùng một thứ; chọn cái nào chỉ là chọn mua của nhà cung cấp nào'),
             B('An SFU replaces socket.io entirely, since it also carries the signalling', 'SFU thay thế hoàn toàn socket.io, vì nó chở luôn cả tín hiệu'),

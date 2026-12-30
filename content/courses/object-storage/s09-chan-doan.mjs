@@ -20,7 +20,8 @@ export default {
 <h3>The six kinds of 403 you will actually see</h3>
 <pre><code class="language-text">Code path                  What the body says               First check
 ─────────────────────────  ──────────────────────────────  ─────────────────
-1. Wrong signature         &quot;SignatureDoesNotMatch&quot;          Clock skew, region
+1a. Wrong signature        &quot;SignatureDoesNotMatch&quot;          Secret key, signed headers
+1b. Clock off &gt; 15 min     &quot;RequestTimeTooSkewed&quot;           date -u against the server
 2. Access key inactive     &quot;InvalidAccessKeyId&quot;             Token rotated / revoked
 3. IAM policy denies       &quot;AccessDenied&quot;                    Bucket policy / IAM
 4. Bucket policy blocks    &quot;AccessDenied&quot; + Deny statement  Bucket policy explicit deny
@@ -32,32 +33,36 @@ export default {
 
 <h3>The two-question triage</h3>
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Is the code &quot;SignatureDoesNotMatch&quot; or &quot;InvalidAccessKeyId&quot;?</span><span class="lz-d">If yes, this is credentials/signature. Skip to Layer A below. Do not touch bucket policies. Do not restart anything. The client and the server disagree about who you are.</span></div>
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Is the code &quot;SignatureDoesNotMatch&quot;, &quot;RequestTimeTooSkewed&quot; or &quot;InvalidAccessKeyId&quot;?</span><span class="lz-d">If yes, this is credentials/signature. Skip to Layer A below. Do not touch bucket policies. Do not restart anything. The client and the server disagree about who you are.</span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Is the code &quot;AccessDenied&quot; with no additional context?</span><span class="lz-d">If yes, the credentials are valid — the server knows who you are, and it is choosing to say no. This is Layer B: bucket policy, IAM, or presigned URL scope. Different rooms entirely.</span></div>
 </div>
 
 <h3>Layer A — signature/credentials debugging</h3>
-<pre><code class="language-bash"># Response body contains &quot;SignatureDoesNotMatch&quot; or &quot;InvalidAccessKeyId&quot;.
+<pre><code class="language-bash"># Body says &quot;SignatureDoesNotMatch&quot;, &quot;RequestTimeTooSkewed&quot; or
+# &quot;InvalidAccessKeyId&quot;.
 # The three top causes, in order of frequency:
 
 # CAUSE 1: Clock skew &gt; 15 min
 #   The client's local time and the server's disagree. AWS/R2 sign
-#   requests with a timestamp and reject anything more than 15 min
-#   off. Common on Docker containers with wrong /etc/localtime,
-#   or CI runners with clock drift.
+#   requests with a UTC timestamp and reject anything more than
+#   15 min off, with its OWN code: RequestTimeTooSkewed.
+#   Common on a VM that just woke up or a CI runner whose clock
+#   drifted. A wrong TIME ZONE alone does not cause it: SigV4
+#   signs UTC. Containers share the host's clock.
 #
 # CHECK:
 date -u
 curl -sI https://xxx.r2.cloudflarestorage.com | grep -i date
 
 # If the two are &gt; 15 minutes apart, that is the entire problem.
-# Fix: sync NTP inside the container/host.
+# Fix: sync NTP on the HOST (containers follow it).
 sudo systemctl restart systemd-timesyncd  # or ntpd
 
 # CAUSE 2: Region mismatch (S3 only)
 #   SigV4 signs including the region name. If your endpoint is
-#   us-east-1 but your client says us-west-2, signature invalid.
-#   R2 uses region &quot;auto&quot;, so this is S3-only.
+#   us-east-1 but your client says us-west-2, the server answers
+#   400 (not 403) AuthorizationHeaderMalformed and names the
+#   region it expected. R2 uses region &quot;auto&quot;, so this is S3-only.
 #
 # CHECK: in code, what region did you pass to S3Client({region})?
 #        Confirm it matches the bucket's actual region:
@@ -108,12 +113,14 @@ aws s3api get-bucket-policy --bucket my-bucket \\
 
 Body says &quot;SignatureDoesNotMatch&quot; but this is a presigned URL:
   Something changed between generation and use.
-  Most common: the client added a header that was not in the
-  original signing call (Content-Type, x-amz-meta-*, or the
-  browser adding Origin). SigV4 signs specific headers; changing
-  any signed header invalidates the signature.
-  Fix: pass exactly the same headers on client fetch as you
-  passed to getSignedUrl() on the server. See presign lesson.
+  Look at X-Amz-SignedHeaders in the URL: ONLY the headers listed
+  there are covered. Changing one of them, or the method, bucket
+  or key, breaks the signature. A header that is NOT listed (the
+  browser's Origin, or Content-Type when you did not sign it) does
+  not break it: the server just accepts it. That is exactly why
+  lesson 4.2 puts content-type in signableHeaders.
+  Fix: send the same value for every signed header as the one
+  passed to getSignedUrl() on the server.
 </code></pre>
 
 <h3>The one line of curl that answers 80% of 403s</h3>
@@ -141,14 +148,15 @@ curl -v -X PUT \\
 </code></pre>
 
 <h3>The three &quot;not really 403&quot; near-misses</h3>
-<pre><code class="language-text">1. 400 SignatureDoesNotMatch — same problem, different code
-   Some SDK versions surface signature failures as 400 not 403.
-   Same debugging applies. Read the body.
+<pre><code class="language-text">1. 400 AuthorizationHeaderMalformed — a signature problem, too
+   Wrong region comes back as 400, not 403. The body names the
+   region the server expected. Read the body.
 
 2. 200 with body claiming success but the object is not there
-   This is not 403 but often mistaken for one. Only S3-compatible
-   services with eventual consistency show this. R2 is strongly
-   consistent; if S3, wait 100ms and retry.
+   This is not 403 but often mistaken for one. Do not &quot;wait
+   100ms and retry&quot;: S3 has been strongly consistent for
+   read-after-write since December 2020, and so is R2. Suspect
+   the key or the bucket name instead (or a CDN-cached 404).
 
 3. 404 NoSuchBucket masquerading as &quot;forbidden&quot;
    Some browsers show this in the console as &quot;access denied&quot;
@@ -157,7 +165,7 @@ curl -v -X PUT \\
 </code></pre>
 
 <div class="pitfall">
-<p><strong>Trap — restarting the app when the fix is clock sync.</strong> Clock skew is the single most common cause of intermittent SigV4 signature failures, and no amount of restarting fixes it. Every container on the host has the same wrong time; every deploy from CI has the same wrong time. Check <code>date -u</code> against <code>curl -sI &lt;endpoint&gt; | grep -i date</code> before anything else on intermittent signature errors.</p>
+<p><strong>Trap — restarting the app when the fix is clock sync.</strong> Clock skew is the classic cause of 403s that hit one machine and not another, and no amount of restarting fixes it. Every container on the host has the same wrong time; every deploy from CI has the same wrong time. Check <code>date -u</code> against <code>curl -sI &lt;endpoint&gt; | grep -i date</code> before anything else on intermittent signature errors.</p>
 </div>
 
 <div class="pitfall">
@@ -165,13 +173,13 @@ curl -v -X PUT \\
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> A 403 from an S3-compatible service is six different problems wearing the same status code, so the first move is to read the XML body (Code and Message fields); a &quot;SignatureDoesNotMatch&quot; or &quot;InvalidAccessKeyId&quot; is Layer A (clock, region, secret), a plain &quot;AccessDenied&quot; is Layer B (IAM/policy), and a presigned-URL context is Layer C (expiry or header tampering) — three totally separate paths that look identical if you only read the status code.</p>
+<p><strong>One sentence.</strong> A 403 from an S3-compatible service is six different problems wearing the same status code, so the first move is to read the XML body (Code and Message fields); a &quot;SignatureDoesNotMatch&quot;, &quot;RequestTimeTooSkewed&quot; or &quot;InvalidAccessKeyId&quot; is Layer A (clock, region, secret), a plain &quot;AccessDenied&quot; is Layer B (IAM/policy), and a presigned-URL context is Layer C (expiry or header tampering) — three totally separate paths that look identical if you only read the status code.</p>
 </div>
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
 <li>Reproduce Layer A: sign a GetObject with a deliberately wrong secret, send it, and read the XML body — expect <code>&lt;Code&gt;SignatureDoesNotMatch&lt;/Code&gt;</code>.</li>
-<li>Reproduce the clock cause: skew your machine clock by 20 minutes, retry a valid request, and read the time-related signature error.</li>
+<li>Reproduce the clock cause: skew your machine clock by 20 minutes, retry a valid request, and expect <code>&lt;Code&gt;RequestTimeTooSkewed&lt;/Code&gt;</code>.</li>
 <li>Reproduce Layer C: generate a presigned URL with a 10-second expiry, wait, then GET it — read the expiry 403.</li>
 <li>For each, write the XML <code>Code</code> and the layer (A clock/region/secret, B IAM/policy, C presign expiry/tamper); never fix a 403 before reading its body.</li>
 </ol>
@@ -180,15 +188,15 @@ curl -v -X PUT \\
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">403 (Forbidden)</span><span class="v">One status code hiding six distinct causes — read the body to tell them apart.</span></div>
-  <div class="kv"><span class="k">SignatureDoesNotMatch</span><span class="v">Layer A: wrong secret, wrong region, or clock skew.</span></div>
+  <div class="kv"><span class="k">SignatureDoesNotMatch</span><span class="v">Layer A: wrong secret, or a signed header, method or key changed.</span></div>
   <div class="kv"><span class="k">InvalidAccessKeyId</span><span class="v">Layer A: the access key id itself is unknown or disabled.</span></div>
   <div class="kv"><span class="k">AccessDenied</span><span class="v">Layer B: the credential is valid but policy forbids the action.</span></div>
-  <div class="kv"><span class="k">Clock skew</span><span class="v">Local time off by more than ~15 min invalidates a SigV4 signature.</span></div>
+  <div class="kv"><span class="k">Clock skew</span><span class="v">Machine clock more than ~15 min off: the server answers <code>RequestTimeTooSkewed</code>.</span></div>
   <div class="kv"><span class="k">Error XML body</span><span class="v">The <code>&lt;Code&gt;</code>/<code>&lt;Message&gt;</code> response — the first thing to read, not the status.</span></div>
 </div>
 
 <h3>📌 Summary</h3>
-<ul><li>A 403 is six problems in one status code — always read the XML <code>Code</code>/<code>Message</code> first.</li><li>Layer A (SignatureDoesNotMatch / InvalidAccessKeyId) = clock, region, or secret; Layer B (AccessDenied) = IAM/policy; Layer C = presigned-URL expiry or tampering.</li><li>The three paths look identical from the status code alone — the body is what routes you.</li></ul>
+<ul><li>A 403 is six problems in one status code — always read the XML <code>Code</code>/<code>Message</code> first.</li><li>Layer A (SignatureDoesNotMatch / RequestTimeTooSkewed / InvalidAccessKeyId) = clock, region, or secret; Layer B (AccessDenied) = IAM/policy; Layer C = presigned-URL expiry or tampering.</li><li>The three paths look identical from the status code alone — the body is what routes you.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">AWS — Signature Version 4 errors</span><span class="lc-sub">docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html — every error code and its meaning.</span></span></div>
@@ -203,7 +211,8 @@ curl -v -X PUT \\
 <h3>Sáu loại 403 bạn sẽ thấy thật</h3>
 <pre><code class="language-text">Path code                  Body nói gì                     Check đầu
 ─────────────────────────  ──────────────────────────────  ─────────────────
-1. Signature sai           &quot;SignatureDoesNotMatch&quot;          Clock skew, region
+1a. Signature sai          &quot;SignatureDoesNotMatch&quot;          Secret key, header đã ký
+1b. Đồng hồ lệch &gt; 15 phút &quot;RequestTimeTooSkewed&quot;           date -u so với server
 2. Access key inactive     &quot;InvalidAccessKeyId&quot;             Token xoay / revoke
 3. IAM policy deny         &quot;AccessDenied&quot;                    Bucket policy / IAM
 4. Bucket policy block     &quot;AccessDenied&quot; + Deny statement  Deny explicit bucket policy
@@ -215,32 +224,36 @@ curl -v -X PUT \\
 
 <h3>Triage hai câu hỏi</h3>
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Code là &quot;SignatureDoesNotMatch&quot; hay &quot;InvalidAccessKeyId&quot;?</span><span class="lz-d">Nếu có, đây là credentials/signature. Nhảy tới Lớp A dưới. Đừng đụng bucket policy. Đừng restart gì. Client và server bất đồng về bạn là ai.</span></div>
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Code là &quot;SignatureDoesNotMatch&quot;, &quot;RequestTimeTooSkewed&quot; hay &quot;InvalidAccessKeyId&quot;?</span><span class="lz-d">Nếu có, đây là credentials/signature. Nhảy tới Lớp A dưới. Đừng đụng bucket policy. Đừng restart gì. Client và server bất đồng về bạn là ai.</span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Code là &quot;AccessDenied&quot; không có context thêm?</span><span class="lz-d">Nếu có, credentials hợp lệ — server biết bạn là ai, và đang chọn nói không. Đây là Lớp B: bucket policy, IAM, hoặc scope presigned URL. Phòng hoàn toàn khác.</span></div>
 </div>
 
 <h3>Lớp A — debug signature/credentials</h3>
-<pre><code class="language-bash"># Body response chứa &quot;SignatureDoesNotMatch&quot; hoặc &quot;InvalidAccessKeyId&quot;.
+<pre><code class="language-bash"># Body nói &quot;SignatureDoesNotMatch&quot;, &quot;RequestTimeTooSkewed&quot; hoặc
+# &quot;InvalidAccessKeyId&quot;.
 # Ba nguyên nhân top, theo tần suất:
 
 # NGUYÊN 1: Clock skew &gt; 15 phút
 #   Local time client và server bất đồng. AWS/R2 sign
-#   request với timestamp và reject bất cứ gì hơn 15 phút
-#   lệch. Phổ biến trên Docker container với /etc/localtime sai,
-#   hoặc CI runner với clock drift.
+#   request với timestamp UTC và reject bất cứ gì lệch hơn
+#   15 phút, bằng một mã RIÊNG: RequestTimeTooSkewed.
+#   Hay gặp ở máy ảo vừa thức dậy hoặc CI runner trôi đồng hồ.
+#   Chỉ sai MÚI GIỜ thì không gây lỗi này: SigV4 ký theo giờ UTC.
+#   Container dùng chung đồng hồ của máy chủ.
 #
 # CHECK:
 date -u
 curl -sI https://xxx.r2.cloudflarestorage.com | grep -i date
 
 # Nếu hai cách &gt; 15 phút, đó là toàn vấn đề.
-# Vá: sync NTP trong container/host.
+# Vá: sync NTP trên MÁY CHỦ (container ăn theo).
 sudo systemctl restart systemd-timesyncd  # hoặc ntpd
 
 # NGUYÊN 2: Region mismatch (S3 only)
 #   SigV4 sign include tên region. Nếu endpoint là
-#   us-east-1 nhưng client nói us-west-2, signature invalid.
-#   R2 dùng region &quot;auto&quot;, nên đây là S3-only.
+#   us-east-1 nhưng client nói us-west-2, server trả 400 (không
+#   phải 403) AuthorizationHeaderMalformed và ghi rõ region nó
+#   chờ. R2 dùng region &quot;auto&quot;, nên đây là S3-only.
 #
 # CHECK: trong code, region nào bạn pass vào S3Client({region})?
 #        Xác nhận match region thật của bucket:
@@ -291,12 +304,14 @@ aws s3api get-bucket-policy --bucket my-bucket \\
 
 Body nói &quot;SignatureDoesNotMatch&quot; nhưng đây là presigned URL:
   Có gì đó thay đổi giữa sinh và dùng.
-  Phổ biến nhất: client thêm header không có trong lời gọi
-  sign gốc (Content-Type, x-amz-meta-*, hoặc browser thêm
-  Origin). SigV4 sign header cụ thể; đổi bất kỳ header signed
-  invalidate signature.
-  Vá: pass đúng cùng header ở fetch client như bạn pass vào
-  getSignedUrl() trên server. Xem bài presign.
+  Nhìn X-Amz-SignedHeaders trong URL: CHỈ header liệt kê ở đó
+  được chữ ký bảo vệ. Đổi một trong số đó, hoặc đổi method,
+  bucket, key, là chữ ký hỏng. Header KHÔNG nằm trong danh sách
+  (Origin của browser, hay Content-Type khi bạn không ký nó) thì
+  không làm hỏng: server cứ nhận. Chính vì thế bài 4.2 đưa
+  content-type vào signableHeaders.
+  Vá: với mỗi header đã ký, client gửi đúng giá trị đã đưa vào
+  getSignedUrl() trên server.
 </code></pre>
 
 <h3>Một dòng curl trả lời 80% 403</h3>
@@ -324,14 +339,15 @@ curl -v -X PUT \\
 </code></pre>
 
 <h3>Ba &quot;không thực sự 403&quot; suýt trúng</h3>
-<pre><code class="language-text">1. 400 SignatureDoesNotMatch — cùng vấn đề, code khác
-   Một số phiên bản SDK surface fail signature là 400 không 403.
-   Cùng debug áp dụng. Đọc body.
+<pre><code class="language-text">1. 400 AuthorizationHeaderMalformed — cũng là lỗi chữ ký
+   Sai region thì nhận 400 chứ không phải 403. Body ghi rõ
+   region mà server chờ. Đọc body.
 
 2. 200 với body claim success nhưng object không có
-   Đây không phải 403 nhưng thường nhầm là. Chỉ service
-   S3-compatible với eventual consistency hiện cái này. R2
-   strongly consistent; nếu S3, chờ 100ms và retry.
+   Đây không phải 403 nhưng thường nhầm là. Đừng &quot;chờ 100ms
+   rồi thử lại&quot;: S3 đã nhất quán mạnh khi đọc sau ghi từ tháng
+   12/2020, R2 cũng vậy. Hãy nghi key hoặc tên bucket sai (hoặc
+   CDN đang giữ một cái 404).
 
 3. 404 NoSuchBucket giả trang &quot;forbidden&quot;
    Một số browser hiện cái này trong console là &quot;access denied&quot;
@@ -339,7 +355,7 @@ curl -v -X PUT \\
 </code></pre>
 
 <div class="pitfall">
-<p><strong>Bẫy — restart app khi vá là sync clock.</strong> Clock skew là nguyên nhân phổ biến nhất của fail signature SigV4 intermittent, và không lượng restart nào vá được. Mọi container trên host có cùng time sai; mọi deploy từ CI có cùng time sai. Check <code>date -u</code> so với <code>curl -sI &lt;endpoint&gt; | grep -i date</code> trước bất cứ gì khác trên error signature intermittent.</p>
+<p><strong>Bẫy — restart app khi vá là sync clock.</strong> Clock skew là nguyên nhân kinh điển của kiểu 403 chỉ xảy ra trên một máy mà không trên máy khác, và không lượng restart nào vá được. Mọi container trên host có cùng time sai; mọi deploy từ CI có cùng time sai. Check <code>date -u</code> so với <code>curl -sI &lt;endpoint&gt; | grep -i date</code> trước bất cứ gì khác trên error signature intermittent.</p>
 </div>
 
 <div class="pitfall">
@@ -347,13 +363,13 @@ curl -v -X PUT \\
 </div>
 
 <div class="callout">
-<p><strong>Một câu.</strong> 403 từ service S3-compatible là sáu vấn đề khác nhau mặc cùng status code, nên move đầu là đọc body XML (field Code và Message); &quot;SignatureDoesNotMatch&quot; hoặc &quot;InvalidAccessKeyId&quot; là Lớp A (clock, region, secret), &quot;AccessDenied&quot; trần là Lớp B (IAM/policy), và context presigned-URL là Lớp C (hết hạn hoặc header bị đổi) — ba path hoàn toàn riêng biệt trông giống hệt nếu chỉ đọc status code.</p>
+<p><strong>Một câu.</strong> 403 từ service S3-compatible là sáu vấn đề khác nhau mặc cùng status code, nên move đầu là đọc body XML (field Code và Message); &quot;SignatureDoesNotMatch&quot;, &quot;RequestTimeTooSkewed&quot; hoặc &quot;InvalidAccessKeyId&quot; là Lớp A (clock, region, secret), &quot;AccessDenied&quot; trần là Lớp B (IAM/policy), và context presigned-URL là Lớp C (hết hạn hoặc header bị đổi) — ba path hoàn toàn riêng biệt trông giống hệt nếu chỉ đọc status code.</p>
 </div>
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
 <li>Tái hiện Lớp A: ký một GetObject với secret cố tình sai, gửi đi, rồi đọc body XML — chờ <code>&lt;Code&gt;SignatureDoesNotMatch&lt;/Code&gt;</code>.</li>
-<li>Tái hiện nguyên nhân clock: lệch đồng hồ máy 20 phút, thử lại một request hợp lệ, và đọc lỗi signature liên quan thời gian.</li>
+<li>Tái hiện nguyên nhân clock: lệch đồng hồ máy 20 phút, thử lại một request hợp lệ, và chờ <code>&lt;Code&gt;RequestTimeTooSkewed&lt;/Code&gt;</code>.</li>
 <li>Tái hiện Lớp C: sinh một presigned URL hết hạn sau 10 giây, chờ qua, rồi GET nó — đọc 403 do hết hạn.</li>
 <li>Với mỗi cái, ghi <code>Code</code> XML và lớp (A clock/region/secret, B IAM/policy, C presign hết hạn/bị đổi); đừng bao giờ vá 403 trước khi đọc body.</li>
 </ol>
@@ -362,15 +378,15 @@ curl -v -X PUT \\
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">403 (Forbidden)</span><span class="v">Một status code che sáu nguyên nhân khác nhau — đọc body để phân biệt.</span></div>
-  <div class="kv"><span class="k">SignatureDoesNotMatch</span><span class="v">Lớp A: sai secret, sai region, hoặc lệch đồng hồ.</span></div>
+  <div class="kv"><span class="k">SignatureDoesNotMatch</span><span class="v">Lớp A: sai secret, hoặc header đã ký, method, key bị đổi.</span></div>
   <div class="kv"><span class="k">InvalidAccessKeyId</span><span class="v">Lớp A: access key id không tồn tại hoặc bị vô hiệu.</span></div>
   <div class="kv"><span class="k">AccessDenied</span><span class="v">Lớp B: credential hợp lệ nhưng policy cấm hành động đó.</span></div>
-  <div class="kv"><span class="k">Clock skew</span><span class="v">Giờ máy lệch hơn ~15 phút làm chữ ký SigV4 vô hiệu.</span></div>
+  <div class="kv"><span class="k">Clock skew</span><span class="v">Đồng hồ máy lệch hơn ~15 phút: server trả <code>RequestTimeTooSkewed</code>.</span></div>
   <div class="kv"><span class="k">Body XML lỗi</span><span class="v">Response <code>&lt;Code&gt;</code>/<code>&lt;Message&gt;</code> — thứ đọc đầu tiên, không phải status.</span></div>
 </div>
 
 <h3>📌 Tóm tắt</h3>
-<ul><li>403 là sáu vấn đề trong một status code — luôn đọc <code>Code</code>/<code>Message</code> XML trước.</li><li>Lớp A (SignatureDoesNotMatch / InvalidAccessKeyId) = clock, region hoặc secret; Lớp B (AccessDenied) = IAM/policy; Lớp C = presigned-URL hết hạn hoặc bị đổi.</li><li>Ba path trông giống hệt nếu chỉ nhìn status code — body mới là thứ dẫn đường.</li></ul>
+<ul><li>403 là sáu vấn đề trong một status code — luôn đọc <code>Code</code>/<code>Message</code> XML trước.</li><li>Lớp A (SignatureDoesNotMatch / RequestTimeTooSkewed / InvalidAccessKeyId) = clock, region hoặc secret; Lớp B (AccessDenied) = IAM/policy; Lớp C = presigned-URL hết hạn hoặc bị đổi.</li><li>Ba path trông giống hệt nếu chỉ nhìn status code — body mới là thứ dẫn đường.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">AWS — Signature Version 4 errors</span><span class="lc-sub">docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html — mọi error code và ý nghĩa.</span></span></div>
@@ -484,9 +500,13 @@ connect=0.029s tls=0.084s ttfb=0.119s total=0.133s
 connect=0.029s tls=0.085s ttfb=0.120s total=0.134s
 connect=0.030s tls=0.086s ttfb=0.117s total=0.132s
 
+The fields are CUMULATIVE, all measured from the start: the TLS
+handshake itself took tls - connect, the wait for the server took
+ttfb - tls. Subtract neighbours before you blame a step.
+
 Reading:
   connect stayed at ~30ms — not a network issue
-  tls stayed at ~85ms — not a TLS issue
+  tls stayed at ~85ms (~55ms of it is the handshake) — not a TLS issue
   ttfb ballooned on request 3 — the SERVER took 3.7s on that
     particular object, i.e. the storage layer, not the client
     and not the network.
@@ -676,9 +696,13 @@ connect=0.029s tls=0.084s ttfb=0.119s total=0.133s
 connect=0.029s tls=0.085s ttfb=0.120s total=0.134s
 connect=0.030s tls=0.086s ttfb=0.117s total=0.132s
 
+Các trường này CỘNG DỒN, đều tính từ lúc bắt đầu: riêng bắt tay
+TLS là tls - connect, riêng chờ server là ttfb - tls. Lấy hiệu hai
+trường liền nhau rồi mới kết luận bước nào phình.
+
 Đọc:
   connect giữ ~30ms — không vấn đề network
-  tls giữ ~85ms — không vấn đề TLS
+  tls giữ ~85ms (riêng bắt tay ~55ms) — không vấn đề TLS
   ttfb phình ở request 3 — SERVER mất 3.7s trên object
     cụ thể đó, tức là lớp storage, không phải client
     và không phải network.

@@ -58,9 +58,9 @@ t=0.05  A -&gt; server: call:offer   {toUserId: B, sdp: "v=0\\r\\no=- ..."}
 t=0.06  server -&gt; B: call:incoming {fromUserId: A, sdp: "..."}
         &lt;- B's UI shows incoming call
 t=2.5   User B press "accept"
-t=2.51  B -&gt; server: call:answer  {toUserId: A, sdp: "v=0\\r\\no=- ..."}
+t=2.51  B -&gt; server: call:answer  {callId, sdp: "v=0\\r\\no=- ..."}
 t=2.52  server -&gt; A: call:answered {sdp: "..."}
-t=2.6   A -&gt; server: call:ice     {toUserId: B, candidate: "candidate:1 1 udp ..."}
+t=2.6   A -&gt; server: call:ice     {callId, candidate: "candidate:1 1 udp ..."}
 t=2.6   server -&gt; B: call:ice     {fromUserId: A, candidate: "..."}
         (repeat: multiple ICE candidates, both directions)
 t=3.0   ICE exchange done — peers ket noi truc tiep
@@ -854,7 +854,7 @@ export const suaSdp = ([ev, p]: [string, { sdp?: { sdp: string } }], next: (e?: 
       title: '7.3 — Room semantics: incoming, ringing, busy|||7.3 — Room semantics: incoming, ringing, busy',
       slug: 'io-7-3-room-call',
       type: 'VIDEO',
-      description: '`call:incoming` đến room `user:${toUserId}` để bắt mọi tab của recipient. Kho này còn kiểm `socket.rooms.has("thread:X")` để tránh spam.',
+      description: '`call:incoming` đến room `user:${toUserId}` để bắt mọi tab của recipient. Kho còn kiểm `socket.rooms.has("thread:X")` trên socket người gọi để chắc họ thuộc thread.',
       content: `
 ${G07_3}
 <div class="ml-en">
@@ -936,13 +936,13 @@ useEffect(() =&gt; {
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> Room <code>user:${'${uid}'}</code> routes call notifications to every tab the recipient has open; this repo filters further with <code>socket.rooms.has(&quot;thread:X&quot;)</code> so it does not spam all of them; three states (busy / ringing / answered-rejected) map onto 3-4 events; and cleanup on disconnect matters so calls do not turn into ghosts.</p>
+<p><strong>One sentence.</strong> Room <code>user:${'${uid}'}</code> routes call notifications to every tab the recipient has open; <code>socket.rooms.has(&quot;thread:X&quot;)</code> on the caller&#39;s socket is a permission check, not a tab filter; three states (busy / ringing / answered-rejected) map onto 3-4 events; and cleanup on disconnect matters so calls do not turn into ghosts.</p>
 </div>
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
 <li>Route a call notification to the <code>user:</code> room and confirm every open tab of the recipient rings.</li>
-<li>Filter with <code>socket.rooms.has(&quot;thread:X&quot;)</code> so you do not spam every tab, and compare the behaviour.</li>
+<li>Check <code>socket.rooms.has(&quot;thread:X&quot;)</code> on the caller&#39;s socket, then call from a user outside the thread and see it refused.</li>
 <li>Model the three states (busy, ringing, answered/rejected) as events, then disconnect mid-call and confirm your cleanup prevents a ghost call.</li>
 </ol>
 <p><strong>Done when:</strong> the recipient's tabs ring correctly, the states transition cleanly, and a disconnect leaves no ghost call.</p></div>
@@ -1041,7 +1041,7 @@ await trinh.close(); process.exit(0);</code></pre>
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>user:</code> room</span><span class="v">Routes a call notification to every tab the recipient has open.</span></div>
-  <div class="kv"><span class="k">Tab filtering</span><span class="v"><code>socket.rooms.has(&quot;thread:X&quot;)</code> narrows which tabs ring.</span></div>
+  <div class="kv"><span class="k">Caller check</span><span class="v"><code>socket.rooms.has(&quot;thread:X&quot;)</code> asks whether the caller belongs to the thread.</span></div>
   <div class="kv"><span class="k">ringing</span><span class="v">The call is being offered and not yet answered.</span></div>
   <div class="kv"><span class="k">busy</span><span class="v">The recipient is already in a call.</span></div>
   <div class="kv"><span class="k">answered / rejected</span><span class="v">The terminal states a ringing call resolves to.</span></div>
@@ -1049,7 +1049,7 @@ await trinh.close(); process.exit(0);</code></pre>
 </div>
 
 <h3>📌 Summary</h3>
-<ul><li>Room <code>user:</code> routes call notifications to every tab the recipient has open.</li><li>This repo narrows with <code>socket.rooms.has(&quot;thread:X&quot;)</code> so it does not spam them all.</li><li>Three states — busy, ringing, answered/rejected — map onto 3-4 events.</li><li>Cleanup on disconnect matters, or calls turn into ghosts.</li><li>Signalling reuses the room model from Chapter 3.</li></ul>
+<ul><li>Room <code>user:</code> routes call notifications to every tab the recipient has open.</li><li><code>socket.rooms.has(&quot;thread:X&quot;)</code> on the caller is a permission check; every tab of the recipient still rings.</li><li>Three states — busy, ringing, answered/rejected — map onto 3-4 events.</li><li>Cleanup on disconnect matters, or calls turn into ghosts.</li><li>Signalling reuses the room model from Chapter 3.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 3.1 — Rooms</span><span class="lc-sub">/courses/socket-io/learn${REF} — the user:${'${uid}'} pattern is the foundation.</span></span></div>
@@ -1131,13 +1131,13 @@ useEffect(() =&gt; {
 </div>
 
 <div class="callout">
-<p><strong>Một câu.</strong> Room <code>user:${'${uid}'}</code> route call notifications đến mọi tab; kho này lọc thêm bằng <code>socket.rooms.has(&quot;thread:X&quot;)</code>; ba trạng thái (busy/ringing/answered-rejected) map thành 3-4 events; cleanup on disconnect quan trọng để call không ghost.</p>
+<p><strong>Một câu.</strong> Room <code>user:${'${uid}'}</code> route call notifications đến mọi tab; <code>socket.rooms.has(&quot;thread:X&quot;)</code> trên socket người gọi là kiểm quyền, không phải lọc tab; ba trạng thái (busy/ringing/answered-rejected) map thành 3-4 events; cleanup on disconnect quan trọng để call không ghost.</p>
 </div>
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
 <li>Route một call notification tới room <code>user:</code> và xác nhận mọi tab đang mở của người nhận đổ chuông.</li>
-<li>Lọc bằng <code>socket.rooms.has(&quot;thread:X&quot;)</code> để không spam mọi tab, và so hành vi.</li>
+<li>Kiểm <code>socket.rooms.has(&quot;thread:X&quot;)</code> trên socket người gọi, rồi gọi bằng một user ngoài thread và thấy bị từ chối.</li>
 <li>Mô hình hoá ba trạng thái (busy, ringing, answered/rejected) thành event, rồi disconnect giữa cuộc gọi và xác nhận cleanup ngăn một ghost call.</li>
 </ol>
 <p><strong>Đạt khi:</strong> các tab của người nhận đổ chuông đúng, trạng thái chuyển mượt, và một disconnect không để lại ghost call.</p></div>
@@ -1236,7 +1236,7 @@ await trinh.close(); process.exit(0);</code></pre>
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">Room <code>user:</code></span><span class="v">Route một call notification tới mọi tab người nhận đang mở.</span></div>
-  <div class="kv"><span class="k">Lọc tab</span><span class="v"><code>socket.rooms.has(&quot;thread:X&quot;)</code> thu hẹp tab nào đổ chuông.</span></div>
+  <div class="kv"><span class="k">Kiểm người gọi</span><span class="v"><code>socket.rooms.has(&quot;thread:X&quot;)</code> hỏi người gọi có thuộc thread không.</span></div>
   <div class="kv"><span class="k">ringing</span><span class="v">Cuộc gọi đang được mời và chưa trả lời.</span></div>
   <div class="kv"><span class="k">busy</span><span class="v">Người nhận đang ở trong một cuộc gọi.</span></div>
   <div class="kv"><span class="k">answered / rejected</span><span class="v">Các trạng thái cuối mà một cuộc gọi ringing chuyển về.</span></div>
@@ -1244,7 +1244,7 @@ await trinh.close(); process.exit(0);</code></pre>
 </div>
 
 <h3>📌 Tóm tắt</h3>
-<ul><li>Room <code>user:</code> route call notification tới mọi tab người nhận đang mở.</li><li>Kho này thu hẹp bằng <code>socket.rooms.has(&quot;thread:X&quot;)</code> để không spam tất cả.</li><li>Ba trạng thái — busy, ringing, answered/rejected — map thành 3-4 event.</li><li>Cleanup lúc disconnect quan trọng, kẻo call thành ghost.</li><li>Signalling dùng lại mô hình room của Chương 3.</li></ul>
+<ul><li>Room <code>user:</code> route call notification tới mọi tab người nhận đang mở.</li><li><code>socket.rooms.has(&quot;thread:X&quot;)</code> trên người gọi là kiểm quyền; mọi tab của người nhận vẫn reo.</li><li>Ba trạng thái — busy, ringing, answered/rejected — map thành 3-4 event.</li><li>Cleanup lúc disconnect quan trọng, kẻo call thành ghost.</li><li>Signalling dùng lại mô hình room của Chương 3.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Bài 3.1 — Rooms</span><span class="lc-sub">/courses/socket-io/learn — pattern user:${'${uid}'} là căn bản.</span></span></div>
@@ -1325,15 +1325,16 @@ Cost: TURN server nhan + resend TOAN BO media bytes.
 <h3>Credential rotation for TURN</h3>
 <pre><code class="language-ts">// Server: sinh credential ngan han truoc moi call
 socket.on('call:request-ice-servers', async (ack) =&gt; {
-  const username = &#96;\${socket.data.userId}-\${Date.now()}&#96;;
-  const credential = hmac(TURN_SECRET, username);   // TIME-limited
+  const hetHan = Math.floor(Date.now() / 1000) + 600;          // GIAY, khong phai mili giay
+  const username = &#96;\${hetHan}:\${socket.data.userId}&#96;;
+  const credential = createHmac('sha1', TURN_SECRET).update(username).digest('base64');
   ack({ iceServers: [
     { urls: 'stun:stun.l.google.com:19302' },
     { urls: 'turn:turn.example.com:3478', username, credential },
   ]});
 });
 </code></pre>
-<p><strong>Correction (measured against a real coturn 4.6):</strong> this username is not the format coturn&#39;s <code>use-auth-secret</code> reads — the allocation gets <strong>401 Unauthorized</strong>. coturn expects <code>username = &quot;&lt;expiry in SECONDS&gt;:&lt;user&gt;&quot;</code> and <code>credential = base64(HMAC-SHA1(secret, username))</code>. This repo does exactly that — over HTTP, <code>GET /api/v1/messages/ice-servers</code> (<code>messages.routes.ts:451-453</code>), not a socket event. And if the expiry is <code>Date.now()</code> (milliseconds), coturn reads it as seconds: the key is <strong>accepted</strong> and expires in the year 58,838.</p>
+<p><strong>Measured against a real coturn 4.6:</strong> many samples write <code>&#96;\${userId}-\${Date.now()}&#96;</code> instead — coturn&#39;s <code>use-auth-secret</code> cannot read it and the allocation gets <strong>401 Unauthorized</strong>. coturn expects <code>username = &quot;&lt;expiry in SECONDS&gt;:&lt;user&gt;&quot;</code> and <code>credential = base64(HMAC-SHA1(secret, username))</code>. This repo does exactly that — over HTTP, <code>GET /api/v1/messages/ice-servers</code> (<code>messages.routes.ts:451-453</code>), not a socket event. And if the expiry is <code>Date.now()</code> (milliseconds), coturn reads it as seconds: the key is <strong>accepted</strong> and expires in the year 58,838.</p>
 
 <div class="callout ok">
 <p><strong>Never share a static TURN credential.</strong> Generate short-lived ones (10 minutes) per user. If one leaks, it is useless soon after. coturn supports HMAC-based auth.</p>
@@ -1595,15 +1596,16 @@ Cost: TURN server nhan + resend TOAN BO media bytes.
 <h3>Credential rotation cho TURN</h3>
 <pre><code class="language-ts">// Server: sinh credential ngan han truoc moi call
 socket.on('call:request-ice-servers', async (ack) =&gt; {
-  const username = &#96;${'${socket.data.userId}'}-${'${Date.now()}'}&#96;;
-  const credential = hmac(TURN_SECRET, username);
+  const hetHan = Math.floor(Date.now() / 1000) + 600;          // GIAY, khong phai mili giay
+  const username = &#96;${'${hetHan}'}:${'${socket.data.userId}'}&#96;;
+  const credential = createHmac('sha1', TURN_SECRET).update(username).digest('base64');
   ack({ iceServers: [
     { urls: 'stun:stun.l.google.com:19302' },
     { urls: 'turn:turn.example.com:3478', username, credential },
   ]});
 });
 </code></pre>
-<p><strong>Sửa theo đo thật (với coturn 4.6):</strong> tên đăng nhập này không phải định dạng <code>use-auth-secret</code> của coturn đọc — xin cấp phát nhận <strong>401 Unauthorized</strong>. coturn chờ <code>username = &quot;&lt;giây hết hạn&gt;:&lt;user&gt;&quot;</code> và <code>credential = base64(HMAC-SHA1(bí mật, username))</code>. Kho làm đúng như vậy — qua HTTP, <code>GET /api/v1/messages/ice-servers</code> (<code>messages.routes.ts:451-453</code>), không qua event socket. Và nếu lấy <code>Date.now()</code> (mili giây) làm hạn, coturn đọc nó là giây: khoá <strong>được nhận</strong> và hết hạn vào năm 58.838.</p>
+<p><strong>Đo thật với coturn 4.6:</strong> nhiều mẫu trên mạng viết <code>&#96;\${userId}-\${Date.now()}&#96;</code> — <code>use-auth-secret</code> của coturn không đọc được, xin cấp phát nhận <strong>401 Unauthorized</strong>. coturn chờ <code>username = &quot;&lt;giây hết hạn&gt;:&lt;user&gt;&quot;</code> và <code>credential = base64(HMAC-SHA1(bí mật, username))</code>. Kho làm đúng như vậy — qua HTTP, <code>GET /api/v1/messages/ice-servers</code> (<code>messages.routes.ts:451-453</code>), không qua event socket. Và nếu lấy <code>Date.now()</code> (mili giây) làm hạn, coturn đọc nó là giây: khoá <strong>được nhận</strong> và hết hạn vào năm 58.838.</p>
 
 <div class="callout ok">
 <p><strong>Không share TURN credential static.</strong> Sinh short-lived (10 phút) per user. Nếu leak, không dùng được lâu. coturn hỗ trợ HMAC-based auth.</p>
@@ -1805,7 +1807,7 @@ await b.close(); sv.close(); process.exit(0);</code></pre>
       title: '7.5 — Group calls: SFU is a different beast|||7.5 — Group call: SFU là con thú khác',
       slug: 'io-7-5-sfu',
       type: 'VIDEO',
-      description: 'P2P mesh với N=4 là 12 connection và 8 Mbps upload per peer. Group calls cần SFU (Selective Forwarding Unit) — server nhận N stream, forward N-1 lần. Không phải socket.io.',
+      description: 'P2P mesh với N=4 là 6 connection, 12 luồng, và mỗi người tải lên 3 luồng. Group calls cần SFU (Selective Forwarding Unit) — server nhận N stream, forward N-1 lần. Không phải socket.io.',
       content: `
 ${G07_5}
 <div class="ml-en">
@@ -1817,7 +1819,7 @@ ${G07_5}
 <div class="lz-map">
 <div class="lz-stage lz-badge">
 <span class="lz-node"><span class="lz-ntitle">Mesh (P2P full)</span><span class="lz-nsub">N=2 OK, N=4 lag</span></span>
-<span class="lz-nbody">Every peer connects directly to every other peer. N peers means N*(N-1) connections <em>(measured: each person holds N−1 RTCPeerConnections, the room N(N−1)/2; N(N−1) is the number of one-way video <strong>streams</strong>)</em>. The upload cost is (N-1) × stream bitrate PER PEER. At N=4, each peer uploads 3 streams = ~6-9 Mbps. Consumer internet cannot take it.</span>
+<span class="lz-nbody">Every peer connects directly to every other peer. N peers means N(N−1)/2 connections (each person holds N−1) carrying N(N−1) one-way video <strong>streams</strong>. The upload cost is (N-1) × stream bitrate PER PEER. At N=4, each peer uploads 3 streams = ~6-9 Mbps. Consumer internet cannot take it.</span>
 </div>
 <div class="lz-stage lz-badge">
 <span class="lz-node"><span class="lz-ntitle">SFU (Selective Forwarding Unit)</span><span class="lz-nsub">the standard for small groups</span></span>
@@ -1835,9 +1837,9 @@ ${G07_5}
 Mesh:
   connections: N*(N-1) = O(N^2)
   upload/peer: (N-1) Mbps
-  N=2: 2 connections, 1 Mbps upload
-  N=4: 12 connections, 3 Mbps upload (LAG bat dau)
-  N=8: 56 connections, 7 Mbps upload (KHONG chay noi tren consumer internet)
+  N=2: 1 connection (2 streams), 1 Mbps upload
+  N=4: 6 connections (12 streams), 3 Mbps upload (LAG bat dau)
+  N=8: 28 connections (56 streams), 7 Mbps upload (KHONG chay noi tren consumer internet)
 
 SFU:
   connections/peer: 1 (up) + 1 (down aggregated)
@@ -1988,7 +1990,7 @@ node nhom.mjs 2 3 4 5                       <span class="tok-comment">  # N tran
 <div class="lz-map">
 <div class="lz-stage lz-badge">
 <span class="lz-node"><span class="lz-ntitle">Mesh (P2P full)</span><span class="lz-nsub">N=2 OK, N=4 lag</span></span>
-<span class="lz-nbody">Mỗi peer connect trực tiếp với mọi peer khác. N peers = N*(N-1) connections <em>(đo: mỗi người giữ N−1 RTCPeerConnection, cả phòng N(N−1)/2; N(N−1) là số <strong>luồng</strong> video một chiều)</em>. Upload cost: (N-1) × stream bitrate PER peer. Với N=4, mỗi peer upload 3 stream = ~6-9 Mbps. Consumer internet không chịu nổi.</span>
+<span class="lz-nbody">Mỗi peer connect trực tiếp với mọi peer khác. N peers = N(N−1)/2 connection (mỗi người giữ N−1), chở N(N−1) <strong>luồng</strong> video một chiều. Upload cost: (N-1) × stream bitrate PER peer. Với N=4, mỗi peer upload 3 stream = ~6-9 Mbps. Consumer internet không chịu nổi.</span>
 </div>
 <div class="lz-stage lz-badge">
 <span class="lz-node"><span class="lz-ntitle">SFU</span><span class="lz-nsub">chuẩn cho small groups</span></span>
@@ -2006,9 +2008,9 @@ node nhom.mjs 2 3 4 5                       <span class="tok-comment">  # N tran
 Mesh:
   connections: N*(N-1) = O(N^2)
   upload/peer: (N-1) Mbps
-  N=2: 2 connections, 1 Mbps upload
-  N=4: 12 connections, 3 Mbps upload (LAG bat dau)
-  N=8: 56 connections, 7 Mbps upload (KHONG chay noi)
+  N=2: 1 connection (2 streams), 1 Mbps upload
+  N=4: 6 connections (12 streams), 3 Mbps upload (LAG bat dau)
+  N=8: 28 connections (56 streams), 7 Mbps upload (KHONG chay noi)
 
 SFU:
   connections/peer: 1 (up) + 1 (down aggregated)
@@ -2187,7 +2189,7 @@ node nhom.mjs 2 3 4 5                       <span class="tok-comment">  # N tran
           {
             question: 'In a 1-on-1 video call, how does the media (video/audio) travel?|||Trong call 1-on-1, media (video/audio) đi thế nào?',
             options: [
-              'Peer-to-peer over WebRTC (RTP/UDP direct between browsers); socket.io only relays ~5-20 signalling packets (SDP + ICE) to help peers find each other|||Peer-to-peer qua WebRTC (RTP/UDP trực tiếp giữa browsers); socket.io chỉ relay ~5-20 signalling packet (SDP + ICE) để giúp peer tìm nhau',
+              'Peer-to-peer over WebRTC (RTP/UDP direct between browsers); socket.io only relays a few dozen small signalling packets (SDP + ICE) to help peers find each other|||Peer-to-peer qua WebRTC (RTP/UDP trực tiếp giữa browsers); socket.io chỉ relay vài chục gói signalling nhỏ (SDP + ICE) để giúp peer tìm nhau',
               'Through the socket.io server as binary emit|||Qua server socket.io dạng binary emit',
               'Through a media broker like Kafka|||Qua media broker như Kafka',
               'Via HTTP long-polling|||Qua HTTP long-polling',
@@ -2218,10 +2220,10 @@ node nhom.mjs 2 3 4 5                       <span class="tok-comment">  # N tran
             points: 1,
           },
           {
-            question: 'This repo does `socket.rooms.has("thread:X")` before delivering `call:incoming`. Why?|||Kho này kiểm `socket.rooms.has("thread:X")` trước khi deliver `call:incoming`. Vì sao?',
+            question: 'On `call:offer`, this repo checks `socket.rooms.has("thread:X")` on the CALLER\'s socket. What for?|||Khi nhận `call:offer`, kho này kiểm `socket.rooms.has("thread:X")` trên socket của NGƯỜI GỌI. Để làm gì?',
             options: [
-              'To only pop the call dialog on the tab currently viewing that chat thread, not on every tab the user has open — prevents UX noise|||Để chỉ pop call dialog trên tab đang xem thread chat đó, không phải mọi tab user mở — tránh UX noise',
-              'To check permissions|||Kiểm quyền',
+              'Permission: only a member of that thread may start a call in it|||Kiểm quyền: chỉ thành viên của thread đó mới được gọi trong thread',
+              'To ring only the tab that is viewing that thread|||Để chỉ đổ chuông ở tab đang xem thread đó',
               'To rate limit calls|||Rate limit call',
               'To detect symmetric NAT|||Phát hiện symmetric NAT',
             ],
@@ -2231,7 +2233,7 @@ node nhom.mjs 2 3 4 5                       <span class="tok-comment">  # N tran
           {
             question: '4-person group video call via P2P mesh. What breaks?|||Call video nhóm 4 người qua P2P mesh. Cái gì vỡ?',
             options: [
-              'Each peer must upload video to 3 others = ~3 Mbps upload per peer, plus 12 total connections. Consumer internet cannot handle. Fix: use SFU (server routes streams) — mediasoup, LiveKit, Janus|||Mỗi peer phải upload video cho 3 người khác = ~3 Mbps upload per peer, plus 12 connection total. Internet consumer không chịu nổi. Fix: dùng SFU (server route stream) — mediasoup, LiveKit, Janus',
+              'Each peer must upload video to 3 others = ~3 Mbps upload per peer, and encodes each copy again. Home uplinks and laptops struggle. Fix: use SFU (server routes streams) — mediasoup, LiveKit, Janus|||Mỗi peer phải upload video cho 3 người khác = ~3 Mbps upload mỗi peer, và mã hoá lại từng bản. Đường lên ở nhà và laptop đuối. Fix: dùng SFU (server route stream) — mediasoup, LiveKit, Janus',
               'Nothing — mesh scales infinitely|||Không có — mesh scale vô hạn',
               'Socket.io has a 4-peer limit|||Socket.io có limit 4 peer',
               'WebRTC only supports 1-on-1|||WebRTC chỉ hỗ trợ 1-on-1',
@@ -2242,7 +2244,7 @@ node nhom.mjs 2 3 4 5                       <span class="tok-comment">  # N tran
           {
             question: 'Should you try to build your own SFU?|||Có nên build SFU riêng?',
             options: [
-              'No — SFU requires deep understanding of RTP, RTCP, DTLS-SRTP, codec-specific packet handling; tens of thousands of lines of C++. Use mediasoup, Janus, or LiveKit — mature and battle-tested|||Không — SFU cần hiểu sâu RTP, RTCP, DTLS-SRTP, xử lý packet theo codec; hàng chục nghìn dòng C++. Dùng mediasoup, Janus, hoặc LiveKit — chín và battle-tested',
+              'No — SFU requires deep understanding of RTP, RTCP, DTLS-SRTP, codec-specific packet handling; mediasoup\'s worker alone is over 100,000 lines of C++. Use mediasoup, Janus, or LiveKit — mature and battle-tested|||Không — SFU cần hiểu sâu RTP, RTCP, DTLS-SRTP, xử lý packet theo codec; riêng worker của mediasoup đã hơn 100.000 dòng C++. Dùng mediasoup, Janus, hoặc LiveKit — chín và battle-tested',
               'Yes, it\'s a good learning exercise|||Có, exercise học tập tốt',
               'Only if using TypeScript|||Chỉ nếu dùng TypeScript',
               'Only if you need <100 users|||Chỉ nếu cần <100 users',

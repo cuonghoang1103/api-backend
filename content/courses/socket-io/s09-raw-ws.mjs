@@ -21,7 +21,7 @@ export default {
       title: '9.1 — Why device.gateway.ts is 1,113 lines|||9.1 — Vì sao device.gateway.ts là 1.113 dòng',
       slug: 'io-9-1-vi-sao',
       type: 'VIDEO',
-      description: 'ESP32 firmware có ws.h (Arduino WebSocket) — không có socket.io-client. Phải tự viết reconnect, heartbeat, room fanout, auth. Đó là 1.113 dòng vs 668 của messaging (đo 14/11/2026) — nhưng chỉ ~8% là phần socket.io làm hộ được.',
+      description: 'ESP32 firmware có ws.h (Arduino WebSocket) — kho chọn WebSocket thuần thay vì socket.io. Phải tự viết reconnect, heartbeat, room fanout, auth. Đó là 1.113 dòng vs 668 của messaging (đo 14/11/2026) — nhưng chỉ ~8% là phần socket.io làm hộ được.',
       content: `
 ${G09_1}
 <div class="ml-en">
@@ -98,20 +98,20 @@ wsServer.on('connection', (ws, req) =&gt; {
 <p>This repo chooses raw ws plus a socket.io bridge — good enough for 100 devices, with no separate broker.</p>
 
 <div class="pitfall">
-<p><strong>Trap — using socket.io on the device tier &quot;because it is simpler&quot;.</strong> If your firmware is JavaScript (Node.js on a Raspberry Pi), you can. But for bare ESP32/Arduino there is no socket.io-client and you would have to reverse-engineer the protocol. Not worth it.</p>
+<p><strong>Trap — using socket.io on the device tier &quot;because it is simpler&quot;.</strong> If your firmware is JavaScript (Node.js on a Raspberry Pi), you can. On ESP32/Arduino the WebSockets library does ship a <code>SocketIOclient</code>, but it defaults to the old <code>EIO=3</code> and leaves you to build the event frames by hand. For one link per robot, raw WebSocket is less work.</p>
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> This repo's device.gateway.ts runs to 1,035 lines (against 518 for messaging.socket.ts) because it has to hand-write everything socket.io gives you for free (reconnect, heartbeat, room fanout, auth) for ESP32 firmware that has no socket.io-client — the bridge pattern then relays telemetry into socket.io on the dashboard tier so both sides use the right tool.</p>
+<p><strong>One sentence.</strong> This repo's device.gateway.ts is the longest gateway mostly because of the robot's own work (voice, commands, logs, telemetry); only about 8% of it is plumbing socket.io would give you (heartbeat, event routing) — raw WebSocket was chosen because it is light on the chip, not because no client exists — the bridge pattern then relays telemetry into socket.io on the dashboard tier so both sides use the right tool.</p>
 </div>
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
 <li>Count the responsibilities in <code>device.gateway.ts</code> that socket.io would give you for free: reconnect, heartbeat, room fanout, auth.</li>
-<li>Explain why an ESP32 cannot just use socket.io-client, so the raw WS code is necessary.</li>
+<li>Explain why the repo chose raw WebSocket for the ESP32 even though a <code>SocketIOclient</code> library exists.</li>
 <li>Trace the bridge: telemetry arrives on raw WS and is relayed into a socket.io room for the dashboard tier.</li>
 </ol>
-<p><strong>Done when:</strong> you can justify the 1,035 lines and point to where the bridge hands off to socket.io.</p></div>
+<p><strong>Done when:</strong> you can say which lines are the robot's own work and which are plumbing and point to where the bridge hands off to socket.io.</p></div>
 
 <h3>🔬 Measured: where the 1,113 lines go</h3>
 <p>Counted on today&#39;s repo (14/11/2026) — <code>wc -l</code>, then the gateway split by its own <code>// ─── …</code> section headers:</p>
@@ -197,7 +197,7 @@ node do91.mjs                               <span class="tok-comment">  # cùng 
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">Raw WebSocket</span><span class="v">The bare <code>ws</code> protocol with none of socket.io's extras.</span></div>
-  <div class="kv"><span class="k">Device tier</span><span class="v">ESP32 firmware that has no socket.io-client.</span></div>
+  <div class="kv"><span class="k">Device tier</span><span class="v">ESP32 firmware on raw WebSocket, by choice.</span></div>
   <div class="kv"><span class="k">Hand-written essentials</span><span class="v">Reconnect, heartbeat, room fanout, auth — all coded by hand here.</span></div>
   <div class="kv"><span class="k">Bridge pattern</span><span class="v">Relay device telemetry into socket.io on the dashboard tier.</span></div>
   <div class="kv"><span class="k">Dashboard tier</span><span class="v">The browser side, which keeps all of socket.io's conveniences.</span></div>
@@ -205,7 +205,7 @@ node do91.mjs                               <span class="tok-comment">  # cùng 
 </div>
 
 <h3>📌 Summary</h3>
-<ul><li><code>device.gateway.ts</code> is 1,035 lines against 518 for <code>messaging.socket.ts</code>.</li><li>It must hand-write everything socket.io gives for free: reconnect, heartbeat, room fanout, auth.</li><li>That is because ESP32 firmware has no socket.io-client.</li><li>The bridge pattern relays telemetry into socket.io on the dashboard tier.</li><li>So each side uses the right tool for its tier.</li></ul>
+<ul><li><code>device.gateway.ts</code> is 1,113 lines against 668 for <code>messaging.socket.ts</code> (14/11/2026).</li><li>Most of it is the robot's own work; about 8% is plumbing socket.io would give for free.</li><li>A socket.io client for ESP32 exists; raw WebSocket is a choice, for weight and simplicity.</li><li>The bridge pattern relays telemetry into socket.io on the dashboard tier.</li><li>So each side uses the right tool for its tier.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Arduino WebSocketsClient</span><span class="lc-sub">github.com/Links2004/arduinoWebSockets — a widely used WS library for ESP32/Arduino.</span></span></div>
@@ -285,20 +285,20 @@ wsServer.on('connection', (ws, req) =&gt; {
 <p>Kho này chọn raw ws + socket.io bridge — đủ tốt cho 100 devices, không cần broker riêng.</p>
 
 <div class="pitfall">
-<p><strong>Bẫy — dùng socket.io ở device tier &quot;vì đơn giản&quot;.</strong> Nếu bạn viết JS server-side firmware (Node.js trên Raspberry Pi), có thể. Nhưng cho ESP32/Arduino thuần, socket.io-client không có, phải reverse engineer protocol. Không đáng.</p>
+<p><strong>Bẫy — dùng socket.io ở device tier &quot;vì đơn giản&quot;.</strong> Nếu bạn viết JS server-side firmware (Node.js trên Raspberry Pi), có thể. Với ESP32/Arduino, thư viện WebSockets có sẵn <code>SocketIOclient</code>, nhưng mặc định nói <code>EIO=3</code> đời cũ và bạn phải tự dựng khung sự kiện. Mỗi robot chỉ một đường nối thì WebSocket thuần đỡ việc hơn.</p>
 </div>
 
 <div class="callout">
-<p><strong>Một câu.</strong> device.gateway.ts của kho này là 1.035 dòng (vs 518 messaging.socket.ts) vì phải tự viết mọi thứ socket.io làm sẵn (reconnect, heartbeat, room fanout, auth) cho ESP32 firmware không có socket.io-client — bridge pattern relay telemetry sang socket.io ở dashboard tier để hai bên đều dùng tool đúng cho mình.</p>
+<p><strong>Một câu.</strong> device.gateway.ts của kho này dài nhất chủ yếu vì việc riêng của robot (tiếng nói, lệnh, log, telemetry); chỉ khoảng 8% là phần socket.io làm hộ được (heartbeat, định tuyến sự kiện) — chọn WebSocket thuần vì nhẹ cho con chip, không phải vì thiếu client — bridge pattern relay telemetry sang socket.io ở dashboard tier để hai bên đều dùng tool đúng cho mình.</p>
 </div>
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
 <li>Đếm các trách nhiệm trong <code>device.gateway.ts</code> mà socket.io cho bạn miễn phí: reconnect, heartbeat, room fanout, auth.</li>
-<li>Giải thích vì sao một ESP32 không thể chỉ dùng socket.io-client, nên mã raw WS là cần thiết.</li>
+<li>Giải thích vì sao kho chọn WebSocket thuần cho ESP32 dù có thư viện <code>SocketIOclient</code>.</li>
 <li>Lần theo bridge: telemetry tới trên raw WS và được relay vào một room socket.io cho dashboard tier.</li>
 </ol>
-<p><strong>Đạt khi:</strong> bạn biện minh được 1.035 dòng và chỉ ra chỗ bridge bàn giao sang socket.io.</p></div>
+<p><strong>Đạt khi:</strong> bạn nói được dòng nào là việc riêng của robot, dòng nào là ống nước và chỉ ra chỗ bridge bàn giao sang socket.io.</p></div>
 
 <h3>🔬 Đo thật: 1.113 dòng đi đâu</h3>
 <p>Đếm trên kho hôm nay (14/11/2026) — <code>wc -l</code>, rồi chia gateway theo đúng các dòng tiêu đề mục <code>// ─── …</code> của nó:</p>
@@ -384,7 +384,7 @@ node do91.mjs                               <span class="tok-comment">  # cùng 
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">Raw WebSocket</span><span class="v">Protocol <code>ws</code> trần không có phần thêm nào của socket.io.</span></div>
-  <div class="kv"><span class="k">Device tier</span><span class="v">Firmware ESP32 không có socket.io-client.</span></div>
+  <div class="kv"><span class="k">Device tier</span><span class="v">Firmware ESP32 chạy WebSocket thuần, do chọn.</span></div>
   <div class="kv"><span class="k">Phần cốt tự viết</span><span class="v">Reconnect, heartbeat, room fanout, auth — đều code bằng tay ở đây.</span></div>
   <div class="kv"><span class="k">Bridge pattern</span><span class="v">Relay telemetry thiết bị vào socket.io ở dashboard tier.</span></div>
   <div class="kv"><span class="k">Dashboard tier</span><span class="v">Phía trình duyệt, giữ mọi tiện ích của socket.io.</span></div>
@@ -392,7 +392,7 @@ node do91.mjs                               <span class="tok-comment">  # cùng 
 </div>
 
 <h3>📌 Tóm tắt</h3>
-<ul><li><code>device.gateway.ts</code> là 1.035 dòng so với 518 của <code>messaging.socket.ts</code>.</li><li>Nó phải tự viết mọi thứ socket.io cho miễn phí: reconnect, heartbeat, room fanout, auth.</li><li>Đó là vì firmware ESP32 không có socket.io-client.</li><li>Bridge pattern relay telemetry vào socket.io ở dashboard tier.</li><li>Nên mỗi bên dùng đúng tool cho tier của mình.</li></ul>
+<ul><li><code>device.gateway.ts</code> là 1.113 dòng so với 668 của <code>messaging.socket.ts</code> (14/11/2026).</li><li>Phần lớn là việc riêng của robot; khoảng 8% là ống nước mà socket.io cho miễn phí.</li><li>ESP32 có client socket.io; WebSocket thuần là lựa chọn, vì nhẹ và đơn giản.</li><li>Bridge pattern relay telemetry vào socket.io ở dashboard tier.</li><li>Nên mỗi bên dùng đúng tool cho tier của mình.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Arduino WebSocketsClient</span><span class="lc-sub">github.com/Links2004/arduinoWebSockets — thư viện WS phổ biến cho ESP32/Arduino.</span></span></div>
@@ -405,7 +405,7 @@ node do91.mjs                               <span class="tok-comment">  # cùng 
       title: '9.2 — Manual reconnect logic|||9.2 — Logic reconnect thủ công',
       slug: 'io-9-2-reconnect',
       type: 'VIDEO',
-      description: 'ESP32 firmware Arduino không có backoff library. Tự viết: 1s → 2s → 5s → 30s cap. Tránh reconnect storm khi 1.000 device power cycle.',
+      description: 'ESP32 firmware Arduino không có backoff library. Tự viết: 1s → 2s → 4s… trần 30s. Tránh reconnect storm khi 1.000 device power cycle.',
       content: `
 ${G09_2}
 <div class="ml-en">
@@ -436,7 +436,7 @@ void loop() {
 
 <h3>Add jitter — this is mission-critical</h3>
 <pre><code class="language-cpp">// Ma khong jitter, 1000 device cung reconnect luc 30s -&gt; server SOA
-int jitter = random(-500, 500);              // +/- 500ms
+int jitter = random(-(int)(reconnectDelay / 5), reconnectDelay / 5);   // +/- 20%
 if (millis() - lastReconnect &gt; reconnectDelay + jitter) {
   ...
 }
@@ -447,15 +447,15 @@ if (millis() - lastReconnect &gt; reconnectDelay + jitter) {
 </div>
 
 <h3>Backoff patterns comparison</h3>
-<div class="out">Attempt   Simple     Jittered      Fibonacci      Constant
-1         1s         0.5-1.5s      1s             5s
-2         2s         1-3s          1s             5s
-3         4s         2-6s          2s             5s
-4         8s         4-12s         3s             5s
-5         16s        8-24s         5s             5s
-6         30s (cap)  15-45s        8s             5s
-7         30s        15-45s        13s (cap 30s)  5s
-8         30s        15-45s        30s            5s
+<div class="out">Attempt   Simple     +/- 20%       Fibonacci      Constant
+1         1s         0.8-1.2s      1s             5s
+2         2s         1.6-2.4s      1s             5s
+3         4s         3.2-4.8s      2s             5s
+4         8s         6.4-9.6s      3s             5s
+5         16s        12.8-19.2s    5s             5s
+6         30s (cap)  24-36s        8s             5s
+7         30s        24-36s        13s            5s
+8         30s        24-36s        21s            5s
 
 Kho nay: Simple exponential + jitter +/- 20%.
 (DO 14/11/2026: SAI — firmware goi ws.setReconnectInterval(3000): CO DINH 3 s,
@@ -503,7 +503,7 @@ if (millis() - lastPing &gt; 30000) {
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> Raw-ws reconnection on the device tier has to be hand-written: exponential backoff (1s → 2s → 5s, capped at 30s) plus ±20% jitter so 1,000 devices do not power-cycle in unison, plus a heartbeat (WebSocket-native or application-level), plus server-side logging of the gap between reconnects to spot unhealthy devices.</p>
+<p><strong>One sentence.</strong> Raw-ws reconnection on the device tier has to be hand-written: exponential backoff (1s → 2s → 4s → 8s → 16s, capped at 30s) plus ±20% jitter so 1,000 devices do not power-cycle in unison, plus a heartbeat (WebSocket-native or application-level), plus server-side logging of the gap between reconnects to spot unhealthy devices.</p>
 </div>
 
 <h3>Backing off without synchronising every client</h3>
@@ -519,7 +519,7 @@ if (millis() - lastPing &gt; 30000) {
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
-<li>Hand-write a reconnect loop with exponential backoff (1s → 2s → 5s, capped at 30s) for a raw-ws client.</li>
+<li>Hand-write a reconnect loop with exponential backoff (1s → 2s → 4s → 8s → 16s, capped at 30s) for a raw-ws client.</li>
 <li>Add ±20% jitter and reason about why 1,000 devices without it would power-cycle in unison and knock the server over.</li>
 <li>Add a heartbeat (WebSocket-native ping or application-level) and server-side logging of the gap between reconnects to spot unhealthy devices.</li>
 </ol>
@@ -646,7 +646,7 @@ node tim92.mjs                      <span class="tok-comment">  # nhịp tim 30 
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">Manual reconnect</span><span class="v">Raw ws has none built in — you write the loop yourself.</span></div>
-  <div class="kv"><span class="k">Exponential backoff</span><span class="v">1s → 2s → 5s, capped at 30s between attempts.</span></div>
+  <div class="kv"><span class="k">Exponential backoff</span><span class="v">1s → 2s → 4s → 8s → 16s, capped at 30s between attempts.</span></div>
   <div class="kv"><span class="k">Jitter</span><span class="v">±20% randomness so devices do not reconnect in unison.</span></div>
   <div class="kv"><span class="k">Reconnect storm</span><span class="v">Synchronized reconnects that knock a just-recovered server over.</span></div>
   <div class="kv"><span class="k">Heartbeat</span><span class="v">WebSocket-native or application-level ping to detect a dead link.</span></div>
@@ -654,7 +654,7 @@ node tim92.mjs                      <span class="tok-comment">  # nhịp tim 30 
 </div>
 
 <h3>📌 Summary</h3>
-<ul><li>Raw-ws reconnection on the device tier must be hand-written.</li><li>Use exponential backoff: 1s → 2s → 5s, capped at 30s.</li><li>Add ±20% jitter so 1,000 devices do not power-cycle in unison.</li><li>Add a heartbeat, native or application-level, to detect a dead link.</li><li>Log the gap between reconnects server-side to spot unhealthy devices.</li></ul>
+<ul><li>Raw-ws reconnection on the device tier must be hand-written.</li><li>Use exponential backoff: 1s → 2s → 4s → 8s → 16s, capped at 30s.</li><li>Add ±20% jitter so 1,000 devices do not power-cycle in unison.</li><li>Add a heartbeat, native or application-level, to detect a dead link.</li><li>Log the gap between reconnects server-side to spot unhealthy devices.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 6455 — WebSocket ping/pong</span><span class="lc-sub">tools.ietf.org/html/rfc6455#section-5.5.2 — the official spec for ping frames.</span></span></div>
@@ -687,7 +687,7 @@ void loop() {
 
 <h3>Thêm jitter — mission-critical</h3>
 <pre><code class="language-cpp">// Ma khong jitter, 1000 device cung reconnect luc 30s -&gt; server SOA
-int jitter = random(-500, 500);              // +/- 500ms
+int jitter = random(-(int)(reconnectDelay / 5), reconnectDelay / 5);   // +/- 20%
 if (millis() - lastReconnect &gt; reconnectDelay + jitter) {
   ...
 }
@@ -698,15 +698,15 @@ if (millis() - lastReconnect &gt; reconnectDelay + jitter) {
 </div>
 
 <h3>Backoff patterns comparison</h3>
-<div class="out">Attempt   Simple     Jittered      Fibonacci      Constant
-1         1s         0.5-1.5s      1s             5s
-2         2s         1-3s          1s             5s
-3         4s         2-6s          2s             5s
-4         8s         4-12s         3s             5s
-5         16s        8-24s         5s             5s
-6         30s (cap)  15-45s        8s             5s
-7         30s        15-45s        13s (cap 30s)  5s
-8         30s        15-45s        30s            5s
+<div class="out">Attempt   Simple     +/- 20%       Fibonacci      Constant
+1         1s         0.8-1.2s      1s             5s
+2         2s         1.6-2.4s      1s             5s
+3         4s         3.2-4.8s      2s             5s
+4         8s         6.4-9.6s      3s             5s
+5         16s        12.8-19.2s    5s             5s
+6         30s (cap)  24-36s        8s             5s
+7         30s        24-36s        13s            5s
+8         30s        24-36s        21s            5s
 
 Kho nay: Simple exponential + jitter +/- 20%.
 (DO 14/11/2026: SAI — firmware goi ws.setReconnectInterval(3000): CO DINH 3 s,
@@ -754,7 +754,7 @@ if (millis() - lastPing &gt; 30000) {
 </div>
 
 <div class="callout">
-<p><strong>Một câu.</strong> Raw ws reconnect ở device tier cần tự viết: exponential backoff (1s → 2s → 5s → 30s cap) + jitter ±20% để tránh 1.000 device power-cycle cùng lúc, + heartbeat WebSocket-native hoặc application-level, + log gap giữa reconnect ở server để phát hiện device kém.</p>
+<p><strong>Một câu.</strong> Raw ws reconnect ở device tier cần tự viết: exponential backoff (1s → 2s → 4s… trần 30s) + jitter ±20% để tránh 1.000 device power-cycle cùng lúc, + heartbeat WebSocket-native hoặc application-level, + log gap giữa reconnect ở server để phát hiện device kém.</p>
 </div>
 
 <h3>Lùi dần mà không đồng bộ hoá mọi client</h3>
@@ -770,7 +770,7 @@ if (millis() - lastPing &gt; 30000) {
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
-<li>Tự viết một vòng reconnect với exponential backoff (1s → 2s → 5s, trần 30s) cho một client raw-ws.</li>
+<li>Tự viết một vòng reconnect với exponential backoff (1s → 2s → 4s → 8s → 16s, trần 30s) cho một client raw-ws.</li>
 <li>Thêm jitter ±20% và lập luận vì sao 1.000 device không có nó sẽ power-cycle cùng lúc và quật ngã server.</li>
 <li>Thêm một heartbeat (ping WebSocket-native hoặc application-level) và log phía server khoảng cách giữa các reconnect để phát hiện device kém.</li>
 </ol>
@@ -897,7 +897,7 @@ node tim92.mjs                      <span class="tok-comment">  # nhịp tim 30 
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">Reconnect thủ công</span><span class="v">Raw ws không có sẵn — bạn tự viết vòng lặp.</span></div>
-  <div class="kv"><span class="k">Exponential backoff</span><span class="v">1s → 2s → 5s, trần 30s giữa các lần.</span></div>
+  <div class="kv"><span class="k">Exponential backoff</span><span class="v">1s → 2s → 4s → 8s → 16s, trần 30s giữa các lần.</span></div>
   <div class="kv"><span class="k">Jitter</span><span class="v">Ngẫu nhiên ±20% để device không reconnect cùng lúc.</span></div>
   <div class="kv"><span class="k">Reconnect storm</span><span class="v">Reconnect đồng bộ quật ngã một server vừa hồi phục.</span></div>
   <div class="kv"><span class="k">Heartbeat</span><span class="v">Ping WebSocket-native hoặc application-level để phát hiện link chết.</span></div>
@@ -905,7 +905,7 @@ node tim92.mjs                      <span class="tok-comment">  # nhịp tim 30 
 </div>
 
 <h3>📌 Tóm tắt</h3>
-<ul><li>Reconnect raw-ws ở device tier phải tự viết.</li><li>Dùng exponential backoff: 1s → 2s → 5s, trần 30s.</li><li>Thêm jitter ±20% để 1.000 device không power-cycle cùng lúc.</li><li>Thêm một heartbeat, native hoặc application-level, để phát hiện link chết.</li><li>Log khoảng cách giữa các reconnect phía server để phát hiện device kém.</li></ul>
+<ul><li>Reconnect raw-ws ở device tier phải tự viết.</li><li>Dùng exponential backoff: 1s → 2s → 4s → 8s → 16s, trần 30s.</li><li>Thêm jitter ±20% để 1.000 device không power-cycle cùng lúc.</li><li>Thêm một heartbeat, native hoặc application-level, để phát hiện link chết.</li><li>Log khoảng cách giữa các reconnect phía server để phát hiện device kém.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 6455 — WebSocket ping/pong</span><span class="lc-sub">tools.ietf.org/html/rfc6455#section-5.5.2 — spec chính thức cho ping frames.</span></span></div>
@@ -952,7 +952,7 @@ socket.on('message', (data) =&gt; {
 </code></pre>
 
 <h3>Custom binary — for high-frequency telemetry</h3>
-<pre><code class="language-cpp">// 8 byte: 2 float + 4 byte timestamp
+<pre><code class="language-cpp">// 8 byte: 2 float, moi float 4 byte
 uint8_t buf[8];
 memcpy(buf,     &amp;temp, 4);
 memcpy(buf + 4, &amp;hum,  4);
@@ -998,7 +998,8 @@ ws.on('message', (data) =&gt; {
     // ...
   } catch (err) {
     logger.warn('invalid message from device', { deviceId, error: err.message });
-    ws.close(1002, 'invalid JSON');   // repo: NO close — device.gateway.ts:774 "malformed frame: ignore, don't kill the link"
+    ws.close(1007, 'invalid JSON');   // 1007 = du lieu hong; 1002 la khung WebSocket hong
+      // repo: NO close — device.gateway.ts:774 "malformed frame: ignore, don't kill the link"
   }
 });
 </code></pre>
@@ -1139,7 +1140,7 @@ socket.on('message', (data) =&gt; {
 </code></pre>
 
 <h3>Custom binary — cho telemetry high-freq</h3>
-<pre><code class="language-cpp">// 8 byte: 2 float + 4 byte timestamp
+<pre><code class="language-cpp">// 8 byte: 2 float, moi float 4 byte
 uint8_t buf[8];
 memcpy(buf,     &amp;temp, 4);
 memcpy(buf + 4, &amp;hum,  4);
@@ -1185,7 +1186,8 @@ ws.on('message', (data) =&gt; {
     // ...
   } catch (err) {
     logger.warn('invalid message from device', { deviceId, error: err.message });
-    ws.close(1002, 'invalid JSON');   // repo: NO close — device.gateway.ts:774 "malformed frame: ignore, don't kill the link"
+    ws.close(1007, 'invalid JSON');   // 1007 = du lieu hong; 1002 la khung WebSocket hong
+      // repo: NO close — device.gateway.ts:774 "malformed frame: ignore, don't kill the link"
   }
 });
 </code></pre>
@@ -1733,13 +1735,13 @@ node lenh94.mjs 3 0 ; node lenh94.mjs 3 2                         <span class="t
       title: '9.5 — When socket.io is enough after all|||9.5 — Khi socket.io là đủ dù sao đi nữa',
       slug: 'io-9-5-lai-du',
       type: 'VIDEO',
-      description: 'Nếu &quot;device&quot; của bạn là Raspberry Pi/Node.js, dùng socket.io-client. Nếu là mobile native, có socket.io-swift/kotlin. Chỉ ESP32/Arduino/embedded thật sự cần raw ws.',
+      description: 'Nếu &quot;device&quot; của bạn là Raspberry Pi/Node.js, dùng socket.io-client. Nếu là mobile native, có socket.io-swift/kotlin. Raw ws đáng dùng chủ yếu ở vi điều khiển như ESP32.',
       content: `
 ${G09_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.5</span>
 <h2>When socket.io is enough after all</h2>
-<p class="lead">The 1,035-line device gateway is only necessary because ESP32 doesn&#39;t have socket.io-client. <em>(Measured 14/11/2026: 1,113 lines, ~8% of it protocol plumbing — and the ESP32 library this repo uses does ship a socket.io client; see below.)</em> If your &quot;device&quot; is anything else, socket.io still probably wins.</p>
+<p class="lead">The device gateway uses raw WebSocket by choice: 1,113 lines, only ~8% of them protocol plumbing, and the ESP32 library this repo uses does ship a socket.io client (measured 14/11/2026, see below). If your &quot;device&quot; is anything bigger than a microcontroller, socket.io still probably wins.</p>
 
 <h3>The client-support table</h3>
 <div class="out">Platform                socket.io-client available?
@@ -1767,8 +1769,8 @@ Rust                    Community — rust-socketio
 <span class="lz-nbody">Native libraries exist. The API mirrors the web one. No bridge needed.</span>
 </div>
 <div class="lz-stage lz-badge">
-<span class="lz-node"><span class="lz-ntitle">ESP32/Arduino embedded</span><span class="lz-nsub">raw ws is mandatory</span></span>
-<span class="lz-nbody">There is no C++ socket.io-client. You must use raw ws and hand-write reconnect, heartbeat and framing. This is the only scenario that needs the bridge pattern.</span>
+<span class="lz-node"><span class="lz-ntitle">ESP32/Arduino embedded</span><span class="lz-nsub">raw ws is usually simpler</span></span>
+<span class="lz-nbody">C++ and ESP32 clients exist, but the ESP32 one defaults to EIO=3 and leaves the event frames to you. For a small, fixed set of messages, raw ws plus a bridge is less to carry.</span>
 </div>
 </div>
 
@@ -1821,13 +1823,13 @@ void loop() {
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> socket.io-client exists for most platforms (JS, Node, RN, iOS, Android, Python, C#) — raw ws is only NECESSARY for embedded targets (ESP32/Arduino/C++) that have no socket.io-client; everywhere else socket.io wins on reconnect, rooms, debugging and code size (on the server, not in the client bundle).</p>
+<p><strong>One sentence.</strong> socket.io-client exists for most platforms (JS, Node, RN, iOS, Android, Python, C#) — raw ws earns its place mainly on microcontrollers (ESP32/Arduino), where a client exists but costs more than it saves; everywhere else socket.io wins on reconnect, rooms, debugging and code size (on the server, not in the client bundle).</p>
 </div>
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
 <li>List the platforms that have a socket.io-client (JS, Node, React Native, iOS, Android, Python, C#) and check your target against it.</li>
-<li>Identify the one case that genuinely needs raw ws: embedded targets (ESP32/Arduino/C++) with no socket.io-client.</li>
+<li>Identify the case where raw ws is worth it: microcontrollers (ESP32/Arduino), and say what the available client would cost.</li>
 <li>For a non-embedded target, argue why socket.io wins on reconnect, rooms, debugging and server-side code size.</li>
 </ol>
 <p><strong>Done when:</strong> you can decide raw ws vs socket.io for any target by whether a socket.io-client exists for it.</p></div>
@@ -1884,15 +1886,15 @@ EIO3=1 npx tsx may9.ts &amp;  node tay95.mjs 3                   <span class="to
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">socket.io-client</span><span class="v">The official client, available for most platforms.</span></div>
-  <div class="kv"><span class="k">Embedded target</span><span class="v">ESP32/Arduino/C++ — the one place raw ws is necessary.</span></div>
+  <div class="kv"><span class="k">Embedded target</span><span class="v">ESP32/Arduino — the main place raw ws is worth it.</span></div>
   <div class="kv"><span class="k">Platform coverage</span><span class="v">JS, Node, RN, iOS, Android, Python, C# all have a client.</span></div>
   <div class="kv"><span class="k">Server-side code size</span><span class="v">socket.io shrinks the SERVER code, not the client bundle.</span></div>
   <div class="kv"><span class="k">Reconnect/rooms</span><span class="v">Built in with socket.io; hand-written with raw ws.</span></div>
-  <div class="kv"><span class="k">Decision rule</span><span class="v">Use raw ws only when no socket.io-client exists for the target.</span></div>
+  <div class="kv"><span class="k">Decision rule</span><span class="v">Use raw ws only when the target has no good socket.io client, or the one it has costs too much.</span></div>
 </div>
 
 <h3>📌 Summary</h3>
-<ul><li>socket.io-client exists for most platforms: JS, Node, RN, iOS, Android, Python, C#.</li><li>Raw ws is only NECESSARY for embedded targets (ESP32/Arduino/C++) with no client.</li><li>Everywhere else socket.io wins on reconnect, rooms and debugging.</li><li>It also wins on code size — on the server, not in the client bundle.</li><li>The decision rule is simply whether a socket.io-client exists for your target.</li></ul>
+<ul><li>socket.io-client exists for most platforms: JS, Node, RN, iOS, Android, Python, C#.</li><li>Raw ws is worth it mainly on microcontrollers (ESP32/Arduino).</li><li>Everywhere else socket.io wins on reconnect, rooms and debugging.</li><li>It also wins on code size — on the server, not in the client bundle.</li><li>The decision rule: does your target have a good socket.io client it can afford?</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — client libraries</span><span class="lc-sub">socket.io/docs/v4/client-installation — list official + community clients.</span></span></div>
@@ -1900,7 +1902,7 @@ EIO3=1 npx tsx may9.ts &amp;  node tay95.mjs 3                   <span class="to
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.5</span>
 <h2>Khi socket.io là đủ dù sao đi nữa</h2>
-<p class="lead">Gateway device 1.035 dòng chỉ cần thiết vì ESP32 không có socket.io-client. <em>(Đo 14/11/2026: 1.113 dòng, ~8% là ống nước giao thức — và thư viện ESP32 kho đang dùng có sẵn socket.io client; xem dưới.)</em> Nếu &quot;device&quot; của bạn là gì khác, socket.io vẫn có thể thắng.</p>
+<p class="lead">Gateway thiết bị dùng WebSocket thuần là do chọn: 1.113 dòng, chỉ ~8% là ống nước giao thức, và thư viện ESP32 kho đang dùng có sẵn client socket.io (đo 14/11/2026, xem dưới). Nếu &quot;device&quot; của bạn lớn hơn một con vi điều khiển, socket.io thường vẫn thắng.</p>
 
 <h3>Bảng client support</h3>
 <div class="out">Platform                socket.io-client available?
@@ -1928,8 +1930,8 @@ Rust                    Community — rust-socketio
 <span class="lz-nbody">Native library có sẵn. API tương tự web. Không cần bridge.</span>
 </div>
 <div class="lz-stage lz-badge">
-<span class="lz-node"><span class="lz-ntitle">ESP32/Arduino embedded</span><span class="lz-nsub">raw ws bắt buộc</span></span>
-<span class="lz-nbody">Không có socket.io-client C++. Phải raw ws + tự viết reconnect/heartbeat/framing. Đây là kịch bản duy nhất cần bridge pattern.</span>
+<span class="lz-node"><span class="lz-ntitle">ESP32/Arduino embedded</span><span class="lz-nsub">raw ws thường gọn hơn</span></span>
+<span class="lz-nbody">C++ và ESP32 đều có client, nhưng bản ESP32 mặc định nói EIO=3 và để bạn tự dựng khung sự kiện. Với một bộ tin nhỏ, cố định, raw ws cộng bridge gọn hơn.</span>
 </div>
 </div>
 
@@ -1982,13 +1984,13 @@ void loop() {
 </div>
 
 <div class="callout">
-<p><strong>Một câu.</strong> Socket.io-client có sẵn cho hầu hết platform (JS, Node, RN, iOS, Android, Python, C#) — raw ws chỉ CẦN cho embedded (ESP32/Arduino/C++) không có socket.io-client; trong các trường hợp khác, socket.io thắng về reconnect + rooms + debugging + code size (trên server, không client bundle).</p>
+<p><strong>Một câu.</strong> Socket.io-client có sẵn cho hầu hết platform (JS, Node, RN, iOS, Android, Python, C#) — raw ws chỉ đáng dùng chủ yếu ở vi điều khiển (ESP32/Arduino), nơi có client nhưng tốn hơn được; trong các trường hợp khác, socket.io thắng về reconnect + rooms + debugging + code size (trên server, không client bundle).</p>
 </div>
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
 <li>Liệt kê các platform có socket.io-client (JS, Node, React Native, iOS, Android, Python, C#) và đối chiếu target của bạn.</li>
-<li>Xác định một ca thật sự cần raw ws: embedded (ESP32/Arduino/C++) không có socket.io-client.</li>
+<li>Xác định ca đáng dùng raw ws: vi điều khiển (ESP32/Arduino), và nói rõ client có sẵn sẽ tốn gì.</li>
 <li>Với một target không-embedded, lập luận vì sao socket.io thắng về reconnect, rooms, debugging và code size phía server.</li>
 </ol>
 <p><strong>Đạt khi:</strong> bạn quyết được raw ws vs socket.io cho bất kỳ target nào theo việc có socket.io-client cho nó không.</p></div>
@@ -2045,15 +2047,15 @@ EIO3=1 npx tsx may9.ts &amp;  node tay95.mjs 3                   <span class="to
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">socket.io-client</span><span class="v">Client chính thức, có cho hầu hết platform.</span></div>
-  <div class="kv"><span class="k">Embedded target</span><span class="v">ESP32/Arduino/C++ — nơi duy nhất raw ws là cần thiết.</span></div>
+  <div class="kv"><span class="k">Embedded target</span><span class="v">ESP32/Arduino — nơi chính mà raw ws đáng dùng.</span></div>
   <div class="kv"><span class="k">Độ phủ platform</span><span class="v">JS, Node, RN, iOS, Android, Python, C# đều có client.</span></div>
   <div class="kv"><span class="k">Code size phía server</span><span class="v">socket.io thu nhỏ code SERVER, không phải client bundle.</span></div>
   <div class="kv"><span class="k">Reconnect/rooms</span><span class="v">Có sẵn với socket.io; tự viết với raw ws.</span></div>
-  <div class="kv"><span class="k">Luật quyết định</span><span class="v">Chỉ dùng raw ws khi không có socket.io-client cho target.</span></div>
+  <div class="kv"><span class="k">Luật quyết định</span><span class="v">Chỉ dùng raw ws khi target không có client socket.io tốt, hoặc client có sẵn quá tốn.</span></div>
 </div>
 
 <h3>📌 Tóm tắt</h3>
-<ul><li>socket.io-client có cho hầu hết platform: JS, Node, RN, iOS, Android, Python, C#.</li><li>Raw ws chỉ CẦN cho embedded (ESP32/Arduino/C++) không có client.</li><li>Trong các trường hợp khác socket.io thắng về reconnect, rooms và debugging.</li><li>Nó cũng thắng về code size — trên server, không phải client bundle.</li><li>Luật quyết định đơn giản là có socket.io-client cho target của bạn hay không.</li></ul>
+<ul><li>socket.io-client có cho hầu hết platform: JS, Node, RN, iOS, Android, Python, C#.</li><li>Raw ws đáng dùng chủ yếu ở vi điều khiển (ESP32/Arduino).</li><li>Trong các trường hợp khác socket.io thắng về reconnect, rooms và debugging.</li><li>Nó cũng thắng về code size — trên server, không phải client bundle.</li><li>Luật quyết định: target của bạn có client socket.io tốt và đủ sức mang nó không?</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — client libraries</span><span class="lc-sub">socket.io/docs/v4/client-installation — list official + community clients.</span></span></div>

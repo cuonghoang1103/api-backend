@@ -1476,9 +1476,8 @@ Root cause: khong co sticky sessions
 
 Fix: nginx sticky
   upstream backend {
-    hash $cookie_io;                      # sticky theo cookie io
-    # DO 14/11/2026: KHONG sticky — luot bat tay chua co cookie, khoa rong bi chia luan phien (7/20 client polling noi duoc).
-    # Dung: ip_hash;  (20/20) — hoac sticky theo sid, hoac chi WebSocket
+    ip_hash;                              # sticky theo IP (do 14/11/2026: 20/20 client polling noi duoc)
+    # KHONG dung hash $cookie_io: luot bat tay chua co cookie, nginx chia luan phien (7/20)
     server backend-1:3000;
     server backend-2:3000;
   }
@@ -1598,7 +1597,7 @@ $ SID=…; for i in 1 2 3 4; do curl -s -X POST -d 6 "localhost:19987/socket.io/
 ok HTTP 200
 {"code":1,"message":"Session ID unknown"} HTTP 400
 ok HTTP 200</div>
-<div class="callout bad"><p><strong>The fix above does not work:</strong> <code>hash $cookie_io</code> connected 7/20 (also with <code>cookie: true</code> on the server: 2/20). The handshake request carries no <code>io</code> cookie yet, and nginx spreads an empty hash key round-robin. Use <code>ip_hash</code> (20/20), sticky-by-sid, or WebSocket-only (lesson 2.3).</p></div>
+<div class="callout bad"><p><strong>Do not copy the cookie version you see online:</strong> <code>hash $cookie_io</code> connected 7/20 (also with <code>cookie: true</code> on the server: 2/20). The handshake request carries no <code>io</code> cookie yet, and nginx spreads an empty hash key round-robin. Use <code>ip_hash</code> (20/20), sticky-by-sid, or WebSocket-only (lesson 2.3).</p></div>
 <p>Bug 3 — user 7 with one tab per worker (lab of lesson 4.3), tab A closed:</p>
 <div class="out">$ node cum.mjs      # (lab 4.3) user 7: tab A ở worker 1, tab B ở worker 2, Redis adapter · ba cách đếm khi đóng tab A
 — đóng tab A (worker 1), tab B vẫn mở ở worker 2 —
@@ -1683,9 +1682,8 @@ Root cause: khong co sticky sessions
 
 Fix: nginx sticky
   upstream backend {
-    hash $cookie_io;                      # sticky theo cookie io
-    # DO 14/11/2026: KHONG sticky — luot bat tay chua co cookie, khoa rong bi chia luan phien (7/20 client polling noi duoc).
-    # Dung: ip_hash;  (20/20) — hoac sticky theo sid, hoac chi WebSocket
+    ip_hash;                              # sticky theo IP (do 14/11/2026: 20/20 client polling noi duoc)
+    # KHONG dung hash $cookie_io: luot bat tay chua co cookie, nginx chia luan phien (7/20)
     server backend-1:3000;
     server backend-2:3000;
   }
@@ -1805,7 +1803,7 @@ $ SID=…; for i in 1 2 3 4; do curl -s -X POST -d 6 "localhost:19987/socket.io/
 ok HTTP 200
 {"code":1,"message":"Session ID unknown"} HTTP 400
 ok HTTP 200</div>
-<div class="callout bad"><p><strong>Cách sửa ở trên không chạy:</strong> <code>hash $cookie_io</code> chỉ 7/20 nối được (server bật <code>cookie: true</code> cũng chỉ 2/20). Request bắt tay chưa có cookie <code>io</code>, nginx chia khoá rỗng theo luân phiên. Dùng <code>ip_hash</code> (20/20), sticky theo sid, hoặc chỉ WebSocket (bài 2.3).</p></div>
+<div class="callout bad"><p><strong>Đừng chép bản theo cookie hay gặp trên mạng:</strong> <code>hash $cookie_io</code> chỉ 7/20 nối được (server bật <code>cookie: true</code> cũng chỉ 2/20). Request bắt tay chưa có cookie <code>io</code>, nginx chia khoá rỗng theo luân phiên. Dùng <code>ip_hash</code> (20/20), sticky theo sid, hoặc chỉ WebSocket (bài 2.3).</p></div>
 <p>Lỗi 3 — user 7 mỗi worker một tab (lab bài 4.3), đóng tab A:</p>
 <div class="out">$ node cum.mjs      # (lab 4.3) user 7: tab A ở worker 1, tab B ở worker 2, Redis adapter · ba cách đếm khi đóng tab A
 — đóng tab A (worker 1), tab B vẫn mở ở worker 2 —

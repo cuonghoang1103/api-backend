@@ -81,6 +81,7 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'prisma-orm': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '65/65 bài giảng có video giọng mới · Code Lab 160 đề · quiz 13 chương · đề FE/PE/PT' },
   'nextjs': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '103/103 bài giảng có video giọng mới · Code Lab 165 đề · quiz 20 chương · 5 đề FE, 10 đề PE, đủ PT' },
   // ── 🔴 Đủ video giọng mới + slide, còn bổ sung bài tập / đề (soát lại toàn bộ 23/12/2026 bằng kiem-done-khoa.mjs + kiểm bài chữ) ──
+  'api-gateway': { mau: 'do', ngay: '30/12/2026', ghiChu: '35/35 bài giảng có video giọng mới; chưa có slide, Code Lab, đề' },
   'academic-skills-for-university-success': { mau: 'do', ngay: '23/12/2026', ghiChu: '30/30 bài giảng có video giọng mới' },
   'agile-teamwork': { mau: 'do', ngay: '23/12/2026', ghiChu: '71/71 bài giảng có video giọng mới (đề thi có giờ để sau)' },
   'communication-and-in-group-working-skills': { mau: 'do', ngay: '23/12/2026', ghiChu: '31/31 bài giảng có video giọng mới' },

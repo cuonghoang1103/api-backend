@@ -59,8 +59,10 @@ S3 API compat rewrite    Never — R2 is    (nothing to       n/a
    settings decide what happens on conflict).
 
 5. Overwrite policy:
-   - Skip if exists   (safest, common default)
-   - Overwrite always (use when re-running to fix a bad first pass)
+   - Overwrite         (Cloudflare's DEFAULT — also right when
+                        re-running to fix a bad first pass)
+   - Skip if exists    (pick it yourself: a re-run then only
+                        fills the gaps)
 </code></pre>
 
 <p>The tool immediately begins <code>ListObjectsV2</code>-ing the source, streaming keys into an internal work queue, and dispatching copy tasks. You watch the progress live in the dashboard: keys queued, keys copied, keys errored, bytes transferred.</p>
@@ -232,8 +234,10 @@ Viết lại S3 API compat   Không bao giờ —   (không gì để     n/a
    quyết cái xảy ra khi conflict).
 
 5. Policy overwrite:
-   - Skip nếu tồn tại   (an toàn nhất, default phổ biến)
-   - Overwrite always   (dùng khi re-run vá lượt đầu tệ)
+   - Overwrite          (MẶC ĐỊNH của Cloudflare — cũng đúng khi
+                         chạy lại để vá lượt đầu hỏng)
+   - Skip nếu tồn tại   (phải tự chọn: lượt chạy lại chỉ
+                         lấp chỗ còn thiếu)
 </code></pre>
 
 <p>Tool ngay lập tức bắt đầu <code>ListObjectsV2</code> source, stream key vào queue nội bộ, và dispatch task copy. Bạn xem progress trực tiếp trên dashboard: key queued, key copied, key errored, byte transferred.</p>
@@ -787,7 +791,7 @@ do {
 console.log(&#96;done: \${checked} checked, \${mismatches} mismatches in mismatches.log&#96;)
 </code></pre>
 
-<p>The whole script is under 40 lines. It reads only headers, so a 4M-object bucket costs 4M × HeadObject on each side = ~$3.20 in Class B (R2) plus $1.60 (S3) = under $5 total. For that price you get a definitive list of every key that did not match.</p>
+<p>The whole script is under 40 lines. It reads only headers, so a 4M-object bucket costs 4M × HeadObject on each side = ~$1.50 in Class B on R2 ($0.36 per million) plus ~$1.60 on S3 ($0.40 per million) = under $5 total. For that price you get a definitive list of every key that did not match.</p>
 
 <h3>Reading the mismatches log</h3>
 <pre><code class="language-text">$ wc -l mismatches.log
@@ -801,7 +805,7 @@ $ awk -F'\\t' '{print $1}' mismatches.log | sort | uniq -c | sort -rn
 Interpretation:
   MP-DIFF        Safe to ignore IF you spot-check that bytes match.
                  The ETag algorithm just differs; content is identical.
-  MISSING (412)  Re-run Slurper with &quot;Overwrite Skip&quot; — cheap fix.
+  MISSING (412)  Re-run Slurper with &quot;Skip if exists&quot; — cheap fix.
   ETAG    (171)  Investigate. Individual re-copy. May indicate a
                  mid-migration source change (someone re-uploaded the
                  key on S3 after Slurper had already snapshotted it).
@@ -814,10 +818,10 @@ import { createHash } from 'node:crypto'
 import { S3Client, ListObjectsV2Command, GetObjectCommand } from '@aws-sdk/client-s3'
 
 const STRATA = [
-  { name: 'tiny',   maxSize: 10_000,    sample: 200 },
-  { name: 'small',  maxSize: 1_000_000, sample: 200 },
-  { name: 'medium', maxSize: 50_000_000, sample: 100 },
-  { name: 'large',  maxSize: Infinity,  sample: 50  },
+  { name: 'tiny',   minSize: 0,          maxSize: 10_000,     sample: 200 },
+  { name: 'small',  minSize: 10_000,     maxSize: 1_000_000,  sample: 200 },
+  { name: 'medium', minSize: 1_000_000,  maxSize: 50_000_000, sample: 100 },
+  { name: 'large',  minSize: 50_000_000, maxSize: Infinity,   sample: 50  },
 ]
 
 async function hashObject(client, bucket, key) {
@@ -828,7 +832,7 @@ async function hashObject(client, bucket, key) {
 }
 
 async function sampleAndCompare(stratum, allKeys) {
-  const pool = allKeys.filter(k =&gt; k.size &lt;= stratum.maxSize)
+  const pool = allKeys.filter(k =&gt; k.size &gt;= stratum.minSize &amp;&amp; k.size &lt; stratum.maxSize)
   const picks = []
   for (let i = 0; i &lt; stratum.sample &amp;&amp; pool.length; i++) {
     picks.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0])
@@ -842,7 +846,7 @@ async function sampleAndCompare(stratum, allKeys) {
 }
 </code></pre>
 
-<p>Sampling by size stratum matters. A random-uniform sample skews toward tiny objects (most buckets have many small files and few big ones). Stratifying ensures you catch a rare corruption in the &quot;large&quot; bucket that a naive random sample would miss.</p>
+<p>Sampling by size stratum matters. A random-uniform sample skews toward tiny objects (most buckets have many small files and few big ones). Stratifying ensures you catch a rare corruption in the &quot;large&quot; bucket that a naive random sample would miss. Each stratum needs a <strong>lower bound</strong> too: with only <code>size &lt;= maxSize</code>, &quot;large&quot; (<code>Infinity</code>) draws from the whole bucket and is filled with small files again. Measured on a 1,231-object lab bucket: without the lower bound the biggest object picked for &quot;large&quot; was 7.4 MB and not one video was checked.</p>
 
 <h3>What good verification output looks like</h3>
 <pre><code class="language-text">Layer 1 (ETag scan, 4.1M objects, ~2 hours):
@@ -1004,7 +1008,7 @@ do {
 console.log(&#96;xong: \${checked} checked, \${mismatches} mismatches trong mismatches.log&#96;)
 </code></pre>
 
-<p>Toàn script dưới 40 dòng. Đọc chỉ header, nên bucket 4M object tốn 4M × HeadObject mỗi phía = ~$3.20 Class B (R2) plus $1.60 (S3) = dưới $5 tổng. Với giá đó bạn được list definitive mọi key không match.</p>
+<p>Toàn script dưới 40 dòng. Đọc chỉ header, nên bucket 4M object tốn 4M × HeadObject mỗi phía = ~$1.50 Class B phía R2 ($0.36 mỗi triệu) cộng ~$1.60 phía S3 ($0.40 mỗi triệu) = dưới $5 tổng. Với giá đó bạn được list definitive mọi key không match.</p>
 
 <h3>Đọc log mismatches</h3>
 <pre><code class="language-text">$ wc -l mismatches.log
@@ -1018,7 +1022,7 @@ $ awk -F'\\t' '{print $1}' mismatches.log | sort | uniq -c | sort -rn
 Diễn giải:
   MP-DIFF        Bỏ qua an toàn NẾU spot-check byte match.
                  Thuật toán ETag chỉ khác; nội dung giống hệt.
-  MISSING (412)  Re-run Slurper với &quot;Overwrite Skip&quot; — vá rẻ.
+  MISSING (412)  Re-run Slurper với &quot;Skip nếu tồn tại&quot; — vá rẻ.
   ETAG    (171)  Điều tra. Re-copy cá nhân. Có thể chỉ source
                  thay đổi giữa migration (ai đó re-upload key
                  trên S3 sau khi Slurper đã snapshot).
@@ -1031,10 +1035,10 @@ import { createHash } from 'node:crypto'
 import { S3Client, ListObjectsV2Command, GetObjectCommand } from '@aws-sdk/client-s3'
 
 const STRATA = [
-  { name: 'tiny',   maxSize: 10_000,    sample: 200 },
-  { name: 'small',  maxSize: 1_000_000, sample: 200 },
-  { name: 'medium', maxSize: 50_000_000, sample: 100 },
-  { name: 'large',  maxSize: Infinity,  sample: 50  },
+  { name: 'tiny',   minSize: 0,          maxSize: 10_000,     sample: 200 },
+  { name: 'small',  minSize: 10_000,     maxSize: 1_000_000,  sample: 200 },
+  { name: 'medium', minSize: 1_000_000,  maxSize: 50_000_000, sample: 100 },
+  { name: 'large',  minSize: 50_000_000, maxSize: Infinity,   sample: 50  },
 ]
 
 async function hashObject(client, bucket, key) {
@@ -1045,7 +1049,7 @@ async function hashObject(client, bucket, key) {
 }
 
 async function sampleAndCompare(stratum, allKeys) {
-  const pool = allKeys.filter(k =&gt; k.size &lt;= stratum.maxSize)
+  const pool = allKeys.filter(k =&gt; k.size &gt;= stratum.minSize &amp;&amp; k.size &lt; stratum.maxSize)
   const picks = []
   for (let i = 0; i &lt; stratum.sample &amp;&amp; pool.length; i++) {
     picks.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0])
@@ -1059,7 +1063,7 @@ async function sampleAndCompare(stratum, allKeys) {
 }
 </code></pre>
 
-<p>Sample theo size stratum quan trọng. Sample random-uniform lệch về object tí xíu (hầu hết bucket nhiều file nhỏ và ít file lớn). Stratify đảm bắt corruption hiếm trong bucket &quot;large&quot; mà sample random naive miss.</p>
+<p>Sample theo size stratum quan trọng. Sample random-uniform lệch về object tí xíu (hầu hết bucket nhiều file nhỏ và ít file lớn). Stratify đảm bắt corruption hiếm trong bucket &quot;large&quot; mà sample random naive miss. Mỗi stratum cần cả <strong>cận dưới</strong>: nếu chỉ lọc <code>size &lt;= maxSize</code> thì &quot;large&quot; (<code>Infinity</code>) rút từ toàn bucket và lại đầy file nhỏ. Đo trên bucket lab 1.231 object: thiếu cận dưới, object lớn nhất được chọn cho &quot;large&quot; chỉ 7,4 MB, không video nào được kiểm.</p>
 
 <h3>Output verify tốt trông thế nào</h3>
 <pre><code class="language-text">Lớp 1 (scan ETag, 4.1M object, ~2 giờ):

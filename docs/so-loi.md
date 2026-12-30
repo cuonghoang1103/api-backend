@@ -5,6 +5,83 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Đề Socket.IO chấm sai một câu, dạy sai ý ở ba câu khác: thứ tự transport, serverSideEmit, sự kiện room bị xoá
+- **Triệu chứng:** Đề FE câu 2 chấm đúng cho "mảng transports chỉ là danh sách được phép", trong khi PT1 câu 16 cùng khoá đo ra ngược lại; FE câu 30 và PT2 câu 12 bảo quá hạn là mất hết câu trả lời; FE câu 20 bảo không có sự kiện room bị xoá.
+- **Nguyên nhân:** `content/exams/SOCKET-IO-FE.mjs`, `-PT1`, `-PT2`: người soạn chép theo bài chữ cũ, không đối chiếu mã thư viện. Mã thật: `@socket.io/redis-adapter/dist/index.js:663` gọi `ack(lỗi, responses)`; `socket.io-adapter/dist/in-memory-adapter.js:82` phát `delete-room`; client 4.8.3 mở transport đầu trong mảng.
+- **Cách sửa:** Đổi khoá FE câu 2 sang B, viết lại phương án và lời giải các câu kia; PT1 câu 22 sửa thêm: khoá băm rỗng thì nginx chia luân phiên chứ không dồn về một máy. Giải lại độc lập PT1–PT3 30/30 và FE 50 câu, cân lại độ dài phương án (FE từ 45 xuống 6 câu đúng-dài-nhất).
+- **Ảnh hưởng:** Ai đã làm đề FE trước khi nạp lại sẽ bị trừ oan câu 2. Lên web ở lượt deploy kế.
+- **Bài học:** Hai đề cùng khoá hỏi một ý thì phải so khoá với nhau; câu nào nói "thư viện không có X" thì grep X trong `node_modules` trước.
+
+### 30/12/2026 — Giáo trình Socket.IO còn hai lời khuyên ngược nhau ở 11 tệp
+- **Triệu chứng:** Bài 1.2 bảo `parse error` không tự nối lại, bài 0.2 bảo client luôn mở bằng polling, bài 2.3 khuyên `hash $cookie_io` ngay trên đoạn đo nói nó hỏng, bài 5.4 bảo `serverSideEmit` được tất hoặc không gì rồi dòng dưới bảo có kết quả từng phần; một quiz chấm `socket.rooms.has("thread:X")` là "lọc tab" trong khi nó là phép kiểm quyền.
+- **Nguyên nhân:** `content/courses/socket-io/s00…s11`: các đợt đo trước chỉ chèn thêm ghi chú "ĐO THẬT" cạnh câu sai chứ không sửa câu sai, nên phần tóm tắt, thuật ngữ và quiz vẫn giữ ý cũ.
+- **Cách sửa:** Đo lại trên socket.io 4.8.3 rồi viết thẳng ý đúng vào thân bài, tóm tắt, thuật ngữ, quiz, cả EN và VI; sửa kèm mã TURN (`<giây hết hạn>:<user>` ký HMAC-SHA1), ESP32 có client Socket.IO, `io.sockets.size` là `undefined`.
+- **Ảnh hưởng:** Bài chữ và quiz của khoá; video không nói các ý này theo hướng sai quan trọng.
+- **Bài học:** Đo ra khác bài thì sửa câu sai, đừng đặt ghi chú bên cạnh; sửa xong tìm cùng ý ở tóm tắt, thuật ngữ, quiz và đề.
+
+### 30/12/2026 — Tám đề thi có đáp án đi theo vòng lặp A C B D
+- **Triệu chứng:** Đề FE của Observability lặp đúng chu kỳ bốn chữ ở 98% số câu; Prisma FE và Deploy VPS FE 93%, Tailwind PT1 92%, Nginx PT2 77%, Object Storage FE 67%, Socket.IO FE 59%, Deploy VPS PT2 54%. Người làm bài đoán được mà không cần đọc.
+- **Nguyên nhân:** Người soạn xếp đáp án cho đều bốn chữ rồi lặp lại một khuôn; `exam-check` chỉ đếm A/B/C/D có đều không, không đo chu kỳ. `shuffleOptions: false` nên thứ tự soạn chính là thứ tự hiện.
+- **Cách sửa:** Đổi chỗ phương án đúng với một phương án khác theo dãy giả ngẫu nhiên, sửa `correct`, sửa số phương án nhắc trong lời giải; so lại từng câu: chữ của phương án đúng không đổi, 340/340 câu.
+- **Ảnh hưởng:** Chỉ đổi thứ tự hiển thị. Lên web sau khi chạy nạp đề ở lượt deploy kế.
+- **Bài học:** Đều bốn chữ chưa đủ. Kiểm thêm tỉ lệ câu trùng với câu đứng trước nó p bước (p từ 1 tới 8), quá 45% là phải xếp lại.
+
+### 30/12/2026 — Object Storage 9.1 chỉ sai mã lỗi khi đồng hồ, region và header lệch
+- **Triệu chứng:** Bài bảo đồng hồ lệch và sai region đều ra 403 `SignatureDoesNotMatch`, thêm header lạ là hỏng chữ ký, và "S3 thì chờ 100 ms rồi thử lại". Học viên sẽ đi kiểm sai chỗ.
+- **Nguyên nhân:** `content/courses/object-storage/s09-chan-doan.mjs` viết theo trí nhớ, chưa đo từng ca; video bài này đã đo thật và nói khác bài chữ.
+- **Cách sửa:** Đồng hồ lệch ⇒ `RequestTimeTooSkewed`; sai region trên S3 ⇒ 400 `AuthorizationHeaderMalformed`; chỉ header nằm trong `X-Amz-SignedHeaders` mới được chữ ký bảo vệ; S3 nhất quán mạnh từ 12/2020. Sửa cả EN lẫn VI, bài thực hành, thuật ngữ, tóm tắt, cùng đề PT3 câu 19 và PE câu 5.
+- **Ảnh hưởng:** Bài 9.1 và hai đề. Video 9.1 vốn đã đúng.
+- **Bài học:** Bảng chẩn đoán phải lấy từ body lỗi thật của từng ca, không suy từ tên lỗi.
+
+### 30/12/2026 — Object Storage 8.3: mẫu tầng "large" không lấy được tệp lớn
+- **Triệu chứng:** Đoạn mã lấy mẫu chỉ lọc `size <= maxSize`, nên tầng `Infinity` rút từ cả bucket: đo trên 1.231 object, tệp lớn nhất được chọn chỉ 7,4 MB, không video nào được kiểm.
+- **Nguyên nhân:** `content/courses/object-storage/s08-migration.mjs` thiếu cận dưới của từng tầng; bài giảng video đã phát hiện nhưng bài chữ chưa sửa.
+- **Cách sửa:** Thêm `minSize` và lọc hai đầu; cùng lượt sửa giá quét HEAD phía R2 (1,50 $ chứ không 3,20 $), mặc định của Super Slurper là Overwrite, tên lựa chọn "Skip if exists".
+- **Ảnh hưởng:** Bài 8.1 và 8.3, bản EN và VI.
+- **Bài học:** Chia tầng thì in thử kích thước lớn nhất và nhỏ nhất của mỗi tầng trước khi tin phép lấy mẫu.
+
+### 30/12/2026 — Object Storage: con số 46 lần và bảng MediaFile còn sót ở vài bài
+- **Triệu chứng:** Bài 2.1 đã tính lại là khoảng 62 lần ($923 so với $14.85) nhưng bài 10.1, quiz và đề PT1 vẫn ghi 46; bài 0.2 bảo mở model `MediaFile` trong khi kho không có model đó, nên bài thực hành không làm được.
+- **Nguyên nhân:** Lượt sửa trước chỉ sửa bài gốc, không tìm chỗ nhắc lại ở bài ôn, quiz, thuật ngữ, đề thi.
+- **Cách sửa:** Thay bằng 62 lần kèm điều kiện, ghi rõ khi lượt ghi chiếm chủ đạo thì chỉ còn khoảng 1,15 lần; bài thực hành 0.2 chuyển sang `PendingUpload.r2Key`.
+- **Ảnh hưởng:** Bài 0.2, 10.1, đề PT1 và FE.
+- **Bài học:** Sửa một con số thì grep con số cũ trên cả khoá lẫn đề rồi mới coi là xong.
+
+### 30/12/2026 — Observability: bài 3.2 nói listener giữ mãi id của request đăng ký nó
+- **Triệu chứng:** Người học tin `emitter.on()` đăng ký trong request A luôn log id A; quiz chấm đúng cho ý sai này. Bài còn nói request B log id A sau khi `await` promise đệm.
+- **Nguyên nhân:** Nhầm listener thường với callback bọc `AsyncLocalStorage.bind` và bộ hẹn giờ. Listener chạy đồng bộ trong ngữ cảnh bên PHÁT (`content/courses/observability-monitoring/s03-correlation.mjs`).
+- **Cách sửa:** Chạy thật trên Node 22 sáu tình huống, viết lại sơ đồ, bẫy, tóm tắt; câu quiz đổi sang `setInterval` dùng chung (đúng là giữ id A). Regex traceparent nay từ chối id toàn số 0.
+- **Ảnh hưởng:** Bài 3.2, 3.4 và quiz chương 3; video 3.2 vốn đã nói đúng.
+- **Bài học:** Khẳng định về ngữ cảnh bất đồng bộ phải có đoạn mã chạy thật kèm theo, không suy từ một trường hợp sang trường hợp khác.
+
+### 30/12/2026 — Observability: bài 3.5 ghi 502 cho lỗi hết giờ, và nói mặc định của nginx là 30 giây
+- **Triệu chứng:** Sự cố mẫu "nginx bỏ cuộc sau 30 giây" trả 502 ở mọi chỗ trong bài.
+- **Nguyên nhân:** nginx hết giờ chờ upstream trả 504; 502 là nối không được hoặc đứt kết nối. Mặc định `proxy_read_timeout` là 60 giây (`s03-correlation.mjs`).
+- **Cách sửa:** Đổi sang 504, ghi rõ 30 giây là do cấu hình, thêm câu phân biệt 502 với 504; dòng log nginx đổi GET thành POST cho khớp backend.
+- **Ảnh hưởng:** Bài 3.5, 4.2; video 3.5 mở đầu đọc 502 rồi tự đính chính thành 504.
+- **Bài học:** Mã lỗi trong ví dụ phải lấy từ lượt chạy thật, vì người học sẽ dùng nó để khoanh vùng.
+
+### 30/12/2026 — Observability: bài 4.2 và 4.3 in số không khớp chính đoạn mã của bài
+- **Triệu chứng:** Chạy mã trong bài ra trung bình 47,6 ms và p99 khoảng 1.098 ms, bài in 39,5 và 989,4. Bảng ô histogram còn có 12.043 mẫu dưới 5 ms dù mẫu nhỏ nhất là 8 ms.
+- **Nguyên nhân:** Đổi phân bố trong mã mà không chạy lại để chép kết quả (`s04-chi-so.mjs`, kéo theo `s09`, `s10`, `s12`).
+- **Cách sửa:** Chạy lại, thay số ở bốn chương và quiz theo video; ghi "sai số tối đa" gồm cả p99,9 là 87,6%.
+- **Ảnh hưởng:** Bài 4.2, 4.3, 9.2, 10.2, 12.1.
+- **Bài học:** Sửa mã mẫu thì phải chạy lại và tìm mọi nơi nhắc con số cũ.
+
+### 30/12/2026 — Observability: bài 9.3 nói ngược công dụng của cửa sổ ngắn
+- **Triệu chứng:** Bài nói cửa sổ 5 phút giúp cảnh báo nổ sớm, cửa sổ 1 giờ một mình mất 20 phút; quiz và lab 9 lặp lại.
+- **Nguyên nhân:** Luật là phép VÀ nên không thể đúng trước vế tới muộn hơn; 1,44% của một giờ chỉ là 52 giây lỗi (`s09-canh-bao.mjs`, `lab/obs-lab-9.mjs`).
+- **Cách sửa:** Viết lại: cửa sổ dài lọc cú chớp, cửa sổ ngắn làm cảnh báo tắt sớm sau khi sửa. Sửa bài, thuật ngữ, quiz, lab, lời dẫn câu 31 đề PT3.
+- **Ảnh hưởng:** Bài 9.3, lab 9; video và đề đã đúng từ trước.
+- **Bài học:** Đề và video đã ghi "bài học sai" thì phải quay lại sửa bài, đừng để ghi chú nằm trong tệp đề.
+
+### 30/12/2026 — Observability: các chi tiết prom-client và Vector sai so với bản đang chạy
+- **Triệu chứng:** Bài nói `parse_json!` luôn vứt dòng hỏng; Counter có `dec()`; prom-client chỉ có độ trễ trung bình và max, không có p99.
+- **Nguyên nhân:** Viết theo trí nhớ. Vector mặc định `drop_on_error = false` nên cho dòng thô đi qua; Counter không có `dec`; prom-client 15 có tám chỉ số độ trễ, gồm p99.
+- **Cách sửa:** Chạy prom-client thật để đếm họ chỉ số; sửa bài 2.3, 4.1, 5.5, 12.1, thêm lưu ý hệ số phình không phải hằng số (2.1), đồ thị `rate` vẽ cú tụt thay vì khoảng trống (10.2), `pool.on('error')` (11.1).
+- **Ảnh hưởng:** Bài 2.1, 2.3, 4.1, 5.5, 10.2, 11.1, 12.1.
+- **Bài học:** Chi tiết của thư viện phải chạy đúng bản đang dùng rồi mới viết.
+
 ### 30/12/2026 — Khoá Redis, 11 bộ slide — Ảnh slide in số cũ và dạy MULTI thay cho Lua khi chuyển việc quá hạn (RD-SLIDE-V2)
 - **Triệu chứng:** Bài chữ đã sửa ngưỡng hash 512, số byte, HEXPIRE, WATCH và số slot, nhưng ảnh slide ngay trên bài vẫn in 128, mã trả về cũ, slot tính nhẩm; slide 4.4 còn dạy ZREM và RPUSH bằng MULTI, cách làm có thể chạy một việc hai lần.
 - **Nguyên nhân:** scripts/slides-src/rds-*.mjs gõ tay các con số, không ai chạy lại trên máy thật; ảnh nằm ở R2 nên sửa bài chữ không đụng tới.

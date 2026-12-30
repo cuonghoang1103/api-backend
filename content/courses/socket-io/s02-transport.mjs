@@ -783,7 +783,7 @@ ${G02_3}
   server 127.0.0.1:3004;
 }
 
-# HOAC: sticky theo cookie (tot hon vi IP co the doi qua CDN)
+# HAY GAP TREN MANG, NHUNG HONG: request dau chua co cookie io
 upstream backend {
   hash $cookie_io;
   server 127.0.0.1:3001;
@@ -813,13 +813,13 @@ done
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> A polling handshake is several HTTP requests that must reach the same worker to share a session — without stickiness, 50-75% of requests fail in a cluster — and the fix is <code>ip_hash</code> or <code>hash $cookie_io</code> in nginx (not a socket.io setting); the Redis adapter (lesson 5.1) does NOT replace stickiness, because it shares broadcasts, not sessions.</p>
+<p><strong>One sentence.</strong> A polling handshake is several HTTP requests that must reach the same worker to share a session — without stickiness, 50-75% of requests fail in a cluster — and the fix is <code>ip_hash</code> in nginx (a proxy setting, not a socket.io one; <code>hash $cookie_io</code> measured broken); the Redis adapter (lesson 5.1) does NOT replace stickiness, because it shares broadcasts, not sessions.</p>
 </div>
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
 <li>Run two workers behind a round-robin proxy with NO stickiness and connect over polling; watch the handshake fail as requests land on different workers.</li>
-<li>Add <code>ip_hash</code> (or <code>hash $cookie_io</code>) in nginx and reconnect; confirm the handshake now completes.</li>
+<li>Add <code>ip_hash</code> in nginx and reconnect; confirm the handshake now completes. Then swap in <code>hash $cookie_io</code> and watch it fail.</li>
 <li>Explain in one line why the Redis adapter does not fix this — it shares broadcasts, not the polling session.</li>
 </ol>
 <p><strong>Done when:</strong> you have reproduced the no-stickiness failure and fixed it with an nginx hash, not a socket.io setting.</p></div>
@@ -864,7 +864,7 @@ HTTP/1.1 200 OK
 $ curl -s -D - -o /dev/null 'localhost:19540/socket.io/?EIO=4&amp;transport=polling' | grep -iE '^(HTTP|set-cookie)'
 HTTP/1.1 200 OK
 Set-Cookie: io=6ueGu0qaDHAX7OOcAAAA; Path=/; HttpOnly; SameSite=Lax
-# hash $cookie_io: request ĐẦU (bắt tay) chưa có cookie ⇒ băm chuỗi rỗng; request sau có io=&lt;sid&gt; ⇒ băm ra worker khác?
+# hash $cookie_io: request ĐẦU (bắt tay) chưa có cookie ⇒ khoá rỗng, nginx chia luân phiên; request sau có io=&lt;sid&gt; ⇒ băm ra worker khác?
 $ for i in 1 2 3 4 5; do curl -s -c j$i -b j$i -o /dev/null 'localhost:19544/socket.io/?EIO=4&amp;transport=polling'; SID=$(grep -o 'io.*' j$i | awk '{print $2}'); printf "sid=%s → " \${SID:0:6}; for k in 1 2 3; do curl -s -b j$i -X POST -d 6 -o /dev/null -w '%{http_code} ' "localhost:19544/socket.io/?EIO=4&amp;transport=polling&amp;sid=$SID"; done; echo; done; rm -f j?
 sid=jgGkJi → 200 200 200 
 sid=tIGnWJ → 400 400 400 
@@ -900,13 +900,13 @@ http {
   <div class="kv"><span class="k">Sticky session</span><span class="v">Routing one client's requests to the same worker every time.</span></div>
   <div class="kv"><span class="k">Polling handshake</span><span class="v">Several HTTP requests that must reach the same worker to share a session.</span></div>
   <div class="kv"><span class="k"><code>ip_hash</code></span><span class="v">nginx rule pinning a client to a worker by source IP.</span></div>
-  <div class="kv"><span class="k"><code>hash $cookie_io</code></span><span class="v">Pinning by the socket.io cookie instead of IP (better behind NAT).</span></div>
+  <div class="kv"><span class="k"><code>hash $cookie_io</code></span><span class="v">Pinning by the socket.io cookie. Does not work: the first request has no cookie yet.</span></div>
   <div class="kv"><span class="k">Cluster</span><span class="v">Multiple Node workers sharing one port behind the proxy.</span></div>
   <div class="kv"><span class="k">Redis adapter</span><span class="v">Shares broadcasts across workers — not sessions, so it is not stickiness.</span></div>
 </div>
 
 <h3>📌 Summary</h3>
-<ul><li>A polling handshake is several HTTP requests that must hit the same worker.</li><li>Without stickiness, 50-75% of handshake requests fail in a cluster.</li><li>The fix is <code>ip_hash</code> or <code>hash $cookie_io</code> in nginx — a proxy setting, not a socket.io one.</li><li>The Redis adapter does NOT replace stickiness; it shares broadcasts, not sessions.</li><li>WebSocket-only connections are less affected, but the handshake still starts on polling.</li></ul>
+<ul><li>A polling handshake is several HTTP requests that must hit the same worker.</li><li>Without stickiness, 50-75% of handshake requests fail in a cluster.</li><li>The fix is <code>ip_hash</code> in nginx — a proxy setting, not a socket.io one. <code>hash $cookie_io</code> does not work.</li><li>The Redis adapter does NOT replace stickiness; it shares broadcasts, not sessions.</li><li>WebSocket-only connections are less affected, but the handshake still starts on polling.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Using multiple nodes</span><span class="lc-sub">socket.io/docs/v4/using-multiple-nodes/#sticky-sessions — the official explanation of why it is needed, and the options for each proxy.</span></span></div>
@@ -943,7 +943,7 @@ http {
   server 127.0.0.1:3004;
 }
 
-# HOAC: sticky theo cookie (tot hon vi IP co the doi qua CDN)
+# HAY GAP TREN MANG, NHUNG HONG: request dau chua co cookie io
 upstream backend {
   hash $cookie_io;
   server 127.0.0.1:3001;
@@ -973,13 +973,13 @@ done
 </div>
 
 <div class="callout">
-<p><strong>Một câu.</strong> Polling handshake là nhiều HTTP request phải đến cùng worker để chia sẻ session — không sticky = 50-75% requests fail trong cluster — vá là <code>ip_hash</code> hoặc <code>hash $cookie_io</code> ở nginx (không phải cấu hình socket.io); và Redis adapter (bài 5.1) KHÔNG thay thế sticky vì nó chia sẻ broadcast, không chia sẻ session.</p>
+<p><strong>Một câu.</strong> Polling handshake là nhiều HTTP request phải đến cùng worker để chia sẻ session — không sticky = 50-75% requests fail trong cluster — vá là <code>ip_hash</code> ở nginx (cấu hình của proxy, không phải của socket.io; <code>hash $cookie_io</code> đo ra là hỏng); và Redis adapter (bài 5.1) KHÔNG thay thế sticky vì nó chia sẻ broadcast, không chia sẻ session.</p>
 </div>
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
 <li>Chạy hai worker sau một proxy round-robin KHÔNG sticky và kết nối qua polling; xem handshake fail khi request rơi vào worker khác nhau.</li>
-<li>Thêm <code>ip_hash</code> (hoặc <code>hash $cookie_io</code>) trong nginx và reconnect; xác nhận handshake giờ hoàn tất.</li>
+<li>Thêm <code>ip_hash</code> trong nginx và reconnect; xác nhận handshake giờ hoàn tất. Rồi đổi sang <code>hash $cookie_io</code> và xem nó hỏng.</li>
 <li>Giải thích một dòng vì sao Redis adapter không sửa được việc này — nó chia sẻ broadcast, không phải session polling.</li>
 </ol>
 <p><strong>Đạt khi:</strong> bạn tái hiện được lỗi không-sticky và vá nó bằng một hash nginx, không phải một cấu hình socket.io.</p></div>
@@ -1024,7 +1024,7 @@ HTTP/1.1 200 OK
 $ curl -s -D - -o /dev/null 'localhost:19540/socket.io/?EIO=4&amp;transport=polling' | grep -iE '^(HTTP|set-cookie)'
 HTTP/1.1 200 OK
 Set-Cookie: io=6ueGu0qaDHAX7OOcAAAA; Path=/; HttpOnly; SameSite=Lax
-# hash $cookie_io: request ĐẦU (bắt tay) chưa có cookie ⇒ băm chuỗi rỗng; request sau có io=&lt;sid&gt; ⇒ băm ra worker khác?
+# hash $cookie_io: request ĐẦU (bắt tay) chưa có cookie ⇒ khoá rỗng, nginx chia luân phiên; request sau có io=&lt;sid&gt; ⇒ băm ra worker khác?
 $ for i in 1 2 3 4 5; do curl -s -c j$i -b j$i -o /dev/null 'localhost:19544/socket.io/?EIO=4&amp;transport=polling'; SID=$(grep -o 'io.*' j$i | awk '{print $2}'); printf "sid=%s → " \${SID:0:6}; for k in 1 2 3; do curl -s -b j$i -X POST -d 6 -o /dev/null -w '%{http_code} ' "localhost:19544/socket.io/?EIO=4&amp;transport=polling&amp;sid=$SID"; done; echo; done; rm -f j?
 sid=jgGkJi → 200 200 200 
 sid=tIGnWJ → 400 400 400 
@@ -1060,13 +1060,13 @@ http {
   <div class="kv"><span class="k">Sticky session</span><span class="v">Định tuyến request của một client về cùng một worker mỗi lần.</span></div>
   <div class="kv"><span class="k">Polling handshake</span><span class="v">Nhiều HTTP request phải đến cùng worker để chia sẻ session.</span></div>
   <div class="kv"><span class="k"><code>ip_hash</code></span><span class="v">Luật nginx ghim một client vào một worker theo IP nguồn.</span></div>
-  <div class="kv"><span class="k"><code>hash $cookie_io</code></span><span class="v">Ghim theo cookie socket.io thay vì IP (tốt hơn sau NAT).</span></div>
+  <div class="kv"><span class="k"><code>hash $cookie_io</code></span><span class="v">Ghim theo cookie socket.io. Không chạy: request đầu tiên chưa có cookie.</span></div>
   <div class="kv"><span class="k">Cluster</span><span class="v">Nhiều worker Node chia sẻ một port sau proxy.</span></div>
   <div class="kv"><span class="k">Redis adapter</span><span class="v">Chia sẻ broadcast qua worker — không phải session, nên không phải sticky.</span></div>
 </div>
 
 <h3>📌 Tóm tắt</h3>
-<ul><li>Một polling handshake là nhiều HTTP request phải trúng cùng một worker.</li><li>Không sticky, 50-75% request handshake fail trong cụm.</li><li>Vá là <code>ip_hash</code> hoặc <code>hash $cookie_io</code> trong nginx — một cấu hình proxy, không phải socket.io.</li><li>Redis adapter KHÔNG thay sticky; nó chia sẻ broadcast, không phải session.</li><li>Connection WebSocket-only ít ảnh hưởng hơn, nhưng handshake vẫn bắt đầu bằng polling.</li></ul>
+<ul><li>Một polling handshake là nhiều HTTP request phải trúng cùng một worker.</li><li>Không sticky, 50-75% request handshake fail trong cụm.</li><li>Vá là <code>ip_hash</code> trong nginx — một cấu hình proxy, không phải socket.io. <code>hash $cookie_io</code> không chạy.</li><li>Redis adapter KHÔNG thay sticky; nó chia sẻ broadcast, không phải session.</li><li>Connection WebSocket-only ít ảnh hưởng hơn, nhưng handshake vẫn bắt đầu bằng polling.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Using multiple nodes</span><span class="lc-sub">socket.io/docs/v4/using-multiple-nodes/#sticky-sessions — giải thích chính thức tại sao cần và các option cấu hình cho từng proxy.</span></span></div>
@@ -1423,10 +1423,9 @@ Total bytes: 1024 payload + 2-14 byte overhead = 1026-1038 byte
 
 <h3>Polling is different — base64 is mandatory</h3>
 <pre><code class="language-text">polling body la text/plain:
-  4b1{"_placeholder":true,"num":0}
-  &lt;- + attachment binary trong request tiep theo o base64
-  (do that EIO=4: GET #1 = 451-["binary",{"_placeholder":true,"num":0}] (44 B),
-   GET #2 = "b" + base64 (1369 B))
+  (do that EIO=4)
+  GET #1 = 451-["binary",{"_placeholder":true,"num":0}]   (44 B)
+  GET #2 = "b" + base64                                   (1369 B)
 
 Overhead: 33% cho base64 encoding + 2 request extra (attach + data)
 </code></pre>
@@ -1578,10 +1577,9 @@ Total bytes: 1024 payload + 2-14 byte overhead = 1026-1038 byte
 
 <h3>Polling khác — base64 bắt buộc</h3>
 <pre><code class="language-text">polling body la text/plain:
-  4b1{"_placeholder":true,"num":0}
-  &lt;- + attachment binary trong request tiep theo o base64
-  (do that EIO=4: GET #1 = 451-["binary",{"_placeholder":true,"num":0}] (44 B),
-   GET #2 = "b" + base64 (1369 B))
+  (do that EIO=4)
+  GET #1 = 451-["binary",{"_placeholder":true,"num":0}]   (44 B)
+  GET #2 = "b" + base64                                   (1369 B)
 
 Overhead: 33% cho base64 encoding + 2 request extra (attach + data)
 </code></pre>
@@ -1763,7 +1761,7 @@ process.exit(0);</code></pre>
           {
             question: 'In a 4-worker cluster behind nginx round-robin (no sticky), what happens to polling clients?|||Trong cluster 4 worker sau nginx round-robin (không sticky), chuyện gì xảy ra với client polling?',
             options: [
-              '75% of subsequent requests hit a worker that does not know the sid, returning HTTP 400 "Session ID unknown" — chat is unusably flaky. Fix: sticky sessions via ip_hash or hash $cookie_io|||75% các request tiếp theo đến worker không biết sid, trả HTTP 400 "Session ID unknown" — chat lag không dùng được. Vá: sticky sessions qua ip_hash hoặc hash $cookie_io',
+              '75% of subsequent requests hit a worker that does not know the sid, returning HTTP 400 "Session ID unknown" — chat is unusably flaky. Fix: sticky sessions via ip_hash|||75% các request tiếp theo đến worker không biết sid, trả HTTP 400 "Session ID unknown" — chat lag không dùng được. Vá: sticky sessions qua ip_hash',
               'Nothing — Redis adapter handles it automatically|||Không gì — Redis adapter tự lo',
               'Nginx retries transparently|||Nginx retry trong suốt',
               'Clients auto-reconnect and pick the right worker|||Client tự reconnect và chọn đúng worker',

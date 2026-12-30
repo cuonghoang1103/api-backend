@@ -92,7 +92,7 @@ export default {
       questions: [
         /* ══════════ Mục 0 — Prisma giải quyết gì, và cài đặt (2 câu) ══════════ */
 
-        // q1 · 0.2 · đáp án 2
+        // q1 · 0.2 · đáp án 3
         mcq({
           prompt: B(
             'A developer on Prisma 5/6 runs ' + c('npx prisma migrate dev') + ' and it connects using <code>.env</code> and applies the migration. Then they run ' + c('node dist/index.js') + ' in the same folder, where startup code checks <code>if (!process.env.DATABASE_URL) throw new Error(\'Missing DATABASE_URL\')</code> before creating <code>PrismaClient</code>, and it fails immediately. Nothing in <code>.env</code> changed. What is happening?',
@@ -108,22 +108,22 @@ export default {
               'Bản dựng làm mất biến đó lúc biên dịch; <code>DATABASE_URL</code> phải được truyền cho trình đóng gói để nướng thẳng vào <code>dist/</code>',
             ),
             B(
-              'In Prisma 5/6, the CLI loads <code>.env</code> automatically, whereas plain Node does not populate <code>process.env</code> without <code>dotenv</code> or <code>--env-file=.env</code>',
-              'Ở Prisma 5/6, CLI tự nạp <code>.env</code>, còn Node thuần không điền <code>process.env</code> nếu thiếu <code>dotenv</code> hay <code>--env-file=.env</code>',
-            ),
-            B(
               'The generated client stores the connection string at generate time, so re-running <code>prisma generate</code> after the migration will fix it',
               'Client sinh ra có lưu chuỗi kết nối lúc generate, nên chạy lại <code>prisma generate</code> sau migration sẽ sửa được',
             ),
+            B(
+              'In Prisma 5/6, the CLI loads <code>.env</code> automatically, whereas plain Node does not populate <code>process.env</code> without <code>dotenv</code> or <code>--env-file=.env</code>',
+              'Ở Prisma 5/6, CLI tự nạp <code>.env</code>, còn Node thuần không điền <code>process.env</code> nếu thiếu <code>dotenv</code> hay <code>--env-file=.env</code>',
+            ),
           ],
-          correct: 2,
+          correct: 3,
           explanation: EX(
-            'In Prisma 5 and 6, the CLI loads <code>.env</code> from the working directory and from <code>prisma/.env</code> on its own — that is a CLI feature, not a Node feature. Plain Node never populates <code>process.env</code> from <code>.env</code> unless you ask, so startup code checking <code>process.env.DATABASE_URL</code> before creating <code>PrismaClient</code> (or passing it to a config validator or driver adapter) sees <code>undefined</code> and throws immediately. Even though Prisma Client ≤ 6 can read <code>.env</code> internally during client initialization when <code>.env</code> existed at generate time (and Prisma 7 removed automatic <code>.env</code> loading from both CLI and Client), relying on implicit loading does not populate <code>process.env</code> ahead of your own startup code and is fragile across versions. The reliable fix is loading it explicitly (<code>import \'dotenv/config\'</code> or <code>node --env-file=.env</code>) in dev and injecting real environment variables in production. Also keep only one <code>.env</code> file so root <code>.env</code> and <code>prisma/.env</code> do not quietly override each other. Option 1 invents behavior Prisma does not have. Option 2 describes a bundler, not <code>tsc</code>-plus-Node. Option 4 is wrong: the generated client embeds the schema, not the connection string — <code>env("DATABASE_URL")</code> is resolved at runtime.',
-            'Ở Prisma 5 và 6, CLI tự nạp <code>.env</code> từ thư mục hiện tại và từ <code>prisma/.env</code> — đó là tính năng của CLI, không phải của Node. Node thuần không tự điền <code>process.env</code> từ <code>.env</code> trừ khi bạn yêu cầu, nên mã khởi động kiểm tra <code>process.env.DATABASE_URL</code> trước khi tạo <code>PrismaClient</code> (hoặc truyền nó cho bộ kiểm tra cấu hình hay driver adapter) sẽ thấy <code>undefined</code> và ném lỗi ngay. Dù Prisma Client ≤ 6 có thể tự đọc <code>.env</code> bên trong lúc khởi tạo client nếu <code>.env</code> tồn tại lúc generate (còn Prisma 7 đã bỏ tự nạp <code>.env</code> ở cả CLI lẫn Client), việc dựa vào nạp ngầm không điền sẵn <code>process.env</code> trước mã khởi động của bạn và rất mong manh giữa các phiên bản. Cách sửa chắc chắn là nạp tường minh (<code>import \'dotenv/config\'</code> hoặc <code>node --env-file=.env</code>) khi phát triển và truyền biến môi trường thật trên production. Cũng chỉ nên giữ một file <code>.env</code> để bản gốc và <code>prisma/.env</code> không âm thầm đè nhau. Phương án 1 bịa ra hành vi Prisma không có. Phương án 2 mô tả trình đóng gói chứ không phải <code>tsc</code> cộng Node. Phương án 4 sai: client sinh ra nhúng lược đồ chứ không nhúng chuỗi kết nối — <code>env("DATABASE_URL")</code> được phân giải lúc chạy.',
+            'In Prisma 5 and 6, the CLI loads <code>.env</code> from the working directory and from <code>prisma/.env</code> on its own — that is a CLI feature, not a Node feature. Plain Node never populates <code>process.env</code> from <code>.env</code> unless you ask, so startup code checking <code>process.env.DATABASE_URL</code> before creating <code>PrismaClient</code> (or passing it to a config validator or driver adapter) sees <code>undefined</code> and throws immediately. Even though Prisma Client ≤ 6 can read <code>.env</code> internally during client initialization when <code>.env</code> existed at generate time (and Prisma 7 removed automatic <code>.env</code> loading from both CLI and Client), relying on implicit loading does not populate <code>process.env</code> ahead of your own startup code and is fragile across versions. The reliable fix is loading it explicitly (<code>import \'dotenv/config\'</code> or <code>node --env-file=.env</code>) in dev and injecting real environment variables in production. Also keep only one <code>.env</code> file so root <code>.env</code> and <code>prisma/.env</code> do not quietly override each other. Option 1 invents behavior Prisma does not have. Option 2 describes a bundler, not <code>tsc</code>-plus-Node. Option 3 is wrong: the generated client embeds the schema, not the connection string — <code>env("DATABASE_URL")</code> is resolved at runtime.',
+            'Ở Prisma 5 và 6, CLI tự nạp <code>.env</code> từ thư mục hiện tại và từ <code>prisma/.env</code> — đó là tính năng của CLI, không phải của Node. Node thuần không tự điền <code>process.env</code> từ <code>.env</code> trừ khi bạn yêu cầu, nên mã khởi động kiểm tra <code>process.env.DATABASE_URL</code> trước khi tạo <code>PrismaClient</code> (hoặc truyền nó cho bộ kiểm tra cấu hình hay driver adapter) sẽ thấy <code>undefined</code> và ném lỗi ngay. Dù Prisma Client ≤ 6 có thể tự đọc <code>.env</code> bên trong lúc khởi tạo client nếu <code>.env</code> tồn tại lúc generate (còn Prisma 7 đã bỏ tự nạp <code>.env</code> ở cả CLI lẫn Client), việc dựa vào nạp ngầm không điền sẵn <code>process.env</code> trước mã khởi động của bạn và rất mong manh giữa các phiên bản. Cách sửa chắc chắn là nạp tường minh (<code>import \'dotenv/config\'</code> hoặc <code>node --env-file=.env</code>) khi phát triển và truyền biến môi trường thật trên production. Cũng chỉ nên giữ một file <code>.env</code> để bản gốc và <code>prisma/.env</code> không âm thầm đè nhau. Phương án 1 bịa ra hành vi Prisma không có. Phương án 2 mô tả trình đóng gói chứ không phải <code>tsc</code> cộng Node. Phương án 3 sai: client sinh ra nhúng lược đồ chứ không nhúng chuỗi kết nối — <code>env("DATABASE_URL")</code> được phân giải lúc chạy.',
           ),
         }),
 
-        // q2 · 0.1 · đáp án 0
+        // q2 · 0.1 · đáp án 1
         mcq({
           prompt: B(
             'Your team is choosing an ORM. Someone argues for Prisma with: "it gives us database independence, and it will keep our queries fast as the data grows". Which correction is accurate?',
@@ -131,12 +131,12 @@ export default {
           ),
           options: [
             B(
-              'Both are wrong: native types, GIN indexes, and JSON operators tie you to one provider, and Prisma adds no query-tuning indexes or plan warnings',
-              'Cả hai đều sai: native type, chỉ mục GIN và toán tử JSON gắn với một provider, còn Prisma không tự thêm chỉ mục tối ưu hay cảnh báo',
-            ),
-            B(
               'The first half is right and the second is wrong: the schema language is portable across providers, but query planning stays the database\'s job',
               'Vế đầu đúng và vế sau sai: ngôn ngữ lược đồ chuyển được giữa các provider, còn việc lập kế hoạch truy vấn vẫn là việc của cơ sở dữ liệu',
+            ),
+            B(
+              'Both are wrong: native types, GIN indexes, and JSON operators tie you to one provider, and Prisma adds no query-tuning indexes or plan warnings',
+              'Cả hai đều sai: native type, chỉ mục GIN và toán tử JSON gắn với một provider, còn Prisma không tự thêm chỉ mục tối ưu hay cảnh báo',
             ),
             B(
               'The second half is right and the first is wrong: Prisma cannot swap engines, but its query engine does rewrite inefficient filters before sending them',
@@ -147,15 +147,15 @@ export default {
               'Cả hai vế đều đúng, miễn là bạn tránh SQL thô và để query engine tự chọn chiến lược nạp cho bạn',
             ),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
-            'Prisma is a type-safe client and a migration tool, and it delivers neither of the two claims. Portability: the moment you write <code>@db.VarChar(50)</code>, <code>@@index(..., type: Gin)</code>, a <code>String[]</code> column, a JSON path filter or an <code>Unsupported("vector(1536)")</code>, the schema is a PostgreSQL schema. Performance: Prisma creates indexes only where the schema requires them structurally (<code>@id</code>, <code>@unique</code>, implicit many-to-many join tables) — it adds no query-tuning indexes for foreign keys or filter/sort patterns, rewrites no slow filters (<code>contains</code> becomes <code>LIKE \'%x%\'</code> and cannot use a B-tree), and issues no slow-plan warnings. That is how a page that took 40 ms in development takes 9 seconds in production. Options 2 and 3 each keep half the myth; option 4 keeps both and adds a third (the loading strategy is a per-query decision you make, and the wrong choice can hurt performance).',
-            'Prisma là một client an toàn kiểu và một công cụ migration, chứ không đem lại hai điều đang được tuyên bố kia. Về tính chuyển đổi: ngay khi bạn viết <code>@db.VarChar(50)</code>, <code>@@index(..., type: Gin)</code>, cột <code>String[]</code>, bộ lọc đường dẫn JSON hay <code>Unsupported("vector(1536)")</code>, lược đồ ấy đã gắn chặt với PostgreSQL. Về hiệu năng: Prisma chỉ tạo chỉ mục khi cấu trúc lược đồ đòi hỏi (<code>@id</code>, <code>@unique</code>, bảng nối n-n ẩn) — nó không tự thêm chỉ mục tối ưu truy vấn cho khoá ngoại hay điều kiện lọc/sắp xếp, không viết lại bộ lọc chậm (<code>contains</code> thành <code>LIKE \'%x%\'</code> không dùng được B-tree), và không cảnh báo kế hoạch quét chậm. Đó là lý do một trang chạy 40 ms lúc phát triển thành 9 giây trên production. Phương án 2 và 3 mỗi cái giữ một nửa huyền thoại; phương án 4 giữ cả hai và thêm điều sai thứ ba (chiến lược nạp là quyết định của bạn theo từng truy vấn, và chọn sai có thể làm chậm truy vấn).',
+            'Prisma is a type-safe client and a migration tool, and it delivers neither of the two claims. Portability: the moment you write <code>@db.VarChar(50)</code>, <code>@@index(..., type: Gin)</code>, a <code>String[]</code> column, a JSON path filter or an <code>Unsupported("vector(1536)")</code>, the schema is a PostgreSQL schema. Performance: Prisma creates indexes only where the schema requires them structurally (<code>@id</code>, <code>@unique</code>, implicit many-to-many join tables) — it adds no query-tuning indexes for foreign keys or filter/sort patterns, rewrites no slow filters (<code>contains</code> becomes <code>LIKE \'%x%\'</code> and cannot use a B-tree), and issues no slow-plan warnings. That is how a page that took 40 ms in development takes 9 seconds in production. Options 1 and 3 each keep half the myth; option 4 keeps both and adds a third (the loading strategy is a per-query decision you make, and the wrong choice can hurt performance).',
+            'Prisma là một client an toàn kiểu và một công cụ migration, chứ không đem lại hai điều đang được tuyên bố kia. Về tính chuyển đổi: ngay khi bạn viết <code>@db.VarChar(50)</code>, <code>@@index(..., type: Gin)</code>, cột <code>String[]</code>, bộ lọc đường dẫn JSON hay <code>Unsupported("vector(1536)")</code>, lược đồ ấy đã gắn chặt với PostgreSQL. Về hiệu năng: Prisma chỉ tạo chỉ mục khi cấu trúc lược đồ đòi hỏi (<code>@id</code>, <code>@unique</code>, bảng nối n-n ẩn) — nó không tự thêm chỉ mục tối ưu truy vấn cho khoá ngoại hay điều kiện lọc/sắp xếp, không viết lại bộ lọc chậm (<code>contains</code> thành <code>LIKE \'%x%\'</code> không dùng được B-tree), và không cảnh báo kế hoạch quét chậm. Đó là lý do một trang chạy 40 ms lúc phát triển thành 9 giây trên production. Phương án 1 và 3 mỗi cái giữ một nửa huyền thoại; phương án 4 giữ cả hai và thêm điều sai thứ ba (chiến lược nạp là quyết định của bạn theo từng truy vấn, và chọn sai có thể làm chậm truy vấn).',
           ),
         }),
 
         /* ══════════════ Chương 1 — ORM là gì thật sự (4 câu) ══════════════ */
-        // q3 · 1.1 · đáp án 1
+        // q3 · 1.1 · đáp án 3
         mcq({
           prompt: B(
             'Two <code>findUnique</code> calls fetch the same row, then the second object is mutated:' +
@@ -169,26 +169,26 @@ export default {
               '<code>a === b</code>, vì identity map trả về cùng một thể hiện cho cùng một khoá chính, nên <code>a.email</code> bây giờ cũng đọc ra giá trị mới',
             ),
             B(
-              '<code>a === b</code> is false and <code>a.email</code> stays unchanged; the assignment only mutates a plain object, with no database write',
-              '<code>a === b</code> là false và <code>a.email</code> giữ nguyên; phép gán chỉ sửa đối tượng thường, không ghi gì xuống cơ sở dữ liệu',
+              'The assignment throws, because rows returned by Prisma Client are frozen to prevent exactly this confusion',
+              'Phép gán ném lỗi, vì các dòng do Prisma Client trả về đều bị đóng băng để chặn đúng sự nhầm lẫn này',
             ),
             B(
               '<code>a === b</code> is false but the change is tracked per row, so the next <code>$transaction</code> flushes it as an <code>UPDATE</code>',
               '<code>a === b</code> là false nhưng thay đổi vẫn được theo dõi theo từng dòng, nên lần <code>$transaction</code> kế tiếp sẽ đẩy nó đi thành một <code>UPDATE</code>',
             ),
             B(
-              'The assignment throws, because rows returned by Prisma Client are frozen to prevent exactly this confusion',
-              'Phép gán ném lỗi, vì các dòng do Prisma Client trả về đều bị đóng băng để chặn đúng sự nhầm lẫn này',
+              '<code>a === b</code> is false and <code>a.email</code> stays unchanged; the assignment only mutates a plain object, with no database write',
+              '<code>a === b</code> là false và <code>a.email</code> giữ nguyên; phép gán chỉ sửa đối tượng thường, không ghi gì xuống cơ sở dữ liệu',
             ),
           ],
-          correct: 1,
+          correct: 3,
           explanation: EX(
-            'Prisma deliberately has no identity map, no change tracking, no dirty checking and no lazy loading — the course calls this the single most important design decision in the tool. Every query builds fresh plain objects, so two fetches of row 1 are two unrelated objects and <code>a === b</code> is <code>false</code> while <code>a.email === b.email</code> was <code>true</code> until you changed one. Nothing is watching that assignment; the row changes only when you call <code>update</code>. The gain is that surprises are impossible: an un-fetched relation is <code>undefined</code> rather than a proxy, so a loop over <code>user.posts</code> you forgot to include crashes immediately instead of silently issuing a query per user. Option 1 describes Hibernate. Option 3 describes a unit of work. Option 4 invents a freeze Prisma does not do.',
-            'Prisma cố ý không có identity map, không theo dõi thay đổi, không dirty checking và không lazy loading — giáo trình gọi đây là quyết định thiết kế quan trọng nhất của cả công cụ. Mỗi truy vấn dựng ra những đối tượng thường hoàn toàn mới, nên hai lần lấy dòng số 1 là hai đối tượng chẳng liên quan gì nhau và <code>a === b</code> là <code>false</code>, trong khi <code>a.email === b.email</code> vẫn là <code>true</code> cho tới lúc bạn sửa một trong hai. Không có gì đang canh chừng phép gán ấy; dòng dữ liệu chỉ đổi khi bạn gọi <code>update</code>. Cái được là những bất ngờ trở nên bất khả: một quan hệ chưa lấy về là <code>undefined</code> chứ không phải một proxy, nên vòng lặp trên <code>user.posts</code> mà bạn quên include sẽ chết ngay lập tức thay vì âm thầm bắn một truy vấn cho mỗi người dùng. Phương án 1 mô tả Hibernate. Phương án 3 mô tả unit of work. Phương án 4 bịa ra một phép đóng băng mà Prisma không làm.',
+            'Prisma deliberately has no identity map, no change tracking, no dirty checking and no lazy loading — the course calls this the single most important design decision in the tool. Every query builds fresh plain objects, so two fetches of row 1 are two unrelated objects and <code>a === b</code> is <code>false</code> while <code>a.email === b.email</code> was <code>true</code> until you changed one. Nothing is watching that assignment; the row changes only when you call <code>update</code>. The gain is that surprises are impossible: an un-fetched relation is <code>undefined</code> rather than a proxy, so a loop over <code>user.posts</code> you forgot to include crashes immediately instead of silently issuing a query per user. Option 1 describes Hibernate. Option 3 describes a unit of work. Option 2 invents a freeze Prisma does not do.',
+            'Prisma cố ý không có identity map, không theo dõi thay đổi, không dirty checking và không lazy loading — giáo trình gọi đây là quyết định thiết kế quan trọng nhất của cả công cụ. Mỗi truy vấn dựng ra những đối tượng thường hoàn toàn mới, nên hai lần lấy dòng số 1 là hai đối tượng chẳng liên quan gì nhau và <code>a === b</code> là <code>false</code>, trong khi <code>a.email === b.email</code> vẫn là <code>true</code> cho tới lúc bạn sửa một trong hai. Không có gì đang canh chừng phép gán ấy; dòng dữ liệu chỉ đổi khi bạn gọi <code>update</code>. Cái được là những bất ngờ trở nên bất khả: một quan hệ chưa lấy về là <code>undefined</code> chứ không phải một proxy, nên vòng lặp trên <code>user.posts</code> mà bạn quên include sẽ chết ngay lập tức thay vì âm thầm bắn một truy vấn cho mỗi người dùng. Phương án 1 mô tả Hibernate. Phương án 3 mô tả unit of work. Phương án 2 bịa ra một phép đóng băng mà Prisma không làm.',
           ),
         }),
 
-        // q4 · 1.3 · đáp án 3
+        // q4 · 1.3 · đáp án 0
         mcq({
           prompt: B(
             'This is a real line from <code>prisma.$on(\'query\', …)</code> for ' + c("findFirst({ where: { name: { contains: 'An' } } })") + ':' +
@@ -200,8 +200,8 @@ export default {
           ),
           options: [
             B(
-              'The <code>%An%</code> in the parameter list means the value was interpolated into the SQL text, so this query is exposed to injection through <code>name</code>',
-              'Chuỗi <code>%An%</code> trong danh sách tham số nghĩa là giá trị đã được nội suy vào phần chữ của SQL, nên truy vấn này hở đường tiêm SQL qua <code>name</code>',
+              'Values travel as bind parameters, every column is listed explicitly, and the leading-wildcard <code>LIKE</code> cannot use a plain B-tree',
+              'Giá trị đi qua tham số ràng buộc, mọi cột được liệt kê tường minh, còn <code>LIKE</code> có <code>%</code> ở đầu không dùng được B-tree thường',
             ),
             B(
               'The explicit column list is a Prisma optimization that only appears when you use <code>select</code>; a bare <code>findFirst</code> sends <code>SELECT *</code>',
@@ -212,18 +212,18 @@ export default {
               'Phần <code>LIMIT $2 OFFSET $3</code> chứng tỏ có chỉ mục được dùng, vì một kế hoạch không có chỉ mục thì không thể dừng sớm',
             ),
             B(
-              'Values travel as bind parameters, every column is listed explicitly, and the leading-wildcard <code>LIKE</code> cannot use a plain B-tree',
-              'Giá trị đi qua tham số ràng buộc, mọi cột được liệt kê tường minh, còn <code>LIKE</code> có <code>%</code> ở đầu không dùng được B-tree thường',
+              'The <code>%An%</code> in the parameter list means the value was interpolated into the SQL text, so this query is exposed to injection through <code>name</code>',
+              'Chuỗi <code>%An%</code> trong danh sách tham số nghĩa là giá trị đã được nội suy vào phần chữ của SQL, nên truy vấn này hở đường tiêm SQL qua <code>name</code>',
             ),
           ],
-          correct: 3,
+          correct: 0,
           explanation: EX(
-            'Three habits come straight out of reading this one line. <b>Parameters are always separate</b>: <code>$1</code> is a placeholder and <code>"%An%"</code> travels beside the statement, never inside it, which makes every builder query structurally immune to injection — the value cannot become syntax. <b>Prisma never emits <code>SELECT *</code></b>: it names every column it wants, always, which is exactly why forgetting <code>select</code> ships your password column to whoever calls <code>res.json(user)</code>. <b><code>contains</code> becomes a leading-wildcard <code>LIKE</code></b>, and a B-tree cannot seek into a pattern that starts with <code>%</code> — this is the single most common cause of "the search box is slow", and the fix is a trigram GIN index, not a bigger machine. Option 1 reverses what a parameter list means. Option 2 is false in both halves. Option 3 confuses a syntactic <code>LIMIT</code> with a plan: a sequential scan also stops after one matching row, and the cast <code>::text</code> here would defeat a plain index anyway.',
-            'Ba thói quen sinh ra thẳng từ việc đọc đúng một dòng này. <b>Tham số luôn tách rời</b>: <code>$1</code> là chỗ giữ chỗ còn <code>"%An%"</code> đi bên cạnh câu lệnh chứ không bao giờ nằm bên trong nó, và điều đó làm mọi truy vấn qua builder miễn nhiễm về mặt cấu trúc với SQL injection — giá trị không thể hoá thành cú pháp. <b>Prisma không bao giờ phát ra <code>SELECT *</code></b>: nó gọi tên từng cột nó muốn, luôn luôn, và chính vì thế mà quên <code>select</code> là gửi thẳng cột mật khẩu cho bất cứ ai gọi <code>res.json(user)</code>. <b><code>contains</code> hoá thành <code>LIKE</code> có ký tự đại diện ở đầu</b>, mà B-tree thì không dò vào được một mẫu bắt đầu bằng <code>%</code> — đây là nguyên nhân phổ biến nhất của "ô tìm kiếm chậm", và cách sửa là một chỉ mục GIN trigram chứ không phải một cái máy to hơn. Phương án 1 hiểu ngược ý nghĩa của danh sách tham số. Phương án 2 sai ở cả hai vế. Phương án 3 nhầm một <code>LIMIT</code> về mặt cú pháp với một kế hoạch: quét tuần tự cũng dừng sau dòng khớp đầu tiên, mà phép ép <code>::text</code> ở đây thì dù sao cũng vô hiệu hoá một chỉ mục thường.',
+            'Three habits come straight out of reading this one line. <b>Parameters are always separate</b>: <code>$1</code> is a placeholder and <code>"%An%"</code> travels beside the statement, never inside it, which makes every builder query structurally immune to injection — the value cannot become syntax. <b>Prisma never emits <code>SELECT *</code></b>: it names every column it wants, always, which is exactly why forgetting <code>select</code> ships your password column to whoever calls <code>res.json(user)</code>. <b><code>contains</code> becomes a leading-wildcard <code>LIKE</code></b>, and a B-tree cannot seek into a pattern that starts with <code>%</code> — this is the single most common cause of "the search box is slow", and the fix is a trigram GIN index, not a bigger machine. Option 4 reverses what a parameter list means. Option 2 is false in both halves. Option 3 confuses a syntactic <code>LIMIT</code> with a plan: a sequential scan also stops after one matching row, and the cast <code>::text</code> here would defeat a plain index anyway.',
+            'Ba thói quen sinh ra thẳng từ việc đọc đúng một dòng này. <b>Tham số luôn tách rời</b>: <code>$1</code> là chỗ giữ chỗ còn <code>"%An%"</code> đi bên cạnh câu lệnh chứ không bao giờ nằm bên trong nó, và điều đó làm mọi truy vấn qua builder miễn nhiễm về mặt cấu trúc với SQL injection — giá trị không thể hoá thành cú pháp. <b>Prisma không bao giờ phát ra <code>SELECT *</code></b>: nó gọi tên từng cột nó muốn, luôn luôn, và chính vì thế mà quên <code>select</code> là gửi thẳng cột mật khẩu cho bất cứ ai gọi <code>res.json(user)</code>. <b><code>contains</code> hoá thành <code>LIKE</code> có ký tự đại diện ở đầu</b>, mà B-tree thì không dò vào được một mẫu bắt đầu bằng <code>%</code> — đây là nguyên nhân phổ biến nhất của "ô tìm kiếm chậm", và cách sửa là một chỉ mục GIN trigram chứ không phải một cái máy to hơn. Phương án 4 hiểu ngược ý nghĩa của danh sách tham số. Phương án 2 sai ở cả hai vế. Phương án 3 nhầm một <code>LIMIT</code> về mặt cú pháp với một kế hoạch: quét tuần tự cũng dừng sau dòng khớp đầu tiên, mà phép ép <code>::text</code> ở đây thì dù sao cũng vô hiệu hoá một chỉ mục thường.',
           ),
         }),
 
-        // q5 · 1.3 · đáp án 0
+        // q5 · 1.3 · đáp án 3
         mcq({
           prompt: B(
             'A CI pipeline caches <code>node_modules</code> keyed on <code>package-lock.json</code>. A pull request adds <code>phone String?</code> to <code>schema.prisma</code> and a new migration without changing dependencies. CI restores the cache (skipping <code>npm ci</code>), runs <code>npx prisma migrate deploy</code>, then runs <code>npm run build</code>. The build fails with ' + c("Property 'phone' does not exist on type 'User'") + ', yet <code>psql</code> shows <code>users.phone</code> plainly. What is wrong?',
@@ -231,8 +231,8 @@ export default {
           ),
           options: [
             B(
-              '<code>migrate deploy</code> does not run <code>prisma generate</code>, so the cached client is stale; CI must run <code>prisma generate</code> explicitly',
-              '<code>migrate deploy</code> không chạy <code>prisma generate</code> nên client trong cache bị cũ; CI phải chạy <code>prisma generate</code> tường minh',
+              'PostgreSQL has not committed the DDL yet because <code>migrate deploy</code> leaves the migration transaction open until the CI job finishes',
+              'PostgreSQL chưa commit phần DDL vì <code>migrate deploy</code> để mở giao dịch của migration cho tới khi cả job CI kết thúc',
             ),
             B(
               'The migration applied to the shadow database instead of the real one; add <code>directUrl</code> so <code>migrate deploy</code> targets the primary',
@@ -243,18 +243,18 @@ export default {
               'Query engine cache lại định nghĩa bảng suốt vòng đời của pool; gọi <code>prisma.$disconnect()</code> giữa migration và bước build sẽ xoá cache đó',
             ),
             B(
-              'PostgreSQL has not committed the DDL yet because <code>migrate deploy</code> leaves the migration transaction open until the CI job finishes',
-              'PostgreSQL chưa commit phần DDL vì <code>migrate deploy</code> để mở giao dịch của migration cho tới khi cả job CI kết thúc',
+              '<code>migrate deploy</code> does not run <code>prisma generate</code>, so the cached client is stale; CI must run <code>prisma generate</code> explicitly',
+              '<code>migrate deploy</code> không chạy <code>prisma generate</code> nên client trong cache bị cũ; CI phải chạy <code>prisma generate</code> tường minh',
             ),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
-            '<code>prisma generate</code> reads <code>schema.prisma</code> on disk — never the live database — and writes both the TypeScript types and the embedded schema into <code>node_modules/.prisma/client</code>. Unlike <code>migrate dev</code>, <code>migrate deploy</code> only applies SQL migrations and never runs <code>prisma generate</code>. Because <code>package-lock.json</code> did not change, CI restored a cached <code>node_modules</code> holding the previous generated client, so <code>tsc</code> (and at runtime the query engine, with a validation error) has no idea <code>phone</code> exists even though the database already has the column. The fix is mechanical: always run <code>npx prisma generate</code> explicitly in CI before building or testing, rather than relying on <code>npm ci</code> or <code>migrate deploy</code>. (Note the opposite error too: if you see <code>The column `users.phone` does not exist in the current database</code>, the client already knows about <code>phone</code> and the database you connected to is the one missing the column.) Option 2 misreads <code>directUrl</code>, and <code>migrate deploy</code> never uses a shadow database. Option 3 invents a pool schema cache. Option 4 is false: each migration commits on its own.',
-            '<code>prisma generate</code> đọc <code>schema.prisma</code> trên đĩa — không bao giờ đọc cơ sở dữ liệu sống — rồi ghi cả kiểu TypeScript lẫn lược đồ nhúng vào <code>node_modules/.prisma/client</code>. Khác với <code>migrate dev</code>, <code>migrate deploy</code> chỉ áp các file SQL migration chứ không chạy <code>prisma generate</code>. Vì <code>package-lock.json</code> không đổi, CI khôi phục bản <code>node_modules</code> trong cache đang giữ client sinh từ trước, nên <code>tsc</code> (và lúc chạy là query engine, với lỗi kiểm tra) hoàn toàn không biết có cột <code>phone</code> dù cơ sở dữ liệu đã có. Cách sửa rất máy móc: luôn chạy <code>npx prisma generate</code> tường minh trong CI trước khi build hay chạy test, đừng trông chờ vào <code>npm ci</code> hay <code>migrate deploy</code>. (Lưu ý lỗi ngược lại: nếu gặp <code>The column `users.phone` does not exist in the current database</code> thì client ĐÃ biết có <code>phone</code>, còn cơ sở dữ liệu mà test nối tới mới là nơi thiếu cột.) Phương án 2 hiểu sai <code>directUrl</code>, và <code>migrate deploy</code> không hề dùng shadow database. Phương án 3 bịa ra cache lược đồ trong pool. Phương án 4 sai: mỗi migration tự commit.',
+            '<code>prisma generate</code> reads <code>schema.prisma</code> on disk — never the live database — and writes both the TypeScript types and the embedded schema into <code>node_modules/.prisma/client</code>. Unlike <code>migrate dev</code>, <code>migrate deploy</code> only applies SQL migrations and never runs <code>prisma generate</code>. Because <code>package-lock.json</code> did not change, CI restored a cached <code>node_modules</code> holding the previous generated client, so <code>tsc</code> (and at runtime the query engine, with a validation error) has no idea <code>phone</code> exists even though the database already has the column. The fix is mechanical: always run <code>npx prisma generate</code> explicitly in CI before building or testing, rather than relying on <code>npm ci</code> or <code>migrate deploy</code>. (Note the opposite error too: if you see <code>The column `users.phone` does not exist in the current database</code>, the client already knows about <code>phone</code> and the database you connected to is the one missing the column.) Option 2 misreads <code>directUrl</code>, and <code>migrate deploy</code> never uses a shadow database. Option 3 invents a pool schema cache. Option 1 is false: each migration commits on its own.',
+            '<code>prisma generate</code> đọc <code>schema.prisma</code> trên đĩa — không bao giờ đọc cơ sở dữ liệu sống — rồi ghi cả kiểu TypeScript lẫn lược đồ nhúng vào <code>node_modules/.prisma/client</code>. Khác với <code>migrate dev</code>, <code>migrate deploy</code> chỉ áp các file SQL migration chứ không chạy <code>prisma generate</code>. Vì <code>package-lock.json</code> không đổi, CI khôi phục bản <code>node_modules</code> trong cache đang giữ client sinh từ trước, nên <code>tsc</code> (và lúc chạy là query engine, với lỗi kiểm tra) hoàn toàn không biết có cột <code>phone</code> dù cơ sở dữ liệu đã có. Cách sửa rất máy móc: luôn chạy <code>npx prisma generate</code> tường minh trong CI trước khi build hay chạy test, đừng trông chờ vào <code>npm ci</code> hay <code>migrate deploy</code>. (Lưu ý lỗi ngược lại: nếu gặp <code>The column `users.phone` does not exist in the current database</code> thì client ĐÃ biết có <code>phone</code>, còn cơ sở dữ liệu mà test nối tới mới là nơi thiếu cột.) Phương án 2 hiểu sai <code>directUrl</code>, và <code>migrate deploy</code> không hề dùng shadow database. Phương án 3 bịa ra cache lược đồ trong pool. Phương án 1 sai: mỗi migration tự commit.',
           ),
         }),
 
-        // q6 · 1.5 · đáp án 2
+        // q6 · 1.5 · đáp án 0
         mcq({
           prompt: B(
             'During early rollout, a team pushes schema changes straight to production with <code>npx prisma db push</code>, then switches CI to <code>npx prisma migrate deploy</code> and commits an initial migration. The deploy fails on production with a column that already exists. What did <code>db push</code> leave out?',
@@ -262,31 +262,31 @@ export default {
           ),
           options: [
             B(
-              'It wrote a migration folder with no <code>migration.sql</code>, so <code>migrate deploy</code> re-derived the SQL from the schema and derived it differently',
-              'Nó ghi ra một thư mục migration không có <code>migration.sql</code>, nên <code>migrate deploy</code> tự suy lại SQL từ lược đồ và suy ra khác đi',
+              'It leaves no migration files and no rows in <code>_prisma_migrations</code>, so <code>migrate deploy</code> has no history and tries to recreate existing columns',
+              'Nó không tạo file migration lẫn dòng nào trong <code>_prisma_migrations</code>, nên <code>migrate deploy</code> không thấy lịch sử và chạy lại từ đầu',
             ),
             B(
               'It recorded the pushed changes in <code>_prisma_migrations</code> locally only, leaving that table empty on production',
               'Nó chỉ ghi các thay đổi đã đẩy vào <code>_prisma_migrations</code> ở máy cục bộ nên bảng đó trên production bị trống',
             ),
             B(
-              'It leaves no migration files and no rows in <code>_prisma_migrations</code>, so <code>migrate deploy</code> has no history and tries to recreate existing columns',
-              'Nó không tạo file migration lẫn dòng nào trong <code>_prisma_migrations</code>, nên <code>migrate deploy</code> không thấy lịch sử và chạy lại từ đầu',
+              'It wrote a migration folder with no <code>migration.sql</code>, so <code>migrate deploy</code> re-derived the SQL from the schema and derived it differently',
+              'Nó ghi ra một thư mục migration không có <code>migration.sql</code>, nên <code>migrate deploy</code> tự suy lại SQL từ lược đồ và suy ra khác đi',
             ),
             B(
               'It rewrote the checksums of the existing migrations so the local history no longer matches the one in git',
               'Nó ghi lại checksum của các migration đang có nên lịch sử ở máy cục bộ không còn khớp với lịch sử trong git',
             ),
           ],
-          correct: 2,
+          correct: 0,
           explanation: EX(
-            '<code>db push</code> is a diff-and-apply with no bookkeeping whatsoever: it compares <code>schema.prisma</code> with the live database, applies the difference, and stops. No migration folder, no SQL file, and no row in <code>_prisma_migrations</code>. That works well for a disposable prototype or an ephemeral test database, because it is faster than replaying migrations. Mixing it with <code>migrate deploy</code> against the same database breaks as soon as you switch: <code>migrate deploy</code> sees no recorded history and tries to apply the initial migration against tables and columns that <code>db push</code> already created. (To transition safely, you baseline the existing schema and mark that initial migration with <code>migrate resolve --applied</code> before deploying new ones. Also remember that when <code>db push</code> cannot alter a column in place, it warns and drops/recreates the table.) Options 1, 2 and 4 all assume <code>db push</code> wrote some migration record; the whole point is that it writes none.',
-            '<code>db push</code> là phép so-rồi-áp không ghi sổ gì hết: nó so <code>schema.prisma</code> với cơ sở dữ liệu đang sống, áp phần chênh lệch, rồi dừng. Không thư mục migration, không file SQL, không dòng nào trong <code>_prisma_migrations</code>. Cách đó hợp với cơ sở dữ liệu mẫu dùng xong vứt hoặc DB test tạm, vì nhanh hơn việc phát lại migration. Trộn nó với <code>migrate deploy</code> trên cùng cơ sở dữ liệu sẽ vỡ ngay lúc chuyển đổi: <code>migrate deploy</code> không thấy lịch sử nào được ghi nên cố chạy migration khởi đầu lên các bảng và cột mà <code>db push</code> đã tạo sẵn. (Muốn chuyển sang Migrate an toàn, bạn phải baseline lược đồ đang có và đánh dấu migration khởi đầu bằng <code>migrate resolve --applied</code> trước khi deploy cái mới. Cũng nhớ rằng khi <code>db push</code> không sửa tại chỗ được, nó sẽ cảnh báo rồi xoá tạo lại bảng.) Phương án 1, 2 và 4 đều giả định <code>db push</code> có ghi lại dấu vết migration; mấu chốt là nó không ghi gì cả.',
+            '<code>db push</code> is a diff-and-apply with no bookkeeping whatsoever: it compares <code>schema.prisma</code> with the live database, applies the difference, and stops. No migration folder, no SQL file, and no row in <code>_prisma_migrations</code>. That works well for a disposable prototype or an ephemeral test database, because it is faster than replaying migrations. Mixing it with <code>migrate deploy</code> against the same database breaks as soon as you switch: <code>migrate deploy</code> sees no recorded history and tries to apply the initial migration against tables and columns that <code>db push</code> already created. (To transition safely, you baseline the existing schema and mark that initial migration with <code>migrate resolve --applied</code> before deploying new ones. Also remember that when <code>db push</code> cannot alter a column in place, it warns and drops/recreates the table.) Options 3, 2 and 4 all assume <code>db push</code> wrote some migration record; the whole point is that it writes none.',
+            '<code>db push</code> là phép so-rồi-áp không ghi sổ gì hết: nó so <code>schema.prisma</code> với cơ sở dữ liệu đang sống, áp phần chênh lệch, rồi dừng. Không thư mục migration, không file SQL, không dòng nào trong <code>_prisma_migrations</code>. Cách đó hợp với cơ sở dữ liệu mẫu dùng xong vứt hoặc DB test tạm, vì nhanh hơn việc phát lại migration. Trộn nó với <code>migrate deploy</code> trên cùng cơ sở dữ liệu sẽ vỡ ngay lúc chuyển đổi: <code>migrate deploy</code> không thấy lịch sử nào được ghi nên cố chạy migration khởi đầu lên các bảng và cột mà <code>db push</code> đã tạo sẵn. (Muốn chuyển sang Migrate an toàn, bạn phải baseline lược đồ đang có và đánh dấu migration khởi đầu bằng <code>migrate resolve --applied</code> trước khi deploy cái mới. Cũng nhớ rằng khi <code>db push</code> không sửa tại chỗ được, nó sẽ cảnh báo rồi xoá tạo lại bảng.) Phương án 3, 2 và 4 đều giả định <code>db push</code> có ghi lại dấu vết migration; mấu chốt là nó không ghi gì cả.',
           ),
         }),
 
         /* ══════════════ Chương 2 — Ngôn ngữ lược đồ (4 câu) ══════════════ */
-        // q7 · 2.1 + 2.4 · đáp án 1
+        // q7 · 2.1 + 2.4 · đáp án 0
         mcq({
           prompt: B(
             'A model declares ' + c('price Decimal') + ' and ' + c('ts DateTime') + ' with no <code>@db.</code> attribute on either. ' + c('prisma migrate diff --from-empty --to-schema-datamodel') + ' emits:' +
@@ -298,12 +298,12 @@ export default {
           ),
           options: [
             B(
-              'Both defaults are fine for money and timestamps; <code>DECIMAL(65,30)</code> is exact and <code>TIMESTAMP(3)</code> stores the offset the client sent',
-              'Cả hai mặc định đều ổn cho tiền và mốc thời gian; <code>DECIMAL(65,30)</code> là chính xác còn <code>TIMESTAMP(3)</code> lưu luôn cả độ lệch múi giờ mà client gửi lên',
-            ),
-            B(
               '<code>DECIMAL(65,30)</code> is oversized and returns a <code>Prisma.Decimal</code>, while <code>TIMESTAMP(3)</code> has no time zone — declare <code>@db.Decimal</code> and <code>@db.Timestamptz</code>',
               '<code>DECIMAL(65,30)</code> quá rộng và trả về đối tượng <code>Prisma.Decimal</code>, còn <code>TIMESTAMP(3)</code> không mang múi giờ — nên khai rõ <code>@db.Decimal</code> và <code>@db.Timestamptz</code>',
+            ),
+            B(
+              'Both defaults are fine for money and timestamps; <code>DECIMAL(65,30)</code> is exact and <code>TIMESTAMP(3)</code> stores the offset the client sent',
+              'Cả hai mặc định đều ổn cho tiền và mốc thời gian; <code>DECIMAL(65,30)</code> là chính xác còn <code>TIMESTAMP(3)</code> lưu luôn cả độ lệch múi giờ mà client gửi lên',
             ),
             B(
               'Neither line matters through Prisma, because Prisma normalizes numbers to <code>number</code> and timestamps to UTC on both read and write',
@@ -314,14 +314,14 @@ export default {
               'Con số độ chính xác kia là lỗi của phép diff; cột thật là <code>NUMERIC</code> không có độ chính xác, còn <code>TIMESTAMP(3)</code> là bí danh của <code>TIMESTAMPTZ(3)</code> trên PostgreSQL',
             ),
           ],
-          correct: 1,
+          correct: 0,
           explanation: EX(
-            'These are the two native-type defaults the course calls "the two that bite", and the diff above is the machine\'s own output. <b>Decimal</b> without <code>@db.Decimal(p, s)</code> becomes <code>DECIMAL(65,30)</code> — thirty digits after the point for a price that needs two — and it arrives in JavaScript as a <code>Prisma.Decimal</code>, not a number, so <code>price + 1</code> is a string concatenation and <code>JSON.stringify</code> serializes it as a string rather than a numeric type. <b>DateTime</b> without <code>@db.Timestamptz(n)</code> becomes <code>TIMESTAMP(3)</code>, which stores no zone. Read through Prisma alone it round-trips correctly, because Prisma converts to UTC before writing — the damage appears the moment anything else touches the column: a <code>psql</code> session, a BI tool, a Python job, an <code>AT TIME ZONE</code> in a hand-written migration. Option 1 asserts the opposite of both. Option 3 is the comfortable belief that hides the bug until a second reader shows up. Option 4 is factually wrong: <code>TIMESTAMP</code> and <code>TIMESTAMPTZ</code> are different types.',
-            'Đây đúng là hai mặc định native type mà giáo trình gọi là "hai cái cắn đau", và đoạn diff bên trên là output do chính máy in ra. <b>Decimal</b> không kèm <code>@db.Decimal(p, s)</code> thành <code>DECIMAL(65,30)</code> — ba mươi chữ số sau dấu phẩy cho một mức giá cần hai — và nó về tới JavaScript dưới dạng <code>Prisma.Decimal</code> chứ không phải số, nên <code>price + 1</code> là phép nối chuỗi còn <code>JSON.stringify</code> xuất ra chuỗi thay vì kiểu số. <b>DateTime</b> không kèm <code>@db.Timestamptz(n)</code> thành <code>TIMESTAMP(3)</code>, vốn không lưu múi giờ. Đọc qua riêng Prisma thì nó vẫn đi về đúng, vì Prisma quy về UTC trước khi ghi — thiệt hại xuất hiện ngay khi có thứ khác chạm vào cột đó: một phiên <code>psql</code>, một công cụ BI, một job Python, một <code>AT TIME ZONE</code> trong migration viết tay. Phương án 1 khẳng định ngược lại cả hai. Phương án 3 là niềm tin dễ chịu che mất con bọ cho tới khi có người đọc thứ hai xuất hiện. Phương án 4 sai về mặt dữ kiện: <code>TIMESTAMP</code> và <code>TIMESTAMPTZ</code> là hai kiểu khác nhau.',
+            'These are the two native-type defaults the course calls "the two that bite", and the diff above is the machine\'s own output. <b>Decimal</b> without <code>@db.Decimal(p, s)</code> becomes <code>DECIMAL(65,30)</code> — thirty digits after the point for a price that needs two — and it arrives in JavaScript as a <code>Prisma.Decimal</code>, not a number, so <code>price + 1</code> is a string concatenation and <code>JSON.stringify</code> serializes it as a string rather than a numeric type. <b>DateTime</b> without <code>@db.Timestamptz(n)</code> becomes <code>TIMESTAMP(3)</code>, which stores no zone. Read through Prisma alone it round-trips correctly, because Prisma converts to UTC before writing — the damage appears the moment anything else touches the column: a <code>psql</code> session, a BI tool, a Python job, an <code>AT TIME ZONE</code> in a hand-written migration. Option 2 asserts the opposite of both. Option 3 is the comfortable belief that hides the bug until a second reader shows up. Option 4 is factually wrong: <code>TIMESTAMP</code> and <code>TIMESTAMPTZ</code> are different types.',
+            'Đây đúng là hai mặc định native type mà giáo trình gọi là "hai cái cắn đau", và đoạn diff bên trên là output do chính máy in ra. <b>Decimal</b> không kèm <code>@db.Decimal(p, s)</code> thành <code>DECIMAL(65,30)</code> — ba mươi chữ số sau dấu phẩy cho một mức giá cần hai — và nó về tới JavaScript dưới dạng <code>Prisma.Decimal</code> chứ không phải số, nên <code>price + 1</code> là phép nối chuỗi còn <code>JSON.stringify</code> xuất ra chuỗi thay vì kiểu số. <b>DateTime</b> không kèm <code>@db.Timestamptz(n)</code> thành <code>TIMESTAMP(3)</code>, vốn không lưu múi giờ. Đọc qua riêng Prisma thì nó vẫn đi về đúng, vì Prisma quy về UTC trước khi ghi — thiệt hại xuất hiện ngay khi có thứ khác chạm vào cột đó: một phiên <code>psql</code>, một công cụ BI, một job Python, một <code>AT TIME ZONE</code> trong migration viết tay. Phương án 2 khẳng định ngược lại cả hai. Phương án 3 là niềm tin dễ chịu che mất con bọ cho tới khi có người đọc thứ hai xuất hiện. Phương án 4 sai về mặt dữ kiện: <code>TIMESTAMP</code> và <code>TIMESTAMPTZ</code> là hai kiểu khác nhau.',
           ),
         }),
 
-        // q8 · 2.2 · đáp án 3
+        // q8 · 2.2 · đáp án 1
         mcq({
           prompt: B(
             'A model uses ' + c('id String @id @default(uuid())') + ' and ' + c('updatedAt DateTime @updatedAt') + '. The generated DDL is:' +
@@ -337,26 +337,26 @@ export default {
               'Cả hai cột đều được điền, vì Prisma cài các giá trị mặc định thành biểu thức <code>DEFAULT</code> của PostgreSQL lúc migration chạy',
             ),
             B(
-              '<code>id</code> fills in from <code>gen_random_uuid()</code> but <code>updatedAt</code> is left NULL, because only time-based defaults are client-side',
-              '<code>id</code> được điền từ <code>gen_random_uuid()</code> còn <code>updatedAt</code> để trống, vì chỉ những mặc định theo thời gian mới nằm phía client',
+              'The insert fails on <code>NOT NULL</code>: neither has a SQL <code>DEFAULT</code>, because Prisma generates both on the application side',
+              'Lệnh chèn lỗi <code>NOT NULL</code>: cả hai cột đều không có <code>DEFAULT</code> trong SQL, vì Prisma sinh chúng ở phía ứng dụng',
             ),
             B(
               'Both columns fill in, because the query engine installs a trigger for <code>@updatedAt</code> and a sequence for <code>uuid()</code>',
               'Cả hai cột đều được điền, vì query engine cài một trigger cho <code>@updatedAt</code> và một sequence cho <code>uuid()</code>',
             ),
             B(
-              'The insert fails on <code>NOT NULL</code>: neither has a SQL <code>DEFAULT</code>, because Prisma generates both on the application side',
-              'Lệnh chèn lỗi <code>NOT NULL</code>: cả hai cột đều không có <code>DEFAULT</code> trong SQL, vì Prisma sinh chúng ở phía ứng dụng',
+              '<code>id</code> fills in from <code>gen_random_uuid()</code> but <code>updatedAt</code> is left NULL, because only time-based defaults are client-side',
+              '<code>id</code> được điền từ <code>gen_random_uuid()</code> còn <code>updatedAt</code> để trống, vì chỉ những mặc định theo thời gian mới nằm phía client',
             ),
           ],
-          correct: 3,
+          correct: 1,
           explanation: EX(
             'Look at the DDL: neither column has a <code>DEFAULT</code> clause, while a sibling <code>@default(now())</code> would have produced <code>DEFAULT CURRENT_TIMESTAMP</code>. That difference is the whole lesson. <code>uuid()</code>, <code>cuid()</code> and <code>nanoid()</code> are generated by Prisma on the application side (inside its Rust query engine in Prisma 5/6) before the <code>INSERT</code> is sent — not by PostgreSQL — and <code>@updatedAt</code> is an application-side behavior too: Prisma puts <code>"updatedAt" = $2</code> into every <code>UPDATE</code> with a current timestamp generated by Prisma as the parameter. So any writer that is not Prisma Client gets nothing: a raw <code>INSERT</code>, an import script, another service, a hand-run fix in <code>psql</code>. The consequences follow: a raw <code>UPDATE</code> never touches <code>updatedAt</code>, and a wrong server clock writes a wrong timestamp. If you need a guarantee independent of who is writing, use <code>@default(dbgenerated("gen_random_uuid()"))</code> and a PostgreSQL trigger — and then drop <code>@updatedAt</code> so the two do not fight. This difference is invisible in the Prisma schema and obvious in <code>\\d</code>.',
             'Hãy nhìn phần DDL: không cột nào có mệnh đề <code>DEFAULT</code>, trong khi một cột anh em khai <code>@default(now())</code> thì đã sinh ra <code>DEFAULT CURRENT_TIMESTAMP</code>. Chính chỗ khác nhau ấy là toàn bộ bài học. <code>uuid()</code>, <code>cuid()</code> và <code>nanoid()</code> được Prisma sinh ở phía ứng dụng (trong query engine Rust ở Prisma 5/6) trước khi câu <code>INSERT</code> được gửi đi — chứ không phải do PostgreSQL — và <code>@updatedAt</code> cũng là hành vi phía ứng dụng: Prisma nhét <code>"updatedAt" = $2</code> vào mọi câu <code>UPDATE</code> với mốc thời gian hiện tại do Prisma sinh làm tham số. Nên bất cứ ai ghi mà không phải Prisma Client đều chẳng nhận được gì: một <code>INSERT</code> thô, một script nhập liệu, một dịch vụ khác, một lần sửa tay trong <code>psql</code>. Hệ quả đi theo: một <code>UPDATE</code> thô không bao giờ chạm tới <code>updatedAt</code>, và một chiếc đồng hồ máy chủ sai sẽ ghi một mốc thời gian sai. Nếu bạn cần một bảo đảm không phụ thuộc vào việc ai đang ghi, hãy dùng <code>@default(dbgenerated("gen_random_uuid()"))</code> cùng một trigger của PostgreSQL — rồi bỏ <code>@updatedAt</code> đi để hai bên khỏi đánh nhau. Khác biệt này vô hình trong lược đồ Prisma và hiện rõ mồn một trong <code>\\d</code>.',
           ),
         }),
 
-        // q9 · 2.3 + 5.1 · đáp án 0
+        // q9 · 2.3 + 5.1 · đáp án 2
         mcq({
           prompt: B(
             'A listing runs ' + c("findMany({ where: { published: true, views: { gt: 100 } }, orderBy: { publishedAt: 'desc' } })") + ' on a 400,000-row table where only a few hundred published rows have <code>views &gt; 100</code>. Among the options below, which index serves it best?',
@@ -364,30 +364,30 @@ export default {
           ),
           options: [
             B(
-              '<code>@@index([published, views])</code> — equality column first, range column after; narrowing to a few hundred rows keeps the final sort cheap',
-              '<code>@@index([published, views])</code> — cột so bằng trước, cột so khoảng sau; vùng quét thu hẹp xuống vài trăm dòng nên bước sắp xếp rất nhẹ',
+              '<code>@@index([publishedAt])</code> alone — sorting is the expensive part, and PostgreSQL can filter cheaply once the rows arrive in order',
+              'Chỉ <code>@@index([publishedAt])</code> — sắp xếp mới là phần đắt, và PostgreSQL lọc rẻ thôi khi các dòng đã tới theo đúng thứ tự',
             ),
             B(
               '<code>@@index([views, published])</code> — the most selective column must always come first, and <code>views</code> has far more distinct values than <code>published</code>',
               '<code>@@index([views, published])</code> — cột chọn lọc nhất luôn phải đứng trước, mà <code>views</code> có nhiều giá trị khác nhau hơn hẳn <code>published</code>',
             ),
             B(
-              '<code>@@index([publishedAt])</code> alone — sorting is the expensive part, and PostgreSQL can filter cheaply once the rows arrive in order',
-              'Chỉ <code>@@index([publishedAt])</code> — sắp xếp mới là phần đắt, và PostgreSQL lọc rẻ thôi khi các dòng đã tới theo đúng thứ tự',
+              '<code>@@index([published, views])</code> — equality column first, range column after; narrowing to a few hundred rows keeps the final sort cheap',
+              '<code>@@index([published, views])</code> — cột so bằng trước, cột so khoảng sau; vùng quét thu hẹp xuống vài trăm dòng nên bước sắp xếp rất nhẹ',
             ),
             B(
               'Three separate single-column indexes, one per column; the planner combines them and this also serves any future query on the same table',
               'Ba chỉ mục một cột riêng biệt, mỗi cột một cái; trình lập kế hoạch sẽ kết hợp chúng lại và cách này còn phục vụ được mọi truy vấn tương lai trên cùng bảng đó',
             ),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
-            'The rule is mechanical and it is the same rule in Prisma and in raw SQL: <b>equality columns first, most selective first; the range or sort column last</b>. A B-tree can seek on a prefix of equalities and then scan a range, but once a range appears, columns after it can only filter, not seek. Because only a few hundred published rows match <code>views &gt; 100</code>, <code>[published, views]</code> seeks straight to those rows and sorting them in memory is cheap. (If <code>views &gt; 100</code> matched most of the table or the query added a small <code>take</code>, <code>[published, publishedAt]</code> could win instead — data distribution matters, and <code>EXPLAIN ANALYZE</code> is the only proof.) Reversed, <code>[views, published]</code> puts the range ahead of the equality and loses the seek prefix. Option 3 scans 400,000 rows to find a few hundred. Option 4 creates extra indexes that slow writes without giving a single tight seek; <code>pg_stat_user_indexes</code> with <code>idx_scan = 0</code> finds unused ones later.',
-            'Quy tắc này rất máy móc và giống hệt nhau trong Prisma lẫn SQL thô: <b>cột so bằng đứng trước, chọn lọc hơn đứng đầu; cột so khoảng hoặc cột sắp xếp đứng cuối</b>. B-tree dò được theo tiền tố các phép so bằng rồi quét khoảng, nhưng khi một khoảng xuất hiện thì các cột sau chỉ còn lọc chứ không dò được. Vì chỉ vài trăm dòng đã đăng khớp <code>views &gt; 100</code>, <code>[published, views]</code> dò thẳng tới đúng số dòng đó và sắp xếp vài trăm dòng trong bộ nhớ rất nhẹ. (Nếu <code>views &gt; 100</code> khớp phần lớn bảng hoặc truy vấn có <code>take</code> nhỏ, <code>[published, publishedAt]</code> mới có thể thắng — phân bố dữ liệu rất quan trọng, và <code>EXPLAIN ANALYZE</code> là bằng chứng duy nhất.) Đảo thành <code>[views, published]</code> đưa cột khoảng lên trước làm mất tiền tố dò. Phương án 3 quét cả 400.000 dòng để nhặt vài trăm dòng. Phương án 4 tạo nhiều chỉ mục thừa làm chậm ghi mà không cho một lượt dò gọn; sau này bạn tìm chỉ mục thừa bằng <code>pg_stat_user_indexes</code> với <code>idx_scan = 0</code>.',
+            'The rule is mechanical and it is the same rule in Prisma and in raw SQL: <b>equality columns first, most selective first; the range or sort column last</b>. A B-tree can seek on a prefix of equalities and then scan a range, but once a range appears, columns after it can only filter, not seek. Because only a few hundred published rows match <code>views &gt; 100</code>, <code>[published, views]</code> seeks straight to those rows and sorting them in memory is cheap. (If <code>views &gt; 100</code> matched most of the table or the query added a small <code>take</code>, <code>[published, publishedAt]</code> could win instead — data distribution matters, and <code>EXPLAIN ANALYZE</code> is the only proof.) Reversed, <code>[views, published]</code> puts the range ahead of the equality and loses the seek prefix. Option 1 scans 400,000 rows to find a few hundred. Option 4 creates extra indexes that slow writes without giving a single tight seek; <code>pg_stat_user_indexes</code> with <code>idx_scan = 0</code> finds unused ones later.',
+            'Quy tắc này rất máy móc và giống hệt nhau trong Prisma lẫn SQL thô: <b>cột so bằng đứng trước, chọn lọc hơn đứng đầu; cột so khoảng hoặc cột sắp xếp đứng cuối</b>. B-tree dò được theo tiền tố các phép so bằng rồi quét khoảng, nhưng khi một khoảng xuất hiện thì các cột sau chỉ còn lọc chứ không dò được. Vì chỉ vài trăm dòng đã đăng khớp <code>views &gt; 100</code>, <code>[published, views]</code> dò thẳng tới đúng số dòng đó và sắp xếp vài trăm dòng trong bộ nhớ rất nhẹ. (Nếu <code>views &gt; 100</code> khớp phần lớn bảng hoặc truy vấn có <code>take</code> nhỏ, <code>[published, publishedAt]</code> mới có thể thắng — phân bố dữ liệu rất quan trọng, và <code>EXPLAIN ANALYZE</code> là bằng chứng duy nhất.) Đảo thành <code>[views, published]</code> đưa cột khoảng lên trước làm mất tiền tố dò. Phương án 1 quét cả 400.000 dòng để nhặt vài trăm dòng. Phương án 4 tạo nhiều chỉ mục thừa làm chậm ghi mà không cho một lượt dò gọn; sau này bạn tìm chỉ mục thừa bằng <code>pg_stat_user_indexes</code> với <code>idx_scan = 0</code>.',
           ),
         }),
 
-        // q10 · 2.5 · đáp án 2
+        // q10 · 2.5 · đáp án 1
         mcq({
           prompt: B(
             'A <code>Json?</code> column called <code>settings</code> can be in three states: the column is SQL <code>NULL</code>, the column holds the JSON value <code>null</code>, or it holds an object. Which mapping is correct in Prisma Client?',
@@ -399,22 +399,22 @@ export default {
               '<code>null</code> ghi ra SQL NULL, <code>Prisma.JsonNull</code> ghi ra JSON null, và trong <code>where</code> thì hai cái thay thế được cho nhau',
             ),
             B(
-              'There is only one null: Prisma stores JavaScript <code>null</code> as SQL NULL and reads it back as <code>null</code>, and the JSON value <code>null</code> is not representable',
-              'Chỉ có một loại null: Prisma lưu <code>null</code> của JavaScript thành SQL NULL rồi đọc lại ra <code>null</code>, còn giá trị JSON <code>null</code> thì không biểu diễn được',
-            ),
-            B(
               '<code>Prisma.DbNull</code> is SQL NULL, <code>Prisma.JsonNull</code> is JSON null, and plain <code>null</code> is rejected in filters (use <code>undefined</code> to omit)',
               '<code>Prisma.DbNull</code> là SQL NULL, <code>Prisma.JsonNull</code> là JSON null, còn <code>null</code> trơn bị từ chối khi lọc (dùng <code>undefined</code> để bỏ qua)',
+            ),
+            B(
+              'There is only one null: Prisma stores JavaScript <code>null</code> as SQL NULL and reads it back as <code>null</code>, and the JSON value <code>null</code> is not representable',
+              'Chỉ có một loại null: Prisma lưu <code>null</code> của JavaScript thành SQL NULL rồi đọc lại ra <code>null</code>, còn giá trị JSON <code>null</code> thì không biểu diễn được',
             ),
             B(
               '<code>Prisma.AnyNull</code> is the only value you ever need; it matches both storage forms on read and picks SQL NULL on write',
               '<code>Prisma.AnyNull</code> là giá trị duy nhất bạn từng cần; nó khớp cả hai dạng lưu trữ khi đọc và chọn SQL NULL khi ghi',
             ),
           ],
-          correct: 2,
+          correct: 1,
           explanation: EX(
-            'A <code>jsonb</code> column can hold the JSON literal <code>null</code> (a stored value) or be SQL <code>NULL</code> (absence of a value). Prisma provides <code>Prisma.DbNull</code> and <code>Prisma.JsonNull</code> to distinguish them on both writes and filters, plus <code>Prisma.AnyNull</code> for filters only ("either kind of null", never valid on writes, which makes option 4 half wrong). Because plain JavaScript <code>null</code> would be ambiguous on a <code>Json?</code> column, Prisma rejects it at compile time and runtime in <code>where</code> filters (<code>PrismaClientValidationError</code>). To omit a filter condition altogether, pass <code>undefined</code> — not <code>null</code>. (On ordinary nullable columns like <code>String?</code>, <code>null</code> means SQL <code>IS NULL</code>, while <code>undefined</code> omits the condition.) Options 1 and 2 collapse the exact distinction these constants exist to preserve.',
-            'Một cột <code>jsonb</code> có thể chứa hằng JSON <code>null</code> (một giá trị thật sự) hoặc là SQL <code>NULL</code> (vắng mặt giá trị). Prisma cung cấp <code>Prisma.DbNull</code> và <code>Prisma.JsonNull</code> để phân biệt hai trạng thái này khi ghi lẫn khi lọc, cộng thêm <code>Prisma.AnyNull</code> chỉ dùng khi lọc ("một trong hai kiểu null", không hợp lệ khi ghi, nên phương án 4 sai một nửa). Vì <code>null</code> trơn của JavaScript sẽ mơ hồ trên cột <code>Json?</code>, Prisma từ chối nó ở cả lúc biên dịch lẫn lúc chạy trong bộ lọc <code>where</code> (<code>PrismaClientValidationError</code>). Muốn bỏ qua hoàn toàn một điều kiện lọc, phải truyền <code>undefined</code> chứ không phải <code>null</code>. (Trên các cột cho phép null thông thường như <code>String?</code>, <code>null</code> nghĩa là SQL <code>IS NULL</code>, còn <code>undefined</code> mới bỏ qua điều kiện.) Phương án 1 và 2 xoá mất đúng ranh giới mà các hằng số này sinh ra để giữ.',
+            'A <code>jsonb</code> column can hold the JSON literal <code>null</code> (a stored value) or be SQL <code>NULL</code> (absence of a value). Prisma provides <code>Prisma.DbNull</code> and <code>Prisma.JsonNull</code> to distinguish them on both writes and filters, plus <code>Prisma.AnyNull</code> for filters only ("either kind of null", never valid on writes, which makes option 4 half wrong). Because plain JavaScript <code>null</code> would be ambiguous on a <code>Json?</code> column, Prisma rejects it at compile time and runtime in <code>where</code> filters (<code>PrismaClientValidationError</code>). To omit a filter condition altogether, pass <code>undefined</code> — not <code>null</code>. (On ordinary nullable columns like <code>String?</code>, <code>null</code> means SQL <code>IS NULL</code>, while <code>undefined</code> omits the condition.) Options 1 and 3 collapse the exact distinction these constants exist to preserve.',
+            'Một cột <code>jsonb</code> có thể chứa hằng JSON <code>null</code> (một giá trị thật sự) hoặc là SQL <code>NULL</code> (vắng mặt giá trị). Prisma cung cấp <code>Prisma.DbNull</code> và <code>Prisma.JsonNull</code> để phân biệt hai trạng thái này khi ghi lẫn khi lọc, cộng thêm <code>Prisma.AnyNull</code> chỉ dùng khi lọc ("một trong hai kiểu null", không hợp lệ khi ghi, nên phương án 4 sai một nửa). Vì <code>null</code> trơn của JavaScript sẽ mơ hồ trên cột <code>Json?</code>, Prisma từ chối nó ở cả lúc biên dịch lẫn lúc chạy trong bộ lọc <code>where</code> (<code>PrismaClientValidationError</code>). Muốn bỏ qua hoàn toàn một điều kiện lọc, phải truyền <code>undefined</code> chứ không phải <code>null</code>. (Trên các cột cho phép null thông thường như <code>String?</code>, <code>null</code> nghĩa là SQL <code>IS NULL</code>, còn <code>undefined</code> mới bỏ qua điều kiện.) Phương án 1 và 3 xoá mất đúng ranh giới mà các hằng số này sinh ra để giữ.',
           ),
         }),
 
@@ -454,7 +454,7 @@ export default {
           ),
         }),
 
-        // q12 · 3.4 · đáp án 3
+        // q12 · 3.4 · đáp án 2
         mcq({
           prompt: B(
             'Models <code>Post</code> and <code>Tag</code> declare an implicit many-to-many (' + c('tags Tag[]') + ' and ' + c('posts Post[]') + ', no join model). The migration produces:' +
@@ -474,15 +474,15 @@ export default {
               '<code>A</code> là <code>Tag</code> và <code>B</code> là <code>Post</code>, vì Prisma gán các cột theo thứ tự khai báo',
             ),
             B(
-              'The cascade is a default you can change to <code>Restrict</code> with <code>@relation(onDelete: Restrict)</code> on either side',
-              'Cascade ở đây là mặc định mà bạn đổi được thành <code>Restrict</code> bằng <code>@relation(onDelete: Restrict)</code> ở một trong hai phía',
-            ),
-            B(
               'Table name and A/B follow alphabetical model order, cascades cannot be changed, and you access links only via nested writes (no delegate)',
               'Tên bảng và A/B theo thứ tự chữ cái model, cascade cố định, và không có delegate riêng mà chỉ thao tác qua ghi lồng từ hai phía',
             ),
+            B(
+              'The cascade is a default you can change to <code>Restrict</code> with <code>@relation(onDelete: Restrict)</code> on either side',
+              'Cascade ở đây là mặc định mà bạn đổi được thành <code>Restrict</code> bằng <code>@relation(onDelete: Restrict)</code> ở một trong hai phía',
+            ),
           ],
-          correct: 3,
+          correct: 2,
           explanation: EX(
             'An implicit join table is a convention Prisma owns entirely. The name is <code>_</code> plus the two model names <b>in alphabetical order</b> — <code>Post</code> before <code>Tag</code>, so <code>_PostToTag</code>, and the same ordering decides that <code>A</code> references <code>Post</code> and <code>B</code> references <code>Tag</code>. There are exactly two columns, no timestamps, no id of its own; the pair is unique, so a duplicate link is structurally impossible. The cascades are always <code>ON DELETE CASCADE</code> and are not configurable. And the table is absent from Prisma Client: no <code>prisma.postToTag</code> delegate, no <code>findMany</code> on the join table itself — only nested relation operations (<code>connect</code>, <code>disconnect</code>, <code>set</code>, <code>create</code>, <code>connectOrCreate</code>, <code>update</code>, <code>upsert</code>, <code>delete</code>, <code>deleteMany</code>) from either side. The moment you want an extra column, a per-side referential action or a direct query over the links, you need an explicit join model — which is why starting explicit is safer unless you are sure. Converting later means migrating rows out of <code>_PostToTag</code>, and swapping <code>"A"</code> and <code>"B"</code> silently pairs every post with the wrong tag while keeping matching row counts.',
             'Bảng trung gian ẩn là một quy ước hoàn toàn thuộc về Prisma. Tên là <code>_</code> cộng hai tên model <b>theo thứ tự bảng chữ cái</b> — <code>Post</code> trước <code>Tag</code>, nên là <code>_PostToTag</code>, và cũng chính thứ tự ấy quyết định <code>A</code> tham chiếu <code>Post</code> còn <code>B</code> tham chiếu <code>Tag</code>. Đúng hai cột, không mốc thời gian, không có id riêng; cặp giá trị là duy nhất nên một liên kết trùng là bất khả về mặt cấu trúc. Các cascade luôn là <code>ON DELETE CASCADE</code> và không cấu hình được. Và bảng này vắng mặt trong Prisma Client: không có delegate <code>prisma.postToTag</code>, không <code>findMany</code> trực tiếp trên bảng nối — chỉ có các thao tác quan hệ lồng (<code>connect</code>, <code>disconnect</code>, <code>set</code>, <code>create</code>, <code>connectOrCreate</code>, <code>update</code>, <code>upsert</code>, <code>delete</code>, <code>deleteMany</code>) từ hai phía. Ngay khi bạn muốn thêm cột, muốn hành vi tham chiếu riêng hay muốn truy vấn trực tiếp bảng nối, bạn cần model trung gian tường minh — vì thế nên bắt đầu tường minh trừ khi thật chắc chắn. Chuyển đổi về sau nghĩa là di chuyển dữ liệu khỏi <code>_PostToTag</code>, mà nhầm <code>"A"</code> với <code>"B"</code> sẽ âm thầm ghép mọi bài viết với sai thẻ dù tổng số dòng vẫn khớp.',
@@ -520,7 +520,7 @@ export default {
           ),
         }),
 
-        // q14 · 3.5 · đáp án 2
+        // q14 · 3.5 · đáp án 0
         mcq({
           prompt: B(
             'A comment model has a self-relation: ' + c('cha BinhLuan? @relation("TraLoi", fields: [chaId], references: [id])') + ' and ' + c('traLoi BinhLuan[] @relation("TraLoi")') + '. The team needs to render a reply thread of unknown depth. What is the correct expectation?',
@@ -528,23 +528,23 @@ export default {
           ),
           options: [
             B(
-              'Nest <code>include: { traLoi: true }</code> once and Prisma will follow the self-relation recursively, because the relation name tells it the two ends are the same model',
-              'Lồng <code>include: { traLoi: true }</code> một lần là Prisma sẽ đi theo tự quan hệ một cách đệ quy, vì tên quan hệ đã nói cho nó biết hai đầu là cùng một model',
+              '<code>include</code> is never recursive (every level is fixed in code); unbounded depth needs <code>WITH RECURSIVE</code> via <code>$queryRaw</code> with depth and cycle guards',
+              '<code>include</code> không đệ quy được (mỗi tầng phải viết cố định); độ sâu tuỳ ý cần <code>WITH RECURSIVE</code> qua <code>$queryRaw</code> kèm chặn sâu và chặn vòng lặp',
             ),
             B(
               'Set <code>relationLoadStrategy: "join"</code>, which turns the nesting into a single recursive LATERAL join of unbounded depth',
               'Đặt <code>relationLoadStrategy: "join"</code>, thứ biến phép lồng thành một LATERAL join đệ quy không giới hạn độ sâu',
             ),
             B(
-              '<code>include</code> is never recursive (every level is fixed in code); unbounded depth needs <code>WITH RECURSIVE</code> via <code>$queryRaw</code> with depth and cycle guards',
-              '<code>include</code> không đệ quy được (mỗi tầng phải viết cố định); độ sâu tuỳ ý cần <code>WITH RECURSIVE</code> qua <code>$queryRaw</code> kèm chặn sâu và chặn vòng lặp',
+              'Nest <code>include: { traLoi: true }</code> once and Prisma will follow the self-relation recursively, because the relation name tells it the two ends are the same model',
+              'Lồng <code>include: { traLoi: true }</code> một lần là Prisma sẽ đi theo tự quan hệ một cách đệ quy, vì tên quan hệ đã nói cho nó biết hai đầu là cùng một model',
             ),
             B(
               'Use <code>findMany({ where: { baiVietId } })</code> and rebuild the tree in JavaScript; Prisma forbids self-relations deeper than one level for this reason',
               'Dùng <code>findMany({ where: { baiVietId } })</code> rồi dựng lại cây bằng JavaScript; Prisma cấm tự quan hệ sâu quá một tầng chính vì lý do đó',
             ),
           ],
-          correct: 2,
+          correct: 0,
           explanation: EX(
             'The self-relation itself is fine — the <code>@relation("TraLoi")</code> name on both fields is what pairs them, and the parent must be optional because a root reply has no parent. What is not fine is expecting <code>include</code> to recurse. There is no recursive <code>include</code> in Prisma because the return type would have to be infinite. Each nesting level must be written by hand (adding a query per level under the default <code>query</code> strategy, or a fixed stack of <code>LATERAL</code> joins under <code>join</code>), and any replies deeper than your written levels are silently omitted with <b>no error at all</b>. So an unbounded thread needs a <code>WITH RECURSIVE</code> CTE with two guards: cap the depth (<code>WHERE cay.do_sau &lt; 10</code>) <em>and</em> track visited ids to stop cycles, because a recursive CTE has no built-in recursion limit. Option 4 invents a prohibition: nothing stops you nesting a self-relation — and fetching all comments for a post in one flat <code>findMany</code> and rebuilding the tree in memory is actually a solid tactic for a single post, it is only the stated reason that is false.',
             'Bản thân tự quan hệ thì không sao — cái tên <code>@relation("TraLoi")</code> trên cả hai trường là thứ ghép chúng lại, và phía cha bắt buộc phải tuỳ chọn vì một trả lời gốc không có cha. Thứ không ổn là kỳ vọng <code>include</code> tự đệ quy. Prisma không có <code>include</code> đệ quy vì kiểu trả về sẽ phải là vô hạn. Mỗi tầng lồng đều phải viết tay cố định (tốn thêm một câu lệnh mỗi tầng ở chiến lược <code>query</code> mặc định, hoặc một chuỗi <code>LATERAL</code> cố định ở chiến lược <code>join</code>), còn tầng sâu hơn sẽ âm thầm bị cắt cụt <b>mà không báo lỗi</b>. Nên một luồng không biết trước độ sâu cần CTE <code>WITH RECURSIVE</code> kèm HAI lớp chặn: chặn độ sâu (<code>WHERE cay.do_sau &lt; 10</code>) VÀ giữ mảng id đã thăm để chặn vòng lặp, vì CTE đệ quy không có giới hạn mặc định. Phương án 4 bịa ra một điều cấm: chẳng có gì ngăn bạn lồng tự quan hệ — và thật ra tải phẳng bằng một <code>findMany</code> rồi dựng cây trong bộ nhớ lại là cách hay cho bình luận của một bài viết, chỉ có lý do nó đưa ra là sai.',
@@ -587,7 +587,7 @@ export default {
           ),
         }),
 
-        // q16 · 4.2 + 5.2 · đáp án 3
+        // q16 · 4.2 + 5.2 · đáp án 2
         mcq({
           prompt: B(
             'A page must show <b>only</b> users who have at least one published post, and for each of them <b>only</b> their published posts. Three candidate queries are written:' +
@@ -607,22 +607,22 @@ export default {
               'A trả về 12 người dùng chỉ kèm bài đã đăng, B trả về 12 người dùng kèm mọi bài của họ, còn C thì thừa',
             ),
             B(
-              'A returns 340 users, B returns 12 users, C returns 12 users; the outer <code>where</code> only filters relations, never parents',
-              'A trả về 340 người dùng, B trả về 12, C trả về 12; <code>where</code> ngoài cùng chỉ lọc quan hệ chứ không bao giờ lọc cha',
-            ),
-            B(
               'A gives 12 users including drafts, B gives all 340 users (many with <code>posts: []</code>), and only C matches both requirements',
               'A trả 12 người nhưng kèm cả bản nháp, B trả đủ 340 người (phần lớn <code>posts: []</code>), chỉ C khớp cả hai điều kiện',
             ),
+            B(
+              'A returns 340 users, B returns 12 users, C returns 12 users; the outer <code>where</code> only filters relations, never parents',
+              'A trả về 340 người dùng, B trả về 12, C trả về 12; <code>where</code> ngoài cùng chỉ lọc quan hệ chứ không bao giờ lọc cha',
+            ),
           ],
-          correct: 3,
+          correct: 2,
           explanation: EX(
             'These are two different filters doing two different jobs, and confusing them is the most common relation-query mistake there is. The <b>outer <code>where</code></b> chooses which <em>parents</em> come back: <code>posts: { some: { published: true } }</code> compiles to an <code>EXISTS (SELECT 1 …)</code> and narrows 340 users to 12 — but it says nothing about which posts are attached, so A hands you those 12 users with their drafts included. The <b><code>where</code> inside <code>include</code></b> chooses which <em>children</em> are attached and narrows nothing at the top: B returns all 340 users, and the 328 with no published post come back with <code>posts: []</code>, which is why the page renders three hundred empty cards. C is not redundant; C is the only one that answers the question asked. The useful mental test is to ask, of any filter, "does this change how many rows the outer array has?" — only the outer <code>where</code> can. A closely related fact from the same lesson: relation filters <em>filter</em>, they do not <em>fetch</em>, so <code>some</code> never loads the related rows.',
             'Đây là hai bộ lọc khác nhau làm hai việc khác nhau, và lẫn lộn chúng là lỗi truy vấn quan hệ phổ biến nhất. <b><code>where</code> ngoài cùng</b> chọn xem những dòng CHA nào được trả về: <code>posts: { some: { published: true } }</code> biên dịch thành một <code>EXISTS (SELECT 1 …)</code> và thu 340 người dùng xuống 12 — nhưng nó không nói gì về việc những bài nào được đính kèm, nên A đưa cho bạn 12 người dùng đó kèm cả bản nháp. <b><code>where</code> nằm trong <code>include</code></b> chọn xem những dòng CON nào được đính kèm và không thu hẹp gì ở tầng trên: B trả về đủ 340 người dùng, và 328 người không có bài đã đăng trở về với <code>posts: []</code>, và đó là lý do trang hiện ba trăm cái thẻ rỗng. C không thừa; C là truy vấn duy nhất trả lời đúng câu hỏi được đặt ra. Phép thử tư duy hữu ích là hỏi về bất kỳ bộ lọc nào: "cái này có làm thay đổi số phần tử của mảng ngoài cùng không?" — chỉ <code>where</code> ngoài cùng mới làm được. Một dữ kiện liên quan chặt chẽ từ cùng bài học: bộ lọc quan hệ chỉ LỌC chứ không LẤY VỀ, nên <code>some</code> không bao giờ nạp các dòng quan hệ.',
           ),
         }),
 
-        // q17 · 4.2 · đáp án 0
+        // q17 · 4.2 · đáp án 3
         mcq({
           prompt: B(
             'Under the default <code>query</code> loading strategy, a feed endpoint runs ' + c('findMany({ take: 10, include: { comments: { take: 20 } } })') + '. How many comment rows can this return, and why does it matter?',
@@ -630,8 +630,8 @@ export default {
           ),
           options: [
             B(
-              'Up to 200 — nested <code>take</code> applies per parent, and under <code>query</code> strategy the engine trims rows after fetching',
-              'Tối đa 200 — <code>take</code> lồng áp cho từng cha, và ở chiến lược <code>query</code> engine cắt bớt sau khi đã lấy dữ liệu',
+              'Up to 10 — a nested <code>take</code> cannot exceed the parent <code>take</code>, and Prisma clamps it silently',
+              'Tối đa 10 — <code>take</code> lồng không vượt quá <code>take</code> của cha được, và Prisma tự âm thầm kẹp nó lại',
             ),
             B(
               'Exactly 20 — the nested <code>take</code> caps the total number of related rows across the whole result set',
@@ -642,18 +642,18 @@ export default {
               'Tối đa 200, nhưng chi phí bằng với 20 vì Prisma đẩy giới hạn đó vào một truy vấn con LATERAL trên mọi provider',
             ),
             B(
-              'Up to 10 — a nested <code>take</code> cannot exceed the parent <code>take</code>, and Prisma clamps it silently',
-              'Tối đa 10 — <code>take</code> lồng không vượt quá <code>take</code> của cha được, và Prisma tự âm thầm kẹp nó lại',
+              'Up to 200 — nested <code>take</code> applies per parent, and under <code>query</code> strategy the engine trims rows after fetching',
+              'Tối đa 200 — <code>take</code> lồng áp cho từng cha, và ở chiến lược <code>query</code> engine cắt bớt sau khi đã lấy dữ liệu',
             ),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
-            'A nested <code>take</code> means "this many per parent". Ten parents at twenty comments each is up to two hundred rows, and the moment somebody raises the page size to fifty the same code is at a thousand. Just as important: under the default <code>query</code> loading strategy, Prisma fetches the comments for those parent IDs and trims to 20 per parent in the query engine rather than applying a per-parent <code>LIMIT</code> in SQL (whereas <code>relationLoadStrategy: "join"</code> pushes <code>LIMIT 20</code> into a <code>LATERAL</code> subquery on supported databases). The same is true of a nested <code>distinct</code> — it shapes the result without cutting database reads as much as you might assume. Option 2 is the intuitive but wrong reading. Option 3 wrongly claims Prisma always uses a <code>LATERAL</code> subquery on every provider. Option 4 invents a clamp.',
-            'Một <code>take</code> lồng nghĩa là "từng này cho MỖI dòng cha". Mười dòng cha nhân hai mươi bình luận là tới hai trăm dòng, và ngay khi có ai nâng kích thước trang lên năm mươi thì cũng đoạn mã ấy thành một nghìn. Quan trọng không kém: với chiến lược nạp <code>query</code> mặc định, Prisma lấy các bình luận của nhóm cha đó về rồi mới cắt còn 20 cho mỗi cha trong query engine chứ không đẩy <code>LIMIT</code> theo từng cha xuống SQL (chỉ khi dùng <code>relationLoadStrategy: "join"</code> trên cơ sở dữ liệu hỗ trợ thì giới hạn mới đi vào truy vấn con <code>LATERAL</code>). Điều tương tự đúng với <code>distinct</code> lồng — nó nắn kết quả chứ không giảm lượng dữ liệu cơ sở dữ liệu phải đọc nhiều như bạn tưởng. Phương án 2 là cách đọc theo trực giác nhưng sai. Phương án 3 khẳng định sai rằng Prisma luôn dùng truy vấn con <code>LATERAL</code> trên mọi provider. Phương án 4 bịa ra một phép kẹp.',
+            'A nested <code>take</code> means "this many per parent". Ten parents at twenty comments each is up to two hundred rows, and the moment somebody raises the page size to fifty the same code is at a thousand. Just as important: under the default <code>query</code> loading strategy, Prisma fetches the comments for those parent IDs and trims to 20 per parent in the query engine rather than applying a per-parent <code>LIMIT</code> in SQL (whereas <code>relationLoadStrategy: "join"</code> pushes <code>LIMIT 20</code> into a <code>LATERAL</code> subquery on supported databases). The same is true of a nested <code>distinct</code> — it shapes the result without cutting database reads as much as you might assume. Option 2 is the intuitive but wrong reading. Option 3 wrongly claims Prisma always uses a <code>LATERAL</code> subquery on every provider. Option 1 invents a clamp.',
+            'Một <code>take</code> lồng nghĩa là "từng này cho MỖI dòng cha". Mười dòng cha nhân hai mươi bình luận là tới hai trăm dòng, và ngay khi có ai nâng kích thước trang lên năm mươi thì cũng đoạn mã ấy thành một nghìn. Quan trọng không kém: với chiến lược nạp <code>query</code> mặc định, Prisma lấy các bình luận của nhóm cha đó về rồi mới cắt còn 20 cho mỗi cha trong query engine chứ không đẩy <code>LIMIT</code> theo từng cha xuống SQL (chỉ khi dùng <code>relationLoadStrategy: "join"</code> trên cơ sở dữ liệu hỗ trợ thì giới hạn mới đi vào truy vấn con <code>LATERAL</code>). Điều tương tự đúng với <code>distinct</code> lồng — nó nắn kết quả chứ không giảm lượng dữ liệu cơ sở dữ liệu phải đọc nhiều như bạn tưởng. Phương án 2 là cách đọc theo trực giác nhưng sai. Phương án 3 khẳng định sai rằng Prisma luôn dùng truy vấn con <code>LATERAL</code> trên mọi provider. Phương án 1 bịa ra một phép kẹp.',
           ),
         }),
 
-        // q18 · 4.5 · đáp án 2
+        // q18 · 4.5 · đáp án 1
         mcq({
           prompt: B(
             'A cleanup route builds its filter from query parameters:' +
@@ -669,22 +669,22 @@ export default {
               'Prisma từ chối: <code>deleteMany</code> đòi ít nhất một điều kiện, và một <code>where</code> toàn undefined sẽ gây lỗi kiểm tra',
             ),
             B(
-              'Nothing is deleted and the call returns <code>{ count: 0 }</code>, because an undefined condition can never match a row',
-              'Không có gì bị xoá và lời gọi trả về <code>{ count: 0 }</code>, vì một điều kiện undefined thì không bao giờ khớp được dòng nào',
-            ),
-            B(
               'Every row in the table is deleted: undefined conditions are dropped, so the <code>where</code> is an empty object — the same as <code>deleteMany({})</code>',
               'Mọi dòng trong bảng bị xoá: các điều kiện undefined bị bỏ đi, nên <code>where</code> là một đối tượng rỗng — y hệt <code>deleteMany({})</code>',
+            ),
+            B(
+              'Nothing is deleted and the call returns <code>{ count: 0 }</code>, because an undefined condition can never match a row',
+              'Không có gì bị xoá và lời gọi trả về <code>{ count: 0 }</code>, vì một điều kiện undefined thì không bao giờ khớp được dòng nào',
             ),
             B(
               'It depends on the referential actions: rows whose children use <code>Restrict</code> survive and the rest are deleted, so the damage is partial',
               'Còn tuỳ hành vi tham chiếu: những dòng có con dùng <code>Restrict</code> thì sống sót, phần còn lại bị xoá, nên thiệt hại chỉ một phần',
             ),
           ],
-          correct: 2,
+          correct: 1,
           explanation: EX(
-            'An <code>undefined</code> value in a <code>where</code> is ignored by Prisma — that is the property the whole spread-if idiom for dynamic filters is built on, and it is useful. Applied to <code>deleteMany</code> it is the single most expensive mistake in the client API: <code>deleteMany({})</code> and <code>deleteMany({ where: undefined })</code> and a <code>where</code> whose every key came back undefined are all the same instruction, and the instruction is "delete every row". Nothing warns you, because you did exactly what you asked. Two defences, both cheap: require at least one real condition before the call (<code>if (Object.values(dieuKien).every((v) =&gt; v === undefined)) throw …</code>), and prefer soft delete for anything a user can trigger, so the worst case is recoverable. Option 1 describes a guard Prisma does not have. Option 2 is the comfortable assumption that makes this dangerous. Option 4 mistakes the direction of a referential action: <code>Restrict</code> protects a parent from being deleted while children exist, it does not shield the rows named by this filter. Worth remembering alongside it: <code>updateMany</code> has the mirror-image trap, where a wrong filter is silent because <code>{ count: 0 }</code> is not an error.',
-            'Một giá trị <code>undefined</code> trong <code>where</code> bị Prisma bỏ qua — đó chính là tính chất mà cả lối viết spread-if cho bộ lọc động dựa vào, và nó hữu ích. Đem áp vào <code>deleteMany</code> thì nó là sai lầm đắt nhất trong toàn bộ API client: <code>deleteMany({})</code>, <code>deleteMany({ where: undefined })</code> và một <code>where</code> mà mọi khoá đều trả về undefined đều là cùng một mệnh lệnh, và mệnh lệnh đó là "xoá mọi dòng". Không có gì cảnh báo bạn, vì bạn đã làm đúng thứ bạn yêu cầu. Hai lớp phòng vệ, cái nào cũng rẻ: bắt buộc phải có ít nhất một điều kiện thật trước khi gọi (<code>if (Object.values(dieuKien).every((v) =&gt; v === undefined)) throw …</code>), và ưu tiên xoá mềm cho mọi thứ người dùng bấm được, để trường hợp tệ nhất vẫn khôi phục được. Phương án 1 mô tả một lớp chặn mà Prisma không có. Phương án 2 là giả định dễ chịu khiến chuyện này trở nên nguy hiểm. Phương án 4 nhầm chiều của hành vi tham chiếu: <code>Restrict</code> bảo vệ một dòng CHA khỏi bị xoá khi vẫn còn con, chứ không che chắn cho những dòng mà bộ lọc này gọi tên. Đáng nhớ kèm theo: <code>updateMany</code> có cái bẫy soi gương, ở đó một bộ lọc sai thì im lặng vì <code>{ count: 0 }</code> không phải là lỗi.',
+            'An <code>undefined</code> value in a <code>where</code> is ignored by Prisma — that is the property the whole spread-if idiom for dynamic filters is built on, and it is useful. Applied to <code>deleteMany</code> it is the single most expensive mistake in the client API: <code>deleteMany({})</code> and <code>deleteMany({ where: undefined })</code> and a <code>where</code> whose every key came back undefined are all the same instruction, and the instruction is "delete every row". Nothing warns you, because you did exactly what you asked. Two defences, both cheap: require at least one real condition before the call (<code>if (Object.values(dieuKien).every((v) =&gt; v === undefined)) throw …</code>), and prefer soft delete for anything a user can trigger, so the worst case is recoverable. Option 1 describes a guard Prisma does not have. Option 3 is the comfortable assumption that makes this dangerous. Option 4 mistakes the direction of a referential action: <code>Restrict</code> protects a parent from being deleted while children exist, it does not shield the rows named by this filter. Worth remembering alongside it: <code>updateMany</code> has the mirror-image trap, where a wrong filter is silent because <code>{ count: 0 }</code> is not an error.',
+            'Một giá trị <code>undefined</code> trong <code>where</code> bị Prisma bỏ qua — đó chính là tính chất mà cả lối viết spread-if cho bộ lọc động dựa vào, và nó hữu ích. Đem áp vào <code>deleteMany</code> thì nó là sai lầm đắt nhất trong toàn bộ API client: <code>deleteMany({})</code>, <code>deleteMany({ where: undefined })</code> và một <code>where</code> mà mọi khoá đều trả về undefined đều là cùng một mệnh lệnh, và mệnh lệnh đó là "xoá mọi dòng". Không có gì cảnh báo bạn, vì bạn đã làm đúng thứ bạn yêu cầu. Hai lớp phòng vệ, cái nào cũng rẻ: bắt buộc phải có ít nhất một điều kiện thật trước khi gọi (<code>if (Object.values(dieuKien).every((v) =&gt; v === undefined)) throw …</code>), và ưu tiên xoá mềm cho mọi thứ người dùng bấm được, để trường hợp tệ nhất vẫn khôi phục được. Phương án 1 mô tả một lớp chặn mà Prisma không có. Phương án 3 là giả định dễ chịu khiến chuyện này trở nên nguy hiểm. Phương án 4 nhầm chiều của hành vi tham chiếu: <code>Restrict</code> bảo vệ một dòng CHA khỏi bị xoá khi vẫn còn con, chứ không che chắn cho những dòng mà bộ lọc này gọi tên. Đáng nhớ kèm theo: <code>updateMany</code> có cái bẫy soi gương, ở đó một bộ lọc sai thì im lặng vì <code>{ count: 0 }</code> không phải là lỗi.',
           ),
         }),
 
@@ -751,7 +751,7 @@ export default {
           ),
         }),
 
-        // q21 · 5.3 · đáp án 0
+        // q21 · 5.3 · đáp án 2
         mcq({
           prompt: B(
             'Cursor pagination is implemented as ' + c("findMany({ take: 20, cursor: { id: lastId }, orderBy: { id: 'asc' } })") + ' and the emitted SQL is:' +
@@ -763,26 +763,26 @@ export default {
           ),
           options: [
             B(
-              '<code>skip: 1</code> is missing because <code>&gt;=</code> includes the cursor row, and the cursor must be unique and last in <code>orderBy</code>',
-              'Thiếu <code>skip: 1</code> vì <code>&gt;=</code> tính cả dòng con trỏ; trường con trỏ phải duy nhất và đứng cuối <code>orderBy</code>',
+              'The <code>OFFSET $3</code> should not be there — passing a cursor and an offset together makes Prisma re-read the boundary row',
+              'Không nên có <code>OFFSET $3</code> ở đó — truyền cùng lúc con trỏ và offset khiến Prisma đọc lại dòng ở ranh giới',
             ),
             B(
               '<code>take</code> must be <code>19</code> to leave room for the cursor row; Prisma counts the cursor towards the page size',
               '<code>take</code> phải là <code>19</code> để chừa chỗ cho dòng con trỏ; Prisma tính dòng con trỏ vào kích thước trang',
             ),
             B(
-              'The <code>OFFSET $3</code> should not be there — passing a cursor and an offset together makes Prisma re-read the boundary row',
-              'Không nên có <code>OFFSET $3</code> ở đó — truyền cùng lúc con trỏ và offset khiến Prisma đọc lại dòng ở ranh giới',
+              '<code>skip: 1</code> is missing because <code>&gt;=</code> includes the cursor row, and the cursor must be unique and last in <code>orderBy</code>',
+              'Thiếu <code>skip: 1</code> vì <code>&gt;=</code> tính cả dòng con trỏ; trường con trỏ phải duy nhất và đứng cuối <code>orderBy</code>',
             ),
             B(
               'The cursor must be the primary key of an ascending sequence; on a table with gaps the boundary row is returned twice',
               'Con trỏ phải là khoá chính của một dãy tăng dần; trên bảng có lỗ hổng thì dòng ranh giới bị trả về hai lần',
             ),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
-            'Read the operator in the generated SQL: <code>&gt;=</code>. Prisma\'s <code>cursor</code> means "start at this row", and the row it names is included, which is a reasonable default and a duplicate at every page boundary if you forget <code>skip: 1</code>. It is subtle enough to reach production, because on page one everything looks perfect. The second half of the answer is the rule that stops the harder version of this bug: whatever you cursor on must be <b>unique</b> and must be the <b>last key in <code>orderBy</code></b>. Prisma enforces the first half at compile time by only accepting a unique field, which is why half of this mistake is impossible to make. It cannot enforce the second: <code>orderBy: { publishedAt: \'desc\' }</code> with <code>cursor: { id }</code> and no <code>id</code> tiebreaker can skip or repeat rows around a tie, and the fix is either to end the ordering with the cursor field or to write the compound comparison longhand as ' + c('OR: [{ publishedAt: { lt: at } }, { publishedAt: at, id: { lt: id } }]') + '. Options 2, 3 and 4 all invent mechanics; note that the <code>OFFSET $3</code> in the log is where <code>skip</code> would appear, so it is evidence for the right answer rather than against it.',
-            'Hãy đọc toán tử trong đoạn SQL sinh ra: <code>&gt;=</code>. <code>cursor</code> của Prisma nghĩa là "bắt đầu từ dòng này", và dòng nó gọi tên được TÍNH VÀO, một mặc định hợp lý và cũng là một dòng trùng ở mọi ranh giới trang nếu bạn quên <code>skip: 1</code>. Nó tinh vi đủ để lọt tới production, vì ở trang một mọi thứ trông hoàn hảo. Nửa sau của câu trả lời là quy tắc chặn được phiên bản khó hơn của con bọ này: thứ bạn đặt con trỏ lên phải <b>duy nhất</b> và phải là <b>khoá cuối cùng trong <code>orderBy</code></b>. Prisma cưỡng chế nửa đầu ngay lúc biên dịch bằng cách chỉ nhận trường duy nhất, và vì thế một nửa sai lầm này là bất khả. Nó không cưỡng chế được nửa sau: <code>orderBy: { publishedAt: \'desc\' }</code> với <code>cursor: { id }</code> mà không có <code>id</code> phá hoà có thể bỏ sót hoặc lặp lại các dòng quanh chỗ hoà, và cách sửa là hoặc kết thúc thứ tự bằng chính trường con trỏ, hoặc viết hẳn phép so sánh ghép ra dạng ' + c('OR: [{ publishedAt: { lt: at } }, { publishedAt: at, id: { lt: id } }]') + '. Phương án 2, 3 và 4 đều bịa ra cơ chế; lưu ý rằng <code>OFFSET $3</code> trong log chính là chỗ <code>skip</code> sẽ hiện ra, nên nó là bằng chứng ỦNG HỘ đáp án đúng chứ không phải chống lại.',
+            'Read the operator in the generated SQL: <code>&gt;=</code>. Prisma\'s <code>cursor</code> means "start at this row", and the row it names is included, which is a reasonable default and a duplicate at every page boundary if you forget <code>skip: 1</code>. It is subtle enough to reach production, because on page one everything looks perfect. The second half of the answer is the rule that stops the harder version of this bug: whatever you cursor on must be <b>unique</b> and must be the <b>last key in <code>orderBy</code></b>. Prisma enforces the first half at compile time by only accepting a unique field, which is why half of this mistake is impossible to make. It cannot enforce the second: <code>orderBy: { publishedAt: \'desc\' }</code> with <code>cursor: { id }</code> and no <code>id</code> tiebreaker can skip or repeat rows around a tie, and the fix is either to end the ordering with the cursor field or to write the compound comparison longhand as ' + c('OR: [{ publishedAt: { lt: at } }, { publishedAt: at, id: { lt: id } }]') + '. Options 2, 1 and 4 all invent mechanics; note that the <code>OFFSET $3</code> in the log is where <code>skip</code> would appear, so it is evidence for the right answer rather than against it.',
+            'Hãy đọc toán tử trong đoạn SQL sinh ra: <code>&gt;=</code>. <code>cursor</code> của Prisma nghĩa là "bắt đầu từ dòng này", và dòng nó gọi tên được TÍNH VÀO, một mặc định hợp lý và cũng là một dòng trùng ở mọi ranh giới trang nếu bạn quên <code>skip: 1</code>. Nó tinh vi đủ để lọt tới production, vì ở trang một mọi thứ trông hoàn hảo. Nửa sau của câu trả lời là quy tắc chặn được phiên bản khó hơn của con bọ này: thứ bạn đặt con trỏ lên phải <b>duy nhất</b> và phải là <b>khoá cuối cùng trong <code>orderBy</code></b>. Prisma cưỡng chế nửa đầu ngay lúc biên dịch bằng cách chỉ nhận trường duy nhất, và vì thế một nửa sai lầm này là bất khả. Nó không cưỡng chế được nửa sau: <code>orderBy: { publishedAt: \'desc\' }</code> với <code>cursor: { id }</code> mà không có <code>id</code> phá hoà có thể bỏ sót hoặc lặp lại các dòng quanh chỗ hoà, và cách sửa là hoặc kết thúc thứ tự bằng chính trường con trỏ, hoặc viết hẳn phép so sánh ghép ra dạng ' + c('OR: [{ publishedAt: { lt: at } }, { publishedAt: at, id: { lt: id } }]') + '. Phương án 2, 1 và 4 đều bịa ra cơ chế; lưu ý rằng <code>OFFSET $3</code> trong log chính là chỗ <code>skip</code> sẽ hiện ra, nên nó là bằng chứng ỦNG HỘ đáp án đúng chứ không phải chống lại.',
           ),
         }),
 
@@ -822,7 +822,7 @@ export default {
         }),
 
         /* ═══════════════ Chương 6 — Migration (4 câu) ═══════════════ */
-        // q23 · 6.1 · đáp án 1
+        // q23 · 6.1 · đáp án 0
         mcq({
           prompt: B(
             'A deploy went wrong and someone runs this on production:' +
@@ -834,12 +834,12 @@ export default {
           ),
           options: [
             B(
-              'The migration is still pending: Prisma writes the row when it discovers the folder and fills <code>finished_at</code> when the migration eventually runs',
-              'Migration này còn đang chờ: Prisma ghi dòng đó lúc phát hiện ra thư mục và điền <code>finished_at</code> khi migration cuối cùng chạy',
-            ),
-            B(
               'It started and failed (both timestamps are NULL); <code>applied_steps_count = 0</code> means no step finished, so check <code>logs</code> and DB state',
               'Nó đã chạy và hỏng (cả hai mốc đều NULL); <code>applied_steps_count = 0</code> là chưa bước nào xong, cần xem <code>logs</code> và trạng thái DB',
+            ),
+            B(
+              'The migration is still pending: Prisma writes the row when it discovers the folder and fills <code>finished_at</code> when the migration eventually runs',
+              'Migration này còn đang chờ: Prisma ghi dòng đó lúc phát hiện ra thư mục và điền <code>finished_at</code> khi migration cuối cùng chạy',
             ),
             B(
               'It was rolled back by a human: <code>applied_steps_count = 0</code> is what <code>migrate resolve --rolled-back</code> writes',
@@ -850,14 +850,14 @@ export default {
               'Nó đã áp sạch sẽ nhưng không chứa câu lệnh nào Prisma nhận ra, chuyện bình thường với một migration chỉ tạo chỉ mục',
             ),
           ],
-          correct: 1,
+          correct: 0,
           explanation: EX(
-            'Four states, read off three columns. <b>Pending</b> = on disk with no row at all; Prisma writes nothing until it starts running the file, so option 1 has the mechanism backwards. <b>Applied</b> = a row with <code>finished_at</code> set, like the first line. <b>Failed</b> = a row with <code>started_at</code> set and both <code>finished_at</code> and <code>rolled_back_at</code> NULL, exactly what the second line shows; <code>logs</code> holds the error. <b>Resolved</b> = <code>rolled_back_at</code> set, which only <code>migrate resolve --rolled-back</code> writes, so option 3 names the right command for the wrong column. Note what <code>applied_steps_count = 0</code> actually says: Prisma did not record any completed step. On PostgreSQL, Prisma sends the migration file without wrapping it in explicit <code>BEGIN</code>/<code>COMMIT</code> — PostgreSQL executes a standard multi-statement script inside an implicit transaction, so ordinary DDL failures roll back cleanly, but <code>applied_steps_count = 0</code> by itself is not proof if the file contained explicit transaction control, non-transactional commands (like <code>CONCURRENTLY</code>), or ran on MySQL. Always inspect <code>logs</code> and the live database before resolving.',
-            'Bốn trạng thái, đọc ra từ ba cột. <b>Chờ</b> = có trên đĩa mà chưa có dòng nào; Prisma không ghi gì cho tới khi bắt đầu chạy file, nên phương án 1 hiểu ngược cơ chế. <b>Đã áp</b> = dòng có <code>finished_at</code>, như dòng đầu. <b>Hỏng</b> = dòng có <code>started_at</code> và cả <code>finished_at</code> lẫn <code>rolled_back_at</code> đều NULL, đúng như dòng thứ hai; cột <code>logs</code> giữ nội dung lỗi. <b>Đã xử lý</b> = có <code>rolled_back_at</code>, thứ chỉ <code>migrate resolve --rolled-back</code> ghi vào, nên phương án 3 gọi đúng lệnh nhưng gán sai cột. Lưu ý <code>applied_steps_count = 0</code> chỉ nói rằng Prisma chưa ghi nhận bước nào hoàn tất. Trên PostgreSQL, Prisma không tự bọc <code>BEGIN</code>/<code>COMMIT</code> quanh file migration — chính PostgreSQL coi script nhiều câu lệnh là một giao dịch ngầm, nên lỗi DDL thông thường sẽ tự cuộn ngược, nhưng bản thân <code>applied_steps_count = 0</code> chưa đủ chứng minh đã cuộn ngược nếu file có lệnh điều khiển giao dịch tường minh, lệnh phi giao dịch (như <code>CONCURRENTLY</code>) hay chạy trên MySQL. Luôn kiểm tra <code>logs</code> và trạng thái DB thật trước khi xử lý.',
+            'Four states, read off three columns. <b>Pending</b> = on disk with no row at all; Prisma writes nothing until it starts running the file, so option 2 has the mechanism backwards. <b>Applied</b> = a row with <code>finished_at</code> set, like the first line. <b>Failed</b> = a row with <code>started_at</code> set and both <code>finished_at</code> and <code>rolled_back_at</code> NULL, exactly what the second line shows; <code>logs</code> holds the error. <b>Resolved</b> = <code>rolled_back_at</code> set, which only <code>migrate resolve --rolled-back</code> writes, so option 3 names the right command for the wrong column. Note what <code>applied_steps_count = 0</code> actually says: Prisma did not record any completed step. On PostgreSQL, Prisma sends the migration file without wrapping it in explicit <code>BEGIN</code>/<code>COMMIT</code> — PostgreSQL executes a standard multi-statement script inside an implicit transaction, so ordinary DDL failures roll back cleanly, but <code>applied_steps_count = 0</code> by itself is not proof if the file contained explicit transaction control, non-transactional commands (like <code>CONCURRENTLY</code>), or ran on MySQL. Always inspect <code>logs</code> and the live database before resolving.',
+            'Bốn trạng thái, đọc ra từ ba cột. <b>Chờ</b> = có trên đĩa mà chưa có dòng nào; Prisma không ghi gì cho tới khi bắt đầu chạy file, nên phương án 2 hiểu ngược cơ chế. <b>Đã áp</b> = dòng có <code>finished_at</code>, như dòng đầu. <b>Hỏng</b> = dòng có <code>started_at</code> và cả <code>finished_at</code> lẫn <code>rolled_back_at</code> đều NULL, đúng như dòng thứ hai; cột <code>logs</code> giữ nội dung lỗi. <b>Đã xử lý</b> = có <code>rolled_back_at</code>, thứ chỉ <code>migrate resolve --rolled-back</code> ghi vào, nên phương án 3 gọi đúng lệnh nhưng gán sai cột. Lưu ý <code>applied_steps_count = 0</code> chỉ nói rằng Prisma chưa ghi nhận bước nào hoàn tất. Trên PostgreSQL, Prisma không tự bọc <code>BEGIN</code>/<code>COMMIT</code> quanh file migration — chính PostgreSQL coi script nhiều câu lệnh là một giao dịch ngầm, nên lỗi DDL thông thường sẽ tự cuộn ngược, nhưng bản thân <code>applied_steps_count = 0</code> chưa đủ chứng minh đã cuộn ngược nếu file có lệnh điều khiển giao dịch tường minh, lệnh phi giao dịch (như <code>CONCURRENTLY</code>) hay chạy trên MySQL. Luôn kiểm tra <code>logs</code> và trạng thái DB thật trước khi xử lý.',
           ),
         }),
 
-        // q24 · 6.2 · đáp án 3
+        // q24 · 6.2 · đáp án 0
         mcq({
           prompt: B(
             'Long ago, a broken migration that creates a UNIQUE constraint and then a plain index <b>with the same name</b> was repaired manually on production and marked applied via <code>migrate resolve --applied</code>, leaving the original SQL in git. Production runs fine. Today a developer adds a model and runs <code>npx prisma migrate dev</code>:' +
@@ -869,8 +869,8 @@ export default {
           ),
           options: [
             B(
-              'Production is now in a failed-migration state and will refuse the next deploy until someone runs <code>migrate resolve</code>',
-              'Production giờ đang ở trạng thái migration hỏng và sẽ từ chối lần deploy kế tiếp cho tới khi có người chạy <code>migrate resolve</code>',
+              'Only <code>migrate dev</code> breaks replaying history on a shadow DB; <code>migrate deploy</code> uses no shadow DB, so new migrations still apply',
+              'Chỉ <code>migrate dev</code> hỏng khi phát lại trên shadow DB; <code>migrate deploy</code> không dùng shadow DB nên migration mới vẫn chạy',
             ),
             B(
               'The shadow database is out of sync; running <code>prisma db push</code> against it once will repair the replay',
@@ -881,14 +881,14 @@ export default {
               'Phải sửa migration cũ để bỏ cái tên trùng, và làm vậy an toàn vì nó đã được áp ở mọi nơi rồi',
             ),
             B(
-              'Only <code>migrate dev</code> breaks replaying history on a shadow DB; <code>migrate deploy</code> uses no shadow DB, so new migrations still apply',
-              'Chỉ <code>migrate dev</code> hỏng khi phát lại trên shadow DB; <code>migrate deploy</code> không dùng shadow DB nên migration mới vẫn chạy',
+              'Production is now in a failed-migration state and will refuse the next deploy until someone runs <code>migrate resolve</code>',
+              'Production giờ đang ở trạng thái migration hỏng và sẽ từ chối lần deploy kế tiếp cho tới khi có người chạy <code>migrate resolve</code>',
             ),
           ],
-          correct: 3,
+          correct: 0,
           explanation: EX(
-            'This is measured, both halves. <code>migrate dev</code> creates a throwaway shadow database, replays every migration in git from scratch, diffs it against your schema to generate new SQL, and compares it with your dev database to detect drift. Replaying a history that cannot run from scratch dies at step two with P3006 — even though production is healthy because the migration was already marked applied there. <code>migrate deploy</code> uses no shadow database at all: it reads <code>_prisma_migrations</code>, skips already-recorded folders, and runs only what is new. So new migrations written by hand (or generated with <code>migrate diff</code>) still apply cleanly via <code>migrate deploy</code>. Option 1 confuses a shadow-database failure with a production one; nothing touched production. Option 2 misunderstands the shadow database, which is created and dropped on every run. Option 3 is wrong because editing a recorded migration changes its checksum, which <code>migrate dev</code> flags as modified and offers to reset.',
-            'Cả hai vế đều đo được. <code>migrate dev</code> tạo một shadow database dùng xong vứt, phát lại mọi migration trong git từ đầu, so với lược đồ để sinh SQL mới, rồi so với DB cục bộ để phát hiện trôi dạt. Một lịch sử không phát lại được từ đầu sẽ chết ở bước hai với P3006 — dù production vẫn khoẻ vì migration ấy đã được đánh dấu là đã áp. <code>migrate deploy</code> không dùng shadow database: nó đọc <code>_prisma_migrations</code>, bỏ qua các thư mục đã ghi nhận, và chỉ chạy phần mới. Nên migration mới viết tay (hoặc sinh bằng <code>migrate diff</code>) vẫn áp bình thường qua <code>migrate deploy</code>. Phương án 1 nhầm lỗi ở shadow database với lỗi trên production; ở đây không có gì chạm tới production. Phương án 2 hiểu sai shadow database, vốn được tạo và xoá trong mỗi lượt chạy. Phương án 3 sai vì sửa một migration đã ghi nhận sẽ làm lệch checksum, khiến <code>migrate dev</code> báo migration bị sửa và đòi reset.',
+            'This is measured, both halves. <code>migrate dev</code> creates a throwaway shadow database, replays every migration in git from scratch, diffs it against your schema to generate new SQL, and compares it with your dev database to detect drift. Replaying a history that cannot run from scratch dies at step two with P3006 — even though production is healthy because the migration was already marked applied there. <code>migrate deploy</code> uses no shadow database at all: it reads <code>_prisma_migrations</code>, skips already-recorded folders, and runs only what is new. So new migrations written by hand (or generated with <code>migrate diff</code>) still apply cleanly via <code>migrate deploy</code>. Option 4 confuses a shadow-database failure with a production one; nothing touched production. Option 2 misunderstands the shadow database, which is created and dropped on every run. Option 3 is wrong because editing a recorded migration changes its checksum, which <code>migrate dev</code> flags as modified and offers to reset.',
+            'Cả hai vế đều đo được. <code>migrate dev</code> tạo một shadow database dùng xong vứt, phát lại mọi migration trong git từ đầu, so với lược đồ để sinh SQL mới, rồi so với DB cục bộ để phát hiện trôi dạt. Một lịch sử không phát lại được từ đầu sẽ chết ở bước hai với P3006 — dù production vẫn khoẻ vì migration ấy đã được đánh dấu là đã áp. <code>migrate deploy</code> không dùng shadow database: nó đọc <code>_prisma_migrations</code>, bỏ qua các thư mục đã ghi nhận, và chỉ chạy phần mới. Nên migration mới viết tay (hoặc sinh bằng <code>migrate diff</code>) vẫn áp bình thường qua <code>migrate deploy</code>. Phương án 4 nhầm lỗi ở shadow database với lỗi trên production; ở đây không có gì chạm tới production. Phương án 2 hiểu sai shadow database, vốn được tạo và xoá trong mỗi lượt chạy. Phương án 3 sai vì sửa một migration đã ghi nhận sẽ làm lệch checksum, khiến <code>migrate dev</code> báo migration bị sửa và đòi reset.',
           ),
         }),
 
@@ -963,7 +963,7 @@ export default {
         }),
 
         /* ══════════ Chương 7 — Giao dịch và tranh chấp (4 câu) ══════════ */
-        // q27 · 7.1 · đáp án 1
+        // q27 · 7.1 · đáp án 3
         mcq({
           prompt: B(
             'This ran against a real database, and the two rows behaved differently:' +
@@ -979,26 +979,26 @@ export default {
               'Lệnh <code>create</code> thứ hai commit trước vì nó được phát ra sau và PostgreSQL commit theo thứ tự ngược trong một phiên',
             ),
             B(
-              '<code>prisma</code> uses a separate pooled connection outside the transaction, so its write commits on its own and ignores rollback',
-              '<code>prisma</code> chạy trên kết nối khác ngoài giao dịch, nên phép ghi đó tự commit ngay và không bị cuộn ngược khi lỗi',
+              'The outer client was in autocommit mode because <code>$transaction</code> only opens a transaction once a <code>tx</code> method is awaited twice',
+              'Client bên ngoài đang ở chế độ autocommit vì <code>$transaction</code> chỉ mở giao dịch khi một phương thức của <code>tx</code> được await tới lần thứ hai',
             ),
             B(
               'Throwing inside the callback only rolls back writes made after the throw; writes before it are already flushed',
               'Ném lỗi trong callback chỉ cuộn ngược những phép ghi thực hiện sau chỗ ném; những phép ghi trước đó đã được đẩy đi rồi',
             ),
             B(
-              'The outer client was in autocommit mode because <code>$transaction</code> only opens a transaction once a <code>tx</code> method is awaited twice',
-              'Client bên ngoài đang ở chế độ autocommit vì <code>$transaction</code> chỉ mở giao dịch khi một phương thức của <code>tx</code> được await tới lần thứ hai',
+              '<code>prisma</code> uses a separate pooled connection outside the transaction, so its write commits on its own and ignores rollback',
+              '<code>prisma</code> chạy trên kết nối khác ngoài giao dịch, nên phép ghi đó tự commit ngay và không bị cuộn ngược khi lỗi',
             ),
           ],
-          correct: 1,
+          correct: 3,
           explanation: EX(
-            'The query log makes it plain: one <code>BEGIN</code>, two <code>INSERT</code>s, one <code>ROLLBACK</code> — and yet <code>outside@</code> is still there, because that insert never belonged to the transaction at all. It went out on a different connection from the pool. This is the single most common bug in interactive transactions, and nothing warns you about it: the call compiles, it succeeds, and the only symptom is data that should have been undone. The rule is mechanical — <b>inside the callback, use <code>tx</code> and nothing else</b>, including in every helper the callback calls, which is why helpers should take the client as a parameter typed as ' + c("Omit<PrismaClient, '$connect' | '$disconnect' | '$transaction' | '$extends'>") + ' rather than importing the singleton. There is a nastier version of the same mistake: an outer-client <em>read</em> inside a transaction can wait for a connection the transaction itself is holding, so the request hangs until <code>pool_timeout</code> fires with P2024 — on a busy server, never on your laptop. Note also what the transcript confirms about the mechanism: throwing <em>is</em> the rollback, there is no <code>rollback()</code>, and returning a value commits. Options 1, 3 and 4 invent commit semantics that do not exist.',
-            'Log truy vấn nói rõ mọi thứ: một <code>BEGIN</code>, hai câu <code>INSERT</code>, một <code>ROLLBACK</code> — vậy mà <code>outside@</code> vẫn còn đó, vì lệnh chèn ấy chưa bao giờ thuộc về giao dịch. Nó đi ra bằng một kết nối khác lấy từ pool. Đây là lỗi phổ biến nhất trong giao dịch tương tác, và không có gì cảnh báo bạn: lời gọi biên dịch được, nó thành công, và triệu chứng duy nhất là dữ liệu lẽ ra phải bị huỷ. Quy tắc rất máy móc — <b>trong callback, dùng <code>tx</code> và chỉ <code>tx</code></b>, kể cả trong mọi hàm phụ mà callback gọi tới, và vì thế các hàm phụ nên NHẬN client làm tham số với kiểu ' + c("Omit<PrismaClient, '$connect' | '$disconnect' | '$transaction' | '$extends'>") + ' thay vì tự import cái singleton. Còn có một phiên bản khó chịu hơn của cùng sai lầm này: một lệnh ĐỌC bằng client ngoài ở trong giao dịch có thể phải chờ đúng cái kết nối mà giao dịch đang giữ, nên yêu cầu treo cho tới khi <code>pool_timeout</code> nổ ra P2024 — trên máy chủ bận thì có, trên laptop của bạn thì không bao giờ. Cũng để ý điều đoạn ghi lại xác nhận về cơ chế: NÉM LỖI CHÍNH LÀ phép cuộn ngược, không có <code>rollback()</code> nào cả, và trả về một giá trị là commit. Phương án 1, 3 và 4 bịa ra những ngữ nghĩa commit không tồn tại.',
+            'The query log makes it plain: one <code>BEGIN</code>, two <code>INSERT</code>s, one <code>ROLLBACK</code> — and yet <code>outside@</code> is still there, because that insert never belonged to the transaction at all. It went out on a different connection from the pool. This is the single most common bug in interactive transactions, and nothing warns you about it: the call compiles, it succeeds, and the only symptom is data that should have been undone. The rule is mechanical — <b>inside the callback, use <code>tx</code> and nothing else</b>, including in every helper the callback calls, which is why helpers should take the client as a parameter typed as ' + c("Omit<PrismaClient, '$connect' | '$disconnect' | '$transaction' | '$extends'>") + ' rather than importing the singleton. There is a nastier version of the same mistake: an outer-client <em>read</em> inside a transaction can wait for a connection the transaction itself is holding, so the request hangs until <code>pool_timeout</code> fires with P2024 — on a busy server, never on your laptop. Note also what the transcript confirms about the mechanism: throwing <em>is</em> the rollback, there is no <code>rollback()</code>, and returning a value commits. Options 1, 3 and 2 invent commit semantics that do not exist.',
+            'Log truy vấn nói rõ mọi thứ: một <code>BEGIN</code>, hai câu <code>INSERT</code>, một <code>ROLLBACK</code> — vậy mà <code>outside@</code> vẫn còn đó, vì lệnh chèn ấy chưa bao giờ thuộc về giao dịch. Nó đi ra bằng một kết nối khác lấy từ pool. Đây là lỗi phổ biến nhất trong giao dịch tương tác, và không có gì cảnh báo bạn: lời gọi biên dịch được, nó thành công, và triệu chứng duy nhất là dữ liệu lẽ ra phải bị huỷ. Quy tắc rất máy móc — <b>trong callback, dùng <code>tx</code> và chỉ <code>tx</code></b>, kể cả trong mọi hàm phụ mà callback gọi tới, và vì thế các hàm phụ nên NHẬN client làm tham số với kiểu ' + c("Omit<PrismaClient, '$connect' | '$disconnect' | '$transaction' | '$extends'>") + ' thay vì tự import cái singleton. Còn có một phiên bản khó chịu hơn của cùng sai lầm này: một lệnh ĐỌC bằng client ngoài ở trong giao dịch có thể phải chờ đúng cái kết nối mà giao dịch đang giữ, nên yêu cầu treo cho tới khi <code>pool_timeout</code> nổ ra P2024 — trên máy chủ bận thì có, trên laptop của bạn thì không bao giờ. Cũng để ý điều đoạn ghi lại xác nhận về cơ chế: NÉM LỖI CHÍNH LÀ phép cuộn ngược, không có <code>rollback()</code> nào cả, và trả về một giá trị là commit. Phương án 1, 3 và 2 bịa ra những ngữ nghĩa commit không tồn tại.',
           ),
         }),
 
-        // q28 · 7.1 + 7.4 · đáp án 3
+        // q28 · 7.1 + 7.4 · đáp án 1
         mcq({
           prompt: B(
             'An import routine runs inside ' + c('prisma.$transaction(async (tx) => { … })') + ' with no options, loops over ten thousand records calling <code>tx.post.create</code> for each, and fails part-way with:' +
@@ -1014,26 +1014,26 @@ export default {
               'Đặt <code>timeout: 600000</code>: mặc định năm giây là hàng rào cho lúc phát triển và nâng nó lên là cách được ghi trong tài liệu để chạy một lượt nhập dài',
             ),
             B(
-              'Raise <code>maxWait</code> instead — the transaction did not run out of time, it ran out of time waiting for a connection, which is what <code>maxWait</code> governs',
-              'Nâng <code>maxWait</code> thay vì cái kia — giao dịch không hết giờ khi chạy, nó hết giờ khi CHỜ một kết nối, và đó là thứ <code>maxWait</code> quản',
+              'Stop looping: replace ten thousand round trips with chunked <code>createMany</code> calls, because if raising a timeout would fix it, batching would fix it better',
+              'Bỏ vòng lặp đi: thay mười nghìn lượt đi-về bằng những lời gọi <code>createMany</code> chia lô, vì nếu nâng timeout mà sửa được thì chia lô còn sửa tốt hơn',
             ),
             B(
               'Catch P2028 and retry the whole transaction with exponential backoff, as you would for a write conflict',
               'Bắt P2028 rồi thử lại cả giao dịch với backoff luỹ thừa, giống như cách bạn làm với xung đột ghi',
             ),
             B(
-              'Stop looping: replace ten thousand round trips with chunked <code>createMany</code> calls, because if raising a timeout would fix it, batching would fix it better',
-              'Bỏ vòng lặp đi: thay mười nghìn lượt đi-về bằng những lời gọi <code>createMany</code> chia lô, vì nếu nâng timeout mà sửa được thì chia lô còn sửa tốt hơn',
+              'Raise <code>maxWait</code> instead — the transaction did not run out of time, it ran out of time waiting for a connection, which is what <code>maxWait</code> governs',
+              'Nâng <code>maxWait</code> thay vì cái kia — giao dịch không hết giờ khi chạy, nó hết giờ khi CHỜ một kết nối, và đó là thứ <code>maxWait</code> quản',
             ),
           ],
-          correct: 3,
+          correct: 1,
           explanation: EX(
-            'The error is exact and measured: an interactive transaction has a <code>timeout</code> of 5000 ms by default, and exceeding it rolls back with <b>P2028</b>. (Its sibling <code>maxWait</code> defaults to 2000 ms and governs the wait for a connection <em>before</em> <code>BEGIN</code>; when that one fires, the transaction never began and nothing was rolled back. A third, <code>pool_timeout</code>, is a URL parameter defaulting to 10 s and produces P2024. A fourth, PostgreSQL\'s <code>statement_timeout</code>, is off by default and is not a Prisma setting at all.) So option 2 names a real knob for the wrong symptom. The tempting fix is option 1, and the course is blunt about why it is wrong: <code>timeout: 600000</code> makes it work and creates a ten-minute transaction — one connection held, locks accumulating, the write-ahead log growing, autovacuum blocked on those tables, and a rollback that discards ten minutes of work if anything fails at minute nine. The rule to keep is <b>if raising a timeout would fix it, batching would fix it better</b>: chunks of 500 through <code>createMany</code> turned five minutes of round trips into about two seconds in the course\'s own measurement. Option 3 retries a deterministic failure, which just costs five more seconds each time; retries belong to P2034, the write conflict. Raising the timeout is legitimate for something genuinely long and rare — a month-end close — and then you raise <code>maxWait</code> with it and set <code>SET LOCAL statement_timeout</code> inside, never globally.',
-            'Thông báo lỗi rất chính xác và đã được đo: một giao dịch tương tác có <code>timeout</code> mặc định 5000 ms, và vượt quá là cuộn ngược với <b>P2028</b>. (Người anh em <code>maxWait</code> mặc định 2000 ms và quản thời gian CHỜ một kết nối TRƯỚC <code>BEGIN</code>; khi cái đó nổ thì giao dịch chưa hề bắt đầu nên chẳng có gì bị cuộn ngược. Cái thứ ba, <code>pool_timeout</code>, là tham số trong URL mặc định 10 giây và sinh ra P2024. Cái thứ tư, <code>statement_timeout</code> của PostgreSQL, mặc định tắt và không phải là một thiết lập của Prisma.) Nên phương án 2 gọi tên một cái núm có thật nhưng cho sai triệu chứng. Cách sửa hấp dẫn là phương án 1, và giáo trình nói thẳng vì sao nó sai: <code>timeout: 600000</code> làm nó chạy được và tạo ra một giao dịch mười phút — một kết nối bị giữ, khoá chồng lên nhau, write-ahead log phình ra, autovacuum bị chặn trên những bảng đó, và một phép cuộn ngược vứt đi mười phút công sức nếu có gì hỏng ở phút thứ chín. Quy tắc đáng giữ là <b>nếu nâng timeout mà sửa được thì chia lô còn sửa tốt hơn</b>: các lô 500 qua <code>createMany</code> đã biến năm phút đi-về thành khoảng hai giây trong chính phép đo của giáo trình. Phương án 3 thử lại một cú hỏng tất định, chỉ tốn thêm năm giây mỗi lần; thử lại là dành cho P2034, tức xung đột ghi. Nâng timeout là chính đáng cho một việc thật sự dài và hiếm — một lần chốt sổ cuối tháng — và khi đó bạn nâng <code>maxWait</code> cùng với nó rồi đặt <code>SET LOCAL statement_timeout</code> bên trong, không bao giờ đặt toàn cục.',
+            'The error is exact and measured: an interactive transaction has a <code>timeout</code> of 5000 ms by default, and exceeding it rolls back with <b>P2028</b>. (Its sibling <code>maxWait</code> defaults to 2000 ms and governs the wait for a connection <em>before</em> <code>BEGIN</code>; when that one fires, the transaction never began and nothing was rolled back. A third, <code>pool_timeout</code>, is a URL parameter defaulting to 10 s and produces P2024. A fourth, PostgreSQL\'s <code>statement_timeout</code>, is off by default and is not a Prisma setting at all.) So option 4 names a real knob for the wrong symptom. The tempting fix is option 1, and the course is blunt about why it is wrong: <code>timeout: 600000</code> makes it work and creates a ten-minute transaction — one connection held, locks accumulating, the write-ahead log growing, autovacuum blocked on those tables, and a rollback that discards ten minutes of work if anything fails at minute nine. The rule to keep is <b>if raising a timeout would fix it, batching would fix it better</b>: chunks of 500 through <code>createMany</code> turned five minutes of round trips into about two seconds in the course\'s own measurement. Option 3 retries a deterministic failure, which just costs five more seconds each time; retries belong to P2034, the write conflict. Raising the timeout is legitimate for something genuinely long and rare — a month-end close — and then you raise <code>maxWait</code> with it and set <code>SET LOCAL statement_timeout</code> inside, never globally.',
+            'Thông báo lỗi rất chính xác và đã được đo: một giao dịch tương tác có <code>timeout</code> mặc định 5000 ms, và vượt quá là cuộn ngược với <b>P2028</b>. (Người anh em <code>maxWait</code> mặc định 2000 ms và quản thời gian CHỜ một kết nối TRƯỚC <code>BEGIN</code>; khi cái đó nổ thì giao dịch chưa hề bắt đầu nên chẳng có gì bị cuộn ngược. Cái thứ ba, <code>pool_timeout</code>, là tham số trong URL mặc định 10 giây và sinh ra P2024. Cái thứ tư, <code>statement_timeout</code> của PostgreSQL, mặc định tắt và không phải là một thiết lập của Prisma.) Nên phương án 4 gọi tên một cái núm có thật nhưng cho sai triệu chứng. Cách sửa hấp dẫn là phương án 1, và giáo trình nói thẳng vì sao nó sai: <code>timeout: 600000</code> làm nó chạy được và tạo ra một giao dịch mười phút — một kết nối bị giữ, khoá chồng lên nhau, write-ahead log phình ra, autovacuum bị chặn trên những bảng đó, và một phép cuộn ngược vứt đi mười phút công sức nếu có gì hỏng ở phút thứ chín. Quy tắc đáng giữ là <b>nếu nâng timeout mà sửa được thì chia lô còn sửa tốt hơn</b>: các lô 500 qua <code>createMany</code> đã biến năm phút đi-về thành khoảng hai giây trong chính phép đo của giáo trình. Phương án 3 thử lại một cú hỏng tất định, chỉ tốn thêm năm giây mỗi lần; thử lại là dành cho P2034, tức xung đột ghi. Nâng timeout là chính đáng cho một việc thật sự dài và hiếm — một lần chốt sổ cuối tháng — và khi đó bạn nâng <code>maxWait</code> cùng với nó rồi đặt <code>SET LOCAL statement_timeout</code> bên trong, không bao giờ đặt toàn cục.',
           ),
         }),
 
-        // q29 · 7.2 · đáp án 0
+        // q29 · 7.2 · đáp án 3
         mcq({
           prompt: B(
             'A rule says a team may have at most two admins. The code reads the current admin count, checks it is below two, and promotes. Two requests arrive together, both read 1, both promote, and the team ends with three admins. The transaction is then re-run with ' + c('{ isolationLevel: Prisma.TransactionIsolationLevel.Serializable }') + ' and one of the two now fails with ' + c("code: 'P2034'") + '. What is the correct conclusion?',
@@ -1041,8 +1041,8 @@ export default {
           ),
           options: [
             B(
-              'This is write skew, which survives <code>REPEATABLE READ</code>; <code>SERIALIZABLE</code> aborts one side with P2034, so it needs a bounded retry',
-              'Đây là write skew, vượt qua cả <code>REPEATABLE READ</code>; <code>SERIALIZABLE</code> huỷ một phía bằng P2034 nên cần thử lại có giới hạn',
+              'Wrapping the read and the write in any <code>$transaction</code> would have been enough; the isolation level is irrelevant because a transaction already guarantees serial ordering',
+              'Bọc phép đọc và phép ghi vào bất kỳ <code>$transaction</code> nào là đã đủ; mức cô lập không liên quan vì một giao dịch vốn đã bảo đảm thứ tự tuần tự',
             ),
             B(
               'The original bug is a dirty read; PostgreSQL permits dirty reads at <code>READ COMMITTED</code>, and P2034 shows the higher level has removed them',
@@ -1053,18 +1053,18 @@ export default {
               'P2034 nghĩa là mức cô lập này không được provider hỗ trợ; PostgreSQL chỉ có <code>READ COMMITTED</code> và <code>REPEATABLE READ</code>',
             ),
             B(
-              'Wrapping the read and the write in any <code>$transaction</code> would have been enough; the isolation level is irrelevant because a transaction already guarantees serial ordering',
-              'Bọc phép đọc và phép ghi vào bất kỳ <code>$transaction</code> nào là đã đủ; mức cô lập không liên quan vì một giao dịch vốn đã bảo đảm thứ tự tuần tự',
+              'This is write skew, which survives <code>REPEATABLE READ</code>; <code>SERIALIZABLE</code> aborts one side with P2034, so it needs a bounded retry',
+              'Đây là write skew, vượt qua cả <code>REPEATABLE READ</code>; <code>SERIALIZABLE</code> huỷ một phía bằng P2034 nên cần thử lại có giới hạn',
             ),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
-            'Both transactions read a consistent snapshot, both concluded "there is room", and both wrote — and because they wrote to <em>different rows</em>, no ordinary conflict occurred. That is write skew, and it is the phenomenon that survives <code>REPEATABLE READ</code>; only <code>SERIALIZABLE</code> catches it, by detecting the read/write dependency cycle and aborting one side with SQLSTATE <code>40001</code>, which Prisma surfaces as <b>P2034</b>. The trap is thinking that promoting the isolation level finished the job. It did not: <em>a serializable transaction without a retry wrapper is not safer than <code>READ COMMITTED</code>, it just fails differently</em>. The retry needs four properties — bounded attempts (five is plenty), jitter in the backoff, only conflict codes retried (P2034 and P2002), and an idempotent transaction. And before reaching for any of that, the course ranks the cheaper answers: a constraint is strongest and cheapest (here, a partial unique index over the admin slots), then a precondition in the <code>where</code> of an <code>updateMany</code> with a <code>count === 0</code> check, then an explicit lock, and only then Serializable plus retry. Option 2 is wrong twice over: PostgreSQL has no dirty reads at any level, and <code>READ UNCOMMITTED</code> is accepted but silently behaves as <code>READ COMMITTED</code>. Option 3 misreads the code. Option 4 states the misconception the whole lesson exists to remove: a transaction guarantees all-or-nothing, not serial ordering.',
-            'Cả hai giao dịch đều đọc một ảnh chụp nhất quán, cả hai đều kết luận "vẫn còn chỗ", và cả hai đều ghi — mà vì chúng ghi vào NHỮNG DÒNG KHÁC NHAU nên không có xung đột thông thường nào xảy ra. Đó là write skew, và đó là hiện tượng sống sót qua <code>REPEATABLE READ</code>; chỉ <code>SERIALIZABLE</code> mới bắt được nó, bằng cách phát hiện vòng phụ thuộc đọc/ghi rồi huỷ một phía với SQLSTATE <code>40001</code>, thứ Prisma đưa lên thành <b>P2034</b>. Cái bẫy là nghĩ rằng nâng mức cô lập lên là xong việc. Không xong: MỘT GIAO DỊCH SERIALIZABLE KHÔNG CÓ LỚP THỬ LẠI THÌ KHÔNG AN TOÀN HƠN <code>READ COMMITTED</code>, NÓ CHỈ HỎNG THEO CÁCH KHÁC. Vòng thử lại cần bốn tính chất — số lần có giới hạn (năm là nhiều rồi), có nhiễu ngẫu nhiên trong backoff, chỉ thử lại các mã xung đột (P2034 và P2002), và giao dịch phải idempotent. Và trước khi với tay tới bất cứ thứ nào trong đó, giáo trình xếp hạng các câu trả lời rẻ hơn: một ràng buộc là mạnh nhất và rẻ nhất (ở đây là một chỉ mục duy nhất một phần trên các suất quản trị), rồi tới một điều kiện tiên quyết trong <code>where</code> của <code>updateMany</code> kèm phép kiểm <code>count === 0</code>, rồi tới một khoá tường minh, và chỉ sau đó mới tới Serializable cộng thử lại. Phương án 2 sai hai lần: PostgreSQL không có dirty read ở bất kỳ mức nào, và <code>READ UNCOMMITTED</code> tuy được chấp nhận nhưng âm thầm hành xử như <code>READ COMMITTED</code>. Phương án 3 đọc sai mã lỗi. Phương án 4 phát biểu đúng cái ngộ nhận mà cả bài học này sinh ra để gỡ: một giao dịch bảo đảm được-tất-cả-hoặc-không-gì, chứ không bảo đảm thứ tự tuần tự.',
+            'Both transactions read a consistent snapshot, both concluded "there is room", and both wrote — and because they wrote to <em>different rows</em>, no ordinary conflict occurred. That is write skew, and it is the phenomenon that survives <code>REPEATABLE READ</code>; only <code>SERIALIZABLE</code> catches it, by detecting the read/write dependency cycle and aborting one side with SQLSTATE <code>40001</code>, which Prisma surfaces as <b>P2034</b>. The trap is thinking that promoting the isolation level finished the job. It did not: <em>a serializable transaction without a retry wrapper is not safer than <code>READ COMMITTED</code>, it just fails differently</em>. The retry needs four properties — bounded attempts (five is plenty), jitter in the backoff, only conflict codes retried (P2034 and P2002), and an idempotent transaction. And before reaching for any of that, the course ranks the cheaper answers: a constraint is strongest and cheapest (here, a partial unique index over the admin slots), then a precondition in the <code>where</code> of an <code>updateMany</code> with a <code>count === 0</code> check, then an explicit lock, and only then Serializable plus retry. Option 2 is wrong twice over: PostgreSQL has no dirty reads at any level, and <code>READ UNCOMMITTED</code> is accepted but silently behaves as <code>READ COMMITTED</code>. Option 3 misreads the code. Option 1 states the misconception the whole lesson exists to remove: a transaction guarantees all-or-nothing, not serial ordering.',
+            'Cả hai giao dịch đều đọc một ảnh chụp nhất quán, cả hai đều kết luận "vẫn còn chỗ", và cả hai đều ghi — mà vì chúng ghi vào NHỮNG DÒNG KHÁC NHAU nên không có xung đột thông thường nào xảy ra. Đó là write skew, và đó là hiện tượng sống sót qua <code>REPEATABLE READ</code>; chỉ <code>SERIALIZABLE</code> mới bắt được nó, bằng cách phát hiện vòng phụ thuộc đọc/ghi rồi huỷ một phía với SQLSTATE <code>40001</code>, thứ Prisma đưa lên thành <b>P2034</b>. Cái bẫy là nghĩ rằng nâng mức cô lập lên là xong việc. Không xong: MỘT GIAO DỊCH SERIALIZABLE KHÔNG CÓ LỚP THỬ LẠI THÌ KHÔNG AN TOÀN HƠN <code>READ COMMITTED</code>, NÓ CHỈ HỎNG THEO CÁCH KHÁC. Vòng thử lại cần bốn tính chất — số lần có giới hạn (năm là nhiều rồi), có nhiễu ngẫu nhiên trong backoff, chỉ thử lại các mã xung đột (P2034 và P2002), và giao dịch phải idempotent. Và trước khi với tay tới bất cứ thứ nào trong đó, giáo trình xếp hạng các câu trả lời rẻ hơn: một ràng buộc là mạnh nhất và rẻ nhất (ở đây là một chỉ mục duy nhất một phần trên các suất quản trị), rồi tới một điều kiện tiên quyết trong <code>where</code> của <code>updateMany</code> kèm phép kiểm <code>count === 0</code>, rồi tới một khoá tường minh, và chỉ sau đó mới tới Serializable cộng thử lại. Phương án 2 sai hai lần: PostgreSQL không có dirty read ở bất kỳ mức nào, và <code>READ UNCOMMITTED</code> tuy được chấp nhận nhưng âm thầm hành xử như <code>READ COMMITTED</code>. Phương án 3 đọc sai mã lỗi. Phương án 1 phát biểu đúng cái ngộ nhận mà cả bài học này sinh ra để gỡ: một giao dịch bảo đảm được-tất-cả-hoặc-không-gì, chứ không bảo đảm thứ tự tuần tự.',
           ),
         }),
 
-        // q30 · 7.3 · đáp án 2
+        // q30 · 7.3 · đáp án 3
         mcq({
           prompt: B(
             'Ten worker processes share one job table and keep picking up the same row. Which change fixes it, and what is the matching caution about advisory locks in a pooled application?',
@@ -1080,23 +1080,23 @@ export default {
               'Thêm <code>@@unique([status, workerId])</code> để chỉ một worker giữ được một việc; advisory lock khi đó nên lấy bằng <code>pg_advisory_lock</code> ở ngoài mọi giao dịch để nó sống lâu hơn giao dịch',
             ),
             B(
-              'Claim with ' + c('SELECT … FOR UPDATE SKIP LOCKED LIMIT 1') + ' in a transaction, and use <code>pg_advisory_xact_lock</code> so locks never leak across pooled connections',
-              'Nhận việc bằng ' + c('SELECT … FOR UPDATE SKIP LOCKED LIMIT 1') + ' trong giao dịch, và dùng <code>pg_advisory_xact_lock</code> để khoá không rò qua pool',
-            ),
-            B(
               'Use <code>FOR UPDATE NOWAIT</code> so the second worker fails fast and retries; advisory locks are interchangeable between the session and transaction forms',
               'Dùng <code>FOR UPDATE NOWAIT</code> để worker thứ hai hỏng nhanh rồi thử lại; advisory lock thì dạng session và dạng giao dịch dùng thay nhau được',
             ),
+            B(
+              'Claim with ' + c('SELECT … FOR UPDATE SKIP LOCKED LIMIT 1') + ' in a transaction, and use <code>pg_advisory_xact_lock</code> so locks never leak across pooled connections',
+              'Nhận việc bằng ' + c('SELECT … FOR UPDATE SKIP LOCKED LIMIT 1') + ' trong giao dịch, và dùng <code>pg_advisory_xact_lock</code> để khoá không rò qua pool',
+            ),
           ],
-          correct: 2,
+          correct: 3,
           explanation: EX(
-            '<code>SKIP LOCKED</code> is the single most useful line in the locking lesson: each worker takes the first row nobody else has locked, so ten workers drain one table with no coordination, no Redis and no external queue — four words of SQL. The neighboring variants are worth knowing precisely: plain <code>FOR UPDATE</code> waits for the lock; <code>FOR UPDATE NOWAIT</code> fails immediately with PostgreSQL error 55P03; <code>FOR SHARE</code> lets others read-lock but not write. <code>NOWAIT</code> plus retry (option 4) does work, but it converts a solved problem into a retry storm at ten workers. Prisma Client has no <code>FOR UPDATE</code> option, so the claim goes through <code>tx.$queryRaw</code>, and the rest of the job can use ordinary Prisma calls on the same <code>tx</code> — they share the transaction and the connection. The advisory-lock caution is a pool problem: <code>pg_advisory_lock</code> is held until you unlock it <em>or the connection closes</em>, and Prisma may hand your next query a different connection, so the unlock can miss and the lock leaks. <code>pg_advisory_xact_lock</code> releases at <code>COMMIT</code> and cannot leak — which makes option 2\'s advice exactly backwards. One more thing a queue needs before it is finished: a reclaim query that returns jobs stuck in the running state past a deadline, with a bounded <code>attempts</code> so a poisoned job is not retried forever.',
-            '<code>SKIP LOCKED</code> là dòng hữu ích nhất trong cả bài học về khoá: mỗi worker lấy dòng đầu tiên chưa ai khoá, nên mười worker rút cạn một bảng mà không cần phối hợp gì, không cần Redis, không cần hàng đợi ngoài — bốn chữ SQL. Các biến thể hàng xóm đáng biết cho chính xác: <code>FOR UPDATE</code> trần thì CHỜ khoá; <code>FOR UPDATE NOWAIT</code> hỏng ngay lập tức với lỗi 55P03 của PostgreSQL; <code>FOR SHARE</code> cho người khác khoá đọc nhưng không cho khoá ghi. <code>NOWAIT</code> cộng thử lại (phương án 4) có chạy được, nhưng nó biến một bài toán đã giải xong thành một cơn bão thử lại khi có mười worker. Prisma Client không có tuỳ chọn <code>FOR UPDATE</code>, nên phép nhận việc đi qua <code>tx.$queryRaw</code>, còn phần còn lại của công việc vẫn dùng lời gọi Prisma bình thường trên cùng cái <code>tx</code> — chúng dùng chung giao dịch và chung kết nối. Lời cảnh báo về advisory lock là một vấn đề của pool: <code>pg_advisory_lock</code> được giữ cho tới khi bạn mở khoá HOẶC KẾT NỐI ĐÓNG, mà Prisma có thể đưa cho truy vấn kế tiếp của bạn một kết nối khác, nên lệnh mở khoá có thể trượt và cái khoá bị rò. <code>pg_advisory_xact_lock</code> tự nhả lúc <code>COMMIT</code> và không rò được — khiến lời khuyên của phương án 2 ngược hoàn toàn. Còn một thứ nữa mà hàng đợi cần trước khi coi là xong: một truy vấn thu hồi những việc kẹt ở trạng thái đang chạy quá hạn, kèm một cột <code>attempts</code> có giới hạn để một việc độc hại không bị thử lại mãi mãi.',
+            '<code>SKIP LOCKED</code> is the single most useful line in the locking lesson: each worker takes the first row nobody else has locked, so ten workers drain one table with no coordination, no Redis and no external queue — four words of SQL. The neighboring variants are worth knowing precisely: plain <code>FOR UPDATE</code> waits for the lock; <code>FOR UPDATE NOWAIT</code> fails immediately with PostgreSQL error 55P03; <code>FOR SHARE</code> lets others read-lock but not write. <code>NOWAIT</code> plus retry (option 3) does work, but it converts a solved problem into a retry storm at ten workers. Prisma Client has no <code>FOR UPDATE</code> option, so the claim goes through <code>tx.$queryRaw</code>, and the rest of the job can use ordinary Prisma calls on the same <code>tx</code> — they share the transaction and the connection. The advisory-lock caution is a pool problem: <code>pg_advisory_lock</code> is held until you unlock it <em>or the connection closes</em>, and Prisma may hand your next query a different connection, so the unlock can miss and the lock leaks. <code>pg_advisory_xact_lock</code> releases at <code>COMMIT</code> and cannot leak — which makes option 2\'s advice exactly backwards. One more thing a queue needs before it is finished: a reclaim query that returns jobs stuck in the running state past a deadline, with a bounded <code>attempts</code> so a poisoned job is not retried forever.',
+            '<code>SKIP LOCKED</code> là dòng hữu ích nhất trong cả bài học về khoá: mỗi worker lấy dòng đầu tiên chưa ai khoá, nên mười worker rút cạn một bảng mà không cần phối hợp gì, không cần Redis, không cần hàng đợi ngoài — bốn chữ SQL. Các biến thể hàng xóm đáng biết cho chính xác: <code>FOR UPDATE</code> trần thì CHỜ khoá; <code>FOR UPDATE NOWAIT</code> hỏng ngay lập tức với lỗi 55P03 của PostgreSQL; <code>FOR SHARE</code> cho người khác khoá đọc nhưng không cho khoá ghi. <code>NOWAIT</code> cộng thử lại (phương án 3) có chạy được, nhưng nó biến một bài toán đã giải xong thành một cơn bão thử lại khi có mười worker. Prisma Client không có tuỳ chọn <code>FOR UPDATE</code>, nên phép nhận việc đi qua <code>tx.$queryRaw</code>, còn phần còn lại của công việc vẫn dùng lời gọi Prisma bình thường trên cùng cái <code>tx</code> — chúng dùng chung giao dịch và chung kết nối. Lời cảnh báo về advisory lock là một vấn đề của pool: <code>pg_advisory_lock</code> được giữ cho tới khi bạn mở khoá HOẶC KẾT NỐI ĐÓNG, mà Prisma có thể đưa cho truy vấn kế tiếp của bạn một kết nối khác, nên lệnh mở khoá có thể trượt và cái khoá bị rò. <code>pg_advisory_xact_lock</code> tự nhả lúc <code>COMMIT</code> và không rò được — khiến lời khuyên của phương án 2 ngược hoàn toàn. Còn một thứ nữa mà hàng đợi cần trước khi coi là xong: một truy vấn thu hồi những việc kẹt ở trạng thái đang chạy quá hạn, kèm một cột <code>attempts</code> có giới hạn để một việc độc hại không bị thử lại mãi mãi.',
           ),
         }),
 
         /* ══════════ Chương 8 — Hệ kiểu được sinh ra (4 câu) ══════════ */
-        // q31 · 8.1 + 8.2 · đáp án 1
+        // q31 · 8.1 + 8.2 · đáp án 2
         mcq({
           prompt: B(
             'This file compiles under <code>tsc --strict</code>, and both <code>@ts-expect-error</code> lines are genuinely needed:' +
@@ -1112,26 +1112,26 @@ export default {
               'Kiểu model tự nới ra để bao gồm quan hệ ngay khi có truy vấn nào trong file dùng <code>include</code>, và vì thế <code>v.posts</code> biên dịch được',
             ),
             B(
-              '<code>User</code> only covers scalar columns; query return types are computed from arguments, and <code>GetPayload</code> names that shape',
-              'Kiểu <code>User</code> chỉ gồm cột vô hướng; hình dạng kết quả được tính từ tham số truy vấn, và <code>GetPayload</code> đặt tên cho kiểu đó',
-            ),
-            B(
               '<code>select</code> only affects the SQL, not the type; <code>w.name</code> fails because <code>name</code> is nullable and strict mode rejects the access',
               '<code>select</code> chỉ ảnh hưởng tới SQL chứ không ảnh hưởng tới kiểu; <code>w.name</code> hỏng vì <code>name</code> cho phép null và chế độ strict từ chối phép truy cập đó',
+            ),
+            B(
+              '<code>User</code> only covers scalar columns; query return types are computed from arguments, and <code>GetPayload</code> names that shape',
+              'Kiểu <code>User</code> chỉ gồm cột vô hướng; hình dạng kết quả được tính từ tham số truy vấn, và <code>GetPayload</code> đặt tên cho kiểu đó',
             ),
             B(
               '<code>UserGetPayload</code> is a runtime helper that fetches the relation lazily, so the type and the query cannot disagree',
               '<code>UserGetPayload</code> là một hàm trợ giúp lúc chạy, nó nạp quan hệ theo kiểu lười, nên kiểu và truy vấn không thể mâu thuẫn nhau',
             ),
           ],
-          correct: 1,
+          correct: 2,
           explanation: EX(
             'Both <code>@ts-expect-error</code> lines firing is the proof: if either access had compiled, <code>tsc</code> would have complained about an unused expect-error. The bare <code>User</code> type is exactly the scalar columns — no relations, because a bare <code>findMany</code> returns no relations — so using <code>User</code> as the parameter type of a function that needs <code>user.posts</code> is a lie the compiler will believe until runtime. And <code>select</code> narrows in the other direction: unselected fields are gone from the type, not merely null. The type of a query is <em>computed</em> from the arguments you passed, which is the whole point of the payload machinery, and <code>Prisma.UserGetPayload&lt;T&gt;</code> is the generic that lets you name that computed shape in a signature. The idiomatic pattern for a reused selection is ' + c('const pick = { … } satisfies Prisma.UserSelect') + ' followed by ' + c('type Card = Prisma.UserGetPayload<{ select: typeof pick }>') + ', and it is security by construction: the selection cannot leak <code>password</code>, because the field is not in it. Option 4 gets the category wrong — <code>GetPayload</code> is a type and vanishes at build time; Prisma has no lazy loading at all.',
             'Việc cả hai dòng <code>@ts-expect-error</code> đều "nổ" chính là bằng chứng: nếu một trong hai phép truy cập biên dịch được thì <code>tsc</code> đã phàn nàn về một expect-error không dùng tới. Kiểu <code>User</code> trần đúng bằng các cột vô hướng — không có quan hệ, vì một <code>findMany</code> trần không trả về quan hệ nào — nên dùng <code>User</code> làm kiểu tham số cho một hàm cần <code>user.posts</code> là một lời nói dối mà trình biên dịch sẽ tin cho tới lúc chạy. Còn <code>select</code> thì thu hẹp theo chiều ngược lại: những trường không được chọn BIẾN MẤT khỏi kiểu chứ không chỉ là null. Kiểu của một truy vấn được TÍNH RA từ chính các tham số bạn truyền vào, và đó là toàn bộ mục đích của bộ máy payload, còn <code>Prisma.UserGetPayload&lt;T&gt;</code> là generic cho phép bạn gọi tên cái hình dạng được tính ra ấy trong một chữ ký hàm. Lối viết chuẩn cho một phép chọn dùng lại nhiều nơi là ' + c('const pick = { … } satisfies Prisma.UserSelect') + ' rồi tới ' + c('type Card = Prisma.UserGetPayload<{ select: typeof pick }>') + ', và nó là an toàn nhờ cấu trúc: phép chọn ấy không thể để lọt <code>password</code>, vì trường đó không có trong nó. Phương án 4 nhầm hẳn phạm trù — <code>GetPayload</code> là một KIỂU và biến mất lúc build; Prisma không hề có lazy loading.',
           ),
         }),
 
-        // q32 · 8.1 + 12.2 · đáp án 3
+        // q32 · 8.1 + 12.2 · đáp án 2
         mcq({
           prompt: B(
             'An Express error handler is written as ' + c("if ((e as any).code === 'P2002') return res.status(409).json(…)") + '. Separately, two calls were measured: a <code>create</code> passing a string that is not a member of the enum, and a <code>findFirst</code> with <code>select</code> and <code>include</code> at the same level. Both threw ' + c('PrismaClientValidationError') + ' whose <code>code</code> was <code>undefined</code>. What are the two lessons?',
@@ -1147,22 +1147,22 @@ export default {
               'Bộ xử lý viết như thế là đúng; hai lời gọi đã đo kia không bao giờ tới được nó vì Prisma kiểm tham số một cách đồng bộ và ném lỗi trước khi promise được tạo ra, nên chúng thuộc về một khối <code>try</code> quanh lời gọi chứ không thuộc về middleware lỗi',
             ),
             B(
-              'A validation error carries the code <code>P2009</code>, so the handler is only half finished: it should test for both codes, keep 409 for the unique violation and return 400 for the validation one, since a malformed argument is a client mistake',
-              'Một lỗi kiểm tra mang mã <code>P2009</code>, nên bộ xử lý mới xong một nửa: nó nên kiểm cả hai mã, giữ 409 cho lỗi trùng khoá duy nhất và trả về 400 cho lỗi kiểm tra, vì một tham số sai dạng là lỗi của phía client',
-            ),
-            B(
               'Check <code>e instanceof Prisma.PrismaClientKnownRequestError</code> before reading <code>e.code</code> so Node or Axios errors never match, and catch <code>PrismaClientValidationError</code> by class since it has no <code>code</code> (500 once request input is pre-validated)',
               'Kiểm <code>e instanceof Prisma.PrismaClientKnownRequestError</code> trước khi đọc <code>e.code</code> để lỗi Node hay Axios không lọt vào, và bắt <code>PrismaClientValidationError</code> theo lớp vì nó không có <code>code</code> (trả 500 nếu đầu vào đã kiểm ở biên API)',
             ),
+            B(
+              'A validation error carries the code <code>P2009</code>, so the handler is only half finished: it should test for both codes, keep 409 for the unique violation and return 400 for the validation one, since a malformed argument is a client mistake',
+              'Một lỗi kiểm tra mang mã <code>P2009</code>, nên bộ xử lý mới xong một nửa: nó nên kiểm cả hai mã, giữ 409 cho lỗi trùng khoá duy nhất và trả về 400 cho lỗi kiểm tra, vì một tham số sai dạng là lỗi của phía client',
+            ),
           ],
-          correct: 3,
+          correct: 2,
           explanation: EX(
-            'Two facts, both measured on Prisma 5.22. First, the error classes are distinct and only one of them carries codes: <code>PrismaClientKnownRequestError</code> has <code>code</code> and <code>meta</code> (P2002 unique, with <code>meta.target</code> naming the columns; P2003 foreign key, with <code>meta.field_name</code>; P2025 not found), while <code>PrismaClientValidationError</code> is thrown for malformed arguments and has no <code>code</code> whatsoever — so option 3 is wrong on the code, and this is a place where the course text says P2009 and the machine disagrees. The other two classes are worth knowing too: <code>PrismaClientInitializationError</code> (bad URL, database unreachable, engine missing for the platform — the class the musl-vs-glibc outage produced) and <code>PrismaClientRustPanicError</code> (the engine crashed; the client must be restarted). Second, the narrowing matters: <code>(e as any).code</code> throws away the type and any error object with a <code>code</code> property matches, so a filesystem failure inside your handler can return a cheerful 409 to a confused user. Option 1 also mis-maps the status: a validation error is never a 409 conflict — user input should be validated at the API boundary (returning 400 before calling Prisma), so once input is pre-validated, a <code>PrismaClientValidationError</code> reaching your error middleware means your server <em>code</em> built a bad query (a 500). Option 2 misunderstands where these are thrown; they reject the promise like any other Prisma error.',
-            'Hai dữ kiện, cả hai đều đo trên Prisma 5.22. Một, các lớp lỗi là khác nhau và chỉ một trong số đó mang mã: <code>PrismaClientKnownRequestError</code> có <code>code</code> và <code>meta</code> (P2002 trùng khoá duy nhất, với <code>meta.target</code> gọi tên các cột; P2003 khoá ngoại, với <code>meta.field_name</code>; P2025 không tìm thấy), còn <code>PrismaClientValidationError</code> được ném cho tham số sai dạng và KHÔNG hề có <code>code</code> — nên phương án 3 sai ở phần mã lỗi, và đây là một chỗ mà giáo trình nói P2009 còn cái máy thì không đồng ý. Hai lớp còn lại cũng đáng biết: <code>PrismaClientInitializationError</code> (URL sai, không với tới cơ sở dữ liệu, thiếu engine cho nền tảng — chính lớp lỗi mà sự cố musl-với-glibc sinh ra) và <code>PrismaClientRustPanicError</code> (engine sập; phải khởi động lại client). Hai, việc thu hẹp kiểu là quan trọng: <code>(e as any).code</code> vứt bỏ kiểu đi và bất cứ đối tượng lỗi nào có thuộc tính <code>code</code> cũng khớp, nên một cú hỏng hệ thống tệp bên trong handler của bạn có thể trả về một mã 409 vui vẻ cho một người dùng đang ngơ ngác. Phương án 1 còn ánh xạ sai mã trạng thái: lỗi kiểm tra không bao giờ là xung đột 409 — đầu vào từ client nên được kiểm tra ở biên API (trả 400 trước khi gọi Prisma), nên khi đầu vào đã được kiểm trước, một <code>PrismaClientValidationError</code> lọt tới middleware lỗi nghĩa là MÃ MÁY CHỦ của bạn dựng ra truy vấn hỏng (mã 500). Phương án 2 hiểu sai chỗ chúng được ném ra; chúng làm promise bị reject y như mọi lỗi Prisma khác.',
+            'Two facts, both measured on Prisma 5.22. First, the error classes are distinct and only one of them carries codes: <code>PrismaClientKnownRequestError</code> has <code>code</code> and <code>meta</code> (P2002 unique, with <code>meta.target</code> naming the columns; P2003 foreign key, with <code>meta.field_name</code>; P2025 not found), while <code>PrismaClientValidationError</code> is thrown for malformed arguments and has no <code>code</code> whatsoever — so option 4 is wrong on the code, and this is a place where the course text says P2009 and the machine disagrees. The other two classes are worth knowing too: <code>PrismaClientInitializationError</code> (bad URL, database unreachable, engine missing for the platform — the class the musl-vs-glibc outage produced) and <code>PrismaClientRustPanicError</code> (the engine crashed; the client must be restarted). Second, the narrowing matters: <code>(e as any).code</code> throws away the type and any error object with a <code>code</code> property matches, so a filesystem failure inside your handler can return a cheerful 409 to a confused user. Option 1 also mis-maps the status: a validation error is never a 409 conflict — user input should be validated at the API boundary (returning 400 before calling Prisma), so once input is pre-validated, a <code>PrismaClientValidationError</code> reaching your error middleware means your server <em>code</em> built a bad query (a 500). Option 2 misunderstands where these are thrown; they reject the promise like any other Prisma error.',
+            'Hai dữ kiện, cả hai đều đo trên Prisma 5.22. Một, các lớp lỗi là khác nhau và chỉ một trong số đó mang mã: <code>PrismaClientKnownRequestError</code> có <code>code</code> và <code>meta</code> (P2002 trùng khoá duy nhất, với <code>meta.target</code> gọi tên các cột; P2003 khoá ngoại, với <code>meta.field_name</code>; P2025 không tìm thấy), còn <code>PrismaClientValidationError</code> được ném cho tham số sai dạng và KHÔNG hề có <code>code</code> — nên phương án 4 sai ở phần mã lỗi, và đây là một chỗ mà giáo trình nói P2009 còn cái máy thì không đồng ý. Hai lớp còn lại cũng đáng biết: <code>PrismaClientInitializationError</code> (URL sai, không với tới cơ sở dữ liệu, thiếu engine cho nền tảng — chính lớp lỗi mà sự cố musl-với-glibc sinh ra) và <code>PrismaClientRustPanicError</code> (engine sập; phải khởi động lại client). Hai, việc thu hẹp kiểu là quan trọng: <code>(e as any).code</code> vứt bỏ kiểu đi và bất cứ đối tượng lỗi nào có thuộc tính <code>code</code> cũng khớp, nên một cú hỏng hệ thống tệp bên trong handler của bạn có thể trả về một mã 409 vui vẻ cho một người dùng đang ngơ ngác. Phương án 1 còn ánh xạ sai mã trạng thái: lỗi kiểm tra không bao giờ là xung đột 409 — đầu vào từ client nên được kiểm tra ở biên API (trả 400 trước khi gọi Prisma), nên khi đầu vào đã được kiểm trước, một <code>PrismaClientValidationError</code> lọt tới middleware lỗi nghĩa là MÃ MÁY CHỦ của bạn dựng ra truy vấn hỏng (mã 500). Phương án 2 hiểu sai chỗ chúng được ném ra; chúng làm promise bị reject y như mọi lỗi Prisma khác.',
           ),
         }),
 
-        // q33 · 8.2 · đáp án 0
+        // q33 · 8.2 · đáp án 1
         mcq({
           prompt: B(
             'A selection object is shared by three queries and its shape is needed as a type. Two versions are written:' +
@@ -1174,12 +1174,12 @@ export default {
           ),
           options: [
             B(
-              'Annotating widens <code>pickA</code> to all of <code>PostSelect</code>, losing which fields were picked; <code>satisfies</code> validates while keeping the literal type <code>GetPayload</code> needs',
-              'Chú thích kiểu nới <code>pickA</code> thành cả <code>PostSelect</code> nên <code>typeof</code> mất thông tin trường đã chọn; <code>satisfies</code> kiểm kiểu nhưng vẫn giữ nguyên kiểu chữ nghĩa mà <code>GetPayload</code> cần',
-            ),
-            B(
               '<code>satisfies</code> makes the object literal readonly and therefore a valid type argument, while an annotated object stays mutable and <code>GetPayload</code> rejects a mutable argument',
               '<code>satisfies</code> làm cho đối tượng thành chỉ đọc và nhờ vậy mới hợp lệ làm tham số kiểu, trong khi một đối tượng có chú thích kiểu thì vẫn thay đổi được và <code>GetPayload</code> từ chối một tham số thay đổi được',
+            ),
+            B(
+              'Annotating widens <code>pickA</code> to all of <code>PostSelect</code>, losing which fields were picked; <code>satisfies</code> validates while keeping the literal type <code>GetPayload</code> needs',
+              'Chú thích kiểu nới <code>pickA</code> thành cả <code>PostSelect</code> nên <code>typeof</code> mất thông tin trường đã chọn; <code>satisfies</code> kiểm kiểu nhưng vẫn giữ nguyên kiểu chữ nghĩa mà <code>GetPayload</code> cần',
             ),
             B(
               'The annotated version fails to compile at all, because <code>Prisma.PostSelect</code> is an exhaustive type that requires every field of the model to be listed with an explicit <code>true</code> or <code>false</code>',
@@ -1190,14 +1190,14 @@ export default {
               'Xét về kiểu được tính ra thì chúng tương đương; <code>satisfies</code> chỉ là một sở thích phong cách lan ra trong mã Prisma sau khi <code>Prisma.validator</code> bị khai tử để nhường chỗ cho nó',
             ),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
-            'This is a TypeScript fact with a very practical Prisma consequence. A type annotation is a <em>declaration</em>: it tells the compiler to treat the value as a <code>Prisma.PostSelect</code>, and <code>typeof pickA</code> is therefore <code>Prisma.PostSelect</code> — every field optional, no information about which ones you actually wrote. Feed that to <code>GetPayload</code> and you get a shape where everything might or might not be there, which is useless. <code>satisfies</code> is a <em>check</em>: the compiler verifies the literal is assignable to <code>PostSelect</code> and then leaves the literal type alone, so <code>typeof pickB</code> still says <code>{ id: true; title: true }</code> and <code>GetPayload</code> can compute ' + c('{ id: number; title: string }') + '. The older way to get the same effect is <code>Prisma.validator&lt;Prisma.PostDefaultArgs&gt;()({ select: … })</code> — the odd empty first call exists so TypeScript can infer the literal after the explicit type argument — and it is still worth using when you want <code>where</code> and <code>orderBy</code> bundled with the selection and spread into the query. It is not deprecated, so option 4 is wrong twice. Options 2 and 3 invent behavior. The lightest option of all, when a selection is used once, is to skip the named object entirely: ' + c('type Card = Awaited<ReturnType<typeof getCard>>[number]') + '.',
-            'Đây là một dữ kiện của TypeScript kèm một hệ quả rất thực dụng cho Prisma. Chú thích kiểu là một lời KHAI BÁO: nó bảo trình biên dịch hãy coi giá trị đó là một <code>Prisma.PostSelect</code>, và vì thế <code>typeof pickA</code> chính là <code>Prisma.PostSelect</code> — mọi trường đều tuỳ chọn, không còn thông tin nào về việc bạn thật sự viết ra những trường nào. Đưa cái đó cho <code>GetPayload</code> thì bạn nhận về một hình dạng mà thứ gì cũng có-thể-có-thể-không, tức là vô dụng. <code>satisfies</code> là một phép KIỂM: trình biên dịch xác nhận đối tượng chữ nghĩa ấy gán được vào <code>PostSelect</code> rồi để nguyên kiểu chữ nghĩa của nó, nên <code>typeof pickB</code> vẫn nói <code>{ id: true; title: true }</code> và <code>GetPayload</code> tính ra được ' + c('{ id: number; title: string }') + '. Cách cũ để đạt cùng hiệu quả là <code>Prisma.validator&lt;Prisma.PostDefaultArgs&gt;()({ select: … })</code> — lời gọi rỗng kỳ quặc ở giữa tồn tại để TypeScript suy ra được kiểu chữ nghĩa sau tham số kiểu tường minh — và nó vẫn đáng dùng khi bạn muốn gói cả <code>where</code> và <code>orderBy</code> chung với phép chọn rồi rải vào truy vấn. Nó chưa hề bị bỏ, nên phương án 4 sai hai lần. Phương án 2 và 3 bịa ra hành vi. Lựa chọn nhẹ nhất trong tất cả, khi một phép chọn chỉ dùng một lần, là bỏ hẳn đối tượng đặt tên đi: ' + c('type Card = Awaited<ReturnType<typeof getCard>>[number]') + '.',
+            'This is a TypeScript fact with a very practical Prisma consequence. A type annotation is a <em>declaration</em>: it tells the compiler to treat the value as a <code>Prisma.PostSelect</code>, and <code>typeof pickA</code> is therefore <code>Prisma.PostSelect</code> — every field optional, no information about which ones you actually wrote. Feed that to <code>GetPayload</code> and you get a shape where everything might or might not be there, which is useless. <code>satisfies</code> is a <em>check</em>: the compiler verifies the literal is assignable to <code>PostSelect</code> and then leaves the literal type alone, so <code>typeof pickB</code> still says <code>{ id: true; title: true }</code> and <code>GetPayload</code> can compute ' + c('{ id: number; title: string }') + '. The older way to get the same effect is <code>Prisma.validator&lt;Prisma.PostDefaultArgs&gt;()({ select: … })</code> — the odd empty first call exists so TypeScript can infer the literal after the explicit type argument — and it is still worth using when you want <code>where</code> and <code>orderBy</code> bundled with the selection and spread into the query. It is not deprecated, so option 4 is wrong twice. Options 1 and 3 invent behavior. The lightest option of all, when a selection is used once, is to skip the named object entirely: ' + c('type Card = Awaited<ReturnType<typeof getCard>>[number]') + '.',
+            'Đây là một dữ kiện của TypeScript kèm một hệ quả rất thực dụng cho Prisma. Chú thích kiểu là một lời KHAI BÁO: nó bảo trình biên dịch hãy coi giá trị đó là một <code>Prisma.PostSelect</code>, và vì thế <code>typeof pickA</code> chính là <code>Prisma.PostSelect</code> — mọi trường đều tuỳ chọn, không còn thông tin nào về việc bạn thật sự viết ra những trường nào. Đưa cái đó cho <code>GetPayload</code> thì bạn nhận về một hình dạng mà thứ gì cũng có-thể-có-thể-không, tức là vô dụng. <code>satisfies</code> là một phép KIỂM: trình biên dịch xác nhận đối tượng chữ nghĩa ấy gán được vào <code>PostSelect</code> rồi để nguyên kiểu chữ nghĩa của nó, nên <code>typeof pickB</code> vẫn nói <code>{ id: true; title: true }</code> và <code>GetPayload</code> tính ra được ' + c('{ id: number; title: string }') + '. Cách cũ để đạt cùng hiệu quả là <code>Prisma.validator&lt;Prisma.PostDefaultArgs&gt;()({ select: … })</code> — lời gọi rỗng kỳ quặc ở giữa tồn tại để TypeScript suy ra được kiểu chữ nghĩa sau tham số kiểu tường minh — và nó vẫn đáng dùng khi bạn muốn gói cả <code>where</code> và <code>orderBy</code> chung với phép chọn rồi rải vào truy vấn. Nó chưa hề bị bỏ, nên phương án 4 sai hai lần. Phương án 1 và 3 bịa ra hành vi. Lựa chọn nhẹ nhất trong tất cả, khi một phép chọn chỉ dùng một lần, là bỏ hẳn đối tượng đặt tên đi: ' + c('type Card = Awaited<ReturnType<typeof getCard>>[number]') + '.',
           ),
         }),
 
-        // q34 · 8.4 + 10.5 · đáp án 2
+        // q34 · 8.4 + 10.5 · đáp án 1
         mcq({
           prompt: B(
             'A team adds a computed field with a client extension:' +
@@ -1213,27 +1213,27 @@ export default {
               '<code>compute</code> phải là async để các cột kịp về; và extension này cũng không áp được vào <code>findMany</code> trừ khi bạn liệt kê mọi thao tác',
             ),
             B(
-              '<code>$extends</code> mutates the client in place, so <code>prismaGoc</code> must be used for the query; and computed fields are unavailable in <code>select</code>',
-              '<code>$extends</code> sửa client tại chỗ, nên phải dùng <code>prismaGoc</code> để truy vấn; và trường tính sẵn thì không dùng được trong <code>select</code>',
-            ),
-            B(
               '<code>needs</code> is empty so <code>name</code> and <code>email</code> were not selected; and since <code>compute</code> runs in JS, it cannot be used in <code>where</code> or <code>orderBy</code>',
               '<code>needs</code> rỗng nên <code>name</code> và <code>email</code> không được SELECT; vì tính bằng JS sau khi đọc, trường này không dùng được trong <code>where</code> hay <code>orderBy</code>',
+            ),
+            B(
+              '<code>$extends</code> mutates the client in place, so <code>prismaGoc</code> must be used for the query; and computed fields are unavailable in <code>select</code>',
+              '<code>$extends</code> sửa client tại chỗ, nên phải dùng <code>prismaGoc</code> để truy vấn; và trường tính sẵn thì không dùng được trong <code>select</code>',
             ),
             B(
               'A <code>result</code> extension cannot be combined with <code>select</code> at all; use <code>include</code>, and note that computed fields are also invisible to <code>$queryRaw</code>',
               'Một extension kiểu <code>result</code> không kết hợp được với <code>select</code>; hãy dùng <code>include</code>, và cũng lưu ý rằng trường tính sẵn thì <code>$queryRaw</code> không thấy',
             ),
           ],
-          correct: 2,
+          correct: 1,
           explanation: EX(
-            'Measured: with <code>needs: {}</code> the computed field really does come back as the string <code>\'undefined &lt;undefined&gt;\'</code> — no error, just a plausible-looking wrong value in your API response. <code>needs</code> is a declaration of dependencies, and it is what makes Prisma add those columns to the <code>SELECT</code> even when your <code>select</code> did not ask for them (and then remove them again from the result). Fill it in — ' + c('needs: { name: true, email: true }') + ' — and the same query returns <code>Binh &lt;b@x.com&gt;</code>, which is exactly what the measurement showed. The second half is the structural limit: <code>compute</code> runs in JavaScript after the rows arrive, so a computed field cannot be filtered, sorted or grouped by; that would need a generated column in the database. Three more limits are worth carrying: extensions cannot add a field to the database, and a per-model <code>query</code> hook does not intercept <code>$queryRaw</code> or <code>$executeRaw</code> — which is why a soft-delete extension is a safety net rather than a security boundary, and why a tenant filter written as one leaks through raw SQL, through relations reached inside an <code>include</code> on a different model, and through database-level <code>onDelete: Cascade</code>. Option 2 gets the most important mechanical fact backwards: <code>$extends</code> returns a <em>new</em> client and leaves the original untouched, which is measurable and is also why calling it without assigning the result is a silent no-op.',
-            'Đo thật: với <code>needs: {}</code> thì trường tính sẵn thật sự trở về là chuỗi <code>\'undefined &lt;undefined&gt;\'</code> — không lỗi, chỉ là một giá trị sai trông rất hợp lý nằm trong phản hồi API của bạn. <code>needs</code> là một lời khai báo phụ thuộc, và nó là thứ khiến Prisma thêm những cột đó vào câu <code>SELECT</code> ngay cả khi <code>select</code> của bạn không hỏi tới (rồi lại gỡ chúng ra khỏi kết quả). Điền nó vào — ' + c('needs: { name: true, email: true }') + ' — và cũng truy vấn ấy trả về <code>Binh &lt;b@x.com&gt;</code>, đúng như phép đo cho thấy. Nửa sau là giới hạn về cấu trúc: <code>compute</code> chạy bằng JavaScript sau khi các dòng đã về, nên một trường tính sẵn không lọc được, không sắp xếp được, không gom nhóm được; muốn thế thì cần một cột generated trong cơ sở dữ liệu. Ba giới hạn nữa đáng mang theo: extension không thêm được một trường vào cơ sở dữ liệu, và hook <code>query</code> gắn theo từng model không chặn <code>$queryRaw</code> hay <code>$executeRaw</code> — và vì thế một extension xoá mềm là một tấm lưới đỡ chứ không phải một ranh giới an ninh, và một bộ lọc theo tenant viết kiểu đó vẫn rò qua SQL thô, qua các quan hệ đi vào từ <code>include</code> trên model khác, và qua <code>onDelete: Cascade</code> ở tầng cơ sở dữ liệu. Phương án 2 hiểu ngược đúng dữ kiện cơ học quan trọng nhất: <code>$extends</code> trả về một client MỚI và để nguyên cái cũ, điều này đo được, và cũng vì thế mà gọi nó rồi không gán kết quả là một lệnh vô tác dụng trong im lặng.',
+            'Measured: with <code>needs: {}</code> the computed field really does come back as the string <code>\'undefined &lt;undefined&gt;\'</code> — no error, just a plausible-looking wrong value in your API response. <code>needs</code> is a declaration of dependencies, and it is what makes Prisma add those columns to the <code>SELECT</code> even when your <code>select</code> did not ask for them (and then remove them again from the result). Fill it in — ' + c('needs: { name: true, email: true }') + ' — and the same query returns <code>Binh &lt;b@x.com&gt;</code>, which is exactly what the measurement showed. The second half is the structural limit: <code>compute</code> runs in JavaScript after the rows arrive, so a computed field cannot be filtered, sorted or grouped by; that would need a generated column in the database. Three more limits are worth carrying: extensions cannot add a field to the database, and a per-model <code>query</code> hook does not intercept <code>$queryRaw</code> or <code>$executeRaw</code> — which is why a soft-delete extension is a safety net rather than a security boundary, and why a tenant filter written as one leaks through raw SQL, through relations reached inside an <code>include</code> on a different model, and through database-level <code>onDelete: Cascade</code>. Option 3 gets the most important mechanical fact backwards: <code>$extends</code> returns a <em>new</em> client and leaves the original untouched, which is measurable and is also why calling it without assigning the result is a silent no-op.',
+            'Đo thật: với <code>needs: {}</code> thì trường tính sẵn thật sự trở về là chuỗi <code>\'undefined &lt;undefined&gt;\'</code> — không lỗi, chỉ là một giá trị sai trông rất hợp lý nằm trong phản hồi API của bạn. <code>needs</code> là một lời khai báo phụ thuộc, và nó là thứ khiến Prisma thêm những cột đó vào câu <code>SELECT</code> ngay cả khi <code>select</code> của bạn không hỏi tới (rồi lại gỡ chúng ra khỏi kết quả). Điền nó vào — ' + c('needs: { name: true, email: true }') + ' — và cũng truy vấn ấy trả về <code>Binh &lt;b@x.com&gt;</code>, đúng như phép đo cho thấy. Nửa sau là giới hạn về cấu trúc: <code>compute</code> chạy bằng JavaScript sau khi các dòng đã về, nên một trường tính sẵn không lọc được, không sắp xếp được, không gom nhóm được; muốn thế thì cần một cột generated trong cơ sở dữ liệu. Ba giới hạn nữa đáng mang theo: extension không thêm được một trường vào cơ sở dữ liệu, và hook <code>query</code> gắn theo từng model không chặn <code>$queryRaw</code> hay <code>$executeRaw</code> — và vì thế một extension xoá mềm là một tấm lưới đỡ chứ không phải một ranh giới an ninh, và một bộ lọc theo tenant viết kiểu đó vẫn rò qua SQL thô, qua các quan hệ đi vào từ <code>include</code> trên model khác, và qua <code>onDelete: Cascade</code> ở tầng cơ sở dữ liệu. Phương án 3 hiểu ngược đúng dữ kiện cơ học quan trọng nhất: <code>$extends</code> trả về một client MỚI và để nguyên cái cũ, điều này đo được, và cũng vì thế mà gọi nó rồi không gán kết quả là một lệnh vô tác dụng trong im lặng.',
           ),
         }),
 
         /* ══════════════ Chương 9 — Hiệu năng (4 câu) ══════════════ */
-        // q35 · 9.1 · đáp án 1
+        // q35 · 9.1 · đáp án 3
         mcq({
           prompt: B(
             'One page was profiled with <code>$on(\'query\')</code>, and the statements were normalized and grouped:' +
@@ -1249,26 +1249,26 @@ export default {
               'Với câu lệnh 311 ms, vì truy vấn đơn chậm nhất luôn là nút thắt cổ chai và một chỉ mục ở đó là thay đổi rẻ nhất có thể',
             ),
             B(
-              'The 41-call row: rank by <em>total</em> time, not max — a per-row loop cannot be fixed by an index and needs batching (<code>include</code>, <code>_count</code>, or <code>in</code>)',
-              'Dòng 41 lời gọi: xếp theo tổng thời gian chứ không theo max — lỗi vòng lặp không chữa bằng chỉ mục mà cần gom (<code>include</code>, <code>_count</code>, <code>in</code>)',
+              'Nowhere yet — 812 ms total is acceptable; profile the frontend first and return to the database only if the API is more than half the page time',
+              'Chưa ở đâu cả — tổng 812 ms là chấp nhận được; hãy đo frontend trước rồi chỉ quay lại cơ sở dữ liệu nếu API chiếm quá nửa thời gian của trang',
             ),
             B(
               'With the <code>COUNT(*)</code>, because on a large table it is a full scan and therefore the most expensive line even though it reports 38 ms',
               'Với câu <code>COUNT(*)</code>, vì trên một bảng lớn nó là một lượt quét toàn bộ và do đó là dòng đắt nhất dù nó báo 38 ms',
             ),
             B(
-              'Nowhere yet — 812 ms total is acceptable; profile the frontend first and return to the database only if the API is more than half the page time',
-              'Chưa ở đâu cả — tổng 812 ms là chấp nhận được; hãy đo frontend trước rồi chỉ quay lại cơ sở dữ liệu nếu API chiếm quá nửa thời gian của trang',
+              'The 41-call row: rank by <em>total</em> time, not max — a per-row loop cannot be fixed by an index and needs batching (<code>include</code>, <code>_count</code>, or <code>in</code>)',
+              'Dòng 41 lời gọi: xếp theo tổng thời gian chứ không theo max — lỗi vòng lặp không chữa bằng chỉ mục mà cần gom (<code>include</code>, <code>_count</code>, <code>in</code>)',
             ),
           ],
-          correct: 1,
+          correct: 3,
           explanation: EX(
-            'The finding in that table is not the 812 ms; it is the number <b>41</b>. A shape that repeats once per row of a previous result is a loop across a network, and forty-one small queries do more total damage than one 311 ms query — that is why you rank by total, not by max. It is also the one line an index cannot help: the fix is to stop asking forty-one times, by batching with <code>include: { author: true }</code> (two statements), <code>_count</code> (one), or a single <code>where: { id: { in: ids } }</code> query. In the worked example, indexing the 311 ms query first dropped it to 4 ms, yet the page only fell from 812 ms to 505 ms because the 402 ms loop remained. Ranking comes before the plan. Option 3 is a real fact used for a wrong conclusion: <code>COUNT(*)</code> on a big table is a scan, but 38 ms is the smallest line here. Option 4 dodges a measurement you already have.',
-            'Phát hiện trong bảng đó không phải con số 812 ms; nó là con số <b>41</b>. Một hình dạng lặp lại một lần cho mỗi dòng của kết quả trước đó là một vòng lặp bắc qua mạng, và bốn mươi mốt truy vấn nhỏ gây tổng thiệt hại lớn hơn một truy vấn 311 ms — vì thế mới xếp hạng theo TỔNG chứ không theo max. Nó cũng là dòng duy nhất mà chỉ mục không giúp được: cách sửa là thôi hỏi bốn mươi mốt lần, bằng cách gom lại với <code>include: { author: true }</code> (hai câu lệnh), <code>_count</code> (một câu), hoặc một truy vấn <code>where: { id: { in: ids } }</code>. Trong ví dụ mẫu, đánh chỉ mục truy vấn 311 ms trước chỉ kéo trang từ 812 ms xuống 505 ms vì 402 ms của vòng lặp vẫn còn nguyên. Xếp hạng đi trước kế hoạch. Phương án 3 dùng một dữ kiện thật để rút ra kết luận sai: <code>COUNT(*)</code> trên bảng lớn đúng là quét toàn bộ, nhưng 38 ms là dòng nhỏ nhất ở đây. Phương án 4 né tránh phép đo bạn vốn đã có.',
+            'The finding in that table is not the 812 ms; it is the number <b>41</b>. A shape that repeats once per row of a previous result is a loop across a network, and forty-one small queries do more total damage than one 311 ms query — that is why you rank by total, not by max. It is also the one line an index cannot help: the fix is to stop asking forty-one times, by batching with <code>include: { author: true }</code> (two statements), <code>_count</code> (one), or a single <code>where: { id: { in: ids } }</code> query. In the worked example, indexing the 311 ms query first dropped it to 4 ms, yet the page only fell from 812 ms to 505 ms because the 402 ms loop remained. Ranking comes before the plan. Option 3 is a real fact used for a wrong conclusion: <code>COUNT(*)</code> on a big table is a scan, but 38 ms is the smallest line here. Option 2 dodges a measurement you already have.',
+            'Phát hiện trong bảng đó không phải con số 812 ms; nó là con số <b>41</b>. Một hình dạng lặp lại một lần cho mỗi dòng của kết quả trước đó là một vòng lặp bắc qua mạng, và bốn mươi mốt truy vấn nhỏ gây tổng thiệt hại lớn hơn một truy vấn 311 ms — vì thế mới xếp hạng theo TỔNG chứ không theo max. Nó cũng là dòng duy nhất mà chỉ mục không giúp được: cách sửa là thôi hỏi bốn mươi mốt lần, bằng cách gom lại với <code>include: { author: true }</code> (hai câu lệnh), <code>_count</code> (một câu), hoặc một truy vấn <code>where: { id: { in: ids } }</code>. Trong ví dụ mẫu, đánh chỉ mục truy vấn 311 ms trước chỉ kéo trang từ 812 ms xuống 505 ms vì 402 ms của vòng lặp vẫn còn nguyên. Xếp hạng đi trước kế hoạch. Phương án 3 dùng một dữ kiện thật để rút ra kết luận sai: <code>COUNT(*)</code> trên bảng lớn đúng là quét toàn bộ, nhưng 38 ms là dòng nhỏ nhất ở đây. Phương án 2 né tránh phép đo bạn vốn đã có.',
           ),
         }),
 
-        // q36 · 9.2 · đáp án 3
+        // q36 · 9.2 · đáp án 2
         mcq({
           prompt: B(
             'The same call was logged under both loading strategies:' +
@@ -1288,22 +1288,22 @@ export default {
               'Hai cái cho kết quả khác nhau: <code>join</code> làm rơi mất các dòng cha không có con vì <code>LATERAL</code> là một inner join',
             ),
             B(
-              '<code>query</code> issues one statement per parent row, which is why the second line has an <code>IN</code> list',
-              '<code>query</code> phát ra một câu lệnh cho MỖI dòng cha, và vì thế dòng thứ hai mới có danh sách <code>IN</code>',
-            ),
-            B(
               '<code>query</code> batches with <code>IN</code> and stitches in the engine; <code>join</code> uses <code>LATERAL</code> + <code>JSONB_AGG</code>, which can shift heavy JSON work onto PostgreSQL',
               '<code>query</code> gom bằng <code>IN</code> và ghép trong engine; <code>join</code> dùng <code>LATERAL</code> + <code>JSONB_AGG</code>, có thể dồn tải xử lý JSON nặng sang PostgreSQL',
             ),
+            B(
+              '<code>query</code> issues one statement per parent row, which is why the second line has an <code>IN</code> list',
+              '<code>query</code> phát ra một câu lệnh cho MỖI dòng cha, và vì thế dòng thứ hai mới có danh sách <code>IN</code>',
+            ),
           ],
-          correct: 3,
+          correct: 2,
           explanation: EX(
-            'Both transcripts are real. The <code>query</code> strategy sends one statement per relation <em>level</em>, not per row — the <code>IN ($1,$2)</code> is batching (built-in dataloader behavior), so Prisma does not produce classic N+1 queries on <code>include</code>. The <code>join</code> strategy collapses the levels into one <code>LEFT JOIN LATERAL</code> with <code>JSONB_AGG</code>, returning one row per parent with its children aggregated into a JSON array. That saves a round trip and often wins on small or narrow results, yet it is not universally better: executing a correlated <code>LATERAL</code> subquery and serializing large or deeply nested child trees with <code>JSONB_AGG</code> shifts CPU and memory load onto the PostgreSQL server, where two flat indexed <code>SELECT</code>s stitched in the engine can be faster and gentler on the database. That is why <code>relationLoadStrategy</code> is a per-query choice to measure rather than a blind global setting (option 1). Option 2 is wrong — <code>LEFT JOIN LATERAL … ON true</code> with <code>COALESCE</code> keeps childless parents with an empty array. Option 3 misreads the <code>IN</code> list, which proves batching happened.',
-            'Cả hai đoạn log đều là thật. Chiến lược <code>query</code> gửi một câu lệnh cho mỗi TẦNG quan hệ chứ không phải cho mỗi dòng — danh sách <code>IN ($1,$2)</code> chính là phép gom lô (mẫu dataloader dựng sẵn), nên <code>include</code> không tự gây N+1 kinh điển. Chiến lược <code>join</code> gộp các tầng thành một câu <code>LEFT JOIN LATERAL</code> kèm <code>JSONB_AGG</code>, trả về đúng một dòng cho mỗi cha với các dòng con được gom thành mảng JSON. Cách này bớt một lượt đi-về mạng và thường thắng với kết quả gọn, nhưng không phải lúc nào cũng tốt hơn: chạy truy vấn con <code>LATERAL</code> tương quan và tuần tự hoá cây dữ liệu con lớn hoặc lồng sâu bằng <code>JSONB_AGG</code> sẽ dồn tải CPU và bộ nhớ lên máy chủ PostgreSQL, nơi mà hai câu <code>SELECT</code> phẳng có chỉ mục rồi ghép trong engine lại có thể nhanh và nhẹ cho DB hơn. Vì thế <code>relationLoadStrategy</code> là lựa chọn đo theo từng truy vấn chứ không nên bật mù quáng cho mọi truy vấn (phương án 1). Phương án 2 sai — <code>LEFT JOIN LATERAL … ON true</code> kèm <code>COALESCE</code> vẫn giữ cha không có con với mảng rỗng. Phương án 3 hiểu ngược danh sách <code>IN</code> vốn là bằng chứng của phép gom lô.',
+            'Both transcripts are real. The <code>query</code> strategy sends one statement per relation <em>level</em>, not per row — the <code>IN ($1,$2)</code> is batching (built-in dataloader behavior), so Prisma does not produce classic N+1 queries on <code>include</code>. The <code>join</code> strategy collapses the levels into one <code>LEFT JOIN LATERAL</code> with <code>JSONB_AGG</code>, returning one row per parent with its children aggregated into a JSON array. That saves a round trip and often wins on small or narrow results, yet it is not universally better: executing a correlated <code>LATERAL</code> subquery and serializing large or deeply nested child trees with <code>JSONB_AGG</code> shifts CPU and memory load onto the PostgreSQL server, where two flat indexed <code>SELECT</code>s stitched in the engine can be faster and gentler on the database. That is why <code>relationLoadStrategy</code> is a per-query choice to measure rather than a blind global setting (option 1). Option 2 is wrong — <code>LEFT JOIN LATERAL … ON true</code> with <code>COALESCE</code> keeps childless parents with an empty array. Option 4 misreads the <code>IN</code> list, which proves batching happened.',
+            'Cả hai đoạn log đều là thật. Chiến lược <code>query</code> gửi một câu lệnh cho mỗi TẦNG quan hệ chứ không phải cho mỗi dòng — danh sách <code>IN ($1,$2)</code> chính là phép gom lô (mẫu dataloader dựng sẵn), nên <code>include</code> không tự gây N+1 kinh điển. Chiến lược <code>join</code> gộp các tầng thành một câu <code>LEFT JOIN LATERAL</code> kèm <code>JSONB_AGG</code>, trả về đúng một dòng cho mỗi cha với các dòng con được gom thành mảng JSON. Cách này bớt một lượt đi-về mạng và thường thắng với kết quả gọn, nhưng không phải lúc nào cũng tốt hơn: chạy truy vấn con <code>LATERAL</code> tương quan và tuần tự hoá cây dữ liệu con lớn hoặc lồng sâu bằng <code>JSONB_AGG</code> sẽ dồn tải CPU và bộ nhớ lên máy chủ PostgreSQL, nơi mà hai câu <code>SELECT</code> phẳng có chỉ mục rồi ghép trong engine lại có thể nhanh và nhẹ cho DB hơn. Vì thế <code>relationLoadStrategy</code> là lựa chọn đo theo từng truy vấn chứ không nên bật mù quáng cho mọi truy vấn (phương án 1). Phương án 2 sai — <code>LEFT JOIN LATERAL … ON true</code> kèm <code>COALESCE</code> vẫn giữ cha không có con với mảng rỗng. Phương án 4 hiểu ngược danh sách <code>IN</code> vốn là bằng chứng của phép gom lô.',
           ),
         }),
 
-        // q37 · 9.3 + 2.3 · đáp án 0
+        // q37 · 9.3 + 2.3 · đáp án 1
         mcq({
           prompt: B(
             'A schema declares ' + c('@id') + ' on <code>id</code>, ' + c('@unique') + ' on <code>email</code>, and a required relation ' + c('author User @relation(fields: [authorId], references: [id])') + '. Which indexes exist in PostgreSQL after the migration, and what follows?',
@@ -1311,12 +1311,12 @@ export default {
           ),
           options: [
             B(
-              'Only <code>@id</code> and <code>@unique</code> get indexes; <code>authorId</code> needs an explicit <code>@@index([authorId])</code> for joins and parent deletes',
-              'Chỉ <code>@id</code> và <code>@unique</code> có chỉ mục; <code>authorId</code> cần <code>@@index([authorId])</code> tường minh cho truy vấn lọc và xoá cha',
-            ),
-            B(
               'All three are indexed: PostgreSQL creates an index for every foreign key constraint so the constraint can be checked efficiently',
               'Cả ba đều có chỉ mục: PostgreSQL tạo một chỉ mục cho mỗi ràng buộc khoá ngoại để kiểm ràng buộc cho hiệu quả',
+            ),
+            B(
+              'Only <code>@id</code> and <code>@unique</code> get indexes; <code>authorId</code> needs an explicit <code>@@index([authorId])</code> for joins and parent deletes',
+              'Chỉ <code>@id</code> và <code>@unique</code> có chỉ mục; <code>authorId</code> cần <code>@@index([authorId])</code> tường minh cho truy vấn lọc và xoá cha',
             ),
             B(
               'All three are indexed: Prisma adds <code>@@index</code> for relation scalars automatically when it generates the migration',
@@ -1327,7 +1327,7 @@ export default {
               'Chỉ có khoá chính là chỉ mục; <code>@unique</code> là một ràng buộc được kiểm bằng trigger nên cũng cần thêm <code>@@index([email])</code>',
             ),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'PostgreSQL indexes the primary key and every unique constraint automatically — a <code>@unique</code> is backed by a real B-tree, so adding <code>@@index([email])</code> as well is duplicated work and wasted disk, which is what option 4 gets wrong. What neither PostgreSQL nor Prisma does is index the <em>referencing</em> side of a foreign key. This is the single most repeated claim in the course, appearing in three separate chapters, and it is the most common reason a Prisma application that felt fine at ten thousand rows gets slow at a hundred thousand. The cost shows up in two places, and people usually only expect the first: every query that filters or joins by <code>authorId</code> scans, and every <em>delete</em> of a parent row scans the child table too, because the constraint check has to prove no children remain. The measured contrast in the course is stark — the same query at 184 ms without and 0.118 ms with the right composite index. This is also the one exception to the rule "add indexes when a query is measured, not when a model is written": a relation scalar is predictable enough to index up front. Two related facts worth carrying: <code>relationMode = "prisma"</code> removes the constraints entirely, so the database stops auto-indexing anything on that side and every relation scalar needs an explicit index; and you can find the missing ones with a query over <code>pg_constraint</code> joined against <code>pg_index</code>.',
             'PostgreSQL tự đánh chỉ mục cho khoá chính và mọi ràng buộc duy nhất — một <code>@unique</code> được chống lưng bởi một B-tree thật, nên thêm cả <code>@@index([email])</code> là làm trùng việc và phí đĩa, đó là chỗ phương án 4 sai. Thứ mà cả PostgreSQL lẫn Prisma đều KHÔNG làm là đánh chỉ mục cho phía THAM CHIẾU của một khoá ngoại. Đây là khẳng định được lặp lại nhiều nhất trong cả khoá học, xuất hiện ở ba chương khác nhau, và nó là lý do phổ biến nhất khiến một ứng dụng Prisma thấy ổn ở mười nghìn dòng lại chậm đi ở một trăm nghìn. Cái giá lộ ra ở hai chỗ, mà người ta thường chỉ lường trước chỗ đầu: mọi truy vấn lọc hay nối theo <code>authorId</code> đều phải quét, và mọi phép XOÁ một dòng cha cũng quét luôn bảng con, vì phép kiểm ràng buộc phải chứng minh không còn dòng con nào. Phép đo tương phản trong giáo trình rất gắt — cùng một truy vấn, 184 ms khi không có và 0,118 ms khi có đúng chỉ mục ghép. Đây cũng là ngoại lệ duy nhất của quy tắc "thêm chỉ mục khi đã đo một truy vấn, không phải khi vừa viết một model": một trường vô hướng quan hệ thì đủ dự đoán được để đánh chỉ mục ngay từ đầu. Hai dữ kiện liên quan đáng mang theo: <code>relationMode = "prisma"</code> gỡ bỏ hoàn toàn các ràng buộc, nên cơ sở dữ liệu thôi tự đánh chỉ mục bất cứ thứ gì ở phía đó và mọi trường vô hướng quan hệ đều cần một chỉ mục tường minh; và bạn tìm ra những cái còn thiếu bằng một truy vấn trên <code>pg_constraint</code> nối với <code>pg_index</code>.',
@@ -1366,7 +1366,7 @@ export default {
         }),
 
         /* ══════════ Chương 10 — Cửa thoát hiểm: SQL thô (4 câu) ══════════ */
-        // q39 · 10.1 · đáp án 1
+        // q39 · 10.1 · đáp án 3
         mcq({
           prompt: B(
             'Two versions of the same lookup were run against a table of 3 posts, with the request parameter set to ' + c("x' OR 1=1 --") + ':' +
@@ -1382,26 +1382,26 @@ export default {
               '<code>$queryRaw</code> thoát các ký tự nháy trước khi dựng câu lệnh, còn <code>$queryRawUnsafe</code> bỏ qua bước thoát ấy',
             ),
             B(
-              'The tagged template sends the value as a bind parameter, while the string version concatenates it into SQL syntax so <code>OR 1=1 --</code> runs',
-              'Dạng tagged template gửi giá trị qua tham số ràng buộc, còn bản nối chuỗi ghép thẳng vào cú pháp SQL khiến <code>OR 1=1 --</code> được thực thi',
+              '<code>$queryRawUnsafe</code> is safe as long as you pass values as extra arguments, so the difference here is only that the developer used the wrong overload for a literal',
+              '<code>$queryRawUnsafe</code> vẫn an toàn miễn là bạn truyền giá trị bằng các tham số phụ, nên khác biệt ở đây chỉ là lập trình viên dùng sai nạp chồng cho một hằng',
             ),
             B(
               'Both are safe; the difference in the result comes from <code>count(*)::int</code>, which returns 0 when a bind parameter cannot be coerced',
               'Cả hai đều an toàn; khác biệt ở kết quả đến từ <code>count(*)::int</code>, vốn trả về 0 khi một tham số ràng buộc không ép kiểu được',
             ),
             B(
-              '<code>$queryRawUnsafe</code> is safe as long as you pass values as extra arguments, so the difference here is only that the developer used the wrong overload for a literal',
-              '<code>$queryRawUnsafe</code> vẫn an toàn miễn là bạn truyền giá trị bằng các tham số phụ, nên khác biệt ở đây chỉ là lập trình viên dùng sai nạp chồng cho một hằng',
+              'The tagged template sends the value as a bind parameter, while the string version concatenates it into SQL syntax so <code>OR 1=1 --</code> runs',
+              'Dạng tagged template gửi giá trị qua tham số ràng buộc, còn bản nối chuỗi ghép thẳng vào cú pháp SQL khiến <code>OR 1=1 --</code> được thực thi',
             ),
           ],
-          correct: 1,
+          correct: 3,
           explanation: EX(
-            'The difference is a pair of parentheses and it is the whole security boundary. In the tagged-template form there is no parenthesis after <code>$queryRaw</code>, which means you <em>cannot</em> build the string first even by accident: Prisma receives the fragments and the values separately and sends <code>WHERE title = $1</code> with the value beside it. That is not a stronger escaping scheme, it is a categorical difference — the value never becomes syntax, so no user\'s email is ever "the literal string <code>x\' OR 1=1 --</code>" and the honest answer is zero rows. The unsafe form takes a finished string, and the measured result is the whole table. Read the injected statement: the quote closes the literal, <code>OR 1=1</code> makes the filter useless, and <code>--</code> comments out the trailing quote so the syntax stays valid and nothing appears in the error log. Option 4 is half true and dangerous: <code>$queryRawUnsafe</code> does accept positional parameters, and its one genuinely necessary use is DDL where a table name is a variable — but the failure mode here was a developer interpolating, which the safe form makes impossible. A practical enforcement the course recommends: grep the repository for <code>RawUnsafe</code> in CI and fail the build outside an allow-listed file.',
-            'Khác biệt nằm ở một cặp dấu ngoặc và nó chính là toàn bộ ranh giới an ninh. Ở dạng tagged template, không có dấu ngoặc nào sau <code>$queryRaw</code>, nghĩa là bạn KHÔNG THỂ dựng chuỗi trước dù có vô tình: Prisma nhận các mảnh và các giá trị tách rời nhau rồi gửi đi <code>WHERE title = $1</code> với giá trị nằm bên cạnh. Đó không phải một cơ chế thoát ký tự mạnh hơn, đó là một khác biệt về PHẠM TRÙ — giá trị không bao giờ trở thành cú pháp, nên chẳng có email nào của người dùng lại đúng bằng "chuỗi <code>x\' OR 1=1 --</code>" và câu trả lời trung thực là không dòng nào. Dạng unsafe nhận vào một chuỗi đã hoàn chỉnh, và kết quả đo được là cả bảng. Hãy đọc câu lệnh bị tiêm: dấu nháy đóng chuỗi lại, <code>OR 1=1</code> làm điều kiện lọc vô dụng, và <code>--</code> bình luận nốt dấu nháy còn thừa nên cú pháp vẫn hợp lệ và không có gì hiện lên trong log lỗi. Phương án 4 đúng một nửa và nguy hiểm: <code>$queryRawUnsafe</code> đúng là nhận tham số theo vị trí, và công dụng thật sự cần thiết duy nhất của nó là DDL khi tên bảng là một biến — nhưng chế độ hỏng ở đây là một lập trình viên đi nội suy chuỗi, thứ mà dạng an toàn làm cho bất khả. Một cách cưỡng chế thực dụng mà giáo trình khuyên: grep cả kho mã tìm <code>RawUnsafe</code> trong CI và làm đỏ bản dựng nếu nó nằm ngoài một danh sách file được phép.',
+            'The difference is a pair of parentheses and it is the whole security boundary. In the tagged-template form there is no parenthesis after <code>$queryRaw</code>, which means you <em>cannot</em> build the string first even by accident: Prisma receives the fragments and the values separately and sends <code>WHERE title = $1</code> with the value beside it. That is not a stronger escaping scheme, it is a categorical difference — the value never becomes syntax, so no user\'s email is ever "the literal string <code>x\' OR 1=1 --</code>" and the honest answer is zero rows. The unsafe form takes a finished string, and the measured result is the whole table. Read the injected statement: the quote closes the literal, <code>OR 1=1</code> makes the filter useless, and <code>--</code> comments out the trailing quote so the syntax stays valid and nothing appears in the error log. Option 2 is half true and dangerous: <code>$queryRawUnsafe</code> does accept positional parameters, and its one genuinely necessary use is DDL where a table name is a variable — but the failure mode here was a developer interpolating, which the safe form makes impossible. A practical enforcement the course recommends: grep the repository for <code>RawUnsafe</code> in CI and fail the build outside an allow-listed file.',
+            'Khác biệt nằm ở một cặp dấu ngoặc và nó chính là toàn bộ ranh giới an ninh. Ở dạng tagged template, không có dấu ngoặc nào sau <code>$queryRaw</code>, nghĩa là bạn KHÔNG THỂ dựng chuỗi trước dù có vô tình: Prisma nhận các mảnh và các giá trị tách rời nhau rồi gửi đi <code>WHERE title = $1</code> với giá trị nằm bên cạnh. Đó không phải một cơ chế thoát ký tự mạnh hơn, đó là một khác biệt về PHẠM TRÙ — giá trị không bao giờ trở thành cú pháp, nên chẳng có email nào của người dùng lại đúng bằng "chuỗi <code>x\' OR 1=1 --</code>" và câu trả lời trung thực là không dòng nào. Dạng unsafe nhận vào một chuỗi đã hoàn chỉnh, và kết quả đo được là cả bảng. Hãy đọc câu lệnh bị tiêm: dấu nháy đóng chuỗi lại, <code>OR 1=1</code> làm điều kiện lọc vô dụng, và <code>--</code> bình luận nốt dấu nháy còn thừa nên cú pháp vẫn hợp lệ và không có gì hiện lên trong log lỗi. Phương án 2 đúng một nửa và nguy hiểm: <code>$queryRawUnsafe</code> đúng là nhận tham số theo vị trí, và công dụng thật sự cần thiết duy nhất của nó là DDL khi tên bảng là một biến — nhưng chế độ hỏng ở đây là một lập trình viên đi nội suy chuỗi, thứ mà dạng an toàn làm cho bất khả. Một cách cưỡng chế thực dụng mà giáo trình khuyên: grep cả kho mã tìm <code>RawUnsafe</code> trong CI và làm đỏ bản dựng nếu nó nằm ngoài một danh sách file được phép.',
           ),
         }),
 
-        // q40 · 10.1 · đáp án 3
+        // q40 · 10.1 · đáp án 0
         mcq({
           prompt: B(
             'A listing must sort by a column the user chooses. A developer writes it inside the <em>safe</em> tagged template:' +
@@ -1413,8 +1413,8 @@ export default {
           ),
           options: [
             B(
-              'The template rejected the identifier and fell back to the primary key, which is why the order looks arbitrary',
-              'Template đã từ chối định danh đó và lùi về khoá chính, nên thứ tự trông tuỳ tiện',
+              'Identifiers cannot be bound as parameters: <code>ORDER BY $1</code> sorts by a constant string — whitelist and use <code>Prisma.raw</code>',
+              'Không thể tham số hoá định danh: <code>ORDER BY $1</code> sắp theo một chuỗi hằng — cần danh sách trắng cộng <code>Prisma.raw</code>',
             ),
             B(
               'The column name needs double quotes: ' + c('ORDER BY "${cot}" DESC') + ' makes it a valid identifier and the sort works',
@@ -1425,14 +1425,14 @@ export default {
               'Tagged template hoàn toàn không nội suy được vào <code>ORDER BY</code>; Prisma ném lỗi lúc chạy và các dòng kia đến từ một kế hoạch đã cache',
             ),
             B(
-              'Identifiers cannot be bound as parameters: <code>ORDER BY $1</code> sorts by a constant string — whitelist and use <code>Prisma.raw</code>',
-              'Không thể tham số hoá định danh: <code>ORDER BY $1</code> sắp theo một chuỗi hằng — cần danh sách trắng cộng <code>Prisma.raw</code>',
+              'The template rejected the identifier and fell back to the primary key, which is why the order looks arbitrary',
+              'Template đã từ chối định danh đó và lùi về khoá chính, nên thứ tự trông tuỳ tiện',
             ),
           ],
-          correct: 3,
+          correct: 0,
           explanation: EX(
-            'A bind parameter is a <em>value</em>. Table names, column names, <code>ASC</code>/<code>DESC</code> and keywords are SQL text, and there is no protocol-level way to send them as data. So <code>ORDER BY ${cot}</code> compiles to <code>ORDER BY $1</code>, PostgreSQL is handed the constant string <code>"views"</code> to sort by, every row sorts equally, and the result comes back in whatever order the plan produced — no error, wrong answer, which is the worst combination. The correct shape keeps the value/identifier distinction visible: map the user\'s input through a whitelist you wrote (' + c("const cot = ({ moi: 'createdAt', xem: 'views' })[req.query.sort] ?? 'createdAt'") + ') and then, and only then, interpolate it with <code>Prisma.raw(cot)</code>, which is the one place inside the safe API where user input must never reach. The same rule governs <code>Prisma.join(list, \' AND \')</code>: the values are parameters, the separator is SQL text you wrote. Option 2 is a trap for a real fact — PostgreSQL does fold unquoted identifiers to lower case, so quoting matters when you write identifiers by hand — but quoting a bind placeholder does not turn it into one. Options 1 and 3 invent errors; the absence of an error is exactly what makes this bug survive.',
-            'Một tham số ràng buộc là một GIÁ TRỊ. Tên bảng, tên cột, <code>ASC</code>/<code>DESC</code> và các từ khoá đều là CHỮ của SQL, và không có cách nào ở tầng giao thức để gửi chúng đi dưới dạng dữ liệu. Nên <code>ORDER BY ${cot}</code> biên dịch thành <code>ORDER BY $1</code>, PostgreSQL được đưa cho chuỗi hằng <code>"views"</code> để sắp theo, mọi dòng sắp ngang nhau, và kết quả trở về theo bất kỳ thứ tự nào mà kế hoạch sinh ra — không lỗi, sai kết quả, tổ hợp tệ nhất có thể. Hình dạng đúng giữ cho ranh giới giá trị/định danh luôn nhìn thấy được: ánh xạ đầu vào của người dùng qua một danh sách trắng do bạn viết (' + c("const cot = ({ moi: 'createdAt', xem: 'views' })[req.query.sort] ?? 'createdAt'") + ') rồi mới, và chỉ khi đó mới, nội suy nó bằng <code>Prisma.raw(cot)</code>, vốn là chỗ duy nhất bên trong API an toàn mà đầu vào người dùng không bao giờ được phép chạm tới. Cũng quy tắc ấy chi phối <code>Prisma.join(list, \' AND \')</code>: các giá trị là tham số, còn dải phân cách là chữ SQL do bạn viết. Phương án 2 là cái bẫy dựng trên một dữ kiện có thật — PostgreSQL đúng là hạ định danh không nháy về chữ thường, nên việc đặt nháy có ý nghĩa khi bạn tự viết định danh — nhưng đặt nháy quanh một chỗ giữ chỗ tham số thì không biến nó thành định danh. Phương án 1 và 3 bịa ra lỗi; chính SỰ VẮNG MẶT của lỗi mới là thứ khiến con bọ này sống dai.',
+            'A bind parameter is a <em>value</em>. Table names, column names, <code>ASC</code>/<code>DESC</code> and keywords are SQL text, and there is no protocol-level way to send them as data. So <code>ORDER BY ${cot}</code> compiles to <code>ORDER BY $1</code>, PostgreSQL is handed the constant string <code>"views"</code> to sort by, every row sorts equally, and the result comes back in whatever order the plan produced — no error, wrong answer, which is the worst combination. The correct shape keeps the value/identifier distinction visible: map the user\'s input through a whitelist you wrote (' + c("const cot = ({ moi: 'createdAt', xem: 'views' })[req.query.sort] ?? 'createdAt'") + ') and then, and only then, interpolate it with <code>Prisma.raw(cot)</code>, which is the one place inside the safe API where user input must never reach. The same rule governs <code>Prisma.join(list, \' AND \')</code>: the values are parameters, the separator is SQL text you wrote. Option 2 is a trap for a real fact — PostgreSQL does fold unquoted identifiers to lower case, so quoting matters when you write identifiers by hand — but quoting a bind placeholder does not turn it into one. Options 4 and 3 invent errors; the absence of an error is exactly what makes this bug survive.',
+            'Một tham số ràng buộc là một GIÁ TRỊ. Tên bảng, tên cột, <code>ASC</code>/<code>DESC</code> và các từ khoá đều là CHỮ của SQL, và không có cách nào ở tầng giao thức để gửi chúng đi dưới dạng dữ liệu. Nên <code>ORDER BY ${cot}</code> biên dịch thành <code>ORDER BY $1</code>, PostgreSQL được đưa cho chuỗi hằng <code>"views"</code> để sắp theo, mọi dòng sắp ngang nhau, và kết quả trở về theo bất kỳ thứ tự nào mà kế hoạch sinh ra — không lỗi, sai kết quả, tổ hợp tệ nhất có thể. Hình dạng đúng giữ cho ranh giới giá trị/định danh luôn nhìn thấy được: ánh xạ đầu vào của người dùng qua một danh sách trắng do bạn viết (' + c("const cot = ({ moi: 'createdAt', xem: 'views' })[req.query.sort] ?? 'createdAt'") + ') rồi mới, và chỉ khi đó mới, nội suy nó bằng <code>Prisma.raw(cot)</code>, vốn là chỗ duy nhất bên trong API an toàn mà đầu vào người dùng không bao giờ được phép chạm tới. Cũng quy tắc ấy chi phối <code>Prisma.join(list, \' AND \')</code>: các giá trị là tham số, còn dải phân cách là chữ SQL do bạn viết. Phương án 2 là cái bẫy dựng trên một dữ kiện có thật — PostgreSQL đúng là hạ định danh không nháy về chữ thường, nên việc đặt nháy có ý nghĩa khi bạn tự viết định danh — nhưng đặt nháy quanh một chỗ giữ chỗ tham số thì không biến nó thành định danh. Phương án 4 và 3 bịa ra lỗi; chính SỰ VẮNG MẶT của lỗi mới là thứ khiến con bọ này sống dai.',
           ),
         }),
 
@@ -1467,7 +1467,7 @@ export default {
           ),
         }),
 
-        // q42 · 10.5 + 4.5 · đáp án 2
+        // q42 · 10.5 + 4.5 · đáp án 3
         mcq({
           prompt: B(
             'A soft-delete <code>query</code> extension rewrites <code>delete</code> into an update and adds <code>deletedAt: null</code> to <code>findMany</code>, <code>findFirst</code>, <code>findUnique</code>, <code>count</code> and <code>aggregate</code> on <code>post</code>. Which of these still returns or removes soft-deleted posts?',
@@ -1483,18 +1483,18 @@ export default {
               'Chỉ có <code>groupBy</code>, <code>findMany</code> trên một quan hệ đã lọc và <code>upsert</code> là thiếu trong danh sách; thêm ba thao tác đó vào cùng cái mảng là extension trở nên đầy đủ và không cần đổi gì thêm',
             ),
             B(
-              '<code>$queryRaw</code> (not caught by a <code>post</code> hook), ' + c('user.findMany({ include: { posts: true } })') + ', unhooked ops like <code>deleteMany</code>, and DB-level <code>onDelete: Cascade</code>',
-              '<code>$queryRaw</code> (hook theo model <code>post</code> không chặn), ' + c('user.findMany({ include: { posts: true } })') + ', các lệnh chưa bọc như <code>deleteMany</code>, và <code>onDelete: Cascade</code> ở DB',
-            ),
-            B(
               'Only calls made through a client that was extended twice, because query components run inside-out and the outer one wins',
               'Chỉ những lời gọi đi qua một client đã được mở rộng hai lần, vì các thành phần query chạy từ trong ra và cái ngoài cùng thắng',
             ),
+            B(
+              '<code>$queryRaw</code> (not caught by a <code>post</code> hook), ' + c('user.findMany({ include: { posts: true } })') + ', unhooked ops like <code>deleteMany</code>, and DB-level <code>onDelete: Cascade</code>',
+              '<code>$queryRaw</code> (hook theo model <code>post</code> không chặn), ' + c('user.findMany({ include: { posts: true } })') + ', các lệnh chưa bọc như <code>deleteMany</code>, và <code>onDelete: Cascade</code> ở DB',
+            ),
           ],
-          correct: 2,
+          correct: 3,
           explanation: EX(
-            'Several paths bypass this extension. <b>Raw queries</b> bypass a per-model <code>post</code> hook (even though a top-level <code>query.$queryRaw</code> or <code>$allOperations</code> hook can observe raw calls, it cannot reliably rewrite arbitrary SQL to add <code>AND "deletedAt" IS NULL</code>). <b>Rows reached through a relation</b> bypass per-model hooks: ' + c('user.findMany({ include: { posts: true } })') + ' is a <code>findMany</code> on <code>User</code>, so <code>post</code> hooks never run and soft-deleted posts come back unless filtered in the <code>include</code>. <b>Unhooked operations</b> such as <code>deleteMany</code>, <code>updateMany</code>, <code>groupBy</code>, and <code>*OrThrow</code> also slip past the listed hooks. <b>Database cascades</b> (<code>onDelete: Cascade</code>) run inside PostgreSQL and hard-delete posts when their parent user is deleted, bypassing Prisma Client completely. Also remember unique constraints still count soft-deleted rows unless you use a hand-written partial unique index. Option 4 describes stacking order (actually outside-in, not inside-out), which is not what causes these leaks.',
-            'Nhiều đường đi vẫn lọt qua extension này. <b>Truy vấn thô</b> lọt qua hook theo model <code>post</code> (dù hook tầng gốc <code>query.$queryRaw</code> hay <code>$allOperations</code> có thể chặn để quan sát, nó không thể phân tích mọi câu SQL tuỳ ý để tự chèn <code>AND "deletedAt" IS NULL</code>). <b>Dòng đi qua quan hệ</b> lọt qua hook theo model: ' + c('user.findMany({ include: { posts: true } })') + ' là <code>findMany</code> trên <code>User</code> nên hook của <code>post</code> không chạy và vẫn trả bài đã xoá trừ khi tự lọc trong <code>include</code>. <b>Các thao tác chưa liệt kê</b> như <code>deleteMany</code>, <code>updateMany</code>, <code>groupBy</code> và <code>*OrThrow</code> cũng lọt qua. <b>Cascade ở DB</b> (<code>onDelete: Cascade</code>) chạy thẳng trong PostgreSQL và xoá cứng bài viết khi xoá người dùng, vượt qua toàn bộ Prisma Client. Ngoài ra ràng buộc duy nhất vẫn tính cả dòng đã xoá mềm trừ khi bạn viết tay chỉ mục duy nhất một phần. Phương án 4 nói về thứ tự xếp chồng (thực tế là từ ngoài vào chứ không phải từ trong ra), không phải nguyên nhân các lỗ hổng này.',
+            'Several paths bypass this extension. <b>Raw queries</b> bypass a per-model <code>post</code> hook (even though a top-level <code>query.$queryRaw</code> or <code>$allOperations</code> hook can observe raw calls, it cannot reliably rewrite arbitrary SQL to add <code>AND "deletedAt" IS NULL</code>). <b>Rows reached through a relation</b> bypass per-model hooks: ' + c('user.findMany({ include: { posts: true } })') + ' is a <code>findMany</code> on <code>User</code>, so <code>post</code> hooks never run and soft-deleted posts come back unless filtered in the <code>include</code>. <b>Unhooked operations</b> such as <code>deleteMany</code>, <code>updateMany</code>, <code>groupBy</code>, and <code>*OrThrow</code> also slip past the listed hooks. <b>Database cascades</b> (<code>onDelete: Cascade</code>) run inside PostgreSQL and hard-delete posts when their parent user is deleted, bypassing Prisma Client completely. Also remember unique constraints still count soft-deleted rows unless you use a hand-written partial unique index. Option 3 describes stacking order (actually outside-in, not inside-out), which is not what causes these leaks.',
+            'Nhiều đường đi vẫn lọt qua extension này. <b>Truy vấn thô</b> lọt qua hook theo model <code>post</code> (dù hook tầng gốc <code>query.$queryRaw</code> hay <code>$allOperations</code> có thể chặn để quan sát, nó không thể phân tích mọi câu SQL tuỳ ý để tự chèn <code>AND "deletedAt" IS NULL</code>). <b>Dòng đi qua quan hệ</b> lọt qua hook theo model: ' + c('user.findMany({ include: { posts: true } })') + ' là <code>findMany</code> trên <code>User</code> nên hook của <code>post</code> không chạy và vẫn trả bài đã xoá trừ khi tự lọc trong <code>include</code>. <b>Các thao tác chưa liệt kê</b> như <code>deleteMany</code>, <code>updateMany</code>, <code>groupBy</code> và <code>*OrThrow</code> cũng lọt qua. <b>Cascade ở DB</b> (<code>onDelete: Cascade</code>) chạy thẳng trong PostgreSQL và xoá cứng bài viết khi xoá người dùng, vượt qua toàn bộ Prisma Client. Ngoài ra ràng buộc duy nhất vẫn tính cả dòng đã xoá mềm trừ khi bạn viết tay chỉ mục duy nhất một phần. Phương án 3 nói về thứ tự xếp chồng (thực tế là từ ngoài vào chứ không phải từ trong ra), không phải nguyên nhân các lỗ hổng này.',
           ),
         }),
 
@@ -1534,7 +1534,7 @@ export default {
           ),
         }),
 
-        // q44 · 11.2 · đáp án 3
+        // q44 · 11.2 · đáp án 0
         mcq({
           prompt: B(
             'A project whose <code>package.json</code> has ' + c('"postinstall": "prisma generate"') + ' uses a Dockerfile that runs <code>COPY package*.json ./</code>, then <code>RUN npm ci</code>, then <code>COPY . .</code>, then <code>RUN npm run build</code>. The build fails:' +
@@ -1546,8 +1546,8 @@ export default {
           ),
           options: [
             B(
-              'The schema must be generated before it is copied; add <code>RUN npx prisma generate</code> before <code>COPY package*.json ./</code>',
-              'Lược đồ phải được sinh ra trước khi được chép vào; hãy thêm <code>RUN npx prisma generate</code> trước <code>COPY package*.json ./</code>',
+              '<code>npm ci</code> triggers <code>postinstall</code> before <code>COPY . .</code> arrives; copy <code>prisma/</code> before <code>npm ci</code> (also better for caching)',
+              '<code>npm ci</code> chạy <code>postinstall</code> trước khi có <code>COPY . .</code>; hãy chép <code>prisma/</code> trước <code>npm ci</code> để vừa chạy được vừa giữ cache',
             ),
             B(
               '<code>npm ci</code> cannot see the schema because the build context excluded it; remove <code>prisma/</code> from <code>.gitignore</code>',
@@ -1558,18 +1558,18 @@ export default {
               'Lược đồ chỉ cần lúc chạy; hãy đặt <code>PRISMA_SKIP_POSTINSTALL_GENERATE=1</code> rồi generate trong entrypoint',
             ),
             B(
-              '<code>npm ci</code> triggers <code>postinstall</code> before <code>COPY . .</code> arrives; copy <code>prisma/</code> before <code>npm ci</code> (also better for caching)',
-              '<code>npm ci</code> chạy <code>postinstall</code> trước khi có <code>COPY . .</code>; hãy chép <code>prisma/</code> trước <code>npm ci</code> để vừa chạy được vừa giữ cache',
+              'The schema must be generated before it is copied; add <code>RUN npx prisma generate</code> before <code>COPY package*.json ./</code>',
+              'Lược đồ phải được sinh ra trước khi được chép vào; hãy thêm <code>RUN npx prisma generate</code> trước <code>COPY package*.json ./</code>',
             ),
           ],
-          correct: 3,
+          correct: 0,
           explanation: EX(
             'The <code>postinstall</code> script in <code>package.json</code> runs during <code>npm ci</code>, which in this Dockerfile is two lines before <code>COPY . .</code> brings <code>prisma/schema.prisma</code> into the image. Moving one line fixes it: put <code>COPY prisma ./prisma</code> before <code>RUN npm ci</code>. It is also good for Docker layer caching — the schema changes far less often than application code, so copying it into the dependency layer keeps rebuilds fast. Two related rules belong with it: generate on the same base image the runtime uses (or declare matching <code>binaryTargets</code>), and prune <em>after</em> generate — <code>npm prune --omit=dev</code> removes dev packages while leaving generated output in <code>node_modules/.prisma</code> (and on npm 10 with Prisma 6.19.3 it kept <code>prisma</code> because <code>@prisma/client</code> lists it as an optional peer; check with <code>npm explain prisma</code>). Option 3 inverts the model: generating in an entrypoint slows every container start and forces the CLI into the runtime image. Option 2 confuses <code>.gitignore</code> with <code>.dockerignore</code> (ignore <code>node_modules</code>, never ignore <code>prisma/</code>).',
             'Script <code>postinstall</code> trong <code>package.json</code> chạy ngay trong lúc <code>npm ci</code>, tức sớm hơn hai dòng so với lúc <code>COPY . .</code> đưa <code>prisma/schema.prisma</code> vào ảnh. Dời một dòng là xong: đặt <code>COPY prisma ./prisma</code> trước <code>RUN npm ci</code>. Làm vậy cũng tốt cho cache tầng Docker — lược đồ ít đổi hơn mã nguồn nhiều nên tầng phụ thuộc vẫn giữ được cache. Hai quy tắc đi kèm: generate trên đúng nền ảnh của runtime (hoặc khai đúng <code>binaryTargets</code>), và prune SAU khi generate — <code>npm prune --omit=dev</code> gỡ gói dev mà vẫn giữ phần đã sinh trong <code>node_modules/.prisma</code> (trên npm 10 với Prisma 6.19.3 nó còn giữ cả <code>prisma</code> vì là optional peer của <code>@prisma/client</code>; hãy kiểm bằng <code>npm explain prisma</code>). Phương án 3 đi ngược mô hình: generate trong entrypoint làm chậm mọi lần khởi động container và buộc giữ CLI trong ảnh chạy. Phương án 2 nhầm <code>.gitignore</code> với <code>.dockerignore</code> (hãy bỏ qua <code>node_modules</code>, đừng bỏ qua <code>prisma/</code>).',
           ),
         }),
 
-        // q45 · 11.3 + 6.5 · đáp án 0
+        // q45 · 11.3 + 6.5 · đáp án 2
         mcq({
           prompt: B(
             'A deploy adds a nullable column and an index on a 4-million-row table. The pipeline runs <code>migrate deploy</code> and then swaps containers. Which pair of statements is right?',
@@ -1577,30 +1577,30 @@ export default {
           ),
           options: [
             B(
-              'Migrate before swapping so old code safely ignores new columns; put <code>CREATE INDEX CONCURRENTLY</code> alone in its file so it does not run in an implicit transaction',
-              'Migrate trước khi tráo để mã cũ chịu được lược đồ bổ sung; đặt <code>CREATE INDEX CONCURRENTLY</code> một mình trong file để tránh giao dịch ngầm của file nhiều câu',
+              'Order does not matter for an additive change; and a plain <code>CREATE INDEX</code> on four million rows is metadata-only since PostgreSQL 11',
+              'Thứ tự không quan trọng với một thay đổi bổ sung; và một <code>CREATE INDEX</code> thường trên bốn triệu dòng chỉ đụng metadata kể từ PostgreSQL 11',
             ),
             B(
               'Swapping before migrating is safer because the new code already knows both schemas; and <code>CREATE INDEX CONCURRENTLY</code> belongs in the migration precisely because it does not take a lock',
               'Tráo trước rồi mới migrate thì an toàn hơn vì mã mới vốn đã biết cả hai lược đồ; và <code>CREATE INDEX CONCURRENTLY</code> thuộc về file migration chính vì nó không lấy khoá',
             ),
             B(
-              'Order does not matter for an additive change; and a plain <code>CREATE INDEX</code> on four million rows is metadata-only since PostgreSQL 11',
-              'Thứ tự không quan trọng với một thay đổi bổ sung; và một <code>CREATE INDEX</code> thường trên bốn triệu dòng chỉ đụng metadata kể từ PostgreSQL 11',
+              'Migrate before swapping so old code safely ignores new columns; put <code>CREATE INDEX CONCURRENTLY</code> alone in its file so it does not run in an implicit transaction',
+              'Migrate trước khi tráo để mã cũ chịu được lược đồ bổ sung; đặt <code>CREATE INDEX CONCURRENTLY</code> một mình trong file để tránh giao dịch ngầm của file nhiều câu',
             ),
             B(
               'Both must happen at once, inside the same transaction, so there is no window at all; Prisma supports this with <code>migrate deploy --atomic</code>',
               'Cả hai phải xảy ra cùng lúc, trong cùng một giao dịch, để không còn cửa sổ nào; Prisma hỗ trợ điều đó bằng <code>migrate deploy --atomic</code>',
             ),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
-            'A deploy is not atomic: for somewhere between two seconds and two minutes, one version of the code is running against the other version\'s schema. You get to choose which window you take. Migrate-first leaves "old code, new schema", and old code ignores a column it has never heard of — which is why additive changes are safe in one step. Swap-first leaves "new code, old schema", and the failure is immediate and total: on a two-minute rollout that is two minutes of 500s. So option 2 is backwards on both halves. The second fact is a genuine constraint people meet the first time they try to build an index without blocking writes: <code>CREATE INDEX CONCURRENTLY</code> cannot run inside a transaction block, and a migration file with several statements is sent to PostgreSQL as one implicit transaction. Measured on 6.19.3 (Lesson 11.3): a file holding the <code>CONCURRENTLY</code> statement alone applied; the same statement after a <code>SET lock_timeout</code> in the same file failed with <em>CREATE INDEX CONCURRENTLY cannot run inside a transaction block</em> (SQLSTATE 25001, surfaced as P3018) — so the rule is one statement, one file, not "never in a migration". Below about a million rows, just take the lock with a plain <code>CREATE INDEX</code>. Above it, give the concurrent build a migration file of its own, or run it by hand as a documented runbook step, verify it, then add the matching migration and <code>migrate resolve --applied</code> — a <em>planned</em> use of resolve, written down beforehand, which is the opposite of auto-resolving a migration that failed. Option 3 is a trap built from a real fact: the PostgreSQL 11 improvement is about <code>ADD COLUMN</code> with a constant default becoming metadata-only, not about index builds. Option 4 invents a flag; and even if it existed, code and schema live in different systems.',
-            'Một lần deploy không phải là nguyên tử: trong khoảng từ hai giây tới hai phút, một phiên bản mã đang chạy trên lược đồ của phiên bản kia. Bạn được chọn mình nhận cửa sổ nào. Migrate trước để lại "mã cũ, lược đồ mới", và mã cũ thì lờ đi một cột nó chưa từng nghe tới — và vì thế các thay đổi bổ sung mới an toàn trong một bước. Tráo trước để lại "mã mới, lược đồ cũ", và cú hỏng là tức thì và toàn diện: trên một lượt triển khai hai phút thì đó là hai phút toàn lỗi 500. Nên phương án 2 ngược ở cả hai vế. Dữ kiện thứ hai là một ràng buộc có thật mà người ta gặp ngay lần đầu tiên thử dựng một chỉ mục mà không chặn ghi: <code>CREATE INDEX CONCURRENTLY</code> không chạy được bên trong một khối giao dịch, mà một file migration nhiều câu lệnh lại được gửi tới PostgreSQL như MỘT giao dịch ngầm. Đo trên 6.19.3 (Bài 11.3): file chỉ chứa riêng câu <code>CONCURRENTLY</code> thì áp được; cùng câu ấy đứng sau một <code>SET lock_timeout</code> trong cùng file thì hỏng với <em>CREATE INDEX CONCURRENTLY cannot run inside a transaction block</em> (SQLSTATE 25001, lộ ra thành P3018) — nên luật là một câu, một file, chứ không phải "không bao giờ trong migration". Dưới khoảng một triệu dòng thì cứ lấy khoá bằng một <code>CREATE INDEX</code> thường. Trên mức đó thì cho lượt dựng concurrent một file migration của riêng nó, hoặc chạy nó bằng tay như một bước đã ghi trong runbook, kiểm lại, rồi thêm migration tương ứng và <code>migrate resolve --applied</code> — một lần dùng resolve CÓ KẾ HOẠCH, viết ra từ trước, ngược hẳn với việc tự động resolve một migration vừa hỏng. Phương án 3 là cái bẫy dựng trên một dữ kiện có thật: cải tiến của PostgreSQL 11 là về việc <code>ADD COLUMN</code> có giá trị mặc định hằng trở thành chỉ-đụng-metadata, chứ không phải về việc dựng chỉ mục. Phương án 4 bịa ra một cái cờ; và kể cả nếu nó tồn tại thì mã và lược đồ vẫn sống ở hai hệ thống khác nhau.',
+            'A deploy is not atomic: for somewhere between two seconds and two minutes, one version of the code is running against the other version\'s schema. You get to choose which window you take. Migrate-first leaves "old code, new schema", and old code ignores a column it has never heard of — which is why additive changes are safe in one step. Swap-first leaves "new code, old schema", and the failure is immediate and total: on a two-minute rollout that is two minutes of 500s. So option 2 is backwards on both halves. The second fact is a genuine constraint people meet the first time they try to build an index without blocking writes: <code>CREATE INDEX CONCURRENTLY</code> cannot run inside a transaction block, and a migration file with several statements is sent to PostgreSQL as one implicit transaction. Measured on 6.19.3 (Lesson 11.3): a file holding the <code>CONCURRENTLY</code> statement alone applied; the same statement after a <code>SET lock_timeout</code> in the same file failed with <em>CREATE INDEX CONCURRENTLY cannot run inside a transaction block</em> (SQLSTATE 25001, surfaced as P3018) — so the rule is one statement, one file, not "never in a migration". Below about a million rows, just take the lock with a plain <code>CREATE INDEX</code>. Above it, give the concurrent build a migration file of its own, or run it by hand as a documented runbook step, verify it, then add the matching migration and <code>migrate resolve --applied</code> — a <em>planned</em> use of resolve, written down beforehand, which is the opposite of auto-resolving a migration that failed. Option 1 is a trap built from a real fact: the PostgreSQL 11 improvement is about <code>ADD COLUMN</code> with a constant default becoming metadata-only, not about index builds. Option 4 invents a flag; and even if it existed, code and schema live in different systems.',
+            'Một lần deploy không phải là nguyên tử: trong khoảng từ hai giây tới hai phút, một phiên bản mã đang chạy trên lược đồ của phiên bản kia. Bạn được chọn mình nhận cửa sổ nào. Migrate trước để lại "mã cũ, lược đồ mới", và mã cũ thì lờ đi một cột nó chưa từng nghe tới — và vì thế các thay đổi bổ sung mới an toàn trong một bước. Tráo trước để lại "mã mới, lược đồ cũ", và cú hỏng là tức thì và toàn diện: trên một lượt triển khai hai phút thì đó là hai phút toàn lỗi 500. Nên phương án 2 ngược ở cả hai vế. Dữ kiện thứ hai là một ràng buộc có thật mà người ta gặp ngay lần đầu tiên thử dựng một chỉ mục mà không chặn ghi: <code>CREATE INDEX CONCURRENTLY</code> không chạy được bên trong một khối giao dịch, mà một file migration nhiều câu lệnh lại được gửi tới PostgreSQL như MỘT giao dịch ngầm. Đo trên 6.19.3 (Bài 11.3): file chỉ chứa riêng câu <code>CONCURRENTLY</code> thì áp được; cùng câu ấy đứng sau một <code>SET lock_timeout</code> trong cùng file thì hỏng với <em>CREATE INDEX CONCURRENTLY cannot run inside a transaction block</em> (SQLSTATE 25001, lộ ra thành P3018) — nên luật là một câu, một file, chứ không phải "không bao giờ trong migration". Dưới khoảng một triệu dòng thì cứ lấy khoá bằng một <code>CREATE INDEX</code> thường. Trên mức đó thì cho lượt dựng concurrent một file migration của riêng nó, hoặc chạy nó bằng tay như một bước đã ghi trong runbook, kiểm lại, rồi thêm migration tương ứng và <code>migrate resolve --applied</code> — một lần dùng resolve CÓ KẾ HOẠCH, viết ra từ trước, ngược hẳn với việc tự động resolve một migration vừa hỏng. Phương án 1 là cái bẫy dựng trên một dữ kiện có thật: cải tiến của PostgreSQL 11 là về việc <code>ADD COLUMN</code> có giá trị mặc định hằng trở thành chỉ-đụng-metadata, chứ không phải về việc dựng chỉ mục. Phương án 4 bịa ra một cái cờ; và kể cả nếu nó tồn tại thì mã và lược đồ vẫn sống ở hai hệ thống khác nhau.',
           ),
         }),
 
-        // q46 · 11.4 + 11.5 · đáp án 2
+        // q46 · 11.4 + 11.5 · đáp án 0
         mcq({
           prompt: B(
             'A container is stopped with <code>docker stop</code>: it takes the full ten seconds, exits 137, and the application logs show nothing at all. The image ends with ' + c('CMD ["node", "dist/index.js"]') + ' and the code registers no signal handler. The pull request that "fixes" it adds a SIGTERM handler that calls <code>prisma.$disconnect()</code> and then <code>server.close()</code>. Name both problems.',
@@ -1608,23 +1608,23 @@ export default {
           ),
           options: [
             B(
-              'The handler must be registered before the server starts listening, and <code>$disconnect()</code> must be awaited twice because the pool drains lazily, one idle connection at a time',
-              'Handler phải được đăng ký trước khi máy chủ bắt đầu lắng nghe, và <code>$disconnect()</code> phải được await hai lần vì pool rút cạn theo kiểu lười, từng kết nối rảnh một',
+              'Node as PID 1 ignores SIGTERM without a handler (use <code>--init</code>/<code>tini</code> plus a handler); and close HTTP first, then disconnect Prisma so new requests stop arriving',
+              'Node làm PID 1 bỏ qua SIGTERM khi thiếu handler (dùng <code>--init</code>/<code>tini</code> kèm handler); và phải đóng HTTP trước rồi mới ngắt Prisma để ngừng nhận request mới',
             ),
             B(
               'Docker sends SIGKILL first for containers with no healthcheck, and Prisma\'s <code>beforeExit</code> event is the only reliable shutdown hook',
               'Docker gửi SIGKILL trước với những container không có healthcheck, và sự kiện <code>beforeExit</code> của Prisma là hook tắt máy đáng tin duy nhất',
             ),
             B(
-              'Node as PID 1 ignores SIGTERM without a handler (use <code>--init</code>/<code>tini</code> plus a handler); and close HTTP first, then disconnect Prisma so new requests stop arriving',
-              'Node làm PID 1 bỏ qua SIGTERM khi thiếu handler (dùng <code>--init</code>/<code>tini</code> kèm handler); và phải đóng HTTP trước rồi mới ngắt Prisma để ngừng nhận request mới',
+              'The handler must be registered before the server starts listening, and <code>$disconnect()</code> must be awaited twice because the pool drains lazily, one idle connection at a time',
+              'Handler phải được đăng ký trước khi máy chủ bắt đầu lắng nghe, và <code>$disconnect()</code> phải được await hai lần vì pool rút cạn theo kiểu lười, từng kết nối rảnh một',
             ),
             B(
               'The grace period is too short; raise <code>stop_grace_period</code> to 30s and Node will finish its in-flight work and exit on its own before the SIGKILL',
               'Thời gian ân hạn quá ngắn; hãy nâng <code>stop_grace_period</code> lên 30s là Node sẽ làm xong việc đang dở rồi tự thoát trước khi SIGKILL tới',
             ),
           ],
-          correct: 2,
+          correct: 0,
           explanation: EX(
             'Two independent bugs, and the first one hides the second. Linux gives PID 1 no default action for SIGTERM, so a container started with <code>CMD ["node", …]</code> and no handler simply ignores it, which is exactly why the logs are silent; ten seconds later Docker sends SIGKILL, which cannot be caught. Measured (Lesson 11.5; Docker Desktop 29.8, node:22-alpine, <code>docker stop -t 10</code>): no handler → 10 s then SIGKILL, exit 137; <code>--init</code> → immediate, 143; a SIGTERM handler → immediate, 0. So both cures work, and they do different jobs: <code>ENTRYPOINT ["dumb-init", "--"]</code> (or <code>tini</code>, or <code>docker run --init</code>) puts a real init in front that forwards signals and reaps children, and the handler is what turns the signal into a graceful shutdown. Verify it the honest way: run <code>docker stop</code> and check that your shutdown lines actually appear. The second bug is in the fix itself. Measured on 6.19.3: <code>$disconnect()</code> before <code>server.close()</code> waited for the in-flight query, so that request still got its 200 — but the server was still listening, accepted a new request at 1.0 s, and the client reconnected to serve it; the process exited at 3.2 s instead of 2.1 s. HTTP first, Prisma second. Worth adding to the handler while you are there: a guard flag, because SIGTERM can arrive twice, and a hard deadline (<code>setTimeout(() =&gt; process.exit(1), 9000).unref()</code>) so a hung shutdown exits non-zero and shows up in the logs instead of dying silently to SIGKILL. Option 4 is a real knob that would not help: with nothing listening for the signal, a 30-second grace period is just a 30-second wait before the same SIGKILL. Option 2 is wrong twice: Docker sends SIGTERM then SIGKILL regardless of healthchecks, and Prisma 5 and later no longer emit <code>beforeExit</code> for the library engine — Node\'s own <code>beforeExit</code> does not fire on a signal either.',
             'Hai con bọ độc lập, và con thứ nhất che mất con thứ hai. Linux không cho PID 1 hành động mặc định nào với SIGTERM, nên một container khởi động bằng <code>CMD ["node", …]</code> mà không có handler thì đơn giản là lờ nó đi, và đó chính xác là lý do log im lặng; mười giây sau Docker gửi SIGKILL, thứ không bắt được. Đo thật (Bài 11.5; Docker Desktop 29.8, node:22-alpine, <code>docker stop -t 10</code>): không handler → 10 s rồi SIGKILL, mã 137; <code>--init</code> → tắt ngay, 143; có handler SIGTERM → tắt ngay, 0. Nên cả hai cách chữa đều có tác dụng, và chúng làm hai việc khác nhau: <code>ENTRYPOINT ["dumb-init", "--"]</code> (hoặc <code>tini</code>, hoặc <code>docker run --init</code>) đặt một init thật ở phía trước để chuyển tiếp tín hiệu và dọn tiến trình con, còn handler mới là thứ biến tín hiệu thành một lượt tắt êm. Hãy kiểm chứng theo cách trung thực: chạy <code>docker stop</code> rồi xem những dòng log tắt máy của bạn có thật sự hiện ra không. Con bọ thứ hai nằm ngay trong bản sửa. Đo trên 6.19.3: <code>$disconnect()</code> trước <code>server.close()</code> CHỜ truy vấn đang chạy, nên request đó vẫn nhận 200 — nhưng máy chủ vẫn mở cổng, nhận thêm một request lúc 1,0 s, và client kết nối lại để phục vụ nó; tiến trình thoát lúc 3,2 s thay vì 2,1 s. HTTP trước, Prisma sau. Nhân tiện có hai thứ đáng thêm vào handler: một cờ chặn, vì SIGTERM có thể tới hai lần, và một hạn chót cứng (<code>setTimeout(() =&gt; process.exit(1), 9000).unref()</code>) để một lượt tắt bị treo thoát với mã khác 0 và hiện lên trong log thay vì chết câm dưới SIGKILL. Phương án 4 là một cái núm có thật nhưng không giúp được gì: chẳng có ai lắng nghe tín hiệu thì ân hạn 30 giây chỉ là chờ 30 giây trước đúng cú SIGKILL ấy. Phương án 2 sai hai lần: Docker gửi SIGTERM rồi SIGKILL bất kể có healthcheck hay không, và Prisma từ bản 5 trở đi không còn phát sự kiện <code>beforeExit</code> cho library engine — mà <code>beforeExit</code> của chính Node cũng không nổ khi nhận tín hiệu.',
@@ -1632,7 +1632,7 @@ export default {
         }),
 
         /* ══════════════ Chương 12 — Chẩn đoán (4 câu) ══════════════ */
-        // q47 · 12.1 · đáp án 1
+        // q47 · 12.1 · đáp án 2
         mcq({
           prompt: B(
             'An incident starts. Grepping the last fifteen minutes of container logs gives (seconds since the process started):' +
@@ -1648,22 +1648,22 @@ export default {
               'Coi P1001 là sự cố vì nó chiếm 97% số dòng: nâng <code>connect_timeout</code> và <code>connection_limit</code> để ứng dụng cố vượt qua, còn năm lỗi P1017 thì bỏ qua như nhiễu của việc nối lại',
             ),
             B(
-              'Read the first error, not the loudest: five P1017s show the database dropped open connections before the 180 P1001s — capture DB state and logs before restarting anything',
-              'Đọc lỗi đầu tiên chứ không phải lỗi ồn nhất: năm lỗi P1017 cho thấy DB ngắt kết nối trước cơn lũ 180 P1001 — chụp log và trạng thái DB trước khi khởi động lại',
-            ),
-            B(
               'Restart the backend containers immediately: P1017 followed by a run of P1001 is the signature of a leaked pool, and only a restart releases it',
               'Khởi động lại ngay các container backend: P1017 rồi tới một tràng P1001 là dấu hiệu của một pool bị rò, và chỉ khởi động lại mới nhả nó ra',
+            ),
+            B(
+              'Read the first error, not the loudest: five P1017s show the database dropped open connections before the 180 P1001s — capture DB state and logs before restarting anything',
+              'Đọc lỗi đầu tiên chứ không phải lỗi ồn nhất: năm lỗi P1017 cho thấy DB ngắt kết nối trước cơn lũ 180 P1001 — chụp log và trạng thái DB trước khi khởi động lại',
             ),
             B(
               'Run <code>prisma migrate status</code> and then <code>prisma db push</code> to bring the schema back in line, since P1001 usually follows a partly applied migration',
               'Chạy <code>prisma migrate status</code> rồi <code>prisma db push</code> để kéo lược đồ về khớp, vì P1001 thường theo sau một migration mới áp được một phần',
             ),
           ],
-          correct: 1,
+          correct: 2,
           explanation: EX(
-            'Two habits from the diagnosis chapter, and they cost nothing. <b>Read the code, not the sentence</b> — P1017 is "the server closed a connection that was already open" and P1001 is "cannot open a connection at all", which are two different moments of the same outage. <b>Read the first error, not the loudest</b> — sort ascending, find the first occurrence, and look at the seconds before it. This log was measured in Lesson 12.1 by stopping the database under load: the pool\'s five live connections died first (P1017 × 5 at 2.2 s), then every new request failed to connect (P1001 × 180) until the database came back, and at 11.0 s the pool reconnected on its own — nobody restarted anything. The loudest code only tells you how long it lasted; the first one tells you what happened, and here it points away from the app, at whatever stopped the database. Option 1 is the trap the volume creates: no timeout or pool size fixes a server that is not there. Option 3 skips the thirty seconds of capture that make the postmortem possible — and the measured pool healed by itself, so a restart would have "fixed" nothing while destroying the evidence. Option 4 is the worst answer on the page: <code>db push</code> against production writes no migration record and makes every future <code>migrate deploy</code> unpredictable.',
-            'Hai thói quen từ chương chẩn đoán, và chúng chẳng tốn gì. <b>Đọc MÃ chứ đừng đọc câu văn</b> — P1017 là "máy chủ đóng một kết nối ĐANG mở" còn P1001 là "không mở được kết nối nào", hai khoảnh khắc khác nhau của cùng một sự cố. <b>Đọc lỗi ĐẦU TIÊN chứ không phải lỗi to nhất</b> — sắp tăng dần, tìm lần xuất hiện đầu tiên, rồi nhìn mấy giây trước nó. Log này đo thật ở Bài 12.1 bằng cách dừng cơ sở dữ liệu khi đang có tải: năm kết nối sống của pool chết trước (P1017 × 5 lúc 2,2 s), rồi mọi request mới không kết nối được (P1001 × 180) cho tới khi cơ sở dữ liệu lên lại, và lúc 11,0 s pool tự nối lại — không ai khởi động lại gì cả. Mã ồn nhất chỉ cho biết sự cố kéo dài bao lâu; mã đầu tiên cho biết chuyện gì đã xảy ra, và ở đây nó chỉ RA KHỎI ứng dụng, về phía thứ đã làm cơ sở dữ liệu dừng. Phương án 1 là cái bẫy do khối lượng tạo ra: không timeout hay cỡ pool nào sửa được một máy chủ không có mặt. Phương án 3 bỏ qua ba mươi giây chụp lại hiện trường vốn là thứ làm cho việc mổ xẻ sau đó khả thi — mà pool trong phép đo còn tự lành, nên khởi động lại chẳng "sửa" được gì ngoài việc xoá sạch bằng chứng. Phương án 4 là đáp án tệ nhất trên trang này: <code>db push</code> lên production không ghi lại bản ghi migration nào và làm mọi lần <code>migrate deploy</code> về sau trở nên không đoán trước được.',
+            'Two habits from the diagnosis chapter, and they cost nothing. <b>Read the code, not the sentence</b> — P1017 is "the server closed a connection that was already open" and P1001 is "cannot open a connection at all", which are two different moments of the same outage. <b>Read the first error, not the loudest</b> — sort ascending, find the first occurrence, and look at the seconds before it. This log was measured in Lesson 12.1 by stopping the database under load: the pool\'s five live connections died first (P1017 × 5 at 2.2 s), then every new request failed to connect (P1001 × 180) until the database came back, and at 11.0 s the pool reconnected on its own — nobody restarted anything. The loudest code only tells you how long it lasted; the first one tells you what happened, and here it points away from the app, at whatever stopped the database. Option 1 is the trap the volume creates: no timeout or pool size fixes a server that is not there. Option 2 skips the thirty seconds of capture that make the postmortem possible — and the measured pool healed by itself, so a restart would have "fixed" nothing while destroying the evidence. Option 4 is the worst answer on the page: <code>db push</code> against production writes no migration record and makes every future <code>migrate deploy</code> unpredictable.',
+            'Hai thói quen từ chương chẩn đoán, và chúng chẳng tốn gì. <b>Đọc MÃ chứ đừng đọc câu văn</b> — P1017 là "máy chủ đóng một kết nối ĐANG mở" còn P1001 là "không mở được kết nối nào", hai khoảnh khắc khác nhau của cùng một sự cố. <b>Đọc lỗi ĐẦU TIÊN chứ không phải lỗi to nhất</b> — sắp tăng dần, tìm lần xuất hiện đầu tiên, rồi nhìn mấy giây trước nó. Log này đo thật ở Bài 12.1 bằng cách dừng cơ sở dữ liệu khi đang có tải: năm kết nối sống của pool chết trước (P1017 × 5 lúc 2,2 s), rồi mọi request mới không kết nối được (P1001 × 180) cho tới khi cơ sở dữ liệu lên lại, và lúc 11,0 s pool tự nối lại — không ai khởi động lại gì cả. Mã ồn nhất chỉ cho biết sự cố kéo dài bao lâu; mã đầu tiên cho biết chuyện gì đã xảy ra, và ở đây nó chỉ RA KHỎI ứng dụng, về phía thứ đã làm cơ sở dữ liệu dừng. Phương án 1 là cái bẫy do khối lượng tạo ra: không timeout hay cỡ pool nào sửa được một máy chủ không có mặt. Phương án 2 bỏ qua ba mươi giây chụp lại hiện trường vốn là thứ làm cho việc mổ xẻ sau đó khả thi — mà pool trong phép đo còn tự lành, nên khởi động lại chẳng "sửa" được gì ngoài việc xoá sạch bằng chứng. Phương án 4 là đáp án tệ nhất trên trang này: <code>db push</code> lên production không ghi lại bản ghi migration nào và làm mọi lần <code>migrate deploy</code> về sau trở nên không đoán trước được.',
           ),
         }),
 
@@ -1702,7 +1702,7 @@ export default {
           ),
         }),
 
-        // q49 · 12.2 · đáp án 1
+        // q49 · 12.2 · đáp án 0
         mcq({
           prompt: B(
             'Four production incidents, four codes, all captured on the same stack:' +
@@ -1714,12 +1714,12 @@ export default {
           ),
           options: [
             B(
-              'All four are transient conditions that resolve themselves once load drops, so they belong in one retry wrapper with exponential backoff and jitter; what matters operationally is the rate at which each fires, not which code it happens to carry',
-              'Cả bốn đều là tình trạng nhất thời và sẽ tự hết khi tải giảm, nên chúng thuộc về chung một lớp thử lại với backoff luỹ thừa và nhiễu ngẫu nhiên; thứ quan trọng về mặt vận hành là TỈ LỆ mỗi cái nổ ra, chứ không phải nó tình cờ mang mã nào',
-            ),
-            B(
               'P1003: database or volume is missing — check the server; P2003: delete hit a <code>Restrict</code> foreign key; P2028: interactive transaction timed out — batch writes; P2034: expected serialization conflict under <code>SERIALIZABLE</code> — retry',
               'P1003: mất DB hoặc volume — kiểm máy chủ; P2003: lệnh xoá đụng khoá ngoại <code>Restrict</code>; P2028: giao dịch tương tác quá hạn — chia lô; P2034: xung đột tuần tự hoá bình thường dưới <code>SERIALIZABLE</code> — thử lại',
+            ),
+            B(
+              'All four are transient conditions that resolve themselves once load drops, so they belong in one retry wrapper with exponential backoff and jitter; what matters operationally is the rate at which each fires, not which code it happens to carry',
+              'Cả bốn đều là tình trạng nhất thời và sẽ tự hết khi tải giảm, nên chúng thuộc về chung một lớp thử lại với backoff luỹ thừa và nhiễu ngẫu nhiên; thứ quan trọng về mặt vận hành là TỈ LỆ mỗi cái nổ ra, chứ không phải nó tình cờ mang mã nào',
             ),
             B(
               'P1003 and P2003 are configuration mistakes to fix in the environment file and the schema, while P2028 and P2034 are two views of the same pool exhaustion; raise <code>connection_limit</code>, re-measure, and treat the first two separately',
@@ -1730,10 +1730,10 @@ export default {
               'P2003 nghĩa là cơ sở dữ liệu đang thiếu ràng buộc khoá ngoại và phải tạo lại bằng migration, P2028 nghĩa là connection pool hết giờ dưới tải, còn P2034 nghĩa là một deadlock để lại client ở trạng thái không dùng được và đòi phải khởi động lại tiến trình',
             ),
           ],
-          correct: 1,
+          correct: 0,
           explanation: EX(
-            'Every one of these was produced on the machine, and the point of the code is that it names the layer. <b>P1003</b> is the server: the database in the URL does not exist, which in a container setup usually means the volume was recreated — and if the volume is gone, so is the data. Its neighbors in that family are P1000 (authentication failed, typically a password rotated in the database but not in the environment file) and P1001 (cannot reach the server at all, which is DNS or the network and is almost never Prisma). <b>P2003</b> is the data: a foreign key constraint was violated, and <code>meta.field_name</code> names it — here a delete of a parent whose children use the default <code>Restrict</code>, so nothing was removed, which is the constraint doing its job. <b>P2028</b> is the transaction deadline, and it is distinct from P2024, the pool timeout; the fix is to make the transaction shorter, not the limit longer. <b>P2034</b> is the serialization failure, and it is the one error on this list you should <em>expect</em>: under <code>SERIALIZABLE</code> one side is told to try again, and it is not a bug unless the rate is climbing. Note what it carries on 6.19.3 (Lesson 7.2): <code>meta</code> is EMPTY — no SQLSTATE 40001 anywhere on the object — so match on the code. Its cousin the deadlock (40P01) does NOT arrive as P2034 when measured: a deadlock between ORM writes is a code-less <code>PrismaClientUnknownRequestError</code> with 40P01 only in the message, and one inside <code>$queryRaw</code> is <code>P2010</code> with <code>meta.code = "40P01"</code> (Lessons 7.3 and 12.2) — a retry wrapper has to recognize those too. Option 1 would retry a missing database forever. Option 3 collapses two different timeouts into the pool. Option 4 misreads all three: a violated constraint is not a missing one, P2028 is not P2024, and a deadlock kills one transaction, not the process.',
-            'Từng lỗi trong số này đều được tạo ra trên máy thật, và ý nghĩa của mã lỗi nằm ở chỗ nó GỌI TÊN TẦNG. <b>P1003</b> là tầng máy chủ: cơ sở dữ liệu ghi trong URL không tồn tại, mà trong một thiết lập dùng container thì điều đó thường nghĩa là volume đã bị tạo lại — và nếu volume đã mất thì dữ liệu cũng mất. Các anh em cùng họ là P1000 (xác thực hỏng, thường là mật khẩu đã xoay trong cơ sở dữ liệu mà chưa xoay trong file môi trường) và P1001 (không với tới máy chủ, tức DNS hoặc mạng, và gần như không bao giờ là lỗi Prisma). <b>P2003</b> là tầng dữ liệu: một ràng buộc khoá ngoại bị vi phạm, và <code>meta.field_name</code> gọi tên nó — ở đây là một phép xoá dòng cha mà các dòng con dùng mặc định <code>Restrict</code>, nên không có gì bị gỡ đi, tức là ràng buộc đang làm đúng việc của nó. <b>P2028</b> là hạn của giao dịch, và nó khác với P2024 vốn là hạn của pool; cách sửa là làm cho giao dịch NGẮN LẠI chứ không phải làm cho giới hạn DÀI RA. <b>P2034</b> là lỗi tuần tự hoá, và là lỗi duy nhất trong danh sách này mà bạn nên MONG ĐỢI: dưới <code>SERIALIZABLE</code> một phía được bảo hãy thử lại, và nó không phải một con bọ trừ khi tỉ lệ đang tăng dần. Để ý nó mang gì trên 6.19.3 (Bài 7.2): <code>meta</code> RỖNG — không có SQLSTATE 40001 ở đâu trên đối tượng — nên hãy bắt theo mã. Người anh em của nó là deadlock (40P01) thì đo thật KHÔNG về dưới dạng P2034: deadlock giữa các phép ghi ORM là một <code>PrismaClientUnknownRequestError</code> không mã, 40P01 chỉ nằm trong thông báo, còn deadlock trong <code>$queryRaw</code> là <code>P2010</code> kèm <code>meta.code = "40P01"</code> (Bài 7.3 và 12.2) — lớp bọc thử lại phải nhận ra cả hai thứ ấy. Phương án 1 sẽ thử lại mãi mãi một cơ sở dữ liệu không tồn tại. Phương án 3 gộp hai loại hết-giờ khác nhau vào chung tầng pool. Phương án 4 đọc sai cả ba: một ràng buộc bị vi phạm không phải một ràng buộc bị thiếu, P2028 không phải P2024, và một deadlock giết một giao dịch chứ không giết tiến trình.',
+            'Every one of these was produced on the machine, and the point of the code is that it names the layer. <b>P1003</b> is the server: the database in the URL does not exist, which in a container setup usually means the volume was recreated — and if the volume is gone, so is the data. Its neighbors in that family are P1000 (authentication failed, typically a password rotated in the database but not in the environment file) and P1001 (cannot reach the server at all, which is DNS or the network and is almost never Prisma). <b>P2003</b> is the data: a foreign key constraint was violated, and <code>meta.field_name</code> names it — here a delete of a parent whose children use the default <code>Restrict</code>, so nothing was removed, which is the constraint doing its job. <b>P2028</b> is the transaction deadline, and it is distinct from P2024, the pool timeout; the fix is to make the transaction shorter, not the limit longer. <b>P2034</b> is the serialization failure, and it is the one error on this list you should <em>expect</em>: under <code>SERIALIZABLE</code> one side is told to try again, and it is not a bug unless the rate is climbing. Note what it carries on 6.19.3 (Lesson 7.2): <code>meta</code> is EMPTY — no SQLSTATE 40001 anywhere on the object — so match on the code. Its cousin the deadlock (40P01) does NOT arrive as P2034 when measured: a deadlock between ORM writes is a code-less <code>PrismaClientUnknownRequestError</code> with 40P01 only in the message, and one inside <code>$queryRaw</code> is <code>P2010</code> with <code>meta.code = "40P01"</code> (Lessons 7.3 and 12.2) — a retry wrapper has to recognize those too. Option 2 would retry a missing database forever. Option 3 collapses two different timeouts into the pool. Option 4 misreads all three: a violated constraint is not a missing one, P2028 is not P2024, and a deadlock kills one transaction, not the process.',
+            'Từng lỗi trong số này đều được tạo ra trên máy thật, và ý nghĩa của mã lỗi nằm ở chỗ nó GỌI TÊN TẦNG. <b>P1003</b> là tầng máy chủ: cơ sở dữ liệu ghi trong URL không tồn tại, mà trong một thiết lập dùng container thì điều đó thường nghĩa là volume đã bị tạo lại — và nếu volume đã mất thì dữ liệu cũng mất. Các anh em cùng họ là P1000 (xác thực hỏng, thường là mật khẩu đã xoay trong cơ sở dữ liệu mà chưa xoay trong file môi trường) và P1001 (không với tới máy chủ, tức DNS hoặc mạng, và gần như không bao giờ là lỗi Prisma). <b>P2003</b> là tầng dữ liệu: một ràng buộc khoá ngoại bị vi phạm, và <code>meta.field_name</code> gọi tên nó — ở đây là một phép xoá dòng cha mà các dòng con dùng mặc định <code>Restrict</code>, nên không có gì bị gỡ đi, tức là ràng buộc đang làm đúng việc của nó. <b>P2028</b> là hạn của giao dịch, và nó khác với P2024 vốn là hạn của pool; cách sửa là làm cho giao dịch NGẮN LẠI chứ không phải làm cho giới hạn DÀI RA. <b>P2034</b> là lỗi tuần tự hoá, và là lỗi duy nhất trong danh sách này mà bạn nên MONG ĐỢI: dưới <code>SERIALIZABLE</code> một phía được bảo hãy thử lại, và nó không phải một con bọ trừ khi tỉ lệ đang tăng dần. Để ý nó mang gì trên 6.19.3 (Bài 7.2): <code>meta</code> RỖNG — không có SQLSTATE 40001 ở đâu trên đối tượng — nên hãy bắt theo mã. Người anh em của nó là deadlock (40P01) thì đo thật KHÔNG về dưới dạng P2034: deadlock giữa các phép ghi ORM là một <code>PrismaClientUnknownRequestError</code> không mã, 40P01 chỉ nằm trong thông báo, còn deadlock trong <code>$queryRaw</code> là <code>P2010</code> kèm <code>meta.code = "40P01"</code> (Bài 7.3 và 12.2) — lớp bọc thử lại phải nhận ra cả hai thứ ấy. Phương án 2 sẽ thử lại mãi mãi một cơ sở dữ liệu không tồn tại. Phương án 3 gộp hai loại hết-giờ khác nhau vào chung tầng pool. Phương án 4 đọc sai cả ba: một ràng buộc bị vi phạm không phải một ràng buộc bị thiếu, P2028 không phải P2024, và một deadlock giết một giao dịch chứ không giết tiến trình.',
           ),
         }),
 

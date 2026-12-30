@@ -58,13 +58,15 @@ rate(http_requests_total[5m])          →  47.2 requests/second
 
 // rate() knows that a DECREASE means a restart, and handles it.
 // That is why "counters only go up" is a rule and not a suggestion:
-// break it and rate() reads your decrement as a restart.</code></pre>
+// anything that lowers the value is read by rate() as a restart.</code></pre>
 <pre><code>Getting this wrong, concretely:
 
   ❌ activeUsers.inc() on login, activeUsers.dec() on logout,
      declared as a Counter.
-     → every logout looks like a process restart to rate(),
-       and your request-rate graph grows spikes that are not real.
+     → prom-client stops you: a Counter has no dec() (TypeError)
+       and inc(-1) throws. A hand-written exporter that lowers a
+       counter gets no such help: rate() reads each drop as a
+       process restart and draws spikes that are not real.
 
   ✅ Declare it a Gauge. Gauges are allowed to go down.</code></pre>
 
@@ -194,13 +196,15 @@ rate(http_requests_total[5m])          →  47,2 request/giây
 
 // rate() biết rằng GIẢM nghĩa là một lần khởi động lại, và nó xử lý được.
 // Đó là lý do "counter chỉ đi lên" là một luật chứ không phải một gợi ý:
-// phá nó thì rate() đọc phép giảm của bạn thành một lần khởi động lại.</code></pre>
+// hễ giá trị tụt xuống là rate() đọc thành một lần khởi động lại.</code></pre>
 <pre><code>Làm sai chuyện này, cụ thể:
 
   ❌ activeUsers.inc() lúc đăng nhập, activeUsers.dec() lúc đăng xuất,
      mà khai báo là Counter.
-     → với rate(), mỗi lần đăng xuất trông như một lần khởi động lại,
-       và đồ thị tốc độ request của bạn mọc ra những cái gai không có thật.
+     → prom-client chặn bạn ngay: Counter không có dec() (TypeError)
+       và inc(-1) cũng ném lỗi. Một exporter tự viết mà cho counter
+       đi xuống thì không ai chặn: rate() đọc mỗi lần tụt là một lần
+       khởi động lại và vẽ ra những cái gai không có thật.
 
   ✅ Khai nó là Gauge. Gauge thì được phép đi xuống.</code></pre>
 
@@ -295,7 +299,7 @@ app.use((req, res, next) =&gt; {
       title: '4.2 — The average is a lie, and here is the measurement|||4.2 — Trung bình là một lời nói dối, và đây là phép đo',
       slug: 'obs-4-2-trung-binh-noi-doi',
       type: 'VIDEO',
-      description: 'Đo trên 100.000 request: trung bình 39,5 ms trong khi p99 là 989 ms. 2.940 người dùng vô hình.',
+      description: 'Đo trên 100.000 request: trung bình 47,6 ms trong khi p99 là 1.098 ms. 3.022 người dùng vô hình.',
       content: `
 <div class="ml-en">
 <span class="eyebrow">Chapter 4 · Lesson 4.2</span>
@@ -316,23 +320,24 @@ const q = p =&gt; lat[Math.floor(lat.length * p)];
 </code></pre>
 <div class="out">$ node m7.mjs
 n = 100,000 request
-trung bình     39.5 ms      ← con số duy nhất mà bảng theo dõi mặc định hiện ra
-p50            15.2 ms
-p90            21.0 ms
-p95            21.7 ms
-p99           989.4 ms
-p99.9        1269.5 ms
+trung bình     47.6 ms      ← con số duy nhất mà bảng theo dõi mặc định hiện ra
+p50            18.3 ms
+p90            26.6 ms
+p95            27.6 ms
+p99          1098.0 ms
+p99.9        1280.8 ms
 max          1299.7 ms
 
-số request &gt; 200 ms: 2,940 (2.9%)</div>
+số request &gt; 200 ms: 3,022 (3.0%)</div>
+<p><em>The samples come from <code>Math.random()</code>, so your run will differ in the last digits. The shape will not.</em></p>
 
 <h3>Read those seven numbers as seven different claims</h3>
 <div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">The average, 39.5 ms, describes nobody</span><span class="lz-d">Not one request in a hundred thousand took 39.5 ms. The fast group is around 15, the slow group around 1,000. The average sits in the empty gap between them.</span></div>
-  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">p50 is 15.2 ms — the typical experience is 2.6× better than the average</span><span class="lz-d">So the average also understates how good the service normally is. It is not conservative; it is simply wrong in both directions at once.</span></div>
-  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">p90 to p95 barely moves: 21.0 → 21.7 ms</span><span class="lz-d">Nine out of ten users have an excellent experience, and it stays excellent well into the tail. This is the number that makes people confident.</span></div>
-  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">p95 to p99 jumps 45×: 21.7 → 989.4 ms</span><span class="lz-d">The entire failure lives between the 95th and 99th percentile. A dashboard showing p95 would show a perfectly healthy service — this is why p95 is not enough.</span></div>
-  <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">2,940 requests over 200 ms, per 100,000</span><span class="lz-d">At that traffic per hour, that is 2,940 people every hour waiting almost a second. The average mentions none of them.</span></div>
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">The average, 47.6 ms, describes nobody</span><span class="lz-d">Not one request in a hundred thousand took 47.6 ms. The fast group runs from 8 to 28, the slow group from 700 to 1,300. The average sits in the empty gap between them.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">p50 is 18.3 ms — the typical experience is 2.6× better than the average</span><span class="lz-d">So the average also understates how good the service normally is. It is not conservative; it is simply wrong in both directions at once.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">p90 to p95 barely moves: 26.6 → 27.6 ms</span><span class="lz-d">Nine out of ten users have an excellent experience, and it stays excellent well into the tail. This is the number that makes people confident.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">p95 to p99 jumps 40×: 27.6 → 1,098 ms</span><span class="lz-d">The entire failure lives between the 95th and 99th percentile. A dashboard showing p95 would show a perfectly healthy service — this is why p95 is not enough.</span></div>
+  <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">3,022 requests over 200 ms, per 100,000</span><span class="lz-d">At that traffic per hour, that is 3,022 people every hour waiting about a second. The average mentions none of them.</span></div>
 </div>
 
 <h3>Why averages hide tails, mechanically</h3>
@@ -386,7 +391,7 @@ histogram_quantile(0.50, sum by (le) (rate(http_request_duration_seconds_bucket[
 <h3>The one number people forget entirely</h3>
 <pre><code>Every percentile above describes SUCCESSFUL requests.
 
-A request that timed out at 30 seconds and returned 502
+A request that timed out at 30 seconds and returned 504
 often is not in the histogram at all — it never reached
 res.on('finish') with a normal path, or it was recorded
 under a different route label.
@@ -459,23 +464,24 @@ const q = p =&gt; lat[Math.floor(lat.length * p)];
 </code></pre>
 <div class="out">$ node m7.mjs
 n = 100,000 request
-trung bình     39.5 ms      ← con số duy nhất mà bảng theo dõi mặc định hiện ra
-p50            15.2 ms
-p90            21.0 ms
-p95            21.7 ms
-p99           989.4 ms
-p99.9        1269.5 ms
+trung bình     47.6 ms      ← con số duy nhất mà bảng theo dõi mặc định hiện ra
+p50            18.3 ms
+p90            26.6 ms
+p95            27.6 ms
+p99          1098.0 ms
+p99.9        1280.8 ms
 max          1299.7 ms
 
-số request &gt; 200 ms: 2,940 (2.9%)</div>
+số request &gt; 200 ms: 3,022 (3.0%)</div>
+<p><em>Mẫu lấy từ <code>Math.random()</code>, nên lượt chạy của bạn sẽ lệch vài chữ số cuối. Hình dạng thì không đổi.</em></p>
 
 <h3>Đọc bảy con số đó như bảy khẳng định khác nhau</h3>
 <div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Cái trung bình 39,5 ms mô tả KHÔNG AI cả</span><span class="lz-d">Không một request nào trong một trăm nghìn mất 39,5 ms. Nhóm nhanh quanh 15, nhóm chậm quanh 1.000. Cái trung bình nằm ở khoảng trống rỗng giữa hai nhóm.</span></div>
-  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">p50 là 15,2 ms — trải nghiệm điển hình tốt hơn trung bình 2,6 lần</span><span class="lz-d">Vậy nên cái trung bình cũng nói xấu dịch vụ của bạn lúc bình thường. Nó không phải bảo thủ; nó đơn giản là sai theo cả hai hướng cùng lúc.</span></div>
-  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">p90 tới p95 nhích rất ít: 21,0 → 21,7 ms</span><span class="lz-d">Chín trên mười người dùng có trải nghiệm xuất sắc, và nó vẫn xuất sắc khi đã đi sâu vào đuôi. Đây là con số làm người ta yên tâm.</span></div>
-  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">p95 sang p99 nhảy 45 lần: 21,7 → 989,4 ms</span><span class="lz-d">Toàn bộ cú hỏng nằm giữa phân vị 95 và 99. Một bảng theo dõi hiện p95 sẽ cho thấy một dịch vụ khoẻ mạnh hoàn hảo — đó là lý do p95 là chưa đủ.</span></div>
-  <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">2.940 request vượt 200 ms, trên mỗi 100.000</span><span class="lz-d">Ở mức lưu lượng đó mỗi giờ, tức là mỗi giờ có 2.940 người chờ gần một giây. Cái trung bình không nhắc tới một ai trong số họ.</span></div>
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Cái trung bình 47,6 ms mô tả KHÔNG AI cả</span><span class="lz-d">Không một request nào trong một trăm nghìn mất 47,6 ms. Nhóm nhanh nằm từ 8 tới 28, nhóm chậm từ 700 tới 1.300. Cái trung bình nằm ở khoảng trống rỗng giữa hai nhóm.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">p50 là 18,3 ms — trải nghiệm điển hình tốt hơn trung bình 2,6 lần</span><span class="lz-d">Vậy nên cái trung bình cũng nói xấu dịch vụ của bạn lúc bình thường. Nó không phải bảo thủ; nó đơn giản là sai theo cả hai hướng cùng lúc.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">p90 tới p95 nhích rất ít: 26,6 → 27,6 ms</span><span class="lz-d">Chín trên mười người dùng có trải nghiệm xuất sắc, và nó vẫn xuất sắc khi đã đi sâu vào đuôi. Đây là con số làm người ta yên tâm.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">p95 sang p99 nhảy 40 lần: 27,6 → 1.098 ms</span><span class="lz-d">Toàn bộ cú hỏng nằm giữa phân vị 95 và 99. Một bảng theo dõi hiện p95 sẽ cho thấy một dịch vụ khoẻ mạnh hoàn hảo — đó là lý do p95 là chưa đủ.</span></div>
+  <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">3.022 request vượt 200 ms, trên mỗi 100.000</span><span class="lz-d">Ở mức lưu lượng đó mỗi giờ, tức là mỗi giờ có 3.022 người chờ khoảng một giây. Cái trung bình không nhắc tới một ai trong số họ.</span></div>
 </div>
 
 <h3>Vì sao trung bình che đuôi, xét về cơ chế</h3>
@@ -529,7 +535,7 @@ histogram_quantile(0.50, sum by (le) (rate(http_request_duration_seconds_bucket[
 <h3>Con số mà người ta quên sạch</h3>
 <pre><code>Mọi phân vị ở trên đều mô tả những request THÀNH CÔNG.
 
-Một request hết giờ ở giây thứ 30 rồi trả về 502 thường KHÔNG
+Một request hết giờ ở giây thứ 30 rồi trả về 504 thường KHÔNG
 nằm trong histogram — nó không đi tới res.on('finish') theo
 đường bình thường, hoặc nó được ghi dưới một nhãn route khác.
 
@@ -598,14 +604,14 @@ Không con số nào có nghĩa nếu thiếu con số kia.</code></pre>
 <pre><code>A histogram is a row of counters, one per bucket boundary.
 Prometheus buckets are CUMULATIVE — "le" means less-or-equal:
 
-  http_request_duration_seconds_bucket{le="0.005"}   12,043
-  http_request_duration_seconds_bucket{le="0.01"}    98,221
-  http_request_duration_seconds_bucket{le="0.025"}  941,006   ← 94% land here
-  http_request_duration_seconds_bucket{le="0.05"}   970,012
-  http_request_duration_seconds_bucket{le="0.1"}    970,088
+  http_request_duration_seconds_bucket{le="0.005"}        0
+  http_request_duration_seconds_bucket{le="0.01"}    97,509
+  http_request_duration_seconds_bucket{le="0.025"}  825,043   ← 82.5% land here
+  http_request_duration_seconds_bucket{le="0.05"}   969,923
+  http_request_duration_seconds_bucket{le="0.1"}    969,923
   ...
   http_request_duration_seconds_bucket{le="+Inf"} 1,000,000
-  http_request_duration_seconds_sum                 39,512.4
+  http_request_duration_seconds_sum                 47,549.7
   http_request_duration_seconds_count             1,000,000
 
 Observing a request = incrementing every bucket it fits in.
@@ -667,11 +673,11 @@ test('chosen from measured p*', [0.005,0.01,0.015,0.02,0.025,0.03,0.05,0.1,
 test('exponential, factor 1.7', Array.from({length:16},(_,i)=&gt;0.004*Math.pow(1.7,i)));
 </code></pre>
 <div class="out">$ node m12.mjs
-mặc định prom-client           11 ô   sai số tối đa 68.9%   p95: 46.6ms so với 27.6ms
+mặc định prom-client           11 ô   sai số tối đa 87.6%   p95: 46.6ms so với 27.6ms
 chọn theo phân bố đo được      16 ô   sai số tối đa 6.3%   p95: 29.3ms so với 27.6ms
 cấp số nhân (hệ số 1,7)        16 ô   sai số tối đa 18.7%   p95: 32.7ms so với 27.6ms</div>
 <div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Five extra buckets take the error from 69% to 6.3%</span><span class="lz-d">Sixteen numbers instead of eleven. The storage difference is 40 bytes per series; the accuracy difference is an order of magnitude.</span></div>
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Five extra buckets take the worst error from 88% to 6.3%</span><span class="lz-d">Sixteen numbers instead of eleven. The storage difference is 40 bytes per series; the accuracy difference is an order of magnitude.</span></div>
   <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Exponential buckets are the good default when you do not know the shape</span><span class="lz-d">18.7% error with zero knowledge of the distribution. Worse than tuned, far better than the defaults, and it degrades gracefully when traffic changes.</span></div>
   <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Buckets must be dense where your data actually is</span><span class="lz-d">The tuned set is dense at 5–30 ms and again at 300–1400 ms, because that is where the two clusters live. This is why you measure first and choose buckets second.</span></div>
 </div>
@@ -749,14 +755,14 @@ export const httpDuration = new Histogram({
 <pre><code>Một histogram là một hàng counter, mỗi biên một cái.
 Ô của Prometheus là TÍCH LUỸ — "le" nghĩa là nhỏ hơn hoặc bằng:
 
-  http_request_duration_seconds_bucket{le="0.005"}   12.043
-  http_request_duration_seconds_bucket{le="0.01"}    98.221
-  http_request_duration_seconds_bucket{le="0.025"}  941.006   ← 94% rơi vào đây
-  http_request_duration_seconds_bucket{le="0.05"}   970.012
-  http_request_duration_seconds_bucket{le="0.1"}    970.088
+  http_request_duration_seconds_bucket{le="0.005"}        0
+  http_request_duration_seconds_bucket{le="0.01"}    97.509
+  http_request_duration_seconds_bucket{le="0.025"}  825.043   ← 82,5% rơi vào đây
+  http_request_duration_seconds_bucket{le="0.05"}   969.923
+  http_request_duration_seconds_bucket{le="0.1"}    969.923
   ...
   http_request_duration_seconds_bucket{le="+Inf"} 1.000.000
-  http_request_duration_seconds_sum                 39.512,4
+  http_request_duration_seconds_sum                 47.549,7
   http_request_duration_seconds_count             1.000.000
 
 Quan sát một request = tăng mọi cái ô mà nó lọt vào.
@@ -818,11 +824,11 @@ test('chọn từ p* đã đo',       [0.005,0.01,0.015,0.02,0.025,0.03,0.05,0.1
 test('cấp số nhân, hệ số 1,7', Array.from({length:16},(_,i)=&gt;0.004*Math.pow(1.7,i)));
 </code></pre>
 <div class="out">$ node m12.mjs
-mặc định prom-client           11 ô   sai số tối đa 68.9%   p95: 46.6ms so với 27.6ms
+mặc định prom-client           11 ô   sai số tối đa 87.6%   p95: 46.6ms so với 27.6ms
 chọn theo phân bố đo được      16 ô   sai số tối đa 6.3%   p95: 29.3ms so với 27.6ms
 cấp số nhân (hệ số 1,7)        16 ô   sai số tối đa 18.7%   p95: 32.7ms so với 27.6ms</div>
 <div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Thêm năm cái ô kéo sai số từ 69% xuống 6,3%</span><span class="lz-d">Mười sáu con số thay vì mười một. Khác biệt lưu trữ là 40 byte mỗi chuỗi; khác biệt độ chính xác là một bậc độ lớn.</span></div>
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Thêm năm cái ô kéo sai số tệ nhất từ 88% xuống 6,3%</span><span class="lz-d">Mười sáu con số thay vì mười một. Khác biệt lưu trữ là 40 byte mỗi chuỗi; khác biệt độ chính xác là một bậc độ lớn.</span></div>
   <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Ô cấp số nhân là mặc định tốt khi bạn chưa biết hình dạng</span><span class="lz-d">Sai số 18,7% với không một chút hiểu biết nào về phân bố. Tệ hơn bộ đã chỉnh, tốt hơn hẳn bộ mặc định, và nó xuống cấp một cách nhẹ nhàng khi lưu lượng đổi.</span></div>
   <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Ô phải DÀY ở đúng chỗ dữ liệu của bạn nằm</span><span class="lz-d">Bộ đã chỉnh dày ở 5–30 ms và dày lại ở 300–1400 ms, vì đó là chỗ hai cụm sống. Đây là lý do bạn đo trước rồi mới chọn ô sau.</span></div>
 </div>
@@ -1519,12 +1525,12 @@ location = /metrics {
         timeLimitSeconds: 600,
         questions: [
           {
-            question: 'Measured on 100,000 requests: mean 39.5 ms, p50 15.2 ms, p95 21.7 ms, p99 989.4 ms. What does that tell you about the average?|||Đo trên 100.000 request: trung bình 39,5 ms, p50 15,2 ms, p95 21,7 ms, p99 989,4 ms. Điều đó nói gì về cái trung bình?',
+            question: 'Measured on 100,000 requests: mean 47.6 ms, p50 18.3 ms, p95 27.6 ms, p99 1,098 ms. What does that tell you about the average?|||Đo trên 100.000 request: trung bình 47,6 ms, p50 18,3 ms, p95 27,6 ms, p99 1.098 ms. Điều đó nói gì về cái trung bình?',
             options: [
-              'It describes nobody — not one request took 39.5 ms, because the fast group sits near 15 ms and the slow group near 1,000 ms and the average lands in the empty gap between them. It also understates normal performance by 2.6×, so it is wrong in both directions at once.|||Nó mô tả KHÔNG AI cả — không một request nào mất 39,5 ms, vì nhóm nhanh nằm quanh 15 ms còn nhóm chậm quanh 1.000 ms và cái trung bình rơi vào khoảng trống rỗng giữa hai nhóm. Nó cũng nói xấu hiệu năng bình thường 2,6 lần, nên nó sai theo cả hai hướng cùng lúc.',
+              'It describes nobody — not one request took 47.6 ms, because the fast group sits under 28 ms and the slow group above 700 ms and the average lands in the empty gap between them. It also understates normal performance by 2.6×, so it is wrong in both directions at once.|||Nó mô tả KHÔNG AI cả — không một request nào mất 47,6 ms, vì nhóm nhanh nằm dưới 28 ms còn nhóm chậm trên 700 ms và cái trung bình rơi vào khoảng trống rỗng giữa hai nhóm. Nó cũng nói xấu hiệu năng bình thường 2,6 lần, nên nó sai theo cả hai hướng cùng lúc.',
               'It is a reasonable summary, being close to p50 and p95|||Nó là một bản tóm tắt hợp lý, vì gần với p50 và p95',
               'It is too high, so the real performance is better than reported|||Nó quá cao, nên hiệu năng thật tốt hơn báo cáo',
-              'It shows the system is healthy since 39.5 ms is under 200 ms|||Nó cho thấy hệ thống khoẻ vì 39,5 ms dưới 200 ms',
+              'It shows the system is healthy since 47.6 ms is under 200 ms|||Nó cho thấy hệ thống khoẻ vì 47,6 ms dưới 200 ms',
             ],
             correctIndex: 0,
             points: 1,

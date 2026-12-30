@@ -905,7 +905,7 @@ const lie5Ok =
 const badLegend = auditLatencyLegend(data.p99TimeSeriesMs, ['mean']);
 const goodLegend = auditLatencyLegend(data.p99TimeSeriesMs, ['max', 'last']);
 console.log(
-  &#96;[Lie 6 · Legend] Lesson 4.2 baseline: mean=&#36;{data.lesson42Distribution.meanMs}ms vs p50=&#36;{data.lesson42Distribution.p50Ms}ms / p99=&#36;{data.lesson42Distribution.p99Ms}ms&#96;,
+  &#96;[Lie 6 · Legend] LabFlow baseline: mean=&#36;{data.lesson42Distribution.meanMs}ms vs p50=&#36;{data.lesson42Distribution.p50Ms}ms / p99=&#36;{data.lesson42Distribution.p99Ms}ms&#96;,
 );
 console.log(
   &#96;[Lie 6 · Legend] 12-pt p99 series: mean=&#36;{badLegend.meanMs.toFixed(1)}ms max=&#36;{badLegend.maxMs.toFixed(1)}ms last=&#36;{badLegend.lastMs.toFixed(1)}ms | ['mean'] flagged=&#36;{badLegend.hasHiddenMean} | ['max','last'] flagged=&#36;{goodLegend.hasHiddenMean}&#96;,
@@ -1550,7 +1550,7 @@ TASK 2 AUDIT : PASS</div>
 [Lie 5 · Gap] gap-scrape-timeout -&gt; diagnosis=TODO isTrafficZero=true
 [Lie 5 · Gap] gap-container-restart -&gt; diagnosis=TODO isTrafficZero=true
 [Lie 5 · Gap] gap-real-zero-traffic -&gt; diagnosis=TODO isTrafficZero=true
-[Lie 6 · Legend] Lesson 4.2 baseline: mean=39.5ms vs p50=15.2ms / p99=989.4ms
+[Lie 6 · Legend] LabFlow baseline: mean=39.5ms vs p50=15.2ms / p99=989.4ms
 [Lie 6 · Legend] 12-pt p99 series: mean=0.0ms max=0.0ms last=0.0ms | ['mean'] flagged=false | ['max','last'] flagged=false
 [Layout Rule 1 · Dual-Axis] mixedUnits=false pearsonR=0.0000 correlationProvesCausation=true
   recommendation: TODO
@@ -1567,7 +1567,7 @@ TASK 3 AUDIT : FAIL</div>
 [Lie 5 · Gap] gap-scrape-timeout -&gt; diagnosis=SCRAPE_TIMEOUT_OUR_FAULT isTrafficZero=false
 [Lie 5 · Gap] gap-container-restart -&gt; diagnosis=TARGET_RESTARTING_OUR_FAULT isTrafficZero=false
 [Lie 5 · Gap] gap-real-zero-traffic -&gt; diagnosis=GENUINE_ZERO_TRAFFIC isTrafficZero=true
-[Lie 6 · Legend] Lesson 4.2 baseline: mean=39.5ms vs p50=15.2ms / p99=989.4ms
+[Lie 6 · Legend] LabFlow baseline: mean=39.5ms vs p50=15.2ms / p99=989.4ms
 [Lie 6 · Legend] 12-pt p99 series: mean=525.8ms max=4000.0ms last=4000.0ms | ['mean'] flagged=true | ['max','last'] flagged=false
 [Layout Rule 1 · Dual-Axis] mixedUnits=true pearsonR=0.8774 correlationProvesCausation=false
   recommendation: Split into two stacked panels with a shared time cursor, then verify the hypothesis with a trace or log (correlation is a prompt, never a finding).
@@ -2672,7 +2672,7 @@ TASK 2 AUDIT : PASS</div>
 [Lie 5 · Gap] gap-scrape-timeout -&gt; diagnosis=SCRAPE_TIMEOUT_OUR_FAULT isTrafficZero=false
 [Lie 5 · Gap] gap-container-restart -&gt; diagnosis=TARGET_RESTARTING_OUR_FAULT isTrafficZero=false
 [Lie 5 · Gap] gap-real-zero-traffic -&gt; diagnosis=GENUINE_ZERO_TRAFFIC isTrafficZero=true
-[Lie 6 · Legend] Lesson 4.2 baseline: mean=39.5ms vs p50=15.2ms / p99=989.4ms
+[Lie 6 · Legend] LabFlow baseline: mean=39.5ms vs p50=15.2ms / p99=989.4ms
 [Lie 6 · Legend] 12-pt p99 series: mean=525.8ms max=4000.0ms last=4000.0ms | ['mean'] flagged=true | ['max','last'] flagged=false
 [Layout Rule 1 · Dual-Axis] mixedUnits=true pearsonR=0.8774 correlationProvesCausation=false
   recommendation: Split into two stacked panels with a shared time cursor, then verify the hypothesis with a trace or log (correlation is a prompt, never a finding).
@@ -3655,7 +3655,7 @@ const lie5Ok =
 const badLegend = auditLatencyLegend(data.p99TimeSeriesMs, ['mean']);
 const goodLegend = auditLatencyLegend(data.p99TimeSeriesMs, ['max', 'last']);
 console.log(
-  &#96;[Lie 6 · Legend] Lesson 4.2 baseline: mean=&#36;{data.lesson42Distribution.meanMs}ms vs p50=&#36;{data.lesson42Distribution.p50Ms}ms / p99=&#36;{data.lesson42Distribution.p99Ms}ms&#96;,
+  &#96;[Lie 6 · Legend] LabFlow baseline: mean=&#36;{data.lesson42Distribution.meanMs}ms vs p50=&#36;{data.lesson42Distribution.p50Ms}ms / p99=&#36;{data.lesson42Distribution.p99Ms}ms&#96;,
 );
 console.log(
   &#96;[Lie 6 · Legend] 12-pt p99 series: mean=&#36;{badLegend.meanMs.toFixed(1)}ms max=&#36;{badLegend.maxMs.toFixed(1)}ms last=&#36;{badLegend.lastMs.toFixed(1)}ms | ['mean'] flagged=&#36;{badLegend.hasHiddenMean} | ['max','last'] flagged=&#36;{goodLegend.hasHiddenMean}&#96;,
@@ -4300,7 +4300,7 @@ TASK 2 AUDIT : PASS</div>
 [Lie 5 · Gap] gap-scrape-timeout -&gt; diagnosis=TODO isTrafficZero=true
 [Lie 5 · Gap] gap-container-restart -&gt; diagnosis=TODO isTrafficZero=true
 [Lie 5 · Gap] gap-real-zero-traffic -&gt; diagnosis=TODO isTrafficZero=true
-[Lie 6 · Legend] Lesson 4.2 baseline: mean=39.5ms vs p50=15.2ms / p99=989.4ms
+[Lie 6 · Legend] LabFlow baseline: mean=39.5ms vs p50=15.2ms / p99=989.4ms
 [Lie 6 · Legend] 12-pt p99 series: mean=0.0ms max=0.0ms last=0.0ms | ['mean'] flagged=false | ['max','last'] flagged=false
 [Layout Rule 1 · Dual-Axis] mixedUnits=false pearsonR=0.0000 correlationProvesCausation=true
   recommendation: TODO
@@ -4317,7 +4317,7 @@ TASK 3 AUDIT : FAIL</div>
 [Lie 5 · Gap] gap-scrape-timeout -&gt; diagnosis=SCRAPE_TIMEOUT_OUR_FAULT isTrafficZero=false
 [Lie 5 · Gap] gap-container-restart -&gt; diagnosis=TARGET_RESTARTING_OUR_FAULT isTrafficZero=false
 [Lie 5 · Gap] gap-real-zero-traffic -&gt; diagnosis=GENUINE_ZERO_TRAFFIC isTrafficZero=true
-[Lie 6 · Legend] Lesson 4.2 baseline: mean=39.5ms vs p50=15.2ms / p99=989.4ms
+[Lie 6 · Legend] LabFlow baseline: mean=39.5ms vs p50=15.2ms / p99=989.4ms
 [Lie 6 · Legend] 12-pt p99 series: mean=525.8ms max=4000.0ms last=4000.0ms | ['mean'] flagged=true | ['max','last'] flagged=false
 [Layout Rule 1 · Dual-Axis] mixedUnits=true pearsonR=0.8774 correlationProvesCausation=false
   recommendation: Split into two stacked panels with a shared time cursor, then verify the hypothesis with a trace or log (correlation is a prompt, never a finding).
@@ -5422,7 +5422,7 @@ TASK 2 AUDIT : PASS</div>
 [Lie 5 · Gap] gap-scrape-timeout -&gt; diagnosis=SCRAPE_TIMEOUT_OUR_FAULT isTrafficZero=false
 [Lie 5 · Gap] gap-container-restart -&gt; diagnosis=TARGET_RESTARTING_OUR_FAULT isTrafficZero=false
 [Lie 5 · Gap] gap-real-zero-traffic -&gt; diagnosis=GENUINE_ZERO_TRAFFIC isTrafficZero=true
-[Lie 6 · Legend] Lesson 4.2 baseline: mean=39.5ms vs p50=15.2ms / p99=989.4ms
+[Lie 6 · Legend] LabFlow baseline: mean=39.5ms vs p50=15.2ms / p99=989.4ms
 [Lie 6 · Legend] 12-pt p99 series: mean=525.8ms max=4000.0ms last=4000.0ms | ['mean'] flagged=true | ['max','last'] flagged=false
 [Layout Rule 1 · Dual-Axis] mixedUnits=true pearsonR=0.8774 correlationProvesCausation=false
   recommendation: Split into two stacked panels with a shared time cursor, then verify the hypothesis with a trace or log (correlation is a prompt, never a finding).

@@ -7,7 +7,7 @@
  * Không ghi giá, hạn mức, tên model ở đây.
  */
 import { labEmbed } from '../../_labs.mjs';
-import { bang, cheo, ds, hoi, kiem, lk, ma, ra, so } from './_ch10.mjs';
+import { ngoai, bang, cheo, ds, hoi, kiem, lk, ma, ra, so } from './_ch10.mjs';
 
 const LUAT = `
 {
@@ -86,6 +86,10 @@ Tôi đang phải đoán
 - Không gộp hoa thường hay khoảng trắng.
 - GET /lich không cần lọc.`;
 
+import G10_2 from './giang/aic-10-2.mjs';
+import G10_3 from './giang/aic-10-3.mjs';
+import G10_4 from './giang/aic-10-4.mjs';
+
 export default {
   lessons: [
     {
@@ -95,6 +99,7 @@ export default {
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358. Nhiệm vụ 10 phút: một tệp luật bảy dòng đưa 14 yêu cầu từ 10 câu hỏi xuống 4, và 3 việc nguy hiểm bị cấm hẳn. Thứ tự deny, ask, allow; bẫy luật quá rộng (git -C . push lọt qua); auto mode là ai xét; hộp cát chặn thứ luật không chặn được, và vì sao 7 bài test bỗng đỏ. Có mô phỏng xưởng luật.',
       content: `
+${G10_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Claude Code</span>
 <h2>Allow, ask, deny: fewer questions, better guarded</h2>
@@ -328,6 +333,7 @@ ${ds(['Deny, rồi ask, rồi allow. Khớp cái đầu tiên là thắng.', 'Ch
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358. Nhiệm vụ 10 phút: cùng một câu giao việc mơ hồ, một lượt làm luôn và một lượt lập kế hoạch trước, chạy thật cả hai. Làm luôn thì 13 test xanh mà ô chọn vẫn nói sai. Đọc phần "đang phải đoán", sửa kế hoạch hai chỗ rồi mới cho làm. Lùi lại bằng Esc Esc, và thứ /rewind không trả lại được.',
       content: `
+${G10_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Claude Code</span>
 <h2>Plan first, and go back when it goes wrong</h2>
@@ -409,6 +415,9 @@ git clean -n              # list new files first; -f really deletes them`)}
 <h3>The agent keeps repairing its own repair. What do you do?</h3>
 <p>You say "the selector is wrong". It fixes one thing and breaks another. You say it again. After the second failed try, stop correcting. The conversation is now full of wrong attempts, and the agent keeps reading them. Rewind to before the first try, and put what you learned into the first message.</p>
 ${labEmbed('dev-lab', 'decide', 'plan', 'en', 'five moments from one task: plan, approve, correct, or go back')}
+
+<h3>You do not know what you want yet?</h3>
+<p>Swap roles. Type: "I want to filter by room but I have not thought it through. Interview me until you can write the spec, then write it to SPEC.md." It asks questions with ready choices: what does an empty room show, who may book, what does a conflict say. When the file exists, open a fresh session and build from it, so the interview is not carried along. This comes from the ${ngoai('https://code.claude.com/docs/en/best-practices', 'Best practices page')}.</p>
 
 <h3>When is a plan a waste?</h3>
 <p>If you can say the change in one sentence and know which line it is, just ask. A typo, a colour, a log line. Plan when at least one of these is true: more than two files, something users can see, data that will be changed, or you simply cannot picture the result.</p>
@@ -527,6 +536,9 @@ git clean -n              # xem trước các tệp mới; -f mới xoá thật`
 <p>Bạn nói "ô chọn sai rồi". Nó sửa một chỗ, hỏng chỗ khác. Bạn nói lại lần nữa. Hỏng lần thứ hai thì thôi đừng nhắc tiếp. Cuộc trò chuyện giờ đầy những lần thử sai, và agent vẫn đọc lại hết chỗ đó. Lùi về trước lần thử đầu, rồi đưa điều bạn vừa học được vào ngay tin nhắn đầu tiên.</p>
 ${labEmbed('dev-lab', 'decide', 'plan', 'vi', 'năm khoảnh khắc trong một việc: lập kế hoạch, duyệt, sửa, hay lùi lại')}
 
+<h3>Chính bạn cũng chưa biết mình muốn gì?</h3>
+<p>Đảo vai. Gõ: "Mình muốn cho lọc theo phòng nhưng chưa nghĩ kỹ. Phỏng vấn mình tới khi bạn viết được bản mô tả, rồi ghi vào SPEC.md." Nó hỏi từng câu có sẵn lựa chọn: phòng trống hiện gì, ai được đặt, đặt trùng thì báo thế nào. Có tệp rồi thì mở phiên mới và làm theo tệp đó, để nó không phải cõng cả buổi hỏi đáp. Cách này nằm trong ${ngoai('https://code.claude.com/docs/en/best-practices', 'trang Best practices')}.</p>
+
 <h3>Khi nào kế hoạch là phí thời gian?</h3>
 <p>Nếu bạn nói được thay đổi bằng một câu và biết nó ở dòng nào thì cứ giao luôn. Một lỗi chính tả, một cái màu, một dòng log. Hãy lập kế hoạch khi có ít nhất một điều sau: đụng hơn hai tệp, người dùng nhìn thấy được, dữ liệu sẽ bị đổi, hoặc đơn giản là bạn chưa hình dung ra kết quả.</p>
 
@@ -571,6 +583,7 @@ ${ds(['Sửa trên bản kế hoạch hai mươi dòng, đừng đợi bản dif
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358. Nhiệm vụ 10 phút: viết CLAUDE.md mười ba dòng rồi giao lại đúng một câu, xem kết quả khác thế nào (bốn lượt chạy thật: 0/2 theo quy ước khi không có tệp, 2/2 khi có). Tệp nào nạp lúc nào, luật theo đường dẫn, AGENTS.md, bộ nhớ tự động. Agent hiểu luật hẹp hơn bạn nghĩ: hai chỗ bị bỏ sót.',
       content: `
+${G10_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Claude Code</span>
 <h2>CLAUDE.md: say it once</h2>
@@ -621,6 +634,10 @@ Quy ước tên phòng trong CLAUDE.md phải đúng ở mọi chỗ so tên ph�
 Tìm hết các chỗ, liệt kê ra, viết test đỏ trước rồi sửa bằng một hàm dùng chung.`)}
 <p>It found four more places: the booking check, the table filter, the room selector, and the sort order. After that, 22 tests are green and the second person gets <code>409</code>. It also told me that it had replaced an old test, because that test asked for the opposite of CLAUDE.md. I had written "not today" in lesson 10.3. Today is the day, so I agreed. <strong>Always read that part of the answer.</strong></p>
 <p>Then I improved the file by one line, so that next time I do not have to ask: "every comparison goes through <code>chuanPhong</code>".</p>
+
+<h3>When do you add a line?</h3>
+<p>Wrong once: fix it in the chat. Wrong the same way twice: write one line. Something a new teammate would need: write it now. Something the code already shows: leave it out, because every task from now on has to carry that line.</p>
+<p>The file also goes stale. When you change the test command, change that line in the same commit. Otherwise the agent believes the file and runs the old command.</p>
 
 <h3>Which file loads, and when?</h3>
 <p>I put a different word into each file and read the packets that Claude Code sent out. This is what I saw:</p>
@@ -725,6 +742,10 @@ Quy ước tên phòng trong CLAUDE.md phải đúng ở mọi chỗ so tên ph�
 Tìm hết các chỗ, liệt kê ra, viết test đỏ trước rồi sửa bằng một hàm dùng chung.`)}
 <p>Nó tìm ra thêm bốn chỗ: kiểm trùng lịch, lọc bảng, ô chọn phòng, và thứ tự sắp xếp. Sau đó 22 bài test xanh, và người thứ hai nhận <code>409</code>. Nó còn báo là đã thay một bài test cũ, vì bài đó đòi điều ngược với CLAUDE.md. Ở bài 10.3 mình đã viết "chưa phải hôm nay". Giờ là hôm nay rồi, nên mình đồng ý. <strong>Phần đó trong câu trả lời thì lúc nào cũng phải đọc.</strong></p>
 <p>Rồi mình thêm một dòng vào tệp để lần sau khỏi nhắc: "mọi chỗ so tên phòng đều đi qua <code>chuanPhong</code>".</p>
+
+<h3>Khi nào thêm một dòng?</h3>
+<p>Nó sai một lần thì sửa trong chat. Sai y hệt lần thứ hai thì viết một dòng. Điều người mới vào nhóm cũng cần biết thì viết luôn. Còn điều nhìn mã là thấy thì đừng viết, vì mỗi dòng trong tệp là mọi việc sau này phải cõng theo.</p>
+<p>Tệp này cũng già đi. Đổi lệnh test thì sửa dòng ấy ngay trong cùng một commit, nếu không nó sẽ tin tệp và chạy lệnh cũ.</p>
 
 <h3>Tệp nào nạp, và lúc nào?</h3>
 <p>Mình đặt vào mỗi tệp một chữ khác nhau, rồi đọc các gói tin Claude Code gửi đi. Đây là thứ mình thấy:</p>

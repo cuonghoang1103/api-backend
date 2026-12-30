@@ -156,4 +156,49 @@ export const TINH_HUONG: Record<string, Bo> = {
     ],
     ket: ['No tools it does not need, shut when it cannot answer, and the test has the last word.', 'Không đưa công cụ thừa, không trả lời được thì đóng, và test là người chốt.'],
   },
+  effort: {
+    ten: ['Five tasks, one quota', 'Năm việc, một hạn mức'],
+    canh: ['A working day on datlich. For every task you choose a model and how hard it should think.', 'Một ngày làm việc với datlich. Mỗi việc bạn chọn một mô hình và cho nó nghĩ nhiều hay ít.'],
+    buoc: [
+      { ten: ['A small, clear task', 'Việc nhỏ, rõ ràng'], hoi: ['Add GET /khoe that returns {"ok":true}, with one test. Which setting?', 'Thêm GET /khoe trả về {"ok":true}, kèm một test. Chọn mức nào?'], chon: [
+        { chu: ['The strongest model, highest effort. Better safe than sorry.', 'Mô hình mạnh nhất, nghĩ nhiều nhất. Cho chắc.'], sau: ['The result would be the same ten lines. You only pay more for them.', 'Kết quả vẫn là chừng mười dòng ấy. Chỉ là bạn trả nhiều hơn.'] },
+        { chu: ['A light model or low effort.', 'Mô hình nhẹ, hoặc mức nghĩ thấp.'], dung: true, sau: ['Yes. We ran it five ways and all five were green, with almost the same diff.', 'Đúng. Mình đã chạy năm kiểu, kiểu nào cũng xanh, bản sửa gần như nhau.'] }] },
+      { ten: ['A task with hidden corners', 'Việc có góc khuất'], hoi: ['“Sometimes the whole site dies.” A bug report with one clue. What do you change?', '“Thỉnh thoảng cả trang chết.” Một báo lỗi với đúng một manh mối. Bạn đổi gì?'], chon: [
+        { chu: ['Raise the effort, and say how the result will be checked.', 'Nâng mức nghĩ, và nói rõ kết quả sẽ được kiểm thế nào.'], dung: true, sau: ['Yes. Both help. If you can only do one, say how it will be checked.', 'Đúng. Cả hai đều có ích. Chỉ làm được một thì chọn nói rõ cách kiểm.'] },
+        { chu: ['Keep it low and send “still broken” until it works.', 'Để mức thấp, rồi nhắn “vẫn lỗi” tới khi được thì thôi.'], sau: ['Every round sends the whole conversation again, and “still broken” tells it nothing new.', 'Mỗi vòng là một lần gửi lại cả cuộc trò chuyện, mà “vẫn lỗi” thì chẳng cho nó biết thêm gì.'] },
+        { chu: ['Ten agents at once.', 'Mười agent cùng lúc.'], sau: ['One clue does not become ten when ten people look at it.', 'Một manh mối đâu thành mười khi có mười người nhìn.'] }] },
+      { ten: ['In the middle of a session', 'Giữa phiên'], hoi: ['An hour in, a tiny task comes up. Switch to the light model just for this one?', 'Đang làm được một tiếng thì có việc bé tí chen vào. Đổi sang mô hình nhẹ cho riêng việc này?'], chon: [
+        { chu: ['Yes, it is cheaper per token.', 'Đổi chứ, mỗi token rẻ hơn mà.'], sau: ['The new model has nothing in its cache, so it must read the whole hour again at full price.', 'Mô hình mới chưa có gì trong bộ đệm, nên phải đọc lại cả tiếng đồng hồ kia với giá đầy đủ.'] },
+        { chu: ['No. Do it here, or open a new session for it.', 'Không. Làm luôn ở đây, hoặc mở phiên mới cho nó.'], dung: true, sau: ['Yes. Change between tasks, not in the middle of one.', 'Đúng. Đổi giữa hai việc, đừng đổi khi đang dở một việc.'] }] },
+      { ten: ['Limit reached', 'Hết hạn mức'], hoi: ['The message says you have reached your session limit, and it resets at 19:10. What helps?', 'Màn hình báo bạn đã hết hạn mức của phiên, 19 giờ 10 đặt lại. Cách nào có ích?'], chon: [
+        { chu: ['Switch to a lighter model.', 'Đổi sang mô hình nhẹ hơn.'], sau: ['That limit is shared by all models. Only a message that names one model is solved this way.', 'Hạn mức này chung cho mọi mô hình. Chỉ khi thông báo nêu tên một mô hình thì đổi mới có tác dụng.'] },
+        { chu: ['Reinstall Claude Code.', 'Cài lại Claude Code.'], sau: ['The count is kept with your account, not on your machine.', 'Con số ấy nằm ở tài khoản, không nằm trên máy bạn.'] },
+        { chu: ['Commit, write down the next step, and come back later.', 'Commit, ghi lại bước tiếp theo, rồi quay lại sau.'], dung: true, sau: ['Yes. And when you are back, look at /usage to see what ate it.', 'Đúng. Lúc quay lại thì mở /usage xem cái gì đã ngốn hết.'] }] },
+      { ten: ['It got it wrong', 'Nó làm sai'], hoi: ['The answer is wrong. What do you look at first?', 'Kết quả sai. Bạn xem cái gì trước?'], chon: [
+        { chu: ['My request: did it say what “right” looks like?', 'Lời giao của mình: đã nói thế nào là đúng chưa?'], dung: true, sau: ['Yes. A stronger model cannot read what you did not write. Raise the effort after that.', 'Đúng. Mô hình mạnh hơn cũng không đọc được điều bạn chưa viết. Sửa lời giao rồi hãy nâng mức.'] },
+        { chu: ['The model: take a bigger one.', 'Mô hình: đổi sang con to hơn.'], sau: ['Sometimes that is it. But most wrong answers start with a missing sentence.', 'Đôi khi đúng là vậy. Nhưng phần lớn câu trả lời sai bắt đầu từ một câu còn thiếu.'] }] },
+    ],
+    ket: ['Say clearly what right looks like, start in the middle, go up when the task is hard, and change only between tasks.', 'Nói rõ thế nào là đúng, bắt đầu ở mức giữa, việc khó thì nâng, và chỉ đổi giữa hai việc.'],
+  },
+  study: {
+    ten: ['Whose brain is working?', 'Não ai đang làm việc?'],
+    canh: ['You are learning about loops and sorting. The exercise: join time ranges that touch. Claude is open in the next window.', 'Bạn đang học vòng lặp và sắp xếp. Bài tập: gộp các khoảng giờ chạm nhau. Claude mở sẵn ở cửa sổ bên cạnh.'],
+    buoc: [
+      { ten: ['The first minute', 'Phút đầu tiên'], hoi: ['You have just read the exercise. What do you do?', 'Bạn vừa đọc xong đề. Làm gì trước?'], chon: [
+        { chu: ['Set a timer for 20 minutes and write my own draft.', 'Đặt đồng hồ 20 phút, tự viết bản nháp.'], dung: true, sau: ['Yes. A bad draft shows you where you are stuck. That is what you can ask about.', 'Đúng. Bản nháp dở cho thấy mình kẹt ở đâu. Có chỗ kẹt mới có cái để hỏi.'] },
+        { chu: ['Ask for the solution, to have a model to learn from.', 'Xin lời giải để có mẫu mà học.'], sau: ['It reads easily, and you believe you can do it. The feeling and the skill are different things.', 'Đọc thì trôi, và bạn tưởng mình làm được. Cảm giác ấy với làm được là hai chuyện.'] }] },
+      { ten: ['Stuck', 'Kẹt rồi'], hoi: ['Two tests are green, one is red. You do not see why. What do you send?', 'Hai test xanh, một test đỏ, chưa hiểu vì sao. Bạn gửi gì?'], chon: [
+        { chu: ['The file and “fix this”.', 'Cả tệp, kèm câu “sửa giúp mình”.'], sau: ['One line changes, the test is green, and you still do not know why.', 'Một dòng đổi, test xanh, mà bạn vẫn chưa biết vì sao.'] },
+        { chu: ['Nothing. I will stare at it for three hours.', 'Không gửi gì. Ngồi nhìn nó ba tiếng.'], sau: ['Brave, but expensive. After a real attempt, a hint is allowed.', 'Gan đấy, nhưng đắt. Thử thật sự rồi thì được xin gợi ý.'] },
+        { chu: ['What I think is happening, and a request for one question back.', 'Điều mình đang nghĩ, và xin nó hỏi lại đúng một câu.'], dung: true, sau: ['Yes. It sees where your thinking bends, and you find the line yourself.', 'Đúng. Nó thấy chỗ bạn nghĩ lệch, còn dòng sai thì tự bạn tìm ra.'] }] },
+      { ten: ['All green', 'Xanh hết'], hoi: ['Your version works. Are you finished?', 'Bản của bạn chạy rồi. Xong chưa?'], chon: [
+        { chu: ['Yes, on to the next one.', 'Xong, sang bài khác.'], sau: ['You can. But the cheapest lesson of the day is still in front of you.', 'Cũng được. Nhưng bài học rẻ nhất hôm nay vẫn còn nằm đó.'] },
+        { chu: ['Now I ask it to mark my work and to say where, not how.', 'Giờ mới nhờ nó chấm, chỉ nói chỗ nào, không nói sửa sao.'], dung: true, sau: ['Yes. This is where AI helps a learner most: after the attempt.', 'Đúng. Đây là lúc AI giúp người học nhiều nhất: sau khi đã tự làm.'] },
+        { chu: ['I ask it to rewrite my code more beautifully and copy that.', 'Nhờ nó viết lại cho đẹp rồi chép vào.'], sau: ['Then the version you hand in is not yours, and you cannot explain it.', 'Vậy bản bạn nộp không còn là của bạn, và bạn không giải thích được nó.'] }] },
+      { ten: ['Tomorrow morning', 'Sáng hôm sau'], hoi: ['How do you find out whether you really learned it?', 'Làm sao biết mình đã học được thật?'], chon: [
+        { chu: ['Empty file, no AI, write it again.', 'Mở tệp trống, tắt AI, viết lại.'], dung: true, sau: ['Yes. If it works, it is yours. If not, you know which part to repeat.', 'Đúng. Viết được thì nó là của bạn. Không được thì biết phải học lại đoạn nào.'] },
+        { chu: ['Read yesterday\'s chat again.', 'Đọc lại đoạn chat hôm qua.'], sau: ['You will recognise every line. Recognising is not remembering.', 'Dòng nào bạn cũng thấy quen. Mà thấy quen chưa phải là nhớ.'] }] },
+    ],
+    ket: ['Ask for a hint, do it yourself, then ask for a mark. And one day later, an empty file.', 'Xin gợi ý, tự làm, rồi mới nhờ chấm. Một ngày sau thì mở tệp trống viết lại.'],
+  },
 };

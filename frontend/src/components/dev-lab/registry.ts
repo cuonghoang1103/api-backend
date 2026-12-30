@@ -94,7 +94,7 @@ export const DEV_LABS: Record<string, LabDef> = {
     en: 'The agent did this. What would you do?', vi: 'Agent làm thế này. Bạn xử lý sao?', chapterEn: 'AI', chapterVi: 'AI',
     descEn: 'Short situations taken from real sessions with coding agents. Choose what to do and see what it leads to.',
     descVi: 'Những tình huống ngắn lấy từ các buổi làm việc thật với agent viết code. Chọn cách xử lý và xem nó dẫn tới đâu.',
-    presets: ['plan', 'memory', 'skill', 'hook', 'mcp', 'ci'],
+    presets: ['plan', 'memory', 'skill', 'hook', 'mcp', 'ci', 'effort', 'study'],
     load: () => import('./DecideSim'),
   },
   context: {

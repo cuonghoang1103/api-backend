@@ -113,6 +113,17 @@ Give a full solution only when I write exactly: "show me the solution".
 When I finish, ask me 3 questions to check that I understand.</div>
 <p>This is an instruction, not a lock. The model may forget it, and you can always type the sentence that asks for the solution. The discipline is still yours.</p>
 
+<h3>Use Claude to learn without handing over your brain</h3>
+<p>Everything above fits into one rhythm. Keep the order, whatever tool you use next year:</p>
+<ol>
+<li><strong>Try</strong> alone for 20 minutes, even if the draft is bad.</li>
+<li><strong>Ask for one hint</strong>, after you have written down what you think.</li>
+<li><strong>Do it yourself</strong> until it works.</li>
+<li><strong>Then ask for a mark</strong>: where it is weak, not how to repair it.</li>
+</ol>
+<p>The AI comes in at steps 2 and 4. Steps 1 and 3 are yours. In lesson 10.12 four lines in a file hold Claude to this order: asked to "just fix it", it said no and asked a question back.</p>
+<a class="link-card lien-ket-cheo" href="/courses/ai-coding/learn?lessonSlug=ai-10-12-moi-noi" target="_blank" rel="noopener"><span class="lc-ico">🎓</span><span class="lc-body"><span class="lc-title">This course · 10.12: Learning with Claude</span><span class="lc-sub">The four lines, and what Claude answered</span></span></a>
+
 <h3>When it is fine to let AI do it</h3>
 <p>Not every task is for learning. Bulk renaming, sample data, boilerplate you have already written many times: giving that to AI is reasonable if the rules allow it. One question helps you decide: <em>"Is this skill something the course is teaching, or something an interviewer will ask about?"</em> If yes, do it yourself.</p>
 
@@ -243,6 +254,17 @@ nhận xét. Câu nào mình sai thì chỉ nói sai ở đâu, đừng trả l�
 Chỉ đưa lời giải đầy đủ khi tôi viết đúng câu: "cho tôi xem lời giải".
 Khi tôi làm xong, hỏi tôi 3 câu để kiểm tôi có hiểu không.</div>
 <p>Đây là lời dặn, không phải ổ khóa. Mô hình có thể quên, và bạn luôn có thể gõ câu xin lời giải. Phần kỷ luật vẫn nằm ở bạn.</p>
+
+<h3>Dùng Claude để học mà không giao não</h3>
+<p>Tất cả những điều ở trên gói lại thành một nhịp. Giữ đúng thứ tự này, dù sang năm bạn dùng công cụ nào:</p>
+<ol>
+<li><strong>Thử</strong> một mình 20 phút, bản nháp dở cũng được.</li>
+<li><strong>Xin một gợi ý</strong>, sau khi đã viết ra điều mình nghĩ.</li>
+<li><strong>Tự làm</strong> cho tới khi chạy.</li>
+<li><strong>Rồi mới nhờ chấm</strong>: yếu ở chỗ nào, không nói sửa sao.</li>
+</ol>
+<p>AI chỉ bước vào ở bước 2 và bước 4. Bước 1 và 3 là của bạn. Ở bài 10.12, bốn dòng trong một tệp giữ được Claude theo đúng thứ tự này: nhờ nó "sửa giúp đi" mà nó từ chối, rồi hỏi ngược lại.</p>
+<a class="link-card lien-ket-cheo" href="/courses/ai-coding/learn?lessonSlug=ai-10-12-moi-noi" target="_blank" rel="noopener"><span class="lc-ico">🎓</span><span class="lc-body"><span class="lc-title">Khoá này · 10.12: Học cùng Claude</span><span class="lc-sub">Bốn dòng dặn, và Claude đã trả lời ra sao</span></span></a>
 
 <h3>Khi nào nên để AI làm luôn</h3>
 <p>Không phải việc gì cũng để học. Đổi tên hàng loạt, tạo dữ liệu mẫu, viết phần khung lặp lại mà bạn đã tự viết nhiều lần: giao cho AI là hợp lý, nếu quy định cho phép. Một câu hỏi giúp quyết định: <em>"Kỹ năng này có phải là thứ môn học đang dạy, hoặc thứ người phỏng vấn sẽ hỏi không?"</em> Nếu có, tự làm.</p>

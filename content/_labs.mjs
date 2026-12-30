@@ -99,7 +99,7 @@ export const DEV_SIMS = {
   agent: ['answer', 'approve', 'inject', 'limit'],
   permit: ['manual', 'edits', 'rule'],
   rules: ['none', 'wide', 'good'],
-  decide: ['plan', 'memory', 'skill', 'hook', 'mcp', 'ci'],
+  decide: ['plan', 'memory', 'skill', 'hook', 'mcp', 'ci', 'effort', 'study'],
   context: ['play', 'lazy'],
   parallel: ['same', 'apart'],
   rag: ['hit', 'cut', 'none', 'old'],

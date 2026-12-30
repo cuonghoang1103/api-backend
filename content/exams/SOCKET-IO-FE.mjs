@@ -7,7 +7,7 @@
  * engine.io-parser 5.2.3, Node v22.21.0 (macOS arm64) — không chép từ trí nhớ,
  * và bản giải mã packet còn được đối chiếu lại bằng chính `socket.io-parser`.
  *
- * ⚠️ BA CHỖ MÁY KHÁC GIÁO TRÌNH, đã đo lại và ĐỀ THEO MÁY:
+ * ⚠️ BA CHỖ DỄ NHỚ SAI, đã đo lại và ĐỀ THEO MÁY (giáo trình đã sửa theo, 30/12/2026):
  *
  *   • `io.to(A).to(B)` là HỢP (union), KHÔNG phải giao (intersection).
  *     Giáo trình nói "intersection" ở ba chỗ — s03-room.mjs:86, :579 và cả
@@ -87,8 +87,8 @@ export default {
           ),
           options: [
             B(
-              'It is engine.io — a connection manager doing pings and transport upgrades — wrapped in namespaces and rooms, a routing layer above it',
-              'Nó là engine.io — một trình quản lý kết nối lo ping và nâng cấp transport — được bọc bởi namespace và room, một tầng định tuyến nằm trên',
+              'It is engine.io, which manages the connection, plus a routing layer of namespaces and rooms above it',
+              'Nó là engine.io, thứ quản lý kết nối, cộng thêm một tầng định tuyến gồm namespace và room nằm trên',
             ),
             B(
               'It is a rewrite of the WebSocket protocol with its own opcodes, so it does not run over an ordinary HTTP server',
@@ -122,8 +122,8 @@ export default {
               'Không quyết định gì ở client: đó là một gợi ý gửi lên máy chủ, máy chủ chọn transport rồi báo lại client dùng cái nào',
             ),
             B(
-              'The order they are tried: WebSocket first, and polling only after the WebSocket attempt has failed',
-              'Thứ tự thử: WebSocket trước, còn polling chỉ dùng sau khi lượt thử WebSocket đã hỏng',
+              'The order they are tried: this client opens on WebSocket, where the default would open on polling',
+              'Thứ tự thử: client này mở bằng WebSocket, trong khi mặc định sẽ mở bằng polling',
             ),
             B(
               'That both are used at once — events go over WebSocket while acks come back over polling',
@@ -134,10 +134,10 @@ export default {
               'Chỉ quyết định transport nào được PHÉP — client vẫn mở bằng polling trước rồi mới nâng cấp nếu proxy cho đi qua',
             ),
           ],
-          correct: 3,
+          correct: 1,
           explanation: EX(
-            'The array is a <b>permission list, not a sequence</b>. By default the client always begins with an HTTP long-poll — it is the thing that gets through every corporate proxy — and then attempts an upgrade to WebSocket in the background. Measured on a local sandbox: <code>connection</code> fires with <code>transport = polling</code>, and the upgrade lands about 10ms later. Reading the array as a try-order is the single most common misreading of socket.io config, and the course keeps it in its "intuitions that lost to measurement" column for that reason. If you genuinely want to skip polling you write ' + c("transports: ['websocket']") + ' — one entry — and accept that the 3-5% of users behind an upgrade-stripping proxy simply cannot connect at all.',
-            'Cái mảng đó là một <b>danh sách cho phép, không phải một trình tự</b>. Mặc định client luôn khởi đầu bằng một lượt long-poll HTTP — thứ lọt được qua mọi proxy công ty — rồi mới ngầm thử nâng cấp lên WebSocket. Đo thật trên hộp cát cục bộ: <code>connection</code> nổ với <code>transport = polling</code>, và cú upgrade tới sau đó khoảng 10ms. Đọc cái mảng như một thứ tự thử là kiểu hiểu sai phổ biến nhất về cấu hình socket.io, và giáo trình xếp nó vào cột "trực giác thua đo lường" chính vì thế. Nếu bạn thật sự muốn bỏ hẳn polling thì viết ' + c("transports: ['websocket']") + ' — đúng một phần tử — và chấp nhận rằng 3-5% người dùng nằm sau proxy chặn upgrade sẽ không kết nối được chút nào.',
+            'On the CLIENT the array <b>is</b> the order. Measured with socket.io-client 4.8.3 by reading <code>engine.transport.name</code> at <code>open</code>: <code>["websocket","polling"]</code> opens on WebSocket, <code>["polling","websocket"]</code> and the default open on polling and upgrade a few milliseconds later. The second half surprises people: when the first transport fails, the client does <b>not</b> move to the next one on its own. Since engine.io-client 6.6 that needs <code>tryAllTransports: true</code>; without it the client keeps retrying WebSocket behind a proxy that strips the upgrade, and never connects. The "permission list" reading is true of the option of the same name on the SERVER, which only says what is allowed.',
+            'Ở phía CLIENT, cái mảng đó <b>chính là</b> thứ tự. Đo với socket.io-client 4.8.3 bằng cách đọc <code>engine.transport.name</code> lúc <code>open</code>: <code>["websocket","polling"]</code> mở bằng WebSocket, còn <code>["polling","websocket"]</code> và mặc định mở bằng polling rồi nâng cấp sau vài mili giây. Nửa sau hay làm người ta bất ngờ: khi transport đầu hỏng, client <b>không</b> tự chuyển sang cái kế tiếp. Từ engine.io-client 6.6, việc đó cần <code>tryAllTransports: true</code>; thiếu nó, client đứng sau proxy cắt upgrade cứ thử lại WebSocket mãi mà không bao giờ nối được. Cách đọc "danh sách được phép" chỉ đúng với tuỳ chọn cùng tên ở phía MÁY CHỦ, nơi nó chỉ nói cái gì được cho phép.',
           ),
         }),
 
@@ -154,7 +154,7 @@ export default {
           ),
           options: [
             B('20 seconds — <code>pingTimeout</code> is measured from the moment the connection is opened', '20 giây — <code>pingTimeout</code> tính từ lúc kết nối được mở'),
-            B('45 seconds — the client may die right after answering a ping, so the server waits a whole interval and then the timeout', '45 giây — client có thể chết ngay sau khi vừa trả lời một cái ping, nên máy chủ chờ trọn một chu kỳ rồi mới tới lượt timeout'),
+            B('45 seconds — the client may die right after a pong, so a whole interval passes, then the timeout', '45 giây — client có thể chết ngay sau một cái pong, nên trôi trọn một chu kỳ rồi mới tới timeout'),
             B('25 seconds — the server declares the socket dead as soon as one <code>pingInterval</code> passes with no traffic', '25 giây — máy chủ tuyên bố socket đã chết ngay khi trôi qua một <code>pingInterval</code> mà không có lưu lượng nào'),
             B('It cannot be known from this frame: detection depends on the operating system TCP keepalive, not on these two numbers', 'Không thể biết từ frame này: việc phát hiện phụ thuộc keepalive TCP của hệ điều hành chứ không phải hai con số kia'),
           ],
@@ -179,7 +179,7 @@ export default {
           options: [
             B('The second frame arrived after the transport upgrade, and an upgrade always issues a new session id', 'Frame thứ hai tới sau cú nâng cấp transport, mà nâng cấp thì luôn cấp một session id mới'),
             B('One of them is the id the load balancer assigned; socket.io keeps it separate so stickiness can be verified', 'Một trong hai là id do bộ cân bằng tải gán; socket.io giữ riêng nó để có thể kiểm tra tính dính'),
-            B('They belong to two different layers: the first is the engine.io connection, the second is one socket.io session on it — one connection can carry several namespaces', 'Chúng thuộc hai tầng khác nhau: cái đầu là kết nối engine.io, cái sau là một phiên socket.io trên đó — một kết nối cõng được nhiều namespace'),
+            B('They sit on two layers: an engine.io connection, and one socket.io session carried on it', 'Chúng ở hai tầng: một kết nối engine.io, và một phiên socket.io chạy trên đó'),
             B('The first is a temporary handshake nonce that is thrown away once authentication has passed', 'Cái đầu là một nonce bắt tay tạm thời, bị vứt đi ngay khi việc xác thực đã qua'),
           ],
           correct: 2,
@@ -235,8 +235,8 @@ export default {
               'Đó là session id của engine.io, giữ dưới dạng một room để một lần nối lại có thể tự vào lại đúng các room cũ',
             ),
             B(
-              'It is the socket\'s own id: every socket is put into a private room named after <code>socket.id</code> automatically, before your handler runs',
-              'Đó là chính id của socket: mọi socket đều được tự động đưa vào một room riêng mang tên <code>socket.id</code>, trước khi handler của bạn chạy',
+              'It is the socket\'s own id: every socket joins a private room named after itself before your handler runs',
+              'Đó là id của chính socket: mỗi socket tự vào một room riêng mang tên nó, trước khi handler chạy',
             ),
           ],
           correct: 3,
@@ -261,7 +261,7 @@ export default {
             B('Two disconnects happened: the namespace closed first, and the transport closed a moment later', 'Có hai lần ngắt: namespace đóng trước, rồi transport đóng ngay sau đó'),
             B('The reason strings disagree because the client and the server are on different socket.io versions', 'Hai chuỗi lý do lệch nhau vì client và máy chủ chạy hai phiên bản socket.io khác nhau'),
             B('The server string is the real reason and the client string is a generic fallback used whenever the server does not send one', 'Chuỗi phía máy chủ mới là lý do thật, còn chuỗi phía client là giá trị dự phòng chung dùng mỗi khi máy chủ không gửi lý do nào'),
-            B('It is one event described from two sides — each side names the disconnect from its own point of view, so a reason string only means something together with the side that printed it', 'Đó là một sự kiện được mô tả từ hai phía — mỗi phía đặt tên cho lần ngắt theo góc nhìn của mình, nên một chuỗi lý do chỉ có nghĩa khi đi kèm phía đã in nó ra'),
+            B('It is one event seen from two sides, so a reason string only means something with the side that printed it', 'Đó là một sự kiện nhìn từ hai phía, nên chuỗi lý do chỉ có nghĩa khi biết phía nào in ra'),
           ],
           correct: 3,
           explanation: EX(
@@ -284,8 +284,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'The dividing line is <b>deliberate versus unexpected</b>, and only two reasons are deliberate: somebody called <code>disconnect()</code>, on one side or the other. Both set <code>skipReconnect</code>, and the socket reports <code>socket.active === false</code>. Everything else is an accident and the Manager schedules a retry. <b>Including <code>parse error</code></b> — and that is worth checking rather than assuming, because lesson 1.2 files <code>parse error</code> with the deliberate group. Measured by writing an undecodable socket.io frame down a live connection: the client logged <code>disconnect reason="parse error"</code> with <code>socket.active === true</code>, then <code>reconnect_attempt #1</code>, then connected again with a new id. The source agrees: <code>Manager.onclose()</code> calls <code>reconnect()</code> for every reason unless <code>skipReconnect</code> is set, and nothing sets it for a parse failure.',
-            'Ranh giới là <b>cố ý hay ngoài ý muốn</b>, và chỉ có hai lý do là cố ý: có ai đó đã gọi <code>disconnect()</code>, ở phía này hoặc phía kia. Cả hai đều bật <code>skipReconnect</code>, và socket báo <code>socket.active === false</code>. Mọi thứ còn lại là tai nạn, và Manager xếp lịch thử lại. <b>Kể cả <code>parse error</code></b> — và chỗ này đáng đi kiểm chứ đừng tin sẵn, vì bài 1.2 xếp <code>parse error</code> chung nhóm cố ý. Đo thật bằng cách ghi một frame socket.io không giải mã được xuống một kết nối đang sống: client ghi <code>disconnect reason="parse error"</code> với <code>socket.active === true</code>, rồi <code>reconnect_attempt #1</code>, rồi kết nối lại với một id mới. Mã nguồn cũng nói vậy: <code>Manager.onclose()</code> gọi <code>reconnect()</code> với mọi lý do trừ khi <code>skipReconnect</code> được bật, và không có gì bật nó khi giải mã hỏng.',
+            'The dividing line is <b>deliberate versus unexpected</b>, and only two reasons are deliberate: somebody called <code>disconnect()</code>, on one side or the other. Both set <code>skipReconnect</code>, and the socket reports <code>socket.active === false</code>. Everything else is an accident and the Manager schedules a retry. <b>Including <code>parse error</code></b> — and that is worth checking rather than assuming, because it looks like a deliberate rejection. Measured by writing an undecodable socket.io frame down a live connection: the client logged <code>disconnect reason="parse error"</code> with <code>socket.active === true</code>, then <code>reconnect_attempt #1</code>, then connected again with a new id. The source agrees: <code>Manager.onclose()</code> calls <code>reconnect()</code> for every reason unless <code>skipReconnect</code> is set, and nothing sets it for a parse failure.',
+            'Ranh giới là <b>cố ý hay ngoài ý muốn</b>, và chỉ có hai lý do là cố ý: có ai đó đã gọi <code>disconnect()</code>, ở phía này hoặc phía kia. Cả hai đều bật <code>skipReconnect</code>, và socket báo <code>socket.active === false</code>. Mọi thứ còn lại là tai nạn, và Manager xếp lịch thử lại. <b>Kể cả <code>parse error</code></b> — và chỗ này đáng đi kiểm chứ đừng tin sẵn, vì nhìn qua nó rất giống một lần từ chối cố ý. Đo thật bằng cách ghi một frame socket.io không giải mã được xuống một kết nối đang sống: client ghi <code>disconnect reason="parse error"</code> với <code>socket.active === true</code>, rồi <code>reconnect_attempt #1</code>, rồi kết nối lại với một id mới. Mã nguồn cũng nói vậy: <code>Manager.onclose()</code> gọi <code>reconnect()</code> với mọi lý do trừ khi <code>skipReconnect</code> được bật, và không có gì bật nó khi giải mã hỏng.',
           ),
         }),
 
@@ -360,7 +360,7 @@ export default {
           options: [
             B('The POST body exceeded <code>maxHttpBufferSize</code> on worker 1, which rejects oversized polling writes with 400', 'Thân POST vượt <code>maxHttpBufferSize</code> trên worker 1, và worker từ chối lượt ghi polling quá khổ bằng mã 400'),
             B('CORS: the POST is a cross-origin write and worker 1 has a different <code>cors.origin</code> configured from worker 0', 'CORS: lượt POST là một lệnh ghi khác nguồn, và worker 1 cấu hình <code>cors.origin</code> khác worker 0'),
-            B('Worker 1 has never heard of that sid — the session lives in worker 0\'s memory — so it answers <code>{"code":1,"message":"Session ID unknown"}</code>', 'Worker 1 chưa từng nghe tới cái sid đó — phiên nằm trong bộ nhớ của worker 0 — nên nó trả về <code>{"code":1,"message":"Session ID unknown"}</code>'),
+            B('Worker 1 never saw that sid, which lives in worker 0\'s memory: <code>"Session ID unknown"</code>', 'Worker 1 chưa từng thấy sid đó, vì phiên nằm ở bộ nhớ worker 0: <code>"Session ID unknown"</code>'),
             B('The EIO version in the query string is not supported by worker 1, which is running an older engine.io', 'Phiên bản EIO trong chuỗi truy vấn không được worker 1 hỗ trợ vì nó chạy engine.io cũ hơn'),
           ],
           correct: 2,
@@ -382,8 +382,8 @@ export default {
               'Hệ số đó nhỏ hơn thực tế rất nhiều: đo trên lưu lượng dồn dập, polling tốn khoảng 400 lần WebSocket',
             ),
             B(
-              'The direction was right but the mechanism was wrong: at the socket.io layer the two cost the SAME, and the real overhead is the HTTP headers per poll cycle plus the extra latency',
-              'Hướng thì đúng nhưng cơ chế thì sai: ở tầng socket.io hai bên tốn Y HỆT nhau, còn phần tốn thêm thật sự nằm ở header HTTP mỗi chu kỳ poll cộng với độ trễ tăng thêm',
+              'The direction held but not the mechanism: the real overhead is HTTP headers per poll cycle, plus latency',
+              'Hướng thì đúng nhưng cơ chế sai: phần tốn thêm là header HTTP mỗi chu kỳ poll, cộng độ trễ',
             ),
             B(
               'Polling turned out to be cheaper, because batching several events into one HTTP response beats sending separate WebSocket frames',
@@ -408,7 +408,7 @@ export default {
             'Một đội chạy bốn worker, gặp bug "một số người dùng không nhận được gì", gắn <code>@socket.io/redis-adapter</code> vào, và xác nhận dòng log "Redis adapter attached" ở mọi worker. Broadcast giờ đã đủ — nhưng một phần người dùng vẫn không kết nối nổi, với mã HTTP 400 trên các request polling của họ. Vì sao?',
           ),
           options: [
-            B('The adapter shares broadcasts, not sessions — a polling handshake still has to reach one worker, so sticky sessions are a separate requirement it does not replace', 'Adapter chia sẻ broadcast chứ không chia sẻ phiên — một cú bắt tay bằng polling vẫn phải tới đúng một worker, nên tính dính là một yêu cầu riêng mà nó không thay thế được'),
+            B('The adapter shares broadcasts, not sessions, so sticky sessions remain a separate requirement', 'Adapter chia sẻ broadcast chứ không chia sẻ phiên, nên sticky session vẫn là một yêu cầu riêng'),
             B('The adapter needs <code>sharded pub/sub</code> enabled before it can carry handshake traffic across workers', 'Adapter cần bật <code>sharded pub/sub</code> thì mới cõng được lưu lượng bắt tay giữa các worker'),
             B('Redis is rate-limiting the handshake channel; raising <code>maxmemory-policy</code> to <code>noeviction</code> clears it', 'Redis đang giới hạn tốc độ kênh bắt tay; đổi <code>maxmemory-policy</code> sang <code>noeviction</code> là hết'),
             B('Those users are on WebSocket and the adapter only relays polling packets, so their upgrade is refused', 'Những người dùng đó đang ở WebSocket còn adapter chỉ tiếp sức cho packet polling, nên cú nâng cấp của họ bị từ chối'),
@@ -433,7 +433,7 @@ export default {
           ),
           options: [
             B('Whether the Redis adapter is attached, since the adapter name is included in the handshake payload', 'Redis adapter đã được gắn hay chưa, vì tên adapter nằm trong phần tải của cú bắt tay'),
-            B('Whether the timing config you deployed is live — the body carries <code>pingInterval</code> and <code>pingTimeout</code> as the running server sees them', 'Cấu hình thời gian bạn deploy đã sống hay chưa — thân phản hồi mang <code>pingInterval</code> và <code>pingTimeout</code> đúng như máy chủ đang chạy nhìn thấy'),
+            B('Whether the timing config is live — the body carries <code>pingInterval</code> and <code>pingTimeout</code>', 'Cấu hình thời gian đã có hiệu lực chưa — thân phản hồi mang <code>pingInterval</code> và <code>pingTimeout</code>'),
             B('Whether this user is authorised, because the JWT middleware runs before the handshake body is written', 'Người dùng này có quyền hay không, vì middleware JWT chạy trước khi thân bắt tay được ghi ra'),
             B('Whether WebSocket is reachable end to end, because the handshake only succeeds once the upgrade has been negotiated', 'WebSocket có thông suốt đầu-cuối hay không, vì cú bắt tay chỉ thành công khi đã thương lượng xong việc nâng cấp'),
           ],
@@ -469,8 +469,8 @@ export default {
               'Dữ liệu nhị phân luôn bị tách làm hai để client bắt đầu vẽ từ chỗ giữ trước khi các byte tới hết',
             ),
             B(
-              'The buffer travels as a real binary frame, and the text frame is only a header saying how many attachments follow and where each one plugs back into the payload',
-              'Cái buffer đi bằng một frame nhị phân thật, còn frame văn bản chỉ là phần đầu nói có bao nhiêu đính kèm theo sau và mỗi cái cắm trở lại vào chỗ nào trong phần tải',
+              'The buffer travels as a real binary frame; the text frame says how many follow and where they go',
+              'Buffer đi bằng một frame nhị phân thật; frame văn bản cho biết có mấy cái theo sau và cắm vào đâu',
             ),
           ],
           correct: 3,
@@ -554,7 +554,7 @@ export default {
             '<p>Believing the intersection story is expensive in the safe-looking direction: you write <code>.to(tenant).to(admins)</code> expecting "admins of this tenant" and you actually broadcast to every admin of every tenant, plus everyone in the tenant.</p>',
 
             '<b>Câu này hãy ĐO chứ đừng nhớ.</b> Chạy với ba client thật, ' + c("io.to('r1').to('r2').emit('m', 1)") + ' giao A=1 B=1 C=1 — một phép <b>HỢP có khử trùng lặp</b>. ' + c("io.to(['r1','r2'])") + ' và ' + c("io.in('r1').in('r2')") + ' cho kết quả giống hệt tới từng byte, và soi vào toán tử thì thấy ' + c("BroadcastOperator.rooms = ['r1','r2']") + ' — một Set các room, không hề có phép giao nào trong phần cài đặt. ' +
-            '<p><b>Giáo trình nói ngược lại, và ở chỗ này giáo trình sai.</b> Bài 3.1, bài 3.4 và cả bảng "luôn đúng" ở Chương 11 đều khẳng định <code>io.to(A).to(B)</code> là phép giao còn <code>[A, B]</code> là phép hợp. Cả hai nửa đều trượt cùng một phép đo. Nếu bạn thật sự cần phép giao thì không có toán tử nào cho nó — lấy cả hai bên rồi lọc: ' + c("(await io.in('r1').fetchSockets()).filter(s => s.rooms.has('r2'))") + ', và lệnh đó trả về đúng B.</p>' +
+            '<p><b>Nhiều bài viết trên mạng nói ngược lại.</b> Họ gọi <code>io.to(A).to(B)</code> là phép giao, chỉ <code>[A, B]</code> mới là phép hợp. Phép đo trên cho thấy hai cách viết là một. Nếu bạn thật sự cần phép giao thì không có toán tử nào cho nó — lấy cả hai bên rồi lọc: ' + c("(await io.in('r1').fetchSockets()).filter(s => s.rooms.has('r2'))") + ', và lệnh đó trả về đúng B.</p>' +
             '<p>Tin vào câu chuyện phép giao đắt theo đúng cái hướng trông có vẻ an toàn: bạn viết <code>.to(tenant).to(admins)</code> tưởng là "quản trị viên của tenant này", còn thực tế bạn phát tới mọi quản trị viên của mọi tenant, cộng thêm toàn bộ người trong tenant đó.</p>',
           ),
         }),
@@ -585,15 +585,15 @@ export default {
             'Một tính năng nghe chung giữ ' + c('hostBySid: Map<string, string>') + ' — mỗi room tạm một mục. Room được tạo bằng <code>socket.join</code> khi một phiên bắt đầu. Phát biểu nào về việc dọn cái map này là đúng?',
           ),
           options: [
-            B('Listen for the adapter\'s <code>delete-room</code> event, which fires once the last member leaves', 'Hãy nghe sự kiện <code>delete-room</code> của adapter, nó nổ khi thành viên cuối cùng rời đi'),
+            B('Listen for the adapter\'s <code>delete-room</code> event, which fires as soon as the host leaves, even while guests stay', 'Hãy nghe sự kiện <code>delete-room</code> của adapter, nó nổ ngay khi chủ phòng rời đi, kể cả lúc khách còn ở lại'),
             B('No cleanup is needed: the map keys are room names and socket.io garbage-collects them with the room', 'Không cần dọn: khoá của map là tên room, và socket.io thu gom chúng cùng với cái room'),
             B('Clean up in <code>disconnect</code>, where <code>socket.rooms</code> still lists every room the socket was in', 'Dọn trong <code>disconnect</code>, nơi <code>socket.rooms</code> vẫn liệt kê mọi room mà socket đã ở'),
-            B('Clean up in <code>disconnecting</code> — by the time <code>disconnect</code> runs the socket has already left its rooms, and no room-deleted event exists to hook instead', 'Dọn trong <code>disconnecting</code> — tới lúc <code>disconnect</code> chạy thì socket đã rời hết room, và cũng không có sự kiện room-đã-xoá nào để móc vào thay thế'),
+            B('Clean up in <code>disconnecting</code>, where <code>socket.rooms</code> is still full; in <code>disconnect</code> it is already empty', 'Dọn trong <code>disconnecting</code>, lúc <code>socket.rooms</code> còn nguyên; tới <code>disconnect</code> thì nó đã rỗng'),
           ],
           correct: 3,
           explanation: EX(
-            'A room is created by the first <code>join</code> and destroyed by the last <code>leave</code>, entirely inside the adapter, and it emits nothing your code can subscribe to — measured: after the last member left <code>r2</code>, ' + c("adapter.rooms.has('r2')") + ' went straight from <code>true</code> to <code>false</code> with no event in between. So your own state has to be cleaned by hand, and the hook is <code>disconnecting</code>, which fires while membership is still intact: in the same run it logged ' + c('rooms = ["<socket.id>"]') + ' for a socket that had already been removed from the room list by the time <code>disconnect</code> ran. Option 1 names an event the public API does not have. Option 2 is the leak this question is about: socket.io manages its own rooms, never your maps, so every abandoned session leaves one entry behind forever.',
-            'Một room được tạo bởi lượt <code>join</code> đầu tiên và bị huỷ bởi lượt <code>leave</code> cuối cùng, hoàn toàn bên trong adapter, và nó không phát ra thứ gì để mã của bạn đăng ký nghe — đo thật: sau khi thành viên cuối rời <code>r2</code>, ' + c("adapter.rooms.has('r2')") + ' nhảy thẳng từ <code>true</code> sang <code>false</code>, không có sự kiện nào ở giữa. Nên trạng thái của chính bạn phải dọn bằng tay, và cái móc là <code>disconnecting</code>, thứ nổ lúc danh sách thành viên còn nguyên: cùng lượt chạy đó nó ghi ' + c('rooms = ["<socket.id>"]') + ' cho một socket mà tới lúc <code>disconnect</code> chạy thì đã bị gỡ khỏi danh sách room. Phương án 1 gọi tên một sự kiện mà API công khai không có. Phương án 2 chính là cái rò rỉ mà câu này nói tới: socket.io quản lý room của nó, không bao giờ quản lý map của bạn, nên mỗi phiên bị bỏ rơi để lại vĩnh viễn một mục.',
+            'A room is created by the first <code>join</code> and destroyed by the last <code>leave</code>, entirely inside the adapter. The adapter does announce it: <code>io.of(\'/\').adapter.on(\'delete-room\', room =&gt; …)</code> fires, but only when the LAST member leaves, so a host who drops while guests stay triggers nothing. Your own state has to be cleaned by hand, and the hook that sees the host leave is <code>disconnecting</code>, which fires while membership is still intact: in the same run it logged ' + c('rooms = ["<socket.id>"]') + ' for a socket that had already been removed from the room list by the time <code>disconnect</code> ran. Option 1 gets the timing of <code>delete-room</code> wrong. Option 2 is the leak this question is about: socket.io manages its own rooms, never your maps, so every abandoned session leaves one entry behind forever.',
+            'Một room được tạo bởi lượt <code>join</code> đầu tiên và bị huỷ bởi lượt <code>leave</code> cuối cùng, hoàn toàn bên trong adapter. Adapter có báo việc đó: <code>io.of(\'/\').adapter.on(\'delete-room\', room =&gt; …)</code> sẽ nổ, nhưng chỉ khi thành viên CUỐI CÙNG rời đi, nên chủ phòng rớt mà khách còn ở lại thì không có gì nổ cả. Trạng thái của chính bạn phải dọn bằng tay, và cái móc thấy được chủ phòng rời đi là <code>disconnecting</code>, thứ nổ lúc danh sách thành viên còn nguyên: cùng lượt chạy đó nó ghi ' + c('rooms = ["<socket.id>"]') + ' cho một socket mà tới lúc <code>disconnect</code> chạy thì đã bị gỡ khỏi danh sách room. Phương án 1 nói sai thời điểm <code>delete-room</code> nổ. Phương án 2 chính là cái rò rỉ mà câu này nói tới: socket.io quản lý room của nó, không bao giờ quản lý map của bạn, nên mỗi phiên bị bỏ rơi để lại vĩnh viễn một mục.',
           ),
         }),
 
@@ -609,8 +609,8 @@ export default {
               'Nó tốn thêm một kết nối TCP và một cú bắt tay nữa; namespace là đúng mỗi khi bạn muốn nhóm sự kiện theo tính năng',
             ),
             B(
-              'It costs nothing on the wire — both namespaces are multiplexed over one connection — so a namespace earns its keep only when you need a hard wall: different auth, multi-tenancy, or a team split',
-              'Nó không tốn gì trên dây — hai namespace được ghép kênh trên cùng một kết nối — nên namespace chỉ đáng dùng khi bạn cần một bức tường cứng: xác thực khác nhau, đa khách thuê, hoặc tách đội',
+              'Nothing on the wire: both share one connection, so use a namespace only for a hard wall such as separate auth',
+              'Không tốn gì trên dây: cả hai chung một kết nối, nên chỉ dùng namespace khi cần tường cứng như xác thực riêng',
             ),
             B(
               'It costs one extra ping cycle per namespace, so namespaces should be avoided on mobile networks entirely',
@@ -656,7 +656,7 @@ export default {
             'Một handler presence chạy ' + c("io.emit('presence:update', ...)") + ' ở mỗi lần connect và mỗi lần disconnect. Đang có 10.000 socket, và một lượt deploy khởi động lại máy chủ nên tất cả rớt rồi quay lại. Chuyện đó tốn khoảng bao nhiêu packet, và vì sao?',
           ),
           options: [
-            B('About 200,000,000 — there are 2N events (a disconnect and a reconnect each), and each one is serialised and sent to N sockets, so the cost is 2N squared', 'Khoảng 200.000.000 — có 2N sự kiện (mỗi người một lần rớt và một lần nối lại), và mỗi sự kiện được tuần tự hoá rồi gửi tới N socket, nên chi phí là 2N bình phương'),
+            B('About 200,000,000 — 2N events (a drop and a reconnect each), every one sent to N sockets', 'Khoảng 200.000.000 — 2N sự kiện (mỗi người một lần rớt, một lần nối lại), mỗi cái gửi tới N socket'),
             B('About 10,000 — the disconnects happen while the server is down, so only the reconnects are broadcast', 'Khoảng 10.000 — các lượt disconnect xảy ra lúc máy chủ đang tắt, nên chỉ các lượt nối lại mới được phát'),
             B('About 100,000,000 — 10,000 reconnects each broadcast to 10,000 sockets; the disconnects cost nothing because nobody is listening yet', 'Khoảng 100.000.000 — 10.000 lượt nối lại, mỗi lượt phát tới 10.000 socket; các lượt disconnect không tốn gì vì chưa ai đang nghe'),
             B('About 20,000 — one packet per event, since <code>io.emit</code> is a single broadcast the adapter fans out once', 'Khoảng 20.000 — mỗi sự kiện một packet, vì <code>io.emit</code> là một lượt broadcast duy nhất mà adapter chỉ toả ra một lần'),
@@ -684,8 +684,8 @@ export default {
               'Có — giảm một nửa lưu lượng đưa chi phí CPU về dưới ngân sách 8 nhân, và đó mới là thứ thật sự quan trọng',
             ),
             B(
-              'No — halving a number does not change its growth: it is still N times N, so the same storm reappears at a slightly larger N. The algorithm has to change, not a constant',
-              'Không — chia đôi một con số không đổi được tốc độ tăng của nó: nó vẫn là N nhân N, nên đúng cơn bão đó tái xuất ở một N lớn hơn chút. Phải đổi thuật toán, không phải đổi một hằng số',
+              'No — it is still N times N, so the same storm returns at a slightly larger N; the algorithm has to change',
+              'Không — nó vẫn là N nhân N, nên cơn bão đó quay lại ở một N lớn hơn chút; phải đổi thuật toán',
             ),
             B(
               'It is neutral: the adapter batches presence packets per tick anyway, so removing one of the two events changes nothing measurable',
@@ -709,7 +709,7 @@ export default {
             B('Because the two queries return rows in a nondeterministic order, and the cache is what makes the audience stable between calls', 'Vì hai truy vấn trả về các dòng theo thứ tự không xác định, và cái cache mới là thứ giữ cho khán giả ổn định giữa các lần gọi'),
             B('Because Redis is the only place the audience can be shared across workers; on one worker an in-process Map would be equally good', 'Vì Redis là nơi duy nhất chia sẻ được khán giả giữa các worker; trên một worker thì một Map trong tiến trình cũng tốt y như vậy'),
             B('Because the friend list changes rarely, so the TTL is really about correctness: five minutes is how long the product allows a stale friend list to be shown', 'Vì danh sách bạn bè hiếm khi đổi, nên cái TTL thật ra là chuyện đúng đắn: năm phút là khoảng thời gian sản phẩm cho phép hiển thị một danh sách bạn bè cũ'),
-            B('Because a deploy storm turns it into 10,000 pairs of queries in a few seconds: 10,000 × 20ms is 200 seconds of database work, while a warm cache read is about 1ms and brings the same storm down to about 10 seconds', 'Vì một cơn bão deploy biến nó thành 10.000 cặp truy vấn trong vài giây: 10.000 × 20ms là 200 giây làm việc của cơ sở dữ liệu, còn một lượt đọc cache đã ấm mất khoảng 1ms và kéo đúng cơn bão đó xuống còn khoảng 10 giây', ),
+            B('Because a deploy storm turns it into 10,000 pairs of queries, about 200 seconds of database work; a cache read takes about 1ms', 'Vì một cơn bão deploy biến nó thành 10.000 cặp truy vấn, khoảng 200 giây việc cho DB; một lượt đọc cache mất chừng 1ms', ),
           ],
           correct: 3,
           explanation: EX(
@@ -734,8 +734,8 @@ export default {
               'Theo dõi presence theo <code>socket.id</code> thay vì <code>userId</code>, để đóng một tab chỉ gỡ mục của đúng tab đó',
             ),
             B(
-              'Reference-count with ' + c('Map<userId, Set<socketId>>') + ' and emit offline only when the Set reaches zero; in a cluster the count has to move to Redis SADD/SCARD, because an in-process Set is not shared across workers',
-              'Đếm tham chiếu bằng ' + c('Map<userId, Set<socketId>>') + ' và chỉ emit offline khi Set về không; trong một cụm thì phép đếm phải chuyển sang SADD/SCARD của Redis, vì một Set trong tiến trình không được chia sẻ giữa các worker',
+              'Count sockets per user and emit offline only at zero; in a cluster that count has to live in Redis',
+              'Đếm số socket của mỗi người và chỉ báo offline khi về không; trong cụm thì phép đếm phải nằm ở Redis',
             ),
             B(
               'Emit presence from the client instead: the tab that is still open re-announces the user as online, which is self-healing',
@@ -769,8 +769,8 @@ export default {
               'Không đâu cả: đổi lượt emit sang <code>volatile</code> để packet tự bị bỏ khi việc toả ra trở nên đắt',
             ),
             B(
-              'On the client, at most one emit every 3s, with a server rate limit as a backstop and an auto-clear timeout on the receiving client',
-              'Ở client, tối đa một lượt emit mỗi 3 giây, kèm một hạn mức tốc độ ở máy chủ làm lưới đỡ và một timeout tự xoá ở client nhận',
+              'On the client, one emit per 3s at most, plus a server rate limit and an auto-clear on the receiver',
+              'Ở client, tối đa một emit mỗi 3 giây, thêm hạn mức ở máy chủ và tự xoá ở bên nhận',
             ),
           ],
           correct: 3,
@@ -790,7 +790,7 @@ export default {
           ),
           options: [
             B('The four replicas are competing for the same rooms, so each broadcast is delivered by whichever worker wins the race', 'Bốn bản đang tranh nhau cùng những room, nên mỗi lượt broadcast do worker nào thắng cuộc đua thì worker đó giao'),
-            B('Each worker only knows its own sockets, so a broadcast reaches about one quarter of the intended room and the rest get nothing — no error, because from that worker\'s point of view it delivered to everyone it knows', 'Mỗi worker chỉ biết những socket của chính nó, nên một lượt broadcast tới được khoảng một phần tư cái room và phần còn lại không nhận gì — không có lỗi nào, vì theo góc nhìn của worker đó thì nó đã giao cho tất cả những ai nó biết'),
+            B('Each worker only knows its own sockets, so a broadcast reaches about a quarter of the room and nothing looks wrong', 'Mỗi worker chỉ biết socket của chính nó, nên một broadcast tới chừng một phần tư room mà không báo lỗi gì'),
             B('The rooms became too large for one process, and socket.io silently drops recipients above <code>maxPayload</code>', 'Các room trở nên quá lớn với một tiến trình, và socket.io âm thầm bỏ bớt người nhận vượt quá <code>maxPayload</code>'),
             B('Docker\'s internal DNS round-robins the WebSocket upgrade, so a quarter of connections never complete and those users see nothing', 'DNS nội bộ của Docker quay vòng cú nâng cấp WebSocket, nên một phần tư số kết nối không hoàn tất và những người dùng đó không thấy gì'),
           ],
@@ -816,7 +816,7 @@ export default {
             B('The Redis adapter needs a moment to converge; reading after a short delay returns the correct cluster-wide number', 'Redis adapter cần một chút thời gian để hội tụ; đọc sau một khoảng trễ ngắn sẽ ra con số đúng cho cả cụm'),
             B('<code>rooms</code> counts sockets across the cluster but includes each socket\'s private id-room, so the number is inflated and unstable', '<code>rooms</code> đếm socket trên cả cụm nhưng tính cả room riêng theo id của mỗi socket, nên con số bị thổi lên và không ổn định'),
             B('The room was garbage-collected between reads because it briefly had no members on that worker', 'Cái room bị thu gom giữa hai lần đọc vì trong chốc lát nó không có thành viên nào trên worker đó'),
-            B('The adapter replicates broadcasts, not membership: <code>rooms</code> stays local to the worker that answered the request, and the load balancer picks a different worker each time', 'Adapter nhân bản broadcast chứ không nhân bản danh sách thành viên: <code>rooms</code> vẫn cục bộ với worker đã trả lời request, và bộ cân bằng tải mỗi lần lại chọn một worker khác', ),
+            B('The adapter shares broadcasts, not membership: <code>rooms</code> is local to whichever worker answered the request', 'Adapter chia sẻ broadcast, không chia sẻ thành viên: <code>rooms</code> chỉ là của worker nào trả lời request', ),
           ],
           correct: 3,
           explanation: EX(
@@ -838,14 +838,14 @@ export default {
           ),
           options: [
             B('<code>responses</code> has 4 entries, and a worker that times out contributes a <code>null</code> in its slot', '<code>responses</code> có 4 phần tử, và một worker quá hạn để lại một giá trị <code>null</code> ở ô của nó'),
-            B('<code>responses</code> has 3 entries because the sender never receives its own emit, and if any worker misses the timeout you get <code>err</code> with NO partial results at all', '<code>responses</code> có 3 phần tử vì bên gửi không bao giờ nhận lượt emit của chính nó, và nếu một worker nào đó lỡ hạn thì bạn nhận <code>err</code> mà KHÔNG có kết quả từng phần nào cả'),
+            B('<code>responses</code> has 3 entries, the sender excluded; on a timeout you get <code>err</code> plus the answers so far', '<code>responses</code> có 3 phần tử, không tính bên gửi; quá hạn thì nhận <code>err</code> kèm phần đã về'),
             B('<code>responses</code> has 4 entries, and the callback is invoked once per worker as each reply lands', '<code>responses</code> có 4 phần tử, và callback được gọi mỗi worker một lần khi từng lượt trả lời tới nơi'),
-            B('<code>responses</code> has 3 entries, and a worker that times out is simply skipped so the array shrinks to 2', '<code>responses</code> có 3 phần tử, và một worker quá hạn thì bị bỏ qua nên mảng co lại còn 2'),
+            B('<code>responses</code> has 3 entries, and a worker that times out is skipped silently: <code>err</code> stays <code>null</code> and the array shrinks to 2', '<code>responses</code> có 3 phần tử, và một worker quá hạn bị bỏ qua trong im lặng: <code>err</code> vẫn là <code>null</code> và mảng co lại còn 2'),
           ],
           correct: 1,
           explanation: EX(
-            'Two properties that both bite in production. First, <code>serverSideEmit</code> reaches every <b>other</b> worker and never the sender, so a 4-worker cluster gives 3 responses and you must add the local value yourself — forgetting that is a monitoring dashboard that is always exactly one worker short. Second, the callback is <b>all-or-nothing</b>: one slow worker produces an error and no responses at all, not "here are the two that answered". A dashboard written on the assumption of partial results shows "0 users online" during a slow moment, which reads as an outage rather than a timeout. It is also worth knowing what happens without the adapter: measured on the in-memory default, <code>serverSideEmit</code> did not throw — it logged that the adapter does not support it and quietly did nothing.',
-            'Hai tính chất, và cả hai đều cắn trên production. Một, <code>serverSideEmit</code> tới mọi worker <b>khác</b> và không bao giờ tới chính bên gửi, nên một cụm 4 worker cho 3 phản hồi và bạn phải tự cộng giá trị cục bộ vào — quên chuyện đó là có một bảng giám sát luôn luôn thiếu đúng một worker. Hai, callback là <b>được tất hoặc không được gì</b>: một worker chậm sinh ra một lỗi và không có phản hồi nào cả, chứ không phải "đây là hai đứa đã trả lời". Một bảng giám sát viết theo giả định có kết quả từng phần sẽ hiện "0 người đang online" trong một khoảnh khắc chậm, và cái đó đọc lên như một sự cố chứ không phải một lần quá hạn. Cũng đáng biết chuyện gì xảy ra khi không có adapter: đo trên bản mặc định trong bộ nhớ, <code>serverSideEmit</code> không ném lỗi — nó ghi ra rằng adapter không hỗ trợ việc đó rồi lặng lẽ không làm gì.',
+            'Two properties that both bite in production. First, <code>serverSideEmit</code> reaches every <b>other</b> worker and never the sender, so a 4-worker cluster gives 3 responses and you must add the local value yourself — forgetting that is a monitoring dashboard that is always exactly one worker short. Second, a slow worker gives you <b>both</b> an error and a short array: measured on @socket.io/redis-adapter 8.3.0 with one worker 6 seconds late, the callback fired at 5 seconds with <code>err</code> set and <code>responses</code> holding the answers that had arrived. A dashboard that ignores <code>err</code> and sums the array shows a total that is quietly too low. It is also worth knowing what happens without the adapter: measured on the in-memory default, <code>serverSideEmit</code> did not throw — it logged that the adapter does not support it and quietly did nothing.',
+            'Hai tính chất, và cả hai đều cắn trên production. Một, <code>serverSideEmit</code> tới mọi worker <b>khác</b> và không bao giờ tới chính bên gửi, nên một cụm 4 worker cho 3 phản hồi và bạn phải tự cộng giá trị cục bộ vào — quên chuyện đó là có một bảng giám sát luôn luôn thiếu đúng một worker. Hai, một worker chậm cho bạn <b>cả</b> lỗi lẫn một mảng thiếu: đo trên @socket.io/redis-adapter 8.3.0 với một worker trễ 6 giây, callback chạy ở giây thứ 5 với <code>err</code> có giá trị và <code>responses</code> chứa những câu trả lời đã về. Bảng giám sát nào bỏ qua <code>err</code> rồi cộng mảng đó sẽ hiện một tổng âm thầm thiếu. Cũng đáng biết chuyện gì xảy ra khi không có adapter: đo trên bản mặc định trong bộ nhớ, <code>serverSideEmit</code> không ném lỗi — nó ghi ra rằng adapter không hỗ trợ việc đó rồi lặng lẽ không làm gì.',
           ),
         }),
 
@@ -862,7 +862,7 @@ export default {
           ),
           options: [
             B('Because listeners can only be attached inside the <code>connection</code> handler; the restriction has nothing to do with clustering', 'Vì listener chỉ gắn được bên trong handler <code>connection</code>; hạn chế này không liên quan gì tới việc chạy cụm'),
-            B('Because a listener is a function and functions cannot be serialised to another process: everything that works — <code>emit</code>, <code>join</code>, <code>leave</code>, <code>disconnect</code> — is a one-way command, while <code>on</code> would need a callback to travel back', 'Vì một listener là một hàm, mà hàm thì không tuần tự hoá được để gửi sang tiến trình khác: mọi thứ chạy được — <code>emit</code>, <code>join</code>, <code>leave</code>, <code>disconnect</code> — đều là lệnh một chiều, còn <code>on</code> thì cần một callback đi ngược trở về'),
+            B('Because a listener is a function and cannot be serialised; <code>emit</code> and <code>join</code> are one-way commands', 'Vì listener là một hàm nên không tuần tự hoá được; còn <code>emit</code> và <code>join</code> là lệnh một chiều'),
             B('Because the socket lives on another worker and is read-only from here; only <code>disconnect</code> is permitted as a write', 'Vì socket đó nằm trên worker khác nên từ đây chỉ đọc được; chỉ mỗi <code>disconnect</code> được phép ghi'),
             B('Because <code>fetchSockets</code> returns plain data snapshots, so neither <code>emit</code> nor <code>on</code> really works — the emit fails silently', 'Vì <code>fetchSockets</code> trả về các bản chụp dữ liệu thuần, nên cả <code>emit</code> lẫn <code>on</code> đều không thật sự chạy — lượt emit hỏng trong im lặng'),
           ],
@@ -893,8 +893,8 @@ export default {
               'Dùng Postgres adapter, vì một VPS đơn lẻ vốn đã chạy Postgres và <code>LISTEN/NOTIFY</code> không có hạn mức phần tải',
             ),
             B(
-              '<code>@socket.io/cluster-adapter</code> fits exactly: it routes between workers of one machine over IPC, needs no service to run, and is lower latency than Redis — Redis becomes correct the day there is a second machine',
-              '<code>@socket.io/cluster-adapter</code> khớp chính xác: nó định tuyến giữa các worker của một máy qua IPC, không cần dịch vụ nào phải vận hành, và độ trễ thấp hơn Redis — Redis chỉ trở nên đúng vào ngày có máy thứ hai',
+              '<code>@socket.io/cluster-adapter</code> fits: IPC between workers of one machine; Redis is for a second machine',
+              '<code>@socket.io/cluster-adapter</code> là vừa: IPC giữa các worker của một máy; Redis dành cho lúc có máy thứ hai',
             ),
           ],
           correct: 3,
@@ -913,7 +913,7 @@ export default {
             'Một kỹ sư lập luận: "socket.io chạy trên WebSocket, WebSocket chạy trên TCP, mà TCP bảo đảm giao hàng — nên một lượt ' + c("socket.emit('chat:new', msg)") + ' bình thường không thể mất tin nhắn." Sai ở chỗ nào?',
           ),
           options: [
-            B('TCP guarantees delivery WITHIN one connection. When the connection breaks, whatever is still in the send buffer is discarded, and a reconnect replays nothing — so the default is at-most-once', 'TCP bảo đảm giao hàng TRONG PHẠM VI một kết nối. Khi kết nối đứt, thứ gì còn nằm trong bộ đệm gửi thì bị vứt, và một lần nối lại không phát lại gì cả — nên mặc định là nhiều nhất một lần'),
+            B('TCP covers one connection only: when it breaks, unsent data is lost and a reconnect replays nothing', 'TCP chỉ bảo đảm trong một kết nối: khi nó đứt, dữ liệu chưa gửi sẽ mất và nối lại không phát lại gì'),
             B('TCP only guarantees ordering, never delivery; a router may drop a segment and nothing retransmits it', 'TCP chỉ bảo đảm thứ tự chứ không bảo đảm giao hàng; một bộ định tuyến có thể vứt một đoạn và không có gì truyền lại'),
             B('WebSocket frames are sent over UDP once the connection is upgraded, so TCP is not involved at all', 'Frame WebSocket đi bằng UDP sau khi kết nối đã nâng cấp, nên TCP không dính dáng gì cả'),
             B('It is right for WebSocket but wrong for polling, so the guarantee depends on which transport the client ended up on', 'Nó đúng với WebSocket nhưng sai với polling, nên bảo đảm này phụ thuộc client rốt cuộc nằm trên transport nào'),
@@ -937,15 +937,15 @@ export default {
             'Cái gì được ghi ra?',
           ),
           options: [
-            B('<code>operation has timed out</code> and <code>undefined</code> — a broadcast ack is all-or-nothing, exactly like <code>serverSideEmit</code>', '<code>operation has timed out</code> và <code>undefined</code> — ack của một lượt broadcast là được tất hoặc không gì, y hệt <code>serverSideEmit</code>'),
+            B('<code>operation has timed out</code> and <code>undefined</code> — a broadcast ack is all-or-nothing, so one silent client discards the rest', '<code>operation has timed out</code> và <code>undefined</code> — ack của một lượt broadcast là được tất hoặc không gì, nên một client im lặng làm mất hết phần còn lại'),
             B('<code>null</code> and the two answers, since a broadcast ack never errors and simply reports whoever replied in time', '<code>null</code> và hai câu trả lời, vì ack của broadcast không bao giờ báo lỗi mà chỉ liệt kê ai kịp trả lời'),
-            B('<code>operation has timed out</code> together with the two answers that did arrive — the error reports the timeout, and the array still holds the partial results', '<code>operation has timed out</code> kèm hai câu trả lời đã tới — lỗi báo đúng việc quá hạn, còn cái mảng vẫn giữ phần kết quả đã có'),
+            B('<code>operation has timed out</code> together with the two answers that did arrive in time', '<code>operation has timed out</code> kèm hai câu trả lời đã kịp về'),
             B('Nothing at all: the callback is not invoked unless every recipient acknowledges within the timeout', 'Không có gì cả: callback không được gọi trừ khi mọi người nhận đều xác nhận trong thời hạn'),
           ],
           correct: 2,
           explanation: EX(
-            'Measured both ways on the same server. With all three clients answering: <code>err = null</code> and three responses. With one client silent: the message was exactly <code>operation has timed out</code> <b>and</b> the array still contained the two answers that came back. So a broadcast ack is deliberately NOT all-or-nothing — which makes it the opposite of <code>serverSideEmit</code>, and confusing the two is easy because they look alike at the call site. Note the exact string too: the same <code>operation has timed out</code> appears whether you use ' + c('.timeout(ms).emit(ev, cb)') + ' with an error-first callback, ' + c('emitWithAck') + ' with a rejected promise, or a server asking a client. If you see that message in a log, it is a socket.io ack timeout, not a fetch or a database one.',
-            'Đo cả hai chiều trên cùng một máy chủ. Khi cả ba client đều trả lời: <code>err = null</code> và ba phản hồi. Khi một client im lặng: thông báo đúng là <code>operation has timed out</code> <b>và</b> cái mảng vẫn chứa hai câu trả lời đã về. Nên ack của một lượt broadcast cố ý KHÔNG phải kiểu được tất hoặc không gì — điều này khiến nó ngược hẳn với <code>serverSideEmit</code>, và lẫn hai thứ ấy rất dễ vì ở chỗ gọi chúng trông giống nhau. Cũng để ý đúng chuỗi ký tự: cùng một <code>operation has timed out</code> xuất hiện dù bạn dùng ' + c('.timeout(ms).emit(ev, cb)') + ' với callback lỗi-trước, dùng ' + c('emitWithAck') + ' với một promise bị từ chối, hay máy chủ đi hỏi một client. Thấy thông báo đó trong log thì đó là một lần ack của socket.io quá hạn, không phải của fetch hay của cơ sở dữ liệu.',
+            'Measured both ways on the same server. With all three clients answering: <code>err = null</code> and three responses. With one client silent: the message was exactly <code>operation has timed out</code> <b>and</b> the array still contained the two answers that came back. So a broadcast ack is deliberately NOT all-or-nothing, and <code>serverSideEmit</code> with the Redis adapter behaves the same way: check the error first, then treat the array as incomplete. Note the exact string too: the same <code>operation has timed out</code> appears whether you use ' + c('.timeout(ms).emit(ev, cb)') + ' with an error-first callback, ' + c('emitWithAck') + ' with a rejected promise, or a server asking a client. If you see that message in a log, it is a socket.io ack timeout, not a fetch or a database one.',
+            'Đo cả hai chiều trên cùng một máy chủ. Khi cả ba client đều trả lời: <code>err = null</code> và ba phản hồi. Khi một client im lặng: thông báo đúng là <code>operation has timed out</code> <b>và</b> cái mảng vẫn chứa hai câu trả lời đã về. Nên ack của một lượt broadcast cố ý KHÔNG phải kiểu được tất hoặc không gì, và <code>serverSideEmit</code> với Redis adapter cũng cư xử như vậy: kiểm lỗi trước, rồi coi cái mảng là chưa đủ. Cũng để ý đúng chuỗi ký tự: cùng một <code>operation has timed out</code> xuất hiện dù bạn dùng ' + c('.timeout(ms).emit(ev, cb)') + ' với callback lỗi-trước, dùng ' + c('emitWithAck') + ' với một promise bị từ chối, hay máy chủ đi hỏi một client. Thấy thông báo đó trong log thì đó là một lần ack của socket.io quá hạn, không phải của fetch hay của cơ sở dữ liệu.',
           ),
         }),
 
@@ -958,7 +958,7 @@ export default {
           options: [
             B('Switch the transport to WebSocket only and raise <code>pingTimeout</code>, so the connection survives short network hiccups', 'Chuyển transport sang chỉ WebSocket và nâng <code>pingTimeout</code>, để kết nối sống qua được những cú vấp mạng ngắn'),
             B('Turn on <code>connectionStateRecovery</code>, which replays anything the client missed while it was away', 'Bật <code>connectionStateRecovery</code>, thứ phát lại mọi thứ client đã lỡ trong lúc vắng mặt'),
-            B('An ack with a timeout, a retry loop with backoff around it, and a message id generated by the CLIENT so the retries are recognisable as the same message', 'Một ack có thời hạn, một vòng lặp thử lại có giãn cách bao quanh nó, và một message id do CHÍNH CLIENT sinh ra để các lượt thử lại nhận ra được là cùng một tin nhắn'),
+            B('An ack with a timeout, a retry loop with backoff, and a message id generated by the client', 'Một ack có thời hạn, một vòng thử lại có giãn cách, và một message id do client sinh ra'),
             B('Use <code>volatile</code> for everything else, so the important events are never stuck behind a full buffer', 'Dùng <code>volatile</code> cho mọi thứ còn lại, để các sự kiện quan trọng không bao giờ kẹt sau một bộ đệm đầy'),
           ],
           correct: 2,
@@ -975,7 +975,7 @@ export default {
             'Một vòng lặp thử lại đã có, khoá theo id do client sinh, và máy chủ khử trùng lặp theo id đó. Một tin nhắn được áp dụng trên máy chủ ngay lượt thử 1, nhưng mọi ack đều mất và client bỏ cuộc sau 3 lượt rồi hiện dấu đỏ "chưa gửi". Mô tả nào đúng về kết quả này?',
           ),
           options: [
-            B('The message was delivered exactly once and the recipient sees it; what failed is the client\'s KNOWLEDGE of the outcome, which is why the marker is wrong rather than the data', 'Tin nhắn đã được giao đúng một lần và người nhận thấy nó; thứ hỏng là HIỂU BIẾT của client về kết quả, nên cái dấu hiệu mới là chỗ sai chứ không phải dữ liệu'),
+            B('It was delivered exactly once; what failed is the client\'s knowledge of that, so the marker is what is wrong', 'Nó đã được giao đúng một lần; thứ hỏng là hiểu biết của client về việc đó, nên cái dấu đỏ mới sai'),
             B('It is a lost message: the recipient never sees it, because the server discards duplicates and the first copy was never committed', 'Đó là một tin nhắn bị mất: người nhận không bao giờ thấy nó, vì máy chủ vứt các bản trùng và bản đầu tiên chưa từng được ghi'),
             B('The dedupe layer is broken: with a correct one the client would have received the ack on attempt 2', 'Tầng khử trùng lặp hỏng: nếu nó đúng thì client đã nhận được ack ở lượt thử 2'),
             B('It is a duplicate: the three attempts each created a row, and the dedupe only prevents the UI from rendering them twice', 'Đó là một bản trùng: ba lượt thử mỗi lượt tạo một dòng, và việc khử trùng lặp chỉ ngăn giao diện vẽ chúng hai lần'),
@@ -1030,7 +1030,7 @@ export default {
             B('Because <code>maxHttpBufferSize</code> caps a frame at 1 MB, and a 100 KB chunk is close enough that a spike will start dropping frames', 'Vì <code>maxHttpBufferSize</code> chặn một frame ở 1 MB, và một mẩu 100 KB đã gần tới mức đó nên một lúc dồn tải sẽ bắt đầu rớt frame'),
             B('Because <code>MediaRecorder</code> chunks are not decodable independently, so only the very first chunk plays and the rest are discarded by the receiver', 'Vì các mẩu của <code>MediaRecorder</code> không giải mã độc lập được, nên chỉ mẩu đầu tiên phát được còn phần còn lại bị bên nhận vứt bỏ'),
             B('Because binary over socket.io is base64-encoded, so the real cost is 33% higher than the developer measured', 'Vì dữ liệu nhị phân qua socket.io bị mã hoá base64, nên chi phí thật cao hơn 33% so với con số lập trình viên đo được'),
-            B('Because it pushes 8 Mbps of media through the server per call, adds 100-500ms of latency and has no jitter buffer — media belongs on WebRTC peer-to-peer, and socket.io should carry only the signalling', 'Vì nó đẩy 8 Mbps dữ liệu đa phương tiện qua máy chủ cho mỗi cuộc gọi, cộng thêm 100-500ms độ trễ và không có bộ đệm chống giật — phần đa phương tiện thuộc về WebRTC nối trực tiếp hai đầu, còn socket.io chỉ nên cõng phần báo hiệu'),
+            B('Because all media crosses the server with no jitter buffer; WebRTC should carry it and socket.io only the signalling', 'Vì mọi hình tiếng đi qua máy chủ mà không có bộ đệm chống giật; WebRTC nên chở nó, socket.io chỉ lo báo hiệu'),
           ],
           correct: 3,
           explanation: EX(
@@ -1046,7 +1046,7 @@ export default {
             'Một cuộc gọi chạy được ở mọi nơi trừ một máy Android cũ, và một đồng đội đề xuất chữa bằng cách viết lại SDP ngay trong handler ' + c("socket.on('call:offer')") + ' để ép dùng H.264. Phản đối ở chỗ nào?',
           ),
           options: [
-            B('The signalling server is deliberately dumb — it relays SDP and ICE without parsing — and hand-editing SDP breaks negotiation; codec preference belongs on the client, via <code>setCodecPreferences()</code>', 'Máy chủ báo hiệu cố ý ngu ngốc — nó tiếp sức SDP và ICE mà không phân tích — và sửa tay SDP làm hỏng quá trình thương lượng; việc chọn codec thuộc về client, qua <code>setCodecPreferences()</code>'),
+            B('The server should relay SDP without parsing it; codec preference belongs on the client, via <code>setCodecPreferences()</code>', 'Máy chủ nên chuyển tiếp SDP mà không phân tích; chọn codec là việc của client, qua <code>setCodecPreferences()</code>'),
             B('The offer never reaches the server at all: SDP travels peer-to-peer over the WebRTC data channel, so there is nothing in that handler to rewrite', 'Lời mời không bao giờ tới máy chủ: SDP đi thẳng giữa hai đầu qua kênh dữ liệu WebRTC, nên trong cái handler đó chẳng có gì để viết lại'),
             B('It would work correctly, but parsing 1-3 KB of SDP per call is CPU the signalling tier cannot spare, which is why this repo relays the blob untouched', 'Cách đó chạy đúng, nhưng phân tích 1-3 KB SDP mỗi cuộc gọi là phần CPU mà tầng báo hiệu không dư ra được, và đó là lý do kho này tiếp sức nguyên khối'),
             B('SDP is a binary blob wrapped in base64 by the parser, so it cannot be edited as text without corrupting the DTLS fingerprint inside it', 'SDP là một khối nhị phân được parser bọc trong base64, nên không thể sửa như văn bản mà không làm hỏng cái vân tay DTLS nằm bên trong'),
@@ -1067,7 +1067,7 @@ export default {
           options: [
             B('Those peers picked the relay because it had the lowest latency; the cost is only the STUN server, which is free', 'Những cặp đó chọn relay vì nó có độ trễ thấp nhất; chi phí chỉ là máy chủ STUN, mà cái đó miễn phí'),
             B('Those calls fell back to relaying through the socket.io server, which is why signalling bandwidth spikes on symmetric NAT', 'Những cuộc gọi đó lùi về việc tiếp sức qua chính máy chủ socket.io, và đó là lý do băng thông báo hiệu tăng vọt khi gặp NAT đối xứng'),
-            B('Those peers are behind symmetric NAT so no direct path exists; a TURN server relays the media instead, and it pays full media bandwidth — about 2 Mbps per call, both directions', 'Những cặp đó nằm sau NAT đối xứng nên không có đường trực tiếp nào; một máy chủ TURN tiếp sức phần đa phương tiện thay cho họ, và nó phải trả trọn băng thông đa phương tiện — khoảng 2 Mbps mỗi cuộc gọi, cả hai chiều'),
+            B('They have no direct path, typically symmetric NAT; a TURN server relays the media and pays its full bandwidth', 'Họ không có đường trực tiếp, thường do NAT đối xứng; một máy chủ TURN chở hình tiếng và chịu trọn băng thông'),
             B('Those are IPv6-only peers; <code>relay</code> is the candidate type used when a NAT64 gateway is in the path', 'Đó là các cặp chỉ có IPv6; <code>relay</code> là loại ứng viên dùng khi có một cổng NAT64 nằm trên đường đi'),
           ],
           correct: 2,
@@ -1085,7 +1085,7 @@ export default {
           ),
           options: [
             B('The signalling breaks first: 8 peers need 56 socket.io rooms, which exceeds what one namespace can route', 'Phần báo hiệu vỡ trước: 8 người cần 56 room socket.io, vượt quá khả năng định tuyến của một namespace'),
-            B('Each peer must upload its stream to all 7 others, so upload cost grows with N and consumer connections cannot carry it; an SFU takes ONE upload per peer and forwards it, moving the N-squared cost from the peers to the server', 'Mỗi người phải tải luồng của mình lên cả 7 người kia, nên chi phí tải lên tăng theo N và đường truyền của người dùng thường không cõng nổi; một SFU nhận MỘT luồng tải lên từ mỗi người rồi chuyển tiếp, dời chi phí N bình phương từ các đầu cuối sang máy chủ'),
+            B('Each peer uploads 7 copies of its stream, which home connections cannot carry; an SFU takes one upload and forwards it', 'Mỗi người phải tải lên 7 bản luồng của mình, đường truyền ở nhà không chịu nổi; SFU nhận một bản rồi chuyển tiếp'),
             B('Nothing breaks technically; the mesh scales fine to 8, but browsers cap a page at 4 simultaneous <code>RTCPeerConnection</code> objects', 'Không có gì vỡ về mặt kỹ thuật; mạng lưới chạy tốt tới 8 người, chỉ là trình duyệt giới hạn mỗi trang tối đa 4 đối tượng <code>RTCPeerConnection</code> cùng lúc'),
             B('The TURN cost explodes, so the fix is an MCU, which decodes and re-encodes every stream into one composite and is cheaper than an SFU', 'Chi phí TURN bùng nổ, nên cách chữa là một MCU, thứ giải mã rồi mã hoá lại mọi luồng thành một luồng ghép và rẻ hơn SFU'),
           ],
@@ -1118,8 +1118,8 @@ export default {
               'Máy chủ sắp mọi cập nhật vào một thứ tự toàn phần trước khi phát lại, và đó là thứ khiến các client đồng thuận',
             ),
             B(
-              'Updates commute: ' + c('apply(apply(D, u), v) === apply(apply(D, v), u)') + ', so any arrival order converges on the same document and no coordinator is needed',
-              'Các cập nhật giao hoán: ' + c('apply(apply(D, u), v) === apply(apply(D, v), u)') + ', nên mọi thứ tự tới đều hội tụ về cùng một tài liệu và không cần một bên điều phối nào',
+              'Updates commute, so any arrival order converges on the same document without a coordinator',
+              'Các cập nhật giao hoán, nên tới theo thứ tự nào cũng hội tụ về cùng một tài liệu, không cần bên điều phối',
             ),
           ],
           correct: 3,
@@ -1137,7 +1137,7 @@ export default {
           ),
           options: [
             B('Nothing is wrong with the storage; the history is lost because Prisma strips unknown JSON keys on update', 'Chỗ lưu không sai gì; lịch sử mất vì Prisma cắt bỏ các khoá JSON lạ khi cập nhật'),
-            B('A Y.Doc is a binary structure: persist ' + c('Y.encodeStateAsUpdate(doc)') + ' into a BYTEA column. Serialising to JSON keeps the visible text and throws away the character ids and tombstones the CRDT needs to merge', 'Một Y.Doc là một cấu trúc nhị phân: hãy lưu ' + c('Y.encodeStateAsUpdate(doc)') + ' vào một cột BYTEA. Chuyển sang JSON thì giữ được phần văn bản nhìn thấy và vứt đi các id ký tự cùng các bia mộ mà CRDT cần để trộn'),
+            B('Store <code>Y.encodeStateAsUpdate(doc)</code> as bytes; JSON keeps the text but drops the ids and tombstones', 'Hãy lưu <code>Y.encodeStateAsUpdate(doc)</code> dạng byte; JSON giữ chữ nhưng bỏ mất id và bia mộ'),
             B('A Y.Doc holds only current text, so nothing was lost — the missing history is a separate feature that has to be enabled', 'Một Y.Doc chỉ giữ văn bản hiện tại, nên không mất gì cả — phần lịch sử thiếu là một tính năng riêng phải bật lên'),
             B('The state should be stored as JSON but under a <code>Json</code> column rather than a string, which preserves the character ids', 'Trạng thái nên lưu dạng JSON nhưng ở một cột kiểu <code>Json</code> chứ không phải chuỗi, như thế mới giữ được các id ký tự'),
           ],
@@ -1157,7 +1157,7 @@ export default {
           options: [
             B('The WebSocket was closed by the revoke; the delay was just the client\'s reconnect backoff finishing', 'WebSocket bị đóng bởi lượt thu hồi; cái độ trễ chỉ là vòng giãn cách nối lại của client chạy nốt'),
             B('<code>onAuthenticate</code> re-ran on the next update and rejected them; had the token been long-lived they would have continued', '<code>onAuthenticate</code> chạy lại ở lượt cập nhật kế tiếp và từ chối họ; nếu token sống lâu thì họ đã tiếp tục được'),
-            B('A permission cache with a 5s TTL was still warm, so <code>beforeHandleMessage</code> kept allowing updates until it expired — and if the revoke path fails to invalidate the cache explicitly, they keep editing indefinitely', 'Một cache quyền với TTL 5 giây vẫn còn ấm, nên <code>beforeHandleMessage</code> tiếp tục cho phép cập nhật cho tới khi nó hết hạn — và nếu đường thu hồi không chủ động xoá cache thì họ sửa được vô thời hạn'),
+            B('A 5s permission cache expired; if it were never invalidated or expired, updates would keep being accepted', 'Cache quyền 5 giây đã hết hạn; nếu nó không bao giờ hết hạn hay bị xoá thì cập nhật cứ được nhận'),
             B('Permissions are only checked when a document loads, so they stopped when they refreshed the page; without a refresh they would never stop', 'Quyền chỉ được kiểm khi tài liệu được nạp, nên họ dừng lúc tải lại trang; không tải lại thì không bao giờ dừng'),
           ],
           correct: 2,
@@ -1176,15 +1176,15 @@ export default {
             'Trong kho mã này, <code>messaging.socket.ts</code> dài 518 dòng còn <code>device.gateway.ts</code> dài 1.035 — gấp đôi, cho một tính năng có thể nói là đơn giản hơn. Vì sao?',
           ),
           options: [
-            B('The devices are ESP32 firmware with no socket.io client available, so the gateway hand-writes what socket.io provides for free: reconnect, heartbeat, room fanout, auth handshake and error handling', 'Các thiết bị là firmware ESP32 không có client socket.io nào để dùng, nên gateway phải tự viết những thứ socket.io cho sẵn: nối lại, nhịp tim, toả tin theo room, bắt tay xác thực và xử lý lỗi'),
+            B('The devices speak raw WebSocket, so the gateway hand-writes heartbeat, rooms, auth and error handling', 'Thiết bị nói WebSocket thuần, nên gateway phải tự viết nhịp tim, room, xác thực và xử lý lỗi'),
             B('Device telemetry needs schema validation on every message, and the validators are most of those lines', 'Dữ liệu đo từ thiết bị cần kiểm lược đồ ở mỗi thông điệp, và phần lớn số dòng đó là các bộ kiểm'),
             B('Raw <code>ws</code> has no room concept, so each device gets its own dedicated WebSocket server instance and the boilerplate multiplies', '<code>ws</code> thuần không có khái niệm room, nên mỗi thiết bị được một thực thể máy chủ WebSocket riêng và phần khung lặp lại nhân lên'),
             B('The device tier speaks MQTT and the file is mostly an MQTT-to-WebSocket translation layer', 'Tầng thiết bị nói MQTT và cái file phần lớn là một tầng dịch MQTT sang WebSocket'),
           ],
           correct: 0,
           explanation: EX(
-            'The size difference is a measurement of what socket.io does for you. There is no socket.io client for C++/Arduino/ESP32 — the table in lesson 9.5 lists JavaScript, Node, React Native, Swift, Kotlin, Python and C# as available, and embedded as the single "NO" — so the firmware speaks raw WebSocket, and everything socket.io normally handles has to be written twice: once in the firmware and once in the gateway. Reconnect with backoff, heartbeat and dead-peer detection, fanout to whoever is watching, an auth handshake, framing, error handling, health checks. That is the whole 500-line difference. The rule the chapter draws from it: choose raw ws only when the client platform leaves you no choice, and note that a Raspberry Pi running Node does not — the same gateway would be about 200 lines there.',
-            'Chênh lệch kích thước chính là một phép đo những việc socket.io làm hộ bạn. Không có client socket.io nào cho C++/Arduino/ESP32 — bảng ở bài 9.5 liệt kê JavaScript, Node, React Native, Swift, Kotlin, Python và C# là có, còn nhúng là ô "KHÔNG" duy nhất — nên firmware nói WebSocket thuần, và mọi thứ socket.io thường lo phải được viết hai lần: một lần trong firmware và một lần trong gateway. Nối lại có giãn cách, nhịp tim và phát hiện đầu kia đã chết, toả tin tới những ai đang theo dõi, một cú bắt tay xác thực, đóng khung thông điệp, xử lý lỗi, kiểm tra sức khoẻ. Đó là trọn vẹn 500 dòng chênh lệch. Quy tắc chương này rút ra: chỉ chọn ws thuần khi nền tảng client không cho bạn lựa chọn nào khác, và lưu ý rằng một Raspberry Pi chạy Node thì không thuộc trường hợp đó — cũng cái gateway ấy ở đó chỉ khoảng 200 dòng.',
+            'The size difference is a measurement of what socket.io does for you. This repo chose raw WebSocket for its firmware (a community Socket.IO client for ESP32 does exist, <code>SocketIOclient</code> in the arduinoWebSockets library, but the frames are smaller and simpler without it), and everything socket.io normally handles then has to be written by hand, in the firmware and in the gateway. Reconnect with backoff, heartbeat and dead-peer detection, fanout to whoever is watching, an auth handshake, framing, error handling, health checks. That is where most of the 500-line difference goes. The rule: raw ws is a trade, smaller frames against code you must write and test yourself, so take it only when the device needs it.',
+            'Chênh lệch kích thước chính là một phép đo những việc socket.io làm hộ bạn. Kho này chọn WebSocket thuần cho firmware (có client Socket.IO do cộng đồng viết cho ESP32, <code>SocketIOclient</code> trong thư viện arduinoWebSockets, nhưng không dùng nó thì khung tin nhỏ và đơn giản hơn), nên mọi thứ socket.io thường lo phải tự viết tay, ở cả firmware lẫn gateway. Nối lại có giãn cách, nhịp tim và phát hiện đầu kia đã chết, toả tin tới những ai đang theo dõi, một cú bắt tay xác thực, đóng khung thông điệp, xử lý lỗi, kiểm tra sức khoẻ. Phần lớn 500 dòng chênh lệch nằm ở đó. Quy tắc: ws thuần là một cuộc đổi chác, khung tin nhỏ hơn lấy phần mã bạn phải tự viết và tự kiểm, nên chỉ chọn khi thiết bị thật sự cần.',
           ),
         }),
 
@@ -1200,8 +1200,8 @@ export default {
               'Nâng khoảng chờ cố định từ 1 giây lên 30 giây: cơn bão vẫn tới cùng lúc nhưng máy chủ đã kịp khởi động xong trước đó',
             ),
             B(
-              'Add a random factor to each delay: the clients still all retry, but spread across the window instead of the same millisecond, and it is three lines in the firmware',
-              'Thêm một hệ số ngẫu nhiên vào mỗi khoảng chờ: các client vẫn thử lại hết, nhưng rải ra trong cả cửa sổ thay vì dồn vào cùng một mili giây, và nó chỉ là ba dòng trong firmware',
+              'Add a random factor to each delay, so the retries spread across the window; it is about three lines of firmware',
+              'Thêm một hệ số ngẫu nhiên vào mỗi khoảng chờ để các lượt thử rải ra; chỉ khoảng ba dòng firmware',
             ),
             B(
               'Put a rate limiter on the server and reject the excess handshakes, so the devices back off because they are being refused',
@@ -1226,7 +1226,7 @@ export default {
             'Cầu nối tiếp sức dữ liệu đo của thiết bị vào socket.io bằng ' + c("io.to(`device:${deviceId}`).emit('device:telemetry', { deviceId, ...payload, receivedAt: Date.now() })") + '. Một người review nói thiết kế này có một lỗ hổng nghiêm trọng. Nó ở đâu?',
           ),
           options: [
-            B('It emits without having authenticated the device: anyone who knows a <code>deviceId</code> can open a raw WebSocket, and the bridge will publish their fabricated telemetry to every dashboard watching that device', 'Nó phát đi mà chưa xác thực thiết bị: bất kỳ ai biết một <code>deviceId</code> đều mở được một WebSocket thuần, và cầu nối sẽ công bố dữ liệu bịa của họ tới mọi bảng điều khiển đang theo dõi thiết bị đó'),
+            B('The device is never authenticated: anyone who knows a <code>deviceId</code> can publish fake telemetry to its viewers', 'Thiết bị chưa hề được xác thực: ai biết <code>deviceId</code> đều phát được số đo giả tới người đang xem'),
             B('<code>receivedAt</code> is server time while the payload carries device time, so dashboards cannot order readings correctly', '<code>receivedAt</code> là giờ máy chủ còn phần tải mang giờ thiết bị, nên các bảng điều khiển không sắp đúng thứ tự các số đo'),
             B('<code>io.to</code> should be <code>io.in</code> here, because the bridge is not a socket and cannot use the <code>to</code> selector', 'Ở đây phải dùng <code>io.in</code> chứ không phải <code>io.to</code>, vì cầu nối không phải một socket nên không dùng được bộ chọn <code>to</code>'),
             B('The room name is derived from client input, so a crafted <code>deviceId</code> lets a dashboard join an arbitrary room', 'Tên room lấy từ dữ liệu client gửi lên, nên một <code>deviceId</code> được dựng khéo cho phép một bảng điều khiển vào một room bất kỳ'),
@@ -1256,8 +1256,8 @@ export default {
               'Kiểm cơ sở dữ liệu trước: nếu dòng dữ liệu có ở đó thì tầng realtime ổn và con bug nằm ở trạng thái phía giao diện',
             ),
             B(
-              'Four questions in order — is the client connected, is the event on the wire, is the handler running, did the side effect happen — and if question 1 fails, do not debug 2 to 4, because they all assume a connection exists',
-              'Bốn câu hỏi theo thứ tự — client đã kết nối chưa, sự kiện có trên dây không, handler có chạy không, tác dụng phụ đã xảy ra chưa — và nếu câu 1 đã trượt thì đừng gỡ câu 2 tới 4, vì cả ba đều giả định rằng có một kết nối tồn tại',
+              'Four questions in order — connected, on the wire, handler running, side effect — stopping at the first one that fails',
+              'Bốn câu hỏi theo thứ tự — đã kết nối, có trên dây, handler chạy, có tác dụng phụ — dừng ở câu trượt đầu tiên',
             ),
             B(
               'Reproduce it locally first; a bug that does not reproduce on one worker is almost always a cluster problem and belongs to infrastructure',
@@ -1279,7 +1279,7 @@ export default {
           ),
           options: [
             B('(a) sticky sessions missing, (b) the adapter not attached, (c) a memory leak in the presence map', '(a) thiếu sticky session, (b) adapter chưa gắn, (c) rò rỉ bộ nhớ trong map presence'),
-            B('(a) the Redis adapter never attached, (b) sticky sessions missing at the proxy, (c) presence state kept in process memory instead of shared across workers', '(a) Redis adapter chưa từng được gắn, (b) thiếu sticky session ở proxy, (c) trạng thái presence giữ trong bộ nhớ tiến trình thay vì chia sẻ giữa các worker'),
+            B('(a) no Redis adapter, (b) no sticky sessions at the proxy, (c) presence kept in process memory', '(a) thiếu Redis adapter, (b) proxy không có sticky session, (c) presence nằm trong bộ nhớ tiến trình'),
             B('All three are the same root cause: Redis is unreachable, and the adapter degrades silently', 'Cả ba cùng một gốc: Redis không với tới được, và adapter suy giảm trong im lặng'),
             B('(a) a full send buffer, (b) <code>maxHttpBufferSize</code> too low, (c) <code>pingTimeout</code> shorter than the proxy read timeout', '(a) bộ đệm gửi đầy, (b) <code>maxHttpBufferSize</code> đặt quá thấp, (c) <code>pingTimeout</code> ngắn hơn read timeout của proxy'),
           ],
@@ -1312,17 +1312,17 @@ export default {
               '"device.gateway.ts dài 1.035 dòng" thuộc A · "mặc định là nhiều nhất một lần" thuộc B · "một lần disconnect nghĩa là người dùng đã offline" thuộc C',
             ),
             B(
-              '"The client always starts on polling" is A · "the average audience is 30 people" is B · "the Redis adapter replaces sticky sessions" is C',
-              '"Client luôn khởi đầu bằng polling" thuộc A · "khán giả trung bình 30 người" thuộc B · "Redis adapter thay thế được sticky session" thuộc C',
+              '"The default guarantee is at-most-once" is A · "the average audience is 30 people" is B · "the Redis adapter replaces sticky sessions" is C',
+              '"Bảo đảm mặc định là nhiều nhất một lần" thuộc A · "khán giả trung bình 30 người" thuộc B · "Redis adapter thay thế được sticky session" thuộc C',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Sorting a claim into the right column is the habit the whole course is teaching. <b>A</b> is a property of socket.io 4.x, so it needs no measurement anywhere: the client always opens on polling, the two sids differ, the default is at-most-once, the sid changes on reconnect, the adapter and stickiness are two different problems, WebRTC media never touches socket.io. <b>B</b> is a number this repo measured and yours will not match: pingTimeout 60s, an average audience of about 30, three WebSocket servers, 1,035 lines in the device gateway, a 26ms handshake. <b>C</b> is an intuition that lost — including the course author\'s own "133×", which had the right direction and the wrong mechanism and is kept in the text on purpose. ' +
-            '<p>And one more entry belongs in C that the course itself has in A: <b>"io.to(A).to(B) is an intersection"</b>. Question 18 measured it — it is a union. A three-column table only works if you keep re-running it, including against the table.</p>',
+            'Sorting a claim into the right column is the habit the whole course is teaching. <b>A</b> is a property of socket.io 4.x, so it holds in every repo: the two sids differ, the default is at-most-once, the sid changes on reconnect, the adapter and stickiness are two different problems, WebRTC media never touches socket.io. <b>B</b> is a number this repo measured and yours will not match: pingTimeout 60s, an average audience of about 30, three WebSocket servers, 1,035 lines in the device gateway, a 26ms handshake. <b>C</b> is an intuition that lost — including the course author\'s own "133×", which had the right direction and the wrong mechanism and is kept in the text on purpose. ' +
+            '<p>One more entry for C: <b>"io.to(A).to(B) is an intersection"</b>. Question 18 measured it, and it is a union. A three-column table only works if you keep re-running it, including against the table.</p>',
 
-            'Xếp một khẳng định vào đúng cột là thói quen mà cả khoá học này đang dạy. <b>A</b> là tính chất của socket.io 4.x, nên không cần đo ở đâu cả: client luôn mở bằng polling, hai cái sid khác nhau, mặc định là nhiều nhất một lần, sid đổi khi nối lại, adapter và tính dính là hai vấn đề khác nhau, dữ liệu đa phương tiện WebRTC không bao giờ chạm tới socket.io. <b>B</b> là con số kho này đã đo và kho của bạn sẽ không khớp: pingTimeout 60 giây, khán giả trung bình khoảng 30, ba máy chủ WebSocket, 1.035 dòng trong gateway thiết bị, cú bắt tay 26ms. <b>C</b> là một trực giác đã thua — trong đó có cả con số "133 lần" của chính tác giả khoá học, thứ đúng hướng mà sai cơ chế và được cố ý giữ lại trong bài. ' +
-            '<p>Và còn một mục nữa lẽ ra thuộc C mà chính giáo trình lại xếp vào A: <b>"io.to(A).to(B) là phép giao"</b>. Câu 18 đã đo nó — đó là phép hợp. Một bảng ba cột chỉ có tác dụng nếu bạn liên tục chạy lại nó, kể cả chạy lại lên chính cái bảng.</p>',
+            'Xếp một khẳng định vào đúng cột là thói quen mà cả khoá học này đang dạy. <b>A</b> là tính chất của socket.io 4.x, nên đúng ở mọi kho: hai cái sid khác nhau, mặc định là nhiều nhất một lần, sid đổi khi nối lại, adapter và tính dính là hai vấn đề khác nhau, dữ liệu đa phương tiện WebRTC không bao giờ chạm tới socket.io. <b>B</b> là con số kho này đã đo và kho của bạn sẽ không khớp: pingTimeout 60 giây, khán giả trung bình khoảng 30, ba máy chủ WebSocket, 1.035 dòng trong gateway thiết bị, cú bắt tay 26ms. <b>C</b> là một trực giác đã thua — trong đó có cả con số "133 lần" của chính tác giả khoá học, thứ đúng hướng mà sai cơ chế và được cố ý giữ lại trong bài. ' +
+            '<p>Thêm một mục cho cột C: <b>"io.to(A).to(B) là phép giao"</b>. Câu 18 đã đo, và đó là phép hợp. Một bảng ba cột chỉ có tác dụng nếu bạn liên tục chạy lại nó, kể cả chạy lại lên chính cái bảng.</p>',
           ),
         }),
       ],

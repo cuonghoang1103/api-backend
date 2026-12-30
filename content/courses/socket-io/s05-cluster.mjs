@@ -695,11 +695,10 @@ io.on('get-stats', (cb) =&gt; {
      A 4-worker cluster gives you 3 responses, not 4. If you want a
      cluster total, add the local value yourself.
 
-  2. The callback is all-or-nothing.
-     One slow worker means an error and NO partial results. There is
-     no "here are the 2 that answered". Design for the error path.
-     ⚠ MEASURED: there IS a partial result — the callback gets (err, responses-so-far);
-     serverSideEmitWithAck rejects and puts them on err.responses.
+  2. One slow worker = an error AND a short array.
+     Measured on redis-adapter 8.3.0: after 5 s the callback gets
+     (err, responses-so-far). serverSideEmitWithAck rejects and puts
+     them on err.responses. Never sum the array without checking err.
 
   3. Arguments must be serializable.
      Same constraint as .on() above: no functions, no class instances
@@ -753,11 +752,11 @@ logger.info('[socket] adapter', {
 </div>
 
 <div class="pitfall">
-<p><strong>Trap — treating <code>serverSideEmit</code>'s callback as partial-results.</strong> If any worker misses the timeout you get an error and no responses at all, not the subset that answered. A monitoring endpoint written assuming partial results will show &quot;0 users online&quot; during a slow moment rather than a slightly stale number. <strong>Measured (13/11/2026) — the premise is wrong for @socket.io/redis-adapter 8.3.0:</strong> with one of three workers 6 s late, the callback fired at 5,001.9 ms with <code>err</code> AND <code>responses</code> holding the one answer that arrived; <code>serverSideEmitWithAck</code> rejected with the same partial array on <code>err.responses</code>. The real trap is the opposite: treating that partial array as the total.</p>
+<p><strong>Trap — treating <code>serverSideEmit</code>'s partial array as the total.</strong> Measured on @socket.io/redis-adapter 8.3.0: with one of three workers 6 s late, the callback fired at 5,001.9 ms with <code>err</code> AND <code>responses</code> holding the one answer that arrived; <code>serverSideEmitWithAck</code> rejected with the same partial array on <code>err.responses</code>. A monitoring endpoint that ignores <code>err</code> and sums that array shows a total that is quietly too low.</p>
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> The adapter adds four cluster-wide methods — <code>fetchSockets</code> (aggregate, returns command-only <code>RemoteSocket</code>s because listeners cannot be serialized across processes), <code>socketsJoin</code>/<code>socketsLeave</code> (change room membership for sockets you do not hold), <code>serverSideEmit</code> (all-or-nothing RPC to the <em>other</em> workers), and <code>disconnectSockets</code> (the half of &quot;log out everywhere&quot; that token revocation cannot do) — and the danger is not these methods but their local counterparts, which in a cluster answer for one worker out of N without ever raising an error.</p>
+<p><strong>One sentence.</strong> The adapter adds four cluster-wide methods — <code>fetchSockets</code> (aggregate, returns command-only <code>RemoteSocket</code>s because listeners cannot be serialized across processes), <code>socketsJoin</code>/<code>socketsLeave</code> (change room membership for sockets you do not hold), <code>serverSideEmit</code> (RPC to the <em>other</em> workers, with a timeout and possibly partial answers), and <code>disconnectSockets</code> (the half of &quot;log out everywhere&quot; that token revocation cannot do) — and the danger is not these methods but their local counterparts, which in a cluster answer for one worker out of N without ever raising an error.</p>
 </div>
 
 <h3>Which adapter methods tell the truth across workers</h3>
@@ -768,12 +767,12 @@ logger.info('[socket] adapter', {
   <div class="lz-node"><span class="lz-k">disconnectSockets</span><span class="lz-t">Cluster-wide disconnect</span><span class="lz-d">Same reason: a ban implemented with the local map bans the user on one worker and leaves them connected on the others.</span></div>
 </div>
 <div class="pitfall">
-<p><strong>Trap — a presence count read from the local socket map.</strong> <code>io.sockets.size</code> returns the sockets on the worker that happened to handle the request, so in a four-worker cluster it reports roughly a quarter of the real number — and it varies per request, because the load balancer picks a different worker each time. The bug reads as &quot;the online count is wrong and keeps changing&quot;, which sounds like a race condition rather than a topology problem. It is also invisible in development, where there is one worker and the number is exactly right. Anything that must see every user goes through the adapter: <code>fetchSockets</code>, or a count kept in Redis.</p>
+<p><strong>Trap — a presence count read from the local socket map.</strong> <code>io.of('/').sockets.size</code> returns the sockets on the worker that happened to handle the request, so in a four-worker cluster it reports roughly a quarter of the real number — and it varies per request, because the load balancer picks a different worker each time. The bug reads as &quot;the online count is wrong and keeps changing&quot;, which sounds like a race condition rather than a topology problem. It is also invisible in development, where there is one worker and the number is exactly right. Anything that must see every user goes through the adapter: <code>fetchSockets</code>, or a count kept in Redis.</p>
 </div>
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
-<li>Call <code>await io.fetchSockets()</code> in a cluster and compare its count to <code>io.sockets.size</code> — the local map reports only one worker's share.</li>
+<li>Call <code>await io.fetchSockets()</code> in a cluster and compare its count to <code>io.of('/').sockets.size</code> — the local map reports only one worker's share.</li>
 <li>Use <code>socketsJoin</code>/<code>socketsLeave</code> to move a socket held by ANOTHER worker into a room, and confirm the local equivalent silently fails for it.</li>
 <li>Use <code>disconnectSockets</code> to implement &quot;log out everywhere&quot; and note that token revocation alone cannot drop the live connections.</li>
 </ol>
@@ -916,14 +915,14 @@ process.exit(0);</code></pre>
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>fetchSockets</code></span><span class="v">Aggregate across workers; returns command-only <code>RemoteSocket</code>s.</span></div>
   <div class="kv"><span class="k"><code>socketsJoin</code>/<code>socketsLeave</code></span><span class="v">Change room membership for sockets you do not hold.</span></div>
-  <div class="kv"><span class="k"><code>serverSideEmit</code></span><span class="v">All-or-nothing RPC to the OTHER workers.</span></div>
+  <div class="kv"><span class="k"><code>serverSideEmit</code></span><span class="v">RPC to the OTHER workers; on timeout you get an error plus the answers so far.</span></div>
   <div class="kv"><span class="k"><code>disconnectSockets</code></span><span class="v">The half of &quot;log out everywhere&quot; token revocation cannot do.</span></div>
   <div class="kv"><span class="k"><code>RemoteSocket</code></span><span class="v">A cross-process handle: commands only, no listeners (not serializable).</span></div>
   <div class="kv"><span class="k">Local counterpart</span><span class="v">The non-adapter method that answers for one worker without error.</span></div>
 </div>
 
 <h3>📌 Summary</h3>
-<ul><li>The adapter adds four cluster-wide methods: <code>fetchSockets</code>, <code>socketsJoin</code>/<code>socketsLeave</code>, <code>serverSideEmit</code>, <code>disconnectSockets</code>.</li><li><code>fetchSockets</code> returns command-only <code>RemoteSocket</code>s because listeners cannot cross processes.</li><li>The danger is the LOCAL counterparts — in a cluster they answer for one worker out of N, with no error.</li><li>A presence count from <code>io.sockets.size</code> is the classic silent bug.</li><li>Anything that must see every user goes through the adapter or a Redis-kept count.</li></ul>
+<ul><li>The adapter adds four cluster-wide methods: <code>fetchSockets</code>, <code>socketsJoin</code>/<code>socketsLeave</code>, <code>serverSideEmit</code>, <code>disconnectSockets</code>.</li><li><code>fetchSockets</code> returns command-only <code>RemoteSocket</code>s because listeners cannot cross processes.</li><li>The danger is the LOCAL counterparts — in a cluster they answer for one worker out of N, with no error.</li><li>A presence count from <code>io.of('/').sockets.size</code> is the classic silent bug.</li><li>Anything that must see every user goes through the adapter or a Redis-kept count.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Server API</span><span class="lc-sub">socket.io/docs/v4/server-api#serverfetchsockets — the full table, with the RemoteSocket part.</span></span></div>
@@ -1068,11 +1067,10 @@ io.on('get-stats', (cb) =&gt; {
      Một cluster 4 worker cho bạn 3 response, không phải 4. Muốn tổng
      toàn cluster thì tự cộng giá trị local vào.
 
-  2. Callback là được-tất-cả-hoặc-không-gì.
-     Một worker chậm nghĩa là một lỗi và KHÔNG có kết quả từng phần.
-     Không có chuyện "đây là 2 cái đã trả lời". Hãy thiết kế cho nhánh lỗi.
-     ⚠ ĐO THẬT: CÓ kết quả từng phần — callback nhận (err, các trả lời đã về);
-     serverSideEmitWithAck ném lỗi và để chúng ở err.responses.
+  2. Một worker chậm = một lỗi KÈM một mảng thiếu.
+     Đo trên redis-adapter 8.3.0: sau 5 s callback nhận
+     (err, các trả lời đã về). serverSideEmitWithAck ném lỗi và để
+     chúng ở err.responses. Đừng cộng mảng khi chưa kiểm err.
 
   3. Tham số phải serialize được.
      Cùng ràng buộc với .on() ở trên: không hàm, không instance class
@@ -1127,11 +1125,11 @@ logger.info('[socket] adapter', {
 </div>
 
 <div class="pitfall">
-<p><strong>Bẫy — coi callback của <code>serverSideEmit</code> là kết quả từng phần.</strong> Nếu bất kỳ worker nào lỡ timeout, bạn nhận một lỗi và hoàn toàn không có response nào, chứ không phải cái tập con đã trả lời. Một endpoint giám sát viết theo giả định có kết quả từng phần sẽ hiện &quot;0 người online&quot; trong một khoảnh khắc chậm thay vì một con số hơi cũ. <strong>Đo thật (13/11/2026) — tiền đề sai với @socket.io/redis-adapter 8.3.0:</strong> một trong ba worker trễ 6 s, callback chạy ở 5.001,9 ms với <code>err</code> VÀ <code>responses</code> chứa đúng một trả lời đã về; <code>serverSideEmitWithAck</code> ném lỗi kèm mảng đó ở <code>err.responses</code>. Bẫy thật là ngược lại: coi mảng thiếu đó là tổng.</p>
+<p><strong>Bẫy — coi mảng thiếu của <code>serverSideEmit</code> là tổng.</strong> Đo trên @socket.io/redis-adapter 8.3.0: một trong ba worker trễ 6 s, callback chạy ở 5.001,9 ms với <code>err</code> VÀ <code>responses</code> chứa đúng một trả lời đã về; <code>serverSideEmitWithAck</code> ném lỗi kèm mảng đó ở <code>err.responses</code>. Endpoint giám sát nào bỏ qua <code>err</code> rồi cộng mảng đó sẽ hiện một tổng âm thầm thiếu.</p>
 </div>
 
 <div class="callout">
-<p><strong>Một câu.</strong> Adapter thêm bốn method toàn-cluster — <code>fetchSockets</code> (gộp lại, trả về <code>RemoteSocket</code> chỉ-nhận-lệnh vì listener không serialize được qua tiến trình), <code>socketsJoin</code>/<code>socketsLeave</code> (đổi thành viên room cho những socket bạn không cầm), <code>serverSideEmit</code> (RPC được-tất-cả-hoặc-không-gì tới các worker <em>khác</em>), và <code>disconnectSockets</code> (nửa của &quot;đăng xuất mọi nơi&quot; mà việc thu hồi token không làm được) — và mối nguy không nằm ở những method này mà ở những bản local tương ứng, vốn trong cluster trả lời thay cho một worker trên N mà không bao giờ nêu lên một lỗi nào.</p>
+<p><strong>Một câu.</strong> Adapter thêm bốn method toàn-cluster — <code>fetchSockets</code> (gộp lại, trả về <code>RemoteSocket</code> chỉ-nhận-lệnh vì listener không serialize được qua tiến trình), <code>socketsJoin</code>/<code>socketsLeave</code> (đổi thành viên room cho những socket bạn không cầm), <code>serverSideEmit</code> (RPC tới các worker <em>khác</em>, có hạn chờ và có thể thiếu câu trả lời), và <code>disconnectSockets</code> (nửa của &quot;đăng xuất mọi nơi&quot; mà việc thu hồi token không làm được) — và mối nguy không nằm ở những method này mà ở những bản local tương ứng, vốn trong cluster trả lời thay cho một worker trên N mà không bao giờ nêu lên một lỗi nào.</p>
 </div>
 
 <h3>Method nào của adapter nói thật xuyên qua các worker</h3>
@@ -1142,12 +1140,12 @@ logger.info('[socket] adapter', {
   <div class="lz-node"><span class="lz-k">disconnectSockets</span><span class="lz-t">Ngắt kết nối trên toàn cụm</span><span class="lz-d">Cùng lý do: một lệnh cấm hiện thực bằng bản đồ cục bộ sẽ cấm người dùng trên một worker và để họ vẫn kết nối trên các worker còn lại.</span></div>
 </div>
 <div class="pitfall">
-<p><strong>Bẫy — một con số hiện diện đọc từ bản đồ socket cục bộ.</strong> <code>io.sockets.size</code> trả về số socket trên đúng cái worker tình cờ xử lý request đó, nên trong một cụm bốn worker nó báo khoảng một phần tư con số thật — và nó thay đổi theo từng request, vì bộ cân bằng tải chọn một worker khác mỗi lần. Lỗi đọc lên thành &quot;số người online sai và cứ nhảy lung tung&quot;, nghe như một điều kiện tranh chấp chứ không phải một vấn đề về hình trạng hệ thống. Nó cũng vô hình ở môi trường phát triển, nơi chỉ có một worker và con số hoàn toàn chính xác. Mọi thứ phải nhìn thấy MỌI người dùng đều phải đi qua adapter: <code>fetchSockets</code>, hoặc một con số đếm giữ trong Redis.</p>
+<p><strong>Bẫy — một con số hiện diện đọc từ bản đồ socket cục bộ.</strong> <code>io.of('/').sockets.size</code> trả về số socket trên đúng cái worker tình cờ xử lý request đó, nên trong một cụm bốn worker nó báo khoảng một phần tư con số thật — và nó thay đổi theo từng request, vì bộ cân bằng tải chọn một worker khác mỗi lần. Lỗi đọc lên thành &quot;số người online sai và cứ nhảy lung tung&quot;, nghe như một điều kiện tranh chấp chứ không phải một vấn đề về hình trạng hệ thống. Nó cũng vô hình ở môi trường phát triển, nơi chỉ có một worker và con số hoàn toàn chính xác. Mọi thứ phải nhìn thấy MỌI người dùng đều phải đi qua adapter: <code>fetchSockets</code>, hoặc một con số đếm giữ trong Redis.</p>
 </div>
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
-<li>Gọi <code>await io.fetchSockets()</code> trong một cụm và so số của nó với <code>io.sockets.size</code> — bản đồ local chỉ báo phần của một worker.</li>
+<li>Gọi <code>await io.fetchSockets()</code> trong một cụm và so số của nó với <code>io.of('/').sockets.size</code> — bản đồ local chỉ báo phần của một worker.</li>
 <li>Dùng <code>socketsJoin</code>/<code>socketsLeave</code> để đưa một socket do worker KHÁC giữ vào một room, và xác nhận bản local lặng lẽ hỏng với nó.</li>
 <li>Dùng <code>disconnectSockets</code> để làm &quot;đăng xuất mọi nơi&quot; và để ý rằng chỉ thu hồi token không thể rớt các kết nối còn sống.</li>
 </ol>
@@ -1290,14 +1288,14 @@ process.exit(0);</code></pre>
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>fetchSockets</code></span><span class="v">Gộp qua các worker; trả về <code>RemoteSocket</code> chỉ-nhận-lệnh.</span></div>
   <div class="kv"><span class="k"><code>socketsJoin</code>/<code>socketsLeave</code></span><span class="v">Đổi thành viên room cho các socket bạn không cầm.</span></div>
-  <div class="kv"><span class="k"><code>serverSideEmit</code></span><span class="v">RPC được-tất-cả-hoặc-không tới các worker KHÁC.</span></div>
+  <div class="kv"><span class="k"><code>serverSideEmit</code></span><span class="v">RPC tới các worker KHÁC; quá hạn thì nhận lỗi kèm phần đã về.</span></div>
   <div class="kv"><span class="k"><code>disconnectSockets</code></span><span class="v">Nửa của &quot;đăng xuất mọi nơi&quot; mà thu hồi token không làm được.</span></div>
   <div class="kv"><span class="k"><code>RemoteSocket</code></span><span class="v">Một handle xuyên tiến trình: chỉ lệnh, không listener (không serialize được).</span></div>
   <div class="kv"><span class="k">Bản local tương ứng</span><span class="v">Method không-adapter trả lời thay cho một worker mà không lỗi.</span></div>
 </div>
 
 <h3>📌 Tóm tắt</h3>
-<ul><li>Adapter thêm bốn method toàn-cụm: <code>fetchSockets</code>, <code>socketsJoin</code>/<code>socketsLeave</code>, <code>serverSideEmit</code>, <code>disconnectSockets</code>.</li><li><code>fetchSockets</code> trả về <code>RemoteSocket</code> chỉ-nhận-lệnh vì listener không qua tiến trình được.</li><li>Mối nguy là các bản LOCAL — trong cụm chúng trả lời thay cho một worker trên N, không lỗi.</li><li>Một presence count từ <code>io.sockets.size</code> là bug âm thầm kinh điển.</li><li>Mọi thứ phải thấy mọi user đều đi qua adapter hoặc một con số giữ trong Redis.</li></ul>
+<ul><li>Adapter thêm bốn method toàn-cụm: <code>fetchSockets</code>, <code>socketsJoin</code>/<code>socketsLeave</code>, <code>serverSideEmit</code>, <code>disconnectSockets</code>.</li><li><code>fetchSockets</code> trả về <code>RemoteSocket</code> chỉ-nhận-lệnh vì listener không qua tiến trình được.</li><li>Mối nguy là các bản LOCAL — trong cụm chúng trả lời thay cho một worker trên N, không lỗi.</li><li>Một presence count từ <code>io.of('/').sockets.size</code> là bug âm thầm kinh điển.</li><li>Mọi thứ phải thấy mọi user đều đi qua adapter hoặc một con số giữ trong Redis.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Server API</span><span class="lc-sub">socket.io/docs/v4/server-api#serverfetchsockets — bảng đầy đủ, kèm phần RemoteSocket.</span></span></div>
@@ -1806,7 +1804,7 @@ ${G05_4}
 
 <h3>Checklist</h3>
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Sticky sessions at the proxy</span><span class="lz-d">Nginx <code>hash $cookie_io</code>. Without stickiness, polling breaks 50-75% of requests. Lesson 2.3. <strong>Measured in 2.3: <code>hash $cookie_io</code> itself breaks</strong> — the first handshake has no cookie, so nginx hashes an empty key (3 of 5 sessions got 400). Use <code>ip_hash</code>, or WebSocket-only clients.</span></div>
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Sticky sessions at the proxy</span><span class="lz-d">Nginx <code>ip_hash</code>, or WebSocket-only clients. Without stickiness, polling breaks 50-75% of requests. Lesson 2.3. <strong>Not <code>hash $cookie_io</code></strong>: the first handshake has no cookie, so nginx falls back to round-robin (3 of 5 sessions got 400).</span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Redis adapter attached</span><span class="lz-d">Check for the &quot;Redis adapter attached&quot; log line. If it says &quot;NOT attached&quot;, cluster fanout is gone. Lesson 5.1.</span></div>
 <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">State keyed by userId, not sid</span><span class="lz-d">With reconnects and a cluster, the sid changes and the socket may land on a different worker. Cache state by userId (Redis-backed). Lessons 1.5 and 4.3.</span></div>
 <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Monitoring per-worker</span><span class="lz-d">Metrics <code>socket.io.connected_count</code> per worker. An imbalance means stickiness is burying someone. Track it on a Grafana dashboard.</span></div>
@@ -1975,7 +1973,7 @@ if (vai === 'con') {
 
 <h3>Checklist</h3>
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Sticky sessions ở proxy</span><span class="lz-d">Nginx <code>hash $cookie_io</code>. Không sticky = polling break 50-75% requests. Bài 2.3. <strong>Bài 2.3 đã đo: chính <code>hash $cookie_io</code> hỏng</strong> — lần bắt tay đầu chưa có cookie nên nginx băm khoá rỗng (3/5 phiên bị 400). Dùng <code>ip_hash</code>, hoặc client chỉ WebSocket.</span></div>
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Sticky sessions ở proxy</span><span class="lz-d">Nginx <code>ip_hash</code>, hoặc client chỉ WebSocket. Không sticky thì polling hỏng 50-75% request. Bài 2.3. <strong>Đừng dùng <code>hash $cookie_io</code></strong>: lần bắt tay đầu chưa có cookie nên nginx chia luân phiên (3/5 phiên bị 400).</span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Redis adapter attached</span><span class="lz-d">Kiểm log &quot;Redis adapter attached&quot;. Nếu &quot;NOT attached&quot;, cluster fanout mất. Bài 5.1.</span></div>
 <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">State theo userId, không sid</span><span class="lz-d">Với reconnect + cluster, sid đổi và socket có thể ở worker khác. State cache theo userId (Redis-backed). Bài 1.5 + 4.3.</span></div>
 <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Monitoring per-worker</span><span class="lz-d">Metrics <code>socket.io.connected_count</code> per worker. Không cân bằng = sticky đang chôn ai đó. Grafana dashboard track.</span></div>
@@ -2797,7 +2795,7 @@ process.exit(0);</code></pre>
           {
             question: 'Redis restarts for 30s during maintenance. What happens to cluster broadcasts?|||Redis restart 30s cho maintenance. Chuyện gì với cluster broadcast?',
             options: [
-              'Cross-worker broadcasts are LOST during those 30s — pub/sub subscriptions are torn down and re-established on reconnect, no replay. In-worker broadcasts still work. Alert should fire on adapter warning|||Cross-worker broadcast MẤT trong 30s đó — pub/sub subscription bị tear down và re-establish khi reconnect, không replay. In-worker broadcast vẫn OK. Alert nên nổ trên warning adapter',
+              'Cross-worker broadcasts may be lost or arrive many seconds late — you cannot count on them. In-worker broadcasts still work. Alert on the adapter warning|||Broadcast xuyên worker có thể mất, hoặc tới trễ nhiều giây — không trông cậy được. Broadcast trong cùng worker vẫn chạy. Đặt cảnh báo theo log của adapter',
               'Nothing — Redis adapter has built-in buffering|||Không gì — Redis adapter có buffer built-in',
               'All sockets disconnect|||Mọi socket disconnect',
               'Broadcasts replay automatically|||Broadcast replay tự động',

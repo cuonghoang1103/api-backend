@@ -2231,7 +2231,7 @@ process.exit(0);</code></pre>
           {
             question: 'Why does naive `io.emit("presence:update")` lead to O(N²) cost during deploy?|||Vì sao `io.emit("presence:update")` ngây thơ dẫn đến cost O(N²) khi deploy?',
             options: [
-              'Because during deploy, all N users disconnect + reconnect roughly simultaneously — each of the 2N events is broadcast to N sockets = 2N² packets in a few seconds, at N=10,000 that\'s 200M packets|||Vì khi deploy, cả N user disconnect + reconnect gần như đồng thời — mỗi trong 2N events broadcast đến N sockets = 2N² packets trong vài giây, ở N=10.000 là 200M packets',
+              'Because all N users reconnect at once and each reconnect is broadcast to everyone already back: N(N+1)/2 packets, about 50M at N=10,000|||Vì cả N user nối lại cùng lúc, và mỗi lượt nối lại phát tới mọi người đã về: N(N+1)/2 gói, khoảng 50 triệu ở N=10.000',
               'Because JSON.stringify is O(N)|||Vì JSON.stringify là O(N)',
               'Because socket.io uses recursion|||Vì socket.io dùng recursion',
               'Because Node.js is single-threaded|||Vì Node.js là single-threaded',
@@ -2242,7 +2242,7 @@ process.exit(0);</code></pre>
           {
             question: 'What is `audience` in this repo\'s `emitPresenceTo(audience)`?|||`audience` trong `emitPresenceTo(audience)` của kho này là gì?',
             options: [
-              'The union of user\'s friends and thread peers — the only users whose UI actually renders this user\'s presence. Cached in Redis 5min, invalidated on friend/thread changes|||Hợp của friends của user và thread peers — chỉ user nào UI thật sự render presence của user này. Cache Redis 5 phút, invalidate khi friend/thread đổi',
+              'The union of user\'s friends and thread peers — the only users whose UI actually renders this user\'s presence. Computed at connect and kept on the socket|||Hợp của friends của user và thread peers — chỉ user nào UI thật sự render presence của user này. Tính lúc connect rồi giữ trên socket',
               'All online users|||Mọi user online',
               'The user\'s subscribers|||Subscriber của user',
               'A random sample of 100 users|||Mẫu ngẫu nhiên 100 user',
@@ -2264,7 +2264,7 @@ process.exit(0);</code></pre>
           {
             question: 'Naive typing indicator emits per keystroke, 10 users × 5 keys/sec × 9 receivers = 450 packets/sec/thread. Best mitigation?|||Typing indicator ngây thơ emit per phím, 10 user × 5 phím/s × 9 nhận = 450 packet/s/thread. Cách giảm tốt nhất?',
             options: [
-              'Client-side debounce (emit at most every 3s) + client-side auto-clear timeout (3s after last event) — server needs no state; ephemeral pattern from 1.5|||Client debounce (emit tối đa mỗi 3s) + client auto-clear timeout (3s sau event cuối) — server không cần state; ephemeral pattern từ 1.5',
+              'Client-side throttle (emit at most once every 3s) + client-side auto-clear timeout (3s after last event) — server needs no state; ephemeral pattern from 1.5|||Client chặn nhịp (emit tối đa mỗi 3s một lần) + client auto-clear timeout (3s sau event cuối) — server không cần state; ephemeral pattern từ 1.5',
               'Server-side debounce only|||Chỉ server debounce',
               'Use volatile.emit|||Dùng volatile.emit',
               'Increase pingInterval to 60s|||Tăng pingInterval lên 60s',

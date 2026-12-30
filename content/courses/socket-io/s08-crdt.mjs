@@ -41,7 +41,7 @@ ${G08_1}
 </div>
 <div class="lz-stage lz-badge">
 <span class="lz-node"><span class="lz-ntitle">device gateway (raw ws)</span><span class="lz-nsub">path: /device-ws</span></span>
-<span class="lz-nbody">Maker Lab devices (ESP32). Not socket.io, because device firmware has no socket.io-client. Raw WebSocket plus JSON.</span>
+<span class="lz-nbody">Maker Lab devices (ESP32). Raw WebSocket plus JSON by choice: lighter on the chip and enough for one link per robot.</span>
 </div>
 </div>
 
@@ -221,7 +221,7 @@ IO=0 TRE_AUTH=1500 node ba.mjs &amp;      <span class="tok-comment">  # bỏ soc
 </div>
 <div class="lz-stage lz-badge">
 <span class="lz-node"><span class="lz-ntitle">device gateway (raw ws)</span><span class="lz-nsub">path: /device-ws</span></span>
-<span class="lz-nbody">Maker Lab devices (ESP32). Không dùng socket.io vì device firmware không có socket.io-client. Raw WebSocket + JSON.</span>
+<span class="lz-nbody">Maker Lab devices (ESP32). Chọn WebSocket thuần + JSON: nhẹ cho con chip, và đủ cho mỗi robot một đường nối.</span>
 </div>
 </div>
 
@@ -1624,7 +1624,7 @@ ${G08_5}
 <h3>Two-stage auth</h3>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Authenticate at connect</span><span class="lz-d">The client sends its token in <code>connectionParams</code>. Hocuspocus <code>onAuthenticate</code> verify + return context (userId).</span></div>
-<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Authorize per document</span><span class="lz-d">A user can connect to many documents. On each open, check permissions: owner? shared? read-only? This repo resolves that in <em>(measured: not here — the repo checks in <code>onAuthenticate</code>, from a token bound to one note)</em> <code>onLoadDocument</code>.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Authorize per document</span><span class="lz-d">A user can connect to many documents. On each open, check permissions: owner? shared? read-only? This repo checks it in <code>onAuthenticate</code>, from a token bound to one note. Do not use <code>onLoadDocument</code> for it: that hook runs once, when the document is loaded into memory, so the second user would skip the check.</span></div>
 </div>
 
 <h3>This repo's code</h3>
@@ -1692,12 +1692,12 @@ await collaborationServer.closeConnections({ documentName: &#96;note-\${noteId}&
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> Hocuspocus auth two-stage — <code>onAuthenticate</code> verifies the token on connect, <code>onLoadDocument</code> + <code>beforeHandleMessage</code> checks permissions per document with a 5s TTL cache — read and write are distinct (canRead to join, canEdit to filter updates), and revoking access means invalidating the cache plus actively calling closeConnections.</p>
+<p><strong>One sentence.</strong> Hocuspocus auth two-stage — <code>onAuthenticate</code> verifies the token and the permission on that document, <code>beforeHandleMessage</code> re-checks at most every 5s — read and write are distinct (canRead to join, canEdit to filter updates), and revoking access means invalidating the cache plus actively calling closeConnections.</p>
 </div>
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
-<li>Implement <code>onAuthenticate</code> to verify the token on connect, and <code>onLoadDocument</code> + <code>beforeHandleMessage</code> to check per-document permissions with a 5s TTL cache.</li>
+<li>Implement <code>onAuthenticate</code> to verify the token and the permission on that document, and <code>beforeHandleMessage</code> to re-check the permission at most every 5s.</li>
 <li>Give a user canRead but not canEdit and confirm they can join but their updates are filtered out.</li>
 <li>Revoke a user's access and confirm it takes effect by invalidating the cache AND calling <code>closeConnections</code> — not just one.</li>
 </ol>
@@ -1830,7 +1830,7 @@ node do85.mjs thu | xoa   <span class="tok-comment">  # hạ quyền / gỡ chia
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>onAuthenticate</code></span><span class="v">Verifies the token once, on connect.</span></div>
-  <div class="kv"><span class="k"><code>onLoadDocument</code></span><span class="v">Checks permission when a document is opened.</span></div>
+  <div class="kv"><span class="k"><code>onLoadDocument</code></span><span class="v">Loads the saved state. It runs once per document, not once per user — so never check permission here.</span></div>
   <div class="kv"><span class="k"><code>beforeHandleMessage</code></span><span class="v">Re-checks permission per update, backed by a 5s TTL cache.</span></div>
   <div class="kv"><span class="k">canRead vs canEdit</span><span class="v">Read lets you join; edit lets your updates through.</span></div>
   <div class="kv"><span class="k">TTL cache</span><span class="v">A 5s permission cache so every message is not a DB hit.</span></div>
@@ -1838,7 +1838,7 @@ node do85.mjs thu | xoa   <span class="tok-comment">  # hạ quyền / gỡ chia
 </div>
 
 <h3>📌 Summary</h3>
-<ul><li>Hocuspocus auth is two-stage: <code>onAuthenticate</code> on connect, then per-document checks.</li><li><code>onLoadDocument</code> + <code>beforeHandleMessage</code> check permissions with a 5s TTL cache.</li><li>Read and write are distinct — canRead to join, canEdit to filter updates.</li><li>Revoking access means invalidating the cache AND actively calling <code>closeConnections</code>.</li><li>Invalidating the cache alone leaves a live connection with stale access.</li></ul>
+<ul><li>Hocuspocus auth is two-stage: <code>onAuthenticate</code> when a user opens a document, then re-checks while they stay.</li><li><code>beforeHandleMessage</code> re-checks the permission at most every 5s.</li><li>Read and write are distinct — canRead to join, canEdit to filter updates.</li><li>Revoking access means invalidating the cache AND actively calling <code>closeConnections</code>.</li><li>Invalidating the cache alone leaves a live connection with stale access.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Hocuspocus — Authentication hooks</span><span class="lc-sub">hocuspocus.dev/docs/hooks/on-authenticate — hooks for auth + authorize.</span></span></div>
@@ -1851,7 +1851,7 @@ node do85.mjs thu | xoa   <span class="tok-comment">  # hạ quyền / gỡ chia
 <h3>Two-stage auth</h3>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Authenticate ở connect</span><span class="lz-d">Client gửi token trong <code>connectionParams</code>. Hocuspocus <code>onAuthenticate</code> verify + return context (userId).</span></div>
-<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Authorize per document</span><span class="lz-d">User có thể connect nhiều document. Mỗi lần open, check permission: owner? shared? read-only? Kho này resolve trong <em>(đo: không phải ở đây — kho kiểm trong <code>onAuthenticate</code>, bằng token gắn một ghi chú)</em> <code>onLoadDocument</code>.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Authorize per document</span><span class="lz-d">User có thể connect nhiều document. Mỗi lần open, check permission: owner? shared? read-only? Kho kiểm trong <code>onAuthenticate</code>, bằng token gắn một ghi chú. Đừng kiểm ở <code>onLoadDocument</code>: hook đó chỉ chạy một lần, lúc tài liệu được nạp vào bộ nhớ, nên người thứ hai mở vào sẽ không bị kiểm.</span></div>
 </div>
 
 <h3>Kho này code</h3>
@@ -1919,12 +1919,12 @@ await collaborationServer.closeConnections({ documentName: &#96;note-\${noteId}&
 </div>
 
 <div class="callout">
-<p><strong>Một câu.</strong> Hocuspocus auth two-stage — <code>onAuthenticate</code> verify token ở connect, <code>onLoadDocument</code> + <code>beforeHandleMessage</code> check permission per document với TTL cache 5s — read/write phân biệt (canRead cho join, canEdit filter update), revoke access = invalidate cache + closeConnections chủ động.</p>
+<p><strong>Một câu.</strong> Hocuspocus auth two-stage — <code>onAuthenticate</code> kiểm token và quyền trên đúng tài liệu đó, <code>beforeHandleMessage</code> kiểm lại nhiều nhất mỗi 5s một lần — read/write phân biệt (canRead cho join, canEdit filter update), revoke access = invalidate cache + closeConnections chủ động.</p>
 </div>
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
-<li>Cài <code>onAuthenticate</code> để verify token ở connect, và <code>onLoadDocument</code> + <code>beforeHandleMessage</code> để check permission per document với TTL cache 5s.</li>
+<li>Cài <code>onAuthenticate</code> để kiểm token và quyền trên đúng tài liệu đó, và <code>beforeHandleMessage</code> để kiểm lại quyền nhiều nhất mỗi 5s một lần.</li>
 <li>Cho một user canRead nhưng không canEdit và xác nhận họ join được nhưng update bị lọc ra.</li>
 <li>Revoke access của một user và xác nhận nó có hiệu lực bằng invalidate cache VÀ gọi <code>closeConnections</code> — không chỉ một.</li>
 </ol>
@@ -2057,7 +2057,7 @@ node do85.mjs thu | xoa   <span class="tok-comment">  # hạ quyền / gỡ chia
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>onAuthenticate</code></span><span class="v">Verify token một lần, lúc connect.</span></div>
-  <div class="kv"><span class="k"><code>onLoadDocument</code></span><span class="v">Check permission khi một document được mở.</span></div>
+  <div class="kv"><span class="k"><code>onLoadDocument</code></span><span class="v">Nạp trạng thái đã lưu. Chạy một lần cho mỗi tài liệu, không phải mỗi người — nên đừng kiểm quyền ở đây.</span></div>
   <div class="kv"><span class="k"><code>beforeHandleMessage</code></span><span class="v">Check lại permission mỗi update, có TTL cache 5s.</span></div>
   <div class="kv"><span class="k">canRead vs canEdit</span><span class="v">Read cho join; edit cho update đi qua.</span></div>
   <div class="kv"><span class="k">TTL cache</span><span class="v">Một cache permission 5s để mỗi message không phải một DB hit.</span></div>
@@ -2065,7 +2065,7 @@ node do85.mjs thu | xoa   <span class="tok-comment">  # hạ quyền / gỡ chia
 </div>
 
 <h3>📌 Tóm tắt</h3>
-<ul><li>Auth Hocuspocus hai giai đoạn: <code>onAuthenticate</code> lúc connect, rồi check per document.</li><li><code>onLoadDocument</code> + <code>beforeHandleMessage</code> check permission với TTL cache 5s.</li><li>Read và write phân biệt — canRead cho join, canEdit để lọc update.</li><li>Revoke access nghĩa là invalidate cache VÀ chủ động gọi <code>closeConnections</code>.</li><li>Chỉ invalidate cache để lại một kết nối sống với quyền cũ.</li></ul>
+<ul><li>Auth Hocuspocus hai giai đoạn: <code>onAuthenticate</code> khi một người mở tài liệu, rồi kiểm lại trong lúc họ còn ở đó.</li><li><code>beforeHandleMessage</code> kiểm lại quyền nhiều nhất mỗi 5s một lần.</li><li>Read và write phân biệt — canRead cho join, canEdit để lọc update.</li><li>Revoke access nghĩa là invalidate cache VÀ chủ động gọi <code>closeConnections</code>.</li><li>Chỉ invalidate cache để lại một kết nối sống với quyền cũ.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Hocuspocus — Authentication hooks</span><span class="lc-sub">hocuspocus.dev/docs/hooks/on-authenticate — hooks cho auth + authorize.</span></span></div>
@@ -2119,7 +2119,7 @@ node do85.mjs thu | xoa   <span class="tok-comment">  # hạ quyền / gỡ chia
           {
             question: 'This repo runs several WebSocket servers (socket.io, two Hocuspocus, raw ws) on one HTTP server. Why?|||Kho này chạy nhiều WebSocket server (socket.io, hai Hocuspocus, ws thô) trên một HTTP server. Vì sao?',
             options: [
-              'socket.io for messaging (events + rooms), Hocuspocus for notes (Yjs CRDT binary), raw WebSocket for Maker Lab devices (firmware limitation). Each tool for its right use case, all on ONE HTTP server on different URL paths|||socket.io cho messaging (events + rooms), Hocuspocus cho notes (Yjs CRDT binary), raw WebSocket cho Maker Lab devices (firmware limit). Mỗi tool cho use case đúng, cả ba trên MỘT HTTP server ở path khác nhau',
+              'socket.io for messaging (events + rooms), Hocuspocus for notes (Yjs CRDT binary), raw WebSocket for Maker Lab devices (light on the chip). Each tool for its right use case, all on ONE HTTP server on different URL paths|||socket.io cho messaging (events + rooms), Hocuspocus cho notes (Yjs CRDT binary), raw WebSocket cho Maker Lab devices (nhẹ cho con chip). Mỗi tool cho use case đúng, tất cả trên MỘT HTTP server ở path khác nhau',
               'For redundancy|||Cho dự phòng',
               'To split load|||Để chia tải',
               'One is deprecated|||Một cái bị deprecated',
@@ -2128,9 +2128,9 @@ node do85.mjs thu | xoa   <span class="tok-comment">  # hạ quyền / gỡ chia
             points: 1,
           },
           {
-            question: 'Yjs sync protocol has 4 binary message types. What\'s the initial one?|||Yjs sync protocol có 4 binary message type. Cái đầu tiên là gì?',
+            question: 'A client opens a Yjs document. Which sync message comes first?|||Client mở một tài liệu Yjs. Thông điệp sync nào đi đầu tiên?',
             options: [
-              'SyncStep1 — client sends ~50 byte state vector (its clock per known client), server replies SyncStep2 with missing updates|||SyncStep1 — client gửi ~50 byte state vector (clock của nó per client biết), server reply SyncStep2 với missing updates',
+              'SyncStep1 — client sends a small state vector, a few bytes (its clock per known author), server replies SyncStep2 with missing updates|||SyncStep1 — client gửi state vector nhỏ, vài byte (clock của nó cho mỗi tác giả đã biết), server reply SyncStep2 với missing updates',
               'FullDocument dump|||FullDocument dump',
               'HandshakeAck|||HandshakeAck',
               'DocumentRequest|||DocumentRequest',
@@ -2141,7 +2141,7 @@ node do85.mjs thu | xoa   <span class="tok-comment">  # hạ quyền / gỡ chia
           {
             question: 'How often does this repo persist Y.Doc to Postgres?|||Kho này persist Y.Doc vào Postgres bao lâu một lần?',
             options: [
-              'Debounce 5s after last update + save on last-user-disconnect. Async queue to avoid blocking sync hot path|||Debounce 5s sau update cuối + save khi last user disconnect. Async queue để không block sync hot path',
+              '1.5s after the last update, 10s at the latest while typing continues, and once more when the last user leaves|||1,5 giây sau update cuối, muộn nhất 10 giây nếu vẫn gõ liên tục, và thêm một lần khi người cuối rời đi',
               'Every keystroke synchronously|||Mỗi phím gõ đồng bộ',
               'Once per hour|||Mỗi giờ một lần',
               'Only on client disconnect|||Chỉ khi client disconnect',
@@ -2163,7 +2163,7 @@ node do85.mjs thu | xoa   <span class="tok-comment">  # hạ quyền / gỡ chia
           {
             question: 'Owner revokes share access. How to prevent ex-user from continuing to edit?|||Owner revoke share access. Ngăn ex-user tiếp tục edit sao?',
             options: [
-              'Invalidate permission cache (Redis DEL) + explicit `closeConnections` for the document — otherwise TTL cache lets them edit up to 5s more|||Invalidate permission cache (Redis DEL) + explicit `closeConnections` cho document — không thì TTL cache cho họ edit thêm tới 5s',
+              'Delete the share, then call `closeConnections` for the document — otherwise they can edit until the next re-check, up to 5s|||Xoá quyền chia sẻ rồi gọi `closeConnections` cho tài liệu — không thì họ còn sửa được tới lần kiểm lại kế tiếp, tối đa 5s',
               'Just delete the noteShare row|||Chỉ xoá noteShare row',
               'Restart the server|||Restart server',
               'Rely on JWT expiry|||Dựa vào JWT expiry',

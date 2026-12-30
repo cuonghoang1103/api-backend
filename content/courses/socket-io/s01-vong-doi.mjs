@@ -438,7 +438,7 @@ io client disconnect            KHONG       NGAY              NGAY
 transport close                 CO          DEBOUNCE 2s       DEBOUNCE 60s
 ping timeout                    CO          DEBOUNCE 2s       DEBOUNCE 60s
 transport error                 CO          DEBOUNCE 2s       DEBOUNCE 60s
-parse error                     KHONG       NGAY              NGAY (voi log SEV)
+parse error                     CO          DEBOUNCE 2s       DEBOUNCE 60s (kem log SEV)
 </div>
 
 <div class="callout warn">
@@ -487,7 +487,7 @@ io.on('connection', (socket) =&gt; {
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> The six reasons of <code>disconnect</code> split into two groups — the deliberate ones (io server/client disconnect, parse error) do not reconnect and need cleanup IMMEDIATELY, while the unexpected ones (transport close, ping timeout, transport error) reconnect AUTOMATICALLY and need a 2s presence debounce plus 60s state cleanup so the UI does not flap when a user changes networks.</p>
+<p><strong>One sentence.</strong> The six reasons of <code>disconnect</code> split into two groups — the deliberate ones (io server/client disconnect) do not reconnect and need cleanup IMMEDIATELY, while the unexpected ones (transport close, ping timeout, transport error, parse error) reconnect AUTOMATICALLY and need a 2s presence debounce plus 60s state cleanup so the UI does not flap when a user changes networks.</p>
 </div>
 
 <h3>🧪 Practice (15–20 min)</h3>
@@ -625,7 +625,7 @@ process.exit(0);</code></pre>
 </div>
 
 <h3>📌 Summary</h3>
-<ul><li><code>disconnect</code> hands you a reason, not an error — the reason decides your response.</li><li>Deliberate reasons (io server/client disconnect, parse error) do not reconnect: clean up immediately.</li><li>Unexpected reasons (transport close, ping timeout, transport error) auto-reconnect: debounce instead.</li><li>Use ~2s presence debounce plus ~60s state cleanup so the UI does not flap on network changes.</li><li>There is no error object because most disconnects are normal, not failures.</li></ul>
+<ul><li><code>disconnect</code> hands you a reason, not an error — the reason decides your response.</li><li>Deliberate reasons (io server/client disconnect) do not reconnect: clean up immediately.</li><li>Unexpected reasons (transport close, ping timeout, transport error, parse error) auto-reconnect: debounce instead — and log a parse error, because it is a bug.</li><li>Use ~2s presence debounce plus ~60s state cleanup so the UI does not flap on network changes.</li><li>There is no error object because most disconnects are normal, not failures.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — disconnect reasons</span><span class="lc-sub">socket.io/docs/v4/client-socket-instance/#disconnect — the six reason strings, each with an exact definition of when it fires and whether a reconnect follows.</span></span></div>
@@ -683,7 +683,7 @@ io client disconnect            KHONG       NGAY              NGAY
 transport close                 CO          DEBOUNCE 2s       DEBOUNCE 60s
 ping timeout                    CO          DEBOUNCE 2s       DEBOUNCE 60s
 transport error                 CO          DEBOUNCE 2s       DEBOUNCE 60s
-parse error                     KHONG       NGAY              NGAY (voi log SEV)
+parse error                     CO          DEBOUNCE 2s       DEBOUNCE 60s (kem log SEV)
 </div>
 
 <div class="callout warn">
@@ -732,7 +732,7 @@ io.on('connection', (socket) =&gt; {
 </div>
 
 <div class="callout">
-<p><strong>Một câu.</strong> Sáu reason của <code>disconnect</code> chia hai nhóm — chủ động (io server/client disconnect, parse error) không tự reconnect và cần dọn NGAY, còn bất ngờ (transport close, ping timeout, transport error) TỰ ĐỘNG reconnect và cần debounce presence 2s + state cleanup 60s để tránh UI flap khi user chuyển mạng.</p>
+<p><strong>Một câu.</strong> Sáu reason của <code>disconnect</code> chia hai nhóm — chủ động (io server/client disconnect) không tự reconnect và cần dọn NGAY, còn bất ngờ (transport close, ping timeout, transport error, parse error) TỰ ĐỘNG reconnect và cần debounce presence 2s + state cleanup 60s để tránh UI flap khi user chuyển mạng.</p>
 </div>
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
@@ -870,7 +870,7 @@ process.exit(0);</code></pre>
 </div>
 
 <h3>📌 Tóm tắt</h3>
-<ul><li><code>disconnect</code> trao cho bạn một reason, không phải error — reason quyết định phản ứng.</li><li>Reason chủ động (io server/client disconnect, parse error) không reconnect: dọn ngay.</li><li>Reason bất ngờ (transport close, ping timeout, transport error) tự reconnect: debounce.</li><li>Dùng debounce presence ~2s cộng dọn state ~60s để UI không nhấp nháy khi đổi mạng.</li><li>Không có object error vì hầu hết disconnect là bình thường, không phải lỗi.</li></ul>
+<ul><li><code>disconnect</code> trao cho bạn một reason, không phải error — reason quyết định phản ứng.</li><li>Reason chủ động (io server/client disconnect) không reconnect: dọn ngay.</li><li>Reason bất ngờ (transport close, ping timeout, transport error, parse error) tự reconnect: debounce — riêng parse error phải ghi log vì đó là bug.</li><li>Dùng debounce presence ~2s cộng dọn state ~60s để UI không nhấp nháy khi đổi mạng.</li><li>Không có object error vì hầu hết disconnect là bình thường, không phải lỗi.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — disconnect reasons</span><span class="lc-sub">socket.io/docs/v4/client-socket-instance/#disconnect — sáu chuỗi reason, mỗi cái có định nghĩa chính xác về khi nào fire và có reconnect không.</span></span></div>
@@ -2345,7 +2345,7 @@ await cho(200); c.close(); gia.close(); io.close(); process.exit(0);</code></pre
           {
             question: 'Middleware `io.use((s, next) => { /* forgot next() */ })`. What does the client see?|||Middleware `io.use((s, next) => { /* quên next() */ })`. Client thấy gì?',
             options: [
-              'Nothing for ~20-30s, then a `connect_error` with timeout — because middleware never called `next()` so the handshake never completed|||Không gì trong ~20-30s, rồi `connect_error` với timeout — vì middleware không gọi `next()` nên handshake không hoàn tất',
+              'Silence for 45s, then the server closes the connection — no `connect` and no `connect_error` ever arrives|||Im lặng 45s rồi server đóng kết nối — không hề có `connect` hay `connect_error` nào',
               'Immediate `connect_error` with "middleware missing next"|||`connect_error` tức thì với "middleware thiếu next"',
               'Connection succeeds silently|||Kết nối thành công âm thầm',
               '`disconnect` event with reason "middleware error"|||`disconnect` với reason "middleware error"',

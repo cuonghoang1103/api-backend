@@ -23,7 +23,7 @@ ${G11_1}
 <h3>Column A — ALWAYS TRUE</h3>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">Socket.IO is 4 layers</span><span class="lz-lnote">Wire → engine.io → socket.io → your code. Every bug is diagnosed by layer. Lesson 0.1</span></div>
-<div class="lz-layer"><span class="lz-lname">The client always starts on polling</span><span class="lz-lnote">It then upgrades to WebSocket if the proxy allows. The order in <code>transports: [...]</code> is a permission list, not a sequence. Lesson 0.2</span></div>
+<div class="lz-layer"><span class="lz-lname">A client on its defaults starts on polling</span><span class="lz-lnote">It then upgrades to WebSocket if the proxy allows. A client that sets <code>transports</code> itself starts on the first entry. Lesson 0.2</span></div>
 <div class="lz-layer"><span class="lz-lname">Two sids: engine.io ≠ socket.io</span><span class="lz-lnote">socket.id vs socket.conn.id. One engine.io connection carries several namespaces. Lesson 0.3</span></div>
 <div class="lz-layer"><span class="lz-lname">The default is at-most-once</span><span class="lz-lnote">Emit is fire-and-forget. No exception when a packet is lost. Lesson 6.1</span></div>
 <div class="lz-layer"><span class="lz-lname">io.to(A).to(B) is a union</span><span class="lz-lnote">A OR B, each socket once — the same as <code>[A, B]</code>; there is no intersection operator. Lesson 3.1</span></div>
@@ -43,7 +43,7 @@ ${G11_1}
 
 <h3>Column C — ALWAYS FALSE (intuition against measurement)</h3>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname">INTUITION: &quot;the transport array decides the order things are tried&quot;</span><span class="lz-lnote">FALSE. The client always starts on polling regardless of the array's order. The array only declares what is ALLOWED. Lesson 0.2 <em>(Measured 14/11/2026: true only for the DEFAULT array. This repo&#39;s <code>[&#39;websocket&#39;, &#39;polling&#39;]</code> opens a WebSocket first, and engine.io-client 6.6 never tries the second transport unless <code>tryAllTransports: true</code> — lessons 10.2, 11.1. The intuition was right here.)</em></span></div>
+<div class="lz-layer"><span class="lz-lname">INTUITION: &quot;the transport array decides the order things are tried&quot;</span><span class="lz-lnote">HALF TRUE. On the client, yes: this repo&#39;s <code>[&#39;websocket&#39;, &#39;polling&#39;]</code> opens a WebSocket first — but engine.io-client 6.6 never tries the second entry unless <code>tryAllTransports: true</code>. On the server the array only declares what is ALLOWED. Lessons 0.2, 10.2</span></div>
 <div class="lz-layer"><span class="lz-lname">INTUITION: &quot;polling is 133× heavier than WebSocket&quot;</span><span class="lz-lnote">AN OVER-SIMPLIFICATION. At the socket.io LAYER they are identical. The real overhead is in the HTTP headers per poll cycle, 2.7-133× depending on burstiness. Lesson 2.1 corrects lesson 0.2</span></div>
 <div class="lz-layer"><span class="lz-lname">INTUITION: &quot;socket.io delivers reliably because WebSocket's TCP guarantees it&quot;</span><span class="lz-lnote">FALSE. TCP guarantees delivery WITHIN a connection. If the connection breaks, in-flight packets are LOST. A reconnect does NOT replay. Lesson 6.1</span></div>
 <div class="lz-layer"><span class="lz-lname">INTUITION: &quot;a disconnect means the user is offline&quot;</span><span class="lz-lnote">FALSE. A user may have 3 tabs open — closing 1 does not put them offline. You need reference counting (a Set&lt;socketId&gt; per userId). Lesson 4.3</span></div>
@@ -144,7 +144,7 @@ grep -oE 'ping(Interval|Timeout): [0-9]+' src/socket/*.ts ; wc -l src/socket/*.t
 <h3>Cột A — LUÔN ĐÚNG</h3>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">Socket.IO là 4 tầng</span><span class="lz-lnote">Wire → engine.io → socket.io → your code. Mọi bug diagnose theo tầng. Bài 0.1</span></div>
-<div class="lz-layer"><span class="lz-lname">Client luôn bắt đầu bằng polling</span><span class="lz-lnote">Sau đó upgrade WebSocket nếu proxy cho phép. Thứ tự <code>transports: [...]</code> là permission, không thứ tự. Bài 0.2</span></div>
+<div class="lz-layer"><span class="lz-lname">Client để mặc định bắt đầu bằng polling</span><span class="lz-lnote">Sau đó upgrade WebSocket nếu proxy cho phép. Client tự đặt <code>transports</code> thì bắt đầu bằng phần tử đầu. Bài 0.2</span></div>
 <div class="lz-layer"><span class="lz-lname">Two sids: engine.io ≠ socket.io</span><span class="lz-lnote">socket.id vs socket.conn.id. Một engine.io connection nuôi nhiều namespace. Bài 0.3</span></div>
 <div class="lz-layer"><span class="lz-lname">Default là at-most-once</span><span class="lz-lnote">Emit fire-and-forget. Không exception khi packet mất. Bài 6.1</span></div>
 <div class="lz-layer"><span class="lz-lname">io.to(A).to(B) là union</span><span class="lz-lnote">A HOẶC B, mỗi socket một lần — giống <code>[A, B]</code>; không có toán tử giao. Bài 3.1</span></div>
@@ -164,7 +164,7 @@ grep -oE 'ping(Interval|Timeout): [0-9]+' src/socket/*.ts ; wc -l src/socket/*.t
 
 <h3>Cột C — LUÔN SAI (trực giác vs đo lường)</h3>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname">TRỰC GIÁC: &quot;transport array quyết thứ tự thử&quot;</span><span class="lz-lnote">SAI. Client luôn bắt đầu polling bất kể thứ tự array. Array chỉ khai báo cái được PHÉP. Bài 0.2 <em>(Đo 14/11/2026: chỉ đúng với mảng MẶC ĐỊNH. Kho đặt <code>[&#39;websocket&#39;, &#39;polling&#39;]</code> ⇒ mở WebSocket trước, và engine.io-client 6.6 không thử transport thứ hai nếu thiếu <code>tryAllTransports: true</code> — bài 10.2, 11.1. Ở kho này trực giác đúng.)</em></span></div>
+<div class="lz-layer"><span class="lz-lname">TRỰC GIÁC: &quot;transport array quyết thứ tự thử&quot;</span><span class="lz-lnote">ĐÚNG MỘT NỬA. Ở client thì đúng: kho đặt <code>[&#39;websocket&#39;, &#39;polling&#39;]</code> nên mở WebSocket trước — nhưng engine.io-client 6.6 không thử phần tử thứ hai nếu thiếu <code>tryAllTransports: true</code>. Ở server, mảng chỉ khai báo cái được PHÉP. Bài 0.2, 10.2</span></div>
 <div class="lz-layer"><span class="lz-lname">TRỰC GIÁC: &quot;polling nặng hơn WebSocket 133×&quot;</span><span class="lz-lnote">SAI OVER-SIMPLIFICATION. Ở TẦNG socket.io, giống nhau. Overhead thật ở HTTP header per poll cycle, 2.7-133× tuỳ burstiness. Bài 2.1 sửa lại 0.2</span></div>
 <div class="lz-layer"><span class="lz-lname">TRỰC GIÁC: &quot;socket.io reliable delivery vì WebSocket TCP bảo đảm&quot;</span><span class="lz-lnote">SAI. TCP bảo đảm TRONG connection. Nếu connection break, packet trong-flight MẤT. Reconnect KHÔNG replay. Bài 6.1</span></div>
 <div class="lz-layer"><span class="lz-lname">TRỰC GIÁC: &quot;disconnect nghĩa là user offline&quot;</span><span class="lz-lnote">SAI. User có thể mở 3 tab — đóng 1 tab không offline. Cần reference counting (Set&lt;socketId&gt; per userId). Bài 4.3</span></div>
@@ -394,7 +394,7 @@ grep -oE 'ping(Interval|Timeout): [0-9]+' src/socket/*.ts ; wc -l src/socket/*.t
           {
             question: 'Video call — how does media travel?|||Video call — media đi thế nào?',
             options: [
-              'Peer-to-peer via WebRTC (RTP/UDP direct); socket.io only relays SDP+ICE signalling (5-20 packets, ~2 KB total)|||Peer-to-peer qua WebRTC (RTP/UDP direct); socket.io chỉ relay SDP+ICE signalling (5-20 packets, ~2 KB total)',
+              'Peer-to-peer via WebRTC (RTP/UDP direct); socket.io only relays SDP+ICE signalling (a few dozen small packets)|||Peer-to-peer qua WebRTC (RTP/UDP direct); socket.io chỉ relay SDP+ICE signalling (vài chục gói nhỏ)',
               'Through socket.io as binary emit|||Qua socket.io dạng binary emit',
               'Through Kafka|||Qua Kafka',
               'Via HTTP long-polling|||Qua HTTP long-polling',
@@ -405,7 +405,7 @@ grep -oE 'ping(Interval|Timeout): [0-9]+' src/socket/*.ts ; wc -l src/socket/*.t
           {
             question: 'Group video call 4 peers via P2P mesh. What breaks?|||Group video call 4 peer qua P2P mesh. Cái gì vỡ?',
             options: [
-              'Each peer uploads to 3 others = ~3 Mbps + 12 connections. Consumer internet can\'t. Fix: SFU (mediasoup, LiveKit, Janus)|||Mỗi peer upload 3 stream = ~3 Mbps + 12 connection. Consumer internet không chịu. Fix: SFU (mediasoup, LiveKit, Janus)',
+              'Each peer uploads to 3 others = ~3 Mbps; the room carries 12 one-way video streams. Consumer internet can\'t. Fix: SFU (mediasoup, LiveKit, Janus)|||Mỗi peer upload 3 stream = ~3 Mbps; cả phòng có 12 luồng video một chiều. Consumer internet không chịu. Fix: SFU (mediasoup, LiveKit, Janus)',
               'Nothing — mesh scales infinite|||Không gì — mesh scale vô hạn',
               'Socket.io has peer limit|||Socket.io có peer limit',
               'WebRTC only supports 1-on-1|||WebRTC chỉ 1-on-1',

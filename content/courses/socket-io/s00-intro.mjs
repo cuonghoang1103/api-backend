@@ -825,7 +825,7 @@ io = new IOServer(httpServer, {
 </code></pre>
 
 <div class="callout warn">
-<p><strong>The order in <code>transports: [...]</code> is NOT the order things are tried.</strong> Newcomers read <code>[&#39;websocket&#39;, &#39;polling&#39;]</code> and think &quot;try WebSocket first, fall back to polling&quot;. Wrong. By default the client <em>always</em> starts with polling (safe through every proxy) and then upgrades to WebSocket. That list only declares which transports are ALLOWED, not their order.</p>
+<p><strong>The same option means two things.</strong> On the <em>server</em>, <code>transports: [...]</code> only declares which transports are ALLOWED — its order changes nothing. On the <em>client</em> the array IS the order: leave it out and the client starts on polling (safe through every proxy), then upgrades; write <code>[&#39;websocket&#39;, &#39;polling&#39;]</code> and it opens a WebSocket first — and if that fails it does not fall back to polling unless you also set <code>tryAllTransports: true</code>.</p>
 </div>
 
 <h3>Who still needs polling — four groups</h3>
@@ -920,7 +920,7 @@ io.on('connection', socket => {
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> <code>transports: [&#39;websocket&#39;, &#39;polling&#39;]</code> is the right default for a public web app — the client always starts on polling and upgrades to WebSocket one round-trip later if it gets through the proxy (6 ms on the course machine), while the 3-5% of the audience sitting behind an upgrade-stripping proxy stay on polling (133× the overhead, but still working) — and turning polling off is a decision you measure, not one you take on StackOverflow's advice.</p>
+<p><strong>One sentence.</strong> <code>transports: [&#39;websocket&#39;, &#39;polling&#39;]</code> is the right default for a public web app — a client left on its defaults starts on polling and upgrades to WebSocket one round-trip later if it gets through the proxy (6 ms on the course machine), while the 3-5% of the audience sitting behind an upgrade-stripping proxy stay on polling (133× the overhead, but still working) — and turning polling off is a decision you measure, not one you take on StackOverflow's advice.</p>
 </div>
 
 <h3>🧪 Practice (15–20 min)</h3>
@@ -992,14 +992,14 @@ process.exit(0);</code></pre>
 <div class="kv-grid">
   <div class="kv"><span class="k">Long-polling</span><span class="v">The HTTP fallback transport — repeated request/response that passes through any proxy.</span></div>
   <div class="kv"><span class="k">Transport upgrade</span><span class="v">Switching an already-open connection from polling to WebSocket.</span></div>
-  <div class="kv"><span class="k"><code>transports</code> array</span><span class="v">Which transports are PERMITTED — not the order they are tried.</span></div>
+  <div class="kv"><span class="k"><code>transports</code> array</span><span class="v">Server: which transports are permitted. Client: the order they are tried.</span></div>
   <div class="kv"><span class="k"><code>Upgrade: websocket</code></span><span class="v">The handshake header a corporate proxy may strip.</span></div>
   <div class="kv"><span class="k">Overhead</span><span class="v">Per-message bytes: ~800 (polling) vs ~6 (WebSocket) — about 133×.</span></div>
   <div class="kv"><span class="k"><code>conn.transport.name</code></span><span class="v">Server-side read of the transport a given socket is on right now.</span></div>
 </div>
 
 <h3>📌 Summary</h3>
-<ul><li>The client ALWAYS starts on polling and upgrades to WebSocket; the array only lists allowed transports, not an order.</li><li>About 3-5% of real users stay on polling — proxies that strip the upgrade, or weak mobile NAT.</li><li>Polling costs ~133× the per-message overhead but keeps those users connected at all.</li><li>A misconfigured nginx silently keeps everyone on polling — the two <code>proxy_set_header</code> upgrade lines are mandatory.</li><li>Turn polling off only after measuring <code>transport.name</code> over time, never on advice alone.</li></ul>
+<ul><li>A client with no <code>transports</code> option starts on polling and upgrades to WebSocket. The server's array only lists what is allowed; the client's array is the order.</li><li>About 3-5% of real users stay on polling — proxies that strip the upgrade, or weak mobile NAT.</li><li>Polling costs ~133× the per-message overhead but keeps those users connected at all.</li><li>A misconfigured nginx silently keeps everyone on polling — the two <code>proxy_set_header</code> upgrade lines are mandatory.</li><li>Turn polling off only after measuring <code>transport.name</code> over time, never on advice alone.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Transports</span><span class="lc-sub">socket.io/docs/v4/how-it-works/#transports — the two supported transports and the client-side options to tune them.</span></span></div>
@@ -1025,7 +1025,7 @@ io = new IOServer(httpServer, {
 </code></pre>
 
 <div class="callout warn">
-<p><strong>Thứ tự trong <code>transports: [...]</code> KHÔNG phải thứ tự thử.</strong> Người mới đọc đọc <code>[&#39;websocket&#39;, &#39;polling&#39;]</code> nghĩ &quot;thử WebSocket trước, polling nếu thất bại&quot;. Sai. Client mặc định <em>luôn</em> bắt đầu bằng polling (an toàn qua mọi proxy) rồi upgrade lên WebSocket. Cái list ấy chỉ khai báo transport nào được PHÉP dùng, không thứ tự.</p>
+<p><strong>Cùng một tuỳ chọn, hai nghĩa.</strong> Ở <em>server</em>, <code>transports: [...]</code> chỉ khai báo transport nào được PHÉP dùng — đổi thứ tự không đổi gì. Ở <em>client</em>, mảng CHÍNH LÀ thứ tự: bỏ trống thì client bắt đầu bằng polling (an toàn qua mọi proxy) rồi upgrade; viết <code>[&#39;websocket&#39;, &#39;polling&#39;]</code> thì nó mở WebSocket trước — và nếu hỏng thì KHÔNG tự lùi về polling, trừ khi bạn đặt thêm <code>tryAllTransports: true</code>.</p>
 </div>
 
 <h3>Ai vẫn cần polling — bốn nhóm</h3>
@@ -1120,7 +1120,7 @@ io.on('connection', socket => {
 </div>
 
 <div class="callout">
-<p><strong>Một câu.</strong> <code>transports: [&#39;websocket&#39;, &#39;polling&#39;]</code> là mặc định đúng cho public web app — client luôn bắt đầu bằng polling và upgrade lên WebSocket sau một vòng đi-về nếu qua được proxy (6 ms trên máy của khoá), còn 3-5% audience ngồi sau proxy strip upgrade thì tiếp tục polling (đắt 133× overhead nhưng vẫn chạy) — và tắt polling là quyết định phải đo, không phải quyết định theo hướng dẫn của StackOverflow.</p>
+<p><strong>Một câu.</strong> <code>transports: [&#39;websocket&#39;, &#39;polling&#39;]</code> là mặc định đúng cho public web app — client để mặc định thì bắt đầu bằng polling và upgrade lên WebSocket sau một vòng đi-về nếu qua được proxy (6 ms trên máy của khoá), còn 3-5% audience ngồi sau proxy strip upgrade thì tiếp tục polling (đắt 133× overhead nhưng vẫn chạy) — và tắt polling là quyết định phải đo, không phải quyết định theo hướng dẫn của StackOverflow.</p>
 </div>
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
@@ -1192,14 +1192,14 @@ process.exit(0);</code></pre>
 <div class="kv-grid">
   <div class="kv"><span class="k">Long-polling</span><span class="v">Transport fallback bằng HTTP — request/response lặp lại, qua được mọi proxy.</span></div>
   <div class="kv"><span class="k">Transport upgrade</span><span class="v">Chuyển một connection đang mở từ polling sang WebSocket.</span></div>
-  <div class="kv"><span class="k">Mảng <code>transports</code></span><span class="v">Transport nào ĐƯỢC PHÉP — không phải thứ tự thử.</span></div>
+  <div class="kv"><span class="k">Mảng <code>transports</code></span><span class="v">Ở server: transport nào được phép. Ở client: thứ tự thử.</span></div>
   <div class="kv"><span class="k"><code>Upgrade: websocket</code></span><span class="v">Header bắt tay mà proxy văn phòng có thể strip.</span></div>
   <div class="kv"><span class="k">Overhead</span><span class="v">Byte mỗi tin: ~800 (polling) vs ~6 (WebSocket) — khoảng 133×.</span></div>
   <div class="kv"><span class="k"><code>conn.transport.name</code></span><span class="v">Đọc phía server xem một socket đang ở transport nào ngay lúc này.</span></div>
 </div>
 
 <h3>📌 Tóm tắt</h3>
-<ul><li>Client LUÔN bắt đầu bằng polling rồi upgrade lên WebSocket; mảng chỉ liệt kê transport được phép, không phải thứ tự.</li><li>Khoảng 3-5% người dùng thật ở lại polling — proxy strip upgrade, hoặc NAT di động yếu.</li><li>Polling đắt ~133× overhead mỗi tin nhưng giữ cho những người đó còn kết nối được.</li><li>Nginx cấu hình sai âm thầm giữ mọi người trên polling — hai dòng <code>proxy_set_header</code> upgrade là bắt buộc.</li><li>Chỉ tắt polling sau khi đo <code>transport.name</code> theo thời gian, không bao giờ chỉ theo lời khuyên.</li></ul>
+<ul><li>Client không đặt <code>transports</code> thì bắt đầu bằng polling rồi upgrade lên WebSocket. Mảng ở server chỉ liệt kê cái được phép; mảng ở client là thứ tự thử.</li><li>Khoảng 3-5% người dùng thật ở lại polling — proxy strip upgrade, hoặc NAT di động yếu.</li><li>Polling đắt ~133× overhead mỗi tin nhưng giữ cho những người đó còn kết nối được.</li><li>Nginx cấu hình sai âm thầm giữ mọi người trên polling — hai dòng <code>proxy_set_header</code> upgrade là bắt buộc.</li><li>Chỉ tắt polling sau khi đo <code>transport.name</code> theo thời gian, không bao giờ chỉ theo lời khuyên.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Transports</span><span class="lc-sub">socket.io/docs/v4/how-it-works/#transports — hai transport được hỗ trợ, các chỉnh option client-side.</span></span></div>
@@ -1646,10 +1646,10 @@ setTimeout(() =&gt; { ws.close(); io.close(); process.exit(0); }, 500);</code></
             points: 1,
           },
           {
-            question: 'Config says `transports: ["websocket", "polling"]`. Which transport does the client actually try FIRST?|||Config có `transports: ["websocket", "polling"]`. Client thật sự thử transport nào TRƯỚC?',
+            question: 'Only the SERVER sets `transports: ["websocket", "polling"]`; the client is `io(url)` with no options. Which transport does the client open FIRST?|||Chỉ SERVER đặt `transports: ["websocket", "polling"]`; client là `io(url)`, không tuỳ chọn. Client mở transport nào TRƯỚC?',
             options: [
-              'Polling — client always starts with polling regardless of array order, then upgrades to WebSocket if the network allows. The array declares what is PERMITTED, not the order|||Polling — client luôn bắt đầu bằng polling bất kể thứ tự mảng, rồi upgrade lên WebSocket nếu mạng cho phép. Mảng khai báo cái nào ĐƯỢC PHÉP, không phải thứ tự',
-              'WebSocket — because it is listed first|||WebSocket — vì nó được liệt kê đầu',
+              'Polling, then an upgrade to WebSocket — the server array only says what is permitted; the client default starts on polling|||Polling, rồi upgrade lên WebSocket — mảng ở server chỉ nói cái nào được phép; mặc định của client bắt đầu bằng polling',
+              'WebSocket — the server lists it first, and the client follows the order the server declares|||WebSocket — server liệt kê nó đầu tiên, và client làm theo thứ tự server khai',
               'Both simultaneously and takes whichever connects first|||Cả hai đồng thời và lấy cái nào kết nối trước',
               'Depends on `navigator.connection.type`|||Phụ thuộc `navigator.connection.type`',
             ],
@@ -1679,9 +1679,9 @@ setTimeout(() =&gt; { ws.close(); io.close(); process.exit(0); }, 500);</code></
             points: 1,
           },
           {
-            question: 'A client disconnects. Why does the server think they are still connected for up to 60 seconds?|||Một client mất kết nối. Vì sao server tưởng họ vẫn còn kết nối tới 60 giây?',
+            question: 'The network drops without a close. Why can this repo\'s server believe the client is connected for up to 85 seconds?|||Mạng rớt mà không có tín hiệu đóng. Vì sao server của kho này có thể tưởng client còn nối tới 85 giây?',
             options: [
-              'Because engine.io ping/pong is at layer 2 — the server only KNOWS the client is gone when a ping goes unanswered for `pingTimeout`. This repo sets it to 60s to survive mobile network hiccups; lowering it makes disconnect faster but false-disconnects more|||Vì ping/pong engine.io ở tầng 2 — server chỉ BIẾT client mất khi một ping không được trả lời trong `pingTimeout`. Kho này đặt 60s để chịu chập chờn 3G/4G; hạ xuống thì disconnect nhanh hơn nhưng false-disconnect nhiều hơn',
+              'It waits up to `pingInterval` (25s) for the next ping, then `pingTimeout` (60s here) for the answer; only then does it give up|||Nó chờ tới `pingInterval` (25s) mới gửi ping kế, rồi chờ `pingTimeout` (kho đặt 60s) để nhận trả lời; hết hạn mới coi là mất',
               'Because socket.io caches disconnect events|||Vì socket.io cache disconnect events',
               'Because TCP RST takes 60s to propagate|||Vì TCP RST cần 60s để lan',
               'Because the browser sends a delayed disconnect on `beforeunload`|||Vì trình duyệt gửi disconnect delay trên `beforeunload`',

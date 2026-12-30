@@ -2047,7 +2047,7 @@ process.exit(0);</code></pre>
           {
             question: 'Using `volatile.emit` for chat messages. What\'s the outcome?|||Dùng `volatile.emit` cho chat messages. Kết quả gì?',
             options: [
-              'Messages get DROPPED when client is briefly slow (e.g., transport close during Wi-Fi hop). Chat loses messages unpredictably. volatile is only for high-frequency low-value data like cursor position|||Tin nhắn bị DROP khi client chậm thoáng qua (ví dụ transport close khi chuyển Wi-Fi). Chat mất tin không đoán được. volatile chỉ cho data tần số cao giá trị thấp như con trỏ',
+              'Messages are dropped whenever the transport is busy writing, even on a healthy connection — fine for cursors, not for chat|||Tin bị bỏ mỗi khi transport đang bận ghi, kể cả lúc kết nối khoẻ — hợp cho con trỏ, không hợp cho chat',
               'Messages arrive faster|||Tin nhắn đến nhanh hơn',
               'Same as regular emit|||Giống emit thường',
               'Messages queue up for weeks|||Tin nhắn xếp hàng nhiều tuần',
@@ -2058,7 +2058,7 @@ process.exit(0);</code></pre>
           {
             question: 'You want to name a new event. Which is best?|||Bạn muốn đặt tên event mới. Cái nào tốt nhất?',
             options: [
-              '`notes:updated` — feature prefix + verb, follows this repo\'s convention across 36 event names with 0 clashes. Grep-friendly and never overlaps reserved names|||`notes:updated` — prefix feature + verb, theo convention của kho qua 36 event name với 0 clash. Grep dễ và không bao giờ đụng reserved',
+              '`notes:updated` — feature prefix + verb, follows this repo\'s naming convention. Grep-friendly and never overlaps reserved names|||`notes:updated` — prefix feature + verb, theo đúng quy ước đặt tên của kho. Grep dễ và không bao giờ đụng reserved',
               '`update` — short and clean|||`update` — ngắn gọn',
               '`message` — familiar|||`message` — quen',
               '`connect` — reused from socket.io|||`connect` — dùng lại từ socket.io',

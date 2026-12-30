@@ -43,7 +43,7 @@ for(const file of fs.readdirSync(base).filter(f=>f.startsWith('spring-boot-pract
       }
     }
     if(isNew){total++;continue;}
-    if(ex.title!=='First eight bytes' && ex.title!=='Declared image type'){
+    if(ex.title!=='First eight bytes' && ex.title!=='Declared image type' && ex.title!=='Thread cleanup'){
       assert.deepEqual(ex.starterCodeJson,past.starterCodeJson,ex.title);
       assert.deepEqual(ex.solutionCodeJson,past.solutionCodeJson,ex.title);
     }
@@ -56,7 +56,8 @@ for(const file of fs.readdirSync(base).filter(f=>f.startsWith('spring-boot-pract
       delete q.giaiThich;
       delete old.giaiThich;
     }
-    assert.deepEqual(t,past.testsJson,ex.title);
+    // Đề 4.4-5 đổi bộ kiểm vì bản cũ luôn ra 0.
+    if(ex.title!=='Thread cleanup')assert.deepEqual(t,past.testsJson,ex.title);
     total++;
   }
 }

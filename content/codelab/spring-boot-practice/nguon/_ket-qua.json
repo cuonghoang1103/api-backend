@@ -323,18 +323,18 @@
     "expected": "NEW\n"
   },
   "sb-44-5": {
-    "bam": "b4c7be516b82547f",
+    "bam": "82c28d29ea0a862a",
     "ra": [
-      "0\n",
-      "0\n",
-      "0\n",
-      "0\n"
+      "A - B\n",
+      "A -\n",
+      "- C -\n",
+      "A - B -\n"
     ],
     "starterFailed": 1,
-    "wrongFailed": 1,
-    "wrongInput": "A:fail B:ok\n",
-    "wrongOutput": "1\n",
-    "expected": "0\n"
+    "wrongFailed": 2,
+    "wrongInput": "A:fail -:ok\n",
+    "wrongOutput": "A A\n",
+    "expected": "A -\n"
   },
   "sb-45-2": {
     "bam": "8e1f8c7ab0f148cf",

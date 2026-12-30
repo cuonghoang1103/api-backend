@@ -96,27 +96,27 @@ Remember SQL's logical order: `WHERE` runs before `GROUP BY`; to filter **on the
 
 === 44-5
 [vi]
-Server dùng lại thread. `ThreadLocal` gắn dữ liệu với **thread**, không phải với request, nên mã theo dõi của A còn nằm đó khi thread phục vụ B, trừ khi có ai xoá.
+Chạy `A:fail -:ok` với bản đầu, log in `A A`. Người thứ hai không gửi mã nào mà lại mang tên A. Server dùng lại thread, còn `ThreadLocal` gắn dữ liệu với **thread** chứ không phải với request. Mã của A nằm lại đó cho tới khi có ai xoá.
 
-Câu hỏi là xoá ở đâu cho chắc. Đặt sau phần xử lý thì lúc có lỗi sẽ bị nhảy qua. `finally` chạy dù thành công hay ném exception.
+Xoá ở đâu cho chắc? Đặt sau phần xử lý thì lúc có lỗi sẽ bị nhảy qua. `finally` chạy dù thành công hay ném exception.
 [code]
-**Chạy tay** `A:fail B:ok`: gán `A`, ném lỗi, `catch` nhận, `finally` xoá, `get()` là `null`, không đếm. B tương tự. Kết quả `0`.
+**Chạy tay** `A:fail -:ok`: gán `A`, log ghi `A`, ném lỗi, `catch` nhận, `finally` xoá. Request sau không gán gì, `get()` là `null`, log ghi `-`. Kết quả `A -`.
 
-Hai cách viết rò:
-- Chỉ xoá khi `ok`: với `A:fail B:ok` đếm được 1. Đầu vào toàn `ok` không lộ gì, phải có một lỗi.
-- Thay `remove()` bằng `set` một giá trị "rỗng" nào đó (bản đầu đặt `stale`): vẫn còn thứ nằm lại, đếm mọi lượt.
+Hai cách viết còn rò:
+- Chỉ xoá khi `ok`: `A:ok -:ok B:fail` vẫn ra `A - B` nên trông như đúng. Phải có một lỗi *đứng ngay trước* request không mã mới lộ: `A:fail -:ok` ra `A A`.
+- Ghi đè bằng mã mới mà không xoá: dữ liệu ai cũng gửi mã thì không sao, gặp dấu `-` là sai.
 
 Trong ứng dụng thật, `MDC` của thư viện log dùng đúng cơ chế này. Quên xoá thì log của người sau mang mã của người trước, và bạn điều tra nhầm request. Mẫu chuẩn là `try { chain.doFilter(...) } finally { MDC.remove("trace"); }`. Với xử lý bất đồng bộ, công việc nhảy sang thread khác nên mã không tự đi theo.
 
 [en]
-Servers reuse threads. `ThreadLocal` ties data to the **thread**, not to the request, so A's trace ID is still there when the thread serves B unless someone removes it.
+Run `A:fail -:ok` through the starter and the log prints `A A`. The second person sent no ID and still appears as A. Servers reuse threads, and `ThreadLocal` ties data to the **thread**, not to the request. A's ID stays there until someone removes it.
 
-The question is where to remove it reliably. Code after the handler is skipped when an error is thrown. `finally` runs whether it succeeds or throws.
+Where is removal reliable? Code after the handler is skipped when an error is thrown. `finally` runs whether it succeeds or throws.
 [code]
-**Trace** `A:fail B:ok`: set `A`, throw, caught, `finally` removes, `get()` is `null`, nothing counted. B likewise. Result `0`.
+**Trace** `A:fail -:ok`: set `A`, log `A`, throw, caught, `finally` removes. The next request sets nothing, `get()` is `null`, log `-`. Result `A -`.
 
-Two leaky versions:
-- Removing only on `ok`: `A:fail B:ok` counts 1. All-`ok` input shows nothing; you need a failure.
-- Replacing `remove()` with `set` of some placeholder (the starter sets `stale`): something is always left behind and every event counts.
+Two versions that still leak:
+- Removing only on `ok`: `A:ok -:ok B:fail` still gives `A - B` and looks right. You need a failure *immediately before* a request with no ID: `A:fail -:ok` gives `A A`.
+- Overwriting with the next ID and never removing: fine while everybody sends one, wrong at the first `-`.
 
 Real logging `MDC` works this way. Forget to clear it and the next user's log lines carry the previous ID, so you investigate the wrong request. The standard shape is `try { chain.doFilter(...) } finally { MDC.remove("trace"); }`. With asynchronous work the task moves to another thread and the ID does not follow.

@@ -1,0 +1,28 @@
+{
+  "groupSlug": "cuongthai",
+  "slug": "docker-practice",
+  "name": "Docker · Luyện tập",
+  "language": "text",
+  "color": "#2496ED",
+  "status": "PUBLISHED",
+  "capNhatMoTa": true,
+  "level": "BEGINNER",
+  "description": "Chương 1–3. Theo dõi vòng đời container, đọc log, kiểm tra giới hạn và xác định bản ảnh đang chạy.",
+  "modules": [
+    {"slug":"dk-1-1-container-la-gi","name":"1.1 What a container is actually made of","level":"BEGINNER","description":"7 đề · Container gửi báo cáo biến mất · Hai container, một nhân Linux · Kiểm chứng giới hạn RAM · Chạy lại đúng container cũ · Thêm container web2 · Trên máy mình chạy được mà · Container khác gì máy ảo"},
+    {"slug":"dk-1-2-tang-anh","name":"1.2 Images are stacks of layers","level":"BEGINNER","description":"7 đề · Dòng nào làm ảnh nặng · Ba container tốn bao nhiêu đĩa · Tìm hiểu một ảnh lạ · Đếm số tầng thật · Tự tạo thêm một tầng · Bình sửa được, An vẫn lỗi · Vì sao lần kéo sau nhanh"},
+    {"slug":"dk-1-3-vong-doi","name":"1.3 The container lifecycle, and PID 1","level":"BEGINNER","description":"8 đề · Giữ RAM mà không làm việc · Shell thoát trước tiến trình con · Đánh thức hai container · Sao lưu hỏng mà vẫn báo xong · Mã 127 lúc hai giờ sáng · Có script mà không chạy được · Không còn log để đọc · Mười giây để dừng cho tử tế"},
+    {"slug":"dk-1-4-tang-ghi-duoc","name":"1.4 The writable layer, and why your data disappears","level":"BEGINNER","description":"7 đề · Nginx tự sửa những gì · Dừng rồi bật lại, bản nháp còn không · Cứu tệp trước khi xoá · Tìm dấu vết của chính mình · Cùng đường dẫn, khác nội dung · Cập nhật xong thì mất ghi chú · Cơ sở dữ liệu trong container"},
+    {"slug":"dk-1-5-ngan-xep-runtime","name":"1.5 Who actually runs the container","level":"BEGINNER","description":"7 đề · Một tiến trình, hai con số · Gập máy lại, container ra sao · Yêu cầu đi qua tay ai · Dừng ngay thay vì chờ mười giây · Tiến trình này của ai · Nghe thấy tín hiệu mà không chịu dừng · Từ docker run tới tiến trình"},
+    {"slug":"dk-2-1-docker-run","name":"2.1 docker run: the flags you use every day","level":"BEGINNER","description":"8 đề · Cổng mở mà không ai trả lời · Bỏ trống giữa hai dấu hai chấm · Sửa lại cổng bị sai · Mở trang ra cho trình duyệt · Trùng tên khi phát hành · Cổng bận, và còn sót lại một thứ · Trong container thì được, ngoài thì không · Giải thích -p 8080:80"},
+    {"slug":"dk-2-2-quan-sat","name":"2.2 Observing a running container","level":"BEGINNER","description":"7 đề · Lượt nhập chạy tới đâu · Lấy số liệu cho script · Khám một container vừa chết · Dòng lỗi không chịu vào tệp · Tìm container ngốn RAM · 137, nhưng có phải do RAM · Hai phút đầu tiên"},
+    {"slug":"dk-2-3-vao-ben-trong","name":"2.3 Getting inside, even when there is no shell","level":"BEGINNER","description":"7 đề · Trong này không có bash · cd xong rồi lại về chỗ cũ · Xem cấu hình khi ảnh không có shell · Lấy tệp xuất về máy · Treo thông báo bảo trì · Chỗ này ghi được, chỗ kia thì không · Tìm lỗi khi ảnh không có shell"},
+    {"slug":"dk-2-4-moi-truong-nguoi-dung","name":"2.4 Environment, users and arguments","level":"BEGINNER","description":"7 đề · Dấu nháy đi theo vào trong · Thêm một chữ sau tên ảnh · Biến chỉ dùng cho một lệnh · Sửa lại tệp biến môi trường · Container thứ hai, vai trò khác · Postgres chưa chạy đã dừng · Mật khẩu trong biến môi trường"},
+    {"slug":"dk-2-5-gioi-han-restart","name":"2.5 Limits, restart policies and healthchecks","level":"BEGINNER","description":"7 đề · Cứ khởi động lại mãi · Báo unhealthy rồi sao nữa · Nới RAM cho dịch vụ · Cắt vòng khởi động lại · Ba lần thử và một phép kiểm · Việc chạy đêm ăn hết RAM · Chọn chính sách khởi động lại"},
+    {"slug":"dk-3-1-ten-anh","name":"3.1 Reading an image name","level":"BEGINNER","description":"8 đề · Ba dòng, mấy ảnh · redis là viết tắt của gì · Đặt tên đầy đủ cho ảnh · Cho lệnh ngắn chạy được · Ghi đủ địa chỉ kho ảnh · Ảnh có đó mà Docker bảo không · Bị từ chối bởi nhầm máy chủ · Đọc một cái tên ảnh"},
+    {"slug":"dk-3-2-tag-digest","name":"3.2 Tags move, digests do not","level":"BEGINNER","description":"8 đề · Bản nào đang chạy thật · Dời tag rồi khởi động lại · Ghim đúng nội dung · Quay về bản chạy tốt · Đặt tên cho ảnh đang chạy · Hai máy chủ, một tag, hai bản · Cột IMAGE chỉ còn mã số · Tag hay digest"},
+    {"slug":"dk-3-3-registry","name":"3.3 Registries: Hub, GHCR and your own","level":"BEGINNER","description":"7 đề · Có digest chưa phải đã đẩy lên · Gắn tên hôm nay, mai không thấy · Đưa ảnh từ laptop lên máy chủ · Sửa tên gõ nhầm trước khi đẩy · Mang ảnh đi bằng USB · Sáng thứ hai kéo ảnh bị chặn · Khi push thì gửi những gì"},
+    {"slug":"dk-3-4-da-kien-truc","name":"3.4 Multi-architecture images and exec format error","level":"BEGINNER","description":"7 đề · Hai cách gọi một loại CPU · Một tag, nhiều loại CPU · Dựng cho máy chủ, không phải cho Mac · Cùng câu lỗi, lý do khác · Ghi lại nền tảng của ảnh · Trong máy không có bản cho CPU kia · exec format error ngày phát hành"},
+    {"slug":"dk-3-5-don-dia","name":"3.5 Keeping /var/lib/docker from eating the disk","level":"BEGINNER","description":"7 đề · Container nào còn giữ tệp · Cái này ghi 50 MB, cái kia thì sao · Đĩa đầy, đi từ tổng thể tới chi tiết · Cứu tệp kết quả trước khi dọn · Xoá đúng một cái · Ảnh không xoá được · Nửa đêm đĩa đầy"}
+  ]
+}

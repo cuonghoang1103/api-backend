@@ -1,0 +1,17 @@
+### loi
+$ bash suite.sh b seats.sql
+docker: Error response from daemon: Conflict. The container name "/dkp-c133b-db" is already in use by container "d3d27e7c612741e04865c05d42641435fe67e79645f0594d0bc24999ea161898". You have to remove (or rename) that container to be able to reuse that name.
+
+Run 'docker run --help' for more information
+$ bash suite.sh c broken.sql
+c uses 127.0.0.1:28135
+CREATE TABLE
+ERROR:  duplicate key value violates unique constraint "seat_hall_no_key"
+DETAIL:  Key (hall, no)=(1, 7) already exists.
+$ docker ps -a --filter name=dkp-c133b --format 'table {{.Names}}\t{{.Status}}'
+NAMES          STATUS
+dkp-c133b-db   Up 2 seconds
+### kiem
+$ bash check.sh
+a and b ran at the same time, c failed with exit code 3, no container is left
+ĐẠT

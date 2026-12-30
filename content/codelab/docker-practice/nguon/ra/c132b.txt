@@ -1,0 +1,10 @@
+### loi
+$ docker compose logs --no-log-prefix fare | head -1
+Debugger listening on ws://127.0.0.1:9229/57fbd63b-7e0b-4cee-a095-6a7c2b79da66
+$ curl -sS http://127.0.0.1:28133/json/list
+curl: (56) Recv failure: Connection reset by peer
+### kiem
+$ bash check.sh
+Debugger listening on ws://0.0.0.0:9229/…
+127.0.0.1:28133
+ĐẠT

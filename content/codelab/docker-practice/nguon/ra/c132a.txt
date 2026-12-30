@@ -1,0 +1,18 @@
+### kiem
+$ bash check.sh
+saved file seen by the page, container not restarted: ** Swim ticket: 45 **
+ĐẠT
+### cu
+$ ls pool/vendor
+bell
+tidy
+$ docker build -q --label dkp.lab=c132a -t dkp-c132a:dev pool >/dev/null
+$ docker compose up -d
+ Container dkp-c132a-api-1 Recreate 
+ Container dkp-c132a-api-1 Recreated 
+ Container dkp-c132a-api-1 Starting 
+ Container dkp-c132a-api-1 Started 
+$ docker compose exec -T api ls node_modules
+tidy
+$ docker compose logs --no-log-prefix api | grep -m1 Error:
+Error: Cannot find module 'bell'

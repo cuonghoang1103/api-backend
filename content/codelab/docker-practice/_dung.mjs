@@ -47,11 +47,11 @@ const chapters = [...new Set(lessons.map(m => Number(m.number.split('.')[0])))].
 const choices = lessons.flatMap(m => m.tasks.filter(t => t.options))
 function positionsForTrack() {
   // Chương 1–3 rồi 7–9 đã duyệt trước, thứ tự lựa chọn của chúng phải giữ nguyên khi chèn Chương 4–6 vào giữa.
-  // Chương 10–12 viết sau cùng nên nối vào cuối.
+  // Chương 10–12 rồi 13–16 viết sau nên lần lượt nối vào cuối.
   const count = test => lessons.filter(m => test(Number(m.number.split('.')[0]))).flatMap(m => m.tasks.filter(t => t.options)).length
-  const n13 = count(c => c <= 3), n46 = count(c => c >= 4 && c <= 6), n79 = count(c => c >= 7 && c <= 9), n1012 = count(c => c >= 10)
+  const n13 = count(c => c <= 3), n46 = count(c => c >= 4 && c <= 6), n79 = count(c => c >= 7 && c <= 9), n1012 = count(c => c >= 10 && c <= 12), n1316 = count(c => c >= 13)
   const first = mix(n13, []), last = mix(n79, first).slice(n13)
-  return insert(insert(first, n46, last, '46'), n1012, [], '1012')
+  return insert(insert(insert(first, n46, last, '46'), n1012, [], '1012'), n1316, [], '1316')
 }
 /** Chèn thêm câu giữa hai phần đã có: số lượt a/b/c/d bù cho phần đã có, để cả bộ vẫn chia đều. */
 function insert(before, count, after, key) {
@@ -178,7 +178,7 @@ if (process.argv[1] === import.meta.filename) {
   const track = {
     groupSlug: 'cuongthai', slug: 'docker-practice', name: 'Docker · Luyện tập', language: 'text', color: '#2496ED',
     status: 'PUBLISHED', capNhatMoTa: true, level: 'BEGINNER',
-    description: 'Chương ' + chapters + '. Theo dõi container, xác định bản ảnh, viết Dockerfile, dựng nhanh nhờ cache, làm ảnh nhỏ và an toàn, lưu và phục hồi dữ liệu, kiểm tra mạng, chạy nhiều dịch vụ với Docker Compose, ráp một hệ thống thật, vận hành và tìm lỗi khi đi làm.',
+    description: 'Chương ' + chapters + '. Theo dõi container, xác định bản ảnh, viết Dockerfile, dựng nhanh nhờ cache, làm ảnh nhỏ và an toàn, lưu và phục hồi dữ liệu, kiểm tra mạng, chạy nhiều dịch vụ với Docker Compose, ráp một hệ thống thật, vận hành và tìm lỗi khi đi làm, dùng Docker lúc viết mã và tự host, làm quen Swarm với Kubernetes, rồi khép lại bằng một dự án trọn vẹn.',
     modules: lessons.map(m => ({ slug: m.slug, name: m.ten, level: 'BEGINNER', description: m.tasks.length + ' đề · ' + m.tasks.map(t => t.title[1]).join(' · ') })),
   }
   for (const m of lessons) writeFileSync(file('nguon/' + m.slug + '.mjs'),

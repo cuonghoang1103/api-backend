@@ -1,0 +1,15 @@
+### chu
+$ docker run --rm --name dkp-c141a-made --label dkp.lab=c141a -v "$PWD/slides:/w" alpine:3.20 sh -c "mkdir /w/out && echo page > /w/out/1.txt"
+$ ls -ln slides
+total 0
+drwxr-xr-x. 1 0 0 10 Dec 31 05:11 out
+$ rm -r slides/out
+rm: cannot remove 'slides/out/1.txt': Permission denied
+$ id -u
+1000
+### kiem
+$ bash check.sh
+Bao, table 2
+Kim, table 1
+Trang, table 4
+ĐẠT

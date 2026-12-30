@@ -1451,7 +1451,7 @@ jobs:
             ./deploy.sh &#36;{{ steps.tag.outputs.sha }}</code></pre>
 <table>
 <tr><th>Block</th><th>What it does and why</th></tr>
-<tr><td><code>concurrency: group: production</code></td><td>Two pushes a minute apart queue up instead of racing into the server. A student project once had two deploy workflows run in parallel on every push; one recreated the backend while the other was still starting it, and the API went down with <code>Exited (137)</code> and orphan containers.</td></tr>
+<tr><td><code>concurrency: group: production</code></td><td>Two pushes a minute apart never race into the server: the second run waits until the first has finished. There is only one waiting place, though. A third push cancels the run that is waiting and takes its place. For a deploy that is fine, because the newest commit contains the others; if every run must have its turn, add <code>queue: max</code>. A student project once had two deploy workflows run in parallel on every push; one recreated the backend while the other was still starting it, and the API went down with <code>Exited (137)</code> and orphan containers.</td></tr>
 <tr><td><code>permissions: packages: write</code></td><td>Lets the automatic <code>GITHUB_TOKEN</code> push to GHCR; no personal token stored in CI.</td></tr>
 <tr><td><code>matrix: service: [api, web]</code></td><td>The two images build in parallel jobs.</td></tr>
 <tr><td><code>setup-qemu-action</code> + <code>setup-buildx-action</code></td><td>QEMU emulates arm64 on GitHub's amd64 machines; Buildx is the BuildKit client that can build several platforms and use the GitHub cache.</td></tr>
@@ -1654,7 +1654,7 @@ api-1  | thiếu biến môi trường JWT_SECRET — dừng
 </a>
 <a class="link-card" href="https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/control-the-concurrency-of-workflows-and-jobs" target="_blank" rel="noopener">
   <span class="lc-ico">🚦</span>
-  <span class="lc-body"><span class="lc-title">Control the concurrency of workflows</span><span class="lc-sub">How <code>concurrency</code> groups queue runs.</span></span>
+  <span class="lc-body"><span class="lc-title">Control the concurrency of workflows</span><span class="lc-sub">How <code>concurrency</code> groups hold back or cancel runs.</span></span>
 </a>
 <a class="link-card" href="/courses/github-actions" target="_blank" rel="noopener">
   <span class="lc-ico">🔁</span>
@@ -1772,7 +1772,7 @@ jobs:
             ./deploy.sh &#36;{{ steps.tag.outputs.sha }}</code></pre>
 <table>
 <tr><th>Khối</th><th>Làm gì và vì sao</th></tr>
-<tr><td><code>concurrency: group: production</code></td><td>Hai lần push cách nhau một phút sẽ xếp hàng thay vì đua nhau vào máy chủ. Một dự án sinh viên từng có hai workflow deploy chạy song song mỗi lần push; cái này tạo lại backend trong khi cái kia còn đang khởi động nó, và API sập với <code>Exited (137)</code> cùng mấy container mồ côi.</td></tr>
+<tr><td><code>concurrency: group: production</code></td><td>Hai lần push cách nhau một phút không còn đua nhau vào máy chủ: lượt sau đợi lượt trước xong. Nhưng chỉ có một chỗ chờ. Push lần thứ ba thì lượt đang chờ bị huỷ, nhường chỗ cho lượt mới. Với deploy như vậy là ổn, vì commit mới nhất đã gồm các commit trước; còn muốn lượt nào cũng được chạy thì thêm <code>queue: max</code>. Một dự án sinh viên từng có hai workflow deploy chạy song song mỗi lần push; cái này tạo lại backend trong khi cái kia còn đang khởi động nó, và API sập với <code>Exited (137)</code> cùng mấy container mồ côi.</td></tr>
 <tr><td><code>permissions: packages: write</code></td><td>Cho <code>GITHUB_TOKEN</code> tự động được đẩy lên GHCR; không phải cất token cá nhân nào trong CI.</td></tr>
 <tr><td><code>matrix: service: [api, web]</code></td><td>Hai ảnh build trong hai job song song.</td></tr>
 <tr><td><code>setup-qemu-action</code> + <code>setup-buildx-action</code></td><td>QEMU giả lập arm64 trên máy amd64 của GitHub; Buildx là trình khách BuildKit build được nhiều nền tảng và dùng được cache của GitHub.</td></tr>
@@ -1975,7 +1975,7 @@ api-1  | thiếu biến môi trường JWT_SECRET — dừng
 </a>
 <a class="link-card" href="https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/control-the-concurrency-of-workflows-and-jobs" target="_blank" rel="noopener">
   <span class="lc-ico">🚦</span>
-  <span class="lc-body"><span class="lc-title">Điều khiển chạy đồng thời của workflow</span><span class="lc-sub">Nhóm <code>concurrency</code> xếp hàng các lượt chạy thế nào.</span></span>
+  <span class="lc-body"><span class="lc-title">Điều khiển chạy đồng thời của workflow</span><span class="lc-sub">Nhóm <code>concurrency</code> giữ lại hoặc huỷ lượt chạy thế nào.</span></span>
 </a>
 <a class="link-card" href="/courses/github-actions" target="_blank" rel="noopener">
   <span class="lc-ico">🔁</span>

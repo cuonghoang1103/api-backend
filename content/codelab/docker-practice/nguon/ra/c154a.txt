@@ -1,0 +1,16 @@
+### log
+$ docker compose stop -t 1 cache 2>/dev/null; sleep 8
+$ docker compose logs --no-log-prefix probe
+ready: gets visitors
+not ready: gets no visitors
+liveness failed 3 times: RESTART the container
+liveness failed 3 times: RESTART the container
+$ curl -s -w "%{http_code}\n" http://127.0.0.1:28154/healthz
+cache is down
+503
+### kiem
+$ bash check.sh
+ready: gets visitors
+not ready: gets no visitors
+ready: gets visitors
+ĐẠT

@@ -1,0 +1,14 @@
+### trong
+$ tar tzf book.tgz | sort
+data/
+data/recipes/
+data/recipes/banh-xeo.txt
+data/recipes/che.txt
+data/recipes/pho.txt
+data/visits.log
+$ bash open.sh
+no recipes found in /data/recipes
+### kiem
+$ bash check.sh
+3 recipes, opened 3 times
+ĐẠT

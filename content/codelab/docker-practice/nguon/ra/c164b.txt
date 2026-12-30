@@ -1,0 +1,16 @@
+### vong
+$ docker compose ps -a --format '{{.Service}}: {{.State}}'
+tickets: restarting
+$ docker compose logs --no-log-prefix tickets | tail -1
+SEAT_KEY is missing, stopping
+$ cat .env
+SEAT_KEY=demo-only
+$ docker compose config | grep -c SEAT_KEY
+0
+$ docker compose config --environment | grep SEAT_KEY
+SEAT_KEY=demo-only
+### kiem
+$ bash check.sh
+signing tickets with a key of 9 characters
+error while interpolating services.tickets.environment.SEAT_KEY: required variable SEAT_KEY is missing a value: set it in .env
+ĐẠT

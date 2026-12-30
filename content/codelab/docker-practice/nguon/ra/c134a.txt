@@ -1,0 +1,8 @@
+### thua
+$ docker run --rm --name dkp-c134a-disk --label dkp.lab=c134a alpine:3.20 sh -c "truncate -s 40G /tmp/disk.raw; dd if=/dev/urandom of=/tmp/disk.raw bs=1M count=6 conv=notrunc 2>/dev/null; ls -lh /tmp/disk.raw; du -h /tmp/disk.raw"
+-rw-r--r--    1 root     root       40.0G Dec 30 21:55 /tmp/disk.raw
+6.0M	/tmp/disk.raw
+### kiem
+$ bash check.sh
+dkp-c134a_cache holds 2000 files, src on the machine holds 3 entries
+ĐẠT

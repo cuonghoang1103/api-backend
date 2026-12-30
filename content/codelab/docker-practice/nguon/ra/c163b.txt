@@ -1,0 +1,24 @@
+### mu
+$ cat smoke.sh
+for path in healthz api/seats ""; do
+  curl -s "http://127.0.0.1:28166/$path" > /dev/null
+done
+echo "smoke test passed"
+$ bash smoke.sh; echo "exit code: $?"
+smoke test passed
+exit code: 0
+$ curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:28166/api/seats
+502
+### cong
+$ docker compose exec -T api wget -qO- http://127.0.0.1:8000/api/seats </dev/null
+40 seats free
+$ curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:28166/api/seats
+502
+$ docker compose logs --no-log-prefix proxy | grep -o 'connect() failed.*upstream,' | tail -1
+connect() failed (111: Connection refused) while connecting to upstream,
+$ docker compose logs --no-log-prefix api | tail -1
+listening on 127.0.0.1
+### kiem
+$ bash check.sh
+all up: passed / api down: refused / home page missing: refused
+ĐẠT

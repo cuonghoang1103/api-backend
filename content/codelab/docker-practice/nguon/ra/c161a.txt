@@ -1,0 +1,12 @@
+### xanh
+$ docker build --no-cache --progress=plain --label dkp.lab=c161a -t dkp-c161a:api api 2>&1 | grep -E 'RUN sh|up to date'; echo "exit code: $?"
+#8 [4/4] RUN sh install.sh
+#8 0.248 up to date
+exit code: 0
+$ docker run --rm --name dkp-c161a-try --label dkp.lab=c161a dkp-c161a:api
+engine was built for darwin, this is linux
+### kiem
+$ bash check.sh
+engine loaded on linux
+/app: .dockerignore .env.example Dockerfile index.js install.sh node_modules 
+ĐẠT

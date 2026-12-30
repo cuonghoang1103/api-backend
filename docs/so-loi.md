@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Web — Khoá Docker: hai chỗ sai ở bài 14.1 và 16.3 (WEB-104)
+- **Triệu chứng:** Bài 16.3 bảo hai lần push sẽ "xếp hàng", người học hiểu là lượt deploy nào cũng tới phiên. Thật ra có push thứ ba thì lượt đang chờ bị huỷ. Bài 14.1 bảo `.import` của SQLite lưu cột kiểu TEXT nên 6 lọt qua `>= 7`; cột TEXT thật thì không lọt.
+- **Nguyên nhân:** `content/courses/docker/s16-du-an-cuoi-khoa.mjs`, bảng giải thích workflow: viết theo tên gọi, không đọc kỹ tài liệu. Mỗi nhóm mặc định chỉ có một lượt chạy và một lượt chờ. `s14-moi-viec.mjs`: output đúng nhưng lý do đoán, thật ra cột không có kiểu, và SQLite bản khác tạo cột khác.
+- **Cách sửa (commit cùng mục này):** Ghi rõ lượt chờ bị thay, vì sao với deploy thì vẫn ổn, và `queue: max` khi cần chạy đủ mọi lượt. Bài 14.1 giải thích lại theo kết quả thử trên hai bản SQLite 3.54. Sửa cả hai thứ tiếng, thêm đề 16.3/2 hỏi đúng chỗ này.
+- **Ảnh hưởng:** Bài đang trên web, đúng lại ở lượt lên web kế tiếp. Video và slide chưa dựng lại.
+- **Bài học:** "Không chạy cùng lúc" và "xếp hàng" là hai lời hứa khác nhau; tả hành vi của dịch vụ ngoài thì trích tài liệu. Output đúng chưa chắc lời giải thích đúng.
+
 ### 31/12/2026 — Web — Khoá Docker: ba chỗ sai ở bài 11.2, 11.5 và 12.4 (WEB-103)
 - **Triệu chứng:** Bài 12.4 dạy lấy shell bằng `--target build` trong khi bước hỏng nằm ngay trong stage `build`, làm theo thì gặp lại đúng lỗi cũ. Bài 11.5 bảo `docker container prune --filter until=24h` xoá container đã dừng hơn một ngày. Bài 11.2 và 12.3 coi `OOMKilled=false` là chắc chắn không phải hết RAM.
 - **Nguyên nhân:** `content/courses/docker/s12-chan-doan.mjs`, `s11-production.mjs`: ví dụ `--target` ghép lại chứ không chạy thật; `until` tính theo giờ TẠO container, không phải giờ dừng; nhiều khả năng cờ OOMKilled tới trễ hơn lúc container biến mất.

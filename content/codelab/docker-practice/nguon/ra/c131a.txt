@@ -1,0 +1,18 @@
+### loi
+$ bash devup.sh
++ docker run -d --name dkp-c131a-dev --label dkp.lab=c131a -v <app>:/workspaces/app -w /workspaces/app alpine:3.20
++ postCreateCommand: node -v
+sh: node: not found
+postCreateCommand failed with exit code 127
+### doc
+$ grep forwardPorts app/.devcontainer/devcontainer.json
+  "forwardPorts": [3000],
+$ docker exec dkp-c131a-dev wget -qO- http://127.0.0.1:3000
+bus 7 in 4 minutes, Node v22.24.0
+$ docker ps --filter name=dkp-c131a-dev --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
+NAMES           STATUS        PORTS
+dkp-c131a-dev   Up 1 second   
+### kiem
+$ bash check.sh
+from the machine: bus 7 in 4 minutes, Node v22.24.0
+ĐẠT

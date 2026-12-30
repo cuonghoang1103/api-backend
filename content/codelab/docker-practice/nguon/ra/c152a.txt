@@ -1,0 +1,22 @@
+### map
+$ unshare --map-auto --map-root-user sh -c "cat /proc/self/uid_map; touch a.txt b.txt; chown 101 b.txt; ls -ln a.txt b.txt"
+         0       1000          1
+         1     524288      65535
+-rw-r--r--. 1   0 0 0 Dec 31 05:42 a.txt
+-rw-r--r--. 1 101 0 0 Dec 31 05:42 b.txt
+$ ls -ln a.txt b.txt
+-rw-r--r--. 1   1000 1000 0 Dec 31 05:42 a.txt
+-rw-r--r--. 1 524388 1000 0 Dec 31 05:42 b.txt
+### unshare
+$ docker exec dkp-c152a-shop unshare -U id -u
+unshare: unshare(0x10000000): Operation not permitted
+$ docker exec dkp-c152a-tool unshare -U id -u
+65534
+### kiem
+$ bash check.sh
+name uid seccomp caps
+shop 0 on default
+mail 1000 on none
+tool 0 off default
+cron 0 on none
+ĐẠT

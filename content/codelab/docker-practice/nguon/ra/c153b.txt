@@ -1,0 +1,11 @@
+### loi
+$ docker compose ps -a --format '{{.Service}}: {{.State}} ({{.ExitCode}})'
+app: exited (1)
+cache: running (0)
+$ docker compose logs --no-log-prefix app
+no cache: ECONNREFUSED
+### kiem
+$ bash check.sh
+with a slow cache: visit 1
+without a cache:   no cache: ECONNREFUSED
+ĐẠT

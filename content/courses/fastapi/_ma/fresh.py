@@ -11,7 +11,7 @@ from pathlib import Path
 
 READY = "fresh.py world.py ask.py many.py label.py".split()
 READY += ["desk.py", "check_lab1.py", "check_lab2.py", "check_lab3.py"]
-READY += ["pg.py", "stock.py", "check_lab4.py"]
+READY += ["pg.py", "stock.py", "check_lab4.py", "login.py", "check_lab5.py"]
 
 
 def main() -> None:

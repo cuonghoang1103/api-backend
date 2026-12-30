@@ -94,7 +94,7 @@ export function chay({ id, o: tm = id, tep = {}, co = [], truoc, lenh, go, chiMa
   const dongTm = (n) => `<p class="muted">📁 ${cuTm ? (n ? `Vẫn ở thư mục <code>${tm}</code>` : `Still in the folder <code>${tm}</code>`) : (n ? `Thư mục mới: <code>uv run fresh.py ${tm}</code>` : `New folder: <code>uv run fresh.py ${tm}</code>`)}</p>\n`;
   const spec = { o: tm, tep: { ...cu, ...THU_MUC[tm] }, lenh: [lenh].flat(), ...(truoc ? { truoc } : {}), ...(go !== undefined ? { go } : {}), ...(app ? { nen: { lenh: `python -m uvicorn ${app} --port 8000 --log-level ${log ? 'info' : 'warning'} --no-use-colors`, cong: 8000, ...(log ? { hien: 1 } : {}) } } : nen ? { nen } : {}), ...(motLan ? { motLan } : {}), ...(may ? { may } : {}), ...(bo ? { bo: [bo, bamBo(bo)] } : {}) };
   const ra = ketQua('chay', id, spec);
-  KHOI.push({ id, tep: spec.tep, lenh: spec.lenh, win });
+  KHOI.push({ id, tep: spec.tep, lenh: spec.lenh, win, motLan });
   const lenhMay = cuaSo ?? (app && (app === 'main:app' ? 'uv run fastapi dev' : `uv run fastapi dev ${app.split(':')[0].replace(/\./g, '/')}.py`));
   const kq = (n) => `${lenhMay ? `<p class="muted">${n ? 'Cửa sổ lệnh thứ nhất, để chạy suốt' : 'First terminal, leave it running'}: <code>${lenhMay}</code></p>\n` : ''}<div class="out">${esc(chon(ra[n], n)).trimEnd()}</div>${win ? ([win].flat().length > 3 ? `\n<p>Windows:</p>\n<pre><code class="language-powershell">${[win].flat().map(esc).join('\n')}</code></pre>` : `\n<p>Windows: ${[win].flat().map((x) => `<code>${esc(x)}</code>`).join(n ? ' rồi ' : ' then ')}</p>`) : ''}`;
   return {

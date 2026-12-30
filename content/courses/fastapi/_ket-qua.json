@@ -824,5 +824,159 @@
    "$ uv run try_board.py\n/drivers/D03/parcels?status=on_truck ['SM-2078', 'SM-2087']\n/drivers/D99/parcels []\n/depots/HUE/takings {'parcels': 12, 'fees': 324000}\n/depots/DN/takings {'parcels': 0, 'fees': 0}\n200 {'code': 'SM-2006', 'driver': 'D03', 'status': 'on_truck'}\n409 {'detail': 'SM-2006 is on_truck'}\n404 {'detail': 'no parcel SM-0001'}\n['SM-2006', 'SM-2078', 'SM-2087']\nstill lent out: 0",
    "$ uv run try_board.py\n/drivers/D03/parcels?status=on_truck ['SM-2078', 'SM-2087']\n/drivers/D99/parcels []\n/depots/HUE/takings {'parcels': 12, 'fees': 324000}\n/depots/DN/takings {'parcels': 0, 'fees': 0}\n200 {'code': 'SM-2006', 'driver': 'D03', 'status': 'on_truck'}\n409 {'detail': 'SM-2006 is on_truck'}\n404 {'detail': 'no parcel SM-0001'}\n['SM-2006', 'SM-2078', 'SM-2087']\nstill lent out: 0"
   ]
+ },
+ "5-1-doan": {
+  "bam": "4a8f05a1aeec17",
+  "ra": [
+   "$ uv run guess.py\ntwo people, one password, SHA-256:  True\ntwo people, one password, Argon2id: False\nSHA-256:     1,991,870 guesses per second\nArgon2id:           39 guesses per second\nwhat is kept: $argon2id$v=19$m=65536,t=3,p=4$…",
+   "$ uv run guess.py\ntwo people, one password, SHA-256:  True\ntwo people, one password, Argon2id: False\nSHA-256:     1,991,870 guesses per second\nArgon2id:           39 guesses per second\nwhat is kept: $argon2id$v=19$m=65536,t=3,p=4$…"
+  ]
+ },
+ "5-1-cua": {
+  "bam": "f490de823bb49b",
+  "ra": [
+   "$ uv run start.py\neverybody has a password now\n$ uv run ask.py /me\n401 Unauthorized\n{\n  \"detail\": \"Not authenticated\"\n}\n$ uv run login.py C01\n200 OK\n{\n  \"access_token\": \"(43 characters)\",\n  \"token_type\": \"bearer\",\n  \"expires_in\": 28800\n}\n$ uv run login.py C01 /me\n200 OK\n{\n  \"id\": \"C01\",\n  \"name\": \"Tiệm gốm Lửa Nhỏ\",\n  \"role\": \"customer\"\n}\n$ uv run login.py C01 --password 123456\n401 Unauthorized\nwww-authenticate: Bearer\n{\n  \"detail\": \"wrong name or password\"\n}\n$ uv run login.py X99\n401 Unauthorized\nwww-authenticate: Bearer\n{\n  \"detail\": \"wrong name or password\"\n}\n$ uv run ask.py /me \"Authorization:Bearer abc\"\n401 Unauthorized\n{\n  \"detail\": \"please log in\"\n}\n$ uv run pg.py \"SELECT person, length(key), until > now() AS valid FROM logins\"\nperson  length  valid\n------  ------  -----\nC01     64      True\nC01     64      True\n(2 rows)",
+   "$ uv run start.py\neverybody has a password now\n$ uv run ask.py /me\n401 Unauthorized\n{\n  \"detail\": \"Not authenticated\"\n}\n$ uv run login.py C01\n200 OK\n{\n  \"access_token\": \"(43 characters)\",\n  \"token_type\": \"bearer\",\n  \"expires_in\": 28800\n}\n$ uv run login.py C01 /me\n200 OK\n{\n  \"id\": \"C01\",\n  \"name\": \"Tiệm gốm Lửa Nhỏ\",\n  \"role\": \"customer\"\n}\n$ uv run login.py C01 --password 123456\n401 Unauthorized\nwww-authenticate: Bearer\n{\n  \"detail\": \"wrong name or password\"\n}\n$ uv run login.py X99\n401 Unauthorized\nwww-authenticate: Bearer\n{\n  \"detail\": \"wrong name or password\"\n}\n$ uv run ask.py /me \"Authorization:Bearer abc\"\n401 Unauthorized\n{\n  \"detail\": \"please log in\"\n}\n$ uv run pg.py \"SELECT person, length(key), until > now() AS valid FROM logins\"\nperson  length  valid\n------  ------  -----\nC01     64      True\nC01     64      True\n(2 rows)"
+  ]
+ },
+ "5-1-dong-ho": {
+  "bam": "2e93ece80577bb",
+  "ra": [
+   "$ uv run stopwatch.py\nnaive: C01  25.5 ms   X99   0.0 ms\nright: C01  25.0 ms   X99  25.7 ms",
+   "$ uv run stopwatch.py\nnaive: C01  25.5 ms   X99   0.0 ms\nright: C01  25.0 ms   X99  25.7 ms"
+  ]
+ },
+ "5-1-lab": {
+  "bam": "f1432d48354d3a",
+  "ra": [
+   "$ uv run try_change.py\neverybody has a password now\n   log in: 200\n   log in: 200\n   log in: 200\n401 {\"detail\":\"Not authenticated\"}\n403 {\"detail\":\"the old password is wrong\"}\n422 {\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"body\",\n422 {\"detail\":\"your id must not be part of the password\"\n204 \nphone 200\nlaptop 401\nC02 200\n   log in: 401\n   log in: 200",
+   "$ uv run try_change.py\neverybody has a password now\n   log in: 200\n   log in: 200\n   log in: 200\n401 {\"detail\":\"Not authenticated\"}\n403 {\"detail\":\"the old password is wrong\"}\n422 {\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"body\",\n422 {\"detail\":\"your id must not be part of the password\"\n204 \nphone 200\nlaptop 401\nC02 200\n   log in: 401\n   log in: 200"
+  ]
+ },
+ "5-2-mo": {
+  "bam": "f1a3716ef260c2",
+  "ra": [
+   "$ uv run open_it.py\nhead: {'alg': 'HS256', 'typ': 'JWT'}\nbody: {'sub': 'C01', 'aud': 'api', 'iat': 1798630508, 'exp': 1798631408}\nseal: 43 characters, from the first two parts and the key",
+   "$ uv run open_it.py\nhead: {'alg': 'HS256', 'typ': 'JWT'}\nbody: {'sub': 'C01', 'aud': 'api', 'iat': 1798630508, 'exp': 1798631408}\nseal: 43 characters, from the first two parts and the key"
+  ]
+ },
+ "5-2-gia": {
+  "bam": "05fff8e931b49c",
+  "ra": [
+   "$ uv run forgeries.py\n                          trusting                ours\na good one                IN as C01               IN as C01\nsomebody else's name      InvalidSignatureError   InvalidSignatureError\nseal cut off              InvalidSignatureError   InvalidSignatureError\nhead says: no seal        InvalidAlgorithmError   InvalidAlgorithmError\nsealed with another key   InvalidSignatureError   InvalidSignatureError\nexpired a minute ago      ExpiredSignatureError   ExpiredSignatureError\nnever expires             IN as C01               MissingRequiredClaimError\nonly for a tracking link  IN as C01               InvalidAudienceError\ndoes not say what for     IN as C01               MissingRequiredClaimError\nnot a ticket at all       DecodeError             DecodeError",
+   "$ uv run forgeries.py\n                          trusting                ours\na good one                IN as C01               IN as C01\nsomebody else's name      InvalidSignatureError   InvalidSignatureError\nseal cut off              InvalidSignatureError   InvalidSignatureError\nhead says: no seal        InvalidAlgorithmError   InvalidAlgorithmError\nsealed with another key   InvalidSignatureError   InvalidSignatureError\nexpired a minute ago      ExpiredSignatureError   ExpiredSignatureError\nnever expires             IN as C01               MissingRequiredClaimError\nonly for a tracking link  IN as C01               InvalidAudienceError\ndoes not say what for     IN as C01               MissingRequiredClaimError\nnot a ticket at all       DecodeError             DecodeError"
+  ]
+ },
+ "5-2-cua": {
+  "bam": "9e5b67a6bdc954",
+  "ra": [
+   "$ uv run count.py\neverybody has a password now\nD04 at work:\n   /me   200   questions: 1\n   /door 200   questions: 0\nD04 has left the company:\n   /me   401   questions: 1\n   /door 200   questions: 0",
+   "$ uv run count.py\neverybody has a password now\nD04 at work:\n   /me   200   questions: 1\n   /door 200   questions: 0\nD04 has left the company:\n   /me   401   questions: 1\n   /door 200   questions: 0"
+  ]
+ },
+ "5-2-doan-khoa": {
+  "bam": "218c908bba3595",
+  "ra": [
+   "$ uv run weak.py\nthe key is 'tradon2026!': 32,105 tries in 0.049 s\nand now I am Q01",
+   "$ uv run weak.py\nthe key is 'tradon2026!': 32,105 tries in 0.049 s\nand now I am Q01"
+  ]
+ },
+ "5-2-lab": {
+  "bam": "50e02b033c447b",
+  "ra": [
+   "$ uv run try_track.py\neverybody has a password now\n401 without login\n422 a strange code\n201 days: 7\n200 the link {'code': 'SM-2020'}\n404 the first letter changed {'detail': 'this link does not work'}\n404 a login ticket {'detail': 'this link does not work'}\n404 last week's link {'detail': 'this link does not work'}\n401 /me with the link",
+   "$ uv run try_track.py\neverybody has a password now\n401 without login\n422 a strange code\n201 days: 7\n200 the link {'code': 'SM-2020'}\n404 the first letter changed {'detail': 'this link does not work'}\n404 a login ticket {'detail': 'this link does not work'}\n404 last week's link {'detail': 'this link does not work'}\n401 /me with the link"
+  ]
+ },
+ "5-3-tham": {
+  "bam": "36e84249dd05ea",
+  "ra": [
+   "$ uv run grant.py\ndriver asks for ['parcels:read']\n   naive: ['parcels:read']\n   ours:  ['parcels:read']\ndriver asks for []\n   naive: []\n   ours:  ['parcels:move', 'parcels:read']\ncustomer asks for ['parcels:read', 'takings:read']\n   naive: ['parcels:read', 'takings:read']\n   ours:  ['parcels:read']\ncustomer asks for ['takings:read']\n   naive: ['takings:read']\n   ours:  []",
+   "$ uv run grant.py\ndriver asks for ['parcels:read']\n   naive: ['parcels:read']\n   ours:  ['parcels:read']\ndriver asks for []\n   naive: []\n   ours:  ['parcels:move', 'parcels:read']\ncustomer asks for ['parcels:read', 'takings:read']\n   naive: ['parcels:read', 'takings:read']\n   ours:  ['parcels:read']\ncustomer asks for ['takings:read']\n   naive: ['takings:read']\n   ours:  []"
+  ]
+ },
+ "5-3-cua": {
+  "bam": "1d857ad81b47a4",
+  "ra": [
+   "$ uv run start.py\neverybody has a password now\n$ uv run login.py C01 --scope \"parcels:read takings:read\"\n200 OK\n{\n  \"access_token\": \"(191 characters)\",\n  \"token_type\": \"bearer\",\n  \"expires_in\": 900,\n  \"scope\": \"parcels:read\"\n}\n$ uv run login.py C01 --scope takings:read /takings\n403 Forbidden\n{\n  \"detail\": \"this ticket lacks takings:read\"\n}\n$ uv run login.py D04 --scope parcels:read /me\n200 OK\n{\n  \"id\": \"D04\",\n  \"role\": \"driver\",\n  \"rights\": [\n    \"parcels:read\"\n  ]\n}\n$ uv run login.py D04 --scope parcels:read POST /parcels/SM-2014/lost\n403 Forbidden\n{\n  \"detail\": \"this ticket lacks parcels:move\"\n}\n$ uv run login.py D04 POST /parcels/SM-2014/lost\n200 OK\n{\n  \"code\": \"SM-2014\",\n  \"status\": \"lost\"\n}\n$ uv run ask.py /takings\n401 Unauthorized\n{\n  \"detail\": \"Not authenticated\"\n}\n$ uv run login.py Q01 /takings\n200 OK\n2091000",
+   "$ uv run start.py\neverybody has a password now\n$ uv run login.py C01 --scope \"parcels:read takings:read\"\n200 OK\n{\n  \"access_token\": \"(191 characters)\",\n  \"token_type\": \"bearer\",\n  \"expires_in\": 900,\n  \"scope\": \"parcels:read\"\n}\n$ uv run login.py C01 --scope takings:read /takings\n403 Forbidden\n{\n  \"detail\": \"this ticket lacks takings:read\"\n}\n$ uv run login.py D04 --scope parcels:read /me\n200 OK\n{\n  \"id\": \"D04\",\n  \"role\": \"driver\",\n  \"rights\": [\n    \"parcels:read\"\n  ]\n}\n$ uv run login.py D04 --scope parcels:read POST /parcels/SM-2014/lost\n403 Forbidden\n{\n  \"detail\": \"this ticket lacks parcels:move\"\n}\n$ uv run login.py D04 POST /parcels/SM-2014/lost\n200 OK\n{\n  \"code\": \"SM-2014\",\n  \"status\": \"lost\"\n}\n$ uv run ask.py /takings\n401 Unauthorized\n{\n  \"detail\": \"Not authenticated\"\n}\n$ uv run login.py Q01 /takings\n200 OK\n2091000"
+  ]
+ },
+ "5-3-quen": {
+  "bam": "e01bc80aa58d48",
+  "ra": [
+   "$ uv run doors.py\nPOST /token                 OPEN\nGET /me                     any ticket\nGET /parcels/{code}         parcels:read\nPOST /parcels/{code}/lost   parcels:move\nGET /takings                takings:read\nGET /drivers                OPEN\nforgotten: ['GET /drivers']",
+   "$ uv run doors.py\nPOST /token                 OPEN\nGET /me                     any ticket\nGET /parcels/{code}         parcels:read\nPOST /parcels/{code}/lost   parcels:move\nGET /takings                takings:read\nGET /drivers                OPEN\nforgotten: ['GET /drivers']"
+  ]
+ },
+ "5-3-lab": {
+  "bam": "e67d9cce125649",
+  "ra": [
+   "$ uv run try_machines.py\neverybody has a password now\n401 no ticket - Not authenticated\n422 too long - form\n422 nothing at all - form\n201 the tablet - parcels:read\n403 a shop wants more - not yours to give: parcels:move\n201 a driver's phone - parcels:move\ntablet reads: {'code': 'SM-2020', 'status': 'on_truck'}\ntablet wants a new ticket: 403",
+   "$ uv run try_machines.py\neverybody has a password now\n401 no ticket - Not authenticated\n422 too long - form\n422 nothing at all - form\n201 the tablet - parcels:read\n403 a shop wants more - not yours to give: parcels:move\n201 a driver's phone - parcels:move\ntablet reads: {'code': 'SM-2020', 'status': 'on_truck'}\ntablet wants a new ticket: 403"
+  ]
+ },
+ "5-4-chuyen": {
+  "bam": "cfe72c03b1dd21",
+  "ra": [
+   "$ uv run theft.py\neverybody has a password now\nthe shop first\n   24.12. 08:14 shop : 200\na used slip came back, family closed\n   24.12. 08:28 thief: 401\n   24.12. 08:42 shop : 401\n   24.12. 08:56 thief: 401\nthe thief first\n   24.12. 09:10 thief: 200\na used slip came back, family closed\n   24.12. 09:24 shop : 401\n   24.12. 09:38 thief: 401\n   24.12. 09:52 shop : 401\nslip=…; HttpOnly; Max-Age=2592000; Path=/token; SameSite=strict; Secure\n   22.01. 09:52 shop, after 29 days: 200\n   22.02. 09:52 shop, after 31 days: 401",
+   "$ uv run theft.py\neverybody has a password now\nthe shop first\n   24.12. 08:14 shop : 200\na used slip came back, family closed\n   24.12. 08:28 thief: 401\n   24.12. 08:42 shop : 401\n   24.12. 08:56 thief: 401\nthe thief first\n   24.12. 09:10 thief: 200\na used slip came back, family closed\n   24.12. 09:24 shop : 401\n   24.12. 09:38 thief: 401\n   24.12. 09:52 shop : 401\nslip=…; HttpOnly; Max-Age=2592000; Path=/token; SameSite=strict; Secure\n   22.01. 09:52 shop, after 29 days: 200\n   22.02. 09:52 shop, after 31 days: 401"
+  ]
+ },
+ "5-4-tab": {
+  "bam": "a8e49de82492c4",
+  "ra": [
+   "$ uv run tabs.py\neverybody has a password now\na used slip came back, family closed\nwithout grace: [(200, 1), (401, 7)], then the winner: 401\nwith ten seconds of grace: [(200, 1), (409, 7)], then the winner: 200",
+   "$ uv run tabs.py\neverybody has a password now\na used slip came back, family closed\nwithout grace: [(200, 1), (401, 7)], then the winner: 401\nwith ten seconds of grace: [(200, 1), (409, 7)], then the winner: 200"
+  ]
+ },
+ "5-4-lab": {
+  "bam": "95c8bc4e453383",
+  "ra": [
+   "$ uv run try_devices.py\neverybody has a password now\nC01 looks from the tablet:\n   12:00 phone\n   11:00 laptop\n-> 10:00 tablet\nsomebody else's: 404\nthe laptop: 204\nthe laptop again: 404\nlaptop wants a new letter: 401\nall others: {'ended': 2}\n-> 10:00 tablet\nC02 is still in: 1",
+   "$ uv run try_devices.py\neverybody has a password now\nC01 looks from the tablet:\n   12:00 phone\n   11:00 laptop\n-> 10:00 tablet\nsomebody else's: 404\nthe laptop: 204\nthe laptop again: 404\nlaptop wants a new letter: 401\nall others: {'ended': 2}\n-> 10:00 tablet\nC02 is still in: 1"
+  ]
+ },
+ "5-5-lo": {
+  "bam": "4a8a4c1ea97a70",
+  "ra": [
+   "$ uv run start.py\neverybody has a password now\n$ uv run login.py C10 /parcels/SM-2052\n200 OK\n{\n  \"code\": \"SM-2052\",\n  \"address\": \"29 phố Bến Nước\",\n  \"status\": \"on_truck\",\n  \"fee\": 18000,\n  \"internal_note\": \"Shop đang nợ cước tháng trước.\",\n  \"depot\": \"HN\",\n  \"sender\": \"C09\",\n  \"receiver\": \"Phạm Ngọc Hà\",\n  \"driver\": \"D07\",\n  \"cod\": 120000\n}\n$ uv run login.py D02 PATCH /parcels/SM-2052 cod=0\n200 OK\n{\n  \"code\": \"SM-2052\",\n  \"status\": \"on_truck\",\n  \"cod\": 0\n}",
+   "$ uv run start.py\neverybody has a password now\n$ uv run login.py C10 /parcels/SM-2052\n200 OK\n{\n  \"code\": \"SM-2052\",\n  \"address\": \"29 phố Bến Nước\",\n  \"status\": \"on_truck\",\n  \"fee\": 18000,\n  \"internal_note\": \"Shop đang nợ cước tháng trước.\",\n  \"depot\": \"HN\",\n  \"sender\": \"C09\",\n  \"receiver\": \"Phạm Ngọc Hà\",\n  \"driver\": \"D07\",\n  \"cod\": 120000\n}\n$ uv run login.py D02 PATCH /parcels/SM-2052 cod=0\n200 OK\n{\n  \"code\": \"SM-2052\",\n  \"status\": \"on_truck\",\n  \"cod\": 0\n}"
+  ]
+ },
+ "5-5-va": {
+  "bam": "16a8c77dcb004a",
+  "ra": [
+   "$ uv run start.py\neverybody has a password now\n$ uv run login.py C10 /parcels/SM-2052\n404 Not Found\n{\n  \"detail\": \"no such parcel\"\n}\n$ uv run login.py C09 /parcels/SM-2052\n200 OK\n{\n  \"code\": \"SM-2052\",\n  \"receiver\": \"Phạm Ngọc Hà\",\n  \"address\": \"29 phố Bến Nước\",\n  \"status\": \"on_truck\",\n  \"cod\": 120000,\n  \"fee\": 18000\n}\n$ uv run login.py D02 PATCH /parcels/SM-2052 cod=0\n404 Not Found\n{\n  \"detail\": \"no such parcel\"\n}\n$ uv run login.py D07 PATCH /parcels/SM-2052 cod=0\n403 Forbidden\n{\n  \"detail\": \"not yours to change: cod\"\n}\n$ uv run login.py D07 PATCH /parcels/SM-2052 status=delivered\n200 OK\n{\n  \"code\": \"SM-2052\",\n  \"receiver\": \"Phạm Ngọc Hà\",\n  \"address\": \"29 phố Bến Nước\",\n  \"status\": \"delivered\",\n  \"cod\": 120000,\n  \"internal_note\": \"Shop đang nợ cước tháng trước.\"\n}",
+   "$ uv run start.py\neverybody has a password now\n$ uv run login.py C10 /parcels/SM-2052\n404 Not Found\n{\n  \"detail\": \"no such parcel\"\n}\n$ uv run login.py C09 /parcels/SM-2052\n200 OK\n{\n  \"code\": \"SM-2052\",\n  \"receiver\": \"Phạm Ngọc Hà\",\n  \"address\": \"29 phố Bến Nước\",\n  \"status\": \"on_truck\",\n  \"cod\": 120000,\n  \"fee\": 18000\n}\n$ uv run login.py D02 PATCH /parcels/SM-2052 cod=0\n404 Not Found\n{\n  \"detail\": \"no such parcel\"\n}\n$ uv run login.py D07 PATCH /parcels/SM-2052 cod=0\n403 Forbidden\n{\n  \"detail\": \"not yours to change: cod\"\n}\n$ uv run login.py D07 PATCH /parcels/SM-2052 status=delivered\n200 OK\n{\n  \"code\": \"SM-2052\",\n  \"receiver\": \"Phạm Ngọc Hà\",\n  \"address\": \"29 phố Bến Nước\",\n  \"status\": \"delivered\",\n  \"cod\": 120000,\n  \"internal_note\": \"Shop đang nợ cước tháng trước.\"\n}"
+  ]
+ },
+ "5-5-ma-tran": {
+  "bam": "7c91bb61578e57",
+  "ra": [
+   "$ uv run matrix.py holey\neverybody has a password now\n                        C09     C10     D07     D02     P01     P02     Q01     nobody  \nGET /parcels/{code}     200     200!    200     200!    200     200!    200     401     \nPATCH /parcels/{code}   200     200!    200     200!    200     200!    200     401     \nholes: 6\n$ uv run matrix.py main\neverybody has a password now\n                        C09     C10     D07     D02     P01     P02     Q01     nobody  \nGET /parcels/{code}     200     404     200     404     200     404     200     401     \nPATCH /parcels/{code}   200     404     200     404     200     404     200     401     \nholes: 0",
+   "$ uv run matrix.py holey\neverybody has a password now\n                        C09     C10     D07     D02     P01     P02     Q01     nobody  \nGET /parcels/{code}     200     200!    200     200!    200     200!    200     401     \nPATCH /parcels/{code}   200     200!    200     200!    200     200!    200     401     \nholes: 6\n$ uv run matrix.py main\neverybody has a password now\n                        C09     C10     D07     D02     P01     P02     Q01     nobody  \nGET /parcels/{code}     200     404     200     404     200     404     200     401     \nPATCH /parcels/{code}   200     404     200     404     200     404     200     401     \nholes: 0"
+  ]
+ },
+ "5-5-tep": {
+  "bam": "b51d02300f1f4d",
+  "ra": [
+   "$ uv run try_holes.py\neverybody has a password now\nok    C02 GET /people/C02/parcels: 200   one's own\nok    Q01 GET /people/C02/parcels: 200   the manager\nWRONG C09 GET /people/C02/parcels: 200   a neighbour\nWRONG D01 GET /people/C02/parcels: 200   a driver\nok    P01 GET /takings?depot=HN: 200   one's own depot\nWRONG P01 GET /takings?depot=SG: 200   another depot\nok    Q01 GET /takings?depot=SG: 200   the manager\nok    P01 PUT /parcels/SM-2052/driver/D04: 200   both from HN\nWRONG P01 PUT /parcels/SM-2052/driver/D03: 200   a driver from SG\nWRONG P01 PUT /parcels/SM-2052/driver/C09: 200   not a driver\nWRONG P02 PUT /parcels/SM-2052/driver/D02: 403   a parcel from HN\nok    C10 PUT /parcels/SM-2006/driver/D04: 403   own parcel, wrong role\nWRONG D06 DELETE /parcels/SM-2006: 204   a driver without it\nok    P01 DELETE /parcels/SM-2006: 404   a parcel from SG\nok    C09 DELETE /parcels/SM-2006: 404   a neighbour\nWRONG C10 DELETE /parcels/SM-2006: 404   one's own\nwrong: 8",
+   "$ uv run try_holes.py\neverybody has a password now\nok    C02 GET /people/C02/parcels: 200   one's own\nok    Q01 GET /people/C02/parcels: 200   the manager\nWRONG C09 GET /people/C02/parcels: 200   a neighbour\nWRONG D01 GET /people/C02/parcels: 200   a driver\nok    P01 GET /takings?depot=HN: 200   one's own depot\nWRONG P01 GET /takings?depot=SG: 200   another depot\nok    Q01 GET /takings?depot=SG: 200   the manager\nok    P01 PUT /parcels/SM-2052/driver/D04: 200   both from HN\nWRONG P01 PUT /parcels/SM-2052/driver/D03: 200   a driver from SG\nWRONG P01 PUT /parcels/SM-2052/driver/C09: 200   not a driver\nWRONG P02 PUT /parcels/SM-2052/driver/D02: 403   a parcel from HN\nok    C10 PUT /parcels/SM-2006/driver/D04: 403   own parcel, wrong role\nWRONG D06 DELETE /parcels/SM-2006: 204   a driver without it\nok    P01 DELETE /parcels/SM-2006: 404   a parcel from SG\nok    C09 DELETE /parcels/SM-2006: 404   a neighbour\nWRONG C10 DELETE /parcels/SM-2006: 404   one's own\nwrong: 8"
+  ]
+ },
+ "5-5-lab": {
+  "bam": "096792c661ff07",
+  "ra": [
+   "$ uv run try_holes.py\neverybody has a password now\nok    C02 GET /people/C02/parcels: 200   one's own\nok    Q01 GET /people/C02/parcels: 200   the manager\nok    C09 GET /people/C02/parcels: 404   a neighbour\nok    D01 GET /people/C02/parcels: 404   a driver\nok    P01 GET /takings?depot=HN: 200   one's own depot\nok    P01 GET /takings?depot=SG: 403   another depot\nok    Q01 GET /takings?depot=SG: 200   the manager\nok    P01 PUT /parcels/SM-2052/driver/D04: 200   both from HN\nok    P01 PUT /parcels/SM-2052/driver/D03: 422   a driver from SG\nok    P01 PUT /parcels/SM-2052/driver/C09: 422   not a driver\nok    P02 PUT /parcels/SM-2052/driver/D02: 404   a parcel from HN\nok    C10 PUT /parcels/SM-2006/driver/D04: 403   own parcel, wrong role\nok    D06 DELETE /parcels/SM-2006: 404   a driver without it\nok    P01 DELETE /parcels/SM-2006: 404   a parcel from SG\nok    C09 DELETE /parcels/SM-2006: 404   a neighbour\nok    C10 DELETE /parcels/SM-2006: 204   one's own\nwrong: 0",
+   "$ uv run try_holes.py\neverybody has a password now\nok    C02 GET /people/C02/parcels: 200   one's own\nok    Q01 GET /people/C02/parcels: 200   the manager\nok    C09 GET /people/C02/parcels: 404   a neighbour\nok    D01 GET /people/C02/parcels: 404   a driver\nok    P01 GET /takings?depot=HN: 200   one's own depot\nok    P01 GET /takings?depot=SG: 403   another depot\nok    Q01 GET /takings?depot=SG: 200   the manager\nok    P01 PUT /parcels/SM-2052/driver/D04: 200   both from HN\nok    P01 PUT /parcels/SM-2052/driver/D03: 422   a driver from SG\nok    P01 PUT /parcels/SM-2052/driver/C09: 422   not a driver\nok    P02 PUT /parcels/SM-2052/driver/D02: 404   a parcel from HN\nok    C10 PUT /parcels/SM-2006/driver/D04: 403   own parcel, wrong role\nok    D06 DELETE /parcels/SM-2006: 404   a driver without it\nok    P01 DELETE /parcels/SM-2006: 404   a parcel from SG\nok    C09 DELETE /parcels/SM-2006: 404   a neighbour\nok    C10 DELETE /parcels/SM-2006: 204   one's own\nwrong: 0"
+  ]
+ },
+ "5-6-cham": {
+  "bam": "26f68b6e6c6dd0",
+  "ra": [
+   "$ uv run check_lab5.py\n  5  logging in, and six ways of failing\n  5  nobody can tell from the time who has an account\n  5  forged tickets\n  5  a ticket never says more than the role\n  5  no door stands open\n  5  eight people, and what each of them sees\n  5  the fields: notes stay inside\n  5  a new parcel, by whom and for whom\n  5  giving a parcel to a driver\n  5  delivered, the money, the takings\n  5  slips: once, families, eight at once\n  5  a new password throws everybody else out\n  5  what counts is the role of today\n65 of 65 points",
+   "$ uv run check_lab5.py\n  5  logging in, and six ways of failing\n  5  nobody can tell from the time who has an account\n  5  forged tickets\n  5  a ticket never says more than the role\n  5  no door stands open\n  5  eight people, and what each of them sees\n  5  the fields: notes stay inside\n  5  a new parcel, by whom and for whom\n  5  giving a parcel to a driver\n  5  delivered, the money, the takings\n  5  slips: once, families, eight at once\n  5  a new password throws everybody else out\n  5  what counts is the role of today\n65 of 65 points"
+  ]
  }
 }

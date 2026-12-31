@@ -94,7 +94,7 @@ const storm = base * STORM_MARGIN;</code></pre>
 
 <pre><code class="language-bash">node chay/vhl-2-1-du-bao/01-mua-vu-tang-truong-va-backtest.mjs</code></pre>
 
-<p>Measured output on the authoring machine (macOS arm64, Node 26.8.1 — deterministic calculation on simulated sample data; your machine produces identical numbers):</p>
+<p>Measured output on the test machine (macOS arm64, Node 26.8.1 — deterministic calculation on simulated sample data; your machine produces identical numbers):</p>
 
 <div class="out">=== PHAN A: BACKTEST MO HINH TANG TRUONG YoY + MUA VU (6 THANG DAU NAM 3) ===
 Tham so goc gia dinh: GROWTH_MOM=4.0%/thang | Uoc luong tu 24 thang lich su: 3.92%/thang (YoY=1.586x)
@@ -193,7 +193,7 @@ for await (const line of rl) {
 
 <pre><code class="language-bash">node chay/vhl-2-1-du-bao/02-rut-duong-cong-tu-log.mjs</code></pre>
 
-<p>Measured output on the authoring machine (macOS arm64, Node 26.8.1 — deterministic seeded sample log):</p>
+<p>Measured output on the test machine (macOS arm64, Node 26.8.1 — deterministic seeded sample log):</p>
 
 <div class="out">Da doc 16909 dong tu labflow-access-sample.jsonl (INCLUDE_BOTS=0)
 Da tach rieng: 2880 healthcheck (/health) + 1900 request bot quet (/wp-login.php, /.env)
@@ -237,7 +237,7 @@ Ty le Write   : Gio 14h ngay thuong = 10.9% (37 POST) -&gt; Gio 08h ngay dang ky
 <li>Yet <strong>Write traffic (<code>POST /api/bookings</code>)</strong> did <em>not</em> just multiply by 7× — its share flipped from <code>10.9%</code> (<code>37 POST</code>) to <code>48.3%</code> (<code>1158 POST</code>), a <strong>31.3× jump in database writes</strong>! If you only forecasted total RPS and assumed “writes stay around 10%”, your PostgreSQL primary falls over while your Express CPU is still half idle.</li>
 </ul>
 
-<p>On a real Linux VPS (such as <code>cuongthai.com</code>), you can pull the exact same hourly curve from nginx JSON access logs in one terminal pipeline using <code>jq</code> + <code>sort</code> + <code>uniq -c</code> (reference snippet — not executed in this lesson because nginx is not installed on the authoring machine; the exact same aggregation ran in Demo 2 above):</p>
+<p>On a Linux VPS, you can pull the exact same hourly curve from nginx JSON access logs in one terminal pipeline using <code>jq</code> + <code>sort</code> + <code>uniq -c</code> (reference snippet — requires nginx for verification; the exact same aggregation ran in Demo 2 above):</p>
 
 <pre><code class="language-bash"><span class="tok-comment"># Reference pipeline on a real VPS with nginx JSON logs (not run in this lesson)</span>
 zcat -f /var/log/nginx/access.jsonl* &#92;
@@ -291,7 +291,7 @@ function measureWindow(label, bucketSec) {
 
 <pre><code class="language-bash">node chay/vhl-2-1-du-bao/03-dinh-cua-dinh.mjs</code></pre>
 
-<p>Measured output on the authoring machine (macOS arm64, Node 26.8.1 — deterministic seeded dataset):</p>
+<p>Measured output on the test machine (macOS arm64, Node 26.8.1 — deterministic seeded dataset):</p>
 
 <div class="out">=== PHONG TO DINH / TRUNG BINH (PAR) QUA 5 DO MIN CUA SO (SQLite SQL) ===
 Tong su kien: 33450 request (Write=8408) trong 24h | Cua so dot mo cong STAGGER_SEC=15s
@@ -314,9 +314,9 @@ Nhan xet: So voi dinh theo GIO (3.61 req/s), dinh 10 giay cao gap 101.5x va dinh
 <li><strong>An architectural insight right from this math:</strong> Try Practice 3 below with <code>STAGGER_SEC=300</code> (opening registration in cohorts spread over 5 minutes instead of one simultaneous 08:00:00 whistle). With the <em>exact same</em> 33,450 requests and the <em>exact same</em> hourly peak (<code>3.61 req/s</code>), the 10-second Peak-of-Peak plunges from <code>366.50</code> to <code>44.90 req/s</code> (<strong>8.2× lower!</strong>) and 10-second Write peak drops <strong>12.1×</strong>. Sometimes the cheapest way to handle a Peak-of-Peak is not buying 10× more servers — it is changing the product’s opening schedule or adding a virtual waiting room (<a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-3-2-chan-cua">Lesson 3.2</a>).</li>
 </ul>
 
-<p>In production PostgreSQL (where access summaries or audit tables live with <code>TIMESTAMPTZ</code>), you write the exact same 10-second Peak-of-Peak query using <code>floor(extract(epoch from ts) / 10)</code>, <code>FILTER (WHERE ...)</code>, and <code>percentile_cont(0.95)</code> (reference PostgreSQL query — not run separately in this lesson because the authoring host’s macOS shared-memory segments were at limit; equivalent SQL bucket math ran live in Demo 3 above):</p>
+<p>In production PostgreSQL (where access summaries or audit tables live with <code>TIMESTAMPTZ</code>), you write the exact same 10-second Peak-of-Peak query using <code>floor(extract(epoch from ts) / 10)</code>, <code>FILTER (WHERE ...)</code>, and <code>percentile_cont(0.95)</code> (reference PostgreSQL query — test it on a separate database; equivalent SQL bucket math ran live in Demo 3 above):</p>
 
-<pre><code class="language-sql"><span class="tok-comment">-- Reference PostgreSQL 14+ query for 10-second Peak-of-Peak &amp; Write PAR (not run separately here)</span>
+<pre><code class="language-sql"><span class="tok-comment">-- Reference PostgreSQL 17 query for 10-second Peak-of-Peak &amp; Write PAR (not run separately here)</span>
 <span class="tok-keyword">WITH</span> buckets_10s <span class="tok-keyword">AS</span> (
   <span class="tok-keyword">SELECT</span>
     floor(extract(epoch <span class="tok-keyword">FROM</span> ts) / 10)::bigint <span class="tok-keyword">AS</span> bucket_id,
@@ -352,7 +352,7 @@ Nhan xet: So voi dinh theo GIO (3.61 req/s), dinh 10 giay cao gap 101.5x va dinh
 
 <h4>Adversarial angle: how attackers exploit your forecast and capacity mechanics</h4>
 <ul>
-<li><strong>Forecast poisoning &amp; EDoS (Economic Denial of Sustainability):</strong> If your forecasting or autoscaling pipeline blindly counts unauthenticated bot scrapes or 404 scans, an attacker can sustain synthetic load to trick autoscaling into spinning up expensive servers and running up your cloud bill. <em>Defense:</em> block/rate-limit bots at the edge (CDN/WAF — covered further in <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-8-2-waf-ddos">Lesson 8.2</a> and the upcoming <a href="/courses/ddos-protection">DDoS Protection</a> course), set hard maximum instance caps (<a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-2-3-autoscale">Lesson 2.3</a>), and exclude edge-blocked traffic from organic capacity growth models.</li>
+<li><strong>Forecast poisoning &amp; EDoS (Economic Denial of Sustainability):</strong> If your forecasting or autoscaling pipeline blindly counts unauthenticated bot scrapes or 404 scans, an attacker can sustain synthetic load to trick autoscaling into spinning up expensive servers and running up your cloud bill. <em>Defense:</em> block/rate-limit bots at the edge (CDN/WAF — covered further in <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-8-2-waf-ddos">Lesson 8.2</a> and the <a href="/courses/ddos-protection">DDoS Protection</a> course), set hard maximum instance caps (<a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-2-3-autoscale">Lesson 2.3</a>), and exclude edge-blocked traffic from organic capacity growth models.</li>
 <li><strong>Coordinated opening-second bot waves:</strong> On ticket drops, flash sales (11/11), or course registration, automated scripts fire hundreds of requests inside the very first second, multiplying your 1-second microburst far beyond human typing speed. <em>Defense:</em> rate-limit per account/IP at the edge, add anti-bot challenges or a virtual waiting room (<a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-3-2-chan-cua">Lesson 3.2</a>), and always run load shedding so excess load fails fast instead of crashing the database.</li>
 </ul>
 
@@ -388,7 +388,7 @@ for (let i = 0; i &lt; count; i++) {
 
 <pre><code class="language-bash">node chay/vhl-2-1-du-bao/04-du-bao-sai-server-that.mjs</code></pre>
 
-<p>Measured output on the authoring machine (macOS arm64, Node 26.8.1, one live run — your machine’s millisecond numbers will vary slightly):</p>
+<p>Measured output on the test machine (macOS arm64, Node 26.8.1, one live run — your machine’s millisecond numbers will vary slightly):</p>
 
 <div class="out">=== THI NGHIEM DU BAO SAI TREN SERVER NODE:HTTP THAT (127.0.0.1:19833, MO HINH MO) ===
 Tai gia dinh: Nen 40 RPS -&gt; Dinh thuc te 200 RPS (vuot 2.0x du bao 100 RPS) -&gt; Ha nhiet 40 RPS
@@ -414,7 +414,7 @@ C. Thua 3x (10 khe ~400 RPS), an toan tuyet doi | 368/368 |    0 |     0 |  100.
 <li><strong>Quarterly capacity planning reviews (QBR):</strong> SRE and backend leads meet with Product and Marketing every quarter to align the <em>business calendar</em> (launches, 11/11 campaigns, new enterprise onboardings, school semester dates) with the <em>engineering forecast</em>. Technical logs alone can never predict a TV commercial or flash voucher.</li>
 <li><strong>Separate Read, Write, and Background forecasts:</strong> Mature teams never deliver a single “total QPS” slide. They forecast per critical journey and per resource bottleneck: CDN egress, app CPU, PostgreSQL primary Write IOPS/connections, Redis memory, and queue depth.</li>
 <li><strong>Post-event Forecast vs. Actual scorecard:</strong> Within 48 hours of every major event (registration day, 11/11), the team records predicted vs. actual hourly peak, 10-second Peak-of-Peak, and Write share, then feeds the variance straight back into next quarter’s model (see <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-3-6-dien-tap-dinh">Lesson 3.6</a>).</li>
-<li><strong>Forecasts feed load tests directly:</strong> A forecast on a spreadsheet is just a hypothesis until you replay its Planning and Storm Read/Write mix against staging in a load test (covered in <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-2-2-headroom">Lesson 2.2</a> and the upcoming <a href="/courses/performance-load-testing">Performance &amp; Load Testing</a> course; deeper time-series statistics will also be explored in <a href="/courses/statistics-data-science">Statistics &amp; Data Science</a>).</li>
+<li><strong>Forecasts feed load tests directly:</strong> A forecast on a spreadsheet is just a hypothesis until you replay its Planning and Storm Read/Write mix against staging in a load test (covered in <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-2-2-headroom">Lesson 2.2</a> and the <a href="/courses/performance-load-testing">Performance &amp; Load Testing</a> course; deeper time-series statistics will also be explored in <a href="/courses/statistics-data-science">Statistics &amp; Data Science</a>).</li>
 </ul>
 
 <h3>🧯 If it breaks during peak traffic</h3>
@@ -597,7 +597,7 @@ const storm = base * STORM_MARGIN;</code></pre>
 
 <pre><code class="language-bash">node chay/vhl-2-1-du-bao/01-mua-vu-tang-truong-va-backtest.mjs</code></pre>
 
-<p>Kết quả đo thật trên máy soạn (macOS arm64, Node 26.8.1 — phép tính tất định trên tập dữ liệu mẫu mô phỏng; máy bạn sẽ ra đúng y hệt các con số này):</p>
+<p>Kết quả đo thật trên máy thử (macOS arm64, Node 26.8.1 — phép tính tất định trên tập dữ liệu mẫu mô phỏng; máy bạn sẽ ra đúng y hệt các con số này):</p>
 
 <div class="out">=== PHAN A: BACKTEST MO HINH TANG TRUONG YoY + MUA VU (6 THANG DAU NAM 3) ===
 Tham so goc gia dinh: GROWTH_MOM=4.0%/thang | Uoc luong tu 24 thang lich su: 3.92%/thang (YoY=1.586x)
@@ -696,7 +696,7 @@ for await (const line of rl) {
 
 <pre><code class="language-bash">node chay/vhl-2-1-du-bao/02-rut-duong-cong-tu-log.mjs</code></pre>
 
-<p>Kết quả đo thật trên máy soạn (macOS arm64, Node 26.8.1 — dữ liệu mẫu sinh bằng hạt giống cố định nên tất định):</p>
+<p>Kết quả đo thật trên máy thử (macOS arm64, Node 26.8.1 — dữ liệu mẫu sinh bằng hạt giống cố định nên tất định):</p>
 
 <div class="out">Da doc 16909 dong tu labflow-access-sample.jsonl (INCLUDE_BOTS=0)
 Da tach rieng: 2880 healthcheck (/health) + 1900 request bot quet (/wp-login.php, /.env)
@@ -740,7 +740,7 @@ Ty le Write   : Gio 14h ngay thuong = 10.9% (37 POST) -&gt; Gio 08h ngay dang ky
 <li>Thế nhưng <strong>lưu lượng Ghi (<code>POST /api/bookings</code>)</strong> không chỉ tăng 7× — tỉ trọng của nó lật từ <code>10,9%</code> (<code>37 POST</code>) vọt lên <code>48,3%</code> (<code>1158 POST</code>), tức <strong>lệnh ghi vào CSDL tăng vọt 31,3×!</strong> Nếu bạn chỉ dự báo tổng RPS và ngây thơ giả sử “ghi vẫn chiếm khoảng 10%”, PostgreSQL chính sẽ chết đứng trong khi CPU của app Express mới dùng một nửa.</li>
 </ul>
 
-<p>Trên một VPS Linux thật (như <code>cuongthai.com</code>), bạn rút đúng đường cong theo giờ đó từ log JSON của nginx chỉ bằng một đường ống terminal <code>jq</code> + <code>sort</code> + <code>uniq -c</code> (đoạn tham khảo — không chạy trong bài vì máy soạn không cài nginx; logic gom tương đương đã chạy thật ở Demo 2 phía trên):</p>
+<p>Trên một VPS Linux, bạn rút đúng đường cong theo giờ đó từ log JSON của nginx chỉ bằng một đường ống terminal <code>jq</code> + <code>sort</code> + <code>uniq -c</code> (đoạn tham khảo — cần nginx để thử cấu hình này; logic gom tương đương đã chạy thật ở Demo 2 phía trên):</p>
 
 <pre><code class="language-bash"><span class="tok-comment"># Duong ong tham khao tren VPS co nginx log JSON (khong chay trong bai)</span>
 zcat -f /var/log/nginx/access.jsonl* &#92;
@@ -794,7 +794,7 @@ function measureWindow(label, bucketSec) {
 
 <pre><code class="language-bash">node chay/vhl-2-1-du-bao/03-dinh-cua-dinh.mjs</code></pre>
 
-<p>Kết quả đo thật trên máy soạn (macOS arm64, Node 26.8.1 — dữ liệu mẫu cố định nên tất định):</p>
+<p>Kết quả đo thật trên máy thử (macOS arm64, Node 26.8.1 — dữ liệu mẫu cố định nên tất định):</p>
 
 <div class="out">=== PHONG TO DINH / TRUNG BINH (PAR) QUA 5 DO MIN CUA SO (SQLite SQL) ===
 Tong su kien: 33450 request (Write=8408) trong 24h | Cua so dot mo cong STAGGER_SEC=15s
@@ -817,9 +817,9 @@ Nhan xet: So voi dinh theo GIO (3.61 req/s), dinh 10 giay cao gap 101.5x va dinh
 <li><strong>Một phát hiện kiến trúc đáng giá từ chính phép tính này:</strong> Hãy thử Bài thực hành 3 bên dưới với <code>STAGGER_SEC=300</code> (mở cổng chia đợt theo khóa sinh viên rải đều trong 5 phút thay vì thổi còi một phát lúc 08:00:00). Với <em>cùng y nguyên</em> 33.450 request và <em>cùng y nguyên</em> đỉnh theo giờ (<code>3,61 req/s</code>), đỉnh 10 giây rơi ngoạn mục từ <code>366,50</code> xuống chỉ còn <code>44,90 req/s</code> (<strong>giảm 8,2×!</strong>) và đỉnh Ghi 10 giây giảm <strong>12,1×</strong>. Đôi khi cách rẻ nhất để sống qua Đỉnh của đỉnh không phải mua gấp 10× máy chủ — mà là đổi lịch mở cổng sản phẩm hoặc đặt phòng chờ ảo (<a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-3-2-chan-cua">Bài 3.2</a>).</li>
 </ul>
 
-<p>Trên PostgreSQL production (khi bảng tổng hợp log dùng cột <code>TIMESTAMPTZ</code>), bạn viết đúng câu truy vấn Đỉnh của đỉnh 10 giây bằng <code>floor(extract(epoch from ts) / 10)</code>, <code>FILTER (WHERE ...)</code> và <code>percentile_cont(0.95)</code> (đoạn SQL PostgreSQL tham khảo — không chạy riêng trong bài vì giới hạn phân đoạn bộ nhớ dùng chung trên máy soạn macOS; phép tính gom cửa sổ tương đương đã chạy thật bằng SQL ở Demo 3 phía trên):</p>
+<p>Trên PostgreSQL production (khi bảng tổng hợp log dùng cột <code>TIMESTAMPTZ</code>), bạn viết đúng câu truy vấn Đỉnh của đỉnh 10 giây bằng <code>floor(extract(epoch from ts) / 10)</code>, <code>FILTER (WHERE ...)</code> và <code>percentile_cont(0.95)</code> (đoạn SQL PostgreSQL tham khảo — hãy thử trên cơ sở dữ liệu riêng; phép tính gom cửa sổ tương đương đã chạy thật bằng SQL ở Demo 3 phía trên):</p>
 
-<pre><code class="language-sql"><span class="tok-comment">-- Truy van PostgreSQL 14+ tham khao do Dinh 10 giay &amp; Write PAR (khong chay rieng trong bai)</span>
+<pre><code class="language-sql"><span class="tok-comment">-- Truy van PostgreSQL 17 tham khao do Dinh 10 giay &amp; Write PAR (khong chay rieng trong bai)</span>
 <span class="tok-keyword">WITH</span> buckets_10s <span class="tok-keyword">AS</span> (
   <span class="tok-keyword">SELECT</span>
     floor(extract(epoch <span class="tok-keyword">FROM</span> ts) / 10)::bigint <span class="tok-keyword">AS</span> bucket_id,
@@ -891,7 +891,7 @@ for (let i = 0; i &lt; count; i++) {
 
 <pre><code class="language-bash">node chay/vhl-2-1-du-bao/04-du-bao-sai-server-that.mjs</code></pre>
 
-<p>Kết quả đo thật trên máy soạn (macOS arm64, Node 26.8.1, một lần chạy trực tiếp — số mili-giây trên máy bạn sẽ dao động nhẹ):</p>
+<p>Kết quả đo thật trên máy thử (macOS arm64, Node 26.8.1, một lần chạy trực tiếp — số mili-giây trên máy bạn sẽ dao động nhẹ):</p>
 
 <div class="out">=== THI NGHIEM DU BAO SAI TREN SERVER NODE:HTTP THAT (127.0.0.1:19833, MO HINH MO) ===
 Tai gia dinh: Nen 40 RPS -&gt; Dinh thuc te 200 RPS (vuot 2.0x du bao 100 RPS) -&gt; Ha nhiet 40 RPS
@@ -1090,7 +1090,7 @@ for (let i = 0; i &lt; schedule.length; i++) {
 
 <pre><code class="language-bash">node chay/vhl-2-2-headroom/01-tang-tai-tung-bac-node-that.mjs</code></pre>
 
-<p>Real single-run measurement on the authoring machine (macOS arm64, Node 26.8.1, ~71 seconds total for 7 × 10s steps — pass <code>STEP_MS=3000</code> if you want a quicker local preview; exact numbers differ slightly with OS timer jitter while the monotonic curve shape stays the same):</p>
+<p>Real single-run measurement on the test machine (macOS arm64, Node 26.8.1, ~71 seconds total for 7 × 10s steps — pass <code>STEP_MS=3000</code> if you want a quicker local preview; exact numbers differ slightly with OS timer jitter while the monotonic curve shape stays the same):</p>
 
 <div class="out">=== DEMO 1: TANG TAI TUNG BAC (STEP-LOAD MO HINH MO, POISSON) TREN 1 NODE MO PHONG ===
 Server: http://127.0.0.1:19841 (setTimeout + 6 khe, chung may loopback) | service_tb~28ms | tran ly thuyet~214 req/s
@@ -1122,7 +1122,7 @@ Ty le dinh muc / tran ly thuyet         : 70% (phan con lai KHONG dem vao nang l
 <li><strong>250 req/s (99.5% util — Deep Cliff / Retrograde Throughput):</strong> Look at column <code>OK/s</code>: good throughput <strong>collapses backward</strong> from <code>179.3/s</code> down to <code>68.0/s</code> while <code>1,750</code> requests time out (<code>71.3%</code> errors), <code>p50</code> shoots to <code>327.4 ms</code>, and <code>L_tb</code> explodes to <code>79.2</code>! That backward bend in good throughput is called <strong>retrograde throughput</strong> — once you pass the cliff, the server handles <em>fewer</em> users than it did at lower load because slots are wasted on requests whose clients already timed out (you will defend against this directly with load shedding in <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-3-4-bo-tai">Lesson 3.4</a>).</li>
 </ul>
 
-<p>When you run a step-load test against a real staging node using <code>k6</code> (installed on a separate load-generator machine; studied in depth in <a href="/courses/performance-load-testing">Performance &amp; Load Testing</a>), use the <code>ramping-arrival-rate</code> executor so k6 drives an <em>open-loop</em> RPS schedule rather than fixed virtual users (this snippet does not execute here because <code>k6</code> is not installed on the authoring machine; the equivalent open-loop step behavior just ran in Demo 1 above):</p>
+<p>When you run a step-load test against a real staging node using <code>k6</code> (installed on a separate load-generator machine; studied in depth in <a href="/courses/performance-load-testing">Performance &amp; Load Testing</a>), use the <code>ramping-arrival-rate</code> executor so k6 drives an <em>open-loop</em> RPS schedule rather than fixed virtual users (this snippet does not execute here because <code>k6</code> is required to test this configuration; the equivalent open-loop step behavior just ran in Demo 1 above):</p>
 
 <pre><code class="language-javascript"><span class="tok-comment">// k6-step-load.js (reference syntax — requires k6 installed locally; equivalent ran in Demo 1)</span>
 import http from 'k6/http';
@@ -1192,7 +1192,7 @@ const { stdout: abOut } = await execFileAsync(
 
 <pre><code class="language-bash">node chay/vhl-2-2-headroom/02-little-ket-noi-va-db-cham.mjs</code></pre>
 
-<p>Real single-run measurement on the authoring machine (macOS arm64, Node 26.8.1 + ApacheBench 2.3 — exact millisecond values will vary slightly on your machine):</p>
+<p>Real single-run measurement on the test machine (macOS arm64, Node 26.8.1 + ApacheBench 2.3 — exact millisecond values will vary slightly on your machine):</p>
 
 <div class="out">=== DEMO 2: DINH LUAT LITTLE TRONG VAN HANH — KET NOI PHINH KHI DB CHAM ===
 Server: http://127.0.0.1:19842 | pool=12 khe | luu luong den CO DINH lambda=110 req/s (mo hinh MO)
@@ -1276,7 +1276,7 @@ const nAz = perZone * ZONES;                                     <span class="to
 
 <pre><code class="language-bash">node chay/vhl-2-2-headroom/03-tinh-headroom-va-n-cong-k.mjs</code></pre>
 
-<p>Deterministic output on the authoring machine (macOS arm64, Node 26.8.1 — illustrative <code>$24/node/month</code> cost assumption; your machine produces identical numbers):</p>
+<p>Deterministic output on the test machine (macOS arm64, Node 26.8.1 — illustrative <code>$24/node/month</code> cost assumption; your machine produces identical numbers):</p>
 
 <div class="out">=== DEMO 3: TINH KHOANG DU (HEADROOM), N+1, N+2 VA CHI PHI (GIA DINH MINH HOA) ===
 Gia dinh: NODE_SAFE_RPS=150 req/s | TARGET_UTIL=65% (headroom 35%) | COST=$24/node/thang | ZONES=3
@@ -1372,7 +1372,7 @@ proxyReq.on('error', () =&gt; {
 
 <pre><code class="language-bash">node chay/vhl-2-2-headroom/04-mat-mot-may-giua-gio-cao-diem.mjs</code></pre>
 
-<p>Real single-run measurement on the authoring machine (macOS arm64, Node 26.8.1 — exact counts vary slightly per run, while the contrast between Scenario A and B is unmistakable):</p>
+<p>Real single-run measurement on the test machine (macOS arm64, Node 26.8.1 — exact counts vary slightly per run, while the contrast between Scenario A and B is unmistakable):</p>
 
 <div class="out">=== DEMO 4: MAT 1 MAY GIUA GIO CAO DIEM — CUM N=3 VS CUM N+1=4 (SERVER THAT) ===
 Tai dinh mo hinh MO (Poisson): 225 req/s | 1 node: 4 khe x 42ms (tran ly thuyet ~95 req/s) | SLO p99 &lt;= 140ms
@@ -1565,7 +1565,7 @@ for (let i = 0; i &lt; schedule.length; i++) {
 
 <pre><code class="language-bash">node chay/vhl-2-2-headroom/01-tang-tai-tung-bac-node-that.mjs</code></pre>
 
-<p>Kết quả một lần chạy thật đo trên máy soạn (macOS arm64, Node 26.8.1, tổng thời gian ~71 giây cho 7 bậc × 10 giây — bạn có thể truyền <code>STEP_MS=3000</code> nếu muốn chạy nhanh để xem thử; số đo chi tiết chênh nhẹ theo nhịp hẹn giờ hệ điều hành nhưng dáng đường cong đơn điệu giữ nguyên):</p>
+<p>Kết quả một lần chạy thật đo trên máy thử (macOS arm64, Node 26.8.1, tổng thời gian ~71 giây cho 7 bậc × 10 giây — bạn có thể truyền <code>STEP_MS=3000</code> nếu muốn chạy nhanh để xem thử; số đo chi tiết chênh nhẹ theo nhịp hẹn giờ hệ điều hành nhưng dáng đường cong đơn điệu giữ nguyên):</p>
 
 <div class="out">=== DEMO 1: TANG TAI TUNG BAC (STEP-LOAD MO HINH MO, POISSON) TREN 1 NODE MO PHONG ===
 Server: http://127.0.0.1:19841 (setTimeout + 6 khe, chung may loopback) | service_tb~28ms | tran ly thuyet~214 req/s
@@ -1667,7 +1667,7 @@ const { stdout: abOut } = await execFileAsync(
 
 <pre><code class="language-bash">node chay/vhl-2-2-headroom/02-little-ket-noi-va-db-cham.mjs</code></pre>
 
-<p>Kết quả một lần chạy thật đo trên máy soạn (macOS arm64, Node 26.8.1 + ApacheBench 2.3 — con số mili-giây trên máy bạn sẽ chênh nhẹ):</p>
+<p>Kết quả một lần chạy thật đo trên máy thử (macOS arm64, Node 26.8.1 + ApacheBench 2.3 — con số mili-giây trên máy bạn sẽ chênh nhẹ):</p>
 
 <div class="out">=== DEMO 2: DINH LUAT LITTLE TRONG VAN HANH — KET NOI PHINH KHI DB CHAM ===
 Server: http://127.0.0.1:19842 | pool=12 khe | luu luong den CO DINH lambda=110 req/s (mo hinh MO)
@@ -1751,7 +1751,7 @@ const nAz = perZone * ZONES;                                          <span clas
 
 <pre><code class="language-bash">node chay/vhl-2-2-headroom/03-tinh-headroom-va-n-cong-k.mjs</code></pre>
 
-<p>Kết quả tất định đo trên máy soạn (macOS arm64, Node 26.8.1 — giả định chi phí minh hoạ <code>$24/node/tháng</code>; máy bạn cho ra đúng các con số này):</p>
+<p>Kết quả tất định đo trên máy thử (macOS arm64, Node 26.8.1 — giả định chi phí minh hoạ <code>$24/node/tháng</code>; máy bạn cho ra đúng các con số này):</p>
 
 <div class="out">=== DEMO 3: TINH KHOANG DU (HEADROOM), N+1, N+2 VA CHI PHI (GIA DINH MINH HOA) ===
 Gia dinh: NODE_SAFE_RPS=150 req/s | TARGET_UTIL=65% (headroom 35%) | COST=$24/node/thang | ZONES=3
@@ -1847,7 +1847,7 @@ proxyReq.on('error', () =&gt; {
 
 <pre><code class="language-bash">node chay/vhl-2-2-headroom/04-mat-mot-may-giua-gio-cao-diem.mjs</code></pre>
 
-<p>Kết quả một lần chạy thật đo trên máy soạn (macOS arm64, Node 26.8.1 — con số chi tiết sẽ dao động nhẹ mỗi lần chạy, nhưng tương phản giữa Kịch bản A và B luôn rõ rệt):</p>
+<p>Kết quả một lần chạy thật đo trên máy thử (macOS arm64, Node 26.8.1 — con số chi tiết sẽ dao động nhẹ mỗi lần chạy, nhưng tương phản giữa Kịch bản A và B luôn rõ rệt):</p>
 
 <div class="out">=== DEMO 4: MAT 1 MAY GIUA GIO CAO DIEM — CUM N=3 VS CUM N+1=4 (SERVER THAT) ===
 Tai dinh mo hinh MO (Poisson): 225 req/s | 1 node: 4 khe x 42ms (tran ly thuyet ~95 req/s) | SLO p99 &lt;= 140ms
@@ -1987,7 +1987,7 @@ Ket luan: SONG SOT DAT SLO (mat 1 may khong gay su co lon)</div>
       type: "LESSON",
       isFreePreview: true,
       description: "Thiết kế tự co giãn (autoscaling) chạy được thật ở quy mô lớn: chọn tín hiệu hàng đợi và p99 thay vì CPU%, tính ngân sách khởi động và chống dao động bật–tắt, đặt trần số máy bảo vệ tiền và PostgreSQL, và tăng máy kèm làm nóng Redis trước giờ sự kiện.",
-      // tiêu đề Gemini đề xuất (chưa dùng): 2.3 — Autoscaling that works: signals, warm-up, limits & scaling ahead of events|||2.3 — Tự co giãn chạy được: tín hiệu, khởi động, giới hạn và tăng trước sự kiện
+      // tiêu đề thay thế: 2.3 — Autoscaling that works: signals, warm-up, limits & scaling ahead of events|||2.3 — Tự co giãn chạy được: tín hiệu, khởi động, giới hạn và tăng trước sự kiện
       content: `
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.3 · Autoscaling in Production</span>
@@ -2048,7 +2048,7 @@ if (policyMode === 'cpu') {
 
 <pre><code class="language-bash">node chay/vhl-2-3-autoscale/01-tin-hieu-cpu-vs-hang-doi.mjs</code></pre>
 
-<p>Single-run output on the authoring machine (macOS arm64, Node 26.8.1 — live HTTP queue/latency/timeout measurements paired with modeled I/O-bound <code>CPU_sim</code>; exact milliseconds on your machine will vary slightly, while the contrast between Policy A and Policy B stays dramatic):</p>
+<p>Single-run output on the test machine (macOS arm64, Node 26.8.1 — live HTTP queue/latency/timeout measurements paired with modeled I/O-bound <code>CPU_sim</code>; exact milliseconds on your machine will vary slightly, while the contrast between Policy A and Policy B stays dramatic):</p>
 
 <div class="out">=== DEMO 1: TIN HIEU AUTOSCALE — CPU% VS HANG DOI (IN-FLIGHT) &amp; DO TRE P99 ===
 Cum node:http that (127.0.0.1:19820) | min=2..max=5 | 1 node: 4 khe I/O x ~38ms (~105 req/s ly thuyet)
@@ -2085,7 +2085,7 @@ Danh gia: HOI PHUC DAT SLO (luu y: van vo p99 ngan trong luc cho warm-up!)</div>
 <li><strong>Look closely at the one warning inside Policy B:</strong> Even with the right signal and a super-fast <code>400 ms</code> warm-up, overall spike <code>p99_toan_pha</code> still briefly touched <code>155.0 ms</code> (above the <code>100 ms</code> SLO) while waiting for nodes 3–5 to boot! That tiny clue leads directly to Sections 2 and 4.</li>
 </ul>
 
-<p>In production on Kubernetes (which you will study in depth in <a href="/courses/kubernetes">Kubernetes</a>), you configure the exact same idea with <code>HorizontalPodAutoscaler</code> (v2) using custom metrics such as <code>http_requests_in_flight</code> instead of CPU alone (this YAML does not run here because Kubernetes is not installed on the authoring machine; the equivalent control loop just ran in Demo 1 above):</p>
+<p>In production on Kubernetes (which you will study in depth in <a href="/courses/kubernetes">Kubernetes</a>), you configure the exact same idea with <code>HorizontalPodAutoscaler</code> (v2) using custom metrics such as <code>http_requests_in_flight</code> instead of CPU alone (this YAML does not run here because Kubernetes is required to test this configuration; the equivalent control loop just ran in Demo 1 above):</p>
 
 <pre><code class="language-yaml"><span class="tok-comment"># hpa-labflow-api.yaml (reference syntax — requires Kubernetes + metrics adapter; equivalent ran in Demo 1)</span>
 apiVersion: autoscaling/v2
@@ -2178,7 +2178,7 @@ if (util &gt;= scaleOutUtil &amp;&amp; cooled) {
 
 <pre><code class="language-bash">node chay/vhl-2-3-autoscale/02-thoi-gian-khoi-dong-va-dao-dong.mjs</code></pre>
 
-<p>Real single-run measurement on the authoring machine (macOS arm64, Node 26.8.1 — Part A varies slightly with OS timer jitter; Part B is deterministic):</p>
+<p>Real single-run measurement on the test machine (macOS arm64, Node 26.8.1 — Part A varies slightly with OS timer jitter; Part B is deterministic):</p>
 
 <div class="out">=== DEMO 2: THOI GIAN KHOI DONG (WARM-UP) VA DAO DONG BAT-TAT (FLAPPING) ===
 --- PHAN A: TAC HAI CUA WARM-UP TREN CUM HTTP THAT (2 -&gt; 4 NODE, TAI 250 REQ/S TRONG 4.2s) ---
@@ -2243,7 +2243,7 @@ const safeMaxInstances = Math.max(2, Math.min(maxNodesByDb, maxNodesByBudget));<
 
 <pre><code class="language-bash">node chay/vhl-2-3-autoscale/03-tran-so-may-chi-phi-va-db.mjs</code></pre>
 
-<p>Real deterministic output on the authoring machine (macOS arm64, Node 26.8.1 — illustrative pricing assumptions printed in the header):</p>
+<p>Real deterministic output on the test machine (macOS arm64, Node 26.8.1 — illustrative pricing assumptions printed in the header):</p>
 
 <div class="out">=== DEMO 3: TINH TRAN SO MAY (MAX INSTANCES), BAO VE POSTGRESQL VA TRAN NGAN SACH ===
 Gia dinh minh hoa: 1 node=150 req/s | $0.08/h (~$58/thang) | Ngan sach thang&lt;=$450
@@ -2326,7 +2326,7 @@ if (cached) {
 
 <pre><code class="language-bash">node chay/vhl-2-3-autoscale/04-tang-may-truoc-su-kien.mjs</code></pre>
 
-<p>Real single-run measurement on the authoring machine (macOS arm64, Node 26.8.1, Redis 8.2.2 — exact latencies vary slightly per run, while the 3-way ranking stays identical):</p>
+<p>Real single-run measurement on the test machine (macOS arm64, Node 26.8.1, Redis 8.2.2 — exact latencies vary slightly per run, while the 3-way ranking stays identical):</p>
 
 <div class="out">=== DEMO 4: TANG MAY TRUOC SU KIEN (PRE-SCALING + PRE-WARMING REDIS) VS CHO TU CO GIAN ===
 Cum node:http (127.0.0.1:19820) + Redis that (127.0.0.1:19829) | 1 node ~114 req/s | Buoc nhay 08:00:00: 40 -&gt; 360 req/s (9x)
@@ -2541,7 +2541,7 @@ if (policyMode === 'cpu') {
 
 <pre><code class="language-bash">node chay/vhl-2-3-autoscale/01-tin-hieu-cpu-vs-hang-doi.mjs</code></pre>
 
-<p>Kết quả một lần chạy trên máy soạn (macOS arm64, Node 26.8.1 — hàng đợi, độ trễ và timeout đo thật trên HTTP đi kèm <code>CPU_sim</code> mô phỏng nút thắt I/O; con số mili-giây cụ thể trên máy bạn sẽ dao động nhẹ, nhưng tương phản giữa Chính sách A và Chính sách B luôn áp đảo):</p>
+<p>Kết quả một lần chạy trên máy thử (macOS arm64, Node 26.8.1 — hàng đợi, độ trễ và timeout đo thật trên HTTP đi kèm <code>CPU_sim</code> mô phỏng nút thắt I/O; con số mili-giây cụ thể trên máy bạn sẽ dao động nhẹ, nhưng tương phản giữa Chính sách A và Chính sách B luôn áp đảo):</p>
 
 <div class="out">=== DEMO 1: TIN HIEU AUTOSCALE — CPU% VS HANG DOI (IN-FLIGHT) &amp; DO TRE P99 ===
 Cum node:http that (127.0.0.1:19820) | min=2..max=5 | 1 node: 4 khe I/O x ~38ms (~105 req/s ly thuyet)
@@ -2671,7 +2671,7 @@ if (util &gt;= scaleOutUtil &amp;&amp; cooled) {
 
 <pre><code class="language-bash">node chay/vhl-2-3-autoscale/02-thoi-gian-khoi-dong-va-dao-dong.mjs</code></pre>
 
-<p>Kết quả một lần chạy thật đo trên máy soạn (macOS arm64, Node 26.8.1 — Phần A có dao động nhẹ do bộ định giờ hệ điều hành; Phần B hoàn toàn tất định):</p>
+<p>Kết quả một lần chạy thật đo trên máy thử (macOS arm64, Node 26.8.1 — Phần A có dao động nhẹ do bộ định giờ hệ điều hành; Phần B hoàn toàn tất định):</p>
 
 <div class="out">=== DEMO 2: THOI GIAN KHOI DONG (WARM-UP) VA DAO DONG BAT-TAT (FLAPPING) ===
 --- PHAN A: TAC HAI CUA WARM-UP TREN CUM HTTP THAT (2 -&gt; 4 NODE, TAI 250 REQ/S TRONG 4.2s) ---
@@ -2736,7 +2736,7 @@ const safeMaxInstances = Math.max(2, Math.min(maxNodesByDb, maxNodesByBudget));<
 
 <pre><code class="language-bash">node chay/vhl-2-3-autoscale/03-tran-so-may-chi-phi-va-db.mjs</code></pre>
 
-<p>Kết quả chạy thật tất định trên máy soạn (macOS arm64, Node 26.8.1 — các mức giá đều là giả định minh hoạ ghi rõ ở đầu output):</p>
+<p>Kết quả chạy thật tất định trên máy thử (macOS arm64, Node 26.8.1 — các mức giá đều là giả định minh hoạ ghi rõ ở đầu output):</p>
 
 <div class="out">=== DEMO 3: TINH TRAN SO MAY (MAX INSTANCES), BAO VE POSTGRESQL VA TRAN NGAN SACH ===
 Gia dinh minh hoa: 1 node=150 req/s | $0.08/h (~$58/thang) | Ngan sach thang&lt;=$450
@@ -2819,7 +2819,7 @@ if (cached) {
 
 <pre><code class="language-bash">node chay/vhl-2-3-autoscale/04-tang-may-truoc-su-kien.mjs</code></pre>
 
-<p>Kết quả một lần chạy thật đo trên máy soạn (macOS arm64, Node 26.8.1, Redis 8.2.2 — độ trễ cụ thể dao động nhẹ mỗi lần chạy, nhưng thứ hạng giữa 3 chiến lược luôn giữ nguyên):</p>
+<p>Kết quả một lần chạy thật đo trên máy thử (macOS arm64, Node 26.8.1, Redis 8.2.2 — độ trễ cụ thể dao động nhẹ mỗi lần chạy, nhưng thứ hạng giữa 3 chiến lược luôn giữ nguyên):</p>
 
 <div class="out">=== DEMO 4: TANG MAY TRUOC SU KIEN (PRE-SCALING + PRE-WARMING REDIS) VS CHO TU CO GIAN ===
 Cum node:http (127.0.0.1:19820) + Redis that (127.0.0.1:19829) | 1 node ~114 req/s | Buoc nhay 08:00:00: 40 -&gt; 360 req/s (9x)
@@ -2982,7 +2982,7 @@ aws autoscaling put-scheduled-update-group-action &#92;
       type: "LESSON",
       isFreePreview: true,
       description: "Đo và kiểm soát chi phí vận hành hằng ngày ở quy mô lớn: bóc tách năm khoản hoá đơn ẩn (băng thông ra, log, sao lưu/snapshot, bản sao CSDL, staging), tính chi phí trên 1.000 người dùng và bắt trôi chi phí bằng mã, áp dụng FinOps (gắn nhãn, ngân sách, cảnh báo bất thường) và chứng minh chỗ được cắt so với chỗ không được cắt trên cụm HTTP + Redis thật.",
-      // tiêu đề Gemini đề xuất (chưa dùng): 2.4 — Cost per user: unit economics, hidden bills & cutting cost safely|||2.4 — Chi phí mỗi người dùng: kinh tế đơn vị, hoá đơn ẩn và cắt không hạ độ tin cậy
+      // tiêu đề thay thế: 2.4 — Cost per user: unit economics, hidden bills & cutting cost safely|||2.4 — Chi phí mỗi người dùng: kinh tế đơn vị, hoá đơn ẩn và cắt không hạ độ tin cậy
       content: `
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.4 · Operational Unit Economics &amp; FinOps</span>
@@ -3041,7 +3041,7 @@ const orphanDiskGb = cleanOrphans ? 0 : 600;  <span class="tok-comment">// 3 una
 
 <pre><code class="language-bash">node chay/vhl-2-4-chi-phi/01-hoa-don-an-van-hanh.mjs</code></pre>
 
-<p>Real deterministic output on the authoring machine (macOS arm64, Node 26.8.1 — payload and log compression sizes are measured live by <code>node:zlib</code>; USD rates are illustrative reference assumptions you should swap for your provider’s price sheet):</p>
+<p>Real deterministic output on the test machine (macOS arm64, Node 26.8.1 — payload and log compression sizes are measured live by <code>node:zlib</code>; USD rates are illustrative reference assumptions you should swap for your provider’s price sheet):</p>
 
 <div class="out">=== DEMO 1: HOA DON AN TRONG VAN HANH PRODUCTION LABFLOW (25.000 MAU) ===
 Luu y: Kich thuoc payload/log do that bang node:zlib; don gia USD la gia dinh minh hoa.
@@ -3146,7 +3146,7 @@ if (unitPct &gt; 15) diag = &#96;BOI CHI (bill &#36;{billPct.toFixed(0)}%, $/1k 
 
 <pre><code class="language-bash">node chay/vhl-2-4-chi-phi/02-chi-phi-tren-1000-nguoi-dung.mjs</code></pre>
 
-<p>Real deterministic output on the authoring machine (macOS arm64, Node 26.8.1 — illustrative reference unit rates):</p>
+<p>Real deterministic output on the test machine (macOS arm64, Node 26.8.1 — illustrative reference unit rates):</p>
 
 <div class="out">=== DEMO 2: KINH TE DON VI (UNIT ECONOMICS) &amp; PHAT HIEN TROI CHI PHI (COST DRIFT) ===
 Gia dinh: Doanh thu quy doi ARPU=$0.12/MAU/thang | Egress chuan=18 GB/1k MAU (don gia minh hoa).
@@ -3219,7 +3219,7 @@ if (today &gt;= med7 * ANOMALY_MULT &amp;&amp; today &gt;= MIN_ANOMALY_USD) {
 
 <pre><code class="language-bash">node chay/vhl-2-4-chi-phi/03-finops-nhan-ngan-sach-canh-bao.mjs</code></pre>
 
-<p>Real deterministic output on the authoring machine (macOS arm64, Node 26.8.1 — illustrative reference spend):</p>
+<p>Real deterministic output on the test machine (macOS arm64, Node 26.8.1 — illustrative reference spend):</p>
 
 <div class="out">=== DEMO 3: FINOPS NHAP MON — GAN NHAN, KIEM KE MO COI &amp; CANH BAO HOA DON ===
 
@@ -3316,7 +3316,7 @@ bytesSent += bodyBuf.length;</code></pre>
 
 <pre><code class="language-bash">node chay/vhl-2-4-chi-phi/04-cat-dung-vs-cat-nham-server-that.mjs</code></pre>
 
-<p>Real single-run measurement on the authoring machine (macOS arm64, Node 26.8.1, Redis 8.2.2 — exact milliseconds vary slightly per run, while the contrast between A, B, and C/C-failover stays overwhelming):</p>
+<p>Real single-run measurement on the test machine (macOS arm64, Node 26.8.1, Redis 8.2.2 — exact milliseconds vary slightly per run, while the contrast between A, B, and C/C-failover stays overwhelming):</p>
 
 <div class="out">=== DEMO 4: CAT CHI PHI DUNG (FINOPS) VS CAT NHAM DO TIN CAY TREN CUM HTTP + REDIS THAT ===
 Cum node:http (127.0.0.1:19835) + Redis that (19839) | Tai mo hinh MO: 160 req/s trong 3.2s | SLO: SLI &gt;= 99%, p99 &lt;= 80ms
@@ -3525,7 +3525,7 @@ const orphanDiskGb = cleanOrphans ? 0 : 600;  <span class="tok-comment">// 3 o d
 
 <pre><code class="language-bash">node chay/vhl-2-4-chi-phi/01-hoa-don-an-van-hanh.mjs</code></pre>
 
-<p>Kết quả chạy thật (tất định) đo trên máy soạn (macOS arm64, Node 26.8.1 — kích thước nén payload và log đo trực tiếp bằng <code>node:zlib</code>; các đơn giá USD là giả định tham chiếu để minh hoạ, khi lập dự toán thật bạn thay bằng bảng giá nhà cung cấp của mình):</p>
+<p>Kết quả chạy thật (tất định) đo trên máy thử (macOS arm64, Node 26.8.1 — kích thước nén payload và log đo trực tiếp bằng <code>node:zlib</code>; các đơn giá USD là giả định tham chiếu để minh hoạ, khi lập dự toán thật bạn thay bằng bảng giá nhà cung cấp của mình):</p>
 
 <div class="out">=== DEMO 1: HOA DON AN TRONG VAN HANH PRODUCTION LABFLOW (25.000 MAU) ===
 Luu y: Kich thuoc payload/log do that bang node:zlib; don gia USD la gia dinh minh hoa.
@@ -3630,7 +3630,7 @@ if (unitPct &gt; 15) diag = &#96;BOI CHI (bill &#36;{billPct.toFixed(0)}%, $/1k 
 
 <pre><code class="language-bash">node chay/vhl-2-4-chi-phi/02-chi-phi-tren-1000-nguoi-dung.mjs</code></pre>
 
-<p>Kết quả chạy thật (tất định) đo trên máy soạn (macOS arm64, Node 26.8.1 — đơn giá minh hoạ):</p>
+<p>Kết quả chạy thật (tất định) đo trên máy thử (macOS arm64, Node 26.8.1 — đơn giá minh hoạ):</p>
 
 <div class="out">=== DEMO 2: KINH TE DON VI (UNIT ECONOMICS) &amp; PHAT HIEN TROI CHI PHI (COST DRIFT) ===
 Gia dinh: Doanh thu quy doi ARPU=$0.12/MAU/thang | Egress chuan=18 GB/1k MAU (don gia minh hoa).
@@ -3703,7 +3703,7 @@ if (today &gt;= med7 * ANOMALY_MULT &amp;&amp; today &gt;= MIN_ANOMALY_USD) {
 
 <pre><code class="language-bash">node chay/vhl-2-4-chi-phi/03-finops-nhan-ngan-sach-canh-bao.mjs</code></pre>
 
-<p>Kết quả chạy thật (tất định) đo trên máy soạn (macOS arm64, Node 26.8.1 — đơn giá minh hoạ):</p>
+<p>Kết quả chạy thật (tất định) đo trên máy thử (macOS arm64, Node 26.8.1 — đơn giá minh hoạ):</p>
 
 <div class="out">=== DEMO 3: FINOPS NHAP MON — GAN NHAN, KIEM KE MO COI &amp; CANH BAO HOA DON ===
 
@@ -3800,7 +3800,7 @@ bytesSent += bodyBuf.length;</code></pre>
 
 <pre><code class="language-bash">node chay/vhl-2-4-chi-phi/04-cat-dung-vs-cat-nham-server-that.mjs</code></pre>
 
-<p>Kết quả một lần chạy thật đo trên máy soạn (macOS arm64, Node 26.8.1, Redis 8.2.2 — độ trễ cụ thể dao động nhẹ tuỳ máy, nhưng khoảng cách giữa A, B và C/C-failover luôn cực kỳ rõ rệt):</p>
+<p>Kết quả một lần chạy thật đo trên máy thử (macOS arm64, Node 26.8.1, Redis 8.2.2 — độ trễ cụ thể dao động nhẹ tuỳ máy, nhưng khoảng cách giữa A, B và C/C-failover luôn cực kỳ rõ rệt):</p>
 
 <div class="out">=== DEMO 4: CAT CHI PHI DUNG (FINOPS) VS CAT NHAM DO TIN CAY TREN CUM HTTP + REDIS THAT ===
 Cum node:http (127.0.0.1:19835) + Redis that (19839) | Tai mo hinh MO: 160 req/s trong 3.2s | SLO: SLI &gt;= 99%, p99 &lt;= 80ms
@@ -4554,7 +4554,7 @@ main().catch((e) =&gt; {
   process.exit(1);
 });</code></pre>
 
-<p>Run the starter as-is (measured on authoring machine: macOS arm64, Node v26.8.1, Redis 8.2.2, single run — latency and timeout counts on your machine will vary slightly):</p>
+<p>Run the starter as-is (measured on test machine: macOS arm64, Node v26.8.1, Redis 8.2.2, single run — latency and timeout counts on your machine will vary slightly):</p>
 <pre><code class="language-bash">node chay/vhl-2-5-lab/01-khoi-dau-chuong-2-hong.mjs</code></pre>
 <div class="out">=== LAB 2 — MA KHOI DAU (BAN CHUA SUA, CO 5 LO HONG CHUONG 2) ===
 May do: darwin arm64, Node v26.8.1, Redis 8.2.2
@@ -5338,7 +5338,7 @@ main().catch((e) =&gt; {
   process.exit(1);
 });</code></pre>
 
-<p>Real output from running the reference solution on the authoring machine (macOS arm64, Node v26.8.1, Redis 8.2.2, single run — latencies on your machine will vary; note that load tests fire <code>GET /api/rooms</code> only, Gate 5’s <code>3.7 ms</code> / <code>0.8 ms</code> p99 reflects warm-cache loopback best-case latency rather than internet production RTT, and Run 2’s 2-node <code>N+1</code> holds only while Redis stays alive and warm):</p>
+<p>Real output from running the reference solution on the test machine (macOS arm64, Node v26.8.1, Redis 8.2.2, single run — latencies on your machine will vary; note that load tests fire <code>GET /api/rooms</code> only, Gate 5’s <code>3.7 ms</code> / <code>0.8 ms</code> p99 reflects warm-cache loopback best-case latency rather than internet production RTT, and Run 2’s 2-node <code>N+1</code> holds only while Redis stays alive and warm):</p>
 <pre><code class="language-bash">node chay/vhl-2-5-lab/02-loi-giai-chuong-2-chuan.mjs</code></pre>
 <div class="out">=== LAB 2 — LOI GIAI THAM KHAO (DA SUA DU 5 CONG CHUONG 2) ===
 May do: darwin arm64, Node v26.8.1, Redis 8.2.2
@@ -6264,7 +6264,7 @@ main().catch((e) =&gt; {
   process.exit(1);
 });</code></pre>
 
-<p>Chạy nguyên văn bản khởi đầu (đo trên máy soạn: macOS arm64, Node v26.8.1, Redis 8.2.2, một lần chạy — độ trễ và số timeout trên máy bạn sẽ chênh nhẹ):</p>
+<p>Chạy nguyên văn bản khởi đầu (đo trên máy thử: macOS arm64, Node v26.8.1, Redis 8.2.2, một lần chạy — độ trễ và số timeout trên máy bạn sẽ chênh nhẹ):</p>
 <pre><code class="language-bash">node chay/vhl-2-5-lab/01-khoi-dau-chuong-2-hong.mjs</code></pre>
 <div class="out">=== LAB 2 — MA KHOI DAU (BAN CHUA SUA, CO 5 LO HONG CHUONG 2) ===
 May do: darwin arm64, Node v26.8.1, Redis 8.2.2
@@ -7048,7 +7048,7 @@ main().catch((e) =&gt; {
   process.exit(1);
 });</code></pre>
 
-<p>Output chạy thật của bản lời giải tham khảo trên máy soạn (macOS arm64, Node v26.8.1, Redis 8.2.2, một lần chạy — độ trễ trên máy bạn sẽ khác; lưu ý tải thử chỉ bắn <code>GET /api/rooms</code>, <code>p99 = 3,7 ms / 0,8 ms</code> ở Cổng 5 là độ trễ điều kiện đẹp nhất trên loopback với cache nóng chứ không phải độ trễ mạng Internet thật, và <code>N+1</code> 2 node ở Lượt 2 chỉ đúng khi Redis vẫn sống và nóng):</p>
+<p>Output chạy thật của bản lời giải tham khảo trên máy thử (macOS arm64, Node v26.8.1, Redis 8.2.2, một lần chạy — độ trễ trên máy bạn sẽ khác; lưu ý tải thử chỉ bắn <code>GET /api/rooms</code>, <code>p99 = 3,7 ms / 0,8 ms</code> ở Cổng 5 là độ trễ điều kiện đẹp nhất trên loopback với cache nóng chứ không phải độ trễ mạng Internet thật, và <code>N+1</code> 2 node ở Lượt 2 chỉ đúng khi Redis vẫn sống và nóng):</p>
 <pre><code class="language-bash">node chay/vhl-2-5-lab/02-loi-giai-chuong-2-chuan.mjs</code></pre>
 <div class="out">=== LAB 2 — LOI GIAI THAM KHAO (DA SUA DU 5 CONG CHUONG 2) ===
 May do: darwin arm64, Node v26.8.1, Redis 8.2.2
@@ -7601,28 +7601,28 @@ De tai: LabFlow (FPTU Lab Booking &amp; Equipment Lending)
             "explanation": "EN: Lesson 2.1 Demo 4 (Server A, 3 slots) and Lesson 2.2 Demo 1 (Server B, 6 slots) demonstrated why forecast error is sharply asymmetric: over-forecasting wastes money linearly, whereas under-forecasting pushes a server past its Breaking Point (Cliff) where queuing delay grows proportional to rho / (1 - rho) — with rho being server utilization from 0 to 1, so latency explodes as rho approaches 1. On Server B (6 slots, ~214 req/s ceiling), crossing the Cliff at 215–250 req/s made goodput collapse backwards (179.3 -> 68.0 OK/s). Separately, on Server A (3 slots, ~120 req/s) hit by a 200 req/s surge without protection, piled-up queues kept recovery p99 stuck at 211 ms even after traffic dropped; turning on early 503 load shedding on that same $24 Server A protected served users (p99 68 ms, 0 timeouts, instant 28 ms recovery). Choosing the conservative Knee rating for Server B (150 req/s = 70% of ~214 req/s) preserves safety margin before the cliff, and pairing clusters with early 503 shedding handles surprise spikes gracefully. Option C is the most tempting mistake: on Server B, 185 req/s sits right at the edge of the SLO ceiling, leaving almost zero room for microbursts, deploys, or slight latency drift before plunging off the 215 req/s cliff.|||VI: Demo 4 Bài 2.1 (máy A, 3 khe) và Demo 1 Bài 2.2 (máy B, 6 khe) chứng minh sai số dự báo mang tính bất đối xứng gắt: dự báo thừa chỉ tốn tiền tuyến tính, còn dự báo thiếu đẩy máy qua Điểm gãy (Cliff) nơi thời gian chờ hàng đợi phình theo rho / (1 - rho) — trong đó rho là mức bận của máy (từ 0 đến 1), nên khi rho tiến sát 1 thì độ trễ tăng vọt. Trên máy B (6 khe, trần ~214 req/s), vượt Điểm gãy ở mức 215–250 req/s làm thông lượng thành công tụt ngược (179,3 -> 68,0 OK/s). Riêng trên máy A (3 khe, ~120 req/s) khi gặp đỉnh 200 req/s mà không có lưới bảo vệ, hàng đợi tồn đọng kéo p99 pha hồi phục kẹt tới 211 ms dù tải đã hạ; còn bật bỏ tải sớm 503 trên đúng máy A $24 đó giúp giữ mượt cho đa số người dùng (p99 68 ms, 0 timeout, hồi ngay về 28 ms). Chốt định mức bảo thủ cho máy B ở mốc Đầu gối (150 req/s = 70% trần ~214 req/s) chừa biên an toàn trước vách đá, kết hợp bỏ tải sớm 503 giúp đỡ các cú sốc vượt dự báo. Phương án C là bẫy hấp dẫn nhất: trên máy B, bậc 185 req/s đứng sát mép trần SLO, gần như không còn biên cho microburst, deploy hay biến động nhỏ trước khi rơi thẳng xuống vách đá 215 req/s."
           },
           {
-            "question": "On a LabFlow server (12-slot pool) under FLAT open-loop traffic (lambda = 110 req/s), database latency W_db climbs from 20 ms to 160 ms:\n- Under open-loop load, required slots rise to 17.6 (> 12), queue spikes to L_peak = 64 with 45 timeouts and p99 = 629.8 ms.\n- Running ab -k -n 240 -c 16 against that SAME 160 ms server reports failed = 0, ok_rps = 70.7/s, W_avg = 226.5 ms, p99 = 326 ms.\n- Separately, under 225 req/s peak (each node ~95 req/s ceiling), losing 1 node in a 3-node (N) cluster crashes SLI to 68.8% (p99 = 346.4 ms), whereas a 4-node (N+1) cluster keeps 100.0% SLI (p99 = 60.8 ms).\nWhich diagnosis and cluster-sizing rule is CORRECT?|||Trên máy chủ LabFlow (pool 12 khe) dưới tải mô hình mở ĐỨNG YÊN (lambda = 110 req/s), độ trễ CSDL W_db tăng từ 20 ms lên 160 ms:\n- Dưới tải mở, số khe cần tăng lên 17,6 (> 12), hàng đợi vọt L_dinh = 64 kèm 45 timeout và p99 = 629,8 ms.\n- Chạy ab -k -n 240 -c 16 vào ĐÚNG máy chủ 160 ms đó lại báo failed = 0, ok_rps = 70,7/s, W_tb = 226,5 ms, p99 = 326 ms.\n- Riêng ở tải đỉnh 225 req/s (trần mỗi node ~95 req/s), mất 1 máy trên cụm 3 node (N) làm SLI rớt còn 68,8% (p99 = 346,4 ms), còn cụm 4 node (N+1) giữ 100,0% SLI (p99 = 60,8 ms).\nChẩn đoán và quy tắc cỡ hoá cụm nào ĐÚNG?",
+            "question": "A pool has twelve slots. Each request holds one database connection for an average of 160 ms at 110 requests/s. A closed test with sixteen clients reports no failures at 70.7 requests/s. At peak, three nodes miss the target after one fails, while four pass. Which diagnosis and sizing rule fit?|||Nhóm kết nối có 12 chỗ. Mỗi lượt giữ một kết nối trung bình 160 ms ở mức 110 lượt/giây. Phép thử đóng với 16 bên gọi báo không lỗi ở 70,7 lượt/giây. Lúc đỉnh, cụm ba máy trượt mục tiêu khi mất một máy, cụm bốn máy vẫn đạt. Chẩn đoán và quy tắc chọn cỡ nào phù hợp?",
             "options": [
-              "Slow DB grows slots via Little's Law (L = lambda x W_avg), ab -c 16 hit Coordinated Omission (throttling to 70.7/s), and clusters need N+1 plus checking PG max_connections - 3.|||CSDL chậm nhân khe bận theo Định luật Little (L = lambda x W_avg), ab -c 16 dính Coordinated Omission (tự hãm 70,7/s), và cụm cần N+1 kèm kiểm trần PG max_connections - 3.",
-              "ab's failed = 0 proves the 12-slot pool handles 160 ms DB latency; plug p99 into Little's Law (L = lambda x p99) to size pools and keep N = 3 since normal utilization is 79%.|||Kết quả failed = 0 của ab chứng tỏ pool 12 khe chịu tốt DB 160 ms; hãy lắp p99 vào Little (L = lambda x p99) để cỡ pool và giữ N = 3 vì mức dùng thường mới 79%.",
-              "Raising ab concurrency to -c 32 eliminates Coordinated Omission permanently, and 2 AZs (2N) cut redundancy overhead in half compared to 3 AZs (+50%) while surviving an AZ loss.|||Tăng đồng thời của ab lên -c 32 sẽ bỏ hẳn Coordinated Omission, và chạy 2 AZ (2N) giảm một nửa chi phí dự phòng so với 3 AZ (+50%) mà vẫn chịu được mất cả 1 AZ.",
-              "Little's Law only applies when arrival rate lambda rises; with lambda flat at 110 req/s, timeouts come from OS keep-alive limits so raising ulimit -n stops cascading failure.|||Định luật Little chỉ áp dụng khi lưu lượng lambda tăng; với lambda phẳng 110 req/s, timeout do trần keep-alive HĐH nên chỉ cần nâng ulimit -n là chặn chết dây chuyền."
+              "Use mean latency in Little's law, allow for the closed driver's self-throttling and size for N+1 within the database connection limit.|||Dùng độ trễ trung bình trong định luật Little, tính việc máy gửi tải đóng tự hãm và chọn N+1 trong giới hạn kết nối cơ sở dữ liệu.",
+              "The closed test proves twelve slots suffice. Size the pool using p99 and keep three nodes for normal traffic.|||Phép thử đóng chứng minh 12 chỗ là đủ. Tính cỡ nhóm theo p99 và giữ ba máy cho tải bình thường.",
+              "Doubling client concurrency removes coordinated omission. Three nodes then suffice at peak.|||Tăng gấp đôi số bên gọi sẽ hết bỏ sót lượt. Khi ấy ba máy đủ chịu đỉnh.",
+              "Little's law applies only when arrivals increase. At a steady rate, raising the socket limit will resolve the timeouts.|||Định luật Little chỉ áp dụng khi lượt tới tăng. Khi tốc độ đều, tăng giới hạn socket sẽ hết lỗi chờ."
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: Lesson 2.2 Demos 2–4 established three foundational mechanics: (1) Under Little's Law (L = lambda x W_avg, strictly using average latency W_avg — never p99), raising W_db from 20 ms to 160 ms under flat 110 req/s jumps required slots from 2.2 to 17.6 (> 12), overflowing the queue; (2) ApacheBench (ab -c 16) is a closed-loop generator capped at 16 in-flight connections, so it automatically throttled arrival rate down to 70.7 req/s (70.7 x 0.226s = 16.00) and masked the blowup with failed = 0 — the classic Coordinated Omission trap (raising -c to 32 still stays closed-loop); (3) Losing 1 node in an N=3 cluster pushed the remaining 2 nodes to 118% (cascading failure, SLI 68.8%), whereas N+1=4 held 79% and 100.0% SLI (across 3 AZs, surviving 1 lost AZ costs +50% overhead vs. +100% for 2-AZ 2N — Option C inverted this!); always reserve 3 connections for PostgreSQL's superuser_reserved_connections before adding nodes. Option B is the classic trap of trusting closed-loop load tests and misusing p99 in Little's Law.|||VI: Demo 2–4 Bài 2.2 chốt ba cơ chế nền tảng: (1) Theo Định luật Little (L = lambda x W_avg, bắt buộc dùng độ trễ trung bình W_avg — không dùng p99), tăng W_db từ 20 ms lên 160 ms dưới tải đứng yên 110 req/s đẩy số khe cần từ 2,2 lên 17,6 (> 12) làm tràn bể kết nối; (2) ApacheBench (ab -c 16) là máy phát mô hình đóng giữ tối đa 16 kết nối nên tự hãm tốc độ gửi xuống 70,7 req/s (70,7 x 0,226s = 16,00) rồi che giấu sự cố bằng failed = 0 — bẫy Coordinated Omission kinh điển (tăng -c lên 32 vẫn là mô hình đóng); (3) Mất 1 máy trên cụm N=3 đẩy 2 máy còn lại lên 118% (chết dây chuyền, SLI 68,8%), còn N+1=4 giữ 79% và 100,0% SLI (trên 3 AZ, chịu mất 1 AZ tốn +50% máy thay vì +100% của 2 AZ kiểu 2N — Phương án C đảo ngược tỷ lệ này!); luôn trừ 3 kết nối superuser_reserved_connections của PostgreSQL trước khi thêm node. Phương án B là bẫy phổ biến khi tin kết quả test mô hình đóng và lắp sai p99 vào công thức Little."
+            "explanation": "At 110 requests/s, 0.16 seconds of database work needs 17.6 slots on average. The closed driver slowed down, and the four-node test survived one loss. B substitutes p99 for the mean. C still uses a closed driver and contradicts the peak test. D overlooks the longer service time.|||Với 110 lượt/giây, mỗi lượt dùng CSDL 0,16 giây thì cần trung bình 17,6 chỗ. Máy gửi tải đóng tự hãm, cụm bốn máy chịu được mất một máy. B thay trung bình bằng p99. C vẫn dùng mô hình đóng và trái với phép thử đỉnh. D bỏ qua thời gian xử lý tăng."
           },
           {
-            "question": "LabFlow's I/O-bound Express cluster (2–5 nodes) hits a surge from 80 to 250 req/s:\n- Policy A (CPU >= 70%) sees simulated CPU peak at just 29.8%, triggers 0 scale-outs, queues 188 requests, and collapses to 24.6% SLI (1,015 timeouts).\n- Policy B (inFlight/node >= 3.2 or p99 > 90 ms) scales 2 -> 4 -> 5 nodes (SLI 100.0%, steady p99 = 42.9 ms).\n- In warm-up & stability tests, cold boot drops SLI to 56.6% (451 timeouts) vs. 100.0% for warm pool, and tight thresholds (out >= 75 / in <= 60, cooldown 0) cause 12 scale flips in 16 minutes.\nWhich autoscaling configuration fixes ALL THREE issues?|||Cụm Express nặng I/O của LabFlow (2–5 node) gặp đợt tăng tải từ 80 lên 250 req/s:\n- Chính sách A (CPU >= 70%) chỉ thấy CPU mô phỏng đạt đỉnh 29,8%, không scale lần nào (0 lần), dồn hàng đợi 188 request và sập còn 24,6% SLI (1.015 timeout).\n- Chính sách B (inFlight/node >= 3,2 hoặc p99 > 90 ms) co giãn 2 -> 4 -> 5 node (SLI 100,0%, p99 ổn định = 42,9 ms).\n- Ở bài đo khởi động & ổn định, cold boot kéo SLI xuống 56,6% (451 timeout) so với 100,0% của warm pool, còn ngưỡng sát nhau (tăng >= 75 / giảm <= 60, cooldown 0) gây 12 lần bật–tắt trong 16 phút.\nCấu hình tự co giãn nào giải quyết CẢ BA vấn đề?",
+            "question": "A service waiting on I/O never reaches its 70% CPU scaling trigger. A trial using in-flight requests and p99 meets its target. Cold starts cause timeouts, and close thresholds with no cooldown cause repeated scaling. Which policy addresses all three?|||Dịch vụ chờ I/O không bao giờ đạt ngưỡng CPU 70% để tăng máy. Phép thử dựa trên lượt đang xử lý và p99 đạt mục tiêu. Khởi động lạnh gây hết hạn, ngưỡng tăng giảm sát nhau và không có thời gian nghỉ khiến máy bật tắt liên tục. Chính sách nào xử lý cả ba?",
             "options": [
-              "Lower CPU threshold from 70% to 25%, add RAM% >= 75% as an independent scale-out rule, and keep scale-in at <= 60 with 0 cooldown so idle containers terminate right away.|||Hạ ngưỡng CPU từ 70% xuống 25%, thêm luật scale-out độc lập theo RAM% >= 75%, và giữ ngưỡng giảm máy <= 60 kèm cooldown 0 để tắt ngay container rảnh sau mỗi nhịp giảm.",
-              "Scale on inFlight/node and p99 with 0 cooldown, and include booting instances' startup CPU spikes in the cluster average right away so autoscaling reacts faster to bursts.|||Co giãn theo inFlight/node và p99 với cooldown 0, đồng thời tính ngay gai CPU lúc khởi động của máy mới vào trung bình cả cụm để bộ điều khiển phản ứng nhanh hơn.",
-              "Scale on inFlight/node and p99 (never RAM% alone), cut warm-up via warm pools + /ready + warmup exclusion, and enforce Hysteresis (out >= 75 / in <= 45) + scale-in Cooldown.|||Co giãn theo inFlight/node và p99 (không scale riêng theo RAM%), rút warm-up bằng warm pool + /ready + loại trừ warmup, và áp Hysteresis (>= 75 / <= 45) + Cooldown giảm.",
-              "Keep CPU >= 70% on Express, auto-add PostgreSQL read replicas whenever Express queues grow, and switch app scaling to RAM% whenever database query latency climbs sharply.|||Giữ nguyên CPU >= 70% ở tầng Express, tự động thêm bản sao đọc PostgreSQL mỗi khi hàng đợi Express tăng, và đổi co giãn tầng app sang RAM% khi độ trễ truy vấn CSDL tăng."
+              "Use 25% CPU and 75% RAM as independent triggers. Scale down immediately at 60%.|||Tăng máy riêng theo CPU 25% hoặc RAM 75%. Giảm ngay khi tải về 60%.",
+              "Use in-flight work and p99 but count boot spikes and scale down with no cooldown.|||Dùng lượt đang xử lý và p99 nhưng tính cả đỉnh lúc khởi động, giảm máy ngay.",
+              "Scale on in-flight work and p99. Keep a warm pool and separate the thresholds with a cooldown.|||Co giãn theo lượt đang xử lý và p99. Giữ máy ấm, tách ngưỡng và trì hoãn hạ máy.",
+              "Keep the CPU trigger, add read replicas when queues grow and scale on RAM during slow queries.|||Giữ ngưỡng CPU, thêm bản sao đọc khi hàng dài rồi tăng máy theo RAM nếu truy vấn chậm."
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: Lesson 2.3 Demos 1 & 2 showed why I/O-bound Node.js services break default CPU autoscaling: in-flight requests and DB pool slots stay occupied while waiting on I/O, even as CPU sits under 30%, so scaling must watch in-flight requests/queue depth and p99 latency (and NEVER scale out independently on RAM%, because a memory leak just spawns more leaking clones without fixing the leak). Shrinking warm-up latency (slim images, warm pools, gating traffic behind /ready, and excluding booting instances during instance warmup so their 100% boot CPU doesn't trigger phantom extra scale-outs) eliminates the 451-timeout cold-boot gap. Finally, asymmetric \"scale out fast, scale in slow\" with Hysteresis (out >= 75 / in <= 45) + scale-in Cooldown (3 min) cut 12 flapping events down to 1. Option A is the most tempting trap: lowering CPU% to 25% still mis-triggers on garbage collection/noise while RAM% scaling amplifies memory leaks and 0 cooldown keeps flapping alive.|||VI: Demo 1 & 2 Bài 2.3 chứng minh vì sao dịch vụ Node.js nặng I/O vô hiệu hoá autoscale theo CPU mặc định: các khe xử lý bận chờ I/O CSDL/mạng trong khi CPU chỉ dưới 30%, nên phải co giãn theo request đang xử lý (in-flight/hàng đợi) và độ trễ p99 (tuyệt đối KHÔNG scale-out độc lập theo RAM%, vì rò rỉ bộ nhớ sẽ chỉ nhân bản thêm các container bị rò). Rút thời gian sẵn sàng (ảnh gọn, warm pool, chỉ xả tải sau khi /ready xanh, và loại trừ máy đang khởi động trong cửa sổ warmup để gai CPU 100% lúc boot không kích thêm lượt scale oan) xoá khoảng trống 451 timeout của cold boot. Cuối cùng, nguyên tắc \"tăng nhanh, giảm chậm\" bằng Hysteresis (tăng >= 75 / giảm <= 45) + Cooldown giảm máy (3 phút) cắt 12 lần dao động xuống còn 1 lần. Phương án A rất dễ bị chọn: hạ CPU xuống 25% vẫn dễ kích nhầm theo GC/nhiễu, scale theo RAM% khuếch đại memory leak, còn cooldown 0 giữ nguyên bệnh flapping."
+            "explanation": "The service spends time waiting on I/O, so in-flight work and latency reveal pressure that CPU misses. A keeps immediate scale-down and adds an independent memory trigger. B still reacts to startup spikes and has no cooldown. D keeps the ineffective CPU rule and assumes extra read replicas solve every bottleneck.|||Dịch vụ dành thời gian chờ I/O nên số lượt đang xử lý và độ trễ cho thấy áp lực mà CPU bỏ sót. A vẫn giảm máy ngay và thêm ngưỡng RAM riêng. B phản ứng theo đỉnh khởi động và không có khoảng nghỉ. D giữ luật CPU kém hiệu quả và cho rằng thêm bản sao đọc giải quyết được mọi điểm nghẽn."
           },
           {
             "question": "Before LabFlow's 08:00:00 registration opening (traffic jumps 9x from 40 to 360 req/s in seconds):\n- PostgreSQL has max_connections = 100 (3 superuser reserved, 12 admin/jobs, direct app pool = 12/node); app nodes cost $0.08/h ($1.92/24h) and the 24h incident spend cap is 25% of $450/month ($112.50 -> 58 nodes).\n- At 08:00:00 (360 req/s): reactive autoscaling (2 -> 5 nodes, 2s warm-up) crashes to 24.0% SLI in the first 2 seconds (804 timeouts); pre-scaling 5 nodes with a COLD Redis cache hits 100% availability yet STILL breaches the p99 <= 100 ms SLO (p99 = 161.5 ms, 25 Redis MISS); pre-scaling 5 nodes + pre-warming Redis holds 100.0% SLI (p99 = 41.4 ms, 0 MISS).\nWhat maxInstances cap and event-day rollout plan are CORRECT?|||Trước giờ G mở đăng ký 08:00:00 của LabFlow (lưu lượng nhảy 9x từ 40 lên 360 req/s chỉ trong vài giây):\n- PostgreSQL có max_connections = 100 (3 superuser, 12 admin/jobs, pool nối thẳng = 12/node); máy app giá $0,08/giờ ($1,92/24h) và trần chi sự cố 24h là 25% của $450/tháng ($112,50 -> 58 node).\n- Lúc 08:00:00 (360 req/s): tự co giãn phản ứng (2 -> 5 node, warm-up 2s) sập còn 24,0% SLI trong 2 giây đầu (804 timeout); tăng trước 5 node nhưng cache Redis LẠNH đạt 100% availability nhưng VẪN vỡ SLO p99 <= 100 ms (p99 = 161,5 ms, 25 Redis MISS); tăng trước 5 node + làm nóng Redis giữ 100,0% SLI (p99 = 41,4 ms, 0 MISS).\nTrần maxInstances và kế hoạch giờ G nào ĐÚNG?",
@@ -7637,40 +7637,40 @@ De tai: LabFlow (FPTU Lab Booking &amp; Equipment Lending)
             "explanation": "EN: Lesson 2.3 Demos 3 & 4 nailed both safety fuses and step-jump launches: (1) Usable PostgreSQL connections = 100 - 3 - 12 = 85, so direct Prisma pools of 12/node cap safeMax at min(floor(85/12)=7, 58) = 7 nodes (84/85 connections); uncapped EDoS or retry bugs (43 nodes = 516 connections) exhaust PostgreSQL connections (rejecting new clients with \"too many clients already\") and burn 6x cash; scaling past 7 nodes requires PgBouncer transaction pooling (adding ?pgbouncer=true on DATABASE_URL when PgBouncer is older than 1.21 or has not enabled max_prepared_statements > 0, plus DIRECT_URL for prisma migrate); (2) Because traffic jumps 9x faster than warm-up time (T_ramp < T_warmup), reactive scaling collapses to 24.0% SLI and Predictive Scaling fits recurring cycles rather than a one-off opening; Scheduled Pre-scaling + Redis pre-warming before T=0 eliminates both the 804 timeouts and the 25 cold-cache misses (p99 161.5 -> 41.4 ms), and scheduling scale-down at T+60m prevents paying 2.5x baseline compute all month (2 -> 5 nodes). Option A is the classic double trap: using the looser 58-node budget fuse causes node 8 (96 connections) to encroach on the 12 admin/jobs slots, and starting at node 9 (108 connections > 97 non-superuser slots) PostgreSQL rejects new connections (\"too many clients already\"), while leaving min=5 all month quietly inflates the bill 2.5x.|||VI: Demo 3 & 4 Bài 2.3 chốt cả cầu chì kép lẫn kịch bản mở cổng nhảy bậc: (1) Kết nối PostgreSQL khả dụng = 100 - 3 - 12 = 85, nên pool Prisma nối thẳng 12/node khoá safeMax = min(floor(85/12)=7, 58) = 7 node (84/85 kết nối); không có trần thì bot EDoS hay bug retry (43 node = 516 kết nối) làm cạn kết nối PostgreSQL (từ chối kết nối mới với lỗi \"too many clients already\") và cháy tiền gấp 6x; muốn vượt 7 node phải qua PgBouncer transaction pooling (thêm ?pgbouncer=true trên DATABASE_URL khi PgBouncer cũ hơn 1.21 hoặc chưa bật max_prepared_statements > 0, và tách DIRECT_URL cho prisma migrate); (2) Vì tải nhảy 9x nhanh hơn thời gian khởi động (T_tang_tai < T_khoi_dong), co giãn phản ứng sập còn 24,0% SLI còn Predictive Scaling chỉ hợp sóng lặp theo chu kỳ chứ không hợp đợt mở cổng đơn lẻ; Tăng trước theo lịch + làm nóng Redis trước T=0 xoá cả 804 timeout lẫn 25 lượt hụt cache lạnh (p99 161,5 -> 41,4 ms), và đặt lịch hạ máy ở T+60m tránh trả gấp 2,5x tiền máy suốt tháng (2 -> 5 node). Phương án A là bẫy kép: lấy trần ngân sách 58 node sẽ làm node thứ 8 (96 kết nối) lấn vào phần 12 khe admin/jobs, và từ node thứ 9 (108 kết nối > 97 khe không phải superuser) kết nối mới bị PostgreSQL từ chối (\"too many clients already\"), còn quên hạ min=5 làm đội chi phí nền 2,5x cả tháng."
           },
           {
-            "question": "LabFlow's monthly FinOps review uncovers two contrasting patterns:\n- An invoice audit finds 5 hidden items (Read Replica, API/Media Egress & Cross-AZ, DEBUG + /health logs, orphaned disks/snapshots, 24/7 Staging) totaling $610.13 (51.8%) of a $1,177.13 illustrative bill. Real node:zlib tests shrink the 40-room JSON payload from 11.40 KB to 0.56 KB (-95.1% gzip), and moving media to zero-egress R2 saves $85.50/month.\n- Across 6 months: in T03, MAU grows 18k -> 26k (+44.4%), bill rises +41.2% ($530.01 -> $748.57), yet $/1k MAU DROPS -2.2% ($29.45 -> $28.79). In T05, MAU grows just +2.9% (34k -> 35k), bill rises +20.5% ($928.89 -> $1,119.23), and $/1k MAU JUMPS +17.0% ($27.32 -> $31.98; $/1k Bookings +53.8%).\nWhich diagnosis and cleanup plan is CORRECT?|||Báo cáo FinOps hằng tháng của LabFlow cho thấy hai diễn biến trái ngược:\n- Kiểm toán hoá đơn phát hiện 5 khoản ẩn (Read Replica, API/Media Egress & Cross-AZ, log DEBUG + /health, đĩa/snapshot mồ côi, Staging chạy 24/7) chiếm $610,13 (51,8%) trên tổng hoá đơn minh hoạ $1.177,13. Đo thật bằng node:zlib nén payload JSON 40 phòng từ 11,40 KB xuống 0,56 KB (-95,1% gzip), và chuyển media sang R2 miễn phí egress tiết kiệm $85,50/tháng.\n- Qua 6 tháng: ở T03, MAU tăng 18k -> 26k (+44,4%), tổng hoá đơn tăng +41,2% ($530,01 -> $748,57), nhưng $/1k MAU lại GIẢM -2,2% ($29,45 -> $28,79). Ở T05, MAU chỉ tăng +2,9% (34k -> 35k), hoá đơn tăng +20,5% ($928,89 -> $1.119,23), nhưng $/1k MAU VỌT +17,0% ($27,32 -> $31,98; $/1k Đặt phòng tăng +53,8%).\nChẩn đoán và kế hoạch dọn dẹp nào ĐÚNG?",
+            "question": "In month T03, spending rose 41.2% and active users rose 44.4%. In T05, spending rose 20.5% and users rose 2.9%. The audit also found unused disks, verbose logs and inactive replication slots. What is the best next step?|||Tháng T03, chi phí tăng 41,2% và người dùng hoạt động tăng 44,4%. Tháng T05, chi phí tăng 20,5% còn người dùng tăng 2,9%. Kiểm toán còn thấy ổ đĩa bỏ trống, nhật ký quá chi tiết và khe nhân bản không hoạt động. Bước tiếp theo nên là gì?",
             "options": [
-              "T03 is healthy growth ($/1k MAU -2.2%) while T05 is cost drift (+17.0%); clean hidden waste first (verify slot owners before dropping inactive slots; plain VACUUM usually won't shrink OS files) BEFORE buying Reserved Plans.|||T03 là tăng trưởng khoẻ ($/1k MAU -2,2%) còn T05 là trôi chi phí (+17,0%); dọn khoản ẩn trước (xác nhận chủ slot trước khi xoá; VACUUM không FULL thường không co file về HĐH) TRƯỚC khi mua Reserved Plans.",
-              "T03 (+41.2% bill) is the real cost emergency because its bill jump is double T05's (+20.5%); remove the Read Replica and DB Standby right away and run plain VACUUM to return table disk space to the OS.|||T03 (hoá đơn +41,2%) mới là tình huống khẩn cấp vì tốc độ tăng hoá đơn gấp đôi T05 (+20,5%); hãy cắt ngay Read Replica cùng DB Standby và chạy VACUUM thường để trả dung lượng bảng về cho hệ điều hành.",
-              "Neither month signals a problem because total spend rose alongside MAU; enable API gzip only, keep Staging running 24/7 for developer speed, and auto-drop every PostgreSQL replication slot showing active = false.|||Không tháng nào đáng lo vì tổng chi phí đều tăng cùng MAU; chỉ cần bật gzip cho API, giữ Staging chạy 24/7 cho tiện dev, và tự động xoá mọi pg_replication_slots đang có trạng thái active = false.",
-              "T05 is still healthy because Gross Margin stayed strong at 73.4%; buy 3-year Reserved Instances for the 5-node pre-scaled fleet right away to discount compute before cleaning DEBUG logs or orphaned disks.|||T05 vẫn khoẻ vì biên lợi nhuận gộp còn cao ở mức 73,4%; hãy mua ngay gói cam kết Reserved 3 năm cho cả cụm 5 node đang pre-scale để giảm giá máy trước khi dọn log DEBUG hay ổ đĩa mồ côi."
+              "T03 shows healthy growth. T05 shows cost drift. Check ownership and remove waste before buying commitments.|||T03 tăng trưởng tốt, T05 trôi chi phí. Kiểm chủ sở hữu rồi dọn lãng phí trước khi mua gói cam kết.",
+              "Focus on T03 because its bill rose faster. Remove the standby and expect plain VACUUM to return disk space.|||Ưu tiên T03 vì hoá đơn tăng nhanh hơn. Bỏ máy dự phòng và dùng VACUUM thường để trả đĩa.",
+              "Both months are healthy. Enable gzip and remove every inactive replication slot automatically.|||Cả hai tháng đều tốt. Bật gzip rồi tự xoá mọi khe nhân bản đang nghỉ.",
+              "The margin makes T05 healthy. Commit to three years of peak capacity before cleaning up logs and disks.|||Biên lợi nhuận cho thấy T05 vẫn tốt. Mua máy theo đỉnh trong ba năm rồi mới dọn nhật ký và ổ đĩa."
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: Lesson 2.4 Demos 1 & 2 proved why reading total monthly invoices alone misleads operators: T03's +41.2% bill jump came from +44.4% MAU growth, so unit cost IMPROVED (-2.2% to $28.79/1k MAU); T05's smaller +20.5% bill jump hid serious cost drift (+17.0% $/1k MAU, +53.8% $/1k Bookings) while MAU barely grew +2.9%. Cleaning the hidden waste (gzip, R2 media, dropping DEBUG/health logs, scheduling Staging, reclaiming orphans — keeping the Read Replica at $0 savings; always confirming with the slot owner before dropping active = false pg_replication_slots since a temporarily disconnected standby/consumer also shows active = false, and knowing plain VACUUM marks space reusable and usually does not shrink OS files except empty trailing pages) saved about $441.19/month, plus $151.84 from scaling down pre-scaled app compute (avg 5 -> 2.4 nodes; always re-check headroom/N+1), for a combined $593.03 (-50.4%, $1,177.13 -> $584.10) without touching N+1, Standby, or PITR. Always optimize waste BEFORE locking into Reserved/Savings Plans (Option D locks in waste for years!). Option B is the classic total-bill trap that panics over healthy growth and assumes plain VACUUM reliably shrinks OS files.|||VI: Demo 1 & 2 Bài 2.4 chứng minh chỉ nhìn tổng hoá đơn tháng sẽ đọc ngược sự thật: hoá đơn T03 tăng +41,2% là nhờ MAU tăng +44,4% nên chi phí đơn vị TỐT LÊN (-2,2% còn $28,79/1k MAU); còn mức tăng nhỏ hơn +20,5% ở T05 lại che giấu trôi chi phí ngầm (+17,0% $/1k MAU, +53,8% $/1k Đặt phòng) khi MAU chỉ nhích +2,9%. Dọn các khoản ẩn (bật gzip, đưa media sang R2, bỏ log DEBUG//health, hẹn giờ Staging, thu hồi đĩa/snapshot mồ côi — riêng Read Replica giữ nguyên nên tiết kiệm $0; luôn xác nhận với chủ slot trước khi xoá pg_replication_slots active = false vì standby/consumer tạm mất mạng cũng hiện active = false, và nhớ VACUUM không FULL đánh dấu chỗ trống để tái sử dụng trong bảng nên thường không trả đĩa về HĐH, trừ trường hợp cắt được các trang rỗng ở cuối bảng) tiết kiệm khoảng $441,19, cộng hạ compute app $151,84 (pre-scale TB 5 -> 2,4 node; nhớ kiểm lại headroom/N+1), tổng cộng $593,03 (-50,4%, $1.177,13 -> $584,10) mà giữ nguyên N+1, Standby và PITR. Luôn dọn rác TRƯỚC khi mua Reserved/Savings Plans (Phương án D tự khoá chặt rác trong nhiều năm!). Phương án B là bẫy nhìn tổng hoá đơn kinh điển và kỳ vọng sai vào VACUUM thường."
+            "explanation": "The cost per active user fell in T03 and rose in T05. Investigate waste before committing to capacity. A checks ownership before removal. B mistakes total spending for unit cost and assumes ordinary VACUUM releases disk space. C may drop a slot still needed by an offline reader. D assumes a margin and commits before checking demand.|||Chi phí mỗi người hoạt động giảm ở T03 và tăng ở T05. Tìm lãng phí trước khi cam kết mua máy. A kiểm chủ sở hữu trước khi xoá. B nhầm tổng chi với chi phí đơn vị và cho rằng VACUUM thường sẽ trả đĩa. C có thể xoá khe vẫn cần cho bên đọc đang mất kết nối. D tự giả định biên lợi nhuận rồi mua trước khi kiểm nhu cầu."
           },
           {
-            "question": "On an $800/month budget (~$21/day baseline), a Day 18 deploy bug spikes daily spend 2.9x to $62.73/day, and 26.7% ($227.80/mo) of resources lack the 4 FinOps tags (service, env, owner, tier). Meanwhile, two cost-cut proposals are tested on a real node:http + Redis cluster at 160 req/s:\n- Proposal B cuts to 1 node (dropping N+1, no Redis, no gzip, DEBUG logs): bill drops $372.66 -> $200.04, but SLI crashes to 11.7% (452 timeouts) and real cost jumps $2.25 -> $10.29 per 1M OK requests.\n- Proposal C keeps 2 nodes (N+1) + Redis ($45) + gzip + trimmed sampled logs: SLI stays 100.0% (p99 = 4.3 ms), bill drops -54.3% to $170.43, and real cost drops to $1.03 per 1M OK requests.\nWhich FinOps alerting and cost-cutting strategy is CORRECT?|||Trên ngân sách $800/tháng (nền ~$21/ngày), một lỗi deploy Ngày 18 đẩy chi tiêu ngày tăng 2,9x lên $62,73/ngày, đồng thời 26,7% ($227,80/tháng) tài nguyên thiếu 4 nhãn FinOps (service, env, owner, tier). Song song, hai đề xuất cắt chi phí được chạy đo thật trên cụm node:http + Redis ở 160 req/s:\n- Đề xuất B rút xuống 1 node (bỏ N+1, không Redis, không gzip, log DEBUG): hoá đơn giảm $372,66 -> $200,04, nhưng SLI sập còn 11,7% (452 timeout) và chi phí thực tăng vọt $2,25 -> $10,29 trên mỗi 1M request OK.\n- Đề xuất C giữ 2 node (N+1) + Redis ($45) + gzip + log gọn lấy mẫu: SLI giữ 100,0% (p99 = 4,3 ms), hoá đơn giảm -54,3% còn $170,43, và chi phí thực giảm còn $1,03 trên mỗi 1M request OK.\nChiến lược cảnh báo FinOps và cắt chi phí nào ĐÚNG?",
+            "question": "A deployment pushes daily spend from about $21 to $62.73. A quarter of resources lack ownership tags and billing data arrives late. Under the same load, proposal B cuts redundancy and achieves 11.7% SLI. Proposal C keeps Redis and redundancy, achieves 100% and costs less per successful request. Which plan should the team choose?|||Một lần phát hành đẩy chi tiêu mỗi ngày từ khoảng 21 lên 62,73 đô la. Một phần tư tài nguyên thiếu nhãn chủ sở hữu, dữ liệu hoá đơn tới trễ. Cùng mức tải, phương án B bỏ dự phòng và đạt SLI 11,7%. Phương án C giữ Redis và dự phòng, đạt 100% và rẻ hơn trên mỗi lượt thành công. Đội nên chọn cách nào?",
             "options": [
-              "Rely solely on a static 80% monthly budget alert (avoiding early-month noise) without CI/CD tag checks, and pick Proposal B to cut compute from $175.20 to $58.40 until next semester's peak arrives.|||Chỉ dùng cảnh báo ngân sách tĩnh 80% tháng (tránh nhiễu đầu tháng) không cần ép nhãn CI/CD, và chọn Đề xuất B để cắt tiền máy từ $175,20 xuống $58,40 cho tới trước đợt cao điểm kỳ sau.",
-              "Page on-call whenever daily spend exceeds 1.75x the 7-day median with NO USD floor so even tiny $2 -> $4 dev bumps alert immediately, and turn off DB Standby + PITR backups first because they serve zero live traffic.|||Gọi người trực ngay khi chi ngày vượt 1,75x trung vị 7 ngày KHÔNG cần sàn USD để bắt cả gai nhỏ $2 -> $4 ở môi trường dev, và tắt trước DB Standby + sao lưu PITR vì chúng không phục vụ lưu lượng trực tiếp.",
-              "Rely on cloud Cost Explorer alone for sub-minute Denial-of-Wallet attack blocking, and apply Proposal C while deleting Redis to save another $45/month because 2 nodes with gzip alone keep p99 = 4.3 ms.|||Chỉ dựa vào cloud Cost Explorer để chặn tấn công đốt ví (Denial-of-Wallet) theo từng phút, và áp Đề xuất C nhưng xoá Redis để tiết kiệm thêm $45/tháng vì riêng 2 node bật gzip đã đủ giữ p99 = 4,3 ms.",
-              "Enforce 4 CI/CD tags, pair Daily Anomaly (>= 1.75x median AND >= $20/day, saving 4 days / $154.02, + app caps for billing lag) with Forecast > 115%, and ship Green-Zone Proposal C keeping N+1, Standby, and PITR.|||Ép 4 nhãn CI/CD, ghép cảnh báo bất thường ngày (>= 1,75x trung vị VÀ >= $20/ngày — sớm 4 ngày / cứu $154,02 — cộng chốt trong app bù độ trễ cloud) kèm dự báo > 115%, và áp Vùng Xanh Đề xuất C giữ N+1, Standby, PITR."
+              "Use a monthly threshold alone, leave tags optional and choose B for its lower compute bill.|||Chỉ dùng ngưỡng tháng, để nhãn tuỳ chọn và chọn B vì tiền máy thấp hơn.",
+              "Page on every increase over 1.75 times the median and cut standby and backup capacity first.|||Gọi người trực khi vượt 1,75 lần trung vị rồi cắt máy dự phòng và sao lưu trước.",
+              "Use the billing dashboard for immediate blocking and remove Redis from C to save more.|||Dùng bảng hoá đơn để chặn ngay rồi bỏ Redis khỏi phương án C để tiết kiệm thêm.",
+              "Require ownership tags, alert on daily anomalies and forecasts, cap spend in the app and choose C.|||Bắt buộc nhãn chủ sở hữu, cảnh báo theo bất thường và dự báo, đặt trần trong ứng dụng và chọn C."
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: Lesson 2.4 Demos 3 & 4 proved every piece of practical FinOps: (1) Enforcing 4 tags (service, env, owner, tier) at CI/CD stops 26.7% untagged/orphaned spend; (2) Static 80% alerts fired 4 days too late on Day 22 ($822.18), whereas Daily Anomaly (>= 1.75x 7-day median AND >= $20/day floor to silence tiny $2 -> $4 noise) caught Day 18 immediately ($668.16, saving 4 days / $154.02 — note that in this Day 18 scenario, the end-of-month forecast is only $843, still below the 115% = $920 threshold, so the Forecast alert has not fired yet); because cloud billing tools like Cost Explorer lag hours to ~24h, pair them with real-time app-level caps (like cuongthai.com's 2-tier daily AI spend cap & background jobs OFF by default); (3) Proposal B (dropping N+1 alongside Redis and gzip while leaving DEBUG logs on) looked cheaper on paper ($200.04) yet crashed SLI to 11.7% and more than quadrupled cost per 1M OK requests ($2.25 -> $10.29), while Green-Zone Proposal C cut the bill -54.3% ($170.43) AND lowered cost to $1.03/1M OK (just as Discord moved from 177 Cassandra nodes to 72 ScyllaDB nodes while cutting p99 latency — achieved by changing the database engine and adding Rust request coalescing, not by simply removing nodes — whereas GitLab Jan 2017 showed the catastrophic price of broken backups). Option B is a subtle trap: omitting the USD floor creates alert fatigue on trivial dev fluctuations, and cutting Standby/PITR violates the Red Zone (staying hidden in normal runs, yet causing long outages or data loss when the primary fails or data is deleted by mistake).|||VI: Demo 3 & 4 Bài 2.4 chứng minh đủ ba mảnh ghép FinOps thực chiến: (1) Ép đủ 4 nhãn (service, env, owner, tier) ngay trên CI/CD chặn 26,7% chi phí vô chủ/mồ côi; (2) Cảnh báo tĩnh 80% báo trễ 4 ngày tận Ngày 22 ($822,18), trong khi cảnh báo bất thường ngày (>= 1,75x trung vị 7 ngày VÀ sàn >= $20/ngày để chặn nhiễu $2 -> $4) bắt ngay Ngày 18 ($668,16, sớm 4 ngày / cứu $154,02 — lưu ý ở kịch bản Ngày 18 này, dự báo cuối tháng mới là $843, vẫn dưới ngưỡng 115% = $920 nên cảnh báo dự báo chưa kích); do dữ liệu hoá đơn cloud như Cost Explorer thường trễ nhiều giờ tới ~24h, phải ghép thêm chốt tự đo trong app (như trần tiền AI 2 mức và việc nền mặc định TẮT của cuongthai.com); (3) Đề xuất B (bỏ N+1 cùng Redis/gzip và để log DEBUG) trông rẻ trên giấy ($200,04) nhưng làm SLI sập còn 11,7% và đội giá thực gấp hơn 4 lần ($2,25 -> $10,29/1M OK), còn Vùng Xanh Đề xuất C vừa giảm hoá đơn -54,3% ($170,43) vừa kéo giá còn $1,03/1M OK (như Discord chuyển từ 177 nút Cassandra sang 72 nút ScyllaDB mà p99 giảm sâu — nhờ đổi cả hệ CSDL và thêm tầng Rust gom request trùng, chứ không phải chỉ cắt máy — còn GitLab 01/2017 chứng minh cái giá thảm khốc của sao lưu hỏng). Phương án B là bẫy tinh vi: bỏ sàn USD gây mệt mỏi cảnh báo từ biến động dev lặt vặt, còn tắt Standby/PITR vi phạm thẳng Vùng Đỏ (chạy bình thường không lộ, nhưng khi máy chính hỏng hoặc xoá nhầm thì ngừng lâu hoặc mất dữ liệu)."
+            "explanation": "C preserves redundancy and lowers cost per successful request. Tags identify owners and local limits cover billing delays. A waits for a monthly threshold and chooses the failing plan. B sacrifices recovery. C in the option list assumes real-time billing and removes a component of the tested plan.|||Phương án C giữ dự phòng và giảm chi phí mỗi lượt thành công. Nhãn giúp tìm chủ sở hữu, trần tại ứng dụng bù độ trễ hoá đơn. Đáp án A đợi ngưỡng tháng và chọn phương án trượt. B hy sinh khả năng phục hồi. Đáp án C giả định hoá đơn cập nhật tức thời rồi bỏ một thành phần đã được thử."
           },
           {
-            "question": "You audit a teammate's Chapter 2 Lab & Milestone 2 package for LabFlow (Plan = 219.7 req/s, Storm = 281.2 req/s, 10-second peak Write% = 53.7%):\n- (1) Gate 1 strips /healthz + 03:00 bots and outputs the 3-scenario band (175.8 / 219.7 / 281.2 req/s).\n- (2) Gate 2 sizes N = 4, N+1 = 5 nodes from Knee 85 req/s + 35% headroom (55.25/node), computes Little's Law using W_avg = 33.1 ms (L = 7.29), and survives losing 1 node at 220 req/s (SLI 100.0%, p99 = 40.5 ms).\n- (3) Gate 3 sets safeMax = min(7, 31) = 7 nodes, pre-scales 5 nodes + warms 5 Redis keys (0 MISS), and schedules scale-down to 2 nodes at T+60m.\n- (4) Gate 5 proves 2 app nodes + warm gzip Redis ($572.30/mo) pass a 220 req/s GET test even with 1 app node stopped (SLI 100.0%, p99 = 0.8 ms), so the teammate concludes: \"We only need 2 app nodes total for registration day and no further DB write test is needed.\"\nWhich audit verdict is ACCURATE?|||Bạn kiểm duyệt hồ sơ Lab Chương 2 & Mốc dự án 2 của một đồng đội cho LabFlow (Kế hoạch = 219,7 req/s, Bão = 281,2 req/s, tỉ trọng Write trong 10 giây đỉnh = 53,7%):\n- (1) Cổng 1 lọc /healthz + bot 03h và xuất đủ dải 3 kịch bản (175,8 / 219,7 / 281,2 req/s).\n- (2) Cổng 2 cỡ hoá N = 4, N+1 = 5 node từ Đầu gối 85 req/s + 35% headroom (55,25/node), tính Định luật Little bằng W_avg = 33,1 ms (L = 7,29), và sống sót khi mất 1 node ở 220 req/s (SLI 100,0%, p99 = 40,5 ms).\n- (3) Cổng 3 khoá safeMax = min(7, 31) = 7 node, pre-scale 5 node + làm nóng 5 khoá Redis (0 MISS), và đặt lịch hạ về 2 node ở T+60m.\n- (4) Cổng 5 chứng minh 2 node app + Redis gzip nóng ($572,30/tháng) vượt bài test GET 220 req/s ngay cả khi tắt 1/2 node app (SLI 100,0%, p99 = 0,8 ms), nên đồng đội kết luận: \"Ngày mở đăng ký chỉ cần tổng cộng 2 node app và không cần thử tải ghi CSDL nữa.\"\nNhận xét kiểm duyệt nào CHÍNH XÁC?",
+            "question": "A registration plan lists four findings. (1) Cleaned logs show a peak of 219.7 requests/s, with 53.7% writes. (2) The tested safe rate is 55.25 per node, so five nodes cover the peak with one spare. (3) A seven-node cap permits a storm rate of 281.2 with one spare. (4) A single surviving node handled 220 cached reads/s, so the team proposes two nodes and no write test. Which review is accurate?|||Kế hoạch đăng ký có bốn kết quả. (1) Nhật ký đã lọc cho đỉnh 219,7 lượt/giây, trong đó 53,7% là ghi. (2) Mỗi máy chịu an toàn 55,25 lượt/giây nên năm máy đủ cho đỉnh và một máy dự phòng. (3) Trần bảy máy đủ cho kịch bản bão 281,2 lượt/giây và một máy dự phòng. (4) Khi chỉ còn một máy, máy ấy phục vụ được 220 lượt đọc trúng đệm mỗi giây nên đội đề nghị dùng hai máy và bỏ thử tải ghi. Nhận xét nào đúng?",
             "options": [
-              "All four items are production-ready: Gate 5 already proved 1 surviving app node serves 220 req/s at p99 = 0.8 ms, so cutting the registration-day cluster from 5 to 2 nodes safely saves 60% of compute.|||Cả bốn mục đều sẵn sàng cho production: Cổng 5 đã chứng minh 1 node app còn sống phục vụ tốt 220 req/s với p99 = 0,8 ms, nên rút cụm ngày mở đăng ký từ 5 xuống 2 node giúp tiết kiệm 60% tiền máy an toàn.",
-              "Item (2) fails sizing math: 219.7 / 85 = 2.58 so N = 3 and N+1 = 4 nodes is strictly enough without adding 35% headroom, while Gate 5's 2-node conclusion holds because Redis buffers database writes too.|||Mục (2) tính sai cỡ cụm: 219,7 / 85 = 2,58 nên N = 3 và N+1 = 4 node là đã đủ chặt mà không cần cộng thêm 35% headroom, còn kết luận 2 node của Cổng 5 vẫn đúng vì Redis cũng đệm được lệnh ghi CSDL.",
-              "Items (1)–(3) pass, but (4) is flawed: Gate 5 only tested GET with Redis alive & warm (without cache 1 node ~107 req/s collapses at 220 req/s), AND the 53.7% peak Writes were never load-tested on PostgreSQL.|||Mục (1)–(3) đạt, nhưng (4) sai nặng: Cổng 5 chỉ test GET khi Redis còn sống & nóng (mất cache 1 node ~107 req/s sập ở 220 req/s), VÀ 53,7% lệnh Write lúc đỉnh chưa từng được thử tải trên PostgreSQL.",
-              "Item (3) fails safety: safeMax = 7 nodes leaves zero capacity for the Storm scenario (281.2 req/s), so maxInstances must be raised immediately to 31 without PgBouncer while Gate 5's 2-node sizing stands.|||Mục (3) không an toàn: safeMax = 7 node không đủ chỗ cho kịch bản Bão (281,2 req/s), nên phải nâng ngay maxInstances lên 31 mà chưa cần PgBouncer trong khi giữ nguyên kết luận 2 node của Cổng 5."
+              "Approve all four. A single surviving node served 220 requests/s, so two nodes suffice for registration.|||Duyệt cả bốn. Một máy còn lại phục vụ được 220 lượt/giây nên hai máy đủ cho ngày đăng ký.",
+              "Reject item 2. Three nodes cover the peak without headroom and Redis can absorb writes.|||Bác mục 2. Ba máy đủ chịu đỉnh mà không cần phần dư, Redis có thể đệm lệnh ghi.",
+              "Items 1–3 pass. Item 4 tests only cached reads. Test cache loss and peak writes before cutting capacity.|||Mục 1–3 đạt. Mục 4 chỉ thử đọc trúng đệm. Cần thử mất bộ đệm và tải ghi lúc đỉnh trước khi giảm máy.",
+              "Reject item 3. Seven nodes cannot cover the storm, so raise the cap to 31 without a pooler.|||Bác mục 3. Bảy máy không chịu được kịch bản bão nên tăng trần lên 31 mà không cần bộ gom kết nối."
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: Lesson 2.5 explicitly separated the scope of Gate 2 (5 nodes for uncached ~32 ms work: ceil(219.7 / 55.25) = 4, N+1 = 5; Storm ceil(281.2 / 55.25) = 6, N+1 = 7 = safeMax, so Option D is mathematically wrong!) from Gate 5 (2 nodes for cached GET /api/rooms serving warm gzipped buffers from Redis in ~1 ms). Concluding from Gate 5 that registration day only needs 2 nodes hides TWO fatal blind spots: (1) Gate 5's 1-node failover only survived because Redis stayed alive and warm — without cache, 1 app node (3 slots / 28 ms ≈ 107 req/s) collapses under 220 req/s, making Redis a Single Point of Failure unless Redis runs HA or app/DB capacity backs it up; (2) Gate 2, 3, and 5 only sent GET requests, whereas Gate 1 proved 53.7% of the 10-second opening peak is Writes (POST /api/bookings) hitting PostgreSQL directly, which must be load-tested separately. Option A is the classic \"over-extrapolating a best-case loopback cache benchmark to production\" trap.|||VI: Bài 2.5 tách rõ phạm vi của Cổng 2 (5 node cho tác vụ không cache ~32 ms: ceil(219,7 / 55,25) = 4, N+1 = 5; kịch bản Bão ceil(281,2 / 55,25) = 6, N+1 = 7 = vừa khớp safeMax, nên Phương án D sai ngay từ phép tính!) với Cổng 5 (2 node cho route đọc GET /api/rooms lấy sẵn buffer gzip nóng từ Redis trong ~1 ms). Suy diễn từ Cổng 5 rằng ngày mở đăng ký chỉ cần 2 node giấu hai điểm mù chết người: (1) Lượt failover 1 node ở Cổng 5 chỉ sống sót nhờ Redis đang sống và nóng — mất cache là 1 node app (3 khe / 28 ms ≈ 107 req/s) sập ngay ở 220 req/s, biến Redis thành điểm lỗi đơn nếu không chạy HA hoặc đủ năng lực app/DB dự phòng; (2) Cổng 2, 3 và 5 mới chỉ bắn GET, trong khi Cổng 1 chứng minh 53,7% đỉnh 10 giây là lệnh Write (POST /api/bookings) đánh thẳng xuống PostgreSQL, bắt buộc phải thử tải ghi riêng. Phương án A là cái bẫy kinh điển \"ngoại suy bài đo cache nóng điều kiện đẹp nhất trên loopback sang toàn bộ production\"."
+            "explanation": "The plan needs four working nodes for 219.7 requests/s and six for 281.2 at 55.25 per node. Adding a spare gives five and seven. C recognises that cached reads do not test writes or cache loss. A extrapolates from a single route, B ignores the safe rate and D miscalculates the cap.|||Ở mức 55,25 lượt/giây mỗi máy, cần bốn máy làm việc cho 219,7 lượt và sáu máy cho 281,2 lượt. Cộng một máy dự phòng thành năm và bảy. C nhận ra đọc trúng đệm chưa thử lệnh ghi hay mất bộ đệm. A suy rộng từ một đường, B bỏ qua tốc độ an toàn, D tính sai trần."
           }
         ]
       },

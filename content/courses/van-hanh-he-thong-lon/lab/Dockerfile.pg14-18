@@ -1,0 +1,9 @@
+FROM postgres:18
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends postgresql-14 \
+    && rm -rf /var/lib/apt/lists/*
+ENV OLD_BIN=/usr/lib/postgresql/14/bin NEW_BIN=/usr/lib/postgresql/18/bin
+COPY nang-cap-pg.sh /lab/nang-cap-pg.sh
+USER postgres
+WORKDIR /tmp
+ENTRYPOINT ["sh", "/lab/nang-cap-pg.sh"]

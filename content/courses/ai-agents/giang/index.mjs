@@ -23,6 +23,12 @@ import G03_4 from './agt-03-4.mjs';
 import G03_5 from './agt-03-5.mjs';
 import G03_6 from './agt-03-6.mjs';
 import G03_7 from './agt-03-7.mjs';
+import G04_1 from './agt-04-1.mjs';
+import G04_2 from './agt-04-2.mjs';
+import G04_3 from './agt-04-3.mjs';
+import G04_4 from './agt-04-4.mjs';
+import G04_5 from './agt-04-5.mjs';
+import G04_6 from './agt-04-6.mjs';
 
 export const GIANG = {
   'agt-0-1-vong-lap-agent': G00_1,
@@ -49,4 +55,10 @@ export const GIANG = {
   'agt-3-5-mcp-http': G03_5,
   'agt-3-6-mcp-may-chu-la': G03_6,
   'agt-3-7-lab': G03_7,
+  'agt-4-1-bo-nho-ngan-han': G04_1,
+  'agt-4-2-bo-nho-dai-han': G04_2,
+  'agt-4-3-toan-tat': G04_3,
+  'agt-4-4-quyen-rieng-tu-bo-nho': G04_4,
+  'agt-4-5-context-engineering': G04_5,
+  'agt-4-6-lab': G04_6,
 };

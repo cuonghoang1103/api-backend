@@ -1,0 +1,100 @@
+import { bai, link, h, p, soDo, chay, loi } from './_chung.mjs';
+
+export default bai({
+  lead: ["The LabFlow team can recruit a few hundred people for a pilot or wait for several thousand. The designer expects an improvement of about twenty minutes per user and asks how many people would make a fair test. You’ll turn a practical target into a sample size and see why a successful small pilot can exaggerate the benefit.",
+      "Nhóm LabFlow có thể mời vài trăm người cho đợt thử hoặc đợi đủ vài nghìn người. Bạn thiết kế kỳ vọng tăng khoảng hai mươi phút mỗi người và hỏi bao nhiêu người thì kiểm tra công bằng. Bạn sẽ chuyển mục tiêu thực tế thành cỡ mẫu và thấy vì sao đợt thử nhỏ thành công có thể phóng đại lợi ích."],
+  noiDung: [
+    h("How often would the test notice a real change?",
+      "Phép kiểm nhận ra thay đổi thật thường xuyên đến đâu?"),
+    p("Imagine a room sensor that sounds an alarm when the temperature rises. On a quiet day a small fluctuation might set it off, and on a genuinely hot day the sensor might miss a small increase. To judge the sensor you would want to know how often it rings at a particular temperature increase, using the same alarm setting every time.",
+      "Bạn hình dung cảm biến phòng phát chuông khi nhiệt độ tăng. Ngày yên ả một dao động nhỏ cũng có thể kích hoạt chuông, còn ngày nóng thật cảm biến có thể bỏ sót mức tăng nhỏ. Để đánh giá cảm biến bạn muốn biết nó kêu thường xuyên đến đâu ở một mức tăng cụ thể, lần nào cũng giữ nguyên cài đặt."),
+    p("For the booking experiment we choose a hypothetical gain of 0.35 hours and use the previous month’s hours in the dataset from " + link("statistics-data-science", "stats-ds-0-1-cai-dat", "Lesson 0.1", "bài 0.1")[0] + " to estimate the spread of individual use. We will build artificial experiments with that spread and two equally sized groups, then compare results for a few hundred people and a few thousand people per group.",
+      "Với thí nghiệm đặt phòng ta chọn mức tăng giả định 0,35 giờ và dùng số giờ tháng trước trong bộ dữ liệu ở " + link("statistics-data-science", "stats-ds-0-1-cai-dat", "Lesson 0.1", "bài 0.1")[1] + " để ước lượng độ phân tán mức dùng cá nhân. Ta dựng thí nghiệm nhân tạo với độ phân tán ấy và hai nhóm bằng nhau rồi so kết quả cho vài trăm và vài nghìn người mỗi nhóm."),
+    soDo("A[Choose a meaningful gain] --> B[Simulate experiments]; B --> C[Apply the same test]; C --> D[Count detections]",
+      "A[Chọn mức tăng đáng quan tâm] --> B[Mô phỏng thí nghiệm]; B --> C[Áp cùng phép kiểm]; C --> D[Đếm lần phát hiện]"),
+    chay(`import numpy as np
+import pandas as pd
+from scipy.stats import ttest_ind
+
+sd = pd.read_csv("experiment.csv").hours_before.std()
+rng = np.random.default_rng(55)
+for n in (150, 2000):
+    old = rng.normal(8, sd, (1500, n))
+    new = rng.normal(8.35, sd, (1500, n))
+    found = ttest_ind(new, old, axis=1).pvalue <= .05
+    gains = new.mean(axis=1) - old.mean(axis=1)
+    print(n, round(found.mean(), 3), round(gains[found].mean(), 3))`,
+`150 0.176 0.827
+2000 0.961 0.358`, 'python'),
+    p("Each row of the two arrays represents one experiment with independent normal observations. The code shifts the new group by the target amount and uses the same two-sided pooled t-test in each row, which fits the equal variance assumption of this simulation. It prints the fraction of experiments that reject at five percent and the average estimated gain among those experiments.",
+      "Mỗi hàng trong hai mảng đại diện một thí nghiệm với quan sát chuẩn độc lập. Mã dịch nhóm mới theo mức mục tiêu và dùng cùng kiểm định t gộp hai phía mỗi hàng, phù hợp giả định phương sai bằng nhau trong mô phỏng này. Mã in tỷ lệ thí nghiệm bác bỏ ở mức năm phần trăm và mức tăng trung bình ước lượng trong các thí nghiệm ấy."),
+    p("The small experiment often misses the change. Among the few that do detect it, many have benefited from a lucky draw that put particularly heavy users in the new group. The larger experiment sees a much steadier signal, so selecting only the successful runs has less effect on the average reported gain.",
+      "Thí nghiệm nhỏ thường bỏ sót thay đổi. Trong số ít lần phát hiện được, nhiều lần hưởng lợi từ lượt rút may mắn đưa người dùng phòng đặc biệt nhiều vào nhóm mới. Thí nghiệm lớn thấy tín hiệu ổn định hơn nên chỉ chọn các lượt thành công ít ảnh hưởng hơn tới mức tăng trung bình báo cáo."),
+    h("What power means before the experiment",
+      "Lực kiểm định có nghĩa gì trước thí nghiệm?"),
+    p("Statistical power is the probability of rejecting the null hypothesis when a specified alternative is true, under the proposed design and assumptions. If the chance of missing that particular change is called beta, power is one minus beta. A larger effect is usually easier to detect with the same number of people, so a power figure needs a target attached to it.",
+      "Lực kiểm định (statistical power) là xác suất bác bỏ giả thuyết không khi một giả thuyết đối cụ thể đúng, theo thiết kế và giả định đã đề xuất. Nếu xác suất bỏ sót thay đổi cụ thể ấy gọi là beta thì lực bằng một trừ beta. Hiệu ứng lớn thường dễ phát hiện hơn với cùng số người nên con số lực cần đi kèm mục tiêu."),
+    p("<strong>Correct.</strong> With eighty percent power at a gain of 0.35 hours, repeated studies under those conditions would reject the no-change hypothesis about eight times in ten. <strong>Wrong.</strong> A significant result from this study has an eighty percent chance of being true. The simulation fixes the real gain before drawing any users, and it measures the behavior of a procedure across studies.",
+      "<strong>Đúng.</strong> Với lực tám mươi phần trăm tại mức tăng 0,35 giờ, các nghiên cứu lặp lại trong điều kiện ấy sẽ bác bỏ giả thuyết không thay đổi khoảng tám lần trên mười. <strong>Sai.</strong> Kết quả có ý nghĩa thống kê từ nghiên cứu này có tám mươi phần trăm cơ hội là thật. Mô phỏng cố định mức tăng thật trước khi rút người và đo cách quy trình hoạt động qua nhiều nghiên cứu."),
+    h("Choose a target worth detecting",
+      "Chọn mục tiêu đáng phát hiện"),
+    p("Suppose an extra ten minutes would leave the room schedule almost unchanged, while twenty minutes would justify opening another session. The smallest effect worth acting on comes from that operational question. Your expected effect might be larger or smaller, and the effect detectable with a given budget depends on the design you can afford.",
+      "Giả sử thêm mười phút gần như không đổi lịch phòng, còn hai mươi phút đủ lý do mở thêm ca. Hiệu ứng nhỏ nhất đáng hành động xuất phát từ câu hỏi vận hành ấy. Hiệu ứng bạn kỳ vọng có thể lớn hoặc nhỏ hơn, còn mức phát hiện được với ngân sách cho trước phụ thuộc thiết kế bạn có thể thực hiện."),
+    p("For the planning calculation we express the target in units of individual variation. Divide the gain in hours by the assumed standard deviation in hours to get the standardized effect size. The calculation uses that ratio, the chosen false alarm level, the desired power and the allocation between groups to solve for the number of people in the first group.",
+      "Để lập kế hoạch ta biểu diễn mục tiêu theo đơn vị biến thiên cá nhân. Chia mức tăng tính bằng giờ cho độ lệch chuẩn giả định cũng tính bằng giờ để có kích thước hiệu ứng chuẩn hoá (standardized effect size). Phép tính dùng tỷ số ấy, mức báo động giả, lực mong muốn và tỷ lệ chia nhóm để tìm số người trong nhóm đầu."),
+    p("If the previous month is unusually quiet, its spread may understate the variation in the coming experiment. Check a more variable scenario before promising a recruitment target. The exercise also shows why asking for twice the precision can require roughly four times the people when the other assumptions stay fixed.",
+      "Nếu tháng trước vắng khách bất thường thì độ phân tán có thể thấp hơn biến thiên trong thí nghiệm sắp tới. Bạn kiểm tra kịch bản biến thiên lớn hơn trước khi hứa mục tiêu tuyển người. Bài tập còn cho thấy vì sao yêu cầu độ chính xác gấp đôi có thể cần số người gấp khoảng bốn lần khi giả định khác giữ nguyên."),
+    loi("A team uses the unusually large gain from its first successful pilot to plan the next study. Because publication depended on crossing a threshold, the selected estimate is likely to be inflated in a low-power setting, a problem known as the winner’s curse. The follow-up can then be too small to detect the benefit that matters.",
+      "Nhóm dùng mức tăng lớn bất thường từ đợt thử thành công đầu tiên để lập kế hoạch nghiên cứu kế tiếp. Vì chỉ công bố khi vượt ngưỡng nên ước lượng được chọn dễ bị phóng đại trong bối cảnh thiếu lực, vấn đề gọi là lời nguyền người thắng (winner’s curse). Nghiên cứu tiếp theo vì thế có thể quá nhỏ để phát hiện lợi ích đáng quan tâm."),
+  ],
+  may: true, phut: 30,
+  viec: [
+    ["Use the earlier hours in experiment.csv from " + link("statistics-data-science", "stats-ds-0-1-cai-dat", "Lesson 0.1", "bài 0.1")[0] + " to plan a balanced experiment at five percent significance and eighty percent power. Compare gains of 0.35 and 0.175 hours before looking at the observed difference between screens.",
+      "Dùng số giờ trước trong experiment.csv của bộ dữ liệu ở " + link("statistics-data-science", "stats-ds-0-1-cai-dat", "Lesson 0.1", "bài 0.1")[1] + " để lập kế hoạch thí nghiệm cân bằng ở mức ý nghĩa năm phần trăm và lực tám mươi phần trăm. Bạn so mức tăng 0,35 và 0,175 giờ trước khi xem hiệu quan sát giữa hai giao diện."],
+    ["Round the required group sizes up, then calculate the achieved power at those integer sizes. Repeat the first calculation with a standard deviation twenty percent larger.",
+      "Làm tròn lên cỡ nhóm cần thiết rồi tính lực đạt được với các cỡ nguyên đó. Bạn lặp phép tính đầu với độ lệch chuẩn lớn hơn hai mươi phần trăm."],
+    ["Give the recruitment team the total for each scenario and explain what happens if some people provide no usable outcome. State what assumptions would need checking before increasing recruitment to compensate.",
+      "Bạn báo nhóm tuyển người tổng số cho từng kịch bản và giải thích chuyện gì xảy ra nếu vài người không có kết quả dùng được. Bạn nêu giả định cần kiểm tra trước khi tăng số người để bù."],
+  ],
+  giai: [
+    chay(`from math import ceil
+import pandas as pd
+from statsmodels.stats.power import TTestIndPower
+
+sd = pd.read_csv("experiment.csv").hours_before.std()
+model = TTestIndPower()
+for gain, spread in ((.35, sd), (.175, sd), (.35, 1.2 * sd)):
+    effect = gain / spread
+    n = ceil(model.solve_power(effect_size=effect, alpha=.05,
+                               power=.8, ratio=1))
+    reached = model.power(effect_size=effect, nobs1=n, alpha=.05, ratio=1)
+    print(gain, round(spread, 3), n, 2 * n, round(reached, 5))`,
+`0.35 2.988 1145 2290 0.80008
+0.175 2.988 4577 9154 0.80007
+0.35 3.585 1649 3298 0.80023`, 'python'),
+    p("The solver takes a standardized effect and returns a sample size per group because the ratio is one. The ceiling keeps the planned size from falling just below the target, and the second call checks the resulting power. The printed totals assume usable independent records, so selective loss of users would also require an investigation of bias.",
+      "Hàm giải nhận hiệu ứng chuẩn hoá và trả cỡ mẫu mỗi nhóm vì tỷ lệ bằng một. Làm tròn lên tránh để cỡ dự kiến hụt mục tiêu, còn lần gọi thứ hai kiểm lực thu được. Tổng in ra giả định hồ sơ độc lập dùng được nên mất người có chọn lọc còn đòi hỏi điều tra thiên lệch."),
+    h("Read the recruitment request back to the team",
+      "Đọc lại yêu cầu tuyển người cho cả nhóm"),
+    p("The first plan calls for 1,145 people in each arm, giving a total of 2,290. With a target half as large, the plan grows to more than nine thousand people. A manager who can recruit only three thousand people now has a concrete choice between accepting lower sensitivity to small changes and finding a way to measure the outcome more precisely.",
+      "Kế hoạch đầu cần 1.145 người mỗi nhóm, tổng cộng 2.290. Khi mục tiêu giảm một nửa, kế hoạch tăng lên hơn chín nghìn người. Quản lý chỉ tuyển được ba nghìn người giờ có lựa chọn cụ thể giữa chấp nhận độ nhạy thấp hơn với thay đổi nhỏ và tìm cách đo kết quả chính xác hơn."),
+    p("The final scenario illustrates the cost of getting the spread wrong. Increasing the assumed standard deviation by one fifth adds just over a thousand people to the total requirement. It is worth asking whether the measurement period and population in the historical file resemble the proposed experiment before settling on either number.",
+      "Kịch bản cuối minh hoạ cái giá của việc đoán sai độ phân tán. Tăng độ lệch chuẩn giả định thêm một phần năm làm tổng yêu cầu tăng hơn một nghìn người. Bạn nên hỏi khoảng thời gian đo và tổng thể trong tệp lịch sử có giống thí nghiệm dự kiến không trước khi chốt con số."),
+    p("There is a useful distinction between planning with power and reading a completed study. Once the experiment has finished, using the observed effect as the target for another power calculation largely repeats information from the test result. The interval for the effect is more helpful when the team wants to know which practically important changes remain plausible.",
+      "Có sự phân biệt hữu ích giữa lập kế hoạch bằng lực và đọc nghiên cứu đã hoàn tất. Khi thí nghiệm kết thúc, dùng hiệu ứng quan sát làm mục tiêu để tính lại lực phần lớn chỉ lặp thông tin từ kết quả kiểm định. Khoảng cho hiệu ứng hữu ích hơn khi nhóm muốn biết những thay đổi thực tế quan trọng nào vẫn còn hợp lý."),
+    p("For the pilot, compare the printed average among successful runs with the target used to generate every run. The difference is large enough to matter to staffing, even though the original simulation never changed the true effect. This is why the team should keep results from unsuccessful pilots in its records as well.",
+      "Với đợt thử, bạn so trung bình in ra trong các lượt thành công với mục tiêu dùng để sinh mọi lượt. Chênh lệch đủ lớn để ảnh hưởng việc xếp người dù mô phỏng ban đầu chưa từng đổi hiệu ứng thật. Vì vậy nhóm cũng cần lưu kết quả các đợt thử không thành công."),
+  ],
+  tuKiem: [
+    [["What does beta measure?","Beta đo gì?"], ["It measures the probability of missing a specified alternative with the planned test. Changing the alternative can change beta even when the sample size stays fixed.","Nó đo xác suất bỏ sót giả thuyết đối cụ thể với phép kiểm dự kiến. Đổi giả thuyết đối có thể đổi beta dù cỡ mẫu giữ nguyên."]],
+    [["What happens if you lower the alarm threshold?","Nếu hạ ngưỡng p để báo động thì sao?"], ["A smaller significance level makes rejection harder. At a fixed sample size and effect this generally reduces power.","Mức ý nghĩa nhỏ hơn khiến bác bỏ khó hơn. Với cỡ mẫu và hiệu ứng cố định, điều này thường làm giảm lực."]],
+    [["Why report both group and total sizes?","Vì sao báo cả cỡ nhóm và tổng?"], ["Recruitment usually works with a total headcount. A per-group figure mistaken for the total could leave the experiment seriously underpowered.","Nhóm tuyển người thường làm việc với tổng số. Nhầm số mỗi nhóm thành tổng có thể khiến thí nghiệm thiếu lực nghiêm trọng."]],
+    [["Does a larger number of simulations increase power?","Tăng số mô phỏng có làm tăng lực không?"], ["It improves precision when estimating power by simulation. The actual experiment still has the same number of people and the same decision rule.","Nó tăng độ chính xác khi ước lượng lực bằng mô phỏng. Thí nghiệm thật vẫn có cùng số người và quy tắc quyết định."]],
+  ],
+  phongVan: [
+    [["How do you choose a detectable effect?","Bạn chọn hiệu ứng cần phát hiện thế nào?"], ["“I’d ask what change would alter the decision and translate it into the metric’s units. Then I’d check whether the available traffic can support that target.”","“Em sẽ hỏi thay đổi nào làm đổi quyết định rồi quy ra đơn vị chỉ số. Sau đó em kiểm tra lượng người hiện có có đủ cho mục tiêu ấy không.”"]],
+    [["What if the pilot finds nothing?","Nếu đợt thử không phát hiện gì thì sao?"], ["“I’d look at the confidence interval against the smallest useful gain. If the interval still includes that gain, I’d explain that the pilot leaves the question open.”","“Em sẽ so khoảng tin cậy với mức tăng nhỏ nhất hữu ích. Nếu khoảng vẫn chứa mức tăng ấy, em sẽ giải thích đợt thử còn để ngỏ câu hỏi.”"]],
+  ],
+  tiep: link("statistics-data-science", "stats-ds-5-5-kiem-dinh-boi", "5.5 — Multiple testing: Bonferroni, Holm and false discovery rate", "5.5 — Kiểm định bội: Bonferroni, Holm và tỉ lệ phát hiện sai"),
+  lien: [link("math-for-ml", "math-ml-8-2-xac-suat-dieu-kien", "Conditional probability and independence", "Xác suất có điều kiện và độc lập")],
+});

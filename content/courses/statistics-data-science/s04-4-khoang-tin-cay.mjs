@@ -1,0 +1,110 @@
+import { bai, link, h, p, soDo, chay, loi } from './_chung.mjs';
+
+export default bai({
+  lead: ["The product team wants to publish a single number for the increase in repeat bookings. The designer asks whether a gain of three percentage points is certain enough to plan around. You’ll build three intervals from the LabFlow experiment and rehearse the sampling process until you can explain exactly what the label “95%” buys you.",
+      "Nhóm sản phẩm muốn công bố một con số duy nhất cho mức tăng tỷ lệ đặt lại. Bạn thiết kế hỏi liệu mức tăng ba điểm phần trăm có đủ chắc để lập kế hoạch chưa. Bạn sẽ dựng ba khoảng từ thí nghiệm LabFlow và lặp lại quá trình lấy mẫu để giải thích chính xác nhãn “95%” có ý nghĩa gì."],
+  noiDung: [
+    h("The target stays in the same place",
+      "Mục tiêu đứng yên"),
+    p("Imagine a technician weighing the same sealed package with a scale that gives slightly different readings each time. She prints a range around each reading and later opens a reference report to see how many ranges covered the true weight. The weight stayed fixed while the endpoints moved from one attempt to the next.",
+      "Bạn hình dung kỹ thuật viên cân cùng một gói hàng còn niêm phong bằng chiếc cân mỗi lần cho kết quả hơi khác. Chị in một khoảng quanh từng số đo rồi mở báo cáo chuẩn xem bao nhiêu khoảng chứa trọng lượng thật. Trọng lượng đứng yên trong khi hai đầu khoảng di chuyển qua từng lần thử."),
+    p("In the LabFlow rehearsal we know the success chance for a person assigned the new screen is 0.23. We can simulate fresh groups of the same size as the new group in experiment.csv from " + link("statistics-data-science", "stats-ds-0-1-cai-dat", "Lesson 0.1", "bài 0.1")[0] + ". For each group we count how many people book again and apply the same rule to make an interval.",
+      "Trong lần thử ở LabFlow ta biết xác suất đặt lại của người được chia vào giao diện mới là 0,23. Ta có thể mô phỏng các nhóm mới cùng cỡ với nhóm new trong experiment.csv của bộ dữ liệu ở " + link("statistics-data-science", "stats-ds-0-1-cai-dat", "Lesson 0.1", "bài 0.1")[1] + ". Với mỗi nhóm ta đếm số người đặt lại rồi áp dụng cùng quy tắc để dựng khoảng."),
+    soDo("A[Fixed chance] --> B[Simulate a group]; B --> C[Build an interval]; C --> D[Check coverage]",
+      "A[Xác suất cố định] --> B[Mô phỏng nhóm]; B --> C[Dựng khoảng]; C --> D[Kiểm tra độ phủ]"),
+    chay(`import numpy as np
+import pandas as pd
+from statsmodels.stats.proportion import proportion_confint
+
+data = pd.read_csv("experiment.csv")
+n = (data.variant == "new").sum()
+successes = np.random.default_rng(47).binomial(n, .23, 5000)
+low, high = proportion_confint(successes, n, alpha=.05, method="wilson")
+covered = (low <= .23) & (.23 <= high)
+for i in (0, 1, 2, np.flatnonzero(~covered)[0]):
+    print(round(low[i], 3), round(high[i], 3), covered[i])
+print("coverage", covered.mean())`,
+`0.224 0.254 True
+0.207 0.236 True
+0.224 0.254 True
+0.199 0.228 False
+coverage 0.946`, 'python'),
+    p("The first two lines retrieve the group size, then the binomial generator counts successes in each of five thousand independent groups. The Wilson method builds an interval for each proportion by finding the candidate probabilities compatible with the observed count under a normal approximation to the standardized count. It keeps the bounds within zero and one and handles small counts better than simply adding and subtracting a margin based on the observed rate.",
+      "Hai dòng đầu lấy cỡ nhóm rồi bộ sinh nhị thức đếm số lần thành công trong mỗi nhóm của năm nghìn nhóm độc lập. Cách Wilson dựng khoảng cho từng tỷ lệ bằng cách tìm những xác suất ứng viên phù hợp với số đếm quan sát khi dùng xấp xỉ chuẩn cho số đếm đã chuẩn hoá. Hai đầu nằm trong khoảng từ không đến một và xử lý số đếm nhỏ tốt hơn cách cộng trừ biên sai số dựa trên tỷ lệ quan sát."),
+    p("The comparison checks both endpoints for every simulated group. You can read the first three rows as individual attempts and the fourth as the first miss and the last number as the fraction of attempts that succeeded. Change the seed and that fraction will move a little even though the target and the interval rule stay the same.",
+      "Phép so sánh kiểm cả hai đầu cho mỗi nhóm mô phỏng. Bạn đọc ba dòng đầu như từng lần thử và dòng thứ tư như lần bỏ lỡ đầu tiên và số cuối như tỷ lệ lần thử thành công. Đổi hạt giống thì tỷ lệ ấy dịch một chút dù mục tiêu và quy tắc dựng khoảng vẫn giữ nguyên."),
+    h("Two sentences that sound almost identical",
+      "Hai câu nghe gần giống nhau"),
+    p("<strong>Correct.</strong> Under the stated sampling assumptions, this procedure is designed to cover the fixed population value in about 95 percent of repeated samples. The actual coverage of an approximate method can differ from the nominal level, especially when counts are small. Once we see the data we can report the resulting range as a 95% confidence interval.",
+      "<strong>Đúng.</strong> Theo giả định lấy mẫu đã nêu, quy trình này được thiết kế để khoảng chứa giá trị tổng thể cố định trong khoảng 95 phần trăm các lần lấy mẫu lặp lại. Độ phủ (coverage) thực tế của cách xấp xỉ có thể khác mức danh nghĩa, nhất là khi số đếm nhỏ. Sau khi xem dữ liệu ta có thể báo khoảng thu được là khoảng tin cậy 95% (confidence interval)."),
+    p("<strong>Wrong.</strong> There is a 95 percent probability that the fixed proportion lies in this particular interval. In the simulation every printed interval either contains 0.23 or misses it, and the frequentist calculation assigns the percentage to the procedure before the draw. A probability statement about the parameter after seeing data needs a different framework with additional assumptions.",
+      "<strong>Sai.</strong> Có xác suất 95 phần trăm rằng tỷ lệ cố định nằm trong khoảng cụ thể này. Trong mô phỏng mỗi khoảng in ra hoặc chứa 0,23 hoặc bỏ lỡ nó, còn phép tính theo trường phái tần suất gắn tỷ lệ phần trăm với quy trình trước khi rút. Muốn phát biểu xác suất về tham số sau khi xem dữ liệu cần một khuôn khổ khác với giả định bổ sung."),
+    h("Three questions for the same file",
+      "Ba câu hỏi cho cùng một tệp"),
+    p("For the mean hours of new users, imagine making many copies of the experiment and recording one group mean in each copy. We estimate the spread of those means from the observed spread of individual hours divided by the square root of the group size. Because we estimate that spread, the t distribution supplies a multiplier that allows for the extra uncertainty under the usual normal model, with a large-sample approximation here.",
+      "Với số giờ trung bình nhóm mới, bạn hình dung làm nhiều bản sao thí nghiệm và ghi một trung bình nhóm trong mỗi bản. Ta ước lượng độ phân tán của các trung bình bằng độ lệch chuẩn số giờ cá nhân chia căn bậc hai cỡ nhóm. Vì phải ước lượng độ phân tán nên phân phối t cung cấp hệ số nhân tính đến phần bất định thêm dưới mô hình chuẩn thông thường, ở đây dùng xấp xỉ mẫu lớn."),
+    p("For the new booking rate we can use Wilson again. For the difference between rates, imagine two independent groups changing from one repetition to the next. The uncertainty of their difference involves both groups, so the exercise uses a large-sample approximation that adds the two estimated variances before taking the square root.",
+      "Với tỷ lệ đặt lại nhóm mới ta lại dùng Wilson. Với hiệu hai tỷ lệ, bạn hình dung hai nhóm độc lập cùng đổi qua mỗi lần lặp. Độ bất định của hiệu liên quan cả hai nhóm nên bài tập dùng xấp xỉ mẫu lớn, cộng hai phương sai ước lượng trước khi lấy căn."),
+    h("A range has a job to do",
+      "Khoảng giúp quyết định điều gì?"),
+    p("Suppose the design team is choosing between two changes that would take the same effort. One might add a single booking per hundred people and the other might add five. A point estimate of three sits neatly between them, but the endpoints tell you whether the experiment can distinguish the two possibilities at the precision you planned for.",
+      "Giả sử nhóm thiết kế đang chọn giữa hai thay đổi tốn công ngang nhau. Một thay đổi có thể thêm một lượt đặt trên trăm người, thay đổi kia có thể thêm năm lượt. Ước lượng điểm ba nằm gọn giữa hai mức, nhưng hai đầu khoảng cho biết thí nghiệm có phân biệt được hai khả năng với độ chính xác dự kiến hay không."),
+    p("There is also a difference between estimating the mean for one group and estimating the benefit of the design. The new group might have a very precise mean because it has thousands of users, yet the old group could have a similarly high mean. The comparison needs both groups and a clear statement of what would have happened under the alternative design.",
+      "Ước lượng trung bình của một nhóm cũng khác với ước lượng lợi ích của thiết kế. Nhóm mới có thể có trung bình rất chính xác vì gồm hàng nghìn người, nhưng nhóm cũ cũng có thể đạt trung bình cao tương tự. Phép so sánh cần cả hai nhóm và câu hỏi rõ ràng về điều sẽ xảy ra dưới thiết kế còn lại."),
+    p("If the team wants to make a claim about every device type, the single interval for all users has a different target. A phone user might face a very different booking process from someone at a desk. Before splitting the file, decide which comparisons matter and how you will account for the extra chances to report a misleading result.",
+      "Nếu nhóm muốn phát biểu cho từng loại thiết bị thì khoảng chung cho mọi người nhắm tới mục tiêu khác. Người dùng điện thoại có thể gặp quy trình đặt phòng rất khác người ngồi trước máy tính. Trước khi chia tệp, bạn quyết định phép so nào đáng quan tâm và cách tính đến cơ hội tăng thêm để báo cáo kết quả gây hiểu nhầm."),
+    p("The simulation gives us another way to check the language of a report. If a sentence would imply that all five thousand intervals should catch the target, read the last line again. Even with a known probability and a clean sampling process, some intervals miss exactly as the method allows.",
+      "Mô phỏng còn giúp kiểm tra ngôn ngữ trong báo cáo. Nếu câu viết hàm ý cả năm nghìn khoảng đều phải bắt trúng mục tiêu thì bạn đọc lại dòng cuối. Ngay cả khi biết xác suất và lấy mẫu đúng quy trình, một số khoảng vẫn bỏ lỡ như phương pháp đã cho phép."),
+    loi("A colleague subtracts the two lower endpoints and then the two upper endpoints because the groups have similar sizes. That can produce an interval almost as narrow as a point even when both rates are noisy. Calculate the uncertainty of the difference directly and state which group you subtracted.",
+      "Đồng nghiệp trừ hai đầu dưới rồi trừ hai đầu trên vì hai nhóm có cỡ gần nhau. Cách ấy có thể cho khoảng gần như một điểm dù cả hai tỷ lệ đều nhiễu. Bạn tính trực tiếp độ bất định của hiệu và ghi rõ mình trừ nhóm nào."),
+  ],
+  may: true, phut: 30,
+  viec: [
+    ["Use all users in the experiment to report mean hours for the new screen, its repeat booking rate and the difference in repeat rates between new and old. Decide in advance which units belong beside each result.",
+      "Dùng toàn bộ người trong thí nghiệm để báo trung bình giờ nhóm mới, tỷ lệ đặt lại nhóm này và hiệu tỷ lệ đặt lại giữa mới và cũ. Bạn chọn trước đơn vị cần ghi cạnh mỗi kết quả."],
+    ["Compute a t interval, a Wilson interval and a large-sample interval for the difference. Compare the last interval with a hypothetical requirement of at least two additional bookings per hundred users.",
+      "Tính khoảng t, khoảng Wilson và khoảng xấp xỉ mẫu lớn cho hiệu. Bạn so khoảng cuối với yêu cầu giả định tăng ít nhất hai lượt đặt lại trên mỗi trăm người."],
+    ["Write the conclusion in two sentences for a reader who has seen only the point estimate. Explain whether the data distinguish a positive gain from a gain large enough for the requirement.",
+      "Viết kết luận hai câu cho người mới xem ước lượng điểm. Bạn giải thích dữ liệu có phân biệt được mức tăng dương với mức tăng đủ lớn để đạt yêu cầu không."],
+  ],
+  giai: [
+    chay(`import numpy as np
+import pandas as pd
+from scipy.stats import t, norm
+from statsmodels.stats.proportion import proportion_confint
+
+data = pd.read_csv("experiment.csv")
+new = data[data.variant == "new"]
+old = data[data.variant == "old"]
+x = new.hours_after
+hours = t.interval(.95, len(x) - 1, loc=x.mean(), scale=x.sem())
+a, b = new.booked_again, old.booked_again
+rate = proportion_confint(a.sum(), len(a), alpha=.05, method="wilson")
+p, q = a.mean(), b.mean()
+se = np.sqrt(p * (1 - p) / len(a) + q * (1 - q) / len(b))
+margin = norm.ppf(.975) * se
+print("hours", round(x.mean(), 3), np.round(hours, 3))
+print("percent", round(100 * p, 2), np.round(np.multiply(rate, 100), 2))
+print("points", round(100 * (p - q), 2),
+      np.round(100 * np.array([p - q - margin, p - q + margin]), 2))`,
+`hours 8.335 [8.228 8.441]
+percent 23.49 [22.02 25.03]
+points 2.99 [0.9  5.09]`, 'python'),
+    p("The first calculation supplies the t distribution with one fewer degree of freedom than the number of people, the observed mean as its center and the estimated standard error as its scale. The second passes the number of successes and the total to Wilson. Finally each group contributes its estimated rate times one minus that rate divided by its size, and the normal multiplier gives the margin around the difference.",
+      "Phép đầu truyền cho phân phối t số bậc tự do ít hơn số người một đơn vị, trung bình quan sát làm tâm và sai số chuẩn ước lượng làm thang đo. Phép thứ hai đưa số thành công và tổng số người vào Wilson. Cuối cùng mỗi nhóm đóng góp tỷ lệ ước lượng nhân một trừ tỷ lệ ấy rồi chia cỡ nhóm, hệ số nhân chuẩn cho biên sai số quanh hiệu."),
+    p("The estimated gain is close to three percentage points, and the interval lies above zero. Its lower end still falls short of the proposed requirement, so the team has evidence of an increase but cannot establish a gain of at least two points at this confidence level.",
+      "Mức tăng ước lượng gần ba điểm phần trăm và cả khoảng nằm trên không. Đầu dưới vẫn thấp hơn yêu cầu đề xuất nên nhóm có bằng chứng về mức tăng nhưng chưa xác lập được mức tăng ít nhất hai điểm ở mức tin cậy này."),
+  ],
+  tuKiem: [
+    [["Does the interval cover 95 percent of users?","Khoảng chứa 95 phần trăm người dùng chứ?"], ["It estimates a population quantity such as the mean. Individual hours can vary much more widely than the estimated mean.","Khoảng ước lượng đại lượng tổng thể như trung bình. Số giờ cá nhân có thể dao động rộng hơn nhiều so với trung bình ước lượng."]],
+    [["Does a wider interval always mean worse work?","Khoảng rộng hơn luôn là làm kém hơn sao?"], ["A higher confidence level generally requires a wider interval for the same data and method. Compare the levels and assumptions before judging precision.","Mức tin cậy cao hơn thường cần khoảng rộng hơn với cùng dữ liệu và phương pháp. Bạn so mức tin cậy và giả định trước khi đánh giá độ chính xác."]],
+    [["Why check coverage with fixed probabilities?","Vì sao kiểm độ phủ với xác suất cố định?"], ["We need a known target to score each interval. Varying the target would answer a different question about a mixture of scenarios.","Ta cần mục tiêu đã biết để chấm từng khoảng. Đổi mục tiêu sẽ trả lời câu hỏi khác về hỗn hợp nhiều kịch bản."]],
+    [["Can more data repair biased selection?","Thêm dữ liệu sửa được chọn mẫu lệch không?"], ["More observations can narrow the interval around a biased estimate. The selection mechanism still determines whom the sample represents.","Thêm quan sát có thể thu hẹp khoảng quanh ước lượng lệch. Cách chọn vẫn quyết định mẫu đại diện cho ai."]],
+  ],
+  phongVan: [
+    [["How would you explain a range that includes zero?","Bạn giải thích khoảng chứa số không thế nào?"], ["“I’d show both ends and ask which outcomes would change the decision. The range may include a meaningful benefit as well as a loss, so the study could leave the practical question open.”","“Em sẽ chỉ cả hai đầu rồi hỏi kết quả nào làm đổi quyết định. Khoảng có thể chứa cả lợi ích đáng kể lẫn thiệt hại nên nghiên cứu có thể vẫn để ngỏ câu hỏi thực tế.”"]],
+    [["Why use percentage points?","Vì sao dùng điểm phần trăm?"], ["“Moving from twenty to twenty-three percent adds three points. A relative increase would divide that gain by the starting rate, so I’d label it separately to avoid confusion.”","“Từ hai mươi lên hai mươi ba phần trăm là thêm ba điểm. Mức tăng tương đối phải chia phần tăng cho tỷ lệ ban đầu nên em ghi riêng để tránh nhầm.”"]],
+  ],
+  tiep: link("statistics-data-science", "stats-ds-5-1-logic-kiem-dinh", "5.1 — The logic of a test: null hypothesis, test statistic, p-value", "5.1 — Logic của kiểm định: giả thuyết không, thống kê kiểm định, p-value"),
+  lien: [link("math-for-ml", "math-ml-8-2-xac-suat-dieu-kien", "Conditional probability and independence", "Xác suất có điều kiện và độc lập")],
+});

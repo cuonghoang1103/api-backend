@@ -2,7 +2,7 @@ import { bai, link, h, p, soDo, chay, loi } from './_chung.mjs';
 
 export default bai({
   lead: ["The LabFlow team can recruit a few hundred people for a pilot or wait for several thousand. The designer expects an improvement of about twenty minutes per user and asks how many people would make a fair test. You’ll turn a practical target into a sample size and see why a successful small pilot can exaggerate the benefit.",
-      "Nhóm LabFlow có thể mời vài trăm người cho đợt thử hoặc đợi đủ vài nghìn người. Bạn thiết kế kỳ vọng tăng khoảng hai mươi phút mỗi người và hỏi bao nhiêu người thì kiểm tra công bằng. Bạn sẽ chuyển mục tiêu thực tế thành cỡ mẫu và thấy vì sao đợt thử nhỏ thành công có thể phóng đại lợi ích."],
+      "Nhóm LabFlow có thể mời vài trăm người cho đợt thử hoặc đợi đủ vài nghìn người. Người thiết kế kỳ vọng mỗi khách dùng phòng thêm khoảng hai mươi phút, nhưng cần mời bao nhiêu người mới có cơ hội tốt để nhận ra mức tăng ấy? Mình sẽ tính cỡ mẫu từ mục tiêu này rồi xem vì sao một đợt thử nhỏ thành công có thể phóng đại lợi ích."],
   noiDung: [
     h("How often would the test notice a real change?",
       "Phép kiểm nhận ra thay đổi thật thường xuyên đến đâu?"),
@@ -26,22 +26,22 @@ for n in (150, 2000):
     print(n, round(found.mean(), 3), round(gains[found].mean(), 3))`,
 `150 0.176 0.827
 2000 0.961 0.358`, 'python'),
-    p("Each row of the two arrays represents one experiment with independent normal observations. The code shifts the new group by the target amount and uses the same two-sided pooled t-test in each row, which fits the equal variance assumption of this simulation. It prints the fraction of experiments that reject at five percent and the average estimated gain among those experiments.",
-      "Mỗi hàng trong hai mảng đại diện một thí nghiệm với quan sát chuẩn độc lập. Mã dịch nhóm mới theo mức mục tiêu và dùng cùng kiểm định t gộp hai phía mỗi hàng, phù hợp giả định phương sai bằng nhau trong mô phỏng này. Mã in tỷ lệ thí nghiệm bác bỏ ở mức năm phần trăm và mức tăng trung bình ước lượng trong các thí nghiệm ấy."),
-    p("The small experiment often misses the change. Among the few that do detect it, many have benefited from a lucky draw that put particularly heavy users in the new group. The larger experiment sees a much steadier signal, so selecting only the successful runs has less effect on the average reported gain.",
-      "Thí nghiệm nhỏ thường bỏ sót thay đổi. Trong số ít lần phát hiện được, nhiều lần hưởng lợi từ lượt rút may mắn đưa người dùng phòng đặc biệt nhiều vào nhóm mới. Thí nghiệm lớn thấy tín hiệu ổn định hơn nên chỉ chọn các lượt thành công ít ảnh hưởng hơn tới mức tăng trung bình báo cáo."),
+    p("The first line measures variation between people using last month’s standard deviation of hours. Starting with seed 55, we run 1,500 experiments with 150 people per group and then repeat with 2,000 per group. Both groups draw from normal distributions with the same spread, but the old mean is eight hours and the new mean is 8.35. Since we set the variances equal, we use a two-sided pooled t-test on each row.",
+      "Dòng đầu lấy độ lệch chuẩn số giờ tháng trước làm thước đo mức khác nhau giữa người dùng. Từ hạt giống 55, ta tạo 1.500 thí nghiệm với 150 người mỗi nhóm, rồi làm lại với 2.000 người mỗi nhóm. Hai nhóm đều rút từ phân phối chuẩn có cùng độ lệch chuẩn, nhưng trung bình nhóm cũ là 8 giờ còn nhóm mới là 8,35 giờ. Vì đã đặt phương sai hai nhóm bằng nhau, ta dùng kiểm định t gộp hai phía trên từng hàng."),
+    p("The <code>found</code> line flags runs with p-values at most 0.05. Only 17.6% of the small trials pass, and looking only at those gives an average gain of 0.827 hours, more than twice the gain we built in. With 2,000 people per group the detection rate rises to 96.1% and the selected trials average 0.358 hours, much closer to the true gain.",
+      "Dòng <code>found</code> đánh dấu các lần có p-value không quá 0,05. Trong 1.500 lần thử nhỏ chỉ 17,6% vượt qua phép kiểm, và nếu chỉ xem các lần ấy thì mức tăng trung bình lên tận 0,827 giờ, hơn gấp đôi mức ta đã cài. Ở cỡ 2.000 người mỗi nhóm, tỷ lệ phát hiện lên 96,1% và trung bình các lần được chọn chỉ còn 0,358 giờ, gần mức thật hơn nhiều."),
     h("What power means before the experiment",
       "Lực kiểm định có nghĩa gì trước thí nghiệm?"),
-    p("Statistical power is the probability of rejecting the null hypothesis when a specified alternative is true, under the proposed design and assumptions. If the chance of missing that particular change is called beta, power is one minus beta. A larger effect is usually easier to detect with the same number of people, so a power figure needs a target attached to it.",
-      "Lực kiểm định (statistical power) là xác suất bác bỏ giả thuyết không khi một giả thuyết đối cụ thể đúng, theo thiết kế và giả định đã đề xuất. Nếu xác suất bỏ sót thay đổi cụ thể ấy gọi là beta thì lực bằng một trừ beta. Hiệu ứng lớn thường dễ phát hiện hơn với cùng số người nên con số lực cần đi kèm mục tiêu."),
+    p("Suppose eight out of ten trials detect a genuine gain of 0.35 hours. That leaves two misses. Statistical power is the probability that the planned test rejects the null at that particular alternative. Call the miss probability β, pronounced beta, and power is one minus β, here one minus 0.2, or 0.8. A larger effect is usually easier to detect with the same number of people, so a power figure needs a target attached to it.",
+      "Giả sử cứ mười lần thử có tám lần phát hiện được mức tăng 0,35 giờ thì ta bỏ sót hai lần. Xác suất phát hiện mức tăng đã định bằng quy tắc kiểm định ấy gọi là lực kiểm định (statistical power). Nếu gọi xác suất bỏ sót là β, đọc là beta, thì lực bằng một trừ β, ở đây là một trừ 0,2, tức 0,8. Hiệu ứng lớn thường dễ phát hiện hơn với cùng số người nên con số lực cần đi kèm mục tiêu."),
     p("<strong>Correct.</strong> With eighty percent power at a gain of 0.35 hours, repeated studies under those conditions would reject the no-change hypothesis about eight times in ten. <strong>Wrong.</strong> A significant result from this study has an eighty percent chance of being true. The simulation fixes the real gain before drawing any users, and it measures the behavior of a procedure across studies.",
       "<strong>Đúng.</strong> Với lực tám mươi phần trăm tại mức tăng 0,35 giờ, các nghiên cứu lặp lại trong điều kiện ấy sẽ bác bỏ giả thuyết không thay đổi khoảng tám lần trên mười. <strong>Sai.</strong> Kết quả có ý nghĩa thống kê từ nghiên cứu này có tám mươi phần trăm cơ hội là thật. Mô phỏng cố định mức tăng thật trước khi rút người và đo cách quy trình hoạt động qua nhiều nghiên cứu."),
     h("Choose a target worth detecting",
       "Chọn mục tiêu đáng phát hiện"),
     p("Suppose an extra ten minutes would leave the room schedule almost unchanged, while twenty minutes would justify opening another session. The smallest effect worth acting on comes from that operational question. Your expected effect might be larger or smaller, and the effect detectable with a given budget depends on the design you can afford.",
       "Giả sử thêm mười phút gần như không đổi lịch phòng, còn hai mươi phút đủ lý do mở thêm ca. Hiệu ứng nhỏ nhất đáng hành động xuất phát từ câu hỏi vận hành ấy. Hiệu ứng bạn kỳ vọng có thể lớn hoặc nhỏ hơn, còn mức phát hiện được với ngân sách cho trước phụ thuộc thiết kế bạn có thể thực hiện."),
-    p("For the planning calculation we express the target in units of individual variation. Divide the gain in hours by the assumed standard deviation in hours to get the standardized effect size. The calculation uses that ratio, the chosen false alarm level, the desired power and the allocation between groups to solve for the number of people in the first group.",
-      "Để lập kế hoạch ta biểu diễn mục tiêu theo đơn vị biến thiên cá nhân. Chia mức tăng tính bằng giờ cho độ lệch chuẩn giả định cũng tính bằng giờ để có kích thước hiệu ứng chuẩn hoá (standardized effect size). Phép tính dùng tỷ số ấy, mức báo động giả, lực mong muốn và tỷ lệ chia nhóm để tìm số người trong nhóm đầu."),
+    p("A gain of half an hour is half a standard deviation when individual hours have a spread of one hour. With a spread of five hours it is only a tenth of a standard deviation. To let the calculator distinguish those cases, divide the gain in hours by the standard deviation in hours. The result is the standardized effect size.",
+      "Cùng tăng nửa giờ, nếu số giờ giữa người với người thường lệch khoảng một giờ thì mức tăng ấy bằng nửa độ lệch chuẩn. Nếu độ lệch chuẩn là năm giờ thì nó chỉ bằng một phần mười. Để máy phân biệt hai tình huống này, ta chia mức tăng tính bằng giờ cho độ lệch chuẩn cũng tính bằng giờ, thu được kích thước hiệu ứng chuẩn hoá (standardized effect size)."),
     p("If the previous month is unusually quiet, its spread may understate the variation in the coming experiment. Check a more variable scenario before promising a recruitment target. The exercise also shows why asking for twice the precision can require roughly four times the people when the other assumptions stay fixed.",
       "Nếu tháng trước vắng khách bất thường thì độ phân tán có thể thấp hơn biến thiên trong thí nghiệm sắp tới. Bạn kiểm tra kịch bản biến thiên lớn hơn trước khi hứa mục tiêu tuyển người. Bài tập còn cho thấy vì sao yêu cầu độ chính xác gấp đôi có thể cần số người gấp khoảng bốn lần khi giả định khác giữ nguyên."),
     loi("A team uses the unusually large gain from its first successful pilot to plan the next study. Because publication depended on crossing a threshold, the selected estimate is likely to be inflated in a low-power setting, a problem known as the winner’s curse. The follow-up can then be too small to detect the benefit that matters.",
@@ -53,8 +53,8 @@ for n in (150, 2000):
       "Dùng số giờ trước trong experiment.csv của bộ dữ liệu ở " + link("statistics-data-science", "stats-ds-0-1-cai-dat", "Lesson 0.1", "bài 0.1")[1] + " để lập kế hoạch thí nghiệm cân bằng ở mức ý nghĩa năm phần trăm và lực tám mươi phần trăm. Bạn so mức tăng 0,35 và 0,175 giờ trước khi xem hiệu quan sát giữa hai giao diện."],
     ["Round the required group sizes up, then calculate the achieved power at those integer sizes. Repeat the first calculation with a standard deviation twenty percent larger.",
       "Làm tròn lên cỡ nhóm cần thiết rồi tính lực đạt được với các cỡ nguyên đó. Bạn lặp phép tính đầu với độ lệch chuẩn lớn hơn hai mươi phần trăm."],
-    ["Give the recruitment team the total for each scenario and explain what happens if some people provide no usable outcome. State what assumptions would need checking before increasing recruitment to compensate.",
-      "Bạn báo nhóm tuyển người tổng số cho từng kịch bản và giải thích chuyện gì xảy ra nếu vài người không có kết quả dùng được. Bạn nêu giả định cần kiểm tra trước khi tăng số người để bù."],
+    ["Give the recruitment team the total for each scenario. If one person in ten drops out, how many more invitations would you send, and when would extra invitations fail to solve the problem?",
+      "Trong tin nhắn gửi nhóm tuyển người, bạn ghi tổng số cần mời cho từng kịch bản. Nếu cứ mười người lại có một người bỏ cuộc, cần mời thêm bao nhiêu và khi nào việc mời thêm vẫn không giải quyết được vấn đề?"],
   ],
   giai: [
     chay(`from math import ceil
@@ -68,16 +68,30 @@ for gain, spread in ((.35, sd), (.175, sd), (.35, 1.2 * sd)):
     n = ceil(model.solve_power(effect_size=effect, alpha=.05,
                                power=.8, ratio=1))
     reached = model.power(effect_size=effect, nobs1=n, alpha=.05, ratio=1)
-    print(gain, round(spread, 3), n, 2 * n, round(reached, 5))`,
+    print(gain, round(spread, 3), n, 2 * n, round(reached, 5))
+
+from statsmodels.stats.power import NormalIndPower
+from statsmodels.stats.proportion import proportion_effectsize
+
+effect = proportion_effectsize(.23, .20)
+needed = NormalIndPower().solve_power(effect, power=.8, alpha=.05)
+print("repeat per group", ceil(needed))
+print("invitations", ceil(2290 / .9))`,
 `0.35 2.988 1145 2290 0.80008
 0.175 2.988 4577 9154 0.80007
-0.35 3.585 1649 3298 0.80023`, 'python'),
-    p("The solver takes a standardized effect and returns a sample size per group because the ratio is one. The ceiling keeps the planned size from falling just below the target, and the second call checks the resulting power. The printed totals assume usable independent records, so selective loss of users would also require an investigation of bias.",
-      "Hàm giải nhận hiệu ứng chuẩn hoá và trả cỡ mẫu mỗi nhóm vì tỷ lệ bằng một. Làm tròn lên tránh để cỡ dự kiến hụt mục tiêu, còn lần gọi thứ hai kiểm lực thu được. Tổng in ra giả định hồ sơ độc lập dùng được nên mất người có chọn lọc còn đòi hỏi điều tra thiên lệch."),
+0.35 3.585 1649 3298 0.80023
+repeat per group 2941
+invitations 2545`, 'python'),
+    p("The loop tries a gain of 0.35 hours, half that gain and a scenario with 20% more variation in hours. Each time <code>solve_power</code> takes the gain divided by the standard deviation, a significance level of 0.05 and power of 0.8. With <code>ratio=1</code> the groups are equal, so we round the first group up with <code>ceil</code> and double it for the total. The <code>power</code> line checks what the rounded size achieves.",
+      "Vòng lặp lần lượt thử mức tăng 0,35 giờ, mức bằng nửa và tình huống số giờ dao động mạnh hơn 20%. Mỗi lần, <code>solve_power</code> nhận hiệu ứng đã chia cho độ lệch chuẩn, mức ý nghĩa 0,05 và lực 0,8. Vì <code>ratio=1</code> nghĩa là chia đều, ta làm tròn lên số người nhóm đầu bằng <code>ceil</code> rồi nhân đôi để có tổng. Dòng <code>power</code> tính ngược lại xem cỡ nguyên ấy đạt lực bao nhiêu."),
     h("Read the recruitment request back to the team",
       "Đọc lại yêu cầu tuyển người cho cả nhóm"),
     p("The first plan calls for 1,145 people in each arm, giving a total of 2,290. With a target half as large, the plan grows to more than nine thousand people. A manager who can recruit only three thousand people now has a concrete choice between accepting lower sensitivity to small changes and finding a way to measure the outcome more precisely.",
       "Kế hoạch đầu cần 1.145 người mỗi nhóm, tổng cộng 2.290. Khi mục tiêu giảm một nửa, kế hoạch tăng lên hơn chín nghìn người. Quản lý chỉ tuyển được ba nghìn người giờ có lựa chọn cụ thể giữa chấp nhận độ nhạy thấp hơn với thay đổi nhỏ và tìm cách đo kết quả chính xác hơn."),
+    p("If only nine out of ten invitees provide usable data, divide 2,290 by 0.9 and round up to 2,545 invitations. For equal groups from the outset, invite 2,546. This covers the shortfall in numbers, but if people who encounter errors are more likely to leave, the remaining group may look unusually successful.",
+      "Nếu cứ mời mười người thì chỉ chín người có kết quả dùng được, số cần mời là 2.290 chia 0,9, được hơn 2.544 người nên phải làm tròn lên thành 2.545. Nếu cần chia đều ngay từ lúc mời thì lấy 2.546 người. Cách bù này chỉ giải quyết chuyện thiếu số lượng, còn nếu người gặp lỗi hay bỏ cuộc hơn thì nhóm còn lại có thể cho kết quả quá đẹp."),
+    p("For repeat bookings the target becomes three extra returns per hundred people, from 20 to 23. The final lines use <code>proportion_effectsize</code> to put the two proportions on a common scale and <code>NormalIndPower</code> for independent groups. At 80% power and a 5% significance level we need about 2,941 people per group, well above the 1,145 planned for hours.",
+      "Nếu chỉ số chính là tỷ lệ đặt lại, câu hỏi lại thành cứ 100 người có thêm ba người quay lại, từ 20 lên 23. Hai dòng cuối dùng <code>proportion_effectsize</code> để đưa hai tỷ lệ lên cùng thang so sánh rồi dùng <code>NormalIndPower</code> cho hai nhóm độc lập. Với lực 80% và mức ý nghĩa 5%, ta cần khoảng 2.941 người mỗi nhóm, nên kế hoạch 1.145 người mỗi nhóm cho số giờ sẽ hụt xa."),
     p("The final scenario illustrates the cost of getting the spread wrong. Increasing the assumed standard deviation by one fifth adds just over a thousand people to the total requirement. It is worth asking whether the measurement period and population in the historical file resemble the proposed experiment before settling on either number.",
       "Kịch bản cuối minh hoạ cái giá của việc đoán sai độ phân tán. Tăng độ lệch chuẩn giả định thêm một phần năm làm tổng yêu cầu tăng hơn một nghìn người. Bạn nên hỏi khoảng thời gian đo và tổng thể trong tệp lịch sử có giống thí nghiệm dự kiến không trước khi chốt con số."),
     p("There is a useful distinction between planning with power and reading a completed study. Once the experiment has finished, using the observed effect as the target for another power calculation largely repeats information from the test result. The interval for the effect is more helpful when the team wants to know which practically important changes remain plausible.",

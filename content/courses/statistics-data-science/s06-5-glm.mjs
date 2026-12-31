@@ -7,7 +7,7 @@ export default bai({
     h("Two ways to describe a return visit",
       "Hai cách mô tả lượt quay lại"),
     p("Imagine a group of a hundred visitors in which twenty return and eighty stay away. You could say one person in five returns, or you could say that for every returning visitor there are four who stay away. The first description is a probability, while the second compares successes with failures and gives odds of one to four.",
-      "Bạn hình dung nhóm một trăm khách có hai mươi người quay lại và tám mươi người không quay lại. Bạn có thể nói cứ năm người có một người quay lại hoặc cứ một khách quay lại có bốn người không quay lại. Cách đầu là xác suất, cách thứ hai so thành công với thất bại và cho số chênh (odds) một trên bốn."),
+      "Trong một trăm khách có hai mươi người quay lại, vậy cứ năm người có một người đặt lại, tức xác suất là một phần năm. Nhưng nếu chỉ so với tám mươi người không quay lại, cứ một người đặt lại thì có bốn người không đặt. Tỷ số giữa hai nhóm ấy gọi là số chênh (odds), ở đây bằng một phần tư."),
     p("Now imagine a second group where forty return and sixty stay away. The probability doubles, but the odds go from one quarter to two thirds. The odds ratio is the new odds divided by the old odds, which in this example is eight thirds, well above two.",
       "Giờ bạn hình dung nhóm thứ hai có bốn mươi người quay lại và sáu mươi người không quay lại. Xác suất tăng gấp đôi nhưng số chênh đi từ một phần tư lên hai phần ba. Tỷ số chênh (odds ratio) là số chênh mới chia số chênh cũ, ở đây bằng tám phần ba, lớn hơn hai khá nhiều."),
     soDo("A[Choose the outcome] --> B[Model the mean on a transformed scale]; B --> C[Convert back]; C --> D[Report the comparison]",
@@ -25,8 +25,9 @@ data = pd.read_csv("experiment.csv")
 data["new"] = (data.variant == "new").astype(int)
 fit = smf.glm("booked_again ~ new", data, family=sm.families.Binomial()).fit()
 ratio = np.exp(fit.params["new"])
-print("rates", fit.predict({"new": [0, 1]}).to_numpy().round(4))
+print("rates", fit.predict(pd.DataFrame({"new": [0, 1]})).to_numpy().round(4))
 print("odds ratio", round(ratio, 3))
+print("interval", np.exp(fit.conf_int().loc["new"]).to_numpy().round(3))
 rng = np.random.default_rng(65)
 for p in (.05, .5):
     odds = p / (1 - p) * ratio
@@ -34,20 +35,21 @@ for p in (.05, .5):
     print(p, round(q, 4), rng.binomial(10000, q))`,
 `rates [0.205  0.2349]
 odds ratio 1.191
+interval [1.054 1.346]
 0.05 0.059 568
 0.5 0.5436 5407`, 'python'),
-    p("The first lines create a numerical indicator and fit a binomial model for the binary outcome. The predictions give probabilities for the two screens and the exponential of the new coefficient gives their odds ratio. The loop converts each starting probability to odds, multiplies by that ratio and converts back before drawing the number of returning visitors.",
-      "Những dòng đầu tạo chỉ báo số rồi khớp mô hình nhị thức cho kết quả nhị phân. Dự đoán cho xác suất của hai giao diện và hàm mũ của hệ số mới cho tỷ số chênh. Vòng lặp đổi mỗi xác suất ban đầu thành số chênh, nhân tỷ số rồi đổi ngược trước khi rút số khách quay lại."),
-    p("The simulation gives different gains because the same multiplication of odds has different consequences near the middle of the probability scale and near its ends. For a product discussion the observed rates are particularly useful. They put the change in the experiment at about three additional returning users per hundred assigned to the new screen.",
-      "Mô phỏng cho các mức tăng khác nhau vì cùng phép nhân số chênh có hệ quả khác nhau ở giữa thang xác suất và gần hai đầu. Với thảo luận sản phẩm, tỷ lệ quan sát đặc biệt hữu ích. Chúng cho mức thay đổi trong thí nghiệm khoảng ba người quay lại thêm trên trăm người được chia vào giao diện mới."),
+    p("The <code>new</code> line marks the new screen with one and the old screen with zero. We fit a binomial model because each person has two possible outcomes, then pass a two-row table to <code>predict</code> to read the old rate first and the new rate second. The <code>new</code> coefficient is on a logarithmic scale, so exponentiating gives the odds ratio of 1.191. Doing the same to both endpoints gives a 95% interval from 1.054 to 1.346.",
+      "Dòng <code>new</code> đánh dấu giao diện mới bằng một, còn giao diện cũ bằng không. Ta khớp mô hình nhị thức vì mỗi người chỉ có hai khả năng, rồi đưa bảng hai dòng vào <code>predict</code> để đọc tỷ lệ cũ trước, mới sau. Hệ số của <code>new</code> nằm trên thang logarit nên phải lấy hàm mũ để được tỷ số chênh 1,191. Đổi thang cả hai đầu khoảng theo cách ấy cho khoảng 95% từ 1,054 đến 1,346."),
+    p("Start with fifty returns per hundred, giving odds of fifty divided by fifty, or one. Multiply by 1.191 and divide by one plus 1.191 to get a probability near 54.36%. The loop does this for starting rates of 5% and 50%, then draws the count of returns in 10,000 trials. The same odds ratio adds less than one percentage point at the lower baseline and more than four at the higher one.",
+      "Thử bắt đầu từ 50 người quay lại trên 100, tức số chênh là 50 chia 50, bằng một. Nhân với 1,191 rồi chia cho một cộng 1,191 thì xác suất mới khoảng 54,36%. Vòng lặp làm đúng việc ấy cho hai mức ban đầu 5% và 50%, rồi rút số người quay lại trong 10.000 lượt giả lập. Cùng một tỷ số chênh nhưng mức tăng ở nhóm đầu chưa tới một điểm phần trăm, còn nhóm sau tăng hơn bốn điểm."),
     h("What the model transforms",
       "Mô hình biến đổi đại lượng nào?"),
     p("A generalized linear model, or GLM, connects the expected outcome to a linear combination of predictors through a link function. For logistic regression the link is the logit, the natural logarithm of the odds. If p is the probability of returning, the odds are p divided by one minus p, and taking the logarithm gives a scale that can extend in either direction.",
       "Mô hình tuyến tính tổng quát (generalized linear model, GLM) nối kết quả kỳ vọng với tổ hợp tuyến tính của biến giải thích qua hàm liên kết (link function). Với hồi quy logistic, hàm liên kết là logit, logarit tự nhiên của số chênh. Nếu p là xác suất quay lại thì số chênh bằng p chia một trừ p, còn lấy logarit cho thang có thể mở rộng theo cả hai hướng."),
     p("A one-unit increase in an input adds its coefficient to the log odds at fixed values of the other predictors. Undoing the logarithm turns that addition into multiplication of the odds. The Machine Learning lesson on " + link("machine-learning", "ml-7-1-logistic-regression", "Logistic regression", "Hồi quy logistic")[0] + " covers classification, where a team might use the fitted probabilities to choose which users to contact.",
       "Tăng một đơn vị đầu vào cộng hệ số của nó vào log số chênh khi giữ cố định các biến khác. Đảo phép logarit biến phép cộng ấy thành phép nhân số chênh. Bài " + link("machine-learning", "ml-7-1-logistic-regression", "Logistic regression", "Hồi quy logistic")[1] + " của khoá Machine Learning trình bày phân loại, nơi nhóm có thể dùng xác suất khớp để chọn người cần liên hệ."),
-    h("When the outcome is a count",
-      "Khi kết quả là số đếm"),
+    h("When each row counts a day’s bookings",
+      "Khi mỗi dòng là số lượt đặt trong ngày"),
     p("Imagine counting bookings during a full day, then doing the same for a day when the rooms open for only half as long. Even at the same booking rate the expected counts would differ. A model for counts needs a clear observation window, and when exposure varies we can include the logarithm of exposure as a fixed contribution called an offset.",
       "Bạn hình dung đếm lượt đặt trong cả ngày rồi làm tương tự với ngày phòng chỉ mở nửa thời gian. Ngay cả khi tốc độ đặt giống nhau thì số đếm kỳ vọng vẫn khác. Mô hình số đếm cần cửa sổ quan sát rõ ràng, khi thời gian tiếp xúc thay đổi ta có thể đưa logarit của thời gian ấy vào như phần đóng góp cố định gọi là offset."),
     p("For equal daily windows, a Poisson regression often starts with the logarithm of the expected count as its link. Exponentiating a coefficient then gives a ratio of expected counts at fixed values of the other inputs. A weekend ratio of one half would mean the expected count is half the weekday count at the same point in the trend.",
@@ -83,18 +85,35 @@ for formula in (base, full):
     print(round(np.exp(fit.params["weekend"]), 3),
           round(fit.pearson_chi2 / fit.df_resid, 3))
 nb = smf.glm(full, days, family=sm.families.NegativeBinomial(alpha=.01)).fit()
-print("NB", round(np.exp(nb.params["weekend"]), 3))`,
+print("NB", round(np.exp(nb.params["weekend"]), 3))
+
+import warnings
+
+for formula in (base, full):
+    with warnings.catch_warnings(record=True) as notices:
+        estimated = smf.negativebinomial(formula, days).fit(disp=False)
+    print("alpha", round(estimated.params["alpha"], 4),
+          "converged", estimated.mle_retvals["converged"])
+    for notice in notices:
+        print(notice.category.__name__, notice.message)`,
 `0.558 1.418
 0.565 0.514
-NB 0.563`, 'python'),
-    p("The date column supplies the weekday number and the holiday flag, while the row index measures elapsed days in this complete ordered file. Each Pearson residual divides the observed minus fitted count by the model’s estimated standard deviation. Squaring and adding these deviations gives a diagnostic for the amount of variation left after fitting.",
-      "Cột ngày cung cấp số thứ trong tuần và cờ nghỉ, còn chỉ mục dòng đo số ngày trôi qua trong tệp đầy đủ đã xếp thứ tự. Mỗi phần dư Pearson chia số đếm quan sát trừ số khớp cho độ lệch chuẩn mô hình ước lượng. Bình phương rồi cộng sai lệch cho chỉ số chẩn đoán mức biến thiên còn lại sau khi khớp."),
+NB 0.563
+alpha 0.0077 converged True
+alpha 0.0 converged False
+ConvergenceWarning Maximum Likelihood optimization failed to converge. Check mle_retvals`, 'python'),
+    p("We parse the dates so weekday numbers starting at five identify Saturday and Sunday. Since the file contains consecutive days in order, the row index measures elapsed time. After marking the holiday, we fit one Poisson model with trend and weekend alone and another that also knows about the holiday. The print statement exponentiates the weekend coefficient before calculating the dispersion diagnostic.",
+      "Khi đọc tệp, ta chuyển cột ngày sang kiểu ngày tháng để nhận ra thứ Bảy và Chủ nhật qua số thứ từ 5 trở lên. Vì tệp có đủ ngày theo thứ tự, chỉ mục dòng cho biết bao nhiêu ngày đã trôi qua. Sau khi đánh dấu kỳ nghỉ, ta khớp lần lượt hai mô hình Poisson, một mô hình chỉ biết xu hướng và cuối tuần, mô hình kia biết thêm ngày nghỉ. Dòng in lấy hàm mũ hệ số cuối tuần rồi mới tính chỉ số phân tán."),
+    p("Suppose the model predicts 25 bookings and we observe 30. Under Poisson the standard deviation is the square root of 25, or five bookings, so the Pearson residual is the five-booking miss divided by five, giving one. We square these residuals, add them and divide by the number of days minus the number of fitted coefficients. If the model captures the variability well, the result should be near one.",
+      "Giả sử máy dự đoán 25 lượt mà thực tế có 30. Theo Poisson, độ lệch chuẩn là căn của 25, tức năm lượt, nên phần dư Pearson bằng năm lượt chênh chia cho năm, ra một. Ta bình phương từng phần dư như thế, cộng lại rồi chia cho số ngày trừ số hệ số đã khớp. Nếu mô hình mô tả đúng mức dao động, kết quả thường quanh một."),
     h("Why the holiday changes the diagnosis",
       "Vì sao kỳ nghỉ làm đổi chẩn đoán"),
     p("The first fit leaves more variation than a simple Poisson model would suggest. Once we account for the holiday, the diagnostic drops below one, indicating less variation than that model expects. This example shows why checking the mean structure can matter more than switching to a distribution that automatically allows larger variance.",
       "Mô hình đầu để lại biến thiên lớn hơn mức mô hình Poisson đơn giản gợi ý. Khi tính đến kỳ nghỉ, chỉ số chẩn đoán xuống dưới một, cho thấy biến thiên ít hơn mức mô hình kỳ vọng. Ví dụ này cho thấy vì sao kiểm cấu trúc trung bình có thể quan trọng hơn đổi sang phân phối tự động cho phép phương sai lớn hơn."),
-    p("The negative binomial fit uses a fixed illustrative value for the extra dispersion parameter, so the code has imposed a particular amount of extra variation. The weekend ratio changes little, but that agreement alone gives us no reason to prefer the second model. We would need to examine how well each model represents the daily variation and the residual patterns over time.",
-      "Mô hình nhị thức âm dùng giá trị minh hoạ cố định cho tham số phân tán thêm nên mã đã áp đặt một mức biến thiên thêm cụ thể. Tỷ số cuối tuần đổi ít nhưng riêng sự tương đồng ấy chưa đủ lý do ưu tiên mô hình thứ hai. Ta cần xem mỗi mô hình biểu diễn biến thiên ngày và xu hướng phần dư theo thời gian tốt đến đâu."),
+    p("The <code>NB</code> line gives a weekend ratio of 0.563 when we fix the extra dispersion parameter <code>alpha</code> at 0.01. Letting <code>negativebinomial</code> estimate it gives about 0.0077 before accounting for holidays. With the holiday included the estimate approaches zero and the fit fails to converge. That suggests movement toward the Poisson boundary, so we should treat the estimate cautiously.",
+      "Dòng <code>NB</code> cho tỷ số cuối tuần 0,563 khi ta đặt sẵn mức phân tán thêm <code>alpha</code> bằng 0,01. Nếu để máy tự tìm mức ấy bằng <code>negativebinomial</code>, mô hình chưa biết kỳ nghỉ cho khoảng 0,0077. Thêm kỳ nghỉ thì ước lượng tiến sát không và phép khớp báo chưa hội tụ, nên ta chỉ đọc đây là dấu hiệu mô hình đang tiến về biên Poisson, chưa thể coi đó là ước lượng đáng tin."),
+    p("This fits the diagnostic of 0.514. Once the holiday is included, counts vary less than Poisson predicts, while the negative binomial can only add variance. Switching just because the first diagnostic was 1.418 would miss the main feature of the data, a nine-day stretch with demand far below ordinary levels.",
+      "Chuyện này khớp với chỉ số 0,514 ở trên. Khi đã tính đến kỳ nghỉ, số lượt đặt dao động ít hơn mức Poisson dự kiến, trong khi nhị thức âm chỉ cho phép thêm phương sai. Nếu cứ đổi sang nhị thức âm vì thấy chỉ số ban đầu 1,418, ta sẽ bỏ qua điều quan trọng nhất là cả chín ngày nghỉ đều có nhu cầu khác hẳn ngày thường."),
     p("The bookings on 20 May and 7 October 2026 were deliberately raised in the teaching data. An analyst who did not know that rule could check the calendar for special events and inspect the largest residuals before making a staffing decision. A ratio averaged across the whole year can hide precisely the days when the rooms need extra help.",
       "Lượt đặt ngày 20 tháng 5 và 7 tháng 10 năm 2026 được chủ động tăng trong dữ liệu học tập. Người phân tích chưa biết quy luật ấy có thể kiểm lịch sự kiện đặc biệt và xem phần dư lớn nhất trước khi quyết định xếp người. Tỷ số trung bình cả năm có thể che đúng những ngày phòng cần hỗ trợ thêm."),
   ],

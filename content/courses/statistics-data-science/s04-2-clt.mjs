@@ -4,10 +4,10 @@ export default bai({
   lead: ["A LabFlow planner wants one number for daily demand, but a holiday nearly empties the rooms. She wonders whether an average based on a handful of days is trustworthy. You’ll run a rehearsal with the actual daily counts, learn how fast the uncertainty shrinks, and see a case where a very large sample can still miss the largest costs.",
       "Người lập lịch LabFlow muốn có một con số cho nhu cầu mỗi ngày, nhưng vào dịp nghỉ các phòng gần như trống. Chị băn khoăn liệu trung bình tính từ vài ngày có đáng tin không. Bạn sẽ thử với số lượt đặt từng ngày, tìm hiểu độ bất định giảm nhanh tới đâu và xem một trường hợp mẫu rất lớn vẫn có thể bỏ sót những khoản tốn kém nhất."],
   noiDung: [
-    h("The busiest day can travel with you",
-      "Ngày bận nhất có thể đi theo bạn"),
-    p("Imagine that the planner has a deck of cards, each showing the number of bookings on one day. One card from a quiet holiday can pull the average of four cards down sharply. In a pile of sixty-four cards the same holiday gets a much smaller share of the total, and other unusually busy days may balance it out.",
-      "Bạn hình dung người lập lịch có bộ thẻ, mỗi thẻ ghi số lượt đặt trong một ngày. Một thẻ rơi vào kỳ nghỉ vắng khách có thể kéo trung bình của bốn thẻ xuống mạnh. Trong chồng sáu mươi tư thẻ, ngày nghỉ ấy chiếm phần nhỏ hơn nhiều trong tổng, còn vài ngày đông bất thường có thể bù lại."),
+    h("How far can one holiday pull the average down?",
+      "Một ngày nghỉ kéo trung bình xuống bao nhiêu?"),
+    p("Suppose your four cards show 80, 80, 80 and 20 bookings. One holiday pulls the average from 80 down to 65, but with 63 ordinary days at 80 and one at 20 the mean stays above 79. How much precision do we actually gain from a bigger pile? Let’s draw some cards and see.",
+      "Giả sử bốn ngày bạn rút được có 80, 80, 80 và 20 lượt đặt. Chỉ một ngày nghỉ đã kéo trung bình từ 80 xuống 65 lượt, nhưng nếu 63 ngày đều có 80 lượt và chỉ một ngày có 20 thì trung bình vẫn trên 79. Vậy cứ gom thêm ngày là biết trung bình chính xác hơn bao nhiêu? Mình thử rút thăm để xem."),
     p("For this exercise the deck is the 480 days in daily.csv from " + link("statistics-data-science", "stats-ds-0-1-cai-dat", "Lesson 0.1", "bài 0.1")[0] + ". We return each card before the next draw, so each pick has the same distribution and knowing the last pick tells us nothing about the next one. This is what independent and identically distributed observations mean in our rehearsal.",
       "Trong bài tập này bộ thẻ gồm 480 ngày trong daily.csv của bộ dữ liệu ở " + link("statistics-data-science", "stats-ds-0-1-cai-dat", "Lesson 0.1", "bài 0.1")[1] + ". Ta trả lại thẻ trước khi rút tiếp nên mỗi lần rút có cùng phân phối và biết lần trước cũng chẳng giúp đoán lần sau. Đó là ý nghĩa của các quan sát độc lập và cùng phân phối trong lần thử này."),
     soDo("A[Daily cards] --> B[Draw with replacement]; B --> C[Average each pile]; C --> D[Measure the spread]",
@@ -30,20 +30,31 @@ for ax, n in zip(fig.subplots(1, 3), (1, 4, 64)):
     ax.set_title(f"n = {n}")
     print(n, round(means.std(), 2), round(skew(means), 2))
 fig.tight_layout()
-fig.savefig("piles.png")`,
+fig.savefig("piles.png")
+
+import statsmodels.formula.api as smf
+
+days = pd.read_csv("daily.csv")
+print("lag 1", round(days.bookings.autocorr(), 3))
+print("independent", round(days.bookings.sem(), 3))
+hac = smf.ols("bookings ~ 1", days).fit(cov_type="HAC", cov_kwds={"maxlags": 14})
+print("HAC", round(hac.bse.iloc[0], 3))`,
 `1 21.79 -0.76
 4 10.62 -0.35
-64 2.68 -0.05`, 'python'),
-    p("The array has one row per pile and one column per draw, so averaging along axis one leaves one value per pile. The loop prints the standard deviation of those averages and their skewness, a measure that becomes negative when the long tail points towards smaller numbers. Saving the figure lets you inspect the three panels after the script exits.",
-      "Mảng có mỗi hàng là một chồng, mỗi cột là một lần rút, nên tính trung bình theo trục một để lại một giá trị mỗi chồng. Vòng lặp in độ lệch chuẩn của các trung bình và độ lệch hình dạng, đại lượng mang dấu âm khi đuôi dài hướng về số nhỏ. Lưu hình giúp bạn xem ba ô sau khi script kết thúc."),
-    p("The one-card panel has a separate cluster of very quiet days. By four cards you can still see a long left tail, whereas the sixty-four-card panel has a rounded center and much more balanced sides. The daily values themselves keep their original distribution throughout this exercise.",
-      "Ô một thẻ có một cụm riêng gồm các ngày rất vắng. Đến bốn thẻ bạn vẫn thấy đuôi trái dài, còn ô sáu mươi tư thẻ có đỉnh tròn và hai phía cân đối hơn nhiều. Bản thân số lượt đặt từng ngày vẫn giữ nguyên phân phối ban đầu suốt bài tập."),
+64 2.68 -0.05
+lag 1 0.516
+independent 0.983
+HAC 1.842`, 'python'),
+    p("After reading the booking counts, seed 43 lets us reproduce the draws. The loop pairs the three panels with pile sizes 1, 4 and 64, drawing 10,000 rows of cards for each panel. Averaging along <code>axis=1</code> gives one number per row for the 35 histogram bins. After the panel label, the script prints the standard deviation of the means and their skewness, which is negative when the longer tail points toward smaller values.",
+      "Sau khi đọc số lượt đặt, ta dùng hạt giống 43 để lần sau rút lại được đúng các thẻ này. Vòng lặp ghép ba ô hình với ba cỡ chồng 1, 4 và 64, mỗi ô có 10.000 hàng thẻ, mỗi hàng là một chồng. Lấy trung bình theo <code>axis=1</code> cho ta một số mỗi hàng để chia vào 35 cột trên hình. Sau tên ô, máy in độ lệch chuẩn của các trung bình và độ xiên (skewness), đại lượng mang dấu âm khi đuôi dài hướng về số nhỏ."),
+    p("Open <code>piles.png</code> and look at the far left of the first panel, where the holiday cluster sits apart from the other days. The four-card panel still has a long left tail, but at 64 cards the sides nearly balance and skewness is down to −0.05. To see how much the distribution has narrowed, compare 21.79 and 2.68 in the middle column since the panels use different horizontal scales.",
+      "Mở <code>piles.png</code> rồi nhìn sang trái ô đầu, bạn sẽ thấy một cụm ngày nghỉ tách hẳn khỏi phần còn lại. Đến ô bốn thẻ, phần đuôi trái vẫn còn dài, nhưng sang ô 64 thẻ thì hai phía gần cân nhau, độ xiên chỉ còn −0,05. Muốn biết đám số đã co lại bao nhiêu, bạn nhìn hai mốc 21,79 và 2,68 ở cột giữa, vì mỗi ô dùng một thang ngang riêng."),
     h("What the theorem promises",
       "Định lý đảm bảo điều gì?"),
-    p("The central limit theorem explains the emerging bell shape. For independent draws from the same distribution with finite, positive variance, the distribution of the sample mean approaches a normal shape as the sample grows, once we center it and measure distances in units of its own spread. That qualification matters because the unscaled averages are also getting closer together.",
-      "Định lý giới hạn trung tâm (central limit theorem) giải thích hình chuông đang hiện ra. Với các lần rút độc lập từ cùng phân phối có phương sai hữu hạn và dương, phân phối của trung bình mẫu tiến gần dạng chuẩn khi mẫu lớn dần, sau khi ta đưa tâm về không và đo khoảng cách theo đơn vị độ phân tán của chính nó. Điều kiện đổi thang đo quan trọng vì các trung bình gốc cũng đang xích lại gần nhau."),
-    p("The standard deviation of an estimate across repeated samples is its standard error. For the mean in our drawing game it is σ divided by √n, where σ is the standard deviation of one draw and n counts the draws in each pile. The square root explains why moving from four to sixty-four cards cuts the standard error by a factor of four even though the work grows sixteenfold.",
-      "Độ lệch chuẩn của một ước lượng qua các mẫu lặp lại gọi là sai số chuẩn (standard error). Với trung bình trong trò rút thẻ, nó bằng σ chia cho √n, trong đó σ là độ lệch chuẩn của một lần rút còn n đếm số lần rút trong mỗi chồng. Căn bậc hai giải thích vì sao tăng từ bốn lên sáu mươi tư thẻ làm sai số chuẩn giảm bốn lần dù công việc tăng mười sáu lần."),
+    p("Why does a bell emerge when the daily counts still have a whole cluster of holidays? The central limit theorem says that for independent draws from the same distribution with positive finite variance, the averages approach a normal shape as the piles grow. We subtract the population mean and measure distances in standard deviations of the averages, much as we zoomed in on the last panel to compare its two sides.",
+      "Tại sao hình chuông lại xuất hiện dù số lượt đặt từng ngày vẫn có cả một cụm ngày nghỉ? Định lý giới hạn trung tâm nói rằng nếu mỗi thẻ được rút độc lập từ cùng một bộ có phương sai hữu hạn và dương, thì khi chồng thẻ lớn dần, các trung bình sẽ có hình dạng ngày càng gần phân phối chuẩn. Để nhìn rõ hình dáng ấy, ta trừ đi trung bình của cả bộ rồi đo khoảng cách theo độ lệch chuẩn của các trung bình, cũng như khi phóng to ô cuối để xem hai bên có cân nhau không."),
+    p("Suppose one card has a standard deviation of 22 bookings. The mean of four independent cards has a spread of 11, and the mean of 64 has a spread of just 2.75. The standard deviation of an estimate over repeated samples is its standard error. For a mean we write σ/√n, meaning σ, the standard deviation of one draw, divided by the square root of n, the number of cards in each pile.",
+      "Giả sử một thẻ có độ lệch chuẩn 22 lượt, thì trung bình của bốn thẻ độc lập có độ lệch chuẩn 11 lượt, còn 64 thẻ chỉ khoảng 2,75 lượt. Độ dao động của chính con số ta ước lượng qua nhiều lần lấy mẫu gọi là sai số chuẩn (standard error). Với trung bình, ta viết σ/√n, đọc là lấy σ, độ lệch chuẩn của một lần rút, chia cho căn bậc hai của n, số thẻ trong mỗi chồng."),
     p("If you have just one pile, you can estimate σ with the sample standard deviation using n minus one in the variance calculation. The estimated standard error also varies from sample to sample, especially when a small pile happens to contain only ordinary days. " + link("math-for-ml", "math-ml-8-4-bien-ngau-nhien", "Random variables, expectation and variance", "Biến ngẫu nhiên, kỳ vọng và phương sai")[0] + " explains why the variances of independent contributions add.",
       "Nếu chỉ có một chồng, bạn có thể ước lượng σ bằng độ lệch chuẩn mẫu với mẫu số n trừ một khi tính phương sai. Sai số chuẩn ước lượng cũng thay đổi giữa các mẫu, nhất là khi chồng nhỏ tình cờ chỉ có ngày bình thường. Bài " + link("math-for-ml", "math-ml-8-4-bien-ngau-nhien", "Random variables, expectation and variance", "Biến ngẫu nhiên, kỳ vọng và phương sai")[1] + " giải thích vì sao phương sai của các phần đóng góp độc lập cộng được với nhau."),
     h("A check you can do before trusting the picture",
@@ -58,6 +69,10 @@ fig.savefig("piles.png")`,
       "Hai câu hỏi dẫn tới hai kế hoạch thu thập khác nhau. Với câu hỏi về thứ Ba bạn có thể tách ngày thường khỏi ngày nghỉ rồi xem nhu cầu đổi thế nào trong năm. Với trung bình của bộ thẻ hiện có, mỗi thẻ đã có cơ hội được chọn ngang nhau."),
     loi("A planner treats the next sixty-four consecutive days as sixty-four independent draws because the calendar has that many rows. A holiday affects several days together and demand trends upwards, so this calculation can give a misleading impression of stability. For a forecast you need a design that respects the calendar.",
       "Người lập lịch coi sáu mươi tư ngày liên tiếp sắp tới như từng lần rút độc lập vì lịch có đủ số dòng. Kỳ nghỉ ảnh hưởng nhiều ngày cùng lúc và nhu cầu tăng theo thời gian nên phép tính có thể tạo cảm giác ổn định giả. Muốn dự báo bạn cần cách làm tôn trọng thứ tự thời gian."),
+    p("In LabFlow’s actual sequence of 480 days, today’s count has a correlation of 0.516 with yesterday’s, so busy days tend to occur together. Treating the days as independent gives a standard error of just 0.983 bookings for the mean. Allowing nearby days to move together brings that figure up to 1.842, nearly twice as large.",
+      "Nếu giữ nguyên thứ tự 480 ngày ở LabFlow, số lượt hôm nay và hôm qua có hệ số tương quan 0,516, tức ngày đông thường đi cạnh ngày đông. Coi các ngày độc lập thì sai số chuẩn của trung bình chỉ là 0,983 lượt. Khi tính cả chuyện các ngày gần nhau có thể cùng đông hoặc cùng vắng, con số lên 1,842 lượt, gần gấp đôi."),
+    p("Here <code>bookings ~ 1</code> asks for a single fitted value across the file, which is the mean. The HAC standard error allows changing variability and accounts here for relationships between days up to 14 days apart. Two weeks is an illustrative choice, and forecasting next Tuesday still requires attention to the trend and holiday calendar.",
+      "Trong ví dụ này, <code>bookings ~ 1</code> bảo máy chỉ ước lượng một số chung cho cả tệp, chính là trung bình. Cách tính sai số chuẩn HAC cho phép độ dao động thay đổi và tính đến liên hệ giữa các ngày cách nhau tối đa 14 ngày ở đây. Mình chọn 14 để minh hoạ hai tuần, còn nếu muốn dự báo thứ Ba tới thì vẫn phải xét riêng xu hướng và lịch nghỉ."),
     h("When a rare repair dominates the bill",
       "Khi một lần sửa hiếm gặp chi phối hoá đơn"),
     p("Imagine a repair crew that usually works for one hour but occasionally spends a thousand hours on a major fault. Even a pile of a hundred records can miss every major fault if the chance per record is one in a thousand. In the exercise you will keep the booking data and add that hypothetical workload to see the problem directly.",
@@ -70,7 +85,7 @@ fig.savefig("piles.png")`,
     ["Simulate two thousand samples of size one hundred and one thousand. Count samples with no major incident and compare the median of the averages with the expected workload computed from the full deck.",
       "Mô phỏng hai nghìn mẫu với cỡ một trăm và một nghìn. Bạn đếm số mẫu không có sự cố lớn rồi so trung vị của các trung bình với khối lượng kỳ vọng tính từ cả bộ thẻ."],
     ["Explain why the second sample size still leaves a substantial chance of seeing no incident. Describe what extra information you would seek before recommending a staffing level.",
-      "Bạn giải thích vì sao cỡ mẫu thứ hai vẫn để lại khả năng đáng kể không gặp sự cố nào. Bạn nêu thêm thông tin cần tìm trước khi đề xuất mức nhân sự."],
+      "Vì sao rút đến một nghìn thẻ vẫn dễ bỏ lỡ sự cố lớn? Trước khi đề xuất số người trực, bạn muốn hỏi đội sửa chữa thêm điều gì?"],
   ],
   giai: [
     chay(`import numpy as np
@@ -87,8 +102,8 @@ for n in (100, 1000):
 `expected 75.6
 100 1777 75.02
 1000 763 75.48`, 'python'),
-    p("The binomial draw gives the number of incidents in each pile, saving us from generating a separate flag for every record. A thousand extra units once per thousand draws adds one unit to the expected workload, yet many samples miss that contribution altogether. A separate incident register could tell us more about the tail than ordinary days alone.",
-      "Phép rút nhị thức cho số sự cố trong mỗi chồng, giúp khỏi tạo cờ riêng cho từng hồ sơ. Một nghìn đơn vị thêm vào mỗi nghìn lần rút làm khối lượng kỳ vọng tăng một đơn vị, nhưng nhiều mẫu bỏ lỡ hẳn phần đó. Sổ sự cố riêng có thể cho biết về phần đuôi nhiều hơn dữ liệu ngày thường."),
+    p("The first line adds one to the deck average because one incident per thousand draws costs a thousand units. Inside the loop, <code>usual</code> holds the ordinary workload and <code>binomial</code> counts incidents per pile without flagging individual cards. Divide the extra work by the pile size and add it to the mean, and even at a thousand cards you still find 763 of 2,000 piles with no incident. Before setting staffing levels I would ask maintenance for a record of the longest repairs.",
+      "Dòng đầu lấy trung bình cả bộ thẻ rồi cộng một, vì cứ 1.000 lần rút ta kỳ vọng gặp một sự cố tốn 1.000 đơn vị. Trong vòng lặp, <code>usual</code> giữ phần việc thường ngày, còn <code>binomial</code> đếm số sự cố trong từng chồng mà khỏi phải đánh dấu từng thẻ. Chia phần việc phát sinh cho số thẻ rồi cộng vào trung bình, bạn sẽ thấy ngay cả khi rút 1.000 thẻ, vẫn có 763 trong 2.000 chồng không gặp sự cố nào. Muốn xếp người trực, mình sẽ hỏi đội bảo trì xem sổ sự cố ghi những lần sửa dài nhất thế nào."),
   ],
   tuKiem: [
     [["Does the theorem turn daily counts into normal data?","Định lý biến số lượt từng ngày thành dữ liệu chuẩn sao?"], ["The bell shape describes averages across samples. A single day still follows the original distribution with its holiday cluster.","Hình chuông mô tả trung bình qua các mẫu. Một ngày riêng vẫn theo phân phối gốc có cụm ngày nghỉ."]],

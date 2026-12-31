@@ -1,8 +1,8 @@
 import { bai, link, h, p, soDo, chay, loi } from './_chung.mjs';
 
 export default bai({
-  lead: ["A LabFlow report arrives with a single green cell and a p-value below five percent. The analyst tried several ways of defining a returning user and kept the version that looked clearest. You’ll recreate the problem with random data and turn the report into something a product manager can actually use.",
-      "Báo cáo LabFlow có đúng một ô xanh với p-value dưới năm phần trăm. Người phân tích đã thử vài cách định nghĩa người quay lại rồi giữ cách trông rõ ràng nhất. Bạn sẽ tái hiện vấn đề bằng dữ liệu ngẫu nhiên rồi sửa báo cáo để quản lý sản phẩm dùng được."],
+  lead: ["The LabFlow report has a single green cell because its p-value falls below 0.05. Ask around and you learn that the analyst tried several definitions of a returning user and kept the one that looked best. If we always chose that way, how often would a cell turn green even when the screen changed nothing? Let’s recreate the problem and revise the report.",
+      "Báo cáo LabFlow có đúng một ô xanh vì p-value dưới 0,05. Hỏi kỹ mới biết người phân tích đã thử vài cách tính tỷ lệ quay lại rồi chọn cách cho kết quả đẹp nhất. Nếu lần nào cũng chọn như thế thì ngay cả khi giao diện chẳng làm thay đổi gì, ô xanh sẽ xuất hiện thường xuyên đến đâu? Mình thử dựng lại tình huống ấy rồi sửa cách báo cáo."],
   noiDung: [
     h("The question you ask after seeing the answer",
       "Câu hỏi đặt ra sau khi thấy đáp án"),
@@ -27,8 +27,8 @@ print("median", round(np.median(best), 3))`,
 `planned 0.054
 selected 0.459
 median 0.056`, 'python'),
-    p("Each row represents a report and the columns represent possible analyses. The first comparison uses only the first column, while the second takes the smallest value in each row before applying the same cutoff. The final print shows the typical winning number, which can look persuasive even though every hypothesis in this rehearsal is true.",
-      "Mỗi hàng đại diện một báo cáo còn các cột là những cách phân tích có thể chọn. Phép so đầu chỉ dùng cột đầu, còn phép so thứ hai lấy giá trị nhỏ nhất từng hàng trước khi áp cùng ngưỡng. Dòng in cuối cho số thắng cuộc điển hình, trông có thể rất thuyết phục dù mọi giả thuyết không trong lần diễn thử đều đúng."),
+    p("Seed 53 lets us replay the game. Each row of <code>values</code> holds twelve analyses for one report, and <code>best</code> keeps the smallest number in each row. Sticking to the first column gives a green cell in 5.4% of reports. Looking through all twelve columns and keeping the best raises that figure to 45.9%, and even the median winning value is just 0.056.",
+      "Hạt giống 53 cho phép ta lặp lại đúng trò chơi này. Mỗi hàng trong <code>values</code> là một báo cáo có 12 cách phân tích, còn <code>best</code> giữ số nhỏ nhất từng hàng. Nếu chỉ xem cột đầu như đã hẹn, 5,4% báo cáo có ô xanh. Nếu xem cả 12 cột rồi chọn ô đẹp nhất, tỷ lệ lên tới 45,9%, và ngay cả con số ở giữa khi xếp các ô thắng cuộc cũng chỉ là 0,056."),
     p("Searching for a small p-value by adjusting the analysis is often called p-hacking. The garden of forking paths described by Gelman and Loken includes a subtler case where the analyst follows just one path but would have chosen a different one had the data looked different. A colleague could make every choice in good faith and still end up with an unreliable calculation.",
       "Điều chỉnh phân tích để tìm p-value nhỏ thường gọi là p-hacking. Hình ảnh khu vườn những lối đi rẽ nhánh (garden of forking paths) của Gelman và Loken còn có trường hợp tinh vi hơn khi người phân tích chỉ đi một đường nhưng sẽ chọn đường khác nếu dữ liệu trông khác. Đồng nghiệp có thể chọn mọi thứ với thiện ý mà vẫn thu được phép tính thiếu tin cậy."),
     h("Six principles for reading the result",
@@ -39,6 +39,8 @@ median 0.056`, 'python'),
       "Nguyên tắc thứ ba yêu cầu người quyết định nhìn xa hơn việc con số có vượt ngưỡng cố định hay không. Dữ liệu đổi chút ít có thể đưa hai thí nghiệm gần giống nhau sang hai phía của vạch ấy. Nguyên tắc thứ tư đòi hỏi báo cáo minh bạch, ở đây là công khai những cách phân tích đã cân nhắc, các trường hợp loại và lý do chọn kết quả trình bày."),
     p("The fifth principle separates statistical significance from the size and importance of a result. A large study can detect a tiny change in hours that makes no difference to staffing. The sixth warns that a p-value by itself gives limited evidence about a model, so we also examine the design, estimates, uncertainty and alternative explanations.",
       "Nguyên tắc thứ năm phân biệt ý nghĩa thống kê với độ lớn và tầm quan trọng của kết quả. Nghiên cứu lớn có thể phát hiện thay đổi giờ rất nhỏ chẳng ảnh hưởng xếp người. Nguyên tắc thứ sáu nhắc rằng riêng p-value chỉ cung cấp bằng chứng hạn chế về mô hình nên ta còn xem thiết kế, ước lượng, độ bất định và cách giải thích khác."),
+    p("The debate continued after the 2016 statement. In a 2019 editorial in <em>The American Statistician</em>, Wasserstein, Schirm and Lazar urged readers to drop the phrase “statistically significant,” while a task force appointed by the ASA president argued in 2021 for retaining properly used p-values and tests. For LabFlow, the common ground is to report the size of the gain alongside an interval.",
+      "Sau tuyên bố năm 2016, giới thống kê vẫn chưa thống nhất nên dùng cụm “có ý nghĩa thống kê” thế nào. Năm 2019, Wasserstein, Schirm và Lazar đề nghị bỏ hẳn cụm ấy trong bài xã luận trên <em>The American Statistician</em>, còn năm 2021 nhóm đặc nhiệm do chủ tịch ASA lập ra cho rằng vẫn nên giữ p-value và kiểm định khi dùng đúng. Với báo cáo LabFlow, điểm chung để bắt tay vào việc là ghi mức tăng kèm khoảng ước lượng."),
     h("What to do with a promising discovery",
       "Làm gì với phát hiện hứa hẹn?"),
     p("Suppose the mobile users appear to respond particularly well to the new design. That observation could inspire a new study with a clear prediction about the difference between devices. For the current report you can label the observation exploratory, preserve the whole set of comparisons and arrange a fresh experiment to test the prediction.",
@@ -53,9 +55,9 @@ median 0.056`, 'python'),
     ["Use the experiment file from " + link("statistics-data-science", "stats-ds-0-1-cai-dat", "Lesson 0.1", "bài 0.1")[0] + " to write a short report on repeat bookings. Treat the comparison across all assigned users as planned and the split by device as exploratory.",
       "Dùng tệp thí nghiệm trong bộ dữ liệu ở " + link("statistics-data-science", "stats-ds-0-1-cai-dat", "Lesson 0.1", "bài 0.1")[1] + " để viết báo cáo ngắn về đặt lại. Bạn coi phép so trên mọi người được chia nhóm là định trước và phần tách theo thiết bị là khám phá."],
     ["Print the two rates, the difference in points, an approximate interval and the two-sided p-value for each comparison. Keep every line even if the result looks disappointing.",
-      "Bạn in hai tỷ lệ, hiệu theo điểm phần trăm, khoảng xấp xỉ và p-value hai phía cho từng phép so. Giữ mọi dòng dù kết quả có vẻ đáng thất vọng."],
+      "Bạn in hai tỷ lệ, hiệu theo điểm phần trăm, khoảng xấp xỉ và p-value hai phía cho từng phép so. Nếu một dòng trông kém thuyết phục, cứ giữ lại để người đọc thấy cả ba phép so."],
     ["Decide whether the two subgroup results establish a difference between devices. Explain what you would compare directly in a follow-up experiment.",
-      "Bạn quyết định liệu hai kết quả nhóm con có xác lập khác biệt giữa thiết bị không. Bạn giải thích sẽ so trực tiếp đại lượng nào trong thí nghiệm tiếp theo."],
+      "Từ hai dòng kết quả theo thiết bị, liệu đã kết luận được giao diện mới có tác dụng khác nhau trên điện thoại và máy tính chưa? Nếu chưa, thí nghiệm tiếp theo cần so trực tiếp hai đại lượng nào?"],
   ],
   giai: [
     chay(`import numpy as np
@@ -80,8 +82,10 @@ for device, group in data.groupby("device"):
 `all [23.49 20.5   2.99  0.9   5.09] 0.0051
 desktop [23.67 21.11  2.55 -0.17  5.28] 0.0658
 mobile [23.23 19.6   3.63  0.35  6.91] 0.03`, 'python'),
-    p("The function takes the new rate minus the old rate and estimates its standard error using both sample sizes. The normal quantile gives the margin for an approximate interval, while the survival function counts the upper tail beyond the absolute standardized difference and doubling gives the two-sided probability. The subgroup intervals are individual intervals, with no adjustment for the search.",
-      "Hàm lấy tỷ lệ mới trừ cũ rồi ước lượng sai số chuẩn bằng cả hai cỡ mẫu. Phân vị chuẩn cho biên của khoảng xấp xỉ, còn hàm xác suất đuôi trên tính xác suất vượt hiệu chuẩn hoá tuyệt đối rồi nhân đôi để có xác suất hai phía. Các khoảng nhóm con là khoảng riêng lẻ, chưa hiệu chỉnh cho quá trình tìm kiếm."),
+    p("The <code>report</code> function separates the groups and averages the booking flags to get two rates. If the new rate were 23% and the old one 20%, <code>gap</code> would be three percentage points, but we also need the group sizes to judge how much that gap might fluctuate. The <code>se</code> line takes the square root of the sum of the estimated variances, and <code>margin</code> multiplies it by a normal cutoff for a 95% interval.",
+      "Hàm <code>report</code> tách hai nhóm rồi lấy trung bình cột đặt lại để có hai tỷ lệ. Nếu tỷ lệ mới là 23% và cũ là 20% thì <code>gap</code> bằng ba điểm phần trăm, nhưng để biết chênh lệch ấy dao động bao nhiêu ta còn cần cỡ từng nhóm. Dòng <code>se</code> cộng hai phương sai ước lượng rồi lấy căn, còn <code>margin</code> nhân kết quả với mốc chuẩn để dựng khoảng 95%."),
+    p("The print statement puts the two rates, their difference and both endpoints on the percentage scale. For the p-value, divide the gap by its standard error, take the magnitude and use <code>norm.sf</code> for the upper tail. Doubling includes decreases as well as increases. The function runs on the whole file before the device split, so the first line is the planned comparison.",
+      "Dòng in đổi hai tỷ lệ, hiệu và hai đầu khoảng sang đơn vị phần trăm. Riêng p-value được tính bằng cách chia hiệu cho sai số chuẩn, lấy độ lớn rồi dùng <code>norm.sf</code> đếm phần đuôi phía trên. Nhân đôi để tính cả hướng giảm, ta có phép kiểm hai phía. Hàm chạy một lần cho cả tệp rồi mới chạy riêng từng thiết bị, nên dòng đầu là kết quả đã hẹn từ trước."),
     h("The numbers that belong in the meeting",
       "Những con số cần đưa vào cuộc họp"),
     p("Across the full experiment, about twenty-three and a half percent of the new group returned compared with about twenty and a half percent of the old group. The estimated gain is nearly three percentage points, with a range from roughly one to five points at the stated confidence level. That is a useful starting point for a discussion about how many extra bookings the rooms can accommodate.",
@@ -94,7 +98,7 @@ mobile [23.23 19.6   3.63  0.35  6.91] 0.03`, 'python'),
   tuKiem: [
     [["What does a small p-value tell you?","P-value nhỏ cho biết gì?"], ["The observed statistic lies in a rarely visited part of the stated null model. A broken assumption could also make the result look unusual.","Thống kê quan sát nằm ở vùng hiếm gặp của mô hình không đã nêu. Giả định sai cũng có thể làm kết quả trông bất thường."]],
     [["Why keep unsuccessful comparisons?","Vì sao giữ phép so không thành công?"], ["They show how many opportunities the analysis had to produce a striking result. A reader can then assess the selection process.","Chúng cho biết phân tích có bao nhiêu cơ hội tạo kết quả nổi bật. Người đọc nhờ đó đánh giá được cách lựa chọn."]],
-    [["Is looking at subgroups always wrong?","Xem nhóm con luôn sai sao?"], ["Exploration can uncover useful hypotheses. The report should distinguish those discoveries from tests planned before examining the outcomes.","Khám phá có thể tìm ra giả thuyết hữu ích. Báo cáo cần phân biệt phát hiện ấy với phép kiểm định trước khi xem kết quả."]],
+    [["Is looking at subgroups always wrong?","Xem nhóm con luôn sai sao?"], ["Exploration can uncover useful hypotheses. The report should distinguish those discoveries from tests planned before examining the outcomes.","Khám phá có thể tìm ra giả thuyết hữu ích. Báo cáo cần tách phát hiện ấy khỏi phép kiểm đã lên kế hoạch từ trước khi xem kết quả."]],
     [["Can two different p-values prove a device effect?","Hai p-value khác nhau chứng minh tác động thiết bị được không?"], ["The two comparisons may have different precision. Test the difference between the estimated gains directly to address that question.","Hai phép so có thể có độ chính xác khác nhau. Bạn kiểm định trực tiếp hiệu giữa hai mức tăng ước lượng để trả lời câu hỏi ấy."]],
   ],
   phongVan: [

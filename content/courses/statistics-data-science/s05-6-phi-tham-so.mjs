@@ -26,8 +26,8 @@ for values in (a, changed):
           round(result.statistic / (len(a) * len(b)), 3), round(result.pvalue, 3))`,
 `8.57 218.5 0.546 0.626
 57.9 218.5 0.546 0.626`, 'python'),
-    p("The script takes the first twenty users in each group to keep the comparison easy to inspect. It changes the largest new value to a number beyond both groups, then runs the same calculation again. The fraction printed beside the mean counts new versus old pairs in which the new hours are higher, with half credit for equal values.",
-      "Script lấy hai mươi người đầu mỗi nhóm để dễ kiểm tra phép so. Nó đổi giá trị lớn nhất nhóm mới thành số vượt cả hai nhóm rồi chạy lại cùng phép tính. Tỷ lệ in cạnh trung bình đếm cặp mới và cũ có số giờ mới cao hơn, tính nửa điểm khi bằng nhau."),
+    p("After reading the file, we take the first twenty people per group and copy the new group to preserve the original. The <code>argmax</code> line finds the largest entry in the copy and replaces it with 1,000 hours. The loop runs Mann–Whitney on both versions, printing the mean, win count, fraction of wins across 400 pairs and p-value. Comparing the two lines tells us whether the change disturbed the ordering.",
+      "Đọc tệp xong, ta lấy 20 người đầu mỗi nhóm rồi sao chép nhóm mới để giữ nguyên dữ liệu gốc. Dòng <code>argmax</code> tìm vị trí lớn nhất trong bản sao và thay số giờ ở đó bằng 1.000. Vòng lặp chạy Mann–Whitney trên cả hai phiên bản, mỗi lần in trung bình, số điểm thắng, tỷ lệ thắng trên 400 cặp và p-value. Chỉ nhìn hai dòng này bạn đã thấy việc đổi số giờ có ảnh hưởng đến thứ tự hay không."),
     p("The Mann–Whitney U statistic for the first group counts those wins and half wins. Dividing by the number of possible cross-group pairs makes the statistic easier to explain to the coordinator. The p-value uses the null of identical distributions for independent observations, with an approximation that accounts for ties in this example.",
       "Thống kê U Mann–Whitney cho nhóm đầu đếm số lần thắng và nửa điểm đồng hạng. Chia cho số cặp có thể tạo giữa hai nhóm giúp giải thích thống kê dễ hơn cho người điều phối. P-value dùng giả thuyết không rằng phân phối giống nhau với quan sát độc lập, ở đây dùng xấp xỉ có tính đến đồng hạng."),
     h("What changes when the observations come in pairs?",
@@ -72,6 +72,9 @@ import pandas as pd
 from scipy import stats
 
 data = pd.read_csv("experiment.csv")
+for variant, group in data.groupby("variant"):
+    change = group.hours_after - group.hours_before
+    print(variant, round(change.median(), 1), round(change.mean(), 3))
 new = data[data.variant == "new"]
 diff = (new.hours_after - new.hours_before).round(1).to_numpy()
 print("zeros", (diff == 0).sum())
@@ -88,14 +91,18 @@ training = pd.read_csv("training.csv")
 groups = [g.error_score for _, g in training.groupby("semesters")]
 result = stats.kruskal(*groups)
 print("Kruskal", round(result.statistic, 2), result.pvalue < 1e-12)`,
-`zeros 62
+`new 0.4 0.392
+old 0.1 0.068
+zeros 62
 Wilcoxon 1718424.0 2.45e-26
 sign flips 0 0.0005
 Kruskal 1683.46 True`, 'python'),
-    p("Rounding the differences to the recorded precision prevents tiny floating-point discrepancies from splitting ties. The rank sum uses positive and negative signs, and the simulated signs multiply the same rank vector in every row. A zero hit count only tells us that the observed statistic is far into the simulated tail at this resolution.",
-      "Làm tròn hiệu theo độ chính xác ghi nhận tránh sai khác dấu phẩy động nhỏ làm tách đồng hạng. Tổng hạng dùng dấu dương âm, còn dấu mô phỏng nhân cùng vectơ hạng trong mỗi hàng. Số lượt trúng bằng không chỉ cho biết thống kê quan sát nằm xa ở đuôi mô phỏng với độ phân giải này."),
-    p("The paired result concerns change over time among new users, so a common change in demand could contribute to it. The training comparison concerns experience groups, which may differ in the kinds of work they do and who signs up for guidance. Both findings deserve a design that isolates the proposed intervention before making a causal claim.",
-      "Kết quả theo cặp nói về thay đổi theo thời gian trong nhóm mới nên nhu cầu chung thay đổi có thể góp phần. Phép so hướng dẫn xét nhóm kinh nghiệm có thể khác nhau về loại việc và người đăng ký. Cả hai phát hiện cần thiết kế tách riêng can thiệp dự kiến trước khi phát biểu nhân quả."),
+    p("First we subtract earlier hours from later hours for both groups and print the median and mean of each group, including people whose hours stayed unchanged. Returning to the new group for the test, we round each difference to one decimal place so floating-point errors cannot split tied changes. There are 62 unchanged users, whose zero differences we remove before calling Wilcoxon.",
+      "Đầu tiên ta lấy giờ sau trừ giờ trước cho cả hai nhóm rồi in trung vị và trung bình của từng nhóm, kể cả người không đổi giờ. Khi quay lại nhóm mới để kiểm định, ta làm tròn hiệu về một chữ số thập phân để hai mức tăng bằng nhau không bị tách hạng vì sai số máy tính. Có 62 người không đổi giờ, nên ta bỏ đúng các hiệu bằng không trước khi gọi Wilcoxon."),
+    p("The <code>rankdata</code> line ranks the magnitudes, then we multiply each rank by its original sign and add the products. The <code>@</code> operator does both jobs, and <code>abs</code> lets us count both directions. Each row of <code>signs</code> is another arrangement of signs. None of the 2,000 draws reaches the observed magnitude, so including the original gives 0.0005. That reflects the resolution of the simulation, while the Wilcoxon approximation gives 2.45e-26.",
+      "Dòng <code>rankdata</code> xếp hạng độ lớn của hiệu, sau đó ta nhân từng hạng với dấu gốc rồi cộng lại. Ký hiệu <code>@</code> làm cả hai việc ấy trong một lần, còn <code>abs</code> giúp so cả hai chiều. Mỗi hàng trong <code>signs</code> là một cách đảo dấu mới, và cả 2.000 lần đều chưa đạt độ lớn quan sát, nên phép tính có cộng thêm lượt gốc cho ra 0,0005. Con số này chỉ cho thấy độ phân giải của lần mô phỏng, còn phép xấp xỉ Wilcoxon cho p-value 2,45e-26."),
+    p("It is tempting to credit the new screen with the median gain of 0.4 hours in the new group, whose mean gain was 0.392. Yet even the old group gained a median 0.1 hours and a mean 0.068 hours with the same screen as before. To isolate the redesign I would compare changes across groups. For the training file at the end, we group scores by six experience levels and apply Kruskal–Wallis, which likewise cannot attribute a difference to the guidance session.",
+      "Đọc đến đây dễ tưởng giao diện mới giúp mỗi người tăng 0,4 giờ, vì đó là trung vị mức tăng nhóm mới, còn trung bình là 0,392 giờ. Nhưng ngay nhóm cũ cũng tăng 0,1 giờ ở trung vị và 0,068 giờ ở trung bình, dù giao diện vẫn như trước. Muốn biết phần nào do đổi giao diện, mình sẽ so mức thay đổi giữa hai nhóm. Với tệp hướng dẫn ở cuối bài, ta gom điểm lỗi theo sáu mức kinh nghiệm rồi kiểm tra bằng Kruskal–Wallis, cũng chưa thể quy khác biệt ấy cho buổi hướng dẫn."),
   ],
   tuKiem: [
     [["Why give ties half credit?","Vì sao đồng hạng nhận nửa điểm?"], ["Neither observation beats the other in a tied pair. Splitting the point treats both groups symmetrically.","Trong cặp bằng nhau không quan sát nào thắng. Chia đôi điểm đối xử hai nhóm đối xứng."]],

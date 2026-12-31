@@ -32,10 +32,10 @@ print(groups.iloc[[0, -1]].round(3))`,
 `           size   mean    std
 2.532493    253  0.056  1.511
 11.468371   115 -0.188  1.461`, 'python'),
-    p("The fitted values go on the horizontal axis and the residuals go vertically. The reference line marks a perfect fit for each record, and the small transparent points reveal where scores accumulate. The last two lines group residuals by fitted value and show the count, mean and spread for the lowest and highest fitted groups.",
-      "Giá trị khớp nằm trên trục ngang còn phần dư nằm dọc. Đường tham chiếu đánh dấu khớp hoàn hảo cho từng hồ sơ, các điểm nhỏ trong suốt cho thấy chỗ điểm tập trung. Hai dòng cuối nhóm phần dư theo giá trị khớp rồi cho số đếm, trung bình và độ phân tán ở nhóm khớp thấp nhất và cao nhất."),
-    p("The plot shows narrow vertical bands because only a few combinations of experience, attendance and risk are possible. Most points scatter around zero, and the lowest fitted values have a visible lower boundary. A second panel compares ordered residuals with normal quantiles, which would form a nearly straight line if the residual distribution were close to normal.",
-      "Đồ thị có các dải dọc hẹp vì chỉ có một số tổ hợp kinh nghiệm, tham dự và rủi ro. Phần lớn điểm rải quanh không, còn giá trị khớp thấp nhất có giới hạn dưới nhìn thấy được. Ô thứ hai so phần dư đã sắp thứ tự với phân vị chuẩn, vốn sẽ tạo đường gần thẳng nếu phân phối phần dư gần chuẩn."),
+    p("After fitting the model we open a figure with two panels. The left panel puts fitted scores on the horizontal axis and residuals on the vertical axis, with a line at zero for an exact fit. If the fitted score is three and the recorded score is five, the dot sits two units above that line. The right panel uses <code>probplot</code> to compare ordered residuals with the corresponding positions in a normal distribution.",
+      "Khớp xong mô hình, ta mở một hình có hai ô. Ô trái đặt điểm khớp trên trục ngang, phần dư trên trục dọc, rồi kẻ đường ngang ở số không để thấy chỗ mô hình đoán vừa đúng. Chẳng hạn điểm khớp là 3 mà người dùng ghi nhận 5 thì chấm nằm cao hơn đường ấy hai đơn vị. Ô phải dùng <code>probplot</code> để so phần dư đã sắp thứ tự với các mốc của phân phối chuẩn."),
+    p("Open <code>residuals.png</code> and the dots form vertical bands because people with the same semesters, work type and attendance get the same fitted score. To see how many people occupy a band, <code>groups</code> collects records by fitted score and computes the count, mean and standard deviation of residuals. The last line prints the outermost bands, with 253 people at the low end and 115 at the high end.",
+      "Mở <code>residuals.png</code>, bạn sẽ thấy các chấm xếp thành dải dọc vì người có cùng số học kỳ, cùng loại việc và cùng tình trạng tham dự nhận cùng điểm khớp. Để biết một dải có bao nhiêu người, dòng <code>groups</code> gom theo điểm khớp rồi tính số người, trung bình và độ lệch chuẩn phần dư. Dòng cuối chỉ in hai dải ngoài cùng, có 253 người ở đầu thấp và 115 người ở đầu cao."),
     h("Four questions for the reviewer",
       "Bốn câu hỏi cho người duyệt"),
     p("Linearity concerns the conditional mean. Our rule assumes each extra semester makes the same difference, so a curved pattern in the average residual by experience would suggest revisiting that assumption. A good overall fit can hide a problem in one subgroup, which is why it helps to inspect the residuals by risk category too.",
@@ -52,6 +52,8 @@ print(groups.iloc[[0, -1]].round(3))`,
       "Khách có tay dài bất thường có thể khó khớp, còn khách có chiều cao xa phạm vi thường gặp có thể kéo đường khớp về phía mình. Đặc tính thứ hai gọi là đòn bẩy (leverage) và phụ thuộc đầu vào. Khoảng cách Cook (Cook’s distance) kết hợp độ lớn phần dư với đòn bẩy để đo giá trị khớp sẽ đổi bao nhiêu nếu bỏ một hồ sơ."),
     p("For independent records with unequal error variances, a robust standard error called HC3 adjusts the uncertainty calculation using each residual and its leverage. A point with high leverage can make its own residual look artificially small, so HC3 increases the contribution from such points. The fitted coefficients stay the same because the adjustment changes the estimated covariance of the coefficients.",
       "Với hồ sơ độc lập có phương sai sai số không đều, sai số chuẩn vững HC3 điều chỉnh phép tính độ bất định bằng từng phần dư và đòn bẩy của nó. Điểm đòn bẩy cao có thể làm phần dư của chính nó nhỏ giả tạo nên HC3 tăng đóng góp từ các điểm ấy. Hệ số khớp giữ nguyên vì điều chỉnh thay đổi hiệp phương sai ước lượng của các hệ số."),
+    p("If one visitor makes ten bookings, all ten rows may reflect that person’s habit of arriving late. HC3 still treats the rows as independent, so in projects 13.2 and 13.3 check whether bookings from one person or readings from one machine belong in a cluster. For repeated records per user, the penultimate line of the solution allows errors within a cluster to move together while still requiring independence between clusters.",
+      "Nhưng nếu một người có mười lượt đặt thì mười dòng ấy có thể cùng mang thói quen đến muộn của người đó. HC3 vẫn coi các dòng độc lập, nên khi làm dự án 13.2 và 13.3 bạn cần xem có phải gom các lượt của cùng người hoặc cùng máy thành một cụm hay không. Với tệp nhiều lượt theo người, dòng áp chót trong lời giải cho phép sai số trong cùng cụm đi cùng nhau, còn giữa các cụm vẫn cần giả định độc lập."),
     h("What the two panels show together",
       "Hai ô đồ thị cho thấy gì khi xem cùng nhau?"),
     p("The normal comparison is close to a straight line through most of the plot. Near the ends there are fewer observations and a little more departure from the line. In the residual plot the lowest fitted group has a score near two and a half, so a residual below minus two and a half would require a negative observed score.",
@@ -90,13 +92,18 @@ i = distance.argmax()
 print(int(data.iloc[i].user_id), round(distance[i], 5),
       round(fit.resid.iloc[i], 3), round(influence.hat_matrix_diag[i], 5))
 reduced = smf.ols(formula, data.drop(index=data.index[i])).fit()
-print(round(reduced.params["trained"], 4))`,
+print(round(reduced.params["trained"], 4))
+clustered = smf.ols(formula, data).fit(cov_type="cluster", cov_kwds={"groups": data.user_id})
+print("cluster SE", round(clustered.bse["trained"], 4))`,
 `-1.0054 0.0592
 -1.0054 0.0605
 1984 0.00534 -4.868 0.00198
--1.0074`, 'python'),
-    p("The influence object supplies one distance and one leverage value per row. The maximum selects a positional index, so we use iloc to read the corresponding record and its actual index label to drop it. The resulting change in the attendance estimate is small compared with the standard error, which gives a useful scale for this particular check.",
-      "Đối tượng ảnh hưởng cung cấp một khoảng cách và một giá trị đòn bẩy mỗi dòng. Giá trị lớn nhất chọn chỉ số vị trí nên ta dùng iloc đọc hồ sơ tương ứng rồi dùng nhãn chỉ mục thực để bỏ. Mức đổi ước lượng tham dự nhỏ so với sai số chuẩn, tạo thang so hữu ích cho phép kiểm này."),
+-1.0074
+cluster SE 0.0604`, 'python'),
+    p("Both fits use the same formula, so the attendance coefficient stays at −1.0054 while HC3 raises its standard error from 0.0592 to 0.0605. Next <code>get_influence</code> calculates Cook’s distance for each row and <code>argmax</code> finds the largest one. Reading that position with <code>iloc</code> reveals user 1984, whose residual of −4.868 means the actual score was almost five points below the fitted one.",
+      "Hai lần khớp dùng cùng công thức nên hệ số tham dự đều là −1,0054, còn sai số chuẩn tăng từ 0,0592 lên 0,0605 khi dùng HC3. Tiếp theo, <code>get_influence</code> tính khoảng cách Cook cho từng dòng, rồi <code>argmax</code> tìm vị trí lớn nhất. Ta đọc đúng hồ sơ ấy bằng <code>iloc</code> và thấy người 1984 có phần dư −4,868, tức điểm thực thấp hơn dự đoán gần năm điểm."),
+    p("The same line shows leverage of 0.00198. To see how far this record pulls the coefficient, we look up the row label, drop just that record and refit. The coefficient moves to −1.0074, a shift of about 0.002 points, much smaller than the standard error. A mistake shared by a whole group could easily escape this check. The final two lines give a clustered standard error of 0.0604 here, with just one row per user. With repeated bookings the same identifier would bring all of one person’s visits into one cluster.",
+      "Dòng in còn cho biết đòn bẩy của hồ sơ ấy là 0,00198. Để xem người này kéo hệ số đi bao xa, ta lấy nhãn dòng tương ứng, bỏ đúng dòng ấy rồi khớp lại. Hệ số chỉ chuyển sang −1,0074, đổi khoảng 0,002 điểm, nhỏ hơn nhiều so với sai số chuẩn. Nếu cả nhóm chung người giám sát đều bị ghi sai thì bỏ một người sẽ khó phát hiện. Hai dòng cuối tính sai số chuẩn theo cụm, được 0,0604 ở đây vì mỗi người chỉ có một dòng. Với nhiều lượt đặt của cùng người, ta vẫn dùng mã người để gom các lượt ấy vào một cụm."),
   ],
   tuKiem: [
     [["What does a positive residual mean?","Phần dư dương nghĩa là gì?"], ["The observed score exceeds the fitted score. The model underestimated that particular observation.","Điểm quan sát vượt điểm khớp. Mô hình đã ước lượng thấp quan sát ấy."]],

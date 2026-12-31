@@ -1512,7 +1512,7 @@
   ]
  },
  "9-5-cham": {
-  "bam": "383aa7c78174c6",
+  "bam": "33266372448719",
   "ra": [
    "$ uv run check_lab9.py\n 6/6  the correct tour.py is green\n 4/4  the database of the folder is as it was\n 4/4  green in the opposite order as well\n 4/4  still green after a harmless change: other words in an error message\n 4/4  still green after a harmless change: one more field in the answers\n 4/4  still green after a harmless change: the checks in another order\nR1 R2 R2 R2 R2 R3 R4 R5 R5 R5 R5 R6 R6 R6 R6 R7 R8 R8 R8 R9 R9 R9 R9 R9 R10 R10 R10 R11 R11 R12 R12 R12 \n64/64  32 of 32 mistakes\n90 of 90 points",
    "$ uv run check_lab9.py\n 6/6  the correct tour.py is green\n 4/4  the database of the folder is as it was\n 4/4  green in the opposite order as well\n 4/4  still green after a harmless change: other words in an error message\n 4/4  still green after a harmless change: one more field in the answers\n 4/4  still green after a harmless change: the checks in another order\nR1 R2 R2 R2 R2 R3 R4 R5 R5 R5 R5 R6 R6 R6 R6 R7 R8 R8 R8 R9 R9 R9 R9 R9 R10 R10 R10 R11 R11 R12 R12 R12 \n64/64  32 of 32 mistakes\n90 of 90 points"

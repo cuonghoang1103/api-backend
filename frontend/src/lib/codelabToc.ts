@@ -44,6 +44,7 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
   'docker-practice': 'docker',
   'rag-practice': 'rag-vector-search',
   'agents-practice': 'ai-agents',
+  'statistics-practice': 'statistics-data-science',
   'fastapi-practice': 'fastapi',
 });
 
@@ -53,6 +54,13 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
  * `GET /courses/web-foundations` nặng ~300 KB chỉ để lấy 15 dòng tên. Thiếu tên ⇒ "Chương N".
  */
 export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>>>> = Object.freeze({
+  'statistics-practice': {
+    get 0() { return dich('Khoa học dữ liệu là gì, và vì sao thống kê đi trước', 'What data science is, and why statistics comes first'); },
+    get 1() { return dich('Dữ liệu và câu hỏi', 'Data and questions'); },
+    get 2() { return dich('Phân tích khám phá dữ liệu (EDA)', 'Exploratory data analysis (EDA)'); },
+    get 3() { return dich('Trực quan hoá không nói dối', 'Visualization that does not lie'); },
+    get 4() { return dich('Lấy mẫu, bootstrap và khoảng tin cậy', 'Sampling, the bootstrap and confidence intervals'); },
+  },
   'fastapi-practice': {
     get 0() { return dich('Vì sao FastAPI', 'Why FastAPI'); },
     get 1() { return dich('Routing và Pydantic căn bản', 'Routing and Pydantic basics'); },
@@ -426,15 +434,14 @@ export function soChuongCuaModule(m: Pick<ModuleToc, 'name' | 'slug'>, trackSlug
   const ten = /^\s*(\d{1,2})[A-Z]?\.(\d{1,2})\b/.exec(m.name || '');
   if (ten) return Number(ten[1]);
   if (trackSlug.endsWith('-practice')) {
-    const s = /^[a-z][a-z0-9]*-(\d{1,2})[a-z]?-/.exec(m.slug || '');
-    if (s) return Number(s[1]);
+    return soChuongTuSlug(m.slug);
   }
   return null;
 }
 
 /** Số chương của một slug bài học/module (`wf-3-0-slides` ⇒ 3) — dùng cho bộ "cả chương". */
 export function soChuongTuSlug(slug: string): number | null {
-  const s = /^[a-z][a-z0-9]*-(\d{1,2})[a-z]?-/.exec(slug || '');
+  const s = /^(?:stats-ds|[a-z][a-z0-9]*)-(\d{1,2})[a-z]?-/.exec(slug || '');
   return s ? Number(s[1]) : null;
 }
 
@@ -451,7 +458,7 @@ export function soBaiTrongTen(name: string): string | null {
 
 export function tenChuong(trackSlug: string, so: number): string {
   const ten = TEN_CHUONG[trackSlug]?.[so];
-  if ((trackSlug === 'java-core-practice' || trackSlug === 'fastapi-practice') && so === 0) return dich(`Mục 0 — ${ten}`, `Section 0 — ${ten}`);
+  if (['java-core-practice', 'fastapi-practice', 'statistics-practice'].includes(trackSlug) && so === 0) return dich(`Mục 0 — ${ten}`, `Section 0 — ${ten}`);
   return ten ? dich(`Chương ${so} — ${ten}`, `Chapter ${so} — ${ten}`) : dich(`Chương ${so}`, `Chapter ${so}`);
 }
 

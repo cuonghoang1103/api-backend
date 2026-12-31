@@ -1,0 +1,332 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-2-3-du-lieu-thieu",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-2-3-du-lieu-thieu"
+  },
+  "exercises": [
+    {
+      "title": "An empty reading",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A wind farm loses readings during storms. The technician compares two groups. Completely random loss is MCAR. Loss driven only by recorded weather is MAR. If the hidden speed itself still matters within each group, that is MNAR.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>storm.count(None) / len(storm)</code>, <code>calm.count(None) / len(calm)</code>, <code>sum(x is not None for x in storm + calm)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trạm gió mất một số phép đo khi có bão. Kỹ thuật viên so hai nhóm để tìm nguyên nhân. Nếu mất số đo hoàn toàn ngẫu nhiên thì đó là MCAR. Nếu chỉ thời tiết đã ghi quyết định việc mất số đo thì đó là MAR. Nếu ngay trong từng nhóm, tốc độ gió bị che vẫn ảnh hưởng đến khả năng mất số đo thì đó là MNAR.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>storm.count(None) / len(storm)</code>, <code>calm.count(None) / len(calm)</code>, <code>sum(x is not None for x in storm + calm)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Check each group’s denominator.|||Bạn kiểm mẫu số của từng nhóm.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "storm = [None, 6, None, 8]\ncalm = [0, 3, 5, 4]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "storm = [None, 6, None, 8]\ncalm = [0, 3, 5, 4]\n\ndef predict():\n    return (0.5, 0.0, 6)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Half the storm readings are missing. The operator can check the equipment in bad weather. This pattern alone cannot distinguish MAR from MNAR.</p>",
+      "solutionExplanationHtmlVi": "<p>Có 50 % số đo trong bão bị thiếu. Người vận hành có thể kiểm thiết bị lúc thời tiết xấu. Chỉ nhìn mẫu này chưa đủ để phân biệt MAR và MNAR.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · storm.count(None) / len(storm) · Check each group’s denominator.",
+              "vi": "predict()[0] · storm.count(None) / len(storm) · Bạn kiểm mẫu số của từng nhóm."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · calm.count(None) / len(calm) · Check each group’s denominator.",
+              "vi": "predict()[1] · calm.count(None) / len(calm) · Bạn kiểm mẫu số của từng nhóm."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(x is not None for x in storm + calm) · Check each group’s denominator.",
+              "vi": "predict()[2] · sum(x is not None for x in storm + calm) · Bạn kiểm mẫu số của từng nhóm."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "6"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check each group’s denominator.",
+              "vi": "predict() · Bạn kiểm mẫu số của từng nhóm."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 0.0, 6)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using all hours halves the storm rate.|||Chia cho mọi giờ làm giảm một nửa tỷ lệ trong bão."
+        },
+        {
+          "loi": "A calm zero is a reading.|||Giá trị 0 lúc yên gió vẫn là số đo."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A donor in the same group",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A school kitchen measures leftover food on two menus. The cook wants to fill missing weights with the observed mean for the same menu and mark every blank.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>fill(rows)</code> in <code>main.py</code>. Each pair is (text menu, grams as int or None). Return a list of (weight, was missing) tuples in original order. Use a float for each known or filled weight, None if the group has no readings, and a bool flag. Empty gives [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import fill; print(fill([('A', 0), ('B', 8), ('A', None), ('A', 4)]))\"</code>. Expect <code>[(0.0, False), (8.0, False), (2.0, True), (4.0, False)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bếp ăn đo thức ăn thừa của hai thực đơn. Bếp trưởng muốn điền khối lượng thiếu bằng trung bình quan sát của cùng thực đơn và đánh dấu từng ô trống.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>fill(rows)</code> trong <code>main.py</code>. Mỗi cặp trong <code>rows</code> gồm tên thực đơn dạng chuỗi và số gam nguyên hoặc None. Trả danh sách bộ (khối lượng, cờ thiếu ban đầu) theo thứ tự gốc. Khối lượng đã biết hoặc đã điền là float, dùng None nếu cả nhóm thiếu. Cờ là bool. Rỗng cho [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import fill; print(fill([('A', 0), ('B', 8), ('A', None), ('A', 4)]))\"</code>. Kết quả cần thấy là <code>[(0.0, False), (8.0, False), (2.0, True), (4.0, False)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "fill([('A', 0), ('B', 8), ('A', None), ('A', 4)])",
+          "output": "[(0.0, False), (8.0, False), (2.0, True), (4.0, False)]"
+        },
+        {
+          "input": "fill([('B', None)])",
+          "output": "[(None, True)]"
+        },
+        {
+          "input": "fill([])",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Compute the reference values before filling any blanks.|||Bạn tính các mốc tham chiếu trước khi điền ô trống.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fill(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fill(rows):\n    groups = {}\n    for menu, g in rows:\n        if g is not None:\n            groups.setdefault(menu, []).append(g)\n    means = {k: sum(v) / len(v) for k, v in groups.items()}\n    return [(means.get(k) if g is None else float(g), g is None) for k, g in rows]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Menu A has observed weights 0 and 4 g, so the fill is 2 g. The cook can use it for a rough total. Repeated means would make the menu look more consistent than it is.</p>",
+      "solutionExplanationHtmlVi": "<p>Thực đơn A có số đo 0 và 4 g nên giá trị điền là 2 g. Bếp trưởng có thể dùng số này để ước tính tổng. Điền nhiều lần bằng trung bình sẽ khiến khối lượng có vẻ ổn định hơn thực tế.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fill([('A', 0), ('B', 8), ('A', None), ('A', 4)]) · Compute the reference values before filling any blanks.",
+              "vi": "fill([('A', 0), ('B', 8), ('A', None), ('A', 4)]) · Bạn tính các mốc tham chiếu trước khi điền ô trống."
+            },
+            "goi": "fill([('A', 0), ('B', 8), ('A', None), ('A', 4)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(0.0, False), (8.0, False), (2.0, True), (4.0, False)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fill([('B', None)]) · Compute the reference values before filling any blanks.",
+              "vi": "fill([('B', None)]) · Bạn tính các mốc tham chiếu trước khi điền ô trống."
+            },
+            "goi": "fill([('B', None)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(None, True)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fill([]) · Compute the reference values before filling any blanks.",
+              "vi": "fill([]) · Bạn tính các mốc tham chiếu trước khi điền ô trống."
+            },
+            "goi": "fill([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Skipping zero raises the group mean.|||Bỏ 0 làm tăng trung bình nhóm."
+        },
+        {
+          "loi": "Filling all blanks with zero invents readings.|||Điền 0 cho mọi ô trống sẽ tạo số đo giả."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A hidden delay",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A call center suspects that long waits go unreported. The manager asks how the mean changes if every missing wait is longer than the observed mean by a given amount.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>scenario(waits, extra)</code> in <code>main.py</code>. The list contains minutes as numbers or None. Extra is a nonnegative number of minutes. Return (observed mean, revised mean) as floats, or None if there is no observation.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import scenario; print(scenario([0, 6, None], 9))\"</code>. Expect <code>(3.0, 6.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tổng đài nghi những lượt chờ lâu hay bị bỏ trống. Quản lý muốn biết trung bình đổi ra sao nếu mỗi lượt thiếu dài hơn trung bình quan sát một khoảng cho trước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>scenario(waits, extra)</code> trong <code>main.py</code>. Danh sách <code>waits</code> gồm số phút hoặc None. <code>extra</code> là số phút tăng thêm không âm. Trả tuple trung bình quan sát và trung bình sau khi điền theo giả định trên, kiểu float. Nếu chẳng có số đo nào, trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import scenario; print(scenario([0, 6, None], 9))\"</code>. Kết quả cần thấy là <code>(3.0, 6.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "scenario([0, 6, None], 9)",
+          "output": "(3.0, 6.0)"
+        },
+        {
+          "input": "scenario([2, 6], 8)",
+          "output": "(4.0, 4.0)"
+        },
+        {
+          "input": "scenario([None], 5)",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Only the missing share gets the extra minutes.|||Bạn chỉ cộng thêm phút cho phần bị thiếu.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def scenario(waits, extra):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def scenario(waits, extra):\n    xs = [x for x in waits if x is not None]\n    if not xs:\n        return None\n    avg = sum(xs) / len(xs)\n    missing = len(waits) - len(xs)\n    return avg, avg + extra * missing / len(waits)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The assumed wait is 12 minutes for one of three callers. The manager can see the mean rise from 3 to 6 minutes. A staffing decision may depend on checking that assumption.</p>",
+      "solutionExplanationHtmlVi": "<p>Giả định một trong ba khách chờ 12 phút. Quản lý thấy trung bình tăng từ 3 lên 6 phút. Trước khi tăng nhân sự, chị cần kiểm tra giả định này.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "scenario([0, 6, None], 9) · Only the missing share gets the extra minutes.",
+              "vi": "scenario([0, 6, None], 9) · Bạn chỉ cộng thêm phút cho phần bị thiếu."
+            },
+            "goi": "scenario([0, 6, None], 9)",
+            "saiSo": 1e-8,
+            "mongDoi": "(3.0, 6.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "scenario([2, 6], 8) · Only the missing share gets the extra minutes.",
+              "vi": "scenario([2, 6], 8) · Bạn chỉ cộng thêm phút cho phần bị thiếu."
+            },
+            "goi": "scenario([2, 6], 8)",
+            "saiSo": 1e-8,
+            "mongDoi": "(4.0, 4.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "scenario([None], 5) · Only the missing share gets the extra minutes.",
+              "vi": "scenario([None], 5) · Bạn chỉ cộng thêm phút cho phần bị thiếu."
+            },
+            "goi": "scenario([None], 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "scenario([], 3) · Only the missing share gets the extra minutes.",
+              "vi": "scenario([], 3) · Bạn chỉ cộng thêm phút cho phần bị thiếu."
+            },
+            "goi": "scenario([], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding extra to every wait overstates the shift.|||Cộng thêm cho mọi lượt sẽ phóng đại thay đổi."
+        },
+        {
+          "loi": "Counting blanks as zero lowers the baseline.|||Coi ô trống là 0 sẽ hạ mốc ban đầu."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

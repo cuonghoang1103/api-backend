@@ -1,0 +1,322 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-0-8-bat-dau-tai-day",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-0-8-bat-dau-tai-day"
+  },
+  "exercises": [
+    {
+      "title": "Who answered?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A ferry asks only cyclists about a bike rack. The list has one vote per rider, with 1 for yes and 0 for no.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>len(votes)</code>, <code>sum(votes)</code>, <code>sum(votes) / len(votes)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bến phà hỏi riêng khách đi xe đạp về việc lắp giá xe. Mỗi khách có một phiếu, ghi 1 nếu đồng ý và 0 nếu phản đối.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>len(votes)</code>, <code>sum(votes)</code>, <code>sum(votes) / len(votes)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Count people and votes separately.|||Bạn tách số người trả lời khỏi số phiếu thuận.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "votes = [1, 1, 0, 1]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "votes = [1, 1, 0, 1]\n\ndef predict():\n    return (4, 3, 0.75)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three of four cyclists agree. The ferry can report 75% among these riders. It needs a wider list to speak for all passengers.</p>",
+      "solutionExplanationHtmlVi": "<p>Có 3/4 khách đi xe đạp đồng ý. Bến phà có thể báo tỷ lệ 75 % trong nhóm trả lời. Muốn nói thay toàn bộ hành khách, họ cần mở rộng danh sách mời.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · len(votes) · Count people and votes separately.",
+              "vi": "predict()[0] · len(votes) · Bạn tách số người trả lời khỏi số phiếu thuận."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sum(votes) · Count people and votes separately.",
+              "vi": "predict()[1] · sum(votes) · Bạn tách số người trả lời khỏi số phiếu thuận."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(votes) / len(votes) · Count people and votes separately.",
+              "vi": "predict()[2] · sum(votes) / len(votes) · Bạn tách số người trả lời khỏi số phiếu thuận."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.75"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Count people and votes separately.",
+              "vi": "predict() · Bạn tách số người trả lời khỏi số phiếu thuận."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(4, 3, 0.75)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting every reply as yes.|||Đếm cả phiếu phản đối vào số đồng ý."
+        },
+        {
+          "loi": "Reading a share as a percent.|||Ghi phần trăm thay cho tỷ lệ."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Searches and repairs",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A workshop uses searches for a repair guide to predict jobs. A video sends curious viewers to the guide, so the owner checks the forecast against actual jobs.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>bias(rows)</code> in <code>main.py</code>. Each pair is (forecast, actual) in jobs. Return the signed total error as an int, forecast minus actual. Empty gives 0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import bias; print(bias([(12, 5), (3, 5)]))\"</code>. Expect <code>5</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng xe dùng lượt tìm hướng dẫn sửa xe để dự báo số ca sửa. Một đoạn phim thu hút nhiều người tò mò, nên chủ xưởng muốn so dự báo với số ca thực tế.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>bias(rows)</code> trong <code>main.py</code>. Mỗi cặp trong <code>rows</code> gồm dự báo và thực tế, tính bằng ca sửa. Trả tổng sai số kiểu int theo chiều dự báo trừ thực tế, với 0 cho danh sách rỗng.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import bias; print(bias([(12, 5), (3, 5)]))\"</code>. Kết quả cần thấy là <code>5</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "bias([(12, 5), (3, 5)])",
+          "output": "5"
+        },
+        {
+          "input": "bias([(2, 9)])",
+          "output": "-7"
+        },
+        {
+          "input": "bias([])",
+          "output": "0"
+        }
+      ],
+      "hintsJson": [
+        "Keep the sign when adding each gap.|||Bạn giữ dấu của từng chênh lệch khi cộng.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def bias(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def bias(rows):\n    return sum(p - y for p, y in rows)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The overcount of 7 offsets a shortfall of 2. The owner would book 5 extra slots across these days. A new week can show whether the search signal still works.</p>",
+      "solutionExplanationHtmlVi": "<p>Dự báo thừa 7 ca rồi thiếu 2 ca. Chủ xưởng sẽ dành thừa 5 chỗ nếu xếp lịch theo dự báo này. Tuần mới là dịp kiểm tra xem lượt tìm còn giúp dự báo được không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bias([(12, 5), (3, 5)]) · Keep the sign when adding each gap.",
+              "vi": "bias([(12, 5), (3, 5)]) · Bạn giữ dấu của từng chênh lệch khi cộng."
+            },
+            "goi": "bias([(12, 5), (3, 5)])",
+            "saiSo": 1e-8,
+            "mongDoi": "5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bias([(2, 9)]) · Keep the sign when adding each gap.",
+              "vi": "bias([(2, 9)]) · Bạn giữ dấu của từng chênh lệch khi cộng."
+            },
+            "goi": "bias([(2, 9)])",
+            "saiSo": 1e-8,
+            "mongDoi": "-7"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bias([]) · Keep the sign when adding each gap.",
+              "vi": "bias([]) · Bạn giữ dấu của từng chênh lệch khi cộng."
+            },
+            "goi": "bias([])",
+            "saiSo": 1e-8,
+            "mongDoi": "0"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Absolute errors hide direction.|||Lấy trị tuyệt đối làm mất chiều lệch."
+        },
+        {
+          "loi": "Reversing the subtraction flips the sign.|||Đổi thứ tự trừ làm đảo dấu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The missing last row",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A bakery spreadsheet skips the last shop. The owner wants to rerun the old rule and compare it with a corrected total before sharing the report.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>audit(counts)</code> in <code>main.py</code>. Given a list of daily loaf counts (int), return (old total, full total, gap) as three ints. The gap is full minus old. For an empty list return three zeros.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import audit; print(audit([6, 4, 9]))\"</code>. Expect <code>(10, 19, 9)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bảng tính của lò bánh bỏ sót cửa hàng cuối. Trước khi gửi báo cáo, chủ lò muốn chạy lại cách tính cũ rồi đối chiếu với tổng đã sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>audit(counts)</code> trong <code>main.py</code>. Danh sách <code>counts</code> ghi số ổ bánh bán trong ngày ở từng cửa hàng, kiểu int. Trả tuple gồm tổng cũ, tổng đủ và phần thiếu, đều là int. Phần thiếu bằng tổng đủ trừ tổng cũ, với 3 giá trị 0 nếu danh sách rỗng.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import audit; print(audit([6, 4, 9]))\"</code>. Kết quả cần thấy là <code>(10, 19, 9)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "audit([6, 4, 9])",
+          "output": "(10, 19, 9)"
+        },
+        {
+          "input": "audit([7])",
+          "output": "(0, 7, 7)"
+        },
+        {
+          "input": "audit([])",
+          "output": "(0, 0, 0)"
+        }
+      ],
+      "hintsJson": [
+        "Check the range with a single shop.|||Bạn thử thu hẹp bảng còn một cửa hàng để kiểm tra vùng tính.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def audit(counts):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def audit(counts):\n    old = sum(counts[:-1])\n    full = sum(counts)\n    return old, full, full - old\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The omitted shop sold 9 loaves. The owner can correct today’s stock report to 19. A separate day of sales would let her check whether the same pattern holds in fresh data.</p>",
+      "solutionExplanationHtmlVi": "<p>Cửa hàng bị bỏ sót bán 9 ổ bánh. Chủ lò có thể sửa số bán hôm nay thành 19 ổ để đối chiếu tồn kho. Muốn biết kiểu bán này có lặp lại không, chị cần xem dữ liệu của ngày khác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "audit([6, 4, 9]) · Check the range with a single shop.",
+              "vi": "audit([6, 4, 9]) · Bạn thử thu hẹp bảng còn một cửa hàng để kiểm tra vùng tính."
+            },
+            "goi": "audit([6, 4, 9])",
+            "saiSo": 1e-8,
+            "mongDoi": "(10, 19, 9)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "audit([7]) · Check the range with a single shop.",
+              "vi": "audit([7]) · Bạn thử thu hẹp bảng còn một cửa hàng để kiểm tra vùng tính."
+            },
+            "goi": "audit([7])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 7, 7)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "audit([]) · Check the range with a single shop.",
+              "vi": "audit([]) · Bạn thử thu hẹp bảng còn một cửa hàng để kiểm tra vùng tính."
+            },
+            "goi": "audit([])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0, 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Including the last row in the old range hides the error.|||Tính cả hàng cuối vào tổng cũ sẽ che mất lỗi."
+        },
+        {
+          "loi": "Skipping the first shop changes the wrong end.|||Bỏ cửa hàng đầu sẽ sửa nhầm đầu bảng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

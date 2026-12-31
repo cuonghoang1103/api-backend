@@ -1,0 +1,322 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-1-4-tidy-data",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-1-4-tidy-data"
+  },
+  "exercises": [
+    {
+      "title": "A join multiplies rows",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A museum joins two ticket sales and three comments by exhibit code. Both lists concern the same exhibit, and each sale matches every comment.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>len(joined)</code>, <code>sum(joined)</code>, <code>sum(prices)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bảo tàng nối hai vé bán ra với ba nhận xét theo mã triển lãm. Cả hai danh sách đều nói về cùng một triển lãm nên mỗi vé ghép được với mọi nhận xét.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>len(joined)</code>, <code>sum(joined)</code>, <code>sum(prices)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Trace one price through the inner loop.|||Bạn theo dõi một giá vé qua vòng lặp bên trong.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "prices = [4, 7]\nnotes = [\"a\", \"b\", \"c\"]\njoined = [p for p in prices for note in notes]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "prices = [4, 7]\nnotes = [\"a\", \"b\", \"c\"]\njoined = [p for p in prices for note in notes]\n\ndef predict():\n    return (6, 33, 11)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each price appears three times. The cashier can use 11 coins as revenue. Joining first would inflate it to 33.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi giá vé xuất hiện 3 lần. Thu ngân có thể ghi doanh thu 11 đồng. Nếu nối trước rồi cộng, số tiền sẽ tăng lên 33 đồng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · len(joined) · Trace one price through the inner loop.",
+              "vi": "predict()[0] · len(joined) · Bạn theo dõi một giá vé qua vòng lặp bên trong."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "6"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sum(joined) · Trace one price through the inner loop.",
+              "vi": "predict()[1] · sum(joined) · Bạn theo dõi một giá vé qua vòng lặp bên trong."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "33"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(prices) · Trace one price through the inner loop.",
+              "vi": "predict()[2] · sum(prices) · Bạn theo dõi một giá vé qua vòng lặp bên trong."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "11"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Trace one price through the inner loop.",
+              "vi": "predict() · Bạn theo dõi một giá vé qua vòng lặp bên trong."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(6, 33, 11)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding row counts misses the cross product.|||Cộng số dòng sẽ bỏ qua các cặp ghép."
+        },
+        {
+          "loi": "Each sale repeats once per note.|||Mỗi vé lặp lại theo số nhận xét."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "One reading per row",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A pottery studio measures each bowl before and after firing. The potter wants to add a third stage later without adding a new measurement column.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>long_form(rows)</code> in <code>main.py</code>. Each tuple is (unique text ID, before, after) in grams as ints or None. Return a list of (ID, stage, grams) tuples in input order, with <code>before</code> then <code>after</code> for each bowl. Keep missing readings. Empty gives [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import long_form; print(long_form([('X', 12, None)]))\"</code>. Expect <code>[('X', 'before', 12), ('X', 'after', None)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng gốm đo từng bát trước và sau khi nung. Thợ gốm muốn sau này thêm một giai đoạn mà vẫn dùng chung cột số đo.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>long_form(rows)</code> trong <code>main.py</code>. Mỗi bộ trong <code>rows</code> gồm mã chuỗi duy nhất, khối lượng trước và sau theo gam kiểu int hoặc None. Trả danh sách bộ (mã, giai đoạn, gam) theo thứ tự đầu vào, với <code>before</code> rồi <code>after</code> cho mỗi bát. Giữ cả số đo thiếu. Rỗng cho [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import long_form; print(long_form([('X', 12, None)]))\"</code>. Kết quả cần thấy là <code>[('X', 'before', 12), ('X', 'after', None)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "long_form([('X', 12, None)])",
+          "output": "[('X', 'before', 12), ('X', 'after', None)]"
+        },
+        {
+          "input": "long_form([('B', 4, 3), ('A', 8, 6)])",
+          "output": "[('B', 'before', 4), ('B', 'after', 3), ('A', 'before', 8), ('A', 'after', 6)]"
+        },
+        {
+          "input": "long_form([])",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "The stage is a value in its own column.|||Giai đoạn là giá trị trong một cột riêng.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def long_form(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def long_form(rows):\n    return [(k, stage, g) for k, a, b in rows for stage, g in [(\"before\", a), (\"after\", b)]]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Bowl X still has two rows. The potter can see which stage needs a new reading. The missing weight cannot support a claim about weight loss.</p>",
+      "solutionExplanationHtmlVi": "<p>Bát X vẫn có đủ hai dòng. Thợ gốm biết cần đo lại ở giai đoạn nào. Khi thiếu số cân sau nung, anh chưa thể kết luận bát nhẹ đi bao nhiêu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "long_form([('X', 12, None)]) · The stage is a value in its own column.",
+              "vi": "long_form([('X', 12, None)]) · Giai đoạn là giá trị trong một cột riêng."
+            },
+            "goi": "long_form([('X', 12, None)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[('X', 'before', 12), ('X', 'after', None)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "long_form([('B', 4, 3), ('A', 8, 6)]) · The stage is a value in its own column.",
+              "vi": "long_form([('B', 4, 3), ('A', 8, 6)]) · Giai đoạn là giá trị trong một cột riêng."
+            },
+            "goi": "long_form([('B', 4, 3), ('A', 8, 6)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[('B', 'before', 4), ('B', 'after', 3), ('A', 'before', 8), ('A', 'after', 6)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "long_form([]) · The stage is a value in its own column.",
+              "vi": "long_form([]) · Giai đoạn là giá trị trong một cột riêng."
+            },
+            "goi": "long_form([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Dropping missing readings loses a bowl-stage pair.|||Bỏ ô thiếu sẽ mất một cặp bát và giai đoạn."
+        },
+        {
+          "loi": "Sorting IDs changes the input order.|||Xếp mã làm đổi thứ tự đầu vào."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "An inflated headcount",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>An orchestra records one row per musician per session. A report adds a membership flag copied into every session and overstates membership.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>rehearsal(rows)</code> in <code>main.py</code>. Each tuple has (text ID, member as bool, minutes as int or None). Membership is fixed per ID. Return (distinct members, known sessions, total known minutes) as ints. Empty gives (0, 0, 0).</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import rehearsal; print(rehearsal([('A', True, 5), ('A', True, None), ('B', False, 0)]))\"</code>. Expect <code>(1, 2, 5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dàn nhạc ghi mỗi người một dòng cho từng buổi tập. Báo cáo cộng cờ thành viên được chép lại ở mỗi buổi nên đếm thừa người.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>rehearsal(rows)</code> trong <code>main.py</code>. Mỗi bộ trong <code>rows</code> gồm mã chuỗi, cờ thành viên kiểu bool và số phút kiểu int hoặc None. Cờ cố định theo mã. Trả tuple số thành viên riêng biệt, số lượt tập có thời lượng và tổng phút đã biết, đều là int. Rỗng cho (0, 0, 0).</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import rehearsal; print(rehearsal([('A', True, 5), ('A', True, None), ('B', False, 0)]))\"</code>. Kết quả cần thấy là <code>(1, 2, 5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "rehearsal([('A', True, 5), ('A', True, None), ('B', False, 0)])",
+          "output": "(1, 2, 5)"
+        },
+        {
+          "input": "rehearsal([('D', True, None)])",
+          "output": "(1, 0, 0)"
+        },
+        {
+          "input": "rehearsal([])",
+          "output": "(0, 0, 0)"
+        }
+      ],
+      "hintsJson": [
+        "Which fields belong to the person and which to the session?|||Bạn xem trường nào thuộc về người và trường nào thuộc về buổi tập.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rehearsal(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rehearsal(rows):\n    members = {k for k, flag, m in rows if flag}\n    known = [m for k, flag, m in rows if m is not None]\n    return len(members), len(known), sum(known)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A is the only member and two sessions have known times. The director can issue one membership card. The rehearsal total covers only the measured sessions.</p>",
+      "solutionExplanationHtmlVi": "<p>Chỉ A là thành viên và có 2 lượt tập biết thời lượng. Quản lý có thể cấp một thẻ thành viên. Tổng phút tập chỉ bao gồm các lượt có số đo.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rehearsal([('A', True, 5), ('A', True, None), ('B', False, 0)]) · Which fields belong to the person and which to the session?",
+              "vi": "rehearsal([('A', True, 5), ('A', True, None), ('B', False, 0)]) · Bạn xem trường nào thuộc về người và trường nào thuộc về buổi tập."
+            },
+            "goi": "rehearsal([('A', True, 5), ('A', True, None), ('B', False, 0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 2, 5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rehearsal([('D', True, None)]) · Which fields belong to the person and which to the session?",
+              "vi": "rehearsal([('D', True, None)]) · Bạn xem trường nào thuộc về người và trường nào thuộc về buổi tập."
+            },
+            "goi": "rehearsal([('D', True, None)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 0, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rehearsal([]) · Which fields belong to the person and which to the session?",
+              "vi": "rehearsal([]) · Bạn xem trường nào thuộc về người và trường nào thuộc về buổi tập."
+            },
+            "goi": "rehearsal([])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0, 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting rows repeats a member.|||Đếm dòng sẽ lặp thành viên."
+        },
+        {
+          "loi": "Zero minutes still count as known.|||Thời lượng 0 phút vẫn là số đo đã biết."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

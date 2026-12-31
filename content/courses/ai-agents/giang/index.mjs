@@ -57,6 +57,10 @@ import G09_2 from './agt-09-2.mjs';
 import G09_3 from './agt-09-3.mjs';
 import G09_4 from './agt-09-4.mjs';
 import G09_5 from './agt-09-5.mjs';
+import G10_1 from './agt-10-1.mjs';
+import G10_2 from './agt-10-2.mjs';
+import G10_3 from './agt-10-3.mjs';
+import G10_4 from './agt-10-4.mjs';
 
 export const GIANG = {
   'agt-0-1-vong-lap-agent': G00_1,
@@ -117,4 +121,8 @@ export const GIANG = {
   'agt-9-3-do-tre': G09_3,
   'agt-9-4-tran-an-toan': G09_4,
   'agt-9-5-lab': G09_5,
+  'agt-10-1-chon-tac-vu': G10_1,
+  'agt-10-2-xay-agent': G10_2,
+  'agt-10-3-xay-eval': G10_3,
+  'agt-10-4-tong-ket': G10_4,
 };

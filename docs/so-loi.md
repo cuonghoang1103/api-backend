@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 01/01/2027 — Web — Nội dung bài học — nhiều môn còn dạy Nghị định 13/2023 đã hết hiệu lực (WEB-149)
+- **Triệu chứng:** 41 tệp Academy, 6 tệp Courses, 4 lộ trình và 1 mẫu quy trình vẫn nói Nghị định 13/2023 là quy định đang áp dụng, trong đó có 27 câu trắc nghiệm.
+- **Nguyên nhân:** Luật 91/2025/QH15 và Nghị định 356/2025 thay từ 01/01/2026, nhưng nội dung soạn theo văn bản cũ và không có việc rà lại khi luật đổi.
+- **Cách sửa:** viết lại từng đoạn theo văn bản Công báo (commit cùng mục này), giữ slug, thứ tự và đáp án; số điều được đối chiếu với văn bản gốc.
+- **Ảnh hưởng:** người học có thể trả lời sai thời hạn báo vi phạm và loại dữ liệu nhạy cảm khi làm dự án thật.
+- **Bài học:** nội dung dẫn luật phải ghi ngày kiểm; luật đổi thì tìm theo số hiệu trong toàn bộ `content/`, gồm cả lộ trình và câu hỏi.
+
 ### 31/12/2026 — Web — Diễn đàn, CuongMini — CuongMini chưa biết trang Tìm nhóm (WEB-148)
 - **Triệu chứng:** hai phép kiểm "bản đồ đường dẫn" và "danh sách trang" đỏ; hỏi CuongMini chỗ tìm đồng đội thì nó không chỉ được trang mới.
 - **Nguyên nhân:** thêm `/forum/tim-nhom` mà chưa sinh lại `src/config/duongWeb.gen.ts` và `trangWeb.gen.ts`.

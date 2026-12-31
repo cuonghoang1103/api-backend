@@ -271,3 +271,60 @@ Các số trong bài tập là giả định để tính trên giấy. Đối ch
 - Target. Báo cáo của nhân viên Uỷ ban Thương mại Thượng viện Mỹ tổng hợp thông tin đã công bố về đường truy cập nhà thầu. Bài dùng để đặt câu hỏi về phân đoạn mạng. [Thượng viện Mỹ](https://www.commerce.senate.gov/wp-content/uploads/media/doc/2014%200325%20Target%20Kill%20Chain%20Analysis.pdf)
 
 Chưa chạy SQL trên Athena, AWS CLI hoặc triển khai chính sách trên AWS. Đã đọc 9 mẫu JSON, mô phỏng 7 trường hợp điều kiện ở 8.3 và chạy lại 5 script Node hai lần. Các mã ISO và SOC 2 vẫn là điểm bắt đầu để người đánh giá đối chiếu bản chuẩn.
+
+## Chương 10 · Chưa đối chiếu trực tuyến
+
+Các số trong tình huống là giả định.
+
+| Bài | Đoạn | Điều cần kiểm | Trang chính thức nên mở |
+| --- | --- | --- | --- |
+| 10.1 | Gom tín hiệu, chính sách điểm nhận, phí | Phạm vi vùng, chuyển tiếp, loại tài nguyên, điều kiện Null, lọc nhóm log, giá nạp và truy vấn, lấy mẫu | [OAM](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html) · [API](https://docs.aws.amazon.com/OAM/latest/APIReference/Welcome.html) · [Giá](https://aws.amazon.com/cloudwatch/pricing/) · [OpenTelemetry](https://opentelemetry.io/docs/) |
+| 10.2 | Cổng và đo trải nghiệm | Tên tính năng, phiên bản catalog, cách phân loại DORA, SPACE và DevEx | [Backstage](https://backstage.io/docs/) · [DORA](https://dora.dev/guides/dora-metrics-four-keys/) · [Microsoft Research](https://www.microsoft.com/en-us/research/) |
+| 10.3 | Camera và trôi cấu hình | Tên luật, phạm vi ghi, Guard, giá, mã thoát và hỗ trợ phát hiện trôi | [Config](https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html) · [Giá](https://aws.amazon.com/config/pricing/) · [Terraform](https://developer.hashicorp.com/terraform/cli/commands/plan) · [CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html) |
+| 10.4 | Đường hồi phục | Ngày, phạm vi và nguyên nhân sự cố us-east-1, cách phân đợt | [AWS 07/12/2021](https://aws.amazon.com/message/12721/) · [Builders Library](https://aws.amazon.com/builders-library/) |
+
+## Chương 11 · Chưa đối chiếu trực tuyến
+
+Các số trong tình huống là giả định.
+
+| Bài | Đoạn | Điều cần kiểm | Trang chính thức nên mở |
+| --- | --- | --- | --- |
+| 11.1 | Bảng dịch vụ và luồng đặt lịch | Tên hiện hành, vùng, chế độ cân bằng tải, tên kho, phiên bản, Redis và vòng đời Azure Cache for Redis, tên Cloud Run functions, phí truyền và điểm cuối | [AWS](https://aws.amazon.com/products/) · [Azure](https://learn.microsoft.com/azure/architecture/aws-professional/services) · [Azure Managed Redis](https://learn.microsoft.com/azure/redis/) · [Google Cloud](https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison) · [Cloud Run](https://cloud.google.com/run/docs) |
+| 11.2 | Danh tính và mẫu quyền | Phạm vi quyền đọc, kế thừa, điều kiện tin cậy, cách đổi thẻ từng nguồn | [IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html) · [Azure RBAC](https://learn.microsoft.com/azure/role-based-access-control/overview) · [Google Cloud](https://cloud.google.com/iam/docs/workload-identity-federation) |
+| 11.3 | Phân tích đêm, đường truyền và tính di động | BigQuery, phí thực từng tuyến, hỗ trợ Ingress theo bộ điều khiển | [BigQuery](https://cloud.google.com/bigquery/docs) · [AWS](https://aws.amazon.com/ec2/pricing/on-demand/) · [Kubernetes](https://kubernetes.io/docs/concepts/services-networking/ingress/) |
+| 11.4 | Danh sách ứng viên, khung pháp lý | Xác nhận thương hiệu, pháp nhân, trạng thái bán, thông số, SLA và chứng nhận theo gói. Rà văn bản, sửa đổi, hiệu lực và đối tượng áp dụng, đối chiếu bài 5.5 | [Viettel IDC](https://viettelidc.com.vn/) · [FPT Cloud](https://fptcloud.com/) · [VNG Cloud](https://www.vngcloud.vn/) · [CMC](https://cmctelecom.vn/) · [Văn bản Chính phủ](https://vanban.chinhphu.vn/) |
+
+## Chương 12 · Chưa đối chiếu trực tuyến
+
+Các số trong tình huống là giả định.
+
+| Bài | Đoạn | Điều cần kiểm | Trang chính thức nên mở |
+| --- | --- | --- | --- |
+| 12.1 | Bảy chiến lược, dời cụm | Thuật ngữ, điều kiện hỗ trợ nền ảo hoá, giấy phép và khả năng tiếp nhận khách mới của giải pháp dời nguyên cụm | [AWS Prescriptive Guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html) · [AWS Migration](https://aws.amazon.com/migration/) |
+| 12.2 | Kiểm kê hàng trăm máy | Bài dùng bản xuất và luồng thay vì khuyến nghị công cụ chưa kiểm. Rà thông báo ngừng nhận khách mới và sản phẩm thay thế cho Application Discovery Service, Migration Hub, Migration Evaluator và Azure Migrate | [Discovery](https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html) · [Migration Hub](https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html) · [Evaluator](https://aws.amazon.com/migration-evaluator/) · [Azure](https://learn.microsoft.com/azure/migrate/) |
+| 12.3 | Cửa sổ chuyển và DNS | Kiểm giới hạn TTL, độ trễ cập nhật, chính sách bộ nhớ đệm, phí chạy song song. Xác minh trạng thái dịch vụ hỗ trợ chuyển máy trước khi đề xuất | [Route 53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-values-basic.html) · [Application Migration Service](https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html) |
+| 12.4 | DMS, nạp và kiểm dữ liệu | Xác minh tên, trạng thái nhận khách mới, phiên bản nguồn đích, chế độ, giá, kiểm chứng và công cụ đổi lược đồ AWS SCT so với DMS Schema Conversion. Kiểm slot, WAL và sequence theo phiên bản | [DMS](https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html) · [Giá](https://aws.amazon.com/dms/pricing/) · [SCT](https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html) · [PostgreSQL](https://www.postgresql.org/docs/current/logical-replication-restrictions.html) |
+| 12.5 | Cửa vào và chia luồng | Rà hành vi khi nhóm đích rỗng, cấu hình proxy, giới hạn và phí theo loại cân bằng tải | [ALB](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html) · [Nginx](https://nginx.org/en/docs/http/ngx_http_split_clients_module.html) |
+
+## Chương 13 · Chưa đối chiếu trực tuyến
+
+Các số trong tình huống là giả định.
+
+| Bài | Đoạn | Điều cần kiểm | Trang chính thức nên mở |
+| --- | --- | --- | --- |
+| 13.1 | Thông tin đăng ký SAA-C03 và bốn mảng ôn | Chưa kiểm ngày 31/12/2026 do không gọi mạng. Cần ghi ngày kiểm thực tế, mã, số câu, thời lượng, giá theo nơi thi, điểm đạt, trọng số, phạm vi, giá điểm cuối S3 và NAT | [AWS Associate](https://aws.amazon.com/certification/certified-solutions-architect-associate/) · [Đề cương](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html) · [VPC](https://aws.amazon.com/vpc/pricing/) |
+| 13.2 | SAP-C03 thay SAP-C02 ngày 17/11/2026 theo yêu cầu biên soạn | Chưa kiểm ngày 31/12/2026. Xác minh ngày chuyển, mã, số câu, thời lượng, giá, điểm đạt, điều kiện, miền mới, hỗ trợ DMS và phí trạm trung chuyển. Ghi ngày kiểm thật | [AWS Professional](https://aws.amazon.com/certification/certified-solutions-architect-professional/) · [AWS Certification](https://aws.amazon.com/certification/) · [DMS](https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html) |
+| 13.3 | Lộ trình AZ-104, AZ-305 và Professional Cloud Architect | Chưa kiểm ngày 31/12/2026. Ghi ngày đối chiếu thật cho từng kỳ, mã, số câu, thời gian, giá, điểm đạt hoặc tình trạng công bố, điều kiện và tài liệu cho phép. Rà hồ sơ tình huống, dịch vụ dữ liệu, phạm vi chính sách vùng | [Microsoft Expert](https://learn.microsoft.com/credentials/certifications/azure-solutions-architect/) · [AZ-104](https://learn.microsoft.com/credentials/certifications/exams/az-104/) · [AZ-305](https://learn.microsoft.com/credentials/certifications/exams/az-305/) · [Google PCA](https://cloud.google.com/learn/certification/cloud-architect) · [Google Cloud](https://cloud.google.com/products) |
+| 13.4 | Phỏng vấn trên bảng | Thời lượng, tải và ngân sách là giả định luyện tập. Nếu báo giá cần xác minh phí PostgreSQL quản lý, cân bằng tải, bản sao và truyền dữ liệu | [AWS Pricing Calculator](https://calculator.aws/) |
+
+## Chương 14 · Chưa đối chiếu trực tuyến
+
+Các số trong tình huống là giả định.
+
+| Bài | Đoạn | Điều cần kiểm | Trang chính thức nên mở |
+| --- | --- | --- | --- |
+| 14.1 | Đề bài và đánh giá ban đầu | Mọi mốc là yêu cầu dự án giả định. Kiểm tên trụ cột và cách gọi đánh giá nếu cập nhật | [Well-Architected](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) |
+| 14.2 | Nền hạ cánh, Terraform | Rà SCP, phạm vi miễn trừ, chia sẻ trạm, cơ chế khoá state theo phiên bản, chi phí và dọn tài khoản, cảnh báo | [Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) · [Terraform](https://developer.hashicorp.com/terraform/language/backend/s3) · [Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/) |
+| 14.3 | Nền chạy, dữ liệu và thu nhận | Kiểm giá, giới hạn, kết nối, loại Multi-AZ, IoT, hàng đợi, OAC và URL ký sẵn | [ECS](https://aws.amazon.com/ecs/) · [EKS](https://aws.amazon.com/eks/) · [RDS](https://aws.amazon.com/rds/) · [IoT Core](https://aws.amazon.com/iot-core/) · [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) |
+| 14.4 | Diễn tập và báo cáo | Giá trong bài là đơn vị giả định. Trước thử thật cần kiểm biểu phí cả hai vùng, thời gian giữ tài nguyên, thẻ phân bổ và độ trễ hoá đơn | [AWS Pricing](https://aws.amazon.com/pricing/) · [Thẻ chi phí](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html) |
+| 14.5 | Hồ sơ thiết kế | Kiểm cách gọi các tầng C4 và thuật ngữ Well-Architected | [C4](https://c4model.com/) · [AWS](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) |

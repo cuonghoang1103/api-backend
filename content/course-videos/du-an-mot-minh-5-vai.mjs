@@ -46,7 +46,7 @@ export default {
     'dm5-6-2-git-flow-mot-nguoi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/du-an-mot-minh-5-vai/06-nen-tang-ky-thuat-va-quy-trinh/06-02-git-flow-mot-nguoi-e7720f26.mp4' }, defaultVideoTrack: 'VI' },
     'dm5-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/du-an-mot-minh-5-vai/06-nen-ky-thuat-quy-trinh/06-06-lab-dung-nen-ky-thuat-pr-chuan-e3040f07.mp4' }, defaultVideoTrack: 'VI' },
     'dm5-6-quiz': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/du-an-mot-minh-5-vai/06-nen-ky-thuat-quy-trinh/06-07-kiem-tra-chuong-6-db7ecfbe.mp4' }, defaultVideoTrack: 'VI' },
-    'dm5-7-1-sprint-planning': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/du-an-mot-minh-5-vai/07-iteration-1-tu-dau-toi-cuoi/07-01-sprint-planning-73563cad.mp4' }, defaultVideoTrack: 'VI' },
+    'dm5-7-1-sprint-planning': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/du-an-mot-minh-5-vai/07-iteration-1-tu-dau-toi-cuoi/07-01-sprint-planning-2eca02ba.mp4' }, defaultVideoTrack: 'VI' },
     'dm5-7-2-mot-req-qua-5-vai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/du-an-mot-minh-5-vai/07-iteration-1-tu-dau-toi-cuoi/07-02-mot-req-qua-5-vai-7f4ef026.mp4' }, defaultVideoTrack: 'VI' },
     'dm5-7-4-demo-review-giang-vien': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/du-an-mot-minh-5-vai/07-iteration-1-tu-dau-toi-cuoi/07-04-demo-review-giang-vien-59e7f28d.mp4' }, defaultVideoTrack: 'VI' },
     'dm5-7-5-retro-mot-nguoi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/du-an-mot-minh-5-vai/07-iteration-1-tu-dau-toi-cuoi/07-05-retro-mot-nguoi-87ed6a6f.mp4' }, defaultVideoTrack: 'VI' },

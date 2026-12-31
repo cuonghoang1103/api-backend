@@ -1947,12 +1947,12 @@ max-w-prose         0</div>
         timeLimitSeconds: 720,
         questions: [
           {
-            question: 'A mockup specifies 24px of padding. Which class, and how do you know without a lookup?|||Một bản mẫu ghi padding 24px. Lớp nào, và làm sao bạn biết mà không cần tra?',
+            question: 'In Tailwind 3 with default spacing and a 16px root, which named class gives 24px padding?|||Với thang mặc định của Tailwind 3 và font gốc 16px, lớp có sẵn nào cho padding 24px?',
             options: [
-              '`p-6` — every spacing key is the number × 4px, so 24 ÷ 4 = 6|||`p-6` — mọi khoá khoảng cách là con số × 4px, nên 24 ÷ 4 = 6',
-              '`p-24` — the class number is the pixel value|||`p-24` — con số trong lớp chính là giá trị pixel',
-              '`p-12` — the scale is half the pixel value|||`p-12` — thang bằng một nửa giá trị pixel',
-              '`p-[24px]` — 24 is not on the scale so it needs an arbitrary value|||`p-[24px]` — 24 không có trên thang nên phải dùng giá trị tuỳ ý',
+              '`p-6` on a 4px scale|||`p-6` với bước 4px',
+              '`p-24` on a 1px scale|||`p-24` với bước 1px',
+              '`p-12` on a 2px scale|||`p-12` với bước 2px',
+              '`p-3` on an 8px scale|||`p-3` với bước 8px',
             ],
             correctIndex: 0,
             points: 1,
@@ -1960,10 +1960,10 @@ max-w-prose         0</div>
           {
             question: 'Tailwind emits `.p-4 { padding: 1rem }` rather than `16px`. What does that buy?|||Tailwind phát sinh `.p-4 { padding: 1rem }` chứ không phải `16px`. Điều đó mua được gì?',
             options: [
-              'A user who raises their browser root font size scales the whole layout proportionally, not just the text — so hardcoding `p-[16px]` is NOT equivalent|||Người dùng NÂNG cỡ chữ gốc của trình duyệt sẽ phóng to toàn bộ bố cục theo tỉ lệ, không chỉ phần chữ — nên đóng cứng `p-[16px]` KHÔNG tương đương',
-              'Smaller CSS output, since rem values compress better|||Đầu ra CSS nhỏ hơn, vì giá trị rem nén tốt hơn',
-              'Better browser support on older engines|||Hỗ trợ trình duyệt tốt hơn trên các engine cũ',
-              'Nothing functional; it is a stylistic convention|||Không gì về chức năng; đó là một quy ước phong cách',
+              'Padding scales with the root font size|||Padding thay đổi theo cỡ chữ gốc',
+              'Padding scales with the local font size|||Padding thay đổi theo cỡ chữ tại chỗ',
+              'Padding scales with the viewport width|||Padding thay đổi theo chiều rộng viewport',
+              'Padding stays fixed when text grows|||Padding giữ nguyên khi chữ lớn lên',
             ],
             correctIndex: 0,
             points: 1,
@@ -1971,9 +1971,9 @@ max-w-prose         0</div>
           {
             question: 'This app uses `text-[11px]` 1417 times. What does the counting rule say to do?|||Ứng dụng này dùng `text-[11px]` 1417 lần. Luật ĐẾM bảo phải làm gì?',
             options: [
-              'Extend the scale — at 10+ uses it IS part of the design system without a name, and leaving it arbitrary means a future change is 1417 find-and-replaces instead of one config line|||Mở rộng thang — ở mức 10+ lượt thì nó ĐÃ LÀ một phần hệ thiết kế mà chưa có tên, và để nó tuỳ ý nghĩa là một thay đổi tương lai tốn 1417 lần tìm-và-thay thay vì một dòng config',
-              'Round all 1417 to `text-xs` to keep the scale pure|||Làm tròn cả 1417 về `text-xs` để giữ thang thuần khiết',
-              'Leave it — arbitrary values are the intended escape hatch at any count|||Để nguyên — giá trị tuỳ ý là cửa thoát được thiết kế sẵn ở mọi số lượng',
+              'Give the repeated size a name in the theme scale|||Đặt tên cho cỡ chữ lặp lại trong thang của theme',
+              'Round it up to the nearest built-in size|||Làm tròn lên cỡ chữ có sẵn gần nhất',
+              'Keep the arbitrary value at every use|||Giữ giá trị tuỳ ý tại mỗi chỗ dùng',
               'Replace them with inline styles so they are not scanned|||Thay chúng bằng inline style để chúng không bị quét',
             ],
             correctIndex: 0,
@@ -1982,10 +1982,10 @@ max-w-prose         0</div>
           {
             question: 'Why does `text-slate-400` on a white background fail WCAG AA for body text?|||Vì sao `text-slate-400` trên nền trắng TRƯỢT WCAG AA cho chữ thân bài?',
             options: [
-              'Its contrast ratio is 2.56 against the 4.5 requirement — roughly half. `slate-500` at 4.76 is the first step that passes|||Tỉ lệ tương phản của nó là 2,56 so với yêu cầu 4,5 — khoảng một nửa. `slate-500` ở mức 4,76 là bậc đầu tiên ĐẠT',
-              'It fails only on low-quality displays|||Nó chỉ trượt trên màn hình chất lượng thấp',
-              'Slate is a cool grey; warm greys pass at step 400|||Slate là xám lạnh; xám ấm đạt ở bậc 400',
-              'It passes AA but fails AAA|||Nó đạt AA nhưng trượt AAA',
+              'Its 2.56:1 contrast falls below 4.5:1|||Độ tương phản 2,56:1 thấp hơn 4,5:1',
+              'Its contrast drops below 4.5:1 on older displays|||Độ tương phản xuống dưới 4,5:1 trên màn hình cũ',
+              'Its 400 shade fails the minimum font weight|||Màu mức 400 không đạt độ đậm chữ tối thiểu',
+              'Its contrast meets AA but falls short of AAA|||Độ tương phản đạt AA nhưng thiếu mức AAA',
             ],
             correctIndex: 0,
             points: 1,
@@ -1993,9 +1993,9 @@ max-w-prose         0</div>
           {
             question: '`text-blue-500` on white measures 3.68:1 while `text-yellow-500` measures only 1.92:1. Both are step 500. Why?|||`text-blue-500` trên nền trắng đo được 3,68:1 còn `text-yellow-500` chỉ 1,92:1. Cả hai đều là bậc 500. Vì sao?',
             options: [
-              'Relative luminance weights the green channel at 0.7152 versus blue at 0.0722, so yellow (high red+green) is far brighter than blue at the same step — never generalise a step number across hues|||Độ chói tương đối gán trọng số 0,7152 cho kênh lục đối lập 0,0722 cho lam, nên vàng (đỏ+lục cao) SÁNG hơn lam rất nhiều ở cùng bậc — đừng bao giờ tổng quát một con số bậc qua các sắc',
-              'Yellow is not a real Tailwind color family|||Vàng không phải một họ màu Tailwind thật',
-              'The yellow scale is offset by one step from the others|||Thang vàng lệch một bậc so với các thang khác',
+              'Green contributes more to luminance than blue|||Kênh xanh lá góp vào độ chói nhiều hơn kênh xanh dương',
+              'Yellow uses a different contrast formula from blue|||Màu vàng dùng công thức tương phản khác màu xanh dương',
+              'The yellow scale starts lighter than the blue scale|||Thang vàng bắt đầu sáng hơn thang xanh dương',
               'Blue has higher saturation, which increases contrast|||Lam có độ bão hoà cao hơn, làm tăng tương phản',
             ],
             correctIndex: 0,
@@ -2004,21 +2004,21 @@ max-w-prose         0</div>
           {
             question: 'An icon with `h-4 w-4` inside a flex row squashes into an oval at narrow widths. Why does the set width not prevent it?|||Một biểu tượng có `h-4 w-4` bên trong một hàng flex bị bẹp thành hình bầu dục ở bề ngang hẹp. Vì sao chiều rộng đã đặt không ngăn được?',
             options: [
-              'flex-shrink defaults to 1, so width is a STARTING size the browser may compress below — `shrink-0` (2,188 uses here) is what makes it a floor|||flex-shrink mặc định bằng 1, nên chiều rộng là kích thước KHỞI ĐIỂM mà trình duyệt được phép nén xuống dưới — `shrink-0` (2.188 lượt ở đây) mới là thứ biến nó thành cái sàn',
-              'The icon SVG has no intrinsic aspect ratio|||SVG của biểu tượng không có tỉ lệ khung hình nội tại',
-              '`h-4 w-4` sets max dimensions, not fixed ones|||`h-4 w-4` đặt kích thước TỐI ĐA, không phải cố định',
-              '`items-center` is missing from the parent|||Thẻ cha thiếu `items-center`',
+              'The default flex shrink factor permits compression|||Hệ số co mặc định của flex cho phép thu hẹp icon',
+              'The SVG aspect ratio takes priority over the width|||Tỉ lệ khung hình SVG được ưu tiên hơn chiều rộng',
+              'The width utility sets a maximum rather than a fixed size|||Lớp width đặt giới hạn trên thay vì kích thước cố định',
+              'The parent needs items-center to preserve the width|||Thẻ cha cần items-center để giữ chiều rộng',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'A `w-screen` element inside a 400px sidebar appears cut off rather than too wide. Why?|||Một thẻ `w-screen` bên trong thanh bên 400px trông như bị CẮT CỤT chứ không phải quá rộng. Vì sao?',
+            question: 'In a 1,440px viewport, a 400px sidebar with overflow-hidden contains a w-screen block. Why is it cut off?|||Trong viewport rộng 1.440px, sidebar 400px có overflow-hidden chứa khối w-screen. Vì sao khối bị cắt?',
             options: [
-              '`w-screen` resolves against the WINDOW (e.g. 1440px), not the parent, so it overflows — and an `overflow-hidden` ancestor clips the excess, hiding the real symptom|||`w-screen` phân giải theo CỬA SỔ (ví dụ 1440px), không theo thẻ cha, nên nó TRÀN — và một tổ tiên có `overflow-hidden` cắt phần dôi ra, giấu đi triệu chứng thật',
-              '`w-screen` is capped at the parent width by default|||`w-screen` mặc định bị chặn ở chiều rộng thẻ cha',
-              'The sidebar needs `flex-wrap` to accommodate it|||Thanh bên cần `flex-wrap` để chứa nó',
-              '`w-screen` is deprecated in favour of `w-dvw`|||`w-screen` đã bị bỏ, thay bằng `w-dvw`',
+              'The viewport sets the width and the sidebar clips it|||Viewport quyết định chiều rộng, sidebar cắt phần dư',
+              'The parent caps the width and clips the padding|||Thẻ cha giới hạn chiều rộng và cắt phần padding',
+              'The sidebar wraps the element onto a narrower line|||Sidebar đẩy phần tử xuống dòng hẹp hơn',
+              'The utility subtracts the scrollbar from the parent width|||Lớp tiện ích trừ chiều rộng thanh cuộn khỏi chiều rộng cha',
             ],
             correctIndex: 0,
             points: 1,
@@ -2026,10 +2026,10 @@ max-w-prose         0</div>
           {
             question: 'A developer writes `md:hidden` expecting to hide an element on tablets only. What actually happens?|||Một lập trình viên viết `md:hidden` trông đợi ẩn một thẻ CHỈ trên máy tính bảng. Chuyện gì THẬT SỰ xảy ra?',
             options: [
-              'It hides at 768px AND EVERYTHING ABOVE, including desktop — Tailwind breakpoints are min-width, so each one overrides upward from the base class|||Nó ẩn ở 768px VÀ MỌI THỨ TRÊN ĐÓ, gồm cả desktop — điểm ngắt Tailwind là min-width, nên mỗi cái đè lên theo chiều TĂNG từ lớp nền',
-              'It hides only between 768px and 1024px|||Nó chỉ ẩn trong khoảng 768px tới 1024px',
-              'It hides at 768px and below|||Nó ẩn ở 768px trở xuống',
-              'It has no effect without a matching `lg:` class|||Nó không có tác dụng nếu không có lớp `lg:` đi kèm',
+              'It hides from 768px upward|||Phần tử ẩn từ 768px trở lên',
+              'It hides between 768px and 1023px|||Phần tử ẩn từ 768px đến 1023px',
+              'It hides up to and including 768px|||Phần tử ẩn đến hết mức 768px',
+              'It hides once lg takes effect|||Phần tử ẩn khi lg có hiệu lực',
             ],
             correctIndex: 0,
             points: 1,

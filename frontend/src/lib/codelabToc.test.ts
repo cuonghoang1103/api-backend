@@ -30,29 +30,49 @@ const WF: ModuleToc[] = [
 ];
 
 describe('soChuongCuaModule', () => {
-  it('Machine Learning bắt đầu từ Chương 5 và nối đúng bài giảng', () => {
+  it('Machine Learning gom Mục 0 và đủ Chương 1–11, nối đúng bài giảng', () => {
     const track = 'machine-learning-practice';
     const ml = dungMucLuc(track, [
-      mod(0, 'ml-5-1-train-test-split', '5.1 Train/test split and why it matters'),
-      mod(1, 'ml-6-1-linear-regression', '6.1 Linear regression'),
-      mod(2, 'ml-7-1-logistic-regression', '7.1 Logistic regression'),
-      mod(3, 'ml-8-1-decision-tree', '8.1 Decision trees'),
-      mod(4, 'ml-10-1-overfit-underfit', '10.1 Overfitting vs underfitting'),
+      mod(0, 'ml-0-8-bat-dau-tai-day', '0.8 Start here'),
+      mod(1, 'ml-0-1-cai-dat', '0.1 Set up your tools'),
+      mod(2, 'ml-1-1-vector-matrix', '1.1 Vectors and matrices'),
+      mod(3, 'ml-2-1-phan-phoi', '2.1 Distributions'),
+      mod(4, 'ml-3-1-ndarray', '3.1 Arrays'),
+      mod(5, 'ml-4-1-doc-du-lieu', '4.1 Reading data'),
+      mod(6, 'ml-5-1-train-test-split', '5.1 Train/test split and why it matters'),
+      mod(7, 'ml-6-1-linear-regression', '6.1 Linear regression'),
+      mod(8, 'ml-7-1-logistic-regression', '7.1 Logistic regression'),
+      mod(9, 'ml-8-1-decision-tree', '8.1 Decision trees'),
+      mod(10, 'ml-9-1-unsupervised-vs-supervised', '9.1 Learning without labels'),
+      mod(11, 'ml-10-1-overfit-underfit', '10.1 Overfitting vs underfitting'),
+      mod(12, 'ml-11-1-feature-engineering', '11.1 Feature engineering'),
     ]);
     assert.deepEqual(ml.nhom.map(g => g.ten), [
+      'Mục 0 — Machine learning thực chất là gì',
+      'Chương 1 — Toán vừa đủ: vector và đạo hàm',
+      'Chương 2 — Xác suất và thống kê thiết yếu',
+      'Chương 3 — Nền tảng numpy',
+      'Chương 4 — pandas để xử lý dữ liệu',
       'Chương 5 — Quy trình làm việc với scikit-learn',
       'Chương 6 — Mô hình hồi quy',
       'Chương 7 — Mô hình phân loại',
       'Chương 8 — Cây quyết định và ensemble',
+      'Chương 9 — Phân cụm và giảm chiều',
       'Chương 10 — Đánh giá mô hình và overfitting',
+      'Chương 11 — Feature engineering và dự án cuối khoá',
     ]);
+    assert.deepEqual(ml.nhom[0].dong.map(d => d.module.slug), ['ml-0-8-bat-dau-tai-day', 'ml-0-1-cai-dat']);
     assert.equal(duongBaiHoc(track, 'ml-5-1-train-test-split'),
       '/code-lab/machine-learning-practice?bai=ml-5-1-train-test-split&khoa=machine-learning');
     datNgonDich('en');
     try {
-      assert.deepEqual([5, 6, 7, 8, 10].map(n => tenChuong(track, n)), [
-        'Chapter 5 — The scikit-learn workflow', 'Chapter 6 — Regression models', 'Chapter 7 — Classification models',
-        'Chapter 8 — Trees and ensembles', 'Chapter 10 — Model evaluation and overfitting',
+      assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(n => tenChuong(track, n)), [
+        'Section 0 — What machine learning actually is', 'Chapter 1 — Just enough math: vectors and derivatives',
+        'Chapter 2 — Probability and statistics essentials', 'Chapter 3 — numpy fundamentals',
+        'Chapter 4 — pandas for data wrangling', 'Chapter 5 — The scikit-learn workflow',
+        'Chapter 6 — Regression models', 'Chapter 7 — Classification models', 'Chapter 8 — Trees and ensembles',
+        'Chapter 9 — Clustering and dimensionality reduction', 'Chapter 10 — Model evaluation and overfitting',
+        'Chapter 11 — Feature engineering and capstone',
       ]);
     } finally {
       datNgonDich('vi');

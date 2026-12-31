@@ -15,3 +15,12 @@
 - Máy đích cần kiểm Python 3.14.2, NumPy 2.4.6, SciPy 1.18.0 và scikit-learn 1.8.0. Các đề thư viện khai gói scikit-learn, cần kiểm joblib đi kèm trên Pyodide ở 5.5.2 và 5.5.4. Không dùng pandas. Cần đo thời gian từng đề sau khi nạp gói và kiểm ngưỡng 2 giây.
 - Cần kiểm đặc biệt stratify và hạt giống ở 5.1.2, dữ liệu hỗn hợp và tên lạ ở 5.3.2, kiểu trả về và làm tròn của Ridge ở 6.4.4, dấu hệ số và thứ tự lớp ở 7.1, class_weight ở 7.3.2, điểm SVC và các bài sai ở 7.4.3, 7.6.3 và 7.6.4. Các bài logistic dùng cấu hình mặc định, không truyền alpha hay penalty. SVC dùng decision_function.
 - Checkout thiếu content/codelab/_chung/deLon.mjs. Đã lấy đúng nội dung từ HEAD để nạp bộ xuất. Không sửa tệp dùng chung hay máy chấm.
+
+## Mục 0, Chương 1–4, 9 và 11
+
+- 100 đề mới, cả bộ có 183 đề. Lời giải, mọi bài sai mẫu và mọi cách giải khác đã chạy trên Python 3.14 với numpy 2.4.6, pandas 3.0.2, scikit-learn 1.8.0.
+- Đã giải lại 68 đề viết hàm chỉ từ đề tiếng Việt bằng mã khác, chủ yếu dùng Python thuần, rồi so với mọi ca chấm. Lượt đó phát hiện công thức tương quan ở 2.3.3 bị hai dấu sao biến thành chữ đậm, đã viết lại bằng lời.
+- Các đề có mô hình hội tụ (0.2.4, 1.4.4, 9.2.3, 9.4.3, 9.8.4, 11.3.3, 11.4.3) dùng dữ liệu tách rõ hoặc làm tròn. Ở 11.4.3 đã đổi C từ 0,95 tới 1,05 mà mọi con số trong kết quả vẫn giữ nguyên.
+- Đề 9.8.3 chỉ so hai điểm có bằng nhau hay không. Đã thử 6 giá trị random_state và câu trả lời giống nhau.
+- Đề 3.4.1 và 3.4.3 chỉ chấm tính chất của bộ sinh số, không ghi con số ngẫu nhiên nào.
+- Cần người đọc thử: các đề dài 0.2.4, 1.4.4, 2.4.4, 3.4.4, 4.4.4, 9.8.4 và 11.4.3 có nhiều quy định, nên xem người mới có đọc hết được không.

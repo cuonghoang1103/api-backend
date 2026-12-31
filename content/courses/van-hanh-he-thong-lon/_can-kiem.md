@@ -60,3 +60,17 @@ Luật 91/2025/QH15 đã đối chiếu với bản văn do người biên soạ
 | 10.2 | Lab đã chạy trên PostgreSQL 14.19 và 18.4. Kiểm lại lỗi khác thiết lập checksum, thống kê cột được chuyển, số byte tồn và thời gian bắt kịp trên bản dựng khác. | PostgreSQL 18, pg_upgrade, initdb, Logical Replication Restrictions |
 
 Đã đối chiếu 31/12/2026: `Dockerfile.pg14-18` dựng được trên máy Linux từ `postgres:18`, chạy qua cả hai chế độ copy và link. Tám lab của Chương 9 và 10 đã chạy lại, khớp bài.
+
+## Chương 11 và 12
+
+| Bài | Điểm cần đối chiếu | Nơi kiểm |
+| --- | --- | --- |
+| 11.2 | Thử proxy với kết nối đã mở và kết nối mới. Kiểm cách huỷ yêu cầu của thư viện đang dùng, tách khỏi việc bên gọi ngừng đợi. | Tài liệu thư viện PostgreSQL hoặc Redis, Toxiproxy và Chaos Mesh |
+| 12.1 | Báo cáo cho ngày 04/10/2021 nhưng không ghi giờ hay múi giờ của lệnh. Chỉ dùng ngày. | [Meta Engineering](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/) |
+| 12.2 | Đối chiếu phần 21 trường, 20 đầu vào và biện pháp sửa với bản nguyên nhân đầy đủ. Mốc 04:09 và 05:27 UTC theo bản sơ bộ, ước tính 8,5 triệu máy theo Microsoft. | [CrowdStrike RCA](https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf) và [Microsoft](https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/) |
+| 12.3 | Ví dụ SQL dùng tham số của trình điều khiển. Đã thử lần lượt trên PostgreSQL 18.4, bản cũ và danh sách rỗng đều bị từ chối. Cần kiểm thêm hai phiên cạnh tranh. | PostgreSQL, UPDATE và Explicit Locking |
+| 12.4 | Phần mở đầu ghi mốc cuối 00:00 UTC, phần Data loss impact ghi 23:30 UTC. Bài chỉ dùng mốc phục hồi 17:20 UTC và các mốc tải, nhân bản khoảng 19:00 và 23:00 UTC. Đối chiếu cả pg_dump 9.2 và máy chủ 9.6. | [GitLab](https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/), Timeline, Database backups using pg_dump, Data loss impact |
+| 12.4 | Hai câu SQL minh hoạ cần tên cụm riêng và bảng lịch sử restore_checks. Đã thử trên PostgreSQL 18.4 với máy chính và nguồn chỉ có lần kiểm hỏng. Cần kiểm thêm bản sao và nguồn chưa có lịch sử. | PostgreSQL, Recovery Information Functions và cluster_name |
+| 3.1, 12.5 | Chưa dùng số 3,5 tỉ yêu cầu và 14 triệu người vào. Cần xác minh đơn vị, khoảng thời gian và nguồn gốc từng con số trước khi cân nhắc bổ sung. | [Ticketmaster](https://business.ticketmaster.com/press-release/taylor-swift-the-eras-tour-onsale-explained/) và bản ghi phát biểu của Liberty Media |
+
+Đã đối chiếu 31/12/2026: bài 12.1 và 12.3 khớp báo cáo chính thức của Meta, Cloudflare và AWS về mốc giờ, múi giờ và chuỗi nguyên nhân. Chín lab của Chương 11 và 12 đã chạy lại, khớp bài.

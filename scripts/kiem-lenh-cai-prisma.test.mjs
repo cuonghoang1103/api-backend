@@ -36,7 +36,6 @@ const CO_Y = {
   'courses/nodejs/giang/node-07-1.mjs': 'slide kể lại lần cài hỏng 01/11/2026',
   'courses/nestjs/s06/nst-6-1-prisma.mjs': 'kể lại lần cài hỏng 24/11/2026, lệnh đúng đứng ngay dưới',
   'courses/fullstack-project/s02/fp-2-2-prisma-ket-noi.mjs': 'kể lại lần cài hỏng, lệnh đúng là CAI_GHIM',
-  'courses/fullstack-project/s02/fp-2-5-quiz.mjs': 'câu hỏi về chính cái bẫy này',
   'courses/fullstack-project/s10/fp-10-1-ci-co-ban.mjs': 'khung nhắc cập nhật trong output của Prisma',
 };
 

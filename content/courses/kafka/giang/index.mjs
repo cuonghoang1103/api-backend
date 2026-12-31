@@ -49,6 +49,11 @@ import G09_2 from './kfk-09-2.mjs';
 import G09_3 from './kfk-09-3.mjs';
 import G09_4 from './kfk-09-4.mjs';
 import G09_5 from './kfk-09-5.mjs';
+import G10_1 from './kfk-10-1.mjs';
+import G10_2 from './kfk-10-2.mjs';
+import G10_3 from './kfk-10-3.mjs';
+import G10_4 from './kfk-10-4.mjs';
+import G10_5 from './kfk-10-5.mjs';
 
 export const GIANG = {
   'kafka-0-1-mo-hinh': G00_1,
@@ -101,4 +106,9 @@ export const GIANG = {
   'kafka-9-3-mo-rong': G09_3,
   'kafka-9-4-managed': G09_4,
   'kafka-9-5-lab': G09_5,
+  'kafka-10-1-so-sanh': G10_1,
+  'kafka-10-2-su-co': G10_2,
+  'kafka-10-3-system-design': G10_3,
+  'kafka-10-4-phong-van': G10_4,
+  'kafka-10-5-lab': G10_5,
 };

@@ -8,9 +8,9 @@
 ### 31/12/2026 — Web — Hạ tầng — nginx dùng nhánh đã hết hỗ trợ (WEB-141)
 - **Triệu chứng:** máy chủ web chạy nginx 1.27.5, nhánh hết hỗ trợ từ 06/2025, không còn nhận bản vá. Chưa thấy dấu hiệu bị lợi dụng.
 - **Nguyên nhân:** `docker-compose.yml` ghim nhánh `1.27-alpine`, không có lịch đối chiếu ngày hết hỗ trợ, và mỗi lần đưa web lên chỉ tráo backend và frontend.
-- **Cách sửa:** ghim `nginx:1.30.9-alpine`, đặt `keepalive_timeout 4s` ở hai upstream vì Node đóng kết nối rảnh sau 5 giây (commit cùng mục này). So hai bản với cấu hình thật trên 18 đường dẫn, WebSocket, tải lên và chuyển hướng: kết quả như nhau. Container trên máy chủ phải tạo lại riêng, có kịch bản tự trả bản cũ.
-- **Ảnh hưởng:** không gây gián đoạn cho người dùng tới nay, chỉ là rủi ro bảo mật.
-- **Bài học:** phần mềm mở ra Internet cần được đối chiếu trang bảo mật chính thức mỗi tháng, kể cả thứ không nằm trong mã của mình.
+- **Cách sửa:** ghim `nginx:1.30.9-alpine`, đặt `keepalive_timeout 4s` ở hai upstream vì Node đóng kết nối rảnh sau 5 giây (commit cùng mục này). So hai bản với cấu hình thật trên 18 đường dẫn, WebSocket, tải lên và chuyển hướng: kết quả như nhau. Container trên máy chủ phải tạo lại riêng, có kịch bản tự trả bản cũ. Đã nâng trên máy chủ 31/12/2026 lúc 08:48.
+- **Ảnh hưởng:** trước khi nâng chỉ là rủi ro bảo mật. Lúc nâng web ngắt khoảng 30 giây, lâu hơn dự tính vài giây: `stop_grace_period: 30s` chờ các kết nối WebSocket còn mở rồi mới thay container.
+- **Bài học:** phần mềm mở ra Internet cần được đối chiếu trang bảo mật chính thức mỗi tháng, kể cả thứ không nằm trong mã của mình. Tạo lại container nginx thì tính cả thời gian chờ đóng kết nối vào thời gian ngắt, và làm lúc ít người.
 
 ### 31/12/2026 — Web — Khoá học — 9 khoá và bản đồ học còn dạy Nghị định 13/2023 đã hết hiệu lực (WEB-140)
 - **Triệu chứng:** bài học ghi Nghị định 13/2023/NĐ-CP là quy định dữ liệu cá nhân đang áp dụng, trong khi từ 01/01/2026 đã là Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.

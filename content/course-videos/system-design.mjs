@@ -36,5 +36,10 @@ export default {
     'sysd-9-1-bai-toan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/09-dat-ve/09-01-bai-toan-39f7aa87.mp4' }, defaultVideoTrack: 'VI' },
     'sysd-11-2-xu-ly': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/11-media-va-video/11-02-xu-ly-384f38cd.mp4' }, defaultVideoTrack: 'VI' },
     'sysd-11-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/11-media-va-video/11-04-lab-113e0dd0.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-0-1-cai-dat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/00-system-design-la-gi/00-03-bo-do-nghe-ac3d6f4c.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-0-8-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/00-system-design-la-gi/00-01-system-design-la-gi-a1afd1b1.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-0-9-bat-dau-hoc-xong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/00-system-design-la-gi/00-02-hoc-xong-lam-duoc-gi-fccc0028.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-2-3-stateless-lb': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/02-tu-mot-may-den-trieu-nguoi/02-03-app-khong-trang-thai-9b117b6e.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-12-1-design-doc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/12-design-doc-adr/12-01-design-doc-18b0fb72.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

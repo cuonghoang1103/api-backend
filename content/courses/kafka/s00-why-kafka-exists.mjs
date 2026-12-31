@@ -2226,7 +2226,7 @@ public class EquipmentListeners {
 <h3>📌 Summary</h3>
 <ul>
   <li>Kafka is an append-only partitioned log on disk — reading never deletes records; retention (broker default <code>log.retention.hours=168</code>, overridable per topic with <code>retention.ms</code>) deletes expired data by closed segment rather than record-by-record.</li>
-  <li>One topic simultaneously acts as a <strong>Work Queue</strong> (multiple workers inside the same <code>group.id</code> splitting partitions — ordering holds per partition, extra consumers beyond partition count sit idle, and at-least-once redelivery still needs idempotence) and <strong>durable Pub/Sub</strong> (multiple distinct <code>group.id</code> values reading 100% independently).</li>
+  <li>One topic simultaneously acts as a <strong>Work Queue</strong> (multiple workers inside the same <code>group.id</code> splitting partitions — ordering holds per partition, extra consumers beyond partition count sit idle, and at-least-once redelivery still needs idempotence; Kafka 4.2+ also offers <em>share groups</em>, where several consumers can share one partition and acknowledge record by record, at the cost of ordering) and <strong>durable Pub/Sub</strong> (multiple distinct <code>group.id</code> values reading 100% independently).</li>
   <li>BullMQ and classic RabbitMQ queues excel at job-level lifecycle (delays, priorities, cancellation, AMQP routing; RabbitMQ 3.9+ Streams is a separate log mode outside this lesson); Kafka excels at high-throughput multi-team fan-out and replayable history.</li>
   <li>Redis Streams supports consumer groups in RAM (with configurable <code>MAXLEN</code>, <code>XTRIM MINID</code>, and <code>AOF</code>/<code>RDB</code>), so tight RAM caps evict older events before a slow or late-joining group reads them — whereas Kafka bounds retention by time or cheaper disk storage.</li>
   <li>Replaying events only touches the target group's offset, but consumers <strong>must</strong> be idempotent and guard external side effects (emails, charges) before rewinding.</li>
@@ -2627,7 +2627,7 @@ public class EquipmentListeners {
 <h3>📌 Tóm tắt</h3>
 <ul>
   <li>Kafka là nhật ký phân mảnh chỉ ghi thêm trên đĩa — đọc không xoá bản ghi; chính sách retention (mặc định broker <code>log.retention.hours=168</code>, ghi đè theo từng topic bằng <code>retention.ms</code>) dọn dữ liệu hết hạn theo từng segment đã đóng chứ không xoá từng bản ghi lẻ.</li>
-  <li>Một topic đồng thời làm <strong>Work Queue</strong> (nhiều worker chung <code>group.id</code> chia partition — thứ tự chỉ đảm bảo trong một partition, consumer thừa vượt số partition sẽ ngồi chơi, và mặc định at-least-once vẫn cần idempotent) và <strong>Pub/Sub bền</strong> (nhiều <code>group.id</code> khác nhau đọc độc lập 100%).</li>
+  <li>Một topic đồng thời làm <strong>Work Queue</strong> (nhiều worker chung <code>group.id</code> chia partition — thứ tự chỉ đảm bảo trong một partition, consumer thừa vượt số partition sẽ ngồi chơi, và mặc định at-least-once vẫn cần idempotent; từ Kafka 4.2 còn có <em>share group</em>: nhiều consumer đọc chung một partition, xác nhận từng bản ghi, đổi lại là mất thứ tự) và <strong>Pub/Sub bền</strong> (nhiều <code>group.id</code> khác nhau đọc độc lập 100%).</li>
   <li>BullMQ và hàng đợi kinh điển của RabbitMQ rất mạnh ở vòng đời từng việc (hẹn giờ, ưu tiên, huỷ theo ID, định tuyến AMQP; còn RabbitMQ 3.9+ Streams là chế độ log ngoài phạm vi bài); Kafka mạnh ở thông lượng lớn, nhiều đội đọc độc lập và lịch sử phát lại được.</li>
   <li>Redis Streams hỗ trợ consumer group trên RAM (có thể đặt <code>MAXLEN</code> lớn hơn, dùng <code>XTRIM MINID</code> và bật <code>AOF</code>/<code>RDB</code>), nên trần RAM chật sẽ cắt sự kiện cũ trước khi nhóm chậm/muộn kịp đọc — trong khi Kafka giới hạn theo thời gian hoặc dung lượng đĩa giá rẻ.</li>
   <li>Phát lại chỉ tác động lên offset của đúng nhóm được tua, nhưng consumer <strong>bắt buộc</strong> phải idempotent và chắn tác dụng phụ ngoài (email, thu tiền) trước khi chạy lại.</li>
@@ -2717,7 +2717,7 @@ services:
     volumes:
       - kafka_data:/var/lib/kafka/data
     healthcheck:
-      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 &gt; /dev/null 2&gt;&amp;1"]
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-cluster.sh api-versions --bootstrap-server localhost:9092 &gt; /dev/null 2&gt;&amp;1"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -2881,8 +2881,8 @@ docker exec -it kafka /opt/kafka/bin/kafka-topics.sh &#92;
 docker exec -it kafka /opt/kafka/bin/kafka-console-producer.sh &#92;
   --bootstrap-server kafka:29092 &#92;
   --topic labflow.bookings &#92;
-  --property parse.key=true &#92;
-  --property key.separator=:
+  --reader-property parse.key=true &#92;
+  --reader-property key.separator=:
 <span class="tok-comment"># Paste 6 lines (one per line, then press Ctrl+D to exit producer):</span>
 <span class="tok-comment"># room-A101:{"bookingId":"BK-01","user":"khanh"}</span>
 <span class="tok-comment"># room-B204:{"bookingId":"BK-02","user":"lan"}</span>
@@ -2897,18 +2897,18 @@ docker exec -it kafka /opt/kafka/bin/kafka-console-consumer.sh &#92;
   --topic labflow.bookings &#92;
   --group labflow-ui-check &#92;
   --from-beginning &#92;
-  --property print.partition=true &#92;
-  --property print.offset=true &#92;
-  --property print.key=true &#92;
-  --property key.separator=" | "</code></pre>
+  --formatter-property print.partition=true &#92;
+  --formatter-property print.offset=true &#92;
+  --formatter-property print.key=true &#92;
+  --formatter-property key.separator=" | "</code></pre>
 
 <p>Once Command 3 finishes printing all 6 records, <strong>press <code>Ctrl+C</code> in the consumer terminal</strong> so <code>labflow-ui-check</code> shuts down cleanly and commits its current offsets (remember: a committed offset stores the <em>next</em> record to read). Now run the producer a <strong>second time</strong> to send 3 more records while the consumer is stopped, and then run Command 4 to inspect the resulting lag:</p>
 <pre><code class="language-bash"><span class="tok-comment"># Producer run 2 (ONLY after pressing Ctrl+C on Command 3): send 3 more lines, then press Ctrl+D</span>
 docker exec -it kafka /opt/kafka/bin/kafka-console-producer.sh &#92;
   --bootstrap-server kafka:29092 &#92;
   --topic labflow.bookings &#92;
-  --property parse.key=true &#92;
-  --property key.separator=:
+  --reader-property parse.key=true &#92;
+  --reader-property key.separator=:
 <span class="tok-comment"># Paste 3 more lines:</span>
 <span class="tok-comment"># room-A101:{"bookingId":"BK-07","user":"khanh"}</span>
 <span class="tok-comment"># room-C307:{"bookingId":"BK-08","user":"hoa"}</span>
@@ -3258,7 +3258,7 @@ services:
     volumes:
       - kafka_data:/var/lib/kafka/data
     healthcheck:
-      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 &gt; /dev/null 2&gt;&amp;1"]
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-cluster.sh api-versions --bootstrap-server localhost:9092 &gt; /dev/null 2&gt;&amp;1"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -3422,8 +3422,8 @@ docker exec -it kafka /opt/kafka/bin/kafka-topics.sh &#92;
 docker exec -it kafka /opt/kafka/bin/kafka-console-producer.sh &#92;
   --bootstrap-server kafka:29092 &#92;
   --topic labflow.bookings &#92;
-  --property parse.key=true &#92;
-  --property key.separator=:
+  --reader-property parse.key=true &#92;
+  --reader-property key.separator=:
 <span class="tok-comment"># Dán lần lượt 6 dòng sau rồi nhấn Ctrl+D để thoát producer:</span>
 <span class="tok-comment"># room-A101:{"bookingId":"BK-01","user":"khanh"}</span>
 <span class="tok-comment"># room-B204:{"bookingId":"BK-02","user":"lan"}</span>
@@ -3438,18 +3438,18 @@ docker exec -it kafka /opt/kafka/bin/kafka-console-consumer.sh &#92;
   --topic labflow.bookings &#92;
   --group labflow-ui-check &#92;
   --from-beginning &#92;
-  --property print.partition=true &#92;
-  --property print.offset=true &#92;
-  --property print.key=true &#92;
-  --property key.separator=" | "</code></pre>
+  --formatter-property print.partition=true &#92;
+  --formatter-property print.offset=true &#92;
+  --formatter-property print.key=true &#92;
+  --formatter-property key.separator=" | "</code></pre>
 
 <p>Sau khi Lệnh 3 in đủ 6 bản ghi, bạn <strong>nhấn <code>Ctrl+C</code> ở cửa sổ consumer</strong> để dừng <code>labflow-ui-check</code> gọn gàng và commit các offset vừa đọc (nhớ rằng offset đã commit là vị trí <em>bản ghi kế tiếp sẽ đọc</em>). Tiếp theo, chạy lại producer <strong>lần thứ hai</strong> để gửi thêm 3 bản ghi trong lúc consumer đang dừng, rồi mới chạy Lệnh 4 để soi độ trễ (lag):</p>
 <pre><code class="language-bash"><span class="tok-comment"># Chạy lại producer lần 2 (CHỈ sau khi đã nhấn Ctrl+C dừng Lệnh 3): gửi thêm 3 dòng rồi nhấn Ctrl+D</span>
 docker exec -it kafka /opt/kafka/bin/kafka-console-producer.sh &#92;
   --bootstrap-server kafka:29092 &#92;
   --topic labflow.bookings &#92;
-  --property parse.key=true &#92;
-  --property key.separator=:
+  --reader-property parse.key=true &#92;
+  --reader-property key.separator=:
 <span class="tok-comment"># Dán thêm 3 dòng mới:</span>
 <span class="tok-comment"># room-A101:{"bookingId":"BK-07","user":"khanh"}</span>
 <span class="tok-comment"># room-C307:{"bookingId":"BK-08","user":"hoa"}</span>
@@ -4073,7 +4073,7 @@ TỔNG KẾT LAB 0: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
 <p><strong>Three "What if…?" questions to test your instinct before going to production:</strong></p>
 <ul>
   <li><strong>What if a student cancels Room A101 two hours before the 24-hour reminder fires?</strong> On a Work Queue (BullMQ/PostgreSQL), you delete or mark the scheduled job cancelled by <code>bookingId</code> in O(1). On Kafka, records are append-only — you cannot delete one record in the middle of a partition segment, so you would have to maintain a separate cancellation state check anyway.</li>
-  <li><strong>What if you edit <code>CLUSTER_ID</code> in <code>docker-compose.yml</code> while keeping the old <code>kafka_data</code> named volume?</strong> <code>CLUSTER_ID</code> only takes effect during the initial storage format; an existing volume keeps the old cluster ID stored inside <code>/var/lib/kafka/data</code> (so editing <code>CLUSTER_ID</code> later typically does not reformat the volume). If you genuinely want a fresh cluster ID on your local dev machine, remove the volume explicitly with <code>docker compose down -v</code> — and NEVER run <code>-v</code> on a shared staging/production server!</li>
+  <li><strong>What if you edit <code>CLUSTER_ID</code> in <code>docker-compose.yml</code> while keeping the old <code>kafka_data</code> named volume?</strong> The container refuses to start. <code>CLUSTER_ID</code> is written into the volume the first time it is formatted; on every later start the image compares the two values, and a mismatch stops the container instead of reformatting your data. Put the old value back and it starts again. If you genuinely want a fresh cluster ID on your local dev machine, remove the volume explicitly with <code>docker compose down -v</code> — and NEVER run <code>-v</code> on a shared staging/production server!</li>
   <li><strong>What if you reset offsets on <code>billing-group</code> when it triggers an external bank transfer or email API?</strong> Kafka can replay its own log cleanly, but it cannot "un-send" an email or "un-charge" a bank card. That is why every consumer with external side effects must record a deterministic idempotency key (like <code>eventId</code>) in PostgreSQL inside the same database transaction — a technique you will build in depth in <a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">Lesson 4.2</a>.</li>
 </ul>
 
@@ -4171,7 +4171,7 @@ docker exec -it kafka /opt/kafka/bin/kafka-topics.sh &#92;
 <span class="tok-comment"># 2. Produce keyed events (key = equipmentId) so each item stays strictly ordered</span>
 docker exec -it kafka /opt/kafka/bin/kafka-console-producer.sh &#92;
   --bootstrap-server kafka:29092 --topic labflow.equipment.events &#92;
-  --property parse.key=true --property key.separator=:
+  --reader-property parse.key=true --reader-property key.separator=:
 <span class="tok-comment"># Paste 6 lines then press Ctrl+D:</span>
 <span class="tok-comment"># EQ-01:{"eventId":"EV-01","step":1,"type":"CHECKOUT","fee":0}</span>
 <span class="tok-comment"># EQ-02:{"eventId":"EV-02","step":1,"type":"CHECKOUT","fee":0}</span>
@@ -4184,7 +4184,7 @@ docker exec -it kafka /opt/kafka/bin/kafka-console-producer.sh &#92;
 docker exec -it kafka /opt/kafka/bin/kafka-console-consumer.sh &#92;
   --bootstrap-server kafka:29092 --topic labflow.equipment.events &#92;
   --group notification-group --from-beginning &#92;
-  --property print.partition=true --property print.offset=true --property print.key=true
+  --formatter-property print.partition=true --formatter-property print.offset=true --formatter-property print.key=true
 <span class="tok-comment"># Press Ctrl+C after seeing all 6 records, then run again with --group audit-group</span>
 
 <span class="tok-comment"># 4. Inspect both groups (check columns CURRENT-OFFSET, LOG-END-OFFSET, LAG)</span>
@@ -4639,7 +4639,7 @@ TỔNG KẾT LAB 0: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
 <p><strong>Ba câu hỏi "nếu… thì sao" để rèn phản xạ trước khi lên production:</strong></p>
 <ul>
   <li><strong>Nếu sinh viên huỷ phòng A101 hai tiếng trước khi email nhắc lịch 24h bắn ra thì sao?</strong> Với Work Queue (BullMQ / PostgreSQL), bạn huỷ hoặc xoá job hẹn giờ theo <code>bookingId</code> ngay lập tức. Với Kafka, log là chỉ-ghi-thêm nên bạn không xoá được một dòng nằm giữa segment — kiểu gì cũng phải xây thêm bước tra trạng thái huỷ bên ngoài.</li>
-  <li><strong>Nếu bạn sửa <code>CLUSTER_ID</code> trong <code>docker-compose.yml</code> mà vẫn giữ volume cũ <code>kafka_data</code> thì sao?</strong> <code>CLUSTER_ID</code> chỉ có tác dụng lúc format thư mục lưu trữ lần đầu; volume cũ vẫn giữ nguyên cluster ID cũ nằm trong <code>/var/lib/kafka/data</code> (nên đổi <code>CLUSTER_ID</code> về sau thường không tự format lại volume). Ở môi trường dev cá nhân nếu thực sự muốn đổi sang mã cụm mới, hãy xoá volume bằng <code>docker compose down -v</code> — và TUYỆT ĐỐI không bao giờ gõ <code>-v</code> trên máy chủ staging/production!</li>
+  <li><strong>Nếu bạn sửa <code>CLUSTER_ID</code> trong <code>docker-compose.yml</code> mà vẫn giữ volume cũ <code>kafka_data</code> thì sao?</strong> Container từ chối khởi động. <code>CLUSTER_ID</code> được ghi vào volume ở lần format đầu tiên; những lần bật sau, ảnh Docker so hai giá trị với nhau, lệch thì dừng chứ không format lại dữ liệu của bạn. Trả về giá trị cũ là chạy lại bình thường. Ở môi trường dev cá nhân nếu thực sự muốn đổi sang mã cụm mới, hãy xoá volume bằng <code>docker compose down -v</code> — và TUYỆT ĐỐI không bao giờ gõ <code>-v</code> trên máy chủ staging/production!</li>
   <li><strong>Nếu bạn tua offset của <code>billing-group</code> khi dịch vụ đó gọi cổng thanh toán hoặc gửi email thật thì sao?</strong> Kafka chỉ tua lại được sổ sự kiện của chính nó, không thể "rút lại" email đã gửi hay tiền đã trừ ở ngân hàng. Vì thế mọi consumer gây tác dụng phụ ra ngoài bắt buộc phải lưu khoá chống trùng tất định (như <code>eventId</code>) trong PostgreSQL cùng một transaction — kỹ thuật sẽ học kỹ ở <a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">Bài 4.2</a>.</li>
 </ul>
 
@@ -4737,7 +4737,7 @@ docker exec -it kafka /opt/kafka/bin/kafka-topics.sh &#92;
 <span class="tok-comment"># 2. Gửi bản ghi có key = equipmentId để từng thiết bị giữ đúng thứ tự</span>
 docker exec -it kafka /opt/kafka/bin/kafka-console-producer.sh &#92;
   --bootstrap-server kafka:29092 --topic labflow.equipment.events &#92;
-  --property parse.key=true --property key.separator=:
+  --reader-property parse.key=true --reader-property key.separator=:
 <span class="tok-comment"># Dán 6 dòng sau rồi bấm Ctrl+D để thoát producer:</span>
 <span class="tok-comment"># EQ-01:{"eventId":"EV-01","step":1,"type":"CHECKOUT","fee":0}</span>
 <span class="tok-comment"># EQ-02:{"eventId":"EV-02","step":1,"type":"CHECKOUT","fee":0}</span>
@@ -4750,7 +4750,7 @@ docker exec -it kafka /opt/kafka/bin/kafka-console-producer.sh &#92;
 docker exec -it kafka /opt/kafka/bin/kafka-console-consumer.sh &#92;
   --bootstrap-server kafka:29092 --topic labflow.equipment.events &#92;
   --group notification-group --from-beginning &#92;
-  --property print.partition=true --property print.offset=true --property print.key=true
+  --formatter-property print.partition=true --formatter-property print.offset=true --formatter-property print.key=true
 <span class="tok-comment"># Sau khi thấy đủ 6 dòng thì bấm Ctrl+C, rồi chạy lại lệnh trên với --group audit-group</span>
 
 <span class="tok-comment"># 4. Soi offset và lag của từng nhóm (cột CURRENT-OFFSET, LOG-END-OFFSET, LAG)</span>

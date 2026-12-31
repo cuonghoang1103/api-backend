@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Web — Khoá Kafka: lệnh và khẳng định lỗi thời ở Mục 0 (WEB-105)
+- **Triệu chứng:** bài 0.2 và 0.3 dùng `--property` cho console producer/consumer và `kafka-broker-api-versions.sh` cho healthcheck, trong khi Kafka 4.4 đã thay bằng cờ và công cụ mới. Bài 0.3 còn nói đổi `CLUSTER_ID` mà giữ volume cũ thì mất dữ liệu.
+- **Nguyên nhân:** bài soạn theo thói quen của Kafka 2.x và 3.x, chưa đối chiếu trang nâng cấp của bản đang dùng; chuyện `CLUSTER_ID` suy ra chứ chưa đọc mã.
+- **Cách sửa:** đổi 26 chỗ sang `--reader-property` / `--formatter-property`, 2 chỗ sang `kafka-cluster.sh api-versions`; sửa thành "container từ chối khởi động, dữ liệu còn nguyên" theo mã nguồn 4.4.0; thêm ghi chú share group (từ 4.2) ở bài 0.1 (commit cùng mục này).
+- **Ảnh hưởng:** người học gõ lệnh thấy cảnh báo lỗi thời, hoặc tưởng đã mất dữ liệu rồi xoá luôn volume. Chương 2 tới 6 còn `--property` và Chương 11 còn công cụ cũ, sửa khi làm tới từng chương.
+- **Bài học:** ghi bản nào trong bài thì đọc trang nâng cấp của đúng bản đó, và câu nào nói "mất dữ liệu" phải kiểm bằng mã nguồn hoặc chạy thử.
+
 ### 31/12/2026 — Web — Khoá học — quiz lộ đáp án vì độ dài (WEB-142)
 - **Triệu chứng:** ở nhiều khoá, chọn câu dài nhất là đúng. Đo 8.593 câu của 64 khoá: khoảng một nửa có đáp án đúng dài từ 1,25 lần phương án sai dài nhất trở lên.
 - **Nguyên nhân:** lúc soạn, đáp án đúng được viết đủ ý kèm lý do, còn phương án sai viết cho có. Bộ kiểm khoá học chỉ xem vị trí đáp án, không xem độ dài.

@@ -1,0 +1,420 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-11-1-float",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-11-1-float"
+  },
+  "exercises": [
+    {
+      "title": "Three pots of gold dust",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A goldsmith adds weights on the computer. One tenth looks harmless, but the computer counts in halves, quarters, eighths and so on. In this system 0.1 never ends, just like 1/3 = 0.333… never ends for us. So a tiny bit is cut off.</p>\n<p>Numbers such as 0.5 and 0.25 are made of halves and fit exactly.</p>\n<p>That is why we do not ask \"are they equal?\" but \"are they close enough?\". The function <code>isclose</code> does this.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>sum(pots) == 0.3</code>, <code>isclose(sum(pots), 0.3)</code>, <code>sum(clean) == 0.75</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một thợ kim hoàn cộng khối lượng trên máy tính. Một phần mười trông vô hại, nhưng máy đếm bằng một phần hai, một phần tư, một phần tám và cứ thế. Trong cách đếm ấy, 0,1 kéo dài mãi, giống như 1/3 = 0,333… kéo dài mãi với chúng ta. Vì vậy một chút xíu bị cắt đi.</p>\n<p>Các số như 0,5 và 0,25 ghép từ những phần hai nên chứa được chính xác.</p>\n<p>Vì thế ta không hỏi \"có bằng nhau không?\" mà hỏi \"có đủ gần nhau không?\". Hàm <code>isclose</code> làm việc đó.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>sum(pots) == 0.3</code>, <code>isclose(sum(pots), 0.3)</code>, <code>sum(clean) == 0.75</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Ask for every number: can I build it from 1/2, 1/4, 1/8, …?|||Với mỗi số, bạn tự hỏi: có ghép được nó từ 1/2, 1/4, 1/8, … không?",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from math import isclose\n\npots = [0.1, 0.2]\nclean = [0.5, 0.25]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from math import isclose\n\npots = [0.1, 0.2]\nclean = [0.5, 0.25]\n\ndef predict():\n    return (False, True, True)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Nothing is broken here. The computer keeps about 16 digits and rounds the rest, always in the same way. Only the question \"exactly equal?\" is the wrong one.</p>\n<p>Where this lives in a real model: tests for models compare results with <code>np.allclose</code> or <code>torch.allclose</code>, never with ==. The same model on another chip gives slightly different last digits.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở đây không có gì hỏng. Máy giữ khoảng 16 chữ số rồi làm tròn phần còn lại, lần nào cũng theo một cách. Chỉ có câu hỏi \"bằng đúng?\" là hỏi sai.</p>\n<p>Trong một mô hình thật: kiểm thử mô hình so kết quả bằng <code>np.allclose</code> hoặc <code>torch.allclose</code>, không dùng ==. Cùng một mô hình chạy trên con chip khác sẽ lệch vài chữ số cuối.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · sum(pots) == 0.3 · Ask for every number: can I build it from 1/2, 1/4, 1/8, …?",
+              "vi": "predict()[0] · sum(pots) == 0.3 · Với mỗi số, bạn tự hỏi: có ghép được nó từ 1/2, 1/4, 1/8, … không?"
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · isclose(sum(pots), 0.3) · Ask for every number: can I build it from 1/2, 1/4, 1/8, …?",
+              "vi": "predict()[1] · isclose(sum(pots), 0.3) · Với mỗi số, bạn tự hỏi: có ghép được nó từ 1/2, 1/4, 1/8, … không?"
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(clean) == 0.75 · Ask for every number: can I build it from 1/2, 1/4, 1/8, …?",
+              "vi": "predict()[2] · sum(clean) == 0.75 · Với mỗi số, bạn tự hỏi: có ghép được nó từ 1/2, 1/4, 1/8, … không?"
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(False, True, True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The computer gets 0.30000000000000004.|||Máy tính ra 0.30000000000000004."
+        },
+        {
+          "loi": "The difference is far smaller than one billionth.|||Chênh lệch nhỏ hơn một phần tỷ rất nhiều."
+        },
+        {
+          "loi": "1/2 + 1/4 = 3/4: everything is made of quarters.|||1/2 + 1/4 = 3/4: tất cả đều ghép từ các phần tư."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The ruler whose marks drift apart",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Imagine a magic ruler for positive numbers. Between 1 and 2 it has 8 equal gaps, each 0.125 wide. Between 2 and 4 it also has only 8 gaps, so each is 0.25 wide. Between 4 and 8: again 8 gaps, each 0.5 wide. And so on, also below 1: between 0.5 and 1 there are 8 gaps of 0.0625.</p>\n<p>The computer stores every number on such a ruler, only with many more marks. A number that falls between two marks moves to the nearer one.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>on_the_ruler(x)</code> in <code>main.py</code>.</li>\n  <li><code>x</code> is a number from 0.01 to 1000000. Find the stretch that holds x: it starts at a power of two, <code>start ≤ x &lt; 2 × start</code>, for example 4 for x = 5.3, or 0.25 for x = 0.3.</li>\n  <li><code>gap</code> = start / 8. <code>stored</code> is the multiple of <code>gap</code> that is nearest to x. No test lies exactly in the middle between two marks.</li>\n  <li>Return <code>(gap, stored)</code> as floats. By hand: 5.3 lies between 4 and 8, the gap is 0.5, and the marks around it are 5.0 and 5.5. The nearer one is 5.5.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import on_the_ruler; print(on_the_ruler(5.3))\"</code>. You should see <code>(0.5, 5.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hãy hình dung một cây thước thần cho các số dương. Từ 1 tới 2 nó có 8 khoảng đều nhau, mỗi khoảng rộng 0,125. Từ 2 tới 4 nó cũng chỉ có 8 khoảng, nên mỗi khoảng rộng 0,25. Từ 4 tới 8: vẫn 8 khoảng, mỗi khoảng rộng 0,5. Cứ thế mãi, và phía dưới 1 cũng vậy: từ 0,5 tới 1 có 8 khoảng 0,0625.</p>\n<p>Máy tính lưu mọi con số trên một cây thước như thế, chỉ là nhiều vạch hơn hẳn. Số nào rơi vào giữa hai vạch thì dời về vạch gần hơn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>on_the_ruler(x)</code> trong <code>main.py</code>.</li>\n  <li><code>x</code> là số từ 0,01 tới 1000000. Bạn tìm đoạn chứa x: nó bắt đầu ở một lũy thừa của 2, <code>start ≤ x &lt; 2 × start</code>, ví dụ 4 với x = 5,3, hoặc 0,25 với x = 0,3.</li>\n  <li><code>gap</code> = start / 8. <code>stored</code> là bội số của <code>gap</code> gần x nhất. Không ca nào nằm đúng giữa hai vạch.</li>\n  <li>Bạn trả <code>(gap, stored)</code> dạng số thực. Tính tay: 5,3 nằm giữa 4 và 8, khoảng rộng 0,5, hai vạch quanh nó là 5,0 và 5,5. Vạch gần hơn là 5,5.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import on_the_ruler; print(on_the_ruler(5.3))\"</code>. Màn hình phải hiện <code>(0.5, 5.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "on_the_ruler(5.3)",
+          "output": "(0.5, 5.5)",
+          "explanation": null
+        },
+        {
+          "input": "on_the_ruler(1)",
+          "output": "(0.125, 1.0)",
+          "explanation": null
+        },
+        {
+          "input": "on_the_ruler(0.3)",
+          "output": "(0.03125, 0.3125)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Start with 1 and double or halve until x fits into the stretch.|||Bạn bắt đầu từ 1 rồi nhân đôi hoặc chia đôi tới khi x lọt vào đoạn.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def on_the_ruler(x):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def on_the_ruler(x):\n    start = 1.0\n    while start > x:\n        start /= 2\n    while 2 * start <= x:\n        start *= 2\n    gap = start / 8\n    return gap, round(x / gap) * gap\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The error is never more than half a gap, and the gap grows with the number. So the computer is precise in percent, not in absolute size: about 1 part in 16 on this toy ruler, about 1 part in 16 million in float32.</p>\n<p>Where this lives in a real model: this ruler with 3 bits for the marks is close to the 8-bit format E4M3, used to train very large models. bfloat16 has 128 gaps per stretch, float32 more than 8 million.</p>",
+      "solutionExplanationHtmlVi": "<p>Sai số không bao giờ quá nửa khoảng, và khoảng lớn dần theo con số. Vậy máy chính xác theo tỷ lệ phần trăm chứ không theo độ lớn tuyệt đối: chừng 1/16 trên cây thước đồ chơi này, chừng 1 phần 16 triệu ở float32.</p>\n<p>Trong một mô hình thật: cây thước dùng 3 bit cho vạch này rất gần định dạng 8 bit E4M3, dùng khi huấn luyện mô hình rất lớn. bfloat16 có 128 khoảng mỗi đoạn, float32 có hơn 8 triệu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "on_the_ruler(5.3) · Start with 1 and double or halve until x fits into the stretch.",
+              "vi": "on_the_ruler(5.3) · Bạn bắt đầu từ 1 rồi nhân đôi hoặc chia đôi tới khi x lọt vào đoạn."
+            },
+            "goi": "on_the_ruler(5.3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 5.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "on_the_ruler(1) · A power of two starts a new stretch.",
+              "vi": "on_the_ruler(1) · Lũy thừa của 2 mở đầu một đoạn mới."
+            },
+            "goi": "on_the_ruler(1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.125, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "on_the_ruler(0.3) · Below 1 the marks are closer together.",
+              "vi": "on_the_ruler(0.3) · Dưới 1 các vạch nằm sát nhau hơn."
+            },
+            "goi": "on_the_ruler(0.3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.03125, 0.3125)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "on_the_ruler(15.8) · The nearest mark may be the beginning of the next stretch.",
+              "vi": "on_the_ruler(15.8) · Vạch gần nhất có thể là điểm đầu của đoạn kế tiếp."
+            },
+            "goi": "on_the_ruler(15.8)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 16.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "on_the_ruler(1000) · On this ruler 1000 does not exist.",
+              "vi": "on_the_ruler(1000) · Trên cây thước này không có số 1000."
+            },
+            "goi": "on_the_ruler(1000)",
+            "saiSo": 1e-8,
+            "mongDoi": "(64.0, 1024.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "on_the_ruler(0.02) · Start with 1 and double or halve until x fits into the stretch.",
+              "vi": "on_the_ruler(0.02) · Bạn bắt đầu từ 1 rồi nhân đôi hoặc chia đôi tới khi x lọt vào đoạn."
+            },
+            "goi": "on_the_ruler(0.02)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.001953125, 0.01953125)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "x may lie below 1 too.|||x cũng có thể nhỏ hơn 1."
+        },
+        {
+          "loi": "Move to the nearest mark, not always down.|||Bạn dời về vạch gần nhất, đừng luôn dời xuống."
+        },
+        {
+          "loi": "The gap grows with the stretch.|||Khoảng rộng ra theo từng đoạn."
+        },
+        {
+          "loi": "Every stretch has 8 gaps.|||Đoạn nào cũng có 8 khoảng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Did the orchestra move in one piece?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>An orchestra moved its sound model to a new computer. The new results differ from the old ones in the last digits. Is that harmless rounding or a real mistake?</p>\n<p>Two numbers count as close when their difference is small compared with their size. Near 0 this rule is too strict: next to 0 every difference looks huge. So a second, fixed allowance helps out. A pair passes when it satisfies at least one of the two rules.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>first_difference(old, new, relative, fixed)</code> in <code>main.py</code>.</li>\n  <li><code>old</code> and <code>new</code> are lists of the same length, perhaps empty. <code>relative</code> and <code>fixed</code> are numbers of 0 or more.</li>\n  <li>A pair (a, b) is close when |a - b| ≤ relative × (the larger of |a| and |b|), or when |a - b| ≤ fixed. The bars |…| mean: without the sign.</li>\n  <li>Return the position of the first pair that is not close, counted from 0, or <code>None</code> if all pairs are close.</li>\n  <li>By hand: 1000 and 1000.5 with relative = 0.001: the allowance is 1.0005, so they are close. 2 and 2.5: the allowance is 0.0025, so they are not.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import first_difference; print(first_difference([1000, 2], [1000.5, 2.5], 0.001, 0))\"</code>. You should see <code>1</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một dàn nhạc chuyển mô hình âm thanh sang máy mới. Kết quả mới lệch kết quả cũ ở những chữ số cuối. Đó là làm tròn vô hại hay là lỗi thật?</p>\n<p>Hai số được coi là gần nhau khi chênh lệch nhỏ so với độ lớn của chúng. Gần số 0 thì quy tắc này quá khắt khe: đứng cạnh số 0, chênh lệch nào trông cũng khổng lồ. Vì vậy có thêm một mức cho phép cố định. Một cặp được qua khi thoả ít nhất một trong hai quy tắc.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>first_difference(old, new, relative, fixed)</code> trong <code>main.py</code>.</li>\n  <li><code>old</code> và <code>new</code> là hai danh sách dài bằng nhau, có thể rỗng. <code>relative</code> và <code>fixed</code> là số từ 0 trở lên.</li>\n  <li>Cặp (a, b) là gần nhau khi |a - b| ≤ relative × (số lớn hơn trong |a| và |b|), hoặc khi |a - b| ≤ fixed. Hai vạch |…| nghĩa là bỏ dấu.</li>\n  <li>Bạn trả vị trí của cặp đầu tiên không gần nhau, đếm từ 0, hoặc <code>None</code> nếu mọi cặp đều gần nhau.</li>\n  <li>Tính tay: 1000 và 1000,5 với relative = 0,001: mức cho phép là 1,0005 nên gần nhau. 2 và 2,5: mức cho phép là 0,0025 nên không gần.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import first_difference; print(first_difference([1000, 2], [1000.5, 2.5], 0.001, 0))\"</code>. Màn hình phải hiện <code>1</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "first_difference([1000, 2], [1000.5, 2.5], 0.001, 0)",
+          "output": "1",
+          "explanation": null
+        },
+        {
+          "input": "first_difference([0.30000000000000004, 7], [0.3, 7], 0.000000001, 0)",
+          "output": "None",
+          "explanation": null
+        },
+        {
+          "input": "first_difference([1, 0.0000000001], [1, 0], 0.000001, 0)",
+          "output": "1",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write the allowance of one pair into its own variable first.|||Bạn ghi mức cho phép của một cặp vào biến riêng trước.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def first_difference(old, new, relative, fixed):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def first_difference(old, new, relative, fixed):\n    for i, (a, b) in enumerate(zip(old, new)):\n        allowed = max(relative * max(abs(a), abs(b)), fixed)\n        if abs(a - b) > allowed:\n            return i\n    return None\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A relative rule fits numbers that are far from 0, a fixed one fits numbers that should be 0. If you know the unit of your data, choose the fixed allowance from it: a millionth of a second, a thousandth of a gram.</p>\n<p>Where this lives in a real model: this check runs whenever a model is exported or moved to a new library version. <code>np.isclose</code> adds the two allowances instead of taking the larger one, so borderline cases can differ.</p>",
+      "solutionExplanationHtmlVi": "<p>Quy tắc tương đối hợp với số nằm xa 0, mức cố định hợp với số đáng lẽ bằng 0. Nếu biết đơn vị của dữ liệu, bạn chọn mức cố định theo nó: một phần triệu giây, một phần nghìn gam.</p>\n<p>Trong một mô hình thật: phép kiểm này chạy mỗi khi xuất mô hình hoặc nâng phiên bản thư viện. <code>np.isclose</code> cộng hai mức cho phép thay vì lấy mức lớn hơn, nên những ca sát ranh giới có thể khác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "first_difference([1000, 2], [1000.5, 2.5], 0.001, 0) · Write the allowance of one pair into its own variable first.",
+              "vi": "first_difference([1000, 2], [1000.5, 2.5], 0.001, 0) · Bạn ghi mức cho phép của một cặp vào biến riêng trước."
+            },
+            "goi": "first_difference([1000, 2], [1000.5, 2.5], 0.001, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "first_difference([0.30000000000000004, 7], [0.3, 7], 0.000000001, 0) · The last digit is only rounding.",
+              "vi": "first_difference([0.30000000000000004, 7], [0.3, 7], 0.000000001, 0) · Chữ số cuối chỉ là do làm tròn."
+            },
+            "goi": "first_difference([0.30000000000000004, 7], [0.3, 7], 0.000000001, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "first_difference([1, 0.0000000001], [1, 0], 0.000001, 0) · Next to 0 the relative rule alone rejects everything.",
+              "vi": "first_difference([1, 0.0000000001], [1, 0], 0.000001, 0) · Cạnh số 0, chỉ dùng quy tắc tỷ lệ thì loại hết."
+            },
+            "goi": "first_difference([1, 0.0000000001], [1, 0], 0.000001, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "first_difference([1, 0.0000000001], [1, 0], 0.000001, 0.00000001) · Write the allowance of one pair into its own variable first.",
+              "vi": "first_difference([1, 0.0000000001], [1, 0], 0.000001, 0.00000001) · Bạn ghi mức cho phép của một cặp vào biến riêng trước."
+            },
+            "goi": "first_difference([1, 0.0000000001], [1, 0], 0.000001, 0.00000001)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "first_difference([3, -5, 8], [3, 5, 8], 0.5, 0) · Same size, opposite sign: the difference is 10.",
+              "vi": "first_difference([3, -5, 8], [3, 5, 8], 0.5, 0) · Cùng độ lớn mà trái dấu: chênh lệch là 10."
+            },
+            "goi": "first_difference([3, -5, 8], [3, 5, 8], 0.5, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "first_difference([4], [2], 0.5, 0) · The larger of the two sizes counts, so the allowance is 2.",
+              "vi": "first_difference([4], [2], 0.5, 0) · Tính theo số lớn hơn nên mức cho phép là 2."
+            },
+            "goi": "first_difference([4], [2], 0.5, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "first_difference([2], [4], 0.5, 0) · Swapping old and new must not change the answer.",
+              "vi": "first_difference([2], [4], 0.5, 0) · Đổi chỗ cũ và mới thì câu trả lời phải như cũ."
+            },
+            "goi": "first_difference([2], [4], 0.5, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "first_difference([], [], 0.1, 0) · Write the allowance of one pair into its own variable first.",
+              "vi": "first_difference([], [], 0.1, 0) · Bạn ghi mức cho phép của một cặp vào biến riêng trước."
+            },
+            "goi": "first_difference([], [], 0.1, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Use the fixed allowance as well.|||Bạn dùng cả mức cho phép cố định."
+        },
+        {
+          "loi": "Compare the numbers, not their sizes.|||Bạn so hai con số, đừng so độ lớn."
+        },
+        {
+          "loi": "The larger size of the pair sets the allowance.|||Độ lớn hơn trong cặp quyết định mức cho phép."
+        },
+        {
+          "loi": "Scale the relative allowance with the size.|||Mức cho phép tương đối phải nhân với độ lớn."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

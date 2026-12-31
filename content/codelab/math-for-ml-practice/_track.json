@@ -326,6 +326,30 @@
       "name": "10.4 Attention as matrix math: QKᵀ, scaling by √d and softmax",
       "level": "INTERMEDIATE",
       "description": "Hỏi thăm đám đông ngoài chợ · Cô thủ thư trộn các câu trả lời · Người kể chuyện không được nhìn trước · Trang nhật ký này vui hay buồn?"
+    },
+    {
+      "slug": "math-ml-11-1-float",
+      "name": "11.1 Floating point: float32, float16, bfloat16 and FP8",
+      "level": "INTERMEDIATE",
+      "description": "Ba hũ bụi vàng · Cây thước có vạch thưa dần · Dàn nhạc chuyển nhà có nguyên vẹn không?"
+    },
+    {
+      "slug": "math-ml-11-2-tran-so",
+      "name": "11.2 Overflow, underflow and catastrophic cancellation",
+      "level": "INTERMEDIATE",
+      "description": "Bộ đếm chỉ biết nói \"rất nhiều\" · Cân lông vũ bằng cân nhà bếp · Bánh răng nào gãy trước?"
+    },
+    {
+      "slug": "math-ml-11-3-luong-tu-hoa",
+      "name": "11.3 The math of quantization: scale, zero-point and error",
+      "level": "INTERMEDIATE",
+      "description": "Tô bầu trời bằng 16 cây bút sáp · Mực thủy triều trên chiếc thang ngắn · Giám khảo thi chó làm tròn sổ tay"
+    },
+    {
+      "slug": "math-ml-11-4-flops-bo-nho",
+      "name": "11.4 Counting FLOPs and memory: how big a model fits on your GPU",
+      "level": "INTERMEDIATE",
+      "description": "Hai loại gigabyte · Sơ đồ dây cho rạp múa rối · Nhiều khách, một chiếc bàn dài · Trình dịch cho đội cứu hộ núi"
     }
   ]
 }

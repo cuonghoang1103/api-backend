@@ -21,10 +21,10 @@ export default {
       {
         question: 'Reading a private field from outside the class gives?|||Đọc một trường private từ ngoài class cho ra?',
         options: [
-          'TS2341: the property is private and only accessible within the class.|||TS2341: thuộc tính là private và chỉ truy cập được trong class.',
-          'Nothing — private is only a hint.|||Không gì — private chỉ là một gợi ý.',
-          'TS2540.|||TS2540.',
-          'A runtime error.|||Một lỗi lúc chạy.',
+          'TS2341 for private access|||TS2341 vì truy cập private',
+          'No error for a public read|||Không lỗi với thao tác đọc công khai',
+          'TS2540 for a readonly field|||TS2540 vì trường readonly',
+          'TS18013 for a #private field|||TS18013 vì trường #private',
         ],
         correctIndex: 0,
         points: 1,
@@ -33,10 +33,10 @@ export default {
       {
         question: 'Reassigning a readonly field after the constructor gives?|||Gán lại một trường readonly sau constructor cho ra?',
         options: [
-          'Nothing — readonly allows one more write.|||Không gì — readonly cho ghi thêm một lần.',
-          'TS2341.|||TS2341.',
-          'TS2540: cannot assign to a read-only property.|||TS2540: không gán được cho một thuộc tính chỉ đọc.',
-          'A runtime error only.|||Chỉ một lỗi lúc chạy.',
+          'No error for a second assignment|||Không lỗi khi gán lần hai',
+          'TS2341 for private access|||TS2341 vì truy cập private',
+          'TS2540 for a readonly write|||TS2540 vì ghi vào trường readonly',
+          'TS2322 for incompatible types|||TS2322 vì kiểu không tương thích',
         ],
         correctIndex: 2,
         points: 1,
@@ -45,10 +45,10 @@ export default {
       {
         question: 'new BookingRepo() where BookingRepo is abstract gives?|||new BookingRepo() khi BookingRepo là abstract cho ra?',
         options: [
-          'A new instance.|||Một instance mới.',
-          'TS2511: cannot create an instance of an abstract class.|||TS2511: không tạo được một instance của một abstract class.',
-          'TS2420.|||TS2420.',
-          'A runtime error.|||Một lỗi lúc chạy.',
+          'No error because abstract classes are concrete at runtime|||Không lỗi vì class abstract thành class cụ thể lúc chạy',
+          'TS2511 because an abstract class cannot be instantiated|||TS2511 vì không thể tạo instance của class abstract',
+          'TS2420 because the interface is incomplete|||TS2420 vì interface chưa đầy đủ',
+          'TS2554 because the constructor requires arguments|||TS2554 vì constructor cần đối số',
         ],
         correctIndex: 1,
         points: 1,
@@ -57,10 +57,10 @@ export default {
       {
         question: 'A class says implements Repo but is missing a method. What does tsc say?|||Một class nói implements Repo nhưng thiếu một method. tsc nói gì?',
         options: [
-          'Nothing — implements is optional.|||Không gì — implements là tuỳ chọn.',
-          'TS2511.|||TS2511.',
-          'A runtime error.|||Một lỗi lúc chạy.',
-          'TS2420: the class incorrectly implements the interface (a method is missing).|||TS2420: class cài interface sai (thiếu một method).',
+          'No error because implements is optional|||Không lỗi vì implements là tuỳ chọn',
+          'TS2511 because Repo is abstract|||TS2511 vì Repo là abstract',
+          'TS2339 because the method is missing|||TS2339 vì thiếu phương thức',
+          'TS2420 because a method is missing|||TS2420 vì thiếu phương thức',
         ],
         correctIndex: 3,
         points: 1,
@@ -69,10 +69,10 @@ export default {
       {
         question: 'What is the difference between private and #private?|||Khác nhau giữa private và #private là gì?',
         options: [
-          'They are identical.|||Chúng giống hệt.',
-          'private is a compile-time check (erased at run time); #private is enforced by JavaScript at run time.|||private là một phép kiểm lúc biên dịch (bị xoá lúc chạy); #private được JavaScript ép lúc chạy.',
-          '#private is slower.|||#private chậm hơn.',
-          'private is newer.|||private mới hơn.',
+          'JavaScript enforces both forms with the same visibility rules|||JavaScript thực thi cả hai dạng với cùng quy tắc truy cập',
+          'TypeScript checks private and JavaScript enforces #private|||TypeScript kiểm tra private còn JavaScript thực thi #private',
+          'JavaScript enforces private and TypeScript checks #private|||JavaScript thực thi private còn TypeScript kiểm tra #private',
+          'TypeScript checks both forms and erases them during compilation|||TypeScript kiểm cả hai dạng rồi xoá khi biên dịch',
         ],
         correctIndex: 1,
         points: 1,
@@ -81,10 +81,10 @@ export default {
       {
         question: 'Reading svc.#count from outside the class gives?|||Đọc svc.#count từ ngoài class cho ra?',
         options: [
-          'TS18013: the #count property is not accessible outside the class.|||TS18013: thuộc tính #count không truy cập được ngoài class.',
-          'Nothing — # is just a name.|||Không gì — # chỉ là một cái tên.',
-          'TS2341.|||TS2341.',
-          'undefined at runtime.|||undefined lúc chạy.',
+          'TS18013 for access to a private identifier|||TS18013 vì truy cập định danh private',
+          'No error because #count is a normal field|||Không lỗi vì #count là trường thường',
+          'TS2341 for a TypeScript private modifier|||TS2341 vì từ khoá private của TypeScript',
+          'TS2339 for an undeclared field|||TS2339 vì trường chưa khai báo',
         ],
         correctIndex: 0,
         points: 1,
@@ -93,10 +93,10 @@ export default {
       {
         question: 'What is a getter (get x()) on a class?|||Một getter (get x()) trên một class là gì?',
         options: [
-          'A static method.|||Một method static.',
-          'A read-only computed view read like a field (svc.x) but not settable.|||Một view chỉ-đọc được tính, đọc như một field (svc.x) nhưng không đặt được.',
-          'A decorator.|||Một decorator.',
-          'A constructor.|||Một constructor.',
+          'A static method shared by all instances|||Phương thức tĩnh dùng chung giữa các instance',
+          'A method invoked by reading a property|||Phương thức được gọi khi đọc thuộc tính',
+          'A field that stores the last computed value|||Trường lưu giá trị tính được gần nhất',
+          'A constructor parameter copied into a field|||Tham số constructor được chép vào trường',
         ],
         correctIndex: 1,
         points: 1,
@@ -105,10 +105,10 @@ export default {
       {
         question: 'What kind of decorators does TypeScript use (no experimentalDecorators)?|||TypeScript dùng loại decorator nào (không experimentalDecorators)?',
         options: [
-          'Angular-only decorators.|||Decorator chỉ của Angular.',
-          'The TC39 standard decorators, with a typed context per kind (ClassMethodDecoratorContext…).|||Decorator chuẩn TC39, với một context có kiểu cho mỗi loại (ClassMethodDecoratorContext…).',
-          'None — decorators are not supported.|||Không — decorator không được hỗ trợ.',
-          'Only class decorators.|||Chỉ class decorator.',
+          'Legacy decorators with a target and property key|||Decorator kiểu cũ nhận target và khoá thuộc tính',
+          'TC39 decorators with a context for each kind|||Decorator TC39 có context riêng cho từng loại',
+          'Angular decorators with dependency injection metadata|||Decorator Angular có metadata cho dependency injection',
+          'Class decorators without support for member decorators|||Decorator cho class, không hỗ trợ thành viên',
         ],
         correctIndex: 1,
         points: 1,
@@ -117,10 +117,10 @@ export default {
       {
         question: 'Putting a method decorator on a field gives?|||Đặt một method decorator lên một field cho ra?',
         options: [
-          'Nothing — a decorator fits anywhere.|||Không gì — một decorator vừa ở đâu cũng được.',
-          'TS2540.|||TS2540.',
-          'TS1240 (plus a signature mismatch): the field decorator context differs from the method one, so the function does not fit.|||TS1240 (cộng một lệch chữ ký): context decorator field khác của method, nên hàm không vừa.',
-          'A runtime error only.|||Chỉ một lỗi lúc chạy.',
+          'No error because the contexts match|||Không lỗi vì hai context khớp nhau',
+          'TS2540 for writing to a readonly field|||TS2540 vì ghi vào trường readonly',
+          'TS1240 for a field decorator signature mismatch|||TS1240 vì chữ ký decorator của trường không khớp',
+          'TS1241 for a method decorator signature mismatch|||TS1241 vì chữ ký decorator của phương thức không khớp',
         ],
         correctIndex: 2,
         points: 1,
@@ -129,10 +129,10 @@ export default {
       {
         question: 'Why do decorators need a build step rather than Node’s type-stripping?|||Vì sao decorator cần một bước build thay vì type-stripping của Node?',
         options: [
-          'They do not — type-stripping runs them.|||Không cần — type-stripping chạy chúng.',
-          'A decorator is not pure type syntax to erase — it is run-time behaviour, so the code must be compiled to JavaScript first.|||Một decorator không phải cú pháp kiểu thuần để xoá — nó là hành vi lúc chạy, nên code phải được biên dịch sang JavaScript trước.',
-          'Decorators are types only.|||Decorator chỉ là kiểu.',
-          'Node runs them but slowly.|||Node chạy chúng nhưng chậm.',
+          'Decorators need type information from every imported module|||Decorator cần thông tin kiểu từ mọi module được import',
+          'Decorators add runtime behavior that stripping cannot emit|||Decorator thêm hành vi lúc chạy mà bước xoá kiểu không sinh ra được',
+          'Decorators are type annotations that Node must check first|||Decorator là chú thích kiểu Node cần kiểm tra trước',
+          'Decorators require a declaration file for each decorated class|||Decorator cần tệp khai báo cho từng class được gắn',
         ],
         correctIndex: 1,
         points: 1,

@@ -1737,10 +1737,10 @@ zset
           {
             question: 'A list holds 5 million elements. Which of these commands is the one that will stall the whole server?|||Một list chứa 5 triệu phần tử. Lệnh nào trong số này là lệnh sẽ làm treo cả máy chủ?',
             options: [
-              'LPUSH mylist 10 to push an element to the list head|||LPUSH mylist 10 để chèn thêm phần tử vào đầu list',
-              'LLEN mylist to return the count of 5 million list elements|||LLEN mylist để trả về tổng số 5 triệu phần tử trong list',
-              'LREM mylist 0 x to delete each element that equals x|||LREM mylist 0 x để xoá các phần tử có giá trị x',
-              'RPOP mylist 2 to remove 2 elements from the list tail|||RPOP mylist 2 để lấy ra 2 phần tử cuối ở đuôi list',
+              'LPUSH mylist 10|||LPUSH mylist 10',
+              'LLEN mylist|||LLEN mylist',
+              'LREM mylist 0 x|||LREM mylist 0 x',
+              'RPOP mylist 2|||RPOP mylist 2',
             ],
             correctIndex: 2,
             explanation: 'LREM has no index to look up x, so it compares all 5 million elements on the single thread. Measured on Redis 8.2 it took about 0.1 second, and nobody else is served meanwhile. If you often delete by value, a set or a sorted set fits better. LPUSH at the head and RPOP of 2 elements at the tail work only at the two ends, so list length does not matter, and LLEN is O(1) because Redis stores the length directly.|||LREM không có chỉ mục nào để tra x, nên nó phải so đủ 5 triệu phần tử trên luồng duy nhất. Đo trên Redis 8.2 mất khoảng 0,1 giây, trong lúc đó mọi khách khác phải chờ. Nếu hay phải xoá theo giá trị, set hoặc sorted set hợp hơn. LPUSH ở đầu list và RPOP lấy 2 phần tử ở đuôi chỉ làm việc ở hai đầu nên không phụ thuộc list dài bao nhiêu, còn LLEN là O(1) vì Redis lưu sẵn độ dài của list.',
@@ -1749,10 +1749,10 @@ zset
           {
             question: 'Twenty workers call `BLPOP jobs 0`. What is actually blocked while they wait?|||Hai mươi worker cùng gọi `BLPOP jobs 0`. Trong lúc chúng chờ thì cái gì thật sự bị chặn?',
             options: [
-              'The single Redis server thread, pausing requests from other clients|||Cả luồng đơn của máy chủ Redis, làm dừng yêu cầu từ mọi khách khác',
-              'Those client connections, leaving other clients free to proceed|||Các kết nối khách đó, còn những khách khác vẫn chạy bình thường',
-              'No client connection, because clients poll the key in a loop|||Không kết nối nào, vì phía khách liên tục hỏi vòng lại khoá',
-              'Write commands on the key, pausing new pushes until a pop finishes|||Các lệnh ghi vào khoá list, làm dừng lệnh đẩy tới khi lấy ra xong',
+              'The Redis thread that executes commands|||Luồng Redis thực thi lệnh',
+              'The connections of the workers waiting on BLPOP|||Kết nối của worker đang chờ BLPOP',
+              'The client threads issuing other commands|||Luồng client đang gửi lệnh khác',
+              'The writers that push new elements to jobs|||Các bên ghi phần tử mới vào jobs',
             ],
             correctIndex: 1,
             explanation: 'BLPOP parks only the waiting client connections by registering them against the key, so the server keeps serving other clients at full speed without polling or burning CPU. Each blocking consumer needs its own connection, and using a finite timeout in a loop is safer than 0 behind proxies. It does not freeze the server thread, does not poll from the client, and does not block writes—an RPUSH or LPUSH wakes the oldest waiter in FIFO order.|||BLPOP chỉ đỗ lại các kết nối khách đang chờ bằng cách ghi tên chúng vào khoá, nên máy chủ vẫn phục vụ mọi khách khác với tốc độ đầy đủ mà không hỏi vòng hay tốn CPU. Mỗi bên tiêu thụ chặn cần kết nối riêng, và hạn chờ hữu hạn trong vòng lặp an toàn hơn số 0 khi đứng sau proxy. Lệnh không làm đứng luồng đơn của máy chủ, không tự hỏi vòng từ phía khách và không chặn lệnh ghi—chính lệnh đẩy vào sẽ đánh thức khách chờ lâu nhất theo thứ tự FIFO.',
@@ -1764,7 +1764,7 @@ zset
               'It blocks the worker until a new job arrives on an empty queue|||Nó chặn worker chờ cho tới khi có việc mới đến lúc hàng đợi rỗng',
               'It keeps dequeuing atomic when many workers pull concurrently|||Nó giữ việc lấy ra có tính nguyên tử khi nhiều worker gọi cùng lúc',
               'It copies the job so multiple workers process it in parallel|||Nó sao chép việc để nhiều worker cùng chạy song song tăng an toàn',
-              'It keeps the job in a separate list if the worker crashes|||Nó giữ việc trong một list riêng nếu worker bị sập giữa chừng',
+              'It leaves a recoverable job in the processing list|||Nó giữ job có thể khôi phục trong danh sách đang xử lý',
             ],
             correctIndex: 3,
             explanation: 'With LPOP, a worker crash right after popping loses the job permanently from Redis. LMOVE atomically moves the item into the worker\'s processing list so it stays visible for a sweeper to requeue if stalled, and the worker removes it with LREM when done. LMOVE does not block on an empty queue (that is BLMOVE), plain LPOP is already atomic under concurrent workers, and LMOVE moves rather than copies the job.|||Với LPOP, nếu worker sập ngay sau khi lấy việc ra thì phần tử đó biến mất khỏi Redis và không bao giờ được chạy xong. LMOVE chuyển nguyên tử việc sang list xử lý riêng của worker để nó vẫn nhìn thấy được cho tiến trình quét đẩy lại khi bị kẹt, rồi worker mới dùng LREM gỡ ra khi xong. LMOVE không chặn lúc hàng đợi rỗng (đó là BLMOVE), bản thân LPOP vốn đã nguyên tử khi nhiều worker cùng gọi, và LMOVE di chuyển chứ không sao chép việc.',
@@ -1773,10 +1773,10 @@ zset
           {
             question: 'You run `SADD seen evt_1 evt_2 evt_1` on an empty set. What does it return, and what makes that return value useful?|||Bạn chạy `SADD seen evt_1 evt_2 evt_1` lên một set rỗng. Nó trả về gì, và điều gì làm giá trị trả về đó hữu ích?',
             options: [
-              '2, which lets you tell new items from repeats in one call|||2, giúp bạn nhận biết phần tử mới hay trùng trong một lệnh',
-              '3, which confirms that all sent arguments arrived at the server|||3, giúp bạn xác nhận mọi tham số gửi lên đều tới đúng máy chủ',
-              '1, which works as a boolean flag signaling a successful write|||1, giúp bạn biết lệnh ghi đã chạy thành công giống cờ đúng sai',
-              'An error, which flags duplicate items sent in a single command|||Một lỗi, giúp bạn chặn sớm phần tử bị trùng trong cùng một lệnh',
+              '2, the number of newly added members|||2, số thành viên mới được thêm',
+              '3, the number of arguments submitted|||3, số đối số đã gửi',
+              '1, a flag for successful insertion|||1, cờ báo thêm thành công',
+              'An error for the repeated member|||Lỗi vì thành viên bị lặp',
             ],
             correctIndex: 0,
             explanation: 'SADD returns the count of newly added members rather than the number of arguments passed. Because evt_1 appears twice, only two distinct members are added, giving you a free single-command deduplication check without reading first. It does not count total input arguments, does not act as a 1-or-0 success flag, and does not return an error on duplicate members—it simply ignores duplicates.|||SADD trả về số phần tử thật sự được thêm mới, không phải số tham số bạn gửi lên. Vì evt_1 xuất hiện hai lần nên có 2 phần tử mới được thêm, tạo ra phép kiểm tra chống trùng miễn phí gói gọn trong một lệnh mà không cần đọc trước. Lệnh không đếm tổng số tham số gửi lên, không hoạt động như cờ đúng sai 1 hay 0, và không báo lỗi khi có phần tử trùng mà chỉ bỏ qua phần trùng.',
@@ -1785,10 +1785,10 @@ zset
           {
             question: 'A set grows past 128 members and becomes a `hashtable`. You then remove members until only 3 are left. What is its encoding now?|||Một set vượt quá 128 phần tử và thành `hashtable`. Sau đó bạn xoá bớt tới khi chỉ còn 3 phần tử. Giờ kiểu mã hoá của nó là gì?',
             options: [
-              '`listpack`, because Redis converts a `hashtable` on deletes|||`listpack`, vì Redis mã hoá lại `hashtable` sau mỗi lượt xoá',
-              '`intset`, because tiny sets pick the most compact encoding|||`intset`, vì set rất nhỏ sẽ đổi sang kiểu mã hoá gọn nhất',
-              '`listpack`, because background rehash compacts a `hashtable`|||`listpack`, vì chu kỳ băm lại chạy nền sẽ thu gọn `hashtable`',
-              '`hashtable`, because Redis encoding upgrades do not convert back|||`hashtable`, vì việc nâng kiểu mã hoá ở Redis không chuyển ngược',
+              'listpack because Redis converts a hashtable on deletes|||listpack vì Redis chuyển đổi hashtable khi xoá',
+              'intset because tiny sets pick the most compact encoding|||intset vì set nhỏ chọn dạng mã hoá gọn nhất',
+              'listpack because rehashing compacts a hashtable|||listpack vì rehash thu gọn hashtable',
+              'hashtable because deletion does not reverse the conversion|||hashtable vì xoá phần tử không đảo ngược chuyển đổi',
             ],
             correctIndex: 3,
             explanation: 'While the server runs, encoding upgrades are one-way, so once a set exceeds set-max-listpack-entries (128) and becomes a hashtable it stays a hashtable even after shrinking to 3 members. Many briefly-large sets keep paying hashtable overhead (~60-90 bytes per member) until you DEL and rebuild them, or the server reloads them from an RDB file. Redis does not convert downward on deletes, does not switch back to intset (which also requires integer-only members), and background rehashing only resizes hash buckets.|||Trong lúc máy chủ chạy, việc chuyển kiểu mã hoá chỉ đi một chiều, nên một set đã vượt ngưỡng 128 phần tử để thành hashtable sẽ giữ nguyên kiểu đó ngay cả khi chỉ còn 3 phần tử. Nhiều set từng thoáng lớn vẫn trả chi phí bộ nhớ hashtable (~60-90 byte mỗi phần tử) cho tới khi bạn DEL rồi dựng lại, hoặc máy chủ nạp lại từ tệp RDB. Redis không mã hoá lại xuống dạng nhỏ sau khi xoá, không tự đổi sang intset (vốn cũng đòi mọi phần tử là số nguyên), còn băm lại chạy nền chỉ đổi cỡ bảng băm chứ không đưa về listpack.',
@@ -1798,7 +1798,7 @@ zset
             question: 'Two app servers finish a game at the same instant and both want to record a high score. What does `ZADD board GT CH <score> <player>` remove the need for?|||Hai máy chủ ứng dụng cùng kết thúc một ván ở đúng một khoảnh khắc và cả hai đều muốn ghi lại điểm cao. `ZADD board GT CH <điểm> <người chơi>` gỡ bỏ nhu cầu dùng cái gì?',
             options: [
               'A follow-up trim command to cap the board size after each write|||Một lệnh cắt bớt đi kèm để chặn kích thước bảng sau mỗi lần ghi',
-              'A client-side read-compare-write loop that races on updates|||Một chu trình đọc-so-ghi phía khách dễ bị đua khi cập nhật',
+              'A client-side read and comparison before a conditional score update|||Phép so sánh phía client trước khi cập nhật điểm',
               'A separate check to stop new players from being inserted|||Một phép kiểm tra riêng để chặn người mới được thêm vào',
               'A manual tie-breaking step when two players have equal scores|||Một bước phân định thủ công khi hai người chơi bằng điểm nhau',
             ],
@@ -1807,12 +1807,12 @@ zset
             points: 1,
           },
           {
-            question: 'You store a 64-bit snowflake ID as a sorted-set score. What happens?|||Bạn lưu một ID snowflake 64 bit làm điểm số của sorted set. Chuyện gì xảy ra?',
+            question: 'A sorted-set score is a snowflake ID greater than 2^53. What risk does that introduce?|||Điểm trong sorted set là ID snowflake lớn hơn 2^53. Rủi ro là gì?',
             options: [
-              'Redis returns an error because scores fit in 32-bit integers|||Redis trả về lỗi vì điểm số phải vừa trong số nguyên 32 bit',
-              'Redis stores it with full accuracy as a signed 64-bit integer|||Redis lưu chính xác trọn vẹn dưới dạng số nguyên có dấu 64 bit',
-              'Redis silently rounds it to an IEEE-754 double without any error|||Redis làm tròn âm thầm thành số thực double IEEE-754 không báo lỗi',
-              'Redis stores it as a string and sorts it lexicographically|||Redis lưu nó dưới dạng chuỗi rồi sắp xếp theo thứ tự từ điển',
+              'The score is rejected because it exceeds a 32-bit integer|||Điểm bị từ chối vì vượt số nguyên 32 bit',
+              'The score retains all 64 bits as a signed integer|||Điểm giữ nguyên 64 bit dạng số nguyên có dấu',
+              'The score can lose precision when converted to a double|||Điểm có thể mất độ chính xác khi chuyển thành double',
+              'The score is stored as a string and ordered lexically|||Điểm được lưu dạng chuỗi và sắp xếp theo từ điển',
             ],
             correctIndex: 2,
             explanation: 'Sorted-set scores are IEEE-754 doubles, which represent integers exactly only up to 2^53. A 64-bit snowflake ID is silently rounded with no error or warning, so two different IDs can collapse onto the same score; store large IDs in the member and use millisecond timestamps or smaller numbers as scores. Redis does not reject values above 32 bits, does not store scores as exact 64-bit integers, and does not treat scores as lexicographically sorted strings.|||Điểm của sorted set là số thực double IEEE-754, chỉ biểu diễn chính xác số nguyên tới 2^53. Một ID snowflake 64 bit sẽ bị làm tròn âm thầm mà không báo lỗi hay cảnh báo, khiến hai ID khác nhau có thể sập vào cùng một điểm; hãy đặt ID lớn vào phần tử và dùng mốc thời gian mili giây hoặc số nhỏ hơn làm điểm. Redis không báo lỗi khi vượt 32 bit, không lưu điểm bằng số nguyên 64 bit chính xác, và không lưu điểm dạng chuỗi sắp theo thứ tự từ điển.',
@@ -1821,7 +1821,7 @@ zset
           {
             question: 'Your autocomplete uses `ZRANGE ac "[ha" "[ha\\xff" BYLEX`. A colleague adds one entry with score 1 instead of 0. What happens?|||Bộ gợi ý gõ của bạn dùng `ZRANGE ac "[ha" "[ha\\xff" BYLEX`. Một đồng nghiệp thêm một mục với điểm 1 thay vì 0. Chuyện gì xảy ra?',
             options: [
-              'Prefix lookups silently return wrong results without any error|||Các lượt tra cứu tiền tố trả kết quả sai âm thầm không báo lỗi',
+              'The lexical range can silently return incorrect results|||Truy vấn khoảng từ điển có thể âm thầm trả kết quả sai',
               'That one entry is misplaced while other prefixes stay valid|||Mục đó bị xếp sai vị trí còn các tiền tố khác vẫn chạy đúng',
               'Redis returns an error because all scores in the key must be zero|||Redis trả về lỗi vì tất cả phần tử trong khoá phải có điểm bằng 0',
               'Lookups work fine because lex ranges ignore member scores|||Các lượt tra cứu vẫn đúng vì khoảng từ điển bỏ qua điểm số',

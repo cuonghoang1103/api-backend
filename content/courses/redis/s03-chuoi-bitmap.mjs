@@ -1581,10 +1581,10 @@ if (!allowed) return res.status(429).set('Retry-After', String(retryAfter)).json
           {
             question: 'On Redis 7.4 you `SET k 42`. What does `OBJECT ENCODING k` report, and why does it matter?|||Trên Redis 7.4, bạn chạy `SET k 42`. `OBJECT ENCODING k` báo gì, và vì sao chuyện đó quan trọng?',
             options: [
-              '`embstr`: short values up to 44 bytes embed into the object header|||`embstr`: chuỗi tới 44 byte được nhúng cùng phần đầu của đối tượng',
-              '`raw`: a separate SDS buffer lets later edits modify the key in place|||`raw`: bộ đệm SDS riêng giúp lần sửa sau ghi đè trực tiếp tại chỗ',
-              '`int`: small integers from 0 to 9999 share a single allocation in memory|||`int`: các số nguyên nhỏ 0 tới 9999 dùng chung một đối tượng trong bộ nhớ',
-              '`string`: Redis uses a single string layout without numeric parsing|||`string`: Redis dùng một kiểu mã hoá chuỗi và bỏ qua phân tích số',
+              'embstr, embedding the short string in the object|||embstr, nhúng chuỗi ngắn trong object',
+              'raw, storing a separate buffer for later edits|||raw, lưu bộ đệm riêng để sửa sau',
+              'int, using integer encoding for the numeric value|||int, dùng mã hoá số nguyên cho giá trị số',
+              'string, using one layout for every numeric value|||string, dùng cùng cấu trúc cho mọi giá trị số',
             ],
             correctIndex: 2,
             explanation: 'Redis parses integer strings like 42 into a 64-bit `int` encoding with no string buffer, and values 0 to 9999 are shared objects so a million keys holding 42 point to one allocation. `embstr` applies to non-integer strings up to 44 bytes, not parsed integers. `raw` is used for strings over 44 bytes or after mutations like `APPEND`, not a plain `SET` of 42. `string` is the data type returned by `TYPE`, whereas `OBJECT ENCODING` reports the internal encoding. Redis 8.2 still reports `int`, but each key now stores its own value, so `OBJECT REFCOUNT` shows 1.|||Redis phân tích chuỗi số như 42 thành mã hoá `int` 64 bit không cần bộ đệm chuỗi, và các giá trị 0 đến 9999 là đối tượng dùng chung nên một triệu khoá giữ 42 đều trỏ vào một vùng cấp phát. `embstr` chỉ áp dụng cho chuỗi không phải số nguyên tới 44 byte. `raw` dành cho chuỗi trên 44 byte hoặc sau phép sửa như `APPEND`, không phải lệnh `SET` số 42. `string` là kiểu dữ liệu do `TYPE` trả về, còn `OBJECT ENCODING` báo cách mã hoá bên trong. Redis 8.2 vẫn báo `int`, nhưng mỗi khoá tự lưu giá trị của mình, nên `OBJECT REFCOUNT` ra 1.',
@@ -1593,10 +1593,10 @@ if (!allowed) return res.status(429).set('Retry-After', String(retryAfter)).json
           {
             question: 'Two processes run `GET views` → 100, then `SET views 101`. What is wrong, and what is the fix?|||Hai tiến trình chạy `GET views` → 100, rồi `SET views 101`. Sai ở đâu, và cách chữa là gì?',
             options: [
-              'Nothing is lost because Redis runs both `SET` commands in sequence|||Không mất lượt tăng nào vì Redis chạy tuần tự từng lệnh `SET` một',
-              'One increment is lost to a race, so replace both commands with `INCR`|||Mất một lượt tăng do cuộc đua, nên gộp hai bước thành một lệnh `INCR`',
-              'One increment is lost to a race, so wrap `GET` and `SET` in `MULTI`/`EXEC`|||Mất một lượt tăng do cuộc đua, nên bọc `GET` và `SET` trong `MULTI`/`EXEC`',
-              'One increment is lost to a race, so pipeline `GET` and `SET` calls|||Mất một lượt tăng do cuộc đua, nên gửi `GET` và `SET` qua pipeline',
+              'Both increments survive. Keep the two SET calls.|||Cả hai lượt tăng còn nguyên. Giữ hai lệnh SET.',
+              'One increment is lost. Use INCR views.|||Mất một lượt tăng. Dùng INCR views.',
+              'One increment is lost. Queue GET and SET 101 in MULTI.|||Mất một lượt tăng. Xếp GET và SET 101 vào MULTI.',
+              'One increment is lost. Pipeline GET and SET 101.|||Mất một lượt tăng. Gửi GET và SET 101 trong pipeline.',
             ],
             correctIndex: 1,
             explanation: 'Read-modify-write in the application is a race: both processes read 100 and write 101, silently losing one increment. `INCR` runs as one indivisible command on Redis\'s single thread, so 10,000 parallel increments yield exactly 10,000. Running the two `SET` commands sequentially still overwrites 101 with 101. Wrapping `GET` and `SET` in `MULTI`/`EXEC` cannot feed `GET`\'s result into `SET` before execution, and pipelining only batches network I/O without preventing interleaving.|||Đọc-sửa-ghi trong ứng dụng tạo cuộc đua: cả hai tiến trình đều đọc 100 rồi ghi 101, làm mất âm thầm một lượt tăng. `INCR` chạy như một lệnh không thể chia cắt trên luồng đơn của Redis, nên 10.000 lượt tăng song song cho đúng 10.000. Chạy tuần tự hai lệnh `SET` vẫn ghi đè 101 lên 101. Bọc `GET` và `SET` trong `MULTI`/`EXEC` không thể lấy kết quả `GET` để tính `SET` trước khi thực thi, còn pipeline chỉ gom gói mạng chứ không chặn xen kẽ giữa các client.',
@@ -1606,7 +1606,7 @@ if (!allowed) return res.status(429).set('Retry-After', String(retryAfter)).json
             question: 'Why is `INCRBYFLOAT` wrong for tracking a user account balance?|||Vì sao `INCRBYFLOAT` sai khi dùng để theo dõi số dư tài khoản của người dùng?',
             options: [
               'It lacks single-command atomicity, so concurrent updates can race|||Nó không nguyên tử trong một lệnh, nên các cập nhật đồng thời dễ đua',
-              'It uses binary floats, so rounding error hides in the output|||Nó dùng số thực nhị phân, nên sai số biểu diễn bị giấu khi in',
+              'Binary floating-point arithmetic can introduce rounding errors|||Tính toán dấu phẩy động nhị phân có thể gây lỗi làm tròn',
               'It rejects negative amounts, so withdrawals need a separate step|||Nó từ chối lượng tăng âm, nên các giao dịch rút tiền cần lệnh khác',
               'It drops the key TTL on each write, so expiring balances persist|||Nó xoá TTL của khoá khi ghi mới, nên số dư có hạn vẫn ở trong RAM',
             ],
@@ -1617,10 +1617,10 @@ if (!allowed) return res.status(429).set('Retry-After', String(retryAfter)).json
           {
             question: 'You run `SETBIT active 4000000000 1` on an empty key. What happens?|||Bạn chạy `SETBIT active 4000000000 1` trên một khoá rỗng. Chuyện gì xảy ra?',
             options: [
-              'Redis sets one bit in a few bytes since unset bits use no RAM|||Redis bật một bit trong vài byte vì các bit 0 không chiếm RAM',
-              'Redis rejects the offset with an error for passing the 512MB size cap|||Redis từ chối vị trí này và báo lỗi vì vượt giới hạn 512MB của chuỗi',
-              'Redis saves the key in a sparse format like HyperLogLog to save RAM|||Redis lưu khoá theo dạng mã hoá thưa như HyperLogLog để tiết kiệm',
-              'Redis allocates 500MB of zeroed bytes in one blocking operation|||Redis cấp phát 500MB dữ liệu byte 0 trong một thao tác gây chặn',
+              'Redis allocates only enough space for the changed bit|||Redis chỉ cấp đủ chỗ cho bit được đổi',
+              'Redis rejects the offset because it exceeds the size cap|||Redis từ chối offset vì vượt giới hạn kích thước',
+              'Redis stores the bitmap as a sparse set of offsets|||Redis lưu bitmap dưới dạng tập offset thưa',
+              'Redis allocates about 500 MB and blocks during growth|||Redis cấp khoảng 500 MB và bị chặn trong lúc mở rộng',
             ],
             correctIndex: 3,
             explanation: 'A bitmap is a regular Redis string whose size is driven by the largest bit offset ever set, not the count of set bits; bit 4,000,000,000 requires 500MB allocated in one blocking operation. Setting one bit does not use just a few bytes because all lower offsets are zero-padded. Redis does not reject the offset since 4 billion bits is 500MB, under the 512MB string limit. Bitmaps also have no sparse encoding like HyperLogLog.|||Bitmap là một chuỗi thường có dung lượng bị chi phối bởi vị trí bit lớn nhất từng đặt, không phải số bit bật; bit 4.000.000.000 buộc cấp phát 500MB trong một thao tác gây chặn. Bật một bit không thể chỉ tốn vài byte vì toàn bộ vị trí đứng trước đều phải đệm bằng byte 0. Redis không từ chối lệnh vì 4 tỷ bit mới là 500MB, vẫn dưới trần chuỗi 512MB. Bitmap cũng không có dạng mã hoá thưa như HyperLogLog.',
@@ -1629,10 +1629,10 @@ if (!allowed) return res.status(429).set('Retry-After', String(retryAfter)).json
           {
             question: 'A million distinct users: a set costs 42MB. What does a HyperLogLog cost, and what do you give up?|||Một triệu người dùng khác nhau: một cái set tốn 42MB. Một HyperLogLog tốn bao nhiêu, và bạn từ bỏ điều gì?',
             options: [
-              '12KB with ~0.81% relative error, giving up membership checks and deletes|||12KB với sai số tương đối ~0,81%, từ bỏ kiểm tra thành viên và xoá mục',
-              '12KB with exact counts, giving up the option to merge multiple keys|||12KB với kết quả chính xác, từ bỏ khả năng hợp nhất nhiều khoá lại',
-              '125KB with exact counts, giving up support for non-numeric user IDs|||125KB với kết quả chính xác, từ bỏ việc dùng ID không phải dạng số',
-              '12KB with rising relative error, giving up accuracy at high counts|||12KB với sai số tương đối tăng dần, từ bỏ độ chính xác khi tập lớn',
+              '12 KB with approximate counts and no membership test|||12 KB, đếm gần đúng và không kiểm tra thành viên',
+              '12 KB with exact counts but no merge operation|||12 KB, đếm chính xác nhưng không gộp được',
+              '125 KB with exact counts but only numeric IDs|||125 KB, đếm chính xác nhưng chỉ nhận ID số',
+              '12 KB with exact membership but no count estimate|||12 KB, kiểm tra thành viên chính xác nhưng không ước lượng số lượng',
             ],
             correctIndex: 0,
             explanation: 'A HyperLogLog tops out at about 12KB (less while it holds few items) with ~0.81% standard relative error however many items you add, and because it hashes items without storing them, you give up membership testing (no `PFISMEMBER`) and deletion. It is not exact, and merging is actually one of its strengths via `PFMERGE` or multi-key `PFCOUNT`. 125KB with numeric ID requirements describes a bitmap, not a HyperLogLog. Its absolute error grows with N, but its relative error stays constant at ~0.81%.|||HyperLogLog tốn tối đa khoảng 12KB (ít mục thì còn nhỏ hơn) với sai số tương đối chuẩn ~0,81% dù thêm bao nhiêu mục, và vì mọi mục đều bị băm chứ không lưu lại nên bạn mất phép kiểm tra thành viên (không có `PFISMEMBER`) và phép xoá. Nó không cho kết quả chính xác, còn hợp nhất lại là thế mạnh qua `PFMERGE` hay `PFCOUNT` nhiều khoá. 125KB kèm yêu cầu ID dạng số là đặc điểm của bitmap, không phải HyperLogLog. Sai số tuyệt đối tăng theo N, nhưng sai số tương đối giữ nguyên quanh 0,81%.',
@@ -1643,7 +1643,7 @@ if (!allowed) return res.status(429).set('Retry-After', String(retryAfter)).json
             options: [
               'Daily unique visitors recorded per page on a website|||Số khách truy cập khác nhau trên từng trang hằng ngày',
               'Distinct search terms entered across a site this month|||Số từ khoá tìm kiếm khác nhau được nhập trong tháng này',
-              'Post reaction count shown beside the list of names|||Số người thả cảm xúc hiển thị cạnh danh sách tên họ',
+              'An exact count of reactions with a list of user names|||Số lượt tương tác chính xác kèm danh sách tên người dùng',
               'Distinct client IP addresses observed by an edge node|||Số IP phía client khác nhau được một nút biên ghi nhận',
             ],
             correctIndex: 2,
@@ -1651,12 +1651,12 @@ if (!allowed) return res.status(429).set('Retry-After', String(retryAfter)).json
             points: 1,
           },
           {
-            question: 'A fixed-window limiter allows 100 requests per minute. How many can a client send in two seconds?|||Một bộ giới hạn cửa sổ cố định cho phép 100 yêu cầu mỗi phút. Một client gửi được bao nhiêu trong hai giây?',
+            question: 'A fixed-window limiter grants 100 requests per minute. What is the maximum over a two-second interval straddling a window boundary?|||Bộ giới hạn cửa sổ cố định cho phép 100 request mỗi phút. Tối đa bao nhiêu request trong hai giây vắt qua ranh giới cửa sổ?',
             options: [
-              '100, because the window rolls continuously across the last minute|||100, vì hạn mức mỗi phút được áp dụng trượt liên tục trong 60 giây',
-              'About 3, because 100 requests are spaced evenly across 60 seconds|||Khoảng 3, vì 100 yêu cầu được rải đều tốc độ trong suốt 60 giây',
-              '200, because 100 hit one window end and 100 hit the next start|||200, vì 100 nằm ở cuối một cửa sổ và 100 ở đầu cửa sổ kế tiếp',
-              '101, because the limiter allows one extra call before denial|||101, vì bộ giới hạn cho lọt thêm một yêu cầu trước khi chặn',
+              '100 requests|||100 request',
+              'About 3 requests|||Khoảng 3 request',
+              '200 requests|||200 request',
+              '101 requests|||101 request',
             ],
             correctIndex: 2,
             explanation: 'A fixed window resets abruptly at the minute boundary, so a client can send 100 requests at 11:59:59 and 100 more at 12:00:01, totaling 200 in two seconds; weighting the previous window by remaining overlap fixes this. Fixed windows do not roll continuously like a sliding log or spread traffic evenly, which would allow about 3 requests in two seconds. They also do not inherently allow a single off-by-one request to make 101.|||Cửa sổ cố định đặt lại đột ngột ở ranh giới phút, nên client có thể gửi 100 yêu cầu lúc 11:59:59 và 100 yêu cầu lúc 12:00:01, thành 200 trong hai giây; cách chữa là đánh trọng số cửa sổ trước theo thời gian còn lại. Cửa sổ cố định không trượt liên tục như cửa sổ trượt và cũng không rải đều để ra khoảng 3 yêu cầu trong hai giây. Nó cũng không có lỗi lệch một để chỉ lọt thêm một yêu cầu thành 101.',
@@ -1665,10 +1665,10 @@ if (!allowed) return res.status(429).set('Retry-After', String(retryAfter)).json
           {
             question: 'Your limiter does `GET count`, compares to the limit, then `INCR count`. Under load a limit of 100 lets through 140. Why?|||Bộ giới hạn của bạn chạy `GET count`, so với giới hạn, rồi `INCR count`. Khi có tải, một giới hạn 100 cho lọt 140. Vì sao?',
             options: [
-              'Parallel requests see free quota on `GET` and proceed before `INCR`|||Nhiều yêu cầu cùng lúc đọc `GET` dưới ngưỡng và đi qua trước `INCR`',
-              'Each `GET` refreshes the key TTL, keeping the count window open longer|||Mỗi lệnh `GET` tự gia hạn TTL của khoá, kéo dài cửa sổ đếm khi có tải',
-              'Redis serves `GET` from a read snapshot until `INCR` refreshes it|||Redis trả `GET` từ ảnh chụp cũ tới khi `INCR` cập nhật giá trị',
-              'Using a TTL makes `INCR` lose atomicity when many workers write|||Đặt TTL lên khoá làm `INCR` mất tính nguyên tử khi có tải cao',
+              'Several requests read the same remaining quota before incrementing|||Nhiều request đọc cùng hạn mức còn lại trước khi tăng',
+              'GET refreshes the key TTL and extends the window|||GET làm mới TTL của khoá và kéo dài cửa sổ',
+              'Redis serves a stale snapshot until INCR refreshes it|||Redis trả snapshot cũ tới khi INCR cập nhật',
+              'The TTL makes INCR lose atomicity under concurrency|||TTL khiến INCR mất tính nguyên tử khi chạy đồng thời',
             ],
             correctIndex: 0,
             explanation: 'Splitting `GET` and `INCR` creates a check-then-act race: many concurrent workers read 99, decide they are allowed, and all increment past 100. Fix it by making `INCR` itself the check (increment first, reject if over the limit) or putting the logic in one Lua script. `GET` never extends or refreshes a key\'s TTL, Redis serves `GET` from live memory rather than a stale snapshot, and `INCR` remains fully atomic even when a key has a TTL.|||Tách `GET` và `INCR` tạo cuộc đua kiểm-rồi-tăng: nhiều tiến trình đồng thời cùng đọc ra 99, đều thấy hợp lệ rồi cùng tăng vượt quá 100. Cách chữa là biến chính `INCR` thành phép kiểm (tăng trước rồi từ chối nếu vượt ngưỡng) hoặc gom cả chuỗi vào một script Lua. `GET` không bao giờ gia hạn TTL của khoá, Redis luôn đọc `GET` trực tiếp từ bộ nhớ hiện tại chứ không qua ảnh chụp cũ, và `INCR` vẫn nguyên tử dù khoá có TTL.',

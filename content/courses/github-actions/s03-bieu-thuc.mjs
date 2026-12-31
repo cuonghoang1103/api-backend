@@ -1759,10 +1759,10 @@ ${slide('ga-03', 31, 'Bảng tra nhanh Chương 3')}
           {
             question: 'Where is a STEP-level expression such as `\${{ steps.x.outputs.v }}` evaluated?|||Một biểu thức ở mức BƯỚC như `\${{ steps.x.outputs.v }}` được tính ở đâu?',
             options: [
-              'On the runner, when that step starts — which is why it can read values another step wrote a moment earlier|||Trên runner, khi bước ấy bắt đầu — vì thế nó đọc được giá trị mà một bước khác vừa ghi ra trước đó',
+              'On the runner when the step starts|||Trên runner khi bước bắt đầu',
               'On GitHub’s servers, before any runner is assigned to the job|||Trên máy chủ GitHub, trước khi một runner được gán cho job',
               'By the shell, at the same time it runs the command|||Bởi shell, cùng lúc nó chạy lệnh',
-              'It is not evaluated; step outputs are always literal text|||Nó không được tính; output của bước luôn là chữ nguyên văn',
+              'On the runner at the start of the job|||Trên runner khi job bắt đầu',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: Job-level keys are evaluated on GitHub before a machine exists; step-level keys run in the runner when the step starts, so `steps.*` and `runner.*` exist there. A measured step name carried a millisecond time written 0.1s earlier. The shell never evaluates expressions.|||VI: Khoá mức job tính trên GitHub khi chưa có máy; khoá mức bước chạy trong runner lúc bước bắt đầu, nên `steps.*` và `runner.*` tồn tại ở đó. Đo thật: tên một bước mang giờ có mili giây được ghi 0,1s trước. Shell không bao giờ tính biểu thức.',
@@ -1771,9 +1771,9 @@ ${slide('ga-03', 31, 'Bảng tra nhanh Chương 3')}
             question: 'Measured on GitHub, what does `if: \'false\'` do?|||Đo thật trên GitHub, `if: \'false\'` làm gì?',
             options: [
               'Runs the step, because a non-empty string is truthy|||Chạy bước, vì một chuỗi khác rỗng là đúng',
-              'Skips the step — the quotes are YAML’s, and GitHub then reads the text `false` as the expression `false`|||Bỏ qua bước — cặp nháy là của YAML, và GitHub sau đó đọc chữ `false` như biểu thức `false`',
-              'Makes the workflow file invalid|||Làm tệp workflow không hợp lệ',
-              'Runs the step only on the default branch|||Chỉ chạy bước trên nhánh mặc định',
+              'Skips the step because YAML quotes leave a false expression|||Bỏ qua bước vì sau khi YAML bỏ ngoặc, biểu thức là false',
+              'Rejects the workflow because the condition has quotes|||Từ chối workflow vì điều kiện có ngoặc trích dẫn',
+              'Runs the step because YAML converts false to true|||Chạy bước vì YAML chuyển false thành true',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: An earlier version of this course said it runs; measured (run 36000180005) it is SKIPPED. GitHub evaluates `if:` as an expression, and `false` is false. What actually always-runs is `\${{ x }} == \'y\'` — text outside the braces makes a truthy string.|||VI: Bản trước của khoá nói nó chạy; đo thật (run 36000180005) nó BỊ BỎ QUA. GitHub tính `if:` như biểu thức, và `false` là sai. Cái thật sự luôn chạy là `\${{ x }} == \'y\'` — chữ ngoài cặp ngoặc tạo một chuỗi đúng.',
@@ -1781,10 +1781,10 @@ ${slide('ga-03', 31, 'Bảng tra nhanh Chương 3')}
           {
             question: 'A `pull_request` workflow pastes `\${{ github.event.pull_request.title }}` straight into `run:`. What is the risk and the fix?|||Một workflow `pull_request` dán `\${{ github.event.pull_request.title }}` thẳng vào `run:`. Rủi ro và cách vá là gì?',
             options: [
-              'No risk — GitHub escapes event values automatically|||Không rủi ro — GitHub tự thoát các giá trị sự kiện',
-              'The title is substituted into the script text before the shell runs, so a stranger’s characters become part of the command; route it through `env:` and read `"$VAR"`|||Tiêu đề bị thay vào chữ của script trước khi shell chạy, nên ký tự của người lạ thành một phần của lệnh; đưa qua `env:` rồi đọc `"$VAR"`',
-              'Only a risk under `workflow_dispatch`; on `pull_request` it is safe|||Chỉ rủi ro dưới `workflow_dispatch`; trên `pull_request` thì an toàn',
-              'The fix is to wrap the expression in `toJSON()`|||Cách vá là bọc biểu thức trong `toJSON()`',
+              'GitHub escapes the title. Keep the expression directly in run.|||GitHub escape tiêu đề. Giữ biểu thức trực tiếp trong run.',
+              'The title can alter the script. Pass it via env and quote the variable.|||Tiêu đề có thể sửa script. Truyền qua env và đặt biến trong ngoặc kép.',
+              'The title is safe on PRs. Escape it only for workflow_dispatch.|||Tiêu đề an toàn trên PR. Chỉ escape khi dùng workflow_dispatch.',
+              'The title can alter the script. Wrap the expression in toJSON alone.|||Tiêu đề có thể sửa script. Chỉ cần bọc biểu thức trong toJSON.',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: A PR title is untrusted text; substituted into `run:` it is executed as code (run 36000955142 turned a harmless `$(echo …)` marker into a command). The fix is `env:` + quoted `"$VAR"`, so the shell reads it as data. Also avoid checking out PR code under `pull_request_target`.|||VI: Tiêu đề PR là chữ không tin được; thay vào `run:` thì bị chạy như mã (run 36000955142 biến một dấu `$(echo …)` vô hại thành một lệnh). Vá bằng `env:` + `"$VAR"` có nháy, để shell đọc như dữ liệu. Cũng tránh checkout mã PR dưới `pull_request_target`.',
@@ -1792,10 +1792,10 @@ ${slide('ga-03', 31, 'Bảng tra nhanh Chương 3')}
           {
             question: 'Why does a mistyped step id like `\${{ steps.taag.outputs.v }}` not raise an error?|||Vì sao một id bước gõ sai như `\${{ steps.taag.outputs.v }}` không báo lỗi?',
             options: [
-              'An unavailable or misspelled context evaluates to the empty string, so the step runs with a blank argument|||Một context không có hoặc gõ sai tính ra chuỗi rỗng, nên bước chạy với một tham số trống',
+              'The missing property evaluates to an empty string|||Thuộc tính thiếu cho giá trị chuỗi rỗng',
               'GitHub falls back to the value from the previous run|||GitHub lùi về giá trị của lần chạy trước',
-              'actionlint auto-corrects the id before the run|||actionlint tự sửa id trước khi chạy',
-              'It does raise an error and the run fails at 0 seconds|||Nó có báo lỗi và run hỏng ở giây 0',
+              'The runner corrects the closest matching step ID|||Runner sửa thành ID bước khớp gần nhất',
+              'The expression is evaluated only when a step fails|||Biểu thức chỉ được đánh giá khi một bước lỗi',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: Contexts fail by being absent, not by erroring — the value is empty. This is the failure that passes review and CI. Check WHERE you wrote the expression and the spelling of ids/outputs before blaming the value.|||VI: Context hỏng bằng cách VẮNG MẶT chứ không báo lỗi — giá trị là rỗng. Đây là kiểu hỏng lọt qua review và CI. Kiểm CHỖ bạn viết biểu thức và cách gõ id/output trước khi đổ cho giá trị.',
@@ -1804,8 +1804,8 @@ ${slide('ga-03', 31, 'Bảng tra nhanh Chương 3')}
             question: 'A step has `continue-on-error: true` and fails. A later step needs to react to that real failure. Which does it read?|||Một bước có `continue-on-error: true` và hỏng. Một bước sau cần phản ứng với cú hỏng thật ấy. Nó đọc cái nào?',
             options: [
               '`steps.x.conclusion == \'failure\'`|||`steps.x.conclusion == \'failure\'`',
-              '`steps.x.outcome == \'failure\'` — outcome is the result BEFORE tolerance; conclusion is rewritten to success|||`steps.x.outcome == \'failure\'` — outcome là kết quả TRƯỚC khi tha; conclusion bị viết lại thành success',
-              'Either works identically|||Cái nào cũng như nhau',
+              '`steps.x.outcome == \'failure\'`|||`steps.x.outcome == \'failure\'`',
+              '`steps.x.outcome == \'success\'`|||`steps.x.outcome == \'success\'`',
               '`job.status == \'failure\'`|||`job.status == \'failure\'`',
             ],
             correctIndex: 1, points: 1,
@@ -1814,10 +1814,10 @@ ${slide('ga-03', 31, 'Bảng tra nhanh Chương 3')}
           {
             question: 'A `type: boolean` input to `workflow_dispatch` — is it a string or a boolean?|||Một tham số `type: boolean` của `workflow_dispatch` — là chuỗi hay boolean?',
             options: [
-              'Always a string, so you must always compare `== \'true\'`|||Luôn là chuỗi, nên phải luôn so `== \'true\'`',
-              'A real boolean in the `inputs` context; only the older `github.event.inputs.x` turns it into the string `\'true\'`/`\'false\'`|||Boolean thật trong context `inputs`; chỉ `github.event.inputs.x` cũ mới biến nó thành chuỗi `\'true\'`/`\'false\'`',
-              'Always a boolean everywhere|||Luôn là boolean ở mọi nơi',
-              'It depends on the runner OS|||Tuỳ hệ điều hành runner',
+              'A string in both contexts|||Chuỗi trong cả hai context',
+              'A boolean in inputs and a string in github.event.inputs|||Boolean trong inputs và chuỗi trong github.event.inputs',
+              'A boolean in both contexts|||Boolean trong cả hai context',
+              'A string in inputs and a boolean in the event payload|||Chuỗi trong inputs và boolean trong payload sự kiện',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: Corrected from an earlier version. Chapter 1 measured (run 35987558284): `inputs.x` stays boolean, `github.event.inputs.x` is the string. A runtime string `\'false\'` is truthy, so for the event form compare `== \'true\'` or `fromJSON(...)`.|||VI: Đã sửa từ bản trước. Chương 1 đo thật (run 35987558284): `inputs.x` giữ boolean, `github.event.inputs.x` là chuỗi. Chuỗi `\'false\'` lúc chạy là đúng, nên với dạng sự kiện thì so `== \'true\'` hoặc `fromJSON(...)`.',
@@ -1825,10 +1825,10 @@ ${slide('ga-03', 31, 'Bảng tra nhanh Chương 3')}
           {
             question: 'You call `hashFiles(\'a.txt\', \'b.txt\')` and `hashFiles(\'b.txt\', \'a.txt\')`. What did the sandbox measure?|||Bạn gọi `hashFiles(\'a.txt\', \'b.txt\')` và `hashFiles(\'b.txt\', \'a.txt\')`. Sân tập đo được gì?',
             options: [
-              'Two different keys — the order of separate patterns is part of the hash; a single glob like `*.txt` is order-stable|||Hai khoá khác nhau — thứ tự các mẫu tách rời là một phần của hash; một glob đơn như `*.txt` thì ổn định theo thứ tự',
+              'Different hashes because pattern order matters|||Hash khác nhau vì thứ tự mẫu có ảnh hưởng',
               'The same key — hashFiles always sorts the files first|||Cùng một khoá — hashFiles luôn sắp xếp file trước',
               'An empty string, because two patterns are not allowed|||Một chuỗi rỗng, vì không cho phép hai mẫu',
-              'A parse error at read time|||Một lỗi cú pháp lúc đọc file',
+              'Parse errors because commas are unsupported|||Lỗi cú pháp vì không hỗ trợ dấu phẩy',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: Corrected from an earlier version that showed them identical (that came from a Python reproduction with sorted()). Run 36000179987: the two orders differ; `hashFiles(\'*.txt\')` equals the a-then-b order. Keep pattern order fixed across workflows.|||VI: Đã sửa từ bản trước in chúng giống nhau (do bản Python có sorted()). Run 36000179987: hai thứ tự khác nhau; `hashFiles(\'*.txt\')` bằng thứ tự a-rồi-b. Giữ thứ tự mẫu cố định giữa các workflow.',
@@ -1836,20 +1836,20 @@ ${slide('ga-03', 31, 'Bảng tra nhanh Chương 3')}
           {
             question: 'A cache key is `cache-\${{ hashFiles(\'lock.json\') }}` and the glob matches nothing. What is the key?|||Một khoá cache là `cache-\${{ hashFiles(\'lock.json\') }}` và glob không khớp gì. Khoá ấy là gì?',
             options: [
-              'A hash of the empty set, a fixed non-empty value|||Một hash của tập rỗng, một giá trị cố định khác rỗng',
-              'The workflow fails at parse time|||Workflow hỏng lúc đọc file',
-              'The cache step is skipped automatically|||Bước cache tự động bị bỏ qua',
-              '`cache-` followed by nothing — hashFiles returns an empty string, a constant key that never invalidates|||`cache-` rồi hết — hashFiles trả chuỗi rỗng, một khoá hằng không bao giờ hết hiệu lực',
+              'cache-0|||cache-0',
+              'cache-null|||cache-null',
+              'cache-undefined|||cache-undefined',
+              'cache-|||cache-',
             ],
             correctIndex: 3, points: 1,
-            explanation: 'EN: Measured (run 36000179987): `format(\'cache-{0}-{1}\', runner.os, hashFiles(\'khong-co/**\'))` produced `cache-Linux-`. No error, so a stale cache is restored forever. A key ending in a dash is the tell.|||VI: Đo thật (run 36000179987): `format(\'cache-{0}-{1}\', runner.os, hashFiles(\'khong-co/**\'))` cho ra `cache-Linux-`. Không lỗi, nên một cache cũ được phục hồi mãi. Khoá kết thúc bằng dấu gạch là dấu hiệu.',
+            explanation: 'hashFiles returns an empty string when no file matches. The literal prefix remains, so every such run uses cache-. That key cannot reflect dependency changes until the file pattern matches.|||hashFiles trả chuỗi rỗng khi không có tệp khớp. Tiền tố vẫn còn nên mọi lượt như vậy dùng cache-. Khoá này không phản ánh thay đổi dependency cho tới khi mẫu khớp tệp.',
           },
           {
             question: 'Which condition can never be true?|||Điều kiện nào không bao giờ có thể đúng?',
             options: [
               '`if: github.ref_name == \'main\'`|||`if: github.ref_name == \'main\'`',
               '`if: startsWith(github.ref, \'refs/tags/\')`|||`if: startsWith(github.ref, \'refs/tags/\')`',
-              '`if: github.ref == \'main\'` — github.ref is a full ref like refs/heads/main, never the bare name|||`if: github.ref == \'main\'` — github.ref là một ref đầy đủ như refs/heads/main, không bao giờ là tên trơn',
+              '`if: github.ref == \'main\'`|||`if: github.ref == \'main\'`',
               '`if: inputs.version != \'\'`|||`if: inputs.version != \'\'`',
             ],
             correctIndex: 2, points: 1,
@@ -1858,10 +1858,10 @@ ${slide('ga-03', 31, 'Bảng tra nhanh Chương 3')}
           {
             question: 'A step is written `if: always() && github.ref_name == \'main\'`. What surprises people?|||Một bước viết `if: always() && github.ref_name == \'main\'`. Điều gì làm người ta bất ngờ?',
             options: [
-              'always() makes it run on every branch, ignoring the comparison|||always() làm nó chạy trên mọi nhánh, bỏ qua phép so sánh',
-              'The two conditions cannot be combined; the file is invalid|||Hai điều kiện không kết hợp được; file không hợp lệ',
-              'always() also runs the step twice|||always() còn làm bước chạy hai lần',
-              'Any status function removes the implicit success(), so on main it runs even when an earlier step failed|||Bất kỳ hàm trạng thái nào cũng gỡ success() ngầm, nên trên main nó chạy cả khi một bước trước đã hỏng',
+              'It runs on every branch regardless of the comparison|||Bước chạy trên mọi nhánh bất kể phép so sánh',
+              'It runs on main only if all earlier steps succeeded|||Bước chạy trên main nếu mọi bước trước thành công',
+              'It runs on all branches after a failed step|||Bước chạy trên mọi nhánh sau một bước lỗi',
+              'It runs on main even after an earlier step fails|||Bước chạy trên main kể cả khi bước trước lỗi',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: Measured (run 36000179986): `always() && …` ran after a failure. For "on main, only if fine", write just `if: github.ref_name == \'main\'` — success() is already implicit. On a cancel, always() runs but !cancelled() does not (run 36000179989).|||VI: Đo thật (run 36000179986): `always() && …` chạy sau một cú hỏng. Muốn "trên main, chỉ khi ổn", chỉ viết `if: github.ref_name == \'main\'` — success() vốn đã ngầm. Khi huỷ, always() chạy còn !cancelled() thì không (run 36000179989).',

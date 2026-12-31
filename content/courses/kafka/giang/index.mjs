@@ -24,6 +24,21 @@ import G04_2 from './kfk-04-2.mjs';
 import G04_3 from './kfk-04-3.mjs';
 import G04_4 from './kfk-04-4.mjs';
 import G04_5 from './kfk-04-5.mjs';
+import G05_1 from './kfk-05-1.mjs';
+import G05_2 from './kfk-05-2.mjs';
+import G05_3 from './kfk-05-3.mjs';
+import G05_4 from './kfk-05-4.mjs';
+import G05_5 from './kfk-05-5.mjs';
+import G06_1 from './kfk-06-1.mjs';
+import G06_2 from './kfk-06-2.mjs';
+import G06_3 from './kfk-06-3.mjs';
+import G06_4 from './kfk-06-4.mjs';
+import G06_5 from './kfk-06-5.mjs';
+import G07_1 from './kfk-07-1.mjs';
+import G07_2 from './kfk-07-2.mjs';
+import G07_3 from './kfk-07-3.mjs';
+import G07_4 from './kfk-07-4.mjs';
+import G07_5 from './kfk-07-5.mjs';
 
 export const GIANG = {
   'kafka-0-1-mo-hinh': G00_1,
@@ -51,4 +66,19 @@ export const GIANG = {
   'kafka-4-3-transaction': G04_3,
   'kafka-4-4-thu-tu-dlq': G04_4,
   'kafka-4-5-lab': G04_5,
+  'kafka-5-1-thiet-ke-su-kien': G05_1,
+  'kafka-5-2-so-partition': G05_2,
+  'kafka-5-3-schema': G05_3,
+  'kafka-5-4-retention-compaction': G05_4,
+  'kafka-5-5-lab': G05_5,
+  'kafka-6-1-spring-kafka': G06_1,
+  'kafka-6-2-spring-loi': G06_2,
+  'kafka-6-3-node-kafkajs': G06_3,
+  'kafka-6-4-test': G06_4,
+  'kafka-6-5-lab': G06_5,
+  'kafka-7-1-connect': G07_1,
+  'kafka-7-2-cdc-debezium': G07_2,
+  'kafka-7-3-outbox': G07_3,
+  'kafka-7-4-sink': G07_4,
+  'kafka-7-5-lab': G07_5,
 };

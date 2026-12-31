@@ -18,3 +18,13 @@ Các phép tính Python đã chạy trong lab. Danh sách dưới đây dành ch
 | 9.4 | Card và Krueger so hai bang năm 1994 | Kiểm đối tượng khảo sát và thời điểm đổi lương tối thiểu. | [American Economic Association](https://www.aeaweb.org/articles?id=10.1257/aer.84.4.772) |
 | 9.4 | Giải Nobel Kinh tế năm 2021 | Đối chiếu cách ghi đóng góp của ba tác giả. | [Nobel Prize](https://www.nobelprize.org/prizes/economic-sciences/2021/summary/) |
 | 9.5 | Hai phép bác bỏ của DoWhy | Kiểm lại tên phương pháp, tham số hạt giống và cách lấy new_effect nếu đổi khỏi bản 0.14. | [DoWhy](https://www.pywhy.org/dowhy/) |
+
+## Vòng 2 · Đối chiếu ngày 31/12/2026
+
+- Bài 7.2 sửa lỗi cấu hình nhật ký. PyMC đặt lại mức ghi khi nạp nên hai dòng logging cũ không có tác dụng. Đã bỏ cả hai, giữ cảnh báo số chuỗi và chạy lại hai lượt. [Ngưỡng chẩn đoán](https://mc-stan.org/learn-stan/diagnostics-warnings.html)
+- Bài 7.3 dùng kết quả đối chiếu phòng 5, 17 và 14. Đoạn mô hình không đặt tâm chỉ để đọc hiểu. [Rubin](https://doi.org/10.3102/10769986006004377) · [PyMC](https://www.pymc.io/projects/examples/en/latest/diagnostics_and_criticism/Diagnosing_biased_Inference_with_Divergences.html)
+- Bài 8.3 dùng ngưỡng SRM theo ví dụ từng đội. [Microsoft](https://www.microsoft.com/en-us/research/?p=691623) · [SRM Checker](https://lukasvermeer.nl/srm/docs/faq/)
+- Bài 8.5 cập nhật đơn vị vận hành Statsig, chưa thử thao tác xuất dữ liệu. [Amplitude](https://www.amplitude.com/blog/amplitude-and-statsig-partnership)
+- Bài 9.1–9.3 bổ sung tên khung kết cục tiềm năng và giới hạn ghép cặp. [Holland](https://doi.org/10.1080/01621459.1986.10478354) · [Abadie và Imbens](https://doi.org/10.3982/ECTA6474) · [King và Nielsen](https://doi.org/10.1017/pan.2019.11)
+- Bài 9.4 dùng kết quả đối chiếu từ bản tóm tắt, cần mở nghiên cứu gốc khi dựng video. [Card và Krueger](https://www.nber.org/papers/w4509) · [Neumark và Wascher](https://www.nber.org/papers/w5224) · [Callaway và Sant’Anna](https://doi.org/10.1016/j.jeconom.2020.12.001) · [McCrary](https://doi.org/10.1016/j.jeconom.2007.05.005)
+- Bài 9.5 nhắc giới hạn phiên bản Python của DoWhy 0.14. Phân tích độ nhạy với nguyên nhân chưa đo chỉ để đọc hiểu. [PyPI](https://pypi.org/project/dowhy/) · [DoWhy](https://www.pywhy.org/dowhy/v0.14/user_guide/refuting_causal_estimates/index.html)

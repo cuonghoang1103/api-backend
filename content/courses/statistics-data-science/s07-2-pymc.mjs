@@ -26,9 +26,7 @@ export const lesson = bai({
       "Giả sử hai người xuất phát từ hai đầu hành lang. Một người quanh quẩn cả chiều gần mốc mười phần trăm còn người kia ở gần bốn mươi phần trăm, nên gộp nhật ký có thể cho trung bình nghe rất hợp lý dù họ chưa khám phá cùng một vùng. Vì thế bạn cần giữ riêng từng chuỗi khi kiểm tra."),
     h("A small model you can audit",
       "Một mô hình nhỏ để kiểm lại từng bước"),
-    chay(`import logging
-logging.getLogger('pymc').setLevel(logging.ERROR)
-import pymc as pm
+    chay(`import pymc as pm
 import pandas as pd
 import arviz as az
 y = pd.read_csv("experiment.csv").query("variant == 'new'").booked_again
@@ -45,14 +43,14 @@ Sampling 2 chains for 500 tune and 500 draw iterations (1_000 + 1_000 draws tota
 We recommend running at least 4 chains for robust computation of convergence diagnostics
        mean     sd  eti89_lb  eti89_ub  ess_bulk  ess_tail  r_hat  mcse_mean  mcse_sd
 rate  0.234  0.007     0.223     0.245   383.432   603.886  1.005        0.0      0.0`, 'python'),
-    p("The logging lines reduce routine console messages, though the sampler can still print progress information. The next imports bring in PyMC for describing the model, pandas for reading the file and ArviZ for inspecting the draws. The query keeps the new screen and the final field selects the flags.",
-      "Các dòng cấu hình nhật ký giảm bớt thông báo thường lệ, dù bộ lấy mẫu vẫn có thể in thông tin tiến độ. Những dòng tiếp theo nạp PyMC để mô tả mô hình, pandas để đọc tệp và ArviZ để xem mẫu. Câu truy vấn giữ màn hình mới rồi lấy cột cờ quay lại."),
+    p("We can check the ticket story against a case we already solved. The imports give us PyMC for the model, pandas for the table and ArviZ for inspecting the draws. The next line keeps visitors assigned to the new screen and takes their return flags, one green ticket for each return.",
+      "Để kiểm xem máy có hiểu đúng câu chuyện về chiếc hộp vé không, ta dùng chính dữ liệu đã tính tay ở bài trước. Ba dòng đầu nạp PyMC để dựng mô hình, pandas để đọc bảng và ArviZ để xem kết quả lấy mẫu. Dòng đọc tệp giữ riêng người thấy màn hình mới rồi lấy cột booked_again, vì mỗi vé xanh tương ứng với một người quay lại."),
     p("Inside the model, rate is a named unknown with the same Beta prior as before. The Binomial line says that the observed total comes from len(y) independent trials with success probability rate. Converting the sum to an integer gives the observed count.",
       "Trong mô hình, rate là đại lượng chưa biết có tên và dùng tiên nghiệm Beta như trước. Dòng Binomial cho biết tổng quan sát đến từ len(y) lần thử độc lập với xác suất thành công rate. Chuyển tổng thành số nguyên giúp truyền đúng số đếm quan sát."),
     p("The sampling call asks for two chains, each with 500 retained draws after 500 tuning steps. During tuning the sampler learns how to move through the plausible region. One core runs the chains in sequence, and the seed lets you repeat the experiment on the same setup.",
       "Lệnh lấy mẫu yêu cầu hai chuỗi, mỗi chuỗi giữ 500 mẫu sau 500 bước tinh chỉnh. Trong lúc tinh chỉnh, bộ lấy mẫu học cách di chuyển qua vùng giá trị hợp lý. Một nhân chạy hai chuỗi nối tiếp và hạt giống giúp bạn lặp lại thí nghiệm trên cùng môi trường."),
-    p("PyMC selected NUTS, a sampler that uses the slope of the model’s probability landscape to explore it. The elapsed time is a single machine’s measurement rounded to seconds. The warning about four chains matters for serious work, since two walks can miss the same region.",
-      "PyMC chọn NUTS, một bộ lấy mẫu dùng độ dốc của bề mặt xác suất để khám phá mô hình. Thời gian in ra là số đo trên một máy, làm tròn đến giây. Khuyến nghị chạy ít nhất bốn chuỗi đáng chú ý khi làm việc thực tế vì hai người đi bộ có thể cùng bỏ sót một vùng."),
+    p("PyMC reports which sampler it chose, NUTS in this case, and warns that two chains are too few for a thorough check. NUTS uses the slope of the probability landscape to guide its steps. The elapsed time is one machine’s measurement rounded to seconds, while the advice to run at least four chains addresses the risk of both walkers missing the same room.",
+      "Ngay khi bắt đầu, PyMC báo đã chọn NUTS, bộ lấy mẫu dựa vào độ dốc để tìm đường qua những vùng có nhiều xác suất. Dòng báo thời gian làm tròn đến giây trên máy chạy ví dụ, còn dòng cuối nhắc rằng hai chuỗi là quá ít để kiểm tra kỹ. Cả hai người đi bộ trong câu chuyện lúc nãy có thể cùng bỏ sót một phòng, nên khi làm thật ta cần ít nhất bốn chuỗi."),
     h("What the summary actually tells you",
       "Bảng tóm tắt cho bạn biết gì?"),
     p("The final print asks ArviZ for rate alone and displays three decimals. The mean is close to 23.4 percent and sd describes the spread of plausible rates. The columns starting with eti mark an equal-tailed interval, leaving the same probability outside each end.",
@@ -61,8 +59,8 @@ rate  0.234  0.007     0.223     0.245   383.432   603.886  1.005        0.0    
       "Ở đây khoảng mặc định chứa 89 phần trăm. Nhờ vậy bạn hiểu vì sao hai đầu mút gần nhau hơn khoảng 95 phần trăm ở bài trước. Bạn nên đọc tên cột trước khi chép khoảng vào báo cáo."),
     p("A chain that keeps returning to similar values gives you less information than the same number of independent draws. The <strong>effective sample size</strong> estimates how many independent draws would offer comparable precision. Bulk refers to the central part of the distribution and tail to the extremes, where a risk decision may depend on just a few visits.",
       "Một chuỗi cứ quay lại các giá trị gần nhau cho ít thông tin hơn cùng số lần rút độc lập. <strong>Cỡ mẫu hiệu dụng</strong> (effective sample size) ước lượng cần bao nhiêu lần rút độc lập để đạt độ chính xác tương đương. Bulk nói về vùng giữa, còn tail nói về hai đuôi, nơi quyết định rủi ro có thể phụ thuộc vào rất ít lượt ghé."),
-    p("The column r_hat compares variation within and between chains. A value close to one is reassuring, and a value much above 1.01 would prompt investigation. Here 1.005 looks encouraging, but it cannot establish that the model describes the visitors correctly.",
-      "Cột r_hat so độ dao động trong từng chuỗi với độ dao động giữa các chuỗi. Giá trị gần một giúp bạn yên tâm hơn, còn cao hơn 1,01 đáng kể thì cần điều tra. Ở đây 1,005 khá ổn nhưng con số ấy chưa đủ để xác nhận mô hình mô tả đúng người dùng."),
+    p("Did the walkers explore the same region? The r_hat column compares variation between chains with variation within them and gives 1.005 here. For a final report aim for r_hat below 1.01 and at least 100 effective draws per chain, or 400 from four chains. The 383 in ess_bulk gives us a useful rehearsal but falls short of that target.",
+      "Vậy hai người đi bộ đã khám phá cùng một vùng chưa? Cột r_hat so dao động giữa các chuỗi với dao động trong từng chuỗi, ở đây cho 1,005. Với báo cáo cuối, bạn nhắm r_hat dưới 1,01 và ít nhất 100 mẫu hiệu dụng mỗi chuỗi, tức 400 mẫu với bốn chuỗi. Con số 383 ở cột ess_bulk đủ để tập đọc bảng, nhưng còn thiếu so với mục tiêu ấy."),
     p("The last two columns estimate simulation error in the mean and standard deviation. Rounding to three places hides small errors, so a printed zero deserves a closer look if you need more precision. Uncertainty in the rate itself is still visible in sd.",
       "Hai cột cuối ước lượng sai số mô phỏng của trung bình và độ lệch chuẩn. Làm tròn ba chữ số che đi sai số nhỏ, nên nếu cần độ chính xác cao hơn bạn phải xem kỹ số không được in ra. Độ bất định của chính tỷ lệ vẫn thể hiện ở sd."),
     loi("A reviewer sees a thousand draws and treats them as a thousand independent users. That makes the evidence look stronger every time you run the sampler longer. The people in the file determine the information available, while the sampler helps you calculate what that information implies.",
@@ -106,6 +104,7 @@ print(int(trace.sample_stats["diverging"].values.sum()))`,
   ],
   tiep: link('statistics-data-science', 'stats-ds-7-3-phan-cap', "7.3 — Hierarchical models: partial pooling for many small groups", "7.3 — Mô hình phân cấp: gộp một phần cho nhiều nhóm nhỏ"),
   lien: [
+    ["<a href=\"https://mc-stan.org/learn-stan/diagnostics-warnings.html\">Reading diagnostics</a>", "<a href=\"https://mc-stan.org/learn-stan/diagnostics-warnings.html\">Đọc bảng chẩn đoán</a>"],
     link("math-for-ml", "math-ml-8-3-bayes", "Bayes’ theorem", "Định lý Bayes"),
     link("python", "py-10-2-pandas-doc-du-lieu", "Loading and exploring data with pandas", "Đọc và khám phá dữ liệu với pandas")
   ],

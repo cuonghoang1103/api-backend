@@ -71,10 +71,10 @@ semesters risky_work\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20
       "Yêu cầu cả hai lựa chọn đều có thể xảy ra trong mỗi nhóm nền liên quan gọi là <strong>tính dương</strong> (positivity). Nếu mọi khách nhiều kinh nghiệm làm việc rủi ro đều tham dự, phép so bị thiếu ở nhóm ấy sẽ phụ thuộc vào ngoại suy. Hồi quy vẫn có thể cho một con số khi đó, vì vậy bạn cần xem số đếm trước."),
     h("Checking the drawing with DAGitty",
       "Kiểm tra hình vẽ bằng DAGitty"),
-    p("DAGitty lets you enter a graph, choose an exposure and outcome and inspect adjustment sets implied by the arrows. For this example draw the five arrows above, mark training as the exposure and errors as the outcome, then look for the set containing experience and risky work. These interface steps are for reading only and were not run here.",
-      "DAGitty cho phép nhập đồ thị, chọn can thiệp và kết quả rồi xem các tập điều chỉnh suy ra từ mũi tên. Với ví dụ này, bạn vẽ năm mũi tên như trên, đánh dấu hướng dẫn là can thiệp và lỗi là kết quả rồi tìm tập gồm kinh nghiệm cùng công việc rủi ro. Các bước giao diện này chỉ để đọc hiểu, chưa chạy ở đây."),
-    p("Add review as a consequence of both training and errors and consider what happens if you restrict the data to reviewed cases. Discuss the timing with the instructor before deciding whether the hypothetical arrows describe the real process. A diagram can reveal the consequences of an assumption but cannot verify the assumption for you.",
-      "Bạn thêm việc xem lại làm hậu quả của cả hướng dẫn lẫn lỗi rồi cân nhắc điều xảy ra khi giới hạn dữ liệu vào hồ sơ đã xem. Hãy trao đổi với người hướng dẫn về thời điểm trước khi quyết định các mũi tên giả định có mô tả đúng quá trình thật không. Sơ đồ cho thấy hệ quả của giả định nhưng không tự xác minh được giả định ấy.")
+    p("Timing alone cannot tell you what to adjust for. A cautious visitor might both register and ask for help, while difficult equipment might prompt questions and cause mistakes. Restricting the comparison to people who asked for help connects two unmeasured causes through a collider, creating M-bias. Even a variable that predicts attendance alone can widen the interval.",
+      "Được ghi trước can thiệp vẫn chưa đủ, bạn cần xem biến ấy làm gì trên sơ đồ. Chẳng hạn, tính cẩn thận khiến khách hay đăng ký và hay hỏi trợ giúp, còn máy khó dùng cũng khiến khách hỏi trợ giúp và mắc lỗi. Nếu chỉ so những người đã hỏi, bạn vô tình nối hai nguyên nhân chưa đo qua biến va chạm, tạo thiên lệch hình chữ M (M-bias). Một biến chỉ dự báo tham dự mà không ảnh hưởng điểm lỗi cũng có thể làm khoảng ước lượng rộng thêm."),
+    p("To try DAGitty, enter LabFlow’s five arrows and choose training as the exposure and errors as the outcome. The version 2.0 guide points to Adjustment (total effect) under Causal effect identification, where you can look for experience and risk. These steps are for reading only and were not tested here, so consult the original DAGitty guide for the current interface.",
+      "Muốn thử trên DAGitty, bạn nhập năm mũi tên của LabFlow rồi chọn hướng dẫn làm can thiệp và lỗi làm kết quả. Tài liệu bản 2.0 chỉ tới mục Adjustment (total effect) trong Causal effect identification, nơi bạn có thể tìm tập gồm kinh nghiệm và rủi ro. Đây là phần đọc hiểu, chưa chạy, nên khi thực hành hãy mở hướng dẫn gốc trên DAGitty để đối chiếu giao diện hiện tại.")
   ],
   may: true,
   phut: 30,
@@ -111,6 +111,7 @@ trained + semesters + risky_work -1.005 [-1.124, -0.887]`, 'python'),
   ],
   tiep: link('statistics-data-science', 'stats-ds-9-3-matching', "9.3 — Matching and propensity scores", "9.3 — Ghép cặp và điểm xu hướng (propensity score)"),
   lien: [
+    ["<a href=\"https://www.dagitty.net/\">DAGitty</a>", "<a href=\"https://www.dagitty.net/\">DAGitty</a>"],
     link("machine-learning", "ml-2-3-tuong-quan", "Correlation and causation", "Tương quan và nhân quả"),
     link("machine-learning", "ml-7-1-logistic-regression", "Logistic regression", "Hồi quy logistic")
   ],

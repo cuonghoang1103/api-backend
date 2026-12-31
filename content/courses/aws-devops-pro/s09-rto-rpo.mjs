@@ -1,0 +1,101 @@
+import { bai, h, p, loi, soDo, mau, chay, link } from "./_chung.mjs";
+
+export default bai({
+  lead: ["At 02:00, LabFlow stops accepting bookings. The database has a standby in another availability zone, but the entire region is unreachable. The duty manager asks how many bookings could be missing and when customers can book again. You’ll turn those questions into measurable targets, compare four recovery plans and time a rehearsal from the customer’s perspective.", "Lúc 02:00, LabFlow ngừng nhận đặt chỗ. Cơ sở dữ liệu có bản dự phòng ở vùng khả dụng khác nhưng cả vùng AWS đều không truy cập được. Trưởng ca hỏi có thể thiếu bao nhiêu lượt đặt và khi nào khách đặt lại được. Bạn sẽ chuyển hai câu hỏi thành mục tiêu đo được, so bốn kế hoạch và bấm giờ diễn tập từ góc nhìn khách hàng."],
+  noiDung: [
+    h("Two clocks at the same incident", "Hai đồng hồ trong một sự cố"),
+    p("When the manager asks how much data LabFlow can afford to lose, the answer is usually a length of time. If the business can reconstruct five minutes of bookings but no more, that limit is its recovery point objective (RPO). The recovery time objective (RTO) answers the other question, how long customers can go without service. The team sets both before the drill and measures the actual gaps afterward.",
+      "Khi trưởng ca hỏi LabFlow chịu mất được bao nhiêu dữ liệu, câu trả lời thường tính bằng thời gian. Nếu đội nghiệp vụ có thể dựng lại năm phút đặt chỗ nhưng không thể hơn, giới hạn đó là mục tiêu điểm khôi phục (recovery point objective, RPO). Mục tiêu thời gian khôi phục (RTO) trả lời câu hỏi còn lại, khách chịu chờ dịch vụ trở lại bao lâu. Đội chốt cả hai trước khi diễn tập rồi đo khoảng thực tế sau đó."),
+    soDo(`R[01:56 Last verified booking] --> F[02:00 Service stops]
+  F --> D[02:04 Database ready]
+  D --> A[02:13 Booking succeeds]`,
+      `R[01:56 Lượt đặt cuối đã xác minh] --> F[02:00 Ngừng phục vụ]
+  F --> D[02:04 Cơ sở dữ liệu sẵn sàng]
+  D --> A[02:13 Đặt chỗ thành công]`),
+    p("Count backward from 02:00 to the last verified booking at 01:56 and you get four minutes. At twelve bookings a minute, roughly forty-eight fall in that gap if traffic is steady. To find out who actually needs help, compare confirmation records with the restored database. Then count forward from 02:00 to the first successful booking at 02:13 to measure the thirteen-minute outage.",
+      "Từ 02:00 đếm ngược tới lượt đặt cuối đã xác minh lúc 01:56, bạn được bốn phút. Nếu khách đặt đều mười hai lượt mỗi phút thì khoảng bốn mươi tám lượt nằm trong khoảng ấy. Muốn biết ai thật sự cần hỗ trợ, đội đối chiếu xác nhận với cơ sở dữ liệu đã phục hồi. Sau đó bạn đếm xuôi từ 02:00 tới lượt đặt thành công lúc 02:13 để đo mười ba phút gián đoạn."),
+    loi("The operator stops the clock when the database accepts a connection, assuming the application is ready. The booking service still points at the old writer and customers wait another nine minutes. Define a successful customer action before the drill starts.",
+      "Người trực dừng đồng hồ khi cơ sở dữ liệu nhận kết nối vì nghĩ ứng dụng đã sẵn sàng. Dịch vụ đặt chỗ vẫn trỏ tới máy ghi cũ nên khách chờ thêm chín phút. Đội định nghĩa thao tác khách hàng thành công trước khi diễn tập."),
+    h("What stays running elsewhere?", "Ở nơi khác còn gì đang chạy?"),
+    p("Imagine a restaurant with two kitchens in one city. When one kitchen closes, the other can take orders, much as Multi-AZ gives LabFlow high availability (HA) across zones in one region. If the entire city closes, the owner needs another location. That is the problem disaster recovery (DR) addresses for a regional outage.",
+      "Bạn hình dung quán ăn có hai bếp trong một thành phố. Một bếp đóng thì bếp kia nhận đơn, giống như Multi-AZ giúp LabFlow duy trì tính sẵn sàng cao (HA) qua nhiều vùng khả dụng trong một vùng AWS. Nếu cả thành phố đóng cửa, chủ quán cần một cơ sở ở nơi khác. Đó là bài toán khôi phục thảm hoạ (DR) khi cả vùng gặp sự cố."),
+    p("Before setting up a second region, estimate storage, replication, network and compute costs. For a drill, set a cleanup time and remove temporary stacks, restored databases and unused replicas after validation. Keep protected recovery points according to policy. The exercise below uses local numbers only.",
+      "Trước khi dựng vùng thứ hai, đội ước tính phí lưu trữ, sao chép, mạng và tính toán. Khi diễn tập, đội hẹn giờ dọn stack tạm, cơ sở dữ liệu phục hồi và bản sao thừa sau khi xác minh. Các điểm khôi phục được bảo vệ giữ theo chính sách. Bài tập dưới đây chỉ dùng số liệu cục bộ."),
+    p("With backup and restore, the restaurant keeps its recipes and books somewhere safe. LabFlow copies recovery points and infrastructure definitions to another region. When the primary fails, the team rebuilds the network and compute layer, restores data and checks the application. AWS puts this approach in the range of hours for RPO and up to 24 hours for RTO, which may suit a report that can wait.",
+      "Với sao lưu và khôi phục (backup and restore), quán giữ công thức và sổ sách ở nơi an toàn. LabFlow chép điểm khôi phục và bản mô tả hạ tầng sang vùng khác. Khi vùng chính hỏng, đội dựng lại mạng và máy, phục hồi dữ liệu rồi kiểm ứng dụng. AWS xếp cách này vào mức RPO hàng giờ và RTO tới 24 giờ, có thể dùng cho báo cáo chờ được lâu."),
+    p("With pilot light, the kitchen has stock simmering but the dining room is closed. LabFlow keeps the data layer ready through a replica and stores the release package nearby. The team still has to start the application before it can take orders, which is why AWS describes RPO in minutes and RTO in tens of minutes.",
+      "Với pilot light, bếp đã ninh nước dùng nhưng phòng ăn chưa mở. LabFlow giữ sẵn lớp dữ liệu qua một bản sao và để gói phát hành gần đó. Đội còn phải bật ứng dụng mới nhận được đơn, nên AWS mô tả RPO ở mức vài phút và RTO hàng chục phút."),
+    p("What if the old booking server cannot easily be rebuilt from a package? AWS Elastic Disaster Recovery (DRS) can continuously replicate disk blocks so the team can launch recovery machines from the copied data. That gives an older system a pilot light option without first rewriting the application.",
+      "Nếu máy đặt chỗ cũ khó dựng lại từ gói thì sao? AWS Elastic Disaster Recovery (DRS) có thể sao chép liên tục từng khối đĩa để đội bật máy phục hồi từ dữ liệu đã chép. Hệ thống cũ nhờ vậy có thể dùng pilot light mà chưa cần viết lại ứng dụng."),
+    p("Warm standby keeps a smaller restaurant open. If LabFlow runs two application instances in the backup region while the primary uses twenty, the team can test bookings continuously. That readiness can bring RTO down to minutes and RPO to seconds, provided the data layer keeps up. The drill needs to show whether those two instances can handle the first surge while more start.",
+      "Warm standby giữ một quán nhỏ hoạt động. Nếu LabFlow chạy hai máy ứng dụng ở vùng dự phòng trong khi vùng chính dùng hai mươi máy, đội có thể thử đặt chỗ liên tục. Nhờ sẵn sàng như vậy, RTO có thể xuống vài phút và RPO còn vài giây nếu lớp dữ liệu theo kịp. Buổi diễn tập phải cho thấy hai máy ấy chịu được đợt khách đầu tiên trong lúc chờ thêm máy hay không."),
+    p("With multi-site active/active, both locations serve real customers every day. AWS describes an RPO near zero and an RTO that can reach zero, but the surviving region still has to handle the displaced traffic. If two locations can sell the same last seat, the team also needs a way to coordinate writes before confirming either sale.",
+      "Với đa vùng chạy song song (multi-site active/active), cả hai nơi phục vụ khách thật mỗi ngày. AWS mô tả RPO gần bằng không và RTO có thể bằng không, nhưng vùng còn sống vẫn phải gánh lượng khách chuyển sang. Nếu hai nơi có thể bán cùng ghế cuối, đội còn cần phối hợp ghi trước khi xác nhận bán."),
+    h("Choose using evidence", "Chọn theo kết quả đo"),
+    p("For an end-of-day report with eight hours to recover and four hours of acceptable data loss, start with backup and restore. A nightly backup alone could miss the data target. Check the age of the latest usable copy at the destination, including the time it spent waiting for transfer.",
+      "Với báo cáo cuối ngày có tám giờ phục hồi và chấp nhận mất bốn giờ dữ liệu, đội bắt đầu từ sao lưu và khôi phục. Chỉ sao lưu mỗi đêm có thể trượt mục tiêu dữ liệu. Bạn kiểm tuổi bản sao dùng được mới nhất ở đích, tính cả lúc chờ chuyển."),
+    p("For tickets, the team needs to reopen within fifteen minutes and lose less than five minutes of data. Pilot light saves on idle application capacity, but fifteen minutes is near the fast end of that approach. If the drill exceeds fifteen minutes, move to warm standby. A three-minute target with continuous booking checks gives the team reason to start there immediately.",
+      "Với bán vé, đội cần mở lại trong mười lăm phút và mất dưới năm phút dữ liệu. Pilot light tiết kiệm tiền máy lúc nhàn rỗi, nhưng mười lăm phút đã sát giới hạn dưới của cách này. Nếu diễn tập vượt mười lăm phút, đội chuyển sang warm standby. Khi mục tiêu chỉ ba phút và cần kiểm đặt chỗ liên tục, đội có lý do để bắt đầu ngay từ warm standby."),
+    mau("json", `{"service":"booking",
+ "targetMinutes":{"outage":15,"dataGap":5},
+ "drillMinutes":{"detect":2,"promote":3,"start":5,"route":2,"verify":1},
+ "lastVerifiedMinutesBeforeFailure":4}`),
+    p("The first line identifies bookings, then targetMinutes sets the two limits. Under drillMinutes, detection takes two minutes, promotion takes three and application startup takes five. Routing and verification add another two and one respectively. The last field places the verified data point four minutes before failure. If two steps overlap, compare timestamps rather than adding both durations.",
+      "Dòng đầu xác định dịch vụ đặt chỗ, rồi targetMinutes đặt hai giới hạn. Trong drillMinutes, phát hiện mất hai phút, nâng bản sao thành máy ghi mất ba phút và khởi động ứng dụng mất năm phút. Chuyển tuyến thêm hai phút, xác minh thêm một phút. Trường cuối đặt mốc dữ liệu đã kiểm trước sự cố bốn phút. Nếu hai bước chạy chồng nhau, bạn so mốc giờ thay vì cộng cả hai thời lượng."),
+    p("What if the runbook and login portal live in the region that just failed? LabFlow keeps the instructions accessible elsewhere and rehearses the alternate sign-in path from lesson 8.3. The operator confirms the outage, prevents conflicting writes, promotes the replica and starts the application. Only after checking the new writer does the team redirect traffic and test a booking.",
+      "Nếu sổ tay và cổng đăng nhập đều nằm ở vùng vừa hỏng thì sao? LabFlow giữ hướng dẫn ở nơi khác và tập đường đăng nhập dự phòng từ bài 8.3. Người trực xác nhận sự cố, ngăn ghi xung đột, nâng bản sao rồi bật ứng dụng. Chỉ sau khi kiểm máy ghi mới, đội mới chuyển lưu lượng và thử đặt chỗ."),
+    p("For a managed version of that runbook, Amazon Application Recovery Controller (ARC) Region switch can execute the plan step by step and evaluate it periodically. Its data plane runs in each region, so the team can start recovery without depending on the failed region to run the plan.",
+      "Nếu muốn dịch vụ quản lý sổ tay này, Region switch của Amazon Application Recovery Controller (ARC) có thể chạy từng bước và đánh giá kế hoạch định kỳ. Mặt phẳng dữ liệu chạy ở từng vùng, nên đội có thể bắt đầu phục hồi mà không phải nhờ vùng đang hỏng thực thi kế hoạch."),
+    h("Run the failure twice", "Diễn tập hai lần"),
+    p("In the first rehearsal, give the operator a healthy recovery region and an intact copy. Record who declared the incident and when the first failed booking occurred. If the alert arrived two minutes after that booking, start the clock at the failed request. Otherwise the report hides the time spent waiting for detection.",
+      "Lần đầu, đội cho người trực vùng khôi phục đang khoẻ và bản sao nguyên vẹn. Bạn ghi ai tuyên bố sự cố và lượt đặt đầu tiên lỗi lúc nào. Nếu cảnh báo đến sau hai phút, đồng hồ vẫn bắt đầu từ yêu cầu lỗi. Nếu tính muộn hơn, báo cáo che mất thời gian chờ phát hiện."),
+    p("In the second rehearsal, assume the primary region still works but a developer deleted a table at 01:58. The newest copy may contain the deletion. Choose a point before the error and restore it in isolation. Compare the recovered rows with confirmed bookings and decide how to replay valid changes made after that point.",
+      "Lần hai, giả sử vùng chính vẫn chạy nhưng lập trình viên xoá bảng lúc 01:58. Bản sao mới nhất có thể đã chứa lệnh xoá. Đội chọn mốc trước lỗi rồi phục hồi ở nơi cách ly. Bạn so hàng dữ liệu với lượt đặt đã xác nhận và quyết định cách áp lại thay đổi hợp lệ sau mốc ấy."),
+    p("Ask someone outside the recovery team to read the instructions. If they cannot find the destination account or tell which replica is safe to promote, the runbook needs more detail. Record the missing information before repeating the exercise.",
+      "Đội nhờ một người ngoài nhóm phục hồi đọc hướng dẫn. Nếu họ không tìm được tài khoản đích hoặc không biết bản sao nào đủ an toàn để nâng cấp, sổ tay cần thêm chi tiết. Bạn ghi thông tin thiếu trước khi diễn tập lại."),
+    p("A regional outage and a mistaken deletion can produce very different data gaps. Keep both timelines so the next operator knows whether to promote the latest replica or search for an earlier recovery point. Using the wrong procedure can bring the application back with the same missing table.",
+      "Sự cố cả vùng và lỗi xoá nhầm có thể tạo khoảng mất dữ liệu rất khác nhau. Đội giữ cả hai dòng thời gian để người trực sau biết nên nâng bản sao mới nhất hay tìm điểm phục hồi cũ hơn. Chọn sai quy trình có thể đưa ứng dụng trở lại mà vẫn thiếu nguyên bảng."),
+    p("For the booking service, track the oldest unprocessed order as well as the newest recovered one. A recent record might have arrived while older work was still queued. Include that queue in the validation procedure so the team can detect gaps inside the recovered interval.",
+      "Với dịch vụ đặt chỗ, đội theo dõi cả đơn lâu nhất chưa xử lý và đơn mới nhất đã phục hồi. Bản ghi mới có thể đã tới khi việc cũ còn nằm trong hàng đợi. Bạn đưa hàng đợi vào quy trình xác minh để phát hiện khoảng trống bên trong phần dữ liệu đã phục hồi."),
+  ],
+  may: true, phut: 30,
+  viec: [
+    ["Choose a strategy and two AWS services for an internal portal with four hours of downtime and one hour of data loss, a ticket service with the targets above and a payment system requiring recovery in under a minute with no lost transactions.", "Chọn chiến lược và hai dịch vụ AWS cho cổng nội bộ chịu ngừng bốn giờ và mất một giờ dữ liệu, dịch vụ vé theo mục tiêu trên và hệ thống thanh toán cần trở lại dưới một phút mà không mất giao dịch."],
+    ["Run the timing model and explain which target fails when routing takes six minutes. Add one test for accidental deletion and one for a missing encryption key.", "Chạy mô hình thời gian, giải thích mục tiêu nào trượt khi chuyển tuyến mất sáu phút. Thêm phép thử xoá nhầm và thiếu khoá mã hoá."],
+  ],
+  giai: [
+    chay(`for (const route of [2, 6]) {
+  const outage = 2 + 3 + 5 + route + 1;
+  const gap = 4;
+  console.log("outage", outage, outage <= 15, "data", gap, gap < 5);
+}`, `outage 13 true data 4 true
+outage 17 false data 4 true`),
+    p("For the portal, try AWS Backup and CloudFormation with a copy schedule proven to fit the data target. For tickets, test a replica and an ECS service that can start in time. The slower routing case misses the time target even though the recovered data is identical.",
+      "Với cổng nội bộ, đội thử AWS Backup và CloudFormation cùng lịch sao chép đã chứng minh đạt mục tiêu dữ liệu. Với vé, đội thử bản sao và dịch vụ ECS khởi động kịp. Trường hợp chuyển tuyến chậm trượt mục tiêu thời gian dù dữ liệu phục hồi giống nhau."),
+    p("For payments, start with active/active and test the entire path, including the external provider. DNS alone can miss the one-minute target because clients may keep an old answer for ninety seconds including detection, as lesson 9.3 illustrates. Arrange client retries to the other region or use an entry point such as Global Accelerator that can redirect traffic without waiting for DNS caches to expire.",
+      "Với thanh toán, đội bắt đầu từ chạy song song rồi thử cả đường giao dịch, kể cả nhà cung cấp ngoài. Chỉ dùng DNS có thể trượt mục tiêu một phút vì thời gian phát hiện cộng thời gian giữ câu trả lời cũ có thể lên tới chín mươi giây như ví dụ bài 9.3. Đội cho máy khách thử lại ở vùng kia hoặc dùng lối vào như Global Accelerator để chuyển lưu lượng mà không phải chờ bộ đệm DNS hết hạn."),
+    p("For the data layer, DynamoDB multi-Region strong consistency (MRSC) is worth testing for acknowledged writes. It requires exactly three regions and does not support TransactWriteItems. If a payment depends on a transaction across several items, that restriction changes the design. Use a stable payment identifier so a retry cannot charge the same customer twice.",
+      "Ở tầng dữ liệu, đội có thể thử DynamoDB nhất quán mạnh đa vùng (MRSC) cho lệnh ghi đã xác nhận. Chế độ này cần đúng ba vùng và không hỗ trợ TransactWriteItems. Nếu thanh toán phụ thuộc giao dịch qua nhiều mục, giới hạn ấy buộc đội đổi thiết kế. Đội dùng mã thanh toán ổn định để thử lại không tính tiền khách hai lần."),
+  ],
+  tuKiem: [
+    [["Does Multi-AZ cover a regional outage?", "Multi-AZ bao phủ sự cố cả vùng không?"],
+      ["The zones share a region. A regional recovery plan needs an independent destination.", "Các vùng khả dụng cùng thuộc một vùng AWS. Kế hoạch phục hồi cả vùng cần đích độc lập."]],
+    [["How does warm standby differ from pilot light?", "Warm standby khác pilot light thế nào?"],
+      ["The smaller application is already running in warm standby. Pilot light requires an application startup step.", "Ứng dụng thu nhỏ đã chạy trong warm standby. Pilot light cần bước bật ứng dụng."]],
+    [["Does replication protect against deletion?", "Sao chép có bảo vệ khi xoá nhầm không?"],
+      ["A valid deletion can propagate to replicas. Restore an independent point from before the mistake.", "Lệnh xoá hợp lệ có thể lan tới bản sao. Đội phục hồi điểm độc lập trước lúc xoá."]],
+    [["Why test key availability?", "Vì sao thử khả năng dùng khoá?"],
+      ["An encrypted backup can be intact and unreadable. The recovery role needs a usable key in the recovery context.", "Bản sao mã hoá có thể nguyên vẹn mà không đọc được. Vai trò phục hồi cần khoá dùng được trong môi trường khôi phục."]],
+  ],
+  phongVan: [
+    [["How would you justify a more expensive standby?", "Em giải thích việc tăng chi phí dự phòng thế nào?"],
+      ["“I’d show the last drill timeline. If starting the application takes longer than the business can wait, I’d price a small running service and measure the improvement under load.”", "“Em đưa dòng thời gian lần diễn tập trước. Nếu bật ứng dụng lâu hơn mức nghiệp vụ chịu được, em tính phí bản nhỏ chạy sẵn rồi đo cải thiện khi có tải.”"]],
+    [["What would you tell the manager at 02:00?", "Em báo gì cho trưởng ca lúc 02:00?"],
+      ["“I’d give the latest verified recovery point and explain which checks are still running. I’d update the estimate after the first booking succeeds and reconcile missing confirmations with support.”", "“Em báo mốc phục hồi mới nhất đã kiểm và bước nào còn đang chạy. Em cập nhật sau lượt đặt thành công đầu tiên rồi đối chiếu xác nhận thiếu với đội hỗ trợ.”"]],
+  ],
+  tiep: link("aws-devops-pro", "adp-9-2-aws-backup", "Test whether a backup can actually be restored.", "Thử xem bản sao có thật sự khôi phục được không."),
+  lien: [
+    link("cloud-architecture", "cloudarch-7-1-rpo-rto", "Cloud Architecture · Recovery targets", "Cloud Architecture · Mục tiêu khôi phục"),
+    link("van-hanh-he-thong-lon", "vhl-6-4-dien-tap-dr", "Large systems · Timed recovery drills", "Vận hành hệ thống lớn · Diễn tập có bấm giờ"),
+  ],
+});

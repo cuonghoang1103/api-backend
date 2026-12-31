@@ -42,7 +42,7 @@ admin=postgres
 <p>Keep the pool's minimum small enough for quiet periods. Set a deadline for waiting to borrow a connection. Record the number waiting, the time to borrow and the duration of each loan. If borrowers hold sessions while waiting for an email service, adding sessions may simply let more people wait for email.</p>
 <h3>Bring the limit down to a count you can see</h3>
 <p>The lab sets max_connections to twelve and reserves three for superusers. An ordinary role called app can read a small table. The test uses pgbench with one thread and a single transaction per client. The short sleep keeps the sessions overlapping. No benchmark score is needed.</p>
-<p>Save the script as <code>ket-noi.sh</code> and run the Docker command from its directory. I ran the same file on PostgreSQL 14.19. The temporary cluster listens only on a private Unix socket and is removed on exit.</p>
+<p>Save the script as <code>ket-noi.sh</code> and run the Docker command from its directory. I ran the same file on PostgreSQL 14.19 and, with this Docker command, on 17.12. The temporary cluster listens only on a private Unix socket and is removed on exit.</p>
 <!-- lab -->
 <p>One, six and nine clients connect. The tenth is rejected while an administrative connection still succeeds. The last line proves the test can still reach the database with the administrative role. It does not measure how quickly the database could process nine real bookings.</p>
 <p>The script checks for a connection-limit error instead of counting any command failure as success. Different releases can phrase the message differently. The test runs each group separately, so the nine clients are gone before the next trial starts.</p>
@@ -101,7 +101,7 @@ admin=postgres
 <p>Đặt mức tối thiểu đủ nhỏ cho lúc vắng. Giới hạn thời gian đợi mượn kết nối. Ghi số người đang đợi, thời gian mượn được và thời gian giữ mỗi phiên. Nếu bên mượn giữ phiên trong lúc đợi gửi thư, thêm kết nối có khi chỉ giúp thêm người đứng chờ thư.</p>
 <h3>Hạ trần xuống mức đếm được</h3>
 <p>Lab đặt max_connections bằng mười hai và dành ba chỗ cho tài khoản quản trị cao nhất. Vai thường tên app được đọc một bảng nhỏ. Pgbench dùng một luồng, mỗi khách một giao dịch. Lệnh đợi ngắn giúp các phiên chồng lên nhau. Ta chỉ cần biết có nối được không.</p>
-<p>Lưu mã vào tệp <code>ket-noi.sh</code>. Đứng trong thư mục chứa tệp, chạy lệnh Docker dưới đây. Mình chạy cùng tệp bằng PostgreSQL 14.19. Cụm tạm chỉ nghe qua Unix socket riêng và được dọn khi thoát.</p>
+<p>Lưu mã vào tệp <code>ket-noi.sh</code>. Đứng trong thư mục chứa tệp, chạy lệnh Docker dưới đây. Mình chạy cùng tệp bằng PostgreSQL 14.19 và bằng đúng lệnh Docker này với bản 17.12. Cụm tạm chỉ nghe qua Unix socket riêng và được dọn khi thoát.</p>
 <!-- lab -->
 <p>Một, sáu và chín khách kết nối được. Khách thứ mười bị từ chối trong khi tài khoản quản trị vẫn vào được. Dòng cuối chứng minh còn đường quản trị. Từ đây chưa thể biết máy xử lý chín lượt đặt thật nhanh tới đâu.</p>
 <p>Mã kiểm đúng lỗi giới hạn kết nối thay vì coi mọi lỗi chạy lệnh là đạt. Các phiên bản có thể diễn đạt lỗi khác nhau. Mỗi nhóm chạy riêng nên chín khách đã rời đi trước lần thử kế tiếp.</p>

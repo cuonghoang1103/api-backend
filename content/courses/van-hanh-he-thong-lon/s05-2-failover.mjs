@@ -37,7 +37,7 @@ old history ends      new timeline accepts writes
 <p>The promotion tool reports only one part of this interval. In a rehearsal, write down the first failed request and the first successful end-to-end operation. Include the time taken by the slowest pool to stop using the old address. The time when an operator presses a button is rarely the beginning of the customer's wait.</p>
 <h3>Try a controlled failure</h3>
 <p>The script makes two clusters and waits for the standby to apply the initial booking. It stops the primary cleanly, promotes the standby and writes a row with ID two. To reproduce split-brain it then deliberately starts the old primary again and writes a different value under the same ID. Do this only in the disposable lab.</p>
-<p>Save the script as <code>failover.sh</code> and run the Docker command from its directory. I ran the same file on PostgreSQL 14.19. The temporary cluster listens only on a private Unix socket and is removed on exit.</p>
+<p>Save the script as <code>failover.sh</code> and run the Docker command from its directory. I ran the same file on PostgreSQL 14.19 and, with this Docker command, on 17.12. The temporary cluster listens only on a private Unix socket and is removed on exit.</p>
 <!-- lab -->
 <p>The measured interval starts after the old primary stops. It ends after the new write, and the clock has whole-second resolution. Zero means both clock readings fell within the same second. It says nothing about an instantaneous recovery. The value varies with startup time and the position of the second boundary.</p>
 <p>Both servers accepted ID two. The old one says old and the new one says new. The final step stops the old process and checks that its port no longer responds. This is a demonstration of stopping access at that moment. A production fence has to remain effective even after a restart.</p>
@@ -97,7 +97,7 @@ lịch sử cũ dừng        nhánh mới nhận ghi
 <p>Công cụ thăng cấp chỉ báo một phần. Khi diễn tập, ghi lúc yêu cầu đầu tiên lỗi và lúc thao tác trọn vẹn đầu tiên thành công. Tính cả thời gian nhóm kết nối chậm nhất thôi dùng địa chỉ cũ. Lúc người trực bấm nút thường muộn hơn lúc khách bắt đầu đợi.</p>
 <h3>Thử chuyển trong phòng lab</h3>
 <p>Mã dựng hai cụm, đợi bản sao áp dụng lượt đặt đầu. Nó dừng máy chính bình thường, thăng cấp bản sao rồi ghi dòng mã hai. Để thấy não chia đôi, mã cố ý bật máy chính cũ và ghi giá trị khác với cùng mã. Chỉ làm vậy trên cụm tạm này.</p>
-<p>Lưu mã vào tệp <code>failover.sh</code>. Đứng trong thư mục chứa tệp, chạy lệnh Docker dưới đây. Mình chạy cùng tệp bằng PostgreSQL 14.19. Cụm tạm chỉ nghe qua Unix socket riêng và được dọn khi thoát.</p>
+<p>Lưu mã vào tệp <code>failover.sh</code>. Đứng trong thư mục chứa tệp, chạy lệnh Docker dưới đây. Mình chạy cùng tệp bằng PostgreSQL 14.19 và bằng đúng lệnh Docker này với bản 17.12. Cụm tạm chỉ nghe qua Unix socket riêng và được dọn khi thoát.</p>
 <!-- lab -->
 <p>Khoảng đo bắt đầu sau khi máy chính cũ dừng và kết thúc sau lệnh ghi mới. Đồng hồ chỉ đếm giây nguyên. Số không nghĩa là hai lần xem giờ rơi trong cùng một giây. Kết quả thay đổi theo thời gian máy chạy và lúc đồng hồ chuyển giây.</p>
 <p>Cả hai máy đã nhận mã hai. Máy cũ ghi old, máy mới ghi new. Bước cuối dừng máy cũ và kiểm cổng không còn trả lời. Phép thử chỉ chứng minh đã chặn được tại thời điểm ấy. Rào chắn thật cần tiếp tục có hiệu lực sau lần bật máy.</p>

@@ -18,7 +18,8 @@ sql() { psql -XqAt -v ON_ERROR_STOP=1 -c "$1"; }
 start() {
   pg_ctl -D "$root/$1" -l "$root/$1.log" -w -t 8 start >/dev/null
 }
-initdb -D "$root/main" -U postgres -A trust --no-locale >/dev/null
+initdb -D "$root/main" -U postgres -A trust --no-locale >"$root/initdb.log" 2>&1 ||
+  { cat "$root/initdb.log"; exit 1; }
 cat >>"$root/main/postgresql.conf" <<EOF
 listen_addresses = ''
 unix_socket_directories = '$root'

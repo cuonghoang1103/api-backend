@@ -38,7 +38,7 @@ drill ms=152
 <h3>Run a small drill</h3>
 <p>The script creates a table with three bookings in a disposable PostgreSQL cluster. It takes a compressed dump and makes a damaged copy containing only the first 24 bytes. The restore tool must reject that copy. The original dump is left intact.</p>
 <p>The timed part begins when the script creates a separate database for the good copy. It restores with an instruction to stop on error, checks the row count and highest ID, inserts a test booking, reads its room and rolls back. It checks the original count again before stopping the clock.</p>
-<p>Save the script as <code>dien-tap-dr.sh</code> and run the Docker command from its directory. I ran the same file on PostgreSQL 14.19. The temporary cluster listens only on a private Unix socket and is removed on exit.</p>
+<p>Save the script as <code>dien-tap-dr.sh</code> and run the Docker command from its directory. I ran the same file on PostgreSQL 14.19 and, with this Docker command, on 17.12. The temporary cluster listens only on a private Unix socket and is removed on exit.</p>
 <!-- lab -->
 <p>The damaged copy was rejected. The good copy returned three rows with highest ID three. The test booking was readable inside the transaction and disappeared after rollback. The elapsed time was 152 milliseconds in this run. It varies with the machine, version and filesystem.</p>
 <p>The timer excludes taking the backup and trying the damaged copy. It includes database creation, restoration and the checks for the good copy. The test uses SQL directly. It cannot establish that the application can sign in, connect with its normal permissions or send a confirmation. Add those checks to a service drill.</p>
@@ -97,7 +97,7 @@ drill ms=152
 <h3>Chạy một buổi diễn tập nhỏ</h3>
 <p>Mã dựng bảng có ba lượt đặt trên cụm PostgreSQL tạm. Nó tạo bản sao lưu nén và chép riêng 24 byte đầu thành tệp hỏng. Công cụ phục hồi phải từ chối tệp ấy. Bản gốc vẫn nguyên.</p>
 <p>Phần bấm giờ bắt đầu khi tạo cơ sở dữ liệu riêng cho bản tốt. Mã phục hồi với yêu cầu dừng khi lỗi, kiểm số dòng và mã lớn nhất, chèn lượt đặt thử, đọc tên phòng rồi huỷ giao dịch. Nó kiểm lại số dòng ban đầu trước khi dừng đồng hồ.</p>
-<p>Lưu mã vào tệp <code>dien-tap-dr.sh</code>. Đứng trong thư mục chứa tệp, chạy lệnh Docker dưới đây. Mình chạy cùng tệp bằng PostgreSQL 14.19. Cụm tạm chỉ nghe qua Unix socket riêng và được dọn khi thoát.</p>
+<p>Lưu mã vào tệp <code>dien-tap-dr.sh</code>. Đứng trong thư mục chứa tệp, chạy lệnh Docker dưới đây. Mình chạy cùng tệp bằng PostgreSQL 14.19 và bằng đúng lệnh Docker này với bản 17.12. Cụm tạm chỉ nghe qua Unix socket riêng và được dọn khi thoát.</p>
 <!-- lab -->
 <p>Bản hỏng bị từ chối. Bản tốt trả ba dòng với mã lớn nhất là ba. Đọc được lượt đặt thử trong giao dịch và sau khi huỷ thì nó biến mất. Lần này mất 152 mili giây. Thời gian tuỳ máy, phiên bản và hệ thống tệp.</p>
 <p>Đồng hồ không tính lúc sao lưu và thử tệp hỏng. Nó tính việc tạo cơ sở dữ liệu, phục hồi và kiểm bản tốt. Phép thử dùng SQL trực tiếp. Muốn biết ứng dụng đăng nhập được, kết nối bằng quyền thường và gửi xác nhận được không, bạn cần thêm các bước ấy vào buổi diễn tập dịch vụ.</p>

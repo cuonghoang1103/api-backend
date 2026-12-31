@@ -40,7 +40,7 @@ restored=1,2
 <h3>Delete and recover</h3>
 <p>The script starts the primary with archiving enabled, inserts booking one and takes a base backup. It inserts booking two after the backup, reads the database clock and immediately deletes the rows. The timestamp comes from the database rather than the shell.</p>
 <p>It asks PostgreSQL to switch segments and waits for the segment containing the delete to appear in the archive. It checks the archiver's reported filename too. Then it stops the primary, writes the recovery settings to the copy and creates recovery.signal. The copy runs on the same private socket only after the first server stops.</p>
-<p>Save the script as <code>pitr.sh</code> and run the Docker command from its directory. I ran the same file on PostgreSQL 14.19. The temporary cluster listens only on a private Unix socket and is removed on exit.</p>
+<p>Save the script as <code>pitr.sh</code> and run the Docker command from its directory. I ran the same file on PostgreSQL 14.19 and, with this Docker command, on 17.12. The temporary cluster listens only on a private Unix socket and is removed on exit.</p>
 <!-- lab -->
 <p>The original table was empty. The archive received the segment containing the deletion. The recovered copy shows IDs one and two. The second ID is important. It could not have come from the original base copy, so we know that replay advanced beyond the backup. The delete was present in the archived history but the target stopped recovery before it took effect.</p>
 <p>The command asks PostgreSQL to promote once the target is reached. That makes the copy writable and starts a new timeline. In a real investigation, keep the recovered database isolated while checking it. In the lab there is no application traffic and both directories are discarded on exit.</p>
@@ -99,7 +99,7 @@ restored=1,2
 <h3>Xoá rồi phục hồi</h3>
 <p>Mã khởi động máy chính có lưu trữ, chèn lượt đặt một rồi lấy bản nền. Sau đó chèn lượt đặt hai, đọc đồng hồ cơ sở dữ liệu và xoá ngay các dòng. Mốc giờ lấy từ cơ sở dữ liệu.</p>
 <p>Mã yêu cầu PostgreSQL chuyển đoạn WAL và đợi đoạn chứa lệnh xoá xuất hiện trong kho. Nó còn kiểm tên tệp bên lưu trữ báo về. Sau đó dừng máy chính, ghi thiết lập phục hồi vào bản sao và tạo recovery.signal. Bản sao chạy trên cùng socket riêng sau khi máy đầu đã dừng.</p>
-<p>Lưu mã vào tệp <code>pitr.sh</code>. Đứng trong thư mục chứa tệp, chạy lệnh Docker dưới đây. Mình chạy cùng tệp bằng PostgreSQL 14.19. Cụm tạm chỉ nghe qua Unix socket riêng và được dọn khi thoát.</p>
+<p>Lưu mã vào tệp <code>pitr.sh</code>. Đứng trong thư mục chứa tệp, chạy lệnh Docker dưới đây. Mình chạy cùng tệp bằng PostgreSQL 14.19 và bằng đúng lệnh Docker này với bản 17.12. Cụm tạm chỉ nghe qua Unix socket riêng và được dọn khi thoát.</p>
 <!-- lab -->
 <p>Bảng gốc trống. Kho đã nhận đoạn chứa lệnh xoá. Bản phục hồi hiện mã một và hai. Mã thứ hai rất quan trọng. Nó ra đời sau khi lấy bản nền, nên ta biết quá trình phát lại đã đi xa hơn bản ấy. Lệnh xoá có trong lịch sử lưu trữ nhưng mốc đích khiến phục hồi dừng trước khi nó có hiệu lực.</p>
 <p>Lệnh yêu cầu thăng cấp khi tới đích. Bản sao trở thành nơi ghi được và mở dòng thời gian mới. Khi điều tra thật, giữ cơ sở dữ liệu phục hồi cô lập trong lúc kiểm. Trong lab không có khách truy cập, cả hai thư mục đều được dọn khi thoát.</p>

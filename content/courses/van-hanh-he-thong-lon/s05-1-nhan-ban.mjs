@@ -38,7 +38,7 @@ after_replay=1001
 <h3>Pause one step</h3>
 <p>The script creates a primary, takes a base backup with standby settings and starts a second process group on a different port in the same socket directory. It waits for the first booking to appear before asking the standby to pause replay.</p>
 <p>The pause request is asynchronous. The script checks the actual pause state, writes a thousand rows, then waits until the standby has received WAL through the captured position. That lets us compare two ledgers while the second clerk is still listening.</p>
-<p>Save the script as <code>nhan-ban.sh</code> and run the Docker command from its directory. I ran the same file on PostgreSQL 14.19. The temporary cluster listens only on a private Unix socket and is removed on exit.</p>
+<p>Save the script as <code>nhan-ban.sh</code> and run the Docker command from its directory. I ran the same file on PostgreSQL 14.19 and, with this Docker command, on 17.12. The temporary cluster listens only on a private Unix socket and is removed on exit.</p>
 <!-- lab -->
 <p>The primary has 1,001 rows and the standby has one. The first boolean confirms receipt and the second shows that replay has not caught up. The sender's row gives state, whether the target was sent, whether it was replayed and the current byte gap. In this run the gap was 330,784 bytes. WAL volume and feedback timing can vary with the version and the machine.</p>
 <p>After resuming, the script waits for replay to reach the target before reading again. All 1,001 rows are now visible. In a live system the wait must have a deadline. A service that waits forever for a replica can fail even when the primary is healthy.</p>
@@ -96,7 +96,7 @@ after_replay=1001
 <h3>Tạm dừng một bước</h3>
 <p>Mã dựng máy chính, lấy bản sao lưu nền kèm thiết lập cho bản sao, rồi khởi động cụm thứ hai ở cổng khác trong cùng thư mục socket. Đợi lượt đặt đầu xuất hiện rồi mới yêu cầu tạm dừng phát lại.</p>
 <p>Lệnh yêu cầu dừng trả về trước khi việc dừng hoàn tất. Mã kiểm trạng thái đã dừng, ghi thêm một nghìn dòng rồi đợi bản sao nhận WAL tới mốc vừa lấy. Nhờ thế ta so được hai cuốn sổ trong lúc người thứ hai vẫn nghe.</p>
-<p>Lưu mã vào tệp <code>nhan-ban.sh</code>. Đứng trong thư mục chứa tệp, chạy lệnh Docker dưới đây. Mình chạy cùng tệp bằng PostgreSQL 14.19. Cụm tạm chỉ nghe qua Unix socket riêng và được dọn khi thoát.</p>
+<p>Lưu mã vào tệp <code>nhan-ban.sh</code>. Đứng trong thư mục chứa tệp, chạy lệnh Docker dưới đây. Mình chạy cùng tệp bằng PostgreSQL 14.19 và bằng đúng lệnh Docker này với bản 17.12. Cụm tạm chỉ nghe qua Unix socket riêng và được dọn khi thoát.</p>
 <!-- lab -->
 <p>Máy chính có 1.001 dòng, bản sao có một. Giá trị đúng đầu tiên xác nhận đã nhận, giá trị sai tiếp theo cho biết chưa phát lại tới mốc. Dòng phía gửi lần lượt cho biết trạng thái, đã gửi tới mốc chưa, đã phát lại tới mốc chưa và khoảng cách tính bằng byte. Lần này chênh 330.784 byte. Lượng WAL và thời điểm báo về có thể khác theo máy và phiên bản.</p>
 <p>Sau khi cho chạy tiếp, mã đợi phát lại tới mốc rồi mới đọc. Giờ đã thấy đủ 1.001 dòng. Ngoài đời, việc đợi cần có hạn. Cứ chờ bản sao mãi thì dịch vụ có thể hỏng dù máy chính vẫn khoẻ.</p>

@@ -47,7 +47,7 @@ terminate=true
 <h3>Watch the lock change hands</h3>
 <p>The script enables pg_stat_statements on a new cluster and runs three short sleeps. The sleeps represent known execution time, so we can check the counter without relying on a particular query plan. A session called holder then changes a row inside a transaction and sleeps. Another called writer attempts to update the same row.</p>
 <p>Instead of guessing how long to wait, the script checks that the holder is sleeping and that writer has a blocker. It cancels the waiting writer, verifies that the holder remains and terminates the holder. These signals target only sessions created for the exercise.</p>
-<p>Save the script as <code>truy-van-cham.sh</code> and run the Docker command from its directory. I ran the same file on PostgreSQL 14.19. The temporary cluster listens only on a private Unix socket and is removed on exit.</p>
+<p>Save the script as <code>truy-van-cham.sh</code> and run the Docker command from its directory. I ran the same file on PostgreSQL 14.19 and, with this Docker command, on 17.12. The temporary cluster listens only on a private Unix socket and is removed on exit.</p>
 <!-- lab -->
 <p>The first line means three calls accumulated at least 150 milliseconds. The first wait was caused by holder. Cancelling writer returned true but left the holder alive. Termination also returned true. The final row ID is one, the original value. Neither update committed.</p>
 <p>The output shows why it matters which session you choose. Cancelling a waiting request can free an application connection while leaving the cause untouched. In this lab the client exits after the error. That is a choice made by the test client, not proof that cancellation always closes a connection.</p>
@@ -105,7 +105,7 @@ terminate=true
 <h3>Theo dõi người giữ khoá</h3>
 <p>Mã bật pg_stat_statements trên cụm mới rồi chạy ba lần đợi ngắn. Ta biết trước thời gian đợi nên kiểm được bộ đếm mà không phụ thuộc kế hoạch truy vấn. Phiên tên holder đổi một dòng trong giao dịch rồi ngủ. Phiên writer thử cập nhật cùng dòng.</p>
 <p>Mã kiểm holder đang ngủ và writer có người chặn thay vì đoán phải chờ bao lâu. Nó huỷ writer đang đợi, xác nhận holder vẫn sống rồi ngắt holder. Tín hiệu chỉ nhắm tới các phiên tạo cho bài thử này.</p>
-<p>Lưu mã vào tệp <code>truy-van-cham.sh</code>. Đứng trong thư mục chứa tệp, chạy lệnh Docker dưới đây. Mình chạy cùng tệp bằng PostgreSQL 14.19. Cụm tạm chỉ nghe qua Unix socket riêng và được dọn khi thoát.</p>
+<p>Lưu mã vào tệp <code>truy-van-cham.sh</code>. Đứng trong thư mục chứa tệp, chạy lệnh Docker dưới đây. Mình chạy cùng tệp bằng PostgreSQL 14.19 và bằng đúng lệnh Docker này với bản 17.12. Cụm tạm chỉ nghe qua Unix socket riêng và được dọn khi thoát.</p>
 <!-- lab -->
 <p>Dòng đầu cho biết ba lượt cộng lại mất ít nhất 150 mili giây. Người chặn là holder. Huỷ writer trả về đúng nhưng holder còn sống. Ngắt holder cũng trả về đúng. Mã dòng cuối cùng vẫn là một, giá trị ban đầu. Cả hai lệnh sửa đều chưa được xác nhận.</p>
 <p>Bạn thấy vì sao phải chọn đúng phiên. Huỷ bên đợi có thể giải phóng một kết nối ứng dụng mà nguyên nhân vẫn còn. Trong lab, chương trình khách thoát sau lỗi. Đó là lựa chọn của chương trình thử, đừng suy ra huỷ câu lệnh luôn đóng kết nối.</p>

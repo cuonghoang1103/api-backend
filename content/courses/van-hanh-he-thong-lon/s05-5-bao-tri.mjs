@@ -41,7 +41,7 @@ manual_vacuum=1
 <h3>Run a cleanup on a temporary table</h3>
 <p>The lab disables automatic cleanup for one disposable table so that you can see the effect of each manual operation. It inserts 10,000 rows and removes the first 9,000. Keeping the last rows matters because ordinary vacuum can sometimes truncate empty pages at the end.</p>
 <p>The script prints the live count, heap size and primary key index size in bytes. It measures after deletion, after ordinary vacuum and after rebuilding the index concurrently. Finally it reads the age of the database's frozen transaction ID and waits for the manual vacuum counter to appear.</p>
-<p>Save the script as <code>bao-tri.sh</code> and run the Docker command from its directory. I ran the same file on PostgreSQL 14.19. The temporary cluster listens only on a private Unix socket and is removed on exit.</p>
+<p>Save the script as <code>bao-tri.sh</code> and run the Docker command from its directory. I ran the same file on PostgreSQL 14.19 and, with this Docker command, on 17.12. The temporary cluster listens only on a private Unix socket and is removed on exit.</p>
 <!-- lab -->
 <p>The heap kept its 2,416,640 bytes in this run. The index stayed at 245,760 bytes after vacuum and fell to 40,960 after the rebuild. The difference is 204,800 bytes. The live count stayed at one thousand throughout. Sizes and transaction ages depend on the build, physical layout and activity during the run.</p>
 <p>A concurrent rebuild lets ordinary writes continue while the new index is built. It still needs time, temporary space and locks at particular stages. The lab has no competing workload. Use the result to decide what to measure in a rehearsal, rather than to predict a production saving.</p>
@@ -101,7 +101,7 @@ manual_vacuum=1
 <h3>Dọn một bảng tạm</h3>
 <p>Lab tắt dọn tự động cho riêng bảng dùng một lần để bạn thấy tác dụng từng thao tác tay. Mã chèn 10.000 dòng rồi xoá 9.000 dòng đầu. Việc giữ các dòng cuối quan trọng vì vacuum thường có thể cắt bớt trang trống cuối tệp.</p>
 <p>Mã in số dòng sống, kích thước phần dữ liệu bảng và chỉ mục khoá chính tính bằng byte. Đo sau xoá, sau vacuum thường và sau tạo lại chỉ mục đồng thời. Cuối cùng đọc tuổi mã giao dịch đã đóng băng của cơ sở dữ liệu rồi đợi bộ đếm vacuum thủ công xuất hiện.</p>
-<p>Lưu mã vào tệp <code>bao-tri.sh</code>. Đứng trong thư mục chứa tệp, chạy lệnh Docker dưới đây. Mình chạy cùng tệp bằng PostgreSQL 14.19. Cụm tạm chỉ nghe qua Unix socket riêng và được dọn khi thoát.</p>
+<p>Lưu mã vào tệp <code>bao-tri.sh</code>. Đứng trong thư mục chứa tệp, chạy lệnh Docker dưới đây. Mình chạy cùng tệp bằng PostgreSQL 14.19 và bằng đúng lệnh Docker này với bản 17.12. Cụm tạm chỉ nghe qua Unix socket riêng và được dọn khi thoát.</p>
 <!-- lab -->
 <p>Phần dữ liệu bảng giữ nguyên 2.416.640 byte trong lần này. Chỉ mục vẫn là 245.760 byte sau vacuum và xuống 40.960 sau khi dựng lại. Chênh 204.800 byte. Suốt buổi vẫn có một nghìn dòng sống. Kích thước và tuổi giao dịch tuỳ bản dựng, cách bố trí dữ liệu và hoạt động lúc chạy.</p>
 <p>Dựng lại đồng thời cho phép ghi bình thường trong lúc tạo chỉ mục mới. Nó vẫn cần thời gian, chỗ tạm và khoá ở một số bước. Lab không có tải cạnh tranh. Dùng kết quả để chọn thứ cần đo khi diễn tập, đừng lấy đó dự báo số byte tiết kiệm ngoài đời.</p>

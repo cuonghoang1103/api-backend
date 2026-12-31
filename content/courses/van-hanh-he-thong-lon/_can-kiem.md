@@ -25,3 +25,5 @@ Số đo trong lab thuộc các tình huống giả định. Bài 3.1 dùng số
 | 5.3 | Cấu hình tham khảo PgBouncer, chưa chạy. Kiểm tra `pool_mode`, `max_client_conn`, `default_pool_size`, `reserve_pool_size` và cách thư viện ứng dụng dùng câu lệnh chuẩn bị sẵn. | pgbouncer.org, Configuration và Features |
 | 6.3 | Tên bốn mức phục hồi. Chi phí và thời gian trong bảng là ví dụ giả định. | AWS Well-Architected Reliability Pillar, Disaster recovery strategies |
 | 6.4 | Ngày 31/01/2017, thao tác xoá nhầm trên máy chính lúc xử lý nhân bản, các đường phục hồi không dùng được và bản chụp được dùng để khôi phục. | GitLab, Postmortem of database outage of January 31, GitLab.com |
+
+Đã chạy 31/12/2026: cả 8 lab Chương 5–6 trong `postgres:17-alpine` (17.12), đều thoát 0, kết quả logic trùng bản 14.19; chỉ số mili giây và byte của bản sao lưu khác nhau.

@@ -8,6 +8,7 @@
  * Soạn chi tiết sau theo quy trình khoá Docker (content/courses/docker/_HOP-DONG.md). Xem _chung/khung.mjs.
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './cloud-architecture/_da-soan.mjs';
 
 export default {
   category: { slug: 'devops', name: 'DevOps & Vận hành', icon: 'Server', sortOrder: 4 },
@@ -26,7 +27,7 @@ export default {
     requirements: 'Đã học khoá Cloud AWS (IAM, VPC, EC2/ECS, S3, RDS) và Infrastructure as Code (Terraform). Nên biết Docker, Linux & Bash, mạng máy tính cơ bản. Nên học trước hoặc song song: Kubernetes, System Design, Distributed Systems. Học tiếp sau khoá này: Cloud, Container & Kubernetes Security.',
     documentsNote: 'Tài liệu chính: AWS Well-Architected Framework (docs.aws.amazon.com/wellarchitected) • Amazon Builders’ Library (aws.amazon.com/builders-library) • AWS Prescriptive Guidance & Security Reference Architecture • Microsoft Azure Well-Architected Framework (learn.microsoft.com/azure/well-architected) • Google Cloud Architecture Framework (cloud.google.com/architecture/framework) • FinOps Foundation (finops.org/framework) • Trang đề cương chính thức của AWS Certification (SAA-C03, SAP-C02).',
   },
-  sections: khung('cloudarch', [
+  sections: daSoan(khung('cloudarch', [
     ['Section 0 — What a cloud architect actually does', 'Mục 0 — Kiến trúc sư cloud thật ra làm gì', 'Cloud architecture là gì, từ đâu ra, những lần cloud sập lên báo, và khoá này nằm đâu trong lộ trình.', [
       ['bat-dau-tai-day', 'Start here (1/2) — Cloud architecture in everyday words, its history, and the outages that shaped it', 'Bắt đầu tại đây (1/2) — Kiến trúc cloud bằng lời đời thường, lịch sử, và những lần sập đã định hình nó', 'Xây nhà vs thuê căn hộ có quản lý · Mốc: S3 và EC2 (2006), Azure (2010), Google Compute Engine (2012), Well-Architected (2015) · S3 us-east-1 sập vì gõ nhầm lệnh (28/02/2017) · us-east-1 ngày 07/12/2021 · Cháy trung tâm dữ liệu OVHcloud Strasbourg (10/03/2021) · Code Spaces (2014): mất tài khoản là mất công ty · Vì sao cần người thiết kế tổng thể'],
       ['bat-dau-lo-trinh', 'Start here (2/2) — What you can do after this course, the Cloud Architect career, and where it sits in the path', 'Bắt đầu tại đây (2/2) — Học xong làm được gì, nghề Cloud Architect, và vị trí khoá trong lộ trình', 'Cloud engineer → solutions architect → cloud/enterprise architect · Việc hằng ngày: review, tài liệu, ước chi phí, làm với khách · Lộ trình: Linux → Docker → Cloud AWS → IaC → Kubernetes → khoá này → Cloud Security · Chuỗi LabFlow: Cloud Architect đưa LabFlow lên cloud · Cách học không ngợp vì quá nhiều dịch vụ'],
@@ -130,5 +131,5 @@ export default {
       ['dr-chi-phi', 'DR drill and cost report: proving RTO and cost per lab session', 'Diễn tập DR và báo cáo chi phí: chứng minh RTO và chi phí mỗi buổi lab', 'Khôi phục sang vùng khác có bấm giờ · Báo cáo kinh tế đơn vị · Dỡ bỏ sạch sẽ'],
       ['bao-ve', 'Architecture document, ADRs and defending the design', 'Tài liệu kiến trúc, ADR và bảo vệ thiết kế', 'Sơ đồ C4 và ADR (trỏ /courses/software-architecture) · Review lần hai so với lần một · Câu chuyện phỏng vấn'],
     ]],
-  ]),
+  ])),
 };

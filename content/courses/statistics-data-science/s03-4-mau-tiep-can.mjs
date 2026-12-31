@@ -1,4 +1,4 @@
-import { bai, p, h, loi, bang, chay, link, soDo } from './_chung.mjs';
+import { bai, hinh, p, h, loi, bang, chay, link, soDo } from './_chung.mjs';
 
 export const lesson = bai({
   lead: ["The operations team prints your weekday chart for a shift handover. On paper the red and green marks are almost indistinguishable, and the legend sits on the next page. You’ll redesign the chart so a reader can recover the main comparison from position, labels and a short written description.", "Đội vận hành in biểu đồ theo thứ để bàn giao ca. Trên giấy điểm đỏ và xanh gần như không phân biệt được, chú giải lại ở trang sau. Bạn sẽ thiết kế lại để người đọc lấy được phép so chính từ vị trí, nhãn và mô tả ngắn."],
@@ -36,7 +36,17 @@ for name, colors in [("color", ["#176B87", "#9B4F00"]), ("gray", ["#555555"] * 2
     plt.close(fig)
 print(means.round(1).to_dict(), weekend.value_counts().to_dict())`,
       `{False: 85.3, True: 47.6} {False: 344, True: 136}`, "python"),
-    p("The date test separates Saturday and Sunday from the other days. Grouping sorts the false value first, matching the weekday label. The loop draws both versions with the same positions, values and axis limits, then closes each figure after saving it.", "Phép kiểm ngày tách thứ Bảy và Chủ nhật khỏi ngày khác. Phép nhóm sắp giá trị sai trước, khớp nhãn ngày thường. Vòng lặp vẽ hai bản cùng vị trí, giá trị và giới hạn trục rồi đóng từng hình sau khi lưu."),
+    p("The date test separates Saturday and Sunday from the other days. Grouping sorts the false value first, matching the weekday label. The loop draws both versions with the same positions, values and axis limits, then closes each figure after saving it. Read the labels in grey.", "Phép kiểm ngày tách thứ Bảy và Chủ nhật khỏi ngày khác. Phép nhóm sắp giá trị sai trước, khớp nhãn ngày thường. Vòng lặp vẽ hai bản cùng vị trí, giá trị và giới hạn trục rồi đóng từng hình sau khi lưu. Đọc nhãn trên bản xám."),
+    hinh({ x: [0, 2], y: [0, 109.184], soTruc: false, luoi: false, cao: 218, truc: ["", "", "Bookings per day", "Lượt đặt mỗi ngày"], ve: [
+      { cot: [[0.5, 85.3]], be: 0.56, mau: "xam" },
+      { tai: [0.5, 92.977], chu: ["85.3", "85,3"], mau: "den" },
+      { tai: [0.5, 103.213], chu: ["Weekdays", "Ngày thường"], mau: "den" },
+      { cot: [[1.5, 47.6]], be: 0.56, mau: "xam" },
+      { tai: [1.5, 55.277], chu: ["47.6", "47,6"], mau: "den" },
+      { tai: [1.5, 103.213], chu: ["Weekend", "Cuối tuần"], mau: "den" }
+    ] },
+      "Weekdays average more bookings.", "Ngày thường có trung bình lượt đặt cao hơn."),
+    p("Can you tell without colour?", "Bỏ màu có còn phân biệt được không?"),
     p("The two colors in the code, <code>#176B87</code> and <code>#9B4F00</code>, have relative luminances of 0.124 and 0.126. Their contrast ratio is only about 1.01 to 1, so they look nearly identical in grayscale even though each contrasts with white at roughly 6 to 1. Direct labels and bar lengths still make the averages of 85.3 and 47.6 bookings per day readable.", "Hai màu trong mã, <code>#176B87</code> và <code>#9B4F00</code>, có độ chói tương đối 0,124 và 0,126. Tỷ số tương phản giữa chúng chỉ khoảng 1,01 trên 1 nên in đen trắng gần như cùng một sắc xám, dù từng màu tương phản với nền trắng khoảng 6 trên 1. May là tên thứ và độ dài thanh vẫn cho bạn đọc được mức 85,3 và 47,6 lượt mỗi ngày."),
     loi("A designer uses pale text over a colorful bar because it matches the brand. The number becomes hard to read on a projector, so the exact comparison disappears. Put dark text on a plain background and check the exported image at the size people will see.", "Người thiết kế dùng chữ nhạt trên thanh nhiều màu vì hợp nhận diện. Số khó đọc khi chiếu nên phép so chính xác biến mất. Bạn đặt chữ đậm trên nền trơn và kiểm hình xuất ở kích thước người đọc sẽ thấy."),
     p("For a web handover, check WCAG 2.2, the accessibility guidelines. Common checks include using a cue besides color under 1.4.1, a contrast ratio of at least 4.5 to 1 for ordinary text under 1.4.3, and at least 3 to 1 against adjacent colors for essential graphics under 1.4.11. The W3C pages could not be reopened during review, so consult the originals before claiming conformance.", "Khi bàn giao hình cho web, bạn có thể tra WCAG 2.2, bộ hướng dẫn giúp nhiều người dùng được nội dung hơn. Các mốc thường dùng là không dựa riêng vào màu ở mục 1.4.1, tương phản chữ thường ít nhất 4,5 trên 1 ở mục 1.4.3 và phần đồ hoạ cần thiết ít nhất 3 trên 1 với nền liền kề ở mục 1.4.11. Vì trang W3C chưa mở lại được khi đối chiếu, bạn nên xem bản gốc trước khi kết luận hình đạt chuẩn."),
@@ -69,7 +79,32 @@ fig.tight_layout()
 fig.savefig("target.png")
 print(dict(zip(names, gap.round(1).tolist())))`,
       `{'Mon': 5.6, 'Tue': 6.6, 'Wed': 8.0, 'Thu': 5.4, 'Fri': 0.8, 'Sat': -28.3, 'Sun': -36.5}`, "python"),
-    p("The calculation subtracts the same target from each mean. The color choice follows the sign, while the zero line and signed labels carry the same distinction independently. Equal limits on either side make equal departures occupy equal lengths.", "Phép tính trừ cùng mục tiêu khỏi từng trung bình. Màu theo dấu, đường 0 và nhãn có dấu truyền cùng phân biệt độc lập. Giới hạn đều hai phía giúp mức lệch bằng nhau chiếm chiều dài bằng nhau."),
+    p("The calculation subtracts the same target from each mean. The color choice follows the sign, while the zero line and signed labels carry the same distinction independently. Equal limits on either side make equal departures occupy equal lengths. Start at the centre line.", "Phép tính trừ cùng mục tiêu khỏi từng trung bình. Màu theo dấu, đường 0 và nhãn có dấu truyền cùng phân biệt độc lập. Giới hạn đều hai phía giúp mức lệch bằng nhau chiếm chiều dài bằng nhau. Bắt đầu từ đường giữa."),
+    hinh({ x: [-61, 61], y: [0.4, 7.6], soTruc: false, luoi: false, cao: 300, truc: ["", "", "Mean minus 80", "Trung bình trừ 80"], ve: [
+      { doan: [[0, 7], [5.6, 7]], mau: "xanh", day: 13 },
+      { tai: [-55, 7], chu: ["Mon", "T2"], mau: "den" },
+      { tai: [13.6, 7], chu: ["+5.6", "+5,6"], mau: "den" },
+      { doan: [[0, 6], [6.6, 6]], mau: "xanh", day: 13 },
+      { tai: [-55, 6], chu: ["Tue", "T3"], mau: "den" },
+      { tai: [14.6, 6], chu: ["+6.6", "+6,6"], mau: "den" },
+      { doan: [[0, 5], [8.0, 5]], mau: "xanh", day: 13 },
+      { tai: [-55, 5], chu: ["Wed", "T4"], mau: "den" },
+      { tai: [16.0, 5], chu: ["+8.0", "+8,0"], mau: "den" },
+      { doan: [[0, 4], [5.4, 4]], mau: "xanh", day: 13 },
+      { tai: [-55, 4], chu: ["Thu", "T5"], mau: "den" },
+      { tai: [13.4, 4], chu: ["+5.4", "+5,4"], mau: "den" },
+      { doan: [[0, 3], [0.8, 3]], mau: "xanh", day: 13 },
+      { tai: [-55, 3], chu: ["Fri", "T6"], mau: "den" },
+      { tai: [8.8, 3], chu: ["+0.8", "+0,8"], mau: "den" },
+      { doan: [[0, 2], [-28.3, 2]], mau: "cam", day: 13 },
+      { tai: [-55, 2], chu: ["Sat", "T7"], mau: "den" },
+      { tai: [-35.3, 2], chu: ["-28.3", "-28,3"], mau: "den" },
+      { doan: [[0, 1], [-36.5, 1]], mau: "cam", day: 13 },
+      { tai: [-55, 1], chu: ["Sun", "CN"], mau: "den" },
+      { tai: [-43.5, 1], chu: ["-36.5", "-36,5"], mau: "den" }
+    ] },
+      "Mean daily bookings relative to target.", "Lượt đặt trung bình ngày so với mục tiêu."),
+    p("Which two days fall short?", "Hai thứ nào dưới mục tiêu?"),
     p("A useful description would say that all five weekday averages exceeded eighty bookings, while Saturday and Sunday fell below it. The signed numbers give the exact gaps to a reader who needs to plan shifts. The title makes a historical claim about averages, leaving individual days free to differ.", "Mô tả hữu ích là cả năm trung bình ngày thường vượt tám mươi lượt, còn thứ Bảy và Chủ nhật thấp hơn. Số có dấu cho khoảng chính xác để người đọc xếp ca. Tiêu đề nói về trung bình lịch sử, từng ngày vẫn có thể khác."),
   ],
   tuKiem: [

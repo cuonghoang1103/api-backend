@@ -1,4 +1,4 @@
-import { bai, link, h, p, soDo, chay, loi } from './_chung.mjs';
+import { bai, hinh, link, h, p, soDo, chay, loi } from './_chung.mjs';
 
 export default bai({
   lead: ["Two LabFlow analysts each check the booking records of fifty people. One reports an average of nearly eight hours, the other nine, and the team is about to redo every sum. Before anyone starts, could picking different names account for a whole hour of difference? With the full teaching file you can find out.",
@@ -33,12 +33,38 @@ print("gap >= 1", (gap >= 1).mean().round(3))`,
 `people 7.943 2.987
 audits 7.944 0.419
 gap >= 1 0.093`, 'python'),
-    p("The file reader puts one person’s hours before the redesign into each slot of <code>hours</code>. Start the generator once with seed 41 so a colleague can reproduce the draws. Within a call to <code>choice</code>, <code>replace=False</code> keeps the same person from appearing twice, but the next audit starts with all 6,000 names again. This leaves <code>means</code> with one number for each of 6,000 audits.",
-      "Dòng đọc tệp lấy số giờ trước khi đổi giao diện, mỗi người một ô trong mảng <code>hours</code>. Để đồng nghiệp rút đúng những lá thăm như mình, ta khởi động bộ sinh số một lần với hạt giống 41. Mỗi lần gọi <code>choice</code>, tuỳ chọn <code>replace=False</code> ngăn một người lọt vào cùng danh sách hai lần, nhưng sang đợt tiếp theo thì cả 6.000 tên lại có mặt. Cứ thế, <code>means</code> giữ lại 6.000 số trung bình, mỗi số ứng với một đợt kiểm tra."),
+    p("The file reader puts one person’s hours before the redesign into each slot of <code>hours</code>. Start the generator once with seed 41 so a colleague can reproduce the draws. Within a call to <code>choice</code>, <code>replace=False</code> keeps the same person from appearing twice, but the next audit starts with all 6,000 names again. This leaves <code>means</code> with one number for each of 6,000 audits. Scan the spread of individual hours.",
+      "Dòng đọc tệp lấy số giờ trước khi đổi giao diện, mỗi người một ô trong mảng <code>hours</code>. Để đồng nghiệp rút đúng những lá thăm như mình, ta khởi động bộ sinh số một lần với hạt giống 41. Mỗi lần gọi <code>choice</code>, tuỳ chọn <code>replace=False</code> ngăn một người lọt vào cùng danh sách hai lần, nhưng sang đợt tiếp theo thì cả 6.000 tên lại có mặt. Cứ thế, <code>means</code> giữ lại 6.000 số trung bình, mỗi số ứng với một đợt kiểm tra. Nhìn độ trải của số giờ từng người."),
+    hinh({ x: [0, 20], y: [0, 483.0], truc: ["Hours", "Giờ", "People", "Người"], ve: [
+      { cot: [
+        [0.25, 47], [0.75, 17], [1.25, 32], [1.75, 48], [2.25, 56], [2.75, 100],
+        [3.25, 121], [3.75, 128], [4.25, 186], [4.75, 220], [5.25, 248], [5.75, 310],
+        [6.25, 346], [6.75, 350], [7.25, 402], [7.75, 415], [8.25, 351], [8.75, 420],
+        [9.25, 372], [9.75, 319], [10.25, 293], [10.75, 260], [11.25, 215], [11.75, 198],
+        [12.25, 143], [12.75, 118], [13.25, 94], [13.75, 63], [14.25, 45], [14.75, 31],
+        [15.25, 18], [15.75, 16], [16.25, 6], [16.75, 6], [17.25, 5], [17.75, 1],
+        [18.25, 0], [18.75, 0], [19.25, 0], [19.75, 0],
+      ], be: 0.5, mau: "xanh" }
+    ] },
+      "6,000 people before the experiment.", "6.000 người trước thí nghiệm."),
+    p("How far do the tails reach?", "Hai đuôi vươn xa đến đâu?"),
     p("To compare two audits at a time, <code>reshape</code> makes 3,000 pairs. Eight hours followed by nine gives a difference of minus one, while reversing the order gives plus one. Taking the absolute value with <code>abs</code> lets the last line count both cases, giving roughly nine disagreements of at least an hour per hundred pairs.",
       "Giờ mình cần hai đợt để so, nên <code>reshape</code> xếp các số thành 3.000 cặp. Nếu lần đầu ra 8 giờ, lần sau ra 9 giờ thì hiệu là âm một, nhưng đổi thứ tự lại thành dương một. Lấy trị tuyệt đối bằng <code>abs</code> giúp cả hai trường hợp đều được tính vào dòng cuối, nơi cứ 100 cặp có khoảng 9 cặp lệch ít nhất một giờ."),
-    p("What do the first two lines add? On the <code>people</code> line the average is 7.943 hours and the standard deviation of 2.987 hours shows considerable variation from person to person. On the <code>audits</code> line the average is almost unchanged, but the standard deviation falls to 0.419 hours because each entry now averages fifty people.",
-      "Vậy hai dòng đầu in ra để làm gì? Dòng <code>people</code> cho biết từng người dùng phòng trung bình 7,943 giờ, với độ lệch chuẩn 2,987 giờ, tức số giờ giữa người với người khá khác nhau. Sang dòng <code>audits</code>, trung bình vẫn gần như thế nhưng độ lệch chuẩn chỉ còn 0,419 giờ, vì mỗi lần ta đã gộp số giờ của 50 người lại."),
+    p("What do the first two lines add? On the <code>people</code> line the average is 7.943 hours and the standard deviation of 2.987 hours shows considerable variation from person to person. On the <code>audits</code> line the average is almost unchanged, but the standard deviation falls to 0.419 hours because each entry now averages fifty people. Keep the same horizontal scale.",
+      "Vậy hai dòng đầu in ra để làm gì? Dòng <code>people</code> cho biết từng người dùng phòng trung bình 7,943 giờ, với độ lệch chuẩn 2,987 giờ, tức số giờ giữa người với người khá khác nhau. Sang dòng <code>audits</code>, trung bình vẫn gần như thế nhưng độ lệch chuẩn chỉ còn 0,419 giờ, vì mỗi lần ta đã gộp số giờ của 50 người lại. Giữ nguyên thang ngang để so."),
+    hinh({ x: [0, 20], y: [0, 2753.1], truc: ["Mean hours", "Giờ trung bình", "Audits", "Đợt kiểm tra"], ve: [
+      { cot: [
+        [0.25, 0], [0.75, 0], [1.25, 0], [1.75, 0], [2.25, 0], [2.75, 0],
+        [3.25, 0], [3.75, 0], [4.25, 0], [4.75, 0], [5.25, 0], [5.75, 0],
+        [6.25, 1], [6.75, 77], [7.25, 816], [7.75, 2394], [8.25, 2162], [8.75, 523],
+        [9.25, 26], [9.75, 1], [10.25, 0], [10.75, 0], [11.25, 0], [11.75, 0],
+        [12.25, 0], [12.75, 0], [13.25, 0], [13.75, 0], [14.25, 0], [14.75, 0],
+        [15.25, 0], [15.75, 0], [16.25, 0], [16.75, 0], [17.25, 0], [17.75, 0],
+        [18.25, 0], [18.75, 0], [19.25, 0], [19.75, 0],
+      ], be: 0.5, mau: "xanh" }
+    ] },
+      "6,000 means of fifty people each.", "6.000 trung bình, mỗi lần năm mươi người."),
+    p("What changed more, centre or spread?", "Tâm hay độ trải đổi nhiều hơn?"),
     h("Why the average has a distribution",
       "Vì sao trung bình cũng có phân phối?"),
     p("Before you open the slips, you might have drawn a crowd of regulars or mostly people who booked once. Each possible list gives you a mean, and the sampling rule determines how likely each result is. That makes the sample mean a random variable.",

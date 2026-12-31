@@ -1,4 +1,4 @@
-import { bai, p, h, loi, bang, chay, mau, link, soDo } from './_chung.mjs';
+import { bai, hinh, p, h, loi, bang, chay, mau, link, soDo } from './_chung.mjs';
 
 export const lesson = bai({
   lead: ["The booking team sends you a notebook that says 6,000 people saw a new screen. When you run it on your laptop the number changes, and nobody can tell you which file the author used. Today you’ll build a small lab where you can trace a number all the way back to the rules that generated it.", "Đội đặt phòng gửi bạn một notebook ghi 6.000 người đã thấy màn hình mới. Bạn chạy trên máy mình thì con số đổi, hỏi tác giả đã dùng tệp nào cũng chẳng ai nhớ. Hôm nay bạn sẽ dựng một phòng lab nhỏ để lần ngược từ con số về tận luật sinh ra nó."],
@@ -76,7 +76,17 @@ save("ratings.csv", ["lab_id", "stars"], rows)`,
 training.csv     3000 rows
 daily.csv         480 rows
 ratings.csv       715 rows`, "python"),
-    p("How can your laptop reproduce the same 3,039 assignments to the new screen? After importing tools for CSV files, arithmetic, random draws and dates, the script sets seed 2028 to replay the same sequence. If two screen draws were 0.2 and 0.8, only the first person would get the new version because <code>yes</code> compares each draw with 0.5. The other helpers pick an integer, generate variation around a typical value and turn a score into a probability between zero and one.", "Vì sao máy bạn cũng sinh đúng 3.039 người dùng màn hình mới? Sau khi nhập công cụ ghi CSV, tính toán, rút số và xử lý ngày, script đặt hạt giống (seed) 2028 để mỗi lần đều bắt đầu cùng một dãy số. Chẳng hạn nếu hai lượt rút chọn màn hình là 0,2 và 0,8 thì chỉ người đầu vào nhóm mới vì <code>yes</code> so từng số với 0,5. Bên cạnh đó, <code>pick</code> chọn số nguyên, <code>gauss</code> tạo dao động quanh mức điển hình và <code>logistic</code> chuyển điểm thành xác suất từ 0 đến 1."),
+    p("How can your laptop reproduce the same 3,039 assignments to the new screen? After importing tools for CSV files, arithmetic, random draws and dates, the script sets seed 2028 to replay the same sequence. If two screen draws were 0.2 and 0.8, only the first person would get the new version because <code>yes</code> compares each draw with 0.5. The other helpers pick an integer, generate variation around a typical value and turn a score into a probability between zero and one. Find each draw relative to the dashed line.", "Vì sao máy bạn cũng sinh đúng 3.039 người dùng màn hình mới? Sau khi nhập công cụ ghi CSV, tính toán, rút số và xử lý ngày, script đặt hạt giống (seed) 2028 để mỗi lần đều bắt đầu cùng một dãy số. Chẳng hạn nếu hai lượt rút chọn màn hình là 0,2 và 0,8 thì chỉ người đầu vào nhóm mới vì <code>yes</code> so từng số với 0,5. Bên cạnh đó, <code>pick</code> chọn số nguyên, <code>gauss</code> tạo dao động quanh mức điển hình và <code>logistic</code> chuyển điểm thành xác suất từ 0 đến 1. Tìm hai lượt rút ở hai phía nét đứt."),
+    hinh({ x: [0, 1], y: [0, 1], cao: 170, truc: ["Draw", "Số rút", "", ""], ve: [
+      { vung: [[0, 0], [0.5, 0], [0.5, 1], [0, 1]], mau: "xanh" },
+      { doan: [[0.5, 0], [0.5, 1]], mau: "xam", net: "dut" },
+      { diem: [[0.2, 0.45]], chu: ["0.2", "0,2"], mau: "xanh" },
+      { diem: [[0.8, 0.45]], chu: ["0.8", "0,8"], mau: "cam" },
+      { tai: [0.25, 0.8], chu: ["New", "Mới"], mau: "den" },
+      { tai: [0.75, 0.8], chu: ["Old", "Cũ"], mau: "den" }
+    ] },
+      "Illustration of the screen assignment rule.", "Minh hoạ luật chia màn hình."),
+    p("Which draw falls below half?", "Lượt nào nhỏ hơn một nửa?"),
     p("The save function writes the header before the rows and prints the count without the header. In the first loop a fair draw chooses the screen, then the previous month’s hours help determine the next month’s hours. The new screen adds 0.35 hours before rounding and clipping at zero, and increases the chance of another booking from 20% to 23%.", "Hàm save ghi tiêu đề trước các dòng dữ liệu rồi in số dòng không tính tiêu đề. Vòng đầu tung đồng xu chọn màn hình, sau đó dùng số giờ tháng trước để góp phần xác định số giờ tháng sau. Màn hình mới cộng 0,35 giờ trước khi làm tròn và chặn dưới ở 0, đồng thời tăng khả năng đặt lại từ 20% lên 23%."),
     p("In the training file, users opt in, and both experience and risky work affect who joins. Those same factors influence errors, so the observed gap can exceed the one-point reduction applied before rounding and clipping at zero. The numbering starts again at one because these are separate populations. Joining on the identifier would pair unrelated people.", "Sang tệp hướng dẫn, kinh nghiệm và công việc rủi ro ảnh hưởng cả quyết định đăng ký lẫn điểm lỗi. Thành ra buổi học chỉ trừ một điểm trước khi làm tròn và chặn dưới ở 0 mà chênh lệch giữa hai nhóm vẫn có thể lớn hơn nhiều. Mã người dùng lại bắt đầu từ 1, vì vậy hai tệp mô tả hai tổng thể riêng và ghép theo mã sẽ vô tình nối những người khác nhau."),
     p("The daily loop adds a trend and a weekday pattern, scales down the holiday period and gives two dates an extra 45 bookings. The final loop draws a typical rating for each room and then generates a variable number of individual scores. A room with three reviews can look outstanding simply because three people happened to like it.", "Vòng theo ngày cộng xu hướng và nhịp theo thứ, giảm số lượt dịp nghỉ rồi cộng thêm 45 lượt cho hai ngày. Vòng cuối rút mức đánh giá điển hình của từng phòng rồi sinh số lượt chấm khác nhau. Một phòng có ba lượt đánh giá có thể trông xuất sắc chỉ vì tình cờ cả ba người đều thích."),
@@ -109,7 +119,17 @@ print(check.groupby("variant").booked_again.mean().round(4).to_dict())`,
       `experiment.csv [('new', 3039, 714), ('old', 2961, 607)]
 experiment.parquet [('new', 3039, 714), ('old', 2961, 607)]
 {'new': 0.2349, 'old': 0.205}`, "python"),
-    p("The first two operations make a second representation of the same table without a row index. The loop changes only the file name, counts rows and adds the zeroes and ones, then sorts the two groups. The final calculation divides each group’s returning users by its own size, so you can check the fractions by hand.", "Hai thao tác đầu tạo bản thứ hai của cùng bảng, bỏ chỉ số dòng. Vòng lặp chỉ đổi tên tệp, đếm dòng và cộng các số 0 và 1 rồi sắp hai nhóm. Phép tính cuối chia số người quay lại của từng nhóm cho chính số người trong nhóm đó nên bạn có thể kiểm tỷ lệ bằng tay."),
+    p("The first two operations make a second representation of the same table without a row index. The loop changes only the file name, counts rows and adds the zeroes and ones, then sorts the two groups. The final calculation divides each group’s returning users by its own size, so you can check the fractions by hand. Compare the two group sizes.", "Hai thao tác đầu tạo bản thứ hai của cùng bảng, bỏ chỉ số dòng. Vòng lặp chỉ đổi tên tệp, đếm dòng và cộng các số 0 và 1 rồi sắp hai nhóm. Phép tính cuối chia số người quay lại của từng nhóm cho chính số người trong nhóm đó nên bạn có thể kiểm tỷ lệ bằng tay. So số người hai nhóm."),
+    hinh({ x: [0, 2], y: [0, 3889.92], soTruc: false, luoi: false, cao: 218, truc: ["", "", "Assigned users", "Số người được chia nhóm"], ve: [
+      { cot: [[0.5, 2961]], be: 0.56, mau: "xanh" },
+      { tai: [0.5, 3234.51], chu: "2961", mau: "den" },
+      { tai: [0.5, 3677.19], chu: ["Old", "Cũ"], mau: "den" },
+      { cot: [[1.5, 3039]], be: 0.56, mau: "cam" },
+      { tai: [1.5, 3312.51], chu: "3039", mau: "den" },
+      { tai: [1.5, 3677.19], chu: ["New", "Mới"], mau: "den" }
+    ] },
+      "The 6,000 users split between screens.", "6.000 người chia giữa hai màn hình."),
+    p("How many actually saw the new screen?", "Bao nhiêu người thực sự thấy màn hình mới?"),
   ],
   tuKiem: [
     [["Why can a fair split give unequal counts?", "Chia công bằng sao số người khác nhau?"], ["Each user gets an independent draw. Fairness describes the chance at each draw, so the totals can differ.", "Mỗi người được rút độc lập. Công bằng nói về cơ hội ở mỗi lượt nên tổng hai nhóm có thể khác nhau."]],

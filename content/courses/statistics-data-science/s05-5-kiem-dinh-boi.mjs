@@ -1,4 +1,4 @@
-import { bai, link, h, p, soDo, chay, loi } from './_chung.mjs';
+import { bai, hinh, link, h, p, soDo, chay, loi } from './_chung.mjs';
 
 export default bai({
   lead: ["LabFlow tracks twenty indicators and lights up any one with a p-value below 0.05. Even in a rehearsal with no changes, the team gets an alert about two weeks out of three. How can each light be wrong only once in twenty quiet weeks yet keep the person on duty so busy? We’ll choose a rule according to whether an alert blocks a release or simply opens an investigation.",
@@ -21,10 +21,31 @@ print("independent", round(1 - .95 ** 20, 3))`,
 `ordinary 0.646
 Bonferroni 0.048
 independent 0.642`, 'python'),
-    p("Start with two sensors. Each stays silent 95 times in 100, so under independence both stay silent with probability 0.95 times 0.95, or about 90%. With twenty lights we multiply twenty factors of 0.95 and subtract the result from one, since any light is enough to trigger an alert. That is the calculation on the last line.",
-      "Lấy hai cảm biến trước cho dễ tính. Mỗi cái im lặng 95 lần trong 100, nên nếu độc lập thì cả hai cùng im với xác suất 0,95 nhân 0,95, tức khoảng 90%. Với 20 đèn ta nhân 0,95 với chính nó đủ 20 thừa số rồi lấy một trừ kết quả, vì chỉ cần một đèn sáng là có báo động. Đó là phép tính ở dòng cuối."),
-    p("To check this, the generator creates 30,000 weeks with twenty p-values per row. The <code>ordinary</code> line uses <code>any</code> to ask whether a row contains a value at most 0.05, then averages the answers. The <code>Bonferroni</code> line repeats the calculation on those same weeks with the cutoff divided by twenty, bringing the false alert rate down from 64.6% to 4.8%.",
-      "Để kiểm tra, máy tạo 30.000 tuần, mỗi hàng có 20 p-value. Dòng <code>ordinary</code> dùng <code>any</code> để hỏi trong hàng có số nào không quá 0,05, rồi tính tỷ lệ tuần có ít nhất một đèn sáng. Dòng <code>Bonferroni</code> làm lại trên đúng các tuần ấy nhưng chia ngưỡng cho 20, khiến tỷ lệ báo nhầm giảm từ 64,6% xuống 4,8%."),
+    p("Start with two sensors. Each stays silent 95 times in 100, so under independence both stay silent with probability 0.95 times 0.95, or about 90%. With twenty lights we multiply twenty factors of 0.95 and subtract the result from one, since any light is enough to trigger an alert. That is the calculation on the last line. Follow the dots to twenty.",
+      "Lấy hai cảm biến trước cho dễ tính. Mỗi cái im lặng 95 lần trong 100, nên nếu độc lập thì cả hai cùng im với xác suất 0,95 nhân 0,95, tức khoảng 90%. Với 20 đèn ta nhân 0,95 với chính nó đủ 20 thừa số rồi lấy một trừ kết quả, vì chỉ cần một đèn sáng là có báo động. Đó là phép tính ở dòng cuối. Dò các chấm tới hai mươi."),
+    hinh({ x: [0, 21], y: [0, 70], truc: ["Independent tests", "Số phép kiểm độc lập", "At least one false alarm (%)", "Ít nhất một báo động giả (%)"], ve: [
+      { diem: [
+        [1, 5.0], [2, 9.75], [3, 14.26], [4, 18.55], [5, 22.62], [6, 26.49],
+        [7, 30.17], [8, 33.66], [9, 36.98], [10, 40.13], [11, 43.12], [12, 45.96],
+        [13, 48.67], [14, 51.23], [15, 53.67], [16, 55.99], [17, 58.19], [18, 60.28],
+        [19, 62.26], [20, 64.15],
+      ], mau: "xanh" },
+      { diem: [[20, 64.15]], chu: ["64.2%", "64,2%"], mau: "cam", lech: [-18, -10] }
+    ] },
+      "Illustration of risk at 5% per test.", "Minh hoạ rủi ro với 5% mỗi phép kiểm."),
+    p("Does risk rise in equal steps?", "Rủi ro có tăng từng bước đều nhau không?"),
+    p("To check this, the generator creates 30,000 weeks with twenty p-values per row. The <code>ordinary</code> line uses <code>any</code> to ask whether a row contains a value at most 0.05, then averages the answers. The <code>Bonferroni</code> line repeats the calculation on those same weeks with the cutoff divided by twenty, bringing the false alert rate down from 64.6% to 4.8%. Compare weekly alarm rates.",
+      "Để kiểm tra, máy tạo 30.000 tuần, mỗi hàng có 20 p-value. Dòng <code>ordinary</code> dùng <code>any</code> để hỏi trong hàng có số nào không quá 0,05, rồi tính tỷ lệ tuần có ít nhất một đèn sáng. Dòng <code>Bonferroni</code> làm lại trên đúng các tuần ấy nhưng chia ngưỡng cho 20, khiến tỷ lệ báo nhầm giảm từ 64,6% xuống 4,8%. So tỷ lệ tuần báo động."),
+    hinh({ x: [0, 2], y: [0, 82.688], soTruc: false, luoi: false, cao: 218, truc: ["", "", "Weeks with false alarms (%)", "Tuần có báo động giả (%)"], ve: [
+      { cot: [[0.5, 64.6]], be: 0.56, mau: "xanh" },
+      { tai: [0.5, 70.414], chu: ["64.6", "64,6"], mau: "den" },
+      { tai: [0.5, 78.166], chu: ["Ordinary", "Chưa chỉnh"], mau: "den" },
+      { cot: [[1.5, 4.8]], be: 0.56, mau: "cam" },
+      { tai: [1.5, 10.614], chu: ["4.8", "4,8"], mau: "den" },
+      { tai: [1.5, 78.166], chu: "Bonferroni", mau: "den" }
+    ] },
+      "Same 30,000 simulated weeks under both rules.", "Cùng 30.000 tuần mô phỏng với hai luật."),
+    p("Which rule stays near five percent?", "Luật nào giữ gần năm phần trăm?"),
     p("The chance of at least one false alarm is about sixty-four percent under independence. Twenty tests give plenty of opportunities for a false alarm, but they still leave a substantial chance of a completely quiet week. If several indicators move together, the calculation using the twentieth power can be wrong because the chances of silence no longer multiply that way.",
       "Xác suất có ít nhất một báo động giả khoảng sáu mươi tư phần trăm khi độc lập. Hai mươi phép kiểm tạo nhiều cơ hội báo động giả nhưng vẫn còn khả năng đáng kể cả tuần yên ắng. Nếu vài chỉ số cùng biến động thì phép tính luỹ thừa hai mươi có thể sai vì xác suất im lặng không còn nhân theo cách ấy."),
     h("When one mistake can block a release",

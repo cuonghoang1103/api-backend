@@ -1,4 +1,4 @@
-import { bai, link, h, p, soDo, chay, loi } from './_chung.mjs';
+import { bai, hinh, link, h, p, soDo, chay, loi } from './_chung.mjs';
 
 export default bai({
   lead: ["The LabFlow team wants to compare the chance of booking again on two interfaces and the number of daily bookings on weekends. A straight line can predict a negative count or a probability above one. You’ll fit two models that respect the possible outcomes and translate their coefficients into language the team can use.",
@@ -40,8 +40,21 @@ interval [1.054 1.346]
 0.5 0.5436 5407`, 'python'),
     p("The <code>new</code> line marks the new screen with one and the old screen with zero. We fit a binomial model because each person has two possible outcomes, then pass a two-row table to <code>predict</code> to read the old rate first and the new rate second. The <code>new</code> coefficient is on a logarithmic scale, so exponentiating gives the odds ratio of 1.191. Doing the same to both endpoints gives a 95% interval from 1.054 to 1.346.",
       "Dòng <code>new</code> đánh dấu giao diện mới bằng một, còn giao diện cũ bằng không. Ta khớp mô hình nhị thức vì mỗi người chỉ có hai khả năng, rồi đưa bảng hai dòng vào <code>predict</code> để đọc tỷ lệ cũ trước, mới sau. Hệ số của <code>new</code> nằm trên thang logarit nên phải lấy hàm mũ để được tỷ số chênh 1,191. Đổi thang cả hai đầu khoảng theo cách ấy cho khoảng 95% từ 1,054 đến 1,346."),
-    p("Start with fifty returns per hundred, giving odds of fifty divided by fifty, or one. Multiply by 1.191 and divide by one plus 1.191 to get a probability near 54.36%. The loop does this for starting rates of 5% and 50%, then draws the count of returns in 10,000 trials. The same odds ratio adds less than one percentage point at the lower baseline and more than four at the higher one.",
-      "Thử bắt đầu từ 50 người quay lại trên 100, tức số chênh là 50 chia 50, bằng một. Nhân với 1,191 rồi chia cho một cộng 1,191 thì xác suất mới khoảng 54,36%. Vòng lặp làm đúng việc ấy cho hai mức ban đầu 5% và 50%, rồi rút số người quay lại trong 10.000 lượt giả lập. Cùng một tỷ số chênh nhưng mức tăng ở nhóm đầu chưa tới một điểm phần trăm, còn nhóm sau tăng hơn bốn điểm."),
+    p("Start with fifty returns per hundred, giving odds of fifty divided by fifty, or one. Multiply by 1.191 and divide by one plus 1.191 to get a probability near 54.36%. The loop does this for starting rates of 5% and 50%, then draws the count of returns in 10,000 trials. The same odds ratio adds less than one percentage point at the lower baseline and more than four at the higher one. Compare the dots at 5% and 50%.",
+      "Thử bắt đầu từ 50 người quay lại trên 100, tức số chênh là 50 chia 50, bằng một. Nhân với 1,191 rồi chia cho một cộng 1,191 thì xác suất mới khoảng 54,36%. Vòng lặp làm đúng việc ấy cho hai mức ban đầu 5% và 50%, rồi rút số người quay lại trong 10.000 lượt giả lập. Cùng một tỷ số chênh nhưng mức tăng ở nhóm đầu chưa tới một điểm phần trăm, còn nhóm sau tăng hơn bốn điểm. So hai chấm tại 5% và 50%."),
+    hinh({
+      x: [0, 100], y: [0, 5], truc: ['Baseline (%)', 'Tỷ lệ đầu (%)', 'Gain (percentage points)', 'Mức tăng (điểm phần trăm)'],
+      ve: [
+        { ham: x => {
+          const oddsRatio = (714 / 2325) / (607 / 2354);
+          return 100 * oddsRatio * x / (100 - x + oddsRatio * x) - x;
+        } },
+        { diem: [[5, 0.9]], chu: ['0.90', '0,90'], mau: 'cam', lech: [19, 14] },
+        { diem: [[50, 4.36]], chu: ['4.36', '4,36'], mau: 'cam' },
+      ],
+    },
+      "Illustrative probability gains at fixed odds ratio.", "Minh hoạ mức tăng xác suất khi giữ tỷ số chênh cố định."),
+    p("Where does the same multiplier matter more?", "Cùng hệ số nhân tác động mạnh hơn ở đâu?"),
     h("What the model transforms",
       "Mô hình biến đổi đại lượng nào?"),
     p("A generalized linear model, or GLM, connects the expected outcome to a linear combination of predictors through a link function. For logistic regression the link is the logit, the natural logarithm of the odds. If p is the probability of returning, the odds are p divided by one minus p, and taking the logarithm gives a scale that can extend in either direction.",
@@ -108,8 +121,17 @@ ConvergenceWarning Maximum Likelihood optimization failed to converge. Check mle
       "Giả sử máy dự đoán 25 lượt mà thực tế có 30. Theo Poisson, độ lệch chuẩn là căn của 25, tức năm lượt, nên phần dư Pearson bằng năm lượt chênh chia cho năm, ra một. Ta bình phương từng phần dư như thế, cộng lại rồi chia cho số ngày trừ số hệ số đã khớp. Nếu mô hình mô tả đúng mức dao động, kết quả thường quanh một."),
     h("Why the holiday changes the diagnosis",
       "Vì sao kỳ nghỉ làm đổi chẩn đoán"),
-    p("The first fit leaves more variation than a simple Poisson model would suggest. Once we account for the holiday, the diagnostic drops below one, indicating less variation than that model expects. This example shows why checking the mean structure can matter more than switching to a distribution that automatically allows larger variance.",
-      "Mô hình đầu để lại biến thiên lớn hơn mức mô hình Poisson đơn giản gợi ý. Khi tính đến kỳ nghỉ, chỉ số chẩn đoán xuống dưới một, cho thấy biến thiên ít hơn mức mô hình kỳ vọng. Ví dụ này cho thấy vì sao kiểm cấu trúc trung bình có thể quan trọng hơn đổi sang phân phối tự động cho phép phương sai lớn hơn."),
+    p("The first fit leaves more variation than a simple Poisson model would suggest. Once we account for the holiday, the diagnostic drops below one, indicating less variation than that model expects. This example shows why checking the mean structure can matter more than switching to a distribution that automatically allows larger variance. Compare both bars with one.",
+      "Mô hình đầu để lại biến thiên lớn hơn mức mô hình Poisson đơn giản gợi ý. Khi tính đến kỳ nghỉ, chỉ số chẩn đoán xuống dưới một, cho thấy biến thiên ít hơn mức mô hình kỳ vọng. Ví dụ này cho thấy vì sao kiểm cấu trúc trung bình có thể quan trọng hơn đổi sang phân phối tự động cho phép phương sai lớn hơn. So hai cột với mốc một."),
+    hinh({ x: [0, 3], y: [0, 1.8], truc: ["Break indicator", "Biến kỳ nghỉ", "Dispersion", "Chỉ số phân tán"], ve: [
+      { cot: [[1, 1.418]], be: 0.6, mau: "xanh" },
+      { cot: [[2, 0.514]], be: 0.6, mau: "cam" },
+      { doan: [[0, 1], [3, 1]], mau: "den", net: "dut" },
+      { tai: [1, 1.57], chu: ["Omitted", "Bỏ qua"], mau: "den" },
+      { tai: [2, 0.68], chu: ["Included", "Đã tính"], mau: "den" }
+    ] },
+      "Poisson dispersion before and after modelling the break.", "Độ phân tán Poisson trước và sau khi tính kỳ nghỉ."),
+    p("Which model leaves less variation than expected?", "Mô hình nào còn ít biến thiên hơn dự kiến?"),
     p("The <code>NB</code> line gives a weekend ratio of 0.563 when we fix the extra dispersion parameter <code>alpha</code> at 0.01. Letting <code>negativebinomial</code> estimate it gives about 0.0077 before accounting for holidays. With the holiday included the estimate approaches zero and the fit fails to converge. That suggests movement toward the Poisson boundary, so we should treat the estimate cautiously.",
       "Dòng <code>NB</code> cho tỷ số cuối tuần 0,563 khi ta đặt sẵn mức phân tán thêm <code>alpha</code> bằng 0,01. Nếu để máy tự tìm mức ấy bằng <code>negativebinomial</code>, mô hình chưa biết kỳ nghỉ cho khoảng 0,0077. Thêm kỳ nghỉ thì ước lượng tiến sát không và phép khớp báo chưa hội tụ, nên ta chỉ đọc đây là dấu hiệu mô hình đang tiến về biên Poisson, chưa thể coi đó là ước lượng đáng tin."),
     p("This fits the diagnostic of 0.514. Once the holiday is included, counts vary less than Poisson predicts, while the negative binomial can only add variance. Switching just because the first diagnostic was 1.418 would miss the main feature of the data, a nine-day stretch with demand far below ordinary levels.",

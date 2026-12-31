@@ -1,4 +1,4 @@
-import { bai, link, h, p, soDo, chay, loi } from './_chung.mjs';
+import { bai, hinh, link, h, p, soDo, chay, loi } from './_chung.mjs';
 
 export default bai({
   lead: ["A safety analyst sends a regression table to the LabFlow team and highlights a negative number beside attendance. The team wants to know whether that number is measured in points or percentages and why a second column has a much smaller value. You’ll reconstruct the table and read each column in the context of a real comparison.",
@@ -35,8 +35,14 @@ semesters     -1.0909      0.017    -64.072      0.000      -1.124      -1.058
 risky_work     2.4758      0.060     40.926      0.000       2.357       2.594
 ==============================================================================
 R2 0.7185 0.7182`, 'python'),
-    p("The <code>base</code> line computes that starting score for everyone. The loop tries subtracting two points, subtracting one or making no change when <code>trained</code> is one. Subtract the fitted score from the recorded one to get a residual. A two-point miss contributes four when squared, compared with one for a one-point miss. Ordinary least squares, or OLS, lets the computer choose all four coefficients to minimize that sum.",
-      "Dòng <code>base</code> tính điểm như vừa làm cho từng người. Vòng lặp thử bớt hai điểm, bớt một điểm hoặc giữ nguyên khi <code>trained</code> bằng một, rồi lấy điểm thực trừ điểm đoán để có phần dư (residual). Sai hai điểm thì bình phương thành bốn, sai một điểm chỉ thành một, nên cộng các bình phương sẽ khiến những lần đoán trượt xa có sức nặng hơn. Bình phương tối thiểu thông thường (OLS) cho máy tự tìm cả bốn hệ số để tổng ấy nhỏ nhất."),
+    p("The <code>base</code> line computes that starting score for everyone. The loop tries subtracting two points, subtracting one or making no change when <code>trained</code> is one. Subtract the fitted score from the recorded one to get a residual. A two-point miss contributes four when squared, compared with one for a one-point miss. Ordinary least squares, or OLS, lets the computer choose all four coefficients to minimize that sum. Find the lowest dot.",
+      "Dòng <code>base</code> tính điểm như vừa làm cho từng người. Vòng lặp thử bớt hai điểm, bớt một điểm hoặc giữ nguyên khi <code>trained</code> bằng một, rồi lấy điểm thực trừ điểm đoán để có phần dư (residual). Sai hai điểm thì bình phương thành bốn, sai một điểm chỉ thành một, nên cộng các bình phương sẽ khiến những lần đoán trượt xa có sức nặng hơn. Bình phương tối thiểu thông thường (OLS) cho máy tự tìm cả bốn hệ số để tổng ấy nhỏ nhất. Tìm chấm thấp nhất."),
+    hinh({ x: [-2.5, 0.5], y: [6000, 8500], truc: ["Attendance coefficient", "Hệ số tham dự", "Sum of squared residuals", "Tổng bình phương phần dư"], ve: [
+      { diem: [[-2, 7959.8], [0, 7916.2]], mau: "xanh" },
+      { diem: [[-1, 6599]], chu: "6599", mau: "cam" }
+    ] },
+      "Three trials with other coefficients fixed.", "Ba lần thử giữ nguyên các hệ số khác."),
+    p("Which trial misses least in squared terms?", "Mức nào cho tổng bình phương nhỏ nhất?"),
     p("The formula follows the style used in R, with the outcome to the left of the tilde and predictors separated by plus signs to the right. The formula interface adds an intercept by default, so the first row is the fitted score for a visitor with zero semesters, no risky work and no guidance. The printed table selects the coefficient section of the summary to keep the output focused on the comparison.",
       "Công thức theo kiểu dùng trong R, với kết quả bên trái dấu ngã và biến giải thích ngăn bằng dấu cộng bên phải. Giao diện công thức mặc định thêm hệ số chặn (intercept) nên dòng đầu là điểm khớp cho khách có không học kỳ, không làm việc rủi ro và không dự hướng dẫn. Bảng in lấy phần hệ số trong tóm tắt để tập trung vào phép so."),
     h("Read across the attendance row",
@@ -104,8 +110,22 @@ obs_ci_upper     11.11
 Name: 0, dtype: float64`, 'python'),
     p("Both rows of <code>pair</code> have three semesters and risky work. Subtracting the first fitted score from the second cancels the experience and risk contributions, leaving the estimated attendance contrast of −1.005 points. The <code>conf_int</code> line gives its interval, and dividing the coefficient by its standard error reproduces the table’s t statistic. With attendance alone, adjusted R² falls from 0.7182 to 0.152 because we dropped two major sources of variation between users.",
       "Hai dòng trong <code>pair</code> đều có ba học kỳ và công việc rủi ro. Khi lấy điểm dòng sau trừ dòng trước, phần do kinh nghiệm và rủi ro tự triệt tiêu, để lại đúng hiệu ứng ước lượng của việc tham dự là −1,005 điểm. Dòng <code>conf_int</code> cho khoảng của hiệu ấy, còn phép chia hệ số cho sai số chuẩn cho ra cùng thống kê t như trong bảng. Cuối cùng, khi chỉ giữ biến tham dự, R² hiệu chỉnh giảm từ 0,7182 xuống 0,152 vì ta đã bỏ hai nguồn khác biệt lớn giữa người dùng."),
-    p("What if one nonattendee walks in right now and we need a range for that person? The last line calls <code>get_prediction</code> for both profiles and takes the first row, whose prediction is 8.196. The <code>mean_ci</code> columns give 8.07–8.32 for the mean of people like this, while <code>obs_ci</code> gives 5.28–11.11 for one person. The latter is about 23 times as wide because individuals can differ considerably from their group mean.",
-      "Vậy nếu người chưa dự bước vào phòng ngay bây giờ thì điểm của riêng người ấy sẽ nằm đâu? Dòng cuối dùng <code>get_prediction</code> cho hai hồ sơ rồi lấy dòng đầu, nơi dự đoán là 8,196. Hai cột bắt đầu bằng <code>mean_ci</code> cho khoảng 8,07–8,32 của trung bình cả nhóm người như thế, còn <code>obs_ci</code> cho khoảng dự đoán 5,28–11,11 của một người. Khoảng sau rộng hơn khoảng 23 lần vì còn phải tính đến chuyện từng người có thể lệch xa trung bình nhóm."),
+    p("What if one nonattendee walks in right now and we need a range for that person? The last line calls <code>get_prediction</code> for both profiles and takes the first row, whose prediction is 8.196. The <code>mean_ci</code> columns give 8.07–8.32 for the mean of people like this, while <code>obs_ci</code> gives 5.28–11.11 for one person. The latter is about 23 times as wide because individuals can differ considerably from their group mean. Compare widths around the same prediction.",
+      "Vậy nếu người chưa dự bước vào phòng ngay bây giờ thì điểm của riêng người ấy sẽ nằm đâu? Dòng cuối dùng <code>get_prediction</code> cho hai hồ sơ rồi lấy dòng đầu, nơi dự đoán là 8,196. Hai cột bắt đầu bằng <code>mean_ci</code> cho khoảng 8,07–8,32 của trung bình cả nhóm người như thế, còn <code>obs_ci</code> cho khoảng dự đoán 5,28–11,11 của một người. Khoảng sau rộng hơn khoảng 23 lần vì còn phải tính đến chuyện từng người có thể lệch xa trung bình nhóm. So độ rộng quanh cùng dự đoán."),
+    hinh({ x: [4, 12], y: [0.45, 2.55], cao: 237, truc: ["Error score", "Điểm lỗi", "", ""], ve: [
+      { doan: [[8.07, 2], [8.32, 2]], mau: "xanh", day: 4 },
+      { doan: [[8.07, 1.92], [8.07, 2.08]], mau: "xanh" },
+      { doan: [[8.32, 1.92], [8.32, 2.08]], mau: "xanh" },
+      { tai: [8.195, 2.26], chu: ["Mean", "Trung bình"], mau: "xanh" },
+      { diem: [[8.196, 2]], mau: "xanh" },
+      { doan: [[5.28, 1], [11.11, 1]], mau: "cam", day: 4 },
+      { doan: [[5.28, 0.92], [5.28, 1.08]], mau: "cam" },
+      { doan: [[11.11, 0.92], [11.11, 1.08]], mau: "cam" },
+      { tai: [8.195, 1.26], chu: ["Individual", "Cá nhân"], mau: "cam" },
+      { diem: [[8.196, 1]], mau: "cam" }
+    ] },
+      "Intervals for a group mean and one new person.", "Khoảng cho trung bình nhóm và một người mới."),
+    p("Which includes individual variation?", "Khoảng nào tính cả dao động cá nhân?"),
   ],
   tuKiem: [
     [["What does the intercept describe?","Hệ số chặn mô tả gì?"], ["It is the fitted mean when all numerical inputs are zero. Check whether that combination occurs before giving it a practical interpretation.","Đó là trung bình khớp khi mọi đầu vào số bằng không. Bạn kiểm tra tổ hợp ấy có xuất hiện trước khi diễn giải thực tế."]],

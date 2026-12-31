@@ -1,4 +1,4 @@
-import { bai, link, h, p, soDo, chay, loi } from './_chung.mjs';
+import { bai, hinh, link, h, p, soDo, chay, loi } from './_chung.mjs';
 
 export default bai({
   lead: ["A LabFlow coordinator wants to know whether people tend to spend more time in the room after the new screen appears. A few heavy users dominate the average, and the coordinator cares about the direction of a typical change. You’ll compare ranks, preserve the pairing of visits and build a permutation test that answers a clearly stated question.",
@@ -32,8 +32,17 @@ for values in (a, changed):
       "Thống kê U Mann–Whitney cho nhóm đầu đếm số lần thắng và nửa điểm đồng hạng. Chia cho số cặp có thể tạo giữa hai nhóm giúp giải thích thống kê dễ hơn cho người điều phối. P-value dùng giả thuyết không rằng phân phối giống nhau với quan sát độc lập, ở đây dùng xấp xỉ có tính đến đồng hạng."),
     h("What changes when the observations come in pairs?",
       "Khi quan sát đi theo cặp thì điều gì đổi?"),
-    p("Imagine three people whose hours change by two more, one less and four more. Sort the absolute sizes of their changes and give them ranks one, two and three. The positive changes receive ranks two and three, while the negative change gets rank one, so the positive side carries five of the six rank points.",
-      "Bạn hình dung ba người có số giờ đổi lần lượt tăng hai, giảm một và tăng bốn. Sắp độ lớn tuyệt đối của thay đổi rồi gán hạng một, hai và ba. Các thay đổi dương nhận hạng hai và ba, còn thay đổi âm nhận hạng một nên phía dương mang năm trong sáu điểm hạng."),
+    p("Imagine three people whose hours change by two more, one less and four more. Sort the absolute sizes of their changes and give them ranks one, two and three. The positive changes receive ranks two and three, while the negative change gets rank one, so the positive side carries five of the six rank points. Read hours above or below each bar.",
+      "Bạn hình dung ba người có số giờ đổi lần lượt tăng hai, giảm một và tăng bốn. Sắp độ lớn tuyệt đối của thay đổi rồi gán hạng một, hai và ba. Các thay đổi dương nhận hạng hai và ba, còn thay đổi âm nhận hạng một nên phía dương mang năm trong sáu điểm hạng. Đọc số giờ ở đầu mỗi cột."),
+    hinh({ x: [0, 4], y: [-2, 4], truc: ["Absolute rank", "Hạng theo độ lớn", "Signed rank", "Hạng có dấu"], ve: [
+      { cot: [[1, -1]], be: 0.65, mau: "cam" },
+      { cot: [[2, 2], [3, 3]], be: 0.65, mau: "xanh" },
+      { tai: [1, -1.4], chu: ["−1 h", "−1 giờ"], mau: "den" },
+      { tai: [2, 2.45], chu: ["+2 h", "+2 giờ"], mau: "den" },
+      { tai: [3, 3.45], chu: ["+4 h", "+4 giờ"], mau: "den" }
+    ] },
+      "Illustration of ranks with their original signs.", "Minh hoạ hạng giữ dấu thay đổi gốc."),
+    p("Why does four hours contribute three?", "Vì sao bốn giờ chỉ góp ba?"),
     p("The Wilcoxon signed-rank test uses this idea for independent pairs. Under a symmetric distribution of differences centered on zero, each nonzero difference is equally likely to have either sign given its magnitude. That gives us a reference distribution by flipping signs while keeping the magnitudes fixed.",
       "Kiểm định Wilcoxon dấu-hạng (signed-rank test) dùng ý tưởng này cho các cặp độc lập. Dưới phân phối hiệu đối xứng quanh không, mỗi hiệu khác không có cơ hội mang dấu dương hoặc âm ngang nhau khi biết độ lớn. Nhờ vậy ta có phân phối tham chiếu bằng cách đảo dấu trong khi giữ độ lớn."),
     p("If two changes share a magnitude, assign them the average of the ranks they occupy. Our exercise removes zero differences before ranking and uses an approximate calculation because repeated rounded values produce many ties. With very small samples, check how the chosen method handles ties and zeros before trusting an exact-looking probability.",
@@ -46,10 +55,20 @@ for values in (a, changed):
       "Các cách này thường gọi là phi tham số (nonparametric) vì có thể làm việc mà không chỉ định họ phân phối tổng thể cụ thể như họ chuẩn. Giả định vẫn quan trọng, còn thay đổi độ phân tán hoặc hình dạng có thể làm phát biểu về trung vị phức tạp hơn. Nếu nhóm cần trung bình để lập kế hoạch tổng sức chứa, bỏ độ lớn còn có thể mất thông tin hữu ích và giảm lực cho câu hỏi ấy."),
     h("What does a win mean for a room manager?",
       "Một lần thắng có nghĩa gì với quản lý phòng?"),
-    p("The original sample has just over half of its cross-group pairs favoring the new screen. That fraction survives the change to a thousand hours because the largest observation in the new group already beat every observation in the old group. The new mean, however, would make a staffing plan for this small sample look completely different.",
-      "Mẫu gốc có hơn một nửa số cặp giữa nhóm nghiêng về giao diện mới. Tỷ lệ ấy giữ nguyên khi đổi thành một nghìn giờ vì quan sát lớn nhất nhóm mới vốn đã vượt mọi quan sát nhóm cũ. Tuy nhiên trung bình mới sẽ làm kế hoạch nhân sự cho mẫu nhỏ này trông khác hẳn."),
-    p("An analyst might describe the winning fraction as the probability that the new screen helps an individual user. That would compare two potential outcomes for the same person, whereas our calculation pairs different people from the two groups. A frequent visitor can beat an occasional visitor even when the design has no effect on either of them.",
-      "Người phân tích có thể mô tả tỷ lệ thắng là xác suất giao diện mới giúp một người dùng cụ thể. Cách nói ấy so hai kết cục tiềm năng cho cùng người, còn phép tính của ta ghép người khác nhau từ hai nhóm. Khách thường xuyên có thể vượt khách thỉnh thoảng ghé ngay cả khi thiết kế không ảnh hưởng ai."),
+    p("The original sample has just over half of its cross-group pairs favoring the new screen. That fraction survives the change to a thousand hours because the largest observation in the new group already beat every observation in the old group. The new mean, however, would make a staffing plan for this small sample look completely different. Compare means while U stays at 218.5.",
+      "Mẫu gốc có hơn một nửa số cặp giữa nhóm nghiêng về giao diện mới. Tỷ lệ ấy giữ nguyên khi đổi thành một nghìn giờ vì quan sát lớn nhất nhóm mới vốn đã vượt mọi quan sát nhóm cũ. Tuy nhiên trung bình mới sẽ làm kế hoạch nhân sự cho mẫu nhỏ này trông khác hẳn. So trung bình khi U vẫn là 218,5."),
+    hinh({ x: [0, 2], y: [0, 74.112], soTruc: false, luoi: false, cao: 218, truc: ["", "", "Mean hours, new group", "Giờ trung bình nhóm mới"], ve: [
+      { cot: [[0.5, 8.57]], be: 0.56, mau: "xanh" },
+      { tai: [0.5, 13.781], chu: ["8.57", "8,57"], mau: "den" },
+      { tai: [0.5, 70.059], chu: ["Original", "Gốc"], mau: "den" },
+      { cot: [[1.5, 57.9]], be: 0.56, mau: "cam" },
+      { tai: [1.5, 63.111], chu: ["57.9", "57,9"], mau: "den" },
+      { tai: [1.5, 70.059], chu: ["1,000 h", "1.000 giờ"], mau: "den" }
+    ] },
+      "One altered clock reading among twenty.", "Một số đo đổi trong hai mươi người."),
+    p("Did the largest value overtake anyone?", "Giá trị vừa tăng có vượt thêm ai không?"),
+    p("An analyst might mistakenly describe the winning fraction as the probability that the new screen helps an individual user. That would compare two potential outcomes for the same person, whereas our calculation pairs different people from the two groups. A frequent visitor can beat an occasional visitor even when the design has no effect on either of them.",
+      "Người phân tích dễ hiểu nhầm tỷ lệ thắng là xác suất giao diện mới giúp một người dùng cụ thể. Cách nói ấy so hai kết cục tiềm năng cho cùng người, còn phép tính của ta ghép người khác nhau từ hai nhóm. Khách thường xuyên có thể vượt khách thỉnh thoảng ghé ngay cả khi thiết kế không ảnh hưởng ai."),
     p("For a small sample, a single change in rank can still matter. If you remove the largest observation altogether, you change the number of pairs and the set of users represented by the result. That makes the decision to exclude a record a question about data quality and the target population, even when the method is resistant to extreme magnitudes.",
       "Với mẫu nhỏ, chỉ một thay đổi thứ hạng vẫn có thể quan trọng. Nếu bỏ hẳn quan sát lớn nhất thì bạn đổi số cặp và tập người được kết quả đại diện. Vì thế quyết định loại hồ sơ là câu hỏi về chất lượng dữ liệu và tổng thể mục tiêu ngay cả khi phương pháp chịu được độ lớn cực đoan."),
     p("A useful report gives the number of observations, the winning fraction and the test result together. If the coordinator asks about a typical increase in hours, add a description of the paired differences in their original units. The ranking alone cannot tell the coordinator whether a typical gain is five minutes or an hour.",

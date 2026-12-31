@@ -1,4 +1,4 @@
-import { bai, p, h, loi, bang, chay, link, soDo } from './_chung.mjs';
+import { bai, hinh, p, h, loi, bang, chay, link, soDo } from './_chung.mjs';
 
 export const lesson = bai({
   lead: ["The safety lead asks whether LabFlow’s voluntary briefing works. You have a table of error scores and a meeting in half an hour. By the end of this lesson you’ll be able to turn that request into six distinct questions and explain which one the table can answer today.", "Trưởng nhóm an toàn hỏi buổi hướng dẫn tự nguyện của LabFlow có hiệu quả không. Bạn có bảng điểm lỗi và nửa giờ nữa phải họp. Học xong bạn sẽ tách được yêu cầu ấy thành sáu câu hỏi và giải thích bảng hiện có trả lời được câu nào ngay hôm nay."],
@@ -15,7 +15,17 @@ export const lesson = bai({
     p("Prediction asks about an unseen outcome. A score entered after an accident could predict that accident beautifully on paper, yet it would arrive too late to help staff. For the mechanics of fitting and testing predictions, follow the linked Machine Learning lesson.", "Dự đoán hỏi về kết quả chưa thấy. Điểm nhập sau sự cố có thể dự đoán sự cố ấy rất hay trên giấy nhưng lại đến quá muộn để nhân viên giúp. Bạn xem bài Machine Learning liên kết để học cách xây dựng và thử dự đoán."),
     p("A causal question compares what would happen to the same people under two choices. A mechanistic question asks how the change travels through the process, perhaps by teaching users to check a switch before starting. Even if a randomized trial shows fewer errors, you still need evidence about that step to explain why.", "Câu hỏi nhân quả so điều sẽ xảy ra với cùng những người ấy dưới hai lựa chọn. Câu hỏi cơ chế tìm cách thay đổi đi qua quy trình, chẳng hạn dạy người dùng kiểm công tắc trước khi khởi động. Dù thử nghiệm ngẫu nhiên cho thấy ít lỗi hơn, bạn vẫn cần bằng chứng về bước đó để giải thích vì sao."),
     h("One meeting, two different estimates", "Một cuộc họp, hai ước lượng khác nhau"),
-    p("Suppose eight of ten users are beginners and two are experienced. Within those groups, attendees score one and two points lower respectively. Giving both sides the same mix produces a reduction of eight tenths of one point plus two tenths of two points, or 1.2 points. Those fractions are weights, and in the real table we also separate users by risky work.", "Giả sử trong 10 người của LabFlow có 8 người mới và 2 người giàu kinh nghiệm. Nếu trong từng nhóm, người đã học ít hơn lần lượt 1 và 2 điểm lỗi, ta muốn cả hai phía cùng phản ánh cơ cấu ấy. Khi đó mức giảm chung là tám phần mười của 1 điểm cộng hai phần mười của 2 điểm, tức 1,2 điểm. Hai phần ấy gọi là trọng số, và trong bảng thật ta còn chia theo công việc rủi ro."),
+    p("Suppose eight of ten users are beginners and two are experienced. Within those groups, attendees score one and two points lower respectively. Giving both sides the same mix produces a reduction of eight tenths of one point plus two tenths of two points, or 1.2 points. Those fractions are weights, and in the real table we also separate users by risky work. Look for the larger contribution.", "Giả sử trong 10 người của LabFlow có 8 người mới và 2 người giàu kinh nghiệm. Nếu trong từng nhóm, người đã học ít hơn lần lượt 1 và 2 điểm lỗi, ta muốn cả hai phía cùng phản ánh cơ cấu ấy. Khi đó mức giảm chung là tám phần mười của 1 điểm cộng hai phần mười của 2 điểm, tức 1,2 điểm. Hai phần ấy gọi là trọng số, và trong bảng thật ta còn chia theo công việc rủi ro. Tìm phần đóng góp lớn hơn."),
+    hinh({ x: [0, 2], y: [0, 1.024], soTruc: false, luoi: false, cao: 218, truc: ["", "", "Contribution to reduction (points)", "Phần đóng góp vào mức giảm (điểm)"], ve: [
+      { cot: [[0.5, 0.8]], be: 0.56, mau: "xanh" },
+      { tai: [0.5, 0.872], chu: ["0.8", "0,8"], mau: "den" },
+      { tai: [0.5, 0.968], chu: ["Beginners", "Người mới"], mau: "den" },
+      { cot: [[1.5, 0.4]], be: 0.56, mau: "cam" },
+      { tai: [1.5, 0.472], chu: ["0.4", "0,4"], mau: "den" },
+      { tai: [1.5, 0.968], chu: ["Experienced", "Có kinh nghiệm"], mau: "den" }
+    ] },
+      "Illustration of the weighted reduction.", "Minh hoạ mức giảm sau khi nhân trọng số."),
+    p("Eight small gains outweigh two larger ones.", "Tám người giảm ít vẫn góp nhiều hơn hai người giảm mạnh."),
     chay(`import pandas as pd
 
 d = pd.read_csv("training.csv")
@@ -31,7 +41,22 @@ print("adjusted", round(float(((cells[1] - cells[0]) * weights).sum()), 3))`,
 cells 12
 adjusted -0.992`, "python"),
     p("After reading the file, the script averages scores by attendance and subtracts group zero from group one to get the raw gap of −2.195. The keys then identify experience and risk, and <code>unstack</code> puts the two averages side by side. The check stops the calculation if any group lacks a comparison.", "Dòng đầu sau khi đọc tệp tính điểm trung bình theo cờ tham gia, rồi lấy nhóm 1 trừ nhóm 0 để ra chênh lệch thô −2,195. Tiếp theo, <code>keys</code> chọn kinh nghiệm và loại việc, còn <code>unstack</code> đặt hai trung bình cạnh nhau trong từng nhóm. Nếu nhóm nào chỉ có người đã học, phép kiểm sẽ dừng vì thiếu số để so."),
-    p("Each group gets its share of the 3,000 users. Multiplying each difference by that share and adding the twelve contributions gives −0.992 points, close to the one-point reduction in the generator. In a real study, careful people might both attend more often and make fewer errors, leaving a difference this table cannot explain.", "Mỗi nhóm góp một phần bằng số người của nhóm chia cho cả 3.000 người. Khi nhân từng hiệu với phần ấy rồi cộng đủ 12 nhóm, ta được −0,992 điểm, sát mức giảm một điểm trong luật sinh dữ liệu. Trong khảo sát thật, nếu người cẩn thận vừa hay đi học vừa ít mắc lỗi, bảng này vẫn chưa tách được tác động của sự cẩn thận."),
+    p("Each group gets its share of the 3,000 users. Multiplying each difference by that share and adding the twelve contributions gives −0.992 points, close to the one-point reduction in the generator. In a real study, careful people might both attend more often and make fewer errors, leaving a difference this table cannot explain. Trace each dot back to zero.", "Mỗi nhóm góp một phần bằng số người của nhóm chia cho cả 3.000 người. Khi nhân từng hiệu với phần ấy rồi cộng đủ 12 nhóm, ta được −0,992 điểm, sát mức giảm một điểm trong luật sinh dữ liệu. Trong khảo sát thật, nếu người cẩn thận vừa hay đi học vừa ít mắc lỗi, bảng này vẫn chưa tách được tác động của sự cẩn thận. Dò từ mỗi chấm về mốc 0."),
+    hinh({ x: [-2.6, 0.3], y: [0.45, 2.55], cao: 237, truc: ["Score difference", "Chênh lệch điểm", "", ""], ve: [
+      { doan: [[0, 0.45], [0, 2.35]], mau: "xam", net: "dut" },
+      { doan: [[-2.195, 2], [0, 2]], mau: "xanh", day: 4 },
+      { doan: [[-2.195, 1.92], [-2.195, 2.08]], mau: "xanh" },
+      { doan: [[0, 1.92], [0, 2.08]], mau: "xanh" },
+      { tai: [-1.0975, 2.26], chu: ["Raw", "Thô"], mau: "xanh" },
+      { diem: [[-2.195, 2]], mau: "xanh" },
+      { doan: [[-0.992, 1], [0, 1]], mau: "cam", day: 4 },
+      { doan: [[-0.992, 0.92], [-0.992, 1.08]], mau: "cam" },
+      { doan: [[0, 0.92], [0, 1.08]], mau: "cam" },
+      { tai: [-0.496, 1.26], chu: ["Adjusted", "Đã chỉnh"], mau: "cam" },
+      { diem: [[-0.992, 1]], mau: "cam" }
+    ] },
+      "Attendees minus nonattendees, in points.", "Điểm nhóm đi học trừ nhóm không học."),
+    p("Which comparison lies closer to zero?", "Phép so nào gần 0 hơn?"),
     loi("A manager reads the raw difference as the benefit of sending every beginner to training. That would credit the session for experience people already had. Show both comparisons and explain what would still be missing if motivation influenced attendance and errors.", "Quản lý đọc chênh lệch thô thành lợi ích khi gửi mọi người mới đi học. Như vậy buổi học được tính công cả phần kinh nghiệm sẵn có. Bạn trình bày cả hai phép so và giải thích còn thiếu gì nếu động lực ảnh hưởng cả tham gia lẫn lỗi."),
     p("Before the meeting, decide what you would do if the two estimates disagreed in direction. You could inspect the number of people in each combination and ask how much of the difference came from comparing experienced users with beginners. If some combinations have very few people, a single unusual score could move the comparison considerably.", "Trước cuộc họp, bạn nghĩ xem sẽ làm gì nếu hai ước lượng trái dấu. Bạn có thể kiểm số người trong từng tổ hợp rồi hỏi bao nhiêu phần chênh lệch đến từ việc so người có kinh nghiệm với người mới. Nếu vài tổ hợp rất ít người, một điểm khác thường cũng có thể làm phép so đổi đáng kể."),
     p("For the safety lead, a practical next step is to choose a question about the invitation itself. You can randomly offer extra reminders while keeping the usual safety information available to everyone. That design measures the effect of the reminder policy, including the possibility that some people ignore it, and gives you a decision the team can actually implement.", "Với trưởng nhóm an toàn, bước tiếp theo thực tế là đặt câu hỏi về chính lời mời. Bạn có thể gửi ngẫu nhiên lời nhắc bổ sung trong khi ai cũng nhận thông tin an toàn thường lệ. Thiết kế đó đo tác động của chính sách nhắc lịch, kể cả khả năng một số người bỏ qua, và cho đội một quyết định thực hiện được."),

@@ -1,4 +1,4 @@
-import { bai, link, h, p, soDo, chay, loi } from './_chung.mjs';
+import { bai, hinh, link, h, p, soDo, chay, loi } from './_chung.mjs';
 
 export default bai({
   lead: ["A designer sees that people on the new LabFlow screen spent more hours in the rooms. Could the random assignment alone have put more frequent visitors in that group? You’ll replay the assignment under a precise claim about the screen, then use the replay to decide how much evidence the observed difference provides.",
@@ -40,8 +40,23 @@ tea = stats.fisher_exact([[3, 1], [1, 3]], alternative="greater")
 print("tea", round(tea.pvalue, 4))`,
 `0.3226 0 0.0002
 tea 0.2429`, 'python'),
-    p("In the dataset from " + link("statistics-data-science", "stats-ds-0-1-cai-dat", "Lesson 0.1", "bài 0.1")[0] + ", <code>new</code> marks the 3,039 people assigned the new screen and <code>hours</code> holds their post-experiment hours alongside those of the old group. Subtracting the old mean from the new gives our benchmark of 0.3226 hours. Now keep the labels in place and shuffle slips bearing the hours, dealing the first <code>n</code> to the new group and the rest to the old. That is what <code>permutation</code> and the two slices do 5,000 times.",
-      "Từ bộ dữ liệu ở " + link("statistics-data-science", "stats-ds-0-1-cai-dat", "Lesson 0.1", "bài 0.1")[1] + ", dòng <code>new</code> đánh dấu 3.039 người nhận giao diện mới, còn <code>hours</code> giữ số giờ sau thí nghiệm. Ta lấy trung bình nhóm mới trừ nhóm cũ để có mốc 0,3226 giờ. Bây giờ tưởng tượng giữ nguyên hai chồng nhãn rồi xáo các phiếu ghi giờ, phát cho nhóm mới đúng <code>n</code> phiếu đầu, phần còn lại cho nhóm cũ. Đó là việc <code>permutation</code> và hai lát cắt làm 5.000 lần."),
+    p("In the dataset from " + link("statistics-data-science", "stats-ds-0-1-cai-dat", "Lesson 0.1", "bài 0.1")[0] + ", <code>new</code> marks the 3,039 people assigned the new screen and <code>hours</code> holds their post-experiment hours alongside those of the old group. Subtracting the old mean from the new gives our benchmark of 0.3226 hours. Now keep the labels in place and shuffle slips bearing the hours, dealing the first <code>n</code> to the new group and the rest to the old. That is what <code>permutation</code> and the two slices do 5,000 times. Check beyond both dashed cutoffs.",
+      "Từ bộ dữ liệu ở " + link("statistics-data-science", "stats-ds-0-1-cai-dat", "Lesson 0.1", "bài 0.1")[1] + ", dòng <code>new</code> đánh dấu 3.039 người nhận giao diện mới, còn <code>hours</code> giữ số giờ sau thí nghiệm. Ta lấy trung bình nhóm mới trừ nhóm cũ để có mốc 0,3226 giờ. Bây giờ tưởng tượng giữ nguyên hai chồng nhãn rồi xáo các phiếu ghi giờ, phát cho nhóm mới đúng <code>n</code> phiếu đầu, phần còn lại cho nhóm cũ. Đó là việc <code>permutation</code> và hai lát cắt làm 5.000 lần. Nhìn ra ngoài hai nét đứt."),
+    hinh({ x: [-0.4, 0.4], y: [0, 591.1], truc: ["Difference (hours)", "Hiệu (giờ)", "Shuffles", "Lượt xáo"], ve: [
+      { cot: [
+        [-0.39, 0], [-0.37, 0], [-0.35, 0], [-0.33, 0], [-0.31, 0], [-0.29, 2],
+        [-0.27, 1], [-0.25, 2], [-0.23, 7], [-0.21, 17], [-0.19, 14], [-0.17, 50],
+        [-0.15, 85], [-0.13, 122], [-0.11, 185], [-0.09, 280], [-0.07, 369], [-0.05, 412],
+        [-0.03, 479], [-0.01, 514], [0.01, 483], [0.03, 472], [0.05, 421], [0.07, 344],
+        [0.09, 258], [0.11, 209], [0.13, 134], [0.15, 60], [0.17, 38], [0.19, 19],
+        [0.21, 18], [0.23, 3], [0.25, 2], [0.27, 0], [0.29, 0], [0.31, 0],
+        [0.33, 0], [0.35, 0], [0.37, 0], [0.39, 0],
+      ], be: 0.02, mau: "xanh" },
+      { doan: [[-0.3226, 0], [-0.3226, 500]], mau: "cam", net: "dut" },
+      { doan: [[0.3226, 0], [0.3226, 500]], mau: "cam", net: "dut" }
+    ] },
+      "5,000 shuffles against ±0.3226 hours.", "5.000 lượt xáo so với ±0,3226 giờ."),
+    p("Does any shuffle reach either cutoff?", "Có lượt xáo nào chạm một trong hai mốc không?"),
     p("The code counts ties as well as larger absolute differences. Adding one to the count and to the number of random permutations includes the observed arrangement in the comparison and prevents a zero estimate when none of the simulations reaches it. A very small result calls for more simulations if you need to resolve the exact size of the tail.",
       "Mã đếm cả trường hợp bằng nhau lẫn hiệu tuyệt đối lớn hơn. Cộng một vào số đếm và số hoán vị ngẫu nhiên đưa cách chia quan sát vào phép so và tránh ước lượng bằng không khi chưa lượt mô phỏng nào đạt tới. Nếu cần phân giải chính xác hơn phần đuôi rất nhỏ, bạn phải tăng số mô phỏng."),
     h("What a decision rule can get wrong",
@@ -54,8 +69,19 @@ tea 0.2429`, 'python'),
       "Nếu đặt mức ý nghĩa năm phần trăm trước khi nếm, ta bác bỏ giả thuyết không khi p-value không vượt mức ấy. Nếu cô chỉ đoán mà ta lại kết luận cô phân biệt được, đó là sai lầm loại I (type I error). Còn nếu cô thực sự có khả năng phân biệt nhưng kết quả chưa đủ để bác bỏ giả thuyết không, ta mắc sai lầm loại II (type II error). Với điểm rời rạc như số tách trà, xác suất báo động giả thực tế có thể thấp hơn trần đã chọn."),
     h("How much evidence can eight cups provide?",
       "Tám tách trà cho bao nhiêu bằng chứng?"),
-    p("Return to the tasting and suppose the tester gets three of the four milk-first cups right. To make that score by guessing, she can choose which of the four correct cups to leave out and which of the four other cups to include. That gives sixteen ways to score three, plus the single perfect arrangement that would be even more impressive.",
-      "Quay lại buổi nếm trà, giả sử người thử nhận đúng ba trong bốn tách rót sữa trước. Để đạt điểm ấy bằng cách đoán, cô có thể chọn bỏ một trong bốn tách đúng và lấy một trong bốn tách còn lại. Như vậy có mười sáu cách đạt điểm ba, cộng thêm một cách hoàn hảo còn ấn tượng hơn."),
+    p("Return to the tasting and suppose the tester gets three of the four milk-first cups right. To make that score by guessing, she can choose which of the four correct cups to leave out and which of the four other cups to include. That gives sixteen ways to score three, plus the single perfect arrangement that would be even more impressive. Add the last two columns.",
+      "Quay lại buổi nếm trà, giả sử người thử nhận đúng ba trong bốn tách rót sữa trước. Để đạt điểm ấy bằng cách đoán, cô có thể chọn bỏ một trong bốn tách đúng và lấy một trong bốn tách còn lại. Như vậy có mười sáu cách đạt điểm ba, cộng thêm một cách hoàn hảo còn ấn tượng hơn. Cộng hai cột cuối."),
+    hinh({ x: [-0.5, 4.5], y: [0, 42], truc: ["Correct milk-first picks", "Số tách sữa trước chọn đúng", "Ways", "Số cách"], ve: [
+      { cot: [[0, 1], [1, 16], [2, 36]], be: 0.8, mau: "xanh" },
+      { cot: [[3, 16], [4, 1]], be: 0.8, mau: "cam" },
+      { tai: [0, 4], chu: 1, mau: "den" },
+      { tai: [1, 19], chu: 16, mau: "den" },
+      { tai: [2, 39], chu: 36, mau: "den" },
+      { tai: [3, 19], chu: 16, mau: "den" },
+      { tai: [4, 4], chu: 1, mau: "den" }
+    ] },
+      "All seventy ways to choose four cups.", "Đủ bảy mươi cách chọn bốn tách."),
+    p("Which scores count toward the tail?", "Điểm nào được tính vào đuôi?"),
     p("A score of three therefore gives a tail probability of seventeen out of seventy, which is well above the five percent threshold. If she really has some skill but occasionally makes a mistake, the rule can easily miss it. We can see the trade-off without any complicated calculation because only a perfect performance can trigger rejection in this setup.",
       "Điểm ba vì thế cho xác suất đuôi mười bảy trên bảy mươi, cao hơn nhiều ngưỡng năm phần trăm. Nếu cô thực sự có khả năng nhưng thỉnh thoảng nhầm, quy tắc dễ bỏ sót điều đó. Ta thấy sự đánh đổi mà không cần tính phức tạp vì chỉ màn thể hiện hoàn hảo mới dẫn tới bác bỏ trong cách bố trí này."),
     p("To check the arithmetic with a library, make one row for each choice and one column for each actual preparation. The first row has three hits and one miss, and the second has one milk-first and three tea-first cups. Fisher’s exact test with <code>greater</code> includes both three and four hits, giving 0.2429 after rounding. For bookings, <code>scipy.stats.permutation_test</code> accepts a statistic of your choice, but the shuffling scheme still needs to match the design.",

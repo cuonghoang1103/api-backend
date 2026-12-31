@@ -1,4 +1,4 @@
-import { bai, p, h, loi, chay, link, soDo } from './_chung.mjs';
+import { bai, hinh, p, h, loi, chay, link, soDo } from './_chung.mjs';
 
 export const lesson = bai({
   lead: ["A manager sees a spike on the LabFlow chart and asks for the exact date, the number of bookings and the surrounding week. You could prepare a separate slide for every peak, or give the manager a chart that answers those follow-up questions directly. You’ll build that chart and decide what information should remain visible without interaction.", "Quản lý thấy đỉnh trên biểu đồ LabFlow rồi hỏi ngày chính xác, số lượt và tuần xung quanh. Bạn có thể làm slide riêng cho từng đỉnh hoặc đưa biểu đồ trả lời trực tiếp các câu hỏi tiếp theo. Bạn sẽ dựng hình ấy rồi quyết định thông tin nào cần hiện ngay cả khi không tương tác."],
@@ -33,7 +33,15 @@ print(d.loc[d.day.between(peak.day - pd.Timedelta(days=3),
 [53, 95, 98, 143, 94, 91, 65]`, "python"),
     p("The first lines sort dates and add a weekday name for the hover label. The line chart maps dates to horizontal position and bookings to height. The axis settings add a miniature overview and buttons that move backwards from the visible end or restore the full range.", "Dòng đầu sắp ngày rồi thêm tên thứ cho nhãn khi rê. Biểu đồ đường ánh xạ ngày vào vị trí ngang và lượt vào độ cao. Thiết lập trục thêm hình tổng quan nhỏ cùng nút lùi từ mốc cuối đang thấy hoặc khôi phục toàn khoảng."),
     p("The export embeds the plotting library so the recipient can open the HTML offline. Each file measured about 4.6 MB in the lab, making ten charts about 46 MB. When recipients have internet access, <code>include_plotlyjs=\"cdn\"</code> lets the browser fetch the library separately. After saving, the script counts dates, finds the peak and prints exactly seven surrounding observations because the button controls the axis span.", "Lệnh lưu đặt cả thư viện vẽ vào HTML để người nhận mở được khi không có mạng. Trên máy lab, mỗi tệp khoảng 4,6 MB, vậy gửi mười hình sẽ tốn khoảng 46 MB. Nếu người nhận có mạng, bạn có thể chọn <code>include_plotlyjs=\"cdn\"</code> để trình duyệt tải thư viện bên ngoài. Sau khi lưu, mã đếm số ngày, tìm đỉnh và in đúng bảy số quanh ngày ấy vì nút bảy ngày chỉ đổi khoảng trục."),
-    p("The full series shows recurring weekend dips and a deep trough in February. To see whether the peak of 143 bookings on October 7 persisted, narrow the slider around that date and compare the next three counts of 94, 91 and 65. A screenshot of the zoomed view alone would lose the context supplied by the overview.", "Nhìn toàn kỳ, bạn thấy các đáy cuối tuần lặp lại và một đợt giảm sâu vào tháng Hai. Để xem đỉnh 143 lượt ngày 07/10 có kéo dài không, hãy thu hẹp thanh trượt quanh ngày đó rồi đọc ba số tiếp theo là 94, 91 và 65. Nếu chỉ gửi ảnh chụp vùng phóng to, người nhận sẽ mất bối cảnh mà thanh tổng quan đang cung cấp."),
+    p("The full series shows recurring weekend dips and a deep trough in February. To see whether the peak of 143 bookings on October 7 persisted, narrow the slider around that date and compare the next three counts of 94, 91 and 65. A screenshot of the zoomed view alone would lose the context supplied by the overview. Follow the line past the peak.", "Nhìn toàn kỳ, bạn thấy các đáy cuối tuần lặp lại và một đợt giảm sâu vào tháng Hai. Để xem đỉnh 143 lượt ngày 07/10 có kéo dài không, hãy thu hẹp thanh trượt quanh ngày đó rồi đọc ba số tiếp theo là 94, 91 và 65. Nếu chỉ gửi ảnh chụp vùng phóng to, người nhận sẽ mất bối cảnh mà thanh tổng quan đang cung cấp. Dò đường sau đỉnh."),
+    hinh({ x: [3.5, 10.5], y: [30, 160], truc: ["October 2026", "Tháng 10/2026", "Bookings", "Lượt đặt"], ve: [
+      { gay: [[4, 53], [5, 95], [6, 98], [7, 143], [8, 94], [9, 91], [10, 65]], mau: "xanh" },
+      { diem: [[4, 53], [5, 95], [6, 98], [7, 143], [8, 94], [9, 91], [10, 65]], mau: "xanh" },
+      { doan: [[4, 100], [10, 100]], mau: "xam", net: "dut" },
+      { diem: [[7, 143]], chu: "143", mau: "cam" }
+    ] },
+      "Static zoom around 7 October.", "Ảnh tĩnh phóng quanh ngày 7 tháng 10."),
+    p("When does demand drop below 100?", "Khi nào nhu cầu xuống dưới 100?"),
     h("What belongs on a dashboard?", "Nên đưa gì lên bảng điều khiển?"),
     p("A dashboard brings related views and controls together for a recurring decision. For the shift lead, the first question might be whether any day exceeded capacity. The next question is when it happened and whether the same weekday repeatedly has trouble.", "Bảng điều khiển (dashboard) gom góc nhìn và điều khiển liên quan cho quyết định lặp lại. Với trưởng ca, câu đầu có thể là có ngày nào vượt sức chứa không. Câu sau là lúc nào và cùng thứ có gặp vấn đề liên tục không."),
     p("Put the threshold and the number of exceedances near the chart. Show the date range and when the data were refreshed, and make it clear whether a filter changes every panel or only one. The linked Data Engineering lessons cover building dashboards with Metabase and Superset.", "Bạn đặt ngưỡng và số lần vượt cạnh biểu đồ. Hiện khoảng ngày và lúc dữ liệu được làm mới, nói rõ bộ lọc đổi mọi khung hay chỉ một. Bài Data Engineering liên kết hướng dẫn dựng dashboard với Metabase và Superset."),
@@ -68,7 +76,18 @@ print(len(busy), len(d), busy.bookings.min(), busy.bookings.max())
 print(busy.groupby("weekday").size().to_dict())`,
       `23 480 101 143
 {'Friday': 2, 'Monday': 3, 'Thursday': 2, 'Tuesday': 5, 'Wednesday': 11}`, "python"),
-    p("The filter keeps only counts strictly above one hundred and the copy allows a new weekday column. Each point represents one qualifying date, while the dashed line shows the reference. The title supplies both counts even when the reader never touches the chart.", "Bộ lọc chỉ giữ số vượt hẳn một trăm, bản sao cho phép thêm cột thứ. Mỗi điểm đại diện một ngày đạt điều kiện, đường đứt hiện mốc. Tiêu đề cho cả hai số kể cả khi người đọc không chạm biểu đồ."),
+    p("The filter keeps only counts strictly above one hundred and the copy allows a new weekday column. Each point represents one qualifying date, while the dashed line shows the reference. The title supplies both counts even when the reader never touches the chart. Look for gaps between dots.", "Bộ lọc chỉ giữ số vượt hẳn một trăm, bản sao cho phép thêm cột thứ. Mỗi điểm đại diện một ngày đạt điều kiện, đường đứt hiện mốc. Tiêu đề cho cả hai số kể cả khi người đọc không chạm biểu đồ. Tìm khoảng trống giữa các chấm."),
+    hinh({ x: [0, 480], y: [95, 150], truc: ["Day index", "Ngày thứ", "Bookings", "Lượt đặt"], ve: [
+      { doan: [[0, 100], [480, 100]], mau: "xam", net: "dut" },
+      { diem: [
+        [262, 129], [395, 101], [402, 143], [407, 103], [409, 102], [411, 101],
+        [416, 104], [429, 104], [430, 106], [438, 107], [442, 102], [443, 102],
+        [444, 102], [450, 105], [451, 103], [463, 104], [465, 103], [467, 103],
+        [471, 106], [472, 106], [473, 102], [478, 104], [479, 107],
+      ], mau: "xanh", r: 3 }
+    ] },
+      "23 of 480 days exceeded 100 bookings.", "23 trong 480 ngày vượt 100 lượt."),
+    p("Do gaps mean zero bookings?", "Khoảng trống có nghĩa là không có lượt đặt nào không?"),
     p("The HTML and CSV use the same selected rows. The assertion compares their source dates with the actual trace, and the printed limits and weekday counts give you a way to inspect the selection. Separate dots avoid implying that the days between them also exceeded the threshold.", "HTML và CSV dùng cùng dòng đã chọn. Phép kiểm so ngày nguồn với chuỗi thật, giới hạn và số theo thứ in ra giúp bạn xem lựa chọn. Điểm riêng tránh gợi ý ngày giữa chúng cũng vượt ngưỡng."),
   ],
   tuKiem: [

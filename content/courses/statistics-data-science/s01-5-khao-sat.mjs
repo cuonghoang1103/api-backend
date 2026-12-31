@@ -1,4 +1,4 @@
-import { bai, p, h, loi, bang, chay, link, soDo } from './_chung.mjs';
+import { bai, hinh, p, h, loi, bang, chay, link, soDo } from './_chung.mjs';
 
 export const lesson = bai({
   lead: ["The safety lead wants to ask whether the briefing was clear and the equipment easy to use. Both topics are important, but someone who understood the briefing and struggled with the equipment has no good answer. You’ll draft a survey that separates those experiences and measure how much confidence to place in its responses.", "Trưởng nhóm an toàn muốn hỏi buổi hướng dẫn có rõ và thiết bị có dễ dùng không. Cả hai đều quan trọng nhưng người hiểu bài mà loay hoay với thiết bị khó trả lời. Bạn sẽ soạn khảo sát tách hai trải nghiệm ấy rồi đo mức tin cậy có thể đặt vào phản hồi."],
@@ -15,7 +15,15 @@ export const lesson = bai({
     p("Before sending the form widely, ask a few people to explain the question in their own words. If someone thinks switching off the device means turning off its display, you have found a wording problem before collecting responses.", "Trước khi gửi rộng, bạn nhờ vài người diễn đạt lại câu hỏi theo lời họ. Nếu có người hiểu “tắt máy” là tắt màn hình, bạn đã tìm được chỗ cần sửa trước khi đem số liệu ra so."),
     h("What the middle choice means", "Mức giữa nghĩa là gì?"),
     p("A Likert item asks how strongly someone agrees with a statement. For instance, ask whether the shutdown instructions were clear, offering strongly disagree, disagree, neither agree nor disagree, agree and strongly agree. A set of related items can form a scale if you have evidence they measure the same underlying idea.", "Một mục Likert hỏi mức đồng ý với phát biểu. Chẳng hạn hỏi hướng dẫn tắt máy có rõ không, cho các mức rất không đồng ý, không đồng ý, trung lập, đồng ý và rất đồng ý. Một tập mục liên quan có thể thành thang đo nếu có bằng chứng chúng đo cùng khái niệm."),
-    p("Imagine five people all choosing three. In another group two choose one, one chooses three and two choose five. Both groups average three, yet the second group contains four people with strong opinions. For a question about clarity, count the top two categories and show how many people answered.", "Giả sử năm người chọn mức 3, còn nhóm khác có hai người chọn 1, một người chọn 3 và hai người chọn 5. Cả hai nhóm đều có trung bình 3, nhưng ở nhóm thứ hai, bốn người có ý kiến rất rõ mà con số ấy che mất. Nếu trưởng nhóm muốn biết có bao nhiêu người thấy hướng dẫn rõ, ta nên đếm riêng mức 4 và 5 rồi báo cả số người trả lời."),
+    p("Imagine five people all choosing three. In another group two choose one, one chooses three and two choose five. Both groups average three, yet the second group contains four people with strong opinions. For a question about clarity, count the top two categories and show how many people answered. Compare the two clusters of five dots.", "Giả sử năm người chọn mức 3, còn nhóm khác có hai người chọn 1, một người chọn 3 và hai người chọn 5. Cả hai nhóm đều có trung bình 3, nhưng ở nhóm thứ hai, bốn người có ý kiến rất rõ mà con số ấy che mất. Nếu trưởng nhóm muốn biết có bao nhiêu người thấy hướng dẫn rõ, ta nên đếm riêng mức 4 và 5 rồi báo cả số người trả lời. So hai nhóm năm chấm."),
+    hinh({ x: [0.5, 5.5], y: [0, 4], truc: ["Choice", "Mức chọn", "", ""], ve: [
+      { diem: [[3, 2.0], [3, 2.32], [3, 2.64], [3, 2.96], [3, 3.28]], mau: "xanh" },
+      { diem: [[1, 1], [1, 1.32], [3, 1], [5, 1], [5, 1.32]], mau: "cam" },
+      { tai: [1, 2.7], chu: "A", mau: "den" },
+      { tai: [2, 1], chu: "B", mau: "den" }
+    ] },
+      "Illustration of two groups averaging three.", "Minh hoạ hai nhóm cùng trung bình ba."),
+    p("Which group splits between extremes?", "Nhóm nào chia về hai cực?"),
     h("Simulate a survey with missing voices", "Mô phỏng khảo sát thiếu tiếng nói"),
     p("Imagine sending a hundred invitations and getting thirty replies, twenty-four of them favorable. That gives you 80% among respondents. If all seventy silent users were dissatisfied, the overall share would be 24%. If every one of them was satisfied, it could reach 94%. The exercise uses precisely these two extremes to show how much the missing answers matter.", "Giả sử đội gửi 100 lời mời mà chỉ có 30 người trả lời, trong đó 24 người khen hướng dẫn rõ. Bạn có thể nói 24 trên 30 người trả lời hài lòng, tức 80%. Nếu cả 70 người im lặng đều không hài lòng thì tỷ lệ trong toàn nhóm chỉ là 24%, còn nếu họ đều hài lòng thì tỷ lệ có thể lên đến 94%. Ta sẽ dùng chính cách tính hai đầu ấy trong bài tập."),
     p("The training file from lesson 0.1 contains no survey answers. For this exercise, pretend that attendees with fewer errors tend to agree that the instructions were clear. We can then make satisfied people more likely to reply and see how far the reported share moves.", "Tệp training ở bài 0.1 không chứa câu trả lời khảo sát. Trong bài tập này, giả sử người đã học ít lỗi hơn có xu hướng đồng ý hướng dẫn rõ. Sau đó ta cho người hài lòng dễ trả lời hơn để thấy tỷ lệ báo cáo đổi bao xa."),
@@ -69,7 +77,22 @@ print("full", round(good.mean(), 3))`,
 0.623 0.965
 full 0.847`, "python"),
     p("The first rule gives everyone the same chance to respond. The second reuses the same random numbers but favors people with positive answers. In this simulation a score below eight corresponds to the top two categories in the earlier code.", "Luật đầu cho mọi người cơ hội phản hồi ngang nhau. Luật sau dùng lại dãy số nhưng ưu tiên người có câu trả lời tích cực. Trong mô phỏng này điểm dưới tám tương ứng hai mức cao nhất trong đoạn mã trước."),
-    p("The lower limit counts only known favorable answers and divides by everyone invited. The upper limit adds every missing case to the numerator. A higher response rate can narrow this range even while the respondents alone give a more biased estimate.", "Cận dưới chỉ đếm câu thuận lợi đã biết và chia cho mọi người được mời. Cận trên cộng mọi ca thiếu vào tử số. Tỷ lệ phản hồi cao hơn có thể thu hẹp khoảng dù riêng người trả lời cho ước lượng lệch hơn."),
+    p("The lower limit counts only known favorable answers and divides by everyone invited. The upper limit adds every missing case to the numerator. A higher response rate can narrow this range even while the respondents alone give a more biased estimate. Compare each dot with the dashed full-group rate.", "Cận dưới chỉ đếm câu thuận lợi đã biết và chia cho mọi người được mời. Cận trên cộng mọi ca thiếu vào tử số. Tỷ lệ phản hồi cao hơn có thể thu hẹp khoảng dù riêng người trả lời cho ước lượng lệch hơn. So mỗi chấm với tỷ lệ toàn nhóm ở nét đứt."),
+    hinh({ x: [0, 100], y: [0.45, 2.55], cao: 237, truc: ["Favourable (%)", "Tỷ lệ thuận lợi (%)", "", ""], ve: [
+      { doan: [[84.7, 0.45], [84.7, 2.35]], mau: "xam", net: "dut" },
+      { doan: [[24.2, 2], [95, 2]], mau: "xanh", day: 4 },
+      { doan: [[24.2, 1.92], [24.2, 2.08]], mau: "xanh" },
+      { doan: [[95, 1.92], [95, 2.08]], mau: "xanh" },
+      { tai: [59.6, 2.26], chu: "391", mau: "xanh" },
+      { diem: [[82.9, 2]], mau: "xanh" },
+      { doan: [[62.3, 1], [96.5, 1]], mau: "cam", day: 4 },
+      { doan: [[62.3, 0.92], [62.3, 1.08]], mau: "cam" },
+      { doan: [[96.5, 0.92], [96.5, 1.08]], mau: "cam" },
+      { tai: [79.4, 1.26], chu: "881", mau: "cam" },
+      { diem: [[94.7, 1]], mau: "cam" }
+    ] },
+      "Dots show respondents, spans bound the invited group.", "Chấm chỉ tỷ lệ ở người trả lời, đoạn chỉ giới hạn cho cả nhóm mời."),
+    p("Is the dot farther off on the shorter span?", "Đoạn ngắn hơn có chấm lệch xa hơn không?"),
   ],
   tuKiem: [
     [["What is wrong with “clear and useful”?", "“Rõ và hữu ích” có vấn đề gì?"], ["One person may agree with only half the sentence. Separate items let you see which part needs work.", "Một người có thể chỉ đồng ý nửa câu. Tách mục giúp thấy phần cần cải thiện."]],

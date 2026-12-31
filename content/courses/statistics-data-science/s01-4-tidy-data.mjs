@@ -1,4 +1,4 @@
-import { bai, p, h, loi, chay, link, soDo } from './_chung.mjs';
+import { bai, hinh, p, h, loi, chay, link, soDo } from './_chung.mjs';
 
 export const lesson = bai({
   lead: ["The safety team sends you a spreadsheet with one column for each month. Next month they will add another column, and the report will silently ignore it. You’ll design a table that accepts a new month as new data and a project that can rebuild the report from the original records.", "Đội an toàn gửi bảng tính mỗi tháng một cột. Tháng sau họ thêm cột và báo cáo sẽ lặng lẽ bỏ qua. Bạn sẽ thiết kế bảng nhận tháng mới như dữ liệu mới và dự án có thể dựng lại báo cáo từ bản ghi gốc."],
@@ -30,7 +30,18 @@ print(long.groupby("period").hours.agg(["size", "count", "sum"]))`,
 period        \u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020
 after      2      1  2.0
 before     2      2  3.0`, "python"),
-    p("In the final line, size counts both people in each period, while count includes only known durations. The earlier total of three hours covers two people and the later two hours cover only user one. Reporting a one-hour drop would silently treat user two’s missing duration as zero.", "Trong dòng cuối, <code>size</code> đếm cả hai người ở mỗi kỳ, còn <code>count</code> chỉ đếm người có số giờ. Vì vậy tổng trước thay đổi là 3 giờ của hai người, còn tổng sau chỉ là 2 giờ của người số 1. Nếu báo rằng số giờ đã giảm một tiếng, bạn đã ngầm coi ô trống của người số 2 là 0."),
+    p("In the final line, size counts both people in each period, while count includes only known durations. The earlier total of three hours covers two people and the later two hours cover only user one. Reporting a one-hour drop would silently treat user two’s missing duration as zero. Follow user 1 along the line.", "Trong dòng cuối, <code>size</code> đếm cả hai người ở mỗi kỳ, còn <code>count</code> chỉ đếm người có số giờ. Vì vậy tổng trước thay đổi là 3 giờ của hai người, còn tổng sau chỉ là 2 giờ của người số 1. Nếu báo rằng số giờ đã giảm một tiếng, bạn đã ngầm coi ô trống của người số 2 là 0. Lần theo đường nối của người 1."),
+    hinh({ x: [0, 3], y: [0, 4], truc: ["", "", "Hours", "Giờ"], ve: [
+      { tai: [1, 3.6], chu: ["Before", "Trước"], mau: "den" },
+      { tai: [2, 3.6], chu: ["After", "Sau"], mau: "den" },
+      { diem: [[1, 0.0]], chu: "0", mau: "xanh" },
+      { diem: [[1, 3]], chu: "3", mau: "cam" },
+      { diem: [[2, 2]], chu: "2", mau: "xanh" },
+      { doan: [[1, 0], [2, 2]], mau: "xanh" },
+      { tai: [2, 3], chu: ["Missing", "Thiếu"], mau: "cam" }
+    ] },
+      "User 2 has three hours before and an unknown value after.", "Người 2 có ba giờ trước và thiếu số đo sau."),
+    p("Can we draw the second line?", "Ta nối được đường thứ hai chưa?"),
     loi("An analyst joins every rating to every booking in the same room because both tables contain a room number. A room with ten ratings and twenty bookings produces two hundred pairs, inflating counts on both sides. Aggregate each table to the intended unit before joining.", "Nhà phân tích ghép mọi đánh giá với mọi lượt đặt cùng phòng vì hai bảng đều có mã phòng. Phòng có mười đánh giá và hai mươi lượt đặt sinh hai trăm cặp, làm phồng số đếm hai phía. Bạn tổng hợp từng bảng về đơn vị định dùng trước khi ghép."),
     h("Give each file a job", "Giao cho mỗi tệp một việc"),
     p("A colleague who opens your project should be able to tell which files came from outside and which can be rebuilt. Put the untouched exports in <code>data/raw</code> and the validated tables in <code>data/processed</code>. Keep the transformation script at the project root and document the order of execution in a short README.", "Đồng nghiệp mở dự án cần nhận ra tệp nào từ bên ngoài và tệp nào dựng lại được. Bạn đặt bản xuất nguyên vẹn trong <code>data/raw</code> và bảng đã kiểm trong <code>data/processed</code>. Đặt script biến đổi ở gốc dự án và ghi thứ tự chạy trong README ngắn."),
@@ -71,7 +82,17 @@ hours.to_parquet("data/processed/hours.parquet", index=False)
 totals.to_csv("reports/hours.csv")
 print(len(users), len(hours), totals.to_dict())`,
       `6000 12000 {'hours_after': 49052.4, 'hours_before': 47658.5}`, "python"),
-    p("The loop creates four directories, and the conditional protects the preserved input on a second run. After reading that copy we keep one-time attributes such as the return flag in the user table and reshape the two hour measurements. Checking unique users and unique user-period pairs explains why 6,000 people must yield exactly 12,000 hour records.", "Vòng đầu tạo bốn thư mục, rồi điều kiện kiểm tra tệp gốc để lần chạy thứ hai không chép đè lên bản đã lưu. Sau khi đọc bản ấy, ta tách thông tin chỉ ghi một lần mỗi người, chẳng hạn cờ đặt lại, khỏi hai lần đo giờ bằng <code>melt</code>. Phép kiểm mã duy nhất và cặp người–kỳ duy nhất giúp giải thích vì sao 6.000 người phải cho đúng 12.000 dòng giờ."),
+    p("The loop creates four directories, and the conditional protects the preserved input on a second run. After reading that copy we keep one-time attributes such as the return flag in the user table and reshape the two hour measurements. Checking unique users and unique user-period pairs explains why 6,000 people must yield exactly 12,000 hour records. Compare the two row counts.", "Vòng đầu tạo bốn thư mục, rồi điều kiện kiểm tra tệp gốc để lần chạy thứ hai không chép đè lên bản đã lưu. Sau khi đọc bản ấy, ta tách thông tin chỉ ghi một lần mỗi người, chẳng hạn cờ đặt lại, khỏi hai lần đo giờ bằng <code>melt</code>. Phép kiểm mã duy nhất và cặp người–kỳ duy nhất giúp giải thích vì sao 6.000 người phải cho đúng 12.000 dòng giờ. So số dòng hai bảng."),
+    hinh({ x: [0, 2], y: [0, 15360.0], soTruc: false, luoi: false, cao: 218, truc: ["", "", "Rows", "Số dòng"], ve: [
+      { cot: [[0.5, 6000]], be: 0.56, mau: "xanh" },
+      { tai: [0.5, 7080.0], chu: "6000", mau: "den" },
+      { tai: [0.5, 14520.0], chu: ["Users", "Người"], mau: "den" },
+      { cot: [[1.5, 12000]], be: 0.56, mau: "cam" },
+      { tai: [1.5, 13080.0], chu: "12000", mau: "den" },
+      { tai: [1.5, 14520.0], chu: ["User-periods", "Người theo kỳ"], mau: "den" }
+    ] },
+      "One user contributes two monthly measurements.", "Một người góp hai lần đo theo tháng."),
+    p("Did the number of people double?", "Số người có tăng gấp đôi không?"),
     p("The totals check compares the two layouts at the original precision. The final writes replace derived files and leave the original bytes intact. To process a new export, create a new dated input and update the documented source rather than silently replacing the old one.", "Phép kiểm tổng so hai bố cục ở độ chính xác gốc. Các lệnh ghi cuối thay tệp dẫn xuất và giữ nguyên byte gốc. Khi xử lý bản xuất mới, bạn tạo đầu vào mới có ngày và cập nhật nguồn đã ghi thay vì âm thầm thay bản cũ."),
     p("The final check offers a quick way to locate a mistake. If the earlier total still reads 47,658.5 hours but the later total no longer reads 49,052.4, inspect the transformation of the later column. If both totals double, check whether a join matched each user to several rows.", "Trong bản mẫu, phép kiểm tổng giờ cuối cùng còn cho bạn một cách tìm lỗi rất nhanh. Nếu tổng trước thay đổi vẫn là 47.658,5 giờ nhưng tổng sau không còn là 49.052,4 giờ, bạn biết nên xem lại cách chuyển cột giờ sau. Nếu cả hai tổng đều tăng gấp đôi, hãy kiểm xem bảng có bị ghép thêm một lần với nhiều dòng cùng mã người hay không."),
   ],

@@ -1,4 +1,4 @@
-import { bai, p, h, loi, chay, link, soDo } from './_chung.mjs';
+import { bai, hinh, p, h, loi, chay, link, soDo } from './_chung.mjs';
 
 export const lesson = bai({
   lead: ["A colleague says the new booking screen gained twenty minutes per person. You get the same number in pandas, yet her report describes regular users and yours covers everyone. You’ll turn five habits into checks that let both of you find the first place your definitions diverge.", "Đồng nghiệp báo màn hình đặt phòng mới giúp mỗi người dùng thêm hai mươi phút. Bạn tính bằng pandas ra cùng con số, nhưng báo cáo của chị ấy nói về khách quen còn của bạn tính mọi người. Bạn sẽ tập năm thói quen để cả hai tìm được chỗ định nghĩa bắt đầu khác nhau."],
@@ -32,7 +32,20 @@ all 6000
 prior use 5970 [('new', 16), ('old', 14)]
 returned 1317 [('new', 2311), ('old', 2342)]`, "python"),
     p("A duplicate row would give one person twice the influence on the average. That’s why the script checks for unique, present identifiers immediately after reading the file, then checks the two screen labels and the zero-or-one booking flag. Both hour measurements must be present and nonnegative. Printing the inferred types helps you spot a numeric column that arrived as text.", "Nếu một người có hai dòng, trung bình tính theo dòng sẽ cho người ấy sức nặng gấp đôi. Bởi vậy ngay sau khi đọc tệp, ta kiểm mã vừa duy nhất vừa có mặt, rồi xem tên màn hình có nằm trong hai nhóm dự kiến và cờ đặt lại có đúng 0 hoặc 1 không. Hai cột giờ phải đủ số và không âm, còn dòng in kiểu dữ liệu giúp nhận ra trường hợp cột số bị đọc thành chữ."),
-    p("Filtering for returners because they seem more engaged can remove precisely the users whose choice the screen could influence. Of the original 6,000 people, 5,970 had used a room previously, and only 1,317 remain after both filters. Return to the original table to compare the two screens across everyone assigned.", "Nếu chỉ giữ người đặt lại vì nghĩ họ dùng LabFlow nghiêm túc hơn, bạn sẽ bỏ mất những người chưa quay lại, trong khi chính giao diện mới có thể đã thay đổi quyết định của họ. Chẳng hạn trong 6.000 người ban đầu có 5.970 người từng dùng phòng, nhưng sau hai lần lọc chỉ còn 1.317 người. Muốn so hai màn hình trên toàn bộ người được chia nhóm, ta phải quay về bảng gốc."),
+    p("Filtering for returners because they seem more engaged can remove precisely the users whose choice the screen could influence. Of the original 6,000 people, 5,970 had used a room previously, and only 1,317 remain after both filters. Return to the original table to compare the two screens across everyone assigned. Compare the last bar with the first two.", "Nếu chỉ giữ người đặt lại vì nghĩ họ dùng LabFlow nghiêm túc hơn, bạn sẽ bỏ mất những người chưa quay lại, trong khi chính giao diện mới có thể đã thay đổi quyết định của họ. Chẳng hạn trong 6.000 người ban đầu có 5.970 người từng dùng phòng, nhưng sau hai lần lọc chỉ còn 1.317 người. Muốn so hai màn hình trên toàn bộ người được chia nhóm, ta phải quay về bảng gốc. So cột cuối với hai cột đầu."),
+    hinh({ x: [0, 3], y: [0, 7680.0], soTruc: false, luoi: false, cao: 218, truc: ["", "", "People left", "Số người còn lại"], ve: [
+      { cot: [[0.5, 6000]], be: 0.56, mau: "xanh" },
+      { tai: [0.5, 6540.0], chu: "6000", mau: "den" },
+      { tai: [0.5, 7260.0], chu: ["All", "Ban đầu"], mau: "den" },
+      { cot: [[1.5, 5970]], be: 0.56, mau: "cam" },
+      { tai: [1.5, 6510.0], chu: "5970", mau: "den" },
+      { tai: [1.5, 7260.0], chu: ["Prior use", "Từng dùng"], mau: "den" },
+      { cot: [[2.5, 1317]], be: 0.56, mau: "tim" },
+      { tai: [2.5, 1857.0], chu: "1317", mau: "den" },
+      { tai: [2.5, 7260.0], chu: ["Returned", "Đặt lại"], mau: "den" }
+    ] },
+      "People remaining after successive filters.", "Số người còn lại sau từng bước lọc."),
+    p("Which filter removes most people?", "Bộ lọc nào loại nhiều người nhất?"),
     loi("It’s tempting to keep people who returned because they seem more engaged. If the screen changes who returns, the two remaining groups may differ in motivation even after a fair assignment. Keep the full comparison and label the narrower result separately.", "Dễ muốn giữ người quay lại vì họ có vẻ tích cực hơn. Nếu màn hình làm thay đổi ai quay lại thì hai nhóm còn lại có thể khác động lực dù ban đầu chia công bằng. Bạn giữ phép so đầy đủ và ghi riêng kết quả cho nhóm hẹp."),
     h("Third habit, make the calculation repeatable", "Thói quen thứ ba, làm cho phép tính chạy lại được"),
     p("Suppose the analyst sampled a hundred people to check individual durations. Tomorrow she wants to inspect the same records after a correction. A fixed random state helps her repeat the draw on the same ordered input, and a saved list of identifiers lets her follow those people even when the file order changes.", "Giả sử nhà phân tích chọn một trăm người để kiểm từng thời lượng. Ngày mai chị muốn xem lại đúng các bản ghi ấy sau khi sửa. Trạng thái ngẫu nhiên cố định giúp lặp lượt rút trên đầu vào cùng thứ tự, còn danh sách mã đã lưu giúp tìm lại đúng người kể cả khi tệp đổi thứ tự."),
@@ -77,7 +90,15 @@ print(round(60 * (means["new"] - means["old"]), 2))`,
 {'new': 8.3346, 'old': 8.012}
 19.36`, "python"),
     p("Pandas supplies the reference triples of screen, headcount and total hours. DuckDB reads the file again, counting rows and adding hours before sorting the groups in the same order. Polars plans the scan first and executes it at collection. The assertion requires identical headcounts and totals rounded to one decimal place.", "Bắt đầu từ pandas, ta lấy từng nhóm theo màn hình rồi ghi tên, số người và tổng giờ làm mốc đối chiếu. DuckDB đọc lại tệp bằng SQL, đếm dòng và cộng giờ trước khi sắp nhóm cùng thứ tự. Bên Polars, <code>scan_csv</code> mới chỉ lên kế hoạch, tới <code>collect</code> mới lấy kết quả. Câu <code>assert</code> buộc cả ba cách cho cùng số người và cùng tổng giờ đến một chữ số thập phân."),
-    p("Subtract before rounding and multiply by sixty because each hour contains sixty minutes. The observed gap is about nineteen minutes per assigned user, including people with no prior use. That wording gives your colleague enough information to decide whether her regular-user report answers the same question.", "Bạn trừ trước khi làm tròn rồi nhân sáu mươi vì mỗi giờ có sáu mươi phút. Chênh lệch quan sát khoảng mười chín phút mỗi người được chia nhóm, kể cả người chưa từng dùng. Cách viết ấy đủ để đồng nghiệp quyết định báo cáo khách quen có trả lời cùng câu hỏi không."),
+    p("Subtract before rounding and multiply by sixty because each hour contains sixty minutes. The observed gap is about nineteen minutes per assigned user, including people with no prior use. That wording gives your colleague enough information to decide whether her regular-user report answers the same question. Read the distance between dots.", "Bạn trừ trước khi làm tròn rồi nhân sáu mươi vì mỗi giờ có sáu mươi phút. Chênh lệch quan sát khoảng mười chín phút mỗi người được chia nhóm, kể cả người chưa từng dùng. Cách viết ấy đủ để đồng nghiệp quyết định báo cáo khách quen có trả lời cùng câu hỏi không. Nhìn khoảng cách giữa hai chấm."),
+    hinh({ x: [7.9, 8.5], y: [0, 2], cao: 180, truc: ["Mean hours", "Giờ trung bình", "", ""], ve: [
+      { doan: [[8.012, 1], [8.3346, 1]], mau: "xam" },
+      { diem: [[8.012, 1]], chu: ["Old", "Cũ"], mau: "xanh" },
+      { diem: [[8.3346, 1]], chu: ["New", "Mới"], mau: "cam" },
+      { tai: [8.1733, 0.6], chu: ["19.36 min", "19,36 phút"], mau: "den" }
+    ] },
+      "Same month, different screens.", "Cùng một tháng, hai màn hình khác nhau."),
+    p("Is this a before–after comparison?", "Đây có phải phép so trước–sau không?"),
   ],
   tuKiem: [
     [["Does a float prove a duration is in hours?", "Kiểu float có chứng minh thời lượng tính bằng giờ không?"], ["The type describes the representation. The source definition and a checked record establish the unit.", "Kiểu chỉ mô tả cách biểu diễn. Định nghĩa nguồn và bản ghi đã kiểm mới xác nhận đơn vị."]],

@@ -42,7 +42,11 @@ export default bai({
     {
       "Sid": "DenyUnapprovedRegions",
       "Effect": "Deny",
-      "NotAction": ["iam:*", "sts:*"],
+      "NotAction": [
+        "budgets:*", "ce:*", "cloudfront:*", "globalaccelerator:*",
+        "health:*", "iam:*", "organizations:*", "route53:*",
+        "route53domains:*", "sts:*", "support:*", "waf:*", "wafv2:*"
+      ],
       "Resource": "*",
       "Condition": {
         "StringNotEquals": {
@@ -52,8 +56,8 @@ export default bai({
     }
   ]
 }`),
-    p("If attached to the relevant OU, this SCP blocks matching requests. It does not grant the exceptions any permissions. NotAction keeps IAM and STS outside the regional denial. The example leaves other ways to change audit coverage open, and the requested region does not establish where every byte is stored. Review global dependencies before rollout.",
-      "Khi gắn vào OU phù hợp, SCP này chặn yêu cầu khớp luật. Ngoại lệ không tự được cấp quyền. NotAction đưa IAM và STS ra ngoài lệnh cấm theo vùng. Mẫu còn hở các cách khác để đổi phạm vi ghi nhật ký, còn vùng nhận yêu cầu không chứng minh nơi lưu từng byte. Đội cần rà các dịch vụ toàn cục trước khi áp dụng."),
+    p("If attached to the relevant OU, this SCP blocks matching requests. It does not grant the exceptions any permissions. Consider an engineer in Singapore updating a Route 53 record. The request goes to a global endpoint in us-east-1, outside the two approved regions. If NotAction listed only IAM and STS, the regional denial would block that change. The same issue can affect CloudFront and Support. The sample also exempts Organizations and other services the team uses. The example leaves other ways to change audit coverage open, and the requested region does not establish where every byte is stored. Inventory other global endpoints, including those outside us-east-1. Keep FullAWSAccess in place and test in a pilot account in a test OU before applying the denial higher up.",
+      "Khi gắn vào OU phù hợp, SCP này chặn yêu cầu khớp luật. Ngoại lệ không tự được cấp quyền. Một kỹ sư ở Singapore sửa bản ghi Route 53. Yêu cầu đi tới điểm cuối toàn cầu ở us-east-1, ngoài hai vùng đã duyệt. Nếu NotAction chỉ liệt kê IAM và STS thì luật vùng sẽ chặn cả lần sửa này. CloudFront và Support cũng có thể gặp lỗi tương tự. Mẫu còn miễn Organizations và các dịch vụ khác đội sử dụng. Mẫu còn hở các cách khác để đổi phạm vi ghi nhật ký, còn vùng nhận yêu cầu không chứng minh nơi lưu từng byte. Đội rà các điểm cuối toàn cầu khác, kể cả ngoài us-east-1. Giữ FullAWSAccess và thử trên một tài khoản trong OU thử nghiệm trước khi gắn lệnh cấm lên cấp cao hơn."),
     p("Consider a fourth request from the administrator. A deployment needs a service in a third region, but the team has permission to create machines only in the two approved regions. The regional denial still applies even if the deployment tool retries with the same role. Check the requested action and the region in the audit event before asking for a change.",
       "Bạn xét yêu cầu thứ tư của quản trị viên. Đợt triển khai cần dịch vụ ở vùng thứ ba nhưng đội chỉ được bật máy ở hai vùng đã duyệt. Luật vùng vẫn áp dụng dù công cụ triển khai thử lại bằng cùng vai trò. Bạn kiểm hành động và vùng yêu cầu trong sự kiện kiểm toán trước khi xin thay đổi."),
     loi("A team removes the regional policy at the root because one project needs a new service. Every member account loses the restriction. Instead, design a narrow exception with an expiry date, review it in Git and monitor it. Moving an account into another OU cannot override a denial inherited from the root.",
@@ -68,13 +72,13 @@ export default bai({
   phut: 35,
   viec: [
     ["Draw four OUs for three product teams with development, test and production accounts. Mark the independent log account and explain who can read it.", "Vẽ bốn OU cho ba đội sản phẩm có tài khoản phát triển, kiểm thử và sản xuất. Đánh dấu tài khoản nhật ký riêng và giải thích ai được đọc."],
-    ["Evaluate an administrator starting a machine in Singapore, the same person stopping CloudTrail and a new employee launching in Tokyo. Classify five controls by when they act.", "Xét quản trị viên bật máy ở Singapore, cùng người đó dừng CloudTrail và nhân viên mới bật máy ở Tokyo. Phân loại năm kiểm soát theo thời điểm tác động."],
+    ["Evaluate an administrator starting a machine in Singapore, the same person stopping CloudTrail and a new employee launching in Tokyo. Would the administrator still be able to update Route 53 if you removed route53:* from NotAction? Explain which region the policy sees. Classify five controls by when they act.", "Xét quản trị viên bật máy ở Singapore, cùng người đó dừng CloudTrail và nhân viên mới bật máy ở Tokyo. Nếu bỏ route53:* khỏi NotAction, quản trị viên còn sửa được Route 53 không? Giải thích luật nhìn thấy vùng nào. Phân loại năm kiểm soát theo thời điểm tác động."],
   ],
   giai: [
     p("Put nine application accounts under Workloads and keep Log Archive under Security. Grant auditors read access and restrict application teams to delivering logs. Infrastructure and Sandbox complete the four branches.",
       "Đặt chín tài khoản ứng dụng dưới Workloads và giữ Log Archive dưới Security. Cấp quyền đọc cho kiểm toán viên và giới hạn đội ứng dụng ở việc gửi nhật ký. Infrastructure và Sandbox là hai nhánh còn lại."),
-    p("The first request can pass. The second meets an explicit denial and the third lacks an IAM grant. Blocking trail deletion, stopping logging and unapproved launches are preventive. Reporting public SSH and missing tags is detective.",
-      "Yêu cầu đầu có thể qua. Yêu cầu thứ hai gặp lệnh cấm tường minh, yêu cầu thứ ba thiếu quyền IAM. Chặn xoá trail, dừng ghi và bật máy ngoài vùng là phòng ngừa. Báo SSH công khai và thiếu nhãn là phát hiện."),
+    p("The first request can pass. The second meets an explicit denial and the third lacks an IAM grant. With the exception, the administrator’s IAM grant can take effect. Without it, aws:RequestedRegion is us-east-1 and the denial wins even if the record points to Singapore. Blocking trail deletion, stopping logging and unapproved launches are preventive. Reporting public SSH and missing tags is detective.",
+      "Yêu cầu đầu có thể qua. Yêu cầu thứ hai gặp lệnh cấm tường minh, yêu cầu thứ ba thiếu quyền IAM. Có ngoại lệ thì quyền IAM của quản trị viên có thể phát huy. Bỏ ngoại lệ, aws:RequestedRegion là us-east-1 nên lệnh cấm thắng dù bản ghi trỏ về Singapore. Chặn xoá trail, dừng ghi và bật máy ngoài vùng là phòng ngừa. Báo SSH công khai và thiếu nhãn là phát hiện."),
   ],
   tuKiem: [
     [["Can AdministratorAccess override the SCP?", "AdministratorAccess vượt SCP được không?"],

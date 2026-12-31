@@ -41,6 +41,12 @@ import G06_4 from './agt-06-4.mjs';
 import G06_5 from './agt-06-5.mjs';
 import G06_6 from './agt-06-6.mjs';
 import G06_7 from './agt-06-7.mjs';
+import G07_1 from './agt-07-1.mjs';
+import G07_2 from './agt-07-2.mjs';
+import G07_3 from './agt-07-3.mjs';
+import G07_4 from './agt-07-4.mjs';
+import G07_5 from './agt-07-5.mjs';
+import G07_6 from './agt-07-6.mjs';
 
 export const GIANG = {
   'agt-0-1-vong-lap-agent': G00_1,
@@ -85,4 +91,10 @@ export const GIANG = {
   'agt-6-5-lenh-trong-du-lieu': G06_5,
   'agt-6-6-ro-du-lieu': G06_6,
   'agt-6-7-lab': G06_7,
+  'agt-7-1-eval-agent-khac-gi': G07_1,
+  'agt-7-2-xay-bo-eval': G07_2,
+  'agt-7-3-tieu-chi-thanh-cong': G07_3,
+  'agt-7-4-chay-eval-tu-dong': G07_4,
+  'agt-7-5-chay-lai-thi-khac': G07_5,
+  'agt-7-6-lab': G07_6,
 };

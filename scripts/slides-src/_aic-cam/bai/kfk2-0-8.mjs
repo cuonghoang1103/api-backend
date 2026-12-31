@@ -3,7 +3,7 @@ const m = M; export const { canh, them } = taoCanh();
 // Bài 0.8 — Kafka là gì, từ đâu ra. Số đo: hai mô phỏng của bài chữ; phiên bản: kafka.apache.org/community/downloads; Cloudflare: blog 07/2022. Kiểm 31/12/2026.
 export const meta = { so: '0.8', slug: '00-01-kafka-la-gi', web: 'kafka-0-8-bat-dau-tai-day', ten: 'Cuốn sổ giao ca không ai được xé', en: 'The logbook nobody may tear', icon: '📒', moc: 'Kafka là gì, bằng lời đời thường, và nó từ đâu ra', sau: '0.9 · Khi nào cần Kafka, khi nào không', chuong: CH[0],
   bar: [['notebook-pen', 'The logbook'], ['book-a', 'New words'], ['network', 'Many wires'], ['rotate-ccw', 'Read again'], ['history', 'History'], ['scale', 'What it is not'], ['shield-alert', 'Attackers'], ['flag', 'Your turn']],
-  lienKet: [['PostgreSQL', 'cuongthai.com/courses/postgresql', 'khongphai'], ['Queues & Background Jobs', 'cuongthai.com/courses/queues-background-jobs', 'khongphai']],
+  lienKet: [['PostgreSQL', 'cuongthai.com/courses/postgresql', 'khongphai'], ['Queues & Background Jobs', 'cuongthai.com/courses/background-jobs', 'khongphai']],
   hoi: ['Kafka có phải cơ sở dữ liệu không?', 'Nó giữ dữ liệu trên đĩa thật, nhưng chỉ ghi thêm vào cuối và đọc tuần tự.', 'Muốn hỏi phòng nào còn trống thì vẫn hỏi PostgreSQL. Kafka kể chuyện gì đã xảy ra, theo thứ tự.'] };
 
 them('on', 'Cuốn sổ giao ca', ['Chào bạn. Sáu giờ sáng ở quầy trực một toà nhà. Ca đêm sắp về, ca ngày còn kẹt xe.', 'Không ai gặp ai. Vậy mà chuyện đêm qua vẫn tới đủ mọi bộ phận, nhờ một cuốn sổ đặt trên bàn.', 'Kafka chính là cuốn sổ đó, phóng lớn cho cả nghìn máy chủ cùng viết và cùng đọc.'],

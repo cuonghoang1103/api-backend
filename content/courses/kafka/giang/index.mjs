@@ -9,6 +9,21 @@ import G01_2 from './kfk-01-2.mjs';
 import G01_3 from './kfk-01-3.mjs';
 import G01_4 from './kfk-01-4.mjs';
 import G01_5 from './kfk-01-5.mjs';
+import G02_1 from './kfk-02-1.mjs';
+import G02_2 from './kfk-02-2.mjs';
+import G02_3 from './kfk-02-3.mjs';
+import G02_4 from './kfk-02-4.mjs';
+import G02_5 from './kfk-02-5.mjs';
+import G03_1 from './kfk-03-1.mjs';
+import G03_2 from './kfk-03-2.mjs';
+import G03_3 from './kfk-03-3.mjs';
+import G03_4 from './kfk-03-4.mjs';
+import G03_5 from './kfk-03-5.mjs';
+import G04_1 from './kfk-04-1.mjs';
+import G04_2 from './kfk-04-2.mjs';
+import G04_3 from './kfk-04-3.mjs';
+import G04_4 from './kfk-04-4.mjs';
+import G04_5 from './kfk-04-5.mjs';
 
 export const GIANG = {
   'kafka-0-1-mo-hinh': G00_1,
@@ -21,4 +36,19 @@ export const GIANG = {
   'kafka-1-3-replication': G01_3,
   'kafka-1-4-luu-tru': G01_4,
   'kafka-1-5-lab': G01_5,
+  'kafka-2-1-producer-co-ban': G02_1,
+  'kafka-2-2-key-partition': G02_2,
+  'kafka-2-3-acks-retry': G02_3,
+  'kafka-2-4-idempotent-batch': G02_4,
+  'kafka-2-5-lab': G02_5,
+  'kafka-3-1-consumer-co-ban': G03_1,
+  'kafka-3-2-consumer-group': G03_2,
+  'kafka-3-3-commit-offset': G03_3,
+  'kafka-3-4-rebalance': G03_4,
+  'kafka-3-5-lab': G03_5,
+  'kafka-4-1-ba-muc': G04_1,
+  'kafka-4-2-idempotent-consumer': G04_2,
+  'kafka-4-3-transaction': G04_3,
+  'kafka-4-4-thu-tu-dlq': G04_4,
+  'kafka-4-5-lab': G04_5,
 };

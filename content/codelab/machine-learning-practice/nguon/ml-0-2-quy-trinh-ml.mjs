@@ -15,10 +15,10 @@ def pair(a, b):
     'A lighthouse keeps a log of nights when the lamp failed. The keeper wants to learn from early nights, choose settings on later ones, and judge the choice on the latest nights.|Ngọn hải đăng ghi lại những đêm đèn bị hỏng. Người gác muốn học từ các đêm đầu, chọn cấu hình trên các đêm sau rồi chấm lựa chọn trên những đêm mới nhất.',
     `rows is a list of (night number, failed), where failed is 0 or 1. Rows may be in any order. first and second are night numbers with first < second.
 Nights before first are train. Nights from first up to but not including second are validation. All other nights are test.
-Return ([(rows, failures) for train, validation, test in that order], baseline). baseline is the accuracy on test of always predicting the more common label in train, or 0 when the labels are equally common in train.
+Return ([(rows, failures) for train, validation, test in that order], baseline). baseline is the accuracy on test of always predicting the more common label in train, and when both labels are equally common in train, always predict label 0.
 baseline is None when train or test is empty.|rows là danh sách cặp (số thứ tự đêm, hỏng), hỏng là 0 hoặc 1. Các dòng có thể xếp lộn xộn. first và second là số thứ tự đêm, first < second.
 Đêm trước first thuộc tập học. Đêm từ first đến trước second thuộc tập xác nhận. Các đêm còn lại thuộc tập kiểm.
-Trả tuple gồm danh sách 3 cặp (số dòng, số đêm hỏng) theo thứ tự tập học, tập xác nhận, tập kiểm, rồi đến baseline. baseline là tỷ lệ đúng trên tập kiểm khi luôn đoán nhãn nhiều hơn trong tập học, hai nhãn bằng nhau thì đoán 0.
+Trả tuple gồm danh sách 3 cặp (số dòng, số đêm hỏng) theo thứ tự tập học, tập xác nhận, tập kiểm, rồi đến baseline. baseline là tỷ lệ đúng trên tập kiểm khi luôn đoán nhãn nhiều hơn trong tập học, hai nhãn nhiều như nhau thì luôn đoán nhãn 0.
 baseline là None khi tập học hoặc tập kiểm rỗng.`,
     'calendar_split(rows, first, second)', `parts = [[], [], []]
 for night, failed in rows:

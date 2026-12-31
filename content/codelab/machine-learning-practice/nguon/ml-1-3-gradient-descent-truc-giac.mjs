@@ -37,9 +37,9 @@ return [(t, (t-target)**2) for t in path[:-1]], path[-1]`,
   viet('An unfair race of rates|Cuộc đua tốc độ thiếu công bằng',
     'A kite workshop compares learning rates for its string-length model. A colleague let each rate continue from where the previous one stopped, so the last rate always looked best.|Xưởng làm diều so các tốc độ học cho mô hình tính độ dài dây. Một đồng nghiệp để tốc độ sau chạy tiếp từ chỗ tốc độ trước dừng lại, nên tốc độ cuối lúc nào cũng trông tốt nhất.',
     `For each rate in rates, start again from start and take exactly steps steps, steps >= 1. The loss at t is (t - target)**2 and one step replaces t by t - rate*2*(t - target).
-Compare the final loss with the loss at start: 'down' when smaller, 'same' when equal, 'up' when larger.
+Compare the final loss with the loss at start: 'down' when smaller, 'same' when equal, 'up' when larger. Compare the two numbers directly, with no tolerance.
 Return (best rate, statuses). statuses follows the order of rates. best rate has the smallest final loss, and ties go to the earlier rate. An empty rates gives (None, []).|Với mỗi tốc độ trong rates, bạn bắt đầu lại từ start và đi đúng steps bước, steps >= 1. Độ sai tại t là (t - target)**2, mỗi bước thay t bằng t - rate*2*(t - target).
-So độ sai cuối với độ sai tại start: nhỏ hơn là 'down', bằng nhau là 'same', lớn hơn là 'up'.
+So độ sai cuối với độ sai tại start: nhỏ hơn là 'down', bằng nhau là 'same', lớn hơn là 'up'. So thẳng hai con số, không đặt ngưỡng sai số.
 Trả tuple (tốc độ tốt nhất, danh sách trạng thái) theo thứ tự của rates. Tốc độ tốt nhất có độ sai cuối nhỏ nhất, bằng nhau thì lấy tốc độ đứng trước. rates rỗng trả (None, []).`,
     'race(rates, start, target, steps)', `if not rates:
     return None, []

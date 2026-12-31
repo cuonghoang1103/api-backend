@@ -6411,100 +6411,100 @@ khong tai: 2.500 V ; co tai 10k: 1.667 V
         "timeLimitSeconds": 720,
         "questions": [
           {
-            "question": "A 5 V circuit has a push button in series with an LED and a 220 Ω resistor. The button is NOT pressed (open circuit). You put the multimeter probes on the two contacts of the button, voltage mode. What do you expect to read?|||Một mạch 5 V có nút bấm nối tiếp với LED và điện trở 220 Ω. Nút CHƯA bấm (mạch hở). Bạn đặt hai que đồng hồ vào hai chân của nút, ở chế độ đo điện áp. Bạn mong đợi đọc được gì?",
+            "question": "In the ideal circuit model a 5 V source, an open switch, an LED and a 220 Ω resistor are in series. What voltage is across the open switch?|||Trong mô hình lý tưởng, nguồn 5 V, công tắc hở, LED và điện trở 220 Ω mắc nối tiếp. Điện áp hai đầu công tắc hở là bao nhiêu?",
             "options": [
-              "0 V, because no current flows|||0 V, vì không có dòng điện chạy",
-              "About 2.5 V, because the supply is shared between the gap and the resistor|||Khoảng 2,5 V, vì nguồn được chia đều giữa khe hở và điện trở",
-              "About 5 V, because with no current there is no voltage drop on the resistor and LED, so the whole supply sits across the gap|||Khoảng 5 V, vì không có dòng thì không có sụt áp trên điện trở và LED, nên toàn bộ điện áp nguồn nằm trên khe hở",
-              "13.6 mA, the LED current|||13,6 mA, dòng của LED"
+              "About 0 V|||Khoảng 0 V",
+              "About 2.5 V|||Khoảng 2,5 V",
+              "About 5 V|||Khoảng 5 V",
+              "About 3 V|||Khoảng 3 V"
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: C is right (lesson 1.1). With the loop open the current is 0, so the drop on the 220 Ω resistor is 0 × 220 = 0 V and the gap carries all 5 V (run 01-dap-an: 'gap = 5.000 V'). The tempting answer A mixes up 'no current' with 'no voltage': an open gap has no current but it has the full voltage, which is why touching an open switch on a high-voltage line is dangerous. D gives a current, but a voltmeter reads volts.|||VI: C đúng (bài 1.1). Mạch hở thì dòng bằng 0, nên sụt áp trên điện trở 220 Ω là 0 × 220 = 0 V và khe hở gánh cả 5 V (chạy 01-dap-an: 'ap qua khe ho = 5.000 V'). Phương án A hấp dẫn nhất nhưng SAI: nó lẫn 'không có dòng' với 'không có điện áp'. Khe hở không có dòng nhưng có đủ điện áp, nên chạm vào công tắc hở trên đường điện cao áp rất nguy hiểm. D nêu một dòng điện, trong khi vôn kế đọc ra vôn."
+            "explanation": "With the switch open, current is zero. In this model the full supply voltage appears across the gap.|||Khi công tắc hở, dòng điện bằng 0. Trong mô hình này, toàn bộ điện áp nguồn nằm giữa hai tiếp điểm."
           },
           {
-            "question": "You connect a 100 Ω resistor rated 1/4 W (0.25 W) across a 12 V supply 'just for a second' to test it. What happens?|||Bạn nối một điện trở 100 Ω loại 1/4 W (0,25 W) trực tiếp vào nguồn 12 V 'chỉ một giây' để thử. Chuyện gì xảy ra?",
+            "question": "In the ideal calculation, what power would a 100 Ω resistor dissipate across 12 V compared with its 0.25 W rating?|||Theo phép tính lý tưởng, điện trở 100 Ω mắc vào 12 V sẽ tiêu tán công suất bao nhiêu so với định mức 0,25 W?",
             "options": [
-              "It dissipates 1.44 W, about 5.8 times its rating, so it gets very hot and may burn|||Nó toả 1,44 W, gấp khoảng 5,8 lần định mức, nên rất nóng và có thể cháy",
-              "Nothing, the current is only 120 mA and that is small|||Không sao cả, dòng chỉ 120 mA, nhỏ",
-              "It dissipates 0.25 W because that is what is printed on the package|||Nó toả 0,25 W vì đó là con số ghi trên linh kiện",
-              "It dissipates 0.12 W, since power is the current in amperes|||Nó toả 0,12 W, vì công suất bằng dòng tính bằng ampe"
+              "About 1.44 W, above its rating|||Khoảng 1,44 W, vượt định mức",
+              "About 0.12 W, below its rating|||Khoảng 0,12 W, dưới định mức",
+              "About 0.25 W, at its rating|||Khoảng 0,25 W, đúng định mức",
+              "About 0.0144 W, below rating|||Khoảng 0,0144 W, dưới định mức"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: A is right (lesson 1.2). P = V² ÷ R = 144 ÷ 100 = 1.44 W, which is 5.76 times the 0.25 W rating (run 01-dap-an). The maximum safe voltage for this resistor is √(0.25 × 100) = 5 V. B is the tempting one: 120 mA sounds small, but power is V × I = 12 × 0.12, not the current alone. C confuses the rating (a limit) with the power actually dissipated.|||VI: A đúng (bài 1.2). P = V² ÷ R = 144 ÷ 100 = 1,44 W, gấp 5,76 lần định mức 0,25 W (chạy 01-dap-an). Điện áp tối đa an toàn cho điện trở này là √(0,25 × 100) = 5 V. B hấp dẫn nhất nhưng SAI: 120 mA nghe nhỏ, song công suất là V × I = 12 × 0,12, không chỉ là dòng. C nhầm định mức (một giới hạn) với công suất thật sự toả ra."
+            "explanation": "P = V² / R = 144 / 100 = 1.44 W. This is 5.76 times the rating, so the resistor can overheat.|||P = V² / R = 144 / 100 = 1,44 W. Công suất này gấp 5,76 lần định mức nên điện trở có thể quá nhiệt."
           },
           {
             "question": "You use a divider of two 10 kΩ resistors from 5 V so the middle point should be 2.5 V. Then you connect a 10 kΩ sensor input from the middle point to GND. What is the middle voltage now?|||Bạn dùng cầu chia áp hai điện trở 10 kΩ từ nguồn 5 V để điểm giữa là 2,5 V. Sau đó bạn nối một đầu vào cảm biến 10 kΩ từ điểm giữa xuống GND. Điện áp điểm giữa bây giờ là bao nhiêu?",
             "options": [
-              "Still 2.5 V, a divider always gives the ratio of its two resistors|||Vẫn 2,5 V, cầu chia áp luôn cho đúng tỉ lệ hai điện trở của nó",
-              "About 3.3 V, the extra resistor raises the voltage|||Khoảng 3,3 V, điện trở thêm làm điện áp tăng lên",
-              "0 V, the extra resistor shorts the middle point|||0 V, điện trở thêm làm chập điểm giữa",
-              "About 1.67 V, because the bottom resistor and the load are in parallel (5 kΩ), so the bottom part is smaller|||Khoảng 1,67 V, vì điện trở dưới và tải mắc song song (5 kΩ), nên phần dưới nhỏ đi"
+              "About 2.5 V|||Khoảng 2,5 V",
+              "About 3.3 V|||Khoảng 3,3 V",
+              "About 0 V|||Khoảng 0 V",
+              "About 1.67 V|||Khoảng 1,67 V"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: D is right (lesson 1.3). The bottom resistor in parallel with the load is 10 kΩ ∥ 10 kΩ = 5 kΩ, so Vout = 5 × 5 ÷ (10 + 5) = 1.667 V (run 01-dap-an: 'co tai 10k: 1.667 V'). A is the tempting one: the 2.5 V formula holds only when the load resistance is much larger (≥ 10×) than the bottom resistor. A divider is for measuring, not for powering something.|||VI: D đúng (bài 1.3). Điện trở dưới song song với tải là 10 kΩ ∥ 10 kΩ = 5 kΩ, nên Vout = 5 × 5 ÷ (10 + 5) = 1,667 V (chạy 01-dap-an: 'co tai 10k: 1.667 V'). A hấp dẫn nhất nhưng SAI: công thức 2,5 V chỉ đúng khi điện trở tải lớn hơn nhiều (từ khoảng 10 lần) so với điện trở dưới. Cầu chia áp dùng để đo, không dùng để cấp nguồn."
+            "explanation": "The sensor puts another 10 kΩ in parallel with the lower resistor. The effective lower resistance is 5 kΩ, giving 5 × 5 / 15 ≈ 1.67 V.|||Cảm biến mắc thêm 10 kΩ song song với điện trở dưới. Điện trở tương đương phía dưới là 5 kΩ, cho 5 × 5 / 15 ≈ 1,67 V."
           },
           {
             "question": "On an Arduino UNO (int is 16 bit) this code reads raw = 1000 from analogRead and prints about 18 mV instead of about 4882 mV. Code: uint16_t mv = raw * 5000u / 1024u; What is the bug?|||Trên Arduino UNO (int là 16 bit), mã sau đọc raw = 1000 từ analogRead và in ra khoảng 18 mV thay vì khoảng 4882 mV. Mã: uint16_t mv = raw * 5000u / 1024u; Lỗi là gì?",
             "options": [
               "The ADC is broken and reads a wrong raw value|||ADC hỏng nên đọc sai giá trị raw",
-              "The product 1000 × 5000 = 5,000,000 does not fit in 16 bit; it wraps around silently before the division. Cast to 32 bit first|||Tích 1000 × 5000 = 5.000.000 không vừa 16 bit; nó bị cắt vòng một cách thầm lặng trước phép chia. Phải ép kiểu 32 bit trước",
-              "The divisor 1024 should be 1023 to be exact|||Số chia 1024 phải là 1023 mới đúng",
+              "The 16-bit product wraps before division|||Tích 16 bit bị tràn trước khi chia",
+              "The divisor should be 1023 instead of 1024|||Số chia phải là 1023 thay cho 1024",
               "Vref is 3.3 V, so 5000 must be replaced by 3300|||Vref là 3,3 V nên phải thay 5000 bằng 3300"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "EN: B is right (lessons 1.3 and 1.5). 5,000,000 modulo 65,536 is 19,264, and 19,264 ÷ 1024 gives 18 (run 01-dap-an: '16 bit: 18 mV ; 32 bit: 4882 mV'). The compiler gives no error. C is tempting because 1023 vs 1024 is a real debate, but it changes the result only by a tiny amount, not from 4882 to 18. Fix: (uint32_t)raw * 5000u / 1024u.|||VI: B đúng (bài 1.3 và 1.5). 5.000.000 chia lấy dư cho 65.536 được 19.264, rồi 19.264 ÷ 1024 ra 18 (chạy 01-dap-an: '16 bit: 18 mV ; 32 bit: 4882 mV'). Trình biên dịch không báo lỗi gì. C hấp dẫn vì 1023 so với 1024 là một tranh luận có thật, nhưng nó chỉ làm kết quả lệch rất nhỏ, không thể từ 4882 xuống 18. Cách sửa: (uint32_t)raw * 5000u / 1024u."
+            "explanation": "The 16-bit product wraps from 5,000,000 to 19,264. Integer division gives 18. Cast raw to uint32_t before multiplying to preserve the product.|||Tích 16 bit quay vòng từ 5.000.000 thành 19.264. Phép chia nguyên cho 18. Ép raw sang uint32_t trước khi nhân để giữ đủ tích."
           },
           {
             "question": "A sensor node has a 2000 mAh battery. It draws 80 mA for 2 s every 60 s and 0.05 mA while sleeping. Ignoring self-discharge, roughly how long does it run?|||Một nút cảm biến có pin 2000 mAh. Nó hút 80 mA trong 2 giây mỗi 60 giây và 0,05 mA khi ngủ. Bỏ qua tự xả, nó chạy khoảng bao lâu?",
             "options": [
-              "About 25 hours, 2000 ÷ 80|||Khoảng 25 giờ, 2000 ÷ 80",
-              "About 40,000 hours, 2000 ÷ 0.05|||Khoảng 40.000 giờ, 2000 ÷ 0,05",
-              "About 3 hours, since the radio is on all the time|||Khoảng 3 giờ, vì sóng radio bật liên tục",
-              "About 737 hours, roughly 31 days, using the AVERAGE current of about 2.7 mA|||Khoảng 737 giờ, tức khoảng 31 ngày, tính theo dòng TRUNG BÌNH khoảng 2,7 mA"
+              "About 25 hours|||Khoảng 25 giờ",
+              "About 40,000 hours|||Khoảng 40.000 giờ",
+              "About 3 hours|||Khoảng 3 giờ",
+              "About 737 hours|||Khoảng 737 giờ"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: D is right (lesson 1.4). Average = (80 × 2 + 0.05 × 58) ÷ 60 = 2.715 mA, so 2000 ÷ 2.715 ≈ 736.6 h ≈ 30.7 days (run 01-dap-an). This is an example with the stated assumptions; real batteries lose capacity under load and with age. A is the tempting one: it treats the peak current as if it lasted all the time. B ignores the wake-ups, which dominate the average.|||VI: D đúng (bài 1.4). Trung bình = (80 × 2 + 0,05 × 58) ÷ 60 = 2,715 mA, nên 2000 ÷ 2,715 ≈ 736,6 giờ ≈ 30,7 ngày (chạy 01-dap-an). Đây là ví dụ với các giả định đã nêu; pin thật mất dung lượng khi tải nặng và theo thời gian. A hấp dẫn nhất nhưng SAI: nó coi dòng đỉnh kéo dài mãi. B bỏ qua các lần thức dậy, trong khi chính chúng quyết định dòng trung bình."
+            "explanation": "The average draw is (80 × 2 + 0.05 × 58) / 60 ≈ 2.715 mA. Dividing 2000 mAh by that current gives about 737 hours in the model.|||Dòng trung bình là (80 × 2 + 0,05 × 58) / 60 ≈ 2,715 mA. Chia 2000 mAh cho dòng này được khoảng 737 giờ trong mô hình."
           },
           {
             "question": "A linear regulator (LDO) turns a 12 V supply into 5 V for a board that draws 300 mA. How much power is turned into heat inside the regulator?|||Một ổn áp tuyến tính (LDO) hạ nguồn 12 V xuống 5 V cho một board hút 300 mA. Bao nhiêu công suất bị biến thành nhiệt bên trong ổn áp?",
             "options": [
-              "1.5 W, the power the load uses|||1,5 W, công suất tải dùng",
-              "2.1 W, because (12 − 5) × 0.3 is lost; it needs a heatsink or a switching (buck) converter|||2,1 W, vì (12 − 5) × 0,3 bị mất đi; cần tản nhiệt hoặc dùng bộ đổi xung (buck)",
-              "0 W, a regulator only changes the voltage|||0 W, ổn áp chỉ đổi điện áp",
-              "3.6 W, the input power|||3,6 W, công suất lấy vào"
+              "1.5 W|||1,5 W",
+              "2.1 W|||2,1 W",
+              "0 W|||0 W",
+              "3.6 W|||3,6 W"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "EN: B is right (lesson 1.4). The same 0.3 A flows in and out, so the loss is (12 − 5) × 0.3 = 2.1 W (input 3.60 W, output 1.50 W; run 01-dap-an). A is the tempting one: 1.5 W is the useful output, not the loss. More than half of the input power becomes heat here; a buck converter wastes much less.|||VI: B đúng (bài 1.4). Cùng một dòng 0,3 A đi vào và đi ra, nên phần mất là (12 − 5) × 0,3 = 2,1 W (vào 3,60 W, ra 1,50 W; chạy 01-dap-an). A hấp dẫn nhất nhưng SAI: 1,5 W là công suất hữu ích ở đầu ra, không phải phần mất. Ở đây hơn một nửa công suất lấy vào thành nhiệt; bộ buck lãng phí ít hơn nhiều."
+            "explanation": "Ignoring the regulator’s own current, it drops 7 V at 0.3 A. That is 2.1 W of heat, while the load uses 1.5 W.|||Bỏ qua dòng tự tiêu thụ, bộ ổn áp chịu sụt áp 7 V ở dòng 0,3 A. Nó toả nhiệt 2,1 W còn tải dùng 1,5 W."
           },
           {
-            "question": "An Arduino sends a signal on pin 9 to a motor driver powered by its own 12 V supply. The motor twitches randomly or does not follow the signal. Both boards work alone. What is the first fix?|||Một Arduino gửi tín hiệu ở chân 9 tới mạch lái động cơ chạy bằng nguồn 12 V riêng. Động cơ giật ngẫu nhiên hoặc không theo tín hiệu. Hai mạch chạy riêng đều tốt. Cách sửa đầu tiên là gì?",
+            "question": "A non-isolated motor driver and an Arduino use different supplies. Pin 9 carries the control signal but there is no common reference. What should you connect?|||Driver động cơ không cách ly và Arduino dùng hai nguồn khác nhau. Chân 9 truyền tín hiệu điều khiển nhưng thiếu mốc điện áp chung. Cần nối gì?",
             "options": [
-              "Connect the GND of the Arduino to the GND of the 12 V supply (common ground)|||Nối GND của Arduino với GND của nguồn 12 V (mass chung)",
-              "Connect the Arduino 5 V pin to the +12 V rail so they share power|||Nối chân 5 V của Arduino vào đường +12 V cho chung nguồn",
-              "Replace the 12 V supply with a bigger capacitor|||Thay nguồn 12 V bằng một tụ điện lớn hơn",
-              "Connect pin 9 directly to the motor to remove the driver|||Nối chân 9 thẳng vào động cơ để bỏ mạch lái"
+              "The driver’s ground and the Arduino’s ground|||GND của driver và GND của Arduino",
+              "The 5 V pin and the 12 V supply input|||Chân 5 V và đầu vào nguồn 12 V",
+              "The positive terminals of both supplies|||Hai cực dương của hai nguồn",
+              "Pin 9 and the motor terminal|||Chân 9 và đầu động cơ"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: A is right (lesson 1.4). A signal is a voltage measured against a reference; with two separate grounds the driver has no shared 0 V to compare against. B is the dangerous tempting answer: joining 5 V and 12 V can push 12 V into the Arduino and destroy it. D connects a motor straight to a pin, which the chapter warns against.|||VI: A đúng (bài 1.4). Tín hiệu là một điện áp đo so với một mốc; có hai mass tách rời thì mạch lái không có mốc 0 V chung để so. B là phương án nguy hiểm mà hấp dẫn nhất: nối 5 V với 12 V có thể đẩy 12 V vào Arduino và làm hỏng nó. D nối động cơ thẳng vào chân vi điều khiển, điều mà chương này đã cảnh báo không làm."
+            "explanation": "The non-isolated input measures pin 9 relative to the driver ground. A common reference gives the logic signal a defined voltage.|||Đầu vào không cách ly đo chân 9 so với GND của driver. Nối chung mốc điện áp giúp xác định mức logic của tín hiệu."
           },
           {
             "question": "You measured current once and left the red probe in the A (current) jack with the dial on current. Now you touch the probes across a 5 V USB rail to read its voltage. What most likely happens?|||Bạn vừa đo dòng và để nguyên que đỏ ở lỗ A (dòng), núm xoay ở chế độ dòng. Giờ bạn chạm hai que vào đường 5 V của cổng USB để đo điện áp. Nhiều khả năng xảy ra điều gì?",
             "options": [
               "The meter shows 5.00 V as usual|||Đồng hồ hiện 5,00 V như thường",
-              "The meter shows 0 V because the jack is wrong|||Đồng hồ hiện 0 V vì lỗ cắm sai",
-              "You create a near short circuit: the ammeter is a very small resistance, so a large current flows and the fuse blows or the port protects itself|||Bạn tạo gần như một chập mạch: ampe kế là điện trở rất nhỏ nên dòng lớn chạy qua, cầu chì đứt hoặc cổng tự bảo vệ",
+              "The meter measures zero voltage because the current jack is disconnected|||Đồng hồ đo được điện áp bằng 0 vì cổng đo dòng đã bị ngắt",
+              "The meter nearly shorts the supply|||Đồng hồ gần như nối tắt hai cực nguồn",
               "The meter resets itself and nothing else happens|||Đồng hồ tự khởi động lại và không có gì khác"
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: C is right (lessons 1.5 and 1.6). To measure current the meter must sit IN SERIES and acts as a tiny resistor; placed across a supply it is almost a wire between + and −. A is the tempting one, because you would expect a voltmeter reading, but the meter is not set up as a voltmeter. Habit: after every current measurement, move the probe back to the voltage jack and the dial to V. Never do this on 220 V mains: do not touch it without a qualified person.|||VI: C đúng (bài 1.5 và 1.6). Muốn đo dòng, đồng hồ phải mắc NỐI TIẾP và nó là một điện trở rất nhỏ; đặt song song vào nguồn thì nó gần như một sợi dây nối (+) với (−). A hấp dẫn nhất nhưng SAI: bạn tưởng đồng hồ sẽ đọc điện áp, nhưng nó đang không ở chế độ vôn kế. Thói quen: sau mỗi lần đo dòng, trả que về lỗ đo áp và núm về V. Tuyệt đối không làm vậy với điện lưới 220 V: không tự đụng khi chưa có người hướng dẫn."
+            "explanation": "The current input has a low-resistance shunt. Connecting it across the supply can cause excessive current. For voltage, use the voltage input and voltage mode.|||Đầu đo dòng có điện trở shunt rất nhỏ. Nối nó ngang nguồn có thể gây quá dòng. Để đo áp, dùng cổng đo áp và chế độ đo điện áp."
           }
         ]
       },

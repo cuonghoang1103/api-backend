@@ -8261,98 +8261,98 @@ D bo den bao nguon           : I_tb = 0.726 mA -&gt; 97.6 ngay</div>
           {
             "question": "Lesson 7.1. An ATmega328P board drives 8 LEDs directly from pins D5 to D12 (source mode), each through a resistor set for 20 mA. All 8 are lit at once. The datasheet limits are: 40 mA absolute maximum per pin, 150 mA total source current for the pin group {B0-B5, D5-D7}, 200 mA for the whole chip. What is the real problem?|||Bài 7.1. Một board ATmega328P nuôi trực tiếp 8 đèn LED từ chân D5 đến D12 (chế độ cấp dòng), mỗi đèn qua điện trở chỉnh cho 20 mA. Cả 8 đèn sáng cùng lúc. Giới hạn trong datasheet: 40 mA tuyệt đối tối đa mỗi chân, tổng 150 mA cấp dòng cho nhóm chân {B0-B5, D5-D7}, 200 mA cho cả chip. Vấn đề thật sự là gì?",
             "options": [
-              "Each pin carries 20 mA, which is below 40 mA, so nothing is exceeded|||Mỗi chân chịu 20 mA, thấp hơn 40 mA, nên không có gì bị vượt",
+              "Each pin is below 40 mA so the group is safe|||Mỗi chân dưới 40 mA nên cả nhóm an toàn",
               "The chip total of 160 mA plus the core current is above the 200 mA limit|||Tổng cả chip 160 mA cộng dòng lõi vượt giới hạn 200 mA",
-              "The pin group {B0-B5, D5-D7} sources 160 mA, above its 150 mA limit, even though every single pin is fine|||Nhóm chân {B0-B5, D5-D7} cấp tổng 160 mA, vượt giới hạn 150 mA của nhóm, dù từng chân riêng lẻ đều ổn",
+              "The group sources 160 mA, above its 150 mA limit|||Nhóm chân cấp 160 mA, vượt giới hạn 150 mA",
               "LEDs must never be driven in source mode, only in sink mode|||LED không bao giờ được nuôi ở chế độ cấp dòng, chỉ được ở chế độ hút dòng"
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: C is right (lesson 7.1). The eight pins are all in the group {B0-B5, D5-D7} (D5-D7 and D8-D12 = PB0-PB4): 8 x 20 = 160 mA, above 150 mA (run 01-dap-an: the group line says VUOT = exceeded). Per pin (A) is fine, which is exactly why it is tempting: the limits are layered, and a design must pass every layer. B is wrong: 160 + 15 mA of core current = 175 mA, still below 200 mA. D is wrong: source and sink are both legal; sink current is checked per group too (on the ATmega328P the sink limit for this group is also 150 mA). Fix: spread the LEDs over two groups and lower the current, or use a driver chip or transistors.|||VI: C đúng (bài 7.1). Cả tám chân cùng nằm trong nhóm {B0-B5, D5-D7} (D5-D7 và D8-D12 = PB0-PB4): 8 x 20 = 160 mA, vượt 150 mA (chạy 01-dap-an: dòng nhóm ghi VUOT = vượt). Mỗi chân riêng (A) thì ổn, và đó chính là chỗ gây nhầm: các giới hạn xếp theo tầng, thiết kế phải qua MỌI tầng. B sai: 160 + 15 mA dòng lõi = 175 mA, vẫn dưới 200 mA. D sai: cấp dòng và hút dòng đều hợp lệ; hút dòng cũng bị giới hạn theo nhóm (trên ATmega328P giới hạn hút của nhóm này cũng là 150 mA). Cách sửa: chia LED ra hai nhóm và giảm dòng, hoặc dùng chip đệm hay transistor."
+            "explanation": "All eight pins belong to the specified group. At 20 mA each they source 160 mA, exceeding the group limit by 10 mA even though each pin is below its individual limit.|||Cả tám chân cùng thuộc nhóm đã nêu. Mỗi chân cấp 20 mA nên tổng là 160 mA, vượt giới hạn nhóm 10 mA dù từng chân vẫn dưới giới hạn riêng."
           },
           {
             "question": "Lesson 7.2. You want Timer1 (16 bit, 16 MHz clock, prescaler 8) to fire an interrupt exactly once per second in CTC mode. A friend writes OCR1A = 16000000 / (8 * 1) - 1 and stores it in the 16-bit register. What happens?|||Bài 7.2. Bạn muốn Timer1 (16 bit, xung nhịp 16 MHz, prescaler 8) phát ngắt đúng mỗi giây ở chế độ CTC. Một bạn viết OCR1A = 16000000 / (8 * 1) - 1 rồi nạp vào thanh ghi 16 bit. Chuyện gì xảy ra?",
             "options": [
-              "The value 1999999 does not fit in 16 bits; only 33919 is stored, so the interrupt fires about 58.96 times per second; use prescaler 256 and OCR1A = 62499|||Giá trị 1999999 không vừa 16 bit; chỉ 33919 được lưu, nên ngắt xảy ra khoảng 58,96 lần mỗi giây; hãy dùng prescaler 256 và OCR1A = 62499",
-              "It works: the 16-bit register silently stretches to 21 bits when needed|||Chạy đúng: thanh ghi 16 bit tự mở rộng lên 21 bit khi cần",
-              "The timer counts to 65535 and then stops, so the interrupt fires once and never again|||Timer đếm tới 65535 rồi dừng, nên ngắt chỉ xảy ra một lần rồi thôi",
-              "The interrupt fires every 2 s because the prescaler of 8 halves the frequency|||Ngắt xảy ra mỗi 2 giây vì prescaler 8 làm tần số giảm một nửa"
+              "The register keeps 33919 and the rate becomes 58.96 Hz|||Thanh ghi giữ 33919 và tần số thành 58,96 Hz",
+              "The register stores the full result because the expression uses 32-bit arithmetic|||Thanh ghi lưu đủ kết quả vì biểu thức dùng phép tính 32 bit",
+              "The timer stops after counting to 65535|||Timer dừng khi đếm đến 65535",
+              "The timer divides the frequency by two|||Timer chia đôi tần số"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: A is right (lesson 7.2). TOP = 16 000 000 / 8 - 1 = 1 999 999, but a 16-bit register holds at most 65535. The cut value is 1999999 mod 65536 = 33919, giving 16 MHz / (8 x 33920) = 58.96 Hz (run 01-dap-an). With prescaler 256: TOP = 62499 and exactly 1.000 Hz. B is the tempting wrong idea: registers have a fixed width, and the compiler may only warn, or not even that. C and D invent behaviour that does not exist.|||VI: A đúng (bài 7.2). TOP = 16 000 000 / 8 - 1 = 1 999 999, nhưng thanh ghi 16 bit chứa tối đa 65535. Giá trị bị cắt là 1999999 mod 65536 = 33919, cho 16 MHz / (8 x 33920) = 58,96 Hz (chạy 01-dap-an). Với prescaler 256: TOP = 62499 và đúng 1,000 Hz. B là ý sai hấp dẫn: thanh ghi có độ rộng cố định, trình biên dịch có thể chỉ cảnh báo, thậm chí không cảnh báo. C và D bịa ra những hành vi không có thật."
+            "explanation": "The expression gives 1,999,999. Only its low 16 bits fit, giving 33919. The resulting rate is 16 MHz / (8 × 33920) ≈ 58.96 Hz.|||Biểu thức cho 1.999.999. Chỉ 16 bit thấp vừa thanh ghi, cho 33919. Tần số thu được là 16 MHz / (8 × 33920) ≈ 58,96 Hz."
           },
           {
-            "question": "Lesson 7.2. A 12 V DC motor is switched by a MOSFET from pin D5 with analogWrite (Timer0, about 976 Hz). The motor makes an annoying whine (assume the usual flyback diode across the motor, a gate resistor and a gate pull-down to GND are already in the circuit). Which change fixes the noise with the least side effects?|||Bài 7.2. Một động cơ DC 12 V được đóng ngắt bằng MOSFET từ chân D5 qua analogWrite (Timer0, khoảng 976 Hz). Động cơ kêu rít khó chịu (giả định mạch đã có diode flyback song song động cơ, điện trở gate và điện trở kéo gate xuống GND). Thay đổi nào hết ồn mà ít tác dụng phụ nhất?",
+            "question": "On an Arduino UNO, how can you move motor PWM above 20 kHz while preserving duty control and Timer0 timing?|||Trên Arduino UNO, làm sao đưa PWM động cơ lên trên 20 kHz mà vẫn chỉnh được duty và giữ nguyên định thời Timer0?",
             "options": [
-              "Lower the PWM frequency to 50 Hz so the motor has time to settle|||Hạ tần số PWM xuống 50 Hz để động cơ có thời gian ổn định",
-              "Raise the PWM frequency to several hundred kHz so no sound is possible|||Nâng tần số PWM lên vài trăm kHz để không thể có âm thanh",
-              "Change the duty cycle to 100 % and slow the motor with a resistor|||Đổi độ rộng xung lên 100 % và làm chậm động cơ bằng một điện trở",
-              "Move the MOSFET gate from D5 to D9 or D10 (OC1A/OC1B, the only Timer1 PWM pins on the UNO) and run Timer1 in mode 14 at about 25 kHz (ICR1 = 639 with prescaler 1): above the hearing range but still low in switching loss|||Chuyển gate MOSFET từ D5 sang D9 hoặc D10 (OC1A/OC1B, hai chân PWM của Timer1 trên UNO) và chạy Timer1 chế độ 14 ở khoảng 25 kHz (ICR1 = 639 với prescaler 1): trên dải nghe được mà tổn hao đóng cắt vẫn thấp"
+              "Use D5 with Timer0 at 50 Hz|||Dùng D5 với Timer0 ở 50 Hz",
+              "Use D5 with Timer0 reconfigured for 31 kHz|||Dùng D5 với Timer0 cấu hình lại ở 31 kHz",
+              "Use D10 with Timer1 at 1 kHz|||Dùng D10 với Timer1 ở 1 kHz",
+              "Use D9 and configure Timer1 for 25 kHz PWM|||Dùng D9 và cấu hình Timer1 cho PWM 25 kHz"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: D is right (lesson 7.2). 976 Hz is inside the hearing range (about 20 Hz to 20 kHz), and the coil and the iron vibrate at the PWM frequency. Timer1 mode 14, prescaler 1, ICR1 = 639 gives 16 MHz / 640 = 25 kHz (run 01-dap-an). A makes it worse: 50 Hz is audible and the current becomes jerky. B is tempting but each switching edge costs energy, so loss and heat grow with frequency (see the motor-frequency demo of lesson 7.2). C is not PWM control any more and wastes power in the resistor. Wiring note: D5 is OC0B (Timer0), and Timer1 outputs only on D9/D10, so the gate wire must really move. The circuit assumes a flyback diode across the motor, a gate resistor and a gate pull-down to GND; without the diode, the voltage spike when the motor current is cut can destroy the MOSFET.|||VI: D đúng (bài 7.2). 976 Hz nằm trong dải nghe được (khoảng 20 Hz đến 20 kHz), cuộn dây và lõi sắt rung theo đúng tần số PWM. Timer1 chế độ 14, prescaler 1, ICR1 = 639 cho 16 MHz / 640 = 25 kHz (chạy 01-dap-an). A tệ hơn: 50 Hz vẫn nghe được và dòng bị giật. B hấp dẫn nhưng mỗi cạnh đóng cắt tốn năng lượng, nên tổn hao và nhiệt tăng theo tần số (xem demo tần số động cơ của bài 7.2). C không còn là điều khiển PWM nữa và đốt điện trên điện trở. Lưu ý nối dây: D5 là OC0B (Timer0), Timer1 chỉ xuất ra D9/D10, nên dây gate phải được nối lại thật. Mạch giả định đã có diode flyback song song động cơ, điện trở gate và điện trở kéo gate xuống GND; thiếu diode thì xung điện áp cảm ứng khi ngắt dòng có thể phá MOSFET."
+            "explanation": "D9 is a Timer1 output. In mode 14 with prescaler 1 and ICR1 = 639 the frequency is 16 MHz / 640 = 25 kHz, leaving Timer0 untouched.|||D9 là đầu ra Timer1. Ở mode 14 với prescaler 1 và ICR1 = 639, tần số là 16 MHz / 640 = 25 kHz, không cần đổi Timer0."
           },
           {
             "question": "Lesson 7.3. On an 8-bit AVR, the main loop reads a 16-bit counter that an ISR increments, declared volatile uint16_t. Sometimes the main loop sees a value like 511 when the counter goes from 255 to 256. What is the cause and the correct fix?|||Bài 7.3. Trên AVR 8 bit, vòng lặp chính đọc một bộ đếm 16 bit mà ISR tăng dần, khai báo volatile uint16_t. Thỉnh thoảng vòng lặp chính thấy giá trị 511 khi bộ đếm đi từ 255 lên 256. Nguyên nhân và cách sửa đúng là gì?",
             "options": [
-              "volatile is missing on the ISR side; add a second volatile in the ISR|||Phía ISR thiếu volatile; thêm một volatile nữa trong ISR",
-              "A torn read: the 16-bit read is two 8-bit loads and the ISR slipped between them; copy the counter inside a critical section (save SREG, cli, copy, restore SREG)|||Đọc xé đôi (torn read): đọc 16 bit là hai lệnh đọc 8 bit và ISR chen vào giữa; hãy sao chép bộ đếm trong vùng găng (lưu SREG, cli, sao chép, khôi phục SREG)",
-              "The compiler reordered the reads; add delay(1) before the read|||Trình biên dịch đảo thứ tự lệnh đọc; thêm delay(1) trước khi đọc",
-              "The counter must be changed to float so the CPU reads it in one step|||Phải đổi bộ đếm sang float để CPU đọc trong một bước"
+              "The ISR needs volatile too. Redeclare the same counter inside the handler|||ISR cũng cần volatile. Khai báo lại cùng bộ đếm trong handler",
+              "The ISR splits the read. Copy the counter atomically|||ISR chen giữa lần đọc. Sao chép bộ đếm nguyên tử",
+              "The reads are too fast. Add a delay|||Đọc quá nhanh. Thêm delay",
+              "The counter is too small. Use float|||Bộ đếm quá nhỏ. Dùng float"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "EN: B is right (lesson 7.3). With the low byte 0xFF read first, then the ISR makes the counter 0x0100, the high byte read afterwards is 0x01, giving 0x01FF = 511 (run 01-dap-an; the valid values are only 255 or 256). volatile only forces a real memory access each time; it does NOT make a two-instruction read atomic, which is why A is wrong. C: a delay does not remove the window, it only makes the bug rarer. D: a float is 4 bytes, which takes even more loads.|||VI: B đúng (bài 7.3). Đọc byte thấp 0xFF trước, rồi ISR làm bộ đếm thành 0x0100, byte cao đọc sau là 0x01, ra 0x01FF = 511 (chạy 01-dap-an; giá trị hợp lệ chỉ là 255 hoặc 256). volatile chỉ ép truy cập bộ nhớ thật ở mỗi lần đọc; nó KHÔNG làm cho phép đọc hai lệnh trở nên nguyên tử, nên A sai. C: delay không xoá cửa sổ lỗi, chỉ làm lỗi hiếm đi. D: float dài 4 byte, cần còn nhiều lệnh đọc hơn."
+            "explanation": "Reading the old low byte 0xFF and new high byte 0x01 produces 0x01FF. volatile forces accesses but cannot make two loads atomic. Save and restore interrupt state around the copy.|||Đọc byte thấp cũ 0xFF và byte cao mới 0x01 cho 0x01FF. volatile buộc truy cập nhưng không làm hai lần đọc thành nguyên tử. Lưu và khôi phục trạng thái ngắt quanh thao tác chép."
           },
           {
-            "question": "Lesson 7.3. An ISR sets the flag (volatile bool pulse) to true for each sensor pulse. The loop does: if (pulse) { process(); pulse = false; } and process() takes a few milliseconds. Pulses are sometimes lost. Which redesign guarantees that no pulse is lost?|||Bài 7.3. Một ISR đặt cờ (volatile bool pulse) bằng true cho mỗi xung cảm biến. Vòng lặp làm: if (pulse) { process(); pulse = false; } và process() mất vài mili giây. Thỉnh thoảng bị mất xung. Thiết kế lại thế nào để chắc chắn không mất xung?",
+            "question": "An ISR sets a Boolean on every pulse. Several pulses can arrive while loop() processes the previous batch. Assuming no overflow or missed interrupts, how do you preserve their count?|||ISR đặt cờ Boolean mỗi lần có xung. Nhiều xung có thể đến khi loop() xử lý lô trước. Giả sử không tràn số và không mất ngắt, làm sao giữ đủ số xung?",
             "options": [
-              "Turn off all interrupts during process() so nothing can interfere|||Tắt mọi ngắt trong lúc chạy process() để không gì xen vào được",
-              "Clear the flag before process() instead of after it|||Xoá cờ trước khi chạy process() thay vì sau",
-              "Let the ISR count pulses in a counter; the loop takes a snapshot and clears the counter inside a short critical section, then processes the snapshot|||Để ISR đếm xung vào một bộ đếm; vòng lặp chụp giá trị và xoá bộ đếm trong một vùng găng ngắn, rồi mới xử lý giá trị đã chụp",
-              "Keep a single flag but make it a 16-bit volatile variable|||Giữ một cờ duy nhất nhưng đổi thành biến volatile 16 bit"
+              "Disable interrupts throughout process() and re-enable them when the work completes|||Tắt ngắt trong suốt process() rồi bật lại khi xử lý xong",
+              "Clear the flag just before process()|||Xoá cờ ngay trước process()",
+              "Count in the ISR and atomically take and clear the count|||Đếm trong ISR rồi lấy và xoá số đếm nguyên tử",
+              "Replace the flag with a 16-bit flag|||Thay cờ bằng cờ 16 bit"
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: C is right (lesson 7.3). A bool can hold only one pulse. In the model of run 01-dap-an (pulses at 0, 2, 3 and 9 ms, 3 ms of processing), clear-after counts 2 of 4, clear-before counts 3 of 4 because two pulses merge into one flag, and the counter with snapshot-and-clear counts 4 of 4. A is wrong: while interrupts are off, the hardware remembers at most one pending interrupt per source, so pulses are still lost, and the whole system also freezes for that time. D changes nothing: the flag is already volatile in the faulty version, and volatile cannot fix lost pulses, because a single flag (bool or wider) holds one pulse at a time, volatile or not. volatile only forces real memory reads and writes; it does not count.|||VI: C đúng (bài 7.3). Một biến bool chỉ chứa được MỘT xung. Trong mô hình của chạy 01-dap-an (xung ở 0, 2, 3 và 9 ms, xử lý mất 3 ms), xoá-sau tính được 2/4, xoá-trước tính được 3/4 vì hai xung gộp thành một cờ, còn bộ đếm với chụp-và-xoá tính đủ 4/4. A sai: trong lúc ngắt bị khoá, phần cứng chỉ nhớ tối đa một ngắt đang chờ cho mỗi nguồn, nên vẫn mất xung, và cả hệ thống còn bị đứng trong thời gian đó. D không đổi gì: cờ vốn đã volatile ở bản lỗi, và volatile không sửa được lỗi mất xung, vì một cờ duy nhất (bool hay rộng hơn) chỉ chứa được một xung tại một thời điểm, dù có volatile hay không. volatile chỉ bắt đọc ghi bộ nhớ thật, không biết đếm."
+            "explanation": "A Boolean collapses multiple pulses into one. A short critical section lets the loop take and clear a count without losing an intervening increment.|||Cờ Boolean gộp nhiều xung thành một. Vùng tới hạn ngắn cho phép loop lấy rồi xoá số đếm mà không mất lượt tăng chen giữa."
           },
           {
-            "question": "Lesson 7.4. A controller has three tasks (SENSOR, CONTROL, COMM). To keep the watchdog happy, the programmer calls wdt_reset() inside a 200 ms Timer ISR. The watchdog timeout is 1 s and the main loop runs every 300 ms, reporting each task alive once per pass. At t = 950 ms the CONTROL task hangs in an endless loop. What happens, and what is the better design?|||Bài 7.4. Một bộ điều khiển có ba tác vụ (SENSOR, CONTROL, COMM). Để watchdog yên, lập trình viên gọi wdt_reset() trong một Timer ISR chạy mỗi 200 ms. Watchdog đặt 1 s, vòng lặp chính chạy mỗi 300 ms và mỗi vòng ghi nhận từng tác vụ còn sống. Đến t = 950 ms tác vụ CONTROL treo trong vòng lặp vô tận. Chuyện gì xảy ra và thiết kế tốt hơn là gì?",
+            "question": "A 200 ms timer ISR feeds a 1 s watchdog. The CONTROL task hangs but interrupts still run. Which change lets the watchdog detect this hang?|||ISR timer 200 ms nuôi watchdog 1 giây. Tác vụ CONTROL treo nhưng ngắt vẫn chạy. Thay đổi nào giúp watchdog phát hiện treo?",
             "options": [
-              "The watchdog never resets, because the timer interrupt keeps feeding it; feed it from the main loop only when every task has reported alive (heartbeat bitmap)|||Watchdog không bao giờ reset, vì ngắt timer vẫn cho nó ăn; hãy cho ăn từ vòng lặp chính và chỉ khi mọi tác vụ đã báo còn sống (bitmap nhịp tim)",
-              "The watchdog resets the chip after about 200 ms, which is the right behaviour|||Watchdog reset chip sau khoảng 200 ms, đó là hành vi đúng",
-              "The watchdog resets only the CONTROL task, not the whole chip|||Watchdog chỉ reset riêng tác vụ CONTROL, không reset cả chip",
-              "The Timer ISR stops running, so the watchdog times out after its period|||Timer ISR ngừng chạy, nên watchdog hết giờ sau chu kỳ của nó"
+              "Feed only when all tasks report progress|||Chỉ nuôi khi mọi tác vụ báo tiến triển",
+              "Feed whenever any task reports progress|||Nuôi khi có một tác vụ báo tiến triển",
+              "Feed from the communication task alone|||Chỉ nuôi từ tác vụ truyền thông",
+              "Feed from the ISR twice as often|||Nuôi từ ISR thường hơn gấp đôi"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: A is right (lesson 7.4). An interrupt keeps firing while the main program is stuck in a loop, so the ISR feeds the watchdog for ever: in run 01-dap-an the 1000 ms watchdog gets 20 feeds in 4 s and 0 resets, while the controller has been dead since 950 ms. With the bitmap in the main loop (passes at 300, 600, 900 ms; the pass at 1200 ms finds CONTROL silent and does not feed), the last feed is at 900 ms and the watchdog expires at 1900 ms, so the chip restarts. B and D assume the interrupt dies together with the task, which it does not. C is wrong: a hardware watchdog resets the whole chip.|||VI: A đúng (bài 7.4). Ngắt vẫn chạy khi chương trình chính kẹt trong vòng lặp, nên ISR cho watchdog ăn mãi: trong chạy 01-dap-an, watchdog 1000 ms được cho ăn 20 lần trong 4 s và 0 lần reset, trong khi bộ điều khiển đã chết từ 950 ms. Với bitmap ở vòng lặp chính (các vòng ở 300, 600, 900 ms; vòng 1200 ms thấy CONTROL im lặng nên không cho ăn), lần cho ăn cuối ở 900 ms và watchdog hết hạn lúc 1900 ms, nên chip khởi động lại. B và D cho rằng ngắt chết cùng tác vụ, mà thực tế không vậy. C sai: watchdog phần cứng reset cả chip."
+            "explanation": "The timer can keep running during a hang. Require fresh progress from every task before feeding the watchdog, so a stalled task eventually causes a reset.|||Timer vẫn chạy khi tác vụ treo. Chỉ nuôi watchdog khi mọi tác vụ đều báo tiến triển mới để tác vụ bị kẹt cuối cùng dẫn tới reset."
           },
           {
             "question": "Lesson 7.5. A battery node (ESP32, 1700 mAh usable) wakes every 15 minutes, runs Wi-Fi for 4 s at 160 mA, and deep-sleeps at 15 microamps. The board also has an always-on power LED (3.3 V supply, 2.0 V LED, 1 kilo-ohm resistor). Which SINGLE change adds the most battery life?|||Bài 7.5. Một nút chạy pin (ESP32, 1700 mAh hữu dụng) thức dậy mỗi 15 phút, chạy Wi-Fi 4 s ở 160 mA, rồi ngủ sâu ở 15 micro-ampe. Board còn một đèn LED báo nguồn luôn sáng (nguồn 3,3 V, LED 2,0 V, điện trở 1 kilo-ohm). Thay đổi DUY NHẤT nào kéo dài pin nhiều nhất?",
             "options": [
-              "Reduce the chip deep-sleep current from 15 to 5 microamps|||Giảm dòng ngủ sâu của chip từ 15 xuống 5 micro-ampe",
+              "Reduce deep-sleep current from 15 to 5 microamps|||Giảm dòng ngủ sâu từ 15 xuống 5 microampe",
               "Cut the Wi-Fi time from 4 s to 2 s|||Cắt thời gian Wi-Fi từ 4 s xuống 2 s",
               "Send every 60 minutes instead of every 15 minutes|||Gửi mỗi 60 phút thay vì mỗi 15 phút",
-              "Remove the always-on power LED (it draws about 1.3 mA all the time)|||Bỏ đèn LED báo nguồn luôn sáng (nó hút khoảng 1,3 mA liên tục)"
+              "Remove the always-on power LED|||Bỏ LED nguồn luôn sáng"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: D is right (lesson 7.5). The LED draws (3.3 - 2.0) / 1000 = 1.3 mA forever, more than the average of everything else (0.726 mA). Run 01-dap-an (an example with the stated assumptions, self-discharge ignored): base 2.026 mA = 35.0 days; A 35.1 days; B 42.4 days; C 47.5 days; D 97.6 days. A is tempting because deep sleep sounds like the main factor, but 15 microamps is tiny next to a leak of 1300 microamps. Caveat: 15 microamps is the deep-sleep current of the bare ESP32 chip; a dev board is usually much higher (hundreds of microamps to a few mA) because of the USB-UART chip and the LDO, so measure with an ammeter before trusting this number. Always find the biggest term of the average current first.|||VI: D đúng (bài 7.5). Đèn LED hút (3,3 - 2,0) / 1000 = 1,3 mA liên tục, lớn hơn dòng trung bình của mọi thứ còn lại (0,726 mA). Chạy 01-dap-an (ví dụ với giả định đã nêu, bỏ qua tự xả): gốc 2,026 mA = 35,0 ngày; A 35,1 ngày; B 42,4 ngày; C 47,5 ngày; D 97,6 ngày. A hấp dẫn vì ngủ sâu nghe như yếu tố chính, nhưng 15 micro-ampe quá nhỏ so với một rò 1300 micro-ampe. Lưu ý: 15 µA là dòng ngủ sâu của riêng chip ESP32; board dev thường cao hơn nhiều (vài trăm µA đến vài mA) vì chip USB-UART và LDO, nên hãy đo bằng ampe kế trước khi tin con số này. Luôn tìm số hạng lớn nhất trong dòng trung bình trước."
+            "explanation": "The LED draws 1.3 mA continuously. The Wi-Fi burst contributes about 0.71 mA on average, so even eliminating it would save less in this model.|||LED dùng 1,3 mA liên tục. Đợt phát Wi-Fi đóng góp trung bình khoảng 0,71 mA nên ngay cả bỏ hẳn cũng tiết kiệm ít hơn trong mô hình này."
           },
           {
-            "question": "Lesson 7.5. AVR code: if (!g_btn_pressed) { sleep_cpu(); } with the sleep mode and sleep_enable() already set, and the button ISR sets g_btn_pressed = true. Now and then the device ignores a press until a second press comes. Why, and what is the correct pattern?|||Bài 7.5. Mã AVR: if (!g_btn_pressed) { sleep_cpu(); } với chế độ ngủ và sleep_enable() đã đặt sẵn, còn ISR của nút đặt g_btn_pressed = true. Thỉnh thoảng thiết bị bỏ qua một lần bấm cho tới khi có lần bấm thứ hai. Vì sao và mẫu đúng là gì?",
+            "question": "On AVR, an interrupt can set g_btn_pressed between the flag check and sleep_cpu(). Which sequence closes that window when the flag is clear?|||Trên AVR, ngắt có thể đặt g_btn_pressed giữa lúc kiểm tra cờ và sleep_cpu(). Trình tự nào khép cửa sổ race khi cờ chưa đặt?",
             "options": [
-              "The button bounces; add a 50 ms delay before sleep_cpu()|||Nút bị dội; thêm delay 50 ms trước sleep_cpu()",
-              "Race condition: the press can arrive between the if and sleep_cpu(); do cli(), test the flag, then sei() immediately followed by sleep_cpu(), because the instruction after sei runs before any interrupt|||Điều kiện đua: lần bấm có thể đến giữa lệnh if và sleep_cpu(); hãy cli(), kiểm cờ, rồi sei() ngay trước sleep_cpu(), vì lệnh ngay sau sei chạy xong trước khi ngắt nào được xử lý",
-              "The flag must be a local variable so the ISR cannot change it|||Cờ phải là biến cục bộ để ISR không thay đổi được nó",
-              "Power-down mode cannot be woken by a button; use Idle mode instead|||Chế độ Power-down không thể được đánh thức bằng nút; hãy dùng chế độ Idle"
+              "Check flag, cli(), sei(), sleep_cpu()|||Kiểm tra cờ, cli(), sei(), sleep_cpu()",
+              "cli(), check flag, sei(), sleep_cpu()|||cli(), kiểm tra cờ, sei(), sleep_cpu()",
+              "cli(), sei(), check flag, sleep_cpu()|||cli(), sei(), kiểm tra cờ, sleep_cpu()",
+              "Check flag, delay, sleep_cpu()|||Kiểm tra cờ, delay, sleep_cpu()"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "EN: B is right (lesson 7.5). If the press arrives after the test and before the sleep, the ISR runs and sets the flag, then the CPU goes to sleep anyway and nobody wakes it until the next event (run 01-dap-an: NGU QUEN appears only for the unprotected code at position 1). With cli() first, a press in the window is held pending and the sei()+sleep pair wakes the CPU at once (all three positions are fine). A treats a symptom of another problem. C would break the way the ISR passes information. D is false: a low-level or pin-change interrupt can wake Power-down.|||VI: B đúng (bài 7.5). Nếu lần bấm đến sau phép kiểm và trước lệnh ngủ, ISR chạy và đặt cờ, rồi CPU vẫn đi ngủ và không ai đánh thức cho tới sự kiện sau (chạy 01-dap-an: chỉ mã không bảo vệ ở vị trí 1 mới NGU QUEN). Có cli() trước thì lần bấm trong cửa sổ được giữ chờ và cặp sei()+sleep đánh thức CPU ngay (cả ba vị trí đều ổn). A chữa triệu chứng của một vấn đề khác. C phá cách ISR chuyển thông tin. D sai: ngắt mức thấp hoặc đổi trạng thái chân đánh thức được Power-down."
+            "explanation": "Disable interrupts before checking the flag. If clear, execute sleep_cpu() immediately after sei(), since AVR executes the next instruction before servicing a pending interrupt.|||Tắt ngắt trước khi kiểm tra cờ. Nếu cờ chưa đặt, chạy sleep_cpu() ngay sau sei() vì AVR thực hiện lệnh kế tiếp trước khi phục vụ ngắt đang chờ."
           }
         ]
       },

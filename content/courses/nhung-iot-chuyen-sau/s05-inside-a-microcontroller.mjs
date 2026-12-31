@@ -7188,9 +7188,9 @@ tai   5.0 ohm: dong 0.833 A, Vcc tren board 4.167 V -> con tren nguong</div>
           {
             "question": "A bare ATmega328P runs on its internal RC oscillator at the factory default of 1 MHz. You write register-level code, not the Arduino core: UBRR0 = 6 with U2X0 = 0 (normal 16x sampling), the divisor you computed for 9600 baud. The Serial Monitor shows garbage. Why?|||Một chip ATmega328P \"trần\" chạy bằng dao động RC nội ở mặc định xuất xưởng 1 MHz. Bạn viết mã thanh ghi trần, không dùng lõi Arduino: UBRR0 = 6 với U2X0 = 0 (lấy mẫu 16 lần bình thường), số chia bạn đã tính cho 9600 baud. Serial Monitor hiện toàn ký tự rác. Vì sao?",
             "options": [
-              "Serial.begin(9600) is refused on a 1 MHz chip, so nothing is sent at all|||Serial.begin(9600) bị từ chối ở chip 1 MHz nên không có gì được gửi đi cả",
+              "The UART cannot operate at all when the clock is set to 1 MHz|||UART không thể hoạt động khi xung nhịp đặt ở 1 MHz",
               "The Flash is full, so the text to print is cut off in the middle|||Flash đã đầy nên chuỗi cần in bị cắt cụt giữa chừng",
-              "With U2X0 = 0 the nearest divisor (UBRR0 = 6) gives about 8929 baud, about −7 % off: the receiver samples bits off-centre and misreads the last ones|||Với U2X0 = 0, số chia gần nhất (UBRR0 = 6) cho khoảng 8929 baud, lệch khoảng −7 %: bên nhận lấy mẫu lệch giữa bit và đọc sai các bit cuối",
+              "The actual baud rate is about 7% too low|||Tốc độ baud thực tế thấp hơn khoảng 7%",
               "Only the line-ending setting of the Serial Monitor is wrong; the clock does not matter|||Chỉ là cài đặt kết thúc dòng của Serial Monitor sai; xung nhịp không liên quan"
             ],
             "correctIndex": 2,
@@ -7200,8 +7200,8 @@ tai   5.0 ohm: dong 0.833 A, Vcc tren board 4.167 V -> con tren nguong</div>
           {
             "question": "A button is wired from PD2 to GND with the internal pull-up on (DDRD bit 2 = 0, PORTD bit 2 = 1). The loop counts presses with: bool now = PORTD & (1 << 2); if (was && !now) n++; was = now; — n stays 0 however much you press. What is the fix?|||Một nút nối từ PD2 xuống GND, bật pull-up nội (bit 2 của DDRD = 0, bit 2 của PORTD = 1). Vòng lặp đếm lần nhấn bằng: bool now = PORTD & (1 << 2); if (was && !now) n++; was = now; — nhấn bao nhiêu n vẫn bằng 0. Cách sửa là gì?",
             "options": [
-              "Read PIND instead: PORTD only holds what was written (here the pull-up flag, always 1), the real pin level is in PIND|||Đọc PIND: PORTD chỉ chứa thứ đã ghi vào (ở đây là cờ pull-up, luôn bằng 1), mức điện thật trên chân nằm ở PIND",
-              "Add delay(100) after every read so the button has time to settle|||Thêm delay(100) sau mỗi lần đọc để nút kịp ổn định",
+              "Read the input level from PIND|||Đọc mức đầu vào từ PIND",
+              "Add delay(100) after every read to allow the signal to settle|||Thêm delay(100) sau mỗi lần đọc để tín hiệu ổn định",
               "Set PD2 as an output first, because a pin must be an output to be read|||Đặt PD2 thành ngõ ra trước, vì chân phải là ngõ ra mới đọc được",
               "Replace & with && so the test becomes a true logical test|||Đổi & thành && để phép thử thành phép logic đúng nghĩa"
             ],
@@ -7212,33 +7212,33 @@ tai   5.0 ohm: dong 0.833 A, Vcc tren board 4.167 V -> con tren nguong</div>
           {
             "question": "A programmer writes if (reg & 0x20 == 0) { /* bit 5 is off */ } and tests with reg = 0x00. What happens?|||Một bạn viết if (reg & 0x20 == 0) { /* bit 5 đang tắt */ } rồi thử với reg = 0x00. Chuyện gì xảy ra?",
             "options": [
-              "The block runs, because bit 5 of 0x00 is off|||Khối lệnh chạy, vì bit 5 của 0x00 đang tắt",
+              "The block runs because bit 5 of 0x00 is clear|||Khối chạy vì bit 5 của 0x00 bằng 0",
               "The block runs only when reg is exactly 0x20|||Khối lệnh chỉ chạy khi reg đúng bằng 0x20",
               "Compile error: C does not allow & and == in one expression|||Lỗi biên dịch: C không cho trộn & và == trong một biểu thức",
-              "The block never runs for any value: == binds tighter than &, so it is reg & (0x20 == 0), that is reg & 0|||Khối lệnh không chạy với bất kỳ giá trị nào: == ưu tiên hơn &, nên thành reg & (0x20 == 0), tức reg & 0"
+              "The block never runs because == binds before the bitwise AND|||Khối không chạy vì == được tính trước phép AND từng bit"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "Right: 0x20 == 0 is 0, so the test is reg & 0, which is always 0 (demo output above: 0 for 0x00, 0x20 and 0xFF). The code compiles and runs, which is what makes it dangerous. Write (reg & 0x20) == 0. The tempting wrong answer is the first one: it is what the author meant, not what C does.|||Đúng: 0x20 == 0 bằng 0, nên phép thử là reg & 0, luôn bằng 0 (output demo ở trên: 0 với 0x00, 0x20 và 0xFF). Mã vẫn biên dịch và chạy, và chính vì thế nó nguy hiểm. Hãy viết (reg & 0x20) == 0. Đáp án hấp dẫn nhất nhưng SAI là đáp án đầu: đó là điều tác giả MUỐN, không phải điều C làm."
+            "explanation": "The comparison 0x20 == 0 evaluates to zero first. The expression becomes reg & 0, which is always zero. Use (reg & 0x20) == 0 to test bit 5.|||Phép so sánh 0x20 == 0 cho 0 trước. Biểu thức thành reg & 0, luôn bằng 0. Dùng (reg & 0x20) == 0 để kiểm tra bit 5."
           },
           {
             "question": "ADCSRA currently holds 0x87 (ADEN = 1, ADPS field = 7). You want to change only the 3-bit field ADPS (bits 2..0) to 4 and keep ADEN. Which line does it?|||ADCSRA đang là 0x87 (ADEN = 1, trường ADPS = 7). Bạn muốn chỉ đổi trường ADPS 3 bit (bit 2..0) thành 4 và giữ nguyên ADEN. Dòng nào làm được?",
             "options": [
-              "ADCSRA |= 4; — ORs the new value in, ADPS stays 7|||ADCSRA |= 4; — OR giá trị mới vào, ADPS vẫn là 7",
-              "ADCSRA = (ADCSRA & ~0x07) | 4; — clear the field first, then OR the new value|||ADCSRA = (ADCSRA & ~0x07) | 4; — xoá trường trước rồi mới OR giá trị mới",
-              "ADCSRA = 4; — writes the whole byte, so ADEN is also cleared|||ADCSRA = 4; — ghi cả byte nên ADEN cũng bị xoá",
-              "ADCSRA ^= 4; — toggles bit 2, which makes the field 3 instead of 4|||ADCSRA ^= 4; — đảo bit 2, khiến trường thành 3 chứ không phải 4"
+              "ADCSRA = (ADCSRA & ~0x07) | 7;|||ADCSRA = (ADCSRA & ~0x07) | 7;",
+              "ADCSRA = (ADCSRA & ~0x07) | 4;|||ADCSRA = (ADCSRA & ~0x07) | 4;",
+              "ADCSRA = (ADCSRA & 0x07) | 4;|||ADCSRA = (ADCSRA & 0x07) | 4;",
+              "ADCSRA = (ADCSRA & ~0x04) | 4;|||ADCSRA = (ADCSRA & ~0x04) | 4;"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "Right: the demo output above shows 0x87 → 0x84 only for the clear-then-OR line. Because 111 OR 100 is still 111, |= 4 changes nothing; = 4 gives 0x04 and switches the ADC off (ADEN = 0); ^= 4 gives 0x83 (field 3). The other three are the trap: each looks like \"the bit trick we just learned\".|||Đúng: output demo ở trên cho thấy 0x87 → 0x84 chỉ với dòng xoá-rồi-OR. Vì 111 OR 100 vẫn là 111, |= 4 không đổi gì; = 4 cho 0x04 và tắt luôn bộ ADC (ADEN = 0); ^= 4 cho 0x83 (trường = 3). Chính ba lựa chọn còn lại mới là cái bẫy: cái nào trông cũng như \"mẹo bit vừa học\"."
+            "explanation": "The lower three bits start at 111. Clearing all three and inserting 100 yields 0x84 while preserving ADEN. Clearing only bit 2 leaves the two lower ones set.|||Ba bit thấp ban đầu là 111. Xoá cả ba rồi chèn 100 cho 0x84 và giữ ADEN. Chỉ xoá bit 2 thì hai bit thấp hơn vẫn bằng 1."
           },
           {
             "question": "A sketch has 25 messages of about 40 bytes, printed with Serial.println(\"…\"). The IDE reports static RAM of 1210 of 2048 bytes (example assumption) and the program misbehaves when functions nest deeply. What is the best fix?|||Một sketch có 25 thông báo, mỗi cái khoảng 40 byte, in bằng Serial.println(\"…\"). IDE báo RAM tĩnh 1210 / 2048 byte (giả định ví dụ) và chương trình chạy lạ khi gọi hàm lồng sâu. Cách sửa tốt nhất là gì?",
             "options": [
-              "Buy a chip with more Flash, because Flash is what is running out|||Mua chip có nhiều Flash hơn, vì Flash mới là thứ đang thiếu",
+              "Use a chip with more Flash but the same amount of SRAM|||Dùng chip có thêm Flash nhưng giữ nguyên dung lượng SRAM",
               "Lower the clock so the stack needs less memory|||Hạ xung nhịp để ngăn xếp cần ít bộ nhớ hơn",
-              "Wrap each text in F(\"…\"): the text stays in Flash only, and static RAM drops by the total text length (about 1000 bytes here)|||Bọc mỗi chuỗi trong F(\"…\"): chuỗi chỉ nằm ở Flash, RAM tĩnh giảm đúng bằng tổng độ dài chuỗi (khoảng 1000 byte ở ví dụ này)",
+              "Print the strings with F(\"…\")|||In chuỗi bằng F(\"…\")",
               "Add a delay() between prints so the RAM can recover|||Thêm delay() giữa các lần in để RAM kịp hồi phục"
             ],
             "correctIndex": 2,
@@ -7246,12 +7246,12 @@ tai   5.0 ohm: dong 0.833 A, Vcc tren board 4.167 V -> con tren nguong</div>
             "explanation": "Right: without F() every text is copied from Flash into RAM at start-up (.data); with F() static RAM goes from 1210 to 210 bytes and the space left for stack and heap from 838 to 1838 (demo output above, a model with stated assumptions). Flash use is the same in both cases, which is why \"more Flash\" is the tempting wrong answer: the shortage is SRAM.|||Đúng: không có F() thì mọi chuỗi bị chép từ Flash vào RAM lúc khởi động (.data); có F() thì RAM tĩnh từ 1210 xuống 210 byte và chỗ còn lại cho ngăn xếp và heap từ 838 lên 1838 (output demo ở trên, là mô hình có giả định ghi rõ). Dung lượng Flash dùng ở hai cách là như nhau, nên \"mua thêm Flash\" là đáp án hấp dẫn nhưng SAI: cái thiếu là SRAM."
           },
           {
-            "question": "In the model of lesson 5.4, a Flash cell holds 0xF0 and a routine writes 0x0F over it without erasing the page first. What does the cell contain afterwards, and what is the correct way?|||Theo mô hình ở bài 5.4, một ô Flash đang chứa 0xF0 và một đoạn mã ghi 0x0F đè lên mà không xoá trang trước. Ô đó chứa gì sau đó, và cách đúng là gì?",
+            "question": "In the lesson’s Flash model, programming can only clear bits. What happens when writing 0x0F over 0xF0 without erasing, and how should you program the new value?|||Trong mô hình Flash của bài, thao tác ghi chỉ có thể xoá bit. Điều gì xảy ra khi ghi 0x0F lên 0xF0 mà chưa xoá trang, và cần làm gì để ghi giá trị mới?",
             "options": [
-              "0x00: programming only pulls bits from 1 down to 0, so erase the whole 128-byte page first (back to 0xFF), then write|||0x00: lập trình chỉ kéo bit từ 1 xuống 0, nên phải xoá cả trang 128 byte trước (về 0xFF) rồi mới ghi",
-              "0x0F: the new value simply replaces the old one|||0x0F: giá trị mới đơn giản thay thế giá trị cũ",
-              "0xFF: the two values are combined with OR|||0xFF: hai giá trị được gộp bằng phép OR",
-              "0xF0: the write is refused until the whole chip is erased|||0xF0: lệnh ghi bị từ chối cho tới khi xoá cả chip"
+              "0x00. Erase the page before programming|||0x00. Xoá trang trước khi ghi",
+              "0x0F. Write the new value directly over the existing bits|||0x0F. Ghi giá trị mới trực tiếp lên các bit cũ",
+              "0xFF. The programmer combines values with OR|||0xFF. Bộ ghi kết hợp hai giá trị bằng OR",
+              "0xF0. The device rejects the write|||0xF0. Thiết bị từ chối ghi"
             ],
             "correctIndex": 0,
             "points": 1,
@@ -7261,25 +7261,25 @@ tai   5.0 ohm: dong 0.833 A, Vcc tren board 4.167 V -> con tren nguong</div>
             "question": "The code sets TCCR1B = (1 << CS10); TIMSK1 = (1 << TOIE1); sei(); but defines no ISR(TIMER1_OVF_vect). The board prints its start-up banner again and again and loop() never runs. What is happening?|||Mã đặt TCCR1B = (1 << CS10); TIMSK1 = (1 << TOIE1); sei(); nhưng không định nghĩa ISR(TIMER1_OVF_vect). Board in lại dòng khởi động liên tục và loop() không bao giờ chạy. Chuyện gì đang xảy ra?",
             "options": [
               "Brown-out: the supply voltage sags below the threshold every few milliseconds|||Brown-out: điện áp nguồn tụt dưới ngưỡng cứ vài mili-giây một lần",
-              "Stack overflow inside setup() wipes the program counter|||Tràn ngăn xếp trong setup() làm hỏng bộ đếm chương trình",
+              "The stack overflows during setup() and overwrites the saved return address|||Stack tràn trong setup() và ghi đè địa chỉ trả về đã lưu",
               "The watchdog times out because loop() is too slow|||Watchdog hết giờ vì loop() quá chậm",
-              "The empty vector jumps to address 0x0000 at each overflow (4.096 ms at 16 MHz, at most about 244 restarts a second); write the ISR or clear TOIE1|||Ô vector trống nhảy về địa chỉ 0x0000 ở mỗi lần tràn (4,096 ms ở 16 MHz, tối đa khoảng 244 lần khởi động lại mỗi giây); hãy viết ISR hoặc xoá bit TOIE1"
+              "The unhandled overflow interrupt jumps to the reset vector|||Ngắt tràn chưa xử lý nhảy về vector reset"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "Right: 65536 ticks at 16 MHz is 4.096 ms, so the timer overflows up to 244.1 times a second (demo output above), and each overflow with an empty vector slot restarts the program from 0x0000 while TOIE1 stays on (peripherals are not reset). Brown-out is the tempting wrong answer because the symptom looks the same; the difference is in MCUSR (no BORF) and in the fact that removing the load changes nothing here.|||Đúng: 65536 nhịp ở 16 MHz là 4,096 ms, nên timer tràn tối đa 244,1 lần mỗi giây (output demo ở trên), và mỗi lần tràn với ô vector trống thì chương trình chạy lại từ 0x0000 trong khi TOIE1 vẫn bật (ngoại vi không bị reset). Brown-out là đáp án hấp dẫn nhưng SAI vì triệu chứng giống hệt; điểm khác nằm ở MCUSR (không có BORF) và ở chỗ bỏ tải đi cũng không đỡ."
+            "explanation": "Timer1 overflows every 65536 / 16 MHz = 4.096 ms. In this build the default handler jumps to the reset vector. Define the overflow ISR or disable TOIE1.|||Timer1 tràn mỗi 65536 / 16 MHz = 4,096 ms. Trong bản build này handler mặc định nhảy về vector reset. Hãy định nghĩa ISR tràn hoặc tắt TOIE1."
           },
           {
             "question": "A mini car built on a bare ATmega328P (no bootloader) resets every time its motor starts. The chip's BODLEVEL fuse is set to 4.3 V (this is not the Arduino Uno default, which is 2.7 V). The reset reason printed at boot is MCUSR = 0x04 (bit 2 is BORF, brown-out). The motor draws from the board's 5 V pin. What is the right diagnosis and fix?|||Một xe mini dùng ATmega328P trần (không có bootloader) cứ khởi động động cơ là board reset. Fuse BODLEVEL của chip đặt ở 4,3 V (không phải mặc định của Arduino Uno, vốn là 2,7 V). Lý do reset in ra lúc boot là MCUSR = 0x04 (bit 2 là BORF, brown-out). Động cơ đang lấy điện từ chân 5 V của board. Chẩn đoán và cách sửa đúng là gì?",
             "options": [
-              "A bug in loop(): rewrite the state machine and add delays|||Lỗi trong loop(): viết lại máy trạng thái và thêm delay",
-              "Vcc sags below the brown-out threshold under the start-up current: give the motor its own supply with a common GND, add a capacitor and a flyback diode, and drive it through a transistor or driver|||Vcc tụt dưới ngưỡng brown-out vì dòng khởi động: cấp nguồn riêng cho động cơ có chung GND, thêm tụ và diode flyback, điều khiển qua transistor hoặc mạch điều khiển",
-              "0x04 means the RESET pin was pulled low, so replace the reset button|||0x04 nghĩa là chân RESET bị kéo xuống thấp, nên hãy thay nút reset",
-              "The watchdog fired, so simply disable the watchdog|||Watchdog đã kích hoạt, nên chỉ cần tắt watchdog"
+              "The motor code blocks loop(). Rewrite the motor state machine|||Mã động cơ chặn loop(). Viết lại máy trạng thái điều khiển động cơ",
+              "Motor startup pulls Vcc too low. Use separate power with common ground|||Động cơ kéo Vcc xuống thấp khi khởi động. Dùng nguồn riêng và nối chung GND",
+              "The RESET input went low. Add a stronger pull-up resistor|||Chân RESET xuống thấp. Thêm điện trở kéo lên mạnh hơn",
+              "The watchdog expired. Increase its timeout|||Watchdog hết hạn. Tăng thời gian chờ"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "Right: in the example numbers above (5.0 V source, 1.0 Ω of source plus cable, BODLEVEL fuse = 4.3 V), a 5 Ω load already pulls Vcc to 4.167 V, below the threshold, so the chip is held in reset; and BORF is bit 2 of MCUSR (0x04). Check the threshold first: with the Uno's default 2.7 V the same 4.167 V would not cause a brown-out (the demo shows it), and then the culprit would have to be something else. Never wire a motor straight to a pin: use a transistor/driver and a flyback diode (lessons 2.3, 2.4, 3.4). The tempting wrong answer is the bug-hunt in loop(): the clue is that the reset happens exactly when the load starts. Pin RESET is EXTRF (0x02) and the watchdog is WDRF (0x08), neither is 0x04. Practical note: the Optiboot bootloader of an Uno clears MCUSR at start-up (newer versions copy it to register r2 first), so to print the reset reason you must save MCUSR very early or use a chip without a bootloader, as here.|||Đúng: với số ví dụ ở trên (nguồn 5,0 V, 1,0 Ω gồm nguồn và cáp, fuse BODLEVEL = 4,3 V), tải 5 Ω đã kéo Vcc xuống 4,167 V, dưới ngưỡng, nên chip bị giữ reset; và BORF là bit 2 của MCUSR (0x04). Hãy kiểm ngưỡng trước: với mặc định 2,7 V của Uno thì cùng mức 4,167 V ấy KHÔNG gây brown-out (demo cho thấy), và khi đó thủ phạm phải là thứ khác. Đừng bao giờ nối động cơ thẳng vào chân: dùng transistor/mạch điều khiển và diode flyback (bài 2.3, 2.4, 3.4). Đáp án hấp dẫn nhất nhưng SAI là đi săn lỗi trong loop(): manh mối là reset xảy ra đúng lúc tải khởi động. Chân RESET là EXTRF (0x02) và watchdog là WDRF (0x08), không cái nào là 0x04. Lưu ý thực tế: bootloader Optiboot của Uno xoá MCUSR lúc khởi động (bản mới chép nó vào thanh ghi r2 trước), nên muốn in lý do reset phải lưu MCUSR thật sớm hoặc dùng chip không có bootloader như ở đây."
+            "explanation": "BORF indicates that Vcc dipped below the configured brownout threshold. The motor’s startup current can pull down the shared rail. A separate motor supply and driver keep that load off the logic supply.|||BORF cho biết Vcc đã xuống dưới ngưỡng brownout được đặt. Dòng khởi động động cơ có thể kéo sụt nguồn chung. Nguồn riêng và driver động cơ giúp tách tải này khỏi nguồn logic."
           }
         ]
       },

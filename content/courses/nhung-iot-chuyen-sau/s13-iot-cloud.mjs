@@ -10324,98 +10324,98 @@ setBufferSize(512): bo dem 512 byte chua duoc goi day du 308 byte: CO</div>
           {
             "question": "A home backend subscribes to the filter nha/+/nhiet-do to collect temperatures. Devices publish nha/phong-khach/esp32-01/nhiet-do and nha/phong-ngu/esp32-02/nhiet-do (four levels each) and also nha/phong-khach/esp32-01/status. The dashboard receives nothing. Which filter receives ONLY the temperatures of every room?|||Backend nhà thông minh đăng ký bộ lọc nha/+/nhiet-do để thu nhiệt độ. Thiết bị publish nha/phong-khach/esp32-01/nhiet-do và nha/phong-ngu/esp32-02/nhiet-do (mỗi topic bốn tầng) và cả nha/phong-khach/esp32-01/status. Dashboard không nhận gì. Bộ lọc nào nhận CHỈ nhiệt độ của mọi phòng?",
             "options": [
-              "nha/#/nhiet-do: # can stand in the middle and stands for the room and the device|||nha/#/nhiet-do: # đứng giữa được và thay cho phòng và thiết bị",
-              "nha/*/*/nhiet-do: one star for each level, like a file glob|||nha/*/*/nhiet-do: mỗi tầng một dấu sao, như ký tự đại diện của tên tệp",
-              "nha/+/+/nhiet-do: one + for the room and one + for the device|||nha/+/+/nhiet-do: một dấu + cho phòng và một dấu + cho thiết bị",
-              "nha/#: everything under nha, then filter by name in the code|||nha/#: mọi thứ dưới nha, rồi lọc theo tên trong mã"
+              "nha/#/nhiet-do|||nha/#/nhiet-do",
+              "nha/*/*/nhiet-do|||nha/*/*/nhiet-do",
+              "nha/+/+/nhiet-do|||nha/+/+/nhiet-do",
+              "nha/#|||nha/#"
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "Right: C. A filter is compared level by level and + matches exactly one level. The old filter nha/+/nhiet-do has three levels but the topics have four, so nothing matches. nha/+/+/nhiet-do has four levels and its last level is nhiet-do, so it takes both temperatures and not the status topic (the demo prints \"nhận\" for the two temperatures and \"-\" for status). The tempting option D does receive the temperatures, but also the status messages, so it fails \"ONLY\". A is invalid: # is allowed only as the last level, and the broker will not accept it. B is wrong: * is not a wildcard in MQTT, it is an ordinary character and would match only a level literally named *.|||Đúng: C. Bộ lọc được so từng tầng và + khớp đúng một tầng. Bộ lọc cũ nha/+/nhiet-do có ba tầng còn topic có bốn, nên không khớp gì. nha/+/+/nhiet-do có bốn tầng và tầng cuối là nhiet-do, nên nhận cả hai nhiệt độ mà không nhận topic status (demo in \"nhận\" cho hai nhiệt độ và \"-\" cho status). Phương án D hấp dẫn: nó nhận được nhiệt độ nhưng nhận luôn cả tin status, nên trượt chữ \"CHỈ\". A không hợp lệ: # chỉ được ở tầng cuối nên broker không nhận. B sai: * không phải ký tự đại diện của MQTT, nó chỉ là ký tự thường và chỉ khớp một tầng tên đúng là *."
+            "explanation": "Each + matches exactly one topic level. The two wildcards match the room and device while the final level remains nhiet-do.|||Mỗi dấu + khớp đúng một cấp topic. Hai ký tự đại diện khớp phòng và thiết bị, còn cấp cuối giữ nguyên nhiet-do."
           },
           {
-            "question": "A device connects with keep-alive 30 s and a retained will \"offline\" on nha/bep/esp32-03/status, then publishes \"online\" (retained). Someone pulls the plug; the device sends nothing more, not even DISCONNECT. When does the app see \"offline\"?|||Một thiết bị kết nối với keep-alive 30 s và will \"offline\" (retained) trên nha/bep/esp32-03/status, rồi publish \"online\" (retained). Có người rút phích cắm; thiết bị không gửi thêm gì, kể cả DISCONNECT. Khi nào ứng dụng thấy \"offline\"?",
+            "question": "An MQTT broker last received a packet from a device with keep-alive 30 s. The link silently fails, with no TCP close and no will delay. When should the broker detect the timeout?|||Broker MQTT vừa nhận gói từ thiết bị có keep-alive 30 giây. Đường truyền mất âm thầm, TCP không đóng và will không có độ trễ. Khi nào broker phát hiện timeout?",
             "options": [
-              "After about 45 s (1.5 x 30 s): the broker sees too much silence, closes the connection and publishes the will|||Sau khoảng 45 s (1,5 x 30 s): broker thấy im lặng quá lâu, đóng kết nối và phát will",
-              "Immediately, in under a second: the TCP connection always tells the broker the moment a device loses power|||Ngay lập tức, dưới một giây: kết nối TCP luôn báo cho broker đúng lúc thiết bị mất điện",
-              "Never: a will is only sent when the device itself sends a DISCONNECT with the will flag|||Không bao giờ: will chỉ được gửi khi chính thiết bị gửi DISCONNECT kèm cờ will",
-              "After exactly 30 s: keep-alive is the limit, so the broker cuts at that moment|||Sau đúng 30 s: keep-alive là giới hạn nên broker cắt đúng lúc đó"
+              "After about 45 s|||Sau khoảng 45 giây",
+              "After about 1 s|||Sau khoảng 1 giây",
+              "After about 60 s|||Sau khoảng 60 giây",
+              "After about 30 s|||Sau khoảng 30 giây"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "Right: A. The MQTT 3.1.1 rule is that a broker may cut a client that sends no packet for 1.5 times the keep-alive, here 45 s, and a connection that ends without DISCONNECT triggers the will (the demo table lists 45 s for keep-alive 30 s). B is wrong: a dead device sends no FIN or RST, so the broker has nothing to notice until the silence runs out. C reverses the rule: DISCONNECT is exactly what CANCELS the will. The tempting option D forgets the 1.5 factor: 30 s is what the client promises, 45 s is when the broker gives up. Until then the retained \"online\" stays on screen, so a short keep-alive gives faster detection and costs a little more traffic.|||Đúng: A. Quy tắc MQTT 3.1.1: broker có thể cắt client im lặng quá 1,5 lần keep-alive, ở đây là 45 s, và một kết nối kết thúc mà không có DISCONNECT sẽ kích will (bảng demo ghi 45 s cho keep-alive 30 s). B sai: thiết bị chết không gửi FIN hay RST, nên broker không có gì để nhận ra cho tới khi hết thời gian im lặng. C đảo ngược quy tắc: DISCONNECT chính là thứ HUỶ will. Phương án D hấp dẫn vì quên hệ số 1,5: 30 s là điều client hứa, còn 45 s mới là lúc broker bỏ cuộc. Trong khoảng đó tin retained \"online\" vẫn hiện trên màn hình; keep-alive ngắn thì phát hiện nhanh hơn nhưng tốn thêm chút lưu lượng."
+            "explanation": "With a silent connection, the broker timeout is 1.5 times the keep-alive interval. The retained will then replaces the previous online status.|||Khi kết nối im lặng, timeout của broker bằng 1,5 lần chu kỳ keep-alive. Will có retain sau đó thay trạng thái online trước đó."
           },
           {
             "question": "Your backend stores every telemetry message in a readings table. Devices publish at QoS 1. In the logs the same message (boot 7, seq 2) arrives twice and both copies show dup=0. The device resent it because a PUBACK was lost. Which fix is correct?|||Backend của bạn lưu mọi tin đo vào bảng readings. Thiết bị publish ở QoS 1. Trong log, cùng một tin (boot 7, seq 2) tới hai lần và cả hai bản đều có dup=0. Thiết bị gửi lại vì một PUBACK bị mất. Cách sửa nào đúng?",
             "options": [
               "Switch the devices to QoS 0, which cannot produce duplicates|||Chuyển thiết bị sang QoS 0, vốn không thể sinh bản trùng",
-              "Switch the devices to QoS 2: exactly once all the way to the database, nothing to change in the backend|||Chuyển thiết bị sang QoS 2: đúng một lần suốt tới cơ sở dữ liệu, backend khỏi đổi gì",
+              "Use QoS 2 and assume delivery to the database is exactly once|||Dùng QoS 2 và cho rằng dữ liệu vào cơ sở dữ liệu đúng một lần",
               "Drop every message whose dup flag is 1, because that flag marks the copies|||Bỏ mọi tin có cờ dup = 1, vì cờ này đánh dấu các bản sao",
-              "Give the table a unique key on (device, boot, seq) and ignore the second insert of the same key|||Đặt khoá duy nhất (thiết bị, boot, seq) cho bảng và bỏ qua lần chèn thứ hai cùng khoá"
+              "Enforce a unique key on (device, boot, seq) and ignore repeated inserts|||Đặt khoá duy nhất trên (device, boot, seq) và bỏ qua lần chèn trùng"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "Right: D. The duplicate must be removed where the data is stored, using something the device puts in the message: its boot counter and sequence number. The demo shows 4 messages in, 3 rows stored. Option C is the tempting one and it fails: the dup flag describes only one hop between two parties, and the demo shows both copies reach the subscriber with dup=0, so the filter still leaves 4 rows. A trades duplicates for silent loss. B is wrong because QoS 2 is limited by the subscriber side: the delivery to the backend is capped at the QoS of the backend subscription, so you cannot rely on it alone, and the unique key is cheap insurance anyway.|||Đúng: D. Bản trùng phải được loại ở nơi lưu dữ liệu, bằng thứ thiết bị tự đặt trong tin: bộ đếm boot và số thứ tự seq. Demo cho thấy vào 4 tin, lưu 3 dòng. Phương án C là cái bẫy hấp dẫn và trượt: cờ dup chỉ mô tả một chặng giữa hai bên, và demo cho thấy cả hai bản tới người nhận với dup=0, nên lọc theo cờ vẫn còn 4 dòng. A đổi bản trùng lấy mất tin âm thầm. B sai vì QoS 2 bị giới hạn ở phía người nhận: chặng tới backend không vượt QoS của đăng ký phía backend, nên không thể dựa riêng vào nó, và khoá duy nhất là bảo hiểm rẻ tiền."
+            "explanation": "A device can resend the same logical message as a fresh publish. A unique constraint on the device, boot and sequence identifies the duplicate even with dup=0.|||Thiết bị có thể gửi lại cùng thông điệp dưới dạng publish mới. Ràng buộc duy nhất theo thiết bị, lần khởi động và số thứ tự nhận ra bản trùng ngay cả khi dup=0."
           },
           {
             "question": "Firmware builds the line {\"v\":1,\"boot\":3,\"seq\":12,\"t\":27.5,\"h\":61.0} with n = snprintf(buf, sizeof buf, ...) into char buf[32], then publishes n bytes from buf. The backend logs garbage after a cut-off JSON. What is the real bug?|||Firmware dựng dòng {\"v\":1,\"boot\":3,\"seq\":12,\"t\":27.5,\"h\":61.0} bằng n = snprintf(buf, sizeof buf, ...) vào char buf[32], rồi publish n byte từ buf. Backend ghi nhận rác sau một JSON bị cụt. Lỗi thật là gì?",
             "options": [
-              "snprintf returns the number of bytes actually written, 31, so the code is correct and the garbage comes from the broker|||snprintf trả về số byte đã viết thật, 31, nên mã đúng và rác do broker sinh ra",
-              "snprintf returns the length the text WOULD need (43); n >= sizeof buf means it was cut, so publishing n bytes reads past the array. Check n, use a bigger buffer or do not publish|||snprintf trả về độ dài văn bản SẼ cần (43); n >= sizeof buf nghĩa là đã bị cắt, nên publish n byte là đọc quá mảng. Phải kiểm n, dùng bộ đệm lớn hơn hoặc không publish",
+              "snprintf returns the actual byte count, so the broker added the extra data|||snprintf trả số byte đã ghi nên broker đã thêm dữ liệu",
+              "snprintf returns the required length, which exceeds the buffer|||snprintf trả độ dài cần có, vượt kích thước bộ đệm",
               "Replace snprintf with sprintf, which adds the terminating zero and therefore cannot cut the text|||Thay snprintf bằng sprintf, hàm này tự thêm byte kết thúc nên không thể cắt chuỗi",
               "Publish strlen(buf) bytes instead of n: the first 31 bytes are valid JSON the backend can still parse|||Publish strlen(buf) byte thay vì n: 31 byte đầu là JSON hợp lệ mà backend vẫn đọc được"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "Right: B. With a 32-byte buffer snprintf stores at most 31 characters plus the zero, but it RETURNS 43, the length the full line needs (the demo prints 43, strlen 31, and the cut text {\"v\":1,\"boot\":3,\"seq\":12,\"t\":27). Publishing 43 bytes from a 32-byte array reads 11 bytes of whatever follows in memory. With a 64-byte buffer the return value 43 is smaller than 64, so it fits. A misreads the return value, the most common mistake with this function. C is worse: sprintf would write 44 bytes into 32 and corrupt memory. D publishes a cut line that is not valid JSON, so the backend validation of lesson 13.2 rejects it.|||Đúng: B. Với bộ đệm 32 byte snprintf chỉ lưu tối đa 31 ký tự cộng byte 0, nhưng nó TRẢ VỀ 43, độ dài cả dòng cần (demo in 43, strlen 31, và chuỗi bị cắt {\"v\":1,\"boot\":3,\"seq\":12,\"t\":27). Publish 43 byte từ mảng 32 byte là đọc 11 byte của bất cứ thứ gì nằm sau trong bộ nhớ. Với bộ đệm 64 byte, giá trị trả về 43 nhỏ hơn 64 nên vừa. A hiểu sai giá trị trả về, lỗi phổ biến nhất của hàm này. C còn tệ hơn: sprintf sẽ ghi 44 byte vào 32 và làm hỏng bộ nhớ. D publish một dòng cụt không phải JSON hợp lệ, nên bước kiểm dữ liệu của bài 13.2 sẽ từ chối."
+            "explanation": "snprintf can store only 31 characters plus the terminator. It returns the length needed without truncation. Reject negative results and results at least as large as the buffer before publishing.|||snprintf chỉ lưu tối đa 31 ký tự cộng ký tự kết thúc. Nó trả độ dài cần nếu không cắt. Trước khi publish, loại kết quả âm hoặc lớn hơn hay bằng kích thước bộ đệm."
           },
           {
             "question": "A smart meter sends a cumulative kWh counter every minute: 100.0, 100.5, 101.0, then it reboots and the counter restarts: 0.0, 0.5, 1.0. How much energy did it measure over these six samples (the minute lost during the reboot cannot be measured)?|||Công tơ điện thông minh gửi bộ đếm kWh tích luỹ mỗi phút: 100.0, 100.5, 101.0, rồi khởi động lại và bộ đếm bắt đầu lại: 0.0, 0.5, 1.0. Nó đo được bao nhiêu điện năng trong sáu mẫu này (phút mất lúc khởi động lại không đo được)?",
             "options": [
-              "-99.0 kWh: last sample minus first sample|||-99.0 kWh: mẫu cuối trừ mẫu đầu",
-              "101.0 kWh: maximum minus minimum|||101.0 kWh: lớn nhất trừ nhỏ nhất",
-              "2.0 kWh: add the non-negative steps; the drop to 0.0 counts as 0 (what increase() does)|||2.0 kWh: cộng các bước không âm; bước tụt về 0.0 tính là 0 (đúng như increase())",
-              "1.0 kWh: ignore everything before the reboot and take 1.0 minus 0.0|||1.0 kWh: bỏ mọi thứ trước lần khởi động lại và lấy 1.0 trừ 0.0"
+              "−99.0 kWh|||−99,0 kWh",
+              "101.0 kWh|||101,0 kWh",
+              "2.0 kWh|||2,0 kWh",
+              "1.0 kWh|||1,0 kWh"
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "Right: C. A cumulative counter only grows, so a step down means \"restarted\". The steps are +0.5, +0.5, then the reset (counted as 0, the energy of that minute is unknown), then +0.5, +0.5: total 2.0 (demo: increase() = 2.0). A gives a negative energy, which is nonsense. B treats the old counter value as energy. The tempting option D is half right but throws away the first 1.0 kWh that was really measured before the reboot. The measured value is a minimum: whatever happened during the lost minute is not in the data.|||Đúng: C. Bộ đếm tích luỹ chỉ tăng, nên bước tụt xuống nghĩa là \"đã khởi động lại\". Các bước là +0.5, +0.5, rồi lần đặt lại (tính 0, điện năng của phút đó không biết), rồi +0.5, +0.5: tổng 2.0 (demo: increase() = 2.0). A cho điện năng âm, vô nghĩa. B coi giá trị cũ của bộ đếm là điện năng. Phương án D hấp dẫn vì đúng một nửa nhưng vứt mất 1.0 kWh đã đo thật trước lần khởi động lại. Giá trị đo được là mức tối thiểu: chuyện xảy ra trong phút mất không nằm trong dữ liệu."
+            "explanation": "The measured increases total 1.0 kWh before the reset and 1.0 kWh afterwards. The drop to zero is a counter restart.|||Tổng mức tăng đo được là 1,0 kWh trước reset và 1,0 kWh sau đó. Lần giảm về 0 là lúc bộ đếm khởi động lại."
           },
           {
-            "question": "A rollup table keeps one row per 5-minute bucket with n and avg: (30 samples, 22.0), (2 samples, 30.0), (30 samples, 22.4); the middle bucket fell in a Wi-Fi outage. The dashboard shows the hourly average as AVG(avg) = 24.80 and users say it is too hot. What is the right design?|||Bảng rollup giữ mỗi xô 5 phút một dòng với n và avg: (30 mẫu, 22.0), (2 mẫu, 30.0), (30 mẫu, 22.4); xô giữa rơi vào lúc mất Wi-Fi. Dashboard hiện trung bình giờ là AVG(avg) = 24.80 và người dùng bảo nóng quá. Thiết kế đúng là gì?",
+            "question": "Three buckets have (n, avg) equal to (30, 22.0), (2, 30.0), (30, 22.4). Which expression gives the mean across all individual samples?|||Ba nhóm có (n, avg) lần lượt là (30, 22,0), (2, 30,0), (30, 22,4). Biểu thức nào cho trung bình của mọi mẫu riêng lẻ?",
             "options": [
-              "Store sum and n in each bucket; the hour is SUM(sum) / SUM(n) = 22.45, so every sample weighs the same|||Lưu sum và n trong mỗi xô; trung bình giờ là SUM(sum) / SUM(n) = 22.45, nên mỗi mẫu có trọng số như nhau",
-              "Keep AVG(avg) and fill the outage with the last known value (LOCF) so every bucket looks full|||Giữ AVG(avg) và lấp chỗ mất kết nối bằng giá trị cuối (LOCF) cho xô nào cũng trông đầy",
-              "Use (max + min) / 2 of the hour, which does not depend on how many samples each bucket has|||Dùng (max + min) / 2 của cả giờ, không phụ thuộc mỗi xô có bao nhiêu mẫu",
-              "Delete the bucket with 2 samples and average the other two: simple and always right|||Xoá xô 2 mẫu rồi lấy trung bình hai xô còn lại: đơn giản và luôn đúng"
+              "SUM(n × avg) / SUM(n)|||SUM(n × avg) / SUM(n)",
+              "(MAX(avg) + MIN(avg)) / 2|||(MAX(avg) + MIN(avg)) / 2",
+              "AVG(avg)|||AVG(avg)",
+              "SUM(avg) / SUM(n)|||SUM(avg) / SUM(n)"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "Right: A. An average of averages gives a bucket of 2 samples the same weight as a bucket of 30. Storing sum and n lets you total correctly: (660 + 60 + 672) / 62 = 22.45, while AVG(avg) = 24.80 (both printed by the demo). The tempting option B hides the outage and adds invented rows. C is just the midpoint of two extremes, 26.00 here. D gives 22.20, loses two real readings and is \"always right\" only by accident. Keep the n column even if you do not plot it: it also tells you when a bucket is nearly empty.|||Đúng: A. Trung bình của các trung bình cho xô 2 mẫu cùng trọng số với xô 30 mẫu. Lưu sum và n cho phép cộng đúng: (660 + 60 + 672) / 62 = 22.45, còn AVG(avg) = 24.80 (demo in cả hai). Phương án B hấp dẫn nhưng che sự cố và thêm dòng bịa. C chỉ là điểm giữa của hai cực trị, ở đây 26.00. D cho 22.20, mất hai mẫu thật và \"luôn đúng\" chỉ do tình cờ. Hãy giữ cột n dù không vẽ nó: nó còn cho bạn biết khi nào một xô gần như trống."
+            "explanation": "Each bucket represents n readings, so multiply its mean by n to recover its sum. The result is (660 + 60 + 672) / 62 ≈ 22.45.|||Mỗi nhóm đại diện n số đo nên nhân trung bình với n để lấy tổng. Kết quả là (660 + 60 + 672) / 62 ≈ 22,45."
           },
           {
-            "question": "A field station sends 23-byte LoRaWAN frames (PHY bytes) at SF12, 125 kHz, coding rate 4/5; one frame takes about 1.48 s on air. You want a report every 2 minutes (30 per hour) in a band with a 1% duty cycle (an EU868 example). Which statement is correct?|||Một trạm ngoài đồng gửi khung LoRaWAN 23 byte (byte PHY) ở SF12, 125 kHz, tỉ lệ mã 4/5; một khung chiếm khoảng 1,48 s trên sóng. Bạn muốn báo cáo mỗi 2 phút (30 lần mỗi giờ) trong băng tần giới hạn 1% (ví dụ EU868). Phát biểu nào đúng?",
+            "question": "In a band with a 1% hourly airtime budget, each frame takes 1.48 s. Can a station send 30 frames per hour?|||Trong băng tần có ngân sách thời gian phát 1% mỗi giờ, mỗi khung mất 1,48 giây. Trạm có thể gửi 30 khung mỗi giờ không?",
             "options": [
-              "Allowed: 30 messages of 23 bytes is only 690 bytes per hour, far too little to matter|||Được phép: 30 tin 23 byte chỉ là 690 byte mỗi giờ, quá ít để đáng kể",
-              "Allowed: the duty cycle limit applies to gateways only, not to the end devices|||Được phép: giới hạn duty cycle chỉ áp cho gateway, không áp cho thiết bị đầu cuối",
-              "Allowed after raising the transmit power: a stronger signal needs less time on air|||Được phép sau khi tăng công suất phát: tín hiệu mạnh hơn cần ít thời gian trên sóng hơn",
-              "Not allowed: 30 x 1.48 s = 44.5 s is more than 36 s (1% of an hour). Lower the SF (SF9: about 0.21 s per frame, 6.2 s in total) or send less often (24 per hour at most at SF12)|||Không được phép: 30 x 1,48 s = 44,5 s lớn hơn 36 s (1% của một giờ). Hạ SF (SF9: khoảng 0,21 s mỗi khung, tổng 6,2 s) hoặc gửi thưa hơn (tối đa 24 lần mỗi giờ ở SF12)"
+              "Yes, 44.4 s is below a 60 s budget|||Có, 44,4 giây dưới ngân sách 60 giây",
+              "Yes, each frame takes under 36 s|||Có, mỗi khung mất dưới 36 giây",
+              "No, the budget is only 3.6 s per hour|||Không, ngân sách chỉ 3,6 giây mỗi giờ",
+              "No, 44.4 s exceeds the 36 s budget|||Không, 44,4 giây vượt ngân sách 36 giây"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "Right: D. The rule limits time on air, not bytes: 1% of 3600 s is 36 s, and SF12 at 1.4828 s per frame allows at most 24 frames per hour (the demo marks 30 messages at SF12 as not valid and at SF9 as valid, 6.2 s). The tempting option A confuses data volume with airtime; slow, robust spreading factors make a tiny payload very long on air. C is wrong because airtime depends on SF, bandwidth, coding rate and payload length, not on power. B is wrong too: the limit is a rule for every transmitter in the band, and the exact numbers differ from country to country, so always check the local rule; this one is an EU868 example.|||Đúng: D. Quy tắc giới hạn thời gian phát chứ không phải số byte: 1% của 3600 s là 36 s, và SF12 với 1,4828 s mỗi khung cho phép tối đa 24 khung mỗi giờ (demo đánh dấu 30 tin ở SF12 là không hợp lệ và ở SF9 là hợp lệ, 6,2 s). Phương án A hấp dẫn vì lẫn khối lượng dữ liệu với thời gian trên sóng; hệ số trải phổ chậm và bền làm tải rất nhỏ vẫn chiếm sóng rất lâu. C sai vì thời gian phát phụ thuộc SF, băng thông, tỉ lệ mã và độ dài tải, không phụ thuộc công suất. B cũng sai: giới hạn là luật cho mọi bộ phát trong băng tần, và con số cụ thể mỗi nước một khác, nên luôn kiểm quy định địa phương; ở đây chỉ là ví dụ EU868."
+            "explanation": "One percent of 3600 seconds is 36 seconds. Thirty frames consume 30 × 1.48 = 44.4 seconds in this example.|||Một phần trăm của 3600 giây là 36 giây. Ba mươi khung dùng 30 × 1,48 = 44,4 giây trong ví dụ này."
           },
           {
-            "question": "An ESP32 sketch with PubSubClient (default settings) publishes a retained Home Assistant Discovery config to homeassistant/sensor/esp32-01/temp/config (topic 41 bytes, payload 262 bytes, full field names). Serial shows publish() returned false, the sensor never appears in Home Assistant, but short messages from the same board arrive fine. What is the cause and the fix?|||Sketch ESP32 dùng PubSubClient (cài đặt mặc định) publish cấu hình Discovery cho Home Assistant (retained) lên homeassistant/sensor/esp32-01/temp/config (topic 41 byte, payload 262 byte, tên trường đầy đủ). Serial cho thấy publish() trả về false, cảm biến không bao giờ hiện trong Home Assistant, nhưng các tin ngắn từ cùng board vẫn tới bình thường. Nguyên nhân và cách sửa là gì?",
+            "question": "In the lab, PubSubClient has a 256-byte buffer and a retained Discovery PUBLISH packet needs 308 bytes. Which change addresses the size limit?|||Trong lab, PubSubClient có bộ đệm 256 byte và gói Discovery PUBLISH có retain cần 308 byte. Thay đổi nào xử lý giới hạn kích thước?",
             "options": [
-              "The retained flag must be 0 for discovery topics; publish with retain = false|||Cờ retained phải bằng 0 cho topic discovery; publish với retain = false",
-              "The whole PUBLISH packet is 308 bytes, above the default 256-byte buffer, so the library refuses it. Call setBufferSize(512), or shorten the config with abbreviations and the ~ base topic|||Cả gói PUBLISH dài 308 byte, vượt bộ đệm 256 byte mặc định nên thư viện từ chối. Gọi setBufferSize(512), hoặc rút gọn cấu hình bằng tên viết tắt và topic gốc ~",
-              "Discovery needs QoS 2; raise the QoS of the publish call|||Discovery cần QoS 2; nâng QoS của lệnh publish",
-              "Home Assistant reads discovery topics only at startup; restart it after every publish|||Home Assistant chỉ đọc topic discovery lúc khởi động; hãy khởi động lại nó sau mỗi lần publish"
+              "Remove retain from the Discovery message|||Bỏ retain khỏi thông điệp Discovery",
+              "Increase the buffer with setBufferSize(512)|||Tăng bộ đệm bằng setBufferSize(512)",
+              "Increase the subscription QoS to 2|||Tăng QoS của subscription lên 2",
+              "Start Home Assistant before the device publishes its configuration|||Khởi động Home Assistant trước khi thiết bị publish cấu hình"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "Right: B. Header, topic length field, 41 topic bytes and 262 payload bytes make a 308-byte packet (the demo), and PubSubClient only handles packets that fit its buffer, 256 bytes by default, so publish() returns false and nothing leaves the board; short messages still pass. setBufferSize(512) fixes it directly; the abbreviated config of the demo is 251 bytes, which fits with little margin, so the bigger buffer is the sturdier choice. A is wrong: configs should be retained so Home Assistant gets them after its own restart. C is wrong: the problem is size, not delivery guarantee. The tempting option D is wrong because Home Assistant listens to the discovery topic while it runs (lesson 13.5 shows both start orders work).|||Đúng: B. Tiêu đề, trường độ dài topic, 41 byte topic và 262 byte payload tạo gói 308 byte (demo), mà PubSubClient chỉ xử lý gói vừa bộ đệm của nó, mặc định 256 byte, nên publish() trả về false và không gì rời khỏi board; tin ngắn vẫn đi. setBufferSize(512) sửa thẳng; cấu hình viết tắt trong demo dài 251 byte, vừa nhưng sát mép, nên bộ đệm lớn hơn là lựa chọn bền hơn. A sai: cấu hình nên retained để Home Assistant nhận được sau khi tự khởi động lại. C sai: vấn đề là kích thước chứ không phải mức đảm bảo giao. Phương án D hấp dẫn nhưng sai vì Home Assistant nghe topic discovery cả khi đang chạy (bài 13.5 cho thấy cả hai thứ tự khởi động đều chạy được)."
+            "explanation": "The buffer must hold the packet header, topic and payload together. A 512-byte buffer fits the 308-byte packet if allocation succeeds.|||Bộ đệm phải chứa cả header, topic và payload. Bộ đệm 512 byte đủ cho gói 308 byte nếu cấp phát thành công."
           }
         ]
       },

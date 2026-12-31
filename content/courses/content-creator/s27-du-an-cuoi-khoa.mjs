@@ -640,9 +640,9 @@ ${slide('cr-27', 14, 'Học tiếp gì')}
           {
             question: 'Week 3 of your 30-day plan lands right on top of midterm exams. What is the right move?|||Tuần 3 của kế hoạch 30 ngày trùng đúng lịch thi giữa kỳ. Bạn nên làm gì?',
             options: [
-              'Still force the full "ceiling" numbers that week, and sleep less|||Vẫn cố quay đủ số lượng mức trần trong tuần đó, ngủ ít lại',
+              'Keep the full schedule even if it leaves no study time during exams|||Giữ lịch đầy đủ dù không còn thời gian học trong tuần thi',
               'Skip the whole batching session that week and cram everything into Week 4|||Bỏ hẳn buổi quay dồn tuần đó, dồn hết sang Tuần 4 cho kịp',
-              'Switch to the lighter plan for just that week, and keep a steady posting rhythm|||Chuyển sang mức nhẹ cho riêng tuần đó, giữ nhịp đăng đều',
+              'Use the lighter schedule for exam week|||Dùng lịch nhẹ hơn trong tuần thi',
               'Pause the whole channel until exams are over, then pick it back up|||Dừng cả kênh tới khi thi xong rồi tính tiếp',
             ],
             correctIndex: 2,
@@ -652,10 +652,10 @@ ${slide('cr-27', 14, 'Học tiếp gì')}
           {
             question: 'You want to know whether Project 1’s long video is currently at "Editing" or already "Scheduled". Where do you look?|||Bạn muốn biết video dài của Dự án 1 đang ở "Đang dựng" hay đã "Đã lên lịch". Bạn xem ở đâu?',
             options: [
-              '/creator/pipeline — the 6-column board that tracks production stages|||/creator/pipeline — bảng 6 cột theo dõi giai đoạn sản xuất',
-              '/creator/calendar — it only stores a filming date and a publish date|||/creator/calendar — chỉ có 2 mốc Quay và Đăng',
-              '/creator/ideas — the idea bank does not track production stages|||/creator/ideas — kho ý tưởng, không theo dõi giai đoạn',
-              'The Script tab of /creator/projects — it only stores script versions|||Tab Kịch bản trong /creator/projects — chỉ lưu phiên bản kịch bản',
+              '/creator/pipeline|||/creator/pipeline',
+              '/creator/calendar|||/creator/calendar',
+              '/creator/ideas|||/creator/ideas',
+              'Script tab in /creator/ideas|||Tab Script trong /creator/ideas',
             ],
             correctIndex: 0,
             points: 1,
@@ -664,10 +664,10 @@ ${slide('cr-27', 14, 'Học tiếp gì')}
           {
             question: 'You just finished editing Project 1’s long video, it looks good, and you are about to hit publish tonight. Per Lesson 0.3’s step 9, what have you not done yet?|||Bạn vừa dựng xong video dài Dự án 1, xem lại thấy ổn, và định bấm đăng luôn tối nay. Theo bước 9 ở Bài 0.3, việc bạn CHƯA làm là gì?',
             options: [
-              'Film a bit more B-roll, just to be safe|||Quay thêm B-roll cho chắc',
+              'Film more B-roll to cover every transition in the final cut|||Quay thêm B-roll để che mọi chuyển cảnh trong bản dựng cuối',
               'Switch to a different editing program|||Đổi sang phần mềm dựng khác',
               'Add some background music for atmosphere|||Thêm nhạc nền cho sinh động',
-              'Decide the title and thumbnail — the "packaging" step 9 requires|||Nghĩ tiêu đề + thumbnail — bước "đóng gói" mà bước 9 đòi hỏi',
+              'Confirm the title and thumbnail|||Chốt tiêu đề và thumbnail',
             ],
             correctIndex: 3,
             points: 1,
@@ -676,8 +676,8 @@ ${slide('cr-27', 14, 'Học tiếp gì')}
           {
             question: 'You just copied the memory card’s footage from the long-video shoot onto your Mac. In the correct 10-step order, what comes next — before you open any editing software?|||Bạn vừa đổ thẻ nhớ của buổi quay video dài về máy Mac. Theo đúng thứ tự 10 bước, việc tiếp theo là gì — TRƯỚC khi mở phần mềm dựng?',
             options: [
-              'Name the folder and back it up following the 3-2-1 rule (Lessons 11.1–11.2)|||Đặt tên thư mục và sao lưu theo luật 3-2-1 (Bài 11.1–11.2)',
-              'Open DaVinci Resolve and start cutting right away|||Mở ngay DaVinci Resolve và bắt đầu cắt',
+              'Name the folder and make 3-2-1 backups|||Đặt tên thư mục rồi sao lưu theo 3-2-1',
+              'Open Resolve and assemble all takes in the order of the shot list|||Mở Resolve rồi xếp các take theo thứ tự trong shot list',
               'Do a rough colour pass first, to save time later|||Chỉnh màu sơ bộ trước cho đỡ mất công sau',
               'Write the video description to get ready for YouTube|||Viết mô tả video để chuẩn bị đăng YouTube',
             ],
@@ -688,9 +688,9 @@ ${slide('cr-27', 14, 'Học tiếp gì')}
           {
             question: 'For Project 2’s batching session (3 shorts + 1 vlog), what is the most sensible order of work?|||Trong buổi quay dồn cho Dự án 2 (3 video ngắn + 1 vlog), thứ tự hợp lý nhất là gì?',
             options: [
-              'Film four completely separate sessions, one product per session|||Quay riêng bốn buổi khác nhau, mỗi buổi một sản phẩm',
+              'Film four separate sessions with a full setup and teardown for each one|||Quay bốn buổi riêng và dựng rồi dỡ thiết bị ở từng buổi',
               'Film all three shorts first, then shoot the vlog some weeks later|||Quay hết ba video ngắn trước, vài tuần sau mới quay vlog',
-              'Set up once, let the vlog run through the whole session, and slot the shorts and B-roll into the gaps|||Dựng máy một lần, để vlog chạy nền cả buổi, chen 3 video ngắn và B-roll vào lúc dừng tay',
+              'Set up once and film shorts and B-roll during the vlog|||Bố trí một lần rồi quay Shorts và B-roll trong buổi làm vlog',
               'Shoot the vlog first, tear down the setup, then rebuild it for the shorts|||Quay vlog trước, dọn hết thiết bị rồi dựng lại từ đầu để quay video ngắn',
             ],
             correctIndex: 2,
@@ -698,22 +698,22 @@ ${slide('cr-27', 14, 'Học tiếp gì')}
             explanation: 'This is the batching principle from Lesson 2.3 applied directly: the biggest cost of a shoot day is setting up and breaking down gear, not the filming itself — so you set up exactly once and let it produce four pieces.|||Đây chính là nguyên tắc quay dồn của Bài 2.3 áp dụng trực tiếp: chi phí lớn nhất của một ngày quay là dựng và dọn thiết bị, không phải bản thân việc quay — nên bạn dựng máy đúng một lần rồi để nó tạo ra bốn sản phẩm.',
           },
           {
-            question: 'You downloaded a short video you already posted to TikTok (it still has the TikTok watermark) and want to post the same file straight to Reels and Shorts to save time. What is wrong with that plan?|||Bạn tải về một video ngắn đã đăng trên TikTok (vẫn còn watermark TikTok) và định đăng thẳng file đó lên Reels và Shorts cho nhanh. Vấn đề của cách làm này là gì?',
+            question: 'You have a downloaded TikTok copy with a watermark and the original project. What should you use for Reels and Shorts?|||Bạn có bản tải từ TikTok kèm watermark và dự án gốc. Nên dùng gì để đăng Reels và Shorts?',
             options: [
-              'Nothing — this is a normal way to save time when cross-posting|||Không vấn đề gì — đây là cách bình thường để tiết kiệm thời gian khi đăng chéo',
-              'You only need to rename the file first and it will be fine|||Chỉ cần đổi tên file trước khi đăng là được',
-              'The only real issue is that the picture quality drops slightly|||Vấn đề duy nhất là chất lượng hình giảm nhẹ',
-              'Other platforms tend to recommend video carrying another app’s watermark less — you need a clean master export instead|||Nền tảng khác thường đề xuất kém hơn cho video mang watermark của app khác — cần một bản xuất gốc sạch riêng',
+              'Use the downloaded copy with its watermark|||Dùng bản tải về còn watermark',
+              'Rename the downloaded copy|||Đổi tên bản tải về',
+              'Record the TikTok post on screen|||Quay màn hình bài đăng TikTok',
+              'Export a clean master from the original project|||Xuất bản master sạch từ dự án',
             ],
             correctIndex: 3,
             points: 1,
-            explanation: 'Lesson 2.4 already covered exactly this: cross-posting cleanly means exporting one watermark-free master and cutting each platform’s version from it, not re-uploading a file that already has another app’s logo baked in.|||Bài 2.4 đã nói đúng chuyện này: đăng chéo sạch nghĩa là xuất một bản gốc không watermark rồi dựng riêng bản cho từng nền tảng từ đó, không phải đăng lại một file đã có sẵn logo của app khác.',
+            explanation: 'A clean master lets you prepare each platform’s version without a logo baked into the pixels. The downloaded copy already includes the watermark.|||Bản master sạch giúp bạn chuẩn bị phiên bản cho từng nền tảng mà không có logo ghép cứng vào hình. Bản tải về đã có watermark.',
           },
           {
             question: 'Scoring the long video on the rubric: the light is beautiful and the framing is textbook 1/3, but the room was untreated and there is a clear echo. How should it be scored?|||Chấm rubric cho video dài: ánh sáng đẹp, khung hình chuẩn 1/3, nhưng phòng quay không xử lý nên vọng tiếng rõ. Cách chấm đúng là gì?',
             options: [
-              'Score Sound low on its own, even though the other criteria are high — the rubric grades each criterion independently|||Chấm THẤP riêng tiêu chí Âm thanh dù các tiêu chí khác cao — rubric chấm từng tiêu chí độc lập',
-              'Give it an overall 5/5 since most criteria are strong|||Cho điểm chung 5/5 vì đa số tiêu chí đều tốt',
+              'Score Sound separately and mark it down|||Chấm riêng âm thanh và hạ điểm mục này',
+              'Give the video full marks because the lighting and framing are strong|||Cho điểm tối đa vì ánh sáng và bố cục tốt',
               'Skip the Sound criterion since the light is already good|||Bỏ qua tiêu chí Âm thanh vì ánh sáng đã tốt rồi',
               'It cannot be scored — the rubric only applies to the Section 0 clip|||Không chấm được vì rubric chỉ áp dụng cho clip Mục 0',
             ],
@@ -724,9 +724,9 @@ ${slide('cr-27', 14, 'Học tiếp gì')}
           {
             question: 'In Chapter 27 you reshoot the exact 60-second self-intro clip from Section 0. Why must the reshoot keep the same "one take, no cuts, no edit" rule as the original?|||Ở Chương 27 bạn quay lại đúng clip 60 giây tự giới thiệu của Mục 0. Vì sao bản quay lại phải giữ đúng luật "một take, không cắt, không dựng" như bản gốc?',
             options: [
-              'Editing takes too much time, so it is simplest to skip it|||Vì dựng phim tốn thời gian nên bỏ qua cho nhanh',
+              'It saves time on rendering the introduction|||Nó tiết kiệm thời gian render phần giới thiệu',
               'Phone editing apps are not powerful enough for a fair comparison|||Vì phần mềm dựng trên điện thoại không đủ mạnh',
-              'It isolates what actually improved — in-camera skill (framing, light, sound, delivery) — instead of mixing in editing skill|||Để cô lập đúng thứ đã tiến bộ — kỹ năng lúc quay (khung, sáng, âm, nói) — không lẫn với kỹ năng dựng',
+              'It isolates camera skills such as framing, lighting, sound and delivery|||Nó tách riêng kỹ năng tạo khung hình, ánh sáng, thu âm và trình bày',
               'Copyright rules do not allow the 60-second clip to be edited|||Vì clip 60 giây không được phép chỉnh sửa theo luật bản quyền',
             ],
             correctIndex: 2,
@@ -736,8 +736,8 @@ ${slide('cr-27', 14, 'Học tiếp gì')}
           {
             question: 'Day 30 arrives: both projects are published, the rubric is scored. What is the correct next step?|||Ngày 30 tới: cả 2 dự án đã đăng, rubric đã chấm xong. Bước đúng tiếp theo là gì?',
             options: [
-              'Consider it finished and close /creator, since the goal has been met|||Coi như xong, đóng /creator lại vì mục tiêu đã đạt',
-              'Write a creator-log entry (worked / did not / next time) and set a new 30-day goal — the loop does not stop here|||Viết nhật ký creator (ổn/chưa ổn/lần sau) và đặt mục tiêu 30 ngày TIẾP THEO — vòng lặp không dừng ở đây',
+              'Close the project without reviewing the outcome|||Đóng dự án mà không xem lại kết quả',
+              'Log what worked and set a new 30-day goal|||Ghi điều hiệu quả rồi đặt mục tiêu 30 ngày mới',
               'Delete both projects and start completely fresh|||Xoá cả hai dự án cũ để bắt đầu lại từ đầu',
               'Wait at least three months before publishing anything else|||Chờ ít nhất 3 tháng mới đăng video kế tiếp',
             ],
@@ -748,8 +748,8 @@ ${slide('cr-27', 14, 'Học tiếp gì')}
           {
             question: 'You want to try a 2–3 guest podcast (multiple cameras, multiple microphones). Which lessons already taught the technical foundation you need, even though they never used the word "podcast"?|||Bạn muốn thử làm một podcast 2-3 khách mời (nhiều máy quay, nhiều micro). Bài học nào đã dạy đúng nền tảng kỹ thuật bạn cần, dù chưa từng gọi tên "podcast"?',
             options: [
-              'Chapter 19 — Motion graphics and Fusion|||Chương 19 — Motion graphics và Fusion',
-              'Lesson 9.4 (recording two systems and syncing) plus Lesson 13.3 (multi-camera, Auto Sync Audio)|||Bài 9.4 (thu hai hệ thống, đồng bộ) cộng Bài 13.3 (đa máy, Auto Sync Audio)',
+              'Chapter 19 on 3D motion graphics and animated titles|||Chương 19 về motion graphics và chữ 3D động',
+              'Lessons 9.4 and 13.3 on dual-system audio and multicam sync|||Bài 9.4 và 13.3 về thu âm riêng và đồng bộ đa máy',
               'Chapter 20 — Short vertical video|||Chương 20 — Video ngắn dọc',
               'Lesson 16.4 — Whisper on the Linux GPU box|||Bài 16.4 — Whisper trên máy Linux có GPU',
             ],

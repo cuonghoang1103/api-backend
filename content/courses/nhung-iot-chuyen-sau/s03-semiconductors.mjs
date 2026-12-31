@@ -8567,98 +8567,98 @@ R nguon =  1000000 ohm: tau = 14.000 us ; V tren tu = 1.4391 V ; code = 294 (ly 
           {
             "question": "Silicon at 300 K is doped with phosphorus to 10¹⁶ atoms per cm³ (assume ni ≈ 6.7×10⁹ per cm³, the model of lesson 3.1). What are the free electron density n and the hole density p?|||Silic ở 300 K được pha phốt pho tới 10¹⁶ nguyên tử mỗi cm³ (giả định ni ≈ 6,7×10⁹ mỗi cm³, mô hình bài 3.1). Mật độ electron tự do n và mật độ lỗ trống p là bao nhiêu?",
             "options": [
-              "n ≈ 10¹⁶ and p ≈ 10¹⁶, doping adds the same number of both|||n ≈ 10¹⁶ và p ≈ 10¹⁶, pha tạp thêm cả hai với số lượng bằng nhau",
-              "n ≈ 4.5×10³ and p ≈ 10¹⁶, phosphorus makes it p-type|||n ≈ 4,5×10³ và p ≈ 10¹⁶, phốt pho làm nó thành loại p",
-              "n ≈ 10¹⁶ and p ≈ 4.5×10³ per cm³, since n × p = ni²|||n ≈ 10¹⁶ và p ≈ 4,5×10³ mỗi cm³, vì n × p = ni²",
-              "n ≈ 10¹⁶ and p = 0, no hole is left at all|||n ≈ 10¹⁶ và p = 0, không còn lỗ trống nào cả"
+              "n ≈ 10¹⁶, p ≈ 10¹⁶|||n ≈ 10¹⁶, p ≈ 10¹⁶",
+              "n ≈ 4.5×10³, p ≈ 10¹⁶|||n ≈ 4,5×10³, p ≈ 10¹⁶",
+              "n ≈ 10¹⁶, p ≈ 4.5×10³|||n ≈ 10¹⁶, p ≈ 4,5×10³",
+              "n ≈ 10¹⁶, p = 0|||n ≈ 10¹⁶, p = 0"
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: C is right (lesson 3.1). Phosphorus has five outer electrons, one more than silicon needs, so each atom gives one free electron: n ≈ 10¹⁶, an n-type material. The product n × p stays equal to ni² (6.676×10⁹ squared = 4.457×10¹⁹), so p = 4.457×10¹⁹ ÷ 10¹⁶ = 4.457×10³ (run 01-dap-an, Q1). The tempting answer D forgets that holes are still created by heat: very few, but never zero. A mixes up doping with heating; B swaps the two carrier types.|||VI: C đúng (bài 3.1). Phốt pho có năm electron ngoài cùng, hơn silic một cái, nên mỗi nguyên tử cho một electron tự do: n ≈ 10¹⁶, vật liệu loại n. Tích n × p vẫn bằng ni² (6,676×10⁹ bình phương = 4,457×10¹⁹), nên p = 4,457×10¹⁹ ÷ 10¹⁶ = 4,457×10³ (chạy 01-dap-an, Q1). Phương án D hấp dẫn nhất nhưng SAI: nhiệt vẫn luôn tạo ra lỗ trống, rất ít nhưng không bao giờ bằng 0. A nhầm pha tạp với làm nóng; B đảo hai loại hạt tải."
+            "explanation": "Phosphorus supplies electrons, so n is about 10¹⁶ per cm³. The relation np = ni² gives p ≈ 4.5×10³ per cm³.|||Phosphorus cung cấp electron nên n khoảng 10¹⁶ mỗi cm³. Hệ thức np = ni² cho p ≈ 4,5×10³ mỗi cm³."
           },
           {
-            "question": "You use a silicon diode as a thermometer at a fixed 10 mA. It reads 0.665 V at 27 °C. About what does it read at 77 °C?|||Bạn dùng diode silic làm nhiệt kế ở dòng cố định 10 mA. Ở 27 °C nó cho 0,665 V. Ở 77 °C nó cho khoảng bao nhiêu?",
+            "question": "In the lesson’s model a silicon diode at 10 mA reads 0.665 V at 27 °C and changes by −1.8 mV per °C. What is the reading at 77 °C?|||Trong mô hình của bài, diode silicon ở 10 mA cho 0,665 V tại 27 °C và thay đổi −1,8 mV mỗi °C. Giá trị ở 77 °C là bao nhiêu?",
             "options": [
-              "About 0.575 V: it falls, roughly 1.8 mV per °C|||Khoảng 0,575 V: nó giảm, cỡ 1,8 mV mỗi °C",
-              "About 0.755 V: it rises with heat|||Khoảng 0,755 V: nó tăng theo nhiệt",
-              "Still 0.665 V: a diode drop is a fixed number|||Vẫn 0,665 V: độ sụt của diode là số cố định",
-              "About 0.300 V: it halves for every 25 °C|||Khoảng 0,300 V: nó giảm một nửa sau mỗi 25 °C"
+              "About 0.575 V|||Khoảng 0,575 V",
+              "About 0.755 V|||Khoảng 0,755 V",
+              "About 0.665 V|||Khoảng 0,665 V",
+              "About 0.615 V|||Khoảng 0,615 V"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: A is right (lesson 3.2). When the junction warms, the saturation current Is grows very fast, so the same 10 mA needs less voltage: the model gives −89.8 mV over 50 °C, which is −1.80 mV per °C, so 0.665 V becomes 0.575 V (run 01-dap-an, Q2). The tempting answer C is the \"0.7 V constant\" habit: it is only a typical value at one temperature and current. B has the wrong sign, and D invents a halving rule that does not exist.|||VI: A đúng (bài 3.2). Khi tiếp giáp nóng lên, dòng bão hoà ngược Is tăng rất nhanh, nên cùng 10 mA chỉ cần điện áp thấp hơn: mô hình cho −89,8 mV trên 50 °C, tức −1,80 mV mỗi °C, nên 0,665 V thành 0,575 V (chạy 01-dap-an, Q2). Phương án C hấp dẫn nhất nhưng SAI: đó là thói quen \"hằng số 0,7 V\", thực ra chỉ là giá trị thường gặp ở một nhiệt độ và một dòng. B sai dấu, còn D bịa ra một quy tắc giảm nửa không tồn tại."
+            "explanation": "The 50 °C rise reduces forward voltage by 90 mV at fixed current in this model. Subtract 0.090 V from 0.665 V.|||Nhiệt độ tăng 50 °C làm điện áp thuận giảm 90 mV khi dòng cố định trong mô hình này. Lấy 0,665 V trừ 0,090 V."
           },
           {
             "question": "An Arduino UNO 5 V pin must drive an NPN transistor that switches a 5 V / 70 Ω relay coil (71.4 mA). Assume Vbe = 0.7 V and the rule \"forced beta = 10\". Which base resistor is right?|||Một chân 5 V của Arduino UNO phải lái transistor NPN đóng ngắt cuộn relay 5 V / 70 Ω (71,4 mA). Giả định Vbe = 0,7 V và quy tắc \"ép beta = 10\". Điện trở nền nào đúng?",
             "options": [
-              "10 kΩ: a big resistor is always safer for the pin|||10 kΩ: điện trở lớn luôn an toàn hơn cho chân",
-              "47 Ω: a small resistor gives the strongest switching|||47 Ω: điện trở nhỏ cho đóng ngắt mạnh nhất",
-              "No resistor: the pin sets Vbe by itself|||Không cần điện trở: chân tự đặt Vbe",
-              "560 Ω: Ib ≈ 7.7 mA, so Ic ÷ Ib ≈ 9.3, saturated|||560 Ω: Ib ≈ 7,7 mA, nên Ic ÷ Ib ≈ 9,3, bão hoà"
+              "Rb = 10 kΩ|||Rb = 10 kΩ",
+              "Rb = 47 Ω|||Rb = 47 Ω",
+              "Rb = 0 Ω|||Rb = 0 Ω",
+              "Rb = 560 Ω|||Rb = 560 Ω"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: D is right (lesson 3.3). Ib wanted = 71.4 ÷ 10 = 7.14 mA, Rb = (5 − 0.7) ÷ 7.14 mA = 602 Ω; the next smaller E12 value is 560 Ω, which gives Ib = 7.68 mA (run 01-dap-an, Q3). The tempting answer A: with 10 kΩ, Ib = 0.43 mA and even a transistor with hFE = 100 could pass only 43 mA, less than the 71.4 mA the relay needs, so it stays out of saturation and heats up. B gives Ib = 91 mA, above the 40 mA absolute maximum of the pin. C has no limit at all: the pin would push a huge current into the base. One more part the options do not show: the relay coil is inductive, so put a flyback diode (1N4148 or 1N400x) across it, cathode to +5 V, anode to the collector. The coil current cannot stop instantly, so without the diode the coil throws a reverse voltage of tens of volts onto the transistor when it opens and can break it down.|||VI: D đúng (bài 3.3). Ib cần = 71,4 ÷ 10 = 7,14 mA, Rb = (5 − 0,7) ÷ 7,14 mA = 602 Ω; giá trị E12 nhỏ hơn kế tiếp là 560 Ω, cho Ib = 7,68 mA (chạy 01-dap-an, Q3). Phương án A hấp dẫn nhất nhưng SAI: với 10 kΩ thì Ib = 0,43 mA và cả transistor có hFE = 100 cũng chỉ cho qua 43 mA, ít hơn 71,4 mA relay cần, nên nó không bão hoà và nóng lên. B cho Ib = 91 mA, vượt mức tuyệt đối tối đa 40 mA của chân. C không có giới hạn nào: chân sẽ đẩy dòng rất lớn vào cực nền. Thêm một phần mà các phương án không nêu: cuộn relay là tải cảm, nên mắc diode dập xung ngược (1N4148 hoặc 1N400x) song song cuộn, catot về +5 V, anode về collector. Dòng cuộn không ngừng đột ngột được, nên thiếu diode thì khi transistor ngắt, cuộn dội lên nó điện áp ngược hàng chục vôn và có thể đánh thủng."
+            "explanation": "The target base current is 71.4 mA / 10 = 7.14 mA. The ideal resistor is about 602 Ω, so 560 Ω gives about 7.7 mA and a forced gain near 9.3.|||Dòng base mục tiêu là 71,4 mA / 10 = 7,14 mA. Điện trở lý tưởng khoảng 602 Ω nên 560 Ω cho khoảng 7,7 mA và hệ số khuếch đại cưỡng bức gần 9,3."
           },
           {
             "question": "A P-channel MOSFET switches a 12 V motor on the high side. Its source is on the 12 V rail and its gate is wired straight to a 3.3 V pin (assume |Vth| = 2 V). What happens?|||Một MOSFET kênh P đóng ngắt động cơ 12 V ở phía cao. Cực nguồn (source) nối đường 12 V, cổng nối thẳng chân 3,3 V (giả định |Vth| = 2 V). Điều gì xảy ra?",
             "options": [
-              "Pin HIGH turns it off and pin LOW turns it on, as expected|||Chân HIGH tắt nó, chân LOW bật nó, đúng như mong đợi",
-              "It never turns off: Vgs = −8.7 V at pin HIGH, still beyond −2 V|||Nó không bao giờ tắt: Vgs = −8,7 V khi chân HIGH, vẫn vượt −2 V",
-              "It never turns on, because 3.3 V is too low|||Nó không bao giờ bật, vì 3,3 V quá thấp",
-              "It works but with a high on-resistance Rds(on)|||Nó chạy nhưng có điện trở khi dẫn Rds(on) cao"
+              "It switches off when the pin reaches 3.3 V and on at 0 V|||MOSFET tắt khi chân đạt 3,3 V và dẫn ở 0 V",
+              "It stays on even at pin HIGH|||MOSFET vẫn dẫn khi chân ở mức HIGH",
+              "It stays off at both levels|||MOSFET tắt ở cả hai mức",
+              "It conducts only at pin HIGH|||MOSFET chỉ dẫn khi chân ở mức HIGH"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "EN: B is right (lesson 3.4). A P-channel switch conducts when the gate is lower than the source by more than |Vth|. With the pin HIGH (3.3 V) Vgs = 3.3 − 12 = −8.7 V and with the pin LOW Vgs = −12 V: both beyond −2 V, so both ON (run 01-dap-an, Q4). To turn it off the gate must rise to at least 10 V, so you add a small N-channel transistor and a pull-up resistor to the rail. The tempting answer A is right for a rail of 3.3 V, not for 12 V. C reverses the logic, and D invents a partial-conduction story that does not describe this state. Also remember that a motor is an inductive load: once the switch is fixed, put a flyback diode across the motor (1N4148 or 1N400x for a small one). On this high-side switch the motor sits between the drain and ground, so the cathode goes to the drain (the switched +12 V side) and the anode to ground. The motor current cannot stop instantly; without the diode the drain is thrown far below ground by tens of volts when the switch opens.|||VI: B đúng (bài 3.4). Công tắc kênh P dẫn khi cổng thấp hơn source nhiều hơn |Vth|. Khi chân HIGH (3,3 V) Vgs = 3,3 − 12 = −8,7 V, khi chân LOW Vgs = −12 V: cả hai đều vượt −2 V, nên cả hai đều BẬT (chạy 01-dap-an, Q4). Muốn tắt, cổng phải lên ít nhất 10 V, nên người ta thêm một transistor kênh N nhỏ và điện trở kéo lên đường nguồn. Phương án A hấp dẫn nhất nhưng SAI: nó chỉ đúng khi đường nguồn là 3,3 V, không phải 12 V. C đảo ngược logic, còn D bịa ra chuyện dẫn một phần không mô tả trạng thái này. Cũng nhớ rằng động cơ là tải cảm: sửa xong công tắc thì mắc diode dập xung ngược song song động cơ (1N4148 hoặc 1N400x cho động cơ nhỏ). Ở công tắc phía cao này động cơ nằm giữa drain và đất, nên catot về drain (phía +12 V được đóng ngắt) và anode về đất. Dòng động cơ không ngừng đột ngột được; thiếu diode thì khi công tắc ngắt, drain bị đá xuống thấp hơn đất hàng chục vôn."
+            "explanation": "The source is at 12 V. Even at gate HIGH, Vgs = 3.3 − 12 = −8.7 V. Both logic levels keep the P-channel device conducting in this model.|||Source ở 12 V. Ngay cả khi gate ở HIGH, Vgs = 3,3 − 12 = −8,7 V. Trong mô hình này cả hai mức logic đều giữ MOSFET kênh P dẫn."
           },
           {
             "question": "You only have a 74HC00 (four NAND gates in one package). Which wiring gives A OR B?|||Bạn chỉ có một 74HC00 (bốn cổng NAND trong một vỏ). Cách nối nào cho A OR B?",
             "options": [
               "NAND(NAND(A, B), NAND(A, B))|||NAND(NAND(A, B), NAND(A, B))",
-              "NAND(A, B), one gate is enough|||NAND(A, B), một cổng là đủ",
+              "NAND(A, B)|||NAND(A, B)",
               "NAND(NAND(A, A), NAND(B, B))|||NAND(NAND(A, A), NAND(B, B))",
               "NAND(NAND(A, A), B)|||NAND(NAND(A, A), B)"
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "EN: C is right (lesson 3.5). Tying both inputs of a NAND together makes a NOT, so the inner gates give not-A and not-B, and NAND(not-A, not-B) = A OR B (De Morgan). The truth-table run shows 0, 1, 1, 1 for the four input pairs (run 01-dap-an, Q5). The tempting answer A is the wiring of an AND (a NAND followed by a NOT) and gives 0, 0, 0, 1. B is plain NAND (1, 1, 1, 0). D gives 1, 0, 1, 1, which is A OR NOT B.|||VI: C đúng (bài 3.5). Nối hai đầu vào của một NAND với nhau thì thành NOT, nên hai cổng trong cho not-A và not-B, và NAND(not-A, not-B) = A OR B (định luật De Morgan). Lần chạy bảng chân trị cho 0, 1, 1, 1 với bốn cặp đầu vào (chạy 01-dap-an, Q5). Phương án A hấp dẫn nhất nhưng SAI: đó là cách nối của cổng AND (NAND rồi NOT) và cho 0, 0, 0, 1. B là NAND thường (1, 1, 1, 0). D cho 1, 0, 1, 1, tức A OR NOT B."
+            "explanation": "NAND(A, A) inverts A and NAND(B, B) inverts B. Their NAND is A OR B by De Morgan’s law.|||NAND(A, A) đảo A và NAND(B, B) đảo B. NAND của hai kết quả là A OR B theo định luật De Morgan."
           },
           {
             "question": "An LM35 gives 10 mV per °C. An ideal non-inverting amplifier (Rf = 10 kΩ, Rg = 1 kΩ) feeds a 10-bit ADC with Vref = 5 V. At 30 °C, what does analogRead return?|||Một LM35 cho 10 mV mỗi °C. Một bộ khuếch đại không đảo lý tưởng (Rf = 10 kΩ, Rg = 1 kΩ) nối vào ADC 10 bit với Vref = 5 V. Ở 30 °C, analogRead trả về bao nhiêu?",
             "options": [
-              "About 61, the amplifier changes nothing|||Khoảng 61, bộ khuếch đại không đổi gì",
-              "675, since 0.3 V × 11 = 3.3 V and 3.3 × 1024 ÷ 5 = 675|||675, vì 0,3 V × 11 = 3,3 V và 3,3 × 1024 ÷ 5 = 675",
-              "1023, the amplifier saturates at once|||1023, bộ khuếch đại bão hoà ngay",
-              "30, the code equals the temperature|||30, mã bằng nhiệt độ"
+              "About 61|||Khoảng 61",
+              "About 675|||Khoảng 675",
+              "About 1023|||Khoảng 1023",
+              "About 30|||Khoảng 30"
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "EN: B is right (lesson 3.6). Gain = 1 + 10 000 ÷ 1 000 = 11, so 0.300 V becomes 3.300 V, and code = 3.3 × 1024 ÷ 5 = 675.84, rounded down to 675 (run 01-dap-an, Q6). The tempting answer A is the code without the amplifier (61). C would be true only above about 45.45 °C, where 11 × the signal passes 5 V. D confuses the code with the temperature: one step is about 4.9 mV, not one degree.|||VI: B đúng (bài 3.6). Độ lợi = 1 + 10 000 ÷ 1 000 = 11, nên 0,300 V thành 3,300 V, và mã = 3,3 × 1024 ÷ 5 = 675,84, làm tròn xuống 675 (chạy 01-dap-an, Q6). Phương án A hấp dẫn nhất nhưng SAI: đó là mã khi KHÔNG có bộ khuếch đại (61). C chỉ đúng khi nhiệt độ trên khoảng 45,45 °C, nơi tín hiệu × 11 vượt 5 V. D nhầm mã với nhiệt độ: một bước ADC khoảng 4,9 mV, không phải một độ."
+            "explanation": "The LM35 gives 0.3 V. A gain of 1 + 10 / 1 = 11 produces 3.3 V, which corresponds to about 675 ADC counts.|||LM35 cho 0,3 V. Hệ số khuếch đại 1 + 10 / 1 = 11 tạo ra 3,3 V, tương ứng khoảng 675 mức ADC."
           },
           {
             "question": "A light sensor feeds a comparator with one threshold of 2.5 V and switches a LED. At dusk the voltage drifts slowly past 2.5 V with a little noise, and the LED flickers for seconds. What is the proper fix?|||Một cảm biến ánh sáng nối vào bộ so sánh có một ngưỡng 2,5 V và bật LED. Lúc chiều tối điện áp trôi chậm qua 2,5 V kèm chút nhiễu, và LED nhấp nháy mấy giây. Cách sửa đúng là gì?",
             "options": [
               "Move the single threshold to 2.0 V|||Dời ngưỡng duy nhất xuống 2,0 V",
-              "Use a faster comparator that reacts before the noise|||Dùng bộ so sánh nhanh hơn để nó phản ứng trước nhiễu",
+              "Use a faster comparator to track every small input change|||Dùng comparator nhanh hơn để bám từng thay đổi nhỏ ở đầu vào",
               "Use a higher op-amp gain before the comparator|||Dùng độ lợi op-amp cao hơn trước bộ so sánh",
-              "Add hysteresis: switch up at 2.75 V and down at 2.25 V (Schmitt trigger)|||Thêm vòng trễ: chuyển lên ở 2,75 V và xuống ở 2,25 V (mạch Schmitt)"
+              "Use a Schmitt trigger with separate thresholds for rising and falling voltage|||Dùng Schmitt trigger với ngưỡng riêng cho điện áp tăng và giảm"
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "EN: D is right (lesson 3.6). With two thresholds 0.5 V apart, noise of ±0.15 V cannot cross both: in the run, a single 2.5 V threshold toggles the output 51 times while the Schmitt version toggles once (run 01-dap-an, Q7; the noise is a fixed pseudo-random one). The tempting answer A only moves the problem: noise will chatter around the new threshold in the same way. B makes it worse, since a fast comparator sees every noise peak, and C amplifies the noise together with the signal.|||VI: D đúng (bài 3.6). Với hai ngưỡng cách nhau 0,5 V, nhiễu ±0,15 V không thể cắt cả hai: trong lần chạy, ngưỡng đơn 2,5 V làm ngõ ra đổi mức 51 lần còn bản Schmitt chỉ đổi 1 lần (chạy 01-dap-an, Q7; nhiễu là dãy giả ngẫu nhiên cố định). Phương án A hấp dẫn nhất nhưng SAI: nó chỉ dời vấn đề, nhiễu vẫn nhấp nháy quanh ngưỡng mới y như cũ. B làm tệ hơn vì bộ so sánh nhanh thấy từng đỉnh nhiễu, còn C khuếch đại nhiễu cùng với tín hiệu."
+            "explanation": "Hysteresis separates the rising and falling thresholds. A small fluctuation around the old threshold then cannot repeatedly switch the LED.|||Hysteresis tách ngưỡng tăng và ngưỡng giảm. Dao động nhỏ quanh ngưỡng cũ vì thế không làm LED bật tắt liên tục."
           },
           {
             "question": "A sensor with a 1 MΩ output resistance holds 2.5 V, yet analogRead gives about 294 instead of 512 (assume a 14 pF sampling capacitor charged for 12 µs). Why, and what is the fix?|||Một cảm biến có điện trở ngõ ra 1 MΩ giữ 2,5 V, nhưng analogRead chỉ ra khoảng 294 thay vì 512 (giả định tụ lấy mẫu 14 pF được nạp 12 µs). Vì sao, và sửa thế nào?",
             "options": [
-              "The sampling capacitor cannot charge through 1 MΩ in time; add a buffer (op-amp follower) or lower the source resistance|||Tụ lấy mẫu không kịp nạp qua 1 MΩ; thêm bộ đệm (op-amp bám áp) hoặc giảm điện trở nguồn",
+              "Buffer the high-impedance source before sampling|||Đệm nguồn tín hiệu trở kháng cao trước khi lấy mẫu",
               "Vref is wrong; set it to 2.5 V|||Vref sai; đặt nó là 2,5 V",
-              "The ADC has too few bits; change to a 12-bit ADC|||ADC thiếu bit; đổi sang ADC 12 bit",
-              "The sensor is broken because a 1 MΩ output always reads about half|||Cảm biến hỏng vì ngõ ra 1 MΩ luôn đọc ra khoảng một nửa"
+              "Replace the converter with a higher-resolution ADC at the same sampling time|||Thay bằng ADC có độ phân giải cao hơn nhưng giữ thời gian lấy mẫu",
+              "Recalibrate the sensor to output 5 V|||Hiệu chỉnh cảm biến để xuất 5 V"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "EN: A is right (lesson 3.6). The time constant is 1 MΩ × 14 pF = 14 µs, longer than the 12 µs of sampling, so the capacitor reaches only 1.4391 V and the code is 294; with 10 kΩ the time constant is 0.14 µs and the code is 512 (run 01-dap-an, Q8). The tempting answer B would hide the error at one voltage and break it at all others. C: more bits give a finer ruler but the same wrong voltage on it. D is false: the sensor is fine, its high output resistance is the cause.|||VI: A đúng (bài 3.6). Hằng số thời gian là 1 MΩ × 14 pF = 14 µs, dài hơn 12 µs lấy mẫu, nên tụ chỉ lên 1,4391 V và mã là 294; với 10 kΩ thì hằng số thời gian là 0,14 µs và mã là 512 (chạy 01-dap-an, Q8). Phương án B hấp dẫn nhất nhưng SAI: nó che lỗi ở một điện áp và làm hỏng ở mọi điện áp khác. C: thêm bit cho cây thước mịn hơn nhưng điện áp đặt lên nó vẫn sai. D sai: cảm biến vẫn tốt, chính điện trở ngõ ra lớn là nguyên nhân."
+            "explanation": "The 1 MΩ source and 14 pF capacitor give a 14 µs time constant. In 12 µs the capacitor cannot reach 2.5 V. A buffer provides a lower source impedance.|||Nguồn 1 MΩ và tụ 14 pF cho hằng số thời gian 14 µs. Trong 12 µs tụ chưa lên tới 2,5 V. Bộ đệm giúp hạ trở kháng nguồn."
           }
         ]
       },

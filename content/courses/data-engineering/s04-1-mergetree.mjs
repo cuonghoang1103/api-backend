@@ -94,8 +94,10 @@ WHERE lab_id = 7 AND event_at >= '2026-10-01' AND event_at < '2026-11-01'""")
 WHERE event_at >= '2026-10-01' AND event_at < '2026-11-01'""")`,
       `6836 15105
 6836 513`, "python"),
-    p("The date-first table now gives the engine a single contiguous interval to read. In the other table it has to find the October interval separately for each room, and the ends of those intervals bring extra rows along. For the stated workload I would favour the room-first key, then check the actual distribution of dates and the cost of the export on a larger sample.",
-      "Bảng xếp ngày trước giờ cho máy một khoảng liền mạch để đọc. Ở bảng kia máy phải tìm riêng khoảng tháng mười cho từng phòng, hai đầu mỗi khoảng kéo theo hàng thừa. Với khối lượng việc đã nêu, tôi ưu tiên phòng trước rồi kiểm phân bố ngày và chi phí xuất báo cáo trên mẫu lớn hơn."),
+    p("How can 513 rows read produce a count of 6,836? October forms one unbroken stretch in the date-first table. ClickHouse knows how many rows each whole granule holds, so it adds those numbers up and opens only the granules at the two ends to check individual rows. This shortcut works because the query asks only for a count. Ask for the events themselves and it has to read the whole stretch.",
+      "Vì sao chỉ đọc 513 hàng mà đếm ra 6.836? Trong bảng xếp ngày trước, tháng mười là một dải liền. ClickHouse biết mỗi granule có bao nhiêu hàng nên cộng thẳng các granule nằm trọn trong tháng, chỉ mở granule ở hai đầu để kiểm từng hàng. Lối tắt này dùng được vì truy vấn chỉ cần số đếm. Khi cần chính các sự kiện, máy phải đọc cả dải."),
+    p("The date-first table gives the engine a single contiguous interval. In the other table it has to find the October interval separately for each room, and the ends of those intervals bring extra rows along. For the stated workload I would favour the room-first key, then check the actual distribution of dates and the cost of the export on a larger sample.",
+      "Bảng xếp ngày trước cho máy một khoảng liền mạch. Ở bảng kia máy phải tìm riêng khoảng tháng mười cho từng phòng, hai đầu mỗi khoảng kéo theo hàng thừa. Với khối lượng việc đã nêu, tôi ưu tiên phòng trước rồi kiểm phân bố ngày và chi phí xuất báo cáo trên mẫu lớn hơn."),
   ],
   tuKiem: [
     [["Does sorting prevent duplicate events?","Sắp xếp có ngăn sự kiện trùng không?"],

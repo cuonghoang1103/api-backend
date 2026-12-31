@@ -52,15 +52,16 @@ SETTINGS index_granularity = 8192`, "sql"),
       "Thử đổi chính sách mà không xoá dữ liệu"),
     p("The next query uses a fixed midnight so the exercise works regardless of the date on your laptop. It counts candidates for expiry and shows the earliest and latest event in each affected month. This previews the policy without waiting for a merge or relying on the current wall clock.",
       "Truy vấn tiếp theo dùng mốc nửa đêm cố định để bài chạy được bất kể ngày trên laptop. Nó đếm hàng đủ điều kiện hết hạn và cho biết sự kiện sớm nhất, muộn nhất trong từng tháng bị ảnh hưởng. Ta xem trước chính sách mà không phải chờ gộp hay phụ thuộc đồng hồ hiện tại."),
-    chay(`SET max_memory_usage = 67108864;
+    chay(`SET session_timezone = 'UTC';
+SET max_memory_usage = 67108864;
 SET max_threads = 2;
 SELECT toYYYYMM(event_at) AS month, count(), min(event_at), max(event_at)
 FROM file('events.csv', CSVWithNames)
 WHERE event_at + INTERVAL 90 DAY <= toDateTime('2026-12-01 00:00:00', 'UTC')
 GROUP BY month ORDER BY month;`,
-      `202609	299	2026-09-01 00:07:12	2026-09-02 06:44:41`, "sql"),
-    p("The first setting allows 64 MiB of tracked memory for a query in this session, and the second asks for two threads. These are demonstration values, not sizing advice for a server. The filter includes rows whose deadline has arrived, giving 299 candidates from September alone.",
-      "Thiết lập đầu cho phép 64 MiB bộ nhớ được theo dõi mỗi truy vấn trong phiên, thiết lập sau yêu cầu hai luồng. Đây là giá trị minh hoạ để thử trên mẫu. Điều kiện nhận hàng đã tới hạn, cho 299 hàng đều thuộc tháng chín."),
+      `202609	221	2026-09-01 00:07:12	2026-09-01 23:49:15`, "sql"),
+    p("The first line makes ClickHouse read the times in the file as UTC. Leave it out and the server uses its own time zone: a laptop set to Vietnam time reports 299 rows instead of 221, because the cutoff lands seven hours later on its clock. The next setting allows 64 MiB of tracked memory for a query in this session, and the last asks for two threads. These are demonstration values, not sizing advice for a server. The filter includes rows whose deadline has arrived, giving 221 candidates from September alone.",
+      "Dòng đầu bảo ClickHouse hiểu giờ trong tệp là giờ UTC. Bỏ dòng này thì máy chủ dùng múi giờ của chính nó: laptop đặt giờ Việt Nam sẽ báo 299 hàng thay vì 221, vì mốc chốt rơi muộn hơn bảy tiếng theo đồng hồ của nó. Thiết lập kế tiếp cho phép 64 MiB bộ nhớ được theo dõi mỗi truy vấn trong phiên, thiết lập cuối yêu cầu hai luồng. Đây là giá trị minh hoạ để thử trên mẫu. Điều kiện nhận hàng đã tới hạn, cho 221 hàng đều thuộc tháng chín."),
     h("Recover something you can verify",
       "Khôi phục thứ có thể kiểm chứng"),
     soDo(`A[Private database] --> B[Dated archive]
@@ -99,16 +100,17 @@ FROM file('archive.parquet', Parquet);`,
     ["Decide whether dropping both months would preserve every eligible report. Write down what you would verify before putting the change into effect.","Xét việc bỏ cả hai tháng có giữ được mọi báo cáo còn hạn không. Ghi những gì cần kiểm trước khi áp dụng."],
   ],
   giai: [
-    p("Keep the two session settings and replace the preview query with this version.",
-      "Giữ hai thiết lập phiên rồi thay truy vấn xem trước bằng bản sau."),
-    chay(`SELECT toYYYYMM(event_at) AS month, count(), min(event_at), max(event_at)
+    p("Keep the three session settings and replace the preview query with this version.",
+      "Giữ ba thiết lập phiên rồi thay truy vấn xem trước bằng bản sau."),
+    chay(`SET session_timezone = 'UTC';
+SELECT toYYYYMM(event_at) AS month, count(), min(event_at), max(event_at)
 FROM file('events.csv', CSVWithNames)
 WHERE event_at + INTERVAL 60 DAY <= toDateTime('2026-12-01 00:00:00', 'UTC')
 GROUP BY month ORDER BY month;`,
       `202609	6622	2026-09-01 00:07:12	2026-09-30 23:57:54
-202610	255	2026-10-01 00:04:00	2026-10-02 06:51:21`, "sql"),
-    p("All 6,622 September events qualify, but only 255 October events do. Dropping October would remove thousands of rows that are still in scope. Before changing the TTL I would verify the archived data, the hourly totals and the space needed to rewrite mixed parts.",
-      "Cả 6.622 sự kiện tháng chín đủ điều kiện nhưng tháng mười chỉ có 255. Bỏ tháng mười sẽ xoá hàng nghìn hàng còn hạn. Trước khi đổi TTL tôi kiểm dữ liệu lưu, tổng theo giờ và chỗ cần để ghi lại part lẫn ngày."),
+202610	202	2026-10-01 00:04:00	2026-10-01 23:54:30`, "sql"),
+    p("All 6,622 September events qualify, but only 202 October events do. Dropping October would remove thousands of rows that are still in scope. Before changing the TTL I would verify the archived data, the hourly totals and the space needed to rewrite mixed parts.",
+      "Cả 6.622 sự kiện tháng chín đủ điều kiện nhưng tháng mười chỉ có 202. Bỏ tháng mười sẽ xoá hàng nghìn hàng còn hạn. Trước khi đổi TTL tôi kiểm dữ liệu lưu, tổng theo giờ và chỗ cần để ghi lại part lẫn ngày."),
   ],
   tuKiem: [
     [["Does a query limit cap server memory?","Giới hạn truy vấn có chặn bộ nhớ cả máy không?"],

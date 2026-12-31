@@ -40,7 +40,7 @@ export default {
         question: 'The constraints say 1 ≤ n ≤ 2·10⁵. Your first idea checks every pair. What should you say?|||Ràng buộc ghi 1 ≤ n ≤ 2·10⁵. Ý tưởng đầu tiên của bạn là kiểm mọi cặp. Bạn nên nói gì?',
         options: [
           'It passes: pairs are only n(n−1)/2, half of n²|||Qua được: số cặp chỉ là n(n−1)/2, một nửa n²',
-          'Too slow: about 2·10¹⁰ pairs, minutes at 10⁸ steps/s — I need O(n log n) or O(n)|||Quá chậm: khoảng 2·10¹⁰ cặp, mất vài phút ở 10⁸ bước/giây — cần O(n log n) hoặc O(n)',
+          'Too slow: I need O(n log n) or O(n)|||Quá chậm, cần O(n log n) hoặc O(n)',
           'It depends on the language: Java is fast enough for O(n²)|||Tuỳ ngôn ngữ: Java đủ nhanh cho O(n²)',
           'It passes if I break out of the loop as soon as I find the answer|||Qua được nếu thoát vòng lặp ngay khi tìm thấy đáp án',
         ],
@@ -79,7 +79,7 @@ export default {
         question: 'You have clarified the problem and worked two examples. What is the next step of the framework?|||Bạn đã hỏi làm rõ đề và giải tay hai ví dụ. Bước tiếp theo của khung là gì?',
         options: [
           'Start coding the optimal solution so there is time to test|||Code ngay lời giải tối ưu để còn thời gian test',
-          'State the brute force and its complexity, then look for the repeated work|||Nói lời giải vét cạn và độ phức tạp của nó, rồi tìm phần việc bị lặp',
+          'State the brute force and its cost, then look for repeated work|||Nêu cách vét cạn và chi phí rồi tìm phần việc bị lặp',
           'Code the brute force fully so you have something working|||Code đầy đủ bản vét cạn để có cái gì đó chạy được',
           'Ask the interviewer which pattern the problem uses|||Hỏi người phỏng vấn đề này dùng mẫu bài nào',
         ],
@@ -89,7 +89,7 @@ export default {
       {
         question: 'Your JavaScript BFS uses queue.shift() and is slow on 100,000 nodes (we measured 846 ms just to drain such a queue). Best fix?|||BFS bằng JavaScript của bạn dùng queue.shift() và chậm với 100.000 đỉnh (đo được 846 ms chỉ để rút hết một hàng đợi như vậy). Sửa thế nào tốt nhất?',
         options: [
-          'Keep the array and move a head index instead of shifting|||Giữ mảng và dời một chỉ số đầu hàng thay vì shift',
+          'Keep the array and advance its head index|||Giữ mảng và tăng chỉ số đầu hàng đợi',
           'Use unshift() to add and pop() to remove|||Dùng unshift() để thêm và pop() để lấy ra',
           'Sort the queue before each shift|||Sắp xếp hàng đợi trước mỗi lần shift',
           'Convert the queue to a Set|||Đổi hàng đợi thành Set',

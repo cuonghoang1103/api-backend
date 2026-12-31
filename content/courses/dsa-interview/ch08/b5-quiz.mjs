@@ -66,7 +66,7 @@ export default {
         question: 'An online assessment says: print every permutation of n distinct letters, 1 ≤ n ≤ 12. Based on the chapter’s measurements, what is the best response?|||Một bài thi online ghi: in mọi hoán vị của n chữ cái khác nhau, 1 ≤ n ≤ 12. Dựa trên các phép đo của chương, phản ứng tốt nhất là gì?',
         options: [
           'Fine: backtracking is O(n·n!), and n = 12 is within the n ≤ 20–25 row of the limits table, so just generate and print them|||Ổn: quay lui là O(n·n!), mà n = 12 nằm trong dòng n ≤ 20–25 của bảng giới hạn, nên cứ sinh rồi in ra',
-          'Point out that n = 12 means 479,001,600 permutations — just walking them took about 8 s in Java — and ask if a count or the k-th permutation is wanted|||Chỉ ra rằng n = 12 là 479.001.600 hoán vị — chỉ đi qua đã mất khoảng 8 giây trên Java — và hỏi lại có phải đề cần số lượng hay hoán vị thứ k',
+          'Explain that 12! means 479,001,600 outputs and ask whether a count would be enough|||Nêu rằng 12! tương ứng 479.001.600 kết quả và hỏi liệu chỉ đếm có đủ không',
           'Use memoisation: permutations share long prefixes, so caching each prefix turns the search into a polynomial DP|||Dùng ghi nhớ: các hoán vị chung nhiều tiền tố dài, nên lưu kết quả từng tiền tố biến cuộc tìm thành DP đa thức',
           'Keep the algorithm but replace used[] with a bitmask, which the N-Queens measurement showed is about 100 times faster|||Giữ thuật toán nhưng thay used[] bằng bitmask, thứ mà phép đo N-Queens cho thấy nhanh hơn khoảng 100 lần',
         ],
@@ -115,7 +115,7 @@ export default {
         options: [
           'The recursion is too deep for 15-letter words and returns false on overflow|||Đệ quy quá sâu với từ 15 chữ và trả false khi tràn',
           'The four directions must be tried in the order down, up, right, left|||Bốn hướng phải được thử theo thứ tự xuống, lên, phải, trái',
-          'Cells used by a failed path stay blocked, so a later path that needs them is refused|||Ô đã bị một đường thất bại dùng qua vẫn bị chặn, nên đường sau cần tới chúng bị từ chối',
+          'Cells marked on a failed path remain blocked for later paths|||Ô đã đánh dấu ở nhánh thất bại vẫn bị chặn khi thử đường khác',
           'The outer loop must start from the cell that holds the word’s last letter|||Vòng ngoài phải bắt đầu từ ô chứa chữ cuối của từ',
         ],
         correctIndex: 2,
@@ -128,7 +128,7 @@ export default {
           '1,000,000, the same as without the leak|||1.000.000, bằng như khi không rò rỉ',
           '6, one per digit|||6, mỗi chữ số một lần',
           '600,000, because each try still has to wait for the timing|||600.000, vì mỗi lần thử vẫn phải chờ đo thời gian',
-          '60: at most 10 digits for each of the 6 positions|||60: tối đa 10 chữ số cho mỗi vị trí trong 6 vị trí',
+          '60 in the timing model|||60 theo mô hình của bài',
         ],
         correctIndex: 3,
         points: 1,

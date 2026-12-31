@@ -55,7 +55,7 @@ export default {
         options: [
           'It returns 3, an off-by-one answer|||Nó trả về 3, lệch một đơn vị',
           'It returns 4, the correct answer|||Nó trả về 4, đúng đáp án',
-          'It never stops: lo stays 3 and hi stays 4|||Nó không bao giờ dừng: lo kẹt ở 3 và hi kẹt ở 4',
+          'It never stops: lo stays at 3 and hi at 4|||Lặp mãi vì lo giữ ở 3 và hi giữ ở 4',
           'It reads a[4] and throws out of bounds|||Nó đọc a[4] và ném lỗi ra ngoài mảng',
         ],
         correctIndex: 2,
@@ -78,7 +78,7 @@ export default {
         question: 'Your Java solution of First Bad Version uses mid = (lo + hi) / 2. It passes the examples, then fails on n = 2,147,483,647 with first bad version 2,000,000,000. What does LeetCode most likely report, and why?|||Lời giải Java bài First Bad Version của bạn dùng mid = (lo + hi) / 2. Nó qua các ví dụ, rồi hỏng với n = 2.147.483.647 và phiên bản lỗi đầu tiên 2.000.000.000. LeetCode nhiều khả năng báo gì, và vì sao?',
         options: [
           'Wrong Answer: it returns a negative version number|||Wrong Answer: nó trả về một số phiên bản âm',
-          'Time Limit Exceeded: lo jumps between negative and positive values and never converges|||Time Limit Exceeded: lo nhảy qua lại giữa số âm và số dương, không bao giờ hội tụ',
+          'Time Limit Exceeded: lo oscillates|||Time Limit Exceeded vì lo dao động',
           'Accepted: Java detects the overflow and widens to long|||Accepted: Java tự phát hiện tràn số và nới sang long',
           'Runtime Error: Java throws ArithmeticException on overflow|||Runtime Error: Java ném ArithmeticException khi tràn số',
         ],
@@ -116,7 +116,7 @@ export default {
           'Yes: walking uphill always ends at the global maximum|||Đúng: leo dốc thì luôn dừng ở cực đại toàn cục',
           'Yes, but only if the array has no duplicates|||Đúng, nhưng chỉ khi mảng không có phần tử trùng',
           'No: it returns the first peak from the left, index 1|||Không: nó trả về đỉnh đầu tiên tính từ trái, chỉ số 1',
-          'No: it returns some peak; the global maximum needs O(n) in general|||Không: nó trả về một đỉnh nào đó; cực đại toàn cục nói chung cần O(n)',
+          'No: it returns a peak, not necessarily the largest value|||Không, chỉ tìm một đỉnh, chưa chắc là giá trị lớn nhất',
         ],
         correctIndex: 3,
         points: 1,
@@ -127,7 +127,7 @@ export default {
         options: [
           'One binary search over all m·n cells using index k ↔ (k / n, k % n)|||Một lần tìm nhị phân trên cả m·n ô dùng chỉ số k ↔ (k / n, k % n)',
           'Binary search the first column, then binary search one row|||Tìm nhị phân cột đầu, rồi tìm nhị phân một hàng',
-          'Staircase walk from the top-right corner, dropping a row or a column each step: O(m + n)|||Đi bậc thang từ góc trên phải, mỗi bước bỏ một hàng hoặc một cột: O(m + n)',
+          'Staircase walk from the top right, eliminating a row or column per step|||Đi từ góc trên phải, mỗi bước loại một hàng hoặc cột',
           'Copy all cells into a hash set first, then look the target up in O(1)|||Chép mọi ô vào một hash set trước, rồi tra target trong O(1)',
         ],
         correctIndex: 2,
@@ -138,7 +138,7 @@ export default {
         question: 'LC 1552 (maximise the minimum gap). canPlace(g) is true for small g and false for large g. With the template, which expression returns the answer?|||LC 1552 (làm lớn nhất khoảng cách nhỏ nhất). canPlace(g) đúng với g nhỏ và sai với g lớn. Với khuôn, biểu thức nào trả về đáp án?',
         options: [
           'firstTrue(1, span + 1, g ⇒ !canPlace(g)) − 1',
-          'firstTrue(1, span + 1, g ⇒ canPlace(g))',
+          'firstTrue(1, span + 1, g ⇒ canPlace(g) === true)|||firstTrue(1, span + 1, g ⇒ canPlace(g) === true)',
           'firstTrue(1, span + 1, g ⇒ !canPlace(g))',
           'firstTrue(1, span + 1, g ⇒ canPlace(g)) − 1',
         ],

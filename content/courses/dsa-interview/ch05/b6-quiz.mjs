@@ -58,7 +58,7 @@ export default {
       {
         question: 'Diameter of Binary Tree (longest path in edges, anywhere in the tree). What should your recursive helper return to its parent?|||Diameter of Binary Tree (đường dài nhất tính theo cạnh, ở bất kỳ đâu trong cây). Hàm đệ quy phụ của bạn nên trả gì cho cha?',
         options: [
-          'The height of its subtree; the bent path left + right goes into a global best.|||Chiều cao cây con của nó; đường gập trái + phải đưa vào biến best chung.',
+          'The height of its subtree, so the parent can extend a downward path.|||Chiều cao cây con để nút cha nối dài đường đi xuống.',
           'The diameter of its subtree, so the parent can take the maximum.|||Đường kính cây con của nó, để cha lấy giá trị lớn nhất.',
           'left + right, the length of the path that bends at this node.|||trái + phải, độ dài đường gập tại nút này.',
           'The number of nodes in its subtree, so the parent can compare sizes.|||Số nút trong cây con của nó, để cha so kích thước.',
@@ -83,7 +83,7 @@ export default {
         question: 'Java: ok(root, Integer.MIN_VALUE, Integer.MAX_VALUE) with the test n.val <= lo || n.val >= hi ⇒ false. What does it return for the single-node tree [2147483647]?|||Java: ok(root, Integer.MIN_VALUE, Integer.MAX_VALUE) với phép kiểm n.val <= lo || n.val >= hi ⇒ false. Nó trả gì với cây một nút [2147483647]?',
         options: [
           'true — a single node is always a valid BST|||true — cây một nút luôn là BST hợp lệ',
-          'false — 2147483647 >= Integer.MAX_VALUE, the sentinel collides with a real value|||false — 2147483647 >= Integer.MAX_VALUE, hằng canh gác đụng giá trị thật',
+          'false — the value equals hi|||false vì giá trị bằng hi',
           'it throws an ArithmeticException because of int overflow|||nó ném ArithmeticException vì tràn số int',
           'true — Java compares the Integer objects, not their values|||true — Java so đối tượng Integer, không so giá trị',
         ],
@@ -109,7 +109,7 @@ export default {
           'About ×5 — O(n), each insert is constant time|||Khoảng ×5 — O(n), mỗi lần chèn là hằng số',
           'About ×6 — O(n log n), the tree stays balanced|||Khoảng ×6 — O(n log n), cây vẫn cân bằng',
           'About ×11 — O(n√n), half of the inserts are cheap|||Khoảng ×11 — O(n√n), nửa số lần chèn là rẻ',
-          'About ×23 — O(n²), close to the ×25 that n² predicts for ×5 keys|||Khoảng ×23 — O(n²), sát ×25 mà n² dự đoán khi số khoá ×5',
+          'About ×23 — O(n²), near the ×25 predicted for ×5 keys|||Khoảng ×23 — O(n²), gần mức ×25 khi số khoá tăng gấp 5',
         ],
         correctIndex: 3,
         points: 1,

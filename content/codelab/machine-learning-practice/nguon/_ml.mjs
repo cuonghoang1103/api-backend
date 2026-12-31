@@ -1,8 +1,7 @@
 import { ham as hamPy } from '../../python-practice/nguon/_py.mjs';
 import khoa from '../../../courses/machine-learning.mjs';
 
-export const baiHoc = [5, 6, 7, 8, 10].map(i => khoa.sections[i])
-  .flatMap(s => s.lessons.filter(l => l.type === 'LESSON'));
+export const baiHoc = khoa.sections.flatMap(s => s.lessons.filter(l => l.type === 'LESSON'));
 export function modun(slug, ...de) {
   const bai = baiHoc.find(l => l.slug === slug);
   const ten = bai.title.split('|||')[0].replace(' — ', ' ');
@@ -13,6 +12,24 @@ function hai(s) {
   const pair = s.split('|');
   if (pair.length !== 2 || !pair.every(Boolean)) throw Error('Thiếu bản dịch ' + s);
   return pair;
+}
+
+// Mỗi dòng của đặc tả thành một gạch đầu dòng riêng trong đề.
+function dong(spec) {
+  const [en, vi] = hai(spec).map(t => t.split('\n').map(d => d.trim()).filter(Boolean));
+  if (en.length !== vi.length) throw Error('Lệch số dòng ' + spec);
+  return en.map((d, i) => [d, vi[i]]);
+}
+
+const PHIEN_BAN = {numpy: 'numpy 2.4.6', pandas: 'pandas 3.0.2', 'scikit-learn': 'scikit-learn 1.8.0'};
+function goiCo(goi) {
+  if (goi.join() === 'scikit-learn') {
+    return ['Use the installed packages scikit-learn with scikit-learn 1.8.0.',
+      'Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.'];
+  }
+  const ds = goi.map(g => PHIEN_BAN[g]);
+  if (ds.some(x => !x)) throw Error('Chưa ghi phiên bản ' + goi);
+  return ['Already installed: ' + ds.join(', ') + '.', 'Đã cài sẵn ' + ds.join(', ') + '.'];
 }
 
 function thay(code, [cu, moi]) {
@@ -38,7 +55,7 @@ function ham({ten, mo, yeu, dau, giai, ca, sai, dung, goiY, gt, kho, phut, goi =
 }
 
 // Mỗi biểu thức được chạy độc lập trên cùng dữ liệu. Người học điền dự đoán theo thứ tự.
-export function doc(ten, mo, setup, expressions, answers, errors, hint, gt) {
+export function doc(ten, mo, setup, expressions, answers, errors, hint, gt, options = {}) {
   const code = expr => setup + '\n\ndef predict():\n    return (' + expr.join(', ') + ')\n';
   const cases = expressions.map((expr, i) => [
     'predict()[' + i + ']', answers[i], hai(hint).map(h => expr + ' · ' + h)
@@ -54,7 +71,7 @@ export function doc(ten, mo, setup, expressions, answers, errors, hint, gt) {
        'Trên máy mình, bạn lưu `main.py` rồi chạy `python3 -c "from main import predict; print(predict())"` để xem tuple vừa điền.']
     ],
     dau: setup + '\n\ndef predict():\n    pass\n', giai: code(answers), dung: code(expressions),
-    ca: [...cases, ['predict()', tuple]], gt,
+    ca: [...cases, ['predict()', tuple]], gt, goi: options.goi,
     goiY: [hai(hint), hai('Check the type of each result before you put it in the tuple.|Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple.')],
     sai: errors.map(([label, index, value]) => [label, code(answers.map((x, i) => i === index ? value : x))]),
   });
@@ -75,21 +92,20 @@ export function viet(ten, mo, spec, signature, body, cases, errors, alternative,
   const [call, result] = ca[0];
   const cmd = 'python3 -c "from main import ' + name + '; print(' + call + ')"';
   const yeu = [
-    ['Write `' + signature + '` in `main.py`. ' + hai(spec)[0], 'Bạn viết `' + signature + '` trong `main.py`. ' + hai(spec)[1]],
+    ['Write `' + signature + '` in `main.py`. ' + dong(spec)[0][0], 'Bạn viết `' + signature + '` trong `main.py`. ' + dong(spec)[0][1]],
+    ...dong(spec).slice(1),
     options.round ? hai(options.round) : hai('Keep full precision. Return plain Python values.|Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.'),
     ['On your machine, save `main.py` and run `' + cmd + '`. Expect `' + result + '`.',
      'Trên máy mình, bạn lưu `main.py` rồi chạy `' + cmd + '`. Kết quả cần thấy là `' + result + '`.']
   ];
   if (options.goi?.length) {
-    const packages = options.goi.join(', ');
-    yeu.splice(1, 0, ['Use the installed packages ' + packages + ' with scikit-learn 1.8.0.',
-      'Bạn dùng các gói ' + packages + ' đã cài sẵn, với scikit-learn 1.8.0.']);
+    yeu.splice(dong(spec).length, 0, goiCo(options.goi));
   }
   const goiY = [hai(hint), hai(options.tip ?? 'Trace the first call, then try a smaller input.|Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn.')];
   const imports = body.split('\n').filter(line => /^(from |import )/.test(line));
   return ham({
     ten, mo, yeu, ca, goiY, gt, goi: options.goi,
-    kho: options.long ? 'HARD' : 'MEDIUM', phut: options.long ? 30 : 14,
+    kho: options.long ? 'HARD' : options.de ? 'EASY' : 'MEDIUM', phut: options.long ? 30 : options.de ? 9 : 14,
     dau: code([...imports, 'pass'].join('\n')), giai: code(body), dung: code(alternative),
     sai: errors.map(([label, cu, moi]) => [label, code(thay(body, [cu, moi]))]),
   });
@@ -97,6 +113,9 @@ export function viet(ten, mo, spec, signature, body, cases, errors, alternative,
 
 export const sk = {goi: ['scikit-learn']};
 export const dai = {...sk, long: true};
+export const np = {goi: ['numpy']};
+export const pd = {goi: ['pandas']};
+export const de = {de: true};
 export const tron = {
   round: 'Round floats at the end with round(x, 3). Return plain Python values.|Bạn làm tròn các số thực ở cuối bằng round(x, 3) rồi trả giá trị Python thông thường.'
 };

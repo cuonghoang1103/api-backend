@@ -1,0 +1,252 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-0-8-bat-dau-tai-day",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-0-8-bat-dau-tai-day"
+  },
+  "exercises": [
+    {
+      "title": "A rule learned from the car park",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A car park marks which drivers needed help at the exit. A guard once chose 60 minutes as the cut-off. The machine instead tries each stay in the examples and keeps the cut-off with the fewest mistakes.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>mistakes(60)</code>, <code>mistakes(50)</code>, <code>min([20, 35, 50, 70, 90], key=mistakes)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bãi đỗ xe ghi lại lượt nào cần người ra hỗ trợ ở cổng. Bác bảo vệ từng chọn mốc 60 phút theo kinh nghiệm. Máy thì thử từng thời gian đỗ trong ví dụ rồi giữ mốc sai ít nhất.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>mistakes(60)</code>, <code>mistakes(50)</code>, <code>min([20, 35, 50, 70, 90], key=mistakes)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Check each pair against the cut-off.|||Bạn so từng cặp với mốc đang xét.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "examples = [(20, 0), (35, 0), (50, 1), (70, 1), (90, 1)]\ndef mistakes(cut):\n    return sum((minutes >= cut) != bool(helped) for minutes, helped in examples)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "examples = [(20, 0), (35, 0), (50, 1), (70, 1), (90, 1)]\ndef mistakes(cut):\n    return sum((minutes >= cut) != bool(helped) for minutes, helped in examples)\n\ndef predict():\n    return (1, 0, 50)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The guard’s rule makes one mistake and the learned cut-off makes none. Five familiar stays cannot prove the new cut-off. The car park should try it on next week’s stays before changing the gate.</p>",
+      "solutionExplanationHtmlVi": "<p>Luật của bác bảo vệ sai 1 lượt, mốc máy học được không sai lượt nào. Năm lượt đã biết chưa đủ chứng minh mốc mới tốt hơn. Bãi xe nên thử trên các lượt tuần sau rồi mới chỉnh cổng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · mistakes(60) · Check each pair against the cut-off.",
+              "vi": "predict()[0] · mistakes(60) · Bạn so từng cặp với mốc đang xét."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · mistakes(50) · Check each pair against the cut-off.",
+              "vi": "predict()[1] · mistakes(50) · Bạn so từng cặp với mốc đang xét."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · min([20, 35, 50, 70, 90], key=mistakes) · Check each pair against the cut-off.",
+              "vi": "predict()[2] · min([20, 35, 50, 70, 90], key=mistakes) · Bạn so từng cặp với mốc đang xét."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "50"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check each pair against the cut-off.",
+              "vi": "predict() · Bạn so từng cặp với mốc đang xét."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 0, 50)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A 50-minute stay needed help too.|||Lượt đỗ 50 phút cũng cần hỗ trợ."
+        },
+        {
+          "loi": "Return the cut-off, not its mistake count.|||Biểu thức cuối trả mốc phút, không trả số lỗi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A perfect memory",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A football pitch wants to predict which evening bookings end with the lights left on. A colleague proudly shows a perfect score, but the program only remembers bookings it has already seen.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>memory_test(train, test)</code> in <code>main.py</code>. train and test are lists of (features, label). features is a tuple, label is 0 or 1, and no features tuple appears twice in train.</li>\n  <li>To predict, look up the exact features in train and return that label. For unseen features, return the more common label in train, or 0 when both labels are equally common.</li>\n  <li>Return (accuracy on train, accuracy on test) as two floats. Accuracy is correct predictions divided by rows. If either list is empty, return None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import memory_test; print(memory_test([((6,1),0),((7,2),1),((8,1),1)], [((7,2),1),((9,1),0),((9,2),1),((5,5),0)]))\"</code>. Expect <code>(1.0, 0.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Sân bóng muốn đoán lượt thuê tối nào quên tắt đèn. Một đồng nghiệp khoe điểm tuyệt đối, nhưng chương trình chỉ nhớ lại những lượt nó đã thấy.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>memory_test(train, test)</code> trong <code>main.py</code>. train và test là danh sách các cặp (features, label). features là một tuple, label là 0 hoặc 1, trong train không có features nào lặp lại.</li>\n  <li>Khi đoán, bạn tra đúng features đó trong train rồi trả nhãn đã nhớ. Gặp features chưa thấy thì trả nhãn nhiều hơn trong train, hai nhãn bằng nhau thì trả 0.</li>\n  <li>Trả tuple (tỷ lệ đúng trên train, tỷ lệ đúng trên test) gồm 2 float. Tỷ lệ đúng bằng số dòng đoán đúng chia số dòng. Một trong hai danh sách rỗng thì trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import memory_test; print(memory_test([((6,1),0),((7,2),1),((8,1),1)], [((7,2),1),((9,1),0),((9,2),1),((5,5),0)]))\"</code>. Kết quả cần thấy là <code>(1.0, 0.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "memory_test([((6,1),0),((7,2),1),((8,1),1)], [((7,2),1),((9,1),0),((9,2),1),((5,5),0)])",
+          "output": "(1.0, 0.5)",
+          "explanation": null
+        },
+        {
+          "input": "memory_test([((1,),0),((2,),1)], [((3,),0),((4,),0),((5,),1)])",
+          "output": "(1.0, 0.6666666666666666)",
+          "explanation": null
+        },
+        {
+          "input": "memory_test([((1,),1)], [((1,),0)])",
+          "output": "(1.0, 0.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Decide the usual label once, from train only.|||Bạn chọn nhãn phổ biến một lần, chỉ từ train.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def memory_test(train, test):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def memory_test(train, test):\n    if not train or not test:\n        return None\n    memory = dict(train)\n    ones = sum(label for _, label in train)\n    usual = 1 if 2*ones > len(train) else 0\n    def accuracy(rows):\n        return sum(memory.get(x, usual) == y for x, y in rows)/len(rows)\n    return accuracy(train), accuracy(test)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The program scores 1.0 on familiar bookings and 0.5 on new ones. That gap means it memorised instead of learning a pattern. Nobody should ship it on the first score. Keep unseen bookings aside and compare with always guessing the usual label.</p>",
+      "solutionExplanationHtmlVi": "<p>Chương trình đạt 1,0 trên lượt đã thấy nhưng chỉ 0,5 trên lượt mới. Khoảng cách đó cho biết nó học thuộc chứ chưa tìm ra quy luật. Sân bóng không nên dùng vì điểm đầu tiên. Bạn cần giữ riêng các lượt chưa thấy và so với cách luôn đoán nhãn phổ biến.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "memory_test([((6,1),0),((7,2),1),((8,1),1)], [((7,2),1),((9,1),0),((9,2),1),((5,5),0)]) · Decide the usual label once, from train only.",
+              "vi": "memory_test([((6,1),0),((7,2),1),((8,1),1)], [((7,2),1),((9,1),0),((9,2),1),((5,5),0)]) · Bạn chọn nhãn phổ biến một lần, chỉ từ train."
+            },
+            "goi": "memory_test([((6,1),0),((7,2),1),((8,1),1)], [((7,2),1),((9,1),0),((9,2),1),((5,5),0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "memory_test([((1,),0),((2,),1)], [((3,),0),((4,),0),((5,),1)]) · Decide the usual label once, from train only.",
+              "vi": "memory_test([((1,),0),((2,),1)], [((3,),0),((4,),0),((5,),1)]) · Bạn chọn nhãn phổ biến một lần, chỉ từ train."
+            },
+            "goi": "memory_test([((1,),0),((2,),1)], [((3,),0),((4,),0),((5,),1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 0.6666666666666666)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "memory_test([((1,),1)], [((1,),0)]) · Decide the usual label once, from train only.",
+              "vi": "memory_test([((1,),1)], [((1,),0)]) · Bạn chọn nhãn phổ biến một lần, chỉ từ train."
+            },
+            "goi": "memory_test([((1,),1)], [((1,),0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "memory_test([((1,),0),((2,),0),((3,),1)], [((9,),1),((3,),1)]) · Decide the usual label once, from train only.",
+              "vi": "memory_test([((1,),0),((2,),0),((3,),1)], [((9,),1),((3,),1)]) · Bạn chọn nhãn phổ biến một lần, chỉ từ train."
+            },
+            "goi": "memory_test([((1,),0),((2,),0),((3,),1)], [((9,),1),((3,),1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "memory_test([], [((1,),0)]) · Decide the usual label once, from train only.",
+              "vi": "memory_test([], [((1,),0)]) · Bạn chọn nhãn phổ biến một lần, chỉ từ train."
+            },
+            "goi": "memory_test([], [((1,),0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "memory_test([((1,),0)], []) · Decide the usual label once, from train only.",
+              "vi": "memory_test([((1,),0)], []) · Bạn chọn nhãn phổ biến một lần, chỉ từ train."
+            },
+            "goi": "memory_test([((1,),0)], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The second score must use new bookings.|||Điểm thứ hai phải tính trên lượt mới."
+        },
+        {
+          "loi": "Use the usual label for unseen bookings.|||Lượt chưa thấy phải lấy nhãn phổ biến."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

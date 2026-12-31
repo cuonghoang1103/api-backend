@@ -39,6 +39,11 @@ import G07_2 from './kfk-07-2.mjs';
 import G07_3 from './kfk-07-3.mjs';
 import G07_4 from './kfk-07-4.mjs';
 import G07_5 from './kfk-07-5.mjs';
+import G08_1 from './kfk-08-1.mjs';
+import G08_2 from './kfk-08-2.mjs';
+import G08_3 from './kfk-08-3.mjs';
+import G08_4 from './kfk-08-4.mjs';
+import G08_5 from './kfk-08-5.mjs';
 
 export const GIANG = {
   'kafka-0-1-mo-hinh': G00_1,
@@ -81,4 +86,9 @@ export const GIANG = {
   'kafka-7-3-outbox': G07_3,
   'kafka-7-4-sink': G07_4,
   'kafka-7-5-lab': G07_5,
+  'kafka-8-1-kafka-streams': G08_1,
+  'kafka-8-2-window-join': G08_2,
+  'kafka-8-3-ksqldb-flink': G08_3,
+  'kafka-8-4-event-sourcing': G08_4,
+  'kafka-8-5-lab': G08_5,
 };

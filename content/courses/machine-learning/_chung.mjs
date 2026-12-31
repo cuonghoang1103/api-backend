@@ -64,3 +64,4 @@ ${hoi(phongVan)}
     return { ...lesson, content: [mot(0), mot(1)].join('\n') };
   };
 }
+export { hinh } from '../_chung/hinhToan.mjs';

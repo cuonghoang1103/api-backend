@@ -401,7 +401,7 @@ CI_COMMIT_SHA: thieu CI_COMMIT_SHA
 <pre><code class="language-bash">docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE"
 # prints something like:  registry.gitlab.com/NHOM_CUA_BAN/labflow@sha256:…</code></pre>
 <p>The job writes that string to <code>build.env</code> and declares <code>artifacts: reports: dotenv</code>, so a job in a later stage receives the <code>IMAGE_DIGEST</code> variable and deploys with <code>docker pull "$IMAGE_DIGEST"</code> (the VPS still logs in with its deploy token). Getting and passing the digest was <strong>not run in this lesson</strong>.</p>
-<div class="note-ct"><p>cuongthai.com learned the "pin the commit" lesson for real: on 23/09/2026 the deploy script pushed <code>HEAD</code> <em>as it was at push time</em> instead of the deployed commit, so 26 undeployed commits reached GitHub. The fix was to pin the SHA at the start. In GitLab, <code>CI_COMMIT_SHA</code> is already pinned for the whole pipeline: use it in every job instead of asking again "what is the newest code?".</p></div>
+<p>Suppose a new commit lands while the pipeline runs. A job that reads HEAD again may publish a different revision from the one tested. Pin the SHA at the start and verify the published tag.</p>
 
 <h3>9. Check the CI file before pushing</h3>
 <p><code>03-soi-yaml.mjs</code> reads the lesson's three files plus a deliberately bad one and checks four rules: images pinned, CLI and dind on the same version, no password through <code>-p</code>, a SHA tag present. The bad file <code>xau.gitlab-ci.yml</code>:</p>
@@ -610,9 +610,6 @@ in_('D. chỉ cho xoá tag dạng SHA 8 ký tự, giữ 10', { ...goc, name_rege
 <li>Wait for <code>build-image</code> on <code>main</code> to turn green. Then, still on that commit, <code>git tag v0.1.0 &amp;&amp; git push origin v0.1.0</code> and watch the tag pipeline.</li>
 </ol>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no GitLab) — on your machine you should see:</strong> the <code>main</code> pipeline has three stages; the tag pipeline log shows <code>docker pull</code>, no build step, and pushes only <code>v0.1.0</code>, which has the same digest as the SHA tag; pushing a feature branch creates no <code>build-image</code> job. <strong>Done when:</strong> the registry has three kinds of tag: SHA, <code>main</code>, <code>v0.1.0</code>.</p></div>
-
-<h3>cuongthai.com: is any of this needed?</h3>
-<p>Today cuongthai.com builds images on a home machine, pushes them to a registry (GHCR), and the VPS only pulls and swaps containers. The reason is real: building on the VPS got killed for running out of RAM. For one person and one VPS that is still enough, as long as tags are tied to commits and there is a check after deployment. Moving image builds into CI pays off when several people release, when you must record who built which image, or when a client requires that only the pipeline builds images. The project also has a weekly job cleaning the VPS disk; that cleans the <em>server</em>, while this lesson's cleanup policy cleans the <em>registry</em>. Two different chores.</p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -1077,7 +1074,7 @@ CI_COMMIT_SHA: thieu CI_COMMIT_SHA
 <pre><code class="language-bash">docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE"
 # in ra dạng:  registry.gitlab.com/NHOM_CUA_BAN/labflow@sha256:…</code></pre>
 <p>Job ghi chuỗi đó vào <code>build.env</code> và khai <code>artifacts: reports: dotenv</code>, nên job ở stage sau nhận được biến <code>IMAGE_DIGEST</code> và deploy bằng <code>docker pull "$IMAGE_DIGEST"</code> (VPS vẫn đăng nhập bằng deploy token). Phần lấy và chuyển digest này <strong>không chạy trong bài</strong>.</p>
-<div class="note-ct"><p>cuongthai.com từng gặp đúng bài học "chốt mã commit": ngày 23/09/2026, script deploy đẩy <code>HEAD</code> <em>lúc đẩy</em> thay vì đúng commit đã deploy, làm 26 commit chưa deploy lọt lên GitHub. Cách sửa là chốt SHA ngay lúc bắt đầu. Trong GitLab, <code>CI_COMMIT_SHA</code> đã được chốt cho cả pipeline: hãy dùng nó ở mọi job thay vì hỏi lại "mã mới nhất là gì".</p></div>
+<p>Giả sử có commit mới trong lúc pipeline chạy. Job đọc lại HEAD có thể công bố bản khác bản đã thử. Chốt SHA từ đầu rồi đối chiếu thẻ đã công bố.</p>
 
 <h3>9. Soát tệp CI trước khi push</h3>
 <p><code>03-soi-yaml.mjs</code> đọc ba tệp của bài và một tệp cố tình viết sai, rồi soát bốn luật: ảnh phải ghim, CLI và dind cùng bản, không đưa mật khẩu qua <code>-p</code>, phải có tag theo SHA. Đây là tệp xấu <code>xau.gitlab-ci.yml</code>:</p>
@@ -1286,9 +1283,6 @@ in_('D. chỉ cho xoá tag dạng SHA 8 ký tự, giữ 10', { ...goc, name_rege
 <li>Chờ <code>build-image</code> trên <code>main</code> xanh. Rồi, vẫn ở đúng commit đó, <code>git tag v0.1.0 &amp;&amp; git push origin v0.1.0</code> và xem pipeline của tag.</li>
 </ol>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có GitLab) — trên máy bạn, cần thấy:</strong> pipeline trên <code>main</code> có ba stage; log pipeline của tag có <code>docker pull</code>, không có bước build, và chỉ đẩy <code>v0.1.0</code>; tag này cùng digest với tag SHA; push một nhánh feature thì không có job <code>build-image</code>. <strong>Đạt khi:</strong> registry có ba loại tag: SHA, <code>main</code>, <code>v0.1.0</code>.</p></div>
-
-<h3>cuongthai.com: có cần làm vậy không?</h3>
-<p>Hiện cuongthai.com dựng ảnh ở máy nhà, đẩy lên registry (GHCR), VPS chỉ kéo về và tráo container. Lý do có thật: build trên VPS từng bị giết vì hết RAM. Với một người, một VPS, cách đó vẫn đủ, miễn là tag gắn với commit và có bước kiểm sau deploy. Chuyển việc dựng ảnh vào CI đáng làm khi có nhiều người cùng phát hành, khi cần ghi lại ai dựng ảnh nào, hoặc khi khách hàng yêu cầu ảnh chỉ được dựng bởi pipeline. Dự án cũng có job dọn đĩa VPS hằng tuần; đó là dọn <em>máy chạy</em>, còn cleanup policy của bài này dọn <em>kho</em>. Hai việc khác nhau.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -1509,7 +1503,6 @@ mkdir -p "$dir"
 echo "$version" &gt; "$dir/$env_name.version"
 echo "$env_name &lt;- $version" | tee -a "$dir/lich-su.log"</code></pre>
 <p>Two lines matter. <code>"$CI_COMMIT_SHA"</code>: the job deploys the version of the commit that created the pipeline, not "whatever is newest". <code>resource_group: production</code>: only one job of that group runs at a time, even across pipelines; the next one waits. The default order for waiting jobs is <code>unordered</code> (no order guaranteed); the API can change it (<code>oldest_first</code>, <code>newest_first</code>, <code>newest_ready_first</code>).</p>
-<p>cuongthai.com has paid for this: on 03/07/2026 two push-triggered deploy processes raced and the feed returned 500 because the schema lagged behind the new image; on 06/07/2026 they raced again and the backend container died with code 137. <code>resource_group</code> queues jobs, but it does not fix the "migrate then swap" order inside your script.</p>
 
 <p>Before pushing, simulate which jobs each kind of pipeline gets. File <code>01-pipeline.mjs</code>:</p>
 <pre><code class="language-javascript">// SIMULATION of rules / when / allow_failure on env.gitlab-ci.yml itself.
@@ -1662,7 +1655,7 @@ giờ 138  hết auto_stop_in -&gt; tắt review/bo-quen
 còn chạy: 0</div>
 <p>Branch <code>bo-quen</code> ("forgotten"), which nobody deletes, is still stopped thanks to the time limit. Without <code>auto_stop_in</code> it would sit there eating RAM.</p>
 <p>A real review app also needs: the image build job running in MR pipelines (lesson 8.1's <code>build-image</code> only runs for main and tags), wildcard DNS (<code>*.review…</code>), and a <strong>separate database with fake data</strong>.</p>
-<div class="callout danger"><p><strong>The attacker's view.</strong> The review job runs the MR's own code. Whoever opens the MR can edit the code and the CI file, so they can print every variable that pipeline receives. Give review pipelines no production secret at all. Codecov (2021) showed that code running in CI can send environment variables away. As for mixing up environments, cuongthai.com has met it: on 10/10/2026 tests run on a personal machine with real R2 keys left junk in the production bucket (98 files cleaned by hand), and an automated run sent real email. The defence: separate keys per environment, and a "sandbox" for every non-production environment.</p></div>
+<div class="callout danger"><p><strong>The attacker's view.</strong> The review job runs the MR's own code. Whoever opens the MR can edit the code and the CI file, so they can print every variable that pipeline receives. Give review pipelines no production secret at all. Codecov (2021) showed that code running in CI can send environment variables away. The defence: separate keys per environment, and a "sandbox" for every non-production environment.</p></div>
 
 <h3>7. Going back: redeploy the previous commit</h3>
 <p>In Operate → Environments, open the environment. There are two different buttons:</p>
@@ -1770,8 +1763,8 @@ staging &lt;- c1
 staging &lt;- c2
 staging &lt;- c3
 staging &lt;- c2</div>
-<p>Read the <code>job: failed</code> line (the output's Vietnamese says the server <strong>is still running c3</strong>): the job is red but nothing changed back. A smoke test (a quick check after deploying) only reports failure. Automatic rollback must be written into the script, or the on-call person presses the button. cuongthai.com added such a check after 02/07/2026, when production ran a half-built version and <code>/api/v1/gifs</code> returned 404.</p>
-
+<p>A failed smoke test can leave the new image running. Check the live revision and trigger rollback if needed.</p>
+<p>A failed smoke test can leave the new image running. Check the live revision and trigger rollback if needed.</p>
 <h3>8. Check the CI file before pushing</h3>
 <p><code>xau.gitlab-ci.yml</code> ("bad") is wrong on purpose:</p>
 <pre><code class="language-yaml">stages: [deploy-thu, deploy-that]
@@ -1926,9 +1919,6 @@ git push -u origin thu-rollback</code></pre>
 <p><strong>4. Roll back for real.</strong> Go to <strong>Operate → Environments → production</strong>. In the history, on the row of deployment A, select <strong>Rollback environment</strong> and confirm if asked. GitLab creates a new job; if that job is waiting for ▶, press it. Its log must print <code>production &lt;-</code> followed by A's SHA.</p>
 <p>No button, or it is greyed out? Check <strong>Settings → CI/CD → General pipelines</strong>: "Allow job retries for rollback deployments" must be ticked (section 7).</p>
 <div class="callout ok"><p><strong>Done when:</strong> you have seen all three kinds of environment (review, staging, production), <em>and</em> production's history shows three deployments: A, B, then a <strong>new</strong> deployment (new job ID) pointing back at A's SHA.</p></div>
-
-<h3>cuongthai.com: is this needed?</h3>
-<div class="note-ct"><p>Today cuongthai.com deploys with a script run by hand against one VPS, after dropping push-to-deploy. The "person who presses" is the site owner; "one deploy at a time" is the habit of running one script. For one person that is enough. <code>environment</code> pays off when a second person needs to know which version is running, when you need a record of who deployed, or when overlapping runs must be stopped by a machine instead of memory. Review apps on a 6 GB VPS need care: each copy adds containers and a database on the very machine serving users.</p></div>
 
 <h3>How companies do it</h3>
 <p>The deploy part usually lives in a shared template and is reviewed like code. Staging deploys automatically; production is approved by someone other than the author, often on a release schedule agreed with the customer. Secrets are split per environment; the production deploy runner is separate (<a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-4-bao-mat-gitlab">lesson 8.4</a>). Newcomers are often asked to "add <code>environment</code> to an old deploy job", "find out why review apps never stop", "write two lines of rollback steps into the runbook". The capstone in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-12-2-gitlab">lesson 12.2</a> puts it all together.</p>
@@ -2223,7 +2213,6 @@ mkdir -p "$dir"
 echo "$version" &gt; "$dir/$env_name.version"
 echo "$env_name &lt;- $version" | tee -a "$dir/lich-su.log"</code></pre>
 <p>Hai dòng cần để ý. <code>"$CI_COMMIT_SHA"</code>: job deploy đúng phiên bản của commit tạo ra pipeline, không deploy "bản mới nhất". <code>resource_group: production</code>: tại một thời điểm chỉ một job của nhóm này được chạy, kể cả khác pipeline; job sau phải chờ. Thứ tự lấy job đang chờ mặc định là <code>unordered</code> (không bảo đảm thứ tự); đổi được qua API (<code>oldest_first</code>, <code>newest_first</code>, <code>newest_ready_first</code>).</p>
-<p>cuongthai.com đã trả giá cho chuyện này: ngày 03/07/2026 hai quy trình deploy tự chạy khi push đua nhau, feed trả lỗi 500 vì schema đi sau ảnh mới; ngày 06/07/2026 lại đua, container backend chết với mã 137. <code>resource_group</code> xếp hàng các job, nhưng không tự sửa thứ tự "migrate rồi tráo" trong script của bạn.</p>
 
 <p>Trước khi push, mô phỏng xem mỗi loại pipeline có job nào. Tệp <code>01-pipeline.mjs</code>:</p>
 <pre><code class="language-javascript">// MÔ PHỎNG phần rules / when / allow_failure trên chính env.gitlab-ci.yml.
@@ -2376,7 +2365,7 @@ giờ 138  hết auto_stop_in -&gt; tắt review/bo-quen
 còn chạy: 0</div>
 <p>Nhánh <code>bo-quen</code> không ai xoá vẫn được tắt nhờ hạn giờ. Không có <code>auto_stop_in</code>, nó nằm đó ăn RAM mãi.</p>
 <p>Review app thật còn cần: job build ảnh chạy cả trong MR pipeline (job <code>build-image</code> của bài 8.1 mới chạy cho main và tag), một DNS ký tự đại diện (<code>*.review…</code>), và một CSDL <strong>riêng, dữ liệu giả</strong>.</p>
-<div class="callout danger"><p><strong>Góc kẻ xấu.</strong> Job review chạy code của chính MR. Người mở MR sửa được code và cả tệp CI, nên in ra được mọi biến mà pipeline đó nhận. Đừng cho pipeline review bất kỳ bí mật production nào. Codecov (2021) cho thấy mã chạy trong CI có thể gửi biến môi trường ra ngoài. Còn chuyện nhầm môi trường thì cuongthai.com đã gặp: ngày 10/10/2026 chạy test ở máy cá nhân với khoá R2 thật làm rác nằm trên bucket production (dọn tay 98 tệp), và một lượt chạy tự động gửi email thật ra ngoài. Cách phòng: khoá riêng cho từng môi trường, và môi trường không phải production dùng "hộp cát".</p></div>
+<div class="callout danger"><p><strong>Góc kẻ xấu.</strong> Job review chạy code của chính MR. Người mở MR sửa được code và cả tệp CI, nên in ra được mọi biến mà pipeline đó nhận. Đừng cho pipeline review bất kỳ bí mật production nào. Codecov (2021) cho thấy mã chạy trong CI có thể gửi biến môi trường ra ngoài. Cách phòng: khoá riêng cho từng môi trường, và môi trường không phải production dùng "hộp cát".</p></div>
 
 <h3>7. Lùi bản: deploy lại commit trước</h3>
 <p>Trong Operate → Environments, mở môi trường. Có hai nút khác nhau:</p>
@@ -2484,9 +2473,9 @@ staging &lt;- c1
 staging &lt;- c2
 staging &lt;- c3
 staging &lt;- c2</div>
-<p>Đọc dòng <code>job: failed</code>: job đỏ nhưng máy chủ <strong>vẫn đang chạy c3</strong>. Smoke test (kiểm nhanh sau deploy) chỉ báo hỏng, không tự lùi. Muốn tự lùi thì phải viết nhánh đó vào script, hoặc người trực bấm nút. cuongthai.com có cửa kiểm này sau lần ngày 02/07/2026 production chạy một bản dựng dở và route <code>/api/v1/gifs</code> trả 404.</p>
+<p>Smoke test thất bại có thể để ảnh mới tiếp tục chạy. Kiểm tra phiên bản đang phục vụ và quay lui khi cần.</p>
 
-<h3>8. Soát tệp CI trước khi push</h3>
+<p>Smoke test thất bại có thể để ảnh mới tiếp tục chạy. Kiểm tra phiên bản đang phục vụ và quay lui khi cần.</p>
 <p><code>xau.gitlab-ci.yml</code> là tệp cố ý sai:</p>
 <pre><code class="language-yaml">stages: [deploy-thu, deploy-that]
 
@@ -2640,9 +2629,6 @@ git push -u origin thu-rollback</code></pre>
 <p><strong>4. Lùi thật.</strong> Vào <strong>Operate → Environments → production</strong>. Trong lịch sử, ở dòng của lần deploy A, bấm <strong>Rollback environment</strong> và xác nhận nếu được hỏi. GitLab tạo một job mới; nếu job đó đang chờ ▶ thì bấm. Log của nó phải in <code>production &lt;-</code> kèm SHA của A.</p>
 <p>Không thấy nút, hoặc nút bị mờ? Xem <strong>Settings → CI/CD → General pipelines</strong>: ô "Allow job retries for rollback deployments" cần được bật (mục 7).</p>
 <div class="callout ok"><p><strong>Đạt khi:</strong> bạn thấy đủ ba loại môi trường (review, staging, production), <em>và</em> lịch sử production có ba deployment theo thứ tự A, B, rồi một deployment <strong>mới</strong> (job ID mới) trỏ về SHA của A.</p></div>
-
-<h3>cuongthai.com: có cần làm vậy không?</h3>
-<div class="note-ct"><p>Hiện tại cuongthai.com deploy bằng một script chạy tay trên một VPS, sau khi bỏ deploy-khi-push. "Người bấm nút" là chính chủ web, "một deploy mỗi lần" là thói quen chạy một script. Với một người làm, thế vẫn đủ. <code>environment</code> đáng dùng khi có người thứ hai cần biết "đang chạy bản nào", cần ghi lại ai deploy, hoặc cần chặn hai lượt chồng nhau bằng máy chứ không bằng trí nhớ. Review app trên VPS 6 GB RAM thì phải cân nhắc kỹ: mỗi bản thử là thêm container và CSDL trên đúng máy đang phục vụ người dùng.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <p>Phần deploy thường nằm trong template dùng chung, được review như code. Staging tự deploy; production có người duyệt khác người viết, và thường theo lịch phát hành đã báo khách. Bí mật chia theo môi trường; runner deploy production tách riêng (<a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-4-bao-mat-gitlab">bài 8.4</a>). Người mới hay được giao: "thêm <code>environment</code> cho job deploy cũ", "tìm vì sao review app không tắt", "viết hai dòng hướng dẫn lùi vào runbook". Dự án cuối khoá ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-12-2-gitlab">bài 12.2</a> sẽ ghép tất cả lại.</p>
@@ -2832,9 +2818,9 @@ shellcheck deploy.sh smoke.sh: không có cảnh báo</div>
 <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Swap on the server</span><span class="lz-d">Under the server's own lock, pull the image by SHA.</span></div>
 <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Smoke test</span><span class="lz-d">Right version, right routes. If broken, roll back; the job stays red.</span></div>
 </div>
-<p>The job builds nothing. The image was built and pushed in lesson 8.1; the VPS only pulls it. cuongthai.com works this way too: build on the home machine, the VPS only pulls and swaps, because building on the VPS once got killed by the operating system for running out of RAM (exit code 137).</p>
+<p>This job deploys the image built in lesson 8.1. Pull the tested tag and verify the digest.</p>
 
-<h3>2. Create the key and the variables</h3>
+<p>This job deploys the image built in lesson 8.1. Pull the tested tag and verify the digest.</p>
 <p>Do this once, on a machine you trust. The <strong>private key</strong> is the key; the <strong>public key</strong> is the lock you fit on the server.</p>
 <pre><code class="language-bash">ssh-keygen -t ed25519 -N '' -C labflow-ci -f ./labflow-ci    <span class="tok-comment"># no passphrase: a job cannot type one</span>
 ssh-keyscan -t ed25519 your-vps.example.com &gt; known_hosts   <span class="tok-comment"># fetch the host key</span>
@@ -3114,7 +3100,7 @@ fi
 [ "$status" -eq 0 ] || exit "$status"
 exit 1</code></pre>
 <p>The <code>[ -f "$SSH_PRIVATE_KEY" ]</code> line comes before <code>chmod</code> because a variable wrongly created as type Variable holds the key text, not a path, and <code>chmod</code> would print that whole "file name" in its error message in the log (tried on the authoring machine with a throwaway key: all 7 of 7 lines); the script stops first, with a message that does not contain the value.</p>
-<p><code>$CI_COMMIT_SHA</code> is fixed when the pipeline is created. Do not deploy "the latest". cuongthai.com had a bug of the same family: on 23/09/2026 the deploy script pushed <code>HEAD</code> <em>as of push time</em> instead of the commit it had deployed, so 26 undeployed commits reached GitHub. The fix was to pin the SHA right at the start.</p>
+<p><code>$CI_COMMIT_SHA</code> is fixed when the pipeline is created. The fix was to pin the SHA right at the start.</p>
 
 <h3>7. Smoke test: ask for the right version, then the right routes</h3>
 <pre><code class="language-bash">#!/bin/sh
@@ -3142,7 +3128,7 @@ for path in /api/phong "/api/trung?phong=A1&amp;tu=8&amp;den=10"; do
 done
 [ "$bad" -eq 0 ] || { echo "SMOKE HONG: route cot loi"; exit 1; }
 echo "SMOKE OK"</code></pre>
-<p>The first loop waits until <code>/health</code> reports <strong>exactly the SHA just deployed</strong>, with a maximum number of tries. "Returns 200" is not enough: the old version also returns 200. The second loop calls two core routes with GET, writing no test data into production. cuongthai.com added its 404-route gate after 02/07/2026, when production ran a half-built version missing the <code>/api/v1/gifs</code> route.</p>
+<p>The first loop checks the exact revision through /health. The second checks routes with GET. Bound the retries and fail on an unexpected response.</p>
 <p><strong>Your app must be able to report its version. This step is mandatory:</strong> LabFlow's <code>/health</code> from lesson 0.1 returns only <code>{"ok":true}</code>, so without it the smoke test is always red. The SHA travels: build job → build argument → environment variable in the image → <code>/health</code>. Change all <strong>three places</strong>:</p>
 <pre><code class="language-javascript">// src/server.mjs: replace the old /health line
 if (url.pathname === '/health') return tra(200, { ok: true, version: process.env.APP_VERSION ?? 'dev' });</code></pre>
@@ -3419,7 +3405,7 @@ newest_ready_first
 
 <h3>9. GitLab's lock cannot see a manual SSH, and a cancelled job does not stop the server cleanly</h3>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-k">resource_group</span><span class="lz-v">Separates jobs within one project. Blind to manual SSH, a script on a home machine, or another project.</span></div>
+<div class="lz-layer"><span class="lz-k">resource_group</span><span class="lz-v">Separates jobs within one project. Blind to manual SSH, a manual script, or another project.</span></div>
 <div class="lz-layer"><span class="lz-k">lock on the server</span><span class="lz-v">Stops every path that goes through the same deploy script. The latecomer gets code 75.</span></div>
 <div class="lz-layer"><span class="lz-k">team discipline</span><span class="lz-v">Nobody runs docker compose up directly, bypassing the script.</span></div>
 </div>
@@ -3621,9 +3607,6 @@ build-image:
 </table>
 <p>The Jenkins side was covered in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-4-2-credentials">lesson 4.2</a>. The server and its receiving script stay the same on all three platforms: that is the part worth investing in.</p>
 
-<h3>cuongthai.com: is this needed?</h3>
-<div class="note-ct"><p>Today cuongthai.com deploys with <code>deploy-nha.sh</code>, run by hand; images are built on the home machine, the VPS pulls and swaps; secrets sit in an <code>.env</code> file on the VPS; after a deploy a smoke test blocks 404 routes. For one person that is enough, and it also means no VPS key is handed to an outside service. Moving deploys into CI is worth it when a second person needs to deploy but should not have a shell on the server, or when you need a record of who shipped which version and when. If you move, keep the lock against overlapping runs <em>on the VPS</em> so the old path and the new one cannot overwrite each other.</p></div>
-
 <h3>How companies do it</h3>
 <p><code>.gitlab-ci.yml</code> and the deploy script live in the repository and are reviewed like code. Keys are separated per environment and per project, with someone responsible for rotating (replacing) them periodically and when a person leaves the team. Production often runs on a dedicated runner, and many places drop SSH altogether for other release tools (covered in depth later in <a href="/courses/kubernetes">Kubernetes</a>, still being written). Protected branches and runner isolation belong to <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-4-bao-mat-gitlab">lesson 8.4</a>. Interns are often asked: "the deploy job is red, find out why", "replace <code>StrictHostKeyChecking=no</code> with a pinned key", "add a smoke test". The first thing to do is read the log, and ask before rerunning a job that touches production.</p>
 
@@ -3719,9 +3702,9 @@ build-image:
 <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Tráo trên máy chủ</span><span class="lz-d">Có khoá riêng của máy chủ, kéo ảnh theo SHA.</span></div>
 <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Smoke test</span><span class="lz-d">Đúng bản, đúng route. Hỏng thì lùi, job đỏ.</span></div>
 </div>
-<p>Job không build gì cả. Ảnh đã được build và đẩy ở bài 8.1; VPS chỉ kéo về. Đây cũng là cách cuongthai.com làm: build ở máy nhà, VPS chỉ kéo và tráo, vì build ngay trên VPS từng bị hệ điều hành giết do hết RAM (mã thoát 137).</p>
+<p>Job này triển khai ảnh dựng ở bài 8.1. Kéo đúng thẻ đã kiểm thử và đối chiếu digest.</p>
 
-<h3>2. Tạo khoá và các biến</h3>
+<p>Job này triển khai ảnh dựng ở bài 8.1. Kéo đúng thẻ đã kiểm thử và đối chiếu digest.</p>
 <p>Làm một lần, trên máy bạn tin cậy. <strong>Khoá riêng</strong> (private key) là chìa; <strong>khoá công khai</strong> (public key) là ổ khoá lắp lên máy chủ.</p>
 <pre><code class="language-bash">ssh-keygen -t ed25519 -N '' -C labflow-ci -f ./labflow-ci    <span class="tok-comment"># không passphrase, vì job không gõ được</span>
 ssh-keyscan -t ed25519 your-vps.example.com &gt; known_hosts   <span class="tok-comment"># lấy khoá máy chủ</span>
@@ -4001,7 +3984,7 @@ fi
 [ "$status" -eq 0 ] || exit "$status"
 exit 1</code></pre>
 <p>Dòng <code>[ -f "$SSH_PRIVATE_KEY" ]</code> đứng trước <code>chmod</code> vì nếu biến bị tạo nhầm kiểu Variable, nó chứa nội dung khoá chứ không phải đường dẫn, và <code>chmod</code> sẽ in nguyên "tên tệp" đó vào thông báo lỗi trong log (thử trên máy soạn với một khoá vứt đi: đủ 7/7 dòng); script dừng trước, bằng một câu không chứa giá trị biến.</p>
-<p><code>$CI_COMMIT_SHA</code> được chốt từ lúc pipeline sinh ra. Đừng deploy "bản mới nhất". cuongthai.com từng dính một lỗi cùng họ: ngày 23/09/2026, script deploy đẩy <code>HEAD</code> <em>tại thời điểm đẩy</em> thay vì đúng commit đã deploy, làm 26 commit chưa deploy lọt lên GitHub. Cách sửa là chốt SHA ngay lúc bắt đầu.</p>
+<p><code>$CI_COMMIT_SHA</code> được chốt từ lúc pipeline sinh ra. Cách sửa là chốt SHA ngay lúc bắt đầu.</p>
 
 <h3>7. Smoke test: hỏi đúng bản, rồi hỏi đúng route</h3>
 <pre><code class="language-bash">#!/bin/sh
@@ -4029,7 +4012,7 @@ for path in /api/phong "/api/trung?phong=A1&amp;tu=8&amp;den=10"; do
 done
 [ "$bad" -eq 0 ] || { echo "SMOKE HONG: route cot loi"; exit 1; }
 echo "SMOKE OK"</code></pre>
-<p>Vòng đầu đợi tới khi <code>/health</code> báo <strong>đúng SHA vừa deploy</strong>, có trần số lần. "Trả 200" chưa đủ: bản cũ vẫn trả 200. Vòng sau gọi hai route cốt lõi bằng GET, không ghi dữ liệu thử vào production. cuongthai.com thêm cửa kiểm route 404 sau ngày 02/07/2026, khi production chạy một bản dựng dở thiếu route <code>/api/v1/gifs</code>.</p>
+<p>Vòng đầu kiểm tra đúng phiên bản qua /health. Vòng sau gọi các tuyến bằng GET. Giới hạn số lần thử và báo lỗi khi phản hồi sai dự kiến.</p>
 <p><strong>App của bạn phải trả được phiên bản. Đây là bước bắt buộc:</strong> <code>/health</code> của LabFlow ở bài 0.1 chỉ trả <code>{"ok":true}</code>, nên thiếu bước này smoke test luôn đỏ. SHA đi theo đường: job build → tham số build → biến môi trường trong ảnh → <code>/health</code>. Sửa đủ <strong>ba chỗ</strong>:</p>
 <pre><code class="language-javascript">// src/server.mjs: thay dòng /health cũ
 if (url.pathname === '/health') return tra(200, { ok: true, version: process.env.APP_VERSION ?? 'dev' });</code></pre>
@@ -4306,7 +4289,7 @@ newest_ready_first
 
 <h3>9. Khoá của GitLab không thấy người SSH tay, và job bị huỷ không dừng máy chủ cho gọn</h3>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-k">resource_group</span><span class="lz-v">Chặn job với job trong cùng project. Không thấy người SSH tay, script ở máy nhà, project khác.</span></div>
+<div class="lz-layer"><span class="lz-k">resource_group</span><span class="lz-v">Chặn job với job trong cùng project. Không thấy người SSH tay, script chạy tay, project khác.</span></div>
 <div class="lz-layer"><span class="lz-k">khoá trên máy chủ</span><span class="lz-v">Chặn mọi đường đi qua cùng script deploy. Người đến sau nhận mã 75.</span></div>
 <div class="lz-layer"><span class="lz-k">kỷ luật đội</span><span class="lz-v">Không ai chạy docker compose up thẳng, bỏ qua script.</span></div>
 </div>
@@ -4507,9 +4490,6 @@ build-image:
 </tbody>
 </table>
 <p>Phía Jenkins đã học ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-4-2-credentials">bài 4.2</a>. Máy chủ và script <code>nhan-lenh</code> không đổi giữa ba nền: đó là phần đáng đầu tư.</p>
-
-<h3>cuongthai.com: có cần làm vậy không?</h3>
-<div class="note-ct"><p>Hiện cuongthai.com deploy bằng <code>deploy-nha.sh</code> chạy tay; ảnh build ở máy nhà, VPS kéo về và tráo; bí mật nằm trong tệp <code>.env</code> trên VPS; sau deploy có smoke test chặn route 404. Với một người làm, thế là đủ, và còn không phải giao khoá VPS cho một dịch vụ bên ngoài. Chuyển deploy vào CI đáng làm khi có người thứ hai cần deploy mà không nên có shell trên máy chủ, hoặc cần sổ ghi ai đưa bản nào lên lúc nào. Nếu chuyển, giữ khoá chống chạy chồng <em>trên VPS</em> để đường cũ và đường mới không đè nhau.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <p><code>.gitlab-ci.yml</code> và script deploy nằm trong repo, được review như code. Khoá chia theo môi trường và theo project, có người chịu trách nhiệm xoay (thay) định kỳ và khi có người rời đội. Production thường chạy trên runner riêng, và nhiều nơi bỏ hẳn SSH để dùng công cụ phát hành khác (sẽ học kỹ ở <a href="/courses/kubernetes">Kubernetes</a>, đang soạn). Bảo vệ nhánh và cô lập runner là chuyện của <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-4-bao-mat-gitlab">bài 8.4</a>. Intern hay được giao: "job deploy đỏ, xem vì sao", "thay <code>StrictHostKeyChecking=no</code> bằng khoá ghim", "thêm smoke test". Việc nên làm đầu tiên là đọc log và hỏi trước khi bấm chạy lại một job đụng production.</p>
@@ -5236,10 +5216,6 @@ dien-tap-phuc-hoi:
 </tbody>
 </table>
 <p>With Jenkins, remember the controller itself needs backups and drills too; this will be covered in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-1-sao-luu-nang-cap">lesson 10.1</a>.</p>
-
-<h3>cuongthai.com: how much of this is needed</h3>
-<p>cuongthai.com runs on one VPS with Docker Compose; GitHub Actions only lints and type-checks, deployment is a script run by hand, secrets sit in <code>.env</code> on the VPS. CI holds no production key, so the first three doors have almost nothing behind them: a dedicated production runner is unnecessary while one person deploys. The part most worth care is the last one: a regular PostgreSQL restore drill, because one VPS is a single point of failure. Build the whole lock set when more people can push code, or when a pipeline starts deploying on its own.</p>
-<p>A real event on 10/10/2026: running tests on a personal machine with the real R2 key left test junk in the production bucket (98 files cleaned up by hand). Same principle as this lesson: a non-production environment should not hold production keys.</p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -5971,10 +5947,6 @@ dien-tap-phuc-hoi:
 </table>
 <p>Với Jenkins, nhớ rằng bản thân controller cũng cần sao lưu và diễn tập; sẽ học kỹ ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-1-sao-luu-nang-cap">bài 10.1</a>.</p>
 
-<h3>cuongthai.com: cần tới mức nào</h3>
-<p>cuongthai.com chạy một VPS với Docker Compose; GitHub Actions chỉ lint và typecheck, deploy bằng script chạy tay, bí mật nằm trong <code>.env</code> trên VPS. CI không cầm khoá production, nên ba cửa đầu gần như không có gì để mở: không cần runner production riêng khi chỉ một người deploy. Phần đáng chăm nhất lại là phần cuối: diễn tập phục hồi PostgreSQL định kỳ, vì một VPS là một điểm hỏng duy nhất. Khi nào đáng dựng cả bộ khoá: có thêm người được đẩy mã, hoặc pipeline bắt đầu tự deploy.</p>
-<p>Chuyện thật ngày 10/10/2026: chạy test ở máy cá nhân với khoá R2 thật làm rác test nằm trên bucket production (phải dọn tay 98 tệp). Cùng một nguyên tắc với bài: môi trường không phải production thì đừng cầm khoá production.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li><code>main</code> và nhánh phát hành được bảo vệ, không ai đẩy thẳng; <code>.gitlab-ci.yml</code> đổi qua merge request có người đọc.</li>
@@ -6428,7 +6400,7 @@ variables:
 <tbody>
 <tr><td>Quick trial of a simple web app, a Kubernetes cluster already exists</td><td>Fine, to see what it produces</td></tr>
 <tr><td>A customer project that must explain every step and gets audited</td><td>No. Write an explicit pipeline, borrow single template jobs if useful</td></tr>
-<tr><td>Docker Compose deployment on one VPS (like cuongthai.com)</td><td>No. Its deploy part targets Kubernetes</td></tr>
+<tr><td>Docker Compose deployment on one VPS</td><td>No. Its deploy part targets Kubernetes</td></tr>
 <tr><td>Monorepo, several services, special deploy order (migrations first)</td><td>No. You will spend your time fighting the template's assumptions</td></tr>
 </tbody>
 </table>
@@ -6893,15 +6865,6 @@ ben-dung.gitlab-ci.yml: stages, test-web</div>
 </tbody>
 </table>
 
-<h3>cuongthai.com: which of these does it need?</h3>
-<p>cuongthai.com runs Docker Compose on one VPS, GitHub Actions only lints and type-checks, and deployment is a script run by hand. Item by item:</p>
-<ul>
-<li><strong>Secret scanning and SAST:</strong> the most worthwhile addition, because one leaked R2 key or database password costs far more than adding one job. On its current GitHub setup that means GitHub-side tools, not GitLab templates.</li>
-<li><strong>Auto DevOps and the Kubernetes agent:</strong> not needed. There is no cluster. Building a cluster just to use the agent is backwards.</li>
-<li><strong>Package registry:</strong> worth it only once two or more projects share a library.</li>
-<li><strong>Pages:</strong> nginx already serves static files. Pages makes sense if you want documentation that lives independently of the VPS, so the runbook stays readable when the VPS is down.</li>
-</ul>
-
 <h3>How companies do it</h3>
 <ul>
 <li>Scanning templates are usually placed by a platform team in a shared CI file; projects <code>include</code> it, together with the blocking rule and an exception process. Remember that <code>include</code> enforces nothing (section 3).</li>
@@ -7356,7 +7319,7 @@ variables:
 <tbody>
 <tr><td>Thử nhanh một ứng dụng web đơn giản, đã có cụm Kubernetes</td><td>Được, để xem nó sinh ra gì</td></tr>
 <tr><td>Dự án khách hàng cần biết từng bước, có kiểm toán</td><td>Không. Viết pipeline tường minh, mượn từng job template nếu cần</td></tr>
-<tr><td>Deploy bằng Docker Compose lên một VPS (như cuongthai.com)</td><td>Không. Phần deploy của nó nhắm Kubernetes</td></tr>
+<tr><td>Deploy bằng Docker Compose lên một VPS</td><td>Không. Phần deploy của nó nhắm Kubernetes</td></tr>
 <tr><td>Monorepo, nhiều dịch vụ, thứ tự deploy đặc biệt (chạy migration trước)</td><td>Không. Bạn sẽ mất thời gian chống lại giả định của template</td></tr>
 </tbody>
 </table>
@@ -7819,15 +7782,6 @@ ben-dung.gitlab-ci.yml: stages, test-web</div>
 <tr><td>Trang tĩnh</td><td>GitLab Pages</td><td>GitHub Pages</td><td>Không có sẵn</td></tr>
 </tbody>
 </table>
-
-<h3>cuongthai.com: cần thứ nào?</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS, GitHub Actions chỉ lint và typecheck, deploy bằng script chạy tay. Đối chiếu từng món:</p>
-<ul>
-<li><strong>Quét bí mật và SAST:</strong> đáng thêm nhất, vì một lần lộ khoá R2 hay mật khẩu CSDL đắt hơn nhiều so với công thêm một job. Trên GitHub hiện tại thì dùng công cụ của GitHub, không phải template GitLab.</li>
-<li><strong>Auto DevOps và agent Kubernetes:</strong> chưa cần. Không có cụm. Dựng cụm chỉ để dùng agent là ngược đời.</li>
-<li><strong>Package registry:</strong> chỉ đáng khi có từ hai dự án trở lên dùng chung một thư viện.</li>
-<li><strong>Pages:</strong> web đã có nginx phục vụ tệp tĩnh. Pages hợp khi muốn tài liệu sống độc lập với VPS, để VPS hỏng thì vẫn đọc được runbook.</li>
-</ul>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -8506,9 +8460,9 @@ node cham.mjs ban-cua-toi.gitlab-ci.yml ci-cua-toi</code></pre>
 == build-image với ảnh bật lên không khoẻ: job XANH
   số lần docker push: 1
   mật khẩu nằm trên dòng lệnh: CÓ</div>
-<p>All three runs are green while: the release missing a route is live on the "VPS", an unhealthy image was pushed, and the password sat on the command line. This is not imaginary. On 18/08/2026 cuongthai.com built its backend image with the wrong Dockerfile: build green, push green, swap green, then the backend restarted forever and the API returned 502 for about seven minutes. On 02/07/2026 production ran a half-built release missing a route, which is why a smoke test that rejects 404 exists.</p>
+<p>A green job can miss a broken release. Compare the reported SHA with the intended one and check the changed route.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — adding <code>|| true</code> or <code>allow_failure: true</code> to "get the pipeline through".</strong> The inherited files do it twice: on the <code>ssh</code> command and on the security gate. From then on green carries no information: a rejected ssh, a release that does not exist or a missing scan report are all green. Avoid it: search every merge request that touches CI for <code>|| true</code>, <code>|| echo</code>, <code>allow_failure</code>, and ask "which failure is this line hiding?".</p></div>
-
+<p>A green job can miss a broken release. Compare the reported SHA with the intended one and check the changed route.</p>
 <h3>Grading the inherited files</h3>
 <p><code>node cham.mjs ban-giao.gitlab-ci.yml ci</code>:</p>
 <div class="out">MÔ PHỎNG (không phải GitLab thật) — quy tắc theo docs.gitlab.com/ci/yaml
@@ -8556,7 +8510,7 @@ CHƯA 10. 8.2 review app có đường tắt và không cầm khoá production
 
 <h3>What if…?</h3>
 <ul>
-<li><strong>What if you roll back after a migration (a database structure change) already ran?</strong> The old image may not read the new schema. Rolling back an image does not roll back data; migrations must be backward compatible. The opposite direction has also happened, with no rollback involved: on 03/07/2026 cuongthai.com returned 500 errors because the schema lagged behind the <em>new</em> image, caused by two deploy workflows racing. Code and schema out of step in either direction causes errors.</li>
+<li><strong>What if you roll back after a migration (a database structure change) already ran?</strong> The old image may not read the new schema. Rolling back an image does not roll back data; migrations must be backward compatible. Code and schema out of step in either direction causes errors.</li>
 <li><strong>What if this is the very first deploy?</strong> There is no previous release (<code>previous=none</code> in the lesson 8.3 script). The script must not try to deploy the word "none".</li>
 <li><strong>What if the job is cancelled halfway?</strong> The swap on the server must not depend on the SSH connection (lesson 8.3).</li>
 <li><strong>What if someone SSHes in and deploys by hand at the same time?</strong> <code>resource_group</code> cannot see them. The lock must live on the VPS.</li>
@@ -8583,9 +8537,6 @@ git commit -m "ci: harden release pipeline"
 git push -u origin lab8        # then open a merge request from lab8 into main</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no GitLab Runner or VPS and may not use Docker) — on your machine you should see:</strong> the merge request has a single pipeline with test, scan, gate and review, and no <code>build-image</code> or <code>deploy-production</code>. After merging into <code>main</code>: an image tagged with the SHA appears in the Container Registry, and the pipeline stops in the <em>blocked</em> state waiting for a click; after clicking, Operate → Environments shows the commit now in production. <strong>Done when:</strong> <code>/health</code> on the practice VPS returns the merged SHA, and you have tried a release missing a route and seen a red job while the app still runs the old version.</p></div>
 <div class="callout danger"><p>After the bad release drill, <code>main</code> still contains the broken code even though production went back. You must <code>git revert</code> that commit. You are done only when the pipeline is green again.</p></div>
-
-<h3>cuongthai.com: does it need all ten gates?</h3>
-<p>cuongthai.com currently builds images on a home machine, pushes them to a registry, the VPS pulls and swaps them with <code>deploy-nha.sh</code>, secrets live in <code>.env</code> on the VPS, and a smoke test rejects 404 after deploy. For one person that is enough. Worth taking even without GitLab: start the image before pushing it, and deploy one fixed SHA. On 23/09/2026 the deploy script pushed <code>HEAD</code> <em>as of the push</em> instead of the deployed commit, so 26 undeployed commits reached GitHub. Moving deployment into CI pays off when a second person must release without having a shell on the server.</p>
 
 <h3>How companies do it</h3>
 <p>On outsourcing projects an intern usually never holds the production key. Your typical tasks are "the pipeline is red, take a look" or "add a scan stage". <code>.gitlab-ci.yml</code> is reviewed like code; shared parts live in versioned templates; the operations team owns the production runner; production deploys need approval following the customer's process. When you change CI, write in the merge request description what you broke on purpose to prove the new gate stops it.</p>
@@ -9448,9 +9399,9 @@ node cham.mjs ban-cua-toi.gitlab-ci.yml ci-cua-toi</code></pre>
 == build-image với ảnh bật lên không khoẻ: job XANH
   số lần docker push: 1
   mật khẩu nằm trên dòng lệnh: CÓ</div>
-<p>Cả ba lần chạy đều XANH trong khi: bản mất route đã nằm trên "VPS", một ảnh bật không khoẻ vẫn được đẩy, và mật khẩu nằm trên dòng lệnh. Đây không phải chuyện tưởng tượng. cuongthai.com ngày 18/08/2026 dựng ảnh backend bằng nhầm Dockerfile: build xanh, đẩy xanh, tráo xanh, rồi backend khởi động lại vô tận và API trả 502 khoảng bảy phút. Ngày 02/07/2026 production chạy một bản dựng dở thiếu route, và từ đó có smoke test chặn 404.</p>
+<p>Job xanh có thể bỏ sót bản lỗi. Đối chiếu SHA được báo với SHA dự kiến và gọi tuyến vừa sửa.</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — thêm <code>|| true</code> hoặc <code>allow_failure: true</code> để "cho pipeline qua".</strong> Bản bàn giao làm việc đó ở hai chỗ: lệnh <code>ssh</code> và cổng bảo mật. Từ lúc đó job xanh không còn mang thông tin gì: ssh bị từ chối, bản không tồn tại hay thiếu báo cáo quét đều xanh. Cách tránh: tìm <code>|| true</code>, <code>|| echo</code>, <code>allow_failure</code> trong mọi merge request sửa CI, và hỏi "dòng này đang giấu lỗi nào?".</p></div>
-
+<p>Job xanh có thể bỏ sót bản lỗi. Đối chiếu SHA được báo với SHA dự kiến và gọi tuyến vừa sửa.</p>
 <h3>Chấm điểm bản bàn giao</h3>
 <p><code>node cham.mjs ban-giao.gitlab-ci.yml ci</code>:</p>
 <div class="out">MÔ PHỎNG (không phải GitLab thật) — quy tắc theo docs.gitlab.com/ci/yaml
@@ -9498,7 +9449,7 @@ CHƯA 10. 8.2 review app có đường tắt và không cầm khoá production
 
 <h3>Nếu… thì sao?</h3>
 <ul>
-<li><strong>Nếu lùi bản mà migration (thay đổi cấu trúc CSDL) đã chạy?</strong> Ảnh cũ có thể không đọc được schema mới. Lùi ảnh không lùi dữ liệu; migration phải tương thích ngược. Chiều ngược lại cũng đã xảy ra, không phải do quay lui: ngày 03/07/2026 cuongthai.com trả lỗi 500 vì schema đi sau ảnh <em>mới</em>, do hai quy trình deploy đua nhau. Mã và schema lệch nhau theo hướng nào cũng gây lỗi.</li>
+<li><strong>Nếu lùi bản mà migration (thay đổi cấu trúc CSDL) đã chạy?</strong> Ảnh cũ có thể không đọc được schema mới. Lùi ảnh không lùi dữ liệu; migration phải tương thích ngược. Mã và schema lệch nhau theo hướng nào cũng gây lỗi.</li>
 <li><strong>Nếu đây là lần deploy đầu tiên?</strong> Không có bản trước (<code>previous=none</code> ở script của bài 8.3). Script không được cố deploy chữ "none".</li>
 <li><strong>Nếu job bị huỷ giữa chừng?</strong> Đoạn tráo trên máy chủ không được phụ thuộc kết nối SSH (bài 8.3).</li>
 <li><strong>Nếu ai đó SSH vào VPS deploy tay cùng lúc?</strong> <code>resource_group</code> không thấy họ. Khoá phải nằm trên VPS.</li>
@@ -9525,9 +9476,6 @@ git commit -m "ci: harden release pipeline"
 git push -u origin lab8        # rồi mở merge request từ lab8 vào main</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có GitLab Runner, VPS hay quyền dùng Docker) — trên máy bạn, cần thấy:</strong> merge request chỉ có một pipeline, gồm test, quét, cổng và review, không có <code>build-image</code> hay <code>deploy-production</code>. Sau khi gộp vào <code>main</code>: ảnh tag SHA xuất hiện trong Container Registry, pipeline dừng ở trạng thái <em>blocked</em> chờ bấm; bấm xong, Operate → Environments cho thấy commit đang ở production. <strong>Đạt khi:</strong> <code>/health</code> trên VPS tập trả đúng SHA vừa gộp, và bạn đã thử một bản mất route để thấy job đỏ còn app vẫn chạy bản cũ.</p></div>
 <div class="callout danger"><p>Sau bài thử bản hỏng, <code>main</code> vẫn chứa mã hỏng dù production đã quay về. Phải <code>git revert</code> commit đó. Pipeline xanh trở lại mới là xong.</p></div>
-
-<h3>cuongthai.com: có cần cả mười cửa không?</h3>
-<p>cuongthai.com hiện build ảnh ở máy nhà, đẩy lên registry, VPS kéo về và tráo bằng <code>deploy-nha.sh</code>, bí mật nằm trong <code>.env</code> trên VPS, sau deploy có smoke test chặn 404. Với một người làm, như vậy là đủ. Những cửa đáng lấy về ngay cả khi không dùng GitLab: bật thử ảnh trước khi đẩy, và deploy đúng một SHA đã chốt. Ngày 23/09/2026 script deploy từng đẩy <code>HEAD</code> <em>lúc đẩy</em> thay vì commit đã deploy, làm 26 commit chưa deploy lọt lên GitHub. Chuyển hẳn việc deploy vào CI đáng làm khi có người thứ hai cần phát hành mà không nên có shell trên máy chủ.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <p>Ở dự án outsourcing, intern thường không được cầm khoá production. Việc bạn hay nhận là "pipeline đỏ, xem giúp" hoặc "thêm stage quét". <code>.gitlab-ci.yml</code> được review như mã; phần chung nằm trong template có phiên bản; runner production do đội vận hành giữ; deploy production cần người duyệt theo quy trình của khách. Khi sửa CI, hãy ghi vào mô tả merge request bạn đã làm hỏng cái gì để chứng minh cửa mới chặn được.</p>
@@ -9864,7 +9812,6 @@ shellcheck gia/docker: sạch</div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "GitLab takes care of it for me".</strong> This is the idea most likely to cost points here. Writing <code>environment</code> does not deploy anything. A cleanup policy does not know what your server runs. <code>resource_group</code> does not choose the newest commit. Including a scan template does not decide that a merge must stop. For each line of configuration, say what it does and what is still your job.</p></div>
 <p>Questions an interviewer may ask an intern: "how do you keep an SSH key in GitLab CI?", "how do you make production manual?", "you have a nightly backup, what is still missing?". Answer aloud in two parts: what happens, then why. In your first week on a project you may be asked to find out why a deploy job is red, or to add a scan stage. Read the log first, ask before rerunning anything that touches production, and never remove a protection to turn a job green.</p>
-<p>cuongthai.com does not release through GitLab CI: images are built on a home machine, the VPS (a rented virtual server) only pulls and swaps them, a script started by hand does the deploy, and a smoke test follows. For one person and one server that is still enough, and for deploying, no key has to be handed to CI. These mechanisms start to pay off when a second person must release, when you need a record of who shipped what, or when a client requires approval.</p>
 <a class="link-card" href="https://docs.gitlab.com/ci/environments/" target="_blank" rel="noopener">
   <span class="lc-ico">🚦</span>
   <span class="lc-body"><span class="lc-title">GitLab — Environments</span><span class="lc-sub">After the quiz, reread deployments, manual approval and rollback.</span></span>
@@ -9906,7 +9853,6 @@ shellcheck gia/docker: sạch</div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "GitLab lo hộ mình rồi".</strong> Đây là ý dễ làm mất điểm nhất ở bài này. Viết <code>environment</code> không deploy gì cả. Cleanup policy không biết máy chủ đang chạy gì. <code>resource_group</code> không chọn commit mới nhất. Include (kéo vào) template quét không tự quyết là phải chặn gộp mã. Với mỗi dòng cấu hình, hãy nói nó làm gì và phần nào vẫn là việc của bạn.</p></div>
 <p>Câu người phỏng vấn có thể hỏi intern: "bạn cất khoá SSH trong GitLab CI thế nào?", "làm sao để production phải bấm tay?", "đã có sao lưu hằng đêm, còn thiếu gì?". Hãy tập trả lời thành tiếng trong hai ý: chuyện gì xảy ra, rồi vì sao. Tuần đầu ở dự án, bạn có thể được giao tìm xem vì sao job deploy đỏ, hoặc thêm một stage (chặng) quét. Đọc log trước, hỏi trước khi chạy lại bất cứ thứ gì đụng tới production, và đừng bao giờ gỡ một lớp bảo vệ chỉ để job ra xanh.</p>
-<p>cuongthai.com không phát hành qua GitLab CI: ảnh được dựng ở máy nhà, VPS (máy chủ ảo thuê) chỉ kéo về và tráo, deploy bằng một script bấm tay, sau đó có smoke test. Với một người và một máy chủ, thế vẫn đủ, và việc deploy không cần đưa khoá cho CI. Các cơ chế này đáng công khi có người thứ hai cần phát hành, khi cần sổ ghi ai đưa bản nào lên, hoặc khi khách hàng bắt phải có người duyệt.</p>
 <a class="link-card" href="https://docs.gitlab.com/ci/environments/" target="_blank" rel="noopener">
   <span class="lc-ico">🚦</span>
   <span class="lc-body"><span class="lc-title">GitLab — Environments</span><span class="lc-sub">Làm xong thì đọc lại phần deployment, duyệt tay và rollback.</span></span>

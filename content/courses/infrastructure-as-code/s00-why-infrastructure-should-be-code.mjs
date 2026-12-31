@@ -19,7 +19,7 @@ export default {
 <span class="eyebrow">Section 0 · Start here (1/2)</span>
 <h2>Infrastructure as Code turns your memory of a server into text that anyone can read, review and run again</h2>
 <p class="lead">You may have built a VPS yourself: installed Docker, edited nginx, typed a string of commands over SSH. If that machine disappeared tomorrow, could you rebuild it exactly? This lesson answers what Infrastructure as Code is, where it came from, which outages show why it matters, and what you will be able to do after this course.</p>
-<p>The first word to understand is <strong>infrastructure</strong>: everything under your application code that lets it run. Examples: servers, DNS records (the phone book that turns a domain name into an IP address), firewalls, image storage, databases, installed packages. For cuongthai.com that means Cloudflare, one VPS (a rented virtual server), nginx, Docker Compose, PostgreSQL, Redis and Cloudflare R2 (Cloudflare's file storage).</p>
+<p>The first word to understand is <strong>infrastructure</strong>: everything under your application code that lets it run. Examples: servers, DNS records (the phone book that turns a domain name into an IP address), firewalls, image storage, databases, installed packages.</p>
 
 <h3>A written recipe instead of the chef's memory</h3>
 <p>Picture a noodle shop that wants a second branch. The head chef keeps everything in their head. On the chef's day off, someone else cooks "the way they remember it", and the broth tastes different. A shop that wants a chain has to <em>write the recipe down</em>: which ingredients, how much, in which order. The paper can be copied, reviewed and corrected, and you can see who changed it.</p>
@@ -53,7 +53,7 @@ export default {
 <tr><td>A second environment</td><td>Built again from scratch, easy to drift</td><td>Same code, different variables</td></tr>
 </tbody>
 </table>
-<p>Honestly, the VPS running cuongthai.com is a "pet". Docker images are built on a home machine, the VPS only pulls and swaps them, GitHub Actions does not build or deploy (it runs lint, typecheck and a scheduled disk clean-up job), deployment is the <code>deploy-nha.sh</code> script, and secrets live in a <code>.env</code> file under <code>/opt</code>. The application side is fairly automated. <em>The machine and the things around it</em> still live partly in the operator's head. A machine holding a database cannot be thrown away like cattle: the data must be backed up and restorable first.</p>
+<p>A server becomes a pet when a team can rebuild the application but no one can reproduce the host settings. Imagine replacing the host tomorrow. Which changes exist only on its disk?</p>
 
 <h3>History: thirty years from scripts to declared infrastructure</h3>
 <p>Administrators used to log in to each machine and type commands, or write private scripts. The more machines, the more they differed. The tools below appeared one after another to fix that.</p>
@@ -87,16 +87,16 @@ export default {
 </div>
 <p><strong>What if it were your Terraform?</strong> You would have two layers that typing by hand lacks: a plan that prints how many resources are about to be destroyed, and <code>validation</code> rules that can reject nonsense values. Both only work if someone reads the plan and someone wrote the rule. You will see exactly this in the hands-on part.</p>
 
-<h3>Three real stories from cuongthai.com itself</h3>
+<h3>Three hypothetical failures in a small web app</h3>
 <table>
 <thead><tr><th>What happened</th><th>Why</th><th>What IaC helps</th><th>What IaC does NOT help</th></tr></thead>
 <tbody>
-<tr><td><code>deploy-nha.sh</code> never deployed nginx changes</td><td>The config file was bind-mounted (attached from the host disk into the container), so it sat outside the Docker image</td><td>Every config file has to be declared; a missing one shows up in review</td><td>A file nobody declared is still invisible to the tool</td></tr>
-<tr><td>An SSH setting was written but had no effect: the drop-in file <code>70-…</code> lost to <code>50-cloud-init</code></td><td><code>sshd</code> keeps the <em>first</em> value it reads, and <code>50-</code> is read before <code>70-</code></td><td>A playbook uses the right file name and re-checks after writing</td><td>"File written" does not mean "in effect"; verify with <code>sshd -T</code></td></tr>
-<tr><td>The VPS disk filled up with build cache</td><td>Builds leave data that piles up</td><td>The clean-up schedule is declared, so a rebuilt machine does not forget it</td><td>IaC does not watch disk usage; that is monitoring</td></tr>
+<tr><td>The new image ships but nginx still serves the old rules</td><td>The config file was bind-mounted (attached from the host disk into the container), so it sat outside the Docker image</td><td>Every config file has to be declared; a missing one shows up in review</td><td>A file nobody declared is still invisible to the tool</td></tr>
+<tr><td>A new SSH setting has no effect</td><td>An earlier file already sets that option. sshd uses the first value it reads.</td><td>A playbook uses the right file name and re-checks after writing</td><td>"File written" does not mean "in effect"; verify with <code>sshd -T</code></td></tr>
+<tr><td>The database cannot write to a full disk</td><td>Builds leave data that piles up</td><td>The clean-up schedule is declared, so a rebuilt machine does not forget it</td><td>IaC does not watch disk usage; that is monitoring</td></tr>
 </tbody>
 </table>
-<p>One more story is worth remembering. On 3 July 2026, two deploy processes both started on a push to <code>main</code> and raced each other, and the feed returned error 500 because the database schema lagged behind the new image. The fix was a single deploy path with a fixed order. Terraform faces the same danger when two people apply at once, and handles it with <strong>state locking</strong> — the "work in progress, do not enter" sign taught in Chapter 4.</p>
+<p>Suppose two releases run together. A new route starts querying a column before the migration adds it. The first requests fail. Serialize deployments and check schema compatibility before routing traffic.</p>
 <p>The story of bind mounts and inodes (an inode is a file's ID number inside the file system) is covered in <a href="/courses/deploy-vps/learn?lessonSlug=deploy-13-1-compose-tren-vps">Deploy VPS 13.1 — Compose on a VPS</a>. This course handles it with Ansible in lesson <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-8-4-compose">8.4</a>.</p>
 <div class="callout danger"><p><strong>The attacker's view:</strong> an IaC repository is a map of your whole house. Whoever reads it knows which machines you have and which ports are open. Whoever reads the state file may see secrets too, because Terraform stores sensitive values in plain text in state, even when marked <code>sensitive</code>. Whoever can <em>change</em> the repository, with an automatic apply path, can change your infrastructure. Defence: private repository, every change through a reviewed pull request, narrowly scoped tokens, state kept where few can read it, never commit <code>terraform.tfstate</code>.</p></div>
 <p>IaC also does not replace backups. In the GitLab.com incident of 31 January 2017, data on the primary database server was removed by mistake, several backup mechanisms did not work as expected, and some changes were lost for good. Code can rebuild <em>the machine</em>, not <em>the data</em>. A backup is trustworthy only once you have rehearsed the restore.</p>
@@ -388,7 +388,7 @@ resource "cloudflare_dns_record" "labflow" {
 <pre><code class="language-bash">export CLOUDFLARE_API_TOKEN=...   <span class="tok-comment"># a token that can only edit DNS of one test zone</span>
 terraform init
 terraform plan -var zone_id=YOUR_ZONE_ID -var vps_ip=203.0.113.10</code></pre>
-<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no downloaded provider and no Cloudflare account for lessons) — on your machine you should see:</strong> <code>init</code> downloads the provider and writes <code>.terraform.lock.hcl</code>; <code>plan</code> intends to create one <code>cloudflare_dns_record</code>. Done when the plan reports exactly one resource to add. Use a test zone, change <code>labflow.example.com</code> to a name inside it, and do not apply until you are sure. In this lesson the file was only checked with <code>terraform fmt -check</code> (formatting).</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no downloaded provider and no Cloudflare account for lessons) — on your machine you should see:</strong> <code>init</code> downloads the provider and writes <code>.terraform.lock.hcl</code>; <code>plan</code> intends to create one <code>cloudflare_dns_record</code>. Done when the plan reports exactly one resource to add. Use a test zone, change <code>LabFlow.com</code> to a name inside it, and do not apply until you are sure. In this lesson the file was only checked with <code>terraform fmt -check</code> (formatting).</p></div>
 
 <h3>Terraform, Ansible, Packer and the neighbouring courses</h3>
 <table>
@@ -477,7 +477,7 @@ another operation after the plan was created.
 <p><strong>An intern's first week</strong> on an outsourcing project is usually not writing from scratch. You inherit Terraform or Ansible written by others. First: read the README, find which folder maps to which environment, ask where state lives, request <em>read-only</em> access, run a plan in dev and read it. A good question for your mentor: "Which commands may I run, and in which environment?" Do not apply anything without permission.</p>
 
 <h3>When one VPS plus a script is enough</h3>
-<p>For cuongthai.com (one VPS, Compose, a script), application deployment is already handled by <code>deploy-nha.sh</code>, a smoke test blocks 404 routes, and a scheduled job cleans the disk. Adding Terraform and Ansible is worth it only when they answer a question the script cannot.</p>
+<p>A small team can keep the release script and start by declaring the DNS record that the application depends on.</p>
 <table>
 <thead><tr><th>Situation</th><th>Is a script enough?</th></tr></thead>
 <tbody>
@@ -704,7 +704,7 @@ Common mistake: "forbid all manual changes" with no emergency procedure.</p>
 <span class="eyebrow">Mục 0 · Bắt đầu tại đây (1/2)</span>
 <h2>Infrastructure as Code biến trí nhớ về server thành tệp chữ mà ai cũng đọc, soát và chạy lại được</h2>
 <p class="lead">Bạn đã từng tự dựng một VPS: cài Docker, sửa nginx, gõ một loạt lệnh qua SSH. Nếu ngày mai máy đó mất, bạn có dựng lại đúng y như cũ không? Bài này trả lời: Infrastructure as Code là gì, từ đâu ra, những sự cố nào cho thấy vì sao cần nó, và bạn sẽ làm được gì sau khoá này.</p>
-<p>Từ đầu tiên cần hiểu là <strong>hạ tầng</strong> (infrastructure): mọi thứ nằm dưới mã ứng dụng để nó chạy được. Ví dụ: máy chủ, bản ghi DNS (sổ danh bạ đổi tên miền thành địa chỉ IP), tường lửa, nơi lưu ảnh, cơ sở dữ liệu, các gói đã cài trên máy. Với cuongthai.com, đó là Cloudflare, một VPS (máy chủ ảo thuê riêng), nginx, Docker Compose, PostgreSQL, Redis và Cloudflare R2 (kho tệp của Cloudflare).</p>
+<p>Từ đầu tiên cần hiểu là <strong>hạ tầng</strong> (infrastructure): mọi thứ nằm dưới mã ứng dụng để nó chạy được. Ví dụ: máy chủ, bản ghi DNS (sổ danh bạ đổi tên miền thành địa chỉ IP), tường lửa, nơi lưu ảnh, cơ sở dữ liệu, các gói đã cài trên máy.</p>
 
 <h3>Công thức nấu ăn thay cho trí nhớ của đầu bếp</h3>
 <p>Hình dung một quán phở muốn mở chi nhánh thứ hai. Bếp trưởng thuộc lòng mọi thứ trong đầu. Hôm bếp trưởng nghỉ, người khác nấu "theo như từng thấy", và nồi nước dùng ra một vị khác. Quán nào muốn mở chuỗi thì phải <em>viết công thức ra giấy</em>: nguyên liệu gì, bao nhiêu, theo thứ tự nào. Tờ giấy đó chép được, soát được, sửa được, và biết ai sửa.</p>
@@ -738,7 +738,7 @@ Common mistake: "forbid all manual changes" with no emergency procedure.</p>
 <tr><td>Môi trường thứ hai</td><td>Dựng lại từ đầu, dễ lệch</td><td>Cùng mã, khác biến</td></tr>
 </tbody>
 </table>
-<p>Nói thật về cuongthai.com: VPS đang chạy web là một con "thú cưng". Ảnh Docker được build ở máy nhà, VPS chỉ kéo về và tráo, GitHub Actions không build hay deploy (nó chạy lint, typecheck và job dọn đĩa theo lịch), deploy bằng script <code>deploy-nha.sh</code>, bí mật nằm trong tệp <code>.env</code> dưới <code>/opt</code>. Phần ứng dụng đã khá tự động. Phần <em>cái máy và các thứ quanh nó</em> thì vẫn nằm một phần trong đầu người vận hành. Máy có cơ sở dữ liệu không thể vứt đi như bò: dữ liệu phải sao lưu và phục hồi được trước đã.</p>
+<p>Máy chủ thành “thú cưng” khi nhóm dựng lại được ứng dụng nhưng không ai lặp lại được cấu hình máy. Giả sử ngày mai phải thay máy, những thay đổi nào chỉ còn trên đĩa?</p>
 
 <h3>Lịch sử: ba mươi năm đi từ script tới "hạ tầng khai báo"</h3>
 <p>Trước đây quản trị viên đăng nhập từng máy và gõ lệnh, hoặc viết script riêng. Máy càng nhiều thì càng lệch. Các công cụ dưới đây ra đời lần lượt để chữa chuyện đó.</p>
@@ -772,16 +772,16 @@ Common mistake: "forbid all manual changes" with no emergency procedure.</p>
 </div>
 <p><strong>Nếu đó là Terraform của bạn thì sao?</strong> Bạn có hai lớp đỡ mà gõ tay không có: bản plan in ra số tài nguyên sắp bị xoá trước khi làm, và quy tắc <code>validation</code> có thể từ chối giá trị vô lý. Nhưng cả hai chỉ có tác dụng khi người ta đọc plan và đã viết quy tắc. Bạn sẽ thấy đúng điều này ở phần chạy thật.</p>
 
-<h3>Ba chuyện thật của chính cuongthai.com</h3>
+<h3>Ba tình huống giả định ở một web nhỏ</h3>
 <table>
 <thead><tr><th>Chuyện đã gặp</th><th>Vì sao</th><th>IaC giúp gì</th><th>IaC KHÔNG giúp gì</th></tr></thead>
 <tbody>
-<tr><td><code>deploy-nha.sh</code> chưa bao giờ deploy thay đổi nginx</td><td>Tệp cấu hình được bind-mount (gắn thẳng từ đĩa máy vào container) nên nằm ngoài ảnh Docker</td><td>Mọi tệp cấu hình đều phải được khai báo; sót là thấy khi review</td><td>Tệp không ai khai báo thì công cụ vẫn không biết</td></tr>
-<tr><td>Cấu hình SSH đã ghi mà không có hiệu lực: tệp phụ tên <code>70-…</code> thua tệp <code>50-cloud-init</code></td><td><code>sshd</code> lấy giá trị đọc được <em>đầu tiên</em>, mà tệp <code>50-</code> được đọc trước <code>70-</code></td><td>Playbook đặt đúng tên tệp và kiểm lại kết quả sau khi ghi</td><td>"Đã ghi tệp" không đồng nghĩa "đã có hiệu lực"; phải kiểm bằng <code>sshd -T</code></td></tr>
-<tr><td>Đĩa VPS đầy vì cache build</td><td>Việc build để lại dữ liệu tích dần</td><td>Lịch dọn đĩa được khai báo, dựng lại máy không quên nó</td><td>IaC không tự theo dõi dung lượng; đó là việc giám sát</td></tr>
+<tr><td>Đã thay ảnh nhưng nginx vẫn dùng luật cũ</td><td>Tệp cấu hình được bind-mount (gắn thẳng từ đĩa máy vào container) nên nằm ngoài ảnh Docker</td><td>Mọi tệp cấu hình đều phải được khai báo; sót là thấy khi review</td><td>Tệp không ai khai báo thì công cụ vẫn không biết</td></tr>
+<tr><td>Đã sửa cấu hình SSH nhưng giá trị vẫn như cũ</td><td>Tệp đọc trước đã đặt tuỳ chọn đó. sshd lấy giá trị đầu tiên đọc được.</td><td>Playbook đặt đúng tên tệp và kiểm lại kết quả sau khi ghi</td><td>"Đã ghi tệp" không đồng nghĩa "đã có hiệu lực"; phải kiểm bằng <code>sshd -T</code></td></tr>
+<tr><td>Cơ sở dữ liệu không ghi được vì đầy đĩa</td><td>Việc build để lại dữ liệu tích dần</td><td>Lịch dọn đĩa được khai báo, dựng lại máy không quên nó</td><td>IaC không tự theo dõi dung lượng; đó là việc giám sát</td></tr>
 </tbody>
 </table>
-<p>Còn một chuyện nữa đáng nhớ. Ngày 03/07/2026, hai quy trình deploy cùng tự chạy khi push lên <code>main</code> và đua nhau, feed trả lỗi 500 vì cấu trúc cơ sở dữ liệu đi sau ảnh mới. Cách sửa là chỉ còn một đường deploy với trình tự cố định. Terraform gặp đúng nguy cơ này khi hai người apply cùng lúc, và chữa bằng <strong>khoá state</strong> (state lock) — tấm biển "đang sửa, đừng vào" mà Chương 4 sẽ dạy.</p>
+<p>Giả sử hai lượt phát hành chạy cùng lúc. Tuyến mới truy vấn một cột trước khi migration tạo cột ấy. Những yêu cầu đầu tiên thất bại. Hãy tuần tự hoá các lượt triển khai và kiểm tra tương thích lược đồ trước khi chuyển lưu lượng.</p>
 <p>Chuyện tệp bind-mount và inode (số hiệu của tệp trong hệ tệp) đã có ở <a href="/courses/deploy-vps/learn?lessonSlug=deploy-13-1-compose-tren-vps">Deploy VPS 13.1 — Compose trên VPS</a>. Khoá này xử lý nó bằng Ansible ở bài <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-8-4-compose">8.4</a>.</p>
 <div class="callout danger"><p><strong>Góc kẻ xấu:</strong> repo IaC là bản đồ toàn bộ nhà bạn. Ai đọc được nó biết bạn có máy nào, cổng nào mở. Ai đọc được tệp state có thể thấy cả bí mật, vì Terraform lưu giá trị nhạy cảm dạng rõ trong state, kể cả khi đã đánh dấu <code>sensitive</code>. Ai <em>sửa</em> được repo và có đường apply tự động thì sửa được hạ tầng. Cách phòng: repo riêng tư, mọi thay đổi qua pull request có người duyệt, token phạm vi hẹp, state để nơi ít người đọc được, không bao giờ commit <code>terraform.tfstate</code>.</p></div>
 <p>Ngoài ra, IaC không thay cho sao lưu. Trong sự cố 31/01/2017 của GitLab.com, dữ liệu trên máy cơ sở dữ liệu chính bị xoá nhầm, và nhiều cơ chế sao lưu không chạy được như tưởng; một phần thay đổi mất vĩnh viễn. Mã dựng lại được <em>cái máy</em>, không dựng lại được <em>dữ liệu</em>. Bản sao lưu chỉ đáng tin khi đã diễn tập phục hồi.</p>
@@ -1073,7 +1073,7 @@ resource "cloudflare_dns_record" "labflow" {
 <pre><code class="language-bash">export CLOUDFLARE_API_TOKEN=...   <span class="tok-comment"># token chỉ có quyền sửa DNS của một zone thử</span>
 terraform init
 terraform plan -var zone_id=YOUR_ZONE_ID -var vps_ip=203.0.113.10</code></pre>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không tải provider và không có tài khoản Cloudflare cho bài học) — trên máy bạn, cần thấy:</strong> <code>init</code> tải provider và tạo tệp <code>.terraform.lock.hcl</code>; <code>plan</code> dự định tạo một <code>cloudflare_dns_record</code>. Đạt khi plan báo đúng một tài nguyên sẽ thêm. Dùng zone để thử, đổi <code>labflow.example.com</code> thành tên trong zone đó, và chưa apply nếu chưa chắc. Trong bài, tệp này mới qua <code>terraform fmt -check</code> (kiểm định dạng).</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không tải provider và không có tài khoản Cloudflare cho bài học) — trên máy bạn, cần thấy:</strong> <code>init</code> tải provider và tạo tệp <code>.terraform.lock.hcl</code>; <code>plan</code> dự định tạo một <code>cloudflare_dns_record</code>. Đạt khi plan báo đúng một tài nguyên sẽ thêm. Dùng zone để thử, đổi <code>LabFlow.com</code> thành tên trong zone đó, và chưa apply nếu chưa chắc. Trong bài, tệp này mới qua <code>terraform fmt -check</code> (kiểm định dạng).</p></div>
 
 <h3>Terraform, Ansible, Packer và các khoá hàng xóm</h3>
 <table>
@@ -1162,7 +1162,7 @@ another operation after the plan was created.
 <p><strong>Tuần đầu của một intern DevOps</strong> ở dự án outsourcing thường không phải viết mới. Bạn nhận lại Terraform hoặc Ansible người khác viết. Việc đầu tiên: đọc README, tìm môi trường nào ứng với thư mục nào, hỏi state ở đâu, xin quyền <em>chỉ đọc</em>, chạy plan ở dev và đọc nó. Câu nên hỏi người hướng dẫn: "Em được chạy lệnh nào, ở môi trường nào?" Đừng tự apply khi chưa được phép.</p>
 
 <h3>Khi nào một VPS cộng script là đủ</h3>
-<p>Với cuongthai.com (một VPS, Compose, script), deploy ứng dụng đã được <code>deploy-nha.sh</code> lo, có smoke-test chặn route 404, và có job dọn đĩa theo lịch. Đưa thêm Terraform và Ansible vào chỉ đáng khi chúng trả lời được một câu hỏi script không trả lời được.</p>
+<p>Nhóm nhỏ có thể giữ script phát hành và bắt đầu khai báo bản ghi DNS mà ứng dụng cần.</p>
 <table>
 <thead><tr><th>Tình huống</th><th>Script đủ chưa?</th></tr></thead>
 <tbody>
@@ -1643,7 +1643,7 @@ elapsed: 0s
 <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Provisioners run again</span><span class="lz-d">The two <code>config</code> resources are created anew, so the two files are written again.</span></div>
 </div>
 <p>Configuration is back. The data says <code>bookings: 3</code>. <strong>The fourth booking is gone for good</strong>, because it was created after the last backup. No IaC tool can bring it back. (The line "data present" appears because the failed run before this one had already restored the data file.)</p>
-<div class="pitfall co-tieu-de"><p><strong>Trap — "a green apply means the system works".</strong> Apply only says that the operations it knows about finished. On 18 August 2026 cuongthai.com once built with the wrong Dockerfile: build, push and swap were all green, then the backend restarted over and over and the API returned 502 for about seven minutes. That was not a Terraform story, but the lesson is the same: every build step needs a following step that <em>checks the real result</em> and exits non-zero when it is wrong.</p></div>
+<p>A green apply only confirms the requested operations. Suppose the image starts but the health endpoint returns an error. Check the logs and test the public route before accepting the release.</p>
 <p>People in the trade use two numbers for this situation: <strong>RTO</strong> (the longest acceptable time to be running again) and <strong>RPO</strong> (the largest acceptable window of lost data, measured in time). Infrastructure code helps shorten RTO. RPO is decided by your backup schedule.</p>
 
 <h3>Change one line, and look at the dependency graph</h3>
@@ -1770,7 +1770,7 @@ total 100.7 h at 6 h/week = 17 weeks</div>
 <li><strong>Session 2 — break things:</strong> delete a file, rename something, edit by hand, then see whether the tool notices (as you just did).</li>
 <li><strong>Session 3 — lab and error log:</strong> do the lab, and record each error in three lines: symptom, cause, fix. That log becomes your interview stories.</li>
 </ul>
-<div class="callout danger"><p><strong>Keep learning completely apart from prod.</strong> On 10 October 2026 at cuongthai.com, running tests and development on a personal machine with real R2 keys left test junk in the production bucket, and 98 files had to be cleaned by hand. In this course the same mistake is worse, because a <code>destroy</code> really can delete. Use a test zone, narrow tokens and local virtual machines. Lesson <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">0.1</a> builds the lab on that principle.</p></div>
+<p>Keep the lab isolated. Suppose a student uploads a test photo and it appears in the public gallery. The test client inherited a production token. Give it a separate bucket and reject production destinations before the first write. <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">0.1</a></p>
 
 <h3>Groundwork: find your gaps before you start</h3>
 <p>You do not need to finish every other course first. Score yourself: 0 means never done it, 1 means you can with a guide, 2 means you can alone. The <code>need</code> column is the level worth having before Chapters 2 and 7 (the course's suggestion). Save two files, <code>skills.yaml</code>:</p>
@@ -1867,9 +1867,6 @@ $ git check-ignore -v terraform.tfstate
 [exit 0]</div>
 <p>Read closely, because both layers have holes. Gitleaks caught the token but <em>did not report</em> the password in state. <code>.gitignore</code> blocked the state file but <code>ci.env</code> is still listed as about to be added. Defence: use both, add <code>*.env</code> to <code>.gitignore</code>, and read <code>git status</code> before committing. A secret that has already been pushed must be <em>revoked and reissued</em>; deleting the commit is not enough. How to present a repository in an application: <a href="/courses/interview-prep/learn?lessonSlug=pv-1-3-github">Interview Prep 1.3 — GitHub and portfolio</a>.</p>
 
-<h3>What about cuongthai.com, and when you do not need this yet</h3>
-<p>cuongthai.com has <code>deploy-nha.sh</code> to ship the <em>application</em>: build on the home machine, the VPS pulls the image and swaps it, then a smoke test. That is "one command to deploy", not yet "one command to rebuild the machine": installing Docker, configuring nginx and SSH, creating the <code>.env</code> file and restoring PostgreSQL are not part of the application deployment that script handles. IaC fills that gap.</p>
-<p>It is not worth it yet for a one-week exercise you will throw away, with no data to keep and nobody hurt by rebuilding by hand. It is worth it when losing the machine means losing users, when there are two or more environments, or when a second person must be able to build it without asking you. Learning for a job is different: on a client project you will meet IaC even if your own site does not need it.</p>
 
 <h3>What the interviewer will ask</h3>
 <p><strong>1. (Intern/fresher) "The server is completely dead. How do you get running again?"</strong><br>
@@ -2211,7 +2208,7 @@ elapsed: 0s
 <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Provisioner chạy lại</span><span class="lz-d">Hai <code>config</code> được tạo mới, nên hai tệp được ghi lại.</span></div>
 </div>
 <p>Cấu hình đã về. Còn dữ liệu: <code>bookings: 3</code>. <strong>Lượt đặt thứ tư mất hẳn</strong>, vì nó sinh ra sau bản sao lưu cuối. Không công cụ IaC nào lấy lại được nó. (Dòng "data present" xuất hiện vì lần chạy hỏng trước đó đã phục hồi tệp dữ liệu.)</p>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — "apply xanh nghĩa là hệ đã chạy".</strong> Apply chỉ nói các thao tác nó biết đã xong. Ngày 18/08/2026, cuongthai.com từng dựng nhầm Dockerfile: build, đẩy, tráo đều xanh, rồi backend khởi động lại liên tục và API trả 502 khoảng bảy phút. Đó không phải chuyện Terraform, nhưng cùng một bài học: sau mọi bước dựng phải có một bước <em>kiểm kết quả thật</em> và thoát mã khác 0 khi sai.</p></div>
+<p>Apply xanh chỉ xác nhận các thao tác đã yêu cầu. Giả sử ảnh khởi động nhưng tuyến kiểm tra sức khoẻ báo lỗi. Hãy xem log và gọi thử tuyến công khai trước khi nghiệm thu.</p>
 <p>Hai con số người trong nghề hay dùng cho tình huống này: <strong>RTO</strong> (thời gian tối đa chấp nhận được để chạy lại) và <strong>RPO</strong> (khoảng dữ liệu tối đa chấp nhận mất, tính theo thời gian). Mã hạ tầng giúp rút RTO. RPO do lịch sao lưu quyết định.</p>
 
 <h3>Đổi một dòng, và nhìn đồ thị phụ thuộc</h3>
@@ -2338,7 +2335,7 @@ total 100.7 h at 6 h/week = 17 weeks</div>
 <li><strong>Buổi 2 — phá:</strong> xoá một tệp, đổi một tên, sửa tay, rồi xem công cụ có nhận ra không (như bạn vừa làm).</li>
 <li><strong>Buổi 3 — lab và sổ lỗi:</strong> làm lab, ghi mỗi lỗi gặp thành ba dòng: triệu chứng, nguyên nhân, cách sửa. Sổ này là câu chuyện để kể khi phỏng vấn.</li>
 </ul>
-<div class="callout danger"><p><strong>Học thì tách hẳn khỏi prod.</strong> Ngày 10/10/2026, ở cuongthai.com, chạy test và dev trên máy cá nhân bằng khoá R2 thật làm rác test nằm trên bucket production và phải dọn tay 98 tệp. Với khoá này sai lầm tương tự nặng hơn, vì một lệnh <code>destroy</code> xoá được thật. Dùng zone thử (vùng DNS của một tên miền để tập), token (chuỗi cấp quyền) phạm vi hẹp, máy ảo tại nhà. Bài <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">0.1</a> dựng lab theo đúng nguyên tắc này.</p></div>
+<p>Tách riêng lab. Giả sử sinh viên tải ảnh thử rồi thấy ảnh trong thư viện công khai. Client thử đã dùng nhầm token production. Hãy cấp bucket riêng và chặn đích production trước lần ghi đầu tiên. <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">0.1</a></p>
 
 <h3>Khoá nền: tìm chỗ hổng trước khi học</h3>
 <p>Không cần học xong mọi khoá rồi mới bắt đầu. Hãy tự chấm: 0 là chưa làm bao giờ, 1 là làm được khi có hướng dẫn, 2 là tự làm. Cột <code>need</code> là mức nên có trước Chương 2 và 7 (đề xuất của khoá). Lưu hai tệp, <code>skills.yaml</code>:</p>
@@ -2435,9 +2432,6 @@ $ git check-ignore -v terraform.tfstate
 [exit 0]</div>
 <p>Đọc kỹ vì cả hai lớp đều có lỗ. Gitleaks bắt được token nhưng <em>không báo</em> mật khẩu trong state. <code>.gitignore</code> chặn được state nhưng <code>ci.env</code> vẫn nằm trong danh sách sắp được thêm. Cách phòng: dùng cả hai, thêm <code>*.env</code> vào <code>.gitignore</code>, xem <code>git status</code> trước khi commit. Bí mật đã lỡ đẩy lên thì phải <em>thu hồi và cấp mới</em>; xoá commit là chưa đủ. Cách trình bày repo trong hồ sơ: <a href="/courses/interview-prep/learn?lessonSlug=pv-1-3-github">Interview Prep 1.3 — GitHub và portfolio</a>.</p>
 
-<h3>Với cuongthai.com thì sao, và khi nào chưa cần</h3>
-<p>cuongthai.com có <code>deploy-nha.sh</code> để đưa <em>ứng dụng</em> lên: build ở máy nhà, VPS kéo ảnh về và tráo, rồi smoke test. Đó là "một lệnh triển khai", chưa phải "một lệnh dựng lại máy": cài Docker, cấu hình nginx và SSH, tạo tệp <code>.env</code>, phục hồi PostgreSQL không thuộc việc triển khai ứng dụng mà script đó lo. IaC lấp khoảng này.</p>
-<p>Chưa đáng làm khi đó là bài tập một tuần rồi bỏ, không có dữ liệu cần giữ, dựng lại bằng tay không làm ai khổ. Đáng làm khi mất máy là mất người dùng, khi có từ hai môi trường, hoặc khi người thứ hai cần dựng được mà không hỏi bạn. Học để đi làm thì khác: ở dự án của khách hàng, bạn gặp IaC dù web của riêng bạn chưa cần.</p>
 
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>1. (Intern/fresher) "Máy chủ chết hẳn. Bạn làm gì để chạy lại?"</strong><br>
@@ -2547,7 +2541,7 @@ Lỗi hay gặp: coi "có backup" là xong trong khi chưa từng phục hồi t
 
 <h3>A lab is the test kitchen, not the restaurant kitchen</h3>
 <p>A <strong>lab</strong> is a set of machines and accounts used only for practice. Picture a restaurant trying a new recipe. Nobody tries it in the pot that is serving customers. They cook in a test kitchen: if it burns, throw it away and start again. <strong>Production</strong> (prod for short, the real system serving users) is the pot serving customers.</p>
-<p>For the learner of this course the real system is concrete: cuongthai.com runs on one VPS (a rented virtual private server) with Cloudflare in front. This course teaches commands that create, change and <em>delete</em> infrastructure. You need a place where deleting the wrong thing is harmless.</p>
+<p>The lab uses a fictional domain and documentation addresses. Keep the production zone outside the token scope.</p>
 <div class="lz-map">
 <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Your laptop: the control machine</div><div class="lz-nsub">Terraform/OpenTofu and Ansible live here. Every command is typed here.</div></div></div>
 <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">An Ubuntu VM in the laptop: the pretend VPS</div><div class="lz-nsub">Ansible gets in over SSH. If it breaks, delete it and create another.</div></div></div>
@@ -3003,8 +2997,8 @@ const allowed = (p, need, zone) =&gt;
 
 const requests = [
   ['add a record in the test zone', 'DNS Write', 'iac-lab.example'],
-  ['delete a record in production', 'DNS Write', 'cuongthai.com'],
-  ['turn off the WAF of production', 'Zone WAF Write', 'cuongthai.com'],
+  ['delete a record in production', 'DNS Write', 'labflow.example'],
+  ['turn off the WAF of production', 'Zone WAF Write', 'labflow.example'],
   ['change settings of the test zone', 'Zone Settings Write', 'iac-lab.example'],
 ];
 
@@ -3051,7 +3045,7 @@ variable "zone_name" {
   type = string
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at the production zone."
   }
 }
@@ -3064,7 +3058,7 @@ resource "cloudflare_dns_record" "lab_check" {
   ttl     = 1
   proxied = false
 }</code></pre>
-<p><code>192.0.2.10</code> belongs to a range reserved for documentation (RFC 5737) and points at no real machine. Change <code>cuongthai.com</code> in <code>validation</code> to <em>your</em> real domain. The file passed <code>terraform fmt -check</code>:</p>
+<p><code>192.0.2.10</code> belongs to a range reserved for documentation (RFC 5737) and points at no real machine. Change <code>LabFlow</code> in <code>validation</code> to <em>your</em> real domain. The file passed <code>terraform fmt -check</code>:</p>
 <div class="out">$ terraform fmt -check -recursive lab
 [exit 0]</div>
 <pre><code class="language-bash">cd ../cloudflare-lab   # from vm/ or local/
@@ -3075,7 +3069,6 @@ terraform destroy -var zone_id=TEST_ZONE_ID -var zone_name=your-test-domain</cod
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine downloads no Cloudflare provider; the file was only format-checked) — on your machine you should see:</strong> <code>init</code> downloading provider 5.30.0 and creating <code>.terraform.lock.hcl</code>; <code>plan</code> proposing exactly one <code>cloudflare_dns_record</code>; after <code>apply</code>, an <code>iac-check</code> record in the test zone’s dashboard. Done when the record disappears after <code>destroy</code>. <code>TEST_ZONE_ID</code> is on the zone’s overview page. Providers are taught in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-2-3-provider">lesson 2.3</a>, DNS records and R2 in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-2-5-cloudflare">lesson 2.5</a> (R2 needs other permissions, do not widen this token).</p></div>
 
 <h3>Step 9 — Wall the lab off from production</h3>
-<p>On 10 October 2026 cuongthai.com hit exactly this: tests were run on a personal machine with the <em>real</em> R2 keys, test junk landed in the production bucket and 98 files had to be cleaned up by hand. The code was not wrong. The mistake was a practice environment holding the keys of the real one. The fix then was a sandbox that is mandatory outside production.</p>
 <p>The lab needs four walls:</p>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">Wall 1: addresses</span><span class="lz-v">Test zone and VM, not the real domain and the real VPS.</span></div>
@@ -3090,7 +3083,7 @@ set -euo pipefail
 
 zone="&#36;{LAB_ZONE:?set LAB_ZONE to your test domain}"
 host="&#36;{LAB_HOST:?set LAB_HOST to the VM address}"
-prod_zone="cuongthai.com"
+prod_zone="labflow.example"
 fail=0
 
 if [[ "$zone" == "$prod_zone" || "$zone" == *".$prod_zone" ]]; then
@@ -3121,8 +3114,8 @@ ok: zone iac-lab.example
 ok: host 192.168.64.5 is a private address
 ok: no Global API Key in this shell
 [exit 0]
-$ LAB_ZONE=cuongthai.com LAB_HOST=203.0.113.10 ./preflight.sh
-STOP: LAB_ZONE=cuongthai.com belongs to production
+$ LAB_ZONE=labflow.example LAB_HOST=203.0.113.10 ./preflight.sh
+STOP: LAB_ZONE=labflow.example belongs to production
 STOP: host 203.0.113.10 is not a private address
 ok: no Global API Key in this shell
 [exit 1]</div>
@@ -3187,10 +3180,6 @@ next command runs, whatever zone_id it carries
 <li>State lives in a remote store with locking, encryption and few readers (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">lesson 4.2</a>). Local state like today’s only suits a lab.</li>
 <li>The client may require AWS, Azure, GitLab or Jenkins. Lab setup stays the same: pinned versions, separate accounts, narrow rights.</li>
 </ul>
-
-<h3>What about cuongthai.com, and when you do not need the full kit</h3>
-<p>Today cuongthai.com is operated with Docker Compose on one VPS, images built on a home machine, deployment by a manually run script, and secrets in a <code>.env</code> file on the VPS. That is still enough for <em>shipping new code</em>. What this lab adds is a practice ground for what the script does not do: building a machine from scratch and changing DNS with a preview. You can try an nginx or SSH change on the VM first instead of directly on the VPS.</p>
-<p>You do not need everything today. Chapters 2–6 mostly need Terraform. The VM and Ansible are needed from Chapter 7. The test zone is needed when you want to run the real Cloudflare parts. With little RAM, run one VM only, or skip it until Chapter 7.</p>
 
 <h3>The interviewer will ask</h3>
 <p><strong>1. (Intern) Why pin Terraform and provider versions?</strong><br>Sample: so that everyone and CI run the same version and get the same plan; <code>required_version</code>, <code>.terraform-version</code> and the lock file do that. <em>Follow-up:</em> should the lock file be committed, and why? Yes, so the next init selects the provider version already used. <em>Common mistake:</em> “use latest to stay current”.</p>
@@ -3287,7 +3276,7 @@ next command runs, whatever zone_id it carries
 
 <h3>Lab là cái bếp thử, không phải bếp của quán</h3>
 <p><strong>Lab</strong> (phòng thí nghiệm) là một bộ máy móc và tài khoản chỉ dùng để tập. Hãy hình dung một quán ăn muốn thử công thức mới. Không ai thử ngay trên nồi đang phục vụ khách. Họ nấu ở bếp thử: cháy thì đổ đi, làm lại. <strong>Production</strong> (viết tắt prod, hệ thống thật đang phục vụ người dùng) là cái nồi đang phục vụ khách.</p>
-<p>Với người học khoá này, "hệ thống thật" rất cụ thể: cuongthai.com chạy trên một VPS (máy chủ ảo thuê riêng), có Cloudflare đứng trước. Khoá này sẽ dạy những lệnh tạo, sửa và <em>xoá</em> hạ tầng. Bạn cần một chỗ mà xoá nhầm không sao.</p>
+<p>Lab dùng tên miền giả định và địa chỉ dành cho tài liệu. Đặt zone production ngoài phạm vi token.</p>
 <div class="lz-map">
 <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Laptop của bạn: máy điều khiển</div><div class="lz-nsub">Nơi cài Terraform/OpenTofu và Ansible. Mọi lệnh gõ từ đây.</div></div></div>
 <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Máy ảo Ubuntu trong laptop: VPS giả</div><div class="lz-nsub">Ansible đi vào bằng SSH. Hỏng thì xoá, tạo lại.</div></div></div>
@@ -3743,8 +3732,8 @@ const allowed = (p, need, zone) =&gt;
 
 const requests = [
   ['add a record in the test zone', 'DNS Write', 'iac-lab.example'],
-  ['delete a record in production', 'DNS Write', 'cuongthai.com'],
-  ['turn off the WAF of production', 'Zone WAF Write', 'cuongthai.com'],
+  ['delete a record in production', 'DNS Write', 'labflow.example'],
+  ['turn off the WAF of production', 'Zone WAF Write', 'labflow.example'],
   ['change settings of the test zone', 'Zone Settings Write', 'iac-lab.example'],
 ];
 
@@ -3791,7 +3780,7 @@ variable "zone_name" {
   type = string
 
   validation {
-    condition     = var.zone_name != "cuongthai.com"
+    condition     = var.zone_name != "labflow.example"
     error_message = "The lab must never point at the production zone."
   }
 }
@@ -3804,7 +3793,7 @@ resource "cloudflare_dns_record" "lab_check" {
   ttl     = 1
   proxied = false
 }</code></pre>
-<p><code>192.0.2.10</code> thuộc dải địa chỉ dành riêng cho tài liệu (RFC 5737), không trỏ tới máy nào thật. Đổi <code>cuongthai.com</code> trong <code>validation</code> thành tên miền thật <em>của bạn</em>. Tệp này đã qua <code>terraform fmt -check</code>:</p>
+<p><code>192.0.2.10</code> thuộc dải địa chỉ dành riêng cho tài liệu (RFC 5737), không trỏ tới máy nào thật. Đổi <code>LabFlow</code> trong <code>validation</code> thành tên miền thật <em>của bạn</em>. Tệp này đã qua <code>terraform fmt -check</code>:</p>
 <div class="out">$ terraform fmt -check -recursive lab
 [exit 0]</div>
 <pre><code class="language-bash">cd ../cloudflare-lab   # từ vm/ hoặc local/
@@ -3815,7 +3804,6 @@ terraform destroy -var zone_id=ZONE_ID_CỦA_ZONE_THỬ -var zone_name=ten-mien-
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không tải provider Cloudflare; tệp mới chỉ kiểm định dạng) — trên máy bạn, cần thấy:</strong> <code>init</code> tải provider 5.30.0 và tạo <code>.terraform.lock.hcl</code>; <code>plan</code> định thêm đúng một <code>cloudflare_dns_record</code>; sau <code>apply</code>, dashboard của zone thử có bản ghi <code>iac-check</code>. Đạt khi <code>destroy</code> xong thì bản ghi biến mất. <code>ZONE_ID</code> xem ở trang tổng quan của zone. Provider được dạy ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-2-3-provider">bài 2.3</a>, bản ghi DNS và R2 ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-2-5-cloudflare">bài 2.5</a> (R2 cần quyền khác, đừng nới token này).</p></div>
 
 <h3>Bước 9 — Tách hẳn khỏi production</h3>
-<p>Ngày 10/10/2026, cuongthai.com gặp đúng chuyện này: chạy test ở máy cá nhân với khoá R2 <em>thật</em>, rác test nằm trên bucket production và phải dọn tay 98 tệp. Mã không sai. Chỗ sai là môi trường tập cầm chìa khoá của môi trường thật. Cách sửa khi đó là một "hộp cát" (sandbox) bắt buộc khi không phải production.</p>
 <p>Lab cần bốn bức tường:</p>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">Tường 1: địa chỉ</span><span class="lz-v">Zone thử và máy ảo, không phải tên miền thật và VPS thật.</span></div>
@@ -3830,7 +3818,7 @@ set -euo pipefail
 
 zone="&#36;{LAB_ZONE:?set LAB_ZONE to your test domain}"
 host="&#36;{LAB_HOST:?set LAB_HOST to the VM address}"
-prod_zone="cuongthai.com"
+prod_zone="labflow.example"
 fail=0
 
 if [[ "$zone" == "$prod_zone" || "$zone" == *".$prod_zone" ]]; then
@@ -3861,8 +3849,8 @@ ok: zone iac-lab.example
 ok: host 192.168.64.5 is a private address
 ok: no Global API Key in this shell
 [exit 0]
-$ LAB_ZONE=cuongthai.com LAB_HOST=203.0.113.10 ./preflight.sh
-STOP: LAB_ZONE=cuongthai.com belongs to production
+$ LAB_ZONE=labflow.example LAB_HOST=203.0.113.10 ./preflight.sh
+STOP: LAB_ZONE=labflow.example belongs to production
 STOP: host 203.0.113.10 is not a private address
 ok: no Global API Key in this shell
 [exit 1]</div>
@@ -3927,10 +3915,6 @@ next command runs, whatever zone_id it carries
 <li>State để ở kho từ xa có khoá, mã hoá và ít người đọc được (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">bài 4.2</a>). State cục bộ như hôm nay chỉ hợp với lab.</li>
 <li>Khách có thể bắt dùng AWS, Azure, GitLab hay Jenkins. Cách dựng lab vẫn thế: ghim bản, tài khoản riêng, quyền hẹp.</li>
 </ul>
-
-<h3>Với cuongthai.com thì sao, và khi nào chưa cần đủ bộ</h3>
-<p>Hiện cuongthai.com được vận hành bằng Docker Compose trên một VPS, ảnh build ở máy nhà, deploy bằng một script chạy tay, bí mật trong tệp <code>.env</code> trên VPS. Cách đó vẫn đủ cho việc <em>đưa mã mới lên</em>. Phần lab này thêm vào là chỗ tập cho việc script không làm: dựng máy từ đầu và đổi DNS có xem trước. Bạn có thể thử một thay đổi nginx hay SSH trên VM trước, thay vì thử thẳng trên VPS.</p>
-<p>Không cần cài đủ ngay hôm nay. Chương 2–6 chủ yếu cần Terraform. Máy ảo và Ansible cần từ Chương 7. Zone thử cần khi bạn muốn chạy phần Cloudflare thật. Laptop ít RAM thì chỉ chạy một máy ảo, hoặc bỏ qua cho tới Chương 7.</p>
 
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>1. (Intern) Vì sao phải ghim phiên bản Terraform và provider?</strong><br>Mẫu: để mọi người và CI chạy cùng một bản, plan ra giống nhau; <code>required_version</code>, <code>.terraform-version</code> và tệp lock làm việc đó. <em>Đào sâu:</em> tệp lock có nên commit không, vì sao? Có, để lần init sau chọn đúng bản provider đã dùng. <em>Lỗi hay gặp:</em> nói "dùng latest cho mới".</p>
@@ -4245,7 +4229,7 @@ shellcheck: done</div>
 <li><code>apt-mark showmanual</code> lists packages marked as "manually installed". That includes ones the OS image marked in advance, not only those you typed.</li>
 <li><code>crontab -l</code> prints only the table of the <em>user you are logged in as</em>. A nightly <code>pg_dump</code> often sits in root's table or another user's, so look separately with <code>sudo crontab -l</code>, and <code>sudo crontab -l -u USER_NAME</code> for each user that runs a service. The script only counts root's lines (through <code>sudo -n</code>, which never asks for a password) because cron lines can contain passwords. It does not read other users' tables, <code>/etc/crontab</code> or <code>/etc/cron.daily</code>: check those yourself.</li>
 <li><code>/etc/nginx/sites-enabled</code> is where Ubuntu's nginx package keeps the enabled sites. An nginx installed another way may not have this folder; then read <code>sudo nginx -T</code>.</li>
-<li><code>sshd -T</code> prints the SSH configuration <em>as computed from the files as they are now</em> (the running sshd process picks up changes only after a reload). For each keyword, except where the manual says otherwise, sshd uses the first value it reads. That is why cuongthai.com once had a <code>70-…</code> file lose to <code>50-cloud-init</code>: written, but not in effect.</li>
+<li><code>sshd -T</code> prints the SSH configuration <em>as computed from the files as they are now</em> (the running sshd process picks up changes only after a reload).</li>
 <li><code>ufw status</code> alone does not prove a port is blocked: the Docker documentation says ports a container publishes bypass ufw rules. You have to try connecting from another machine.</li>
 </ul>
 <div class="callout danger"><p><strong>Only survey your own machines, or ones clearly assigned to you.</strong> A survey result is a map for an attacker: open ports, software, containers. Do not commit it to a public repository or paste it into a group chat. Do not add commands that print values either: <code>docker compose config</code> prints the configuration with variables substituted, and <code>docker inspect</code> prints a container's environment variables.</p></div>
@@ -4362,10 +4346,6 @@ PRIVATE_NOTE</div>
 <li>No "quick fixes" while surveying. Write the problem down and report it.</li>
 <li>Only then comes import (taking existing resources under management) in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-6-1-import">lesson 6.1</a>, with state (the record of what Terraform manages) stored remotely with locking.</li>
 </ul>
-
-<h3>What about cuongthai.com, and when you do not need this</h3>
-<p>cuongthai.com already has some things written as code: a deploy script, a check after deploying, a scheduled disk cleanup job. But secrets sit in <code>.env</code> on the VPS, and the deploy script once never shipped nginx changes, because that configuration file lives outside the Docker image. An inventory sheet with a column "by what route does a change to this reach the machine?" is a cheap way to expose that kind of gap, before Terraform is even installed.</p>
-<p>For a one-week exercise with no data to keep, a few README lines are enough; do not write a checker for it. A YAML sheet with an automatic check is worth it when losing the machine means losing users, or when a second person must be able to rebuild without asking you. Once infrastructure is in code, the code replaces most of the sheet; do not keep two sources of truth forever.</p>
 
 <h3>The interviewer will ask</h3>
 <p><strong>1. (Intern/fresher) "You are given a hand-built server. Where do you start?"</strong><br>Model answer: "I confirm the scope and get read-only access, then take inventory: machine, domains, ports, packages, config files, data, secrets, scheduled jobs. I change nothing yet."<br>Follow-up: "Why not write Terraform right away?" — without knowing what exists the code will have gaps, and creating new things over running ones is risky.<br>Common mistake: answering "I run terraform apply".</p>
@@ -5082,7 +5062,7 @@ shellcheck: done</div>
 <li><code>apt-mark showmanual</code> liệt kê gói được đánh dấu "cài thủ công". Trong đó có cả gói ảnh hệ điều hành đánh dấu sẵn, không chỉ gói bạn gõ.</li>
 <li><code>crontab -l</code> chỉ in bảng của <em>user đang đăng nhập</em>. Lệnh <code>pg_dump</code> hằng đêm hay nằm trong bảng của root hoặc user khác, nên phải xem riêng <code>sudo crontab -l</code>, và <code>sudo crontab -l -u TÊN_USER</code> cho từng user chạy dịch vụ. Script chỉ đếm dòng của root (qua <code>sudo -n</code>, không hỏi mật khẩu) vì dòng cron có thể chứa mật khẩu. Nó không đọc bảng của user khác, cũng không đọc <code>/etc/crontab</code> hay <code>/etc/cron.daily</code>: tự xem thêm.</li>
 <li><code>/etc/nginx/sites-enabled</code> là nơi bản nginx của Ubuntu để các site đang bật. Nginx cài theo kiểu khác có thể không có thư mục này; khi đó đọc <code>sudo nginx -T</code>.</li>
-<li><code>sshd -T</code> in cấu hình SSH <em>tính ra từ các tệp hiện tại</em> (tiến trình sshd đang chạy chỉ nhận thay đổi sau khi được nạp lại). Với mỗi từ khoá, trừ vài trường hợp tài liệu ghi riêng, sshd lấy giá trị đọc được đầu tiên. Vì vậy cuongthai.com từng có tệp tên <code>70-…</code> thua tệp <code>50-cloud-init</code>: đã ghi mà không có hiệu lực.</li>
+<li><code>sshd -T</code> in cấu hình SSH <em>tính ra từ các tệp hiện tại</em> (tiến trình sshd đang chạy chỉ nhận thay đổi sau khi được nạp lại).</li>
 <li><code>ufw status</code> chưa đủ để kết luận một cổng bị chặn: tài liệu Docker nói cổng mà container công bố (publish) đi vòng qua luật của ufw. Phải thử kết nối từ máy khác.</li>
 </ul>
 <div class="callout danger"><p><strong>Chỉ khảo sát máy của bạn, hoặc máy được giao rõ ràng.</strong> Kết quả khảo sát là bản đồ cho kẻ tấn công: cổng nào mở, phần mềm gì, container nào. Đừng commit vào repo công khai, đừng dán vào nhóm chat. Cũng đừng thêm vào script các lệnh in giá trị: <code>docker compose config</code> in cấu hình đã thế biến, <code>docker inspect</code> in cả biến môi trường của container.</p></div>
@@ -5199,10 +5179,6 @@ PRIVATE_NOTE</div>
 <li>Không "tiện tay sửa" trong lúc khảo sát. Thấy chỗ sai thì ghi lại và báo.</li>
 <li>Sau đó mới tới import (nhận quản tài nguyên đã có) ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-6-1-import">bài 6.1</a>, với state (sổ ghi Terraform đang quản gì) để ở xa, có khoá.</li>
 </ul>
-
-<h3>Với cuongthai.com thì sao, và khi nào chưa cần</h3>
-<p>cuongthai.com đã có vài thứ được viết thành code: script deploy, kiểm tra sau deploy, job dọn đĩa theo lịch. Nhưng bí mật nằm trong <code>.env</code> trên VPS, và script deploy từng không bao giờ đưa thay đổi nginx lên, vì tệp cấu hình nằm ngoài ảnh Docker. Một bảng kiểm kê có cột "thay đổi này lên máy bằng đường nào?" là cách rẻ để lộ ra loại lỗ hổng đó, trước cả khi cài Terraform.</p>
-<p>Một bài tập chạy một tuần, không dữ liệu cần giữ, thì vài dòng README là đủ; đừng viết bộ soát cho nó. Bảng YAML có máy soát đáng công khi mất máy là mất người dùng, hoặc khi người thứ hai phải dựng được mà không hỏi bạn. Khi hạ tầng đã nằm trong code, phần lớn mục của bảng được chính code thay thế; đừng giữ hai nguồn sự thật mãi.</p>
 
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>1. (Intern/fresher) "Nhận một server dựng tay, em bắt đầu từ đâu?"</strong><br>Trả lời mẫu: "Xin phạm vi và quyền chỉ đọc, kiểm kê: máy, tên miền, cổng, gói, tệp cấu hình, dữ liệu, bí mật, việc theo lịch. Chưa sửa gì."<br>Đào sâu: "Vì sao chưa viết Terraform ngay?" — chưa biết có gì thì code sẽ thiếu, và tạo mới đè lên thứ đang chạy là rủi ro.<br>Lỗi hay gặp: trả lời ngay "em chạy terraform apply".</p>
@@ -5734,7 +5710,7 @@ terraform_data.item["ufw"] instead.
 <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Apply, then prove it</span><span class="lz-d">A green apply only covers what the tool did. Check the real service and the data.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "the tool is green, so the system is fine".</strong> A green result only proves what the tool was told to check. For each result, ask two things: what did this command actually look at, and what is outside its view?</p></div>
-<div class="callout warn"><p><strong>In a real project.</strong> As an intern you will often read someone else's code and plans before writing your own, so these questions are about reading and about knowing when to stop and ask. For cuongthai.com (one VPS, Compose, a deploy script) the same habit applies to the script: what does it not deploy, what is not backed up off the machine, which key can reach production?</p></div>
+<div class="callout warn"><p><strong>In a real project.</strong> As an intern you will often read someone else's code and plans before writing your own, so these questions are about reading and about knowing when to stop and ask.</p></div>
 <a class="link-card" href="https://developer.hashicorp.com/terraform/cli/commands/plan" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Terraform CLI — plan</span><span class="lc-sub">Plan options, including saving a plan to a file and -replace.</span></span>
@@ -5766,7 +5742,7 @@ terraform_data.item["ufw"] instead.
 <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Apply rồi chứng minh</span><span class="lz-d">Apply xanh chỉ nói về việc công cụ đã làm. Phải kiểm dịch vụ thật và dữ liệu.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "công cụ báo xanh nghĩa là hệ thống ổn".</strong> Kết quả xanh chỉ chứng minh đúng điều công cụ được dặn đi kiểm. Với mỗi kết quả, hãy tự hỏi hai điều: lệnh này thật sự đã nhìn vào đâu, và cái gì nằm ngoài tầm nhìn của nó?</p></div>
-<div class="callout warn"><p><strong>Ở dự án thật.</strong> Intern thường phải đọc mã và plan của người khác trước khi tự viết, nên các câu này hỏi về cách đọc và về lúc phải dừng lại hỏi. Với cuongthai.com (một VPS, Docker Compose, một script deploy), thói quen đó áp cho chính script: nó không deploy thứ gì, dữ liệu nào chưa có bản sao ngoài máy, chìa khoá nào chạm được hệ thống thật?</p></div>
+<div class="callout warn"><p><strong>Ở dự án thật.</strong> Intern thường phải đọc mã và plan của người khác trước khi tự viết, nên các câu này hỏi về cách đọc và về lúc phải dừng lại hỏi.</p></div>
 <a class="link-card" href="https://developer.hashicorp.com/terraform/cli/commands/plan" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Terraform CLI — plan</span><span class="lc-sub">Các tuỳ chọn của plan, gồm lưu plan ra tệp và -replace.</span></span>
@@ -5785,7 +5761,7 @@ terraform_data.item["ufw"] instead.
             "options": [
               "Approve it: one added and one destroyed cancel out, so the database stays as it was|||Duyệt: thêm một và xoá một bù nhau, nên cơ sở dữ liệu vẫn y như cũ",
               "Approve it: -/+ is only a larger in-place update, so the id and the disk are both kept|||Duyệt: -/+ chỉ là một lần sửa tại chỗ lớn hơn, nên cả id lẫn đĩa được giữ",
-              "Hold it: db will be destroyed and recreated; find what forces that and check the data|||Giữ lại: db sẽ bị xoá rồi tạo mới; tìm nguyên nhân và kiểm chuyện dữ liệu",
+              "Hold it: db will be destroyed and recreated. Identify the trigger and verify the backup first|||Giữ lại: db sẽ bị xoá rồi tạo mới. Tìm nguyên nhân và kiểm tra bản sao lưu trước",
               "Hold it: web is the real risk, because ~ deletes a resource before changing its value|||Giữ lại: rủi ro thật nằm ở web, vì ~ xoá tài nguyên trước rồi mới đổi giá trị"
             ],
             "correctIndex": 2,
@@ -5826,19 +5802,19 @@ terraform_data.item["ufw"] instead.
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "check_mode: false forces a task to run normally and make changes even with --check, so it can really restart the service. Search for check_mode (also in roles and collections outside the repo) and ask. --diff controls what is reported, and may print secrets; it does not switch such tasks off. An uncommitted edit still acts on whatever server you point it at.|||check_mode: false buộc task chạy bình thường và thay đổi máy dù có --check, nên dịch vụ có thể bị khởi động lại thật. Hãy tìm mọi dòng check_mode (cả trong role và collection ngoài repo) rồi hỏi. --diff quyết định báo cáo gì, và có thể in cả bí mật; nó không tắt được task kiểu này. Còn sửa chưa commit vẫn tác động thật lên máy bạn trỏ vào."
+            "explanation": "Check_mode: false forces a task to run normally and make changes even with --check, so it can really restart the service. Search for check_mode (also in roles and collections outside the repo) and ask. --diff controls what is reported, and may print secrets; it does not switch such tasks off. An uncommitted edit still acts on whatever server you point it at.|||Check_mode: false buộc task chạy bình thường và thay đổi máy dù có --check, nên dịch vụ có thể bị khởi động lại thật. Hãy tìm mọi dòng check_mode (cả trong role và collection ngoài repo) rồi hỏi. --diff quyết định báo cáo gì, và có thể in cả bí mật; nó không tắt được task kiểu này. Còn sửa chưa commit vẫn tác động thật lên máy bạn trỏ vào."
           },
           {
             "question": "main.tf has a check block asserting var.disk_gb <= 40, and no validation rule or precondition (a condition inside the resource's lifecycle block that stops the run when false). You run apply with -var disk_gb=200 and type yes. What is the result?|||main.tf có khối check khẳng định var.disk_gb <= 40, không có quy tắc validation hay precondition (điều kiện đặt trong khối lifecycle của tài nguyên, sai thì dừng lần chạy) nào. Bạn chạy apply với -var disk_gb=200 và gõ yes. Kết quả là gì?",
             "options": [
-              "A \"Check block assertion failed\" warning appears, and the apply still sets 200|||Hiện cảnh báo \"Check block assertion failed\", và apply vẫn đặt giá trị 200",
+              "A \"Check block assertion failed\" warning appears, but apply still sets the value to 200|||Có cảnh báo \"Check block assertion failed\" nhưng apply vẫn đặt giá trị thành 200",
               "An error stops the run during planning, so the resource keeps its old value|||Một lỗi chặn lần chạy ngay khi lập plan, nên tài nguyên giữ giá trị cũ",
-              "Terraform lowers the value to 40, since that is the limit written in the check|||Terraform tự hạ giá trị xuống 40, vì đó là giới hạn được ghi trong khối check",
+              "Lowers the value to 40, since that is the limit written in the check|||Tự hạ giá trị xuống 40, vì đó là giới hạn được ghi trong khối check",
               "Nothing is printed, because check blocks only run under the terraform test command|||Không in gì cả, vì khối check chỉ chạy khi dùng lệnh terraform test"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "A failed check only warns; the apply goes through. To block a bad input, use a validation rule on the variable (or a precondition on the resource). The tempting answer, an error during planning, is how validation behaves, not check. Terraform does not rewrite your value.|||check trượt chỉ cảnh báo; apply vẫn đi tiếp. Muốn chặn giá trị xấu thì dùng validation trên biến (hoặc precondition trên tài nguyên). Phương án dễ chọn, \"lỗi chặn khi lập plan\", là cách validation hành xử, không phải check. Terraform không tự sửa giá trị của bạn."
+            "explanation": "A failed check only warns; the apply goes through. To block a bad input, use a validation rule on the variable (or a precondition on the resource). The tempting answer, an error during planning, is how validation behaves, not check. Terraform does not rewrite your value.|||Check trượt chỉ cảnh báo; apply vẫn đi tiếp. Muốn chặn giá trị xấu thì dùng validation trên biến (hoặc precondition trên tài nguyên). Phương án dễ chọn, \"lỗi chặn khi lập plan\", là cách validation hành xử, không phải check. Terraform không tự sửa giá trị của bạn."
           },
           {
             "question": "Your preflight script reads only LAB_ZONE, LAB_HOST and CLOUDFLARE_API_KEY (the Global API Key, which the script only requires to be unset). LAB_ZONE is the test domain and the script passes, but you paste the production zone_id into -var. Which of these can still stop the DNS write there?|||Script preflight của bạn chỉ đọc LAB_ZONE, LAB_HOST và CLOUDFLARE_API_KEY (Global API Key, script chỉ đòi biến này không được đặt). LAB_ZONE là tên miền thử và script cho qua, nhưng bạn dán nhầm zone_id của production vào -var. Thứ nào dưới đây còn chặn được việc ghi DNS vào đó?",

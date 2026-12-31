@@ -559,10 +559,6 @@ bắt buộc có: cd "&#36;{THU_MUC_APP:?chua dat bien}" → mã thoát 1, dừn
 <p>Whoever edits the Jenkinsfile can run commands on the agent (lesson 1.4). One more thing to watch: a line that downloads a script and runs it at once. The <strong>Codecov</strong> incident (official notice, 2021): the Bash Uploader script that many pipelines downloaded had been modified to send CI environment variables, including secrets, elsewhere; customers had to rotate (replace) all CI secrets. The lesson for writing stages: no <code>curl … | sh</code>; bake tools into the agent image at pinned versions; have someone review every new <code>sh</code> line.</p>
 <p>And because <code>-x</code> prints commands to the log, never put a password on a command line. Safe use of credentials comes in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-4-3-ro-ri">lesson 4.3</a>.</p>
 
-<h3>cuongthai.com: does it need a Jenkinsfile?</h3>
-<p>Today GitHub Actions does lint and typecheck, and deployment runs through <code>deploy-nha.sh</code>. That sequence is already a "pipeline" written in shell: build the image on the home machine, push, the VPS pulls, smoke test. A stage skeleton solves what a script shows poorly: <em>which leg we are in, which one broke, what the history looks like</em>. But with one person and one build machine, installing and patching a Jenkins costs more than it gives. It is worth it when several people need to see and trigger one process, or the customer has already chosen Jenkins.</p>
-<div class="note-ct"><p>On 02/07/2026 production ran an old build missing a route and returned 404; the project then added a smoke test that blocks on 404. In a pipeline that is exactly a stage after deploy: it has a name, its own log, and everyone sees it turn red.</p></div>
-
 <h3>How companies do it</h3>
 <ul>
 <li>The Jenkinsfile lives in the repository, changes through merge requests and is reviewed like code. Many teams require the linter before review.</li>
@@ -1205,10 +1201,6 @@ bắt buộc có: cd "&#36;{THU_MUC_APP:?chua dat bien}" → mã thoát 1, dừn
 <h3>Góc kẻ xấu: mỗi dòng sh là một lệnh chạy trên máy công ty</h3>
 <p>Ai sửa được Jenkinsfile là chạy được lệnh trên agent (bài 1.4). Thêm một chỗ cần canh: dòng tải script từ mạng rồi chạy ngay. Vụ <strong>Codecov</strong> (thông báo chính thức năm 2021): script Bash Uploader mà nhiều pipeline tải về đã bị sửa để gửi biến môi trường của CI, trong đó có bí mật, ra ngoài; khách hàng phải xoay (thay mới) toàn bộ bí mật CI. Bài học khi viết stage: không <code>curl … | sh</code>; công cụ cài sẵn trong ảnh agent với phiên bản ghim; có người review mọi dòng <code>sh</code> mới.</p>
 <p>Và vì <code>-x</code> in lệnh ra log, đừng đặt mật khẩu trong dòng lệnh. Cách dùng credential an toàn học ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-4-3-ro-ri">bài 4.3</a>.</p>
-
-<h3>cuongthai.com: có cần Jenkinsfile không</h3>
-<p>Hiện GitHub Actions lo lint và typecheck, còn deploy chạy bằng <code>deploy-nha.sh</code>. Trình tự đó đã là một "pipeline" viết bằng shell: build ảnh ở máy nhà, đẩy, VPS kéo về, smoke test. Khung stage giải quyết điều script khó cho thấy: <em>đang ở chặng nào, chặng nào hỏng, lịch sử ra sao</em>. Nhưng một người, một máy build, thì dựng và vá một Jenkins tốn hơn lợi ích. Đáng dùng khi nhiều người cùng cần thấy và bấm một quy trình, hoặc khách hàng đã chọn Jenkins.</p>
-<div class="note-ct"><p>Ngày 02/07/2026, production chạy một bản build cũ thiếu route nên trả 404; sau đó dự án thêm smoke test chặn 404. Trong pipeline, đó chính là một stage đứng sau deploy: có tên, có log riêng, đỏ thì ai cũng thấy.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -1882,7 +1874,6 @@ disableConcurrentBuilds(abortPrevious: true)
 </tbody>
 </table>
 <p>The table is a choice for a <em>whole pipeline file</em>, not for individual stages: <code>disableConcurrentBuilds</code> declared at the top of the pipeline applies to the entire run, deploy stages included. This lesson's <code>Jenkinsfile</code> has both tests and deploys, so keep the default (queue). With <code>abortPrevious: true</code> added there, a new commit on <code>main</code> could abort a run in the middle of deploying; use it only for a test-only pipeline or job.</p>
-<div class="note-ct"><p>cuongthai.com: on 03/07/2026 two deploy workflows triggered by a push raced and the feed returned 500; on 06/07/2026 they raced again and the backend container died. Two <em>different workflows</em> are exactly what <code>disableConcurrentBuilds</code> cannot block. The desktop app releases of 19–20/08/2026 add another lesson: queueing does not prevent <em>duplicate</em> work. The queued run still runs and builds over the same release, so the script must check "has this version been published?".</p></div>
 
 <h3>buildDiscarder: keeping the disk free with many branches</h3>
 <p><a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-1-3-jenkins-home">Lesson 1.3</a> taught <code>numToKeepStr</code>, <code>artifactNumToKeepStr</code> and protected builds. Two questions remain: what happens when you set both a count <em>and</em> an age, and how multibranch multiplies it. Save as <code>05-giu-dia.mjs</code>:</p>
@@ -1983,9 +1974,6 @@ git push origin v0.2.0</code></pre>
 <li><strong>The controller restarts during a deploy and you do not want it to resume?</strong> <code>options { disableResume() }</code>.</li>
 <li><strong>You want a person to approve production?</strong> That is <code>input</code>, in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-9-2-sang-jenkins">lesson 9.2</a>. Choosing a parameter is <em>not</em> an approval.</li>
 </ul>
-
-<h3>cuongthai.com: are these needed</h3>
-<p>Deployment today is <code>deploy-nha.sh</code>, run by hand by one person. Its "when" is the person pressing Enter; its "parameters" are command-line arguments; its "buildDiscarder" is the scheduled disk cleanup. For one person and one machine that is enough. What the script does not give you for free is a <em>lock against two runs at once</em> and a <em>history of who deployed what</em>. Switching pays off when several people deploy, or the customer already runs Jenkins.</p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -2642,7 +2630,6 @@ disableConcurrentBuilds(abortPrevious: true)
 </tbody>
 </table>
 <p>Bảng này chọn theo <em>cả tệp pipeline</em>, không theo từng stage: <code>disableConcurrentBuilds</code> đặt ở đầu pipeline áp cho cả lượt chạy, kể cả stage deploy. <code>Jenkinsfile</code> của bài có cả test lẫn deploy, nên hãy giữ mặc định (xếp hàng). Thêm <code>abortPrevious: true</code> vào đó thì một commit mới trên <code>main</code> có thể huỷ ngang lượt đang deploy; chỉ dùng nó cho pipeline hoặc job chỉ test.</p>
-<div class="note-ct"><p>cuongthai.com: ngày 03/07/2026 hai quy trình deploy tự chạy khi push đua nhau làm feed lỗi 500; ngày 06/07/2026 lại đua, container backend chết. Hai <em>quy trình khác nhau</em> là đúng trường hợp <code>disableConcurrentBuilds</code> không chặn được. Đợt phát hành app desktop 19–20/08/2026 cho thêm bài học: xếp hàng không ngăn việc <em>trùng</em>. Lượt xếp sau vẫn chạy và dựng đè, nên script phải tự kiểm "phiên bản này đã phát hành chưa".</p></div>
 
 <h3>buildDiscarder: giữ đĩa khi có nhiều nhánh</h3>
 <p><a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-1-3-jenkins-home">Bài 1.3</a> đã dạy <code>numToKeepStr</code>, <code>artifactNumToKeepStr</code> và những build được bảo vệ. Hai câu hỏi còn lại: đặt cả số lượng <em>lẫn</em> số ngày thì sao, và multibranch nhân lên thế nào. Lưu thành <code>05-giu-dia.mjs</code>:</p>
@@ -2743,9 +2730,6 @@ git push origin v0.2.0</code></pre>
 <li><strong>Controller khởi động lại giữa lúc deploy, không muốn nó chạy tiếp?</strong> <code>options { disableResume() }</code>.</li>
 <li><strong>Muốn người bấm duyệt trước production?</strong> Đó là <code>input</code>, học ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-9-2-sang-jenkins">bài 9.2</a>. Chọn tham số <em>không phải</em> là duyệt.</li>
 </ul>
-
-<h3>cuongthai.com: có cần những thứ này không</h3>
-<p>Hiện việc deploy là <code>deploy-nha.sh</code> do một người chạy tay. "when" của nó là chính người bấm; "tham số" là đối số dòng lệnh; "buildDiscarder" là việc dọn đĩa theo lịch. Một người, một máy thì thế vẫn đủ. Cái script không tự cho bạn là <em>khoá chống hai lượt chạy cùng lúc</em> và <em>lịch sử ai deploy gì</em>. Đáng chuyển khi nhiều người cùng deploy, hoặc khách hàng đã chạy Jenkins.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -3060,7 +3044,7 @@ await dot('4. song song, Lint hỏng sau 1 giây, failFast true', { songSong: tr
 <tr><td>Branches with side effects (deploy, database schema change)</td><td>Do not run them in parallel</td><td>Aborting midway leaves a half-done state.</td></tr>
 </tbody>
 </table>
-<div class="pitfall co-tieu-de"><p><strong>Trap — putting writes to a real system inside <code>parallel</code> and enabling failFast.</strong> failFast does not undo anything. It only interrupts. A branch interrupted while running a migration (a database structure change) leaves the database between two versions. Parallel is for <em>read-and-check</em> work, or work that is harmless to run again from the start. cuongthai.com itself paid for two deploy processes racing: on 06/07/2026, while the backend container was being recreated, it died with <code>Exited (137)</code> and left an orphan container; since then there is a single deploy path with a fixed order.</p></div>
+<p>A parallel branch can finish writing before another fails. Use failFast for independent tests and serialize writes to shared resources.</p>
 <p>If a branch is allowed to "warn without failing" (say a newly added scanner with many false alarms), the <code>warnError</code> step marks the stage and build UNSTABLE (yellow) instead of FAILURE:</p>
 <pre><code class="language-text">steps {
   warnError('Quet co canh bao') {
@@ -3387,7 +3371,7 @@ agent { label } ở đầu pipeline, nhánh con cũng có agent
 <li><strong>From 2 to 4:</strong> still finished at minute 7, because the 6-minute Test is the longest path. To go faster you must split Test, not add machines.</li>
 <li><strong>Agent at the top while branches also ask:</strong> one slot is wasted, and with 1 executor it deadlocks (seen in lesson 1.2). Use <code>agent none</code>.</li>
 </ul>
-<p>Do not "fix" it by raising one machine's executor count sharply. The Managing Nodes page says one executor per node is the safest configuration, and one per CPU core can work if tasks are small. Branches on one machine also share RAM. cuongthai.com has had processes killed by the operating system for running out of memory (exit 137) while building in parallel on the VPS itself — the mechanism is in <a href="/courses/operating-systems-for-developers/learn?lessonSlug=os-8-4-exit137">OS lesson 8.4</a>. Automatic agent scaling is in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-2-co-gian">lesson 10.2</a>.</p>
+<p>A crowded agent can slow every job. Compare queue time and run time before increasing the executor count. <a href="/courses/operating-systems-for-developers/learn?lessonSlug=os-8-4-exit137">OS lesson 8.4</a> <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-2-co-gian">lesson 10.2</a></p>
 <p>A big matrix also takes slots from other teams. Simple restraint: fewer cells for pull requests, all cells for the nightly build; or a dedicated label for heavy matrices so they compete for only one group of machines.</p>
 
 <h3>Reading old code: the scripted parallel step</h3>
@@ -3429,9 +3413,6 @@ agent { label } ở đầu pipeline, nhánh con cũng có agent
 
 <h3>The attacker's angle</h3>
 <p>A matrix multiplies everything, risk included. A pull request that edits the Jenkinsfile to add three long axes can occupy every executor of the company (denial of service inside the build system). Every cell that downloads a script from the internet opens the supply chain once more; in the <a href="https://about.codecov.io/security-update/" target="_blank" rel="noopener">2021 Codecov incident</a>, a script downloaded in CI was altered to send environment variables out. Defences: review Jenkinsfile changes like code; do not automatically build strangers' code on agents holding secrets (<a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-3-3-bao-mat-agent">lesson 3.3</a>); give secrets only to the stage that needs them, not at pipeline level where every branch sees them.</p>
-
-<h3>cuongthai.com: does one VPS need this</h3>
-<div class="note-ct"><p>cuongthai.com builds images on a home machine (12 cores, 31 GB), the VPS only pulls them; code checks such as lint and typecheck run on GitHub Actions; deployment is a script run by hand. Lint and typecheck do not need each other, so splitting them into two jobs is enough for GitHub Actions to run them in parallel; no Jenkins needed for that. Deployment is kept sequential <em>on purpose</em>, because racing broke it before. A <code>matrix</code> pays off when people really use several versions (a library, a product installed at many clients) or while upgrading Node.</p></div>
 
 <h3>How companies do it</h3>
 <ul>
@@ -3761,7 +3742,7 @@ await dot('4. song song, Lint hỏng sau 1 giây, failFast true', { songSong: tr
 <tr><td>Nhánh có tác dụng phụ (deploy, đổi cấu trúc CSDL)</td><td>Đừng để chúng song song</td><td>Huỷ giữa chừng để lại trạng thái dở dang.</td></tr>
 </tbody>
 </table>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — đưa việc ghi vào hệ thống thật vào <code>parallel</code> rồi bật failFast.</strong> failFast không "hoàn tác". Nó chỉ ngắt. Một nhánh đang chạy migration (đổi cấu trúc cơ sở dữ liệu) mà bị ngắt thì CSDL nằm giữa hai phiên bản. Song song chỉ dành cho việc <em>chỉ đọc và kiểm tra</em>, hoặc việc chạy lại từ đầu vẫn vô hại. Chính cuongthai.com từng trả giá khi hai quy trình deploy chạy đua: ngày 06/07/2026, lúc tạo lại container backend, container chết <code>Exited (137)</code> kèm container mồ côi; sau đó chỉ còn một đường deploy với trình tự cố định.</p></div>
+<p>Một nhánh có thể ghi xong trước khi nhánh khác lỗi. Dùng failFast cho phép thử độc lập và tuần tự hoá thao tác ghi tài nguyên chung.</p>
 <p>Muốn một nhánh được phép "cảnh báo mà không đỏ" (ví dụ máy quét mới cắm vào, còn nhiều báo động giả), bước <code>warnError</code> đánh dấu stage và build là UNSTABLE (chưa ổn, màu vàng) thay vì FAILURE:</p>
 <pre><code class="language-text">steps {
   warnError('Quet co canh bao') {
@@ -4087,7 +4068,7 @@ agent { label } ở đầu pipeline, nhánh con cũng có agent
 <li><strong>Từ 2 lên 4:</strong> vẫn xong phút 7, vì Test 6 phút là đường dài nhất. Muốn nhanh hơn phải chia nhỏ Test, không phải thêm máy.</li>
 <li><strong>Agent ở đầu mà nhánh cũng xin:</strong> mất không một suất, và với 1 executor thì kẹt (đã gặp ở bài 1.2). Dùng <code>agent none</code>.</li>
 </ul>
-<p>Đừng "chữa" bằng cách tăng vọt số executor của một máy. Tài liệu Managing Nodes ghi một executor mỗi node là cấu hình an toàn nhất, một executor mỗi lõi CPU có thể ổn nếu việc nhỏ. Các nhánh chung máy còn chung RAM. cuongthai.com từng bị hệ điều hành giết tiến trình vì hết RAM (exit 137) khi build song song ngay trên VPS — xem cơ chế ở <a href="/courses/operating-systems-for-developers/learn?lessonSlug=os-8-4-exit137">bài OS 8.4</a>. Mở rộng agent tự động học ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-2-co-gian">bài 10.2</a>.</p>
+<p>Agent quá tải có thể làm mọi job chậm đi. So sánh thời gian chờ và thời gian chạy trước khi tăng số executor. <a href="/courses/operating-systems-for-developers/learn?lessonSlug=os-8-4-exit137">bài OS 8.4</a> <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-2-co-gian">bài 10.2</a></p>
 <p>Một matrix lớn cũng chiếm hết suất của đội khác. Cách kiềm chế đơn giản: ít ô hơn cho pull request, đủ ô cho build đêm; hoặc gắn nhãn riêng cho matrix nặng để nó chỉ giành một nhóm máy.</p>
 
 <h3>Đọc mã cũ: bước parallel kiểu scripted</h3>
@@ -4129,9 +4110,6 @@ agent { label } ở đầu pipeline, nhánh con cũng có agent
 
 <h3>Góc kẻ xấu</h3>
 <p>Ma trận nhân mọi thứ lên, kể cả rủi ro. Một pull request sửa Jenkinsfile thêm ba trục dài có thể chiếm hết executor của công ty (từ chối dịch vụ ngay trong hệ thống build). Mỗi ô tải một script từ internet là thêm một lần mở cửa chuỗi cung ứng; vụ <a href="https://about.codecov.io/security-update/" target="_blank" rel="noopener">Codecov năm 2021</a>, script tải trong CI bị sửa để gửi biến môi trường ra ngoài. Phòng: review thay đổi Jenkinsfile như review mã; không build tự động mã từ người lạ trên agent có bí mật (<a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-3-3-bao-mat-agent">bài 3.3</a>); chỉ cấp bí mật cho stage thật sự cần, đừng khai ở cấp pipeline cho mọi nhánh cùng thấy.</p>
-
-<h3>cuongthai.com: một VPS thì có cần không</h3>
-<div class="note-ct"><p>cuongthai.com build ảnh ở máy nhà (12 nhân, 31 GB), VPS chỉ kéo ảnh về; việc kiểm tra mã như lint, typecheck chạy trên GitHub Actions; deploy bằng một script chạy tay. Lint và typecheck không cần nhau, nên chỉ cần tách thành hai job là GitHub Actions chạy song song được; không cần Jenkins cho việc đó. Còn deploy thì <em>cố ý</em> giữ lần lượt, vì đã từng hỏng do chạy đua. <code>matrix</code> đáng dùng khi có người dùng nhiều phiên bản thật (thư viện, sản phẩm cài ở nhiều khách) hoặc đang nâng phiên bản Node.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -4880,8 +4858,6 @@ máy có 2 executor
 <li><strong>Upstream job does not fire?</strong> Check the job name is right (including folders), the listening job has been run by hand once, and the earlier result reaches <code>threshold</code>.</li>
 </ul>
 
-<h3>cuongthai.com: triggers have caused trouble before</h3>
-<div class="note-ct"><p>On 3 July 2026 two deployment processes both started automatically on a push to <code>main</code> and raced; the feed returned error 500 because the database schema lagged behind the new image. After a similar failure on 6 July the project dropped deploy-on-push and deploys only with one manually run script in a fixed order. The lesson about triggers: <em>checking automatically</em> on push is good, while <em>changing the live system automatically</em> on push needs a guard against duplicate runs and a person responsible. Schedules still have a place: a weekly VPS disk cleanup job runs on GitHub Actions cron. For one VPS and one person that is enough; Multibranch, PR trust rules and parent–child jobs are worth building when many people push and several teams depend on each other.</p></div>
 
 <h3>How companies do it</h3>
 <ul>
@@ -5608,8 +5584,6 @@ máy có 2 executor
 <li><strong>Job upstream không kích?</strong> Kiểm tên job viết đúng (kể cả folder), job nghe đã chạy tay một lần chưa, và kết quả job trước có đạt <code>threshold</code> không.</li>
 </ul>
 
-<h3>cuongthai.com: trigger đã từng gây chuyện</h3>
-<div class="note-ct"><p>Ngày 03/07/2026, hai quy trình deploy cùng tự chạy khi push lên <code>main</code> rồi đua nhau; feed trả lỗi 500 vì cấu trúc cơ sở dữ liệu đi sau ảnh mới. Sau khi chuyện tương tự lặp lại ngày 06/07, dự án bỏ deploy-khi-push và chỉ deploy bằng một script chạy tay, trình tự cố định. Bài học về trigger: <em>tự động kiểm tra</em> khi push thì tốt, còn <em>tự động đổi hệ thống thật</em> khi push cần chốt chống chạy trùng và người chịu trách nhiệm. Lịch hẹn vẫn có chỗ: job dọn đĩa VPS chạy hằng tuần bằng cron của GitHub Actions. Với một VPS và một người, vậy là đủ; Multibranch, luật tin cậy PR, job cha–con đáng dựng khi nhiều người cùng đẩy mã và nhiều đội phụ thuộc lẫn nhau.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -6398,9 +6372,6 @@ actionlint github-ci.yml: mã thoát 0, không có lỗi</div>
 <li>If a secret ends up in an artifact: <strong>change the secret first</strong>, then delete the artifact.</li>
 </ul>
 
-<h3>cuongthai.com: what is done by hand today</h3>
-<div class="note-ct"><p>cuongthai.com does not use Jenkins: GitHub Actions only runs lint and type checks, and deployment is a script run by hand. Parts of this lesson already exist in another form. The post-deploy smoke test is a "final check": if a core route returns 404, the deploy counts as broken. Disk clean-up is a weekly scheduled job. Disk space is a real issue: on 18/08/2026 a deploy died midway with <code>no space left on device</code>, and the build cache once grew to 7.6 GB on the very disk holding PostgreSQL. With one person and one VPS, the Docker image in the registry already is the "artifact"; no extra repository is needed. JUnit reports and test trend pages are worth setting up when several people push code and need to know quickly who broke what.</p></div>
-
 <h3>How companies do it</h3>
 <ul>
 <li>Every test stage has <code>post { always { junit … } }</code>; the Jenkinsfile is reviewed like code.</li>
@@ -7180,9 +7151,6 @@ actionlint github-ci.yml: mã thoát 0, không có lỗi</div>
 <li>Lỡ lưu bí mật vào artifact: <strong>đổi bí mật ngay</strong>, rồi mới xoá artifact.</li>
 </ul>
 
-<h3>cuongthai.com: đang làm gì bằng tay</h3>
-<div class="note-ct"><p>cuongthai.com không dùng Jenkins: GitHub Actions chỉ kiểm lint/kiểu, còn deploy là script chạy tay. Vài việc của bài này đã có mặt dưới dạng khác. Smoke test sau deploy giống một bước "kiểm sau cùng": route cốt lõi trả 404 thì coi deploy hỏng. Dọn đĩa là một job chạy theo lịch hằng tuần. Đĩa là chuyện thật: ngày 18/08/2026 một lần deploy chết giữa chừng vì <code>no space left on device</code>, và cache build từng phình 7,6 GB trên chính đĩa chứa PostgreSQL. Một người, một VPS thì ảnh Docker trong registry đã là "artifact", chưa cần thêm kho nào. Báo cáo JUnit và trang xu hướng test đáng dựng khi nhiều người cùng đẩy mã và cần biết nhanh ai làm hỏng cái gì.</p></div>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Mỗi stage test có <code>post { always { junit … } }</code>; Jenkinsfile được review như mã.</li>
@@ -7745,7 +7713,7 @@ docker compose logs --tail=50 jenkins</code></pre>
 <li><strong>Your SWP391 team project uses Jenkins?</strong> Keep the Jenkinsfile as a few stages calling scripts. Teammates can run <code>ci/*.sh</code> on their machines without learning Groovy.</li>
 </ul>
 
-<h3>Three platforms compared, and cuongthai.com</h3>
+<h3>Three platforms compared</h3>
 <table>
 <thead><tr><th></th><th>Jenkins</th><th>GitHub Actions</th><th>GitLab CI</th></tr></thead>
 <tbody>
@@ -7755,7 +7723,6 @@ docker compose logs --tail=50 jenkins</code></pre>
 </tbody>
 </table>
 <p><code>ci/ke-hoach.mjs</code> runs on all three; only the names of the branch and build-number variables change. That pays off most in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-9-2-sang-jenkins">chapter 9 (porting the pipeline)</a>.</p>
-<div class="note-ct"><p><strong>For cuongthai.com:</strong> deployment is a script run by hand on the home machine, and GitHub Actions only runs lint and typecheck. Without Jenkins there is no sandbox or CPS to worry about, and adding a controller just to run that script adds a machine to patch and back up. What is worth carrying over is the habit: logic lives in a script you can try. The 23/09/2026 lesson (the script pushed <code>HEAD</code> as of push time instead of the deployed commit) is the kind of rule that deserves its own check. Jenkins earns its place when many people and repos need one shared place to run, approve and keep history, or when the client already uses it.</p></div>
 
 <h3>How companies do it</h3>
 <ul>
@@ -8285,7 +8252,7 @@ docker compose logs --tail=50 jenkins</code></pre>
 <li><strong>Nếu đồ án SWP391 của nhóm dùng Jenkins thì sao?</strong> Giữ Jenkinsfile gồm vài stage gọi script. Bạn cùng nhóm chạy <code>ci/*.sh</code> trên máy họ được, không cần học Groovy.</li>
 </ul>
 
-<h3>Đối chiếu ba nền, và cuongthai.com</h3>
+<h3>Đối chiếu ba nền</h3>
 <table>
 <thead><tr><th></th><th>Jenkins</th><th>GitHub Actions</th><th>GitLab CI</th></tr></thead>
 <tbody>
@@ -8295,7 +8262,6 @@ docker compose logs --tail=50 jenkins</code></pre>
 </tbody>
 </table>
 <p>Script <code>ci/ke-hoach.mjs</code> chạy được trên cả ba nền, chỉ đổi tên biến chứa nhánh và số build. Đó là khoản lãi lớn nhất khi tới <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-9-2-sang-jenkins">chương 9 (port pipeline)</a>.</p>
-<div class="note-ct"><p><strong>Với cuongthai.com:</strong> deploy là một script chạy tay trên máy nhà, GitHub Actions chỉ chạy lint và typecheck. Không có Jenkins thì không có sandbox hay CPS để lo, và thêm một controller chỉ để chạy script đó là thêm một máy phải vá, phải sao lưu. Phần đáng mang theo là thói quen: logic nằm trong script thử được. Bài học 23/09/2026 (script đẩy <code>HEAD</code> lúc đẩy thay vì đúng commit đã deploy) là loại luật nên có phép kiểm riêng. Jenkins đáng dùng khi nhiều người, nhiều repo cần chung một chỗ chạy, duyệt và giữ lịch sử, hoặc khi khách hàng đã dùng nó.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -8855,9 +8821,6 @@ git switch moc-2</code></pre>
 <p>With the handover copy, a pull request from a stranger goes all the way through Deploy. With the fixed one, <code>when</code> skips that stage. But <code>when</code> lives inside the Jenkinsfile itself, and the author of a pull request can propose changes to that file. So <code>when</code> only prevents running <em>by mistake</em>. Stopping someone who does it <em>on purpose</em> has to happen outside the file: the branch source's trust rules for pull requests (lesson 2.4), who may push to <code>main</code>, and no production credential for the job that builds pull requests (chapter 4).</p>
 <div class="callout danger"><p><strong>Turning on trust rules does not make you safe.</strong> For an untrusted pull request the Jenkinsfile comes from the target branch, but the scripts it calls are still the pull request's, so the job that builds pull requests must hold no secrets and should run on an isolated agent. In this lab, a pull request only has to edit <code>ci/lint.sh</code> or a file in <code>test/</code> for its author's commands to run on the agent, without changing one character of the Jenkinsfile (lesson 2.4).</p></div>
 <p>As for <code>DEPLOY_TOKEN = '…'</code>: anyone who can read the repo can read it, and deleting the line leaves it in Git history. If it were a real value, the first job is to replace it. The 2021 Codecov incident is a reminder of why CI secrets are worth stealing: their uploader script was altered to send CI environment variables elsewhere, and customers had to replace those secrets.</p>
-
-<h3>And cuongthai.com?</h3>
-<p>cuongthai.com deploys with a script run by hand (<code>deploy-nha.sh</code>), and GitHub Actions does not deploy on push. That is a decision with a reason: on 03/07 and 06/07/2026, two automatic deploy processes raced each other. With one person, one VPS (virtual server) and one deploy path, a hand-run script is still enough. A Jenkinsfile like this is worth it when several people merge code, every branch must be checked the same way, and you need a record of who deployed which version. Two things from this lab apply right away even without Jenkins: a failing test must stop the road to deployment, and two deploys must not overlap.</p>
 
 <h3>How companies do it</h3>
 <ul><li>The Jenkinsfile lives in the repo, is changed through pull requests and reviewed like code.</li><li>Logic lives in <code>ci/*.sh</code> so it runs on your own machine; the Jenkinsfile only connects the steps.</li><li>When submitting a pipeline change, people often attach links to one red run and one green run as proof.</li><li>Typical intern tasks: "fix the red pipeline", "add a scanning stage", "turn a freestyle job (configured in the UI) into a Jenkinsfile". Do not change a shared job without asking.</li></ul>
@@ -9512,9 +9475,6 @@ git switch moc-2</code></pre>
 <div class="callout danger"><p><strong>Bật luật tin cậy chưa phải là an toàn.</strong> Với PR không được tin, Jenkinsfile lấy từ nhánh đích nhưng script nó gọi vẫn là của PR, nên job build PR không được có bí mật, và nên chạy trên agent cách ly. Ở lab này, một PR chỉ cần sửa <code>ci/lint.sh</code> hoặc một tệp trong <code>test/</code> là lệnh của người đó chạy trên agent, dù Jenkinsfile không đổi một chữ (bài 2.4).</p></div>
 <p>Còn <code>DEPLOY_TOKEN = '…'</code>: ai đọc được repo là đọc được nó, và xoá dòng thì nó vẫn nằm trong lịch sử Git. Nếu là giá trị thật, việc đầu tiên là đổi nó. Sự cố Codecov năm 2021 là một lời nhắc vì sao bí mật trong CI đáng giá: script tải lên của họ bị sửa để gửi biến môi trường của CI ra ngoài, và khách hàng phải đổi các bí mật đó.</p>
 
-<h3>Với cuongthai.com thì sao</h3>
-<p>cuongthai.com đang deploy bằng một script chạy tay (<code>deploy-nha.sh</code>), còn GitHub Actions không tự deploy khi push. Đó là quyết định có lý do: ngày 03/07 và 06/07/2026, hai quy trình deploy tự chạy đã đua nhau. Một người, một VPS (máy chủ ảo), một đường deploy thì script tay vẫn đủ. Jenkinsfile kiểu này đáng làm khi nhiều người cùng gộp mã, cần mỗi nhánh được kiểm như nhau, và cần lưu lại ai deploy bản nào. Hai thứ lab này dạy áp dụng được ngay dù không có Jenkins: test hỏng phải dừng đường deploy, và hai lượt deploy không được chạy chồng.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul><li>Jenkinsfile nằm trong repo, sửa qua pull request, có người review (đọc soát) như mã.</li><li>Logic nằm trong <code>ci/*.sh</code> để chạy được ở máy mình; Jenkinsfile chỉ nối các bước.</li><li>Trước khi nộp thay đổi pipeline, người sửa thường kèm link một lượt đỏ và một lượt xanh để chứng minh.</li><li>Việc hay giao cho intern (thực tập sinh): "sửa pipeline đỏ", "thêm stage quét", "chuyển job freestyle (job cấu hình bằng giao diện) sang Jenkinsfile". Đừng tự đổi job dùng chung khi chưa hỏi.</li></ul>
 
@@ -9733,7 +9693,6 @@ node 02-cham.mjs thu                          <span class="tok-comment"># phải
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — reading the file top to bottom as if it ran that way.</strong> This is the habit most likely to cost points here. <code>post</code> conditions run in a fixed order, not the order you wrote them. A skipped stage is not a failed one. A yellow build does not stop the next stage by itself. Before choosing, ask three things: what actually runs, in which order, and what result Jenkins has recorded at that moment.</p></div>
 <p>Questions like these are common starting points in an intern interview: "why was this stage skipped?", "<code>always</code> or <code>cleanup</code>?", "why did a failing test still deploy?". Answer each one out loud in two sentences: what happens, then why.</p>
-<p>cuongthai.com does not run Jenkins: it is one VPS, Docker Compose and a deploy script run by hand, and that is enough for one person. Two habits from this chapter still apply there: a failed check must stop the deployment, and two deployments must not run on top of each other.</p>
 <a class="link-card" href="https://www.jenkins.io/doc/book/pipeline/syntax/" target="_blank" rel="noopener">
   <span class="lc-ico">🧱</span>
   <span class="lc-body"><span class="lc-title">Jenkins — Pipeline Syntax</span><span class="lc-sub">Look up when, options, parallel, matrix, triggers, post and script after the quiz.</span></span>
@@ -9769,7 +9728,6 @@ node 02-cham.mjs thu                          <span class="tok-comment"># phải
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — đọc tệp từ trên xuống rồi tưởng nó chạy đúng như thế.</strong> Đây là thói quen dễ làm mất điểm nhất ở bài này. Các điều kiện của <code>post</code> chạy theo thứ tự cố định, không theo thứ tự bạn viết. Stage bị bỏ qua không phải stage hỏng. Build vàng không tự chặn stage kế tiếp. Trước khi chọn, hãy hỏi ba điều: cái gì thật sự chạy, theo thứ tự nào, và lúc đó Jenkins đang ghi kết quả là gì.</p></div>
 <p>Những câu kiểu này hay là câu mở đầu khi phỏng vấn intern: "sao stage này bị bỏ qua?", "<code>always</code> khác <code>cleanup</code> thế nào?", "sao test hỏng mà vẫn deploy?". Hãy tập trả lời thành tiếng mỗi câu trong hai ý: chuyện gì xảy ra, rồi vì sao.</p>
-<p>cuongthai.com không chạy Jenkins: đó là một VPS (máy chủ ảo), Docker Compose và một script deploy chạy tay, với một người thì như vậy là đủ. Hai thói quen của chương này vẫn dùng được ở đó: phép kiểm hỏng phải chặn được deploy, và hai lượt deploy không được chạy chồng lên nhau.</p>
 <a class="link-card" href="https://www.jenkins.io/doc/book/pipeline/syntax/" target="_blank" rel="noopener">
   <span class="lc-ico">🧱</span>
   <span class="lc-body"><span class="lc-title">Jenkins — Pipeline Syntax</span><span class="lc-sub">Làm xong thì tra lại when, options, parallel, matrix, triggers, post và script.</span></span>
@@ -9817,7 +9775,7 @@ node 02-cham.mjs thu                          <span class="tok-comment"># phải
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "retry at pipeline level repeats the entire pipeline, and the number is the total number of attempts, as taught in lesson 2.2. Four is the tempting mistake (one plus three). Jenkins does not skip work that already succeeded. Wrap retry only around an operation that is safe to repeat, such as npm ci, never around a deployment.|||retry đặt ở cấp pipeline chạy lại cả pipeline, và con số là tổng số lần chạy, như bài 2.2 đã dạy. \"Bốn lần\" (một cộng ba) là chỗ dễ nhầm. Jenkins không bỏ qua việc đã xong. Chỉ bọc retry quanh thao tác chạy lại vô hại như npm ci, đừng bọc deploy."
+            "explanation": "Retry at pipeline level repeats the entire pipeline, and the number is the total number of attempts, as taught in lesson 2.2. Four is the tempting mistake (one plus three). Jenkins does not skip work that already succeeded. Wrap retry only around an operation that is safe to repeat, such as npm ci, never around a deployment.|||Retry đặt ở cấp pipeline chạy lại cả pipeline, và con số là tổng số lần chạy, như bài 2.2 đã dạy. \"Bốn lần\" (một cộng ba) là chỗ dễ nhầm. Jenkins không bỏ qua việc đã xong. Chỉ bọc retry quanh thao tác chạy lại vô hại như npm ci, đừng bọc deploy."
           },
           {
             "question": "agent { label 'linux' } is at the top. Under parallel, stages unit and e2e have no agent of their own. Each one deletes the folder reports/, writes its result there, then reads it. Since the change, builds are sometimes red. What is the cause and the fix?|||agent { label 'linux' } khai ở đầu. Trong parallel (chạy song song), hai stage unit và e2e không khai agent riêng. Mỗi stage đều xoá thư mục reports/, ghi kết quả vào đó rồi đọc lại. Từ khi đổi như vậy, build lúc xanh lúc đỏ. Nguyên nhân và cách sửa là gì?",
@@ -9853,7 +9811,7 @@ node 02-cham.mjs thu                          <span class="tok-comment"># phải
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "post conditions run in a fixed order: always first, cleanup last. So the workspace is already empty when success runs, and by default archiveArtifacts fails when no file matches. A green build without an artifact would need allowEmptyArchive: true. Move deleteDir() into cleanup.|||Các điều kiện của post chạy theo thứ tự cố định: always đầu tiên, cleanup cuối cùng. Vì vậy khi success chạy thì workspace đã trống, mà mặc định archiveArtifacts làm hỏng build khi không tệp nào khớp. Muốn xanh mà thiếu artifact (tệp kết quả được giữ) thì phải bật allowEmptyArchive: true. Hãy chuyển deleteDir() vào cleanup."
+            "explanation": "Post conditions run in a fixed order: always first, cleanup last. So the workspace is already empty when success runs, and by default archiveArtifacts fails when no file matches. A green build without an artifact would need allowEmptyArchive: true. Move deleteDir() into cleanup.|||Các điều kiện của post chạy theo thứ tự cố định: always đầu tiên, cleanup cuối cùng. Vì vậy khi success chạy thì workspace đã trống, mà mặc định archiveArtifacts làm hỏng build khi không tệp nào khớp. Muốn xanh mà thiếu artifact (tệp kết quả được giữ) thì phải bật allowEmptyArchive: true. Hãy chuyển deleteDir() vào cleanup."
           },
           {
             "question": "Your pipeline fails with: Scripts not permitted to use staticMethod jenkins.model.Jenkins getInstance. The line is in a script block that counts jobs. You are an intern. What do you do first?|||Pipeline của bạn đỏ với dòng: Scripts not permitted to use staticMethod jenkins.model.Jenkins getInstance (không được phép gọi hàm này). Dòng đó nằm trong một khối script đang đếm số job. Bạn là intern (thực tập sinh). Bạn làm gì trước?",

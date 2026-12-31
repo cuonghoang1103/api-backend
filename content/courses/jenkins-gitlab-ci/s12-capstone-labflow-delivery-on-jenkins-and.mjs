@@ -540,7 +540,7 @@ Alternatively, delete that file in the workspace on the agent yourself, remove t
 <li>Remove the <code>rm</code> line only after you have seen the <code>scan</code> stage turn green again. This green run will call <code>deploy-prod</code>; if you do not mean to deploy, reject at the approval step.</li>
 <li>Delete every test image from the registry, meaning the images of the runs whose <code>scan</code> was red during the test.</li>
 </ol>
-<p><code>env.SHA = env.GIT_COMMIT</code> fixes the commit once, and every later stage uses that value. cuongthai.com has paid for not fixing it: on 23 September 2026 the deploy script pushed <code>HEAD</code> <em>at push time</em> instead of the deployed commit, and 26 undeployed commits reached GitHub. The scanner is only plugged in here; scanners themselves are taught in the <a href="/courses/devsecops">DevSecOps course</a>.</p>
+<p>The pipeline captures the commit in env.SHA. Use that value for the build, scan and deploy stages. <a href="/courses/devsecops">DevSecOps course</a></p>
 <p>The <code>build job:</code> step waits for the child job by default. If the approver rejects or the time limit passes, the CI run is not green. The price is that the CI run stays open during the wait, though it holds no executor. That is why this file has no <code>disableConcurrentBuilds()</code> (forbid two runs at once): one run waiting for approval would block all later ones.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — calling a step that needs a workspace in post when the pipeline is agent none.</strong> Pipeline-level <code>post</code> then stands on no machine, so the <code>writeFile</code> or <code>sh</code> inside <code>labflowBao()</code> has nowhere to run and the step fails for lack of a node context. The error appears at the very end, after every stage is green. Avoid it by wrapping in <code>node('docker') { … }</code> as in the file above.</p></div>
 
@@ -894,7 +894,7 @@ time docker compose up -d jenkins</code></pre>
 <ul>
 <li><strong>You forget to create <code>ghcr-read</code> after a rebuild?</strong> Test and build stay green; the run fails at <code>scan</code>. The cross-check cannot catch it because it only reads files.</li>
 <li><strong>Jenkins restarts while a run waits for approval?</strong> Do not guess: try it on the lab and write the result into the runbook. It is also an item for <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-12-3-nghiem-thu">lesson 12.3</a>.</li>
-<li><strong>Two commits reach main close together?</strong> <code>lock</code> only queues; <code>milestone</code> is what stops the older run overtaking. cuongthai.com had a related event on 19–20 August 2026: several sessions pressed release, and one version was built twice on top of itself, because queueing does not block duplicates.</li>
+<li>Two commits arrive close together. A lock serializes them, while a milestone prevents an older run from overtaking a newer one. </li>
 <li><strong>Someone moves the library tag <code>v1.2.0</code>?</strong> Build behaviour changes while the Jenkinsfile does not. Protect tags on the library repo, or pin by SHA.</li>
 </ul>
 
@@ -913,9 +913,6 @@ time docker compose up -d jenkins</code></pre>
 <li><strong>The controller is the key cabinet.</strong> CVE-2024-23897 (advisory of 24 January 2024) allowed arbitrary file reads on the controller through the CLI. Follow advisories, upgrade, and do not expose Jenkins to the Internet unless needed.</li>
 </ul>
 <p>Isolating untrusted builds was taught in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-3-3-bao-mat-agent">lesson 3.3</a>.</p>
-
-<h3>What about cuongthai.com?</h3>
-<div class="note-ct"><p>cuongthai.com runs on one VPS, builds images on a home machine, deploys with one manually run script, and keeps secrets in a <code>.env</code> file on the VPS. The "approver" is whoever types the command. A Jenkins for one person and one machine is one more server to patch, back up and keep secrets on. <strong>Not worth it yet.</strong> Ideas to take home now: fix the SHA at the start, smoke test after deploy (the project already does) and rehearse rebuilding from files. A set like this pays off when several people release, deploy rights must be separated, or a client demands self-hosted Jenkins.</p></div>
 
 <h3>How companies do it</h3>
 <ul>
@@ -1504,7 +1501,7 @@ Cách khác: tự xoá tệp đó trong workspace trên agent, bỏ dòng <code>
 <li>Thấy stage <code>scan</code> xanh lại rồi mới bỏ dòng <code>rm</code>. Lượt xanh này sẽ gọi <code>deploy-prod</code>; nếu không định deploy thì bấm từ chối ở bước duyệt.</li>
 <li>Xoá trên registry mọi ảnh thử, tức ảnh của các lượt có <code>scan</code> đỏ trong lúc thử.</li>
 </ol>
-<p><code>env.SHA = env.GIT_COMMIT</code> chốt mã commit một lần rồi mọi stage sau dùng đúng giá trị đó. cuongthai.com từng trả giá cho việc không chốt: ngày 23/09/2026 script deploy đẩy <code>HEAD</code> <em>lúc đẩy</em> thay vì commit đã deploy, 26 commit chưa deploy lọt lên GitHub. Máy quét ở đây chỉ được "cắm" vào; học sâu về máy quét ở <a href="/courses/devsecops">khoá DevSecOps</a>.</p>
+<p>Pipeline lưu commit vào env.SHA. Dùng giá trị đó cho cả ba stage dựng, quét và triển khai. <a href="/courses/devsecops">khoá DevSecOps</a></p>
 <p>Lệnh <code>build job:</code> mặc định chờ job con xong. Người duyệt từ chối hoặc quá hạn thì lượt CI không xanh. Đổi lại, lượt CI treo suốt thời gian chờ, dù không giữ executor. Vì thế tệp này không đặt <code>disableConcurrentBuilds()</code> (cấm hai lượt chạy cùng lúc): một lượt chờ duyệt sẽ chặn mọi lượt sau.</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — gọi bước cần workspace trong post khi pipeline là agent none.</strong> <code>post</code> ở cấp pipeline lúc đó không đứng trên máy nào, nên <code>writeFile</code> hay <code>sh</code> bên trong <code>labflowBao()</code> không có chỗ chạy và bước báo lỗi thiếu ngữ cảnh node. Lỗi này hiện ở cuối lượt build, sau khi mọi stage đã xanh. Tránh bằng cách bọc <code>node('docker') { … }</code> như tệp trên.</p></div>
 
@@ -1858,7 +1855,7 @@ time docker compose up -d jenkins</code></pre>
 <ul>
 <li><strong>Quên tạo <code>ghcr-read</code> sau khi dựng lại?</strong> Test và build vẫn xanh, lượt đỏ ở <code>scan</code>. Chương trình soát chéo không bắt được vì nó chỉ đọc tệp.</li>
 <li><strong>Jenkins khởi động lại khi lượt đang chờ duyệt?</strong> Đừng đoán: thử trên lab và ghi kết quả vào runbook. Đây cũng là một mục của <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-12-3-nghiem-thu">bài 12.3</a>.</li>
-<li><strong>Hai commit vào main sát nhau?</strong> <code>lock</code> chỉ xếp hàng; <code>milestone</code> mới chặn lượt cũ vượt lượt mới. cuongthai.com có một chuyện cùng họ hôm 19–20/08/2026: nhiều phiên cùng bấm phát hành, một phiên bản bị dựng hai lượt chồng nhau, vì cơ chế xếp hàng không chặn việc trùng.</li>
+<li>Hai commit đến sát nhau. Khoá xếp thứ tự, còn milestone ngăn lượt cũ vượt lượt mới. </li>
 <li><strong>Ai đó đổi tag <code>v1.2.0</code> của thư viện?</strong> Build đổi hành vi mà Jenkinsfile không đổi. Bảo vệ tag trên repo thư viện, hoặc ghim bằng SHA.</li>
 </ul>
 
@@ -1877,9 +1874,6 @@ time docker compose up -d jenkins</code></pre>
 <li><strong>Controller là kho chìa khoá.</strong> CVE-2024-23897 (cảnh báo 24/01/2024) cho phép đọc tệp tuỳ ý trên controller qua CLI. Theo dõi cảnh báo, nâng cấp, đừng mở Jenkins ra Internet khi không cần.</li>
 </ul>
 <p>Phần cô lập build không tin cậy đã học ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-3-3-bao-mat-agent">bài 3.3</a>.</p>
-
-<h3>Với cuongthai.com thì sao?</h3>
-<div class="note-ct"><p>cuongthai.com chạy một VPS, build ảnh ở máy nhà, deploy bằng một script chạy tay, bí mật nằm trong tệp <code>.env</code> trên VPS. "Người duyệt" chính là người gõ lệnh. Dựng Jenkins cho một người, một máy là thêm một máy chủ phải vá, sao lưu và giữ bí mật. <strong>Chưa đáng.</strong> Ý đáng mang về ngay: chốt SHA từ đầu, smoke test sau deploy (dự án đã có) và diễn tập dựng lại từ tệp. Đáng dùng bộ như bài này khi nhiều người cùng phát hành, cần tách ai được deploy, hoặc khách hàng yêu cầu Jenkins tự host.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -2222,7 +2216,7 @@ deploy-production:
 <li><code>deploy-review</code> reads the preview address from <code>deploy.env</code> (a <em>dotenv</em> file: one <code>NAME=value</code> per line), because the server picks the port at run time.</li>
 <li><code>stop-review</code> sets <code>GIT_STRATEGY: none</code> (fetch no code), so it cannot call scripts from the repository: the <code>ssh</code> command is written directly in YAML.</li>
 </ul>
-<p>Three reasons to boot and scan before pushing: once an image is in the registry, anyone with read access can pull it; a green build does not mean the image runs (on 18/08/2026 cuongthai.com built from the wrong Dockerfile, every step was green and the API returned 502 for about seven minutes); and review apps may be shown to people outside the team.</p>
+<p>Start the image before publishing. A successful build can still produce a container that restarts continuously. A review app also needs its own credentials.</p>
 
 <h3>Reading the DAG: two kinds of pipeline</h3>
 <p><code>needs</code> starts a job as soon as the jobs it needs are done, without waiting for the whole stage. The mechanism was covered in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-7-1-needs-dag">lesson 7.1</a>; here we read this project's own graph.</p>
@@ -2475,7 +2469,7 @@ echo "url=http://$(doc review-host 127.0.0.1):&#36;{dia_chi##*:}"</code></pre>
 <p>It never runs the received string as code (<code>eval</code>): it splits it into words, matches each against a pattern, and refuses anything else. <code>--cap-drop ALL</code>, <code>no-new-privileges</code> and <code>--memory</code> reduce the container's privileges and cap its RAM. They do not make a shared machine safe: review apps run images built from unreviewed code, so <strong>put review on a different machine from production</strong>. An account that can call Docker is close to having full control of the machine.</p>
 
 <h3>Step 4: the smoke test asks for the right version, then rollback</h3>
-<p>A smoke test that only asks "do I get 200" stays green even when the old version is still running. <code>smoke.sh</code> asks two questions: does <code>/health</code> report <em>exactly the SHA just deployed</em>, and are the core routes (API paths) alive. cuongthai.com added a 404 gate after 02/07/2026, when production ran a half-built version with a missing route.</p>
+<p>A 200 can come from an older release. Check the expected SHA and the routes affected by the change.</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Usage: ci/smoke.sh [BASE_URL] [expected SHA]. With no URL it starts the app and stops it.
 set -euo pipefail
@@ -2892,9 +2886,6 @@ git push -u origin main</code></pre>
 <li><strong>Things downloaded from the internet.</strong> The <code>lint</code> job installs a package with <code>apt-get</code>; stricter teams prebuild an image with the tools. Codecov (2021) showed that a tampered script downloaded in CI can send environment variables away.</li>
 </ul>
 
-<h3>What about cuongthai.com?</h3>
-<div class="note-ct"><p>cuongthai.com builds images on a home machine, pushes them to a registry, then runs one script so the VPS pulls and swaps; secrets live in <code>.env</code> on the VPS. Worth adopting now: a smoke test that asks for the right version, and fixing the SHA at the start (on 23/09/2026 the script once pushed whatever <code>HEAD</code> was at push time instead of the deployed commit). Three environments with three keys are unnecessary while one person deploys. Review apps on the same 6 GB VPS that serves users are a bad idea. They become worth building when a second person sends MRs or a client needs previews.</p></div>
-
 <h3>How companies do it</h3>
 <ul>
 <li>Templates live in their own project with an owner, released as protected tags; each application upgrades through an MR.</li>
@@ -3228,7 +3219,7 @@ deploy-production:
 <li><code>deploy-review</code> lấy địa chỉ bản thử từ tệp <code>deploy.env</code> (dạng <em>dotenv</em>: mỗi dòng <code>TÊN=giá trị</code>), vì cổng do máy chủ chọn lúc chạy.</li>
 <li><code>stop-review</code> đặt <code>GIT_STRATEGY: none</code> (không lấy mã), nên không gọi được script trong repo: lệnh <code>ssh</code> viết thẳng trong YAML.</li>
 </ul>
-<p>Ba lý do để quét và bật thử trước khi đẩy: ảnh lên registry rồi thì người có quyền đọc kéo được; "build xanh" không có nghĩa là ảnh chạy được (ngày 18/08/2026 cuongthai.com dựng nhầm Dockerfile, mọi bước xanh mà API chết 502 khoảng bảy phút); và review app là chỗ người ngoài đội có thể được xem.</p>
+<p>Bật thử ảnh trước khi công bố. Build thành công vẫn có thể tạo container khởi động lại liên tục. Ứng dụng duyệt thử cũng cần thông tin xác thực riêng.</p>
 
 <h3>DAG đọc bằng hình: hai loại pipeline</h3>
 <p><code>needs</code> cho job chạy ngay khi job nó cần xong, không chờ hết stage (chặng). Cơ chế đã học ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-7-1-needs-dag">bài 7.1</a>; ở đây ta đọc đồ thị của chính dự án.</p>
@@ -3480,7 +3471,7 @@ echo "url=http://$(doc review-host 127.0.0.1):&#36;{dia_chi##*:}"</code></pre>
 <p>Nó không bao giờ <code>eval</code> (chạy như mã) chuỗi nhận được: tách ra từng chữ, so từng chữ với mẫu, sai là từ chối. <code>--cap-drop ALL</code>, <code>no-new-privileges</code> và <code>--memory</code> bớt quyền và giới hạn RAM của container. Chúng không biến một máy chung thành an toàn: review app chạy ảnh dựng từ mã chưa ai duyệt, nên <strong>đặt review trên máy khác production</strong>. Tài khoản gọi được Docker coi như gần có quyền quản trị cả máy.</p>
 
 <h3>Bước 4: smoke test hỏi đúng bản, rồi mới quay lui</h3>
-<p>Smoke test chỉ hỏi "có trả 200 không" sẽ xanh cả khi bản cũ vẫn đang chạy. <code>smoke.sh</code> hỏi hai câu: <code>/health</code> có báo <em>đúng SHA vừa deploy</em> không, rồi các route (đường dẫn API) cốt lõi có sống không. cuongthai.com có cửa chặn 404 sau lần ngày 02/07/2026 production chạy một bản dựng dở thiếu route.</p>
+<p>Mã 200 có thể đến từ bản cũ. Hãy kiểm tra SHA dự kiến và các tuyến chịu tác động của thay đổi.</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Dùng: ci/smoke.sh [BASE_URL] [SHA mong đợi]. Không có URL thì tự bật app rồi tự tắt.
 set -euo pipefail
@@ -3895,9 +3886,6 @@ git push -u origin main</code></pre>
 <li><strong>Template bị sửa.</strong> Template chạy cùng biến của bạn. Ghim SHA, bảo vệ nhánh của <code>ci-templates</code>. Bài học cùng họ ở GitHub: action <code>tj-actions/changed-files</code> bị chèn mã làm lộ bí mật trong log CI (03/2025, CVE-2025-30066).</li>
 <li><strong>Script tải từ internet.</strong> Job <code>lint</code> cài gói bằng <code>apt-get</code>; đội chặt chẽ sẽ dựng sẵn ảnh có công cụ. Codecov (2021) cho thấy script tải trong CI bị sửa có thể gửi biến môi trường ra ngoài.</li>
 </ul>
-
-<h3>Với cuongthai.com thì sao?</h3>
-<div class="note-ct"><p>cuongthai.com build ảnh ở máy nhà, đẩy lên registry rồi chạy một script để VPS kéo và tráo; bí mật nằm trong <code>.env</code> trên VPS. Phần đáng học ngay: smoke test hỏi đúng phiên bản và chốt SHA từ đầu (ngày 23/09/2026 script từng đẩy <code>HEAD</code> lúc đẩy thay vì commit đã deploy). Ba môi trường với ba khoá chưa cần khi chỉ một người deploy. Review app trên cùng VPS 6 GB đang phục vụ người dùng thì không nên. Khi có người thứ hai gửi MR, hoặc khách cần xem trước, mới đáng dựng.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -5074,10 +5062,6 @@ KẾT LUẬN: đủ điều kiện, trừ N5 chờ số đo thật.</div>
 <p><strong>Scripts downloaded from the internet and run in CI.</strong> In the Codecov case (official security notice, updated from 15 April 2021), the Bash Uploader script was modified to send the CI's environment variables outside, and customers had to rotate all CI secrets. If your CI ever ran <code>curl … | bash</code>, then "a leaked secret" is a real scenario and not only an exercise, and the list of secret names in the README is exactly the list you must rotate when it happens.</p>
 <p><strong>A Jenkins controller that is not updated.</strong> The advisory of 24 January 2024 (CVE-2024-23897, Critical) allowed arbitrary file reads on the controller through the built-in CLI. A number worth putting in your report is "how long from the advisory until my controller was upgraded". The safe way to upgrade is in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-1-sao-luu-nang-cap">lesson 10.1</a>.</p>
 
-<h3>What about cuongthai.com?</h3>
-<p>cuongthai.com already does exactly these things by hand or with a script: images are built on the home machine, the VPS pulls them and swaps the container with <code>deploy-nha.sh</code>, secrets live in a <code>.env</code> on the VPS. Many "drills" there were actually real incidents: on 02/07/2026 production ran a half-built version missing the <code>/api/v1/gifs</code> route so it returned 404; after that incident, the author added a smoke test that blocks a deploy when a route returns 404 (the same family as the missing-route case in lesson 12.2 and as H2 above). On 18/08/2026 the backend image was built from the wrong Dockerfile; build green, push green, swap green, then the API died with 502 for about seven minutes; the lesson "a green build does not mean the image runs" is exactly why lesson 12.2 has <code>thu-anh.sh</code>, which starts the image before pushing. On 23/09/2026 the deploy script pushed <code>HEAD</code> at push time instead of the SHA that was deployed, so 26 undeployed commits reached GitHub; the fix was to pin the SHA at the start, just as <code>nhan-lenh.sh</code> accepts only one 40-character SHA.</p>
-<p>With one VPS, one operator and one script, you do <strong>not</strong> need two CI platforms or a six-line report. You need the core: start a bad version somewhere that is not production and watch how the script reacts, a rollback that really exists, the previous image still in the registry, and one README page saying where the secrets are. The machinery of this lesson is worth the effort when a second person has to operate what you built, or when a client asks for a signed acceptance sheet, as at a handover in an outsourcing company.</p>
-
 <h3>How companies do it</h3>
 <ul>
 <li>A pipeline handover comes with an <strong>acceptance checklist</strong> that people sign (the builder and the receiver). The names differ (acceptance test, UAT, sign-off) but the idea matches this lesson: the pass conditions are written first, and evidence goes with them.</li>
@@ -6249,10 +6233,6 @@ KẾT LUẬN: đủ điều kiện, trừ N5 chờ số đo thật.</div>
 <p><strong>Sao lưu chưa từng phục hồi thử.</strong> Ngày 31/01/2017, GitLab.com xoá nhầm dữ liệu trên máy CSDL chính khi xử lý một sự cố nhân bản; dịch vụ ngừng nhiều giờ và mất vĩnh viễn thay đổi dữ liệu trong khoảng 17:20 tới 00:00 UTC. Bản dùng được là một snapshot do một kỹ sư tạo tay khoảng sáu giờ trước, vì nhiều cơ chế sao lưu khác không chạy được như mọi người tưởng. Bài học trong báo cáo của chính GitLab (<a href="https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/" target="_blank" rel="noopener">postmortem</a>): sao lưu chỉ có giá trị khi đã diễn tập phục hồi. Diễn tập 2b và 3 là cùng một tinh thần ở quy mô một pipeline: "có đường quay lui" chỉ đúng khi bạn đã thật sự đi qua nó.</p>
 <p><strong>Script tải từ internet chạy trong CI.</strong> Với Codecov (thông báo bảo mật chính thức, cập nhật từ 15/04/2021), script Bash Uploader bị sửa để gửi biến môi trường của CI ra ngoài, và khách hàng phải xoay toàn bộ bí mật CI. Nếu CI của bạn từng chạy <code>curl … | bash</code>, thì "bí mật lộ" là kịch bản có thật chứ không chỉ là bài tập, và danh sách tên bí mật trong README chính là danh sách bạn phải xoay khi chuyện đó xảy ra.</p>
 <p><strong>Controller Jenkins không cập nhật.</strong> Advisory ngày 24/01/2024 (CVE-2024-23897, mức Critical) cho phép đọc tệp tuỳ ý trên controller qua CLI tích hợp. Một con số đáng đặt vào biên bản của bạn là "từ lúc advisory ra tới lúc controller của mình được nâng cấp là bao lâu". Cách nâng cấp an toàn đã ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-10-1-sao-luu-nang-cap">bài 10.1</a>.</p>
-
-<h3>Với cuongthai.com thì sao?</h3>
-<p>cuongthai.com đang làm tay hoặc bằng script chính những việc này: build ảnh ở máy nhà, VPS kéo ảnh về và tráo container bằng <code>deploy-nha.sh</code>, bí mật nằm trong <code>.env</code> trên VPS. Nhiều lần "diễn tập" ở đó thực ra là sự cố thật: ngày 02/07/2026 production chạy một bản build dựng dở, thiếu route <code>/api/v1/gifs</code> nên trả 404; sau sự cố đó, tác giả thêm một smoke test để chặn deploy khi route trả 404 (cùng họ với kiểu mất route ở bài 12.2 và với H2 ở trên). Ngày 18/08/2026, ảnh backend dựng nhầm Dockerfile, build xanh, đẩy xanh, tráo xanh rồi API chết 502 khoảng bảy phút; bài học "build xanh không có nghĩa là ảnh chạy được" chính là lý do bài 12.2 có <code>thu-anh.sh</code> bật thử ảnh trước khi đẩy. Ngày 23/09/2026 script deploy đẩy <code>HEAD</code> lúc đẩy thay vì đúng SHA đã deploy, nên 26 commit chưa deploy lọt lên GitHub; cách sửa là chốt SHA ngay lúc bắt đầu, đúng như <code>nhan-lenh.sh</code> chỉ nhận một SHA 40 ký tự.</p>
-<p>Với một VPS, một người vận hành, một script, bạn <strong>không cần</strong> hai nền CI hay biên bản sáu dòng. Bạn cần phần lõi: bật thử bản hỏng ở một nơi không phải production rồi xem script phản ứng, quay lui có thật, kho ảnh còn bản trước, và một trang README ghi bí mật nằm đâu. Cơ chế của bài này đáng bỏ công khi có người thứ hai phải vận hành thứ bạn dựng, hoặc khi khách hàng yêu cầu một tờ nghiệm thu ký tên, đúng như lúc bàn giao ở công ty outsourcing.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>

@@ -150,7 +150,7 @@ LOG_MAX_SIZE=500m
 [exit 0]</div>
 <p>The script says <code>ok</code> while the value is <code>500m</code>. It only asks "is there such a line?", never "is the value right?". The gap between what you wrote and reality is called <strong>drift</strong> — someone repainted the wall without telling you.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "the script re-ran without errors" means the server is right.</strong> No error only proves the script did not trip. A check like "file exists, skip" keeps the script silent about a wrong value. Avoid it by checking the <em>value</em> (better: the value actually <em>in effect</em>), not just existence.</p></div>
-<p>cuongthai.com has met exactly this "written but not in effect" problem: an extra SSH config file named <code>70-…</code> lost to <code>50-cloud-init</code>, because <code>sshd</code> takes the first value it reads. The file was there and its content was right, yet the machine did not follow it. The real desired state is "sshd is running with setting X", verified with <code>sshd -T</code>.</p>
+<p>Check the effective settings after editing a configuration file. A setting read earlier may still take precedence.</p>
 
 <h3>Converging on the state: compare the value, fix only the gap</h3>
 <p>Upgrade the script: compare the exact value, rewrite if wrong. Create <code>setup-converge.sh</code>:</p>
@@ -554,15 +554,15 @@ docker compose up -d --remove-orphans
 docker compose down</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine may not use Docker) — on your machine you should see:</strong> according to the <code>docker compose up</code> documentation, a container is recreated only when the service configuration or image changed, so the second command replaces nothing. After removing <code>cache</code> from the file, its old container becomes an <strong>orphan</strong> and stays until you add <code>--remove-orphans</code>. Done when: before that flag <code>docker ps -a</code> still lists the <code>cache</code> container, and after it the container is gone.</p></div>
 
-<h3>Compared with the cuongthai.com deploy script</h3>
-<p>cuongthai.com runs Docker Compose on one VPS. <code>deploy-nha.sh</code> follows a sequence: build images on a home machine, push to a registry, the VPS pulls and swaps containers, then a smoke test (calls the main routes). It is <strong>imperative</strong> for orchestration, on top of a <strong>declarative</strong> file (Compose) for running containers. That mix is normal: "build, then push, then swap" really is an ordered sequence of steps.</p>
+<h3>A script and a desired state</h3>
+<p>Imagine a team delivering a new search feature. A script can build and publish a release. The configuration should declare which version and which settings the service needs.</p>
 <table>
 <thead><tr><th>What really happened</th><th>Seen through "desired state"</th><th>Lesson:</th></tr></thead>
 <tbody>
-<tr><td>2026-09-23: the script pushed <code>HEAD</code> at push time instead of the deployed commit, and 26 undeployed commits reached GitHub</td><td>The goal was not pinned; it moved while the script ran</td><td>Pin the commit hash (SHA) at the start and use that SHA in every step</td></tr>
-<tr><td>2026-07-02: production ran a half-built image and <code>/api/v1/gifs</code> returned 404</td><td>"The steps ran" does not prove "the result is right"</td><td>Check the result: a smoke test blocks 404 routes</td></tr>
-<tr><td><code>deploy-nha.sh</code> had never deployed an nginx change</td><td>The bind-mounted file is outside the image, and no step handled it</td><td>What is in neither the description nor a step does not travel by itself</td></tr>
-<tr><td>2026-07-03: two deploy processes raced and the feed returned 500 errors</td><td>Two processes moved the system at once, with nothing keeping the order</td><td>One deploy path, fixed order. Terraform uses state locking (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">lesson 4.2</a>)</td></tr>
+<tr><td>The branch moves while the build runs</td><td>The goal was not pinned; it moved while the script ran</td><td>Pin the commit hash (SHA) at the start and use that SHA in every step</td></tr>
+<tr><td>The search route returns 404</td><td>"The steps ran" does not prove "the result is right"</td><td>Check the result: a smoke test blocks 404 routes</td></tr>
+<tr><td>The proxy still serves the old rules</td><td>The bind-mounted file is outside the image, and no step handled it</td><td>What is in neither the description nor a step does not travel by itself</td></tr>
+<tr><td>Two releases overlap</td><td>Two processes moved the system at once, with nothing keeping the order</td><td>One deploy path, fixed order. Terraform uses state locking (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">lesson 4.2</a>)</td></tr>
 </tbody>
 </table>
 <p><strong>When is a script still enough?</strong> One VPS, one operator, and the job is a one-off chain of actions (build, push, run a migration — a database structure change, smoke test): a clear script is a good choice. A declarative tool pays off for things that <em>persist</em> and must stay right: DNS records, an R2 bucket, firewall rules, packages and services on a machine; especially when you must rebuild, add a second environment, or a second person edits.</p>
@@ -808,7 +808,7 @@ LOG_MAX_SIZE=500m
 [exit 0]</div>
 <p>Script báo <code>ok</code> trong khi giá trị đang là <code>500m</code>. Nó chỉ hỏi "có dòng này chưa", không hỏi "giá trị có đúng không". Chỗ lệch giữa điều bạn viết và thực tế gọi là <strong>drift</strong> (trôi lệch) — như có người lén sơn lại tường mà không báo.</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "script chạy lại không lỗi" nghĩa là server đúng.</strong> Không lỗi chỉ chứng minh script không vấp. Một câu kiểm kiểu "tệp tồn tại thì bỏ qua" làm script im lặng trước giá trị sai. Cách tránh: kiểm <em>giá trị</em> (hoặc tốt hơn: kiểm giá trị đang <em>có hiệu lực</em>), không chỉ kiểm sự tồn tại.</p></div>
-<p>cuongthai.com từng gặp đúng loại chuyện "đã ghi mà không có hiệu lực": một tệp cấu hình SSH phụ tên <code>70-…</code> thua tệp <code>50-cloud-init</code>, vì <code>sshd</code> lấy giá trị đọc được đầu tiên. Tệp có đó, nội dung đúng, nhưng máy không làm theo. Trạng thái mong muốn thật sự là "sshd đang chạy với thiết lập X", kiểm bằng <code>sshd -T</code>.</p>
+<p>Sau khi sửa tệp cấu hình, hãy kiểm tra giá trị có hiệu lực. Giá trị đọc trước có thể vẫn được ưu tiên.</p>
 
 <h3>Hội tụ về trạng thái: so giá trị, rồi sửa đúng chỗ lệch</h3>
 <p>Nâng script lên: so đúng giá trị, sai thì viết lại. Tạo <code>setup-converge.sh</code>:</p>
@@ -1212,15 +1212,15 @@ docker compose up -d --remove-orphans
 docker compose down</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không được dùng Docker) — trên máy bạn, cần thấy:</strong> theo tài liệu <code>docker compose up</code>, container chỉ bị tạo lại khi cấu hình dịch vụ hoặc ảnh đã đổi, nên lệnh thứ hai không thay container. Sau khi xoá <code>cache</code> khỏi tệp, container cũ của nó thành <strong>orphan</strong> (mồ côi) và còn đó, cho tới khi bạn thêm <code>--remove-orphans</code>. Đạt khi: trước cờ đó <code>docker ps -a</code> còn thấy container <code>cache</code>, sau cờ đó thì hết.</p></div>
 
-<h3>So với script deploy của cuongthai.com</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS. <code>deploy-nha.sh</code> đi theo trình tự: build ảnh ở máy nhà, đẩy lên registry, VPS kéo về và tráo container, rồi smoke test (gọi thử các route chính). Đó là <strong>mệnh lệnh</strong> ở khâu điều phối, dựa trên một tệp <strong>khai báo</strong> (Compose) ở khâu chạy container. Phối hợp như vậy là bình thường: "build rồi mới đẩy rồi mới tráo" vốn là các bước có thứ tự.</p>
+<h3>Script và trạng thái mong muốn</h3>
+<p>Giả sử nhóm phát hành tính năng tìm kiếm. Script có thể dựng và công bố bản mới. Cấu hình cần khai báo phiên bản và các thiết lập dịch vụ cần dùng.</p>
 <table>
 <thead><tr><th>Chuyện thật</th><th>Nhìn bằng "trạng thái mong muốn"</th><th>Bài học</th></tr></thead>
 <tbody>
-<tr><td>23/09/2026: script đẩy <code>HEAD</code> lúc đẩy thay vì commit đã deploy, 26 commit chưa deploy lọt lên GitHub</td><td>Cái đích không được chốt; nó trôi trong lúc script chạy</td><td>Chốt mã commit (SHA) ngay lúc bắt đầu, mọi bước dùng đúng SHA đó</td></tr>
-<tr><td>02/07/2026: production chạy bản build dở, <code>/api/v1/gifs</code> trả 404</td><td>"Các bước đã chạy" không chứng minh "kết quả đúng"</td><td>Kiểm kết quả: smoke test chặn route 404</td></tr>
-<tr><td><code>deploy-nha.sh</code> chưa bao giờ deploy thay đổi nginx</td><td>Tệp bind-mount nằm ngoài ảnh, và không bước nào lo cho nó</td><td>Thứ không nằm trong mô tả hay trong bước nào thì không tự đi theo</td></tr>
-<tr><td>03/07/2026: hai quy trình deploy đua nhau, feed trả lỗi 500</td><td>Hai quy trình cùng lúc kéo hệ thống đi, không ai giữ trình tự</td><td>Một đường deploy, trình tự cố định. Terraform dùng khoá state (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">bài 4.2</a>)</td></tr>
+<tr><td>Nhánh có commit mới trong lúc build</td><td>Cái đích không được chốt; nó trôi trong lúc script chạy</td><td>Chốt mã commit (SHA) ngay lúc bắt đầu, mọi bước dùng đúng SHA đó</td></tr>
+<tr><td>Tuyến tìm kiếm trả 404</td><td>"Các bước đã chạy" không chứng minh "kết quả đúng"</td><td>Kiểm kết quả: smoke test chặn route 404</td></tr>
+<tr><td>Proxy vẫn dùng luật cũ</td><td>Tệp bind-mount nằm ngoài ảnh, và không bước nào lo cho nó</td><td>Thứ không nằm trong mô tả hay trong bước nào thì không tự đi theo</td></tr>
+<tr><td>Hai lượt phát hành chạy chồng nhau</td><td>Hai quy trình cùng lúc kéo hệ thống đi, không ai giữ trình tự</td><td>Một đường deploy, trình tự cố định. Terraform dùng khoá state (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">bài 4.2</a>)</td></tr>
 </tbody>
 </table>
 <p><strong>Khi nào script vẫn đủ?</strong> Một VPS, một người vận hành, việc là một chuỗi hành động một lần (build, đẩy, chạy migration — bước đổi cấu trúc cơ sở dữ liệu, smoke test): script rõ ràng là lựa chọn tốt. Công cụ khai báo đáng dùng khi có thứ <em>tồn tại lâu dài</em> mà bạn cần giữ đúng: bản ghi DNS, bucket R2, tường lửa, gói và dịch vụ trên máy; nhất là khi phải dựng lại, có môi trường thứ hai, hoặc có người thứ hai cùng sửa.</p>
@@ -1859,22 +1859,16 @@ round 3  ansible-side    changed  22,80,443 -&gt; 22,443</div>
 <p>The first output line says "SIMULATION (not real Terraform/Ansible) — rule: whoever runs last wins". From round two every run is <code>changed</code>, and whether port 80 is open depends on who ran last. Neither tool reports a "conflict", because each only sees a machine that differs from its wish. (In real life a vendor firewall and <code>ufw</code> inside the machine are <em>two</em> separate layers; this simulation is about exactly <em>one</em> setting written by both sides.)</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "declare it in both places to be safe".</strong> Declaring twice adds no safety, it starts a tug-of-war. Avoid it: keep a table "this thing — which tool owns it" in the repository README, exactly one owner per thing.</p></div>
 
-<h3>How cuongthai.com does these three jobs today</h3>
+<h3>Three jobs in a hypothetical project</h3>
 <table>
 <thead><tr><th>Job</th><th>Today</th><th>Comment</th></tr></thead>
 <tbody>
 <tr><td>Provisioning (VPS, Cloudflare DNS, R2 bucket)</td><td>Built by hand</td><td>Candidate for Terraform, starting with DNS and R2</td></tr>
 <tr><td>Machine configuration (SSH, Docker, nginx)</td><td>Done by hand on the VPS</td><td>Candidate for Ansible</td></tr>
-<tr><td>Application image building</td><td>Built on a home machine, pushed to a registry, the VPS only pulls and swaps containers</td><td>Already immutable at the application layer</td></tr>
+<tr><td>Application image building</td><td>Build once and publish to a registry</td><td>Already immutable at the application layer</td></tr>
 </tbody>
 </table>
-<p>One system can be mutable <em>and</em> immutable: containers are replaced while the VPS underneath is edited in place. Real stories show the boundaries:</p>
-<ul>
-<li><strong>18/08/2026:</strong> the backend image was built from the wrong Dockerfile; build, push and swap were all green, then the API returned 502 for about seven minutes. Immutability does <em>not</em> make an image correct. Run the image before pushing it.</li>
-<li><strong>Building on the VPS</strong> once got killed by the operating system for running out of RAM (exit 137), and the build cache once swelled to 7.6 GB on the disk holding PostgreSQL. Building images elsewhere separates the factory from the home.</li>
-<li><strong><code>deploy-nha.sh</code> never deployed nginx changes:</strong> the bind-mounted config file (attached straight from the host into the container) lives outside the image. What is not in the image needs another owner.</li>
-<li><strong>An sshd drop-in named <code>70-</code> lost to <code>50-cloud-init</code>:</strong> the file was written but had no effect. A configuration tool reporting <code>changed</code> only proves it wrote; verify the effect, for example with <code>sshd -T</code>.</li>
-</ul>
+<p>A container may be replaced while its host is configured in place. Check the two layers independently.</p>
 <div class="note-ct"><p><strong>When is it not needed yet?</strong> One VPS, one person, Compose and a script: keeping that works fine. Add Ansible when you have to rebuild the machine (or fear you cannot). Add Terraform when DNS records, buckets and rules are so many you no longer know who changed what. Packer and golden images pay off when machines are created often or many identical ones are needed; with one VPS, usually not yet.</p></div>
 
 <h3>What if…, and the attacker's angle</h3>
@@ -2519,22 +2513,16 @@ round 3  ansible-side    changed  22,80,443 -&gt; 22,443</div>
 <p>Từ vòng hai, lần chạy nào cũng <code>changed</code>, và cổng 80 mở hay đóng tuỳ ai chạy sau. Không công cụ nào báo "có xung đột", vì mỗi bên chỉ thấy máy bị lệch so với ý mình. (Ngoài đời, tường lửa của nhà cung cấp và <code>ufw</code> trong máy là <em>hai</em> lớp khác nhau; mô phỏng này nói về đúng <em>một</em> thiết lập bị hai bên ghi.)</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "cứ khai ở cả hai nơi cho chắc".</strong> Khai trùng không làm chắc hơn, nó làm hai bên giằng co. Cách tránh: viết một bảng "thứ này — công cụ nào làm chủ" ngay trong README của repo, mỗi thứ đúng một chủ.</p></div>
 
-<h3>cuongthai.com đang làm ba việc này thế nào</h3>
+<h3>Ba công việc trong dự án giả định</h3>
 <table>
 <thead><tr><th>Công việc</th><th>Hiện tại</th><th>Nhận xét</th></tr></thead>
 <tbody>
 <tr><td>Cấp phát (VPS, DNS Cloudflare, bucket R2)</td><td>Dựng tay</td><td>Ứng viên cho Terraform, bắt đầu từ DNS và R2</td></tr>
 <tr><td>Cấu hình máy (SSH, Docker, nginx)</td><td>Làm tay trên VPS</td><td>Ứng viên cho Ansible</td></tr>
-<tr><td>Dựng image ứng dụng</td><td>Build ở máy nhà, đẩy lên registry, VPS chỉ kéo và tráo container</td><td>Đã theo kiểu bất biến ở tầng ứng dụng</td></tr>
+<tr><td>Dựng image ứng dụng</td><td>Dựng một lần rồi đẩy lên registry</td><td>Đã theo kiểu bất biến ở tầng ứng dụng</td></tr>
 </tbody>
 </table>
-<p>Một hệ có thể <em>vừa</em> mutable <em>vừa</em> immutable: container được thay mới, còn cái VPS bên dưới được sửa tại chỗ. Mấy chuyện thật cho thấy ranh giới:</p>
-<ul>
-<li><strong>18/08/2026:</strong> ảnh backend dựng nhầm Dockerfile; build, đẩy, tráo đều xanh rồi API trả 502 khoảng bảy phút. Bất biến <em>không</em> làm image đúng. Image phải được chạy thử trước khi đẩy.</li>
-<li><strong>Build ngay trên VPS</strong> từng bị hệ điều hành giết vì hết RAM (exit 137), cache build từng phình 7,6 GB trên đĩa chứa PostgreSQL. Dựng image ở nơi khác là tách việc "đúc" khỏi máy "ở".</li>
-<li><strong><code>deploy-nha.sh</code> chưa bao giờ deploy thay đổi nginx:</strong> tệp cấu hình bind-mount (gắn thẳng từ máy vào container) nằm ngoài ảnh. Thứ không nằm trong image thì phải có người khác làm chủ.</li>
-<li><strong>Drop-in sshd tên <code>70-</code> thua <code>50-cloud-init</code>:</strong> tệp đã ghi nhưng không có hiệu lực. Công cụ cấu hình báo <code>changed</code> chỉ chứng minh đã ghi; phải kiểm hiệu lực, ví dụ bằng <code>sshd -T</code>.</li>
-</ul>
+<p>Có thể thay container còn máy chủ vẫn được cấu hình tại chỗ. Hãy kiểm tra riêng hai tầng.</p>
 <div class="note-ct"><p><strong>Khi nào chưa cần?</strong> Một VPS, một người, Compose và script: giữ nguyên cũng chạy tốt. Nên thêm Ansible khi bạn phải dựng lại máy (hoặc sợ không dựng lại được). Nên thêm Terraform khi DNS, bucket, quy tắc đã nhiều tới mức không nhớ ai sửa gì. Packer và golden image đáng công khi tạo máy thường xuyên hoặc cần nhiều máy giống hệt nhau; với một VPS thì thường là chưa.</p></div>
 
 <h3>Nếu… thì sao, và góc kẻ xấu</h3>
@@ -3020,15 +3008,12 @@ the constraint may lead to other errors or unexpected behavior.
 <div class="lz-step"><span class="lz-k">Question 4</span><span class="lz-t">Who will maintain it?</span><span class="lz-d">A team strong in TypeScript: Pulumi is worth a try. Mixed developers and operators: HCL.</span></div>
 </div>
 <table><thead><tr><th>Situation</th><th>Suggestion</th><th>Reason</th></tr></thead><tbody>
-<tr><td>One VPS + Cloudflare, one person (like cuongthai.com)</td><td>Terraform or OpenTofu for DNS/R2; Ansible for the machine</td><td>Two tools, one job each, plenty of documentation</td></tr>
+<tr><td>One VPS + Cloudflare, one person (like LabFlow)</td><td>Terraform or OpenTofu for DNS/R2; Ansible for the machine</td><td>Two tools, one job each, plenty of documentation</td></tr>
 <tr><td>A university group project (SWP391) deployed to one machine</td><td>Docker Compose + a README; add Ansible if the machine is rebuilt often</td><td>Few cloud resources to manage yet</td></tr>
 <tr><td>A client project on AWS only, team writes TypeScript</td><td>CDK, if the client agrees</td><td>AWS keeps state, same language as the application</td></tr>
 <tr><td>A company selling a hosted Terraform-running platform</td><td>Ask legal; consider OpenTofu</td><td>Exactly where the BSL condition applies</td></tr>
 </tbody></table>
 <p>These are suggestions, not laws. This course picks <strong>Terraform (typeable as OpenTofu) + Ansible</strong>, with Packer in Chapter 9. One rule matters more than tool names: <em>each thing has exactly one owner</em>.</p>
-<h3>cuongthai.com: when nothing needs to change yet</h3>
-<p>Today the site runs Cloudflare → nginx → Docker Compose on one VPS; images are built on a home machine, then the <code>deploy-nha.sh</code> script has the VPS pull and swap them. Docker Compose is already a declarative description of the application layer. What is still built by hand: DNS records, R2 buckets and the configuration inside the machine. Terraform/OpenTofu becomes worth adding when an environment must be rebuilt or duplicated, or when a second person edits the infrastructure; Ansible when a second machine must be set up or the old one rebuilt. Swapping the deploy script for Pulumi or CDK just because you like TypeScript solves nothing yet.</p>
-
 <h3>What if…, and the attacker's view</h3>
 <p><strong>What if</strong> a client insists on a tool you never learned? Read the new tool with the four questions at the top: which job, written in what, where the record lives, which licence. Then find its "look first" command (plan, preview, change set, check) before learning its "do it" command.</p>
 <p><strong>Attacker's view:</strong> running Pulumi or CDK is <em>running a program</em>, with every package it imports. Terraform is not harmless either: providers are real programs running on whatever machine runs the plan. So "only a plan" on a stranger's pull request, in CI that holds cloud tokens, is still running a stranger's code. A real supply chain lesson: in 2021, Codecov's Bash Uploader script was modified to send CI environment variables out, and customers had to rotate (replace) all their CI secrets. Defence: pin versions of tools, providers and packages; keep lock files; use narrowly scoped tokens; give no secrets to pipelines for outsiders' PRs.</p>
@@ -3487,15 +3472,12 @@ the constraint may lead to other errors or unexpected behavior.
 <div class="lz-step"><span class="lz-k">Câu 4</span><span class="lz-t">Ai sẽ bảo trì?</span><span class="lz-d">Cả đội giỏi TypeScript: Pulumi đáng thử. Đội lẫn dev và vận hành: HCL.</span></div>
 </div>
 <table><thead><tr><th>Tình huống</th><th>Gợi ý</th><th>Lý do</th></tr></thead><tbody>
-<tr><td>Một VPS + Cloudflare, một người (như cuongthai.com)</td><td>Terraform hoặc OpenTofu cho DNS/R2; Ansible cho máy</td><td>Hai công cụ, mỗi cái một việc, tài liệu nhiều</td></tr>
+<tr><td>Một VPS + Cloudflare, một người (như LabFlow)</td><td>Terraform hoặc OpenTofu cho DNS/R2; Ansible cho máy</td><td>Hai công cụ, mỗi cái một việc, tài liệu nhiều</td></tr>
 <tr><td>Đồ án nhóm SWP391 triển khai lên một máy</td><td>Docker Compose + README; thêm Ansible nếu phải dựng lại máy nhiều lần</td><td>Chưa nhiều tài nguyên cloud để quản</td></tr>
 <tr><td>Dự án khách chỉ dùng AWS, đội viết TypeScript</td><td>CDK, nếu khách đồng ý</td><td>AWS giữ state, cùng ngôn ngữ với ứng dụng</td></tr>
 <tr><td>Công ty bán nền tảng chạy hộ Terraform</td><td>Hỏi pháp chế; cân nhắc OpenTofu</td><td>Đúng chỗ điều kiện BSL chạm tới</td></tr>
 </tbody></table>
 <p>Đây là gợi ý, không phải luật. Khoá này chọn <strong>Terraform (gõ được bằng OpenTofu) + Ansible</strong>, và Packer ở Chương 9. Quy tắc quan trọng hơn tên công cụ: <em>một thứ chỉ có một chủ</em>.</p>
-<h3>cuongthai.com: khi nào chưa cần đổi gì</h3>
-<p>Hiện web chạy Cloudflare → nginx → Docker Compose trên một VPS; ảnh được build ở máy nhà, rồi script <code>deploy-nha.sh</code> cho VPS kéo về và tráo. Docker Compose đã là một bản khai báo cho tầng ứng dụng. Phần còn dựng tay là bản ghi DNS, bucket R2 và cấu hình bên trong máy. Chỉ đáng thêm Terraform/OpenTofu khi phải dựng lại hoặc nhân đôi môi trường, hoặc khi người thứ hai cùng sửa hạ tầng; chỉ đáng thêm Ansible khi phải dựng máy thứ hai hoặc dựng lại máy cũ. Còn đổi script deploy lấy Pulumi hay CDK chỉ vì thích TypeScript thì chưa giải quyết việc gì.</p>
-
 <h3>Nếu… thì sao, và góc kẻ xấu</h3>
 <p><strong>Nếu</strong> khách bắt dùng công cụ bạn chưa học? Dùng bốn câu hỏi ở đầu bài để đọc công cụ mới: nó làm việc gì, viết bằng gì, giữ sổ ở đâu, giấy phép gì. Rồi tìm lệnh "xem trước" của nó (plan, preview, change set, check) trước khi học lệnh "làm".</p>
 <p><strong>Góc kẻ xấu:</strong> chạy Pulumi hay CDK là <em>chạy chương trình</em>, kèm mọi gói nó nhập vào. Terraform cũng không vô hại: provider là chương trình thật chạy trên máy chạy plan. Vì vậy "chỉ plan thôi" trên một pull request lạ, trong CI đang giữ token cloud, vẫn là chạy mã người lạ. Bài học chuỗi cung ứng có thật: năm 2021, script Bash Uploader của Codecov bị sửa để gửi biến môi trường của CI ra ngoài, và khách hàng phải xoay (đổi mới) toàn bộ bí mật CI. Cách phòng: ghim phiên bản công cụ, provider, gói; giữ tệp khoá phiên bản; token phạm vi hẹp; không đưa bí mật cho pipeline của PR từ người ngoài.</p>
@@ -3945,7 +3927,7 @@ another operation after the plan was created.</div>
 <tr><td>Apply before merging</td><td>A failed apply is fixed inside the PR; main never holds something that did not run.</td><td>Two open PRs easily step on each other.</td></tr>
 <tr><td>Merge, then apply</td><td>Apply only from main, a single path.</td><td>You must plan again and compare; if apply fails, main is ahead of reality.</td></tr>
 </tbody></table>
-<p>A small team working by hand can use this rule: merge, note the commit hash (SHA), run plan <code>-out</code> at that exact commit, compare with the approved one, stop if it differs. cuongthai.com learned a lesson of the same kind: on 23/09/2026 its deploy script pushed <code>HEAD</code> <em>as of push time</em> instead of the deployed commit, so 26 undeployed commits reached GitHub. The fix was to pin the SHA at the very start.</p>
+<p>A small team working by hand can use this rule: merge, note the commit hash (SHA), run plan <code>-out</code> at that exact commit, compare with the approved one, stop if it differs.</p>
 
 <h3>Plans and state hold secrets, even when the screen hides them</h3>
 <p>The variable <code>db_password</code> has <code>sensitive = true</code>. Set a <em>fake</em> password through an environment variable:</p>
@@ -4123,10 +4105,6 @@ OK: nothing is destroyed</div>
 <li>Review new providers, new modules and every change under <code>.github/</code> carefully.</li>
 </ul>
 <p>CI pipelines are real targets: according to the PyPI blog (11 December 2024), attackers took over a GitHub Actions workflow of the Ultralytics project and published malicious releases to PyPI. It was not a Terraform case, but the lesson carries over: whatever runs in CI with secrets must be reviewed like production code.</p>
-
-<h3>cuongthai.com: what it does today, and when this is worth it</h3>
-<div class="note-ct"><p>cuongthai.com runs on one VPS with Docker Compose, deploys with a script run by hand, and GitHub Actions only lints and type-checks the code and does not deploy. Something that happened: <code>deploy-nha.sh</code> had never deployed an nginx change, because the bind-mounted config file (mounted from the host into the container) lives outside the image. Edited in the repo, merged, and the server still ran the old file. That is why step 6, "confirm", exists: <em>merged</em> is not <em>in effect</em>.</p></div>
-<p>Two races (03/07 and 06/07/2026), when deploys ran automatically on push, lead to a similar rule for apply: one path, one run at a time. What about plans for DNS and R2? With a single editor, a few records and rare changes, careful notes plus a script are still enough. Terraform plus PRs pays off when two or more people change infrastructure, when you need to rebuild or add environments, or when one wrong edit takes the site down. Working alone, still open a PR and read the plan: approving your own work is no control, but it is a pause in which you read.</p>
 
 <h3>What if…</h3>
 <ul>
@@ -4549,7 +4527,7 @@ another operation after the plan was created.</div>
 <tr><td>Apply trước khi gộp</td><td>Apply hỏng thì sửa ngay trong PR; main không chứa thứ chưa chạy được.</td><td>Hai PR mở cùng lúc dễ giẫm nhau.</td></tr>
 <tr><td>Gộp rồi mới apply</td><td>Chỉ apply từ main, một đường duy nhất.</td><td>Phải plan lại và so; apply hỏng thì main đã đi trước thực tế.</td></tr>
 </tbody></table>
-<p>Đội nhỏ làm tay có thể theo quy tắc: gộp, ghi lại mã commit (SHA), plan <code>-out</code> tại đúng commit đó, so với bản đã duyệt, khác thì dừng. cuongthai.com đã học điều cùng loại: ngày 23/09/2026 script deploy đẩy <code>HEAD</code> <em>lúc đẩy</em> thay vì đúng commit đã deploy, làm 26 commit chưa deploy lọt lên GitHub. Cách sửa là chốt SHA ngay lúc bắt đầu.</p>
+<p>Đội nhỏ làm tay có thể theo quy tắc: gộp, ghi lại mã commit (SHA), plan <code>-out</code> tại đúng commit đó, so với bản đã duyệt, khác thì dừng.</p>
 
 <h3>Plan và state chứa bí mật, kể cả khi màn hình che</h3>
 <p>Biến <code>db_password</code> có <code>sensitive = true</code>. Đặt một mật khẩu <em>giả</em> qua biến môi trường:</p>
@@ -4727,10 +4705,6 @@ OK: nothing is destroyed</div>
 <li>Review kỹ provider mới, module mới và mọi thay đổi trong <code>.github/</code>.</li>
 </ul>
 <p>Pipeline CI là mục tiêu thật: theo blog của PyPI (11/12/2024), kẻ tấn công chiếm workflow GitHub Actions của dự án Ultralytics rồi phát hành các bản độc hại lên PyPI. Đó không phải vụ về Terraform, nhưng bài học áp được: thứ chạy trong CI kèm bí mật phải được review như mã chạy ở production.</p>
-
-<h3>cuongthai.com: đang làm gì, và khi nào mới đáng</h3>
-<div class="note-ct"><p>cuongthai.com chạy trên một VPS với Docker Compose, deploy bằng script chạy tay, GitHub Actions chỉ chạy lint/typecheck (soát lỗi và kiểu) cho code, không deploy. Một chuyện đã gặp: <code>deploy-nha.sh</code> chưa bao giờ deploy thay đổi nginx, vì tệp cấu hình được bind-mount (gắn từ máy chủ vào container) nằm ngoài ảnh. Sửa trong repo, gộp xong, mà máy chủ vẫn chạy bản cũ. Đó là lý do bước 6 "xác nhận" tồn tại: <em>đã gộp</em> khác <em>đã có hiệu lực</em>.</p></div>
-<p>Hai lần đua nhau (03/07 và 06/07/2026) khi deploy tự chạy lúc push cũng dẫn tới quy tắc tương tự cho apply: một đường duy nhất, một lượt một lúc. Còn plan cho DNS và R2 thì sao? Nếu chỉ một người sửa, vài bản ghi, hiếm khi đổi, thì ghi chú cẩn thận kèm script vẫn đủ. Đáng đưa vào Terraform + PR khi có từ hai người sửa hạ tầng, khi cần dựng lại hay nhân thêm môi trường, hoặc khi một lần sửa sai đủ làm web chết. Một mình thì vẫn nên mở PR và đọc plan: bạn không "duyệt" được cho chính mình theo nghĩa kiểm soát, nhưng có một khoảng dừng để đọc.</p>
 
 <h3>Nếu… thì sao</h3>
 <ul>
@@ -5391,8 +5365,8 @@ npx cdk destroy LabFlowStorage-dev</code></pre>
 <div class="callout warn"><p><strong>Only <code>synth</code> was run while writing (CDK CLI 2.1149.0, temporary project); <code>bootstrap</code>, <code>diff</code>, <code>deploy</code> and <code>destroy</code> were not. On your machine you should see:</strong> <code>synth</code> prints a YAML template you can read; <code>diff</code> shows which resources are added, removed or replaced; <code>deploy</code> creates a stack visible in the CloudFormation console. Done when: you can point to 3 <code>AWS::S3::Bucket</code> resources in the template. The <code>CDKToolkit</code> stack is not removed by destroying your application.</p></div>
 <p>CloudFormation <strong>rolls back</strong> (undoes) a failed update by itself. If the rollback also fails, the stack is stuck in <code>UPDATE_ROLLBACK_FAILED</code> and cannot be updated until you run "continue update rollback" (<code>aws cloudformation continue-update-rollback</code>). A template also has a limit of 500 resources, so large systems split into several stacks. A loop in CDK reaches that limit sooner than you expect.</p>
 
-<h3>Cloudflare and cuongthai.com</h3>
-<p>cuongthai.com's infrastructure is Cloudflare (DNS, R2) plus one VPS. CDK produces CloudFormation, so it is an AWS tool and does not fit this job. Pulumi does have a Cloudflare provider:</p>
+<h3>Choosing a Cloudflare provider</h3>
+<p>Suppose LabFlow needs DNS and object storage. CDK produces CloudFormation, so it is an AWS tool and does not fit this job. Pulumi does have a Cloudflare provider:</p>
 <pre><code class="language-typescript">import * as pulumi from '@pulumi/pulumi';
 import * as cloudflare from '@pulumi/cloudflare';
 
@@ -5414,7 +5388,7 @@ new cloudflare.DnsRecord('lab', {
   proxied: true,
 });</code></pre>
 <p>(Not run in this lesson: it needs Pulumi, <code>@pulumi/cloudflare</code> and a Cloudflare token. <code>192.0.2.10</code> is an address reserved for documentation.) If you try it, use a narrowly scoped token on your test zone, passed through the <code>CLOUDFLARE_API_TOKEN</code> environment variable, never written in code.</p>
-<p>Today deployment runs through the <code>deploy-nha.sh</code> script, and DNS and buckets are set up by hand. For one VPS, one person and a few records, that is still enough. Moving to IaC pays off when you need to rebuild or multiply environments. On 10 October 2026, running tests on a personal machine with real R2 keys left test junk in the production bucket. IaC makes a separate bucket per environment cheap to create; it does <em>not</em> stop code from holding the production key by mistake. That needs separate keys per environment and a sandbox for tests.</p>
+<p>For a few records, weigh the cost of learning a new tool against the value of reviewing changes in Git.</p>
 
 <h3>When to pick Pulumi or CDK over Terraform</h3>
 <div class="lz-map">
@@ -6104,8 +6078,8 @@ npx cdk destroy LabFlowStorage-dev</code></pre>
 <div class="callout warn"><p><strong>Khi soạn chỉ chạy <code>synth</code> (CDK CLI 2.1149.0, dự án tạm); <code>bootstrap</code>, <code>diff</code>, <code>deploy</code>, <code>destroy</code> chưa chạy. Trên máy bạn, cần thấy:</strong> <code>synth</code> in template YAML mà bạn đọc được; <code>diff</code> cho biết tài nguyên nào được thêm, xoá, thay thế; <code>deploy</code> tạo stack, xem được trong console CloudFormation. Đạt khi: bạn chỉ ra được 3 tài nguyên <code>AWS::S3::Bucket</code> trong template. Stack <code>CDKToolkit</code> không bị xoá theo <code>destroy</code> của ứng dụng.</p></div>
 <p>CloudFormation tự <strong>rollback</strong> (hoàn tác) khi cập nhật lỗi. Nếu hoàn tác cũng lỗi, stack kẹt ở <code>UPDATE_ROLLBACK_FAILED</code>, không cập nhật tiếp được cho tới khi chạy "continue update rollback" (<code>aws cloudformation continue-update-rollback</code>). Một template cũng có trần 500 tài nguyên, nên hệ thống lớn phải tách stack. Một vòng lặp trong CDK chạm trần đó nhanh hơn bạn tưởng.</p>
 
-<h3>Cloudflare và cuongthai.com</h3>
-<p>Hạ tầng của cuongthai.com là Cloudflare (DNS, R2) cộng một VPS. CDK sinh ra CloudFormation nên là công cụ cho AWS, không hợp việc này. Pulumi thì có provider Cloudflare:</p>
+<h3>Chọn provider cho Cloudflare</h3>
+<p>Giả sử LabFlow cần DNS và kho đối tượng. CDK sinh ra CloudFormation nên là công cụ cho AWS, không hợp việc này. Pulumi thì có provider Cloudflare:</p>
 <pre><code class="language-typescript">import * as pulumi from '@pulumi/pulumi';
 import * as cloudflare from '@pulumi/cloudflare';
 
@@ -6127,7 +6101,7 @@ new cloudflare.DnsRecord('lab', {
   proxied: true,
 });</code></pre>
 <p>(Không chạy trong bài: cần Pulumi, gói <code>@pulumi/cloudflare</code>, token Cloudflare. Địa chỉ <code>192.0.2.10</code> là địa chỉ dành cho tài liệu.) Nếu thử, dùng token phạm vi hẹp trên zone thử của bạn, đặt qua biến môi trường <code>CLOUDFLARE_API_TOKEN</code>, không viết vào code.</p>
-<p>Hiện nay việc triển khai chạy bằng script <code>deploy-nha.sh</code>, DNS và bucket dựng tay. Với một VPS, một người, vài bản ghi, cách đó vẫn đủ. Đáng chuyển sang IaC khi cần dựng lại hoặc nhân môi trường. Ngày 10/10/2026, chạy test ở máy cá nhân bằng khoá R2 thật đã làm rác test nằm trên bucket production. IaC giúp tạo bucket riêng cho từng môi trường một cách rẻ công; nó <em>không</em> ngăn được code cầm nhầm khoá production. Chặn việc đó cần khoá riêng cho từng môi trường và hộp cát khi test.</p>
+<p>Với vài bản ghi, hãy cân nhắc công học công cụ mới và lợi ích của việc duyệt thay đổi trong Git.</p>
 
 <h3>Khi nào chọn Pulumi hay CDK thay Terraform</h3>
 <div class="lz-map">
@@ -6917,10 +6891,6 @@ printf '%s&#92;n' node_modules/ .terraform/ '*.tfstate*' tfplan plan.json &gt; .
 <li>First week as an intern: you may be asked to read someone else's Terraform/Ansible repo and answer "who looks after this". Ask: where is the state, which commands may I run, in which environment.</li>
 <li>The attacker's view: the map shows open ports and where secrets live, so keep it in a private repo. A PR that edits <code>cong-plan.mjs</code> or presets <code>ALLOW_DELETE</code> in a pipeline disables the gate, so the gate's files need an owning reviewer too (CODEOWNERS, see <a href="/courses/git/learn?lessonSlug=git-6-4-bao-ve-nhanh">Git 6.4</a>).</li>
 </ul>
-
-<h3>What about cuongthai.com, and when you do not need this yet</h3>
-<p>cuongthai.com is one VPS running Docker Compose, deployed by a script. Applying the map to it: DNS and R2 at Cloudflare are <code>provision</code> (done by hand today); Docker and SSH settings on the VPS are <code>configure</code>; pulling images and swapping containers is <code>deploy</code>; PostgreSQL is <code>data</code>; the <code>.env</code> file is a secret placed by a human. Two things that already happened show where an "owner" column pays off: the deploy script never shipped nginx changes because the file sat outside the image (a job with no owner), and an SSH file <code>70-…</code> lost to <code>50-cloud-init</code> (two places setting the same thing).</p>
-<p>For one person and one machine, a one-page map and a clear script can be enough for a long time. Terraform earns its place when DNS records and buckets are so many that you no longer remember why they exist; Ansible earns its place when you must build a second machine. Do not write a plan gate for infrastructure you have not written.</p>
 
 <h3>What interviewers will ask</h3>
 <p><strong>1. (Intern/fresher) "How is Terraform different from Ansible?"</strong> Sample answer: "Terraform mainly creates resources through APIs and keeps state; Ansible mainly adjusts the inside of machines over SSH from a task list. I choose by layer." Follow-up: "Why does a package stay installed after you delete its task from the playbook?" — Ansible keeps no ledger of what it created. Common mistake: claiming neither tool can ever do the other's job.</p>
@@ -7799,10 +7769,6 @@ printf '%s&#92;n' node_modules/ .terraform/ '*.tfstate*' tfplan plan.json &gt; .
 <li>Góc kẻ xấu: bản đồ cho biết máy mở cổng nào, bí mật nằm đâu — giữ trong repo riêng tư. Một PR sửa <code>cong-plan.mjs</code> hoặc đặt sẵn <code>ALLOW_DELETE</code> trong pipeline là cách vô hiệu cổng, nên tệp của cổng cũng phải có người sở hữu review (CODEOWNERS, xem <a href="/courses/git/learn?lessonSlug=git-6-4-bao-ve-nhanh">Git 6.4</a>).</li>
 </ul>
 
-<h3>Với cuongthai.com thì sao, và khi nào chưa cần</h3>
-<p>cuongthai.com là một VPS chạy Docker Compose, deploy bằng script. Áp bản đồ vào nó: DNS và R2 ở Cloudflare là <code>provision</code> (hiện làm tay); Docker và thiết lập SSH trên VPS là <code>configure</code>; kéo ảnh và tráo container là <code>deploy</code>; PostgreSQL là <code>data</code>; tệp <code>.env</code> là bí mật do người đặt. Hai chuyện đã xảy ra cho thấy cột "chủ" đáng giá ở đâu: script deploy từng không bao giờ đưa thay đổi nginx lên vì tệp nằm ngoài ảnh (việc không có chủ), và tệp SSH <code>70-…</code> thua <code>50-cloud-init</code> (hai nơi cùng đặt một thiết lập).</p>
-<p>Với một người và một máy, bản đồ một trang và script rõ ràng có thể đủ lâu dài. Đáng đưa Terraform vào khi bản ghi DNS và bucket nhiều tới mức bạn không còn nhớ vì sao chúng tồn tại; đáng đưa Ansible vào khi phải dựng máy thứ hai. Đừng viết cổng plan cho một hạ tầng bạn chưa viết.</p>
-
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>1. (Intern/fresher) "Terraform khác Ansible thế nào?"</strong> Trả lời mẫu: "Terraform chủ yếu tạo tài nguyên qua API và giữ state; Ansible chủ yếu chỉnh bên trong máy qua SSH theo danh sách task. Em chọn theo tầng." Đào sâu: "Vì sao bỏ một task khỏi playbook mà gói vẫn còn trên máy?" — Ansible không giữ sổ những gì nó từng tạo. Lỗi hay gặp: nói hai công cụ hoàn toàn không làm được việc của nhau.</p>
 <p><strong>2. (Intern → 1 năm) "Plan hiện 1 to destroy, em làm gì?"</strong> Trả lời mẫu: "Dừng, xem địa chỉ nào và lý do Terraform ghi ngay dưới tên nó, so với mô tả PR. Chưa rõ thì không apply." Đào sâu: "Những nguyên nhân nào?" — bỏ khỏi mã, bỏ khoá <code>for_each</code>, đổi tên, đổi thuộc tính buộc thay mới. Lỗi hay gặp: "chắc nó tạo lại thôi" mà không hỏi dữ liệu đi đâu.</p>
@@ -8057,7 +8023,7 @@ GATE OK</div>
 <div class="lz-step"><span class="lz-k">1.5–1.6</span><span class="lz-t">Protect identity</span><span class="lz-d">The tool recognises a resource by its address or ID. Read the plan before any rename or handover.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "I only tidied the code".</strong> Removing a key, renaming a block or wrapping a construct (a building block in CDK) can look like housekeeping. The tool may read it as "delete this, create that". Ask one question of every change: is the identity of each resource still the same? Then confirm the answer in the plan or diff.</p></div>
-<div class="callout warn"><p><strong>In a real project.</strong> In your first week you are more likely to read someone else's repository than to write one, so ask where the state is, who may apply, and who owns each thing. cuongthai.com (one VPS, Docker Compose, a deploy script) can stay as it is for now; the same questions still apply to its script, its DNS records and its R2 bucket.</p></div>
+<div class="callout warn"><p><strong>In a real project.</strong> In your first week you are more likely to read someone else's repository than to write one, so ask where the state is, who may apply, and who owns each thing. </p></div>
 <a class="link-card" href="https://developer.hashicorp.com/terraform/cli/commands/plan" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Terraform CLI — plan</span><span class="lc-sub">How a plan reads real objects, compares them with the configuration and proposes changes.</span></span>
@@ -8090,7 +8056,7 @@ GATE OK</div>
 <div class="lz-step"><span class="lz-k">1.5–1.6</span><span class="lz-t">Giữ danh tính</span><span class="lz-d">Công cụ nhận ra tài nguyên bằng địa chỉ hoặc ID. Đổi tên hay bàn giao thì đọc plan trước.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "em chỉ dọn code cho gọn".</strong> Bỏ một khoá, đổi tên một khối, hay bọc một construct (khối dựng của CDK) trông như việc dọn dẹp. Công cụ có thể hiểu là "xoá cái này, tạo cái kia". Thay đổi nào cũng hỏi một câu: danh tính của từng tài nguyên còn giữ nguyên không? Rồi kiểm câu trả lời bằng plan hoặc diff.</p></div>
-<div class="callout warn"><p><strong>Ở dự án thật.</strong> Tuần đầu bạn dễ phải đọc repo (kho mã) của người khác hơn là tự viết, nên hãy hỏi: state (sổ ghi công cụ đang quản gì) ở đâu, ai được apply, mỗi thứ do ai làm chủ. cuongthai.com (một VPS, Docker Compose, một script deploy) trước mắt có thể giữ nguyên; các câu hỏi đó vẫn áp cho script, bản ghi DNS và bucket R2 (kho chứa tệp) của nó.</p></div>
+<div class="callout warn"><p><strong>Ở dự án thật.</strong> Tuần đầu bạn dễ phải đọc repo (kho mã) của người khác hơn là tự viết, nên hãy hỏi: state (sổ ghi công cụ đang quản gì) ở đâu, ai được apply, mỗi thứ do ai làm chủ. </p></div>
 <a class="link-card" href="https://developer.hashicorp.com/terraform/cli/commands/plan" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Terraform CLI — plan</span><span class="lc-sub">Plan đọc vật thật, so với cấu hình rồi đề xuất thay đổi như thế nào.</span></span>
@@ -8174,7 +8140,7 @@ GATE OK</div>
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "plan reads back the objects recorded in the state. www is managed and the code sets proxied, so the plan proposes undoing the manual edit, even though your pull request never touched www. Before anyone applies, stop and ask why the www proxy was turned off during the incident; applying turns it back on. \"debug\" is not in the state, so a plan says nothing about it. \"Stale\" concerns a saved plan file whose state changed.|||plan đọc lại các vật đã ghi trong state. www đang được quản và mã có đặt proxied, nên plan đề xuất đảo lại lần sửa tay, dù PR của bạn không đụng www. Trước khi ai apply, hãy dừng lại hỏi vì sao proxy của www bị tắt lúc sự cố: apply là bật nó lại. \"debug\" không có trong state nên plan không nói gì về nó. Còn \"stale\" (đã cũ) là chuyện của tệp plan đã lưu khi state đổi."
+            "explanation": "Plan reads back the objects recorded in the state. www is managed and the code sets proxied, so the plan proposes undoing the manual edit, even though your pull request never touched www. Before anyone applies, stop and ask why the www proxy was turned off during the incident; applying turns it back on. \"debug\" is not in the state, so a plan says nothing about it. \"Stale\" concerns a saved plan file whose state changed.|||Plan đọc lại các vật đã ghi trong state. www đang được quản và mã có đặt proxied, nên plan đề xuất đảo lại lần sửa tay, dù PR của bạn không đụng www. Trước khi ai apply, hãy dừng lại hỏi vì sao proxy của www bị tắt lúc sự cố: apply là bật nó lại. \"debug\" không có trong state nên plan không nói gì về nó. Còn \"stale\" (đã cũ) là chuyện của tệp plan đã lưu khi state đổi."
           },
           {
             "question": "A CDK production stack has a bucket \"uploads\" with removalPolicy RETAIN and no fixed bucketName; the app gets the bucket name from the stack. A refactor PR only wraps the bucket inside a new construct called Storage. What happens if it is deployed as it is?|||Một stack (cụm triển khai) CDK production có bucket \"uploads\" đặt removalPolicy RETAIN (giữ lại), không đặt cứng bucketName; ứng dụng lấy tên bucket từ stack. Một PR refactor (sắp xếp lại code) chỉ bọc bucket vào một construct mới tên Storage. Nếu deploy nguyên như vậy thì sao?",

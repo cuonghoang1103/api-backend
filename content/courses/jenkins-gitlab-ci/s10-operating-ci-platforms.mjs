@@ -476,7 +476,7 @@ xet('C: như B, rồi đặt nextBuildNumber vượt số đã dùng', { ...banS
 == C: như B, rồi đặt nextBuildNumber vượt số đã dùng
   lõi 2.568.3, plugin vi-du@1.0 -&gt; plugin nạp được
   build kế tiếp #45, sẽ đẩy labflow:45</div>
-<p>In option A the plugin demands a newer core and fails. In option B a new build again gets number 42 and overwrites <code>labflow:42</code> already in the registry (image store). Someone who "goes back to 42" receives a different image. Two protections: tag images with the <strong>SHA</strong> (commit identifier) instead of only the build number; or, while Jenkins is stopped, set the job's <code>nextBuildNumber</code> above the numbers already used (option C). cuongthai.com learned a similar lesson about pinning the SHA: on 23 September 2026 the deploy script pushed whatever <code>HEAD</code> was at push time instead of the deployed commit, and 26 undeployed commits slipped to GitHub.</p>
+<p>A plugin may require a newer core. A restored build number can also collide with an old tag. Verify both compatibility and tag uniqueness before releasing.</p>
 <p><code>06-rpo.mjs</code> computes the two numbers an approver will ask for. <strong>RPO</strong> (Recovery Point Objective: how much data time you accept to lose) and <strong>RTO</strong> (Recovery Time Objective: how long an outage you accept). All inputs are assumptions, replace them with yours:</p>
 <pre><code class="language-javascript">// Back-of-the-envelope: how much work is lost, how long the outage. EVERY input is an ASSUMPTION
 const gioGiuaHaiBanSaoLuu = 24;
@@ -564,8 +564,7 @@ docker inspect -f '{{range .Mounts}}{{.Name}}{{end}}' "$(docker compose ps -q je
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine does not use Docker for this course) — on your machine you should see:</strong> the <code>inspect</code> command prints <code>jgc-lab_jenkins_home_lui</code>; the web page reports the old version. <strong>Done when:</strong> you can log in, the agent is online, the sample job is green, and the <code>VOL=</code> line in the script has been changed.</p></div>
 <p>Rolling back an application deploy (not a Jenkins upgrade) was covered in <a href="/courses/github-actions/learn?lessonSlug=ga-9-3-rollback">GitHub Actions 9.3</a>.</p>
 
-<h3>What about cuongthai.com</h3>
-<p>cuongthai.com runs on one VPS + Compose + the <code>deploy-nha.sh</code> script, with GitHub Actions doing lint/typecheck. There is no self-run CI server, so there is no JENKINS_HOME to back up. What matters there is the database and the secret <code>.env</code> file on the VPS. Only when you need Jenkins (a customer requires it, an internal network, many teams sharing) is the work in this lesson worth carrying. It is a real cost of choosing a self-hosted tool (one you install and run yourself).</p>
+<h3>Configuration and backups</h3>
 <p><a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-5-2-jcasc">JCasC (lesson 5.2)</a> keeps configuration in Git but does not replace backups: build history, the keys in <code>secrets/</code> and everything clicked by hand still exist only in JENKINS_HOME.</p>
 
 <h3>How companies do it</h3>
@@ -1094,8 +1093,8 @@ xet('C: như B, rồi đặt nextBuildNumber vượt số đã dùng', { ...banS
 == C: như B, rồi đặt nextBuildNumber vượt số đã dùng
   lõi 2.568.3, plugin vi-du@1.0 -&gt; plugin nạp được
   build kế tiếp #45, sẽ đẩy labflow:45</div>
-<p>Ở phương án B, build mới lại mang số 42 và đẩy đè lên <code>labflow:42</code> đã có trong registry (kho ảnh). Ai đó "lùi về bản 42" sẽ nhận một ảnh khác. Hai cách phòng: gắn tag theo <strong>SHA</strong> (mã định danh commit) thay vì chỉ số build; hoặc khi Jenkins đang dừng, đặt <code>nextBuildNumber</code> của job vượt số đã dùng. cuongthai.com cũng đã học bài tương tự về việc chốt SHA: ngày 23/09/2026 script deploy đẩy <code>HEAD</code> lúc đẩy chứ không phải commit đã deploy, làm 26 commit chưa deploy lọt lên GitHub.</p>
-<p><code>06-rpo.mjs</code> tính hai con số mà người duyệt sẽ hỏi. <strong>RPO</strong> (Recovery Point Objective: chấp nhận mất dữ liệu tối đa bao lâu) và <strong>RTO</strong> (Recovery Time Objective: chấp nhận ngừng tối đa bao lâu). Mọi đầu vào là giả định, hãy thay bằng số của bạn:</p>
+<p>Đối chiếu SHA đã triển khai với SHA của bản dựng đã kiểm thử.</p>
+<p>Plugin có thể cần core mới hơn. Số build sau khôi phục cũng có thể trùng thẻ cũ. Kiểm tra tương thích và tính duy nhất của thẻ trước khi phát hành.</p>
 <pre><code class="language-javascript">// Phép tính nháp: mất bao nhiêu việc, ngừng bao lâu. MỌI con số đầu vào là GIẢ ĐỊNH
 const gioGiuaHaiBanSaoLuu = 24;
 const buildMoiGio = 6;
@@ -1182,8 +1181,7 @@ docker inspect -f '{{range .Mounts}}{{.Name}}{{end}}' "$(docker compose ps -q je
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không được dùng Docker) — trên máy bạn, cần thấy:</strong> lệnh <code>inspect</code> in <code>jgc-lab_jenkins_home_lui</code>; trang web báo bản cũ. <strong>Đạt khi:</strong> đăng nhập được, agent online, job mẫu xanh, và dòng <code>VOL=</code> trong script đã đổi.</p></div>
 <p>Về deploy ứng dụng (không phải nâng Jenkins), đường lùi đã học ở <a href="/courses/github-actions/learn?lessonSlug=ga-9-3-rollback">GitHub Actions 9.3</a>.</p>
 
-<h3>Với cuongthai.com thì sao</h3>
-<p>cuongthai.com chạy một VPS + Compose + script <code>deploy-nha.sh</code>, GitHub Actions lo phần lint/typecheck. Không có máy chủ CI tự vận hành, nên không có JENKINS_HOME để sao lưu. Cái đang đáng giữ là cơ sở dữ liệu và tệp bí mật <code>.env</code> trên VPS. Chỉ khi cần Jenkins (khách hàng yêu cầu, mạng nội bộ, nhiều đội dùng chung) thì mới đáng gánh việc trong bài này. Đó là chi phí thật khi chọn công cụ tự host (tự cài, tự vận hành).</p>
+<h3>Cấu hình và bản sao lưu</h3>
 <p><a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-5-2-jcasc">JCasC (bài 5.2)</a> giúp phần cấu hình nằm trong Git, nhưng không thay sao lưu: lịch sử build, khoá trong <code>secrets/</code> và những gì bấm tay vẫn chỉ có trong JENKINS_HOME.</p>
 
 <h3>Ở công ty làm thế nào</h3>
@@ -1348,7 +1346,7 @@ tag gpu      1 job | chờ p50 3600s, tệ nhất 3600s
 <tr><td>Number of executors</td><td>node configuration in Jenkins</td><td>Simultaneous builds on that node.</td></tr>
 </tbody>
 </table>
-<div class="pitfall co-tieu-de"><p><strong>Trap — "the queue is long, raise concurrent from 2 to 10".</strong> Changing a number creates no CPU or RAM. Ten jobs fight over one machine: every job slows down and some may be killed by the operating system for lack of memory (exit 137). cuongthai.com once hit exactly that code while building in parallel on its VPS. Avoid it: raise one step at a time and measure job <em>run</em> time after each step; if run time swells, you are overloaded.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap — "the queue is long, raise concurrent from 2 to 10".</strong> Changing a number creates no CPU or RAM. Avoid it: raise one step at a time and measure job <em>run</em> time after each step; if run time swells, you are overloaded.</p></div>
 
 <h3>GitLab: machines on demand with the Docker Autoscaler</h3>
 <p>The runner documentation recommends two autoscaling executors: <strong>Docker Autoscaler</strong> (jobs run in containers on machines created on demand) and <strong>Instance</strong> (jobs run directly on such machines). They replace Docker Machine, which you will still see in old tutorials. Both use a <strong>fleeting plugin</strong> (an add-on that talks to one cloud provider to request and return machines); official ones exist for AWS, Google Cloud and Azure.</p>
@@ -1854,9 +1852,6 @@ node 01-hang-doi.mjs
   grep -E '^concurrent|^check_interval|executor|limit' /etc/gitlab-runner/config.toml)</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine calls no GitLab and may not use Docker) — on your machine you should see:</strong> <code>jobs.json</code> is an array of real jobs; the script prints one line per tag group (the "fake data" line is no longer true, so delete that print statement). The <code>grep</code> shows the capacity knobs without printing the token. <strong>Done when:</strong> you can state the p50 and the worst queue time of runner <code>jgc-lab</code>.</p></div>
 
-<h3>What about cuongthai.com</h3>
-<p>cuongthai.com does not need autoscaling. GitHub Actions only runs lint/typecheck; Docker images are built on a home machine by <code>deploy-nha.sh</code>, and the VPS only pulls and swaps. With one person deploying there is no queue to fix. What it really has met from this lesson is disk: on 18/08/2026 a deploy died with <code>no space left on device</code>, and the project has a weekly disk-cleanup job on the VPS. Autoscaling becomes worth it when many people push code, measured queue time slows the work, and someone owns the system.</p>
-
 <h3>How companies do it</h3>
 <ul>
 <li>Machines are separated by trust: build machines are single-use and autoscaled; deploy machines are few, narrowly privileged and take no unknown jobs.</li>
@@ -2019,7 +2014,7 @@ tag gpu      1 job | chờ p50 3600s, tệ nhất 3600s
 <tr><td>Number of executors</td><td>cấu hình node trong Jenkins</td><td>Số build cùng lúc trên node đó.</td></tr>
 </tbody>
 </table>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — "hàng đợi dài thì tăng concurrent từ 2 lên 10".</strong> Đổi con số không đẻ thêm CPU hay RAM. Mười job tranh nhau một máy: job nào cũng chậm, và có thể bị hệ điều hành giết vì hết RAM (exit 137). cuongthai.com từng gặp đúng mã đó khi build song song trên VPS. Cách tránh: tăng từng nấc, đo thời gian <em>chạy</em> của job sau mỗi nấc; thời gian chạy phình ra là đã quá tải.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — "hàng đợi dài thì tăng concurrent từ 2 lên 10".</strong> Đổi con số không đẻ thêm CPU hay RAM. Cách tránh: tăng từng nấc, đo thời gian <em>chạy</em> của job sau mỗi nấc; thời gian chạy phình ra là đã quá tải.</p></div>
 
 <h3>GitLab: tạo máy theo nhu cầu bằng Docker Autoscaler</h3>
 <p>Theo tài liệu runner, hai executor tự co giãn nên dùng là <strong>Docker Autoscaler</strong> (job chạy trong container trên máy được tạo thêm) và <strong>Instance</strong> (job chạy thẳng trên máy được tạo thêm). Chúng thay cho Docker Machine mà bạn còn gặp trong bài hướng dẫn cũ. Cả hai dùng <strong>fleeting plugin</strong> (phần bổ trợ nói chuyện với một nhà cung cấp cloud để xin và trả máy); có bản chính thức cho AWS, Google Cloud và Azure.</p>
@@ -2519,9 +2514,6 @@ node 01-hang-doi.mjs
 (cd ../lab &amp;&amp; docker compose exec runner &#92;
   grep -E '^concurrent|^check_interval|executor|limit' /etc/gitlab-runner/config.toml)</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không gọi GitLab, không dùng Docker) — trên máy bạn, cần thấy:</strong> <code>jobs.json</code> là một mảng job thật; script in một dòng cho mỗi nhóm tag (dòng "DỮ LIỆU GIẢ" lúc này không còn đúng, hãy xoá lệnh in đó). Lệnh <code>grep</code> in các núm sức chứa mà không in token. <strong>Đạt khi:</strong> bạn nói được p50 và job chờ tệ nhất của runner <code>jgc-lab</code>.</p></div>
-
-<h3>Với cuongthai.com thì sao</h3>
-<p>cuongthai.com không cần tự co giãn. GitHub Actions chỉ chạy lint/typecheck; ảnh Docker build ở máy nhà bằng <code>deploy-nha.sh</code>, VPS chỉ kéo về và tráo. Một người deploy thì không có hàng đợi để chữa. Thứ trong bài đã đụng tới thật là đĩa: ngày 18/08/2026 một lần deploy chết vì <code>no space left on device</code>, và dự án có job dọn đĩa VPS chạy hằng tuần. Co giãn mới đáng khi nhiều người cùng đẩy mã, thời gian chờ đo được làm chậm việc, và có người nhận trông hệ thống.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -3260,11 +3252,6 @@ console.log(&#96;5. Tỉ lệ deploy làm lại   : &#36;{rework}/&#36;{total} =
 <p>Frequency rises from 2.0 to 5.0 and the fail rate drops from 25% to 10%. Both targets are met. Users got nothing extra and the two failures are exactly as before. The DORA guide warns about this: setting metrics as goals (Goodhart's law), comparing unlike applications, and turning them into a contest between teams. Measure <em>one application or service</em> at a time and read the set together.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — scoring individuals with DORA or red-build rates.</strong> People will stop pushing early, rerun until green and stop recording incidents. The numbers improve while the system goes blind. Avoid it: use the numbers to find bottlenecks in the process, not to rank people.</p></div>
 
-<h3>cuongthai.com: what can be measured, and when more is worth building</h3>
-<p>cuongthai.com deploys with a script run by hand; GitHub Actions only lints and typechecks. One VPS, one person: a separate Prometheus for CI is <strong>not needed yet</strong>, since there is no queue and no runner fleet to watch. The cheap, worthwhile step is the deploy log: one recording command at the end of <code>deploy-nha.sh</code> on the success path and one on the failure path.</p>
-<p>The project's history already holds an instability example. On 18 August 2026 the backend image was built with the wrong Dockerfile: build green, push green, swap green, then the API returned 502 for about seven minutes. Every build step was green, so a chart that only counts red builds would show nothing; a deploy log records a deployment that <em>needed immediate intervention</em>, with a recovery time of about seven minutes. The 2 July 2026 incident (production ran a stale build, a route returned 404) is why a smoke test (a quick post-deploy check) exists: its pass or fail result is exactly the <code>ok</code> or <code>hong</code> input for the log.</p>
-<p>Prometheus for CI becomes worth it when many people share the platform, you run the controller or runners yourself, and "builds wait too long" is a repeated complaint.</p>
-
 <h3>How companies do it</h3>
 <ul>
 <li>The platform team feeds controller and runner metrics into the shared monitoring system, with alerts for a lasting queue, offline runners and full disks.</li>
@@ -3990,11 +3977,6 @@ console.log(&#96;5. Tỉ lệ deploy làm lại   : &#36;{rework}/&#36;{total} =
 <p>Tần suất tăng từ 2,0 lên 5,0, tỉ lệ hỏng giảm từ 25% xuống 10%. Cả hai chỉ tiêu đều đạt. Người dùng không nhận được gì thêm và hai lần hỏng vẫn y nguyên. Trang hướng dẫn của DORA cảnh báo đúng chuyện này: đặt chỉ số làm mục tiêu (định luật Goodhart), đem so các ứng dụng khác nhau, và biến thành cuộc đua giữa các đội. Chỉ số nên đo theo <em>từng ứng dụng hay dịch vụ</em>, và đọc cả bộ cùng nhau.</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — chấm điểm cá nhân bằng DORA hay tỉ lệ build đỏ.</strong> Người ta sẽ ngừng đẩy sớm, bấm chạy lại cho đẹp, và không ghi sự cố. Số đẹp lên trong khi hệ thống mù đi. Cách tránh: dùng số để tìm chỗ nghẽn của quy trình, không để xếp hạng người.</p></div>
 
-<h3>cuongthai.com: đo được gì, và khi nào mới đáng dựng thêm</h3>
-<p>cuongthai.com deploy bằng một script chạy tay; GitHub Actions chỉ lint và typecheck. Một VPS, một người: <strong>chưa cần</strong> Prometheus riêng cho CI, vì không có hàng đợi hay đội runner nào để canh. Việc đáng làm và rẻ là cuốn sổ deploy: thêm một lệnh ghi vào cuối <code>deploy-nha.sh</code>, một cho đường thành công, một cho đường hỏng.</p>
-<p>Lịch sử dự án đã có ví dụ cho chỉ số bất ổn. Ngày 18/08/2026, ảnh backend dựng bằng nhầm Dockerfile: build xanh, đẩy xanh, tráo xanh, rồi API trả 502 khoảng bảy phút. Lần đó mọi bước build đều xanh, nên một bảng chỉ đếm build đỏ sẽ không thấy gì; sổ deploy thì ghi được một lần <em>phải can thiệp ngay</em> với thời gian phục hồi cỡ bảy phút. Sự cố ngày 02/07/2026 (production chạy bản build cũ, route trả 404) là lý do có smoke test (kiểm nhanh sau deploy): kết quả đạt hay không đạt của nó chính là đầu vào <code>ok</code> hay <code>hong</code> cho sổ.</p>
-<p>Đáng dựng Prometheus cho CI khi: nhiều người dùng chung nền CI, bạn tự giữ controller hoặc runner, và "build chờ lâu" đã thành lời phàn nàn lặp lại.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Đội nền tảng thu số đo của controller và runner vào hệ giám sát chung; cảnh báo cho hàng đợi kéo dài, runner offline, đĩa đầy.</li>
@@ -4714,9 +4696,6 @@ shellcheck 05-chung-chi.sh: không cảnh báo</div>
 </ul>
 <p>Defence: write a "never do" section into the runbook, and give every temporary change a person and a time for removing it.</p>
 
-<h3>What about cuongthai.com</h3>
-<div class="note-ct"><p>cuongthai.com runs neither Jenkins nor GitLab today: Docker images are built on a home machine, the VPS only pulls them, deployment is <code>deploy-nha.sh</code>, and GitHub Actions runs lint and typecheck. Yet this shape of incident really happened: on 18/08/2026 a deploy died halfway with <code>no space left on device</code>, and a weekly disk cleanup job now exists. For one VPS and one person, a one-page runbook file in the repository plus a secret expiry register is enough. No on-call rota or layered alerting yet. Once several people share one CI platform, or customers are waiting, every card needs a clear owner.</p></div>
-
 <h3>How companies do it</h3>
 <ul>
 <li>Runbooks live in the repository, are reviewed like code, and record the last rehearsal date.</li>
@@ -5427,9 +5406,6 @@ shellcheck 05-chung-chi.sh: không cảnh báo</div>
 <li>Tải một script lạ trên mạng "để dọn đĩa" rồi chạy với quyền root.</li>
 </ul>
 <p>Cách phòng: ghi sẵn trong runbook mục "không bao giờ làm", và mọi thay đổi tạm đều có người gỡ và giờ gỡ.</p>
-
-<h3>Với cuongthai.com thì sao</h3>
-<div class="note-ct"><p>cuongthai.com hiện không chạy Jenkins hay GitLab: ảnh Docker build ở máy nhà, VPS chỉ kéo về, deploy bằng <code>deploy-nha.sh</code>, GitHub Actions chạy lint và typecheck. Nhưng khuôn sự cố đã gặp thật: ngày 18/08/2026 một lần deploy chết giữa chừng vì <code>no space left on device</code>, và hiện có job dọn đĩa hằng tuần. Với một VPS và một người, một tệp runbook một trang trong repo cùng sổ hạn bí mật là đủ. Chưa cần lịch trực hay hệ cảnh báo nhiều tầng. Khi có nhiều người cùng dùng một nền CI, hoặc có khách hàng chờ, thì mỗi thẻ cần người nhận rõ ràng.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -6181,9 +6157,6 @@ docker compose -f compose.nexus.yml down              # add -v to delete the dat
 <li><strong>You pushed a package containing a secret?</strong> Deleting the package is not enough. Revoke and replace the secret at once and treat it as leaked.</li>
 </ul>
 
-<h3>What about cuongthai.com</h3>
-<div class="note-ct"><p>cuongthai.com builds images on a machine at home, pushes them to a registry (GHCR), and the VPS only pulls and swaps. That registry <em>already is</em> its artifact repository for images. The project does not need its own Nexus: one more Java server to back up and patch, on a 6 GB VPS that already runs the site and the database, trades a small job for a big one. What is worth doing is tagging images by commit SHA, keeping the previous version for rollback, and a cleanup rule that never touches it. An artifact repository becomes worthwhile when several teams share internal libraries, or when build machines are not allowed to reach the internet.</p></div>
-
 <h3>How it is done at a company</h3>
 <ul>
 <li>Build machines and laptops point at the company's combined address; a sample configuration lives in the repository, the tokens do not.</li>
@@ -6923,9 +6896,6 @@ docker compose -f compose.nexus.yml down              # thêm -v nếu muốn xo
 <li><strong>Lỡ đẩy gói có chứa bí mật?</strong> Xoá gói là chưa đủ. Thu hồi và thay bí mật ngay, coi như đã lộ.</li>
 </ul>
 
-<h3>Với cuongthai.com thì sao</h3>
-<div class="note-ct"><p>cuongthai.com build ảnh ở máy nhà, đẩy lên registry (GHCR), VPS chỉ kéo về và tráo. Registry đó <em>đã là</em> kho artifact cho ảnh. Dự án không cần tự dựng Nexus: thêm một máy chủ Java phải sao lưu và vá, trên VPS 6 GB đang chạy sẵn cả web lẫn CSDL, là đổi một việc nhỏ lấy một việc lớn. Việc đáng làm là gắn tag ảnh theo commit SHA, giữ sẵn bản trước để quay lui và có luật dọn không đụng bản đó. Khi có nhiều đội dùng chung thư viện nội bộ, hoặc mạng không cho máy build ra internet, lúc đó kho artifact mới đáng.</p></div>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Máy build và laptop cùng trỏ vào quầy gộp của công ty; tệp cấu hình mẫu nằm trong repo, token thì không.</li>
@@ -7497,9 +7467,6 @@ pipeline {
 <ul><li><strong>What if the disk fills during the backup?</strong> <code>set -e</code> stops the script and the package may be half written. The solution writes the checksum last, so a package folder without a <code>.sha256</code> file must be treated as broken.</li><li><strong>What if a secret expires on a holiday?</strong> That is why the ledger has an owner and an "expiring soon" band, not only "expired".</li><li><strong>What if you are alone on duty and the incident touches production?</strong> Copy the logs, tell your mentor, do not rotate secrets or delete data on your own.</li></ul>
 <p>The attacker's view, three places in this very lab. One: a backup package that holds <code>master.key</code> is a big prize for anyone who can read the backup store. Two: a CI machine holds the secrets of every project, so an unpatched controller is very dangerous — CVE-2024-23897 (advisory of 24 January 2024) allowed reading arbitrary files on the controller through the CLI (Jenkins's command-line tool). Three: in the Codecov incident of 2021 the Bash Uploader script was altered to send CI environment variables out, and customers had to rotate all CI secrets. Defences: store keys apart, patch by advisory (security notice), do not run scripts downloaded from the internet unchecked, and keep a secret ledger so you know what "all" includes.</p>
 <p>Backups have one more real lesson: the GitLab.com incident of 31 January 2017. Data was deleted by mistake on the primary database while people were handling a replication problem, several backup mechanisms did not work as everyone believed, and the usable snapshot was one an engineer had taken by hand about six hours earlier. Criterion A2 (unpack and check) is a small version of that lesson.</p>
-
-<h3>cuongthai.com: does it need all ten points?</h3>
-<p>cuongthai.com runs one VPS + Docker Compose + the script <code>deploy-nha.sh</code>; GitHub Actions only lints and typechecks. There is no Jenkins, so no JENKINS_HOME to back up, and no runner fleet to scale. Still, several ideas apply directly: on 18 August 2026 a deploy died with <code>no space left on device</code>, and the project has a weekly VPS disk cleanup job (criterion B2: cleanup must know what it may never touch, because the database sits on the same disk). During the desktop app releases of 19–20 August 2026 one version was built twice on top of the same release (criterion E: a single release gate). Only when the project has to run its own CI machine do groups A and C of this lab become daily work.</p>
 
 <h3>How companies do it</h3>
 <ul><li>Operations scripts and runbooks live in Git, change through merge requests and are reviewed.</li><li>Scripts that delete data default to a trial run; the first real cleanup has a second person reading the list.</li><li>Restore drills run on a schedule and record the measured time, not the hoped-for time.</li><li>Alert also when a periodic task <em>does not run</em>, not only when it goes red.</li><li>Failure classification rules and repository cleanup rules are agreed with the team and the client before being switched on.</li><li>A first-week intern is often asked to: run a script in look-only mode and report, add <code>timeout</code> and <code>expire_in</code> to old jobs, build a secret expiry ledger, fix a red pipeline. Not to press delete or upgrade on production.</li></ul>
@@ -8230,9 +8197,6 @@ pipeline {
 <p>Góc kẻ xấu, ba chỗ trong chính lab này. Một: gói sao lưu chứa cả <code>master.key</code> là phần thưởng lớn cho ai đọc được kho sao lưu. Hai: máy CI giữ bí mật của mọi dự án, nên controller chậm vá rất nguy hiểm — CVE-2024-23897 (cảnh báo ngày 24/01/2024) cho phép đọc tệp tuỳ ý trên controller qua CLI (công cụ dòng lệnh của Jenkins). Ba: trong vụ Codecov 2021, script Bash Uploader bị sửa để gửi biến môi trường của CI ra ngoài, và khách hàng phải xoay toàn bộ bí mật CI. Cách phòng: cất khoá riêng, vá theo advisory (thông báo bảo mật), không chạy script tải từ internet mà không kiểm, và giữ sổ bí mật để biết "toàn bộ" gồm những gì.</p>
 <p>Về sao lưu còn một bài học có thật: sự cố GitLab.com ngày 31/01/2017. Dữ liệu bị xoá nhầm trên máy cơ sở dữ liệu chính khi đang xử lý lỗi nhân bản, nhiều cơ chế sao lưu không chạy được như mọi người tưởng, và bản chụp dùng được là bản một kỹ sư tạo tay khoảng sáu giờ trước đó. Tiêu chí A2 (giải ra thử) là phiên bản nhỏ của bài học ấy.</p>
 
-<h3>cuongthai.com: có cần cả mười điểm không?</h3>
-<p>cuongthai.com chạy một VPS + Docker Compose + script <code>deploy-nha.sh</code>; GitHub Actions chỉ lint và typecheck. Không có Jenkins nên không có JENKINS_HOME để sao lưu, và không có đội runner để co giãn. Nhưng nhiều ý vẫn áp thẳng: ngày 18/08/2026 một lần deploy chết vì <code>no space left on device</code>, và dự án có job dọn đĩa VPS chạy hằng tuần (tiêu chí B2: dọn phải biết cái gì không được đụng, vì cơ sở dữ liệu nằm cùng đĩa). Đợt 19–20/08/2026 phát hành app desktop có phiên bản bị dựng hai lượt chồng lên cùng một bản phát hành (tiêu chí E: một chốt chặn phát hành). Chỉ khi dự án phải tự vận hành máy CI thì cụm A và C của lab mới thành việc hằng ngày.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul><li>Script vận hành và runbook nằm trong Git, đổi qua merge request (đề nghị gộp mã) và có người soát.</li><li>Script xoá dữ liệu mặc định chạy thử; lần đầu dọn thật có người thứ hai nhìn danh sách.</li><li>Diễn tập phục hồi theo lịch và ghi lại thời gian đo được, không ghi thời gian mong muốn.</li><li>Cảnh báo cả khi việc định kỳ <em>không chạy</em>, không chỉ khi nó đỏ.</li><li>Luật phân loại lỗi và luật dọn kho được thống nhất với đội và khách trước khi bật.</li><li>Intern tuần đầu hay được giao: chạy script ở chế độ xem rồi báo cáo, thêm <code>timeout</code> và <code>expire_in</code> cho các job cũ, lập sổ hạn bí mật, sửa pipeline đỏ. Không tự bấm xoá hay nâng cấp production.</li></ul>
 
@@ -8510,7 +8474,6 @@ TỔNG 9/10</div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "it is green, so it is fine".</strong> This is the idea most likely to cost points here. A green backup job does not show that Jenkins can start from the archive. A green runner dot only means it made contact in the last 2 hours. A green build does not show that the deployed image runs. For every green mark, say what was actually checked.</p></div>
 <p>Questions an interviewer may ask an intern: "what do you back up in Jenkins?", "a job stays pending, what do you check?", "how do you know whether a red pipeline is the code or the machine?". Answer aloud in two parts: what you check, then why. In your first week on a project you may be asked to read a queue, list expiring secrets or run a cleanup in preview mode. Do not press delete, upgrade or rotate (replace a secret) on a client system without being told to.</p>
-<p>cuongthai.com runs one VPS (a rented virtual server) with Docker Compose and a deploy script; GitHub Actions only lints and type-checks, and a weekly job cleans the disk. There is no Jenkins home to back up and no fleet of runners to scale. What does apply: on 18 August 2026 one deploy died with "no space left on device", so know what a cleanup must never touch. Running your own CI server becomes worth it when a client requires it, several teams share it, or builds must stay inside a private network — and then somebody has to own the work of this chapter.</p>
 <a class="link-card" href="https://www.jenkins.io/doc/book/system-administration/backing-up/" target="_blank" rel="noopener">
   <span class="lc-ico">📘</span>
   <span class="lc-body"><span class="lc-title">Jenkins — Backing up and restoring</span><span class="lc-sub">After questions 1 and 2, reread what to keep and why master.key is stored elsewhere.</span></span>
@@ -8552,7 +8515,6 @@ TỔNG 9/10</div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "xanh là ổn".</strong> Đây là ý dễ làm mất điểm nhất ở bài này. Job sao lưu xanh chưa cho thấy Jenkins khởi động được từ gói đó. Chấm xanh của runner chỉ nghĩa là nó đã liên lạc trong 2 giờ qua. Build xanh chưa cho thấy ảnh đã deploy chạy được. Gặp dấu xanh nào, hãy nói rõ cái gì thật sự đã được kiểm.</p></div>
 <p>Câu người phỏng vấn có thể hỏi intern: "sao lưu Jenkins thì giữ gì?", "job cứ pending (đang chờ), em kiểm gì?", "pipeline đỏ, làm sao biết do code hay do máy?". Hãy tập trả lời thành tiếng trong hai ý: em kiểm gì, rồi vì sao. Tuần đầu ở dự án, bạn có thể được giao đọc hàng đợi, lập danh sách bí mật sắp hết hạn, hoặc chạy script dọn ở chế độ chỉ xem. Đừng tự bấm xoá, nâng cấp hay xoay bí mật (thay bí mật cũ bằng mới) trên hệ thống của khách khi chưa được giao.</p>
-<p>cuongthai.com chạy một VPS (máy chủ ảo thuê) với Docker Compose và một script deploy; GitHub Actions chỉ lint và kiểm kiểu, thêm một job dọn đĩa hằng tuần. Không có thư mục dữ liệu Jenkins để sao lưu, cũng không có đội runner để co giãn. Phần vẫn áp thẳng: ngày 18/08/2026 một lần deploy chết vì "no space left on device" (hết chỗ trên đĩa), nên phải biết khi dọn thì cái gì không được đụng. Tự vận hành máy CI chỉ đáng khi khách hàng bắt buộc, nhiều đội dùng chung, hoặc build phải nằm trong mạng nội bộ — và khi đó phải có người nhận làm phần việc của chương này.</p>
 <a class="link-card" href="https://www.jenkins.io/doc/book/system-administration/backing-up/" target="_blank" rel="noopener">
   <span class="lc-ico">📘</span>
   <span class="lc-body"><span class="lc-title">Jenkins — Backing up and restoring</span><span class="lc-sub">Làm xong câu 1 và 2, đọc lại giữ gì và vì sao master.key cất ở nơi khác.</span></span>
@@ -8612,10 +8574,10 @@ TỔNG 9/10</div>
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "include_retried is false by default, so runs that were retried disappear and only the later result is counted. With every run kept, a job that is both red and green on the same commit shows up as a candidate for a flaky test (same code, different result) or an infrastructure problem; you then read the log. retry: 2 is tempting because the board looks calmer, but it hides exactly what the team is complaining about.|||include_retried mặc định là false, nên các lượt đã chạy lại biến mất, chỉ còn kết quả sau được đếm. Giữ đủ mọi lượt thì job vừa đỏ vừa xanh trên cùng một commit sẽ lộ ra: ứng viên test chập chờn (cùng mã, khác kết quả) hoặc lỗi hạ tầng, rồi bạn đọc log. retry: 2 hấp dẫn vì bảng trông yên hơn, nhưng nó giấu đúng thứ cả nhóm đang kêu."
+            "explanation": "Include_retried is false by default, so runs that were retried disappear and only the later result is counted. With every run kept, a job that is both red and green on the same commit shows up as a candidate for a flaky test (same code, different result) or an infrastructure problem; you then read the log. retry: 2 is tempting because the board looks calmer, but it hides exactly what the team is complaining about.|||Include_retried mặc định là false, nên các lượt đã chạy lại biến mất, chỉ còn kết quả sau được đếm. Giữ đủ mọi lượt thì job vừa đỏ vừa xanh trên cùng một commit sẽ lộ ra: ứng viên test chập chờn (cùng mã, khác kết quả) hoặc lỗi hạ tầng, rồi bạn đọc log. retry: 2 hấp dẫn vì bảng trông yên hơn, nhưng nó giấu đúng thứ cả nhóm đang kêu."
           },
           {
-            "question": "On 18/08/2026 at cuongthai.com the build, the push and the container swap were all green, but the backend image came from the wrong Dockerfile and the API returned 502 for about seven minutes. For the DORA metrics (measures of software delivery), how should a deploy log record this?|||Ngày 18/08/2026 ở cuongthai.com, build, đẩy ảnh và tráo container đều xanh, nhưng ảnh backend dựng bằng nhầm Dockerfile và API trả 502 khoảng bảy phút. Với chỉ số DORA (thước đo việc giao phần mềm), sổ deploy nên ghi lần này thế nào?",
+            "question": "Suppose LabFlow ships a release and the build, the push and the container swap were all green, but the backend image came from the wrong Dockerfile and the API returned 502 until rollback. For the DORA metrics (measures of software delivery), how should a deploy log record this?|||Giả sử LabFlow phát hành bản mới, build, đẩy ảnh và tráo container đều xanh, nhưng ảnh backend dựng bằng nhầm Dockerfile và API trả 502 cho tới khi quay lui. Với chỉ số DORA (thước đo việc giao phần mềm), sổ deploy nên ghi lần này thế nào?",
             "options": [
               "Leave it out, because no step of the pipeline or the script was red|||Không ghi, vì không bước nào của pipeline hay script bị đỏ",
               "Count it as one red build in the failure rate of the pipeline|||Tính là một build đỏ trong tỉ lệ hỏng của pipeline",

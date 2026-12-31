@@ -668,9 +668,6 @@ process.exitCode = tong ? 1 : 0;</code></pre>
 </table>
 <p>A side benefit: each build container has its own network, so two builds smoke-testing on the same port no longer collide as in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-1-2-controller-agent">lesson 1.2</a>, unless somebody adds <code>--network host</code>.</p>
 
-<h3>cuongthai.com: is it needed</h3>
-<div class="note-ct"><p>cuongthai.com currently builds its Docker images on a home machine, the VPS only pulls and swaps containers, and GitHub Actions only runs lint/typecheck. One project, one person, one set of versions: no need for Jenkins just to get <code>agent { docker }</code>. The reason for building at home also reminds CI of something: builds cost RAM and disk (on the VPS a build was once killed for running out of memory, exit 137, and the build cache once grew to 7.6 GB on the disk holding PostgreSQL). Docker agents are the same: images and cache volumes pile up and need a clean-up schedule (commands in the next section). The mechanism pays off when <em>many projects with many tool versions</em> share a few build machines.</p></div>
-
 <h3>How companies do it</h3>
 <ul>
 <li>Build images are pinned by version or digest, often from an internal registry; a platform team maintains a few standard ones.</li>
@@ -1433,9 +1430,6 @@ process.exitCode = tong ? 1 : 0;</code></pre>
 </table>
 <p>Một lợi ích đi kèm: mỗi container build có mạng riêng, nên hai build cùng smoke test ở một cổng không đụng nhau như ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-1-2-controller-agent">bài 1.2</a>, trừ khi ai đó thêm <code>--network host</code>.</p>
 
-<h3>cuongthai.com: có cần không</h3>
-<div class="note-ct"><p>cuongthai.com hiện build ảnh Docker ở máy nhà rồi VPS chỉ kéo về và tráo container, còn GitHub Actions chỉ chạy lint/typecheck. Một dự án, một người, một bộ phiên bản: chưa cần Jenkins chỉ để có <code>agent { docker }</code>. Lý do build ở máy nhà cũng nhắc một điều cho CI: build tốn RAM và đĩa (trên VPS từng bị giết vì hết RAM, exit 137, và cache build từng phình 7,6 GB trên đĩa chứa PostgreSQL). Agent Docker cũng vậy: ảnh và volume cache chất đống, phải có lịch dọn (lệnh ở mục ngay dưới). Cơ chế này đáng dùng khi <em>nhiều dự án, nhiều phiên bản công cụ</em> chung vài máy build.</p></div>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Ảnh build được ghim phiên bản hoặc digest, thường lấy từ registry nội bộ; đội platform giữ vài ảnh chuẩn.</li>
@@ -2060,9 +2054,6 @@ kubectl --context kind-jgc -n jenkins-agents describe resourcequota
 </tbody>
 </table>
 
-<h3>cuongthai.com: is this needed</h3>
-<div class="note-ct"><p>cuongthai.com runs Docker Compose on one 6 GB VPS, builds images on a home machine, and uses GitHub Actions only for lint and typecheck. There is no build queue that calls for on-demand pods, and a cluster on that VPS would compete for RAM with the app serving users. The habit worth taking now is <em>declaring resource caps</em>: the VPS once killed a build for running out of RAM (exit 137) during parallel builds. Pod agents are worth it when a company <em>already has</em> a cluster and people to run it, many teams share builds, and load swings widely. Building a new cluster just for Jenkins usually costs more effort than a few standing agents.</p></div>
-
 <h3>How companies do it</h3>
 <ul>
 <li>A platform team (owners of shared infrastructure) keeps the cloud, namespaces, quotas and a few standard pod templates; project teams inherit them.</li>
@@ -2646,9 +2637,6 @@ kubectl --context kind-jgc -n jenkins-agents describe resourcequota
 <tr><td><code>OOMKilled</code></td><td>Vượt limit RAM</td><td>Đo rồi nâng limit, hoặc giảm số tiến trình test song song</td></tr>
 </tbody>
 </table>
-
-<h3>cuongthai.com: có cần không</h3>
-<div class="note-ct"><p>cuongthai.com chạy Docker Compose trên một VPS 6 GB, ảnh build ở máy nhà, GitHub Actions chỉ lint và typecheck. Không có hàng đợi build nào để cần pod theo nhu cầu, và dựng cụm trên VPS đó sẽ giành RAM với app đang phục vụ người dùng. Bài học dùng được ngay là thói quen <em>khai trần tài nguyên</em>: VPS từng giết build vì hết RAM (exit 137) khi build song song. Pod agent đáng dùng khi công ty <em>đã có</em> cụm và người vận hành nó, nhiều đội build chung, lượng build lên xuống mạnh. Chỉ vì Jenkins mà dựng cụm mới thì vài agent đứng sẵn thường rẻ công hơn.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -3271,9 +3259,6 @@ deploy:
 <tr><td>You suspect a build stole secrets</td><td>Treat every secret that agent could see as leaked, rotate it where it was issued, destroy the agent; deleting logs is not enough</td></tr>
 </tbody>
 </table>
-
-<h3>cuongthai.com: is this needed</h3>
-<div class="note-ct"><p>cuongthai.com builds Docker images on a home machine and the VPS (rented virtual server) only pulls and swaps them; GitHub Actions only runs lint and typecheck; deploy is a script run by hand; secrets live in an <code>.env</code> file on the VPS. Only one person pushes code into the deploy flow, so three zones with Jenkins are not needed yet. But the lesson "a test environment must not hold real keys" has already been paid for: on 10 October 2026, running tests and dev on a personal machine with real R2 (Cloudflare file storage) keys left test junk in the production bucket, 98 files to remove by hand; one automated run also sent real email out. There was no attacker. The fix was a "sandbox": outside production, storage and email are redirected. That is this lesson's idea of "grant no keys and block the way out". Once outsiders send PRs, or one build machine also deploys for several people, the full setup becomes worth it.</p></div>
 
 <h3>How companies do it</h3>
 <ul>
@@ -3920,9 +3905,6 @@ deploy:
 <tr><td>Nghi build đã trộm bí mật</td><td>Coi mọi bí mật agent đó thấy được là đã lộ, đổi tại nơi cấp, huỷ agent; chỉ xoá log là chưa đủ</td></tr>
 </tbody>
 </table>
-
-<h3>cuongthai.com: có cần không</h3>
-<div class="note-ct"><p>cuongthai.com build ảnh Docker ở máy nhà rồi VPS (máy chủ ảo thuê) chỉ kéo về và tráo; GitHub Actions chỉ chạy lint và typecheck; deploy bằng một script chạy tay; bí mật nằm trong tệp <code>.env</code> trên VPS. Chỉ một người đẩy mã vào luồng deploy, nên chưa cần tách ba vùng bằng Jenkins. Nhưng bài học "môi trường chạy thử không được cầm khoá thật" thì đã trả giá thật: ngày 10/10/2026, chạy test và dev ở máy cá nhân bằng khoá R2 (kho tệp của Cloudflare) thật làm rác test nằm trên kho production, phải dọn tay 98 tệp; một lượt chạy tự động còn gửi email thật ra ngoài. Không có kẻ tấn công nào. Cách sửa là "hộp cát": khi không phải production thì lưu trữ và email bị chuyển hướng. Đó chính là ý "không cấp chìa khoá và chặn đường ra" của bài này. Khi có người ngoài gửi PR, hoặc máy build kiêm máy deploy cho nhiều người, mới đáng dựng đủ.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -4575,9 +4557,6 @@ git push -u origin moc-3</code></pre>
 <div class="lz-stack"><div class="lz-layer"><span class="lz-k">folder labflow-ci</span><span class="lz-v">The multibranch job: test and package. No deploy credential. People who push branches can edit the Jenkinsfile here.</span></div><div class="lz-layer"><span class="lz-k">folder labflow-deploy</span><span class="lz-v">A separate deploy job and the deploy credential. People who push branches cannot edit the job definition: its pipeline and deploy script come from a place they cannot write to.</span></div></div>
 <p>Example: a teammate pushes branch <code>thu</code> with a Jenkinsfile that asks for the deploy key by its exact ID. With the key in <code>labflow-deploy</code>, that branch's child job does not find the credential and the build goes red. For the fence to work, do all of it: split deploy into its own job in its own folder; do not let people who push branches edit that job's definition; put the credential in that folder only; and remove the key file from <code>agent-deploy</code>, because while the file sits on the machine, a branch that picks label <code>deploy</code> can still read it. Also check who may trigger the deploy job and where it gets its package: hiding the key does not necessarily stop someone from triggering a deploy. A separate Jenkins for deploying is a stronger fence. Creating credentials is taught in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-4-2-credentials">lesson 4.2</a>.</p>
 <p>Outbound network is not in these four files either. The machine running unmerged code should still reach only the destinations it needs, as you did in lesson 3.3.</p>
-
-<h3>What about cuongthai.com</h3>
-<p>cuongthai.com builds its Docker images on a home machine; the VPS (rented virtual server) only pulls and swaps them; GitHub Actions only runs lint and typecheck. One person, one deploy path: three machine groups are not needed yet. But one lesson of this lab has had a real price there. On 18 August 2026 the backend image was built with the wrong Dockerfile (an Alpine/musl base while the Prisma engine was the glibc build): build green, push green, swap green, then the backend restarted over and over and the API returned 502 for about seven minutes. The link to this lab: green tests inside the <code>ci-agent</code> image only say the code runs <em>inside the CI image</em>. The image you actually run is another one, from another Dockerfile, and must be checked on its own. Several machine groups become worth building when outsiders send PRs, or several teams share one build system.</p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -5389,9 +5368,6 @@ git push -u origin moc-3</code></pre>
 <p>Ví dụ: một đồng đội đẩy nhánh <code>thu</code> với Jenkinsfile gọi đúng ID của khoá deploy. Khoá nằm ở <code>labflow-deploy</code> thì job con của nhánh đó không tìm thấy credential và build đỏ. Muốn rào có tác dụng, phải làm đủ: tách deploy thành job riêng ở folder riêng; không cho người đẩy nhánh sửa định nghĩa của job đó; chỉ đặt credential ở folder đó; và bỏ tệp khoá khỏi <code>agent-deploy</code>, vì tệp còn nằm trên máy thì nhánh chọn label <code>deploy</code> vẫn đọc được. Còn phải kiểm ai được kích hoạt job deploy và nó nhận gói từ đâu: giấu được khoá chưa chắc đã chặn được việc bấm deploy. Một Jenkins riêng cho deploy là rào mạnh hơn. Cách tạo credential học ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-4-2-credentials">bài 4.2</a>.</p>
 <p>Chiều mạng đi ra cũng không nằm trong bốn tệp này. Máy chạy mã chưa gộp vẫn nên chỉ gọi được tới những đích cần, như đã làm ở bài 3.3.</p>
 
-<h3>Với cuongthai.com thì sao</h3>
-<p>cuongthai.com build ảnh Docker ở máy nhà, VPS (máy chủ ảo thuê) chỉ kéo về và tráo; GitHub Actions chỉ chạy lint và typecheck (soát lỗi viết mã và lỗi kiểu). Một người, một đường deploy: chưa cần ba nhóm máy. Nhưng một bài học của lab đã có giá thật ở đó. Ngày 18/08/2026, ảnh backend được dựng bằng nhầm Dockerfile (nền Alpine/musl trong khi engine Prisma là bản glibc): build xanh, đẩy xanh, tráo xanh, rồi backend khởi động lại liên tục và API trả 502 khoảng bảy phút. Liên hệ với lab: test xanh trong ảnh <code>ci-agent</code> chỉ nói mã chạy được <em>trong ảnh CI</em>. Ảnh đem đi chạy là ảnh khác, do Dockerfile khác, phải được kiểm riêng. Nhiều nhóm máy đáng dựng khi có người ngoài gửi PR, hoặc nhiều đội dùng chung hệ thống build.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Danh sách máy, label và plugin do người vận hành Jenkins quản; đội dự án xin label chứ không tự gắn.</li>
@@ -5702,7 +5678,6 @@ docker volume rm jgc34-thu</code></pre></li>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "it runs in a container, so it is isolated".</strong> This is the idea most likely to cost points here. A container gives a fresh set of tools. It does not choose the machine, it does not empty the volumes, and it does not stop network calls. With <code>docker.sock</code> or privileged mode it can reach the machine itself. For each situation ask: which machine, which flags, what is there worth taking, and what survives the build.</p></div>
 <p>Interview starting points for an intern: "<code>agent { label }</code> or <code>agent { docker }</code>?", "why not build on the controller?", "the agent is online but the build is queued, what do you check?". Practise answering each aloud in two sentences: what happens, then why.</p>
-<p>cuongthai.com does not need Jenkins agents today: images are built on a home machine, the VPS (rented virtual server) only pulls and swaps them, and one person deploys. One habit still applies: a test or trial environment should not hold real production keys. Several groups of build machines become worth it when outsiders send pull requests or many teams share the build system.</p>
 <a class="link-card" href="https://www.jenkins.io/doc/book/pipeline/syntax/" target="_blank" rel="noopener">
   <span class="lc-ico">🧱</span>
   <span class="lc-body"><span class="lc-title">Jenkins — Pipeline Syntax</span><span class="lc-sub">Look up agent, docker, dockerfile, reuseNode, none and when after the quiz.</span></span>
@@ -5735,7 +5710,6 @@ docker volume rm jgc34-thu</code></pre></li>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "chạy trong container rồi nên đã cô lập".</strong> Đây là ý dễ làm mất điểm nhất ở bài này. Container cho một bộ công cụ mới. Nó không chọn máy, không dọn volume, không chặn được lời gọi mạng. Có <code>docker.sock</code> hoặc chế độ privileged (đặc quyền) thì nó với tới cả máy. Với mỗi tình huống hãy hỏi: máy nào, cờ gì, trên đó có gì đáng lấy, và cái gì còn lại sau build.</p></div>
 <p>Câu mở đầu hay dùng để hỏi intern: "<code>agent { label }</code> khác <code>agent { docker }</code> thế nào?", "vì sao không build trên controller?", "agent online mà build nằm ở hàng đợi thì xem gì?". Hãy tập trả lời thành tiếng mỗi câu trong hai ý: chuyện gì xảy ra, rồi vì sao.</p>
-<p>cuongthai.com hiện chưa cần agent Jenkins: ảnh được build ở máy nhà, VPS (máy chủ ảo thuê) chỉ kéo về và tráo, và một người deploy. Một thói quen vẫn dùng được ngay: môi trường chạy thử không nên cầm khoá thật của production. Nhiều nhóm máy build đáng dựng khi có người ngoài gửi pull request, hoặc nhiều đội dùng chung hệ thống build.</p>
 <a class="link-card" href="https://www.jenkins.io/doc/book/pipeline/syntax/" target="_blank" rel="noopener">
   <span class="lc-ico">🧱</span>
   <span class="lc-body"><span class="lc-title">Jenkins — Pipeline Syntax</span><span class="lc-sub">Làm xong thì tra lại agent, docker, dockerfile, reuseNode, none và when.</span></span>
@@ -5802,7 +5776,7 @@ docker volume rm jgc34-thu</code></pre></li>
             "options": [
               "A third pod in Pending state; read the Events section of describe pod|||Có pod thứ ba ở trạng thái Pending; đọc phần Events của describe pod",
               "A third pod that is OOMKilled; raise the memory limit of the maven container|||Pod thứ ba bị OOMKilled; nâng limit RAM của container maven",
-              "No third pod; look for exceeded quota in the Console Output or controller log|||Không có pod thứ ba; tìm exceeded quota trong Console Output hoặc log controller",
+              "No third pod. Check the logs for exceeded quota|||Không có pod thứ ba. Tìm exceeded quota trong log",
               "A third pod running slowly; the CPU is throttled until another build ends|||Pod thứ ba chạy chậm; CPU bị bóp cho tới khi một build khác xong"
             ],
             "correctIndex": 2,
@@ -5827,7 +5801,7 @@ docker volume rm jgc34-thu</code></pre></li>
               "Agreed, because removing the container also removes what it wrote to volumes|||Đúng, vì xoá container là xoá luôn những gì nó ghi vào volume",
               "Agreed, as long as the release build runs npm ci before packaging anything|||Đúng, miễn là build phát hành chạy npm ci trước khi đóng gói",
               "Disagree, but a cleanWs() step at the end of each PR build closes the gap|||Sai, nhưng thêm bước cleanWs() cuối mỗi build PR là bịt được",
-              "Disagree: the volume outlives the container, so separate the agents and volumes|||Sai: volume sống lâu hơn container, nên phải tách cả máy lẫn volume"
+              "The volume survives. Isolate both agent and volume|||Volume còn tồn tại. Tách cả agent và volume"
             ],
             "correctIndex": 3,
             "points": 1,

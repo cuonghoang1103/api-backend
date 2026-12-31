@@ -276,7 +276,6 @@ e2e-web: ĐỎ ở phút 14
 deploy-thu: ĐÃ chạy, phút 10 → 11</div>
 <p>("ĐỎ" = red/failed, "KHÔNG chạy" = did not run, "ĐÃ chạy" = ran.) Case C: the deploy finished at minute 11, while the test turned red at minute 14. The pipeline still ends red, but red <em>after the deploy happened</em>. With stages, the gate between stages stopped this for you. With needs, the fence is the list you write yourself.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "deploy only needs the build, why add the tests and slow it down".</strong> A job with <code>needs</code> does not look at jobs it does not name, even if they are red in an earlier stage. Avoid it: the deploy job must have an arrow path (direct or through intermediate jobs) from <em>every</em> mandatory check. When reviewing a change to <code>needs</code>, ask: "if this name goes, which check stops mattering?".</p><p>An arrow path still does not guarantee protection. The deploy runs anyway if: (1) a check has <code>allow_failure: true</code> and fails; (2) an intermediate job sets <code>when: always</code>, so it runs and turns green although the check before it failed; (3) a check is needed with <code>optional: true</code> and <code>rules</code> leave it out of the pipeline. So inspect the whole path for these three, and do not use <code>optional: true</code> for a check that is mandatory before deploy.</p></div>
-<p>cuongthai.com has a related lesson: on 18/08/2026 the backend image built green, pushed green, swapped green, then the backend restarted in a loop and the API returned 502 for about seven minutes. "The build is green" is not "the image runs". So the arrow into a deploy should pass through a check that <em>runs</em> the thing, not only through the build.</p>
 
 <h3>parallel: one job, several copies</h3>
 <p><code>parallel: 3</code> makes GitLab create three jobs named <code>job-name 1/3</code>, <code>2/3</code>, <code>3/3</code> (values from 1 to 200). Each gets two variables: <code>CI_NODE_INDEX</code> (which copy am I) and <code>CI_NODE_TOTAL</code> (how many copies). GitLab does <em>not</em> split the work for you. The three copies run the same <code>script</code>.</p>
@@ -657,9 +656,8 @@ git push -u origin thu-7-1</code></pre>
 <pre><code class="language-bash"># After the trial, run inside jgc-lab/lab. Replace 1 with the old value you wrote down.
 docker compose exec runner sed -i 's/^concurrent = .*/concurrent = 1/' /etc/gitlab-runner/config.toml</code></pre>
 
-<h3>cuongthai.com: when you do not need this yet</h3>
-<div class="note-ct"><p>cuongthai.com currently deploys with a manually run script in a fixed order, while GitHub Actions handles the lint and typecheck checks. For one person and one VPS, two or three checks in parallel are enough. A multi-level DAG pays off when there are several independent parts to build, several people pushing every day, and idle machines to run in parallel. Parent-child pipelines pay off when one CI file has become hard to read and the parts have different owners.</p></div>
-<p>One thing <code>needs</code> <em>cannot</em> do: it orders jobs only <em>inside one</em> pipeline. On 03/07 and 06/07/2026 cuongthai.com had two deploy processes racing each other. Two pipelines can race however neat each DAG is; you need a "one deploy at a time" lock (<code>resource_group</code>, <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-2-environments">lesson 8.2</a>).</p>
+<h3>Ordering jobs across runs</h3>
+<p>The needs keyword only orders jobs within a pipeline. To serialize deployments across runs, lock the target environment. <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-2-environments">lesson 8.2</a></p>
 
 <h3>How it is done at work</h3>
 <ul>
@@ -1008,7 +1006,6 @@ e2e-web: ĐỎ ở phút 14
 deploy-thu: ĐÃ chạy, phút 10 → 11</div>
 <p>Trường hợp C: bản deploy xong ở phút 11, còn phép thử báo đỏ ở phút 14. Pipeline cuối cùng vẫn đỏ, nhưng đỏ <em>sau khi đã deploy</em>. Với stages thì cửa giữa hai chặng chặn giúp bạn. Với needs, hàng rào là danh sách bạn tự viết.</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "deploy chỉ cần build, kể thêm test làm gì cho chậm".</strong> Job có <code>needs</code> không nhìn các job nó không kể tên, kể cả khi chúng đang đỏ ở stage trước. Cách tránh: job deploy phải có đường mũi tên (trực tiếp hoặc qua job trung gian) từ <em>mọi</em> phép kiểm bắt buộc. Khi review một thay đổi vào <code>needs</code>, hỏi: "xoá tên này thì lớp kiểm nào hết tác dụng?".</p><p>Có mũi tên vẫn chưa chắc được bảo vệ. Deploy vẫn chạy nếu: (1) phép kiểm có <code>allow_failure: true</code> và bị đỏ; (2) job trung gian đặt <code>when: always</code>, nên nó chạy và xanh dù phép kiểm phía trước đỏ; (3) phép kiểm được cần với <code>optional: true</code> và bị <code>rules</code> loại khỏi pipeline. Vì vậy hãy soát cả ba chỗ này trên đường đi, và không dùng <code>optional: true</code> cho phép kiểm bắt buộc trước deploy.</p></div>
-<p>Ở cuongthai.com đã có một bài học cùng họ: ngày 18/08/2026, ảnh backend build xanh, đẩy xanh, tráo xanh, rồi backend khởi động lại liên tục và API trả 502 khoảng bảy phút. "Build xanh" không phải "ảnh chạy được". Vì thế mũi tên vào deploy nên đi qua một phép <em>chạy thử</em> chứ không chỉ qua build.</p>
 
 <h3>parallel: một job, nhiều bản sao</h3>
 <p><code>parallel: 3</code> bảo GitLab tạo ba job tên <code>ten-job 1/3</code>, <code>2/3</code>, <code>3/3</code> (giá trị từ 1 tới 200). Mỗi job nhận hai biến: <code>CI_NODE_INDEX</code> (tôi là bản số mấy) và <code>CI_NODE_TOTAL</code> (có tất cả mấy bản). GitLab <em>không</em> tự chia việc. Ba bản chạy cùng một <code>script</code>.</p>
@@ -1389,9 +1386,8 @@ git push -u origin thu-7-1</code></pre>
 <pre><code class="language-bash"># Thử xong, chạy trong jgc-lab/lab. Thay số 1 bằng giá trị cũ bạn đã ghi.
 docker compose exec runner sed -i 's/^concurrent = .*/concurrent = 1/' /etc/gitlab-runner/config.toml</code></pre>
 
-<h3>cuongthai.com: khi nào chưa cần</h3>
-<div class="note-ct"><p>cuongthai.com hiện deploy bằng một script chạy tay theo trình tự cố định, còn GitHub Actions lo phần kiểm lint và typecheck. Với một người và một VPS, hai ba bước kiểm chạy song song là đủ. DAG nhiều tầng đáng dùng khi có nhiều phần build độc lập, nhiều người push trong ngày và có máy rảnh để chạy song song. Còn pipeline cha–con đáng dùng khi một tệp CI đã khó đọc và các phần có chủ khác nhau.</p></div>
-<p>Một điều <code>needs</code> <em>không</em> làm được: nó chỉ xếp thứ tự <em>trong một</em> pipeline. Ngày 03/07 và 06/07/2026, cuongthai.com từng bị hai quy trình deploy đua nhau. Hai pipeline đua nhau thì DAG đẹp mấy cũng vậy; cần khoá "mỗi lúc một deploy" (<code>resource_group</code>, <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-2-environments">bài 8.2</a>).</p>
+<h3>Thứ tự job giữa các lượt chạy</h3>
+<p>Từ khoá needs chỉ xếp thứ tự trong một pipeline. Muốn tuần tự hoá việc triển khai giữa các lượt chạy, hãy khoá môi trường đích. <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-2-environments">bài 8.2</a></p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -2126,8 +2122,7 @@ git push -u origin thu-7-2</code></pre>
 <p>After the first pipeline finishes, press <strong>Run pipeline</strong> once more on the same branch.</p>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no GitLab Runner) — on your machine you should see:</strong> the first time, the <code>test</code> job log says there is no cache yet and creates one at the end; the second time the cache is restored at the start and <code>npm ci</code> still runs. The pipeline has a Tests tab with 2 tests; the <code>build</code> job has an artifact download button; the <code>smoke</code> job prints <code>SMOKE OK</code>. <strong>Done when:</strong> all four are true. When done, <code>git switch -</code>, and do not merge the <code>ms</code> package into <code>main</code>.</p></div>
 
-<h3>cuongthai.com: when it is needed, when not yet</h3>
-<div class="note-ct"><p>cuongthai.com builds Docker images on a home machine; the VPS only pulls and swaps containers. One reason from experience: the build cache once swelled to 7.6 GB on the very disk holding PostgreSQL. Here the real "artifact" is the Docker image in the registry, and the "cache" is the build layers on the home machine. The project's GitHub Actions only runs lint and typecheck, so there is no need to pass files between jobs yet.</p></div>
+<h3>When to transfer outputs</h3>
 <p>This lesson's mechanisms pay off when two or more jobs need the same output, or several people wait on pipelines during the day. And remember the full disk: every cache takes up <em>somebody's</em> disk. With a self-hosted runner that somebody is you. Sharing cache while building images is in <a href="/courses/docker/learn?lessonSlug=dk-5-4-cache-ci">Docker 5.4</a>.</p>
 
 <h3>How it is done at a company</h3>
@@ -2860,8 +2855,7 @@ git push -u origin thu-7-2</code></pre>
 <p>Chạy xong pipeline đầu, bấm <strong>Run pipeline</strong> lần nữa trên cùng nhánh.</p>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có GitLab Runner) — trên máy bạn, cần thấy:</strong> lần đầu, log job <code>test</code> báo chưa có cache và cuối job tạo cache; lần hai, đầu job khôi phục được cache, <code>npm ci</code> vẫn chạy. Pipeline có tab Tests với 2 test; job <code>build</code> có nút tải artifact; job <code>smoke</code> in <code>SMOKE OK</code>. <strong>Đạt khi:</strong> đủ bốn điều đó. Nhánh thử xong thì <code>git switch -</code>, không gộp gói <code>ms</code> vào <code>main</code>.</p></div>
 
-<h3>cuongthai.com: khi nào cần, khi nào chưa</h3>
-<div class="note-ct"><p>cuongthai.com build ảnh Docker ở máy nhà, VPS chỉ kéo về và tráo container. Một lý do từng xảy ra: cache build phình 7,6 GB trên chính đĩa chứa PostgreSQL. Ở đây "artifact" thật là ảnh Docker trong registry, còn "cache" là các lớp build trên máy nhà. GitHub Actions của dự án chỉ chạy lint và typecheck, nên chưa cần chuyển tệp giữa job.</p></div>
+<h3>Khi nào cần chuyển kết quả</h3>
 <p>Cơ chế của bài đáng dùng khi pipeline có từ hai job trở lên cần chung kết quả, hoặc nhiều người chờ pipeline trong ngày. Và nhớ bài học đĩa đầy: cache nào cũng chiếm đĩa của <em>ai đó</em>. Runner tự host thì "ai đó" là bạn. Chia sẻ cache lúc build ảnh học ở <a href="/courses/docker/learn?lessonSlug=dk-5-4-cache-ci">Docker 5.4</a>.</p>
 
 <h3>Ở công ty làm thế nào</h3>
@@ -3553,10 +3547,6 @@ git add .gitlab-ci.yml build.yml && git commit -m "ci: dung template chung"
 git push -u origin thu-include</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no GitLab or GitLab Runner) — on your machine you should see:</strong> the pipeline of branch <code>thu-include</code> has three jobs <code>test</code>, <code>lint</code>, <code>build</code> although the main file does not spell them all out; the Full configuration tab of the pipeline editor shows that <code>test</code> has only the <code>$CI_COMMIT_BRANCH</code> rule and both <code>NODE_ENV</code> and <code>TZ</code>. If <code>npm test</code> or <code>cp</code> is red, check that your <code>labflow</code> repository really has <code>src/</code>, <code>package.json</code>, <code>package-lock.json</code>. <strong>Done when:</strong> changing <code>ref</code> to a tag that does not exist means no job runs and GitLab reports a configuration error about the include; changing it back turns it green.</p></div>
 
-<h3>cuongthai.com: when you do not need this yet</h3>
-<p>cuongthai.com has one VPS, GitHub Actions handles checks (lint, typecheck) and a few side jobs; the web app is deployed by one script run by hand. One repository, one consumer: keeping the configuration in a single file is enough. The <code>deploy-nha.sh</code> script is already "reuse" at its simplest: a sequence written once and called many times.</p>
-<p>It is worth extracting once two or three repositories build the same way (say several Node services of a SWP391 group project) and someone owns the template. Without an owner each repository ends up pinned to a different old version.</p>
-
 <h3>How companies do it</h3>
 <ul>
 <li>A dedicated group or project holds templates/components, changed through reviewed merge requests, released by tag with a changelog.</li>
@@ -4232,10 +4222,6 @@ git add .gitlab-ci.yml build.yml && git commit -m "ci: dung template chung"
 git push -u origin thu-include</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có GitLab hay GitLab Runner) — trên máy bạn, cần thấy:</strong> pipeline của nhánh <code>thu-include</code> có ba job <code>test</code>, <code>lint</code>, <code>build</code> dù tệp chính không viết đủ chúng; tab Full configuration của pipeline editor cho thấy job <code>test</code> chỉ còn một luật <code>$CI_COMMIT_BRANCH</code> và có cả <code>NODE_ENV</code> lẫn <code>TZ</code>. Nếu lệnh <code>npm test</code> hay <code>cp</code> đỏ, kiểm xem repo <code>labflow</code> của bạn có đúng <code>src/</code>, <code>package.json</code>, <code>package-lock.json</code>. <strong>Đạt khi:</strong> đổi tên tag trong <code>ref</code> thành một tag không tồn tại thì không job nào chạy, GitLab báo lỗi cấu hình ở phần include; đổi lại thì xanh.</p></div>
 
-<h3>cuongthai.com: khi nào chưa cần</h3>
-<p>cuongthai.com có một VPS, GitHub Actions lo kiểm tra (lint, typecheck) và vài việc phụ; deploy web bằng một script chạy tay. Một repo, một nơi dùng: chép cấu hình vào đúng một tệp là đủ. Bản thân script <code>deploy-nha.sh</code> đã là "tái sử dụng" ở mức đơn giản nhất: một trình tự viết một lần, gọi nhiều lần.</p>
-<p>Đáng tách ra khi có từ hai, ba repo cùng cách build (ví dụ nhiều dịch vụ Node của đồ án nhóm SWP391), và có người chịu trách nhiệm giữ mẫu. Không có người giữ thì mỗi repo sẽ ghim một bản cũ khác nhau.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Một nhóm hoặc project riêng chứa template/component, sửa qua merge request có review, phát hành bằng tag và ghi changelog (nhật ký thay đổi).</li>
@@ -4513,7 +4499,6 @@ deploy-production @ main (quên bảo vệ)
 </div>
 <p><strong>Merge request pipelines</strong> need separate attention. Per the documentation they may use Protected variables and runners only when all of these hold: the project enables "Allow merge request pipelines to access protected variables and runners"; source <em>and</em> target branches are both protected; the triggering user has push/merge access to the target branch; both branches are in the same project. Merge requests from a <strong>fork</strong> (someone else's copy of the repo) cannot.</p>
 <p>The default <strong>environment scope</strong> is <code>*</code>, which matches every job. <code>production</code> matches only <code>production</code>; <code>review/*</code> matches <code>review/feature-1</code> and <code>review/feature-2</code>. Scope gets the <em>right</em> value to a job; <em>keeping people out</em> is what Protected does. Two more notes: the documentation advises against using scoped variables with <code>rules</code> or <code>include</code>; and the pages read while writing do not say which entry wins when several scopes of one name match the same job, so do not define overlapping scopes.</p>
-<div class="note-ct"><p><strong>A real cuongthai.com story, 10 October 2026:</strong> tests and dev runs on a personal machine used the real R2 keys, so test junk landed in the production bucket (98 files cleaned by hand) and one automated run sent real email. That was a personal machine, not GitLab, but the lesson is identical: the test environment <em>must not hold</em> production keys. In GitLab the equivalent is two sets of variables by scope, with the production set Protected.</p></div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — a Protected variable is missing and the job says nothing.</strong> A filtered variable is simply empty. <code>echo "Authorization: $API_TOKEN"</code> still runs, and the error shows up far from its cause (an HTTP 401 from another service). Avoid it: check at the top of the script so the job fails right there with an explanation (how to write it is shown just below this box). Then check in order: is the branch protected → the job's environment → the variable name.</p></div>
 <p>The same check is written differently depending on where it lives. In a <code>.sh</code> file, write it as is:</p>
 <pre><code class="language-bash">: "&#36;{API_TOKEN:?missing API_TOKEN}"</code></pre>
@@ -4865,14 +4850,13 @@ git commit -m "ci: restore pipeline file"
 git push -u origin tra-ci</code></pre>
 <p>Open a merge request from <code>tra-ci</code> into <code>main</code> and merge it. Then delete both variables, revoke the token and delete the <code>thu-bien</code> and <code>tra-ci</code> branches. Final check: <code>git fetch origin</code> then <code>git diff "$truoc" origin/main -- .gitlab-ci.yml</code> prints nothing, and <code>main</code> is still protected.</p>
 
-<h3>Three platforms side by side, and cuongthai.com</h3>
+<h3>Three platforms side by side</h3>
 <table><thead><tr><th>Question</th><th>GitHub Actions</th><th>Jenkins</th><th>GitLab CI</th></tr></thead><tbody>
 <tr><td>Where secrets live</td><td>Repo, org and environment secrets</td><td>Credentials store, global or folder</td><td>Project, group and instance variables</td></tr>
 <tr><td>How a job gets them</td><td>Must be declared in the workflow</td><td>Borrowed with <code>withCredentials</code></td><td>Present by default in every eligible job</td></tr>
 <tr><td>File secrets</td><td>Write the file yourself</td><td>Secret file</td><td>File-type variable</td></tr>
 </tbody></table>
 <p>The middle row is the biggest difference: in GitLab the default is "everyone receives it", and you have to narrow it. The Jenkins side was covered in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-4-2-credentials">lesson 4.2</a>; external secret stores and short-lived tokens in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-4-4-ben-ngoai">lesson 4.4</a>.</p>
-<p><strong>For cuongthai.com</strong> (one VPS, Compose, a deploy script run by hand): secrets sit in a <code>.env</code> file on the VPS, and GitHub Actions only runs lint/typecheck, so CI never needs a production key. That is still enough when one person deploys. CI/CD variables pay off when the pipeline deploys by itself, several people push code, or two or more environments need different values. The price is more to manage: who is Maintainer and which branches are protected.</p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -5122,7 +5106,6 @@ deploy-production @ main (quên bảo vệ)
 </div>
 <p><strong>Merge request pipeline</strong> (pipeline của yêu cầu gộp nhánh) mặc định cần chú ý riêng. Theo tài liệu, nó chỉ được dùng biến và runner Protected khi đủ cả: project bật ô "Allow merge request pipelines to access protected variables and runners"; nhánh nguồn <em>và</em> nhánh đích đều được bảo vệ; người kích hoạt có quyền push/merge vào nhánh đích; hai nhánh cùng một project. Merge request từ <strong>fork</strong> (bản sao repo của người khác) thì không được.</p>
 <p><strong>Environment scope</strong> mặc định là <code>*</code>, khớp mọi job. <code>production</code> chỉ khớp <code>production</code>; <code>review/*</code> khớp <code>review/feature-1</code>, <code>review/feature-2</code>. Scope giúp job nhận <em>đúng</em> giá trị, còn <em>chặn người</em> là việc của Protected. Hai lưu ý nữa: tài liệu khuyên đừng dùng biến có scope trong <code>rules</code> hay <code>include</code>; và tài liệu tôi đọc lúc soạn không nói bản nào thắng khi nhiều scope của cùng một tên đều khớp một job, nên đừng đặt scope chồng nhau.</p>
-<div class="note-ct"><p><strong>Chuyện thật của cuongthai.com, 10/10/2026:</strong> chạy test/dev ở máy cá nhân với khoá R2 thật, nên rác test nằm trên bucket production (phải dọn tay 98 tệp), và một lượt chạy tự động gửi email thật ra ngoài. Đó là máy cá nhân, không phải GitLab, nhưng bài học y hệt: môi trường test <em>không được cầm</em> chìa khoá production. Trên GitLab, cách làm tương ứng là hai bộ biến theo scope, bộ production bật Protected.</p></div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — biến Protected vắng mặt mà job không báo gì.</strong> Biến bị lọc thì chỉ đơn giản là rỗng. <code>echo "Authorization: $API_TOKEN"</code> vẫn chạy, và lỗi hiện ra rất xa chỗ gốc (HTTP 401 từ dịch vụ khác). Cách tránh: kiểm ngay đầu script để job đỏ tại chỗ, kèm lời giải thích (cách viết ở ngay dưới hộp này). Rồi soát theo thứ tự: nhánh có được bảo vệ không → environment của job → tên biến.</p></div>
 <p>Cùng một phép kiểm nhưng viết khác nhau tuỳ chỗ đặt. Trong tệp <code>.sh</code>, viết thẳng:</p>
 <pre><code class="language-bash">: "&#36;{API_TOKEN:?missing API_TOKEN}"</code></pre>
@@ -5474,14 +5457,13 @@ git commit -m "ci: restore pipeline file"
 git push -u origin tra-ci</code></pre>
 <p>Tạo merge request từ <code>tra-ci</code> vào <code>main</code> và merge. Sau đó xoá hai biến, thu hồi token, xoá nhánh <code>thu-bien</code> và <code>tra-ci</code>. Kiểm lần cuối: <code>git fetch origin</code> rồi <code>git diff "$truoc" origin/main -- .gitlab-ci.yml</code> không in gì, và <code>main</code> vẫn được bảo vệ.</p>
 
-<h3>Ba nền cạnh nhau, và cuongthai.com</h3>
+<h3>Ba nền cạnh nhau</h3>
 <table><thead><tr><th>Câu hỏi</th><th>GitHub Actions</th><th>Jenkins</th><th>GitLab CI</th></tr></thead><tbody>
 <tr><td>Bí mật cất ở đâu</td><td>Secrets của repo, org, environment</td><td>Kho credentials, theo global/folder</td><td>Biến của project, group, instance</td></tr>
 <tr><td>Job nhận thế nào</td><td>Phải khai trong workflow</td><td>Mượn bằng <code>withCredentials</code></td><td>Mặc định có sẵn trong mọi job đủ điều kiện</td></tr>
 <tr><td>Bí mật dạng tệp</td><td>Tự ghi ra tệp</td><td>Secret file</td><td>Biến kiểu File</td></tr>
 </tbody></table>
 <p>Dòng giữa là khác biệt lớn nhất: ở GitLab, mặc định là "ai cũng nhận", bạn phải chủ động thu hẹp. Phía Jenkins đã học ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-4-2-credentials">bài 4.2</a>; kho bí mật bên ngoài và token ngắn hạn ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-4-4-ben-ngoai">bài 4.4</a>.</p>
-<p><strong>Với cuongthai.com</strong> (một VPS, Compose, script deploy chạy tay): bí mật nằm trong tệp <code>.env</code> trên VPS, GitHub Actions chỉ chạy lint/typecheck nên CI không cần cầm chìa khoá production. Cách đó vẫn đủ khi một người deploy. Biến CI/CD đáng dùng khi pipeline tự deploy, nhiều người cùng đẩy mã, hoặc có từ hai môi trường trở lên cần giá trị khác nhau. Đổi lại, bạn phải quản thêm: ai là Maintainer, nhánh nào được bảo vệ.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -5695,7 +5677,7 @@ redis:7-alpine -&gt; redis, cache</div>
 
 <h3>Which variables reach the service</h3>
 <p>Variables declared under <code>variables:</code> in YAML (global or job) are also passed to services. So <code>POSTGRES_USER</code> and <code>POSTGRES_DB</code> on the job are enough for the postgres image to create the user and database. By contrast, <strong>variables set in Settings → CI/CD → Variables are not passed to services</strong>. To use one, copy it through YAML: <code>POSTGRES_PASSWORD: $MAT_KHAU_TEST</code> (a name you choose, see <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-7-4-bien">lesson 7.4</a>).</p>
-<p><code>POSTGRES_HOST_AUTH_METHOD: trust</code> means the database asks for no password. That is acceptable only because it is empty, lives for minutes and belongs to one job. <strong>Never</strong> do this to a real database. And never point a test <code>DATABASE_URL</code> at a real one: on 10/10/2026, running tests on a personal machine with real storage keys left test junk in cuongthai.com's production bucket. With a database it would be worse.</p>
+<p>A test database should be disposable and isolated. Check the connection string before any write.</p>
 
 <h3>"Port open" is not "database ready"</h3>
 <p>The runner checks the TCP port only; it does not ask whether the database can answer a query. According to the runner configuration docs it waits up to <code>wait_for_services_timeout</code> seconds (default 30). If that fails the log shows the warning <code>Service … probably didn't start properly</code>; do not rely on it to stop your tests. A fake server that opens its port at once but is ready only after 1.5 seconds shows the gap. Save as <code>02-cong-mo.mjs</code>:</p>
@@ -6180,7 +6162,7 @@ for (const [ten, tt] of luc) console.log(&#96;  &#36;{ten}: huỷ [&#36;{huy('co
   một test đã xong: huỷ []</div>
 <p>This simulates one older pipeline on the same branch; it ignores merge request and child pipelines. Rerunning with "New pipeline" on the same commit cancels nothing.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — auto-cancel is on, yet nothing is cancelled.</strong> <code>interruptible</code> defaults to <code>false</code>. Under <code>conservative</code>, as soon as the first job runs the whole pipeline is "protected". Do this: <code>default: interruptible: true</code>, then write <code>interruptible: false</code> on exactly the jobs that must not be cut.</p></div>
-<p><strong>Never cut a deploy.</strong> Stopping while containers or the database schema are changing leaves a half-old, half-new system. <code>resource_group: staging</code> adds a second layer: jobs of the same group do not run at once: one runs and the others wait (creation order is not promised by default). The consequence: an <strong>older</strong> deploy can run after a newer one and overwrite it. Fix it by setting <code>process_mode: oldest_first</code> on the resource group (through the resource group API, not in YAML), or by enabling "Prevent outdated deployment jobs" for jobs that have an <code>environment</code> (this lesson's <code>deploy-thu</code> declares none yet); see <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-2-environments">lesson 8.2</a>. cuongthai.com paid for this: on 03/07/2026 and 06/07/2026 automatic deploys raced each other, giving 500 errors and then a container dead with <code>Exited (137)</code>. See also <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-3-deploy-vps">lesson 8.3</a>.</p>
+<p><strong>Never cut a deploy.</strong> Stopping while containers or the database schema are changing leaves a half-old, half-new system. <code>resource_group: staging</code> adds a second layer: jobs of the same group do not run at once: one runs and the others wait (creation order is not promised by default). The consequence: an <strong>older</strong> deploy can run after a newer one and overwrite it. Fix it by setting <code>process_mode: oldest_first</code> on the resource group (through the resource group API, not in YAML), or by enabling "Prevent outdated deployment jobs" for jobs that have an <code>environment</code> (this lesson's <code>deploy-thu</code> declares none yet); see <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-2-environments">lesson 8.2</a>. See also <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-3-deploy-vps">lesson 8.3</a>.</p>
 
 <h3>Three platforms side by side</h3>
 <table><thead><tr><th>Task</th><th>GitHub Actions</th><th>Jenkins</th><th>GitLab CI</th></tr></thead><tbody>
@@ -6188,7 +6170,7 @@ for (const [ten, tt] of luc) console.log(&#96;  &#36;{ten}: huỷ [&#36;{huy('co
 <tr><td>Clock</td><td><code>on: schedule</code> in the file</td><td><code>triggers { cron(...) }</code> (<a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-2-4-trigger">lesson 2.4</a>)</td><td>Pipeline schedules page, outside the file</td></tr>
 <tr><td>Called from outside</td><td><code>workflow_dispatch</code>, <code>repository_dispatch</code></td><td>remote trigger, REST API</td><td>trigger token, Pipelines API</td></tr>
 <tr><td>Time limit, retry</td><td><code>timeout-minutes</code>; no built-in retry key for a job (rerun by hand, or use an action or a loop)</td><td><code>options { timeout(...); retry(2) }</code>: <code>retry(2)</code> means 2 runs in <strong>total</strong> (<a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-2-2-dieu-kien">lesson 2.2</a>)</td><td><code>timeout</code>, <code>retry</code>: <code>retry: 2</code> means 2 <strong>extra</strong> runs, at most 3 in total</td></tr>
-<tr><td>Cancel the older run</td><td><code>concurrency: cancel-in-progress</code></td><td><code>disableConcurrentBuilds(abortPrevious: true)</code></td><td><code>interruptible</code> + <code>auto_cancel</code></td></tr>
+<p>Let the running release finish before starting the next one. Cancelling it midway can leave the environment inconsistent.</p>
 </tbody></table>
 
 <h3>Step by step on your GitLab</h3>
@@ -6213,8 +6195,8 @@ unset TRIGGER_TOKEN READ_TOKEN</code></pre>
 <p><strong>D. Cancel.</strong> Enable "Auto-cancel redundant pipelines". Temporarily add <code>- sleep 120</code> to the script of <code>test</code>, commit and push; wait until the job is running, then push one more commit.</p>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no GitLab) — on your machine you should see:</strong> the first pipeline becomes canceled and the second runs. <strong>Done when:</strong> exactly that; remove <code>interruptible: true</code> from <code>default</code>, repeat, and the old pipeline runs to the end.</p></div>
 
-<h3>cuongthai.com: which of these are worth it</h3>
-<div class="note-ct"><p>Today cuongthai.com deploys through a hand-run script; a job that cleans the VPS disk runs weekly on GitHub Actions cron. On GitLab: the clean-up becomes a pipeline schedule; <code>services:</code> is worth adding once a test needs a real PostgreSQL; auto-cancel is cheap enough to enable. A trigger token is not needed yet: one person, one repository, one VPS, no other system to press the button. Periodic work <strong>inside the application</strong> (equipment-loan reminders) does not belong to CI either; that is a <a href="/courses/background-jobs/learn?lessonSlug=job-4-2-lap-lich">repeatable backend job</a>.</p></div>
+<h3>Choosing scheduled tasks</h3>
+<p>For scheduled cleanup, choose a task that is safe to repeat. Inspect the logs for skipped or overlapping runs. <a href="/courses/background-jobs/learn?lessonSlug=job-4-2-lap-lich">repeatable backend job</a></p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -6418,7 +6400,7 @@ redis:7-alpine -&gt; redis, cache</div>
 
 <h3>Biến nào tới được service</h3>
 <p>Biến khai trong <code>variables:</code> của tệp YAML (toàn cục hoặc của job) được đưa cả vào service. Vì vậy <code>POSTGRES_USER</code> và <code>POSTGRES_DB</code> ở job là đủ để ảnh postgres tự tạo người dùng và CSDL. Ngược lại, <strong>biến đặt ở Settings → CI/CD → Variables không được đưa vào service</strong>. Muốn dùng, bạn chép qua YAML: <code>POSTGRES_PASSWORD: $MAT_KHAU_TEST</code> (tên biến do bạn đặt, xem <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-7-4-bien">bài 7.4</a>).</p>
-<p><code>POSTGRES_HOST_AUTH_METHOD: trust</code> nghĩa là CSDL không hỏi mật khẩu. Chỉ chấp nhận được vì CSDL này trống, sống vài phút và dành riêng cho job. <strong>Đừng bao giờ</strong> đặt như thế cho CSDL thật. Và đừng trỏ <code>DATABASE_URL</code> của test vào CSDL thật: ngày 10/10/2026, chạy test ở máy cá nhân với khoá lưu trữ thật đã để rác test lại trên bucket production của cuongthai.com. Với CSDL, hậu quả còn nặng hơn.</p>
+<p>Cơ sở dữ liệu thử cần tách riêng và có thể bỏ đi. Kiểm tra chuỗi kết nối trước khi ghi.</p>
 
 <h3>"Cổng đã mở" chưa phải "CSDL đã sẵn sàng"</h3>
 <p>Runner chỉ kiểm cổng TCP, không hỏi CSDL đã trả lời được câu lệnh chưa. Theo tài liệu cấu hình runner, nó chờ tối đa <code>wait_for_services_timeout</code> giây (mặc định 30). Không chờ được thì log có cảnh báo <code>Service … probably didn't start properly</code>; đừng trông vào dòng đó để chặn test. Thấy sự khác nhau bằng một máy chủ giả mở cổng ngay nhưng 1,5 giây sau mới sẵn sàng. Lưu thành <code>02-cong-mo.mjs</code>:</p>
@@ -6903,7 +6885,7 @@ for (const [ten, tt] of luc) console.log(&#96;  &#36;{ten}: huỷ [&#36;{huy('co
   một test đã xong: huỷ []</div>
 <p>Đây là mô phỏng một pipeline cũ trên cùng nhánh; nó không xét merge request pipeline hay pipeline con. Chạy lại bằng "New pipeline" cho cùng commit thì không có gì bị huỷ.</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — bật auto-cancel mà không có gì bị huỷ.</strong> <code>interruptible</code> mặc định là <code>false</code>. Ở chế độ <code>conservative</code>, job đầu tiên vừa chạy là cả pipeline được "bảo vệ". Cách đúng: <code>default: interruptible: true</code>, rồi ghi <code>interruptible: false</code> cho đúng những job không được cắt ngang.</p></div>
-<p><strong>Deploy thì không cắt ngang.</strong> Dừng giữa chừng lúc đổi container hay đổi schema CSDL để lại hệ thống nửa cũ nửa mới. <code>resource_group: staging</code> thêm lớp thứ hai: các job cùng nhóm không chạy đồng thời: một job chạy, các job còn lại chờ (mặc định không hứa chạy theo thứ tự tạo). Hệ quả: bản deploy <strong>cũ</strong> có thể chạy sau bản mới và đè lên nó. Cách chữa là đặt <code>process_mode: oldest_first</code> cho resource group (qua API của resource group, không viết trong YAML), hoặc bật "Prevent outdated deployment jobs" cho các job có <code>environment</code> (<code>deploy-thu</code> trong bài chưa khai); xem <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-2-environments">bài 8.2</a>. cuongthai.com đã trả giá cho chuyện này: ngày 03/07/2026 và 06/07/2026, các lượt deploy tự chạy đua nhau gây lỗi 500, rồi container chết <code>Exited (137)</code>. Xem thêm <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-3-deploy-vps">bài 8.3</a>.</p>
+<p><strong>Deploy thì không cắt ngang.</strong> Dừng giữa chừng lúc đổi container hay đổi schema CSDL để lại hệ thống nửa cũ nửa mới. <code>resource_group: staging</code> thêm lớp thứ hai: các job cùng nhóm không chạy đồng thời: một job chạy, các job còn lại chờ (mặc định không hứa chạy theo thứ tự tạo). Hệ quả: bản deploy <strong>cũ</strong> có thể chạy sau bản mới và đè lên nó. Cách chữa là đặt <code>process_mode: oldest_first</code> cho resource group (qua API của resource group, không viết trong YAML), hoặc bật "Prevent outdated deployment jobs" cho các job có <code>environment</code> (<code>deploy-thu</code> trong bài chưa khai); xem <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-2-environments">bài 8.2</a>. Xem thêm <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-3-deploy-vps">bài 8.3</a>.</p>
 
 <h3>Đối chiếu ba nền</h3>
 <table><thead><tr><th>Việc</th><th>GitHub Actions</th><th>Jenkins</th><th>GitLab CI</th></tr></thead><tbody>
@@ -6911,7 +6893,7 @@ for (const [ten, tt] of luc) console.log(&#96;  &#36;{ten}: huỷ [&#36;{huy('co
 <tr><td>Hẹn giờ</td><td><code>on: schedule</code> trong tệp</td><td><code>triggers { cron(...) }</code> (<a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-2-4-trigger">bài 2.4</a>)</td><td>trang Pipeline schedules, ngoài tệp</td></tr>
 <tr><td>Gọi từ ngoài</td><td><code>workflow_dispatch</code>, <code>repository_dispatch</code></td><td>trigger từ xa, REST API</td><td>trigger token, Pipelines API</td></tr>
 <tr><td>Hạn giờ, chạy lại</td><td><code>timeout-minutes</code>; không có khoá retry sẵn cho job (chạy lại bằng tay, hoặc dùng action/vòng lặp)</td><td><code>options { timeout(...); retry(2) }</code>: <code>retry(2)</code> là <strong>tổng</strong> 2 lần chạy (<a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-2-2-dieu-kien">bài 2.2</a>)</td><td><code>timeout</code>, <code>retry</code>: <code>retry: 2</code> là chạy <strong>thêm</strong> 2 lần, tổng tối đa 3</td></tr>
-<tr><td>Huỷ lượt cũ</td><td><code>concurrency: cancel-in-progress</code></td><td><code>disableConcurrentBuilds(abortPrevious: true)</code></td><td><code>interruptible</code> + <code>auto_cancel</code></td></tr>
+<p>Để lượt phát hành đang chạy hoàn tất trước lượt sau. Huỷ giữa chừng có thể khiến môi trường thiếu nhất quán.</p>
 </tbody></table>
 
 <h3>Chạy thử từng bước trên GitLab của bạn</h3>
@@ -6936,8 +6918,8 @@ unset TRIGGER_TOKEN READ_TOKEN</code></pre>
 <p><strong>D. Huỷ.</strong> Bật "Auto-cancel redundant pipelines". Thêm tạm <code>- sleep 120</code> vào script của <code>test</code>, commit và push; đợi job bắt đầu chạy rồi push thêm một commit nữa.</p>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có GitLab) — trên máy bạn, cần thấy:</strong> pipeline thứ nhất chuyển sang trạng thái canceled, pipeline thứ hai chạy. <strong>Đạt khi:</strong> đúng như vậy; xoá <code>interruptible: true</code> ở <code>default</code> rồi làm lại thì pipeline cũ chạy tiếp tới hết.</p></div>
 
-<h3>cuongthai.com: cái nào đáng dùng</h3>
-<div class="note-ct"><p>Hiện nay cuongthai.com deploy bằng script chạy tay; có một job dọn đĩa VPS chạy hằng tuần bằng GitHub Actions cron. Nếu chuyển sang GitLab: job dọn đĩa thành một pipeline schedule; <code>services:</code> đáng thêm ngay khi có test cần PostgreSQL thật; auto-cancel đáng bật vì rẻ. Trigger token thì chưa cần: một người, một kho, một VPS, không có hệ thống nào khác phải bấm nút thay. Việc chạy định kỳ <strong>bên trong ứng dụng</strong> (gửi nhắc lịch mượn thiết bị) cũng không thuộc về CI, đó là <a href="/courses/background-jobs/learn?lessonSlug=job-4-2-lap-lich">job lặp lại của backend</a>.</p></div>
+<h3>Chọn tác vụ theo lịch</h3>
+<p>Với việc dọn dẹp theo lịch, chọn tác vụ có thể chạy lại an toàn. Kiểm tra log để phát hiện lượt bị bỏ qua hoặc chồng nhau. <a href="/courses/background-jobs/learn?lessonSlug=job-4-2-lap-lich">job lặp lại của backend</a></p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -7505,7 +7487,7 @@ push main: 26 phút (1 chỗ) | 18 phút (2 chỗ) | 13 phút (đủ chỗ)
     SMOKE OK</div>
 <p>Case 2 is your mentor's "a retry fixes it": the job turns green when it lands on the right machine. Case 3 is far worse. The code has lost the <code>/api/phong</code> route, yet <code>smoke</code> prints <code>200</code> and passes, because it checked the <strong>old build</strong> still sitting in the locker.</p>
 <div class="lz-stack"><div class="lz-layer"><span class="lz-k">Cache · a locker for speed</span><span class="lz-v">By default, without a distributed cache, each runner has its own. Shared or not, it may be empty or stale. Only for things you can download again, such as <code>.npm/</code>.</span></div><div class="lz-layer"><span class="lz-k">Artifact · a crate shipped through GitLab</span><span class="lz-v">Travels from this pipeline to the later job. For <code>dist/</code> and reports.</span></div></div>
-<div class="pitfall co-tieu-de"><p><strong>Trap — "a retry is green, the runner must be flaky".</strong> A failure that comes and goes usually means the job relies on something nobody guarantees: the cache, files left on the machine, a lucky order. Retrying hides the symptom. Avoid it by asking "if this machine were completely empty, would the job still be right?". It is the same lesson as cuongthai.com on 18/08/2026: a green build does not mean what you built actually runs, so check the very thing you will ship.</p></div>
+<p>A green retry can hide a flaky test. Compare logs and inputs before blaming the runner.</p>
 
 <h3>Rubric: the 10-point grader</h3>
 <table><thead><tr><th>#</th><th>Criterion (1 point each)</th><th>How the grader checks</th></tr></thead><tbody>
@@ -7513,7 +7495,7 @@ push main: 26 phút (1 chỗ) | 18 phút (2 chỗ) | 13 phút (đủ chỗ)
 <tr><td>2</td><td>Push to <code>main</code> within 9 minutes</td><td>Simulation with <code>phut.json</code></td></tr>
 <tr><td>3</td><td>A red check means no deploy</td><td>Simulation, each job turned red in turn</td></tr>
 <tr><td>4</td><td>Correct <code>parallel</code> and <code>matrix</code></td><td><strong>Real run</strong>, counting how often each test file runs; deliberate syntax errors</td></tr>
-<tr><td>5</td><td>Cache and artifacts in their roles</td><td>Reads YAML + <strong>real run</strong> with an empty cache</td></tr>
+<p>A green retry can hide a flaky test. Compare the two logs and the inputs before blaming the runner.</p>
 <tr><td>6</td><td>Database service</td><td>Reads YAML (no PostgreSQL is run)</td></tr>
 <tr><td>7</td><td>Variables right and sealed</td><td>Simulated delivery + <strong>real run</strong> of the deploy job</td></tr>
 <tr><td>8</td><td>Right events</td><td>Simulation of four events</td></tr>
@@ -7977,9 +7959,6 @@ job nhận API_TOKEN trên main, SAU:   lint, test, build, deploy-staging
 <tr><td>One deploy at a time</td><td><code>concurrency</code></td><td><code>disableConcurrentBuilds()</code></td><td><code>resource_group</code></td></tr>
 </tbody></table>
 <p>The rows are only <em>roughly</em> equivalent. For instance <code>disableConcurrentBuilds()</code> locks the whole pipeline job, while <code>resource_group</code> locks a single job.</p>
-
-<h3>And for cuongthai.com?</h3>
-<p>cuongthai.com builds Docker images on a home machine, the VPS (virtual server) only pulls and swaps them, and deploys are a script run by hand. One person, one build machine: no need for a DAG or a shared cache yet. The three questions of this lab still apply. "Did we check the very thing we ship?" (on 18/08/2026 a backend image built green but died on start, and the API returned 502 for about seven minutes). "Can two runs happen at once?" (on 19–20/08/2026 several sessions released the desktop app; the <code>concurrency</code> queue does not stop duplicates, so a "has this version been published?" check was added). And "where do the secrets live?". A pipeline like this one pays off once several people push code and waiting starts to cost real time.</p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -8729,7 +8708,7 @@ push main: 26 phút (1 chỗ) | 18 phút (2 chỗ) | 13 phút (đủ chỗ)
     SMOKE OK</div>
 <p>Trường hợp 2 là lỗi "bấm chạy lại thì hết" mà mentor kể: job rơi đúng máy thì xanh. Trường hợp 3 tệ hơn nhiều. Mã đã mất route <code>/api/phong</code>, vậy mà <code>smoke</code> in <code>200</code> và xanh, vì nó kiểm <strong>bản build cũ</strong> còn trong tủ.</p>
 <div class="lz-stack"><div class="lz-layer"><span class="lz-k">Cache · tủ đồ để tăng tốc</span><span class="lz-v">Mặc định, khi không có distributed cache, mỗi runner một tủ. Dùng tủ chung hay riêng thì vẫn có thể trống, có thể cũ. Chỉ để thứ tải lại được, như <code>.npm/</code>.</span></div><div class="lz-layer"><span class="lz-k">Artifact · thùng hàng gửi qua GitLab</span><span class="lz-v">Đi đúng từ pipeline này sang job sau. Dành cho <code>dist/</code> và báo cáo.</span></div></div>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — "chạy lại là xanh, chắc runner chập chờn".</strong> Lỗi lúc được lúc không thường nghĩa là job đang dựa vào thứ không được bảo đảm: cache, tệp sót lại trên máy, thứ tự may rủi. Bấm chạy lại chỉ che triệu chứng. Cách tránh: hỏi "nếu máy này hoàn toàn trống thì job còn đúng không?". Cùng bài học với ngày 18/08/2026 của cuongthai.com: build xanh không có nghĩa là thứ build ra chạy được, nên phải kiểm đúng thứ sẽ đem đi.</p></div>
+<p>Chạy lại xanh có thể che bài test chập chờn. Đối chiếu log và đầu vào trước khi quy lỗi cho runner.</p>
 
 <h3>Rubric: bộ chấm 10 điểm</h3>
 <table><thead><tr><th>#</th><th>Tiêu chí (mỗi dòng 1 điểm)</th><th>Bộ chấm kiểm bằng cách</th></tr></thead><tbody>
@@ -8737,7 +8716,7 @@ push main: 26 phút (1 chỗ) | 18 phút (2 chỗ) | 13 phút (đủ chỗ)
 <tr><td>2</td><td>Push <code>main</code> xong trong 9 phút</td><td>Mô phỏng với <code>phut.json</code></td></tr>
 <tr><td>3</td><td>Phép kiểm đỏ thì không deploy</td><td>Mô phỏng, lần lượt cho từng job đỏ</td></tr>
 <tr><td>4</td><td><code>parallel</code> và <code>matrix</code> đúng</td><td><strong>Chạy thật</strong>, đếm số lần mỗi tệp test chạy; cố tình viết sai cú pháp</td></tr>
-<tr><td>5</td><td>Cache và artifact đúng vai</td><td>Đọc YAML + <strong>chạy thật</strong> với cache trống</td></tr>
+<p>Chạy lại xanh có thể che bài test chập chờn. Đối chiếu hai log và dữ liệu đầu vào trước khi quy lỗi cho runner.</p>
 <tr><td>6</td><td>Service CSDL</td><td>Đọc YAML (không chạy PostgreSQL)</td></tr>
 <tr><td>7</td><td>Biến đúng và kín</td><td>Mô phỏng cấp biến + <strong>chạy thật</strong> job deploy</td></tr>
 <tr><td>8</td><td>Đúng sự kiện</td><td>Mô phỏng bốn sự kiện</td></tr>
@@ -9202,9 +9181,6 @@ job nhận API_TOKEN trên main, SAU:   lint, test, build, deploy-staging
 </tbody></table>
 <p>Các hàng chỉ <em>gần</em> tương đương. Ví dụ <code>disableConcurrentBuilds()</code> khoá cả job pipeline, còn <code>resource_group</code> khoá riêng một job.</p>
 
-<h3>Với cuongthai.com thì sao</h3>
-<p>cuongthai.com build ảnh Docker ở máy nhà rồi VPS (máy chủ ảo) chỉ kéo về và tráo, deploy bằng script chạy tay. Một người, một máy build: chưa cần DAG hay cache chia sẻ. Nhưng ba câu hỏi của lab vẫn đúng ở đó. "Kiểm đúng thứ sẽ đem đi chưa?" (ngày 18/08/2026, ảnh backend build xanh nhưng chạy là chết, API trả 502 khoảng bảy phút). "Có hai lượt cùng chạy được không?" (ngày 19–20/08/2026, nhiều phiên cùng phát hành app desktop; hàng đợi của <code>concurrency</code> không chặn việc trùng, nên phải thêm chốt kiểm "số phiên bản này đã công bố chưa"). Và "bí mật nằm đâu?". Pipeline như lab đáng dùng khi nhiều người cùng đẩy mã và chờ đợi bắt đầu tốn thật.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li><code>.gitlab-ci.yml</code> nằm trong repo, sửa qua merge request. Thay đổi đụng <code>needs</code>, <code>rules</code> hoặc job deploy được đọc kỹ nhất.</li>
@@ -9504,7 +9480,6 @@ deploy-staging: không có cảnh báo</div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "a later stage always waits for everything before it".</strong> This is the idea most likely to cost points here. It holds for a job that has no <code>needs</code>. Once you write <code>needs</code>, the job looks at its own arrows, for both waiting and downloading. Draw the arrows before you answer.</p></div>
 <p>Questions often used on interns: "cache or artifacts, and why?", "stages or needs?", "your job says the secret is empty, what do you check?". Answer each aloud in two parts: what happens, then why. In your first week on a project you may be asked to speed up a pipeline or fix one that fails only sometimes. Measure first, open the full merged configuration, and never remove a check just to turn the run green.</p>
-<p>cuongthai.com does not use GitLab CI: GitHub Actions runs lint and type checks there, plus a weekly disk cleanup, and the web is deployed by a script started by hand. With one person, one repository and one VPS (a rented virtual server), most of this chapter is not needed yet. It starts to pay off when several jobs share results, several people push in a day, or several repositories copy the same configuration.</p>
 <a class="link-card" href="https://docs.gitlab.com/ci/yaml/" target="_blank" rel="noopener">
   <span class="lc-ico">📚</span>
   <span class="lc-body"><span class="lc-title">GitLab — CI/CD YAML syntax reference</span><span class="lc-sub">After the quiz, reread needs, trigger, cache, artifacts, include, services and interruptible.</span></span>
@@ -9546,7 +9521,6 @@ deploy-staging: không có cảnh báo</div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "job ở stage sau thì lúc nào cũng chờ mọi thứ phía trước".</strong> Đây là ý dễ làm mất điểm nhất ở bài này. Nó chỉ đúng với job không có <code>needs</code>. Đã viết <code>needs</code> thì job chỉ nhìn các mũi tên của chính nó, cả khi chờ lẫn khi tải tệp. Hãy vẽ mũi tên ra giấy rồi mới trả lời.</p></div>
 <p>Câu hay dùng để hỏi intern: "cache hay artifacts, vì sao?", "stages khác needs thế nào?", "job báo bí mật rỗng, em kiểm gì?". Hãy tập trả lời thành tiếng trong hai ý: chuyện gì xảy ra, rồi vì sao. Tuần đầu ở dự án, bạn có thể được giao làm pipeline nhanh hơn, hoặc sửa một pipeline lúc đỏ lúc xanh. Đo trước, mở cấu hình đã ghép đầy đủ, và đừng bao giờ bỏ một phép kiểm chỉ để lượt chạy ra xanh.</p>
-<p>cuongthai.com không dùng GitLab CI: GitHub Actions ở đó chạy lint/typecheck (soát lỗi viết mã và kiểu) cùng một job dọn đĩa hằng tuần, còn web được deploy bằng một script bấm tay. Với một người, một repo (kho mã) và một VPS (máy chủ ảo thuê), phần lớn chương này chưa cần. Nó đáng công khi nhiều job dùng chung kết quả, nhiều người push trong ngày, hoặc nhiều repo đang chép cùng một đoạn cấu hình.</p>
 <a class="link-card" href="https://docs.gitlab.com/ci/yaml/" target="_blank" rel="noopener">
   <span class="lc-ico">📚</span>
   <span class="lc-body"><span class="lc-title">GitLab — CI/CD YAML syntax reference</span><span class="lc-sub">Làm xong thì đọc lại needs, trigger, cache, artifacts, include, services và interruptible.</span></span>
@@ -9654,7 +9628,7 @@ deploy-staging: không có cảnh báo</div>
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "interruptible defaults to false. In the default conservative mode, once a non-interruptible job has started, the old pipeline is not cancelled. Mark safe jobs true and keep the deploy false. resource_group is tempting because it does limit concurrency, but it makes jobs queue and cancels nothing.|||interruptible (cho phép ngắt) mặc định là false. Ở chế độ conservative (thận trọng, mặc định), một khi job không cho ngắt đã chạy thì pipeline cũ không bị huỷ. Đánh dấu true cho job ngắt được, giữ false cho deploy. resource_group hấp dẫn vì đúng là nó hạn chế chạy đồng thời, nhưng nó bắt xếp hàng, không huỷ gì."
+            "explanation": "Interruptible defaults to false. In the default conservative mode, once a non-interruptible job has started, the old pipeline is not cancelled. Mark safe jobs true and keep the deploy false. resource_group is tempting because it does limit concurrency, but it makes jobs queue and cancels nothing.|||Interruptible (cho phép ngắt) mặc định là false. Ở chế độ conservative (thận trọng, mặc định), một khi job không cho ngắt đã chạy thì pipeline cũ không bị huỷ. Đánh dấu true cho job ngắt được, giữ false cho deploy. resource_group hấp dẫn vì đúng là nó hạn chế chạy đồng thời, nhưng nó bắt xếp hàng, không huỷ gì."
           }
         ]
       },

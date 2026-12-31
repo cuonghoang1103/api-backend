@@ -21,11 +21,11 @@ export default {
 
 <h3>Why: your laptop is the weakest point of your infrastructure</h3>
 <p>Picture a construction job with a <strong>cost estimate</strong> (that is <code>plan</code>: "knock down this wall, replace that pipe") and a <strong>builder</strong> (that is <code>apply</code>). If the builder can start knocking walls at any moment, from any machine, with nobody else reading the estimate, then the estimate is decoration. CI/CD (continuous integration and delivery) for IaC ties the two into one process: <strong>nobody builds before the estimate has been read, and the builder does only what the read estimate says</strong>.</p>
-<p>On cuongthai.com you have already seen the cracks of "whoever wants to run it, runs it on their machine":</p>
+<p>Suppose LabFlow has three changes waiting for approval. What should the pipeline check before any of them can reach production?</p>
 <ul>
-<li><strong>03/07/2026 and 06/07/2026:</strong> two deploy flows triggered by a push to <code>main</code> raced each other — the feed returned 500s because the database schema came after the new image, and then the backend container died with <code>Exited (137)</code>. Your fix: drop deploy-on-push, deploy only with one hand-run script in a fixed order. Lesson: <em>two things changing one infrastructure need someone or something to make them queue</em>.</li>
-<li><strong>10/10/2026:</strong> tests run on a personal machine with the real R2 key ⇒ junk in the production bucket, 98 files cleaned by hand. Lesson: <em>a real key on a laptop will sooner or later run a command in the wrong place</em>. In CI, the write key exists in one place that has an approval gate; the laptop has none.</li>
-<li><strong>19–20/08/2026 (desktop app release):</strong> several sessions pressed release at once, and you concluded that GitHub Actions' <code>concurrency:</code> <em>only queues, it does not stop duplicates</em>. This lesson returns to exactly that sentence in the "concurrency lock" part and measures how it queues.</li>
+<li>Two jobs target the same environment.</li>
+<li>A test tries to write to a production bucket.</li>
+<li>A contributor tries to apply a plan that has not been reviewed.</li>
 </ul>
 <div class="callout ok"><p>↪ Already learned in <a href="/courses/github-actions/learn?lessonSlug=ga-9-4-moi-truong">GitHub Actions lesson 9.4 — Environments, and PEOPLE as a control</a> and <a href="/courses/github-actions/learn?lessonSlug=ga-15-3-deploy-an-toan">lesson 15.3 — Safe deploys</a>: <code>environment:</code> turns a job into a gated deployment (mandatory reviewer, selected branches only, secrets scoped to the environment), and what it offers depends on your GitHub plan and on whether the repo is public or private. This lesson does <strong>not</strong> re-teach that mechanism; it attaches that gate to <code>terraform apply</code> and discusses what a gate cannot do by itself: guarantee that the thing approved is the thing run.</p></div>
 
@@ -100,7 +100,7 @@ resource "terraform_data" "vps" {
 
 records = {
   root = { type = "A", value = "203.0.113.10", ttl = 300 }
-  www  = { type = "CNAME", value = "cuongthai.com", ttl = 300 }
+  www  = { type = "CNAME", value = "labflow.example", ttl = 300 }
   api  = { type = "A", value = "203.0.113.10", ttl = 300 }
 }</code></pre>
 <p><code>.gitignore</code> has four lines: <code>.terraform/</code>, <code>tfplan</code>, <code>plan.txt</code>, <code>raw.txt</code> (plan files and the plugin folder are never committed). Initialise the repo and do the first run, <strong>using the two commands the workflow will use</strong> — <code>plan -out</code> saves the plan as a file, <code>apply tfplan</code> runs that file:</p>
@@ -145,7 +145,7 @@ Error: Failed to read variables file
 <div class="out">$ git diff main..pr-12 -- infra/dns.auto.tfvars
 -  api  = { type = "A", value = "203.0.113.10", ttl = 300 }
 +  api  = { type = "A", value = "203.0.113.10", ttl = 60 }
-+  docs = { type = "CNAME", value = "cuongthai.com", ttl = 300 }
++  docs = { type = "CNAME", value = "labflow.example", ttl = 300 }
 (exit code 0)
 
 $ terraform plan -detailed-exitcode -out=tfplan  (dòng tóm tắt)
@@ -184,7 +184,7 @@ Terraform will perform the following actions:
           + name  = "docs"
           + ttl   = 300
           + type  = "CNAME"
-          + value = "cuongthai.com"
+          + value = "labflow.example"
         }
       + output = (known after apply)
     }
@@ -550,7 +550,7 @@ read: zip: not a valid zip file.
 <tr><td>Who holds it</td><td>GitHub, by the group name you set</td><td>The backend that stores the state (R2/S3, local…)</td><td>Terraform, from the file's content</td></tr>
 <tr><td>What it blocks</td><td>Two runs of the same group at once</td><td>Two commands writing the state at once</td><td>Applying a plan made from an old state</td></tr>
 <tr><td>When it fails</td><td>Group forgotten; someone runs <code>terraform</code> outside CI</td><td>A run died midway, lock stuck</td><td>It does not fail, it only refuses</td></tr>
-<tr><td>Lesson from which case</td><td>19–20/08/2026: only queues, does not stop duplicates</td><td>Lesson 4.2: stuck lock</td><td>This lesson</td></tr>
+<p>Check the commit that was approved against the commit being applied.</p>
 </tbody></table>
 <p><code>apply.yml</code>'s concurrency group is <code>tf-apply-prod</code> with <code>cancel-in-progress: false</code>. Try the scenario "four merges 10 minutes apart, each run taking 25" with <code>ci-check.mjs</code>. The script reads <strong>both workflow files</strong> and applies GitHub's queuing rule — each group has at most one running and one pending run; an older pending run is cancelled when a newer one becomes pending; <code>cancel-in-progress: true</code> also cancels the running one:</p>
 <pre><code class="language-javascript">// Usage: node ci-check.mjs   (reads .github/workflows/*.yml next to this file; needs: npm i js-yaml@4)
@@ -745,14 +745,6 @@ node chay-comment.mjs "$PWD"              <span class="tok-comment"># the folder
 <li><strong>What a plan can and cannot stop.</strong> The S3 us-east-1 incident of February 2017 began with one command typed with a wrong parameter (<a href="https://aws.amazon.com/message/41926/" target="_blank" rel="noopener">AWS's official report</a>); GitLab.com on 31/01/2017 lost data by deleting on the wrong database machine while handling an incident (<a href="https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/" target="_blank" rel="noopener">GitLab's postmortem</a>). A plan on a PR that a person reads exposes the <em>scale</em> of an infrastructure change before it runs ("0 to add, 0 to change, 40 to destroy" is hard to miss). But it cannot stop an <code>rm</code> typed by hand in a terminal, and it does not replace rehearsing a backup restore.</li>
 </ul>
 
-<h3>For cuongthai.com: when is it worth it?</h3>
-<p>Today cuongthai.com runs on one VPS with Docker Compose, deployed by the hand-run <code>deploy-nha.sh</code>, secrets in the <code>.env</code> file on the VPS; GitHub Actions only runs lint and typecheck. One person, one VPS, a few DNS records: <strong>a two-person approval gate adds nothing yet</strong>, and if the repo is private on the Free, Pro or Team plan GitHub will not even give you a mandatory reviewer. A sensible ladder:</p>
-<ol>
-<li><strong>Step 1 (cheapest, worth doing as soon as you have Terraform):</strong> the <code>plan.yml</code> workflow posts the plan to the PR, <code>apply</code> stays manual but runs <em>from one place</em> with <code>apply tfplan</code>. You get a history of "every infrastructure change has a PR and a plan" without needing a second person.</li>
-<li><strong>Step 2:</strong> move apply into a workflow with <code>environment</code> and <code>concurrency</code> — when you catch yourself stepping on your own toes (like the two racing deploys of July 2026).</li>
-<li><strong>Step 3:</strong> a real reviewer, the token living only in the environment — when you have a teammate, or when a project group (SWP391-style) starts changing the infrastructure together.</li>
-</ol>
-
 <h3>How companies do it</h3>
 <ul>
 <li><strong>A DevOps intern's first week on an outsourcing project</strong> usually does not write a pipeline from scratch; you are asked to read an existing Terraform repo, open a first PR (change a record or a tag), and <em>watch the plan appear as a comment</em>. What to do well: read the plan to its last line ("Plan: x to add, y to change, z to destroy"), tell <code>~</code> from <code>-/+</code>, and ask your mentor before approving what you do not understand.</li>
@@ -780,7 +772,7 @@ node chay-comment.mjs "$PWD"              <span class="tok-comment"># the folder
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
 <li>Build <code>ci-lab/</code> following "Set up the lab", run the baseline and see <code>exit code: 2</code>, then <code>0</code> when you plan a second time.</li>
-<li>Open branch <code>pr-12</code> as above and read <code>terraform show -no-color tfplan</code>. Then change <code>vps_image</code> on another branch and find the <code>-/+</code> line: what does replacing the VPS mean for cuongthai.com if that is the machine running PostgreSQL?</li>
+<li>Open branch <code>pr-12</code> as above and read <code>terraform show -no-color tfplan</code>. Then change <code>vps_image</code> on another branch and find the <code>-/+</code> line: what does replacing the VPS mean for LabFlow if that is the machine running PostgreSQL?</li>
 <li>Keep PR #12's <code>tfplan</code>, apply a different change, then <code>terraform apply tfplan</code> to see <code>Saved plan is stale</code> yourself.</li>
 <li>In <code>apply.yml</code> change <code>cancel-in-progress</code> to <code>true</code>, re-run <code>node ci-check.mjs</code> and compare which run is cancelled before and after. Then check on a real GitHub repo (with a <code>production</code> environment that has a reviewer): merge two small commits a few minutes apart <em>without approving either run</em>. Watch the Actions tab: does the first run show "Waiting" and the second "Pending" (because the first holds the group), or do both show "Waiting"? Is the second cancelled when a third arrives? If a waiting run does hold the group, write down how you release it (Reject or Cancel). Keep the result in your notes.</li>
 </ol>
@@ -831,11 +823,11 @@ node chay-comment.mjs "$PWD"              <span class="tok-comment"># the folder
 
 <h3>Vì sao: laptop của bạn là điểm yếu nhất của hạ tầng</h3>
 <p>Hãy hình dung một công trình có <strong>bảng dự toán</strong> (đó là <code>plan</code>: liệt kê "đục tường này, thay ống kia") và <strong>thợ thi công</strong> (đó là <code>apply</code>). Nếu thợ có thể đục tường bất cứ lúc nào, ở bất cứ máy nào, không ai cùng đọc bảng dự toán, thì bảng dự toán chỉ là để cho vui. CI/CD (tích hợp và triển khai liên tục) cho IaC là cách buộc hai thứ vào một quy trình: <strong>không ai thi công trước khi bảng dự toán được đọc, và thợ chỉ làm đúng bảng đã được đọc</strong>.</p>
-<p>Với cuongthai.com, bạn đã thấy các vết nứt của kiểu "ai muốn chạy thì chạy trên máy mình":</p>
+<p>Giả sử LabFlow có ba thay đổi chờ duyệt. Pipeline phải kiểm tra điều gì trước khi cho phép đưa lên production?</p>
 <ul>
-<li><strong>03/07/2026 và 06/07/2026:</strong> hai quy trình deploy tự chạy khi push lên <code>main</code> đua nhau — feed trả lỗi 500 vì schema CSDL đi sau ảnh mới, rồi container backend chết <code>Exited (137)</code>. Cách sửa của bạn: bỏ deploy-khi-push, chỉ deploy bằng một script chạy tay, trình tự cố định. Bài học: <em>hai thứ cùng sửa một hạ tầng cần có người/máy xếp hàng</em>.</li>
-<li><strong>10/10/2026:</strong> chạy test ở máy cá nhân với khoá R2 thật ⇒ rác nằm trên bucket production, phải dọn tay 98 tệp. Bài học: <em>khoá thật nằm trên laptop thì sớm muộn có lệnh chạy nhầm nơi</em>. Trong CI, khoá ghi (write) chỉ tồn tại ở một nơi có cổng duyệt; laptop không có.</li>
-<li><strong>19–20/08/2026 (phát hành app desktop):</strong> nhiều phiên cùng bấm phát hành, và bạn rút ra rằng <code>concurrency:</code> của GitHub Actions <em>chỉ xếp hàng chứ không chặn việc trùng</em>. Bài này quay lại đúng câu đó ở phần "Khoá concurrency" và đo xem nó xếp hàng thế nào.</li>
+<li>Hai job cùng nhắm một môi trường.</li>
+<li>Một phép thử định ghi vào bucket production.</li>
+<li>Một thành viên định áp dụng plan chưa duyệt.</li>
 </ul>
 <div class="callout ok"><p>↪ Đã học ở <a href="/courses/github-actions/learn?lessonSlug=ga-9-4-moi-truong">GitHub Actions bài 9.4 — Environment, và CON NGƯỜI như một biện pháp kiểm soát</a> và <a href="/courses/github-actions/learn?lessonSlug=ga-15-3-deploy-an-toan">bài 15.3 — Deploy an toàn</a>: <code>environment:</code> biến một job thành cuộc deploy có cổng (người duyệt bắt buộc, chỉ nhánh được chọn, bí mật khoanh theo environment), và nó có giới hạn theo gói GitHub và kho công khai/riêng tư. Bài này <strong>không giảng lại</strong> cơ chế đó; nó chỉ gắn cái cổng ấy vào <code>terraform apply</code> và bàn thứ cổng không tự làm được: bảo đảm thứ được duyệt chính là thứ được chạy.</p></div>
 
@@ -910,7 +902,7 @@ resource "terraform_data" "vps" {
 
 records = {
   root = { type = "A", value = "203.0.113.10", ttl = 300 }
-  www  = { type = "CNAME", value = "cuongthai.com", ttl = 300 }
+  www  = { type = "CNAME", value = "labflow.example", ttl = 300 }
   api  = { type = "A", value = "203.0.113.10", ttl = 300 }
 }</code></pre>
 <p><code>.gitignore</code> gồm bốn dòng: <code>.terraform/</code>, <code>tfplan</code>, <code>plan.txt</code>, <code>raw.txt</code> (tệp plan và thư mục plugin không được commit). Khởi tạo kho rồi chạy lượt đầu tiên, <strong>dùng đúng hai lệnh mà workflow sẽ dùng</strong> — <code>plan -out</code> lưu plan thành tệp, <code>apply tfplan</code> chạy tệp đó:</p>
@@ -955,7 +947,7 @@ Error: Failed to read variables file
 <div class="out">$ git diff main..pr-12 -- infra/dns.auto.tfvars
 -  api  = { type = "A", value = "203.0.113.10", ttl = 300 }
 +  api  = { type = "A", value = "203.0.113.10", ttl = 60 }
-+  docs = { type = "CNAME", value = "cuongthai.com", ttl = 300 }
++  docs = { type = "CNAME", value = "labflow.example", ttl = 300 }
 (exit code 0)
 
 $ terraform plan -detailed-exitcode -out=tfplan  (dòng tóm tắt)
@@ -994,7 +986,7 @@ Terraform will perform the following actions:
           + name  = "docs"
           + ttl   = 300
           + type  = "CNAME"
-          + value = "cuongthai.com"
+          + value = "labflow.example"
         }
       + output = (known after apply)
     }
@@ -1360,7 +1352,7 @@ read: zip: not a valid zip file.
 <tr><td>Ai giữ</td><td>GitHub, theo tên nhóm bạn đặt</td><td>Backend lưu state (R2/S3, local…)</td><td>Terraform, từ nội dung tệp</td></tr>
 <tr><td>Chặn cái gì</td><td>Hai lượt workflow cùng nhóm chạy đồng thời</td><td>Hai lệnh cùng ghi state một lúc</td><td>Áp dụng một plan lập từ state đã cũ</td></tr>
 <tr><td>Hỏng khi nào</td><td>Quên khai nhóm; ai chạy <code>terraform</code> ngoài CI</td><td>Lượt chạy chết giữa chừng, khoá kẹt</td><td>Không hỏng, chỉ từ chối</td></tr>
-<tr><td>Bài học trong vụ nào</td><td>19–20/08/2026: chỉ xếp hàng, không chặn trùng</td><td>Bài 4.2: khoá kẹt</td><td>Bài này</td></tr>
+<p>Đối chiếu commit đã duyệt với commit đang áp dụng.</p>
 </tbody></table>
 <p>Nhóm concurrency của <code>apply.yml</code> là <code>tf-apply-prod</code> với <code>cancel-in-progress: false</code>. Chạy thử kịch bản "bốn lần merge cách nhau 10 phút, mỗi lượt kéo dài 25" bằng <code>ci-check.mjs</code>. Script đọc <strong>chính hai tệp workflow</strong> và áp quy tắc xếp hàng của GitHub — mỗi nhóm có tối đa một lượt đang chạy và một lượt chờ; lượt chờ cũ bị huỷ khi có lượt chờ mới; <code>cancel-in-progress: true</code> huỷ cả lượt đang chạy:</p>
 <pre><code class="language-javascript">// Dùng: node ci-check.mjs   (đọc .github/workflows/*.yml cạnh tệp này; cần: npm i js-yaml@4)
@@ -1555,14 +1547,6 @@ node chay-comment.mjs "$PWD"              <span class="tok-comment"># thư mục
 <li><strong>Plan chặn được gì, không chặn được gì.</strong> Sự cố S3 us-east-1 tháng 02/2017 bắt nguồn từ một lệnh gõ sai tham số (<a href="https://aws.amazon.com/message/41926/" target="_blank" rel="noopener">báo cáo chính thức của AWS</a>); GitLab.com 31/01/2017 mất dữ liệu vì xoá nhầm trên máy CSDL chính khi đang xử lý sự cố (<a href="https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/" target="_blank" rel="noopener">postmortem của GitLab</a>). Plan trên PR có người đọc làm lộ <em>quy mô</em> một thay đổi hạ tầng trước khi chạy ("0 to add, 0 to change, 40 to destroy" khó lọt qua mắt). Nhưng nó không chặn được một lệnh <code>rm</code> gõ tay trong terminal, và nó không thay thế việc diễn tập phục hồi sao lưu.</li>
 </ul>
 
-<h3>Với cuongthai.com: lúc nào mới đáng làm?</h3>
-<p>Hiện tại cuongthai.com chạy trên một VPS với Docker Compose, deploy bằng <code>deploy-nha.sh</code> chạy tay, bí mật ở tệp <code>.env</code> trên VPS; GitHub Actions chỉ chạy lint và typecheck. Một mình bạn, một VPS, vài bản ghi DNS: <strong>cổng duyệt hai người chưa mang lại gì</strong>, và nếu kho riêng tư ở gói Free, Pro hay Team thì GitHub còn không cho bạn người duyệt bắt buộc. Một bậc thang hợp lý:</p>
-<ol>
-<li><strong>Bậc 1 (rẻ nhất, đáng làm ngay khi có Terraform):</strong> workflow <code>plan.yml</code> đăng plan vào PR, <code>apply</code> vẫn chạy tay nhưng <em>từ một nơi</em> với <code>apply tfplan</code>. Bạn có lịch sử "mỗi thay đổi hạ tầng có một PR và một bản plan" mà không cần người thứ hai.</li>
-<li><strong>Bậc 2:</strong> chuyển apply vào workflow có <code>environment</code> và <code>concurrency</code> — khi bạn đã thấy mình tự đạp lên mình (như hai lần deploy đua nhau tháng 07/2026).</li>
-<li><strong>Bậc 3:</strong> người duyệt thật, token chỉ nằm ở environment — khi có đồng đội hoặc khi nhóm đồ án (kiểu SWP391) bắt đầu cùng sửa hạ tầng.</li>
-</ol>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li><strong>Intern DevOps tuần đầu ở dự án outsourcing</strong> thường không viết pipeline từ đầu; bạn được giao đọc một repo Terraform có sẵn, mở PR đầu tiên (đổi một bản ghi hay một tag), và <em>xem bản plan hiện lên bình luận</em>. Việc cần làm tốt: đọc plan đến dòng cuối ("Plan: x to add, y to change, z to destroy"), phân biệt <code>~</code> với <code>-/+</code>, và hỏi người hướng dẫn trước khi bấm duyệt cái bạn chưa hiểu.</li>
@@ -1590,7 +1574,7 @@ node chay-comment.mjs "$PWD"              <span class="tok-comment"># thư mục
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
 <li>Dựng <code>ci-lab/</code> theo phần "Dựng lab", chạy baseline và nhìn <code>mã thoát: 2</code> rồi <code>0</code> khi chạy plan lần hai.</li>
-<li>Mở nhánh <code>pr-12</code> như trên và đọc <code>terraform show -no-color tfplan</code>. Rồi đổi <code>vps_image</code> trong một nhánh khác và tìm dòng <code>-/+</code>: thay mới VPS nghĩa là gì với cuongthai.com nếu đó là máy chạy PostgreSQL?</li>
+<li>Mở nhánh <code>pr-12</code> như trên và đọc <code>terraform show -no-color tfplan</code>. Rồi đổi <code>vps_image</code> trong một nhánh khác và tìm dòng <code>-/+</code>: thay mới VPS nghĩa là gì với LabFlow nếu đó là máy chạy PostgreSQL?</li>
 <li>Giữ <code>tfplan</code> của PR #12, apply một thay đổi khác, rồi <code>terraform apply tfplan</code> để tự thấy <code>Saved plan is stale</code>.</li>
 <li>Trong <code>apply.yml</code> đổi <code>cancel-in-progress</code> thành <code>true</code>, chạy lại <code>node ci-check.mjs</code> và so lượt nào bị huỷ trước và sau. Rồi kiểm trên kho GitHub thật (có environment <code>production</code> với người duyệt): merge hai commit nhỏ cách nhau vài phút <em>mà không bấm duyệt lượt nào</em>. Quan sát tab Actions: lượt đầu có hiện "Waiting" và lượt hai hiện "Pending" (vì lượt đầu đang giữ nhóm), hay cả hai cùng "Waiting"? Lượt hai có bị huỷ khi có lượt ba không? Nếu lượt chờ duyệt giữ nhóm, hãy ghi lại cách bạn nhả nó (Reject hoặc Cancel). Ghi kết quả vào ghi chú của bạn.</li>
 </ol>
@@ -1655,7 +1639,6 @@ node chay-comment.mjs "$PWD"              <span class="tok-comment"># thư mục
 <li><strong>Codecov, 2021</strong> (<a href="https://about.codecov.io/security-update/" target="_blank" rel="noopener">the official security-update page</a>): the Bash Uploader script was modified to send CI environment variables — where secrets live — to an outside address; customers had to rotate (replace) every CI secret. Lesson: <em>a script downloaded from the internet runs in CI right next to your keys</em>.</li>
 <li><strong>tj-actions/changed-files, 03/2025</strong> (<a href="https://github.com/advisories/GHSA-mrrh-fwg8-r2c3" target="_blank" rel="noopener">GHSA-mrrh-fwg8-r2c3</a>, CVE-2025-30066): a popular action was injected with code that exposed secrets in CI logs. The incident details are already in <a href="/courses/cloud-aws/learn?lessonSlug=aws-1-6-oidc">AWS lesson 1.6</a>; here we keep only the point: a key that <em>lives long</em> can be used for as long as the thief likes.</li>
 </ul>
-<p>cuongthai.com had a crack of the same kind once: on <strong>10/10/2026</strong>, test/dev ran on a personal machine with the real R2 key ⇒ junk landed in the production bucket and 98 files had to be cleaned by hand. A real key in a place it should not be will eventually meet a command run in the wrong place. The fix then was a sandbox for non-production environments — a measure <em>on the application side</em>. This lesson does the part <em>on the key side</em>: which key, what it opens, how long it lives.</p>
 <div class="callout ok"><p>↪ Already learned in <a href="/courses/github-actions/learn?lessonSlug=ga-6-3-oidc">GitHub Actions lesson 6.3 — OIDC, and the secret you stop storing</a> and <a href="/courses/cloud-aws/learn?lessonSlug=aws-1-6-oidc">AWS lesson 1.6 — Roles for machines: OIDC from GitHub Actions</a>: the job asks GitHub for a signed JWT, the cloud checks the signature and compares the <code>aud</code>/<code>sub</code> claims to a trust policy, then returns a short-lived key; without <code>id-token: write</code> the job cannot request a token. This lesson does not re-teach that mechanism. It teaches <strong>applying it to Terraform</strong> (two identities: plan reads, apply writes), <strong>the part OIDC cannot cover</strong> (Cloudflare, R2) and <strong>secrets per environment</strong>.</p></div>
 
 <h3>Three questions for every credential in CI</h3>
@@ -2082,7 +2065,7 @@ jobs:
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Google Cloud account) — on your machine you should see:</strong> following the <code>auth</code> action's README, create a pool and provider for the issuer <code>https://token.actions.githubusercontent.com</code>, set an <em>attribute condition</em> on <code>assertion.sub</code> (or an attribute you map from it) equal to <code>repo:ORG/REPO:environment:production</code> for the write service account, then grant the service account the impersonation role for exactly that identity group. Do not stop at an <code>assertion.repository</code> condition: it lets <em>every branch and PR</em> of the repo impersonate the apply service account — the very star mistake from above. (For a read-only service account a per-repo condition is acceptable.) <strong>Done when:</strong> the <code>auth</code> step is green in the job with environment <code>production</code> running from <code>main</code>, while the same workflow run from another branch or another repo gets no access. Exact names, flags and roles: read the action's README, do not copy from memory (including this lesson's memory).</p></div>
 
 <h3>Cloudflare cannot (swap OIDC for a token): use narrow tokens</h3>
-<p>The awkward part of cuongthai.com's stack: most of your infrastructure (Cloudflare DNS, R2, the VPS) is <strong>not AWS/GCP</strong>. Cloudflare's token page (<a href="https://developers.cloudflare.com/fundamentals/api/get-started/create-token/" target="_blank" rel="noopener">Create API token</a>, read 09/12/2026) describes <em>static</em> tokens: pick a template or choose permissions yourself, pick zones, pick an expiry, filter by IP. I did not see on that page any way to exchange a GitHub JWT for a Cloudflare token; if Cloudflare adds one later, use it — check their docs. So at this rung we cannot "store nothing"; we make what we store <strong>as small as possible</strong>:</p>
+<p>For a stack using Cloudflare, check which provider and permissions each workflow needs. <a href="https://developers.cloudflare.com/fundamentals/api/get-started/create-token/" target="_blank" rel="noopener">Create API token</a></p>
 <table>
 <thead><tr><th>Token</th><th>Permission (per the Cloudflare UI)</th><th>Scope</th><th>Expiry</th><th>Stored in</th></tr></thead>
 <tbody>
@@ -2438,10 +2421,6 @@ plan.yml  (on: pull_request)
 <li><strong>Plan on a PR runs the PR author's code</strong> (the <code>external</code> data source, arbitrary providers): so the plan identity must be read-only. Details are in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-1-ci">lesson 11.1</a>; this lesson supplies that "read-only identity".</li>
 </ul>
 
-<h3>For cuongthai.com: how it works today, and when this is worth it</h3>
-<p>Today cuongthai.com's GitHub Actions only runs lint/typecheck, deploys with the script <code>deploy-nha.sh</code> from the home machine, and runtime secrets sit in <code>/opt/…/.env</code> on the VPS. That means <strong>CI holds no infrastructure key yet</strong> — that is the safe state of "one VPS + a script", and it is still enough as long as you have not moved <code>apply</code> into CI. Two places are worth asking the three questions: (1) which personal machine holds the R2 key and the Cloudflare token, with what expiry and what permission (the 10/10/2026 incident is the answer "too wide, in the wrong place"); (2) the weekly VPS disk-cleanup job needs <em>a way into the VPS</em> — that is a credential, and "does it need to outlive the job?" applies immediately. SSH to a plain VPS usually has no OIDC (lesson 6.3 said so bluntly), so the pragmatic answer is a narrow key: a dedicated account, a restricted command.</p>
-<p>When this lesson's mechanisms become worth it: when (a) <code>apply</code> runs in CI, (b) two or more people push infrastructure code, or (c) there is a production environment laptops must not touch. The smallest sensible threshold for one person: a narrow Cloudflare token with an expiry, in an environment with a branch rule — a few minutes of work.</p>
-
 <h3>How companies do it (and what a DevOps intern meets in week one)</h3>
 <ul>
 <li>CI holds no static cloud keys; the job's identity (OIDC / workload identity) is the default, and a static key needs a reason written in the PR.</li>
@@ -2521,7 +2500,6 @@ plan.yml  (on: pull_request)
 <li><strong>Codecov, 2021</strong> (<a href="https://about.codecov.io/security-update/" target="_blank" rel="noopener">trang thông báo bảo mật chính thức</a>): script Bash Uploader bị sửa đổi để gửi biến môi trường của CI — nơi chứa bí mật — ra ngoài; khách hàng phải xoay (thay mới) toàn bộ bí mật CI. Bài học: <em>script tải từ internet chạy trong CI cùng chỗ với chìa khoá của bạn</em>.</li>
 <li><strong>tj-actions/changed-files, 03/2025</strong> (<a href="https://github.com/advisories/GHSA-mrrh-fwg8-r2c3" target="_blank" rel="noopener">GHSA-mrrh-fwg8-r2c3</a>, CVE-2025-30066): một action phổ biến bị chèn mã làm lộ bí mật trong log CI. Chi tiết sự cố đã có ở <a href="/courses/cloud-aws/learn?lessonSlug=aws-1-6-oidc">bài AWS 1.6</a>; ở đây chỉ giữ ý: khoá nào <em>sống lâu</em> thì kẻ lấy được nó dùng được bao lâu cũng được.</li>
 </ul>
-<p>Với cuongthai.com, vết nứt cùng loại đã xảy ra một lần: <strong>10/10/2026</strong>, chạy test/dev ở máy cá nhân với khoá R2 thật ⇒ rác nằm trên bucket production, phải dọn tay 98 tệp. Khoá thật nằm ở nơi nó không nên ở thì sớm muộn có lệnh chạy nhầm nơi. Cách sửa lúc đó là hộp cát (sandbox) cho môi trường không phải production — một biện pháp <em>ở phía ứng dụng</em>. Bài này làm phần <em>ở phía chìa khoá</em>: chìa nào, mở gì, sống bao lâu.</p>
 <div class="callout ok"><p>↪ Đã học ở <a href="/courses/github-actions/learn?lessonSlug=ga-6-3-oidc">GitHub Actions bài 6.3 — OIDC, và cái bí mật bạn thôi phải lưu</a> và <a href="/courses/cloud-aws/learn?lessonSlug=aws-1-6-oidc">AWS bài 1.6 — Role cho máy: OIDC từ GitHub Actions</a>: job xin một JWT đã ký từ GitHub, cloud kiểm chữ ký rồi so claim <code>aud</code>/<code>sub</code> với chính sách tin cậy, và trả về khoá sống ngắn; thiếu <code>id-token: write</code> thì job không xin được token. Bài này không dạy lại cơ chế đó. Bài này dạy <strong>cách áp nó cho Terraform</strong> (hai danh tính: plan đọc, apply ghi), <strong>phần không-OIDC-được</strong> (Cloudflare, R2) và <strong>bí mật theo environment</strong>.</p></div>
 
 <h3>Ba câu hỏi cho mọi thông tin xác thực trong CI</h3>
@@ -2948,7 +2926,7 @@ jobs:
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Google Cloud) — trên máy bạn, cần thấy:</strong> theo README của action <code>auth</code>, tạo pool và provider cho issuer <code>https://token.actions.githubusercontent.com</code>, đặt <em>attribute condition</em> trên <code>assertion.sub</code> (hoặc attribute bạn map từ nó) bằng <code>repo:ORG/REPO:environment:production</code> cho service account ghi, rồi cho service account vai trò mạo danh cho đúng nhóm danh tính đó. Đừng dừng ở điều kiện <code>assertion.repository</code>: nó cho <em>mọi nhánh và PR</em> của kho mạo danh service account apply — đúng lỗi dấu sao ở trên. (Với service account chỉ-đọc, điều kiện theo kho chấp nhận được.) <strong>Đạt khi:</strong> bước <code>auth</code> xanh trong job có environment <code>production</code> chạy từ <code>main</code>, còn cùng workflow chạy từ một nhánh khác hoặc từ một kho khác thì không nhận được quyền. Tên mục, cờ và vai trò chính xác: đọc README của action, đừng chép từ trí nhớ (kể cả trí nhớ của bài này).</p></div>
 
 <h3>Cloudflare không (đổi OIDC lấy token) được: dùng token hẹp</h3>
-<p>Điều khó chịu của chồng công nghệ cuongthai.com: phần lớn hạ tầng của bạn (DNS Cloudflare, R2, VPS) <strong>không phải AWS/GCP</strong>. Trang tạo token của Cloudflare (<a href="https://developers.cloudflare.com/fundamentals/api/get-started/create-token/" target="_blank" rel="noopener">Create API token</a>, đọc 09/12/2026) mô tả token <em>tĩnh</em>: chọn mẫu hoặc tự chọn quyền, chọn zone, chọn hạn dùng, lọc IP. Tôi không thấy trên trang đó cách đổi JWT của GitHub lấy token Cloudflare; nếu về sau Cloudflare thêm, bạn nên dùng — kiểm trang tài liệu của họ. Do vậy ở bậc này ta không thể "không lưu gì cả"; ta làm cho thứ lưu <strong>nhỏ nhất có thể</strong>:</p>
+<p>Với hệ thống dùng Cloudflare, hãy kiểm tra provider và quyền cần thiết cho từng workflow. <a href="https://developers.cloudflare.com/fundamentals/api/get-started/create-token/" target="_blank" rel="noopener">Create API token</a></p>
 <table>
 <thead><tr><th>Token</th><th>Quyền (theo giao diện Cloudflare)</th><th>Phạm vi</th><th>Hạn</th><th>Đặt ở</th></tr></thead>
 <tbody>
@@ -3304,10 +3282,6 @@ plan.yml  (on: pull_request)
 <li><strong>Plan trên PR chạy mã của tác giả PR</strong> (data source <code>external</code>, provider tuỳ ý): vì thế danh tính plan phải chỉ-đọc. Chi tiết đã nói ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-1-ci">bài 11.1</a>; bài này cung cấp phần "danh tính chỉ-đọc" đó.</li>
 </ul>
 
-<h3>Với cuongthai.com: hôm nay thế nào, và khi nào mới đáng</h3>
-<p>Hiện tại GitHub Actions của cuongthai.com chỉ chạy lint/typecheck, deploy bằng script <code>deploy-nha.sh</code> từ máy nhà, và bí mật runtime nằm ở <code>/opt/…/.env</code> trên VPS. Nghĩa là <strong>CI chưa giữ chìa khoá hạ tầng nào</strong> — đó là trạng thái an toàn của "một VPS + script", và nó vẫn đủ nếu bạn chưa đưa <code>apply</code> lên CI. Có hai chỗ đáng tự hỏi ba câu hỏi: (1) khoá R2 và token Cloudflare đang nằm trên máy cá nhân nào, hạn bao lâu, quyền gì (sự cố 10/10/2026 là câu trả lời "quá rộng, ở sai chỗ"); (2) job dọn đĩa VPS chạy theo lịch hằng tuần cần <em>một cách vào VPS</em> — đó là một thông tin xác thực, và câu hỏi "nó cần sống lâu hơn cái job không?" áp được ngay. SSH tới một VPS thường không có OIDC (bài 6.3 đã nói thẳng), nên đáp án thực dụng nằm ở khoá hẹp: tài khoản riêng, lệnh bị giới hạn.</p>
-<p>Khi nào đáng dùng cơ chế của bài này: khi (a) <code>apply</code> chạy ở CI, (b) có từ hai người cùng đẩy mã hạ tầng, hoặc (c) có môi trường production mà laptop không được phép chạm. Ngưỡng nhỏ nhất hợp lý cho một người: token Cloudflare hẹp có hạn, nằm ở environment có luật nhánh — chỉ mất công vài phút.</p>
-
 <h3>Ở công ty làm thế nào (và intern DevOps tuần đầu sẽ gặp gì)</h3>
 <ul>
 <li>CI không giữ khoá cloud tĩnh; danh tính của job (OIDC / workload identity) là mặc định, khoá tĩnh phải có lý do ghi trong PR.</li>
@@ -3387,10 +3361,9 @@ plan.yml  (on: pull_request)
 <div class="ml-en">
 <span class="eyebrow">Chapter 11 · Lesson 11.3 · Atlantis and HCP Terraform</span>
 <h2>Running plan/apply from PR comments: host your own "site clerk" (Atlantis) or rent a whole office (HCP Terraform)</h2>
-<p class="lead">In lesson 11.1 you wrote a GitHub Actions workflow that plans on a PR and applies on merge. This lesson skims two other ways to solve the same problem: <strong>Atlantis</strong> (a small server you run yourself that listens to <code>atlantis plan</code> / <code>atlantis apply</code> typed straight into PR comments) and <strong>HCP Terraform</strong> (HashiCorp's ready-made service, formerly Terraform Cloud). After it you can read both, know what they stop and what they do NOT stop, what they cost, and when one VPS plus a script like cuongthai.com does not need either yet.</p>
+<p class="lead">In lesson 11.1 you wrote a GitHub Actions workflow that plans on a PR and applies on merge. This lesson skims two other ways to solve the same problem: <strong>Atlantis</strong> (a small server you run yourself that listens to <code>atlantis plan</code> / <code>atlantis apply</code> typed straight into PR comments) and <strong>HCP Terraform</strong> (HashiCorp's ready-made service, formerly Terraform Cloud). After it you can read both, know what they stop and what they do NOT stop, what they cost.</p>
 
 <h3>Why: two people renovating one house</h3>
-<p>Recall 03/07/2026 on cuongthai.com: two deploy flows started automatically on every push to <code>main</code> and raced each other, and the feed returned 500 errors. The fix was to drop deploy-on-push and deploy with <em>one</em> hand-run script in a fixed order. Terraform infrastructure has exactly this pain, multiplied by people: Ann's PR edits DNS, Ben's PR edits the same DNS, both press apply. The state lock (lesson 4.2) stops two commands running at <em>exactly the same moment</em>, but not two people planning against two different states of the world.</p>
 <p>All three ways in this course (Actions in 11.1, Atlantis, HCP) are <strong>a gatekeeper standing between the PR and the real infrastructure</strong>. Everyday picture: a building site has a <em>site clerk</em>. Workers do not knock walls down on their own; they hand in the drawing (the PR), the clerk prints the cost estimate (the plan) and pins it on the board, the owner approves, and only then does the clerk let the workers in. The difference is <em>who hires the clerk and where the clerk sits</em>:</p>
 <ul>
 <li><strong>GitHub Actions (11.1)</strong>: the clerk is a temporary job; on every PR a new person is hired on GitHub's machine. You write the procedure by hand.</li>
@@ -3933,11 +3906,7 @@ terraform_data.innocent (local-exec): no credential visible to PR code</div>
 <li>Shrink the power of the keys: a Cloudflare token for one zone and DNS only (lesson 11.2); the security page also suggests baking providers into the image and blocking outbound network access.</li>
 </ul>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "plan approved" does not mean "code reviewed".</strong> The reviewer reads the plan result, not every line of the provider or data source the PR pulls in. For a PR from a trusted teammate the risk is small; for a repo open to many contributors every PR must be treated as untrusted code, and the machine that runs it is the target. How to avoid it: limited write access to the repo, <code>CODEOWNERS</code> for the infrastructure folder, narrow keys, and do not let the planning server hold a write key if you can split them.</p></div>
-<p>What Atlantis and HCP do NOT stop: a wrong command at the level of intent (deleting something that holds data), a wrong Docker image that is green on the build machine but dies when run (seen on cuongthai.com on 18/08/2026: green build, green swap, API down with 502 for about seven minutes), or a person editing by hand in the Cloudflare dashboard (drift, lesson 6.2). They only make infrastructure changes <em>seen, orderly, and traceable</em>.</p>
-
-<h3>For cuongthai.com: when is it worth it?</h3>
-<p>Today cuongthai.com is one VPS, Compose, images built on the home machine, deploys by <code>deploy-nha.sh</code>, secrets in <code>.env</code> on the VPS, and GitHub Actions running only lint/typecheck. Only one person (you) touches the infrastructure. The two problems Atlantis/HCP exist to solve — <em>many people editing at once</em> and <em>needing someone else to approve</em> — barely exist yet. If you set up Atlantis for one person, you add a server that holds the Cloudflare key in exchange for little benefit; that is a new risk with no reward. If you want plans with a paper trail, the lesson 11.1 workflow on the very GitHub Actions you already use is enough and does not widen the attack surface.</p>
-<p><strong>When it is worth it:</strong> (1) several people/teams edit the same infrastructure and have already stepped on each other; (2) you need a clear, auditable rule for "who may apply prod"; (3) many repos and environments and you do not want to write and maintain a workflow in each; (4) you want to stop running your own state backend (HCP). For case (1) you already own a small version: the 03/07/2026 deploy race was "two things running over each other". The lesson of the course is <em>one mechanism, a fixed order, an explicit lock</em> — Atlantis and HCP are just two ways of implementing that idea for Terraform.</p>
+<p>A reviewed plan can still implement the wrong intention. Check the proposed changes against the request.</p>
 
 <h3>How companies do it (and what a DevOps intern meets in week one)</h3>
 <ul>
@@ -3981,7 +3950,6 @@ terraform_data.innocent (local-exec): no credential visible to PR code</div>
 <li>HCP Terraform: workspaces + runs, speculative plans on PRs, state and locking held by them, billed per managed resource (Free up to 500; <code>terraform_data</code> not counted) — check the pricing page when you need it.</li>
 <li>Both run PR code under an identity that holds keys: treat untrusted PRs as a threat, keep keys narrow, turn custom workflows off, set the allowlist and the webhook secret.</li>
 <li>The Atlantis lock is not the state lock; and after another PR merges, your plan may be stale (<code>undiverged</code>).</li>
-<li>For cuongthai.com, one person on one VPS: the lesson 11.1 Actions workflow is enough; Atlantis/HCP pay off when several people step on each other and you need auditable apply rules.</li>
 </ul>
 <a class="link-card" href="https://www.runatlantis.io/docs/" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
@@ -4007,10 +3975,9 @@ terraform_data.innocent (local-exec): no credential visible to PR code</div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 11 · Bài 11.3 · Atlantis và HCP Terraform</span>
 <h2>Chạy plan/apply bằng bình luận trên PR: tự dựng một "thư ký" (Atlantis) hay thuê cả văn phòng (HCP Terraform)</h2>
-<p class="lead">Bài 11.1 bạn tự viết workflow GitHub Actions để plan trên PR và apply khi merge. Bài này lướt qua hai cách khác cùng giải bài toán đó: <strong>Atlantis</strong> (một máy chủ nhỏ do bạn tự chạy, nghe lệnh <code>atlantis plan</code> / <code>atlantis apply</code> gõ ngay trong bình luận PR) và <strong>HCP Terraform</strong> (dịch vụ có sẵn của HashiCorp, tên cũ Terraform Cloud). Học xong bạn đọc được cả hai, biết chúng chặn được gì, KHÔNG chặn được gì, tốn gì, và biết khi nào một VPS + script như cuongthai.com vẫn chưa cần cả hai.</p>
+<p class="lead">Bài 11.1 bạn tự viết workflow GitHub Actions để plan trên PR và apply khi merge. Bài này lướt qua hai cách khác cùng giải bài toán đó: <strong>Atlantis</strong> (một máy chủ nhỏ do bạn tự chạy, nghe lệnh <code>atlantis plan</code> / <code>atlantis apply</code> gõ ngay trong bình luận PR) và <strong>HCP Terraform</strong> (dịch vụ có sẵn của HashiCorp, tên cũ Terraform Cloud). Học xong bạn đọc được cả hai, biết chúng chặn được gì, KHÔNG chặn được gì, tốn gì, và biết khi nào một VPS + script như LabFlow vẫn chưa cần cả hai.</p>
 
 <h3>Vì sao: hai người cùng sửa một căn nhà</h3>
-<p>Nhớ lại 03/07/2026 của cuongthai.com: hai quy trình deploy tự chạy khi push lên <code>main</code> và đua nhau, feed trả lỗi 500. Cách sửa lúc đó là bỏ deploy-khi-push, chỉ deploy bằng <em>một</em> script chạy tay, trình tự cố định. Hạ tầng bằng Terraform có đúng nỗi đau này, nhân lên nhiều người: PR của An sửa DNS, PR của Bình sửa cùng DNS đó, cả hai cùng bấm apply. Khoá state (bài 4.2) chặn hai lệnh chạy <em>đúng cùng lúc</em>, nhưng không chặn cảnh "plan của hai người dựa trên hai trạng thái khác nhau".</p>
 <p>Cả ba cách trong khoá (Actions ở 11.1, Atlantis, HCP) đều là <strong>một người gác cổng đứng giữa PR và hạ tầng thật</strong>. Liên tưởng đời thường: công trường xây nhà có <em>thư ký công trường</em>. Thợ không tự ý đục tường; họ nộp bản vẽ (PR), thư ký in bản dự toán (plan) dán lên bảng, chủ nhà duyệt, rồi thư ký mới cho thợ vào. Khác nhau ở chỗ <em>ai thuê thư ký và thư ký ngồi ở đâu</em>:</p>
 <ul>
 <li><strong>GitHub Actions (11.1)</strong>: thư ký là một công việc tạm, mỗi lần PR lại thuê người mới trên máy của GitHub. Bạn viết tay quy trình.</li>
@@ -4553,11 +4520,7 @@ terraform_data.innocent (local-exec): no credential visible to PR code</div>
 <li>Giảm sức công phá của khoá: token Cloudflare chỉ một zone, chỉ DNS (bài 11.2); trang bảo mật còn gợi ý nạp sẵn provider vào image và chặn đường ra mạng.</li>
 </ul>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "đã duyệt plan" không có nghĩa "mã đã được kiểm".</strong> Người duyệt đọc kết quả plan, không đọc từng dòng provider/data source mà PR kéo vào. Với PR từ người trong nhóm tin cậy thì rủi ro nhỏ; với repo mở cho nhiều người đóng góp thì phải coi mọi PR là mã chưa tin cậy, và máy chạy nó là mục tiêu. Cách tránh: quyền ghi repo hạn chế, <code>CODEOWNERS</code> cho thư mục hạ tầng, khoá hẹp, và đừng để máy chủ plan cầm khoá ghi nếu có thể tách.</p></div>
-<p>Atlantis và HCP KHÔNG chặn được: một lệnh sai ở tầng ý định (xoá nhầm thứ có dữ liệu), một ảnh Docker sai chạy được trên máy xanh nhưng chết khi chạy (đã gặp ở cuongthai.com 18/08/2026: build xanh, tráo xanh, API chết 502 khoảng bảy phút), hay một người sửa tay trên bảng điều khiển Cloudflare (drift, bài 6.2). Chúng chỉ làm cho việc đổi hạ tầng <em>có người nhìn, có trật tự, có dấu vết</em>.</p>
-
-<h3>Với cuongthai.com: khi nào mới đáng?</h3>
-<p>Hôm nay cuongthai.com là một VPS, Compose, build ảnh ở máy nhà, deploy bằng <code>deploy-nha.sh</code>, bí mật ở <code>.env</code> trên VPS và GitHub Actions chỉ chạy lint/typecheck. Chỉ một người (bạn) đụng hạ tầng. Hai vấn đề mà Atlantis/HCP sinh ra để giải — <em>nhiều người cùng sửa</em> và <em>cần người khác duyệt</em> — gần như chưa xảy ra. Nếu bạn dựng Atlantis cho một người, bạn thêm một máy chủ cầm chìa khoá Cloudflare để đổi lấy ít lợi ích; đó là rủi ro mới không có lời. Nếu muốn plan có dấu vết, workflow ở bài 11.1 trên chính GitHub Actions bạn đã dùng là đủ và không tăng bề mặt tấn công.</p>
-<p><strong>Khi nào đáng:</strong> (1) nhiều người/nhiều nhóm sửa cùng hạ tầng và đã có lần dẫm chân nhau; (2) cần luật "ai được apply prod" rõ ràng và kiểm toán được; (3) nhiều repo, nhiều môi trường, không muốn tự viết và bảo trì workflow ở từng nơi; (4) muốn bỏ việc tự vận hành backend state (HCP). Trường hợp (1) bạn đã có bản thu nhỏ: lần đua deploy 03/07/2026 chính là "hai thứ chạy chồng". Bài học khoá là <em>một cơ chế duy nhất, trình tự cố định, khoá rõ ràng</em> — Atlantis và HCP chỉ là hai cách hiện thực ý đó cho Terraform.</p>
+<p>Plan đã duyệt vẫn có thể sai ý định. Đối chiếu thay đổi đề xuất với yêu cầu.</p>
 
 <h3>Ở công ty làm thế nào (và intern DevOps tuần đầu sẽ gặp gì)</h3>
 <ul>
@@ -4601,7 +4564,6 @@ terraform_data.innocent (local-exec): no credential visible to PR code</div>
 <li>HCP Terraform: workspace + run, plan thăm dò trên PR, state và khoá do họ giữ, tính tiền theo managed resource (Free tới 500; <code>terraform_data</code> không tính) — kiểm trang giá lúc cần.</li>
 <li>Cả hai chạy mã của PR với danh tính có khoá: coi PR không tin cậy là mối đe doạ, giữ khoá hẹp, tắt workflow tuỳ biến, đặt allowlist và webhook secret.</li>
 <li>Khoá Atlantis ≠ khoá state; và sau khi PR khác merge, plan của bạn có thể đã lỗi thời (<code>undiverged</code>).</li>
-<li>Với cuongthai.com một người một VPS: workflow Actions ở 11.1 đủ; Atlantis/HCP đáng khi nhiều người dẫm chân nhau và cần luật apply kiểm toán được.</li>
 </ul>
 <a class="link-card" href="https://www.runatlantis.io/docs/" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
@@ -4636,10 +4598,9 @@ terraform_data.innocent (local-exec): no credential visible to PR code</div>
 <div class="ml-en">
 <span class="eyebrow">Chapter 11 · Lesson 11.4 · GitOps</span>
 <h2>GitOps: let a "house manager" inside the cluster pull the spec from Git, instead of you carrying the key and pushing every time</h2>
-<p class="lead">In lesson 11.1 you let CI run Terraform plan/apply. This lesson covers the other half: what runs INSIDE a Kubernetes cluster (a group of machines running containers under Kubernetes control). <strong>GitOps</strong> (Git + Operations: running things with Git as the source of truth) flips the direction. No pipeline pushes commands into the cluster any more; a program sitting inside the cluster PULLS the spec from Git, compares it with reality, and fixes the difference. After it you can read an Argo CD <code>Application</code> and a Flux <code>Kustomization</code>, understand "auto-sync" and "drift detection", know how secrets enter Git without leaking, and say whether cuongthai.com (one VPS + Compose + a script) needs any of this yet.</p>
+<p class="lead">In lesson 11.1 you let CI run Terraform plan/apply. This lesson covers the other half: what runs INSIDE a Kubernetes cluster (a group of machines running containers under Kubernetes control). <strong>GitOps</strong> (Git + Operations: running things with Git as the source of truth) flips the direction. No pipeline pushes commands into the cluster any more; a program sitting inside the cluster PULLS the spec from Git, compares it with reality, and fixes the difference. After it you can read an Argo CD <code>Application</code> and a Flux <code>Kustomization</code>, understand "auto-sync" and "drift detection", know how secrets enter Git without leaking.</p>
 
 <h3>Why: where is the cluster's key?</h3>
-<p>Recall cuongthai.com: Docker images are built on the home machine, and the VPS only pulls the image and swaps the container, driven by a hand-run script. On 03/07/2026 two deploy flows started automatically on every push to <code>main</code> and raced each other, and the feed returned 500 errors; the fix was to drop deploy-on-push and deploy with ONE script, in a fixed order. For one VPS, "one script + one person pressing the button" still holds. A Kubernetes cluster is different: dozens of object kinds (resources declared in YAML), many people touching it, and a new question appears: <strong>who holds the cluster's key?</strong></p>
 <p>Three object kinds will keep showing up in this lesson, so here is a one-time gloss (you do not need depth yet): a <strong>Deployment</strong> is a spec that says "run N copies of this container and keep N alive"; N is the <code>replicas</code> field (the number of copies). A <strong>ConfigMap</strong> is a set of key-value configuration pairs (for example <code>LOG_LEVEL: info</code>) that a container reads, instead of baking them into the image. A <strong>Service</strong> is a stable address other things use to reach those copies (the lesson only names it, never uses it).</p>
 <p>The familiar way is <strong>push</strong>: CI keeps a kubeconfig (a file with the cluster's address and login) and runs <code>kubectl apply</code> from outside. It has three costs:</p>
 <ul>
@@ -5026,7 +4987,7 @@ GIẢ ĐỊNH CỦA MÔ PHỎNG (chưa kiểm trong tài liệu Argo): có commi
      hành động: áp lại → áp 4 đối tượng từ Git
      sau đó: replicas=2 image=labflow-api:1.0.0 · health: Healthy</div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — turning on <code>selfHeal</code> and then firefighting by hand.</strong> During an incident you <code>kubectl scale</code> or <code>kubectl edit</code> to save the day, a few seconds later the reconciler overwrites it back to exactly what Git says and the incident returns. The right way: fix it in Git (an urgent PR with a fast reviewer), or temporarily turn off auto-sync the way the docs describe (record who turned it off and when, and remember to turn it back on). Do not let "hand fixes" become a habit.</p></div>
-<div class="pitfall co-tieu-de"><p><strong>Trap — believing GitOps stops a broken image.</strong> On 18/08/2026 cuongthai.com built the backend with the wrong Dockerfile: build green, push green, swap green, then the backend restarted endlessly and the API returned 502 for about seven minutes. A reconciler would apply that image FAITHFULLY, because the string in Git says so. GitOps guarantees "the cluster matches Git", not "Git contains something that runs". The guards remain: a check BEFORE the tag is written to Git (CI test-runs the image), the cluster's health checks, and a very fast <code>git revert</code>.</p></div>
+<p>GitOps reconciles the declared image. If the image fails to start, the loop can keep deploying it. Test startup and readiness before merging.</p>
 <p>Compare with Terraform drift: lesson <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-6-2-drift">6.2</a> showed that Terraform reveals drift only when SOMEONE (or a scheduled check) runs <code>plan</code>. GitOps is a loop that never rests, so the window in which the cluster "silently differs from Git" is much shorter. But it only watches THINGS THAT ARE IN GIT: if someone creates by hand an extra Deployment that Git has never mentioned, the reconciler leaves it alone even with prune on, because prune only deletes things it applied itself that later disappeared from Git (Argo CD can warn about such "orphans": Orphaned Resources Monitoring).</p>
 <p>One real historical case, told qualitatively because there is no official page I could read: the 2012 Knight Capital trading incident is tied to one server being out of line in configuration with the others. The lesson that applies here: "we updated all the machines" must be PROVEN by a continuous comparison loop, not trusted to memory.</p>
 
@@ -5131,6 +5092,7 @@ kubeseal --cert my-cluster.pem --format yaml &lt; secret.yaml &gt; sealedsecret.
 <li><a href="/courses/kubernetes/learn?lessonSlug=k8s-0-1-cum-cuc-bo">Kubernetes 0.1 — A local cluster with kind</a>: where you get a cluster to try Argo CD/Flux from the section above.</li>
 <li><a href="/courses/kubernetes/learn?lessonSlug=k8s-0-2-kien-truc">Kubernetes 0.2 — The cluster architecture in one picture</a>: where controllers and the API server sit, the base for understanding what a "reconciler" is.</li>
 <li>To be learned in depth at: <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-1-deployment">Kubernetes 2.1 — Deployment and ReplicaSet</a> and <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout">2.2 — Rolling updates and rollback</a> (these lessons are still being written). How Docker Compose moves to Kubernetes, and when NOT to: <a href="/courses/docker/learn?lessonSlug=dk-15-4-kubernetes">Docker 15.4</a>.</li>
+<p>See also <a href="/courses/docker/learn?lessonSlug=dk-15-4-kubernetes">Docker 15.4</a>.</p>
 </ul>
 <p>The boundary with Terraform, seen once and clearly (lesson 11.5 goes deeper):</p>
 <div class="lz-stack">
@@ -5139,18 +5101,18 @@ kubeseal --cert my-cluster.pem --format yaml &lt; secret.yaml &gt; sealedsecret.
 <div class="lz-layer"><span class="lz-k">Ansible</span><span class="lz-v">Configures machines (SSH, packages, Docker, Compose) — a different role, see chapters 7–8.</span></div>
 </div>
 
-<h3>For cuongthai.com: how it works now, and when it would pay off</h3>
-<p>cuongthai.com runs Docker Compose on ONE VPS, with no Kubernetes. Argo CD and Flux are tools for Kubernetes, so <strong>there is currently no place for them</strong>, and forcing a cluster in just to say "GitOps" is waste and risk (see the opposite direction in <a href="/courses/docker/learn?lessonSlug=dk-15-4-kubernetes">Docker 15.4</a>). But the IDEA is usable today. Compare the current state with the four principles:</p>
+<h3>Reconciliation on one server</h3>
+<p>Suppose a small team wants to reconcile Compose configuration from Git. Compare a manual rollout with a periodic check.</p>
 <table>
-<thead><tr><th>Principle</th><th>cuongthai.com today</th><th>A "miniature GitOps" for one VPS</th></tr></thead>
+<thead><tr><th>Principle</th><th>Manual rollout</th><th>A "miniature GitOps" for one VPS</th></tr></thead>
 <tbody>
 <tr><td>Declarative</td><td>The Compose file is declarative; but the nginx config is a separate file mounted into the container from outside (bind-mount), not travelling with the image</td><td>Put compose + nginx.conf + (encrypted secrets) in ONE config repo; one commit = one complete state of the VPS</td></tr>
-<tr><td>Versioned</td><td>The script <code>deploy-nha.sh</code> is run by hand from the home machine; there is no single place that records "which config the VPS is running"</td><td>The config repo's <code>git log</code> is the deploy history; rollback = <code>git revert</code></td></tr>
-<tr><td>Pulled automatically</td><td>The home machine runs the script by hand; the VPS only pulls the image</td><td>The VPS pulls by itself (a timer runs a small script)</td></tr>
+<tr><td>Versioned</td><td>The operator selects a branch and records the running revision by hand.</td><td>The config repo's <code>git log</code> is the deploy history; rollback = <code>git revert</code></td></tr>
+<tr><td>Pulled automatically</td><td>An operator starts each update.</td><td>The VPS pulls by itself (a timer runs a small script)</td></tr>
 <tr><td>Continuously reconciled</td><td>Only when the script runs; between runs no loop compares the VPS with the repo</td><td>The script runs regularly, so the VPS is always brought back to the repo</td></tr>
 </tbody>
 </table>
-<p>A concrete example of the cost of "files outside the image": lesson <a href="/courses/deploy-vps/learn?lessonSlug=deploy-13-1-compose-tren-vps">Deploy VPS 13.1</a> tells how in 08/2026 people discovered <code>deploy-nha.sh</code> had never deployed a single nginx change, because the bind-mounted file had to be synced separately. A config repo + pull fixes HALF of that bug: every file travels in one commit, so no file is forgotten any more. The other half is the bind-mount inode trap that lesson teaches, and a pull script walks right into it: <code>git merge</code> writes a NEW <code>nginx.conf</code> file (new inode), while a container that bind-mounts a SINGLE file keeps the old inode; <code>docker compose up -d</code> does not recreate the container, because the file's content is not part of the Compose configuration. A REAL demo (Docker 29.8.0 on the authoring machine, <code>alpine:3.20</code> in place of nginx to keep it small):</p>
+<p>A bind mount can still point at the old inode after a file replacement. Compare the file on the host with the one in the container. <a href="/courses/deploy-vps/learn?lessonSlug=deploy-13-1-compose-tren-vps">Deploy VPS 13.1</a></p>
 <div class="out">inode on the host      : 232545875
 container sees         : worker_processes 1;  # v1
 --- after git merge --ff-only (host file now: worker_processes 4;  # v2)
@@ -5175,14 +5137,14 @@ if ! git diff --quiet "$before" HEAD -- nginx.conf; then
   docker compose up -d --force-recreate web
 fi</code></pre>
 <div class="out">shellcheck keo-ve.sh: sạch (exit 0)</div>
-<p>This snippet does not run in the lesson (it needs a VPS with Docker, <code>flock</code>, and the config repo cloned at <code>/opt/labflow-config</code>; the "pull then converge" idea already ran in demo scenarios A–C above). Every line answers a need: <code>flock -n</code> so two runs do not overlap (exactly the kind of race of 03/07/2026); <code>merge --ff-only</code> to stop loudly if the VPS copy was edited by hand; <code>docker compose up -d --remove-orphans</code> brings services to match the Compose file and removes orphan containers (close to "prune"); the final <code>if ! git diff --quiet</code> block is the patch for the inode trap above. It lacks everything Argo/Flux have: a UI, permissions, health, sync ordering, many clusters.</p>
+<p>The script illustrates periodic reconciliation on a test machine.</p>
 <div class="note-ct"><p><strong>When it is worth moving to Argo CD/Flux:</strong> when you really have Kubernetes (chosen by the company/client, or because you need many replicas, rolling updates, several environments), and when MANY PEOPLE or MANY CLUSTERS touch the configuration to the point that "who changed what, when" must be answered by <code>git log</code>. For one VPS and one person, "config repo + pull script" is enough. To be honest: I have no source for a "how many clusters make it worth it" number, so I do not write one.</p></div>
 
 <h3>Attacker's view: whoever can merge into the config repo can deploy</h3>
 <ul>
 <li><strong>Write access to the config repo = deploy access.</strong> If an attacker (or a compromised account) can merge into <code>main</code>, the reconciler will FAITHFULLY apply that to the cluster, including a Deployment running a malicious image. Defend with: branch protection on <code>main</code> (PR + reviewer required), <code>CODEOWNERS</code> (a list of required reviewers per folder) for <code>prod</code>, and a CI token that writes to one repo only and expires soon.</li>
 <li><strong>The reconciler is a high-privilege program in the cluster.</strong> Taking it over (or the Argo CD admin account with its initial password never deleted) is close to taking over the cluster. Defend with: delete <code>argocd-initial-admin-secret</code> after changing the password (per the docs), limit the reconciler's rights per namespace/project where you can, and do not expose its UI to the internet unless needed.</li>
-<li><strong>Secrets leaking through the cache.</strong> The Argo CD docs say generated manifests are stored in clear text in its Redis, so "inject secrets while rendering" raises the risk. This is why the docs recommend loading secrets on the destination cluster side.</li>
+<p>The snippet assumes a test server with Docker and a configuration repository. It illustrates a pull loop without the health checks or access controls of a cluster controller.</p>
 </ul>
 
 <h3>How it works at a company</h3>
@@ -5214,7 +5176,7 @@ fi</code></pre>
 <li>Build the <code>labflow-config</code> repo with the command block in the "Step by step" section, then run <code>kubectl kustomize apps/labflow/overlays/dev</code> and <code>kubectl kustomize apps/labflow/overlays/prod</code>. Find EXACTLY two differences between the two renders (hint: the replica count, the image version).</li>
 <li>Create a branch, change prod's <code>newTag</code>, look at <code>git diff</code>, merge, then <code>git revert --no-edit HEAD</code>. Run <code>kubectl kustomize</code> again and prove the image is back at <code>1.0.0</code>.</li>
 <li>Predict on paper, then compare with scenario A's output above: if in <code>argocd-application.yaml</code> you set <code>prune: false</code> but <code>selfHeal: true</code>, how would beats t2 and t3 differ from scenario A? (Hint: one of the two beats changes, one does not.)</li>
-<li>Open <code>keo-ve.sh</code> above and answer yourself: if you delete the <code>flock</code> line, which "two overlapping runs" scenario can happen, and which cuongthai.com incident does it resemble?</li>
+<p>If you remove the lock, can two runs change the same service at once?</p>
 </ol>
 <p><strong>Done when:</strong> you point out the right two dev/prod differences (replicas, and the image tag if you changed prod's tag), <code>kubectl kustomize</code> after <code>git revert</code> prints <code>labflow-api:1.0.0</code> again, and your step-3 answer says that beat t2 is fixed at once while the leftover ConfigMap of t3 stays.</p></div>
 
@@ -5237,7 +5199,6 @@ fi</code></pre>
 <li>Argo CD by default only REPORTS drift (prune and selfHeal off); Flux fixes drift at each <code>interval</code>. Knowing which switch is on tells you who will overwrite whom.</li>
 <li>Synced does not mean it works: a reconciler applies even a broken image faithfully. The guards are CI before writing Git, the cluster's health, and a fast git revert.</li>
 <li>Secrets enter Git sealed (Sealed Secrets) or value-encrypted (SOPS), or stay outside Git; base64 is not encryption.</li>
-<li>cuongthai.com (one VPS + Compose) does not yet need Argo CD/Flux, but "config repo + pull + converge" works today with a small script; Terraform builds the cluster, GitOps holds what is inside it (lesson 11.5).</li>
 </ul>
 <p>📌 Official documentation to read next (every comparison above comes from these pages):</p>
 <a class="link-card" href="https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/" target="_blank" rel="noopener">
@@ -5276,10 +5237,9 @@ fi</code></pre>
 <div class="ml-vi">
 <span class="eyebrow">Chương 11 · Bài 11.4 · GitOps</span>
 <h2>GitOps: để một "quản gia" trong cụm tự kéo bản khai từ Git về, thay vì bạn cầm chìa khoá đi đẩy từng lần</h2>
-<p class="lead">Ở bài 11.1 bạn cho CI chạy plan/apply Terraform. Bài này làm nửa còn lại: thứ chạy BÊN TRONG một cụm Kubernetes (cluster — cụm máy chạy container do Kubernetes điều khiển). <strong>GitOps</strong> (Git + Operations — vận hành lấy Git làm nguồn sự thật) đảo chiều: không còn pipeline đẩy lệnh vào cụm; một chương trình ngồi trong cụm tự KÉO bản khai từ Git, so với thực tế, rồi sửa cho khớp. Học xong, bạn đọc được một <code>Application</code> của Argo CD và một <code>Kustomization</code> của Flux, hiểu "tự đồng bộ" và "phát hiện lệch", biết bí mật vào Git bằng cách nào mà không lộ, và nói được cuongthai.com (một VPS + Compose + script) đã cần thứ này chưa.</p>
+<p class="lead">Ở bài 11.1 bạn cho CI chạy plan/apply Terraform. Bài này làm nửa còn lại: thứ chạy BÊN TRONG một cụm Kubernetes (cluster — cụm máy chạy container do Kubernetes điều khiển). <strong>GitOps</strong> (Git + Operations — vận hành lấy Git làm nguồn sự thật) đảo chiều: không còn pipeline đẩy lệnh vào cụm; một chương trình ngồi trong cụm tự KÉO bản khai từ Git, so với thực tế, rồi sửa cho khớp. Học xong, bạn đọc được một <code>Application</code> của Argo CD và một <code>Kustomization</code> của Flux, hiểu "tự đồng bộ" và "phát hiện lệch", biết bí mật vào Git bằng cách nào mà không lộ.</p>
 
 <h3>Vì sao: chìa khoá của cụm đang nằm ở đâu?</h3>
-<p>Nhớ lại cuongthai.com: ảnh Docker được build ở máy nhà, VPS chỉ kéo ảnh về rồi tráo container, bằng một script chạy tay. Ngày 03/07/2026 hai quy trình deploy tự chạy khi push lên <code>main</code> đua nhau, feed trả lỗi 500; cách sửa là bỏ deploy-khi-push, chỉ deploy bằng MỘT script, theo trình tự cố định. Với một VPS, "một script + một người bấm" vẫn chịu được. Cụm Kubernetes thì khác: có hàng chục loại đối tượng (tài nguyên khai báo bằng YAML), nhiều người cùng đụng vào, và câu hỏi mới xuất hiện: <strong>ai đang cầm chìa khoá cụm?</strong></p>
 <p>Ba loại đối tượng sẽ xuất hiện liên tục trong bài, nên giải nghĩa ngay một lần (bạn chưa cần biết sâu): <strong>Deployment</strong> là bản khai "hãy chạy N bản sao của container này và giữ cho đủ N"; N chính là trường <code>replicas</code> (số bản sao). <strong>ConfigMap</strong> là một bộ cặp khoá-giá trị cấu hình (ví dụ <code>LOG_LEVEL: info</code>) để container đọc, thay vì nhét cứng vào ảnh. <strong>Service</strong> là một địa chỉ ổn định để nơi khác gọi vào các bản sao đó (bài chỉ nhắc tên, không dùng đến).</p>
 <p>Cách quen thuộc là <strong>đẩy</strong> (push): CI giữ một kubeconfig (tệp chứa địa chỉ và thông tin đăng nhập vào cụm) rồi chạy <code>kubectl apply</code> từ bên ngoài. Có ba cái giá:</p>
 <ul>
@@ -5665,7 +5625,7 @@ GIẢ ĐỊNH CỦA MÔ PHỎNG (chưa kiểm trong tài liệu Argo): có commi
      hành động: áp lại → áp 4 đối tượng từ Git
      sau đó: replicas=2 image=labflow-api:1.0.0 · health: Healthy</div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — bật <code>selfHeal</code> rồi chữa cháy bằng tay.</strong> Đang sự cố, bạn <code>kubectl scale</code> hay <code>kubectl edit</code> để cứu, vài giây sau bộ điều hoà đè lại về đúng Git và sự cố quay lại. Cách đúng: sửa thẳng trong Git (PR khẩn, có người duyệt nhanh), hoặc tạm tắt tự đồng bộ theo đúng cách tài liệu chỉ (ghi lại ai tắt, lúc nào, và nhớ bật lại). Đừng để "sửa tay" thành thói quen.</p></div>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — tin rằng GitOps chặn được ảnh hỏng.</strong> Ngày 18/08/2026 cuongthai.com dựng backend bằng nhầm Dockerfile: build xanh, đẩy xanh, tráo xanh, rồi backend khởi động lại vô tận, API chết 502 khoảng bảy phút. Một bộ điều hoà sẽ áp bản đó TRUNG THÀNH y hệt, vì chuỗi trong Git đúng ý Git. GitOps bảo đảm "cụm khớp Git", không bảo đảm "Git chứa thứ chạy được". Chốt chặn vẫn là phép kiểm TRƯỚC khi ghi tag vào Git (CI chạy thử ảnh), health check của cụm, và quay lui bằng <code>git revert</code> thật nhanh.</p></div>
+<p>GitOps đối soát ảnh đã khai báo. Nếu ảnh không khởi động được, vòng lặp vẫn có thể triển khai lại ảnh đó. Hãy kiểm tra khởi động và trạng thái sẵn sàng trước khi gộp.</p>
 <p>So với drift (lệch) ở Terraform: bài <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-6-2-drift">6.2</a> cho thấy Terraform chỉ lộ lệch khi CÓ NGƯỜI (hoặc một lượt kiểm theo lịch) chạy <code>plan</code>. GitOps là vòng lặp không nghỉ, nên khoảng thời gian cụm "âm thầm khác Git" ngắn hơn nhiều. Nhưng nó chỉ canh THỨ NẰM TRONG GIT: ai đó tạo tay thêm một Deployment mà Git chưa từng nhắc tới thì bộ điều hoà để yên, kể cả khi bật prune, vì prune chỉ xoá thứ chính nó đã áp trước đây rồi biến mất khỏi Git (Argo CD có tính năng cảnh báo loại "mồ côi" này: Orphaned Resources Monitoring).</p>
 <p>Một trường hợp lịch sử có thật, nói định tính vì không có trang chính thức đọc được: sự cố giao dịch của Knight Capital năm 2012 gắn với việc một máy chủ lệch cấu hình so với các máy còn lại. Bài học dùng được ở đây: "đã cập nhật hết các máy rồi" phải được CHỨNG MINH bằng một vòng so sánh liên tục, chứ không tin vào trí nhớ.</p>
 
@@ -5770,6 +5730,7 @@ kubeseal --cert cum-cua-toi.pem --format yaml &lt; secret.yaml &gt; sealedsecret
 <li><a href="/courses/kubernetes/learn?lessonSlug=k8s-0-1-cum-cuc-bo">Kubernetes 0.1 — Một cụm cục bộ bằng kind</a>: nơi bạn có cụm để thử Argo CD/Flux ở mục trên.</li>
 <li><a href="/courses/kubernetes/learn?lessonSlug=k8s-0-2-kien-truc">Kubernetes 0.2 — Kiến trúc cụm trong một hình</a>: controller, API server nằm ở đâu — nền để hiểu "bộ điều hoà" là gì.</li>
 <li>Sẽ học kỹ ở: <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-1-deployment">Kubernetes 2.1 — Deployment và ReplicaSet</a> và <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout">2.2 — Cập nhật dần và quay lui</a> (các bài này đang soạn). Docker Compose lên Kubernetes thế nào, và khi nào KHÔNG nên: <a href="/courses/docker/learn?lessonSlug=dk-15-4-kubernetes">Docker 15.4</a>.</li>
+<p>Đọc thêm <a href="/courses/docker/learn?lessonSlug=dk-15-4-kubernetes">Docker 15.4</a>.</p>
 </ul>
 <p>Ranh giới với Terraform, nhìn một lần cho rõ (bài 11.5 sẽ đào sâu):</p>
 <div class="lz-stack">
@@ -5778,18 +5739,18 @@ kubeseal --cert cum-cua-toi.pem --format yaml &lt; secret.yaml &gt; sealedsecret
 <div class="lz-layer"><span class="lz-k">Ansible</span><span class="lz-v">Cấu hình máy (SSH, gói, Docker, Compose) — vai trò khác, xem chương 7–8.</span></div>
 </div>
 
-<h3>Với cuongthai.com: bây giờ làm thế nào, và khi nào mới đáng dùng</h3>
-<p>cuongthai.com chạy Docker Compose trên MỘT VPS, không có Kubernetes. Argo CD và Flux là công cụ cho Kubernetes, nên <strong>hiện chưa có chỗ cho chúng</strong>, và ép một cụm vào chỉ để có "GitOps" là phí và rủi ro (xem cả chiều ngược ở <a href="/courses/docker/learn?lessonSlug=dk-15-4-kubernetes">Docker 15.4</a>). Nhưng Ý TƯỞNG thì dùng được ngay. Đối chiếu hiện trạng với bốn nguyên tắc:</p>
+<h3>Đối soát trên một máy chủ</h3>
+<p>Giả sử nhóm nhỏ muốn đối soát cấu hình Compose từ Git. So sánh lần triển khai thủ công với phép kiểm định kỳ.</p>
 <table>
-<thead><tr><th>Nguyên tắc</th><th>cuongthai.com hôm nay</th><th>Bản "GitOps thu nhỏ" cho một VPS</th></tr></thead>
+<thead><tr><th>Nguyên tắc</th><th>Triển khai thủ công</th><th>Bản "GitOps thu nhỏ" cho một VPS</th></tr></thead>
 <tbody>
 <tr><td>Khai báo</td><td>Compose file là khai báo; nhưng cấu hình nginx là tệp riêng gắn vào container từ ngoài (bind-mount), không đi cùng ảnh</td><td>Đặt compose + nginx.conf + (bí mật đã mã hoá) trong MỘT kho cấu hình; một commit = một trạng thái đầy đủ của VPS</td></tr>
-<tr><td>Phiên bản hoá</td><td>Script <code>deploy-nha.sh</code> chạy tay từ máy nhà; không có một nơi duy nhất ghi "VPS đang chạy đúng cấu hình nào"</td><td><code>git log</code> của kho cấu hình là lịch sử deploy; quay lui = <code>git revert</code></td></tr>
-<tr><td>Kéo tự động</td><td>Máy nhà chạy script bằng tay; VPS chỉ kéo ảnh về</td><td>VPS tự kéo (một timer chạy một script nhỏ)</td></tr>
+<tr><td>Phiên bản hoá</td><td>Người vận hành chọn nhánh và tự ghi phiên bản đang chạy.</td><td><code>git log</code> của kho cấu hình là lịch sử deploy; quay lui = <code>git revert</code></td></tr>
+<tr><td>Kéo tự động</td><td>Người vận hành khởi động từng lần cập nhật.</td><td>VPS tự kéo (một timer chạy một script nhỏ)</td></tr>
 <tr><td>Điều hoà liên tục</td><td>Chỉ khi chạy script; giữa hai lần chạy không có vòng nào tự so VPS với kho</td><td>Script chạy đều đặn nên VPS luôn được đưa về đúng kho</td></tr>
 </tbody>
 </table>
-<p>Một ví dụ cụ thể của cái giá "tệp nằm ngoài ảnh": bài <a href="/courses/deploy-vps/learn?lessonSlug=deploy-13-1-compose-tren-vps">Deploy VPS 13.1</a> kể tháng 08/2026 người ta phát hiện <code>deploy-nha.sh</code> chưa bao giờ deploy một thay đổi nginx nào vì tệp bind-mount phải được đồng bộ riêng. Kho cấu hình + kéo giải quyết MỘT nửa lỗi này: mọi tệp cùng đi theo một commit, nên không còn tệp nào bị quên đồng bộ. Nửa còn lại là bẫy inode của bind-mount mà bài đó dạy, và nó dễ dính ngay trong script kéo: <code>git merge</code> ghi tệp <code>nginx.conf</code> mới (inode mới), còn container bind-mount MỘT tệp đơn vẫn giữ inode cũ; <code>docker compose up -d</code> không tạo lại container vì nội dung tệp không nằm trong cấu hình Compose. Demo THẬT (Docker 29.8.0 trên máy soạn, <code>alpine:3.20</code> thay cho nginx cho gọn):</p>
+<p>Sau khi thay tệp, bind mount có thể vẫn trỏ tới inode cũ. Hãy đối chiếu nội dung trên máy chủ với nội dung trong container. <a href="/courses/deploy-vps/learn?lessonSlug=deploy-13-1-compose-tren-vps">Deploy VPS 13.1</a></p>
 <div class="out">inode on the host      : 232545875
 container sees         : worker_processes 1;  # v1
 --- after git merge --ff-only (host file now: worker_processes 4;  # v2)
@@ -5814,7 +5775,7 @@ if ! git diff --quiet "$before" HEAD -- nginx.conf; then
   docker compose up -d --force-recreate web
 fi</code></pre>
 <div class="out">shellcheck keo-ve.sh: sạch (exit 0)</div>
-<p>Đoạn này không chạy trong bài (cần VPS có Docker, <code>flock</code>, kho cấu hình đã clone ở <code>/opt/labflow-config</code>; ý tưởng "kéo rồi hội tụ" đã chạy ở demo kịch bản A–C phía trên). Mỗi dòng đáp một nhu cầu: <code>flock -n</code> để hai lần chạy không đè nhau (đúng loại đua nhau ngày 03/07/2026); <code>merge --ff-only</code> để dừng ồn ào nếu bản sao trên VPS bị sửa tay; <code>docker compose up -d --remove-orphans</code> đưa các dịch vụ về đúng Compose file và dọn container mồ côi (gần với "prune"); khối <code>if ! git diff --quiet</code> cuối cùng là chỗ vá bẫy inode ở trên. Nó thiếu hẳn thứ mà Argo/Flux có: giao diện, phân quyền, health, thứ tự đồng bộ, nhiều cụm.</p>
+<p>Đoạn mã giả định có máy thử chạy Docker và kho cấu hình. Nó minh hoạ vòng lặp kéo về, chưa có kiểm tra sức khoẻ hay phân quyền như bộ điều khiển cụm.</p>
 <div class="note-ct"><p><strong>Khi nào mới đáng chuyển sang Argo CD/Flux:</strong> khi bạn thật sự có Kubernetes (do công ty/khách chọn, hoặc vì nhu cầu chạy nhiều bản sao, rolling update, nhiều môi trường), và khi có NHIỀU NGƯỜI hoặc NHIỀU CỤM cùng đụng tới cấu hình đến mức "ai đổi gì, lúc nào" phải trả lời được bằng <code>git log</code>. Một VPS một người, thì "kho cấu hình + script kéo" là đủ. Thật thà: con số "bao nhiêu cụm thì đáng" tôi không có nguồn nên không viết.</p></div>
 
 <h3>Góc kẻ xấu: ai merge được vào kho cấu hình là deploy được</h3>
@@ -5853,7 +5814,7 @@ fi</code></pre>
 <li>Dựng kho <code>labflow-config</code> bằng khối lệnh ở mục "Repo cấu hình", rồi chạy <code>kubectl kustomize apps/labflow/overlays/dev</code> và <code>kubectl kustomize apps/labflow/overlays/prod</code>. Tìm ĐÚNG hai khác biệt giữa hai bản dựng (gợi ý: số bản sao, số phiên bản ảnh).</li>
 <li>Tạo nhánh, đổi <code>newTag</code> của prod, xem <code>git diff</code>, merge, rồi <code>git revert --no-edit HEAD</code>. Chạy lại <code>kubectl kustomize</code> và chứng minh ảnh đã về <code>1.0.0</code>.</li>
 <li>Dự đoán trên giấy, rồi so với output kịch bản A ở trên: nếu trong <code>argocd-application.yaml</code> bạn đặt <code>prune: false</code> nhưng <code>selfHeal: true</code>, nhịp t2 và nhịp t3 sẽ khác kịch bản A ở điểm nào? (Gợi ý: một trong hai nhịp thay đổi, một không.)</li>
-<li>Mở <code>keo-ve.sh</code> ở trên và tự trả lời: nếu bỏ dòng <code>flock</code>, kịch bản "hai lần chạy chồng nhau" nào có thể xảy ra, và nó giống sự cố nào của cuongthai.com?</li>
+<p>Nếu bỏ khoá, hai lượt chạy có thể cùng sửa một dịch vụ không?</p>
 </ol>
 <p><strong>Đạt khi:</strong> bạn chỉ ra đúng hai khác biệt dev/prod (replicas, và image tag nếu bạn đã đổi tag ở prod), lệnh <code>kubectl kustomize</code> sau <code>git revert</code> in lại <code>labflow-api:1.0.0</code>, và đáp án bước 3 nêu được rằng nhịp t2 bị sửa ngay còn ConfigMap thừa ở t3 vẫn ở lại.</p></div>
 
@@ -5876,7 +5837,6 @@ fi</code></pre>
 <li>Argo CD mặc định chỉ BÁO lệch (prune và selfHeal tắt); Flux mỗi kỳ <code>interval</code> tự sửa lệch. Biết công tắc nào bật thì mới biết ai sẽ đè lên ai.</li>
 <li>Synced không có nghĩa là chạy tốt: bộ điều hoà áp trung thành cả ảnh hỏng. Chốt chặn nằm ở CI trước khi ghi Git, health của cụm, và git revert nhanh.</li>
 <li>Bí mật vào Git phải được niêm phong (Sealed Secrets) hoặc mã hoá giá trị (SOPS), hoặc để ngoài Git; base64 không phải mã hoá.</li>
-<li>Với cuongthai.com (một VPS + Compose) chưa cần Argo CD/Flux, nhưng ý tưởng "kho cấu hình + kéo + hội tụ" dùng được ngay bằng một script nhỏ; Terraform dựng cụm, GitOps giữ thứ trong cụm (bài 11.5).</li>
 </ul>
 <p>📌 Tài liệu chính thức để đọc tiếp (mọi bảng so sánh ở trên lấy từ các trang này):</p>
 <a class="link-card" href="https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/" target="_blank" rel="noopener">
@@ -6496,7 +6456,6 @@ resource "kubernetes_deployment_v1" "web" {
   }
 }</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the kubernetes/helm providers cannot be downloaded, no cluster) — on your machine you should see:</strong> after someone (or an HPA) changes the Deployment's <code>replicas</code> outside Terraform, <code>terraform plan</code> says "No changes" thanks to <code>ignore_changes</code>; remove the <code>lifecycle</code> lines and the plan reports a difference. Compare with the provider page for the exact syntax of the version you pin.</p></div>
-<p>This is the same as a real incident on cuongthai.com: on 03/07/2026 two deploy flows started automatically on a push to <code>main</code> and raced, the feed returned 500; on 06/07/2026 they raced again when recreating a container. Your fix back then, "only ONE script does this job, in a fixed order", is exactly the principle here: one job, one owner.</p>
 <div class="lz-map">
 <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">The cluster and the network around it → Terraform</div><div class="lz-nsub">rarely changes, needs cloud permissions, plan reviewed by a person (lesson 11.1)</div></div></div>
 <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">What the cluster needs to start, and installing Argo CD → Terraform, then STOP</div><div class="lz-nsub">one helm_release for Argo CD (or Flux) is Terraform's last piece</div></div></div>
@@ -6506,8 +6465,8 @@ resource "kubernetes_deployment_v1" "web" {
 <p>This is a common line, not a hard law. A small team may draw it differently: if you have one small cluster and no Argo CD, letting Terraform install a few add-ons with <code>helm_release</code> is reasonable, as long as each field has exactly one owner. Conversely, if you already have GitOps for applications, do not move the application's Deployment into Terraform "for consistency".</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — one object, two owners.</strong> Declaring a Deployment in both Terraform and Git. How to avoid it: write in the repo README which object/field belongs to which tool; for fields owned by an HPA or Argo CD, Terraform uses <code>ignore_changes</code> (<code>spec[0].replicas</code> on <code>kubernetes_deployment_v1</code>; on <code>helm_release</code> you can only ignore the whole <code>values</code>), or does not declare them at all.</p></div>
 
-<h3>For cuongthai.com: how it works now, and when it would pay off</h3>
-<p>cuongthai.com has no cluster: one VPS, Docker Compose, one deploy script (<code>deploy-nha.sh</code>), secrets in <code>/opt/…/.env</code>. So this lesson is NOT something you need right now: with no layer 2 there is no need for <code>helm_release</code>. The three layers at the top have Compose counterparts: the VPS is the cluster, nginx and Cloudflare are the "add-ons", the Next.js/Express containers are the application; Ansible (this course, chapters 7 and 8) builds the first two layers and Compose keeps the last. For choosing a platform see <a href="/courses/deploy-vps/learn?lessonSlug=deploy-14-3-paas-vps-kubernetes">Deploy VPS 14.3</a>. Only when LabFlow needs many copies on many machines, self-healing and rolling updates that one VPS cannot give would you consider a cluster; and then the order is: learn Kubernetes first, then apply this lesson.</p>
+<h3>Choosing the deployment model</h3>
+<p>A single Compose host needs no cluster controller. Compare the two deployment models before choosing. <a href="/courses/deploy-vps/learn?lessonSlug=deploy-14-3-paas-vps-kubernetes">Deploy VPS 14.3</a></p>
 
 <h3>Attacker's view: whoever can change Terraform has a hand in the cluster</h3>
 <ul>
@@ -6539,7 +6498,7 @@ resource "kubernetes_deployment_v1" "web" {
 <li>Run <code>terraform plan -var node_count=3</code> and then <code>terraform plan -var k8s_version=1.34</code>; compare the two plans and note which resources change in each.</li>
 <li>Create <code>cum/</code> and <code>addons/</code> as in the two-layer section; run <code>plan</code> in <code>addons/</code> before applying <code>cum/</code> and read the error; then <code>apply</code> <code>cum/</code> and <code>plan</code> <code>addons/</code> again, and compare: the add-on's input is now a concrete value.</li>
 <li>Create <code>ranh-gioi/</code>; run <code>terraform init &amp;&amp; terraform apply -auto-approve</code> (with the default <code>replicas</code> of 2) and ONLY THEN run <code>terraform plan -var replicas=5</code> and point out which resource is ignored. (Planning straight away, before any apply, gives "2 to add" and nothing to compare.)</li>
-<li>Write three lines: for cuongthai.com today, which layer belongs to Compose, and is <code>helm_release</code> needed?</li>
+<li>Write three lines: for LabFlow today, which layer belongs to Compose, and is <code>helm_release</code> needed?</li>
 </ol><p><strong>Done when:</strong> you see exactly one resource change (<code>~</code>) in the node_count plan, see <code>-/+</code> with "(known after apply)" in the version plan, and see the error "Unable to find remote state" when planning <code>addons/</code> first, then after applying <code>cum/</code> the add-on input is concrete; in <code>ranh-gioi/</code> the plan says "1 to change" (only <code>terraform_giu</code>).</p></div>
 
 <h3>🗂 Key terms</h3>
@@ -6561,7 +6520,6 @@ resource "kubernetes_deployment_v1" "web" {
 <li><code>helm_release</code> is <code>helm upgrade --install</code> in HCL: pin <code>version</code>, attach <code>helm template</code> to the PR.</li>
 <li>One owner per field: Terraform owns the cluster, with Argo CD as its last piece; Git owns frequently changing add-ons and applications.</li>
 <li>Secrets and high-privilege kubeconfigs are what attackers aim at; keep them out of values and state.</li>
-<li>For one VPS + Compose like cuongthai.com this lesson is not needed yet; learn Kubernetes first.</li>
 </ul>
 <p>📌 Further reading:</p>
 <a class="link-card" href="https://registry.terraform.io/providers/hashicorp/helm/latest/docs" target="_blank" rel="noopener"><span class="lc-ico">⎈</span><span class="lc-body"><span class="lc-title">Helm provider on the Terraform Registry</span><span class="lc-sub">helm_release arguments and the connection-block syntax for the exact version you pin.</span></span></a>
@@ -7143,7 +7101,6 @@ resource "kubernetes_deployment_v1" "web" {
   }
 }</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (không tải được provider kubernetes/helm, không có cụm) — trên máy bạn, cần thấy:</strong> sau khi ai đó (hoặc HPA) đổi <code>replicas</code> của Deployment ngoài Terraform, <code>terraform plan</code> báo "No changes" nhờ <code>ignore_changes</code>; bỏ dòng <code>lifecycle</code> đi thì plan báo lệch. Đối chiếu trang provider cho đúng cú pháp của bản bạn ghim.</p></div>
-<p>Chuyện này giống hệt sự cố có thật của cuongthai.com: ngày 03/07/2026 hai quy trình deploy tự chạy khi push lên <code>main</code> đua nhau, feed trả 500; 06/07/2026 lại đua khi tạo lại container. Cách sửa của bạn khi đó, "chỉ MỘT script làm việc này, theo một trình tự cố định", chính là nguyên tắc ở đây: một việc, một chủ.</p>
 <div class="lz-map">
 <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Cụm và mạng quanh nó → Terraform</div><div class="lz-nsub">đổi hiếm, cần quyền đám mây, plan có người duyệt (bài 11.1)</div></div></div>
 <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Thứ giúp cụm khởi động, và cài Argo CD → Terraform, rồi DỪNG</div><div class="lz-nsub">một helm_release cho Argo CD (hoặc Flux) là mảnh cuối của Terraform</div></div></div>
@@ -7153,8 +7110,8 @@ resource "kubernetes_deployment_v1" "web" {
 <p>Đây là đường kẻ phổ biến, không phải luật cứng. Cách xếp của nhóm nhỏ có thể khác: nếu bạn chỉ có một cụm nhỏ và không có Argo CD, để Terraform cài vài add-on bằng <code>helm_release</code> là hợp lý, miễn mỗi trường có đúng một chủ. Ngược lại, nếu đã có GitOps cho ứng dụng thì đừng đem Deployment của ứng dụng vào Terraform "cho đồng bộ".</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — cùng một đối tượng, hai chủ.</strong> Khai Deployment ở cả Terraform và Git. Cách tránh: ghi vào README của kho "đối tượng/ trường nào thuộc công cụ nào"; trường do HPA hoặc Argo CD sở hữu thì Terraform <code>ignore_changes</code> (với <code>kubernetes_deployment_v1</code> là <code>spec[0].replicas</code>; với <code>helm_release</code> chỉ bỏ qua được cả <code>values</code>), hoặc đừng khai ở Terraform.</p></div>
 
-<h3>Với cuongthai.com: bây giờ làm thế nào, và khi nào mới đáng dùng</h3>
-<p>cuongthai.com không có cụm: một VPS, Docker Compose, một script deploy (<code>deploy-nha.sh</code>), bí mật ở <code>/opt/…/.env</code>. Bài này vì thế KHÔNG phải thứ bạn cần ngay: không có tầng 2 thì không cần <code>helm_release</code>. Ba tầng ở đầu bài có bản tương ứng trong Compose: VPS là cụm, nginx và Cloudflare là "add-on", container Next.js/Express là ứng dụng; Ansible (khoá này, chương 7 đến 8) dựng hai tầng đầu, Compose giữ tầng cuối. Chọn nền tảng nào thì xem <a href="/courses/deploy-vps/learn?lessonSlug=deploy-14-3-paas-vps-kubernetes">Deploy VPS 14.3</a>. Chỉ khi LabFlow cần nhiều bản sao trên nhiều máy, tự phục hồi và cập nhật cuốn chiếu mà một VPS không cho, bạn mới cân nhắc cụm; và lúc đó thứ tự học là: học Kubernetes trước, rồi mới áp bài này.</p>
+<h3>Chọn cách triển khai</h3>
+<p>Một máy chạy Compose chưa cần bộ điều khiển cụm. So sánh hai cách triển khai trước khi chọn. <a href="/courses/deploy-vps/learn?lessonSlug=deploy-14-3-paas-vps-kubernetes">Deploy VPS 14.3</a></p>
 
 <h3>Góc kẻ xấu: ai sửa được Terraform là có tay vào cụm</h3>
 <ul>
@@ -7186,7 +7143,7 @@ resource "kubernetes_deployment_v1" "web" {
 <li>Chạy <code>terraform plan -var node_count=3</code> rồi <code>terraform plan -var k8s_version=1.34</code>; so hai bản plan, ghi lại tài nguyên nào đổi ở mỗi bản.</li>
 <li>Tạo <code>cum/</code> và <code>addons/</code> như phần hai tầng; chạy <code>plan</code> ở <code>addons/</code> trước khi apply <code>cum/</code> và đọc lỗi; rồi <code>apply</code> <code>cum/</code> và <code>plan</code> <code>addons/</code> lại, so đầu vào của add-on giờ đã là giá trị cụ thể.</li>
 <li>Tạo <code>ranh-gioi/</code>; chạy <code>terraform init &amp;&amp; terraform apply -auto-approve</code> (với <code>replicas</code> mặc định là 2) rồi MỚI chạy <code>terraform plan -var replicas=5</code> và chỉ ra tài nguyên nào bị bỏ qua. (Plan thẳng khi chưa apply sẽ ra "2 to add", không có gì để so.)</li>
-<li>Viết ba dòng trả lời: với cuongthai.com hiện tại, tầng nào là của Compose, và có cần <code>helm_release</code> không?</li>
+<li>Viết ba dòng trả lời: với LabFlow hiện tại, tầng nào là của Compose, và có cần <code>helm_release</code> không?</li>
 </ol><p><strong>Đạt khi:</strong> bạn thấy đúng một tài nguyên đổi (<code>~</code>) ở plan node_count, thấy <code>-/+</code> cùng dòng "(known after apply)" ở plan phiên bản, và thấy lỗi "Unable to find remote state" khi plan <code>addons/</code> trước, rồi plan lại thì đầu vào add-on đã cụ thể; ở <code>ranh-gioi/</code> plan báo "1 to change" (chỉ <code>terraform_giu</code>).</p></div>
 
 <h3>🗂 Thuật ngữ trong bài</h3>
@@ -7208,7 +7165,6 @@ resource "kubernetes_deployment_v1" "web" {
 <li><code>helm_release</code> là <code>helm upgrade --install</code> bằng HCL: ghim <code>version</code>, đính kèm <code>helm template</code> vào PR.</li>
 <li>Mỗi trường một chủ: Terraform giữ cụm và mảnh cuối là Argo CD; Git giữ add-on thường đổi và ứng dụng.</li>
 <li>Bí mật và kubeconfig quyền cao là thứ kẻ xấu nhắm vào; giữ chúng ngoài values và state.</li>
-<li>Với một VPS + Compose như cuongthai.com, bài này chưa cần; học Kubernetes trước.</li>
 </ul>
 <p>📌 Đọc thêm:</p>
 <a class="link-card" href="https://registry.terraform.io/providers/hashicorp/helm/latest/docs" target="_blank" rel="noopener"><span class="lc-ico">⎈</span><span class="lc-body"><span class="lc-title">Provider Helm trên Terraform Registry</span><span class="lc-sub">Đối số helm_release và cú pháp khối kết nối theo đúng bản bạn ghim.</span></span></a>
@@ -7813,8 +7769,8 @@ Tổng vi phạm: 0
 <table><thead><tr><th>Not blocked</th><th>Why</th><th>Who blocks it</th></tr></thead><tbody>
 <tr><td>An approver who nods without reading</td><td>The machine counts people, not how carefully they read</td><td>Team culture, a compact plan view, <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-10-4-policy">policy</a></td></tr>
 <tr><td>Someone edits the VPS or the console by hand</td><td>The pipeline only knows what it applied (drift, <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-6-2-drift">lesson 6.2</a>)</td><td>Scheduled drift checks (lesson 12.3)</td></tr>
-<tr><td>Green pipeline, dead system</td><td>Terraform says "applied", not "working". At cuongthai.com on 18/08/2026: build green, push green, swap green, yet an image on the wrong base made the API return 502 for about seven minutes</td><td>Smoke tests after apply and after deploy</td></tr>
-<tr><td>A write key on a personal machine</td><td>On 10/10/2026, tests run on a personal machine with the real R2 key left junk on the production bucket (98 files cleaned by hand)</td><td>Write keys only in the environment; personal machines hold test keys only</td></tr>
+<tr><td>Green pipeline, dead system</td><td>A successful apply can leave the endpoint unavailable.</td><td>Smoke tests after apply and after deploy</td></tr>
+<tr><td>A write key on a personal machine</td><td>A test process inherits permission to write to production.</td><td>Write keys only in the environment; personal machines hold test keys only</td></tr>
 </tbody></table>
 <p>The 2012 Knight Capital incident is a qualitative lesson in the same direction: one of the servers was not updated like the others, and that difference lived quietly until it caused damage. A pipeline that cannot see "off" machines cannot save you; you need an extra step comparing real state with the declared one.</p>
 
@@ -7843,10 +7799,6 @@ Common mistake: forgetting that a workflow inside a PR is the PR author's code.<
 Model answer: drift from hand edits; an approver who did not read; an apply that succeeded but the service does not run; resources outside the state; a provider bug. Catch them with scheduled drift checks, policy on the plan, smoke tests after apply, and an apply log to trace back.<br>
 Follow-up: "How do you measure effectiveness?" → time to detect drift, number of applies correctly stopped by the gate, number of incidents caused by hand edits.<br>
 Common mistake: treating "CI green" as "done".</p>
-
-<h3>For cuongthai.com: when is it worth it</h3>
-<p>cuongthai.com today runs on one VPS with Docker Compose and the <code>deploy-nha.sh</code> script, building images on the home machine; deploys happen only through one hand-run script with a smoke test afterwards. That is a pipeline with one person sitting at both ends. It grew out of real incidents: on 03/07/2026 and 06/07/2026 two deploy flows raced each other, so it moved to one hand-run script; on 23/09/2026 the script pinned the commit SHA at the start so it would not push 26 undeployed commits by mistake.</p>
-<p>For one person and one VPS the sensible level is: plan runs on the PR (read-only, posted as a comment or a summary), apply stays manual or goes through a workflow with an environment. A "two people" gate means nothing yet because there is no second person (said in lesson 11.1). You need this whole lab when: more than one person edits the infrastructure, there is a prod environment where a mistake costs money or data, or an employer wants to see that you understand the mechanism (obviously, for a DevOps intern role).</p>
 
 <h3>🚀 Extra challenge</h3>
 <ul>
@@ -8783,8 +8735,8 @@ Tổng vi phạm: 0
 <table><thead><tr><th>Không chặn được</th><th>Vì sao</th><th>Ai chặn</th></tr></thead><tbody>
 <tr><td>Người duyệt gật mà không đọc</td><td>Máy đếm số người, không đo mức đọc</td><td>Văn hoá nhóm, plan hiển thị gọn, <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-10-4-policy">policy</a></td></tr>
 <tr><td>Ai đó sửa tay trên VPS hoặc trên console</td><td>Pipeline chỉ biết thứ nó đã apply (drift, <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-6-2-drift">bài 6.2</a>)</td><td>Kiểm drift định kỳ (bài 12.3)</td></tr>
-<tr><td>Pipeline xanh nhưng hệ thống chết</td><td>Terraform báo "đã áp xong", không báo "chạy tốt". Ở cuongthai.com ngày 18/08/2026: build xanh, đẩy xanh, tráo xanh, mà ảnh sai nền khiến API chết 502 khoảng bảy phút</td><td>Smoke test (kiểm khói) sau apply và sau deploy</td></tr>
-<tr><td>Khoá ghi nằm ở máy cá nhân</td><td>Ngày 10/10/2026, chạy test ở máy cá nhân với khoá R2 thật để rác nằm trên bucket production (phải dọn tay 98 tệp)</td><td>Khoá ghi chỉ ở environment; máy cá nhân chỉ có khoá thử</td></tr>
+<tr><td>Pipeline xanh nhưng hệ thống chết</td><td>Apply thành công nhưng endpoint vẫn có thể không truy cập được.</td><td>Smoke test (kiểm khói) sau apply và sau deploy</td></tr>
+<tr><td>Khoá ghi nằm ở máy cá nhân</td><td>Tiến trình thử được thừa hưởng quyền ghi vào production.</td><td>Khoá ghi chỉ ở environment; máy cá nhân chỉ có khoá thử</td></tr>
 </tbody></table>
 <p>Vụ Knight Capital năm 2012 là bài học định tính cùng hướng: một trong các máy chủ không được cập nhật giống những máy còn lại, và khác biệt đó âm thầm sống cho tới khi gây thiệt hại. Một đường ống không thấy những máy "lệch" thì không cứu được; bạn cần thêm bước kiểm trạng thái thật so với bản khai.</p>
 
@@ -8813,10 +8765,6 @@ Lỗi hay gặp: bỏ qua việc workflow trong PR là mã của người mở P
 Mẫu: drift do sửa tay; người duyệt không đọc; apply thành công nhưng dịch vụ không chạy; tài nguyên nằm ngoài state; provider lỗi. Bắt bằng kiểm drift định kỳ, policy trên plan, smoke test sau apply, và nhật ký apply để lần ngược.<br>
 Hỏi đào sâu: "Đo hiệu quả bằng gì?" → thời gian phát hiện drift, số apply bị cổng chặn đúng, số sự cố có nguyên nhân là sửa tay.<br>
 Lỗi hay gặp: coi "CI xanh" là "xong".</p>
-
-<h3>Với cuongthai.com: khi nào đáng làm</h3>
-<p>Hiện cuongthai.com chạy bằng một VPS, Docker Compose và script <code>deploy-nha.sh</code>, build ảnh ở máy nhà; deploy chỉ bằng một script chạy tay, có smoke-test sau deploy. Đó là một đường ống có một người ngồi cả hai đầu. Nó đã rút ra từ sự cố thật: ngày 03/07/2026 và 06/07/2026 hai luồng deploy đua nhau nên chuyển sang một script chạy tay; ngày 23/09/2026 script chốt SHA của commit ngay lúc bắt đầu để không đẩy nhầm 26 commit chưa deploy.</p>
-<p>Với một người và một VPS, mức hợp lý là: plan chạy trên PR (chỉ-đọc, đăng thành bình luận hoặc summary), apply vẫn bằng tay hoặc qua một workflow có environment. Cổng "hai người" chưa có nghĩa vì chưa có người thứ hai (đã nói ở bài 11.1). Bạn chỉ cần cái lab này đầy đủ khi: có hơn một người cùng sửa hạ tầng, có môi trường prod mà sai là mất tiền hoặc mất dữ liệu, hoặc nhà tuyển dụng muốn thấy bạn hiểu cơ chế (hiển nhiên cho vị trí DevOps intern).</p>
 
 <h3>🚀 Thử thách thêm</h3>
 <ul>
@@ -9198,7 +9146,7 @@ console.log('   nhật ký apply (' + readFileSync('nhat-ky.jsonl', 'utf8').trim
 <div class="lz-step"><span class="lz-k">11.6</span><span class="lz-t">Join</span><span class="lz-d">The lab joins the gates into one pipeline with approvals tied to the plan file.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "Terraform refuses anything stale, so -auto-approve is safe".</strong> A saved plan file is refused only when the state changed after it was made, and only when you give Terraform the file. Without the file, apply -auto-approve plans again on the spot and applies a plan nobody read; question 1 shows it destroying a record that the reviewer never saw. The habit that closes the gap is always the same: plan -out in one job, apply the file in the next, and let the approval be tied to that file (see <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-1-ci">11.1</a>).</p></div>
-<div class="callout warn"><p><strong>On a real project.</strong> In your first intern week at a project you will probably not write this pipeline; you will read it, and you will see its red checks and its approval button. Learn to tell three reds apart: a gate that refused (waiting for a person), a plan that failed (a real error) and a step that failed only because a non-zero exit code was a normal answer. Interviewers like "your plan is green and a teammate says apply did something else: why?". cuongthai.com (one VPS, Docker Compose, a deploy script run by hand) shows why a gate exists without Terraform: on 03/07/2026 two deploy flows triggered by a push to main raced each other and the feed returned 500; the fix was to drop deploy-on-push and keep one script run by hand in a fixed order. For a single person on a single VPS, plan on the PR is probably enough today; the approval gate and the locks start to pay off when a second person can change the same infrastructure.</p></div>
+<div class="callout warn"><p><strong>On a real project.</strong> In your first intern week at a project you will probably not write this pipeline; you will read it, and you will see its red checks and its approval button. Learn to tell three reds apart: a gate that refused (waiting for a person), a plan that failed (a real error) and a step that failed only because a non-zero exit code was a normal answer. Interviewers like "your plan is green and a teammate says apply did something else: why?". </p></div>
 <h3>📌 Where to read more</h3>
 <a class="link-card" href="https://developer.hashicorp.com/terraform/cli/commands/plan" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
@@ -9237,7 +9185,7 @@ console.log('   nhật ký apply (' + readFileSync('nhat-ky.jsonl', 'utf8').trim
 <div class="lz-step"><span class="lz-k">11.6</span><span class="lz-t">Ghép</span><span class="lz-d">Lab ghép các cổng thành một đường ống với lượt duyệt buộc vào tệp plan.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "Terraform từ chối mọi thứ cũ, nên -auto-approve là an toàn".</strong> Tệp plan đã lưu chỉ bị từ chối khi state đã đổi sau lúc lập nó, và chỉ khi bạn đưa tệp cho Terraform. Không có tệp thì apply -auto-approve lập plan lại ngay tại chỗ và áp một plan không ai đọc; câu 1 cho thấy nó xoá một bản ghi mà người duyệt chưa từng thấy. Thói quen bịt khe hở này luôn giống nhau: plan -out ở một job, apply tệp ở job sau, và buộc lượt duyệt vào đúng tệp đó (xem <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-1-ci">11.1</a>).</p></div>
-<div class="callout warn"><p><strong>Ở dự án thật.</strong> Tuần đầu thực tập ở một dự án, bạn nhiều khả năng không viết đường ống này mà đọc nó, và gặp các check đỏ cùng nút duyệt của nó. Hãy tập phân biệt ba màu đỏ: cổng từ chối (đang chờ một người), plan lỗi (lỗi thật), và một bước đỏ chỉ vì mã thoát khác 0 vốn là câu trả lời bình thường. Người phỏng vấn thích câu "plan xanh mà đồng đội bảo apply làm khác: vì sao?". cuongthai.com (một VPS, Docker Compose, script deploy chạy tay) cho thấy vì sao cần cổng mà không cần Terraform: ngày 03/07/2026 hai quy trình deploy tự chạy khi push lên main đua nhau và feed trả lỗi 500; cách sửa là bỏ deploy-khi-push, giữ một script chạy tay theo trình tự cố định. Với một người trên một VPS, plan trên PR có lẽ đã đủ hôm nay; cổng duyệt và các khoá bắt đầu đáng công khi có người thứ hai được đổi cùng hạ tầng.</p></div>
+<div class="callout warn"><p><strong>Ở dự án thật.</strong> Tuần đầu thực tập ở một dự án, bạn nhiều khả năng không viết đường ống này mà đọc nó, và gặp các check đỏ cùng nút duyệt của nó. Hãy tập phân biệt ba màu đỏ: cổng từ chối (đang chờ một người), plan lỗi (lỗi thật), và một bước đỏ chỉ vì mã thoát khác 0 vốn là câu trả lời bình thường. Người phỏng vấn thích câu "plan xanh mà đồng đội bảo apply làm khác: vì sao?". </p></div>
 <h3>📌 Đọc thêm</h3>
 <a class="link-card" href="https://developer.hashicorp.com/terraform/cli/commands/plan" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
@@ -9266,19 +9214,19 @@ console.log('   nhật ký apply (' + readFileSync('nhat-ky.jsonl', 'utf8').trim
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "C. The run for this quiz (Terraform 1.5.7, local files): the reviewed plan said 1 to change; with -auto-approve and no file, Terraform planned again and printed \"Plan: 0 to add, 1 to change, 1 to destroy\", then applied it (case 1c). Option B is the tempting one: a saved plan is refused as stale only when the STATE changed after it was made (case 1b, after another apply) and only when you apply a file; here the state had not changed and no file was given. With the file, Terraform applied just the reviewed change and ignored the newer code (case 1a). A and D are wrong because -auto-approve never reuses an old plan. Lesson 11.1 and lab 11.6 (case K7: the stale plan when two PRs share one state; cases K3–K5: applying only after approval).|||C. Phép chạy cho quiz này (Terraform 1.5.7, tệp cục bộ): plan đã duyệt ghi 1 to change; với -auto-approve và không có tệp, Terraform lập plan lại, in \"Plan: 0 to add, 1 to change, 1 to destroy\" rồi áp luôn (ca 1c). B là phương án dễ chọn nhất: tệp plan chỉ bị từ chối \"stale\" khi STATE đã đổi sau lúc lập (ca 1b, sau một lượt apply khác) và chỉ khi bạn apply một tệp; ở đây state chưa đổi và lệnh không có tệp. Khi có tệp, Terraform chỉ áp đúng thay đổi đã duyệt và bỏ qua mã mới hơn (ca 1a). A và D sai vì -auto-approve không bao giờ dùng lại plan cũ. Bài 11.1 và lab 11.6 (ca K7: plan cũ khi hai PR cùng một state; ca K3–K5: chỉ apply sau khi duyệt)."
+            "explanation": "The run for this quiz (Terraform 1.5.7, local files): the reviewed plan said 1 to change; with -auto-approve and no file, Terraform planned again and printed \"Plan: 0 to add, 1 to change, 1 to destroy\", then applied it (case 1c). Option B is the tempting one: a saved plan is refused as stale only when the STATE changed after it was made (case 1b, after another apply) and only when you apply a file; here the state had not changed and no file was given. With the file, Terraform applied just the reviewed change and ignored the newer code (case 1a). A and D are wrong because -auto-approve never reuses an old plan. Lesson 11.1 and lab 11.6 (case K7: the stale plan when two PRs share one state; cases K3–K5: applying only after approval).|||Phép chạy cho quiz này (Terraform 1.5.7, tệp cục bộ): plan đã duyệt ghi 1 to change; với -auto-approve và không có tệp, Terraform lập plan lại, in \"Plan: 0 to add, 1 to change, 1 to destroy\" rồi áp luôn (ca 1c). B là phương án dễ chọn nhất: tệp plan chỉ bị từ chối \"stale\" khi STATE đã đổi sau lúc lập (ca 1b, sau một lượt apply khác) và chỉ khi bạn apply một tệp; ở đây state chưa đổi và lệnh không có tệp. Khi có tệp, Terraform chỉ áp đúng thay đổi đã duyệt và bỏ qua mã mới hơn (ca 1a). A và D sai vì -auto-approve không bao giờ dùng lại plan cũ. Bài 11.1 và lab 11.6 (ca K7: plan cũ khi hai PR cùng một state; ca K3–K5: chỉ apply sau khi duyệt)."
           },
           {
             "question": "A PR changes one DNS record. The plan job runs terraform plan -detailed-exitcode -out=tfplan in a step run by bash -e. The job turns red on that very line, no comment is posted, and the log shows no Terraform error message. The plan itself is fine. What happened, and what do you change?|||Một PR đổi một bản ghi DNS. Job plan chạy terraform plan -detailed-exitcode -out=tfplan trong một bước do bash -e chạy. Job đỏ ngay ở dòng đó, không có bình luận nào được đăng, và log không có thông báo lỗi nào của Terraform. Bản thân plan vẫn ổn. Chuyện gì đã xảy ra và bạn sửa gì?",
             "options": [
-              "Code 2 means \"valid plan with changes\", but bash -e stops at any non-zero code; capture the code and branch on it|||Mã 2 nghĩa là \"plan hợp lệ, có thay đổi\", còn bash -e dừng ở mọi mã khác 0; hãy bắt mã rồi rẽ nhánh",
+              "Code 2 means a valid plan with changes, but bash -e stops at any nonzero code. Capture the code and branch on it explicitly|||Mã 2 nghĩa là plan hợp lệ có thay đổi. Bash -e dừng ở mọi mã khác 0 nên cần bắt mã và rẽ nhánh rõ ràng",
               "Exit code 2 means the configuration has an error; fix the .tf file and push again|||Mã thoát 2 nghĩa là cấu hình có lỗi; sửa tệp .tf rồi đẩy lại",
               "Exit code 2 means the state lock is busy; add -lock-timeout=10m and rerun the job|||Mã thoát 2 nghĩa là khoá state đang bận; thêm -lock-timeout=10m rồi chạy lại job",
               "Remove -detailed-exitcode: plan without the flag still tells the pipeline, by its exit code, whether there are changes|||Bỏ -detailed-exitcode: plan không có cờ vẫn cho pipeline biết, qua mã thoát, là có thay đổi hay không"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "A. Real run (Terraform 1.5.7): with one change, plan -detailed-exitcode exits 2 and bash -e stopped there without running the next line; the same step with set +e and code=$? printed \"exit code = 2\" and could branch. B is the tempting mistake: a broken configuration gives exit code 1, not 2. C is wrong because a busy lock is an error (1) and shows a lock message. D is wrong: without the flag the same plan with one change exited 0, so the pipeline could no longer tell \"nothing to do\" from \"about to change something\". Lesson 11.1.|||A. Phép chạy thật (Terraform 1.5.7): có một thay đổi thì plan -detailed-exitcode thoát với mã 2 và bash -e dừng ngay, không chạy dòng sau; cùng bước ấy với set +e và code=$? in ra \"mã thoát plan = 2\" và rẽ nhánh được. B là lỗi dễ mắc nhất: cấu hình hỏng cho mã 1, không phải 2. C sai vì khoá bận là lỗi (mã 1) và có thông báo về khoá. D sai: bỏ cờ thì cùng plan một thay đổi thoát mã 0, pipeline không còn phân biệt được \"không có gì làm\" với \"sắp đổi hạ tầng\". Bài 11.1."
+            "explanation": "Real run (Terraform 1.5.7): with one change, plan -detailed-exitcode exits 2 and bash -e stopped there without running the next line; the same step with set +e and code=$? printed \"exit code = 2\" and could branch. B is the tempting mistake: a broken configuration gives exit code 1, not 2. C is wrong because a busy lock is an error (1) and shows a lock message. D is wrong: without the flag the same plan with one change exited 0, so the pipeline could no longer tell \"nothing to do\" from \"about to change something\". Lesson 11.1.|||Phép chạy thật (Terraform 1.5.7): có một thay đổi thì plan -detailed-exitcode thoát với mã 2 và bash -e dừng ngay, không chạy dòng sau; cùng bước ấy với set +e và code=$? in ra \"mã thoát plan = 2\" và rẽ nhánh được. B là lỗi dễ mắc nhất: cấu hình hỏng cho mã 1, không phải 2. C sai vì khoá bận là lỗi (mã 1) và có thông báo về khoá. D sai: bỏ cờ thì cùng plan một thay đổi thoát mã 0, pipeline không còn phân biệt được \"không có gì làm\" với \"sắp đổi hạ tầng\". Bài 11.1."
           },
           {
             "question": "The role labflow-apply (write access) has a trust policy with StringLike on sub = repo:acme/labflow:*. A teammate with write access opens a PR from a branch of the same repository; their workflow, triggered by pull_request, asks for permissions id-token: write and tries to assume labflow-apply. The job declares no environment. What happens?|||Role labflow-apply (quyền ghi) có chính sách tin cậy dùng StringLike trên sub = repo:acme/labflow:*. Một đồng đội có quyền ghi mở PR từ một nhánh của cùng kho; workflow của họ, chạy theo pull_request, xin permissions id-token: write và thử nhận labflow-apply. Job không khai environment. Chuyện gì xảy ra?",
@@ -9290,7 +9238,7 @@ console.log('   nhật ký apply (' + readFileSync('nhat-ky.jsonl', 'utf8').trim
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "B. This is a SIMULATION of the trust-policy rules (StringEquals is an exact match, StringLike lets * match many characters), not real AWS IAM: with the wildcard policy the pull_request sub, the environment sub and the main-branch sub are all allowed; with StringEquals on the environment sub only that one is. A and C are wrong: the token is given to any job that asks with id-token: write; what decides is the sub in the policy. D is backwards: the rule has nothing to do with forks (a fork PR gets a read-only token and no secrets, lesson 11.1). The environment gate (branch rule, reviewers) belongs to GitHub, so both halves are needed. Caution: a repository created after 15/07/2026 also carries an immutable ID inside sub, so the exact string above would not match there; print the real claim of a test job before you write the policy (see lesson 11.2). Lesson 11.2.|||B. Đây là MÔ PHỎNG quy tắc của chính sách tin cậy (StringEquals khớp nguyên văn, StringLike cho * khớp nhiều ký tự), không phải AWS IAM thật: với chính sách có dấu sao thì sub pull_request, sub environment và sub nhánh main đều được nhận; với StringEquals trên sub environment thì chỉ một cái được. A và C sai: token được cấp cho mọi job xin với id-token: write; thứ quyết định là sub trong chính sách. D ngược: luật này không liên quan tới fork (PR từ fork chỉ có token chỉ-đọc và không có bí mật, bài 11.1). Cổng của environment (luật nhánh, người duyệt) thuộc về GitHub nên cần cả hai nửa. Lưu ý: kho tạo sau 15/07/2026 có thêm ID bất biến trong sub, nên chuỗi nguyên văn ở trên sẽ không khớp ở kho mới; hãy in claim thật của một job thử trước khi viết chính sách (xem bài 11.2). Bài 11.2."
+            "explanation": "This is a SIMULATION of the trust-policy rules (StringEquals is an exact match, StringLike lets * match many characters), not real AWS IAM: with the wildcard policy the pull_request sub, the environment sub and the main-branch sub are all allowed; with StringEquals on the environment sub only that one is. A and C are wrong: the token is given to any job that asks with id-token: write; what decides is the sub in the policy. D is backwards: the rule has nothing to do with forks (a fork PR gets a read-only token and no secrets, lesson 11.1). The environment gate (branch rule, reviewers) belongs to GitHub, so both halves are needed. Caution: a repository created after 15/07/2026 also carries an immutable ID inside sub, so the exact string above would not match there; print the real claim of a test job before you write the policy (see lesson 11.2). Lesson 11.2.|||Đây là MÔ PHỎNG quy tắc của chính sách tin cậy (StringEquals khớp nguyên văn, StringLike cho * khớp nhiều ký tự), không phải AWS IAM thật: với chính sách có dấu sao thì sub pull_request, sub environment và sub nhánh main đều được nhận; với StringEquals trên sub environment thì chỉ một cái được. A và C sai: token được cấp cho mọi job xin với id-token: write; thứ quyết định là sub trong chính sách. D ngược: luật này không liên quan tới fork (PR từ fork chỉ có token chỉ-đọc và không có bí mật, bài 11.1). Cổng của environment (luật nhánh, người duyệt) thuộc về GitHub nên cần cả hai nửa. Lưu ý: kho tạo sau 15/07/2026 có thêm ID bất biến trong sub, nên chuỗi nguyên văn ở trên sẽ không khớp ở kho mới; hãy in claim thật của một job thử trước khi viết chính sách (xem bài 11.2). Bài 11.2."
           },
           {
             "question": "You commit deploy.env with a Cloudflare token in it and push. Ten minutes later you notice, delete the line and commit \"remove token\". At HEAD the file is clean. What do you do next?|||Bạn commit deploy.env có chứa một token Cloudflare rồi push. Mười phút sau bạn phát hiện, xoá dòng đó và commit \"xoá token\". Ở HEAD tệp đã sạch. Bước tiếp theo của bạn là gì?",
@@ -9302,7 +9250,7 @@ console.log('   nhật ký apply (' + readFileSync('nhat-ky.jsonl', 'utf8').trim
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "D. Real run (git and gitleaks 8.30.1, a fake token generated at run time and printed masked): at HEAD the token appeared 0 times, yet git log -p still showed it on 2 lines, gitleaks scanning the history reported rule github-pat in the first commit (the fake token in the run has the shape of a GitHub PAT so that gitleaks recognises it; for a real Cloudflare token, if gitleaks has no rule of its own, you depend on a generic rule or a rule you write, so the exposure is the same), and gitleaks scanning only the current files reported nothing. A is exactly that false comfort. B is the tempting one: rewriting history is useful later, but every clone, fork and CI cache made in those ten minutes still holds the token, so revoke first. C keeps a leaked token alive. Lesson 11.2.|||D. Phép chạy thật (git và gitleaks 8.30.1, token giả sinh lúc chạy và in đã che): ở HEAD token xuất hiện 0 lần, nhưng git log -p vẫn thấy nó ở 2 dòng, gitleaks quét lịch sử báo rule github-pat ở commit đầu (token giả trong phép chạy có dạng GitHub PAT để gitleaks nhận ra; với token Cloudflare thật, nếu gitleaks không có rule riêng thì phải dựa vào rule chung hoặc rule tự viết, nên hiện tượng lộ vẫn như vậy), còn gitleaks chỉ quét tệp hiện tại thì không báo gì. A chính là sự yên tâm sai đó. B là phương án dễ chọn nhất: viết lại lịch sử có ích về sau, nhưng mọi bản clone, fork và cache CI tạo ra trong mười phút ấy vẫn giữ token, nên thu hồi trước. C giữ cho token đã lộ tiếp tục sống. Bài 11.2."
+            "explanation": "Real run (git and gitleaks 8.30.1, a fake token generated at run time and printed masked): at HEAD the token appeared 0 times, yet git log -p still showed it on 2 lines, gitleaks scanning the history reported rule github-pat in the first commit (the fake token in the run has the shape of a GitHub PAT so that gitleaks recognises it; for a real Cloudflare token, if gitleaks has no rule of its own, you depend on a generic rule or a rule you write, so the exposure is the same), and gitleaks scanning only the current files reported nothing. A is exactly that false comfort. B is the tempting one: rewriting history is useful later, but every clone, fork and CI cache made in those ten minutes still holds the token, so revoke first. C keeps a leaked token alive. Lesson 11.2.|||Phép chạy thật (git và gitleaks 8.30.1, token giả sinh lúc chạy và in đã che): ở HEAD token xuất hiện 0 lần, nhưng git log -p vẫn thấy nó ở 2 dòng, gitleaks quét lịch sử báo rule github-pat ở commit đầu (token giả trong phép chạy có dạng GitHub PAT để gitleaks nhận ra; với token Cloudflare thật, nếu gitleaks không có rule riêng thì phải dựa vào rule chung hoặc rule tự viết, nên hiện tượng lộ vẫn như vậy), còn gitleaks chỉ quét tệp hiện tại thì không báo gì. A chính là sự yên tâm sai đó. B là phương án dễ chọn nhất: viết lại lịch sử có ích về sau, nhưng mọi bản clone, fork và cache CI tạo ra trong mười phút ấy vẫn giữ token, nên thu hồi trước. C giữ cho token đã lộ tiếp tục sống. Bài 11.2."
           },
           {
             "question": "You comment \"atlantis plan\" on PR #52 for infra/prod. Atlantis answers that the directory is locked by PR #41. Nobody is running anything right now; PR #41 is a colleague's experiment that has been open for two weeks. What is this lock, and what do you do?|||Bạn bình luận \"atlantis plan\" trên PR #52 cho infra/prod. Atlantis trả lời rằng thư mục đang bị khoá bởi PR #41. Lúc này không ai chạy gì; PR #41 là một thử nghiệm của đồng nghiệp đã mở hai tuần. Đây là khoá gì, và bạn làm gì?",
@@ -9314,7 +9262,7 @@ console.log('   nhật ký apply (' + readFileSync('nhat-ky.jsonl', 'utf8').trim
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "A. The run for this quiz only illustrates that a state lock is a different thing: terraform plan -lock-timeout=1s on a local state succeeded at once (exit 0), but a local state never has a holder, so this does NOT check anything about Atlantis's lock. The Atlantis lock is a SIMULATION of the rule in the Atlantis docs (a lock per folder and workspace, from the plan until the PR is merged or closed or unlocked): PR #52 is refused while PR #41 holds it and runs once #41 is closed. B is the tempting one: force-unlock fixes the state lock, a different thing, and it is dangerous when a run is really in progress. C is wrong for the same reason; -lock-timeout does not wait out an Atlantis lock. D is wrong: the lock covers one folder and workspace. Lesson 11.3.|||A. Phép chạy cho quiz này chỉ minh hoạ rằng khoá state là chuyện khác: terraform plan -lock-timeout=1s trên state cục bộ thành công ngay (mã 0), nhưng state cục bộ không bao giờ có người giữ khoá, nên phép này KHÔNG kiểm gì về khoá của Atlantis. Khoá Atlantis là MÔ PHỎNG quy tắc trong tài liệu Atlantis (một khoá cho mỗi thư mục và workspace, từ lúc plan tới khi PR được merge hoặc đóng hoặc mở khoá): PR #52 bị từ chối khi PR #41 còn giữ khoá và chạy được sau khi #41 đóng. B là phương án dễ chọn nhất: force-unlock chữa khoá state, một thứ khác, và nguy hiểm nếu có một lượt đang chạy thật. C sai cùng lý do; -lock-timeout không chờ hết được khoá của Atlantis. D sai: khoá chỉ phủ một thư mục và workspace. Bài 11.3."
+            "explanation": "The run for this quiz only illustrates that a state lock is a different thing: terraform plan -lock-timeout=1s on a local state succeeded at once (exit 0), but a local state never has a holder, so this does NOT check anything about Atlantis's lock. The Atlantis lock is a SIMULATION of the rule in the Atlantis docs (a lock per folder and workspace, from the plan until the PR is merged or closed or unlocked): PR #52 is refused while PR #41 holds it and runs once #41 is closed. B is the tempting one: force-unlock fixes the state lock, a different thing, and it is dangerous when a run is really in progress. C is wrong for the same reason; -lock-timeout does not wait out an Atlantis lock. D is wrong: the lock covers one folder and workspace. Lesson 11.3.|||Phép chạy cho quiz này chỉ minh hoạ rằng khoá state là chuyện khác: terraform plan -lock-timeout=1s trên state cục bộ thành công ngay (mã 0), nhưng state cục bộ không bao giờ có người giữ khoá, nên phép này KHÔNG kiểm gì về khoá của Atlantis. Khoá Atlantis là MÔ PHỎNG quy tắc trong tài liệu Atlantis (một khoá cho mỗi thư mục và workspace, từ lúc plan tới khi PR được merge hoặc đóng hoặc mở khoá): PR #52 bị từ chối khi PR #41 còn giữ khoá và chạy được sau khi #41 đóng. B là phương án dễ chọn nhất: force-unlock chữa khoá state, một thứ khác, và nguy hiểm nếu có một lượt đang chạy thật. C sai cùng lý do; -lock-timeout không chờ hết được khoá của Atlantis. D sai: khoá chỉ phủ một thư mục và workspace. Bài 11.3."
           },
           {
             "question": "The Argo CD Application labflow-prod has syncPolicy: automated: {} (neither prune nor selfHeal written). Git says replicas: 2. At 14:00 someone runs kubectl scale deployment labflow-api --replicas=10 on the cluster. At 14:10, what do you see?|||Application labflow-prod của Argo CD có syncPolicy: automated: {} (không viết prune lẫn selfHeal). Git ghi replicas: 2. Lúc 14:00 có người chạy kubectl scale deployment labflow-api --replicas=10 trên cụm. Lúc 14:10 bạn thấy gì?",
@@ -9326,7 +9274,7 @@ console.log('   nhật ký apply (' + readFileSync('nhat-ky.jsonl', 'utf8').trim
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "B. This is a SIMULATION of the rules on the Argo CD \"Automated Sync Policy\" page (not a real Argo CD): the file was read with js-yaml and gave prune=false, selfHeal=false; the cluster stayed at 10 and the status was OutOfSync; with selfHeal: true added, the next pass set replicas back to 2. Check it on a real cluster (the Kubernetes course builds one with kind). A is wrong: Argo CD compares Git with the live cluster; that is how OutOfSync appears. C is the tempting mistake: selfHeal is off by default. D mixes up OutOfSync (differs from Git) with Degraded (an object is unhealthy). Lesson 11.4.|||B. Đây là MÔ PHỎNG quy tắc ở trang \"Automated Sync Policy\" của Argo CD (không phải Argo CD thật): tệp được đọc bằng js-yaml cho prune=false, selfHeal=false; cụm vẫn ở 10 và trạng thái là OutOfSync; khi thêm selfHeal: true thì lượt sau đặt replicas về lại 2. Hãy kiểm trên cụm thật (khoá Kubernetes dựng một cụm bằng kind). A sai: Argo CD so Git với cụm đang chạy; OutOfSync xuất hiện từ đó. C là lỗi dễ mắc nhất: selfHeal mặc định tắt. D lẫn OutOfSync (khác Git) với Degraded (một đối tượng không khoẻ). Bài 11.4."
+            "explanation": "This is a SIMULATION of the rules on the Argo CD \"Automated Sync Policy\" page (not a real Argo CD): the file was read with js-yaml and gave prune=false, selfHeal=false; the cluster stayed at 10 and the status was OutOfSync; with selfHeal: true added, the next pass set replicas back to 2. Check it on a real cluster (the Kubernetes course builds one with kind). A is wrong: Argo CD compares Git with the live cluster; that is how OutOfSync appears. C is the tempting mistake: selfHeal is off by default. D mixes up OutOfSync (differs from Git) with Degraded (an object is unhealthy). Lesson 11.4.|||Đây là MÔ PHỎNG quy tắc ở trang \"Automated Sync Policy\" của Argo CD (không phải Argo CD thật): tệp được đọc bằng js-yaml cho prune=false, selfHeal=false; cụm vẫn ở 10 và trạng thái là OutOfSync; khi thêm selfHeal: true thì lượt sau đặt replicas về lại 2. Hãy kiểm trên cụm thật (khoá Kubernetes dựng một cụm bằng kind). A sai: Argo CD so Git với cụm đang chạy; OutOfSync xuất hiện từ đó. C là lỗi dễ mắc nhất: selfHeal mặc định tắt. D lẫn OutOfSync (khác Git) với Degraded (một đối tượng không khoẻ). Bài 11.4."
           },
           {
             "question": "A teammate wants to commit secret.yaml to the config repository, with data: DB_PASSWORD: bGFiZmxvdy1kZW1vLWtob25nLXBoYWktbWF0LWtoYXUtdGhhdA==, for the GitOps agent to apply. \"It is encoded, so it is safe.\" What is the right assessment?|||Một đồng đội muốn commit secret.yaml vào kho cấu hình, với data: DB_PASSWORD: bGFiZmxvdy1kZW1vLWtob25nLXBoYWktbWF0LWtoYXUtdGhhdA==, để agent GitOps áp dụng. \"Nó đã được mã hoá nên an toàn.\" Đánh giá đúng là gì?",
@@ -9338,7 +9286,7 @@ console.log('   nhật ký apply (' + readFileSync('nhat-ky.jsonl', 'utf8').trim
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "D. Real run (kubectl v1.34.1 client with --dry-run=client, no cluster): kubectl create secret generic produced exactly this kind of manifest with the value in base64, and base64 --decode turned it back into the password with no key at all. A is the false belief. B is the tempting one: a private repository only narrows who can read, but every teammate, every CI job and every old clone still reads it, and deleting it later does not remove it from history. C confuses where the agent runs with what sits in Git. Lesson 11.4 (and 11.5 for secrets in state).|||D. Phép chạy thật (kubectl v1.34.1 client với --dry-run=client, không có cụm): kubectl create secret generic sinh đúng kiểu bản khai này với giá trị dạng base64, và base64 --decode đổi nó về mật khẩu mà không cần khoá nào. A là niềm tin sai. B là phương án dễ chọn nhất: kho riêng tư chỉ thu hẹp người đọc được, nhưng mọi đồng đội, mọi job CI và mọi bản clone cũ vẫn đọc được, và xoá về sau không gỡ nó khỏi lịch sử. C lẫn chỗ agent chạy với thứ nằm trong Git. Bài 11.4 (và 11.5 cho bí mật trong state)."
+            "explanation": "Real run (kubectl v1.34.1 client with --dry-run=client, no cluster): kubectl create secret generic produced exactly this kind of manifest with the value in base64, and base64 --decode turned it back into the password with no key at all. A is the false belief. B is the tempting one: a private repository only narrows who can read, but every teammate, every CI job and every old clone still reads it, and deleting it later does not remove it from history. C confuses where the agent runs with what sits in Git. Lesson 11.4 (and 11.5 for secrets in state).|||Phép chạy thật (kubectl v1.34.1 client với --dry-run=client, không có cụm): kubectl create secret generic sinh đúng kiểu bản khai này với giá trị dạng base64, và base64 --decode đổi nó về mật khẩu mà không cần khoá nào. A là niềm tin sai. B là phương án dễ chọn nhất: kho riêng tư chỉ thu hẹp người đọc được, nhưng mọi đồng đội, mọi job CI và mọi bản clone cũ vẫn đọc được, và xoá về sau không gỡ nó khỏi lịch sử. C lẫn chỗ agent chạy với thứ nằm trong Git. Bài 11.4 (và 11.5 cho bí mật trong state)."
           },
           {
             "question": "One Terraform configuration creates the cluster and, in the same files, declares provider \"helm\" whose host comes from the cluster resource, plus a helm_release for an ingress add-on. The first apply on your laptop worked. Later the cluster is replaced and a plan in CI fails because the helm provider has no cluster address. What is the best fix?|||Một cấu hình Terraform tạo cụm và, trong cùng các tệp, khai provider \"helm\" có host lấy từ resource cụm, kèm một helm_release cho add-on ingress. Lần apply đầu trên laptop chạy được. Về sau cụm bị thay và plan ở CI lỗi vì provider helm không có địa chỉ cụm. Cách sửa tốt nhất là gì?",
@@ -9350,7 +9298,7 @@ console.log('   nhật ký apply (' + readFileSync('nhat-ky.jsonl', 'utf8').trim
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "C. Real run (Terraform 1.5.7, local files; the helm and kubernetes providers themselves did not run, the authoring machine has no cluster): changing the node image made the plan replace the cluster and print the endpoint output as \"(known after apply)\", which is the situation a provider block would be in. A second configuration read the endpoint from the first one's state with terraform_remote_state and planned and applied normally. A is the tempting mistake: the first apply works because the cluster is built first, which is why the design fools people. B does not help: depends_on orders resources, it does not give a provider an address that is still unknown. D is unrelated to the cause. Note: the exact provider error (usually that it cannot connect to the cluster) is inferred from the unknown value and from lesson 11.5; it was not run with a real helm provider. Lesson 11.5.|||C. Phép chạy thật (Terraform 1.5.7, tệp cục bộ; bản thân provider helm và kubernetes không chạy, máy soạn không có cụm): đổi image của node làm plan thay cụm và in output endpoint là \"(known after apply)\", đúng hoàn cảnh mà một khối provider sẽ gặp. Cấu hình thứ hai đọc endpoint từ state của cấu hình thứ nhất bằng terraform_remote_state và plan, apply bình thường. A là lỗi dễ mắc nhất: lần apply đầu chạy được vì cụm được dựng trước, và chính vì vậy thiết kế này đánh lừa người ta. B không giúp: depends_on sắp thứ tự tài nguyên, không đưa cho provider một địa chỉ vẫn chưa biết. D không liên quan tới nguyên nhân. Lưu ý: lỗi cụ thể của provider (thường là báo không kết nối được cụm) được suy từ giá trị chưa biết và bài 11.5, chưa chạy với helm thật. Bài 11.5."
+            "explanation": "Real run (Terraform 1.5.7, local files; the helm and kubernetes providers themselves did not run, the authoring machine has no cluster): changing the node image made the plan replace the cluster and print the endpoint output as \"(known after apply)\", which is the situation a provider block would be in. A second configuration read the endpoint from the first one's state with terraform_remote_state and planned and applied normally. A is the tempting mistake: the first apply works because the cluster is built first, which is why the design fools people. B does not help: depends_on orders resources, it does not give a provider an address that is still unknown. D is unrelated to the cause. Note: the exact provider error (usually that it cannot connect to the cluster) is inferred from the unknown value and from lesson 11.5; it was not run with a real helm provider. Lesson 11.5.|||Phép chạy thật (Terraform 1.5.7, tệp cục bộ; bản thân provider helm và kubernetes không chạy, máy soạn không có cụm): đổi image của node làm plan thay cụm và in output endpoint là \"(known after apply)\", đúng hoàn cảnh mà một khối provider sẽ gặp. Cấu hình thứ hai đọc endpoint từ state của cấu hình thứ nhất bằng terraform_remote_state và plan, apply bình thường. A là lỗi dễ mắc nhất: lần apply đầu chạy được vì cụm được dựng trước, và chính vì vậy thiết kế này đánh lừa người ta. B không giúp: depends_on sắp thứ tự tài nguyên, không đưa cho provider một địa chỉ vẫn chưa biết. D không liên quan tới nguyên nhân. Lưu ý: lỗi cụ thể của provider (thường là báo không kết nối được cụm) được suy từ giá trị chưa biết và bài 11.5, chưa chạy với helm thật. Bài 11.5."
           }
         ]
       },

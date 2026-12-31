@@ -60,7 +60,7 @@ nha ansible_host=127.0.0.1 ansible_port=2222
 [all:vars]
 ansible_user=deploy</code></pre>
 <p>Read from the top: <code>[web]</code> is a <strong>group</strong> of hosts. <code>web1</code> is the <em>name</em> inside the inventory, while <code>ansible_host</code> is the real address to connect to. <code>[labflow:children]</code> says group <code>labflow</code> is made of child groups. <code>[web:vars]</code> holds variables shared by the group. A host may sit in several groups: <code>web2</code> is in <code>web</code> and in <code>canary</code> (the machine that receives a new release first, as a test).</p>
-<p>The YAML version below (<code>hosts.yml</code>) is the file used by the whole lesson. Same idea, plus a few variables for illustration and a host <code>nha</code> (Vietnamese for "home": a hypothetical home machine):</p>
+<p>The YAML version below (<code>hosts.yml</code>) is the file used by the whole lesson. Same idea, plus a few variables for illustration and a host <code>nha</code> (Vietnamese for "home": a hypothetical lab node):</p>
 <pre><code class="language-yaml">all:
   vars:
     ansible_user: deploy
@@ -331,7 +331,7 @@ ansible web -i hosts.yml --limit web1 -b -m ansible.builtin.apt -a "name=htop st
 </div>
 
 <h3>Keys: Ansible travels over your SSH</h3>
-<p>Variables starting with <code>ansible_</code> control the connection: <code>ansible_host</code> (address), <code>ansible_port</code> (default 22), <code>ansible_user</code>, <code>ansible_ssh_private_key_file</code> (private key file), <code>ansible_ssh_common_args</code> (extra ssh arguments). Create a key with a <strong>passphrase</strong> (a password protecting the key file), load it into <strong>ssh-agent</strong> (a program holding unlocked keys in memory), then put the public key on the target (here the home machine, done while you are on the same network):</p>
+<p>Variables starting with <code>ansible_</code> control the connection: <code>ansible_host</code> (address), <code>ansible_port</code> (default 22), <code>ansible_user</code>, <code>ansible_ssh_private_key_file</code> (private key file), <code>ansible_ssh_common_args</code> (extra ssh arguments). Create a key with a <strong>passphrase</strong> (a password protecting the key file), load it into <strong>ssh-agent</strong> (a program holding unlocked keys in memory), then put the public key on the target (here the lab node, done while you are on the same network):</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
 ssh-keygen -t ed25519 -f "$HOME/.ssh/iac_nha" -C "laptop-to-home"
@@ -339,9 +339,9 @@ ssh-add "$HOME/.ssh/iac_nha"
 ssh-copy-id -i "$HOME/.ssh/iac_nha.pub" cuong@192.0.2.30</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (these three commands need your target machine; the script was only checked with shellcheck) — on your machine you should see:</strong> <code>ssh-keygen</code> asking for the passphrase twice; <code>ssh-copy-id</code> asking for the target's password once (the target must still allow password login, otherwise paste the public key into <code>~/.ssh/authorized_keys</code> yourself). Done when: <code>ssh -i ~/.ssh/iac_nha cuong@192.0.2.30</code> (use your own address) logs in without asking for the machine password.</p></div>
 
-<h3>The detour: laptop → VPS → home machine</h3>
+<h3>The detour: laptop → VPS → lab node</h3>
 <p>Hypothetical: you want Ansible to configure a machine at home. It sits behind <strong>NAT</strong> (the router shares one public address among the whole house), so you cannot call it directly from outside. A VPS does have a public address. It is like leaving a parcel with the building guard: you cannot reach the room, but the person at the gate passes it on.</p>
-<p><strong>ProxyJump</strong> tells ssh: connect to the VPS first, ask it to open a pipe to the destination, then log in to the destination <em>inside</em> that pipe. The middle machine is also called a <strong>bastion</strong> or jump host. But the VPS must also be able to <em>reach</em> the home machine. One way: the home machine dials out to the VPS and opens a <strong>reverse tunnel</strong>: "whoever knocks on port 2222 on the VPS gets forwarded to my port 22". A VPN (virtual private network) is another way.</p>
+<p><strong>ProxyJump</strong> tells ssh: connect to the VPS first, ask it to open a pipe to the destination, then log in to the destination <em>inside</em> that pipe. The middle machine is also called a <strong>bastion</strong> or jump host. But the VPS must also be able to <em>reach</em> the lab node. One way: the lab node dials out to the VPS and opens a <strong>reverse tunnel</strong>: "whoever knocks on port 2222 on the VPS gets forwarded to my port 22". A VPN (virtual private network) is another way.</p>
 <div class="lz-map">
 <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Home dials out to the VPS (done first)</div><div class="lz-nsub">Opens the reverse tunnel: port 2222 listens only on the VPS's 127.0.0.1.</div></div></div>
 <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Laptop logs in to the VPS</div><div class="lz-nsub">With the laptop's key.</div></div></div>
@@ -354,10 +354,10 @@ ssh-copy-id -i "$HOME/.ssh/iac_nha.pub" cuong@192.0.2.30</code></pre>
 <div class="lz-step"><span class="lz-k">B · VPS</span><span class="lz-t">Create user tunnel, install the public key</span><span class="lz-d">With the limits written in front of the key in <code>authorized_keys</code>.</span></div>
 <div class="lz-step"><span class="lz-k">C · home</span><span class="lz-t">Open the tunnel</span><span class="lz-d">Using the key from step A.</span></div>
 </div>
-<p><strong>Step A, on the home machine.</strong> This key has no passphrase (<code>-N ""</code>) because the tunnel must reopen when nobody is there to type. In exchange, its rights on the VPS must be very narrow.</p>
+<p><strong>Step A, on the lab node.</strong> This key has no passphrase (<code>-N ""</code>) because the tunnel must reopen when nobody is there to type. In exchange, its rights on the VPS must be very narrow.</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
-# Run on the HOME machine, as the user that will keep the tunnel
+# Run on the LAB node, as the user that will keep the tunnel
 ssh-keygen -t ed25519 -f "$HOME/.ssh/iac_tunnel" -N "" -C "home-tunnel"
 cat "$HOME/.ssh/iac_tunnel.pub"</code></pre>
 <p><strong>Step B, on the VPS</strong>, as a user with <code>sudo</code>. Pass the whole public key line inside single quotes:</p>
@@ -374,7 +374,7 @@ sudo chmod 600 /home/tunnel/.ssh/authorized_keys</code></pre>
 <p>The <code>authorized_keys</code> line the script writes (key shortened):</p>
 <pre><code class="language-text">restrict,port-forwarding,permitlisten="127.0.0.1:2222",command="/usr/bin/false" ssh-ed25519 AAAA… home-tunnel</code></pre>
 <p>Keep <code>command="/usr/bin/false"</code> in real use too: whatever command this key asks to run, only <code>false</code> runs. <code>ssh -N</code> asks for no command, so the tunnel is unaffected. This line is <em>not tight enough yet</em>: also add the <code>Match User tunnel</code> block in the real-run section below.</p>
-<p><strong>Step C, on the home machine.</strong> Replace <code>203.0.113.10</code> with your VPS address. The first time, ssh asks about the VPS's fingerprint: compare it before typing <code>yes</code>.</p>
+<p><strong>Step C, on the lab node.</strong> Replace <code>203.0.113.10</code> with your VPS address. The first time, ssh asks about the VPS's fingerprint: compare it before typing <code>yes</code>.</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
 ssh -N &#92;
@@ -433,21 +433,21 @@ proxyjump vps</div>
 <p>The last run uses a file with the order swapped (the Vietnamese comment says the <code>Host *</code> block was moved to the top). For each option ssh takes the <strong>first value it meets</strong>, so the general <code>User root</code> steals the place of <code>User cuong</code>. Put specific blocks at the top and <code>Host *</code> at the bottom.</p>
 
 <h3>For real: three roles on one machine, eight attempts</h3>
-<p>The authoring machine has no VPS, so the lesson starts two temporary SSH server programs (<code>sshd</code>) listening only on <code>127.0.0.1</code>: port 20301 plays the VPS, 20302 the home machine, and the reverse tunnel ends at 20303. Keys are generated for the run and then deleted. This is real OpenSSH; only the "three machines" are one machine and there is no real NAT. The <code>echo</code> replies come from each key being forced to run exactly that command. The step titles are in Vietnamese: 1 no tunnel yet; (home opens the tunnel); 2 into the VPS; 3 into home through the VPS; 4 unknown key; 5 forbidden destination; 6 <code>-i</code> does not reach the jump host; (home rebuilt); 7 host key changed; 8 reconnect after <code>ssh-keygen -R</code>.</p>
+<p>The authoring machine has no VPS, so the lesson starts two temporary SSH server programs (<code>sshd</code>) listening only on <code>127.0.0.1</code>: port 20301 plays the VPS, 20302 the lab node, and the reverse tunnel ends at 20303. Keys are generated for the run and then deleted. This is real OpenSSH; only the "three machines" are one machine and there is no real NAT. The <code>echo</code> replies come from each key being forced to run exactly that command. The step titles are in Vietnamese: 1 no tunnel yet; (home opens the tunnel); 2 into the VPS; 3 into home through the VPS; 4 unknown key; 5 forbidden destination; 6 <code>-i</code> does not reach the jump host; (home rebuilt); 7 host key changed; 8 reconnect after <code>ssh-keygen -R</code>.</p>
 <div class="out">## 1. Chưa có đường hầm ngược: đi nhờ VPS cũng không tới
 $ ssh nha true
 stdio forwarding failed
 (exit 255)
-## (máy nhà vừa mở đường hầm ngược lên VPS)
+## (máy lab vừa mở đường hầm ngược lên VPS)
 ## 2. Laptop vào thẳng VPS
 $ ssh vps true
 toi la VPS
 (exit 0)
-## 3. Laptop vào máy nhà, nhảy qua VPS
+## 3. Laptop vào máy lab, nhảy qua VPS
 $ ssh nha true
 toi la may nha
 (exit 0)</div>
-<p>Step 1 fails: ProxyJump does not create a path by itself. Step 3 succeeds once the home machine has opened the tunnel. The demo's "VPS" <code>authorized_keys</code> limits rights like this (keys shortened):</p>
+<p>Step 1 fails: ProxyJump does not create a path by itself. Step 3 succeeds once the lab node has opened the tunnel. The demo's "VPS" <code>authorized_keys</code> limits rights like this (keys shortened):</p>
 <pre><code class="language-text">restrict,port-forwarding,permitopen="127.0.0.1:20303",command="echo toi la VPS" ssh-ed25519 AAAA… laptop
 restrict,port-forwarding,permitlisten="127.0.0.1:20303",command="/usr/bin/false" ssh-ed25519 AAAA… tunnel</code></pre>
 <p><code>restrict</code> turns off every extra right; <code>port-forwarding</code> turns port forwarding back on, <em>in both directions</em>. <code>permitopen</code> limits the destinations of the outward direction (<code>-L</code>, <code>-W</code>); <code>permitlisten</code> only limits the listening port of the reverse direction (<code>-R</code>). <code>command=</code> stops arbitrary commands.</p>
@@ -465,7 +465,7 @@ Match User tunnel
     AllowStreamLocalForwarding no
     PermitListen 127.0.0.1:2222</code></pre>
 <p><code>AllowTcpForwarding remote</code> leaves only the <code>-R</code> direction. <code>PermitListen</code> pins the listening port even if someone later loses the <code>permitlisten</code> option. <code>AllowStreamLocalForwarding no</code> also closes forwarding to Unix sockets (files that act as local connection points). A <code>Match</code> block applies to every line after it, so put it at the end of the file.</p>
-<div class="callout warn"><p><strong>Not run in this lesson's demo (this block needs root on the VPS) — on your machine:</strong> keep your current SSH session open, run <code>sudo sshd -t</code> to check the syntax, then <code>sudo systemctl reload ssh</code> (Ubuntu), then restart the tunnel so a new session picks up the rules. Done when: the tunnel still opens, while from the home machine <code>ssh -i ~/.ssh/iac_tunnel -W 127.0.0.1:22 tunnel@203.0.113.10</code> is refused and no <code>SSH-2.0-…</code> greeting appears.</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson's demo (this block needs root on the VPS) — on your machine:</strong> keep your current SSH session open, run <code>sudo sshd -t</code> to check the syntax, then <code>sudo systemctl reload ssh</code> (Ubuntu), then restart the tunnel so a new session picks up the rules. Done when: the tunnel still opens, while from the lab node <code>ssh -i ~/.ssh/iac_tunnel -W 127.0.0.1:22 tunnel@203.0.113.10</code> is refused and no <code>SSH-2.0-…</code> greeting appears.</p></div>
 <div class="out">## 4. Khoá lạ, không có trong authorized_keys
 $ ssh -o IdentityFile=none -i la -p 20301 127.0.0.1 true
 USER@127.0.0.1: Permission denied (publickey).
@@ -486,8 +486,8 @@ Received request from 127.0.0.1 port 63542 to connect to host 127.0.0.1 port 203
 <p>In the lesson's inventory, host <code>nha</code> uses <code>ansible_ssh_common_args: "-o ProxyJump=deploy@203.0.113.10"</code>. This puts the route into Git for the whole team to see. Each person then needs a <code>Host 203.0.113.10</code> block with their own <code>IdentityFile</code>. The alternative is to declare it only in <code>~/.ssh/config</code>: tidy, but newcomers and CI do not get it automatically.</p>
 
 <h3>Host key changed: do not disable the check, verify</h3>
-<p>Besides <em>your</em> key, every server has a <strong>host key</strong> (the identity key of that machine). With the default setting (<code>StrictHostKeyChecking ask</code>), the first time ssh shows the fingerprint and asks; compare it before typing <code>yes</code>, and only then is the key written to <code>known_hosts</code>. Later, if it differs, ssh blocks you. (The demo sets <code>accept-new</code> so it can run with nobody typing, so it records without asking; do not take that for the default.) The lesson rebuilt the "home machine" with a new host key:</p>
-<div class="out">## (máy nhà vừa được dựng lại: host key mới)
+<p>Besides <em>your</em> key, every server has a <strong>host key</strong> (the identity key of that machine). With the default setting (<code>StrictHostKeyChecking ask</code>), the first time ssh shows the fingerprint and asks; compare it before typing <code>yes</code>, and only then is the key written to <code>known_hosts</code>. Later, if it differs, ssh blocks you. (The demo sets <code>accept-new</code> so it can run with nobody typing, so it records without asking; do not take that for the default.) The lesson rebuilt the "lab node" with a new host key:</p>
+<div class="out">## (máy lab vừa được dựng lại: host key mới)
 ## 7. Host key đổi
 $ ssh nha true
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
@@ -516,8 +516,8 @@ ssh-keygen -R nha</code></pre>
 <div class="callout danger"><p><strong>Two shortcuts an attacker hopes you take.</strong> (1) <code>host_key_checking = False</code>: Ansible no longer blocks a fake server. (2) <code>ssh -A</code> / <code>ForwardAgent yes</code> to "hop onward from the VPS": anyone with root on the VPS can borrow your agent to log in elsewhere while you are connected. ProxyJump needs no agent forwarding.</p></div>
 <p>A machine behind a tunnel has the address <code>127.0.0.1:port</code>, which is easy to confuse inside <code>known_hosts</code>. The option <code>HostKeyAlias nha</code> makes ssh remember the host key under that name.</p>
 
-<h3>What about cuongthai.com</h3>
-<div class="note-ct"><p>cuongthai.com currently runs on one VPS, Docker images are built on a home machine, and deployment is a script run by hand. With one server and one person, <code>ssh vps 'df -h /'</code> is enough; an inventory would save nothing yet. Inventory and ad-hoc commands start paying off when several machines must stay alike (staging and production, or a VPS plus a build machine), or when a second person needs to know "which machines make up the system". The real incident of 18/08/2026, a deploy dying halfway with <code>no space left on device</code>, is the kind of question an ad-hoc command answers quickly before deploying: <code>ansible all -a "df -h /"</code>. It only <em>tells</em> you; it neither cleans up nor reminds you to ask.</p></div>
+<h3>Checking the connection</h3>
+<p>Use the inventory to identify the target and the connection method before running a task.</p>
 <p>Hardening SSH on the target (and why "file written" does not mean "in effect") is left for <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-7-5-ssh-hardening">lesson 7.5</a>.</p>
 
 <h3>How companies do it</h3>
@@ -662,7 +662,7 @@ nha ansible_host=127.0.0.1 ansible_port=2222
 [all:vars]
 ansible_user=deploy</code></pre>
 <p>Đọc từ trên xuống: <code>[web]</code> là một <strong>group</strong> (nhóm máy). <code>web1</code> là <em>tên gọi</em> trong inventory, còn <code>ansible_host</code> là địa chỉ thật để nối tới. <code>[labflow:children]</code> nghĩa là nhóm <code>labflow</code> gồm các nhóm con. <code>[web:vars]</code> là biến chung của nhóm. Một máy được nằm trong nhiều nhóm: <code>web2</code> vừa là <code>web</code> vừa là <code>canary</code> (máy nhận bản mới trước để thử).</p>
-<p>Bản YAML dưới đây (<code>hosts.yml</code>) là tệp mà cả bài dùng. Nó cùng ý tưởng, thêm vài biến để minh hoạ và một máy <code>nha</code> (máy ở nhà, giả định):</p>
+<p>Bản YAML dưới đây (<code>hosts.yml</code>) là tệp mà cả bài dùng. Nó cùng ý tưởng, thêm vài biến để minh hoạ và một máy <code>nha</code> (máy lab, giả định):</p>
 <pre><code class="language-yaml">all:
   vars:
     ansible_user: deploy
@@ -933,7 +933,7 @@ ansible web -i hosts.yml --limit web1 -b -m ansible.builtin.apt -a "name=htop st
 </div>
 
 <h3>Chìa khoá: Ansible đi qua SSH của bạn</h3>
-<p>Các biến bắt đầu bằng <code>ansible_</code> điều khiển cách nối: <code>ansible_host</code> (địa chỉ), <code>ansible_port</code> (cổng, mặc định 22), <code>ansible_user</code>, <code>ansible_ssh_private_key_file</code> (tệp khoá riêng), <code>ansible_ssh_common_args</code> (tham số thêm cho ssh). Tạo khoá có <strong>passphrase</strong> (mật khẩu bảo vệ tệp khoá), nạp vào <strong>ssh-agent</strong> (chương trình giữ khoá đã mở trong bộ nhớ) rồi đưa khoá công khai lên máy đích (ở đây là máy nhà, làm lúc bạn đang cùng mạng với nó):</p>
+<p>Các biến bắt đầu bằng <code>ansible_</code> điều khiển cách nối: <code>ansible_host</code> (địa chỉ), <code>ansible_port</code> (cổng, mặc định 22), <code>ansible_user</code>, <code>ansible_ssh_private_key_file</code> (tệp khoá riêng), <code>ansible_ssh_common_args</code> (tham số thêm cho ssh). Tạo khoá có <strong>passphrase</strong> (mật khẩu bảo vệ tệp khoá), nạp vào <strong>ssh-agent</strong> (chương trình giữ khoá đã mở trong bộ nhớ) rồi đưa khoá công khai lên máy đích (ở đây là máy lab, làm lúc bạn đang cùng mạng với nó):</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
 ssh-keygen -t ed25519 -f "$HOME/.ssh/iac_nha" -C "laptop-to-home"
@@ -941,25 +941,25 @@ ssh-add "$HOME/.ssh/iac_nha"
 ssh-copy-id -i "$HOME/.ssh/iac_nha.pub" cuong@192.0.2.30</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (ba lệnh này cần máy đích của bạn; script chỉ được kiểm bằng shellcheck) — trên máy bạn, cần thấy:</strong> <code>ssh-keygen</code> hỏi passphrase hai lần; <code>ssh-copy-id</code> hỏi mật khẩu của máy đích một lần (máy phải còn cho đăng nhập bằng mật khẩu, nếu không thì tự dán khoá công khai vào <code>~/.ssh/authorized_keys</code>). Đạt khi: <code>ssh -i ~/.ssh/iac_nha cuong@192.0.2.30</code> (thay bằng địa chỉ của bạn) vào được mà không hỏi mật khẩu máy.</p></div>
 
-<h3>Đường vòng: laptop → VPS → máy nhà</h3>
-<p>Giả định: bạn muốn Ansible cấu hình một máy ở nhà. Máy nhà nằm sau <strong>NAT</strong> (bộ định tuyến dùng chung một địa chỉ công khai cho cả nhà), nên từ ngoài không gọi thẳng vào được. VPS thì có địa chỉ công khai. Giống như gửi đồ qua bảo vệ toà nhà: bạn không vào được tận phòng, nhưng người ở cổng chuyển giúp.</p>
-<p><strong>ProxyJump</strong> (nhảy qua máy trung gian) bảo ssh: nối tới VPS trước, nhờ VPS mở một đường ống tới đích, rồi đăng nhập đích <em>bên trong</em> đường ống đó. Máy trung gian này còn gọi là <strong>bastion</strong> hay jump host. Nhưng VPS cũng phải <em>tới được</em> máy nhà. Một cách: máy nhà tự gọi ra VPS và mở <strong>reverse tunnel</strong> (đường hầm ngược): "ai gõ cổng 2222 trên VPS thì chuyển về cổng 22 của tôi". VPN (mạng riêng ảo) là cách khác.</p>
+<h3>Đường vòng: laptop → VPS → máy lab</h3>
+<p>Giả định: bạn muốn Ansible cấu hình một máy lab. Máy lab nằm sau <strong>NAT</strong> (bộ định tuyến dùng chung một địa chỉ công khai cho cả nhà), nên từ ngoài không gọi thẳng vào được. VPS thì có địa chỉ công khai. Giống như gửi đồ qua bảo vệ toà nhà: bạn không vào được tận phòng, nhưng người ở cổng chuyển giúp.</p>
+<p><strong>ProxyJump</strong> (nhảy qua máy trung gian) bảo ssh: nối tới VPS trước, nhờ VPS mở một đường ống tới đích, rồi đăng nhập đích <em>bên trong</em> đường ống đó. Máy trung gian này còn gọi là <strong>bastion</strong> hay jump host. Nhưng VPS cũng phải <em>tới được</em> máy lab. Một cách: máy lab tự gọi ra VPS và mở <strong>reverse tunnel</strong> (đường hầm ngược): "ai gõ cổng 2222 trên VPS thì chuyển về cổng 22 của tôi". VPN (mạng riêng ảo) là cách khác.</p>
 <div class="lz-map">
-<div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Máy nhà gọi ra VPS (làm trước)</div><div class="lz-nsub">Mở đường hầm ngược: cổng 2222 chỉ nghe trên 127.0.0.1 của VPS.</div></div></div>
+<div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Máy lab gọi ra VPS (làm trước)</div><div class="lz-nsub">Mở đường hầm ngược: cổng 2222 chỉ nghe trên 127.0.0.1 của VPS.</div></div></div>
 <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Laptop đăng nhập VPS</div><div class="lz-nsub">Bằng khoá của laptop.</div></div></div>
 <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">VPS chuyển byte tới 127.0.0.1:2222</div><div class="lz-nsub">127.0.0.1 ở đây là <em>của VPS</em>, không phải của laptop.</div></div></div>
-<div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Laptop đăng nhập máy nhà xuyên qua ống</div><div class="lz-nsub">Mã hoá từ đầu tới cuối; khoá riêng không rời laptop.</div></div></div>
+<div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Laptop đăng nhập máy lab xuyên qua ống</div><div class="lz-nsub">Mã hoá từ đầu tới cuối; khoá riêng không rời laptop.</div></div></div>
 </div>
 <p>Dựng đường hầm gồm ba bước. Trên VPS, nó dùng một user riêng tên <code>tunnel</code>, tách khỏi user bạn dùng để quản trị. VPS cũng phải cho phép chuyển tiếp TCP (<code>AllowTcpForwarding</code>, mặc định bật).</p>
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">A · máy nhà</span><span class="lz-t">Tạo khoá riêng cho đường hầm</span><span class="lz-d">Khoá riêng ở lại máy nhà; chép dòng khoá công khai được in ra.</span></div>
+<div class="lz-step"><span class="lz-k">A · máy lab</span><span class="lz-t">Tạo khoá riêng cho đường hầm</span><span class="lz-d">Khoá riêng ở lại máy lab; chép dòng khoá công khai được in ra.</span></div>
 <div class="lz-step"><span class="lz-k">B · VPS</span><span class="lz-t">Tạo user tunnel, đặt khoá công khai</span><span class="lz-d">Kèm các giới hạn đứng trước khoá trong <code>authorized_keys</code>.</span></div>
-<div class="lz-step"><span class="lz-k">C · máy nhà</span><span class="lz-t">Mở đường hầm</span><span class="lz-d">Dùng đúng khoá ở bước A.</span></div>
+<div class="lz-step"><span class="lz-k">C · máy lab</span><span class="lz-t">Mở đường hầm</span><span class="lz-d">Dùng đúng khoá ở bước A.</span></div>
 </div>
-<p><strong>Bước A, trên máy nhà.</strong> Khoá này không có passphrase (<code>-N ""</code>) vì đường hầm phải tự mở lại khi không có ai ngồi gõ. Đổi lại, quyền của nó trên VPS phải thật hẹp.</p>
+<p><strong>Bước A, trên máy lab.</strong> Khoá này không có passphrase (<code>-N ""</code>) vì đường hầm phải tự mở lại khi không có ai ngồi gõ. Đổi lại, quyền của nó trên VPS phải thật hẹp.</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
-# Chạy trên MÁY NHÀ, bằng đúng user sẽ giữ đường hầm
+# Chạy trên MÁY LAB, bằng đúng user sẽ giữ đường hầm
 ssh-keygen -t ed25519 -f "$HOME/.ssh/iac_tunnel" -N "" -C "home-tunnel"
 cat "$HOME/.ssh/iac_tunnel.pub"</code></pre>
 <p><strong>Bước B, trên VPS</strong>, bằng user có <code>sudo</code>. Đưa nguyên dòng khoá công khai vào trong nháy đơn:</p>
@@ -976,7 +976,7 @@ sudo chmod 600 /home/tunnel/.ssh/authorized_keys</code></pre>
 <p>Dòng <code>authorized_keys</code> mà script ghi ra (khoá rút gọn):</p>
 <pre><code class="language-text">restrict,port-forwarding,permitlisten="127.0.0.1:2222",command="/usr/bin/false" ssh-ed25519 AAAA… home-tunnel</code></pre>
 <p><code>command="/usr/bin/false"</code> nên giữ cả khi dùng thật: khoá này có xin chạy lệnh gì thì cũng chỉ chạy <code>false</code>. <code>ssh -N</code> không xin chạy lệnh nên đường hầm không bị ảnh hưởng. Dòng này <em>chưa đủ chặt</em>: làm thêm khối <code>Match User tunnel</code> ở mục chạy thật bên dưới.</p>
-<p><strong>Bước C, trên máy nhà.</strong> Thay <code>203.0.113.10</code> bằng địa chỉ VPS của bạn. Lần đầu ssh hỏi về vân tay của VPS: đối chiếu rồi mới gõ <code>yes</code>.</p>
+<p><strong>Bước C, trên máy lab.</strong> Thay <code>203.0.113.10</code> bằng địa chỉ VPS của bạn. Lần đầu ssh hỏi về vân tay của VPS: đối chiếu rồi mới gõ <code>yes</code>.</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
 ssh -N &#92;
@@ -1035,21 +1035,21 @@ proxyjump vps</div>
 <p>Lần chạy cuối là một tệp đảo thứ tự: khối <code>Host *</code> đứng đầu. Với mỗi tuỳ chọn, ssh lấy giá trị <strong>gặp đầu tiên</strong>, nên <code>User root</code> chung chiếm mất <code>User cuong</code>. Viết khối cụ thể ở trên, <code>Host *</code> ở cuối.</p>
 
 <h3>Chạy thật: ba vai trên một máy, tám lần thử</h3>
-<p>Máy soạn không có VPS, nên bài bật hai chương trình máy chủ SSH (<code>sshd</code>) tạm, chỉ nghe <code>127.0.0.1</code>: cổng 20301 đóng vai VPS, 20302 đóng vai máy nhà, đường hầm ngược ở 20303. Khoá sinh tạm rồi xoá. Đây là OpenSSH thật; chỉ có "ba máy" là cùng một máy, không có NAT thật. Lệnh <code>echo</code> trả lời là do từng khoá bị ép chạy đúng lệnh đó.</p>
+<p>Máy soạn không có VPS, nên bài bật hai chương trình máy chủ SSH (<code>sshd</code>) tạm, chỉ nghe <code>127.0.0.1</code>: cổng 20301 đóng vai VPS, 20302 đóng vai máy lab, đường hầm ngược ở 20303. Khoá sinh tạm rồi xoá. Đây là OpenSSH thật; chỉ có "ba máy" là cùng một máy, không có NAT thật. Lệnh <code>echo</code> trả lời là do từng khoá bị ép chạy đúng lệnh đó.</p>
 <div class="out">## 1. Chưa có đường hầm ngược: đi nhờ VPS cũng không tới
 $ ssh nha true
 stdio forwarding failed
 (exit 255)
-## (máy nhà vừa mở đường hầm ngược lên VPS)
+## (máy lab vừa mở đường hầm ngược lên VPS)
 ## 2. Laptop vào thẳng VPS
 $ ssh vps true
 toi la VPS
 (exit 0)
-## 3. Laptop vào máy nhà, nhảy qua VPS
+## 3. Laptop vào máy lab, nhảy qua VPS
 $ ssh nha true
 toi la may nha
 (exit 0)</div>
-<p>Bước 1 hỏng: ProxyJump không tự tạo ra đường. Bước 3 thành công sau khi máy nhà mở đường hầm. Khối <code>authorized_keys</code> trên "VPS" của demo giới hạn quyền như sau (rút gọn khoá):</p>
+<p>Bước 1 hỏng: ProxyJump không tự tạo ra đường. Bước 3 thành công sau khi máy lab mở đường hầm. Khối <code>authorized_keys</code> trên "VPS" của demo giới hạn quyền như sau (rút gọn khoá):</p>
 <pre><code class="language-text">restrict,port-forwarding,permitopen="127.0.0.1:20303",command="echo toi la VPS" ssh-ed25519 AAAA… laptop
 restrict,port-forwarding,permitlisten="127.0.0.1:20303",command="/usr/bin/false" ssh-ed25519 AAAA… tunnel</code></pre>
 <p><code>restrict</code> tắt mọi quyền phụ; <code>port-forwarding</code> bật lại chuyển tiếp cổng, <em>cả hai chiều</em>. <code>permitopen</code> giới hạn đích của chiều đi (<code>-L</code>, <code>-W</code>); <code>permitlisten</code> chỉ giới hạn cổng nghe của chiều ngược (<code>-R</code>). <code>command=</code> chặn việc chạy lệnh tuỳ ý.</p>
@@ -1067,7 +1067,7 @@ Match User tunnel
     AllowStreamLocalForwarding no
     PermitListen 127.0.0.1:2222</code></pre>
 <p><code>AllowTcpForwarding remote</code> chỉ còn cho chiều <code>-R</code>. <code>PermitListen</code> khoá cổng nghe ngay cả khi ai đó sửa mất <code>permitlisten</code>. <code>AllowStreamLocalForwarding no</code> đóng nốt việc chuyển tiếp tới Unix socket (tệp đóng vai cổng nối trong máy). Khối <code>Match</code> áp cho mọi dòng đứng sau nó, nên đặt ở cuối tệp.</p>
-<div class="callout warn"><p><strong>Chưa chạy trong demo của bài (khối này cần quyền root trên VPS) — trên máy bạn:</strong> giữ nguyên phiên SSH đang mở, chạy <code>sudo sshd -t</code> để kiểm cú pháp, rồi <code>sudo systemctl reload ssh</code> (Ubuntu), sau đó khởi động lại đường hầm để phiên mới nhận luật. Đạt khi: đường hầm vẫn mở được; còn từ máy nhà, chạy <code>ssh -i ~/.ssh/iac_tunnel -W 127.0.0.1:22 tunnel@203.0.113.10</code> thì bị từ chối, không hiện dòng chào <code>SSH-2.0-…</code>.</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong demo của bài (khối này cần quyền root trên VPS) — trên máy bạn:</strong> giữ nguyên phiên SSH đang mở, chạy <code>sudo sshd -t</code> để kiểm cú pháp, rồi <code>sudo systemctl reload ssh</code> (Ubuntu), sau đó khởi động lại đường hầm để phiên mới nhận luật. Đạt khi: đường hầm vẫn mở được; còn từ máy lab, chạy <code>ssh -i ~/.ssh/iac_tunnel -W 127.0.0.1:22 tunnel@203.0.113.10</code> thì bị từ chối, không hiện dòng chào <code>SSH-2.0-…</code>.</p></div>
 <div class="out">## 4. Khoá lạ, không có trong authorized_keys
 $ ssh -o IdentityFile=none -i la -p 20301 127.0.0.1 true
 USER@127.0.0.1: Permission denied (publickey).
@@ -1088,8 +1088,8 @@ Received request from 127.0.0.1 port 63542 to connect to host 127.0.0.1 port 203
 <p>Trong inventory của bài, máy <code>nha</code> dùng <code>ansible_ssh_common_args: "-o ProxyJump=deploy@203.0.113.10"</code>. Cách này đưa đường đi vào Git cho cả đội thấy. Khi đó mỗi người cần một khối <code>Host 203.0.113.10</code> có <code>IdentityFile</code> của mình. Cách khác: chỉ khai trong <code>~/.ssh/config</code> — gọn, nhưng người mới và CI không tự có.</p>
 
 <h3>Host key đổi: đừng tắt kiểm, hãy xác minh</h3>
-<p>Ngoài khoá của <em>bạn</em>, mỗi máy chủ có <strong>host key</strong> (khoá nhận diện của chính máy đó). Với cấu hình mặc định (<code>StrictHostKeyChecking ask</code>), lần đầu ssh hiện vân tay và hỏi; đối chiếu rồi mới gõ <code>yes</code>, khi đó khoá được ghi vào <code>known_hosts</code>. Lần sau nếu khác, ssh chặn. (Demo đặt <code>accept-new</code> để chạy không cần người gõ, nên nó ghi luôn mà không hỏi; đừng coi đó là mặc định.) Bài dựng lại "máy nhà" với host key mới:</p>
-<div class="out">## (máy nhà vừa được dựng lại: host key mới)
+<p>Ngoài khoá của <em>bạn</em>, mỗi máy chủ có <strong>host key</strong> (khoá nhận diện của chính máy đó). Với cấu hình mặc định (<code>StrictHostKeyChecking ask</code>), lần đầu ssh hiện vân tay và hỏi; đối chiếu rồi mới gõ <code>yes</code>, khi đó khoá được ghi vào <code>known_hosts</code>. Lần sau nếu khác, ssh chặn. (Demo đặt <code>accept-new</code> để chạy không cần người gõ, nên nó ghi luôn mà không hỏi; đừng coi đó là mặc định.) Bài dựng lại "máy lab" với host key mới:</p>
+<div class="out">## (máy lab vừa được dựng lại: host key mới)
 ## 7. Host key đổi
 $ ssh nha true
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
@@ -1118,8 +1118,8 @@ ssh-keygen -R nha</code></pre>
 <div class="callout danger"><p><strong>Hai lối tắt kẻ xấu mong bạn dùng.</strong> (1) <code>host_key_checking = False</code>: Ansible sẽ không còn chặn máy giả. (2) <code>ssh -A</code> / <code>ForwardAgent yes</code> để "đi tiếp từ VPS": ai có quyền root trên VPS có thể mượn agent của bạn để đăng nhập nơi khác trong lúc bạn còn nối. ProxyJump không cần chuyển tiếp agent.</p></div>
 <p>Máy ở sau đường hầm có địa chỉ <code>127.0.0.1:cổng</code>, dễ lẫn nhau trong <code>known_hosts</code>. Tuỳ chọn <code>HostKeyAlias nha</code> cho ssh ghi nhớ host key theo tên đó.</p>
 
-<h3>Với cuongthai.com thì sao</h3>
-<div class="note-ct"><p>cuongthai.com hiện chạy trên một VPS, ảnh Docker build ở máy nhà, deploy bằng script chạy tay. Với một máy và một người, <code>ssh vps 'df -h /'</code> là đủ; thêm inventory chưa tiết kiệm được gì. Inventory và ad-hoc bắt đầu đáng khi có từ vài máy phải giữ giống nhau (staging và production, hay VPS cộng máy build), hoặc người thứ hai cần biết "hệ thống gồm những máy nào". Sự cố thật ngày 18/08/2026, deploy chết giữa chừng vì <code>no space left on device</code>, là loại câu hỏi ad-hoc trả lời nhanh trước khi deploy: <code>ansible all -a "df -h /"</code>. Nó chỉ <em>cho biết</em>, không tự dọn và không tự nhắc bạn hỏi.</p></div>
+<h3>Kiểm tra kết nối</h3>
+<p>Dùng inventory để xác định máy đích và cách kết nối trước khi chạy tác vụ.</p>
 <p>Việc siết SSH trên máy đích (và chuyện "đã ghi tệp" chưa chắc "đã có hiệu lực") để dành cho <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-7-5-ssh-hardening">bài 7.5</a>.</p>
 
 <h3>Ở công ty làm thế nào</h3>
@@ -1742,7 +1742,6 @@ ansible-playbook -i inventory.yml site.yml -e app_port=3001 --diff</code></pre>
 <p>Two useful debugging options: <code>--step</code> asks for confirmation before each task, and <code>--start-at-task "Render the nginx site"</code> starts from a given task.</p>
 
 <h3>Config outside the Docker image: this website's own lesson</h3>
-<p>The <code>deploy-nha.sh</code> script of cuongthai.com once <em>never deployed nginx changes</em>: the config file was bind-mounted (attached from the host disk into the container), so it sat outside the image. A playbook fixes exactly this kind of bug: the nginx file is a task, and when it changes the handler runs. But there is one more trap, also met for real: writing <code>nginx.conf</code> with <code>mv</code> changes the <strong>inode</strong> (the file's real identity number on disk). This script really ran; it uses a hard link (a second name for the same inode) to play "someone still holding the old file". Run <code>node inode.mjs</code>:</p>
 <pre><code class="language-javascript">// inode.mjs — write in place vs write a new file then rename over the old one
 import fs from 'node:fs';
 import os from 'node:os';
@@ -1771,7 +1770,6 @@ try {
 write in place         path=v2  reader=v2  same inode: true
 new file + rename      path=v3  reader=v2  same inode: false</div>
 <p>Overwrite in place and the reader sees the new version. Write a new file and rename it over the old one, and the path points to a new inode while whoever holds the old inode still reads the old version. Bind-mounting <em>a single file</em> into a container also sticks to the inode. According to the documentation, <code>copy</code> and <code>template</code> write with atomic operations by default (nobody sees a half-written file), and it names Docker-mounted files as a case to watch. Atomic replacement is usually done by creating a new file and renaming it, so a reload inside the container may load the old version again. The tidiest fix: mount the whole config <em>directory</em> instead of one file, or have the handler recreate the container. (The hard link only illustrates inodes; it is not a real bind mount.)</p>
-<div class="note-ct"><p><strong>For cuongthai.com today:</strong> one VPS, Docker Compose, deployment by a script run by hand. The application should still travel as a Docker image; Ansible is not needed to swap containers. A playbook is worth it for what lives <em>outside the image</em>: host packages, users, nginx and SSH config, directories, the disk cleanup schedule. Its value becomes clear when you have to rebuild the machine, get a second one, or someone else operates it with you. If the machine has one config file you edit once a year, a short script plus notes is still enough. And a playbook does not know what you <em>did not declare</em>: deleting a task does not delete what it created (to remove something, declare <code>state: absent</code>).</p></div>
 
 <h3>How companies do it</h3>
 <div class="lz-stack">
@@ -2380,8 +2378,7 @@ ansible-playbook -i inventory.yml site.yml -e app_port=3001 --diff</code></pre>
 </tbody></table>
 <p>Hai tuỳ chọn hữu ích khi gỡ lỗi: <code>--step</code> hỏi xác nhận trước mỗi task, <code>--start-at-task "Render the nginx site"</code> bắt đầu từ một task.</p>
 
-<h3>Cấu hình nằm ngoài ảnh Docker: bài học của chính web này</h3>
-<p>Script <code>deploy-nha.sh</code> của cuongthai.com đã từng <em>chưa bao giờ deploy thay đổi nginx</em>: tệp cấu hình được bind-mount (gắn thẳng từ đĩa máy vào container) nên nằm ngoài ảnh. Playbook chữa đúng loại lỗi này: tệp nginx là một task, đổi thì handler chạy. Nhưng còn một bẫy nữa, cũng đã gặp: ghi <code>nginx.conf</code> bằng <code>mv</code> làm đổi <strong>inode</strong> (số định danh thật của tệp trên đĩa). Script sau chạy thật, dùng một liên kết cứng (tên thứ hai của cùng inode) để đóng vai "người đang giữ tệp cũ". Chạy <code>node inode.mjs</code>:</p>
+<h3>Cấu hình nằm ngoài ảnh Docker: cách kiểm tra hiệu lực</h3>
 <pre><code class="language-javascript">// inode.mjs — ghi đè tại chỗ, so với ghi tệp mới rồi đổi tên đè lên
 import fs from 'node:fs';
 import os from 'node:os';
@@ -2410,7 +2407,6 @@ try {
 write in place         path=v2  reader=v2  same inode: true
 new file + rename      path=v3  reader=v2  same inode: false</div>
 <p>Ghi đè tại chỗ thì người đọc thấy bản mới. Ghi tệp mới rồi đổi tên đè lên thì đường dẫn trỏ inode mới, người đang giữ inode cũ vẫn đọc bản cũ. Bind-mount <em>một tệp đơn</em> vào container cũng bám theo inode. Theo tài liệu, <code>copy</code> và <code>template</code> mặc định ghi bằng thao tác nguyên tử (không để ai thấy tệp ghi dở), và tài liệu nêu tệp được Docker mount là trường hợp cần để ý. Thay tệp nguyên tử thường là tạo tệp mới rồi đổi tên, nên reload bên trong container có thể nạp lại đúng bản cũ. Cách gọn nhất: mount cả <em>thư mục</em> cấu hình thay vì một tệp, hoặc để handler tạo lại container. (Liên kết cứng chỉ minh hoạ inode, không phải bind-mount thật.)</p>
-<div class="note-ct"><p><strong>Với cuongthai.com hôm nay:</strong> một VPS, Docker Compose, deploy bằng script chạy tay. Ứng dụng vẫn nên đi theo ảnh Docker; không cần Ansible để tráo container. Playbook đáng dùng cho phần <em>nằm ngoài ảnh</em>: gói trên máy, người dùng, cấu hình nginx và SSH, thư mục, lịch dọn đĩa. Nó bắt đầu đáng giá rõ khi bạn phải dựng lại máy, có máy thứ hai, hoặc có người khác cùng vận hành. Nếu máy chỉ có một tệp cấu hình bạn sửa mỗi năm một lần, một script ngắn cộng ghi chép vẫn đủ. Và playbook không tự biết thứ bạn <em>không khai</em>: xoá một task không xoá thứ nó đã tạo (muốn gỡ thì khai <code>state: absent</code>).</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <div class="lz-stack">
@@ -3232,14 +3228,14 @@ ansible web -i inventory.yml -b -m ansible.builtin.command -a "ls -l /opt/labflo
 </tbody></table>
 <p><strong>What if the job really must happen every time?</strong> Taking a backup or calling an API to send a notice is an <em>action</em>, not a state. Do not force it. Move it to its own clearly named playbook, or add a condition so it runs only on request; and let it report <code>changed</code> truthfully. Also be careful with <code>state: latest</code> in <code>apt</code>: quiet on a rerun today, but when the repository gets a new version next week the same playbook upgrades the server.</p>
 
-<h3>For cuongthai.com: check-before-act applies outside Ansible too</h3>
-<p>On 19–20/08/2026, several work sessions released this site's desktop app at the same time: 11 version bumps in 4.5 hours, some versions bumped and never published, one version built twice onto the same release. GitHub Actions <code>concurrency:</code> only queues runs; it does not block duplicate work. The fix has the spirit of this lesson: one release script that <em>checks before acting</em> (no build running, version never published), checks the file list <em>after building</em>, and a second guard inside the workflow that refuses to build over a published release.</p>
+<h3>Checking before acting</h3>
+<p>Suppose two students publish the same release. The second upload can overwrite the first. Reserve the version before building and verify the published files afterwards.</p>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">Before</span><span class="lz-v">"Has this been done, or is it being done?" — the counterpart of <code>creates</code>.</span></div>
 <div class="lz-layer"><span class="lz-k">Act</span><span class="lz-v">A single path to perform it.</span></div>
 <div class="lz-layer"><span class="lz-k">After</span><span class="lz-v">"Is the result complete and right?" — the part <code>creates</code> does not do for you.</span></div>
 </div>
-<div class="note-ct"><p><strong>When you do not need this yet:</strong> this site has one VPS, Docker Compose and a hand-run deploy script; that part does not need Ansible just to "be idempotent". For a one-off job done by hand, a shell command is enough. It pays off when the work will be repeated: rebuilding after an incident, a second server, a second operator, or a scheduled run. And remember the limits: idempotency does not remove things you deleted from the playbook, nor does it stop two people running it at once.</p></div>
+<div class="note-ct"><p><strong>When you do not need this yet:</strong> a small team can handle a one-off change on one host with a script. For a one-off job done by hand, a shell command is enough. It pays off when the work will be repeated: rebuilding after an incident, a second server, a second operator, or a scheduled run. And remember the limits: idempotency does not remove things you deleted from the playbook, nor does it stop two people running it at once.</p></div>
 
 <h3>How teams do it at work</h3>
 <p>In your first week on an outsourcing project, a task often given to an intern is "this playbook is yellow on every run, please clean it up". Work in this order:</p>
@@ -4068,14 +4064,14 @@ ansible web -i inventory.yml -b -m ansible.builtin.command -a "ls -l /opt/labflo
 </tbody></table>
 <p><strong>Nếu việc đó vốn phải làm mỗi lần thì sao?</strong> Chụp bản sao lưu, gọi API gửi thông báo: đó là <em>hành động</em>, không phải trạng thái. Đừng ép. Tách nó sang playbook riêng, đặt tên rõ, hoặc gắn điều kiện để chỉ chạy khi được yêu cầu; và để nó báo <code>changed</code> đúng sự thật. Cũng cẩn thận với <code>state: latest</code> của <code>apt</code>: hôm nay chạy lại yên, tuần sau kho có bản mới thì cùng playbook đó nâng cấp máy.</p>
 
-<h3>Với cuongthai.com: kiểm trước khi làm cũng áp dụng ngoài Ansible</h3>
-<p>Ngày 19–20/08/2026, nhiều phiên làm việc cùng bấm phát hành app desktop của web này: 11 lần tăng số phiên bản trong 4,5 giờ, có phiên bản tăng rồi không bao giờ được phát hành, có phiên bản bị dựng hai lượt chồng lên cùng một bản phát hành. <code>concurrency:</code> của GitHub Actions chỉ xếp hàng chứ không chặn việc trùng. Cách sửa mang đúng tinh thần bài này: một script phát hành duy nhất <em>kiểm trước khi làm</em> (không có lượt dựng nào đang chạy, số phiên bản chưa từng công bố), kiểm lại danh sách tệp <em>sau khi dựng</em>, và một chốt thứ hai trong workflow chặn dựng đè bản đã công bố.</p>
+<h3>Kiểm tra trước khi làm</h3>
+<p>Giả sử hai sinh viên cùng phát hành một phiên bản. Lượt tải sau có thể ghi đè lượt đầu. Hãy giữ chỗ cho phiên bản trước khi dựng và kiểm tra tệp đã công bố sau đó.</p>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">Trước</span><span class="lz-v">"Việc này đã làm rồi hay đang làm chưa?" — tương đương <code>creates</code>.</span></div>
 <div class="lz-layer"><span class="lz-k">Làm</span><span class="lz-v">Một đường duy nhất để thực hiện.</span></div>
 <div class="lz-layer"><span class="lz-k">Sau</span><span class="lz-v">"Kết quả có đủ và đúng không?" — thứ <code>creates</code> không làm hộ bạn.</span></div>
 </div>
-<div class="note-ct"><p><strong>Khi nào chưa cần:</strong> web này có một VPS, Docker Compose và script deploy chạy tay; phần đó không cần Ansible chỉ để "cho idempotent". Với một việc làm một lần bằng tay, một lệnh shell là đủ. Đáng đầu tư khi việc sẽ chạy lại nhiều lần: dựng lại máy sau sự cố, máy thứ hai, người thứ hai cùng vận hành, hoặc chạy theo lịch. Và nhớ giới hạn: idempotent không tự gỡ thứ bạn đã xoá khỏi playbook, cũng không chặn hai người chạy cùng lúc.</p></div>
+<div class="note-ct"><p><strong>Khi nào chưa cần:</strong> với một tác vụ đơn giản trên một máy chủ; phần đó không cần Ansible chỉ để "cho idempotent". Với một việc làm một lần bằng tay, một lệnh shell là đủ. Đáng đầu tư khi việc sẽ chạy lại nhiều lần: dựng lại máy sau sự cố, máy thứ hai, người thứ hai cùng vận hành, hoặc chạy theo lịch. Và nhớ giới hạn: idempotent không tự gỡ thứ bạn đã xoá khỏi playbook, cũng không chặn hai người chạy cùng lúc.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <p>Tuần đầu ở dự án outsourcing, một việc hay được giao cho intern là "playbook này lần nào chạy cũng vàng, dọn giúp". Làm theo thứ tự:</p>
@@ -4840,14 +4836,13 @@ ansible-playbook -i inventory/hosts.yml site-fixed.yml</code></pre>
 
 <h3>How teams do it</h3>
 <ul>
-<li>One inventory folder per environment (<code>inventories/dev</code>, <code>inventories/prod</code>), each with its own <code>group_vars</code>. Prod values then never act as defaults for a test machine. cuongthai.com hit a mistake of the same family on 10 October 2026: tests on a personal machine used the real R2 keys and test junk landed in the production bucket.</li>
+<li>One inventory folder per environment (<code>inventories/dev</code>, <code>inventories/prod</code>), each with its own <code>group_vars</code>. Prod values then never act as defaults for a test machine.</li>
 <li>"One home per variable": pick a tier for each variable, and let PR review catch redefinitions elsewhere.</li>
 <li>Prefix names (<code>nginx_worker_connections</code>) so two parts cannot collide.</li>
 <li>A PR that changes a template comes with <code>--check --diff</code> output from a test machine.</li>
 <li><code>-e</code> only for per-run values (the version to deploy), never as a "temporary fix" of configuration.</li>
 </ul>
-<p>An intern's first week often brings exactly one task: "I changed the value in <code>group_vars</code> and the server did not change". Method: <code>grep -rn "var_name" .</code> across the repo, compare with the 22 levels, print the value with <code>debug</code> on that host. It echoes a lesson from the cuongthai.com server with sshd configuration files: "written" is not "in effect" (there the rule is reversed, the value read <em>first</em> wins — every tool has its own rule, so look it up).</p>
-<div class="note-ct"><p><strong>For cuongthai.com (one VPS, Compose, a script):</strong> with one machine and one <code>nginx.conf</code>, copying the file from the repo with <code>copy</code> is enough and easier to read. A template pays off when two or more machines or environments differ in a few lines, or when the upstream list follows the number of machines. What is worth doing even for one VPS is the principle: configuration lives in Git and travels with the deploy, because the incident "deploy-nha.sh never deployed nginx changes" came from a file outside the image that nothing copied.</p></div>
+<p>When a value seems unchanged, inspect the inventory and the order in which the tool reads its settings.</p>
 
 <h3>Interviewers will ask</h3>
 <p><strong>Intern/Fresher: "How do group_vars and host_vars differ, and what if both set a variable?"</strong><br>
@@ -5572,14 +5567,13 @@ ansible-playbook -i inventory/hosts.yml site-fixed.yml</code></pre>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
-<li>Mỗi môi trường một thư mục inventory riêng (<code>inventories/dev</code>, <code>inventories/prod</code>), mỗi thư mục có <code>group_vars</code> của nó. Nhờ vậy giá trị prod không bao giờ làm mặc định cho máy thử. cuongthai.com từng dính một lỗi cùng họ ngày 10/10/2026: test ở máy cá nhân dùng khoá R2 thật, rác test nằm trên bucket production.</li>
+<li>Mỗi môi trường một thư mục inventory riêng (<code>inventories/dev</code>, <code>inventories/prod</code>), mỗi thư mục có <code>group_vars</code> của nó. Nhờ vậy giá trị prod không bao giờ làm mặc định cho máy thử.</li>
 <li>Quy ước "mỗi biến một nhà": chọn một tầng cho mỗi biến, review PR bắt việc khai lại ở tầng khác.</li>
 <li>Đặt tiền tố tên (<code>nginx_worker_connections</code>) để hai phần không đụng tên nhau.</li>
 <li>PR sửa template kèm output <code>--check --diff</code> trên máy thử.</li>
 <li><code>-e</code> chỉ cho giá trị theo lượt chạy (phiên bản cần deploy), không dùng để "chữa tạm" cấu hình.</li>
 </ul>
-<p>Intern tuần đầu hay gặp đúng một việc: "sửa giá trị trong <code>group_vars</code> rồi mà server không đổi". Cách làm: <code>grep -rn "ten_bien" .</code> trên cả repo, đối chiếu bảng 22 bậc, in giá trị bằng <code>debug</code> trên đúng máy. Giống bài học ở máy chủ cuongthai.com với tệp cấu hình sshd: "đã ghi" không bằng "có hiệu lực" (ở đó luật lại ngược, giá trị đọc <em>trước</em> thắng — mỗi công cụ một luật, phải tra).</p>
-<div class="note-ct"><p><strong>Với cuongthai.com (một VPS, Compose, script):</strong> chỉ có một máy và một <code>nginx.conf</code> thì chép nguyên tệp từ repo bằng <code>copy</code> là đủ và dễ đọc hơn. Template đáng dùng khi có từ hai máy hoặc hai môi trường khác nhau ở vài dòng, hoặc khi danh sách upstream đổi theo số máy. Cái đáng làm ngay cả với một VPS là nguyên tắc: cấu hình nằm trong Git và đi cùng lượt deploy, vì sự cố "deploy-nha.sh chưa bao giờ deploy thay đổi nginx" đến từ tệp nằm ngoài ảnh mà không ai chép.</p></div>
+<p>Khi giá trị không đổi, xem inventory và thứ tự công cụ đọc các thiết lập.</p>
 
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>Intern/Fresher: "group_vars và host_vars khác gì nhau, trùng biến thì sao?"</strong><br>
@@ -5960,7 +5954,7 @@ Let the admin account use sudo (lab choice, no password)	TAGS: [users]</div>
 <li>Files matched by an <code>Include</code> pattern are processed in <strong>lexical order</strong> of their names.</li>
 </ol>
 <p>Picture grabbing a seat in a queue. Whoever sits down first keeps the seat; whatever later arrivals say changes nothing.</p>
-<p>cuongthai.com hit exactly this: a drop-in named <code>70-…</code> lost to <code>50-cloud-init</code>. The file was written and its content was right, yet it had no effect. The experiment below runs a real <code>sshd -T</code> on the authoring machine with a temporary main file that has <code>Include</code> at the top (<code>-T</code>: check the config, then print the effective values):</p>
+<p>Suppose an SSH setting still shows its old value after a reload. Inspect the order of the drop-ins and check the effective value with <code>sshd -T</code>.</p>
 <div class="out"># A: our file is 70-
 files: 50-cloud-init.conf  70-hardening.conf
 PasswordAuthentication yes
@@ -6352,9 +6346,6 @@ sudo unattended-upgrade -v --dry-run</code></pre>
 <p>A machine with a public IP usually soon shows login attempts for <code>root</code>, <code>admin</code> and <code>test</code> from automated scanners in its logs. Reading those logs is taught in <a href="/courses/log-tu-a-den-z/learn?lessonSlug=log-8-3-auth-log">Logs 8.3 — auth.log</a>. With passwords off, guessing passwords over SSH stops working; what an attacker needs now is your <em>private key</em>, so give it a passphrase and never put it in Git.</p>
 <p>Hardening the config does not help when the software itself is poisoned. In March 2024 a backdoor was found in released versions of the xz/liblzma library, targeting sshd (CVE-2024-3094); the first clue was SSH logins using unusual CPU time. Lesson: automatic updates are necessary but not sufficient; you also have to follow security notices, know which version your machine runs, and take "strangely slow" seriously. Blocking guessers with fail2ban is covered in <a href="/courses/linux-bash/learn?lessonSlug=lnx-14-4-bao-mat-sau">Linux &amp; Bash 14.4</a>.</p>
 
-<h3>For cuongthai.com: where doing it by hand slipped</h3>
-<div class="note-ct"><p>cuongthai.com is one VPS running Docker Compose, deployed by a script. SSH settings are the kind of job you do once and forget, and that is exactly the kind that slipped: the <code>70-…</code> drop-in had no effect. A playbook prevents two things: the correct file name lives in code; and the <code>sshd -T -C</code> + assert step turns the run <em>red</em> if the effective password, keyboard-interactive, root or <code>AllowUsers</code> settings differ from what you meant, <em>judged only for <code>ansible_user</code> connecting from 127.0.0.1</em>. It does <em>not</em> catch: a <code>Match</code> block for another user or address, keywords it does not compare, someone editing by hand afterwards with nobody rerunning it, Docker ports bypassing ufw, or a leaked private key.</p><p>For one machine, careful notes plus <code>check-ssh.sh</code> still work. The playbook pays off when you must rebuild the machine (changing provider, the disaster drill in chapter 12), have two or more machines, or share the work with a second person.</p></div>
-
 <h3>How companies do it</h3>
 <ul>
 <li>Hardening lives in a shared role (lesson <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-8-1-role">8.1</a>), versioned, changed through reviewed pull requests.</li>
@@ -6740,7 +6731,7 @@ Let the admin account use sudo (lab choice, no password)	TAGS: [users]</div>
 <li>Các tệp khớp mẫu của <code>Include</code> được xử lý theo <strong>thứ tự từ điển</strong> của tên.</li>
 </ol>
 <p>Liên tưởng: xếp hàng xí chỗ. Ai ngồi vào ghế trước thì giữ ghế, người đến sau nói gì cũng không đổi.</p>
-<p>cuongthai.com đã gặp đúng chuyện này: một drop-in tên <code>70-…</code> thua tệp <code>50-cloud-init</code>. Tệp đã ghi, nội dung đúng, nhưng không có hiệu lực. Thí nghiệm sau chạy <code>sshd -T</code> thật trên máy soạn, với một tệp chính tạm có <code>Include</code> ở đầu (<code>-T</code>: kiểm cấu hình rồi in giá trị hiệu lực):</p>
+<p>Giả sử tuỳ chọn SSH vẫn giữ giá trị cũ sau khi nạp lại. Kiểm tra thứ tự đọc các tệp bổ sung và đối chiếu giá trị hiệu lực bằng <code>sshd -T</code>.</p>
 <div class="out"># A: our file is 70-
 files: 50-cloud-init.conf  70-hardening.conf
 PasswordAuthentication yes
@@ -7131,9 +7122,6 @@ sudo unattended-upgrade -v --dry-run</code></pre>
 <h3>Góc kẻ xấu: cửa SSH bị gõ liên tục</h3>
 <p>Máy có IP công khai thường nhanh chóng thấy trong log những lần đăng nhập thử với tên <code>root</code>, <code>admin</code>, <code>test</code> từ các chương trình quét tự động. Cách đọc log đó học ở <a href="/courses/log-tu-a-den-z/learn?lessonSlug=log-8-3-auth-log">Log 8.3 — auth.log</a>. Tắt mật khẩu làm việc dò mật khẩu qua SSH hết tác dụng; thứ kẻ xấu cần lúc này là <em>khoá riêng</em> của bạn, nên khoá phải có passphrase và không bao giờ vào Git.</p>
 <p>Siết cấu hình không cứu được khi chính phần mềm bị cài độc. Tháng 3/2024, một cửa hậu được phát hiện trong bản phát hành của thư viện xz/liblzma, nhắm vào sshd (CVE-2024-3094); manh mối ban đầu là đăng nhập SSH tốn CPU bất thường. Bài học: tự cập nhật là cần nhưng không đủ; còn phải theo dõi thông báo bảo mật, biết máy mình đang chạy bản nào, và chú ý cả những dấu hiệu "chậm lạ". Phần chống dò bằng fail2ban đã có ở <a href="/courses/linux-bash/learn?lessonSlug=lnx-14-4-bao-mat-sau">Linux &amp; Bash 14.4</a>.</p>
-
-<h3>Với cuongthai.com: làm tay đã từng trượt ở đâu</h3>
-<div class="note-ct"><p>cuongthai.com là một VPS chạy Docker Compose, deploy bằng script. Thiết lập SSH là loại việc làm một lần rồi quên, và chính loại đó đã trượt: drop-in <code>70-…</code> không có hiệu lực. Playbook chặn được hai thứ: tên tệp đúng nằm trong code; và bước <code>sshd -T -C</code> + assert làm lượt chạy <em>đỏ</em> nếu mật khẩu, keyboard-interactive, root hoặc danh sách <code>AllowUsers</code> hiệu lực khác ý bạn, <em>xét cho riêng <code>ansible_user</code> nối từ 127.0.0.1</em>. Nó <em>không</em> bắt được: khối <code>Match</code> cho người dùng hay địa chỉ khác, từ khoá không được so, người sửa tay sau đó mà không ai chạy lại playbook, cổng Docker đi vòng qua ufw, hay khoá riêng bị lộ.</p><p>Một máy thì một tệp ghi chú cẩn thận cộng <code>check-ssh.sh</code> vẫn dùng được. Playbook đáng viết khi bạn cần dựng lại máy (đổi nhà cung cấp, diễn tập thảm hoạ ở chương 12), có từ hai máy, hoặc có người thứ hai cùng quản.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -7817,7 +7805,7 @@ exit=1
 passwordauthentication yes
 permitrootlogin no
 exit=0</div>
-<p>Look closely: C4 and C7 stay green, the file is written, the handler runs, <code>validate</code> passes. Only the <code>assert</code> (and C6) catches it: <code>sshd -T</code> still says <code>passwordauthentication yes</code>. "Written" is not "in force". Real Ubuntu 24.04 gives exactly this result: the section “The real run” below runs the <code>70-</code> case with real Ansible, the assert goes red and <code>sshd -T</code> still says <code>yes</code>. This really happened on the VPS of this very website (see "With cuongthai.com" below), so the assert at the end is not decoration.</p>
+<p>Look closely: C4 and C7 stay green, the file is written, the handler runs, <code>validate</code> passes. Only the <code>assert</code> (and C6) catches it: <code>sshd -T</code> still says <code>passwordauthentication yes</code>. "Written" is not "in force". Real Ubuntu 24.04 gives exactly this result: the section “The real run” below runs the <code>70-</code> case with real Ansible, the assert goes red and <code>sshd -T</code> still says <code>yes</code>.</p>
 <p><strong>What this assert proves, and what it does not.</strong> <code>sshd -T</code> prints the configuration <em>read from the files on disk</em> (Include files too), merged by the "first value wins" rule; it does not ask the running sshd process. So the assert proves two things: the file order is right (<code>01-</code> comes before <code>50-cloud-init</code>) and the merged value is <code>no</code>. Whether the running sshd has loaded the new configuration is a different question: the <code>Reload ssh</code> handler takes care of it, and the final proof is the password login being refused. Because <code>sshd -T</code> does not depend on the process, putting the assert before or after <code>flush_handlers</code> gives the same result; the lab puts it after only to read in a natural order: change the file, reload, then check.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — without <code>notify</code>, everything stays "green".</strong> Delete <code>notify: Reload nginx</code> from the task that installs the site, then change the port in <code>host_vars</code> from 4000 to 5000 and run again on the old fake host (<code>--keep</code>):</p></div>
 <div class="out"># the nginx task loses its notify, then the port changes
@@ -8161,11 +8149,10 @@ iac-web                    : ok=1    changed=0    unreachable=0    failed=1    s
 <li><em>Common mistake:</em> treating <code>--check</code> as sufficient evidence, or running straight against the whole inventory.</li>
 </ul>
 
-<h3>With cuongthai.com: when it is worth it</h3>
-<p>Today cuongthai.com runs on one VPS that was built by hand plus scripts. What this lab's playbook does (SSH, ufw, nginx) is part of that "hand-built infrastructure". Two real incidents of this site are exactly two of the traps above:</p>
+<h3>What a role can verify</h3>
 <ul>
 <li>An sshd drop-in named <code>70-</code> lost to <code>50-cloud-init</code>: the file was written but not in force. The "70-" trap above is a simulation of this, and an <code>assert</code> on <code>sshd -T</code> is what should have caught it.</li>
-<li>The script <code>deploy-nha.sh</code> "has never deployed a change to nginx", because the nginx configuration is a bind mount (a folder from the server attached into the container) that lives outside the Docker image. It is in the same family as the missing-<code>notify</code> trap: the change is in the repo while the running host keeps the old configuration. Lesson <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-7-2-playbook">7.2</a> already went deeper into this.</li>
+<p>A role that changes a mounted configuration file should check the value the service actually reads. See <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-7-2-playbook">7.2</a></p>
 </ul>
 <p>When is one VPS plus a script still enough? When one person touches the host, the host rarely has to be rebuilt, and you can remember everything you changed by hand. When is a playbook worth it? When you need a second host (staging, or rebuilding after an incident), when a second person starts touching the VPS, or when you have once had to guess "what did I change on this host last time". The cost: writing and keeping the playbook true to reality, plus a test host to check the second run.</p>
 
@@ -9257,7 +9244,7 @@ exit=1
 passwordauthentication yes
 permitrootlogin no
 exit=0</div>
-<p>Nhìn kỹ: C4 và C7 vẫn xanh, tệp được ghi, handler chạy, <code>validate</code> qua. Chỉ có <code>assert</code> (và C6) bắt được: <code>sshd -T</code> vẫn báo <code>passwordauthentication yes</code>. "Đã ghi" khác "có hiệu lực". Ubuntu 24.04 thật cho đúng kết quả này: mục «Bản chạy thật» bên dưới chạy ca <code>70-</code> bằng Ansible thật, assert đỏ và <code>sshd -T</code> vẫn <code>yes</code>. Đây là chuyện đã xảy ra thật trên VPS của chính web này (xem mục "Với cuongthai.com" bên dưới), nên assert ở cuối không phải là trang trí.</p>
+<p>Chỉ phép kiểm giá trị hiệu lực mới phát hiện được thiết lập cũ vẫn đang được áp dụng.</p>
 <p><strong>Assert này chứng minh gì, và chưa chứng minh gì.</strong> <code>sshd -T</code> in cấu hình <em>đọc từ các tệp trên đĩa</em> (kể cả tệp Include), đã gộp theo luật "giá trị đầu tiên thắng"; nó không hỏi tiến trình sshd đang chạy. Nên assert chứng minh hai điều: thứ tự tệp đúng (<code>01-</code> đứng trước <code>50-cloud-init</code>) và giá trị gộp là <code>no</code>. Tiến trình sshd đã nạp cấu hình mới hay chưa là chuyện khác: handler <code>Reload ssh</code> lo việc đó, và bằng chứng cuối cùng là phép thử đăng nhập bằng mật khẩu bị từ chối. Vì <code>sshd -T</code> không phụ thuộc tiến trình, đặt assert trước hay sau <code>flush_handlers</code> đều ra cùng kết quả; lab đặt nó sau chỉ để thứ tự đọc thuận: đổi tệp, nạp lại, rồi kiểm.</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — thiếu <code>notify</code> thì mọi thứ vẫn "xanh".</strong> Xoá <code>notify: Reload nginx</code> khỏi task cài site, rồi đổi cổng trong <code>host_vars</code> từ 4000 sang 5000 và chạy lại trên máy giả cũ (<code>--keep</code>):</p></div>
 <div class="out"># the nginx task loses its notify, then the port changes
@@ -9601,11 +9588,10 @@ iac-web                    : ok=1    changed=0    unreachable=0    failed=1    s
 <li><em>Lỗi hay gặp:</em> coi <code>--check</code> là bằng chứng đủ, hoặc chạy thẳng lên toàn bộ inventory.</li>
 </ul>
 
-<h3>Với cuongthai.com: khi nào đáng làm</h3>
-<p>Hiện tại cuongthai.com chạy trên một VPS và được dựng bằng tay cộng script. Những thứ playbook của lab này làm (SSH, ufw, nginx) nằm trong "hạ tầng dựng tay" đó. Hai sự cố thật của web này chính là hai bẫy ở trên:</p>
+<h3>Những gì role kiểm tra được</h3>
 <ul>
 <li>Drop-in sshd tên <code>70-</code> bị <code>50-cloud-init</code> thắng: tệp đã ghi nhưng không có hiệu lực. Bẫy "70-" ở trên là bản mô phỏng của chuyện này, và <code>assert</code> với <code>sshd -T</code> là thứ lẽ ra bắt được nó.</li>
-<li>Script <code>deploy-nha.sh</code> "chưa bao giờ deploy thay đổi nginx", vì cấu hình nginx là thứ bind-mount (gắn thư mục từ máy chủ vào container) nằm ngoài ảnh Docker. Cùng họ với bẫy thiếu <code>notify</code>: thay đổi đã nằm trong repo mà máy đang chạy vẫn giữ cấu hình cũ. Bài <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-7-2-playbook">7.2</a> đã đi sâu phần này.</li>
+<p>Role sửa tệp cấu hình được gắn vào container cần kiểm tra giá trị dịch vụ thực sự đọc. Xem <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-7-2-playbook">7.2</a></p>
 </ul>
 <p>Khi nào một VPS cộng script vẫn đủ? Khi chỉ một người chạm vào máy, máy ít khi phải dựng lại, và bạn nhớ được mọi thứ đã sửa tay. Khi nào đáng chuyển sang playbook? Khi bạn cần máy thứ hai (staging, hoặc dựng lại sau sự cố), khi người thứ hai bắt đầu chạm vào VPS, hoặc khi bạn đã một lần phải đoán "lần trước mình sửa gì trên máy này". Cái giá: viết và giữ playbook đúng theo thực tế, kèm một máy thử để kiểm lần chạy hai.</p>
 
@@ -10162,7 +10148,7 @@ exit=0</div>
 <div class="lz-layer"><span class="lz-k">A real test sees the result</span><span class="lz-v">A new login where the password is refused, curl against the real port, a check made after the reload. Only this level proves the behaviour.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "All green, changed=0, so it is in effect".</strong> Green and changed=0 compare what the tasks looked at. A reload that was lost (question 2), a drop-in that loses to an earlier file (question 7), or a variable that a higher level overrode (question 5) all leave a clean recap and a wrong machine. Even a clean sshd -T or nginx -T is only the file level: they read the disk, not the process. After every change, name the level you proved: file, process or behaviour.</p></div>
-<div class="callout warn"><p><strong>On a real project.</strong> In your first intern week on machines someone else configured, start with read-only checks: ansible-inventory, --check on a built machine, sshd -T. Tell your mentor what looks strange before you run anything that writes. Typical interview questions: "what does idempotent mean, and how do you test it" and "the playbook is green but the setting is not applied: where do you look". For cuongthai.com (one VPS, Docker Compose, a deploy script run by hand), these habits are already needed: a drop-in numbered 70- lost to 50-cloud-init, and deploy-nha.sh never deployed an nginx change. Ansible starts to pay off when you must rebuild a second machine the same way, or when someone else will run the playbook after you.</p><p><strong>A real incident pattern.</strong> Many Ubuntu cloud images ship /etc/ssh/sshd_config.d/50-cloud-init.conf with PasswordAuthentication yes (the content depends on the provider and on cloud-init). A team writes a hardening drop-in called 60- or 99-, the playbook is green, review passes, and the server still accepts passwords for months until a scan finds it. How to prevent it: after the write, run validate, reload ssh, run sshd -T, and then try one password login from a new session that must be refused, in CI against a test container or right after the reload on the machine.</p></div>
+<div class="callout warn"><p><strong>On a real project.</strong> In your first intern week on machines someone else configured, start with read-only checks: ansible-inventory, --check on a built machine, sshd -T. Tell your mentor what looks strange before you run anything that writes. Typical interview questions: "what does idempotent mean, and how do you test it" and "the playbook is green but the setting is not applied: where do you look".</p><p><strong>A real incident pattern.</strong> Many Ubuntu cloud images ship /etc/ssh/sshd_config.d/50-cloud-init.conf with PasswordAuthentication yes (the content depends on the provider and on cloud-init). A team writes a hardening drop-in called 60- or 99-, the playbook is green, review passes, and the server still accepts passwords for months until a scan finds it. How to prevent it: after the write, run validate, reload ssh, run sshd -T, and then try one password login from a new session that must be refused, in CI against a test container or right after the reload on the machine.</p></div>
 <a class="link-card" href="https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_variables.html" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Ansible — using variables</span><span class="lc-sub">The full precedence list (22 levels) behind questions 5 and 6.</span></span>
@@ -10212,7 +10198,7 @@ exit=0</div>
 <div class="lz-layer"><span class="lz-k">Phép thử thật thấy kết quả</span><span class="lz-v">Một lần đăng nhập mới mà mật khẩu bị từ chối, curl vào cổng thật, một phép kiểm làm sau khi reload. Chỉ mức này mới chứng minh hành vi.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "Xanh hết, changed=0, nên đã có hiệu lực".</strong> Xanh và changed=0 chỉ so thứ mà các task đã nhìn. Lời gọi reload bị mất (câu 2), drop-in thua một tệp đứng trước (câu 7), hay biến bị bậc cao hơn đè (câu 5) đều để lại bản tổng kết sạch mà máy thì sai. Ngay cả sshd -T hay nginx -T sạch cũng chỉ là mức tệp: chúng đọc đĩa, không hỏi tiến trình. Sau mỗi thay đổi, hãy gọi tên mức bạn đã chứng minh: tệp, tiến trình hay hành vi.</p></div>
-<div class="callout warn"><p><strong>Ở dự án thật.</strong> Tuần đầu thực tập trên máy do người khác cấu hình, bắt đầu bằng các phép kiểm chỉ đọc: ansible-inventory, --check trên máy đã dựng xong, sshd -T. Thấy gì lạ thì báo người hướng dẫn trước khi chạy bất cứ thứ gì có ghi. Câu phỏng vấn hay gặp: "idempotent nghĩa là gì, kiểm bằng cách nào" và "playbook xanh mà thiết lập chưa áp dụng thì bạn tìm ở đâu". Với cuongthai.com (một VPS, Docker Compose, script deploy chạy tay), các thói quen này đã cần sẵn: một drop-in đặt số 70- thua 50-cloud-init, và deploy-nha.sh chưa bao giờ deploy thay đổi nginx. Ansible bắt đầu đáng giá khi bạn phải dựng máy thứ hai giống hệt, hoặc khi người khác sẽ chạy playbook sau bạn.</p><p><strong>Một kiểu sự cố có thật.</strong> Nhiều ảnh Ubuntu cloud có sẵn /etc/ssh/sshd_config.d/50-cloud-init.conf với PasswordAuthentication yes (nội dung tuỳ nhà cung cấp và cấu hình cloud-init). Một nhóm viết drop-in siết bảo mật đặt tên 60- hoặc 99-, playbook xanh, review qua, mà máy chủ vẫn nhận mật khẩu hàng tháng cho tới khi một lần quét phát hiện. Cách phòng: sau khi ghi thì validate, reload ssh, chạy sshd -T, rồi thử một lần đăng nhập mật khẩu từ phiên mới, và nó phải bị từ chối; làm trong CI trên một container thử, hoặc ngay sau reload trên máy.</p></div>
+<div class="callout warn"><p><strong>Ở dự án thật.</strong> Tuần đầu thực tập trên máy do người khác cấu hình, bắt đầu bằng các phép kiểm chỉ đọc: ansible-inventory, --check trên máy đã dựng xong, sshd -T. Thấy gì lạ thì báo người hướng dẫn trước khi chạy bất cứ thứ gì có ghi. Câu phỏng vấn hay gặp: "idempotent nghĩa là gì, kiểm bằng cách nào" và "playbook xanh mà thiết lập chưa áp dụng thì bạn tìm ở đâu".</p><p><strong>Một kiểu sự cố có thật.</strong> Nhiều ảnh Ubuntu cloud có sẵn /etc/ssh/sshd_config.d/50-cloud-init.conf với PasswordAuthentication yes (nội dung tuỳ nhà cung cấp và cấu hình cloud-init). Một nhóm viết drop-in siết bảo mật đặt tên 60- hoặc 99-, playbook xanh, review qua, mà máy chủ vẫn nhận mật khẩu hàng tháng cho tới khi một lần quét phát hiện. Cách phòng: sau khi ghi thì validate, reload ssh, chạy sshd -T, rồi thử một lần đăng nhập mật khẩu từ phiên mới, và nó phải bị từ chối; làm trong CI trên một container thử, hoặc ngay sau reload trên máy.</p></div>
 <a class="link-card" href="https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_variables.html" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Ansible — dùng biến</span><span class="lc-sub">Danh sách ưu tiên đầy đủ (22 bậc) đứng sau câu 5 và 6.</span></span>
@@ -10272,7 +10258,7 @@ exit=0</div>
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "lineinfile looks for a line matching the regexp: it replaces it when the text differs, adds it when none exists, and reports ok when the line is already right. So run 1 is changed, run 2 is ok, and the file has one line. changed_when: false only silences the report; the shell line still adds one more line every run. creates: skips the task because app.env exists, so the value stays 20. sed fixes the file, but a shell task cannot know whether it changed anything, so it reports changed every run. All five variants were run twice with real Ansible 2.21.7 (shell: changed both times and four lines; changed_when: false: ok but still four lines; creates: ok without running, value stays 20; sed: changed both times; lineinfile: changed, then ok, one line): chay/iac-7-7-quiz/04-duplicate.txt.|||lineinfile tìm dòng khớp regexp: khác chữ thì thay, chưa có thì thêm, đã đúng thì báo ok. Vậy lượt 1 là changed, lượt 2 là ok, và tệp chỉ có một dòng. changed_when: false chỉ làm báo cáo im đi; dòng shell vẫn thêm một dòng mới mỗi lượt. creates: bỏ qua task vì app.env đã tồn tại, nên giá trị vẫn là 20. sed sửa đúng tệp, nhưng task shell không biết mình có đổi gì không, nên lần nào cũng báo changed. Cả năm biến thể đều đã chạy hai lần bằng Ansible thật 2.21.7 (shell: cả hai lần changed và bốn dòng; changed_when: false: ok nhưng vẫn bốn dòng; creates: ok mà không chạy, giá trị vẫn 20; sed: cả hai lần changed; lineinfile: changed rồi ok, một dòng): chay/iac-7-7-quiz/04-duplicate.txt."
+            "explanation": "Lineinfile looks for a line matching the regexp: it replaces it when the text differs, adds it when none exists, and reports ok when the line is already right. So run 1 is changed, run 2 is ok, and the file has one line. changed_when: false only silences the report; the shell line still adds one more line every run. creates: skips the task because app.env exists, so the value stays 20. sed fixes the file, but a shell task cannot know whether it changed anything, so it reports changed every run. All five variants were run twice with real Ansible 2.21.7 (shell: changed both times and four lines; changed_when: false: ok but still four lines; creates: ok without running, value stays 20; sed: changed both times; lineinfile: changed, then ok, one line): chay/iac-7-7-quiz/04-duplicate.txt.|||Lineinfile tìm dòng khớp regexp: khác chữ thì thay, chưa có thì thêm, đã đúng thì báo ok. Vậy lượt 1 là changed, lượt 2 là ok, và tệp chỉ có một dòng. changed_when: false chỉ làm báo cáo im đi; dòng shell vẫn thêm một dòng mới mỗi lượt. creates: bỏ qua task vì app.env đã tồn tại, nên giá trị vẫn là 20. sed sửa đúng tệp, nhưng task shell không biết mình có đổi gì không, nên lần nào cũng báo changed. Cả năm biến thể đều đã chạy hai lần bằng Ansible thật 2.21.7 (shell: cả hai lần changed và bốn dòng; changed_when: false: ok nhưng vẫn bốn dòng; creates: ok mà không chạy, giá trị vẫn 20; sed: cả hai lần changed; lineinfile: changed rồi ok, một dòng): chay/iac-7-7-quiz/04-duplicate.txt."
           },
           {
             "question": "The same variable is set in three places. There is no -e on the command line.\n\ngroup_vars/web.yml:   nginx_worker_connections: 1024\nhost_vars/web2.yml:   nginx_worker_connections: 4096\nsite.yml (the play):  vars:\n                        nginx_worker_connections: 512\n\nWhich value does the template render on web2?|||Cùng một biến được đặt ở ba nơi. Trên dòng lệnh không có -e.\n\ngroup_vars/web.yml:   nginx_worker_connections: 1024\nhost_vars/web2.yml:   nginx_worker_connections: 4096\nsite.yml (the play):  vars:\n                        nginx_worker_connections: 512\n\nTemplate render giá trị nào trên web2?",
@@ -10320,7 +10306,7 @@ exit=0</div>
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "validate runs the command on a temporary copy of the rendered file before the destination is replaced. A non-zero exit fails the task and the old file stays. With no change there is no notify, and a failed host runs no handler anyway. Real run (Ansible 2.21.7, chay/iac-7-7-quiz/08-validate.txt): \"failed to validate\", exit_status 255, \"Bad configuration option: PermitRootLogn\"; the old file was byte-identical afterwards and the handler never ran. Ansible does not roll back or continue by itself, which is why the last option is wrong; the first two options describe a file that validate never lets onto the disk. Limit: validate only proves that this piece can be read. It cannot see that the drop-in loses to an earlier file (question 7: the 60- file passed validate and was written, and sshd -T still said yes). The effect of the whole config must be checked with sshd -T on the full configuration, then a reload and a new login.|||validate chạy lệnh trên một bản tạm của tệp đã render, trước khi thay tệp đích. Mã thoát khác 0 thì task lỗi và tệp cũ giữ nguyên. Không có thay đổi thì không có notify, và máy đã lỗi thì dù sao cũng không chạy handler. Chạy thật (Ansible 2.21.7, chay/iac-7-7-quiz/08-validate.txt): \"failed to validate\", exit_status 255, \"Bad configuration option: PermitRootLogn\"; sau đó tệp cũ giống hệt từng byte và handler không chạy. Ansible không tự lùi hay tự chạy tiếp, nên phương án cuối sai; hai phương án đầu tả một tệp mà validate không cho lên đĩa. Giới hạn: validate chỉ chứng minh mảnh này đọc được. Nó không thấy drop-in thua một tệp đứng trước (câu 7: tệp 60- qua validate, được ghi, mà sshd -T vẫn ra yes). Hiệu lực toàn bộ phải kiểm bằng sshd -T trên cấu hình đầy đủ, sau đó reload và thử đăng nhập mới."
+            "explanation": "Validate runs the command on a temporary copy of the rendered file before the destination is replaced. A non-zero exit fails the task and the old file stays. With no change there is no notify, and a failed host runs no handler anyway. Real run (Ansible 2.21.7, chay/iac-7-7-quiz/08-validate.txt): \"failed to validate\", exit_status 255, \"Bad configuration option: PermitRootLogn\"; the old file was byte-identical afterwards and the handler never ran. Ansible does not roll back or continue by itself, which is why the last option is wrong; the first two options describe a file that validate never lets onto the disk. Limit: validate only proves that this piece can be read. It cannot see that the drop-in loses to an earlier file (question 7: the 60- file passed validate and was written, and sshd -T still said yes). The effect of the whole config must be checked with sshd -T on the full configuration, then a reload and a new login.|||Validate chạy lệnh trên một bản tạm của tệp đã render, trước khi thay tệp đích. Mã thoát khác 0 thì task lỗi và tệp cũ giữ nguyên. Không có thay đổi thì không có notify, và máy đã lỗi thì dù sao cũng không chạy handler. Chạy thật (Ansible 2.21.7, chay/iac-7-7-quiz/08-validate.txt): \"failed to validate\", exit_status 255, \"Bad configuration option: PermitRootLogn\"; sau đó tệp cũ giống hệt từng byte và handler không chạy. Ansible không tự lùi hay tự chạy tiếp, nên phương án cuối sai; hai phương án đầu tả một tệp mà validate không cho lên đĩa. Giới hạn: validate chỉ chứng minh mảnh này đọc được. Nó không thấy drop-in thua một tệp đứng trước (câu 7: tệp 60- qua validate, được ghi, mà sshd -T vẫn ra yes). Hiệu lực toàn bộ phải kiểm bằng sshd -T trên cấu hình đầy đủ, sau đó reload và thử đăng nhập mới."
           }
         ]
       },

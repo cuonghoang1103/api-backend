@@ -552,7 +552,6 @@ and found no differences, so no changes are needed.
 $ terraform plan -detailed-exitcode
 exit code 0</div>
 <p>Why delete? The ID in the block belongs to <em>one</em> specific object. If the same code is used for another environment with an empty state, a leftover block imports that very object into a second register.</p>
-<p>A real story with the same way of thinking: on cuongthai.com on 18/08/2026 the backend image built green, pushed green, swapped green, then restarted forever and the API returned 502 for about seven minutes. "It finished without an error" is not proof. The same goes for <code>Import complete</code>: the proof is a following plan that says <code>No changes</code>.</p>
 <p>And the most important point: Terraform now <strong>owns</strong> these five objects, including the right to delete them. Remove the key <code>a_ssh</code> from the values file:</p>
 <div class="out">…
   # terraform_data.record["a_ssh"] will be destroyed
@@ -777,14 +776,11 @@ The way that goes through a pull request (Terraform 1.7+): a <code>removed</code
 <li><strong>300 objects at once?</strong> Split by layer and into small pull requests (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-5-4-cau-truc">lesson 5.4</a>). Import the low-risk kinds first.</li>
 </ul>
 
-<h3>What about cuongthai.com?</h3>
-<p>cuongthai.com goes Cloudflare (DNS + proxy) → nginx → Docker Compose on one VPS, with images and video on R2. These already exist, so the road into Terraform is import, not an apply from zero. With one operator and rare DNS changes, leaving them in the dashboard plus an inventory exported now and then (the <code>lay-trang.sh</code> script above) is enough. Importing pays off when a second person edits too, when you need a staging copy of the real setup, or when you must rebuild after an incident and cannot remember what you set. Import does not copy files in a bucket or nginx's contents: it manages only the resource "shell", and data still needs its own backups.</p>
-
 <h3>How it is done at work</h3>
 <ul>
 <li>Outsourcing projects often inherit infrastructure a client built by hand. The first task is an inventory and a written agreement: what to import, what to skip, who owns what.</li>
 <li>An import pull request only imports. Value changes come in a later one. The plan is attached, and reviewers check the summary and every ID.</li>
-<li>Back up state (<code>terraform state pull</code>) first, apply from CI with an approver, using the approved plan file. It is the same lesson as 23/09/2026 on cuongthai.com: pin exactly what was checked (there, the commit hash) rather than "whatever is current at run time".</li>
+<p>Pin the exact revision you reviewed before running the command.</p>
 <li>There is a freeze window: nobody edits the console by hand during the import.</li>
 <li>A first-week intern is often asked to build the ID inventory, write import blocks for a small group, and bring the plan to "0 change".</li>
 </ul>
@@ -1382,7 +1378,6 @@ and found no differences, so no changes are needed.
 $ terraform plan -detailed-exitcode
 exit code 0</div>
 <p>Vì sao nên xoá? ID trong khối đó là của <em>một</em> vật cụ thể. Nếu cùng bộ code được dùng cho môi trường khác có state rỗng, khối còn sót sẽ nhập đúng vật đó vào sổ thứ hai.</p>
-<p>Chuyện thật cùng kiểu suy nghĩ: trên cuongthai.com ngày 18/08/2026, ảnh backend build xanh, đẩy xanh, tráo xanh rồi khởi động lại vô tận, API chết 502 khoảng bảy phút. "Chạy xong không báo lỗi" không phải bằng chứng. Với import, <code>Import complete</code> cũng vậy: bằng chứng là lượt plan sau đó ra <code>No changes</code>.</p>
 <p>Còn điều quan trọng nhất: từ giờ Terraform <strong>sở hữu</strong> năm vật này, kể cả quyền xoá. Bỏ khoá <code>a_ssh</code> khỏi tệp giá trị:</p>
 <div class="out">…
   # terraform_data.record["a_ssh"] will be destroyed
@@ -1607,14 +1602,11 @@ Cách đi qua PR (Terraform 1.7+): khối <code>removed</code> với <code>lifec
 <li><strong>300 vật một lúc?</strong> Chia theo tầng và theo PR nhỏ (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-5-4-cau-truc">bài 5.4</a>). Nhập loại ít rủi ro trước.</li>
 </ul>
 
-<h3>Với cuongthai.com thì sao</h3>
-<p>cuongthai.com đi Cloudflare (DNS + proxy) → nginx → Docker Compose trên một VPS, ảnh và video trên R2. Những thứ này đã tồn tại, nên nếu đưa vào Terraform thì con đường là import, không phải apply từ số 0. Với một người vận hành và ít thay đổi DNS, để nguyên trên dashboard kèm một bản kiểm kê xuất định kỳ (script <code>lay-trang.sh</code> ở trên) là đủ. Đáng nhập khi: có người thứ hai cùng sửa, cần môi trường staging giống thật, hoặc phải dựng lại sau sự cố mà không nhớ đã đặt gì. Import không chép được tệp trong bucket hay nội dung nginx: nó chỉ quản "cái vỏ" tài nguyên, dữ liệu vẫn cần sao lưu riêng.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Dự án outsourcing hay nhận lại hạ tầng khách dựng tay. Việc đầu tiên là kiểm kê và thống nhất bằng văn bản: nhập gì, bỏ qua gì, ai chủ.</li>
 <li>Một PR nhập chỉ nhập. Muốn đổi giá trị thì PR sau. Bản plan đính kèm PR, người review xem dòng tổng và từng ID.</li>
-<li>Sao lưu state (<code>terraform state pull</code>) trước, apply từ CI có người duyệt, đúng tệp plan đã duyệt. Cùng bài học với ngày 23/09/2026 ở cuongthai.com: chốt đúng thứ đã kiểm (khi đó là mã commit), đừng lấy "bản hiện tại lúc chạy".</li>
+<p>Chốt đúng phiên bản đã duyệt trước khi chạy lệnh.</p>
 <li>Có "giờ đóng băng": trong lúc nhập không ai sửa tay trên console.</li>
 <li>Intern tuần đầu hay được giao: lập bảng kiểm kê ID, viết khối import cho một nhóm nhỏ, đưa plan về "0 change".</li>
 </ul>
@@ -2275,8 +2267,7 @@ terraform plan -detailed-exitcode</code></pre>
 <li>If you suspect a break-in: keep evidence, revoke the token, then repair. A hasty apply destroys the state of affairs you need to investigate.</li>
 </ul>
 
-<h3>What about cuongthai.com</h3>
-<p>cuongthai.com is one VPS, Docker Compose and a deploy script run by hand. It already has two lessons from the same family as drift. The deploy script never shipped nginx configuration changes to the server, because that file is bind-mounted into the container from outside and is not part of the image: the repo said one thing, the machine ran another. And an sshd configuration file named <code>70-…</code> lost to <code>50-cloud-init</code>: "written" does not mean "in effect".</p>
+<h3>Checking drift outside Terraform</h3>
 <p>Terraform cannot inspect file contents on the VPS if it does not manage them. The cheapest thing you can do today is compare a hash (a file's fingerprint) between repo and server. Later, Ansible with <code>--check --diff</code> does this for the whole machine (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-7-2-playbook">lesson 7.2</a>).</p>
 <pre><code class="language-bash">sha256sum nginx.conf                                  <span class="tok-comment"># in the repo (macOS: shasum -a 256)</span>
 ssh you@your-server sha256sum /path/to/nginx.conf     <span class="tok-comment"># on the server</span></code></pre>
@@ -2941,8 +2932,7 @@ terraform plan -detailed-exitcode</code></pre>
 <li>Nếu nghi bị xâm nhập: giữ bằng chứng, thu hồi token, rồi mới sửa. Apply vội làm mất trạng thái bạn cần điều tra.</li>
 </ul>
 
-<h3>Với cuongthai.com thì sao</h3>
-<p>cuongthai.com đang là một VPS, Docker Compose và script deploy chạy tay. Đã có hai bài học cùng họ với drift. Script deploy chưa bao giờ đẩy thay đổi cấu hình nginx lên máy, vì tệp đó được gắn từ ngoài vào container (bind-mount), không nằm trong ảnh: repo nói một đằng, máy chạy một nẻo. Và một tệp cấu hình sshd tên <code>70-…</code> đã thua tệp <code>50-cloud-init</code>: "đã ghi" không đồng nghĩa "có hiệu lực".</p>
+<h3>Kiểm tra sai lệch ngoài Terraform</h3>
 <p>Terraform không soi được nội dung tệp trên VPS nếu nó không quản. Việc rẻ nhất làm được ngay là so mã băm (dấu vân tay của tệp) giữa repo và máy. Về sau, Ansible với <code>--check --diff</code> làm việc này cho cả máy (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-7-2-playbook">bài 7.2</a>).</p>
 <pre><code class="language-bash">sha256sum nginx.conf                                  <span class="tok-comment"># trong repo (macOS: shasum -a 256)</span>
 ssh you@your-server sha256sum /path/to/nginx.conf     <span class="tok-comment"># trên máy chủ</span></code></pre>
@@ -3608,9 +3598,6 @@ jobs:
 <li><strong>You use Pulumi or CloudFormation?</strong> Same principles: pin, read notes, preview, one thing at a time.</li>
 </ul>
 
-<h3>What about cuongthai.com?</h3>
-<p>cuongthai.com runs one VPS + Docker Compose + a <code>deploy-nha.sh</code> script. On 18 August 2026 a backend image was built with the wrong Dockerfile: build green, push green, swap green, then the API returned 502 for about seven minutes. The lesson applies directly: a "green" step does not prove the thing works; you need a check close to reality (for Terraform, a plan on the real state). Upgrading Terraform is only a job once you have Terraform. For one person with a few rarely changing DNS records, pinning one release and upgrading every few months is enough; the CI gate is worth adding when a second person edits, or when one wrong plan could take down a domain that serves users.</p>
-
 <h3>How companies do it</h3>
 <ul>
 <li>Versions live in the repository (<code>required_version</code>, <code>.terraform-version</code>, lock file), not in memory.</li>
@@ -4265,9 +4252,6 @@ jobs:
 <li><strong>Cần vá gấp lúc đang nâng dở?</strong> Giữ nhánh nâng cấp riêng, nhánh chính vẫn ghim bản cũ. Chưa apply bản mới vào prod thì đường vá vẫn thông.</li>
 <li><strong>Dùng Pulumi hay CloudFormation?</strong> Cùng nguyên tắc: ghim, đọc ghi chú, xem trước, một thứ một lần.</li>
 </ul>
-
-<h3>Với cuongthai.com thì sao?</h3>
-<p>cuongthai.com chạy một VPS + Docker Compose + script <code>deploy-nha.sh</code>. Ngày 18/08/2026 một ảnh backend dựng bằng nhầm Dockerfile: build xanh, đẩy xanh, tráo xanh, rồi API trả 502 khoảng bảy phút. Bài học đó áp thẳng vào đây: một bước "xanh" không chứng minh thứ chạy được, phải có phép kiểm sát với thực tế (với Terraform là plan trên state thật). Còn công việc nâng cấp Terraform chỉ tồn tại khi đã có Terraform. Với một người, vài bản ghi DNS ít đổi, ghim một bản và mỗi vài tháng nâng một lượt là đủ; cổng CI đáng thêm khi có người thứ hai cùng sửa, hoặc khi một plan sai có thể làm sập tên miền đang phục vụ người dùng.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -4947,10 +4931,6 @@ terraform plan -detailed-exitcode    <span class="tok-comment"># 0 = no changes,
 <p><strong>2 (fresher). "Plan says No changes. Is the infrastructure surely the same as the code?"</strong><br>Model answer: only for objects in state and attributes the provider reads. Objects added outside are invisible; attributes under <code>ignore_changes</code> are not corrected even if they differ.<br>Follow-up: "How would you find unknown objects then?" Take inventory through the vendor API and compare with the IDs in state; read the audit log (record of who did what).<br>Common mistake: answering "yes, it is".</p>
 <p><strong>3 (1–2 years). "Someone edited things by hand during an incident last night. What do you do this morning?"</strong><br>Model answer: do not apply yet. See what differs and ask the person; bring correct fixes into code first, let apply revert wrong ones; treat unknown objects as a security question.<br>Follow-up: "Why not apply right away to get clean?" Because apply returns the emergency fix to the old value and the incident comes back.<br>Common mistake: assuming the code is always right.</p>
 <p><strong>4 (3+ years). "Your module renames a resource and many teams use it. How do you release it?"</strong><br>Model answer: ship <code>moved</code> blocks inside the module, bump the version according to how breaking it is, write upgrade notes, try it on one team's real state, gate deletions in CI.<br>Follow-up: "When is a <code>moved</code> block inside the module not enough?" When keys depend on each consumer's own data, they must write their own blocks; or when objects move to a different state.<br>Common mistake: "tell everyone to run <code>state mv</code> by hand".</p>
-
-<h3>For cuongthai.com: when is this worth doing</h3>
-<p>cuongthai.com runs on one VPS with Docker Compose, Cloudflare and R2, deployed by a script run by hand. On 02/07/2026 production was running an old, half-built image that did not mount the <code>/api/v1/gifs</code> route, so it returned 404; a smoke test (a quick check after deploy) that blocks on 404 was added afterwards. Same spirit as this lab: do not trust "I already did it", measure reality.</p>
-<p>A DNS zone that rarely changes and has one keeper can live on careful notes. Importing it into Terraform pays off when a second person edits it, when you need to rebuild an environment from zero, or when you cannot answer "who created this record and why". Terraform on DNS also cannot see configuration files inside the VPS; that is Ansible's job from chapter 7.</p>
 
 <h3>🚀 Extra challenges</h3>
 <ul>
@@ -5901,10 +5881,6 @@ terraform plan -detailed-exitcode    <span class="tok-comment"># 0 = không đ�
 <p><strong>3 (1–2 năm). "Đêm qua có người sửa tay lúc sự cố. Sáng nay bạn làm gì?"</strong><br>Trả lời mẫu: chưa apply. Xem lệch gì, hỏi người sửa; bản sửa đúng thì đưa vào code trước, sai thì để apply trả về; vật lạ coi như nghi vấn bảo mật.<br>Hỏi tiếp: "Vì sao không apply luôn cho sạch?" Vì apply trả cả bản sửa khẩn về giá trị cũ, sự cố tái diễn.<br>Lỗi hay gặp: coi code luôn đúng.</p>
 <p><strong>4 (3+ năm). "Module bạn đổi tên resource, nhiều đội đang dùng. Phát hành thế nào?"</strong><br>Trả lời mẫu: kèm khối <code>moved</code> trong module, tăng phiên bản theo mức phá vỡ, ghi hướng dẫn nâng cấp, thử trên state thật của một đội, cổng chặn xoá trong CI.<br>Hỏi tiếp: "Khi nào <code>moved</code> trong module không đủ?" Khi khoá phụ thuộc dữ liệu riêng của từng bên dùng, họ phải tự viết khối của mình; hoặc khi vật chuyển sang state khác.<br>Lỗi hay gặp: "bảo mọi người <code>state mv</code> tay".</p>
 
-<h3>Với cuongthai.com: khi nào đáng làm</h3>
-<p>cuongthai.com chạy một VPS, Docker Compose, Cloudflare và R2, deploy bằng một script chạy tay. Ngày 02/07/2026, production chạy một bản build cũ dựng dở, thiếu route <code>/api/v1/gifs</code> nên trả 404; sau đó có thêm smoke-test (kiểm nhanh sau deploy) chặn 404. Cùng một tinh thần với lab: đừng tin "mình đã làm rồi", hãy đo thực tế.</p>
-<p>Zone DNS ít đổi, một người quản thì ghi chép cẩn thận vẫn đủ. Đáng nhập vào Terraform khi có người thứ hai cùng sửa, khi cần dựng lại môi trường từ số 0, hoặc khi bạn không trả lời được "bản ghi này ai tạo, để làm gì". Terraform trên DNS cũng không thấy được tệp cấu hình bên trong VPS; phần đó là việc của Ansible từ chương 7.</p>
-
 <h3>🚀 Thử thách thêm</h3>
 <ul>
 <li><code>drift.mjs</code> đang khớp code với state bằng <code>name</code>. Zone thật có thể có hai bản ghi cùng tên. Sửa để vẫn đúng, rồi tự thêm bản ghi thứ hai để chứng minh.</li>
@@ -6293,7 +6269,7 @@ resource instance is still declared at main.tf:13,14.
 <div class="lz-layer"><span class="lz-k">apply</span><span class="lz-v">Changes real objects to match the code, including objects imported in the same run.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "No changes, so nobody touched anything".</strong> Drift detection only covers objects already in state, as far as the provider can read them. A record someone added by hand is in no state, so no plan mentions it. A failed check block can sit under a "No changes" line with exit code 0. And an import block aimed at an address already in state is skipped without a word. Before you say "clean", name what was actually compared.</p></div>
-<div class="callout warn"><p><strong>On a real project.</strong> In your first intern week on inherited infrastructure, run plan for reading only (if you are allowed), and tell your mentor about anything unexpected before any apply. Expect interview questions such as "how do you bring a hand-made DNS record into Terraform" and "you see drift: can you just apply?". For cuongthai.com (one VPS, Docker Compose, a deploy script run by hand), a DNS zone that one person rarely changes can live on careful notes; import and scheduled checks pay off when a second person edits, or when you cannot say who created a record and why.</p></div>
+<div class="callout warn"><p><strong>On a real project.</strong> In your first intern week on inherited infrastructure, run plan for reading only (if you are allowed), and tell your mentor about anything unexpected before any apply. Expect interview questions such as "how do you bring a hand-made DNS record into Terraform" and "you see drift: can you just apply?".</p></div>
 <a class="link-card" href="https://developer.hashicorp.com/terraform/language/import" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Terraform — import blocks</span><span class="lc-sub">How an import block binds an existing object to an address, and what to check in the plan.</span></span>
@@ -6332,7 +6308,7 @@ resource instance is still declared at main.tf:13,14.
 <div class="lz-layer"><span class="lz-k">apply</span><span class="lz-v">Đổi vật thật cho giống code, kể cả vật vừa được import trong cùng lượt.</span></div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "No changes nên chẳng ai đụng gì".</strong> Việc dò drift chỉ xét vật đã có trong state, và chỉ những gì provider đọc được từ chúng. Bản ghi ai đó thêm tay không nằm trong state nào, nên không plan nào nhắc tới. Một khối check trượt có thể nằm ngay dưới dòng "No changes" với mã thoát 0. Còn khối import trỏ vào địa chỉ đã có trong state thì bị bỏ qua không một lời. Trước khi nói "sạch", hãy gọi tên thứ đã thật sự được đem so.</p></div>
-<div class="callout warn"><p><strong>Ở dự án thật.</strong> Tuần đầu thực tập với hạ tầng nhận bàn giao, chỉ chạy plan để đọc (nếu được phép), thấy gì lạ thì báo người hướng dẫn trước, chưa apply. Câu phỏng vấn nên chờ đợi: "có bản ghi DNS tạo tay, bạn đưa vào Terraform thế nào" và "thấy drift thì apply luôn được không". Với cuongthai.com (một VPS, Docker Compose, script deploy chạy tay), một zone DNS ít đổi và chỉ một người giữ thì ghi chép cẩn thận vẫn đủ; import và kiểm định kỳ đáng làm khi có người thứ hai cùng sửa, hoặc khi bạn không trả lời được "bản ghi này ai tạo, để làm gì".</p></div>
+<div class="callout warn"><p><strong>Ở dự án thật.</strong> Tuần đầu thực tập với hạ tầng nhận bàn giao, chỉ chạy plan để đọc (nếu được phép), thấy gì lạ thì báo người hướng dẫn trước, chưa apply. Câu phỏng vấn nên chờ đợi: "có bản ghi DNS tạo tay, bạn đưa vào Terraform thế nào" và "thấy drift thì apply luôn được không".</p></div>
 <a class="link-card" href="https://developer.hashicorp.com/terraform/language/import" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
   <span class="lc-body"><span class="lc-title">Terraform — khối import</span><span class="lc-sub">Khối import gắn vật đã có vào địa chỉ ra sao, và cần kiểm gì trong plan.</span></span>
@@ -6380,7 +6356,7 @@ resource instance is still declared at main.tf:13,14.
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "prevent_destroy is written inside the resource block, so deleting the block removes the guard with it. The plan above would delete the real record. state rm makes Terraform forget the address without touching the object; the plan then said \"No changes\". From Terraform 1.7 a removed block with destroy = false does the same in code. Trusting the guard is the tempting mistake: it no longer exists.|||prevent_destroy (chốt cấm huỷ) nằm bên trong khối resource, nên xoá khối là xoá luôn chốt. Plan ở trên sẽ xoá bản ghi thật. state rm làm Terraform quên địa chỉ mà không đụng vật thật; sau đó plan ra \"No changes\". Từ Terraform 1.7, khối removed với destroy = false làm việc đó ngay trong code. Tin vào cái chốt là lỗi dễ mắc nhất: nó không còn nữa."
+            "explanation": "Prevent_destroy is written inside the resource block, so deleting the block removes the guard with it. The plan above would delete the real record. state rm makes Terraform forget the address without touching the object; the plan then said \"No changes\". From Terraform 1.7 a removed block with destroy = false does the same in code. Trusting the guard is the tempting mistake: it no longer exists.|||Prevent_destroy (chốt cấm huỷ) nằm bên trong khối resource, nên xoá khối là xoá luôn chốt. Plan ở trên sẽ xoá bản ghi thật. state rm làm Terraform quên địa chỉ mà không đụng vật thật; sau đó plan ra \"No changes\". Từ Terraform 1.7, khối removed với destroy = false làm việc đó ngay trong code. Tin vào cái chốt là lỗi dễ mắc nhất: nó không còn nữa."
           },
           {
             "question": "On Friday a pull request changing a TTL (how long a DNS answer is cached) was merged but never applied. The nightly job has been green all weekend. It runs only the first command; on Monday you also run the second.\n\n$ terraform plan -refresh-only -detailed-exitcode   # exit 0\n$ terraform plan -detailed-exitcode                 # exit 2\n  ~ ttl = 300 -> 3600\n\nWhich reading is correct?|||Thứ Sáu, một pull request (đề xuất sửa code) đổi TTL (thời gian lưu đệm câu trả lời DNS) đã được merge nhưng chưa apply. Job chạy đêm xanh suốt cuối tuần. Job chỉ chạy lệnh thứ nhất; sáng thứ Hai bạn chạy thêm lệnh thứ hai.\n\n$ terraform plan -refresh-only -detailed-exitcode   # exit 0\n$ terraform plan -detailed-exitcode                 # exit 2\n  ~ ttl = 300 -> 3600\n\nĐọc thế nào là đúng?",
@@ -6404,7 +6380,7 @@ resource instance is still declared at main.tf:13,14.
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "apply -refresh-only only writes reality into state. Terraform makes reality follow the code, and the code still holds the old address, so the next plan proposes ~ content \"203.0.113.99\" -> \"203.0.113.10\". (Checked here by editing a copy of state by hand, because terraform_data has no real object.) \"State and reality agree\" sounds safe but forgets the third version: the code. Put the correct value in code through a pull request first.|||apply -refresh-only chỉ chép thực tế vào state. Terraform bắt thực tế đi theo code, mà code còn địa chỉ cũ, nên plan sau đề xuất ~ content \"203.0.113.99\" -> \"203.0.113.10\". (Ở đây kiểm bằng cách sửa tay một bản state trong lab, vì terraform_data không có vật thật.) \"State khớp thực tế\" nghe an toàn nhưng quên mất bản thứ ba là code. Đưa giá trị đúng vào code qua pull request trước đã."
+            "explanation": "Apply -refresh-only only writes reality into state. Terraform makes reality follow the code, and the code still holds the old address, so the next plan proposes ~ content \"203.0.113.99\" -> \"203.0.113.10\". (Checked here by editing a copy of state by hand, because terraform_data has no real object.) \"State and reality agree\" sounds safe but forgets the third version: the code. Put the correct value in code through a pull request first.|||Apply -refresh-only chỉ chép thực tế vào state. Terraform bắt thực tế đi theo code, mà code còn địa chỉ cũ, nên plan sau đề xuất ~ content \"203.0.113.99\" -> \"203.0.113.10\". (Ở đây kiểm bằng cách sửa tay một bản state trong lab, vì terraform_data không có vật thật.) \"State khớp thực tế\" nghe an toàn nhưng quên mất bản thứ ba là code. Đưa giá trị đúng vào code qua pull request trước đã."
           },
           {
             "question": "A check block asserts that the TLS certificate has more than 14 days left. The CI job runs the command below and turns red only when the exit code is not 0. This morning only 5 days are left.\n\n$ terraform plan -detailed-exitcode -out=p.tfplan\nNo changes. Your infrastructure matches the configuration.\nWarning: Check block assertion failed\n  Certificate expires in 14 days or less.\n\nWhat does the job show, and what is the fix?|||Một khối check (khẳng định được kiểm mỗi lần plan) đòi chứng chỉ TLS còn hơn 14 ngày. Job CI (máy chạy việc tự động) chạy lệnh dưới và chỉ đỏ khi mã thoát khác 0. Sáng nay chứng chỉ chỉ còn 5 ngày.\n\n$ terraform plan -detailed-exitcode -out=p.tfplan\nNo changes. Your infrastructure matches the configuration.\nWarning: Check block assertion failed\n  Certificate expires in 14 days or less.\n\nJob hiện màu gì, và sửa thế nào?",

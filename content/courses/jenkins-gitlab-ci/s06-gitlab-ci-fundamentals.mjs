@@ -413,9 +413,8 @@ git commit -am "ci: them stage notify, giu smoke.log"
 git push origin thu-6-1      <span class="tok-comment"># remote set up in lesson 0.1; check with git remote -v</span></code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no GitLab Runner) — on your machine you should see:</strong> under Build → Pipelines a new pipeline with three columns test, smoke, notify; each column starts only after the previous one is green; job <code>smoke</code> offers <code>smoke.log</code> for download; the log of <code>notify</code> shows it downloading the artifact of <code>smoke</code> before running its command. <strong>Done when:</strong> three jobs are green and <code>smoke.log</code> contains the line <code>SMOKE OK</code>. If a job is stuck in <em>pending</em>, check the tag <code>jgc-lab</code> and the runner status.</p></div>
 
-<h3>cuongthai.com: when NOT to switch</h3>
-<div class="note-ct"><p>cuongthai.com uses GitHub Actions for lint and typecheck, and deploys with the script <code>deploy-nha.sh</code>. Secrets live in an <code>.env</code> file on the VPS. The code is already on GitHub, so moving to GitLab CI now would solve no current pain; one VPS plus a script is still enough. GitLab CI is worth using when the code lives on GitLab (a client or company requires it), when you need to self-host, or when you want the registry and deployment environments in the same place as the code.</p></div>
-<p>One thing worth carrying over: the two racing deploys on 03/07 and 06/07/2026 show that changing CI platform does not fix ordering by itself. Everywhere you must state what waits for what, and allow only one deploy at a time: <code>concurrency</code> on GitHub Actions, <code>resource_group</code> on GitLab CI (<a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-2-environments">lesson 8.2</a>).</p>
+<h3>Who can deploy?</h3>
+<p>Choose a single owner for each environment. If two tools can publish to the same target, use a shared lock. <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-2-environments">lesson 8.2</a></p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -879,9 +878,8 @@ git commit -am "ci: them stage notify, giu smoke.log"
 git push origin thu-6-1      <span class="tok-comment"># remote đã đặt ở bài 0.1; kiểm bằng git remote -v</span></code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có GitLab Runner) — trên máy bạn, cần thấy:</strong> ở Build → Pipelines có một pipeline mới với ba cột test, smoke, notify; cột sau chỉ chạy khi cột trước xanh; job <code>smoke</code> cho tải <code>smoke.log</code>; log của <code>notify</code> cho thấy nó tải artifact của <code>smoke</code> trước khi chạy lệnh. <strong>Đạt khi:</strong> ba job xanh và <code>smoke.log</code> có dòng <code>SMOKE OK</code>. Job kẹt <em>pending</em> thì kiểm tag <code>jgc-lab</code> và trạng thái runner.</p></div>
 
-<h3>cuongthai.com: khi nào KHÔNG cần đổi</h3>
-<div class="note-ct"><p>cuongthai.com dùng GitHub Actions cho lint và typecheck, còn deploy chạy bằng script <code>deploy-nha.sh</code>. Bí mật nằm trong tệp <code>.env</code> trên VPS. Mã đã ở GitHub, nên chuyển sang GitLab CI lúc này không giải quyết việc gì đang đau; một VPS cộng script vẫn đủ. GitLab CI đáng học và đáng dùng khi mã nằm trên GitLab (khách hàng hoặc công ty yêu cầu), cần tự host, hoặc muốn registry và môi trường deploy cùng một chỗ với mã.</p></div>
-<p>Một điều đem theo được: hai lần deploy đua nhau ngày 03/07 và 06/07/2026 cho thấy đổi nền CI không tự sửa chuyện thứ tự. Ở đâu cũng phải khai rõ cái gì chờ cái gì, và chỉ cho một deploy chạy một lúc: trên GitHub Actions là <code>concurrency</code>, trên GitLab CI là <code>resource_group</code> (<a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-2-environments">bài 8.2</a>).</p>
+<h3>Ai có quyền triển khai?</h3>
+<p>Chọn một bên chịu trách nhiệm cho từng môi trường. Nếu hai công cụ cùng có thể phát hành vào một đích, hãy dùng khoá chung. <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-2-environments">bài 8.2</a></p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -1496,10 +1494,6 @@ unset GITLAB_TOKEN</code></pre>
 <p>Open the job log and go in order: which runner took it, which image was pulled, the last command printed before the error, the exit code. This triage is the same as <a href="/courses/github-actions/learn?lessonSlug=ga-8-4-thu-tu-doc">reading a red CI run</a> on GitHub. Two handy keywords to merely recognise here: <code>timeout</code> (the job's time limit) and <code>retry</code> (re-run up to 2 times, default 0); details in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-7-5-services-lich">lesson 7.5</a>.</p>
 <div class="callout danger"><p><strong>The attacker's view: logs and downloaded scripts.</strong> <code>CI_DEBUG_TRACE: "true"</code> prints every detail, including the content of <em>all variables and secrets</em> the job has; the documentation calls it a serious security risk. Do not enable it on a project where many people can read logs. And a <code>before_script</code> such as <code>curl … | bash</code> hands command execution to someone else's server. In 2021 Codecov's Bash Uploader script was modified to send CI environment variables outside, and customers had to rotate all their secrets. Defence: use images that already contain the tools, pin versions, verify the checksum of downloaded files.</p></div>
 
-<h3>cuongthai.com: what this file would replace</h3>
-<div class="note-ct"><p>cuongthai.com uses GitHub Actions only for lint and typecheck, while deployment runs through the <code>deploy-nha.sh</code> script. The jobs in this lesson are the same kind of work: running checks on a clean machine. There is no reason to move to GitLab today. The idea worth carrying over is "green at one layer is not green at the next": on 18/08/2026 the backend image built green, pushed green, swapped green, then restarted forever and the API returned 502 for about seven minutes. A green CI Lint is also just one layer.</p></div>
-<p>When a VPS plus a script is still enough: one person, few deployments, nobody needs to review the build commands. When a <code>.gitlab-ci.yml</code> earns its place: several people push code, every merge request must be tested in the same environment, and you need a record of who ran what.</p>
-
 <h3>How companies do it</h3>
 <ul>
 <li><code>.gitlab-ci.yml</code> changes through merge requests; reviewers also read the Full configuration tab because the real job may come from an <code>include</code>.</li>
@@ -2107,10 +2101,6 @@ unset GITLAB_TOKEN</code></pre>
 <p>Mở log job và đi theo thứ tự: runner nào nhận, ảnh nào được kéo, lệnh cuối cùng in ra trước dòng báo lỗi, mã thoát. Cách phân loại này giống <a href="/courses/github-actions/learn?lessonSlug=ga-8-4-thu-tu-doc">đọc một lần chạy CI đỏ</a> bên GitHub. Hai khoá tiện nhưng chỉ nên nhận mặt ở đây: <code>timeout</code> (hạn giờ của job) và <code>retry</code> (chạy lại tối đa 2 lần, mặc định 0); chi tiết ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-7-5-services-lich">bài 7.5</a>.</p>
 <div class="callout danger"><p><strong>Góc kẻ xấu: log và script tải từ mạng.</strong> Biến <code>CI_DEBUG_TRACE: "true"</code> in mọi chi tiết, kể cả nội dung <em>mọi biến và bí mật</em> mà job có; tài liệu gọi đó là rủi ro bảo mật nghiêm trọng. Đừng bật trên project nhiều người xem log. Và <code>before_script</code> kiểu <code>curl … | bash</code> là giao quyền chạy lệnh cho máy chủ người khác. Năm 2021, script Bash Uploader của Codecov bị sửa để gửi biến môi trường CI ra ngoài, khách hàng phải đổi toàn bộ bí mật. Phòng: dùng ảnh đã có sẵn công cụ, ghim phiên bản, kiểm mã băm tệp tải về.</p></div>
 
-<h3>cuongthai.com: tệp này thay được việc gì</h3>
-<div class="note-ct"><p>cuongthai.com dùng GitHub Actions chỉ để lint và typecheck, còn deploy chạy bằng script <code>deploy-nha.sh</code>. Job trong bài là cùng một loại việc: chạy lệnh kiểm trên máy sạch. Hiện không có lý do chuyển sang GitLab. Điều đáng mang theo là ý "xanh ở một lớp chưa phải xanh ở lớp sau": ngày 18/08/2026 ảnh backend build xanh, đẩy xanh, tráo xanh, rồi khởi động lại vô tận và API chết 502 khoảng bảy phút. CI Lint xanh cũng chỉ là một lớp.</p></div>
-<p>Khi nào một VPS cộng script vẫn đủ: một người làm, ít lần deploy, không cần ai review lệnh build. Khi nào đáng có <code>.gitlab-ci.yml</code>: nhiều người cùng đẩy mã, cần mọi merge request được test trong cùng một môi trường, và cần lịch sử ai chạy gì.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li><code>.gitlab-ci.yml</code> sửa qua merge request, người review đọc cả tab Full configuration vì job thật có thể đến từ <code>include</code>.</li>
@@ -2682,10 +2672,6 @@ git push origin --delete thu-6-3</code></pre>
 <p>Only <code>git switch main</code> is required; <code>.gitlab-ci.yml</code> returns to the <code>main</code> version. The last two commands delete the trial branch; skip them if you want to keep it. <code>git branch -D</code> deletes even an unmerged branch, so type the name correctly.</p>
 <p>The authoring machine ran the commands of steps 2 and 3 on a temporary repository (the remote was a local repository, not GitLab). <code>shellcheck</code> on the three command files of steps 1, 2 and 3 printed no warnings.</p>
 
-<h3>cuongthai.com: is a runner needed</h3>
-<p>Today the site runs on one VPS with Docker Compose, images are built on a home machine, deploys are a script run by hand, and GitHub Actions only lints and type-checks. Nothing forces adding a GitLab Runner. Above all, do not install a build runner on the production VPS: that machine once ran out of RAM while building, and a CI job would compete with PostgreSQL for RAM and disk.</p>
-<p>A self-hosted runner is worth it when: builds need a stronger machine or exceed the minute quota; jobs must reach an internal network; or the customer does not allow code to run on outside machines. If the site ever moved to GitLab, the home build machine is the natural runner candidate, while the deploy runner must be separate and protected.</p>
-
 <h3>How companies do it</h3>
 <ul>
 <li>A platform team runs shared group runners and publishes the <em>list of tags</em> to use. Your job is to pick the right tag, not to register a new runner.</li>
@@ -3249,10 +3235,6 @@ git branch -D thu-6-3
 git push origin --delete thu-6-3</code></pre>
 <p>Chỉ <code>git switch main</code> là bắt buộc; tệp <code>.gitlab-ci.yml</code> trở lại bản của <code>main</code>. Hai lệnh sau xoá nhánh thử, bỏ qua nếu bạn muốn giữ để xem lại. <code>git branch -D</code> xoá cả nhánh chưa gộp, nên gõ đúng tên.</p>
 <p>Máy soạn đã chạy lệnh của bước 2 và 3 trên một repo tạm (remote là một repo tại máy, không phải GitLab). <code>shellcheck</code> chạy trên ba tệp lệnh của bước 1, 2, 3 không in cảnh báo nào.</p>
-
-<h3>cuongthai.com: có cần runner không</h3>
-<p>Hiện tại trang chạy trên một VPS với Docker Compose, ảnh build ở máy nhà, deploy bằng script chạy tay, GitHub Actions chỉ lint và typecheck. Không có gì buộc phải thêm GitLab Runner. Đặc biệt đừng cài runner build lên VPS đang chạy production: máy đó từng bị hết RAM khi build, và một job CI sẽ tranh RAM, đĩa với PostgreSQL.</p>
-<p>Runner tự host đáng làm khi: build cần máy mạnh hơn hoặc vượt hạn mức phút; job phải với tới mạng nội bộ; hoặc khách hàng không cho mã chạy trên máy ngoài. Nếu một ngày chuyển sang GitLab, máy build ở nhà là ứng viên tự nhiên cho vai runner, còn runner deploy phải tách riêng và bật protected.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -3945,10 +3927,6 @@ git push -u origin thu-rules</code></pre>
 <pre><code class="language-bash">echo "ghi chu" &gt;&gt; ghi-chu.md &amp;&amp; git add ghi-chu.md &amp;&amp; git commit -m "docs: ghi chu" &amp;&amp; git push</code></pre>
 <p>Clean up: close the MR (do not merge), then <code>git switch main</code>. To delete the trial branch: <code>git branch -D thu-rules</code> and <code>git push origin --delete thu-rules</code>.</p>
 
-<h3>cuongthai.com: does it need any of this</h3>
-<p>Today GitHub Actions for cuongthai.com only runs lint and typecheck, and deploying is a script run by hand (<code>deploy-nha.sh</code>). One real event is worth remembering: on 03/07/2026 two deploy workflows both started on a push to <code>main</code> and raced, so the feed returned error 500 because the database schema lagged behind the new image. That was not a GitLab duplicate pipeline, but it is the same question to ask before automating: <strong>how many things does one action of mine start?</strong></p>
-<p>For a one-person project with a few minutes of CI each time, a short <code>workflow</code> gate is enough; no <code>changes</code> filtering yet. Filtering by file pays off only when the repository holds several independent parts (frontend, backend) or jobs are slow and the runner queue has become a problem.</p>
-
 <h3>How companies do it</h3>
 <ul>
 <li><code>.gitlab-ci.yml</code> lives in the repository and is reviewed like code. Changes to the <code>rules</code> of deploy jobs get the closest look.</li>
@@ -4622,10 +4600,6 @@ git push -u origin thu-rules</code></pre>
 <p>Lệnh cho bước (3), gõ trong <code>jgc-lab/labflow</code> khi đang ở nhánh <code>thu-rules</code>:</p>
 <pre><code class="language-bash">echo "ghi chu" &gt;&gt; ghi-chu.md &amp;&amp; git add ghi-chu.md &amp;&amp; git commit -m "docs: ghi chu" &amp;&amp; git push</code></pre>
 <p>Dọn: đóng MR (đừng gộp), rồi <code>git switch main</code>. Muốn xoá nhánh thử: <code>git branch -D thu-rules</code> và <code>git push origin --delete thu-rules</code>.</p>
-
-<h3>cuongthai.com: có cần mấy luật này không</h3>
-<p>Hiện GitHub Actions của cuongthai.com chỉ chạy lint và typecheck, còn deploy là một script chạy tay (<code>deploy-nha.sh</code>). Có một chuyện thật đáng nhớ: ngày 03/07/2026, hai quy trình deploy cùng tự chạy khi push lên <code>main</code> và đua nhau, khiến feed trả lỗi 500 vì schema CSDL đi sau ảnh mới. Đó không phải pipeline đôi của GitLab, nhưng cùng một câu hỏi phải hỏi trước khi bật tự động: <strong>một hành động của tôi khởi động bao nhiêu thứ?</strong></p>
-<p>Dự án một người, vài phút CI mỗi lần: một cổng <code>workflow</code> ngắn là đủ, chưa cần lọc <code>changes</code>. Lọc theo tệp chỉ đáng khi repo chứa nhiều phần độc lập (frontend, backend) hoặc job tốn nhiều thời gian và hàng đợi runner đã thành vấn đề.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -5373,9 +5347,6 @@ Tổng: 10/10
 <tr><td>A button before deploy</td><td>environment with reviewers, or <code>workflow_dispatch</code></td><td><code>input</code></td><td><code>when: manual</code></td></tr>
 </tbody></table>
 <p>These rows are only <em>roughly</em> equivalent. For instance <code>when: manual</code> on its own is not approval by a second person: anyone with enough rights to run the job can click. Real approval comes in <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-2-environments">lesson 8.2</a>; the original idea is in <a href="/courses/github-actions/learn?lessonSlug=ga-9-4-moi-truong">GitHub Actions 9.4</a>.</p>
-
-<h3>And cuongthai.com?</h3>
-<p>cuongthai.com does not use GitLab: GitHub Actions only lints and type-checks, and deploys are a script, <code>deploy-nha.sh</code>, run by hand against one VPS (virtual private server). Adding GitLab Runner now would only add something to look after. But the lab's question still applies there. On 23/09/2026 the deploy script pushed <code>HEAD</code> <em>at push time</em> instead of the commit that had been deployed, so 26 undeployed commits reached GitHub; the fix was to freeze the commit id (SHA) at the start. A tag pipeline solves the same problem: a tag points at one fixed commit. For one person and one machine a script is enough. A pipeline like this lab's is worth it when several people push code and you need to know who released what.</p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -6250,9 +6221,6 @@ Tổng: 10/10
 </tbody></table>
 <p>Các hàng chỉ <em>gần</em> tương đương. Ví dụ <code>when: manual</code> tự nó không phải phê duyệt của người thứ hai: ai đủ quyền chạy job đều bấm được. Duyệt thật sự học ở <a href="/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-8-2-environments">bài 8.2</a>; ý tưởng gốc ở <a href="/courses/github-actions/learn?lessonSlug=ga-9-4-moi-truong">GitHub Actions 9.4</a>.</p>
 
-<h3>Với cuongthai.com thì sao</h3>
-<p>cuongthai.com không dùng GitLab: GitHub Actions chỉ lint và typecheck, deploy bằng script <code>deploy-nha.sh</code> chạy tay trên một VPS (máy chủ ảo). Thêm GitLab Runner lúc này chỉ thêm một thứ phải chăm. Nhưng câu hỏi của lab vẫn đúng ở đó. Ngày 23/09/2026, script deploy đẩy <code>HEAD</code> <em>lúc đẩy</em> thay vì đúng commit đã deploy, làm 26 commit chưa deploy lọt lên GitHub; cách sửa là chốt mã commit (SHA) ngay lúc bắt đầu. Pipeline theo tag giải cùng bài toán: tag trỏ một commit cố định. Một người, một máy thì script là đủ. Đáng dùng pipeline như lab khi nhiều người cùng đẩy mã và cần biết ai phát hành cái gì.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li><code>.gitlab-ci.yml</code> nằm trong repo, sửa qua merge request. Diff đụng tới <code>rules</code>, <code>tags</code> hoặc job deploy được đọc kỹ nhất.</li>
@@ -6494,7 +6462,6 @@ phat-hanh: không có cảnh báo</div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "the pipeline is green, so everything was checked".</strong> This is the idea most likely to cost points here. Green only describes the jobs that were created, and the exit codes that count. A job filtered out by <code>rules</code>, a failing line in <code>after_script</code>, or a pipeline that was never created shows no red at all. For each situation, first list which jobs exist, then ask whose exit code decides.</p></div>
 <p>Questions often used on interns: "what is the difference between stages and needs?", "why is this job pending?", "why did one push create two pipelines?". Practise each answer aloud in two parts: what happens, then why. In your first week, the usual task is a red or stuck pipeline: open the file, follow every <code>include</code> (configuration pulled from elsewhere), then walk the four doors.</p>
-<p>cuongthai.com does not use GitLab CI: GitHub Actions runs lint and type checks only, and deployment is a script started by hand. With one person and one VPS (a rented virtual server), that is enough. A <code>.gitlab-ci.yml</code> pays off when the code lives on GitLab, several people push, or a customer requires it. The question that carries over today: how many things does one push start?</p>
 <a class="link-card" href="https://docs.gitlab.com/ci/yaml/" target="_blank" rel="noopener">
   <span class="lc-ico">📚</span>
   <span class="lc-body"><span class="lc-title">GitLab — CI/CD YAML syntax reference</span><span class="lc-sub">After the quiz, reread stages, default, after_script, workflow and rules:changes.</span></span>
@@ -6535,7 +6502,6 @@ phat-hanh: không có cảnh báo</div>
 </div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "pipeline xanh nghĩa là mọi thứ đã được kiểm".</strong> Đây là ý dễ làm mất điểm nhất ở bài này. Màu xanh chỉ nói về những job đã được tạo ra, và những mã thoát (con số lệnh trả về, 0 là thành công) được tính. Một job bị <code>rules</code> loại, một dòng hỏng trong <code>after_script</code>, hay một pipeline chưa từng được tạo đều không để lại dấu đỏ nào. Với mỗi tình huống, hãy liệt kê job nào tồn tại trước, rồi hỏi mã thoát của ai quyết định.</p></div>
 <p>Câu hay dùng để hỏi intern: "stages khác needs (chạy ngay khi job nó cần đã xong) thế nào?", "vì sao job này cứ pending?", "vì sao push một lần ra hai pipeline?". Hãy tập trả lời thành tiếng mỗi câu trong hai ý: chuyện gì xảy ra, rồi vì sao. Tuần đầu ở dự án, việc thường được giao là một pipeline đỏ hoặc kẹt: mở tệp, lần theo mọi <code>include</code> (cấu hình kéo từ nơi khác vào), rồi đi lần lượt bốn cửa.</p>
-<p>cuongthai.com không dùng GitLab CI: GitHub Actions chỉ chạy lint/typecheck (soát lỗi viết mã và kiểu), còn deploy (đưa bản mới lên chạy) là script bấm tay. Với một người và một VPS (máy chủ ảo thuê), như vậy là đủ. <code>.gitlab-ci.yml</code> đáng công khi mã nằm trên GitLab, nhiều người cùng đẩy, hoặc khách hàng yêu cầu. Câu hỏi mang theo được ngay hôm nay: một lần push khởi động bao nhiêu thứ?</p>
 <a class="link-card" href="https://docs.gitlab.com/ci/yaml/" target="_blank" rel="noopener">
   <span class="lc-ico">📚</span>
   <span class="lc-body"><span class="lc-title">GitLab — CI/CD YAML syntax reference</span><span class="lc-sub">Làm xong thì đọc lại stages, default, after_script, workflow và rules:changes.</span></span>
@@ -6583,7 +6549,7 @@ phat-hanh: không có cảnh báo</div>
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "default is not merged: a job that declares before_script replaces the whole list, so npm ci never ran. Write it again in the job, or pull it in with !reference. inherit: default: true is the tempting option, but it is already the behaviour and joins no lists. An image only chooses the environment and brings no before_script back.|||default không được trộn: job đã khai before_script thì thay cả danh sách, nên npm ci không hề chạy. Hãy viết lại nó trong job, hoặc chèn bằng !reference. inherit: default: true là phương án hấp dẫn, nhưng đó vốn đã là mặc định và không nối danh sách nào. Còn image chỉ chọn môi trường chạy, không kéo before_script nào về."
+            "explanation": "Default is not merged: a job that declares before_script replaces the whole list, so npm ci never ran. Write it again in the job, or pull it in with !reference. inherit: default: true is the tempting option, but it is already the behaviour and joins no lists. An image only chooses the environment and brings no before_script back.|||Default không được trộn: job đã khai before_script thì thay cả danh sách, nên npm ci không hề chạy. Hãy viết lại nó trong job, hoặc chèn bằng !reference. inherit: default: true là phương án hấp dẫn, nhưng đó vốn đã là mặc định và không nối danh sách nào. Còn image chỉ chọn môi trường chạy, không kéo before_script nào về."
           },
           {
             "question": "Job deploy has script: [./ci/deploy.sh] and after_script: [./ci/health.sh]. deploy.sh exits 0, health.sh finds the app down and exits 1. A later stage holds job announce with default settings. What happens?|||Job deploy có script: [./ci/deploy.sh] và after_script: [./ci/health.sh]. deploy.sh thoát mã 0, còn health.sh thấy app đã chết và thoát mã 1. Chặng sau có job announce để mặc định. Chuyện gì xảy ra?",
@@ -6595,7 +6561,7 @@ phat-hanh: không có cảnh báo</div>
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "after_script runs in a separate shell and its exit code does not change the job result. The job is green although the app is down. Put the health check at the end of script (or in its own job) so a failure is visible. Expecting a red job is the tempting answer because the same line in script would indeed turn it red.|||after_script chạy trong shell riêng, mã thoát của nó không đổi kết quả job. Job xanh dù app đã chết. Đặt phép kiểm ở cuối script (hoặc thành job riêng) để thất bại được nhìn thấy. \"deploy đỏ\" hấp dẫn vì cùng dòng lệnh đó nằm trong script thì job đỏ thật."
+            "explanation": "After_script runs in a separate shell and its exit code does not change the job result. The job is green although the app is down. Put the health check at the end of script (or in its own job) so a failure is visible. Expecting a red job is the tempting answer because the same line in script would indeed turn it red.|||After_script chạy trong shell riêng, mã thoát của nó không đổi kết quả job. Job xanh dù app đã chết. Đặt phép kiểm ở cuối script (hoặc thành job riêng) để thất bại được nhìn thấy. \"deploy đỏ\" hấp dẫn vì cùng dòng lệnh đó nằm trong script thì job đỏ thật."
           },
           {
             "question": "A project can use only three online runners. A has tags docker, linux. B has tags linux, deploy and is protected. C has tag linux and runs untagged jobs. A job with tags: [linux, deploy] is created on the unprotected branch feat/x. What happens?|||Một project chỉ dùng được ba runner đang online. A có tag (nhãn chọn máy) docker, linux. B có tag linux, deploy và là protected runner (chỉ nhận job của nhánh/tag được bảo vệ). C có tag linux và nhận job không tag. Một job có tags: [linux, deploy] sinh ra trên nhánh feat/x không được bảo vệ. Chuyện gì xảy ra?",
@@ -6626,17 +6592,17 @@ phat-hanh: không có cảnh báo</div>
             "options": [
               "A pipeline holding release alone, since the job rule matches the tag|||Một pipeline chỉ gồm release, vì luật của job khớp với tag",
               "A pipeline appears, and release waits in it as a pending job|||Có pipeline, và release nằm trong đó ở trạng thái pending",
-              "No pipeline at all: a tag has no branch, so no workflow rule matches|||Không có pipeline: tag không có nhánh nên không luật workflow nào khớp",
+              "No pipeline. A tag has no branch to match|||Không có pipeline vì tag không có nhánh",
               "A branch pipeline for main runs release against the tagged commit|||Pipeline nhánh main chạy release trên commit được gắn tag"
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "workflow:rules is decided first. A tag pipeline has no CI_COMMIT_BRANCH and is not a merge request, so nothing matches and no pipeline is created: no red mark, just no release. Add - if: $CI_COMMIT_TAG to workflow. Trusting the job rule is the tempting mistake; job rules are never read when the pipeline does not exist.|||workflow:rules được xét trước. Pipeline của tag không có CI_COMMIT_BRANCH và không phải merge request (yêu cầu gộp nhánh), nên không luật nào khớp và không có pipeline: không đỏ, chỉ là không ai phát hành. Thêm - if: $CI_COMMIT_TAG vào workflow. Tin vào luật của job là chỗ nhầm hấp dẫn nhất: pipeline không tồn tại thì luật của job không bao giờ được đọc."
+            "explanation": "Workflow:rules is decided first. A tag pipeline has no CI_COMMIT_BRANCH and is not a merge request, so nothing matches and no pipeline is created: no red mark, just no release. Add - if: $CI_COMMIT_TAG to workflow. Trusting the job rule is the tempting mistake; job rules are never read when the pipeline does not exist.|||Workflow:rules được xét trước. Pipeline của tag không có CI_COMMIT_BRANCH và không phải merge request (yêu cầu gộp nhánh), nên không luật nào khớp và không có pipeline: không đỏ, chỉ là không ai phát hành. Thêm - if: $CI_COMMIT_TAG vào workflow. Tin vào luật của job là chỗ nhầm hấp dẫn nhất: pipeline không tồn tại thì luật của job không bao giờ được đọc."
           },
           {
             "question": "No merge request and no workflow key. Job lint has no rules; job smoke has rules: changes: [src/**/*]. On an existing branch, push 1 breaks code in src/ and smoke turns red. Push 2 edits only README.md. What does the second pipeline show if lint passes?|||Không có merge request, tệp không có workflow. Job lint không có rules; job smoke (kiểm khói: bật app gọi thử) có rules: changes: [src/**/*]. Trên một nhánh đã có sẵn, lần push 1 làm hỏng mã trong src/ và smoke đỏ. Lần push 2 chỉ sửa README.md. Nếu lint đạt, pipeline thứ hai cho thấy gì?",
             "options": [
-              "Green with lint only: smoke is absent while the broken code remains|||Xanh, chỉ có lint: smoke vắng mặt dù mã hỏng vẫn còn trên nhánh",
+              "Green with lint only. Smoke is absent|||Xanh vì chỉ có lint, thiếu smoke",
               "Red again, since smoke reruns until the earlier failure is fixed|||Đỏ tiếp, vì smoke được chạy lại cho tới khi lỗi cũ được sửa",
               "Smoke appears, because changes compares the branch with main|||Có smoke, vì changes so nhánh này với nhánh main",
               "Smoke appears as skipped and marks the whole pipeline as failed|||smoke hiện là skipped và làm cả pipeline bị tính là hỏng"

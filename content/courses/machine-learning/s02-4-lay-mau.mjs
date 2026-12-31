@@ -38,7 +38,7 @@ for table in [d, sample]:
   may: true,
   viec: [
     ["Take the first 4,800 and final 1,200 bookings in creation order. Calculate the share of each role in each period.", "Lấy 4.800 lượt đầu và 1.200 lượt cuối theo thứ tự tạo. Với mỗi phần, tính tỷ trọng từng vai trò trong tổng số lượt."],
-    ["Count distinct people using user_id and explain why that number is smaller than the booking count. Identify one group you would check before expanding the service.", "Đếm số người riêng biệt bằng user_id và giải thích vì sao số ấy nhỏ hơn số lượt. Ghi 1 câu về nhóm cần kiểm khi mở rộng dịch vụ."],
+    ["Count distinct people using user_id and explain why that number is smaller than the booking count. Identify one group you would check before expanding the service.", "Đếm số người riêng biệt bằng user_id và giải thích vì sao số ấy nhỏ hơn số lượt. Ghi một câu về nhóm cần kiểm khi mở rộng dịch vụ."],
   ],
   giai: [
     p("The first slice stops before position 4,800 and the next starts there. nunique counts each ID once even if the person books several sessions. The last line divides each role count by the total for that period.", "Lát cắt đầu dừng trước vị trí 4.800, lát sau bắt đầu tại đó. nunique đếm mỗi mã một lần dù một người có thể đặt nhiều buổi. Dòng cuối chia số lượt từng vai trò cho tổng lượt của chính giai đoạn ấy."),

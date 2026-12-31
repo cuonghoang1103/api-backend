@@ -23,7 +23,7 @@ print(again.random(2).round(8))`, `[0.77395605 0.43887844]
 [0.85859792 0.69736803]
 [0.77395605 0.43887844]`, "python"),
     p("The import brings in NumPy and the next line initializes a generator with seed 42. The first two prints call random on the same object, drawing two numbers each time and rounding to eight decimal places. Creating again starts from the same seed, so the final pair matches the first.", "Dòng import mở NumPy, dòng kế tạo bộ sinh từ hạt giống 42. Hai dòng in đầu gọi random trên cùng đối tượng, mỗi lần lấy hai số rồi làm tròn 8 chữ số sau dấu thập phân. Dòng tạo again khởi động lại từ cùng hạt giống, nên cặp cuối trùng với cặp đầu."),
-    p("Follow the four points in draw order. The third point starts the second call, whereas starting a fresh generator takes us back to point one. The coordinates below use the printed rounded values.", "Hãy nhìn 4 điểm theo thứ tự rút. Mốc thứ 3 là nơi lần gọi thứ 2 bắt đầu, còn khi tạo lại bộ sinh ta quay về mốc thứ 1. Toạ độ trong hình chính là các giá trị đã làm tròn vừa in."),
+    p("Follow the four points in draw order. The third point starts the second call, whereas starting a fresh generator takes us back to point one. The coordinates below use the printed rounded values.", "Hãy nhìn 4 điểm theo thứ tự rút. Mốc thứ 3 là nơi lần gọi thứ 2 bắt đầu, còn khi tạo lại bộ sinh ta quay về mốc thứ nhất. Toạ độ trong hình chính là các giá trị đã làm tròn vừa in."),
     hinh({"x": [0, 5], "y": [0, 1.1], "truc": ["Draw", "Lần rút", "Value", "Giá trị"], "ve": [{"gay": [[1, 0.77395605], [2, 0.43887844], [3, 0.85859792], [4, 0.69736803]]}, {"diem": [[1, 0.77395605], [2, 0.43887844], [3, 0.85859792], [4, 0.69736803]], "mau": "cam"}]}, "Two consecutive calls read different stretches of the same sequence.", "Hai lần gọi liên tiếp đọc hai đoạn khác nhau của cùng chuỗi."),
     p("The third point is higher than the second, but the important thing is the order. The generator does not rewind after each call. Recreating it inside a loop can give every booking the same draw, making a supposedly random experiment repeat the very same decision.", "Điểm 3 cao hơn điểm 2, nhưng điều quan trọng ở đây là thứ tự, vì bộ sinh không tự quay về đầu sau mỗi lần gọi. Nếu cứ tạo lại bộ sinh trong vòng lặp, mọi lượt có thể nhận cùng một số. Khi đó thử nghiệm trông có vẻ ngẫu nhiên nhưng phần quyết định thực ra đã lặp lại."),
     h("Split by position and verify by ID", "Chia bằng vị trí, kiểm bằng mã"),
@@ -70,7 +70,7 @@ print(len(set(a.booking_id) & set(b.booking_id)))`, `[4960, 3431, 1992, 3265, 50
   phut: 25,
   may: true,
   viec: [
-    ["Create two splits with seed 42. In the second run, draw a pair of numbers to simulate choosing two chart colors before shuffling the positions.", "Dùng hạt giống 42 để tạo hai phép chia. Trong lần thứ 2, rút trước một cặp số để mô phỏng việc chọn 2 màu cho biểu đồ, rồi mới xáo vị trí."],
+    ["Create two splits with seed 42. In the second run, draw a pair of numbers to simulate choosing two chart colors before shuffling the positions.", "Dùng hạt giống 42 để tạo hai phép chia. Trong lần thứ hai, rút trước một cặp số để mô phỏng việc chọn 2 màu cho biểu đồ, rồi mới xáo vị trí."],
     ["Count shared test IDs. Then use separate generators for colors and splitting, and verify whether the original test IDs return in the same order.", "Đếm số mã trùng nhau trong hai tập kiểm. Sau đó dùng 2 bộ sinh riêng cho màu và phép chia, kiểm xem danh sách mã có trở lại đúng thứ tự ban đầu không."],
   ],
   giai: [

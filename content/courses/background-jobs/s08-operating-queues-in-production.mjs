@@ -7865,7 +7865,7 @@ TỔNG KẾT LỜI GIẢI: 5/5 PASS</div>
   <div class="lz-layer"><span class="lz-k">Tầng 1 · Nền Redis cho Hàng đợi</span><span class="lz-v"><code>redis-queue</code> tách hẳn khỏi cache, chốt cứng <code>maxmemory-policy noeviction</code> kiểm ngay lúc boot, chỉ nằm trong mạng nội bộ Docker.</span></div>
 </div>
 
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — Ảo giác "Deploy xanh giả" (False Green Deploy).</strong> Chạy test đơn vị xanh và <code>docker build</code> xanh hoàn toàn không chứng minh được worker sẽ sống sót trên production. một ảnh worker vẫn có thể build đẹp nhưng lại nuốt <code>SIGTERM</code>, chạy bừa trên Redis <code>allkeys-lru</code>, hoặc vỡ ngay khi gặp job v1 hẹn từ hôm qua. Hãy luôn chạy một kịch bản kiểm vận hành tự động (như Check 1–5) trước khi gọi hệ thống là sẵn sàng lên thật.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — Ảo giác "Deploy xanh giả" (False Green Deploy).</strong> Chạy test đơn vị xanh và <code>docker build</code> xanh hoàn toàn không chứng minh được worker sẽ sống sót trên production. Một ảnh worker vẫn có thể build đẹp nhưng lại nuốt <code>SIGTERM</code>, chạy bừa trên Redis <code>allkeys-lru</code>, hoặc vỡ ngay khi gặp job v1 hẹn từ hôm qua. Hãy luôn chạy một kịch bản kiểm vận hành tự động (như Check 1–5) trước khi gọi hệ thống là sẵn sàng lên thật.</p></div>
 
 <h3>🚀 Thử thách thêm (cho người muốn đào sâu)</h3>
 <p>Tạo bản sao của <code>chay/job-8-5-lab/02-loi-giai-chuan.mjs</code> và tự thực hiện ba thí nghiệm chạy thật sau:</p>

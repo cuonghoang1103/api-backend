@@ -29,7 +29,7 @@ for n in (4, 8, 40):
 8 7.0 9.0 8.0
 40 7.8 8.2 8.0`, 'python'),
     p("The loop tries 4, 8 and 40 intervals. Since linspace includes both endpoints, n intervals take n + 1 time marks. The q line copies t because here the queue length equals elapsed minutes. The print omits the last and then the first reading to compute the two sums, multiplying each by the width 4/n. Finally trapezoid takes both q and t so it can account for unevenly spaced readings too.",
-      "Vòng lặp thử 4, 8 rồi 40 khoảng. Vì linspace lấy cả hai đầu, n khoảng cần n + một mốc thời gian. Dòng q sao chép t vì ở ví dụ này số người bằng số phút đã qua. Dòng in bỏ lần lượt đầu cuối và đầu tiên để tính hai tổng, mỗi tổng đều nhân với bề rộng 4/n. Cuối hàng, trapezoid nhận cả q lẫn t để tính diện tích hình thang ngay cả khi các lần ghi cách nhau không đều."),
+      "Vòng lặp thử 4, 8 rồi 40 khoảng. Vì linspace lấy cả hai đầu, n khoảng cần n + 1 mốc thời gian. Dòng q sao chép t vì ở ví dụ này số người bằng số phút đã qua. Dòng in bỏ lần lượt đầu cuối và đầu tiên để tính hai tổng, mỗi tổng đều nhân với bề rộng 4/n. Cuối hàng, trapezoid nhận cả q lẫn t để tính diện tích hình thang ngay cả khi các lần ghi cách nhau không đều."),
     p("If an older tutorial fails at np.trapz, use np.trapezoid as in the final line. NumPy 2.5.5 used here has removed the old name.",
       "Nếu chép mã từ hướng dẫn cũ mà gặp lỗi ở np.trapz, hãy đổi sang np.trapezoid như ở dòng cuối. Bản NumPy 2.5.5 dùng trong bài đã bỏ tên cũ."),
     h("Which area is a probability?",

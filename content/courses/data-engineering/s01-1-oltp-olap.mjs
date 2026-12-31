@@ -8,8 +8,8 @@ export default bai({
   noiDung: [
     h("One visitor at the desk",
       "Một người khách ở quầy"),
-    p("The visitor wants to know whether the booking covers the next three hours. The receptionist types an identifier, checks the start and duration, then might correct the reservation. That short sequence belongs to online transaction processing, or OLTP, where each operation handles a small piece of the current state.",
-      "Khách muốn biết lượt đặt có bao trọn ba giờ tới không. Nhân viên nhập mã, kiểm tra giờ bắt đầu và thời lượng rồi có thể sửa lượt đặt. Chuỗi thao tác ngắn đó thuộc xử lý giao dịch trực tuyến, gọi là OLTP, trong đó mỗi thao tác xử lý một phần nhỏ của trạng thái hiện tại."),
+    p("The visitor gives the receptionist booking number 1 and asks whether it covers the next three hours. The desk needs the start time and duration immediately, and if the visitor changes plans it may need to update that same record before the next person books. This work on a small piece of current data is called online transaction processing, or OLTP.",
+      "Khách đưa mã đặt số 1 rồi hỏi liệu mình có được dùng phòng suốt ba giờ tới không. Nhân viên cần biết ngay giờ bắt đầu và thời lượng, còn nếu khách đổi ý thì phải sửa ngay lượt ấy trước khi người tiếp theo đặt phòng. Cách xử lý từng phần nhỏ của dữ liệu hiện tại như vậy gọi là xử lý giao dịch trực tuyến (OLTP)."),
     p("Run the first lookup in the directory containing " + lab[0] + ".",
       "Bạn chạy phép tra cứu đầu tiên trong thư mục chứa " + lab[1] + "."),
     chay(`python sql.py <<'SQL'
@@ -19,16 +19,16 @@ WHERE booking_id = 1;
 SQL`,
       `booking_id,lab_id,starts_at,minutes,status
 1,4,2026-11-17 12:30:00,180,completed`, 'bash'),
-    p("The first line names the fields the desk needs, the second gives their source and the last picks out one booking. The answer says the reservation starts at 12:30 on 17 November and lasts 180 minutes. A completed status means you’re looking at a historical example, so treat the scene at the desk as a replay.",
-      "Dòng đầu nêu các trường quầy cần, dòng thứ hai chỉ nguồn và dòng cuối chọn một lượt đặt. Kết quả cho biết lượt này bắt đầu lúc 12 giờ 30 ngày 17 tháng 11 và kéo dài 180 phút. Trạng thái hoàn tất cho thấy bạn đang xem ví dụ trong quá khứ, nên hãy hình dung cảnh ở quầy được diễn lại."),
+    p("Why ask for the identifier again when the visitor just gave it to us? It lets the desk check that the answer belongs to the right booking before reading the room, time, duration and status. The next line names the file, and the last line selects booking 1, which started at 12:30 on 17 November and lasted 180 minutes. Since it’s already completed, we’re replaying an old interaction.",
+      "Khách đã đọc mã rồi, sao còn lấy mã ra xem? Nhân viên cần đối chiếu để chắc mình đang đọc đúng lượt trước khi xem phòng, giờ, thời lượng và trạng thái. Dòng tiếp theo chỉ tệp cần đọc, còn dòng cuối chọn lượt 1, bắt đầu lúc 12 giờ 30 ngày 17 tháng 11 và kéo dài 180 phút. Lượt này đã hoàn tất, nên ta đang diễn lại chuyện ở quầy."),
     p("The CSV reader can scan the file to find that line. A production booking table would usually have an index on the identifier, an auxiliary structure that points to matching records. With a unique key the database can look for one match and the application can reject a second record with the same identity.",
       "Bộ đọc CSV có thể quét tệp để tìm dòng đó. Bảng đặt phòng đang phục vụ khách thường có chỉ mục trên mã, tức cấu trúc phụ chỉ đến bản ghi khớp. Với khoá duy nhất, cơ sở dữ liệu có thể tìm một kết quả và ứng dụng có thể từ chối bản ghi thứ hai trùng mã."),
     p("Suppose two visitors ask for the last free slot at the same time. A transaction groups the checks and writes into a unit that can succeed or roll back together. The team still needs a rule that prevents overlapping reservations, because a unique booking number alone allows two different numbers for the same room and time.",
       "Giả sử hai khách cùng xin khung giờ trống cuối cùng. Giao dịch gom các bước kiểm tra và ghi thành một đơn vị cùng thành công hoặc cùng quay lui. Đội vẫn cần quy tắc ngăn lịch trùng nhau, vì mã đặt duy nhất vẫn cho phép hai mã khác nhau cùng phòng và giờ."),
     h("A question about all the visitors",
       "Câu hỏi về tất cả khách"),
-    p("Facilities can wait for a report if it covers the whole period. They need to combine thousands of records into a few totals, the kind of work called online analytical processing, or OLAP. The useful output may fit on a single screen even when the engine reads millions of input rows.",
-      "Đội vận hành có thể chờ nếu báo cáo bao quát cả kỳ. Họ cần gộp hàng nghìn bản ghi thành vài tổng số, kiểu công việc gọi là xử lý phân tích trực tuyến hay OLAP. Kết quả hữu ích có thể vừa một màn hình dù bộ máy đọc hàng triệu dòng đầu vào."),
+    p("The facilities team asks what happened in every room over the entire period. Looking up one booking at a time would leave someone at the desk adding minutes by hand, so we let the database combine thousands of visits into one total per room. This kind of work is called online analytical processing, or OLAP, and it can involve millions of records even when the answer fits on a single screen.",
+      "Đội vận hành lại hỏi chuyện gì đã diễn ra ở từng phòng suốt cả kỳ. Nếu tra từng mã, nhân viên ở quầy sẽ phải ngồi cộng phút bằng tay, nên ta để cơ sở dữ liệu gộp hàng nghìn lượt thành một tổng cho mỗi phòng. Kiểu công việc này gọi là xử lý phân tích trực tuyến (OLAP), có thể đụng tới hàng triệu bản ghi dù kết quả chỉ vừa một màn hình."),
     soDo("A[All bookings] --> B[Completed visits] --> C[Minutes by room] --> D[Three busiest rooms]",
       "A[Mọi lượt đặt] --> B[Lượt hoàn tất] --> C[Phút theo phòng] --> D[Ba phòng bận nhất]"),
     p("Here the team agrees to use completed minutes as a proxy for use. A proxy is a quantity we can measure that stands in for something harder to observe directly. A completed three-hour reservation may have ended early, so this measure alone cannot tell you how long the lights were on.",
@@ -45,8 +45,8 @@ SQL`,
 15,201,24480
 5,199,23760
 9,190,23700`, 'bash'),
-    p("The filter removes requests that never became completed visits. Grouping then gives each room one row, and the sum weights a three-hour booking three times as heavily as a one-hour booking. The final sort breaks ties by identifier before the limit picks three rooms.",
-      "Bộ lọc bỏ các yêu cầu chưa thành lượt hoàn tất. Sau khi gom nhóm, mỗi phòng có một dòng và phép cộng tính lượt ba giờ nặng gấp ba lượt một giờ. Bước sắp xếp cuối dùng mã phòng để phân định khi bằng nhau rồi mới lấy ba phòng."),
+    p("The opening line asks for two ways to describe each room, the number of visits and their total duration. After reading the file, the filter keeps completed visits and the grouping gives each room its own total, so a three-hour booking contributes three times as many minutes as a one-hour booking. Sorting by minutes and then room number determines which three rows survive the limit.",
+      "Dòng đầu yêu cầu mô tả mỗi phòng theo hai cách, bằng số lượt và tổng thời lượng. Sau khi đọc tệp, ta lọc lượt hoàn tất rồi gom riêng từng phòng, nên lượt ba giờ đóng góp số phút gấp ba lượt một giờ. Thứ tự theo số phút rồi mã phòng quyết định ba dòng nào được giữ lại."),
     p("Room 15 tops the list with 24,480 minutes. To make the staffing decision you would also want to know how those minutes fall across the day. Three busy evenings and a steady stream of morning visits can produce the same total while calling for different shifts.",
       "Phòng 15 dẫn đầu với 24.480 phút. Để quyết định bố trí nhân viên, bạn còn muốn biết các phút ấy rơi vào giờ nào trong ngày. Ba buổi tối đông khách và nhiều lượt rải đều các buổi sáng có thể cho cùng tổng nhưng cần ca trực khác nhau."),
     h("What should the stopwatch measure?",
@@ -57,6 +57,8 @@ SQL`,
       "Thông lượng (throughput) là lượng việc hoàn thành trong một đơn vị thời gian. Báo cáo xử lý sáu triệu dòng trong ba mươi giây đạt trung bình hai trăm nghìn dòng mỗi giây. Số ấy mô tả lượt quét, còn quản lý vẫn phải chờ ba mươi giây mới thấy kết quả."),
     p("Both kinds of work have both measures. During registration the team needs to sustain many confirmations per second while keeping individual waits short. For a nightly report the team may accept a longer wait as long as all the work finishes before the morning meeting.",
       "Cả hai loại công việc đều có hai thước đo này. Lúc mở lịch, đội cần duy trì nhiều lượt xác nhận mỗi giây trong khi giữ thời gian chờ từng lượt ngắn. Với báo cáo đêm, đội có thể chấp nhận chờ lâu hơn miễn mọi việc xong trước cuộc họp sáng."),
+    p("Consider what happens if the desk doubles the number of workers handling requests. The system may finish more confirmations per second, but if those workers all need to change the same room’s schedule, each can spend longer waiting for the others. That’s why I’d measure both the number of confirmations and the time the slowest customers spent waiting during a busy registration period.",
+      "Giả sử quầy tăng gấp đôi số tiến trình xử lý yêu cầu. Hệ thống có thể xác nhận được nhiều lượt hơn mỗi giây, nhưng nếu các tiến trình cùng cần sửa lịch một phòng thì mỗi bên lại phải chờ nhau lâu hơn. Bởi vậy khi mở lịch vào giờ cao điểm, tôi sẽ đo cả số lượt xác nhận lẫn thời gian chờ của nhóm khách chậm nhất."),
     loi("A developer adds an index on status because the report filters on it. Most rows are completed, so following entries back to the table may cost more than scanning it once. Inspect the actual plan and remember that every extra index also adds work for writes.",
       "Lập trình viên thêm chỉ mục trạng thái vì báo cáo lọc theo cột ấy. Phần lớn dòng đã hoàn tất, nên lần từ từng mục chỉ dẫn về bảng có thể tốn hơn quét bảng một lần. Bạn xem kế hoạch thực thi thực tế và nhớ mỗi chỉ mục thêm vào cũng khiến bên ghi làm thêm việc."),
     h("What happens when the desk asks every minute?",
@@ -85,8 +87,8 @@ FROM b WHERE lab_id = 4;
 SQL`,
       `requests,completed,minutes
 260,189,22320`, 'bash'),
-    p("The outer filter limits the population to room 4. The two inner filters narrow only the measures that require completion, leaving 260 requests visible beside 189 visits. The difference of 71 includes all other statuses, so calling them all cancellations would be misleading.",
-      "Bộ lọc ngoài giới hạn tập yêu cầu ở phòng 4. Hai bộ lọc trong chỉ thu hẹp phép đo cần trạng thái hoàn tất, nên vẫn thấy 260 yêu cầu cạnh 189 lượt. Chênh lệch 71 gồm mọi trạng thái còn lại, nên gọi tất cả là lượt huỷ sẽ gây hiểu nhầm."),
+    p("The first line gives the file a short name so the last line can restrict all three measures to room 4. The first count includes all 260 requests, while the next two expressions count and sum minutes only for the 189 completed visits. The difference of 71 covers every other status, so the receptionist would need a separate count before calling them cancellations.",
+      "Dòng đầu đặt tên ngắn cho tệp để dòng cuối giới hạn cả ba phép đo ở phòng 4. Phép đếm đầu lấy đủ 260 yêu cầu, còn hai biểu thức tiếp chỉ đếm và cộng phút cho 189 lượt hoàn tất. Chênh lệch 71 gồm mọi trạng thái còn lại, nên nhân viên cần đếm riêng trước khi gọi đó là lượt huỷ."),
     chay(`python sql.py <<'SQL'
 WITH b AS (SELECT * FROM read_csv('bookings.csv'))
 SELECT lab_id, count(*) AS visits, sum(minutes) AS minutes

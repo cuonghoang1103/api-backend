@@ -6,8 +6,8 @@ export default bai({
   noiDung: [
     h("How much of the stack do you need today?",
       "Hôm nay cần dựng đến đâu?"),
-    p("For the first question you need a way to run SQL over a few files. DuckDB is a database engine you can import into a Python process. It reads files on your laptop and returns the answer to that same process, so there’s no server to start or account to create.",
-      "Để trả lời câu đầu tiên, bạn chỉ cần chạy SQL trên vài tệp. DuckDB là bộ máy cơ sở dữ liệu mà bạn có thể nạp vào một tiến trình Python. Nó đọc tệp ngay trên laptop rồi trả kết quả cho tiến trình đó, nên bạn khỏi phải khởi động máy chủ hay tạo tài khoản."),
+    p("Why start with DuckDB? If your colleague sends you four files, you can import the engine into Python and ask it to read those very files. You can both check the same booking without wondering whether one of you connected to a database that was updated overnight.",
+      "Vì sao bắt đầu với DuckDB? Khi đồng nghiệp gửi bốn tệp, bạn nạp bộ máy này vào Python rồi hỏi ngay trên chính các tệp vừa nhận. Hai người có thể kiểm cùng một lượt đặt mà khỏi đoán xem có ai đang nối vào cơ sở dữ liệu vừa được cập nhật qua đêm không."),
     p("Budget about 4 GB of total RAM for the light route, with roughly 1 GB free for the lab. That’s a planning estimate for this small dataset, not a measured minimum. You can work through the entire course on this route by using local files, running transformations in Python or DuckDB and tracing the steps that would normally cross a network.",
       "Với mức nhẹ, bạn dự trù máy có khoảng 4 GB RAM tổng cộng, còn trống chừng 1 GB cho bài tập. Đây là mức ước lượng để học với bộ dữ liệu nhỏ này. Bạn có thể học hết khoá theo cách đó bằng tệp cục bộ, chạy biến đổi bằng Python hoặc DuckDB và lần theo các bước vốn diễn ra qua mạng."),
     p("If you have 16 GB of RAM, you can try the full lab with Docker Compose, which starts several cooperating services from one file. Allow roughly 8 GB for Docker and leave room for your editor and browser. If the laptop starts swapping memory to disk, stop the services and carry on with the same four files.",
@@ -16,8 +16,8 @@ export default bai({
       "A[Python sinh dữ liệu] --> B[Tệp CSV] --> C[Truy vấn DuckDB] --> D[Đối chiếu tổng]"),
     h("A directory both of you can recreate",
       "Thư mục mà cả hai cùng dựng lại được"),
-    p("Start in an empty directory called <code>labflow</code> with a recent Python 3 installation. Save the generator below as <code>labflow_seed.py</code> and keep the terminal in this directory throughout the lab. Its output paths are relative to the working directory, so running it from elsewhere creates a second set of files there.",
-      "Bạn tạo thư mục trống <code>labflow</code> trên máy có Python 3 bản gần đây. Bạn lưu đoạn sinh dữ liệu dưới đây thành <code>labflow_seed.py</code> rồi giữ terminal ở thư mục này trong suốt buổi lab. Đường dẫn đầu ra tính từ thư mục đang đứng, nên chạy ở chỗ khác sẽ tạo thêm một bộ tệp bên đó."),
+    p("Start with Python 3.12 or 3.13 in an empty directory called <code>labflow</code>. That choice matters later because the Dagster and Airflow versions used here don’t support Python 3.15. Save the generator as <code>labflow_seed.py</code> and run it from that directory, since it writes all four files wherever your terminal happens to be.",
+      "Bạn tạo thư mục trống <code>labflow</code> rồi dùng Python 3.12 hoặc 3.13. Chọn bản ngay từ đầu sẽ đỡ vướng lúc cài Dagster và Airflow vì các bản dùng trong bài chưa hỗ trợ Python 3.15. Bạn lưu bộ sinh thành <code>labflow_seed.py</code> rồi chạy ngay trong thư mục đó, vì chương trình ghi cả bốn tệp vào nơi terminal đang đứng."),
     mau("python", `"""Sinh dữ liệu mẫu LabFlow: chạy lại lúc nào cũng ra đúng cùng một bộ. Chỉ dùng thư viện chuẩn."""
 import csv, random
 from datetime import datetime, timedelta
@@ -57,8 +57,8 @@ save("bookings.csv", ["booking_id", "lab_id", "user_id", "status", "booked_at", 
 save("events.csv", ["event_id", "user_id", "lab_id", "event_name", "event_at", "received_at"], events)`),
     p("The generator starts its own random sequence with seed 2026. Each call to <code>pick(n)</code> scales the next random fraction into an integer from zero through n minus one. That makes the order of calls part of the dataset, so adding a random choice for an extra field can change thousands of later records.",
       "Bộ sinh khởi tạo dãy số ngẫu nhiên riêng với hạt giống 2026. Mỗi lần gọi <code>pick(n)</code>, nó đổi số thực tiếp theo thành số nguyên từ 0 đến n trừ 1. Thứ tự gọi vì thế cũng quyết định dữ liệu, nên thêm một lần chọn ngẫu nhiên cho cột mới có thể làm đổi hàng nghìn bản ghi phía sau."),
-    p("The first two lists give each room and user an identifier. The booking loop chooses a room and a user by those identifiers, sets a status and calculates an integer fee in đồng from the duration. The event loop runs separately, so a form submission in the event file need not have a matching booking.",
-      "Hai danh sách đầu cấp mã cho từng phòng và từng người dùng. Vòng lặp đặt phòng chọn phòng và người qua các mã ấy, gán trạng thái rồi tính phí bằng số nguyên đồng theo thời lượng. Vòng lặp sự kiện chạy riêng, nên một lần gửi biểu mẫu trong tệp sự kiện có thể chẳng có lượt đặt tương ứng."),
+    p("How does the generator decide what to charge? After assigning identifiers to the 20 rooms and 300 users, it draws a status and a duration for each booking. At 500 đồng a minute, a three-hour booking costs 90,000 đồng unless it was cancelled, in which case the fee is zero. The separate event loop knows nothing about those bookings, so a submission can have no matching reservation.",
+      "Bộ sinh tính phí thế nào? Sau khi cấp mã cho 20 phòng và 300 người, nó chọn trạng thái và thời lượng từng lượt đặt. Với giá 500 đồng mỗi phút, lượt ba giờ có phí 90.000 đồng, riêng lượt huỷ có phí bằng 0. Vòng lặp sinh sự kiện chạy độc lập nên có lần gửi biểu mẫu chẳng ứng với lượt đặt nào."),
     p("The final four calls to <code>save</code> write a header followed by rows in comma-separated values format, or CSV. The printed counts exclude the headers. Opening files in write mode replaces yesterday’s contents, so keep experiments in separate files.",
       "Bốn lần gọi <code>save</code> cuối cùng ghi dòng tên cột rồi tới các dòng dữ liệu ở dạng giá trị phân cách bằng dấu phẩy, gọi là CSV. Số dòng in ra đã bỏ dòng tiêu đề. Chế độ ghi thay thế nội dung cũ, nên bạn để các bản thử nghiệm ở tệp riêng."),
     h("Run the light lab",
@@ -76,8 +76,8 @@ python labflow_seed.py`),
 users.csv         300 rows
 bookings.csv     5000 rows
 events.csv      20000 rows`, 'bash'),
-    p("Save the next file as <code>sql.py</code> next to the generator. It opens a fresh in-memory database, reads the SQL you send it and executes the statements in order. The CSV writer prints the column names from the last result and then the rows, so the output fits in a terminal without a separate database client.",
-      "Bạn lưu đoạn tiếp theo thành <code>sql.py</code> cạnh bộ sinh. Nó mở một cơ sở dữ liệu mới trong RAM, đọc SQL bạn gửi rồi thực thi các câu theo thứ tự. Bộ ghi CSV in tên cột của kết quả cuối cùng rồi in từng dòng, nhờ vậy bạn xem được kết quả trong terminal mà không cần thêm ứng dụng khách."),
+    p("Save the following as <code>sql.py</code> next to the generator. After importing the CSV writer, the standard input module and DuckDB, the helper opens a fresh in-memory database. It reads everything you send it as SQL, runs the statements in order and writes the last result as CSV. The first output line names the columns so you can tell which total you’re reading.",
+      "Bạn lưu đoạn sau thành <code>sql.py</code> cạnh bộ sinh. Sau khi nạp bộ ghi CSV, mô-đun đọc đầu vào chuẩn và DuckDB, chương trình mở cơ sở dữ liệu mới trong RAM. Nó đọc toàn bộ SQL bạn gửi, chạy các câu theo thứ tự rồi ghi kết quả cuối dưới dạng CSV. Dòng đầu của đầu ra ghi tên cột để bạn biết đang đọc tổng nào."),
     mau("python", `import csv
 import sys
 import duckdb
@@ -87,8 +87,8 @@ result = db.execute(sys.stdin.read())
 writer = csv.writer(sys.stdout)
 writer.writerow(column[0] for column in result.description)
 writer.writerows(result.fetchall())`),
-    p("The two lines containing <code>SQL</code> tell the shell where the input begins and ends. DuckDB reads the booking file, groups matching statuses and counts each group. The final sort puts the groups in a predictable order even when the engine processes different chunks in parallel.",
-      "Hai dòng có chữ <code>SQL</code> báo cho shell biết phần đầu vào bắt đầu và kết thúc ở đâu. DuckDB đọc tệp đặt phòng, gom các dòng cùng trạng thái rồi đếm từng nhóm. Dòng sắp xếp cuối giữ thứ tự nhóm ổn định kể cả khi bộ máy xử lý nhiều phần dữ liệu song song."),
+    p("Between the two shell markers, ask for the status, a count of bookings and a sum of fees. The reader takes its rows from the booking file and the grouping starts a separate calculation for each status. Sorting by status makes it easy to compare the two runs line by line, especially when you want to find out which group accounts for a difference.",
+      "Giữa hai dấu mốc của shell, bạn yêu cầu hiện trạng thái, số lượt đặt và tổng phí. Bộ đọc lấy dòng từ tệp đặt phòng, rồi phép gom nhóm tính riêng cho từng trạng thái. Nhờ sắp theo trạng thái, hai người có thể so từng dòng để tìm đúng nhóm làm lệch tổng."),
     chay(`python sql.py <<'SQL'
 SELECT status, count(*) AS bookings, sum(fee_vnd) AS fees
 FROM read_csv('bookings.csv')
@@ -100,19 +100,24 @@ cancelled,875,0
 completed,3644,218010000
 no_show,336,20220000
 pending,145,8790000`, 'bash'),
-    loi("The first report adds the whole fee column because every row looks like a sale. Pending bookings and absences carry fees too, so the result overstates completed revenue. Agree on the status filter before comparing totals.",
-      "Báo cáo đầu tiên cộng cả cột phí vì nhìn dòng nào cũng giống một giao dịch bán hàng. Lượt đang chờ và lượt vắng mặt cũng có phí, nên tổng cao hơn doanh thu đã hoàn tất. Hai người cần thống nhất điều kiện lọc trạng thái trước khi so số."),
-    p("The generator and the query are separate commands. If you get four correct counts but the query still fails, check that the file is named <code>sql.py</code> and that the interpreter sees DuckDB. If the query runs but the totals differ, compare the source headers and the seed before editing the SQL.",
-      "Bộ sinh và truy vấn là hai lệnh riêng. Nếu bốn số đếm đúng mà truy vấn vẫn lỗi, bạn kiểm tên tệp <code>sql.py</code> và xem Python có nhận DuckDB không. Nếu truy vấn chạy nhưng tổng lệch, bạn so tên cột nguồn và hạt giống trước khi sửa SQL."),
+    loi("A colleague sums the whole fee column because every row looks like a sale. The output shows why the number is too high for completed visits, since absences and pending bookings carry fees too. Agree on the status filter before comparing totals.",
+      "Đồng nghiệp cộng cả cột phí vì thấy dòng nào cũng giống một giao dịch bán hàng. Kết quả cho thấy vì sao tổng ấy cao hơn phí lượt hoàn tất, bởi lượt vắng và lượt đang chờ cũng có phí. Hai người cần thống nhất điều kiện lọc trạng thái trước khi so tổng."),
+    p("If the two reports still disagree, look at the headers and the seed before editing the SQL. The generator can run with Python alone, but the query needs DuckDB in the active environment. If you used uv to create that environment, check that the terminal is using its interpreter.",
+      "Nếu hai báo cáo vẫn lệch, bạn xem lại tên cột và hạt giống trước khi sửa SQL. Bộ sinh chỉ cần Python, nhưng truy vấn cần DuckDB trong môi trường đang dùng. Nếu tạo môi trường bằng uv, bạn kiểm xem terminal đã dùng đúng trình Python của môi trường ấy chưa."),
     h("When the question involves more than one process",
       "Khi cần nhiều tiến trình cùng làm việc"),
-    p("The full lab gives PostgreSQL the job of accepting bookings and ClickHouse the job of answering questions over many bookings at once. Metabase is a browser interface for saving questions and displaying their answers. Compose gives these services a shared network where each can find the others by service name.",
-      "Ở mức đầy đủ, PostgreSQL nhận lượt đặt phòng còn ClickHouse trả lời câu hỏi cần xem nhiều lượt cùng lúc. Metabase cho bạn lưu câu hỏi và hiển thị kết quả trên trình duyệt. Compose tạo mạng chung để các dịch vụ tìm nhau qua tên khai trong tệp."),
-    p("Save this as <code>compose.yaml</code> for an isolated lab with synthetic data. Docker images package each service, and named volumes keep its files between restarts. The password is a disposable local example, and only the browser port is published, on the loopback address of your own machine.",
-      "Bạn lưu đoạn này thành <code>compose.yaml</code> cho phòng lab riêng chỉ chứa dữ liệu giả. Mỗi image Docker đóng gói một dịch vụ, còn volume có tên giữ tệp qua các lần khởi động lại. Mật khẩu chỉ dùng cho ví dụ cục bộ và chỉ cổng giao diện web được mở trên địa chỉ vòng lặp của máy bạn."),
+    p("Suppose the manager now wants to open the report in a browser while customers keep booking rooms. In the full lab, PostgreSQL accepts bookings and ClickHouse answers questions about many bookings at once. Metabase gives the manager a place to save questions and view answers, and Compose gives the three services a network where each can find the others by name.",
+      "Giả sử quản lý muốn mở báo cáo trên trình duyệt trong lúc khách vẫn đặt phòng. Ở mức đầy đủ, PostgreSQL nhận lượt đặt còn ClickHouse trả lời câu hỏi về nhiều lượt cùng lúc. Metabase cho quản lý nơi lưu câu hỏi và xem kết quả, còn Compose tạo mạng chung để ba dịch vụ tìm nhau qua tên."),
+    p("Save this as <code>compose.yaml</code> for an isolated lab with synthetic data. Docker images package each service, and named volumes keep its files between restarts. The password is a disposable local example, and all three ports listen only on your own machine.",
+      "Bạn lưu đoạn này thành <code>compose.yaml</code> cho phòng lab riêng chỉ chứa dữ liệu giả. Mỗi image Docker đóng gói một dịch vụ, còn volume có tên giữ tệp qua các lần khởi động lại. Mật khẩu chỉ dùng cho ví dụ cục bộ và cả ba cổng chỉ nghe trên máy bạn."),
+    p("Why set a memory limit on each service? A large ClickHouse query could otherwise crowd out the browser you need to inspect its result. The limits below are starting budgets for the small lab, so if a query hits the ceiling, try a smaller input or tune the cache before raising it.",
+      "Vì sao đặt trần RAM cho từng dịch vụ? Một truy vấn ClickHouse lớn có thể chiếm hết bộ nhớ của cả trình duyệt bạn đang dùng để xem kết quả. Các mức dưới đây dành cho lab nhỏ, nên nếu truy vấn chạm trần, bạn thử thu nhỏ đầu vào hoặc chỉnh bộ nhớ đệm trước khi tăng giới hạn."),
     mau("yaml", `services:
   postgres:
     image: postgres:16
+    mem_limit: 1g
+    ports:
+      - "127.0.0.1:5432:5432"
     environment:
       POSTGRES_DB: labflow
       POSTGRES_USER: lab
@@ -121,44 +126,42 @@ pending,145,8790000`, 'bash'),
       - pg:/var/lib/postgresql/data
   clickhouse:
     image: clickhouse/clickhouse-server:26.8
+    mem_limit: 4g
+    ports:
+      - "127.0.0.1:8123:8123"
     environment:
       CLICKHOUSE_USER: lab
       CLICKHOUSE_PASSWORD: lab-only
     volumes:
       - ch:/var/lib/clickhouse
   metabase:
-    image: metabase/metabase:latest
+    image: metabase/metabase:v0.66.4
+    mem_limit: 2g
     ports:
       - "127.0.0.1:3000:3000"
     environment:
       MB_DB_FILE: /data/metabase.db
     volumes:
       - mb:/data
-  minio:
-    profiles: ["objects"]
-    image: minio/minio
-    command: server /data
-    volumes:
-      - objects:/data
+
 volumes:
   pg:
   ch:
-  mb:
-  objects:`),
-    p("The PostgreSQL settings create a database and user on first initialization. The ClickHouse settings give the lab its own login, and the Metabase file stores saved questions separately from the data they query. From inside Metabase, use <code>postgres</code> as the database host because localhost there refers to the Metabase container itself.",
-      "Các thiết lập PostgreSQL tạo cơ sở dữ liệu và người dùng khi khởi tạo lần đầu. ClickHouse có tài khoản riêng cho lab, còn tệp của Metabase lưu câu hỏi tách khỏi dữ liệu mà câu hỏi truy vấn. Từ trong Metabase, bạn dùng <code>postgres</code> làm tên máy chủ vì localhost ở đó chỉ chính container Metabase."),
-    p("The optional MinIO service imitates the object storage interface you’ll meet with R2, where a file is addressed by a bucket and a key. Its profile keeps it out of a normal startup. For the first file exercises, a directory on disk plays the part of a bucket and the relative path plays the part of a key.",
-      "Dịch vụ MinIO tuỳ chọn mô phỏng giao diện kho đối tượng như R2, nơi bạn tìm tệp bằng tên thùng chứa và khoá. Nhờ cấu hình profile, nó chỉ chạy khi bạn yêu cầu. Với các bài tập tệp đầu tiên, thư mục trên đĩa đóng vai thùng chứa còn đường dẫn tương đối đóng vai khoá."),
-    p("The optional installation and Compose commands below are for reading only and were not run here. The dbt adapter lets you define tables through SQL files, while Dagster and Airflow coordinate jobs that depend on one another. Choose one coordinator when you reach scheduling and give Airflow its own environment to keep its dependencies separate.",
-      "Các lệnh cài đặt và Compose tuỳ chọn dưới đây thuộc phần đọc hiểu, chưa chạy. Bộ kết nối dbt cho phép bạn định nghĩa bảng bằng tệp SQL, còn Dagster và Airflow điều phối các công việc phụ thuộc nhau. Đến phần lập lịch, bạn chọn một công cụ điều phối và dành môi trường riêng cho Airflow để tách các gói phụ thuộc."),
+  mb:`),
+    p("Read each service from the image down to its volume. PostgreSQL creates the lab database and user on first startup, then keeps its data in <code>pg</code>. ClickHouse uses its own login and stores its tables in <code>ch</code>, while Metabase keeps saved questions in the file under <code>mb</code>.",
+      "Bạn đọc cấu hình từng dịch vụ từ image xuống volume. Lần đầu khởi động, PostgreSQL tạo cơ sở dữ liệu và tài khoản cho lab rồi lưu dữ liệu vào <code>pg</code>. ClickHouse dùng tài khoản riêng và giữ bảng trong <code>ch</code>, còn Metabase lưu câu hỏi vào tệp bên trong <code>mb</code>."),
+    p("From Python on your laptop, connect to PostgreSQL at <code>127.0.0.1:5432</code> or use the ClickHouse HTTP port at <code>127.0.0.1:8123</code>. Inside Metabase, use <code>postgres</code> as the host because localhost there points back to Metabase itself. For the file exercises a directory plays the part of a bucket, with each relative path acting as an object key.",
+      "Từ Python trên laptop, bạn nối PostgreSQL qua <code>127.0.0.1:5432</code> hoặc dùng cổng HTTP của ClickHouse ở <code>127.0.0.1:8123</code>. Trong Metabase, bạn điền tên máy chủ là <code>postgres</code> vì localhost ở đó trỏ về chính Metabase. Khi thực hành với tệp, bạn dùng thư mục làm thùng chứa và đường dẫn tương đối làm khoá của từng đối tượng."),
+    p("These optional installation and Compose commands are for reading only and were not run here. The first line installs the DuckDB adapter for dbt and the Dagster scheduler in your active environment. If you choose Airflow instead, the next two commands create a separate Python 3.13 environment and use the constraints for that exact combination of Python and Airflow to select compatible dependencies.",
+      "Các lệnh cài đặt và Compose dưới đây thuộc phần đọc hiểu, chưa chạy. Dòng đầu cài bộ kết nối DuckDB cho dbt cùng công cụ điều phối Dagster vào môi trường đang dùng. Nếu chọn Airflow, hai lệnh tiếp theo tạo môi trường Python 3.13 riêng rồi dùng tệp ràng buộc ứng với đúng cặp phiên bản Python và Airflow để chọn các gói tương thích."),
     mau("bash", `python -m pip install dbt-duckdb dagster
-python -m venv .airflow
-.airflow/bin/python -m pip install apache-airflow
+python3.13 -m venv .airflow
+.airflow/bin/python -m pip install "apache-airflow==3.4.1" \\
+  --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.4.1/constraints-3.13.txt"
 docker compose up -d
 docker compose ps`),
-    mau("bash", `docker compose --profile objects up -d minio`),
-    p("A running container tells you that a process started. It takes another step to load the CSV files and another to connect a reporting tool, so a blank dashboard on the first visit is expected. Stop the lab with <code>docker compose down</code> when you finish and keep the volumes for next time.",
-      "Container đang chạy cho biết tiến trình đã khởi động. Bạn còn phải nạp tệp CSV rồi kết nối công cụ báo cáo, nên lần đầu mở lên thấy bảng điều khiển trống là bình thường. Khi học xong, bạn dùng <code>docker compose down</code> để dừng lab và giữ lại các volume cho lần sau."),
+    p("The last two commands start the services in the background and show their status. Once Metabase is ready, open <code>http://127.0.0.1:3000</code> and expect an empty dashboard until you load the CSV files and connect a database. The Compose file lacks Kafka, Kafka Connect and logical logging for PostgreSQL, so the server setup in lesson 3.3 is for reading only. When you finish, <code>docker compose down</code> stops the services while keeping the named volumes.",
+      "Hai lệnh cuối khởi động dịch vụ dưới nền rồi hiện trạng thái. Khi Metabase sẵn sàng, bạn mở <code>http://127.0.0.1:3000</code> và sẽ thấy bảng điều khiển trống cho đến khi nạp CSV và kết nối cơ sở dữ liệu. Tệp Compose thiếu Kafka, Kafka Connect và cấu hình ghi nhật ký logic cho PostgreSQL, nên phần máy chủ ở bài 3.3 chỉ để đọc hiểu. Học xong, bạn dùng <code>docker compose down</code> để dừng dịch vụ mà vẫn giữ các volume có tên."),
   ],
   may: true, phut: 35,
   viec: [

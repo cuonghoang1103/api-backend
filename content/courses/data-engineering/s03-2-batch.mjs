@@ -8,12 +8,12 @@ export default bai({
   noiDung: [
     h("What is the unit of a run?",
       "Mỗi lần chạy xử lý đơn vị nào?"),
-    p("A batch is a bounded collection of records processed together. It might be a file for one day or the set of rows visible in one database snapshot. A scheduled job decides when to start, while the batch definition tells it what belongs in that run.",
-      "Một đợt (batch) là tập bản ghi có giới hạn được xử lý cùng nhau. Đó có thể là tệp của một ngày hoặc tập dòng nhìn thấy trong một bản chụp cơ sở dữ liệu. Tác vụ định kỳ quyết định khi nào bắt đầu, còn định nghĩa đợt cho biết lần ấy gồm những gì."),
+    p("If the job starts at midnight, does it include a booking edited one second later? The schedule alone cannot answer that question. You need a boundary that says which records to process together, and that bounded set is called a batch. For LabFlow it might be one day’s file or the rows visible when a database snapshot began.",
+      "Nếu tác vụ bắt đầu lúc nửa đêm thì có lấy lượt đặt được sửa sau đó một giây không? Chỉ nhìn lịch chạy bạn chưa trả lời được. Bạn cần ranh giới xác định bản ghi nào được xử lý cùng nhau, và tập có giới hạn ấy gọi là một đợt (batch). Với LabFlow, đó có thể là tệp một ngày hoặc các dòng nhìn thấy lúc tạo bản chụp cơ sở dữ liệu."),
     p("A full extraction reads the entire chosen population every time. For a directory of twenty rooms this is often the easiest option because the loader can replace the previous copy after checking the new one. It can even detect a missing room by comparing the two complete sets of identifiers.",
       "Trích toàn bộ (full extraction) đọc hết tập đã chọn mỗi lần. Với danh sách hai mươi phòng, đây thường là lựa chọn dễ nhất vì bộ nạp có thể thay bản trước sau khi kiểm bản mới. Nó còn phát hiện được phòng biến mất bằng cách so hai tập mã đầy đủ."),
-    p("An incremental extraction reads only changes since a saved position. That position is called a watermark here, and it records how far the loader has successfully processed the source. The source needs a reliable way to expose a change, such as a timestamp updated on every edit.",
-      "Trích tăng dần (incremental extraction) chỉ đọc thay đổi kể từ vị trí đã lưu. Vị trí này gọi là mốc tiến độ (watermark), ghi bộ nạp đã xử lý thành công tới đâu trong nguồn. Nguồn cần cách đáng tin để thể hiện thay đổi, chẳng hạn mốc thời gian được cập nhật mỗi lần sửa."),
+    p("For bookings, copying the whole history every night means rereading thousands of unchanged rows. If the application stamps each edit with its update time, the loader can start from the last position it successfully processed and fetch only later changes. This is incremental extraction, and the saved position is the watermark that lets the next run pick up where the previous one stopped.",
+      "Với lượt đặt, chép cả lịch sử mỗi đêm khiến ta đọc lại hàng nghìn dòng giữ nguyên. Nếu ứng dụng ghi giờ mỗi lần sửa, bộ nạp có thể bắt đầu từ vị trí đã xử lý thành công cuối cùng rồi chỉ lấy thay đổi sau đó. Cách này gọi là trích tăng dần (incremental extraction), còn vị trí đã lưu là mốc tiến độ (watermark) để lần sau đọc tiếp đúng chỗ."),
     p("Test whether the update timestamp alone can distinguish every record in " + lab[0] + ".",
       "Bạn kiểm xem riêng giờ cập nhật có phân biệt được từng bản ghi trong " + lab[1] + "."),
     chay(`python sql.py <<'SQL'
@@ -35,10 +35,12 @@ SQL`,
 2026-09-02 22:48:00,2,1907,3340`, 'bash'),
     p("Grouping by the update time and filtering to groups with duplicates reveals the earliest tie. Suppose a page ends with booking 1907 at 22:48 on 2 September. A strict comparison with that timestamp would skip booking 3340 even though the loader has never seen it.",
       "Gom theo giờ cập nhật rồi lọc nhóm trùng cho thấy lần trùng sớm nhất. Giả sử trang kết thúc ở lượt 1907 lúc 22 giờ 48 ngày 2 tháng 9. Phép so lớn hơn hẳn mốc đó sẽ bỏ lượt 3340 dù bộ nạp chưa từng thấy nó."),
+    p("You’ll meet the same word in lesson 10.2, where it answers a different question. Here the watermark tells the loader where to resume reading bookings, whereas a streaming watermark estimates how far event time has advanced so the system can decide when to close a reporting window.",
+      "Bạn sẽ gặp lại chữ này ở bài 10.2 khi cần trả lời câu hỏi khác. Ở đây watermark cho bộ nạp biết đọc tiếp lượt đặt từ đâu, còn trong xử lý luồng, nó ước lượng giờ sự kiện đã tiến tới đâu để hệ thống quyết định lúc chốt một khoảng báo cáo."),
     h("Give the position a second component",
       "Thêm thành phần thứ hai cho vị trí"),
-    p("Use the pair of update time and booking identifier as the position. The next query asks for pairs that sort after the last saved pair, comparing the identifier only when the times tie. Its ordering uses the same two fields so that the last returned row can become the next position.",
-      "Bạn dùng cặp giờ cập nhật và mã đặt làm vị trí. Truy vấn tiếp theo lấy cặp đứng sau cặp đã lưu cuối, chỉ so mã khi giờ bằng nhau. Nó sắp theo đúng hai trường để dòng cuối trả về có thể trở thành vị trí tiếp theo."),
+    p("After booking 1907, what comes next? The query asks for both the update time and the booking identifier, then reads the file and compares each pair with the saved pair. When the times tie, the larger identifier wins. Sorting by the same pair before taking three rows lets the loader save the last row as its next starting point.",
+      "Sau lượt 1907 là lượt nào? Truy vấn lấy cả giờ cập nhật lẫn mã đặt, rồi đọc tệp và so từng cặp với cặp đã lưu. Khi giờ bằng nhau, mã lớn hơn đứng sau. Nhờ sắp theo cùng cặp trước khi lấy ba dòng, bộ nạp có thể lưu dòng cuối làm điểm bắt đầu kế tiếp."),
     chay(`python sql.py <<'SQL'
 SELECT updated_at, booking_id
 FROM read_csv('bookings.csv')
@@ -100,8 +102,8 @@ FROM dest;
 SQL`,
       `n,ids,revenue
 5000,5000,218010000`, 'bash'),
-    p("The two ranges meet at midnight without overlapping. Each transaction removes destination rows whose identifiers are in the delta and then inserts that same delta. The second pass replaces its own work, leaving 5,000 unique bookings and the original completed total.",
-      "Hai khoảng gặp nhau lúc nửa đêm mà không chồng nhau. Mỗi giao dịch xoá dòng đích có mã nằm trong phần thay đổi rồi chèn chính phần đó. Lượt hai thay kết quả của mình, để lại 5.000 lượt riêng biệt và tổng hoàn tất ban đầu."),
+    p("The first three statements copy the source, put everything before October in the destination and set aside the later rows as the delta. Each transaction removes matching keys before inserting that delta, so the second pass replaces the very rows it just added. Only then do we count rows and identifiers and check completed revenue. Both counts reach 5,000 and the total is back at 218,010,000 đồng.",
+      "Ba câu đầu chép nguồn, đưa mọi dòng trước tháng Mười vào đích rồi để riêng phần sau làm tập thay đổi. Mỗi giao dịch xoá khoá khớp trước khi chèn tập ấy, nên lượt thứ hai thay đúng các dòng vừa thêm. Đến đây ta mới đếm dòng, đếm mã và kiểm doanh thu hoàn tất. Cả hai số đếm đều đạt 5.000 và tổng trở về 218.010.000 đồng."),
     p("This example assumes one source row per key and one writer. With several versions in a batch, choose the latest valid version per key first and prevent an older retry from overwriting a newer update. The timestamp alone may need a source sequence to distinguish those versions.",
       "Ví dụ này giả định mỗi khoá có một dòng nguồn và chỉ một bên ghi. Nếu đợt chứa nhiều phiên bản, bạn chọn bản hợp lệ mới nhất cho từng khoá trước rồi ngăn lần thử cũ ghi đè cập nhật mới. Riêng mốc thời gian có thể cần thêm số thứ tự từ nguồn để phân biệt các phiên bản."),
     chay(`python sql.py <<'SQL'
@@ -146,6 +148,7 @@ SQL`,
   ],
   tiep: link("data-engineering", "dataeng-3-3-cdc-debezium", "3.3 — Change data capture with Debezium", "3.3 — CDC bằng Debezium"),
   lien: [
+    link("data-engineering", "dataeng-10-2-cua-so", "10.2 — Windows, late data and watermarks", "10.2 — Cửa sổ thời gian, dữ liệu đến trễ và watermark"),
     link("background-jobs", "job-4-1-cron", "Cron in a multi-instance world", "Cron khi chạy nhiều máy"),
     link("postgresql", "postgresql-11-2-mvcc", "Snapshots and MVCC", "Ảnh chụp dữ liệu và MVCC"),
   ],

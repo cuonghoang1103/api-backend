@@ -8,8 +8,8 @@ export default bai({
   noiDung: [
     h("A star around the visit",
       "Ngôi sao quanh lượt dùng phòng"),
-    p("Start with the grain from the previous lesson, one row for each completed booking. Put that fact in the centre and let it point directly to a room, a visitor and a calendar day. Draw those links and you get a star schema, with a dimension at the end of each arm.",
-      "Bạn bắt đầu với độ hạt ở bài trước, mỗi lượt đặt hoàn tất một dòng. Đặt fact đó ở giữa rồi cho nó trỏ thẳng tới phòng, khách và ngày trên lịch. Vẽ các liên kết ấy ra, bạn có lược đồ sao (star schema) với một chiều ở đầu mỗi cánh."),
+    p("Imagine a new analyst opening the database and asking where to find the department for booking 1. In a star schema, the answer is one link away because the visit fact sits in the middle and points directly to dimensions for room, visitor and calendar day. Draw each link and you’ll see how the design got its name. The centre still has one row per completed booking, so adding a new description need not change the count.",
+      "Bạn hình dung chuyên viên mới mở cơ sở dữ liệu rồi hỏi tìm khoa của lượt đặt 1 ở đâu. Trong lược đồ sao (star schema), chỉ cần đi qua một liên kết vì fact lượt dùng phòng nằm giữa và trỏ thẳng tới các chiều phòng, khách và ngày trên lịch. Vẽ các liên kết ra, bạn sẽ thấy vì sao có tên ấy. Ở giữa vẫn là mỗi lượt hoàn tất một dòng, nên thêm mô tả chưa cần làm đổi số lượt."),
     p("For the examples, keep the room and user files alongside the bookings in " + lab[0] + ".",
       "Trong các ví dụ, bạn giữ tệp phòng và người dùng cạnh tệp đặt phòng trong " + lab[1] + "."),
     p("A room row already carries its department name. The analyst can therefore group by department after just one join, without bringing in visitors or dates. If the request changes to revenue by visitor role, the analyst can follow a different arm of the same star.",
@@ -31,8 +31,8 @@ Chemistry,580,34500000`, 'bash'),
       "Thiết kế này lặp tên khoa cho từng phòng thuộc khoa ấy. Nếu một nhãn bị viết sai, báo cáo có thể tách một khoa thành hai nhóm. Người bảo trì chiều phòng cần cách áp dụng sửa đổi cho mọi phòng liên quan cùng lúc."),
     h("When a department gets its own table",
       "Khi khoa có bảng riêng"),
-    p("Suppose the team also tracks a department’s budget owner and reporting region. Repeating all those fields for each room makes updates harder, so the team creates one department record and stores its key in each room. Breaking a dimension into linked tables this way produces a snowflake schema.",
-      "Giả sử đội còn theo dõi người quản lý ngân sách và vùng báo cáo của khoa. Lặp các trường ấy cho từng phòng khiến cập nhật khó hơn, nên đội tạo một bản ghi khoa rồi lưu khoá của nó ở từng phòng. Tách chiều thành bảng liên kết kiểu này tạo lược đồ bông tuyết (snowflake schema)."),
+    p("Suppose Biology changes its budget owner. With the owner’s name on every room, a single missed update leaves two people apparently responsible for the same budget. Give the department its own record and let each room point to it, and the correction can happen in one place. This way of splitting a dimension into linked tables is called a snowflake schema.",
+      "Giả sử Biology đổi người phụ trách ngân sách. Nếu tên người ấy nằm trên từng phòng, chỉ cần sót một lần sửa là báo cáo sẽ hiện hai người cùng phụ trách một khoản. Bạn tách khoa thành bản ghi riêng để mỗi phòng trỏ về đó, nhờ vậy chỉ cần sửa một nơi. Cách tách chiều thành các bảng liên kết gọi là lược đồ bông tuyết (snowflake schema)."),
     soDo("A[Visit fact] --> B[Room key] --> C[Department key] --> D[Department label]",
       "A[Fact lượt dùng phòng] --> B[Khoá phòng] --> C[Khoá khoa] --> D[Nhãn khoa]"),
     p("A department can now be renamed by editing one record if the key stays stable. In the sample, the only department identifier is its name, so the exercise uses that name as a temporary key. In a real system, choose an identifier that survives a spelling correction and keep the label as a separate attribute.",
@@ -59,8 +59,8 @@ Physics,1282,77370000
 Biology,910,54180000
 Computing,872,51960000
 Chemistry,580,34500000`, 'bash'),
-    p("The first view selects the keys and fee for each visit. The second follows both keys and gives the two department labels different names, which protects the reader from accidentally grouping by the visitor’s department. The last query reads as if the result were a single table.",
-      "Khung nhìn đầu chọn khoá và phí cho mỗi lượt. Khung nhìn thứ hai theo cả hai khoá rồi đặt tên khác nhau cho hai nhãn khoa, giúp người đọc tránh vô tình gom theo khoa của khách. Truy vấn cuối đọc như thể kết quả là một bảng duy nhất."),
+    p("The first view keeps the booking, room and visitor keys with the fee, filtering out unfinished visits before either lookup. The second follows the room key to the room directory and the user key to the visitor directory. Giving the two department columns different names lets the last query group by the room’s owner and rank the totals without making the analyst guess which faculty is meant.",
+      "Khung nhìn đầu giữ mã đặt, phòng, khách cùng phí và lọc lượt chưa hoàn tất trước khi tra cứu. Khung nhìn thứ hai theo mã phòng tới danh sách phòng rồi theo mã người dùng tới danh sách khách. Nhờ đặt tên khác nhau cho hai cột khoa, truy vấn cuối có thể gom theo khoa quản lý phòng rồi xếp hạng mà chuyên viên khỏi đoán đang nói đến khoa nào."),
     p("Here a view stores the recipe, so the engine can still perform joins when you query it. To pay the join cost only at refresh time, store the result as a physical table. A column store can compress repeated labels and read just the columns needed for a particular report.",
       "Ở đây khung nhìn lưu công thức nên bộ máy vẫn có thể thực hiện các phép nối lúc bạn truy vấn. Muốn chỉ tốn công nối khi làm mới, bạn lưu kết quả thành bảng vật lý. Kho cột có thể nén nhãn lặp rồi chỉ đọc những cột cần cho báo cáo cụ thể."),
     loi("A developer copies every user field into the wide table because adding columns is easy. A team that only needs departmental totals now has access to email addresses. Select the fields the report needs and give readers access to an aggregate when individual visits are unnecessary.",
@@ -113,8 +113,8 @@ Physics,1282,77370000
 Biology,910,54180000
 Computing,872,51960000
 Chemistry,580,34500000`, 'bash'),
-    p("The distinct step makes one department row per name. Without it, each room could match every other room with that name and multiply the revenue. Both joins preserve the visit grain here, so all four totals agree.",
-      "Bước lấy giá trị phân biệt tạo một dòng khoa cho mỗi tên. Thiếu bước ấy, mỗi phòng có thể khớp với mọi phòng cùng khoa và nhân doanh thu lên. Cả hai phép nối giữ độ hạt lượt dùng phòng nên cả bốn tổng đều khớp."),
+    p("Start with the room directory, then take distinct department names from it. Without that step, each room could match every other room with the same name and multiply the revenue. The third block keeps the room and fee for completed visits, so the final query can follow the room link first and the department link second. Sorting by fees gives the same four totals as the star because each visit still finds just one department.",
+      "Bạn bắt đầu từ danh sách phòng rồi lấy các tên khoa phân biệt. Thiếu bước ấy, mỗi phòng có thể khớp với mọi phòng cùng khoa khiến doanh thu tăng nhiều lần. Khối thứ ba giữ phòng và phí cho lượt hoàn tất, nên truy vấn cuối lần theo liên kết phòng rồi mới tới khoa. Sắp theo phí cho ra bốn tổng như lược đồ sao vì mỗi lượt vẫn chỉ tìm được một khoa."),
     p("For a spelling fix, edit the department label once in a snowflake with stable keys, update the matching rooms in the star and refresh the stored wide rows. For a transfer, change the room’s department key or label and decide whether to rebuild past visits. The answer depends on whether the report describes today’s organisation or the one at the time of each visit.",
       "Với lỗi chính tả, bạn sửa nhãn khoa một lần trong bông tuyết có khoá ổn định, sửa các phòng liên quan trong lược đồ sao rồi làm mới dòng rộng đã lưu. Với việc chuyển khoa, bạn đổi khoá hoặc nhãn khoa của phòng rồi quyết định có dựng lại lượt cũ không. Câu trả lời tuỳ báo cáo mô tả tổ chức hôm nay hay lúc khách đến."),
   ],

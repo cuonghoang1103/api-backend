@@ -8,14 +8,14 @@ export default bai({
   noiDung: [
     h("Where does the business rule run?",
       "Quy tắc nghiệp vụ chạy ở đâu?"),
-    p("Extract means taking a copy from the source. Transform means changing the shape or meaning of that copy, perhaps by converting text into numbers or selecting completed visits. Load means putting the result into its destination so another process can use it.",
-      "Trích (extract) là lấy bản sao từ nguồn. Biến đổi (transform) là thay hình dạng hoặc ý nghĩa của bản sao, chẳng hạn đổi văn bản thành số hoặc chọn lượt hoàn tất. Nạp (load) là đưa kết quả tới đích để tiến trình khác sử dụng."),
+    p("To answer the manager, start by copying the booking file out of the application. That’s extraction, and it gives you a chance to inspect the original fees before changing anything. Turning the text into numbers and deciding which statuses count are transformations. Putting the result where the reporting team can query it is the load, but how much of that work should happen before the data gets there?",
+      "Để trả lời quản lý, bạn chép tệp đặt phòng ra khỏi ứng dụng. Đó là bước trích xuất (extract), cho phép bạn xem phí ban đầu trước khi sửa gì. Đổi chữ thành số và quyết định tính trạng thái nào thuộc bước biến đổi (transform). Đưa kết quả đến nơi đội báo cáo truy vấn được là bước nạp (load), nhưng nên làm bao nhiêu việc trước khi dữ liệu tới đó?"),
     p("In extract, transform, load, or ETL, the import process applies its rules before it writes to the analytical database. That can be a good fit when the destination should receive only a small set of approved fields. A separate process can remove contact details and reject malformed records before either reaches the analysts.",
       "Với trích, biến đổi rồi nạp (ETL), tiến trình nhập áp dụng quy tắc trước khi ghi vào cơ sở dữ liệu phân tích. Cách này hợp khi đích chỉ nên nhận một tập nhỏ các trường đã duyệt. Tiến trình riêng có thể bỏ thông tin liên hệ và loại bản ghi sai dạng trước khi chúng tới chuyên viên."),
     p("Use the SQL helper to compare the two orders on " + lab[0] + ".",
       "Bạn dùng tệp hỗ trợ SQL để so hai thứ tự trên " + lab[1] + "."),
-    p("The first query illustrates the transformation that an ETL job could run against the extracted file. It groups completed bookings by room and ranks them by fees. The three rows on screen are a preview, so a real load would omit the limit to preserve every room.",
-      "Truy vấn đầu minh hoạ phép biến đổi mà tác vụ ETL có thể chạy trên tệp đã trích. Nó gom lượt hoàn tất theo phòng rồi xếp hạng theo phí. Ba dòng trên màn hình là bản xem trước, nên lần nạp thật sẽ bỏ giới hạn để giữ mọi phòng."),
+    p("In the first query, ask for the room number, visit count and sum of fees. Read the extracted file and keep completed bookings, then group by room and sort by revenue, using room number to break ties. The limit lets you inspect three rows before loading the result. Remove it for the actual load, or the manager will only ever see those three rooms.",
+      "Trong truy vấn đầu, bạn lấy mã phòng, số lượt và tổng phí. Sau khi đọc tệp đã trích, bạn giữ lượt hoàn tất rồi gom theo phòng và xếp theo doanh thu, dùng mã phòng để phân định khi bằng nhau. Giới hạn giúp bạn xem trước ba dòng. Khi nạp thật, bạn bỏ giới hạn ấy, nếu không quản lý sẽ chỉ thấy ba phòng này."),
     chay(`python sql.py <<'SQL'
 SELECT lab_id, count(*) AS visits, sum(fee_vnd) AS revenue
 FROM read_csv('bookings.csv')
@@ -36,8 +36,8 @@ SQL`,
       "Đó là một lý do ELT trở nên hấp dẫn khi cơ sở dữ liệu phân tích ngày càng xử lý tốt lượt quét lớn. Đội có thể viết phép tính bằng SQL, duyệt cùng các mô hình khác rồi chạy lại riêng đầu ra bị ảnh hưởng. Đội vẫn phải dự trù tài nguyên cho lượt quét và bảo vệ bản sao nguồn khỏi việc sửa tuỳ tiện."),
     soDo("A[Extracted file] --> B[Raw records] --> C[Staging with types] --> D[Room revenue mart]",
       "A[Tệp đã trích] --> B[Bản ghi thô] --> C[Vùng chuẩn hoá kiểu] --> D[Bảng doanh thu theo phòng]"),
-    p("The raw layer keeps the values as close as practical to what arrived. The staging layer gives them consistent types and names so later calculations can use them safely. A mart is a table prepared for a particular audience or question, in this case the facilities team’s room ranking.",
-      "Lớp thô (raw) giữ giá trị sát nhất có thể với lúc nhận. Lớp chuẩn hoá (staging) đặt kiểu và tên nhất quán để phép tính sau dùng an toàn. Mart là bảng chuẩn bị cho nhóm người đọc hoặc câu hỏi cụ thể, ở đây là bảng xếp hạng phòng của đội vận hành."),
+    p("Suppose the analyst wants to see why the fee for booking 1 is 90,000 đồng. The raw layer gives them the fields as they arrived, while staging converts the fee to a number and brings the names into line with the other files. The facilities team wants one row per room, so we use those prepared records to build a table for that particular question, called a mart.",
+      "Giả sử chuyên viên muốn biết vì sao lượt 1 có phí 90.000 đồng. Lớp thô (raw) cho họ xem các trường lúc nhận, còn lớp chuẩn hoá (staging) đổi phí thành số và thống nhất tên với các tệp khác. Đội vận hành muốn mỗi phòng một dòng, nên ta dùng bản ghi đã chuẩn bị để dựng bảng phục vụ riêng câu hỏi ấy, gọi là mart."),
     chay(`python sql.py <<'SQL'
 CREATE TEMP TABLE raw AS FROM read_csv('bookings.csv', all_varchar = true);
 CREATE TEMP VIEW staging AS
@@ -57,6 +57,8 @@ SQL`,
       "Câu đầu nạp mọi lượt đặt dạng văn bản vào bảng tạm. Khung nhìn đổi hai mã và phí sang số nguyên, bỏ khoảng trắng quanh trạng thái rồi đặt tên ngắn cho trường. Mart áp dụng quy tắc hoàn tất rồi gom dòng còn lại theo phòng, còn giới hạn hiển thị chỉ nằm ở truy vấn cuối."),
     p("The ranking matches the ETL preview. The difference becomes visible when the manager asks about absences, because the raw table still contains them. In this exercise the table lives only until the helper exits, so a real pipeline would save each input batch durably before reporting success.",
       "Bảng xếp hạng khớp bản xem trước ETL. Khác biệt lộ ra khi quản lý hỏi về lượt vắng vì bảng thô vẫn chứa chúng. Trong bài tập, bảng chỉ tồn tại đến lúc tệp hỗ trợ kết thúc, nên pipeline thật sẽ lưu bền vững từng đợt đầu vào trước khi báo thành công."),
+    p("Now suppose the manager also wants to know how many individual visitors used room 15. The mart tells us that there were 201 visits, but a single person could have booked several times. The raw table still has the user identifier, so we can add it to staging and count distinct users without asking for another export. If the team was never authorised to receive that identifier, we’d ask the application to produce the count at source instead.",
+      "Giờ giả sử quản lý muốn biết có bao nhiêu người khác nhau đã dùng phòng 15. Mart cho biết có 201 lượt, nhưng một người có thể đặt nhiều lần. Bảng thô vẫn giữ mã người dùng, nên ta có thể thêm mã vào lớp chuẩn hoá rồi đếm người riêng biệt mà khỏi xin bản xuất mới. Nếu đội không được phép nhận mã ấy, ta sẽ nhờ ứng dụng đếm ngay tại nguồn."),
     h("How much of the original should you keep?",
       "Nên giữ bao nhiêu dữ liệu gốc?"),
     p("Loading every value as text preserves the parsed fields, but the CSV reader has already interpreted quotes and line endings. If you need to explain a parsing error later, preserve the original file as well as the table. Record its source, arrival time and a digest of its bytes so that a second copy can be compared with the first.",
@@ -94,8 +96,8 @@ cancelled,875,875,0
 completed,3644,3644,218010000
 no_show,336,336,20220000
 pending,145,145,8790000`, 'bash'),
-    p("The four groups add up to 5,000 records, and within each status the distinct count matches the row count. For a production check, also compare the distinct count across all statuses because a duplicate key could appear in two different groups.",
-      "Bốn nhóm cộng thành 5.000 bản ghi, trong từng trạng thái số mã riêng biệt khớp số dòng. Khi kiểm thật, bạn còn so số mã riêng biệt trên mọi trạng thái vì khoá trùng có thể nằm ở hai nhóm khác nhau."),
+    p("The raw table still reads every field as text, but this time the staging view keeps just the identifier, status and fee. Grouping by status lets you compare the number of rows and distinct identifiers beside each fee total. The four groups add up to 5,000, and the counts agree within each group. For a production check, also count distinct identifiers across all statuses because a duplicate could appear in two groups.",
+      "Bảng thô vẫn đọc mọi trường dạng văn bản, nhưng lần này khung nhìn chuẩn hoá chỉ giữ mã, trạng thái và phí. Gom theo trạng thái cho phép bạn so số dòng với số mã phân biệt bên cạnh từng tổng phí. Bốn nhóm cộng thành 5.000 và hai số đếm khớp trong từng nhóm. Khi kiểm thật, bạn đếm thêm số mã phân biệt trên mọi trạng thái vì khoá trùng có thể nằm ở hai nhóm khác nhau."),
     chay(`python sql.py <<'SQL'
 WITH staged AS (
   SELECT status, fee_vnd::BIGINT AS fee FROM read_csv('bookings.csv', all_varchar=true)

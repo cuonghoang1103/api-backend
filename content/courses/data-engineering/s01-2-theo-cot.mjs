@@ -8,8 +8,8 @@ export default bai({
   noiDung: [
     h("Where does the next value live?",
       "Giá trị kế tiếp nằm ở đâu?"),
-    p("In a row store, the fields of one record sit together. Once PostgreSQL finds the booking at the reception desk, it can usually retrieve the nearby fields from the same page. That layout is convenient when you often need the whole record or change several fields together.",
-      "Trong kho lưu theo dòng (row store), các trường của một bản ghi nằm cùng nhau. Khi PostgreSQL tìm được lượt đặt ở quầy, nó thường lấy được các trường gần đó từ cùng một trang. Cách xếp này tiện khi bạn hay cần cả bản ghi hoặc sửa nhiều trường cùng lúc."),
+    p("At the desk, finding booking 1 is only the beginning. The receptionist also needs to know who booked, when the visit starts and how long it lasts. PostgreSQL normally stores those fields together in a row, so the same page that holds the identifier can supply the rest of the answer. This arrangement is called a row store.",
+      "Ở quầy, tìm được lượt 1 mới chỉ là bước đầu. Nhân viên còn cần biết ai đặt, giờ bắt đầu và thời lượng. PostgreSQL thường lưu các trường ấy cạnh nhau trên một dòng, nên trang chứa mã đặt có thể cung cấp luôn phần còn lại của câu trả lời. Cách xếp ấy gọi là lưu theo dòng (row store)."),
     p("A column store puts values from the same field together for a block of records. Now the next value after one fee is likely to be another fee. The engine can read the status and fee blocks for the report and leave the timestamp blocks alone.",
       "Kho lưu theo cột (column store) đặt các giá trị cùng trường cạnh nhau trong một khối bản ghi. Giờ sau một khoản phí thường là khoản phí tiếp theo. Bộ máy có thể đọc các khối trạng thái và phí cho báo cáo rồi bỏ qua các khối thời gian."),
     soDo("A[Booking records] --> B[Status and fee columns] --> C[Keep completed rows] --> D[Add matching fees]",
@@ -32,8 +32,8 @@ PY`,
 status 4
 booking_id 5000
 fees 218010000`, 'bash'),
-    p("The CSV reader builds dictionaries keyed by the header names. The comprehension then collects one list per field, preserving the same row order in each list. The final expression pairs fees with statuses by position, converts the chosen strings to integers and adds them.",
-      "Bộ đọc CSV tạo các từ điển dùng tên cột làm khoá. Biểu thức tiếp theo gom mỗi trường thành một danh sách và giữ cùng thứ tự dòng trong từng danh sách. Biểu thức cuối ghép phí với trạng thái theo vị trí, đổi chuỗi được chọn thành số nguyên rồi cộng lại."),
+    p("The script opens the CSV and uses its header to name the fields in each dictionary. It then walks through the rows once per field, so the fee at position 0 belongs to the status at position 0. After printing the number of cells and counting distinct values for two fields, it pairs the lists with <code>zip</code> and adds only the fees whose status is completed.",
+      "Đoạn mã mở CSV rồi dùng dòng tiêu đề đặt tên trường trong từng từ điển. Sau đó nó duyệt các dòng một lượt cho mỗi trường, nên phí ở vị trí 0 thuộc về trạng thái ở vị trí 0. Sau khi in số ô và đếm giá trị phân biệt của hai trường, nó dùng <code>zip</code> ghép hai danh sách rồi chỉ cộng phí của lượt hoàn tất."),
     p("There are 45,000 cells in the nine fields and 10,000 in the two lists the calculation needs. That ratio describes values, not bytes, because a timestamp and a status can occupy different amounts of space. This Python illustration actually reads every field first, so it demonstrates the layout without saving any disk reads.",
       "Chín trường có 45.000 ô, còn hai danh sách phép tính cần có 10.000 ô. Tỉ lệ ấy mô tả số giá trị chứ chưa cho biết số byte vì thời gian và trạng thái có thể chiếm chỗ khác nhau. Ví dụ Python thực ra đọc hết trường trước, nên nó minh hoạ cách xếp mà chưa tiết kiệm lượt đọc đĩa nào."),
     h("Why repeated values are worth finding",
@@ -82,26 +82,28 @@ SQL`,
       "Để đo thời gian, bạn đặt các câu tạo bảng vào đoạn Python rồi chạy một lần trên cùng kết nối DuckDB. Bạn bắt đầu bấm giờ ngay trước SELECT cuối và dừng sau khi lấy dòng kết quả. Cách ấy tính cả thời gian trả kết quả và tách chi phí dựng năm mươi triệu dòng khỏi số đo."),
     p("On one machine I timed three consecutive runs of that aggregate in DuckDB using Python’s <code>perf_counter</code>. They took 63.7, 48.9 and 44.8 milliseconds after the table had been built, and each returned the same two values shown above. Those are observations from one session with the default settings, so expect your own timings to vary.",
       "Trên một máy, tôi dùng <code>perf_counter</code> của Python để đo ba lần chạy liên tiếp phép tổng hợp ấy trong DuckDB. Sau khi bảng đã dựng xong, ba lần mất 63,7, 48,9 và 44,8 mili giây, mỗi lần đều trả cùng hai giá trị vừa thấy. Đây là số đo trong một phiên với thiết lập mặc định, nên thời gian trên máy bạn có thể khác."),
-    p("For PostgreSQL the following script is for reading only and was not run here. In a local <code>psql</code> session the first table matches the CSV, the client copies the file into it and the second table uses the same expansion. The last command executes the aggregate and reports the plan and buffer activity.",
-      "Với PostgreSQL, đoạn sau thuộc phần đọc hiểu, chưa chạy. Trong phiên <code>psql</code> cục bộ, bảng đầu khớp CSV, ứng dụng khách chép tệp vào đó và bảng thứ hai dùng cùng phép nhân dòng. Lệnh cuối thực thi phép tổng hợp rồi báo kế hoạch và hoạt động bộ đệm."),
+    p("The PostgreSQL script is for reading only and was not run here. In a fresh local database, the temporary table accepts the nine CSV fields and the client’s copy command reads the file. The expansion writes to an unlogged table because PostgreSQL cannot scan a temporary table in parallel. That choice suits a disposable benchmark because a crash can erase the table’s contents.",
+      "Đoạn PostgreSQL thuộc phần đọc hiểu, chưa chạy. Trong cơ sở dữ liệu cục bộ mới, bảng tạm nhận chín trường CSV và lệnh copy của ứng dụng khách đọc tệp. Phép nhân dòng ghi vào bảng không ghi nhật ký (unlogged) vì PostgreSQL không thể quét song song bảng tạm. Cách này dùng được cho phép đo thử vì nếu máy gặp sự cố, nội dung bảng có thể mất hết."),
     mau("SQL", `CREATE TEMP TABLE bookings (
   booking_id bigint, lab_id bigint, user_id bigint, status text,
   booked_at timestamp, starts_at timestamp, minutes bigint,
   fee_vnd bigint, updated_at timestamp
 );
 \\copy bookings FROM 'bookings.csv' WITH (FORMAT csv, HEADER)
-CREATE TEMP TABLE bench AS
+CREATE UNLOGGED TABLE bench AS
 SELECT b.status, b.fee_vnd, b.lab_id, b.user_id, b.minutes,
        b.booking_id + 5000 * r.i AS id
 FROM bookings b CROSS JOIN generate_series(0, 9999) AS r(i);
+ANALYZE bench;
 
 SELECT count(*) AS visits, sum(fee_vnd) AS fees
 FROM bench WHERE status = 'completed';
 EXPLAIN (ANALYZE, BUFFERS)
 SELECT count(*) AS visits, sum(fee_vnd) AS fees
-FROM bench WHERE status = 'completed';`),
-    p("If you try this comparison, time the aggregate separately from table creation and repeat it on the same machine. Record the first run and several repeats, including the number of threads and any indexes. Even then the engines differ in execution and planning, so the result describes these two setups on your machine.",
-      "Nếu thử phép so sánh này, bạn đo riêng phần tổng hợp sau khi tạo bảng rồi lặp trên cùng máy. Bạn ghi lần đầu và vài lần sau, gồm số luồng cùng các chỉ mục nếu có. Dù vậy hai bộ máy vẫn khác cách lập kế hoạch và thực thi, nên kết quả mô tả hai cách dựng trên máy bạn."),
+FROM bench WHERE status = 'completed';
+DROP TABLE bench;`),
+    p("After expanding the rows, <code>ANALYZE</code> collects statistics that help PostgreSQL plan the scan. Check the total first, then read the plan and buffer activity to see whether the engine actually used parallel workers. Drop the benchmark table after measuring, and compare repeated runs on the same machine with the cache state and thread counts recorded.",
+      "Sau khi nhân dòng, <code>ANALYZE</code> thu thập thống kê giúp PostgreSQL lập kế hoạch quét. Bạn kiểm tổng trước rồi đọc kế hoạch và hoạt động bộ đệm để xem bộ máy có thực sự dùng nhiều tiến trình song song không. Đo xong bạn xoá bảng thử rồi so các lượt chạy trên cùng máy, có ghi trạng thái bộ đệm và số luồng."),
     p("For a second comparison, ask both engines for every field of a single booking. In the row table, an index on the identifier can lead directly to the record, while a column scan may have to visit several blocks to reconstruct it. That experiment explains why the original desk query and the facilities report may favour different designs even when they use identical data.",
       "Để so thêm, bạn yêu cầu cả hai bộ máy trả mọi trường của một lượt đặt. Trong bảng dòng, chỉ mục trên mã có thể dẫn thẳng đến bản ghi, còn lượt quét cột có thể phải ghé nhiều khối để ghép lại. Thử nghiệm đó giải thích vì sao truy vấn ở quầy và báo cáo vận hành có thể hợp với những thiết kế khác nhau dù dùng cùng dữ liệu."),
     p("There’s another trap in the larger test. Repeating a small file preserves the proportions of the statuses but produces a much more predictable sequence than an actual year of bookings. For a capacity decision, try a second dataset that matches the real spread of dates and identifiers and check whether the result still holds.",

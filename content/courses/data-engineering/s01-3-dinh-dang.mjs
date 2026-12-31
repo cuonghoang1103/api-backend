@@ -8,8 +8,8 @@ export default bai({
   noiDung: [
     h("What does the sender promise?",
       "Bên gửi hứa điều gì?"),
-    p("A schema describes the fields a record can contain and the types of their values. A booking identifier might be an integer, a status a string and a start time a timestamp. The schema can also tell you whether a field may be absent, but you still need a business rule to explain what an absent value means.",
-      "Lược đồ (schema) mô tả các trường một bản ghi có thể chứa và kiểu của từng giá trị. Mã đặt có thể là số nguyên, trạng thái là chuỗi và giờ bắt đầu là dấu thời gian. Lược đồ còn có thể cho biết trường nào được phép vắng mặt, nhưng bạn vẫn cần quy tắc nghiệp vụ để hiểu giá trị vắng mặt có nghĩa gì."),
+    p("Suppose the sender inserts a room number just before the user number. Both look like integers, so how would your import know which one to use? A schema gives the fields names and types, and an importer that checks those names can reject a file that no longer matches the agreed layout. The schema can also say whether a value may be absent, but you’ll still need to ask the sender what an empty cell means.",
+      "Giả sử bên gửi chèn mã phòng ngay trước mã người dùng. Cả hai đều trông như số nguyên, vậy chương trình nhập biết lấy số nào bằng cách nào? Lược đồ (schema) ghi tên và kiểu từng trường, giúp chương trình kiểm tên để từ chối tệp đã lệch cách xếp hai bên thống nhất. Lược đồ còn có thể cho biết trường nào được phép thiếu, nhưng bạn vẫn phải hỏi bên gửi ô trống nghĩa là gì."),
     p("Start with the booking header in " + lab[0] + ".",
       "Bạn bắt đầu từ dòng tên cột của tệp đặt phòng trong " + lab[1] + "."),
     p("CSV gives you a row of text with separators and usually a header. The reader has to decide whether a token like 001 is a number or a code whose leading zeros matter. When someone changes the order of the fields, a reader using positions can produce convincing but incorrect results.",
@@ -20,8 +20,8 @@ export default bai({
       "JSON ghép tên trường với giá trị và có thể lồng danh sách thiết bị vào lượt đặt. Khi mỗi dòng chứa một đối tượng JSON hoàn chỉnh, bên nhận xử lý được từng bản ghi khi nó tới, quy ước gọi là JSON phân tách bằng dòng mới. Văn bản phân biệt số với chuỗi, nhưng hai bên vẫn phải thống nhất danh sách thiết bị vắng mặt nghĩa là chưa biết hay trống."),
     h("When the reader wants just two columns",
       "Khi bên đọc chỉ cần hai cột"),
-    p("Parquet stores typed columns inside groups of rows. A row group covers a consecutive range of records, and each column has its own chunk inside that group. A reader can find the chunks it wants using metadata, the information describing the file’s contents and layout.",
-      "Parquet lưu các cột có kiểu bên trong từng nhóm dòng. Một nhóm dòng (row group) bao phủ dãy bản ghi liên tiếp, trong đó mỗi cột có phần riêng. Bộ đọc tìm phần cần dùng qua siêu dữ liệu (metadata), tức thông tin mô tả nội dung và cách xếp trong tệp."),
+    p("Imagine opening the booking file just to total completed fees. Parquet lets the reader fetch the status and fee columns without decoding the other seven, because it stores each typed column separately inside a batch of records called a row group. The file includes a map of those chunks, part of the descriptive information called metadata, so the reader knows where to look.",
+      "Bạn hình dung mình mở tệp đặt phòng chỉ để cộng phí lượt hoàn tất. Parquet cho phép bộ đọc lấy cột trạng thái và phí mà khỏi giải mã bảy cột còn lại, vì trong mỗi nhóm dòng (row group) nó lưu riêng từng cột có kiểu dữ liệu rõ ràng. Tệp còn ghi vị trí từng phần trong siêu dữ liệu (metadata), nhờ vậy bộ đọc biết phải tìm ở đâu."),
     p("ORC also stores data by column and divides a file into sections called stripes. If the tools that write and query your existing tables already handle ORC well, keeping it can save a conversion. For a fresh analytical dataset, Parquet is a practical default because many readers can select its columns and use its statistics.",
       "ORC cũng lưu theo cột và chia tệp thành các phần gọi là stripe. Nếu công cụ ghi và truy vấn bảng hiện tại đều xử lý ORC tốt, giữ nguyên định dạng giúp tiết kiệm một lần chuyển đổi. Với bộ dữ liệu phân tích mới, Parquet là lựa chọn mặc định thực dụng vì nhiều bộ đọc chọn được cột và dùng được thống kê của nó."),
     p("Avro takes a record-oriented approach. Its object container file includes the writer’s schema, so a reader can interpret records written before a field was added. With compatible schemas, a reader can supply a default for a newly introduced field, a useful property when producers and consumers deploy on different days.",
@@ -32,8 +32,8 @@ export default bai({
       "A[Siêu dữ liệu tệp] --> B[Chọn nhóm có thể khớp] --> C[Đọc cột cần dùng] --> D[Kiểm từng dòng]"),
     h("Reading the boundaries",
       "Đọc ranh giới"),
-    p("The booking team often asks for a small range of identifiers. Write the records in identifier order and request groups of 2,048 rows so that the boundaries fit on screen. The metadata query selects only the identifier statistics and orders the groups by their position in the file.",
-      "Đội đặt phòng thường hỏi một khoảng mã nhỏ. Bạn ghi bản ghi theo thứ tự mã và yêu cầu nhóm 2.048 dòng để các ranh giới vừa màn hình. Truy vấn siêu dữ liệu chỉ lấy thống kê của mã đặt rồi sắp nhóm theo vị trí trong tệp."),
+    p("To see the boundaries on a small file, start by copying the bookings in identifier order and ask for groups of 2,048 rows. The next query reads the file’s metadata and selects the group number, size and two extremes. Since each column has its own statistics, the filter keeps only those for the booking identifier before the final sort puts the groups in file order.",
+      "Để thấy ranh giới trên tệp nhỏ, bạn chép lượt đặt theo thứ tự mã rồi yêu cầu nhóm 2.048 dòng. Truy vấn tiếp đọc siêu dữ liệu để lấy số thứ tự nhóm, kích thước và hai đầu mút. Vì mỗi cột có thống kê riêng, bộ lọc chỉ giữ thống kê của mã đặt rồi bước cuối sắp nhóm theo thứ tự trong tệp."),
     chay(`python sql.py <<'SQL'
 COPY (SELECT * FROM read_csv('bookings.csv') ORDER BY booking_id)
 TO 'by_id.parquet' (FORMAT PARQUET, ROW_GROUP_SIZE 2048);
@@ -72,8 +72,8 @@ SQL`,
       "Bạn hình dung cả tệp vừa trong một nhóm. Bộ đọc tìm lượt 4.300 vẫn bỏ được cột thừa nhưng khoảng mã sẽ bao phủ mọi lượt đặt. Nhóm nhỏ hơn cho bộ đọc cơ hội loại thêm nhiều bản ghi trước khi giải mã, nhất là khi mã đến theo thứ tự."),
     p("Why stop at groups of a few thousand instead of making a group for every booking? Every group needs its own descriptive information, and the reader has to examine that information before deciding what to fetch. Repeated values also have fewer neighbours to compress together when you split them into tiny pieces.",
       "Vì sao dừng ở nhóm vài nghìn dòng thay vì mỗi lượt đặt một nhóm? Mỗi nhóm cần thông tin mô tả riêng và bộ đọc phải xem thông tin ấy trước khi biết cần lấy gì. Giá trị lặp cũng có ít hàng xóm để nén chung hơn khi bạn chia thành mảnh nhỏ."),
-    p("In practice, compare a few layouts using the same set of representative filters. Include a query for one booking and a query that sums a whole month, because the second one may benefit from reading larger chunks efficiently. The small groups here make the boundaries visible on a laptop.",
-      "Trong thực tế, bạn so vài cách xếp với cùng bộ lọc tiêu biểu. Bạn thử cả truy vấn một lượt đặt lẫn truy vấn cộng cả tháng vì truy vấn sau có thể hưởng lợi khi đọc khối lớn hiệu quả. Nhóm nhỏ ở đây giúp bạn thấy ranh giới ngay trên laptop."),
+    p("For larger files, DuckDB recommends roughly 100,000 to one million rows per group. Why does that matter for speed? DuckDB splits a Parquet scan across workers by row group, so a single enormous group leaves just one worker scanning that file. Our groups are deliberately small because the entire LabFlow sample has only 5,000 bookings.",
+      "Với tệp lớn, DuckDB khuyên dùng khoảng 100.000 đến một triệu dòng mỗi nhóm. Kích thước ấy ảnh hưởng đến tốc độ thế nào? DuckDB chia lượt quét Parquet cho các luồng theo nhóm dòng, nên tệp chỉ có một nhóm khổng lồ sẽ chỉ có một luồng quét tệp ấy. Ta cố ý chọn nhóm nhỏ vì cả mẫu LabFlow chỉ có 5.000 lượt đặt."),
   ],
   may: true, phut: 25,
   viec: [
@@ -95,8 +95,8 @@ SQL`,
 0,2048,cancelled,completed
 1,2048,completed,completed
 2,904,completed,pending`, 'bash'),
-    p("The first two groups end at completed, which sorts before pending. Only the third range can contain pending rows, and its lower bound tells you it contains other rows too.",
-      "Hai nhóm đầu kết thúc ở completed, đứng trước pending khi sắp xếp. Chỉ khoảng thứ ba có thể chứa dòng pending và cận dưới cho biết nó còn chứa dòng khác."),
+    p("The second copy puts all rows with the same status together and uses the identifier to order ties. This time the metadata query looks at the status column, so the first two groups end at completed, which sorts before pending. Only the third range can contain pending rows, and its lower bound tells you it contains other rows too.",
+      "Bản chép thứ hai đặt các dòng cùng trạng thái cạnh nhau rồi dùng mã đặt để sắp thứ tự trong nhóm. Lần này truy vấn siêu dữ liệu xem cột trạng thái, nên bạn thấy hai nhóm đầu kết thúc ở completed, đứng trước pending. Chỉ nhóm thứ ba có thể chứa lượt đang chờ và cận dưới cho biết nhóm còn chứa cả dòng khác."),
     chay(`python sql.py <<'SQL'
 SELECT status, count(*) AS n, sum(fee_vnd) AS fees
 FROM read_parquet('by_status.parquet')

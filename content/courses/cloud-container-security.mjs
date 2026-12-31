@@ -7,6 +7,7 @@
  * Ảnh bìa: người điều phối dựng (logo simple-icons kubernetes).
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './cloud-container-security/_da-soan.mjs';
 
 export default {
   category: { slug: 'security', name: 'Bảo mật', icon: 'Shield', sortOrder: 8 },
@@ -25,7 +26,7 @@ export default {
     requirements: 'Linux dòng lệnh, Docker và Docker Compose thành thạo, Kubernetes cơ bản (Pod, Deployment, Service), biết một cloud (AWS hoặc Cloudflare). Nên học trước: khoá Docker, Kubernetes, Cloud AWS và Bảo mật web.',
     documentsNote: 'Tài liệu chính: kubernetes.io/docs/concepts/security • CIS Benchmarks (cisecurity.org) • NSA/CISA "Kubernetes Hardening Guidance" • OWASP Kubernetes Top Ten • docs.aws.amazon.com/IAM • aquasecurity.github.io/trivy • falco.org/docs • kyverno.io/docs • open-policy-agent.github.io/gatekeeper • developers.cloudflare.com/r2 • "Container Security" (Liz Rice, O’Reilly).',
   },
-  sections: khung('ccs', [
+  sections: daSoan(khung('ccs', [
     ['Section 0 — Why cloud and container security is its own discipline', 'Mục 0 — Vì sao bảo mật cloud & container là một nghề riêng', 'Bảo mật khi máy chủ không còn là của mình và ứng dụng chạy trong container.', [
       ['bat-dau-tai-day', 'Start here (1/2) — What cloud and container security is, its history, and the breaches that shaped it', 'Bắt đầu tại đây (1/2) — Bảo mật cloud & container là gì, lịch sử, và những vụ lộ dữ liệu đã định hình nó', 'Thuê máy người khác thì bảo vệ cái gì · Mốc: AWS 2006, Docker 2013, Kubernetes 2014, Pod Security Policy bị gỡ ở 1.25 (2022) · Capital One 2019: SSRF → metadata → khoá IAM → ~100 triệu hồ sơ · Tesla 2018: bảng điều khiển Kubernetes không mật khẩu bị đào coin · CVE-2019-5736: thoát container qua runc · Vì sao cấu hình sai là nguyên nhân số một'],
       ['bat-dau-hoc-xong', 'Start here (2/2) — What you can do after this course, and the path through it', 'Bắt đầu tại đây (2/2) — Học xong làm được gì, và lộ trình', 'Vị trí: Cloud Security Engineer, DevSecOps, Platform/SRE có mảng bảo mật · Việc làm được sau khoá: siết VPS + Compose + R2 của chính mình, siết một cụm k3s · Chứng chỉ liên quan: CKS, AWS Security Specialty · Khoá nền cần có: Docker, Kubernetes, Cloud AWS, Bảo mật web'],
@@ -108,5 +109,5 @@ export default {
       ['aws-security', 'AWS Certified Security – Specialty and cloud security interviews', 'AWS Certified Security – Specialty và phỏng vấn cloud security', 'Các mảng thi · IAM, KMS, logging, incident response · Câu hỏi hay gặp: Capital One sai ở đâu · Kiểm đề cương mới nhất trên trang AWS'],
       ['cau-hoi', 'Common interview questions with reasoning', 'Câu hỏi phỏng vấn hay gặp kèm lập luận', 'Container khác VM về bảo mật · Vì sao không mount docker.sock · Secret K8s có an toàn không · Thiết kế quyền cho CI deploy'],
     ]],
-  ]),
+  ])),
 };

@@ -1,0 +1,88 @@
+import { bai, h, p, loi, soDo, mau, chay, link } from './_chung.mjs';
+
+export const baiHoc = bai({
+  lead: ["LabFlow’s support team receives a link to a student submission that opens in a browser with no one signed in. The storage dashboard shows a private bucket. Before changing permissions, you need to know which route served the file and whether other submissions share it. This lesson gives you a review procedure for S3 and R2 that starts with your own inventory.", "Đội hỗ trợ LabFlow nhận đường dẫn tới bài nộp mở được trong trình duyệt chưa đăng nhập. Bảng quản trị kho lại báo bucket riêng tư. Trước khi đổi quyền, bạn cần biết đường nào đã phục vụ tệp và các bài khác có chung đường ấy không. Bài này hướng dẫn rà S3 và R2 từ chính danh sách tài nguyên của bạn."],
+  noiDung: [
+    h("Three layers in S3", "Ba lớp trên S3"),
+    p("When you create an S3 bucket today, public access is blocked and Bucket owner enforced disables access control lists (ACLs). If someone opens a new bucket, look for a deliberate configuration change. Older buckets can still have grants on individual objects, like labels on boxes in a warehouse. Checking only the sign at the entrance can leave an old label unnoticed.", "Khi tạo bucket S3 mới, mặc định hệ thống chặn truy cập công khai và chế độ Bucket owner enforced tắt danh sách kiểm soát truy cập (ACL). Nếu bucket mới bị mở, bạn tìm thay đổi cấu hình do ai đó chủ động thực hiện. Với bucket cũ, quyền có thể nằm trên từng đối tượng như nhãn dán lên thùng hàng. Chỉ xem biển ở cửa kho dễ bỏ sót nhãn cũ trên một thùng."),
+    p("Two ACL groups deserve particular attention. AllUsers includes anonymous visitors, and AuthenticatedUsers covers AWS accounts beyond your organisation. Authentication establishes that someone has an AWS identity, which says nothing about their relationship to LabFlow. For a bucket that can use policy-based ownership, the BucketOwnerEnforced setting disables ACLs and makes the bucket owner own the objects.", "Hai nhóm ACL cần chú ý riêng. AllUsers bao gồm khách ẩn danh, còn AuthenticatedUsers bao gồm cả tài khoản AWS ngoài tổ chức của bạn. Xác thực chứng minh người đó có danh tính AWS nhưng chưa nói gì về quan hệ với LabFlow. Với bucket có thể dùng cơ chế sở hữu dựa trên chính sách, BucketOwnerEnforced tắt ACL và cho chủ bucket sở hữu các đối tượng."),
+    p("A bucket policy is a JSON document that lets LabFlow grant access to a particular reader. After Version selects the policy language, Statement starts with Allow. The next line names the fictional LabFlowReader role as the principal, followed by the action s3:GetObject. The last line limits that read to keys under submissions/ in the private bucket.", "Chính sách bucket là tài liệu JSON cho LabFlow cấp quyền cho một bên đọc cụ thể. Sau khi Version chọn ngôn ngữ chính sách, Statement mở đầu bằng Allow. Dòng kế ghi vai trò giả định LabFlowReader làm principal rồi đến thao tác s3:GetObject. Dòng cuối giới hạn lượt đọc vào các khoá dưới submissions/ trong bucket riêng."),
+    mau("json", "{\n  \"Version\":\"2012-10-17\",\n  \"Statement\":[{\"Effect\":\"Allow\",\n    \"Principal\":{\"AWS\":\"arn:aws:iam::000000000000:role/LabFlowReader\"},\n    \"Action\":\"s3:GetObject\",\n    \"Resource\":\"arn:aws:s3:::labflow-private/submissions/*\"}]\n}"),
+    p("If the principal were a wildcard and the statement had no limiting condition, the grant could reach anonymous readers. The resource still matters because this example covers submissions under the named prefix. Review the complete document for other grants and denials before deciding what the service or a visitor can actually read.", "Nếu principal là dấu sao và mệnh đề thiếu điều kiện giới hạn, quyền có thể tới cả người đọc ẩn danh. Tài nguyên vẫn quan trọng vì ví dụ này bao phủ bài nộp dưới tiền tố đã nêu. Bạn rà toàn bộ tài liệu để tìm quyền và lệnh cấm khác trước khi kết luận dịch vụ hay khách thực sự đọc được gì."),
+    h("Four switches that do different jobs", "Bốn công tắc với bốn việc khác nhau"),
+    p("The third layer is S3 Block Public Access. BlockPublicAcls rejects requests that would create public ACLs, while IgnorePublicAcls tells S3 to disregard public grants already present. The distinction matters when you inherit a bucket with old objects. Rejecting new grants alone leaves the earlier ones to investigate.", "Lớp thứ ba là S3 Block Public Access. BlockPublicAcls từ chối yêu cầu tạo ACL công khai, còn IgnorePublicAcls bảo S3 bỏ qua quyền công khai đã có. Khác biệt này quan trọng khi bạn tiếp nhận bucket chứa đối tượng cũ. Chỉ chặn quyền mới thì vẫn phải điều tra quyền trước đó."),
+    p("BlockPublicPolicy rejects new public policies, while RestrictPublicBuckets limits access when a public policy already exists, including some legitimate cross-account access. Check the organisation, account, bucket and access point together. An organisation-level Block Public Access policy turns on all four switches at once and overrides the account setting. That can explain why a change at bucket level has no visible effect.", "BlockPublicPolicy từ chối chính sách công khai mới, còn RestrictPublicBuckets giới hạn truy cập khi đã có chính sách công khai, kể cả một số lượt truy cập hợp lệ giữa tài khoản. Bạn kiểm cùng lúc tổ chức, tài khoản, bucket và điểm truy cập. Chính sách Block Public Access cấp tổ chức bật cả bốn công tắc một lượt và đè lên cài đặt tài khoản. Vì thế thay đổi ở bucket có thể không cho kết quả bạn chờ đợi."),
+    p("A public website served directly from an S3 website endpoint may stop working if you enable blocking across the account. Plan a move to a private bucket behind CloudFront first. Origin Access Control, or OAC, lets the distribution authenticate to a supported S3 origin. Verify the distribution’s access and the denial of direct anonymous reads before switching traffic.", "Trang web công khai phục vụ trực tiếp từ endpoint website S3 có thể ngừng hoạt động nếu bạn bật chặn toàn tài khoản. Bạn lên kế hoạch chuyển sang bucket riêng sau CloudFront trước. Origin Access Control (OAC) cho mạng phân phối xác thực với máy gốc S3 được hỗ trợ. Trước khi chuyển lưu lượng, bạn kiểm đường qua mạng phân phối hoạt động và lượt đọc ẩn danh trực tiếp bị chặn."),
+    h("Two public routes on R2", "Hai đường công khai trên R2"),
+    p("On R2, a custom domain can make objects publicly available even though you own the domain. The separate r2.dev route is for development and cannot use the web application firewall (WAF), caching or Access controls. If LabFlow serves public illustrations through a protected media domain, disable the development route once testing ends.", "Trên R2, tên miền riêng có thể đưa đối tượng ra công khai dù chính bạn sở hữu tên miền. Đường r2.dev dành cho phát triển và không dùng được tường lửa ứng dụng web (WAF), bộ đệm hay Access. Nếu LabFlow phục vụ hình công khai qua tên miền ảnh có bảo vệ, bạn tắt đường phát triển sau khi thử xong."),
+    soDo("A[Private submissions] --> B[Authorised application]\n  C[Public illustrations] --> D[Controlled media domain]\n  C --> E[Check development URL]", "A[Bài nộp riêng tư] --> B[Ứng dụng có kiểm quyền]\n  C[Hình công khai] --> D[Tên miền ảnh có kiểm soát]\n  C --> E[Kiểm URL phát triển]"),
+    loi("The team adds a web firewall to the media domain and assumes every request now passes through it. A forgotten development URL can still serve the same object outside those domain rules. Disable unused routes and inspect any Worker that reads the bucket and returns content to visitors.", "Đội thêm tường lửa web vào tên miền ảnh rồi tưởng mọi yêu cầu giờ đều đi qua đó. URL phát triển bị quên có thể vẫn phục vụ cùng đối tượng ngoài luật của tên miền ấy. Bạn tắt đường không dùng và rà cả Worker đọc bucket rồi trả nội dung cho khách."),
+    h("Listing and reading answer different questions", "Liệt kê và đọc trả lời hai câu hỏi khác nhau"),
+    p("On S3, ListBucket lets a caller request object names and related information. GetObject controls reading a particular object. A list can reveal customer names or the existence of a backup even when the contents are protected. Conversely, a direct read can succeed without listing if someone already has a link to the file.", "Trên S3, ListBucket cho bên gọi yêu cầu tên đối tượng và thông tin liên quan. GetObject kiểm soát việc đọc một đối tượng cụ thể. Danh sách có thể lộ tên khách hàng hoặc sự tồn tại của bản sao lưu dù nội dung được bảo vệ. Ngược lại, đọc trực tiếp vẫn có thể thành công khi không liệt kê được nếu ai đó đã có đường dẫn tới tệp."),
+    p("Public R2 endpoints can serve known objects without providing a directory listing. For a controlled review, use a harmless object you own and record the route, whether credentials were present and the response. A 403 at the root tells you about that request alone. A successful read of the test object is evidence about that object through that route.", "Endpoint R2 công khai có thể phục vụ đối tượng đã biết mà không đưa danh sách thư mục. Khi rà có kiểm soát, bạn dùng đối tượng thử vô hại của mình và ghi đường đi, tình trạng xác thực cùng phản hồi. Mã 403 ở gốc chỉ cho biết kết quả yêu cầu ấy. Đọc thành công đối tượng thử là bằng chứng về chính đối tượng qua đường đó."),
+    h("Find your own buckets from the inside", "Tìm bucket của mình từ bên trong"),
+    p("Start with the provider’s inventory in every account you manage. On AWS, review permissions, ownership, public access settings and policy status. A public policy indicator covers the policy, so a negative result cannot rule out individual object ACLs. IAM Access Analyzer for S3 helps identify supported external access paths, and configuration monitoring can alert on changes between reviews.", "Bạn bắt đầu từ danh sách của nhà cung cấp trong từng tài khoản mình quản lý. Trên AWS, bạn rà quyền, quyền sở hữu, cài đặt công khai và trạng thái chính sách. Chỉ báo chính sách công khai xét phần chính sách nên kết quả âm tính chưa loại trừ ACL từng đối tượng. IAM Access Analyzer for S3 hỗ trợ nhận diện đường truy cập ngoài được hỗ trợ, còn giám sát cấu hình có thể báo thay đổi giữa hai lần rà."),
+    p("Suppose the support team disables the custom domain and the submission still opens. Cloudflare can keep serving a cached response until it expires, because disconnecting the domain does not purge the cache. Purge the affected domain’s cache and repeat the original check with a harmless test object. Also look for older exports in public buckets, since a private replacement leaves those copies untouched.", "Giả sử đội hỗ trợ tắt tên miền riêng mà bài nộp vẫn mở được. Cloudflare có thể tiếp tục phục vụ phản hồi đã lưu tới khi hết hạn vì ngắt tên miền không xoá bộ đệm. Bạn xoá bộ đệm theo tên miền bị ảnh hưởng rồi lặp lại phép kiểm ban đầu bằng đối tượng thử vô hại. Bạn cũng tìm bản xuất cũ trong bucket công khai vì bản thay thế riêng tư không làm mất các bản sao đó."),
+    p("For R2, compare each enabled route with a short list of buckets approved for public use. Keep illustrations separate from submissions and backups. If a private upload fails, check the application’s write grant on the intended object prefix. Opening the bucket to everyone would change the exposure of existing files to solve a problem with one caller.", "Với R2, bạn so từng đường đang bật với danh sách ngắn các bucket được duyệt công khai. Bạn tách hình minh hoạ khỏi bài nộp và bản sao lưu. Nếu tải lên riêng tư thất bại, bạn kiểm quyền ghi của ứng dụng trên tiền tố dự kiến. Mở bucket cho mọi người sẽ làm thay đổi mức lộ của các tệp hiện có chỉ để giải quyết lỗi của một bên gọi."),
+  ],
+  may: true, phut: 30,
+  viec: [
+    ["Run inventory.js with Node. The public field describes approved intent, while read describes an observed anonymous test. Mark which rows prove exposure and which require further investigation.", "Chạy inventory.js bằng Node. Trường public mô tả chủ ý đã duyệt, còn read là quan sát từ phép thử ẩn danh. Bạn đánh dấu dòng nào chứng minh lộ và dòng nào cần điều tra thêm."],
+    ["Add a private bucket with a successful listing but a denied object read. Extend the report to distinguish that finding from anonymous content access.", "Thêm bucket riêng tư liệt kê thành công nhưng đọc đối tượng bị từ chối. Bạn mở rộng báo cáo để phân biệt phát hiện này với truy cập nội dung ẩn danh."],
+    ["Draw every route for the image bucket and remove the unused development URL from the inventory. Decide which evidence you need before marking the submission issue resolved.", "Vẽ từng đường vào bucket ảnh rồi bỏ URL phát triển không dùng khỏi danh sách. Bạn xác định cần bằng chứng gì trước khi đánh dấu lỗi bài nộp đã xử lý."],
+  ],
+  giai: [
+    chay(`const inventory = JSON.parse(
+  '[' +
+  '  {' +
+  '    "name": "submissions",' +
+  '    "public": false,' +
+  '    "list": false,' +
+  '    "read": true' +
+  '  },' +
+  '  {' +
+  '    "name": "images",' +
+  '    "public": true,' +
+  '    "devUrl": true,' +
+  '    "domain": true' +
+  '  },' +
+  '  {' +
+  '    "name": "backups",' +
+  '    "public": false,' +
+  '    "policyPublic": false,' +
+  '    "aclEnabled": true' +
+  '  },' +
+  '  {' +
+  '    "name": "drafts",' +
+  '    "public": false,' +
+  '    "workerPublic": true' +
+  '  }' +
+  ']'
+);
+for (const bucket of inventory) {
+  const review = [];
+  if (!bucket.public && bucket.read) review.push("anonymous read");
+  if (!bucket.public && bucket.workerPublic) review.push("Worker route");
+  if (bucket.devUrl) review.push("development URL");
+  if (bucket.aclEnabled) review.push("inspect ACLs");
+  if (review.length) console.log(bucket.name, review.join(", "));
+}`, "submissions anonymous read\nimages development URL\nbackups inspect ACLs\ndrafts Worker route"),
+    p("The first row confirms that an anonymous visitor can read a submission despite the failed listing. The second points to a development URL on the image bucket, which the team should disable if the media domain is the only approved route. The backup row calls for an ACL review, while the drafts row sends you to the Worker’s authorisation logic. After a fix, verify both the anonymous denial and the authorised read.", "Dòng đầu xác nhận khách ẩn danh đọc được bài nộp dù liệt kê thất bại. Dòng hai chỉ ra URL phát triển của bucket ảnh, thứ đội nên tắt nếu chỉ duyệt đường qua tên miền ảnh. Dòng sao lưu dẫn bạn tới ACL, còn dòng bản nháp dẫn tới logic cấp quyền của Worker. Sau khi sửa, bạn xác minh cả lần đọc ẩn danh bị từ chối lẫn lần đọc hợp lệ."),
+    p("Return to the original support ticket. If the link worked only because it carried a temporary grant, the bucket could be private and the file could still be available to whoever held that link. Check whether the application issued a grant and who requested it, without copying the full URL into the ticket. The next lesson explains how the team can limit that access to a single object and a short time.", "Bạn quay lại phiếu hỗ trợ ban đầu. Nếu đường dẫn mở được nhờ mang quyền tạm thời, bucket vẫn có thể riêng tư trong khi bất kỳ ai giữ link đều đọc được tệp. Bạn kiểm ứng dụng có cấp quyền ấy không và ai đã xin cấp, tránh chép URL đầy đủ vào phiếu. Bài sau giải thích cách giới hạn quyền vào một đối tượng trong thời gian ngắn."),
+  ],
+  tuKiem: [
+    [["Who belongs to AuthenticatedUsers?", "Ai thuộc AuthenticatedUsers?"], ["The group reaches authenticated AWS accounts beyond your own. It is too broad for an internal staff grant.", "Nhóm này bao gồm tài khoản AWS đã xác thực ngoài tổ chức của bạn. Nó quá rộng để cấp quyền nội bộ."]],
+    [["Does denying listing protect the content?", "Chặn liệt kê có bảo vệ nội dung không?"], ["A separate read grant can still expose the file. Test the known object and its access route.", "Quyền đọc riêng vẫn có thể làm lộ tệp. Bạn kiểm đối tượng đã biết và đường truy cập."]],
+    [["Why inspect old ACLs?", "Vì sao kiểm ACL cũ?"], ["Blocking new public grants leaves existing labels in place. Ignoring public ACLs or disabling ACLs changes how those grants are treated.", "Chặn quyền công khai mới vẫn để lại nhãn cũ. Bỏ qua ACL công khai hoặc tắt ACL làm thay đổi cách xử lý quyền ấy."]],
+    [["What does a private policy status miss?", "Trạng thái chính sách riêng tư bỏ sót gì?"], ["It can miss object ACLs and application routes. Review the effective access path as well as the policy.", "Nó có thể bỏ sót ACL đối tượng và đường qua ứng dụng. Bạn rà đường truy cập thực tế cùng chính sách."]],
+  ],
+  phongVan: [
+    [["How would you publish course images?", "Bạn công bố ảnh khoá học thế nào?"], ["“I’d separate images from submissions. On AWS I’d use a private S3 origin behind CloudFront with OAC, and on R2 I’d review the custom domain and disable unused development access.”", "“Em tách ảnh khỏi bài nộp. Trên AWS em dùng kho gốc S3 riêng sau CloudFront với OAC, còn trên R2 em rà tên miền riêng rồi tắt đường phát triển không dùng.”"]],
+    [["Where do you start an exposure review?", "Bạn bắt đầu rà lộ dữ liệu từ đâu?"], ["“I’d inventory the accounts we control and compare each route with approved use. Then I’d verify the result with harmless objects and keep evidence of both allowed and denied access.”", "“Em kiểm kê tài khoản mình quản lý rồi so từng đường với mục đích đã duyệt. Sau đó em xác minh bằng đối tượng vô hại và giữ bằng chứng cho cả truy cập được phép lẫn bị chặn.”"]],
+  ],
+  tiep: link("cloud-container-security", "ccs-3-2-url-ky", "3.2 — Presigned URLs done right", "3.2 — URL ký trước làm cho đúng"),
+  lien: [
+    link("cloud-aws", "aws-2-3-quyen", "S3 permissions", "Quyền S3"),
+    link("cloud-aws", "aws-2-6-lo-bucket", "Bucket exposure", "Lộ bucket"),
+  ],
+});

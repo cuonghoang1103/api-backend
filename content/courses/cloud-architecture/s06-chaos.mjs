@@ -1,0 +1,92 @@
+import { bai, p, h, soDo, loi, link, chay } from './_chung.mjs';
+
+export default bai({
+  lead: ["The team has spare capacity in three zones and a circuit breaker for each external dependency. Three months later a zone fails during the evening rush. The failover procedure stalls because permissions have changed. The alarm stays quiet and the on-call engineer finds an obsolete runbook. You’ll plan a LabFlow game day that tests the people, the recovery path and the monitoring as well as the infrastructure.",
+    "Đội đã chuẩn bị máy dư ở ba AZ và cầu dao cho từng dịch vụ ngoài. Ba tháng sau, một AZ gặp sự cố giờ cao điểm tối. Quy trình chuyển dự phòng kẹt vì quyền đã đổi, cảnh báo im lìm và người trực mở ra sổ tay đã cũ. Bạn sẽ lập kế hoạch diễn tập LabFlow để kiểm tra cả con người, đường phục hồi, giám sát và hạ tầng."],
+  noiDung: [
+    h("The locked fire exit",
+      "Cửa thoát hiểm bị khoá"),
+    p("Imagine a building with a working fire alarm where nobody has practised leaving for five years. The first fire reveals a locked exit. Chaos engineering uses controlled faults to find such weaknesses at a time when the team can investigate calmly. A game day is a scheduled rehearsal in which the team responds using the tools and procedures it would have during an incident.",
+      "Hãy hình dung toà nhà có chuông báo cháy nhưng năm năm chưa ai tập thoát hiểm. Đến lúc cháy mới phát hiện cửa bị khoá. Kỹ thuật hỗn loạn (chaos engineering) dùng lỗi có kiểm soát để tìm điểm yếu lúc đội còn bình tĩnh điều tra được. Game day là buổi diễn tập có lịch, cả đội ứng cứu bằng công cụ và quy trình sẽ dùng khi có sự cố thật."),
+    loi("An engineer stops a random production machine because the team wants to see what breaks. Nobody has defined a safe scope or a way to stop, so a small test can become an incident. Start with a question about a particular failure, a bounded target and an agreed recovery procedure.",
+      "Kỹ sư tắt ngẫu nhiên máy sản xuất vì muốn xem thứ gì hỏng. Chưa ai chốt phạm vi an toàn hay cách dừng nên phép thử nhỏ có thể thành sự cố. Đội cần bắt đầu từ một câu hỏi cụ thể, đích có giới hạn và quy trình phục hồi đã thống nhất."),
+    h("A claim that can fail",
+      "Giả thuyết có thể bị bác bỏ"),
+    p("Define steady state in terms a customer would recognize. Measure successful bookings, server errors and the 99th percentile of response time. If p99 is 120 ms, roughly 99 percent of observations finish within that time. Low CPU says very little when students cannot submit their work. Include a check for duplicate or missing bookings.",
+      "Đội định nghĩa trạng thái ổn định (steady state) bằng kết quả khách nhận được. Bạn đo lượt đặt thành công, lỗi máy chủ và phân vị thứ 99 của thời gian phản hồi. Nếu p99 là 120 mili giây thì khoảng 99% lượt đo hoàn tất trong thời gian đó. CPU rảnh cũng chẳng giúp gì khi học viên không nộp bài được. Đội cần kiểm tra cả lượt đặt trùng hoặc mất."),
+    p("Write the hypothesis before injecting a fault. For example, if zone C disappears, server errors will stay below 0.5 percent, p99 below 300 ms and normal service will return within two minutes. Compare a small affected group with an independent control group receiving similar traffic. If the hypothesis fails, record what happened and change the design before repeating it.",
+      "Đội viết giả thuyết trước khi tiêm lỗi. Ví dụ nếu mất AZ C, lỗi máy chủ dưới 0,5%, p99 dưới 300 mili giây và dịch vụ trở lại bình thường trong hai phút. Bạn so nhóm chịu tác động nhỏ với nhóm đối chứng độc lập nhận tải tương tự. Nếu giả thuyết sai, đội ghi lại diễn biến rồi sửa thiết kế trước khi thử lại."),
+    soDo("A[Baseline] --> B[Hypothesis]\n  B --> C[Bounded fault]\n  C --> D[Observe]\n  D --> E[Fix and repeat]",
+      "A[Đo nền] --> B[Giả thuyết]\n  B --> C[Lỗi giới hạn]\n  C --> D[Quan sát]\n  D --> E[Sửa và thử lại]"),
+    h("Four people in the room",
+      "Bốn vai trong buổi diễn tập"),
+    p("Schedule a two-hour session during working hours. The facilitator introduces the fault, the incident commander coordinates decisions, the on-call engineer investigates and the scribe records events. Agree on a communication channel and who can stop the experiment. Notify neighbouring teams in advance and postpone if a real incident is underway or a major sale is about to start.",
+      "Đội có thể dành hai giờ trong giờ làm việc. Người điều phối tạo lỗi, chỉ huy điều hành quyết định, kỹ sư trực điều tra và người ghi chép lưu diễn biến. Cả đội chốt kênh liên lạc và ai có quyền dừng. Báo trước cho các nhóm lân cận và hoãn nếu đang có sự cố thật hoặc sắp mở bán lớn."),
+    p("During the exercise, the operator should use the real dashboard and runbook. The scribe records when the first booking failed, when the alert fired, when the operator noticed and when the first correct booking succeeded. A blameless review asks why the procedure was hard to follow. Assign an owner and a retest date to each corrective action.",
+      "Trong buổi tập, người trực dùng bảng điều khiển và sổ tay thật. Người ghi chép đánh dấu lúc lượt đặt đầu tiên lỗi, cảnh báo bật, người trực nhận ra và lượt đặt đúng đầu tiên thành công. Buổi rút kinh nghiệm không đổ lỗi tập trung vào lý do quy trình khó làm theo. Mỗi việc sửa cần có người phụ trách và ngày thử lại."),
+    h("What AWS FIS can simulate",
+      "AWS FIS mô phỏng được gì?"),
+    p("Fault injection can disrupt service and incur charges for experiments, test resources, alarms and recovery. This exercise stays on paper and uses a local model. For an authorized rehearsal, first review the cost, approvals, target inventory and restoration plan. AWS Fault Injection Service (FIS) uses an experiment template to describe the intended changes.",
+      "Tiêm lỗi có thể làm gián đoạn dịch vụ, phát sinh phí thí nghiệm, tài nguyên thử, cảnh báo và phục hồi. Bài này chỉ làm trên giấy và mô hình cục bộ. Với buổi tập được phép, đội cần duyệt chi phí, quyền, danh sách đích và phương án khôi phục trước. AWS Fault Injection Service (FIS) dùng mẫu thí nghiệm để mô tả thay đổi dự kiến."),
+    p("Targets identify resources through selectors such as tags and resource identifiers. Actions describe the fault, such as stopping selected instances or adding network delay. Stop conditions reference CloudWatch alarms. A restricted IAM role gives FIS permission to perform the selected actions. Experiment logs show progress, and CloudTrail can help identify who initiated the run.",
+      "Targets xác định tài nguyên qua bộ chọn như nhãn và mã tài nguyên. Actions mô tả lỗi như dừng máy đã chọn hay thêm độ trễ mạng. Stop conditions trỏ tới cảnh báo CloudWatch. Vai trò IAM giới hạn cho FIS quyền thực hiện hành động đã chọn. Nhật ký thí nghiệm cho thấy tiến độ, còn CloudTrail giúp xác định ai khởi chạy."),
+    p("For an availability zone power interruption scenario, inspect the actual template. Depending on the supported actions and selected resources, it can simulate disrupted subnet connectivity and loss of compute capacity. Examine whether it also affects replacement launches and database failover. The scenario acts on selected resources, so a successful result cannot establish the behaviour of every service in a real power failure.",
+      "Với kịch bản gián đoạn điện một AZ (AZ Power Interruption), đội cần đọc mẫu thực tế. Tuỳ hành động được hỗ trợ và tài nguyên đã chọn, kịch bản có thể mô phỏng mất kết nối subnet và mất sức máy. Bạn cần xem nó có tác động đến cấp máy thay thế và chuyển dự phòng cơ sở dữ liệu không. Thử thành công trên các đích đã chọn chưa chứng minh mọi dịch vụ sẽ ứng xử như vậy khi mất điện thật."),
+    h("The safety fuse",
+      "Cầu chì an toàn"),
+    p("Start in a test environment, then try a single machine and an isolated group before considering a whole zone. The blast radius includes downstream systems that may receive retries. Test alarms in advance and keep a manual stop path ready. A missing signal or an unexpected effect on another team is a reason to halt even if the dashboard looks green.",
+      "Đội bắt đầu trong môi trường thử, sau đó thử một máy rồi cụm riêng trước khi xét cả AZ. Phạm vi ảnh hưởng (blast radius) gồm cả hệ thống phía sau có thể nhận lượt thử lại. Đội thử cảnh báo trước và chuẩn bị đường dừng tay. Mất tín hiệu hay ảnh hưởng bất ngờ tới đội khác là lý do dừng dù bảng điều khiển vẫn xanh."),
+    p("Set separate safety alarms for server errors above two percent or p99 above 800 ms in this example. The hypothesis is stricter. A one percent error rate disproves the target even if the automatic stop has not fired. Specify the measurement window, minimum sample size and alarm evaluation delay. An alarm that needs several minutes may miss a dangerous short spike.",
+      "Trong ví dụ, đội đặt cảnh báo an toàn riêng khi lỗi máy chủ trên 2% hoặc p99 vượt 800 mili giây. Giả thuyết chặt hơn. Tỷ lệ lỗi 1% đã bác bỏ mục tiêu dù cơ chế tự dừng chưa bật. Đội cần chốt cửa sổ đo, số mẫu tối thiểu và thời gian đánh giá cảnh báo. Cảnh báo cần vài phút có thể bỏ sót đỉnh ngắn nguy hiểm."),
+    p("Imagine two minutes of baseline traffic at p99 of 120 ms. At minute two, zone C drops out. During the next thirty seconds, 36 of 12,000 requests return server errors. Divide 36 by 12,000 and multiply by 100 to get 0.3 percent. The surviving zones handle all traffic at p99 below 250 ms. Verify that the recovery time and booking records also meet the hypothesis.",
+      "Giả sử hai phút đầu p99 là 120 mili giây. Đến phút thứ hai, AZ C mất kết nối. Trong 30 giây tiếp theo, 36 trên 12.000 yêu cầu trả lỗi máy chủ. Lấy 36 chia 12.000 rồi nhân 100 được 0,3%. Hai AZ còn lại gánh toàn tải với p99 dưới 250 mili giây. Đội còn phải xác nhận thời gian hồi phục và bản ghi đặt phòng đều đạt giả thuyết."),
+    p("Stopping the experiment does not necessarily undo completed actions. Check network restoration, instance state and the current writer before declaring recovery. For a real review, distinguish the operation that starts an experiment from the one that retrieves its state. The AWS CLI names start-experiment and get-experiment are included for reading only and were not run here.",
+      "Dừng thí nghiệm chưa chắc hoàn tác hành động đã xong. Đội kiểm tra đường mạng, trạng thái máy và máy ghi hiện tại trước khi tuyên bố phục hồi. Khi duyệt quy trình, bạn phân biệt thao tác khởi chạy với thao tác đọc trạng thái. Tên lệnh AWS CLI start-experiment và get-experiment ở đây chỉ để đọc hiểu, chưa chạy."),
+    h("What to rehearse next",
+      "Những tình huống nên tập tiếp"),
+    p("Rotate through five failure types. Lose a worker, delay network calls, exhaust a test resource, switch the database writer and simulate an unavailable partner. A team that injects two seconds of delay might discover that stale DNS keeps clients disconnected for five minutes after a database switch. That finding gives the next drill a concrete goal.",
+      "Đội luân phiên năm nhóm lỗi. Mất máy xử lý, mạng chậm, tài nguyên thử cạn, đổi máy ghi cơ sở dữ liệu và đối tác không phản hồi. Khi thêm hai giây trễ rồi chuyển máy ghi, đội có thể phát hiện DNS cũ khiến khách mất kết nối năm phút. Phát hiện đó cho buổi sau một mục tiêu cụ thể."),
+    p("Netflix’s Chaos Monkey helped popularize deliberate failure testing. A small team can start by timing a restore on an isolated test machine. For FIS, restrict who can start experiments, change target tags and edit alarms. Review the permissions separately and alert on unexpected launches. A tag selector alone cannot protect a resource if someone can freely change its tags.",
+      "Chaos Monkey của Netflix góp phần phổ biến thử lỗi chủ động. Đội nhỏ có thể bắt đầu bằng cách bấm giờ khôi phục trên máy thử riêng. Với FIS, đội giới hạn người được chạy thí nghiệm, sửa nhãn đích và đổi cảnh báo. Cần rà từng quyền và báo khi có lượt chạy bất thường. Chỉ chọn theo nhãn thì chưa an toàn nếu ai cũng đổi nhãn được."),
+  ],
+  may: true, phut: 30,
+  viec: [
+    ["Plan five minutes of simulated isolation for zone C in a three-zone booking service. Write the targets, action, stop conditions, recovery checks and four roles. Name one control against unauthorized launches.","Lập kế hoạch mô phỏng cô lập AZ C trong năm phút cho dịch vụ đặt phòng ba AZ. Ghi đích, hành động, điều kiện dừng, kiểm tra phục hồi và bốn vai. Nêu một kiểm soát chống chạy trái phép."],
+    ["Save the local model as day.js and run node day.js. Compare three one-window cases with the hypothesis and safety thresholds. Explain which case needs manual investigation even without a stop signal.","Lưu mô hình cục bộ thành day.js rồi chạy node day.js. So ba trường hợp trong từng cửa sổ đo với giả thuyết và ngưỡng an toàn. Giải thích trường hợp nào cần điều tra dù chưa có tín hiệu dừng."],
+  ],
+  giai: [
+    p("The facilitator selects only test subnets in zone C and proposes five minutes of isolation. The commander verifies scope and stop authority. The operator checks two alarms and confirms reconnection afterwards. The scribe records timings and compares booking IDs. Restrict experiment launches to an approved role and protect the role, tags and alarms against unauthorized changes.",
+      "Người điều phối chỉ chọn subnet thử nghiệm ở AZ C và đề xuất cô lập năm phút. Chỉ huy xác nhận phạm vi và quyền dừng. Người trực kiểm tra hai cảnh báo rồi xác nhận nối lại sau buổi tập. Người ghi chép lưu mốc giờ và so mã đặt phòng. Đội chỉ cho vai trò được duyệt khởi chạy, đồng thời bảo vệ vai trò, nhãn và cảnh báo khỏi thay đổi trái phép."),
+    chay(`for (const [errors, p99] of [[36, 250], [120, 280], [408, 350]]) {
+  const percent = errors / 12000 * 100;
+  const target = percent < 0.5 && p99 < 300;
+  const stop = percent > 2 || p99 > 800;
+  console.log(percent.toFixed(1) + "%", "target:", target, "stop:", stop);
+}`, `0.3% target: true stop: false
+1.0% target: false stop: false
+3.4% target: false stop: true`),
+    p("The first case meets the two measured targets. The second misses the error target without crossing a safety threshold. The third reaches 3.4 percent and should trigger a stop under the assumed alarm rules. This script evaluates supplied numbers only. It cannot stop an experiment or prove recovery time, alarm delivery or data integrity.",
+      "Trường hợp đầu đạt hai mục tiêu đã đo. Trường hợp thứ hai trượt mục tiêu lỗi mà chưa vượt ngưỡng an toàn. Trường hợp thứ ba lên 3,4% và cần dừng theo luật giả định. Mã chỉ xét số nhập sẵn, không thể dừng thí nghiệm hay chứng minh thời gian hồi phục, việc gửi cảnh báo và tính toàn vẹn dữ liệu."),
+  ],
+  tuKiem: [
+    [["Why use a control group?","Vì sao cần nhóm đối chứng?"],
+      ["A traffic surge might slow both groups. Comparing them helps distinguish a shared change from an effect of the injected fault.","Tải tăng có thể làm cả hai nhóm chậm. So hai bên giúp phân biệt thay đổi chung với tác động của lỗi vừa tiêm."]],
+    [["Can a completed experiment fail its hypothesis?","Thí nghiệm hoàn tất có thể trượt giả thuyết không?"],
+      ["Completion describes the experiment lifecycle. Customer latency or errors can exceed the target without reaching the emergency stop threshold.","Hoàn tất chỉ mô tả vòng đời thí nghiệm. Độ trễ hay lỗi có thể vượt mục tiêu mà chưa tới ngưỡng dừng khẩn cấp."]],
+    [["What if an alarm is silent?","Nếu cảnh báo im lìm thì sao?"],
+      ["Stop manually if the monitoring path is unreliable. Verify the metric, evaluation window and notification route before running another test.","Nếu đường giám sát không đáng tin, đội dừng tay. Cần kiểm tra chỉ số, cửa sổ đánh giá và đường gửi thông báo trước khi thử tiếp."]],
+    [["What should happen after a stop?","Sau khi dừng cần làm gì?"],
+      ["Check whether any action left resources in a changed state. Verify application access and reconcile data before declaring the service restored.","Đội kiểm tra hành động nào để lại tài nguyên đã thay đổi. Cần xác nhận truy cập ứng dụng và đối soát dữ liệu trước khi tuyên bố phục hồi."]],
+  ],
+  phongVan: [
+    [["How would you structure a first game day?","Bạn tổ chức buổi diễn tập đầu tiên thế nào?"],
+      ["I’d start with one test worker and a measurable booking target. I’d assign the four roles, verify the stop path and compare the timeline with the runbook. Then I’d fix the gaps and repeat the same test.","Em bắt đầu với một máy thử và mục tiêu đặt phòng đo được. Em phân bốn vai, kiểm tra đường dừng rồi so diễn biến với sổ tay. Sau đó em sửa chỗ thiếu và lặp lại phép thử."]],
+    [["What would convince you that losing a zone is safe?","Điều gì khiến bạn tin hệ thống chịu được mất một AZ?"],
+      ["I’d want a repeatable test under realistic load, including successful bookings and a check for duplicates. I’d also measure how long clients take to reconnect and verify that the surviving zones can keep serving without new capacity.","Em cần phép thử lặp lại được dưới tải sát thực tế, có lượt đặt thành công và kiểm tra trùng. Em đo thêm thời gian khách nối lại và xác nhận hai AZ còn lại đủ sức phục vụ mà chưa cần thêm máy."]],
+  ],
+  tiep: link('cloud-architecture', 'cloudarch-7-1-rpo-rto', "Agree on acceptable data loss and downtime for a disaster.", "Thống nhất mức mất dữ liệu và thời gian ngừng khi gặp thảm hoạ."),
+  lien: [
+    link("distributed-systems", "dist-10-3-chaos", "Distributed Systems · Chaos engineering", "Hệ thống Phân tán · Tiêm lỗi"),
+    link("cloud-architecture", "cloudarch-6-4-on-dinh-tinh", "Cloud Architecture · Static stability", "Kiến trúc Cloud · Ổn định tĩnh"),
+  ],
+});

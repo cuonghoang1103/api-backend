@@ -33,7 +33,7 @@ for (old, h0), (new, h1) in zip(runs, runs[1:]):
         found.append((changed[0], h1 - h0))
 return found`,
     ca: [["[({'wax':5,'wick':2},8), ({'wax':6,'wick':2},11), ({'wax':7,'wick':3},9)]", "[('wax', 3)]", 'Two settings changed in the last step.¦Ở bước cuối có hai mức pha đổi cùng lúc.'],
-      ["[({'wax':5},8), ({'wax':5},9)]", '[]', 'Nothing changed between these two runs.¦Giữa hai lần này chẳng có mức pha nào đổi.'],
+      ["[({'wax':5},8), ({'wax':5},9)]", '[]', 'Nothing changed between these two runs.¦Giữa hai lần này không có mức pha nào đổi.'],
       ["[({'a':1,'b':1},4), ({'a':1,'b':2},7), ({'a':1,'b':3},5)]", "[('b', 3), ('b', -2)]", 'Compare with the run just before, not with the first one.¦So với lần ngay trước, đừng so với lần đầu tiên.'],
       ['[]', '[]', 'An empty notebook has no pairs.¦Sổ trống thì chưa có cặp nào.']],
     sai: [['Two changes at once prove nothing about either one.¦Đổi hai thứ cùng lúc thì chưa kết luận được gì.', 'len(changed) == 1', 'len(changed) >= 1'],

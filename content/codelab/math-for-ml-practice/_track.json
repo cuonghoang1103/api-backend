@@ -32,6 +32,30 @@
       "name": "0.2 If you took Machine Learning Ch1–2: what this course adds",
       "level": "BEGINNER",
       "description": "Chuyến xe đêm tưởng như đoán trúng · Máy gắp thú rộng rãi tới đâu? · Một núm vặn cho hai thước nước · Độ dốc bằng 0 mà vẫn đoán sai"
+    },
+    {
+      "slug": "math-ml-1-1-ky-hieu",
+      "name": "1.1 Reading the notation: Σ, Π, ∈, ∀, argmax, ‖x‖ and indices",
+      "level": "BEGINNER",
+      "description": "Thợ khoá đọc công thức · Tò he và ba giám khảo · Khâu yếu nhất của dây chuyền nước mắm"
+    },
+    {
+      "slug": "math-ml-1-2-ham-so",
+      "name": "1.2 Functions as machines: domain, composition and plotting",
+      "level": "BEGINNER",
+      "description": "Giảm giá trước hay cộng phí giao trước? · Ba cái máy trên một băng chuyền · Cảm biến này có thẳng không?"
+    },
+    {
+      "slug": "math-ml-1-3-mu-log",
+      "name": "1.3 Exponentials and logarithms, and why ML loves log",
+      "level": "BEGINNER",
+      "description": "Bèo phủ mặt ao · Hai nghìn giây tiếng cú · Điểm quá lớn, màn hình hiện nan"
+    },
+    {
+      "slug": "math-ml-1-4-tap-hop-logic",
+      "name": "1.4 Sets, logic and proofs you actually need (very little)",
+      "level": "BEGINNER",
+      "description": "Vé đêm ở vườn đèn lồng · Một tấm ảnh nằm ở cả hai ngăn · Nội quy hồ bơi và câu nói ngược · Cánh cửa nhà bướm"
     }
   ]
 }

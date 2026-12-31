@@ -186,7 +186,7 @@
             "kiem": "goi",
             "moTa": {
               "en": "clean_changes([({'wax':5},8), ({'wax':5},9)]) · Nothing changed between these two runs.",
-              "vi": "clean_changes([({'wax':5},8), ({'wax':5},9)]) · Giữa hai lần này chẳng có mức pha nào đổi."
+              "vi": "clean_changes([({'wax':5},8), ({'wax':5},9)]) · Giữa hai lần này không có mức pha nào đổi."
             },
             "goi": "clean_changes([({'wax':5},8), ({'wax':5},9)])",
             "saiSo": 1e-8,

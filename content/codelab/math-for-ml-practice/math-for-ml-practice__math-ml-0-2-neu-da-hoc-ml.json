@@ -106,7 +106,7 @@
           "loi": "The error is guess minus real, so too few riders gives a negative number.|||Sai lệch là số đoán trừ số thật, đoán thiếu thì ra số âm."
         },
         {
-          "loi": "Squares cannot cancel each other.|||Bình phương thì chẳng còn bù trừ cho nhau."
+          "loi": "Squares cannot cancel each other.|||Bình phương thì không còn bù trừ cho nhau."
         },
         {
           "loi": "Average over 3 trips.|||Bạn chia đều cho 3 chuyến."

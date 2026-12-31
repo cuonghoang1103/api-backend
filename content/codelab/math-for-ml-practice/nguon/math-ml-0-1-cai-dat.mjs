@@ -28,7 +28,7 @@ by_update = steps[-1]`,
   viet({
     ten: 'The wet label on the melon list¦Nhãn dưa bị ướt',
     mo: 'At a floating market, Lụa keeps a small text file with the weight of each melon. Rain washed out one number. Luckily she had written the average on the boat wall. One unknown and one equation are enough to bring the number back.¦Ở chợ nổi, cô Lụa ghi cân nặng từng quả dưa vào một tệp chữ nhỏ. Mưa làm nhoè mất một số. May là cô đã ghi số trung bình lên thành thuyền. Một ẩn số và một phương trình là đủ để tìm lại con số đó.',
-    spec: ['`text` has one melon per line, written as `name,weight`. There is no header line and no extra space. Weights are ints. Exactly one line has nothing after the comma.¦`text` có mỗi quả dưa một dòng, viết dạng `name,weight`. Tệp chẳng có dòng tiêu đề hay dấu cách thừa. Cân nặng là số nguyên. Có đúng một dòng để trống sau dấu phẩy.',
+    spec: ['`text` has one melon per line, written as `name,weight`. There is no header line and no extra space. Weights are ints. Exactly one line has nothing after the comma.¦`text` có mỗi quả dưa một dòng, viết dạng `name,weight`. Tệp không có dòng tiêu đề hay dấu cách thừa. Cân nặng là số nguyên. Có đúng một dòng để trống sau dấu phẩy.',
       '`mean` is the average weight of all melons, including the lost one.¦`mean` là cân nặng trung bình của tất cả các quả, tính cả quả bị nhoè.',
       'Return `(name, weight)` for the lost melon. `weight` is a float.¦Bạn trả về `(name, weight)` của quả bị nhoè. `weight` là số thực.',
       'By hand: weights 3, ?, 5 with average 4 give a total of 12, so the lost one weighs 12 - 8 = 4.¦Tính tay: cân nặng 3, ?, 5 với trung bình 4 thì tổng là 12, vậy quả bị nhoè nặng 12 - 8 = 4.'],

@@ -129,13 +129,13 @@ steps 7`, 'python'),
     [["How would you investigate a sudden queue buildup?", "Bạn tìm nguyên nhân hàng đợi tăng đột ngột thế nào?"], ["“I’d compare active token counts and input lengths with the previous hour. If a new document template doubled the input, I’d replay that change with the old template as a control before adding hardware.”", "“Em sẽ so số token đang giữ và độ dài đầu vào với giờ trước. Nếu mẫu tài liệu mới làm đầu vào dài gấp đôi, em sẽ phát lại tải với mẫu cũ làm đối chứng trước khi thêm máy.”"]],
     [["How do you check compatibility before migration?", "Bạn kiểm tra tương thích trước khi chuyển máy chủ thế nào?"], ["“I’d send the same short chat and a longer streamed reply to both services. I’d check where the response ends, what the client sees on cancellation and whether the booking facts survive the change.”", "“Em gửi cùng một đoạn chat ngắn và một câu trả lời dài dạng gửi dần tới cả hai dịch vụ. Em kiểm tra điểm kết thúc, thứ ứng dụng nhận khi huỷ và xem thông tin đặt phòng còn đúng sau khi đổi hay không.”"]],
   ],
-  tiep: link("mlops-llmops", "mlops-6-3-engine-khac", "6.3 — Choosing an inference engine", "6.3 — Chọn engine suy luận"),
+  tiep: link("mlops-llmops", "mlops-6-3-engine-khac", "6.3 — Other engines: SGLang, TensorRT-LLM, llama.cpp and Ollama, and migrating from TGI", "6.3 — Các engine khác: SGLang, TensorRT-LLM, llama.cpp, Ollama và cách chuyển khỏi TGI"),
   lien: [
     ["<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/configuration/optimization.md\">vLLM · Optimization</a>", "<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/configuration/optimization.md\">vLLM · Optimization</a>"],
     ["<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/deployment/docker.md\">vLLM · Docker</a>", "<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/deployment/docker.md\">vLLM · Docker</a>"],
     ["<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/usage/security.md\">vLLM · Security</a>", "<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/usage/security.md\">vLLM · Security</a>"],
 
-    link("docker", "dk-14-4-gpu-ai", "GPUs in containers", "GPU trong container"),
-    link("deep-learning", "dl-6-2-transformer-block", "Inside a transformer block", "Bên trong khối transformer"),
+    link("docker", "dk-14-4-gpu-ai", "14.4 — GPUs and local AI in containers", "14.4 — GPU và AI cục bộ trong container"),
+    link("deep-learning", "dl-6-2-transformer-block", "6.2 — A transformer block: attention + feed-forward", "6.2 — Một khối transformer: attention + feed-forward"),
   ],
 });

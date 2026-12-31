@@ -74,7 +74,7 @@ print(f"{np.average([p.mean() for p in parts], weights=list(map(len, parts))):.6
   ],
   tiep: link("mlops-llmops", "mlops-4-1-registry", "4.1 — MLflow Model Registry: versions, aliases and promotion", "4.1 — MLflow Model Registry: phiên bản, alias và thăng cấp"),
   lien: [
-    link("kubernetes", "k8s-6-2-tai-nguyen", "Resource allocation", "Phân bổ tài nguyên"),
-    link("deep-learning", "dl-8-2-full-finetune-van-de", "Fine-tuning", "Tinh chỉnh model")
+    link("kubernetes", "k8s-6-2-tai-nguyen", "6.2 — Requests, limits and OOMKilled", "6.2 — Request, limit và OOMKilled"),
+    link("deep-learning", "dl-8-2-full-finetune-van-de", "8.2 — Why full fine-tuning is expensive", "8.2 — Vì sao fine-tune toàn bộ tham số tốn kém")
   ],
 });

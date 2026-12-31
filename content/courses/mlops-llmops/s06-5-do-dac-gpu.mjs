@@ -100,11 +100,11 @@ for capacity in (24, 48, 80):
     [["What would you do if the first token is slow but later tokens are fast?", "Bạn làm gì nếu token đầu chậm nhưng các token sau nhanh?"], ["“I’d separate queue time from prompt processing and compare short inputs with long ones. If a long policy is being read repeatedly, I’d test prefix reuse before paying for another GPU.”", "“Em tách thời gian xếp hàng khỏi thời gian đọc prompt rồi so đầu vào ngắn với dài. Nếu máy đọc lại cùng quy định dài nhiều lần, em sẽ thử dùng lại tiền tố trước khi thuê thêm GPU.”"]],
     [["How do you choose the number of replicas?", "Bạn chọn số bản phục vụ thế nào?"], ["“I’d find the highest sustainable rate for one replica at the agreed latency and error targets. Then I’d replay the peak across several replicas, including a run with one unavailable to see whether we can still serve the important requests.”", "“Em tìm mức tải cao nhất một bản duy trì được theo mục tiêu độ trễ và lỗi. Sau đó em phát lại giờ cao điểm trên nhiều bản, có cả lượt thử khi một bản ngừng hoạt động để xem còn phục vụ được yêu cầu quan trọng không.”"]],
   ],
-  tiep: link("mlops-llmops", "mlops-6-6-gateway", "6.6 — Routing requests through a gateway", "6.6 — Định tuyến qua gateway"),
+  tiep: link("mlops-llmops", "mlops-6-6-gateway", "6.6 — LLM gateways: LiteLLM, routing, fallbacks, rate limits and semantic caching", "6.6 — Gateway LLM: LiteLLM, định tuyến, dự phòng, giới hạn tần suất và cache ngữ nghĩa"),
   lien: [
     ["<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/benchmarking/cli.md\">vLLM · Benchmarking</a>", "<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/benchmarking/cli.md\">vLLM · Benchmarking</a>"],
 
-    link("observability-monitoring", "obs-9-1-loi-hua-danh-thuc", "Service objectives", "Mục tiêu dịch vụ"),
-    link("deep-learning", "dl-7-1-device-management", "Device management", "Quản lý thiết bị"),
+    link("observability-monitoring", "obs-9-1-loi-hua-danh-thuc", "9.1 — An alert is a promise to wake someone", "9.1 — Một cảnh báo là lời hứa sẽ đánh thức ai đó"),
+    link("deep-learning", "dl-7-1-device-management", "7.1 — Moving models and data to the GPU", "7.1 — Chuyển model và dữ liệu lên GPU"),
   ],
 });

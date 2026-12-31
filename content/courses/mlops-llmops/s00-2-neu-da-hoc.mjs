@@ -64,12 +64,12 @@ for batch in (sep, later):
   ],
   tiep: link("mlops-llmops", "mlops-1-1-vong-doi", "1.1 — The lifecycle: data, training, evaluation, deployment, monitoring, retraining", "1.1 — Vòng đời: dữ liệu, huấn luyện, đánh giá, triển khai, giám sát, huấn luyện lại"),
   lien: [
-    link("deep-learning", "dl-10-3-dua-ra-api", "Serving a model", "Phục vụ model"),
-    link("deep-learning", "dl-9-1-quantization", "Quantization", "Lượng tử hoá"),
-    link("llm-apps", "llm-7-1-prompt-injection", "Prompt injection", "Chèn lệnh vào prompt"),
-    link("llm-apps", "llm-6-2-uoc-luong-chi-phi", "Estimating token costs", "Ước lượng chi phí token"),
-    link("ai-agents", "agt-7-2-xay-bo-eval", "Building an evaluation set", "Xây bộ đánh giá"),
-    link("ai-agents", "agt-8-1-llm-judge-thiet-ke", "LLM as judge", "LLM chấm bài"),
-    link("deep-learning", "dl-8-2-full-finetune-van-de", "Fine-tuning", "Tinh chỉnh model")
+    link("deep-learning", "dl-10-3-dua-ra-api", "10.3 — Serving the fine-tuned model as an API", "10.3 — Đưa model đã fine-tune ra thành một API"),
+    link("deep-learning", "dl-9-1-quantization", "9.1 — Quantization: smaller, faster, slightly less precise", "9.1 — Quantization: nhỏ hơn, nhanh hơn, giảm nhẹ độ chính xác"),
+    link("llm-apps", "llm-7-1-prompt-injection", "7.1 — What prompt injection is", "7.1 — Prompt injection là gì"),
+    link("llm-apps", "llm-6-2-uoc-luong-chi-phi", "6.2 — Estimating and capping cost", "6.2 — Ước lượng và đặt trần chi phí"),
+    link("ai-agents", "agt-7-2-xay-bo-eval", "7.2 — Building a task-based eval set", "7.2 — Xây bộ eval theo tác vụ"),
+    link("ai-agents", "agt-8-1-llm-judge-thiet-ke", "8.1 — Designing an LLM-as-judge prompt", "8.1 — Thiết kế prompt cho LLM-as-judge"),
+    link("deep-learning", "dl-8-2-full-finetune-van-de", "8.2 — Why full fine-tuning is expensive", "8.2 — Vì sao fine-tune toàn bộ tham số tốn kém")
   ],
 });

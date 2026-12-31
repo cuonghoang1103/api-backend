@@ -148,11 +148,11 @@ seed only 34`, 'python'),
     [["How would you investigate a failed restart?", "Bạn điều tra lượt khởi động lại thất bại thế nào?"], ["“I’d locate the last complete checkpoint and compare its data revision with the resumed run. Then I’d check the next batch and learning rate against an uninterrupted short run.”", "“Em tìm điểm kiểm hoàn chỉnh gần nhất rồi so phiên bản dữ liệu với lượt chạy tiếp. Sau đó em kiểm lô tiếp theo và tốc độ học bằng một lượt ngắn chạy liền mạch.”"]],
     [["When would you merge an adapter?", "Khi nào bạn gộp adapter?"], ["“I’d merge when a single task needs a simple standalone package and the merged version passes evaluation. For several customers sharing a base I’d keep separate adapters and deploy them by revision.”", "“Em gộp khi một tác vụ cần gói độc lập đơn giản và bản gộp vượt đánh giá. Với nhiều khách dùng chung model gốc, em giữ adapter riêng và triển khai theo phiên bản.”"]],
   ],
-  tiep: link("mlops-llmops", "mlops-7-4-dpo", "7.4 — Learning from preferences", "7.4 — Học từ lựa chọn ưu tiên"),
+  tiep: link("mlops-llmops", "mlops-7-4-dpo", "7.4 — Preference tuning: RLHF in brief, DPO in practice", "7.4 — Tinh chỉnh theo sở thích: RLHF tóm tắt, DPO thực hành"),
   lien: [
     ["<a href=\"https://huggingface.co/docs/peft/main/en/package_reference/lora\">PEFT · LoRA</a>", "<a href=\"https://huggingface.co/docs/peft/main/en/package_reference/lora\">PEFT · LoRA</a>"],
 
-    link("deep-learning", "dl-8-3-lora-peft", "LoRA and PEFT", "LoRA và PEFT"),
-    link("deep-learning", "dl-7-3-gradient-accumulation", "Training batches", "Lô huấn luyện"),
+    link("deep-learning", "dl-8-3-lora-peft", "8.3 — LoRA and PEFT", "8.3 — LoRA và PEFT"),
+    link("deep-learning", "dl-7-3-gradient-accumulation", "7.3 — Gradient accumulation for larger effective batches", "7.3 — Gradient accumulation để mô phỏng batch lớn hơn"),
   ],
 });

@@ -95,9 +95,9 @@ for examples in (200, 600, 1200):
     [["When would you fine-tune a booking assistant?", "Khi nào bạn tinh chỉnh trợ lý đặt phòng?"], ["“I’d start with the repeated failure we can label reliably. If a clear instruction and current documents still leave the assistant guessing missing fields, I’d run a small pilot and compare it on new conversations.”", "“Em bắt đầu từ lỗi lặp lại mà nhóm gán nhãn nhất quán được. Nếu chỉ dẫn rõ và tài liệu mới vẫn khiến trợ lý đoán trường thiếu, em sẽ thử huấn luyện nhỏ rồi so trên hội thoại mới.”"]],
     [["How would you explain the budget to a manager?", "Bạn giải thích ngân sách cho quản lý thế nào?"], ["“I’d show the time needed to produce one approved example and multiply by the number we actually need. Then I’d compare that cost with the expected savings before the next workflow change.”", "“Em sẽ đưa thời gian cần để có một ví dụ được duyệt rồi nhân với số ví dụ thực sự cần. Sau đó em so khoản đó với mức tiết kiệm dự kiến trước lần đổi quy trình tiếp theo.”"]],
   ],
-  tiep: link("mlops-llmops", "mlops-7-2-du-lieu-sft", "7.2 — Building the SFT dataset", "7.2 — Dựng bộ dữ liệu SFT"),
+  tiep: link("mlops-llmops", "mlops-7-2-du-lieu-sft", "7.2 — Building SFT datasets: collection, cleaning, deduplication, PII removal", "7.2 — Dựng bộ dữ liệu SFT: thu thập, làm sạch, khử trùng lặp, gỡ dữ liệu cá nhân"),
   lien: [
-    link("llm-apps", "llm-2-1-system-prompt", "System instructions", "Chỉ dẫn hệ thống"),
-    link("rag-vector-search", "rag-0-8-bat-dau-tai-day", "Retrieval and generation", "Truy xuất và sinh câu trả lời"),
+    link("llm-apps", "llm-2-1-system-prompt", "2.1 — Writing an effective system prompt", "2.1 — Viết system prompt hiệu quả"),
+    link("rag-vector-search", "rag-0-8-bat-dau-tai-day", "Start here (1/2) — What RAG is, and why \"just paste it in the prompt\" stops working", "Bắt đầu tại đây (1/2) — RAG là gì, và vì sao \"dán thẳng vào prompt\" hết tác dụng"),
   ],
 });

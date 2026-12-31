@@ -109,14 +109,14 @@ for limit in (48, 64, 96):
     [["How would you investigate a pending GPU pod?", "Bạn điều tra pod GPU đang đợi thế nào?"], ["“I’d inspect the scheduling events first. Then I’d compare the requested resource and labels with what each node advertises and check whether existing pods already hold those allocations.”", "“Em xem sự kiện lập lịch trước. Sau đó em đối chiếu tài nguyên và nhãn cần với thông tin từng node báo rồi kiểm tra pod đang chạy có giữ các suất ấy không.”"]],
     [["Would you share a GPU between training and chat?", "Bạn có dùng chung GPU cho huấn luyện và trò chuyện không?"], ["“I’d test the assistant’s response times while training is at peak memory. If that breaks the target, I’d try a supported partition or move training to a separate device.”", "“Em đo thời gian trả lời của trợ lý khi huấn luyện dùng bộ nhớ cao nhất. Nếu không đạt mục tiêu, em thử phân vùng được hỗ trợ hoặc chuyển huấn luyện sang thiết bị riêng.”"]],
   ],
-  tiep: link("mlops-llmops", "mlops-11-3-finops-ml", "11.3 — Accounting for idle GPU time", "11.3 — Tính chi phí GPU nhàn rỗi"),
+  tiep: link("mlops-llmops", "mlops-11-3-finops-ml", "11.3 — FinOps for ML: spot instances, right-sizing, batching and turning things off", "11.3 — FinOps cho ML: máy spot, chọn đúng cỡ, gom lô và tắt khi không dùng"),
   lien: [
     ["<a href=\"https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/\">Kubernetes · Taints</a>", "<a href=\"https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/\">Kubernetes · Taints</a>"],
     ["<a href=\"https://kubernetes.io/docs/concepts/scheduling-eviction/dynamic-resource-allocation/\">Kubernetes · ResourceClaim</a>", "<a href=\"https://kubernetes.io/docs/concepts/scheduling-eviction/dynamic-resource-allocation/\">Kubernetes · ResourceClaim</a>"],
     ["<a href=\"https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html\">NVIDIA · GPU sharing</a>", "<a href=\"https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html\">NVIDIA · GPU sharing</a>"],
 
-    link("mlops-llmops", "mlops-0-1-cai-dat", "The lab: Docker Compose with MLflow, S3-compatible object storage, PostgreSQL, Prometheus/Grafana — and a GPU if you have one", "Phòng lab: Docker Compose gồm MLflow, kho đối tượng tương thích S3, PostgreSQL, Prometheus/Grafana — và GPU nếu có"),
-    link("kubernetes", "k8s-6-2-tai-nguyen", "Resource requests and limits", "Yêu cầu và giới hạn tài nguyên"),
-    link("kubernetes", "k8s-6-3-hpa", "Scaling workloads", "Co giãn tác vụ"),
+    link("mlops-llmops", "mlops-0-1-cai-dat", "0.1 — The lab: Docker Compose with MLflow, S3-compatible object storage, PostgreSQL, Prometheus/Grafana — and a GPU if you have one", "0.1 — Phòng lab: Docker Compose gồm MLflow, kho đối tượng tương thích S3, PostgreSQL, Prometheus/Grafana — và GPU nếu có"),
+    link("kubernetes", "k8s-6-2-tai-nguyen", "6.2 — Requests, limits and OOMKilled", "6.2 — Request, limit và OOMKilled"),
+    link("kubernetes", "k8s-6-3-hpa", "6.3 — Horizontal Pod Autoscaler", "6.3 — Horizontal Pod Autoscaler"),
   ],
 });

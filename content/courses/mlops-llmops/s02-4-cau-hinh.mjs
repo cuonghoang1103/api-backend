@@ -84,7 +84,7 @@ for depth in (1, 3):
   ],
   tiep: link("mlops-llmops", "mlops-3-1-feature-store", "3.1 — Feature stores: why they exist, and how Feast works", "3.1 — Feature store: vì sao tồn tại, và Feast hoạt động thế nào"),
   lien: [
-    link("machine-learning", "ml-7-2-metric-phan-loai", "Classification metrics", "Chỉ số phân loại"),
+    link("machine-learning", "ml-7-2-metric-phan-loai", "7.2 — Classification metrics: accuracy is not enough", "7.2 — Chỉ số cho phân loại: accuracy chưa đủ"),
     link("mlops-llmops", "mlops-2-2-mlflow-tracking", "2.2 — Experiment tracking with MLflow: params, metrics, artifacts", "2.2 — Theo dõi thí nghiệm với MLflow: tham số, chỉ số, artifact")
   ],
 });

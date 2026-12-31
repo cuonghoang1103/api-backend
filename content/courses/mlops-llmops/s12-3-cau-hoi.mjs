@@ -112,7 +112,7 @@ for sample in (sep, later):
   ],
   tiep: link("mlops-llmops", "mlops-12-4-chung-chi", "12.4 — Real certifications for MLOps and AI engineers", "12.4 — Chứng chỉ có thật cho MLOps và AI engineer"),
   lien: [
-    link("observability-monitoring", "obs-6-1-span-la-gi", "Tracing with spans", "Theo dấu bằng span"),
+    link("observability-monitoring", "obs-6-1-span-la-gi", "6.1 — A span is an interval with a parent", "6.1 — Một span là một khoảng thời gian có cha"),
     link("mlops-llmops", "mlops-4-1-registry", "4.1 — MLflow Model Registry: versions, aliases and promotion", "4.1 — MLflow Model Registry: phiên bản, alias và thăng cấp")
   ],
 });

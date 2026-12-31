@@ -117,11 +117,11 @@ busy`, 'python'),
     [["How would you isolate two customers on one engine?", "Bạn tách hai khách hàng trên cùng engine thế nào?"], ["“I’d resolve the adapter from authenticated customer and task information. I’d test cross-customer requests and cache hits explicitly, because selecting the right weights alone does not enforce access to booking data.”", "“Em tra adapter từ thông tin khách hàng và tác vụ đã xác thực. Em thử riêng lời gọi chéo khách hàng và lượt dùng lại bộ đệm vì chỉ chọn đúng trọng số chưa kiểm soát được quyền đọc dữ liệu đặt phòng.”"]],
     [["How would you roll back a bad adapter?", "Bạn quay lui adapter lỗi thế nào?"], ["“I’d restore the previous approved route after checking that the matching base is available. I’d stop new admissions to the bad revision, handle its existing streams according to the incident policy and verify a known booking case.”", "“Em khôi phục tuyến đã duyệt trước đó sau khi kiểm model gốc tương ứng còn sẵn. Em dừng nhận lượt mới vào bản lỗi, xử lý luồng đang chạy theo quy định sự cố rồi kiểm lại một tình huống đặt phòng đã biết.”"]],
   ],
-  tiep: link("mlops-llmops", "mlops-8-1-loai-drift", "8.1 — Kinds of drift", "8.1 — Các kiểu trôi dạt"),
+  tiep: link("mlops-llmops", "mlops-8-1-loai-drift", "8.1 — Kinds of drift: data drift, concept drift, label shift", "8.1 — Các kiểu trôi dạt: data drift, concept drift, label shift"),
   lien: [
     ["<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/features/lora.md\">vLLM · LoRA</a>", "<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/features/lora.md\">vLLM · LoRA</a>"],
 
-    link("deep-learning", "dl-8-3-lora-peft", "LoRA and PEFT", "LoRA và PEFT"),
-    link("llm-apps", "llm-7-2-phong-thu", "Application safeguards", "Phòng thủ ở ứng dụng"),
+    link("deep-learning", "dl-8-3-lora-peft", "8.3 — LoRA and PEFT", "8.3 — LoRA và PEFT"),
+    link("llm-apps", "llm-7-2-phong-thu", "7.2 — Defenses: separation, least privilege, output checks", "7.2 — Phòng thủ: tách biệt, quyền tối thiểu, kiểm output"),
   ],
 });

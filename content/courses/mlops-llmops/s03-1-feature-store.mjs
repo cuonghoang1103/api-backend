@@ -72,7 +72,7 @@ for cutoff in ("2026-09-01", "2026-10-01", "2026-11-03"):
   ],
   tiep: link("mlops-llmops", "mlops-3-2-point-in-time", "3.2 — Point-in-time correct joins and label leakage", "3.2 — Join đúng thời điểm và rò rỉ nhãn"),
   lien: [
-    link("spark-lakehouse", "spark-lh-8-1-kien-truc-airflow", "Airflow architecture", "Kiến trúc Airflow"),
+    link("spark-lakehouse", "spark-lh-8-1-kien-truc-airflow", "8.1 — Airflow architecture: scheduler, executors (Local, Celery, Kubernetes), metadata DB, and what changed in Airflow 3", "8.1 — Kiến trúc Airflow: scheduler, executor (Local, Celery, Kubernetes), CSDL metadata, và những gì thay đổi ở Airflow 3"),
     link("mlops-llmops", "mlops-3-2-point-in-time", "3.2 — Point-in-time correct joins and label leakage", "3.2 — Join đúng thời điểm và rò rỉ nhãn")
   ],
 });

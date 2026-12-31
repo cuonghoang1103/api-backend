@@ -90,7 +90,7 @@ for cutoff in ("2026-09-01", "2026-10-01"):
   ],
   tiep: link("mlops-llmops", "mlops-3-3-pipeline", "3.3 — Training pipelines as code: Prefect, ZenML or Kubeflow Pipelines", "3.3 — Pipeline huấn luyện dưới dạng code: Prefect, ZenML hoặc Kubeflow Pipelines"),
   lien: [
-    link("machine-learning", "ml-5-4-data-leakage", "Data leakage", "Rò rỉ dữ liệu"),
+    link("machine-learning", "ml-5-4-data-leakage", "5.4 — Data leakage: the mistake that inflates every metric", "5.4 — Rò rỉ dữ liệu: lỗi làm mọi chỉ số bị thổi phồng"),
     link("mlops-llmops", "mlops-3-1-feature-store", "3.1 — Feature stores: why they exist, and how Feast works", "3.1 — Feature store: vì sao tồn tại, và Feast hoạt động thế nào")
   ],
 });

@@ -64,7 +64,7 @@ for sample in (sep, later):
   ],
   tiep: link("mlops-llmops", "mlops-1-2-muc-truong-thanh", "1.2 — MLOps maturity levels (Google level 0–2) and where most teams really are", "1.2 — Các mức trưởng thành MLOps (Google mức 0–2) và đa số nhóm thật ra đang ở đâu"),
   lien: [
-    link("machine-learning", "ml-7-2-metric-phan-loai", "Classification metrics", "Chỉ số phân loại"),
-    link("observability-monitoring", "obs-6-1-span-la-gi", "Tracing with spans", "Theo dấu bằng span")
+    link("machine-learning", "ml-7-2-metric-phan-loai", "7.2 — Classification metrics: accuracy is not enough", "7.2 — Chỉ số cho phân loại: accuracy chưa đủ"),
+    link("observability-monitoring", "obs-6-1-span-la-gi", "6.1 — A span is an interval with a parent", "6.1 — Một span là một khoảng thời gian có cha")
   ],
 });

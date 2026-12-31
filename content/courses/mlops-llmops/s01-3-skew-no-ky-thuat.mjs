@@ -74,7 +74,7 @@ print(f"{model.predict_proba(pd.DataFrame([payload]))[0, 1]:.4f}")`, `150 6.25
   ],
   tiep: link("mlops-llmops", "mlops-1-4-ci-cd-ct", "1.4 — CI, CD and CT: continuous training and what to test in an ML system", "1.4 — CI, CD và CT: huấn luyện liên tục và kiểm gì trong một hệ thống ML"),
   lien: [
-    link("machine-learning", "ml-5-4-data-leakage", "Data leakage", "Rò rỉ dữ liệu"),
+    link("machine-learning", "ml-5-4-data-leakage", "5.4 — Data leakage: the mistake that inflates every metric", "5.4 — Rò rỉ dữ liệu: lỗi làm mọi chỉ số bị thổi phồng"),
     link("mlops-llmops", "mlops-3-1-feature-store", "3.1 — Feature stores: why they exist, and how Feast works", "3.1 — Feature store: vì sao tồn tại, và Feast hoạt động thế nào")
   ],
 });

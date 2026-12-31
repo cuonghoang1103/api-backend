@@ -124,14 +124,14 @@ miss A R2 2 guest`, 'python'),
     [["How would you handle a provider outage?", "Bạn xử lý sự cố nhà cung cấp thế nào?"], ["“I’d check whether any text or booking action had already gone out. For a public question with budget left I’d try one approved backup within the original deadline. For private data I’d keep the request inside the permitted network.”", "“Em xem đã gửi chữ hoặc thực hiện thao tác đặt phòng chưa. Với câu công khai còn ngân sách, em thử một tuyến dự phòng đã duyệt trong thời hạn ban đầu. Với dữ liệu riêng, em giữ lời gọi trong mạng được phép.”"]],
     [["How would you evaluate a semantic cache?", "Bạn đánh giá bộ đệm ngữ nghĩa thế nào?"], ["“I’d replay similar questions that differ in room, role or date and inspect the hits. I want to know how often reuse gives a wrong answer as well as how much work it saves.”", "“Em phát lại các câu giống nhau nhưng khác phòng, vai trò hoặc ngày rồi xem các lượt dùng lại. Em muốn biết dùng lại gây sai thường xuyên thế nào bên cạnh lượng việc tiết kiệm được.”"]],
   ],
-  tiep: link("mlops-llmops", "mlops-7-1-khi-nao-fine-tune", "7.1 — When to fine-tune", "7.1 — Khi nào nên fine-tune"),
+  tiep: link("mlops-llmops", "mlops-7-1-khi-nao-fine-tune", "7.1 — When to fine-tune, when to prompt or use RAG", "7.1 — Khi nào fine-tune, khi nào chỉ cần prompt hoặc RAG"),
   lien: [
     ["<a href=\"https://docs.litellm.ai/docs/proxy/reliability\">LiteLLM · Fallbacks</a>", "<a href=\"https://docs.litellm.ai/docs/proxy/reliability\">LiteLLM · Fallbacks</a>"],
     ["<a href=\"https://docs.litellm.ai/docs/proxy/users\">LiteLLM · Budgets</a>", "<a href=\"https://docs.litellm.ai/docs/proxy/users\">LiteLLM · Budgets</a>"],
     ["<a href=\"https://docs.litellm.ai/blog/security-update-march-2026\">LiteLLM · March 2026</a>", "<a href=\"https://docs.litellm.ai/blog/security-update-march-2026\">LiteLLM · March 2026</a>"],
     ["<a href=\"https://docs.litellm.ai/blog\">LiteLLM · October 2026</a>", "<a href=\"https://docs.litellm.ai/blog\">LiteLLM · October 2026</a>"],
 
-    link("llm-apps", "llm-6-3-rate-limit", "Rate limits", "Giới hạn tần suất"),
-    link("llm-apps", "llm-7-2-phong-thu", "Application safeguards", "Phòng thủ ở ứng dụng"),
+    link("llm-apps", "llm-6-3-rate-limit", "6.3 — Handling rate limits with retry and backoff", "6.3 — Xử lý rate limit bằng retry và backoff"),
+    link("llm-apps", "llm-7-2-phong-thu", "7.2 — Defenses: separation, least privilege, output checks", "7.2 — Phòng thủ: tách biệt, quyền tối thiểu, kiểm output"),
   ],
 });

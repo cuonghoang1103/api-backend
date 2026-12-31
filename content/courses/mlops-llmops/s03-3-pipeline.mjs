@@ -103,7 +103,7 @@ prepare
   ],
   tiep: link("mlops-llmops", "mlops-3-4-huan-luyen-phan-tan", "3.4 — Distributed training at a glance: DDP, FSDP, DeepSpeed and Ray Train", "3.4 — Lướt qua huấn luyện phân tán: DDP, FSDP, DeepSpeed và Ray Train"),
   lien: [
-    link("spark-lakehouse", "spark-lh-8-1-kien-truc-airflow", "Airflow architecture", "Kiến trúc Airflow"),
-    link("kubernetes", "k8s-6-2-tai-nguyen", "Resource allocation", "Phân bổ tài nguyên")
+    link("spark-lakehouse", "spark-lh-8-1-kien-truc-airflow", "8.1 — Airflow architecture: scheduler, executors (Local, Celery, Kubernetes), metadata DB, and what changed in Airflow 3", "8.1 — Kiến trúc Airflow: scheduler, executor (Local, Celery, Kubernetes), CSDL metadata, và những gì thay đổi ở Airflow 3"),
+    link("kubernetes", "k8s-6-2-tai-nguyen", "6.2 — Requests, limits and OOMKilled", "6.2 — Request, limit và OOMKilled")
   ],
 });

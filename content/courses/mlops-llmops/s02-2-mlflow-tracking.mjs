@@ -88,9 +88,9 @@ for run in sorted(runs, key=lambda r: -r.data.metrics["sep"]):
   ],
   tiep: link("mlops-llmops", "mlops-2-3-moi-truong-co-dinh", "2.3 — Pinning the environment: lockfiles, Docker images, seeds and determinism on GPU", "2.3 — Cố định môi trường: lockfile, ảnh Docker, seed và tính tất định trên GPU"),
   lien: [
-    link("spark-lakehouse", "spark-lh-5-4-time-travel", "Iceberg time travel", "Truy vấn lịch sử Iceberg"),
-    link("mlops-llmops", "mlops-4-2-dinh-dang", "4.2 — Model formats", "4.2 — Định dạng model"),
-    link("mlops-llmops", "mlops-4-3-chuoi-cung-ung-model", "4.3 — Model supply-chain security", "4.3 — An toàn chuỗi cung ứng model"),
+    link("spark-lakehouse", "spark-lh-5-4-time-travel", "5.4 — Time travel, restore and auditing", "5.4 — Time travel, khôi phục và kiểm toán"),
+    link("mlops-llmops", "mlops-4-2-dinh-dang", "4.2 — Model formats: pickle, ONNX, safetensors, GGUF", "4.2 — Định dạng model: pickle, ONNX, safetensors, GGUF"),
+    link("mlops-llmops", "mlops-4-3-chuoi-cung-ung-model", "4.3 — Model supply-chain security: unsafe pickles, signing and provenance", "4.3 — An toàn chuỗi cung ứng model: pickle độc, ký số và nguồn gốc"),
     link("mlops-llmops", "mlops-4-1-registry", "4.1 — MLflow Model Registry: versions, aliases and promotion", "4.1 — MLflow Model Registry: phiên bản, alias và thăng cấp")
   ],
 });

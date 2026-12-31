@@ -67,7 +67,7 @@ for group in (sep.start_hour < 9, sep.start_hour >= 9):
   ],
   tiep: link("mlops-llmops", "mlops-12-2-su-co-kinh-dien", "12.2 — Classic MLOps incidents and how to tell them in an interview", "12.2 — Sự cố MLOps kinh điển và cách kể khi phỏng vấn"),
   lien: [
-    link("system-design", "sysd-1-1-uoc-luong", "Capacity estimates", "Ước lượng tải"),
-    link("rag-vector-search", "rag-8-1-bo-cau-hoi-mau", "Retrieval test cases", "Câu hỏi kiểm truy xuất")
+    link("system-design", "sysd-1-1-uoc-luong", "1.1 — Back-of-the-envelope with real measurements", "1.1 — Ước lượng nhanh bằng số đo thật"),
+    link("rag-vector-search", "rag-8-1-bo-cau-hoi-mau", "8.1 — Building a golden question set", "8.1 — Xây bộ câu hỏi mẫu chuẩn (golden set)")
   ],
 });

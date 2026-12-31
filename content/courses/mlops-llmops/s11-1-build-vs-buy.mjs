@@ -99,13 +99,13 @@ for copies in (1, 10, 30):
     [["How would you choose a platform for three small teams?", "Bạn chọn nền tảng cho ba nhóm nhỏ thế nào?"], ["“I’d ask all three teams to run the same booking example and restore the previous version. I’d compare how much operator help each needed, then price the recurring work using those observations.”", "“Em nhờ cả ba nhóm chạy cùng ví dụ đặt phòng rồi khôi phục bản trước. Em so lượng hỗ trợ vận hành từng nhóm cần rồi dùng quan sát đó để tính tiền phần việc lặp lại.”"]],
     [["How would you reduce dependence on a provider?", "Bạn giảm phụ thuộc nhà cung cấp thế nào?"], ["“I’d keep the data split, model package and evaluation record in formats we can read independently. Then I’d practise restoring one release elsewhere to find the dependencies that a checklist missed.”", "“Em giữ cách chia dữ liệu, gói model và hồ sơ đánh giá ở định dạng đọc độc lập được. Sau đó em tập khôi phục một bản ở nơi khác để tìm phụ thuộc mà danh sách kiểm bỏ sót.”"]],
   ],
-  tiep: link("mlops-llmops", "mlops-11-2-gpu-k8s", "11.2 — Scheduling GPU work on Kubernetes", "11.2 — Xếp lịch việc GPU trên Kubernetes"),
+  tiep: link("mlops-llmops", "mlops-11-2-gpu-k8s", "11.2 — GPUs on Kubernetes: device plugin, GPU Operator, MIG and time-slicing", "11.2 — GPU trên Kubernetes: device plugin, GPU Operator, MIG và chia thời gian"),
   lien: [
     ["<a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html\">Amazon SageMaker AI</a>", "<a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html\">Amazon SageMaker AI</a>"],
     ["<a href=\"https://docs.cloud.google.com/gemini/platform\">Google · Gemini Enterprise Agent Platform</a>", "<a href=\"https://docs.cloud.google.com/gemini/platform\">Google · Gemini Enterprise Agent Platform</a>"],
 
-    link("mlops-llmops", "mlops-0-1-cai-dat", "The lab: Docker Compose with MLflow, S3-compatible object storage, PostgreSQL, Prometheus/Grafana — and a GPU if you have one", "Phòng lab: Docker Compose gồm MLflow, kho đối tượng tương thích S3, PostgreSQL, Prometheus/Grafana — và GPU nếu có"),
-    link("cloud-architecture", "cloudarch-10-2-platform-engineering", "Platform engineering", "Kỹ thuật nền tảng"),
-    link("spark-lakehouse", "spark-lh-6-1-metadata", "Lakehouse metadata", "Thông tin bảng lakehouse"),
+    link("mlops-llmops", "mlops-0-1-cai-dat", "0.1 — The lab: Docker Compose with MLflow, S3-compatible object storage, PostgreSQL, Prometheus/Grafana — and a GPU if you have one", "0.1 — Phòng lab: Docker Compose gồm MLflow, kho đối tượng tương thích S3, PostgreSQL, Prometheus/Grafana — và GPU nếu có"),
+    link("cloud-architecture", "cloudarch-10-2-platform-engineering", "10.2 — Platform engineering and the internal developer platform", "10.2 — Platform engineering và nền tảng nội bộ cho lập trình viên"),
+    link("spark-lakehouse", "spark-lh-6-1-metadata", "6.1 — Iceberg’s metadata tree: metadata.json, manifest lists, manifests and data files", "6.1 — Cây metadata của Iceberg: metadata.json, manifest list, manifest và file dữ liệu"),
   ],
 });

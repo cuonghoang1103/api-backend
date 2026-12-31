@@ -68,7 +68,7 @@ for mask in (later.lead_hours <= 168, later.lead_hours > 168):
   ],
   tiep: link("mlops-llmops", "mlops-12-3-cau-hoi", "12.3 — Interview questions on MLOps and LLMOps", "12.3 — Câu hỏi phỏng vấn về MLOps và LLMOps"),
   lien: [
-    link("observability-monitoring", "obs-6-1-span-la-gi", "Tracing with spans", "Theo dấu bằng span"),
+    link("observability-monitoring", "obs-6-1-span-la-gi", "6.1 — A span is an interval with a parent", "6.1 — Một span là một khoảng thời gian có cha"),
     link("mlops-llmops", "mlops-1-3-skew-no-ky-thuat", "1.3 — Training–serving skew and ML-specific technical debt", "1.3 — Lệch giữa lúc huấn luyện và lúc phục vụ, và nợ kỹ thuật riêng của ML")
   ],
 });

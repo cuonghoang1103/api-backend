@@ -74,7 +74,7 @@ True`, 'python'),
   ],
   tiep: link("mlops-llmops", "mlops-2-2-mlflow-tracking", "2.2 — Experiment tracking with MLflow: params, metrics, artifacts", "2.2 — Theo dõi thí nghiệm với MLflow: tham số, chỉ số, artifact"),
   lien: [
-    link("spark-lakehouse", "spark-lh-5-4-time-travel", "Iceberg time travel", "Truy vấn lịch sử Iceberg"),
+    link("spark-lakehouse", "spark-lh-5-4-time-travel", "5.4 — Time travel, restore and auditing", "5.4 — Time travel, khôi phục và kiểm toán"),
     link("mlops-llmops", "mlops-2-2-mlflow-tracking", "2.2 — Experiment tracking with MLflow: params, metrics, artifacts", "2.2 — Theo dõi thí nghiệm với MLflow: tham số, chỉ số, artifact")
   ],
 });

@@ -102,11 +102,11 @@ incomplete`, 'python'),
     [["Would you release a model with a better average and one critical failure?", "Bạn phát hành model có điểm trung bình tốt hơn nhưng sai một câu quan trọng không?"], ["“I’d hold the release and show the failed case alongside the original answer. We agreed on that condition before the test because the impact of that mistake outweighs several minor improvements.”", "“Em sẽ giữ bản phát hành lại rồi đưa câu sai cạnh câu trả lời gốc. Nhóm đã thống nhất điều kiện ấy trước phép kiểm vì hậu quả của lỗi đó lớn hơn vài cải thiện nhỏ.”"]],
     [["How do you handle ambiguous grading?", "Bạn xử lý chấm điểm mơ hồ thế nào?"], ["“I’d ask two reviewers to apply the same written rule independently. If they disagree, I’d clarify the rule, record the decision and rescore both versions under the revised rule.”", "“Em sẽ nhờ hai người duyệt áp dụng độc lập cùng quy tắc đã viết. Nếu họ bất đồng, em làm rõ quy tắc, ghi quyết định rồi chấm lại cả hai bản theo quy tắc mới.”"]],
   ],
-  tiep: link("mlops-llmops", "mlops-7-6-multi-lora", "7.6 — Serving multiple adapters", "7.6 — Phục vụ nhiều adapter"),
+  tiep: link("mlops-llmops", "mlops-7-6-multi-lora", "7.6 — Serving many LoRA adapters on one base model", "7.6 — Phục vụ nhiều adapter LoRA trên một model gốc"),
   lien: [
     ["<a href=\"https://en.wikipedia.org/wiki/Rule_of_three_(statistics)\">Rule of three</a>", "<a href=\"https://en.wikipedia.org/wiki/Rule_of_three_(statistics)\">Rule of three</a>"],
 
-    link("ai-agents", "agt-7-2-xay-bo-eval", "Building evaluation cases", "Dựng tình huống đánh giá"),
-    link("ai-agents", "agt-8-2-han-che-judge", "Limits of automated judges", "Giới hạn của giám khảo tự động"),
+    link("ai-agents", "agt-7-2-xay-bo-eval", "7.2 — Building a task-based eval set", "7.2 — Xây bộ eval theo tác vụ"),
+    link("ai-agents", "agt-8-2-han-che-judge", "8.2 — Limits of LLM-as-judge", "8.2 — Giới hạn của LLM-as-judge"),
   ],
 });

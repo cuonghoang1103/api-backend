@@ -94,9 +94,9 @@ peak calls per minute 200.0`, 'python'),
     [["How would you defend paying for an idle machine?", "Bạn giải thích thế nào khi phải trả tiền cho máy đang rảnh?"], ["“I’d show how much private traffic needs an immediate answer and what happens if we have to wake the machine first. If staff can cover the first few minutes, I’d test a scheduled shutdown before committing to round-the-clock capacity.”", "“Em sẽ đưa số lượt riêng tư cần trả lời ngay và cho thấy chuyện gì xảy ra nếu phải bật máy trước. Nếu người trực gánh được vài phút đầu, em sẽ thử tắt máy theo lịch trước khi thuê cả ngày.”"]],
     [["What would you measure before moving from an API?", "Bạn đo gì trước khi rời API?"], ["“I’d replay a cleaned sample with the original arrival times. I want to see the first text, the completed answer and the rate of correct booking advice together, because a faster wrong answer still creates work for the support team.”", "“Em sẽ phát lại mẫu đã làm sạch theo đúng nhịp khách đến. Em muốn xem cùng lúc thời điểm có chữ đầu, lúc trả lời xong và tỷ lệ tư vấn đúng, vì trả lời sai nhanh hơn vẫn làm đội hỗ trợ thêm việc.”"]],
   ],
-  tiep: link("mlops-llmops", "mlops-6-2-vllm", "6.2 — How vLLM fits more conversations in memory", "6.2 — Cách vLLM chứa thêm hội thoại trong bộ nhớ"),
+  tiep: link("mlops-llmops", "mlops-6-2-vllm", "6.2 — vLLM: PagedAttention, continuous batching and the OpenAI-compatible server", "6.2 — vLLM: PagedAttention, continuous batching và server tương thích OpenAI"),
   lien: [
-    link("deep-learning", "dl-9-2-inference-cuc-bo", "Local inference", "Suy luận cục bộ"),
-    link("llm-apps", "llm-6-2-uoc-luong-chi-phi", "Estimating API costs", "Ước lượng chi phí API"),
+    link("deep-learning", "dl-9-2-inference-cuc-bo", "9.2 — Local inference without a cloud API", "9.2 — Suy luận cục bộ không cần API cloud"),
+    link("llm-apps", "llm-6-2-uoc-luong-chi-phi", "6.2 — Estimating and capping cost", "6.2 — Ước lượng và đặt trần chi phí"),
   ],
 });

@@ -108,13 +108,13 @@ for i, j in combinations(range(len(questions)), 2):
     [["How would you handle a leaked evaluation question?", "Bạn xử lý câu đánh giá bị lọt vào tập học thế nào?"], ["“I’d quarantine the training copy and check which runs used it. If a candidate already saw the answer, I’d assess it on a fresh independent set before trusting the score.”", "“Em sẽ cách ly bản huấn luyện rồi xem lượt nào đã dùng nó. Nếu ứng viên đã thấy đáp án, em đánh giá lại trên tập độc lập mới trước khi tin điểm.”"]],
     [["What would you check before exporting conversations?", "Bạn kiểm gì trước khi xuất hội thoại?"], ["“I’d sample the cleaned questions and replies together. I want to see that the identifiers are gone, the roles are correct and the approved reply still makes sense in the remaining context.”", "“Em lấy mẫu câu hỏi và câu trả lời đã làm sạch để xem cùng nhau. Em cần thấy thông tin nhận diện đã được gỡ, vai trò đúng và câu đã duyệt vẫn hợp lý với ngữ cảnh còn lại.”"]],
   ],
-  tiep: link("mlops-llmops", "mlops-7-3-lora-pipeline", "7.3 — Reproducing a LoRA run", "7.3 — Tái lập lượt chạy LoRA"),
+  tiep: link("mlops-llmops", "mlops-7-3-lora-pipeline", "7.3 — A reproducible LoRA/QLoRA pipeline with PEFT and TRL", "7.3 — Pipeline LoRA/QLoRA tái lập được với PEFT và TRL"),
   lien: [
     ["<a href=\"https://presidio.dataprivacystack.org\">Presidio</a>", "<a href=\"https://presidio.dataprivacystack.org\">Presidio</a>"],
     ["<a href=\"https://github.com/data-privacy-stack/presidio\">Presidio · Repository</a>", "<a href=\"https://github.com/data-privacy-stack/presidio\">Presidio · Repository</a>"],
     ["<a href=\"https://github.com/huggingface/trl/blob/main/docs/source/sft_trainer.md\">TRL · SFT</a>", "<a href=\"https://github.com/huggingface/trl/blob/main/docs/source/sft_trainer.md\">TRL · SFT</a>"],
 
-    link("observability-monitoring", "obs-7-3-pii", "Personal data in logs", "Dữ liệu cá nhân trong log"),
-    link("ai-agents", "agt-7-2-xay-bo-eval", "Building an evaluation set", "Dựng tập đánh giá"),
+    link("observability-monitoring", "obs-7-3-pii", "7.3 — PII in error reports, and what this repo does about it", "7.3 — Dữ liệu cá nhân trong báo cáo lỗi, và kho này làm gì với nó"),
+    link("ai-agents", "agt-7-2-xay-bo-eval", "7.2 — Building a task-based eval set", "7.2 — Xây bộ eval theo tác vụ"),
   ],
 });

@@ -98,11 +98,11 @@ for beta in (0.1, 0.5, 1.0):
     [["How would you use complaints to build a preference dataset?", "Bạn dùng lời phàn nàn để dựng bộ ưu tiên thế nào?"], ["“I’d use each complaint to locate the conversation, then ask a reviewer to write an alternative with the same facts. I’d keep the pair only if another reviewer can explain why one reply works better.”", "“Em dùng lời phàn nàn để tìm hội thoại rồi nhờ người duyệt viết phương án khác với cùng dữ kiện. Em chỉ giữ cặp nếu người duyệt khác giải thích được vì sao một câu tốt hơn.”"]],
     [["Why choose DPO for a small team?", "Vì sao chọn DPO cho nhóm nhỏ?"], ["“We already have a reviewed set of comparisons and a stable starting model. I’d test DPO first because it lets us use those pairs directly, then check whether the assistant still handles its original tasks.”", "“Nhóm đã có bộ so sánh được duyệt và model khởi điểm ổn định. Em sẽ thử DPO trước vì dùng được trực tiếp các cặp đó rồi kiểm tra trợ lý còn làm tốt việc cũ không.”"]],
   ],
-  tiep: link("mlops-llmops", "mlops-7-5-danh-gia-truoc-len", "7.5 — The release gate", "7.5 — Cổng kiểm trước phát hành"),
+  tiep: link("mlops-llmops", "mlops-7-5-danh-gia-truoc-len", "7.5 — Gating a fine-tuned model: eval suites, regression checks and human review", "7.5 — Chặn cửa cho model đã fine-tune: bộ eval, kiểm hồi quy và người duyệt"),
   lien: [
     ["<a href=\"https://github.com/huggingface/trl/blob/main/docs/source/dpo_trainer.md\">TRL · DPO</a>", "<a href=\"https://github.com/huggingface/trl/blob/main/docs/source/dpo_trainer.md\">TRL · DPO</a>"],
 
-    link("ai-agents", "agt-7-2-xay-bo-eval", "Evaluation examples", "Ví dụ đánh giá"),
-    link("deep-learning", "dl-8-2-full-finetune-van-de", "Fine-tuning trade-offs", "Đánh đổi khi tinh chỉnh"),
+    link("ai-agents", "agt-7-2-xay-bo-eval", "7.2 — Building a task-based eval set", "7.2 — Xây bộ eval theo tác vụ"),
+    link("deep-learning", "dl-8-2-full-finetune-van-de", "8.2 — Why full fine-tuning is expensive", "8.2 — Vì sao fine-tune toàn bộ tham số tốn kém"),
   ],
 });

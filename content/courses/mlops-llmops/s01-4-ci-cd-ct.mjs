@@ -82,7 +82,7 @@ False`, 'python'),
   ],
   tiep: link("mlops-llmops", "mlops-2-1-phien-ban-du-lieu", "2.1 — Versioning data with DVC or lakeFS", "2.1 — Quản lý phiên bản dữ liệu với DVC hoặc lakeFS"),
   lien: [
-    link("github-actions", "ga-1-1-la-yaml", "Workflow syntax", "Cú pháp workflow"),
-    link("machine-learning", "ml-7-2-metric-phan-loai", "Classification metrics", "Chỉ số phân loại")
+    link("github-actions", "ga-1-1-la-yaml", "1.1 — It is YAML, and that is where the traps live", "1.1 — Nó là YAML, và bẫy nằm ở đó"),
+    link("machine-learning", "ml-7-2-metric-phan-loai", "7.2 — Classification metrics: accuracy is not enough", "7.2 — Chỉ số cho phân loại: accuracy chưa đủ")
   ],
 });

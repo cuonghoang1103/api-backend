@@ -132,14 +132,14 @@ saved blocks 6`, 'python'),
     [["Which engine would you choose for LabFlow?", "Bạn chọn engine nào cho LabFlow?"], ["“I’d start with the two that support our approved model and hardware. I’d replay the repeated policy traffic and a second set of unique questions, then choose the one that meets both latency targets with the simpler deployment.”", "“Em bắt đầu với hai engine hỗ trợ model đã duyệt và phần cứng của nhóm. Em phát lại lượt hỏi quy định lặp lại rồi thử bộ câu hỏi riêng biệt, sau đó chọn bản đạt cả hai mục tiêu độ trễ mà dễ triển khai hơn.”"]],
     [["What if a faster engine changes the answer?", "Nếu engine nhanh hơn lại đổi câu trả lời thì sao?"], ["“I’d check the conversion, chat template and decoding settings first. I’d rerun the same booking cases with those differences controlled before calling the speed gain a win.”", "“Em kiểm tra bước chuyển đổi, mẫu chat và thiết lập giải mã trước. Em sẽ chạy lại các tình huống đặt phòng khi đã kiểm soát những khác biệt ấy rồi mới kết luận tốc độ tăng có ích.”"]],
   ],
-  tiep: link("mlops-llmops", "mlops-6-4-luong-tu-hoa-phuc-vu", "6.4 — Choosing a quantized format", "6.4 — Chọn định dạng lượng tử hoá"),
+  tiep: link("mlops-llmops", "mlops-6-4-luong-tu-hoa-phuc-vu", "6.4 — Quantization for serving: AWQ, GPTQ, FP8 and measuring the quality loss", "6.4 — Lượng tử hoá để phục vụ: AWQ, GPTQ, FP8 và đo mức mất chất lượng"),
   lien: [
     ["<a href=\"https://github.com/huggingface/text-generation-inference\">TGI</a>", "<a href=\"https://github.com/huggingface/text-generation-inference\">TGI</a>"],
     ["<a href=\"https://github.com/NVIDIA/TensorRT-LLM\">TensorRT-LLM</a>", "<a href=\"https://github.com/NVIDIA/TensorRT-LLM\">TensorRT-LLM</a>"],
     ["<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/design/prefix_caching.md\">vLLM · Prefix caching</a>", "<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/design/prefix_caching.md\">vLLM · Prefix caching</a>"],
     ["<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/usage/security.md\">vLLM · Security</a>", "<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/usage/security.md\">vLLM · Security</a>"],
 
-    link("deep-learning", "dl-9-3-ggml-gioi-thieu", "Local model formats", "Định dạng model cục bộ"),
-    link("llm-apps", "llm-0-1-goi-api-dau-tien", "Calling an LLM", "Gọi LLM"),
+    link("deep-learning", "dl-9-3-ggml-gioi-thieu", "9.3 — A note on llama.cpp-style local runtimes", "9.3 — Ghi chú về runtime cục bộ kiểu llama.cpp"),
+    link("llm-apps", "llm-0-1-goi-api-dau-tien", "0.1 — Your first API call to an LLM", "0.1 — Lời gọi API đầu tiên tới một LLM"),
   ],
 });

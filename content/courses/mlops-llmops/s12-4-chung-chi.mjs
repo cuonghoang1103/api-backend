@@ -80,6 +80,6 @@ for sample in (sep, later):
   tiep: link("mlops-llmops", "mlops-13-1-kien-truc", "13.1 — Architecture: anomaly model, AI lab assistant, gateway, and where each runs", "13.1 — Kiến trúc: model phát hiện bất thường, trợ lý AI phòng lab, gateway, và mỗi thứ chạy ở đâu"),
   lien: [
     link("mlops-llmops", "mlops-13-1-kien-truc", "13.1 — Architecture: anomaly model, AI lab assistant, gateway, and where each runs", "13.1 — Kiến trúc: model phát hiện bất thường, trợ lý AI phòng lab, gateway, và mỗi thứ chạy ở đâu"),
-    link("system-design", "sysd-1-1-uoc-luong", "Capacity estimates", "Ước lượng tải")
+    link("system-design", "sysd-1-1-uoc-luong", "1.1 — Back-of-the-envelope with real measurements", "1.1 — Ước lượng nhanh bằng số đo thật")
   ],
 });

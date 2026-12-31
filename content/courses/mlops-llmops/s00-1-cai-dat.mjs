@@ -196,7 +196,7 @@ for sample in (train, sep, later):
   ],
   tiep: link("mlops-llmops", "mlops-0-2-neu-da-hoc", "0.2 — If you took Deep Learning, LLM Apps and AI Agents: what is already covered and what this course adds", "0.2 — Nếu đã học Deep Learning, LLM Apps và AI Agents: phần đã có và phần khoá này thêm"),
   lien: [
-    link("docker", "dk-14-4-gpu-ai", "GPU containers", "GPU trong container"),
-    link("machine-learning", "ml-7-2-metric-phan-loai", "Classification metrics", "Chỉ số phân loại")
+    link("docker", "dk-14-4-gpu-ai", "14.4 — GPUs and local AI in containers", "14.4 — GPU và AI cục bộ trong container"),
+    link("machine-learning", "ml-7-2-metric-phan-loai", "7.2 — Classification metrics: accuracy is not enough", "7.2 — Chỉ số cho phân loại: accuracy chưa đủ")
   ],
 });

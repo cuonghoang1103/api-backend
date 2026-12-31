@@ -70,7 +70,7 @@ for week, group in sep.groupby(sep.booked_at.dt.isocalendar().week):
   ],
   tiep: link("mlops-llmops", "mlops-1-3-skew-no-ky-thuat", "1.3 — Training–serving skew and ML-specific technical debt", "1.3 — Lệch giữa lúc huấn luyện và lúc phục vụ, và nợ kỹ thuật riêng của ML"),
   lien: [
-    link("github-actions", "ga-1-1-la-yaml", "Workflow syntax", "Cú pháp workflow"),
+    link("github-actions", "ga-1-1-la-yaml", "1.1 — It is YAML, and that is where the traps live", "1.1 — Nó là YAML, và bẫy nằm ở đó"),
     link("mlops-llmops", "mlops-3-3-pipeline", "3.3 — Training pipelines as code: Prefect, ZenML or Kubeflow Pipelines", "3.3 — Pipeline huấn luyện dưới dạng code: Prefect, ZenML hoặc Kubeflow Pipelines")
   ],
 });

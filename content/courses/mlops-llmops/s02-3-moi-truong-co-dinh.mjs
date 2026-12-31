@@ -82,7 +82,7 @@ for seed in (0, 1):
   ],
   tiep: link("mlops-llmops", "mlops-2-4-cau-hinh", "2.4 — Configuration management with Hydra and sweeps", "2.4 — Quản lý cấu hình với Hydra và quét siêu tham số"),
   lien: [
-    link("docker", "dk-14-4-gpu-ai", "GPU containers", "GPU trong container"),
+    link("docker", "dk-14-4-gpu-ai", "14.4 — GPUs and local AI in containers", "14.4 — GPU và AI cục bộ trong container"),
     link("mlops-llmops", "mlops-2-1-phien-ban-du-lieu", "2.1 — Versioning data with DVC or lakeFS", "2.1 — Quản lý phiên bản dữ liệu với DVC hoặc lakeFS")
   ],
 });

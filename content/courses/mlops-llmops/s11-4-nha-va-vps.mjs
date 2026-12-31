@@ -115,13 +115,13 @@ remaining 0`, 'python'),
     [["How would you test a power outage?", "Bạn thử tình huống mất điện thế nào?"], ["“I’d disable the home route in a test environment and send synthetic public and private questions. I’d check the booking form, fallback budget and privacy decisions, then restore the route and watch the first few requests.”", "“Em sẽ tắt tuyến máy nhà trong môi trường thử rồi gửi câu giả lập công khai và riêng tư. Em kiểm biểu mẫu đặt phòng, ngân sách dự phòng và quyết định riêng tư, sau đó khôi phục tuyến rồi theo dõi vài lượt đầu.”"]],
     [["What belongs on the home machine?", "Việc gì nên đặt trên máy nhà?"], ["“I’d put the heavy training work and the larger assistant there if we can tolerate interruptions. I’d keep the gateway and the small predictor on the VPS after checking its capacity, so a home outage has a limited effect.”", "“Em đặt việc huấn luyện nặng và trợ lý lớn ở nhà nếu chịu được gián đoạn. Em giữ gateway và model dự đoán nhỏ trên VPS sau khi kiểm sức tải để sự cố máy nhà chỉ ảnh hưởng một phần dịch vụ.”"]],
   ],
-  tiep: link("mlops-llmops", "mlops-12-1-ml-system-design", "12.1 — ML system design interviews", "12.1 — Phỏng vấn thiết kế hệ thống ML"),
+  tiep: link("mlops-llmops", "mlops-12-1-ml-system-design", "12.1 — ML system design interviews: recommendation, search ranking, fraud detection, an LLM assistant", "12.1 — Phỏng vấn thiết kế hệ thống ML: gợi ý, xếp hạng tìm kiếm, phát hiện gian lận, trợ lý LLM"),
   lien: [
     ["<a href=\"https://man.openbsd.org/ssh\">OpenSSH · ssh</a>", "<a href=\"https://man.openbsd.org/ssh\">OpenSSH · ssh</a>"],
     ["<a href=\"https://man.openbsd.org/sshd_config\">OpenSSH · sshd_config</a>", "<a href=\"https://man.openbsd.org/sshd_config\">OpenSSH · sshd_config</a>"],
 
-    link("mlops-llmops", "mlops-0-1-cai-dat", "The lab: Docker Compose with MLflow, S3-compatible object storage, PostgreSQL, Prometheus/Grafana — and a GPU if you have one", "Phòng lab: Docker Compose gồm MLflow, kho đối tượng tương thích S3, PostgreSQL, Prometheus/Grafana — và GPU nếu có"),
-    link("cloud-architecture", "cloudarch-6-1-mien-loi", "Failure domains", "Miền lỗi"),
-    link("observability-monitoring", "obs-8-1-bon-luot-tham-do", "Service probes", "Thăm dò dịch vụ"),
+    link("mlops-llmops", "mlops-0-1-cai-dat", "0.1 — The lab: Docker Compose with MLflow, S3-compatible object storage, PostgreSQL, Prometheus/Grafana — and a GPU if you have one", "0.1 — Phòng lab: Docker Compose gồm MLflow, kho đối tượng tương thích S3, PostgreSQL, Prometheus/Grafana — và GPU nếu có"),
+    link("cloud-architecture", "cloudarch-6-1-mien-loi", "6.1 — Failure domains: instances, AZs, regions, and your own dependencies", "6.1 — Miền lỗi: máy, AZ, vùng, và chính các phụ thuộc của bạn"),
+    link("observability-monitoring", "obs-8-1-bon-luot-tham-do", "8.1 — Four probes, four different questions", "8.1 — Bốn lượt thăm dò, bốn câu hỏi khác nhau"),
   ],
 });

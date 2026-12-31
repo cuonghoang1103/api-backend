@@ -102,14 +102,14 @@ pass False`, 'python'),
     [["How would you pick between AWQ and FP8?", "Bạn chọn giữa AWQ và FP8 thế nào?"], ["“I’d first check which builds our hardware can run efficiently. Then I’d compare peak memory, response time and errors on our own room names, using the same arrival pattern for both candidates.”", "“Em kiểm tra trước phần cứng chạy hiệu quả được bản nào. Sau đó em so bộ nhớ đỉnh, thời gian trả lời và lỗi trên chính tên phòng của nhóm với cùng nhịp khách đến.”"]],
     [["Would you accept one new error for a large saving?", "Bạn chấp nhận thêm một lỗi để tiết kiệm nhiều tiền không?"], ["“I’d ask what that error does to a visitor. A formatting change might be acceptable after review, but a wrong permission decision would stop the release under our rule.”", "“Em sẽ hỏi lỗi đó ảnh hưởng khách thế nào. Đổi định dạng có thể chấp nhận sau khi xem lại, còn quyết định sai quyền đặt phòng thì theo quy tắc của nhóm phải dừng phát hành.”"]],
   ],
-  tiep: link("mlops-llmops", "mlops-6-5-do-dac-gpu", "6.5 — Measuring serving and sizing GPUs", "6.5 — Đo phục vụ và chọn cỡ GPU"),
+  tiep: link("mlops-llmops", "mlops-6-5-do-dac-gpu", "6.5 — Measuring LLM serving: TTFT, TPOT, throughput — and sizing GPUs", "6.5 — Đo phục vụ LLM: TTFT, TPOT, thông lượng — và chọn cỡ GPU"),
   lien: [
     ["<a href=\"https://github.com/casper-hansen/AutoAWQ\">AutoAWQ</a>", "<a href=\"https://github.com/casper-hansen/AutoAWQ\">AutoAWQ</a>"],
     ["<a href=\"https://github.com/AutoGPTQ/AutoGPTQ\">AutoGPTQ</a>", "<a href=\"https://github.com/AutoGPTQ/AutoGPTQ\">AutoGPTQ</a>"],
     ["<a href=\"https://github.com/vllm-project/llm-compressor\">llm-compressor</a>", "<a href=\"https://github.com/vllm-project/llm-compressor\">llm-compressor</a>"],
     ["<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/features/quantization/README.md\">vLLM · Quantization</a>", "<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/features/quantization/README.md\">vLLM · Quantization</a>"],
 
-    link("math-for-ml", "math-ml-11-3-luong-tu-hoa", "Quantization mathematics", "Toán lượng tử hoá"),
-    link("deep-learning", "dl-9-1-quantization", "Quantization in practice", "Thực hành lượng tử hoá"),
+    link("math-for-ml", "math-ml-11-3-luong-tu-hoa", "11.3 — The math of quantization: scale, zero-point and error", "11.3 — Toán của lượng tử hoá: scale, zero-point và sai số"),
+    link("deep-learning", "dl-9-1-quantization", "9.1 — Quantization: smaller, faster, slightly less precise", "9.1 — Quantization: nhỏ hơn, nhanh hơn, giảm nhẹ độ chính xác"),
   ],
 });

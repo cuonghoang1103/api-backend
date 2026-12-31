@@ -294,7 +294,7 @@ export const quiz = {
         ["The window spans 4 + 2 = 6 minutes. The last 2 minutes measure only the response time. Lesson 4.4.","Khoảng lộ kéo dài 4 + 2 = 6 phút. Mốc 2 phút cuối chỉ tính thời gian phản ứng. Bài 4.4."],
       ],
       [
-        ["After rotation B is current and A is previous. How do you verify that a worker uses B?","Sau khi xoay vòng, B là bản hiện tại và A là bản trước. Làm sao kiểm tra worker dùng B?"],
+        ["Each rotation switches the secret to the other of two database users. B is now current and A is previous. How do you verify that a worker uses B?","Mỗi lần xoay vòng, secret đổi sang tài khoản kia trong hai tài khoản database. B là bản hiện tại, A là bản trước. Làm sao kiểm tra worker dùng B?"],
         [["Open a fresh connection and check the login","Mở kết nối mới rồi kiểm tài khoản đăng nhập"],["Run a query on the existing pooled connection","Chạy truy vấn trên kết nối cũ trong pool"],["Check that A has the previous version label","Kiểm tra A có nhãn của phiên bản trước"],["Check that the rotation job finished successfully","Kiểm tra job xoay vòng đã chạy thành công"]],
         ["A fresh login tests the worker’s current credential. An existing session can survive a password change. Lesson 4.4.","Đăng nhập mới kiểm tra thông tin xác thực worker đang dùng. Phiên cũ có thể vẫn hoạt động sau khi đổi mật khẩu. Bài 4.4."],
       ],

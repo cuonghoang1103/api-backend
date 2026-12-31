@@ -80,6 +80,36 @@
       "name": "2.4 Projection: the shadow of one vector on another",
       "level": "BEGINNER",
       "description": "Bóng của cột cờ · Gió thổi chéo đường băng · Ảnh mèo chụp giữa trưa · Mảnh vải vụn này từ cây nào?"
+    },
+    {
+      "slug": "math-ml-3-1-ma-tran-la-gi",
+      "name": "3.1 Matrices as data tables and as transformations",
+      "level": "BEGINNER",
+      "description": "Bảng hoa lan rơi mất một chiều · Mở cái máy đóng dấu bí ẩn · Xoay sàn gạch khảm"
+    },
+    {
+      "slug": "math-ml-3-2-nhan-ma-tran",
+      "name": "3.2 Matrix multiplication, and why the shapes must match",
+      "level": "BEGINNER",
+      "description": "Dấu sao khác dấu a còng · Gian hàng hội chợ và ba nhà cung cấp · Hai kho hàng, hai bảng ghép không khớp"
+    },
+    {
+      "slug": "math-ml-3-3-chuyen-vi-nghich-dao",
+      "name": "3.3 Transpose, identity, inverse and determinant",
+      "level": "BEGINNER",
+      "description": "Có gỡ lại được không? · Mật thư của hai anh em họ · Chiếc kính thiên văn bị xoay"
+    },
+    {
+      "slug": "math-ml-3-4-he-phuong-trinh",
+      "name": "3.4 Systems of linear equations and least squares",
+      "level": "BEGINNER",
+      "description": "Hai tờ phiếu của sạp trái cây · Nước chảy qua ba cái ống · Năm bưu kiện, không có giá chuẩn"
+    },
+    {
+      "slug": "math-ml-3-5-tensor",
+      "name": "3.5 From matrices to tensors: batches, images and attention shapes",
+      "level": "BEGINNER",
+      "description": "Vẫn các con số đó mà hình rối tung · Bẫy ảnh ghi theo thứ tự khác · Phiên dịch nào nghe ai? · Bàn dự báo của hãng phà"
     }
   ]
 }

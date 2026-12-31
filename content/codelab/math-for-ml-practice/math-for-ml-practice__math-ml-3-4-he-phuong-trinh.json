@@ -1,0 +1,384 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-3-4-he-phuong-trinh",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-3-4-he-phuong-trinh"
+  },
+  "exercises": [
+    {
+      "title": "Two receipts from the fruit stall",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>You bought mangoes and pears twice and want the price of each. Every receipt is one equation: <code>mangoes × x + pears × y = total</code>. Two receipts usually give exactly one pair of prices. But not always.</p>\n<p>If the second receipt is just a multiple of the first, it adds nothing new and many price pairs fit. If the fruit is a multiple but the total is not, the receipts contradict each other and no pair fits. The function below compares cross products to tell the three cases apart.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>answers((2, 1, 7), (1, 1, 5))</code>, <code>answers((2, 1, 7), (4, 2, 14))</code>, <code>answers((2, 1, 7), (4, 2, 15))</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn mua xoài và lê hai lần, giờ muốn biết giá từng loại. Mỗi tờ phiếu là một phương trình: <code>mangoes × x + pears × y = total</code>. Hai tờ phiếu thường cho đúng một cặp giá. Nhưng không phải lúc nào cũng vậy.</p>\n<p>Nếu phiếu thứ hai chỉ là bội của phiếu thứ nhất thì nó không nói thêm gì, và có rất nhiều cặp giá hợp. Nếu phần trái cây là bội mà tổng tiền lại không phải, hai phiếu mâu thuẫn và không cặp giá nào hợp. Hàm dưới đây so các tích chéo để tách ba trường hợp.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>answers((2, 1, 7), (1, 1, 5))</code>, <code>answers((2, 1, 7), (4, 2, 14))</code>, <code>answers((2, 1, 7), (4, 2, 15))</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Compare the second receipt with twice the first: (4, 2, 14).|||Bạn so phiếu thứ hai với hai lần phiếu thứ nhất: (4, 2, 14).",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def answers(first, second):\n    a, b, e = first\n    c, d, f = second\n    if a*d - b*c != 0:\n        return 'one'\n    if a*f - c*e == 0 and b*f - d*e == 0:\n        return 'many'\n    return 'none'\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def answers(first, second):\n    a, b, e = first\n    c, d, f = second\n    if a*d - b*c != 0:\n        return 'one'\n    if a*f - c*e == 0 and b*f - d*e == 0:\n        return 'many'\n    return 'none'\n\ndef predict():\n    return ('one', 'many', 'none')\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first pair of receipts gives x = 2 and y = 3 only. In the second pair, 1 mango at 3 and 1 pear at 1 fits, and so does 2 and 3. In the third pair the seller made a mistake somewhere: no price can satisfy both.</p>\n<p>Where this lives in a real model: two feature columns that carry the same information give a model many equally good weight pairs. The predictions agree, the single weights mean nothing.</p>",
+      "solutionExplanationHtmlVi": "<p>Cặp phiếu đầu chỉ có một đáp án x = 2, y = 3. Với cặp thứ hai, xoài giá 3 và lê giá 1 cũng hợp, mà 2 và 3 cũng hợp. Ở cặp thứ ba, người bán đã ghi sai đâu đó: không giá nào thoả cả hai phiếu.</p>\n<p>Trong một mô hình thật: hai cột đặc trưng mang cùng thông tin khiến mô hình có rất nhiều cặp trọng số tốt như nhau. Dự báo vẫn giống nhau, còn từng trọng số riêng lẻ thì vô nghĩa.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · answers((2, 1, 7), (1, 1, 5)) · Compare the second receipt with twice the first: (4, 2, 14).",
+              "vi": "predict()[0] · answers((2, 1, 7), (1, 1, 5)) · Bạn so phiếu thứ hai với hai lần phiếu thứ nhất: (4, 2, 14)."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "'one'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · answers((2, 1, 7), (4, 2, 14)) · Compare the second receipt with twice the first: (4, 2, 14).",
+              "vi": "predict()[1] · answers((2, 1, 7), (4, 2, 14)) · Bạn so phiếu thứ hai với hai lần phiếu thứ nhất: (4, 2, 14)."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "'many'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · answers((2, 1, 7), (4, 2, 15)) · Compare the second receipt with twice the first: (4, 2, 14).",
+              "vi": "predict()[2] · answers((2, 1, 7), (4, 2, 15)) · Bạn so phiếu thứ hai với hai lần phiếu thứ nhất: (4, 2, 14)."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "'none'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "('one', 'many', 'none')"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The second receipt is the first one doubled, so it adds no information.|||Phiếu thứ hai là phiếu thứ nhất nhân đôi nên không thêm thông tin gì."
+        },
+        {
+          "loi": "Twice the fruit cannot cost 15 when once costs 7.|||Mua gấp đôi thì không thể tốn 15 khi mua một phần tốn 7."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Water through three pipes",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>The flow in a small garden system obeys as many equations as there are pipes: <code>A x = b</code>. Row i of A holds the numbers in front of the unknowns, b holds the right sides. Gaussian elimination solves it like a careful person: use the first equation to remove the first unknown from all the others, go on with the second, and at the end read the answers from bottom to top.</p>\n<p>One detail decides everything. If the number you want to divide by is 0, swap that row with a lower one first.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>solve_pipes(A, b)</code> in <code>main.py</code>.</li>\n  <li><code>A</code> is a square matrix of ints, at least 1×1, as a list of rows. <code>b</code> is a list of ints with one number per row. Do not use numpy.</li>\n  <li>Return the list x of floats with A x = b, in the order of the columns.</li>\n  <li>If the system does not have exactly one solution, return <code>None</code>. Treat a number as 0 when its size is below 0.000000001.</li>\n  <li>Do not change <code>A</code> or <code>b</code>.</li>\n  <li>By hand: x + y = 5 and x - y = 1 give x = 3, y = 2.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import solve_pipes; print(solve_pipes([[1, 1], [1, -1]], [5, 1]))\"</code>. You should see <code>[3.0, 2.0]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dòng nước trong một hệ tưới nhỏ tuân theo số phương trình bằng số ống: <code>A x = b</code>. Hàng i của A chứa các con số đứng trước ẩn, b chứa vế phải. Phép khử Gauss giải hệ như một người cẩn thận: dùng phương trình thứ nhất để xoá ẩn thứ nhất khỏi các phương trình còn lại, rồi tới phương trình thứ hai, cuối cùng đọc đáp án từ dưới lên.</p>\n<p>Có một chi tiết quyết định tất cả. Nếu con số bạn định chia bằng 0 thì phải đổi hàng đó với một hàng bên dưới trước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>solve_pipes(A, b)</code> trong <code>main.py</code>.</li>\n  <li><code>A</code> là ma trận vuông gồm số nguyên, ít nhất 1×1, viết dạng danh sách các hàng. <code>b</code> là danh sách số nguyên, mỗi hàng một con số. Bạn đừng dùng numpy.</li>\n  <li>Bạn trả về danh sách số thực x thoả A x = b, theo thứ tự các cột.</li>\n  <li>Nếu hệ không có đúng một nghiệm thì trả <code>None</code>. Con số nào có độ lớn dưới 0,000000001 thì bạn coi như bằng 0.</li>\n  <li>Bạn đừng sửa <code>A</code> và <code>b</code>.</li>\n  <li>Tính tay: x + y = 5 và x - y = 1 cho ra x = 3, y = 2.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import solve_pipes; print(solve_pipes([[1, 1], [1, -1]], [5, 1]))\"</code>. Màn hình phải hiện <code>[3.0, 2.0]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "solve_pipes([[1, 1], [1, -1]], [5, 1])",
+          "output": "[3.0, 2.0]",
+          "explanation": null
+        },
+        {
+          "input": "solve_pipes([[0, 2], [4, 1]], [6, 11])",
+          "output": "[2.0, 3.0]",
+          "explanation": null
+        },
+        {
+          "input": "solve_pipes([[1, 2], [2, 4]], [3, 6])",
+          "output": "None",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Glue b to A as one more column, so every row step moves both.|||Bạn dán b vào A thành thêm một cột để bước nào trên hàng cũng kéo theo cả hai.",
+        "Solve [[1, 1], [1, -1]] by hand and print M after every step.|||Bạn giải tay [[1, 1], [1, -1]] rồi in M ra sau từng bước."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def solve_pipes(A, b):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def solve_pipes(A, b):\n    n = len(A)\n    M = [[float(v) for v in row] + [float(e)] for row, e in zip(A, b)]\n    for col in range(n):\n        best = max(range(col, n), key=lambda r: abs(M[r][col]))\n        if abs(M[best][col]) < 1e-9:\n            return None\n        M[col], M[best] = M[best], M[col]\n        for r in range(col + 1, n):\n            factor = M[r][col] / M[col][col]\n            for c in range(col, n + 1):\n                M[r][c] -= factor * M[col][c]\n    x = [0.0] * n\n    for i in range(n - 1, -1, -1):\n        rest = sum(M[i][j] * x[j] for j in range(i + 1, n))\n        x[i] = (M[i][n] - rest) / M[i][i]\n    return x\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Every step replaces a row by \"row minus factor times another row\", which never changes the solutions. Picking the largest number of the column as divisor avoids the 0 and also keeps rounding errors small. When even the largest one is 0, the equations do not fix the unknown.</p>\n<p>Where this lives in a real model: np.linalg.solve does the same elimination with the same row swaps, only in fast compiled code. Its message \"Singular matrix\" is your None.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi bước thay một hàng bằng \"hàng đó trừ hệ số nhân hàng khác\", việc này không làm đổi nghiệm. Chọn số lớn nhất trong cột để chia thì tránh được số 0, sai số làm tròn cũng nhỏ. Khi cả số lớn nhất cũng bằng 0 thì hệ không đủ để chốt ẩn đó.</p>\n<p>Trong một mô hình thật: np.linalg.solve cũng khử như vậy, cũng đổi hàng như vậy, chỉ là chạy bằng mã biên dịch rất nhanh. Thông báo \"Singular matrix\" của nó chính là chữ None của bạn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "solve_pipes([[1, 1], [1, -1]], [5, 1]) · Glue b to A as one more column, so every row step moves both.",
+              "vi": "solve_pipes([[1, 1], [1, -1]], [5, 1]) · Bạn dán b vào A thành thêm một cột để bước nào trên hàng cũng kéo theo cả hai."
+            },
+            "goi": "solve_pipes([[1, 1], [1, -1]], [5, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "[3.0, 2.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "solve_pipes([[0, 2], [4, 1]], [6, 11]) · The first number is 0. What must happen before you divide?",
+              "vi": "solve_pipes([[0, 2], [4, 1]], [6, 11]) · Con số đầu tiên bằng 0. Trước khi chia thì phải làm gì?"
+            },
+            "goi": "solve_pipes([[0, 2], [4, 1]], [6, 11])",
+            "saiSo": 1e-8,
+            "mongDoi": "[2.0, 3.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "solve_pipes([[1, 2], [2, 4]], [3, 6]) · The second equation repeats the first one.",
+              "vi": "solve_pipes([[1, 2], [2, 4]], [3, 6]) · Phương trình thứ hai lặp lại phương trình thứ nhất."
+            },
+            "goi": "solve_pipes([[1, 2], [2, 4]], [3, 6])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "solve_pipes([[2, 1, 0], [1, 3, 1], [0, 1, 4]], [4, 10, 14]) · Glue b to A as one more column, so every row step moves both.",
+              "vi": "solve_pipes([[2, 1, 0], [1, 3, 1], [0, 1, 4]], [4, 10, 14]) · Bạn dán b vào A thành thêm một cột để bước nào trên hàng cũng kéo theo cả hai."
+            },
+            "goi": "solve_pipes([[2, 1, 0], [1, 3, 1], [0, 1, 4]], [4, 10, 14])",
+            "saiSo": 1e-8,
+            "mongDoi": "[1.0, 2.0, 3.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "solve_pipes([[1, 1, 1], [2, 2, 5], [4, 6, 8]], [6, 21, 40]) · After the first step a 0 appears in the middle.",
+              "vi": "solve_pipes([[1, 1, 1], [2, 2, 5], [4, 6, 8]], [6, 21, 40]) · Sau bước đầu, một số 0 xuất hiện ở giữa."
+            },
+            "goi": "solve_pipes([[1, 1, 1], [2, 2, 5], [4, 6, 8]], [6, 21, 40])",
+            "saiSo": 1e-8,
+            "mongDoi": "[1.0, 2.0, 3.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "solve_pipes([[5]], [10]) · Glue b to A as one more column, so every row step moves both.",
+              "vi": "solve_pipes([[5]], [10]) · Bạn dán b vào A thành thêm một cột để bước nào trên hàng cũng kéo theo cả hai."
+            },
+            "goi": "solve_pipes([[5]], [10])",
+            "saiSo": 1e-8,
+            "mongDoi": "[2.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "(lambda A, b: (solve_pipes(A, b), A, b))([[1, 1], [1, -1]], [5, 1]) · The last two parts are your inputs after the call. They must stay the same.",
+              "vi": "(lambda A, b: (solve_pipes(A, b), A, b))([[1, 1], [1, -1]], [5, 1]) · Hai phần cuối là dữ liệu của bạn sau lời gọi. Chúng phải còn nguyên."
+            },
+            "goi": "(lambda A, b: (solve_pipes(A, b), A, b))([[1, 1], [1, -1]], [5, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "([3.0, 2.0], [[1, 1], [1, -1]], [5, 1])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A 0 on the diagonal needs a row swap.|||Gặp số 0 trên đường chéo thì phải đổi hàng."
+        },
+        {
+          "loi": "The right side takes part in every row step.|||Vế phải cũng phải biến đổi theo ở mọi bước."
+        },
+        {
+          "loi": "Read the answers from the last row upwards.|||Bạn đọc đáp án từ hàng cuối ngược lên."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Five parcels, no exact price",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A post office wants a simple rule: <code>price = w × weight + b</code>. Five parcels give five equations for two unknowns, and no w, b satisfies all of them. So you ask for the best compromise: the pair that makes the sum of squared misses as small as possible. This is called least squares, and <code>np.linalg.lstsq(X, y, rcond=None)</code> finds it. X needs one column with the weights and one column of ones, which carries b.</p>\n<p>The function also returns a list called residuals, and that list is empty in some cases. Compute the sum yourself.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>price_rule(weights, prices)</code> in <code>main.py</code>.</li>\n  <li><code>weights</code> and <code>prices</code> are lists of numbers with the same length, at least 2, and at least two weights are different.</li>\n  <li>Return <code>(w, b, left)</code>, three floats. w and b minimise Σ (w·weight + b - price)², where Σ adds over all parcels. <code>left</code> is that smallest sum.</li>\n  <li>By hand: weights 0, 1, 2 and prices 1, 1, 4 give w = 1.5, b = 0.5 and misses -0.5, 1, -0.5.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import price_rule; print(price_rule([0, 1, 2], [1, 1, 4]))\"</code>. You should see about <code>(1.5, 0.5, 1.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bưu cục muốn có một luật đơn giản: <code>price = w × weight + b</code>. Năm bưu kiện cho năm phương trình với hai ẩn, và không có w, b nào thoả hết. Vậy bạn tìm cách dung hoà tốt nhất: cặp số khiến tổng bình phương các độ lệch nhỏ nhất. Cách này gọi là bình phương tối thiểu, và <code>np.linalg.lstsq(X, y, rcond=None)</code> tìm giúp bạn. X cần một cột chứa cân nặng và một cột toàn số 1 để mang b.</p>\n<p>Hàm đó còn trả một danh sách tên là residuals, có trường hợp nó rỗng. Bạn hãy tự tính tổng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>price_rule(weights, prices)</code> trong <code>main.py</code>.</li>\n  <li><code>weights</code> và <code>prices</code> là hai danh sách số dài bằng nhau, ít nhất 2 phần tử, và có ít nhất hai cân nặng khác nhau.</li>\n  <li>Bạn trả <code>(w, b, left)</code>, ba số thực. w và b làm cho Σ (w·weight + b - price)² nhỏ nhất, trong đó Σ là cộng dồn qua mọi bưu kiện. <code>left</code> chính là tổng nhỏ nhất đó.</li>\n  <li>Tính tay: cân nặng 0, 1, 2 và giá 1, 1, 4 cho w = 1,5, b = 0,5, các độ lệch là -0,5, 1, -0,5.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import price_rule; print(price_rule([0, 1, 2], [1, 1, 4]))\"</code>. Màn hình phải hiện xấp xỉ <code>(1.5, 0.5, 1.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "price_rule([0, 1, 2], [1, 1, 4])",
+          "output": "≈ (1.5, 0.5, 1.5)",
+          "explanation": null
+        },
+        {
+          "input": "price_rule([1, 2, 3, 4, 5], [3, 5, 4, 8, 10])",
+          "output": "≈ (1.7, 0.9, 5.1)",
+          "explanation": null
+        },
+        {
+          "input": "price_rule([1, 3], [4, 10])",
+          "output": "≈ (3.0, 1.0, 0.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Print X. Every row should be [weight, 1].|||Bạn in X ra xem. Hàng nào cũng phải là [cân nặng, 1].",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def price_rule(weights, prices):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def price_rule(weights, prices):\n    import numpy as np\n    x = np.array(weights, dtype=float)\n    y = np.array(prices, dtype=float)\n    X = np.column_stack([x, np.ones(len(x))])\n    coef, *_ = np.linalg.lstsq(X, y, rcond=None)\n    misses = X @ coef - y\n    return float(coef[0]), float(coef[1]), float((misses**2).sum())\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The misses are at a right angle to both columns of X. That gives two facts you can test: the misses add up to 0, and the misses times the weights add up to 0. With two parcels everything fits, which proves nothing about the third one.</p>\n<p>Where this lives in a real model: this is linear regression with nothing hidden. LinearRegression in scikit-learn calls a least squares solver of the same family.</p>",
+      "solutionExplanationHtmlVi": "<p>Các độ lệch vuông góc với cả hai cột của X. Nhờ vậy bạn có hai điều để thử: tổng các độ lệch bằng 0, và tổng của độ lệch nhân cân nặng cũng bằng 0. Có hai bưu kiện thì khớp hết, nhưng điều đó chưa nói gì về bưu kiện thứ ba.</p>\n<p>Trong một mô hình thật: đây là hồi quy tuyến tính ở dạng không giấu gì cả. LinearRegression trong scikit-learn cũng gọi một bộ giải bình phương tối thiểu cùng họ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "price_rule([0, 1, 2], [1, 1, 4]) · Print X. Every row should be [weight, 1].",
+              "vi": "price_rule([0, 1, 2], [1, 1, 4]) · Bạn in X ra xem. Hàng nào cũng phải là [cân nặng, 1]."
+            },
+            "goi": "price_rule([0, 1, 2], [1, 1, 4])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.5000000000000002, 0.4999999999999994, 1.4999999999999998)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "price_rule([1, 2, 3, 4, 5], [3, 5, 4, 8, 10]) · Print X. Every row should be [weight, 1].",
+              "vi": "price_rule([1, 2, 3, 4, 5], [3, 5, 4, 8, 10]) · Bạn in X ra xem. Hàng nào cũng phải là [cân nặng, 1]."
+            },
+            "goi": "price_rule([1, 2, 3, 4, 5], [3, 5, 4, 8, 10])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.6999999999999997, 0.8999999999999987, 5.100000000000002)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "price_rule([1, 3], [4, 10]) · Two parcels fit exactly, and then the residuals list of numpy is empty.",
+              "vi": "price_rule([1, 3], [4, 10]) · Hai bưu kiện thì khớp trọn, và lúc đó danh sách residuals của numpy rỗng."
+            },
+            "goi": "price_rule([1, 3], [4, 10])",
+            "saiSo": 1e-8,
+            "mongDoi": "(3.000000000000001, 0.9999999999999981, 3.944304526105059e-30)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "price_rule([2, 2, 4], [6, 8, 7]) · Two parcels have the same weight and different prices.",
+              "vi": "price_rule([2, 2, 4], [6, 8, 7]) · Có hai bưu kiện cùng cân nặng mà khác giá."
+            },
+            "goi": "price_rule([2, 2, 4], [6, 8, 7])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.4503892858778864e-15, 7.0, 2.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Without a column of ones the line must pass through 0.|||Thiếu cột toàn số 1 thì đường thẳng buộc phải đi qua gốc."
+        },
+        {
+          "loi": "Return the sum of the squares, not of the misses.|||Bạn trả tổng của bình phương, đừng trả tổng của độ lệch."
+        },
+        {
+          "loi": "The first column carries w, the second carries b.|||Cột thứ nhất mang w, cột thứ hai mang b."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

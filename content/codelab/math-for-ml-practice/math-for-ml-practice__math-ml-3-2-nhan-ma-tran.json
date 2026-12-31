@@ -1,0 +1,387 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-3-2-nhan-ma-tran",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-3-2-nhan-ma-tran"
+  },
+  "exercises": [
+    {
+      "title": "A star is not an at sign",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A drum school stores practice minutes in <code>A</code> and points per minute in <code>B</code>. Two operators look alike. <code>A * B</code> multiplies cell by cell. <code>A @ B</code> is matrix multiplication: the cell in row i, column j is the dot product of row i of A with column j of B, \"multiply matching numbers and add\".</p>\n<p>Both run without an error when the tables are square, so the wrong one stays hidden.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>(A * B).tolist()</code>, <code>(A @ B).tolist()</code>, <code>(B @ A)[0, 0].item()</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Lớp dạy trống ghi số phút tập trong <code>A</code> và điểm mỗi phút trong <code>B</code>. Có hai phép tính trông giống nhau. <code>A * B</code> nhân từng ô với ô cùng chỗ. <code>A @ B</code> là nhân ma trận: ô ở hàng i, cột j là tích vô hướng của hàng i trong A với cột j trong B, tức \"nhân các số cùng vị trí rồi cộng\".</p>\n<p>Khi hai bảng đều vuông thì cả hai đều chạy êm, nên dùng nhầm mà không ai hay.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>(A * B).tolist()</code>, <code>(A @ B).tolist()</code>, <code>(B @ A)[0, 0].item()</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "For the first cell of A @ B, put row [1, 2] on column [4, 5].|||Với ô đầu của A @ B, bạn đặt hàng [1, 2] lên cột [4, 5].",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import numpy as np\n\nA = np.array([[1, 2],\n              [3, 0]])\nB = np.array([[4, 1],\n              [5, 2]])\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import numpy as np\n\nA = np.array([[1, 2],\n              [3, 0]])\nB = np.array([[4, 1],\n              [5, 2]])\n\ndef predict():\n    return ([[4, 2], [15, 0]], [[14, 5], [12, 3]], 7)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first cell of A @ B is 1 × 4 + 2 × 5 = 14. The first cell of B @ A uses row [4, 1] and column [1, 3]: 4 + 3 = 7. Same tables, other order, other answer.</p>\n<p>Where this lives in a real model: layers use @, masks and gates use *. A square weight matrix lets the wrong operator pass, so people test their code with tables that are not square.</p>",
+      "solutionExplanationHtmlVi": "<p>Ô đầu của A @ B là 1 × 4 + 2 × 5 = 14. Ô đầu của B @ A dùng hàng [4, 1] với cột [1, 3]: 4 + 3 = 7. Cùng hai bảng, đổi thứ tự thì ra kết quả khác.</p>\n<p>Trong một mô hình thật: các tầng dùng @, còn mặt nạ và cổng thì dùng *. Ma trận trọng số vuông để lọt phép tính sai, nên người ta thử mã bằng những bảng không vuông.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · (A * B).tolist() · For the first cell of A @ B, put row [1, 2] on column [4, 5].",
+              "vi": "predict()[0] · (A * B).tolist() · Với ô đầu của A @ B, bạn đặt hàng [1, 2] lên cột [4, 5]."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "[[4, 2], [15, 0]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · (A @ B).tolist() · For the first cell of A @ B, put row [1, 2] on column [4, 5].",
+              "vi": "predict()[1] · (A @ B).tolist() · Với ô đầu của A @ B, bạn đặt hàng [1, 2] lên cột [4, 5]."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "[[14, 5], [12, 3]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · (B @ A)[0, 0].item() · For the first cell of A @ B, put row [1, 2] on column [4, 5].",
+              "vi": "predict()[2] · (B @ A)[0, 0].item() · Với ô đầu của A @ B, bạn đặt hàng [1, 2] lên cột [4, 5]."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "7"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "([[4, 2], [15, 0]], [[14, 5], [12, 3]], 7)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>*</code> works cell by cell.|||<code>*</code> nhân từng ô một."
+        },
+        {
+          "loi": "Row of A with column of B, not row with row.|||Lấy hàng của A với cột của B, đừng lấy hàng với hàng."
+        },
+        {
+          "loi": "Swapping the order changes the result.|||Đổi thứ tự là đổi kết quả."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Festival stalls and three suppliers",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Every festival stall writes how much rice, sugar and oil it needs. Every supplier writes a price for each of them. The question \"what would each stall pay each supplier?\" is one matrix multiplication: stalls × goods times goods × suppliers gives stalls × suppliers. The middle size must match and then disappears.</p>\n<p>Write it once with plain loops. After that the sign @ holds no more secrets.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>matmul(A, B)</code> in <code>main.py</code>.</li>\n  <li><code>A</code> and <code>B</code> are matrices written as non-empty lists of rows, and every row is a non-empty list of ints. Do not use numpy.</li>\n  <li>The cell in row i, column j of the result is Σ over k of A[i][k] · B[k][j]: walk along row i of A and down column j of B, multiply, add up.</li>\n  <li>Return the result as a list of rows of ints. When the number of columns of A differs from the number of rows of B, return <code>None</code>.</li>\n  <li>By hand: [[1, 2]] times [[3], [4]] is [[11]].</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import matmul; print(matmul([[1, 2]], [[3], [4]]))\"</code>. You should see <code>[[11]]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi gian hàng hội chợ ghi cần bao nhiêu gạo, đường, dầu. Mỗi nhà cung cấp ghi giá của từng thứ. Câu hỏi \"gian nào mua của ai thì trả bao nhiêu?\" là một phép nhân ma trận: gian × hàng nhân với hàng × nhà cung cấp thì ra gian × nhà cung cấp. Kích thước ở giữa phải khớp rồi biến mất.</p>\n<p>Bạn viết nó một lần bằng vòng lặp thường. Sau đó dấu @ chẳng còn gì bí ẩn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>matmul(A, B)</code> trong <code>main.py</code>.</li>\n  <li><code>A</code> và <code>B</code> là hai ma trận viết dạng danh sách các hàng, không rỗng, mỗi hàng là danh sách số nguyên không rỗng. Bạn đừng dùng numpy.</li>\n  <li>Ô ở hàng i, cột j của kết quả là Σ theo k của A[i][k] · B[k][j]: đi dọc hàng i của A và cột j của B, nhân từng cặp rồi cộng dồn.</li>\n  <li>Bạn trả kết quả dưới dạng danh sách các hàng số nguyên. Khi số cột của A khác số hàng của B thì trả <code>None</code>.</li>\n  <li>Tính tay: [[1, 2]] nhân [[3], [4]] ra [[11]].</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import matmul; print(matmul([[1, 2]], [[3], [4]]))\"</code>. Màn hình phải hiện <code>[[11]]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "matmul([[1, 2]], [[3], [4]])",
+          "output": "[[11]]",
+          "explanation": null
+        },
+        {
+          "input": "matmul([[1, 0, 2], [0, 3, 1]], [[5, 1], [2, 2], [4, 0]])",
+          "output": "[[13, 1], [10, 6]]",
+          "explanation": null
+        },
+        {
+          "input": "matmul([[3], [4]], [[1, 2]])",
+          "output": "[[3, 6], [4, 8]]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write the code for one cell first, then put two loops around it.|||Bạn viết mã cho một ô trước rồi bọc thêm hai vòng lặp.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def matmul(A, B):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def matmul(A, B):\n    if len(A[0]) != len(B):\n        return None\n    result = []\n    for i in range(len(A)):\n        row = []\n        for j in range(len(B[0])):\n            total = 0\n            for k in range(len(B)):\n                total += A[i][k] * B[k][j]\n            row.append(total)\n        result.append(row)\n    return result\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three loops: which row, which column, and the running total. The inner size is used up by the total, so it is missing from the result. The third call is a surprise for many people: a column times a row grows into a full table.</p>\n<p>Where this lives in a real model: graphics cards exist to run these three loops very fast. Almost all the time spent on training goes into this one operation.</p>",
+      "solutionExplanationHtmlVi": "<p>Ba vòng lặp: hàng nào, cột nào, và biến cộng dồn. Kích thước ở giữa bị phép cộng dồn dùng hết nên không còn trong kết quả. Lời gọi thứ ba hay làm người ta ngạc nhiên: một cột nhân một hàng lại nở ra cả một bảng.</p>\n<p>Trong một mô hình thật: card đồ hoạ được dùng để chạy ba vòng lặp này thật nhanh. Gần như toàn bộ thời gian huấn luyện nằm trong đúng phép tính đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "matmul([[1, 2]], [[3], [4]]) · Write the code for one cell first, then put two loops around it.",
+              "vi": "matmul([[1, 2]], [[3], [4]]) · Bạn viết mã cho một ô trước rồi bọc thêm hai vòng lặp."
+            },
+            "goi": "matmul([[1, 2]], [[3], [4]])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[11]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "matmul([[1, 0, 2], [0, 3, 1]], [[5, 1], [2, 2], [4, 0]]) · 2×3 times 3×2 gives 2×2.",
+              "vi": "matmul([[1, 0, 2], [0, 3, 1]], [[5, 1], [2, 2], [4, 0]]) · 2×3 nhân 3×2 ra 2×2."
+            },
+            "goi": "matmul([[1, 0, 2], [0, 3, 1]], [[5, 1], [2, 2], [4, 0]])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[13, 1], [10, 6]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "matmul([[3], [4]], [[1, 2]]) · 2×1 times 1×2 gives a whole 2×2 table.",
+              "vi": "matmul([[3], [4]], [[1, 2]]) · 2×1 nhân 1×2 ra cả một bảng 2×2."
+            },
+            "goi": "matmul([[3], [4]], [[1, 2]])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[3, 6], [4, 8]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "matmul([[1, 2], [3, 4]], [[1, 2, 3]]) · A has 2 columns and B has 1 row.",
+              "vi": "matmul([[1, 2], [3, 4]], [[1, 2, 3]]) · A có 2 cột còn B chỉ có 1 hàng."
+            },
+            "goi": "matmul([[1, 2], [3, 4]], [[1, 2, 3]])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "matmul([[1, 2], [3, 4]], [[0, 1], [1, 0]]) · Write the code for one cell first, then put two loops around it.",
+              "vi": "matmul([[1, 2], [3, 4]], [[0, 1], [1, 0]]) · Bạn viết mã cho một ô trước rồi bọc thêm hai vòng lặp."
+            },
+            "goi": "matmul([[1, 2], [3, 4]], [[0, 1], [1, 0]])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[2, 1], [4, 3]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "matmul([[1, 2]], [[3, 0, 1], [4, 1, 0]]) · 1×2 times 2×3 gives 1×3.",
+              "vi": "matmul([[1, 2]], [[3, 0, 1], [4, 1, 0]]) · 1×2 nhân 2×3 ra 1×3."
+            },
+            "goi": "matmul([[1, 2]], [[3, 0, 1], [4, 1, 0]])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[11, 2, 1]]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Go down a column of B, not along a row.|||Trong B bạn đi dọc cột, đừng đi ngang hàng."
+        },
+        {
+          "loi": "The columns of A must match the rows of B.|||Số cột của A phải khớp số hàng của B."
+        },
+        {
+          "loi": "Add up the products along the row.|||Bạn cộng dồn các tích dọc theo hàng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two warehouses, tables that do not fit",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Two warehouses send their tables and the join fails with \"shapes not aligned\". A colleague adds <code>.T</code> here and there until the error goes away. <code>.T</code> flips a table: rows become columns. The error may vanish while the answer means something else.</p>\n<p>Better to list, calmly, which arrangements are possible at all, and what shape each one gives.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>ways_to_multiply(a, b)</code> in <code>main.py</code>.</li>\n  <li><code>a</code> and <code>b</code> are the shapes of A and B, tuples <code>(rows, columns)</code>.</li>\n  <li>A product of shapes (m, k) and (k, n) is allowed when the middle numbers are equal, and it has shape (m, n). <code>.T</code> swaps the two numbers of a shape.</li>\n  <li>Check <code>'A @ B'</code>, <code>'A @ B.T'</code>, <code>'A.T @ B'</code>, <code>'A.T @ B.T'</code> in this order. Return a list of <code>(text, shape)</code> for the allowed ones, where <code>shape</code> is the shape of the result.</li>\n  <li>Nothing is allowed: return <code>[]</code>.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import ways_to_multiply; print(ways_to_multiply((40, 3), (12, 3)))\"</code>. You should see <code>[('A @ B.T', (40, 12))]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hai kho gửi bảng của mình tới và phép ghép báo lỗi \"shapes not aligned\". Bạn đồng nghiệp thêm <code>.T</code> chỗ này chỗ kia cho tới khi hết lỗi. <code>.T</code> lật bảng: hàng thành cột. Lỗi thì biến mất thật, còn kết quả có khi đã mang nghĩa khác.</p>\n<p>Tốt hơn là bình tĩnh liệt kê xem ghép được theo những kiểu nào, và mỗi kiểu ra shape gì.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>ways_to_multiply(a, b)</code> trong <code>main.py</code>.</li>\n  <li><code>a</code> và <code>b</code> là shape của A và B, mỗi cái là tuple <code>(số hàng, số cột)</code>.</li>\n  <li>Nhân shape (m, k) với (k, n) thì được khi hai số ở giữa bằng nhau, và kết quả có shape (m, n). <code>.T</code> đổi chỗ hai con số của shape.</li>\n  <li>Bạn xét <code>'A @ B'</code>, <code>'A @ B.T'</code>, <code>'A.T @ B'</code>, <code>'A.T @ B.T'</code> theo đúng thứ tự này. Trả về danh sách <code>(text, shape)</code> của những kiểu được phép, <code>shape</code> là shape của kết quả.</li>\n  <li>Không kiểu nào được thì trả <code>[]</code>.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import ways_to_multiply; print(ways_to_multiply((40, 3), (12, 3)))\"</code>. Màn hình phải hiện <code>[('A @ B.T', (40, 12))]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "ways_to_multiply((40, 3), (12, 3))",
+          "output": "[('A @ B.T', (40, 12))]",
+          "explanation": null
+        },
+        {
+          "input": "ways_to_multiply((2, 5), (5, 4))",
+          "output": "[('A @ B', (2, 4))]",
+          "explanation": null
+        },
+        {
+          "input": "ways_to_multiply((6, 3), (6, 3))",
+          "output": "[('A @ B.T', (6, 6)), ('A.T @ B', (3, 3))]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write the two shapes side by side, for example (40, 3)(3, 12), and look at the middle.|||Bạn viết hai shape cạnh nhau, ví dụ (40, 3)(3, 12), rồi nhìn vào chỗ giữa.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def ways_to_multiply(a, b):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def ways_to_multiply(a, b):\n    found = []\n    for name_a, left in [('A', a), ('A.T', a[::-1])]:\n        for name_b, right in [('B', b), ('B.T', b[::-1])]:\n            if left[1] == right[0]:\n                found.append((name_a + ' @ ' + name_b, (left[0], right[1])))\n    return found\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>For (6, 3) and (6, 3) two products run. A @ B.T compares 6 orders with 6 orders; A.T @ B compares 3 goods with 3 goods. Names for the axes, \"orders × goods\", tell you which one you want. The shape alone does not.</p>\n<p>Where this lives in a real model: most first errors with layers are shape errors. Writing the shape of every array in a comment is what experienced people do, not only beginners.</p>",
+      "solutionExplanationHtmlVi": "<p>Với (6, 3) và (6, 3) thì hai kiểu đều chạy. A @ B.T so 6 đơn hàng với 6 đơn hàng, A.T @ B so 3 mặt hàng với 3 mặt hàng. Đặt tên cho từng trục, \"đơn × hàng\", thì mới biết bạn cần kiểu nào. Chỉ nhìn shape thì chưa đủ.</p>\n<p>Trong một mô hình thật: lỗi đầu tiên với các tầng mạng đa số là lỗi shape. Ghi shape của từng mảng vào chú thích là việc người làm lâu năm vẫn làm, chẳng riêng người mới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ways_to_multiply((40, 3), (12, 3)) · Only one arrangement joins 3 with 3.",
+              "vi": "ways_to_multiply((40, 3), (12, 3)) · Chỉ có một kiểu nối được 3 với 3."
+            },
+            "goi": "ways_to_multiply((40, 3), (12, 3))",
+            "saiSo": 1e-8,
+            "mongDoi": "[('A @ B.T', (40, 12))]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ways_to_multiply((2, 5), (5, 4)) · Write the two shapes side by side, for example (40, 3)(3, 12), and look at the middle.",
+              "vi": "ways_to_multiply((2, 5), (5, 4)) · Bạn viết hai shape cạnh nhau, ví dụ (40, 3)(3, 12), rồi nhìn vào chỗ giữa."
+            },
+            "goi": "ways_to_multiply((2, 5), (5, 4))",
+            "saiSo": 1e-8,
+            "mongDoi": "[('A @ B', (2, 4))]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ways_to_multiply((6, 3), (6, 3)) · Two arrangements run, and they answer different questions.",
+              "vi": "ways_to_multiply((6, 3), (6, 3)) · Có hai kiểu chạy được, và chúng trả lời hai câu hỏi khác nhau."
+            },
+            "goi": "ways_to_multiply((6, 3), (6, 3))",
+            "saiSo": 1e-8,
+            "mongDoi": "[('A @ B.T', (6, 6)), ('A.T @ B', (3, 3))]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ways_to_multiply((2, 3), (4, 5)) · Write the two shapes side by side, for example (40, 3)(3, 12), and look at the middle.",
+              "vi": "ways_to_multiply((2, 3), (4, 5)) · Bạn viết hai shape cạnh nhau, ví dụ (40, 3)(3, 12), rồi nhìn vào chỗ giữa."
+            },
+            "goi": "ways_to_multiply((2, 3), (4, 5))",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ways_to_multiply((3, 3), (3, 3)) · With square tables every arrangement runs, so no error will warn you.",
+              "vi": "ways_to_multiply((3, 3), (3, 3)) · Bảng vuông thì kiểu nào cũng chạy nên không có lỗi nào nhắc bạn."
+            },
+            "goi": "ways_to_multiply((3, 3), (3, 3))",
+            "saiSo": 1e-8,
+            "mongDoi": "[('A @ B', (3, 3)), ('A @ B.T', (3, 3)), ('A.T @ B', (3, 3)), ('A.T @ B.T', (3, 3))]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Compare the inner numbers: columns of the left with rows of the right.|||Bạn so hai số ở giữa: số cột bên trái với số hàng bên phải."
+        },
+        {
+          "loi": "The outer numbers remain.|||Hai số ở ngoài mới là phần còn lại."
+        },
+        {
+          "loi": ".T swaps rows and columns.|||.T đổi chỗ hàng và cột."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

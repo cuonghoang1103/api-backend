@@ -1,0 +1,370 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-3-3-chuyen-vi-nghich-dao",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-3-3-chuyen-vi-nghich-dao"
+  },
+  "exercises": [
+    {
+      "title": "Can this shadow be undone?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A toy projector changes a picture with a 2×2 matrix <code>[[a, b], [c, d]]</code>. Can the change be undone? One number answers: the determinant <code>det = a·d - b·c</code>. Its size says by how much areas grow. When it is 0 the whole picture is squashed onto a line, and nothing can bring it back.</p>\n<p>You also meet the transpose: <code>zip(*M)</code> reads the columns of M as rows.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>det(stretch)</code>, <code>det(squash) == 0</code>, <code>flipped</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chiếc máy chiếu đồ chơi biến đổi bức hình bằng ma trận 2×2 <code>[[a, b], [c, d]]</code>. Có gỡ lại được không? Một con số trả lời: định thức <code>det = a·d - b·c</code>. Độ lớn của nó cho biết diện tích to lên mấy lần. Khi nó bằng 0 thì cả bức hình bị ép dẹt thành một đường thẳng, và không có cách nào dựng lại.</p>\n<p>Bạn cũng gặp phép chuyển vị: <code>zip(*M)</code> đọc các cột của M thành hàng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>det(stretch)</code>, <code>det(squash) == 0</code>, <code>flipped</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "For squash, compare its two columns. Is one a multiple of the other?|||Với squash, bạn so hai cột của nó. Cột này có phải là bội của cột kia không?",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def det(M):\n    (a, b), (c, d) = M\n    return a*d - b*c\n\nstretch = [[3, 1], [0, 2]]\nsquash = [[2, 4], [3, 6]]\n\nflipped = [list(row) for row in zip(*stretch)]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def det(M):\n    (a, b), (c, d) = M\n    return a*d - b*c\n\nstretch = [[3, 1], [0, 2]]\nsquash = [[2, 4], [3, 6]]\n\nflipped = [list(row) for row in zip(*stretch)]\n\ndef predict():\n    return (6, True, [[3, 0], [1, 2]])\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>stretch makes every area 6 times larger and can be undone. In squash the second column is twice the first, so both steps land on the same line: det is 0. The transpose of stretch swaps its rows and columns.</p>\n<p>Where this lives in a real model: two columns that repeat each other make a data matrix impossible to invert, and a regression solved by hand then fails. The check on det is the small version of that problem.</p>",
+      "solutionExplanationHtmlVi": "<p>stretch làm mọi diện tích to gấp 6 và gỡ lại được. Trong squash, cột thứ hai gấp đôi cột thứ nhất nên hai bước rơi vào cùng một đường thẳng: det bằng 0. Chuyển vị của stretch đổi hàng thành cột.</p>\n<p>Trong một mô hình thật: hai cột lặp lại nhau khiến ma trận dữ liệu không nghịch đảo được, và bài hồi quy tự giải bằng tay sẽ hỏng. Phép kiểm det là bản thu nhỏ của chuyện đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · det(stretch) · For squash, compare its two columns. Is one a multiple of the other?",
+              "vi": "predict()[0] · det(stretch) · Với squash, bạn so hai cột của nó. Cột này có phải là bội của cột kia không?"
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "6"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · det(squash) == 0 · For squash, compare its two columns. Is one a multiple of the other?",
+              "vi": "predict()[1] · det(squash) == 0 · Với squash, bạn so hai cột của nó. Cột này có phải là bội của cột kia không?"
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · flipped · For squash, compare its two columns. Is one a multiple of the other?",
+              "vi": "predict()[2] · flipped · Với squash, bạn so hai cột của nó. Cột này có phải là bội của cột kia không?"
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "[[3, 0], [1, 2]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(6, True, [[3, 0], [1, 2]])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Multiply along the diagonal, then subtract the other diagonal.|||Bạn nhân theo đường chéo chính rồi trừ tích của đường chéo kia."
+        },
+        {
+          "loi": "2 × 6 and 4 × 3 are equal.|||2 × 6 và 4 × 3 bằng nhau."
+        },
+        {
+          "loi": "The first column [3, 0] becomes the first row.|||Cột thứ nhất [3, 0] trở thành hàng thứ nhất."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The secret notes of two cousins",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Two cousins hide numbers with a 2×2 matrix <code>K</code>: they multiply each pair of numbers by K before sending it. To read a note you need the matrix that undoes K, the inverse, written <code>K⁻¹</code>. For a 2×2 matrix the recipe is short: swap a and d, change the signs of b and c, divide everything by <code>det = a·d - b·c</code>.</p>\n<p>Some keys are bad keys: when det is 0, two different notes look the same after coding.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>read_note(K, note)</code> in <code>main.py</code>.</li>\n  <li><code>K</code> is <code>[[a, b], [c, d]]</code> with ints. <code>note</code> is a coded pair <code>[p, q]</code> of numbers.</li>\n  <li>If det is 0 return <code>None</code>.</li>\n  <li>Otherwise return <code>(inverse, message)</code>. <code>inverse</code> is K⁻¹ as a list of 2 rows of floats. <code>message</code> is K⁻¹ times the pair: [first row · note, second row · note], a list of 2 floats.</li>\n  <li>By hand: <code>[[2, 0], [0, 4]]</code> has det 8 and the inverse <code>[[0.5, 0], [0, 0.25]]</code>.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import read_note; print(read_note([[2, 1], [1, 1]], [7, 4]))\"</code>. You should see <code>([[1.0, -1.0], [-1.0, 2.0]], [3.0, 1.0])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hai anh em họ giấu con số bằng một ma trận 2×2 <code>K</code>: trước khi gửi, họ nhân từng cặp số với K. Muốn đọc thư bạn cần ma trận gỡ được K, gọi là nghịch đảo, viết là <code>K⁻¹</code>. Với ma trận 2×2 <code>[[a, b], [c, d]]</code> thì công thức rất ngắn: đổi chỗ a và d, đổi dấu b và c, rồi chia hết cho <code>det = a·d - b·c</code>.</p>\n<p>Có những chìa khoá hỏng: khi det bằng 0, hai lá thư khác nhau mã hoá xong lại trông như một.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>read_note(K, note)</code> trong <code>main.py</code>.</li>\n  <li><code>K</code> là <code>[[a, b], [c, d]]</code> gồm các số nguyên. <code>note</code> là cặp số đã mã hoá <code>[p, q]</code>.</li>\n  <li>Nếu det bằng 0 thì trả <code>None</code>.</li>\n  <li>Nếu det khác 0, bạn trả <code>(inverse, message)</code>. <code>inverse</code> là K⁻¹, danh sách 2 hàng số thực. <code>message</code> là K⁻¹ nhân với cặp số: [hàng thứ nhất · note, hàng thứ hai · note], danh sách 2 số thực. Dấu chấm giữa hàng và note là \"nhân các số cùng vị trí rồi cộng\".</li>\n  <li>Tính tay: <code>[[2, 0], [0, 4]]</code> có det bằng 8 và nghịch đảo là <code>[[0.5, 0], [0, 0.25]]</code>.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import read_note; print(read_note([[2, 1], [1, 1]], [7, 4]))\"</code>. Màn hình phải hiện <code>([[1.0, -1.0], [-1.0, 2.0]], [3.0, 1.0])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "read_note([[2, 1], [1, 1]], [7, 4])",
+          "output": "([[1.0, -1.0], [-1.0, 2.0]], [3.0, 1.0])",
+          "explanation": null
+        },
+        {
+          "input": "read_note([[4, 2], [2, 2]], [10, 6])",
+          "output": "([[0.5, -0.5], [-0.5, 1.0]], [2.0, 1.0])",
+          "explanation": null
+        },
+        {
+          "input": "read_note([[2, 4], [1, 2]], [6, 3])",
+          "output": "None",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Multiply your inverse by K on paper. You should get [[1, 0], [0, 1]].|||Bạn nhân nghịch đảo với K trên giấy. Kết quả phải là [[1, 0], [0, 1]].",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def read_note(K, note):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def read_note(K, note):\n    (a, b), (c, d) = K\n    det = a * d - b * c\n    if det == 0:\n        return None\n    inverse = [[d / det, -b / det], [-c / det, a / det]]\n    message = [row[0] * note[0] + row[1] * note[1] for row in inverse]\n    return inverse, message\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Coding turned [3, 1] into [7, 4], the inverse turns it back. The test \"inverse times K gives the identity matrix\" works for every size and needs no formula. A key with det 0 loses information, so there is nothing to undo.</p>\n<p>Where this lives in a real model: the closed formula of linear regression contains an inverse. In practice the library solves the equations without forming it, as you will see in the next exercise.</p>",
+      "solutionExplanationHtmlVi": "<p>Mã hoá đã biến [3, 1] thành [7, 4], nghịch đảo đưa nó trở lại. Phép thử \"nghịch đảo nhân K ra ma trận đơn vị\" dùng được cho mọi kích thước mà không cần công thức nào. Chìa có det bằng 0 đã làm mất thông tin nên không còn gì để gỡ.</p>\n<p>Trong một mô hình thật: công thức kín của hồi quy tuyến tính có một nghịch đảo bên trong. Thực tế thư viện giải thẳng hệ phương trình chứ không dựng nghịch đảo ra, bạn sẽ thấy ở đề kế tiếp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "read_note([[2, 1], [1, 1]], [7, 4]) · Check: K times [3, 1] gives [7, 4] back.",
+              "vi": "read_note([[2, 1], [1, 1]], [7, 4]) · Thử lại: K nhân [3, 1] ra đúng [7, 4]."
+            },
+            "goi": "read_note([[2, 1], [1, 1]], [7, 4])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[1.0, -1.0], [-1.0, 2.0]], [3.0, 1.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "read_note([[4, 2], [2, 2]], [10, 6]) · Multiply your inverse by K on paper. You should get [[1, 0], [0, 1]].",
+              "vi": "read_note([[4, 2], [2, 2]], [10, 6]) · Bạn nhân nghịch đảo với K trên giấy. Kết quả phải là [[1, 0], [0, 1]]."
+            },
+            "goi": "read_note([[4, 2], [2, 2]], [10, 6])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[0.5, -0.5], [-0.5, 1.0]], [2.0, 1.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "read_note([[2, 4], [1, 2]], [6, 3]) · The rows repeat each other, so det is 0.",
+              "vi": "read_note([[2, 4], [1, 2]], [6, 3]) · Hai hàng lặp lại nhau nên det bằng 0."
+            },
+            "goi": "read_note([[2, 4], [1, 2]], [6, 3])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "read_note([[1, 3], [2, 2]], [5, 6]) · A negative det is fine.",
+              "vi": "read_note([[1, 3], [2, 2]], [5, 6]) · det âm vẫn dùng bình thường."
+            },
+            "goi": "read_note([[1, 3], [2, 2]], [5, 6])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[-0.5, 0.75], [0.5, -0.25]], [2.0, 1.0])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "a and d change places.|||a và d phải đổi chỗ cho nhau."
+        },
+        {
+          "loi": "Divide every cell by det.|||Ô nào cũng phải chia cho det."
+        },
+        {
+          "loi": "b and c stay in place and change sign.|||b và c ở nguyên chỗ, chỉ đổi dấu."
+        },
+        {
+          "loi": "The inverse is not one divided by each cell.|||Nghịch đảo không phải là lấy 1 chia cho từng ô."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The telescope that was turned",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A telescope records star positions in its own turned axes. The rotation <code>R</code> is known: <code>seen = R @ real</code>. To get the real positions back you could compute the inverse of R. For a pure rotation there is a gift: flipping the matrix is enough, because <code>R.T @ R</code> is the identity matrix, 1 on the diagonal and 0 elsewhere. Such a matrix is called orthogonal.</p>\n<p>If R also stretches, the gift is gone and you solve the equations with <code>np.linalg.solve(R, seen)</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>turn_back(R, seen)</code> in <code>main.py</code>.</li>\n  <li><code>R</code> is a square matrix that can be undone, as a list of rows. <code>seen</code> is a list of numbers, one per row of R.</li>\n  <li><code>way</code> is <code>'flip'</code> when every cell of R.T @ R differs from the identity matrix by at most 0.000001, otherwise <code>'solve'</code>.</li>\n  <li>Return <code>(way, real)</code>. <code>real</code> is the vector with R @ real = seen, as a list of floats.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import turn_back; print(turn_back([[0, -1], [1, 0]], [-2, 5]))\"</code>. You should see <code>('flip', [5.0, 2.0])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kính thiên văn ghi vị trí ngôi sao theo trục đã bị xoay của nó. Phép xoay <code>R</code> thì đã biết: <code>seen = R @ real</code>. Muốn lấy lại vị trí thật, bạn có thể tính nghịch đảo của R. Riêng phép xoay thuần thì có món quà: chỉ cần lật ma trận, vì <code>R.T @ R</code> là ma trận đơn vị, đường chéo toàn 1, chỗ khác toàn 0. Ma trận như vậy gọi là trực giao.</p>\n<p>Nếu R còn kéo giãn thì món quà mất, và bạn giải hệ phương trình bằng <code>np.linalg.solve(R, seen)</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>turn_back(R, seen)</code> trong <code>main.py</code>.</li>\n  <li><code>R</code> là ma trận vuông gỡ lại được, viết dạng danh sách các hàng. <code>seen</code> là danh sách số, dài bằng số hàng của R.</li>\n  <li><code>way</code> là <code>'flip'</code> khi mọi ô của R.T @ R lệch với ma trận đơn vị không quá 0,000001, còn lại là <code>'solve'</code>.</li>\n  <li>Bạn trả <code>(way, real)</code>. <code>real</code> là vector thoả R @ real = seen, dưới dạng danh sách số thực.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import turn_back; print(turn_back([[0, -1], [1, 0]], [-2, 5]))\"</code>. Màn hình phải hiện <code>('flip', [5.0, 2.0])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "turn_back([[0, -1], [1, 0]], [-2, 5])",
+          "output": "('flip', [5.0, 2.0])",
+          "explanation": null
+        },
+        {
+          "input": "turn_back([[0.6, -0.8], [0.8, 0.6]], [1, 7])",
+          "output": "≈ ('flip', [6.2, 3.4])",
+          "explanation": null
+        },
+        {
+          "input": "turn_back([[2, 0], [0, 4]], [6, 8])",
+          "output": "('solve', [3.0, 2.0])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Print R.T @ R first. What do you see for a quarter turn, and what for a stretch?|||Bạn in R.T @ R ra trước. Xoay một phần tư vòng thì thấy gì, kéo giãn thì thấy gì?",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def turn_back(R, seen):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def turn_back(R, seen):\n    import numpy as np\n    R = np.array(R, dtype=float)\n    seen = np.array(seen, dtype=float)\n    flat = np.abs(R.T @ R - np.eye(len(R))).max()\n    if flat <= 1e-6:\n        return 'flip', (R.T @ seen).tolist()\n    return 'solve', np.linalg.solve(R, seen).tolist()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The columns of a rotation have length 1 and stand at right angles, so R.T @ R is the identity. Undoing it costs one flip and adds almost no rounding error. For other matrices, solving the equations is faster and more exact than computing the inverse and multiplying.</p>\n<p>Where this lives in a real model: the direction matrices of PCA and SVD are orthogonal, so libraries undo them with a transpose. In code reviews, an explicit inverse is often a sign that solve was meant.</p>",
+      "solutionExplanationHtmlVi": "<p>Các cột của phép xoay dài đúng 1 và vuông góc với nhau nên R.T @ R là ma trận đơn vị. Gỡ nó chỉ tốn một lần lật và gần như không thêm sai số. Với ma trận khác, giải thẳng hệ phương trình vừa nhanh vừa chính xác hơn tính nghịch đảo rồi nhân.</p>\n<p>Trong một mô hình thật: ma trận hướng của PCA và SVD đều trực giao nên thư viện gỡ chúng bằng phép chuyển vị. Lúc đọc mã, gặp một lệnh nghịch đảo viết rõ ra thì thường người viết đáng lẽ nên dùng solve.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "turn_back([[0, -1], [1, 0]], [-2, 5]) · Check: R times [5, 2] gives [-2, 5].",
+              "vi": "turn_back([[0, -1], [1, 0]], [-2, 5]) · Thử lại: R nhân [5, 2] ra [-2, 5]."
+            },
+            "goi": "turn_back([[0, -1], [1, 0]], [-2, 5])",
+            "saiSo": 1e-8,
+            "mongDoi": "('flip', [5.0, 2.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "turn_back([[0.6, -0.8], [0.8, 0.6]], [1, 7]) · Print R.T @ R first. What do you see for a quarter turn, and what for a stretch?",
+              "vi": "turn_back([[0.6, -0.8], [0.8, 0.6]], [1, 7]) · Bạn in R.T @ R ra trước. Xoay một phần tư vòng thì thấy gì, kéo giãn thì thấy gì?"
+            },
+            "goi": "turn_back([[0.6, -0.8], [0.8, 0.6]], [1, 7])",
+            "saiSo": 1e-8,
+            "mongDoi": "('flip', [6.2, 3.4])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "turn_back([[2, 0], [0, 4]], [6, 8]) · This one stretches, so flipping is not enough.",
+              "vi": "turn_back([[2, 0], [0, 4]], [6, 8]) · Ma trận này còn kéo giãn nên lật thôi chưa đủ."
+            },
+            "goi": "turn_back([[2, 0], [0, 4]], [6, 8])",
+            "saiSo": 1e-8,
+            "mongDoi": "('solve', [3.0, 2.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "turn_back([[0, 0, 1], [1, 0, 0], [0, 1, 0]], [7, 8, 9]) · Print R.T @ R first. What do you see for a quarter turn, and what for a stretch?",
+              "vi": "turn_back([[0, 0, 1], [1, 0, 0], [0, 1, 0]], [7, 8, 9]) · Bạn in R.T @ R ra trước. Xoay một phần tư vòng thì thấy gì, kéo giãn thì thấy gì?"
+            },
+            "goi": "turn_back([[0, 0, 1], [1, 0, 0], [0, 1, 0]], [7, 8, 9])",
+            "saiSo": 1e-8,
+            "mongDoi": "('flip', [8.0, 9.0, 7.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "turn_back([[2, 1], [1, 1]], [5, 3]) · R equals its own flip here, yet the flip does not undo it.",
+              "vi": "turn_back([[2, 1], [1, 1]], [5, 3]) · Ở đây lật R lại vẫn ra R, vậy mà lật không gỡ được nó."
+            },
+            "goi": "turn_back([[2, 1], [1, 1]], [5, 3])",
+            "saiSo": 1e-8,
+            "mongDoi": "('solve', [2.0, 1.0])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The real position is R.T @ seen, not R @ seen.|||Vị trí thật là R.T @ seen, đừng nhân thêm một lần R."
+        },
+        {
+          "loi": "Flipping undoes a pure rotation only.|||Lật ma trận chỉ gỡ được phép xoay thuần."
+        },
+        {
+          "loi": "A symmetric matrix is not the same as an orthogonal one.|||Ma trận đối xứng khác với ma trận trực giao."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

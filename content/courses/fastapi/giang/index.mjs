@@ -26,6 +26,12 @@ import G4_3 from './fa-04-3.mjs';
 import G4_4 from './fa-04-4.mjs';
 import G4_5 from './fa-04-5.mjs';
 import G4_6 from './fa-04-6.mjs';
+import G5_1 from './fa-05-1.mjs';
+import G5_2 from './fa-05-2.mjs';
+import G5_3 from './fa-05-3.mjs';
+import G5_4 from './fa-05-4.mjs';
+import G5_5 from './fa-05-5.mjs';
+import G5_6 from './fa-05-6.mjs';
 
 export const GIANG = {
   'fa-0-1-cai-dat': G0_1,
@@ -55,4 +61,10 @@ export const GIANG = {
   'fa-4-4-alembic': G4_4,
   'fa-4-5-hai-nguoi-cung-bam': G4_5,
   'fa-4-6-lab': G4_6,
+  'fa-5-1-oauth2-form': G5_1,
+  'fa-5-2-jwt-tao-doc': G5_2,
+  'fa-5-3-phan-quyen': G5_3,
+  'fa-5-4-refresh-token': G5_4,
+  'fa-5-5-bola-idor': G5_5,
+  'fa-5-6-lab': G5_6,
 };

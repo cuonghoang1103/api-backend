@@ -45,7 +45,7 @@ export default {
       ['slo-budget', 'SLOs, error budgets and designing for failure', 'SLO, ngân sách lỗi và thiết kế cho hỏng hóc', '99,9% = 43 phút/tháng · Phụ thuộc nối tiếp nhân xác suất · Degrade có chủ đích · Trỏ incident-response'],
     ]],
     ['Chapter 2 — From one server to a million users', 'Chương 2 — Từ một máy chủ tới một triệu người dùng', 'Mỗi bước nâng cấp: khi nào cần, làm gì, trả giá gì.', [
-      ['mot-may', 'Stage 1: everything on one VPS', 'Giai đoạn 1: mọi thứ trên một VPS', 'Kiến trúc cuongthai.com hiện tại: Cloudflare → nginx → Docker (Next.js, Express, PostgreSQL, Redis) · Một máy đi được bao xa · Điểm hỏng đơn · Sao lưu là bước bắt buộc đầu tiên'],
+      ['mot-may', 'Stage 1: everything on one VPS', 'Giai đoạn 1: mọi thứ trên một VPS', 'Mô hình giả định của LabFlow trên một máy chủ · Một máy đi được bao xa · Điểm hỏng đơn · Sao lưu là bước bắt buộc đầu tiên'],
       ['tach-cdn', 'Stage 2: split the database, add CDN and object storage', 'Giai đoạn 2: tách CSDL, thêm CDN và lưu trữ đối tượng', 'Managed PostgreSQL hay tự vận hành · Ảnh/video lên R2 + CDN · Build ở máy khác để máy chủ chỉ chạy'],
       ['stateless-lb', 'Stage 3: stateless app servers behind a load balancer', 'Giai đoạn 3: app server không trạng thái sau load balancer', 'Phiên ra Redis/JWT · File upload không ghi đĩa cục bộ · Deploy cuốn chiếu không rơi request · Cron chỉ chạy một nơi'],
       ['cache-replica-queue', 'Stage 4: caching, read replicas and queues', 'Giai đoạn 4: cache, bản sao đọc và hàng đợi', 'Cache nhiều tầng có số hit rate · Replica và đọc-sau-ghi · Việc chậm ra hàng đợi · Cái giá: nhất quán cuối cùng'],
@@ -68,7 +68,7 @@ export default {
       ['thuat-toan', 'Algorithms compared with numbers', 'So sánh thuật toán bằng số liệu', 'Fixed window, sliding log, sliding window counter, token bucket, GCRA · Bộ nhớ và độ chính xác'],
       ['redis-lua', 'Atomic limits in Redis with Lua', 'Giới hạn nguyên tử trong Redis bằng Lua', 'Race khi đọc-rồi-ghi · Script Lua · Đồng hồ lấy từ đâu'],
       ['phan-tan', 'Multi-node and multi-region limits', 'Giới hạn nhiều nút và nhiều vùng', 'Đếm cục bộ + đồng bộ định kỳ · Chấp nhận vượt nhẹ · Fail-open hay fail-closed khi Redis chết'],
-      ['dat-dau', 'Where to enforce: edge, gateway, app', 'Chặn ở đâu: biên, gateway, ứng dụng', 'Cloudflare vs nginx vs middleware · IP thật sau proxy (bài học 429 của cuongthai.com) · Trỏ ddos-protection cho tấn công'],
+      ['dat-dau', 'Where to enforce: edge, gateway, app', 'Chặn ở đâu: biên, gateway, ứng dụng', 'Cloudflare vs nginx vs middleware · IP thật sau proxy và lỗi 429 oan · Trỏ ddos-protection cho tấn công'],
     ]],
     ['Chapter 6 — Case study: news feed and notifications', 'Chương 6 — Case study: news feed và thông báo', 'Nếu đã học api-design Ch11.3: fan-out ở mức ý tưởng — ở đây là fan-out lai, xếp hạng và hệ thông báo đa kênh.', [
       ['mo-hinh-feed', 'Data model and the fan-out decision', 'Mô hình dữ liệu và quyết định fan-out', 'Fan-out khi ghi vs khi đọc · Người nổi tiếng triệu follower · Fan-out lai theo ngưỡng'],
@@ -83,7 +83,7 @@ export default {
       ['presence-nhom', 'Presence, typing indicators and group chats', 'Trạng thái online, đang gõ và nhóm chat', 'Heartbeat + TTL · Fan-out cho nhóm lớn · Giới hạn thành viên · Mã hoá đầu-cuối nhập môn'],
     ]],
     ['Chapter 8 — Case study: payments and wallets', 'Chương 8 — Case study: thanh toán và ví', 'Tiền không được mất, không được nhân đôi.', [
-      ['so-cai', 'Double-entry ledger design', 'Thiết kế sổ cái bút toán kép', 'Mỗi giao dịch hai dòng cân bằng · Không UPDATE số dư — cộng từ bút toán · Ví điểm 1:1 của cuongthai.com làm lại cho đúng'],
+      ['so-cai', 'Double-entry ledger design', 'Thiết kế sổ cái bút toán kép', 'Mỗi giao dịch hai dòng cân bằng · Không UPDATE số dư — cộng từ bút toán · Thiết kế ví điểm 1:1 cho LabFlow'],
       ['luong-thanh-toan', 'Payment state machines and external providers', 'Máy trạng thái thanh toán và cổng bên ngoài', 'pending → succeeded/failed/expired · Webhook đến trước redirect · Trỏ online-payments cho VNPay/MoMo/Stripe'],
       ['nhat-quan', 'Idempotency, reconciliation and exactly-once money movement', 'Idempotency, đối soát và chuyển tiền đúng một lần', 'Idempotency key đầu-cuối · Đối soát hằng ngày với sao kê · Trỏ distributed-systems Ch8–9'],
       ['kiem-toan', 'Audit trails, limits and fraud hooks', 'Nhật ký kiểm toán, hạn mức và móc chống gian lận', 'Bảng chỉ ghi thêm · Hạn mức theo ngày · Điểm rủi ro trước khi duyệt'],
@@ -106,7 +106,7 @@ export default {
     ]],
     ['Chapter 12 — Design docs, reviews and evolving architecture', 'Chương 12 — Tài liệu thiết kế, review và tiến hoá kiến trúc', 'Thiết kế ở công ty trông như thế nào.', [
       ['design-doc', 'Writing a design doc people actually read', 'Viết design doc người ta thật sự đọc', 'Bối cảnh, mục tiêu, phi mục tiêu · Phương án đã loại và vì sao · Kế hoạch triển khai và rollback'],
-      ['adr', 'ADRs from the system designer’s seat (full method → Software Architecture)', 'ADR nhìn từ ghế người thiết kế hệ thống (bài bản → khoá Software Architecture)', 'Ghi lại "vì sao" bên cạnh design doc · Ví dụ: vì sao cuongthai.com build ở máy nhà và không push-to-deploy · Mẫu Nygard, vòng đời ADR, C4, arc42 → /courses/software-architecture Ch2'],
+      ['adr', 'ADRs from the system designer’s seat (full method → Software Architecture)', 'ADR nhìn từ ghế người thiết kế hệ thống (bài bản → khoá Software Architecture)', 'Ghi lại "vì sao" bên cạnh design doc · Ví dụ giả định về tách bước dựng ảnh khỏi máy phục vụ và kiểm soát thời điểm triển khai · Mẫu Nygard, vòng đời ADR, C4, arc42 → /courses/software-architecture Ch2'],
       ['monolith-micro', 'Modular monolith vs microservices, honestly', 'Modular monolith và microservices, nói thật', 'Chi phí vận hành microservices · Tách theo ranh giới dữ liệu · Strangler fig · Phần lớn đội nhỏ nên giữ monolith'],
       ['review-migration', 'Design reviews and large migrations', 'Review thiết kế và di chuyển lớn', 'Câu hỏi reviewer hay hỏi · Dual-write → backfill → chuyển đọc → tắt cũ · Feature flag'],
     ]],

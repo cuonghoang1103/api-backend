@@ -1,5 +1,6 @@
 {
 "02e23aa58154cd58": "What architecture is, its history, architecture-driven failures, and how this builds on SWD392.",
+"03405314dbb1f929": "Explore C4’s context, container, component and code levels, notation, legends, dynamic and deployment diagrams, and how C4 complements UML from SWD392. Run four LabFlow AI demos with Node.js, TypeScript and Java 21.",
 "0b31382582aec303": "Connecting the pieces and changing a running system.",
 "0ff6d7ff58ced770": "Teams, communication, decision-making, and architecture governance without becoming an ivory tower.",
 "19eca9d27a07281b": "Four different meanings of \"event-driven\" and how to design them right.",
@@ -13,6 +14,7 @@
 "824124e85bb9af4d": "Split the system by business domain, not by database tables.",
 "9ffa95a17e421487": "From EventStorming to two running bounded contexts, with ADRs, ATAM, and fitness functions — ready for your FPT University SEP490 submission.",
 "b1f01e26040c5d17": "What architects do, architecture characteristics, and why everything is a trade-off.",
+"c2271fe703364243": "Compare the scope, time horizon and deliverables of enterprise, solution and software architects and tech leads. Build a walking skeleton and run CI fitness tests to see how architects can write code without becoming a bottleneck. Practice explaining trade-offs with ADR-0011.",
 "c888e9b827e1dcae": "Diagrams people can actually read and decisions with their rationale recorded.",
 "ddc73ba09822b19e": "Legitimate certifications and the architecture interview round.",
 "e55e3f1960177793": "Derive architecture characteristics from requirements and choose a style with reasons; draw C4 diagrams as code and write proper ADRs; build a Spring Boot application in a hexagonal layout and enforce boundaries with ArchUnit; run an EventStorming session and draw a context map; design aggregates that protect invariants; design sagas with compensation, outbox/inbox and CQRS read models; break up a monolith step by step with the strangler fig; run a shortened ATAM session; write fitness functions in CI; present and defend an architecture.",

@@ -49,3 +49,14 @@ Luật 91/2025/QH15 đã đối chiếu với bản văn do người biên soạ
 
 - Lab 7.4 đã chạy đúng trên PostgreSQL 17.12 (`postgres:17-alpine`). Chín lab còn lại của Chương 7 và 8 đã chạy lại, kết quả khớp bài.
 - Hạn phản hồi và hạn thực hiện quyền khớp Nghị định 356/2025/NĐ-CP Điều 5. Mốc 72 giờ và phạm vi khớp Điều 23 Luật 91/2025/QH15. Mức phạt của Nghị định 330/2026 mới đối chiếu với bản tin EY, chưa đọc bản gốc.
+
+## Chương 9 và 10
+
+| Bài | Điều cần đối chiếu | Nơi kiểm |
+| --- | --- | --- |
+| 9.1 | Ví dụ PromQL dùng histogram cổ điển, tên chỉ số và nhãn mẫu. Kiểm ranh giới bucket, đơn vị và `histogram_quantile` trên hệ thống đích. | Prometheus, Querying functions và Histograms and summaries |
+| 9.2 | Hai chuỗi burn_ratio_60m và burn_ratio_5m là giả định. Kiểm cách tạo chuỗi, nhóm nhãn và trường hợp thiếu dữ liệu trước khi bật cảnh báo. | Prometheus, Recording rules và Alerting rules |
+| 10.1 | Ngày hết hỗ trợ dùng đúng bảng người biên soạn tra sáng 31/12/2026. Trước lần cập nhật tiếp theo, đối chiếu lịch chính thức, chính sách từng gói và các nhánh Redis, nginx. | endoflife.date và lịch phát hành chính thức của Node.js, PostgreSQL, Ubuntu, Redis, nginx và Python |
+| 10.2 | Lab đã chạy trên PostgreSQL 14.19 và 18.4. Kiểm lại lỗi khác thiết lập checksum, thống kê cột được chuyển, số byte tồn và thời gian bắt kịp trên bản dựng khác. | PostgreSQL 18, pg_upgrade, initdb, Logical Replication Restrictions |
+
+Đã đối chiếu 31/12/2026: `Dockerfile.pg14-18` dựng được trên máy Linux từ `postgres:18`, chạy qua cả hai chế độ copy và link. Tám lab của Chương 9 và 10 đã chạy lại, khớp bài.

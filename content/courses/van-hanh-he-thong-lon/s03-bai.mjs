@@ -8,7 +8,9 @@ export const code = (lang, script) => `<pre><code class="language-${lang}">${esc
 function example(file, output) {
   const node = file.endsWith('.mjs');
   const shell = file.endsWith('.sh');
-  const command = file === 'truy-cap.sh' ? 'sh ' + file : shell
+  const command = file === 'nang-cap-pg.sh' ? 'OLD_BIN=/opt/homebrew/opt/postgresql@14/bin NEW_BIN=/opt/homebrew/opt/postgresql@18/bin sh ' + file
+    : file === 'vong-doi.py' ? 'python3 vong-doi.py 2026-12-31'
+    : file === 'truy-cap.sh' ? 'sh ' + file : shell
     ? 'docker run --rm --user postgres -v "$PWD:/lab:ro" -w /tmp postgres:17-alpine sh /lab/' + file
     : (node ? 'node' : 'python3') + ' ' + file;
   const script = source(file).replace("import { exercise } from './http.mjs';", () => source('http.mjs'));

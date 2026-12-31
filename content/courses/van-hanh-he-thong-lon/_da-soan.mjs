@@ -8,5 +8,7 @@ import c5 from './s05-database-operations.mjs';
 import c6 from './s06-backups-and-dr.mjs';
 import c7 from './s07-data-protection-and-privacy.mjs';
 import c8 from './s08-security-operations.mjs';
-const DA = { 0: c0, 1: c1, 2: c2, 3: c3, 4: c4, 5: c5, 6: c6, 7: c7, 8: c8 };
+import c9 from './s09-observability-at-scale.mjs';
+import c10 from './s10-upgrades-and-maintenance.mjs';
+const DA = { 0: c0, 1: c1, 2: c2, 3: c3, 4: c4, 5: c5, 6: c6, 7: c7, 8: c8, 9: c9, 10: c10 };
 export function daSoan(sections) { return sections.map((s, i) => DA[i] ?? s); }

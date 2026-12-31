@@ -2057,10 +2057,10 @@ ${slide('lx-01', 30, 'Bảng tra nhanh Chương 1 (2/2): cây thư mục và nh�
           {
             question: 'backup.sh contains "cat config/db.env". It works when you run it inside the project folder, but from cron it prints "cat: config/db.env: No such file or directory". What is the fix?|||backup.sh có dòng "cat config/db.env". Chạy trong thư mục dự án thì được, nhưng chạy bằng cron lại in "cat: config/db.env: No such file or directory". Sửa thế nào?',
             options: [
-              'Use a path relative to the script, such as ../config/db.env.|||Dùng đường dẫn tương đối tính từ script, như ../config/db.env.',
+              'Use a path relative to the script, such as ../config/db.env|||Dùng đường dẫn tương đối tính từ script, như ../config/db.env',
               'Use an absolute path such as /home/an/projects/api/config/db.env|||Dùng đường dẫn tuyệt đối như /home/an/projects/api/config/db.env',
-              'Prefix the path with ./ so cron starts in the project directory.|||Thêm ./ vào đầu đường dẫn để cron bắt đầu từ thư mục dự án.',
-              'Make config/db.env executable so cron can load its contents.|||Cấp quyền chạy cho config/db.env để cron đọc được nội dung.',
+              'Prefix the path with ./ so cron starts in the project directory|||Thêm ./ vào đầu đường dẫn để cron bắt đầu từ thư mục dự án',
+              'Make config/db.env executable so cron can load its contents|||Cấp quyền chạy cho config/db.env để cron đọc được nội dung',
             ],
             correctIndex: 1,
             points: 1,
@@ -2069,7 +2069,7 @@ ${slide('lx-01', 30, 'Bảng tra nhanh Chương 1 (2/2): cây thư mục và nh�
           {
             question: 'In ~/projects/api you type "deploy.sh" and get "bash: deploy.sh: command not found" (exit 127), although ls shows the file and it is executable. Which command runs it?|||Trong ~/projects/api bạn gõ "deploy.sh" và nhận "bash: deploy.sh: command not found" (mã 127), dù ls thấy file và nó có quyền chạy. Lệnh nào chạy được nó?',
             options: [
-              'deploy.sh .',
+              'deploy.sh ',
               './deploy.sh',
               'cd .; deploy.sh',
               'sh -n deploy.sh',
@@ -2096,7 +2096,7 @@ ${slide('lx-01', 30, 'Bảng tra nhanh Chương 1 (2/2): cây thư mục và nh�
               'Only Change (ctime)|||Chỉ Change (ctime)',
               'Only Modify (mtime)|||Chỉ Modify (mtime)',
               'Both Modify and Change|||Cả Modify và Change',
-              'Neither timestamp changes after chmod.|||chmod không đổi cả hai mốc thời gian.',
+              'Neither timestamp changes after chmod|||chmod không đổi cả hai mốc thời gian',
             ],
             correctIndex: 0,
             points: 1,
@@ -2118,7 +2118,7 @@ ${slide('lx-01', 30, 'Bảng tra nhanh Chương 1 (2/2): cây thư mục và nh�
             question: 'You deleted a 500 MB log with rm. du on its folder shows 4.0K, but df still shows the space as used. Which command finds the cause?|||Bạn đã rm một file log 500 MB. du trên thư mục đó hiện 4.0K, nhưng df vẫn báo chỗ đó đang bị dùng. Lệnh nào tìm ra nguyên nhân?',
             options: [
               'lsof +L1',
-              'du -sh .',
+              'du -sh ',
               'ls -la /srv/log',
               'sync; df -h',
             ],

@@ -2454,9 +2454,9 @@ ${slide('lx-04', 31, 'Bảng tra nhanh Chương 4 (2/2): người dùng, sudo, c
           {
             question: 'You are an (member of developers). ls -l shows "-r--rwxrwx 1 an developers 3 note.txt". You run: echo more >> note.txt. What happens?|||Bạn là an (thuộc nhóm developers). ls -l hiện "-r--rwxrwx 1 an developers 3 note.txt". Bạn chạy: echo more >> note.txt. Chuyện gì xảy ra?',
             options: [
-              'The group’s w bit allows the write.|||Quyền w của nhóm cho phép ghi.',
+              'The group’s w bit allows the write|||Quyền w của nhóm cho phép ghi.',
               'bash: note.txt: Permission denied',
-              'Bash asks an for a password.|||Bash yêu cầu an nhập mật khẩu.',
+              'Bash asks an for a password|||Bash yêu cầu an nhập mật khẩu.',
               'bash: note.txt: Operation not permitted',
             ],
             correctIndex: 1,
@@ -2516,7 +2516,7 @@ ${slide('lx-04', 31, 'Bảng tra nhanh Chương 4 (2/2): người dùng, sudo, c
             options: [
               "rm: cannot remove 'cua-alice.txt': Operation not permitted",
               "rm: cannot remove 'cua-alice.txt': Permission denied",
-              'No output. The directory grants write access to everyone.|||Không in gì. Thư mục cho mọi người quyền ghi.',
+              'No output. The directory grants write access to everyone|||Không in gì. Thư mục cho mọi người quyền ghi.',
               "rm: remove write-protected regular file 'cua-alice.txt'?",
             ],
             correctIndex: 0,
@@ -2550,10 +2550,10 @@ ${slide('lx-04', 31, 'Bảng tra nhanh Chương 4 (2/2): người dùng, sudo, c
           {
             question: 'You can read the system journal and used sudo several times today. Why does journalctl -u sudo --since today print “-- No entries --”?|||Bạn có quyền đọc journal hệ thống và đã dùng sudo nhiều lần hôm nay. Vì sao journalctl -u sudo --since today in “-- No entries --”?',
             options: [
-              'sudo runs in your session. Filter by tag with journalctl -t sudo.|||sudo chạy trong phiên của bạn. Lọc theo tag bằng journalctl -t sudo.',
+              'sudo runs in your session. Filter by tag with journalctl -t sudo|||sudo chạy trong phiên của bạn. Lọc theo tag bằng journalctl -t sudo',
               'sudo does not log anything unless auditd is installed|||sudo không ghi log gì trừ khi cài auditd',
               'journalctl must itself be run with sudo to see any entry|||Phải chạy chính journalctl bằng sudo mới thấy mục nào',
-              'The journal rotated at midnight, so you need to open yesterday’s archive.|||Journal xoay vòng lúc nửa đêm nên bạn cần mở bản lưu hôm qua.',
+              'The journal rotated at midnight, so you need to open yesterday’s archive|||Journal xoay vòng lúc nửa đêm nên bạn cần mở bản lưu hôm qua',
             ],
             correctIndex: 0,
             points: 1,
@@ -2562,7 +2562,7 @@ ${slide('lx-04', 31, 'Bảng tra nhanh Chương 4 (2/2): người dùng, sudo, c
           {
             question: 'uploads has the ACL user:www-data:rwx and uploads worked. Someone ran chmod 750 uploads, and now www-data cannot create files. What does getfacl -c uploads show for www-data?|||uploads có ACL user:www-data:rwx và chức năng tải lên chạy tốt. Ai đó chạy chmod 750 uploads, giờ www-data không tạo được file. getfacl -c uploads hiện gì cho www-data?',
             options: [
-              'The www-data entry disappears because chmod clears the ACL.|||Mục www-data biến mất vì chmod xoá ACL.',
+              'The www-data entry disappears because chmod clears the ACL|||Mục www-data biến mất vì chmod xoá ACL',
               'user:www-data:r-x',
               'user:www-data:rwx, and the group line changed to r-x only|||user:www-data:rwx, và chỉ dòng group đổi thành r-x',
               'user:www-data:rwx	#effective:r-x',

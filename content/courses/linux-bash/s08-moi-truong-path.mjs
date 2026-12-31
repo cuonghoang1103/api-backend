@@ -2422,7 +2422,7 @@ ${slide('lx-08', 28, 'Bảng tra nhanh Chương 8 (2/2): biến, bí mật, tu�
             options: [
               'Add export PATH=/usr/local/bin:$PATH to ~/.bashrc|||Thêm export PATH=/usr/local/bin:$PATH vào ~/.bashrc',
               'Run hash -r at the top of the script|||Chạy hash -r ở đầu script',
-              'Call /usr/local/bin/mytool directly in the script.|||Gọi trực tiếp /usr/local/bin/mytool trong script.',
+              'Call /usr/local/bin/mytool directly in the script|||Gọi trực tiếp /usr/local/bin/mytool trong script',
               'chmod +x /usr/local/bin/mytool|||chmod +x /usr/local/bin/mytool',
             ],
             correctIndex: 2,
@@ -2444,9 +2444,9 @@ ${slide('lx-08', 28, 'Bảng tra nhanh Chương 8 (2/2): biến, bí mật, tu�
           {
             question: 'You remove /usr/local/bin/node (another node still exists in /usr/bin, and PATH is unchanged). In the same shell, node --version prints "bash: /usr/local/bin/node: No such file or directory". Why the old path?|||Bạn gỡ /usr/local/bin/node (vẫn còn một node khác ở /usr/bin, và PATH không đổi). Trong cùng shell đó, node --version in "bash: /usr/local/bin/node: No such file or directory". Vì sao lại là đường CŨ?',
             options: [
-              'PATH still lists /usr/local/bin before /usr/bin|||PATH vẫn liệt kê /usr/local/bin trước /usr/bin',
-              'The node in /usr/bin is not executable|||Bản node ở /usr/bin không có quyền chạy',
-              'Removing a file only takes effect after logging out|||Xoá file chỉ có hiệu lực sau khi đăng xuất',
+              'PATH still lists /usr/local/bin before /usr/bin.|||PATH vẫn liệt kê /usr/local/bin trước /usr/bin.',
+              'The node in /usr/bin is not executable.|||Bản node ở /usr/bin không có quyền chạy.',
+              'Removing a file only takes effect after logging out.|||Xoá file chỉ có hiệu lực sau khi đăng xuất.',
               'Bash cached the old path. Clear it with hash -r.|||Bash nhớ đường dẫn cũ. Bạn xoá bộ nhớ đệm bằng hash -r.',
             ],
             correctIndex: 3,
@@ -2456,8 +2456,8 @@ ${slide('lx-08', 28, 'Bảng tra nhanh Chương 8 (2/2): biến, bí mật, tu�
           {
             question: 'On an Ubuntu VPS you add ~/.local/bin to PATH in ~/.profile, but new SSH logins do not get it. ls -a ~ shows a .bash_profile created by some installer. What is going on?|||Trên VPS Ubuntu bạn thêm ~/.local/bin vào PATH trong ~/.profile, nhưng các lần đăng nhập SSH mới không nhận. ls -a ~ cho thấy có một .bash_profile do trình cài đặt nào đó tạo ra. Chuyện gì đang xảy ra?',
             options: [
-              'SSH login shells read ~/.bashrc instead of ~/.profile.|||Shell đăng nhập qua SSH đọc ~/.bashrc thay cho ~/.profile.',
-              'Bash reads ~/.bash_profile first and skips ~/.profile.|||Bash đọc ~/.bash_profile trước rồi bỏ qua ~/.profile.',
+              'SSH login shells read ~/.bashrc instead of ~/.profile|||Shell đăng nhập qua SSH đọc ~/.bashrc thay cho ~/.profile',
+              'Bash reads ~/.bash_profile first and skips ~/.profile|||Bash đọc ~/.bash_profile trước rồi bỏ qua ~/.profile',
               '~/.profile is read, but PATH may only be set in /etc/environment|||~/.profile có được đọc, nhưng PATH chỉ được đặt trong /etc/environment',
               'The change needs a reboot of the VPS|||Thay đổi cần khởi động lại VPS',
             ],
@@ -2480,7 +2480,7 @@ ${slide('lx-08', 28, 'Bảng tra nhanh Chương 8 (2/2): biến, bí mật, tu�
           {
             question: 'node works for you, but both "sudo node --version" and "sudo -E node --version" print "sudo: node: command not found". Why?|||node chạy được với bạn, nhưng cả "sudo node --version" lẫn "sudo -E node --version" đều in "sudo: node: command not found". Vì sao?',
             options: [
-              'sudo uses secure_path even with -E.|||sudo dùng secure_path ngay cả khi có -E.',
+              'sudo uses secure_path even with -E|||sudo dùng secure_path ngay cả khi có -E',
               'root has no permission to read your home directory|||root không có quyền đọc thư mục nhà của bạn',
               '-E only works together with -i|||-E chỉ có tác dụng khi đi cùng -i',
               'node must be reinstalled system-wide for root|||node phải được cài lại cho toàn hệ thống cho root',
@@ -2518,7 +2518,7 @@ ${slide('lx-08', 28, 'Bảng tra nhanh Chương 8 (2/2): biến, bí mật, tu�
             options: [
               'The line is not saved, and TOKEN is not set either|||Dòng đó không được lưu, và TOKEN cũng không được đặt',
               'The line is saved, but with the value masked|||Dòng đó được lưu, nhưng giá trị bị che đi',
-              'History skips the line, but child commands get TOKEN.|||History bỏ qua dòng này, nhưng lệnh con vẫn nhận TOKEN.',
+              'History skips the line, but child commands get TOKEN|||History bỏ qua dòng này, nhưng lệnh con vẫn nhận TOKEN',
               'The value is also hidden from /proc/PID/environ|||Giá trị cũng bị giấu khỏi /proc/PID/environ',
             ],
             correctIndex: 2,
@@ -2528,10 +2528,10 @@ ${slide('lx-08', 28, 'Bảng tra nhanh Chương 8 (2/2): biến, bí mật, tu�
           {
             question: 'On an Ubuntu VPS using Bash, you add echo "Chào mừng!" above the interactive guard in ~/.bashrc. Interactive logins look fine. What can break?|||Trên VPS Ubuntu dùng Bash, bạn thêm echo "Chào mừng!" trước đoạn kiểm tra shell tương tác trong ~/.bashrc. Đăng nhập tương tác vẫn ổn. Lỗi nào có thể xảy ra?',
             options: [
-              'The greeting can corrupt the rsync stream over SSH.|||Lời chào có thể làm hỏng dữ liệu rsync qua SSH.',
+              'The greeting can corrupt the rsync stream over SSH|||Lời chào có thể làm hỏng dữ liệu rsync qua SSH',
               'cron jobs, because cron sources ~/.bashrc|||Các công việc cron, vì cron source ~/.bashrc',
               'sudo, because it re-reads ~/.bashrc as root|||sudo, vì nó đọc lại ~/.bashrc với quyền root',
-              'Nothing breaks because remote commands skip ~/.bashrc.|||Không có lỗi vì lệnh từ xa bỏ qua ~/.bashrc.',
+              'Nothing breaks because remote commands skip ~/.bashrc|||Không có lỗi vì lệnh từ xa bỏ qua ~/.bashrc',
             ],
             correctIndex: 0,
             points: 1,

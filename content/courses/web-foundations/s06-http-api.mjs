@@ -127,11 +127,11 @@ ${phanFE(6)}
             points: 1,
           },
           {
-            question: 'What does a 404 status code mean?|||Mã trạng thái 404 nghĩa là gì?',
+            question: 'What does a 404 status code mean?|||Mã trạng thái 404 có nghĩa là gì?',
             options: [
-              'Not Found — no such resource|||Not Found — không có tài nguyên như vậy',
-              'Success|||Thành công',
-              'The server crashed|||Server sập',
+              'The resource was not found|||Không tìm thấy tài nguyên',
+              'The request was successful|||Yêu cầu đã thành công',
+              'The server failed internally|||Server gặp lỗi nội bộ',
               'You must log in|||Bạn phải đăng nhập',
             ],
             correctIndex: 0,
@@ -151,8 +151,8 @@ ${phanFE(6)}
           {
             question: 'What is the difference between 401 and 403?|||Khác biệt giữa 401 và 403 là gì?',
             options: [
-              '401 = not authenticated (log in); 403 = authenticated but not allowed|||401 = chưa xác thực (đăng nhập); 403 = đã xác thực nhưng không được phép',
-              'They are identical|||Chúng y hệt nhau',
+              '401 needs credentials, 403 denies access|||401 cần xác thực, 403 từ chối truy cập',
+              'Both codes mean the session has expired|||Cả hai đều báo phiên đã hết hạn',
               '401 is a server error, 403 is success|||401 là lỗi server, 403 là thành công',
               '403 means log in, 401 means forbidden|||403 nghĩa là đăng nhập, 401 nghĩa là bị cấm',
             ],
@@ -163,9 +163,9 @@ ${phanFE(6)}
             question: 'Which header tells the server the request body is JSON?|||Header nào cho server biết body của yêu cầu là JSON?',
             options: [
               'Content-Type: application/json|||Content-Type: application/json',
-              'Accept-Language: en|||Accept-Language: en',
+              'Accept: application/json|||Accept: application/json',
               'Authorization: Bearer|||Authorization: Bearer',
-              'Cache-Control: no-cache|||Cache-Control: no-cache',
+              'Content-Encoding: application/json|||Content-Encoding: application/json',
             ],
             correctIndex: 0,
             points: 1,
@@ -186,19 +186,19 @@ ${phanFE(6)}
             options: [
               'JSON.stringify(obj)|||JSON.stringify(obj)',
               'JSON.parse(obj)|||JSON.parse(obj)',
-              'obj.toJSON now|||obj.toJSON now',
-              'String(obj) always works|||String(obj) luôn dùng được',
+              'obj.toJSON()|||obj.toJSON()',
+              'String(obj).trim()|||String(obj).trim()',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'In REST, a URL like /getPosts or /deletePost?id=5 is…|||Trong REST, một URL như /getPosts hay /deletePost?id=5 là…',
+            question: 'Why do /getPosts and /deletePost?id=5 depart from common REST naming conventions?|||Vì sao /getPosts và /deletePost?id=5 khác quy ước đặt tên REST thông thường?',
             options: [
-              'Not RESTful — the method should carry the verb, URLs name resources|||Không RESTful — method nên mang động từ, URL đặt tên tài nguyên',
-              'The correct RESTful style|||Đúng phong cách RESTful',
-              'Required for GET requests|||Bắt buộc cho yêu cầu GET',
-              'The only way to delete data|||Cách duy nhất để xoá dữ liệu',
+              'They put the action in the URL|||Chúng đưa hành động vào URL',
+              'They use plural resource names|||Chúng dùng tên tài nguyên số nhiều',
+              'They omit the API version|||Chúng thiếu phiên bản API',
+              'They contain a query parameter|||Chúng có tham số truy vấn',
             ],
             correctIndex: 0,
             points: 1,
@@ -206,9 +206,9 @@ ${phanFE(6)}
           {
             question: 'In /posts?page=2&sort=newest, what are page and sort?|||Trong /posts?page=2&sort=newest, page và sort là gì?',
             options: [
-              'Query-string parameters that refine the request (filter/sort/paginate)|||Tham số query-string tinh chỉnh yêu cầu (lọc/sắp xếp/phân trang)',
-              'Path parameters identifying one post|||Tham số đường dẫn chỉ định một bài viết',
-              'HTTP headers|||Header HTTP',
+              'Query parameters|||Tham số truy vấn',
+              'Path parameters|||Tham số đường dẫn',
+              'Header fields|||Trường header',
               'Status codes|||Mã trạng thái',
             ],
             correctIndex: 0,

@@ -20,7 +20,8 @@ export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/GIT';
 /** Deck nào đã phải dựng lại thì ghi phiên bản ở đây, vd { 'git-05': 'v2' }. */
 // v2 (23/09/2026): mindmap không nhận màu 'git' ⇒ mất đường nối một nhánh ở slide 2
 // v2 git-00 (23/09/2026 tối): thêm slide 18–31 cho hai bài "Bắt đầu tại đây"
-const VER = { 'git-00': 'v2', 'git-01': 'v2', 'git-03': 'v2', 'git-04': 'v2' };
+// v2 git-17 (31/12/2026): tên và tài khoản trong ví dụ đổi thành hư cấu
+const VER = { 'git-17': 'v2', 'git-00': 'v2', 'git-01': 'v2', 'git-03': 'v2', 'git-04': 'v2' };
 
 const pad = (n) => String(n).padStart(3, '0');
 const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!(?:[a-z][a-z0-9]*|#x?[0-9a-f]+);)/gi, '&amp;').replace(/"/g, '&quot;');

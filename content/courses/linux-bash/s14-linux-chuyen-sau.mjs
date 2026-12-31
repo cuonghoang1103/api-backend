@@ -2586,7 +2586,7 @@ ${slide('lx-14', 31, 'Bảng tra nhanh Chương 14 (2/2)')}
             options: [
               'Keep the loop and add sync after done|||Giữ vòng lặp và thêm sync sau done',
               'Replace echo with printf "%s\\n" "$i" inside the same loop|||Thay echo bằng printf "%s\\n" "$i" trong cùng vòng lặp',
-              'Run seq 100000 >> out.txt instead of the loop.|||Dùng seq 100000 >> out.txt thay cho vòng lặp.',
+              'Run seq 100000 >> out.txt instead of the loop|||Dùng seq 100000 >> out.txt thay cho vòng lặp',
               'Move the redirection after the loop: done >> out.txt|||Chuyển phần ghi file ra sau vòng lặp bằng done >> out.txt',
             ],
             correctIndex: 2,
@@ -2632,10 +2632,10 @@ ${slide('lx-14', 31, 'Bảng tra nhanh Chương 14 (2/2)')}
           {
             question: 'A single-threaded Python app runs on a 10-core VPS. top shows about 90% idle CPU, mpstat shows one core at 100% user time and pidstat shows python3 at 100%. What will doubling the core count alone do for this workload?|||Ứng dụng Python một luồng chạy trên VPS 10 lõi. top báo CPU rảnh khoảng 90%, mpstat cho thấy một lõi chạy mã người dùng ở mức 100% và pidstat báo python3 dùng 100% CPU. Nếu chỉ tăng gấp đôi số lõi thì tác vụ này sẽ ra sao?',
             options: [
-              'Twice as fast, because there are twice as many cores|||Nhanh gấp đôi, vì gấp đôi số lõi',
-              'Faster, because the idle cores absorb the load|||Nhanh hơn, vì các lõi rảnh sẽ gánh bớt tải',
-              'Little change. The single worker already fills one core.|||Ít thay đổi vì một worker đã dùng hết một lõi.',
-              'Slower, because of more context switches|||Chậm hơn, vì nhiều lần chuyển ngữ cảnh hơn',
+              'Twice as fast, because there are twice as many cores.|||Nhanh gấp đôi, vì gấp đôi số lõi',
+              'Faster, because the idle cores absorb the load.|||Nhanh hơn, vì các lõi rảnh sẽ gánh bớt tải',
+              'Little change. The single worker already fills one core.|||Ít thay đổi vì một worker đã dùng hết một lõi',
+              'Slower, because of more context switches.|||Chậm hơn, vì nhiều lần chuyển ngữ cảnh hơn',
             ],
             correctIndex: 2,
             points: 1,
@@ -2645,9 +2645,9 @@ ${slide('lx-14', 31, 'Bảng tra nhanh Chương 14 (2/2)')}
             question: 'During a burst, vmstat 1 shows r = 20 on a 10-core machine, /proc/pressure/cpu shows some avg10=31.37, and the 1-minute load average is only 1.94. What is the correct reading?|||Giữa một đợt tải, vmstat 1 cho thấy r = 20 trên máy 10 lõi, /proc/pressure/cpu cho thấy some avg10=31.37, còn load average 1 phút chỉ 1.94. Đọc thế nào mới đúng?',
             options: [
               'CPU contention during a burst. Load averages lag.|||Nhiều tác vụ tranh CPU. Load phản ánh chậm.',
-              'No problem: a load of 1.94 on 10 cores is low|||Không sao: load 1.94 trên 10 lõi là thấp',
-              'Memory pressure, because PSI is above zero|||Áp lực bộ nhớ, vì PSI lớn hơn 0',
-              'The disk is the bottleneck, because r counts I/O waits|||Đĩa là nút thắt, vì r đếm cả việc chờ I/O',
+              'No problem: a load of 1.94 on 10 cores is low.|||Không sao: load 1.94 trên 10 lõi là thấp.',
+              'Memory pressure, because PSI is above zero.|||Áp lực bộ nhớ, vì PSI lớn hơn 0.',
+              'The disk is the bottleneck, because r counts I/O waits.|||Đĩa là nút thắt, vì r đếm cả việc chờ I/O.',
             ],
             correctIndex: 0,
             points: 1,
@@ -2657,9 +2657,9 @@ ${slide('lx-14', 31, 'Bảng tra nhanh Chương 14 (2/2)')}
             question: 'The ext4 database volume is full. You run lvextend -L +10G vg_app/lv_db and it reports success, but df -h /srv/db still shows the old size at 100%. What now?|||Volume ext4 của cơ sở dữ liệu đã đầy. Bạn chạy lvextend -L +10G vg_app/lv_db và lệnh báo thành công, nhưng df -h /srv/db vẫn báo dung lượng cũ đã dùng 100%. Bạn làm gì tiếp?',
             options: [
               'Reboot so the kernel re-reads the partition table|||Khởi động lại để nhân đọc lại bảng phân vùng',
-              'Unmount and remount /srv/db to detect the new size.|||Unmount rồi mount lại /srv/db để nhận kích thước mới.',
+              'Unmount and remount /srv/db to detect the new size|||Unmount rồi mount lại /srv/db để nhận kích thước mới',
               'Run vgextend to add the space to the volume group|||Chạy vgextend để thêm chỗ vào nhóm ổ',
-              'Grow the ext4 filesystem with resize2fs /dev/vg_app/lv_db.|||Mở rộng hệ thống file ext4 bằng resize2fs /dev/vg_app/lv_db.',
+              'Grow the ext4 filesystem with resize2fs /dev/vg_app/lv_db|||Mở rộng hệ thống file ext4 bằng resize2fs /dev/vg_app/lv_db',
             ],
             correctIndex: 3,
             points: 1,
@@ -2669,7 +2669,7 @@ ${slide('lx-14', 31, 'Bảng tra nhanh Chương 14 (2/2)')}
             question: 'You add UUID=… /mnt/backup ext4 defaults 0 2 to /etc/fstab for an external backup disk. A month later the disk dies and the VPS is rebooted. What happens, and what would have prevented it?|||Bạn thêm UUID=… /mnt/backup ext4 defaults 0 2 vào /etc/fstab cho một đĩa sao lưu gắn ngoài. Một tháng sau đĩa hỏng và VPS được khởi động lại. Chuyện gì xảy ra, và điều gì đã ngăn được nó?',
             options: [
               'Nothing: a missing disk is skipped automatically|||Không sao: đĩa thiếu được tự động bỏ qua',
-              'Boot can enter emergency mode. Add nofail to the mount options.|||Máy có thể vào emergency mode. Thêm nofail vào tuỳ chọn mount.',
+              'Boot can enter emergency mode. Add nofail to the mount options|||Máy có thể vào emergency mode. Thêm nofail vào tuỳ chọn mount',
               'fsck repairs the missing disk because the last field is 2|||fsck sửa cái đĩa bị thiếu vì trường cuối là 2',
               'systemd mounts an empty tmpfs at /mnt/backup instead|||systemd gắn một tmpfs trống vào /mnt/backup thay thế',
             ],

@@ -576,9 +576,9 @@ ${phanFE(3)}
             points: 1,
           },
           {
-            question: 'The recommended way to add CSS to a real site is…|||Cách được khuyến nghị để thêm CSS cho một site thật là…',
+            question: 'How can several HTML pages share the same stylesheet without repeating rules?|||Nhiều trang HTML dùng chung CSS thế nào để khỏi lặp lại quy tắc?',
             options: [
-              'An external .css file linked from <head>|||Một file .css riêng liên kết từ <head>',
+              'An external CSS file linked from <head>|||File CSS ngoài được liên kết từ <head>',
               'An inline style="" on every element|||Một style="" inline trên mọi phần tử',
               'A <style> block repeated on each page|||Một khối <style> lặp lại trên từng trang',
               'Writing CSS inside the JavaScript file|||Viết CSS bên trong file JavaScript',
@@ -600,7 +600,7 @@ ${phanFE(3)}
           {
             question: 'What does box-sizing: border-box do?|||box-sizing: border-box làm gì?',
             options: [
-              'Makes width include padding and border, so sizes are predictable|||Khiến width bao gồm padding và border, nên kích thước dễ đoán',
+              'Includes padding and border in width|||Tính cả padding và border vào width',
               'Removes all borders|||Xoá mọi đường viền',
               'Doubles the element width|||Nhân đôi chiều rộng phần tử',
               'Turns the element into a flex container|||Biến phần tử thành flex container',
@@ -613,19 +613,19 @@ ${phanFE(3)}
             options: [
               'The main axis|||Trục chính',
               'The cross axis|||Trục phụ',
-              'Both axes at once|||Cả hai trục cùng lúc',
-              'Neither — it sets colours|||Không trục nào — nó đặt màu',
+              'Both axes|||Cả hai trục',
+              'The row axis|||Trục ngang',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'Which pair of properties perfectly centres a child with Flexbox?|||Cặp thuộc tính nào căn giữa hoàn hảo một phần tử con bằng Flexbox?',
+            question: 'A flex container has a single child and free space on both axes. Which pair centers it?|||Flex container có một phần tử con và còn khoảng trống trên cả hai trục. Cặp thuộc tính nào căn nó vào giữa?',
             options: [
               'justify-content: center; align-items: center;|||justify-content: center; align-items: center;',
-              'text-align: center; margin: 0;|||text-align: center; margin: 0;',
-              'float: center; clear: both;|||float: center; clear: both;',
-              'position: center; top: 50%;|||position: center; top: 50%;',
+              'justify-content: center; text-align: center;|||justify-content: center; text-align: center;',
+              'align-items: center; flex-wrap: wrap;|||align-items: center; flex-wrap: wrap;',
+              'align-content: center; text-align: center;|||align-content: center; text-align: center;',
             ],
             correctIndex: 0,
             points: 1,
@@ -633,32 +633,32 @@ ${phanFE(3)}
           {
             question: 'What does the fr unit mean in CSS Grid?|||Đơn vị fr trong CSS Grid nghĩa là gì?',
             options: [
-              'A fraction of the available free space|||Một phần của không gian trống có sẵn',
+              'A share of free space|||Một phần không gian còn trống',
               'A fixed number of pixels|||Một số pixel cố định',
-              'The font size|||Cỡ chữ',
-              'A French locale setting|||Một thiết lập ngôn ngữ tiếng Pháp',
+              'One character’s width|||Chiều rộng một ký tự',
+              'The width of the grid container|||Chiều rộng của grid container',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'For a one-dimensional row (like a navbar), which tool fits best?|||Với một hàng một chiều (như thanh điều hướng), công cụ nào hợp nhất?',
+            question: 'Which layout tool is designed for a single row or column, such as a navbar?|||Công cụ bố cục nào được thiết kế cho một hàng hoặc một cột, chẳng hạn thanh điều hướng?',
             options: [
               'Flexbox|||Flexbox',
-              'A table|||Một cái bảng',
-              'Absolute positioning of every item|||Định vị tuyệt đối từng mục',
-              'Nothing — HTML aligns rows by itself|||Không cần gì — HTML tự căn hàng',
+              'Table|||Bảng',
+              'CSS floats|||CSS float',
+              'Grid|||Grid',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'Which meta tag is required for responsive design to work on phones?|||Thẻ meta nào bắt buộc để responsive hoạt động trên điện thoại?',
+            question: 'Which meta tag sets the layout viewport to the device width on mobile?|||Thẻ meta nào đặt chiều rộng viewport theo chiều rộng thiết bị trên điện thoại?',
             options: [
-              '<meta name="viewport" content="width=device-width, initial-scale=1">|||<meta name="viewport" content="width=device-width, initial-scale=1">',
-              '<meta charset="UTF-8">|||<meta charset="UTF-8">',
-              '<meta name="description" content="...">|||<meta name="description" content="...">',
-              '<meta name="mobile" content="yes">|||<meta name="mobile" content="yes">',
+              '<meta name="viewport" content="width=device-width">|||<meta name="viewport" content="width=device-width">',
+              '<meta name="screen" content="width=device-width">|||<meta name="screen" content="width=device-width">',
+              '<meta name="viewport" content="width=1024">|||<meta name="viewport" content="width=1024">',
+              '<meta name="viewport" content="height=device-height">|||<meta name="viewport" content="height=device-height">',
             ],
             correctIndex: 0,
             points: 1,
@@ -666,7 +666,7 @@ ${phanFE(3)}
           {
             question: 'What is a "mobile-first" media query strategy?|||Chiến lược media query "mobile-first" là gì?',
             options: [
-              'Write base CSS for phones, then use min-width queries to add for larger screens|||Viết CSS nền cho điện thoại, rồi dùng query min-width để thêm cho màn hình lớn hơn',
+              'Start with phone styles and add min-width rules|||Viết CSS cho điện thoại rồi thêm quy tắc min-width',
               'Write for desktop, then hide things on mobile|||Viết cho desktop, rồi ẩn bớt trên di động',
               'Only support mobile and block desktops|||Chỉ hỗ trợ di động và chặn desktop',
               'Use a completely separate mobile website|||Dùng một website di động hoàn toàn tách biệt',

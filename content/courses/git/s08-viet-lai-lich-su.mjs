@@ -914,7 +914,7 @@ ${slide('git-08', 17, 'Bảng tra nhanh Chương 8')}
             options: [
               'Git edited b9e574e in place and then renamed it 986cfd4|||Git sửa b9e574e tại chỗ rồi đổi tên nó thành 986cfd4',
               'b9e574e was deleted immediately and cannot be recovered|||b9e574e bị xoá ngay lập tức và không lấy lại được',
-              'It still exists, unreferenced; git reflog lists it as HEAD@{1}|||Nó vẫn tồn tại, không ai trỏ tới; git reflog ghi nó là HEAD@{1}',
+              'The old commit still exists and is visible in the reflog|||Commit cũ vẫn còn và bạn có thể tìm thấy trong reflog',
               'Both commits are now on main, one after the other|||Cả hai commit giờ đều nằm trên main, cái này nối sau cái kia',
             ],
             correctIndex: 2, points: 1,
@@ -934,10 +934,10 @@ ${slide('git-08', 17, 'Bảng tra nhanh Chương 8')}
           {
             question: 'You amended a commit that was already on the team’s shared main. git push says "! [rejected] main -> main (non-fast-forward)". What now?|||Bạn amend một commit vốn đã nằm trên main chung của nhóm. git push báo "! [rejected] main -> main (non-fast-forward)". Giờ làm gì?',
             options: [
-              'git push --force-with-lease — the lease makes it safe|||git push --force-with-lease — có lease nên an toàn',
+              'Use git push --force-with-lease to protect the team’s work|||Dùng git push --force-with-lease để bảo vệ phần việc của nhóm',
               'git pull, then git push|||git pull, rồi git push',
               'git push --force, then tell the group chat|||git push --force, rồi báo lên nhóm chat',
-              'Undo the amend to match origin/main, then fix it in a new commit|||Huỷ lần amend cho khớp origin/main, rồi sửa bằng một commit mới',
+              'Return to origin/main and make a new fix commit|||Quay về origin/main rồi tạo commit sửa mới',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: The old hash is already in your teammates’ clones, so on a shared branch the only clean fix is to go back to what the server has and add a new commit. --force-with-lease is tempting, but the lease only checks that nobody pushed after your fetch — it still rewrites history four clones already contain. git pull would merge the old and the amended commit together, leaving both versions in history.|||VI: Mã băm cũ đã nằm trong bản clone của các bạn cùng nhóm, nên trên nhánh chung cách sửa sạch duy nhất là quay về đúng thứ máy chủ đang có rồi thêm một commit mới. --force-with-lease hấp dẫn, nhưng lease chỉ kiểm rằng không ai push sau lần fetch của bạn — nó vẫn viết lại lịch sử mà bốn bản clone đang giữ. git pull sẽ merge commit cũ và bản amend lại với nhau, để cả hai phiên bản nằm trong lịch sử.',
@@ -946,7 +946,7 @@ ${slide('git-08', 17, 'Bảng tra nhanh Chương 8')}
             question: 'You rebased feature/login onto main. git push --force-with-lease prints "! [rejected] feature/login -> feature/login (stale info)". What does it mean?|||Bạn rebase feature/login lên main. git push --force-with-lease in ra "! [rejected] feature/login -> feature/login (stale info)". Nghĩa là gì?',
             options: [
               'The server is temporarily unavailable; retry with --force|||Máy chủ tạm thời không truy cập được; thử lại với --force',
-              'Someone pushed since your last fetch: fetch, read, rebase onto it, push again|||Có người push sau lần fetch cuối của bạn: fetch, đọc, rebase lên đó, push lại',
+              'The remote tip differs from the one you expected|||Đầu nhánh remote khác với phiên bản bạn dự kiến',
               'The branch is protected and you need admin rights|||Nhánh được bảo vệ và bạn cần quyền admin',
               'Your branch is behind main; run git pull origin main|||Nhánh của bạn tụt sau main; chạy git pull origin main',
             ],
@@ -958,16 +958,16 @@ ${slide('git-08', 17, 'Bảng tra nhanh Chương 8')}
             options: [
               'Auto-fetch also rewrote your local feature/login branch|||Tự fetch cũng viết lại nhánh feature/login cục bộ của bạn',
               '--force-with-lease is ignored while an IDE is open|||--force-with-lease bị bỏ qua khi đang mở IDE',
-              'The lease checks origin/feature/login, which the background fetch had already moved|||Lease so với origin/feature/login, thứ lần fetch nền đã dời đi mất rồi',
+              'The background fetch updated origin/feature/login before the push|||Lệnh fetch nền đã cập nhật origin/feature/login trước khi push',
               'The lease only protects main, not feature branches|||Lease chỉ bảo vệ main, không bảo vệ nhánh tính năng',
             ],
             correctIndex: 2, points: 1,
-            explanation: 'EN: The lease is a comparison between the server and your remote-tracking ref. A background fetch updates that ref without you reading the new commits, so the comparison becomes "server vs server" and passes. Fetch never touches your local branch — that is why the first option is wrong, and why your rewrite still lacked An’s commit. The lease works on any branch and does not know what an IDE is.|||VI: Lease là phép so giữa máy chủ và ref theo dõi từ xa của bạn. Một lần fetch nền cập nhật ref đó mà bạn chưa đọc commit mới, nên phép so thành "máy chủ so với máy chủ" và đi qua. Fetch không bao giờ đụng vào nhánh cục bộ — đó là lý do phương án đầu sai, và cũng là lý do bản viết lại của bạn vẫn thiếu commit của An. Lease chạy trên mọi nhánh và chẳng biết IDE là gì.',
+            explanation: 'EN: The lease compares the server tip with your local remote-tracking ref. A background fetch can update that ref without changing your local feature branch. The check then passes even if your rewritten branch lacks the new commit.|||VI: Lease so đầu nhánh trên máy chủ với ref theo dõi remote ở máy bạn. Fetch nền có thể cập nhật ref đó mà không đổi nhánh feature cục bộ. Vì vậy kiểm tra vẫn đạt dù nhánh vừa viết lại thiếu commit mới.',
           },
           {
-            question: 'Which change makes the push in the previous question refuse instead of overwrite?|||Thay đổi nào khiến lần push ở câu trước từ chối thay vì ghi đè?',
+            question: 'A background fetch updated origin/feature/login after a teammate pushed. Your rewritten local branch has never included that change. Which flag added to git push --force-with-lease makes Git reject the overwrite?|||Một lần fetch nền đã cập nhật origin/feature/login sau khi đồng đội push. Nhánh cục bộ bạn vừa viết lại chưa từng chứa thay đổi đó. Thêm cờ nào vào git push --force-with-lease để Git từ chối ghi đè?',
             options: [
-              'Add --force-if-includes (or set push.useForceIfIncludes true once)|||Thêm --force-if-includes (hoặc đặt push.useForceIfIncludes true một lần)',
+              'Add --force-if-includes to the push|||Thêm --force-if-includes khi push',
               'git config fetch.prune true|||git config fetch.prune true',
               'Write the lease explicitly: --force-with-lease=feature/login|||Viết lease tường minh: --force-with-lease=feature/login',
               'Add --atomic to the push|||Thêm --atomic vào lệnh push',
@@ -990,7 +990,7 @@ ${slide('git-08', 17, 'Bảng tra nhanh Chương 8')}
             question: 'Ten minutes ago you pushed a Stripe live key (.env) to a public GitHub repo for your SWP391 project. What is step one?|||Mười phút trước bạn push một khoá Stripe thật (.env) lên kho GitHub công khai của đồ án SWP391. Bước một là gì?',
             options: [
               'Run git filter-repo to remove .env from every commit|||Chạy git filter-repo để gỡ .env khỏi mọi commit',
-              'Revoke the key in the Stripe dashboard and issue a new one|||Thu hồi khoá trong trang quản trị Stripe và cấp khoá mới',
+              'Revoke the key and issue a new one|||Thu hồi khoá rồi tạo khoá mới',
               'Switch the repository to private|||Chuyển kho sang riêng tư',
               'Delete .env, add it to .gitignore and commit|||Xoá .env, thêm vào .gitignore rồi commit',
             ],
@@ -998,22 +998,22 @@ ${slide('git-08', 17, 'Bảng tra nhanh Chương 8')}
             explanation: 'EN: Bots scan public GitHub continuously, so a key that was public for ten minutes must be treated as stolen; only revoking it removes the danger, and GitHub’s own guide puts rotation first. filter-repo is the right tool, but at step 4 — cleaning history while the key still works is theatre. Going private does not un-copy anything, and deleting the file leaves the key in the old commit (git show HEAD~1:.env still prints it).|||VI: Bot quét GitHub công khai liên tục, nên một khoá đã công khai mười phút phải coi như đã bị lấy; chỉ thu hồi nó mới dập được nguy hiểm, và chính hướng dẫn của GitHub đặt việc xoay khoá lên đầu. filter-repo là đúng công cụ, nhưng ở bước 4 — dọn lịch sử khi khoá vẫn còn dùng được chỉ là diễn kịch. Chuyển riêng tư không thu hồi được bản sao nào, còn xoá file thì khoá vẫn nằm trong commit cũ (git show HEAD~1:.env vẫn in ra).',
           },
           {
-            question: 'git grep -n "AKIA[0-9A-Z]{16}" $(git rev-list --all) prints nothing, yet s3.js in an old commit clearly contains AKIAIOSFODNN7EXAMPLE. Why?|||git grep -n "AKIA[0-9A-Z]{16}" $(git rev-list --all) không in gì, dù s3.js trong một commit cũ rõ ràng chứa AKIAIOSFODNN7EXAMPLE. Vì sao?',
+            question: 'The repository contains the literal sample AKIAIOSFODNN7EXAMPLE in an old commit. With the default basic regex mode, why does git grep -n "AKIA[0-9A-Z]{16}" $(git rev-list --all) find no match?|||Repo chứa chuỗi mẫu AKIAIOSFODNN7EXAMPLE trong một commit cũ. Với chế độ regex cơ bản mặc định, vì sao git grep -n "AKIA[0-9A-Z]{16}" $(git rev-list --all) không tìm thấy?',
             options: [
-              'git rev-list --all skips commits that are already pushed|||git rev-list --all bỏ qua các commit đã push',
-              'git grep only searches the working directory|||git grep chỉ tìm trong thư mục làm việc',
-              'Without -E, {16} is basic regex and matches literally|||Thiếu -E, {16} là regex cơ bản, bị khớp như chữ thường',
-              'The key was already removed by a later commit|||Khoá đã bị một commit sau đó gỡ đi',
+              'git rev-list --all skips pushed commits.|||git rev-list --all bỏ qua commit đã push.',
+              'git grep skips commits that have not been checked out.|||git grep bỏ qua commit chưa checkout.',
+              'In basic regex, {16} matches literal text.|||Trong regex cơ bản, {16} khớp nguyên văn.',
+              'The later removal erased the key from earlier commits.|||Xoá khoá sau đó cũng xoá nó khỏi commit cũ.',
             ],
             correctIndex: 2, points: 1,
-            explanation: 'EN: In basic regular expressions the braces are ordinary characters, so the pattern looks for the text "{16}". With -E the same search listed the key in three commits of our test repository. The last option is the dangerous misreading: a later commit removing the line does not remove it from older commits, which is the whole point of searching every commit. rev-list --all covers every commit reachable from any ref, pushed or not, and passing commits makes git grep search those trees rather than the working directory.|||VI: Trong regex cơ bản, dấu ngoặc nhọn là ký tự thường, nên mẫu đi tìm đúng chuỗi "{16}". Có -E thì cùng phép tìm đó liệt kê khoá ở ba commit của kho thử. Phương án cuối là cách hiểu nguy hiểm: một commit sau gỡ dòng đó không gỡ nó khỏi các commit cũ hơn — đó chính là lý do phải tìm trong mọi commit. rev-list --all bao mọi commit với tới được từ mọi ref, đã push hay chưa, và khi truyền commit vào thì git grep tìm trong cây của chúng chứ không tìm trong thư mục làm việc.',
+            explanation: 'EN: In basic regular expressions, {16} matches literal text. Use -E to count repetitions or search with an extended pattern. A later deletion does not remove the earlier commit from history.|||VI: Trong regex cơ bản, {16} khớp nguyên văn. Dùng -E để đếm số lần lặp. Xoá chuỗi trong commit sau vẫn để lại commit cũ trong lịch sử.',
           },
           {
             question: 'After filter-repo and git push --force --mirror, Bình’s old clone (with one unpushed commit) fails on git pull: "Need to specify how to reconcile divergent branches". What should he do?|||Sau filter-repo và git push --force --mirror, bản clone cũ của Bình (có một commit chưa push) lỗi khi git pull: "Need to specify how to reconcile divergent branches". Bạn ấy nên làm gì?',
             options: [
-              'Save his commit, re-clone, cherry-pick it across, delete the rescue branch|||Cứu commit của mình, clone lại, cherry-pick sang, xoá nhánh cứu hộ',
+              'Save the commit, clone again and cherry-pick it onto the cleaned branch|||Lưu commit, clone lại rồi cherry-pick commit đó lên nhánh đã dọn',
               'git pull --no-rebase to merge, fix the conflict, then git push|||git pull --no-rebase để merge, gỡ xung đột, rồi git push',
-              'git push --force-with-lease — the lease protects the cleaned history|||git push --force-with-lease — lease sẽ bảo vệ lịch sử đã dọn',
+              'Use git push --force-with-lease to preserve the cleaned history|||Dùng git push --force-with-lease để giữ lịch sử đã dọn',
               'git push --force from his clone so the server matches his work|||git push --force từ bản clone của mình để máy chủ khớp với việc của bạn ấy',
             ],
             correctIndex: 0, points: 1,
@@ -1022,21 +1022,21 @@ ${slide('git-08', 17, 'Bảng tra nhanh Chương 8')}
           /* FE 11 */
           {
             question: 'You staged a forgotten file and run git commit --amend --no-edit on an unpushed commit. What happens?|||You staged a forgotten file and run git commit --amend --no-edit on an unpushed commit. What happens?',
-            options: ['A new commit is added on top with the same message', 'The old commit is edited in place and keeps its hash', 'The file is added and the message editor opens', 'The last commit is replaced by a new one with a new hash and the same message'],
+            options: ['A new commit is added on top with the same message', 'The old commit is edited in place and keeps its hash', 'The file is added and the message editor opens', 'A replacement commit keeps the message but changes the hash'],
             correctIndex: 3, points: 1,
             explanation: 'EN: Commits are immutable: amend builds a new commit from the index and moves the branch to it, so the hash changes. --no-edit keeps the message and skips the editor.|||VI: Commit là bất biến: amend dựng một commit mới từ index và dời nhánh sang đó, nên mã băm đổi. --no-edit giữ lời nhắn và bỏ qua trình soạn thảo.',
           },
           /* FE 12 */
           {
             question: 'In git rebase -i, what is the difference between fixup and squash?|||In git rebase -i, what is the difference between fixup and squash?',
-            options: ['fixup keeps both messages; squash drops the message', 'Both meld into the previous commit; fixup discards its message, squash keeps it for editing', 'fixup moves the commit to the end; squash deletes it', 'They are aliases with identical behaviour'],
+            options: ['fixup keeps both messages; squash drops the message', 'fixup drops its message. squash lets you edit both', 'fixup moves the commit to the end; squash deletes it', 'They are aliases with identical behaviour'],
             correctIndex: 1, points: 1,
             explanation: 'EN: Tested: after "fixup c3" and "squash c4" the combined commit kept c2 and c4 in its message, and c3’s message was gone.|||VI: Đã thử: sau "fixup c3" và "squash c4", commit gộp giữ lời nhắn c2 và c4, còn lời nhắn của c3 biến mất.',
           },
           /* FE 13 */
           {
-            question: 'You want a small correction to be melded into commit 4a0bc97 automatically at the next rebase. Which pair of commands?|||You want a small correction to be melded into commit 4a0bc97 automatically at the next rebase. Which pair of commands?',
-            options: ['git commit --fixup 4a0bc97, then git rebase -i --autosquash main', 'git commit --amend 4a0bc97, then git push', 'git cherry-pick 4a0bc97, then git rebase --continue', 'git revert 4a0bc97, then git rebase -i main'],
+            question: 'You want to fold a correction into 4a0bc97, a commit on your branch after main. Which commands set up the fix and place it automatically during interactive rebase?|||Bạn muốn gộp phần sửa vào 4a0bc97, một commit trên nhánh của bạn sau main. Cặp lệnh nào tạo phần sửa rồi tự đặt đúng vị trí khi rebase tương tác?',
+            options: ['git commit --fixup 4a0bc97, then git rebase -i --autosquash main', 'git commit --amend 4a0bc97, then git rebase -i main', 'git cherry-pick 4a0bc97, then git rebase -i --autosquash main', 'git revert 4a0bc97, then git rebase -i main'],
             correctIndex: 0, points: 1,
             explanation: 'EN: --fixup creates a "fixup! <subject>" commit; --autosquash moves it under its target and marks it fixup. --amend only ever changes the LAST commit.|||VI: --fixup tạo một commit "fixup! <tiêu đề>"; --autosquash dời nó xuống dưới commit đích và đánh dấu fixup. --amend chỉ sửa được commit CUỐI.',
           },
@@ -1049,36 +1049,36 @@ ${slide('git-08', 17, 'Bảng tra nhanh Chương 8')}
           },
           /* FE 15 */
           {
-            question: 'On an unpushed branch you run git reset --soft HEAD~3, then git commit -m "feat: search". What is the result?|||On an unpushed branch you run git reset --soft HEAD~3, then git commit -m "feat: search". What is the result?',
-            options: ['The three commits and their changes are deleted', 'The last three commits are replaced by one commit containing all their changes', 'A fourth commit is added and the three remain', 'Only the message of HEAD~3 changes'],
+            question: 'On an unpushed branch you run git reset --soft HEAD~3, then git commit -m "feat: search". What is the result?|||Trên nhánh chưa push, bạn chạy git reset --soft HEAD~3 rồi git commit -m "feat: search". Kết quả là gì?',
+            options: ['The three commits and their changes are deleted', 'One commit now holds all three changes', 'A fourth commit is added and the three remain', 'Only the message of HEAD~3 changes'],
             correctIndex: 1, points: 1,
             explanation: 'EN: --soft moves the branch back but keeps index and files, so all three commits’ changes are staged (tested: three "A" files) and one commit captures them — a squash without rebase.|||VI: --soft dời nhánh lùi nhưng giữ index và file, nên thay đổi của cả ba commit đều đang staging (đã thử: ba file "A") và một commit gom tất cả — squash mà không cần rebase.',
           },
           /* FE 16 */
           {
-            question: 'You use reword on the 2nd of 5 commits in git rebase -i. Which commit hashes change?|||You use reword on the 2nd of 5 commits in git rebase -i. Which commit hashes change?',
-            options: ['Only the reworded commit', 'None, because messages are not hashed', 'All five commits', 'The reworded commit and every commit after it'],
+            question: 'You reword the second of five linear commits in git rebase -i without changing the base. Which commit hashes change?|||You reword the second of five linear commits in git rebase -i without changing the base. Which commit hashes change?',
+            options: ['Only the reworded commit', 'None, because messages are not hashed', 'All five commits', 'Commits 2 through 5'],
             correctIndex: 3, points: 1,
             explanation: 'EN: The message is hashed, and each later commit stores its parent’s hash, so the change ripples forward. The first commit keeps its hash (tested: 71495ce stayed, the other four changed).|||VI: Lời nhắn được băm, và mỗi commit sau lưu mã băm của cha, nên thay đổi lan về phía sau. Commit đầu giữ nguyên mã băm (đã thử: 71495ce giữ nguyên, bốn commit kia đổi).',
           },
           /* FE 17 */
           {
             question: 'Why does git push --force-with-lease protect a teammate’s work better than --force?|||Why does git push --force-with-lease protect a teammate’s work better than --force?',
-            options: ['It refuses if the remote branch is not where your remote-tracking ref says it was', 'It merges the remote changes before overwriting them', 'It only works on protected branches', 'It asks the teammate to confirm before overwriting'],
+            options: ['It checks the remote tip against an expected hash', 'It merges the remote changes before overwriting them', 'It only works on protected branches', 'It asks the teammate to confirm before overwriting'],
             correctIndex: 0, points: 1,
             explanation: 'EN: The lease is "origin/x must still be at the commit I last fetched". If someone pushed since, the push is rejected (stale info) instead of silently deleting their commit.|||VI: Điều kiện thuê là "origin/x vẫn phải ở đúng commit tôi fetch lần cuối". Nếu có người push sau đó, lần push bị từ chối (stale info) thay vì lặng lẽ xoá commit của họ.',
           },
           /* FE 18 */
           {
             question: 'git filter-repo prints "Refusing to destructively overwrite repo history since this does not look like a fresh clone". What is the best action?|||git filter-repo prints "Refusing to destructively overwrite repo history since this does not look like a fresh clone". What is the best action?',
-            options: ['Rerun it with --force in your daily working clone', 'Delete the .git/logs folder and rerun', 'Make a fresh clone (e.g. git clone --no-local) and run it there', 'Run git gc first, then rerun'],
+            options: ['Rerun it with --force in your daily working clone', 'Delete the .git/logs folder and rerun', 'Run it in a fresh clone of the repository', 'Run git gc first, then rerun'],
             correctIndex: 2, points: 1,
             explanation: 'EN: The check is a safety net: a fresh clone means a mistake costs nothing. Forcing it in your working clone, or deleting the reflog to fool it, removes exactly that safety net.|||VI: Phép kiểm này là lưới an toàn: trên bản clone mới thì làm sai cũng không mất gì. Ép --force trong bản đang làm việc, hay xoá reflog để lừa nó, là gỡ chính lưới an toàn đó.',
           },
           /* FE 19 */
           {
-            question: 'After git filter-repo finishes, git remote -v prints nothing. Why?|||After git filter-repo finishes, git remote -v prints nothing. Why?',
-            options: ['filter-repo failed and rolled back the remotes', 'filter-repo removes origin on purpose so rewritten history is not pushed by accident', 'Remotes are stored in the objects that were rewritten', 'The clone was shallow, so it has no remotes'],
+            question: 'After git filter-repo finishes on a clone with only origin configured, git remote -v prints nothing. Why?|||Sau khi git filter-repo chạy xong trên bản clone chỉ có origin, git remote -v không in gì. Vì sao?',
+            options: ['filter-repo failed and rolled back the remotes', 'It removes origin to prevent accidental pushes', 'Remotes are stored in the objects that were rewritten', 'The clone was shallow, so it has no remotes'],
             correctIndex: 1, points: 1,
             explanation: 'EN: Its own output says "NOTICE: Removing origin remote". You add the remote back deliberately when you are ready to force-push the cleaned history.|||VI: Chính output của nó ghi "NOTICE: Removing origin remote". Bạn thêm lại remote một cách có chủ đích khi đã sẵn sàng force-push lịch sử đã dọn.',
           },

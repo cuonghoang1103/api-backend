@@ -1406,7 +1406,7 @@ comm -12 old.sorted new.sorted      <span class="tok-comment"># dịch vụ gi�
               'Run sudo userdel -f demo immediately so no sessions stay open|||Chạy ngay sudo userdel -f demo để không còn phiên nào mở',
               'Run sudo userdel demo without -r so /home/demo stays forever as a backup|||Chạy sudo userdel demo không có -r để giữ /home/demo mãi làm bản sao lưu',
               'Delete /home/demo manually with rm -rf first, then edit /etc/passwd by hand|||Xoá tay /home/demo bằng rm -rf trước rồi tự sửa /etc/passwd',
-              'Disable access, check jobs, back up files, remove the account and audit its UID.|||Chặn truy cập, kiểm tra job, sao lưu file, xoá tài khoản rồi rà file theo UID.',
+              'Disable access, check jobs, back up files, remove the account and audit its UID|||Chặn truy cập, kiểm tra job, sao lưu file, xoá tài khoản rồi rà file theo UID',
             ],
             correctIndex: 3,
             points: 1,
@@ -1416,8 +1416,8 @@ comm -12 old.sorted new.sorted      <span class="tok-comment"># dịch vụ gi�
             question: 'Inside a Docker container capped at --cpus=1, lscpu reports x86_64, 12 online CPUs, 2 threads per core, 6 cores per socket and 1 socket. Which statement is true?|||Trong container Docker giới hạn bằng --cpus=1, lscpu báo x86_64, 12 CPU đang hoạt động, 2 luồng mỗi lõi, 6 lõi mỗi socket và 1 socket. Nhận định nào đúng?',
             options: [
               'The container has 12 physical cores available, so PM2 should spawn 12 Node.js workers|||Container có sẵn 12 nhân vật lý nên PM2 cần mở 12 worker Node.js',
-              'The host has 6 cores and 12 threads. The container has a 1-CPU quota.|||Máy chủ có 6 lõi, 12 luồng. Container có hạn mức 1 CPU.',
-              'The quota pins the container to one physical core, so it sees only one thread.|||Hạn mức gắn container vào một lõi vật lý nên nó chỉ thấy một luồng.',
+              'The host has 6 cores and 12 threads. The container has a 1-CPU quota|||Máy chủ có 6 lõi, 12 luồng. Container có hạn mức 1 CPU',
+              'The quota pins the container to one physical core, so it sees only one thread|||Hạn mức gắn container vào một lõi vật lý nên nó chỉ thấy một luồng',
               'CPU(s): 12 means 12 sockets with 1 core each|||CPU(s): 12 nghĩa là có 12 socket, mỗi socket 1 nhân',
             ],
             correctIndex: 1,
@@ -1441,7 +1441,7 @@ comm -12 old.sorted new.sorted      <span class="tok-comment"># dịch vụ gi�
             options: [
               'The archive is saved as app.tar.gz, same as -O|||File nén được lưu thành app.tar.gz, giống hệt cờ -O',
               'wget refuses to run because -o is not a valid flag|||wget từ chối chạy vì -o không phải cờ hợp lệ',
-              'The log goes to app.tar.gz and the archive to release.tar.gz.|||Log vào app.tar.gz, còn file nén vào release.tar.gz.',
+              'The log goes to app.tar.gz and the archive to release.tar.gz|||Log vào app.tar.gz, còn file nén vào release.tar.gz',
               'wget only checks headers without saving anything (spider mode)|||wget chỉ kiểm tra header mà không lưu gì (chế độ spider)',
             ],
             correctIndex: 2,
@@ -1453,7 +1453,7 @@ comm -12 old.sorted new.sorted      <span class="tok-comment"># dịch vụ gi�
             options: [
               'The scan failed because -sT needs root. Use sudo to see the ports.|||Lệnh quét thất bại vì -sT cần quyền root. Dùng sudo để xem cổng.',
               '--open hides all three closed ports. Test only hosts you have permission to scan.|||--open ẩn cả ba cổng đóng. Bạn chỉ thử trên máy mình có quyền quét.',
-              '127.0.0.1 is unreachable from inside a container, so 0 hosts were scanned|||Không thể chạm tới 127.0.0.1 trong container nên có 0 host được quét',
+              '127.0.0.1 is unreachable from inside a container, so 0 hosts were scanned.|||Không thể chạm tới 127.0.0.1 trong container nên có 0 host được quét.',
               'The scan found open ports, but -sV is required to display them.|||Lệnh quét tìm thấy cổng mở nhưng cần -sV mới hiện được.',
             ],
             correctIndex: 1,
@@ -1475,7 +1475,7 @@ comm -12 old.sorted new.sorted      <span class="tok-comment"># dịch vụ gi�
           {
             question: 'You want to check the 5-column time format of a crontab file (not the flags of the crontab command), and you also see a man SYNOPSIS: tar [OPTION]... [FILE].... Which statement is right?|||Bạn muốn tra cứu định dạng 5 cột thời gian trong file crontab (không phải cờ của lệnh crontab), và bạn thấy dòng SYNOPSIS: tar [OPTION]... [FILE].... Phát biểu nào đúng?',
             options: [
-              'man 5 crontab. Brackets mean optional, dots mean repeatable.|||man 5 crontab. Ngoặc vuông chỉ phần tuỳ chọn, dấu ba chấm cho phép lặp.',
+              'man 5 crontab. Brackets mean optional, dots mean repeatable|||man 5 crontab. Ngoặc vuông chỉ phần tuỳ chọn, dấu ba chấm cho phép lặp',
               'Run man 1 crontab for the file format; [...] means mandatory arguments|||Chạy man 1 crontab để xem định dạng file; [...] nghĩa là tham số bắt buộc',
               'Run man 8 crontab for the file format; ... means the rest of the flags are hidden|||Chạy man 8 crontab để xem định dạng file; ... nghĩa là các cờ còn lại bị ẩn đi',
               'Run help crontab because crontab is a bash builtin|||Chạy help crontab vì crontab là lệnh dựng sẵn của bash',

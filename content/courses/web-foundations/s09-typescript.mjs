@@ -107,10 +107,10 @@ ${phanFE(9)}
         timeLimitSeconds: 1320,
         questions: [
           {
-            question: 'What does TypeScript add on top of JavaScript?|||TypeScript thêm gì lên trên JavaScript?',
+            question: 'What does TypeScript add to JavaScript?|||TypeScript bổ sung gì cho JavaScript?',
             options: [
-              'Optional type annotations, checked at compile time|||Type annotation tuỳ chọn, được kiểm lúc biên dịch',
-              'A completely different runtime, unrelated to JavaScript|||Một runtime hoàn toàn khác, không liên quan JavaScript',
+              'Static type checks before execution|||Kiểm tra kiểu tĩnh trước khi chạy',
+              'A runtime that replaces JavaScript|||Môi trường chạy thay JavaScript',
               'Faster execution speed at runtime|||Tốc độ thực thi nhanh hơn lúc chạy',
               'A replacement for HTML and CSS|||Một thứ thay thế HTML và CSS',
             ],
@@ -118,10 +118,10 @@ ${phanFE(9)}
             points: 1,
           },
           {
-            question: 'What must happen before TypeScript code can run in a browser or Node.js?|||Điều gì phải xảy ra trước khi code TypeScript chạy được trên trình duyệt hay Node.js?',
+            question: 'A browser loads a script with TypeScript type annotations. What needs to happen first?|||Trình duyệt cần chạy script có chú thích kiểu TypeScript. Bạn cần làm gì trước?',
             options: [
               'It must be compiled to plain JavaScript|||Nó phải được biên dịch thành JavaScript thuần',
-              'Nothing — .ts files run directly everywhere|||Không gì cả — file .ts chạy trực tiếp mọi nơi',
+              'Serve the .ts file as a browser module|||Phục vụ file .ts dưới dạng module của trình duyệt',
               'It must be converted to Python first|||Nó phải được chuyển sang Python trước',
               'The browser installs a TypeScript plugin|||Trình duyệt cài một plugin TypeScript',
             ],
@@ -133,14 +133,14 @@ ${phanFE(9)}
             options: [
               'let scores: number[] = [1, 2, 3];|||let scores: number[] = [1, 2, 3];',
               'let scores: number = [1, 2, 3];|||let scores: number = [1, 2, 3];',
-              'let scores: array<number> only;|||let scores: array<number> only;',
+              'let scores: array<number> = [1, 2, 3];|||let scores: array<number> = [1, 2, 3];',
               'let scores: []number = [1, 2, 3];|||let scores: []number = [1, 2, 3];',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'What does the union type string | number mean?|||Union type string | number nghĩa là gì?',
+            question: 'What does the union type string | number mean?|||Kiểu union string | number có nghĩa là gì?',
             options: [
               'The value can be either a string or a number|||Giá trị có thể là string hoặc là number',
               'The value must be both a string and a number at once|||Giá trị phải vừa là string vừa là number cùng lúc',
@@ -153,7 +153,7 @@ ${phanFE(9)}
           {
             question: 'Why should the any type generally be avoided?|||Vì sao nên tránh dùng kiểu any nói chung?',
             options: [
-              'It disables type checking for that value, losing autocomplete and early bug-catching|||Nó tắt kiểm kiểu cho giá trị đó, mất autocomplete và mất khả năng bắt lỗi sớm',
+              'It bypasses type checks for that value|||Nó bỏ qua kiểm tra kiểu của giá trị đó',
               'It makes the compiler run out of memory|||Nó khiến trình biên dịch hết bộ nhớ',
               'It is not valid TypeScript syntax|||Đây không phải cú pháp TypeScript hợp lệ',
               'It only works with numbers|||Nó chỉ hoạt động với number',
@@ -164,10 +164,10 @@ ${phanFE(9)}
           {
             question: 'In an interface, what does a question mark after a property name (email?: string) mean?|||Trong một interface, dấu hỏi sau tên thuộc tính (email?: string) nghĩa là gì?',
             options: [
-              'The property is optional — it may be missing|||Thuộc tính đó là tuỳ chọn — có thể vắng mặt',
-              'The property is required and must never be empty|||Thuộc tính đó bắt buộc và không bao giờ được rỗng',
-              'The property is a boolean|||Thuộc tính đó là một boolean',
-              'The property must contain a question mark character|||Thuộc tính đó phải chứa ký tự dấu hỏi',
+              'The property is optional and may be missing|||Thuộc tính là tuỳ chọn và có thể vắng mặt',
+              'The property must be a nonempty string|||Thuộc tính phải là chuỗi không rỗng',
+              'The property may hold only boolean values|||Thuộc tính chỉ có thể nhận giá trị boolean',
+              'The property name includes a literal question mark|||Tên thuộc tính chứa dấu hỏi',
             ],
             correctIndex: 0,
             points: 1,
@@ -175,7 +175,7 @@ ${phanFE(9)}
           {
             question: 'Why is an interface useful for describing API JSON responses (from Chapter 6)?|||Vì sao interface hữu ích để mô tả phản hồi JSON của API (từ Chương 6)?',
             options: [
-              'It writes the expected shape once and TypeScript checks every place that uses it, catching typos like user.naem|||Nó viết hình dạng mong đợi một lần và TypeScript kiểm mọi nơi dùng nó, bắt được lỗi gõ như user.naem',
+              'It checks code against the expected shape|||Nó kiểm tra mã theo cấu trúc dự kiến',
               'It automatically sends the HTTP request for you|||Nó tự động gửi yêu cầu HTTP giúp bạn',
               'It converts JSON into HTML|||Nó chuyển JSON thành HTML',
               'It replaces the need for a database entirely|||Nó thay thế hoàn toàn nhu cầu có cơ sở dữ liệu',
@@ -197,8 +197,8 @@ ${phanFE(9)}
           {
             question: 'In function first<T>(items: T[]): T { return items[0]; }, what is T?|||Trong function first<T>(items: T[]): T { return items[0]; }, T là gì?',
             options: [
-              'A generic placeholder for whichever type the function is used with|||Một chỗ trống generic cho bất kể kiểu nào hàm được dùng cùng',
-              'A fixed type that always means number|||Một kiểu cố định luôn có nghĩa là number',
+              'A generic type parameter inferred from the array element type|||Tham số kiểu generic suy ra từ kiểu phần tử của mảng',
+              'A fixed type that means number|||Kiểu cố định tương ứng với number',
               'A built-in TypeScript keyword with no other meaning|||Một từ khoá dựng sẵn của TypeScript không có ý nghĩa khác',
               'A runtime variable that changes while the program runs|||Một biến lúc chạy thay đổi trong khi chương trình chạy',
             ],
@@ -208,8 +208,8 @@ ${phanFE(9)}
           {
             question: 'What does running npx tsc --noEmit do?|||Chạy npx tsc --noEmit làm gì?',
             options: [
-              'Checks types and reports errors, without writing any compiled files|||Kiểm kiểu và báo lỗi, không ghi file biên dịch nào',
-              'Deletes all .ts files in the project|||Xoá mọi file .ts trong dự án',
+              'Checks types without emitting files|||Kiểm tra kiểu mà không sinh file',
+              'Deletes the compiled output folder|||Xoá thư mục chứa bản biên dịch',
               'Starts the development server|||Khởi động server phát triển',
               'Deploys the project to production|||Deploy dự án lên production',
             ],

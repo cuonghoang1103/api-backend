@@ -947,7 +947,7 @@ ${slide('git-07', 17, 'Bảng tra nhanh Chương 7')}
             question: 'Your SWP391 team (5 people) builds one web app with one live deployment, and you can deploy whenever main is green. Which branching strategy fits best?|||Nhóm SWP391 của bạn (5 người) làm một web app, chỉ có một bản đang chạy, và deploy được bất cứ lúc nào main xanh. Chiến lược nhánh nào hợp nhất?',
             options: [
               'git-flow with develop, release/* and hotfix/*, because it is the most complete model|||git-flow với develop, release/* và hotfix/*, vì đó là mô hình đầy đủ nhất',
-              'GitHub flow: a protected main, one short branch per task, every change through a pull request|||GitHub flow: main được bảo vệ, mỗi việc một nhánh ngắn, mọi thay đổi đi qua pull request',
+              'Use GitHub flow with a short branch for each task and a PR into protected main|||Dùng GitHub flow, mỗi việc có nhánh ngắn và PR vào main được bảo vệ',
               'One personal long-lived branch per member, all merged into main at the end of each sprint|||Mỗi thành viên một nhánh riêng sống lâu, cuối mỗi sprint mới merge hết vào main',
               'Everyone commits directly to main without branches, since the team is small|||Mọi người commit thẳng vào main không cần nhánh, vì nhóm nhỏ',
             ],
@@ -957,7 +957,7 @@ ${slide('git-07', 17, 'Bảng tra nhanh Chương 7')}
           {
             question: 'Your team works trunk-based. A new checkout page will take about three weeks. What should you do?|||Nhóm bạn làm trunk-based. Trang thanh toán mới cần khoảng ba tuần. Bạn nên làm gì?',
             options: [
-              'Merge small pieces into main every day, hidden behind a feature flag that stays off until the page is ready|||Merge từng phần nhỏ vào main mỗi ngày, giấu sau một cờ tính năng để tắt cho tới khi trang xong',
+              'Merge small pieces into main daily behind a feature flag that stays off|||Merge từng phần nhỏ vào main mỗi ngày, giữ feature flag ở trạng thái tắt',
               'Keep a feature branch for three weeks and merge it once when everything works|||Giữ một nhánh tính năng suốt ba tuần và merge một lần khi mọi thứ chạy',
               'Create a develop branch just for this feature and merge develop into main at the end|||Tạo nhánh develop riêng cho tính năng này rồi cuối cùng merge develop vào main',
               'Work on main locally for three weeks and push only when finished|||Làm trên main ở máy mình suốt ba tuần và chỉ push khi xong',
@@ -968,8 +968,8 @@ ${slide('git-07', 17, 'Bảng tra nhanh Chương 7')}
           {
             question: 'In a git-flow project, a hotfix for v1.1.0 was merged into main and tagged v1.1.1, but nobody merged it into develop. What happens when v1.2.0 is cut from develop?|||Trong một dự án git-flow, hotfix cho v1.1.0 đã merge vào main và gắn tag v1.1.1, nhưng không ai merge nó vào develop. Chuyện gì xảy ra khi v1.2.0 được cắt từ develop?',
             options: [
-              'Git refuses to create the release branch until the hotfix is merged|||Git từ chối tạo nhánh phát hành cho tới khi hotfix được merge',
-              'Nothing — tags are shared across branches, so v1.2.0 inherits the fix|||Không sao cả — tag dùng chung cho mọi nhánh, nên v1.2.0 thừa hưởng bản vá',
+              'Git blocks the release until develop includes the hotfix|||Git chặn phát hành cho tới khi develop có bản vá',
+              'The tag carries the hotfix to develop automatically|||Tag tự đưa bản vá sang develop',
               'v1.2.0 ships without the fix and the bug returns in production|||v1.2.0 lên production mà thiếu bản vá, và con lỗi quay lại',
               'The fix is applied twice and causes a conflict in production|||Bản vá bị áp hai lần và gây xung đột trên production',
             ],
@@ -980,9 +980,9 @@ ${slide('git-07', 17, 'Bảng tra nhanh Chương 7')}
             question: 'You ran "git tag sang-thu-2" on HEAD, but "git describe" still prints v1.5.0-2-g705090e. Why?|||Bạn chạy "git tag sang-thu-2" tại HEAD, nhưng "git describe" vẫn in v1.5.0-2-g705090e. Vì sao?',
             options: [
               'The new tag has not been pushed yet, and describe only reads remote tags|||Tag mới chưa được push, và describe chỉ đọc tag trên remote',
-              'describe always picks the tag with the highest version number|||describe luôn chọn tag có số phiên bản cao nhất',
+              'describe chooses the highest version number|||describe chọn số phiên bản cao nhất',
               'Tag names must start with "v" to be recognised|||Tên tag phải bắt đầu bằng "v" thì mới được nhận ra',
-              'sang-thu-2 is a lightweight tag, and describe uses only annotated tags unless you pass --tags|||sang-thu-2 là tag nhẹ, mà describe chỉ dùng tag có chú thích trừ khi bạn thêm --tags',
+              'The tag is lightweight. Use git describe --tags|||Tag là loại lightweight. Dùng git describe --tags',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: Without -a, git tag creates a lightweight tag (git cat-file -t prints "commit"), and git describe considers only annotated tags by default; git describe --tags prints sang-thu-2. describe works entirely on local refs, and it picks the nearest tag, not the highest number. Tag names need no "v" prefix.|||VI: Không có -a thì git tag tạo tag nhẹ (git cat-file -t in "commit"), mà git describe mặc định chỉ xét tag có chú thích; git describe --tags sẽ in sang-thu-2. describe làm việc hoàn toàn trên ref cục bộ, và nó chọn tag GẦN nhất chứ không phải số cao nhất. Tên tag không bắt buộc có chữ "v".',
@@ -992,7 +992,7 @@ ${slide('git-07', 17, 'Bảng tra nhanh Chương 7')}
             options: [
               '2.4.3, one patch per fix|||2.4.3, mỗi bản vá tăng một patch',
               '3.0.0, because a new endpoint changes the API|||3.0.0, vì endpoint mới làm đổi API',
-              '2.5.0, because the highest change is a new feature|||2.5.0, vì thay đổi lớn nhất là một chức năng mới',
+              '2.5.0, one minor bump for the feature|||2.5.0, tăng minor vì có tính năng mới',
               '2.5.2, one minor plus two patches|||2.5.2, một minor cộng hai patch',
             ],
             correctIndex: 2, points: 1,
@@ -1001,7 +1001,7 @@ ${slide('git-07', 17, 'Bảng tra nhanh Chương 7')}
           {
             question: 'Your release script uses "git tag --sort=-version:refname | head -1" and returns v2.0.0-rc.1 even though v2.0.0 exists. What fixes it?|||Script phát hành của bạn dùng "git tag --sort=-version:refname | head -1" và trả về v2.0.0-rc.1 dù đã có v2.0.0. Sửa thế nào?',
             options: [
-              'Set versionsort.suffix to "-" so versions with a -suffix sort before the final release|||Đặt versionsort.suffix là "-" để bản có hậu tố -... xếp trước bản chính thức',
+              'Set versionsort.suffix to "-" for prereleases|||Đặt versionsort.suffix thành "-"',
               'Drop --sort and use plain alphabetical order|||Bỏ --sort, dùng thứ tự bảng chữ cái thuần',
               'Recreate v2.0.0 as a lightweight tag|||Tạo lại v2.0.0 thành tag nhẹ',
               'Use --sort=version:refname without the minus sign|||Dùng --sort=version:refname bỏ dấu trừ',
@@ -1015,7 +1015,7 @@ ${slide('git-07', 17, 'Bảng tra nhanh Chương 7')}
               'Annotated tags cannot trigger workflows; only lightweight ones can|||Tag có chú thích không kích hoạt được workflow; chỉ tag nhẹ mới được',
               'The pattern v* does not match v1.5.0|||Mẫu v* không khớp v1.5.0',
               'GitHub needs a few hours to notice new tags|||GitHub cần vài giờ mới nhận ra tag mới',
-              'Plain git push does not send tags; the tag never left your machine|||git push trần không gửi tag; cái tag chưa bao giờ rời máy bạn',
+              'The tag stayed local after git push|||Tag vẫn ở máy bạn sau git push',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: git push pushes branches, not tags. On slide 12 of this chapter (real output), git ls-remote --tags origin stayed empty after git push and only listed v1.5.0 after git push --follow-tags (or git push origin v1.5.0). Annotated tags are exactly what --follow-tags sends, v* does match v1.5.0, and there is no hours-long delay.|||VI: git push đẩy nhánh, không đẩy tag. Trên slide 12 của chương (output thật), git ls-remote --tags origin vẫn trống sau git push và chỉ có v1.5.0 sau git push --follow-tags (hoặc git push origin v1.5.0). Tag có chú thích chính là loại mà --follow-tags gửi đi, v* có khớp v1.5.0, và không có độ trễ vài giờ nào cả.',
@@ -1034,7 +1034,7 @@ ${slide('git-07', 17, 'Bảng tra nhanh Chương 7')}
           {
             question: 'Production runs v1.5.0. Since then main has two merged but unreleased profile features. Payments are failing right now. Where do you start the hotfix branch?|||Production đang chạy v1.5.0. Từ đó tới giờ main có thêm hai tính năng profile đã merge nhưng chưa phát hành. Thanh toán đang lỗi ngay lúc này. Bạn rẽ nhánh hotfix từ đâu?',
             options: [
-              'From the tag that is live: git switch -c hotfix/payment-timeout v1.5.0|||Từ tag đang chạy: git switch -c hotfix/payment-timeout v1.5.0',
+              'From the live tag v1.5.0, before the new merges|||Từ tag v1.5.0 đang chạy, trước các lần merge mới',
               'From main, because it has the newest code|||Từ main, vì nó có mã mới nhất',
               'From the last feature branch, because it is already tested|||Từ nhánh tính năng gần nhất, vì nó đã được test',
               'From develop, and merge develop into production|||Từ develop, rồi merge develop lên production',
@@ -1047,7 +1047,7 @@ ${slide('git-07', 17, 'Bảng tra nhanh Chương 7')}
             options: [
               'main now points at a3cd15c itself, so both branches share the commit|||main giờ trỏ thẳng vào a3cd15c, hai nhánh dùng chung commit đó',
               'A merge commit with two parents, main and the hotfix branch|||Một commit merge có hai cha, main và nhánh hotfix',
-              'A new commit with the same change but a new hash, whose message ends with "(cherry picked from commit a3cd15c…)"|||Một commit mới cùng thay đổi nhưng mã băm mới, lời nhắn có thêm dòng "(cherry picked from commit a3cd15c…)"',
+              'A new commit with a reference to a3cd15c in the message|||Commit mới có tham chiếu tới a3cd15c trong lời nhắn',
               'The hotfix branch is deleted after its commit is copied|||Nhánh hotfix bị xoá sau khi commit được chép sang',
             ],
             correctIndex: 2, points: 1,
@@ -1076,15 +1076,15 @@ ${slide('git-07', 17, 'Bảng tra nhanh Chương 7')}
           },
           /* FE 14 */
           {
-            question: 'You created light1 with "git tag light1" and v1.0.0 with "git tag -a". Then you run git push --follow-tags origin main. Which tags reach the remote?|||You created light1 with "git tag light1" and v1.0.0 with "git tag -a". Then you run git push --follow-tags origin main. Which tags reach the remote?',
+            question: 'You created lightweight tag light1 and annotated tag v1.0.0 on the tip of main. Neither exists on origin. Which tags does git push --follow-tags origin main publish?|||You created lightweight tag light1 and annotated tag v1.0.0 on the tip of main. Neither exists on origin. Which tags does git push --follow-tags origin main publish?',
             options: ['Both tags', 'Only v1.0.0', 'Only light1', 'Neither; tags need git push --tags'],
             correctIndex: 1, points: 1,
             explanation: 'EN: --follow-tags pushes annotated tags that point to pushed commits, never lightweight ones (tested: only v1.0.0 appeared in git ls-remote --tags).|||VI: --follow-tags đẩy các tag có chú thích trỏ tới commit được push, không bao giờ đẩy tag nhẹ (đã thử: chỉ v1.0.0 hiện trong git ls-remote --tags).',
           },
           /* FE 15 */
           {
-            question: 'Which command deletes the tag v1.0.0 from the remote origin?|||Which command deletes the tag v1.0.0 from the remote origin?',
-            options: ['git push origin --delete v1.0.0', 'git tag -d v1.0.0', 'git push --prune origin', 'git fetch --prune origin'],
+            question: 'The remote origin has a tag v1.0.0 and no branch by that name. Which command deletes the remote tag?|||Remote origin có tag v1.0.0 và không có nhánh trùng tên. Lệnh nào xoá tag trên remote?',
+            options: ['git push origin --delete v1.0.0', 'git tag -d v1.0.0', 'git push origin --delete refs/heads/v1.0.0', 'git fetch --prune origin'],
             correctIndex: 0, points: 1,
             explanation: 'EN: git push origin --delete v1.0.0 removes the remote ref (tested: "- [deleted] v1.0.0"). git tag -d only deletes your local tag; the prune options clean up local refs.|||VI: git push origin --delete v1.0.0 xoá ref ở remote (đã thử: "- [deleted] v1.0.0"). git tag -d chỉ xoá tag ở máy bạn; các tuỳ chọn prune dọn ref cục bộ.',
           },
@@ -1105,7 +1105,7 @@ ${slide('git-07', 17, 'Bảng tra nhanh Chương 7')}
           /* FE 18 */
           {
             question: 'Which statement describes GitHub flow?|||Which statement describes GitHub flow?',
-            options: ['Two long-lived branches, main and develop, plus release branches', 'Everyone commits directly to main without pull requests', 'A new long-lived branch is created for every release', 'One long-lived branch, main; short-lived branches merged through pull requests'],
+            options: ['Two long-lived branches, main and develop, plus release branches', 'Everyone commits directly to main without pull requests', 'A new long-lived branch is created for every release', 'Short branches merge into main through reviewed pull requests'],
             correctIndex: 3, points: 1,
             explanation: 'EN: GitHub flow has one long-lived branch and short-lived topic branches that go through PRs. Two long-lived branches plus release branches is git-flow.|||VI: GitHub flow có một nhánh sống lâu và các nhánh chủ đề ngắn hạn đi qua PR. Hai nhánh sống lâu cộng nhánh release là git-flow.',
           },
@@ -1119,7 +1119,7 @@ ${slide('git-07', 17, 'Bảng tra nhanh Chương 7')}
           /* FE 20 */
           {
             question: 'What is true about an annotated tag compared with a lightweight tag?|||What is true about an annotated tag compared with a lightweight tag?',
-            options: ['It is a separate object that stores the tagger, date and message', 'It can only be created on the latest commit', 'It is pushed automatically by a plain git push', 'It cannot be deleted once it is created'],
+            options: ['It stores a tagger, date and message in a tag object', 'It can only be created on the latest commit', 'It is pushed automatically by a plain git push', 'It cannot be deleted once it is created'],
             correctIndex: 0, points: 1,
             explanation: 'EN: An annotated tag is a tag object (git cat-file -t prints "tag") with tagger, date and message; a lightweight tag is just a ref to a commit. Neither is pushed by a plain git push.|||VI: Tag có chú thích là một đối tượng tag (git cat-file -t in "tag") có người gắn, ngày và lời nhắn; tag nhẹ chỉ là một ref trỏ tới commit. Cả hai đều không được đẩy bởi git push trần.',
           },

@@ -178,7 +178,7 @@ export default {
           "The tests still pass on your Mac|||Phép thử vẫn đạt trên Mac của bạn",
           "The file name looks right in Finder|||Tên tệp trông đúng trong Finder",
           "npm install finishes without a single warning on your machine|||npm install chạy xong không một cảnh báo trên máy bạn",
-          "The same tests pass on Ubuntu after the fix.|||Các test đó chạy đạt trên Ubuntu sau khi sửa."
+          "The same tests pass on Ubuntu after the fix|||Các test đó chạy đạt trên Ubuntu sau khi sửa"
         ],
         "correctIndex": 3,
         "explanation": "EN: The Mac passed before the fix as well. Only the system that failed can confirm the repair.|||VI: Trước khi sửa Mac cũng đạt. Chỉ hệ đã hỏng mới xác nhận được là đã sửa.",

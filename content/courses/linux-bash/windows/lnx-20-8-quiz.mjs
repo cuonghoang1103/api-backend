@@ -92,7 +92,7 @@ export default {
         "question": "In PowerShell you type bash hoping to open Git Bash. Inside, uname -s prints Linux, not MINGW64_NT…. What happened?|||Trong PowerShell bạn gõ bash để mở Git Bash. Vào trong, uname -s in Linux chứ không phải MINGW64_NT…. Chuyện gì đã xảy ra?",
         "options": [
           "Git Bash is broken and must be repaired|||Git Bash bị hỏng và cần sửa lại",
-          "PowerShell found the bash launcher for WSL.|||PowerShell tìm thấy lệnh bash mở WSL.",
+          "PowerShell found the bash launcher for WSL|||PowerShell tìm thấy lệnh bash mở WSL",
           "PowerShell can start only programs written by Microsoft|||PowerShell chỉ mở được chương trình của Microsoft",
           "You must type bash.sh on Windows|||Trên Windows phải gõ bash.sh"
         ],
@@ -176,7 +176,7 @@ export default {
         "question": "Port 8080 is held by process 9120, called java. You did not start anything today. What next?|||Cổng 8080 do tiến trình 9120, tên java, đang giữ. Hôm nay bạn chưa mở gì. Làm gì tiếp?",
         "options": [
           "Stop-Process -Name java, since all Java programs are yours|||Stop-Process -Name java, vì mọi chương trình Java đều là của bạn",
-          "Restart Windows to release port 8080 before checking the process.|||Khởi động lại Windows để giải phóng cổng 8080 trước khi kiểm tra tiến trình.",
+          "Restart Windows to release port 8080 before checking the process|||Khởi động lại Windows để giải phóng cổng 8080 trước khi kiểm tra tiến trình",
           "Read its command line and start time, then decide|||Đọc dòng lệnh và giờ bật của nó, rồi mới quyết định",
           "Close the port in Windows Firewall|||Đóng cổng trong Windows Firewall"
         ],

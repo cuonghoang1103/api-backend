@@ -2916,7 +2916,7 @@ ${slide('lx-12', 30, 'Bảng tra nhanh Chương 12')}
           {
             question: 'systemctl status api shows status=203/EXEC. The unit uses an absolute path in ExecStart= and journalctl -u api shows no output from the app. What do you check first?|||systemctl status api hiện status=203/EXEC. Unit dùng đường dẫn tuyệt đối trong ExecStart= và journalctl -u api không có dòng nào từ ứng dụng. Bạn kiểm tra gì trước?',
             options: [
-              'Check the path and execute permission in ExecStart= with ls -l.|||Dùng ls -l kiểm tra đường dẫn và quyền chạy của file trong ExecStart=.',
+              'Check the path and execute permission in ExecStart= with ls -l|||Dùng ls -l kiểm tra đường dẫn và quyền chạy của file trong ExecStart=',
               'Raise the application log level and restart to get more detail|||Tăng mức log của ứng dụng rồi restart để có thêm chi tiết',
               'Run systemctl daemon-reload; 203 means the unit file is cached|||Chạy systemctl daemon-reload; 203 nghĩa là file unit đang bị đệm',
               'Check the database connection string in the .env file|||Kiểm chuỗi kết nối CSDL trong file .env',
@@ -2931,7 +2931,7 @@ ${slide('lx-12', 30, 'Bảng tra nhanh Chương 12')}
               'A firewall is dropping the HTTP packets but not the TCP handshake|||Tường lửa đang vứt gói HTTP nhưng để lọt cái bắt tay TCP',
               'DNS resolves 127.0.0.1 to the wrong machine|||DNS phân giải 127.0.0.1 ra nhầm máy',
               'Nothing is listening on 19122; nc is caching an old result|||Không có gì nghe ở 19122; nc đang dùng kết quả cũ',
-              'The TCP handshake succeeded, then the peer reset the connection.|||Bắt tay TCP thành công, sau đó phía bên kia reset kết nối.',
+              'The TCP handshake succeeded, then the peer reset the connection|||Bắt tay TCP thành công, sau đó phía bên kia reset kết nối',
             ],
             correctIndex: 3,
             points: 1,
@@ -2941,7 +2941,7 @@ ${slide('lx-12', 30, 'Bảng tra nhanh Chương 12')}
             question: 'On a sluggish 10-core server, vmstat 1 repeatedly shows r=1 b=3 … us=10 sy=6 id=67 wa=17. Which bottleneck do these figures suggest you investigate first?|||Trên máy chủ 10 lõi chạy chậm, vmstat 1 liên tục hiện r=1 b=3 … us=10 sy=6 id=67 wa=17. Các số này gợi ý bạn nên kiểm tra điểm nghẽn nào trước?',
             options: [
               'CPU saturation because the run queue is too long|||CPU quá tải vì hàng đợi chạy quá dài',
-              'I/O waits, with blocked tasks and idle CPU cores.|||Chờ I/O, nhiều tác vụ bị chặn dù CPU còn rảnh.',
+              'I/O waits, with blocked tasks and idle CPU cores|||Chờ I/O, nhiều tác vụ bị chặn dù CPU còn rảnh',
               'Memory pressure because the system is swapping heavily|||Thiếu RAM vì hệ thống dùng swap nhiều',
               'Network congestion because wa counts packet delays|||Nghẽn mạng vì wa đo độ trễ của gói tin',
             ],
@@ -2952,7 +2952,7 @@ ${slide('lx-12', 30, 'Bảng tra nhanh Chương 12')}
           {
             question: 'Inside a container, free -h reports 4.9Gi available, yet the container keeps dying with exit 137 and docker inspect shows OOMKilled true. How can both be true?|||Bên trong một container, free -h báo còn 4,9Gi available, vậy mà container cứ chết với mã 137 và docker inspect cho OOMKilled true. Làm sao cả hai cùng đúng được?',
             options: [
-              'free shows host RAM, while the container has its own memory limit.|||free hiện RAM của máy chủ, còn container có giới hạn bộ nhớ riêng.',
+              'free shows host RAM, while the container has its own memory limit|||free hiện RAM của máy chủ, còn container có giới hạn bộ nhớ riêng',
               'free is broken inside containers and should be reinstalled|||free bị hỏng trong container và cần cài lại',
               'Exit 137 means SIGTERM, so the container was stopped normally|||Mã 137 nghĩa là SIGTERM, nên container chỉ bị dừng bình thường',
               'The host has no swap, so available memory is not usable|||Máy chủ không có swap, nên bộ nhớ available không dùng được',
@@ -2989,7 +2989,7 @@ ${slide('lx-12', 30, 'Bảng tra nhanh Chương 12')}
             question: './deploy.sh fails with "cannot execute: required file not found" even though ls shows it, and file deploy.sh ends with "with CRLF line terminators". Which fix addresses the cause?|||./deploy.sh hỏng với "cannot execute: required file not found" dù ls vẫn thấy nó, và file deploy.sh kết thúc bằng "with CRLF line terminators". Cách sửa nào chạm đúng nguyên nhân?',
             options: [
               'chmod +x deploy.sh|||chmod +x deploy.sh',
-              'Remove CRs with sed -i \'s/\\r$//\' deploy.sh.|||Xoá CR bằng sed -i \'s/\\r$//\' deploy.sh.',
+              'Remove CRs with sed -i \'s/\\r$//\' deploy.sh|||Xoá CR bằng sed -i \'s/\\r$//\' deploy.sh',
               'Run it with sudo|||Chạy nó bằng sudo',
               'Reinstall bash, because /bin/bash is missing|||Cài lại bash, vì /bin/bash bị mất',
             ],
@@ -3002,7 +3002,7 @@ ${slide('lx-12', 30, 'Bảng tra nhanh Chương 12')}
             options: [
               'The symlink change failed and must be repeated|||Việc đổi symlink đã thất bại và phải làm lại',
               'The browser is caching the old JavaScript|||Trình duyệt đang đệm JavaScript cũ',
-              'The process still uses v1 as its working directory.|||Tiến trình vẫn dùng v1 làm thư mục làm việc.',
+              'The process still uses v1 as its working directory|||Tiến trình vẫn dùng v1 làm thư mục làm việc',
               'The kernel caches symlinks for an hour|||Nhân đệm symlink trong một tiếng',
             ],
             correctIndex: 2,
@@ -3012,7 +3012,7 @@ ${slide('lx-12', 30, 'Bảng tra nhanh Chương 12')}
           {
             question: 'Inside a container whose PID 1 is "node server.js", ps shows 40 lines "Z … [python3] <defunct>" with PPID 1, and kill -9 on them changes nothing. What is the right fix?|||Trong một container có PID 1 là "node server.js", ps cho thấy 40 dòng "Z … [python3] <defunct>" với PPID 1, và kill -9 lên chúng không đổi được gì. Cách sửa đúng là gì?',
             options: [
-              'Use --init so PID 1 reaps orphaned children.|||Dùng --init để PID 1 thu dọn tiến trình con mồ côi.',
+              'Use --init so PID 1 reaps orphaned children|||Dùng --init để PID 1 thu dọn tiến trình con mồ côi',
               'Run kill -9 again with sudo|||Chạy lại kill -9 bằng sudo',
               'Raise the container’s memory limit|||Nâng trần bộ nhớ của container',
               'Give the container more CPU so it can finish them|||Cho container thêm CPU để nó làm xong chúng',

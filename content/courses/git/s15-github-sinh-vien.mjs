@@ -1374,16 +1374,16 @@ ${slide('git-15', 17, 'Bảng tra nhanh Chương 15')}
           {
             question: 'You created the repository cuonghoang1103/cuonghoang1103 as private "until it looks good", with a README.md at the root full of text. Your profile page still shows no README. Why?|||Bạn tạo repo cuonghoang1103/cuonghoang1103 ở chế độ private "cho tới khi nó đẹp", có README.md ở gốc đầy chữ. Trang profile vẫn không hiện README nào. Vì sao?',
             options: [
-              'The README must be inside a .github folder to be picked up|||README phải nằm trong thư mục .github thì mới được nhận',
-              'Profile READMEs only appear after the first 10 commits to the repository|||Profile README chỉ hiện sau 10 commit đầu tiên của repo',
-              'The repository must be public; GitHub does not show a private repository’s README on the profile|||Repo phải là public; GitHub không hiện README của repo private lên profile',
-              'Profile READMEs need GitHub Pro, which comes with the Student Pack|||Profile README cần GitHub Pro, thứ đi kèm Student Pack',
+              'The README must be inside a .github folder to be picked up.|||README phải nằm trong thư mục .github thì mới được nhận.',
+              'Profile READMEs only appear after the first 10 commits to the repository.|||Profile README chỉ hiện sau 10 commit đầu tiên của repo.',
+              'The profile repository is private. GitHub requires a public one.|||Repo hồ sơ đang ở chế độ private. GitHub yêu cầu repo public.',
+              'Profile READMEs need GitHub Pro, which comes with the Student Pack.|||Profile README cần GitHub Pro, thứ đi kèm Student Pack.',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: GitHub shows a profile README only when the repository is named exactly like the account, is public, has README.md at its root, and the file is not empty. Here the only failing condition is visibility. The .github folder is tempting because organisation profiles use a .github repository, but a personal profile README lives at the root of the same-name repository. There is no commit count and no paid plan involved.|||VI: GitHub chỉ hiện profile README khi repo trùng đúng tên tài khoản, là public, có README.md ở gốc, và file không trống. Ở đây điều kiện duy nhất trượt là chế độ hiển thị. Thư mục .github là phương án hấp dẫn vì profile của organization dùng một repo tên .github, nhưng profile README cá nhân nằm ở gốc repo trùng tên. Không có chuyện đếm commit hay cần gói trả phí.',
           },
           {
-            question: 'Your Vite portfolio deploys to https://cuonghoang1103.github.io/portfolio/. The page is completely white and DevTools shows 404 for https://cuonghoang1103.github.io/assets/index-D4lLP2T1.js. What fixes it?|||Portfolio Vite của bạn deploy lên https://cuonghoang1103.github.io/portfolio/. Trang trắng trơn và DevTools báo 404 cho https://cuonghoang1103.github.io/assets/index-D4lLP2T1.js. Sửa thế nào?',
+            question: 'Your Vite portfolio deploys to https://cuonghoang1103.github.io/portfolio/. The page is blank and DevTools shows a 404 for /assets/index-D4lLP2T1.js. How do you fix the asset paths while retaining the project URL?|||Portfolio Vite của bạn được deploy tại https://cuonghoang1103.github.io/portfolio/. Trang trắng và DevTools báo 404 cho /assets/index-D4lLP2T1.js. Bạn sửa đường dẫn tài nguyên thế nào để giữ nguyên URL dự án?',
             options: [
               "Set base: '/portfolio/' in vite.config.js and let the workflow rebuild|||Đặt base: '/portfolio/' trong vite.config.js rồi để workflow build lại",
               'Commit the dist/ folder so GitHub Pages can find the assets|||Commit thư mục dist/ để GitHub Pages tìm thấy file',
@@ -1399,7 +1399,7 @@ ${slide('git-15', 17, 'Bảng tra nhanh Chương 15')}
               'Buy one month of Copilot Pro; GitHub refunds it automatically once the student plan applies|||Mua một tháng Copilot Pro; GitHub tự hoàn tiền khi gói sinh viên được áp dụng',
               'Reapply to GitHub Education, because the approval clearly did not include Copilot|||Nộp lại GitHub Education, vì rõ ràng lần duyệt không kèm Copilot',
               'Create a second account with your school email and apply again from it|||Tạo tài khoản thứ hai bằng email trường rồi nộp lại từ đó',
-              'Do not pay; activation is a separate step that can take several days — retry from the education benefits page or Copilot settings|||Đừng trả tiền; kích hoạt là bước riêng có thể mất vài ngày — thử lại từ trang education benefits hoặc cài đặt Copilot',
+              'Wait for activation and retry through the Education benefits page or Copilot settings|||Chờ kích hoạt rồi thử lại từ trang quyền lợi Education hoặc cài đặt Copilot',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: GitHub’s docs say approval and Copilot activation are separate, the student benefit can take several days to apply, and if only paid options appear you should not complete a purchase — wait and retry via github.com/settings/education/benefits or your Copilot settings. Nothing in the docs promises an automatic refund, reapplying restarts a process that already succeeded, and a second personal account is against GitHub’s Terms.|||VI: Tài liệu GitHub nói được duyệt và kích hoạt Copilot là hai bước riêng, quyền lợi sinh viên có thể mất vài ngày mới áp dụng, và nếu chỉ thấy lựa chọn trả phí thì đừng mua — đợi rồi thử lại qua github.com/settings/education/benefits hoặc cài đặt Copilot. Tài liệu không hứa tự hoàn tiền, nộp lại là chạy lại một quy trình đã thành công, còn tài khoản cá nhân thứ hai là trái Điều khoản của GitHub.',
@@ -1408,7 +1408,7 @@ ${slide('git-15', 17, 'Bảng tra nhanh Chương 15')}
             question: 'You added deploy.yml and every Actions run is green, but the live portfolio is still blank and the browser requests /portfolio/src/main.jsx. What is most likely wrong?|||Bạn đã thêm deploy.yml và lượt Actions nào cũng xanh, nhưng portfolio trên mạng vẫn trắng và trình duyệt đòi file /portfolio/src/main.jsx. Khả năng cao nhất là gì?',
             options: [
               'The deploy-pages action needs a CNAME file before it publishes anything|||Action deploy-pages cần file CNAME thì mới xuất bản',
-              'Settings → Pages → Source is still "Deploy from a branch", so Pages serves the unbuilt source files|||Settings → Pages → Source vẫn là "Deploy from a branch", nên Pages phục vụ file nguồn chưa build',
+              'Pages is serving source files instead of the Actions build|||Pages đang phục vụ mã nguồn thay vì bản build từ Actions',
               'The workflow is missing permissions: contents: write|||Workflow thiếu permissions: contents: write',
               'Pages caches sites for 24 hours after every deployment|||Pages lưu đệm site 24 giờ sau mỗi lần deploy',
             ],
@@ -1416,11 +1416,11 @@ ${slide('git-15', 17, 'Bảng tra nhanh Chương 15')}
             explanation: 'EN: A request for src/main.jsx means the browser got the source index.html, which only exists before a build — Pages is publishing the branch, not your artifact. Switch Source to GitHub Actions. With a custom Actions workflow no CNAME file is needed at all, deploy-pages needs pages: write and id-token: write rather than contents: write, and there is no documented 24-hour cache that would serve the source tree.|||VI: Trình duyệt đòi src/main.jsx nghĩa là nó nhận được index.html nguồn, thứ chỉ tồn tại trước khi build — Pages đang xuất bản nhánh, không phải gói kết quả của bạn. Đổi Source sang GitHub Actions. Với workflow Actions riêng thì hoàn toàn không cần file CNAME, deploy-pages cần pages: write và id-token: write chứ không phải contents: write, và không có bộ đệm 24 giờ nào được ghi trong tài liệu để phục vụ cây mã nguồn.',
           },
           {
-            question: 'base is set to /portfolio/ and the page renders, but the "Download CV" link, written in App.jsx as <a href="/cv.pdf">, returns 404. The file is public/cv.pdf. What is the right fix?|||base đã đặt /portfolio/ và trang hiện ra, nhưng link "Tải CV" viết trong App.jsx là <a href="/cv.pdf"> trả 404. File nằm ở public/cv.pdf. Sửa đúng là gì?',
+            question: 'The Vite site uses base /portfolio/. An App.jsx link to /cv.pdf returns 404. The file is public/cv.pdf. Which solution respects the configured base even if the site moves?|||Trang Vite dùng base /portfolio/. Liên kết tới /cv.pdf trong App.jsx trả về 404. File nằm ở public/cv.pdf. Cách nào dùng đúng base đã cấu hình kể cả khi bạn chuyển trang sang địa chỉ khác?',
             options: [
               'Move cv.pdf into src/ so Vite bundles it into assets/|||Chuyển cv.pdf vào src/ để Vite gói nó vào assets/',
-              "Hard-code href=\"https://cuonghoang1103.github.io/portfolio/cv.pdf\"|||Viết cứng href=\"https://cuonghoang1103.github.io/portfolio/cv.pdf\"",
-              "Use href={import.meta.env.BASE_URL + 'cv.pdf'} so the base is added at build time|||Dùng href={import.meta.env.BASE_URL + 'cv.pdf'} để base được gắn vào lúc build",
+              "Hard-code href=\"https://cuonghoang1103.github.io/portfolio/cv.pdf\"|||Ghi cố định href=\"https://cuonghoang1103.github.io/portfolio/cv.pdf\"",
+              "Use href={import.meta.env.BASE_URL + 'cv.pdf'} in App.jsx|||Dùng href={import.meta.env.BASE_URL + 'cv.pdf'} trong App.jsx",
               'Add a 404.html that redirects /cv.pdf to the right place|||Thêm 404.html chuyển hướng /cv.pdf về đúng chỗ',
             ],
             correctIndex: 2, points: 1,
@@ -1429,21 +1429,21 @@ ${slide('git-15', 17, 'Bảng tra nhanh Chương 15')}
           {
             question: 'A classmate wants to copy the components from your public portfolio repository into their own project. The repository has no LICENSE file. What is the situation?|||Một bạn cùng lớp muốn chép các component trong repo portfolio public của bạn vào dự án của họ. Repo không có file LICENSE. Tình hình là gì?',
             options: [
-              'Without a license, default copyright applies: they may view and fork it on GitHub, but not reuse the code — add e.g. MIT if you want to allow it|||Không có giấy phép thì luật bản quyền mặc định áp dụng: họ được xem và fork trên GitHub, nhưng không được dùng lại mã — thêm ví dụ MIT nếu bạn muốn cho phép',
-              'Public repositories are automatically MIT-licensed by GitHub’s Terms of Service|||Repo public tự động mang giấy phép MIT theo Điều khoản dịch vụ của GitHub',
-              'Anything public on the internet is public domain, so they can copy freely|||Mọi thứ công khai trên internet đều thuộc phạm vi công cộng, nên họ được chép tự do',
-              'They may reuse it as long as they keep your name in a comment|||Họ được dùng lại miễn là giữ tên bạn trong một dòng chú thích',
+              'Viewing and forking are allowed on GitHub. Reuse needs permission.|||Bạn ấy có thể xem và fork trên GitHub. Muốn dùng lại cần xin phép.',
+              'Public repositories are automatically MIT-licensed by GitHub’s Terms of Service.|||Repo public tự động mang giấy phép MIT theo Điều khoản dịch vụ của GitHub.',
+              'Anything public on the internet is public domain, so they can copy freely.|||Mọi thứ công khai trên internet đều thuộc phạm vi công cộng, nên họ được chép tự do.',
+              'They may reuse it as long as they keep your name in a comment.|||Họ được dùng lại miễn là giữ tên bạn trong một dòng chú thích.',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: GitHub’s documentation: without a license, default copyright laws apply — you retain all rights and nobody may reproduce, distribute or create derivative works. GitHub’s Terms only let others view and fork a public repository on GitHub. "Keep my name in a comment" is roughly what MIT asks for — which is exactly why it only applies once you add the MIT license. Public is not public domain.|||VI: Tài liệu GitHub: không có giấy phép thì luật bản quyền mặc định áp dụng — bạn giữ mọi quyền và không ai được sao chép, phân phối hay tạo sản phẩm phái sinh. Điều khoản của GitHub chỉ cho người khác xem và fork repo public trên GitHub. "Giữ tên tôi trong chú thích" gần đúng là điều MIT yêu cầu — chính vì thế nó chỉ có hiệu lực khi bạn thêm giấy phép MIT. Công khai không có nghĩa là phạm vi công cộng.',
           },
           {
-            question: 'On GitHub Free, with none of this month’s Codespaces quota used, you open a codespace on a 4-core machine and leave it running. Roughly how many hours until the free compute quota is gone (as of 09/2026)?|||Với GitHub Free, chưa dùng chút hạn mức Codespaces nào trong tháng, bạn mở một codespace máy 4 lõi rồi để nó chạy. Khoảng bao nhiêu giờ thì hết hạn mức tính toán miễn phí (tính đến 09/2026)?',
+            question: 'On GitHub Free with 120 core hours available, how long can a 4-core Codespace stay active before using the quota? Assume it never idles.|||Trên GitHub Free còn 120 giờ lõi, Codespace 4 lõi chạy được bao lâu trước khi hết hạn mức? Giả sử máy hoạt động liên tục.',
             options: [
-              'About 120 hours — the quota is 120 hours whatever the machine|||Khoảng 120 giờ — hạn mức là 120 giờ bất kể máy nào',
-              'About 60 hours — the same as on a 2-core machine|||Khoảng 60 giờ — y như trên máy 2 lõi',
-              'About 240 hours — bigger machines are billed at a discount|||Khoảng 240 giờ — máy lớn được tính giá ưu đãi',
-              'About 30 hours — 120 core hours at a multiplier of 4|||Khoảng 30 giờ — 120 giờ lõi với hệ số 4',
+              '120 hours, since the quota counts elapsed time|||120 giờ vì hạn mức tính theo thời gian chạy',
+              '60 hours, the same as a 2-core machine|||60 giờ như máy 2 lõi',
+              '240 hours, since larger machines use fewer credits|||240 giờ vì máy lớn dùng ít tín dụng hơn',
+              '30 hours, using four core hours per hour|||30 giờ vì mỗi giờ dùng 4 giờ lõi',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: Codespaces compute is counted in core hours: active time × the machine multiplier (2 for 2 cores, 4 for 4 cores). GitHub Free includes 120 core hours per month, so a 4-core machine uses it in about 30 hours, and a 2-core machine in about 60 — which is where the tempting "60" comes from. It is not 120 wall-clock hours on any machine, and larger machines cost proportionally more, not less. The idle timeout (30 minutes by default) is what saves you if you forget.|||VI: Phần tính toán của Codespaces tính bằng giờ lõi: thời gian chạy × hệ số của máy (2 với máy 2 lõi, 4 với máy 4 lõi). GitHub Free có 120 giờ lõi mỗi tháng, nên máy 4 lõi dùng hết trong khoảng 30 giờ, máy 2 lõi trong khoảng 60 — đó là nguồn gốc con số "60" hấp dẫn. Không phải 120 giờ đồng hồ trên máy nào cũng như nhau, và máy lớn tốn tương ứng nhiều hơn chứ không ít hơn. Thời gian chờ tự dừng (mặc định 30 phút) là thứ cứu bạn nếu quên.',
@@ -1451,30 +1451,30 @@ ${slide('git-15', 17, 'Bảng tra nhanh Chương 15')}
           {
             question: 'Your GitHub Education application was rejected. You had uploaded a phone photo of your student card (the date is not readable) and applied with only your Gmail address on the account. What is the best next step?|||Hồ sơ GitHub Education của bạn bị từ chối. Bạn đã tải lên ảnh chụp thẻ sinh viên bằng điện thoại (không đọc được ngày) và nộp khi tài khoản chỉ có địa chỉ Gmail. Bước tiếp theo tốt nhất là gì?',
             options: [
-              'Wait a year; rejected accounts cannot reapply until the next academic year|||Đợi một năm; tài khoản bị từ chối không được nộp lại tới năm học sau',
-              'Apply with a teacher application instead, which has no document check|||Nộp theo diện giáo viên, loại không kiểm giấy tờ',
-              'Add and verify your …@fpt.edu.vn email, then reapply with a clear document that shows a current date|||Thêm và xác minh email …@fpt.edu.vn, rồi nộp lại với giấy tờ rõ ràng có ngày còn hạn',
-              'Upload the same photo again at a higher resolution from a different account|||Tải lại đúng ảnh đó ở độ phân giải cao hơn từ một tài khoản khác',
+              'Wait until the next school year before reapplying.|||Chờ đến năm học sau rồi mới nộp lại.',
+              'Reapply as a teacher to skip document checks.|||Nộp lại với tư cách giáo viên để bỏ qua kiểm tra giấy tờ.',
+              'Verify the school email and submit a dated document.|||Xác minh email trường rồi nộp giấy tờ có ngày rõ ràng.',
+              'Upload a clearer photo using a different account.|||Tải ảnh rõ hơn bằng tài khoản khác.',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: The docs list unclear documents without a visible date as a common rejection reason, and require an academic email when recent applicants from your school verified with one. Fix both and reapply from the same account. There is no one-year ban in the docs; applying as a teacher when you are a student is misrepresentation; and a second account is against the Terms — an academic email also works for only one Pack.|||VI: Tài liệu liệt kê giấy tờ không rõ, không thấy ngày là lý do bị từ chối hay gặp, và bắt dùng email trường khi những người nộp gần đây từ trường bạn đã xác minh bằng email trường. Sửa cả hai rồi nộp lại từ chính tài khoản đó. Tài liệu không có lệnh cấm một năm nào; nộp diện giáo viên khi bạn là sinh viên là khai sai; còn tài khoản thứ hai là trái Điều khoản — mỗi email trường cũng chỉ dùng được cho một Pack.',
           },
           {
-            question: 'Your PR branch fix/12-chu-nhat-day-du was already pushed to your fork. You fetched upstream and ran git rebase main. Now git push origin fix/12-chu-nhat-day-du is rejected as non-fast-forward. What do you do?|||Nhánh PR fix/12-chu-nhat-day-du đã được push lên fork. Bạn fetch upstream rồi chạy git rebase main. Giờ git push origin fix/12-chu-nhat-day-du bị từ chối vì không tua thẳng được. Bạn làm gì?',
+            question: 'Your own PR branch fix/12-chu-nhat-day-du was rebased onto main. You checked that the remote still has your old tip. Which push updates the same branch and checks the expected tip?|||Bạn rebase nhánh PR fix/12-chu-nhat-day-du lên main. Bạn đã kiểm tra remote vẫn ở đầu nhánh cũ. Lệnh push nào cập nhật cùng nhánh và kiểm tra đầu nhánh dự kiến?',
             options: [
-              'git pull origin fix/12-chu-nhat-day-du to merge the old commits back in, then push|||git pull origin fix/12-chu-nhat-day-du để merge các commit cũ vào lại, rồi push',
-              'git push --force-with-lease origin fix/12-chu-nhat-day-du — the rebase rewrote your own branch, and the lease protects anything pushed by someone else|||git push --force-with-lease origin fix/12-chu-nhat-day-du — rebase đã viết lại nhánh của riêng bạn, và lease bảo vệ thứ người khác đã push',
-              'Delete the fork and fork the project again|||Xoá fork và fork lại dự án',
-              'Close the PR and open a new one from a new branch name|||Đóng PR và mở PR mới từ một tên nhánh mới',
+              'git pull origin fix/12-chu-nhat-day-du, then git push|||git pull origin fix/12-chu-nhat-day-du rồi git push',
+              'git push --force-with-lease origin fix/12-chu-nhat-day-du|||git push --force-with-lease origin fix/12-chu-nhat-day-du',
+              'Delete the fork and fork the project again|||Xoá fork rồi fork lại dự án',
+              'Close the PR and open one from another branch|||Đóng PR rồi mở PR mới từ nhánh khác',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: Rebasing gives your commits new hashes (a9fee7e became 2cb8aac in the lab), so the remote branch is no longer an ancestor and a normal push is refused. On a branch only you work on, --force-with-lease is the right tool: it replaces the branch, but refuses if the remote moved in a way you have not fetched — for example a maintainer pushing a fix to your PR. Pulling is the tempting answer and it merges the pre-rebase copies back in, doubling every commit. Deleting the fork or opening a new PR loses the review history.|||VI: Rebase cho commit của bạn mã băm mới (trong kho thử a9fee7e thành 2cb8aac), nên nhánh trên remote không còn là tổ tiên và push thường bị từ chối. Trên nhánh chỉ mình bạn làm, --force-with-lease là công cụ đúng: nó thay nhánh, nhưng từ chối nếu remote đã đổi theo cách bạn chưa fetch — ví dụ maintainer push một bản sửa lên PR của bạn. Pull là phương án hấp dẫn và nó merge các bản sao trước-rebase vào lại, nhân đôi mọi commit. Xoá fork hay mở PR mới làm mất lịch sử review.',
           },
           {
-            question: 'You found a good first issue you want. Three days ago someone commented "I’d like to take this", but there is no linked PR and no reply from a maintainer. What is the best move?|||Bạn tìm được một good first issue muốn làm. Ba ngày trước có người bình luận "I’d like to take this", nhưng chưa có PR nào gắn vào và maintainer chưa trả lời. Nước đi tốt nhất là gì?',
+            question: 'Someone commented three days ago that they would like to work on an issue. There is no linked PR or maintainer reply. How do you avoid duplicate work?|||Ba ngày trước có người bình luận muốn làm một issue. Chưa có PR liên kết hay phản hồi từ người quản lý. Bạn làm gì để tránh làm trùng?',
             options: [
-              'Leave a short comment asking whether they are still working on it (or pick another issue) — do not start a competing PR|||Để một bình luận ngắn hỏi họ còn làm không (hoặc chọn issue khác) — đừng bắt đầu một PR tranh việc',
-              'Open your PR quickly — the first working PR usually wins|||Mở PR thật nhanh — PR chạy được đầu tiên thường thắng',
+              'Ask in a comment whether the contributor is still working on it|||Bạn bình luận hỏi xem người đó còn đang làm việc này không',
+              'Open a PR quickly so maintainers see your solution first|||Mở PR thật nhanh để người quản lý thấy cách sửa của bạn trước',
               'Fork the project and fix it in your fork only, without telling anyone|||Fork dự án và sửa trong fork của mình thôi, không báo ai',
               'Email the maintainer privately asking them to assign it to you instead|||Email riêng cho maintainer xin giao việc cho bạn thay',
             ],
@@ -1497,7 +1497,7 @@ ${slide('git-15', 17, 'Bảng tra nhanh Chương 15')}
             options: [
               'Commit the dist/ folder',
               'Enable HTTPS in Settings → Pages',
-              'Set base: "/portfolio/" in vite.config.js and rebuild',
+              'Set base: "/portfolio/" and rebuild',
               'Rename index.html to 404.html',
             ],
             correctIndex: 2, points: 1,
@@ -1506,7 +1506,7 @@ ${slide('git-15', 17, 'Bảng tra nhanh Chương 15')}
           {
             question: 'A public repository has no LICENSE file. What may other people legally do with the code by default?|||A public repository has no LICENSE file. What may other people legally do with the code by default?',
             options: [
-              'View it on GitHub; copying, modifying or redistributing it is not granted',
+              'View and fork it on GitHub, without a reuse license',
               'Anything, because public code is public domain',
               'Use it for non-commercial purposes only',
               'Use it freely as long as they credit the author',
@@ -1540,7 +1540,7 @@ ${slide('git-15', 17, 'Bảng tra nhanh Chương 15')}
             question: 'Your fork’s main is behind the original project. You have the remotes origin (your fork) and upstream (the project). Which sequence updates your fork safely?|||Your fork’s main is behind the original project. You have the remotes origin (your fork) and upstream (the project). Which sequence updates your fork safely?',
             options: [
               'git pull origin main, then git push upstream main',
-              'git fetch upstream, git switch main, git merge --ff-only upstream/main, git push origin main',
+              'On main, run git pull --ff-only upstream main, then git push origin main',
               'git reset --hard origin/main, then git push --force upstream main',
               'git clone the project again and delete the fork',
             ],
@@ -1550,7 +1550,7 @@ ${slide('git-15', 17, 'Bảng tra nhanh Chương 15')}
           {
             question: 'You found an open issue labelled "good first issue". What should you do before writing code?|||You found an open issue labelled "good first issue". What should you do before writing code?',
             options: [
-              'Comment on the issue asking whether you may work on it, after reading CONTRIBUTING.md',
+              'Read CONTRIBUTING.md and ask on the issue before starting',
               'Open a pull request immediately so nobody else takes it',
               'Fork the repository and push directly to their main',
               'Email the maintainers privately with your plan',
@@ -1559,21 +1559,21 @@ ${slide('git-15', 17, 'Bảng tra nhanh Chương 15')}
             explanation: 'EN: Many projects assign issues or have someone already on it; a short comment avoids duplicate work, and CONTRIBUTING.md tells you their branch, test and commit rules. An unrequested PR for a claimed issue is usually closed.|||VI: Nhiều dự án giao issue cho người cụ thể hoặc đã có người nhận; một bình luận ngắn tránh làm trùng, còn CONTRIBUTING.md cho biết luật nhánh, test và commit của họ. PR không ai yêu cầu cho một issue đã có người nhận thường bị đóng.',
           },
           {
-            question: 'What does gh repo sync do by default when run inside your local clone of a fork?|||What does gh repo sync do by default when run inside your local clone of a fork?',
+            question: 'What does gh repo sync do by default when run inside your local clone of a fork?|||Khi bạn chạy gh repo sync trong bản clone cục bộ của fork, lệnh mặc định làm gì?',
             options: [
               'Force-resets your branch to the parent repository',
               'Opens a pull request from upstream to your fork',
               'Deletes branches that were merged upstream',
-              'Updates your local branch from the parent repository, only if it can fast-forward',
+              'Fast-forwards the local branch from the parent if possible',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: By default gh repo sync only fast-forwards; with --force it hard-resets the destination and throws away commits that exist only on your branch (lesson 15.4, from gh repo sync --help).|||VI: Mặc định gh repo sync chỉ tua thẳng; với --force nó reset cứng nhánh đích và vứt các commit chỉ có trên nhánh của bạn (bài 15.4, theo gh repo sync --help).',
           },
           {
-            question: 'You rebased your open PR branch onto the latest upstream/main. git push now fails as non-fast-forward. What is the correct push?|||You rebased your open PR branch onto the latest upstream/main. git push now fails as non-fast-forward. What is the correct push?',
+            question: 'You rebased your own PR branch onto upstream/main. A normal push to your fork is rejected as non-fast-forward. Which command updates the same PR branch and checks the expected remote tip?|||You rebased your own PR branch onto upstream/main. A normal push to your fork is rejected as non-fast-forward. Which command updates the same PR branch and checks the expected remote tip?',
             options: [
               'git push --force-with-lease origin <your-branch>',
-              'git push --force upstream main',
+              'git push --force-with-lease upstream main',
               'git pull and then git push',
               'git push --tags',
             ],
@@ -1583,9 +1583,9 @@ ${slide('git-15', 17, 'Bảng tra nhanh Chương 15')}
           {
             question: 'Per GitHub Docs (as of 09/2026), what is the maximum size of a published GitHub Pages site?|||Per GitHub Docs (as of 09/2026), what is the maximum size of a published GitHub Pages site?',
             options: [
-              '100 MB',
-              '500 MB',
-              '10 GB',
+              '1 MB',
+              '2 GB',
+              '5 GB',
               '1 GB',
             ],
             correctIndex: 3, points: 1,

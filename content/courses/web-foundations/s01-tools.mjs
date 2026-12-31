@@ -117,7 +117,7 @@ ${phanFE(1)}
           {
             question: 'In a path, what does ../ mean?|||Trong một đường dẫn, ../ nghĩa là gì?',
             options: [
-              'Go up one folder from where you are|||Lùi lên một thư mục so với chỗ bạn đứng',
+              'The folder one level up|||Thư mục ở cấp trên',
               'The root of the disk|||Gốc của ổ đĩa',
               'The current folder|||Thư mục hiện tại',
               'Your home folder|||Thư mục nhà của bạn',
@@ -129,9 +129,9 @@ ${phanFE(1)}
             question: 'Which is an ABSOLUTE path?|||Cái nào là đường dẫn TUYỆT ĐỐI?',
             options: [
               '/Users/binh/site/index.html|||/Users/binh/site/index.html',
-              './src/app.js|||./src/app.js',
-              '../images/logo.png|||../images/logo.png',
-              'index.html|||index.html',
+              './src/components/header.js|||./src/components/header.js',
+              '../images/portfolio.png|||../images/portfolio.png',
+              'assets/images/logo.png|||assets/images/logo.png',
             ],
             correctIndex: 0,
             points: 1,
@@ -141,8 +141,8 @@ ${phanFE(1)}
             options: [
               'Open the whole project folder, not single files|||Mở cả thư mục dự án, không phải file lẻ',
               'Open one file at a time from the Desktop|||Mở từng file một từ Desktop',
-              'Never use the integrated terminal|||Không bao giờ dùng terminal tích hợp',
-              'Disable all extensions|||Tắt mọi extension',
+              'Use a separate workspace for each source file|||Mở mỗi file mã nguồn trong một workspace riêng',
+              'Disable language extensions to avoid errors|||Tắt tiện ích ngôn ngữ để tránh lỗi',
             ],
             correctIndex: 0,
             points: 1,
@@ -150,7 +150,7 @@ ${phanFE(1)}
           {
             question: 'In Git, what does "git add" do?|||Trong Git, "git add" làm gì?',
             options: [
-              'Stages changes for the next commit|||Đưa các thay đổi vào vùng stage cho commit kế tiếp',
+              'Stages changes for commit|||Đưa thay đổi vào vùng stage',
               'Uploads commits to GitHub|||Tải commit lên GitHub',
               'Creates a new repository|||Tạo một repository mới',
               'Permanently deletes a file|||Xoá vĩnh viễn một file',
@@ -161,10 +161,10 @@ ${phanFE(1)}
           {
             question: 'Which command takes a snapshot with a message?|||Lệnh nào chụp một ảnh kèm thông điệp?',
             options: [
-              'git commit -m "message"|||git commit -m "thông điệp"',
-              'git status|||git status',
-              'git add .|||git add .',
-              'git log|||git log',
+              'git commit -m "fix"|||git commit -m "fix"',
+              'git status --short|||git status --short',
+              'git add "message"|||git add "message"',
+              'git log --oneline -1|||git log --oneline -1',
             ],
             correctIndex: 0,
             points: 1,
@@ -172,9 +172,9 @@ ${phanFE(1)}
           {
             question: 'What is a "remote" named origin?|||"remote" tên origin là gì?',
             options: [
-              'A copy of your repo hosted elsewhere, e.g. on GitHub|||Một bản sao repo của bạn lưu ở nơi khác, vd trên GitHub',
+              'A named link to another repository|||Liên kết có tên tới repo khác',
               'The main branch of your project|||Nhánh chính của dự án',
-              'A deleted commit|||Một commit đã bị xoá',
+              'A local copy of the main branch|||Bản sao cục bộ của nhánh main',
               'A VS Code extension|||Một extension của VS Code',
             ],
             correctIndex: 0,
@@ -183,8 +183,8 @@ ${phanFE(1)}
           {
             question: 'Which file should you NOT commit to Git?|||File nào bạn KHÔNG nên commit vào Git?',
             options: [
-              'node_modules/ (installed libraries)|||node_modules/ (thư viện đã cài)',
-              'package.json|||package.json',
+              'node_modules/|||node_modules/',
+              'package-lock.json|||package-lock.json',
               'index.html|||index.html',
               'README.md|||README.md',
             ],
@@ -192,12 +192,12 @@ ${phanFE(1)}
             points: 1,
           },
           {
-            question: 'What is the difference between dependencies and devDependencies?|||Khác biệt giữa dependencies và devDependencies là gì?',
+            question: 'In a typical Node project, how do dependencies and devDependencies differ?|||Trong dự án Node thông thường, dependencies và devDependencies khác nhau thế nào?',
             options: [
-              'dependencies are needed at runtime; devDependencies only while developing|||dependencies cần lúc chạy; devDependencies chỉ khi phát triển',
-              'They are identical|||Chúng y hệt nhau',
-              'devDependencies run in the browser only|||devDependencies chỉ chạy trong trình duyệt',
-              'dependencies are never installed|||dependencies không bao giờ được cài',
+              'Runtime packages versus development tools|||Thư viện lúc chạy và công cụ phát triển',
+              'Two names for the same set of packages|||Hai tên của cùng một nhóm thư viện',
+              'Server libraries versus browser libraries|||Thư viện máy chủ và thư viện trình duyệt',
+              'Direct dependencies versus nested ones|||Thư viện trực tiếp và thư viện phụ thuộc gián tiếp',
             ],
             correctIndex: 0,
             points: 1,
@@ -205,8 +205,8 @@ ${phanFE(1)}
           {
             question: 'You run "npm run dev". Where is "dev" defined?|||Bạn chạy "npm run dev". "dev" được định nghĩa ở đâu?',
             options: [
-              'In the "scripts" section of package.json|||Trong mục "scripts" của package.json',
-              'Inside node_modules|||Bên trong node_modules',
+              'In package.json under scripts|||Trong mục scripts của package.json',
+              'In the package’s node_modules folder|||Trong thư mục node_modules của gói',
               'In the .gitignore file|||Trong file .gitignore',
               'It is a built-in Node command|||Đó là một lệnh có sẵn của Node',
             ],

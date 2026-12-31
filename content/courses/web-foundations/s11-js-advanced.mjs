@@ -94,7 +94,7 @@ ${phanFE(11)}
         questions: [
           {
             question: 'What does this print?  for (var i = 0; i < 3; i++) setTimeout(() => console.log(i), 0);|||Đoạn này in ra gì?  for (var i = 0; i < 3; i++) setTimeout(() => console.log(i), 0);',
-            options: ['3, 3, 3|||3, 3, 3', '0, 1, 2|||0, 1, 2', '2, 2, 2|||2, 2, 2', 'undefined ba lần|||undefined ba lần'],
+            options: ['3, 3, 3|||3, 3, 3', '0, 1, 2|||0, 1, 2', '2, 2, 2|||2, 2, 2', 'undefined, undefined, undefined|||undefined, undefined, undefined'],
             correctIndex: 0,
             points: 1,
           },
@@ -112,44 +112,44 @@ ${phanFE(11)}
           {
             question: 'const user = { name: "Chi", greet() { return this.name; } }; const g = user.greet; What does g() return in strict mode?|||const user = { ten: "Chi", chao() { return this.ten; } }; const g = user.chao; Trong strict mode, g() trả về gì?',
             options: [
-              'It throws, because this is undefined|||Ném lỗi, vì this là undefined',
-              '"Chi"|||"Chi"',
-              'undefined, silently|||undefined, không báo gì',
-              'The global object|||Object toàn cục',
+              'It throws a TypeError|||Hàm ném TypeError',
+              'It returns "Chi"|||Trả về "Chi"',
+              'It returns undefined|||Trả về undefined',
+              'It returns the global object|||Trả về object toàn cục',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
             question: 'Which function should you NOT use as an object method that needs this?|||Loại hàm nào KHÔNG được dùng làm method của object cần this?',
-            options: ['Arrow function|||Arrow function', 'Hàm khai báo bằng function|||Hàm khai báo bằng function', 'Hàm async|||Hàm async', 'Hàm generator|||Hàm generator'],
+            options: ['An arrow function|||Hàm mũi tên', 'A declared function|||Hàm khai báo', 'An async function|||Hàm async', 'A generator function|||Hàm generator'],
             correctIndex: 0,
             points: 1,
           },
           {
             question: 'Where does the map method of an array actually live?|||Method map của một mảng thật ra nằm ở đâu?',
             options: [
-              'On Array.prototype, found through the prototype chain|||Trên Array.prototype, tìm thấy qua chuỗi prototype',
-              'Copied into every array when it is created|||Được chép vào từng mảng lúc tạo',
+              'On Array.prototype|||Trên Array.prototype',
+              'On each array|||Trên từng mảng',
               'On Object.prototype|||Trên Object.prototype',
-              'It is a keyword built into the language|||Nó là từ khoá của ngôn ngữ',
+              'On the constructor|||Trên constructor',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'const copy = { ...user }; copy.address.city = "Hue"; What happens to user.address.city?|||const copy = { ...user }; copy.diaChi.thanhPho = "Huế"; user.diaChi.thanhPho thì sao?',
+            question: 'Given const user = { address: { city: "Da Nang" } }; const copy = { ...user }; copy.address.city = "Hue"; what happens to user.address.city?|||Với const user = { address: { city: "Da Nang" } }; const copy = { ...user }; copy.address.city = "Hue"; thì user.address.city thay đổi thế nào?',
             options: [
-              'It also becomes "Hue" — spread is shallow|||Cũng thành "Huế" — spread chỉ chép NÔNG',
-              'It stays unchanged|||Giữ nguyên',
-              'It becomes undefined|||Thành undefined',
-              'It throws a TypeError|||Ném TypeError',
+              'It also becomes "Hue"|||Cũng đổi thành "Hue"',
+              'It stays "Da Nang"|||Vẫn là "Da Nang"',
+              'It becomes undefined|||Đổi thành undefined',
+              'It throws a TypeError|||Có lỗi TypeError',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'Which set of array methods returns a NEW array instead of mutating?|||Nhóm method mảng nào TRẢ VỀ mảng mới thay vì sửa tại chỗ?',
+            question: 'Which group contains only array methods that return a new array without mutating the original?|||Nhóm nào chỉ gồm phương thức array tạo mảng mới và không sửa mảng gốc?',
             options: [
               'map, filter, slice, concat|||map, filter, slice, concat',
               'push, pop, splice, sort|||push, pop, splice, sort',

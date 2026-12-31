@@ -883,7 +883,7 @@ ${slide('git-13', 17, 'Bảng tra nhanh Chương 13')}
         timeLimitSeconds: 1500,
         questions: [
           {
-            question: 'You are on main and just committed "feat(cart): nút thêm vào giỏ" (a48c3cd). Nothing is pushed, and it belonged on a new branch feature/cart. Which sequence fixes it without losing the commit?|||Bạn đang ở main và vừa commit "feat(cart): nút thêm vào giỏ" (a48c3cd). Chưa push gì, và commit đó đáng ra thuộc nhánh mới feature/cart. Chuỗi lệnh nào sửa được mà không mất commit?',
+            question: 'You committed on local main by mistake. The working tree is clean and the commit is unpushed. How do you keep it on feature/cart and move main back one commit?|||Bạn commit nhầm trên main cục bộ. Thư mục làm việc sạch và commit chưa push. Làm sao giữ commit trên feature/cart rồi lùi main một commit?',
             options: [
               'git reset --hard HEAD~1, then git switch -c feature/cart|||git reset --hard HEAD~1, rồi git switch -c feature/cart',
               'git switch -c feature/cart, then git reset --hard HEAD~1|||git switch -c feature/cart, rồi git reset --hard HEAD~1',
@@ -891,7 +891,7 @@ ${slide('git-13', 17, 'Bảng tra nhanh Chương 13')}
               'git revert HEAD, then git switch -c feature/cart|||git revert HEAD, rồi git switch -c feature/cart',
             ],
             correctIndex: 2, points: 1,
-            explanation: 'EN: git branch creates the label on a48c3cd while you stay on main, so the reset then moves only main back (the lab output: "HEAD is now at 563e067"). Option B is the tempting one: after switch -c you are ON feature/cart, so the reset removes the commit from the new branch and main still has it. Option A resets first, so the new branch is created on 563e067 and a48c3cd is orphaned (only the reflog can save it). revert adds an undo commit that feature/cart would inherit.|||VI: git branch tạo nhãn trên a48c3cd trong khi bạn vẫn đứng ở main, nên lệnh reset sau đó chỉ lùi main (output của kho thử: "HEAD is now at 563e067"). Phương án B là bẫy: sau switch -c bạn đang ĐỨNG trên feature/cart, nên reset gỡ commit khỏi nhánh mới còn main thì vẫn giữ nó. Phương án A reset trước, nên nhánh mới được tạo trên 563e067 và a48c3cd thành mồ côi (chỉ reflog cứu được). revert thêm một commit hoàn tác mà feature/cart sẽ thừa hưởng luôn.',
+            explanation: 'EN: Create the branch at the current tip before resetting main. This keeps the work reachable by name. Resetting first leaves the commits in the reflog without a branch, and creating a branch after that would start at the wrong commit.|||VI: Bạn tạo nhánh tại đầu nhánh hiện tại trước khi reset main. Nhờ đó bạn vẫn tìm được phần việc theo tên nhánh. Reset trước khiến commit chỉ còn trong reflog và nhánh tạo sau đó sẽ bắt đầu ở sai commit.',
           },
           {
             question: 'After an accidental git reset --hard HEAD~2, git reflog -3 prints: "563e067 HEAD@{0}: reset: moving to HEAD~2", "3f0e87c HEAD@{1}: commit: test(auth): thêm test đăng nhập", "639a6d1 HEAD@{2}: commit: fix(auth): chặn email rỗng". Which command brings both commits back?|||Sau một lần lỡ tay git reset --hard HEAD~2, git reflog -3 in ra: "563e067 HEAD@{0}: reset: moving to HEAD~2", "3f0e87c HEAD@{1}: commit: test(auth): thêm test đăng nhập", "639a6d1 HEAD@{2}: commit: fix(auth): chặn email rỗng". Lệnh nào mang cả hai commit về?',
@@ -910,7 +910,7 @@ ${slide('git-13', 17, 'Bảng tra nhanh Chương 13')}
               'Agree that only one person pushes to main per hour|||Thống nhất mỗi giờ chỉ một người được push vào main',
               'Use git push --force-with-lease so the second push fails|||Dùng git push --force-with-lease để lần push thứ hai bị từ chối',
               'Add more tests so a bad deploy is caught earlier|||Thêm test để bắt một lần deploy hỏng sớm hơn',
-              'Decouple deploy from push: pushes only run checks, and deploy is a deliberate manual action (workflow_dispatch or a script)|||Tách deploy khỏi push: push chỉ chạy phép kiểm, còn deploy là một hành động có chủ đích bằng tay (workflow_dispatch hoặc một script)',
+              'Run checks on push and trigger deployment separately|||Chạy kiểm tra khi push và kích hoạt deploy riêng',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: The lesson from the 3 and 6 July outages is that the branching model and the deploy trigger are separate decisions; once a push cannot start a deploy, two pushes cannot race. A pushing rota is the tempting answer, but it relies on people remembering, which is exactly what failed. --force-with-lease protects against overwriting commits you have not seen, not against two deploys; more tests catch bad code but not a race between two good commits.|||VI: Bài học từ hai sự cố ngày 3 và 6 tháng 7 là mô hình nhánh và cơ chế kích hoạt deploy là hai quyết định tách rời; khi push không thể khởi động deploy thì hai lần push không thể đua nhau. Chia lịch push là đáp án hấp dẫn, nhưng nó dựa vào trí nhớ con người — đúng thứ đã hỏng. --force-with-lease chặn việc ghi đè commit bạn chưa thấy, không chặn hai lượt deploy; thêm test bắt được mã tồi chứ không bắt được cuộc đua giữa hai commit đều tốt.',
@@ -929,9 +929,9 @@ ${slide('git-13', 17, 'Bảng tra nhanh Chương 13')}
           {
             question: 'To test something you ran git switch --detach HEAD~1, committed a quick fix, then git switch main. Git printed "Warning: you are leaving 1 commit behind … f93dafa fix: thử vá nhanh". You want to keep that fix on its own branch for a pull request. What now?|||Để thử một thứ, bạn chạy git switch --detach HEAD~1, commit một bản vá nhanh, rồi git switch main. Git in ra "Warning: you are leaving 1 commit behind … f93dafa fix: thử vá nhanh". Bạn muốn giữ bản vá đó trên một nhánh riêng để mở pull request. Làm gì?',
             options: [
-              'Nothing can be done — commits made on a detached HEAD are never stored|||Không làm gì được nữa — commit tạo trên HEAD lìa cành không bao giờ được lưu',
+              'The commit was discarded when you switched to main|||Commit đã bị bỏ khi bạn chuyển sang main',
               'git switch --detach f93dafa and keep committing there|||git switch --detach f93dafa rồi commit tiếp ở đó',
-              'git switch -c cuu-ho f93dafa',
+              'Run git switch -c cuu-ho f93dafa to create a branch at the fix|||Chạy git switch -c cuu-ho f93dafa để tạo nhánh tại commit sửa lỗi',
               'git stash pop, because Git stashed the detached commit|||git stash pop, vì Git đã cất commit lìa cành vào stash',
             ],
             correctIndex: 2, points: 1,
@@ -940,8 +940,8 @@ ${slide('git-13', 17, 'Bảng tra nhanh Chương 13')}
           {
             question: 'Yesterday you ran git stash drop on a stash holding ghi-chu.txt, then closed the terminal. git stash list is empty. Which command can still find it?|||Hôm qua bạn chạy git stash drop với một stash chứa ghi-chu.txt, rồi đóng terminal. git stash list giờ trống. Lệnh nào vẫn tìm ra được nó?',
             options: [
-              'git fsck --lost-found, then pick the dangling commit whose message starts with "On main:"|||git fsck --lost-found, rồi chọn commit lủng lẳng có lời nhắn bắt đầu bằng "On main:"',
-              'git reflog — it lists every commit HEAD has seen|||git reflog — nó liệt kê mọi commit HEAD từng thấy',
+              'Use git fsck --lost-found to list dangling commits|||Dùng git fsck --lost-found để liệt kê commit bị bỏ',
+              'Use git reflog to find the stash in HEAD’s history|||Dùng git reflog để tìm stash trong lịch sử HEAD',
               'git log --all --oneline|||git log --all --oneline',
               'git stash list --all|||git stash list --all',
             ],
@@ -954,7 +954,7 @@ ${slide('git-13', 17, 'Bảng tra nhanh Chương 13')}
               'git pull, so Git merges the two versions automatically|||git pull, để Git tự hợp nhất hai phiên bản',
               'git push --force from your laptop to put your version back|||git push --force từ laptop để đặt phiên bản của bạn lên lại',
               'git reset --hard origin/feature/login to match the team|||git reset --hard origin/feature/login cho khớp với nhóm',
-              'git switch -c rescue e8b4d92, rebase it onto origin/feature/login, push rescue and talk to your teammate|||git switch -c rescue e8b4d92, rebase nó lên origin/feature/login, push nhánh rescue rồi nói chuyện với bạn kia',
+              'Create a rescue branch at e8b4d92 and rebase it onto the remote tip|||Tạo nhánh cứu hộ tại e8b4d92 rồi rebase lên đầu nhánh remote',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: The rescue branch keeps your commits safe, the rebase puts them on top of what is now on GitHub, and a separate branch lets the two of you merge deliberately. Force-pushing back is tempting because it "restores" GitHub, but it erases whatever your teammate pushed — a second incident. reset --hard origin/… throws away your local copy, the only one left. A plain pull on diverged history either refuses (pull.ff only) or creates a merge that quietly reintroduces the old commits.|||VI: Nhánh rescue giữ an toàn các commit của bạn, rebase đặt chúng lên trên thứ đang có trên GitHub, và một nhánh riêng cho hai người hợp nhất có chủ đích. Force-push ngược lại hấp dẫn vì nó "khôi phục" GitHub, nhưng nó xoá sạch thứ bạn kia vừa push — thành sự cố thứ hai. reset --hard origin/… vứt luôn bản sao cục bộ, bản duy nhất còn lại. Còn pull trần trên lịch sử đã rẽ đôi thì hoặc bị từ chối (pull.ff only), hoặc tạo một merge lặng lẽ đưa các commit cũ quay lại.',
@@ -963,7 +963,7 @@ ${slide('git-13', 17, 'Bảng tra nhanh Chương 13')}
             question: 'An hour ago you pushed a .env containing a database password to your public GitHub repository. What is step one?|||Một giờ trước bạn push một file .env chứa mật khẩu cơ sở dữ liệu lên kho GitHub công khai. Bước một là gì?',
             options: [
               'Run git filter-repo --invert-paths --path .env and force-push|||Chạy git filter-repo --invert-paths --path .env rồi force-push',
-              'Change the password at the database provider (rotate it), then clean history|||Đổi mật khẩu ở nhà cung cấp cơ sở dữ liệu (xoay khoá), rồi mới dọn lịch sử',
+              'Rotate the password at the database provider|||Đổi mật khẩu tại nhà cung cấp cơ sở dữ liệu',
               'Make the repository private right away|||Đổi kho sang riêng tư ngay lập tức',
               'git rm .env, commit and push|||git rm .env, commit rồi push',
             ],
@@ -973,7 +973,7 @@ ${slide('git-13', 17, 'Bảng tra nhanh Chương 13')}
           {
             question: 'Before pushing a brand-new branch, you run git log --oneline @{u}..HEAD and get "fatal: no upstream configured for branch ’feature/dat-lich’". What does it mean and what do you run instead?|||Trước khi push một nhánh hoàn toàn mới, bạn chạy git log --oneline @{u}..HEAD và nhận "fatal: no upstream configured for branch ’feature/dat-lich’". Nó nghĩa là gì và thay bằng lệnh nào?',
             options: [
-              'The branch was never pushed, so it has no upstream; compare with the PR target: git log --oneline origin/main..HEAD|||Nhánh chưa từng push nên chưa có upstream; so với nhánh đích của PR: git log --oneline origin/main..HEAD',
+              'There is no upstream. Use git log origin/main..HEAD|||Chưa có upstream. Dùng git log origin/main..HEAD',
               'The repository is damaged; run git fsck --full first|||Kho bị hỏng; chạy git fsck --full trước',
               'You must run git fetch --all before @{u} works|||Phải chạy git fetch --all thì @{u} mới chạy',
               '@{u} only works on main; switch to main to review|||@{u} chỉ chạy trên main; chuyển sang main để review',
@@ -986,7 +986,7 @@ ${slide('git-13', 17, 'Bảng tra nhanh Chương 13')}
             options: [
               'Tell the agents to use git add . instead of git add -A|||Bảo các agent dùng git add . thay cho git add -A',
               'Run git stash before every agent task|||Chạy git stash trước mỗi việc của agent',
-              'Give each session its own worktree: git worktree add ../agent-a -b agent/refactor-auth main|||Cho mỗi phiên một worktree riêng: git worktree add ../agent-a -b agent/refactor-auth main',
+              'Give each session its own worktree and branch|||Cấp worktree và nhánh riêng cho từng phiên',
               'List every half-written file in .gitignore while you work|||Ghi mọi file đang viết dở vào .gitignore trong lúc làm',
             ],
             correctIndex: 2, points: 1,
@@ -1017,7 +1017,7 @@ ${slide('git-13', 17, 'Bảng tra nhanh Chương 13')}
           {
             question: 'You committed on local main by mistake (not pushed). The commit belongs on a feature branch. Which sequence fixes it?|||You committed on local main by mistake (not pushed). The commit belongs on a feature branch. Which sequence fixes it?',
             options: [
-              'git branch feat/x, then git reset --hard origin/main while still on main',
+              'Run git branch feat/x, then git reset --hard origin/main',
               'git revert HEAD, then git switch -c feat/x',
               'git switch -c feat/x, then git push --force origin main',
               'git checkout origin/main, then git commit --amend',
@@ -1026,7 +1026,7 @@ ${slide('git-13', 17, 'Bảng tra nhanh Chương 13')}
             explanation: 'EN: The new branch keeps the commit; moving main back to origin/main removes it from main. Revert would add a second, useless commit to main, and force-pushing main is never part of fixing an unpushed mistake.|||VI: Nhánh mới giữ commit lại; kéo main về origin/main gỡ nó khỏi main. Revert sẽ thêm một commit thứ hai vô ích lên main, còn force-push main không bao giờ là một phần của việc sửa lỗi chưa push.',
           },
           {
-            question: 'You merged the wrong branch into main a minute ago and have not pushed. Which command undoes exactly that merge?|||You merged the wrong branch into main a minute ago and have not pushed. Which command undoes exactly that merge?',
+            question: 'You just merged the wrong branch into main, with a clean working tree. You have run no further commands and have not pushed. Which command restores the previous tip?|||You just merged the wrong branch into main, with a clean working tree. You have run no further commands and have not pushed. Which command restores the previous tip?',
             options: [
               'git revert HEAD',
               'git merge --abort',
@@ -1041,7 +1041,7 @@ ${slide('git-13', 17, 'Bảng tra nhanh Chương 13')}
             options: [
               'A branch deleted with git branch -D',
               'Commits removed from a branch by git reset --hard HEAD~3',
-              'Edits that were never staged or committed, wiped by git reset --hard',
+              'Unstaged edits wiped by git reset --hard',
               'The previous position of main before a wrong merge',
             ],
             correctIndex: 2, points: 1,
@@ -1051,7 +1051,7 @@ ${slide('git-13', 17, 'Bảng tra nhanh Chương 13')}
             question: 'Binh force-pushed main and your commit disappeared from GitHub. You had fetched before his push. Where is your commit most likely still recorded?|||Binh force-pushed main and your commit disappeared from GitHub. You had fetched before his push. Where is your commit most likely still recorded?',
             options: [
               'Nowhere; a force push deletes it from every clone',
-              'In your local reflog of origin/main (git reflog show origin/main)',
+              'In the local reflog for origin/main',
               'Only in GitHub’s trash folder for 30 days',
               'In Binh’s stash list',
             ],
@@ -1064,7 +1064,7 @@ ${slide('git-13', 17, 'Bảng tra nhanh Chương 13')}
               'A ZIP of the working directory without the .git folder',
               'A patch file that git apply can replay',
               'A list of commit hashes to use with git reset',
-              'A single file containing all refs and objects that you can clone from',
+              'A bundle you can clone, containing refs and history',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: A bundle is a portable repository in one file: in a real run git clone ../b.bundle produced a working clone with the full history. It is the cheapest "undo everything" before filter-repo or a big rebase.|||VI: Bundle là cả một kho mã đóng trong một file: chạy thật, git clone ../b.bundle cho ra một bản clone đầy đủ lịch sử. Đó là cách "hoàn tác tất cả" rẻ nhất trước filter-repo hay một lần rebase lớn.',
@@ -1092,12 +1092,12 @@ ${slide('git-13', 17, 'Bảng tra nhanh Chương 13')}
             explanation: 'EN: Three dots compares feat with the merge base of main and feat — exactly what a PR shows. In a real repo where main had moved on, main...feat showed only "h | 1 +", while main..feat also showed main’s own change to f as a deletion.|||VI: Ba chấm so feat với điểm chung (merge base) của main và feat — đúng thứ PR hiển thị. Trong repo thật khi main đã đi tiếp, main...feat chỉ hiện "h | 1 +", còn main..feat hiện thêm thay đổi của chính main ở file f như một phần bị xoá.',
           },
           {
-            question: 'An AI agent works in a second worktree created with git worktree add ../agent -b agent/task. Inside it you try git switch main. What happens?|||An AI agent works in a second worktree created with git worktree add ../agent -b agent/task. Inside it you try git switch main. What happens?',
+            question: 'Your original worktree has main checked out. You create a second worktree with git worktree add ../agent -b agent/task. Inside it you run git switch main. What happens?|||Your original worktree has main checked out. You create a second worktree with git worktree add ../agent -b agent/task. Inside it you run git switch main. What happens?',
             options: [
               'It switches; worktrees share the same checkout',
               'The agent’s worktree is deleted',
               'Git moves main into the agent worktree and detaches the first one',
-              'fatal: main is already used by the worktree at the original folder',
+              'Git refuses because main is checked out elsewhere',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: One branch can be checked out in only one worktree at a time. The real output starts with "fatal:" and says main "is already used by worktree at" the path of the first folder. That rule is what keeps the agent from silently changing the branch you are working on.|||VI: Một nhánh chỉ được checkout ở một worktree mỗi lúc. Output thật bắt đầu bằng "fatal:" và nói main "is already used by worktree at" đường dẫn của thư mục đầu tiên. Chính luật đó giữ cho agent không âm thầm đổi nhánh bạn đang làm.',

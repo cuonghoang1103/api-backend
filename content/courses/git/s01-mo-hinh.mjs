@@ -1403,10 +1403,10 @@ ${slide('git-01', 15, 'Bảng tra nhanh Chương 1')}
           {
             question: 'You run git add app.js, keep editing app.js, then git commit. What ends up in the commit?|||Bạn chạy git add app.js, sửa tiếp app.js, rồi git commit. Commit chứa phiên bản nào?',
             options: [
-              'The latest version on disk, because commit always reads the working directory|||Bản mới nhất trên đĩa, vì commit luôn đọc thư mục làm việc',
-              'Nothing — Git refuses to commit a file that changed after being staged|||Không gì cả — Git từ chối commit file đã đổi sau khi staging',
-              'The version you staged; the later edits stay only in the working directory|||Bản bạn đã staging; phần sửa sau vẫn chỉ nằm ở thư mục làm việc',
-              'Both versions, as two separate commits|||Cả hai phiên bản, thành hai commit riêng',
+              'The latest version on disk because commit reads the working tree.|||Bản mới nhất trên đĩa vì commit đọc thư mục làm việc.',
+              'Git refuses to commit because the file changed after staging.|||Git từ chối commit vì file đã đổi sau khi stage.',
+              'The staged version. The later changes stay on disk.|||Bản đã stage. Phần sửa sau vẫn nằm trên đĩa.',
+              'Both versions, as two separate commits.|||Cả hai phiên bản, thành hai commit riêng.',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: git commit snapshots the INDEX, not the working directory. The later edits show up afterwards as " M app.js". The tempting answer "latest version" is exactly the bug the lesson warns about — read git diff --staged before committing.|||VI: git commit chụp INDEX, không chụp thư mục làm việc. Phần sửa sau sẽ hiện ra dưới dạng " M app.js". Phương án “bản mới nhất” nghe hợp lý nhưng chính là lỗi bài 1.1 cảnh báo — đọc git diff --staged trước khi commit.',
@@ -1414,8 +1414,8 @@ ${slide('git-01', 15, 'Bảng tra nhanh Chương 1')}
           {
             question: 'git status -s prints "MM form.js". What is true?|||git status -s in "MM form.js". Điều nào đúng?',
             options: [
-              'Some changes of form.js are staged and there are further unstaged changes on top|||form.js có một phần thay đổi đã staging và còn thay đổi khác chưa staging',
-              'form.js has a merge conflict|||form.js đang có xung đột hợp nhất',
+              'form.js has staged and unstaged edits|||form.js có cả phần đã stage và chưa stage',
+              'Two branches changed form.js, causing a merge conflict|||Hai nhánh cùng sửa form.js nên merge bị xung đột',
               'form.js was modified in two different commits|||form.js bị sửa trong hai commit khác nhau',
               'form.js is untracked|||form.js chưa được theo dõi',
             ],
@@ -1424,7 +1424,7 @@ ${slide('git-01', 15, 'Bảng tra nhanh Chương 1')}
           },
           {
             question: 'You want to see exactly what the NEXT commit will contain. Which command?|||Bạn muốn xem chính xác commit KẾ TIẾP sẽ chứa gì. Lệnh nào?',
-            options: ['git diff', 'git diff HEAD', 'git log -p', 'git diff --staged'],
+            options: ['git diff --stat', 'git diff HEAD --stat', 'git log -p', 'git diff --staged'],
             correctIndex: 3, points: 1,
             explanation: 'EN: --staged (same as --cached) compares index with HEAD — that is the next commit. Plain git diff shows what is NOT staged; git diff HEAD mixes staged and unstaged, so it over-reports.|||VI: --staged (giống --cached) so index với HEAD — chính là commit kế tiếp. git diff trần cho thấy phần CHƯA staging; git diff HEAD gộp cả hai nên báo thừa.',
           },
@@ -1432,7 +1432,7 @@ ${slide('git-01', 15, 'Bảng tra nhanh Chương 1')}
             question: 'You only fix a typo in the last commit message with git commit --amend. The hash changes from 583d925 to something else. Why?|||Bạn chỉ sửa lỗi chính tả trong lời nhắn commit cuối bằng git commit --amend. Mã băm đổi từ 583d925 sang mã khác. Vì sao?',
             options: [
               'Git adds a random salt to every commit|||Git thêm một chuỗi ngẫu nhiên vào mỗi commit',
-              'The message is part of the content that is hashed, so different content ⇒ different hash|||Lời nhắn là một phần nội dung được băm, nội dung khác ⇒ mã băm khác',
+              'The message is part of the commit object|||Lời nhắn là một phần của đối tượng commit',
               'Amend re-uploads all the files|||Amend tải lại toàn bộ file',
               'The hash only encodes the time of the commit|||Mã băm chỉ mã hoá thời điểm commit',
             ],
@@ -1442,10 +1442,10 @@ ${slide('git-01', 15, 'Bảng tra nhanh Chương 1')}
           {
             question: 'A teammate rewrote commit B in the chain A–B–C–D (already pushed). Why does everyone else now see C and D as "different commits"?|||Một bạn cùng nhóm viết lại commit B trong chuỗi A–B–C–D (đã push). Vì sao mọi người thấy C và D thành “commit khác”?',
             options: [
-              'Because C and D contain B’s hash as their parent, so their own content — and hashes — change too|||Vì C và D chứa mã băm của B làm cha, nên nội dung — và mã băm — của chúng cũng đổi theo',
+              'C points to the new B, and D points to the new C|||C trỏ tới B mới, còn D trỏ tới C mới',
               'Because GitHub renames commits on every push|||Vì GitHub đổi tên commit mỗi lần push',
-              'Because their files changed|||Vì file của chúng bị đổi',
-              'They do not change — only B changes|||Chúng không đổi — chỉ B đổi',
+              'Git rewrote the snapshots of C and D when it changed the message on B|||Git ghi lại nội dung của C và D khi sửa lời nhắn của B',
+              'Only B changes because the later snapshots stayed the same|||Chỉ B đổi vì nội dung các commit sau vẫn giữ nguyên',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: The parent hash is inside each commit. New B ⇒ C must point to a new parent ⇒ new C ⇒ new D. The files in C and D can be byte-identical; they are still new commits. This is the root of "never rewrite shared history".|||VI: Mã băm của cha nằm bên trong mỗi commit. B mới ⇒ C phải trỏ tới cha mới ⇒ C mới ⇒ D mới. File trong C và D có thể y hệt; chúng vẫn là commit mới. Đây là gốc của luật “đừng viết lại lịch sử đã chia sẻ”.',
@@ -1453,10 +1453,10 @@ ${slide('git-01', 15, 'Bảng tra nhanh Chương 1')}
           {
             question: 'You changed 1 line in a 5,000-file project and committed. Roughly how much NEW data did Git store?|||Bạn sửa 1 dòng trong dự án 5.000 file rồi commit. Git lưu thêm khoảng bao nhiêu dữ liệu MỚI?',
             options: [
-              'A full copy of all 5,000 files|||Một bản sao đầy đủ của cả 5.000 file',
+              'A new snapshot of all 5,000 files and folders|||Bản sao mới của cả 5.000 file và thư mục',
               'Only a text diff of that one line|||Chỉ một bản diff văn bản của đúng dòng đó',
               'Nothing until you push|||Không gì cho tới khi push',
-              'One new blob for that file, new trees along its path, and one commit object|||Một blob mới cho file đó, các tree mới trên đường dẫn của nó, và một đối tượng commit',
+              'A blob, updated trees and a commit|||Một blob, các tree mới và một commit',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: A commit is a full snapshot conceptually, but unchanged files reuse their existing blobs. Only the changed file’s blob, the trees on its path, and the commit are new. (Packfiles later store deltas too — Chapter 9.) It is not "only a diff": Git’s model is snapshots.|||VI: Về mặt khái niệm commit là ảnh chụp trọn vẹn, nhưng file không đổi dùng lại blob cũ. Chỉ blob của file bị sửa, các tree trên đường dẫn và commit là mới. (Packfile về sau còn nén delta — Chương 9.) Không phải “chỉ lưu diff”: mô hình của Git là ảnh chụp.',
@@ -1465,7 +1465,7 @@ ${slide('git-01', 15, 'Bảng tra nhanh Chương 1')}
             question: 'One file contains a bug fix, a variable rename, and a debug console.log. Best way to commit?|||Một file chứa phần sửa lỗi, phần đổi tên biến, và một dòng console.log debug. Cách commit tốt nhất?',
             options: [
               'git add . then one commit "fix bug + rename + log"|||git add . rồi một commit "fix bug + rename + log"',
-              'git add -p: stage the fix → commit, stage the rename → commit, leave the log unstaged and restore it|||git add -p: staging phần sửa lỗi → commit, staging phần đổi tên → commit, để dòng log ngoài rồi restore',
+              'Use git add -p for separate commits and leave the log unstaged|||Dùng git add -p để commit riêng từng phần, bỏ lại dòng log',
               'Copy the file, undo half the changes by hand, commit, then paste back|||Chép file ra, xoá tay một nửa thay đổi, commit, rồi dán lại',
               'Commit everything, then fix the message later|||Commit hết rồi sửa lời nhắn sau',
             ],
@@ -1475,28 +1475,28 @@ ${slide('git-01', 15, 'Bảng tra nhanh Chương 1')}
           {
             question: 'Which commit subject follows the conventions taught in 1.4?|||Tiêu đề commit nào theo đúng quy ước bài 1.4?',
             options: [
-              'Updated some stuff.|||Updated some stuff.',
-              'fixed the login bug that john found yesterday when testing on safari and chrome browsers|||fixed the login bug that john found yesterday when testing on safari and chrome browsers',
-              'fix(auth): reject login when email is unverified|||fix(auth): chặn đăng nhập khi email chưa xác minh',
-              'WIP|||WIP',
+              'Updated the password check in login',
+              'fixed login on safari and chrome',
+              'fix(auth): reject unverified users',
+              'auth - fix unverified email sign-in',
             ],
             correctIndex: 2, points: 1,
-            explanation: 'EN: type(scope): imperative summary, short, no trailing period. The long one is past tense and far over 72 characters — the "why" belongs in the body. "Updated some stuff." and "WIP" say nothing a year later.|||VI: type(phạm vi): tóm tắt thể mệnh lệnh, ngắn, không chấm cuối. Câu dài dùng thì quá khứ và vượt xa 72 ký tự — phần “vì sao” thuộc về thân. "Updated some stuff." và "WIP" sau một năm chẳng nói được gì.',
+            explanation: 'EN: The convention here is type(scope): followed by a short imperative summary without a period. “Updated” and “fixed” use past tense. The line starting with “auth -” does not follow the type(scope): format.|||VI: Quy ước ở đây là type(scope): rồi đến mô tả ngắn dạng mệnh lệnh, không có dấu chấm cuối. “Updated” và “fixed” dùng thì quá khứ. Dòng bắt đầu bằng “auth -” không theo định dạng type(scope):.',
           },
           {
             question: 'You committed .env last week. Today you add ".env" to .gitignore, but git status still shows " M .env" after editing it. Why, and what fixes it?|||Tuần trước bạn đã commit .env. Hôm nay bạn thêm ".env" vào .gitignore, nhưng sửa .env xong git status vẫn hiện " M .env". Vì sao, và sửa thế nào?',
             options: [
-              '.gitignore needs a restart of the terminal|||Phải khởi động lại terminal để .gitignore có hiệu lực',
+              'Git caches ignore rules. Restart the terminal and stage .gitignore.|||Git lưu quy tắc ignore trong bộ nhớ. Mở lại terminal rồi stage .gitignore.',
               'The pattern must be written "/.env*"|||Phải viết mẫu thành "/.env*"',
-              'Delete the .gitignore and create it again|||Xoá .gitignore rồi tạo lại',
-              '.gitignore only affects untracked files; run git rm --cached .env and commit|||.gitignore chỉ tác dụng với file chưa theo dõi; chạy git rm --cached .env rồi commit',
+              'Delete the .gitignore and create it again.|||Xoá .gitignore rồi tạo lại.',
+              'The file is tracked. Run git rm --cached .env and commit.|||File đã được theo dõi. Chạy git rm --cached .env rồi commit.',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: Once a file is tracked, ignore rules no longer apply to it. git rm --cached removes it from the index (keeps it on disk) and the next commit stops tracking it. The secret is still in old commits — rotate the key and clean history (Chapter 8).|||VI: Một khi file đã được theo dõi, luật ignore không còn áp cho nó. git rm --cached gỡ nó khỏi index (giữ trên đĩa) và commit kế tiếp ngừng theo dõi nó. Bí mật vẫn nằm trong commit cũ — đổi khoá và dọn lịch sử (Chương 8).',
           },
           {
             question: 'You staged the wrong file and want it OUT of the next commit, without losing your edits. Which command?|||Bạn lỡ staging nhầm file và muốn gỡ nó RA khỏi commit kế tiếp mà không mất phần đã sửa. Lệnh nào?',
-            options: ['git restore --staged config.js', 'git restore config.js', 'git rm config.js', 'git reset --hard'],
+            options: ['git restore --staged config.js', 'git restore --worktree config.js', 'git rm --force config.js', 'git reset --hard HEAD'],
             correctIndex: 0, points: 1,
             explanation: 'EN: --staged copies HEAD’s version back into the index only; your working file is untouched. Plain git restore overwrites the working file (edits lost), git rm deletes it, and reset --hard wipes every uncommitted change.|||VI: --staged chép bản của HEAD trở lại index thôi; file đang sửa không bị đụng. git restore trần ghi đè file đang sửa (mất công), git rm xoá file, còn reset --hard xoá sạch mọi thay đổi chưa commit.',
           },
@@ -1504,7 +1504,7 @@ ${slide('git-01', 15, 'Bảng tra nhanh Chương 1')}
           {
             question: "git status -s prints \"A  notes.txt\". What does it mean?|||git status -s prints \"A  notes.txt\". What does it mean?",
             options: [
-              "notes.txt is new and staged, with no further edits since staging",
+              "notes.txt is staged as a new file",
               "notes.txt is untracked and ignored",
               "notes.txt was added in the last commit",
               "notes.txt has a merge conflict",
@@ -1516,7 +1516,7 @@ ${slide('git-01', 15, 'Bảng tra nhanh Chương 1')}
             question: "A .gitignore contains only the line \"logs/\". Which path is ignored?|||A .gitignore contains only the line \"logs/\". Which path is ignored?",
             options: [
               "A file named logs in the project root",
-              "a/logs/x.txt, a file inside a folder named logs",
+              "a/logs/x.txt, inside a directory named logs",
               "Every file whose name ends in .logs",
               "Nothing, because the pattern must start with /",
             ],
@@ -1548,10 +1548,10 @@ ${slide('git-01', 15, 'Bảng tra nhanh Chương 1')}
           {
             question: "You staged every change with git add . and then ran git diff (no options). What do you see?|||You staged every change with git add . and then ran git diff (no options). What do you see?",
             options: [
-              "Nothing, because the working tree equals the index",
-              "All the staged changes",
-              "Only the changes of the last commit",
-              "An error: nothing to compare",
+              "No output. The index matches the files.",
+              "All the staged changes.",
+              "Only the changes of the last commit.",
+              "An error: nothing to compare.",
             ],
             correctIndex: 0, points: 1,
             explanation: "EN: Plain git diff compares the working tree with the index. After git add . they are equal, so the output is empty. Use git diff --staged to see what will be committed.|||VI: git diff trần so thư mục làm việc với index. Sau git add . hai bên bằng nhau nên output trống. Dùng git diff --staged để xem thứ sẽ được commit.",
@@ -1560,7 +1560,7 @@ ${slide('git-01', 15, 'Bảng tra nhanh Chương 1')}
             question: "secret.txt is tracked. You run git rm --cached secret.txt. What is true right after?|||secret.txt is tracked. You run git rm --cached secret.txt. What is true right after?",
             options: [
               "The file is deleted from disk and from the index",
-              "It is removed from the index only; status shows \"D  secret.txt\" and \"?? secret.txt\"",
+              "The file stays on disk but leaves the index",
               "It is removed from every past commit",
               "Nothing changes until you push",
             ],
@@ -1572,7 +1572,7 @@ ${slide('git-01', 15, 'Bảng tra nhanh Chương 1')}
             options: [
               "v3",
               "The version from HEAD",
-              "v2, the staged version",
+              "v2, from the index",
               "An empty file",
             ],
             correctIndex: 2, points: 1,
@@ -1592,8 +1592,8 @@ ${slide('git-01', 15, 'Bảng tra nhanh Chương 1')}
           {
             question: "Which Conventional Commits subject is right for a change that only edits README.md?|||Which Conventional Commits subject is right for a change that only edits README.md?",
             options: [
-              "docs: explain how to run the app locally",
-              "feat: README updated.",
+              "docs: explain setup",
+              "feat: update README",
               "fix(readme): Updated readme file",
               "chore - docs readme",
             ],

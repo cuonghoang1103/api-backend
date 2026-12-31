@@ -3394,7 +3394,7 @@ ${slide('lx-09', 31, 'Bảng tra nhanh Chương 9 (2/2)')}
             options: [
               'The DNS change has not propagated yet; wait for the TTL|||Thay đổi DNS chưa lan truyền; hãy chờ hết TTL',
               'dig asked a different resolver that still has a cached answer|||dig hỏi một bộ phân giải khác vẫn còn câu trả lời cũ trong bộ đệm',
-              'The files entry in nsswitch makes /etc/hosts take priority over DNS.|||Mục files trong nsswitch cho /etc/hosts được ưu tiên hơn DNS.',
+              'The files entry in nsswitch makes /etc/hosts take priority over DNS|||Mục files trong nsswitch cho /etc/hosts được ưu tiên hơn DNS',
               'Node caches DNS answers forever, so the app must be restarted|||Node lưu tạm câu trả lời DNS vĩnh viễn, nên phải khởi động lại app',
             ],
             correctIndex: 2,
@@ -3404,7 +3404,7 @@ ${slide('lx-09', 31, 'Bảng tra nhanh Chương 9 (2/2)')}
           {
             question: 'A deploy script runs dig +short "$host" >/dev/null && echo "DNS ok". The DNS server replies NXDOMAIN for the mistyped name. What does the line do?|||Script deploy chạy dig +short "$host" >/dev/null && echo "DNS ok". Máy chủ DNS trả về NXDOMAIN vì bạn gõ sai tên. Dòng lệnh làm gì?',
             options: [
-              'It prints "DNS ok" because dig exits 0 for NXDOMAIN.|||Lệnh in "DNS ok" vì dig trả mã 0 khi nhận NXDOMAIN.',
+              'It prints "DNS ok" because dig exits 0 for NXDOMAIN|||Lệnh in "DNS ok" vì dig trả mã 0 khi nhận NXDOMAIN',
               'Prints nothing, because dig exits 1 for a missing name|||Không in gì, vì dig thoát 1 khi tên không tồn tại',
               'Prints an error to stderr and exits 9|||In lỗi ra stderr và thoát 9',
               'Hangs until the resolver times out, then prints nothing|||Treo tới khi bộ phân giải hết giờ, rồi không in gì',
@@ -3465,7 +3465,7 @@ ${slide('lx-09', 31, 'Bảng tra nhanh Chương 9 (2/2)')}
             question: 'On your laptop you run ssh -fN -R 19097:localhost:19096 vps. Which statement is true?|||Trên laptop bạn chạy ssh -fN -R 19097:localhost:19096 vps. Câu nào đúng?',
             options: [
               'Port 19097 opens on the laptop and forwards to port 19096 on the vps|||Cổng 19097 mở trên laptop và chuyển tới cổng 19096 của vps',
-              'Port 19097 on the VPS forwards to localhost:19096 on your laptop via SSH.|||Cổng 19097 trên VPS chuyển tiếp tới localhost:19096 trên laptop qua SSH.',
+              'Port 19097 on the VPS forwards to localhost:19096 on your laptop via SSH|||Cổng 19097 trên VPS chuyển tiếp tới localhost:19096 trên laptop qua SSH',
               'Port 19097 opens on the vps on 0.0.0.0, so the whole internet can reach your laptop|||Cổng 19097 mở trên vps ở 0.0.0.0, nên cả internet với tới được laptop của bạn',
               'Nothing listens until the first connection arrives through the tunnel|||Chẳng có gì nghe cho tới khi kết nối đầu tiên đi qua đường hầm',
             ],
@@ -3488,10 +3488,10 @@ ${slide('lx-09', 31, 'Bảng tra nhanh Chương 9 (2/2)')}
           {
             question: 'Ubuntu 24.04 VPS: you add "Port 993" to /etc/ssh/sshd_config and run systemctl restart ssh. sshd -T | grep ^port prints "port 993", but ss -tlnp shows only :22, owned by systemd (pid 1). What is the correct fix?|||VPS Ubuntu 24.04: bạn thêm "Port 993" vào /etc/ssh/sshd_config và chạy systemctl restart ssh. sshd -T | grep ^port in "port 993", nhưng ss -tlnp chỉ thấy :22, do systemd (pid 1) giữ. Cách sửa đúng là gì?',
             options: [
-              'Keep both Port lines, run systemctl daemon-reload and restart ssh.socket.|||Giữ cả hai dòng Port, chạy systemctl daemon-reload rồi restart ssh.socket.',
+              'Keep both Port lines, run systemctl daemon-reload and restart ssh.socket|||Giữ cả hai dòng Port, chạy systemctl daemon-reload rồi restart ssh.socket',
               'Run systemctl restart ssh again; the first restart only reloads the config|||Chạy systemctl restart ssh lần nữa; lần restart đầu chỉ nạp lại cấu hình',
               'Edit ssh.service and add -p 993 to ExecStart|||Sửa ssh.service và thêm -p 993 vào ExecStart',
-              'Allow 993 in UFW so ss can display the listening port.|||Mở 993 trong UFW để ss hiện cổng đang nghe.',
+              'Allow 993 in UFW so ss can display the listening port|||Mở 993 trong UFW để ss hiện cổng đang nghe',
             ],
             correctIndex: 0,
             points: 1,

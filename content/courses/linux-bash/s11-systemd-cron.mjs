@@ -2970,7 +2970,7 @@ ${slide('lx-11', 25, 'Bảng tra nhanh Chương 11 (2/2)')}
             options: [
               'No warning. Stop and start separately to reread the file.|||Không có cảnh báo. Bạn stop rồi start riêng để đọc lại file.',
               'The unit changed on disk. Run daemon-reload, then restart it.|||File unit đã đổi. Chạy daemon-reload rồi restart dịch vụ.',
-              'An error that RestartSec only accepts whole minutes|||Một lỗi rằng RestartSec chỉ nhận số phút tròn',
+              'An error that RestartSec only accepts whole minutes.|||Một lỗi rằng RestartSec chỉ nhận số phút tròn.',
               'No warning. The change takes effect after a reboot.|||Không có cảnh báo. Thiết lập có hiệu lực sau khi khởi động lại.',
             ],
             correctIndex: 1,
@@ -2980,10 +2980,10 @@ ${slide('lx-11', 25, 'Bảng tra nhanh Chương 11 (2/2)')}
           {
             question: 'ExecStart=node dist/index.js fails with status=203/EXEC on a VPS where Node is installed only through nvm. The service uses the default search path and ExecStart=python3 server.py works. Why?|||ExecStart=node dist/index.js lỗi status=203/EXEC trên VPS chỉ cài Node qua nvm. Dịch vụ dùng đường dẫn tìm lệnh mặc định và ExecStart=python3 server.py chạy được. Vì sao?',
             options: [
-              'systemd requires absolute paths even for programs in /usr/bin.|||systemd yêu cầu đường dẫn tuyệt đối kể cả với lệnh trong /usr/bin.',
-              'The relative path dist/index.js prevents systemd from executing node.|||Đường dẫn tương đối dist/index.js khiến systemd không thực thi được node.',
+              'systemd requires absolute paths even for programs in /usr/bin|||systemd yêu cầu đường dẫn tuyệt đối kể cả với lệnh trong /usr/bin',
+              'The relative path dist/index.js prevents systemd from executing node|||Đường dẫn tương đối dist/index.js khiến systemd không thực thi được node',
               'Node.js needs Type=forking under systemd|||Node.js cần Type=forking khi chạy dưới systemd',
-              'The service’s search path omits nvm. Use the full path to node.|||Đường dẫn tìm lệnh của dịch vụ thiếu nvm. Dùng đường dẫn đầy đủ tới node.',
+              'The service’s search path omits nvm. Use the full path to node|||Đường dẫn tìm lệnh của dịch vụ thiếu nvm. Dùng đường dẫn đầy đủ tới node',
             ],
             correctIndex: 3,
             points: 1,
@@ -3006,7 +3006,7 @@ ${slide('lx-11', 25, 'Bảng tra nhanh Chương 11 (2/2)')}
             options: [
               'It is stopped immediately, because Requires= propagates every failure|||Nó bị dừng ngay, vì Requires= lan theo mọi lỗi',
               'It is restarted together with db|||Nó được khởi động lại cùng db',
-              'It keeps running because the crash was not an explicit stop.|||Dịch vụ vẫn chạy vì db bị crash chứ không có lệnh stop.',
+              'It keeps running because the crash was not an explicit stop|||Dịch vụ vẫn chạy vì db bị crash chứ không có lệnh stop',
               'It becomes failed with result ’dependency’|||Nó thành failed với kết quả ’dependency’',
             ],
             correctIndex: 2,
@@ -3017,9 +3017,9 @@ ${slide('lx-11', 25, 'Bảng tra nhanh Chương 11 (2/2)')}
             question: 'On Ubuntu 24.04, your backup script uses Node installed via nvm in ~/.bashrc. It works in your terminal but cron mails "node: command not found". Cron’s PATH includes /usr/local/bin. What is the cause?|||Trên Ubuntu 24.04, script backup dùng Node do nvm thiết lập trong ~/.bashrc. Script chạy được trong terminal nhưng cron gửi thư báo "node: command not found". PATH của cron có /usr/local/bin. Nguyên nhân là gì?',
             options: [
               'cron runs every job as root, which has no node|||cron chạy mọi công việc bằng root, mà root không có node',
-              'Cron skips the startup files that add nvm to PATH.|||Cron bỏ qua file khởi tạo thêm thư mục của nvm vào PATH.',
-              'Cron ignores /usr/local/bin even when it appears in PATH.|||Cron bỏ qua /usr/local/bin dù thư mục này có trong PATH.',
-              'The shell used by cron cannot execute Node binaries.|||Shell mà cron dùng không chạy được file thực thi Node.',
+              'Cron skips the startup files that add nvm to PATH|||Cron bỏ qua file khởi tạo thêm thư mục của nvm vào PATH',
+              'Cron ignores /usr/local/bin even when it appears in PATH|||Cron bỏ qua /usr/local/bin dù thư mục này có trong PATH',
+              'The shell used by cron cannot execute Node binaries|||Shell mà cron dùng không chạy được file thực thi Node',
             ],
             correctIndex: 1,
             points: 1,
@@ -3028,9 +3028,9 @@ ${slide('lx-11', 25, 'Bảng tra nhanh Chương 11 (2/2)')}
           {
             question: 'You create /etc/cron.d/app.cleanup containing "* * * * * root touch /tmp/x". Two minutes later /tmp/x does not exist and journalctl -t CRON shows nothing about it. Fix?|||Bạn tạo /etc/cron.d/app.cleanup chứa "* * * * * root touch /tmp/x". Hai phút sau /tmp/x không có và journalctl -t CRON không có dòng nào về nó. Sửa thế nào?',
             options: [
-              'Rename it to app-cleanup so cron accepts the filename.|||Đổi tên thành app-cleanup để cron chấp nhận tên file.',
+              'Rename it to app-cleanup so cron accepts the filename|||Đổi tên thành app-cleanup để cron chấp nhận tên file',
               'Remove "root": cron.d uses the five-field user format|||Bỏ chữ "root": cron.d dùng định dạng năm trường của người dùng',
-              'Use chmod +x because cron needs an executable file.|||Dùng chmod +x vì cron cần file có quyền chạy.',
+              'Use chmod +x because cron needs an executable file|||Dùng chmod +x vì cron cần file có quyền chạy',
               'Restart cron: it only reads cron.d at boot|||Khởi động lại cron: nó chỉ đọc cron.d lúc khởi động',
             ],
             correctIndex: 0,
@@ -3041,9 +3041,9 @@ ${slide('lx-11', 25, 'Bảng tra nhanh Chương 11 (2/2)')}
             question: 'The VPS clock is UTC. A teammate writes "0 2 * * * /usr/local/bin/backup.sh" meaning 2am Vietnam time, and adds CRON_TZ=Asia/Ho_Chi_Minh at the top of the crontab. On Ubuntu 24.04, when does the job run?|||Đồng hồ VPS là UTC. Bạn cùng nhóm viết "0 2 * * * /usr/local/bin/backup.sh" với ý 2 giờ sáng giờ Việt Nam, và thêm CRON_TZ=Asia/Ho_Chi_Minh ở đầu crontab. Trên Ubuntu 24.04, công việc chạy lúc nào?',
             options: [
               '02:00 in Vietnam because cron reads CRON_TZ|||02:00 ở Việt Nam vì cron đọc CRON_TZ',
-              'The job is skipped because cron rejects unknown variables.|||Job bị bỏ qua vì cron từ chối biến lạ.',
+              'The job is skipped because cron rejects unknown variables|||Job bị bỏ qua vì cron từ chối biến lạ',
               '19:00 Vietnam time, because cron subtracts the offset|||19:00 giờ Việt Nam, vì cron trừ đi độ lệch',
-              '09:00 in Vietnam, because Ubuntu cron uses the server’s UTC time.|||09:00 ở Việt Nam vì cron dùng giờ UTC của máy chủ.',
+              '09:00 in Vietnam, because Ubuntu cron uses the server’s UTC time|||09:00 ở Việt Nam vì cron dùng giờ UTC của máy chủ',
             ],
             correctIndex: 3,
             points: 1,
@@ -3064,9 +3064,9 @@ ${slide('lx-11', 25, 'Bảng tra nhanh Chương 11 (2/2)')}
           {
             question: '/etc/ssh/sshd_config.d/ holds 50-cloud-init.conf (PasswordAuthentication yes) and 99-hardening.conf (PasswordAuthentication no, PermitRootLogin no). sshd -T shows passwordauthentication yes and permitrootlogin no. What fixes it?|||/etc/ssh/sshd_config.d/ có 50-cloud-init.conf (PasswordAuthentication yes) và 99-hardening.conf (PasswordAuthentication no, PermitRootLogin no). sshd -T in passwordauthentication yes và permitrootlogin no. Sửa thế nào?',
             options: [
-              'Rename it to 01-hardening.conf so sshd reads your setting first.|||Đổi tên thành 01-hardening.conf để sshd đọc thiết lập của bạn trước.',
+              'Rename it to 01-hardening.conf so sshd reads your setting first|||Đổi tên thành 01-hardening.conf để sshd đọc thiết lập của bạn trước',
               'Rename it to 100-hardening.conf so it is read last and wins|||Đổi tên thành 100-hardening.conf để nó được đọc cuối cùng và thắng',
-              'Reload ssh because sshd -T reports the daemon’s cached values.|||Reload ssh vì sshd -T hiện giá trị daemon đang giữ trong bộ nhớ.',
+              'Reload ssh because sshd -T reports the daemon’s cached values|||Reload ssh vì sshd -T hiện giá trị daemon đang giữ trong bộ nhớ',
               'Fix a typo: PermitRootLogin worked, so the other line must be misspelled|||Sửa lỗi chính tả: PermitRootLogin đã ăn, nên dòng kia chắc gõ sai',
             ],
             correctIndex: 0,
@@ -3076,8 +3076,8 @@ ${slide('lx-11', 25, 'Bảng tra nhanh Chương 11 (2/2)')}
           {
             question: 'On Ubuntu 24.04 you add "Port 2222" to a drop-in and run systemctl restart ssh. sshd -T | grep ^port prints port 2222, but ss -tlnp still shows only :22 (owned by systemd). What is the next step?|||Trên Ubuntu 24.04 bạn thêm "Port 2222" vào một drop-in rồi chạy systemctl restart ssh. sshd -T | grep ^port in port 2222, nhưng ss -tlnp vẫn chỉ thấy :22 (do systemd giữ). Bước tiếp theo là gì?',
             options: [
-              'Reboot to make the new port take effect.|||Khởi động lại máy để cổng mới có hiệu lực.',
-              'Run systemctl daemon-reload, then restart ssh.socket.|||Chạy systemctl daemon-reload rồi restart ssh.socket.',
+              'Reboot to make the new port take effect|||Khởi động lại máy để cổng mới có hiệu lực',
+              'Run systemctl daemon-reload, then restart ssh.socket|||Chạy systemctl daemon-reload rồi restart ssh.socket',
               'Put the Port line in sshd_config itself, drop-ins cannot set Port|||Đặt dòng Port vào chính sshd_config, drop-in không đặt được Port',
               'systemctl reload ssh instead of restart|||systemctl reload ssh thay cho restart',
             ],

@@ -2618,7 +2618,7 @@ ${slide('lx-10', 27, 'Bảng tra nhanh Chương 10 (2/2)')}
             question: 'The deploy guard is free_gb=$(df -BG --output=avail / | tail -1 | tr -dc 0-9); (( free_gb >= 5 )) || die "only ${free_gb}GB". GNU df sees 4.01 GiB available. What happens?|||Script deploy kiểm tra dung lượng bằng free_gb=$(df -BG --output=avail / | tail -1 | tr -dc 0-9); (( free_gb >= 5 )) || die "only ${free_gb}GB". GNU df thấy còn trống 4,01 GiB. Chuyện gì xảy ra?',
             options: [
               'die runs: "only 4GB"|||die chạy: "only 4GB"',
-              'The guard passes because df -BG rounds up to 5G.|||Điều kiện đạt vì df -BG làm tròn lên 5G.',
+              'The guard passes because df -BG rounds up to 5G|||Điều kiện đạt vì df -BG làm tròn lên 5G',
               'bash reports a syntax error because 4.01 is not an integer|||bash báo lỗi cú pháp vì 4.01 không phải số nguyên',
               'df prints 4.01G and tr turns it into 401, so the guard passes|||df in 4.01G và tr biến nó thành 401, nên chốt cho qua',
             ],
@@ -2667,7 +2667,7 @@ ${slide('lx-10', 27, 'Bảng tra nhanh Chương 10 (2/2)')}
             options: [
               'The journal is volatile and was lost; nothing can be recovered|||Journal chỉ nằm trong RAM và đã mất; chẳng khôi phục được gì',
               'The service logs to a file, so journalctl cannot see it; read /var/log/worker.log|||Dịch vụ ghi ra file nên journalctl không thấy; hãy đọc /var/log/worker.log',
-              'The filter can hide OOM events. Drop -p and check journalctl -k.|||Bộ lọc có thể che sự kiện OOM. Bỏ -p và xem journalctl -k.',
+              'The filter can hide OOM events. Drop -p and check journalctl -k|||Bộ lọc có thể che sự kiện OOM. Bỏ -p và xem journalctl -k',
               'journalctl needs sudo to show error-level lines|||journalctl cần sudo mới hiện được các dòng mức lỗi',
             ],
             correctIndex: 2,
@@ -2677,7 +2677,7 @@ ${slide('lx-10', 27, 'Bảng tra nhanh Chương 10 (2/2)')}
           {
             question: 'Your app opens app.log once and keeps writing. logrotate uses "rotate 3 / create 0640 root root" with no postrotate. After a forced rotation, wc -l shows app.log at 0 lines and app.log.1 growing from 10 to 20. What fixes it?|||Ứng dụng của bạn mở app.log một lần rồi cứ thế ghi. logrotate dùng "rotate 3 / create 0640 root root" và không có postrotate. Sau một lần ép xoay vòng, wc -l cho thấy app.log đứng ở 0 dòng còn app.log.1 tăng từ 10 lên 20. Cách nào sửa được?',
             options: [
-              'Use postrotate to tell the app to reopen app.log.|||Dùng postrotate để yêu cầu ứng dụng mở lại app.log.',
+              'Use postrotate to tell the app to reopen app.log|||Dùng postrotate để yêu cầu ứng dụng mở lại app.log',
               'Add compress so the old file stops growing|||Thêm compress để file cũ thôi lớn lên',
               'Change create 0640 to create 0666 so the app can write to the new file|||Đổi create 0640 thành create 0666 để ứng dụng ghi được vào file mới',
               'Add missingok and notifempty|||Thêm missingok và notifempty',
@@ -2689,7 +2689,7 @@ ${slide('lx-10', 27, 'Bảng tra nhanh Chương 10 (2/2)')}
           {
             question: 'A backup job in a container has cron "0 7 * * *", meant for 07:00 Vietnam time, but runs at 14:00. docker run --rm -e TZ=Asia/Ho_Chi_Minh ubuntu:24.04 date prints "Mon Sep 28 15:23:57 Asia 2026" while the Mac says 22:23. What is going on?|||Một việc sao lưu trong container có cron "0 7 * * *", định chạy lúc 07:00 giờ Việt Nam, nhưng lại chạy lúc 14:00. docker run --rm -e TZ=Asia/Ho_Chi_Minh ubuntu:24.04 date in "Mon Sep 28 15:23:57 Asia 2026" trong khi Mac báo 22:23. Chuyện gì đang xảy ra?',
             options: [
-              'Without tzdata, the image lacks the zone file and uses UTC.|||Thiếu tzdata nên image không có file múi giờ và dùng UTC.',
+              'Without tzdata, the image lacks the zone file and uses UTC|||Thiếu tzdata nên image không có file múi giờ và dùng UTC',
               'The time zone is right; "Asia" is just how date abbreviates it|||Múi giờ đúng rồi; "Asia" chỉ là cách date viết tắt nó',
               'TZ only takes effect after the container restarts twice|||TZ chỉ có hiệu lực sau khi container khởi động lại hai lần',
               'Use TZ=UTC+7, the POSIX way to say Vietnam time|||Dùng TZ=UTC+7, cách viết giờ Việt Nam theo POSIX',

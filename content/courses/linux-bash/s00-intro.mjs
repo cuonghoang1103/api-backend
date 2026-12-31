@@ -2508,7 +2508,7 @@ ${slide('lx-00', 38, 'Bảng tra nhanh Mục 0 (2/2)')}
           {
             question: 'type ls prints "ls is /usr/bin/ls" but type cd prints "cd is a shell builtin". Why can cd not simply be a program in /usr/bin like ls?|||type ls in "ls is /usr/bin/ls" còn type cd in "cd is a shell builtin". Vì sao cd không thể đơn giản là một chương trình trong /usr/bin như ls?',
             options: [
-              'Because cd is used so often that loading it from disk every time would make the shell noticeably slower|||Vì cd được dùng quá thường xuyên, nạp nó từ đĩa mỗi lần sẽ làm shell chậm đi thấy rõ',
+              'Because cd is used so often that loading it from disk every time would make the shell noticeably slower.|||Vì cd được dùng quá thường xuyên, nạp nó từ đĩa mỗi lần sẽ làm shell chậm đi thấy rõ.',
               'An external cd runs in a child process. Changing its directory leaves the parent shell where it was.|||Lệnh cd bên ngoài chạy trong tiến trình con. Khi nó đổi thư mục, shell cha vẫn ở chỗ cũ.',
               'A program in /usr/bin needs root privileges to change the shell’s directory.|||Chương trình trong /usr/bin cần quyền root để đổi thư mục của shell.',
               'An external cd could update PWD, but Bash would reset it at the next prompt.|||Lệnh cd bên ngoài có thể sửa PWD, nhưng Bash sẽ đặt lại biến này khi hiện dấu nhắc.',
@@ -2533,7 +2533,7 @@ ${slide('lx-00', 38, 'Bảng tra nhanh Mục 0 (2/2)')}
               'Add set -u at the top of the script, so any empty variable becomes an error|||Thêm set -u ở đầu script, để mọi biến rỗng đều thành lỗi',
               'Write rm -rf "$BUILD_DIR"/* instead, moving the slash outside the quotes|||Viết rm -rf "$BUILD_DIR"/* , đưa dấu gạch chéo ra ngoài dấu nháy',
               'Add set -e at the top, so the script stops as soon as rm returns an error|||Thêm set -e ở đầu script, để script dừng ngay khi rm trả về lỗi',
-              'Use rm -rf "${BUILD_DIR:?BUILD_DIR is empty}/"* to reject unset or empty values.|||Dùng rm -rf "${BUILD_DIR:?}/"* để chặn cả biến chưa đặt lẫn biến rỗng.',
+              'Use rm -rf "${BUILD_DIR:?BUILD_DIR is empty}/"* to reject unset or empty values|||Dùng rm -rf "${BUILD_DIR:?}/"* để chặn cả biến chưa đặt lẫn biến rỗng',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: ${VAR:?msg} stops when VAR is unset OR empty (real output: "BUILD_DIR: BUILD_DIR is empty", or "parameter null or not set" without a message). set -u is the tempting answer but only catches variables that were never set: with BUILD_DIR="" it still printed rm -rf /bin /boot … in the course container. Moving the slash changes nothing, and set -e reacts only AFTER rm has already run.|||VI: ${VAR:?thông báo} dừng khi VAR chưa đặt HOẶC rỗng (output thật: "BUILD_DIR: BUILD_DIR is empty", hoặc "parameter null or not set" nếu không có thông báo). set -u là đáp án hấp dẫn nhưng chỉ bắt biến chưa từng đặt: với BUILD_DIR="" nó vẫn in rm -rf /bin /boot … trong container của khoá. Dời dấu gạch chéo không đổi gì, còn set -e chỉ phản ứng SAU KHI rm đã chạy xong.',
@@ -2541,7 +2541,7 @@ ${slide('lx-00', 38, 'Bảng tra nhanh Mục 0 (2/2)')}
           {
             question: 'A teammate on Windows pushes deploy.sh. On the Ubuntu VPS, ./deploy.sh prints "cannot execute: required file not found" and bash deploy.sh prints "$\'\\r\': command not found". The command file deploy.sh says "with CRLF line terminators". What fixes it?|||Một bạn dùng Windows đẩy lên deploy.sh. Trên VPS Ubuntu, ./deploy.sh in "cannot execute: required file not found" còn bash deploy.sh in "$\'\\r\': command not found". Lệnh file deploy.sh báo "with CRLF line terminators". Sửa bằng gì?',
             options: [
-              'Convert CRLF to LF with sed -i \'s/\\r$//\' deploy.sh and set VS Code to save the script with LF.|||Đổi CRLF sang LF bằng sed -i \'s/\\r$//\' deploy.sh rồi lưu các lần sửa sau với LF.',
+              'Convert CRLF to LF with sed -i \'s/\\r$//\' deploy.sh and set VS Code to save the script with LF|||Đổi CRLF sang LF bằng sed -i \'s/\\r$//\' deploy.sh rồi lưu các lần sửa sau với LF',
               'chmod +x deploy.sh, because "required file not found" means the execute permission is missing|||chmod +x deploy.sh, vì "required file not found" nghĩa là thiếu quyền thực thi',
               'Run it with sudo ./deploy.sh, since only root can execute scripts that came from another machine|||Chạy bằng sudo ./deploy.sh, vì chỉ root mới được chạy script đến từ máy khác',
               'Install bash on the VPS with apt, because the error says the interpreter file is not found|||Cài bash lên VPS bằng apt, vì lỗi nói không tìm thấy file trình thông dịch',
@@ -2565,7 +2565,7 @@ ${slide('lx-00', 38, 'Bảng tra nhanh Mục 0 (2/2)')}
             options: [
               'Switch the distribution back to WSL 1 with wsl --set-version, since WSL 1 has no virtual machine to slow it down|||Chuyển bản phân phối về WSL 1 bằng wsl --set-version, vì WSL 1 không có máy ảo làm chậm',
               'Give the Linux distribution more memory in .wslconfig; the slowness is caused by swapping|||Cấp thêm bộ nhớ cho bản phân phối trong .wslconfig; chậm là do phải dùng swap',
-              'Keep the project in the Linux filesystem at ~/du-an and open it with the VS Code WSL extension.|||Đặt dự án trong hệ thống file Linux ở ~/du-an và mở bằng tiện ích WSL của VS Code.',
+              'Keep the project in the Linux filesystem at ~/du-an and open it with the VS Code WSL extension|||Đặt dự án trong hệ thống file Linux ở ~/du-an và mở bằng tiện ích WSL của VS Code',
               'Run PowerShell as administrator before starting WSL so that it gets full access to the C: drive|||Mở PowerShell bằng quyền quản trị trước khi vào WSL để nó có toàn quyền trên ổ C:',
             ],
             correctIndex: 2, points: 1,
@@ -2577,7 +2577,7 @@ ${slide('lx-00', 38, 'Bảng tra nhanh Mục 0 (2/2)')}
               'Run ls --help again with sudo, because the help text is protected on macOS|||Chạy lại ls --help bằng sudo, vì phần trợ giúp bị bảo vệ trên macOS',
               'Use help ls -m, because help needs a format flag for external commands|||Dùng help ls -m, vì help cần cờ định dạng khi hỏi lệnh bên ngoài',
               'Switch the login shell to bash with chsh -s /bin/bash, and then --help will work|||Đổi shell đăng nhập sang bash bằng chsh -s /bin/bash, rồi --help sẽ chạy',
-              'Open man ls, search for /sort, press n for each next match and q to quit.|||Mở man ls, gõ /sort để tìm, bấm n để xem kết quả tiếp theo và q để thoát.',
+              'Open man ls, search for /sort, press n for each next match and q to quit|||Mở man ls, gõ /sort để tìm, bấm n để xem kết quả tiếp theo và q để thoát',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: BSD ls on macOS has no --help, and help only knows shell builtins (bash itself answered: no help topics match `ls\'). The man page is always there: /sort searches, n jumps to the next hit — on the course Mac it found "-S  Sort by size…". Changing the shell is tempting but useless: --help is a feature of GNU ls, not of bash.|||VI: ls bản BSD trên macOS không có --help, còn help chỉ biết các lệnh builtin của shell (chính bash trả lời: no help topics match `ls\'). Trang man thì lúc nào cũng có: /sort để tìm, n nhảy tới chỗ khớp kế — trên Mac của khoá nó tìm ra "-S  Sort by size…". Đổi shell nghe hợp lý nhưng vô ích: --help là tính năng của ls bản GNU, không phải của bash.',
@@ -2585,10 +2585,10 @@ ${slide('lx-00', 38, 'Bảng tra nhanh Mục 0 (2/2)')}
           {
             question: 'On a Mac with Docker Desktop, docker run --rm ubuntu:24.04 uname -r prints 7.0.12-linuxkit, while uname -r on the Mac itself prints 27.0.0. What explains the two numbers?|||Trên Mac có Docker Desktop, docker run --rm ubuntu:24.04 uname -r in 7.0.12-linuxkit, còn uname -r trên chính máy Mac in 27.0.0. Điều gì giải thích hai con số đó?',
             options: [
-              'The container shares the Linux kernel of Docker Desktop’s VM. The Mac runs Darwin.|||Container dùng chung kernel Linux của máy ảo Docker Desktop. Máy Mac chạy Darwin.',
+              'The container shares the Linux kernel of Docker Desktop’s VM. The Mac runs Darwin|||Container dùng chung kernel Linux của máy ảo Docker Desktop. Máy Mac chạy Darwin',
               'Ubuntu 24.04 ships kernel 7.0.12 inside every image, and each container boots that kernel for itself|||Ubuntu 24.04 đóng sẵn kernel 7.0.12 trong mọi ảnh, và mỗi container tự khởi động kernel đó',
               'macOS translates uname -r for containers to a fake Linux version so that Linux programs will start|||macOS dịch uname -r cho container thành một số phiên bản Linux giả để các chương trình Linux chịu chạy',
-              'Docker Desktop translates the Mac’s Darwin version into the Ubuntu release number.|||Docker Desktop đổi số phiên bản Darwin của máy Mac sang số phiên bản Ubuntu.',
+              'Docker Desktop translates the Mac’s Darwin version into the Ubuntu release number|||Docker Desktop đổi số phiên bản Darwin của máy Mac sang số phiên bản Ubuntu',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: A distribution is not a kernel. The ubuntu image supplies Ubuntu\'s files and tools; the kernel is whoever runs the container — on a Mac, the Linux VM of Docker Desktop (linuxkit). "Each container boots its own kernel" is the tempting answer and the classic misconception; containers never boot a kernel. Darwin 27.0.0 is Apple\'s own kernel, unrelated to Linux version numbers.|||VI: Bản phân phối không phải là kernel. Ảnh ubuntu mang các file và công cụ của Ubuntu; kernel là của nơi chạy container — trên Mac là máy ảo Linux của Docker Desktop (linuxkit). “Mỗi container tự khởi động kernel riêng” là đáp án hấp dẫn và là hiểu lầm kinh điển; container không bao giờ khởi động kernel. Darwin 27.0.0 là nhân riêng của Apple, không liên quan tới số phiên bản của Linux.',
@@ -2596,10 +2596,10 @@ ${slide('lx-00', 38, 'Bảng tra nhanh Mục 0 (2/2)')}
           {
             question: 'You run git log with less as the pager. The screen fills with text and a colon appears at the bottom left. How do you return to the shell prompt?|||Bạn chạy git log với less làm trình xem. Màn hình đầy chữ và góc dưới bên trái hiện dấu hai chấm. Bạn làm sao để về dấu nhắc của shell?',
             options: [
-              'Press Ctrl+Z to suspend the frozen program, then close the terminal window to be safe|||Bấm Ctrl+Z để tạm dừng chương trình đang đơ, rồi đóng luôn cửa sổ terminal cho an toàn',
-              'Type reset and press Enter, because the terminal has been corrupted by binary output|||Gõ reset rồi Enter, vì terminal đã bị output nhị phân làm hỏng',
+              'Press Ctrl+Z to suspend the frozen program, then close the terminal window to be safe.|||Bấm Ctrl+Z để tạm dừng chương trình đang đơ, rồi đóng luôn cửa sổ terminal cho an toàn.',
+              'Type reset and press Enter, because the terminal has been corrupted by binary output.|||Gõ reset rồi Enter, vì terminal đã bị output nhị phân làm hỏng.',
               'Press q to leave the less pager. You can also search with / and move with n.|||Bấm q để thoát trình xem less. Bạn cũng có thể tìm bằng / và chuyển kết quả bằng n.',
-              'Press Ctrl+D, which ends the input of the command and returns to the prompt|||Bấm Ctrl+D, để kết thúc đầu vào của lệnh và quay về dấu nhắc',
+              'Press Ctrl+D, which ends the input of the command and returns to the prompt.|||Bấm Ctrl+D, để kết thúc đầu vào của lệnh và quay về dấu nhắc.',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: Nothing is frozen: git log and man page their output through less, and the : is its prompt. q quits cleanly. Ctrl+Z is tempting but leaves a stopped job behind (and closing the window is overkill); reset fixes garbage characters, not a pager; Ctrl+D is "end of input" for programs reading from you, which less is not.|||VI: Không có gì bị đơ cả: git log và man đưa output qua less, và dấu : chính là dấu nhắc của nó. q thoát gọn gàng. Ctrl+Z nghe hấp dẫn nhưng để lại một job bị dừng (còn đóng cửa sổ thì quá tay); reset chữa ký tự rác chứ không phải trình phân trang; Ctrl+D là “hết đầu vào” cho chương trình đang đọc từ bạn, mà less thì không phải.',

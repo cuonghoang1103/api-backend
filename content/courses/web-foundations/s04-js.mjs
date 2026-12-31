@@ -139,7 +139,7 @@ ${phanFE(4)}
           {
             question: 'What is the result of  "5" === 5 ?|||Kết quả của  "5" === 5  là gì?',
             options: [
-              'false — different types|||false — khác kiểu',
+              'false|||false',
               'true|||true',
               'An error|||Một lỗi',
               '"5"|||"5"',
@@ -194,7 +194,7 @@ ${phanFE(4)}
           {
             question: 'Given  const o = { name: "Lan" };  what is  o.age ?|||Cho  const o = { name: "Lan" };  thì  o.age  là gì?',
             options: [
-              'undefined — the property does not exist|||undefined — thuộc tính không tồn tại',
+              'undefined|||undefined',
               'An error is thrown|||Ném ra một lỗi',
               'null|||null',
               '0|||0',
@@ -203,11 +203,11 @@ ${phanFE(4)}
             points: 1,
           },
           {
-            question: 'Which method attaches a click handler to a button element  btn ?|||Phương thức nào gắn một bộ xử lý click vào phần tử nút  btn ?',
+            question: 'Which line registers handler for future clicks on btn without calling it immediately?|||Dòng nào đăng ký handler cho những lần bấm btn sau này mà không gọi hàm ngay?',
             options: [
               'btn.addEventListener("click", handler)|||btn.addEventListener("click", handler)',
-              'btn.onClick = handler()|||btn.onClick = handler()',
-              'btn.click(handler)|||btn.click(handler)',
+              'btn.addEventListener(handler, "click")|||btn.addEventListener(handler, "click")',
+              'btn.addEventListener("click", handler())|||btn.addEventListener("click", handler())',
               'btn.on("click")|||btn.on("click")',
             ],
             correctIndex: 0,

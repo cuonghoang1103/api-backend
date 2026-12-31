@@ -90,7 +90,7 @@ ${phanFE(14)}
           {
             question: 'Where is it safe to keep a third-party API key?|||Để khoá API của bên thứ ba ở đâu là an toàn?',
             options: [
-              'On the server, behind a backend route that forwards the request|||Trên máy chủ, sau một route backend chuyển tiếp yêu cầu',
+              'On the backend server|||Trên server backend',
               'In a REACT_APP_ variable|||Trong một biến REACT_APP_',
               'In a comment in the source|||Trong một dòng chú thích ở mã nguồn',
               'In localStorage|||Trong localStorage',
@@ -99,10 +99,10 @@ ${phanFE(14)}
             points: 1,
           },
           {
-            question: 'You change REACT_APP_API_URL and restart the server, but nothing changes. Why?|||Bạn đổi REACT_APP_API_URL rồi khởi động lại server mà không thấy gì đổi. Vì sao?',
+            question: 'A deployed React app built with Create React App reads REACT_APP_API_URL. You change that variable and restart the server, but the browser still uses the old URL. Why?|||Ứng dụng React dùng Create React App đã deploy và đọc REACT_APP_API_URL. Bạn đổi biến rồi khởi động lại server, nhưng trình duyệt vẫn dùng URL cũ. Vì sao?',
             options: [
-              'Frontend variables are baked in at build time — you must rebuild|||Biến frontend được nướng vào lúc BUILD — phải dựng lại',
-              'The variable name is wrong|||Tên biến bị sai',
+              'The client bundle needs rebuilding|||Bạn cần build lại mã frontend',
+              'The variable name is wrong',
               'Environment variables do not work in React|||React không dùng được biến môi trường',
               'You need to clear localStorage|||Phải xoá localStorage',
             ],
@@ -110,10 +110,10 @@ ${phanFE(14)}
             points: 1,
           },
           {
-            question: 'Your SPA works when clicking links, but reloading /pizzas gives 404. The fix?|||SPA của bạn chạy khi bấm link, nhưng tải lại /pizzas thì 404. Cách chữa?',
+            question: 'A client-rendered SPA uses history routing. Links work, but reloading /pizzas gives 404. Which host setting keeps the existing routes and lets the client router handle reloads?|||SPA dùng history routing phía client. Bấm liên kết thì được nhưng tải lại /pizzas báo 404. Cấu hình host nào giữ route hiện tại và để router phía client xử lý khi tải lại?',
             options: [
-              'Tell the host to serve index.html for unknown paths|||Bảo hosting trả index.html cho mọi đường dẫn lạ',
-              'Add a pizzas.html file|||Thêm một file pizzas.html',
+              'Serve index.html for client routes|||Trả index.html cho route phía client',
+              'Generate a separate HTML file for each route|||Tạo một file HTML cho từng route',
               'Switch from React Router to links|||Bỏ React Router, dùng thẻ a thường',
               'Disable HTTPS|||Tắt HTTPS',
             ],
@@ -121,12 +121,12 @@ ${phanFE(14)}
             points: 1,
           },
           {
-            question: 'What does the hash in main.a80b38e9.js allow?|||Mã băm trong main.a80b38e9.js cho phép điều gì?',
+            question: 'What does a content hash in main.a80b38e9.js enable?|||Mã băm nội dung trong tên main.a80b38e9.js giúp ích gì?',
             options: [
-              'Caching that file forever, while new code gets a new name|||Lưu đệm file đó vĩnh viễn, còn mã mới thì có tên mới',
-              'Encrypting the source code|||Mã hoá mã nguồn',
+              'Cache each version separately|||Cache riêng từng phiên bản',
+              'Hide the source code|||Ẩn mã nguồn JavaScript',
               'Making the file smaller|||Làm file nhỏ đi',
-              'Preventing others from reading it|||Ngăn người khác đọc được nó',
+              'Block access to the source|||Chặn đọc mã nguồn',
             ],
             correctIndex: 0,
             points: 1,

@@ -1,0 +1,233 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-0-8-bat-dau-tai-day",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-0-8-bat-dau-tai-day"
+  },
+  "exercises": [
+    {
+      "title": "Three jobs inside one tiny model",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A kayak rental guesses how many boats go out each day. Its model has one weight per clue: 2 boats for each degree of heat, 10 more on a holiday. Three kinds of math keep it running. Linear algebra turns the clues into one guess. Calculus tells which way to turn a weight. Probability says how often the guess is good.</p>\n<p><code>prediction</code> multiplies each clue by its weight and adds the results. <code>loss(w)</code> is the squared miss on a day with 30 degrees and 66 boats. <code>(loss(2.5) - loss(1.5)) / 1.0</code> is the slope of the loss around w = 2.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>prediction</code>, <code>(loss(2.5) - loss(1.5)) / 1.0</code>, <code>sum(good_days) / len(good_days)</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Quán cho thuê thuyền kayak đoán mỗi ngày có bao nhiêu chiếc ra sông. Mô hình có một trọng số cho mỗi dấu hiệu: thêm 1 độ nóng thì thêm 2 chiếc, gặp ngày lễ thì thêm 10 chiếc. Ba loại toán cùng làm việc ở đây. Đại số tuyến tính gom các dấu hiệu thành một con số đoán. Giải tích cho biết nên vặn trọng số về phía nào. Xác suất nói số đoán đúng được bao nhiêu phần.</p>\n<p><code>prediction</code> nhân từng dấu hiệu với trọng số của nó rồi cộng lại. <code>loss(w)</code> là bình phương độ lệch của một ngày nóng 30 độ, có 66 chiếc ra sông. <code>(loss(2.5) - loss(1.5)) / 1.0</code> là độ dốc của độ lệch quanh w = 2.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>prediction</code>, <code>(loss(2.5) - loss(1.5)) / 1.0</code>, <code>sum(good_days) / len(good_days)</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "For the slope, first work out loss(2.5) and loss(1.5): the misses are 9 and -21.|||Với độ dốc, bạn tính loss(2.5) và loss(1.5) trước: hai độ lệch là 9 và -21.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "clues = [30, 1]          # degrees, holiday (1 = yes)\nweights = [2, 10]\ngood_days = [True, True, False, True]\n\nprediction = clues[0]*weights[0] + clues[1]*weights[1]\n\ndef loss(w):\n    return (30*w - 66)**2\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "clues = [30, 1]          # degrees, holiday (1 = yes)\nweights = [2, 10]\ngood_days = [True, True, False, True]\n\nprediction = clues[0]*weights[0] + clues[1]*weights[1]\n\ndef loss(w):\n    return (30*w - 66)**2\n\ndef predict():\n    return (70, -360.0, 0.75)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The guess is 30 × 2 + 1 × 10 = 70 boats. The two losses are 81 and 441, so the slope is -360: raising w lowers the loss. Three of the four guesses were good, which is 0.75.</p>\n<p>Where this lives in a real model: a network with millions of weights still repeats these three jobs: multiply and add, follow a slope, report a probability. Only the number of weights changes.</p>",
+      "solutionExplanationHtmlVi": "<p>Số đoán là 30 × 2 + 1 × 10 = 70 chiếc. Hai độ lệch bình phương là 81 và 441 nên độ dốc bằng -360: tăng w thì độ lệch giảm. Có 3 trong 4 ngày đoán tốt, tức 0,75.</p>\n<p>Trong một mô hình thật: một mạng có hàng triệu trọng số vẫn lặp lại đúng ba việc này: nhân rồi cộng, lần theo độ dốc, báo xác suất. Khác nhau ở số lượng trọng số.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · prediction · For the slope, first work out loss(2.5) and loss(1.5): the misses are 9 and -21.",
+              "vi": "predict()[0] · prediction · Với độ dốc, bạn tính loss(2.5) và loss(1.5) trước: hai độ lệch là 9 và -21."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "70"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · (loss(2.5) - loss(1.5)) / 1.0 · For the slope, first work out loss(2.5) and loss(1.5): the misses are 9 and -21.",
+              "vi": "predict()[1] · (loss(2.5) - loss(1.5)) / 1.0 · Với độ dốc, bạn tính loss(2.5) và loss(1.5) trước: hai độ lệch là 9 và -21."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "-360.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(good_days) / len(good_days) · For the slope, first work out loss(2.5) and loss(1.5): the misses are 9 and -21.",
+              "vi": "predict()[2] · sum(good_days) / len(good_days) · Với độ dốc, bạn tính loss(2.5) và loss(1.5) trước: hai độ lệch là 9 và -21."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.75"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(70, -360.0, 0.75)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The holiday clue has its own weight.|||Dấu hiệu ngày lễ cũng có trọng số riêng."
+        },
+        {
+          "loi": "Subtract the loss on the left from the loss on the right.|||Lấy độ lệch bên phải trừ độ lệch bên trái."
+        },
+        {
+          "loi": "Divide by the number of days.|||Số ngày đoán tốt phải chia cho tổng số ngày."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The fountain that plays late",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A music fountain counts time in small ticks, 10 ticks per second. The chip cannot store 0.1 exactly, so every tick loses a tiny bit of time. Nobody notices on the first day. After a week the water jumps behind the drum. The team wants to know the delay before it opens for the season.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>delays(hours, lost)</code> in <code>main.py</code>.</li>\n  <li><code>hours</code> is a list of running times in hours. <code>lost</code> is the time lost in each tick, in seconds.</li>\n  <li>One hour has 3600 seconds and one second has 10 ticks. The delay is the number of ticks times <code>lost</code>.</li>\n  <li>Return the list of delays in seconds, as floats, in the order of <code>hours</code>. An empty list gives <code>[]</code>.</li>\n  <li>By hand: 2 hours is 72000 ticks. With 0.001 seconds lost per tick, the delay is 72 seconds.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import delays; print(delays([2, 1, 0], 0.001))\"</code>. You should see <code>[72.0, 36.0, 0.0]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đài phun nước theo nhạc đếm giờ bằng từng nhịp nhỏ, 10 nhịp mỗi giây. Con chip không lưu được số 0,1 một cách chính xác nên nhịp nào cũng hụt một chút. Ngày đầu chẳng ai nhận ra. Sau một tuần thì nước phun trễ hơn tiếng trống. Đội kỹ thuật muốn biết độ trễ trước khi mở cửa mùa này.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>delays(hours, lost)</code> trong <code>main.py</code>.</li>\n  <li><code>hours</code> là danh sách số giờ chạy liên tục. <code>lost</code> là phần thời gian hụt ở mỗi nhịp, tính bằng giây.</li>\n  <li>Một giờ có 3600 giây, mỗi giây có 10 nhịp. Độ trễ bằng số nhịp nhân với <code>lost</code>.</li>\n  <li>Bạn trả về danh sách độ trễ tính bằng giây, kiểu số thực, theo thứ tự của <code>hours</code>. Danh sách rỗng thì trả <code>[]</code>.</li>\n  <li>Tính tay: 2 giờ là 72000 nhịp. Mỗi nhịp hụt 0,001 giây thì trễ 72 giây.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import delays; print(delays([2, 1, 0], 0.001))\"</code>. Màn hình phải hiện <code>[72.0, 36.0, 0.0]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "delays([2, 1, 0], 0.001)",
+          "output": "[72.0, 36.0, 0.0]",
+          "explanation": null
+        },
+        {
+          "input": "delays([100], 0.000000095)",
+          "output": "≈ [0.342]",
+          "explanation": null
+        },
+        {
+          "input": "delays([], 0.5)",
+          "output": "[]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Turn hours into ticks first, then multiply by the loss.|||Bạn đổi giờ ra số nhịp trước rồi mới nhân với phần hụt.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def delays(hours, lost):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def delays(hours, lost):\n    return [h * 3600 * 10 * lost for h in hours]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each tick loses less than one millionth of a second, yet 100 hours have 3.6 million ticks, so the delay reaches 0.342 seconds. A tiny error becomes visible when it is repeated.</p>\n<p>Where this lives in a real model: training adds millions of small numbers too, so rounding errors pile up in the same way. That is why libraries choose the number format and the order of the operations with care.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi nhịp hụt chưa tới một phần triệu giây, vậy mà 100 giờ có 3,6 triệu nhịp nên độ trễ lên tới 0,342 giây. Sai số tí hon lặp lại đủ nhiều thì ai cũng thấy.</p>\n<p>Trong một mô hình thật: lúc huấn luyện người ta cũng cộng hàng triệu số nhỏ nên sai số làm tròn dồn lại y như vậy. Vì thế thư viện phải chọn kỹ kiểu số và thứ tự tính.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "delays([2, 1, 0], 0.001) · Turn hours into ticks first, then multiply by the loss.",
+              "vi": "delays([2, 1, 0], 0.001) · Bạn đổi giờ ra số nhịp trước rồi mới nhân với phần hụt."
+            },
+            "goi": "delays([2, 1, 0], 0.001)",
+            "saiSo": 1e-8,
+            "mongDoi": "[72.0, 36.0, 0.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "delays([100], 0.000000095) · Turn hours into ticks first, then multiply by the loss.",
+              "vi": "delays([100], 0.000000095) · Bạn đổi giờ ra số nhịp trước rồi mới nhân với phần hụt."
+            },
+            "goi": "delays([100], 0.000000095)",
+            "saiSo": 1e-8,
+            "mongDoi": "[0.342]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "delays([], 0.5) · With no running time there is nothing to compute.",
+              "vi": "delays([], 0.5) · Chưa chạy giờ nào thì chưa có gì để tính."
+            },
+            "goi": "delays([], 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "delays([0.5, 24], 0.25) · Turn hours into ticks first, then multiply by the loss.",
+              "vi": "delays([0.5, 24], 0.25) · Bạn đổi giờ ra số nhịp trước rồi mới nhân với phần hụt."
+            },
+            "goi": "delays([0.5, 24], 0.25)",
+            "saiSo": 1e-8,
+            "mongDoi": "[4500.0, 216000.0]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "There are 10 ticks in every second.|||Mỗi giây có 10 nhịp."
+        },
+        {
+          "loi": "An hour has 3600 seconds, not 60.|||Một giờ có 3600 giây, 60 mới là số phút."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

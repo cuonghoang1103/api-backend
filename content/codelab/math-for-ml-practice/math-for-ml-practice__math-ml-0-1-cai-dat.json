@@ -1,0 +1,233 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-0-1-cai-dat",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-0-1-cai-dat"
+  },
+  "exercises": [
+    {
+      "title": "One average, two routes",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Before you trust a new tool, compute one thing in two ways and see that they agree. A bee keeper does it with the honey from 4 boxes, in kilograms.</p>\n<p><code>by_sum</code> adds everything and divides. <code>by_update</code> walks through the boxes and moves the average a little each time: <code>mean += (x - mean) / i</code>, where i counts 1, 2, 3, 4.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>by_sum</code>, <code>steps</code>, <code>by_update == by_sum</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Muốn tin một công cụ mới, bạn tính cùng một thứ bằng hai cách rồi xem chúng có khớp nhau không. Bác nuôi ong thử với lượng mật của 4 thùng, tính bằng ki-lô-gam.</p>\n<p><code>by_sum</code> cộng hết rồi chia. <code>by_update</code> đi qua từng thùng và nhích số trung bình một chút: <code>mean += (x - mean) / i</code>, trong đó i đếm 1, 2, 3, 4.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>by_sum</code>, <code>steps</code>, <code>by_update == by_sum</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "After box 2 the average moves from 4 by (8 - 4) / 2.|||Sau thùng thứ hai, số trung bình đi từ 4 thêm (8 - 4) / 2.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "honey = [4, 8, 6, 10]\n\nby_sum = sum(honey) / len(honey)\n\nsteps = []\nmean = 0\nfor i, x in enumerate(honey, start=1):\n    mean += (x - mean) / i\n    steps.append(mean)\nby_update = steps[-1]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "honey = [4, 8, 6, 10]\n\nby_sum = sum(honey) / len(honey)\n\nsteps = []\nmean = 0\nfor i, x in enumerate(honey, start=1):\n    mean += (x - mean) / i\n    steps.append(mean)\nby_update = steps[-1]\n\ndef predict():\n    return (7.0, [4.0, 6.0, 6.0, 7.0], True)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The averages are 4, then 6, then 6, then 7, and the last one equals 28 / 4. The update route never needs the whole list, so it also works when data arrives one item at a time.</p>\n<p>Where this lives in a real model: libraries keep running averages of the loss and of the gradients with the same small update. You can check them by hand on 4 numbers before trusting them on 4 million.</p>",
+      "solutionExplanationHtmlVi": "<p>Số trung bình lần lượt là 4, 6, 6 rồi 7, và số cuối bằng đúng 28 / 4. Đường đi từng bước chẳng cần giữ cả danh sách nên vẫn dùng được khi dữ liệu tới từng món một.</p>\n<p>Trong một mô hình thật: thư viện giữ số trung bình trượt của độ lệch và của gradient bằng đúng phép nhích nhỏ này. Bạn thử tay với 4 số trước rồi hãy tin nó với 4 triệu số.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · by_sum · After box 2 the average moves from 4 by (8 - 4) / 2.",
+              "vi": "predict()[0] · by_sum · Sau thùng thứ hai, số trung bình đi từ 4 thêm (8 - 4) / 2."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "7.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · steps · After box 2 the average moves from 4 by (8 - 4) / 2.",
+              "vi": "predict()[1] · steps · Sau thùng thứ hai, số trung bình đi từ 4 thêm (8 - 4) / 2."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "[4.0, 6.0, 6.0, 7.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · by_update == by_sum · After box 2 the average moves from 4 by (8 - 4) / 2.",
+              "vi": "predict()[2] · by_update == by_sum · Sau thùng thứ hai, số trung bình đi từ 4 thêm (8 - 4) / 2."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(7.0, [4.0, 6.0, 6.0, 7.0], True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Divide by 4 boxes, not by 2.|||Có 4 thùng nên bạn chia cho 4."
+        },
+        {
+          "loi": "Each step stores the average so far, not the total so far.|||Mỗi bước lưu số trung bình tới lúc đó, đừng lưu tổng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The wet label on the melon list",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>At a floating market, Lụa keeps a small text file with the weight of each melon. Rain washed out one number. Luckily she had written the average on the boat wall. One unknown and one equation are enough to bring the number back.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>lost_weight(text, mean)</code> in <code>main.py</code>.</li>\n  <li><code>text</code> has one melon per line, written as <code>name,weight</code>. There is no header line and no extra space. Weights are ints. Exactly one line has nothing after the comma.</li>\n  <li><code>mean</code> is the average weight of all melons, including the lost one.</li>\n  <li>Return <code>(name, weight)</code> for the lost melon. <code>weight</code> is a float.</li>\n  <li>By hand: weights 3, ?, 5 with average 4 give a total of 12, so the lost one weighs 12 - 8 = 4.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import lost_weight; print(lost_weight('a,3\\nb,\\nc,5', 4))\"</code>. You should see <code>('b', 4.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ở chợ nổi, cô Lụa ghi cân nặng từng quả dưa vào một tệp chữ nhỏ. Mưa làm nhoè mất một số. May là cô đã ghi số trung bình lên thành thuyền. Một ẩn số và một phương trình là đủ để tìm lại con số đó.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>lost_weight(text, mean)</code> trong <code>main.py</code>.</li>\n  <li><code>text</code> có mỗi quả dưa một dòng, viết dạng <code>name,weight</code>. Tệp chẳng có dòng tiêu đề hay dấu cách thừa. Cân nặng là số nguyên. Có đúng một dòng để trống sau dấu phẩy.</li>\n  <li><code>mean</code> là cân nặng trung bình của tất cả các quả, tính cả quả bị nhoè.</li>\n  <li>Bạn trả về <code>(name, weight)</code> của quả bị nhoè. <code>weight</code> là số thực.</li>\n  <li>Tính tay: cân nặng 3, ?, 5 với trung bình 4 thì tổng là 12, vậy quả bị nhoè nặng 12 - 8 = 4.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import lost_weight; print(lost_weight('a,3\\nb,\\nc,5', 4))\"</code>. Màn hình phải hiện <code>('b', 4.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "lost_weight('a,3\\nb,\\nc,5', 4)",
+          "output": "('b', 4.0)",
+          "explanation": null
+        },
+        {
+          "input": "lost_weight('x,\\ny,10', 7.5)",
+          "output": "('x', 5.0)",
+          "explanation": null
+        },
+        {
+          "input": "lost_weight('solo,', 6)",
+          "output": "('solo', 6.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Average times count gives the total. What is left after the known weights?|||Trung bình nhân số quả ra tổng. Trừ phần đã biết thì còn lại bao nhiêu?",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def lost_weight(text, mean):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def lost_weight(text, mean):\n    rows = [line.split(',') for line in text.splitlines()]\n    known = sum(int(w) for _, w in rows if w)\n    name = next(n for n, w in rows if not w)\n    return name, float(mean * len(rows) - known)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The average hides a total: mean × count. Subtract the known weights and one number remains. A blank cell is not a zero; filling it with 0 would have changed the average.</p>\n<p>Where this lives in a real model: solving for an unknown is also what training does, only with many unknown weights and an answer that is nearly right. Missing cells in a data file need the same care before you fill them.</p>",
+      "solutionExplanationHtmlVi": "<p>Số trung bình giấu bên trong một tổng: trung bình nhân số quả. Trừ các cân nặng đã biết thì còn lại đúng một số. Ô trống khác với số 0, điền 0 vào là số trung bình lệch ngay.</p>\n<p>Trong một mô hình thật: huấn luyện cũng là đi tìm ẩn số, chỉ khác là có rất nhiều trọng số chưa biết và đáp án chỉ gần đúng. Ô thiếu trong tệp dữ liệu cũng cần nghĩ kỹ như vậy trước khi điền.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "lost_weight('a,3\\nb,\\nc,5', 4) · Average times count gives the total. What is left after the known weights?",
+              "vi": "lost_weight('a,3\\nb,\\nc,5', 4) · Trung bình nhân số quả ra tổng. Trừ phần đã biết thì còn lại bao nhiêu?"
+            },
+            "goi": "lost_weight('a,3\\nb,\\nc,5', 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "('b', 4.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "lost_weight('x,\\ny,10', 7.5) · The lost melon still counts when you multiply by the average.",
+              "vi": "lost_weight('x,\\ny,10', 7.5) · Quả bị nhoè vẫn được đếm khi bạn nhân với số trung bình."
+            },
+            "goi": "lost_weight('x,\\ny,10', 7.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "('x', 5.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "lost_weight('solo,', 6) · Average times count gives the total. What is left after the known weights?",
+              "vi": "lost_weight('solo,', 6) · Trung bình nhân số quả ra tổng. Trừ phần đã biết thì còn lại bao nhiêu?"
+            },
+            "goi": "lost_weight('solo,', 6)",
+            "saiSo": 1e-8,
+            "mongDoi": "('solo', 6.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "lost_weight('p,2\\nq,2\\nr,2\\ns,', 2.75) · Average times count gives the total. What is left after the known weights?",
+              "vi": "lost_weight('p,2\\nq,2\\nr,2\\ns,', 2.75) · Trung bình nhân số quả ra tổng. Trừ phần đã biết thì còn lại bao nhiêu?"
+            },
+            "goi": "lost_weight('p,2\\nq,2\\nr,2\\ns,', 2.75)",
+            "saiSo": 1e-8,
+            "mongDoi": "('s', 5.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Count every line, also the wet one.|||Bạn đếm mọi dòng, kể cả dòng bị nhoè."
+        },
+        {
+          "loi": "Take the known weights away from the total.|||Bạn lấy tổng trừ đi phần đã biết."
+        },
+        {
+          "loi": "The blank is unknown. It is not 0.|||Ô trống nghĩa là chưa biết, đừng coi nó là 0."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

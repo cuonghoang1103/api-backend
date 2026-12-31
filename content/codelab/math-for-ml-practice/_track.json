@@ -1,0 +1,37 @@
+{
+  "groupSlug": "cuongthai",
+  "slug": "math-for-ml-practice",
+  "name": "Math for Machine Learning",
+  "language": "python",
+  "color": "#5B4BC4",
+  "docsUrl": "https://numpy.org/doc/stable/user/absolute_beginners.html",
+  "status": "PUBLISHED",
+  "level": "BEGINNER",
+  "description": "Luyện từ Mục 0 đến Chương 6 của khoá Toán cho Machine Learning. Mỗi ký hiệu được viết lại thành vài dòng Python: cộng dồn, logarit, vector, ma trận, vector riêng, SVD, đạo hàm, rồi tự tính tay một lượt lan truyền ngược.",
+  "modules": [
+    {
+      "slug": "math-ml-0-8-bat-dau-tai-day",
+      "name": "Start here (1/2) What \"math for ML\" really is, where it came from, and the failures caused by not understanding it",
+      "level": "BEGINNER",
+      "description": "Ba việc trong một mô hình bé xíu · Đài phun nước chơi nhạc trễ"
+    },
+    {
+      "slug": "math-ml-0-9-bat-dau-hoc-xong",
+      "name": "Start here (2/2) What you can do after this course, where it sits in the AI/Data roadmap, and how to study it",
+      "level": "BEGINNER",
+      "description": "Đổi một số rồi đoán lại · Đổi gì mà nến cháy đẹp hơn?"
+    },
+    {
+      "slug": "math-ml-0-1-cai-dat",
+      "name": "0.1 Your math lab: Python, Jupyter, numpy, SymPy and matplotlib",
+      "level": "BEGINNER",
+      "description": "Một số trung bình, hai đường đi · Nhãn dưa bị ướt"
+    },
+    {
+      "slug": "math-ml-0-2-neu-da-hoc-ml",
+      "name": "0.2 If you took Machine Learning Ch1–2: what this course adds",
+      "level": "BEGINNER",
+      "description": "Chuyến xe đêm tưởng như đoán trúng · Máy gắp thú rộng rãi tới đâu? · Một núm vặn cho hai thước nước · Độ dốc bằng 0 mà vẫn đoán sai"
+    }
+  ]
+}

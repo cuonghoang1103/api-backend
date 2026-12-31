@@ -239,7 +239,7 @@ kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --top
 <span class="tok-comment"># Verify on your machine: prints Topic, PartitionCount, ReplicationFactor, Configs, and per-partition Leader/Replicas/Isr</span>
 kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic shopflow.order.events.v1</code></pre>
 
-<p><strong>2) Shared TypeScript contract for Node.js services (<code>inventory-service</code> &amp; <code>notification-service</code> using KafkaJS or <code>@confluentinc/kafka-javascript</code>):</strong></p>
+<p><strong>2) Shared TypeScript contract for Node.js services (<code>inventory-service</code> &amp; <code>notification-service</code> using KafkaJS in existing services or <code>@confluentinc/kafka-javascript</code>):</strong></p>
 <pre><code class="language-typescript"><span class="tok-comment">// contracts/order-events.ts — shared contract for Node.js services (no raw PII, integer VND)</span>
 export type ShopFlowEventType =
   | 'OrderCreated'
@@ -413,7 +413,7 @@ public interface OrderContracts {
 </a>
 <a class="link-card" href="https://kafka.js.org/" target="_blank" rel="noopener">
   <span class="lc-ico">⚡</span>
-  <span class="lc-body"><span class="lc-title">KafkaJS Documentation</span><span class="lc-sub">API guide for Node.js/TypeScript producers, consumers and headers (check project maintenance or evaluate @confluentinc/kafka-javascript before production).</span></span>
+  <span class="lc-body"><span class="lc-title">KafkaJS Documentation</span><span class="lc-sub">API guide for Node.js/TypeScript producers, consumers and headers (for new services use @confluentinc/kafka-javascript before production).</span></span>
 </a>
 </div>
 
@@ -642,7 +642,7 @@ kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --top
 <span class="tok-comment"># Chạy ở máy bạn để kiểm tra: hiện các cột Topic, PartitionCount, ReplicationFactor, Configs và Leader/Replicas/Isr từng partition</span>
 kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic shopflow.order.events.v1</code></pre>
 
-<p><strong>2) Hợp đồng TypeScript dùng chung cho hai dịch vụ Node.js (<code>inventory-service</code> và <code>notification-service</code> dùng KafkaJS hoặc <code>@confluentinc/kafka-javascript</code>):</strong></p>
+<p><strong>2) Hợp đồng TypeScript dùng chung cho hai dịch vụ Node.js (<code>inventory-service</code> và <code>notification-service</code> dùng KafkaJS cho dịch vụ cũ hoặc <code>@confluentinc/kafka-javascript</code>):</strong></p>
 <pre><code class="language-typescript"><span class="tok-comment">// contracts/order-events.ts — hợp đồng cho dịch vụ Node.js (cấm PII thô, tiền số nguyên VND)</span>
 export type ShopFlowEventType =
   | 'OrderCreated'
@@ -816,7 +816,7 @@ public interface OrderContracts {
 </a>
 <a class="link-card" href="https://kafka.js.org/" target="_blank" rel="noopener">
   <span class="lc-ico">⚡</span>
-  <span class="lc-body"><span class="lc-title">Tài liệu KafkaJS</span><span class="lc-sub">Hướng dẫn API producer, consumer và headers cho Node.js/TypeScript (nhớ kiểm hoạt động bảo trì trên GitHub/npm hoặc cân nhắc @confluentinc/kafka-javascript).</span></span>
+  <span class="lc-body"><span class="lc-title">Tài liệu KafkaJS</span><span class="lc-sub">Hướng dẫn API producer, consumer và headers cho Node.js/TypeScript (dự án mới dùng @confluentinc/kafka-javascript).</span></span>
 </a>
 </div>
 `,
@@ -854,9 +854,9 @@ public interface OrderContracts {
 <tr><th>Service</th><th>Stack &amp; Client</th><th>Outgoing Event Path</th><th>Idempotency Guard</th><th>Retry &amp; Error Strategy</th></tr>
 </thead>
 <tbody>
-<tr><td><code>order-service</code></td><td>Spring Boot 3.x + Spring Kafka</td><td>Outbox + Debezium → <code>shopflow.order.events.v1</code></td><td><code>idempotency_keys</code> (HTTP) + <code>processed_events</code> + status guard (<code>PENDING</code> only)</td><td><code>DefaultErrorHandler</code>; ignores already-closed orders</td></tr>
+<tr><td><code>order-service</code></td><td>Spring Boot 4.2 + Spring Kafka 4.2</td><td>Outbox + Debezium → <code>shopflow.order.events.v1</code></td><td><code>idempotency_keys</code> (HTTP) + <code>processed_events</code> + status guard (<code>PENDING</code> only)</td><td><code>DefaultErrorHandler</code>; ignores already-closed orders</td></tr>
 <tr><td><code>inventory-service</code></td><td>Node.js TS + KafkaJS</td><td>Outbox + Debezium → <code>shopflow.inventory.events.v1</code> + DLT <code>shopflow.inventory.dlt.v1</code></td><td><code>processed_events</code> + atomic <code>UPDATE ... WHERE available &gt;= qty</code> + <code>SAVEPOINT</code> + <code>CANCELLED_BEFORE_RESERVE</code></td><td>Manual commit in <code>eachBatch</code> + sorted SKU locking against deadlocks + poison-pill DLT</td></tr>
-<tr><td><code>payment-service</code></td><td>Spring Boot 3.x + Spring Kafka</td><td>Outbox + Debezium → <code>shopflow.payment.events.v1</code></td><td><code>processed_events</code> + <code>UNIQUE(order_id)</code> on <code>payments</code> + gateway idempotency key</td><td><code>DefaultErrorHandler</code> + <code>DeadLetterPublishingRecoverer</code> → <code>shopflow.payment.dlt.v1</code></td></tr>
+<tr><td><code>payment-service</code></td><td>Spring Boot 4.2 + Spring Kafka 4.2</td><td>Outbox + Debezium → <code>shopflow.payment.events.v1</code></td><td><code>processed_events</code> + <code>UNIQUE(order_id)</code> on <code>payments</code> + gateway idempotency key</td><td><code>DefaultErrorHandler</code> + <code>DeadLetterPublishingRecoverer</code> → <code>shopflow.payment.dlt.v1</code></td></tr>
 <tr><td><code>notification-service</code></td><td>Node.js TS + KafkaJS</td><td>KafkaJS Producer (<code>acks: -1</code>) → retry / DLT topics</td><td><code>processed_events</code> + <code>notification_logs(order_id, type)</code></td><td>Non-blocking <code>shopflow.notification.retry.5s.v1</code> + <code>shopflow.notification.dlt.v1</code> + mandatory <code>NOTIFY_SANDBOX</code></td></tr>
 </tbody>
 </table>
@@ -974,9 +974,9 @@ CREATE PUBLICATION shopflow_outbox_pub FOR TABLE outbox_events;</code></pre>
 <div class="pitfall co-tieu-de"><p><strong>Trap — Misconfiguring <code>table.field.event.key</code> as <code>id</code> (the outbox UUID), omitting <code>id:header:event-id</code>, or forgetting <code>table.expand.json.payload=true</code>.</strong> Every outbox row has a fresh random UUID in <code>id</code>. If you accidentally use <code>id</code> as the Kafka record key instead of <code>aggregateid</code> (<code>orderId</code>), then <code>OrderCreated</code> and <code>OrderCancelled</code> for the same order land on different partitions and arrive out of order (you will prove this in Practice Step 1 by setting <code>KEY_FIELD=id</code>). Second, by default <code>OutboxEventRouter</code> exports <code>table.field.event.id</code> under header name <code>id</code> (as in <a href="/courses/kafka/learn?lessonSlug=kafka-7-3-outbox">Lesson 7.3</a>), not <code>event-id</code> — omitting <code>id:header:event-id</code> in <code>table.fields.additional.placement</code> makes Spring&#39;s <code>@Header("event-id")</code> fail and makes Node.js read an empty string <code>""</code> (causing <code>processed_events</code> to block every event after the first!). Third, leaving <code>table.expand.json.payload=false</code> sends the JSONB column as an escaped string (<code>typeof=string</code>), forcing every Java and Node.js consumer to call <code>JSON.parse</code> twice.</p></div>
 
 <h3>3. Building the two Spring Boot services: order-service and payment-service</h3>
-<p>Applying <a href="/courses/kafka/learn?lessonSlug=kafka-6-1-spring-kafka">Lesson 6.1 (Spring for Apache Kafka)</a> and <a href="/courses/kafka/learn?lessonSlug=kafka-6-2-spring-loi">Lesson 6.2 (Error handling and retries in Spring)</a>, let us inspect the production-grade code for both Java 21 / Spring Boot services. Notice two critical cross-language rules so Java and Node.js talk smoothly over Kafka: (1) set <code>spring.json.add.type.headers=false</code> / <code>spring.json.use.type.headers=false</code> so Spring never expects Java-only <code>__TypeId__</code> headers from Node.js, and (2) disable <code>enable-auto-commit</code> and use manual acknowledgement after the local database transaction commits. <em>(The Spring Boot YAML and Java code below target Spring Boot 3.x / Spring Kafka 3.x — Spring Kafka 4.0 deprecates <code>JsonSerializer</code>/<code>JsonDeserializer</code> in favor of <code>JacksonJsonSerializer</code>/<code>JacksonJsonDeserializer</code>. These blocks do not execute here because the authoring machine has no Kafka broker or Spring jars; their exact Saga and idempotency behavior runs in Demo 1 and Demo 3.)</em></p>
+<p>Applying <a href="/courses/kafka/learn?lessonSlug=kafka-6-1-spring-kafka">Lesson 6.1 (Spring for Apache Kafka)</a> and <a href="/courses/kafka/learn?lessonSlug=kafka-6-2-spring-loi">Lesson 6.2 (Error handling and retries in Spring)</a>, let us inspect the production-grade code for both Java 21 / Spring Boot services. Notice two critical cross-language rules so Java and Node.js talk smoothly over Kafka: (1) set <code>spring.json.add.type.headers=false</code> / <code>spring.json.use.type.headers=false</code> so Spring never expects Java-only <code>__TypeId__</code> headers from Node.js, and (2) disable <code>enable-auto-commit</code> and use manual acknowledgement after the local database transaction commits. <em>(The examples target Spring Boot 4.2 / Spring Kafka 4.2 with <code>spring-boot-starter-kafka</code>. For Boot 3.x, use <code>JsonSerializer</code> and <code>JsonDeserializer</code>. These blocks do not execute here because the authoring machine has no Kafka broker or Spring jars; their exact Saga and idempotency behavior runs in Demo 1 and Demo 3.)</em></p>
 
-<p><strong>1) Spring Kafka configuration (<code>payment-service</code> uses typed <code>JsonDeserializer</code>, while <code>order-service</code> overrides the value delegate to <code>StringDeserializer</code> because it parses polymorphic events with <code>ObjectMapper.readTree()</code>):</strong></p>
+<p><strong>1) Spring Kafka configuration (<code>payment-service</code> uses typed <code>JacksonJsonDeserializer</code>, while <code>order-service</code> overrides the value delegate to <code>StringDeserializer</code> because it parses polymorphic events with <code>ObjectMapper.readTree()</code>):</strong></p>
 <pre><code class="language-yaml"><span class="tok-comment"># payment-service/src/main/resources/application.yml</span>
 spring:
   kafka:
@@ -985,7 +985,7 @@ spring:
       acks: all
       retries: 2147483647
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
       properties:
         enable.idempotence: true
         delivery.timeout.ms: 120000
@@ -999,7 +999,7 @@ spring:
       value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
       properties:
         spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
-        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
         spring.json.use.type.headers: false
         spring.json.value.default.type: com.shopflow.payment.InventoryEventPayload
         spring.json.trusted.packages: "com.shopflow.*"
@@ -1009,7 +1009,7 @@ spring:
 
 <span class="tok-comment"># order-service/src/main/resources/application.yml (consumer section override)</span>
 <span class="tok-comment"># OrderSagaListener receives ConsumerRecord&lt;String, String&gt; across two topics, so it MUST use StringDeserializer</span>
-<span class="tok-comment"># and omit spring.json.value.default.type (otherwise JsonDeserializer returns a POJO -&gt; ClassCastException).</span>
+<span class="tok-comment"># and omit spring.json.value.default.type (otherwise JacksonJsonDeserializer returns a POJO -&gt; ClassCastException).</span>
 spring:
   kafka:
     consumer:
@@ -1283,7 +1283,7 @@ Tổng kết SKU-SAFE: tồn cuối=10, đúng kỳ vọng=10, sai lệch=0</div
 
 <p>Look at Test B2 and Test B3: even when a second <code>OrderCancelled</code> arrives with a <em>brand-new</em> <code>event-id</code> (<code>evt-can-301-extra-id</code>) that bypasses <code>processed_events</code>, the business state guard (<code>status === 'RESERVED'</code>) still blocks double-restocking (<code>ALREADY_RELEASED</code>, <code>hoàn kho kép=0</code>). And in Test B3, when <code>OrderCancelled(ORD-302)</code> arrives <em>before</em> <code>OrderCreated(ORD-302)</code>, recording the tombstone state <code>CANCELLED_BEFORE_RESERVE</code> prevents the late <code>OrderCreated</code> from locking 4 units forever.</p>
 
-<p>Now let us write the two real Node.js TypeScript KafkaJS services, applying every production safeguard from <a href="/courses/kafka/learn?lessonSlug=kafka-6-3-node-kafkajs">Lesson 6.3</a> (<code>eachBatch</code> with manual commit, <code>heartbeat()</code>, <code>isRunning()</code>/<code>isStale()</code>, graceful <code>SIGTERM</code> shutdown, and runtime validation instead of blind <code>as</code> casts). Remember to check <a href="https://github.com/tulios/kafkajs" target="_blank" rel="noopener">KafkaJS</a> maintenance activity or evaluate <code>@confluentinc/kafka-javascript</code> before locking in a Node.js client for production. <em>(These blocks do not execute here — they require a Kafka broker from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a> plus PostgreSQL and <code>kafkajs</code>; their exact SQL transaction, retry and sandbox behavior ran in Demo 2 and Demo 3.)</em></p>
+<p>Now let us write the two real Node.js TypeScript KafkaJS services, applying every production safeguard from <a href="/courses/kafka/learn?lessonSlug=kafka-6-3-node-kafkajs">Lesson 6.3</a> (<code>eachBatch</code> with manual commit, <code>heartbeat()</code>, <code>isRunning()</code>/<code>isStale()</code>, graceful <code>SIGTERM</code> shutdown, and runtime validation instead of blind <code>as</code> casts). These examples use <a href="https://github.com/tulios/kafkajs" target="_blank" rel="noopener">KafkaJS</a> for an existing service. For new projects, use <code>@confluentinc/kafka-javascript</code>. <em>(These blocks do not execute here — they require a Kafka broker from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a> plus PostgreSQL and <code>kafkajs</code>; their exact SQL transaction, retry and sandbox behavior ran in Demo 2 and Demo 3.)</em></p>
 
 <p><strong>1) <code>inventory-service/src/worker.ts</code> — Idempotent <code>eachBatch</code> consumer with <code>SAVEPOINT</code>, poison-pill DLT, bootstrap <code>consumer.run()</code> and graceful shutdown:</strong></p>
 <pre><code class="language-typescript"><span class="tok-comment">// inventory-service/src/worker.ts — Node.js TypeScript + KafkaJS + PostgreSQL (pg)</span>
@@ -1640,7 +1640,7 @@ Thông báo: retry 5s thành công=1 | trùng=0 | sandboxLogs=12 | realEmailsSen
 <li><strong>What if Debezium stays down for 20 minutes while orders keep pouring in?</strong> Your PostgreSQL replication slot (<code>shopflow_order_outbox_slot</code>) pins every WAL segment since Debezium&#39;s last confirmed LSN. If disk fills up, PostgreSQL crashes! Always configure <code>max_slot_wal_keep_size</code> in PostgreSQL, add a Debezium heartbeat table for quiet periods, and alert immediately when <code>pg_replication_slots.active = false</code> or slot lag grows (<a href="/courses/kafka/learn?lessonSlug=kafka-7-2-cdc-debezium">Lesson 7.2</a>, <a href="/courses/kafka/learn?lessonSlug=kafka-9-1-giam-sat">Lesson 9.1</a>).</li>
 <li><strong>What if the external payment gateway charges the customer&#39;s card, then the network drops before returning HTTP 200 to <code>payment-service</code>?</strong> <code>payment-service</code> has not committed <code>payments</code> or the Kafka offset yet, so it will retry <code>InventoryReserved</code>. Passing a deterministic gateway idempotency key (<code>"shopflow-pay-" + orderId</code>) makes the payment gateway return the original successful charge receipt instead of billing the card a second time (you will study payment gateways and webhooks in depth in <a href="/courses/online-payments">Online Payments</a>).</li>
 <li><strong>What if <code>inventory-service</code> reserves stock, then <code>payment-service</code> crashes permanently or drops the message to DLT so <code>OrderCancelled</code> never fires?</strong> Without a safety net, that stock stays locked forever. That is why <code>stock_reservations</code> stores <code>expires_at = now() + interval &#39;15 minutes&#39;</code>: a scheduled sweeper scans expired <code>RESERVED</code> rows, releases stock back to <code>sku_stock</code> and writes an <code>InventoryReleased(reason=RESERVATION_EXPIRED)</code> outbox event.</li>
-<li><strong>What if a teammate turns <code>spring.json.use.type.headers=true</code> back on in <code>payment-service</code>?</strong> Because <code>inventory-service</code> is Node.js and does not emit Java class-name headers (<code>__TypeId__</code>), Spring&#39;s <code>JsonDeserializer</code> fails deserializing every single <code>InventoryReserved</code> event and dumps them straight into <code>shopflow.payment.dlt.v1</code>. Cross-language contract tests with Testcontainers (<a href="/courses/kafka/learn?lessonSlug=kafka-6-4-test">Lesson 6.4</a>) catch this before merge.</li>
+<li><strong>What if a teammate turns <code>spring.json.use.type.headers=true</code> back on in <code>payment-service</code>?</strong> Because <code>inventory-service</code> is Node.js and does not emit Java class-name headers (<code>__TypeId__</code>), Spring&#39;s <code>JacksonJsonDeserializer</code> fails deserializing every single <code>InventoryReserved</code> event and dumps them straight into <code>shopflow.payment.dlt.v1</code>. Cross-language contract tests with Testcontainers (<a href="/courses/kafka/learn?lessonSlug=kafka-6-4-test">Lesson 6.4</a>) catch this before merge.</li>
 </ol>
 
 <p><strong>Real-world evidence from official engineering sources:</strong></p>
@@ -1767,9 +1767,9 @@ Thông báo: retry 5s thành công=1 | trùng=0 | sandboxLogs=12 | realEmailsSen
 <tr><th>Dịch vụ</th><th>Công nghệ &amp; Client</th><th>Đường phát sự kiện ra</th><th>Chốt chống trùng (Idempotency)</th><th>Chiến lược thử lại &amp; xử lý lỗi</th></tr>
 </thead>
 <tbody>
-<tr><td><code>order-service</code></td><td>Spring Boot 3.x + Spring Kafka</td><td>Outbox + Debezium → <code>shopflow.order.events.v1</code></td><td><code>idempotency_keys</code> (HTTP) + <code>processed_events</code> + chốt trạng thái (chỉ chuyển từ <code>PENDING</code>)</td><td><code>DefaultErrorHandler</code>; bỏ qua an toàn các đơn đã chốt</td></tr>
+<tr><td><code>order-service</code></td><td>Spring Boot 4.2 + Spring Kafka 4.2</td><td>Outbox + Debezium → <code>shopflow.order.events.v1</code></td><td><code>idempotency_keys</code> (HTTP) + <code>processed_events</code> + chốt trạng thái (chỉ chuyển từ <code>PENDING</code>)</td><td><code>DefaultErrorHandler</code>; bỏ qua an toàn các đơn đã chốt</td></tr>
 <tr><td><code>inventory-service</code></td><td>Node.js TS + KafkaJS</td><td>Outbox + Debezium → <code>shopflow.inventory.events.v1</code> + DLT <code>shopflow.inventory.dlt.v1</code></td><td><code>processed_events</code> + <code>UPDATE ... WHERE available &gt;= qty</code> nguyên tử + <code>SAVEPOINT</code> + cờ <code>CANCELLED_BEFORE_RESERVE</code></td><td>Commit tay trong <code>eachBatch</code> + sắp xếp SKU tránh deadlock + DLT cho poison pill</td></tr>
-<tr><td><code>payment-service</code></td><td>Spring Boot 3.x + Spring Kafka</td><td>Outbox + Debezium → <code>shopflow.payment.events.v1</code></td><td><code>processed_events</code> + <code>UNIQUE(order_id)</code> trên <code>payments</code> + khoá idempotent cổng thanh toán</td><td><code>DefaultErrorHandler</code> + <code>DeadLetterPublishingRecoverer</code> → <code>shopflow.payment.dlt.v1</code></td></tr>
+<tr><td><code>payment-service</code></td><td>Spring Boot 4.2 + Spring Kafka 4.2</td><td>Outbox + Debezium → <code>shopflow.payment.events.v1</code></td><td><code>processed_events</code> + <code>UNIQUE(order_id)</code> trên <code>payments</code> + khoá idempotent cổng thanh toán</td><td><code>DefaultErrorHandler</code> + <code>DeadLetterPublishingRecoverer</code> → <code>shopflow.payment.dlt.v1</code></td></tr>
 <tr><td><code>notification-service</code></td><td>Node.js TS + KafkaJS</td><td>KafkaJS Producer (<code>acks: -1</code>) → topic retry / DLT</td><td><code>processed_events</code> + <code>notification_logs(order_id, type)</code></td><td>Retry không chặn <code>shopflow.notification.retry.5s.v1</code> + <code>shopflow.notification.dlt.v1</code> + khoá <code>NOTIFY_SANDBOX</code></td></tr>
 </tbody>
 </table>
@@ -1887,9 +1887,9 @@ CREATE PUBLICATION shopflow_outbox_pub FOR TABLE outbox_events;</code></pre>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Cấu hình nhầm <code>table.field.event.key</code> thành <code>id</code> (UUID outbox), thiếu <code>id:header:event-id</code>, hoặc quên <code>table.expand.json.payload=true</code>.</strong> Mỗi dòng outbox đều có một UUID ngẫu nhiên mới ở cột <code>id</code>. Nếu bạn lỡ dùng <code>id</code> làm Kafka key thay vì <code>aggregateid</code> (<code>orderId</code>), thì <code>OrderCreated</code> và <code>OrderCancelled</code> của cùng một đơn sẽ văng vào các partition khác nhau và đến nơi đảo thứ tự (bạn sẽ tự tay tái hiện lỗi này ở Bước 1 phần Thực hành với <code>KEY_FIELD=id</code>). Thứ hai, mặc định <code>OutboxEventRouter</code> xuất cột <code>table.field.event.id</code> vào header tên <code>id</code> (như ở <a href="/courses/kafka/learn?lessonSlug=kafka-7-3-outbox">Bài 7.3</a>) chứ không phải <code>event-id</code> — nếu thiếu <code>id:header:event-id</code> trong <code>table.fields.additional.placement</code>, Spring (<code>@Header("event-id")</code>) sẽ báo thiếu header còn Node.js đọc ra chuỗi rỗng <code>""</code> khiến bảng <code>processed_events</code> chặn nhầm toàn bộ sự kiện sau sự kiện đầu tiên! Thứ ba, bỏ quên <code>table.expand.json.payload=true</code> làm cột JSONB biến thành chuỗi thoát ký tự (<code>typeof=string</code>), khiến mọi consumer Java/Node.js phải gọi <code>JSON.parse</code> hai lần mới đọc được.</p></div>
 
 <h3>3. Dựng hai dịch vụ Spring Boot: order-service và payment-service</h3>
-<p>Áp dụng trực tiếp <a href="/courses/kafka/learn?lessonSlug=kafka-6-1-spring-kafka">Bài 6.1 (Spring for Apache Kafka)</a> và <a href="/courses/kafka/learn?lessonSlug=kafka-6-2-spring-loi">Bài 6.2 (Xử lý lỗi và thử lại trong Spring)</a>, ta dựng hai dịch vụ Java 21 / Spring Boot. Có hai quy tắc sống còn để Java và Node.js nói chuyện mượt qua Kafka: (1) tắt header <code>__TypeId__</code> đặc thù của Java bằng <code>spring.json.add.type.headers=false</code> và <code>spring.json.use.type.headers=false</code> để Spring đọc được bản ghi JSON phát từ Node.js, và (2) tắt <code>enable-auto-commit</code>, chỉ xác nhận (<code>ack.acknowledge()</code>) sau khi giao dịch PostgreSQL cục bộ đã xong. <em>(Các khối YAML và Java dưới đây viết cho Spring Boot 3.x / Spring Kafka 3.x — từ Spring Kafka 4.0, <code>JsonSerializer</code>/<code>JsonDeserializer</code> được đánh dấu deprecated và thay bằng <code>JacksonJsonSerializer</code>/<code>JacksonJsonDeserializer</code>. Các đoạn này không chạy trong bài vì máy soạn không cài broker Kafka hay thư viện Spring; hành vi Saga và chống trùng tương đương đã chạy thật ở Demo 1 và Demo 3.)</em></p>
+<p>Áp dụng trực tiếp <a href="/courses/kafka/learn?lessonSlug=kafka-6-1-spring-kafka">Bài 6.1 (Spring for Apache Kafka)</a> và <a href="/courses/kafka/learn?lessonSlug=kafka-6-2-spring-loi">Bài 6.2 (Xử lý lỗi và thử lại trong Spring)</a>, ta dựng hai dịch vụ Java 21 / Spring Boot. Có hai quy tắc sống còn để Java và Node.js nói chuyện mượt qua Kafka: (1) tắt header <code>__TypeId__</code> đặc thù của Java bằng <code>spring.json.add.type.headers=false</code> và <code>spring.json.use.type.headers=false</code> để Spring đọc được bản ghi JSON phát từ Node.js, và (2) tắt <code>enable-auto-commit</code>, chỉ xác nhận (<code>ack.acknowledge()</code>) sau khi giao dịch PostgreSQL cục bộ đã xong. <em>(Các ví dụ dùng Spring Boot 4.2 / Spring Kafka 4.2 với <code>spring-boot-starter-kafka</code>. Với Boot 3.x, dùng <code>JsonSerializer</code> và <code>JsonDeserializer</code>. Các đoạn này không chạy trong bài vì máy soạn không cài broker Kafka hay thư viện Spring; hành vi Saga và chống trùng tương đương đã chạy thật ở Demo 1 và Demo 3.)</em></p>
 
-<p><strong>1) Cấu hình Spring Kafka (<code>payment-service</code> dùng <code>JsonDeserializer</code> có kiểu tường minh, còn <code>order-service</code> ghi đè value delegate thành <code>StringDeserializer</code> vì đọc nhiều kiểu sự kiện bằng <code>ObjectMapper.readTree()</code>):</strong></p>
+<p><strong>1) Cấu hình Spring Kafka (<code>payment-service</code> dùng <code>JacksonJsonDeserializer</code> có kiểu tường minh, còn <code>order-service</code> ghi đè value delegate thành <code>StringDeserializer</code> vì đọc nhiều kiểu sự kiện bằng <code>ObjectMapper.readTree()</code>):</strong></p>
 <pre><code class="language-yaml"><span class="tok-comment"># payment-service/src/main/resources/application.yml</span>
 spring:
   kafka:
@@ -1898,7 +1898,7 @@ spring:
       acks: all
       retries: 2147483647
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
       properties:
         enable.idempotence: true
         delivery.timeout.ms: 120000
@@ -1912,7 +1912,7 @@ spring:
       value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
       properties:
         spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
-        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
         spring.json.use.type.headers: false
         spring.json.value.default.type: com.shopflow.payment.InventoryEventPayload
         spring.json.trusted.packages: "com.shopflow.*"
@@ -1922,7 +1922,7 @@ spring:
 
 <span class="tok-comment"># order-service/src/main/resources/application.yml (ghi đè khối consumer)</span>
 <span class="tok-comment"># OrderSagaListener nhận ConsumerRecord&lt;String, String&gt; từ hai topic nên BẮT BUỘC đặt StringDeserializer</span>
-<span class="tok-comment"># và bỏ spring.json.value.default.type (nếu không JsonDeserializer trả về POJO -&gt; ClassCastException).</span>
+<span class="tok-comment"># và bỏ spring.json.value.default.type (nếu không JacksonJsonDeserializer trả về POJO -&gt; ClassCastException).</span>
 spring:
   kafka:
     consumer:
@@ -2196,7 +2196,7 @@ Tổng kết SKU-SAFE: tồn cuối=10, đúng kỳ vọng=10, sai lệch=0</div
 
 <p>Để ý Ca B2 và Ca B3: ngay cả khi có thêm một bản ghi <code>OrderCancelled</code> mang <code>event-id</code> hoàn toàn mới (<code>evt-can-301-extra-id</code>) lọt qua bảng <code>processed_events</code>, chốt trạng thái nghiệp vụ (<code>status === 'RESERVED'</code>) vẫn chặn đứng hoàn kho lần hai (<code>ALREADY_RELEASED</code>, <code>hoàn kho kép=0</code>). Còn ở Ca B3, khi <code>OrderCancelled(ORD-302)</code> tới <em>trước</em> <code>OrderCreated(ORD-302)</code>, việc cắm cờ <code>CANCELLED_BEFORE_RESERVE</code> giúp <code>OrderCreated</code> tới trễ tự từ chối thay vì giam 4 món hàng mãi mãi.</p>
 
-<p>Dưới đây là mã nguồn thật của hai dịch vụ Node.js TypeScript dùng KafkaJS, áp trọn bộ chốt an toàn ở <a href="/courses/kafka/learn?lessonSlug=kafka-6-3-node-kafkajs">Bài 6.3</a> (<code>eachBatch</code> commit thủ công, <code>heartbeat()</code>, <code>isRunning()</code>/<code>isStale()</code>, tắt êm <code>SIGTERM</code> và kiểm dữ liệu lúc chạy). Trước khi chọn thư viện cho dự án production thật, hãy kiểm tra mức độ bảo trì hiện tại của <a href="https://github.com/tulios/kafkajs" target="_blank" rel="noopener">KafkaJS</a> trên GitHub/npm hoặc cân nhắc <code>@confluentinc/kafka-javascript</code>. <em>(Hai đoạn mã này không chạy trong bài — cần broker Kafka dựng ở <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>, PostgreSQL và gói <code>kafkajs</code>; hành vi giao dịch SQL, thử lại và hộp cát tương đương đã chạy ở Demo 2 và Demo 3.)</em></p>
+<p>Dưới đây là mã nguồn thật của hai dịch vụ Node.js TypeScript dùng KafkaJS, áp trọn bộ chốt an toàn ở <a href="/courses/kafka/learn?lessonSlug=kafka-6-3-node-kafkajs">Bài 6.3</a> (<code>eachBatch</code> commit thủ công, <code>heartbeat()</code>, <code>isRunning()</code>/<code>isStale()</code>, tắt êm <code>SIGTERM</code> và kiểm dữ liệu lúc chạy). Ví dụ dùng <a href="https://github.com/tulios/kafkajs" target="_blank" rel="noopener">KafkaJS</a> cho dịch vụ cũ. Dự án mới nên dùng <code>@confluentinc/kafka-javascript</code>. <em>(Hai đoạn mã này không chạy trong bài — cần broker Kafka dựng ở <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>, PostgreSQL và gói <code>kafkajs</code>; hành vi giao dịch SQL, thử lại và hộp cát tương đương đã chạy ở Demo 2 và Demo 3.)</em></p>
 
 <p><strong>1) <code>inventory-service/src/worker.ts</code> — Consumer <code>eachBatch</code> idempotent có <code>SAVEPOINT</code>, DLT cho poison pill, hàm khởi chạy <code>consumer.run()</code> và tắt êm:</strong></p>
 <pre><code class="language-typescript"><span class="tok-comment">// inventory-service/src/worker.ts — Node.js TypeScript + KafkaJS + PostgreSQL (pg)</span>
@@ -2553,7 +2553,7 @@ Thông báo: retry 5s thành công=1 | trùng=0 | sandboxLogs=12 | realEmailsSen
 <li><strong>Nếu Debezium sập suốt 20 phút giữa lúc đơn hàng đổ về ầm ầm thì sao?</strong> Replication slot PostgreSQL (<code>shopflow_order_outbox_slot</code>) sẽ ghim mọi phân đoạn WAL kể từ vị trí LSN cuối Debezium xác nhận. Nếu đĩa đầy, PostgreSQL sập theo! Luôn đặt <code>max_slot_wal_keep_size</code> trên PostgreSQL, cấu hình bảng heartbeat cho giờ vắng khách, và bật cảnh báo ngay khi <code>pg_replication_slots.active = false</code> hoặc độ trễ slot tăng cao (<a href="/courses/kafka/learn?lessonSlug=kafka-7-2-cdc-debezium">Bài 7.2</a>, <a href="/courses/kafka/learn?lessonSlug=kafka-9-1-giam-sat">Bài 9.1</a>).</li>
 <li><strong>Nếu cổng thanh toán đã trừ tiền thẻ khách thành công, nhưng mạng rớt đúng lúc trả HTTP 200 về <code>payment-service</code> thì sao?</strong> <code>payment-service</code> chưa commit <code>payments</code> và chưa commit offset Kafka nên sẽ thử lại <code>InventoryReserved</code>. Nhờ truyền khoá chống trùng tất định (<code>"shopflow-pay-" + orderId</code>) sang cổng thanh toán, lần gọi lại sẽ nhận về đúng biên lai giao dịch cũ thay vì trừ tiền thẻ lần hai (bạn sẽ học kỹ về cổng thanh toán và webhook an toàn ở <a href="/courses/online-payments">Online Payments</a>).</li>
 <li><strong>Nếu <code>inventory-service</code> đã giữ hàng xong nhưng <code>payment-service</code> hỏng kéo dài hoặc đẩy bản ghi sang DLT khiến <code>OrderCancelled</code> không bao giờ tới thì sao?</strong> Nếu không có lưới an toàn, số hàng đó bị khoá chết vĩnh viễn. Đó là lý do <code>stock_reservations</code> lưu cột <code>expires_at = now() + interval '15 minutes'</code>: một bộ quét định kỳ dò các dòng <code>RESERVED</code> quá hạn, cộng trả lại <code>sku_stock</code> và chèn <code>InventoryReleased(reason=RESERVATION_EXPIRED)</code> vào outbox.</li>
-<li><strong>Nếu một thành viên lỡ bật lại <code>spring.json.use.type.headers=true</code> trong <code>payment-service</code> thì sao?</strong> Vì <code>inventory-service</code> viết bằng Node.js không bao giờ gửi header tên lớp Java (<code>__TypeId__</code>), <code>JsonDeserializer</code> của Spring sẽ báo lỗi giải tuần tự trên 100% sự kiện <code>InventoryReserved</code> và đẩy sạch sang <code>shopflow.payment.dlt.v1</code>. Bài test tích hợp xuyên ngôn ngữ bằng Testcontainers (<a href="/courses/kafka/learn?lessonSlug=kafka-6-4-test">Bài 6.4</a>) sẽ bắt lỗi này ngay trên PR.</li>
+<li><strong>Nếu một thành viên lỡ bật lại <code>spring.json.use.type.headers=true</code> trong <code>payment-service</code> thì sao?</strong> Vì <code>inventory-service</code> viết bằng Node.js không bao giờ gửi header tên lớp Java (<code>__TypeId__</code>), <code>JacksonJsonDeserializer</code> của Spring sẽ báo lỗi giải tuần tự trên 100% sự kiện <code>InventoryReserved</code> và đẩy sạch sang <code>shopflow.payment.dlt.v1</code>. Bài test tích hợp xuyên ngôn ngữ bằng Testcontainers (<a href="/courses/kafka/learn?lessonSlug=kafka-6-4-test">Bài 6.4</a>) sẽ bắt lỗi này ngay trên PR.</li>
 </ol>
 
 <p><strong>Bằng chứng thực tế từ nguồn chính thống:</strong></p>
@@ -4074,7 +4074,7 @@ public class KafkaProgressHealthIndicator implements HealthIndicator {
 
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">Tier 4 · Operate &amp; Decide (Ch 9–11)</span><span class="lz-v">Per-partition consumer lag, URP, offset-progress liveness probes, TLS/SASL/ACL, rolling upgrades, KRaft 3-broker Compose, chaos drills, end-to-end DB reconciliation, and knowing when <em>not</em> to use Kafka.</span></div>
-<div class="lz-layer"><span class="lz-k">Tier 3 · Integrate &amp; Stream (Ch 6–8)</span><span class="lz-v">Spring Boot (<code>KafkaTemplate</code>, <code>@KafkaListener</code>, <code>DefaultErrorHandler</code>), Node.js TypeScript (KafkaJS / <code>@confluentinc/kafka-javascript</code>, graceful <code>SIGTERM</code>), Testcontainers, Transactional Outbox + Debezium WAL CDC, Kafka Streams (<code>KStream</code>/<code>KTable</code>, windows).</span></div>
+<div class="lz-layer"><span class="lz-k">Tier 3 · Integrate &amp; Stream (Ch 6–8)</span><span class="lz-v">Spring Boot (<code>KafkaTemplate</code>, <code>@KafkaListener</code>, <code>DefaultErrorHandler</code>), Node.js TypeScript (legacy KafkaJS and migration to <code>@confluentinc/kafka-javascript</code>, graceful <code>SIGTERM</code>), Testcontainers, Transactional Outbox + Debezium WAL CDC, Kafka Streams (<code>KStream</code>/<code>KTable</code>, windows).</span></div>
 <div class="lz-layer"><span class="lz-k">Tier 2 · Guarantee &amp; Design (Ch 3–5)</span><span class="lz-v">Consumer groups, manual commit after DB write, cooperative sticky rebalance, <code>max.poll.interval.ms</code>, 3-layer idempotency (<code>processed_events</code>), Kafka transactions (<code>read_committed</code>), retry topics + DLT, domain event contracts, Schema Registry <code>BACKWARD</code>, retention &amp; compaction.</span></div>
 <div class="lz-layer"><span class="lz-k">Tier 1 · Internals &amp; Writes (Ch 0–2)</span><span class="lz-v">Append-only log, topic/partition/offset, KRaft quorum (Kafka 4.0+ without ZooKeeper), sequential disk I/O + page cache + segment/index, <code>RF=3</code> + <code>min.insync.replicas=2</code> + <code>acks=all</code> + <code>enable.idempotence=true</code>, key partitioning vs hot partitions, batching &amp; compression.</span></div>
 </div>
@@ -4508,7 +4508,7 @@ Bộ chấm quyết định kiến trúc: Có nên đưa Apache Kafka vào dự 
 
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">Tầng 4 · Vận hành &amp; Quyết định (Ch 9–11)</span><span class="lz-v">Consumer lag theo từng partition, URP, thăm dò tiến triển offset (offset-progress probe), TLS/SASL/ACL, nâng cấp cuốn chiếu, Compose 3 broker KRaft, diễn tập chaos, đối soát CSDL đầu-cuối, và biết khi nào <em>không</em> dùng Kafka.</span></div>
-<div class="lz-layer"><span class="lz-k">Tầng 3 · Tích hợp &amp; Luồng (Ch 6–8)</span><span class="lz-v">Spring Boot (<code>KafkaTemplate</code>, <code>@KafkaListener</code>, <code>DefaultErrorHandler</code>), Node.js TypeScript (KafkaJS / <code>@confluentinc/kafka-javascript</code>, tắt êm <code>SIGTERM</code>), Testcontainers, Transactional Outbox + Debezium WAL CDC, Kafka Streams (<code>KStream</code>/<code>KTable</code>, cửa sổ thời gian).</span></div>
+<div class="lz-layer"><span class="lz-k">Tầng 3 · Tích hợp &amp; Luồng (Ch 6–8)</span><span class="lz-v">Spring Boot (<code>KafkaTemplate</code>, <code>@KafkaListener</code>, <code>DefaultErrorHandler</code>), Node.js TypeScript (KafkaJS cũ và cách chuyển sang <code>@confluentinc/kafka-javascript</code>, tắt êm <code>SIGTERM</code>), Testcontainers, Transactional Outbox + Debezium WAL CDC, Kafka Streams (<code>KStream</code>/<code>KTable</code>, cửa sổ thời gian).</span></div>
 <div class="lz-layer"><span class="lz-k">Tầng 2 · Đảm bảo &amp; Thiết kế (Ch 3–5)</span><span class="lz-v">Consumer group, commit offset thủ công sau khi ghi DB, rebalance hợp tác tăng dần (cooperative sticky), <code>max.poll.interval.ms</code>, chống trùng 3 lớp (<code>processed_events</code>), transaction (<code>read_committed</code>), retry topic + DLT, hợp đồng sự kiện theo miền, Schema Registry <code>BACKWARD</code>, retention &amp; compaction.</span></div>
 <div class="lz-layer"><span class="lz-k">Tầng 1 · Lõi bên trong &amp; Ghi tin (Mục 0–Ch 2)</span><span class="lz-v">Nhật ký chỉ ghi thêm (append-only log), topic/partition/offset, nhóm biểu quyết KRaft (Kafka 4.0+ bỏ ZooKeeper), ghi tuần tự + page cache + segment/index, <code>RF=3</code> + <code>min.insync.replicas=2</code> + <code>acks=all</code> + <code>enable.idempotence=true</code>, chọn key tránh partition nóng, gom lô &amp; nén.</span></div>
 </div>

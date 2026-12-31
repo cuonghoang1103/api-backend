@@ -64,7 +64,7 @@ def one() -> bool:
         elif hopeless or event.tries == MOST:
             event.state = "dead"
         else:
-            pause = WAIT * 2 ** (event.tries - 1) * random.uniform(1, 1.1)
+            pause = WAIT * 2 ** (event.tries - 1) + random.uniform(0, 0.5)
             pause = max(pause, quiet)
             event.due = datetime.now(UTC) + timedelta(seconds=pause)
         db.commit()

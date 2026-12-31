@@ -70,5 +70,10 @@ export default {
     'dm5-11-2-slide-demo-plan-b': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/du-an-mot-minh-5-vai/11-ho-so-cuoi-bao-ve/11-02-slide-demo-plan-b-e9b7adf8.mp4' }, defaultVideoTrack: 'VI' },
     'dm5-11-3-hoi-dong-5-vai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/du-an-mot-minh-5-vai/11-ho-so-cuoi-bao-ve/11-03-hoi-dong-5-vai-ab4b3f5b.mp4' }, defaultVideoTrack: 'VI' },
     'dm5-11-4-rubric-tong-duyet': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/du-an-mot-minh-5-vai/11-ho-so-cuoi-bao-ve/11-04-rubric-tong-duyet-976f5eea.mp4' }, defaultVideoTrack: 'VI' },
+    'dm5-11-quiz': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/du-an-mot-minh-5-vai/11-ho-so-cuoi-bao-ve-8-9-diem/11-07-kiem-tra-chuong-11-035e025b.mp4' }, defaultVideoTrack: 'VI' },
+    'dm5-12-1-sang-doi-that': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/du-an-mot-minh-5-vai/12-sau-do-an-va-tong-ket-khoa/12-01-sang-doi-that-3db51011.mp4' }, defaultVideoTrack: 'VI' },
+    'dm5-12-2-bang-chung-nang-luc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/du-an-mot-minh-5-vai/12-sau-do-an-tong-ket/12-02-bang-chung-nang-luc-5769f7a3.mp4' }, defaultVideoTrack: 'VI' },
+    'dm5-12-3-doi-de-tai-tmdt': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/du-an-mot-minh-5-vai/12-sau-do-an-tong-ket/12-03-doi-de-tai-tmdt-79fe6fa1.mp4' }, defaultVideoTrack: 'VI' },
+    'dm5-12-5-bo-cong-cu-mang-theo': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/du-an-mot-minh-5-vai/12-sau-do-an-va-tong-ket-khoa/12-05-bo-cong-cu-mang-theo-8acbfeb7.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

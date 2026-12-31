@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Video — Khoá Dự án một mình 5 vai: tiêu đề dài mất chữ cuối vì khung bên dưới che (WEB-146)
+- **Triệu chứng:** vài trang trong 11 video có tiêu đề xuống dòng thứ hai, dòng đó nằm khuất sau bảng hoặc khung code. Bài 12.4 và 12.7 còn có hai khung chồng mép.
+- **Nguyên nhân:** `TieuDe` trong `canh.tsx` của từng bài (kho video) đặt cỡ chữ cố định, vị trí tuyệt đối. Tiêu đề cộng dòng phụ rộng hơn 1.700 px là tự xuống dòng.
+- **Cách sửa:** tính cỡ chữ theo số ký tự của tiêu đề và dòng phụ, ép một dòng (`nowrap`); dời hai khung chồng nhau. Dựng lại 11 bài rồi thay đường dẫn trong bản đồ video.
+- **Ảnh hưởng:** lời giảng và nội dung vẫn đủ, chỉ mất một hai chữ của tiêu đề. Phần lớn bắt được trước khi gắn lên web.
+- **Bài học:** xem cả ảnh cắt phần đầu trang của video thật, ảnh thu nhỏ toàn trang dễ bỏ sót chữ bị che. Bộ quét ước lượng bề rộng phải đặt ngưỡng dư khoảng 7 %.
+
+### 31/12/2026 — Video — Bút dạ vàng trong video bài giảng tô kín cả mảng, che mũi tên và thẻ (WEB-145)
+- **Triệu chứng:** ở vài trang của khoá System Design (5.5, 6.2), nét bút vàng biến thành một khối vàng lớn đè lên dây nối và chữ, nằm lại tới hết trang.
+- **Nguyên nhân:** khung `TrinhChieu.tsx › ToDanh` (kho video, ngoài repo này) tô kín hình chữ nhật bao quanh thứ được đánh dấu. Chữ thì cao vài chục px nên đẹp; dây nối hoặc thẻ lớn thì khung bao cao hàng trăm px.
+- **Cách sửa:** đánh dấu cao hơn 125 px thì vẽ viền vàng quanh rồi mờ đi sau khoảng hai giây, không tô kín. Dựng lại 5 bài: 5.5, 6.1, 6.2, 7.2, 7.3. Bản đồ video gắn cùng mục này.
+- **Ảnh hưởng:** bắt được trước khi gắn lên web, chưa người học nào thấy. Khoá AI Coding có vài thẻ tô kín nhưng vẫn đọc rõ, giữ nguyên.
+- **Bài học:** thành phần vẽ theo khung bao phải có trần kích thước. Xem ảnh kiểm của từng video trước khi gắn, và sửa ở khung chung trước khi dựng tiếp hàng chờ.
+
 ### 31/12/2026 — Web — Khoá Kafka: bài 5.2–7.4 lệch phiên bản thư viện, cấu hình và ảnh test (WEB-108)
 - **Triệu chứng:** bài chữ thiếu cách đọc lùi theo thời gian và GUID trong header. Mã Spring còn dùng tên lớp và thuộc tính cũ, bài khuyên cân nhắc KafkaJS cho dự án mới, test Node.js dùng ảnh Apache, bài CDC ghi sai plugin mặc định và cách xử lý lệnh xoá.
 - **Nguyên nhân:** bài lấy ví dụ Spring 3.x làm chuẩn, gộp hai module Testcontainers và suy từ cấu hình mẫu ra mặc định của connector. Một số bảng và lời giải quiz vẫn dùng quy tắc cũ.

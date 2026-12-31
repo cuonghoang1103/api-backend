@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 01/01/2027 — Web — Trang học — khung CuongMini đè mép video, robot che nút Gửi góp ý trên điện thoại (WEB-150)
+- **Triệu chứng:** mở CuongMini ở trang học trên máy tính thì trang đã lùi sang trái nhưng khung vẫn nổi, che nút toàn màn hình của video. Trên điện thoại, robot và bong bóng lời nhắn đứng đúng chỗ nút "Gửi góp ý".
+- **Nguyên nhân:** `ChatModal.tsx` chừa lề theo `benPhai`, nhưng khung gia sư bài lại truyền cứng `false` nên không ghim cạnh phải. Robot ở góc không biết có form đang mở dưới chân nó.
+- **Cách sửa:** khung gia sư dùng chung `benPhai`; form góp ý gắn lớp `cm-nhuong` lên `<html>` để robot và lời nhắn nhường chỗ ở màn hẹp (commit cùng mục này).
+- **Ảnh hưởng:** người học khó bấm toàn màn hình và khó gửi góp ý bằng điện thoại.
+- **Bài học:** hai nơi cùng nói về một trạng thái bố cục phải đọc một biến; thử nút trên điện thoại bằng cách chạm thật, đừng chỉ đo tràn ngang.
+
 ### 01/01/2027 — Web — Nội dung bài học — nhiều môn còn dạy Nghị định 13/2023 đã hết hiệu lực (WEB-149)
 - **Triệu chứng:** 41 tệp Academy, 6 tệp Courses, 4 lộ trình và 1 mẫu quy trình vẫn nói Nghị định 13/2023 là quy định đang áp dụng, trong đó có 27 câu trắc nghiệm.
 - **Nguyên nhân:** Luật 91/2025/QH15 và Nghị định 356/2025 thay từ 01/01/2026, nhưng nội dung soạn theo văn bản cũ và không có việc rà lại khi luật đổi.

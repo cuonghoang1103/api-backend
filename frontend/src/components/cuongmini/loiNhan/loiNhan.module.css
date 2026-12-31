@@ -2,6 +2,7 @@
 .bong { position: fixed; z-index: 101; left: 0; top: 0; width: max-content; display: flex; align-items: flex-start; border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg-card, #fff); color: var(--text-primary); box-shadow: 0 8px 24px rgba(15, 18, 40, .14); visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .16s ease; }
 .bong[data-hien] { visibility: visible; opacity: 1; pointer-events: auto; }
 .bong[data-hien]::after { content: ''; position: absolute; width: 9px; height: 9px; background: inherit; border: solid var(--border-color); transform: rotate(45deg); }
+@media (max-width: 639px) { :global(html.cm-nhuong) .bong, :global(html.cm-nhuong) .gon { visibility: hidden; pointer-events: none; } }
 .bong[data-duoi='day']::after { right: 34px; bottom: -5.5px; border-width: 0 1px 1px 0; }
 .bong[data-duoi='phai']::after { right: -5.5px; top: 16px; border-width: 1px 1px 0 0; }
 .loi { flex: 1 1 auto; min-width: 0; padding: 9px 2px 9px 13px; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; text-wrap: pretty; cursor: pointer; }

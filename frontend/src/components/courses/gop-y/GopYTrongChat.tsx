@@ -51,6 +51,14 @@ export default function GopYTrongChat({ courseSlug, lessonId, noi }: { courseSlu
     return () => window.clearTimeout(h);
   }, [mo, lessonId]);
 
+  /* Điện thoại: robot ở góc đứng trúng nút Gửi ⇒ nhường chỗ khi form đang mở (luật `cm-nhuong` trong cuongMiniRobot.css). */
+  const dangMo = !!mo;
+  useEffect(() => {
+    if (!dangMo) return undefined;
+    document.documentElement.classList.add('cm-nhuong');
+    return () => document.documentElement.classList.remove('cm-nhuong');
+  }, [dangMo]);
+
   useEffect(() => {
     if (!xong) return undefined;
     const h = window.setTimeout(() => datXong(false), 7000);

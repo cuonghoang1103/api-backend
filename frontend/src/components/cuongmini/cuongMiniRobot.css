@@ -20,6 +20,8 @@ html.theme-dark .cmr { --cmr-tuyet: #fff; --cmr-z: #c3cdff; }
 /* Đang nhận quà của ông Noel (chuDeMua/v2/qua): mọi thứ khác trên nút nhường chỗ, kể cả trò đang diễn dở. */
 .cmr-fab[data-nhan-qua] > *, .cmr-fab[data-nhan-qua] ~ .cm-loa { visibility: hidden; }
 @keyframes cmr-fab-vao { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* Có form đang mở ngay dưới chân robot (góp ý bài học): màn hẹp thì robot nhường chỗ cho nút của form. */
+@media (max-width: 639px) { html.cm-nhuong .ai-robot-fab { visibility: hidden; } }
 .cmr-fab-vao { animation: cmr-fab-vao 0.45s cubic-bezier(0.32, 0.72, 0, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {

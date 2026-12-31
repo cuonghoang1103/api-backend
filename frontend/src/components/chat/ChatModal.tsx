@@ -726,7 +726,7 @@ finished: true,
   );
 
   if (cheDoGiaSu && baiDangHoc) {
-    return vo(L('Gia sư bài học CuongMini', 'CuongMini lesson tutor'), false, (
+    return vo(L('Gia sư bài học CuongMini', 'CuongMini lesson tutor'), benPhai, (
       <GiaSuTrongRobot bai={baiDangHoc} rong={rong} nutPhai={(
         <>
           <button type="button" className="gsb-nut-tron" onClick={() => datMuonChung(true)} title={L('Chuyển sang trợ lý chung', 'Switch to the general assistant')} aria-label={L('Chuyển sang trợ lý chung', 'Switch to the general assistant')}><MessageSquare className="h-4 w-4" /></button>

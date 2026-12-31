@@ -18,7 +18,7 @@ export default function DienDan() {
   const cac = [['tim-nhom', tr('Tìm nhóm đồ án', 'Find a team')], ['thong-bao', tr('Thông báo', 'Announcements')], ...(admin ? [['bao-xau', tr('Báo xấu', 'Reports')]] : [])] as const;
   return <main className={s.trang}><TrangTri /><div className={s.rong}>
     <div className={s.dau}><div><h1>{tr('Diễn đàn', 'Forum')}</h1><p>{tr('Tìm đồng đội cho đồ án và xem thông báo của web.', 'Find teammates for your project and read site announcements.')}</p></div>
-      <div className={s.nhom} aria-hidden="true"><BanNho ai="builder" size={70} dang="nhan" /><BanNho ai="cuongmini" size={82} dang="noiChuyen" /><BanNho ai="translator" size={70} dang="nhan" /></div><Link className={s.chinh} href="/forum/tim-nhom/dang">{tr('Đăng bài tìm nhóm', 'Post a team search')}</Link></div>
+      <div className={s.nhom} aria-hidden="true"><BanNho ai="builder" size={70} dang="nhan" /><BanNho ai="tutor" size={82} dang="noiChuyen" /><BanNho ai="translator" size={70} dang="nhan" /></div><Link className={s.chinh} href="/forum/tim-nhom/dang">{tr('Đăng bài tìm nhóm', 'Post a team search')}</Link></div>
     <div className={s.muc} role="tablist">{cac.map(([m, ten]) => <button key={m} role="tab" aria-selected={muc === m} onClick={() => mo(m)}>{ten}</button>)}</div>
     {muc === 'thong-bao' ? <ThongBao /> : muc === 'bao-xau' ? <BaoXauAdmin tr={tr} vi={vi} /> : <DanhSach tr={tr} vi={vi} />}
   </div></main>;

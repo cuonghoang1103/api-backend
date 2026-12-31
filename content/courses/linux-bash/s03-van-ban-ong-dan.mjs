@@ -3576,7 +3576,7 @@ ${slide('lx-03', 31, 'Bảng tra nhanh Chương 3 (2/2): công cụ nhỏ, sed, 
           {
             question: 'In Bash, user an can use sudo but cannot write /etc/hosts directly. What happens with sudo echo "10.0.0.5 db" >> /etc/hosts?|||Trong Bash, bạn là an, có quyền dùng sudo nhưng không thể ghi trực tiếp vào /etc/hosts. Chạy sudo echo "10.0.0.5 db" >> /etc/hosts thì sao?',
             options: [
-              'Bash reports Permission denied before sudo can start the command.|||Bash báo Permission denied trước khi sudo chạy.',
+              'Bash reports Permission denied before sudo can start the command|||Bash báo Permission denied trước khi sudo chạy',
               'The line is appended, because sudo runs the whole command line as root|||Dòng được thêm vào, vì sudo chạy cả dòng lệnh với quyền root',
               'sudo asks for the root password, then appends the line|||sudo hỏi mật khẩu root rồi thêm dòng',
               'The line is printed on the screen and /etc/hosts is left empty|||Dòng được in ra màn hình còn /etc/hosts bị làm rỗng',

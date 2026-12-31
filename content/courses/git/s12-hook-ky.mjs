@@ -1086,22 +1086,22 @@ ${slide('git-12', 17, 'Bảng tra nhanh Chương 12')}
             options: [
               'Rename the file to pre-commit.sh so Git knows it is a shell script|||Đổi tên file thành pre-commit.sh để Git biết đó là script shell',
               'Run git config core.hooksPath .git/hooks so Git looks in the right folder|||Chạy git config core.hooksPath .git/hooks để Git tìm đúng thư mục',
-              'chmod +x .git/hooks/pre-commit, then commit again|||chmod +x .git/hooks/pre-commit, rồi commit lại',
+              'Run chmod +x .git/hooks/pre-commit so Git can execute the hook|||Chạy chmod +x .git/hooks/pre-commit để Git chạy được hook',
               'Reinstall Git, because hooks are disabled in a default install|||Cài lại Git, vì bản cài mặc định tắt hook',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: The hint says exactly what is wrong: the file has the right name but no executable bit, so Git skipped it and let the commit through. chmod +x is the whole fix. Renaming to pre-commit.sh is the tempting answer, but Git looks for the exact name pre-commit — adding .sh makes Git ignore it completely, with no hint at all. .git/hooks is already the default location, and hooks are not disabled by default.|||VI: Dòng hint nói đúng chỗ hỏng: file đã đúng tên nhưng thiếu bit thực thi, nên Git bỏ qua nó và cho commit đi qua. chmod +x là toàn bộ cách sửa. Đổi tên thành pre-commit.sh là đáp án hấp dẫn, nhưng Git tìm đúng cái tên pre-commit — thêm .sh là Git bỏ qua hẳn, đến một dòng nhắc cũng không có. .git/hooks vốn đã là chỗ mặc định, và hook không bị tắt sẵn.',
           },
           {
-            question: 'You committed .githooks/pre-commit and pushed. Bình cloned the repository yesterday, and his commits with conflict markers still go through. Why?|||Bạn đã commit .githooks/pre-commit và push. Bình clone kho hôm qua, và các commit có ký hiệu xung đột của Bình vẫn lọt qua. Vì sao?',
+            question: 'You committed an executable .githooks/pre-commit script and pushed. A fresh clone contains the file, but commits with conflict markers still succeed. What is missing?|||Bạn commit script .githooks/pre-commit có quyền chạy rồi push. Bản clone mới có file này nhưng vẫn commit được file chứa dấu xung đột. Còn thiếu bước nào?',
             options: [
-              'core.hooksPath is local config and is never cloned; Bình must run git config core.hooksPath .githooks once (or let an npm prepare script do it)|||core.hooksPath là cấu hình cục bộ và không bao giờ được clone; Bình phải chạy git config core.hooksPath .githooks một lần (hoặc để script prepare của npm làm hộ)',
-              'The .githooks folder is not cloned because Git ignores folders that start with a dot|||Thư mục .githooks không được clone vì Git bỏ qua thư mục bắt đầu bằng dấu chấm',
-              'Bình is on Windows, and Git for Windows cannot run hooks|||Bình dùng Windows, mà Git for Windows không chạy được hook',
-              'Hooks only run for the person who created them, identified by user.email|||Hook chỉ chạy cho người đã tạo ra nó, nhận diện bằng user.email',
+              'Set core.hooksPath to .githooks in the new clone’s local config.|||Đặt core.hooksPath thành .githooks trong cấu hình cục bộ của bản clone.',
+              'Run git fetch --all to download the missing hook scripts.|||Chạy git fetch --all để tải các script hook còn thiếu.',
+              'Change shells so that Git can execute scripts in dot folders.|||Đổi shell để Git chạy được script trong thư mục có dấu chấm.',
+              'Set user.email to match the author of the hook.|||Đặt user.email trùng với tác giả của hook.',
             ],
             correctIndex: 0, points: 1,
-            explanation: 'EN: The files did arrive — in our test, ls .githooks in the fresh clone listed all four — but git config core.hooksPath printed nothing, and without that setting Git looks only in .git/hooks. One git config line per clone fixes it; husky does it automatically through prepare after npm install. Dot-folders are cloned like any other committed files, Git for Windows runs hooks through its bundled shell, and hooks have no idea who created them.|||VI: File đã về đủ — trong kho thử, ls .githooks ở bản clone mới liệt kê đủ bốn file — nhưng git config core.hooksPath không in gì, và thiếu thiết lập đó thì Git chỉ tìm trong .git/hooks. Một dòng git config cho mỗi bản clone là xong; husky tự làm việc đó qua prepare sau npm install. Thư mục có dấu chấm được clone như mọi file đã commit khác, Git for Windows chạy hook qua shell đi kèm, và hook chẳng biết ai đã tạo ra nó.',
+            explanation: 'EN: The tracked script is present, but Git looks in .git/hooks by default. Set git config core.hooksPath .githooks in the new clone. Another fetch cannot change the local configuration, and Git does not choose hooks based on the author’s identity.|||VI: Script đã có trong bản clone nhưng mặc định Git tìm hook trong .git/hooks. Bạn chạy git config core.hooksPath .githooks ở bản clone mới. Fetch thêm không đổi cấu hình cục bộ, còn Git không chọn hook theo danh tính tác giả.',
           },
           {
             question: 'Your SWP391 pre-commit hook runs npx prettier --write . on the whole project. It takes 40 seconds and reformats files you did not stage. What is the best fix?|||Hook pre-commit của nhóm SWP391 chạy npx prettier --write . trên cả dự án. Nó mất 40 giây và định dạng lại cả những file bạn không staging. Cách sửa tốt nhất?',
@@ -1109,7 +1109,7 @@ ${slide('git-12', 17, 'Bảng tra nhanh Chương 12')}
               'Move the command to pre-push, where 40 seconds is acceptable|||Chuyển lệnh sang pre-push, ở đó 40 giây là chấp nhận được',
               'Tell the team to use git commit --no-verify when they are in a hurry|||Bảo cả nhóm dùng git commit --no-verify khi vội',
               'Delete the hook and rely on everyone formatting in VS Code on save|||Xoá hook và trông vào việc mỗi người tự định dạng khi lưu trong VS Code',
-              'Use lint-staged so prettier runs only on staged files and the fixes are re-staged|||Dùng lint-staged để prettier chỉ chạy trên file đã staging và phần sửa được staging lại',
+              'Use lint-staged to format staged files and stage the fixes again|||Dùng lint-staged để format file đã stage rồi stage lại phần sửa',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: The problem is scope, not timing: formatting unstaged files is slow and changes things that are not in the commit. lint-staged runs the tool on exactly the staged files and re-stages its fixes — in our test a messy unstaged nhap.js was left untouched. Moving it to pre-push keeps the 40 seconds and still reformats files outside the push. Habitual --no-verify means the hook protects nothing, and "everyone configures their editor" is the rule nobody enforces.|||VI: Vấn đề là phạm vi, không phải thời điểm: định dạng file chưa staging vừa chậm vừa sửa những thứ không nằm trong commit. lint-staged chạy công cụ đúng trên các file đã staging và staging lại phần sửa — trong kho thử, một file nhap.js lộn xộn chưa staging không bị đụng tới. Chuyển sang pre-push vẫn giữ 40 giây và vẫn định dạng file ngoài lần push. --no-verify thành thói quen nghĩa là hook chẳng bảo vệ gì, còn "ai cũng tự cấu hình editor" là thứ luật không ai cưỡng chế.',
@@ -1118,7 +1118,7 @@ ${slide('git-12', 17, 'Bảng tra nhanh Chương 12')}
             question: 'git commit -m "cap nhat linh tinh" fails with: ✖ subject may not be empty [subject-empty], ✖ type may not be empty [type-empty], husky - commit-msg script failed (code 1). What happened?|||git commit -m "cap nhat linh tinh" thất bại với: ✖ subject may not be empty [subject-empty], ✖ type may not be empty [type-empty], husky - commit-msg script failed (code 1). Chuyện gì đã xảy ra?',
             options: [
               'lint-staged found formatting errors in the staged files|||lint-staged tìm thấy lỗi định dạng trong các file đã staging',
-              'The commit-msg hook ran commitlint; the message has no type like feat(lich): — rewrite it in Conventional Commits form|||Hook commit-msg chạy commitlint; lời nhắn thiếu kiểu như feat(lich): — viết lại theo dạng Conventional Commits',
+              'commitlint rejected the message because it lacks a type prefix|||commitlint từ chối lời nhắn vì thiếu phần type ở đầu',
               'The commit was created, but husky marked it as invalid for CI|||Commit đã được tạo, nhưng husky đánh dấu nó không hợp lệ cho CI',
               'Git refuses messages without Vietnamese accents|||Git từ chối lời nhắn viết tiếng Việt không dấu',
             ],
@@ -1126,15 +1126,15 @@ ${slide('git-12', 17, 'Bảng tra nhanh Chương 12')}
             explanation: 'EN: "commit-msg script failed" names the hook, and subject-empty / type-empty are commitlint rules: with no "type(scope): " prefix, commitlint cannot find a type or a subject. Nothing was committed — a non-zero commit-msg hook aborts the commit — so rewriting it as feat(lich): them gio mo cua is all it takes. lint-staged runs in pre-commit and prints task lines, not rule names; Git itself does not care about accents.|||VI: "commit-msg script failed" nêu tên hook, còn subject-empty / type-empty là luật của commitlint: không có tiền tố "type(scope): " thì commitlint không tìm ra kiểu lẫn tiêu đề. Chưa có commit nào được tạo — hook commit-msg thoát khác 0 là huỷ commit — nên chỉ cần viết lại thành feat(lich): them gio mo cua. lint-staged chạy ở pre-commit và in các dòng tác vụ, không in tên luật; bản thân Git chẳng quan tâm có dấu hay không dấu.',
           },
           {
-            question: 'Late at night a teammate commits with --no-verify; lich.js still contains <<<<<<<. He opens a pull request into main. What stops it from being merged?|||Nửa đêm một bạn cùng nhóm commit bằng --no-verify; lich.js vẫn còn <<<<<<<. Bạn ấy mở pull request vào main. Cái gì ngăn nó được merge?',
+            question: 'A teammate bypasses a local hook with --no-verify and opens a PR with a conflict marker still in lich.js. Which safeguard can block the merge?|||Đồng đội bỏ qua hook cục bộ bằng --no-verify và mở PR khi lich.js còn dấu xung đột. Biện pháp nào có thể chặn merge?',
             options: [
-              'Nothing — once a hook is skipped, the commit is permanently trusted|||Không gì cả — hook đã bị bỏ qua thì commit được tin mãi mãi',
-              'A CI job running git diff --check origin/main...HEAD fails, and as a required status check it blocks the merge|||Một job CI chạy git diff --check origin/main...HEAD thất bại, và vì là kiểm tra bắt buộc nó chặn nút merge',
+              'Skipping the hook marks the commit as trusted for merge|||Bỏ qua hook khiến commit được đánh dấu tin cậy khi merge',
+              'A required CI job can run git diff --check against the PR changes and fail|||Job CI bắt buộc có thể chạy git diff --check trên phần thay đổi của PR và báo lỗi',
               'The pre-commit hook re-runs automatically when the pull request is opened|||Hook pre-commit tự chạy lại khi pull request được mở',
               'GitHub runs the repository’s .githooks folder on its servers before merging|||GitHub chạy thư mục .githooks của kho trên máy chủ của nó trước khi merge',
             ],
             correctIndex: 1, points: 1,
-            explanation: 'EN: The same check pointed at a range still finds the markers — in our test, git diff --check origin/main HEAD printed three "leftover conflict marker" lines and exited 2, which turns the CI step red, and a required check blocks the merge. That is why hooks are for speed and CI is for enforcement. Hooks never run on GitHub: neither .git/hooks nor a committed .githooks folder is executed by the platform, so options C and D describe something that does not exist.|||VI: Cùng phép kiểm đó trỏ vào một dải commit vẫn tìm ra ký hiệu — trong kho thử, git diff --check origin/main HEAD in ba dòng "leftover conflict marker" và thoát mã 2, làm bước CI chuyển đỏ, và kiểm tra bắt buộc chặn merge. Đó là lý do hook để cho nhanh còn CI để cưỡng chế. Hook không bao giờ chạy trên GitHub: nền tảng không chạy .git/hooks lẫn thư mục .githooks đã commit, nên phương án C và D mô tả một thứ không tồn tại.',
+            explanation: 'EN: A required CI job can run git diff --check against the PR changes. Leftover conflict markers give a nonzero status. Skipping a local hook cannot bypass a required check. GitHub does not run your local hook directory when a PR opens.|||VI: Job CI bắt buộc có thể dùng git diff --check để kiểm tra thay đổi trong PR. Dấu xung đột còn sót khiến lệnh trả mã khác 0. Bỏ qua hook cục bộ vẫn phải qua check bắt buộc. GitHub không chạy thư mục hook trên máy bạn khi mở PR.',
           },
           {
             question: 'You run git push --no-verify origin main to the playground server and get: remote: ✋ da7f9a8 … — chưa ký … ! [remote rejected] main -> main (pre-receive hook declined). Why did --no-verify not help?|||Bạn chạy git push --no-verify origin main lên máy chủ sân tập và nhận: remote: ✋ da7f9a8 … — chưa ký … ! [remote rejected] main -> main (pre-receive hook declined). Vì sao --no-verify không giúp được?',
@@ -1142,13 +1142,13 @@ ${slide('git-12', 17, 'Bảng tra nhanh Chương 12')}
               '--no-verify only works with git commit, not with git push|||--no-verify chỉ dùng được với git commit, không dùng với git push',
               'The server needs --force to accept a commit without a signature|||Máy chủ cần --force mới nhận commit không có chữ ký',
               'The pre-push hook ran anyway because the branch is main|||Hook pre-push vẫn chạy vì nhánh là main',
-              '--no-verify skips hooks on your machine only; pre-receive runs on the server for every push|||--no-verify chỉ bỏ qua hook trên máy bạn; pre-receive chạy trên máy chủ cho mọi lần push',
+              'The server runs pre-receive independently of local hooks|||Máy chủ chạy pre-receive độc lập với hook cục bộ',
             ],
             correctIndex: 3, points: 1,
-            explanation: 'EN: --no-verify did its job: it skipped the local pre-push hook (on git push it does exactly that, so option A is wrong). The refusal came from pre-receive in the bare repository, which no clone contains and no flag can reach; the "remote:" prefix is the giveaway. --force changes whether history may be overwritten, not whether the server’s hook approves — the hook still reads the new commits and exits 1. The fix was to sign: --amend -S produced 008f549 and the push went through.|||VI: --no-verify đã làm đúng việc của nó: bỏ qua hook pre-push ở máy (với git push nó làm đúng việc đó, nên phương án A sai). Lời từ chối đến từ pre-receive trong kho trần, thứ không bản clone nào chứa và không cờ nào với tới; tiền tố "remote:" chính là dấu hiệu. --force đổi việc có được ghi đè lịch sử hay không, chứ không đổi việc hook máy chủ có đồng ý — hook vẫn đọc các commit mới và thoát 1. Cách sửa là ký: --amend -S tạo ra 008f549 và lần push đi qua.',
+            explanation: 'EN: On push, --no-verify skips the local pre-push hook. The remote: prefix shows that the server rejected the update in pre-receive. A force flag cannot bypass that policy. Sign the commit and try again.|||VI: Khi push, --no-verify bỏ qua hook pre-push cục bộ. Tiền tố remote: cho thấy máy chủ từ chối cập nhật trong pre-receive. Cờ force không bỏ qua được quy tắc đó. Bạn ký commit rồi thử lại.',
           },
           {
-            question: 'Your team’s private repository is on github.com. You want every commit on main to be signed, and pushes of files over 50 MB refused. What do you set up?|||Kho private của nhóm nằm trên github.com. Bạn muốn mọi commit trên main phải được ký, và lần push chứa file trên 50 MB bị từ chối. Bạn thiết lập gì?',
+            question: 'Your GitHub plan supports branch and push rulesets on the team’s private repository. How do you require signed commits on main and block pushes of files over 50 MB?|||Gói GitHub của nhóm hỗ trợ ruleset cho nhánh và push trên repo private. Bạn làm sao để yêu cầu commit có chữ ký trên main và chặn push file lớn hơn 50 MB?',
             options: [
               'A ruleset with Require signed commits, plus a push ruleset with a file size limit|||Một ruleset có Require signed commits, cộng một push ruleset giới hạn dung lượng file',
               'Upload a pre-receive script under Settings → Hooks in the repository|||Tải một script pre-receive lên ở Settings → Hooks của kho',
@@ -1156,14 +1156,14 @@ ${slide('git-12', 17, 'Bảng tra nhanh Chương 12')}
               'Add a webhook that deletes oversized commits after they arrive|||Thêm một webhook xoá các commit quá cỡ sau khi chúng tới',
             ],
             correctIndex: 0, points: 1,
-            explanation: 'EN: On github.com the built-in rules replace server hooks: Require signed commits lets only signed and verified commits reach the branch, and push rulesets (private and internal repositories, GitHub Docs 09/2026) refuse files over a size, path or extension. Custom pre-receive hooks exist only on GitHub Enterprise Server, so B and C are how you would do it on your own server, not on github.com. A webhook fires after the push is accepted — it cannot refuse anything, only react. Remember that rulesets on a private repository need a paid plan such as Pro.|||VI: Trên github.com các luật dựng sẵn thay cho hook máy chủ: Require signed commits chỉ cho commit đã ký và đã xác minh vào nhánh, còn push ruleset (kho private và internal, GitHub Docs 09/2026) từ chối file vượt dung lượng, đường dẫn hay đuôi file. Hook pre-receive tự viết chỉ có trên GitHub Enterprise Server, nên B và C là cách làm trên máy chủ của riêng bạn, không phải trên github.com. Webhook bắn ra sau khi lần push đã được nhận — nó không từ chối được gì, chỉ phản ứng. Nhớ rằng ruleset trên kho private cần gói trả phí như Pro.',
+            explanation: 'EN: Use a branch ruleset for signed commits and a push ruleset for the file size limit on a plan that supports both. A hosted GitHub repository does not run a pre-receive script from your project folder. A webhook runs after the push.|||VI: Bạn dùng ruleset cho nhánh để yêu cầu chữ ký và push ruleset để giới hạn kích thước file nếu gói hỗ trợ cả hai. GitHub không chạy script pre-receive trong thư mục dự án của bạn. Webhook chạy sau khi push.',
           },
           {
             question: 'git log --format="%h %G? %an %s" shows "5eed59f U Tran Thi Binh refactor(auth): tach ham dem", and git verify-commit 5eed59f prints "Good "git" signature with ED25519 key SHA256:XqVQ1d… / No principal matched." What does it mean?|||git log --format="%h %G? %an %s" hiện "5eed59f U Tran Thi Binh refactor(auth): tach ham dem", và git verify-commit 5eed59f in "Good "git" signature with ED25519 key SHA256:XqVQ1d… / No principal matched." Nghĩa là gì?',
             options: [
               'The commit was modified after it was signed|||Commit đã bị sửa sau khi được ký',
               'The commit is not signed at all|||Commit hoàn toàn không được ký',
-              'The signature is mathematically valid, but that key is not in your allowed signers file — confirm it really is Bình’s, then add it|||Chữ ký hợp lệ về mặt toán học, nhưng khoá đó không có trong file allowed signers của bạn — xác nhận đúng là của Bình rồi mới thêm vào',
+              'The signature is valid but the signer is unknown|||Chữ ký hợp lệ nhưng chưa xác định được người ký',
               'Bình’s key has expired and must be regenerated|||Khoá của Bình đã hết hạn và phải tạo lại',
             ],
             correctIndex: 2, points: 1,
@@ -1172,13 +1172,13 @@ ${slide('git-12', 17, 'Bảng tra nhanh Chương 12')}
           {
             question: 'You added your SSH key to GitHub months ago to push. Now you sign commits with the same key, git log --show-signature says Good locally, but GitHub shows Unverified. Why?|||Vài tháng trước bạn đã thêm khoá SSH lên GitHub để push. Giờ bạn ký commit bằng đúng khoá đó, ở máy git log --show-signature báo Good, nhưng GitHub hiện Unverified. Vì sao?',
             options: [
-              'GitHub only verifies GPG signatures; SSH signatures always show Unverified|||GitHub chỉ xác minh chữ ký GPG; chữ ký SSH lúc nào cũng hiện Unverified',
-              'The key is registered only as an Authentication Key; add the same public key again with type Signing Key|||Khoá chỉ được đăng ký là Authentication Key; thêm đúng khoá công khai đó lần nữa với loại Signing Key',
+              'GitHub verifies GPG signatures but does not recognise SSH signatures|||GitHub xác minh chữ ký GPG nhưng không nhận diện chữ ký SSH',
+              'The SSH key is registered for authentication but not for signing|||Khoá SSH đã đăng ký để đăng nhập nhưng chưa đăng ký để ký commit',
               'Your local allowed signers file was not uploaded with the push|||File allowed signers ở máy bạn không được tải lên cùng lần push',
               'Signed commits need to be pushed with git push --signed|||Commit đã ký phải được push bằng git push --signed',
             ],
             correctIndex: 1, points: 1,
-            explanation: 'EN: GitHub keeps the two roles apart: an Authentication Key lets you push, a Signing Key is what it checks signatures against. The commit really is signed — which is why it says Unverified rather than showing nothing. GitHub has verified SSH signatures for years, so A is out; the allowed signers file is purely your local trust list and GitHub never reads it; git push --signed signs the push itself (a push certificate), not the commits, and has nothing to do with the badge.|||VI: GitHub tách hai vai trò: Authentication Key cho bạn push, còn Signing Key mới là thứ nó dùng để đối chiếu chữ ký. Commit đúng là đã được ký — vì thế nó ghi Unverified chứ không để trống. GitHub xác minh chữ ký SSH từ lâu rồi, nên A sai; file allowed signers chỉ là danh sách tin cậy ở máy bạn và GitHub không bao giờ đọc nó; git push --signed ký chính lần push (một chứng nhận push), không ký các commit, và chẳng liên quan gì tới huy hiệu.',
+            explanation: 'EN: An authentication key permits access. GitHub verifies an SSH commit signature against a registered signing key. Register the public key for signing too. The local allowed signers file is not uploaded, and git push --signed signs the push rather than the commit.|||VI: Khoá xác thực cho phép truy cập. GitHub kiểm tra chữ ký SSH của commit bằng khoá đã đăng ký để ký. Bạn đăng ký thêm khoá công khai với vai trò Signing Key. File allowed signers trên máy không được tải lên, còn git push --signed ký lượt push chứ không ký commit.',
           },
           {
             question: 'You turn on vigilant mode on GitHub. The next day you push a commit from the lab computer at school, where signing is not set up. How does GitHub show that commit?|||Bạn bật vigilant mode trên GitHub. Hôm sau bạn push một commit từ máy phòng lab ở trường, nơi chưa cài ký commit. GitHub hiển thị commit đó thế nào?',
@@ -1186,7 +1186,7 @@ ${slide('git-12', 17, 'Bảng tra nhanh Chương 12')}
               'With no badge, like any unsigned commit|||Không có huy hiệu, như mọi commit không ký',
               'Verified, because the push came from your account|||Verified, vì lần push đến từ tài khoản của bạn',
               'Partially verified, because only the push was authenticated|||Partially verified, vì chỉ lần push là đã được xác thực',
-              'Unverified — vigilant mode flags unsigned commits carrying your identity|||Unverified — vigilant mode gắn cờ các commit không ký mang danh tính của bạn',
+              'Unverified, because vigilant mode flags unsigned commits|||Unverified vì vigilant mode đánh dấu commit chưa ký',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: Vigilant mode exists precisely to stop an unsigned commit looking like an honest one: with it on, commits with your identity that are not signed show Unverified. That is why GitHub advises enabling it only if you sign everything, from every machine. "No badge" is the behaviour with vigilant mode off. Partially verified is a different case — a valid signature on a commit whose other author has vigilant mode on — and pushing with your credentials says nothing about who created the commit.|||VI: Vigilant mode sinh ra đúng để một commit không ký thôi trông giống một commit trung thực: bật lên thì commit mang danh tính của bạn mà không ký sẽ hiện Unverified. Vì thế GitHub khuyên chỉ bật khi bạn ký mọi thứ, từ mọi máy. "Không có huy hiệu" là hành vi khi TẮT vigilant mode. Partially verified là trường hợp khác — chữ ký hợp lệ trên một commit mà tác giả còn lại đang bật vigilant — còn push bằng tài khoản của bạn chẳng nói gì về việc ai đã tạo ra commit.',
@@ -1207,7 +1207,7 @@ ${slide('git-12', 17, 'Bảng tra nhanh Chương 12')}
             options: [
               'The proposed message text itself',
               'The hash of the commit that is about to be created',
-              'The path of a file holding the proposed message, such as .git/COMMIT_EDITMSG',
+              'The path to the commit message file',
               'The name of the branch being committed to',
             ],
             correctIndex: 2, points: 1,
@@ -1216,7 +1216,7 @@ ${slide('git-12', 17, 'Bảng tra nhanh Chương 12')}
           {
             question: 'A pre-commit hook prints "warning: console.log found" to stderr and then ends with exit 0. What happens to the commit?|||A pre-commit hook prints "warning: console.log found" to stderr and then ends with exit 0. What happens to the commit?',
             options: [
-              'It is created: only a non-zero exit status aborts the commit',
+              'The commit succeeds because the hook exited with status 0',
               'It is aborted, because the hook wrote to stderr',
               'Git pauses and asks the user to confirm with y/n',
               'It is created but marked as unverified in git log',
@@ -1230,7 +1230,7 @@ ${slide('git-12', 17, 'Bảng tra nhanh Chương 12')}
               'The full diff of every pushed commit',
               'The list of file names changed by the push',
               'The message of each pushed commit',
-              '<old-sha> <new-sha> <refname> for every ref being updated',
+              'The old hash, new hash and ref name for one update',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: One line per ref: old value, new value, ref name. A real push of a new branch printed old=0000000000000000000000000000000000000000 (forty zeros = the ref did not exist yet). The hook then runs git commands on those ranges itself.|||VI: Mỗi ref một dòng: giá trị cũ, giá trị mới, tên ref. Một lần push nhánh mới chạy thật in ra old=0000000000000000000000000000000000000000 (bốn mươi số 0 = ref chưa tồn tại). Hook tự chạy lệnh git trên các khoảng đó.',
@@ -1238,7 +1238,7 @@ ${slide('git-12', 17, 'Bảng tra nhanh Chương 12')}
           {
             question: 'You signed a commit with an SSH key, but gpg.ssh.allowedSignersFile is not configured. What does git log --format="%G?" show for it?|||You signed a commit with an SSH key, but gpg.ssh.allowedSignersFile is not configured. What does git log --format="%G?" show for it?',
             options: [
-              'N, together with an error that allowedSignersFile needs to be configured',
+              'N, with a missing allowedSignersFile error',
               'G, because the signature itself is valid',
               'U, because the key is unknown to GitHub',
               'B, because the signature is considered bad',
@@ -1249,13 +1249,13 @@ ${slide('git-12', 17, 'Bảng tra nhanh Chương 12')}
           {
             question: 'Which configuration makes Git sign every new commit automatically with your SSH key?|||Which configuration makes Git sign every new commit automatically with your SSH key?',
             options: [
-              'gpg.format=ssh alone',
+              'gpg.format=ssh, user.signingkey=<path to .pub>, push.gpgsign=true',
               'gpg.format=ssh, user.signingkey=<path to .pub>, commit.gpgsign=true',
-              'commit.verify=true and push.signed=true',
-              'user.signingkey=<path to .pub> alone',
+              'gpg.format=ssh, user.signingkey=<path to .pub>, tag.gpgsign=true',
+              'gpg.format=ssh, user.signingkey=<path to .pub>, commit.gpgsign=false',
             ],
             correctIndex: 1, points: 1,
-            explanation: 'EN: You need all three: the format (ssh instead of openpgp), which key to use, and commit.gpgsign=true to sign without typing -S. commit.verify does not exist; push.signed is about signed pushes, a different feature.|||VI: Cần đủ ba: định dạng (ssh thay cho openpgp), dùng khoá nào, và commit.gpgsign=true để ký mà không phải gõ -S. commit.verify không tồn tại; push.signed là chuyện push có ký, một tính năng khác.',
+            explanation: 'EN: gpg.format=ssh selects SSH signing, user.signingkey identifies the key and commit.gpgsign=true enables automatic signing. A push option cannot substitute for commit.gpgsign.|||VI: gpg.format=ssh chọn cách ký bằng SSH, user.signingkey chỉ định khoá và commit.gpgsign=true bật ký tự động. Tuỳ chọn push không thay thế được commit.gpgsign.',
           },
           {
             question: 'For a release you want a signed annotated tag, and your teammate wants to verify it. Which pair of commands is correct?|||For a release you want a signed annotated tag, and your teammate wants to verify it. Which pair of commands is correct?',
@@ -1274,7 +1274,7 @@ ${slide('git-12', 17, 'Bảng tra nhanh Chương 12')}
               'G for all three, because signatures are copied',
               'G for the two you did not touch, N for the reworded one',
               'B for all three, because their content changed',
-              'N for all three, because rebase created new, unsigned commits',
+              'N for all three because rebase created new unsigned commits',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: Rewording the oldest commit forces new commits for it and every commit after it, and a signature belongs to one exact commit object, so nothing is copied. A real forced rebase turned G G into N N. Set commit.gpgsign=true (or pass -S) before rewriting signed history.|||VI: Sửa lời nhắn commit cũ nhất buộc tạo commit mới cho nó và mọi commit sau nó, mà chữ ký gắn với đúng một đối tượng commit nên không được chép sang. Rebase thật biến G G thành N N. Đặt commit.gpgsign=true (hoặc thêm -S) trước khi viết lại lịch sử đã ký.',
@@ -1282,7 +1282,7 @@ ${slide('git-12', 17, 'Bảng tra nhanh Chương 12')}
           {
             question: 'Can a Git hook be written in Python instead of shell?|||Can a Git hook be written in Python instead of shell?',
             options: [
-              'Yes: any executable file with the hook’s name works, e.g. with #!/usr/bin/env python3',
+              'Yes, with an executable script and a Python shebang',
               'No: Git only runs hooks written in POSIX sh',
               'Only on Windows, where Git for Windows bundles Python',
               'Only after registering the interpreter in .git/config',
@@ -1296,7 +1296,7 @@ ${slide('git-12', 17, 'Bảng tra nhanh Chương 12')}
               'Upload a pre-receive hook under Settings → Hooks',
               'Commit .githooks/pre-receive so GitHub runs it',
               'Ask every member to set core.hooksPath',
-              'A GitHub Actions check made a required status check on main',
+              'A required GitHub Actions check on main',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: github.com does not run custom server hooks — custom pre-receive hooks exist only on GitHub Enterprise Server (lesson 12.3). Settings → Hooks is for webhooks, and core.hooksPath is client-side and skippable. A CI job that fails on markers, required by a ruleset, is the server-side equivalent.|||VI: github.com không chạy hook máy chủ tự viết — pre-receive tự viết chỉ có trên GitHub Enterprise Server (bài 12.3). Settings → Hooks là webhook, còn core.hooksPath chạy phía máy khách và lách được. Một job CI báo đỏ khi gặp dấu xung đột, được ruleset đặt bắt buộc, chính là bản tương đương phía máy chủ.',

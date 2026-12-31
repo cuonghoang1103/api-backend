@@ -1,5 +1,5 @@
 /** Git & GitHub · Deck git-17 — Khởi động nhanh: làm việc nhóm trên GitHub từ số 0 (Windows + Mac).
- *  Câu chuyện thật 16–17/10/2026: nhóm PRJ301 (Long trưởng nhóm `longbh2006`, Khoa, Anh Tú — Windows; Cường — Mac).
+ *  Câu chuyện thật 16–17/10/2026: nhóm PRJ301 (Long trưởng nhóm `hailong-demo`, Khoa, Anh Tú — Windows; Cường — Mac).
  *  Mọi output git là output THẬT của git 2.51.1 chạy trong kho thử /tmp/kdsb2 với HOME tạm (không đụng ~/.gitconfig
  *  thật); remote "GitHub" là một kho bare cục bộ nối qua url.insteadOf ⇒ đường dẫn "file:///tmp/kdsb2/gh/" được in
  *  lại thành "https://github.com/" (thay chuỗi, không sửa chữ khác). Thông báo chỉ có trên Windows / chỉ GitHub mới in
@@ -36,7 +36,7 @@ export const slides = S([
 
   /* 3 */
   { t: 'Chuyện thật 16–17/10: một buổi tối, bảy cái bẫy', body: table(['Ai', 'Gặp gì', 'Vì sao', 'Bài'], [
-    ['Long (Windows)', '<code>key does not contain a section</code>', 'gõ <code>git config --global longbh2006</code> — thiếu tên khoá', 'KĐ.2'],
+    ['Long (Windows)', '<code>key does not contain a section</code>', 'gõ <code>git config --global hailong-demo</code> — thiếu tên khoá', 'KĐ.2'],
     ['Khoa (Windows)', '<code>gh auth login</code> đứng im', 'gh không đi kèm Git; menu không chạy trong Git Bash (mintty)', 'KĐ.3'],
     ['Khoa', 'push bị <b>403</b>', 'Windows nhớ một tài khoản GitHub KHÁC', 'KĐ.3'],
     ['Long', '<code>invalid reference: main</code>', 'repo đang tên <code>master</code>', 'KĐ.4'],
@@ -75,22 +75,22 @@ export const slides = S([
   { t: 'Email commit lấy từ đâu? Từ GitHub, không phải tự nghĩ', body: two(
     win('github.com/settings/emails', `
       <div style="font-size:19px;font-weight:800;color:#fff;margin-bottom:8px">Emails</div>
-      <div style="${mono};font-size:15px;color:#e6edf3;border:1px solid ${G.bd};border-radius:6px;padding:7px 10px">longbh2006@gmail.com <span style="color:${G.mu};font-family:system-ui;font-size:13px">· Primary · Private</span></div>
+      <div style="${mono};font-size:15px;color:#e6edf3;border:1px solid ${G.bd};border-radius:6px;padding:7px 10px">hailong-demo@example.com <span style="color:${G.mu};font-family:system-ui;font-size:13px">· Primary · Private</span></div>
       <div style="margin-top:12px;font-size:15px;color:#e6edf3">☑ <b>Keep my email addresses private</b> ${badge(1)}</div>
-      <div style="font-size:14px;color:${G.mu};margin:4px 0 0 22px">We'll use <span style="${mono};color:${G.amb}">12345678+longbh2006@users.noreply.github.com</span> ${badge(2)}</div>
+      <div style="font-size:14px;color:${G.mu};margin:4px 0 0 22px">We'll use <span style="${mono};color:${G.amb}">12345678+hailong-demo@users.noreply.github.com</span> ${badge(2)}</div>
       <div style="margin-top:12px;font-size:15px;color:#e6edf3">☑ <b>Block command line pushes that expose my email</b> ${badge(3)}</div>`),
     `${steps([['Bật giữ kín email', 'GitHub cấp một địa chỉ <code>noreply</code>'], ['Chép đúng địa chỉ đó', 'dạng <code>ID+username@users.noreply.github.com</code>'], ['Ô thứ ba bật ⇒ commit mang Gmail thật bị chặn', '<code>GH007: Your push would publish a private email address</code>']])}
-    ${box('good', '<code>git config --global user.email "12345678+longbh2006@users.noreply.github.com"</code>')}`, 'r') },
+    ${box('good', '<code>git config --global user.email "12345678+hailong-demo@users.noreply.github.com"</code>')}`, 'r') },
 
   /* 8 */
   { t: '"key does not contain a section" — Git đọc lệnh thế nào', body: two(
-    term(['$ git config --global longbh2006', '! error: key does not contain a section: longbh2006', '$ git config --global user name "Bui Hoang Long"', '! error: key does not contain a section: user', '$ git config --global user.name "Bui Hoang Long"', '$ git config --global user.name', '= Bui Hoang Long'], { title: 'output thật — git 2.51.1', branch: '', dir: '~' }),
+    term(['$ git config --global hailong-demo', '! error: key does not contain a section: hailong-demo', '$ git config --global user name "Le Hai Long"', '! error: key does not contain a section: user', '$ git config --global user.name "Le Hai Long"', '$ git config --global user.name', '= Le Hai Long'], { title: 'output thật — git 2.51.1', branch: '', dir: '~' }),
     `${table(['Phần', 'Ví dụ', 'Nghĩa'], [
       ['phạm vi', '<code>--global</code>', 'máy này, mọi kho'],
       ['khoá', '<code>user.name</code>', '<b>mục.tên</b> — bắt buộc có dấu chấm'],
-      ['giá trị', '<code>"Bui Hoang Long"</code>', 'có khoảng trắng ⇒ ngoặc kép'],
+      ['giá trị', '<code>"Le Hai Long"</code>', 'có khoảng trắng ⇒ ngoặc kép'],
     ], { sm: true })}
-    ${box('bad', 'Username GitHub (<code>longbh2006</code>) <b>không</b> phải một khoá cấu hình. Git chỉ cần <b>tên hiển thị</b> + <b>email</b>; đăng nhập là việc của KĐ.3.')}`, 'r') },
+    ${box('bad', 'Username GitHub (<code>hailong-demo</code>) <b>không</b> phải một khoá cấu hình. Git chỉ cần <b>tên hiển thị</b> + <b>email</b>; đăng nhập là việc của KĐ.3.')}`, 'r') },
 
   /* 9 */
   { t: 'Cấu hình MỘT LẦN cho mỗi máy', body: table(['Lệnh', 'Windows (Git Bash)', 'Mac (Terminal)', 'Để làm gì'], [
@@ -132,7 +132,7 @@ export const slides = S([
 
   /* 13 */
   { t: 'Push bị 403? Máy đang nhớ một tài khoản GitHub khác', body: `
-    ${term(['$ git push -u origin nt-34-dang-nhap', '! remote: Permission to longbh2006/prj301-nhom.git denied to khoa-cu.', "! fatal: unable to access 'https://github.com/longbh2006/prj301-nhom.git/': The requested URL returned error: 403"], { title: 'Git Bash — Windows', branch: 'nt-34-dang-nhap', dir: '/c/Code/prj301-nhom' })}
+    ${term(['$ git push -u origin nt-34-dang-nhap', '! remote: Permission to hailong-demo/prj301-nhom.git denied to khoa-cu.', "! fatal: unable to access 'https://github.com/hailong-demo/prj301-nhom.git/': The requested URL returned error: 403"], { title: 'Git Bash — Windows', branch: 'nt-34-dang-nhap', dir: '/c/Code/prj301-nhom' })}
     ${two(box('warn', '<b>Windows:</b> Control Panel → <b>Credential Manager</b> → <b>Windows Credentials</b> → mục <code>git:https://github.com</code> → <b>Remove</b>. Hoặc trong CMD: <code>cmdkey /delete:git:https://github.com</code>'),
       box('warn', '<b>Mac:</b> mở <b>Keychain Access</b> → tìm <code>github.com</code> → xoá mục <i>Internet password</i>. Dùng gh thì: <code>gh auth logout</code> rồi <code>gh auth login</code>'))}
     ${box('tip', 'Push lại ⇒ cửa sổ đăng nhập hiện lần nữa ⇒ chọn đúng tài khoản. Kiểm: <code>gh auth status</code> / <code>git credential-manager github list</code>')}` },
@@ -142,7 +142,7 @@ export const slides = S([
     `${box('info', '<b>Cách 1 — trên github.com</b> (dấu <b>+</b> → <b>New repository</b>)')}
     ${list(['Tên <code>prj301-nhom</code> · chọn <b>Private</b>', '<b>Tích</b> "Add README" ⇒ repo đã có 1 commit ⇒ trưởng nhóm <b>clone</b> về, chép code vào, rồi commit + push', '<b>Không tích</b> ⇒ repo rỗng ⇒ GitHub hiện sẵn khối lệnh "…or push an existing repository from the command line"'])}`,
     `${box('good', '<b>Cách 2 — code đã có sẵn ở máy</b>')}
-    ${list(['<code>git init</code> → <code>.gitignore</code> → <code>git add .</code> → <code>git commit</code>', 'tạo repo <b>rỗng</b> trên web (không README)', '<code>git remote add origin https://github.com/longbh2006/prj301-nhom.git</code>', '<code>git branch -M main</code> · <code>git push -u origin main</code>', 'hoặc một lệnh: <code>gh repo create prj301-nhom --private --source . --push</code>'])}
+    ${list(['<code>git init</code> → <code>.gitignore</code> → <code>git add .</code> → <code>git commit</code>', 'tạo repo <b>rỗng</b> trên web (không README)', '<code>git remote add origin https://github.com/hailong-demo/prj301-nhom.git</code>', '<code>git branch -M main</code> · <code>git push -u origin main</code>', 'hoặc một lệnh: <code>gh repo create prj301-nhom --private --source . --push</code>'])}
     ${box('bad', 'Đừng vừa tích README vừa <code>git init</code> + commit ở máy ⇒ hai lịch sử (slide sau).')}`) },
 
   /* 15 */
@@ -189,7 +189,7 @@ Thumbs.db`, 'bash'),
     ${flow([
       { e: '⚙️', t: 'Settings', d: 'tab trên cùng của repo (chỉ chủ repo thấy)', c: 'git' },
       { e: '👥', t: 'Collaborators', d: 'mục Access ở thanh trái', c: 'blu' },
-      { e: '➕', t: 'Add people', d: 'gõ username: khoa-nd, anhtu-tran…', c: 'amb' },
+      { e: '➕', t: 'Add people', d: 'gõ username: khoa-demo, anhtu-tran…', c: 'amb' },
       { e: '⏳', t: 'Pending invite', d: 'chờ bạn chấp nhận — hết hạn sau 7 ngày', c: 'vio' },
       { e: '✅', t: 'Accept invitation', d: 'qua email hoặc github.com/notifications', c: 'grn' },
     ])}
@@ -210,12 +210,12 @@ Thumbs.db`, 'bash'),
   /* 21 — KĐ.6 */
   { t: 'Clone một lần — đừng tải ZIP (chuyện của Tú)', body: vs({
     no: { t: 'Code → Download ZIP', items: ['Ra thư mục <code>prj301-nhom-main</code> — <b>không có .git</b>', '<code>git status</code> ⇒ <code>fatal: not a git repository</code>', 'Không pull được, không push được', 'Tú mở bản ZIP trong NetBeans, còn <code>git pull</code> thì cập nhật bản clone ở chỗ khác ⇒ "pull rồi mà code vẫn cũ"'] },
-    yes: { t: 'git clone https://github.com/longbh2006/prj301-nhom.git', items: ['Tải <b>code + toàn bộ lịch sử + đường nối origin</b>', 'Làm <b>một lần</b> cho mỗi máy, mỗi dự án', '<code>cd prj301-nhom</code> rồi mới gõ lệnh git', 'Mở <b>chính thư mục này</b> trong NetBeans / VS Code — và xoá bản ZIP đi'] },
+    yes: { t: 'git clone https://github.com/hailong-demo/prj301-nhom.git', items: ['Tải <b>code + toàn bộ lịch sử + đường nối origin</b>', 'Làm <b>một lần</b> cho mỗi máy, mỗi dự án', '<code>cd prj301-nhom</code> rồi mới gõ lệnh git', 'Mở <b>chính thư mục này</b> trong NetBeans / VS Code — và xoá bản ZIP đi'] },
   }) },
 
   /* 22 */
   { t: 'Sau khi clone: ba lệnh kiểm, một file tự tạo', body: two(
-    term(['$ git clone https://github.com/longbh2006/prj301-nhom.git', "Cloning into 'prj301-nhom'...", 'Receiving objects: 100% (26/26), done.', '$ cd prj301-nhom', '$ git status', 'On branch main', "= Your branch is up to date with 'origin/main'.", '$ git remote -v', 'origin\thttps://github.com/longbh2006/prj301-nhom.git (fetch)', 'origin\thttps://github.com/longbh2006/prj301-nhom.git (push)', '$ cp src/main/resources/db.properties.example src/main/resources/db.properties', '$ git status --short', '# không in gì: db.properties đã bị .gitignore bỏ qua'], { title: 'output thật — git 2.51.1 · bắt đầu ở /c/Code', dir: '', branch: '' }),
+    term(['$ git clone https://github.com/hailong-demo/prj301-nhom.git', "Cloning into 'prj301-nhom'...", 'Receiving objects: 100% (26/26), done.', '$ cd prj301-nhom', '$ git status', 'On branch main', "= Your branch is up to date with 'origin/main'.", '$ git remote -v', 'origin\thttps://github.com/hailong-demo/prj301-nhom.git (fetch)', 'origin\thttps://github.com/hailong-demo/prj301-nhom.git (push)', '$ cp src/main/resources/db.properties.example src/main/resources/db.properties', '$ git status --short', '# không in gì: db.properties đã bị .gitignore bỏ qua'], { title: 'output thật — git 2.51.1 · bắt đầu ở /c/Code', dir: '', branch: '' }),
     `${steps([['NetBeans: <b>File → Open Project</b>', 'chọn thư mục có <code>pom.xml</code> trong <code>C:\\Code\\prj301-nhom</code>'], ['VS Code: <b>File → Open Folder</b>', 'cùng thư mục đó'], ['Điền <code>db.password</code> của máy mình', 'trong <code>db.properties</code> vừa chép']])}`, 'l') },
 
   /* 23 — KĐ.7 */

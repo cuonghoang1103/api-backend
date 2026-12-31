@@ -2212,7 +2212,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
             question: 'You fix a bug in app.js and run git add app.js. Before committing, you add a console.log("debug") to the same file and save. You now run git commit -m "fix: …". What does the commit contain?|||Bạn sửa một lỗi trong app.js và chạy git add app.js. Trước khi commit, bạn thêm console.log("debug") vào đúng file đó và lưu. Giờ bạn chạy git commit -m "fix: …". Commit chứa gì?',
             options: [
               'The file as it is on disk now, including the console.log|||File đúng như trên đĩa lúc này, có cả console.log',
-              'Nothing — Git refuses to commit a file that changed after git add|||Không gì cả — Git từ chối commit một file đã đổi sau git add',
+              'Git refuses to commit because the file changed after git add|||Git từ chối commit vì file đã đổi sau git add',
               'The version you staged with git add: the fix without the console.log|||Bản bạn đã stage bằng git add: bản sửa, không có console.log',
               'The fix, and the console.log is automatically staged as a second commit|||Bản sửa, còn console.log tự động được stage thành commit thứ hai',
             ],
@@ -2222,7 +2222,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
           {
             question: 'The team’s .env was committed on day 1. On day 2 you add .env to .gitignore and commit, but git status still shows .env as modified whenever someone edits it. What is the fix?|||File .env của nhóm bị commit từ ngày 1. Ngày 2 bạn thêm .env vào .gitignore và commit, nhưng hễ ai sửa .env là git status vẫn hiện nó bị modified. Sửa thế nào?',
             options: [
-              'git rm --cached .env and commit — .gitignore does not apply to files Git already tracks|||git rm --cached .env rồi commit — .gitignore không áp dụng cho file Git đã theo dõi',
+              'Run git rm --cached .env and commit the change with .gitignore|||Chạy git rm --cached .env rồi commit thay đổi cùng .gitignore',
               'Move the .env line to the top of .gitignore so it takes priority|||Đưa dòng .env lên đầu .gitignore để nó được ưu tiên',
               'Run git update-index --skip-worktree .env on the lead’s machine|||Chạy git update-index --skip-worktree .env trên máy trưởng nhóm',
               'Delete .gitignore and create it again, then commit|||Xoá .gitignore rồi tạo lại, sau đó commit',
@@ -2231,12 +2231,12 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
             explanation: 'EN: Ignore rules only affect untracked files. Once .env is in the index, Git keeps tracking it until you remove it from the index with git rm --cached (the file stays on disk) and commit. If it contained real secrets and was pushed, rotate them too (Chapter 8.3). skip-worktree is a per-machine trick that hides changes on one laptop and fixes nothing for the team; the order of lines in .gitignore is irrelevant here. Revisit: Chapter 1.5.|||VI: Luật bỏ qua chỉ có tác dụng với file chưa được theo dõi. Một khi .env đã nằm trong index, Git tiếp tục theo dõi nó cho tới khi bạn gỡ nó khỏi index bằng git rm --cached (file vẫn ở trên đĩa) rồi commit. Nếu nó chứa bí mật thật và đã push thì còn phải đổi khoá (Chương 8.3). skip-worktree là mẹo theo từng máy, chỉ giấu thay đổi trên một laptop, không sửa gì cho cả nhóm; thứ tự dòng trong .gitignore không liên quan ở đây. Xem lại: Chương 1.5.',
           },
           {
-            question: 'The booking page worked at v1.0.0 and is broken now, 60 commits later. You have a script test/lich.sh that exits 0 when the page works and 1 when it is broken. What finds the guilty commit fastest?|||Trang đặt lịch chạy được ở v1.0.0 và giờ hỏng, sau 60 commit. Bạn có script test/lich.sh thoát 0 khi trang chạy và 1 khi hỏng. Cách nào tìm ra commit thủ phạm nhanh nhất?',
+            question: 'The booking page worked at v1.0.0 and fails now, 60 commits later. An executable test/lich.sh exits 0 on success and 1 on failure. Which command sequence finds the first failing commit fastest?|||Trang đặt lịch hoạt động ở v1.0.0 nhưng lỗi sau 60 commit. Script test/lich.sh có quyền chạy, trả mã 0 khi thành công và 1 khi lỗi. Chuỗi lệnh nào tìm nhanh nhất commit đầu tiên gây lỗi?',
             options: [
-              'git log -p v1.0.0..HEAD and read every diff|||git log -p v1.0.0..HEAD rồi đọc từng diff',
-              'git blame on the booking page file|||git blame file của trang đặt lịch',
-              'git revert the last 60 commits one by one until it works|||git revert lần lượt 60 commit gần nhất tới khi chạy được',
-              'git bisect start HEAD v1.0.0, then git bisect run test/lich.sh|||git bisect start HEAD v1.0.0, rồi git bisect run test/lich.sh',
+              'git log -p v1.0.0..HEAD, then inspect every change by hand|||git log -p v1.0.0..HEAD rồi tự kiểm tra từng thay đổi',
+              'Use git blame on the booking page file|||Dùng git blame trên file trang đặt lịch',
+              'Revert the last 60 commits one at a time and test after each revert|||Revert từng commit trong 60 commit cuối và chạy test sau mỗi lần',
+              'git bisect start HEAD v1.0.0, then git bisect run test/lich.sh|||git bisect start HEAD v1.0.0 rồi git bisect run test/lich.sh',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: bisect does a binary search: about 6 test runs for 60 commits (log2 60 ≈ 6), and bisect run executes your script at each step, using exit code 0 as good and 1–127 (except 125, "skip") as bad. Reading 60 diffs is slow and misses bugs caused by interactions; blame only shows who last touched each line of one file — the bug may come from another file. Revisit: Chapter 2.4.|||VI: bisect tìm kiếm nhị phân: khoảng 6 lần chạy test cho 60 commit (log2 60 ≈ 6), và bisect run tự chạy script ở mỗi bước, coi mã thoát 0 là tốt, 1–127 (trừ 125 — "bỏ qua") là hỏng. Đọc 60 diff thì chậm và bỏ sót lỗi do hai thay đổi kết hợp; blame chỉ cho biết ai chạm lần cuối vào từng dòng của MỘT file — lỗi có thể đến từ file khác. Xem lại: Chương 2.4.',
@@ -2245,7 +2245,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
             question: 'You created feat/form from main, made 3 commits, and nobody has touched main since. On main you run git merge feat/form and Git prints "Fast-forward". What happened?|||Bạn tạo feat/form từ main, làm 3 commit, và từ đó không ai đụng vào main. Đứng ở main bạn chạy git merge feat/form và Git in "Fast-forward". Chuyện gì đã xảy ra?',
             options: [
               'Git created one merge commit with two parents|||Git tạo một merge commit có hai cha',
-              'main was simply moved forward to feat/form’s last commit; no new commit was created|||main chỉ được dời tới commit cuối của feat/form; không commit mới nào được tạo',
+              'main moved to the tip of feat/form without a merge commit|||main tiến tới đầu nhánh feat/form mà không tạo merge commit',
               'Git squashed the 3 commits into one commit on main|||Git gộp 3 commit thành một commit trên main',
               'Git rebased the 3 commits onto main, giving them new hashes|||Git rebase 3 commit lên main, cho chúng mã băm mới',
             ],
@@ -2253,12 +2253,12 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
             explanation: 'EN: When the current branch is an ancestor of the branch being merged, there is nothing to combine: Git just moves the main pointer forward (a branch is only a pointer to a commit). The three commits keep their hashes. A merge commit appears only with --no-ff or when both sides have new commits (a three-way merge); squashing is what --squash or GitHub’s button does, not a plain merge. Revisit: Chapter 3.1, 3.2.|||VI: Khi nhánh hiện tại là tổ tiên của nhánh được merge, chẳng có gì để ghép: Git chỉ dời con trỏ main lên phía trước (nhánh chỉ là một con trỏ tới commit). Ba commit giữ nguyên mã băm. Merge commit chỉ xuất hiện với --no-ff hoặc khi cả hai phía đều có commit mới (merge ba chiều); squash là việc của --squash hoặc nút của GitHub, không phải của merge trơn. Xem lại: Chương 3.1, 3.2.',
           },
           {
-            question: 'Your branch, not yet pushed, has 5 commits: "form", "wip", "wip 2", "sửa typo", "form xong". Before opening the pull request you want 1 clean commit "feat(ui): form đặt lịch". What do you do?|||Nhánh của bạn, chưa push, có 5 commit: "form", "wip", "wip 2", "sửa typo", "form xong". Trước khi mở pull request bạn muốn còn 1 commit sạch "feat(ui): form đặt lịch". Làm gì?',
+            question: 'Your unpushed branch has five commits since main. You want to keep their combined changes in one commit titled "feat(ui): form đặt lịch". What do you do?|||Nhánh chưa push của bạn có năm commit kể từ main. Bạn muốn giữ toàn bộ thay đổi trong một commit tên "feat(ui): form đặt lịch". Bạn làm gì?',
             options: [
-              'git commit --amend five times|||git commit --amend năm lần',
-              'git rebase -i main, keep the first as pick (reword it) and mark the other four as fixup|||git rebase -i main, giữ commit đầu là pick (đổi lời nhắn) và đánh dấu bốn commit sau là fixup',
-              'git revert the four extra commits|||git revert bốn commit thừa',
-              'git merge --squash main into the branch|||git merge --squash main vào nhánh',
+              'Run git commit --amend five times.|||Chạy git commit --amend năm lần.',
+              'Use rebase -i with reword and four fixups.|||Dùng rebase -i với reword và bốn fixup.',
+              'Revert the four extra commits.|||Revert bốn commit thừa.',
+              'Run git merge --squash main on the feature branch.|||Chạy git merge --squash main trên nhánh tính năng.',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: Interactive rebase rewrites your own unpushed commits: fixup folds a commit into the one above it and drops its message; reword lets you set the final message. amend only ever touches the last commit; revert adds new commits that undo old ones — the history gets longer, not cleaner; merge --squash of main into your branch brings main’s changes in, which is the wrong direction entirely. Revisit: Chapter 3.5.|||VI: Rebase tương tác viết lại những commit chưa push của chính bạn: fixup gộp một commit vào commit phía trên nó và bỏ lời nhắn của nó; reword cho bạn đặt lời nhắn cuối. amend chỉ bao giờ chạm vào commit cuối cùng; revert thêm commit mới để hoàn tác commit cũ — lịch sử dài thêm chứ không sạch hơn; merge --squash main vào nhánh là đưa thay đổi của main vào, sai hướng hoàn toàn. Xem lại: Chương 3.5.',
@@ -2268,7 +2268,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
             options: [
               'git reset --hard HEAD~1|||git reset --hard HEAD~1',
               'git revert HEAD|||git revert HEAD',
-              'git restore --staged .|||git restore --staged .',
+              'git restore --staged |||git restore --staged ',
               'git reset --soft HEAD~1|||git reset --soft HEAD~1',
             ],
             correctIndex: 3, points: 1,
@@ -2277,7 +2277,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
           {
             question: 'A commit that broke the booking API is already on main, and three teammates have pulled it. What is the right way to undo it?|||Một commit làm hỏng API đặt lịch đã nằm trên main, và ba bạn cùng nhóm đã pull về. Hoàn tác thế nào cho đúng?',
             options: [
-              'git revert <hash>, then push (through a pull request if main is protected)|||git revert <mã>, rồi push (qua pull request nếu main được bảo vệ)',
+              'Run git revert <hash> and push the resulting commit|||Chạy git revert <hash> rồi push commit mới',
               'git reset --hard <hash>~1 on main, then git push --force|||git reset --hard <mã>~1 trên main, rồi git push --force',
               'git commit --amend on main and push|||git commit --amend trên main rồi push',
               'Delete main on GitHub and push it again from your laptop|||Xoá main trên GitHub rồi push lại từ laptop của mình',
@@ -2290,7 +2290,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
             options: [
               'git pull, then git log|||git pull, rồi git log',
               'git switch main, then git status|||git switch main, rồi git status',
-              'git fetch, then git log --oneline HEAD..origin/main|||git fetch, rồi git log --oneline HEAD..origin/main',
+              'git fetch, then git log HEAD..origin/main|||git fetch rồi git log HEAD..origin/main',
               'git clone the repository again into a new folder|||git clone lại repo vào một thư mục mới',
             ],
             correctIndex: 2, points: 1,
@@ -2302,7 +2302,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
               'The keyword must be "Fixes", not "Closes"|||Từ khoá phải là "Fixes", không phải "Closes"',
               'Issues only close when the PR author closes them manually|||Issue chỉ đóng khi tác giả PR tự tay đóng',
               'The PR had to be squash-merged for the keyword to work|||PR phải được squash merge thì từ khoá mới có tác dụng',
-              'Closing keywords only take effect when the PR is merged into the default branch|||Từ khoá đóng issue chỉ có tác dụng khi PR được merge vào nhánh mặc định',
+              'The PR was merged into a branch other than the default|||PR được merge vào nhánh khác nhánh mặc định',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: docs.github.com is explicit: the linked issue is closed automatically when the pull request is merged into the default branch. close, closes, fixes and resolves (and variants) all work, and the merge method does not matter. With a develop branch, the issue closes when develop is later merged into main — or you close it by hand. Revisit: Chapter 6.1, 11.1; lesson 16.2.|||VI: docs.github.com ghi rõ: issue được liên kết tự đóng khi pull request được merge vào nhánh MẶC ĐỊNH. close, closes, fixes, resolves (và các biến thể) đều dùng được, và cách merge không quan trọng. Với nhánh develop, issue đóng khi develop sau này được merge vào main — hoặc bạn tự đóng tay. Xem lại: Chương 6.1, 11.1; bài 16.2.',
@@ -2310,10 +2310,10 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
           {
             question: 'You ran git tag -a v1.0.0 -m "Bản nộp" and then git push. On GitHub the commits are there but the lecturer finds no tag v1.0.0. What went wrong?|||Bạn chạy git tag -a v1.0.0 -m "Bản nộp" rồi git push. Trên GitHub commit đã có nhưng thầy không thấy tag v1.0.0 nào. Sai ở đâu?',
             options: [
-              'Annotated tags are only visible after a GitHub Release is created|||Tag có chú thích chỉ hiện sau khi tạo GitHub Release',
-              'git push does not send tags by default; run git push origin v1.0.0|||git push mặc định không gửi tag; chạy git push origin v1.0.0',
-              'Tag names cannot start with "v" on GitHub|||Trên GitHub tên tag không được bắt đầu bằng "v"',
-              'The tag was created on the wrong commit and GitHub rejected it|||Tag được tạo trên nhầm commit nên GitHub từ chối',
+              'Annotated tags are only visible after a GitHub Release is created.|||Tag có chú thích chỉ hiện sau khi tạo GitHub Release.',
+              'The tag is local. Run git push origin v1.0.0.|||Tag mới có ở máy bạn. Chạy git push origin v1.0.0.',
+              'Tag names cannot start with "v" on GitHub.|||Trên GitHub tên tag không được bắt đầu bằng "v"',
+              'The tag was created on the wrong commit and GitHub rejected it.|||Tag được tạo trên nhầm commit nên GitHub từ chối.',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: A plain git push sends branches, not tags. Push the tag explicitly (git push origin v1.0.0), or use git push --follow-tags / the push.followTags setting for annotated tags. A Release is built on top of a tag that already exists on GitHub, not the other way round; "v1.0.0" is the most common tag name there is. Revisit: Chapter 5.3, 7.2; lesson 16.3.|||VI: git push trơn gửi nhánh, không gửi tag. Push tag một cách tường minh (git push origin v1.0.0), hoặc dùng git push --follow-tags / thiết lập push.followTags cho tag có chú thích. Release được dựng trên một tag đã có trên GitHub chứ không ngược lại; "v1.0.0" là tên tag phổ biến nhất có thể. Xem lại: Chương 5.3, 7.2; bài 16.3.',
@@ -2334,7 +2334,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
             options: [
               'Run git filter-repo to remove the key from all history, then force-push|||Chạy git filter-repo gỡ khoá khỏi toàn bộ lịch sử, rồi force-push',
               'git revert the commit that added the key|||git revert commit đã thêm khoá',
-              'Revoke the key at the provider and issue a new one; clean history afterwards|||Thu hồi khoá ở nhà cung cấp và cấp khoá mới; dọn lịch sử sau',
+              'Revoke the key at the provider and issue a new one|||Thu hồi khoá ở nhà cung cấp rồi tạo khoá mới',
               'Make the repository private so nobody else can see it|||Chuyển repo sang private để không ai khác xem được',
             ],
             correctIndex: 2, points: 1,
@@ -2343,16 +2343,16 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
           {
             question: 'The same 2 MB logo.png is committed in both public/ and docs/. How many blob objects does Git store for it?|||Cùng một file logo.png 2 MB được commit ở cả public/ lẫn docs/. Git lưu bao nhiêu đối tượng blob cho nó?',
             options: [
-              'Two — one per path|||Hai — mỗi đường dẫn một cái',
-              'One — a blob is named by the hash of its content, and both trees point to it|||Một — blob được đặt tên theo mã băm của nội dung, và cả hai tree cùng trỏ tới nó',
+              'Two blobs, one for each path.|||Hai blob, mỗi đường dẫn một blob.',
+              'One blob shared by both paths|||Một blob dùng chung cho cả hai đường dẫn',
               'Two now, merged into one only after git gc|||Hai lúc này, chỉ gộp thành một sau git gc',
-              'None — binary files are stored outside the object database|||Không cái nào — file nhị phân được lưu bên ngoài kho đối tượng',
+              'None, because Git stores binaries outside its object database|||Không có vì Git lưu file nhị phân ngoài kho đối tượng',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: Objects are content-addressed: identical content has an identical hash, so there is exactly one blob, referenced from two different tree entries (the file name lives in the tree, not in the blob). This is not something gc does later — it is true the moment the objects are written. Binary files are ordinary blobs unless you opt into Git LFS. Revisit: Chapter 9.2.|||VI: Đối tượng được định danh theo nội dung: nội dung giống hệt thì mã băm giống hệt, nên chỉ có đúng một blob, được hai mục trong hai tree trỏ tới (tên file nằm trong tree, không nằm trong blob). Đây không phải việc gc làm về sau — nó đúng ngay lúc đối tượng được ghi. File nhị phân vẫn là blob bình thường, trừ khi bạn chủ động dùng Git LFS. Xem lại: Chương 9.2.',
           },
           {
-            question: 'You are halfway through a big feature with the dev server running when the lead asks for an urgent fix on main. You do not want to stash, stop the server or lose your editor state. What fits best?|||Bạn đang làm dở một tính năng lớn, dev server đang chạy, thì trưởng nhóm nhờ sửa gấp trên main. Bạn không muốn stash, dừng server hay mất trạng thái trình soạn thảo. Cách nào hợp nhất?',
+            question: 'You need an urgent fix from origin/main while your dev server runs on an unfinished branch. How can you work in another folder with the same local refs and object database?|||Bạn cần sửa gấp từ origin/main khi dev server đang chạy trên nhánh làm dở. Làm sao chuyển sang thư mục khác mà vẫn dùng chung ref cục bộ và kho đối tượng?',
             options: [
               'git clone the repository again next to the current one|||git clone lại repo ngay cạnh repo hiện tại',
               'git switch main with uncommitted changes and hope nothing conflicts|||git switch main khi còn thay đổi chưa commit và mong không xung đột',
@@ -2363,9 +2363,9 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
             explanation: 'EN: A worktree is a second working directory attached to the same repository: another branch checked out in another folder, sharing objects and refs, while your feature folder stays exactly as it is. A second clone also works but duplicates the object database and has separate refs you must keep in sync; switching with a dirty tree either fails or carries your changes along; a "wip" commit on main is the kind of thing a ruleset exists to block. Revisit: Chapter 10.1.|||VI: Worktree là một thư mục làm việc thứ hai gắn vào cùng một repo: một nhánh khác được checkout ở thư mục khác, dùng chung đối tượng và ref, trong khi thư mục tính năng của bạn giữ nguyên như cũ. Clone thêm một bản cũng được nhưng nhân đôi kho đối tượng và có ref riêng phải tự đồng bộ; switch khi cây còn bẩn thì hoặc bị từ chối hoặc mang thay đổi theo; commit "wip" lên main đúng là thứ ruleset sinh ra để chặn. Xem lại: Chương 10.1.',
           },
           {
-            question: 'Your CI workflow has only on: pull_request. Two PRs were each green, but after both were merged main no longer builds, and nobody noticed for two days. What change to the workflow catches this?|||Workflow CI của bạn chỉ có on: pull_request. Hai PR đều xanh, nhưng sau khi cả hai được merge thì main không build nổi, và hai ngày không ai hay. Sửa workflow thế nào để bắt được chuyện này?',
+            question: 'A CI workflow runs only on pull_request. Two PRs passed separately, but their combined changes broke main. What makes CI test each merge on main immediately?|||Workflow CI chỉ chạy khi có pull_request. Hai PR đều qua kiểm tra riêng, nhưng thay đổi kết hợp làm hỏng main. Cách nào giúp CI kiểm tra ngay sau mỗi lần merge vào main?',
             options: [
-              'Also trigger on push to main: on: { pull_request: {}, push: { branches: [main] } }|||Chạy thêm khi push lên main: on: { pull_request: {}, push: { branches: [main] } }',
+              'Also run the workflow on pushes to main|||Cho workflow chạy thêm khi push lên main',
               'Add timeout-minutes: 10 to the job|||Thêm timeout-minutes: 10 cho job',
               'Add permissions: contents: write|||Thêm permissions: contents: write',
               'Run the workflow only on a nightly schedule instead|||Chỉ chạy workflow theo lịch mỗi đêm thay vì theo PR',
@@ -2376,30 +2376,30 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
           {
             question: 'Cường wrote a pre-commit hook in .git/hooks/pre-commit that blocks commits containing .env. It works on his laptop, but Linh still commits .env. Why, and what is the fix?|||Cường viết hook pre-commit trong .git/hooks/pre-commit chặn commit có .env. Nó chạy trên laptop của Cường, nhưng Linh vẫn commit được .env. Vì sao, và sửa thế nào?',
             options: [
-              'Hooks only run on macOS; Linh uses Windows|||Hook chỉ chạy trên macOS; Linh dùng Windows',
-              'Linh must run git gc to download the hooks|||Linh phải chạy git gc để tải hook về',
-              '.git/hooks is not versioned or cloned; commit the hook to a tracked folder and set core.hooksPath (or use husky)|||.git/hooks không được quản lý phiên bản cũng không được clone; commit hook vào một thư mục được theo dõi và đặt core.hooksPath (hoặc dùng husky)',
+              'Hooks run only on macOS, so Linh needs a different system|||Hook chỉ chạy trên macOS nên Linh cần đổi hệ điều hành',
+              'Linh needs to run git gc to download the missing hooks|||Linh cần chạy git gc để tải các hook còn thiếu',
+              'Track the hook and set core.hooksPath for each clone|||Đưa hook vào Git rồi đặt core.hooksPath cho mỗi bản clone',
               'The hook must be named pre-commit.sh to be picked up|||Hook phải đặt tên pre-commit.sh mới được nhận',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: Nothing inside .git/ travels with a clone except the objects and refs; each clone has its own hooks folder. Put the hooks in a tracked directory (for example .githooks/) and have each clone run git config core.hooksPath .githooks — or let husky do it on npm install. Even then a hook is a convenience that anyone can skip with --no-verify, which is why the same check also belongs in CI and push protection. Hooks do run on Windows via Git for Windows; the file must be named exactly pre-commit. Revisit: Chapter 12.1, 12.3.|||VI: Không gì bên trong .git/ đi theo khi clone ngoài đối tượng và ref; mỗi bản clone có thư mục hooks riêng. Đặt hook trong một thư mục được theo dõi (ví dụ .githooks/) và cho mỗi bản clone chạy git config core.hooksPath .githooks — hoặc để husky làm việc đó khi npm install. Kể cả vậy, hook chỉ là tiện ích mà ai cũng bỏ qua được bằng --no-verify, nên cùng phép kiểm đó còn phải có trong CI và push protection. Hook vẫn chạy trên Windows qua Git for Windows; file phải tên đúng là pre-commit. Xem lại: Chương 12.1, 12.3.',
           },
           {
-            question: 'You meant to type git reset --soft HEAD~1 but ran git reset --hard HEAD~3 on your branch. Three committed commits "disappeared". How do you get them back?|||Bạn định gõ git reset --soft HEAD~1 nhưng lại chạy git reset --hard HEAD~3 trên nhánh của mình. Ba commit đã commit "biến mất". Lấy lại thế nào?',
+            question: 'You ran git reset --hard HEAD~3 instead of git reset --soft HEAD~1. You made no other moves afterwards. How do you restore the three commits?|||Bạn chạy git reset --hard HEAD~3 thay vì git reset --soft HEAD~1. Sau đó bạn chưa di chuyển HEAD lần nào nữa. Làm sao khôi phục ba commit?',
             options: [
               'They are gone; reset --hard deletes commits permanently|||Chúng mất rồi; reset --hard xoá commit vĩnh viễn',
               'git revert HEAD~3|||git revert HEAD~3',
               'git stash pop|||git stash pop',
-              'git reflog shows the previous position; git reset --hard HEAD@{1}|||git reflog cho thấy vị trí trước đó; git reset --hard HEAD@{1}',
+              'Check the reflog and reset to HEAD@{1}|||Xem reflog rồi reset về HEAD@{1}',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: reset only moves the branch pointer; the commits still exist, and the reflog records where HEAD was before the move — HEAD@{1}. Resetting back to it restores the branch exactly (by default reflog entries are kept for at least 30 days for unreachable commits). The one thing reset --hard really destroys is uncommitted changes, which were never commits. revert and stash pop do not address this at all. Revisit: Chapter 4.4, 13.1.|||VI: reset chỉ dời con trỏ nhánh; các commit vẫn còn, và reflog ghi lại HEAD ở đâu trước lần dời đó — HEAD@{1}. Reset ngược về đó trả nhánh về y nguyên (mặc định mục reflog của commit không còn với tới được giữ ít nhất 30 ngày). Thứ duy nhất reset --hard phá thật là thay đổi chưa commit, vốn chưa bao giờ là commit. revert và stash pop không giải quyết gì ở đây. Xem lại: Chương 4.4, 13.1.',
           },
           {
-            question: 'Since Huy (Windows) joined, every PR he opens shows whole files as changed even when he edited one line. What fixes it for the whole team, permanently?|||Từ khi Huy (dùng Windows) vào nhóm, PR nào của Huy cũng hiện cả file bị đổi dù chỉ sửa một dòng. Cách nào sửa cho cả nhóm, một lần là xong?',
+            question: 'After a Windows teammate joined, Git shows whole files as changed whenever he edits one line. git ls-files --eol confirms differing line endings. What is a team-wide fix?|||Từ khi đồng đội dùng Windows tham gia, Git báo cả file thay đổi khi bạn ấy chỉ sửa một dòng. git ls-files --eol xác nhận kiểu xuống dòng khác nhau. Bạn sửa thế nào cho cả nhóm?',
             options: [
               'Ask Huy to set core.autocrlf false on his laptop|||Nhờ Huy đặt core.autocrlf false trên laptop của mình',
-              'Commit a .gitattributes with "* text=auto eol=lf", then git add --renormalize . and commit|||Commit .gitattributes với "* text=auto eol=lf", rồi git add --renormalize . và commit',
+              'Commit an LF rule in .gitattributes and renormalize|||Commit quy tắc LF trong .gitattributes rồi chuẩn hoá lại',
               'Tell reviewers to tick "Hide whitespace" on GitHub|||Dặn người review tích "Hide whitespace" trên GitHub',
               'Convert every file to CRLF so that everyone matches Windows|||Đổi mọi file sang CRLF cho khớp với Windows',
             ],
@@ -2409,7 +2409,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
           {
             question: 'Your team’s public repository has no LICENSE file. A company wants to reuse your booking module in its product. What is the legal default?|||Repo public của nhóm bạn không có file LICENSE. Một công ty muốn dùng lại module đặt lịch của bạn trong sản phẩm của họ. Mặc định về pháp lý là gì?',
             options: [
-              'Normal copyright applies: they may view it (and fork it on GitHub) but have no permission to use, modify or distribute it|||Bản quyền thông thường áp dụng: họ được xem (và fork trên GitHub) nhưng không có quyền dùng, sửa hay phân phối',
+              'The company needs permission to reuse the code in its product|||Công ty cần được phép mới có thể dùng lại mã trong sản phẩm',
               'Public repositories are public domain, so anyone can use the code|||Repo public là tài sản công cộng, ai cũng dùng được mã',
               'GitHub applies the MIT license automatically to public repositories|||GitHub tự động áp giấy phép MIT cho repo public',
               'They may use it if they credit the team in their README|||Họ được dùng nếu ghi công nhóm trong README',
@@ -2422,7 +2422,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
             options: [
               'On main, then tag main as v1.0.1|||Trên main, rồi gắn tag v1.0.1 cho main',
               'Move the v1.0.0 tag to a new commit containing the fix|||Dời tag v1.0.0 sang một commit mới có bản sửa',
-              'On a branch created from the tag (git switch -c hotfix/1.0.1 v1.0.0), tag v1.0.1 there, then cherry-pick -x the fix onto main|||Trên một nhánh tạo từ tag (git switch -c hotfix/1.0.1 v1.0.0), gắn tag v1.0.1 ở đó, rồi cherry-pick -x bản sửa về main',
+              'On a hotfix branch created from tag v1.0.0|||Trên nhánh hotfix tạo từ tag v1.0.0 trước khi có hai PR mới',
               'Revert the two new PRs on main, fix, tag v1.0.1, then re-apply them|||Revert hai PR mới trên main, sửa, gắn tag v1.0.1, rồi áp lại chúng',
             ],
             correctIndex: 2, points: 1,
@@ -2431,7 +2431,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
           {
             question: 'Where must issue forms be stored for GitHub to offer them on the New issue page?|||Where must issue forms be stored for GitHub to offer them on the New issue page?',
             options: [
-              'In .github/ISSUE_TEMPLATE/ as YAML files',
+              'YAML files in .github/ISSUE_TEMPLATE/',
               'In the repository root as ISSUE.md',
               'In docs/templates/ as Markdown files',
               'In the repository wiki',
@@ -2444,7 +2444,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
             options: [
               'As soon as the PR is opened',
               'When someone approves the PR',
-              'When the PR is merged into the default branch',
+              'When the PR merges into the default branch',
               'When the branch is pushed for the first time',
             ],
             correctIndex: 2, points: 1,
@@ -2456,7 +2456,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
               'The squash failed and nothing was merged',
               'git branch -d only works on remote branches',
               'The squash commit is still unpushed',
-              'The squash commit is new; feat/12’s own commits are not ancestors of main',
+              'The original commits are outside main’s history',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: A squash creates one new commit with the combined change and no link to the original commits, so Git cannot see feat/12 as merged (in a real run Git refused, saying the branch "is not fully merged"). After a squash merge you delete the branch with -D, or let GitHub delete it.|||VI: Squash tạo một commit mới chứa tổng thay đổi và không nối với các commit gốc, nên Git không thấy feat/12 đã được merge (chạy thật, Git từ chối và báo nhánh "is not fully merged"). Sau squash merge bạn xoá nhánh bằng -D, hoặc để GitHub tự xoá.',
@@ -2477,7 +2477,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
             options: [
               'From main, so the fix includes the newest code',
               'From the bug’s original feature branch',
-              'From the tag: git switch -c hotfix/1.0.1 v1.0.0',
+              'From the submitted tag, before the new commits on main',
               'From origin/HEAD after a git pull',
             ],
             correctIndex: 2, points: 1,
@@ -2486,7 +2486,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
           {
             question: 'You bring the hotfix to main with git cherry-pick -x <hash>. What does -x add?|||You bring the hotfix to main with git cherry-pick -x <hash>. What does -x add?',
             options: [
-              'A line "(cherry picked from commit <hash>)" in the new commit message',
+              'The source hash in the message',
               'A Signed-off-by trailer',
               'An annotated tag on the picked commit',
               'Nothing; -x only skips empty commits',
@@ -2497,7 +2497,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
           {
             question: 'Which command lists the commits that will go into the release notes of v1.1.0, i.e. everything after v1.0.0 up to main?|||Which command lists the commits that will go into the release notes of v1.1.0, i.e. everything after v1.0.0 up to main?',
             options: [
-              'git log v1.0.0 main',
+              'git log --oneline v1.0.0 main',
               'git log --oneline v1.0.0..main',
               'git diff v1.0.0...main --stat',
               'git show v1.0.0..main --tags',
@@ -2511,7 +2511,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
               'The network timed out; retry with a better connection',
               'GitHub only rejects files over 1 GB; the error is unrelated',
               'The repository is private; make it public and push again',
-              'GitHub blocks files over 100 MiB; remove the file from the unpushed commits (or history) and host it elsewhere or in LFS',
+              'The file exceeds 100 MiB. Remove it from unpushed commits',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: GitHub blocks any file over 100 MiB and warns above 50 MiB (lesson 16.4). Deleting it in a new commit is not enough — it is still in the earlier commit being pushed, so rewrite the unpushed commits first.|||VI: GitHub chặn mọi file trên 100 MiB và cảnh báo từ 50 MiB (bài 16.4). Xoá nó trong một commit mới là chưa đủ — nó vẫn nằm trong commit trước đang được push, nên phải viết lại các commit chưa push trước.',
@@ -2519,7 +2519,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
           {
             question: 'Huy committed on the lab PC, which was still configured with Linh’s name and email. The commit is not pushed. How does he fix the author?|||Huy committed on the lab PC, which was still configured with Linh’s name and email. The commit is not pushed. How does he fix the author?',
             options: [
-              'git config user.name/user.email to his own, then git commit --amend --no-edit --reset-author',
+              'Set his identity and amend with --reset-author',
               'git revert HEAD and commit again',
               'git push and ask GitHub support to change it',
               'Edit .git/COMMIT_EDITMSG',
@@ -2532,7 +2532,7 @@ ${slide('git-16', 17, 'Sau khoá này: học gì tiếp')}
             options: [
               'Version 1.0.0, build number 1, branch g39579e1',
               'The tag v1.0.0 was moved once',
-              'The current commit is 1 commit after tag v1.0.0, and its abbreviated hash is 39579e1',
+              'One commit after v1.0.0, short hash 39579e1',
               'There is a newer tag named v1.0.0-1',
             ],
             correctIndex: 2, points: 1,

@@ -1072,7 +1072,7 @@ ${slide('git-11', 17, 'Bảng tra nhanh Chương 11')}
             options: [
               'The keyword must be in the PR title, not the commit message|||Từ khoá phải nằm trong tiêu đề PR, không phải lời nhắn commit',
               'GitHub only reads closing keywords typed in issue comments|||GitHub chỉ đọc từ khoá đóng issue gõ trong bình luận của issue',
-              'The commit has not reached the default branch yet — it closes #12 when develop is merged into main|||Commit chưa tới nhánh mặc định — #12 sẽ đóng khi develop được merge vào main',
+              'The change reached develop but has not reached the default branch|||Thay đổi đã vào develop nhưng chưa có trên nhánh mặc định',
               'Closing keywords only work for PRs created with gh pr create|||Từ khoá đóng chỉ có tác dụng với PR tạo bằng gh pr create',
             ],
             correctIndex: 2, points: 1,
@@ -1081,7 +1081,7 @@ ${slide('git-11', 17, 'Bảng tra nhanh Chương 11')}
           {
             question: 'You created a Projects board for SWP391. Closed issues move to Done by themselves, but issues you add to the board sit with an empty Status instead of Todo. What is going on?|||Bạn tạo một bảng Projects cho SWP391. Issue đóng thì tự sang Done, nhưng issue mới thêm vào bảng lại có Status trống thay vì Todo. Chuyện gì đang xảy ra?',
             options: [
-              'Only two built-in workflows are on by default (closed → Done, merged → Done); "item added → Todo" must be turned on under Workflows|||Chỉ hai workflow có sẵn bật mặc định (đóng → Done, merge → Done); luật "thêm vào → Todo" phải bật trong mục Workflows',
+              'The workflow for assigning Todo to newly added items is disabled|||Workflow tự gán trạng thái Todo cho các mục mới thêm đang tắt',
               'Automatic status changes need a paid GitHub plan, so the Done move is a one-off|||Đổi trạng thái tự động cần gói GitHub trả phí, nên lần sang Done chỉ là ngẫu nhiên',
               'Issues get a Status only after a type:… label is attached to them|||Issue chỉ có Status sau khi được gắn một nhãn type:…',
               'Items get a Status only when added with gh project item-add, not from the web|||Thẻ chỉ có Status khi thêm bằng gh project item-add, không phải từ web',
@@ -1095,7 +1095,7 @@ ${slide('git-11', 17, 'Bảng tra nhanh Chương 11')}
               'Invite the tester as a collaborator and pick "Read" in the invitation|||Mời bạn tester làm collaborator và chọn "Read" khi mời',
               'Share your own login with the tester so you can watch what they do|||Đưa tài khoản của bạn cho bạn tester để còn theo dõi được họ làm gì',
               'Give Write access and ask the tester politely not to push|||Cho quyền Write và nhờ bạn tester đừng push',
-              'Move the repository into a free organisation and give the tester the Triage role|||Chuyển kho vào một organization miễn phí và cho bạn tester vai trò Triage',
+              'Move the repo into an organisation and grant the Triage role|||Chuyển repo sang organisation rồi cấp vai trò Triage',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: A personal repository has only owner and collaborators, and on a private one every collaborator gets write access — there is no Read choice to pick. Organisations have the Read / Triage / Write / Maintain / Admin roles; Triage manages issues and PRs without push. "Write and ask nicely" is the tempting answer, but it is a promise, not a permission. Sharing an account destroys the history of who did what.|||VI: Kho cá nhân chỉ có chủ kho và collaborator, và với kho riêng tư thì mọi collaborator đều có quyền ghi — không có lựa chọn Read nào để chọn. Organization mới có các vai trò Read / Triage / Write / Maintain / Admin; Triage quản lý issue và PR mà không push được. "Cho Write rồi nhờ khéo" là phương án hấp dẫn, nhưng đó là lời hứa chứ không phải quyền. Dùng chung tài khoản thì xoá sạch dấu vết ai đã làm gì.',
@@ -1103,10 +1103,10 @@ ${slide('git-11', 17, 'Bảng tra nhanh Chương 11')}
           {
             question: 'Your workflow has two jobs, test and deploy, in that order in the file. A PR with a failing test still got deployed, because deploy started at the same moment as test. Why, and what fixes it?|||Workflow của bạn có hai job, test và deploy, theo đúng thứ tự đó trong file. Một PR có test hỏng vẫn bị deploy, vì deploy chạy cùng lúc với test. Vì sao, và sửa thế nào?',
             options: [
-              'Jobs run top to bottom, so this must be a GitHub outage — re-run the workflow|||Job chạy từ trên xuống, nên chắc chắn GitHub gặp sự cố — chạy lại workflow',
-              'Jobs run in parallel unless one declares needs: — add needs: test to the deploy job|||Job chạy song song trừ khi khai needs: — thêm needs: test vào job deploy',
-              'Both jobs must use the same runs-on to share a result — set both to ubuntu-latest|||Hai job phải cùng runs-on mới chia sẻ kết quả — đặt cả hai là ubuntu-latest',
-              'Deploy steps ignore failures unless fail-fast is set — add fail-fast: true|||Bước deploy bỏ qua lỗi trừ khi đặt fail-fast — thêm fail-fast: true',
+              'Jobs run in order. Retry the workflow to fix the timing.|||Job chạy theo thứ tự. Bạn chạy lại workflow để sửa lỗi.',
+              'Jobs start independently. Add needs: test to the deploy job.|||Các job chạy độc lập. Thêm needs: test vào job deploy.',
+              'Set both jobs to ubuntu-latest so they share a result.|||Đặt cả hai job dùng ubuntu-latest để chia sẻ kết quả.',
+              'Set fail-fast: true so deploy waits for a test failure.|||Đặt fail-fast: true để deploy chờ kết quả test.',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: Jobs in a workflow start in parallel on separate machines; order in the file means nothing. needs: test makes deploy wait for test and skip if it fails. Using the same runs-on only picks the same kind of machine, not the same machine. fail-fast is a matrix setting about cancelling sibling jobs, not about ordering. (And as 11.2 says, deploying on every push is a risk of its own.)|||VI: Các job trong một workflow bắt đầu song song trên những máy riêng; thứ tự trong file không có nghĩa gì. needs: test bắt deploy chờ test và bị bỏ qua nếu test hỏng. Cùng runs-on chỉ là chọn cùng loại máy, không phải cùng một máy. fail-fast là cài đặt của ma trận về việc huỷ các job anh em, không liên quan thứ tự. (Và như bài 11.2 đã nói, deploy ở mọi lần push tự nó đã là rủi ro.)',
@@ -1114,10 +1114,10 @@ ${slide('git-11', 17, 'Bảng tra nhanh Chương 11')}
           {
             question: 'Before pushing, you run actionlint and get: ci.yml:3:3: unknown Webhook event "pull-request". What is the right conclusion?|||Trước khi push, bạn chạy actionlint và nhận: ci.yml:3:3: unknown Webhook event "pull-request". Kết luận đúng là gì?',
             options: [
-              'The event is spelled pull_request; as written the workflow would not trigger on pull requests — fix it before pushing|||Sự kiện viết là pull_request; viết như vậy thì workflow không kích hoạt theo pull request — sửa trước khi push',
-              'actionlint is stricter than GitHub, which accepts both spellings — ignore it|||actionlint khắt khe hơn GitHub, còn GitHub nhận cả hai cách viết — bỏ qua',
-              'The actionlint version is too old to know newer events — update it and run again|||Phiên bản actionlint quá cũ nên chưa biết sự kiện mới — cập nhật rồi chạy lại',
-              'The file must be named ci.yaml for events with a dash — rename it|||File phải tên ci.yaml thì sự kiện có gạch ngang mới được nhận — đổi tên',
+              'The event name must be pull_request. GitHub does not recognise pull-request.|||Tên sự kiện phải là pull_request. GitHub không nhận diện cách viết pull-request.',
+              'GitHub accepts both spellings, so you can ignore the actionlint warning.|||GitHub nhận cả hai cách viết nên bạn có thể bỏ qua cảnh báo.',
+              'Your version of actionlint lacks this event. Update it and try again.|||Bản actionlint của bạn thiếu sự kiện này. Hãy cập nhật rồi thử lại.',
+              'Rename the file to ci.yaml to use event names with a hyphen.|||Đổi tên file thành ci.yaml để dùng tên sự kiện có dấu gạch nối.',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: Webhook event names use underscores: pull_request, workflow_dispatch. actionlint checks against GitHub’s list of events, so this is a real mistake, not strictness — the workflow would not run for pull requests and your required check would never appear. Updating actionlint does not invent a new event, and .yml and .yaml are both accepted file extensions.|||VI: Tên sự kiện webhook dùng gạch dưới: pull_request, workflow_dispatch. actionlint đối chiếu với danh sách sự kiện của GitHub, nên đây là lỗi thật chứ không phải khắt khe — workflow sẽ không chạy cho pull request và check bắt buộc của bạn sẽ không bao giờ xuất hiện. Cập nhật actionlint không tạo ra sự kiện mới, còn đuôi .yml và .yaml đều được chấp nhận.',
@@ -1125,10 +1125,10 @@ ${slide('git-11', 17, 'Bảng tra nhanh Chương 11')}
           {
             question: 'Settings → Advanced Security shows Dependabot alerts enabled, and there is an alert for a vulnerable package in package-lock.json — but no Dependabot pull request ever appears. Why?|||Settings → Advanced Security cho thấy Dependabot alerts đang bật, và có một cảnh báo cho một gói có lỗ hổng trong package-lock.json — nhưng không có pull request nào của Dependabot xuất hiện. Vì sao?',
             options: [
-              'Alerts only work once a .github/dependabot.yml file is committed|||Cảnh báo chỉ hoạt động khi đã commit file .github/dependabot.yml',
-              'Dependabot only opens pull requests on public repositories|||Dependabot chỉ mở pull request trên kho công khai',
-              'Alerts only warn; the fix PRs come from "Dependabot security updates", which is a separate setting to enable|||Cảnh báo chỉ báo; PR vá lỗi đến từ "Dependabot security updates", một cài đặt riêng phải bật',
-              'Dependabot skips packages that are pinned in a lock file|||Dependabot bỏ qua các gói đã được ghim trong file lock',
+              'Alerts only work once a .github/dependabot.yml file is committed.|||Cảnh báo chỉ hoạt động khi đã commit file .github/dependabot.yml.',
+              'Dependabot only opens pull requests on public repositories.|||Dependabot chỉ mở pull request trên kho công khai.',
+              'Alerts warn you. Enable security updates to get fix PRs.|||Alerts chỉ cảnh báo. Bật security updates để nhận PR sửa lỗi.',
+              'Dependabot skips packages that are pinned in a lock file.|||Dependabot bỏ qua các gói đã được ghim trong file lock.',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: Dependabot is three features. Alerts compare your dependency graph with the Advisory Database and warn. Security updates — a separate switch in Advanced Security — open a PR raising the package to the minimum patched version. dependabot.yml configures version updates, which is the tempting answer, but alerts already work without it (you are looking at one). Lock files are exactly what the dependency graph reads.|||VI: Dependabot là ba tính năng. Alerts đối chiếu đồ thị phụ thuộc với Advisory Database và cảnh báo. Security updates — một công tắc riêng trong Advanced Security — mở PR nâng gói lên phiên bản nhỏ nhất đã vá. dependabot.yml cấu hình version updates; đó là phương án hấp dẫn, nhưng cảnh báo vẫn chạy khi thiếu file này (bạn đang nhìn thấy một cái). File lock chính là thứ đồ thị phụ thuộc đọc.',
@@ -1137,9 +1137,9 @@ ${slide('git-11', 17, 'Bảng tra nhanh Chương 11')}
             question: 'Your matrix is node: [20, 22] × os: [ubuntu-latest, windows-latest]. After one push you see one red job and the other three marked cancelled, so you cannot tell whether only Windows is broken. What changes that?|||Ma trận của bạn là node: [20, 22] × os: [ubuntu-latest, windows-latest]. Sau một lần push bạn thấy một job đỏ và ba job còn lại bị đánh dấu cancelled, nên không biết có phải chỉ Windows hỏng. Thay đổi gì để thấy đủ?',
             options: [
               'Add max-parallel: 1 so the jobs run one after another|||Thêm max-parallel: 1 để các job chạy lần lượt',
-              'Remove windows-latest — Windows runners are not available on the free plan|||Bỏ windows-latest — máy Windows không có trong gói miễn phí',
+              'Remove windows-latest because Windows runners require a paid plan|||Bỏ windows-latest vì runner Windows cần gói trả phí',
               'Split the matrix into two workflows, because a matrix supports only one dimension|||Tách ma trận thành hai workflow, vì ma trận chỉ hỗ trợ một chiều',
-              'Set strategy.fail-fast: false — it defaults to true, which cancels the remaining jobs on the first failure|||Đặt strategy.fail-fast: false — mặc định là true, tức huỷ các job còn lại khi có job đầu tiên hỏng',
+              'Set strategy.fail-fast: false to let the other jobs finish|||Đặt strategy.fail-fast: false để các job khác chạy hết',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: fail-fast defaults to true: the first failing matrix job cancels its siblings. With false, all four finish and the pattern (both Windows red, both Ubuntu green) points at the operating system. max-parallel only limits how many run at once — a failure would still cancel the rest. Windows runners are available, and a matrix happily takes several dimensions.|||VI: fail-fast mặc định là true: job đầu tiên của ma trận hỏng sẽ huỷ các job anh em. Đặt false thì cả bốn chạy xong, và hình mẫu (hai ô Windows đỏ, hai ô Ubuntu xanh) chỉ thẳng vào hệ điều hành. max-parallel chỉ giới hạn số job chạy cùng lúc — một lần hỏng vẫn huỷ phần còn lại. Máy Windows vẫn dùng được, và ma trận nhận nhiều chiều thoải mái.',
@@ -1147,9 +1147,9 @@ ${slide('git-11', 17, 'Bảng tra nhanh Chương 11')}
           {
             question: 'To debug a failing deploy, a teammate adds a step that runs echo "$DB_URL" | base64 with DB_URL taken from secrets. The log shows a long base64 string. What now?|||Để gỡ lỗi một lần deploy hỏng, một bạn thêm bước chạy echo "$DB_URL" | base64 với DB_URL lấy từ secrets. Log hiện ra một chuỗi base64 dài. Giờ làm gì?',
             options: [
-              'Treat the secret as leaked: rotate the database password, remove the step, and delete that run’s logs|||Coi như secret đã lộ: đổi mật khẩu cơ sở dữ liệu, gỡ bước đó, và xoá log của lượt chạy ấy',
-              'Nothing — GitHub masks secrets in logs, so the value is safe|||Không cần gì — GitHub che secret trong log, nên giá trị vẫn an toàn',
-              'Nothing — the repository is private, so only the team can read the log|||Không cần gì — kho riêng tư nên chỉ người trong nhóm đọc được log',
+              'Rotate the database password, remove the debug step and delete the logs|||Đổi mật khẩu cơ sở dữ liệu, bỏ bước debug rồi xoá log của lượt chạy đó',
+              'Leave the log in place because GitHub masks secret values|||Giữ log vì GitHub che giá trị secret',
+              'Keep the step because only the team can read a private repo’s logs|||Giữ bước đó vì chỉ nhóm đọc được log của repo private',
               'Switch the step to GITHUB_TOKEN so the value is encrypted next time|||Chuyển bước đó sang GITHUB_TOKEN để lần sau giá trị được mã hoá',
             ],
             correctIndex: 0, points: 1,
@@ -1158,10 +1158,10 @@ ${slide('git-11', 17, 'Bảng tra nhanh Chương 11')}
           {
             question: 'main requires the check "Test". You added a Node 20/22 matrix and named the job "Test (Node ${{ matrix.node }})". CI is green, yet every PR now waits on "Test — Expected, waiting for status to be reported". Why?|||main yêu cầu check "Test". Bạn thêm ma trận Node 20/22 và đặt tên job là "Test (Node ${{ matrix.node }})". CI xanh, vậy mà mọi PR giờ đều chờ "Test — Expected, waiting for status to be reported". Vì sao?',
             options: [
-              'Matrix jobs never count as status checks; remove the matrix|||Job của ma trận không bao giờ được tính là check; bỏ ma trận đi',
-              'The required check is matched by name; the jobs now report "Test (Node 20)" and "Test (Node 22)" — update the ruleset to require those|||Check bắt buộc được khớp theo tên; các job giờ báo "Test (Node 20)" và "Test (Node 22)" — sửa ruleset để yêu cầu hai tên đó',
-              'Required checks only refresh once a day, so wait until tomorrow|||Check bắt buộc chỉ làm mới mỗi ngày một lần, nên chờ tới mai',
-              'The workflow has a syntax error that actionlint would catch|||Workflow có lỗi cú pháp mà actionlint sẽ bắt được',
+              'Matrix jobs cannot report status checks. Remove the matrix.|||Job trong ma trận không báo được check. Bạn bỏ ma trận đi.',
+              'The matrix jobs report names that differ from the required Test check.|||Các job trong ma trận báo tên khác với check bắt buộc Test.',
+              'Required checks only refresh once a day, so wait until tomorrow.|||Check bắt buộc chỉ làm mới mỗi ngày một lần, nên chờ tới mai.',
+              'The workflow has a syntax error that actionlint would catch.|||Workflow có lỗi cú pháp mà actionlint sẽ bắt được.',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: Branch protection and rulesets wait for a check with an exact name. Renaming the job — here by adding the matrix value — produces new check names, and nothing will ever report "Test" again, so the rule waits forever. Matrix jobs are ordinary checks; there is no daily refresh; and the workflow is valid, since it ran and went green.|||VI: Bảo vệ nhánh và ruleset chờ một check đúng tên. Đổi tên job — ở đây bằng cách thêm giá trị của ma trận — sinh ra tên check mới, và sẽ không còn gì báo tên "Test" nữa, nên luật chờ mãi. Job của ma trận là check bình thường; không có chuyện làm mới mỗi ngày; và workflow hợp lệ, vì nó đã chạy và xanh.',
@@ -1169,9 +1169,9 @@ ${slide('git-11', 17, 'Bảng tra nhanh Chương 11')}
           {
             question: 'A teammate pushed .env with a live Stripe key to your public repository two hours ago, then removed the file in the next commit. What do you do first?|||Một bạn đã push file .env chứa khoá Stripe đang dùng lên kho công khai của nhóm từ hai giờ trước, rồi xoá file ở commit kế tiếp. Việc ĐẦU TIÊN là gì?',
             options: [
-              'Rewrite history to remove .env and force-push — once it is gone from history it is safe|||Viết lại lịch sử để gỡ .env rồi force-push — mất khỏi lịch sử là an toàn',
+              'Rewrite history and force-push to invalidate the old key|||Viết lại lịch sử rồi force-push để vô hiệu hoá khoá cũ',
               'Make the repository private so nobody else can see the old commit|||Chuyển kho sang riêng tư để không ai thấy commit cũ nữa',
-              'Revoke the key in Stripe and issue a new one, then clean the history (8.3)|||Thu hồi khoá trong Stripe và cấp khoá mới, rồi mới dọn lịch sử (bài 8.3)',
+              'Revoke the exposed key in Stripe and issue a new one|||Thu hồi khoá đã lộ trong Stripe rồi tạo khoá mới',
               'Turn on push protection now so the key is blocked|||Bật push protection ngay để khoá bị chặn',
             ],
             correctIndex: 2, points: 1,
@@ -1187,21 +1187,21 @@ ${slide('git-11', 17, 'Bảng tra nhanh Chương 11')}
           /* FE 12 */
           {
             question: 'A workflow has "on: pull_request" with no types. When does it run?|||A workflow has "on: pull_request" with no types. When does it run?',
-            options: ['When a PR is opened, synchronized (new commits pushed) or reopened', 'Only when the PR is merged', 'Only when the PR is first opened', 'On every new comment on the PR'],
+            options: ['On opening, reopening or pushing to a PR', 'Only when a pull request is merged into main', 'Only when the PR is first opened', 'On every new comment on the PR'],
             correctIndex: 0, points: 1,
             explanation: 'EN: docs.github.com: by default a pull_request workflow runs for the opened, synchronize and reopened activity types.|||VI: docs.github.com: mặc định workflow pull_request chạy với các loại hoạt động opened, synchronize và reopened.',
           },
           /* FE 13 */
           {
-            question: 'A PR comes from a fork, and the workflow uses secrets.DEPLOY_KEY. What happens?|||A PR comes from a fork, and the workflow uses secrets.DEPLOY_KEY. What happens?',
-            options: ['The secret is passed to the fork’s runner as usual', 'Secrets are not passed to the runner; GITHUB_TOKEN is read-only', 'The workflow is skipped entirely', 'The fork owner is asked to type the secret'],
+            question: 'A public GitHub repository uses the pull_request event with default permissions. A PR from a fork triggers a workflow that reads secrets.DEPLOY_KEY. What happens?|||Repo GitHub public dùng sự kiện pull_request với quyền mặc định. PR từ fork kích hoạt workflow đọc secrets.DEPLOY_KEY. Chuyện gì xảy ra?',
+            options: ['The secret is passed to the fork’s runner as usual', 'DEPLOY_KEY is unavailable to the workflow', 'The workflow is skipped entirely', 'The fork owner is asked to type the secret'],
             correctIndex: 1, points: 1,
             explanation: 'EN: docs.github.com: secrets are not passed to the runner when a workflow is triggered from a forked repository; GITHUB_TOKEN has read-only permissions there.|||VI: docs.github.com: bí mật không được chuyển cho runner khi workflow được kích hoạt từ một repo fork; GITHUB_TOKEN ở đó chỉ có quyền đọc.',
           },
           /* FE 14 */
           {
             question: 'Which phrase in a PR description does NOT close issue #5 when the PR is merged into the default branch?|||Which phrase in a PR description does NOT close issue #5 when the PR is merged into the default branch?',
-            options: ['Closes #5', 'Fixed #5', 'Resolved #5', 'Refs #5'],
+            options: ['Closes #5', 'Fixed #5', 'Resolved #5', 'See issue #5'],
             correctIndex: 3, points: 1,
             explanation: 'EN: The keywords are close/closes/closed, fix/fixes/fixed, resolve/resolves/resolved. "Refs" only creates a mention.|||VI: Các từ khoá là close/closes/closed, fix/fixes/fixed, resolve/resolves/resolved. "Refs" chỉ tạo một lần nhắc.',
           },
@@ -1214,7 +1214,7 @@ ${slide('git-11', 17, 'Bảng tra nhanh Chương 11')}
           },
           /* FE 16 */
           {
-            question: 'In a job, what does "runs-on: ubuntu-latest" specify?|||In a job, what does "runs-on: ubuntu-latest" specify?',
+            question: 'In a GitHub Actions job, what does runs-on: ubuntu-latest specify?|||Trong job GitHub Actions, runs-on: ubuntu-latest chỉ định điều gì?',
             options: ['The OS your laptop must have to push', 'The Docker image built by the job', 'The type of runner machine the job executes on', 'The branch the job is allowed to run on'],
             correctIndex: 2, points: 1,
             explanation: 'EN: runs-on picks the runner (here a GitHub-hosted Ubuntu VM). Branches are chosen by the on: filters.|||VI: runs-on chọn runner (ở đây là máy ảo Ubuntu do GitHub cấp). Nhánh được chọn bởi bộ lọc on:.',
@@ -1243,7 +1243,7 @@ ${slide('git-11', 17, 'Bảng tra nhanh Chương 11')}
           /* FE 20 */
           {
             question: 'Push protection is enabled. You try to push a commit containing a supported live token. What happens?|||Push protection is enabled. You try to push a commit containing a supported live token. What happens?',
-            options: ['The push succeeds and an alert arrives a week later', 'GitHub rewrites the commit to remove the token', 'The push is blocked; you remove the secret or explicitly bypass with a reason', 'The token is revoked automatically and the push succeeds'],
+            options: ['The push succeeds and an alert arrives a week later', 'GitHub rewrites the commit to remove the token', 'GitHub blocks the push and asks you to remove the token', 'The token is revoked automatically and the push succeeds'],
             correctIndex: 2, points: 1,
             explanation: 'EN: Push protection blocks the push before it lands; you fix the commit or bypass (recorded). It never rewrites your commits and never revokes keys for you — rotation is still your job.|||VI: Push protection chặn lần push trước khi nó vào repo; bạn sửa commit hoặc bỏ qua (có ghi lại). Nó không bao giờ viết lại commit và không thu hồi khoá giúp bạn — đổi khoá vẫn là việc của bạn.',
           },

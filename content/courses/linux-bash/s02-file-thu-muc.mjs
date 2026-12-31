@@ -2621,7 +2621,7 @@ ${slide('lx-02', 30, 'Bảng tra nhanh Chương 2 (2/2)')}
             question: 'On Ubuntu you run cp -r src dst when dst does not exist. The next day the script runs the same command again. The source contains only files and both copies succeed. What does dst contain now?|||Trên Ubuntu, bạn chạy cp -r src dst khi dst chưa tồn tại. Hôm sau script chạy lại lệnh đó. Thư mục nguồn chỉ chứa file và cả hai lần chép đều thành công. Lúc này dst chứa gì?',
             options: [
               'The same files, overwritten with today’s versions|||Vẫn những file đó, bị ghi đè bằng bản hôm nay',
-              'The old files remain, with today’s copy in dst/src.|||File cũ vẫn còn, bản hôm nay nằm trong dst/src.',
+              'The old files remain, with today’s copy in dst/src|||File cũ vẫn còn, bản hôm nay nằm trong dst/src',
               'An error: cp refuses because dst already exists|||Một lỗi: cp từ chối vì dst đã tồn tại',
               'Only the files that changed, because -r skips identical ones|||Chỉ những file đã đổi, vì -r bỏ qua file giống nhau',
             ],
@@ -2676,7 +2676,7 @@ ${slide('lx-02', 30, 'Bảng tra nhanh Chương 2 (2/2)')}
             question: 'You must checksum 5,000 small log files. Which statement matches what was measured on Ubuntu 24.04?|||Bạn phải tính checksum cho 5.000 file log nhỏ. Nhận định nào khớp với số đo thật trên Ubuntu 24.04?',
             options: [
               '-exec md5sum {} \\; and -exec md5sum {} + take the same time, because the work is the same|||-exec md5sum {} \\; và -exec md5sum {} + tốn thời gian như nhau, vì khối lượng việc như nhau',
-              '+ took about 0.03 s versus 3 s for \\; by batching files per md5sum call.|||Dùng + mất khoảng 0,03 giây so với 3 giây khi dùng \\; nhờ gom nhiều file mỗi lần gọi md5sum.',
+              '+ took about 0.03 s versus 3 s for \\; by batching files per md5sum call|||Dùng + mất khoảng 0,03 giây so với 3 giây khi dùng \\; nhờ gom nhiều file mỗi lần gọi md5sum',
               '\\; is faster because it processes files in parallel|||\\; nhanh hơn vì nó xử lý các file song song',
               '+ is faster but breaks on file names containing spaces|||+ nhanh hơn nhưng hỏng với tên file có dấu cách',
             ],
@@ -2697,9 +2697,9 @@ ${slide('lx-02', 30, 'Bảng tra nhanh Chương 2 (2/2)')}
           {
             question: 'On Ubuntu 24.04 with findutils 4.9, your writable test directory contains a.log, b.txt and an empty directory sub/. You run find . -delete -name "*.log" there. What happens?|||Trên Ubuntu 24.04 dùng findutils 4.9, thư mục thử nghiệm bạn có quyền ghi chứa a.log, b.txt và thư mục rỗng sub/. Bạn chạy find . -delete -name "*.log" tại đó. Chuyện gì xảy ra?',
             options: [
-              'Only a.log is deleted because find tests the name first.|||Chỉ a.log bị xoá vì find kiểm tra tên trước.',
+              'Only a.log is deleted because find tests the name first|||Chỉ a.log bị xoá vì find kiểm tra tên trước',
               'find refuses with an error because -delete comes before a test|||find từ chối với một lỗi vì -delete đứng trước phép thử',
-              'All three entries are deleted before the name test. find exits 0.|||Cả ba mục bị xoá trước khi kiểm tra tên. find trả mã 0.',
+              'All three entries are deleted before the name test. find exits 0|||Cả ba mục bị xoá trước khi kiểm tra tên. find trả mã 0',
               'Nothing is deleted; -delete only works with -type f|||Không gì bị xoá; -delete chỉ chạy khi có -type f',
             ],
             correctIndex: 2, points: 1,
@@ -2709,9 +2709,9 @@ ${slide('lx-02', 30, 'Bảng tra nhanh Chương 2 (2/2)')}
             question: 'On Ubuntu, current is a symlink to the directory releases/a. The name releases/a/b is unused. You run ln -sf releases/b current to switch versions. What happens?|||Trên Ubuntu, current là symlink tới thư mục releases/a. Tên releases/a/b chưa được dùng. Bạn chạy ln -sf releases/b current để chuyển phiên bản. Chuyện gì xảy ra?',
             options: [
               'current now points to releases/b, atomically|||current giờ trỏ tới releases/b, một cách nguyên tử',
-              'current stays put and ln creates releases/a/b as a symlink.|||current vẫn trỏ tới releases/a và ln tạo symlink releases/a/b.',
-              'ln reports “File exists” because current points to a directory.|||ln báo “File exists” vì current trỏ tới một thư mục.',
-              'ln replaces the contents of releases/a with those of releases/b.|||ln thay nội dung releases/a bằng nội dung releases/b.',
+              'current stays put and ln creates releases/a/b as a symlink|||current vẫn trỏ tới releases/a và ln tạo symlink releases/a/b',
+              'ln reports “File exists” because current points to a directory|||ln báo “File exists” vì current trỏ tới một thư mục',
+              'ln replaces the contents of releases/a with those of releases/b|||ln thay nội dung releases/a bằng nội dung releases/b',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: Without -n, ln follows current (a link to a directory) and treats it as the target directory, so it creates releases/a/b — measured: ls -l rel/a showed "b -> rel/b" while cur was unchanged, and ln exited 0. -f does not prevent this; -n does. For an atomic swap, use ln -sfn new current.new && mv -T current.new current.|||VI: Thiếu -n, ln đi theo current (một link trỏ vào thư mục) và coi nó là thư mục đích, nên nó tạo releases/a/b — đo thật: ls -l rel/a có "b -> rel/b" trong khi cur không đổi, và ln thoát với mã 0. -f không ngăn được chuyện này; -n thì có. Muốn tráo nguyên tử: ln -sfn mới current.new && mv -T current.new current.',

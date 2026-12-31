@@ -37,9 +37,9 @@ describe('CTW Code — rút sự kiện (hàm thuần)', () => {
   const now = new Date('2026-10-18T03:00:00Z');
   it('push KHÔNG nhắc mã thẻ vẫn là một sự kiện PUSH đủ commit + nhánh', () => {
     const x = extractGithubGit('push', {
-      ref: 'refs/heads/main', before: SHA(1), after: SHA(2), sender: { login: 'longbh' }, pusher: { name: 'longbh', email: 'l@x.vn' },
-      repository: { full_name: 'longbh2006/PRJ301_Project_NhaTro', pushed_at: 1760756400 }, compare: 'https://github.com/x/y/compare/a...b',
-      commits: [{ id: SHA(3), message: 'Fix layout', author: { name: 'Long', username: 'longbh' }, url: 'u1', modified: ['a.jsp'] }, { id: SHA(2), message: 'Update README\n\nbody', author: { name: 'Long' }, url: 'u2' }],
+      ref: 'refs/heads/main', before: SHA(1), after: SHA(2), sender: { login: 'hailong' }, pusher: { name: 'hailong', email: 'l@x.vn' },
+      repository: { full_name: 'hailong-demo/PRJ301_Project_NhaTro', pushed_at: 1760756400 }, compare: 'https://github.com/x/y/compare/a...b',
+      commits: [{ id: SHA(3), message: 'Fix layout', author: { name: 'Long', username: 'hailong' }, url: 'u1', modified: ['a.jsp'] }, { id: SHA(2), message: 'Update README\n\nbody', author: { name: 'Long' }, url: 'u2' }],
       head_commit: { id: SHA(2), message: 'Update README', author: { name: 'Long' } },
     }, 'NT', now);
     assert.equal(x.events.length, 1);
@@ -48,7 +48,7 @@ describe('CTW Code — rút sự kiện (hàm thuần)', () => {
     assert.equal(e.commitCount, 2);
     assert.deepEqual(e.issueNumbers, []);
     assert.equal(e.ref, 'main');
-    assert.equal(e.actorLogin, 'longbh');
+    assert.equal(e.actorLogin, 'hailong');
     assert.equal(e.dedupeKey, `push:main:${SHA(2)}`);
     assert.equal(e.occurredAt.toISOString(), new Date(1760756400 * 1000).toISOString());
     assert.equal(x.branches[0].op, 'PUSH');

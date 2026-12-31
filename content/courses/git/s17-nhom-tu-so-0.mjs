@@ -1,6 +1,6 @@
 /**
  * Git & GitHub — Khởi động nhanh (MỚI 10/2026, đặt NGAY SAU Mục 0): Làm việc nhóm trên GitHub từ số 0 (Windows + Mac).
- * Viết từ chuyện THẬT 16–17/10/2026: nhóm PRJ301 của Cường (mentor, Mac) — Long (trưởng nhóm, GitHub `longbh2006`),
+ * Viết từ chuyện thật 16–17/10/2026 của một nhóm PRJ301 (tên và tài khoản là hư cấu): mentor dùng Mac — Long (trưởng nhóm, GitHub `hailong-demo`),
  * Khoa, Anh Tú (cả ba dùng Windows) — lần đầu đưa đồ án lên GitHub và vấp đúng những lỗi được kể trong chương.
  * KĐ.0 slide · KĐ.1 cài Git · KĐ.2 danh tính · KĐ.3 đăng nhập · KĐ.4 tạo repo · KĐ.5 mời · KĐ.6 clone ·
  * KĐ.7 một lần vs mỗi ngày · KĐ.8 lấy code của bạn · KĐ.9 lỗi thật · KĐ.10 nối CT Work · KĐ.11 kiểm tra.
@@ -114,13 +114,13 @@ export default {
 <div class="ml-en">
 <span class="eyebrow">Quick start · Slides</span>
 <h2>From a blank laptop to the team's first pull request, in 35 slides</h2>
-<p class="lead">This chapter exists because of one real evening. On 16–17 October 2026 a PRJ301 team — Long (team leader, GitHub <code>longbh2006</code>), Khoa and Anh Tú on Windows, their mentor Cường on a Mac — put their project on GitHub for the first time and hit, one after another, every trap in these slides. None of the traps were hard. All of them were invisible until someone explained them.</p>
+<p class="lead">This chapter exists because of one real evening. On 16–17 October 2026 a PRJ301 team — Long (team leader, GitHub <code>hailong-demo</code>), Khoa and Anh Tú on Windows, their mentor Cường on a Mac — put their project on GitHub for the first time and hit, one after another, every trap in these slides. None of the traps were hard. All of them were invisible until someone explained them.</p>
 <p>Read the slides once before the team sits down together, then keep the two "real errors" slides (30–31) open while you work: when a command prints something red, look the first words up there. The slides are in Vietnamese; every command and every error message on them is exactly what Git prints. The last two slides are a cheat sheet and a 60-minute session the whole team does together.</p>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Khởi động nhanh · Slide</span>
 <h2>Từ máy trắng tới Pull Request đầu tiên của cả nhóm, trong 35 slide</h2>
-<p class="lead">Chương này ra đời từ một buổi tối có thật. Ngày 16–17/10/2026, một nhóm PRJ301 — Long (trưởng nhóm, GitHub <code>longbh2006</code>), Khoa và Anh Tú dùng Windows, mentor Cường dùng Mac — lần đầu đưa đồ án lên GitHub, và lần lượt vấp đúng từng cái bẫy trong bộ slide này. Không cái bẫy nào khó. Cái nào cũng vô hình cho tới khi có người giải thích.</p>
+<p class="lead">Chương này ra đời từ một buổi tối có thật. Ngày 16–17/10/2026, một nhóm PRJ301 — Long (trưởng nhóm, GitHub <code>hailong-demo</code>), Khoa và Anh Tú dùng Windows, mentor Cường dùng Mac — lần đầu đưa đồ án lên GitHub, và lần lượt vấp đúng từng cái bẫy trong bộ slide này. Không cái bẫy nào khó. Cái nào cũng vô hình cho tới khi có người giải thích.</p>
 <p>Đọc lướt bộ slide một lần trước khi cả nhóm ngồi lại với nhau, rồi để mở hai slide "bảng lỗi thật" (30–31) trong lúc làm: lệnh nào in ra chữ đỏ, tra mấy chữ đầu ở đó. Mọi lệnh và mọi thông báo lỗi trên slide là đúng nguyên văn Git in ra. Hai slide cuối là bảng tra nhanh và một buổi thực hành 60 phút cả nhóm làm cùng nhau.</p>
 </div>
 ${gallery(D, [
@@ -332,48 +332,48 @@ ${LT('git-0-3-cai-dat-cau-hinh', '↩️', 'Bài 0.3 — Cài đặt và cấu h
       slug: 'git-kd-2-danh-tinh',
       type: 'LESSON',
       isFreePreview: true,
-      description: 'Đặt tên và email đúng cách (email lấy từ GitHub Settings → Emails, địa chỉ noreply, lỗi GH007), hiểu vì sao "git config --global longbh2006" báo key does not contain a section, và năm cài đặt một lần cho mỗi máy Windows/Mac.',
+      description: 'Đặt tên và email đúng cách (email lấy từ GitHub Settings → Emails, địa chỉ noreply, lỗi GH007), hiểu vì sao "git config --global hailong-demo" báo key does not contain a section, và năm cài đặt một lần cho mỗi máy Windows/Mac.',
       content: `
 <div class="ml-en">
 <span class="eyebrow">Quick start · Lesson KĐ.2</span>
 <h2>Git writes a name and an email on every commit — make them the right ones</h2>
-<p class="lead">The first command Long typed after installing Git was <code>git config --global longbh2006</code>, and Git answered <code>error: key does not contain a section: longbh2006</code>. He had mixed up two different things: his GitHub <em>username</em>, which is how he logs in, and his commit <em>identity</em>, which is a display name plus an email written into every commit forever. This lesson separates them and sets up, once per machine, everything Git needs before the first commit.</p>
+<p class="lead">The first command Long typed after installing Git was <code>git config --global hailong-demo</code>, and Git answered <code>error: key does not contain a section: hailong-demo</code>. He had mixed up two different things: his GitHub <em>username</em>, which is how he logs in, and his commit <em>identity</em>, which is a display name plus an email written into every commit forever. This lesson separates them and sets up, once per machine, everything Git needs before the first commit.</p>
 
 <h3>Identity is not login</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">user.name</span><span class="v">A display name printed on each commit, e.g. <code>Bui Hoang Long</code>. Any text; GitHub does not check it.</span></div>
+  <div class="kv"><span class="k">user.name</span><span class="v">A display name printed on each commit, e.g. <code>Le Hai Long</code>. Any text; GitHub does not check it.</span></div>
   <div class="kv"><span class="k">user.email</span><span class="v">The email printed on each commit. GitHub uses <em>this</em> to link the commit to your account (avatar, contribution graph, CT Work's Contributions).</span></div>
-  <div class="kv"><span class="k">GitHub username + login</span><span class="v"><code>longbh2006</code> plus a browser sign-in. Used only when you push or pull — that is KĐ.3, not <code>git config</code>.</span></div>
+  <div class="kv"><span class="k">GitHub username + login</span><span class="v"><code>hailong-demo</code> plus a browser sign-in. Used only when you push or pull — that is KĐ.3, not <code>git config</code>.</span></div>
 </div>
 
 <h3>Why "key does not contain a section"</h3>
 ${slide(D, 8, 'The error key does not contain a section')}
-<p>To set something, <code>git config</code> needs a <em>key</em> and a <em>value</em>; with a key alone it only reads the value back. A key has two parts joined by a dot: <code>section.name</code>, such as <code>user.name</code> or <code>core.autocrlf</code>. Long gave only one word, so Git read <code>longbh2006</code> as a key and could not find the dot. The variant with a space instead of a dot fails the same way:</p>
-<pre><code class="language-bash">git config --global longbh2006
-git config --global user name <span class="tok-string">"Bui Hoang Long"</span></code></pre>
-<div class="out">error: key does not contain a section: longbh2006
+<p>To set something, <code>git config</code> needs a <em>key</em> and a <em>value</em>; with a key alone it only reads the value back. A key has two parts joined by a dot: <code>section.name</code>, such as <code>user.name</code> or <code>core.autocrlf</code>. Long gave only one word, so Git read <code>hailong-demo</code> as a key and could not find the dot. The variant with a space instead of a dot fails the same way:</p>
+<pre><code class="language-bash">git config --global hailong-demo
+git config --global user name <span class="tok-string">"Le Hai Long"</span></code></pre>
+<div class="out">error: key does not contain a section: hailong-demo
 error: key does not contain a section: user</div>
 <p>The correct form — identical in Git Bash and Mac Terminal — has the dot, and quotes because the name contains spaces:</p>
-<pre><code class="language-bash">git config --global user.name <span class="tok-string">"Bui Hoang Long"</span>
+<pre><code class="language-bash">git config --global user.name <span class="tok-string">"Le Hai Long"</span>
 git config --global user.name          <span class="tok-comment"># no value = read it back</span></code></pre>
-<div class="out">Bui Hoang Long</div>
+<div class="out">Le Hai Long</div>
 
 <h3>Where the email comes from: GitHub → Settings → Emails</h3>
 ${slide(D, 7, 'Take your commit email from GitHub Settings → Emails')}
 <p>Do not invent an email and do not use your school one by habit. Open GitHub, click your avatar → <strong>Settings</strong> → <strong>Emails</strong>. You will see:</p>
 <ol>
 <li>Your primary email (the Gmail you signed up with).</li>
-<li>A checkbox <strong>Keep my email addresses private</strong>. When ticked, GitHub shows you a private address of the form <code>ID+USERNAME@users.noreply.github.com</code> — for an account created after July 2017 the ID is a number, e.g. <code>12345678+longbh2006@users.noreply.github.com</code>.</li>
+<li>A checkbox <strong>Keep my email addresses private</strong>. When ticked, GitHub shows you a private address of the form <code>ID+USERNAME@users.noreply.github.com</code> — for an account created after July 2017 the ID is a number, e.g. <code>12345678+hailong-demo@users.noreply.github.com</code>.</li>
 <li>A checkbox <strong>Block command line pushes that expose my email</strong>.</li>
 </ol>
 <p>Copy the noreply address <em>exactly</em> from that page and use it in Git. It still links every commit to your account, but your Gmail never appears in the project history that the lecturer, teammates and anyone with access will read.</p>
-<pre><code class="language-bash">git config --global user.email <span class="tok-string">"12345678+longbh2006@users.noreply.github.com"</span></code></pre>
+<pre><code class="language-bash">git config --global user.email <span class="tok-string">"12345678+hailong-demo@users.noreply.github.com"</span></code></pre>
 <div class="callout warn"><strong>GH007.</strong> If "Block command line pushes" is on and a commit still carries your private Gmail, GitHub refuses the whole push:
 <div class="out">remote: error: GH007: Your push would publish a private email address.
 remote: You can make your email public or disable this protection by visiting:
 remote: https://github.com/settings/emails
  ! [remote rejected] main -&gt; main (push declined due to email privacy restrictions)
-error: failed to push some refs to 'https://github.com/longbh2006/prj301-nhom.git'</div>
+error: failed to push some refs to 'https://github.com/hailong-demo/prj301-nhom.git'</div>
 Fixing the config is not enough — the commit already has the old email in it. For your last commit, set the noreply email and rewrite just that commit with <code>--reset-author</code> (KĐ.9 shows it on real output).</div>
 
 <h3>The settings to make once per machine</h3>
@@ -381,7 +381,7 @@ ${slide(D, 9, 'Configure once per machine, Windows and Mac')}
 <p>These go into your <em>global</em> config file (<code>C:\\Users\\&lt;you&gt;\\.gitconfig</code> on Windows, <code>~/.gitconfig</code> on Mac), so they apply to every project on that laptop. You run them once; on a new laptop, once again.</p>
 <pre><code class="language-bash"><span class="tok-comment"># Both systems</span>
 git config --global user.name  <span class="tok-string">"Nguyen Dang Khoa"</span>
-git config --global user.email <span class="tok-string">"23456789+khoa-nd@users.noreply.github.com"</span>
+git config --global user.email <span class="tok-string">"23456789+khoa-demo@users.noreply.github.com"</span>
 git config --global init.defaultBranch main
 git config --global pull.rebase false
 
@@ -416,7 +416,7 @@ file:/Users/cuong/.gitconfig	pull.rebase=false</div>
 file:C:/Program Files/Git/etc/gitconfig	credential.helper=manager
 file:C:/Program Files/Git/etc/gitconfig	pull.rebase=false
 file:C:/Users/Lenovo/.gitconfig	user.name=Nguyen Dang Khoa
-file:C:/Users/Lenovo/.gitconfig	user.email=23456789+khoa-nd@users.noreply.github.com</div>
+file:C:/Users/Lenovo/.gitconfig	user.email=23456789+khoa-demo@users.noreply.github.com</div>
 <p>Those system lines are why a Windows teammate may already have <code>core.autocrlf=true</code> without ever typing it. Setting it again globally does no harm.</p>
 
 <h3>Checking a real commit</h3>
@@ -461,43 +461,43 @@ ${LT('git-14-4-windows-crlf', '↔️', 'Lesson 14.4 — Working with Windows te
 <div class="ml-vi">
 <span class="eyebrow">Khởi động nhanh · Bài KĐ.2</span>
 <h2>Git ghi một cái tên và một email lên mọi commit — hãy để đó là cái đúng</h2>
-<p class="lead">Lệnh đầu tiên Long gõ sau khi cài Git là <code>git config --global longbh2006</code>, và Git trả lời <code>error: key does not contain a section: longbh2006</code>. Long đã trộn hai thứ khác nhau: <em>username</em> GitHub, thứ dùng để đăng nhập, và <em>danh tính</em> commit (commit identity), tức một tên hiển thị cộng một email được ghi vĩnh viễn vào mỗi commit. Bài này tách hai thứ đó ra, và cài một lần cho mỗi máy mọi thứ Git cần trước commit đầu tiên.</p>
+<p class="lead">Lệnh đầu tiên Long gõ sau khi cài Git là <code>git config --global hailong-demo</code>, và Git trả lời <code>error: key does not contain a section: hailong-demo</code>. Long đã trộn hai thứ khác nhau: <em>username</em> GitHub, thứ dùng để đăng nhập, và <em>danh tính</em> commit (commit identity), tức một tên hiển thị cộng một email được ghi vĩnh viễn vào mỗi commit. Bài này tách hai thứ đó ra, và cài một lần cho mỗi máy mọi thứ Git cần trước commit đầu tiên.</p>
 
 <h3>Danh tính không phải là đăng nhập</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">user.name</span><span class="v">Tên hiển thị in trên mỗi commit, ví dụ <code>Bui Hoang Long</code>. Chữ gì cũng được; GitHub không kiểm.</span></div>
+  <div class="kv"><span class="k">user.name</span><span class="v">Tên hiển thị in trên mỗi commit, ví dụ <code>Le Hai Long</code>. Chữ gì cũng được; GitHub không kiểm.</span></div>
   <div class="kv"><span class="k">user.email</span><span class="v">Email in trên mỗi commit. GitHub dùng CHÍNH nó để nối commit với tài khoản của bạn (ảnh đại diện, biểu đồ đóng góp, mục Đóng góp của CT Work).</span></div>
-  <div class="kv"><span class="k">Username GitHub + đăng nhập</span><span class="v"><code>longbh2006</code> cộng một lần đăng nhập bằng trình duyệt. Chỉ dùng khi push hay pull — đó là KĐ.3, không phải <code>git config</code>.</span></div>
+  <div class="kv"><span class="k">Username GitHub + đăng nhập</span><span class="v"><code>hailong-demo</code> cộng một lần đăng nhập bằng trình duyệt. Chỉ dùng khi push hay pull — đó là KĐ.3, không phải <code>git config</code>.</span></div>
 </div>
 
 <h3>Vì sao "key does not contain a section"</h3>
 ${slide(D, 8, 'Lỗi key does not contain a section')}
-<p>Muốn đặt cấu hình, <code>git config</code> cần một <em>khoá</em> (key) và một <em>giá trị</em> (value); chỉ đưa khoá thì nó đọc lại giá trị đang có. Khoá gồm hai phần nối bằng dấu chấm: <code>mục.tên</code> (section.name), như <code>user.name</code> hay <code>core.autocrlf</code>. Long chỉ đưa một chữ, nên Git đọc <code>longbh2006</code> là khoá và không tìm thấy dấu chấm. Biến thể dùng dấu cách thay dấu chấm cũng hỏng y như vậy:</p>
-<pre><code class="language-bash">git config --global longbh2006
-git config --global user name <span class="tok-string">"Bui Hoang Long"</span></code></pre>
-<div class="out">error: key does not contain a section: longbh2006
+<p>Muốn đặt cấu hình, <code>git config</code> cần một <em>khoá</em> (key) và một <em>giá trị</em> (value); chỉ đưa khoá thì nó đọc lại giá trị đang có. Khoá gồm hai phần nối bằng dấu chấm: <code>mục.tên</code> (section.name), như <code>user.name</code> hay <code>core.autocrlf</code>. Long chỉ đưa một chữ, nên Git đọc <code>hailong-demo</code> là khoá và không tìm thấy dấu chấm. Biến thể dùng dấu cách thay dấu chấm cũng hỏng y như vậy:</p>
+<pre><code class="language-bash">git config --global hailong-demo
+git config --global user name <span class="tok-string">"Le Hai Long"</span></code></pre>
+<div class="out">error: key does not contain a section: hailong-demo
 error: key does not contain a section: user</div>
 <p>Dạng đúng — giống hệt nhau trong Git Bash và Terminal của Mac — có dấu chấm, và có ngoặc kép vì tên chứa dấu cách:</p>
-<pre><code class="language-bash">git config --global user.name <span class="tok-string">"Bui Hoang Long"</span>
+<pre><code class="language-bash">git config --global user.name <span class="tok-string">"Le Hai Long"</span>
 git config --global user.name          <span class="tok-comment"># không có giá trị = đọc lại</span></code></pre>
-<div class="out">Bui Hoang Long</div>
+<div class="out">Le Hai Long</div>
 
 <h3>Email lấy từ đâu: GitHub → Settings → Emails</h3>
 ${slide(D, 7, 'Email commit lấy từ GitHub Settings → Emails')}
 <p>Đừng tự nghĩ ra email và đừng theo thói quen dùng email trường. Mở GitHub, bấm ảnh đại diện → <strong>Settings</strong> → <strong>Emails</strong>. Bạn sẽ thấy:</p>
 <ol>
 <li>Email chính (primary) — cái Gmail bạn dùng để đăng ký.</li>
-<li>Ô <strong>Keep my email addresses private</strong> (giữ kín email). Tích vào, GitHub cho bạn một địa chỉ riêng dạng <code>ID+USERNAME@users.noreply.github.com</code> — với tài khoản tạo sau tháng 7/2017, ID là một con số, ví dụ <code>12345678+longbh2006@users.noreply.github.com</code>.</li>
+<li>Ô <strong>Keep my email addresses private</strong> (giữ kín email). Tích vào, GitHub cho bạn một địa chỉ riêng dạng <code>ID+USERNAME@users.noreply.github.com</code> — với tài khoản tạo sau tháng 7/2017, ID là một con số, ví dụ <code>12345678+hailong-demo@users.noreply.github.com</code>.</li>
 <li>Ô <strong>Block command line pushes that expose my email</strong> (chặn push làm lộ email).</li>
 </ol>
 <p>Chép <em>đúng nguyên văn</em> địa chỉ noreply từ trang đó và dùng nó trong Git. Nó vẫn nối mọi commit với tài khoản của bạn, nhưng Gmail của bạn không bao giờ xuất hiện trong lịch sử dự án — thứ mà giảng viên, bạn cùng nhóm và bất kỳ ai có quyền đều đọc được.</p>
-<pre><code class="language-bash">git config --global user.email <span class="tok-string">"12345678+longbh2006@users.noreply.github.com"</span></code></pre>
+<pre><code class="language-bash">git config --global user.email <span class="tok-string">"12345678+hailong-demo@users.noreply.github.com"</span></code></pre>
 <div class="callout warn"><strong>GH007.</strong> Nếu ô "Block command line pushes" đang bật mà một commit vẫn mang Gmail riêng của bạn, GitHub từ chối cả lần push:
 <div class="out">remote: error: GH007: Your push would publish a private email address.
 remote: You can make your email public or disable this protection by visiting:
 remote: https://github.com/settings/emails
  ! [remote rejected] main -&gt; main (push declined due to email privacy restrictions)
-error: failed to push some refs to 'https://github.com/longbh2006/prj301-nhom.git'</div>
+error: failed to push some refs to 'https://github.com/hailong-demo/prj301-nhom.git'</div>
 Sửa cấu hình thôi là chưa đủ — commit đã mang email cũ bên trong. Với commit cuối cùng, đặt email noreply rồi viết lại đúng commit đó bằng <code>--reset-author</code> (KĐ.9 chạy lại trên output thật).</div>
 
 <h3>Những cài đặt làm một lần cho mỗi máy</h3>
@@ -505,7 +505,7 @@ ${slide(D, 9, 'Cấu hình một lần cho mỗi máy — Windows và Mac')}
 <p>Các lệnh này ghi vào file cấu hình <em>toàn cục</em> (global — <code>C:\\Users\\&lt;tên-bạn&gt;\\.gitconfig</code> trên Windows, <code>~/.gitconfig</code> trên Mac), nên áp dụng cho mọi dự án trên laptop đó. Chạy một lần; đổi laptop thì chạy lại một lần nữa.</p>
 <pre><code class="language-bash"><span class="tok-comment"># Cả hai hệ điều hành</span>
 git config --global user.name  <span class="tok-string">"Nguyen Dang Khoa"</span>
-git config --global user.email <span class="tok-string">"23456789+khoa-nd@users.noreply.github.com"</span>
+git config --global user.email <span class="tok-string">"23456789+khoa-demo@users.noreply.github.com"</span>
 git config --global init.defaultBranch main
 git config --global pull.rebase false
 
@@ -540,7 +540,7 @@ file:/Users/cuong/.gitconfig	pull.rebase=false</div>
 file:C:/Program Files/Git/etc/gitconfig	credential.helper=manager
 file:C:/Program Files/Git/etc/gitconfig	pull.rebase=false
 file:C:/Users/Lenovo/.gitconfig	user.name=Nguyen Dang Khoa
-file:C:/Users/Lenovo/.gitconfig	user.email=23456789+khoa-nd@users.noreply.github.com</div>
+file:C:/Users/Lenovo/.gitconfig	user.email=23456789+khoa-demo@users.noreply.github.com</div>
 <p>Mấy dòng hệ thống đó giải thích vì sao bạn Windows có thể đã có <code>core.autocrlf=true</code> dù chưa từng gõ. Đặt lại ở mức global cũng không sao.</p>
 
 <h3>Kiểm trên một commit thật</h3>
@@ -601,7 +601,7 @@ ${LT('git-14-4-windows-crlf', '↔️', 'Bài 14.4 — Làm nhóm với bạn d�
 ${slide(D, 10, 'Signing in to GitHub over HTTPS: passwords no longer work')}
 <p>Since 13 August 2021 GitHub refuses account passwords for Git operations. If Git ever prints <code>Username for 'https://github.com':</code> and you type your password, the answer is:</p>
 <div class="out">remote: Invalid username or token. Password authentication is not supported for Git operations.
-fatal: Authentication failed for 'https://github.com/longbh2006/prj301-nhom.git/'</div>
+fatal: Authentication failed for 'https://github.com/hailong-demo/prj301-nhom.git/'</div>
 <p>Instead, a small helper program signs you in <strong>through the browser</strong>, receives a token from GitHub, and stores it in the operating system's safe: <strong>Windows Credential Manager</strong> or the <strong>macOS Keychain</strong>. Git asks the helper every time it talks to github.com. You sign in once per machine; after that, push and pull just work.</p>
 
 <h3>Windows: Git Credential Manager does it on your first push</h3>
@@ -655,8 +655,8 @@ Press Enter to open https://github.com/login/device in your browser...
 <h3>403: the machine remembers someone else</h3>
 ${slide(D, 13, 'Push gives 403: delete the github.com entry in Credential Manager / Keychain')}
 <p>Khoa's push failed like this (the message names the account Git actually used):</p>
-<div class="out">remote: Permission to longbh2006/prj301-nhom.git denied to khoa-cu.
-fatal: unable to access 'https://github.com/longbh2006/prj301-nhom.git/': The requested URL returned error: 403</div>
+<div class="out">remote: Permission to hailong-demo/prj301-nhom.git denied to khoa-cu.
+fatal: unable to access 'https://github.com/hailong-demo/prj301-nhom.git/': The requested URL returned error: 403</div>
 <p><code>khoa-cu</code> was an account he made for another subject; GCM had saved it a year earlier and kept using it silently. With a private repository the same mix-up can instead look like <code>remote: Repository not found.</code> — GitHub hides private repositories from accounts without access. Fix: make the machine forget the old login, then push again and sign in with the right one.</p>
 <table>
 <thead><tr><th></th><th>Windows</th><th>Mac</th></tr></thead>
@@ -701,7 +701,7 @@ ${LX('https://github.com/git-ecosystem/git-credential-manager', '🗝️', 'Git 
 ${slide(D, 10, 'Đăng nhập GitHub qua HTTPS — mật khẩu không còn dùng được')}
 <p>Từ ngày 13/08/2021, GitHub từ chối mật khẩu tài khoản cho các thao tác Git. Nếu Git có lúc in <code>Username for 'https://github.com':</code> và bạn gõ mật khẩu, câu trả lời sẽ là:</p>
 <div class="out">remote: Invalid username or token. Password authentication is not supported for Git operations.
-fatal: Authentication failed for 'https://github.com/longbh2006/prj301-nhom.git/'</div>
+fatal: Authentication failed for 'https://github.com/hailong-demo/prj301-nhom.git/'</div>
 <p>Thay vào đó, một chương trình trợ giúp nhỏ đăng nhập cho bạn <strong>qua trình duyệt</strong>, nhận một token (mã truy cập) từ GitHub, rồi cất nó vào két an toàn của hệ điều hành: <strong>Windows Credential Manager</strong> hoặc <strong>macOS Keychain</strong>. Mỗi lần nói chuyện với github.com, Git hỏi chương trình đó. Bạn đăng nhập một lần cho mỗi máy; từ đó push và pull cứ thế chạy.</p>
 
 <h3>Windows: Git Credential Manager tự lo ở lần push đầu</h3>
@@ -755,8 +755,8 @@ Press Enter to open https://github.com/login/device in your browser...
 <h3>403: máy đang nhớ một người khác</h3>
 ${slide(D, 13, 'Push bị 403 — xoá mục github.com trong Credential Manager / Keychain')}
 <p>Lần push của Khoa hỏng thế này (thông báo nêu đúng tài khoản Git đã thật sự dùng):</p>
-<div class="out">remote: Permission to longbh2006/prj301-nhom.git denied to khoa-cu.
-fatal: unable to access 'https://github.com/longbh2006/prj301-nhom.git/': The requested URL returned error: 403</div>
+<div class="out">remote: Permission to hailong-demo/prj301-nhom.git denied to khoa-cu.
+fatal: unable to access 'https://github.com/hailong-demo/prj301-nhom.git/': The requested URL returned error: 403</div>
 <p><code>khoa-cu</code> là tài khoản Khoa tạo cho một môn khác; GCM đã lưu nó từ năm trước và cứ thế âm thầm dùng. Với repo private, cùng sự nhầm lẫn đó có thể hiện ra thành <code>remote: Repository not found.</code> — GitHub giấu repo private khỏi tài khoản không có quyền. Cách sửa: bắt máy quên lần đăng nhập cũ, rồi push lại và đăng nhập đúng tài khoản.</p>
 <table>
 <thead><tr><th></th><th>Windows</th><th>Mac</th></tr></thead>
@@ -820,7 +820,7 @@ git init
 <span class="tok-comment"># write .gitignore (below), then:</span>
 git add .
 git commit -m <span class="tok-string">"NT-1 khởi tạo dự án PRJ301 (Maven + NetBeans)"</span>
-git remote add origin https://github.com/longbh2006/prj301-nhom.git
+git remote add origin https://github.com/hailong-demo/prj301-nhom.git
 git branch -M main
 git push -u origin main</code></pre>
 <p>The last three lines are literally what GitHub's Quick setup page shows for an empty repository. With gh installed and logged in (KĐ.3), one command replaces "create on the web + remote add + push": <code>gh repo create prj301-nhom --private --source . --push</code> (from <code>gh repo create --help</code>: <code>--source</code> = an existing local repository, <code>--push</code> = push its commits).</p>
@@ -829,15 +829,15 @@ git push -u origin main</code></pre>
 ${slide(D, 15, 'Tick README, then git init locally = two histories with no common root')}
 <p>If you tick README on the web <em>and</em> run <code>git init</code> + commit on your laptop, you now have two histories with no common ancestor. The push is refused, and a plain pull refuses too (real output, git 2.51.1):</p>
 <pre><code class="language-bash">git push -u origin main</code></pre>
-<div class="out">To https://github.com/longbh2006/prj301-readme.git
+<div class="out">To https://github.com/hailong-demo/prj301-readme.git
  ! [rejected]        main -&gt; main (fetch first)
-error: failed to push some refs to 'https://github.com/longbh2006/prj301-readme.git'
+error: failed to push some refs to 'https://github.com/hailong-demo/prj301-readme.git'
 hint: Updates were rejected because the remote contains work that you do not
 hint: have locally. This is usually caused by another repository pushing to
 hint: the same ref. If you want to integrate the remote changes, use
 hint: 'git pull' before pushing again.</div>
 <pre><code class="language-bash">git pull --no-rebase origin main</code></pre>
-<div class="out">From https://github.com/longbh2006/prj301-readme
+<div class="out">From https://github.com/hailong-demo/prj301-readme
  * branch            main       -&gt; FETCH_HEAD
 fatal: refusing to merge unrelated histories</div>
 <p>Since nothing important is on GitHub yet, join the two once, explicitly, and push:</p>
@@ -847,7 +847,7 @@ git push -u origin main</code></pre>
  README.md | 1 +
  1 file changed, 1 insertion(+)
  create mode 100644 README.md
-To https://github.com/longbh2006/prj301-readme.git
+To https://github.com/hailong-demo/prj301-readme.git
    5a22ac7..ed7d6ab  main -&gt; main
 branch 'main' set up to track 'origin/main'.</div>
 <p>(Without <code>pull.rebase false</code> from KĐ.2 the pull would first stop with <code>fatal: Need to specify how to reconcile divergent branches.</code> — that is why <code>--no-rebase</code> is written out here.) Use <code>--allow-unrelated-histories</code> only for this first-day situation; seeing it later means something else is wrong.</p>
@@ -918,7 +918,7 @@ git add . &amp;&amp; git commit -m <span class="tok-string">"NT-1 giữ thư m�
 <p><code>touch</code> works in Git Bash and Terminal; in File Explorer you can also create a new text file and rename it.</p>
 
 <h3>Connect and push — and what master vs main means</h3>
-<pre><code class="language-bash">git remote add origin https://github.com/longbh2006/prj301-nhom.git
+<pre><code class="language-bash">git remote add origin https://github.com/hailong-demo/prj301-nhom.git
 git branch -M main
 git push -u origin main</code></pre>
 <div class="out">Enumerating objects: 26, done.
@@ -927,7 +927,7 @@ Delta compression using up to 10 threads
 Compressing objects: 100% (13/13), done.
 Writing objects: 100% (26/26), 1.92 KiB | 1.92 MiB/s, done.
 Total 26 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
-To https://github.com/longbh2006/prj301-nhom.git
+To https://github.com/hailong-demo/prj301-nhom.git
  * [new branch]      main -&gt; main
 branch 'main' set up to track 'origin/main'.</div>
 <p><code>git branch -M main</code> renames whatever branch you are on to <code>main</code>. It is there because a laptop without <code>init.defaultBranch main</code> (KĐ.2) starts repositories on <code>master</code>, while GitHub calls the default branch <code>main</code>. Long's version of this — <code>git switch main</code> answering <code>fatal: invalid reference: main</code>, then <code>git branch -m master main</code> answering <code>fatal: no branch named 'master'</code> once it had already been renamed — is replayed on real output in KĐ.9. The habit that prevents both: type <code>git branch</code> first and read the <code>*</code>.</p>
@@ -975,7 +975,7 @@ git init
 <span class="tok-comment"># viết .gitignore (bên dưới), rồi:</span>
 git add .
 git commit -m <span class="tok-string">"NT-1 khởi tạo dự án PRJ301 (Maven + NetBeans)"</span>
-git remote add origin https://github.com/longbh2006/prj301-nhom.git
+git remote add origin https://github.com/hailong-demo/prj301-nhom.git
 git branch -M main
 git push -u origin main</code></pre>
 <p>Ba dòng cuối chính là thứ trang Quick setup của GitHub hiện cho một repo rỗng. Đã cài gh và đăng nhập (KĐ.3) thì một lệnh thay cho "tạo trên web + remote add + push": <code>gh repo create prj301-nhom --private --source . --push</code> (theo <code>gh repo create --help</code>: <code>--source</code> = một kho cục bộ có sẵn, <code>--push</code> = đẩy các commit của nó lên).</p>
@@ -984,15 +984,15 @@ git push -u origin main</code></pre>
 ${slide(D, 15, 'Tích README rồi lại git init ở máy = hai lịch sử không chung gốc')}
 <p>Nếu bạn tích README trên web <em>và</em> chạy <code>git init</code> + commit trên laptop, bạn đang có hai lịch sử không có commit tổ tiên chung. Push bị từ chối, và pull trần cũng từ chối (output thật, git 2.51.1):</p>
 <pre><code class="language-bash">git push -u origin main</code></pre>
-<div class="out">To https://github.com/longbh2006/prj301-readme.git
+<div class="out">To https://github.com/hailong-demo/prj301-readme.git
  ! [rejected]        main -&gt; main (fetch first)
-error: failed to push some refs to 'https://github.com/longbh2006/prj301-readme.git'
+error: failed to push some refs to 'https://github.com/hailong-demo/prj301-readme.git'
 hint: Updates were rejected because the remote contains work that you do not
 hint: have locally. This is usually caused by another repository pushing to
 hint: the same ref. If you want to integrate the remote changes, use
 hint: 'git pull' before pushing again.</div>
 <pre><code class="language-bash">git pull --no-rebase origin main</code></pre>
-<div class="out">From https://github.com/longbh2006/prj301-readme
+<div class="out">From https://github.com/hailong-demo/prj301-readme
  * branch            main       -&gt; FETCH_HEAD
 fatal: refusing to merge unrelated histories</div>
 <p>Vì trên GitHub chưa có gì quan trọng, nối hai lịch sử một lần, nói rõ ý định, rồi push:</p>
@@ -1002,7 +1002,7 @@ git push -u origin main</code></pre>
  README.md | 1 +
  1 file changed, 1 insertion(+)
  create mode 100644 README.md
-To https://github.com/longbh2006/prj301-readme.git
+To https://github.com/hailong-demo/prj301-readme.git
    5a22ac7..ed7d6ab  main -&gt; main
 branch 'main' set up to track 'origin/main'.</div>
 <p>(Thiếu <code>pull.rebase false</code> ở KĐ.2 thì lệnh pull sẽ dừng trước ở <code>fatal: Need to specify how to reconcile divergent branches.</code> — vì thế ở đây ghi rõ <code>--no-rebase</code>.) Chỉ dùng <code>--allow-unrelated-histories</code> cho đúng tình huống ngày đầu này; gặp nó về sau nghĩa là có chuyện khác sai.</p>
@@ -1073,7 +1073,7 @@ git add . &amp;&amp; git commit -m <span class="tok-string">"NT-1 giữ thư m�
 <p><code>touch</code> chạy được trong Git Bash và Terminal; trong File Explorer bạn cũng có thể tạo file văn bản mới rồi đổi tên.</p>
 
 <h3>Nối và push — và master với main nghĩa là gì</h3>
-<pre><code class="language-bash">git remote add origin https://github.com/longbh2006/prj301-nhom.git
+<pre><code class="language-bash">git remote add origin https://github.com/hailong-demo/prj301-nhom.git
 git branch -M main
 git push -u origin main</code></pre>
 <div class="out">Enumerating objects: 26, done.
@@ -1082,7 +1082,7 @@ Delta compression using up to 10 threads
 Compressing objects: 100% (13/13), done.
 Writing objects: 100% (26/26), 1.92 KiB | 1.92 MiB/s, done.
 Total 26 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
-To https://github.com/longbh2006/prj301-nhom.git
+To https://github.com/hailong-demo/prj301-nhom.git
  * [new branch]      main -&gt; main
 branch 'main' set up to track 'origin/main'.</div>
 <p><code>git branch -M main</code> đổi tên nhánh bạn đang đứng thành <code>main</code>. Nó có mặt vì máy chưa đặt <code>init.defaultBranch main</code> (KĐ.2) sẽ tạo kho mới ở nhánh <code>master</code>, trong khi GitHub gọi nhánh mặc định là <code>main</code>. Phiên bản của Long — <code>git switch main</code> trả lời <code>fatal: invalid reference: main</code>, rồi <code>git branch -m master main</code> trả lời <code>fatal: no branch named 'master'</code> khi nhánh đã được đổi tên rồi — được chạy lại trên output thật ở KĐ.9. Thói quen phòng cả hai: gõ <code>git branch</code> trước, đọc dấu <code>*</code>.</p>
@@ -1128,12 +1128,12 @@ ${LT('git-16-1-khoi-tao-repo-nhom', '🏗️', 'Bài 16.1 — Ngày 0 của mộ
 <p class="lead">After KĐ.4 the repository exists, but only Long can see it. Tú opened the link from the group chat and got GitHub's 404 page: "This is not the web page you are looking for." Nothing was broken. A private repository pretends not to exist for everyone who is not a collaborator, and an invitation does nothing until it is accepted. This lesson is the two-person handshake that fixes it: the leader invites, each member accepts, and everyone proves they have access before cloning.</p>
 
 <h3>Before inviting: collect GitHub usernames</h3>
-<p>Ask each member for their GitHub <strong>username</strong> — the name in their profile URL, <code>github.com/khoa-nd</code> — not their Gmail, not their student ID. Also check each one is logged into the right account (KĐ.3); inviting <code>khoa-cu</code> when Khoa now uses <code>khoa-nd</code> is how the 403 story started. Do not forget the mentor or lecturer if they should see the code: Cường was invited as <code>cuonghoang1103</code>.</p>
+<p>Ask each member for their GitHub <strong>username</strong> — the name in their profile URL, <code>github.com/khoa-demo</code> — not their Gmail, not their student ID. Also check each one is logged into the right account (KĐ.3); inviting <code>khoa-cu</code> when Khoa now uses <code>khoa-demo</code> is how the 403 story started. Do not forget the mentor or lecturer if they should see the code: Cường was invited as <code>cuonghoang1103</code>.</p>
 
 <h3>The leader: Settings → Collaborators → Add people</h3>
 ${slide(D, 19, 'Inviting members: five steps, two people')}
 <ol>
-<li>Open the repository page (<code>github.com/longbh2006/prj301-nhom</code>) and click <strong>Settings</strong> — the last tab under the repository name. If it is not there, open the <strong>…</strong> menu; if it is not in that menu either, you are not the owner.</li>
+<li>Open the repository page (<code>github.com/hailong-demo/prj301-nhom</code>) and click <strong>Settings</strong> — the last tab under the repository name. If it is not there, open the <strong>…</strong> menu; if it is not in that menu either, you are not the owner.</li>
 <li>In the left sidebar, section <strong>Access</strong>, click <strong>Collaborators</strong>. GitHub may ask for your password or a 2FA code again (sudo mode) — that is normal.</li>
 <li>Click <strong>Add people</strong>, type the username, click the right person in the list, then the green button <strong>Add <em>name</em> to <em>repository</em></strong>.</li>
 <li>The person appears in the list with the label <strong>Pending invite</strong>. Repeat for each member.</li>
@@ -1145,18 +1145,18 @@ ${slide(D, 19, 'Inviting members: five steps, two people')}
 <ul>
 <li>The <strong>email</strong> GitHub sends to their primary address, with a <strong>View invitation</strong> button.</li>
 <li><code>github.com/notifications</code> — the bell icon on GitHub.</li>
-<li>Directly: <code>github.com/longbh2006/prj301-nhom/invitations</code> while logged in as the invited account.</li>
+<li>Directly: <code>github.com/hailong-demo/prj301-nhom/invitations</code> while logged in as the invited account.</li>
 </ul>
 <p>Click <strong>Accept invitation</strong>. Invitations that nobody answers expire after <strong>7 days</strong> (GitHub changelog, February 2020); the leader then simply invites again. Accepting on the wrong account — a phone still logged in as <code>khoa-cu</code> — gives access to the wrong account, so look at the avatar before clicking.</p>
 
 <h3>Proving you have access — before you clone</h3>
 <p>The quickest check is the browser: the repository link opens instead of 404. From the terminal, <code>git ls-remote</code> asks GitHub for the list of branches without downloading anything (Khoa's machine, real output; identical in Git Bash and Terminal):</p>
-<pre><code class="language-bash">git ls-remote https://github.com/longbh2006/prj301-nhom.git</code></pre>
+<pre><code class="language-bash">git ls-remote https://github.com/hailong-demo/prj301-nhom.git</code></pre>
 <div class="out">f24c3322c7e089ed994a0f9cf355580e9aa99555	HEAD
 f24c3322c7e089ed994a0f9cf355580e9aa99555	refs/heads/main</div>
 <p>That full hash is the same <code>f24c332</code> Long pushed in KĐ.4. Without access, GitHub gives the same answer it gives for a repository that does not exist:</p>
 <div class="out">remote: Repository not found.
-fatal: repository 'https://github.com/longbh2006/prj301-nhom.git/' not found</div>
+fatal: repository 'https://github.com/hailong-demo/prj301-nhom.git/' not found</div>
 <table>
 <thead><tr><th>You see</th><th>Most likely</th><th>Check</th></tr></thead>
 <tbody>
@@ -1201,12 +1201,12 @@ ${LT('git-15-3-student-pack-codespaces', '🎓', 'Lesson 15.3 — Student Develo
 <p class="lead">Sau KĐ.4 repo đã tồn tại, nhưng chỉ Long thấy nó. Tú mở link trong nhóm chat và nhận trang 404 của GitHub: "This is not the web page you are looking for." Không có gì hỏng cả. Repo private giả vờ không tồn tại với mọi người không phải collaborator (cộng tác viên), và lời mời chẳng có tác dụng gì cho tới khi được chấp nhận. Bài này là cái bắt tay hai người để sửa chuyện đó: trưởng nhóm mời, từng thành viên chấp nhận, và ai cũng chứng minh mình có quyền trước khi clone.</p>
 
 <h3>Trước khi mời: gom username GitHub</h3>
-<p>Hỏi từng bạn <strong>username</strong> GitHub — cái tên nằm trong đường dẫn hồ sơ, <code>github.com/khoa-nd</code> — không phải Gmail, không phải mã số sinh viên. Kiểm luôn mỗi bạn đang đăng nhập đúng tài khoản (KĐ.3); mời <code>khoa-cu</code> trong khi Khoa giờ dùng <code>khoa-nd</code> chính là cách câu chuyện 403 bắt đầu. Đừng quên mentor hay giảng viên nếu họ cần xem code: Cường được mời bằng <code>cuonghoang1103</code>.</p>
+<p>Hỏi từng bạn <strong>username</strong> GitHub — cái tên nằm trong đường dẫn hồ sơ, <code>github.com/khoa-demo</code> — không phải Gmail, không phải mã số sinh viên. Kiểm luôn mỗi bạn đang đăng nhập đúng tài khoản (KĐ.3); mời <code>khoa-cu</code> trong khi Khoa giờ dùng <code>khoa-demo</code> chính là cách câu chuyện 403 bắt đầu. Đừng quên mentor hay giảng viên nếu họ cần xem code: Cường được mời bằng <code>cuonghoang1103</code>.</p>
 
 <h3>Trưởng nhóm: Settings → Collaborators → Add people</h3>
 ${slide(D, 19, 'Mời thành viên — năm bước, hai người')}
 <ol>
-<li>Mở trang repo (<code>github.com/longbh2006/prj301-nhom</code>) và bấm <strong>Settings</strong> — tab cuối dưới tên repo. Không thấy thì mở menu <strong>…</strong>; trong đó cũng không có thì bạn không phải chủ repo.</li>
+<li>Mở trang repo (<code>github.com/hailong-demo/prj301-nhom</code>) và bấm <strong>Settings</strong> — tab cuối dưới tên repo. Không thấy thì mở menu <strong>…</strong>; trong đó cũng không có thì bạn không phải chủ repo.</li>
 <li>Ở thanh bên trái, mục <strong>Access</strong>, bấm <strong>Collaborators</strong>. GitHub có thể hỏi lại mật khẩu hoặc mã 2FA (chế độ sudo) — bình thường.</li>
 <li>Bấm <strong>Add people</strong>, gõ username, bấm đúng người trong danh sách, rồi nút xanh <strong>Add <em>tên</em> to <em>repository</em></strong>.</li>
 <li>Người đó hiện trong danh sách kèm nhãn <strong>Pending invite</strong> (lời mời đang chờ). Lặp lại cho từng thành viên.</li>
@@ -1218,18 +1218,18 @@ ${slide(D, 19, 'Mời thành viên — năm bước, hai người')}
 <ul>
 <li><strong>Email</strong> GitHub gửi tới địa chỉ chính, có nút <strong>View invitation</strong>.</li>
 <li><code>github.com/notifications</code> — biểu tượng chuông trên GitHub.</li>
-<li>Trực tiếp: <code>github.com/longbh2006/prj301-nhom/invitations</code> khi đang đăng nhập đúng tài khoản được mời.</li>
+<li>Trực tiếp: <code>github.com/hailong-demo/prj301-nhom/invitations</code> khi đang đăng nhập đúng tài khoản được mời.</li>
 </ul>
 <p>Bấm <strong>Accept invitation</strong>. Lời mời không ai trả lời sẽ hết hạn sau <strong>7 ngày</strong> (changelog GitHub, tháng 2/2020); khi đó trưởng nhóm chỉ việc mời lại. Chấp nhận nhầm tài khoản — điện thoại còn đăng nhập <code>khoa-cu</code> — thì quyền rơi vào tài khoản sai, nên nhìn ảnh đại diện trước khi bấm.</p>
 
 <h3>Chứng minh mình có quyền — trước khi clone</h3>
 <p>Cách kiểm nhanh nhất là trình duyệt: link repo mở được thay vì 404. Từ terminal, <code>git ls-remote</code> hỏi GitHub danh sách nhánh mà không tải gì về (máy của Khoa, output thật; giống hệt trong Git Bash và Terminal):</p>
-<pre><code class="language-bash">git ls-remote https://github.com/longbh2006/prj301-nhom.git</code></pre>
+<pre><code class="language-bash">git ls-remote https://github.com/hailong-demo/prj301-nhom.git</code></pre>
 <div class="out">f24c3322c7e089ed994a0f9cf355580e9aa99555	HEAD
 f24c3322c7e089ed994a0f9cf355580e9aa99555	refs/heads/main</div>
 <p>Mã băm đầy đủ đó chính là <code>f24c332</code> Long đã push ở KĐ.4. Không có quyền, GitHub trả lời y như với một repo không tồn tại:</p>
 <div class="out">remote: Repository not found.
-fatal: repository 'https://github.com/longbh2006/prj301-nhom.git/' not found</div>
+fatal: repository 'https://github.com/hailong-demo/prj301-nhom.git/' not found</div>
 <table>
 <thead><tr><th>Bạn thấy</th><th>Khả năng cao nhất</th><th>Kiểm</th></tr></thead>
 <tbody>
@@ -1306,7 +1306,7 @@ fatal: not a git repository (or any of the parent directories): .git</div>
 <h3>Clone — once per project, per machine</h3>
 <p>On GitHub, click the green <strong>Code</strong> button, tab <strong>HTTPS</strong>, and copy the URL. Then, in Git Bash or Terminal, <em>first</em> go to your code shelf from KĐ.1, because <code>git clone</code> creates the project folder inside the folder you are standing in:</p>
 <pre><code class="language-bash">cd /c/Code                         <span class="tok-comment"># Mac: cd ~/Code</span>
-git clone https://github.com/longbh2006/prj301-nhom.git</code></pre>
+git clone https://github.com/hailong-demo/prj301-nhom.git</code></pre>
 <div class="out">Cloning into 'prj301-nhom'...
 remote: Enumerating objects: 26, done.
 remote: Counting objects: 100% (26/26), done.
@@ -1329,8 +1329,8 @@ git log --oneline</code></pre>
 Your branch is up to date with 'origin/main'.
 
 nothing to commit, working tree clean
-origin	https://github.com/longbh2006/prj301-nhom.git (fetch)
-origin	https://github.com/longbh2006/prj301-nhom.git (push)
+origin	https://github.com/hailong-demo/prj301-nhom.git (fetch)
+origin	https://github.com/hailong-demo/prj301-nhom.git (push)
 f24c332 NT-1 giữ thư mục dao/ và model/ bằng .gitkeep
 84a3412 NT-1 khởi tạo dự án PRJ301 (Maven + NetBeans)</div>
 <p>Read them as three answers: <em>I am on main and in sync with GitHub</em>; <em>origin points at Long's repository</em>; <em>I have the same two commits Long pushed</em>. If <code>git remote -v</code> shows someone else's repository, or nothing at all, you are in the wrong folder.</p>
@@ -1406,7 +1406,7 @@ fatal: not a git repository (or any of the parent directories): .git</div>
 <h3>Clone — một lần cho mỗi dự án, trên mỗi máy</h3>
 <p>Trên GitHub, bấm nút xanh <strong>Code</strong>, tab <strong>HTTPS</strong>, chép URL. Rồi trong Git Bash hoặc Terminal, <em>trước tiên</em> đi tới cái kệ để code từ KĐ.1, vì <code>git clone</code> tạo thư mục dự án ngay bên trong thư mục bạn đang đứng:</p>
 <pre><code class="language-bash">cd /c/Code                         <span class="tok-comment"># Mac: cd ~/Code</span>
-git clone https://github.com/longbh2006/prj301-nhom.git</code></pre>
+git clone https://github.com/hailong-demo/prj301-nhom.git</code></pre>
 <div class="out">Cloning into 'prj301-nhom'...
 remote: Enumerating objects: 26, done.
 remote: Counting objects: 100% (26/26), done.
@@ -1429,8 +1429,8 @@ git log --oneline</code></pre>
 Your branch is up to date with 'origin/main'.
 
 nothing to commit, working tree clean
-origin	https://github.com/longbh2006/prj301-nhom.git (fetch)
-origin	https://github.com/longbh2006/prj301-nhom.git (push)
+origin	https://github.com/hailong-demo/prj301-nhom.git (fetch)
+origin	https://github.com/hailong-demo/prj301-nhom.git (push)
 f24c332 NT-1 giữ thư mục dao/ và model/ bằng .gitkeep
 84a3412 NT-1 khởi tạo dự án PRJ301 (Maven + NetBeans)</div>
 <p>Đọc chúng như ba câu trả lời: <em>tôi đang ở main và khớp với GitHub</em>; <em>origin trỏ tới repo của Long</em>; <em>tôi có đúng hai commit Long đã push</em>. Nếu <code>git remote -v</code> hiện repo của người khác, hoặc không hiện gì, bạn đang đứng sai thư mục.</p>
@@ -1563,14 +1563,14 @@ To push the current branch and set the remote as upstream, use
 To have this happen automatically for branches without a tracking
 upstream, see 'push.autoSetupRemote' in 'git help config'.</div>
 <pre><code class="language-bash">git push -u origin nt-34-dang-nhap</code></pre>
-<div class="out">To https://github.com/longbh2006/prj301-nhom.git
+<div class="out">To https://github.com/hailong-demo/prj301-nhom.git
  * [new branch]      nt-34-dang-nhap -&gt; nt-34-dang-nhap
 branch 'nt-34-dang-nhap' set up to track 'origin/nt-34-dang-nhap'.</div>
-<p>Word by word: <code>push</code> — send commits; <code>origin</code> — to the library at the URL nicknamed origin; <code>nt-34-dang-nhap</code> — as a branch with this name; <code>-u</code> (short for <code>--set-upstream</code>) — and <em>remember</em> that my local branch and that GitHub branch are a pair. That remembered partner is the branch's <strong>upstream</strong>. From now on, on this branch, plain <code>git push</code> and <code>git pull</code> know where to go. So <code>-u</code> is needed once per new branch, never again. (Real GitHub also prints four <code>remote:</code> lines with a ready-made link: <code>Create a pull request for 'nt-34-dang-nhap' on GitHub by visiting: https://github.com/longbh2006/prj301-nhom/pull/new/nt-34-dang-nhap</code>.)</p>
+<p>Word by word: <code>push</code> — send commits; <code>origin</code> — to the library at the URL nicknamed origin; <code>nt-34-dang-nhap</code> — as a branch with this name; <code>-u</code> (short for <code>--set-upstream</code>) — and <em>remember</em> that my local branch and that GitHub branch are a pair. That remembered partner is the branch's <strong>upstream</strong>. From now on, on this branch, plain <code>git push</code> and <code>git pull</code> know where to go. So <code>-u</code> is needed once per new branch, never again. (Real GitHub also prints four <code>remote:</code> lines with a ready-made link: <code>Create a pull request for 'nt-34-dang-nhap' on GitHub by visiting: https://github.com/hailong-demo/prj301-nhom/pull/new/nt-34-dang-nhap</code>.)</p>
 
 <h3>Pull request, review, merge — on github.com</h3>
 <p><strong>6.</strong> Open the repository; a yellow bar offers <strong>Compare &amp; pull request</strong> for the branch you just pushed. Check the line <strong>base: main ← compare: nt-34-dang-nhap</strong>, give the PR a title with the card key (<code>NT-34: Form đăng nhập</code>), describe how to test it, pick a teammate under <strong>Reviewers</strong>, and click <strong>Create pull request</strong>. The reviewer reads the <strong>Files changed</strong> tab and leaves comments or approves. If changes are requested, keep committing on the same branch and run <code>git push</code> — no <code>-u</code> now — and the PR updates itself.</p>
-<p><strong>7.</strong> When approved, the leader (or the author, as the team agrees) clicks <strong>Merge pull request → Confirm merge</strong>, then <strong>Delete branch</strong>. The draft has been copied into the notebook; GitHub's <code>main</code> now has a commit "Merge pull request #1 from longbh2006/nt-34-dang-nhap".</p>
+<p><strong>7.</strong> When approved, the leader (or the author, as the team agrees) clicks <strong>Merge pull request → Confirm merge</strong>, then <strong>Delete branch</strong>. The draft has been copied into the notebook; GitHub's <code>main</code> now has a commit "Merge pull request #1 from hailong-demo/nt-34-dang-nhap".</p>
 
 <h3>Back to the notebook, clean up</h3>
 <p><strong>8.</strong> Your laptop does not know about the merge until you ask:</p>
@@ -1580,7 +1580,7 @@ git branch -d nt-34-dang-nhap
 git fetch --prune</code></pre>
 <div class="out">Switched to branch 'main'
 Your branch is up to date with 'origin/main'.
-From https://github.com/longbh2006/prj301-nhom
+From https://github.com/hailong-demo/prj301-nhom
    f24c332..7d5fb09  main       -&gt; origin/main
 Updating f24c332..7d5fb09
 Fast-forward
@@ -1589,11 +1589,11 @@ Fast-forward
  2 files changed, 9 insertions(+), 1 deletion(-)
  create mode 100644 src/main/webapp/login.jsp
 Deleted branch nt-34-dang-nhap (was e505e0c).
-From https://github.com/longbh2006/prj301-nhom
+From https://github.com/hailong-demo/prj301-nhom
  - [deleted]         (none)     -&gt; origin/nt-34-dang-nhap</div>
 <p>Note the first line after <code>switch</code>: "up to date with 'origin/main'" only means "with what I last saw", not with GitHub right now — that is why you always <code>pull</code>. <code>Fast-forward</code> means main simply moved ahead, no conflict possible. <code>git branch -d</code> deletes the local draft (it refuses if the work was not merged — a safety net). <code>fetch --prune</code> forgets GitHub branches that were deleted. Next card: back to step 1.</p>
 <pre><code class="language-bash">git log --oneline --graph</code></pre>
-<div class="out">*   7d5fb09 Merge pull request #1 from longbh2006/nt-34-dang-nhap
+<div class="out">*   7d5fb09 Merge pull request #1 from hailong-demo/nt-34-dang-nhap
 |\\  
 | * e505e0c NT-34 thêm form đăng nhập và LoginServlet
 |/  
@@ -1700,14 +1700,14 @@ To push the current branch and set the remote as upstream, use
 To have this happen automatically for branches without a tracking
 upstream, see 'push.autoSetupRemote' in 'git help config'.</div>
 <pre><code class="language-bash">git push -u origin nt-34-dang-nhap</code></pre>
-<div class="out">To https://github.com/longbh2006/prj301-nhom.git
+<div class="out">To https://github.com/hailong-demo/prj301-nhom.git
  * [new branch]      nt-34-dang-nhap -&gt; nt-34-dang-nhap
 branch 'nt-34-dang-nhap' set up to track 'origin/nt-34-dang-nhap'.</div>
-<p>Từng chữ một: <code>push</code> — gửi commit đi; <code>origin</code> — tới thư viện ở địa chỉ mang biệt danh origin; <code>nt-34-dang-nhap</code> — thành một nhánh tên này; <code>-u</code> (viết tắt của <code>--set-upstream</code>) — và <em>ghi nhớ</em> rằng nhánh trên máy và nhánh trên GitHub là một cặp. Người bạn đồng hành được ghi nhớ đó là <strong>upstream</strong> (nhánh thượng nguồn) của nhánh. Từ giờ, trên nhánh này, <code>git push</code> và <code>git pull</code> trần đều biết đi đâu. Nên <code>-u</code> chỉ cần một lần cho mỗi nhánh mới, không bao giờ lặp lại. (GitHub thật còn in thêm bốn dòng <code>remote:</code> kèm link soạn sẵn: <code>Create a pull request for 'nt-34-dang-nhap' on GitHub by visiting: https://github.com/longbh2006/prj301-nhom/pull/new/nt-34-dang-nhap</code>.)</p>
+<p>Từng chữ một: <code>push</code> — gửi commit đi; <code>origin</code> — tới thư viện ở địa chỉ mang biệt danh origin; <code>nt-34-dang-nhap</code> — thành một nhánh tên này; <code>-u</code> (viết tắt của <code>--set-upstream</code>) — và <em>ghi nhớ</em> rằng nhánh trên máy và nhánh trên GitHub là một cặp. Người bạn đồng hành được ghi nhớ đó là <strong>upstream</strong> (nhánh thượng nguồn) của nhánh. Từ giờ, trên nhánh này, <code>git push</code> và <code>git pull</code> trần đều biết đi đâu. Nên <code>-u</code> chỉ cần một lần cho mỗi nhánh mới, không bao giờ lặp lại. (GitHub thật còn in thêm bốn dòng <code>remote:</code> kèm link soạn sẵn: <code>Create a pull request for 'nt-34-dang-nhap' on GitHub by visiting: https://github.com/hailong-demo/prj301-nhom/pull/new/nt-34-dang-nhap</code>.)</p>
 
 <h3>Pull request, review, merge — trên github.com</h3>
 <p><strong>6.</strong> Mở trang repo; một thanh vàng mời <strong>Compare &amp; pull request</strong> cho nhánh vừa push. Kiểm dòng <strong>base: main ← compare: nt-34-dang-nhap</strong>, đặt tiêu đề PR có mã thẻ (<code>NT-34: Form đăng nhập</code>), ghi cách thử, chọn một bạn ở mục <strong>Reviewers</strong>, rồi bấm <strong>Create pull request</strong>. Người review đọc tab <strong>Files changed</strong> rồi để lại nhận xét hoặc duyệt (approve). Nếu được yêu cầu sửa, cứ commit tiếp trên đúng nhánh đó và chạy <code>git push</code> — giờ không cần <code>-u</code> — PR tự cập nhật.</p>
-<p><strong>7.</strong> Khi đã được duyệt, trưởng nhóm (hoặc chính người viết, tuỳ nhóm thống nhất) bấm <strong>Merge pull request → Confirm merge</strong>, rồi <strong>Delete branch</strong>. Tờ nháp đã được chép vào sổ; <code>main</code> trên GitHub giờ có commit "Merge pull request #1 from longbh2006/nt-34-dang-nhap".</p>
+<p><strong>7.</strong> Khi đã được duyệt, trưởng nhóm (hoặc chính người viết, tuỳ nhóm thống nhất) bấm <strong>Merge pull request → Confirm merge</strong>, rồi <strong>Delete branch</strong>. Tờ nháp đã được chép vào sổ; <code>main</code> trên GitHub giờ có commit "Merge pull request #1 from hailong-demo/nt-34-dang-nhap".</p>
 
 <h3>Về lại cuốn sổ, dọn dẹp</h3>
 <p><strong>8.</strong> Laptop của bạn chưa biết gì về lần merge cho tới khi bạn hỏi:</p>
@@ -1717,7 +1717,7 @@ git branch -d nt-34-dang-nhap
 git fetch --prune</code></pre>
 <div class="out">Switched to branch 'main'
 Your branch is up to date with 'origin/main'.
-From https://github.com/longbh2006/prj301-nhom
+From https://github.com/hailong-demo/prj301-nhom
    f24c332..7d5fb09  main       -&gt; origin/main
 Updating f24c332..7d5fb09
 Fast-forward
@@ -1726,11 +1726,11 @@ Fast-forward
  2 files changed, 9 insertions(+), 1 deletion(-)
  create mode 100644 src/main/webapp/login.jsp
 Deleted branch nt-34-dang-nhap (was e505e0c).
-From https://github.com/longbh2006/prj301-nhom
+From https://github.com/hailong-demo/prj301-nhom
  - [deleted]         (none)     -&gt; origin/nt-34-dang-nhap</div>
 <p>Để ý dòng đầu sau <code>switch</code>: "up to date with 'origin/main'" chỉ có nghĩa "khớp với lần cuối mình nhìn thấy", không phải khớp với GitHub ngay lúc này — vì thế luôn phải <code>pull</code>. <code>Fast-forward</code> (tua thẳng) nghĩa là main chỉ việc tiến lên, không thể có xung đột. <code>git branch -d</code> xoá tờ nháp trên máy (nó từ chối nếu việc chưa được merge — một tấm lưới an toàn). <code>fetch --prune</code> quên các nhánh đã bị xoá trên GitHub. Thẻ tiếp theo: quay lại bước 1.</p>
 <pre><code class="language-bash">git log --oneline --graph</code></pre>
-<div class="out">*   7d5fb09 Merge pull request #1 from longbh2006/nt-34-dang-nhap
+<div class="out">*   7d5fb09 Merge pull request #1 from hailong-demo/nt-34-dang-nhap
 |\\  
 | * e505e0c NT-34 thêm form đăng nhập và LoginServlet
 |/  
@@ -1787,7 +1787,7 @@ ${slide(D, 27, 'Pull on main, then merge main into your branch')}
 
 <h3>Red message 1: pull on a branch that was never pushed</h3>
 <p>Tú, still on his new branch, typed <code>git pull</code> first:</p>
-<div class="out">From https://github.com/longbh2006/prj301-nhom
+<div class="out">From https://github.com/hailong-demo/prj301-nhom
    f24c332..a1999ac  main       -&gt; origin/main
 There is no tracking information for the current branch.
 Please specify which branch you want to merge with.
@@ -1880,7 +1880,7 @@ Unmerged paths:
 git commit --no-edit
 git push -u origin nt-40-trang-chu</code></pre>
 <div class="out">[nt-40-trang-chu 83112ca] Merge branch 'main' into nt-40-trang-chu
-To https://github.com/longbh2006/prj301-nhom.git
+To https://github.com/hailong-demo/prj301-nhom.git
  * [new branch]      nt-40-trang-chu -&gt; nt-40-trang-chu
 branch 'nt-40-trang-chu' set up to track 'origin/nt-40-trang-chu'.</div>
 <p>Panicking is optional: <code>git merge --abort</code> puts everything back as it was before <code>git merge main</code>. Chapter 3.3 goes deeper into conflicts, and Chapter 14.1 shows VS Code's three-pane merge editor.</p>
@@ -1939,7 +1939,7 @@ ${slide(D, 27, 'Pull trên main, rồi merge main vào nhánh mình')}
 
 <h3>Thông báo đỏ 1: pull trên một nhánh chưa từng push</h3>
 <p>Tú, vẫn đang ở nhánh mới, gõ <code>git pull</code> trước:</p>
-<div class="out">From https://github.com/longbh2006/prj301-nhom
+<div class="out">From https://github.com/hailong-demo/prj301-nhom
    f24c332..a1999ac  main       -&gt; origin/main
 There is no tracking information for the current branch.
 Please specify which branch you want to merge with.
@@ -2032,7 +2032,7 @@ Unmerged paths:
 git commit --no-edit
 git push -u origin nt-40-trang-chu</code></pre>
 <div class="out">[nt-40-trang-chu 83112ca] Merge branch 'main' into nt-40-trang-chu
-To https://github.com/longbh2006/prj301-nhom.git
+To https://github.com/hailong-demo/prj301-nhom.git
  * [new branch]      nt-40-trang-chu -&gt; nt-40-trang-chu
 branch 'nt-40-trang-chu' set up to track 'origin/nt-40-trang-chu'.</div>
 <p>Hoảng thì có lối lùi: <code>git merge --abort</code> trả mọi thứ về đúng như trước lệnh <code>git merge main</code>. Chương 3.3 đi sâu vào xung đột, Chương 14.1 chỉ trình gộp ba khung của VS Code.</p>
@@ -2101,7 +2101,7 @@ ${slide(D, 30, 'Real error table (1/2)')}
 <tr><td><code>bash: gh: command not found</code></td><td>gh is a separate program</td><td><code>winget install --id GitHub.cli</code>, reopen Git Bash — or skip gh (KĐ.3)</td><td><code>brew install gh</code></td></tr>
 <tr><td><code>gh auth login</code> menu frozen</td><td>MinTTY cannot run gh's prompts</td><td><code>winpty gh auth login</code> or run it in PowerShell</td><td>—</td></tr>
 <tr><td><code>fatal: not a git repository (or any of the parent directories): .git</code></td><td>Wrong folder, or a ZIP copy without <code>.git</code></td><td colspan="2"><code>pwd</code>, then <code>cd /c/Code/prj301-nhom</code> (Mac: <code>cd ~/Code/prj301-nhom</code>); never work in a ZIP (KĐ.6)</td></tr>
-<tr><td><code>error: key does not contain a section: longbh2006</code></td><td>A config key needs <code>section.name</code></td><td colspan="2"><code>git config --global user.name "Bui Hoang Long"</code> (KĐ.2)</td></tr>
+<tr><td><code>error: key does not contain a section: hailong-demo</code></td><td>A config key needs <code>section.name</code></td><td colspan="2"><code>git config --global user.name "Le Hai Long"</code> (KĐ.2)</td></tr>
 </tbody>
 </table>
 
@@ -2109,7 +2109,7 @@ ${slide(D, 30, 'Real error table (1/2)')}
 <table>
 <thead><tr><th>You see</th><th>It means</th><th>Fix</th></tr></thead>
 <tbody>
-<tr><td><code>remote: Permission to longbh2006/prj301-nhom.git denied to khoa-cu.</code> … <code>error: 403</code></td><td>The saved login is another account</td><td>Windows: Credential Manager → remove <code>git:https://github.com</code>. Mac: Keychain Access → delete <code>github.com</code>, or <code>gh auth logout</code>. Push again and sign in correctly (KĐ.3).</td></tr>
+<tr><td><code>remote: Permission to hailong-demo/prj301-nhom.git denied to khoa-cu.</code> … <code>error: 403</code></td><td>The saved login is another account</td><td>Windows: Credential Manager → remove <code>git:https://github.com</code>. Mac: Keychain Access → delete <code>github.com</code>, or <code>gh auth logout</code>. Push again and sign in correctly (KĐ.3).</td></tr>
 <tr><td><code>remote: Repository not found.</code> / 404 in the browser</td><td>Invitation not accepted, wrong account, or wrong URL</td><td>Accept at <code>github.com/notifications</code>; check the account; copy the URL from the Code button (KĐ.5).</td></tr>
 <tr><td><code>Password authentication is not supported for Git operations.</code></td><td>You typed your GitHub password at a <code>Password for</code> prompt</td><td>Windows: let Git Credential Manager open the browser. Mac: <code>gh auth login</code>, or a token (lesson 5.2).</td></tr>
 <tr><td><code>remote: error: GH007: Your push would publish a private email address.</code></td><td>Commits carry your private Gmail and email privacy is on</td><td>Set the noreply email (KĐ.2), then re-stamp unpushed commits — see below.</td></tr>
@@ -2158,9 +2158,9 @@ ${slide(D, 31, 'Real error table (2/2)')}
 <p>The most common one, on real output — Khoa committed on main and pushed after Long had merged:</p>
 <pre><code class="language-bash">git push
 git status</code></pre>
-<div class="out">To https://github.com/longbh2006/prj301-nhom.git
+<div class="out">To https://github.com/hailong-demo/prj301-nhom.git
  ! [rejected]        main -&gt; main (fetch first)
-error: failed to push some refs to 'https://github.com/longbh2006/prj301-nhom.git'
+error: failed to push some refs to 'https://github.com/hailong-demo/prj301-nhom.git'
 hint: Updates were rejected because the remote contains work that you do not
 hint: have locally. This is usually caused by another repository pushing to
 hint: the same ref. If you want to integrate the remote changes, use
@@ -2221,7 +2221,7 @@ ${slide(D, 30, 'Bảng lỗi thật (1/2)')}
 <tr><td><code>bash: gh: command not found</code></td><td>gh là chương trình riêng</td><td><code>winget install --id GitHub.cli</code>, mở lại Git Bash — hoặc bỏ qua gh (KĐ.3)</td><td><code>brew install gh</code></td></tr>
 <tr><td>Menu <code>gh auth login</code> đứng im</td><td>MinTTY không chạy được lời nhắc của gh</td><td><code>winpty gh auth login</code> hoặc chạy trong PowerShell</td><td>—</td></tr>
 <tr><td><code>fatal: not a git repository (or any of the parent directories): .git</code></td><td>Sai thư mục, hoặc bản ZIP không có <code>.git</code></td><td colspan="2"><code>pwd</code>, rồi <code>cd /c/Code/prj301-nhom</code> (Mac: <code>cd ~/Code/prj301-nhom</code>); không bao giờ làm trên bản ZIP (KĐ.6)</td></tr>
-<tr><td><code>error: key does not contain a section: longbh2006</code></td><td>Khoá cấu hình phải có dạng <code>mục.tên</code></td><td colspan="2"><code>git config --global user.name "Bui Hoang Long"</code> (KĐ.2)</td></tr>
+<tr><td><code>error: key does not contain a section: hailong-demo</code></td><td>Khoá cấu hình phải có dạng <code>mục.tên</code></td><td colspan="2"><code>git config --global user.name "Le Hai Long"</code> (KĐ.2)</td></tr>
 </tbody>
 </table>
 
@@ -2229,7 +2229,7 @@ ${slide(D, 30, 'Bảng lỗi thật (1/2)')}
 <table>
 <thead><tr><th>Bạn thấy</th><th>Nghĩa là</th><th>Sửa</th></tr></thead>
 <tbody>
-<tr><td><code>remote: Permission to longbh2006/prj301-nhom.git denied to khoa-cu.</code> … <code>error: 403</code></td><td>Lần đăng nhập đã lưu là tài khoản khác</td><td>Windows: Credential Manager → xoá <code>git:https://github.com</code>. Mac: Keychain Access → xoá <code>github.com</code>, hoặc <code>gh auth logout</code>. Push lại và đăng nhập đúng (KĐ.3).</td></tr>
+<tr><td><code>remote: Permission to hailong-demo/prj301-nhom.git denied to khoa-cu.</code> … <code>error: 403</code></td><td>Lần đăng nhập đã lưu là tài khoản khác</td><td>Windows: Credential Manager → xoá <code>git:https://github.com</code>. Mac: Keychain Access → xoá <code>github.com</code>, hoặc <code>gh auth logout</code>. Push lại và đăng nhập đúng (KĐ.3).</td></tr>
 <tr><td><code>remote: Repository not found.</code> / 404 trên trình duyệt</td><td>Chưa nhận lời mời, nhầm tài khoản, hoặc sai URL</td><td>Chấp nhận ở <code>github.com/notifications</code>; kiểm tài khoản; chép URL từ nút Code (KĐ.5).</td></tr>
 <tr><td><code>Password authentication is not supported for Git operations.</code></td><td>Bạn gõ mật khẩu GitHub vào lời nhắc <code>Password for</code></td><td>Windows: để Git Credential Manager mở trình duyệt. Mac: <code>gh auth login</code>, hoặc dùng token (bài 5.2).</td></tr>
 <tr><td><code>remote: error: GH007: Your push would publish a private email address.</code></td><td>Commit mang Gmail riêng trong khi chế độ giữ kín email đang bật</td><td>Đặt email noreply (KĐ.2), rồi đóng dấu lại các commit chưa push — xem dưới.</td></tr>
@@ -2278,9 +2278,9 @@ ${slide(D, 31, 'Bảng lỗi thật (2/2)')}
 <p>Lỗi phổ biến nhất, trên output thật — Khoa commit trên main rồi push sau khi Long đã merge:</p>
 <pre><code class="language-bash">git push
 git status</code></pre>
-<div class="out">To https://github.com/longbh2006/prj301-nhom.git
+<div class="out">To https://github.com/hailong-demo/prj301-nhom.git
  ! [rejected]        main -&gt; main (fetch first)
-error: failed to push some refs to 'https://github.com/longbh2006/prj301-nhom.git'
+error: failed to push some refs to 'https://github.com/hailong-demo/prj301-nhom.git'
 hint: Updates were rejected because the remote contains work that you do not
 hint: have locally. This is usually caused by another repository pushing to
 hint: the same ref. If you want to integrate the remote changes, use
@@ -2392,7 +2392,7 @@ ${slide(D, 33, 'Issue keys in branch names, commits, PRs')}
 <p>On the card, open the <strong>Development</strong> section: counts of branches, commits and pull requests, each linking to GitHub. With no key anywhere, the card stays empty and shows "Include NT-21 in a branch, commit or PR to link it here." Optionally, the admin can set automatic transitions on the same settings page: <em>When a pull request is opened, move the issue to…</em> (e.g. In Review) and <em>When a pull request is merged, move the issue to…</em> (e.g. Done); a move that the card's workflow does not allow is simply skipped.</p>
 <p>Git can show the same thread from the terminal — every commit of a card, including its merge (real output on Long's laptop):</p>
 <pre><code class="language-bash">git log --oneline -i --grep=<span class="tok-string">"nt-21"</span></code></pre>
-<div class="out">a1999ac Merge pull request #2 from longbh2006/nt-21-trang-chu
+<div class="out">a1999ac Merge pull request #2 from hailong-demo/nt-21-trang-chu
 5f8fa56 NT-21 trang chủ + bảng Users + driver SQL Server</div>
 <p>The merge commit matched too: GitHub's merge message carries the branch name, and the branch name carries the key. That is why naming the branch after the card is worth the habit.</p>
 
@@ -2484,7 +2484,7 @@ ${slide(D, 33, 'Mã thẻ trong tên nhánh, commit, PR')}
 <p>Trên thẻ, mở mục <strong>Phát triển</strong> (Development): số nhánh, số commit, số pull request, cái nào cũng link về GitHub. Không có mã ở đâu cả thì thẻ để trống và nhắc "Đưa NT-21 vào tên nhánh, commit hoặc PR để liên kết vào đây." Tuỳ chọn, admin có thể đặt tự chuyển trạng thái ngay trên trang cài đặt đó: <em>khi mở pull request, chuyển thẻ sang…</em> (ví dụ In Review) và <em>khi merge pull request, chuyển thẻ sang…</em> (ví dụ Done); bước chuyển nào quy trình của thẻ không cho phép thì đơn giản là bỏ qua.</p>
 <p>Git cũng cho xem cùng sợi chỉ đó từ terminal — mọi commit của một thẻ, kể cả commit merge (output thật trên laptop của Long):</p>
 <pre><code class="language-bash">git log --oneline -i --grep=<span class="tok-string">"nt-21"</span></code></pre>
-<div class="out">a1999ac Merge pull request #2 from longbh2006/nt-21-trang-chu
+<div class="out">a1999ac Merge pull request #2 from hailong-demo/nt-21-trang-chu
 5f8fa56 NT-21 trang chủ + bảng Users + driver SQL Server</div>
 <p>Commit merge cũng khớp: lời nhắn merge của GitHub mang tên nhánh, và tên nhánh mang mã thẻ. Đó là lý do đặt tên nhánh theo thẻ đáng thành thói quen.</p>
 
@@ -2593,43 +2593,43 @@ ${slide(D, 34, 'Bảng tra nhanh Khởi động nhanh')}
         timeLimitSeconds: 1500,
         questions: [
           {
-            question: 'Long wants his commits to show his name. He types git config --global longbh2006 and gets "error: key does not contain a section". What should he run instead?|||Long muốn commit hiện tên mình. Long gõ git config --global longbh2006 và nhận "error: key does not contain a section". Long nên chạy gì?',
+            question: 'Long wants his commits to show the name Le Hai Long. He types git config --global hailong-demo and gets "error: key does not contain a section". What should he run instead?|||Long muốn commit hiện tên Le Hai Long. Long gõ git config --global hailong-demo và nhận "error: key does not contain a section". Long nên chạy gì?',
             options: [
-              'git config --global user longbh2006|||git config --global user longbh2006',
-              'git config --global username longbh2006, because Git needs the GitHub username|||git config --global username longbh2006, vì Git cần username GitHub',
-              'git config --global user.name "Bui Hoang Long" and user.email set to his noreply address|||git config --global user.name "Bui Hoang Long" và user.email đặt bằng địa chỉ noreply của Long',
+              'git config --global user hailong-demo|||git config --global user hailong-demo',
+              'git config --global username hailong-demo, because Git needs the GitHub username|||git config --global username hailong-demo, vì Git cần username GitHub',
+              'git config --global user.name "Le Hai Long"|||git config --global user.name "Le Hai Long"',
               'gh auth login, because identity is set by logging in|||gh auth login, vì danh tính được đặt khi đăng nhập',
             ],
             correctIndex: 2, points: 1,
-            explanation: 'EN: A config key has the form section.name (user.name, user.email); the error says the dot is missing. The tempting "username longbh2006" fails with the same error (no section) and misunderstands the goal: commits carry a display name and an email; the GitHub username is only used to log in (KĐ.3).|||VI: Khoá cấu hình có dạng mục.tên (user.name, user.email); lỗi báo thiếu dấu chấm. Phương án hấp dẫn "username longbh2006" cũng báo đúng lỗi đó (không có mục) và hiểu sai mục đích: commit mang tên hiển thị và email; username GitHub chỉ dùng để đăng nhập (KĐ.3).',
+            explanation: 'EN: Git config keys use section.name. user.name sets the display name in new commits. username has no section, and signing in to GitHub does not set that field. Set user.email separately for the commit email.|||VI: Khoá cấu hình Git có dạng mục.tên. user.name đặt tên hiển thị cho commit mới. username thiếu phần mục, còn đăng nhập GitHub không đặt trường này. Bạn đặt user.email riêng cho địa chỉ email của commit.',
           },
           {
-            question: 'Tú runs git pull and sees "Updating … Fast-forward", but NetBeans still shows yesterday’s code. Project → Properties shows the path C:\\Users\\Lenovo\\Downloads\\prj301-nhom-main. What is going on?|||Tú chạy git pull, thấy "Updating … Fast-forward", nhưng NetBeans vẫn hiện code hôm qua. Project → Properties hiện đường dẫn C:\\Users\\Lenovo\\Downloads\\prj301-nhom-main. Chuyện gì đang xảy ra?',
+            question: 'Tú ran git pull in his clone and saw "Updating … Fast-forward". NetBeans still displays yesterday’s code from a folder extracted from GitHub’s ZIP. What should he do?|||Tú chạy git pull trong bản clone và thấy "Updating … Fast-forward". NetBeans vẫn hiện mã hôm qua từ thư mục giải nén ZIP của GitHub. Tú nên làm gì?',
             options: [
-              'NetBeans is showing a Download ZIP copy; the pull updated the cloned folder elsewhere — close the ZIP project and open the clone|||NetBeans đang mở bản Download ZIP; lệnh pull cập nhật bản clone ở chỗ khác — đóng dự án ZIP, mở bản clone',
+              'NetBeans opened the ZIP copy. Open the clone that git pull updated|||NetBeans mở bản ZIP. Tú cần mở bản clone vừa được git pull cập nhật',
               'The pull only downloaded; he must run git push to apply the changes locally|||Lệnh pull mới chỉ tải về; phải chạy git push để áp thay đổi vào máy',
-              'NetBeans caches files for 24 hours; wait or reinstall NetBeans|||NetBeans giữ bộ đệm file 24 giờ; chờ hoặc cài lại NetBeans',
+              'NetBeans shows the last build. Rebuild the project to refresh the source files|||NetBeans hiện bản build cũ. Tú cần build lại để cập nhật mã nguồn',
               'Fast-forward means nothing changed; ask teammates to push again|||Fast-forward nghĩa là không có gì đổi; nhờ các bạn push lại',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: A folder named …-main in Downloads is GitHub’s ZIP: no .git, invisible to git pull. The pull really did update files — in the clone. Fast-forward means main moved ahead to new commits, not that nothing changed; and push sends, it never updates your files.|||VI: Thư mục tên …-main trong Downloads là bản ZIP của GitHub: không có .git, git pull không nhìn thấy. Lệnh pull thật sự đã cập nhật file — trong bản clone. Fast-forward nghĩa là main tiến tới commit mới, không phải "không đổi gì"; còn push là gửi đi, không bao giờ cập nhật file của bạn.',
           },
           {
-            question: 'Khoa pushes and gets "remote: Permission to longbh2006/prj301-nhom.git denied to khoa-cu." and error 403. khoa-cu is an old account from another subject. What fixes it on his Windows laptop?|||Khoa push và nhận "remote: Permission to longbh2006/prj301-nhom.git denied to khoa-cu." kèm lỗi 403. khoa-cu là tài khoản cũ của một môn khác. Cách nào sửa được trên laptop Windows của Khoa?',
+            question: 'Khoa is a collaborator on a private GitHub project. His HTTPS push fails with "denied to khoa-cu", an old account. What should he do on Windows?|||Khoa có quyền cộng tác trong dự án GitHub private. Lệnh push qua HTTPS báo "denied to khoa-cu", tài khoản cũ của Khoa. Bạn ấy nên làm gì trên Windows?',
             options: [
               'Change user.email to his new account’s email and push again|||Đổi user.email sang email của tài khoản mới rồi push lại',
-              'Ask Long to make the repository public|||Nhờ Long chuyển repo sang public',
-              'Delete the project folder and clone it again|||Xoá thư mục dự án rồi clone lại',
-              'Remove the git:https://github.com entry from Windows Credential Manager (or git credential-manager github logout khoa-cu), push again and sign in with the right account|||Xoá mục git:https://github.com trong Windows Credential Manager (hoặc git credential-manager github logout khoa-cu), push lại và đăng nhập đúng tài khoản',
+              'Ask Long to make the repository public so Khoa can push without an invitation|||Nhờ Long chuyển repo sang public để Khoa push được mà không cần lời mời',
+              'Clone the project again to refresh the account used by Git|||Clone lại dự án để Git cập nhật tài khoản đăng nhập',
+              'Remove the saved credential for the old account, then sign in again as Khoa|||Xoá thông tin đăng nhập của tài khoản cũ rồi đăng nhập lại bằng tài khoản của Khoa',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: "denied to khoa-cu" names the account used to log in, which comes from the saved credential, not from user.email (that only labels commits). Re-cloning reuses the same saved login and still fails; making the repo public would not give khoa-cu write access either.|||VI: "denied to khoa-cu" nêu tài khoản đã dùng để đăng nhập, lấy từ thông tin đăng nhập đã lưu, không phải từ user.email (thứ đó chỉ gắn nhãn commit). Clone lại vẫn dùng đúng lần đăng nhập đã lưu nên vẫn hỏng; chuyển repo sang public cũng không cho khoa-cu quyền ghi.',
           },
           {
-            question: 'Long created packages dao and model in NetBeans, committed and pushed. Khoa clones and the two packages are missing. Why?|||Long tạo package dao và model trong NetBeans, commit rồi push. Khoa clone về thì không thấy hai package đó. Vì sao?',
+            question: 'Long created empty packages dao and model in NetBeans, committed and pushed. Khoa clones the same branch and the two packages are missing. Why?|||Long tạo hai package rỗng dao và model trong NetBeans, commit rồi push. Khoa clone đúng nhánh đó nhưng thiếu hai package. Vì sao?',
             options: [
-              'Khoa cloned the wrong branch|||Khoa clone nhầm nhánh',
-              'The packages were empty folders and Git only stores files — add a class or a .gitkeep in each and commit|||Package là thư mục rỗng mà Git chỉ lưu file — thêm một class hoặc một .gitkeep vào mỗi thư mục rồi commit',
+              'Khoa cloned main, but Long pushed the packages to a different branch|||Khoa clone main nhưng Long push hai package lên nhánh khác',
+              'Git tracks files. Neither empty package contained a file to commit|||Git theo dõi file. Cả hai package rỗng đều thiếu file để commit',
               '.gitignore ignores every folder that ends in a package name|||.gitignore bỏ qua mọi thư mục có tên package',
               'NetBeans needs Team → Git → Add Package before pushing|||NetBeans cần Team → Git → Add Package trước khi push',
             ],
@@ -2640,8 +2640,8 @@ ${slide(D, 34, 'Bảng tra nhanh Khởi động nhanh')}
             question: 'On a new branch nt-34-dang-nhap Khoa runs git push and gets "The current branch nt-34-dang-nhap has no upstream branch." What should he do, and how often?|||Trên nhánh mới nt-34-dang-nhap, Khoa chạy git push và nhận "The current branch nt-34-dang-nhap has no upstream branch." Khoa nên làm gì, và bao lâu một lần?',
             options: [
               'git push --force, every time he pushes this branch|||git push --force, mỗi lần push nhánh này',
-              'git push -u origin nt-34-dang-nhap, only for this first push of the branch|||git push -u origin nt-34-dang-nhap, chỉ ở lần push đầu tiên của nhánh',
-              'git pull first, then git push — every morning|||git pull trước, rồi git push — mỗi sáng',
+              'Run git push -u origin nt-34-dang-nhap once|||Chạy git push -u origin nt-34-dang-nhap một lần',
+              'Run git pull, then git push each morning|||Mỗi sáng chạy git pull rồi git push',
               'git clone the repository again so the branch gets an upstream|||git clone lại repo để nhánh có upstream',
             ],
             correctIndex: 1, points: 1,
@@ -2653,7 +2653,7 @@ ${slide(D, 34, 'Bảng tra nhanh Khởi động nhanh')}
               'git push --force to replace GitHub’s README commit with his history|||git push --force để thay commit README của GitHub bằng lịch sử của mình',
               'Delete the GitHub repository and make the team wait for a new one tomorrow|||Xoá repo trên GitHub và bắt cả nhóm chờ repo mới vào ngày mai',
               'Copy the README text by hand into his project and push again|||Chép tay nội dung README vào dự án của mình rồi push lại',
-              'Join the two histories once: git pull --no-rebase origin main --allow-unrelated-histories, then git push -u origin main|||Nối hai lịch sử một lần: git pull --no-rebase origin main --allow-unrelated-histories, rồi git push -u origin main',
+              'Pull with --allow-unrelated-histories, resolve conflicts and push|||Pull với --allow-unrelated-histories, xử lý xung đột rồi push',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: The two chains have no common commit, so Git asks you to confirm the join explicitly — once. Copying the README by hand does not help: his history still lacks GitHub’s commit and the push is still rejected. --force would work here only by discarding a commit — a habit that later destroys teammates’ work.|||VI: Hai chuỗi không có commit chung, nên Git bắt bạn xác nhận việc nối một cách rõ ràng — một lần. Chép tay README không giúp gì: lịch sử của Long vẫn thiếu commit của GitHub nên push vẫn bị từ chối. --force ở đây "được" chỉ vì vứt bỏ một commit — một thói quen về sau sẽ xoá việc của bạn cùng nhóm.',
@@ -2661,7 +2661,7 @@ ${slide(D, 34, 'Bảng tra nhanh Khởi động nhanh')}
           {
             question: 'In Git Bash on Windows, gh auth login prints "? Where do you use GitHub?" and the arrow keys do nothing. What is a correct way forward?|||Trong Git Bash trên Windows, gh auth login in "? Where do you use GitHub?" rồi phím mũi tên không có tác dụng. Cách đi tiếp nào đúng?',
             options: [
-              'Run winpty gh auth login, or run it in PowerShell — or skip gh and let Git Credential Manager sign in at the first push|||Chạy winpty gh auth login, hoặc chạy trong PowerShell — hoặc bỏ qua gh để Git Credential Manager đăng nhập ở lần push đầu',
+              'Run gh auth login in PowerShell to use a different terminal|||Chạy gh auth login trong PowerShell để dùng terminal khác',
               'Reinstall Git, because gh is part of Git for Windows and is broken|||Cài lại Git, vì gh nằm trong Git for Windows và đang hỏng',
               'Type the GitHub password when Git asks for it instead|||Thay vào đó gõ mật khẩu GitHub khi Git hỏi',
               'Switch to CMD and run git config --global gh.login true|||Chuyển sang CMD và chạy git config --global gh.login true',
@@ -2674,7 +2674,7 @@ ${slide(D, 34, 'Bảng tra nhanh Khởi động nhanh')}
             options: [
               'git pull on his branch right away; Git will figure out where the changes go|||git pull ngay trên nhánh của mình; Git sẽ tự biết thay đổi đi đâu',
               'Download the ZIP of main and copy Long’s files over his own|||Tải ZIP của main rồi chép đè file của Long lên file của mình',
-              'Commit on nt-40-trang-chu, then git switch main, git pull, git switch nt-40-trang-chu, git merge main, and resolve any conflict|||Commit trên nt-40-trang-chu, rồi git switch main, git pull, git switch nt-40-trang-chu, git merge main, và giải xung đột nếu có',
+              'Commit his edits, fetch origin, then merge origin/main into his branch|||Commit phần đang sửa, fetch origin rồi merge origin/main vào nhánh của mình',
               'git push --force his branch so it overwrites main|||git push --force nhánh của mình để ghi đè lên main',
             ],
             correctIndex: 2, points: 1,
@@ -2686,7 +2686,7 @@ ${slide(D, 34, 'Bảng tra nhanh Khởi động nhanh')}
               'He pasted the wrong Secret|||Long dán sai Secret',
               'He is not a collaborator on his own repository|||Long không phải collaborator trên chính repo của mình',
               'No branch name contains a card key yet|||Chưa có tên nhánh nào chứa mã thẻ',
-              'Content type was left as application/x-www-form-urlencoded instead of application/json|||Content type vẫn để application/x-www-form-urlencoded thay vì application/json',
+              'He used form encoding instead of application/json|||Long gửi dữ liệu dạng form thay vì application/json',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: CT Work reads the body as JSON; the x-www-form-urlencoded option sends form-encoded data, hence 400. A wrong Secret gives 401 "Invalid signature" instead. Missing card keys only mean nothing is linked to cards — the ping itself would still be accepted with 200.|||VI: CT Work đọc thân yêu cầu dạng JSON; lựa chọn x-www-form-urlencoded gửi dữ liệu dạng form, nên ra 400. Sai Secret thì ra 401 "Invalid signature". Thiếu mã thẻ chỉ có nghĩa là chưa gì được nối vào thẻ — bản thân lần ping vẫn được nhận với 200.',
@@ -2694,7 +2694,7 @@ ${slide(D, 34, 'Bảng tra nhanh Khởi động nhanh')}
           {
             question: 'Next term the same laptop is used for a new PRJ project with a different team. What must be done again?|||Kỳ sau, cùng chiếc laptop đó dùng cho một dự án PRJ mới với nhóm khác. Việc nào phải làm lại?',
             options: [
-              'Create the repository, invite members, everyone clones it, and connect the CT Work webhook — install, identity and GitHub login stay as they are|||Tạo repo, mời thành viên, mọi người clone, và nối webhook CT Work — phần cài đặt, danh tính và đăng nhập GitHub giữ nguyên',
+              'Create a repository, invite the team, clone it and connect the new CT Work webhook|||Tạo repo mới, mời các thành viên, clone repo và kết nối webhook CT Work cho dự án',
               'Reinstall Git and set user.name/user.email again, because they belong to the old project|||Cài lại Git và đặt lại user.name/user.email, vì chúng thuộc dự án cũ',
               'Nothing: the old webhook will send the new repository’s events to the new CT Work project|||Không gì cả: webhook cũ sẽ gửi sự kiện của repo mới sang dự án CT Work mới',
               'Only git pull in the old project folder, which switches it to the new project|||Chỉ cần git pull trong thư mục dự án cũ, nó sẽ chuyển sang dự án mới',
@@ -2708,7 +2708,7 @@ ${slide(D, 34, 'Bảng tra nhanh Khởi động nhanh')}
             options: [
               "git --version",
               "git status --all",
-              "git log --version-info",
+              "git --help",
               "git help --installed",
             ],
             correctIndex: 0, points: 1,
@@ -2717,7 +2717,7 @@ ${slide(D, 34, 'Bảng tra nhanh Khởi động nhanh')}
           {
             question: "You want your email to be used in EVERY repository of your user account on this laptop. Which command is correct?|||You want your email to be used in EVERY repository of your user account on this laptop. Which command is correct?",
             options: [
-              "git config user.email \"an@example.com\"",
+              "git config --local user.email \"an@example.com\"",
               "git config --global user.email \"an@example.com\"",
               "git config --global email \"an@example.com\"",
               "git set --global user.email \"an@example.com\"",
@@ -2728,7 +2728,7 @@ ${slide(D, 34, 'Bảng tra nhanh Khởi động nhanh')}
           {
             question: "Inside the project, your commits show the wrong email. Which command tells you WHICH config file the current value comes from?|||Inside the project, your commits show the wrong email. Which command tells you WHICH config file the current value comes from?",
             options: [
-              "git config --list --global",
+              "git config --global --get-all user.email",
               "git config --unset user.email",
               "git log --format=%ae",
               "git config --show-origin user.email",
@@ -2741,7 +2741,7 @@ ${slide(D, 34, 'Bảng tra nhanh Khởi động nhanh')}
             options: [
               "The source files of the default branch",
               "The README.md file",
-              "The .git folder, so no history and no origin remote",
+              "The .git directory and its history",
               "The .gitignore file",
             ],
             correctIndex: 2, points: 1,
@@ -2750,7 +2750,7 @@ ${slide(D, 34, 'Bảng tra nhanh Khởi động nhanh')}
           {
             question: "The leader added Khoa as a collaborator, but Khoa still gets 403 on push and Settings → Collaborators shows “Pending invite”. What must happen?|||The leader added Khoa as a collaborator, but Khoa still gets 403 on push and Settings → Collaborators shows “Pending invite”. What must happen?",
             options: [
-              "Khoa must accept the invitation (email link or the repository’s invitations page)",
+              "Khoa must accept the invitation on GitHub",
               "The leader must make the repository public",
               "Khoa must create a new SSH key",
               "The leader must run git init again",
@@ -2785,7 +2785,7 @@ ${slide(D, 34, 'Bảng tra nhanh Khởi động nhanh')}
             options: [
               "The commit was created but not pushed",
               "The files are ignored by .gitignore",
-              "The new files were never staged with git add",
+              "The new files still need git add",
               "The repository has no remote yet",
             ],
             correctIndex: 2, points: 1,
@@ -2794,9 +2794,9 @@ ${slide(D, 34, 'Bảng tra nhanh Khởi động nhanh')}
           {
             question: "On Windows, every push uses an old GitHub account and fails with 403. Where is that saved login normally stored?|||On Windows, every push uses an old GitHub account and fails with 403. Where is that saved login normally stored?",
             options: [
-              "In the .git/config file of the project",
+              "In the remote URL in .git/config",
               "In the README of the repository",
-              "In Windows Credential Manager, as the entry git:https://github.com",
+              "In Windows Credential Manager",
               "In the SSH known_hosts file",
             ],
             correctIndex: 2, points: 1,

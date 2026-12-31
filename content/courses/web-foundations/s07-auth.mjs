@@ -108,10 +108,10 @@ ${phanFE(7)}
           {
             question: 'What is the difference between authentication and authorization?|||Khác biệt giữa xác thực (authentication) và phân quyền (authorization) là gì?',
             options: [
-              'Authentication proves who you are; authorization decides what you can do|||Xác thực chứng minh bạn là ai; phân quyền quyết định bạn được làm gì',
-              'They are the same thing|||Chúng là một',
-              'Authorization happens before login|||Phân quyền xảy ra trước khi đăng nhập',
-              'Authentication only applies to admins|||Xác thực chỉ áp dụng cho admin',
+              'Authentication checks identity. Authorization checks access.|||Authentication xác thực danh tính. Authorization kiểm tra quyền.',
+              'Both check the user’s password before granting access.|||Cả hai kiểm tra mật khẩu trước khi cấp quyền.',
+              'Authorization checks identity. Authentication checks access.|||Authorization xác thực danh tính. Authentication kiểm tra quyền.',
+              'Authentication is for admins. Authorization is for other users.|||Authentication dành cho quản trị viên. Authorization dành cho người dùng khác.',
             ],
             correctIndex: 0,
             points: 1,
@@ -119,20 +119,20 @@ ${phanFE(7)}
           {
             question: 'Why does a login system need cookies or tokens at all?|||Vì sao một hệ thống đăng nhập cần cookie hoặc token?',
             options: [
-              'Because HTTP is stateless — the server forgets you after every request, so identity must be re-sent|||Vì HTTP không lưu trạng thái — server quên bạn sau mỗi yêu cầu, nên danh tính phải được gửi lại',
-              'Because passwords cannot be checked otherwise|||Vì không thể kiểm mật khẩu bằng cách khác',
-              'Only to make the URL shorter|||Chỉ để URL ngắn hơn',
-              'Cookies and tokens are required by JSON|||Cookie và token là bắt buộc theo JSON',
+              'To recognise a login across HTTP requests|||Để nhận ra phiên đăng nhập qua nhiều request HTTP',
+              'To let the browser verify the password offline|||Để trình duyệt tự kiểm tra mật khẩu khi offline',
+              'To hide the password from the server|||Để giấu mật khẩu với server',
+              'To tell the server to return JSON|||Để yêu cầu server trả JSON',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'What happens automatically once a cookie is set by the server?|||Điều gì xảy ra tự động một khi cookie được server đặt?',
+            question: 'A browser accepts a session cookie. What does it do on later requests that match the cookie’s scope and credentials policy?|||Trình duyệt nhận cookie phiên. Với các request sau khớp phạm vi cookie và chính sách gửi thông tin xác thực, trình duyệt làm gì?',
             options: [
-              'The browser re-sends it on every later request to the matching domain|||Trình duyệt tự gửi lại nó ở mọi yêu cầu sau tới đúng domain',
-              'It is deleted after one request|||Nó bị xoá sau một yêu cầu',
-              'The user must copy-paste it manually|||Người dùng phải tự copy-paste nó',
+              'The browser sends the cookie with matching requests|||Trình duyệt gửi cookie trong request phù hợp',
+              'The browser deletes it after the first request|||Trình duyệt xoá cookie sau request đầu tiên',
+              'The user has to supply it again on each request|||Bạn phải tự thêm cookie vào từng request',
               'It only works for GET requests|||Nó chỉ hoạt động với yêu cầu GET',
             ],
             correctIndex: 0,
@@ -141,8 +141,8 @@ ${phanFE(7)}
           {
             question: 'What does the HttpOnly cookie flag do?|||Cờ HttpOnly của cookie làm gì?',
             options: [
-              'Prevents JavaScript on the page from reading the cookie, protecting against theft via a malicious script|||Ngăn JavaScript trên trang đọc cookie, bảo vệ khỏi bị đánh cắp qua script độc hại',
-              'Forces the cookie to only work over HTTP, never HTTPS|||Buộc cookie chỉ hoạt động qua HTTP, không bao giờ HTTPS',
+              'Blocks access through document.cookie|||Chặn đọc cookie qua document.cookie',
+              'Limits transmission to HTTPS|||Giới hạn gửi qua HTTPS',
               'Makes the cookie visible in the URL|||Khiến cookie hiển thị trong URL',
               'Deletes the cookie after one hour|||Xoá cookie sau một giờ',
             ],
@@ -150,10 +150,10 @@ ${phanFE(7)}
             points: 1,
           },
           {
-            question: 'A JWT has three parts separated by dots. What are they?|||Một JWT có ba phần ngăn bởi dấu chấm. Đó là gì?',
+            question: 'A signed JWT in compact form has three parts separated by dots. What are they?|||JWT có chữ ký ở dạng compact gồm ba phần cách nhau bằng dấu chấm. Đó là những phần nào?',
             options: [
               'header.payload.signature|||header.payload.signature',
-              'method.path.status|||method.path.status',
+              'method.endpoint.status',
               'client.server.database|||client.server.database',
               'cookie.session.token|||cookie.session.token',
             ],
@@ -161,11 +161,11 @@ ${phanFE(7)}
             points: 1,
           },
           {
-            question: 'Which statement about a JWT payload is TRUE?|||Phát biểu nào về payload của JWT là ĐÚNG?',
+            question: 'Which statement about the payload of a signed, unencrypted JWT is true?|||Nhận định nào đúng về payload của JWT có chữ ký và không mã hoá?',
             options: [
-              'It is only base64-encoded, not encrypted — anyone can decode and read it, so never put secrets in it|||Nó chỉ mã hoá base64, không mã hoá thật — ai cũng giải mã và đọc được, nên đừng bao giờ để bí mật trong đó',
+              'A signed JWT payload is readable|||Bạn vẫn đọc được payload của JWT có chữ ký',
               'It is fully encrypted and unreadable without the secret key|||Nó được mã hoá hoàn toàn và không đọc được nếu không có khoá bí mật',
-              'It is stored only on the server, never sent to the client|||Nó chỉ lưu trên server, không bao giờ gửi cho client',
+              'The server keeps the payload in its session store|||Server giữ payload trong kho session',
               'It cannot contain a user id|||Nó không thể chứa user id',
             ],
             correctIndex: 0,
@@ -174,8 +174,8 @@ ${phanFE(7)}
           {
             question: 'Why hash a password instead of encrypting it?|||Vì sao hash một mật khẩu thay vì mã hoá nó?',
             options: [
-              'Hashing is one-way — you never need to recover the original password, only compare hashes|||Hash là một chiều — bạn không bao giờ cần lấy lại mật khẩu gốc, chỉ so hash',
-              'Hashing is reversible and faster to decrypt|||Hash đảo ngược được và giải mã nhanh hơn',
+              'Login only needs to verify the password|||Đăng nhập chỉ cần đối chiếu mật khẩu',
+              'You can recover a hashed password with a key|||Bạn dùng khoá để khôi phục mật khẩu đã hash',
               'Encryption cannot be used on strings|||Mã hoá không dùng được trên chuỗi',
               'Hashing and encryption are the same thing|||Hash và mã hoá là một',
             ],
@@ -185,10 +185,10 @@ ${phanFE(7)}
           {
             question: 'What does salting a password before hashing accomplish?|||Salting một mật khẩu trước khi hash làm được gì?',
             options: [
-              'Makes identical passwords produce different hashes, defeating precomputed rainbow tables|||Khiến mật khẩu giống nhau tạo ra hash khác nhau, đánh bại bảng rainbow table tính sẵn',
-              'Makes the password shorter|||Làm mật khẩu ngắn hơn',
-              'Encrypts the password so it can be recovered|||Mã hoá mật khẩu để có thể lấy lại',
-              'Removes the need for a password entirely|||Loại bỏ hoàn toàn nhu cầu mật khẩu',
+              'Makes equal passwords yield different hashes|||Mật khẩu giống nhau tạo hash khác nhau',
+              'Turns the password into a shorter string|||Biến mật khẩu thành chuỗi ngắn hơn',
+              'Allows the original password to be recovered|||Cho phép khôi phục mật khẩu ban đầu',
+              'Lets the user log in without a password|||Cho phép người dùng đăng nhập không cần mật khẩu',
             ],
             correctIndex: 0,
             points: 1,
@@ -196,21 +196,21 @@ ${phanFE(7)}
           {
             question: 'Why is bcrypt deliberately slow?|||Vì sao bcrypt cố tình chậm?',
             options: [
-              'It makes brute-force guessing attacks impractically slow, while one real login check is barely noticeable|||Nó khiến tấn công brute-force đoán mật khẩu chậm đến mức bất khả thi, trong khi một lần kiểm đăng nhập thật gần như không cảm nhận được',
-              'To save server memory|||Để tiết kiệm bộ nhớ server',
+              'To make repeated guesses expensive|||Để tăng chi phí thử mật khẩu nhiều lần',
+              'To reduce server memory use|||Để giảm bộ nhớ server sử dụng',
               'Slow hashing is a bug that developers tolerate|||Hash chậm là một lỗi mà lập trình viên chấp nhận',
-              'It has nothing to do with security|||Nó không liên quan gì đến bảo mật',
+              'It reduces the size of stored hashes|||Nó giảm kích thước hash được lưu',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'What does a "CORS error" in the browser console actually mean?|||Một "lỗi CORS" trong console trình duyệt thực sự nghĩa là gì?',
+            question: 'What does a CORS error in the browser console mean for a cross-origin fetch?|||Lỗi CORS trong console của trình duyệt có nghĩa gì với fetch khác origin?',
             options: [
-              'The browser blocked your own JavaScript from reading a cross-origin response because the server did not allow it — not a server crash|||Trình duyệt chặn chính JavaScript của bạn đọc phản hồi khác origin vì server không cho phép — không phải server sập',
-              'The server is offline|||Server đang offline',
+              'The browser blocked cross-origin access|||Trình duyệt chặn truy cập khác origin',
+              'The server is offline|||Server không hoạt động',
               'The user\'s password is wrong|||Mật khẩu người dùng sai',
-              'CORS errors also happen in curl and Postman|||Lỗi CORS cũng xảy ra trong curl và Postman',
+              'The browser blocks all requests from Postman|||Trình duyệt chặn mọi request từ Postman',
             ],
             correctIndex: 0,
             points: 1,

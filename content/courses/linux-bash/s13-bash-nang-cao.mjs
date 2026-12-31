@@ -3023,7 +3023,7 @@ ${slide('lx-13', 30, 'Bảng tra nhanh Chương 13 (2/2): tốc độ và chuyê
             question: "A script starting with #!/bin/bash works on the Ubuntu VPS. On a teammate's Mac it prints \"declare: -A: invalid option\" and then gives wrong ports. What is the right fix?|||Một script mở đầu bằng #!/bin/bash chạy tốt trên VPS Ubuntu. Trên Mac của bạn cùng nhóm nó in \"declare: -A: invalid option\" rồi cho ra cổng sai. Cách sửa đúng là gì?",
             options: [
               "Add set -e so it stops at the error|||Thêm set -e để nó dừng ở chỗ lỗi",
-              "Install Bash and use #!/usr/bin/env bash.|||Cài Bash rồi dùng #!/usr/bin/env bash.",
+              "Install Bash and use #!/usr/bin/env bash|||Cài Bash rồi dùng #!/usr/bin/env bash",
               "Replace declare -A with declare -a|||Thay declare -A bằng declare -a",
               "Run it with zsh, which has associative arrays|||Chạy bằng zsh, vì zsh có mảng kết hợp",
             ],

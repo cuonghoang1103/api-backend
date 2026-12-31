@@ -833,11 +833,11 @@ ${slide('git-10', 17, 'Bảng tra nhanh Chương 10')}
         timeLimitSeconds: 1500,
         questions: [
           {
-            question: 'You are halfway through feature/gio-hang: files edited, node_modules installed for this branch, dev server running. The team lead needs an urgent fix on main now. What keeps your current setup completely untouched?|||Bạn đang làm dở feature/gio-hang: file đang sửa, node_modules cài cho đúng nhánh này, dev server đang chạy. Trưởng nhóm cần vá gấp trên main ngay. Cách nào giữ nguyên hoàn toàn chỗ bạn đang làm?',
+            question: 'You need an urgent fix on main while feature/gio-hang has edits, installed dependencies and a running dev server. Which option keeps that folder intact and shares local branches with the fix folder?|||Bạn cần sửa gấp trên main khi feature/gio-hang đang có thay đổi, thư viện đã cài và dev server đang chạy. Cách nào giữ nguyên thư mục đó và dùng chung nhánh cục bộ với thư mục sửa lỗi?',
             options: [
               'git stash, git switch main, fix, then switch back and git stash pop|||git stash, git switch main, vá, rồi switch về và git stash pop',
               'Commit the half-done work as "wip", switch to main, fix, switch back|||Commit phần dở thành "wip", switch sang main, vá, rồi switch về',
-              'git worktree add -b hotfix/login ../do-an-hotfix main, and fix it in that folder|||git worktree add -b hotfix/login ../do-an-hotfix main, rồi vá trong thư mục đó',
+              'git worktree add -b hotfix/login ../do-an-hotfix main and fix it there|||Dùng git worktree add -b hotfix/login ../do-an-hotfix main rồi sửa ở đó',
               'git clone the repository again into a second folder and fix it there|||git clone lại kho vào một thư mục thứ hai rồi vá ở đó',
             ],
             correctIndex: 2, points: 1,
@@ -846,7 +846,7 @@ ${slide('git-10', 17, 'Bảng tra nhanh Chương 10')}
           {
             question: 'Last week you deleted ../do-an-hotfix with rm -rf. Today "git switch hotfix/login" prints: fatal: ’hotfix/login’ is already used by worktree at ’~/do-an-hotfix’. What fixes it without losing anything?|||Tuần trước bạn xoá ../do-an-hotfix bằng rm -rf. Hôm nay "git switch hotfix/login" báo: fatal: ’hotfix/login’ is already used by worktree at ’~/do-an-hotfix’. Cách nào sửa mà không mất gì?',
             options: [
-              'git worktree prune — it removes the record of a worktree whose folder no longer exists|||git worktree prune — xoá bản ghi của worktree có thư mục không còn tồn tại',
+              'Run git worktree prune to remove the stale worktree record|||Chạy git worktree prune để xoá bản ghi của worktree đã mất',
               'git branch -D hotfix/login, then recreate the branch from main|||git branch -D hotfix/login, rồi tạo lại nhánh từ main',
               'git fetch --prune, so Git notices the folder is gone|||git fetch --prune để Git nhận ra thư mục đã mất',
               'git stash, then git switch hotfix/login again|||git stash, rồi git switch hotfix/login lần nữa',
@@ -860,7 +860,7 @@ ${slide('git-10', 17, 'Bảng tra nhanh Chương 10')}
               'vendor/ui-kit is an executable file tracked by Git|||vendor/ui-kit là một file thực thi được Git theo dõi',
               'vendor/ui-kit is a symbolic link to another folder|||vendor/ui-kit là một liên kết tượng trưng tới thư mục khác',
               'vendor/ui-kit is a large file stored in Git LFS|||vendor/ui-kit là một file lớn lưu trong Git LFS',
-              'A gitlink: a pointer to exactly one commit of another repository (a submodule)|||Một gitlink: con trỏ tới đúng một commit của một kho khác (một submodule)',
+              'A gitlink pointing to one commit of a separate repository|||Gitlink trỏ tới một commit cụ thể trong repo khác',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: Mode 160000 is a gitlink — the tree stores one commit hash from the ui-kit repository, not its files (git cat-file -p HEAD:vendor shows "160000 commit 1649e84…"). An executable file is 100755 and a symlink is 120000. An LFS file is an ordinary 100644 blob whose content happens to be a pointer text, so its mode would not change.|||VI: Mode 160000 là gitlink — tree lưu một mã băm commit của kho ui-kit, không lưu file của nó (git cat-file -p HEAD:vendor in ra "160000 commit 1649e84…"). File thực thi là 100755, symlink là 120000. File LFS là một blob 100644 bình thường mà nội dung tình cờ là đoạn chữ con trỏ, nên mode của nó không đổi.',
@@ -869,18 +869,18 @@ ${slide('git-10', 17, 'Bảng tra nhanh Chương 10')}
             question: 'You committed Badge inside vendor/ui-kit, committed the new pin in do-an-swp, and ran git push in do-an-swp only. Your teammate’s git clone --recurse-submodules now fails with "upload-pack: not our ref da584d6…". What is the fix?|||Bạn commit Badge bên trong vendor/ui-kit, commit ghim mới trong do-an-swp, rồi chỉ chạy git push ở do-an-swp. Giờ git clone --recurse-submodules của bạn cùng nhóm hỏng với "upload-pack: not our ref da584d6…". Sửa thế nào?',
             options: [
               'Your teammate should run git submodule update --remote instead|||Bạn cùng nhóm nên chạy git submodule update --remote thay vào đó',
-              'Push the submodule commit: git -C vendor/ui-kit push — the parent pins a commit that only exists on your machine|||Push commit của submodule: git -C vendor/ui-kit push — kho cha đang ghim một commit chỉ có trên máy bạn',
-              'Your teammate needs -c protocol.file.allow=always to fetch it|||Bạn cùng nhóm cần -c protocol.file.allow=always để lấy được nó',
+              'Push the missing submodule commit with git -C vendor/ui-kit push|||Push commit submodule còn thiếu bằng git -C vendor/ui-kit push',
+              'Your teammate must fetch the submodule with --depth 1|||Đồng đội cần fetch submodule với --depth 1',
               'Force-push do-an-swp so the server recalculates the submodule|||Force-push do-an-swp để máy chủ tính lại submodule',
             ],
             correctIndex: 1, points: 1,
-            explanation: 'EN: The parent commit on the server points at da584d6, but da584d6 was never pushed to ui-kit.git, so nobody else can fetch it. Push the submodule, and the same clone succeeds. update --remote is tempting because it "makes the error go away", but it silently checks out a different commit than the one the project pinned. protocol.file.allow only matters for local-path URLs and would give a different error ("transport ’file’ not allowed"). Next time, git push --recurse-submodules=check refuses the parent push before the damage.|||VI: Commit của kho cha trên máy chủ trỏ tới da584d6, nhưng da584d6 chưa bao giờ được push lên ui-kit.git, nên không ai khác lấy được. Push submodule lên là lần clone y hệt chạy ngay. update --remote hấp dẫn vì nó "làm lỗi biến mất", nhưng nó âm thầm checkout một commit khác với commit dự án đã ghim. protocol.file.allow chỉ liên quan tới URL là đường dẫn trên đĩa và sẽ báo lỗi khác ("transport ’file’ not allowed"). Lần sau, git push --recurse-submodules=check từ chối push kho cha trước khi kịp gây hại.',
+            explanation: 'EN: The parent points to da584d6 but the submodule remote lacks that commit. Push it from vendor/ui-kit. A shallow fetch cannot supply a missing commit. update --remote can select a different revision from the one the parent pins.|||VI: Repo cha trỏ tới da584d6 nhưng remote của submodule chưa có commit đó. Bạn push từ vendor/ui-kit. Fetch nông không lấy được commit chưa có trên remote. update --remote có thể chọn bản khác với bản repo cha đang ghim.',
           },
           {
             question: 'You ran git submodule update --remote and your app now uses the new Toast component. Two days later your teammates still have the old ui-kit, and git status -s on your machine shows " M vendor/ui-kit". Why?|||Bạn chạy git submodule update --remote và app đã dùng được component Toast mới. Hai ngày sau các bạn cùng nhóm vẫn ở ui-kit cũ, còn git status -s trên máy bạn báo " M vendor/ui-kit". Vì sao?',
             options: [
               'They must each run git submodule update --remote themselves|||Mỗi người phải tự chạy git submodule update --remote',
-              'Moving the pin is a change in do-an-swp: you still have to git add vendor/ui-kit, commit and push it|||Dời ghim là một thay đổi trong do-an-swp: bạn vẫn phải git add vendor/ui-kit, commit rồi push nó',
+              'Stage, commit and push the new submodule pointer in do-an-swp|||Stage, commit rồi push con trỏ submodule mới trong do-an-swp',
               'They need git config submodule.recurse true before pulling|||Họ cần git config submodule.recurse true trước khi pull',
               'The Toast commit was not tagged, so submodules ignore it|||Commit Toast chưa gắn tag nên submodule bỏ qua nó',
             ],
@@ -890,7 +890,7 @@ ${slide('git-10', 17, 'Bảng tra nhanh Chương 10')}
           {
             question: 'Your SWP391 team (5 people, most only know add/commit/push) shares a private ui-kit repository. You cannot run a package registry, updates come about once a week, and you rarely send changes back. Which setup causes the least pain?|||Nhóm SWP391 của bạn (5 người, đa số chỉ biết add/commit/push) dùng chung một kho ui-kit riêng tư. Không dựng được registry gói, khoảng một tuần cập nhật một lần, và hiếm khi gửi sửa đổi ngược lại. Cách nào ít khổ nhất?',
             options: [
-              'git subtree add --prefix vendor/ui-kit … --squash, with the pull command written into a script|||git subtree add --prefix vendor/ui-kit … --squash, và viết lệnh pull vào một script',
+              'Use git subtree with a script for pulling updates|||Dùng git subtree và script để kéo bản cập nhật',
               'git submodule add, and remind everyone to clone with --recurse-submodules|||git submodule add, rồi nhắc mọi người clone với --recurse-submodules',
               'git clone ui-kit inside the project folder and add it to .gitignore|||git clone ui-kit vào trong thư mục dự án rồi thêm nó vào .gitignore',
               'Track the whole vendor/ui-kit folder with Git LFS|||Theo dõi cả thư mục vendor/ui-kit bằng Git LFS',
@@ -901,10 +901,10 @@ ${slide('git-10', 17, 'Bảng tra nhanh Chương 10')}
           {
             question: 'After git sparse-checkout set apps/web packages/ui, find apps packages -type f | wc -l prints 80 but git ls-files | wc -l prints 202. What is going on?|||Sau git sparse-checkout set apps/web packages/ui, find apps packages -type f | wc -l in ra 80 nhưng git ls-files | wc -l in ra 202. Chuyện gì đang xảy ra?',
             options: [
-              'The clone is corrupted — 122 files failed to download|||Bản clone bị hỏng — 122 file tải về thất bại',
+              'The clone failed to download 122 files|||Bản clone tải thiếu 122 file',
               'sparse-checkout deleted the other packages from history, but the index is stale|||sparse-checkout đã xoá các gói kia khỏi lịch sử, chỉ là index chưa cập nhật',
               'You forgot git sparse-checkout reapply after set|||Bạn quên chạy git sparse-checkout reapply sau set',
-              'Normal: sparse-checkout only limits what is written to disk; the index and history still know all 202 files|||Bình thường: sparse-checkout chỉ giới hạn thứ được ghi ra đĩa; index và lịch sử vẫn biết đủ 202 file',
+              'The index lists all files, but only 80 are checked out|||Index liệt kê đủ file, nhưng chỉ 80 file được checkout',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: sparse-checkout changes the working directory only. The other packages are still tracked and still in history — git log -- apps/admin keeps working, and disable writes them back. It never deletes anything from history, so "stale index" is wrong. reapply is for when patterns changed without being applied; set already applies them. Nothing failed to download: these are exactly the numbers from our test run.|||VI: sparse-checkout chỉ đổi thư mục làm việc. Các gói kia vẫn được theo dõi và vẫn nằm trong lịch sử — git log -- apps/admin vẫn chạy, và disable sẽ ghi chúng ra lại. Nó không bao giờ xoá gì khỏi lịch sử, nên "index chưa cập nhật" là sai. reapply dành cho lúc mẫu đã đổi mà chưa được áp; set đã áp luôn rồi. Cũng không có gì tải hỏng: đây đúng là những con số của lần chạy thử.',
@@ -912,9 +912,9 @@ ${slide('git-10', 17, 'Bảng tra nhanh Chương 10')}
           {
             question: 'You cloned the monorepo with --filter=blob:none --sparse and only checked out apps/web. Now you run git show HEAD:apps/admin/f2.txt. What happens?|||Bạn clone monorepo với --filter=blob:none --sparse và chỉ checkout apps/web. Giờ bạn chạy git show HEAD:apps/admin/f2.txt. Chuyện gì xảy ra?',
             options: [
-              'An error: that blob was filtered out and can never be read from this clone|||Báo lỗi: blob đó đã bị lọc và không bao giờ đọc được từ bản clone này',
+              'The server omitted that blob, so this clone cannot read it|||Máy chủ đã bỏ qua blob đó nên bản clone này không đọc được',
               'An empty file, because apps/admin is outside the sparse cone|||Một file rỗng, vì apps/admin nằm ngoài vùng cone',
-              'Git fetches the missing blob from the server on demand and prints it (it needs network access)|||Git tự lấy blob còn thiếu từ máy chủ khi cần rồi in ra (cần có mạng)',
+              'Git fetches the missing blob on demand and prints its contents|||Git tải blob còn thiếu theo yêu cầu rồi in nội dung file',
               'You must run git sparse-checkout disable before Git will show it|||Bạn phải chạy git sparse-checkout disable thì Git mới cho xem',
             ],
             correctIndex: 2, points: 1,
@@ -924,7 +924,7 @@ ${slide('git-10', 17, 'Bảng tra nhanh Chương 10')}
             question: 'A teammate who never installed git-lfs clones the design repository. The clone says "done.", but Photoshop cannot open design/hero.psd, and ls -l shows it is 132 bytes. What happened and what fixes it?|||Một bạn cùng nhóm chưa từng cài git-lfs clone kho thiết kế. Clone báo "done.", nhưng Photoshop không mở được design/hero.psd, và ls -l cho thấy nó nặng 132 byte. Chuyện gì đã xảy ra và sửa thế nào?',
             options: [
               'The clone was interrupted; delete the folder and clone again|||Clone bị ngắt giữa chừng; xoá thư mục rồi clone lại',
-              'They got the LFS pointer file; install git-lfs, run git lfs install, then git lfs pull|||Họ nhận được file con trỏ LFS; cài git-lfs, chạy git lfs install, rồi git lfs pull',
+              'They got an LFS pointer. Install Git LFS and run git lfs pull|||Bạn ấy nhận file con trỏ LFS. Cài Git LFS rồi chạy git lfs pull',
               'GitHub truncates files over 100 MB; ask the designer to export a smaller file|||GitHub cắt file trên 100 MB; nhờ bạn thiết kế xuất file nhỏ hơn',
               'Remove -text from .gitattributes so Git stops converting the file|||Bỏ -text khỏi .gitattributes để Git thôi chuyển đổi file',
             ],
@@ -937,7 +937,7 @@ ${slide('git-10', 17, 'Bảng tra nhanh Chương 10')}
               'git gc --aggressive, so Git recompresses the video|||git gc --aggressive để Git nén lại video',
               'git lfs prune, which clears LFS files that are no longer needed|||git lfs prune, lệnh dọn các file LFS không còn cần',
               'Running git lfs track "*.mp4" again and recommitting .gitattributes|||Chạy lại git lfs track "*.mp4" rồi commit lại .gitattributes',
-              'Rewriting history with git lfs migrate import (or filter-repo), then everyone re-clones|||Viết lại lịch sử bằng git lfs migrate import (hoặc filter-repo), rồi mọi người clone lại',
+              'Migrate existing history with git lfs migrate import|||Chuyển lịch sử cũ bằng git lfs migrate import',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: LFS only affects files added after track; the video already sits in history as a normal 3 MB blob (git cat-file -s HEAD:intro.mp4 prints 3145728, and git lfs migrate info shows it). Only rewriting history moves it into LFS, with the usual cost: new hashes and a re-clone for everyone (Chapter 8). gc cannot shrink random video bytes, lfs prune only deletes old local LFS copies, and re-running track changes nothing about commits that already exist.|||VI: LFS chỉ tác động tới file add sau track; video đã nằm trong lịch sử dưới dạng một blob 3 MB bình thường (git cat-file -s HEAD:intro.mp4 in 3145728, và git lfs migrate info cũng chỉ ra nó). Chỉ viết lại lịch sử mới chuyển được nó vào LFS, kèm cái giá quen thuộc: mã băm mới và ai cũng phải clone lại (Chương 8). gc không nén được các byte video vốn đã nén, lfs prune chỉ xoá bản LFS cũ trên máy, còn chạy lại track không đổi gì ở những commit đã có.',
@@ -945,70 +945,70 @@ ${slide('git-10', 17, 'Bảng tra nhanh Chương 10')}
           /* FE 11 */
           {
             question: 'Which command creates a folder ../hotfix holding a new branch hotfix/login started from main?|||Which command creates a folder ../hotfix holding a new branch hotfix/login started from main?',
-            options: ['git clone . ../hotfix -b hotfix/login', 'git worktree add ../hotfix -b hotfix/login main', 'git switch -c hotfix/login ../hotfix', 'git branch hotfix/login ../hotfix main'],
+            options: ['git clone -b hotfix/login --single-branch . ../hotfix', 'git worktree add ../hotfix -b hotfix/login main', 'git switch -c hotfix/login ../hotfix', 'git branch hotfix/login ../hotfix main'],
             correctIndex: 1, points: 1,
             explanation: 'EN: worktree add <path> -b <new-branch> <start-point> adds a second working folder that shares the same .git — no second clone, no stash.|||VI: worktree add <đường-dẫn> -b <nhánh-mới> <điểm-bắt-đầu> thêm một thư mục làm việc thứ hai dùng chung .git — không cần clone lần hai, không cần stash.',
           },
           /* FE 12 */
           {
             question: 'git worktree remove ../hotfix prints "contains modified or untracked files, use --force to delete it". What is true?|||git worktree remove ../hotfix prints "contains modified or untracked files, use --force to delete it". What is true?',
-            options: ['The branch hotfix/login has been deleted', 'The folder was removed but the branch was kept', 'The worktree is locked by another user', 'Nothing was removed; Git protects uncommitted work unless you add --force'],
+            options: ['The branch hotfix/login has been deleted', 'The folder was removed but the branch was kept', 'The worktree is locked by another user', 'Git kept the worktree to protect local edits'],
             correctIndex: 3, points: 1,
             explanation: 'EN: Tested: exit code 128 and the folder was still there. Commit or discard the changes first; --force throws them away.|||VI: Đã thử: mã thoát 128 và thư mục vẫn còn. Commit hoặc bỏ thay đổi trước; --force sẽ vứt chúng đi.',
           },
           /* FE 13 */
           {
-            question: 'A teammate ran a plain git clone of a repository with a submodule, and libs/ui is an empty folder. What fixes it?|||A teammate ran a plain git clone of a repository with a submodule, and libs/ui is an empty folder. What fixes it?',
-            options: ['git submodule update --init --recursive', 'git pull --all', 'git checkout libs/ui', 'git fetch --tags'],
+            question: 'A teammate ran a plain git clone of a repository with a submodule, and libs/ui is an empty folder. Which command initializes it and checks out the recorded commit?|||Đồng đội chạy git clone thông thường cho repo có submodule. Thư mục libs/ui rỗng. Lệnh nào khởi tạo và checkout commit đã ghi?',
+            options: ['git submodule update --init', 'git submodule init', 'git submodule update --remote', 'git submodule sync --recursive'],
             correctIndex: 0, points: 1,
             explanation: 'EN: A plain clone records the submodule but does not fetch it (tested: 0 entries). update --init clones it at the pinned commit; next time use git clone --recurse-submodules.|||VI: Clone trần ghi nhận submodule nhưng không tải nó (đã thử: 0 mục). update --init clone nó ở đúng commit đã ghim; lần sau dùng git clone --recurse-submodules.',
           },
           /* FE 14 */
           {
-            question: 'Which file records the path and URL of each submodule?|||Which file records the path and URL of each submodule?',
-            options: ['.git/config only', '.gitattributes', '.gitmodules', '.git/modules.txt'],
+            question: 'Which tracked file records the path and URL of each submodule?|||File nào được Git theo dõi và ghi đường dẫn cùng URL của từng submodule?',
+            options: ['.git/config', '.gitattributes', '.gitmodules', '.git/modules.txt'],
             correctIndex: 2, points: 1,
             explanation: 'EN: git submodule add writes .gitmodules with path and url (tested) and you commit it; the pinned commit itself is the 160000 entry in the tree.|||VI: git submodule add ghi .gitmodules có path và url (đã thử) và bạn commit nó; commit được ghim nằm ở mục 160000 trong tree.',
           },
           /* FE 15 */
           {
             question: 'git clone --depth 1 gave you one commit. Which command downloads the full history later?|||git clone --depth 1 gave you one commit. Which command downloads the full history later?',
-            options: ['git pull --all', 'git fetch --depth=0', 'git clone --full', 'git fetch --unshallow'],
+            options: ['git pull --all', 'git fetch --depth=1 origin', 'git clone --full', 'git fetch --unshallow'],
             correctIndex: 3, points: 1,
             explanation: 'EN: Tested: log showed 1 commit and is-shallow-repository true; after git fetch --unshallow it showed 3 commits and false.|||VI: Đã thử: log có 1 commit và is-shallow-repository là true; sau git fetch --unshallow thì có 3 commit và false.',
           },
           /* FE 16 */
           {
             question: 'What does git clone --filter=blob:none download up front?|||What does git clone --filter=blob:none download up front?',
-            options: ['Only the latest commit and its files', 'All commits and trees; file contents are fetched when needed', 'All file contents but no commits', 'Only the folders listed in sparse-checkout'],
+            options: ['Only the latest commit and its files', 'Commits, trees and blobs needed for checkout', 'All file contents but no commits', 'Only the folders listed in sparse-checkout'],
             correctIndex: 1, points: 1,
             explanation: 'EN: A blobless partial clone keeps full history (log, blame on demand) but fetches blobs lazily. "Only the latest commit" describes a shallow clone.|||VI: Partial clone không blob giữ đủ lịch sử (log, blame khi cần) nhưng tải blob khi dùng tới. "Chỉ commit mới nhất" là mô tả của shallow clone.',
           },
           /* FE 17 */
           {
             question: 'You work in a sparse checkout limited to apps/web. Which command brings back the whole working tree?|||You work in a sparse checkout limited to apps/web. Which command brings back the whole working tree?',
-            options: ['git sparse-checkout disable', 'git checkout --all', 'git clean -fd', 'git reset --hard'],
+            options: ['git sparse-checkout disable', 'git checkout --force apps/web', 'git clean -fd', 'git reset --hard'],
             correctIndex: 0, points: 1,
             explanation: 'EN: Tested: 3 files with sparse-checkout set apps/web, 6 files after disable. reset --hard keeps the sparse rules; clean deletes untracked files.|||VI: Đã thử: 3 file với sparse-checkout set apps/web, 6 file sau disable. reset --hard vẫn giữ luật sparse; clean xoá file chưa theo dõi.',
           },
           /* FE 18 */
           {
             question: 'What does Git store in the repository for a file tracked by Git LFS?|||What does Git store in the repository for a file tracked by Git LFS?',
-            options: ['A compressed copy of the whole file', 'Only the file name', 'A small text pointer with the sha256 oid and the size', 'A delta against the previous version'],
+            options: ['A compressed copy of the whole file', 'Only the file name', 'A text pointer with the object ID and size', 'A delta against the previous version'],
             correctIndex: 2, points: 1,
             explanation: 'EN: The commit holds a pointer file (version / oid sha256:… / size …); the real bytes live on the LFS server. Without git-lfs installed you see that pointer instead of the file.|||VI: Commit chứa một file con trỏ (version / oid sha256:… / size …); dữ liệu thật nằm ở máy chủ LFS. Không cài git-lfs thì bạn thấy con trỏ đó thay vì file.',
           },
           /* FE 19 */
           {
             question: 'What is the main advantage of git subtree over submodules for a student team?|||What is the main advantage of git subtree over submodules for a student team?',
-            options: ['Teammates get the files with a normal clone and need no extra commands', 'It keeps the two histories completely separate', 'It downloads the other repository on demand', 'It only works together with Git LFS'],
+            options: ['A normal clone includes the files directly', 'It keeps the two histories completely separate', 'It downloads the other repository on demand', 'It only works together with Git LFS'],
             correctIndex: 0, points: 1,
             explanation: 'EN: A subtree copies the files into your own history, so clone/pull just work. Keeping histories separate and pinned is the submodule model, with its extra commands.|||VI: Subtree chép file vào chính lịch sử của bạn, nên clone/pull chạy như thường. Giữ lịch sử tách rời và ghim commit là mô hình submodule, kèm các lệnh phụ của nó.',
           },
           /* FE 20 */
           {
             question: 'A monorepo has apps/web and apps/api. Which workflow trigger runs the web CI only when web files change?|||A monorepo has apps/web and apps/api. Which workflow trigger runs the web CI only when web files change?',
-            options: ['on: push: branches: [ apps/web ]', 'on: push: paths: [ "apps/web/**" ]', 'on: changed: folder: apps/web', 'on: push: tags: [ apps/web ]'],
+            options: ['on: push: branches: [ "apps/web/**" ]', 'on: push: paths: [ "apps/web/**" ]', 'on: changed: folder: apps/web', 'on: push: tags: [ apps/web ]'],
             correctIndex: 1, points: 1,
             explanation: 'EN: The paths filter limits the trigger to commits touching matching files. branches and tags filter by ref names, not by folders.|||VI: Bộ lọc paths giới hạn kích hoạt vào các commit có đụng file khớp mẫu. branches và tags lọc theo tên ref, không theo thư mục.',
           },

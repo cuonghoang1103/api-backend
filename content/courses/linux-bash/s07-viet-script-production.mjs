@@ -3567,7 +3567,7 @@ ${slide('lx-07', 31, 'Bảng tra nhanh Chương 7 (2/2): dọn dẹp, khoá, g�
             question: 'deploy.sh has "set -euo pipefail", then "cd /srv/ap && git pull && docker compose up -d", then echo "Deploy xong". /srv/ap does not exist. What happens?|||deploy.sh có "set -euo pipefail", rồi "cd /srv/ap && git pull && docker compose up -d", rồi echo "Deploy xong". /srv/ap không tồn tại. Chuyện gì xảy ra?',
             options: [
               'The cd error is printed and the script stops with exit 1|||In lỗi của cd rồi script dừng với mã 1',
-              'The cd error appears, then "Deploy xong". Exit status 0.|||Lỗi cd, rồi "Deploy xong". Mã thoát 0.',
+              'The cd error appears, then "Deploy xong". Exit status 0|||Lỗi cd, rồi "Deploy xong". Mã thoát 0',
               'Nothing is printed and the exit code is 0|||Không in gì và mã thoát là 0',
               'cd, git and docker each print an error, then exit 1|||cd, git và docker đều in lỗi, rồi thoát mã 1',
             ],
@@ -3614,7 +3614,7 @@ ${slide('lx-07', 31, 'Bảng tra nhanh Chương 7 (2/2): dọn dẹp, khoá, g�
           {
             question: 'A script parses flags with: while getopts ":vo:fh" opt; do … done; shift $((OPTIND - 1)). You run: ./go.sh a.log -v. What happens to -v?|||Một script đọc cờ bằng: while getopts ":vo:fh" opt; do … done; shift $((OPTIND - 1)). Bạn chạy: ./go.sh a.log -v. Chuyện gì xảy ra với -v?',
             options: [
-              'It stays in "$@" because getopts stops at a.log.|||Nó vẫn nằm trong "$@" vì getopts dừng ở a.log.',
+              'It stays in "$@" because getopts stops at a.log|||Nó vẫn nằm trong "$@" vì getopts dừng ở a.log',
               'It is parsed normally; verbose=1|||Nó được đọc bình thường; verbose=1',
               'getopts prints "unknown option" and exits 2|||getopts in "unknown option" và thoát mã 2',
               'getopts reorders the arguments and moves -v first|||getopts sắp lại các tham số và đưa -v lên đầu',
@@ -3629,7 +3629,7 @@ ${slide('lx-07', 31, 'Bảng tra nhanh Chương 7 (2/2): dọn dẹp, khoá, g�
               'The script dies at once with exit 130 and prints nothing|||Script chết ngay với mã 130 và không in gì',
               'It prints "caught Ctrl-C" and "cleanup", then exits 130|||In "bắt Ctrl-C" và "dọn dẹp", rồi thoát mã 130',
               'It prints only "cleanup" and exits 0|||Chỉ in "dọn dẹp" và thoát mã 0',
-              'It prints all three messages in order and exits 0.|||In cả ba thông báo theo thứ tự rồi thoát với mã 0.',
+              'It prints all three messages in order and exits 0|||In cả ba thông báo theo thứ tự rồi thoát với mã 0',
             ],
             correctIndex: 3,
             points: 1,
@@ -3639,7 +3639,7 @@ ${slide('lx-07', 31, 'Bảng tra nhanh Chương 7 (2/2): dọn dẹp, khoá, g�
             question: 'In Bash 5.2 on Ubuntu, a script creates tmpdir with mktemp -d and sets trap \'rm -rf "$tmpdir"\' EXIT. Assume the trap is installed, the directory is writable and no other traps are set. When does the directory remain on disk?|||Trong Bash 5.2 trên Ubuntu, script tạo tmpdir bằng mktemp -d rồi đặt trap \'rm -rf "$tmpdir"\' EXIT. Giả sử trap đã được đặt, thư mục có quyền ghi và không có trap khác. Khi nào thư mục còn trên đĩa?',
             options: [
               'The user presses Ctrl-C|||Người dùng nhấn Ctrl-C',
-              'The process receives SIGKILL.|||Tiến trình nhận SIGKILL.',
+              'The process receives SIGKILL|||Tiến trình nhận SIGKILL',
               'A command fails under set -e|||Một lệnh hỏng dưới set -e',
               'systemctl stop sends SIGTERM|||systemctl stop gửi SIGTERM',
             ],
@@ -3652,7 +3652,7 @@ ${slide('lx-07', 31, 'Bảng tra nhanh Chương 7 (2/2): dọn dẹp, khoá, g�
             options: [
               'Add set -x|||Thêm set -x',
               'Replace set -e with set -o errexit|||Đổi set -e thành set -o errexit',
-              'Add set -E to inherit ERR in main.|||Thêm set -E để main kế thừa trap ERR.',
+              'Add set -E to inherit ERR in main|||Thêm set -E để main kế thừa trap ERR',
               'Move the trap into an EXIT handler|||Chuyển bẫy vào một bộ xử lý EXIT',
             ],
             correctIndex: 2,

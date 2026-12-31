@@ -110,7 +110,7 @@ ${phanFE(10)}
           {
             question: 'What should you do BEFORE writing real code to solve a new problem?|||Bạn nên làm gì TRƯỚC KHI viết code thật để giải một vấn đề mới?',
             options: [
-              'Restate the problem and list the steps in plain language (pseudocode)|||Diễn đạt lại vấn đề và liệt kê các bước bằng ngôn ngữ thường (pseudocode)',
+              'State the goal and sketch the steps in plain language|||Nêu mục tiêu và phác thảo các bước bằng ngôn ngữ thường',
               'Write the most complex, general solution first|||Viết lời giải phức tạp, tổng quát nhất trước',
               'Handle every edge case before anything works|||Xử lý mọi trường hợp biên trước khi có gì chạy được',
               'Start typing code and see what happens|||Bắt đầu gõ code và xem chuyện gì xảy ra',
@@ -121,7 +121,7 @@ ${phanFE(10)}
           {
             question: 'In decomposing a problem, what comes right after solving the simplest version?|||Khi chia nhỏ một vấn đề, cái gì đến ngay sau khi giải phiên bản đơn giản nhất?',
             options: [
-              'Extend it: add edge cases and requirements one at a time, testing after each|||Mở rộng: thêm trường hợp biên và yêu cầu từng cái một, kiểm sau mỗi lần',
+              'Add and test one requirement at a time|||Thêm và kiểm tra từng yêu cầu',
               'Delete the plan and start over|||Xoá kế hoạch và bắt đầu lại',
               'Immediately ship it to production|||Lập tức đưa lên production',
               'Rewrite it in a different language|||Viết lại bằng ngôn ngữ khác',
@@ -132,8 +132,8 @@ ${phanFE(10)}
           {
             question: 'You see "TypeError: Cannot read properties of undefined (reading name) at app.js:14". What should you check FIRST?|||Bạn thấy "TypeError: Cannot read properties of undefined (reading name) at app.js:14". Bạn nên kiểm cái gì TRƯỚC TIÊN?',
             options: [
-              'Line 14 of app.js — the exact location the error points to|||Dòng 14 của app.js — vị trí chính xác mà lỗi chỉ tới',
-              'A random unrelated file|||Một file ngẫu nhiên không liên quan',
+              'The value used on line 14 of app.js|||Giá trị dùng ở dòng 14 của app.js',
+              'The first line of app.js|||Dòng đầu tiên của app.js',
               'Delete the whole function and rewrite it blindly|||Xoá cả hàm và viết lại mù quáng',
               'Ignore it, the app will still work|||Bỏ qua nó, app vẫn sẽ chạy',
             ],
@@ -143,8 +143,8 @@ ${phanFE(10)}
           {
             question: 'What does a stack trace tell you?|||Một stack trace cho bạn biết điều gì?',
             options: [
-              'The chain of function calls that led to the error, most recent call first|||Chuỗi lời gọi hàm dẫn tới lỗi, cuộc gọi gần nhất trước tiên',
-              'How many lines of code the project has|||Dự án có bao nhiêu dòng code',
+              'The chain of calls leading to the error|||Chuỗi lời gọi dẫn tới lỗi',
+              'The total lines of code in the whole project|||Tổng số dòng mã trong toàn bộ dự án',
               'The CSS classes applied to an element|||Các class CSS áp lên một phần tử',
               'The database schema|||Schema của database',
             ],
@@ -154,7 +154,7 @@ ${phanFE(10)}
           {
             question: 'What is the debugging loop this lesson teaches?|||Vòng lặp gỡ lỗi bài này dạy là gì?',
             options: [
-              'Form a hypothesis, test it (e.g. with console.log), confirm or reject, repeat|||Đặt giả thuyết, kiểm tra nó (vd bằng console.log), xác nhận hay bác bỏ, lặp lại',
+              'Test a hypothesis and revise it|||Thử giả thuyết rồi điều chỉnh',
               'Make random edits until something works|||Sửa ngẫu nhiên cho đến khi có gì đó chạy',
               'Rewrite the whole file from scratch every time|||Viết lại toàn bộ file từ đầu mỗi lần',
               'Wait for someone else to fix it|||Chờ người khác sửa giúp',
@@ -165,7 +165,7 @@ ${phanFE(10)}
           {
             question: 'Why should new work go on a feature branch instead of directly on main?|||Vì sao việc mới nên nằm trên một nhánh tính năng thay vì trực tiếp trên main?',
             options: [
-              'If it goes wrong you can discard the branch and main was never touched|||Nếu sai bạn có thể bỏ nhánh và main chưa từng bị đụng vào',
+              'You can discard work without changing main|||Bạn có thể bỏ phần việc mà không đổi main',
               'Branches make the code run faster|||Nhánh khiến code chạy nhanh hơn',
               'main cannot store any commits|||main không thể lưu commit nào',
               'It is required by JavaScript syntax|||Nó là bắt buộc theo cú pháp JavaScript',
@@ -176,10 +176,10 @@ ${phanFE(10)}
           {
             question: 'What is the purpose of a Pull Request?|||Mục đích của một Pull Request là gì?',
             options: [
-              'Propose merging a branch into main so a teammate can review before it lands|||Đề xuất gộp một nhánh vào main để đồng đội review trước khi nó vào',
+              'Propose changes for review|||Đề xuất thay đổi để review',
               'Permanently delete the main branch|||Xoá vĩnh viễn nhánh main',
               'Download the project for the first time|||Tải dự án lần đầu',
-              'Skip code review entirely|||Bỏ qua hoàn toàn việc review code',
+              'Merge without a review|||Merge ngay mà không review',
             ],
             correctIndex: 0,
             points: 1,
@@ -187,10 +187,10 @@ ${phanFE(10)}
           {
             question: 'A merge conflict appears in a file with <<<<<<< and >>>>>>> markers. What do you do?|||Một xung đột merge xuất hiện trong file với dấu <<<<<<< và >>>>>>>. Bạn làm gì?',
             options: [
-              'Read both versions, decide what the code should say, remove the markers, then add and commit|||Đọc cả hai bản, quyết định code nên nói gì, xoá dấu đánh dấu, rồi add và commit',
+              'Resolve the conflict, remove markers, stage and commit|||Xử lý xung đột, xoá dấu, stage rồi commit',
               'Delete the entire file to make the conflict go away|||Xoá cả file để xung đột biến mất',
-              'Run a destructive git command immediately without reading|||Chạy ngay một lệnh git phá huỷ mà không đọc',
-              'Ignore it — Git resolves conflicts automatically|||Bỏ qua nó — Git tự giải quyết xung đột',
+              'Keep both versions and remove only the markers|||Giữ cả hai bản và chỉ xoá dấu xung đột',
+              'Let Git choose the correct version when you push|||Chờ Git chọn bản đúng khi bạn push',
             ],
             correctIndex: 0,
             points: 1,
@@ -198,7 +198,7 @@ ${phanFE(10)}
           {
             question: 'What is "tutorial hell"?|||"Tutorial hell" là gì?',
             options: [
-              'Endlessly following tutorials without ever building something on your own|||Theo tutorial vô tận mà không bao giờ tự dựng thứ gì một mình',
+              'Following tutorials without building alone|||Học theo hướng dẫn mà chưa tự làm được gì',
               'A type of runtime error in JavaScript|||Một loại lỗi runtime trong JavaScript',
               'A Git command for reverting commits|||Một lệnh Git để hoàn tác commit',
               'A required step before every deploy|||Một bước bắt buộc trước mỗi lần deploy',
@@ -209,10 +209,10 @@ ${phanFE(10)}
           {
             question: 'What makes a good question when asking for help with a bug?|||Điều gì khiến một câu hỏi tốt khi nhờ giúp đỡ với một lỗi?',
             options: [
-              'A minimal reproducible example, plus expected vs actual behavior and the exact error|||Một ví dụ tái hiện tối thiểu, cộng hành vi mong đợi vs thực tế và lỗi chính xác',
-              "Just saying \"it doesn't work\"|||Chỉ nói \"nó không chạy\"",
+              'A small failing example and the expected result|||Ví dụ lỗi tối giản cùng kết quả mong đợi',
+              "The complete stack trace without steps to reproduce|||Toàn bộ stack trace nhưng thiếu cách tái hiện lỗi",
               'Pasting the entire project with no explanation|||Dán cả dự án mà không giải thích gì',
-              'Waiting silently and hoping someone notices|||Im lặng chờ và hy vọng ai đó để ý',
+              'A description of the bug without code or input|||Mô tả lỗi nhưng thiếu mã hay dữ liệu đầu vào',
             ],
             correctIndex: 0,
             points: 1,

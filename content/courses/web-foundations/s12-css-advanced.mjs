@@ -88,12 +88,12 @@ ${phanFE(12)}
         timeLimitSeconds: 1080,
         questions: [
           {
-            question: 'An element with position: absolute jumps to the top-left of the page. Why?|||Một phần tử position: absolute bay lên góc trên bên trái của trang. Vì sao?',
+            question: 'An element with position: absolute; top: 0; left: 0 appears at the top-left of the page instead of its card. All ancestors have position: static and no transforms. Why?|||Phần tử có position: absolute; top: 0; left: 0 hiện ở góc trên trái trang thay vì góc của card. Các phần tử tổ tiên đều có position: static và không dùng transform. Vì sao?',
             options: [
-              'No ancestor has a position other than static|||Không tổ tiên nào có position khác static',
-              'It is missing a z-index|||Nó thiếu z-index',
-              'The parent has display: flex|||Cha đang để display: flex',
-              'absolute always anchors to the page|||absolute luôn neo vào cả trang',
+              'No ancestor establishes a containing block.|||Không có phần tử tổ tiên nào tạo containing block.',
+              'The card needs a higher z-index.|||Card cần z-index cao hơn.',
+              'The card uses display: flex.|||Card dùng display: flex.',
+              'Absolute positioning ignores ancestor boxes.|||position: absolute bỏ qua hộp của phần tử tổ tiên.',
             ],
             correctIndex: 0,
             points: 1,
@@ -102,7 +102,7 @@ ${phanFE(12)}
             question: 'z-index: 9999 on a modal still renders behind another element. Most likely cause?|||Modal để z-index: 9999 mà vẫn nằm dưới phần tử khác. Nguyên nhân thường gặp nhất?',
             options: [
               'An ancestor created its own stacking context|||Một tổ tiên đã tạo ngữ cảnh xếp chồng riêng',
-              'z-index only accepts values up to 100|||z-index chỉ nhận giá trị tới 100',
+              'The z-index value exceeds the allowed maximum|||Giá trị z-index vượt mức tối đa cho phép',
               'The modal needs position: static|||Modal cần position: static',
               'Two elements cannot share a z-index|||Hai phần tử không thể trùng z-index',
             ],
@@ -110,7 +110,7 @@ ${phanFE(12)}
             points: 1,
           },
           {
-            question: 'Which pair is cheap to animate at 60fps?|||Cặp thuộc tính nào rẻ để làm động ở 60fps?',
+            question: 'Which pair of properties can often be animated by the compositor without recalculating layout?|||Cặp thuộc tính nào thường có thể tạo hiệu ứng ở bước composite mà không cần tính lại layout?',
             options: [
               'transform and opacity|||transform và opacity',
               'width and height|||width và height',
@@ -123,9 +123,9 @@ ${phanFE(12)}
           {
             question: 'Why avoid transition: all?|||Vì sao nên tránh transition: all?',
             options: [
-              'It animates properties you did not intend, including layout ones|||Nó làm động cả thuộc tính bạn không định, kể cả thuộc tính bố cục',
-              'It is not supported in Chrome|||Chrome không hỗ trợ',
-              'It only works with keyframes|||Nó chỉ chạy cùng keyframes',
+              'It can animate unrelated changes|||Nó có thể tạo hiệu ứng ngoài ý muốn',
+              'It prevents transitions in Chrome|||Nó chặn transition trên Chrome',
+              'It works only with keyframes|||Chỉ hoạt động với keyframes',
               'It disables hover states|||Nó tắt trạng thái hover',
             ],
             correctIndex: 0,
@@ -134,18 +134,18 @@ ${phanFE(12)}
           {
             question: 'In BEM, what does .card__title--large mean?|||Trong BEM, .card__title--large nghĩa là gì?',
             options: [
-              'The title element of the card block, in its large variant|||Phần tử title của block card, ở biến thể large',
+              'The title element of a card, in its large variant|||Phần tử tiêu đề của card ở biến thể lớn',
               'Three separate classes that must all match|||Ba class riêng biệt phải khớp cả ba',
               'A card inside a title inside a large box|||Một card trong title trong hộp large',
-              'A deprecated syntax|||Một cú pháp đã bị bỏ',
+              'A title block nested in a large card|||Khối tiêu đề nằm trong card lớn',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'What is the cleanest way to implement dark mode with CSS variables?|||Cách sạch nhất để làm chế độ tối bằng biến CSS là gì?',
+            question: 'How can a site switch to dark mode while keeping component rules unchanged and using CSS variables?|||Làm sao để trang chuyển sang chế độ tối bằng biến CSS mà vẫn giữ nguyên quy tắc của component?',
             options: [
-              'Redefine the semantic token values under a dark selector|||Khai lại GIÁ TRỊ của các token ngữ nghĩa dưới một bộ chọn dark',
+              'Override the variables under a dark selector|||Ghi đè biến trong selector của giao diện tối',
               'Duplicate every rule with dark colours|||Chép lại mọi quy tắc với màu tối',
               'Add !important to every dark rule|||Thêm !important vào mọi quy tắc tối',
               'Use a separate stylesheet loaded by JavaScript|||Dùng một file CSS riêng do JavaScript nạp',

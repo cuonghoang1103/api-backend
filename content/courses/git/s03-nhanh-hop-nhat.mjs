@@ -1591,11 +1591,11 @@ ${slide('git-03', 17, 'Bảng tra nhanh Chương 3')}
         timeLimitSeconds: 1500,
         questions: [
           {
-            question: 'Your SWP391 repo has 2 GB of history. You run git branch feature/cart. What does Git actually write to disk?|||Kho SWP391 của bạn có 2 GB lịch sử. Bạn chạy git branch feature/cart. Git thật sự ghi gì xuống đĩa?',
+            question: 'In a SHA-1 repository using loose refs, you run git branch feature/cart. What does Git write to disk for the new branch?|||Trong repo SHA-1 dùng loose ref, bạn chạy git branch feature/cart. Git ghi gì lên đĩa cho nhánh mới?',
             options: [
               'A copy of the working directory under .git/branches/feature/cart|||Một bản sao thư mục làm việc dưới .git/branches/feature/cart',
               'A compressed snapshot of every commit reachable from main|||Một ảnh chụp nén của mọi commit tới được từ main',
-              'One 41-byte file .git/refs/heads/feature/cart holding the current commit hash|||Một file 41 byte .git/refs/heads/feature/cart chứa mã băm commit hiện tại',
+              'A ref in .git/refs/heads/feature/cart with the commit hash|||Ref trong .git/refs/heads/feature/cart chứa mã băm commit',
               'A new entry for the branch inside .git/index|||Một bản ghi mới cho nhánh bên trong .git/index',
             ],
             correctIndex: 2, points: 1,
@@ -1604,7 +1604,7 @@ ${slide('git-03', 17, 'Bảng tra nhanh Chương 3')}
           {
             question: 'You checked out an old commit to test a bug, made two fix commits there, then ran git switch main. Git warned "you are leaving 2 commits behind". What is true?|||Bạn checkout một commit cũ để thử lỗi, tạo hai commit sửa ở đó, rồi chạy git switch main. Git cảnh báo "you are leaving 2 commits behind". Điều nào đúng?',
             options: [
-              'The commits still exist; git branch rescue <hash from the warning> (or a hash found in git reflog) gives them a home|||Các commit vẫn còn; git branch rescue <mã trong lời cảnh báo> (hoặc mã tìm trong git reflog) cho chúng một mái nhà',
+              'They still exist. Create a branch at the hash in the warning|||Commit vẫn còn. Bạn tạo nhánh tại mã băm trong cảnh báo',
               'They were deleted the moment you switched, because no branch pointed at them|||Chúng bị xoá ngay lúc bạn chuyển nhánh, vì không nhánh nào trỏ tới',
               'Git merged them into main automatically when you switched|||Git tự hợp nhất chúng vào main khi bạn chuyển nhánh',
               'git switch - re-attaches them to main as if they had been made there|||git switch - gắn chúng lại vào main như thể chúng được tạo ở đó',
@@ -1618,7 +1618,7 @@ ${slide('git-03', 17, 'Bảng tra nhanh Chương 3')}
               'Git creates a merge commit with parents A and C|||Git tạo một commit hợp nhất có hai cha A và C',
               'Git reports a conflict because both branches contain A|||Git báo xung đột vì cả hai nhánh đều chứa A',
               'Git refuses: branches must diverge before they can be merged|||Git từ chối: hai nhánh phải rẽ ra rồi mới hợp nhất được',
-              'Git prints "Fast-forward" and simply moves main to C; no new commit is created|||Git in "Fast-forward" và chỉ dời main tới C; không tạo commit mới nào',
+              'Git fast-forwards main to C without a new commit|||Git fast-forward main tới C mà không tạo commit mới',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: main is an ancestor of feature/login, so there is nothing to combine — Git slides the pointer. A merge commit only appears when both sides moved, or when you pass --no-ff. Sharing ancestor A is normal for every pair of branches and never causes a conflict by itself.|||VI: main là tổ tiên của feature/login nên chẳng có gì để ghép — Git trượt con trỏ. Commit hợp nhất chỉ xuất hiện khi cả hai bên đã tiến, hoặc khi bạn thêm --no-ff. Có chung tổ tiên A là chuyện của mọi cặp nhánh và tự nó không bao giờ gây xung đột.',
@@ -1627,7 +1627,7 @@ ${slide('git-03', 17, 'Bảng tra nhanh Chương 3')}
             question: 'Your team wants main to read as one line per finished feature, AND wants to keep the individual commits of each feature for later debugging. Which habit fits?|||Nhóm muốn main đọc lên mỗi tính năng một dòng, VÀ vẫn giữ các commit lẻ của từng tính năng để gỡ lỗi về sau. Thói quen nào hợp?',
             options: [
               'Merge with git merge --ff-only so history stays linear|||Hợp nhất bằng git merge --ff-only cho lịch sử thẳng',
-              'Merge with git merge --no-ff, and read main with git log --first-parent --oneline|||Hợp nhất bằng git merge --no-ff, và đọc main bằng git log --first-parent --oneline',
+              'Merge with --no-ff and read git log --first-parent|||Merge với --no-ff rồi xem git log --first-parent',
               'Merge with git merge --squash so each feature becomes one commit|||Hợp nhất bằng git merge --squash để mỗi tính năng thành một commit',
               'Rebase every feature onto main and fast-forward it|||Rebase mọi tính năng lên main rồi tua thẳng',
             ],
@@ -1635,23 +1635,23 @@ ${slide('git-03', 17, 'Bảng tra nhanh Chương 3')}
             explanation: 'EN: --no-ff leaves one merge commit per feature; --first-parent walks only those, giving one line per feature, while the feature commits stay reachable through ^2. --squash also gives one line per feature — the tempting answer — but it throws the individual commits away, which breaks the second requirement. --ff-only and rebase+fast-forward give a line with no feature boundaries.|||VI: --no-ff để lại mỗi tính năng một commit hợp nhất; --first-parent chỉ đi qua các commit đó nên mỗi tính năng một dòng, còn commit lẻ vẫn tới được qua ^2. --squash cũng cho mỗi tính năng một dòng — phương án hấp dẫn — nhưng nó vứt các commit lẻ, trái yêu cầu thứ hai. --ff-only và rebase + tua thẳng cho một đường thẳng không còn ranh giới tính năng.',
           },
           {
-            question: 'With zdiff3 on, a conflict shows: HEAD side ttl=60, the ||||||| section ttl=30, the other side ttl=15. What does this tell you?|||Đã bật zdiff3, một xung đột hiện: phía HEAD ttl=60, phần ||||||| là ttl=30, phía bên kia ttl=15. Điều này cho bạn biết gì?',
+            question: 'A zdiff3 conflict shows ttl=60 under HEAD, ttl=30 in the base section and ttl=15 on the other side. What does this tell you?|||Xung đột zdiff3 hiện ttl=60 ở HEAD, ttl=30 ở phần gốc và ttl=15 ở phía bên kia. Điều này cho bạn biết gì?',
             options: [
-              'Each side added its own new line, so keeping both lines is correct|||Mỗi bên thêm một dòng mới của mình, nên giữ cả hai dòng là đúng',
-              'The original was 30: one side raised it, the other lowered it — a real disagreement to settle with the team|||Bản gốc là 30: một bên nâng lên, bên kia hạ xuống — một bất đồng thật cần chốt với nhóm',
-              'The ||||||| section is the newest version, so 30 should win|||Phần ||||||| là bản mới nhất, nên 30 phải thắng',
-              'In a merge the bottom side is always the correct one|||Khi merge, nửa dưới luôn là bản đúng',
+              'Each side added its own new line, so keeping both lines is correct.|||Mỗi bên thêm một dòng mới của mình, nên giữ cả hai dòng là đúng.',
+              'The base was 30. Both sides changed it differently.|||Bản gốc là 30. Hai bên sửa thành hai giá trị khác nhau.',
+              'The base contains the latest version, so use 30.|||Phần gốc là bản mới nhất nên chọn 30.',
+              'The lower block wins because it came from the incoming branch.|||Khối dưới được ưu tiên vì đến từ nhánh đang merge vào.',
             ],
             correctIndex: 1, points: 1,
-            explanation: 'EN: The ||||||| section is the merge base — the text before either side touched it. Seeing 30 there proves both sides EDITED the same value in opposite directions. Without the base you might think each side just added a line and keep both, producing two ttl declarations. No side is "always correct"; the decision is about the code.|||VI: Phần ||||||| là điểm gốc hợp nhất — văn bản trước khi hai bên đụng vào. Thấy 30 ở đó chứng tỏ cả hai bên đều SỬA cùng một giá trị theo hai hướng ngược nhau. Không có bản gốc, bạn dễ tưởng mỗi bên chỉ thêm một dòng rồi giữ cả hai, thành hai khai báo ttl. Không bên nào “luôn đúng”; quyết định là chuyện của mã.',
+            explanation: 'EN: The base is the common version before either edit. Both sides changed 30, one to 60 and one to 15. Keeping both would leave two declarations. Choose the value that matches the intended behaviour.|||VI: Phần gốc là phiên bản chung trước khi hai bên sửa. Một bên đổi 30 thành 60, bên kia đổi thành 15. Giữ cả hai sẽ tạo hai khai báo. Bạn cần chọn giá trị phù hợp với hành vi mong muốn.',
           },
           {
-            question: 'After resolving a merge, CI fails with a syntax error pointing at a line ">>>>>>> feature/ttl". Which command, run before committing, would have caught it?|||Sau khi giải một lần merge, CI hỏng với lỗi cú pháp chỉ vào dòng ">>>>>>> feature/ttl". Lệnh nào, chạy trước khi commit, đã bắt được lỗi này?',
+            question: 'After resolving a merge, you suspect a line ">>>>>>> feature/ttl" remains in an unstaged change. Which command detects it before you stage the file?|||Sau khi xử lý merge, bạn nghi còn dòng ">>>>>>> feature/ttl" trong phần chưa stage. Lệnh nào phát hiện dòng đó trước khi bạn stage file?',
             options: [
-              'git status -s — it would still show UU for that file|||git status -s — nó vẫn sẽ hiện UU cho file đó',
-              'git merge --abort — it validates the file before committing|||git merge --abort — nó kiểm file trước khi commit',
-              'git log --oneline --graph — it highlights broken merges|||git log --oneline --graph — nó tô đậm những lần merge hỏng',
-              'git diff --check — it reports every leftover conflict marker|||git diff --check — nó báo từng ký hiệu xung đột còn sót',
+              'git status -s to find files that still show UU|||git status -s để tìm file còn hiện UU',
+              'git merge --abort to validate the resolution|||git merge --abort để kiểm tra kết quả xử lý',
+              'git log --graph to identify broken merges|||git log --graph để nhận ra lần merge hỏng',
+              'git diff --check to find leftover conflict markers|||git diff --check để tìm dấu xung đột còn sót',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: git diff --check prints "leftover conflict marker" for each marker line. git status -s is the tempting answer, but once you git add the file it shows M, not UU — Git trusts you, it does not scan the content. --abort throws the merge away instead of checking it.|||VI: git diff --check in "leftover conflict marker" cho từng dòng ký hiệu. git status -s là phương án hấp dẫn, nhưng một khi đã git add thì nó hiện M chứ không còn UU — Git tin bạn, nó không quét nội dung. --abort thì vứt cả lần merge chứ không kiểm gì.',
@@ -1659,9 +1659,9 @@ ${slide('git-03', 17, 'Bảng tra nhanh Chương 3')}
           {
             question: 'You run git rebase main on feature/login and hit a conflict. The block under <<<<<<< HEAD contains ttl=60. Whose version is that?|||Bạn chạy git rebase main trên feature/login và gặp xung đột. Khối dưới <<<<<<< HEAD chứa ttl=60. Đó là phiên bản của ai?',
             options: [
-              'main’s — during a rebase HEAD is the branch you are rebasing onto; your commit is below =======|||Của main — khi rebase, HEAD là nhánh bạn đang rebase LÊN; commit của bạn nằm dưới =======',
-              'Yours — HEAD always means the branch you started on, as in a merge|||Của bạn — HEAD luôn là nhánh bạn bắt đầu, giống khi merge',
-              'The merge base — HEAD marks the original text during a rebase|||Của điểm gốc hợp nhất — khi rebase, HEAD đánh dấu văn bản gốc',
+              'The version on main plus any commits already replayed|||Bản trên main cùng các commit đã được áp lại',
+              'Your feature branch, because HEAD refers to the starting branch|||Nhánh feature của bạn vì HEAD trỏ vào nhánh lúc bắt đầu',
+              'The merge base, because HEAD marks the original text|||Bản gốc chung vì HEAD đánh dấu nội dung ban đầu',
               'Whichever commit is newer by date|||Của commit nào mới hơn theo ngày',
             ],
             correctIndex: 0, points: 1,
@@ -1670,9 +1670,9 @@ ${slide('git-03', 17, 'Bảng tra nhanh Chương 3')}
           {
             question: 'A teammate rebased the shared develop branch and force-pushed. Now everyone’s git pull produces duplicated commits and strange conflicts. Which rule was broken?|||Một bạn cùng nhóm rebase nhánh chung develop rồi force-push. Giờ ai git pull cũng bị nhân đôi commit và xung đột khó hiểu. Luật nào đã bị vi phạm?',
             options: [
-              'Always use git pull --rebase instead of plain git pull|||Luôn dùng git pull --rebase thay cho git pull thường',
-              'Always pass --onto when rebasing a long branch|||Luôn thêm --onto khi rebase một nhánh dài',
-              'Never rebase commits other people already have — integrate shared branches with merge|||Không bao giờ rebase commit mà người khác đã có — nhánh chung thì tích hợp bằng merge',
+              'Use git pull --rebase to keep the history linear|||Dùng git pull --rebase để giữ lịch sử tuyến tính',
+              'Use --onto when rebasing a branch with many commits|||Dùng --onto khi rebase một nhánh có nhiều commit',
+              'Avoid rewriting commits others have already pulled|||Tránh viết lại commit mà người khác đã pull về',
               'Enable rerere before any rebase|||Bật rerere trước mọi lần rebase',
             ],
             correctIndex: 2, points: 1,
@@ -1695,7 +1695,7 @@ ${slide('git-03', 17, 'Bảng tra nhanh Chương 3')}
               'git reset --hard HEAD@{6}',
               'git rebase --abort',
               'git reset --hard HEAD@{5}',
-              'Nothing — a finished rebase deletes the old commits|||Không gì cả — rebase xong là commit cũ bị xoá',
+              'Rebase deleted the original commits|||Rebase đã xoá các commit gốc.',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: The line just BELOW "rebase (start)" is where your branch pointed before the rebase began — here the "add tests" commit. HEAD@{5} is the tempting answer, but that entry is the base the rebase started from, so resetting there loses your work again. git rebase --abort only works mid-rebase; afterwards it prints "fatal: no rebase in progress".|||VI: Dòng nằm ngay DƯỚI "rebase (start)" là chỗ nhánh bạn trỏ tới trước khi rebase bắt đầu — ở đây là commit "add tests". HEAD@{5} là phương án hấp dẫn, nhưng dòng đó là cái gốc mà rebase xuất phát, reset về đó là lại mất việc. git rebase --abort chỉ chạy được khi đang giữa chừng; xong rồi thì nó báo "fatal: no rebase in progress".',
@@ -1706,18 +1706,18 @@ ${slide('git-03', 17, 'Bảng tra nhanh Chương 3')}
             options: [
               "Git creates a merge commit anyway",
               "Git rebases feature onto main",
-              "Git refuses with \"fatal: Not possible to fast-forward, aborting.\"",
+              "Git refuses because a fast-forward is impossible",
               "Git fast-forwards and drops the main-only commits",
             ],
             correctIndex: 2, points: 1,
             explanation: "EN: --ff-only allows only a pointer move. With diverged branches that is impossible, so Git aborts and changes nothing (verified on Git 2.51). It never drops commits.|||VI: --ff-only chỉ cho phép dời con trỏ. Hai nhánh đã phân ly thì không thể, nên Git huỷ và không đổi gì (đã kiểm trên Git 2.51). Nó không bao giờ bỏ commit.",
           },
           {
-            question: "git branch -d feature fails with an error saying the branch is not fully merged. What does that tell you?|||git branch -d feature fails with an error saying the branch is not fully merged. What does that tell you?",
+            question: "You are on main. The branch feature has no upstream. git branch -d feature says it is not fully merged. What does this tell you?|||Bạn đang ở main. Nhánh feature không có upstream. git branch -d feature báo chưa merge hết. Điều đó cho biết gì?",
             options: [
-              "feature has commits that are not reachable from the current branch; -D would delete it anyway",
+              "Some commits on feature are missing from main",
               "feature is checked out in another folder",
-              "The remote branch must be deleted first",
+              "The branch must be deleted from origin before it can be deleted locally",
               "feature has uncommitted changes",
             ],
             correctIndex: 0, points: 1,
@@ -1728,14 +1728,14 @@ ${slide('git-03', 17, 'Bảng tra nhanh Chương 3')}
             options: [
               "git reset --soft HEAD",
               "git merge --abort",
-              "git restore .",
+              "git restore ",
               "git commit --amend",
             ],
             correctIndex: 1, points: 1,
             explanation: "EN: git merge --abort restores the pre-merge state and clears MERGE_HEAD. git restore . rewrites files but leaves the merge in progress; amend would rewrite your last commit.|||VI: git merge --abort khôi phục trạng thái trước merge và xoá MERGE_HEAD. git restore . ghi lại file nhưng phiên merge vẫn dang dở; amend thì viết lại commit cuối của bạn.",
           },
           {
-            question: "During git merge feature on main, config.json conflicts and you want to keep FEATURE’s version of the whole file. Which command?|||During git merge feature on main, config.json conflicts and you want to keep FEATURE’s version of the whole file. Which command?",
+            question: "During git merge feature on main, config.json conflicts. Which command restores the entire version from feature into your working tree?|||Khi chạy git merge feature trên main, file config.json bị xung đột. Lệnh nào lấy nguyên bản từ feature vào thư mục làm việc?",
             options: [
               "git checkout --ours config.json",
               "git restore --staged config.json",
@@ -1749,7 +1749,7 @@ ${slide('git-03', 17, 'Bảng tra nhanh Chương 3')}
             question: "Which command prints the commit where main and feature last shared history?|||Which command prints the commit where main and feature last shared history?",
             options: [
               "git merge-base main feature",
-              "git log main...feature -1",
+              "git log --oneline main...feature -1",
               "git diff main feature",
               "git rev-parse main^feature",
             ],
@@ -1761,7 +1761,7 @@ ${slide('git-03', 17, 'Bảng tra nhanh Chương 3')}
             options: [
               "They keep their hashes and only move",
               "They are squashed into one commit",
-              "They are replaced by 3 new commits with new hashes; the old ones remain reachable only through the reflog",
+              "Three new commits replace the originals",
               "They are deleted together with their changes",
             ],
             correctIndex: 2, points: 1,
@@ -1793,19 +1793,19 @@ ${slide('git-03', 17, 'Bảng tra nhanh Chương 3')}
             question: "You are on feature/cart and need a new branch hotfix/login that starts from main. Which single command does it?|||You are on feature/cart and need a new branch hotfix/login that starts from main. Which single command does it?",
             options: [
               "git switch -c hotfix/login main",
-              "git branch hotfix/login && git merge main",
+              "git switch -c hotfix/login",
               "git checkout hotfix/login main",
               "git switch hotfix/login --from main",
             ],
             correctIndex: 0, points: 1,
-            explanation: "EN: git switch -c <new> <start-point> creates the branch at main and switches to it. git checkout hotfix/login main treats both words as paths and fails; the second option creates the branch at feature/cart.|||VI: git switch -c <tên-mới> <điểm-bắt-đầu> tạo nhánh tại main và chuyển sang nó. git checkout hotfix/login main coi hai từ là đường dẫn và báo lỗi; phương án thứ hai tạo nhánh tại feature/cart.",
+            explanation: "EN: git switch -c <new> <start-point> creates a branch at main and checks it out. git checkout hotfix/login main treats the arguments as paths. Creating a branch without specifying main would use the current commit.|||VI: git switch -c <tên-mới> <điểm-bắt-đầu> tạo nhánh tại main rồi chuyển sang nhánh đó. git checkout hotfix/login main hiểu hai đối số là đường dẫn. Nếu bỏ main thì Git tạo nhánh tại commit hiện tại.",
           },
           {
             question: "Right after git switch feature, what does the file .git/HEAD contain?|||Right after git switch feature, what does the file .git/HEAD contain?",
             options: [
-              "The hash of the latest commit on main",
-              "ref: refs/heads/feature — the branch name, which in turn points to a commit",
-              "The URL of origin/feature",
+              "The hash of main",
+              "ref: refs/heads/feature",
+              "The URL of origin",
               "The hash of the first commit on feature",
             ],
             correctIndex: 1, points: 1,

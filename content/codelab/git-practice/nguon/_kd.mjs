@@ -3,7 +3,7 @@ import {relative,Q,M,O,recorded,lines,put,add,team,a,b,s,bs,files,save,pull,hist
 import {base,branch,server} from './_ca.mjs'
 const source=readFileSync(new URL('../../../courses/git/s17-nhom-tu-so-0.mjs',import.meta.url),'utf8')
 function lessonLog(re){
- const line=source.match(re)[0].replaceAll('longbh2006','vale').replaceAll('prj301-nhom','harbor').replaceAll('khoa-cu','lio-old')
+ const line=source.match(re)[0].replaceAll('hailong-demo','vale').replaceAll('prj301-nhom','harbor').replaceAll('khoa-cu','lio-old')
  return line
 }
 const folder=lines(base,'mkdir Code','git clone -q . Code/harbor')

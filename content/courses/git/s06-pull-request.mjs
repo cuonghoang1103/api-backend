@@ -1208,11 +1208,11 @@ ${slide('git-06', 16, 'Bảng tra nhanh Chương 6')}
         timeLimitSeconds: 1500,
         questions: [
           {
-            question: 'Your SWP391 cart feature branch contains a Prisma migration, a refactor of the price helper and the cart UI — 900 changed lines. It is Thursday and the demo is next week. What do you do?|||Nhánh tính năng giỏ hàng SWP391 của bạn gồm một migration Prisma, một lần refactor helper tính tiền và giao diện giỏ hàng — 900 dòng thay đổi. Hôm nay thứ Năm, tuần sau demo. Bạn làm gì?',
+            question: 'Your cart branch mixes a migration, a price helper refactor and a UI feature across 900 changed lines. You want each change to be reviewed and reverted independently. How should you organise the PRs?|||Nhánh giỏ hàng gộp migration, refactor hàm tính giá và giao diện mới với 900 dòng thay đổi. Bạn muốn review và hoàn tác từng phần độc lập. Bạn nên tổ chức các PR thế nào?',
             options: [
-              'Open one PR and request three reviewers so the load is shared|||Mở một PR và mời ba người review để chia tải',
+              'Keep one PR and assign a different reviewer to each area|||Giữ một PR và nhờ mỗi người review một phần',
               'Open it as a draft and wait until the whole team has a free afternoon|||Mở dạng nháp và chờ tới khi cả nhóm rảnh một buổi chiều',
-              'Split it into three PRs — migration, refactor, feature — and open them in that order|||Chẻ thành ba PR — migration, refactor, tính năng — và mở theo đúng thứ tự đó',
+              'Open three focused PRs in order: migration, refactor, then feature|||Mở ba PR riêng theo thứ tự migration, refactor rồi tính năng',
               'Squash the branch into one commit first so the reviewer sees a single change|||Squash cả nhánh thành một commit trước để người review chỉ thấy một thay đổi',
             ],
             correctIndex: 2, points: 1,
@@ -1221,7 +1221,7 @@ ${slide('git-06', 16, 'Bảng tra nhanh Chương 6')}
           {
             question: 'After opening your PR you added a comment under it: "Closes #412". The PR was merged, but issue #412 is still open. Why?|||Sau khi mở PR, bạn viết thêm một bình luận bên dưới: "Closes #412". PR đã được merge, nhưng issue #412 vẫn mở. Vì sao?',
             options: [
-              'The keyword only counts in the PR description or a commit message, not in a comment|||Từ khoá chỉ có tác dụng trong phần mô tả PR hoặc lời nhắn commit, không phải trong bình luận',
+              'Closes #412 was in a comment, not the PR description|||Closes #412 nằm trong bình luận thay vì mô tả PR',
               'Closing keywords only work for issues in a different repository|||Từ khoá đóng issue chỉ dùng được cho issue ở kho khác',
               'The issue closes only after the PR branch is deleted|||Issue chỉ đóng sau khi nhánh của PR bị xoá',
               'GitHub only recognises "Fixes", not "Closes"|||GitHub chỉ nhận "Fixes", không nhận "Closes"',
@@ -1235,7 +1235,7 @@ ${slide('git-06', 16, 'Bảng tra nhanh Chương 6')}
               'Approve and mention the 200 in the group chat so it can be fixed later|||Approve rồi nhắc chuyện 200 trong nhóm chat để sửa sau',
               'Post six single comments right away so the author can start fixing sooner|||Đăng ngay sáu bình luận lẻ để tác giả bắt tay sửa sớm hơn',
               'Request changes and insist all six points are fixed before you will approve|||Request changes và đòi sửa đủ cả sáu điểm mới chịu duyệt',
-              'One batched review: Request changes, the 200 marked blocking:, the five names marked nit:|||Một lượt review gom chung: Request changes, lỗi 200 gắn blocking:, năm chỗ đặt tên gắn nit:',
+              'Request changes for the HTTP 200 and mark naming issues as suggestions|||Yêu cầu sửa mã HTTP 200, còn tên biến thì ghi dưới dạng gợi ý',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: The 200-on-failure is a correctness bug that justifies blocking; the naming issues are optional and should be labelled so. Batching sends one notification instead of six. Demanding all six fixes treats taste as a blocker and teaches the team that every comment is a demand; approving and moving the bug to chat lets it ship.|||VI: Trả 200 khi thất bại là lỗi đúng/sai, đáng để chặn; mấy chỗ đặt tên là tuỳ chọn và phải được gắn nhãn như vậy. Gom lại thì gửi một thông báo thay vì sáu. Đòi sửa đủ sáu điểm là biến gu thẩm mỹ thành rào chặn và dạy cả nhóm rằng bình luận nào cũng là yêu sách; approve rồi dời lỗi sang chat là để lỗi lên production.',
@@ -1244,7 +1244,7 @@ ${slide('git-06', 16, 'Bảng tra nhanh Chương 6')}
             question: 'Minh clicked "Request changes" on your PR on Friday and then went home to Nghệ An for a week. You fixed everything; main is protected and the PR is still blocked. What is true?|||Minh bấm "Request changes" trên PR của bạn hôm thứ Sáu rồi về quê Nghệ An một tuần. Bạn đã sửa hết; main được bảo vệ và PR vẫn bị chặn. Điều nào đúng?',
             options: [
               'Nobody but Minh can ever unblock it, so the team has to wait a week|||Ngoài Minh không ai gỡ được, nên cả nhóm phải chờ một tuần',
-              'Someone with write access can dismiss Minh’s blocking review, with a reason that stays on the PR|||Một người có quyền ghi có thể dismiss (gạt bỏ) lượt review chặn của Minh, kèm lý do nằm lại trên PR',
+              'A maintainer with permission can dismiss the review with a reason|||Người quản lý có quyền có thể huỷ review và ghi lý do',
               'You can approve your own PR to cancel out Minh’s review|||Bạn tự approve PR của mình để triệt tiêu lượt review của Minh',
               'Closing and reopening the PR clears every review|||Đóng rồi mở lại PR là xoá sạch mọi lượt review',
             ],
@@ -1254,9 +1254,9 @@ ${slide('git-06', 16, 'Bảng tra nhanh Chương 6')}
           {
             question: 'Your PR has 4 commits and the title "Fixes". Someone presses "Squash and merge" with the repository’s default settings without editing the text. What lands on main?|||PR của bạn có 4 commit và tiêu đề "Fixes". Ai đó bấm "Squash and merge" với cài đặt mặc định của kho mà không sửa chữ. Cái gì vào main?',
             options: [
-              'One commit whose title comes from the PR title "Fixes", with the four commit messages listed in its body|||Một commit có tiêu đề lấy từ tiêu đề PR "Fixes", thân liệt kê lời nhắn của bốn commit',
+              'One commit titled "Fixes" with the four messages in its body|||Một commit tên "Fixes" có bốn lời nhắn trong phần mô tả',
               'Four commits with new hashes and their original messages|||Bốn commit mang mã băm mới và lời nhắn gốc',
-              'One commit titled "Merge pull request #N from …"|||Một commit tiêu đề "Merge pull request #N from …"',
+              'A commit titled "Merge pull request #N"|||Một commit có tiêu đề "Merge pull request #N"',
               'One commit titled with the message of the branch’s first commit|||Một commit mang tiêu đề là lời nhắn của commit đầu tiên trên nhánh',
             ],
             correctIndex: 0, points: 1,
@@ -1279,7 +1279,7 @@ ${slide('git-06', 16, 'Bảng tra nhanh Chương 6')}
               'GitHub did not really merge the PR, so it must be reopened|||GitHub chưa thật sự merge PR, nên phải mở lại',
               'The local branch is corrupted and the repository should be cloned again|||Nhánh ở máy bị hỏng và nên clone lại kho',
               'Running git pull --rebase first will make git branch -d succeed|||Chạy git pull --rebase trước thì git branch -d sẽ chạy được',
-              'The squash commit on main is new, so your commits are in no branch; confirm "Merged" then use -D|||Commit squash trên main là commit mới, nên commit của bạn không nằm trên nhánh nào; kiểm "Merged" rồi dùng -D',
+              'The squash commit has a new hash and omits the original commits as parents|||Commit squash có mã mới và không lấy commit gốc làm cha',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: -d deletes only branches whose commits are reachable from HEAD or their upstream. Squash created a brand-new commit on main, and the upstream was pruned, so Git correctly reports the branch’s original commits as unmerged. It is normal in a squash team: check the PR shows Merged, then git branch -D. Re-cloning or pulling again does not change the fact that those commits were never merged as-is.|||VI: -d chỉ xoá nhánh mà commit của nó tới được từ HEAD hoặc từ upstream. Squash tạo một commit hoàn toàn mới trên main, còn upstream đã bị prune, nên Git báo đúng là các commit gốc của nhánh chưa được merge. Chuyện bình thường trong nhóm dùng squash: kiểm PR hiện Merged rồi git branch -D. Clone lại hay pull thêm không đổi được sự thật là các commit đó chưa bao giờ được merge nguyên dạng.',
@@ -1288,8 +1288,8 @@ ${slide('git-06', 16, 'Bảng tra nhanh Chương 6')}
             question: 'Your team uses "Rebase and merge". git bisect stops on a "wip" commit on main that does not even compile. Why could that happen?|||Nhóm bạn dùng "Rebase and merge". git bisect dừng ở một commit "wip" trên main mà còn không biên dịch được. Vì sao chuyện đó có thể xảy ra?',
             options: [
               'git bisect does not work on a linear history|||git bisect không chạy được trên lịch sử tuyến tính',
-              'CI only tested the tip of the branch; the intermediate commits landed on main untested in that position|||CI chỉ kiểm đầu nhánh; các commit trung gian đáp xuống main mà chưa từng được kiểm ở vị trí đó',
-              'Rebase and merge deletes the CI results of the replayed commits|||Rebase and merge xoá kết quả CI của các commit được phát lại',
+              'CI tested the tip, not every intermediate commit|||CI kiểm tra đầu nhánh, bỏ qua các commit ở giữa',
+              'Rebase and merge deletes the CI results of the replayed commits|||Thao tác rebase rồi merge xoá kết quả CI của các commit được áp lại',
               'The new hash corrupted the contents of the wip commit|||Mã băm mới làm hỏng nội dung của commit wip',
             ],
             correctIndex: 1, points: 1,
@@ -1298,8 +1298,8 @@ ${slide('git-06', 16, 'Bảng tra nhanh Chương 6')}
           {
             question: 'The required check "Lint & Type Check" runs only on paths: [src/**]. A PR that only edits README.md shows that check waiting forever and cannot merge. What is the fix?|||Kiểm tra bắt buộc "Lint & Type Check" chỉ chạy với paths: [src/**]. Một PR chỉ sửa README.md thấy kiểm tra đó chờ mãi và không merge được. Sửa thế nào?',
             options: [
-              'Remove the path filter, or make sure a job with that exact name always reports for skipped paths|||Bỏ bộ lọc đường dẫn, hoặc bảo đảm luôn có một job đúng tên đó báo kết quả cho các đường dẫn bị bỏ qua',
-              'Nothing — GitHub treats skipped workflows as passed, so the block must be something else|||Không cần gì — GitHub coi workflow bị bỏ qua là đã qua, nên chặn là do thứ khác',
+              'Run the required check on README changes too|||Cho check bắt buộc chạy cả khi sửa README',
+              'Wait for the skipped workflow to report success|||Chờ workflow bị bỏ qua báo thành công',
               'Press "Re-run jobs" until the check appears|||Bấm "Re-run jobs" tới khi kiểm tra hiện ra',
               'Rename the check in the ruleset to "Lint & Type Check (skipped)"|||Đổi tên kiểm tra trong ruleset thành "Lint & Type Check (skipped)"',
             ],
@@ -1310,7 +1310,7 @@ ${slide('git-06', 16, 'Bảng tra nhanh Chương 6')}
             question: 'CODEOWNERS has "* @cuong" on one line and "/src/auth.ts @minh" on a later line; "Require review from Code Owners" is on. A PR changes only src/auth.ts. Whose approval is required?|||CODEOWNERS có dòng "* @cuong" và, ở một dòng phía dưới, "/src/auth.ts @minh"; luật "Require review from Code Owners" đang bật. Một PR chỉ sửa src/auth.ts. Cần lượt duyệt của ai?',
             options: [
               'Both @cuong and @minh, because both lines match|||Cả @cuong và @minh, vì cả hai dòng đều khớp',
-              'Either @cuong or @minh — whoever reviews first|||@cuong hoặc @minh — ai review trước cũng được',
+              'Either @cuong or @minh, whichever reviews first|||@cuong hoặc @minh, ai review trước cũng được',
               '@minh only, because the last matching line wins|||Chỉ @minh, vì dòng khớp cuối cùng thắng',
               '@cuong only, because * appears first in the file|||Chỉ @cuong, vì * đứng đầu file',
             ],
@@ -1327,35 +1327,35 @@ ${slide('git-06', 16, 'Bảng tra nhanh Chương 6')}
           /* FE 12 */
           {
             question: 'Since you branched, a commit on main deleted m.txt. Which command shows the same file list as the PR’s "Files changed" tab?|||Since you branched, a commit on main deleted m.txt. Which command shows the same file list as the PR’s "Files changed" tab?',
-            options: ['git diff --stat main feat/cart', 'git diff --stat feat/cart main', 'git diff --stat main...feat/cart', 'git log --stat feat/cart..main'],
+            options: ['git diff --stat main feat/cart', 'git diff --stat feat/cart...main', 'git diff --stat main...feat/cart', 'git log --stat feat/cart..main'],
             correctIndex: 2, points: 1,
             explanation: 'EN: Three dots compare the branch tip with the merge base, which is what GitHub shows. Tested: the two-dot form also listed "m | 1 -", a change made on main that is not part of the PR.|||VI: Ba chấm so đầu nhánh với điểm tách nhánh (merge base), đúng thứ GitHub hiển thị. Đã chạy thử: dạng hai chấm còn liệt kê "m | 1 -", một thay đổi làm trên main chứ không thuộc PR.',
           },
           /* FE 13 */
           {
             question: 'A PR with 5 commits is merged with "Squash and merge". What appears on main?|||A PR with 5 commits is merged with "Squash and merge". What appears on main?',
-            options: ['One new commit with a single parent containing all 5 changes', 'The same 5 commits with their original hashes', 'A merge commit with two parents', 'Five new commits with new hashes and no merge commit'],
+            options: ['One new commit with all five changes', 'The same 5 commits with their original hashes', 'A merge commit with two parents', 'Five new commits with new hashes and no merge commit'],
             correctIndex: 0, points: 1,
             explanation: 'EN: Squash writes one new commit whose only parent is the old main tip (tested: one "parent" line). Two parents is "Create a merge commit"; five replayed commits is "Rebase and merge".|||VI: Squash ghi một commit mới có đúng một cha là đầu main cũ (đã thử: một dòng "parent"). Hai cha là "Create a merge commit"; năm commit được phát lại là "Rebase and merge".',
           },
           /* FE 14 */
           {
             question: 'Which line in the description of a PR that targets the default branch closes issue #7 when the PR is merged?|||Which line in the description of a PR that targets the default branch closes issue #7 when the PR is merged?',
-            options: ['Related to #7', 'Issue: #7 (done)', 'See #7 for details', 'Resolves #7'],
+            options: ['Related to #7', 'Issue #7', 'See #7', 'Resolves #7'],
             correctIndex: 3, points: 1,
             explanation: 'EN: Only the closing keywords (close/closes/closed, fix/fixes/fixed, resolve/resolves/resolved) followed by the issue number create a closing link. The other lines only mention the issue.|||VI: Chỉ các từ khoá đóng (close/closes/closed, fix/fixes/fixed, resolve/resolves/resolved) theo sau là số issue mới tạo liên kết đóng. Các dòng còn lại chỉ nhắc tới issue.',
           },
           /* FE 15 */
           {
             question: 'You open your pull request as a draft. Which statement is true?|||You open your pull request as a draft. Which statement is true?',
-            options: ['CI runs and people can comment, but it cannot be merged until marked ready', 'CI is skipped until the PR is marked ready for review', 'Reviewers are requested automatically, but nobody can comment', 'It is merged automatically as soon as CI is green'],
+            options: ['The PR can receive comments but cannot merge until ready', 'CI is skipped until the PR is marked ready for review', 'Reviewers are requested automatically, but nobody can comment', 'It is merged automatically as soon as CI is green'],
             correctIndex: 0, points: 1,
             explanation: 'EN: A draft PR runs CI and accepts comments; it just cannot be merged and does not request review until you mark it ready (gh pr ready).|||VI: PR nháp vẫn chạy CI và nhận bình luận; chỉ là không merge được và không yêu cầu review cho tới khi bạn đánh dấu sẵn sàng (gh pr ready).',
           },
           /* FE 16 */
           {
             question: 'The ruleset on main requires 1 approving review. A teammate submits a review of type "Comment" that says "LGTM". Can you merge?|||The ruleset on main requires 1 approving review. A teammate submits a review of type "Comment" that says "LGTM". Can you merge?',
-            options: ['Yes, any submitted review counts as an approval', 'No, only an "Approve" review counts toward required approvals', 'Yes, as long as the comment contains the word LGTM', 'No, a Comment review blocks merging like Request changes'],
+            options: ['Yes, any submitted review counts as an approval', 'No. "Comment" is a review, but it does not count as an approval', 'Yes, as long as the comment contains the word LGTM', 'No, a Comment review blocks merging like Request changes'],
             correctIndex: 1, points: 1,
             explanation: 'EN: Comment is feedback without a verdict. Only Approve counts toward the required number; Request changes is the one that actively blocks.|||VI: Comment là phản hồi không kèm phán quyết. Chỉ Approve được tính vào số lượt duyệt bắt buộc; Request changes mới là thứ chủ động chặn.',
           },
@@ -1376,14 +1376,14 @@ ${slide('git-06', 16, 'Bảng tra nhanh Chương 6')}
           /* FE 19 */
           {
             question: 'Main moved since you opened your PR. Which local commands do the same as GitHub’s "Update branch" (merge) button?|||Main moved since you opened your PR. Which local commands do the same as GitHub’s "Update branch" (merge) button?',
-            options: ['git pull --rebase origin feat/cart', 'git reset --hard origin/main, then push', 'git rebase feat/cart main', 'git fetch origin, git merge origin/main, then push'],
+            options: ['git pull --rebase origin feat/cart', 'git reset --hard origin/main, then push', 'git rebase feat/cart main', 'git fetch origin, then git merge origin/main'],
             correctIndex: 3, points: 1,
             explanation: 'EN: Update branch merges the base branch into your PR branch. Fetch + merge origin/main + push does exactly that. reset --hard throws your work away; "git rebase feat/cart main" rebases main, not your branch.|||VI: Update branch merge nhánh đích vào nhánh PR của bạn. Fetch + merge origin/main + push làm đúng việc đó. reset --hard vứt việc của bạn đi; "git rebase feat/cart main" rebase main chứ không phải nhánh của bạn.',
           },
           /* FE 20 */
           {
             question: 'In a review you write a suggestion block for a one-line typo fix. What can the author do with it?|||In a review you write a suggestion block for a one-line typo fix. What can the author do with it?',
-            options: ['Apply it with one click, which creates a real commit on the PR branch', 'Nothing until the PR is merged; suggestions are only notes', 'Apply it, which rewrites their last commit without a new commit', 'Copy it by hand, because suggestions cannot be applied from the UI'],
+            options: ['Apply the suggestion from the review as a new commit on the PR branch', 'Nothing until the PR is merged; suggestions are only notes', 'Apply it, which rewrites their last commit without a new commit', 'Copy it by hand, because suggestions cannot be applied from the UI'],
             correctIndex: 0, points: 1,
             explanation: 'EN: A suggested change renders as a diff with an apply button, and applying it creates a commit on the branch — ideal for typos, not for changes the author should think about.|||VI: Suggested change hiện thành một diff có nút áp dụng, và áp dụng nó tạo một commit trên nhánh — hợp với lỗi gõ, không hợp với thay đổi mà tác giả cần tự suy nghĩ.',
           },

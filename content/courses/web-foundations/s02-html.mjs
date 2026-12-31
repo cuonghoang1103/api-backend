@@ -106,7 +106,7 @@ ${phanFE(2)}
           {
             question: 'What is an HTML attribute?|||Một thuộc tính (attribute) HTML là gì?',
             options: [
-              'Extra configuration written as name="value" in the opening tag|||Cấu hình thêm viết dạng tên="giá trị" trong thẻ mở',
+              'A setting in an opening tag|||Thiết lập trong thẻ mở',
               'The closing tag of an element|||Thẻ đóng của một phần tử',
               'Any text between two tags|||Bất kỳ chữ nào giữa hai thẻ',
               'A CSS style rule|||Một quy tắc kiểu CSS',
@@ -119,7 +119,7 @@ ${phanFE(2)}
             options: [
               '<body>|||<body>',
               '<head>|||<head>',
-              '<title>|||<title>',
+              '<style>|||<style>',
               '<meta>|||<meta>',
             ],
             correctIndex: 0,
@@ -128,10 +128,10 @@ ${phanFE(2)}
           {
             question: 'How many <h1> elements should a page normally have?|||Một trang thường nên có bao nhiêu phần tử <h1>?',
             options: [
-              'Exactly one — the page title|||Đúng một — tiêu đề của trang',
-              'As many as you like|||Bao nhiêu tuỳ thích',
-              'None|||Không cái nào',
-              'At least six|||Ít nhất sáu',
+              'One main heading for the page|||Một tiêu đề chính cho trang',
+              'One per section|||Mỗi phần một tiêu đề',
+              'None if there is a title|||Không cần nếu đã có title',
+              'One per heading level|||Mỗi cấp một tiêu đề',
             ],
             correctIndex: 0,
             points: 1,
@@ -148,9 +148,9 @@ ${phanFE(2)}
             points: 1,
           },
           {
-            question: 'Why write alt text on images?|||Vì sao phải viết alt cho ảnh?',
+            question: 'Why provide alt text for an informative image?|||Vì sao cần alt cho ảnh truyền tải thông tin?',
             options: [
-              'Screen readers read it aloud and it shows if the image fails to load|||Trình đọc màn hình đọc to nó, và nó hiện ra nếu ảnh tải hỏng',
+              'To describe the image when it cannot be seen|||Để mô tả ảnh khi bạn không xem được ảnh',
               'It makes the image load faster|||Nó làm ảnh tải nhanh hơn',
               'It is required for the image to appear at all|||Ảnh bắt buộc phải có mới hiện ra',
               'It changes the image colour|||Nó đổi màu của ảnh',
@@ -159,12 +159,12 @@ ${phanFE(2)}
             points: 1,
           },
           {
-            question: 'Which is a SEMANTIC element (has meaning), not a generic box?|||Cái nào là phần tử NGỮ NGHĨA (có ý nghĩa), không phải hộp chung chung?',
+            question: 'Which element identifies a block of navigation links?|||Thẻ nào đánh dấu một nhóm liên kết điều hướng?',
             options: [
               '<nav>|||<nav>',
               '<div>|||<div>',
               '<span>|||<span>',
-              '<b>|||<b>',
+              '<section>|||<section>',
             ],
             correctIndex: 0,
             points: 1,
@@ -172,20 +172,20 @@ ${phanFE(2)}
           {
             question: 'In a form, what does the input\'s "name" attribute do?|||Trong một form, thuộc tính "name" của input làm gì?',
             options: [
-              'Sets the key each value arrives under on the server|||Đặt khoá mà mỗi giá trị xuất hiện dưới đó ở phía server',
+              'Sets the key sent with the value|||Đặt tên trường gửi kèm giá trị',
               'Sets the text shown on screen|||Đặt chữ hiện trên màn hình',
-              'Styles the input|||Tạo kiểu cho ô input',
+              'Sets the input width|||Đặt chiều rộng của ô nhập',
               'It is optional and has no effect|||Nó là tuỳ chọn và không có tác dụng gì',
             ],
             correctIndex: 0,
             points: 1,
           },
           {
-            question: 'How do you correctly associate a <label> with its input?|||Làm sao để gắn đúng một <label> với ô input của nó?',
+            question: 'A label sits next to its input. How do you associate them explicitly?|||Label nằm cạnh input. Bạn liên kết hai thẻ bằng thuộc tính nào?',
             options: [
-              'The label\'s for matches the input\'s id|||Thuộc tính for của label khớp với id của input',
+              'Match for to the input’s id|||Đặt for trùng id của input',
               'They must be different values|||Chúng phải là hai giá trị khác nhau',
-              'Put the label after the </form>|||Đặt label sau </form>',
+              'Put the label after the input|||Đặt label sau input',
               'Give both the same name|||Cho cả hai cùng name',
             ],
             correctIndex: 0,
@@ -194,10 +194,10 @@ ${phanFE(2)}
           {
             question: 'Can browser form validation replace server-side validation?|||Kiểm tra biểu mẫu ở trình duyệt có thể thay cho kiểm tra phía server không?',
             options: [
-              'No — the server must always re-validate; client checks can be bypassed|||Không — server luôn phải kiểm lại; kiểm ở client có thể bị bỏ qua',
-              'Yes — if required is set the server can trust it|||Có — nếu đặt required thì server tin được',
-              'Yes — browser checks are unbreakable|||Có — kiểm ở trình duyệt không thể phá',
-              'Only for email fields|||Chỉ với ô email',
+              'No. Clients can bypass validation.|||Không. Client có thể bỏ qua kiểm tra.',
+              'Yes, if all fields use required.|||Có, nếu mọi trường đều có required.',
+              'Yes, if the form uses POST.|||Có, nếu form dùng POST.',
+              'Only for fields with a pattern.|||Chỉ với trường có pattern.',
             ],
             correctIndex: 0,
             points: 1,
@@ -205,10 +205,10 @@ ${phanFE(2)}
           {
             question: 'What are HTML tables for?|||Bảng HTML dùng để làm gì?',
             options: [
-              'Presenting genuine tabular data, not page layout|||Trình bày dữ liệu dạng bảng thật, không phải để dàn trang',
-              'Positioning the whole page layout|||Định vị bố cục cả trang',
-              'Making text bold|||Làm chữ đậm',
-              'Embedding videos|||Nhúng video',
+              'Showing data in rows and columns|||Hiển thị dữ liệu theo hàng và cột',
+              'Positioning the entire page layout|||Sắp xếp bố cục toàn trang',
+              'Aligning labels with input fields|||Căn nhãn thẳng hàng với ô nhập',
+              'Grouping a page into sections|||Chia bố cục trang thành các phần',
             ],
             correctIndex: 0,
             points: 1,

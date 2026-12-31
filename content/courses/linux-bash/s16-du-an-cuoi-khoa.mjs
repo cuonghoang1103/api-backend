@@ -3933,7 +3933,7 @@ ${slide('lx-16', 30, 'Bảng tra nhanh Chương 16 (2/2): tự động hoá và 
               "MemoryMax only applies after a daemon-reload|||MemoryMax chỉ có hiệu lực sau daemon-reload",
               "Python frees memory before the limit is reached|||Python giải phóng bộ nhớ trước khi chạm giới hạn",
               "MemoryMax is a soft limit that only slows the process down|||MemoryMax là giới hạn mềm, chỉ làm tiến trình chậm lại",
-              "The cgroup moved some pages to swap to stay within the RAM limit.|||Cgroup chuyển một số trang sang swap để giữ RAM trong giới hạn.",
+              "The cgroup moved some pages to swap to stay within the RAM limit|||Cgroup chuyển một số trang sang swap để giữ RAM trong giới hạn",
             ],
             correctIndex: 3,
             points: 1,
@@ -3942,8 +3942,8 @@ ${slide('lx-16', 30, 'Bảng tra nhanh Chương 16 (2/2): tự động hoá và 
           {
             question: "You package the app on a Mac (macOS 27) with tar -czf datlich.tgz -C app . and extracting it on Ubuntu prints \"tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'\". Which change on the Mac side produced a clean archive when measured?|||Bạn đóng gói app trên Mac (macOS 27) bằng tar -czf datlich.tgz -C app . và giải nén trên Ubuntu thì in \"tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'\". Thay đổi nào ở phía Mac cho ra một kho nén sạch khi đo thật?",
             options: [
-              "COPYFILE_DISABLE=1 tar -czf datlich.tgz -C app .",
-              "tar --no-xattrs -czf datlich.tgz -C app .",
+              "COPYFILE_DISABLE=1 tar -czf datlich.tgz -C app ",
+              "tar --no-xattrs -czf datlich.tgz -C app ",
               "tar -cJf datlich.txz -C app . (xz instead of gzip)|||tar -cJf datlich.txz -C app . (xz thay cho gzip)",
               "gzip -9 the archive a second time|||gzip -9 kho nén thêm một lần",
             ],
@@ -3954,9 +3954,9 @@ ${slide('lx-16', 30, 'Bảng tra nhanh Chương 16 (2/2): tự động hoá và 
           {
             question: "Run 1 of bootstrap wrote /etc/ssh/sshd_config.d/01-datlich.conf and crashed before reloading sshd. Run 2 compares the file with cmp, prints ✓ and exits 0. How do you check that the running daemon now rejects password authentication?|||Lần chạy bootstrap đầu tiên ghi /etc/ssh/sshd_config.d/01-datlich.conf rồi dừng trước khi reload sshd. Lần hai so file bằng cmp, in ✓ và thoát với mã 0. Bạn kiểm tra thế nào để biết sshd đang chạy đã từ chối xác thực bằng mật khẩu?",
             options: [
-              "Trust cmp because matching files mean the daemon reads the new settings.|||Tin kết quả cmp vì file khớp thì daemon đã đọc cấu hình mới.",
+              "Trust cmp because matching files mean the daemon reads the new settings|||Tin kết quả cmp vì file khớp thì daemon đã đọc cấu hình mới",
               "Running bootstrap a third time|||Chạy bootstrap lần thứ ba",
-              "Reload sshd and test password login in a separate session.|||Reload sshd rồi thử đăng nhập bằng mật khẩu ở phiên khác.",
+              "Reload sshd and test password login in a separate session|||Reload sshd rồi thử đăng nhập bằng mật khẩu ở phiên khác",
               "cat /etc/ssh/sshd_config.d/01-datlich.conf|||cat /etc/ssh/sshd_config.d/01-datlich.conf",
             ],
             correctIndex: 2,
@@ -3991,7 +3991,7 @@ ${slide('lx-16', 30, 'Bảng tra nhanh Chương 16 (2/2): tự động hoá và 
             question: "After a teammate’s commit, datlich-giamsat.service fails with status 127 and the log says /usr/bin/env: ‘bash\\r’: No such file or directory. The script starts with #!/usr/bin/env bash. What is the cause?|||Sau commit của đồng đội, datlich-giamsat.service lỗi mã 127 và log ghi /usr/bin/env: ‘bash\\r’: No such file or directory. Script bắt đầu bằng #!/usr/bin/env bash. Nguyên nhân là gì?",
             options: [
               "bash is not installed on the server|||Máy chủ chưa cài bash",
-              "CRLF makes env look for bash\\r.|||CRLF khiến env tìm bash\\r.",
+              "CRLF makes env look for bash\\r|||CRLF khiến env tìm bash\\r",
               "The script lost its execute bit|||Script mất quyền thực thi",
               "systemd's PATH does not contain /usr/bin|||PATH của systemd không có /usr/bin",
             ],

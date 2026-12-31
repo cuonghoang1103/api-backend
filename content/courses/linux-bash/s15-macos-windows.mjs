@@ -2511,8 +2511,8 @@ ${slide('lx-15', 31, 'Bảng tra nhanh Chương 15 (2/2): Windows, WSL, CRLF, Po
             question: 'On a Mac (Apple\'s own tools), you run: printf \'mode=yes\\n\' > m.conf; sed -i \'s/yes/no/\' m.conf — what happens?|||Trên Mac (công cụ của chính Apple), bạn chạy: printf \'mode=yes\\n\' > m.conf; sed -i \'s/yes/no/\' m.conf — chuyện gì xảy ra?',
             options: [
               'm.conf now contains mode=no, same as on Ubuntu|||m.conf giờ chứa mode=no, y như trên Ubuntu',
-              'sed reports illegal option -- i and leaves the file unchanged.|||sed báo illegal option -- i và giữ nguyên file.',
-              'sed reports invalid command code m and leaves the file unchanged.|||sed báo invalid command code m và giữ nguyên file.',
+              'sed reports illegal option -- i and leaves the file unchanged|||sed báo illegal option -- i và giữ nguyên file',
+              'sed reports invalid command code m and leaves the file unchanged|||sed báo invalid command code m và giữ nguyên file',
               'm.conf is edited and a backup m.confs/yes/no/ is created|||m.conf được sửa và một bản sao lưu m.confs/yes/no/ được tạo',
             ],
             correctIndex: 2,
@@ -2522,7 +2522,7 @@ ${slide('lx-15', 31, 'Bảng tra nhanh Chương 15 (2/2): Windows, WSL, CRLF, Po
           {
             question: 'deploy-helper.sh starts with #!/bin/bash and uses declare -A. It works on the Ubuntu VPS; on a teammate\'s Mac it fails with "declare: -A: invalid option". Which change fixes it properly for the whole team?|||deploy-helper.sh mở đầu bằng #!/bin/bash và dùng declare -A. Nó chạy trên VPS Ubuntu; trên Mac của một bạn cùng nhóm thì hỏng với "declare: -A: invalid option". Thay đổi nào sửa đúng cho cả nhóm?',
             options: [
-              'Install Bash 4 or later and use #!/usr/bin/env bash.|||Cài Bash 4 trở lên rồi dùng #!/usr/bin/env bash.',
+              'Install Bash 4 or later and use #!/usr/bin/env bash|||Cài Bash 4 trở lên rồi dùng #!/usr/bin/env bash',
               'Tell the teammate to run chsh -s /bin/zsh so the script runs in zsh|||Bảo bạn đó chạy chsh -s /bin/zsh để script chạy trong zsh',
               'Run it with sh deploy-helper.sh, which is more portable|||Chạy bằng sh deploy-helper.sh cho dễ chuyển máy hơn',
               'Add set -euo pipefail at the top|||Thêm set -euo pipefail ở đầu file',
@@ -2547,7 +2547,7 @@ ${slide('lx-15', 31, 'Bảng tra nhanh Chương 15 (2/2): Windows, WSL, CRLF, Po
             question: 'A LaunchAgent runs a backup script on your Mac. It works in Terminal, but launchctl print shows exit code 127 and the log says jq: command not found. Homebrew installed jq in /opt/homebrew/bin. Which fix works?|||LaunchAgent chạy script backup trên máy Mac. Script chạy được trong Terminal, nhưng launchctl print báo mã 127 và log ghi jq: command not found. Homebrew cài jq trong /opt/homebrew/bin. Cách nào sửa được lỗi?',
             options: [
               'Add export PATH="/opt/homebrew/bin:$PATH" to ~/.zshrc|||Thêm export PATH="/opt/homebrew/bin:$PATH" vào ~/.zshrc',
-              'Call /opt/homebrew/bin/jq directly in the script.|||Gọi trực tiếp /opt/homebrew/bin/jq trong script.',
+              'Call /opt/homebrew/bin/jq directly in the script|||Gọi trực tiếp /opt/homebrew/bin/jq trong script',
               'Reload it with launchctl load -w so launchd rereads your profile|||Nạp lại bằng launchctl load -w để launchd đọc lại profile của bạn',
               'Set RunAtLoad to true in the plist|||Đặt RunAtLoad thành true trong plist',
             ],
@@ -2560,7 +2560,7 @@ ${slide('lx-15', 31, 'Bảng tra nhanh Chương 15 (2/2): Windows, WSL, CRLF, Po
             options: [
               'Give the VM more RAM with memory=8GB in .wslconfig|||Cho máy ảo thêm RAM bằng memory=8GB trong .wslconfig',
               'Set networkingMode=mirrored in .wslconfig|||Đặt networkingMode=mirrored trong .wslconfig',
-              'Clone the repo into WSL’s Linux filesystem at ~/swp391.|||Clone repo vào hệ thống file Linux của WSL ở ~/swp391.',
+              'Clone the repo into WSL’s Linux filesystem at ~/swp391|||Clone repo vào hệ thống file Linux của WSL ở ~/swp391',
               'chmod -R 777 /mnt/c/Users/an/swp391',
             ],
             correctIndex: 2,
@@ -2570,9 +2570,9 @@ ${slide('lx-15', 31, 'Bảng tra nhanh Chương 15 (2/2): Windows, WSL, CRLF, Po
           {
             question: 'On the Ubuntu VPS, ./deploy.sh prints "cannot execute: required file not found" and bash deploy.sh prints "$\'\\r\': command not found". It was last edited on a teammate\'s Windows laptop. Which action stops this happening again for the whole team?|||Trên VPS Ubuntu, ./deploy.sh báo "cannot execute: required file not found" còn bash deploy.sh báo "$\'\\r\': command not found". Lần sửa gần nhất là trên laptop Windows của một bạn. Hành động nào ngăn chuyện này lặp lại cho cả nhóm?',
             options: [
-              'Commit *.sh text eol=lf in .gitattributes and renormalize.|||Commit *.sh text eol=lf trong .gitattributes rồi chuẩn hoá lại.',
+              'Commit *.sh text eol=lf in .gitattributes and renormalize|||Commit *.sh text eol=lf trong .gitattributes rồi chuẩn hoá lại',
               'Ask everyone to set git config core.autocrlf true|||Nhờ mọi người đặt git config core.autocrlf true',
-              'Run dos2unix deploy.sh on the server before each deployment.|||Chạy dos2unix deploy.sh trên máy chủ trước mỗi lần deploy.',
+              'Run dos2unix deploy.sh on the server before each deployment|||Chạy dos2unix deploy.sh trên máy chủ trước mỗi lần deploy',
               'Run chmod +x deploy.sh on the server|||Chạy chmod +x deploy.sh trên máy chủ',
             ],
             correctIndex: 0,
@@ -2585,7 +2585,7 @@ ${slide('lx-15', 31, 'Bảng tra nhanh Chương 15 (2/2): Windows, WSL, CRLF, Po
               'The repository stores CRLF and your working copy has been converted to LF|||Kho lưu CRLF và bản làm việc của bạn đã được đổi sang LF',
               'A .gitattributes rule forces LF in the index and CRLF on disk|||Một luật .gitattributes ép LF trong index và CRLF trên đĩa',
               'The file is binary, so git does not touch its line endings|||File là nhị phân nên git không đụng tới kiểu xuống dòng',
-              'The index has LF, the working copy CRLF, and attr/ is empty.|||Index dùng LF, bản trên đĩa dùng CRLF, mục attr/ trống.',
+              'The index has LF, the working copy CRLF, and attr/ is empty|||Index dùng LF, bản trên đĩa dùng CRLF, mục attr/ trống',
             ],
             correctIndex: 3,
             points: 1,

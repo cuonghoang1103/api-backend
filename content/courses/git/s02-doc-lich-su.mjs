@@ -1442,7 +1442,7 @@ ${slide('git-02', 17, 'Bảng tra nhanh Chương 2')}
         timeLimitSeconds: 1500,
         questions: [
           {
-            question: 'You are about to push to main and want to see exactly which of your commits will go up. Which command?|||Bạn sắp push lên main và muốn xem chính xác những commit nào của mình sẽ được đẩy lên. Lệnh nào?',
+            question: 'You are on main and have just fetched origin. Which command lists commits reachable from local main but missing from origin/main?|||Bạn đang ở main và vừa fetch origin. Lệnh nào liệt kê commit có trên main cục bộ mà origin/main chưa có?',
             options: [
               'git log --oneline main..origin/main',
               'git diff origin/main --stat',
@@ -1453,23 +1453,23 @@ ${slide('git-02', 17, 'Bảng tra nhanh Chương 2')}
             explanation: 'EN: A..B lists what B has that A lacks, so origin/main..main = your local commits the remote does not have yet. The tempting mirror main..origin/main lists what OTHERS pushed that you have not pulled — the opposite question. git diff shows file content, not which commits.|||VI: A..B liệt kê những gì B có mà A thiếu, nên origin/main..main = các commit cục bộ mà remote chưa có. Bản soi gương main..origin/main nghe giống nhưng liệt kê thứ NGƯỜI KHÁC đã đẩy mà bạn chưa kéo về — câu hỏi ngược lại. git diff cho thấy nội dung file, không cho biết commit nào.',
           },
           {
-            question: 'In your SWP391 group, the leader asks: "What did An change in src/payment/ during the last week?" Which command answers exactly that?|||Trong nhóm SWP391, trưởng nhóm hỏi: "Tuần qua An đã sửa gì trong src/payment/?" Lệnh nào trả lời đúng câu đó?',
+            question: 'On the current branch, which command lists commits by An (an@example.com) touching src/payment/ in the last week?|||Trên nhánh hiện tại, lệnh nào liệt kê commit của An (an@example.com) có thay đổi trong src/payment/ vào tuần qua?',
             options: [
-              'git log --oneline --author=an@example.com --since="1 week ago" -- src/payment/',
-              'git log --oneline --author=An --grep=payment',
-              'git shortlog -sn --since="1 week ago"',
+              'git log --author=an@example.com --since="1 week ago" -- src/payment/',
+              'git log --oneline --author=an@example.com --since="1 week ago" --grep=payment',
+              'git shortlog -sn --since="1 week ago" -- src/payment/',
               'git blame src/payment/index.ts',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: Author anchored by email, a date filter, and a path after -- answer all three parts. --grep=payment searches commit MESSAGES, so it misses payment changes whose message does not say "payment" and includes unrelated ones that do. shortlog only counts commits per person; blame shows the last toucher of each line, not a week of work.|||VI: Tác giả neo bằng email, bộ lọc ngày, và đường dẫn sau -- trả lời đủ ba ý. --grep=payment tìm trong LỜI NHẮN commit, nên bỏ sót những lần sửa payment mà lời nhắn không ghi chữ "payment" và kéo theo cả commit không liên quan có chữ đó. shortlog chỉ đếm số commit theo người; blame chỉ cho biết ai chạm từng dòng gần nhất, không phải việc của một tuần.',
           },
           {
-            question: 'Your branch feature/avatar forked two weeks ago. "git diff --stat main feature/avatar" shows .env.example and CHANGELOG.md as deleted, but you never touched them. What is going on?|||Nhánh feature/avatar của bạn rẽ ra hai tuần trước. "git diff --stat main feature/avatar" hiện .env.example và CHANGELOG.md như bị xoá, dù bạn chưa từng đụng tới. Chuyện gì đang xảy ra?',
+            question: 'You branched feature/avatar two weeks ago. The files .env.example and CHANGELOG.md did not exist then. git diff --stat main feature/avatar now shows them as deleted, but you never touched them. Why?|||Bạn tách nhánh feature/avatar hai tuần trước, lúc đó chưa có .env.example và CHANGELOG.md. Nay git diff --stat main feature/avatar báo hai file đã bị xoá dù bạn chưa sửa chúng. Vì sao?',
             options: [
               'Your branch deleted them by accident in one of its commits|||Nhánh của bạn đã vô tình xoá chúng trong một commit nào đó',
               'Those files are listed in .gitignore on your branch|||Các file đó nằm trong .gitignore trên nhánh của bạn',
               'You need to run git fetch first; the diff is stale|||Bạn cần chạy git fetch trước; diff đang bị cũ',
-              'main gained them after the fork; two-dot diff compares the two tips, so they appear reversed — use main...feature/avatar|||main có thêm chúng sau lúc rẽ nhánh; diff hai chấm so hai đầu mút nên chúng hiện ngược lại — dùng main...feature/avatar',
+              'main added them after the fork. The diff compares both tips|||main thêm file sau khi tách nhánh. Diff so hai đầu nhánh',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: git diff A B compares the two current states, so anything main added after the fork looks "removed" on your side. The three-dot form compares your tip with the merge base and shows only your work — the same view as a pull request. "Deleted by accident" is the scary guess; git log main..feature/avatar -- .env.example would print nothing, proving your branch never touched it.|||VI: git diff A B so hai trạng thái hiện tại, nên mọi thứ main thêm sau lúc rẽ nhánh trông như bị "gỡ" ở phía bạn. Dạng ba chấm so đầu nhánh với tổ tiên chung và chỉ hiện việc của bạn — đúng góc nhìn của pull request. "Vô tình xoá" là phỏng đoán đáng sợ nhất; nhưng git log main..feature/avatar -- .env.example sẽ không in gì, chứng minh nhánh bạn chưa từng chạm vào nó.',
@@ -1477,7 +1477,7 @@ ${slide('git-02', 17, 'Bảng tra nhanh Chương 2')}
           {
             question: 'A teammate asks which jsonwebtoken version you shipped in v1.0.0. You have uncommitted work and do not want to touch it. What do you run?|||Bạn cùng nhóm hỏi bản v1.0.0 đã dùng jsonwebtoken phiên bản nào. Bạn đang có việc dở chưa commit và không muốn đụng vào. Bạn chạy gì?',
             options: [
-              'git checkout v1.0.0 -- package.json',
+              'git checkout v1.0.0',
               'git show v1.0.0:package.json',
               'git log v1.0.0 -- package.json',
               'git diff v1.0.0 -- package.json',
@@ -1488,9 +1488,9 @@ ${slide('git-02', 17, 'Bảng tra nhanh Chương 2')}
           {
             question: 'git blame on auth.js credits every line to Cuong’s commit "chore: run prettier on everything". You need to know who really wrote the refresh logic and why. Best next step?|||git blame trên auth.js quy mọi dòng về commit "chore: run prettier on everything" của Cường. Bạn cần biết ai thật sự viết phần refresh và vì sao. Bước tiếp theo tốt nhất?',
             options: [
-              'Ask Cuong, since blame says he wrote those lines|||Hỏi Cường, vì blame nói bạn ấy viết các dòng đó',
+              'Ask Cuong to explain the logic because blame attributes all lines to him|||Hỏi Cuong về phần logic vì blame ghi tên bạn ấy ở mọi dòng',
               'Read git log -- auth.js from top to bottom|||Đọc git log -- auth.js từ đầu đến cuối',
-              'git blame -w -C -M -L :refreshToken auth.js, then git show the hash it gives|||git blame -w -C -M -L :refreshToken auth.js, rồi git show mã băm nó đưa ra',
+              'Use git blame -w on refreshToken, then inspect the commit|||Dùng git blame -w cho refreshToken rồi xem commit',
               'git revert the prettier commit so blame works again|||git revert commit prettier để blame hoạt động lại',
             ],
             correctIndex: 2, points: 1,
@@ -1502,18 +1502,18 @@ ${slide('git-02', 17, 'Bảng tra nhanh Chương 2')}
               'git log -S"legacyAuth" --oneline --all',
               'git blame -- src/services/auth.js',
               'git grep legacyAuth HEAD~100',
-              'git log --grep="legacyAuth" --oneline',
+              'git log --grep="legacyAuth" --oneline --all',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: -S lists commits where the number of occurrences of the string changed — its birth and its death (in the practice repo: b76a82c and d0c0e0e). --grep only searches commit messages; the deleting commit said "delete the legacy auth path", which does not contain "legacyAuth". blame only sees lines that still exist, and grepping HEAD~100 works only if you already guessed a commit where it existed.|||VI: -S liệt kê những commit mà số lần xuất hiện của chuỗi thay đổi — lúc nó sinh ra và lúc nó mất đi (trong kho thử: b76a82c và d0c0e0e). --grep chỉ tìm trong lời nhắn; commit xoá có lời nhắn "delete the legacy auth path", không chứa chữ "legacyAuth". blame chỉ thấy dòng còn tồn tại, còn grep ở HEAD~100 chỉ đúng nếu bạn đã đoán trúng một commit mà hàm còn sống.',
           },
           {
-            question: 'Auditing an inherited repo, you run git log -S"password" -S"api_key" --all --oneline. It only lists commits about api_key, although you know a password was committed once. Why?|||Soát một kho mã được giao lại, bạn chạy git log -S"password" -S"api_key" --all --oneline. Nó chỉ liệt kê commit về api_key, dù bạn biết từng có mật khẩu bị commit. Vì sao?',
+            question: 'In Git 2.51, you run git log -S"password" -S"api_key" --all --oneline. Only api_key changes appear. Reversing the flags shows only password changes. Why?|||Trong Git 2.51, bạn chạy git log -S"password" -S"api_key" --all --oneline và chỉ thấy thay đổi của api_key. Đảo hai cờ thì chỉ thấy thay đổi của password. Vì sao?',
             options: [
-              '-S is case-sensitive and the file wrote PASSWORD|||-S phân biệt hoa thường và file viết PASSWORD',
-              'Git keeps only the last -S; search both with one regex: git log -G"password|api_key" --all|||Git chỉ giữ -S cuối cùng; tìm cả hai bằng một biểu thức: git log -G"password|api_key" --all',
-              '--all skips commits that are only reachable from tags|||--all bỏ qua commit chỉ với tới được từ tag',
-              'You must add --pickaxe-all to search more than one string|||Phải thêm --pickaxe-all mới tìm được nhiều hơn một chuỗi',
+              '-S is case-sensitive and the file wrote PASSWORD.|||-S phân biệt hoa thường và file viết PASSWORD.',
+              'Git uses the last -S. Try git log -G"password|api_key" --all.|||Git lấy -S sau cùng. Thử git log -G"password|api_key" --all.',
+              '--all skips commits that are only reachable from tags.|||--all bỏ qua commit chỉ với tới được từ tag.',
+              'Use --pickaxe-all to search for several strings in the same command.|||Dùng --pickaxe-all để tìm nhiều chuỗi trong cùng một lệnh.',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: A second -S silently replaces the first — checked on git 2.51: swapping their order changes the result completely. One -G with alternation (or two separate commands) covers both. Case-sensitivity is real but does not explain why api_key hits appear while password ones vanish; --all includes tags; --pickaxe-all only changes which files are shown for a matching commit.|||VI: -S thứ hai lặng lẽ thay thế -S thứ nhất — đã kiểm trên git 2.51: đổi thứ tự hai cờ là kết quả đổi hẳn. Một -G với dấu | (hoặc hai lệnh riêng) phủ được cả hai. Phân biệt hoa thường là có thật nhưng không giải thích vì sao kết quả api_key vẫn hiện còn password thì biến mất; --all có gồm tag; --pickaxe-all chỉ đổi việc hiện những file nào của commit khớp.',
@@ -1521,7 +1521,7 @@ ${slide('git-02', 17, 'Bảng tra nhanh Chương 2')}
           {
             question: 'git log --oneline -- src/services/auth.js stops at "refactor: move auth into src/services/". You need the history from before that move. What do you add?|||git log --oneline -- src/services/auth.js dừng ở "refactor: move auth into src/services/". Bạn cần cả lịch sử trước lần dời đó. Thêm gì?',
             options: [
-              '--all',
+              '--all --graph',
               '-M',
               '--graph',
               '--follow',
@@ -1533,7 +1533,7 @@ ${slide('git-02', 17, 'Bảng tra nhanh Chương 2')}
             question: 'About 1,000 commits separate the last good tag from HEAD, and each check (build + one test) takes 3 minutes. Roughly how long does git bisect need?|||Khoảng 1.000 commit nằm giữa tag tốt gần nhất và HEAD, mỗi lần kiểm (build + một test) mất 3 phút. git bisect cần khoảng bao lâu?',
             options: [
               'About 10 checks, around 30 minutes|||Khoảng 10 lần kiểm, cỡ 30 phút',
-              'About 500 checks — half the range on average|||Khoảng 500 lần kiểm — trung bình một nửa khoảng',
+              'About 500 checks, half the range on average|||Khoảng 500 lần kiểm, trung bình nửa khoảng',
               'About 100 checks, around 5 hours|||Khoảng 100 lần kiểm, cỡ 5 giờ',
               'One check, because bisect run tests all commits in parallel|||Một lần kiểm, vì bisect run kiểm mọi commit song song',
             ],
@@ -1568,7 +1568,7 @@ ${slide('git-02', 17, 'Bảng tra nhanh Chương 2')}
             options: [
               "The commit two steps back on main",
               "The previous commit on main",
-              "The tip of feature that was merged in",
+              "The tip of feature at merge time",
               "The merge base of main and feature",
             ],
             correctIndex: 2, points: 1,
@@ -1578,12 +1578,12 @@ ${slide('git-02', 17, 'Bảng tra nhanh Chương 2')}
             question: "Which command lists the files changed between v1.0.0 and HEAD with a letter A, M or D for each?|||Which command lists the files changed between v1.0.0 and HEAD with a letter A, M or D for each?",
             options: [
               "git diff --name-status v1.0.0 HEAD",
-              "git diff --name-only v1.0.0 HEAD",
+              "git diff --name-only v1.0.0 HEAD -- app.js",
               "git log --stat v1.0.0",
               "git show --summary v1.0.0",
             ],
             correctIndex: 0, points: 1,
-            explanation: "EN: --name-status prints the status letter and the path. --name-only prints paths without the letter; the other two describe single commits rather than the difference between two points.|||VI: --name-status in chữ cái trạng thái và đường dẫn. --name-only chỉ in đường dẫn không có chữ cái; hai lệnh còn lại mô tả từng commit chứ không phải khác biệt giữa hai thời điểm.",
+            explanation: "EN: --name-status prints the status letter and path. --name-only gives paths without letters, and limiting it to app.js omits other files. git log --stat shows per-commit statistics and git show --summary describes a commit rather than comparing the two snapshots.|||VI: --name-status in ký hiệu thay đổi và đường dẫn. --name-only chỉ in đường dẫn, còn giới hạn ở app.js sẽ bỏ sót file khác. git log --stat thống kê theo từng commit. git show --summary mô tả một commit thay vì so hai bản chụp.",
           },
           {
             question: "Which command shows only the merge commits?|||Which command shows only the merge commits?",
@@ -1633,7 +1633,7 @@ ${slide('git-02', 17, 'Bảng tra nhanh Chương 2')}
             question: "Bisect has found the first bad commit. Which command returns you to the branch you were on before bisecting?|||Bisect has found the first bad commit. Which command returns you to the branch you were on before bisecting?",
             options: [
               "git bisect stop",
-              "git switch -",
+              "git checkout main",
               "git bisect skip",
               "git bisect reset",
             ],
@@ -1643,7 +1643,7 @@ ${slide('git-02', 17, 'Bảng tra nhanh Chương 2')}
           {
             question: "You only care about lines 40–60 of OrderService.java. Which command shows who last changed those lines?|||You only care about lines 40–60 of OrderService.java. Which command shows who last changed those lines?",
             options: [
-              "git log -L 40 OrderService.java",
+              "git log -L 40,60:OrderService.java",
               "git blame -L 40,60 OrderService.java",
               "git show 40..60 OrderService.java",
               "git diff -U40 OrderService.java",
@@ -1654,7 +1654,7 @@ ${slide('git-02', 17, 'Bảng tra nhanh Chương 2')}
           {
             question: "Which command shows the full patch (the diff) of each of the last two commits?|||Which command shows the full patch (the diff) of each of the last two commits?",
             options: [
-              "git log -p -2",
+              "git log -p -n 2",
               "git show -2 --stat",
               "git diff HEAD~2",
               "git log --oneline -2",

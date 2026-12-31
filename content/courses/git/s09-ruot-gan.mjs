@@ -990,16 +990,16 @@ ${slide('git-09', 17, 'Bảng tra nhanh Chương 9')}
             options: [
               'The ref was deleted locally; git fetch origin will recreate it|||Ref đã bị xoá ở máy; git fetch origin sẽ tạo lại nó',
               'The repository is corrupt and has to be cloned again|||Kho mã bị hỏng, phải clone lại',
-              'gc moved the ref into .git/packed-refs; git rev-parse main still prints its hash|||gc đã chuyển ref vào .git/packed-refs; git rev-parse main vẫn in ra mã băm của nó',
+              'Git packed the ref into .git/packed-refs during cleanup|||Git đã chuyển ref vào .git/packed-refs khi dọn repo',
               'The branch now lives only in the reflog; restore it with git reflog|||Nhánh giờ chỉ còn trong reflog; khôi phục bằng git reflog',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: git gc packs individual ref files into the single file .git/packed-refs — in our test repository refs/heads/main vanished from the folder and reappeared as a line in packed-refs. git rev-parse main (and every normal command) reads both places, so nothing is lost. git fetch sounds sensible but only updates origin/main, not your local branch, and nothing here calls for re-cloning or the reflog.|||VI: git gc gói các file ref riêng lẻ vào một file duy nhất .git/packed-refs — trong kho thử, refs/heads/main biến khỏi thư mục và xuất hiện lại thành một dòng trong packed-refs. git rev-parse main (và mọi lệnh thường) đọc cả hai chỗ, nên chẳng mất gì. git fetch nghe hợp lý nhưng nó chỉ cập nhật origin/main chứ không đụng nhánh cục bộ của bạn, còn ở đây không có gì cần clone lại hay lục reflog.',
           },
           {
-            question: 'cat .git/HEAD prints 6a952eb80d5ac9cd0ab8757ac9b6dcb382f7fa5b instead of "ref: refs/heads/main". What does that tell you?|||cat .git/HEAD in ra 6a952eb80d5ac9cd0ab8757ac9b6dcb382f7fa5b thay vì "ref: refs/heads/main". Điều đó cho bạn biết gì?',
+            question: 'The file .git/HEAD contains a commit hash instead of ref: refs/heads/main. What does that tell you?|||File .git/HEAD chứa mã băm commit thay vì ref: refs/heads/main. Điều đó cho biết gì?',
             options: [
-              'HEAD is detached: new commits belong to no branch, so create one (git switch -c) before switching away|||HEAD đang lìa cành: commit mới không thuộc nhánh nào, nên tạo nhánh (git switch -c) trước khi chuyển đi',
+              'HEAD is detached and points directly to a commit|||HEAD ở trạng thái detached và trỏ thẳng tới commit',
               'The HEAD file is corrupt and must be edited back by hand|||File HEAD bị hỏng và phải sửa tay lại',
               'You are standing on the remote branch origin/main|||Bạn đang đứng trên nhánh remote origin/main',
               'A merge is in progress and has not been committed yet|||Một lần merge đang dở và chưa được commit',
@@ -1013,7 +1013,7 @@ ${slide('git-09', 17, 'Bảng tra nhanh Chương 9')}
               'The three most recent commits that touched login.js|||Ba commit gần nhất từng chạm vào login.js',
               'Three file modes: normal, executable and symlink|||Ba chế độ file: thường, chạy được và liên kết mềm',
               'The three conflicting hunks inside the file|||Ba khúc xung đột bên trong file',
-              'Three blobs in the index: the common base (1), ours (2) and theirs (3)|||Ba blob trong index: bản gốc chung (1), của ta (2) và của họ (3)',
+              'The common base, our version and the incoming version|||Bản gốc chung, bản của mình và bản từ nhánh được merge',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: The number after the hash is the merge stage. Normally it is 0; during a conflict the index holds up to three versions of the same path — base, ours, theirs — each as its own blob, which is literally how Git stores a conflict. "Three hunks" is tempting because conflicts appear as hunks in the file, but hunks live in the working-tree file with <<<<<<< markers, not as index stages.|||VI: Con số sau mã băm là giai đoạn hợp nhất. Bình thường là 0; khi xung đột, index giữ tới ba phiên bản của cùng một đường dẫn — gốc, của ta, của họ — mỗi bản là một blob riêng, và đó chính là cách Git lưu một xung đột. "Ba khúc" hấp dẫn vì xung đột hiện ra thành từng khúc trong file, nhưng các khúc đó nằm trong file ở thư mục làm việc với dấu <<<<<<<, không phải các giai đoạn trong index.',
@@ -1021,10 +1021,10 @@ ${slide('git-09', 17, 'Bảng tra nhanh Chương 9')}
           {
             question: 'You rename assets/intro.mp4 (10 MB) to assets/gioi-thieu.mp4 without changing a byte and commit. How many new BLOB objects does that commit add?|||Bạn đổi tên assets/intro.mp4 (10 MB) thành assets/gioi-thieu.mp4 mà không đổi một byte nào rồi commit. Commit đó thêm bao nhiêu đối tượng BLOB mới?',
             options: [
-              'One — a new 10 MB blob under the new name|||Một — một blob 10 MB mới mang tên mới',
-              'None — only new trees and the commit; the tree names the same blob under the new name|||Không cái nào — chỉ có tree mới và commit; tree gọi cùng blob cũ bằng tên mới',
-              'Two — one to delete the old file, one for the new file|||Hai — một để xoá file cũ, một cho file mới',
-              'One small delta blob that records the rename|||Một blob delta nhỏ ghi lại việc đổi tên',
+              'One new 10 MB blob with the new filename.|||Một blob mới 10 MB mang tên file mới.',
+              'Zero. The new path refers to the existing blob.|||Không có. Đường dẫn mới trỏ tới blob đã có sẵn.',
+              'Two blobs, one for each path.|||Hai blob, mỗi đường dẫn một blob.',
+              'One small delta blob that records the rename.|||Một blob delta nhỏ ghi lại việc đổi tên.',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: A blob has no name — its hash is computed from "blob <size>\\0" plus the bytes, so identical bytes give the identical blob. The rename writes a new assets/ tree, a new root tree and a commit, all pointing at the existing blob. The delta option is tempting, but deltas are a storage detail inside packfiles, and Git never records renames at all — it infers them later.|||VI: Blob không có tên — mã băm của nó tính từ "blob <kích thước>\\0" cộng các byte, nên byte giống hệt thì ra đúng blob cũ. Lần đổi tên chỉ ghi một tree assets/ mới, một tree gốc mới và một commit, tất cả trỏ vào blob đã có. Phương án delta hấp dẫn, nhưng delta chỉ là chi tiết lưu trữ bên trong packfile, và Git không hề ghi lại việc đổi tên — nó suy luận ra sau.',
@@ -1032,18 +1032,18 @@ ${slide('git-09', 17, 'Bảng tra nhanh Chương 9')}
           {
             question: 'A repository contains README.md, src/app.js and src/auth.js. The next commit edits only src/app.js. How many NEW objects does it write?|||Một kho có README.md, src/app.js và src/auth.js. Commit tiếp theo chỉ sửa src/app.js. Nó ghi bao nhiêu đối tượng MỚI?',
             options: [
-              '1 — just the new blob of app.js|||1 — chỉ blob mới của app.js',
-              '2 — the new blob and the commit|||2 — blob mới và commit',
-              '4 — blob app.js, tree src/, root tree and commit|||4 — blob app.js, tree src/, tree gốc và commit',
-              '5 — new blobs for all three files, one tree and the commit|||5 — blob mới cho cả ba file, một tree và commit',
+              '1, the new blob for app.js|||1, blob mới của app.js',
+              '2, the new blob and the commit|||2, blob mới và commit',
+              '4, the blob, two trees and a commit|||4, blob, hai tree và một commit',
+              '5, three blobs, one tree and a commit|||5, ba blob, một tree và một commit',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: Every object on the path from the changed file up to the commit gets a new hash: the blob, the src/ tree that lists it, the root tree that lists src/, and the commit that names the root tree. In our test repository that is exactly what happened (7728117, 8230aab, 713039b, 6a952eb) while README.md and auth.js kept their old blobs. "2" forgets that trees are objects too; "5" forgets that unchanged content is shared.|||VI: Mọi đối tượng trên đường đi từ file bị sửa lên tới commit đều nhận mã băm mới: blob, tree src/ liệt kê nó, tree gốc liệt kê src/, và commit gọi tên tree gốc. Kho thử cho ra đúng như vậy (7728117, 8230aab, 713039b, 6a952eb) trong khi README.md và auth.js giữ nguyên blob cũ. "2" quên rằng tree cũng là đối tượng; "5" quên rằng nội dung không đổi thì được dùng chung.',
           },
           {
-            question: 'Two teammates on different laptops (one Mac, one Windows, different Git versions) run git hash-object README.md on byte-identical files. What do they get?|||Hai bạn cùng nhóm trên hai laptop khác nhau (một Mac, một Windows, khác phiên bản Git) chạy git hash-object README.md trên hai file giống hệt từng byte. Họ nhận được gì?',
+            question: 'Two teammates use git hash-object on byte-identical files in SHA-1 repositories with no filters. The filenames differ. What do they get?|||Hai bạn dùng git hash-object cho hai file giống nhau từng byte trong repo SHA-1 không dùng bộ lọc. Tên file khác nhau. Kết quả thế nào?',
             options: [
-              'The same hash — it is SHA-1 of "blob <size>\\0" plus the content, with no name, time or machine in it|||Cùng một mã băm — đó là SHA-1 của "blob <kích thước>\\0" cộng nội dung, không có tên, thời gian hay máy nào trong đó',
+              'The same hash, since only the blob header and bytes matter|||Cùng mã băm vì chỉ phần đầu blob và nội dung được tính',
               'Different hashes, because each run mixes in the current time|||Mã băm khác nhau, vì mỗi lần chạy trộn thêm thời điểm hiện tại',
               'Different hashes, because the file path is part of the hash|||Mã băm khác nhau, vì đường dẫn file là một phần của mã băm',
               'The same hash only if both use the same Git version|||Chỉ cùng mã băm nếu cả hai dùng cùng phiên bản Git',
@@ -1067,7 +1067,7 @@ ${slide('git-09', 17, 'Bảng tra nhanh Chương 9')}
             options: [
               'v1.1 is corrupt: every tag should be of type tag|||v1.1 bị hỏng: tag nào cũng phải có loại tag',
               'v1.0 is GPG-signed and v1.1 is not|||v1.0 có chữ ký GPG còn v1.1 thì không',
-              'v1.1 is lightweight (the ref holds the commit hash directly); v1.0 is annotated and has its own tag object|||v1.1 là tag nhẹ (ref giữ thẳng mã băm commit); v1.0 là tag có chú thích và có đối tượng tag riêng',
+              'v1.0 is annotated and v1.1 is lightweight|||v1.0 là tag annotated, còn v1.1 là lightweight',
               'v1.1 points at a merge commit, v1.0 at an ordinary one|||v1.1 trỏ vào một commit merge, v1.0 trỏ vào commit thường',
             ],
             correctIndex: 2, points: 1,
@@ -1076,8 +1076,8 @@ ${slide('git-09', 17, 'Bảng tra nhanh Chương 9')}
           {
             question: 'In git verify-pack -v you see: "7563b513… blob 9 21 6168 1 ce4edba7…". What does this line say?|||Trong git verify-pack -v bạn thấy: "7563b513… blob 9 21 6168 1 ce4edba7…". Dòng này nói gì?',
             options: [
-              'The blob is damaged — a real file version cannot be only 9 bytes|||Blob đã hỏng — một phiên bản file thật không thể chỉ có 9 byte',
-              'It is stored as a 9-byte delta (21 bytes in the pack) on top of ce4edba, depth 1; Git rebuilds the full file when you read it|||Nó được lưu dưới dạng delta 9 byte (21 byte trong pack) dựa trên ce4edba, độ sâu 1; Git dựng lại file đầy đủ khi bạn đọc',
+              'The blob is damaged because the file cannot be 9 bytes long|||Blob bị hỏng vì file không thể chỉ dài 9 byte',
+              'A 9-byte delta based on ce4edba, stored in 21 bytes|||Delta 9 byte dựa trên ce4edba, lưu trong 21 byte',
               'In that commit the file was cut down to 9 bytes|||Trong commit đó file bị cắt còn 9 byte',
               'The blob is a Git LFS pointer to a file stored elsewhere|||Blob là con trỏ Git LFS tới một file lưu ở chỗ khác',
             ],
@@ -1087,13 +1087,13 @@ ${slide('git-09', 17, 'Bảng tra nhanh Chương 9')}
           {
             question: 'You ran git reset --hard HEAD~3 by mistake. Before you can react, a teammate says "clean up first" and you run git gc --prune=now. Can you still get the three commits back?|||Bạn lỡ chạy git reset --hard HEAD~3. Chưa kịp làm gì thì một bạn bảo "dọn dẹp trước đã" và bạn chạy git gc --prune=now. Còn lấy lại được ba commit đó không?',
             options: [
-              'Yes — the reflog (HEAD@{1}) still names them, so gc keeps them: git reset --hard HEAD@{1}. Just do not run git reflog expire|||Còn — reflog (HEAD@{1}) vẫn nhắc tên chúng nên gc giữ lại: git reset --hard HEAD@{1}. Chỉ đừng chạy git reflog expire',
-              'No — --prune=now deletes every commit that no branch points at, immediately|||Không — --prune=now xoá ngay mọi commit không có nhánh nào trỏ tới',
+              'Yes. HEAD@{1} in the reflog still points to the old tip|||Có. HEAD@{1} trong reflog vẫn trỏ tới đầu nhánh cũ',
+              'No. --prune=now removes commits without a branch immediately|||Không. --prune=now xoá ngay commit không có nhánh trỏ tới',
               'Only if the commits had already been pushed to GitHub|||Chỉ khi các commit đó đã được push lên GitHub',
               'Only by searching the object files with git fsck --lost-found|||Chỉ bằng cách lục các file đối tượng với git fsck --lost-found',
             ],
             correctIndex: 0, points: 1,
-            explanation: 'EN: gc only prunes objects that nothing reaches, and a reflog line counts. We tested it: after reset --hard HEAD~1 and gc --prune=now, git cat-file -t still answered "commit"; only after git reflog expire --expire=now --all did a second gc make it "Not a valid object name". Option B is the tempting half-truth — true for objects NO reflog line names (a dropped stash, an expired entry). fsck --lost-found is for those dangling objects, not needed here.|||VI: gc chỉ tỉa đối tượng không gì với tới được, và một dòng reflog cũng tính. Đã thử thật: sau reset --hard HEAD~1 và gc --prune=now, git cat-file -t vẫn trả lời "commit"; phải sau git reflog expire --expire=now --all thì lần gc thứ hai mới biến nó thành "Not a valid object name". Phương án B là nửa sự thật hấp dẫn — đúng với đối tượng KHÔNG dòng reflog nào nhắc tới (một stash đã drop, một dòng đã hết hạn). fsck --lost-found dành cho những đối tượng lơ lửng đó, ở đây không cần.',
+            explanation: 'EN: The reflog keeps the old tip reachable even after gc --prune=now. Check git reflog and save that commit on a branch before moving main. Pruning can remove objects after all refs and relevant reflog entries stop pointing to them.|||VI: Reflog vẫn giữ đầu nhánh cũ sau gc --prune=now. Bạn xem git reflog rồi tạo nhánh tại commit đó trước khi di chuyển main. Git có thể dọn đối tượng khi các ref và mục reflog liên quan không còn trỏ tới nó.',
           },
           /* FE 11 */
           {
@@ -1105,49 +1105,49 @@ ${slide('git-09', 17, 'Bảng tra nhanh Chương 9')}
           /* FE 12 */
           {
             question: 'printf "hello\\n" > a.txt; git hash-object a.txt prints ce01362… What exactly was hashed?|||printf "hello\\n" > a.txt; git hash-object a.txt prints ce01362… What exactly was hashed?',
-            options: ['The file name plus its content', 'The content plus the file modification time', 'The header "blob 6", a NUL byte, then the content', 'The content only, with no header'],
+            options: ['The file name plus its content', 'The content plus the file modification time', '"blob 6", a NUL byte and the content', 'The content only, with no header'],
             correctIndex: 2, points: 1,
             explanation: 'EN: Tested: printf "blob 6\\0hello\\n" | shasum gives the same ce013625… The name lives in the tree and the time in the commit, so identical content always has the same blob ID.|||VI: Đã thử: printf "blob 6\\0hello\\n" | shasum ra đúng ce013625… Tên nằm ở tree và thời gian nằm ở commit, nên nội dung giống nhau luôn có cùng ID blob.',
           },
           /* FE 13 */
           {
             question: 'git cat-file -p HEAD^{tree} shows a line starting with 100755. What is that entry?|||git cat-file -p HEAD^{tree} shows a line starting with 100755. What is that entry?',
-            options: ['A symbolic link', 'An executable file', 'A subdirectory', 'A submodule'],
+            options: ['A symbolic link', 'An executable file', 'A directory tree entry', 'A submodule'],
             correctIndex: 1, points: 1,
             explanation: 'EN: Tested: 100644 = normal file, 100755 = executable (run.sh after chmod +x), 040000 = tree, 120000 = symlink, 160000 = submodule.|||VI: Đã thử: 100644 = file thường, 100755 = file chạy được (run.sh sau chmod +x), 040000 = tree, 120000 = liên kết mềm, 160000 = submodule.',
           },
           /* FE 14 */
           {
             question: 'In the same listing, an entry starts with 120000. What is it?|||In the same listing, an entry starts with 120000. What is it?',
-            options: ['A submodule (gitlink)', 'A file larger than 120 KB', 'A file deleted in this commit', 'A symbolic link'],
+            options: ['A submodule (gitlink)', 'A file larger than 120 KB', 'A file deleted in this commit', 'A symbolic link stored as a path'],
             correctIndex: 3, points: 1,
             explanation: 'EN: Mode 120000 is a symlink; its blob holds the link target text (tested with ln -s). A submodule is 160000. Deleted files simply do not appear in the tree.|||VI: Mode 120000 là liên kết mềm; blob của nó chứa chuỗi đích của liên kết (đã thử với ln -s). Submodule là 160000. File đã xoá đơn giản là không có trong tree.',
           },
           /* FE 15 */
           {
             question: 'You are on branch main. What does cat .git/HEAD print?|||You are on branch main. What does cat .git/HEAD print?',
-            options: ['The 40-character hash of the current commit', 'The name of the default remote', 'ref: refs/heads/main', 'The path of the working directory'],
+            options: ['The current commit hash', 'The remote name', 'ref: refs/heads/main', 'The working tree path'],
             correctIndex: 2, points: 1,
             explanation: 'EN: On a branch, HEAD is a symbolic ref (tested). It contains a raw hash only when detached.|||VI: Khi đang ở trên nhánh, HEAD là một ref tượng trưng (đã thử). Nó chỉ chứa mã băm trần khi HEAD lìa cành (detached).',
           },
           /* FE 16 */
           {
             question: 'wc -c < .git/refs/heads/main prints 41. Why 41?|||wc -c < .git/refs/heads/main prints 41. Why 41?',
-            options: ['40 hexadecimal characters of the commit hash plus a newline', '40 bytes of binary hash plus one type byte', 'The branch name padded to 41 characters', 'The number of commits on main'],
+            options: ['40 hexadecimal characters plus a newline', '40 bytes of binary hash plus one type byte', 'The branch name padded to 41 characters', 'The number of commits on main'],
             correctIndex: 0, points: 1,
             explanation: 'EN: A loose branch file is the 40-hex SHA-1 followed by a newline — 41 bytes (tested). That is the "a branch is a 41-byte file" idea from Chapter 3.|||VI: File nhánh rời là SHA-1 40 ký tự hex cộng một dấu xuống dòng — 41 byte (đã thử). Đó là ý "một nhánh là một file 41 byte" của Chương 3.',
           },
           /* FE 17 */
           {
-            question: 'HEAD is a merge commit. What does HEAD^2 refer to?|||HEAD is a merge commit. What does HEAD^2 refer to?',
-            options: ['The grandparent of HEAD on the first-parent line', 'The commit two steps back, the same as HEAD~2', 'The second commit ever made in the repository', 'The second parent, the tip of the branch that was merged in'],
+            question: 'HEAD is a two-parent merge commit. What does HEAD^2 refer to?|||HEAD là merge commit có hai cha. HEAD^2 trỏ tới đâu?',
+            options: ['The grandparent of HEAD on the first-parent line', 'The commit two steps back, the same as HEAD~2', 'The second commit ever made in the repository', 'The second parent, the tip of the merged branch'],
             correctIndex: 3, points: 1,
             explanation: 'EN: Tested: HEAD^2 equalled the merged branch tip and HEAD^1 = HEAD~1 the previous main tip. ~ walks first parents; ^n picks the n-th parent.|||VI: Đã thử: HEAD^2 bằng đầu nhánh được merge vào, còn HEAD^1 = HEAD~1 là đầu main trước đó. ~ đi theo cha thứ nhất; ^n chọn cha thứ n.',
           },
           /* FE 18 */
           {
             question: 'After git gc, git count-objects -v shows "count: 0" and "in-pack: 22". What happened?|||After git gc, git count-objects -v shows "count: 0" and "in-pack: 22". What happened?',
-            options: ['All 22 objects were deleted', 'The loose objects were packed into a packfile', 'The repository became a shallow clone', 'Only unreachable objects remain'],
+            options: ['All 22 objects were deleted', 'The loose objects were packed', 'The repository became a shallow clone', 'Only unreachable objects remain'],
             correctIndex: 1, points: 1,
             explanation: 'EN: count is the number of loose objects; gc moved them into a .pack file (with .idx), tested. Nothing reachable is deleted.|||VI: count là số đối tượng rời; gc đã gom chúng vào một file .pack (kèm .idx), đã thử. Không có gì tới được bị xoá.',
           },

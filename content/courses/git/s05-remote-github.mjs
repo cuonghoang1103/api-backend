@@ -1261,8 +1261,8 @@ ${slide('git-05', 17, 'Bảng tra nhanh Chương 5')}
             question: 'Back after a week off, you run git log --oneline origin/main and see nothing new. An says he pushed three commits to main yesterday. What is going on?|||Nghỉ một tuần quay lại, bạn chạy git log --oneline origin/main và không thấy gì mới. An bảo hôm qua cậu ấy đã push ba commit lên main. Chuyện gì đang xảy ra?',
             options: [
               'GitHub hides commits from other people until a pull request is merged|||GitHub giấu commit của người khác cho tới khi pull request được merge',
-              'origin/main is your local snapshot and only moves on fetch, pull or push — you have not fetched|||origin/main là ảnh chụp trên máy bạn, chỉ dịch khi fetch, pull hoặc push — bạn chưa fetch',
-              'An’s push must have failed, because origin/main always shows the server|||Lần push của An chắc đã hỏng, vì origin/main luôn hiện đúng máy chủ',
+              'origin/main is a local ref. Fetch to update it|||origin/main là ref cục bộ. Bạn cần fetch để cập nhật',
+              'An’s push failed because origin/main reflects the server immediately|||An push thất bại vì origin/main phản ánh máy chủ ngay lập tức',
               'git log only lists commits you wrote yourself|||git log chỉ liệt kê commit do chính bạn viết',
             ],
             correctIndex: 1, points: 1,
@@ -1277,12 +1277,12 @@ ${slide('git-05', 17, 'Bảng tra nhanh Chương 5')}
               'git fetch',
             ],
             correctIndex: 3, points: 1,
-            explanation: 'EN: git fetch downloads commits and moves only origin/* refs; your branch, index and working directory are untouched, so it cannot conflict or interrupt anything. Afterwards git log --oneline main..origin/main shows what arrived. git pull --rebase sounds careful but it is fetch PLUS a rebase of your branch — and with uncommitted edits it refuses or makes you stash first. The other two also change your branch.|||VI: git fetch tải commit về và chỉ dời các ref origin/*; nhánh, Index và thư mục làm việc của bạn không bị đụng, nên nó không thể xung đột hay cắt ngang gì. Sau đó git log --oneline main..origin/main cho thấy thứ vừa về. git pull --rebase nghe có vẻ cẩn thận nhưng nó là fetch CỘNG rebase nhánh của bạn — mà đang có phần sửa chưa commit thì nó từ chối hoặc bắt bạn stash trước. Hai phương án còn lại cũng đổi nhánh của bạn.',
+            explanation: 'EN: git fetch updates remote-tracking refs and downloads objects without merging into your current branch. Inspect origin/main before integrating it. git pull also integrates changes, and git push sends local work out.|||VI: git fetch cập nhật ref theo dõi remote và tải đối tượng về mà không merge vào nhánh đang đứng. Bạn xem origin/main trước khi tích hợp. git pull còn tích hợp thay đổi, còn git push gửi phần việc của bạn đi.',
           },
           {
-            question: 'Git 2.51, no pull.rebase or pull.ff configured. You have one local commit and the server has one commit you do not have. You run git pull. What happens?|||Git 2.51, chưa cấu hình pull.rebase hay pull.ff. Bạn có một commit cục bộ và máy chủ có một commit bạn chưa có. Bạn chạy git pull. Chuyện gì xảy ra?',
+            question: 'In Git 2.51 your local branch and its upstream each have a commit the other lacks. No pull.rebase or pull.ff is set. What happens when you run git pull?|||Trong Git 2.51, nhánh cục bộ và upstream mỗi bên đều có một commit mà bên kia thiếu. Bạn chưa đặt pull.rebase hay pull.ff. Chạy git pull thì sao?',
             options: [
-              'It stops with "fatal: Need to specify how to reconcile divergent branches" and changes nothing|||Nó dừng với "fatal: Need to specify how to reconcile divergent branches" và không đổi gì',
+              'Git fetches, then refuses to integrate without a strategy|||Git fetch rồi dừng vì chưa chọn cách tích hợp hai nhánh',
               'It silently creates a merge commit, as older tutorials show|||Nó âm thầm tạo một commit hợp nhất, như các hướng dẫn cũ',
               'It rebases your commit automatically on top of the server’s|||Nó tự động rebase commit của bạn lên trên commit của máy chủ',
               'It replaces your local commit with the server’s version|||Nó thay commit cục bộ của bạn bằng phiên bản của máy chủ',
@@ -1295,7 +1295,7 @@ ${slide('git-05', 17, 'Bảng tra nhanh Chương 5')}
             options: [
               'Reset your GitHub password and try again|||Đặt lại mật khẩu GitHub rồi thử lại',
               'Put the password in the URL: https://user:password@github.com/…|||Đặt mật khẩu vào URL: https://user:password@github.com/…',
-              'Paste a personal access token (Contents: read and write) instead, or switch the remote to SSH|||Dán một personal access token (Contents: read and write) vào thay, hoặc đổi remote sang SSH',
+              'Use a personal access token with write access|||Dùng personal access token có quyền ghi',
               'Turn on two-factor authentication so the password is accepted|||Bật xác thực hai lớp để mật khẩu được chấp nhận',
             ],
             correctIndex: 2, points: 1,
@@ -1304,13 +1304,13 @@ ${slide('git-05', 17, 'Bảng tra nhanh Chương 5')}
           {
             question: 'A teammate saved his token on a shared lab computer with git config --global credential.helper store "so it stops asking". What is the real risk?|||Một bạn cùng nhóm lưu token trên máy phòng lab dùng chung bằng git config --global credential.helper store "cho nó thôi hỏi". Rủi ro thật là gì?',
             options: [
-              'The token sits in plain text in ~/.git-credentials, readable by anyone using that account|||Token nằm dạng chữ thô trong ~/.git-credentials, ai dùng tài khoản máy đó cũng đọc được',
+              'The token is saved in plain text where other users of that account can read it|||Token được lưu dưới dạng văn bản thuần. Ai dùng chung tài khoản đều có thể đọc',
               'store deletes the token after one hour, so pushes will fail later|||store xoá token sau một giờ, nên lát nữa push sẽ hỏng',
               'store only works on Linux, so the lab Windows machines will ignore it|||store chỉ chạy trên Linux, nên máy Windows trong lab sẽ bỏ qua nó',
               'store attaches the token to every commit, so it becomes public on GitHub|||store gắn token vào mọi commit, nên nó bị công khai trên GitHub',
             ],
             correctIndex: 0, points: 1,
-            explanation: 'EN: Despite the reassuring name, the store helper writes the credential unencrypted to ~/.git-credentials. On a shared machine anyone who opens that account can copy it and push as your teammate until the token expires. The one-hour option is a different helper (cache --timeout=3600), which is why the second answer sounds plausible. Use the OS keychain (osxkeychain, Git Credential Manager, libsecret) — and on a shared machine, a short-lived token or none at all.|||VI: Tên nghe yên tâm nhưng helper store ghi thông tin đăng nhập KHÔNG mã hoá vào ~/.git-credentials. Trên máy dùng chung, ai mở tài khoản đó cũng chép được và push dưới tên bạn ấy cho tới khi token hết hạn. Lựa chọn "một giờ" là của một helper khác (cache --timeout=3600), vì thế phương án thứ hai nghe có lý. Hãy dùng keychain của hệ điều hành (osxkeychain, Git Credential Manager, libsecret) — còn trên máy dùng chung thì dùng token hạn ngắn hoặc đừng lưu gì.',
+            explanation: 'EN: The store helper saves credentials in plain text. Anyone using the same account can read them. The cache helper instead stores credentials temporarily in memory. Credentials are not embedded in commit objects.|||VI: Helper store lưu thông tin đăng nhập dưới dạng văn bản thuần. Ai dùng chung tài khoản cũng có thể đọc được. Helper cache lưu tạm thông tin trong bộ nhớ. Thông tin đăng nhập không nằm trong đối tượng commit.',
           },
           {
             question: 'First push of a new branch: "fatal: The current branch feature/avatar has no upstream branch." What is the right command?|||Lần push đầu của một nhánh mới: "fatal: The current branch feature/avatar has no upstream branch." Lệnh đúng là gì?',
@@ -1329,7 +1329,7 @@ ${slide('git-05', 17, 'Bảng tra nhanh Chương 5')}
               'git push --force, since the demo is more important|||git push --force, vì demo quan trọng hơn',
               'git push --force-with-lease, the safe kind of force|||git push --force-with-lease, loại force an toàn',
               'Delete main on the server and push yours again|||Xoá main trên máy chủ rồi push lại bản của bạn',
-              'git pull --rebase, run the app, then git push|||git pull --rebase, chạy thử ứng dụng, rồi git push',
+              'Run git pull --rebase, test the app, then push normally|||Chạy git pull --rebase, thử ứng dụng rồi push',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: "fetch first" means a teammate pushed commits you have never downloaded. Integrate them (pull --rebase keeps history straight), check the app still runs, then push. --force-with-lease is the tempting answer because it is "safe force", but it is still a force: it only protects you when your origin/main is current — and after a successful fetch it would overwrite your teammate’s commits. Plain --force and deleting main destroy their work outright.|||VI: "fetch first" nghĩa là bạn cùng nhóm đã push những commit bạn chưa từng tải về. Tích hợp chúng (pull --rebase giữ lịch sử thẳng), kiểm ứng dụng vẫn chạy, rồi push. --force-with-lease là đáp án hấp dẫn vì nó là "force an toàn", nhưng nó vẫn là force: nó chỉ bảo vệ bạn khi origin/main của bạn còn mới — và sau một lần fetch thành công, nó sẽ ghi đè commit của bạn cùng nhóm. --force trần và xoá main thì huỷ việc của họ luôn.',
@@ -1339,8 +1339,8 @@ ${slide('git-05', 17, 'Bảng tra nhanh Chương 5')}
             options: [
               'Tags can only be created in the GitHub Releases page|||Tag chỉ tạo được trên trang GitHub Releases',
               'Annotated tags cannot be pushed; only lightweight tags can|||Tag có chú thích không push được; chỉ tag nhẹ mới push được',
-              'A plain git push sends branches, not tags — run git push origin v1.0 or use --follow-tags|||git push trần chỉ gửi nhánh, không gửi tag — chạy git push origin v1.0 hoặc dùng --follow-tags',
-              'The workflow is broken; tags always travel with the commit they point to|||Workflow bị hỏng; tag luôn đi theo commit mà nó trỏ tới',
+              'A plain push skipped the tag. Run git push origin v1.0|||Push thường bỏ qua tag. Chạy git push origin v1.0',
+              'The tag went with the commit but the workflow missed it|||Tag đã đi cùng commit nhưng workflow bỏ sót',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: Tags are refs of their own. In the chapter’s test repository the plain git push printed "Everything up-to-date" and ls-remote showed no tags until git push origin v1.0 printed "* [new tag] v1.0 -> v1.0". Blaming the workflow is tempting because the symptom appears in CI, but the tag was never on the server. --follow-tags pushes annotated tags reachable from what you push — so annotated tags are, if anything, the easier kind to push.|||VI: Tag là ref riêng. Trong kho thử của chương, git push trần in "Everything up-to-date" và ls-remote không có tag nào cho tới khi git push origin v1.0 in ra "* [new tag] v1.0 -> v1.0". Đổ lỗi cho workflow là hấp dẫn vì triệu chứng hiện ra ở CI, nhưng tag chưa bao giờ lên máy chủ. --follow-tags đẩy các tag có chú thích với tới được từ thứ bạn push — nên tag có chú thích, nếu có gì, còn là loại dễ push hơn.',
@@ -1351,7 +1351,7 @@ ${slide('git-05', 17, 'Bảng tra nhanh Chương 5')}
               'Push it to upstream, then open a pull request on your fork|||Push lên upstream, rồi mở pull request trên fork của bạn',
               'Push it to origin, then merge it into upstream yourself|||Push lên origin, rồi tự merge nó vào upstream',
               'Push it straight to upstream; the fork is only a backup|||Push thẳng lên upstream; fork chỉ là bản dự phòng',
-              'Push it to origin (your fork), then open a pull request from that branch into upstream’s main|||Push lên origin (fork của bạn), rồi mở pull request từ nhánh đó vào main của upstream',
+              'Push to your fork at origin and open a PR into upstream|||Push lên fork ở origin rồi mở PR vào upstream',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: The triangle: fetch from upstream, push to origin, ask upstream to take the change with a pull request from your-fork:branch into upstream:main. You have no write access to upstream, so every answer that pushes there fails (the chapter’s practice even sets its push URL to DISABLED to make that explicit). "Merge it into upstream yourself" is tempting because it sounds like the last step — but merging is the maintainer’s decision, not yours.|||VI: Tam giác: lấy về từ upstream, đẩy lên origin, xin upstream nhận thay đổi bằng pull request từ fork-của-bạn:nhánh vào upstream:main. Bạn không có quyền ghi vào upstream, nên mọi phương án push vào đó đều hỏng (phần thực hành của chương còn đặt URL push của nó thành DISABLED cho rõ). "Tự merge vào upstream" hấp dẫn vì nghe như bước cuối — nhưng merge là quyết định của người bảo trì, không phải của bạn.',
@@ -1359,8 +1359,8 @@ ${slide('git-05', 17, 'Bảng tra nhanh Chương 5')}
           {
             question: 'In your fork, git status -sb prints "## main...origin/main" (nothing ahead or behind), but the original project got 20 commits this week. What should you do before creating your next branch?|||Trong fork của bạn, git status -sb in "## main...origin/main" (không ahead cũng không behind), nhưng dự án gốc có thêm 20 commit tuần này. Bạn nên làm gì trước khi tạo nhánh kế tiếp?',
             options: [
-              'git fetch upstream, git merge --ff-only upstream/main, git push origin main — then branch|||git fetch upstream, git merge --ff-only upstream/main, git push origin main — rồi mới tạo nhánh',
-              'Nothing — git status says main is up to date|||Không làm gì — git status nói main đã cập nhật',
+              'Fetch upstream and fast-forward main to upstream/main|||Fetch upstream rồi fast-forward main tới upstream/main',
+              'Trust git status and branch from your current main|||Dựa vào git status và tách nhánh từ main hiện tại',
               'git pull, which updates main from the original project|||git pull, lệnh này cập nhật main từ dự án gốc',
               'Delete the fork on GitHub and fork again every time|||Xoá fork trên GitHub rồi fork lại mỗi lần',
             ],
@@ -1374,7 +1374,7 @@ ${slide('git-05', 17, 'Bảng tra nhanh Chương 5')}
               "Clones the repository into a folder named upstream",
               "Fetches all branches of the original project",
               "Replaces origin with the new URL",
-              "Only records a new remote named upstream; nothing is downloaded until you fetch",
+              "It records the URL under the remote name upstream",
             ],
             correctIndex: 3, points: 1,
             explanation: "EN: remote add writes a [remote] section in .git/config. git branch -r shows no upstream/ branches until git fetch upstream (verified).|||VI: remote add ghi một mục [remote] vào .git/config. git branch -r chưa có nhánh upstream/ nào cho tới khi git fetch upstream (đã kiểm).",
@@ -1415,8 +1415,8 @@ ${slide('git-05', 17, 'Bảng tra nhanh Chương 5')}
           {
             question: "git branch -vv shows \"[origin/main: ahead 1, behind 1]\". What does it mean?|||git branch -vv shows \"[origin/main: ahead 1, behind 1]\". What does it mean?",
             options: [
-              "You have 1 local commit that origin/main lacks, and origin/main has 1 commit you do not have yet",
-              "You must run git push --force",
+              "Each side has one commit the other lacks",
+              "You need to force-push because a teammate updated the same branch",
               "Your last push failed one time",
               "origin/main is one branch ahead of main",
             ],
@@ -1438,18 +1438,18 @@ ${slide('git-05', 17, 'Bảng tra nhanh Chương 5')}
             question: "You want an existing clone to use SSH instead of HTTPS. Which command?|||You want an existing clone to use SSH instead of HTTPS. Which command?",
             options: [
               "git remote set-url origin git@github.com:team3/booking.git",
-              "git clone --ssh origin",
+              "git remote add upstream git@github.com:team3/booking.git",
               "git config remote.ssh true",
               "git remote add origin git@github.com:team3/booking.git",
             ],
             correctIndex: 0, points: 1,
-            explanation: "EN: set-url changes the URL of the existing remote. remote add origin fails because origin already exists; the other two are not real options.|||VI: set-url đổi URL của remote đang có. remote add origin báo lỗi vì origin đã tồn tại; hai phương án còn lại không phải tuỳ chọn thật.",
+            explanation: "EN: git remote set-url changes the URL of an existing remote. git remote add origin fails when origin already exists. Neither cloning again nor setting remote.ssh updates this URL.|||VI: git remote set-url đổi URL của remote đã có. git remote add origin báo lỗi khi origin đã tồn tại. Clone lại hay đặt remote.ssh đều không đổi URL này.",
           },
           {
             question: "You run git push origin main:release. What happens on the remote?|||You run git push origin main:release. What happens on the remote?",
             options: [
               "main is renamed to release",
-              "The remote branch release is created or updated to point at your local main",
+              "release points to the commit at local main",
               "Your local branch release is pushed to main",
               "Git pushes main and creates a tag named release",
             ],
@@ -1461,7 +1461,7 @@ ${slide('git-05', 17, 'Bảng tra nhanh Chương 5')}
             options: [
               "Your local branch feat was deleted",
               "feat was merged into main",
-              "The branch was deleted on the remote and the remote-tracking ref was pruned; your local branch still exists",
+              "The upstream ref is missing locally",
               "Your network connection to origin is down",
             ],
             correctIndex: 2, points: 1,
@@ -1470,10 +1470,10 @@ ${slide('git-05', 17, 'Bảng tra nhanh Chương 5')}
           {
             question: "Why would a team member choose a fine-grained personal access token over a classic token for pushing over HTTPS?|||Why would a team member choose a fine-grained personal access token over a classic token for pushing over HTTPS?",
             options: [
-              "It never expires",
+              "It has no expiry date",
               "It works without HTTPS",
               "It is the only kind of token that can push",
-              "It can be limited to selected repositories and specific permissions",
+              "It limits access by repository and permission",
             ],
             correctIndex: 3, points: 1,
             explanation: "EN: Fine-grained tokens are scoped to chosen repositories and permissions and given a short expiry, so a leaked token can do far less. Classic tokens can also push, with broad scopes.|||VI: Token fine-grained được giới hạn theo repo và quyền bạn chọn, kèm thời hạn ngắn, nên lộ ra thì làm hại ít hơn nhiều. Token classic cũng push được, nhưng phạm vi rộng.",

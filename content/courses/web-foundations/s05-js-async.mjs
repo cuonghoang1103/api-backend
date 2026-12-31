@@ -108,9 +108,9 @@ ${phanFE(5)}
         timeLimitSeconds: 1320,
         questions: [
           {
-            question: 'JavaScript is single-threaded. How does it stay responsive while waiting?|||JavaScript đơn luồng. Làm sao nó vẫn mượt khi đang chờ?',
+            question: 'How can JavaScript handle another event while waiting for a network request?|||JavaScript xử lý sự kiện khác thế nào khi đang chờ request mạng?',
             options: [
-              'The event loop runs queued callbacks after the current sync code finishes|||Event loop chạy các callback trong hàng đợi sau khi code đồng bộ hiện tại xong',
+              'The event loop runs ready callbacks|||Event loop chạy callback đã sẵn sàng',
               'It creates a new thread for each task|||Nó tạo một luồng mới cho mỗi tác vụ',
               'It pauses the whole program until done|||Nó tạm dừng cả chương trình tới khi xong',
               'It runs everything at random|||Nó chạy mọi thứ ngẫu nhiên',
@@ -124,7 +124,7 @@ ${phanFE(5)}
               'start, end, timeout|||start, end, timeout',
               'start, timeout, end|||start, timeout, end',
               'timeout, start, end|||timeout, start, end',
-              'start, end (timeout never runs)|||start, end (timeout không bao giờ chạy)',
+              'start, end|||start, end',
             ],
             correctIndex: 0,
             points: 1,
@@ -132,10 +132,10 @@ ${phanFE(5)}
           {
             question: 'A Promise callback (microtask) and a setTimeout callback are both queued. Which runs first?|||Một callback Promise (microtask) và một callback setTimeout cùng vào hàng đợi. Cái nào chạy trước?',
             options: [
-              'The Promise microtask runs before the setTimeout callback|||Microtask Promise chạy trước callback setTimeout',
+              'The Promise callback runs before the timer|||Callback của Promise chạy trước timer',
               'The setTimeout callback runs first|||Callback setTimeout chạy trước',
-              'They run at exactly the same time|||Chúng chạy đúng cùng lúc',
-              'Whichever was written first in the code|||Cái nào viết trước trong code',
+              'They run in parallel on separate threads|||Hai callback chạy song song trên hai luồng',
+              'The callback listed earlier in the code|||Callback được viết trước trong mã',
             ],
             correctIndex: 0,
             points: 1,
@@ -144,8 +144,8 @@ ${phanFE(5)}
             question: 'What are the three states of a Promise?|||Ba trạng thái của một Promise là gì?',
             options: [
               'pending, fulfilled, rejected|||pending, fulfilled, rejected',
-              'start, running, stop|||start, running, stop',
-              'open, closed, error|||open, closed, error',
+              'waiting, running, finished|||waiting, running, finished',
+              'pending, running, resolved|||pending, running, resolved',
               'true, false, undefined|||true, false, undefined',
             ],
             correctIndex: 0,
@@ -154,10 +154,10 @@ ${phanFE(5)}
           {
             question: 'What does the "await" keyword do inside an async function?|||Từ khoá "await" làm gì bên trong một hàm async?',
             options: [
-              'Pauses the function until the Promise settles, then gives its value|||Dừng hàm tới khi Promise chốt, rồi trao giá trị của nó',
-              'Blocks the entire browser thread|||Chặn cả luồng trình duyệt',
-              'Cancels the Promise|||Huỷ Promise',
-              'Converts a value into a string|||Chuyển một giá trị thành chuỗi',
+              'Pauses this function until the Promise settles|||Tạm dừng hàm đến khi Promise có kết quả',
+              'Pauses the browser until the function returns|||Tạm dừng trình duyệt đến khi hàm trả về',
+              'Cancels the Promise if it takes too long|||Huỷ Promise nếu chờ quá lâu',
+              'Blocks other code until the value is ready|||Chặn mã khác đến khi có kết quả',
             ],
             correctIndex: 0,
             points: 1,
@@ -174,12 +174,12 @@ ${phanFE(5)}
             points: 1,
           },
           {
-            question: 'Two independent requests each take 1 second. What runs them in ~1 second total?|||Hai yêu cầu độc lập mỗi cái tốn 1 giây. Cái gì chạy chúng trong ~1 giây tổng?',
+            question: 'Two independent requests each take one second. Which code waits for both in about a second?|||Hai request độc lập, mỗi request mất một giây. Đoạn mã nào chờ cả hai xong trong khoảng một giây?',
             options: [
               'await Promise.all([fetchA(), fetchB()])|||await Promise.all([fetchA(), fetchB()])',
               'await fetchA(); await fetchB();|||await fetchA(); await fetchB();',
-              'Awaiting them one at a time in a loop|||Await từng cái một trong vòng lặp',
-              'They can never overlap|||Chúng không bao giờ chồng lặp được',
+              'for (const f of [fetchA, fetchB]) await f();|||for (const f of [fetchA, fetchB]) await f();',
+              'await fetchB(); await fetchA();|||await fetchB(); await fetchA();',
             ],
             correctIndex: 0,
             points: 1,
@@ -187,10 +187,10 @@ ${phanFE(5)}
           {
             question: 'Does fetch() reject its Promise on an HTTP 404 response?|||fetch() có reject Promise của nó khi phản hồi HTTP 404 không?',
             options: [
-              'No — it fulfils; you must check response.ok yourself|||Không — nó fulfilled; bạn phải tự kiểm response.ok',
-              'Yes — 404 always rejects|||Có — 404 luôn reject',
-              'Yes — any status other than 200 rejects|||Có — mọi mã khác 200 đều reject',
-              'It throws a syntax error|||Nó ném một lỗi cú pháp',
+              'No. It resolves with a Response.|||Không. Promise trả về một Response.',
+              'Yes, because 404 is an error.|||Có, vì 404 là mã lỗi.',
+              'Yes, for any status outside 2xx.|||Có, với mọi mã ngoài nhóm 2xx.',
+              'No. It returns null instead.|||Không. Hàm trả về null.',
             ],
             correctIndex: 0,
             points: 1,
@@ -199,7 +199,7 @@ ${phanFE(5)}
             question: 'To read the JSON body of a fetch response, you…|||Để đọc phần thân JSON của một phản hồi fetch, bạn…',
             options: [
               'await response.json()|||await response.json()',
-              'read response.body directly as an object|||đọc response.body trực tiếp như một đối tượng',
+              'read response.body|||Đọc response.body',
               'call JSON.parse(response)|||gọi JSON.parse(response)',
               'use response.text without await|||dùng response.text không cần await',
             ],
@@ -207,12 +207,12 @@ ${phanFE(5)}
             points: 1,
           },
           {
-            question: 'Which import matches  export default function User(){}  in User.js?|||Import nào khớp với  export default function User(){}  trong User.js?',
+            question: 'In native browser modules with case-sensitive paths, only ./User.js exists. It exports a default function User. Which import binds that function to User?|||Trong module chạy trực tiếp trên trình duyệt, đường dẫn phân biệt hoa thường và chỉ có ./User.js. File export default hàm User. Cách import nào gán hàm đó cho tên User?',
             options: [
               'import User from "./User.js"|||import User from "./User.js"',
+              'import User from "./user.js"|||import User from "./user.js"',
               'import { User } from "./User.js"|||import { User } from "./User.js"',
-              'import * User from "./User.js"|||import * User from "./User.js"',
-              'require User from "./User.js"|||require User from "./User.js"',
+              'import User from "./User"|||import User from "./User"',
             ],
             correctIndex: 0,
             points: 1,

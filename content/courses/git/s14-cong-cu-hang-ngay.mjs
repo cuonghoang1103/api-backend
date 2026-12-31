@@ -1291,7 +1291,7 @@ ${slide('git-14', 17, 'Bảng tra nhanh Chương 14')}
             options: [
               'The merge is finished and a merge commit has been created|||Lần merge đã xong và một merge commit đã được tạo',
               'The merge was aborted and main is back where it was|||Lần merge đã bị huỷ và main quay về chỗ cũ',
-              'lich.js is staged, but Git is still merging — you still have to commit|||lich.js đã được stage, nhưng Git vẫn đang merge — bạn vẫn phải commit',
+              'The file is staged and the merge still needs a commit|||File đã stage nhưng vẫn cần commit để hoàn tất merge',
               'The merge commit has been created and pushed to origin|||Merge commit đã được tạo và push lên origin',
             ],
             correctIndex: 2, points: 1,
@@ -1300,7 +1300,7 @@ ${slide('git-14', 17, 'Bảng tra nhanh Chương 14')}
           {
             question: 'In api.ts you fixed a real bug (lines 12–14) and also left a console.log on line 40. You want one commit containing only the fix. What is the direct way in VS Code?|||Trong api.ts bạn sửa một lỗi thật (dòng 12–14) và còn để một console.log ở dòng 40. Bạn muốn một commit chỉ chứa bản sửa. Cách trực tiếp trong VS Code là gì?',
             options: [
-              'Select lines 12–14 in the diff editor → Stage Selected Ranges, then commit|||Bôi đen dòng 12–14 trong diff editor → Stage Selected Ranges, rồi commit',
+              'Select lines 12–14 in the diff, use Stage Selected Ranges and commit|||Chọn dòng 12–14 trong diff, dùng Stage Selected Ranges rồi commit',
               'Press + on api.ts, commit, then remove the console.log in a second commit|||Bấm + trên api.ts, commit, rồi xoá console.log ở commit thứ hai',
               'Commit with nothing staged and choose to stage all changes|||Commit khi chưa stage gì và chọn stage tất cả thay đổi',
               'Use Commit (Amend) so the console.log is folded into the previous commit|||Dùng Commit (Amend) để console.log được gộp vào commit trước',
@@ -1314,17 +1314,17 @@ ${slide('git-14', 17, 'Bảng tra nhanh Chương 14')}
               'git reflog, then git reset --hard to the entry before the discard|||git reflog, rồi git reset --hard về mục trước lần discard',
               'git fsck --lost-found, which recovers any file deleted from the folder|||git fsck --lost-found, lệnh khôi phục mọi file bị xoá khỏi thư mục',
               'git stash pop, because VS Code stashes a file before discarding it|||git stash pop, vì VS Code stash file trước khi discard',
-              'Nothing in Git — it never stored the file; only something outside Git, like VS Code’s local history in Timeline, might|||Không gì trong Git — Git chưa bao giờ lưu file đó; chỉ thứ nằm ngoài Git, như lịch sử cục bộ trong Timeline của VS Code, may ra còn',
+              'Try the local history in VS Code Timeline. Git has no copy of this file|||Bạn thử xem lịch sử cục bộ trong Timeline của VS Code. Git chưa lưu file này',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: The reflog records where refs pointed, i.e. commits; git fsck --lost-found can only find blobs that were once added to the index. A file that was never staged or committed never became a Git object, so Git has nothing to restore. The tempting reflog answer works for lost commits (Chapter 13), not for uncommitted work. The Timeline view can include local file saves, which is the only realistic hope — and the lesson: commit or stash before cleaning up.|||VI: Reflog ghi lại các ref đã trỏ vào đâu, tức là commit; git fsck --lost-found chỉ tìm được blob từng được add vào index. Một file chưa từng stage hay commit thì chưa bao giờ thành đối tượng Git, nên Git không có gì để khôi phục. Đáp án reflog hấp dẫn đúng với commit bị mất (Chương 13), không đúng với việc chưa commit. Timeline có thể chứa các lần lưu file cục bộ, đó là hi vọng thực tế duy nhất — và bài học: commit hoặc stash trước khi dọn dẹp.',
           },
           {
-            question: 'Teammates complain that every time you press Sync Changes, a "Merge branch “main” of github.com:…" commit appears in the shared history. Which one setting stops it without changing how you work?|||Các bạn cùng nhóm phàn nàn rằng mỗi lần bạn bấm Sync Changes, một commit "Merge branch “main” of github.com:…" lại xuất hiện trong lịch sử chung. Thiết lập nào, chỉ một dòng, chặn được chuyện đó mà bạn không phải đổi cách làm?',
+            question: 'VS Code Sync Changes uses git pull followed by git push. With no editor override, which Git setting makes the pull rebase local commits instead of creating a merge commit?|||Sync Changes trong VS Code dùng git pull rồi git push. Khi trình soạn thảo không ghi đè cài đặt, tuỳ chọn Git nào khiến pull rebase commit cục bộ thay vì tạo merge commit?',
             options: [
               'git config --global push.autoSetupRemote true',
               'git config --global pull.rebase true',
-              'git config --global rerere.enabled true',
+              'git config --global merge.ff false',
               'git config --global diff.algorithm histogram',
             ],
             correctIndex: 1, points: 1,
@@ -1335,7 +1335,7 @@ ${slide('git-14', 17, 'Bảng tra nhanh Chương 14')}
             options: [
               'GitHub Desktop, installed on both the laptop and the VPS|||GitHub Desktop, cài trên cả laptop lẫn VPS',
               'The GitLens Commit Graph, free for the team’s private repository|||Commit Graph của GitLens, miễn phí cho repo private của nhóm',
-              'lazygit, a terminal UI that runs wherever a terminal does, including over SSH|||lazygit, một giao diện trong terminal chạy ở mọi nơi có terminal, kể cả qua SSH',
+              'lazygit, a terminal UI that you can use over SSH on the VPS|||lazygit, giao diện terminal dùng được qua SSH trên VPS',
               'Git Graph, opened as a standalone app on the VPS|||Git Graph, mở như một ứng dụng riêng trên VPS',
             ],
             correctIndex: 2, points: 1,
@@ -1368,7 +1368,7 @@ ${slide('git-14', 17, 'Bảng tra nhanh Chương 14')}
             options: [
               'Ask everyone to set core.autocrlf true on their own machine|||Nhờ mọi người tự đặt core.autocrlf true trên máy mình',
               'Review such PRs with whitespace changes hidden and merge them anyway|||Review các PR kiểu này với chế độ ẩn thay đổi khoảng trắng rồi cứ merge',
-              'Commit a .gitattributes with * text=auto eol=lf and run git add --renormalize . in its own commit|||Commit một .gitattributes có * text=auto eol=lf và chạy git add --renormalize . trong một commit riêng',
+              'Commit a .gitattributes rule for LF and renormalize the files|||Commit quy tắc LF trong .gitattributes rồi chuẩn hoá lại file',
               'Configure the Mac editor to save with CRLF so it matches the repository|||Chỉnh trình soạn thảo trên Mac lưu bằng CRLF để khớp với kho',
             ],
             correctIndex: 2, points: 1,
@@ -1378,7 +1378,7 @@ ${slide('git-14', 17, 'Bảng tra nhanh Chương 14')}
             question: 'Your Docker container exits with "exec ./entrypoint.sh: no such file or directory", yet ls inside the image shows entrypoint.sh right there. The script was last edited on a Windows laptop. What is the most likely cause?|||Container Docker của bạn thoát với lỗi "exec ./entrypoint.sh: no such file or directory", vậy mà ls bên trong image vẫn thấy entrypoint.sh nằm đó. Script được sửa lần cuối trên một laptop Windows. Nguyên nhân khả dĩ nhất là gì?',
             options: [
               'The file is not executable (mode 100644)|||File không có quyền chạy (mode 100644)',
-              'The script has CRLF endings, so its first line asks for an interpreter ending in \\r|||Script có đuôi CRLF, nên dòng đầu đòi một trình thông dịch có tên kết thúc bằng \\r',
+              'CRLF adds a carriage return to the interpreter path|||CRLF thêm ký tự CR vào đường dẫn trình thông dịch',
               'Docker’s COPY is case-sensitive and the file was renamed|||Lệnh COPY của Docker phân biệt hoa/thường và file đã bị đổi tên',
               'A .dockerignore rule excluded the file from the build|||Một luật .dockerignore đã loại file khỏi bản build',
             ],
@@ -1388,7 +1388,7 @@ ${slide('git-14', 17, 'Bảng tra nhanh Chương 14')}
           {
             question: 'On your Mac you renamed Header.tsx to header.tsx in Finder and changed the imports. git status shows nothing to commit, and the Linux CI fails with "Cannot find module “./header”". What do you do?|||Trên Mac bạn đổi tên Header.tsx thành header.tsx trong Finder và sửa các dòng import. git status báo không có gì để commit, còn CI Linux hỏng với lỗi "Cannot find module “./header”". Bạn làm gì?',
             options: [
-              'Restore the old name, then git mv Header.tsx header.tsx and commit|||Trả lại tên cũ, rồi git mv Header.tsx header.tsx và commit',
+              'Restore the old name, then run git mv Header.tsx header.tsx and commit|||Khôi phục tên cũ, chạy git mv Header.tsx header.tsx rồi commit',
               'Run git config core.ignorecase false so Git notices the rename|||Chạy git config core.ignorecase false để Git nhận ra lần đổi tên',
               'Run git add -A again, since the rename was not staged yet|||Chạy lại git add -A, vì lần đổi tên chưa được stage',
               'Clear the CI cache and node_modules, then re-run the pipeline|||Xoá cache CI và node_modules, rồi chạy lại pipeline',
@@ -1400,7 +1400,7 @@ ${slide('git-14', 17, 'Bảng tra nhanh Chương 14')}
             question: 'user.email is set in both ~/.gitconfig and the repository’s .git/config. Which value does a commit in that repository use?|||user.email is set in both ~/.gitconfig and the repository’s .git/config. Which value does a commit in that repository use?',
             options: [
               'The one in ~/.gitconfig, because global settings win',
-              'The one in .git/config, because the most specific level is read last and wins',
+              'The local value in .git/config takes precedence',
               'Whichever was set most recently by time',
               'Git refuses to commit until one of them is removed',
             ],
@@ -1412,7 +1412,7 @@ ${slide('git-14', 17, 'Bảng tra nhanh Chương 14')}
             options: [
               'includeIf only works with gitdir/i',
               'includeIf is ignored unless the included file is inside the repository',
-              'Without the trailing slash the pattern matches only the exact path ~/school, not repositories below it',
+              'The pattern needs a trailing slash to match nested repositories',
               'The included file must be named .gitconfig-school exactly',
             ],
             correctIndex: 2, points: 1,
@@ -1422,7 +1422,7 @@ ${slide('git-14', 17, 'Bảng tra nhanh Chương 14')}
             question: 'Which command lists every configuration value together with the file it came from?|||Which command lists every configuration value together with the file it came from?',
             options: [
               'git config --list --show-origin',
-              'git config --get-all --global',
+              'git config --global --list --show-origin',
               'git var -l',
               'git config --edit --system',
             ],
@@ -1435,7 +1435,7 @@ ${slide('git-14', 17, 'Bảng tra nhanh Chương 14')}
               'The file in the working directory uses CRLF',
               'The .gitattributes rule for the file is crlf',
               'Git will convert the file to CRLF at the next checkout',
-              'The version stored in the index (what gets committed) contains CRLF line endings',
+              'The version in the index uses CRLF line endings',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: i/ = index, w/ = working tree, attr/ = the attributes that apply. i/crlf means CRLF bytes are what is committed. After adding * text=auto and running git add --renormalize ., the same command showed i/lf.|||VI: i/ = index, w/ = thư mục làm việc, attr/ = thuộc tính đang áp dụng. i/crlf nghĩa là chính các byte CRLF đã được commit. Sau khi thêm * text=auto và chạy git add --renormalize ., cùng lệnh đó hiện i/lf.',
@@ -1454,7 +1454,7 @@ ${slide('git-14', 17, 'Bảng tra nhanh Chương 14')}
           {
             question: 'core.autocrlf is set to input. What does Git do with a file containing CRLF when you git add it?|||core.autocrlf is set to input. What does Git do with a file containing CRLF when you git add it?',
             options: [
-              'Converts CRLF to LF in the index and leaves checkout untouched',
+              'It normalizes CRLF to LF in the index',
               'Converts LF to CRLF on checkout only',
               'Refuses to add the file',
               'Stores it unchanged and only warns on push',
@@ -1468,7 +1468,7 @@ ${slide('git-14', 17, 'Bảng tra nhanh Chương 14')}
               'A rename Readme.md -> README.md',
               'A deleted file and an untracked file',
               'A merge conflict on README.md',
-              'Nothing at all; use git mv -f Readme.md README.md instead',
+              'Git reports a clean working tree',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: With ignorecase on, Git sees the same path and reports a clean tree — the rename silently never reaches the repository, and a Linux CI later cannot find README.md. git mv -f records it: real status showed "R  Readme.md -> README.md".|||VI: Khi bật ignorecase, Git thấy cùng một đường dẫn và báo cây sạch — lần đổi tên âm thầm không bao giờ vào repo, rồi CI chạy Linux không tìm thấy README.md. git mv -f ghi nhận nó: status thật hiện "R  Readme.md -> README.md".',
@@ -1478,7 +1478,7 @@ ${slide('git-14', 17, 'Bảng tra nhanh Chương 14')}
             options: [
               'chmod +x run.sh on Windows',
               'git config core.fileMode true',
-              'git update-index --chmod=+x run.sh, then commit',
+              'git update-index --chmod=+x run.sh',
               'Add "run.sh executable" to .gitattributes',
             ],
             correctIndex: 2, points: 1,
@@ -1488,7 +1488,7 @@ ${slide('git-14', 17, 'Bảng tra nhanh Chương 14')}
             question: 'In VS Code’s Source Control view you click "Discard Changes" on a modified, unstaged file. What is the Git equivalent and the risk?|||In VS Code’s Source Control view you click "Discard Changes" on a modified, unstaged file. What is the Git equivalent and the risk?',
             options: [
               'git stash; the change can be popped later',
-              'git restore <file>; the edits are gone and the reflog cannot bring them back',
+              'git restore <file> discards unstaged edits',
               'git revert <file>; a new commit undoes it',
               'git reset --soft; the edits move back to the index',
             ],
@@ -1499,12 +1499,12 @@ ${slide('git-14', 17, 'Bảng tra nhanh Chương 14')}
             question: 'You want git lg to print a compact graph of all branches. Which command creates that alias for your user?|||You want git lg to print a compact graph of all branches. Which command creates that alias for your user?',
             options: [
               'git config --global alias.lg "log --oneline --graph --all"',
-              'git alias lg "log --oneline --graph --all"',
-              'git config --local lg.alias "log --graph"',
-              'echo "lg = log --graph" >> .gitattributes',
+              'git alias lg "log --oneline --graph --all" --global',
+              'git config --local alias.lg "log --oneline --graph --all"',
+              'git config --global alias.lg "log --oneline --graph"',
             ],
             correctIndex: 0, points: 1,
-            explanation: 'EN: Aliases live under alias.<name> in any config file; --global makes them follow you to every repository. There is no git alias subcommand, and .gitattributes is not configuration.|||VI: Alias nằm dưới alias.<tên> trong bất kỳ file cấu hình nào; --global giúp nó theo bạn tới mọi repo. Không có lệnh con git alias, và .gitattributes không phải file cấu hình.',
+            explanation: 'EN: Aliases belong under alias.<name>. --global applies the alias across repositories. --all includes other branches, while --graph alone draws only the history selected by the command.|||VI: Alias được đặt dưới khoá alias.<tên>. --global áp dụng cho các repo của bạn. --all đưa các nhánh khác vào kết quả, còn --graph chỉ vẽ lịch sử mà lệnh đã chọn.',
           },
         ],
       },

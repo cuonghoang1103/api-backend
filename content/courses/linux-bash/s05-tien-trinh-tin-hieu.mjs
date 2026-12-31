@@ -2215,10 +2215,10 @@ ${slide('lx-05', 29, 'Bảng tra nhanh Chương 5 (2/2)')}
           {
             question: "In a test shell, you run bash -c 'pkill -f \"sleep 9999\"; echo done'. Only this bash and pkill have the pattern in their command lines. What happens?|||Trong shell thử nghiệm, bạn chạy bash -c 'pkill -f \"sleep 9999\"; echo done'. Chỉ bash này và pkill có mẫu đó trong dòng lệnh. Chuyện gì xảy ra?",
             options: [
-              'It prints "done" and the exit status is 0|||In ra "done" và trạng thái thoát là 0',
+              'It prints "done" and the exit status is 0.|||In ra "done" và trạng thái thoát là 0.',
               'It prints "pkill: no process found", then "done"|||In ra "pkill: no process found", rồi "done"',
               'No output. Bash exits with status 143 after SIGTERM.|||Không in gì. Bash nhận SIGTERM và trả mã 143.',
-              'It prints "done" and the status is 1 because nothing matched|||In ra "done" và trạng thái là 1 vì không khớp gì',
+              'It prints "done" and the status is 1 because nothing matched.|||In ra "done" và trạng thái là 1 vì không khớp gì.',
             ],
             correctIndex: 2,
             points: 1,
@@ -2227,8 +2227,8 @@ ${slide('lx-05', 29, 'Bảng tra nhanh Chương 5 (2/2)')}
           {
             question: 'In a container started with "docker run … sleep infinity", ps shows eight lines like "2930  1 Z [sleep] <defunct>", all with PPID 1. What actually removes them for good?|||Trong một container khởi động bằng "docker run … sleep infinity", ps hiện tám dòng kiểu "2930  1 Z [sleep] <defunct>", tất cả có PPID 1. Cái gì mới dọn được chúng vĩnh viễn?',
             options: [
-              'Recreate it with --init so PID 1 reaps orphaned children.|||Tạo lại container với --init để PID 1 thu dọn tiến trình con mồ côi.',
-              'Send SIGKILL to each zombie PID to release its process slot.|||Gửi SIGKILL tới từng PID zombie để giải phóng chỗ trong bảng tiến trình.',
+              'Recreate it with --init so PID 1 reaps orphaned children|||Tạo lại container với --init để PID 1 thu dọn tiến trình con mồ côi',
+              'Send SIGKILL to each zombie PID to release its process slot|||Gửi SIGKILL tới từng PID zombie để giải phóng chỗ trong bảng tiến trình',
               'kill -CONT each zombie so it can finish exiting|||kill -CONT từng xác sống để nó thoát cho xong',
               'Raise ulimit -u so the process table has more room|||Nâng ulimit -u để bảng tiến trình có thêm chỗ',
             ],
@@ -2239,10 +2239,10 @@ ${slide('lx-05', 29, 'Bảng tra nhanh Chương 5 (2/2)')}
           {
             question: 'A server shows "load average: 6.0, 6.2, 5.9", nproc prints 12, and the %Cpu line shows 45 us, 0.0 wa, 0.0 st. What is the right reading?|||Một máy chủ hiện "load average: 6.0, 6.2, 5.9", nproc in 12, và dòng %Cpu cho 45 us, 0.0 wa, 0.0 st. Đọc thế nào mới đúng?',
             options: [
-              'The server has six times the load it can handle, so add CPUs.|||Tải gấp sáu lần khả năng xử lý nên bạn cần thêm CPU.',
+              'The server has six times the load it can handle, so add CPUs|||Tải gấp sáu lần khả năng xử lý nên bạn cần thêm CPU',
               'An I/O bottleneck, because the load is above 1|||Nghẽn I/O, vì tải lớn hơn 1',
               'Something started failing one minute ago|||Có gì đó vừa bắt đầu hỏng một phút trước',
-              'Load is steady at about half the CPU count, with little I/O wait.|||Tải ổn định ở mức khoảng nửa số CPU, thời gian chờ I/O thấp.',
+              'Load is steady at about half the CPU count, with little I/O wait|||Tải ổn định ở mức khoảng nửa số CPU, thời gian chờ I/O thấp',
             ],
             correctIndex: 3,
             points: 1,
@@ -2264,7 +2264,7 @@ ${slide('lx-05', 29, 'Bảng tra nhanh Chương 5 (2/2)')}
             question: 'An API run by systemd logs "OSError: [Errno 24] Too many open files" under load. On that server, "ulimit -n" in your SSH session prints 1024. What is the correct fix?|||Một API chạy bởi systemd ghi log "OSError: [Errno 24] Too many open files" khi tải cao. Trên máy đó, "ulimit -n" trong phiên SSH của bạn in ra 1024. Cách sửa đúng là gì?',
             options: [
               'Run "ulimit -n 65535" in your SSH session and restart nothing|||Chạy "ulimit -n 65535" trong phiên SSH của bạn và không khởi động lại gì',
-              'Check for descriptor leaks. Adjust LimitNOFILE= and restart if needed.|||Tìm chỗ rò rỉ descriptor rồi chỉnh LimitNOFILE= và restart nếu cần.',
+              'Check for descriptor leaks. Adjust LimitNOFILE= and restart if needed|||Tìm chỗ rò rỉ descriptor rồi chỉnh LimitNOFILE= và restart nếu cần',
               'Add RAM, because Errno 24 means the machine is out of memory|||Thêm RAM, vì Errno 24 nghĩa là máy hết bộ nhớ',
               'Send kill -HUP so the service reloads with a new limit|||Gửi kill -HUP để dịch vụ nạp lại với trần mới',
             ],
@@ -2299,10 +2299,10 @@ ${slide('lx-05', 29, 'Bảng tra nhanh Chương 5 (2/2)')}
           {
             question: 'In an interactive bash you start: "sleep 501 &", "nohup sleep 502 &", "sleep 503 &" followed by "disown -h %3", and "setsid sleep 504 &". Then the terminal hangs up (SIGHUP). Which sleeps are still running?|||Trong bash tương tác bạn chạy: "sleep 501 &", "nohup sleep 502 &", "sleep 503 &" rồi "disown -h %3", và "setsid sleep 504 &". Sau đó terminal gác máy (SIGHUP). Những sleep nào còn chạy?',
             options: [
-              'None, because closing the terminal ends every job it started|||Không còn lệnh nào vì đóng terminal sẽ dừng hết job đã chạy',
-              'Only 504, because only setsid really detaches|||Chỉ 504, vì chỉ setsid mới thật sự tách rời',
+              'None, because closing the terminal ends every job it started.|||Không còn lệnh nào vì đóng terminal sẽ dừng hết job đã chạy.',
+              'Only 504, because only setsid really detaches.|||Chỉ 504, vì chỉ setsid mới thật sự tách rời.',
               '502, 503 and 504 survive. Bash sends SIGHUP to the plain background job.|||502, 503 và 504 còn chạy. Bash gửi SIGHUP cho job chỉ chạy nền bằng &.',
-              'All four, because background jobs do not receive SIGHUP|||Cả bốn, vì job nền không nhận SIGHUP',
+              'All four, because background jobs do not receive SIGHUP.|||Cả bốn, vì job nền không nhận SIGHUP.',
             ],
             correctIndex: 2,
             points: 1,
@@ -2312,7 +2312,7 @@ ${slide('lx-05', 29, 'Bảng tra nhanh Chương 5 (2/2)')}
             question: 'In Bash 5.2 on Ubuntu, a script starts three background jobs, saving p1, p2, p3 from $! in that order. The first succeeds and the third exits with status 3. The script runs a bare wait, then wait "$p1". What does the second wait do?|||Trong Bash 5.2 trên Ubuntu, script chạy ba job nền, lần lượt lưu $! vào p1, p2, p3. Job đầu thành công, job thứ ba trả mã 3. Script chạy wait không đối số, rồi wait "$p1". Lệnh wait thứ hai làm gì?',
             options: [
               'Returns 0, the status of p1|||Trả về 0, trạng thái của p1',
-              'It says p1 is not a child and returns 127.|||Báo p1 không phải tiến trình con, mã 127.',
+              'It says p1 is not a child and returns 127|||Báo p1 không phải tiến trình con, mã 127',
               'Returns 3, the status of the failed job p3|||Trả về 3, trạng thái của job hỏng p3',
               'Blocks forever, because p1 has already finished|||Chặn mãi mãi, vì p1 đã xong từ trước',
             ],

@@ -865,16 +865,16 @@ const L5 = (en) => { const T = t(en); return `
 
 const QUIZ20 = [
   Q('20-1', 'A Spring Boot 4 app sets spring.data.mongodb.uri=mongodb://localhost:57017/app. The log shows connection attempts to localhost:27017. Why?|||App Spring Boot 4 đặt spring.data.mongodb.uri=mongodb://localhost:57017/app. Log cho thấy driver thử kết nối localhost:27017. Vì sao?', [
-    'Port 57017 is reserved, so the driver switches to the default|||Cổng 57017 bị giữ, nên driver đổi sang mặc định',
-    'Boot 4 reads spring.mongodb.uri; the old property is ignored and the driver uses its default|||Boot 4 đọc spring.mongodb.uri; thuộc tính cũ bị bỏ qua và driver dùng mặc định',
+    'The driver falls back to the default port when 57017 is unavailable|||Driver quay về cổng mặc định khi không kết nối được cổng 57017',
+    'Boot 4 ignores the old key and expects spring.mongodb.uri|||Boot 4 bỏ qua key cũ và đọc spring.mongodb.uri',
     'MongoDB redirects clients to 27017|||MongoDB chuyển hướng client về 27017',
     'The URI is missing the authSource parameter|||URI thiếu tham số authSource',
   ], 1, 'Measured in lesson 20.2: the app started, the first request failed after 30 s, the log showed localhost:27017.|||Đo ở bài 20.2: app khởi động, request đầu hỏng sau 30 giây, log ghi localhost:27017.'),
-  Q('20-2', 'Fifty concurrent requests each run findById, add 1 to a counter field and call save(). What is the most likely final value?|||Năm mươi request đồng thời, mỗi cái findById, cộng 1 vào trường đếm rồi gọi save(). Giá trị cuối khả năng cao nhất là gì?', [
+  Q('20-2', 'A MongoDB counter starts at zero. Fifty concurrent requests each run findById, add 1 and call save() without version checks. What is the most likely final value?|||Bộ đếm MongoDB bắt đầu từ 0. Năm mươi request đồng thời đều gọi findById, cộng 1 rồi gọi save() mà không kiểm tra version. Giá trị cuối có khả năng cao nhất là bao nhiêu?', [
     'Exactly 50|||Đúng 50',
     'Less than 50, varying between runs|||Nhỏ hơn 50, mỗi lần chạy một khác',
     'More than 50|||Lớn hơn 50',
-    'An exception is always thrown|||Luôn ném ngoại lệ',
+    'Exactly one because all requests read zero first|||Đúng một vì mọi request đọc số 0 trước',
   ], 1, 'save() replaces the whole document read earlier; lesson 20.2 measured 29 and 27. A server-side $inc gave 50.|||save() thay cả document đã đọc trước đó; bài 20.2 đo được 29 và 27. $inc ở server cho 50.'),
   Q('20-3', 'Which request body exploits Criteria.where("editCode").is(body.get("editCode")) when body is a Map<String, Object>?|||Body nào khai thác được Criteria.where("editCode").is(body.get("editCode")) khi body là Map<String, Object>?', [
     '{"editCode": "\' OR 1=1 --"}|||{"editCode": "\' OR 1=1 --"}',
@@ -883,46 +883,46 @@ const QUIZ20 = [
     '{"editCode": 12345678}|||{"editCode": 12345678}',
   ], 1, 'The object is passed through and read as an operator: "not equal to empty" matches every document.|||Object được chuyển nguyên và đọc thành toán tử: "khác rỗng" khớp mọi document.'),
   Q('20-4', 'What blocks that payload most simply?|||Cách đơn giản nhất chặn payload đó là gì?', [
-    'Escaping the $ character in every string|||Thoát ký tự $ trong mọi chuỗi',
-    'A request record whose editCode field is declared as String|||Một record request có trường editCode khai báo kiểu String',
+    'Escaping dollar signs inside the submitted string values|||Escape dấu $ bên trong các chuỗi gửi lên',
+    'Declaring editCode as String in the request DTO|||Khai báo editCode kiểu String trong DTO nhận vào',
     'Turning off MongoDB authentication|||Tắt xác thực MongoDB',
-    'Using findAll() and filtering in Java|||Dùng findAll() rồi lọc trong Java',
+    'Passing the entire body directly to Criteria.is()|||Truyền cả body trực tiếp vào Criteria.is()',
   ], 1, 'Jackson refuses an object where a String is declared ⇒ 400 before any query runs.|||Jackson từ chối object ở chỗ khai báo String ⇒ 400 trước khi truy vấn nào chạy.'),
-  Q('20-5', 'Query: gearId equals 42, rating ≥ 4, sorted by createdAt descending. Which compound index avoids an in-memory SORT?|||Truy vấn: gearId bằng 42, rating ≥ 4, sắp theo createdAt giảm dần. Chỉ mục kép nào tránh SORT trong bộ nhớ?', [
+  Q('20-5', 'For gearId = 42 and rating ≥ 4, sorted by createdAt descending, which compound index avoids an in-memory SORT in the chapter\'s test?|||Với gearId = 42 và rating ≥ 4, sắp xếp theo createdAt giảm dần, index ghép nào tránh được SORT trong bộ nhớ ở phép thử của bài?', [
     '{gearId: 1, rating: 1, createdAt: -1}|||{gearId: 1, rating: 1, createdAt: -1}',
     '{rating: 1, gearId: 1}|||{rating: 1, gearId: 1}',
     '{gearId: 1, createdAt: -1, rating: 1}|||{gearId: 1, createdAt: -1, rating: 1}',
-    '{createdAt: -1}|||{createdAt: -1}',
+    '{gearId: 1, rating: -1, createdAt: -1}|||{gearId: 1, rating: -1, createdAt: -1}',
   ], 2, 'ESR — Equality, Sort, Range. Lesson 20.3: 48 keys and no SORT stage vs 160 keys + SORT.|||ESR — Equality, Sort, Range. Bài 20.3: 48 khoá, không SORT, so với 160 khoá + SORT.'),
   Q('20-6', 'In explain("executionStats"), which combination signals a missing index on a large collection?|||Trong explain("executionStats"), tổ hợp nào báo hiệu thiếu chỉ mục trên collection lớn?', [
-    'IXSCAN with totalDocsExamined close to nReturned|||IXSCAN với totalDocsExamined gần bằng nReturned',
-    'COLLSCAN with totalDocsExamined much larger than nReturned|||COLLSCAN với totalDocsExamined lớn hơn nhiều so với nReturned',
-    'LIMIT then FETCH|||LIMIT rồi FETCH',
-    'executionTimeMillis = 0|||executionTimeMillis = 0',
+    'IXSCAN with totalDocsExamined close to nReturned and no SORT|||IXSCAN với totalDocsExamined gần bằng nReturned và không có SORT',
+    'COLLSCAN with totalDocsExamined far above nReturned|||COLLSCAN với totalDocsExamined lớn hơn nReturned nhiều lần',
+    'LIMIT followed by FETCH with a small totalDocsExamined|||LIMIT rồi FETCH với totalDocsExamined nhỏ',
+    'IXSCAN with executionTimeMillis equal to zero|||IXSCAN với executionTimeMillis bằng 0',
   ], 1, 'Lesson 20.3: COLLSCAN read 200,002 documents to return 20.|||Bài 20.3: COLLSCAN đọc 200.002 document để trả 20.'),
   Q('20-7', 'A TTL index has expireAfterSeconds = 30. When is an expired document removed?|||Một chỉ mục TTL có expireAfterSeconds = 30. Document hết hạn bị xoá lúc nào?', [
-    'Exactly 30 seconds after the date field|||Đúng 30 giây sau trường ngày',
+    'Exactly 30 seconds after the indexed date, even between scans|||Đúng 30 giây sau mốc thời gian trong index, kể cả giữa hai lượt quét',
     'At the next read of that document|||Ở lần đọc kế tiếp document đó',
-    'Some time after 30 seconds, when the background TTL monitor runs (about every 60 s)|||Một lúc sau mốc 30 giây, khi tiến trình TTL nền chạy (khoảng mỗi 60 giây)',
+    'After 30 seconds, on a TTL monitor pass|||Sau 30 giây, khi bộ quét TTL chạy',
     'Only when the collection is compacted|||Chỉ khi collection được nén lại',
   ], 2, 'Deletion is a background task; do not rely on it for exact timing.|||Việc xoá là tác vụ nền; đừng dựa vào nó cho mốc giờ chính xác.'),
   Q('20-8', 'Why does skip(180000).limit(20) get slow even with an index?|||Vì sao skip(180000).limit(20) chậm dù có chỉ mục?', [
-    'skip disables indexes|||skip tắt chỉ mục',
-    'The server still walks the 180,000 skipped index entries|||Server vẫn đi qua 180.000 mục chỉ mục bị bỏ',
-    'limit forces a collection scan|||limit buộc quét cả collection',
-    'MongoDB caches only the first 1,000 results|||MongoDB chỉ cache 1.000 kết quả đầu',
+    'The skip operation disables the index for the entire query|||Thao tác skip tắt index cho toàn bộ truy vấn',
+    'The server walks all 180,000 index entries before reading the next page|||Server duyệt 180.000 mục index trước khi đọc trang tiếp theo',
+    'The limit operation forces a scan of all documents in the collection|||Thao tác limit buộc quét mọi document trong collection',
+    'MongoDB caches only the first thousand results of the query|||MongoDB chỉ lưu cache một nghìn kết quả đầu của truy vấn',
   ], 1, 'Lesson 20.3: 180,020 keys examined. Keyset paging examined 20.|||Bài 20.3: đọc 180.020 khoá. Phân trang keyset đọc 20.'),
   Q('20-9', 'A listener annotated @Async @TransactionalEventListener writes to MongoDB. The SQL transaction rolls back. What happens?|||Một listener gắn @Async @TransactionalEventListener ghi vào MongoDB. Giao dịch SQL rollback. Chuyện gì xảy ra?', [
     'The document is written, then deleted|||Document được ghi rồi xoá',
-    'Nothing is written: the default phase is AFTER_COMMIT|||Không ghi gì: pha mặc định là AFTER_COMMIT',
-    'MongoDB rolls back automatically too|||MongoDB tự rollback theo',
+    'The listener skips the write because there was no commit|||Listener bỏ qua thao tác ghi vì không có commit',
+    'MongoDB rolls back the write with the SQL transaction|||MongoDB rollback thao tác ghi cùng transaction SQL',
     'The listener throws and the HTTP response becomes 500|||Listener ném lỗi và phản hồi HTTP thành 500',
   ], 1, 'Lesson 20.4: the 409 left the event count at 1.|||Bài 20.4: lỗi 409 giữ số sự kiện ở 1.'),
   Q('20-10', 'MongoDB (used only for an audit log) is down. Which endpoint should a load balancer probe so a working API stays in service?|||MongoDB (chỉ dùng cho nhật ký kiểm toán) sập. Load balancer nên probe endpoint nào để API vẫn chạy tốt không bị rút khỏi phục vụ?', [
-    '/actuator/health, because it checks every component|||/actuator/health, vì nó kiểm mọi thành phần',
-    '/actuator/health/readiness, configured with only what the main path needs|||/actuator/health/readiness, cấu hình chỉ gồm những gì đường chính cần',
-    '/actuator/info|||/actuator/info',
-    'No probe; restart the app every hour|||Không probe; khởi động lại app mỗi giờ',
+    '/actuator/health with every dependency checked before routing traffic|||/actuator/health kiểm tra mọi dependency trước khi chuyển request',
+    '/actuator/health/readiness with just the dependencies needed to serve API requests|||/actuator/health/readiness chỉ kiểm tra các thành phần thiết yếu',
+    '/actuator/info with the application version and build information|||/actuator/info kèm phiên bản và thông tin build',
+    '/actuator/health/liveness with a check for MongoDB connectivity|||/actuator/health/liveness kèm kiểm tra kết nối MongoDB',
   ], 1, 'Lesson 20.4: /actuator/health returned 503 while readiness stayed UP and loans still worked.|||Bài 20.4: /actuator/health trả 503 trong khi readiness vẫn UP và việc mượn vẫn chạy.'),
 ];
 

@@ -3152,21 +3152,21 @@ ${slide('dk-10', 31, 'Bảng tra nhanh Chương 10')}
           {
             question: 'In the stack, nginx is on `public` and db is on `private` (`internal: true`). `docker compose exec nginx getent hosts db` prints nothing. What does that mean?|||Trong stack, nginx ở `public` còn db ở `private` (`internal: true`). `docker compose exec nginx getent hosts db` không in gì. Điều đó nghĩa là gì?',
             options: [
-              'Docker DNS is broken inside nginx; restarting the container will make the name resolve again|||DNS của Docker trong nginx bị hỏng; khởi động lại container sẽ làm cái tên phân giải được',
-              'nginx has no interface on `private`, so the name does not exist for it — the isolation working as designed|||nginx không có giao diện nào trên `private`, nên với nó cái tên không tồn tại — cô lập đang chạy đúng thiết kế',
-              'db has not published port 5432, and names only resolve for services that publish a port|||db chưa công bố cổng 5432, mà tên chỉ phân giải được cho dịch vụ có công bố cổng',
-              'nginx must reach db through `api`, so the lookup has to be written as `api.db` instead|||nginx phải đi qua `api` để tới db, nên phép tra phải viết thành `api.db`',
+              'Docker DNS failed and nginx needs a restart|||DNS của Docker lỗi nên cần khởi động lại nginx',
+              'The nginx service lacks a network shared with db, so Docker DNS cannot resolve the name|||Service nginx không chung mạng với db nên DNS của Docker không phân giải được tên đó',
+              'The db service needs a published port before Docker DNS can resolve it from another container|||Service db cần công bố cổng trước khi DNS của Docker phân giải được tên từ container khác',
+              'The correct name for nginx to resolve is api.db|||Tên đúng để nginx phân giải là api.db',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: Docker’s embedded DNS answers a service name only on networks the asking container is on; nginx is only on public, so db simply does not exist for it. Names never depend on published ports (db has none and api resolves it fine), and restarting changes nothing — it is the policy, not a fault.|||VI: DNS nhúng của Docker chỉ trả lời tên dịch vụ trên những mạng mà container đang hỏi có mặt; nginx chỉ ở public, nên với nó db đơn giản là không tồn tại. Tên không bao giờ phụ thuộc cổng công bố (db không công bố gì mà api vẫn phân giải được), và khởi động lại chẳng đổi gì — đây là chính sách, không phải lỗi.',
           },
           {
-            question: 'You change the password in `.env` (both `POSTGRES_PASSWORD` and `DATABASE_URL`) and run `docker compose up -d`. migrate fails with `P1000: Authentication failed`, api stays `Created`, the site returns 502. What is the right fix?|||Bạn đổi mật khẩu trong `.env` (cả `POSTGRES_PASSWORD` lẫn `DATABASE_URL`) rồi chạy `docker compose up -d`. migrate hỏng với `P1000: Authentication failed`, api nằm ở `Created`, trang trả 502. Cách sửa đúng là gì?',
+            question: 'You change the password in .env for both POSTGRES_PASSWORD and DATABASE_URL. After docker compose up -d, migrate fails with P1000 and api stays Created. How do you apply the new password while preserving existing data?|||Bạn đổi mật khẩu trong .env cho cả POSTGRES_PASSWORD và DATABASE_URL. Sau docker compose up -d, migrate lỗi P1000 và api vẫn Created. Làm sao áp dụng mật khẩu mới mà giữ dữ liệu cũ?',
             options: [
-              '`docker compose down -v` and `up -d` again, so the database is initialised with the new password|||`docker compose down -v` rồi `up -d` lại, để cơ sở dữ liệu được khởi tạo với mật khẩu mới',
+              'Run docker compose down -v and up -d to initialise Postgres with the new password|||Chạy docker compose down -v rồi up -d để khởi tạo Postgres với mật khẩu mới',
               'Restart only the db container so that it re-reads `POSTGRES_PASSWORD` from the new `.env`|||Chỉ khởi động lại container db để nó đọc lại `POSTGRES_PASSWORD` từ `.env` mới',
-              'Put the old password back into `DATABASE_URL` only, and keep the new one in `POSTGRES_PASSWORD`|||Chỉ trả mật khẩu cũ về `DATABASE_URL`, còn giữ mật khẩu mới trong `POSTGRES_PASSWORD`',
-              'Run `ALTER USER blog PASSWORD …` through `docker compose exec db psql -U blog`, then `up -d`|||Chạy `ALTER USER blog PASSWORD …` qua `docker compose exec db psql -U blog`, rồi `up -d`',
+              'Set the old password in DATABASE_URL and wait for Postgres to update the role from POSTGRES_PASSWORD|||Đặt mật khẩu cũ trong DATABASE_URL rồi chờ Postgres cập nhật tài khoản từ POSTGRES_PASSWORD',
+              'Run ALTER USER blog PASSWORD … in psql inside db, then run docker compose up -d|||Chạy ALTER USER blog PASSWORD … trong psql ở db rồi chạy docker compose up -d',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: POSTGRES_PASSWORD is read only when the data directory is empty; the volume still holds the old hash, so the password must be changed where it lives, with ALTER USER (the course got ALTER ROLE, then 200). down -v would "work" by deleting the database; restarting db re-reads nothing; the mixed-password option keeps the leaked password in use.|||VI: POSTGRES_PASSWORD chỉ được đọc khi thư mục dữ liệu rỗng; volume vẫn giữ mã băm cũ, nên phải đổi mật khẩu ở đúng nơi nó nằm, bằng ALTER USER (khoá nhận ALTER ROLE, rồi 200). down -v "chạy được" bằng cách xoá cơ sở dữ liệu; khởi động lại db chẳng đọc lại gì; phương án trộn mật khẩu thì giữ nguyên mật khẩu đã lộ.',
@@ -3174,10 +3174,10 @@ ${slide('dk-10', 31, 'Bảng tra nhanh Chương 10')}
           {
             question: 'A release adds a NOT NULL column to a table with rows. With a plain `docker compose up -d`, migrate exits non-zero, `docker compose ps` shows api `Created`, and curl gets no answer at all. Why did the site go down if `service_completed_successfully` "stops the deploy"?|||Một bản phát hành thêm một cột NOT NULL vào bảng đã có dữ liệu. Với lệnh `docker compose up -d` trơn, migrate thoát khác 0, `docker compose ps` cho api `Created`, và curl không nhận được trả lời nào. Nếu `service_completed_successfully` "dừng lượt deploy" thì vì sao trang vẫn sập?',
             options: [
-              'Compose recreated api — removing the old container — before the migration ran; the gate only kept the new one from starting|||Compose đã tạo lại api — tức xoá container cũ — trước khi migration chạy; cổng chặn chỉ ngăn cái mới khởi động',
-              'The failed migration left the schema half-applied and the old api crashed on its next query|||Migration hỏng để lại schema áp dở dang và api cũ sập ở truy vấn kế tiếp',
-              'nginx noticed the unhealthy migrate container and stopped routing traffic to the whole stack|||nginx thấy container migrate không khoẻ nên ngừng định tuyến cho cả stack',
-              'service_completed_successfully also stops every running service whenever the gated job fails|||service_completed_successfully còn dừng mọi dịch vụ đang chạy mỗi khi việc được canh cửa hỏng',
+              'Compose removed the old API before migration and the gate blocked only the new API\'s start|||Compose gỡ API cũ trước khi migrate và điều kiện chỉ chặn API mới khởi động',
+              'The migration modified part of the schema and the old API crashed when it queried the changed table|||Migration sửa một phần schema và API cũ bị lỗi khi truy vấn bảng vừa đổi',
+              'The proxy stopped routing to the stack when migrate failed|||Proxy ngừng chuyển request khi migrate lỗi',
+              'The migration gate stopped all running services|||Điều kiện migrate dừng mọi service đang chạy',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: up -d first recreates every changed container (Recreate → Recreated), then starts them in dependency order; when migrate failed, the new api stayed Created and the old one was already gone — curl 000. Nothing crashed: Postgres rolled back the failing statement. The fix is running `docker compose run --rm migrate` before `up -d`; the old api then kept answering 200.|||VI: up -d trước hết tạo lại mọi container có thay đổi (Recreate → Recreated), rồi mới bật theo thứ tự phụ thuộc; khi migrate hỏng, api mới nằm ở Created còn api cũ đã mất — curl 000. Không có gì sập cả: Postgres lùi câu lệnh hỏng. Cách sửa là chạy `docker compose run --rm migrate` trước `up -d`; khi đó api cũ vẫn trả 200.',
@@ -3185,9 +3185,9 @@ ${slide('dk-10', 31, 'Bảng tra nhanh Chương 10')}
           {
             question: 'After a failed Prisma migration, every later `migrate deploy` prints `P3009: migrate found failed migrations in the target database`. What is the correct order of work?|||Sau một migration Prisma hỏng, mọi lần `migrate deploy` sau đều in `P3009: migrate found failed migrations in the target database`. Thứ tự làm việc đúng là gì?',
             options: [
-              'Delete the failed row from `_prisma_migrations` by hand, then deploy the same migration again|||Xoá tay dòng hỏng trong `_prisma_migrations`, rồi deploy lại đúng migration đó',
+              'Remove the failed history row by hand, then rerun the existing migration without inspecting the schema|||Xoá thủ công dòng lỗi trong lịch sử rồi chạy lại migration cũ mà không kiểm tra schema',
               'Run `prisma migrate reset` so that the history is rebuilt cleanly from all migration files|||Chạy `prisma migrate reset` để lịch sử được dựng lại sạch sẽ từ mọi file migration',
-              'Check how far it got, `migrate resolve --rolled-back` only if nothing applied, then ship a new corrected migration|||Kiểm xem nó đã chạy tới đâu, chỉ `migrate resolve --rolled-back` khi chưa có gì được áp, rồi ship một migration mới đã sửa',
+              'Check for partial changes, resolve the failure appropriately and deploy a corrected migration|||Kiểm tra thay đổi đã áp dụng, xử lý trạng thái lỗi phù hợp rồi triển khai migration đã sửa',
               'Edit the failed migration.sql in place so that it succeeds, rebuild the image and redeploy|||Sửa ngay file migration.sql đã hỏng cho nó chạy được, dựng lại ảnh rồi deploy lại',
             ],
             correctIndex: 2, points: 1,
@@ -3196,10 +3196,10 @@ ${slide('dk-10', 31, 'Bảng tra nhanh Chương 10')}
           {
             question: '`docker compose run --rm seed` prints `Running seed command tsx prisma/seed.ts ...` and then `spawn tsx ENOENT`. The Dockerfile ends its build stage with `npm prune --omit=dev`. What happened?|||`docker compose run --rm seed` in `Running seed command tsx prisma/seed.ts ...` rồi `spawn tsx ENOENT`. Tầng build của Dockerfile kết thúc bằng `npm prune --omit=dev`. Chuyện gì đã xảy ra?',
             options: [
-              '`tsx` is a devDependency and the prune removed it; compile the seed into dist/ and run it with node|||`tsx` là devDependency và lệnh prune đã xoá nó; hãy biên dịch seed vào dist/ và chạy bằng node',
-              'The seed service is on the internal network, so npx could not download `tsx` from the registry|||Dịch vụ seed ở mạng internal, nên npx không tải được `tsx` từ kho npm',
-              'The seed file was never copied into the image because `prisma/` is listed in .dockerignore|||File seed chưa bao giờ được chép vào ảnh vì `prisma/` nằm trong .dockerignore',
-              'ENOENT means the database has no tables yet; the seed must wait for the migration to finish|||ENOENT nghĩa là cơ sở dữ liệu chưa có bảng; seed phải chờ migration chạy xong',
+              'The prune removed tsx, so compile the seed and run the output with Node|||Lệnh prune gỡ tsx nên bạn biên dịch seed rồi chạy kết quả bằng Node',
+              'The isolated network prevented npx from downloading tsx, so give the seed service internet access|||Mạng cô lập ngăn npx tải tsx nên bạn cấp kết nối internet cho service seed',
+              'The image lacks seed.ts because .dockerignore excluded it|||Image thiếu seed.ts vì .dockerignore loại file đó',
+              'The seed ran before the database tables existed|||Seed chạy trước khi có bảng trong cơ sở dữ liệu',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: ENOENT from spawn means the program itself was not found: prune deleted tsx along with the other devDependencies. Moving the seed to src/seed.ts and setting "seed": "node dist/seed.js" fixed it — and made tsc check the seed. The network story is attractive but the seed command is not run through npx; prisma/ is in the image (migrations work), and a missing table would be a Prisma error, not ENOENT.|||VI: ENOENT từ spawn nghĩa là chính chương trình không tìm thấy: prune đã xoá tsx cùng các devDependency khác. Chuyển seed vào src/seed.ts và đặt "seed": "node dist/seed.js" là sửa được — lại còn khiến tsc kiểm seed. Chuyện mạng nghe hợp lý nhưng lệnh seed không chạy qua npx; prisma/ có trong ảnh (migration vẫn chạy), còn thiếu bảng thì là lỗi của Prisma, không phải ENOENT.',
@@ -3208,9 +3208,9 @@ ${slide('dk-10', 31, 'Bảng tra nhanh Chương 10')}
             question: 'A Next.js standalone container logs `Ready`, but its healthcheck on `127.0.0.1:3000` fails and `netstat -tln` shows `172.22.0.5:3000 LISTEN`. The image has no `ENV HOSTNAME`. Why?|||Một container Next.js standalone in `Ready`, nhưng healthcheck tới `127.0.0.1:3000` hỏng và `netstat -tln` cho `172.22.0.5:3000 LISTEN`. Ảnh không có `ENV HOSTNAME`. Vì sao?',
             options: [
               'Next binds to localhost by default, and inside a container localhost is unreachable from anywhere|||Next mặc định gắn vào localhost, và bên trong container localhost không ai với tới được',
-              'The port 3000 is not published, so even processes inside the container cannot connect to it|||Cổng 3000 chưa được công bố, nên kể cả tiến trình trong container cũng không kết nối được',
+              'Docker blocks loopback connections to port 3000 until the port is published on the host|||Docker chặn kết nối loopback tới cổng 3000 đến khi cổng được công bố trên host',
               'The healthcheck runs before `next build` has finished, so nothing is listening at that moment yet|||Healthcheck chạy trước khi `next build` xong, nên lúc đó chưa có gì nghe ở cổng',
-              'Docker sets HOSTNAME to the container ID and server.js listens on that address; set HOSTNAME=0.0.0.0|||Docker đặt HOSTNAME bằng ID container và server.js nghe ở địa chỉ đó; hãy đặt HOSTNAME=0.0.0.0',
+              'Docker sets HOSTNAME to the container ID, so server.js listens on the container IP rather than loopback|||Docker đặt HOSTNAME bằng ID container nên server.js nghe trên IP container thay vì loopback',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: server.js line 9 is `process.env.HOSTNAME || "0.0.0.0"`, and Docker fills HOSTNAME with the container ID, which resolves to the container’s IP — so it listens there only and 127.0.0.1 is refused (measured: ECONNREFUSED; with the ENV, 0.0.0.0:3000). The "localhost by default" story is the attractive myth — the netstat line shows a non-loopback IP. Publishing is irrelevant inside the container, and next build ran long before, at image build time.|||VI: Dòng 9 của server.js là `process.env.HOSTNAME || "0.0.0.0"`, và Docker điền ID container vào HOSTNAME, ID đó phân giải ra IP của container — nên nó chỉ nghe ở đó và 127.0.0.1 bị từ chối (đo: ECONNREFUSED; có ENV thì 0.0.0.0:3000). Chuyện "mặc định localhost" là huyền thoại hấp dẫn — dòng netstat cho thấy một IP không phải loopback. Công bố cổng chẳng liên quan gì bên trong container, còn next build đã chạy từ lâu, lúc dựng ảnh.',
@@ -3218,10 +3218,10 @@ ${slide('dk-10', 31, 'Bảng tra nhanh Chương 10')}
           {
             question: 'You run the web image with `-e NEXT_PUBLIC_SITE_URL=https://prod.example`, but the page still shows the staging URL; `grep -rl "prod.example" .next/static/chunks | wc -l` prints 0. What must you do?|||Bạn chạy ảnh web với `-e NEXT_PUBLIC_SITE_URL=https://prod.example`, nhưng trang vẫn hiện URL staging; `grep -rl "prod.example" .next/static/chunks | wc -l` in 0. Bạn phải làm gì?',
             options: [
-              'Clear the browser cache; the old bundle is cached and the new value will appear afterwards|||Xoá bộ đệm trình duyệt; gói JS cũ đang được lưu đệm và giá trị mới sẽ hiện ra sau đó',
-              'Rebuild the image with `--build-arg NEXT_PUBLIC_SITE_URL=…`, or switch to a relative URL|||Dựng lại ảnh với `--build-arg NEXT_PUBLIC_SITE_URL=…`, hoặc chuyển sang URL tương đối',
-              'Move the variable into `env_file:` in compose, which Next reads again at every start|||Chuyển biến vào `env_file:` trong compose, thứ Next đọc lại ở mỗi lần khởi động',
-              'Rename it to a variable without the prefix so that Next reads it at run time in the browser|||Đổi tên nó thành biến không có tiền tố để Next đọc lúc chạy trong trình duyệt',
+              'Clear the browser cache to get the updated bundle|||Xoá cache trình duyệt để lấy bundle mới',
+              'Rebuild the image with the production value available during next build|||Build lại image với giá trị production có sẵn khi chạy next build',
+              'Move the variable into Compose\'s env_file so Next replaces the URL in the bundle at startup|||Chuyển biến vào env_file của Compose để Next thay URL trong bundle lúc khởi động',
+              'Remove the prefix so the browser reads the variable at runtime|||Bỏ tiền tố để trình duyệt đọc biến lúc chạy',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: NEXT_PUBLIC_* values are substituted into client chunks during next build — the staging value was in page-….js and the run-time value in zero files. Only a rebuild changes them (or a same-origin URL removes the need). env_file is still run-time environment; the browser cache is not the cause since the file inside the image never changed; unprefixed variables never reach the browser at all.|||VI: Giá trị NEXT_PUBLIC_* được thay vào các chunk phía client trong lúc next build — giá trị staging nằm trong page-….js còn giá trị lúc chạy thì không nằm trong file nào. Chỉ dựng lại mới đổi được (hoặc URL cùng gốc thì khỏi cần). env_file vẫn là môi trường lúc chạy; bộ đệm trình duyệt không phải nguyên nhân vì chính file trong ảnh chưa hề đổi; biến không tiền tố thì không bao giờ tới được trình duyệt.',
@@ -3229,10 +3229,10 @@ ${slide('dk-10', 31, 'Bảng tra nhanh Chương 10')}
           {
             question: 'After changing `proxy_pass http://api;` to `proxy_pass http://api/;`, `nginx -t` passes, the reload succeeds, and `curl …/api/v1/posts` returns `Cannot GET /v1/posts`. What is going on?|||Sau khi đổi `proxy_pass http://api;` thành `proxy_pass http://api/;`, `nginx -t` qua, reload thành công, và `curl …/api/v1/posts` trả `Cannot GET /v1/posts`. Chuyện gì đang xảy ra?',
             options: [
-              'The api container is unhealthy and Express is serving its fallback error page|||Container api không khoẻ và Express đang phục vụ trang lỗi dự phòng',
-              'The reload has not reached the worker processes yet, so wait a minute and retry the request|||Lượt reload chưa tới các tiến trình con, hãy chờ một phút rồi thử lại',
-              'The URI part `/` replaces the matched `/api/` prefix, so the healthy API receives `/v1/posts`|||Phần URI `/` thay cho tiền tố `/api/` đã khớp, nên API khoẻ mạnh nhận `/v1/posts`',
-              'nginx needs `proxy_http_version 1.1` for upstream blocks, otherwise it rewrites the path|||nginx cần `proxy_http_version 1.1` cho khối upstream, không thì nó viết lại đường dẫn',
+              'The API is unhealthy and Express serves an error page|||API không khoẻ nên Express trả trang lỗi',
+              'The workers still use the old config until the reload completes|||Worker vẫn dùng cấu hình cũ đến khi reload xong',
+              'The trailing slash replaces the matched /api/ prefix, so the upstream receives /v1/posts|||Dấu / cuối thay tiền tố /api/ đã khớp nên upstream nhận /v1/posts',
+              'The upstream uses HTTP/1.0 by default, so nginx strips the first path segment before forwarding|||Upstream mặc định dùng HTTP/1.0 nên nginx bỏ đoạn đầu đường dẫn trước khi chuyển tiếp',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: With any URI in proxy_pass, nginx replaces the location prefix with it — /api/v1/posts became /v1/posts, and "Cannot GET /v1/posts" is Express’s own 404, proof the request reached a healthy API. nginx -t only checks syntax. Reloads take effect immediately for new requests, and proxy_http_version affects keepalive, not paths.|||VI: Có URI bất kỳ trong proxy_pass thì nginx thay tiền tố location bằng nó — /api/v1/posts thành /v1/posts, và "Cannot GET /v1/posts" là trang 404 của chính Express, bằng chứng yêu cầu đã tới một API khoẻ mạnh. nginx -t chỉ kiểm cú pháp. Reload có hiệu lực ngay với yêu cầu mới, còn proxy_http_version liên quan tới keepalive, không phải đường dẫn.',
@@ -3240,10 +3240,10 @@ ${slide('dk-10', 31, 'Bảng tra nhanh Chương 10')}
           {
             question: 'On a Linux server, a teammate edits the bind-mounted `ops/nginx.conf` with `sed -i`, runs `nginx -t` (successful) and `nginx -s reload` (no error). Nothing changes. Why?|||Trên máy chủ Linux, một bạn cùng nhóm sửa `ops/nginx.conf` được bind mount bằng `sed -i`, chạy `nginx -t` (thành công) và `nginx -s reload` (không lỗi). Chẳng có gì thay đổi. Vì sao?',
             options: [
-              'sed -i wrote a new file with a new inode; the single-file mount still shows the old one, so nginx tested and reloaded the old config|||sed -i ghi ra một file mới với inode mới; mount một file vẫn cho thấy file cũ, nên nginx kiểm và nạp lại cấu hình cũ',
-              'The `:ro` flag on the mount blocks every change made on the host from reaching the container|||Cờ `:ro` trên mount chặn mọi thay đổi trên máy chủ đi vào container',
-              'nginx caches its configuration in memory and needs a full container restart instead of a reload|||nginx lưu cấu hình trong bộ nhớ và cần khởi động lại cả container thay vì reload',
-              'sed -i corrupts files with Windows line endings, so nginx silently ignored the edited lines|||sed -i làm hỏng file có kết thúc dòng kiểu Windows, nên nginx lặng lẽ bỏ qua những dòng đã sửa',
+              'The sed -i command replaced the inode, so the file mount still exposes the old config|||Lệnh sed -i thay inode nên mount file vẫn hiển thị cấu hình cũ',
+              'The read-only mount prevents nginx from seeing edits even when the host writes to the same inode|||Mount chỉ đọc ngăn nginx thấy thay đổi kể cả khi host ghi vào cùng inode',
+              'The nginx process needs a full restart to refresh its cached config|||Tiến trình nginx cần khởi động lại để cập nhật cấu hình đã lưu',
+              'The sed -i command changed the line endings so nginx ignored the edits|||Lệnh sed -i đổi kiểu xuống dòng nên nginx bỏ qua thay đổi',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: Measured on Linux: inode 5496092 → 5496093 on the host, and inside the container the checksum and content were still the old ones, so nginx -t and reload both acted on the old file. :ro only stops the container writing; reload normally does apply new config — the problem is which file it sees. Fix: overwrite in place (cat new > file), mount the directory, or recreate.|||VI: Đo trên Linux: inode 5496092 → 5496093 trên máy chủ, còn bên trong container checksum và nội dung vẫn là cái cũ, nên nginx -t và reload đều làm việc với file cũ. :ro chỉ chặn container ghi; reload bình thường vẫn áp cấu hình mới — vấn đề là nó nhìn thấy file nào. Sửa: ghi đè tại chỗ (cat mới > file), gắn cả thư mục, hoặc tạo lại container.',
@@ -3251,10 +3251,10 @@ ${slide('dk-10', 31, 'Bảng tra nhanh Chương 10')}
           {
             question: 'Every deploy, the `migrate` service (on the `internal: true` network) takes about 5.3 s even when there is nothing to apply; the same command on the public network takes 0.6 s. What is the cause and the fix?|||Ở mọi lượt deploy, dịch vụ `migrate` (trên mạng `internal: true`) mất khoảng 5,3 giây kể cả khi chẳng có gì để áp; cùng lệnh đó trên mạng public mất 0,6 giây. Nguyên nhân và cách sửa là gì?',
             options: [
-              'Postgres needs five seconds to accept connections on internal networks; raise the healthcheck retries|||Postgres cần năm giây để nhận kết nối trên mạng internal; hãy tăng số lần thử của healthcheck',
-              'Prisma downloads its query engine at every start; add the engine to binaryTargets to cache it|||Prisma tải engine truy vấn ở mỗi lần khởi động; thêm engine vào binaryTargets để lưu đệm',
+              'The database needs five seconds to accept connections on an internal network, so increase retries|||Cơ sở dữ liệu cần năm giây để nhận kết nối trên mạng nội bộ nên bạn tăng số lần thử',
+              'Prisma downloads its engine on every run, so add binaryTargets to keep it in the image|||Prisma tải engine ở mỗi lần chạy nên bạn thêm binaryTargets để giữ engine trong image',
               'The migration table is locked by the api container; start api only after migrate has finished|||Bảng migration bị container api khoá; chỉ bật api sau khi migrate xong',
-              '`npx` first tries the npm registry and waits for a timeout; call `./node_modules/.bin/prisma` directly|||`npx` thử liên lạc kho npm trước và chờ hết giờ; hãy gọi thẳng `./node_modules/.bin/prisma`',
+              'The npx command waits for the registry to time out, so call ./node_modules/.bin/prisma directly|||Lệnh npx chờ registry đến khi quá hạn nên bạn gọi trực tiếp ./node_modules/.bin/prisma',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: Measured in the same image: npx prisma --version took 5323 ms on the internal network and 5333 ms with no network, 606 ms with internet; ./node_modules/.bin/prisma took ~260 ms everywhere. Switching the command cut the stack’s start-up from 10.5 s to 5.4 s. The database was already healthy, the engine is in the image, and api is already gated behind migrate.|||VI: Đo trong cùng một ảnh: npx prisma --version mất 5323 ms trên mạng internal và 5333 ms khi không có mạng, 606 ms khi có Internet; ./node_modules/.bin/prisma mất khoảng 260 ms ở mọi nơi. Đổi lệnh đã rút thời gian khởi động của stack từ 10,5 s xuống 5,4 s. Cơ sở dữ liệu đã healthy từ trước, engine có sẵn trong ảnh, và api vốn đã đứng sau cổng migrate.',

@@ -4409,10 +4409,10 @@ ${slide('rx-05', 26, 'Bảng tra nhanh Chương 5')}
         {
           "question": "KhuDo holds tuKhoa (a search box) and yeuThich, and provides KhoContext with value={{ yeuThich, doi: … }} written inline. Six cards wrapped in memo read the context. You type 3 letters into the search box. How many extra card renders?|||KhuDo giữ tuKhoa (ô tìm) và yeuThich, và cung cấp KhoContext với value={{ yeuThich, doi: … }} viết thẳng. Sáu thẻ bọc memo đọc context. Bạn gõ 3 chữ vào ô tìm. Thẻ render thêm bao nhiêu lần?",
           "options": [
-            "0 — memo skips the cards|||0 — memo bỏ qua các thẻ",
-            "3 — one per keystroke|||3 — mỗi phím một lần",
-            "18 — six cards, three times|||18 — sáu thẻ, ba lần",
-            "6 — only the first keystroke counts|||6 — chỉ phím đầu tính"
+            "0 renders|||0 lần render",
+            "3 renders|||3 lần render",
+            "18 renders|||18 lần render",
+            "6 renders|||6 lần render"
           ],
           "correctIndex": 2,
           "explanation": "EN: Each keystroke re-renders KhuDo, the inline object is new every time, Object.is says the context changed, and every reader re-renders: measured +18 in Lesson 5.1. \"0\" is tempting because the cards are memo’d — but a context update reaches every component that reads it, through any memo (LuoiDo itself rendered only once).|||VI: Mỗi phím gõ render lại KhuDo, object viết thẳng là object mới mỗi lần, Object.is nói context đã đổi, và mọi bên đọc render lại: Bài 5.1 đo được +18. \"0\" hấp dẫn vì các thẻ có memo — nhưng cập nhật context đi tới mọi component đọc nó, xuyên qua mọi memo (bản thân LuoiDo chỉ render một lần).",
@@ -4422,8 +4422,8 @@ ${slide('rx-05', 26, 'Bảng tra nhanh Chương 5')}
           "question": "const C = createContext({ yeuThich: [], doi: () => {} }). A card reads it with useContext(C) and is rendered WITHOUT any provider. You click its heart twice. What happens?|||const C = createContext({ yeuThich: [], doi: () => {} }). Một thẻ đọc nó bằng useContext(C) và được render mà KHÔNG có provider nào. Bạn bấm trái tim hai lần. Chuyện gì xảy ra?",
           "options": [
             "React throws \"missing provider\"|||React ném lỗi \"thiếu provider\"",
-            "Nothing: the heart stays ♡ and there is no error|||Không gì cả: tim vẫn ♡ và không có lỗi",
-            "The heart becomes ♥ — the default value holds state|||Tim thành ♥ — giá trị mặc định giữ được state",
+            "The heart stays ♡ because the default handler does nothing|||Tim vẫn là ♡ vì handler mặc định không làm gì",
+            "The heart changes to ♥ because the default context stores the new value|||Tim đổi thành ♥ vì context mặc định lưu giá trị mới",
             "A warning in the console, and the heart becomes ♥|||Một cảnh báo trong console, và tim thành ♥"
           ],
           "correctIndex": 1,
@@ -4447,8 +4447,8 @@ ${slide('rx-05', 26, 'Bảng tra nhanh Chương 5')}
           "options": [
             "BS. Trần Thu Hà with slot bs-1-kg-1|||BS. Trần Thu Hà với khung bs-1-kg-1",
             "BS. Trần Thu Hà with no slot|||BS. Trần Thu Hà, không có khung giờ",
-            "It goes back to step 2 automatically|||Tự quay về bước 2",
-            "BS. Nguyễn Minh An, unchanged|||BS. Nguyễn Minh An, không đổi"
+            "BS. Trần Thu Hà with the first available slot|||BS. Trần Thu Hà với khung giờ trống đầu tiên",
+            "BS. Nguyễn Minh An with slot bs-1-kg-1|||BS. Nguyễn Minh An với khung giờ bs-1-kg-1"
           ],
           "correctIndex": 0,
           "explanation": "EN: Nothing resets khungGioId, so the screen confirms BS. Hà in BS. An’s slot — measured in Lesson 5.2: \"Xác nhận: BS. Trần Thu Hà — khung bs-1-kg-1\". Going back to step 2 is what the reducer version does, because the rule \"new doctor ⇒ no slot\" lives in the reducer, not in each handler.|||VI: Không gì đặt lại khungGioId, nên màn hình xác nhận BS. Hà ở khung của BS. An — Bài 5.2 đo được: \"Xác nhận: BS. Trần Thu Hà — khung bs-1-kg-1\". Quay về bước 2 là việc bản reducer làm, vì luật \"bác sĩ mới ⇒ không có khung giờ\" nằm trong reducer, không nằm trong từng handler.",
@@ -4469,8 +4469,8 @@ ${slide('rx-05', 26, 'Bảng tra nhanh Chương 5')}
         {
           "question": "A reducer ends with default: { const conSot: never = action; return conSot; }. You add | { type: 'lam-lai' } to the action union but no case. What happens?|||Một reducer kết thúc bằng default: { const conSot: never = action; return conSot; }. Bạn thêm | { type: 'lam-lai' } vào union hành động nhưng không thêm case. Chuyện gì xảy ra?",
           "options": [
-            "It compiles; dispatching lam-lai crashes at runtime|||Biên dịch được; dispatch lam-lai thì sập lúc chạy",
-            "npx tsc -b fails with TS2322: '{ type: \"lam-lai\"; }' is not assignable to type 'never'|||npx tsc -b báo TS2322: '{ type: \"lam-lai\"; }' is not assignable to type 'never'",
+            "TypeScript accepts the new case but dispatching lam-lai crashes at runtime|||TypeScript chấp nhận kiểu mới nhưng dispatch lam-lai gây lỗi lúc chạy",
+            "TypeScript reports TS2322 at the never assignment|||TypeScript báo TS2322 ở phép gán cho kiểu never",
             "Nothing — TypeScript cannot check switch statements|||Không gì cả — TypeScript không kiểm được switch",
             "Only a lint warning|||Chỉ một cảnh báo của lint"
           ],
@@ -4496,7 +4496,7 @@ ${slide('rx-05', 26, 'Bảng tra nhanh Chương 5')}
             "It works, just re-renders a bit more often|||Chạy được, chỉ render lại nhiều hơn một chút",
             "TypeScript rejects the selector|||TypeScript từ chối selector",
             "Error: Maximum update depth exceeded|||Lỗi: Maximum update depth exceeded",
-            "soLuong and xoaHet are undefined|||soLuong và xoaHet là undefined"
+            "The selector returns undefined for both properties|||Selector trả undefined cho cả hai thuộc tính"
           ],
           "correctIndex": 2,
           "explanation": "EN: The selector returns a new object on every call; Zustand 5 passes it to useSyncExternalStore, which sees a \"changed\" snapshot each time and loops until React stops it — the exact error measured in Lesson 5.3. \"Works, re-renders more\" was Zustand 4’s behaviour, which is why old tutorials show this pattern. Fix: useShallow, or two separate selectors.|||VI: Selector trả object mới mỗi lần gọi; Zustand 5 đưa nó cho useSyncExternalStore, thứ thấy ảnh chụp \"đã đổi\" mỗi lần và lặp cho tới khi React chặn — đúng lỗi đo ở Bài 5.3. \"Chạy được, render nhiều hơn\" là hành vi của Zustand 4, vì vậy bài hướng dẫn cũ còn dùng mẫu này. Cách chữa: useShallow, hoặc hai selector riêng.",
@@ -4505,10 +4505,10 @@ ${slide('rx-05', 26, 'Bảng tra nhanh Chương 5')}
         {
           "question": "In setup.ts after each test you write: localStorage.clear(); then useDatLichStore.setState(useDatLichStore.getInitialState(), true). The store uses persist with name 'phong-kham-dat-lich'. What is localStorage.getItem('phong-kham-dat-lich') at the start of the next test?|||Trong setup.ts sau mỗi test bạn viết: localStorage.clear(); rồi useDatLichStore.setState(useDatLichStore.getInitialState(), true). Store dùng persist với name 'phong-kham-dat-lich'. Đầu test sau, localStorage.getItem('phong-kham-dat-lich') là gì?",
           "options": [
-            "null|||null",
-            "The initial state as JSON, written back by persist|||State ban đầu dạng JSON, do persist ghi lại",
-            "The previous test’s data|||Dữ liệu của test trước",
-            "It throws, because storage was cleared|||Ném lỗi, vì bộ nhớ đã bị xoá"
+            "A null value because resetting the store removes its saved entry|||Giá trị null vì đặt lại store xoá mục đã lưu",
+            "The initial state as JSON|||State ban đầu ở dạng JSON",
+            "The last state saved during the previous test as JSON|||State cuối cùng của test trước ở dạng JSON",
+            "The string \"{}\" after clearing the storage|||Chuỗi \"{}\" sau khi xoá storage"
           ],
           "correctIndex": 1,
           "explanation": "EN: Resetting the store is itself a state change, and persist writes every change — so the key comes back as {\"state\":{\"yeuThich\":[],\"lichHen\":[]},\"version\":1}; the lesson’s test failed with exactly that. null is what you get with the right order: reset the store first, clear localStorage last.|||VI: Đặt lại store cũng là một lần đổi state, và persist ghi mọi lần đổi — nên khoá quay lại với {\"state\":{\"yeuThich\":[],\"lichHen\":[]},\"version\":1}; test trong bài đỏ đúng vì điều đó. null là thứ bạn nhận khi đúng thứ tự: đặt lại store trước, xoá localStorage sau cùng.",
@@ -4517,10 +4517,10 @@ ${slide('rx-05', 26, 'Bảng tra nhanh Chương 5')}
         {
           "question": "A component computes ck from new URLSearchParams(window.location.search) during render. Its button runs window.history.pushState(null, '', '/?ck=nhi') and nothing else. After the click, the address bar shows ?ck=nhi. What does the screen show?|||Một component tính ck từ new URLSearchParams(window.location.search) trong lúc render. Nút của nó chỉ chạy window.history.pushState(null, '', '/?ck=nhi'). Sau cú bấm, thanh địa chỉ ghi ?ck=nhi. Màn hình hiện gì?",
           "options": [
-            "\"Đang lọc: nhi\" — the URL changed|||\"Đang lọc: nhi\" — URL đã đổi",
-            "A popstate event re-renders it with nhi|||Sự kiện popstate render lại nó với nhi",
-            "An error: pushState needs a state object|||Lỗi: pushState cần một object state",
-            "\"Đang lọc: tat-ca\" — React did not re-render|||\"Đang lọc: tat-ca\" — React không render lại"
+            "“Đang lọc: nhi” after the URL change|||“Đang lọc: nhi” sau khi URL đổi",
+            "“Đang lọc: nhi” after a popstate event|||“Đang lọc: nhi” sau sự kiện popstate",
+            "“Đang lọc: ” after the new URL resets the filter|||“Đang lọc: ” sau khi URL mới đặt lại bộ lọc",
+            "“Đang lọc: tat-ca” because React has not rendered again|||“Đang lọc: tat-ca” vì React chưa render lại"
           ],
           "correctIndex": 3,
           "explanation": "EN: pushState changes the address bar but fires no event and touches no React state, so nothing re-renders — measured: \"URL = ?ck=nhi | man hinh: Đang lọc: tat-ca\". popstate only fires for Back/Forward, not for pushState. useBoLocUrl pairs every history write with setSearch for this reason.|||VI: pushState đổi thanh địa chỉ nhưng không bắn sự kiện nào và không đụng state nào của React, nên không gì render lại — đo được: \"URL = ?ck=nhi | man hinh: Đang lọc: tat-ca\". popstate chỉ bắn khi Back/Forward, không bắn khi pushState. Vì thế useBoLocUrl luôn đi kèm mỗi lần ghi lịch sử với setSearch.",

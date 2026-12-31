@@ -1996,9 +1996,9 @@ ${slide('dk-14', 28, 'Bảng tra nhanh Chương 14')}
           {
             question: 'On the team’s Linux server you ran "docker run --rm -v "$PWD":/w -w /w node:22-alpine npm run build". Now "rm -rf dist" says "Permission denied" and "ls -l" shows dist owned by root. You have no sudo. What is the right fix?|||Trên server Linux của nhóm, bạn chạy "docker run --rm -v "$PWD":/w -w /w node:22-alpine npm run build". Giờ "rm -rf dist" báo "Permission denied" và "ls -l" cho thấy dist thuộc root. Bạn không có sudo. Cách sửa đúng là gì?',
             options: [
-              'Run "chmod -R 777 dist" from your own shell; permissions are what block the delete, not the owner|||Chạy "chmod -R 777 dist" từ shell của bạn; thứ chặn việc xoá là quyền, không phải chủ sở hữu',
+              'Run chmod -R 777 dist as your user, then keep building as root because permissions persist across builds|||Chạy chmod -R 777 dist bằng tài khoản của bạn rồi tiếp tục build bằng root vì quyền được giữ qua các lần build',
               'Restart Docker so it re-maps file ownership of bind mounts back to the calling user|||Khởi động lại Docker để nó ánh xạ lại chủ sở hữu file của bind mount về user đã gọi lệnh',
-              'Let a root container give the files back with chown, and add -u "$(id -u):$(id -g)" next time|||Để một container root trả lại quyền bằng chown, và lần sau thêm -u "$(id -u):$(id -g)"',
+              'Use a container to chown the files back to your uid, then build with -u "$(id -u):$(id -g)"|||Dùng container chown file về uid của bạn, sau đó build với -u "$(id -u):$(id -g)"',
               'Delete the image node:22-alpine; the files belong to the image and go away with it|||Xoá ảnh node:22-alpine; các file thuộc về ảnh và sẽ biến mất cùng nó',
             ],
             correctIndex: 2, points: 1,
@@ -2007,8 +2007,8 @@ ${slide('dk-14', 28, 'Bảng tra nhanh Chương 14')}
           {
             question: 'A command copied from a README works in your terminal but fails in the GitHub Actions job with "cannot attach stdin to a TTY-enabled container because stdin is not a terminal". The command is "docker run --rm -it -v "$PWD":/w -w /w hadolint/hadolint hadolint Dockerfile". What do you change?|||Một lệnh chép từ README chạy ngon trong terminal của bạn nhưng hỏng trong job GitHub Actions với "cannot attach stdin to a TTY-enabled container because stdin is not a terminal". Lệnh là "docker run --rm -it -v "$PWD":/w -w /w hadolint/hadolint hadolint Dockerfile". Bạn sửa gì?',
             options: [
-              'Drop -t (here -it can go entirely): a CI job has no terminal to attach|||Bỏ -t (ở đây bỏ luôn cả -it): job CI không có terminal nào để gắn vào',
-              'Add --privileged so the container is allowed to create a terminal device on the runner|||Thêm --privileged để container được phép tạo thiết bị terminal trên runner',
+              'Remove -it so Docker does not try to attach stdin to a terminal that the CI job does not have|||Bỏ -it để Docker không tìm cách nối stdin với terminal mà job CI không có',
+              'Add --privileged to let Docker allocate an interactive terminal on the CI runner|||Thêm --privileged để Docker cấp terminal tương tác trên runner CI',
               'Replace -v "$PWD":/w with a COPY in a Dockerfile, because CI runners do not support bind mounts|||Thay -v "$PWD":/w bằng COPY trong Dockerfile, vì runner CI không hỗ trợ bind mount',
               'Pin hadolint to an older tag; recent versions require an interactive terminal to print results|||Ghim hadolint về tag cũ hơn; bản mới đòi terminal tương tác mới in được kết quả',
             ],
@@ -2016,7 +2016,7 @@ ${slide('dk-14', 28, 'Bảng tra nhanh Chương 14')}
             explanation: 'EN: -t asks Docker for a pseudo-terminal, and a script or CI step has none — exactly the message measured in Lesson 14.1. The tool reads a file from the mounted folder, so neither -i nor -t is needed. --privileged has nothing to do with TTYs and would remove the container boundary for no reason; bind mounts work fine on GitHub’s Linux runners.|||VI: -t xin Docker một terminal giả, mà script hay bước CI thì không có — đúng câu báo lỗi đo được ở Bài 14.1. Công cụ đọc file từ thư mục đã gắn, nên không cần cả -i lẫn -t. --privileged chẳng liên quan gì tới TTY và còn dỡ bỏ ranh giới container vô cớ; bind mount chạy bình thường trên runner Linux của GitHub.',
           },
           {
-            question: 'A teammate changed POSTGRES_PASSWORD in compose.yaml and ran "docker compose up -d". The new password is rejected, and "docker compose logs db" shows "Database directory appears to contain a database; Skipping initialization". The volume holds a week of test data. What should you do?|||Một bạn cùng nhóm đổi POSTGRES_PASSWORD trong compose.yaml rồi chạy "docker compose up -d". Mật khẩu mới bị từ chối, và "docker compose logs db" có dòng "Database directory appears to contain a database; Skipping initialization". Volume đang giữ một tuần dữ liệu test. Bạn nên làm gì?',
+            question: 'A teammate changed POSTGRES_PASSWORD in compose.yaml and ran docker compose up -d. The new password is rejected and the log says “Skipping initialization”. How do you apply the new password while keeping a week of test data?|||Bạn cùng nhóm đổi POSTGRES_PASSWORD trong compose.yaml rồi chạy docker compose up -d. Mật khẩu mới bị từ chối và log ghi “Skipping initialization”. Bạn áp dụng mật khẩu mới thế nào để giữ dữ liệu thử nghiệm của cả tuần?',
             options: [
               'Run "docker compose down -v" and "up -d" again; the new password will then be applied on start|||Chạy "docker compose down -v" rồi "up -d" lại; khi đó mật khẩu mới sẽ được áp lúc khởi động',
               'Add the new password to /docker-entrypoint-initdb.d as an ALTER USER script and restart|||Thêm mật khẩu mới vào /docker-entrypoint-initdb.d dưới dạng script ALTER USER rồi khởi động lại',
@@ -2029,8 +2029,8 @@ ${slide('dk-14', 28, 'Bảng tra nhanh Chương 14')}
           {
             question: 'You run "pg_dump -h 127.0.0.1 -p 5432 -U postgres app > app.sql" on your Mac against the postgres:16-alpine container and get "server version: 16.14; pg_dump version: 14.19 … aborting because of server version mismatch". What is the simplest correct way to get the dump?|||Bạn chạy "pg_dump -h 127.0.0.1 -p 5432 -U postgres app > app.sql" trên Mac vào container postgres:16-alpine và nhận "server version: 16.14; pg_dump version: 14.19 … aborting because of server version mismatch". Cách đúng và đơn giản nhất để lấy bản dump là gì?',
             options: [
-              'Add --no-version-check to pg_dump so it dumps the newer server anyway|||Thêm --no-version-check cho pg_dump để nó vẫn dump server mới hơn',
-              'Run the container’s own pg_dump: docker exec db pg_dump -U postgres -d app > app.sql|||Chạy pg_dump của chính container: docker exec db pg_dump -U postgres -d app > app.sql',
+              'Use the host client with pg_dump --no-version-check -U postgres -d app > app.sql|||Dùng client trên host với pg_dump --no-version-check -U postgres -d app > app.sql',
+              'Use the matching client with docker exec db pg_dump -U postgres -d app > app.sql|||Dùng client cùng phiên bản với docker exec db pg_dump -U postgres -d app > app.sql',
               'Downgrade the container to postgres:14 so that both sides have the same major version|||Hạ container xuống postgres:14 để hai bên cùng phiên bản chính',
               'Copy the files in /var/lib/postgresql/data out with docker cp while the server is running|||Chép các file trong /var/lib/postgresql/data ra bằng docker cp khi server vẫn đang chạy',
             ],
@@ -2040,10 +2040,10 @@ ${slide('dk-14', 28, 'Bảng tra nhanh Chương 14')}
           {
             question: 'To restore, you run "docker exec db psql -U postgres -d kiemtra < app.sql". It returns immediately with no output and no error, and the database stays empty. What is missing?|||Để khôi phục, bạn chạy "docker exec db psql -U postgres -d kiemtra < app.sql". Lệnh trả về ngay, không in gì, không báo lỗi, và CSDL vẫn rỗng. Thiếu gì?',
             options: [
-              '-t, so that psql gets a terminal and can read the SQL statements one line at a time|||-t, để psql có terminal và đọc được từng câu lệnh SQL một',
-              'A docker cp of app.sql into the container first, because < cannot cross the container boundary|||Một lệnh docker cp đưa app.sql vào container trước, vì < không đi xuyên được ranh giới container',
-              '-i, so that docker exec keeps stdin open and the file actually reaches psql|||-i, để docker exec giữ stdin mở và file thật sự tới được psql',
-              'The --clean flag on psql, which is required before psql accepts statements from a file|||Cờ --clean cho psql, bắt buộc phải có thì psql mới nhận câu lệnh từ file',
+              'The -t flag to allocate a terminal for reading SQL statements|||Cờ -t để cấp terminal đọc câu lệnh SQL',
+              'A docker cp step to place app.sql inside the container before using input redirection|||Bước docker cp để đưa app.sql vào container trước khi chuyển hướng đầu vào',
+              'The -i flag to keep standard input open so that psql receives the SQL file from the host|||Cờ -i để giữ đầu vào chuẩn mở cho psql nhận file SQL từ host',
+              'The --clean flag to let psql accept SQL statements from a file|||Cờ --clean để psql nhận câu lệnh SQL từ file',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: Without -i, docker exec does not connect your stdin, psql reads nothing, and exits 0 — the silent failure described in Lesson 14.2. -t is the opposite of what you want: a pseudo-terminal can mangle a dump. docker cp works too but is not what is missing; < works perfectly once stdin is attached. --clean is a pg_dump option, not a psql one.|||VI: Thiếu -i, docker exec không nối stdin của bạn vào, psql không đọc được gì và thoát 0 — đúng kiểu hỏng im lặng tả ở Bài 14.2. -t là thứ ngược lại với điều bạn cần: terminal giả có thể làm hỏng file dump. docker cp cũng làm được nhưng không phải thứ bị thiếu; dấu < chạy ngon khi stdin đã được nối. --clean là tuỳ chọn của pg_dump, không phải của psql.',
@@ -2051,8 +2051,8 @@ ${slide('dk-14', 28, 'Bảng tra nhanh Chương 14')}
           {
             question: 'An old tutorial’s compose file uses image: minio/minio. On a fresh machine in 09/2026, "docker compose up" fails with "pull access denied for minio/minio, repository does not exist". Nothing is wrong with your Docker login. What is the correct reading?|||File compose của một bài hướng dẫn cũ dùng image: minio/minio. Trên một máy mới vào 09/2026, "docker compose up" hỏng với "pull access denied for minio/minio, repository does not exist". Đăng nhập Docker của bạn không có vấn đề gì. Cách hiểu đúng là gì?',
             options: [
-              'Docker Hub rate-limits anonymous users; log in with any account and the pull will succeed|||Docker Hub giới hạn tốc độ người dùng ẩn danh; đăng nhập bằng tài khoản nào cũng được là kéo thành công',
-              'The publisher stopped distributing that image; pin a tag from where it still exists or switch to another S3-compatible service|||Nhà phát hành đã ngừng phân phối ảnh đó; ghim một tag ở nơi nó còn tồn tại, hoặc chuyển sang dịch vụ tương thích S3 khác',
+              'Docker Hub hit its anonymous pull limit, so signing in with another account will restore access|||Docker Hub đã chạm hạn mức pull ẩn danh nên đăng nhập tài khoản khác sẽ khôi phục quyền truy cập',
+              'The image is no longer available at that location, so use an available source or an alternative service|||Image không còn ở địa chỉ đó nên bạn dùng nguồn còn cung cấp hoặc chuyển sang dịch vụ khác',
               'Your Mac is arm64 and minio/minio only ever published amd64 images; add --platform linux/amd64|||Máy Mac của bạn là arm64 còn minio/minio chỉ phát hành ảnh amd64; thêm --platform linux/amd64',
               'The name needs the docker.io/library/ prefix for third-party images since Compose v5|||Từ Compose v5, ảnh của bên thứ ba phải có tiền tố docker.io/library/ trong tên',
             ],
@@ -2062,10 +2062,10 @@ ${slide('dk-14', 28, 'Bảng tra nhanh Chương 14')}
           {
             question: 'Caddy with "tls internal" logs "certificate installed properly in linux trusts" and "certificate obtained successfully", yet "curl https://vault.localhost:18140/" on your Mac fails with error 60 and the browser shows a warning. Why?|||Caddy với "tls internal" ghi log "certificate installed properly in linux trusts" và "certificate obtained successfully", thế mà "curl https://vault.localhost:18140/" trên Mac vẫn lỗi 60 và trình duyệt hiện cảnh báo. Vì sao?',
             options: [
-              'The root was installed in the trust store inside the container; your Mac must trust Caddy’s root.crt|||Chứng chỉ gốc được cài vào kho tin cậy BÊN TRONG container; máy Mac của bạn phải tin root.crt của Caddy',
-              'Caddy has not finished renewing the certificate; leaf certificates are only valid after 12 hours|||Caddy chưa gia hạn xong chứng chỉ; chứng chỉ lá chỉ có hiệu lực sau 12 giờ',
+              'Caddy installed the root certificate inside the container, but the Mac has its own trust store|||Caddy cài chứng chỉ gốc trong container nhưng Mac có kho chứng chỉ tin cậy riêng',
+              'The leaf certificate becomes valid after twelve hours|||Chứng chỉ máy chủ có hiệu lực sau mười hai giờ',
               'The port 18140 is not 443, and browsers only accept HTTPS certificates on the default port|||Cổng 18140 không phải 443, mà trình duyệt chỉ chấp nhận chứng chỉ HTTPS ở cổng mặc định',
-              'vault.localhost does not resolve on macOS, so curl reaches a different server with another certificate|||vault.localhost không phân giải được trên macOS, nên curl tới một server khác có chứng chỉ khác',
+              'The browser resolved vault.localhost to a different server|||Trình duyệt phân giải vault.localhost sang server khác',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: With tls internal, Caddy signs with its own private CA. The "linux trusts" it installed into belong to the Alpine system in the container; Caddy’s docs warn that local trust installation is not guaranteed in containers. curl --cacert root.crt returned HTTP/2 200. The leaf lives 12 hours but is valid immediately; certificates work on any port; and the request did reach Caddy (via: 1.1 Caddy).|||VI: Với tls internal, Caddy ký bằng CA riêng của nó. Cái "linux trusts" nó cài vào thuộc về hệ Alpine trong container; tài liệu Caddy cảnh báo việc cài vào kho tin cậy cục bộ không được bảo đảm khi chạy trong container. curl --cacert root.crt trả HTTP/2 200. Chứng chỉ lá sống 12 giờ nhưng có hiệu lực ngay; chứng chỉ dùng được ở mọi cổng; và request đã tới đúng Caddy (via: 1.1 Caddy).',
@@ -2073,10 +2073,10 @@ ${slide('dk-14', 28, 'Bảng tra nhanh Chương 14')}
           {
             question: 'Compose mounts "./Caddyfile:/etc/caddy/Caddyfile:ro". You save a change with an editor that writes a new file and renames it over the old one, then run "caddy reload" in the container. On Docker Desktop it says "open /etc/caddy/Caddyfile: no such file or directory". What is the durable fix?|||Compose gắn "./Caddyfile:/etc/caddy/Caddyfile:ro". Bạn lưu thay đổi bằng một editor ghi file mới rồi đổi tên đè lên file cũ, rồi chạy "caddy reload" trong container. Trên Docker Desktop nó báo "open /etc/caddy/Caddyfile: no such file or directory". Cách sửa bền vững là gì?',
             options: [
-              'Mount the file with :rw instead of :ro so the container can follow changes made on the host|||Gắn file bằng :rw thay vì :ro để container theo kịp thay đổi trên máy chủ',
-              'Always run "docker compose restart caddy" instead of "caddy reload" after every edit|||Luôn chạy "docker compose restart caddy" thay cho "caddy reload" sau mỗi lần sửa',
-              'Switch from Caddy to nginx, whose reload re-opens configuration files by path|||Chuyển từ Caddy sang nginx, vì reload của nginx mở lại file cấu hình theo đường dẫn',
-              'Mount the folder (./caddy:/etc/caddy:ro); a single-file mount is bound to the old inode|||Gắn cả thư mục (./caddy:/etc/caddy:ro); mount file đơn bị buộc vào inode cũ',
+              'Mount the file with :rw so the container can follow changes made by the editor on the host|||Gắn file với :rw để container theo dõi thay đổi do trình soạn thảo trên host thực hiện',
+              'Restart Caddy to make it reread the mounted file|||Khởi động lại Caddy để nó đọc lại file được gắn',
+              'Switch to nginx so reload reads the file by path|||Đổi sang nginx để reload đọc file theo đường dẫn',
+              'Mount the directory so Caddy can reopen the new file after the rename|||Gắn cả thư mục để Caddy mở lại file mới sau khi đổi tên',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: A single-file bind mount follows the file’s inode from container start; rename-over gives the path a new inode, so the container sees the file vanish (Docker Desktop) or keeps the old content (Linux). Mounting the directory fixes it for good — measured: after mv inside caddy/, reload worked and /ping answered "pong v2". A restart re-binds the mount but you would have to remember it every time; :rw changes nothing about inodes; nginx has the same problem (Chapter 7).|||VI: Bind mount file đơn bám theo inode của file từ lúc container khởi động; ghi-rồi-đổi-tên cho đường dẫn một inode mới, nên container thấy file biến mất (Docker Desktop) hoặc cứ giữ nội dung cũ (Linux). Gắn thư mục sửa dứt điểm — đo được: sau khi mv bên trong caddy/, reload chạy và /ping trả "pong v2". Restart thì gắn lại mount, nhưng bạn phải nhớ làm vậy mọi lần; :rw chẳng đổi gì về inode; nginx dính y chang (Chương 7).',
@@ -2084,10 +2084,10 @@ ${slide('dk-14', 28, 'Bảng tra nhanh Chương 14')}
           {
             question: 'On the team VPS, "ufw status" shows "5432 DENY Anywhere", but a port scan from home shows PostgreSQL open, and the database container was started with "-p 5432:5432". Why, and what fixes it?|||Trên VPS của nhóm, "ufw status" hiện "5432 DENY Anywhere", nhưng quét cổng từ nhà lại thấy PostgreSQL đang mở, và container CSDL được chạy với "-p 5432:5432". Vì sao, và sửa bằng gì?',
             options: [
-              'ufw needs "ufw reload" after every new container; reload it and the rule will apply|||ufw cần "ufw reload" sau mỗi container mới; reload là luật có hiệu lực',
-              'The deny rule is for TCP only and Postgres listens on UDP; add a UDP deny rule as well|||Luật deny chỉ áp cho TCP còn Postgres nghe trên UDP; thêm một luật deny cho UDP nữa',
-              'Docker’s own firewall rules divert published ports before ufw sees them; do not publish it, or bind to 127.0.0.1|||Luật tường lửa riêng của Docker rẽ cổng đã công bố đi trước khi ufw kịp thấy; đừng công bố nó, hoặc gắn vào 127.0.0.1',
-              'The scan hit Docker’s userland proxy, which only answers the handshake and never forwards traffic|||Lần quét trúng userland proxy của Docker, thứ chỉ trả lời bắt tay chứ không chuyển tiếp dữ liệu',
+              'Docker adds rules when a container starts, so run ufw reload to put the existing deny rule first|||Docker thêm luật khi container chạy nên bạn dùng ufw reload để đưa luật chặn lên trước',
+              'Postgres listens on UDP, so deny UDP on the same port|||Postgres nghe UDP nên bạn chặn UDP trên cùng cổng',
+              'Docker forwards published traffic before ufw\'s input rules, so bind the port to 127.0.0.1|||Docker chuyển lưu lượng trước luật đầu vào của ufw nên bạn gắn cổng với 127.0.0.1',
+              'The proxy answers the scan without forwarding traffic|||Proxy trả lời lượt quét mà không chuyển tiếp lưu lượng',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: Docker’s documentation says traffic to published container ports "gets diverted before it goes through the ufw firewall settings". The fix is not to publish database ports at all (the app reaches the DB by name on the Compose network), or to bind them to 127.0.0.1 and use an SSH tunnel. Reloading ufw changes nothing, Postgres uses TCP, and the port is genuinely forwarded — attackers can log in if they guess the password.|||VI: Tài liệu Docker ghi lưu lượng tới cổng container đã công bố "gets diverted before it goes through the ufw firewall settings" (bị rẽ đi trước khi đi qua luật của ufw). Cách sửa là đừng công bố cổng CSDL (app gọi CSDL bằng tên trên mạng Compose), hoặc gắn nó vào 127.0.0.1 và vào qua đường hầm SSH. Reload ufw chẳng đổi gì, Postgres dùng TCP, và cổng đó được chuyển tiếp thật — kẻ tấn công đăng nhập được nếu đoán ra mật khẩu.',
@@ -2095,8 +2095,8 @@ ${slide('dk-14', 28, 'Bảng tra nhanh Chương 14')}
           {
             question: 'A Linux machine has an RTX 3060, and nvidia-smi works on the host. "docker run --rm --gpus all alpine:3 true" prints "failed to discover GPU vendor from CDI: no known GPU vendor found" and exits 125. What does it mean?|||Một máy Linux có RTX 3060, và nvidia-smi chạy được trên máy chủ. "docker run --rm --gpus all alpine:3 true" in ra "failed to discover GPU vendor from CDI: no known GPU vendor found" và thoát 125. Nghĩa là gì?',
             options: [
-              'The alpine image has no CUDA libraries; use an nvidia/cuda base image and the GPU will be found|||Ảnh alpine không có thư viện CUDA; dùng ảnh nền nvidia/cuda là GPU sẽ được tìm thấy',
-              'The NVIDIA Container Toolkit is missing on the host; installing it needs sudo and a Docker restart|||Máy chủ thiếu NVIDIA Container Toolkit; cài nó cần sudo và phải khởi động lại Docker',
+              'Docker cannot discover CUDA in the Alpine image, so switch to an image containing the CUDA toolkit|||Docker không tìm thấy CUDA trong image Alpine nên bạn đổi sang image có bộ công cụ CUDA',
+              'Docker cannot discover an NVIDIA GPU provider on the host, so check the Container Toolkit setup|||Docker không tìm thấy bộ cung cấp GPU NVIDIA trên host nên bạn kiểm tra cấu hình Container Toolkit',
               'Another process is using the GPU, and Docker refuses to share a GPU that is already busy|||Một tiến trình khác đang dùng GPU, và Docker từ chối chia sẻ GPU đang bận',
               'The NVIDIA driver on the host is too old for Docker 29; nvidia-smi working proves nothing|||Driver NVIDIA trên máy chủ quá cũ so với Docker 29; nvidia-smi chạy được không chứng minh gì',
             ],

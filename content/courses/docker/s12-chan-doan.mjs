@@ -2487,10 +2487,10 @@ ${slide('dk-12', 31, 'Bảng tra nhanh Chương 12')}
           {
             question: 'A teammate runs `docker run --name api myapp nodee server.js`. `docker ps -a` shows `api Created`, and `docker logs api` prints nothing at all. What is the right conclusion?|||Một bạn cùng nhóm chạy `docker run --name api myapp nodee server.js`. `docker ps -a` hiện `api Created`, và `docker logs api` không in ra gì cả. Kết luận đúng là gì?',
             options: [
-              'The process was never started (exit 127, command not found in the image); the message is on the stderr of that docker run or in .State.Error|||Tiến trình chưa từng được khởi động (mã 127, ảnh không có lệnh đó); thông báo nằm ở stderr của lệnh docker run đó hoặc trong .State.Error',
+              'The command failed to start, so inspect stderr or .State.Error for the missing executable|||Lệnh không khởi động được nên bạn xem stderr hoặc .State.Error để tìm file thực thi bị thiếu',
               'The app crashed before it could flush its log buffer; rerun it with a larger log buffer to see the stack trace|||Ứng dụng sập trước khi kịp đẩy bộ đệm log ra; chạy lại với bộ đệm log lớn hơn để thấy stack trace',
-              'The logging driver is broken on this host; switch the container to the local driver and start it again|||Driver ghi log trên máy này bị hỏng; đổi container sang driver local rồi khởi động lại',
-              'The container is still starting up; wait for the healthcheck to finish before reading the logs again|||Container vẫn đang khởi động; chờ healthcheck chạy xong rồi đọc log lại',
+              'The log driver failed, so switch to the local driver|||Driver log lỗi nên bạn chuyển sang driver local',
+              'The container is waiting for its first healthcheck|||Container đang chờ healthcheck đầu tiên',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: Created means runc refused to start PID 1, so not a single line of the app ran and the log is empty by design. The error ("exec: nodee: executable file not found in $PATH", exit 127) was printed by the CLI and is kept in docker inspect -f {{.State.Error}}. The "crashed before flushing" option is tempting, but a crashed app leaves the container Exited, not Created.|||VI: Created nghĩa là runc từ chối khởi động PID 1, nên không một dòng nào của ứng dụng chạy và log rỗng là đúng thiết kế. Lỗi ("exec: nodee: executable file not found in $PATH", mã 127) do CLI in ra và được giữ trong docker inspect -f {{.State.Error}}. Phương án "sập trước khi đẩy log" nghe hợp lý, nhưng ứng dụng sập thì container ở Exited, không phải Created.',
@@ -2498,8 +2498,8 @@ ${slide('dk-12', 31, 'Bảng tra nhanh Chương 12')}
           {
             question: 'Two containers both show `Exited (137)`. For the first, `docker inspect -f "{{.State.OOMKilled}}"` prints `true`; for the second, `false`. What does the second one mean?|||Hai container cùng hiện `Exited (137)`. Với cái thứ nhất, `docker inspect -f "{{.State.OOMKilled}}"` in `true`; với cái thứ hai, `false`. Cái thứ hai nghĩa là gì?',
             options: [
-              'It also ran out of memory, but the host-wide OOM killer does not set the flag, so raise --memory anyway|||Nó cũng hết bộ nhớ, chỉ là kẻ giết OOM toàn máy không bật cờ đó, nên cứ tăng --memory lên',
-              'Something sent SIGKILL on purpose — docker kill, a stop that ran past its grace period, another deploy; check docker events|||Có thứ gì đó cố tình gửi SIGKILL — docker kill, một lần stop quá thời gian ân hạn, một lượt deploy khác; xem docker events',
+              'The host ran out of memory but Docker only sets the flag for container limits, so increase --memory|||Host hết bộ nhớ nhưng Docker chỉ đặt cờ khi vượt giới hạn container nên bạn tăng --memory',
+              'Docker did not record an OOM kill, so check events for a forced stop or another SIGKILL source|||Docker không ghi nhận OOM nên bạn xem events để tìm lệnh dừng cưỡng bức hoặc nguồn SIGKILL khác',
               'The process exited by itself with code 137 because its healthcheck failed three times in a row|||Tiến trình tự thoát với mã 137 vì healthcheck của nó hỏng ba lần liên tiếp',
               'The image was built for another architecture, which the kernel reports as signal 9 at start-up|||Ảnh được dựng cho kiến trúc khác, và nhân báo điều đó thành tín hiệu 9 lúc khởi động',
             ],
@@ -2509,10 +2509,10 @@ ${slide('dk-12', 31, 'Bảng tra nhanh Chương 12')}
           {
             question: 'The API shows `Restarting (1)` and `RestartCount` is 19. `docker logs --tail 1` shows `Error: ENOTFOUND getaddrinfo ENOTFOUND cache`. What is the best first move?|||API hiện `Restarting (1)` và `RestartCount` là 19. `docker logs --tail 1` hiện `Error: ENOTFOUND getaddrinfo ENOTFOUND cache`. Nước đi đầu tiên tốt nhất là gì?',
             options: [
-              'Change the policy to restart: always so the container recovers faster from each crash|||Đổi chính sách thành restart: always để container hồi phục nhanh hơn sau mỗi lần sập',
-              'Raise the API memory limit, since 19 restarts in a row usually means a slow memory leak|||Tăng trần bộ nhớ của API, vì 19 lần restart liên tiếp thường là dấu hiệu rò bộ nhớ chậm',
-              'Treat it as a DNS answer — no service named cache on that network — and check whether cache is running and on the same network|||Coi đó là câu trả lời của DNS — không có service nào tên cache trên mạng đó — và kiểm xem cache có đang chạy và cùng mạng không',
-              'Rebuild the API image with --no-cache, because a stale layer must be missing the cache client|||Dựng lại ảnh API với --no-cache, vì chắc một tầng cũ đang thiếu thư viện kết nối cache',
+              'Use restart: always to shorten the recovery time|||Dùng restart: always để rút ngắn thời gian phục hồi',
+              'Raise the API\'s memory limit because repeated restarts usually indicate a leak in the cache client|||Tăng giới hạn bộ nhớ của API vì restart nhiều lần thường báo hiệu rò rỉ bộ nhớ ở cache client',
+              'Check whether cache is running and shares a network with the API because its name failed to resolve|||Kiểm tra cache có chạy và chung mạng với API không vì tên này không phân giải được',
+              'Rebuild without cache to restore the missing client|||Build lại không dùng cache để phục hồi client bị thiếu',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: Exit 1 with oom=false means the app chose to exit, and ENOTFOUND is the resolver saying the name does not exist — layer 3 reporting a layer 4 problem. In the course demo the loop healed by itself as soon as the cache service was started. restart: always only keeps the loop flapping; the memory option ignores oom=false.|||VI: Mã 1 kèm oom=false nghĩa là ứng dụng tự chọn thoát, còn ENOTFOUND là bộ phân giải tên nói cái tên đó không tồn tại — tầng 3 đang báo lỗi của tầng 4. Trong bài demo của khoá học, vòng lặp tự lành ngay khi service cache được bật. restart: always chỉ làm vòng lặp vỗ cánh mãi; phương án bộ nhớ thì bỏ qua chuyện oom=false.',
@@ -2520,19 +2520,19 @@ ${slide('dk-12', 31, 'Bảng tra nhanh Chương 12')}
           {
             question: 'You build an image on your Mac M1 without `--platform`, load it on an x86 VPS and run it: `exec /usr/local/bin/docker-entrypoint.sh: exec format error`, exit 255. The same image runs fine on your Mac. Why, and what fixes it?|||Bạn dựng ảnh trên Mac M1 không có `--platform`, nạp nó lên một VPS x86 rồi chạy: `exec /usr/local/bin/docker-entrypoint.sh: exec format error`, mã 255. Cũng ảnh đó chạy tốt trên Mac. Vì sao, và cái gì sửa được?',
             options: [
-              'The entrypoint script has Windows line endings; convert it with dos2unix and rebuild on the Mac|||Script entrypoint có ký tự xuống dòng kiểu Windows; chuyển bằng dos2unix rồi dựng lại trên Mac',
+              'The script uses Windows line endings, so convert it to LF and rebuild for the same platform|||Script dùng xuống dòng kiểu Windows nên bạn đổi sang LF rồi build lại cho cùng nền tảng',
               'The VPS kernel is too old for Node 22; upgrade the kernel or switch to an older Node base image|||Nhân của VPS quá cũ cho Node 22; nâng nhân hoặc đổi sang ảnh nền Node cũ hơn',
               'The entrypoint file lost its executable bit during docker save; add COPY --chmod=755 and rebuild|||File entrypoint mất bit thực thi trong lúc docker save; thêm COPY --chmod=755 rồi dựng lại',
-              'The image is linux/arm64 and the VPS has no arm64 emulation (the Mac emulates amd64, not the reverse); build with --platform linux/amd64 or multi-arch|||Ảnh là linux/arm64 và VPS không có giả lập arm64 (Mac giả lập được amd64, chiều ngược lại thì không); dựng với --platform linux/amd64 hoặc đa kiến trúc',
+              'The ARM image cannot run natively on x86, so build a linux/amd64 image for the VPS with --platform|||Image ARM không chạy trực tiếp trên x86 nên bạn dùng --platform để build image linux/amd64 cho VPS',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: "exec format error" is the kernel refusing a binary for another CPU; Docker even warned that linux/arm64 did not match linux/amd64. The CRLF option is the most tempting, but a CRLF shebang produces "no such file or directory", not "exec format error" — the course reproduced both, and both exit 255. A missing +x gives "permission denied".|||VI: "exec format error" là nhân từ chối một binary dành cho CPU khác; Docker còn cảnh báo linux/arm64 không khớp linux/amd64. Phương án CRLF hấp dẫn nhất, nhưng shebang CRLF báo "no such file or directory", không phải "exec format error" — khoá học đã tái hiện cả hai, và cả hai đều thoát 255. Thiếu +x thì báo "permission denied".',
           },
           {
-            question: 'A container fails with `exec /entrypoint.sh: no such file or directory`, yet `ls -l /entrypoint.sh` inside the image shows `-rwxr-xr-x`. Which single command most directly confirms the cause?|||Một container hỏng với `exec /entrypoint.sh: no such file or directory`, vậy mà `ls -l /entrypoint.sh` trong ảnh hiện `-rwxr-xr-x`. Lệnh nào xác nhận nguyên nhân trực tiếp nhất?',
+            question: 'A container fails with exec /entrypoint.sh: no such file or directory, yet ls -l /entrypoint.sh inside the image shows -rwxr-xr-x. Which command checks whether a CRLF shebang caused this?|||Container báo exec /entrypoint.sh: no such file or directory nhưng ls -l /entrypoint.sh trong image cho thấy -rwxr-xr-x. Lệnh nào kiểm tra lỗi có phải do dòng shebang dùng CRLF?',
             options: [
-              'docker image inspect -f "{{.Config.Entrypoint}}" to check the entrypoint path is spelled correctly|||docker image inspect -f "{{.Config.Entrypoint}}" để kiểm đường dẫn entrypoint có gõ đúng không',
-              "head -1 /entrypoint.sh | od -c — to see whether the shebang ends in \\r (a CRLF file looks for an interpreter named sh\\r)|||head -1 /entrypoint.sh | od -c — để xem dòng shebang có kết thúc bằng \\r không (file CRLF đi tìm trình thông dịch tên sh\\r)",
+              'docker image inspect -f "{{.Config.Entrypoint}}" to check the configured executable path|||docker image inspect -f "{{.Config.Entrypoint}}" để kiểm tra đường dẫn file thực thi đã cấu hình',
+              "head -1 /entrypoint.sh | od -c to check the interpreter path for a trailing carriage return|||head -1 /entrypoint.sh | od -c để kiểm tra cuối đường dẫn trình thông dịch có ký tự CR không",
               'docker logs with --details to see whether the file was deleted by a later layer of the build|||docker logs với --details để xem file có bị một tầng build sau xoá mất không',
               'docker diff on the container to see whether the entrypoint was modified after the container started|||docker diff trên container để xem entrypoint có bị sửa sau khi container khởi động không',
             ],
@@ -2543,8 +2543,8 @@ ${slide('dk-12', 31, 'Bảng tra nhanh Chương 12')}
             question: '`docker run -d --name web2 -p 127.0.0.1:18120:80 nginx` fails with `port is already allocated`. You free the port and press ↑ Enter. Now it fails with `Conflict. The container name "/web2" is already in use`. What happened?|||`docker run -d --name web2 -p 127.0.0.1:18120:80 nginx` hỏng với `port is already allocated`. Bạn giải phóng cổng rồi bấm ↑ Enter. Giờ nó hỏng với `Conflict. The container name "/web2" is already in use`. Chuyện gì đã xảy ra?',
             options: [
               'A stopped container still holds port 18120 through its docker-proxy until it is removed|||Một container đã dừng vẫn giữ cổng 18120 qua docker-proxy của nó cho tới khi bị xoá',
-              'The first run created web2 before networking failed, leaving it in Created; remove it (docker rm web2) and run again|||Lần run đầu đã tạo web2 trước khi phần mạng hỏng, để nó lại ở trạng thái Created; xoá nó (docker rm web2) rồi chạy lại',
-              'Docker reserves a name for ten minutes after a failed run, to stop scripts from retrying in a loop|||Docker giữ chỗ một cái tên trong mười phút sau một lần run hỏng, để chặn script thử lại liên tục',
+              'The first run created web2 before port allocation failed, so remove that container before retrying|||Lần chạy đầu tạo web2 trước khi cấp cổng thất bại nên bạn gỡ container đó trước khi thử lại',
+              'Docker reserved the name after the failed run, so wait ten minutes for the reservation to expire|||Docker giữ tên sau lần chạy lỗi nên bạn chờ mười phút để hết hạn giữ tên',
               'Another teammate started a container with the same name on the same Docker host in the meantime|||Một bạn khác đã chạy một container trùng tên trên cùng máy Docker trong lúc đó',
             ],
             correctIndex: 1, points: 1,
@@ -2553,8 +2553,8 @@ ${slide('dk-12', 31, 'Bảng tra nhanh Chương 12')}
           {
             question: 'The web service is `Up (unhealthy)` and the proxy that `depends_on` it with `service_healthy` is stuck in `Created`. `.State.Health.Log` shows `127: /bin/sh: curl: not found`, while `docker exec web wget -qO- localhost:3000` prints `ok`. What should you change?|||Service web ở `Up (unhealthy)` và proxy `depends_on` nó với `service_healthy` kẹt ở `Created`. `.State.Health.Log` hiện `127: /bin/sh: curl: not found`, trong khi `docker exec web wget -qO- localhost:3000` in `ok`. Bạn nên đổi gì?',
             options: [
-              'The healthcheck: use a command the image really has (node -e … in a Node image), and test it with docker exec first|||Healthcheck: dùng lệnh mà ảnh thật sự có (node -e … trong ảnh Node), và thử nó bằng docker exec trước',
-              'The app: it is not listening on 3000 yet, so add a longer start_period and more retries|||Ứng dụng: nó chưa nghe ở cổng 3000, nên thêm start_period dài hơn và nhiều retries hơn',
+              'Replace curl in the healthcheck with an available tool such as wget and test it with docker exec|||Thay curl trong healthcheck bằng công cụ có sẵn như wget rồi thử bằng docker exec',
+              'Increase start_period and retries so the app has more time to start listening on port 3000|||Tăng start_period và retries để ứng dụng có thêm thời gian bắt đầu nghe trên cổng 3000',
               'The proxy: replace condition service_healthy with a sleep 30 in its entrypoint|||Proxy: thay condition service_healthy bằng một lệnh sleep 30 trong entrypoint của nó',
               'The network: put web and proxy on a user-defined network so the check can resolve localhost|||Mạng: đặt web và proxy lên một mạng tự tạo để phép kiểm phân giải được localhost',
             ],
@@ -2564,9 +2564,9 @@ ${slide('dk-12', 31, 'Bảng tra nhanh Chương 12')}
           {
             question: '`COPY config.json /etc/app/` fails with `"/config.json": not found`, but `ls -l config.json` in the same directory shows the file. Which explanation fits, and how do you confirm it?|||`COPY config.json /etc/app/` hỏng với `"/config.json": not found`, nhưng `ls -l config.json` trong cùng thư mục vẫn thấy file. Giải thích nào khớp, và xác nhận bằng cách nào?',
             options: [
-              'COPY paths are relative to the Dockerfile, so move the Dockerfile next to config.json|||Đường dẫn trong COPY tính từ Dockerfile, nên hãy dời Dockerfile về cạnh config.json',
+              'Check the Dockerfile location and move it next to config.json because COPY uses its directory|||Kiểm tra vị trí Dockerfile rồi chuyển nó cạnh config.json vì COPY dùng thư mục đó',
               'The file is too small for BuildKit to checksum; add a comment line to it and build again|||File quá nhỏ để BuildKit tính mã băm; thêm một dòng chú thích vào rồi build lại',
-              '.dockerignore excludes it from the build context; docker build --check reports CopyIgnoredFile|||.dockerignore loại nó khỏi ngữ cảnh dựng; docker build --check báo CopyIgnoredFile',
+              'Check .dockerignore for an exclusion and use docker build --check to look for CopyIgnoredFile|||Kiểm tra .dockerignore có loại file không rồi dùng docker build --check để tìm CopyIgnoredFile',
               'The build cache still holds an older context; run docker builder prune -a and rebuild|||Cache build vẫn giữ một ngữ cảnh cũ; chạy docker builder prune -a rồi build lại',
             ],
             correctIndex: 2, points: 1,
@@ -2575,8 +2575,8 @@ ${slide('dk-12', 31, 'Bảng tra nhanh Chương 12')}
           {
             question: '`node build.js` passes on your Mac, and so does `docker run --rm -v "$PWD":/app -w /app node:22-alpine node build.js`. The CI build fails with `Cannot find module "./Auth.routes"`; the file is `auth.routes.js`. Why did the container on your Mac pass?|||`node build.js` qua trên Mac, và `docker run --rm -v "$PWD":/app -w /app node:22-alpine node build.js` cũng qua. Build trên CI hỏng với `Cannot find module "./Auth.routes"`; file tên là `auth.routes.js`. Vì sao container trên Mac lại qua?',
             options: [
-              'A bind mount on Docker Desktop is still the Mac filesystem underneath (APFS, case-insensitive); only docker build copies into a case-sensitive Linux filesystem|||Bind mount trên Docker Desktop bên dưới vẫn là hệ thống file của Mac (APFS, không phân biệt hoa-thường); chỉ docker build mới chép vào hệ thống file Linux có phân biệt',
-              'Node 22 on Alpine resolves module names case-insensitively, while CI uses an older Node|||Node 22 trên Alpine phân giải tên module không phân biệt hoa-thường, còn CI dùng Node cũ hơn',
+              'The bind mount uses the Mac\'s case-insensitive filesystem, so both spellings resolve to the same file|||Bind mount dùng hệ file Mac không phân biệt hoa thường nên hai cách viết cùng trỏ tới một file',
+              'The Node version in the container ignores case in import paths, while the CI version requires an exact match|||Phiên bản Node trong container bỏ qua hoa thường ở đường dẫn import còn phiên bản CI yêu cầu khớp chính xác',
               'CI runs on amd64 and module resolution differs between CPU architectures|||CI chạy trên amd64 và cách phân giải module khác nhau giữa các kiến trúc CPU',
               'The Mac container had a warm build cache that still contained the old file name|||Container trên Mac có cache build còn ấm, vẫn chứa tên file cũ',
             ],
@@ -2587,9 +2587,9 @@ ${slide('dk-12', 31, 'Bảng tra nhanh Chương 12')}
             question: 'A multi-stage Dockerfile copies a binary from a `debian:bookworm-slim` stage into `alpine:3.20`. Build: green. Push: green. Run: `exec /usr/local/bin/report: no such file or directory`, exit 255. Which pipeline step would have turned this into a failed build?|||Một Dockerfile nhiều stage chép một binary từ stage `debian:bookworm-slim` sang `alpine:3.20`. Build: xanh. Push: xanh. Run: `exec /usr/local/bin/report: no such file or directory`, mã 255. Bước nào trong đường ống lẽ ra đã biến nó thành một lượt build thất bại?',
             options: [
               'Adding --no-cache --pull to the build, so every layer is rebuilt from fresh base images|||Thêm --no-cache --pull vào build, để mọi tầng được dựng lại từ ảnh nền mới',
-              'Running docker build --check before the build, so the Dockerfile linter flags the COPY --from|||Chạy docker build --check trước khi build, để bộ lint Dockerfile bắt lỗi dòng COPY --from',
+              'Run docker build --check so the linter detects the missing runtime libraries in the final stage|||Chạy docker build --check để linter phát hiện thư viện runtime còn thiếu trong stage cuối',
               'Adding COPY --chmod=755 so the copied binary keeps its executable permission|||Thêm COPY --chmod=755 để binary được chép giữ quyền thực thi',
-              'A smoke run before the push — docker run --rm <image> report --version || exit 1 — because the binary needs the glibc loader that Alpine lacks|||Một lần chạy thử trước khi push — docker run --rm <ảnh> report --version || exit 1 — vì binary cần loader glibc mà Alpine không có',
+              'Run the binary in the built image before pushing so the missing dynamic loader causes a failure|||Chạy file thực thi trong image vừa build trước khi push để lỗi thiếu trình nạp động làm bước kiểm tra thất bại',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: A build proves only that instructions ran. The Debian binary asks for /lib/ld-linux-aarch64.so.1 while Alpine has /lib/ld-musl-aarch64.so.1, so the kernel reports the missing loader as "no such file". A fresh build reproduces the same bug, the linter has no rule for it, and the file was already -rwxr-xr-x. Only running the image catches it — the lesson of the 502 incident.|||VI: Build chỉ chứng minh các chỉ thị đã chạy. Binary của Debian đòi /lib/ld-linux-aarch64.so.1 trong khi Alpine chỉ có /lib/ld-musl-aarch64.so.1, nên nhân báo thiếu loader thành "no such file". Build mới tinh tái hiện đúng con bọ đó, bộ lint không có luật nào cho nó, còn file vốn đã -rwxr-xr-x. Chỉ CHẠY ảnh mới bắt được — bài học của sự cố 502.',

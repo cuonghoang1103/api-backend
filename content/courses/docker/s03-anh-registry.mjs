@@ -2888,8 +2888,8 @@ ${slide('dk-03', 30, 'Bảng tra nhanh Chương 3')}
           {
             question: 'Your team runs a registry on a lab machine whose hostname is myregistry (port 5000). You tag your API as myregistry/api:1.0 and push. The push fails with "push access denied … insufficient_scope". What is going on?|||Nhóm bạn chạy một registry trên máy phòng lab có hostname là myregistry (cổng 5000). Bạn gắn tag API thành myregistry/api:1.0 rồi push. Lượt push hỏng với "push access denied … insufficient_scope". Chuyện gì đang xảy ra?',
             options: [
-              'The lab registry needs docker login first; log in to myregistry and push again|||Registry phòng lab cần docker login trước; đăng nhập vào myregistry rồi push lại',
-              'Without a dot, a colon or "localhost", myregistry is read as a Docker Hub account — the push went to docker.io; tag it myregistry:5000/api:1.0|||Không có dấu chấm, dấu hai chấm hay "localhost" thì myregistry bị hiểu là tài khoản Docker Hub — lượt push đã đi tới docker.io; hãy gắn tag myregistry:5000/api:1.0',
+              'Docker reached the lab registry but needs a login for myregistry before it can push|||Docker đã tới registry của phòng lab nhưng cần đăng nhập myregistry trước khi push',
+              'Docker treated myregistry as a Docker Hub namespace because the tag omitted :5000|||Docker hiểu myregistry là namespace trên Docker Hub vì tag thiếu :5000',
               'Registries only accept names with at least three path components, such as myregistry/team/api|||Registry chỉ nhận tên có ít nhất ba thành phần đường dẫn, kiểu myregistry/team/api',
               'The image has no digest yet; run docker image inspect to generate one before pushing|||Ảnh chưa có digest; chạy docker image inspect để sinh ra một cái trước khi push',
             ],
@@ -2901,8 +2901,8 @@ ${slide('dk-03', 30, 'Bảng tra nhanh Chương 3')}
             options: [
               'Delete the volume so Postgres 18 can initialise a fresh database|||Xoá volume đi để Postgres 18 khởi tạo một CSDL mới tinh',
               'Run docker compose pull again; the image was only partially downloaded|||Chạy lại docker compose pull; ảnh mới chỉ được tải về một phần',
-              'Change the mount to /var/lib/postgresql/18/docker so the new image finds the old files|||Đổi điểm gắn sang /var/lib/postgresql/18/docker để ảnh mới tìm thấy file cũ',
-              'latest moved to 18, which also changed PGDATA; pin the major you actually run (postgres:16-alpine) and upgrade on purpose later|||latest đã dời sang 18, bản này còn đổi cả PGDATA; ghim bản lớn bạn thật sự đang chạy (postgres:16-alpine) và nâng cấp có chủ ý sau',
+              'Move the mount to /var/lib/postgresql/18/docker so PostgreSQL 18 can read the old files|||Chuyển điểm gắn sang /var/lib/postgresql/18/docker để PostgreSQL 18 đọc được file cũ',
+              'Pin the original PostgreSQL major version and plan a separate data upgrade|||Ghim phiên bản chính PostgreSQL ban đầu rồi lên kế hoạch nâng cấp dữ liệu riêng',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: A tag is a moving pointer: on 23/09/2026 postgres:latest was 18.6 with PGDATA=/var/lib/postgresql/18/docker. The image refuses to start rather than touch 16-format data. Moving the mount (the tempting option) points a version-18 server at version-16 files, which it cannot read; deleting the volume destroys the data. Pin the major, upgrade with pg_upgrade or dump/restore when you choose.|||VI: Tag là con trỏ dịch chuyển: ngày 23/09/2026 postgres:latest là 18.6 với PGDATA=/var/lib/postgresql/18/docker. Ảnh từ chối khởi động chứ không đụng vào dữ liệu định dạng 16. Dời điểm gắn (phương án hấp dẫn) là chĩa một máy chủ bản 18 vào file bản 16 mà nó không đọc được; xoá volume là huỷ dữ liệu. Hãy ghim bản lớn, nâng cấp bằng pg_upgrade hoặc dump/restore khi bạn chọn.',
@@ -2910,21 +2910,21 @@ ${slide('dk-03', 30, 'Bảng tra nhanh Chương 3')}
           {
             question: 'Your VPS deploys by running docker compose pull && docker compose up -d with image: ghcr.io/you/api:latest. After a month, docker images shows dozens of <none>:<none> entries. Why, and what is the safe first action?|||VPS của bạn deploy bằng docker compose pull && docker compose up -d với image: ghcr.io/you/api:latest. Sau một tháng, docker images hiện hàng chục dòng <none>:<none>. Vì sao, và việc an toàn đầu tiên là gì?',
             options: [
-              'Each pull moves :latest to the new image and leaves the previous one nameless (dangling); docker image prune -f removes only those|||Mỗi lượt kéo dời :latest sang ảnh mới và bỏ lại ảnh trước không tên (mồ côi); docker image prune -f chỉ gỡ đúng những cái đó',
-              'Compose keeps a <none> backup of every image for rollback; they must stay until you run compose down|||Compose giữ một bản sao <none> của mọi ảnh để quay lui; chúng phải ở lại tới khi bạn chạy compose down',
-              'The layers were corrupted during the pull; run docker system prune -a --volumes to rebuild the store|||Các tầng bị hỏng lúc kéo; chạy docker system prune -a --volumes để dựng lại kho',
-              'GHCR images are always stored without tags; add --tag-local to the pull command|||Ảnh GHCR luôn được lưu không có tag; thêm --tag-local vào lệnh kéo',
+              'Pulls leave older images untagged, so start with docker image prune -f|||Mỗi lần pull có thể làm image cũ mất tag, bạn bắt đầu với docker image prune -f',
+              'Compose keeps these images as rollback copies, so run docker compose down to release them|||Compose giữ các image này để rollback nên bạn chạy docker compose down để giải phóng',
+              'The pull corrupted layers, so prune the entire store|||Lệnh pull làm hỏng layer nên bạn dọn toàn bộ kho',
+              'GHCR drops tags, so use --tag-local on pull|||GHCR bỏ tag nên bạn thêm --tag-local khi pull',
             ],
             correctIndex: 0, points: 1,
-            explanation: 'EN: The course reproduced exactly this: after the second pull of a moved tag, the old image showed as <none>:<none> and the old container kept only its ID. image prune without -a removes only dangling images, so nothing with a name is touched. system prune -a --volumes (the dramatic option) also deletes rollback images and anonymous volumes — it is never a first action.|||VI: Khoá đã dựng lại đúng cảnh này: sau lượt kéo thứ hai của một tag đã dời, ảnh cũ hiện thành <none>:<none> và container cũ chỉ còn lại ID. image prune không có -a chỉ gỡ ảnh mồ côi, nên không gì có tên bị đụng tới. system prune -a --volumes (phương án kịch tính) còn xoá cả ảnh để quay lui và volume vô danh — không bao giờ là việc đầu tiên.',
+            explanation: 'EN: Moving a tag can leave the old image untagged. docker image prune without -a targets dangling images that no container references. Check disk usage again before deciding whether to remove anything else.|||VI: Khi tag chuyển sang image mới, image cũ có thể mất tag. docker image prune không kèm -a chỉ dọn image mất tag mà không container nào tham chiếu. Bạn kiểm tra lại dung lượng trước khi quyết định dọn thêm.',
           },
           {
             question: 'You want compose.yaml to pin nginx by digest so the same file works on your M1 Mac and on the amd64 VPS. Which digest do you paste?|||Bạn muốn compose.yaml ghim nginx bằng digest để cùng một file chạy được trên máy Mac M1 lẫn VPS amd64. Bạn dán digest nào?',
             options: [
-              'The digest of the linux/arm64 entry in the Manifests: list, because the Mac is where you test|||Digest của mục linux/arm64 trong danh sách Manifests:, vì máy Mac là nơi bạn thử',
-              'The digest of the linux/amd64 entry, because production matters most|||Digest của mục linux/amd64, vì production quan trọng nhất',
-              'The index digest on the Digest: line of imagetools inspect (the same value as RepoDigests)|||Digest chỉ mục ở dòng Digest: của imagetools inspect (cùng giá trị với RepoDigests)',
-              'The first 12 characters of IMAGE ID from docker images on the Mac|||12 ký tự đầu của IMAGE ID trong docker images trên máy Mac',
+              'The arm64 manifest digest because Docker can derive the amd64 image from it|||Digest của manifest arm64 vì Docker có thể suy ra image amd64 từ đó',
+              'The amd64 digest because Docker translates the production image on the Mac|||Digest amd64 vì Docker chuyển đổi image production trên Mac',
+              'The index digest from imagetools inspect, which covers the manifests for both platforms|||Digest của index từ imagetools inspect, bao gồm manifest cho cả hai nền tảng',
+              'The local image ID because it identifies the image on both machines|||ID image cục bộ vì nó xác định image trên cả hai máy',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: The index digest still resolves per platform, so each machine picks its own entry. A platform digest forces that architecture everywhere: on the course Linux box, running dk03-multi@<arm64 digest> ended in "exec /bin/sh: exec format error". The 12-character ID is a shortened digest — compose needs the full 64 characters after sha256:.|||VI: Digest chỉ mục vẫn phân giải theo từng nền tảng, nên mỗi máy tự chọn mục của mình. Digest nền tảng ép kiến trúc đó lên mọi máy: trên máy Linux của khoá, chạy dk03-multi@<digest arm64> kết thúc bằng "exec /bin/sh: exec format error". ID 12 ký tự là digest rút gọn — compose cần đủ 64 ký tự sau sha256:.',
@@ -2932,8 +2932,8 @@ ${slide('dk-03', 30, 'Bảng tra nhanh Chương 3')}
           {
             question: 'Pushing your API image to your own registry, one line reads "3f26bc2dec0b: Mounted from goc/alpine". What does it mean?|||Khi đẩy ảnh API lên registry của chính bạn, một dòng ghi "3f26bc2dec0b: Mounted from goc/alpine". Nó nghĩa là gì?',
             options: [
-              'The push failed for that layer and the registry fell back to a read-only mount|||Lượt đẩy tầng đó hỏng và registry lùi về một lần mount chỉ-đọc',
-              'The registry already had that exact layer in another repository, so it linked it instead of receiving the bytes again|||Registry đã có đúng tầng đó ở một kho khác, nên nó liên kết sang thay vì nhận lại các byte',
+              'The registry received a partial upload and mounted the layer read-only until the push finishes|||Registry nhận một phần dữ liệu rồi gắn layer chỉ đọc đến khi push hoàn tất',
+              'The registry reused the same layer from another repository without uploading it again|||Registry dùng lại layer từ repository khác mà không cần tải lên lần nữa',
               'Your image is now permanently tied to goc/alpine and breaks if that repository is deleted by the owner|||Ảnh của bạn giờ bị gắn chặt vĩnh viễn với goc/alpine và sẽ hỏng nếu chủ kho đó xoá nó',
               'The layer was bind-mounted from your laptop into the registry container through the network|||Tầng đó được bind-mount từ laptop của bạn vào container registry qua mạng',
             ],
@@ -2943,8 +2943,8 @@ ${slide('dk-03', 30, 'Bảng tra nhanh Chương 3')}
           {
             question: 'On a Linux server shared by your group, ~/.docker/config.json contains "auth": "Y3Vvbmc6bWF0a2hhdTEyMw==". A classmate says it is encrypted, so it is fine. What is true?|||Trên một máy chủ Linux dùng chung của nhóm, ~/.docker/config.json chứa "auth": "Y3Vvbmc6bWF0a2hhdTEyMw==". Một bạn nói nó đã được mã hoá nên không sao. Điều gì mới đúng?',
             options: [
-              'It is only base64 of "user:password" — anyone who can read the file has the credential; revoke it, use access tokens, a credential helper and docker logout|||Nó chỉ là base64 của "user:mật-khẩu" — ai đọc được file là có thông tin đăng nhập; hãy thu hồi nó, dùng access token, một credential helper và docker logout',
-              'It is a one-way hash; the registry compares hashes, so the real password cannot be recovered from it|||Đó là một hàm băm một chiều; registry so sánh mã băm, nên không lấy lại được mật khẩu thật từ nó',
+              'It is base64 of user:password and can be decoded by anyone reading the file|||Đây là user:password mã hoá base64, ai đọc được file cũng giải mã được',
+              'It is a password hash, so the registry can verify the login without recovering the original password|||Đây là mã băm mật khẩu nên registry kiểm tra đăng nhập mà không cần lấy lại mật khẩu gốc',
               'It is encrypted with the machine’s SSH host key and can only be used on this server|||Nó được mã hoá bằng khoá SSH của máy và chỉ dùng được trên máy chủ này',
               'It expires automatically after 24 hours, so there is nothing to do|||Nó tự hết hạn sau 24 giờ, nên không cần làm gì',
             ],
@@ -2955,9 +2955,9 @@ ${slide('dk-03', 30, 'Bảng tra nhanh Chương 3')}
             question: 'CI jobs on the school network start failing with "toomanyrequests: You have reached your pull rate limit". The ratelimit header shows 100;w=3600. What is the best first fix?|||Các job CI trên mạng của trường bắt đầu hỏng với "toomanyrequests: You have reached your pull rate limit". Header ratelimit hiện 100;w=3600. Cách sửa đầu tiên tốt nhất là gì?',
             options: [
               'Add --pull=always everywhere so each job gets a fresh copy|||Thêm --pull=always ở mọi chỗ để mỗi job có một bản mới',
-              'Switch every image to :latest, which is cached by Docker Hub and not counted|||Đổi mọi ảnh sang :latest, thứ được Docker Hub lưu đệm và không bị tính',
+              'Switch to latest so Docker Hub serves cached layers without counting those pulls against the limit|||Chuyển sang latest để Docker Hub trả layer đã lưu mà không tính lượt pull vào hạn mức',
               'Retry in a loop; the limit resets a few seconds after the first failure|||Thử lại trong vòng lặp; giới hạn đặt lại vài giây sau lần hỏng đầu',
-              'docker login in CI: anonymous pulls share one quota per IP (the whole school NAT); logged-in pulls count against your account|||docker login trong CI: lượt kéo ẩn danh chia chung một hạn mức theo IP (cả NAT của trường); kéo có đăng nhập thì tính vào tài khoản của bạn',
+              'Log in during CI so pulls count against the account instead of the shared IP quota|||Đăng nhập trong CI để lượt pull tính vào tài khoản thay vì hạn mức IP dùng chung',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: Anonymous pulls are counted per IPv4 address (or IPv6 /64) — behind a school or office NAT everybody shares it. w=3600 means a one-hour window, so retrying seconds later does nothing. --pull=always makes it worse. After logging in, a mirror (registry:2 in proxy mode) and moving your own images to GHCR reduce the count further.|||VI: Lượt kéo ẩn danh bị đếm theo địa chỉ IPv4 (hoặc dải IPv6 /64) — sau NAT của trường hay văn phòng thì mọi người dùng chung. w=3600 là cửa sổ một giờ, nên thử lại sau vài giây chẳng được gì. --pull=always còn làm tệ hơn. Sau khi đăng nhập, một cái gương (registry:2 chế độ proxy) và việc đưa ảnh của mình sang GHCR giảm số lượt thêm nữa.',
@@ -2966,8 +2966,8 @@ ${slide('dk-03', 30, 'Bảng tra nhanh Chương 3')}
             question: 'You copied your M1-built API to the amd64 VPS with docker save | ssh vps docker load. The container restarts forever; its log shows "WARNING: The requested image’s platform (linux/arm64) does not match the detected host platform (linux/amd64/v3)" then "exec /usr/local/bin/node: exec format error". Fix?|||Bạn chép API dựng trên M1 sang VPS amd64 bằng docker save | ssh vps docker load. Container khởi động lại mãi; log hiện "WARNING: The requested image’s platform (linux/arm64) does not match the detected host platform (linux/amd64/v3)" rồi "exec /usr/local/bin/node: exec format error". Sửa thế nào?',
             options: [
               'Add #!/bin/sh to the entrypoint script and fix CRLF line endings|||Thêm #!/bin/sh vào script entrypoint và sửa kiểu xuống dòng CRLF',
-              'Run chmod +x on /usr/local/bin/node inside the image and rebuild|||Chạy chmod +x cho /usr/local/bin/node trong ảnh rồi dựng lại',
-              'Build for the server’s CPU: docker buildx build --platform linux/amd64,linux/arm64 (or linux/amd64) and ship that image|||Dựng cho CPU của máy chủ: docker buildx build --platform linux/amd64,linux/arm64 (hoặc linux/amd64) rồi gửi ảnh đó',
+              'Make the Node binary executable with chmod +x and rebuild the image before shipping it|||Cấp quyền chạy cho file Node bằng chmod +x rồi build lại image trước khi chuyển',
+              'Rebuild for linux/amd64 with buildx and ship that image to the server|||Build lại cho linux/amd64 bằng buildx rồi chuyển image đó tới server',
               'Increase the container’s memory limit; exec format error is how the kernel reports an out-of-memory start|||Tăng giới hạn bộ nhớ của container; exec format error là cách nhân báo một lần khởi động hết bộ nhớ',
             ],
             correctIndex: 2, points: 1,
@@ -2976,8 +2976,8 @@ ${slide('dk-03', 30, 'Bảng tra nhanh Chương 3')}
           {
             question: 'On Docker Desktop (Docker 29) you run docker buildx build --platform linux/amd64,linux/arm64 -t app:1 --load . A teammate insists it must fail and you need a docker-container builder with --push. Who is right?|||Trên Docker Desktop (Docker 29) bạn chạy docker buildx build --platform linux/amd64,linux/arm64 -t app:1 --load . Một bạn khẳng định lệnh đó chắc chắn hỏng và bạn cần builder docker-container cùng --push. Ai đúng?',
             options: [
-              'You: the containerd image store (driver-type io.containerd.snapshotter.v1) holds whole indexes, so --load works with the default builder; the old rule applies to the classic overlay2 store|||Bạn: kho ảnh containerd (driver-type io.containerd.snapshotter.v1) giữ được cả chỉ mục, nên --load chạy với builder mặc định; luật cũ áp cho kho overlay2 cổ điển',
-              'The teammate: local image stores can never hold more than one platform per tag|||Bạn kia: kho ảnh cục bộ không bao giờ giữ được quá một nền tảng cho mỗi tag',
+              'You are right because the containerd image store supports loading a multi-platform index|||Bạn đúng vì kho image containerd hỗ trợ nạp index đa nền tảng',
+              'Your teammate is right because --load can only import a single platform into the local store|||Bạn cùng nhóm đúng vì --load chỉ nạp được một nền tảng vào kho cục bộ',
               'Neither: multi-platform builds require a paid Docker subscription|||Không ai: dựng đa nền tảng cần gói Docker trả phí',
               'Both: it works, but only the arm64 image is kept and amd64 is silently dropped|||Cả hai: nó chạy, nhưng chỉ ảnh arm64 được giữ còn amd64 bị bỏ đi âm thầm',
             ],
@@ -2987,10 +2987,10 @@ ${slide('dk-03', 30, 'Bảng tra nhanh Chương 3')}
           {
             question: 'The VPS disk is at 95% and PostgreSQL runs on it. docker system df shows Build Cache 7.6GB and many <none> images. What do you run first?|||Đĩa VPS đã 95% và PostgreSQL đang chạy trên nó. docker system df cho thấy Build Cache 7.6GB và nhiều ảnh <none>. Bạn chạy gì trước?',
             options: [
-              'docker system prune -a --volumes -f, which frees the most space in one go|||docker system prune -a --volumes -f, thứ giải phóng nhiều nhất trong một lần',
-              'docker builder prune -f, then docker image prune -f — both low-risk; then measure again before going further|||docker builder prune -f, rồi docker image prune -f — cả hai ít rủi ro; rồi đo lại trước khi đi tiếp',
-              'docker volume prune -a -f, because volumes are usually the biggest item|||docker volume prune -a -f, vì volume thường là thứ lớn nhất',
-              'Stop PostgreSQL first, then docker image prune -a -f so its image can be cleaned too|||Dừng PostgreSQL trước, rồi docker image prune -a -f để dọn luôn ảnh của nó',
+              'Run docker system prune -a --volumes -f to clear the cache and unused volumes together|||Chạy docker system prune -a --volumes -f để dọn cache và volume chưa dùng cùng lúc',
+              'Run docker builder prune -f and docker image prune -f, then check disk usage again|||Chạy docker builder prune -f và docker image prune -f rồi kiểm tra lại dung lượng đĩa',
+              'Run docker volume prune -a -f to reclaim the space used by old volumes|||Chạy docker volume prune -a -f để thu hồi dung lượng của volume cũ',
+              'Run docker image prune -a -f after stopping Postgres to free its image|||Chạy docker image prune -a -f sau khi dừng Postgres để giải phóng image',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: Build cache and dangling images are the safe rungs and usually most of the space. system prune -a --volumes also removes rollback images and anonymous volumes; volume prune -a deletes named ones too — possibly the database; stopping Postgres takes the site down for nothing, since a stopped container still holds its image and prune -a would not even free it. Climb the ladder one rung at a time and re-measure.|||VI: Bộ đệm dựng và ảnh mồ côi là những bậc an toàn, và thường chiếm phần lớn dung lượng. system prune -a --volumes còn xoá ảnh để quay lui và volume vô danh; volume prune -a xoá cả volume có tên — có thể chính là CSDL; dừng Postgres là làm sập trang vô ích, vì container đã dừng vẫn giữ ảnh của nó và prune -a còn chẳng gỡ được. Hãy leo từng bậc một và đo lại.',

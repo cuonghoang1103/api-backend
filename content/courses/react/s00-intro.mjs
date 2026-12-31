@@ -3430,22 +3430,22 @@ ${slide('rx-00', 29, 'Bảng tra nhanh Mục 0')}
           {
             question: 'The header shows a badge with {soLichHen && <span className="huy-hieu">{soLichHen}</span>}. A new user has soLichHen = 0. What appears in the header?|||Header có huy hiệu {soLichHen && <span className="huy-hieu">{soLichHen}</span>}. Người dùng mới có soLichHen = 0. Header hiện gì?',
             options: [
-              'Nothing — 0 is falsy, so React renders nothing|||Không có gì — 0 là falsy nên React không vẽ gì',
-              'A lone "0" as text|||Một chữ "0" trơ trọi',
-              'An empty badge <span></span>|||Một huy hiệu rỗng <span></span>',
-              'A runtime error: numbers are not valid children|||Lỗi lúc chạy: số không phải con hợp lệ',
+              'An empty header with no badge|||Header trống, không có huy hiệu',
+              'A single 0 as plain text without a badge|||Một số 0 dạng văn bản, không có huy hiệu',
+              'An empty badge with no number|||Huy hiệu rỗng, không có số',
+              'A runtime error about numeric children|||Lỗi lúc chạy do phần tử con là số',
             ],
             correctIndex: 1,
             points: 1,
-            explanation: 'EN: a && b returns a when a is falsy, so the expression is the number 0 — and numbers render as text (our run: <p>{0 && <b>…</b>}</p> gave <p>0</p>). "Nothing" is the tempting answer because 0 is falsy, but falsy is about the && operator, not about what React draws: only true, false, null and undefined render nothing. Fix: soLichHen > 0 && ….|||VI: a && b trả về a khi a falsy, nên biểu thức bằng số 0 — và số thì được vẽ thành chữ (lần chạy của bài: <p>{0 && <b>…</b>}</p> cho ra <p>0</p>). "Không có gì" là đáp án dễ nhầm vì 0 là falsy, nhưng falsy là chuyện của toán tử &&, không phải chuyện React vẽ gì: chỉ true, false, null, undefined mới không vẽ. Sửa: soLichHen > 0 && ….',
+            explanation: 'EN: With soLichHen = 0, the expression returns 0 because && stops at the first falsy operand. React renders numbers as text, so the span is missing but the digit is visible. Use soLichHen > 0 && … to return false when there are no bookings.|||VI: Khi soLichHen = 0, toán tử && dừng ở giá trị falsy đầu tiên và trả về 0. React hiển thị số thành văn bản nên bạn thấy số 0 mà không thấy thẻ span. Bạn dùng soLichHen > 0 && … để biểu thức trả false khi chưa có lịch.',
           },
           {
             question: 'Someone wrote const namNay: string = new Date().getFullYear() in App.tsx. The deploy script runs npx vite build (not npm run build). What happens?|||Ai đó viết const namNay: string = new Date().getFullYear() trong App.tsx. Script deploy chạy npx vite build (không phải npm run build). Chuyện gì xảy ra?',
             options: [
               'vite build stops with error TS2322|||vite build dừng với lỗi TS2322',
-              'vite build prints a warning and still builds|||vite build in cảnh báo rồi vẫn build',
-              'vite build succeeds silently; only tsc -b reports TS2322|||vite build thành công, im lặng; chỉ tsc -b báo TS2322',
-              'The dev server refuses to start|||Máy chủ dev không chịu khởi động',
+              'vite build reports TS2322 as a warning and writes the bundle|||vite build cảnh báo TS2322 rồi vẫn tạo bundle',
+              'vite build succeeds silently and only tsc reports the type mismatch|||vite build thành công, chỉ tsc báo lỗi kiểu',
+              'vite build fails to generate the bundle because App.tsx has a type error|||vite build không tạo được bundle vì App.tsx có lỗi kiểu',
             ],
             correctIndex: 2,
             points: 1,
@@ -3454,9 +3454,9 @@ ${slide('rx-00', 29, 'Bảng tra nhanh Mục 0')}
           {
             question: 'Which sentence best describes React\'s core idea?|||Câu nào mô tả đúng nhất ý tưởng cốt lõi của React?',
             options: [
-              'You describe the UI for the current state; when state changes React re-renders and updates only the DOM that differs|||Bạn mô tả giao diện theo state hiện tại; khi state đổi React render lại và chỉ sửa phần DOM khác đi',
+              'React renders from state and updates the changed DOM|||React render theo state rồi cập nhật phần DOM thay đổi',
               'React makes any app fast because the virtual DOM is always faster than editing the DOM|||React làm app nào cũng nhanh vì virtual DOM luôn nhanh hơn sửa DOM',
-              'React is a full framework with a built-in router, forms and HTTP client|||React là framework trọn gói có sẵn router, form và HTTP client',
+              'React handles routing and data fetching as part of rendering|||React lo định tuyến và lấy dữ liệu trong lúc render',
               'React replaces HTML: the browser runs JSX directly|||React thay HTML: trình duyệt chạy JSX trực tiếp',
             ],
             correctIndex: 0,
@@ -3466,14 +3466,14 @@ ${slide('rx-00', 29, 'Bảng tra nhanh Mục 0')}
           {
             question: 'const lich = { id: \'lh-1\', benhNhan: { hoTen: \'Lan\' } }; const lich2 = { ...lich }; lich2.benhNhan.hoTen = \'Mai\'. What is lich.benhNhan.hoTen now?|||const lich = { id: \'lh-1\', benhNhan: { hoTen: \'Lan\' } }; const lich2 = { ...lich }; lich2.benhNhan.hoTen = \'Mai\'. Giờ lich.benhNhan.hoTen là gì?',
             options: [
-              '\'Lan\' — spread made a full copy|||\'Lan\' — spread đã chép toàn bộ',
-              'undefined|||undefined',
-              'An error: lich is const|||Lỗi: lich là const',
-              '\'Mai\' — both objects share the same inner benhNhan|||\'Mai\' — hai object dùng chung một benhNhan bên trong',
+              'The value \'Lan\' because spread copies nested objects|||Giá trị \'Lan\' vì spread sao chép đối tượng lồng nhau',
+              'The value undefined because the copy loses nested properties|||Giá trị undefined vì bản sao mất các thuộc tính lồng nhau',
+              'An error because const prevents changing the inner field|||Lỗi vì const ngăn sửa trường bên trong',
+              'The value \'Mai\' because both objects share the same nested benhNhan|||Giá trị \'Mai\' vì hai đối tượng dùng chung benhNhan bên trong',
             ],
             correctIndex: 3,
             points: 1,
-            explanation: 'EN: spread copies one level. lich2 is a new object, but lich2.benhNhan is the same object as lich.benhNhan (our run printed "Mai true"). To change a nested field without touching the original, copy each level: { ...lich, benhNhan: { ...lich.benhNhan, hoTen: \'Mai\' } }. "\'Lan\', a full copy" is the tempting answer; it would be right only for a deep copy such as structuredClone. const does not help: it forbids reassigning the name, not changing what is inside.|||VI: spread chép một tầng. lich2 là object mới, nhưng lich2.benhNhan là cùng object với lich.benhNhan (lần chạy của bài in "Mai true"). Muốn sửa trường lồng mà không đụng bản gốc thì chép từng tầng: { ...lich, benhNhan: { ...lich.benhNhan, hoTen: \'Mai\' } }. "\'Lan\', chép toàn bộ" là đáp án dễ nhầm; nó chỉ đúng với deep copy như structuredClone. const cũng không giúp gì: nó cấm gán lại cái tên, không cấm sửa bên trong.',
+            explanation: 'EN: Spread makes a new outer object. Both objects still point to the same benhNhan, so assigning Mai changes what you read through lich. To keep Lan, copy benhNhan too: { ...lich, benhNhan: { ...lich.benhNhan, hoTen: "Mai" } }.|||VI: Spread tạo đối tượng mới ở tầng ngoài. Cả hai vẫn trỏ đến cùng benhNhan nên khi gán Mai, bạn đọc qua lich cũng thấy Mai. Muốn giữ Lan, bạn sao chép cả benhNhan bằng { ...lich, benhNhan: { ...lich.benhNhan, hoTen: "Mai" } }.',
           },
           {
             question: 'const soPhong: number = 0. What do soPhong || 99 and soPhong ?? 99 give?|||const soPhong: number = 0. soPhong || 99 và soPhong ?? 99 cho ra gì?',
@@ -3488,12 +3488,12 @@ ${slide('rx-00', 29, 'Bảng tra nhanh Mục 0')}
             explanation: 'EN: || falls back for any falsy value, and 0 is falsy, so it gives 99; ?? falls back only for null and undefined, so it keeps 0 (our run: "soPhong || 99 = 99 · soPhong ?? 99 = 0"). "0 and 99" swaps the two operators — the most common mix-up. For defaults where 0 or \'\' are valid values, use ??.|||VI: || thay thế với mọi giá trị falsy, mà 0 là falsy, nên ra 99; ?? chỉ thay khi là null hoặc undefined, nên giữ 0 (lần chạy của bài: "soPhong || 99 = 99 · soPhong ?? 99 = 0"). "0 và 99" là tráo hai toán tử — kiểu nhầm hay gặp nhất. Với giá trị mặc định mà 0 hay \'\' là hợp lệ, dùng ??.',
           },
           {
-            question: 'Your first test passes, the second fails with "Found multiple elements with the role \\"heading\\" and name \\"Giờ mở cửa\\"", and the error dump shows the whole page twice in <body>. Vitest runs with its default settings. What is missing?|||Test đầu qua, test thứ hai hỏng với "Found multiple elements with the role \\"heading\\" and name \\"Giờ mở cửa\\"", và phần in lỗi cho thấy cả trang xuất hiện hai lần trong <body>. Vitest chạy cấu hình mặc định. Thiếu gì?',
+            question: 'The first test passes, the second finds two headings named “Giờ mở cửa”, and the DOM contains the whole page twice. Vitest uses its default globals setting. Which setup change prevents this?|||Test đầu qua, test thứ hai thấy hai heading tên “Giờ mở cửa” và DOM chứa cả trang hai lần. Vitest dùng cấu hình globals mặc định. Cần sửa setup thế nào?',
             options: [
-              'A key on the table rows|||key cho các dòng của bảng',
-              'environment: \'jsdom\' in vite.config.ts|||environment: \'jsdom\' trong vite.config.ts',
-              'afterEach(cleanup) in src/test/setup.ts|||afterEach(cleanup) trong src/test/setup.ts',
-              'The /// <reference types="vitest/config" /> line|||Dòng /// <reference types="vitest/config" />',
+              'Add key to the rows in the test component|||Thêm key cho các dòng trong component test',
+              'Set environment: \'jsdom\' in vite.config.ts|||Đặt environment: \'jsdom\' trong vite.config.ts',
+              'Register afterEach(cleanup) in src/test/setup.ts|||Đăng ký afterEach(cleanup) trong src/test/setup.ts',
+              'Add the vitest/config reference to vite.config.ts|||Thêm tham chiếu vitest/config vào vite.config.ts',
             ],
             correctIndex: 2,
             points: 1,
@@ -3502,10 +3502,10 @@ ${slide('rx-00', 29, 'Bảng tra nhanh Mục 0')}
           {
             question: 'tien-ich.ts has export default function chao() {…}. Another file writes import { chao } from \'./tien-ich.ts\' and is run with node. What happens?|||tien-ich.ts có export default function chao() {…}. Một file khác viết import { chao } from \'./tien-ich.ts\' và chạy bằng node. Chuyện gì xảy ra?',
             options: [
-              'SyntaxError: the module does not provide an export named \'chao\'|||SyntaxError: module không cung cấp export tên \'chao\'',
-              'It works: default exports can also be imported by name|||Chạy được: export mặc định cũng import theo tên được',
-              'chao is undefined and calling it throws "chao is not a function"|||chao là undefined và gọi nó ném "chao is not a function"',
-              'Node imports the whole module object into chao|||Node đưa cả object module vào chao',
+              'Node throws a SyntaxError because the module has no named export chao|||Node ném SyntaxError vì module không có named export chao',
+              'Node imports the default function because its name matches chao|||Node import hàm mặc định vì tên hàm khớp chao',
+              'Node assigns undefined to chao and throws when it is called|||Node gán undefined cho chao rồi báo lỗi khi gọi hàm',
+              'Node assigns the module object to chao because the import uses braces|||Node gán cả module cho chao vì import có dấu ngoặc nhọn',
             ],
             correctIndex: 0,
             points: 1,
@@ -3514,10 +3514,10 @@ ${slide('rx-00', 29, 'Bảng tra nhanh Mục 0')}
           {
             question: 'In a .tsx file you write <button class="nut">Đặt lịch</button>. What does the editor (TypeScript) tell you?|||Trong file .tsx bạn viết <button class="nut">Đặt lịch</button>. Trình soạn thảo (TypeScript) báo gì?',
             options: [
-              'Nothing — class works in JSX just like in HTML|||Không gì — class chạy trong JSX y như HTML',
+              'No error: JSX accepts the HTML attribute class on a button|||Không lỗi vì JSX chấp nhận thuộc tính HTML class trên button',
               'TS2657: JSX expressions must have one parent element|||TS2657: JSX expressions must have one parent element',
               'TS17008: no corresponding closing tag|||TS17008: thiếu thẻ đóng tương ứng',
-              'TS2322 … Property \'class\' does not exist … Did you mean \'className\'?|||TS2322 … Property \'class\' does not exist … Did you mean \'className\'?',
+              'TS2322: use className instead of class|||TS2322: dùng className thay cho class',
             ],
             correctIndex: 3,
             points: 1,
@@ -3526,10 +3526,10 @@ ${slide('rx-00', 29, 'Bảng tra nhanh Mục 0')}
           {
             question: 'async function main() { console.log(\'A\'); const bs = await layBacSi(\'bs-1\', 50); console.log(\'C\') } main(); console.log(\'B\'). In which order are the letters printed?|||async function main() { console.log(\'A\'); const bs = await layBacSi(\'bs-1\', 50); console.log(\'C\') } main(); console.log(\'B\'). Các chữ được in theo thứ tự nào?',
             options: [
-              'A, C, B — await blocks the whole program for 50 ms|||A, C, B — await chặn cả chương trình 50 ms',
-              'B, A, C — async functions start after the rest of the file|||B, A, C — hàm async chạy sau phần còn lại của file',
-              'A, B, C — await pauses only main; the last line runs meanwhile|||A, B, C — await chỉ tạm dừng main; dòng cuối chạy trong lúc đó',
-              'A, C only — B is skipped while main is waiting|||Chỉ A, C — B bị bỏ qua khi main đang chờ',
+              'A, C, B because await blocks the whole program|||A, C, B vì await chặn cả chương trình',
+              'B, A, C because main starts after the top-level code|||B, A, C vì main chạy sau code ở cấp cao nhất',
+              'A, B, C because only main pauses at await|||A, B, C vì chỉ main tạm dừng ở await',
+              'A, C because the program skips B during the wait|||A, C vì chương trình bỏ qua B trong lúc chờ',
             ],
             correctIndex: 2,
             points: 1,

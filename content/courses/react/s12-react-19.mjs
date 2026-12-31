@@ -1663,8 +1663,8 @@ ${slide('rx-12', 28, 'Bảng tra nhanh Chương 12')}
         {
           question: "A component does const bs = use(api.bacSi(id)) inside <Suspense fallback=\"Loading…\">. The API answers in 5 ms. What happens?|||Một component viết const bs = use(api.bacSi(id)) bên trong <Suspense fallback=\"Đang tải…\">. API trả lời sau 5 ms. Chuyện gì xảy ra?",
           options: [
-            'The fallback stays forever while identical requests keep being sent|||Fallback đứng mãi trong khi các request giống hệt nhau cứ được gửi đi',
-            'The doctor appears after about 5 ms|||Bác sĩ hiện ra sau khoảng 5 ms',
+            'The fallback stays while requests repeat|||Fallback vẫn hiện trong khi request lặp lại',
+            'The fallback disappears after about 5 ms when the first request resolves|||Fallback biến mất sau khoảng 5 ms khi request đầu hoàn tất',
             'TypeScript refuses to compile the call|||TypeScript không cho biên dịch lời gọi đó',
             'React throws "use can only be called in an if"|||React ném lỗi "use chỉ được gọi trong if"',
           ],
@@ -1676,7 +1676,7 @@ ${slide('rx-12', 28, 'Bảng tra nhanh Chương 12')}
           question: "On the doctor page, the profile is read with use() inside <Suspense>. Where must <ChonKhungGio> (which loads the time slots with useQuery) go so both requests start together?|||Trên trang bác sĩ, hồ sơ đọc bằng use() trong <Suspense>. Phải đặt <ChonKhungGio> (tải giờ khám bằng useQuery) ở đâu để hai request bắt đầu cùng lúc?",
           options: [
             'Inside the same <Suspense>, next to the profile|||Trong cùng <Suspense>, cạnh hồ sơ',
-            'Outside that <Suspense>, as its sibling|||Ngoài <Suspense> đó, làm anh em với nó',
+            'Outside the Suspense boundary as a sibling of the profile|||Bên ngoài Suspense, cùng cấp với hồ sơ',
             'Inside the profile component, after use()|||Bên trong component hồ sơ, sau dòng use()',
             'It does not matter, React starts all queries in parallel|||Không quan trọng, React tự chạy mọi query song song',
           ],
@@ -1687,9 +1687,9 @@ ${slide('rx-12', 28, 'Bảng tra nhanh Chương 12')}
         {
           question: "A Vitest test calls veTrang('/bac-si/bs-2') (a plain render) on a page that reads data with use(). What do you see?|||Một test Vitest gọi veTrang('/bac-si/bs-2') (render thường) trên trang đọc dữ liệu bằng use(). Bạn thấy gì?",
           options: [
-            'The test passes, jsdom does not support Suspense so data shows at once|||Test qua, jsdom không hỗ trợ Suspense nên dữ liệu hiện ngay',
+            'The profile appears immediately because jsdom skips the Suspense fallback|||Hồ sơ hiện ngay vì jsdom bỏ qua fallback của Suspense',
             'A TypeScript error: veTrang must be awaited|||Lỗi TypeScript: veTrang phải được await',
-            'The fallback stays, findBy times out, and React warns that a component suspended inside a non-awaited act|||Fallback đứng yên, findBy hết giờ, và React cảnh báo có component treo trong một act không được await',
+            'The fallback stays, findBy times out and React warns about a non-awaited act|||Fallback vẫn hiện, findBy quá hạn và React cảnh báo chưa await act',
             'MSW refuses the request because the test is synchronous|||MSW từ chối request vì test là đồng bộ',
           ],
           correctIndex: 2,
@@ -1702,7 +1702,7 @@ ${slide('rx-12', 28, 'Bảng tra nhanh Chương 12')}
             'Nothing wrong — transitions only make it smoother|||Không có gì sai — transition chỉ làm mượt hơn',
             'The list never updates|||Danh sách không bao giờ cập nhật',
             'React throws an error about controlled inputs|||React ném lỗi về input có điều khiển',
-            'Letters get lost while typing fast|||Gõ nhanh thì mất chữ',
+            'The input can lose letters while typing quickly|||Ô nhập có thể mất chữ khi gõ nhanh',
           ],
           correctIndex: 3,
           points: 1,
@@ -1711,10 +1711,10 @@ ${slide('rx-12', 28, 'Bảng tra nhanh Chương 12')}
         {
           question: "The search text arrives as a prop from the URL and you do not call its setter. You want the input fast and the 1000-card list to lag. Which is right?|||Từ khoá tìm đến qua prop từ URL và bạn không phải người gọi hàm set. Bạn muốn ô gõ nhanh còn danh sách 1000 thẻ đi trễ. Cách nào đúng?",
           options: [
-            'Wrap the parent in startTransition|||Bọc component cha trong startTransition',
-            'const q2 = useDeferredValue(q) and pass q2 to a memoised list|||const q2 = useDeferredValue(q) rồi truyền q2 cho một danh sách đã memo',
-            'useMemo(() => q, [q]) for the list|||useMemo(() => q, [q]) cho danh sách',
-            'A 300 ms setTimeout before rendering the list|||setTimeout 300 ms trước khi vẽ danh sách',
+            'Wrap the parent\'s render in startTransition so it updates the list later|||Bọc lần render của component cha trong startTransition để cập nhật danh sách sau',
+            'Pass useDeferredValue(q) to a memoised list while the input keeps using q|||Truyền useDeferredValue(q) cho danh sách bọc memo và giữ q cho ô nhập',
+            'Pass useMemo(() => q, [q]) to the list so it keeps the old value longer|||Truyền useMemo(() => q, [q]) cho danh sách để giữ giá trị cũ lâu hơn',
+            'Pass the new q to the list after a fixed delay of 300 ms|||Truyền q mới cho danh sách sau khoảng trễ cố định 300 ms',
           ],
           correctIndex: 1,
           points: 1,
@@ -1723,9 +1723,9 @@ ${slide('rx-12', 28, 'Bảng tra nhanh Chương 12')}
         {
           question: "Why did the Chapter 8 search box (value={tuKhoa} read from ?q=, written with setSearchParams) lose letters on 1000 doctors, though nobody called startTransition?|||Vì sao ô tìm Chương 8 (value={tuKhoa} đọc từ ?q=, ghi bằng setSearchParams) mất chữ trên 1000 bác sĩ, dù không ai gọi startTransition?",
           options: [
-            'React Router wraps every URL update in startTransition, so the input was controlled by a transition|||React Router bọc mọi lần đổi URL trong startTransition, nên ô input bị một transition điều khiển',
+            'React Router schedules URL updates as transitions|||React Router cập nhật URL bằng transition',
             'The browser limits how often the URL can change|||Trình duyệt giới hạn số lần đổi URL',
-            'memo(TheBacSi) blocked the input from re-rendering|||memo(TheBacSi) chặn ô input render lại',
+            'The memoised cards prevented the search input from receiving its new value|||Các thẻ bọc memo ngăn ô tìm kiếm nhận giá trị mới',
             'MSW was too slow to answer|||MSW trả lời quá chậm',
           ],
           correctIndex: 0,
@@ -1735,10 +1735,10 @@ ${slide('rx-12', 28, 'Bảng tra nhanh Chương 12')}
         {
           question: "startTransition(async () => { danhDauHuy(lh.id); huy.mutate(lh); }) — note: mutate, not await mutateAsync. The server takes 300 ms. What does the row show right after the click?|||startTransition(async () => { danhDauHuy(lh.id); huy.mutate(lh); }) — để ý: mutate, không phải await mutateAsync. Máy chủ mất 300 ms. Ngay sau cú bấm dòng lịch hiện gì?",
           options: [
-            '"Đã huỷ" for 300 ms, then the real status|||"Đã huỷ" trong 300 ms, rồi trạng thái thật',
-            '"Đã huỷ" forever, even if the server fails|||"Đã huỷ" mãi mãi, kể cả khi máy chủ lỗi',
-            'Still "Chờ xác nhận": the Action ended at once, so the optimistic value was dropped immediately|||Vẫn "Chờ xác nhận": Action kết thúc ngay, nên giá trị lạc quan bị bỏ ngay lập tức',
-            'An error boundary screen|||Màn hình error boundary',
+            '“Đã huỷ” because mutate keeps the Action pending until the server replies|||“Đã huỷ” vì mutate giữ Action chờ đến khi server trả lời',
+            '“Đã huỷ” because the optimistic state persists even if the request fails|||“Đã huỷ” vì state lạc quan vẫn giữ nguyên khi request lỗi',
+            '“Chờ xác nhận” because the Action finishes before the mutation\'s response arrives|||“Chờ xác nhận” vì Action kết thúc trước khi mutation nhận phản hồi',
+            '“Lỗi” because React requires mutateAsync inside an Action|||“Lỗi” vì React yêu cầu mutateAsync trong Action',
           ],
           correctIndex: 2,
           points: 1,
@@ -1747,10 +1747,10 @@ ${slide('rx-12', 28, 'Bảng tra nhanh Chương 12')}
         {
           question: "A form uses <form action={formAction}> from useActionState; the textarea has name=\"noiDung\" and no value/defaultValue. The user types 'Tốt' and the Action returns a validation error. What is in the textarea afterwards?|||Một form dùng <form action={formAction}> từ useActionState; textarea có name=\"noiDung\" và không có value/defaultValue. Người dùng gõ 'Tốt' và Action trả về lỗi kiểm dữ liệu. Sau đó textarea chứa gì?",
           options: [
-            "'Tốt' — errors never reset a form|||'Tốt' — lỗi thì không bao giờ reset form",
-            "'Tốt Tốt' — the value is appended again|||'Tốt Tốt' — giá trị bị nối thêm lần nữa",
-            'The error message|||Câu báo lỗi',
-            "Empty: React 19 resets the form after the Action finishes|||Trống: React 19 reset form sau khi Action chạy xong",
+            "The original text “Tốt” because a validation error preserves form values|||Văn bản gốc “Tốt” vì lỗi kiểm tra dữ liệu giữ lại giá trị form",
+            "The repeated text “Tốt Tốt” because the Action appends the value|||Văn bản “Tốt Tốt” vì Action nối thêm giá trị",
+            'The validation message because React writes the returned error into the field|||Thông báo lỗi vì React ghi lỗi trả về vào ô nhập',
+            "An empty textarea because React resets uncontrolled fields after the Action returns|||Ô nhập trống vì React đặt lại các trường không kiểm soát khi Action trả về",
           ],
           correctIndex: 3,
           points: 1,
@@ -1760,8 +1760,8 @@ ${slide('rx-12', 28, 'Bảng tra nhanh Chương 12')}
           question: "React Compiler is enabled and the build is green. Someone adds let n = 0 outside TrangChu and n++ inside it. What happens?|||React Compiler đã bật và build xanh. Ai đó thêm let n = 0 bên ngoài TrangChu và n++ bên trong nó. Chuyện gì xảy ra?",
           options: [
             'The build fails with a compiler error|||Build hỏng với lỗi của compiler',
-            'TrangChu is silently left uncompiled; only the logger (or a test that reads it) reveals it|||TrangChu âm thầm không được biên dịch; chỉ logger (hoặc một test đọc nó) mới cho biết',
-            'The compiler moves n into useRef automatically|||Compiler tự chuyển n vào useRef',
+            'The compiler skips TrangChu and logs the reason|||Compiler bỏ qua TrangChu và ghi log lý do',
+            'The compiler moves n into useRef to preserve it across renders|||Compiler chuyển n vào useRef để giữ nó qua các lần render',
             'The app crashes on the home page|||App sập ở trang chủ',
           ],
           correctIndex: 1,
@@ -1771,9 +1771,9 @@ ${slide('rx-12', 28, 'Bảng tra nhanh Chương 12')}
         {
           question: "In the Vite app you write export async function HoSo({ id }) { const bs = await api.bacSi(id); return <h2>{bs.ten}</h2>; } and render it inside <Suspense>. What happens?|||Trong app Vite bạn viết export async function HoSo({ id }) { const bs = await api.bacSi(id); return <h2>{bs.ten}</h2>; } rồi vẽ nó trong <Suspense>. Chuyện gì xảy ra?",
           options: [
-            'It works like a Server Component and ships less JavaScript|||Nó chạy như Server Component và gửi ít JavaScript hơn',
+            'React treats HoSo as a Server Component because the function is async|||React xem HoSo là Server Component vì hàm có async',
             "Adding 'use client' at the top makes it work|||Thêm 'use client' ở đầu file là chạy",
-            'React refuses an "async Client Component": the fallback stays and the request is repeated|||React từ chối "async Client Component": fallback đứng yên và request bị lặp lại',
+            'React warns about an async Client Component and repeats the request|||React cảnh báo về Client Component async và lặp lại request',
             'Vite converts it to useEffect at build time|||Vite tự đổi nó thành useEffect lúc build',
           ],
           correctIndex: 2,

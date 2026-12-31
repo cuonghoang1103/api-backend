@@ -3441,14 +3441,14 @@ ${slide('rx-04', 28, 'Bảng tra nhanh Chương 4')}
           {
             question: 'TieuDeBacSi logs "render", "effect: …" and "cleanup: …" and has useEffect(…, [ten]). It is shown with ten = "BS. Nguyễn Minh An", then re-rendered with ten = "BS. Trần Thu Hà" (no Strict Mode). Which line is logged right after "render (BS. Trần Thu Hà)"?|||TieuDeBacSi ghi nhật ký "render", "effect: …" và "cleanup: …", có useEffect(…, [ten]). Nó hiện với ten = "BS. Nguyễn Minh An", rồi vẽ lại với ten = "BS. Trần Thu Hà" (không Strict Mode). Dòng nào được ghi ngay sau "render (BS. Trần Thu Hà)"?',
             options: [
-              'effect: đặt tiêu đề "BS. Trần Thu Hà" — the new effect runs first, then the old cleanup|||effect: đặt tiêu đề "BS. Trần Thu Hà" — effect mới chạy trước, cleanup cũ chạy sau',
-              'cleanup: dọn tiêu đề "BS. Trần Thu Hà" — the cleanup sees the new name|||cleanup: dọn tiêu đề "BS. Trần Thu Hà" — cleanup thấy tên mới',
+              'effect: đặt tiêu đề "BS. Trần Thu Hà"|||effect: đặt tiêu đề "BS. Trần Thu Hà"',
+              'cleanup: dọn tiêu đề "BS. Trần Thu Hà"|||cleanup: dọn tiêu đề "BS. Trần Thu Hà"',
               'cleanup: dọn tiêu đề "BS. Nguyễn Minh An"|||cleanup: dọn tiêu đề "BS. Nguyễn Minh An"',
-              'Nothing: an effect with a dependency array only runs on mount and unmount|||Không gì cả: effect có mảng dependency chỉ chạy lúc mount và unmount',
+              'effect: đặt tiêu đề "BS. Nguyễn Minh An"|||effect: đặt tiêu đề "BS. Nguyễn Minh An"',
             ],
             correctIndex: 2,
             points: 1,
-            explanation: 'EN: The chapter’s log was: render (Hà) → cleanup: dọn tiêu đề "BS. Nguyễn Minh An" → effect: đặt tiêu đề "BS. Trần Thu Hà". React always runs the previous cleanup before the next setup, and each cleanup belongs to its own render, so it still sees the old name. The "mount/unmount only" option describes lifecycle thinking; with [ten], the pair runs again whenever ten changes.|||VI: Nhật ký của chương là: render (Hà) → cleanup: dọn tiêu đề "BS. Nguyễn Minh An" → effect: đặt tiêu đề "BS. Trần Thu Hà". React luôn chạy cleanup trước đó rồi mới setup lần kế, và mỗi cleanup thuộc về lượt render của nó nên vẫn thấy tên cũ. Phương án "chỉ mount/unmount" là lối nghĩ lifecycle; với [ten], cặp setup/cleanup chạy lại mỗi khi ten đổi.',
+            explanation: 'EN: The log shows render (Hà), then cleanup for An, then setup for Hà. The cleanup belongs to the previous render and closes over the name An. The dependency ten changed, so React cleans up before running the next effect.|||VI: Log ghi render của Hà, sau đó dọn tiêu đề của An rồi đặt tiêu đề cho Hà. Hàm cleanup thuộc lần render trước nên vẫn giữ tên An. Khi ten đổi, React chạy cleanup trước khi chạy effect mới.',
           },
           {
             question: 'A component has three effects: one with no array, one with [], one with [bacSiId]. It is shown once, then re-rendered three times with bacSiId = bs-1, bs-2, bs-2 (it started as bs-1). How many times did each effect run?|||Một component có ba effect: một không có mảng, một với [], một với [bacSiId]. Nó hiện một lần, rồi vẽ lại ba lần với bacSiId = bs-1, bs-2, bs-2 (ban đầu là bs-1). Mỗi effect chạy bao nhiêu lần?',
@@ -3465,9 +3465,9 @@ ${slide('rx-04', 28, 'Bảng tra nhanh Chương 4')}
           {
             question: 'In development, inside <StrictMode>, a component with useEffect(() => { console.log("effect: kết nối…"); return () => console.log("cleanup: ngắt…"); }, [bacSi]) appears for the first time. What does the Chromium console show?|||Lúc phát triển, trong <StrictMode>, một component có useEffect(() => { console.log("effect: kết nối…"); return () => console.log("cleanup: ngắt…"); }, [bacSi]) hiện lần đầu. Console Chromium hiện gì?',
             options: [
-              'effect once — Strict Mode only doubles rendering, not effects|||effect một lần — Strict Mode chỉ gấp đôi render, không đụng effect',
-              'effect, effect — two setups, no cleanup|||effect, effect — hai lần setup, không có cleanup',
-              'cleanup, effect — React cleans first to be safe|||cleanup, effect — React dọn trước cho chắc',
+              'effect, effect, cleanup|||effect, effect, cleanup',
+              'effect, effect|||effect, effect',
+              'cleanup, effect|||cleanup, effect',
               'effect, cleanup, effect|||effect, cleanup, effect',
             ],
             correctIndex: 3,
@@ -3477,10 +3477,10 @@ ${slide('rx-04', 28, 'Bảng tra nhanh Chương 4')}
           {
             question: 'A clock uses useEffect(() => { setInterval(() => setGiay((g) => g + 1), 1000); }, []) with no cleanup, inside <StrictMode> in development. What does it show after 3 seconds?|||Một đồng hồ dùng useEffect(() => { setInterval(() => setGiay((g) => g + 1), 1000); }, []) không có cleanup, trong <StrictMode> lúc phát triển. Sau 3 giây nó hiện gì?',
             options: [
-              '3 giây — the [] array makes the effect run only once|||3 giây — mảng [] làm effect chỉ chạy một lần',
+              '3 giây|||3 giây',
               '6 giây|||6 giây',
-              '1 giây — a stale closure freezes it|||1 giây — closure cũ làm nó đứng im',
-              'It throws "Maximum update depth exceeded"|||Nó ném lỗi "Maximum update depth exceeded"',
+              '1 giây|||1 giây',
+              '0 giây|||0 giây',
             ],
             correctIndex: 1,
             points: 1,
@@ -3489,10 +3489,10 @@ ${slide('rx-04', 28, 'Bảng tra nhanh Chương 4')}
           {
             question: 'A filter keeps the result in a second state updated by useEffect(() => setKetQua(locBacSi(ds, "tat-ca", tuKhoa)), [tuKhoa]). The user types "l". Which render does the chapter’s log show?|||Một bộ lọc giữ kết quả trong state thứ hai, cập nhật bằng useEffect(() => setKetQua(locBacSi(ds, "tat-ca", tuKhoa)), [tuKhoa]). Người dùng gõ "l". Nhật ký của chương có lượt render nào?',
             options: [
-              'Only tuKhoa="l" → 2 bác sĩ, the same as calculating in render|||Chỉ tuKhoa="l" → 2 bác sĩ, y như tính trong render',
-              'tuKhoa="" → 2 bác sĩ: the list changes before the input|||tuKhoa="" → 2 bác sĩ: danh sách đổi trước ô input',
+              'tuKhoa="l" → 2 bác sĩ|||tuKhoa="l" → 2 bác sĩ',
+              'tuKhoa="" → 2 bác sĩ, then tuKhoa="l" → 2 bác sĩ|||tuKhoa="" → 2 bác sĩ, rồi tuKhoa="l" → 2 bác sĩ',
               'tuKhoa="l" → 6 bác sĩ, then tuKhoa="l" → 2 bác sĩ|||tuKhoa="l" → 6 bác sĩ, rồi tuKhoa="l" → 2 bác sĩ',
-              'No re-render: setState inside an effect is ignored|||Không vẽ lại: setState trong effect bị bỏ qua',
+              'tuKhoa="l" → 6 bác sĩ|||tuKhoa="l" → 6 bác sĩ',
             ],
             correctIndex: 2,
             points: 1,
@@ -3502,9 +3502,9 @@ ${slide('rx-04', 28, 'Bảng tra nhanh Chương 4')}
             question: 'The note box must be empty whenever the receptionist switches to another doctor. Which approach avoids ever rendering the new doctor with the previous doctor’s note?|||Ô ghi chú phải trống mỗi khi lễ tân chuyển sang bác sĩ khác. Cách nào không bao giờ vẽ bác sĩ mới kèm ghi chú của bác sĩ trước?',
             options: [
               'Render <GhiChu key={bacSi.id} bacSi={bacSi} /> in the parent|||Vẽ <GhiChu key={bacSi.id} bacSi={bacSi} /> ở component cha',
-              'useEffect(() => setGhiChu(""), [bacSi.id]) inside GhiChu|||useEffect(() => setGhiChu(""), [bacSi.id]) bên trong GhiChu',
-              'useEffect(() => setGhiChu(""), []) inside GhiChu|||useEffect(() => setGhiChu(""), []) bên trong GhiChu',
-              'Wrap GhiChu in <StrictMode> so it mounts twice|||Bọc GhiChu trong <StrictMode> để nó mount hai lần',
+              'Render GhiChu with an effect that resets the note when bacSi.id changes|||Render GhiChu với effect xoá ghi chú khi bacSi.id đổi',
+              'Render GhiChu with an effect that clears the note on mount|||Render GhiChu với effect xoá ghi chú lúc mount',
+              'Render GhiChu inside StrictMode to trigger an extra mount|||Render GhiChu trong StrictMode để kích hoạt thêm lần mount',
             ],
             correctIndex: 0,
             points: 1,
@@ -3513,10 +3513,10 @@ ${slide('rx-04', 28, 'Bảng tra nhanh Chương 4')}
           {
             question: 'A booking request is sent by useEffect(() => { if (daGui) gui(); }, [daGui]), with daGui kept in the parent. In development (Strict Mode) the user clicks Send once, switches to another tab and back. How many requests were sent in the chapter’s test?|||Yêu cầu đặt lịch được gửi bởi useEffect(() => { if (daGui) gui(); }, [daGui]), daGui giữ ở component cha. Lúc phát triển (Strict Mode), người dùng bấm Gửi một lần, chuyển sang tab khác rồi quay lại. Test của chương gửi bao nhiêu yêu cầu?',
             options: [
-              '1 — the dependency did not change after the click|||1 — dependency không đổi sau cú bấm',
+              '1|||1',
               '3|||3',
-              '2 — Strict Mode doubles the click|||2 — Strict Mode nhân đôi cú bấm',
-              '0 — effects do not run when the component is hidden|||0 — effect không chạy khi component bị ẩn',
+              '2|||2',
+              '0|||0',
             ],
             correctIndex: 1,
             points: 1,
@@ -3526,9 +3526,9 @@ ${slide('rx-04', 28, 'Bảng tra nhanh Chương 4')}
             question: 'const boLoc = { chuyenKhoa, tuKhoa: "" }; useEffect(() => { setKetQua(locBacSi(ds, boLoc.chuyenKhoa, boLoc.tuKhoa)); }, [boLoc]); — rendered with chuyenKhoa = "nhi" in Chromium, nobody clicks. What did the chapter observe after 3 seconds?|||const boLoc = { chuyenKhoa, tuKhoa: "" }; useEffect(() => { setKetQua(locBacSi(ds, boLoc.chuyenKhoa, boLoc.tuKhoa)); }, [boLoc]); — vẽ với chuyenKhoa = "nhi" trong Chromium, không ai bấm gì. Sau 3 giây chương quan sát thấy gì?',
             options: [
               'The page crashed with a blank screen and an error overlay|||Trang sập, màn hình trắng kèm lớp báo lỗi',
-              '"2 bác sĩ", and the effect ran exactly once because the contents never change|||"2 bác sĩ", và effect chạy đúng một lần vì nội dung không bao giờ đổi',
-              '"6 bác sĩ" — the filter never applied|||"6 bác sĩ" — bộ lọc không bao giờ được áp dụng',
-              '"2 bác sĩ" on screen while console.error kept growing (945 after 3 s)|||Màn hình hiện "2 bác sĩ" trong khi console.error cứ tăng (945 sau 3 giây)',
+              'The page showed “2 bác sĩ” and the effect ran just once|||Trang hiện “2 bác sĩ” và effect chỉ chạy một lần',
+              'The page showed “6 bác sĩ” because the filter was never applied|||Trang hiện “6 bác sĩ” vì bộ lọc chưa được áp dụng',
+              'The page showed “2 bác sĩ” while the console kept logging errors|||Trang hiện “2 bác sĩ” trong khi console liên tục ghi lỗi',
             ],
             correctIndex: 3,
             points: 1,
@@ -3537,10 +3537,10 @@ ${slide('rx-04', 28, 'Bảng tra nhanh Chương 4')}
           {
             question: 'useEffect(() => { const id = setInterval(() => setGiay(giay + 1), 1000); return () => clearInterval(id); }, []); — what does the component show after 5 seconds?|||useEffect(() => { const id = setInterval(() => setGiay(giay + 1), 1000); return () => clearInterval(id); }, []); — sau 5 giây component hiện gì?',
             options: [
-              '5 giây — the interval runs five times|||5 giây — interval chạy năm lần',
-              '10 giây — Strict Mode doubles it|||10 giây — Strict Mode nhân đôi',
+              '5 giây|||5 giây',
+              '10 giây|||10 giây',
               '1 giây|||1 giây',
-              'It loops forever, because setGiay is called inside an effect|||Lặp vô hạn, vì setGiay được gọi trong effect',
+              '0 giây|||0 giây',
             ],
             correctIndex: 2,
             points: 1,
@@ -3549,10 +3549,10 @@ ${slide('rx-04', 28, 'Bảng tra nhanh Chương 4')}
           {
             question: 'Components A and B both call useLocalStorage("chung", 0). A calls its setter with 5. What do A, B and localStorage hold afterwards?|||Component A và B cùng gọi useLocalStorage("chung", 0). A gọi hàm đặt với giá trị 5. Sau đó A, B và localStorage chứa gì?',
             options: [
-              'A 5 · B 5 · storage 5 — same key, same state|||A 5 · B 5 · kho 5 — cùng khoá thì cùng state',
-              'A 5 · B 0 · storage 5|||A 5 · B 0 · kho 5',
-              'A 5 · B 0 · storage empty — effects do not run in tests|||A 5 · B 0 · kho trống — effect không chạy trong test',
-              'A 0 · B 0 · storage 5 — the state updates only after a reload|||A 0 · B 0 · kho 5 — state chỉ cập nhật sau khi tải lại',
+              'A 5 · B 5 · storage 5|||A 5 · B 5 · storage 5',
+              'A 5 · B 0 · storage 5|||A 5 · B 0 · storage 5',
+              'A 5 · B 0 · storage 0|||A 5 · B 0 · storage 0',
+              'A 0 · B 0 · storage 5|||A 0 · B 0 · storage 5',
             ],
             correctIndex: 1,
             points: 1,

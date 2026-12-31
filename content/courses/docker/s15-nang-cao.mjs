@@ -2333,8 +2333,8 @@ ${slide('dk-15', 28, 'Bảng tra nhanh Chương 15')}
             question: 'On your M1 Mac, a two-platform build spends 96 s in "RUN apk add gcc musl-dev" for linux/amd64 but 29 s for linux/arm64. The group also has an amd64 Linux machine reachable as "ssh linux-nha". What makes the amd64 half fast without changing the Dockerfile?|||Trên máy Mac M1, một lượt dựng hai nền tảng mất 96 giây ở "RUN apk add gcc musl-dev" cho linux/amd64 nhưng chỉ 29 giây cho linux/arm64. Nhóm còn có một máy Linux amd64 vào được bằng "ssh linux-nha". Cách nào làm nửa amd64 nhanh lên mà không sửa Dockerfile?',
             options: [
               'Build with --no-cache so BuildKit stops mixing the arm64 cache into the amd64 build|||Dựng với --no-cache để BuildKit thôi trộn cache arm64 vào bản dựng amd64',
-              'Give Docker Desktop more CPUs and memory; the emulator is limited by the VM size|||Cấp thêm CPU và RAM cho Docker Desktop; bộ giả lập bị giới hạn bởi kích thước máy ảo',
-              'Append the Linux machine as a builder node for linux/amd64 with docker buildx create --append … ssh://linux-nha|||Thêm máy Linux làm node của builder cho linux/amd64 bằng docker buildx create --append … ssh://linux-nha',
+              'Assign more CPU cores to Docker Desktop so the Mac can run the amd64 build without emulation|||Cấp thêm nhân CPU cho Docker Desktop để Mac chạy bản build amd64 mà không cần giả lập',
+              'Add the amd64 host as a buildx node so it builds the amd64 stage natively instead of using emulation|||Thêm host amd64 làm node buildx để máy đó build stage amd64 trực tiếp thay vì giả lập',
               'Switch the base image to a multi-arch one, because alpine:3.22 only ships arm64 packages|||Đổi sang ảnh nền đa kiến trúc, vì alpine:3.22 chỉ có gói arm64',
             ],
             correctIndex: 2, points: 1,
@@ -2343,9 +2343,9 @@ ${slide('dk-15', 28, 'Bảng tra nhanh Chương 15')}
           {
             question: 'The npm token you pass with --secret id=npm_token,env=NPM_TOKEN expired, so you exported a new one and rebuilt. The build log shows the "npm ci" step as CACHED and the image still has last week’s private packages. What is going on?|||Token npm mà bạn truyền bằng --secret id=npm_token,env=NPM_TOKEN đã hết hạn, bạn export token mới rồi dựng lại. Log bản dựng cho thấy bước "npm ci" là CACHED và ảnh vẫn chứa các gói riêng tư của tuần trước. Chuyện gì xảy ra?',
             options: [
-              'Secrets are not part of the cache key, so a new value does not re-run the step; use --no-cache-filter or bump an ARG before it|||Bí mật không nằm trong khoá cache, nên giá trị mới không làm bước đó chạy lại; dùng --no-cache-filter hoặc tăng một ARG đặt trước nó',
-              'The old token was written into a layer, and BuildKit reuses that layer until you delete the image|||Token cũ đã bị ghi vào một tầng, và BuildKit dùng lại tầng đó cho tới khi bạn xoá ảnh',
-              'env= secrets are read once per builder; you must recreate the builder after changing the variable|||Bí mật dạng env= chỉ được đọc một lần cho mỗi builder; phải tạo lại builder sau khi đổi biến',
+              'Secret values do not affect the cache key, so invalidate the affected stage with --no-cache-filter|||Giá trị secret không ảnh hưởng key cache nên bạn dùng --no-cache-filter để làm mới stage đó',
+              'The token was stored inside the cached layer, so deleting the local image will force BuildKit to read the new token|||Token nằm trong layer đã cache nên xoá image cục bộ sẽ buộc BuildKit đọc token mới',
+              'The builder reads secrets once, so recreate it to pick up the new value|||Builder đọc secret một lần nên bạn tạo lại builder để nhận giá trị mới',
               'BuildKit ignored --secret and read ~/.npmrc from the build context, which still holds the old token|||BuildKit đã bỏ qua --secret và đọc ~/.npmrc từ ngữ cảnh dựng, nơi vẫn còn token cũ',
             ],
             correctIndex: 0, points: 1,
@@ -2354,10 +2354,10 @@ ${slide('dk-15', 28, 'Bảng tra nhanh Chương 15')}
           {
             question: 'After "docker buildx create --name nhom --driver docker-container --use", "docker buildx build -t api:1 ." finishes successfully, but "docker run api:1" says "Unable to find image ’api:1’ locally". Why?|||Sau "docker buildx create --name nhom --driver docker-container --use", lệnh "docker buildx build -t api:1 ." chạy xong không lỗi, nhưng "docker run api:1" báo "Unable to find image ’api:1’ locally". Vì sao?',
             options: [
-              'The tag must include a registry, such as localhost:5000/api:1, whenever a custom builder is used|||Tag phải có registry, kiểu localhost:5000/api:1, mỗi khi dùng builder tuỳ chỉnh',
-              'docker-container builders can only produce multi-platform images, which docker run cannot start|||Builder docker-container chỉ tạo được ảnh đa nền tảng, thứ docker run không khởi động được',
-              'The build failed silently because the builder container has no access to the build context|||Bản dựng đã hỏng âm thầm vì container của builder không đọc được ngữ cảnh dựng',
-              'With the docker-container driver the result stays in the build cache unless you add --load or --push|||Với driver docker-container, kết quả chỉ nằm trong cache dựng trừ khi bạn thêm --load hoặc --push',
+              'The custom builder requires a registry prefix on the tag before it can save the result locally|||Builder tuỳ chỉnh cần tiền tố registry trong tag mới lưu được kết quả cục bộ',
+              'The driver only outputs images for multiple platforms|||Driver chỉ xuất image đa nền tảng',
+              'The builder lacked access to the build context|||Builder thiếu quyền truy cập build context',
+              'The result stays in the builder cache until you export it with --load or --push|||Kết quả nằm trong cache của builder đến khi bạn xuất bằng --load hoặc --push',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: BuildKit runs in its own container, separate from the image store; without an exporter it prints "No output specified with docker-container driver. Build result will only remain in the build cache". --load copies the result into docker images, --push sends it to a registry. The build did succeed, a registry is optional, and single-platform builds are perfectly possible.|||VI: BuildKit chạy trong container riêng, tách khỏi kho ảnh; không có đầu ra thì nó in "No output specified with docker-container driver. Build result will only remain in the build cache". --load chép kết quả vào docker images, --push đẩy lên registry. Bản dựng thật ra đã thành công, registry là tuỳ chọn, và dựng một nền tảng hoàn toàn được.',
@@ -2366,8 +2366,8 @@ ${slide('dk-15', 28, 'Bảng tra nhanh Chương 15')}
             question: 'The school gives your group one Linux VM. A teammate suggests "sudo usermod -aG docker" for all five members so nobody needs sudo. What is the real consequence?|||Trường cấp cho nhóm một máy ảo Linux. Một bạn đề nghị "sudo usermod -aG docker" cho cả năm thành viên để không ai cần sudo. Hệ quả thật là gì?',
             options: [
               'None beyond convenience: the docker group can only manage containers, never host files|||Chẳng gì ngoài sự tiện: nhóm docker chỉ quản lý được container, không bao giờ đụng file của máy chủ',
-              'Every member effectively gets root: one docker run can mount /etc/shadow or / into a uid-0 container|||Mọi thành viên thực chất có root: một lệnh docker run gắn được /etc/shadow hay / vào một container uid 0',
-              'Members can see each other’s containers, but seccomp and AppArmor prevent reading host files|||Thành viên thấy container của nhau, nhưng seccomp và AppArmor ngăn đọc file của máy chủ',
+              'Members effectively gain root because they can mount host files into a container they control|||Thành viên có quyền tương đương root vì họ gắn được file host vào container mình điều khiển',
+              'Members can manage containers but AppArmor and seccomp prevent them from reading any host files|||Thành viên quản lý được container nhưng AppArmor và seccomp chặn đọc file trên host',
               'It is safe as long as every container is started with --cap-drop ALL and a non-root USER|||An toàn miễn là mọi container được chạy với --cap-drop ALL và USER không phải root',
             ],
             correctIndex: 1, points: 1,
@@ -2377,8 +2377,8 @@ ${slide('dk-15', 28, 'Bảng tra nhanh Chương 15')}
             question: 'Under rootless Docker, a container running as root creates a file in a bind-mounted folder. Inside the container "ls -ln" shows owner 0; on the host it shows 1000. Which statement explains it?|||Dưới Docker rootless, một container chạy bằng root tạo một file trong thư mục được bind mount. Trong container "ls -ln" cho chủ là 0; trên máy chủ lại là 1000. Câu nào giải thích đúng?',
             options: [
               'Docker rewrites file ownership on every bind mount, on all platforms, to the calling user|||Docker viết lại chủ sở hữu file trên mọi bind mount, ở mọi nền tảng, thành user đã gọi lệnh',
-              'A user namespace maps uid 0 inside to uid 1000 outside, as /proc/self/uid_map "0 1000 1" shows|||Một user namespace ánh xạ uid 0 bên trong thành uid 1000 bên ngoài, như dòng "0 1000 1" của /proc/self/uid_map cho thấy',
-              'The container was not really root; rootless Docker silently adds --user 1000 to every run|||Container không thật sự là root; Docker rootless lặng lẽ thêm --user 1000 vào mọi lần chạy',
+              'The user namespace maps uid 0 in the container to the invoking user\'s uid 1000 on the host|||User namespace ánh xạ uid 0 trong container sang uid 1000 của người gọi trên host',
+              'Rootless Docker sets --user 1000 automatically and shows that account as root inside the container|||Docker rootless tự đặt --user 1000 rồi hiển thị tài khoản đó là root trong container',
               'The file is copied to the host after the container exits, and the copy is owned by the daemon|||File được chép ra máy chủ sau khi container thoát, và bản chép thuộc về daemon',
             ],
             correctIndex: 1, points: 1,
@@ -2388,9 +2388,9 @@ ${slide('dk-15', 28, 'Bảng tra nhanh Chương 15')}
             question: 'An admin adds "userns-remap": "default" to /etc/docker/daemon.json on the team server and restarts Docker. Now "docker image ls" is empty and people panic that all images were deleted. What happened?|||Một quản trị viên thêm "userns-remap": "default" vào /etc/docker/daemon.json trên server của nhóm rồi khởi động lại Docker. Giờ "docker image ls" rỗng và mọi người hoảng vì tưởng ảnh bị xoá hết. Chuyện gì đã xảy ra?',
             options: [
               'The restart pruned every image not used by a running container, as it always does|||Lần khởi động lại đã prune mọi ảnh không được container nào dùng, như mọi lần',
-              'The images were converted to the dockremap user and must be pulled again from the registry|||Các ảnh đã bị chuyển sang user dockremap và phải kéo lại từ registry',
+              'Docker converted the images to dockremap ownership and removed the tags until the next pull|||Docker chuyển quyền sở hữu image cho dockremap rồi bỏ tag đến lần pull tiếp theo',
               'The daemon failed to start and the CLI is talking to an empty rootless daemon instead|||Daemon không khởi động nổi và CLI đang nói chuyện với một daemon rootless rỗng',
-              'Remapped storage lives in a separate subdirectory, which masks the existing images until remapping is turned off|||Kho lưu trữ khi ánh xạ nằm ở một thư mục con riêng, che mất các ảnh cũ cho tới khi tắt ánh xạ',
+              'Docker now reads a separate storage directory for remapped users, hiding the previous image store|||Docker đọc thư mục lưu trữ riêng cho user đã ánh xạ nên kho image trước đó bị ẩn',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: The documentation says enabling userns-remap "effectively masks existing image and container layers", because remapped resources are stored in a subdirectory; the old images are still on disk and reappear when the option is removed. A daemon restart does not prune anything, and nothing was converted. Note also the side effect nobody announced: the restart stopped every running container.|||VI: Tài liệu ghi bật userns-remap "effectively masks existing image and container layers" (che mất tầng ảnh và container đang có), vì tài nguyên đã ánh xạ được lưu ở một thư mục con; ảnh cũ vẫn nằm trên đĩa và hiện lại khi bỏ tuỳ chọn. Khởi động lại daemon không prune gì, và chẳng có gì bị chuyển đổi. Để ý cả tác dụng phụ không ai báo trước: lần khởi động lại đã dừng mọi container đang chạy.',
@@ -2398,8 +2398,8 @@ ${slide('dk-15', 28, 'Bảng tra nhanh Chương 15')}
           {
             question: 'A swarm service has 3 replicas. You run "docker service update --image app:1.1 --update-parallelism 1 --update-delay 5s app" while users keep browsing. What do they experience, as measured in Lesson 15.3?|||Một service của swarm có 3 bản. Bạn chạy "docker service update --image app:1.1 --update-parallelism 1 --update-delay 5s app" trong lúc người dùng vẫn đang truy cập. Họ gặp gì, theo phép đo ở Bài 15.3?',
             options: [
-              'Nothing: tasks are replaced one at a time, the other two keep serving, and 150 requests gave 0 errors|||Không gì cả: task được thay từng cái một, hai cái kia vẫn phục vụ, và 150 request cho 0 lỗi',
-              'About 5 seconds of 502 errors per task, because each old task stops before the new one is ready|||Khoảng 5 giây lỗi 502 cho mỗi task, vì task cũ dừng trước khi task mới sẵn sàng',
+              'No failed requests because the other two replicas kept serving during each replacement|||Không có request lỗi vì hai replica còn lại vẫn phục vụ trong mỗi lần thay thế',
+              'Five seconds of failed requests per task because the old replica stops before the new one is ready|||Mỗi task có năm giây lỗi vì replica cũ dừng trước khi replica mới sẵn sàng',
               'One outage of 15 seconds while the manager pulls the new image on every node at once|||Một lần gián đoạn 15 giây trong lúc manager kéo ảnh mới về mọi nút cùng lúc',
               'Requests alternate between v1.0 and v1.1 forever until you run docker service rollback|||Request luân phiên giữa v1.0 và v1.1 mãi mãi cho tới khi bạn chạy docker service rollback',
             ],
@@ -2410,8 +2410,8 @@ ${slide('dk-15', 28, 'Bảng tra nhanh Chương 15')}
             question: 'You moved the team’s compose.yaml to "docker stack deploy". The API restarts in a loop with "ECONNREFUSED db:5432" for the first minute, although the file says depends_on: [db] and it worked under Compose. Why?|||Bạn chuyển compose.yaml của nhóm sang "docker stack deploy". API khởi động lại liên tục với "ECONNREFUSED db:5432" trong phút đầu, dù file có depends_on: [db] và nó chạy tốt dưới Compose. Vì sao?',
             options: [
               'Overlay networks need about a minute to learn service names, so early lookups always fail|||Mạng overlay cần khoảng một phút để học tên dịch vụ, nên tra cứu sớm luôn hỏng',
-              'stack deploy renames services with the stack prefix, so the host "db" does not exist in a stack|||stack deploy đổi tên dịch vụ kèm tiền tố stack, nên tên "db" không tồn tại trong stack',
-              'Swarm ignores depends_on without any warning; the API must retry and a healthcheck must gate readiness|||Swarm bỏ qua depends_on mà không cảnh báo gì; API phải tự thử lại và healthcheck phải báo khi nào sẵn sàng',
+              'Swarm adds the stack prefix to service names, so db cannot resolve without that prefix|||Swarm thêm tiền tố stack vào tên service nên thiếu tiền tố thì không phân giải được db',
+              'Swarm ignores depends_on, so the API can try to connect before Postgres is ready to accept connections|||Swarm bỏ qua depends_on nên API có thể kết nối trước khi Postgres sẵn sàng nhận kết nối',
               'The database secret was mounted as a file, so Postgres refuses connections until you restart it|||Bí mật của CSDL được gắn dạng file, nên Postgres từ chối kết nối cho tới khi bạn khởi động lại nó',
             ],
             correctIndex: 2, points: 1,
@@ -2420,10 +2420,10 @@ ${slide('dk-15', 28, 'Bảng tra nhanh Chương 15')}
           {
             question: 'In the group’s Kubernetes repo someone committed secret.yaml with data.password: TWF0S2hhdSMyMDI2 and says "it is fine, Secrets are encoded". What is the correct response?|||Trong repo Kubernetes của nhóm, ai đó commit secret.yaml với data.password: TWF0S2hhdSMyMDI2 và nói "không sao, Secret đã được mã hoá rồi". Phản hồi đúng là gì?',
             options: [
-              'It is fine as long as the repository is private, because base64 cannot be reversed without the key|||Không sao miễn repo để riêng tư, vì base64 không giải ngược được nếu thiếu khoá',
+              'Base64 requires a decoding key, so storing the value is safe if the repository remains private|||Base64 cần khoá giải mã nên lưu giá trị này an toàn nếu repository vẫn riêng tư',
               'It is fine because the API server encrypts every Secret with the cluster CA before storing it|||Không sao vì API server mã hoá mọi Secret bằng CA của cụm trước khi lưu',
               'Rename the field to stringData, which Kubernetes stores encrypted instead of encoded|||Đổi tên trường thành stringData, thứ Kubernetes lưu dạng mã hoá thay vì mã hoá base64',
-              'base64 is encoding, not encryption: base64 -d gives MatKhau#2026; remove it from Git and rotate the password|||base64 là mã hoá hiển thị, không phải mật mã: base64 -d ra MatKhau#2026; gỡ khỏi Git và đổi mật khẩu',
+              'Base64 is reversible, so rotate the password and remove the secret from the repository|||Base64 có thể giải mã nên bạn đổi mật khẩu và gỡ secret khỏi repository',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: One pipe through base64 -d printed the password in Lesson 15.4. The Kubernetes docs warn that Secrets are "by default, stored unencrypted" in etcd and readable by anyone who can create Pods in the namespace. A leaked value must be rotated, not just deleted, because Git history keeps it. stringData is only a convenience for writing plain text — it ends up in the same data field.|||VI: Một đường ống qua base64 -d đã in ra mật khẩu ở Bài 15.4. Tài liệu Kubernetes cảnh báo Secret "by default, stored unencrypted" (mặc định lưu không mã hoá) trong etcd và ai tạo được Pod trong namespace là đọc được. Giá trị đã lộ phải được thay, không chỉ xoá, vì lịch sử Git còn giữ nó. stringData chỉ là cách viết chữ trần cho tiện — rốt cuộc vẫn vào cùng trường data.',
@@ -2431,10 +2431,10 @@ ${slide('dk-15', 28, 'Bảng tra nhanh Chương 15')}
           {
             question: 'After "kompose convert" and "kubectl apply", the api Pod runs but logs "getaddrinfo ENOTFOUND db", while the db Pod is Running. Kompose had printed a warning. What is missing?|||Sau "kompose convert" và "kubectl apply", Pod api chạy nhưng log báo "getaddrinfo ENOTFOUND db", trong khi Pod db đang Running. Kompose đã in một cảnh báo. Thiếu gì?',
             options: [
-              'A NetworkPolicy allowing api to talk to db; Kubernetes blocks traffic between Pods by default|||Một NetworkPolicy cho phép api nói chuyện với db; Kubernetes mặc định chặn lưu lượng giữa các Pod',
-              'A Service named db: Kompose creates Services only for compose services with ports, so fix it with kubectl expose|||Một Service tên db: Kompose chỉ tạo Service cho dịch vụ compose có ports, nên sửa bằng kubectl expose',
-              'The depends_on ordering: api started first and cached a failed DNS answer until it is restarted|||Thứ tự depends_on: api khởi động trước và giữ câu trả lời DNS thất bại tới khi được khởi động lại',
-              'An Ingress for db, because only Ingress objects receive DNS names inside the cluster|||Một Ingress cho db, vì chỉ đối tượng Ingress mới có tên DNS bên trong cụm',
+              'A NetworkPolicy allowing DNS lookups because Kubernetes blocks them between Pods by default|||Thiếu NetworkPolicy cho phép tra DNS vì Kubernetes mặc định chặn tra cứu giữa các Pod',
+              'A Service named db because Kompose needs a port mapping to generate one|||Thiếu Service tên db vì Kompose cần ánh xạ cổng để tạo Service',
+              'A dependency rule to start db before api|||Thiếu luật phụ thuộc để chạy db trước api',
+              'An Ingress to register the db name in DNS|||Thiếu Ingress để đăng ký tên db trong DNS',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: Kompose warned that Service "db" would not be created because ports was not specified. In Compose every service name resolves; in Kubernetes only a Service gets a DNS name. After kubectl expose deploy db --port 5432, the same lookup returned 10.96.125.187. Pods can talk freely unless a NetworkPolicy says otherwise, and Ingress is for HTTP from outside, not internal names.|||VI: Kompose đã cảnh báo Service "db" sẽ không được tạo vì thiếu ports. Trong Compose tên dịch vụ nào cũng phân giải được; trong Kubernetes chỉ Service mới có tên DNS. Sau kubectl expose deploy db --port 5432, cùng phép tra cứu trả về 10.96.125.187. Các Pod nói chuyện tự do trừ khi có NetworkPolicy nói khác, còn Ingress là cho HTTP từ bên ngoài, không phải tên nội bộ.',

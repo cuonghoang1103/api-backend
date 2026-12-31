@@ -2408,9 +2408,9 @@ ${slide('dk-05', 30, 'Bảng tra nhanh Chương 5')}
           {
             question: 'A teammate fixes a typo in README.md and the next docker build spends two minutes in RUN npm ci. The Dockerfile is FROM → WORKDIR → COPY . . → RUN npm ci → CMD. What is going on?|||Một bạn sửa lỗi chính tả trong README.md và lượt docker build kế tiếp mất hai phút ở RUN npm ci. Dockerfile là FROM → WORKDIR → COPY . . → RUN npm ci → CMD. Chuyện gì đang xảy ra?',
             options: [
-              'BuildKit compares modification times, and editing any file makes every later step look new|||BuildKit so sánh giờ sửa file, và sửa file nào cũng làm mọi bước sau trông như mới',
-              'npm ci never uses the build cache, so it runs on every build no matter what changed|||npm ci không bao giờ dùng cache dựng, nên nó chạy ở mọi lượt bất kể đổi gì',
-              'COPY . . hashes every file in the context, README included; its key changed and the miss cascaded to npm ci|||COPY . . băm mọi file trong ngữ cảnh, gồm cả README; khoá của nó đổi và cú trượt lan xuống npm ci',
+              'BuildKit tracks the modification time of the project directory and invalidates every step|||BuildKit theo dõi giờ sửa thư mục dự án rồi làm mất hiệu lực cache của mọi bước',
+              'The npm ci step bypasses the cache because npm needs to verify dependencies on every build|||Bước npm ci bỏ qua cache vì npm cần kiểm tra dependency khi build',
+              'The COPY step includes README, so its new content changes the cache key and forces npm ci to run again|||Bước COPY lấy cả README nên nội dung mới làm đổi key cache và khiến npm ci chạy lại',
               'The README is larger than the build context limit, so BuildKit had to fall back to a full rebuild|||README lớn hơn giới hạn ngữ cảnh dựng, nên BuildKit phải lùi về dựng lại toàn bộ',
             ],
             correctIndex: 2, points: 1,
@@ -2419,8 +2419,8 @@ ${slide('dk-05', 30, 'Bảng tra nhanh Chương 5')}
           {
             question: 'In the Chapter 5 demo you run touch app.js (no content change) and build again. Which steps re-run?|||Trong ví dụ Chương 5, bạn chạy touch app.js (không đổi nội dung) rồi dựng lại. Bước nào chạy lại?',
             options: [
-              'None — COPY is keyed on file contents, not modification time, so every step is still CACHED|||Không bước nào — COPY khoá theo nội dung file chứ không theo giờ sửa, nên mọi bước vẫn CACHED',
-              'Only COPY app.js, because its modification time is part of the COPY cache key|||Chỉ COPY app.js, vì giờ sửa của nó là một phần khoá cache của COPY',
+              'None, because COPY ignores a change to modification time alone|||Không bước nào vì COPY bỏ qua thay đổi chỉ ở thời gian sửa file',
+              'COPY app.js and later steps, because the cache key includes the file\'s modification time|||COPY app.js và các bước sau vì key cache có cả thời gian sửa file',
               'Everything from FROM down, because touching a file invalidates the whole build context|||Mọi thứ từ FROM trở xuống, vì touch một file làm hỏng cả ngữ cảnh dựng',
               'Only CMD, because metadata instructions are always re-evaluated on every build|||Chỉ CMD, vì chỉ thị siêu dữ liệu luôn được tính lại ở mọi lượt dựng',
             ],
@@ -2432,8 +2432,8 @@ ${slide('dk-05', 30, 'Bảng tra nhanh Chương 5')}
             options: [
               'Nothing extra — an ARG only invalidates the lines that actually reference the variable|||Không có gì thêm — ARG chỉ làm hỏng những dòng thật sự nhắc tới biến đó',
               'Every step including FROM re-runs, because build arguments are part of the base image key|||Mọi bước kể cả FROM chạy lại, vì tham số dựng là một phần khoá của ảnh nền',
-              'Only the LABEL line changes, because COPY and RUN steps never see build arguments|||Chỉ dòng LABEL đổi, vì các bước COPY và RUN không bao giờ thấy tham số dựng',
-              'Every RUN after the ARG re-runs (the ARG is in its environment) — move the ARG just above the LABEL|||Mọi RUN sau ARG chạy lại (ARG nằm trong môi trường của nó) — dời ARG xuống ngay trên LABEL',
+              'Only LABEL changes because BuildKit tracks the lines that explicitly reference BUILD_DATE|||Chỉ LABEL đổi vì BuildKit theo dõi các dòng trực tiếp dùng BUILD_DATE',
+              'Each RUN after ARG runs again because the build argument is in its environment|||Mỗi RUN sau ARG chạy lại vì đối số build nằm trong môi trường của lệnh đó',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: BuildKit exposes declared ARGs to every later RUN, so their keys change even when the command never mentions the variable. Measured: WORKDIR and COPY stayed CACHED, RUN npm ci ran again (DONE 1.1s) and COPY app.js followed by cascade. "Only lines that reference it" is true for COPY/WORKDIR but not for RUN — that is the trap.|||VI: BuildKit đưa mọi ARG đã khai vào các RUN phía sau, nên khoá của chúng đổi dù câu lệnh chẳng nhắc tới biến. Đo thật: WORKDIR và COPY vẫn CACHED, RUN npm ci chạy lại (DONE 1.1s) và COPY app.js trượt theo. "Chỉ những dòng nhắc tới biến" đúng với COPY/WORKDIR nhưng sai với RUN — đó chính là cái bẫy.',
@@ -2441,10 +2441,10 @@ ${slide('dk-05', 30, 'Bảng tra nhanh Chương 5')}
           {
             question: 'You add git to RUN apt-get install -y curl git. The line above is a separate RUN apt-get update. The build fails with 404 Not Found on a package; the network is fine. Why?|||Bạn thêm git vào RUN apt-get install -y curl git. Dòng phía trên là một RUN apt-get update riêng. Lượt dựng hỏng với 404 Not Found cho một gói; mạng vẫn ổn. Vì sao?',
             options: [
-              'Debian removed git from its repositories, so the package really no longer exists|||Debian đã gỡ git khỏi kho, nên gói đó thật sự không còn nữa',
-              'RUN apt-get update has a fixed command string, so its weeks-old index stayed cached while install ran|||RUN apt-get update có chuỗi lệnh cố định, nên danh mục cũ hàng tuần vẫn nằm trong cache khi install chạy',
-              'apt needs sharing=locked on the layer, otherwise two RUN lines corrupt the package lists|||apt cần sharing=locked trên tầng, không thì hai dòng RUN làm hỏng danh mục gói',
-              'The Docker Hub rate limit blocks apt downloads after too many builds in one day|||Giới hạn tần suất của Docker Hub chặn apt tải về sau quá nhiều lượt dựng trong ngày',
+              'The new git package is missing from the Debian repositories for this base image|||Kho Debian của image nền này thiếu gói git vừa thêm',
+              'The cached apt-get update layer contains an outdated package index, so apt tries to fetch an old version|||Layer apt-get update trong cache chứa danh mục gói đã cũ nên apt tìm cách tải phiên bản cũ',
+              'The package list needs sharing=locked to keep consecutive RUN instructions from corrupting it|||Danh sách gói cần sharing=locked để các lệnh RUN liên tiếp không làm hỏng nó',
+              'The Docker Hub pull limit also blocks apt downloads once the build quota is exceeded|||Hạn mức pull Docker Hub cũng chặn apt tải gói khi vượt hạn mức build',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: RUN is keyed on its command string, which never changes for apt-get update, so the cached result — an old package index — is reused and points at versions that were since replaced. Put update and install in one RUN. sharing=locked is a real option, but for cache mounts shared between concurrent builds, not for layers.|||VI: RUN khoá theo chuỗi lệnh, mà với apt-get update thì chuỗi đó không bao giờ đổi, nên kết quả trong cache — một danh mục gói cũ — được dùng lại và trỏ tới những phiên bản đã bị thay. Hãy để update và install trong CÙNG một RUN. sharing=locked là tuỳ chọn có thật, nhưng dành cho cache mount dùng chung giữa các lượt dựng song song, không phải cho tầng.',
@@ -2454,8 +2454,8 @@ ${slide('dk-05', 30, 'Bảng tra nhanh Chương 5')}
             options: [
               'The mount needs sharing=locked so two builds do not overwrite each other’s dist folder|||Mount cần sharing=locked để hai lượt dựng không ghi đè thư mục dist của nhau',
               'The mount needs uid=1000,gid=1000, otherwise npm run build cannot write its output there|||Mount cần uid=1000,gid=1000, không thì npm run build không ghi được output vào đó',
-              'Nothing in a cache mount becomes part of a layer, so dist/ is empty in the image — write it to a normal path|||Không gì trong cache mount thành tầng, nên dist/ rỗng trong ảnh — hãy ghi nó vào đường dẫn bình thường',
-              'The build cache kept an old dist/ from a previous build; rebuild once with --no-cache to refresh it|||Cache dựng giữ một dist/ cũ từ lượt trước; dựng lại một lần với --no-cache để làm mới',
+              'The cache mount keeps dist outside the image layer, so write output to a normal directory|||Cache mount giữ dist ngoài layer image nên bạn ghi kết quả vào thư mục thường',
+              'The cache mount contains an older build, so use --no-cache to include the new dist in the image|||Cache mount chứa bản build cũ nên bạn dùng --no-cache để đưa dist mới vào image',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: A cache mount exists only while that RUN executes. Reproduced in the chapter: inside the step ls showed index.js, one step later /app/dist did not exist. Cache mounts are for inputs you would otherwise re-download (~/.npm). --no-cache would not help — the output would vanish the same way.|||VI: Cache mount chỉ tồn tại trong lúc lệnh RUN đó chạy. Đã tái hiện trong chương: bên trong bước, ls thấy index.js; sang bước sau, /app/dist không tồn tại. Cache mount dành cho đầu vào mà nếu không thì phải tải lại (~/.npm). --no-cache không giúp gì — output vẫn biến mất y như thế.',
@@ -2463,21 +2463,21 @@ ${slide('dk-05', 30, 'Bảng tra nhanh Chương 5')}
           {
             question: 'Your Dockerfile is already ordered correctly (manifests, npm ci, then source). What does adding --mount=type=cache,target=/root/.npm to the npm ci line change?|||Dockerfile của bạn đã sắp đúng thứ tự (file khai báo, npm ci, rồi mã). Thêm --mount=type=cache,target=/root/.npm vào dòng npm ci làm thay đổi gì?',
             options: [
-              'When package.json changes, npm ci still runs but reuses downloaded tarballs — 63 s became 9 s in the chapter|||Khi package.json đổi, npm ci vẫn chạy nhưng dùng lại gói đã tải — trong chương 63 s còn 9 s',
-              'npm ci is skipped on every future build, even when package.json and the lockfile change|||npm ci được bỏ qua ở mọi lượt sau, kể cả khi package.json và lockfile đổi',
-              'node_modules moves out of the image into the cache, so the final image becomes much smaller|||node_modules chuyển ra khỏi ảnh vào cache, nên ảnh cuối nhỏ đi rất nhiều',
-              'The npm cache is exported with --cache-to, so fresh CI runners also skip the downloads|||Bộ đệm npm được xuất cùng --cache-to, nên máy CI mới tinh cũng khỏi phải tải',
+              'The npm ci step can reuse downloaded packages when dependency files change|||Bước npm ci có thể dùng lại gói đã tải khi file khai báo dependency đổi',
+              'The npm ci step stays cached even when package.json and the lockfile change|||Bước npm ci vẫn dùng cache dù package.json và lockfile đổi',
+              'The build stores node_modules in the cache mount instead of the final image|||Bản build lưu node_modules trong cache mount thay vì image cuối',
+              'The exported layer cache includes the npm cache mount so fresh CI runners can reuse its downloads|||Cache layer xuất ra chứa cả cache mount của npm nên runner CI mới dùng lại được gói đã tải',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: Ordering makes a miss rare; a cache mount makes a miss cheap. On a source edit npm ci is already CACHED, so the mount changes nothing there; when the manifest changes, npm ci runs but copies tarballs locally (measured 63.4 s → 9.3 s on 898 packages). The CI option is the tempting one: cache mounts are builder-local and are NOT exported by --cache-to.|||VI: Thứ tự làm cú trượt hiếm; cache mount làm cú trượt rẻ. Khi sửa mã, npm ci vốn đã CACHED nên mount không đổi gì ở đó; khi file khai báo đổi, npm ci chạy nhưng chép gói từ máy (đo 63,4 s → 9,3 s với 898 gói). Phương án CI là cái hấp dẫn nhất: cache mount chỉ nằm trong builder và KHÔNG được --cache-to xuất ra.',
           },
           {
-            question: 'A step running as USER node uses RUN --mount=type=cache,target=/home/node/.npm npm ci and fails with npm error code EACCES … Your cache folder contains root-owned files. What is the right fix?|||Một bước chạy bằng USER node dùng RUN --mount=type=cache,target=/home/node/.npm npm ci và hỏng với npm error code EACCES … Your cache folder contains root-owned files. Cách sửa đúng là gì?',
+            question: 'A step running as USER node uses RUN --mount=type=cache,target=/home/node/.npm npm ci and fails with npm error code EACCES. How should you configure a fresh cache mount while keeping USER node?|||Bước chạy với USER node dùng RUN --mount=type=cache,target=/home/node/.npm npm ci và báo npm error code EACCES. Bạn cấu hình cache mount mới thế nào để giữ USER node?',
             options: [
-              'Add RUN sudo chown -R 1000:1000 /home/node/.npm before the install, as npm suggests|||Thêm RUN sudo chown -R 1000:1000 /home/node/.npm trước bước cài, đúng như npm gợi ý',
-              'Downgrade npm, because the message says a bug in older npm versions created the files|||Hạ phiên bản npm, vì thông báo nói con bọ của npm bản cũ đã tạo ra các file đó',
+              'Run sudo chown before mounting the cache|||Chạy sudo chown trước khi gắn cache',
+              'Downgrade npm to avoid root-owned files|||Hạ phiên bản npm để tránh file thuộc root',
               'Remove USER node from the Dockerfile so the whole image runs as root instead|||Bỏ USER node khỏi Dockerfile để cả ảnh chạy bằng root thay thế',
-              'Mount with uid=1000,gid=1000 — a new cache mount is owned by root unless you say otherwise|||Gắn mount kèm uid=1000,gid=1000 — cache mount mới thuộc root trừ khi bạn nói khác',
+              'Mount with uid=1000,gid=1000 so the fresh cache belongs to node|||Gắn với uid=1000,gid=1000 để cache mới thuộc về node',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: The mount directory is created owned by root; the node user (UID 1000) cannot write to it. Reproduced in the chapter: touch gave Permission denied, and the same step printed ok after adding uid=1000,gid=1000. npm’s own hint (sudo chown) is misleading: there is no sudo in the image, and the ownership belongs to the mount, not to files npm created.|||VI: Thư mục mount được tạo thuộc root; người dùng node (UID 1000) không ghi vào được. Đã tái hiện trong chương: touch báo Permission denied, và cùng bước đó in ok sau khi thêm uid=1000,gid=1000. Gợi ý của chính npm (sudo chown) gây lạc hướng: trong ảnh không có sudo, và quyền sở hữu thuộc về cái mount chứ không phải file npm tạo.',
@@ -2485,21 +2485,21 @@ ${slide('dk-05', 30, 'Bảng tra nhanh Chương 5')}
           {
             question: 'CI builds a two-stage Dockerfile with cache-to: type=gha (default mode). After any source edit, the build stage re-runs npm ci on every run. Why?|||CI dựng một Dockerfile hai stage với cache-to: type=gha (mode mặc định). Sau mỗi lần sửa mã, stage dựng lại chạy npm ci ở mọi lượt. Vì sao?',
             options: [
-              'GitHub’s cache is scoped per commit, so each new commit starts from an empty cache|||Cache của GitHub giới hạn theo từng commit, nên mỗi commit mới bắt đầu từ cache rỗng',
-              'mode=min exports only the final stage’s layers; npm ci lives in the build stage — use mode=max|||mode=min chỉ xuất tầng của stage cuối; npm ci nằm ở stage dựng — hãy dùng mode=max',
-              'type=gha cannot store multi-stage builds, so the registry backend is the only option|||type=gha không lưu được dựng nhiều stage, nên chỉ còn cách dùng backend registry',
-              'The cache tag must equal the image tag, otherwise BuildKit never finds the exported layers|||Tag của cache phải trùng tag của ảnh, không thì BuildKit không bao giờ tìm thấy tầng đã xuất',
+              'GitHub gives each commit a new cache, so the build cannot reuse layers from the previous commit|||GitHub cấp cache mới cho mỗi commit nên build không dùng lại được layer từ commit trước',
+              'The default mode=min excludes intermediate layers such as the npm ci step|||Chế độ mặc định mode=min bỏ qua layer trung gian như bước npm ci',
+              'The gha backend handles single-stage builds only|||Backend gha chỉ xử lý build một stage',
+              'The cache tag must match the image tag|||Tag cache phải khớp tag image',
             ],
             correctIndex: 1, points: 1,
-            explanation: 'EN: Measured in the chapter on a fresh builder: mode=min exported 58 MB and the rebuild ran npm ci again (DONE 30.7s, 38.9 s total); mode=max exported 332 MB and npm ci was CACHED (19.8 s). GitHub’s cache is scoped per branch with fallback to the default branch, not per commit, so the first option describes something that does not happen.|||VI: Đo trong chương trên builder mới tinh: mode=min xuất 58 MB và lượt dựng lại chạy npm ci lần nữa (DONE 30.7s, tổng 38,9 s); mode=max xuất 332 MB và npm ci là CACHED (19,8 s). Cache của GitHub giới hạn theo nhánh, có lùi về nhánh mặc định, chứ không theo commit, nên phương án đầu mô tả một chuyện không xảy ra.',
+            explanation: 'EN: Measured in the chapter on a fresh builder: mode=min exported 58 MB and the rebuild ran npm ci again (DONE 30.7s, 38.9 s total); mode=max exported 332 MB and npm ci was CACHED (19.8 s). GitHub’s cache is scoped per branch with fallback to the default branch, not per commit, so a new commit alone does not clear the cache.|||VI: Đo trong chương trên builder mới tinh: mode=min xuất 58 MB và lượt dựng lại chạy npm ci lần nữa (DONE 30.7s, tổng 38,9 s); mode=max xuất 332 MB và npm ci là CACHED (19,8 s). Cache của GitHub giới hạn theo nhánh, có lùi về nhánh mặc định, chứ không theo commit, nên commit mới không tự xoá cache.',
           },
           {
             question: 'A blog post says: "the default docker driver silently ignores --cache-to". On Docker Desktop with Engine 29 (containerd image store) you run docker build --cache-to type=local,dest=./bc,mode=max -t app . What actually happens?|||Một bài blog nói: "driver docker mặc định lặng lẽ phớt lờ --cache-to". Trên Docker Desktop với Engine 29 (kho ảnh containerd), bạn chạy docker build --cache-to type=local,dest=./bc,mode=max -t app . Thật ra chuyện gì xảy ra?',
             options: [
-              'The flag is ignored and ./bc is never created, exactly as the post says|||Cờ bị bỏ qua và ./bc không bao giờ được tạo, đúng như bài blog nói',
-              'It always fails with Cache export is not supported until you create a new builder|||Nó luôn hỏng với Cache export is not supported cho tới khi bạn tạo builder mới',
-              'The cache is exported to ./bc; only engines on the old overlay2 store refuse, with an error|||Cache được xuất ra ./bc; chỉ engine còn dùng kho overlay2 cũ mới từ chối, kèm thông báo lỗi',
-              'Only type=inline works with the default driver, so the command silently switches to inline|||Chỉ type=inline chạy với driver mặc định, nên lệnh lặng lẽ chuyển sang inline',
+              'The driver ignores the flag and skips ./bc|||Driver bỏ qua cờ và không tạo ./bc',
+              'The driver rejects the cache export option|||Driver từ chối tuỳ chọn xuất cache',
+              'The containerd store supports exporting the cache to ./bc with the default driver|||Kho containerd hỗ trợ xuất cache vào ./bc bằng driver mặc định',
+              'The default driver silently switches to inline cache because it cannot write a local cache directory|||Driver mặc định tự chuyển sang cache inline vì không ghi được thư mục cache cục bộ',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: Run on the course Mac, it printed exporting cache to client directory … sending cache export 0.8s done. Docker’s docs: the docker driver supports inline, local, registry and gha only with the containerd image store. Without it, buildx fails with Cache export is not supported — an error, never silence. The "always fails" option was true for older setups, not for Docker 29 defaults.|||VI: Chạy trên máy Mac của khoá, nó in exporting cache to client directory … sending cache export 0.8s done. Tài liệu Docker: driver docker hỗ trợ inline, local, registry và gha chỉ khi bật kho ảnh containerd. Không có nó, buildx hỏng với Cache export is not supported — một lỗi, không bao giờ im lặng. Phương án "luôn hỏng" đúng với cấu hình cũ, không đúng với mặc định của Docker 29.',
@@ -2507,8 +2507,8 @@ ${slide('dk-05', 30, 'Bảng tra nhanh Chương 5')}
           {
             question: 'On your M1 Mac, docker build --platform linux/amd64 for the VPS is roughly ten times slower on the compile step than on a teammate’s Linux laptop. docker version --format "{{.Server.Arch}}" prints arm64. Best explanation?|||Trên Mac M1 của bạn, docker build --platform linux/amd64 cho VPS chậm chừng mười lần ở bước biên dịch so với laptop Linux của bạn cùng nhóm. docker version --format "{{.Server.Arch}}" in arm64. Giải thích tốt nhất?',
             options: [
-              'Emulation: amd64 instructions are translated on an arm64 host — build natively (CI/amd64 machine) or cross-compile|||Giả lập: lệnh amd64 được phiên dịch trên máy arm64 — hãy dựng native (CI/máy amd64) hoặc biên dịch chéo',
-              'A missing .dockerignore makes the Mac send node_modules, which slows every step down|||Thiếu .dockerignore làm Mac gửi cả node_modules, khiến mọi bước chậm theo',
+              'The arm64 host emulates amd64 instructions during compilation|||Host arm64 giả lập lệnh amd64 trong lúc biên dịch',
+              'The build context includes node_modules, so the compiler spends time transferring those files|||Build context chứa node_modules nên trình biên dịch mất thời gian chuyển các file đó',
               'The Mac uses mode=min by default, so the compile layer is never kept between builds|||Mac mặc định dùng mode=min, nên tầng biên dịch không bao giờ được giữ giữa các lượt',
               'Docker Desktop’s build cache is full, so BuildKit throttles CPU until you prune it|||Cache dựng của Docker Desktop đã đầy, nên BuildKit bóp CPU cho tới khi bạn tỉa nó',
             ],

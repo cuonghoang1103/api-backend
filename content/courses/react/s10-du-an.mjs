@@ -1711,8 +1711,8 @@ ${slide('rx-10', 28, 'Bảng tra nhanh Chương 10')}
         {
           question: "The week grid needs its rows: the clinic's hours (08:00, 09:30, 14:00, 15:30). Where should they live?|||Lưới tuần cần các hàng: giờ khám của phòng khám (08:00, 09:30, 14:00, 15:30). Chúng nên nằm ở đâu?",
           options: [
-            "In a constant GIO in LuoiLichTuan, because they rarely change|||Trong hằng GIO ở LuoiLichTuan, vì hiếm khi đổi",
-            "Nowhere: derive them during render from the slots the server returned|||Không ở đâu cả: tính ra lúc render từ các khung giờ máy chủ trả về",
+            "Keep the hours in a constant because the clinic rarely changes them|||Giữ giờ trong hằng số vì phòng khám hiếm khi đổi giờ",
+            "Derive the hours from the slots returned by the server during each render|||Suy ra giờ từ các khung giờ server trả về trong mỗi lần render",
             "In a Zustand store, so every page sees the same hours|||Trong store Zustand, để mọi trang thấy cùng giờ",
             "In useState, initialised from the first day's data|||Trong useState, khởi tạo từ dữ liệu của ngày đầu tiên",
           ],
@@ -1723,9 +1723,9 @@ ${slide('rx-10', 28, 'Bảng tra nhanh Chương 10')}
         {
           question: "Why does useLichTuan call useQueries with an array of six queries instead of calling useQuery inside ngays.map(...)?|||Vì sao useLichTuan gọi useQueries với mảng sáu query thay vì gọi useQuery trong ngays.map(...)?",
           options: [
-            "useQuery cannot run in parallel; useQueries can|||useQuery không chạy song song được; useQueries thì được",
-            "useQueries is faster because it sends one HTTP request for all six days|||useQueries nhanh hơn vì gửi một request HTTP cho cả sáu ngày",
-            "Hooks must be called the same number of times in the same order every render; a loop of hooks breaks that as soon as the length changes|||Hook phải được gọi cùng số lần, cùng thứ tự ở mọi lần render; hook trong vòng lặp phá luật đó ngay khi độ dài đổi",
+            "The useQueries hook runs requests in parallel while useQuery runs them in sequence|||Hook useQueries chạy request song song còn useQuery chạy tuần tự",
+            "The useQueries hook combines all six days into a single HTTP request|||Hook useQueries gộp cả sáu ngày vào một request HTTP",
+            "The number of hook calls would change when the array length changes|||Số lần gọi hook sẽ đổi khi độ dài mảng thay đổi",
             "useQuery does not accept a queryKey that contains a date|||useQuery không nhận queryKey có chứa ngày",
           ],
           correctIndex: 2,
@@ -1735,9 +1735,9 @@ ${slide('rx-10', 28, 'Bảng tra nhanh Chương 10')}
         {
           question: "After the week grid was finished, clicking a free cell on Tuesday 06/10 opened the booking page with 'Không tìm thấy khung giờ này'. What was the cause?|||Lưới tuần xong, bấm một ô trống thứ Ba 06/10 thì trang đặt lịch hiện 'Không tìm thấy khung giờ này'. Nguyên nhân là gì?",
           options: [
-            "TrangDatLich read the date with docNgay, which silently turns any day outside the three-day picker into 2026-10-01|||TrangDatLich đọc ngày bằng docNgay, hàm này âm thầm đổi mọi ngày ngoài bộ chọn ba ngày thành 2026-10-01",
-            "The mock server does not generate slots for dates after 03/10|||Máy chủ giả không sinh khung giờ cho ngày sau 03/10",
-            "The link in the grid forgot the ?ngay= parameter|||Link trong lưới quên tham số ?ngay=",
+            "The docNgay helper replaced 06/10 with 01/10 because the date fell outside the picker|||Hàm docNgay đổi 06/10 thành 01/10 vì ngày đó nằm ngoài phạm vi chọn",
+            "The mock server stopped generating slots after the third day of October|||Server giả lập ngừng tạo khung giờ sau ngày 3 tháng 10",
+            "The link in the grid omitted the ngay parameter so the page used the default date|||Liên kết trên lưới thiếu tham số ngay nên trang dùng ngày mặc định",
             "The route /dat-lich/:khungGioId is behind the login gate|||Route /dat-lich/:khungGioId nằm sau cổng đăng nhập",
           ],
           correctIndex: 0,
@@ -1748,9 +1748,9 @@ ${slide('rx-10', 28, 'Bảng tra nhanh Chương 10')}
           question: "The grid already hides slots that clash with the user's own appointments. Why must the server still return 409 'Bạn đã có một lịch khác vào đúng giờ này'?|||Lưới đã ẩn các giờ trùng với lịch của chính người dùng. Vì sao máy chủ vẫn phải trả 409 'Bạn đã có một lịch khác vào đúng giờ này'?",
           options: [
             "Because React may skip the client check when React Compiler is on|||Vì React có thể bỏ qua phép kiểm ở client khi bật React Compiler",
-            "It does not need to; the client check is enough for a single-page app|||Không cần; kiểm ở client là đủ cho một SPA",
+            "The server can rely on the client because all tabs share one cache|||Server có thể dựa vào client vì mọi tab dùng chung cache",
             "Because 409 is faster than a client check|||Vì 409 nhanh hơn kiểm ở client",
-            "The client only knows its cache: another tab, another phone or a 30-second-old cache can hold a clash it cannot see|||Client chỉ biết cache của nó: tab khác, điện thoại khác hay cache cũ 30 giây có thể chứa lịch trùng mà nó không thấy",
+            "The client's cache may miss a booking from another tab|||Cache phía client có thể thiếu lịch đặt từ tab khác",
           ],
           correctIndex: 3,
           points: 1,
@@ -1759,8 +1759,8 @@ ${slide('rx-10', 28, 'Bảng tra nhanh Chương 10')}
         {
           question: "useDoiGio is changed from onSettled to onSuccess for its invalidateQueries. What does the user see after a 409 'Khung giờ này vừa có người đặt'?|||useDoiGio bị đổi invalidateQueries từ onSettled sang onSuccess. Sau một lần 409 'Khung giờ này vừa có người đặt', người dùng thấy gì?",
           options: [
-            "The same as before: the grid refetches because the error clears the cache|||Như cũ: lưới tải lại vì lỗi xoá cache",
-            "The error message, but the grid still shows the lost slot as free, because nothing refetched the slots|||Dòng báo lỗi, nhưng lưới vẫn hiện ô vừa mất là còn trống, vì không có gì tải lại khung giờ",
+            "An error message followed by a fresh grid because the cache clears on errors|||Thông báo lỗi rồi lưới cập nhật vì cache bị xoá khi có lỗi",
+            "An error message and the slot still shown as free|||Thông báo lỗi và khung giờ vẫn hiện là trống",
             "A blank page, because the error reaches the error boundary|||Trang trắng, vì lỗi chạy tới error boundary",
             "An automatic retry that succeeds the second time|||Tự thử lại và lần hai thành công",
           ],
@@ -1771,9 +1771,9 @@ ${slide('rx-10', 28, 'Bảng tra nhanh Chương 10')}
         {
           question: "In Chromium, switching weeks recorded Profiler [mount 0.6ms], a new <table> node, and 408 ms without a table. What is the real problem?|||Trên Chromium, đổi tuần ghi được Profiler [mount 0.6ms], một nút <table> mới, và 408 ms không có bảng. Vấn đề thật là gì?",
           options: [
-            "The grid renders too slowly and needs memo|||Lưới render quá chậm, cần memo",
+            "The table takes too long to render because every cell needs to be memoised|||Bảng render chậm vì từng ô cần được bọc bằng memo",
             "The network is slow; nothing can be done in React|||Mạng chậm; React không làm gì được",
-            "The grid is thrown away and rebuilt: while loading, a different element replaced the table, so the page collapses and jumps|||Lưới bị vứt đi dựng lại: lúc đang tải, một phần tử khác thế chỗ bảng, nên trang sụp xuống rồi nhảy lại",
+            "The table unmounts during loading and the page jumps|||Bảng bị unmount khi tải nên trang nhảy vị trí",
             "The Profiler is wrong in production builds|||Profiler báo sai trên bản build production",
           ],
           correctIndex: 2,
@@ -1783,10 +1783,10 @@ ${slide('rx-10', 28, 'Bảng tra nhanh Chương 10')}
         {
           question: "The reschedule page first loads the appointment, then the week. The first version called useLichTuan(lh?.bacSiId ?? '', tuan) with enabled: !daQua(ngay). What happened in the tests?|||Trang đổi giờ tải lịch hẹn trước rồi mới tải tuần. Bản đầu gọi useLichTuan(lh?.bacSiId ?? '', tuan) với enabled: !daQua(ngay). Chuyện gì xảy ra trong test?",
           options: [
-            "Requests to /api/bac-si//khung-gio were sent; MSW printed errors, but every test stayed green|||Request tới /api/bac-si//khung-gio được gửi; MSW in lỗi, nhưng mọi test vẫn xanh",
+            "MSW logged requests with an empty doctor id but tests passed|||MSW ghi log request thiếu ID bác sĩ nhưng test vẫn qua",
             "TypeScript refused to compile because '' is not a doctor id|||TypeScript không cho biên dịch vì '' không phải mã bác sĩ",
             "The page crashed into the error boundary|||Trang sập vào error boundary",
-            "Nothing: TanStack Query never runs a query whose key contains an empty string|||Không gì cả: TanStack Query không bao giờ chạy query có key chứa chuỗi rỗng",
+            "TanStack Query skipped the requests because the query key contained an empty string|||TanStack Query bỏ qua request vì key truy vấn chứa chuỗi rỗng",
           ],
           correctIndex: 0,
           points: 1,
@@ -1795,10 +1795,10 @@ ${slide('rx-10', 28, 'Bảng tra nhanh Chương 10')}
         {
           question: "A test adds server.use(http.get('/api/bac-si/:id/khung-gio', resolver, { once: true })), where the resolver returns undefined for every day except 02/10, which gets a 500. The page asks for 01/10, 02/10, 03/10. What does 02/10 receive?|||Một test thêm server.use(http.get('/api/bac-si/:id/khung-gio', resolver, { once: true })), resolver trả undefined cho mọi ngày trừ 02/10 thì trả 500. Trang hỏi 01/10, 02/10, 03/10. Ngày 02/10 nhận gì?",
           options: [
-            "500, because once counts only responses the handler actually returned|||500, vì once chỉ đếm các response mà handler thật sự trả",
-            "200 from the normal handler: once was used up by the first matching request (01/10), which returned undefined|||200 từ handler thường: once đã bị tiêu ở request khớp đầu tiên (01/10), vốn trả undefined",
-            "A network error, because an undefined response is not allowed|||Lỗi mạng, vì response undefined là không hợp lệ",
-            "500 for every day, because the handler matched all three|||500 cho mọi ngày, vì handler khớp cả ba",
+            "500 because only a request that receives a response counts toward once|||500 vì chỉ request nhận phản hồi mới được tính vào once",
+            "200 because the first match used up the one-time handler|||200 vì request khớp đầu tiên đã dùng hết lượt của handler",
+            "502 because the handler returned undefined on the first request|||502 vì handler trả undefined ở request đầu",
+            "500 because the same handler answered all three requests|||500 vì cùng handler trả lời cả ba request",
           ],
           correctIndex: 1,
           points: 1,
@@ -1807,10 +1807,10 @@ ${slide('rx-10', 28, 'Bảng tra nhanh Chương 10')}
         {
           question: "nginx has one location with try_files $uri $uri/ /index.html. What does a request for /assets/khong-co.js return?|||nginx có đúng một location với try_files $uri $uri/ /index.html. Request tới /assets/khong-co.js trả về gì?",
           options: [
-            "404, because nginx knows .js files are assets|||404, vì nginx biết file .js là asset",
+            "404 because nginx treats a .js path as a missing asset|||404 vì nginx coi đường dẫn .js là tài nguyên bị thiếu",
             "301 redirect to /|||301 chuyển hướng về /",
             "403, because the file is outside the root|||403, vì file nằm ngoài thư mục gốc",
-            "200 with the HTML of index.html — the browser then fails with a MIME-type error for the module script|||200 kèm HTML của index.html — rồi trình duyệt báo lỗi MIME type cho module script",
+            "200 with the HTML from index.html|||200 với HTML của index.html",
           ],
           correctIndex: 3,
           points: 1,
@@ -1821,8 +1821,8 @@ ${slide('rx-10', 28, 'Bảng tra nhanh Chương 10')}
           options: [
             "Shows TrangLoi, the route error boundary, with the 404 message|||Hiện TrangLoi, error boundary của route, kèm thông báo 404",
             "Retries the same chunk URL three times|||Thử lại đúng URL chunk đó ba lần",
-            "Reloads once, directly to the URL the user was navigating to (router.state.navigation.location), unless it already reloaded in the last 10 seconds|||Tải lại một lần, thẳng tới URL người dùng đang định mở (router.state.navigation.location), trừ khi vừa tự tải lại trong 10 giây",
-            "Reloads the current page in a loop until the chunk appears|||Tải lại trang hiện tại liên tục cho tới khi chunk xuất hiện",
+            "It reloads the target URL once with a ten-second guard|||Nó tải lại URL đích một lần và chặn lặp trong 10 giây",
+            "It reloads the current URL repeatedly until the old chunk is available|||Nó tải lại URL hiện tại liên tục đến khi có chunk cũ",
           ],
           correctIndex: 2,
           points: 1,

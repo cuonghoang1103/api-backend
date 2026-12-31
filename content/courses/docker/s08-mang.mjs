@@ -2659,10 +2659,10 @@ ${slide('dk-08', 31, 'Bảng tra nhanh Chương 8')}
           {
             question: 'A SWP391 teammate starts the API and Postgres with two separate `docker run` commands (no `--network`). The API logs `getaddrinfo ENOTFOUND db`, yet the same pair works under `docker compose up`. What is the real cause?|||Bạn cùng nhóm SWP391 chạy API và Postgres bằng hai lệnh `docker run` rời (không có `--network`). API báo `getaddrinfo ENOTFOUND db`, nhưng cùng hai dịch vụ đó chạy bằng `docker compose up` thì được. Nguyên nhân thật là gì?',
             options: [
-              'The db container has not published 5432 with -p, so its name is hidden from other containers|||Container db chưa công bố 5432 bằng -p, nên tên của nó bị giấu khỏi các container khác',
-              'Both sit on the default bridge, whose resolv.conf points at the host DNS — only user-defined networks get the 127.0.0.11 resolver|||Cả hai nằm trên bridge mặc định, nơi resolv.conf trỏ ra DNS máy chủ — chỉ mạng tự tạo mới có bộ phân giải 127.0.0.11',
-              'The Postgres image lacks an EXPOSE 5432 line, so Docker never registers its name in DNS|||Ảnh Postgres thiếu dòng EXPOSE 5432, nên Docker không bao giờ đăng ký tên của nó vào DNS',
-              'Container names only resolve as fully qualified names such as db.local, which compose adds automatically|||Tên container chỉ phân giải ở dạng đầy đủ như db.local, thứ mà compose tự thêm vào',
+              'The database needs a published port before Docker registers its name for the API container|||Cơ sở dữ liệu cần công bố cổng trước khi Docker đăng ký tên cho container API',
+              'The default bridge lacks automatic name resolution for other containers|||Bridge mặc định thiếu phân giải tên tự động cho các container khác',
+              'The image needs EXPOSE 5432 for DNS registration|||Image cần EXPOSE 5432 để đăng ký DNS',
+              'Compose adds the required .local suffix to db|||Compose thêm hậu tố .local bắt buộc vào db',
             ],
             correctIndex: 1,
             points: 1,
@@ -2671,10 +2671,10 @@ ${slide('dk-08', 31, 'Bảng tra nhanh Chương 8')}
           {
             question: 'The database container `thu-db` is running on the default bridge and must not be restarted. You run `docker network create thu-net` and `docker network connect thu-net thu-db`. What does `thu-db` look like afterwards?|||Container CSDL `thu-db` đang chạy trên bridge mặc định và không được phép khởi động lại. Bạn chạy `docker network create thu-net` rồi `docker network connect thu-net thu-db`. Sau đó `thu-db` trông thế nào?',
             options: [
-              'Docker restarts it briefly to move its only NIC from the default bridge onto thu-net|||Docker khởi động lại nó một chút để chuyển card mạng duy nhất từ bridge mặc định sang thu-net',
-              'It leaves the default bridge and keeps just one interface, eth0, now numbered in thu-net|||Nó rời bridge mặc định và chỉ còn một giao diện eth0, giờ mang địa chỉ của thu-net',
-              'The command fails: a running container cannot join a network, you must recreate it|||Lệnh báo lỗi: container đang chạy không vào mạng được, phải tạo lại nó',
-              'It gains a second NIC, eth1, on thu-net without restarting, keeps eth0, and its default route stays on eth0|||Nó có thêm card thứ hai eth1 trên thu-net mà không khởi động lại, vẫn giữ eth0, và tuyến mặc định vẫn qua eth0',
+              'Docker restarts it briefly and moves eth0 to thu-net|||Docker khởi động lại rồi chuyển eth0 sang thu-net',
+              'It moves its existing interface from the default bridge to thu-net without restarting|||Container chuyển giao diện hiện có từ bridge mặc định sang thu-net mà không khởi động lại',
+              'Docker rejects the change until the container stops|||Docker từ chối thay đổi đến khi container dừng',
+              'It joins thu-net with another interface and stays connected to the default bridge|||Container nối thu-net qua giao diện thứ hai và vẫn kết nối bridge mặc định',
             ],
             correctIndex: 3,
             points: 1,
@@ -2683,8 +2683,8 @@ ${slide('dk-08', 31, 'Bảng tra nhanh Chương 8')}
           {
             question: 'Your VPS runs UFW allowing only 22, 80 and 443. The compose file has `ports: - "5432:5432"` for Postgres "for migrations from a laptop". A stranger logs into the database. How did the packet get past UFW?|||VPS của bạn bật UFW chỉ cho 22, 80 và 443. File compose có `ports: - "5432:5432"` cho Postgres "để chạy migration từ laptop". Một người lạ đăng nhập được vào CSDL. Gói tin đã qua UFW bằng cách nào?',
             options: [
-              'Docker DNATs it in PREROUTING to the container IP, so it takes FORWARD; UFW’s port rules live in INPUT and are never consulted|||Docker DNAT nó ở PREROUTING sang IP container, nên nó đi đường FORWARD; luật cổng của UFW nằm ở INPUT và không bao giờ được hỏi',
-              'Docker silently disables UFW whenever a container publishes a port, and re-enables it on shutdown|||Docker lặng lẽ tắt UFW mỗi khi có container công bố cổng, và bật lại lúc tắt máy',
+              'Docker redirects the packet to the container, so it goes through FORWARD instead of INPUT|||Docker chuyển gói tin tới container nên gói đi qua FORWARD thay vì INPUT',
+              'Docker disables UFW while the port is published and restores the firewall when the container stops|||Docker tắt UFW khi công bố cổng rồi khôi phục tường lửa khi container dừng',
               'The Postgres image asks the router to open 5432 via UPnP, bypassing the server firewall entirely|||Ảnh Postgres nhờ router mở cổng 5432 qua UPnP, đi vòng hẳn tường lửa của máy chủ',
               'EXPOSE 5432 in the Postgres image has higher priority than UFW, so it overrides the deny rule|||EXPOSE 5432 trong ảnh Postgres có độ ưu tiên cao hơn UFW, nên nó đè luật chặn',
             ],
@@ -2695,10 +2695,10 @@ ${slide('dk-08', 31, 'Bảng tra nhanh Chương 8')}
           {
             question: 'You run `docker run -d --name web -p 18084:8080 nginx:1.27-alpine`. `docker ps` shows it Up, but `curl http://127.0.0.1:18084/` on the host prints `Recv failure: Connection reset by peer`. What is wrong?|||Bạn chạy `docker run -d --name web -p 18084:8080 nginx:1.27-alpine`. `docker ps` báo Up, nhưng `curl http://127.0.0.1:18084/` trên máy chủ in `Recv failure: Connection reset by peer`. Sai ở đâu?',
             options: [
-              'The host firewall resets connections to high ports until you add an allow rule for 18084|||Tường lửa máy chủ reset mọi kết nối tới cổng cao cho tới khi thêm luật cho phép 18084',
-              'nginx crashed on start; Up only means the container was created, not that its process runs|||nginx đã chết lúc khởi động; Up chỉ có nghĩa là container đã được tạo, không phải tiến trình đang chạy',
-              'The mapping points at container port 8080, but nginx listens on 80 inside — the right-hand number must be the app’s port|||Ánh xạ trỏ vào cổng 8080 của container, nhưng nginx nghe 80 bên trong — số bên phải phải là cổng của ứng dụng',
-              'docker-proxy is disabled on this host, so loopback connections to published ports always reset|||docker-proxy bị tắt trên máy này, nên kết nối loopback tới cổng công bố luôn bị reset',
+              'The host firewall blocks connections to port 18084 until you add an explicit allow rule|||Tường lửa host chặn kết nối tới cổng 18084 đến khi bạn thêm luật cho phép',
+              'The nginx process crashed because the image cannot use a high port on the host|||Tiến trình nginx bị lỗi vì image không dùng được cổng cao trên host',
+              'The mapping targets port 8080 inside the container but nginx listens on port 80 by default|||Ánh xạ trỏ tới cổng 8080 trong container nhưng nginx mặc định nghe cổng 80',
+              'The disabled docker-proxy prevents loopback connections to published ports|||Việc tắt docker-proxy ngăn kết nối loopback tới cổng đã công bố',
             ],
             correctIndex: 2,
             points: 1,
@@ -2707,8 +2707,8 @@ ${slide('dk-08', 31, 'Bảng tra nhanh Chương 8')}
           {
             question: 'Starting a container fails with `Bind for 0.0.0.0:18080 failed: port is already allocated`. What does this particular wording tell you?|||Khởi động một container thì lỗi `Bind for 0.0.0.0:18080 failed: port is already allocated`. Cách viết cụ thể này nói lên điều gì?',
             options: [
-              'A process outside Docker, such as a dev server, holds 18080; ss -lntp will name it|||Một tiến trình ngoài Docker, như một dev server, đang giữ 18080; ss -lntp sẽ gọi tên nó',
-              'Another running container already publishes 18080; docker ps --filter publish=18080 finds it|||Một container KHÁC đang chạy đã công bố 18080; docker ps --filter publish=18080 tìm ra nó',
+              'A process outside Docker owns 18080, so use ss to find the process listening on that port|||Tiến trình ngoài Docker giữ cổng 18080 nên bạn dùng ss để tìm tiến trình đang nghe',
+              'Docker already allocated 18080 to a container, so check docker ps --filter publish=18080|||Docker đã cấp 18080 cho container khác, bạn kiểm tra docker ps --filter publish=18080',
               'A stopped container from last week still reserves 18080 until you run docker rm on it|||Một container đã dừng từ tuần trước vẫn giữ chỗ 18080 cho tới khi bạn docker rm nó',
               'Ports above 1024 need root, so dockerd could not bind 18080 for an unprivileged user|||Cổng trên 1024 cần root, nên dockerd không gắn được 18080 cho người dùng thường',
             ],
@@ -2719,10 +2719,10 @@ ${slide('dk-08', 31, 'Bảng tra nhanh Chương 8')}
           {
             question: 'From the frontend container, `getent hosts api` returns 172.26.0.9, yet every connection to `api:3000` is refused instantly. Inside api, `netstat -lnt` shows `127.0.0.1:3000 LISTEN`. What is the right fix?|||Từ container frontend, `getent hosts api` trả 172.26.0.9, vậy mà mọi kết nối tới `api:3000` đều bị từ chối tức thì. Bên trong api, `netstat -lnt` cho thấy `127.0.0.1:3000 LISTEN`. Sửa thế nào mới đúng?',
             options: [
-              'Make the app listen on 0.0.0.0 (e.g. --bind 0.0.0.0 / -H 0.0.0.0); no port publishing is needed|||Cho ứng dụng nghe 0.0.0.0 (vd --bind 0.0.0.0 / -H 0.0.0.0); không cần công bố cổng nào',
-              'Publish the port with -p 3000:3000 so other containers on the network can reach it|||Công bố cổng bằng -p 3000:3000 để các container khác trên mạng với tới được',
-              'Add --network-alias api so the embedded DNS returns the loopback address instead|||Thêm --network-alias api để DNS nhúng trả về địa chỉ loopback thay vào đó',
-              'Run the frontend with --network host so it shares a loopback with the API container|||Chạy frontend với --network host để nó dùng chung loopback với container API',
+              'Bind the API to 0.0.0.0 so it accepts traffic from the other container|||Cho API nghe trên 0.0.0.0 để nhận lưu lượng từ container kia',
+              'Publish port 3000 with -p 3000:3000 so Docker forwards traffic to the API\'s loopback address|||Công bố cổng 3000 bằng -p 3000:3000 để Docker chuyển lưu lượng tới địa chỉ loopback của API',
+              'Set a network alias so DNS returns the loopback address|||Đặt alias mạng để DNS trả địa chỉ loopback',
+              'Use host networking for the frontend to share loopback|||Dùng mạng host cho frontend để chung loopback',
             ],
             correctIndex: 0,
             points: 1,
@@ -2731,10 +2731,10 @@ ${slide('dk-08', 31, 'Bảng tra nhanh Chương 8')}
           {
             question: 'You have a reverse proxy, a backend and Postgres. You want: the proxy reaches the backend; the backend reaches the database; a compromised proxy cannot even resolve the database; the database cannot reach the internet. Which layout does that?|||Bạn có reverse proxy, backend và Postgres. Yêu cầu: proxy gọi được backend; backend gọi được CSDL; proxy bị chiếm cũng không phân giải nổi tên CSDL; CSDL không ra được Internet. Cách bố trí nào đáp ứng?',
             options: [
-              'All three on one user-defined network, with Postgres published only on 127.0.0.1:5432|||Cả ba trên một mạng tự tạo, Postgres chỉ công bố ở 127.0.0.1:5432',
+              'Put all three on one network and publish Postgres on 127.0.0.1 to hide it from the proxy|||Đặt cả ba trên một mạng rồi công bố Postgres trên 127.0.0.1 để ẩn khỏi proxy',
               'Proxy and backend on one network, Postgres started with --network host for speed|||Proxy và backend chung một mạng, Postgres chạy --network host cho nhanh',
               'Proxy and Postgres on a public network, backend alone on an --internal network|||Proxy và Postgres trên mạng công khai, backend một mình trên mạng --internal',
-              'Postgres and backend on an --internal network; backend also joined to a public network with the proxy|||Postgres và backend trên mạng --internal; backend gắn thêm vào một mạng công khai cùng proxy',
+              'Put Postgres and the backend on an internal network and join the backend to the proxy network too|||Đặt Postgres và backend trên mạng nội bộ rồi nối backend với mạng của proxy',
             ],
             correctIndex: 3,
             points: 1,
@@ -2743,9 +2743,9 @@ ${slide('dk-08', 31, 'Bảng tra nhanh Chương 8')}
           {
             question: 'On your Mac, a container reaches a dev server that listens on 127.0.0.1:8000 via `http://host.docker.internal:8000`. The same compose file on the Linux VPS fails. Which two changes make it work on Linux?|||Trên máy Mac, một container gọi được dev server đang nghe 127.0.0.1:8000 qua `http://host.docker.internal:8000`. Cùng file compose đó trên VPS Linux thì hỏng. Hai thay đổi nào làm nó chạy trên Linux?',
             options: [
-              'Replace host.docker.internal with localhost, since on Linux containers share the host loopback|||Đổi host.docker.internal thành localhost, vì trên Linux container dùng chung loopback với máy chủ',
+              'Map host.docker.internal to 127.0.0.1 and keep the service listening on the host loopback|||Ánh xạ host.docker.internal tới 127.0.0.1 và giữ dịch vụ nghe trên loopback của host',
               'Enable IPv6 on the default bridge and let the service answer on ::1 instead of 127.0.0.1|||Bật IPv6 cho bridge mặc định và để dịch vụ trả lời ở ::1 thay cho 127.0.0.1',
-              'Add extra_hosts "host.docker.internal:host-gateway", and make the service listen on 0.0.0.0 (or the bridge IP)|||Thêm extra_hosts "host.docker.internal:host-gateway", và cho dịch vụ nghe 0.0.0.0 (hoặc IP của cầu)',
+              'Map host.docker.internal to host-gateway and bind the service to the bridge IP instead of loopback|||Ánh xạ host.docker.internal tới host-gateway rồi cho dịch vụ nghe trên IP của bridge thay cho loopback',
               'Add --network host on the Mac as well, so both machines use identical networking|||Thêm --network host cả trên Mac, để hai máy dùng mạng y hệt nhau',
             ],
             correctIndex: 2,
@@ -2755,26 +2755,26 @@ ${slide('dk-08', 31, 'Bảng tra nhanh Chương 8')}
           {
             question: 'From a container on network `shop` you run `time nc -z -w3 X 3000` against two targets. Both exit 1: one after `real 0m 0.00s`, the other after `real 0m 3.00s`. What do the two timings tell you?|||Từ một container trên mạng `shop`, bạn chạy `time nc -z -w3 X 3000` với hai đích. Cả hai exit 1: một cái sau `real 0m 0.00s`, cái kia sau `real 0m 3.00s`. Hai con số đó nói lên điều gì?',
             options: [
-              '0.00 s is refused: an RST came back, so the host exists but nothing listens; 3.00 s is a timeout: silence, the packet was dropped or never delivered|||0,00 s là refused: có gói RST về, máy tồn tại nhưng không ai nghe; 3,00 s là timeout: im lặng, gói bị vứt hoặc không tới được',
-              '0.00 s means DNS failed before connecting; 3.00 s means the server answered slowly but did answer|||0,00 s nghĩa là DNS hỏng trước khi kết nối; 3,00 s nghĩa là máy chủ trả lời chậm nhưng có trả lời',
-              'Both mean a firewall blocked the port; the difference is only how busy the Docker host is|||Cả hai đều là tường lửa chặn cổng; khác biệt chỉ nằm ở chỗ máy chủ Docker bận tới đâu',
-              '3.00 s means the service is starting up; retrying with a longer -w will eventually connect|||3,00 s nghĩa là dịch vụ đang khởi động; thử lại với -w dài hơn thì sớm muộn sẽ kết nối được',
+              'The first result suggests an immediate refusal and the second suggests a timeout|||Kết quả đầu cho thấy kết nối bị từ chối ngay, kết quả sau cho thấy quá hạn chờ',
+              'The first result suggests a DNS failure and the second means the server accepted a slow connection|||Kết quả đầu cho thấy lỗi DNS, kết quả sau cho thấy server chấp nhận kết nối chậm',
+              'The first result suggests a firewall block and the second suggests a busy Docker host|||Kết quả đầu cho thấy tường lửa chặn, kết quả sau cho thấy host Docker đang bận',
+              'The first result suggests a closed port and the second proves the service is still starting|||Kết quả đầu cho thấy cổng đóng, kết quả sau chứng tỏ dịch vụ vẫn đang khởi động',
             ],
             correctIndex: 0,
             points: 1,
             explanation: 'EN: tcpdump in the caller’s namespace showed it: to a live container on a closed port, [S] out and [R.] back within 0.04 ms; to an unused address on the same subnet, only repeated "ARP, Request who-has" with no reply, until -w3 expired. A DNS failure is a different message altogether ("Name does not resolve"), and a slow service would eventually complete the handshake, not print 3.00 s with exit 1.|||VI: tcpdump trong namespace bên gọi cho thấy rõ: tới một container sống ở cổng đóng, [S] đi và [R.] về trong 0,04 ms; tới một địa chỉ chưa dùng cùng mạng con, chỉ có "ARP, Request who-has" lặp lại mà không ai đáp, cho tới khi hết -w3. DNS hỏng là một thông báo khác hẳn ("Name does not resolve"), còn dịch vụ chậm thì cuối cùng vẫn bắt tay xong, không in 3,00 s kèm exit 1.',
           },
           {
-            question: 'An app container has no shell and no tools, and you have no sudo on the machine. You need to see which address it listens on AND the owning process name. What do you run?|||Container ứng dụng không có shell, không có công cụ gì, và bạn không có sudo trên máy. Bạn cần thấy nó nghe ở địa chỉ nào VÀ tên tiến trình đang giữ cổng. Chạy lệnh gì?',
+            question: 'An app container has no shell or diagnostic tools. You have Docker access but no sudo. Which command shows the listening address and owning process by entering the app\'s network namespace?|||Container ứng dụng không có shell hay công cụ chẩn đoán. Bạn dùng được Docker nhưng không có sudo. Lệnh nào vào network namespace của ứng dụng để xem địa chỉ đang nghe và tiến trình sở hữu socket?',
             options: [
-              'docker exec app ss -lntp — docker exec gives you the tools of the host inside the container|||docker exec app ss -lntp — docker exec mang công cụ của máy chủ vào trong container',
-              'docker run --rm --pid=host --privileged nicolaka/netshoot nsenter -t PID_OF_APP -n ss -lntp|||docker run --rm --pid=host --privileged nicolaka/netshoot nsenter -t PID_CỦA_APP -n ss -lntp',
-              'ss -lntp in your own shell on the host — every container socket appears in the host namespace|||ss -lntp ngay trong shell của máy chủ — mọi socket của container đều hiện trong namespace máy chủ',
-              'docker logs app | grep LISTEN — Docker records every listening socket in the container log|||docker logs app | grep LISTEN — Docker ghi mọi socket đang nghe vào log của container',
+              'docker run --rm --pid=host --privileged nicolaka/netshoot nsenter -t PID_OF_APP -p ss -lntp|||docker run --rm --pid=host --privileged nicolaka/netshoot nsenter -t PID_OF_APP -p ss -lntp',
+              'docker run --rm --pid=host --privileged nicolaka/netshoot nsenter -t PID_OF_APP -n ss -lntp|||docker run --rm --pid=host --privileged nicolaka/netshoot nsenter -t PID_OF_APP -n ss -lntp',
+              'docker run --rm --pid=host nicolaka/netshoot ss -lntp|||docker run --rm --pid=host nicolaka/netshoot ss -lntp',
+              'docker run --rm --network container:app nicolaka/netshoot ss -lntp|||docker run --rm --network container:app nicolaka/netshoot ss -lntp',
             ],
             correctIndex: 1,
             points: 1,
-            explanation: 'EN: The helper sees every host process (--pid=host), is allowed to enter namespaces (--privileged), and nsenter -n runs ss inside the app’s network namespace — the real run printed `127.0.0.1:3000 users:(("python",…))` and even `127.0.0.11:45039 users:(("dockerd",…))`. `--network container:app` + netshoot also shows the sockets, but with an empty Process column. docker exec only runs binaries that exist in the image, and the host shell sees the host’s namespace, not the container’s.|||VI: Container phụ thấy mọi tiến trình máy chủ (--pid=host), được phép nhảy vào namespace (--privileged), và nsenter -n chạy ss bên trong namespace mạng của app — lần chạy thật in ra `127.0.0.1:3000 users:(("python",…))` và cả `127.0.0.11:45039 users:(("dockerd",…))`. `--network container:app` + netshoot cũng thấy socket, nhưng cột Process để trống. docker exec chỉ chạy được chương trình có sẵn trong ảnh, còn shell máy chủ thấy namespace của máy chủ chứ không phải của container.',
+            explanation: 'EN: The helper shares the host PID namespace, and nsenter -n selects the network namespace of the app process. This lets ss -lntp see both the sockets and their owners. Using -p with nsenter selects a PID namespace instead. Sharing only the app network shows the sockets but misses the owning process.|||VI: Container hỗ trợ dùng chung PID namespace với host. Lệnh nsenter -n chọn network namespace của tiến trình ứng dụng. Nhờ đó ss -lntp thấy cả socket lẫn tiến trình sở hữu. Dùng -p với nsenter thì chọn PID namespace. Nếu chỉ dùng chung mạng với ứng dụng, bạn thấy socket nhưng thiếu thông tin tiến trình.',
           },
         ],
       },

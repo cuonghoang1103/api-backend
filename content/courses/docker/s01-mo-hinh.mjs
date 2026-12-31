@@ -2595,8 +2595,8 @@ ${slide('dk-01', 31, 'Bảng tra nhanh Chương 1')}
           {
             question: 'A teammate says: "A container is a mini virtual machine, so running that unknown script from GitHub inside one is perfectly safe." Which statement is actually true?|||Một bạn cùng nhóm nói: "Container là máy ảo mini, nên chạy cái script lạ trên GitHub trong đó là an toàn tuyệt đối." Điều nào mới thật sự đúng?',
             options: [
-              'Each container boots its own small Linux kernel, so a kernel bug triggered inside it can never reach the host kernel|||Mỗi container khởi động một nhân Linux nhỏ của riêng nó, nên con bọ nhân kích hoạt bên trong không bao giờ với tới nhân máy chủ',
-              'All containers share the host kernel, and root inside is root outside — a reachable kernel bug is an escape|||Mọi container dùng chung nhân máy chủ, root bên trong là root bên ngoài — con bọ nhân với tới được là lối thoát',
+              'The container runs its own kernel, so exploiting a kernel flaw affects only that container|||Container chạy kernel riêng nên khai thác lỗi kernel chỉ ảnh hưởng container đó',
+              'The container shares the host kernel, so a reachable kernel flaw can let the script escape its isolation|||Container dùng chung kernel với host nên lỗi kernel có thể giúp script vượt khỏi môi trường cô lập',
               'It is safe as long as you do not publish any port with -p, because the network namespace blocks everything else|||An toàn miễn là không mở cổng nào bằng -p, vì namespace mạng chặn mọi thứ còn lại',
               'Namespaces encrypt each container’s memory and files, so even a root process cannot read another container|||Namespace mã hoá bộ nhớ và file của từng container, nên kể cả tiến trình root cũng không đọc được container khác',
             ],
@@ -2609,7 +2609,7 @@ ${slide('dk-01', 31, 'Bảng tra nhanh Chương 1')}
               'The app itself called process.exit(137) somewhere; search the source code for that exact exit code|||Chính ứng dụng đã gọi process.exit(137) ở đâu đó; tìm đúng mã thoát đó trong mã nguồn',
               'The image layers were corrupted during the pull; remove the image and pull it again from the registry|||Các tầng ảnh bị hỏng lúc kéo về; xoá ảnh đi rồi kéo lại từ registry',
               'The default 10-second stop grace period was too short for this API; raise it with docker stop -t 30|||Thời gian ân hạn stop mặc định 10 giây quá ngắn với API này; tăng bằng docker stop -t 30',
-              'The OOM killer hit the memory cgroup limit; raise --memory (mind --memory-swap) or use less RAM|||Kẻ giết OOM chạm trần bộ nhớ của cgroup; tăng --memory (để ý --memory-swap) hoặc dùng ít RAM hơn',
+              'The process exceeded its memory limit, so raise --memory or reduce the app\'s memory use|||Tiến trình vượt giới hạn bộ nhớ, bạn tăng --memory hoặc giảm lượng RAM ứng dụng dùng',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: 137 = 128 + 9, killed by SIGKILL, and OOMKilled=true says the OOM killer sent it. The stop-timeout option is tempting because a slow stop also ends in 137 — but nobody ran stop here, and OOMKilled would then be false.|||VI: 137 = 128 + 9, bị SIGKILL giết, và OOMKilled=true nói chính kẻ giết OOM đã gửi nó. Phương án thời gian chờ stop nghe hợp lý vì một cú stop chậm cũng kết thúc bằng 137 — nhưng ở đây không ai chạy stop, và khi đó OOMKilled sẽ là false.',
@@ -2617,10 +2617,10 @@ ${slide('dk-01', 31, 'Bảng tra nhanh Chương 1')}
           {
             question: 'On a VPS that has swap, you run a container with only --memory 256m and allocate 400 MB inside it. It keeps running. Why?|||Trên một VPS có swap, bạn chạy container chỉ với --memory 256m và cấp phát 400 MB bên trong. Nó vẫn chạy tiếp. Vì sao?',
             options: [
-              'Without --memory-swap it may also use as much swap as RAM, so the real ceiling is about 512 MB|||Không đặt --memory-swap thì nó được dùng thêm swap bằng lượng RAM, nên trần thật khoảng 512 MB',
+              'Docker allows up to another 256 MB of swap by default, so this container can use about 512 MB in total|||Docker mặc định cho dùng thêm tối đa 256 MB swap nên container có thể dùng tổng cộng khoảng 512 MB',
               'Memory limits only take effect after the container has been restarted once with docker restart|||Giới hạn bộ nhớ chỉ có hiệu lực sau khi container được docker restart một lần',
               'Alpine-based images ignore cgroup limits, because busybox tools never read the cgroup files|||Ảnh nền Alpine phớt lờ giới hạn cgroup, vì các công cụ busybox không bao giờ đọc file cgroup',
-              '--memory is only a soft hint for the scheduler; of all the flags only --cpus is enforced by the kernel|||--memory chỉ là gợi ý mềm cho bộ lập lịch; trong các cờ chỉ có --cpus là được nhân thi hành',
+              'Docker treats --memory as a soft limit unless you also set --memory-swap to the same value|||Docker xem --memory là giới hạn mềm trừ khi bạn đặt thêm --memory-swap bằng giá trị đó',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: With --memory 256m alone the course machine showed memory.swap.max = 268435456: 256 MB of extra swap. Set --memory-swap equal to --memory to forbid swap. The limit is enforced by the kernel from the first second; it is not soft, and it applies to every image.|||VI: Chỉ với --memory 256m, máy của khoá cho memory.swap.max = 268435456: thêm 256 MB swap. Đặt --memory-swap bằng --memory để cấm swap. Giới hạn được nhân thi hành ngay từ giây đầu; nó không mềm, và áp cho mọi ảnh.',
@@ -2629,8 +2629,8 @@ ${slide('dk-01', 31, 'Bảng tra nhanh Chương 1')}
             question: 'On Docker 29, docker images shows node:22-alpine with DISK USAGE 237MB and CONTENT SIZE 61.2MB. What explains the gap?|||Trên Docker 29, docker images cho node:22-alpine DISK USAGE 237MB và CONTENT SIZE 61.2MB. Điều gì giải thích khoảng chênh?',
             options: [
               'About 176 MB is stale build cache attached to the image, which docker image prune would free|||Khoảng 176 MB là cache dựng cũ bám vào ảnh, docker image prune sẽ giải phóng nó',
-              'CONTENT SIZE counts only the top layer of the image, while DISK USAGE counts all four of its layers|||CONTENT SIZE chỉ đếm tầng trên cùng của ảnh, còn DISK USAGE đếm đủ cả bốn tầng',
-              'The containerd store keeps the compressed layers you downloaded and an unpacked copy to run from|||Kho containerd giữ cả tầng nén đã tải về lẫn một bản giải nén để container chạy',
+              'CONTENT SIZE counts just the last layer while DISK USAGE includes the base image too|||CONTENT SIZE chỉ tính layer cuối còn DISK USAGE tính cả image nền',
+              'The store keeps compressed layers and unpacked copies for running containers|||Kho giữ cả layer nén và bản giải nén để chạy container',
               'DISK USAGE also adds the writable layers of every container that was ever created from this image|||DISK USAGE còn cộng thêm tầng ghi của mọi container từng được tạo từ ảnh này',
             ],
             correctIndex: 2, points: 1,
@@ -2639,9 +2639,9 @@ ${slide('dk-01', 31, 'Bảng tra nhanh Chương 1')}
           {
             question: 'A Dockerfile does COPY .env /app/.env and later RUN rm /app/.env. The image is pushed to a public registry. The teammate says the container cannot even see the file. What is the right conclusion?|||Một Dockerfile làm COPY .env /app/.env rồi sau đó RUN rm /app/.env. Ảnh được đẩy lên một registry công khai. Bạn cùng nhóm nói container còn chẳng nhìn thấy file đó. Kết luận đúng là gì?',
             options: [
-              'Nothing leaked: if the running container cannot see the file, nobody who pulls the image can see it either|||Không lộ gì: container đang chạy không thấy file thì người kéo ảnh về cũng không thể thấy',
+              'The final filesystem hides the file, so a registry pull can only recover the deletion marker|||Hệ file cuối ẩn file nên khi pull từ registry bạn chỉ lấy được dấu xoá',
               'It only shows up in docker history, and strangers cannot run docker history against a registry image|||Nó chỉ hiện trong docker history, mà người lạ không chạy được docker history với ảnh trên registry',
-              'The bytes stay in the COPY layer; rm only adds a .wh. whiteout, so anyone can extract it — rotate it|||Các byte vẫn ở tầng COPY; rm chỉ thêm dấu whiteout .wh., ai cũng moi ra được — đổi bí mật ngay',
+              'The COPY layer still contains the secret, so anyone with the image can recover it|||Layer COPY vẫn chứa secret nên ai có image cũng lấy lại được nội dung đó',
               'BuildKit automatically squashes consecutive layers, so the file never actually reached the registry|||BuildKit tự ép gộp các tầng liền nhau, nên file thật ra chưa bao giờ lên tới registry',
             ],
             correctIndex: 2, points: 1,
@@ -2650,8 +2650,8 @@ ${slide('dk-01', 31, 'Bảng tra nhanh Chương 1')}
           {
             question: 'Your Dockerfile already uses exec form, CMD ["node", "server.js"], yet docker stop api always takes about ten seconds and ends in exit 137. Most likely cause?|||Dockerfile của bạn đã dùng dạng exec, CMD ["node", "server.js"], vậy mà docker stop api lần nào cũng mất khoảng mười giây và kết thúc bằng exit 137. Nguyên nhân khả dĩ nhất?',
             options: [
-              'Node is PID 1 with no SIGTERM handler, so the kernel drops SIGTERM; add a handler or use --init|||Node là PID 1 không có hàm xử lý SIGTERM, nên nhân vứt SIGTERM; thêm hàm xử lý hoặc dùng --init',
-              'Exec form still wraps the command in /bin/sh -c behind the scenes, and that shell swallows the signal|||Dạng exec vẫn ngầm bọc câu lệnh trong /bin/sh -c, và cái shell đó nuốt mất tín hiệu',
+              'Node runs as PID 1 without a SIGTERM handler, so Docker waits for the grace period and then sends SIGKILL|||Node chạy với PID 1 mà thiếu handler SIGTERM nên Docker chờ hết thời gian dừng rồi gửi SIGKILL',
+              'Docker wraps the exec form in a shell, so the shell receives SIGTERM instead of Node|||Docker bọc dạng exec trong shell nên shell nhận SIGTERM thay cho Node',
               'Docker always waits the whole grace period before it stops any container, no matter what runs inside|||Docker luôn chờ trọn thời gian ân hạn trước khi dừng bất kỳ container nào, bất kể bên trong chạy gì',
               'The node image is too large for its layers to be unmounted in less than ten seconds after the stop|||Ảnh node quá lớn nên các tầng của nó không gỡ gắn kết kịp trong dưới mười giây sau khi stop',
             ],
@@ -2661,10 +2661,10 @@ ${slide('dk-01', 31, 'Bảng tra nhanh Chương 1')}
           {
             question: 'You run docker run -d --name s alpine sh -c "sleep 600" and docker exec s ps shows PID 1 is "sleep 600", with no shell at all. Why?|||Bạn chạy docker run -d --name s alpine sh -c "sleep 600" và docker exec s ps cho thấy PID 1 là "sleep 600", không có shell nào cả. Vì sao?',
             options: [
-              'Docker strips the "sh -c" wrapper from every command before it starts the container’s process|||Docker tự gỡ lớp bọc "sh -c" khỏi mọi câu lệnh trước khi khởi chạy tiến trình của container',
+              'Docker recognises a single command inside sh -c and removes the shell before launch|||Docker nhận ra sh -c chỉ có một lệnh nên bỏ shell trước khi chạy',
               'The alpine image contains no /bin/sh at all, so Docker fell back to running sleep directly|||Ảnh alpine hoàn toàn không có /bin/sh, nên Docker quay sang chạy thẳng sleep',
               'The -d flag tells Docker to exec only the last word of the command instead of the whole string|||Cờ -d bảo Docker chỉ exec từ cuối cùng của câu lệnh thay vì cả chuỗi',
-              'Busybox sh execs the last command of a -c string; with anything after sleep, sh would stay PID 1|||sh của busybox exec lệnh cuối của chuỗi -c; có gì đứng sau sleep thì sh sẽ ở lại làm PID 1',
+              'BusyBox sh replaces itself with the last command in the script, so sleep inherits the shell\'s PID|||BusyBox sh tự thay mình bằng lệnh cuối trong script nên sleep nhận PID của shell',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: sh -c "sleep 600; echo done" keeps sh as PID 1 with sleep as its child — measured. Alpine does have /bin/sh (busybox), Docker never rewrites your command, and -d only detaches the CLI.|||VI: sh -c "sleep 600; echo xong" giữ sh làm PID 1 với sleep là con — đã đo. Alpine có /bin/sh (busybox), Docker không bao giờ sửa câu lệnh của bạn, và -d chỉ tách CLI ra khỏi output.',
@@ -2672,10 +2672,10 @@ ${slide('dk-01', 31, 'Bảng tra nhanh Chương 1')}
           {
             question: 'A teammate ran docker rm -f db on a postgres:16-alpine container started without -v, then started a new one the same way. The tables are gone. What is true, and what do you try first?|||Một bạn chạy docker rm -f db với container postgres:16-alpine chạy không có -v, rồi chạy lại y như cũ. Các bảng biến mất. Điều gì đúng, và bạn thử gì trước?',
             options: [
-              'The data lived in the writable layer, so it is gone for good and only a backup can bring it back|||Dữ liệu nằm trong tầng ghi, nên đã mất vĩnh viễn và chỉ bản sao lưu mới lấy lại được',
-              'The image declares VOLUME: the data sits in an orphaned anonymous volume; find it and mount it back|||Ảnh có khai VOLUME: dữ liệu nằm trong một volume vô danh bị bỏ rơi; tìm nó rồi gắn lại',
-              'A plain docker restart would have lost it as well, so containers can never safely hold a database|||Một lệnh docker restart trơn cũng làm mất nó, nên container không bao giờ chứa CSDL an toàn được',
-              'docker rm moved the data into a hidden image layer, which you can read back with docker history|||docker rm đã chuyển dữ liệu vào một tầng ảnh ẩn, đọc lại được bằng docker history',
+              'The tables are in the image, so pull postgres:16-alpine again to recover them|||Các bảng nằm trong image nên bạn pull lại postgres:16-alpine để khôi phục',
+              'The image creates an anonymous volume for the database, so find the original volume and mount it again|||Image tạo volume vô danh cho cơ sở dữ liệu nên bạn tìm volume ban đầu rồi gắn lại',
+              'The container stores the data in its writable layer, so restore the tables from a backup|||Container lưu dữ liệu trong layer ghi nên bạn khôi phục các bảng từ bản sao lưu',
+              'Docker copied the data into an image layer, so read it back with docker history|||Docker chép dữ liệu vào layer image nên bạn đọc lại bằng docker history',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: docker diff showed only socket files in the writable layer; docker inspect .Mounts showed an anonymous volume, and mounting that old volume into a new container returned the row. The writable-layer answer is right for images without VOLUME, not this one. restart keeps everything.|||VI: docker diff chỉ cho thấy file socket trong tầng ghi; docker inspect .Mounts cho thấy một volume vô danh, và gắn volume cũ đó vào container mới đã trả lại dòng dữ liệu. Phương án tầng ghi đúng với ảnh KHÔNG khai VOLUME, không phải ảnh này. restart thì giữ mọi thứ.',
@@ -2683,10 +2683,10 @@ ${slide('dk-01', 31, 'Bảng tra nhanh Chương 1')}
           {
             question: 'On a Linux host, ps shows nginx with PPID = the containerd-shim, and the shim with PPID = 1. What does this arrangement make possible?|||Trên máy Linux, ps cho thấy nginx có PPID = containerd-shim, còn shim có PPID = 1. Cách sắp xếp này làm được điều gì?',
             options: [
-              'dockerd and containerd can restart without killing the app — with live-restore, it keeps running|||dockerd và containerd khởi động lại được mà không giết app — bật live-restore thì nó chạy tiếp',
-              'runc stays alive in the background as the permanent supervisor that restarts the container|||runc ở lại chạy ngầm làm bộ giám sát thường trực, khởi động lại container khi cần',
-              'dockerd becomes the direct parent of every container so that it can reap their zombie processes|||dockerd trở thành cha trực tiếp của mọi container để dọn tiến trình xác của chúng',
-              'The container ends up running outside of any cgroup, so the memory and CPU limits stop applying|||Container rốt cuộc chạy ngoài mọi cgroup, nên giới hạn RAM và CPU không còn tác dụng',
+              'The shim keeps the process alive across daemon restarts when live-restore is enabled|||Shim giữ tiến trình chạy khi daemon khởi động lại nếu bạn bật live-restore',
+              'The shim keeps runc running as the supervisor that restarts the container after a crash|||Shim giữ runc chạy để giám sát và khởi động lại container khi bị lỗi',
+              'The daemon becomes the direct parent of every container process|||Daemon thành tiến trình cha trực tiếp của từng container',
+              'The process can run without CPU and memory cgroup limits|||Tiến trình có thể chạy mà không chịu giới hạn CPU và RAM của cgroup',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: Neither daemon is an ancestor of nginx, so they can go away and come back; live-restore tells dockerd not to stop containers when it does. runc exits right after starting the process (pgrep -x runc found 0), and cgroups are untouched by who the parent is.|||VI: Không tiến trình nền nào là tổ tiên của nginx, nên chúng có thể tắt rồi bật lại; live-restore bảo dockerd đừng dừng container khi làm vậy. runc thoát ngay sau khi khởi chạy tiến trình (pgrep -x runc ra 0), và cgroup không phụ thuộc ai là cha.',
@@ -2695,8 +2695,8 @@ ${slide('dk-01', 31, 'Bảng tra nhanh Chương 1')}
             question: 'docker run --name c alpine /bin/nope ends with exit code 127, docker inspect shows status "created", and docker logs c is empty. Why is there no log?|||docker run --name c alpine /bin/nope kết thúc với mã 127, docker inspect cho trạng thái "created", và docker logs c trống trơn. Vì sao không có log?',
             options: [
               'The application wrote its logs into a file inside the container instead of writing them to stdout|||Ứng dụng ghi log vào một file bên trong container thay vì ghi ra stdout',
-              'Docker rejected the command-line flags before creating anything — that is exactly what 127 means|||Docker từ chối các cờ dòng lệnh trước khi tạo bất cứ thứ gì — 127 nghĩa chính xác là vậy',
-              'runc could not exec /bin/nope in the new container, so nothing ever ran; the reason is on stderr|||runc không exec được /bin/nope trong container mới, nên chưa có gì chạy; lý do nằm ở stderr',
+              'Docker rejected the arguments before creating the container, so it had no log stream|||Docker từ chối đối số trước khi tạo container nên chưa có luồng log',
+              'The runtime failed to start /bin/nope, so the error went to stderr before the app could log|||Runtime không chạy được /bin/nope nên lỗi ra stderr trước khi ứng dụng kịp ghi log',
               'The container was killed by the OOM killer a moment after starting, before it could write any output|||Container bị kẻ giết OOM giết ngay sau khi khởi động, trước khi kịp ghi ra gì',
             ],
             correctIndex: 2, points: 1,

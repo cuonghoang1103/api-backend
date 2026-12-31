@@ -7,7 +7,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Diễn đàn',
   description:
-    'Diễn đàn / Tin tức — thông báo chính thức và cập nhật từ quản trị viên CuongThai.',
+    'Tìm đồng đội cho đồ án EXE101, SWP391 và dự án riêng; xem thông báo từ CuongThai.',
   alternates: { canonical: 'https://cuongthai.com/forum' },
 };
 

@@ -9,6 +9,7 @@ import { Prisma } from '@prisma/client';
 import { prisma } from '../../config/database.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { notifyForum } from '../notification.service.js';
+import { baoAdmin } from '../thongBaoAdmin.service.js';
 import { demCho, quaHan, TRAN, type BaiVao, type ViTri } from './forum.luat.js';
 
 const NGUOI = { select: { id: true, username: true, displayName: true, fullName: true, avatarUrl: true, createdAt: true } } as const;
@@ -190,9 +191,13 @@ export async function traLoiDon(donId: number, userId: number, nhan: boolean) {
 }
 
 export async function baoXau(id: number, userId: number, d: { replyId?: number | null; reason: string; note: string | null }) {
-  await layBai(id, { id: userId, admin: false });
+  const bai = await layBai(id, { id: userId, admin: false });
   if (d.replyId && !(await prisma.forumReply.findFirst({ where: { id: d.replyId, topicId: id }, select: { id: true } }))) throw khongCo();
-  await prisma.forumReport.createMany({ data: [{ topicId: id, replyId: d.replyId ?? null, userId, reason: d.reason, note: d.note, target: d.replyId ? `r${d.replyId}` : `t${id}` }], skipDuplicates: true }); return { ok: true };
+  const target = d.replyId ? `r${d.replyId}` : `t${id}`;
+  const moi = await prisma.forumReport.createMany({ data: [{ topicId: id, replyId: d.replyId ?? null, userId, reason: d.reason, note: d.note, target }], skipDuplicates: true });
+  // Nhiều người báo cùng một chỗ trong ngày ⇒ admin chỉ nhận một tin.
+  if (moi.count) void baoAdmin({ loai: 'BAO_CAO', tieuDe: `Báo xấu ở diễn đàn: ${bai.title}`, noiDung: d.note ?? undefined, duongDan: '/forum?muc=bao-xau', mucDo: 'can_xu_ly', userId, entityId: id, khoaChongTrung: `DIEN_DAN:${target}:${new Date().toISOString().slice(0, 10)}` });
+  return { ok: true };
 }
 
 /* ── Admin ── */

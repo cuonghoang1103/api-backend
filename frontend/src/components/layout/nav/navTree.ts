@@ -440,8 +440,8 @@ export const NAV_TREE: NavMenu[] = [
             keywords: 'tech trends bai viet' },
           { href: '/forum', icon: Megaphone,
             title: { en: 'Forum', vi: 'Diễn đàn' },
-            desc: { en: 'Announcements from the site.', vi: 'Thông báo từ trang.' },
-            keywords: 'dien dan' },
+            desc: { en: 'Find teammates, read announcements.', vi: 'Tìm nhóm đồ án, xem thông báo.' },
+            keywords: 'dien dan tim nhom do an exe101 swp391 thong bao' },
         ],
       },
       {

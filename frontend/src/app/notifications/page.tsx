@@ -23,6 +23,7 @@ import { Gamepad2,
   Check, Loader2, FolderOpen, Share2, Crown, Send, CornerDownRight,
   Settings as SettingsIcon, CheckCheck, Inbox,
 } from 'lucide-react';
+import { cauDienDan } from '@/components/dien-dan/chu';
 import { useNotificationStore } from '@/store/notificationStore';
 import { useAuthStore } from '@/store/authStore';
 import type { SocialNotification, NotificationType } from '@/types/social';
@@ -91,6 +92,7 @@ function describeNotification(n: SocialNotification): string {
     case 'NOTE_REPLY': return `${name} đã trả lời thảo luận trong ghi chú`;
     case 'NOTE_MENTION': return `${name} đã nhắc đến bạn trong một ghi chú`;
     case 'HUB_SHARE': return `${name} đã chia sẻ một thư mục tài liệu với bạn`;
+    case 'FORUM': return cauDienDan(name, n.payload);
     case 'GAME_INVITE': return `${name} mời bạn chơi ${String(n.payload?.tenTro ?? 'đối kháng')} — bấm để vào phòng`;
     case 'WORK_INVITE':
     case 'WORK_ASSIGN':
@@ -122,6 +124,7 @@ function typeIcon(t: NotificationType) {
     case 'NOTE_MENTION': return AtSign;
     case 'HUB_SHARE': return Share2;
     case 'GAME_INVITE': return Gamepad2;
+    case 'FORUM': return UserPlus;
     case 'WORK_INVITE': return UserPlus;
     case 'WORK_ASSIGN': return UserCheck;
     case 'WORK_COMMENT': return MessageCircle;
@@ -149,6 +152,7 @@ function typeColor(t: NotificationType): string {
     case 'NOTE_MENTION': return '#8b5cf6';
     case 'HUB_SHARE': return '#f59e0b';
     case 'GAME_INVITE': return '#d946ef';
+    case 'FORUM': return '#5cc8a8';
     case 'WORK_INVITE':
     case 'WORK_ASSIGN':
     case 'WORK_COMMENT':
@@ -182,6 +186,7 @@ function targetUrl(n: SocialNotification): string {
   }
   if (n.type === 'HUB_SHARE') return '/hub';
   if (n.type === 'GAME_INVITE') return gameUrl(n);
+  if (n.type === 'FORUM') return n.entityId ? `/forum/tim-nhom/${n.entityId}` : '/forum';
   if (isWorkType(n.type)) return workUrl(n);
   if (n.type === 'ADMIN_ANNOUNCEMENT') {
     // Thông báo có đường dẫn riêng (cùng luật với NotificationDropdown) — chỉ nhận đường nội bộ.

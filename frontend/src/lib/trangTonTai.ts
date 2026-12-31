@@ -40,7 +40,7 @@ export const LUAT: readonly Luat[] = [
   { mau: /^\/shop\/([^/]+)$/, tinh: ['check-usage', 'payment-return'], hoi: (s) => ({ api: `shop/products/${m(s)}` }) },
   { mau: /^\/repos\/tag\/([^/]+)$/, hoi: (s) => ({ api: 'repos/tags', trong: s }) },
   { mau: /^\/repos\/([^/]+)$/, tinh: ['tag'], hoi: (s) => (UUID.test(s) ? { api: `repos/${s}` } : 'khong-co') },
-  { mau: /^\/forum\/([^/]+)$/, hoi: (s) => (SO.test(s) ? { api: `announcements/${s}` } : 'khong-co') },
+  { mau: /^\/forum\/(?!tim-nhom$)([^/]+)$/, hoi: (s) => (SO.test(s) ? { api: `announcements/${s}` } : 'khong-co') },
   { mau: /^\/code-lab\/su-co\/([^/]+)$/, hoi: (s) => (SO.test(s) ? { api: `code-lab/incidents/${s}?dem=0` } : 'khong-co') },
   { mau: /^\/tu-dien-lenh\/nhom\/([^/]+)$/, hoi: (s) => ({ api: `tu-dien-lenh/nhom/${m(s)}` }) },
   { mau: /^\/tu-dien-lenh\/([^/]+)$/, tinh: ['nhom'], hoi: (s) => ({ api: `tu-dien-lenh/lenh/${m(s)}` }) },

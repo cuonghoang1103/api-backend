@@ -61,7 +61,7 @@ logical    old writes → initial copy → follow changes
 <p>Before the switch, stop all writers including scheduled jobs. Save the source position after the final commit. Check the subscription and compare counts and selected values. The following example assumes a single subscription and uses the source slot to compare progress with a saved position.</p>
 <!-- real -->
 <p>Keep the old writer fenced. Once the target has caught up, align each sequence with the actual values and its allocation policy. The lab uses a nonempty table with a simple increasing sequence. A real system may have reserved values or gaps, so check the old sequence state too. Verify a write through the application before opening the rest of the traffic.</p>
-<p>For Linux or Windows with Docker, save the supplied Dockerfile.pg14-18 and script in one directory. The image recipe uses the PGDG repository expected in the PostgreSQL 18 image. I did not build or download it here. The following commands are for a separate machine with access to the package repository.</p>
+<p>For Linux or Windows with Docker, save the supplied Dockerfile.pg14-18 and script in one directory. The image recipe uses the PGDG repository expected in the PostgreSQL 18 image. I built this image on a Linux machine and ran both copy and link modes; both passed. The build needs access to the package repository.</p>
 ${code("dockerfile", source("Dockerfile.pg14-18"))}
 <pre><code class="language-text">docker build -f Dockerfile.pg14-18 -t lab-pg14-18 .
 docker run --rm lab-pg14-18</code></pre>

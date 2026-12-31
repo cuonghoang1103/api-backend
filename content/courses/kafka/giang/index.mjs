@@ -29,6 +29,11 @@ import G05_2 from './kfk-05-2.mjs';
 import G05_3 from './kfk-05-3.mjs';
 import G05_4 from './kfk-05-4.mjs';
 import G05_5 from './kfk-05-5.mjs';
+import G06_1 from './kfk-06-1.mjs';
+import G06_2 from './kfk-06-2.mjs';
+import G06_3 from './kfk-06-3.mjs';
+import G06_4 from './kfk-06-4.mjs';
+import G06_5 from './kfk-06-5.mjs';
 
 export const GIANG = {
   'kafka-0-1-mo-hinh': G00_1,
@@ -61,4 +66,9 @@ export const GIANG = {
   'kafka-5-3-schema': G05_3,
   'kafka-5-4-retention-compaction': G05_4,
   'kafka-5-5-lab': G05_5,
+  'kafka-6-1-spring-kafka': G06_1,
+  'kafka-6-2-spring-loi': G06_2,
+  'kafka-6-3-node-kafkajs': G06_3,
+  'kafka-6-4-test': G06_4,
+  'kafka-6-5-lab': G06_5,
 };

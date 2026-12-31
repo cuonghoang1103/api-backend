@@ -1,0 +1,10 @@
+# Nhóm D · Các điểm cần đối chiếu
+
+- Bài 13.1–13.4, chỗ dẫn bộ dữ liệu. Khung hiện sinh `math-ml-0-1-cai-dat` với tiêu đề 0.1 vì hai bài mở đầu dùng số 8 và 9 cho slug.  Các bài dự án dùng số 0.1 trong lời dẫn và liên kết đúng slug, tiêu đề hiện có. Khi nhóm A hoàn tất, kiểm lại `content/courses/math-for-ml.mjs`, `content/courses/_chung/khung.mjs` và phần sinh `sensors.csv` trong bài cài đặt.
+- Bài 12.3, đoạn về Imperial College. Khi cập nhật bài, xem [trang chương trình trên Coursera](https://www.coursera.org/specializations/mathematics-machine-learning) để kiểm học phí và điều kiện học miễn phí. Bài hiện hướng dẫn người học tra tại thời điểm đăng ký.
+- Bài 12.3, hai đoạn về kỳ thi. Đối chiếu ngày 01/01/2027, blog AWS dự kiến C02 từ 14/1/2027 nhưng [trang chứng chỉ](https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/) còn ghi TBD. Đã bỏ ngày cập nhật hướng dẫn thi Google vì chưa xác minh được. Khi cập nhật, đối chiếu lịch theo ngôn ngữ và mã đề ở [thông báo AWS](https://aws.amazon.com/blogs/training-and-certification/updates-to-aws-certified-machine-learning-engineer-associate-mla-c02/) cùng phí, thời lượng và phạm vi thi ở [hướng dẫn Google](https://cloud.google.com/learn/certification/machine-learning-engineer).
+- Bài 13.4, yêu cầu notebook. Lab đã chạy bản tham chiếu bằng Python tuần tự và so kết quả với scikit-learn. Phần chạy notebook trong Jupyter là hướng dẫn đọc hiểu, chưa chạy trong lab. Khi có Jupyter, thử chạy từ phiên trống theo [tài liệu Jupyter](https://docs.jupyter.org/).
+
+- Bài 11.4, lời giải 2. Đã sửa số mũ từ 18 thành 19 ở cả 2 bản. Chi phí cho 3 lượt là 3 × 4,2 × 10¹⁸ = 1,26 × 10¹⁹ phép tính.
+- Bài 12.1, đã đối chiếu [bài báo gốc](https://arxiv.org/html/1706.03762v7) theo tờ sự thật ngày 01/01/2027. Mục 3.4 nói về embedding và softmax, mục 3.5 nói về vị trí. Mục 5 mô tả huấn luyện, còn cách sinh câu và kết quả nằm ở mục 6.1.
+- Bài 12.2, câu 2. Đã sửa lời đáp tiếng Việt để nói rõ vector 0 cần xử lý riêng vì mẫu số của cosine bằng 0.

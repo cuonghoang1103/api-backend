@@ -1,0 +1,92 @@
+import { bai, h, p, loi, chay, hinh, link } from './_chung.mjs';
+
+export default bai({
+  lead: ["The coordinator confirmed a cooling failure when the room became both hotter and more humid. This time we’ll learn directly from those labels and ask whether experience with that fault transfers to overloads. Submit a logistic classifier, your own Adam updates and a threshold comparison on later observations.", "Khi phòng nóng và ẩm lên cùng lúc, người trực đã xác nhận máy lạnh hỏng. Lần này ta dùng chính nhãn ấy để học cách cảnh báo, rồi xem liệu kinh nghiệm từ một kiểu hỏng có giúp nhận ra quá tải hay không. Bạn cần nộp mô hình logistic, bộ cập nhật Adam tự viết và bảng thử ngưỡng trên dữ liệu đến sau."],
+  noiDung: [
+    h("A different use for labels",
+      "Đổi cách dùng nhãn"),
+    p("Return to sensors.csv from Lesson 0.1 and use the time ranges from Lesson 13.1. The previous model learned the shape of ordinary hours. This time all ten cooling-failure hours participate in training. Compute means and standard deviations on the first 1,800 rows, dividing by 1,800 for the variances.",
+      "Mở lại sensors.csv từ bài 0.1 và dùng các khoảng giờ của bài 13.1. Mô hình trước học hình dáng của giờ bình thường, còn lần này cả 10 giờ hỏng máy lạnh đều tham gia học. Trên 1.800 dòng đầu, hãy tính trung bình và độ lệch chuẩn của ba cột số đo, dùng mẫu số 1.800 khi tính phương sai."),
+    p("Prepend a one to each standardized row to learn a baseline. The training table has four columns in order: baseline, temperature, humidity and power. Each row has one label, positive for a confirmed fault and 0 otherwise.",
+      "Mỗi hàng sau chuẩn hoá có thêm số 1 ở đầu để học mức nền. Bảng học có 4 cột theo thứ tự mức nền, nhiệt độ, độ ẩm và công suất. Mỗi dòng có một nhãn riêng, bằng một khi người trực xác nhận sự cố và bằng 0 trong trường hợp còn lại."),
+    p("With all coefficients initialized to 0, the forecast is 0.5 for every hour. The ten fault hours each contribute a shortfall of half a point. Each of the 1,790 normal hours contributes an excess of half a point. That creates a strong downward pull on the baseline immediately.",
+      "Nếu tất cả hệ số ban đầu bằng 0, dự báo cho mỗi giờ là 1/2. Trong 10 giờ lỗi máy đoán thiếu 0,5 điểm mỗi giờ, còn trong 1.790 giờ bình thường máy đoán dư 0,5 điểm mỗi giờ. Vì thế ngay bước đầu, mức nền chịu sức kéo xuống rất mạnh."),
+    h("A score and a penalty",
+      "1 điểm số và 1 khoản phạt"),
+    p("Suppose the baseline is minus 2, temperature sits one standard deviation above average and the other two readings are exactly average. A temperature coefficient of two brings the score back to 0. The predicted probability is 0.5, so either label costs about 0.693.",
+      "Giả sử mức nền là −2, nhiệt độ cao hơn trung bình 1 độ lệch chuẩn và hai cột còn lại ở đúng trung bình. Nếu trọng số nhiệt độ bằng 2, điểm của giờ ấy trở về 0. Dự báo khi đó là 1/2, nên cả hai nhãn đều chịu mức phạt khoảng 0,693."),
+    p("Let x be the four entries of the row and w the four weights. The score z = x·w sums products across columns. The probability p = 1/(1+exp(−z)) divides 1 by 1 plus the exponential of the negated score. Compare the curve at minus 2, 0 and 2 to see how much a score change can move the probability.",
+      "Gọi x là hàng 4 số và w là 4 trọng số, điểm z = x·w cộng các tích theo từng cột. Xác suất p = 1/(1+exp(−z)) là 1 chia cho 1 cộng mũ của điểm đổi dấu. Nhìn đường cong tại 3 mức −2, 0 và 2 để thấy một bước điểm có thể đổi xác suất nhiều hay ít tuỳ vị trí."),
+    hinh({x:[-5,5],y:[0,1.1],ve:[{ham:z=>1/(1+Math.exp(-z))},{diem:[-2,0,2].map(z=>[z,1/(1+Math.exp(-z))]),mau:"cam"}],truc:["Score","Điểm","Probability","Xác suất"]},
+      "A score of 0 gives probability 0.5.",
+      "Điểm bằng 0 cho xác suất 1/2."),
+    p("When faults are rare, probabilities can remain small even for a particularly suspicious hour. To learn the weights, average the negative log probability assigned to each true label as in Lesson 10.2. Compute this from the raw scores with stable arithmetic to avoid taking the logarithm of a rounded 0.",
+      "Nếu lớp lỗi hiếm, xác suất có thể nhỏ dù điểm của 1 giờ đáng chú ý hơn hẳn các giờ khác. Để học hệ số, hãy lấy trung bình âm log xác suất dành cho nhãn thật như bài 10.2. Dùng cách tính ổn định từ điểm thô để tránh lấy log của số đã bị làm tròn về 0."),
+    p("Ten fault hours create a particular risk. If a line separates the classes perfectly, increasing coefficient magnitudes can keep reducing the loss without a finite optimum. We’ll add an L2 penalty to restrain all four coefficients, including the baseline in this exercise.",
+      "Có 1 điểm cần lưu ý khi chỉ có 10 giờ lỗi. Nếu một đường chia tách được hai lớp hoàn hảo, việc phóng to các hệ số có thể tiếp tục giảm loss mà không tìm được mức hữu hạn tốt nhất. Vì vậy ta thêm khoản phạt L2 để ghìm cả 4 hệ số, kể cả mức nền trong bài tập này."),
+    p("For example, coefficients of 3 and 4 with two zeros give a sum of squares of 25. With 1,800 rows we add 25 divided by 3,600 to the mean loss. Read J = L + (w·w)/(2n) as mean log loss L plus the squared weight length divided by twice the row count n.",
+      "Ví dụ hai hệ số bằng 3 và 4, hai hệ số khác bằng 0, tổng bình phương là 25. Với 1.800 dòng ta cộng thêm 25 chia 3.600 vào loss trung bình. Viết J = L + (w·w)/(2n), ta đọc là mục tiêu J bằng log loss trung bình L cộng tổng bình phương trọng số chia hai lần số dòng n."),
+    h("Test the optimizer before the full run",
+      "Kiểm bộ cập nhật trước khi chạy đủ bước"),
+    p("For a positive example with prediction 0.5 and standardized temperature 2, the temperature coefficient receives a slope of minus 1. That’s prediction minus label times the feature. Average each column’s contributions over training, then add the derivative of the penalty, the current weight divided by 1,800.",
+      "Với một phiếu có nhãn 1, dự báo 0,5 và nhiệt độ chuẩn hoá bằng 2, độ dốc theo hệ số nhiệt độ là −1. Đó là dự báo trừ nhãn rồi nhân đặc trưng. Hãy tính trung bình đóng góp của từng cột trên cả tập học, sau đó cộng phần đạo hàm của khoản phạt, tức trọng số hiện tại chia cho 1.800."),
+    p("Adam maintains two records per coefficient. One tracks direction through a moving average of gradients. The other tracks magnitude through a moving average of squared gradients. Starting both at 0 biases them toward 0, so we correct that bias before using them. Here we use Adam to practice tracing individual updates. If you only need to check the final fit, the library solver in Lesson 13.4 can do that without maintaining these two records yourself.",
+      "Adam giữ hai bản ghi cho mỗi hệ số. Một bản ghi theo dõi hướng đi qua trung bình trượt của gradient, bản kia theo dõi độ lớn qua trung bình trượt của bình phương gradient. Khi khởi đầu từ 0, hai bản ghi bị kéo về 0 nên ta phải sửa độ lệch trước khi dùng. Với mô hình nhỏ này, ta dùng Adam để luyện cách theo dõi từng bước. Nếu chỉ cần kiểm nghiệm cuối, bạn có thể dùng bộ giải của thư viện ở bài 13.4 mà không tự giữ hai bản ghi ấy."),
+    p("Test a single coefficient with first gradient 2. With retention factors of 0.9 and 0.999 the initial records become 0.2 and 0.004. Bias correction brings them to 2 and 4. Dividing two by the square root of four gives almost one before applying the learning rate.",
+      "Thử riêng một hệ số có gradient đầu tiên là 2. Với hệ số giữ lại 0,9 và 0,999, hai bản ghi ban đầu lần lượt là 0,2 và 0,004. Sau sửa độ lệch, chúng thành 2 và 4, nên lấy 2 chia cho căn 4 cho kết quả gần 1 trước khi nhân tốc độ học."),
+    chay(`import numpy as np
+
+g = np.array([2., -1., 0.])
+print("first mean", (.1*g).round(4))
+print("first square mean", (.001*g*g).round(4))
+print("expected change", (-.03*g/(np.abs(g)+1e-8)).round(6))`,
+      `first mean [ 0.2 -0.1  0. ]
+first square mean [0.004 0.001 0.   ]
+expected change [-0.03  0.03 -0.  ]`, "python"),
+    p("This snippet checks only the first step, when there is no history to blend in. The array g supplies three slopes. The first two prints multiply the slopes by 0.1 and their squares by 0.001 to check the uncorrected records. Once corrected, the square root of a squared slope is its absolute value, so the final line gives the expected sign and size of each update.",
+      "Đoạn thử chỉ kiểm bước đầu vì lúc ấy ta chưa có lịch sử để trộn vào. Mảng g đặt 3 độ dốc, rồi hai dòng in đầu lấy 0,1 lần độ dốc và 0,001 lần bình phương của nó để kiểm hai bản ghi chưa sửa. Sau khi sửa độ lệch, căn của bình phương chính là giá trị tuyệt đối của độ dốc, nên dòng cuối cho ta dấu và độ lớn của bước sửa mong đợi."),
+    p("Rebuild Adam from Chapter 7 with learning rate 0.03, the two retention factors above and epsilon of 10⁻⁸ outside the square root. Initialize weights and both records to 0, count steps from 1 and run 5,000 full-batch updates. Record the objective separately from log loss to see how much the penalty contributes.",
+      "Hãy viết lại Adam theo Chương 7, dùng tốc độ học 0,03, hai hệ số giữ lại như trên và epsilon bằng 10⁻⁸ đặt ngoài căn. Khởi tạo trọng số và hai bản ghi bằng 0, đếm bước từ 1, dùng toàn bộ tập học ở mỗi bước và chạy 5.000 bước. Lưu cả giá trị mục tiêu và log loss riêng để biết khoản phạt góp bao nhiêu."),
+    h("How many alerts can the coordinator handle?",
+      "Một người trực chịu được bao nhiêu cảnh báo?"),
+    p("Validation contains eight overload hours. If the coordinator wants to catch all 8, how many unnecessary visits would that require? Try probability cutoffs of 0.005, 0.01, 0.02 and 0.5, alerting at or above each value. Compare the blue detections with the orange false alerts beside them.",
+      "Trên tập chỉnh có 8 giờ quá tải. Nếu người trực muốn bắt đủ cả 8 giờ, họ phải chấp nhận bao nhiêu lần đi kiểm tra nhầm? Hãy thử các mức xác suất 0,005; 0,01; 0,02 và 0,5, báo khi đạt hoặc vượt ngưỡng. Để đọc hình, nhìn cột xanh chỉ số giờ bắt đúng rồi so với cột cam chỉ số giờ báo nhầm ngay bên cạnh."),
+    hinh({x:[.4,4.6],y:[0,140],tenX:[[1,["0.005","0,005"]],[2,["0.01","0,01"]],[3,["0.02","0,02"]],[4,["0.5","0,5"]]],truc:["Threshold","Ngưỡng","Hours","Số giờ"],ve:[{cot:[[.85,8],[1.85,8],[2.85,3],[3.85,0]],be:.26,mau:"xanh"},{cot:[[1.15,127],[2.15,20],[3.15,1],[4.15,0]],be:.26,mau:"cam"}]},
+      "The four thresholds in the assigned order.",
+      "4 mức ngưỡng theo đúng thứ tự đã giao."),
+    p("At the first threshold the coordinator receives many alerts for just 8 fault hours. At the third, false alarms drop sharply but five faults go unnoticed. Our rule prioritizes all eight detections and then minimizes false alarms. If the coordinator can tolerate only 10 false alarms, state whether any tested threshold meets both conditions.",
+      "Ở mức đầu, người trực nhận nhiều cảnh báo dù chỉ có 8 giờ lỗi. Ở mức thứ 3, số lần báo nhầm giảm mạnh nhưng 5 giờ lỗi bị bỏ qua. Quy tắc của dự án ưu tiên bắt đủ 8 giờ rồi giảm báo nhầm. Nếu người trực chỉ chịu được 10 báo nhầm, bạn cần ghi rõ hai yêu cầu có cùng đạt được trong bảng thử hay không."),
+    p("At 0.01 the coordinator faces twenty false alarms. To estimate the visits saved by moving to 0.02, subtract the false alarm counts and then count how many detections that change would sacrifice.",
+      "Chẳng hạn ở ngưỡng 0,01, có 20 giờ báo nhầm. Nếu người trực muốn biết mình có thể bớt đi bao nhiêu chuyến khi nâng lên 0,02, hãy lấy số báo nhầm ở 2 mức trừ nhau rồi tính thêm số giờ lỗi mất đi."),
+    loi("A falling training loss can tempt someone to keep the half-probability cutoff and ignore smaller scores. That misses all eight overload hours on validation. Record the threshold alongside its operational objective because a policy change can alter the cutoff while leaving weights untouched.",
+      "Thấy loss giảm trên tập học, có người giữ luôn ngưỡng 0,5 vì nghĩ xác suất dưới 0,5 thì không đáng báo. Trên tập chỉnh, ngưỡng đó bỏ qua cả 8 giờ quá tải. Hãy ghi ngưỡng cùng mục tiêu chọn nó, vì đổi cách vận hành có thể đổi ngưỡng dù hệ số vẫn giữ nguyên."),
+  ],
+  may: true, phut: 40, duAn: true,
+  viec: [
+    ["Submit the objective, gradient and Adam update functions. Check gradients by central differences at nonzero weights and compare the first step with the three-slope example above.", "Nộp hàm tính mục tiêu, hàm tính gradient và bộ cập nhật Adam. Kiểm bằng sai phân trung tâm ở 1 bộ trọng số khác 0, rồi so bước đầu với ví dụ 3 độ dốc ở trên."],
+    ["Run the full training schedule, print final coefficients and the validation threshold table. Freeze one threshold under the shared rule and explain what happens if the coordinator imposes a false-alert budget.", "Chạy đủ số bước, in hệ số cuối và bảng ngưỡng trên tập chỉnh. Chốt một ngưỡng theo quy tắc chung và giải thích điều gì xảy ra nếu người trực giới hạn số báo nhầm."],
+  ],
+  giai: [
+    p("Award three points for data and the penalized objective, three for Adam and the derivative check, two for reproducibility and 2 for the threshold decision. The reference final objective is about 0.014222, with mean log loss alone around 0.004041.",
+      "3 điểm cho dữ liệu và mục tiêu có phạt, 3 điểm cho Adam và phép kiểm gradient, 2 điểm cho kết quả tái lập, 2 điểm cho quyết định ngưỡng. Bản tham chiếu có mục tiêu cuối khoảng 0,014222 và log loss riêng khoảng 0,004041."),
+    p("In column order the reference coefficients are −5.769545, 1.459613, 1.098113 and −0.172493. If the first step differs, check the residual sign and bias correction. If only the final fit differs, inspect the penalty denominator and whether the baseline is penalized.",
+      "Theo thứ tự cột, hệ số tham chiếu là −5,769545; 1,459613; 1,098113 và −0,172493. Nếu sai ngay ở bước đầu, hãy kiểm dấu phần dư và cách sửa độ lệch. Nếu chỉ sai ở cuối, kiểm mẫu số khoản phạt và việc có phạt hệ số nền hay không."),
+  ],
+  tuKiem: [
+    [["Why include faulty training hours this time?", "Vì sao tập học lần này có cả giờ lỗi?"], ["Logistic regression needs both labels to learn the distinction. Removing fault hours would remove all positive examples.", "Hồi quy logistic cần cả hai nhãn để học cách phân biệt. Bỏ giờ lỗi sẽ làm mất ví dụ dương."]],
+    [["Why check gradients at nonzero weights?", "Vì sao kiểm gradient ở trọng số khác 0?"], ["At 0 the penalty derivative also vanishes. A missing penalty can slip through that check.", "Tại 0, đạo hàm khoản phạt cũng bằng 0. Lỗi bỏ quên khoản ấy có thể lọt qua phép kiểm."]],
+    [["Can a lower cutoff reduce alert count?", "Giảm ngưỡng có thể làm giảm số cảnh báo 0?"], ["With fixed scores and the same comparison, every old alert remains. A lower threshold can only add alerts.", "Với cùng điểm và cùng quy tắc so sánh, mọi cảnh báo cũ vẫn còn. Ngưỡng thấp hơn chỉ có thể thêm cảnh báo."]],
+    [["Does a negative power coefficient prove high power prevents failure?", "Hệ số công suất âm có chứng minh điện cao ngăn sự cố?"], ["It reflects a conditional association in training. That set contains only 1 fault type and cannot establish causation.", "Không, hệ số phản ánh quan hệ trong tập học khi giữ các cột khác cố định. Tập ấy chỉ có một kiểu hỏng."]],
+  ],
+  phongVan: [
+    [["How would you justify a low threshold?", "Em giải thích ngưỡng thấp thế nào?"], ["“I chose it by counting detected fault hours and false alarms on later data. If the coordinator changes the budget, I’d revisit that trade-off instead of defaulting to 0.5.”", "“Em chọn theo số giờ lỗi bắt được và số báo nhầm trên dữ liệu đến sau. Nếu người trực đổi giới hạn, em sẽ trình bày lại bảng đánh đổi thay vì mặc định ngưỡng 0,5.”"]],
+    [["Why use L2 here?", "Vì sao dùng L2 ở bài này?"], ["“I have ten fault hours from 1 episode, so coefficients can grow without bound if the classes separate cleanly. I use an explicit penalty to obtain a finite fit that I can check against a library.”", "“Em chỉ có 10 giờ lỗi cùng một đợt, nên các hệ số có thể phình lên khi hai lớp tách rất rõ. Em dùng khoản phạt đã ghi rõ để có mục tiêu hữu hạn và kiểm được với thư viện.”"]],
+  ],
+  tiep: link("math-for-ml", "math-ml-13-4-so-sanh-bao-cao", "13.4 — Compare with scikit-learn, write it up, and tell the story in an interview", "13.4 — So với scikit-learn, viết báo cáo và kể lại khi phỏng vấn"),
+  lien: [
+    link("math-for-ml", "math-ml-7-3-momentum-adam", "7.3 — Momentum, RMSProp and Adam — the math behind the optimizers", "7.3 — Momentum, RMSProp và Adam — toán đằng sau các optimizer"),
+    link("math-for-ml", "math-ml-10-2-logistic", "10.2 — Logistic regression: deriving the gradient of log loss", "10.2 — Hồi quy logistic: tự suy gradient của log loss"),
+    link("math-for-ml", "math-ml-0-1-cai-dat", "0.1 — Your math lab: Python, Jupyter, numpy, SymPy and matplotlib", "0.1 — Phòng lab toán: Python, Jupyter, numpy, SymPy và matplotlib"),
+    link("machine-learning", "ml-7-1-logistic-regression", "7.1 — Logistic regression", "7.1 — Hồi quy logistic"),
+  ],
+});

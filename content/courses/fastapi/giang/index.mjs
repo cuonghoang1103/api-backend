@@ -37,6 +37,12 @@ import G6_2 from './fa-06-2.mjs';
 import G6_3 from './fa-06-3.mjs';
 import G6_4 from './fa-06-4.mjs';
 import G6_5 from './fa-06-5.mjs';
+import G7_1 from './fa-07-1.mjs';
+import G7_2 from './fa-07-2.mjs';
+import G7_3 from './fa-07-3.mjs';
+import G7_4 from './fa-07-4.mjs';
+import G7_5 from './fa-07-5.mjs';
+import G7_6 from './fa-07-6.mjs';
 
 export const GIANG = {
   'fa-0-1-cai-dat': G0_1,
@@ -77,4 +83,10 @@ export const GIANG = {
   'fa-6-3-scheduled-job': G6_3,
   'fa-6-4-xu-ly-loi-job': G6_4,
   'fa-6-5-lab': G6_5,
+  'fa-7-1-streamingresponse': G7_1,
+  'fa-7-2-sse-format': G7_2,
+  'fa-7-3-stream-llm': G7_3,
+  'fa-7-4-frontend-sse': G7_4,
+  'fa-7-5-websocket': G7_5,
+  'fa-7-6-lab': G7_6,
 };

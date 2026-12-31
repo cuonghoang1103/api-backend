@@ -1013,7 +1013,7 @@ ${G13_3}
   <li>Load tests run only against <strong>your own</strong> test environment. Never against a school system, a shared server or somebody else&#39;s site, and not through a CDN without reading its rules for load tests first.</li>
 </ul>
 
-<div class="pitfall co-tieu-de"><p><strong>Trap: building images on the small server itself.</strong> Building needs far more memory and disk than running. On a full machine the operating system kills a process, and it may well pick your database. Build on another machine, push the image to a registry, and let the server only download it. <code>cuongthai.com</code> works this way too, after its disk filled up with build leftovers (see <a href="/courses/system-design/learn?lessonSlug=sysd-12-2-adr">Lesson 12.2</a>).</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap: building images on the small server itself.</strong> Building needs far more memory and disk than running. On a full machine the operating system kills a process, and it may well pick your database. Build on another machine, push the image to a registry, and let the server only download it. See <a href="/courses/system-design/learn?lessonSlug=sysd-12-2-adr">Lesson 12.2</a>.</p></div>
 
 <h3>3. Build in this order, with a proof each time</h3>
 
@@ -1257,7 +1257,7 @@ export function sensors() {
   <li>Chỉ thử tải trên môi trường thử của <strong>chính bạn</strong>. Không bao giờ thử lên hệ thống của trường, máy chủ dùng chung hay trang của người khác, và không bắn qua CDN khi chưa đọc quy định thử tải của họ.</li>
 </ul>
 
-<div class="pitfall co-tieu-de"><p><strong>Bẫy: build ảnh ngay trên máy chủ nhỏ.</strong> Build tốn bộ nhớ và ổ đĩa hơn chạy rất nhiều. Khi máy hết chỗ, hệ điều hành sẽ giết một tiến trình, và rất có thể đó là cơ sở dữ liệu của bạn. Hãy build trên máy khác, đẩy ảnh lên registry, máy chủ chỉ việc tải về. <code>cuongthai.com</code> cũng làm vậy, sau khi ổ đĩa từng đầy vì rác của các lần build (xem <a href="/courses/system-design/learn?lessonSlug=sysd-12-2-adr">Bài 12.2</a>).</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: build ảnh ngay trên máy chủ nhỏ.</strong> Build tốn bộ nhớ và ổ đĩa hơn chạy rất nhiều. Khi máy hết chỗ, hệ điều hành sẽ giết một tiến trình, và rất có thể đó là cơ sở dữ liệu của bạn. Hãy build trên máy khác, đẩy ảnh lên registry, máy chủ chỉ việc tải về. Xem <a href="/courses/system-design/learn?lessonSlug=sysd-12-2-adr">Bài 12.2</a>.</p></div>
 
 <h3>3. Dựng theo thứ tự này, bước nào cũng có bằng chứng</h3>
 

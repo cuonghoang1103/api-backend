@@ -11,6 +11,7 @@
  * Ảnh bìa: người điều phối dựng (logo simple-icons amazonwebservices).
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './aws-devops-pro/_da-soan.mjs';
 
 export default {
   category: { slug: 'devops', name: 'DevOps & Vận hành', icon: 'Server', sortOrder: 4 },
@@ -29,7 +30,7 @@ export default {
     requirements: 'Đã học khoá AWS (cloud-aws) trên trang này hoặc tương đương mức Solutions Architect Associate; đã học GitHub Actions (khái niệm CI/CD) và Docker. Nên học trước Infrastructure as Code (Terraform) và Kubernetes cho các chương CloudFormation và EKS. Tài khoản AWS riêng của bạn có MFA, cảnh báo ngân sách và quyền quản trị; nhiều bài cần tạo tài nguyên tốn phí nhỏ — mỗi bài có mục dọn dẹp.',
     documentsNote: 'Tài liệu chính: docs.aws.amazon.com (CodeBuild, CodeDeploy, CodePipeline, CodeArtifact, CloudFormation User Guide, Systems Manager, CloudWatch, EventBridge, CloudTrail, AWS Config, GuardDuty, Security Hub, Organizations, Control Tower, IAM Identity Center, AWS Backup, EKS Best Practices Guide) • aws.amazon.com/certification (exam guide DevOps Engineer – Professional DOP-C02 và CloudOps Engineer – Associate SOA-C03, tên cũ SysOps Administrator) • Well-Architected Framework (Operational Excellence, Reliability) • whitepaper "Disaster Recovery of Workloads on AWS" • Khoá AWS, GitHub Actions, Infrastructure as Code, Kubernetes trên trang này.',
   },
-  sections: khung('adp', [
+  sections: daSoan(khung('adp', [
     ['Section 0 — From using AWS to operating it', 'Mục 0 — Từ dùng AWS tới vận hành AWS', 'Người dùng dịch vụ và người chịu trách nhiệm cho cả hệ thống khác nhau ở đâu.', [
       ['bat-dau-tai-day', 'Start here (1/2) — AWS DevOps: the toolchain, the Professional exam, and who does this work', 'Bắt đầu tại đây (1/2) — DevOps trên AWS: bộ công cụ, kỳ thi Professional, và ai làm việc này', 'Bộ công cụ phát hành và vận hành của AWS ra đời thế nào — mốc có nguồn · DevOps Engineer Professional, CloudOps Engineer (tên cũ SysOps) và các bậc Associate khác nhau ở đâu · Đối chiếu với GitHub Actions + Terraform · Vị trí DevOps/SRE ở dự án dùng AWS và câu hỏi phỏng vấn hay gặp'],
       ['bat-dau-khi-khong-co', 'Start here (2/2) — Clicking in the console at 2 a.m., and how to study this course', 'Bắt đầu tại đây (2/2) — Bấm console lúc 2 giờ sáng, và cách học khoá này', 'Deploy bằng tay rồi không ai biết bản nào đang chạy · SSH vào từng máy để vá · Cấu hình sai chỉ lộ khi kiểm toán · Lộ trình: phát hành → hạ tầng như mã → vận hành → tuân thủ → nhiều tài khoản → bền bỉ · Dự án xuyên suốt: LabFlow trên AWS'],
@@ -116,5 +117,5 @@ export default {
       ['van-hanh-tuan-thu', 'Operate: Session Manager only, patching, alarms, Config rules, GuardDuty and one auto-remediation', 'Vận hành: chỉ Session Manager, vá theo lịch, cảnh báo, Config rule, GuardDuty và một luồng tự khắc phục', 'Không mở cổng 22 · Composite alarm cho LabFlow · Rule tuân thủ và báo cáo · Tự đóng security group mở toang'],
       ['dien-tap-don-dep', 'Drill and clean up: a failed release, a regional failover drill, the runbook — then delete everything', 'Diễn tập và dọn dẹp: một lần phát hành hỏng, diễn tập chuyển vùng, runbook — rồi xoá sạch', 'Phát hành lỗi tự rollback · Đo RTO/RPO thật · Runbook và postmortem · Danh sách "còn gì đang tính tiền" và trình bày dự án khi phỏng vấn'],
     ]],
-  ]),
+  ])),
 };

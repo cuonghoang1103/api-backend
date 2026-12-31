@@ -43,6 +43,13 @@ import G7_3 from './fa-07-3.mjs';
 import G7_4 from './fa-07-4.mjs';
 import G7_5 from './fa-07-5.mjs';
 import G7_6 from './fa-07-6.mjs';
+import G8_1 from './fa-08-1.mjs';
+import G8_2 from './fa-08-2.mjs';
+import G8_3 from './fa-08-3.mjs';
+import G8_4 from './fa-08-4.mjs';
+import G8_5 from './fa-08-5.mjs';
+import G8_6 from './fa-08-6.mjs';
+import G8_7 from './fa-08-7.mjs';
 
 export const GIANG = {
   'fa-0-1-cai-dat': G0_1,
@@ -89,4 +96,11 @@ export const GIANG = {
   'fa-7-4-frontend-sse': G7_4,
   'fa-7-5-websocket': G7_5,
   'fa-7-6-lab': G7_6,
+  'fa-8-1-exception-handler': G8_1,
+  'fa-8-2-middleware': G8_2,
+  'fa-8-3-cors': G8_3,
+  'fa-8-4-rate-limit': G8_4,
+  'fa-8-5-upload-tep': G8_5,
+  'fa-8-6-cache-redis': G8_6,
+  'fa-8-7-lab': G8_7,
 };

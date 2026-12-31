@@ -1,0 +1,352 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-12-2-product-case",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-12-2-product-case"
+  },
+  "exercises": [
+    {
+      "title": "Ten percent down",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A bike rental desk sees fewer renewals. The interviewer asks whether the count or the rate fell after both groups had a full week to renew.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>100*(new-old)/old</code>, <code>old/eligible[0]</code>, <code>new/eligible[1]</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Điểm thuê xe thấy ít người gia hạn hơn. Người phỏng vấn hỏi số người hay tỷ lệ đã giảm sau khi cả hai nhóm có đủ 7 ngày để gia hạn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>100*(new-old)/old</code>, <code>old/eligible[0]</code>, <code>new/eligible[1]</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Use the eligible count for each week.|||Bạn dùng số đủ điều kiện của từng tuần.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "old, new = 80, 72\neligible = [200, 180]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "old, new = 80, 72\neligible = [200, 180]\n\ndef predict():\n    return (-10.0, 0.4, 0.4)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The rate stays at 40%. The manager can investigate why fewer riders were eligible. The count alone gives little reason to change the renewal screen.</p>",
+      "solutionExplanationHtmlVi": "<p>Tỷ lệ vẫn ở mức 40 % nên quản lý có thể tìm hiểu vì sao số người đủ điều kiện giảm. Chỉ riêng số lượt gia hạn chưa đủ căn cứ để đổi màn hình.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · 100*(new-old)/old · Use the eligible count for each week.",
+              "vi": "predict()[0] · 100*(new-old)/old · Bạn dùng số đủ điều kiện của từng tuần."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "-10.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · old/eligible[0] · Use the eligible count for each week.",
+              "vi": "predict()[1] · old/eligible[0] · Bạn dùng số đủ điều kiện của từng tuần."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · new/eligible[1] · Use the eligible count for each week.",
+              "vi": "predict()[2] · new/eligible[1] · Bạn dùng số đủ điều kiện của từng tuần."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Use the eligible count for each week.",
+              "vi": "predict() · Bạn dùng số đủ điều kiện của từng tuần."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(-10.0, 0.4, 0.4)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The change uses the earlier count.|||Mức thay đổi lấy số ban đầu làm gốc."
+        },
+        {
+          "loi": "The denominator also fell.|||Mẫu số cũng đã giảm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A shift in traffic",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A ticket kiosk gets more visitors from a new entrance. The analyst holds each entrance’s conversion rate fixed to test a change in visitor mix.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>mix(rows)</code> in <code>main.py</code>. Rows lists (old visitors, old buyers, new visitors) per entrance, with positive old counts and nonnegative new counts. Return (old buyer fraction, projected new fraction) as floats, using each old rate with its new count. Empty or zero total new visitors gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import mix; print(mix([(10, 8, 5), (10, 2, 15)]))\"</code>. Expect <code>(0.5, 0.35)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Quầy vé đón thêm khách từ lối vào mới. Bạn phân tích giữ nguyên tỷ lệ mua ở từng lối để thử tác động của thay đổi cơ cấu khách.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>mix(rows)</code> trong <code>main.py</code>. <code>rows</code> gồm bộ (khách cũ, người mua cũ, khách mới) theo lối vào, số khách cũ dương và số khách mới không âm. Trả tuple tỷ lệ mua cũ và tỷ lệ mua dự kiến mới kiểu float từ 0 đến 1, áp tỷ lệ cũ từng lối cho số khách mới ở lối đó. Rỗng hoặc tổng khách mới bằng 0 thì trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import mix; print(mix([(10, 8, 5), (10, 2, 15)]))\"</code>. Kết quả cần thấy là <code>(0.5, 0.35)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "mix([(10, 8, 5), (10, 2, 15)])",
+          "output": "(0.5, 0.35)"
+        },
+        {
+          "input": "mix([(5, 1, 0), (15, 9, 3)])",
+          "output": "(0.5, 0.6)"
+        },
+        {
+          "input": "mix([(3, 1, 0)])",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Calculate the expected buyer count at each entrance first.|||Bạn tính số người mua dự kiến ở từng lối trước.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def mix(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def mix(rows):\n    new = sum(m for n,b,m in rows)\n    if not new:\n        return None\n    old = sum(b for n,b,m in rows)/sum(n for n,b,m in rows)\n    projected = sum(m*b/n for n,b,m in rows)/new\n    return old, projected\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The new mix alone predicts a fall from 50% to 35%. The manager can check the entrance counts before changing the kiosk. Actual sales are needed to test the explanation.</p>",
+      "solutionExplanationHtmlVi": "<p>Riêng cơ cấu mới đã dự báo mức giảm từ 50 % xuống 35 % nên quản lý có thể kiểm số khách từng lối trước khi sửa quầy. Chị cần số bán thực tế để kiểm cách giải thích này.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mix([(10, 8, 5), (10, 2, 15)]) · Calculate the expected buyer count at each entrance first.",
+              "vi": "mix([(10, 8, 5), (10, 2, 15)]) · Bạn tính số người mua dự kiến ở từng lối trước."
+            },
+            "goi": "mix([(10, 8, 5), (10, 2, 15)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 0.35)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mix([(5, 1, 0), (15, 9, 3)]) · Calculate the expected buyer count at each entrance first.",
+              "vi": "mix([(5, 1, 0), (15, 9, 3)]) · Bạn tính số người mua dự kiến ở từng lối trước."
+            },
+            "goi": "mix([(5, 1, 0), (15, 9, 3)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 0.6)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mix([(3, 1, 0)]) · Calculate the expected buyer count at each entrance first.",
+              "vi": "mix([(3, 1, 0)]) · Bạn tính số người mua dự kiến ở từng lối trước."
+            },
+            "goi": "mix([(3, 1, 0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mix([]) · Calculate the expected buyer count at each entrance first.",
+              "vi": "mix([]) · Bạn tính số người mua dự kiến ở từng lối trước."
+            },
+            "goi": "mix([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The new mix needs new weights.|||Cơ cấu mới cần trọng số mới."
+        },
+        {
+          "loi": "The old rate is weighted by visitors.|||Tỷ lệ cũ cần trọng số theo số khách."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Before sending reminders",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A dance studio tests reminders. The panel wants a decision rule that checks the log, waits for full follow-up and protects against cancellations.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>decide(old, new, days)</code> in <code>main.py</code>. Each group is (assigned, renewed, cancelled, logged renewals) in people, with counts within the group size. Return \"check\" if either group is empty or logged renewals differ from renewals. Otherwise return \"wait\" if days is below 7. Then return \"hold\" if the new cancellation rate exceeds the old by more than 2 percentage points. Otherwise return \"expand\" if the renewal rate rises by at least 5 points and \"hold\" otherwise. Use all assigned people.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import decide; print(repr(decide((100, 20, 3, 20), (50, 16, 4, 16), 8)))\"</code>. Expect <code>'hold'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Lớp khiêu vũ thử gửi lời nhắc. Hội đồng muốn quy tắc kiểm nhật ký, đợi đủ thời gian theo dõi và giới hạn số lượt huỷ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>decide(old, new, days)</code> trong <code>main.py</code>. <code>old</code> và <code>new</code> là bộ (số được chia nhóm, số gia hạn, số huỷ, số gia hạn trong log) tính theo người, mỗi số đếm tối đa bằng cỡ nhóm. Trả chuỗi \"check\" nếu nhóm nào rỗng hoặc số gia hạn trong log lệch số gia hạn thực tế. Nếu qua bước này mà <code>days</code> dưới 7 thì trả \"wait\". Tiếp theo trả \"hold\" nếu tỷ lệ huỷ mới vượt tỷ lệ cũ hơn 2 điểm phần trăm. Nếu qua hết, trả \"expand\" khi tỷ lệ gia hạn tăng ít nhất 5 điểm phần trăm, còn lại trả \"hold\". Dùng mọi người được chia nhóm.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import decide; print(repr(decide((100, 20, 3, 20), (50, 16, 4, 16), 8)))\"</code>. Kết quả cần thấy là <code>'hold'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "decide((100, 20, 3, 20), (50, 16, 4, 16), 8)",
+          "output": "'hold'"
+        },
+        {
+          "input": "decide((100, 20, 3, 20), (50, 16, 2, 16), 8)",
+          "output": "'expand'"
+        },
+        {
+          "input": "decide((100, 20, 3, 20), (50, 16, 2, 15), 5)",
+          "output": "'check'"
+        }
+      ],
+      "hintsJson": [
+        "Compare the two rates separately using the assigned counts.|||Bạn so riêng hai tỷ lệ với mẫu số là số người được chia nhóm.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def decide(old, new, days):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def decide(old, new, days):\n    a, x, c, l = old\n    b, y, d, r = new\n    if not a or not b or x != l or y != r:\n        return \"check\"\n    if days < 7:\n        return \"wait\"\n    if 100*(d*a-c*b) > 2*a*b:\n        return \"hold\"\n    return \"expand\" if 100*(y*a-x*b) >= 5*a*b else \"hold\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Renewals rise by 12 points but cancellations rise by 5. The studio can pause expansion and ask why people cancel. The guardrail protects the timetable from late changes.</p>",
+      "solutionExplanationHtmlVi": "<p>Tỷ lệ gia hạn tăng 12 điểm nhưng tỷ lệ huỷ cũng tăng 5 điểm. Lớp có thể tạm dừng mở rộng để tìm nguyên nhân huỷ và tránh phải đổi lịch sát giờ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "decide((100, 20, 3, 20), (50, 16, 4, 16), 8) · Compare the two rates separately using the assigned counts.",
+              "vi": "decide((100, 20, 3, 20), (50, 16, 4, 16), 8) · Bạn so riêng hai tỷ lệ với mẫu số là số người được chia nhóm."
+            },
+            "goi": "decide((100, 20, 3, 20), (50, 16, 4, 16), 8)",
+            "saiSo": 1e-8,
+            "mongDoi": "'hold'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "decide((100, 20, 3, 20), (50, 16, 2, 16), 8) · Compare the two rates separately using the assigned counts.",
+              "vi": "decide((100, 20, 3, 20), (50, 16, 2, 16), 8) · Bạn so riêng hai tỷ lệ với mẫu số là số người được chia nhóm."
+            },
+            "goi": "decide((100, 20, 3, 20), (50, 16, 2, 16), 8)",
+            "saiSo": 1e-8,
+            "mongDoi": "'expand'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "decide((100, 20, 3, 20), (50, 16, 2, 15), 5) · Compare the two rates separately using the assigned counts.",
+              "vi": "decide((100, 20, 3, 20), (50, 16, 2, 15), 5) · Bạn so riêng hai tỷ lệ với mẫu số là số người được chia nhóm."
+            },
+            "goi": "decide((100, 20, 3, 20), (50, 16, 2, 15), 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "'check'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "decide((10, 1, 0, 1), (10, 2, 0, 2), 6) · Compare the two rates separately using the assigned counts.",
+              "vi": "decide((10, 1, 0, 1), (10, 2, 0, 2), 6) · Bạn so riêng hai tỷ lệ với mẫu số là số người được chia nhóm."
+            },
+            "goi": "decide((10, 1, 0, 1), (10, 2, 0, 2), 6)",
+            "saiSo": 1e-8,
+            "mongDoi": "'wait'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "decide((0,0,0,0), (2,1,0,1), 8) · Compare the two rates separately using the assigned counts.",
+              "vi": "decide((0,0,0,0), (2,1,0,1), 8) · Bạn so riêng hai tỷ lệ với mẫu số là số người được chia nhóm."
+            },
+            "goi": "decide((0,0,0,0), (2,1,0,1), 8)",
+            "saiSo": 1e-8,
+            "mongDoi": "'check'"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The guardrail comes before expansion.|||Bạn kiểm hàng rào trước khi mở rộng."
+        },
+        {
+          "loi": "The event log needs a separate check.|||Nhật ký sự kiện cần được đối chiếu riêng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

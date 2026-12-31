@@ -1,0 +1,322 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-10-1-thanh-phan",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-10-1-thanh-phan"
+  },
+  "exercises": [
+    {
+      "title": "A quiet shift",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A ferry counts bikes per shift. The fitted trend and the repeating shift effect add up to the expected count. The remainder is actual minus expected.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>sum(bikes[:2])</code>, <code>sum(bikes[1:3])/2</code>, <code>rest[1]</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bến phà đếm xe đạp theo ca. Số xe dự kiến bằng xu hướng cộng phần lặp theo ca, còn phần dư bằng thực tế trừ dự kiến.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>sum(bikes[:2])</code>, <code>sum(bikes[1:3])/2</code>, <code>rest[1]</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "The moving window shares a shift with the first block.|||Cửa sổ trượt dùng chung một ca với khối đầu.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "trend = [20, 22, 24, 26]\nseason = [5, -5, 5, -5]\nbikes = [25, 13, 29, 21]\nrest = [y-t-s for y,t,s in zip(bikes,trend,season)]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "trend = [20, 22, 24, 26]\nseason = [5, -5, 5, -5]\nbikes = [25, 13, 29, 21]\nrest = [y-t-s for y,t,s in zip(bikes,trend,season)]\n\ndef predict():\n    return (38, 21.0, -4)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The second shift was expected to carry 17 bikes. The dispatcher can check the shortfall of 4 against the log. A low count alone would also flag the usual dip.</p>",
+      "solutionExplanationHtmlVi": "<p>Ca thứ hai dự kiến chở 17 xe nên điều độ viên có thể tra sổ tìm nguyên nhân hụt 4 xe. Nếu chỉ nhìn số xe thấp, chị dễ nhầm cả lúc vắng thường lệ với sự cố.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · sum(bikes[:2]) · The moving window shares a shift with the first block.",
+              "vi": "predict()[0] · sum(bikes[:2]) · Cửa sổ trượt dùng chung một ca với khối đầu."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "38"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sum(bikes[1:3])/2 · The moving window shares a shift with the first block.",
+              "vi": "predict()[1] · sum(bikes[1:3])/2 · Cửa sổ trượt dùng chung một ca với khối đầu."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "21.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · rest[1] · The moving window shares a shift with the first block.",
+              "vi": "predict()[2] · rest[1] · Cửa sổ trượt dùng chung một ca với khối đầu."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "-4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · The moving window shares a shift with the first block.",
+              "vi": "predict() · Cửa sổ trượt dùng chung một ca với khối đầu."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(38, 21.0, -4)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The first block ends before the third shift.|||Khối đầu kết thúc trước ca thứ ba."
+        },
+        {
+          "loi": "The trend alone misses the shift pattern.|||Chỉ trừ xu hướng sẽ bỏ qua nhịp ca."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A short night",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A kiln logs power only when it changes. The night supervisor needs an average over real elapsed time on days when clocks change.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>power(readings, hours, cap)</code> in <code>main.py</code>. Readings are (elapsed hours since midnight, kW), in strictly increasing integer hours from 0 to below the positive integer hours. A reading covers up to cap positive integer hours, ending earlier at the next reading or day end. Return (covered hours as int, mean kW over covered hours as float or None if uncovered).</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import power; print(power([(0, 2), (20, 8)], 23, 5))\"</code>. Expect <code>(8, 4.25)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Lò nung chỉ ghi công suất khi có thay đổi. Trưởng ca cần trung bình theo thời gian thực trôi qua cả vào ngày đổi giờ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>power(readings, hours, cap)</code> trong <code>main.py</code>. <code>readings</code> là danh sách cặp (số giờ thực từ nửa đêm, công suất kW), giờ nguyên tăng nghiêm ngặt từ 0 đến dưới <code>hours</code>. <code>hours</code> và <code>cap</code> là số giờ nguyên dương. Mỗi số đo có hiệu lực tối đa <code>cap</code> giờ, dừng sớm nếu gặp lần đo mới hoặc hết ngày. Trả tuple số giờ có dữ liệu kiểu int và công suất trung bình kiểu float trên số giờ ấy. Nếu rỗng, trả (0, None).</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import power; print(power([(0, 2), (20, 8)], 23, 5))\"</code>. Kết quả cần thấy là <code>(8, 4.25)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "power([(0, 2), (20, 8)], 23, 5)",
+          "output": "(8, 4.25)"
+        },
+        {
+          "input": "power([(1, 3), (2, 5)], 25, 2)",
+          "output": "(3, 4.333333333333333)"
+        },
+        {
+          "input": "power([], 24, 4)",
+          "output": "(0, None)"
+        }
+      ],
+      "hintsJson": [
+        "Check how much of the last reading fits before midnight.|||Bạn xem số đo cuối còn hiệu lực bao lâu trước nửa đêm.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def power(readings, hours, cap):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def power(readings, hours, cap):\n    covered = energy = 0\n    for i, (start, kw) in enumerate(readings):\n        end = readings[i+1][0] if i+1 < len(readings) else hours\n        span = min(cap, end - start)\n        energy += kw * span\n        covered += span\n    return covered, energy / covered if covered else None\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first day has 34 kWh over 8 covered hours. The supervisor can compare the covered mean of 4.25 kW with other shifts. She needs more evidence for the missing 15 hours before estimating daily use.</p>",
+      "solutionExplanationHtmlVi": "<p>Ngày đầu ghi nhận 34 kWh trong 8 giờ có dữ liệu nên trưởng ca có thể so mức 4,25 kW với các ca khác. Muốn ước lượng điện cả ngày, chị cần thêm thông tin về 15 giờ còn thiếu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "power([(0, 2), (20, 8)], 23, 5) · Check how much of the last reading fits before midnight.",
+              "vi": "power([(0, 2), (20, 8)], 23, 5) · Bạn xem số đo cuối còn hiệu lực bao lâu trước nửa đêm."
+            },
+            "goi": "power([(0, 2), (20, 8)], 23, 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(8, 4.25)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "power([(1, 3), (2, 5)], 25, 2) · Check how much of the last reading fits before midnight.",
+              "vi": "power([(1, 3), (2, 5)], 25, 2) · Bạn xem số đo cuối còn hiệu lực bao lâu trước nửa đêm."
+            },
+            "goi": "power([(1, 3), (2, 5)], 25, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, 4.333333333333333)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "power([], 24, 4) · Check how much of the last reading fits before midnight.",
+              "vi": "power([], 24, 4) · Bạn xem số đo cuối còn hiệu lực bao lâu trước nửa đêm."
+            },
+            "goi": "power([], 24, 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, None)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Silence beyond the cap is unknown.|||Khoảng im tiếng quá hạn là dữ liệu thiếu."
+        },
+        {
+          "loi": "A day can end before the cap.|||Ngày có thể kết thúc trước hạn."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The late manifest",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A fish market closes its daily tally at a fixed UTC hour. A late delivery note changed the total that the buyer saw in a later export.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>tally(rows, days, cutoff)</code> in <code>main.py</code>. Each row is (event hour, arrival hour, crates), integers on a UTC timeline starting at hour 0. Local time is UTC+3. Return a list of crate totals for local days 0 through days−1, including zero for days with no available entries. Use only arrivals at or before cutoff. Empty rows give days zeros, zero days gives [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import tally; print(tally([(20, 22, 4), (21, 22, 3), (4, 30, 8)], 3, 22))\"</code>. Expect <code>[4, 3, 0]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chợ cá chốt số theo giờ UTC cố định. Một phiếu giao đến muộn khiến tổng trong tệp xuất sau đó khác số người mua từng thấy.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>tally(rows, days, cutoff)</code> trong <code>main.py</code>. Mỗi dòng trong <code>rows</code> là bộ số nguyên (giờ giao, giờ nhận phiếu, số sọt), tính trên trục giờ UTC bắt đầu từ 0. Giờ địa phương = UTC + 3 giờ. Trả danh sách tổng số sọt theo ngày địa phương từ 0 đến <code>days</code> − 1, kể cả ngày có 0 sọt. Chỉ dùng phiếu đến chậm nhất lúc <code>cutoff</code> theo UTC. Nếu rỗng, trả <code>days</code> số 0, còn <code>days</code> bằng 0 thì trả [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import tally; print(tally([(20, 22, 4), (21, 22, 3), (4, 30, 8)], 3, 22))\"</code>. Kết quả cần thấy là <code>[4, 3, 0]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "tally([(20, 22, 4), (21, 22, 3), (4, 30, 8)], 3, 22)",
+          "output": "[4, 3, 0]"
+        },
+        {
+          "input": "tally([(48, 50, 2)], 1, 60)",
+          "output": "[0]"
+        },
+        {
+          "input": "tally([], 2, 1)",
+          "output": "[0, 0]"
+        }
+      ],
+      "hintsJson": [
+        "Convert each event before grouping it and check the separate arrival time.|||Bạn đổi giờ từng lượt giao trước khi gom rồi kiểm riêng giờ nhận phiếu.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def tally(rows, days, cutoff):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def tally(rows, days, cutoff):\n    out = [0] * days\n    for hour, arrived, crates in rows:\n        day = (hour + 3) // 24\n        if day < days and arrived <= cutoff:\n            out[day] += crates\n    return out\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>At hour 22 the buyer saw 4 crates on day 0. The note for 8 more crates belongs to that day but arrived later. The buyer can explain the revision without changing the original order decision.</p>",
+      "solutionExplanationHtmlVi": "<p>Lúc 22 giờ, người mua thấy ngày 0 có 4 sọt. Phiếu thêm 8 sọt thuộc ngày đó nhưng tới sau, nên chị có thể giải thích con số sửa lại mà vẫn giữ căn cứ đặt hàng ban đầu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tally([(20, 22, 4), (21, 22, 3), (4, 30, 8)], 3, 22) · Convert each event before grouping it and check the separate arrival time.",
+              "vi": "tally([(20, 22, 4), (21, 22, 3), (4, 30, 8)], 3, 22) · Bạn đổi giờ từng lượt giao trước khi gom rồi kiểm riêng giờ nhận phiếu."
+            },
+            "goi": "tally([(20, 22, 4), (21, 22, 3), (4, 30, 8)], 3, 22)",
+            "saiSo": 1e-8,
+            "mongDoi": "[4, 3, 0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tally([(48, 50, 2)], 1, 60) · Convert each event before grouping it and check the separate arrival time.",
+              "vi": "tally([(48, 50, 2)], 1, 60) · Bạn đổi giờ từng lượt giao trước khi gom rồi kiểm riêng giờ nhận phiếu."
+            },
+            "goi": "tally([(48, 50, 2)], 1, 60)",
+            "saiSo": 1e-8,
+            "mongDoi": "[0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tally([], 2, 1) · Convert each event before grouping it and check the separate arrival time.",
+              "vi": "tally([], 2, 1) · Bạn đổi giờ từng lượt giao trước khi gom rồi kiểm riêng giờ nhận phiếu."
+            },
+            "goi": "tally([], 2, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "[0, 0]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "UTC bins shift the local boundary.|||Gom theo UTC làm lệch ranh giới ngày."
+        },
+        {
+          "loi": "Late records change the snapshot.|||Phiếu muộn làm thay đổi bản chụp."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-12-1-cau-hoi-thong-ke",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-12-1-cau-hoi-thong-ke"
+  },
+  "exercises": [
+    {
+      "title": "A smaller target",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>An interviewer halves the target gain for a ticket scanner test. With fixed noise, sample size scales as the inverse squared gain. The standard error of an independent mean is the standard deviation divided by the square root of sample size.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>larger</code>, <code>sd/n**0.5</code>, <code>sd/larger**0.5</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Người phỏng vấn giảm một nửa mức cải thiện cần phát hiện khi thử máy quét vé. Với độ nhiễu cố định, cỡ mẫu tỷ lệ nghịch với bình phương mức cải thiện. Sai số chuẩn của trung bình trên mẫu độc lập bằng độ lệch chuẩn chia căn bậc hai của cỡ mẫu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>larger</code>, <code>sd/n**0.5</code>, <code>sd/larger**0.5</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Compare the two sample sizes before taking roots.|||Bạn so hai cỡ mẫu trước khi lấy căn.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "n = 100\nsd = 20\nlarger = n * (4/2)**2\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "n = 100\nsd = 20\nlarger = n * (4/2)**2\n\ndef predict():\n    return (400.0, 2.0, 1.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Four times as many scans halve the standard error. The interviewer can budget for 400 independent scans. Repeated scans of one ticket would weaken that calculation.</p>",
+      "solutionExplanationHtmlVi": "<p>Tăng số lượt quét gấp 4 lần giúp giảm sai số chuẩn còn một nửa. Người phỏng vấn có thể dự trù 400 lượt độc lập, còn việc quét lặp cùng một vé sẽ làm yếu giả định này.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · larger · Compare the two sample sizes before taking roots.",
+              "vi": "predict()[0] · larger · Bạn so hai cỡ mẫu trước khi lấy căn."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "400.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sd/n**0.5 · Compare the two sample sizes before taking roots.",
+              "vi": "predict()[1] · sd/n**0.5 · Bạn so hai cỡ mẫu trước khi lấy căn."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "2.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sd/larger**0.5 · Compare the two sample sizes before taking roots.",
+              "vi": "predict()[2] · sd/larger**0.5 · Bạn so hai cỡ mẫu trước khi lấy căn."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Compare the two sample sizes before taking roots.",
+              "vi": "predict() · Bạn so hai cỡ mẫu trước khi lấy căn."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(400.0, 2.0, 1.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The gain enters squared.|||Mức cải thiện được bình phương."
+        },
+        {
+          "loi": "The square root controls the change.|||Mức thay đổi phụ thuộc căn bậc hai."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Both tails",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A recruiter gives you simulated differences in waiting time under a null of no effect. You need to explain how often an equally extreme gap appears.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>test(null, observed)</code> in <code>main.py</code>. Null lists integer gaps in seconds. For observed seconds use a two-sided empirical p-value, the fraction of gaps with absolute value at least abs(observed), without correction. Return (p as float, reject as bool) at level 0.05, rejecting for p below 0.05. Empty gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import test; print(test([-4, -1, 2, 3, 5], 3))\"</code>. Expect <code>(0.6, False)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Người tuyển dụng đưa các chênh lệch thời gian chờ mô phỏng dưới giả thuyết gốc không có tác động. Bạn cần giải thích tần suất gặp mức chênh ít nhất cực đoan như quan sát.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>test(null, observed)</code> trong <code>main.py</code>. <code>null</code> ghi chênh lệch nguyên tính bằng giây. Với số giây quan sát <code>observed</code>, tính p thực nghiệm hai phía bằng tỷ lệ chênh lệch có độ lớn ít nhất bằng độ lớn của <code>observed</code>, không hiệu chỉnh. Trả tuple p kiểu float và cờ bool bác bỏ khi p &lt; 0,05. Rỗng cho None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import test; print(test([-4, -1, 2, 3, 5], 3))\"</code>. Kết quả cần thấy là <code>(0.6, False)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "test([-4, -1, 2, 3, 5], 3)",
+          "output": "(0.6, False)"
+        },
+        {
+          "input": "test([0, 1, -1], -5)",
+          "output": "(0.0, True)"
+        },
+        {
+          "input": "test([2, 0], 0)",
+          "output": "(1.0, False)"
+        }
+      ],
+      "hintsJson": [
+        "Count ties and extreme negative gaps as well.|||Bạn tính cả trường hợp bằng ngưỡng và chênh lệch âm lớn.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def test(null, observed):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def test(null, observed):\n    if not null:\n        return None\n    p = sum(abs(x) >= abs(observed) for x in null)/len(null)\n    return p, p < 0.05\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three of five gaps qualify. The recruiter can see why the evidence is weak at 5%. This fraction describes the simulation under the null and gives no probability for the null itself.</p>",
+      "solutionExplanationHtmlVi": "<p>Có 3 trong 5 chênh lệch đạt điều kiện nên người tuyển dụng thấy vì sao bằng chứng yếu ở mức 5 %. Tỷ lệ này mô tả mô phỏng dưới giả thuyết gốc, còn xác suất của chính giả thuyết cần thêm giả định.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "test([-4, -1, 2, 3, 5], 3) · Count ties and extreme negative gaps as well.",
+              "vi": "test([-4, -1, 2, 3, 5], 3) · Bạn tính cả trường hợp bằng ngưỡng và chênh lệch âm lớn."
+            },
+            "goi": "test([-4, -1, 2, 3, 5], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.6, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "test([0, 1, -1], -5) · Count ties and extreme negative gaps as well.",
+              "vi": "test([0, 1, -1], -5) · Bạn tính cả trường hợp bằng ngưỡng và chênh lệch âm lớn."
+            },
+            "goi": "test([0, 1, -1], -5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "test([2, 0], 0) · Count ties and extreme negative gaps as well.",
+              "vi": "test([2, 0], 0) · Bạn tính cả trường hợp bằng ngưỡng và chênh lệch âm lớn."
+            },
+            "goi": "test([2, 0], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "test([], 2) · Count ties and extreme negative gaps as well.",
+              "vi": "test([], 2) · Bạn tính cả trường hợp bằng ngưỡng và chênh lệch âm lớn."
+            },
+            "goi": "test([], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Both tails matter.|||Bạn cần xét cả hai phía."
+        },
+        {
+          "loi": "Equal magnitudes count too.|||Độ lớn bằng nhau cũng được tính."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The pooled ranking",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A call centre compares two scripts across easy and hard calls. An interviewer asks whether the pooled ranking reverses both comparisons.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>reversal(rows)</code> in <code>main.py</code>. Each row is (A successes, A calls, B successes, B calls) for a difficulty group, with positive call counts. Return True if A wins strictly in every group but loses overall by pooled success rate, or the reverse. Ties and empty input give False.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import reversal; print(reversal([(9, 10, 80, 100), (20, 100, 1, 10)]))\"</code>. Expect <code>True</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tổng đài so hai kịch bản trên cuộc gọi dễ và khó. Người phỏng vấn hỏi thứ hạng gộp có đảo chiều cả hai phép so hay không.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>reversal(rows)</code> trong <code>main.py</code>. Mỗi dòng trong <code>rows</code> là (số thành công A, số cuộc A, số thành công B, số cuộc B) theo độ khó, số cuộc dương. Trả True nếu tỷ lệ A cao hơn hẳn ở mọi nhóm nhưng thấp hơn khi gộp, hoặc ngược lại. Có hoà hay rỗng thì trả False.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import reversal; print(reversal([(9, 10, 80, 100), (20, 100, 1, 10)]))\"</code>. Kết quả cần thấy là <code>True</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "reversal([(9, 10, 80, 100), (20, 100, 1, 10)])",
+          "output": "True"
+        },
+        {
+          "input": "reversal([(4, 5, 3, 5), (1, 5, 3, 5)])",
+          "output": "False"
+        },
+        {
+          "input": "reversal([(9, 10, 10, 20)])",
+          "output": "False"
+        }
+      ],
+      "hintsJson": [
+        "Compare success rates rather than success counts.|||Bạn so tỷ lệ thành công thay vì số cuộc thành công.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def reversal(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def reversal(rows):\n    if not rows:\n        return False\n    signs = [a*m-b*n for a,n,b,m in rows]\n    a,n,b,m = map(sum,zip(*rows))\n    overall = a*m-b*n\n    return all(x*overall < 0 for x in signs)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A wins both groups but scores 29 out of 110 against 81 out of 110. The manager should check how scripts were assigned. A difference in call difficulty can distort the pooled comparison.</p>",
+      "solutionExplanationHtmlVi": "<p>A thắng cả hai nhóm nhưng khi gộp chỉ đạt 29/110 so với 81/110. Quản lý cần kiểm cách phân kịch bản vì cơ cấu độ khó có thể làm lệch phép so chung.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "reversal([(9, 10, 80, 100), (20, 100, 1, 10)]) · Compare success rates rather than success counts.",
+              "vi": "reversal([(9, 10, 80, 100), (20, 100, 1, 10)]) · Bạn so tỷ lệ thành công thay vì số cuộc thành công."
+            },
+            "goi": "reversal([(9, 10, 80, 100), (20, 100, 1, 10)])",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "reversal([(4, 5, 3, 5), (1, 5, 3, 5)]) · Compare success rates rather than success counts.",
+              "vi": "reversal([(4, 5, 3, 5), (1, 5, 3, 5)]) · Bạn so tỷ lệ thành công thay vì số cuộc thành công."
+            },
+            "goi": "reversal([(4, 5, 3, 5), (1, 5, 3, 5)])",
+            "saiSo": 1e-8,
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "reversal([(9, 10, 10, 20)]) · Compare success rates rather than success counts.",
+              "vi": "reversal([(9, 10, 10, 20)]) · Bạn so tỷ lệ thành công thay vì số cuộc thành công."
+            },
+            "goi": "reversal([(9, 10, 10, 20)])",
+            "saiSo": 1e-8,
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "reversal([(1, 2, 1, 2)]) · Compare success rates rather than success counts.",
+              "vi": "reversal([(1, 2, 1, 2)]) · Bạn so tỷ lệ thành công thay vì số cuộc thành công."
+            },
+            "goi": "reversal([(1, 2, 1, 2)])",
+            "saiSo": 1e-8,
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "reversal([]) · Compare success rates rather than success counts.",
+              "vi": "reversal([]) · Bạn so tỷ lệ thành công thay vì số cuộc thành công."
+            },
+            "goi": "reversal([])",
+            "saiSo": 1e-8,
+            "mongDoi": "False"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A reversal must hold in every group.|||Đảo chiều phải xảy ra ở mọi nhóm."
+        },
+        {
+          "loi": "Pooling uses totals for both denominators.|||Khi gộp phải dùng tổng cho cả hai mẫu số."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

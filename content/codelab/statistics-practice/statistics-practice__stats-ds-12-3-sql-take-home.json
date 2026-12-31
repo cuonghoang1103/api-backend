@@ -1,0 +1,342 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-12-3-sql-take-home",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-12-3-sql-take-home"
+  },
+  "exercises": [
+    {
+      "title": "A window on the log",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A parcel locker records collection attempts. The interviewer asks how many rows survive when a window function adds the first day to every attempt.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>len(rows)</code>, <code>rows[1][2]</code>, <code>rows[2][2]</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tủ nhận hàng ghi các lần thử lấy kiện. Người phỏng vấn hỏi còn bao nhiêu dòng khi hàm cửa sổ thêm ngày đầu vào từng lần thử.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>len(rows)</code>, <code>rows[1][2]</code>, <code>rows[2][2]</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Read the first day within each person’s partition.|||Bạn tìm ngày đầu trong phần dữ liệu của từng người.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE visits(person TEXT, day INTEGER)\")\ndb.executemany(\"INSERT INTO visits VALUES (?,?)\", [(\"a\",4),(\"a\",2),(\"b\",3)])\nrows = db.execute(\"SELECT person, day, MIN(day) OVER (PARTITION BY person) FROM visits ORDER BY person, day\").fetchall()\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE visits(person TEXT, day INTEGER)\")\ndb.executemany(\"INSERT INTO visits VALUES (?,?)\", [(\"a\",4),(\"a\",2),(\"b\",3)])\nrows = db.execute(\"SELECT person, day, MIN(day) OVER (PARTITION BY person) FROM visits ORDER BY person, day\").fetchall()\n\ndef predict():\n    return (3, 2, 3)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The query keeps all three attempts. The operator can compare each attempt with its own starting day. A separate grouping step is needed to count people.</p>",
+      "solutionExplanationHtmlVi": "<p>Truy vấn giữ đủ 3 lần thử nên người vận hành có thể so từng lần với ngày bắt đầu tương ứng. Muốn đếm người, chị cần thêm bước gom nhóm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · len(rows) · Read the first day within each person’s partition.",
+              "vi": "predict()[0] · len(rows) · Bạn tìm ngày đầu trong phần dữ liệu của từng người."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · rows[1][2] · Read the first day within each person’s partition.",
+              "vi": "predict()[1] · rows[1][2] · Bạn tìm ngày đầu trong phần dữ liệu của từng người."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · rows[2][2] · Read the first day within each person’s partition.",
+              "vi": "predict()[2] · rows[2][2] · Bạn tìm ngày đầu trong phần dữ liệu của từng người."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Read the first day within each person’s partition.",
+              "vi": "predict() · Bạn tìm ngày đầu trong phần dữ liệu của từng người."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, 2, 3)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A window keeps each attempt.|||Cửa sổ giữ từng lần thử."
+        },
+        {
+          "loi": "Each person has a separate window.|||Mỗi người có cửa sổ riêng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A return on day seven",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A puzzle site needs retention by first play date. A player can return many times and the newest groups have not had a full week yet.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>retention(visits, end)</code> in <code>main.py</code>. Use sqlite3 in memory. Visits lists (player string, integer day) up to and including end. Group players by first day, keeping only groups with first day + 7 at most end. Return a list of (first day, distinct players, players returning exactly seven days later) as integers, ordered by first day. Empty gives [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import retention; print(retention([(\"a\",8), (\"a\",1), (\"a\",8), (\"b\",1), (\"b\",3), (\"c\",2), (\"d\",4)], 9))\"</code>. Expect <code>[(1, 2, 1), (2, 1, 0)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trang giải đố cần tỷ lệ giữ chân theo ngày chơi đầu tiên. Một người có thể quay lại nhiều lần, còn các nhóm mới nhất chưa đủ 7 ngày theo dõi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>retention(visits, end)</code> trong <code>main.py</code>. Dùng <code>sqlite3</code> trong bộ nhớ. <code>visits</code> gồm cặp (mã người chơi dạng chuỗi, ngày nguyên) đến hết ngày <code>end</code>. Gom người theo ngày đầu, chỉ giữ nhóm có ngày đầu + 7 ≤ <code>end</code>. Trả danh sách bộ số nguyên (ngày đầu, số người riêng biệt, số người quay lại đúng 7 ngày sau) theo ngày đầu tăng dần. Rỗng cho [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import retention; print(retention([(\"a\",8), (\"a\",1), (\"a\",8), (\"b\",1), (\"b\",3), (\"c\",2), (\"d\",4)], 9))\"</code>. Kết quả cần thấy là <code>[(1, 2, 1), (2, 1, 0)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "retention([(\"a\",8), (\"a\",1), (\"a\",8), (\"b\",1), (\"b\",3), (\"c\",2), (\"d\",4)], 9)",
+          "output": "[(1, 2, 1), (2, 1, 0)]"
+        },
+        {
+          "input": "retention([(\"x\",1), (\"x\",7)], 8)",
+          "output": "[(1, 1, 0)]"
+        },
+        {
+          "input": "retention([(\"a\",4)], 6)",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Check the player who returns twice and the player with only an early return.|||Bạn kiểm riêng người quay lại 2 lần và người chỉ quay lại sớm.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import sqlite3\n\ndef retention(visits, end):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import sqlite3\n\ndef retention(visits, end):\n    db = sqlite3.connect(\":memory:\")\n    db.execute(\"CREATE TABLE plays(user TEXT, day INTEGER)\")\n    db.executemany(\"INSERT INTO plays VALUES (?,?)\", visits)\n    return db.execute(\"\"\"\n        WITH firsts AS (\n            SELECT user, MIN(day) AS start FROM plays GROUP BY user\n        )\n        SELECT start, COUNT(DISTINCT f.user), COUNT(DISTINCT p.user)\n        FROM firsts f LEFT JOIN plays p\n            ON p.user = f.user AND p.day = f.start + 7\n        WHERE start + 7 <= ?\n        GROUP BY start ORDER BY start\n    \"\"\", (end,)).fetchall()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One of two players in the first group returned on day eight. The editor can report 50% for that group. The group starting on day four needs more time.</p>",
+      "solutionExplanationHtmlVi": "<p>Nhóm đầu có 1 trong 2 người quay lại ngày 8 nên biên tập viên có thể báo tỷ lệ 50 % cho nhóm này. Nhóm bắt đầu ngày 4 cần thêm thời gian theo dõi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "retention([(\"a\",8), (\"a\",1), (\"a\",8), (\"b\",1), (\"b\",3), (\"c\",2), (\"d\",4)], 9) · Check the player who returns twice and the player with only an early return.",
+              "vi": "retention([(\"a\",8), (\"a\",1), (\"a\",8), (\"b\",1), (\"b\",3), (\"c\",2), (\"d\",4)], 9) · Bạn kiểm riêng người quay lại 2 lần và người chỉ quay lại sớm."
+            },
+            "goi": "retention([(\"a\",8), (\"a\",1), (\"a\",8), (\"b\",1), (\"b\",3), (\"c\",2), (\"d\",4)], 9)",
+            "saiSo": 1e-8,
+            "mongDoi": "[(1, 2, 1), (2, 1, 0)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "retention([(\"x\",1), (\"x\",7)], 8) · Check the player who returns twice and the player with only an early return.",
+              "vi": "retention([(\"x\",1), (\"x\",7)], 8) · Bạn kiểm riêng người quay lại 2 lần và người chỉ quay lại sớm."
+            },
+            "goi": "retention([(\"x\",1), (\"x\",7)], 8)",
+            "saiSo": 1e-8,
+            "mongDoi": "[(1, 1, 0)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "retention([(\"a\",4)], 6) · Check the player who returns twice and the player with only an early return.",
+              "vi": "retention([(\"a\",4)], 6) · Bạn kiểm riêng người quay lại 2 lần và người chỉ quay lại sớm."
+            },
+            "goi": "retention([(\"a\",4)], 6)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "retention([], 10) · Check the player who returns twice and the player with only an early return.",
+              "vi": "retention([], 10) · Bạn kiểm riêng người quay lại 2 lần và người chỉ quay lại sớm."
+            },
+            "goi": "retention([], 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Duplicate visits can inflate the numerator.|||Lượt trùng có thể làm tăng tử số."
+        },
+        {
+          "loi": "A short follow-up can look like a loss.|||Theo dõi chưa đủ có thể khiến khách trông như đã rời đi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A funnel across attempts",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A travel app counts attempts to reserve a berth. A reviewer finds a confirmation from a different attempt in the take-home report.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>funnel(events, limit)</code> in <code>main.py</code>. Use sqlite3 in memory. Events lists (attempt ID string, action \"open\" or \"confirm\", integer minute). Count distinct attempts with an open. Of those, count attempts with a confirmation strictly after the first open and within limit positive integer minutes inclusive, for the same ID. Return the two integer counts in a tuple, (0, 0) if empty.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import funnel; print(funnel([(\"a\",\"open\",2), (\"a\",\"confirm\",4), (\"a\",\"confirm\",5), (\"b\",\"open\",3), (\"b\",\"confirm\",1)], 4))\"</code>. Expect <code>(2, 1)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ứng dụng du lịch đếm số lần thử đặt giường nằm. Người duyệt phát hiện bài làm ở nhà ghép xác nhận từ lần thử khác.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>funnel(events, limit)</code> trong <code>main.py</code>. Dùng <code>sqlite3</code> trong bộ nhớ. <code>events</code> gồm bộ (mã lần thử dạng chuỗi, hành động \"open\" hoặc \"confirm\", phút nguyên). Đếm số lần thử riêng biệt có mở. Trong số đó, đếm lần thử có xác nhận sau lần mở đầu tiên cùng mã, cách tối đa <code>limit</code> phút nguyên dương, tính cả mốc cuối. Trả tuple 2 số nguyên theo thứ tự trên, rỗng cho (0, 0).</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import funnel; print(funnel([(\"a\",\"open\",2), (\"a\",\"confirm\",4), (\"a\",\"confirm\",5), (\"b\",\"open\",3), (\"b\",\"confirm\",1)], 4))\"</code>. Kết quả cần thấy là <code>(2, 1)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "funnel([(\"a\",\"open\",2), (\"a\",\"confirm\",4), (\"a\",\"confirm\",5), (\"b\",\"open\",3), (\"b\",\"confirm\",1)], 4)",
+          "output": "(2, 1)"
+        },
+        {
+          "input": "funnel([(\"x\",\"open\",1), (\"y\",\"confirm\",2)], 3)",
+          "output": "(1, 0)"
+        },
+        {
+          "input": "funnel([(\"a\",\"open\",1), (\"a\",\"confirm\",7)], 3)",
+          "output": "(1, 0)"
+        }
+      ],
+      "hintsJson": [
+        "Check the ID and time of each confirmation against the first open.|||Bạn so mã và thời điểm xác nhận với lần mở đầu.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import sqlite3\n\ndef funnel(events, limit):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import sqlite3\n\ndef funnel(events, limit):\n    db = sqlite3.connect(\":memory:\")\n    db.execute(\"CREATE TABLE events(id TEXT, action TEXT, t INT)\")\n    db.executemany(\"INSERT INTO events VALUES (?,?,?)\", events)\n    return db.execute(\"\"\"\n        WITH opened AS (\n            SELECT id, MIN(t) AS start FROM events WHERE action='open' GROUP BY id\n        )\n        SELECT COUNT(DISTINCT o.id), COUNT(DISTINCT e.id)\n        FROM opened o LEFT JOIN events e\n            ON o.id = e.id AND e.action='confirm'\n            AND e.t > o.start AND e.t <= o.start + ?\n    \"\"\", (limit,)).fetchone()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One of two attempts completes the funnel. The reviewer can use the repeated confirmation to check for double counting. The early confirmation needs a separate log review.</p>",
+      "solutionExplanationHtmlVi": "<p>Có 1 trong 2 lần thử hoàn thành phễu nên người duyệt có thể dùng xác nhận lặp để kiểm lỗi đếm đôi. Xác nhận đến sớm cần được đối chiếu riêng với nhật ký.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "funnel([(\"a\",\"open\",2), (\"a\",\"confirm\",4), (\"a\",\"confirm\",5), (\"b\",\"open\",3), (\"b\",\"confirm\",1)], 4) · Check the ID and time of each confirmation against the first open.",
+              "vi": "funnel([(\"a\",\"open\",2), (\"a\",\"confirm\",4), (\"a\",\"confirm\",5), (\"b\",\"open\",3), (\"b\",\"confirm\",1)], 4) · Bạn so mã và thời điểm xác nhận với lần mở đầu."
+            },
+            "goi": "funnel([(\"a\",\"open\",2), (\"a\",\"confirm\",4), (\"a\",\"confirm\",5), (\"b\",\"open\",3), (\"b\",\"confirm\",1)], 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "funnel([(\"x\",\"open\",1), (\"y\",\"confirm\",2)], 3) · Check the ID and time of each confirmation against the first open.",
+              "vi": "funnel([(\"x\",\"open\",1), (\"y\",\"confirm\",2)], 3) · Bạn so mã và thời điểm xác nhận với lần mở đầu."
+            },
+            "goi": "funnel([(\"x\",\"open\",1), (\"y\",\"confirm\",2)], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "funnel([(\"a\",\"open\",1), (\"a\",\"confirm\",7)], 3) · Check the ID and time of each confirmation against the first open.",
+              "vi": "funnel([(\"a\",\"open\",1), (\"a\",\"confirm\",7)], 3) · Bạn so mã và thời điểm xác nhận với lần mở đầu."
+            },
+            "goi": "funnel([(\"a\",\"open\",1), (\"a\",\"confirm\",7)], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "funnel([], 2) · Check the ID and time of each confirmation against the first open.",
+              "vi": "funnel([], 2) · Bạn so mã và thời điểm xác nhận với lần mở đầu."
+            },
+            "goi": "funnel([], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A confirmation must share the attempt ID.|||Xác nhận phải cùng mã lần thử."
+        },
+        {
+          "loi": "An early confirmation cannot finish the funnel.|||Xác nhận sớm không thể hoàn thành phễu."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

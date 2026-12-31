@@ -1,0 +1,465 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-11-4-dao-duc",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-11-4-dao-duc"
+  },
+  "exercises": [
+    {
+      "title": "A rare combination",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A volunteer centre drops names from its roster. A neighbour still knows a volunteer’s district and shift. Each row is one person.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>len(groups)</code>, <code>sum(n for n in groups.values() if n == 1)</code>, <code>sum(n for n in groups.values() if n &lt; 3)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trung tâm tình nguyện bỏ tên khỏi danh sách. Một người hàng xóm vẫn biết quận và ca trực của bạn tình nguyện viên. Mỗi dòng ứng với một người.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>len(groups)</code>, <code>sum(n for n in groups.values() if n == 1)</code>, <code>sum(n for n in groups.values() if n &lt; 3)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Check how many people share both details.|||Bạn kiểm số người trùng cả hai đặc điểm.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from collections import Counter\nrows = [(\"A\", 1), (\"A\", 2), (\"B\", 1), (\"B\", 1)]\ngroups = Counter(rows)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from collections import Counter\nrows = [(\"A\", 1), (\"A\", 2), (\"B\", 1), (\"B\", 1)]\ngroups = Counter(rows)\n\ndef predict():\n    return (3, 2, 4)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two people have unique pairs. The coordinator can remove shift details from the public table. Even shared pairs may reveal a result if everyone in the group has the same outcome.</p>",
+      "solutionExplanationHtmlVi": "<p>Có 2 người mang tổ hợp duy nhất nên điều phối viên có thể bỏ chi tiết ca trực khỏi bảng công khai. Ngay cả nhóm đông hơn vẫn có thể lộ kết quả nếu mọi người trong nhóm đều giống nhau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · len(groups) · Check how many people share both details.",
+              "vi": "predict()[0] · len(groups) · Bạn kiểm số người trùng cả hai đặc điểm."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sum(n for n in groups.values() if n == 1) · Check how many people share both details.",
+              "vi": "predict()[1] · sum(n for n in groups.values() if n == 1) · Bạn kiểm số người trùng cả hai đặc điểm."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(n for n in groups.values() if n < 3) · Check how many people share both details.",
+              "vi": "predict()[2] · sum(n for n in groups.values() if n < 3) · Bạn kiểm số người trùng cả hai đặc điểm."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check how many people share both details.",
+              "vi": "predict() · Bạn kiểm số người trùng cả hai đặc điểm."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, 2, 4)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Count distinct pairs.|||Bạn đếm tổ hợp riêng biệt."
+        },
+        {
+          "loi": "Count people rather than groups.|||Bạn đếm người trong nhóm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A rule for missing hours",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A tool library gives priority to regular borrowers. The manager wants to see who gains access when the threshold falls, while missing histories go to manual review.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>access(hours, low, high)</code> in <code>main.py</code>. Hours lists previous use in hours, one number or None per person. Low and high are ordered thresholds with low below high. Return integer counts (eligible at high, newly eligible at low, missing). Eligibility includes the threshold. Empty gives (0, 0, 0).</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import access; print(access([None, 0, 4, 7, 9], 4, 7))\"</code>. Expect <code>(2, 1, 1)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Điểm cho mượn dụng cụ ưu tiên khách thường xuyên. Quản lý muốn biết ai có thêm cơ hội khi hạ ngưỡng, còn hồ sơ thiếu được chuyển sang xét thủ công.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>access(hours, low, high)</code> trong <code>main.py</code>. <code>hours</code> ghi số giờ dùng trước đây của từng người hoặc None. Với <code>low</code> thấp hơn <code>high</code>, trả tuple số nguyên gồm số người đạt ngưỡng cao, số người mới đạt khi hạ xuống ngưỡng thấp và số hồ sơ thiếu. Đúng ngưỡng thì đạt. Rỗng cho (0, 0, 0).</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import access; print(access([None, 0, 4, 7, 9], 4, 7))\"</code>. Kết quả cần thấy là <code>(2, 1, 1)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "access([None, 0, 4, 7, 9], 4, 7)",
+          "output": "(2, 1, 1)"
+        },
+        {
+          "input": "access([0, None, 2], 0, 1)",
+          "output": "(1, 1, 1)"
+        },
+        {
+          "input": "access([], 1, 5)",
+          "output": "(0, 0, 0)"
+        }
+      ],
+      "hintsJson": [
+        "Separate the two eligible groups before counting missing records.|||Bạn tách hai nhóm đủ điều kiện rồi đếm hồ sơ thiếu.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def access(hours, low, high):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def access(hours, low, high):\n    known = [x for x in hours if x is not None]\n    return (sum(x >= high for x in known),\n            sum(low <= x < high for x in known), len(hours)-len(known))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One extra borrower qualifies in the first list. The manager can send the missing record for review. She also needs rejected requests to judge fairness.</p>",
+      "solutionExplanationHtmlVi": "<p>Danh sách đầu có thêm 1 người đủ điều kiện nên quản lý có thể chuyển hồ sơ thiếu sang xét thủ công. Chị còn cần xem các yêu cầu bị từ chối để đánh giá tính công bằng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "access([None, 0, 4, 7, 9], 4, 7) · Separate the two eligible groups before counting missing records.",
+              "vi": "access([None, 0, 4, 7, 9], 4, 7) · Bạn tách hai nhóm đủ điều kiện rồi đếm hồ sơ thiếu."
+            },
+            "goi": "access([None, 0, 4, 7, 9], 4, 7)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 1, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "access([0, None, 2], 0, 1) · Separate the two eligible groups before counting missing records.",
+              "vi": "access([0, None, 2], 0, 1) · Bạn tách hai nhóm đủ điều kiện rồi đếm hồ sơ thiếu."
+            },
+            "goi": "access([0, None, 2], 0, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 1, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "access([], 1, 5) · Separate the two eligible groups before counting missing records.",
+              "vi": "access([], 1, 5) · Bạn tách hai nhóm đủ điều kiện rồi đếm hồ sơ thiếu."
+            },
+            "goi": "access([], 1, 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0, 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Missing is distinct from zero hours.|||Hồ sơ thiếu khác mức 0 giờ."
+        },
+        {
+          "loi": "Those already eligible are not new.|||Người đã đạt ngưỡng cao không thuộc nhóm mới."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The missing cell",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A youth club plans to publish attendance by team next to the overall total. A reader can subtract the visible counts to recover a single hidden count.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>mask(counts, k, show_total)</code> in <code>main.py</code>. Counts lists nonnegative integer team sizes. Hide every count below positive integer k by replacing it with None. If exactly one count is hidden and show_total is True, also hide the smallest visible count, taking the first on ties. If none is visible, hide the total instead. Return (list in original order, sum or None if withheld or show_total is False). Empty gives a total of 0 when requested.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import mask; print(mask([9, 2, 6, 6], 5, True))\"</code>. Expect <code>([9, None, None, 6], 23)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Câu lạc bộ thiếu nhi định công bố số người dự theo đội bên cạnh tổng chung. Người đọc có thể trừ các số hiện ra để tìm lại một ô bị che.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>mask(counts, k, show_total)</code> trong <code>main.py</code>. <code>counts</code> ghi sĩ số nguyên không âm theo đội. Thay mọi số dưới <code>k</code> nguyên dương bằng None. Nếu chỉ che 1 ô và <code>show_total</code> là True, che thêm số nhỏ nhất còn hiện, lấy ô đầu khi bằng nhau. Nếu hết ô hiện thì che tổng. Trả tuple gồm danh sách theo thứ tự gốc và tổng hoặc None nếu phải che tổng hay <code>show_total</code> là False. Danh sách rỗng có tổng 0 khi được yêu cầu.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import mask; print(mask([9, 2, 6, 6], 5, True))\"</code>. Kết quả cần thấy là <code>([9, None, None, 6], 23)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "mask([9, 2, 6, 6], 5, True)",
+          "output": "([9, None, None, 6], 23)"
+        },
+        {
+          "input": "mask([1], 3, True)",
+          "output": "([None], None)"
+        },
+        {
+          "input": "mask([2, 8], 4, False)",
+          "output": "([None, 8], None)"
+        }
+      ],
+      "hintsJson": [
+        "Try subtracting all visible values from the published total.|||Bạn thử lấy tổng công bố trừ mọi số còn hiện.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def mask(counts, k, show_total):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def mask(counts, k, show_total):\n    out = [x if x >= k else None for x in counts]\n    total = sum(counts) if show_total else None\n    if show_total and out.count(None) == 1:\n        visible = [x for x in out if x is not None]\n        if visible:\n            out[out.index(min(visible))] = None\n        else:\n            total = None\n    return out, total\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first table hides two cells. The organiser can keep the total of 23 under this rule. Earlier releases still need a separate check for disclosure.</p>",
+      "solutionExplanationHtmlVi": "<p>Bảng đầu che 2 ô nên người tổ chức có thể giữ tổng 23 theo quy tắc này. Chị vẫn cần đối chiếu các bản công bố trước để xem có lộ số bị che hay không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mask([9, 2, 6, 6], 5, True) · Try subtracting all visible values from the published total.",
+              "vi": "mask([9, 2, 6, 6], 5, True) · Bạn thử lấy tổng công bố trừ mọi số còn hiện."
+            },
+            "goi": "mask([9, 2, 6, 6], 5, True)",
+            "saiSo": 1e-8,
+            "mongDoi": "([9, None, None, 6], 23)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mask([1], 3, True) · Try subtracting all visible values from the published total.",
+              "vi": "mask([1], 3, True) · Bạn thử lấy tổng công bố trừ mọi số còn hiện."
+            },
+            "goi": "mask([1], 3, True)",
+            "saiSo": 1e-8,
+            "mongDoi": "([None], None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mask([2, 8], 4, False) · Try subtracting all visible values from the published total.",
+              "vi": "mask([2, 8], 4, False) · Bạn thử lấy tổng công bố trừ mọi số còn hiện."
+            },
+            "goi": "mask([2, 8], 4, False)",
+            "saiSo": 1e-8,
+            "mongDoi": "([None, 8], None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mask([1, 2, 7], 3, True) · Try subtracting all visible values from the published total.",
+              "vi": "mask([1, 2, 7], 3, True) · Bạn thử lấy tổng công bố trừ mọi số còn hiện."
+            },
+            "goi": "mask([1, 2, 7], 3, True)",
+            "saiSo": 1e-8,
+            "mongDoi": "([None, None, 7], 10)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mask([], 3, True) · Try subtracting all visible values from the published total.",
+              "vi": "mask([], 3, True) · Bạn thử lấy tổng công bố trừ mọi số còn hiện."
+            },
+            "goi": "mask([], 3, True)",
+            "saiSo": 1e-8,
+            "mongDoi": "([], 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A total can reveal a single hidden count.|||Tổng có thể làm lộ một ô bị che."
+        },
+        {
+          "loi": "Hide the smallest visible team first.|||Bạn che đội nhỏ nhất còn hiện trước."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The release review",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A swimming club tests a new reminder. The secretary needs a reproducible summary of all planned groups, including uncertain results, before sharing it with coaches.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>release(rows, snapshot, k, margin)</code> in <code>main.py</code>. Rows are (group string, member ID string, version 0 or 1, response 0 or 1). Return None for any duplicate ID. Return (snapshot string, sorted list of group summaries). Each summary is (group, old count, new count, difference in percentage points as float, status). Counts are all assigned to versions 0 and 1. If either count is below positive integer k, replace both counts and the difference by None and use \"hidden\". Otherwise subtract old response rate from new and multiply by 100. Use \"review\" if the absolute gap exceeds margin points, else \"unclear\". Use a nonnegative integer margin. This rule is for review, not a statistical test. Empty gives (snapshot, []).</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import release; print(release([(\"b\",\"x\",1,1), (\"a\",\"y\",0,1), (\"a\",\"z\",1,0)], \"v1\", 1, 20))\"</code>. Expect <code>('v1', [('a', 1, 1, -100.0, 'review'), ('b', None, None, None, 'hidden')])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Câu lạc bộ bơi thử lời nhắc mới. Thư ký cần dựng lại bản tóm tắt đủ các nhóm đã định, kể cả kết quả chưa rõ, trước khi gửi huấn luyện viên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>release(rows, snapshot, k, margin)</code> trong <code>main.py</code>. <code>rows</code> gồm bộ (tên nhóm dạng chuỗi, mã thành viên dạng chuỗi, phiên bản 0 hoặc 1, phản hồi 0 hoặc 1). Trả None nếu trùng mã ở bất kỳ đâu. Trả tuple gồm chuỗi <code>snapshot</code> và danh sách tóm tắt theo tên nhóm tăng dần. Mỗi tóm tắt là bộ (nhóm, số người bản cũ, số người bản mới, chênh lệch kiểu float tính bằng điểm phần trăm, trạng thái). Đếm mọi người được chia vào bản 0 và 1. Nếu một trong hai số dưới <code>k</code> nguyên dương, thay cả hai số và chênh lệch bằng None rồi ghi \"hidden\". Nếu đủ, lấy tỷ lệ phản hồi mới trừ cũ rồi nhân 100. Ghi \"review\" nếu độ lớn chênh lệch vượt <code>margin</code> điểm (số nguyên không âm), còn lại ghi \"unclear\". Đây là quy tắc xem xét nội bộ. Rỗng cho (snapshot, []).</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import release; print(release([(\"b\",\"x\",1,1), (\"a\",\"y\",0,1), (\"a\",\"z\",1,0)], \"v1\", 1, 20))\"</code>. Kết quả cần thấy là <code>('v1', [('a', 1, 1, -100.0, 'review'), ('b', None, None, None, 'hidden')])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "release([(\"b\",\"x\",1,1), (\"a\",\"y\",0,1), (\"a\",\"z\",1,0)], \"v1\", 1, 20)",
+          "output": "('v1', [('a', 1, 1, -100.0, 'review'), ('b', None, None, None, 'hidden')])"
+        },
+        {
+          "input": "release([(\"a\",\"x\",0,0), (\"a\",\"y\",1,0)], \"v2\", 1, 10)",
+          "output": "('v2', [('a', 1, 1, 0.0, 'unclear')])"
+        },
+        {
+          "input": "release([(\"a\",\"x\",0,0), (\"b\",\"x\",1,1)], \"v3\", 2, 10)",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Check the smallest version count before calculating a rate.|||Bạn kiểm số người ở phiên bản ít người hơn trước khi tính tỷ lệ.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def release(rows, snapshot, k, margin):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def release(rows, snapshot, k, margin):\n    groups = {}\n    seen = set()\n    for name, member, version, reply in rows:\n        if member in seen:\n            return None\n        seen.add(member)\n        groups.setdefault(name, [[], []])[version].append(reply)\n    report = []\n    for name in sorted(groups):\n        old, new = groups[name]\n        if min(len(old), len(new)) < k:\n            report.append((name, None, None, None, \"hidden\"))\n            continue\n        gap = 100 * (sum(new)*len(old) - sum(old)*len(new)) / (len(old)*len(new))\n        status = \"review\" if abs(gap) > margin else \"unclear\"\n        report.append((name, len(old), len(new), gap, status))\n    return snapshot, report\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Group a shows a drop of 100 points from only two members. The coach can investigate the reminder before changing policy. The small sample calls for more data even when the gap looks large.</p>",
+      "solutionExplanationHtmlVi": "<p>Nhóm a giảm 100 điểm phần trăm trên dữ liệu chỉ có 2 người. Huấn luyện viên có thể kiểm tra lời nhắc trước khi đổi chính sách. Dù chênh lệch lớn, chị vẫn cần thêm dữ liệu vì mẫu quá nhỏ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "release([(\"b\",\"x\",1,1), (\"a\",\"y\",0,1), (\"a\",\"z\",1,0)], \"v1\", 1, 20) · Check the smallest version count before calculating a rate.",
+              "vi": "release([(\"b\",\"x\",1,1), (\"a\",\"y\",0,1), (\"a\",\"z\",1,0)], \"v1\", 1, 20) · Bạn kiểm số người ở phiên bản ít người hơn trước khi tính tỷ lệ."
+            },
+            "goi": "release([(\"b\",\"x\",1,1), (\"a\",\"y\",0,1), (\"a\",\"z\",1,0)], \"v1\", 1, 20)",
+            "saiSo": 1e-8,
+            "mongDoi": "('v1', [('a', 1, 1, -100.0, 'review'), ('b', None, None, None, 'hidden')])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "release([(\"a\",\"x\",0,0), (\"a\",\"y\",1,0)], \"v2\", 1, 10) · Check the smallest version count before calculating a rate.",
+              "vi": "release([(\"a\",\"x\",0,0), (\"a\",\"y\",1,0)], \"v2\", 1, 10) · Bạn kiểm số người ở phiên bản ít người hơn trước khi tính tỷ lệ."
+            },
+            "goi": "release([(\"a\",\"x\",0,0), (\"a\",\"y\",1,0)], \"v2\", 1, 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "('v2', [('a', 1, 1, 0.0, 'unclear')])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "release([(\"a\",\"x\",0,0), (\"b\",\"x\",1,1)], \"v3\", 2, 10) · Check the smallest version count before calculating a rate.",
+              "vi": "release([(\"a\",\"x\",0,0), (\"b\",\"x\",1,1)], \"v3\", 2, 10) · Bạn kiểm số người ở phiên bản ít người hơn trước khi tính tỷ lệ."
+            },
+            "goi": "release([(\"a\",\"x\",0,0), (\"b\",\"x\",1,1)], \"v3\", 2, 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "release([(\"a\",\"x\",0,0), (\"a\",\"y\",1,1)], \"v4\", 2, 10) · Check the smallest version count before calculating a rate.",
+              "vi": "release([(\"a\",\"x\",0,0), (\"a\",\"y\",1,1)], \"v4\", 2, 10) · Bạn kiểm số người ở phiên bản ít người hơn trước khi tính tỷ lệ."
+            },
+            "goi": "release([(\"a\",\"x\",0,0), (\"a\",\"y\",1,1)], \"v4\", 2, 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "('v4', [('a', None, None, None, 'hidden')])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "release([], \"v5\", 2, 10) · Check the smallest version count before calculating a rate.",
+              "vi": "release([], \"v5\", 2, 10) · Bạn kiểm số người ở phiên bản ít người hơn trước khi tính tỷ lệ."
+            },
+            "goi": "release([], \"v5\", 2, 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "('v5', [])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Check each version separately.|||Bạn kiểm riêng từng phiên bản."
+        },
+        {
+          "loi": "A large drop also deserves review.|||Mức giảm mạnh cũng cần xem xét."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

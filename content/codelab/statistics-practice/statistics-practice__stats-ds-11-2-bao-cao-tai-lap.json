@@ -1,0 +1,342 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-11-2-bao-cao-tai-lap",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-11-2-bao-cao-tai-lap"
+  },
+  "exercises": [
+    {
+      "title": "A notebook remembers",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A radio producer removes the filter cell after running it. The old process still holds the filtered list. A clean run loads the full list again.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>sum(stale)</code>, <code>sum(minutes)</code>, <code>len(minutes)-len(stale)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Biên tập viên phát thanh xoá ô lọc sau khi chạy. Tiến trình cũ vẫn giữ danh sách đã lọc, còn phiên sạch nạp lại toàn bộ danh sách.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>sum(stale)</code>, <code>sum(minutes)</code>, <code>len(minutes)-len(stale)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Trace which list each cell would see.|||Bạn lần theo danh sách mà mỗi ô nhìn thấy.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "minutes = [2, 4, 12]\nstale = [m for m in minutes if m < 10]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "minutes = [2, 4, 12]\nstale = [m for m in minutes if m < 10]\n\ndef predict():\n    return (6, 18, 1)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The two totals differ by 12 minutes. The producer can restart and run every cell before publishing. The longer total changes the airtime she needs.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai tổng lệch 12 phút nên biên tập viên có thể khởi động lại và chạy đủ các ô trước khi công bố. Tổng dài hơn làm đổi thời lượng phát sóng cần đặt.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · sum(stale) · Trace which list each cell would see.",
+              "vi": "predict()[0] · sum(stale) · Bạn lần theo danh sách mà mỗi ô nhìn thấy."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "6"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sum(minutes) · Trace which list each cell would see.",
+              "vi": "predict()[1] · sum(minutes) · Bạn lần theo danh sách mà mỗi ô nhìn thấy."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "18"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · len(minutes)-len(stale) · Trace which list each cell would see.",
+              "vi": "predict()[2] · len(minutes)-len(stale) · Bạn lần theo danh sách mà mỗi ô nhìn thấy."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Trace which list each cell would see.",
+              "vi": "predict() · Bạn lần theo danh sách mà mỗi ô nhìn thấy."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(6, 18, 1)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The old process retains the filter.|||Tiến trình cũ giữ kết quả lọc."
+        },
+        {
+          "loi": "The clean run includes the long segment.|||Phiên sạch có cả đoạn dài."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "From raw slips to print",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A seed bank rebuilds its germination summary from slips. The printed report must stay stable when the slips are reordered.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>summary(slips)</code> in <code>main.py</code>. Slips lists (unique seed ID string, 0 or 1 for germination). Return the string \"sprouted/total\" with integer counts and no spaces. Return None for repeated IDs or other flags. Empty gives \"0/0\".</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import summary; print(repr(summary([(\"a\", 1), (\"c\", 0), (\"b\", 1)])))\"</code>. Expect <code>'2/3'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kho hạt giống dựng lại bản tóm tắt nảy mầm từ phiếu gốc. Bản in cần giữ nguyên khi đổi thứ tự phiếu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>summary(slips)</code> trong <code>main.py</code>. <code>slips</code> gồm cặp (mã hạt dạng chuỗi, cờ nảy mầm 0 hoặc 1). Trả chuỗi \"số nảy mầm/tổng số\" bằng số nguyên, không có khoảng trắng. Trả None khi trùng mã hoặc cờ ngoài 0 và 1. Rỗng cho \"0/0\".</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import summary; print(repr(summary([(\"a\", 1), (\"c\", 0), (\"b\", 1)])))\"</code>. Kết quả cần thấy là <code>'2/3'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "summary([(\"a\", 1), (\"c\", 0), (\"b\", 1)])",
+          "output": "'2/3'"
+        },
+        {
+          "input": "summary([(\"b\", 1), (\"a\", 1), (\"c\", 0)])",
+          "output": "'2/3'"
+        },
+        {
+          "input": "summary([(\"x\", 1), (\"x\", 0)])",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Check the raw IDs before counting successes.|||Bạn kiểm mã gốc trước khi đếm số hạt nảy mầm.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def summary(slips):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def summary(slips):\n    seen = set()\n    total = 0\n    for key, flag in slips:\n        if key in seen or flag not in (0,1):\n            return None\n        seen.add(key)\n        total += flag\n    return f\"{total}/{len(seen)}\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two of three seeds sprouted in both orders. The keeper can compare the exact text across clean runs. A duplicate slip needs review before publication.</p>",
+      "solutionExplanationHtmlVi": "<p>Cả hai thứ tự đều cho 2 trong 3 hạt nảy mầm nên thủ kho có thể so nguyên văn giữa các lần chạy sạch. Phiếu trùng cần được kiểm tra trước khi phát hành.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "summary([(\"a\", 1), (\"c\", 0), (\"b\", 1)]) · Check the raw IDs before counting successes.",
+              "vi": "summary([(\"a\", 1), (\"c\", 0), (\"b\", 1)]) · Bạn kiểm mã gốc trước khi đếm số hạt nảy mầm."
+            },
+            "goi": "summary([(\"a\", 1), (\"c\", 0), (\"b\", 1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "'2/3'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "summary([(\"b\", 1), (\"a\", 1), (\"c\", 0)]) · Check the raw IDs before counting successes.",
+              "vi": "summary([(\"b\", 1), (\"a\", 1), (\"c\", 0)]) · Bạn kiểm mã gốc trước khi đếm số hạt nảy mầm."
+            },
+            "goi": "summary([(\"b\", 1), (\"a\", 1), (\"c\", 0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "'2/3'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "summary([(\"x\", 1), (\"x\", 0)]) · Check the raw IDs before counting successes.",
+              "vi": "summary([(\"x\", 1), (\"x\", 0)]) · Bạn kiểm mã gốc trước khi đếm số hạt nảy mầm."
+            },
+            "goi": "summary([(\"x\", 1), (\"x\", 0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "summary([(\"x\", 2)]) · Check the raw IDs before counting successes.",
+              "vi": "summary([(\"x\", 2)]) · Bạn kiểm mã gốc trước khi đếm số hạt nảy mầm."
+            },
+            "goi": "summary([(\"x\", 2)])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "summary([]) · Check the raw IDs before counting successes.",
+              "vi": "summary([]) · Bạn kiểm mã gốc trước khi đếm số hạt nảy mầm."
+            },
+            "goi": "summary([])",
+            "saiSo": 1e-8,
+            "mongDoi": "'0/0'"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Repeated IDs can inflate totals.|||Mã lặp có thể làm tăng tổng."
+        },
+        {
+          "loi": "Invalid flags can inflate counts.|||Cờ sai có thể làm tăng số đếm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two files with one name",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A survey team checks the release record for a report sent as HTML and PDF. An updated input can leave both printed totals unchanged.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>compare(expected, run)</code> in <code>main.py</code>. Expected and run are dictionaries. Return the list of fields missing from either or differing in this order: \"input\" (snapshot ID), \"commit\", \"lock\" (environment ID), \"seed\", \"html\", \"pdf\" (output IDs). Ignore extra fields. Empty records fail every field.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import compare; print(compare({\"input\":1,\"commit\":\"a\",\"lock\":2,\"seed\":7,\"html\":3,\"pdf\":4}, {\"input\":2,\"commit\":\"a\",\"lock\":2,\"seed\":7,\"html\":3,\"pdf\":4}))\"</code>. Expect <code>['input']</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhóm khảo sát kiểm bản kê phát hành của báo cáo HTML và PDF. Đầu vào sửa lại có thể vẫn cho cùng tổng trên cả hai bản.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>compare(expected, run)</code> trong <code>main.py</code>. <code>expected</code> và <code>run</code> là hai dict. Trả danh sách tên trường thiếu ở một trong hai bản hoặc có giá trị khác nhau theo thứ tự \"input\" (mã bản chụp), \"commit\", \"lock\" (mã môi trường), \"seed\", \"html\", \"pdf\" (mã đầu ra). Bỏ qua trường dư. Hai bản rỗng thì liệt kê đủ 6 trường.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import compare; print(compare({\"input\":1,\"commit\":\"a\",\"lock\":2,\"seed\":7,\"html\":3,\"pdf\":4}, {\"input\":2,\"commit\":\"a\",\"lock\":2,\"seed\":7,\"html\":3,\"pdf\":4}))\"</code>. Kết quả cần thấy là <code>['input']</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "compare({\"input\":1,\"commit\":\"a\",\"lock\":2,\"seed\":7,\"html\":3,\"pdf\":4}, {\"input\":2,\"commit\":\"a\",\"lock\":2,\"seed\":7,\"html\":3,\"pdf\":4})",
+          "output": "['input']"
+        },
+        {
+          "input": "compare({}, {})",
+          "output": "['input', 'commit', 'lock', 'seed', 'html', 'pdf']"
+        },
+        {
+          "input": "compare({\"seed\":0}, {\"seed\":0,\"pdf\":1})",
+          "output": "['input', 'commit', 'lock', 'html', 'pdf']"
+        }
+      ],
+      "hintsJson": [
+        "Check the snapshot even if the two output IDs match.|||Bạn kiểm bản chụp ngay cả khi hai mã đầu ra trùng nhau.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def compare(expected, run):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def compare(expected, run):\n    fields = [\"input\",\"commit\",\"lock\",\"seed\",\"html\",\"pdf\"]\n    return [k for k in fields if k not in expected or k not in run or expected[k] != run[k]]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Only the input changed in the first comparison. The team can keep a separate record for the new release. The original snapshot is needed to reproduce the old decision.</p>",
+      "solutionExplanationHtmlVi": "<p>Lần so đầu chỉ có đầu vào thay đổi nên nhóm có thể lưu hồ sơ riêng cho bản mới. Muốn dựng lại căn cứ quyết định cũ, nhóm cần giữ bản chụp gốc.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare({\"input\":1,\"commit\":\"a\",\"lock\":2,\"seed\":7,\"html\":3,\"pdf\":4}, {\"input\":2,\"commit\":\"a\",\"lock\":2,\"seed\":7,\"html\":3,\"pdf\":4}) · Check the snapshot even if the two output IDs match.",
+              "vi": "compare({\"input\":1,\"commit\":\"a\",\"lock\":2,\"seed\":7,\"html\":3,\"pdf\":4}, {\"input\":2,\"commit\":\"a\",\"lock\":2,\"seed\":7,\"html\":3,\"pdf\":4}) · Bạn kiểm bản chụp ngay cả khi hai mã đầu ra trùng nhau."
+            },
+            "goi": "compare({\"input\":1,\"commit\":\"a\",\"lock\":2,\"seed\":7,\"html\":3,\"pdf\":4}, {\"input\":2,\"commit\":\"a\",\"lock\":2,\"seed\":7,\"html\":3,\"pdf\":4})",
+            "saiSo": 1e-8,
+            "mongDoi": "['input']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare({}, {}) · Check the snapshot even if the two output IDs match.",
+              "vi": "compare({}, {}) · Bạn kiểm bản chụp ngay cả khi hai mã đầu ra trùng nhau."
+            },
+            "goi": "compare({}, {})",
+            "saiSo": 1e-8,
+            "mongDoi": "['input', 'commit', 'lock', 'seed', 'html', 'pdf']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare({\"seed\":0}, {\"seed\":0,\"pdf\":1}) · Check the snapshot even if the two output IDs match.",
+              "vi": "compare({\"seed\":0}, {\"seed\":0,\"pdf\":1}) · Bạn kiểm bản chụp ngay cả khi hai mã đầu ra trùng nhau."
+            },
+            "goi": "compare({\"seed\":0}, {\"seed\":0,\"pdf\":1})",
+            "saiSo": 1e-8,
+            "mongDoi": "['input', 'commit', 'lock', 'html', 'pdf']"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Missing in both still needs review.|||Thiếu ở cả hai bản vẫn cần kiểm tra."
+        },
+        {
+          "loi": "Matching outputs can hide changed inputs.|||Đầu ra trùng có thể che đầu vào đã đổi."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

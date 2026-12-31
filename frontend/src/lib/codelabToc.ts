@@ -44,6 +44,7 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
   'docker-practice': 'docker',
   'rag-practice': 'rag-vector-search',
   'agents-practice': 'ai-agents',
+  'machine-learning-practice': 'machine-learning',
   'statistics-practice': 'statistics-data-science',
   'fastapi-practice': 'fastapi',
 });
@@ -54,6 +55,11 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
  * `GET /courses/web-foundations` nặng ~300 KB chỉ để lấy 15 dòng tên. Thiếu tên ⇒ "Chương N".
  */
 export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>>>> = Object.freeze({
+  'machine-learning-practice': {
+    get 5() { return dich('Quy trình làm việc với scikit-learn', 'The scikit-learn workflow'); },
+    get 6() { return dich('Mô hình hồi quy', 'Regression models'); },
+    get 7() { return dich('Mô hình phân loại', 'Classification models'); },
+  },
   'statistics-practice': {
     get 0() { return dich('Khoa học dữ liệu là gì, và vì sao thống kê đi trước', 'What data science is, and why statistics comes first'); },
     get 1() { return dich('Dữ liệu và câu hỏi', 'Data and questions'); },

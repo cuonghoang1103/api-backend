@@ -1,0 +1,478 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-7-6-svm-kernel",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-7-6-svm-kernel"
+  },
+  "exercises": [
+    {
+      "title": "The price of crossing a margin",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A fabric sorter uses a signed score. With labels −1 and 1, a point incurs a margin violation of max(0,1−label·score), charged at C per unit. A positive score puts the point on the positive side.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>cost(1)</code>, <code>cost(3)</code>, <code>sum(y*s&lt;0 for y,s in items)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy phân loại vải dùng điểm có dấu. Với nhãn −1 và 1, mỗi điểm lấn lề max(0,1−nhãn·điểm) và chịu phạt C cho mỗi đơn vị. Điểm dương nằm về phía lớp dương.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>cost(1)</code>, <code>cost(3)</code>, <code>sum(y*s&lt;0 for y,s in items)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "A correct sign can still fall short of the margin.|||Đúng dấu vẫn có thể chưa ra khỏi lề.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "items = [(1,0.5),(-1,0.5),(-1,-2)]\ndef cost(c):\n    return c*sum(max(0,1-y*s) for y,s in items)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "items = [(1,0.5),(-1,0.5),(-1,-2)]\ndef cost(c):\n    return c*sum(max(0,1-y*s) for y,s in items)\n\ndef predict():\n    return (2.0, 6.0, 1)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two points incur a penalty but only one is misclassified. The sorter needs separate validation before choosing C. Check whether fewer violations improve the error rate on new fabrics.</p>",
+      "solutionExplanationHtmlVi": "<p>Có 2 điểm chịu phạt nhưng chỉ 1 điểm phân loại sai. Xưởng cần tập xác nhận riêng để chọn C. Đội nên kiểm xem giảm vi phạm có giúp giảm lỗi trên vải mới không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · cost(1) · A correct sign can still fall short of the margin.",
+              "vi": "predict()[0] · cost(1) · Đúng dấu vẫn có thể chưa ra khỏi lề."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "2.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · cost(3) · A correct sign can still fall short of the margin.",
+              "vi": "predict()[1] · cost(3) · Đúng dấu vẫn có thể chưa ra khỏi lề."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "6.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(y*s<0 for y,s in items) · A correct sign can still fall short of the margin.",
+              "vi": "predict()[2] · sum(y*s<0 for y,s in items) · Đúng dấu vẫn có thể chưa ra khỏi lề."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · A correct sign can still fall short of the margin.",
+              "vi": "predict() · Đúng dấu vẫn có thể chưa ra khỏi lề."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 6.0, 1)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Count correct points inside the margin too.|||Bạn tính cả điểm đúng nằm trong lề."
+        },
+        {
+          "loi": "Only a wrong sign is a classification error.|||Chỉ sai dấu mới là lỗi phân loại ở đây."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A score from support vectors",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A harbour sensor identifies unusual echoes. The engineer has the support vectors and signed coefficients from an RBF model and wants to reproduce the score without building new features.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>echo(support, query, gamma, intercept)</code> in <code>main.py</code>. Support lists (x,y,signed coefficient) in standardised coordinates. Query is a pair (u,v) on that scale. With positive gamma, use K=exp(−gamma·((x−u)²+(y−v)²)). Return the float intercept plus the sum of coefficient times K. Empty support gives the intercept as float.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import echo; print(echo([(0,0,2),(1,0,-1)], (0,0), 1, -1))\"</code>. Expect <code>0.6321205588285577</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cảm biến ở cảng nhận diện tiếng vọng bất thường. Kỹ sư có các vector hỗ trợ và hệ số có dấu của mô hình RBF, muốn tính lại điểm mà không cần tạo cột mới.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>echo(support, query, gamma, intercept)</code> trong <code>main.py</code>. support gồm bộ ba x, y và hệ số có dấu trên thang chuẩn hoá. query là cặp u, v cùng thang. Với gamma dương, dùng K=exp(−gamma·((x−u)²+(y−v)²)). Trả điểm kiểu float bằng intercept cộng tổng các tích hệ số với K. support rỗng trả intercept kiểu float.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import echo; print(echo([(0,0,2),(1,0,-1)], (0,0), 1, -1))\"</code>. Kết quả cần thấy là <code>0.6321205588285577</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "echo([(0,0,2),(1,0,-1)], (0,0), 1, -1)",
+          "output": "0.6321205588285577",
+          "explanation": null
+        },
+        {
+          "input": "echo([(3,4,1)], (0,0), 0.2, 0)",
+          "output": "0.006737946999085467",
+          "explanation": null
+        },
+        {
+          "input": "echo([(1,1,2),(1,1,-2)], (1,1), 3, 0.5)",
+          "output": "0.5",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "A support vector at the query has similarity 1.|||Vector hỗ trợ trùng điểm hỏi có độ giống bằng 1.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def echo(support, query, gamma, intercept):\n    from math import exp\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def echo(support, query, gamma, intercept):\n    from math import exp\n    u,v = query\n    return float(intercept+sum(w*exp(-gamma*((x-u)**2+(y-v)**2)) for x,y,w in support))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The nearer echo contributes 2 and the other subtracts about 0.368. The harbour cannot treat the score as a probability. It needs labelled echoes and a tested alert threshold.</p>",
+      "solutionExplanationHtmlVi": "<p>Tiếng vọng gần góp 2 điểm, tiếng còn lại trừ khoảng 0,368. Cảng chưa thể đọc điểm này thành xác suất. Đội cần tiếng vọng đã gắn nhãn và ngưỡng báo động đã thử.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "echo([(0,0,2),(1,0,-1)], (0,0), 1, -1) · A support vector at the query has similarity 1.",
+              "vi": "echo([(0,0,2),(1,0,-1)], (0,0), 1, -1) · Vector hỗ trợ trùng điểm hỏi có độ giống bằng 1."
+            },
+            "goi": "echo([(0,0,2),(1,0,-1)], (0,0), 1, -1)",
+            "saiSo": 1e-8,
+            "mongDoi": "0.6321205588285577"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "echo([(3,4,1)], (0,0), 0.2, 0) · A support vector at the query has similarity 1.",
+              "vi": "echo([(3,4,1)], (0,0), 0.2, 0) · Vector hỗ trợ trùng điểm hỏi có độ giống bằng 1."
+            },
+            "goi": "echo([(3,4,1)], (0,0), 0.2, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "0.006737946999085467"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "echo([(1,1,2),(1,1,-2)], (1,1), 3, 0.5) · A support vector at the query has similarity 1.",
+              "vi": "echo([(1,1,2),(1,1,-2)], (1,1), 3, 0.5) · Vector hỗ trợ trùng điểm hỏi có độ giống bằng 1."
+            },
+            "goi": "echo([(1,1,2),(1,1,-2)], (1,1), 3, 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "0.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "echo([], (1,2), 1, 2) · A support vector at the query has similarity 1.",
+              "vi": "echo([], (1,2), 1, 2) · Vector hỗ trợ trùng điểm hỏi có độ giống bằng 1."
+            },
+            "goi": "echo([], (1,2), 1, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "2.0"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Use squared distance.|||Bạn dùng bình phương khoảng cách."
+        },
+        {
+          "loi": "Preserve signed coefficients.|||Bạn giữ dấu hệ số."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Opposite corners",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A robot sorts pieces by two readings. Opposite corners share a label, so a straight line cannot separate all four corners. The team checks the RBF option on a new set of pieces.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>corners(train, new)</code> in <code>main.py</code>. Train lists (x,y,label) with both binary labels unless empty. New lists (x,y). Fit StandardScaler and SVC with kernel=\"rbf\", C=10 and gamma=0.5 as a pipeline. Return (list of predicted integer labels, bool that every decision_function score is positive for label 1 and negative for label 0). Empty train gives None, empty new gives ([],True).</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import corners; print(corners([(9,-10,1),(11,10,1),(9,10,0),(11,-10,0)], [(11,9),(9,9),(11,-9)]))\"</code>. Expect <code>([1, 0, 0], True)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Robot phân loại chi tiết theo 2 số đo. Hai góc đối diện cùng nhãn nên một đường thẳng khó tách đủ 4 góc. Đội kiểm phương án RBF trên một lô chi tiết mới.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>corners(train, new)</code> trong <code>main.py</code>. train gồm bộ ba x, y và nhãn 0 hoặc 1, có đủ hai lớp nếu có dữ liệu. new gồm cặp x, y. Bạn học pipeline StandardScaler và SVC với kernel=\"rbf\", C=10 và gamma=0.5. Trả tuple danh sách nhãn dự báo kiểu int và cờ bool báo mọi điểm decision_function đều dương cho nhãn 1, âm cho nhãn 0. train rỗng trả None, new rỗng trả ([],True).</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import corners; print(corners([(9,-10,1),(11,10,1),(9,10,0),(11,-10,0)], [(11,9),(9,9),(11,-9)]))\"</code>. Kết quả cần thấy là <code>([1, 0, 0], True)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "corners([(9,-10,1),(11,10,1),(9,10,0),(11,-10,0)], [(11,9),(9,9),(11,-9)])",
+          "output": "([1, 0, 0], True)",
+          "explanation": null
+        },
+        {
+          "input": "corners([(-1,-1,0),(1,1,0),(-1,1,1),(1,-1,1)], [(1,1),(-1,1)])",
+          "output": "([0, 1], True)",
+          "explanation": null
+        },
+        {
+          "input": "corners([(-1,0,0),(1,0,1)], [])",
+          "output": "([], True)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "The scale belongs to the training batch.|||Thang đo phải lấy từ lô học.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def corners(train, new):\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.svm import SVC\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def corners(train, new):\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.svm import SVC\n    if not train:\n        return None\n    if not new:\n        return [],True\n    m = make_pipeline(StandardScaler(),SVC(kernel='rbf',C=10,gamma=0.5))\n    m.fit([r[:2] for r in train],[r[2] for r in train])\n    pred = m.predict(new).tolist()\n    scores = m.decision_function(new)\n    return pred, all((2*y-1)*s>0 for y,s in zip(pred,scores))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The RBF model follows the alternating labels near the corners. The team needs more pieces before turning on automatic sorting. Test the region between the corners and watch the number of support vectors.</p>",
+      "solutionExplanationHtmlVi": "<p>Mô hình RBF theo được nhãn xen kẽ gần các góc. Đội cần thêm chi tiết trước khi bật phân loại tự động. Kỹ sư nên kiểm vùng giữa các góc và theo dõi số vector hỗ trợ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "corners([(9,-10,1),(11,10,1),(9,10,0),(11,-10,0)], [(11,9),(9,9),(11,-9)]) · The scale belongs to the training batch.",
+              "vi": "corners([(9,-10,1),(11,10,1),(9,10,0),(11,-10,0)], [(11,9),(9,9),(11,-9)]) · Thang đo phải lấy từ lô học."
+            },
+            "goi": "corners([(9,-10,1),(11,10,1),(9,10,0),(11,-10,0)], [(11,9),(9,9),(11,-9)])",
+            "saiSo": 1e-8,
+            "mongDoi": "([1, 0, 0], True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "corners([(-1,-1,0),(1,1,0),(-1,1,1),(1,-1,1)], [(1,1),(-1,1)]) · The scale belongs to the training batch.",
+              "vi": "corners([(-1,-1,0),(1,1,0),(-1,1,1),(1,-1,1)], [(1,1),(-1,1)]) · Thang đo phải lấy từ lô học."
+            },
+            "goi": "corners([(-1,-1,0),(1,1,0),(-1,1,1),(1,-1,1)], [(1,1),(-1,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "([0, 1], True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "corners([(-1,0,0),(1,0,1)], []) · The scale belongs to the training batch.",
+              "vi": "corners([(-1,0,0),(1,0,1)], []) · Thang đo phải lấy từ lô học."
+            },
+            "goi": "corners([(-1,0,0),(1,0,1)], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "([], True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "corners([], []) · The scale belongs to the training batch.",
+              "vi": "corners([], []) · Thang đo phải lấy từ lô học."
+            },
+            "goi": "corners([], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A straight boundary cannot split the corners.|||Đường thẳng không tách được các góc."
+        },
+        {
+          "loi": "Use the training scale for new pieces.|||Bạn dùng thang đo tập học cho chi tiết mới."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A final trial at the repair depot",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A depot flags pumps for inspection. The team will compare two SVM settings on a rehearsal batch, freeze the choice, then report the cost of false alarms and missed failures on the final batch.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>pumps(train, valid, test)</code> in <code>main.py</code>. Each list contains (two numeric readings x,y, failure flag 0 or 1). Nonempty train has both labels. Return None if any list is empty. Fit a StandardScaler and SVC pipeline on train for each setting, using class_weight=\"balanced\". Setting 0 is linear with C=1. Setting 1 uses RBF with C=10 and gamma=0.5. Flag decision_function scores above 0.25. Minimise validation cost FP + 4·FN, breaking ties by lower setting number. Return (chosen setting, validation cost, test TN, FP, FN, TP, test cost, test recall) as seven ints and a float. TN and TP count correct negatives and positives. FP counts false alerts, FN missed failures. Recall is TP/(TP+FN), or None when there are no test failures.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import pumps; print(pumps([(-1,-1,1),(1,1,1),(-1,1,0),(1,-1,0)], [(1,1,1),(1,-1,0)], [(1,1,1),(1,-1,1),(-1,1,0),(-1,-1,0),(-1,1,1),(-1,1,1)]))\"</code>. Expect <code>(1, 0, 1, 1, 3, 1, 13, 0.25)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng bảo trì chọn máy bơm cần kiểm tra. Đội sẽ so hai cấu hình SVM trên đợt diễn tập, chốt lựa chọn rồi báo chi phí báo nhầm và bỏ sót trên đợt cuối.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>pumps(train, valid, test)</code> trong <code>main.py</code>. Mỗi danh sách gồm bộ ba số đo x, y và cờ lỗi 0 hoặc 1. train có đủ 2 nhãn nếu có dữ liệu. Một danh sách rỗng trả None. Với mỗi cấu hình, bạn học pipeline StandardScaler và SVC trên train, dùng class_weight=\"balanced\". Cấu hình 0 dùng kernel tuyến tính với C=1. Cấu hình 1 dùng RBF với C=10 và gamma=0.5. Báo khi điểm decision_function vượt 0,25. Chọn chi phí FP + 4·FN thấp nhất trên valid, hoà thì lấy số cấu hình nhỏ hơn. Trả tuple số cấu hình, chi phí valid, TN, FP, FN, TP trên test, chi phí test và recall test, gồm 7 int rồi 1 float. TN và TP đếm âm đúng và dương đúng, FP đếm báo nhầm, FN đếm bỏ sót. Recall bằng TP/(TP+FN), thiếu máy lỗi trên test thì trả None cho recall.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import pumps; print(pumps([(-1,-1,1),(1,1,1),(-1,1,0),(1,-1,0)], [(1,1,1),(1,-1,0)], [(1,1,1),(1,-1,1),(-1,1,0),(-1,-1,0),(-1,1,1),(-1,1,1)]))\"</code>. Kết quả cần thấy là <code>(1, 0, 1, 1, 3, 1, 13, 0.25)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "pumps([(-1,-1,1),(1,1,1),(-1,1,0),(1,-1,0)], [(1,1,1),(1,-1,0)], [(1,1,1),(1,-1,1),(-1,1,0),(-1,-1,0),(-1,1,1),(-1,1,1)])",
+          "output": "(1, 0, 1, 1, 3, 1, 13, 0.25)",
+          "explanation": null
+        },
+        {
+          "input": "pumps([(-2,0,0),(-1,0,0),(1,0,1),(2,0,1)], [(2,0,1)], [(-2,0,0),(1,0,0)])",
+          "output": "(0, 0, 1, 1, 0, 0, 1, None)",
+          "explanation": null
+        },
+        {
+          "input": "pumps([(-2,0,0),(-1,0,0),(1,0,1),(2,0,1)], [(2,0,1)], [(2,0,1),(-1,0,1),(-2,0,1)])",
+          "output": "(0, 0, 0, 0, 2, 1, 8, 0.3333333333333333)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Keep the class totals fixed when comparing settings.|||Bạn giữ nguyên số máy mỗi lớp khi so cấu hình.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def pumps(train, valid, test):\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.svm import SVC\n    from sklearn.metrics import confusion_matrix\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def pumps(train, valid, test):\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.svm import SVC\n    from sklearn.metrics import confusion_matrix\n    if not train or not valid or not test:\n        return None\n    def fit(est):\n        return make_pipeline(StandardScaler(),est).fit([r[:2] for r in train],[r[2] for r in train])\n    models = [fit(SVC(kernel='linear',C=1,class_weight='balanced')),\n              fit(SVC(kernel='rbf',C=10,gamma=0.5,class_weight='balanced'))]\n    def report(m,rows):\n        scores = m.decision_function([r[:2] for r in rows])\n        truth = [r[2] for r in rows]\n        tn,fp,fn,tp = confusion_matrix(truth,scores>0.25,labels=[0,1]).ravel().tolist()\n        return tn,fp,fn,tp,fp+4*fn\n    costs = [report(m,valid)[-1] for m in models]\n    chosen = costs.index(min(costs))\n    tn,fp,fn,tp,cost = report(models[chosen],test)\n    return chosen,costs[chosen],tn,fp,fn,tp,cost,tp/(tp+fn) if tp+fn else None\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The curved boundary wins the rehearsal, then misses three of four failures. The depot should keep manual checks for now. It needs more failures and an acceptable miss rate before deployment.</p>",
+      "solutionExplanationHtmlVi": "<p>Biên cong thắng ở đợt diễn tập nhưng bỏ sót 3 trong 4 máy lỗi ở đợt cuối. Xưởng nên giữ bước kiểm thủ công. Đội cần thêm ca lỗi và mức bỏ sót chấp nhận được trước khi triển khai.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "pumps([(-1,-1,1),(1,1,1),(-1,1,0),(1,-1,0)], [(1,1,1),(1,-1,0)], [(1,1,1),(1,-1,1),(-1,1,0),(-1,-1,0),(-1,1,1),(-1,1,1)]) · Keep the class totals fixed when comparing settings.",
+              "vi": "pumps([(-1,-1,1),(1,1,1),(-1,1,0),(1,-1,0)], [(1,1,1),(1,-1,0)], [(1,1,1),(1,-1,1),(-1,1,0),(-1,-1,0),(-1,1,1),(-1,1,1)]) · Bạn giữ nguyên số máy mỗi lớp khi so cấu hình."
+            },
+            "goi": "pumps([(-1,-1,1),(1,1,1),(-1,1,0),(1,-1,0)], [(1,1,1),(1,-1,0)], [(1,1,1),(1,-1,1),(-1,1,0),(-1,-1,0),(-1,1,1),(-1,1,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 0, 1, 1, 3, 1, 13, 0.25)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "pumps([(-2,0,0),(-1,0,0),(1,0,1),(2,0,1)], [(2,0,1)], [(-2,0,0),(1,0,0)]) · Keep the class totals fixed when comparing settings.",
+              "vi": "pumps([(-2,0,0),(-1,0,0),(1,0,1),(2,0,1)], [(2,0,1)], [(-2,0,0),(1,0,0)]) · Bạn giữ nguyên số máy mỗi lớp khi so cấu hình."
+            },
+            "goi": "pumps([(-2,0,0),(-1,0,0),(1,0,1),(2,0,1)], [(2,0,1)], [(-2,0,0),(1,0,0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0, 1, 1, 0, 0, 1, None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "pumps([(-2,0,0),(-1,0,0),(1,0,1),(2,0,1)], [(2,0,1)], [(2,0,1),(-1,0,1),(-2,0,1)]) · Keep the class totals fixed when comparing settings.",
+              "vi": "pumps([(-2,0,0),(-1,0,0),(1,0,1),(2,0,1)], [(2,0,1)], [(2,0,1),(-1,0,1),(-2,0,1)]) · Bạn giữ nguyên số máy mỗi lớp khi so cấu hình."
+            },
+            "goi": "pumps([(-2,0,0),(-1,0,0),(1,0,1),(2,0,1)], [(2,0,1)], [(2,0,1),(-1,0,1),(-2,0,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0, 0, 0, 2, 1, 8, 0.3333333333333333)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "pumps([(-1,-1,1),(1,1,1),(-1,1,0),(1,-1,0)], [(1,1,1)], [(1,1,0),(-1,-1,0)]) · Keep the class totals fixed when comparing settings.",
+              "vi": "pumps([(-1,-1,1),(1,1,1),(-1,1,0),(1,-1,0)], [(1,1,1)], [(1,1,0),(-1,-1,0)]) · Bạn giữ nguyên số máy mỗi lớp khi so cấu hình."
+            },
+            "goi": "pumps([(-1,-1,1),(1,1,1),(-1,1,0),(1,-1,0)], [(1,1,1)], [(1,1,0),(-1,-1,0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 0, 0, 2, 0, 0, 2, None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "pumps([], [], []) · Keep the class totals fixed when comparing settings.",
+              "vi": "pumps([], [], []) · Bạn giữ nguyên số máy mỗi lớp khi so cấu hình."
+            },
+            "goi": "pumps([], [], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choose before opening the final batch.|||Bạn chọn trước khi mở đợt cuối."
+        },
+        {
+          "loi": "Recall counts actual failures.|||Bạn tính recall trên số máy lỗi thật."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

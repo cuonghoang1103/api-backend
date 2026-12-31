@@ -30,6 +30,30 @@ const WF: ModuleToc[] = [
 ];
 
 describe('soChuongCuaModule', () => {
+  it('Machine Learning bắt đầu từ Chương 5 và nối đúng bài giảng', () => {
+    const track = 'machine-learning-practice';
+    const ml = dungMucLuc(track, [
+      mod(0, 'ml-5-1-train-test-split', '5.1 Train/test split and why it matters'),
+      mod(1, 'ml-6-1-linear-regression', '6.1 Linear regression'),
+      mod(2, 'ml-7-1-logistic-regression', '7.1 Logistic regression'),
+    ]);
+    assert.deepEqual(ml.nhom.map(g => g.ten), [
+      'Chương 5 — Quy trình làm việc với scikit-learn',
+      'Chương 6 — Mô hình hồi quy',
+      'Chương 7 — Mô hình phân loại',
+    ]);
+    assert.equal(duongBaiHoc(track, 'ml-5-1-train-test-split'),
+      '/code-lab/machine-learning-practice?bai=ml-5-1-train-test-split&khoa=machine-learning');
+    datNgonDich('en');
+    try {
+      assert.deepEqual([5, 6, 7].map(n => tenChuong(track, n)), [
+        'Chapter 5 — The scikit-learn workflow', 'Chapter 6 — Regression models', 'Chapter 7 — Classification models',
+      ]);
+    } finally {
+      datNgonDich('vi');
+    }
+  });
+
   it('Thống kê gom hai bài mở đầu và nhận slug có tiền tố stats-ds', () => {
     const track = 'statistics-practice';
     const ml = dungMucLuc(track, [

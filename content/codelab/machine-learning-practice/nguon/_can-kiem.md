@@ -1,0 +1,8 @@
+# Kiểm tra khi nhận bài
+
+- Phạm vi làm việc chỉ cho phép đọc trong checkout. Python 3.15.2 trong PATH thiếu scikit-learn, NumPy và pandas. Chưa dùng được CODELAB_PY, mã nguồn sklearn và so-khong.mjs ở ngoài checkout. Đã rà cách ghi số trong văn bản tiếng Việt, bỏ qua mã và số phiên bản. Cần chạy lại công cụ gốc.
+- 28 đề thuần Python đã qua máy chấm của repo, gồm 56 bài sai mẫu bị bắt và 28 cách giải khác đạt. Đã chạy lại lời giải 2 lần, so với kết quả ghi sẵn và kiểm lệnh ví dụ. Cần kiểm thêm trên Python 3.14.2 và Pyodide.
+- 20 đề thư viện có 87 ca. Đã kiểm cú pháp và đối chiếu kết quả theo dữ kiện nhỏ, ví dụ dùng đường thẳng qua 2 điểm, hệ số Ridge trên các cột trực giao và đếm cặp để tính AUC. Các phép tính đó chỉ kiểm số mong đợi. Chưa chạy được đối tượng sklearn, các bài sai và cách giải khác của nhóm này. JSON của nhóm này được dựng từ nguồn với kết quả ghi tay bằng hàm định dạng của bộ xuất. Chạy lại bộ xuất chính thức trên máy chấm trước khi nhận.
+- Máy đích cần kiểm Python 3.14.2, NumPy 2.4.6, SciPy 1.18.0 và scikit-learn 1.8.0. Các đề thư viện khai gói scikit-learn, cần kiểm joblib đi kèm trên Pyodide ở 5.5.2 và 5.5.4. Không dùng pandas. Cần đo thời gian từng đề sau khi nạp gói và kiểm ngưỡng 2 giây.
+- Cần kiểm đặc biệt stratify và hạt giống ở 5.1.2, dữ liệu hỗn hợp và tên lạ ở 5.3.2, kiểu trả về và làm tròn của Ridge ở 6.4.4, dấu hệ số và thứ tự lớp ở 7.1, class_weight ở 7.3.2, điểm SVC và các bài sai ở 7.4.3, 7.6.3 và 7.6.4. Các bài logistic dùng cấu hình mặc định, không truyền alpha hay penalty. SVC dùng decision_function.
+- Checkout thiếu content/codelab/_chung/deLon.mjs. Đã lấy đúng nội dung từ HEAD để nạp bộ xuất. Không sửa tệp dùng chung hay máy chấm.

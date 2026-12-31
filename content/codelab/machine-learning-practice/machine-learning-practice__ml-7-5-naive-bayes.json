@@ -1,0 +1,360 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-7-5-naive-bayes",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-7-5-naive-bayes"
+  },
+  "exercises": [
+    {
+      "title": "A word on a crate",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A warehouse predicts whether a note asks for cold storage. Two of five notes do. The cold notes contain four words, three of them ice, while other notes contain eight words and no ice. The vocabulary has two words. Add one to each word count.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>prior</code>, <code>round(cold,3)</code>, <code>other</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kho dự đoán ghi chú có yêu cầu giữ lạnh không. Trong 5 phiếu có 2 phiếu yêu cầu. Nhóm lạnh có 4 từ, trong đó 3 từ ice, nhóm còn lại có 8 từ và chưa gặp ice. Từ điển có 2 từ. Bạn cộng 1 vào số đếm từng từ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>prior</code>, <code>round(cold,3)</code>, <code>other</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Add the vocabulary size to each word total.|||Bạn cộng kích thước từ điển vào từng tổng số từ.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "prior = 2/5\ncold = (3+1)/(4+2)\nother = (0+1)/(8+2)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "prior = 2/5\ncold = (3+1)/(4+2)\nother = (0+1)/(8+2)\n\ndef predict():\n    return (0.4, 0.667, 0.1)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The unseen word still gets probability 0.1 in the other group. The warehouse needs more notes before automating storage. Check how often short notes omit the key word.</p>",
+      "solutionExplanationHtmlVi": "<p>Từ chưa gặp vẫn có xác suất 0,1 ở nhóm còn lại. Kho cần thêm phiếu trước khi tự động phân luồng. Đội nên kiểm xem ghi chú ngắn thường bỏ từ quan trọng đến mức nào.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · prior · Add the vocabulary size to each word total.",
+              "vi": "predict()[0] · prior · Bạn cộng kích thước từ điển vào từng tổng số từ."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · round(cold,3) · Add the vocabulary size to each word total.",
+              "vi": "predict()[1] · round(cold,3) · Bạn cộng kích thước từ điển vào từng tổng số từ."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.667"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · other · Add the vocabulary size to each word total.",
+              "vi": "predict()[2] · other · Bạn cộng kích thước từ điển vào từng tổng số từ."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Add the vocabulary size to each word total.",
+              "vi": "predict() · Bạn cộng kích thước từ điển vào từng tổng số từ."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.4, 0.667, 0.1)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Count notes for the prior.|||Bạn đếm phiếu để tính tỷ lệ ban đầu."
+        },
+        {
+          "loi": "Smooth unseen words too.|||Bạn làm mượt cả từ chưa gặp."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Repeated words",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A bicycle club sorts messages about rides and repairs. It counts words under the assumption that draws are independent within each class.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>posterior(counts, docs, query)</code> in <code>main.py</code>. Counts is a pair of equal-length lists of nonnegative word counts for classes 0 and 1, in vocabulary order. Docs gives positive document counts for both classes. Query lists counts in the same order. Return the float probability of class 1, or None if the vocabulary is empty. For each class start with log of its document fraction. Add query count times log((word count+1)/(total words+vocabulary size)) for each word. Subtract the larger log score from both, exponentiate and divide the second value by their sum. An all-zero query gives the prior.</li>\n  <li>Round floats at the end with round(x, 3). Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import posterior; print(posterior([[3,0],[0,3]], [1,1], [0,2]))\"</code>. Expect <code>0.941</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Câu lạc bộ xe đạp chia tin nhắn theo chủ đề đi chơi và sửa xe. Đội đếm từ với giả định mỗi lần gặp từ độc lập với các lần khác khi đã biết lớp.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>posterior(counts, docs, query)</code> trong <code>main.py</code>. counts gồm 2 danh sách số đếm từ nguyên không âm, cùng độ dài, theo thứ tự từ điển cho lớp 0 và 1. docs cho số văn bản dương của mỗi lớp. query liệt kê số đếm cùng thứ tự. Trả xác suất lớp 1 kiểu float, từ điển rỗng trả None. Mỗi lớp bắt đầu bằng log tự nhiên của tỷ lệ văn bản lớp đó. Với từng từ, cộng số lần trong query nhân log((số đếm từ+1)/(tổng số từ+kích thước từ điển)). Trừ điểm log lớn hơn khỏi cả hai điểm rồi lấy hàm mũ và chia giá trị thứ 2 cho tổng. query toàn 0 cho tỷ lệ ban đầu.</li>\n  <li>Bạn làm tròn các số thực ở cuối bằng round(x, 3) rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import posterior; print(posterior([[3,0],[0,3]], [1,1], [0,2]))\"</code>. Kết quả cần thấy là <code>0.941</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "posterior([[3,0],[0,3]], [1,1], [0,2])",
+          "output": "0.941",
+          "explanation": null
+        },
+        {
+          "input": "posterior([[3,0],[0,3]], [3,1], [0,0])",
+          "output": "0.25",
+          "explanation": null
+        },
+        {
+          "input": "posterior([[1,0],[1,2]], [1,1], [1,0])",
+          "output": "0.375",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Use the same shift on both log scores.|||Bạn trừ cùng một mốc khỏi hai điểm log.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def posterior(counts, docs, query):\n    from math import log, exp\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def posterior(counts, docs, query):\n    from math import log, exp\n    if not query:\n        return None\n    scores = []\n    for row,n in zip(counts,docs):\n        total = sum(row)+len(row)\n        scores.append(log(n/sum(docs))+sum(q*log((c+1)/total) for c,q in zip(row,query)))\n    weights = [exp(s-max(scores)) for s in scores]\n    return round(weights[1]/sum(weights),3)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The second word multiplies the odds by 4 twice, giving 16/17. The club should test real messages before routing them. Repeated words can make the model too confident.</p>",
+      "solutionExplanationHtmlVi": "<p>Từ thứ 2 làm tỷ số chênh tăng gấp 4 qua mỗi lần gặp, cho xác suất 16/17. Câu lạc bộ cần kiểm tin thật trước khi phân luồng. Việc lặp từ có thể khiến máy quá tự tin.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "posterior([[3,0],[0,3]], [1,1], [0,2]) · Use the same shift on both log scores.",
+              "vi": "posterior([[3,0],[0,3]], [1,1], [0,2]) · Bạn trừ cùng một mốc khỏi hai điểm log."
+            },
+            "goi": "posterior([[3,0],[0,3]], [1,1], [0,2])",
+            "saiSo": 1e-8,
+            "mongDoi": "0.941"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "posterior([[3,0],[0,3]], [3,1], [0,0]) · Use the same shift on both log scores.",
+              "vi": "posterior([[3,0],[0,3]], [3,1], [0,0]) · Bạn trừ cùng một mốc khỏi hai điểm log."
+            },
+            "goi": "posterior([[3,0],[0,3]], [3,1], [0,0])",
+            "saiSo": 1e-8,
+            "mongDoi": "0.25"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "posterior([[1,0],[1,2]], [1,1], [1,0]) · Use the same shift on both log scores.",
+              "vi": "posterior([[1,0],[1,2]], [1,1], [1,0]) · Bạn trừ cùng một mốc khỏi hai điểm log."
+            },
+            "goi": "posterior([[1,0],[1,2]], [1,1], [1,0])",
+            "saiSo": 1e-8,
+            "mongDoi": "0.375"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "posterior([[3,0],[0,3]], [1,1], [0,1000]) · Use the same shift on both log scores.",
+              "vi": "posterior([[3,0],[0,3]], [1,1], [0,1000]) · Bạn trừ cùng một mốc khỏi hai điểm log."
+            },
+            "goi": "posterior([[3,0],[0,3]], [1,1], [0,1000])",
+            "saiSo": 1e-8,
+            "mongDoi": "1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "posterior([[],[]], [1,1], []) · Use the same shift on both log scores.",
+              "vi": "posterior([[],[]], [1,1], []) · Bạn trừ cùng một mốc khỏi hai điểm log."
+            },
+            "goi": "posterior([[],[]], [1,1], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Each repetition contributes evidence.|||Bạn tính từng lần lặp."
+        },
+        {
+          "loi": "Use document counts for the prior.|||Bạn dùng số văn bản cho xác suất ban đầu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Counts and measurements",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A sorting station has two feeds. One counts marks on labels and the other records a continuous vibration reading. A developer used the same likelihood model for both.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>feeds(train, query)</code> in <code>main.py</code>. Train lists (two nonnegative integer counts a,b, vibration v in mm/s, binary label). Both labels have at least two distinct vibration readings unless train is empty. Query is (a,b,v). Fit MultinomialNB(alpha=1.0) on the two count columns and GaussianNB on the one vibration column. Return (count model probability of class 1 as float, vibration model label as int). Empty train or query gives None.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round floats at the end with round(x, 3). Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import feeds; print(feeds([(2,0,1,0),(1,0,3,0),(0,2,7,1),(0,1,9,1)], (0,2,2)))\"</code>. Expect <code>(0.941, 0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trạm phân loại nhận hai luồng dữ liệu. Một luồng đếm dấu trên nhãn, luồng kia đo độ rung liên tục. Người viết chương trình đã dùng cùng một mô hình xác suất cho cả hai.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>feeds(train, query)</code> trong <code>main.py</code>. train gồm bộ hai số đếm nguyên không âm a, b, độ rung v theo mm/s và nhãn 0 hoặc 1. Nếu có dữ liệu, mỗi lớp có ít nhất 2 mức rung khác nhau. query là bộ a, b, v. Bạn học MultinomialNB(alpha=1.0) trên 2 cột đếm và GaussianNB trên cột rung. Trả cặp xác suất lớp 1 của mô hình đếm kiểu float và nhãn của mô hình rung kiểu int. train hoặc query rỗng trả None.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn làm tròn các số thực ở cuối bằng round(x, 3) rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import feeds; print(feeds([(2,0,1,0),(1,0,3,0),(0,2,7,1),(0,1,9,1)], (0,2,2)))\"</code>. Kết quả cần thấy là <code>(0.941, 0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "feeds([(2,0,1,0),(1,0,3,0),(0,2,7,1),(0,1,9,1)], (0,2,2))",
+          "output": "(0.941, 0)",
+          "explanation": null
+        },
+        {
+          "input": "feeds([(2,0,1,0),(1,0,3,0),(0,2,7,1),(0,1,9,1)], (1,0,8))",
+          "output": "(0.2, 1)",
+          "explanation": null
+        },
+        {
+          "input": "feeds([(2,0,1,0),(1,0,3,0),(0,2,7,1),(0,1,9,1)], (1,1,8))",
+          "output": "(0.5, 1)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Separate the count columns from the continuous column before fitting.|||Bạn tách cột đếm khỏi cột liên tục trước khi học.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def feeds(train, query):\n    from sklearn.naive_bayes import MultinomialNB, GaussianNB\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def feeds(train, query):\n    from sklearn.naive_bayes import MultinomialNB, GaussianNB\n    if not train or not query:\n        return None\n    y = [r[3] for r in train]\n    m = MultinomialNB(alpha=1.0).fit([r[:2] for r in train],y)\n    g = GaussianNB().fit([[r[2]] for r in train],y)\n    p = m.predict_proba([query[:2]])[0,1]\n    return round(float(p),3), int(g.predict([[query[2]]])[0])\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The two marks favour class 1 and the vibration favours class 0. The station should investigate disagreements before automating decisions. Check whether vibration is roughly bell-shaped within each class.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai dấu nghiêng về lớp 1 còn độ rung nghiêng về lớp 0. Trạm nên xem các ca bất đồng trước khi tự động phân loại. Đội cần kiểm xem độ rung trong từng lớp có gần dạng chuông không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "feeds([(2,0,1,0),(1,0,3,0),(0,2,7,1),(0,1,9,1)], (0,2,2)) · Separate the count columns from the continuous column before fitting.",
+              "vi": "feeds([(2,0,1,0),(1,0,3,0),(0,2,7,1),(0,1,9,1)], (0,2,2)) · Bạn tách cột đếm khỏi cột liên tục trước khi học."
+            },
+            "goi": "feeds([(2,0,1,0),(1,0,3,0),(0,2,7,1),(0,1,9,1)], (0,2,2))",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.941, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "feeds([(2,0,1,0),(1,0,3,0),(0,2,7,1),(0,1,9,1)], (1,0,8)) · Separate the count columns from the continuous column before fitting.",
+              "vi": "feeds([(2,0,1,0),(1,0,3,0),(0,2,7,1),(0,1,9,1)], (1,0,8)) · Bạn tách cột đếm khỏi cột liên tục trước khi học."
+            },
+            "goi": "feeds([(2,0,1,0),(1,0,3,0),(0,2,7,1),(0,1,9,1)], (1,0,8))",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.2, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "feeds([(2,0,1,0),(1,0,3,0),(0,2,7,1),(0,1,9,1)], (1,1,8)) · Separate the count columns from the continuous column before fitting.",
+              "vi": "feeds([(2,0,1,0),(1,0,3,0),(0,2,7,1),(0,1,9,1)], (1,1,8)) · Bạn tách cột đếm khỏi cột liên tục trước khi học."
+            },
+            "goi": "feeds([(2,0,1,0),(1,0,3,0),(0,2,7,1),(0,1,9,1)], (1,1,8))",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "feeds([], ()) · Separate the count columns from the continuous column before fitting.",
+              "vi": "feeds([], ()) · Bạn tách cột đếm khỏi cột liên tục trước khi học."
+            },
+            "goi": "feeds([], ())",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep the repeated counts.|||Bạn giữ số lần xuất hiện."
+        },
+        {
+          "loi": "Use the continuous reading for GaussianNB.|||Bạn dùng số đo liên tục cho GaussianNB."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

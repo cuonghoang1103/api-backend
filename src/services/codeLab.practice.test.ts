@@ -25,6 +25,35 @@ import {
 } from './codeLab.practice.js';
 
 describe('practiceTrackSlugFor / isPracticeCourse', () => {
+  it('nối Machine Learning Fundamentals với đúng các bài Chương 5–7', () => {
+    const courseSlug = 'machine-learning';
+    const trackSlug = 'machine-learning-practice';
+    assert.equal(isPracticeCourse(courseSlug), true);
+    assert.equal(practiceTrackSlugFor(courseSlug), trackSlug);
+    const track = JSON.parse(readFileSync('content/codelab/machine-learning-practice/_track.json', 'utf8'));
+    const moduleSlugs = track.modules.map((m: { slug: string }) => m.slug);
+    assert.deepEqual(moduleSlugs, [
+      'ml-5-1-train-test-split',
+      'ml-5-2-fit-predict',
+      'ml-5-3-pipeline',
+      'ml-5-4-data-leakage',
+      'ml-5-5-luu-nap-an-toan',
+      'ml-6-1-linear-regression',
+      'ml-6-2-metric-hoi-quy',
+      'ml-6-3-regularization',
+      'ml-6-4-polynomial',
+      'ml-7-1-logistic-regression',
+      'ml-7-2-metric-phan-loai',
+      'ml-7-3-mat-can-bang',
+      'ml-7-4-knn-svm',
+      'ml-7-5-naive-bayes',
+      'ml-7-6-svm-kernel',
+    ]);
+    assert.deepEqual(PRACTICE_CATALOG.filter(m => m.courseSlug === courseSlug), [
+      { loai: 'course', ten: 'Machine Learning Fundamentals', courseSlug, trackSlug, moduleSlugs },
+    ]);
+  });
+
   it('nối khoá Thống kê và Khoa học dữ liệu với bộ luyện riêng', () => {
     const courseSlug = 'statistics-data-science';
     assert.equal(isPracticeCourse(courseSlug), true);

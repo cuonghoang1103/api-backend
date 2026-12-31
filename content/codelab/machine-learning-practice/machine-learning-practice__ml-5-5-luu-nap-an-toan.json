@@ -1,0 +1,468 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-5-5-luu-nap-an-toan",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-5-5-luu-nap-an-toan"
+  },
+  "exercises": [
+    {
+      "title": "A missing step",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A bakery quotes baking time using a trained scale and a final linear model. The new service sends the raw weight in grams directly to the last step.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>z</code>, <code>minutes(z)</code>, <code>minutes(weight)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Lò bánh ước lượng thời gian nướng qua bộ chuẩn hoá và mô hình tuyến tính cuối chuỗi. Dịch vụ mới đưa thẳng khối lượng tính bằng gam vào bước cuối.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>z</code>, <code>minutes(z)</code>, <code>minutes(weight)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Check the units expected by the last step.|||Bạn xem bước cuối chờ đơn vị nào.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "weight = 240\nz = (weight-200)/40\ndef minutes(x):\n    return 12 + 2*x\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "weight = 240\nz = (weight-200)/40\ndef minutes(x):\n    return 12 + 2*x\n\ndef predict():\n    return (1.0, 14.0, 492)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Skipping the scale turns 14 minutes into 492. The bakery should block this release. It needs raw-input checks and actual baking times for new recipes.</p>",
+      "solutionExplanationHtmlVi": "<p>Bỏ qua bước chuẩn hoá khiến 14 phút thành 492 phút. Lò nên dừng phát hành bản này. Thợ cần thử từ đầu vào gốc và đo thời gian nướng thật của công thức mới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · z · Check the units expected by the last step.",
+              "vi": "predict()[0] · z · Bạn xem bước cuối chờ đơn vị nào."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · minutes(z) · Check the units expected by the last step.",
+              "vi": "predict()[1] · minutes(z) · Bạn xem bước cuối chờ đơn vị nào."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "14.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · minutes(weight) · Check the units expected by the last step.",
+              "vi": "predict()[2] · minutes(weight) · Bạn xem bước cuối chờ đơn vị nào."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "492"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the units expected by the last step.",
+              "vi": "predict() · Bạn xem bước cuối chờ đơn vị nào."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 14.0, 492)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Use both scale parameters.|||Bạn dùng cả hai mốc chuẩn hoá."
+        },
+        {
+          "loi": "Trace the raw input separately.|||Bạn lần riêng đường đi của số gốc."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A round trip in memory",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A rope maker estimates length in metres from spool mass in grams. You may load only the buffer you just wrote yourself. Loading an unfamiliar joblib or pickle file can run code.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>restore(train, probe)</code> in <code>main.py</code>. Train lists (grams, metres) with at least two distinct masses when nonempty. Probe lists masses. Fit a StandardScaler and LinearRegression pipeline with intercept on one-column training inputs. Save the whole pipeline with joblib.dump to io.BytesIO, seek to 0 and reload with joblib.load. Return (list of float predictions in metres after loading, bool indicating all predictions match the original within 0.00001 m before rounding). Either list empty gives None.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round floats at the end with round(x, 3). Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import restore; print(restore([(2,5),(6,13)], [4,8]))\"</code>. Expect <code>([9.0, 17.0], True)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng dây ước lượng chiều dài theo mét từ khối lượng cuộn theo gam. Bạn chỉ được nạp lại vùng nhớ vừa tự ghi vì tệp joblib hay pickle lạ có thể chạy mã khi nạp.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>restore(train, probe)</code> trong <code>main.py</code>. train gồm các cặp gam và mét, có ít nhất 2 mức khối lượng nếu có dữ liệu. probe liệt kê khối lượng. Bạn học pipeline StandardScaler và LinearRegression có hệ số chặn trên bảng 1 cột. Dùng joblib.dump ghi cả chuỗi vào io.BytesIO, gọi seek(0) rồi nạp bằng joblib.load. Trả tuple danh sách dự báo float theo mét sau nạp và cờ bool báo mọi dự báo khớp bản gốc trong sai số 0,00001 m trước khi làm tròn. Một bên rỗng trả None.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn làm tròn các số thực ở cuối bằng round(x, 3) rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import restore; print(restore([(2,5),(6,13)], [4,8]))\"</code>. Kết quả cần thấy là <code>([9.0, 17.0], True)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "restore([(2,5),(6,13)], [4,8])",
+          "output": "([9.0, 17.0], True)",
+          "explanation": null
+        },
+        {
+          "input": "restore([(10,8),(14,6)], [12])",
+          "output": "([7.0], True)",
+          "explanation": null
+        },
+        {
+          "input": "restore([], [1])",
+          "output": "None",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compare predictions on raw inputs before rounding.|||Bạn so dự báo trên đầu vào gốc trước khi làm tròn.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def restore(train, probe):\n    from io import BytesIO\n    import joblib\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.linear_model import LinearRegression\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def restore(train, probe):\n    from io import BytesIO\n    import joblib\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.linear_model import LinearRegression\n    if not train or not probe:\n        return None\n    pipe = make_pipeline(StandardScaler(), LinearRegression())\n    pipe.fit([[x] for x,y in train], [y for x,y in train])\n    rows = [[v] for v in probe]\n    before = pipe.predict(rows)\n    buf = BytesIO()\n    joblib.dump(pipe, buf)\n    buf.seek(0)\n    after = joblib.load(buf).predict(rows)\n    return after.round(3).tolist(), all(abs(a-b)<=0.00001 for a,b in zip(before,after))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Both probes should survive the round trip. That check alone cannot approve the model. The workshop also needs verified provenance and errors on new spools.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai cuộn mẫu cần cho cùng kết quả sau khi nạp. Chỉ phép thử ấy chưa đủ để duyệt mô hình. Xưởng còn cần xác minh nguồn và đo sai số trên cuộn mới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "restore([(2,5),(6,13)], [4,8]) · Compare predictions on raw inputs before rounding.",
+              "vi": "restore([(2,5),(6,13)], [4,8]) · Bạn so dự báo trên đầu vào gốc trước khi làm tròn."
+            },
+            "goi": "restore([(2,5),(6,13)], [4,8])",
+            "saiSo": 1e-8,
+            "mongDoi": "([9.0, 17.0], True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "restore([(10,8),(14,6)], [12]) · Compare predictions on raw inputs before rounding.",
+              "vi": "restore([(10,8),(14,6)], [12]) · Bạn so dự báo trên đầu vào gốc trước khi làm tròn."
+            },
+            "goi": "restore([(10,8),(14,6)], [12])",
+            "saiSo": 1e-8,
+            "mongDoi": "([7.0], True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "restore([], [1]) · Compare predictions on raw inputs before rounding.",
+              "vi": "restore([], [1]) · Bạn so dự báo trên đầu vào gốc trước khi làm tròn."
+            },
+            "goi": "restore([], [1])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "restore([(1,2),(2,3)], []) · Compare predictions on raw inputs before rounding.",
+              "vi": "restore([(1,2),(2,3)], []) · Bạn so dự báo trên đầu vào gốc trước khi làm tròn."
+            },
+            "goi": "restore([(1,2),(2,3)], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Save the full chain.|||Bạn lưu cả chuỗi."
+        },
+        {
+          "loi": "Keep the input in grams.|||Bạn giữ đầu vào theo gam."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "An attachment from a stranger",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A theatre receives a ticket forecast. A matching version note can come from the same stranger as the file, so the reviewer checks approval separately. The team considers skops for reviewing types and ONNX for prediction outside Python.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>decide(entries)</code> in <code>main.py</code>. Each entry is (source verified, approved file confirmed, environment matches, ordered columns match, format), with four bools and a string. Return a list of decisions in order. Use \"stop\" if any check fails. Otherwise use \"review\" for skops, \"convert\" for onnx (verify conversion and outputs), \"probe\" for joblib or pickle (test known inputs in isolation), and \"stop\" for other formats. Empty gives []. Do not load any files.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import decide; print(decide([(False,True,True,True,'joblib'),(True,True,True,True,'skops')]))\"</code>. Expect <code>['stop', 'review']</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà hát nhận mô hình dự báo vé. Người gửi lạ có thể tự viết cả bảng phiên bản nên người duyệt kiểm nguồn riêng. Đội cân nhắc skops để xem các kiểu dữ liệu và ONNX để chạy dự báo ngoài Python.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>decide(entries)</code> trong <code>main.py</code>. Mỗi dòng gồm 4 cờ bool đã xác minh nguồn, đúng tệp đã duyệt, môi trường khớp, thứ tự cột khớp và chuỗi định dạng. Trả danh sách quyết định theo thứ tự. Dùng \"stop\" nếu có cờ sai. Khi đủ điều kiện, dùng \"review\" cho skops để duyệt kiểu, \"convert\" cho onnx để kiểm chuyển đổi và đầu ra, \"probe\" cho joblib hoặc pickle để thử mẫu trong môi trường cách ly, \"stop\" cho định dạng khác. Rỗng trả []. Bạn chỉ xét thông tin, không nạp tệp.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import decide; print(decide([(False,True,True,True,'joblib'),(True,True,True,True,'skops')]))\"</code>. Kết quả cần thấy là <code>['stop', 'review']</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "decide([(False,True,True,True,'joblib'),(True,True,True,True,'skops')])",
+          "output": "['stop', 'review']",
+          "explanation": null
+        },
+        {
+          "input": "decide([(True,False,True,True,'pickle'),(True,True,False,True,'onnx')])",
+          "output": "['stop', 'stop']",
+          "explanation": null
+        },
+        {
+          "input": "decide([(True,True,True,True,'onnx'),(True,True,True,True,'joblib'),(True,True,True,True,'other')])",
+          "output": "['convert', 'probe', 'stop']",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "A matching note cannot replace approval.|||Bảng phiên bản khớp vẫn cần xác nhận phê duyệt.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def decide(entries):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def decide(entries):\n    actions = {'skops':'review','onnx':'convert','pickle':'probe','joblib':'probe'}\n    return [actions.get(fmt,'stop') if all((source,approved,env,cols)) else 'stop'\n            for source,approved,env,cols,fmt in entries]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first file stops at the source check. The theatre needs an approved copy and a controlled test before use. Keep the training code, data snapshot and versions for rebuilding.</p>",
+      "solutionExplanationHtmlVi": "<p>Tệp đầu bị dừng ở bước xác minh nguồn. Nhà hát cần bản đã duyệt và lần thử có kiểm soát trước khi dùng. Đội nên giữ mã học, bản chụp dữ liệu và các phiên bản để dựng lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "decide([(False,True,True,True,'joblib'),(True,True,True,True,'skops')]) · A matching note cannot replace approval.",
+              "vi": "decide([(False,True,True,True,'joblib'),(True,True,True,True,'skops')]) · Bảng phiên bản khớp vẫn cần xác nhận phê duyệt."
+            },
+            "goi": "decide([(False,True,True,True,'joblib'),(True,True,True,True,'skops')])",
+            "saiSo": 1e-8,
+            "mongDoi": "['stop', 'review']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "decide([(True,False,True,True,'pickle'),(True,True,False,True,'onnx')]) · A matching note cannot replace approval.",
+              "vi": "decide([(True,False,True,True,'pickle'),(True,True,False,True,'onnx')]) · Bảng phiên bản khớp vẫn cần xác nhận phê duyệt."
+            },
+            "goi": "decide([(True,False,True,True,'pickle'),(True,True,False,True,'onnx')])",
+            "saiSo": 1e-8,
+            "mongDoi": "['stop', 'stop']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "decide([(True,True,True,True,'onnx'),(True,True,True,True,'joblib'),(True,True,True,True,'other')]) · A matching note cannot replace approval.",
+              "vi": "decide([(True,True,True,True,'onnx'),(True,True,True,True,'joblib'),(True,True,True,True,'other')]) · Bảng phiên bản khớp vẫn cần xác nhận phê duyệt."
+            },
+            "goi": "decide([(True,True,True,True,'onnx'),(True,True,True,True,'joblib'),(True,True,True,True,'other')])",
+            "saiSo": 1e-8,
+            "mongDoi": "['convert', 'probe', 'stop']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "decide([]) · A matching note cannot replace approval.",
+              "vi": "decide([]) · Bảng phiên bản khớp vẫn cần xác nhận phê duyệt."
+            },
+            "goi": "decide([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Verify the sender separately.|||Bạn xác minh người gửi riêng."
+        },
+        {
+          "loi": "Check the environment too.|||Bạn kiểm cả môi trường."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A handover for the cold room",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A cold room predicts electricity use in kWh from the outside temperature. The receiver needs a report on later days and a check on the exact pipeline sent to the meter service.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>handover(days, n)</code> in <code>main.py</code>. Days lists (day number, °C, kWh) with unique integer days. Sort by day and reserve the last n days for testing. Return None if n is outside 1 to len(days)−2 or the training temperatures are constant. Fit StandardScaler then LinearRegression with intercept as one pipeline on the earlier days. Save it with joblib to a new BytesIO and load only that buffer after seek(0). Return (last training day as int, training mean temperature, test MAE, baseline test MAE, same) with three floats and a bool. MAE is mean absolute error in kWh. The baseline predicts the training mean kWh. Same checks every original and loaded test prediction within 0.00001 kWh before rounding.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round floats at the end with round(x, 3). Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import handover; print(handover([(4,8,14),(2,4,9),(1,2,5),(3,6,14)], 2))\"</code>. Expect <code>(2, 3.0, 2.0, 7.0, True)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kho lạnh dự báo điện năng theo kWh từ nhiệt độ ngoài trời. Người nhận cần báo cáo trên những ngày sau và phép thử đúng chuỗi xử lý gửi cho dịch vụ đồng hồ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>handover(days, n)</code> trong <code>main.py</code>. days gồm các bộ ngày nguyên duy nhất, nhiệt độ °C và điện năng kWh. Xếp theo ngày rồi giữ n ngày cuối để kiểm. Trả None nếu n ngoài khoảng 1 đến len(days)−2 hoặc nhiệt độ tập học không đổi. Bạn học pipeline StandardScaler rồi LinearRegression có hệ số chặn trên những ngày trước. Ghi cả chuỗi bằng joblib vào BytesIO mới rồi seek(0) và chỉ nạp lại vùng nhớ ấy. Trả tuple ngày học cuối kiểu int, nhiệt độ trung bình tập học, MAE kiểm tra, MAE của mốc so sánh kiểu float và cờ same kiểu bool. MAE là trung bình lỗi tuyệt đối theo kWh, mốc dự đoán bằng trung bình kWh tập học. same kiểm mọi dự báo gốc và sau nạp khớp trong sai số 0,00001 kWh trước khi làm tròn.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn làm tròn các số thực ở cuối bằng round(x, 3) rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import handover; print(handover([(4,8,14),(2,4,9),(1,2,5),(3,6,14)], 2))\"</code>. Kết quả cần thấy là <code>(2, 3.0, 2.0, 7.0, True)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "handover([(4,8,14),(2,4,9),(1,2,5),(3,6,14)], 2)",
+          "output": "(2, 3.0, 2.0, 7.0, True)",
+          "explanation": null
+        },
+        {
+          "input": "handover([(1,2,8),(2,6,4),(3,4,7)], 1)",
+          "output": "(2, 4.0, 1.0, 1.0, True)",
+          "explanation": null
+        },
+        {
+          "input": "handover([(1,1,4),(2,1,5),(3,4,6)], 1)",
+          "output": "None",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Reserve the later days before learning either reference.|||Bạn giữ ngày sau riêng trước khi tính cả hai mốc.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def handover(days, n):\n    from io import BytesIO\n    import joblib\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.linear_model import LinearRegression\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def handover(days, n):\n    from io import BytesIO\n    import joblib\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.linear_model import LinearRegression\n    if not 1 <= n <= len(days)-2:\n        return None\n    rows = sorted(days)\n    train, test = rows[:-n], rows[-n:]\n    x = [[r[1]] for r in train]\n    y = [r[2] for r in train]\n    if len({v[0] for v in x})<2:\n        return None\n    pipe = make_pipeline(StandardScaler(), LinearRegression()).fit(x,y)\n    new = [[r[1]] for r in test]\n    before = pipe.predict(new)\n    buf = BytesIO()\n    joblib.dump(pipe,buf)\n    buf.seek(0)\n    after = joblib.load(buf).predict(new)\n    def mae(pred):\n        return round(sum(abs(float(p)-r[2]) for p,r in zip(pred,test))/n,3)\n    base = sum(y)/len(y)\n    return train[-1][0], round(float(pipe[0].mean_[0]),3), mae(after), mae([base]*n), all(abs(a-b)<=1e-5 for a,b in zip(before,after))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>On the two later days the pipeline misses by 1 and 3 kWh, versus 7 kWh on average for the baseline. The cold room needs a longer trial before use. Check another season and record the approved version with the probes.</p>",
+      "solutionExplanationHtmlVi": "<p>Trong 2 ngày sau, chuỗi dự báo lệch 1 và 3 kWh, còn mốc đơn giản lệch trung bình 7 kWh. Kho cần thử lâu hơn trước khi dùng. Đội nên kiểm thêm mùa khác và lưu phiên bản đã duyệt cùng các mẫu thử.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "handover([(4,8,14),(2,4,9),(1,2,5),(3,6,14)], 2) · Reserve the later days before learning either reference.",
+              "vi": "handover([(4,8,14),(2,4,9),(1,2,5),(3,6,14)], 2) · Bạn giữ ngày sau riêng trước khi tính cả hai mốc."
+            },
+            "goi": "handover([(4,8,14),(2,4,9),(1,2,5),(3,6,14)], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 3.0, 2.0, 7.0, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "handover([(1,2,8),(2,6,4),(3,4,7)], 1) · Reserve the later days before learning either reference.",
+              "vi": "handover([(1,2,8),(2,6,4),(3,4,7)], 1) · Bạn giữ ngày sau riêng trước khi tính cả hai mốc."
+            },
+            "goi": "handover([(1,2,8),(2,6,4),(3,4,7)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 4.0, 1.0, 1.0, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "handover([(1,1,4),(2,1,5),(3,4,6)], 1) · Reserve the later days before learning either reference.",
+              "vi": "handover([(1,1,4),(2,1,5),(3,4,6)], 1) · Bạn giữ ngày sau riêng trước khi tính cả hai mốc."
+            },
+            "goi": "handover([(1,1,4),(2,1,5),(3,4,6)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "handover([], 0) · Reserve the later days before learning either reference.",
+              "vi": "handover([], 0) · Bạn giữ ngày sau riêng trước khi tính cả hai mốc."
+            },
+            "goi": "handover([], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Sort before cutting the data.|||Bạn xếp ngày trước khi chia."
+        },
+        {
+          "loi": "Keep the full chain.|||Bạn lưu cả chuỗi."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

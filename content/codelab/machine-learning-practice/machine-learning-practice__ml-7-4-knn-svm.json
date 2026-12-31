@@ -1,0 +1,350 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-7-4-knn-svm",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-7-4-knn-svm"
+  },
+  "exercises": [
+    {
+      "title": "The nearest sound",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A music teacher labels recordings by instrument. Each pair of readings gives two sound features, with the new recording at the origin. Use squared Euclidean distance and vote by majority.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>near[0][2]</code>, <code>near[1][2]</code>, <code>sum(r[2]==\"drum\" for r in near)/3</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giáo viên nhạc gán nhãn nhạc cụ cho bản thu. Mỗi bản có 2 số đo âm thanh, bản mới nằm ở gốc toạ độ. Bạn dùng bình phương khoảng cách Euclid và lấy phiếu đa số.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>near[0][2]</code>, <code>near[1][2]</code>, <code>sum(r[2]==\"drum\" for r in near)/3</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "The nearest label can differ from the majority.|||Nhãn gần nhất có thể khác nhãn đa số.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "rows = [(1,0,'flute'),(2,2,'drum'),(0,3,'drum')]\nnear = sorted(rows,key=lambda r:r[0]**2+r[1]**2)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "rows = [(1,0,'flute'),(2,2,'drum'),(0,3,'drum')]\nnear = sorted(rows,key=lambda r:r[0]**2+r[1]**2)\n\ndef predict():\n    return ('flute', 'drum', 0.6666666666666666)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One neighbour votes for flute while three neighbours favour drum. The teacher needs held-out recordings before choosing k. Check whether the two features use comparable scales.</p>",
+      "solutionExplanationHtmlVi": "<p>Hỏi 1 hàng xóm thì chọn sáo, hỏi 3 thì đa số chọn trống. Giáo viên cần bản thu riêng để chọn k. Đội nên kiểm xem thang đo của hai đặc trưng có tương đương không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · near[0][2] · The nearest label can differ from the majority.",
+              "vi": "predict()[0] · near[0][2] · Nhãn gần nhất có thể khác nhãn đa số."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "'flute'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · near[1][2] · The nearest label can differ from the majority.",
+              "vi": "predict()[1] · near[1][2] · Nhãn gần nhất có thể khác nhãn đa số."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "'drum'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(r[2]==\"drum\" for r in near)/3 · The nearest label can differ from the majority.",
+              "vi": "predict()[2] · sum(r[2]==\"drum\" for r in near)/3 · Nhãn gần nhất có thể khác nhãn đa số."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.6666666666666666"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · The nearest label can differ from the majority.",
+              "vi": "predict() · Nhãn gần nhất có thể khác nhãn đa số."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "('flute', 'drum', 0.6666666666666666)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Check the closest point first.|||Bạn xem điểm gần nhất trước."
+        },
+        {
+          "loi": "Count all three votes.|||Bạn đếm cả 3 phiếu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Which soil sample is closest?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A nursery compares a new plot with labelled soil samples. Moisture is measured in percentage points and depth in cm, so the team supplies a scale for each coordinate.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>nearest(rows, query, scale, k)</code> in <code>main.py</code>. Rows lists (moisture, depth, label 0 or 1). Query is a pair of readings and scale is a pair of positive divisors in the same units. Rank by squared distance ((x−u)/a)²+((y−v)/b)² for query (u,v) and scale (a,b), breaking ties by input order. Return (list of the first k zero-based indices, fraction of label 1 as float). Return None for k outside 1 to len(rows), including empty rows.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import nearest; print(nearest([(3,0,1),(0,10,0),(1,5,1)], (0,0), (1,10), 2))\"</code>. Expect <code>([1, 2], 0.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Vườn ươm so ô đất mới với mẫu đã gắn nhãn. Độ ẩm tính theo điểm phần trăm, độ sâu theo cm nên đội cung cấp thang riêng cho từng trục.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>nearest(rows, query, scale, k)</code> trong <code>main.py</code>. rows gồm bộ ba độ ẩm, độ sâu và nhãn 0 hoặc 1. query là cặp số đo, scale gồm 2 số chia dương cùng đơn vị. Xếp theo bình phương khoảng cách ((x−u)/a)²+((y−v)/b)² với query là (u,v) và scale là (a,b), hoà thì giữ thứ tự đầu vào. Trả tuple danh sách k chỉ số đầu tính từ 0 và tỷ lệ nhãn 1 kiểu float. k ngoài khoảng 1 đến len(rows) thì trả None, kể cả khi rỗng.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import nearest; print(nearest([(3,0,1),(0,10,0),(1,5,1)], (0,0), (1,10), 2))\"</code>. Kết quả cần thấy là <code>([1, 2], 0.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "nearest([(3,0,1),(0,10,0),(1,5,1)], (0,0), (1,10), 2)",
+          "output": "([1, 2], 0.5)",
+          "explanation": null
+        },
+        {
+          "input": "nearest([(0,2,1),(2,0,0)], (0,0), (1,1), 1)",
+          "output": "([0], 1.0)",
+          "explanation": null
+        },
+        {
+          "input": "nearest([(1,2,0),(3,5,1)], (4,5), (1,2), 1)",
+          "output": "([1], 1.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Preserve the original positions when sorting.|||Bạn giữ chỉ số ban đầu khi xếp mẫu.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def nearest(rows, query, scale, k):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def nearest(rows, query, scale, k):\n    if not 1<=k<=len(rows):\n        return None\n    u,v = query\n    a,b = scale\n    def distance(i):\n        x,y,_ = rows[i]\n        return ((x-u)/a)**2+((y-v)/b)**2\n    ids = sorted(range(len(rows)),key=distance)[:k]\n    return ids,sum(rows[i][2] for i in ids)/k\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The scaled distances put samples 1 and 2 first, with a split vote. The nursery should seek more samples before choosing a treatment. Check the scale and k on separate plots.</p>",
+      "solutionExplanationHtmlVi": "<p>Sau khi đổi thang, mẫu 1 và 2 đứng đầu và bỏ phiếu trái nhau. Vườn cần thêm mẫu trước khi chọn cách xử lý. Đội nên kiểm thang đo và k trên các ô đất riêng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nearest([(3,0,1),(0,10,0),(1,5,1)], (0,0), (1,10), 2) · Preserve the original positions when sorting.",
+              "vi": "nearest([(3,0,1),(0,10,0),(1,5,1)], (0,0), (1,10), 2) · Bạn giữ chỉ số ban đầu khi xếp mẫu."
+            },
+            "goi": "nearest([(3,0,1),(0,10,0),(1,5,1)], (0,0), (1,10), 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "([1, 2], 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nearest([(0,2,1),(2,0,0)], (0,0), (1,1), 1) · Preserve the original positions when sorting.",
+              "vi": "nearest([(0,2,1),(2,0,0)], (0,0), (1,1), 1) · Bạn giữ chỉ số ban đầu khi xếp mẫu."
+            },
+            "goi": "nearest([(0,2,1),(2,0,0)], (0,0), (1,1), 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0], 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nearest([(1,2,0),(3,5,1)], (4,5), (1,2), 1) · Preserve the original positions when sorting.",
+              "vi": "nearest([(1,2,0),(3,5,1)], (4,5), (1,2), 1) · Bạn giữ chỉ số ban đầu khi xếp mẫu."
+            },
+            "goi": "nearest([(1,2,0),(3,5,1)], (4,5), (1,2), 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([1], 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nearest([], (0,0), (1,1), 1) · Preserve the original positions when sorting.",
+              "vi": "nearest([], (0,0), (1,1), 1) · Bạn giữ chỉ số ban đầu khi xếp mẫu."
+            },
+            "goi": "nearest([], (0,0), (1,1), 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Scale both axes.|||Bạn đổi thang cả hai trục."
+        },
+        {
+          "loi": "Measure from the query.|||Bạn đo từ điểm cần hỏi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A line or a local vote?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A recycling line sorts parts by two sensor readings. A supervisor wants to compare a linear SVM with local voting on the same validation parts.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>compare(train, valid)</code> in <code>main.py</code>. Train and valid list (two readings x,y, binary label). Nonempty train has both labels and at least three rows. Fit separate StandardScaler pipelines with KNeighborsClassifier(n_neighbors=3) and SVC(kernel=\"linear\", C=1). Return (correct neighbour votes, correct SVM predictions, number of positive SVM scores) as int counts on valid. Use decision_function for signed scores. Empty train gives None, empty valid gives (0,0,0).</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import compare; print(compare([(-3,0,0),(-2,0,0),(-1,0,0),(3,0,1)], [(3,0,1),(-2,0,0)]))\"</code>. Expect <code>(1, 2, 1)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dây chuyền tái chế phân loại linh kiện bằng 2 số đo. Quản lý muốn so SVM tuyến tính với cách bỏ phiếu quanh từng điểm trên cùng các linh kiện xác nhận.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>compare(train, valid)</code> trong <code>main.py</code>. train và valid gồm bộ ba số đo x, y và nhãn 0 hoặc 1. Nếu có dữ liệu thì train đủ hai nhãn và ít nhất 3 dòng. Bạn học riêng hai pipeline StandardScaler với KNeighborsClassifier(n_neighbors=3) và SVC(kernel=\"linear\", C=1). Trả tuple số lượt k-NN đúng, số lượt SVM đúng và số điểm SVM dương kiểu int trên valid. Dùng decision_function lấy điểm có dấu. train rỗng trả None, valid rỗng trả (0,0,0).</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import compare; print(compare([(-3,0,0),(-2,0,0),(-1,0,0),(3,0,1)], [(3,0,1),(-2,0,0)]))\"</code>. Kết quả cần thấy là <code>(1, 2, 1)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "compare([(-3,0,0),(-2,0,0),(-1,0,0),(3,0,1)], [(3,0,1),(-2,0,0)])",
+          "output": "(1, 2, 1)",
+          "explanation": null
+        },
+        {
+          "input": "compare([(-3,0,0),(-2,0,0),(2,0,1),(3,0,1)], [(1,0,1),(2,0,0)])",
+          "output": "(1, 1, 2)",
+          "explanation": null
+        },
+        {
+          "input": "compare([(-2,0,0),(-1,0,0),(2,0,1)], [])",
+          "output": "(0, 0, 0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "A signed score tells which side of the boundary a part lies on.|||Điểm có dấu cho biết linh kiện ở phía nào của đường biên.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def compare(train, valid):\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.neighbors import KNeighborsClassifier\n    from sklearn.svm import SVC\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def compare(train, valid):\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.neighbors import KNeighborsClassifier\n    from sklearn.svm import SVC\n    if not train:\n        return None\n    if not valid:\n        return 0,0,0\n    def fit(est):\n        return make_pipeline(StandardScaler(),est).fit([r[:2] for r in train],[r[2] for r in train])\n    knn = fit(KNeighborsClassifier(n_neighbors=3))\n    svm = fit(SVC(kernel='linear',C=1))\n    x = [r[:2] for r in valid]\n    def hits(m):\n        return sum(int(p==r[2]) for p,r in zip(m.predict(x),valid))\n    return hits(knn), hits(svm), int(sum(svm.decision_function(x)>0))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three neighbours outvote the isolated positive part. The linear model wins this tiny trial, but the line needs more validation cases before deployment. Check unusual parts and sensor drift.</p>",
+      "solutionExplanationHtmlVi": "<p>Ba hàng xóm khiến linh kiện dương đứng riêng bị xếp về lớp âm. SVM tuyến tính thắng lần thử nhỏ này nhưng xưởng cần thêm mẫu xác nhận trước khi dùng. Đội nên kiểm cả linh kiện lạ và độ trôi cảm biến.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare([(-3,0,0),(-2,0,0),(-1,0,0),(3,0,1)], [(3,0,1),(-2,0,0)]) · A signed score tells which side of the boundary a part lies on.",
+              "vi": "compare([(-3,0,0),(-2,0,0),(-1,0,0),(3,0,1)], [(3,0,1),(-2,0,0)]) · Điểm có dấu cho biết linh kiện ở phía nào của đường biên."
+            },
+            "goi": "compare([(-3,0,0),(-2,0,0),(-1,0,0),(3,0,1)], [(3,0,1),(-2,0,0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 2, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare([(-3,0,0),(-2,0,0),(2,0,1),(3,0,1)], [(1,0,1),(2,0,0)]) · A signed score tells which side of the boundary a part lies on.",
+              "vi": "compare([(-3,0,0),(-2,0,0),(2,0,1),(3,0,1)], [(1,0,1),(2,0,0)]) · Điểm có dấu cho biết linh kiện ở phía nào của đường biên."
+            },
+            "goi": "compare([(-3,0,0),(-2,0,0),(2,0,1),(3,0,1)], [(1,0,1),(2,0,0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 1, 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare([(-2,0,0),(-1,0,0),(2,0,1)], []) · A signed score tells which side of the boundary a part lies on.",
+              "vi": "compare([(-2,0,0),(-1,0,0),(2,0,1)], []) · Điểm có dấu cho biết linh kiện ở phía nào của đường biên."
+            },
+            "goi": "compare([(-2,0,0),(-1,0,0),(2,0,1)], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare([], []) · A signed score tells which side of the boundary a part lies on.",
+              "vi": "compare([], []) · Điểm có dấu cho biết linh kiện ở phía nào của đường biên."
+            },
+            "goi": "compare([], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Use all three neighbours.|||Bạn dùng đủ 3 hàng xóm."
+        },
+        {
+          "loi": "Check the positive side of the line.|||Bạn xét phía dương của đường biên."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

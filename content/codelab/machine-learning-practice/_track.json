@@ -1,0 +1,103 @@
+{
+  "groupSlug": "cuongthai",
+  "slug": "machine-learning-practice",
+  "name": "Machine Learning Fundamentals",
+  "language": "python",
+  "color": "#087E83",
+  "docsUrl": "https://scikit-learn.org/stable/user_guide.html",
+  "status": "PUBLISHED",
+  "level": "BEGINNER",
+  "description": "Luyện Chương 5 đến 7 của khoá Machine Learning Fundamentals. Bạn chia dữ liệu, huấn luyện mô hình và kiểm tra điểm số trên những ca mới bằng Python và scikit-learn.",
+  "modules": [
+    {
+      "slug": "ml-5-1-train-test-split",
+      "name": "5.1 Train/test split and why it matters",
+      "level": "BEGINNER",
+      "description": "Điểm tuyệt đối ở trạm sạc · Giữ nhãn cùng kiện hàng · Khách mới tuần tới"
+    },
+    {
+      "slug": "ml-5-2-fit-predict",
+      "name": "5.2 The fit/predict/transform API",
+      "level": "BEGINNER",
+      "description": "Số đo ở bến phà · Mẻ in tiếp theo · Báo giá đổi theo khách đi cùng"
+    },
+    {
+      "slug": "ml-5-3-pipeline",
+      "name": "5.3 Pipelines: chaining preprocessing and model",
+      "level": "BEGINNER",
+      "description": "Lớp men mới · Hai nhánh ở xưởng xay · Cột biến mất sau một đợt nhập"
+    },
+    {
+      "slug": "ml-5-4-data-leakage",
+      "name": "5.4 Data leakage: the mistake that inflates every metric",
+      "level": "BEGINNER",
+      "description": "Ô trống trên phiếu sửa máy · Mốc đo bị dịch · Cột biết trước ngày mai"
+    },
+    {
+      "slug": "ml-5-5-luu-nap-an-toan",
+      "name": "5.5 Saving and loading models safely: joblib, why pickle can run code, skops and ONNX",
+      "level": "BEGINNER",
+      "description": "Bước bị bỏ quên · Lưu rồi nạp lại trong bộ nhớ · Tệp đính kèm từ người lạ · Bàn giao dự báo cho kho lạnh"
+    },
+    {
+      "slug": "ml-6-1-linear-regression",
+      "name": "6.1 Linear regression",
+      "level": "INTERMEDIATE",
+      "description": "Pin dự phòng · Một bước giảm sai số · Dự báo lệch trên đường dốc"
+    },
+    {
+      "slug": "ml-6-2-metric-hoi-quy",
+      "name": "6.2 Regression metrics: MAE, MSE, RMSE, R²",
+      "level": "INTERMEDIATE",
+      "description": "Chuyến tàu muộn · Kém hơn cách lấy trung bình · Gần đến mức nào thì đạt?"
+    },
+    {
+      "slug": "ml-6-3-regularization",
+      "name": "6.3 Ridge and Lasso: regularization for regression",
+      "level": "INTERMEDIATE",
+      "description": "Hai cân cho cùng một kiện · Hai cách tính khoản phạt · Đổi đơn vị đo"
+    },
+    {
+      "slug": "ml-6-4-polynomial",
+      "name": "6.4 Polynomial features for non-linear relationships",
+      "level": "INTERMEDIATE",
+      "description": "Đường dốc cong · Tác động khi hai yếu tố cùng đổi · Bậc thấp nhất đủ dùng · Những thùng cuối vụ"
+    },
+    {
+      "slug": "ml-7-1-logistic-regression",
+      "name": "7.1 Logistic regression",
+      "level": "INTERMEDIATE",
+      "description": "Xác suất rò nước · Kiểm tra chiếc máy nào trước? · Chuyển yêu cầu về đúng tổ"
+    },
+    {
+      "slug": "ml-7-2-metric-phan-loai",
+      "name": "7.2 Classification metrics: accuracy is not enough",
+      "level": "INTERMEDIATE",
+      "description": "Báo động im lặng · Bốn ô trên phiếu bảo trì · Hàng chờ kiểm gạch nứt"
+    },
+    {
+      "slug": "ml-7-3-mat-can-bang",
+      "name": "7.3 Handling imbalanced classes",
+      "level": "INTERMEDIATE",
+      "description": "Một chuyến huỷ hiếm gặp · Tăng trọng lượng cho lớp hiếm · Giới hạn số lượt kiểm"
+    },
+    {
+      "slug": "ml-7-4-knn-svm",
+      "name": "7.4 k-NN and a first look at SVM",
+      "level": "INTERMEDIATE",
+      "description": "Âm thanh gần nhất · Mẫu đất nào gần nhất? · Đường thẳng hay phiếu hàng xóm?"
+    },
+    {
+      "slug": "ml-7-5-naive-bayes",
+      "name": "7.5 Naive Bayes: counting probabilities for text and categorical data",
+      "level": "INTERMEDIATE",
+      "description": "Chữ trên thùng hàng · Từ lặp trong tin nhắn · Số đếm và số đo"
+    },
+    {
+      "slug": "ml-7-6-svm-kernel",
+      "name": "7.6 Support vector machines and the kernel trick",
+      "level": "INTERMEDIATE",
+      "description": "Cái giá của việc lấn lề · Tính điểm từ vector hỗ trợ · Hai góc đối diện · Đợt kiểm cuối ở xưởng bảo trì"
+    }
+  ]
+}

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Web — Khoá học kể sự cố vận hành riêng của trang (WEB-144)
+- **Triệu chứng:** nhiều bài công khai kể sự cố, ngày giờ và cấu hình máy chủ thật của trang làm ví dụ.
+- **Nguyên nhân:** bài soạn từ sổ lỗi nội bộ, không có bước đổi thành tình huống giả định trước khi đăng.
+- **Cách sửa:** viết lại thành tình huống giả định ở System Design, Background Jobs và Software Architecture (commit cùng mục này). Kafka đã xong trước đó, các khoá hạ tầng khác làm tiếp theo đợt.
+- **Ảnh hưởng:** người đọc biết nhiều hơn mức cần thiết về cách trang vận hành. Kiến thức trong bài không sai.
+- **Bài học:** ví dụ lấy từ sự cố thật phải bỏ ngày, tên máy, nhà cung cấp và số đo riêng trước khi vào bài.
+
 ### 31/12/2026 — Web — Khoá Kafka: bài 2.3, 4.3 và 4.4 thiếu điều kiện áp dụng từ Kafka 4.0–4.4 (WEB-107)
 - **Triệu chứng:** bài 2.3 ghi sai mức log và điều kiện lỗi khi số yêu cầu đang chờ vượt 5. Bài 4.3 mô tả giao thức giao dịch cũ. Bài 4.4 khẳng định chung rằng broker không theo dõi ACK từng tin và không có DLQ.
 - **Nguyên nhân:** bài lấy hành vi của một phiên bản giao thức hoặc một loại nhóm đọc làm quy tắc cho mọi trường hợp. Một số bảng và câu hỏi cũng bỏ qua điều kiện bầu leader khi bật ELR.

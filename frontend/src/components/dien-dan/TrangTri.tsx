@@ -1,11 +1,13 @@
 'use client';
-/** Dây cờ giấy + giấy màu rơi MỘT lượt cho dịp Năm mới, Tết, sinh nhật. Theo đúng công tắc hiệu ứng của web (nút ở góc trái): tắt hiệu ứng thì không vẽ gì. */
-import { memo } from 'react';
-import { useDo } from '@/components/cuongmini/doDoi';
+/** Dây cờ giấy + giấy màu rơi MỘT lượt cho Noel, Năm mới, Tết, sinh nhật. Theo đúng công tắc hiệu ứng của web (nút ở góc trái): tắt hiệu ứng thì không vẽ gì. */
+import { memo, useSyncExternalStore } from 'react';
 import s from './dienDan.module.css';
 
 const GIAY = ['#ff8a5c', '#ffcf4d', '#5cc8a8', '#8b97ff', '#f27ab0'];
-export function useDipVui(): boolean { const d = useDo(undefined); return d === 'namMoi' || d === 'tet' || d === 'sinhNhat'; }
+const DIP = ['namMoi', 'tet', 'sinhNhat', 'noel'];
+/** <html data-le> do lớp mùa gắn (lib/chuDeMua): chỉ có trong đúng dịp lễ, và mất khi người dùng tắt hiệu ứng. */
+const dangKy = (f: () => void) => { const m = new MutationObserver(f); m.observe(document.documentElement, { attributes: true, attributeFilter: ['data-le'] }); return () => m.disconnect(); };
+export const useDipVui = (): boolean => useSyncExternalStore(dangKy, () => DIP.includes(document.documentElement.getAttribute('data-le') ?? ''), () => false);
 
 function hinhDay(w: number, h: number, so: number, vong: number) {
   const co: { x: number; y: number; g: number; mau: string }[] = []; let chi = 'M0 4';

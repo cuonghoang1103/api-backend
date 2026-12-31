@@ -177,26 +177,8 @@ export default function ThongBao() {
   return (
     <div>
       <div className="mx-auto w-full max-w-3xl px-4 py-6">
-        {/* Header */}
-        <div className="mb-6 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div
-              className="flex h-11 w-11 items-center justify-center rounded-2xl"
-              style={{ background: 'rgba(168,85,247,0.14)' }}
-            >
-              <Megaphone className="h-5 w-5" style={{ color: '#a855f7' }} />
-            </div>
-            <div>
-              <h1 className="text-xl font-bold sm:text-2xl" style={{ color: 'var(--text-primary)' }}>
-                Diễn đàn / Tin tức
-              </h1>
-              <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-                Thông báo chính thức từ quản trị viên
-              </p>
-            </div>
-          </div>
-
-          {isAdmin && (
+        {isAdmin && (
+          <div className="mb-4 flex justify-end">
             <button
               onClick={() => setShowCompose(true)}
               className="inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold text-white shadow-lg transition-transform active:scale-95"
@@ -206,8 +188,8 @@ export default function ThongBao() {
               <span className="hidden sm:inline">Đăng thông báo</span>
               <span className="sm:hidden">Đăng</span>
             </button>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* Body */}
         {loading ? (

@@ -17,7 +17,7 @@ export function DongBai({ b, tr, vi }: { b: BaiGon; tr: Dich; vi: boolean }) {
     <UserAvatar user={anhNguoi(b.author)} size={46} />
     <span><strong>{b.title}</strong><span className={s.nhoDong}><em>{b.subject}</em>{b.city && <span>{b.city}</span>}{b.hours && <span>{b.hours}</span>}{b.hidden && <span>{tr('Đang bị ẩn', 'Hidden')}</span>}</span></span>
     <span className={s.can}>{b.open ? can.map((r) => <span key={r.id}>{tenViTri(r, tr)}</span>) : <span>{b.con ? tr('Đã ngừng nhận', 'Closed') : tr('Đã đủ người', 'Team is full')}</span>}</span>
-    <span className={s.cuoi}><b>{b.co}/{b.tong}</b> {tr('thành viên', 'members')}<br /> {b.replyCount ? tr(`${b.replyCount} trả lời`, `${b.replyCount} ${b.replyCount === 1 ? 'reply' : 'replies'}`) : tr('Chưa ai trả lời', 'No replies yet')}<br /> {luc(b.activeAt, vi)}</span>
+    <span className={s.cuoi}><span><b>{b.co}/{b.tong}</b> {tr('thành viên', 'members')}</span><span>{b.replyCount ? tr(`${b.replyCount} trả lời`, `${b.replyCount} ${b.replyCount === 1 ? 'reply' : 'replies'}`) : tr('Chưa ai trả lời', 'No replies yet')}</span><span>{luc(b.activeAt, vi)}</span></span>
   </Link>;
 }
 

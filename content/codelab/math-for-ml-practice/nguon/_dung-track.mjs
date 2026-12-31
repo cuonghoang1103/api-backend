@@ -33,6 +33,7 @@ fs.writeFileSync(new URL('../_track.json', day), JSON.stringify(track, null, 2) 
 // Kết quả ghi xấp xỉ ('~') tính riêng khi soạn: so với con số bộ xuất vừa ghi vào JSON.
 const so = s => JSON.parse(s.replace(/\(/g, '[').replace(/,?\)/g, ']').replace(/True/g, 'true').replace(/False/g, 'false').replace(/None/g, 'null').replace(/'/g, '"'));
 const gan = (a, b) => (Array.isArray(a) ? Array.isArray(b) && a.length === b.length && a.every((x, i) => gan(x, b[i]))
+  : a && typeof a === 'object' ? !!b && gan(Object.keys(a), Object.keys(b)) && gan(Object.values(a), Object.values(b))
   : typeof a === 'number' ? Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b)) : a === b);
 let dem = 0, lech = 0;
 for (const m of mods) {

@@ -272,6 +272,36 @@
       "name": "8.7 The probability of a sequence: the chain rule, next-token probabilities and perplexity",
       "level": "INTERMEDIATE",
       "description": "Chiếc hộp nhạc bốn nốt · Con vẹt mới nghe vài bài hát · Đài phát thanh đêm ngạc nhiên cỡ nào? · Tấm thẻ công thức này của ai?"
+    },
+    {
+      "slug": "math-ml-9-1-mle",
+      "name": "9.1 Maximum likelihood estimation (MLE)",
+      "level": "INTERMEDIATE",
+      "description": "Nắp chai rơi nghiêng · Danh sách ứng viên của thầy bói · Đường chuông nào khớp giờ tàu tới?"
+    },
+    {
+      "slug": "math-ml-9-2-map",
+      "name": "9.2 MAP estimation, priors and regularization",
+      "level": "INTERMEDIATE",
+      "description": "Ba ngày nắng ở thị trấn mới · Hai kế toán khó tính · Chuyến đi xem ma nào hay nhất?"
+    },
+    {
+      "slug": "math-ml-9-3-entropy",
+      "name": "9.3 Entropy and information (Shannon, 1948)",
+      "level": "INTERMEDIATE",
+      "description": "Bất ngờ lớn cỡ nào? · Phòng đồ thất lạc · Đoán con vật bằng một câu hỏi"
+    },
+    {
+      "slug": "math-ml-9-4-cross-entropy-kl",
+      "name": "9.4 Cross-entropy, KL divergence and why classifiers use log loss",
+      "level": "INTERMEDIATE",
+      "description": "Ba người chơi đố vui · Tín hiệu cờ cho hai bến cảng · Ba ứng dụng thời tiết, cùng một độ chính xác"
+    },
+    {
+      "slug": "math-ml-9-5-softmax-on-dinh",
+      "name": "9.5 Softmax, sigmoid and log-sum-exp: computing them without overflow",
+      "level": "INTERMEDIATE",
+      "description": "Kéo co giữa hai đội · Cuộc bình chọn khổng lồ ở hội hoa · Còi báo hét lên một con số · Phiếu điểm cho mô hình nghe tiếng chim"
     }
   ]
 }

@@ -1,0 +1,374 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-9-1-mle",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-9-1-mle"
+  },
+  "exercises": [
+    {
+      "title": "A bottle cap that lands on its edge",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>You throw a bottle cap 4 times. It lands open side up 3 times and once upside down. What is its real chance p of landing open side up? Nobody knows, but you can compare candidates.</p>\n<p>For each candidate p, ask: how likely are exactly the throws that I saw? That is p × p × p × (1 - p). This number is called the likelihood of p. The candidate that makes the seen data most likely wins. The method is called maximum likelihood.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>likelihood(0.5)</code>, <code>likelihood(1.0)</code>, <code>likelihood(0.75) &gt; likelihood(0.9)</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn ném một nắp chai 4 lần. Ba lần nó nằm ngửa, một lần nằm úp. Khả năng nằm ngửa thật sự p là bao nhiêu? Không ai biết, nhưng bạn có thể so các ứng viên.</p>\n<p>Với mỗi ứng viên p, bạn hỏi: đúng những lần ném mình vừa thấy có khả năng xảy ra bao nhiêu? Đó là p × p × p × (1 - p). Con số này gọi là likelihood của p. Ứng viên nào làm dữ liệu đã thấy dễ xảy ra nhất thì thắng. Cách làm này tên là maximum likelihood.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>likelihood(0.5)</code>, <code>likelihood(1.0)</code>, <code>likelihood(0.75) &gt; likelihood(0.9)</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Multiply four numbers: three times p and once 1 - p.|||Bạn nhân bốn con số: ba lần p và một lần 1 - p.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def likelihood(p):\n    return p ** 3 * (1 - p)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def likelihood(p):\n    return p ** 3 * (1 - p)\n\ndef predict():\n    return (0.0625, 0.0, True)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The winner is 0.75, exactly the share you saw, 3 of 4. And a candidate that calls something impossible is out as soon as it happens once.</p>\n<p>Where this lives in a real model: training a classifier is the same search. The weights are the candidates, and the best ones make the true labels as likely as possible.</p>",
+      "solutionExplanationHtmlVi": "<p>Bên thắng là 0,75, đúng bằng tỷ lệ bạn đã thấy, 3 trên 4. Còn ứng viên nào nói một chuyện là không thể thì bị loại ngay khi chuyện đó xảy ra một lần.</p>\n<p>Trong một mô hình thật: huấn luyện bộ phân loại cũng là cuộc tìm kiếm này. Các bộ trọng số là ứng viên, và bộ tốt nhất làm cho các nhãn đúng dễ xảy ra nhất.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · likelihood(0.5) · Multiply four numbers: three times p and once 1 - p.",
+              "vi": "predict()[0] · likelihood(0.5) · Bạn nhân bốn con số: ba lần p và một lần 1 - p."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.0625"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · likelihood(1.0) · Multiply four numbers: three times p and once 1 - p.",
+              "vi": "predict()[1] · likelihood(1.0) · Bạn nhân bốn con số: ba lần p và một lần 1 - p."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · likelihood(0.75) > likelihood(0.9) · Multiply four numbers: three times p and once 1 - p.",
+              "vi": "predict()[2] · likelihood(0.75) > likelihood(0.9) · Bạn nhân bốn con số: ba lần p và một lần 1 - p."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0625, 0.0, True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "0.5 × 0.5 × 0.5 × 0.5.|||0,5 × 0,5 × 0,5 × 0,5."
+        },
+        {
+          "loi": "p = 1 says \"never upside down\", but you saw it once.|||p = 1 nghĩa là \"không bao giờ úp\", nhưng bạn đã thấy một lần úp."
+        },
+        {
+          "loi": "About 0.105 against 0.073.|||Khoảng 0,105 so với 0,073."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The candidate list of the fortune teller",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A fortune teller at the fair is right on some evenings and wrong on others. You keep a list of her hits and misses, and a list of candidates for her true hit chance p. Which candidate explains the evenings best?</p>\n<p>Multiply over all evenings: p for a hit, 1 - p for a miss. This product is the likelihood.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>best_candidate(hits, candidates)</code> in <code>main.py</code>.</li>\n  <li><code>hits</code> is a list of bools (True for a hit). <code>candidates</code> is a non-empty list of numbers from 0 to 1, in any order.</li>\n  <li>For an empty list <code>hits</code> the likelihood of every candidate is 1.</li>\n  <li>Return <code>(best, likelihood)</code>: the candidate with the largest likelihood and that likelihood, both floats. On a tie take the candidate that stands first in the list.</li>\n  <li>By hand: hits [True, False], candidates [0.5, 0.9]. 0.5 × 0.5 = 0.25 and 0.9 × 0.1 = 0.09, so 0.5 wins.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import best_candidate; print(best_candidate([True, False], [0.5, 0.9]))\"</code>. You should see <code>(0.5, 0.25)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bà thầy bói ở hội chợ tối đúng tối sai. Bạn có danh sách những lần bà đoán trúng hay trật, và một danh sách ứng viên cho khả năng đoán trúng thật sự p. Ứng viên nào giải thích các buổi tối đó tốt nhất?</p>\n<p>Bạn nhân dồn qua mọi buổi tối: p cho lần trúng, 1 - p cho lần trật. Tích này là likelihood.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>best_candidate(hits, candidates)</code> trong <code>main.py</code>.</li>\n  <li><code>hits</code> là danh sách bool (True là trúng). <code>candidates</code> là danh sách không rỗng gồm các số từ 0 tới 1, thứ tự tuỳ ý.</li>\n  <li>Khi <code>hits</code> rỗng thì likelihood của mọi ứng viên bằng 1.</li>\n  <li>Bạn trả <code>(best, likelihood)</code>: ứng viên có likelihood lớn nhất và chính likelihood đó, cả hai là số thực. Bằng nhau thì lấy ứng viên đứng trước trong danh sách.</li>\n  <li>Tính tay: hits là [True, False], candidates là [0.5, 0.9]. 0,5 × 0,5 = 0,25 và 0,9 × 0,1 = 0,09, vậy 0,5 thắng.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import best_candidate; print(best_candidate([True, False], [0.5, 0.9]))\"</code>. Màn hình phải hiện <code>(0.5, 0.25)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "best_candidate([True, False], [0.5, 0.9])",
+          "output": "(0.5, 0.25)",
+          "explanation": null
+        },
+        {
+          "input": "best_candidate([True, True, False, True], [0, 0.25, 0.5, 0.75, 1])",
+          "output": "(0.75, 0.10546875)",
+          "explanation": null
+        },
+        {
+          "input": "best_candidate([False, False, False], [0.5, 0, 0.25])",
+          "output": "(0.0, 1.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write a small table on paper: one row per candidate, one factor per evening.|||Bạn kẻ một bảng nhỏ ra giấy: mỗi ứng viên một hàng, mỗi buổi tối một thừa số.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def best_candidate(hits, candidates):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def best_candidate(hits, candidates):\n    best, top = None, -1.0\n    for p in candidates:\n        value = 1.0\n        for hit in hits:\n            value *= p if hit else 1 - p\n        if value > top:\n            best, top = p, value\n    return float(best), float(top)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The order of the evenings plays no role, only the numbers of hits and misses. And notice the weakness: after three misses in a row this method believes \"never right\" for sure. The next lesson softens that.</p>\n<p>Where this lives in a real model: with many rows the product becomes 0 in the computer. That is why training code adds log chances, and because it minimises, it puts a minus in front.</p>",
+      "solutionExplanationHtmlVi": "<p>Thứ tự các buổi tối không quan trọng, chỉ số lần trúng và trật mới quan trọng. Bạn cũng thấy điểm yếu: sau ba lần trật liên tiếp, cách này tin chắc là \"không bao giờ trúng\". Bài sau sẽ làm mềm chuyện đó.</p>\n<p>Trong một mô hình thật: khi có nhiều hàng, tích này thành 0 trong máy. Vì vậy mã huấn luyện cộng logarit của các khả năng, và vì nó đi tìm số nhỏ nhất nên có thêm dấu trừ ở trước.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_candidate([True, False], [0.5, 0.9]) · Write a small table on paper: one row per candidate, one factor per evening.",
+              "vi": "best_candidate([True, False], [0.5, 0.9]) · Bạn kẻ một bảng nhỏ ra giấy: mỗi ứng viên một hàng, mỗi buổi tối một thừa số."
+            },
+            "goi": "best_candidate([True, False], [0.5, 0.9])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 0.25)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_candidate([True, True, False, True], [0, 0.25, 0.5, 0.75, 1]) · Write a small table on paper: one row per candidate, one factor per evening.",
+              "vi": "best_candidate([True, True, False, True], [0, 0.25, 0.5, 0.75, 1]) · Bạn kẻ một bảng nhỏ ra giấy: mỗi ứng viên một hàng, mỗi buổi tối một thừa số."
+            },
+            "goi": "best_candidate([True, True, False, True], [0, 0.25, 0.5, 0.75, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.75, 0.10546875)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_candidate([False, False, False], [0.5, 0, 0.25]) · Three misses: \"never right\" explains them perfectly. Keep the ends 0 and 1 in the race.",
+              "vi": "best_candidate([False, False, False], [0.5, 0, 0.25]) · Trật cả ba lần: \"không bao giờ trúng\" giải thích trọn vẹn. Bạn đừng loại hai đầu 0 và 1."
+            },
+            "goi": "best_candidate([False, False, False], [0.5, 0, 0.25])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_candidate([True] * 5, [0.5, 0.9]) · Write a small table on paper: one row per candidate, one factor per evening.",
+              "vi": "best_candidate([True] * 5, [0.5, 0.9]) · Bạn kẻ một bảng nhỏ ra giấy: mỗi ứng viên một hàng, mỗi buổi tối một thừa số."
+            },
+            "goi": "best_candidate([True] * 5, [0.5, 0.9])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.9, 0.5904900000000002)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_candidate([True, False], [0.25, 0.75]) · Both candidates explain the data equally well. Take the first.",
+              "vi": "best_candidate([True, False], [0.25, 0.75]) · Hai ứng viên giải thích dữ liệu tốt ngang nhau. Bạn lấy ứng viên đứng trước."
+            },
+            "goi": "best_candidate([True, False], [0.25, 0.75])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.25, 0.1875)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_candidate([], [0.3, 0.6]) · Write a small table on paper: one row per candidate, one factor per evening.",
+              "vi": "best_candidate([], [0.3, 0.6]) · Bạn kẻ một bảng nhỏ ra giấy: mỗi ứng viên một hàng, mỗi buổi tối một thừa số."
+            },
+            "goi": "best_candidate([], [0.3, 0.6])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.3, 1.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A miss has the chance 1 - p.|||Lần trật có khả năng 1 - p."
+        },
+        {
+          "loi": "On a tie the first candidate stays.|||Bằng nhau thì giữ ứng viên đứng trước."
+        },
+        {
+          "loi": "Multiply the chances, do not add them.|||Bạn nhân các khả năng, đừng cộng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Which bell fits the arrival times?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A station clerk notes by how many minutes the evening train misses its schedule. He wants to describe these numbers with a bell curve. A bell has two knobs: its centre m and its width, given by the variance v.</p>\n<p>How well does a bell fit? The measure is the negative log likelihood, small is good:</p>\n<p><code>cost = n/2 × log(2 × π × v) + (sum of (x - m)²) / (2 × v)</code>. Here n is the number of readings, and log is the natural logarithm. The first part punishes wide bells, the second part punishes readings far from the centre.</p>\n<p>The best bell has a simple answer: m is the average of the readings, and v is the average of their squared distances to m.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>fit_bell(readings, m, v)</code> in <code>main.py</code>.</li>\n  <li><code>readings</code> is a list of numbers that are not all equal. <code>m</code> is any number, <code>v</code> is above 0.</li>\n  <li><code>cost</code> is the cost of the bell (m, v) that the clerk suggested. <code>best_m</code> and <code>best_v</code> belong to the best bell; divide by n for best_v.</li>\n  <li>Return <code>(cost, best_m, best_v, best_cost)</code>, 4 floats. <code>best_cost</code> is the cost of the best bell.</li>\n  <li>By hand: readings [1, 3], m = 2, v = 1. The first part is 2/2 × log(6.2832) ≈ 1.8379, the second is (1 + 1) / 2 = 1, so the cost is about 2.8379. This is already the best bell.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import fit_bell; print(fit_bell([1, 3], 2, 1))\"</code>. You should see about <code>(2.8378770664, 2.0, 1.0, 2.8378770664)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhân viên nhà ga ghi mỗi tối tàu lệch giờ bao nhiêu phút. Anh muốn mô tả các con số này bằng một đường cong hình chuông. Chuông có hai núm vặn: tâm m và độ rộng, cho bằng phương sai v.</p>\n<p>Chuông khớp tốt tới đâu? Thước đo là likelihood âm lấy logarit, càng nhỏ càng tốt:</p>\n<p><code>cost = n/2 × log(2 × π × v) + (tổng các (x - m)²) / (2 × v)</code>. Ở đây n là số lượng số đo, log là logarit tự nhiên. Phần đầu phạt chuông quá rộng, phần sau phạt những số đo nằm xa tâm.</p>\n<p>Chuông tốt nhất có đáp án gọn: m là trung bình các số đo, còn v là trung bình các bình phương khoảng cách tới m.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>fit_bell(readings, m, v)</code> trong <code>main.py</code>.</li>\n  <li><code>readings</code> là danh sách số không phải tất cả bằng nhau. <code>m</code> là số bất kỳ, <code>v</code> lớn hơn 0.</li>\n  <li><code>cost</code> là cost của chuông (m, v) mà anh nhân viên đề xuất. <code>best_m</code> và <code>best_v</code> là của chuông tốt nhất; với best_v bạn chia cho n.</li>\n  <li>Bạn trả <code>(cost, best_m, best_v, best_cost)</code>, gồm 4 số thực. <code>best_cost</code> là cost của chuông tốt nhất.</li>\n  <li>Tính tay: readings là [1, 3], m = 2, v = 1. Phần đầu là 2/2 × log(6,2832) ≈ 1,8379, phần sau là (1 + 1) / 2 = 1, nên cost khoảng 2,8379. Đây cũng chính là chuông tốt nhất.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import fit_bell; print(fit_bell([1, 3], 2, 1))\"</code>. Màn hình phải hiện xấp xỉ <code>(2.8378770664, 2.0, 1.0, 2.8378770664)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "fit_bell([1, 3], 2, 1)",
+          "output": "≈ (2.8378770664, 2.0, 1.0, 2.8378770664)",
+          "explanation": null
+        },
+        {
+          "input": "fit_bell([2, 4, 9], 0, 1)",
+          "output": "≈ (53.2568155996, 5.0, 8.6666666667, 7.4960419736)",
+          "explanation": null
+        },
+        {
+          "input": "fit_bell([5, 5, 5, 9], 0, 1)",
+          "output": "≈ (81.6757541328, 6.0, 3.0, 7.8729787102)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write cost(m, v) as a helper function and call it twice.|||Bạn viết cost(m, v) thành một hàm con rồi gọi hai lần.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fit_bell(readings, m, v):\n    from math import log, pi\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fit_bell(readings, m, v):\n    from math import log, pi\n    n = len(readings)\n    def cost(m, v):\n        return n / 2 * log(2 * pi * v) + sum((x - m) ** 2 for x in readings) / (2 * v)\n    best_m = sum(readings) / n\n    best_v = sum((x - best_m) ** 2 for x in readings) / n\n    return cost(m, v), best_m, best_v, cost(best_m, best_v)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>If the width v is fixed, only the squared distances can change the cost. So the smallest cost means the smallest sum of squares: least squares is maximum likelihood with a bell. For the best bell the second part is always n/2.</p>\n<p>Where this lives in a real model: choosing mean squared error as loss quietly assumes that the mistakes follow a bell. Some models also predict v and are then trained with this very cost, for example <code>GaussianNLLLoss</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>Nếu giữ nguyên độ rộng v thì chỉ các bình phương khoảng cách làm cost thay đổi. Vậy cost nhỏ nhất chính là tổng bình phương nhỏ nhất: bình phương tối thiểu là maximum likelihood với đường cong hình chuông. Với chuông tốt nhất, phần sau luôn bằng n/2.</p>\n<p>Trong một mô hình thật: chọn sai số bình phương trung bình làm mất mát là ngầm giả định sai số có dạng hình chuông. Có mô hình dự báo luôn cả v và được huấn luyện bằng đúng cost này, ví dụ <code>GaussianNLLLoss</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fit_bell([1, 3], 2, 1) · Write cost(m, v) as a helper function and call it twice.",
+              "vi": "fit_bell([1, 3], 2, 1) · Bạn viết cost(m, v) thành một hàm con rồi gọi hai lần."
+            },
+            "goi": "fit_bell([1, 3], 2, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.8378770664093453, 2.0, 1.0, 2.8378770664093453)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fit_bell([2, 4, 9], 0, 1) · The suggested bell sits at 0 and is narrow. It pays a lot for the reading 9.",
+              "vi": "fit_bell([2, 4, 9], 0, 1) · Chuông đề xuất nằm ở 0 và rất hẹp. Nó phải trả giá đắt cho số đo 9."
+            },
+            "goi": "fit_bell([2, 4, 9], 0, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(53.256815599614015, 5.0, 8.666666666666666, 7.496041973644077)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fit_bell([5, 5, 5, 9], 0, 1) · Write cost(m, v) as a helper function and call it twice.",
+              "vi": "fit_bell([5, 5, 5, 9], 0, 1) · Bạn viết cost(m, v) thành một hàm con rồi gọi hai lần."
+            },
+            "goi": "fit_bell([5, 5, 5, 9], 0, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(81.6757541328187, 6.0, 3.0, 7.872978710154911)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fit_bell([10, 12, 14, 12, 12], 0, 1) · Write cost(m, v) as a helper function and call it twice.",
+              "vi": "fit_bell([10, 12, 14, 12, 12], 0, 1) · Bạn viết cost(m, v) thành một hàm con rồi gọi hai lần."
+            },
+            "goi": "fit_bell([10, 12, 14, 12, 12], 0, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(368.5946926660234, 12.0, 1.6, 8.269701739137702)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Divide by n, not by n - 1.|||Bạn chia cho n, đừng chia cho n - 1."
+        },
+        {
+          "loi": "Every reading pays for the width of the bell: n/2 times the logarithm.|||Số đo nào cũng phải trả cho độ rộng của chuông: n/2 lần logarit."
+        },
+        {
+          "loi": "The squared distances are divided by 2v.|||Các bình phương khoảng cách phải chia cho 2v."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

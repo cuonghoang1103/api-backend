@@ -434,10 +434,8 @@ kubectl delete namespace bai-3-1</code></pre>
 <p>The left number is the port on your laptop, the right one is the Service port. Leave the command running, open another terminal and point your database tool at <code>localhost:5432</code>. By default the tunnel listens only on localhost (your own machine), so other machines on the network cannot use it. Press Ctrl+C to close it when done. If a PostgreSQL on your laptop already holds port 5432, use <code>15432:5432</code> and connect to 15432. This needs a Service whose selector points at Pods in the cluster; it does not work for a Service without a selector such as <code>postgres-ngoai</code> in section 6.</p>
 <p>A similar trap exists in Docker: <a href="/courses/docker/learn?lessonSlug=dk-8-2-cong-bo-cong">publishing ports and firewalls</a>. Restricting which Pod may talk to which is the job of <a href="/courses/kubernetes/learn?lessonSlug=k8s-8-2-network-policy">NetworkPolicy</a>; a ClusterIP alone is not a lock.</p>
 
-<h3>12. For cuongthai.com: when one VPS is still enough</h3>
-<div class="note-ct"><p>cuongthai.com runs Cloudflare → nginx → Docker Compose on one VPS. Compose already handles calling by name, and container swaps are guarded by the deploy script plus a smoke test (trial calls to key routes). A Service pays off when there are <em>many copies</em> of an app, replaced often, spread over several machines.</p></div>
-<p>Compare the incident of 18/08/2026: the backend restarted endlessly and the API returned 502 for about seven minutes. On Kubernetes, with a readiness probe and a rolling update that keeps old Pods until new ones are Ready, the broken Pod would not join the list taking traffic. But <strong>nothing is right automatically</strong>: a configuration allowing all old Pods to be removed, or a probe only checking “is the port open”, would still let it through. For the 02/07 kind of fault (one route returning 404), a Service knows nothing; you still need the smoke test.</p>
-
+<h3>12. A Service with no backends</h3>
+<p>Suppose LabFlow responds on the Pod IP but the Service fails. Compare the selector with the Pod labels and check EndpointSlices. A typo can leave the Service with no destinations even when every Pod is healthy.</p>
 <h3>13. 🏢 How companies do it</h3>
 <ul>
 <li>Services live in Git next to Deployments and are reviewed like code; changing a selector or port is a sensitive change.</li>
@@ -1137,10 +1135,8 @@ kubectl delete namespace bai-3-1</code></pre>
 <p>Số bên trái là cổng trên laptop, số bên phải là cổng của Service. Để lệnh chạy, mở cửa sổ terminal khác rồi nối công cụ cơ sở dữ liệu vào <code>localhost:5432</code>. Mặc định đường hầm chỉ nghe trên localhost (máy của bạn), máy khác trong mạng không vào được. Xong thì nhấn Ctrl+C để đóng. Nếu laptop đã có PostgreSQL chiếm cổng 5432, dùng <code>15432:5432</code> và nối vào cổng 15432. Cách này cần Service có selector trỏ tới Pod trong cụm; Service không selector như <code>postgres-ngoai</code> ở mục 6 thì không dùng được.</p>
 <p>Bẫy tương tự ở Docker: <a href="/courses/docker/learn?lessonSlug=dk-8-2-cong-bo-cong">công bố cổng và tường lửa</a>. Chặn Pod nào được nói chuyện với Pod nào là việc của <a href="/courses/kubernetes/learn?lessonSlug=k8s-8-2-network-policy">NetworkPolicy</a>; ClusterIP một mình không phải ổ khoá.</p>
 
-<h3>12. Với cuongthai.com: khi nào một VPS vẫn đủ</h3>
-<div class="note-ct"><p>cuongthai.com chạy Cloudflare → nginx → Docker Compose trên một VPS. Việc “gọi nhau bằng tên” Compose đã lo, và khi tráo container thì có script deploy cùng smoke-test (gọi thử các route) canh. Service đáng giá khi có <em>nhiều bản</em> của một app, bị thay thường xuyên, nằm trên nhiều máy.</p></div>
-<p>Đối chiếu sự cố 18/08/2026: backend khởi động lại vô tận, API trả 502 khoảng bảy phút. Trên Kubernetes, nếu có readiness probe và rolling update giữ Pod cũ cho tới khi Pod mới Ready, Pod hỏng sẽ không vào danh sách nhận khách. Nhưng <strong>không có gì tự đúng</strong>: cấu hình cho phép gỡ hết Pod cũ, hoặc probe chỉ kiểm “cổng có mở”, thì vẫn lọt. Với kiểu lỗi ngày 02/07 (một route trả 404), Service không biết gì; vẫn cần smoke-test.</p>
-
+<h3>12. Service không có đích</h3>
+<p>Giả sử gọi IP của Pod thì LabFlow trả lời, nhưng gọi Service lại thất bại. Đối chiếu selector với nhãn Pod và kiểm tra EndpointSlice. Chỉ một lỗi gõ nhãn cũng đủ khiến Service mất hết đích dù các Pod đều khoẻ.</p>
 <h3>13. 🏢 Ở công ty làm thế nào</h3>
 <ul>
 <li>Service nằm chung Git với Deployment, review như mã; đổi selector hay cổng là thay đổi nhạy cảm.</li>
@@ -1935,10 +1931,9 @@ kubectl delete namespace bai-3-2 bai-3-2-phu</code></pre>
 </ul>
 <div class="pitfall co-tieu-de"><p><strong>Trap — writing a NetworkPolicy that restricts outgoing traffic, then “DNS is broken”.</strong> Once egress (outgoing traffic) is restricted, questions to CoreDNS are blocked too unless you explicitly allow port 53, both UDP and TCP. The symptom is a lookup error, not a connection error. Details in lesson 8.2.</p></div>
 
-<h3>12. For cuongthai.com: what about one VPS</h3>
-<div class="note-ct"><p>cuongthai.com runs Docker Compose on one VPS. Compose already lets containers call each other by service name through Docker’s internal DNS; there are no namespaces, no ndots 5, no CoreDNS to look after. At that scale this is enough. The public name <code>cuongthai.com</code> is managed by Cloudflare, an entirely different DNS layer.</p></div>
-<p>Kubernetes DNS pays off when several teams, environments and services live across several machines. The price is one more component to monitor. When moving from Compose, check every host name in environment variables first: services in another namespace need the suffix, and every service needs a Service object (<a href="/courses/docker/learn?lessonSlug=dk-15-4-kubernetes">Docker 15.4</a> showed what happens without one).</p>
-
+<p>See also <a href="/courses/docker/learn?lessonSlug=dk-15-4-kubernetes">Docker 15.4</a>.</p>
+<h3>12. Checking both ends</h3>
+<p>If DNS works but the connection times out, check the source Pod’s egress and the destination Pod’s ingress. Both must allow the flow.</p>
 <h3>13. 🏢 How companies do it</h3>
 <ul>
 <li>Service addresses live in per-environment configuration, stored in Git and reviewed like code. No hard-coded IPs.</li>
@@ -2792,10 +2787,9 @@ kubectl delete namespace bai-3-2 bai-3-2-phu</code></pre>
 </ul>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — viết NetworkPolicy chặn chiều đi ra rồi “DNS hỏng”.</strong> Khi đã giới hạn egress (lưu lượng đi ra), câu hỏi tới CoreDNS cũng bị chặn trừ khi bạn cho phép rõ cổng 53, cả UDP lẫn TCP. Triệu chứng là lỗi tra tên chứ không phải lỗi kết nối. Chi tiết ở bài 8.2.</p></div>
 
-<h3>12. Với cuongthai.com: một VPS thì sao</h3>
-<div class="note-ct"><p>cuongthai.com chạy Docker Compose trên một VPS. Compose đã cho các container gọi nhau bằng tên service, qua DNS nội bộ của Docker; không có namespace, không có ndots 5, không có CoreDNS để chăm. Với quy mô đó, như vậy là đủ. Tên công khai <code>cuongthai.com</code> do Cloudflare quản, là một lớp DNS khác hẳn.</p></div>
-<p>DNS của Kubernetes đáng giá khi nhiều đội, nhiều môi trường và nhiều dịch vụ cùng sống trên nhiều máy. Cái giá là thêm một thành phần phải giám sát. Khi chuyển từ Compose sang, chỗ cần soát đầu tiên là mọi tên trong biến môi trường: dịch vụ nào khác namespace thì phải thêm đuôi, và dịch vụ nào cũng cần có Service (<a href="/courses/docker/learn?lessonSlug=dk-15-4-kubernetes">Docker 15.4</a> đã cho thấy điều gì xảy ra khi thiếu).</p>
-
+<p>Đọc thêm <a href="/courses/docker/learn?lessonSlug=dk-15-4-kubernetes">Docker 15.4</a>.</p>
+<h3>12. Kiểm tra hai đầu kết nối</h3>
+<p>Nếu DNS hoạt động nhưng kết nối hết hạn, hãy kiểm tra egress ở Pod nguồn và ingress ở Pod đích. Cả hai đều phải cho phép luồng này.</p>
 <h3>13. 🏢 Ở công ty làm thế nào</h3>
 <ul>
 <li>Địa chỉ dịch vụ nằm trong cấu hình theo môi trường, lưu trong Git và được review như mã. Không ghi cứng IP.</li>
@@ -3974,7 +3968,7 @@ kubectl -n bai-3-3 get order,challenge          # only exists with ACME</code></
 <li><strong>What if HTTP-01 stays pending?</strong> Check that DNS points to the right place, port 80 is reachable from the internet, and no redirect or firewall rule blocks the challenge path.</li>
 <li><strong>What if two Ingresses claim the same host?</strong> Different paths: many controllers merge them (the per-namespace layout in section 3), but test it. Same host and same path: the result depends on the controller, do not rely on it.</li>
 <li><strong>What if you want HTTP to redirect to HTTPS?</strong> The Ingress standard has no field for it; configure it per controller and test with <code>curl -I</code>. A <code>tls</code> block does not mean port 80 is closed.</li>
-<li><strong>What if the app takes very long?</strong> The controller and every proxy in front have their own timeouts. cuongthai.com has met this: Cloudflare cuts requests longer than about 100–125 seconds (error 524), so long AI jobs must stream or run in the background. Moving to Ingress does not remove that limit.</li>
+<li><strong>What if the app takes very long?</strong> The controller and every proxy in front have their own timeouts. Cloudflare cuts requests longer than about 100–125 seconds (error 524), so long AI jobs must stream or run in the background. Moving to Ingress does not remove that limit.</li>
 </ul>
 
 <h3>10. The attacker’s view</h3>
@@ -3989,11 +3983,7 @@ kubectl -n bai-3-3 get order,challenge          # only exists with ACME</code></
 </tbody>
 </table>
 
-<h3>11. cuongthai.com: when one VPS with nginx is still enough</h3>
-<div class="note-ct"><p>cuongthai.com runs Cloudflare → nginx → Docker Compose on one VPS. “Which name and path go to which container” is handled by nginx, exactly the Ingress role. <strong>With one VPS, few services and rare routing changes, an nginx config is enough</strong>, with fewer parts to patch.</p></div>
-<p>Ingress pays off once you already have a cluster for other reasons (several nodes, teams and services) and want each team to declare its own entrance in Git instead of editing one shared nginx file.</p>
-<p>Be clear about what Ingress does <em>not</em> fix. In the 2 July 2026 incident (an old build lacked the <code>/api/v1/gifs</code> route and returned 404), Ingress would still deliver the request correctly to an app without the route, so the post-deploy smoke test is still needed. In the 18 August 2026 incident (a wrongly built image, API down with 502 for about seven minutes), on Kubernetes what keeps the old version serving is a <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout">rolling update</a> together with a readiness probe (the “are you ready?” check) so that broken new Pods never become Ready, not Ingress.</p>
-
+<p>See also <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout">rolling update</a>.</p>
 <h3>How companies do it</h3>
 <ul>
 <li>A platform team installs and patches the controller and cert-manager; application teams only write Ingress in their repo, with review.</li>
@@ -4887,7 +4877,7 @@ kubectl -n bai-3-3 get order,challenge          # chỉ có khi dùng ACME</code
 <li><strong>Nếu HTTP-01 mãi pending?</strong> Kiểm DNS đã trỏ đúng chưa, cổng 80 có vào được từ internet không, có luật chuyển hướng hay tường lửa nào chặn đường dẫn thử thách không.</li>
 <li><strong>Nếu hai Ingress cùng khai một host?</strong> Khác path: nhiều controller gộp lại (cách chia theo namespace ở mục 3), nhưng phải thử. Trùng cả host lẫn path: kết quả tuỳ controller, đừng dựa vào nó.</li>
 <li><strong>Nếu muốn HTTP tự chuyển sang HTTPS?</strong> Chuẩn Ingress không có trường cho việc này; cấu hình theo controller, rồi thử bằng <code>curl -I</code>. Có khối <code>tls</code> không có nghĩa cổng 80 đã đóng.</li>
-<li><strong>Nếu app xử lý rất lâu?</strong> Controller và mọi proxy phía trước đều có hạn chờ riêng. cuongthai.com đã gặp: Cloudflare cắt request quá khoảng 100–125 giây (lỗi 524), nên việc AI chạy lâu phải stream hoặc chạy nền. Đổi sang Ingress không xoá được giới hạn đó.</li>
+<li><strong>Nếu app xử lý rất lâu?</strong> Controller và mọi proxy phía trước đều có hạn chờ riêng. Cloudflare cắt request quá khoảng 100–125 giây (lỗi 524), nên việc AI chạy lâu phải stream hoặc chạy nền. Đổi sang Ingress không xoá được giới hạn đó.</li>
 </ul>
 
 <h3>10. Góc kẻ xấu</h3>
@@ -4902,11 +4892,7 @@ kubectl -n bai-3-3 get order,challenge          # chỉ có khi dùng ACME</code
 </tbody>
 </table>
 
-<h3>11. cuongthai.com: khi nào một VPS với nginx vẫn đủ</h3>
-<div class="note-ct"><p>cuongthai.com đang chạy Cloudflare → nginx → Docker Compose trên một VPS. Việc "tên này, đường dẫn này đi container nào" do nginx lo, đúng vai của Ingress. <strong>Một VPS, ít dịch vụ, ít khi đổi định tuyến thì cấu hình nginx là đủ</strong>, và ít bộ phận phải vá hơn.</p></div>
-<p>Ingress đáng dùng khi bạn đã có cụm vì lý do khác (nhiều node, nhiều đội, nhiều dịch vụ) và muốn mỗi đội tự khai đường vào của mình trong Git, không sửa chung một tệp nginx.</p>
-<p>Cũng nên rõ Ingress <em>không</em> cứu được gì. Sự cố 02/07/2026 (bản build cũ thiếu route <code>/api/v1/gifs</code> nên trả 404): Ingress vẫn chuyển đúng request tới một app thiếu route, vì vậy smoke-test sau deploy vẫn cần. Sự cố 18/08/2026 (ảnh dựng nhầm, API chết 502 khoảng bảy phút): trên Kubernetes thứ giữ bản cũ phục vụ là <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout">cập nhật dần</a> cùng với readiness probe (phép hỏi "đã sẵn sàng chưa") khiến Pod mới hỏng không bao giờ Ready, không phải Ingress.</p>
-
+<p>Đọc thêm <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout">cập nhật dần</a>.</p>
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Đội nền tảng cài và vá controller, cert-manager; đội ứng dụng chỉ viết Ingress trong repo của mình và qua review.</li>
@@ -6043,7 +6029,7 @@ kubectl delete -f chay/k8s-3-4-gateway/gateway.yaml -f chay/k8s-3-4-gateway/app.
 <li><strong>You get 500?</strong> Look at ResolvedRefs: wrong Service name, or a missing ReferenceGrant.</li>
 <li><strong>You get 503?</strong> Look at EndpointSlices: does the backend have ready Pods?</li>
 <li><strong>10% canary and the v2 Pods never come up?</strong> v2’s share does not move to v1 by itself; set weight 0 first, fix, then raise.</li>
-<li><strong>Very long processing?</strong> A new entrance does not remove the time limits in front of it. cuongthai.com has seen Cloudflare cut requests longer than about 100–125 seconds (error 524).</li>
+<li><strong>Very long processing?</strong> A new entrance does not remove the time limits in front of it. Cloudflare cut requests longer than about 100–125 seconds (error 524).</li>
 </ul>
 
 <h3>13. The attacker’s view</h3>
@@ -6058,11 +6044,7 @@ kubectl delete -f chay/k8s-3-4-gateway/gateway.yaml -f chay/k8s-3-4-gateway/app.
 </tbody>
 </table>
 
-<h3>14. cuongthai.com: when one VPS is still enough</h3>
-<div class="note-ct"><p>cuongthai.com runs Cloudflare → nginx → Docker Compose on one VPS, deploys by pulling images and swapping containers, then smoke-tests. <strong>At that size nginx is enough</strong>; Gateway API only makes sense once a cluster exists for other reasons.</p></div>
-<p>The idea worth borrowing is the order “test first, then let visitors in”. Today the smoke test runs <em>after</em> the swap. On 2 July 2026 a build missing the route <code>/api/v1/gifs</code> reached production. With weight 0 plus a trial header, a 404 route could be found <em>before</em> any visitor touched it. It is caught only if the smoke test calls that route.</p>
-<p>On 18 August 2026 (wrongly built image, API returning 502 for about seven minutes): what keeps a broken Pod away from visitors is the readiness probe with <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout">rolling updates</a>, not the Gateway. For swapping on a single VPS see <a href="/courses/deploy-vps/learn?lessonSlug=deploy-13-4-khong-rot-request-voi-container">swapping containers without dropping requests</a>.</p>
-
+<p>See also <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout">rolling updates</a>, <a href="/courses/deploy-vps/learn?lessonSlug=deploy-13-4-khong-rot-request-voi-container">swapping containers without dropping requests</a>.</p>
 <h3>How companies do it</h3>
 <ul>
 <li>The platform team owns GatewayClass, Gateway, certificates and the CRD upgrade schedule; application teams own HTTPRoutes in their repositories.</li>
@@ -7182,7 +7164,7 @@ kubectl delete -f chay/k8s-3-4-gateway/gateway.yaml -f chay/k8s-3-4-gateway/app.
 <li><strong>Nhận 500?</strong> Xem ResolvedRefs: sai tên Service, hoặc thiếu ReferenceGrant.</li>
 <li><strong>Nhận 503?</strong> Xem EndpointSlice: backend có Pod ready không.</li>
 <li><strong>Canary 10% mà Pod v2 không lên?</strong> Phần của v2 không tự dồn về v1; hãy đặt weight 0 trước, sửa xong mới nâng.</li>
-<li><strong>Việc xử lý rất lâu?</strong> Cửa vào mới không bỏ được hạn chờ phía trước. cuongthai.com đã gặp Cloudflare cắt request quá khoảng 100–125 giây (lỗi 524).</li>
+<li><strong>Việc xử lý rất lâu?</strong> Cửa vào mới không bỏ được hạn chờ phía trước. Cloudflare cắt request quá khoảng 100–125 giây (lỗi 524).</li>
 </ul>
 
 <h3>13. Góc kẻ xấu</h3>
@@ -7197,11 +7179,7 @@ kubectl delete -f chay/k8s-3-4-gateway/gateway.yaml -f chay/k8s-3-4-gateway/app.
 </tbody>
 </table>
 
-<h3>14. cuongthai.com: khi nào một VPS vẫn đủ</h3>
-<div class="note-ct"><p>cuongthai.com chạy Cloudflare → nginx → Docker Compose trên một VPS, deploy bằng cách kéo ảnh về và tráo container, rồi smoke-test. <strong>Với quy mô đó, nginx là đủ</strong>; thêm Gateway API chỉ có nghĩa khi đã có cụm vì lý do khác.</p></div>
-<p>Điều đáng mượn ý là thứ tự "thử rồi mới cho khách vào". Hiện smoke-test chạy <em>sau</em> khi tráo. Ngày 02/07/2026, bản build thiếu route <code>/api/v1/gifs</code> đã lên production. Với weight 0 cộng header thử, route 404 có thể bị phát hiện <em>trước</em> khi khách nào chạm vào. Nhưng nó chỉ bắt được nếu smoke-test có gọi route đó.</p>
-<p>Ngày 18/08/2026 (ảnh dựng nhầm, API 502 khoảng bảy phút): thứ chặn Pod hỏng nhận khách là readiness probe cùng <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout">cập nhật dần</a>, không phải Gateway. Bản đang tráo trên một VPS xem lại ở <a href="/courses/deploy-vps/learn?lessonSlug=deploy-13-4-khong-rot-request-voi-container">tráo container mà không rơi request</a>.</p>
-
+<p>Đọc thêm <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout">cập nhật dần</a>, <a href="/courses/deploy-vps/learn?lessonSlug=deploy-13-4-khong-rot-request-voi-container">tráo container mà không rơi request</a>.</p>
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Đội nền tảng giữ GatewayClass, Gateway, chứng chỉ và lịch nâng CRD; đội ứng dụng giữ HTTPRoute trong repo của mình.</li>
@@ -7990,12 +7968,9 @@ k apply -f $F/20-services.yaml
 c labflow.test /api/info</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no cluster) — on your kind cluster you should see:</strong> no address left in the directory while the three Pods are still Running and 1/1; curl returns a 5xx error code (write down the exact one you see, because controllers differ); after applying again, <code>api-v1</code> is back within seconds. <strong>Done when:</strong> you can explain why healthy Pods still gave visitors an error.</p></div>
 <p>Clean up afterwards: <code>kubectl --context kind-labflow delete namespace labflow-lab3 labflow-lab3-tb labflow-lab3-cong</code>.</p>
-<h3>9. “What if…?”, the attacker, and cuongthai.com</h3>
-<ul><li><strong>What if the lecturer's computer cannot open your demo?</strong> <code>labflow.test</code> exists only on your machine thanks to <code>--resolve</code> or the hosts file, and the kind ports listen only on 127.0.0.1. Lesson 0.1 did that on purpose; it is not a bug.</li><li><strong>What if an AI job runs for more than two minutes behind the Ingress?</strong> With Cloudflare still in front, a request waiting beyond about 100–125 seconds is cut (error 524), as cuongthai.com has experienced. Changing the Ingress does not help; stream the answer or run it in the background.</li></ul>
+<h3>9. “What if…?”, the attacker</h3>
+<ul><li><strong>What if the lecturer's computer cannot open your demo?</strong> <code>labflow.test</code> exists only on your machine thanks to <code>--resolve</code> or the hosts file, and the kind ports listen only on 127.0.0.1. Lesson 0.1 did that on purpose; it is not a bug.</li><li><strong>What if an AI job runs for more than two minutes behind the Ingress?</strong> With Cloudflare still in front, a request waiting beyond about 100–125 seconds is cut (error 524). Changing the Ingress does not help; stream the answer or run it in the background.</li></ul>
 <p><strong>The attacker's view.</strong> The starter leaves Redis as NodePort: a port open on every node; with a public node IP and no firewall, outsiders can knock. Second, whoever can read the Secret <code>labflow-tls</code> holds the site's private key and can impersonate you. Defend: ClusterIP for data, limit who reads Secrets (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">lesson 8.1</a>), stop Pods calling freely (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-2-network-policy">lesson 8.2</a>), and patch the entry controller on time.</p>
-<p><strong>For cuongthai.com</strong> (Cloudflare → nginx → Docker Compose on one VPS): Compose already handles "call each other by name", and one nginx does both TLS and routing. Compare with real incidents:</p>
-<table><thead><tr><th>Real incident</th><th>What chapter 3 helps with</th><th>What it does NOT help with</th></tr></thead><tbody><tr><td>18/08/2026: backend restarting forever, API returned 502 for about seven minutes</td><td>A Pod that is not ready is still listed in the EndpointSlice but marked as not ready, so it receives no requests (this needs a readinessProbe); with a correct rolling update the old Pods keep serving</td><td>A Service alone, when no healthy Pod is left</td></tr><tr><td>02/07/2026: an old build lacked a route and returned 404</td><td>HTTPRoute can try the new version alone via a header before visitors reach it</td><td>Service and Ingress do not know which app route is missing: you still need a smoke test</td></tr></tbody></table>
-<p>For one VPS with a few containers, nginx and Compose are enough. Service + Ingress pay off when an app has several copies on several machines, is replaced constantly, or several teams share one entry.</p>
 <h3>🛠 Project milestone 3 — your topic gets addresses, an entry and HTTPS</h3>
 <p>Take the topic you fixed in milestone 0 with the files of milestones 1 and 2. Submit to your repository:</p>
 <ul><li><code>network.yaml</code>: a ClusterIP Service for everything that gets called, database and cache included. A worker that only calls others needs no Service.</li><li><code>ingress.yaml</code>: one entry that routes to web and API, with TLS. If you prefer Gateway API, add <code>gateway.yaml</code> (optional).</li><li><code>docs/mile-3.md</code>: a table of "who calls whom, by which name and port" and your topic's own diagnosis tree.</li></ul>
@@ -9209,12 +9184,9 @@ k apply -f $F/20-services.yaml
 c labflow.test /api/info</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có cụm) — trên cụm kind của bạn, cần thấy:</strong> danh bạ không còn địa chỉ nào trong khi ba Pod vẫn Running và 1/1; curl trả một mã lỗi 5xx (ghi lại đúng mã bạn thấy, vì mỗi controller trả một kiểu); sau khi apply lại, vài giây sau <code>api-v1</code> trở về. <strong>Đạt khi:</strong> bạn giải thích được vì sao Pod khoẻ mà khách vẫn lỗi.</p></div>
 <p>Xong thì dọn: <code>kubectl --context kind-labflow delete namespace labflow-lab3 labflow-lab3-tb labflow-lab3-cong</code>.</p>
-<h3>9. “Nếu… thì sao?”, kẻ xấu, và cuongthai.com</h3>
-<ul><li><strong>Nếu demo ở trường mà máy giảng viên mở không được?</strong> <code>labflow.test</code> chỉ tồn tại trên máy bạn nhờ <code>--resolve</code> hoặc tệp hosts, và cổng của kind chỉ nghe ở 127.0.0.1. Đó là chủ đích của bài 0.1, không phải lỗi.</li><li><strong>Nếu việc AI chạy hơn hai phút sau Ingress?</strong> Nếu phía trước còn Cloudflare, request chờ quá khoảng 100–125 giây bị cắt (lỗi 524), như cuongthai.com đã gặp. Đổi Ingress không sửa được; phải stream (trả dần) hoặc chạy nền.</li></ul>
+<h3>9. “Nếu… thì sao?”, kẻ xấu</h3>
+<ul><li><strong>Nếu demo ở trường mà máy giảng viên mở không được?</strong> <code>labflow.test</code> chỉ tồn tại trên máy bạn nhờ <code>--resolve</code> hoặc tệp hosts, và cổng của kind chỉ nghe ở 127.0.0.1. Đó là chủ đích của bài 0.1, không phải lỗi.</li><li><strong>Nếu việc AI chạy hơn hai phút sau Ingress?</strong> Nếu phía trước còn Cloudflare, request chờ quá khoảng 100–125 giây bị cắt (lỗi 524). Đổi Ingress không sửa được; phải stream (trả dần) hoặc chạy nền.</li></ul>
 <p><strong>Góc kẻ xấu.</strong> Bộ khởi đầu để Redis là NodePort: cổng mở trên mọi node; node có IP công khai và tường lửa không chặn thì người ngoài gõ cửa được. Thứ hai, ai đọc được Secret <code>labflow-tls</code> là có khoá riêng của trang và giả làm bạn được. Phòng: ClusterIP cho dữ liệu, hạn chế quyền đọc Secret (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">bài 8.1</a>), chặn Pod gọi lung tung (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-2-network-policy">bài 8.2</a>), và vá controller cửa vào đúng hạn.</p>
-<p><strong>Với cuongthai.com</strong> (Cloudflare → nginx → Docker Compose trên một VPS): "gọi nhau bằng tên" Compose đã lo, một nginx làm cả TLS lẫn chia đường. Đối chiếu sự cố thật:</p>
-<table><thead><tr><th>Sự cố thật</th><th>Cơ chế chương 3 giúp được</th><th>Cơ chế KHÔNG giúp được</th></tr></thead><tbody><tr><td>18/08/2026: backend khởi động lại vô tận, API trả 502 khoảng bảy phút</td><td>Pod chưa ready vẫn có tên trong EndpointSlice nhưng bị đánh dấu chưa sẵn sàng, nên không được nhận request (cần có readinessProbe); kèm rolling update đúng, Pod cũ vẫn phục vụ</td><td>Service một mình, khi không còn Pod nào khoẻ</td></tr><tr><td>02/07/2026: bản build cũ thiếu route, trả 404</td><td>HTTPRoute thử riêng bản mới bằng header trước khi cho khách vào</td><td>Service và Ingress không biết route nào của app bị thiếu: vẫn cần smoke-test</td></tr></tbody></table>
-<p>Một VPS với vài container thì nginx và Compose là đủ. Bộ Service + Ingress đáng dùng khi một app có nhiều bản trên nhiều máy, bị thay liên tục, hoặc nhiều đội dùng chung một cửa vào.</p>
 <h3>🛠 Mốc dự án 3 — đề tài của bạn có địa chỉ, cửa vào và HTTPS</h3>
 <p>Lấy đề tài đã chốt ở Mốc 0 cùng các tệp của Mốc 1 và 2. Nộp vào kho mã:</p>
 <ul><li><code>network.yaml</code>: Service ClusterIP cho mọi dịch vụ được gọi tới, kể cả cơ sở dữ liệu và cache. Worker chỉ đi gọi người khác thì không cần Service.</li><li><code>ingress.yaml</code>: một cửa vào, chia đường tới web và API, có TLS. Thích Gateway API thì nộp thêm <code>gateway.yaml</code> (tuỳ chọn).</li><li><code>docs/mile-3.md</code>: bảng "ai gọi ai bằng tên gì, cổng nào" và cây chẩn đoán của riêng đề tài.</li></ul>
@@ -9764,7 +9736,6 @@ PASS mọi thứ ổn (một Pod ready là đủ): trả "ok"
 </div>
 
 <div class="note-ct">
-<p><strong>And <code>cuongthai.com</code>?</strong> It runs Cloudflare → nginx → Docker Compose on one VPS (virtual private server). Compose already lets containers call each other by name, and nginx does the TLS and the routing, so that remains enough at this size. This chapter's objects pay off when an app has many copies on many machines, or several teams share one entrance. They would not have noticed the 02/07/2026 incident, where an old build lacked a route and returned 404: that still takes a smoke test (a quick call to the key routes).</p>
 </div>
 
 <a class="link-card" href="https://kubernetes.io/docs/concepts/services-networking/service/" target="_blank" rel="noopener">
@@ -9826,7 +9797,6 @@ PASS mọi thứ ổn (một Pod ready là đủ): trả "ok"
 </div>
 
 <div class="note-ct">
-<p><strong>Còn <code>cuongthai.com</code>?</strong> Web chạy Cloudflare → nginx → Docker Compose trên một VPS (máy chủ ảo). Compose đã cho các container gọi nhau bằng tên, nginx lo cả TLS lẫn chia đường, nên ở quy mô này vậy là đủ. Các đối tượng của chương đáng dùng khi một app có nhiều bản trên nhiều máy, hoặc nhiều đội dùng chung một cửa vào. Chúng cũng không tự phát hiện sự cố 02/07/2026, khi một bản build cũ thiếu route và trả 404: việc đó vẫn cần smoke-test (gọi thử nhanh các đường quan trọng).</p>
 </div>
 
 <a class="link-card" href="https://kubernetes.io/docs/concepts/services-networking/service/" target="_blank" rel="noopener">
@@ -9904,7 +9874,7 @@ PASS mọi thứ ổn (một Pod ready là đủ): trả "ok"
               "/api/files/7 to files, and /apis to api|||/api/files/7 tới files, còn /apis tới api",
               "/api/files/7 to files, and /apis to web|||/api/files/7 tới files, còn /apis tới web",
               "/api/files/7 to api, and /apis to api|||/api/files/7 tới api, còn /apis tới api",
-              "/api/files/7 to api, and /apis to web|||/api/files/7 tới api, còn /apis tới web"
+              "/api/files/7 to api, and /apis to web|||/api/files/7 tới api vì Exact không khớp. /apis tới web"
             ],
             "correctIndex": 3,
             "points": 1,

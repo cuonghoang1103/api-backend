@@ -292,11 +292,8 @@ kubectl delete namespace bai-9-1</code></pre>
 </ul>
 <p>To read many kinds of real incidents from other teams, see the k8s.af catalogue (Kubernetes Failure Stories) linked at the end.</p>
 
-<h3>15. For cuongthai.com: how a single VPS does this</h3>
-<div class="note-ct"><p>On 18/08/2026 the backend image was built from the wrong Dockerfile (an Alpine/musl base with a glibc Prisma engine). Build green, push green, swap green, then the backend restarted endlessly; the API returned 502 for about seven minutes. On Kubernetes, in terms of this tree, that is the RAN-THEN-DIED branch.</p></div>
-<p>Kubernetes would <em>not</em> make a broken image work. What it can soften: a Deployment with a readinessProbe keeps the old Pod serving while the new one is not Ready. With one replica and the default 25%/25%, <code>maxUnavailable</code> rounds down to 0, so the old Pod is not stopped before the new one is ready. The rollout stalls; it does not roll back by itself.</p>
-<p>With Compose on one VPS the same exercise is: <code>docker compose ps</code> (is it restarting?), <code>docker inspect</code> (exit code, OOMKilled), <code>docker compose logs</code>, and the post-deploy smoke test. One VPS, one operator and a few containers: that is enough. A cluster earns its place when you have several machines, several teams, and need "keep the old version when the new one fails" to happen automatically.</p>
-
+<h3>15. A useful alert</h3>
+<p>Suppose the API is restarting. An external request fails while the container status keeps changing. Alert on the failed request and use the restart counter to locate the cause.</p>
 <h3>How companies actually do it</h3>
 <ul>
 <li><strong>A runbook</strong> for each alert: Pod Pending too long, CrashLoopBackOff, OOMKilled. Each entry lists evidence commands, how to limit damage, and who to call. Covered further in the <a href="/courses/incident-response">incident-response</a> course (being written).</li>
@@ -950,11 +947,8 @@ kubectl delete namespace bai-9-1</code></pre>
 </ul>
 <p>Muốn đọc nhiều kiểu sự cố thật của người khác, xem danh mục k8s.af (Kubernetes Failure Stories) ở cuối bài.</p>
 
-<h3>15. Với cuongthai.com: một VPS thì làm thế nào</h3>
-<div class="note-ct"><p>Ngày 18/08/2026, ảnh backend được dựng nhầm Dockerfile (nền Alpine/musl nhưng engine Prisma bản glibc). Build xanh, đẩy xanh, tráo xanh, rồi backend khởi động lại vô tận; API trả 502 khoảng bảy phút. Trên Kubernetes, nhìn từ cây này đó là nhánh CHẠY RỒI CHẾT.</p></div>
-<p>Kubernetes <em>không</em> làm ảnh hỏng chạy được. Cái nó đỡ được là: Deployment với readinessProbe giữ Pod cũ phục vụ khi Pod mới chưa Ready. Một bản sao mà dùng mặc định 25%/25% thì <code>maxUnavailable</code> làm tròn xuống 0, nên Pod cũ chưa bị tắt trước khi Pod mới sẵn sàng. Rollout đứng lại chứ không tự quay lui.</p>
-<p>Với Compose trên một VPS, cùng bài tập này là: <code>docker compose ps</code> (có đang restart không), <code>docker inspect</code> (mã thoát, OOMKilled), <code>docker compose logs</code>, và smoke-test sau deploy. Một VPS, một người vận hành, vài container thì như vậy là đủ. Cụm đáng dùng khi bạn có nhiều máy, nhiều đội, và cần việc giữ bản cũ khi bản mới hỏng diễn ra tự động.</p>
-
+<h3>15. Cảnh báo hữu ích</h3>
+<p>Giả sử API liên tục khởi động lại. Lượt gọi từ ngoài thất bại trong khi trạng thái container liên tục đổi. Cảnh báo theo lượt gọi lỗi rồi dùng bộ đếm khởi động lại để tìm nguyên nhân.</p>
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li><strong>Runbook</strong> (sổ tay xử lý) cho từng cảnh báo: Pod Pending lâu, CrashLoopBackOff, OOMKilled. Mỗi mục ghi lệnh thu bằng chứng, cách giảm thiệt hại, ai phải được gọi. Sẽ học kỹ hơn ở khoá <a href="/courses/incident-response">incident-response</a> (đang soạn).</li>
@@ -1784,15 +1778,8 @@ helm uninstall mon -n monitoring     # if you no longer need it</code></pre>
 <li><strong>A powerful agent.</strong> A log agent can read the logs of every Pod on its node, which makes it a valuable target. Grant only what it needs (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">lesson 8.1</a>) and pin the image version.</li>
 </ul>
 
-<h3>14. For cuongthai.com: does one VPS need this?</h3>
-<p>cuongthai.com runs Docker Compose on one 6 GB VPS. Its post-deploy smoke test and disk-cleanup cron are two home-grown forms of “measure and act”. Compared with real incidents:</p>
-<table><thead><tr><th>Real incident</th><th>What this lesson would show</th><th>What it does NOT do</th></tr></thead><tbody>
-<tr><td>18 Aug 2026: backend restarting forever, API returned 502 for about seven minutes</td><td>A “restarting repeatedly” rule and <code>absent(up == 1)</code> would have the conditions to fire within that window</td><td>It does not stop a broken image; that is the job of the pre-push check and a rollout with probes</td></tr>
-<tr><td>18 Aug 2026: <code>no space left on device</code>, disk down to 1.8 GB</td><td>An alert on node-exporter numbers warns before the disk is full</td><td>It does not clean the disk</td></tr>
-<tr><td>2 Jul 2026: an old build without a route returned 404</td><td>The 404 ratio rises, if you measure it</td><td>The 5xx rule here does not catch 404; the smoke test is still needed</td></tr>
-</tbody></table>
-<p><strong>When it is not worth it yet:</strong> this stack is many processes, taking extra RAM and disk on the very machine that runs the product. With one VPS it is reasonable to start smaller: rotated logs, one check from outside, disk monitoring. node-exporter and Prometheus run under Compose without Kubernetes. ServiceMonitor and kube-state-metrics only make sense once you are on a cluster.</p>
-
+<h3>14. Testing the log path</h3>
+<p>Send a test request with a known ID. Find it in the application log and then in the collector. If it disappears, inspect the filter between them.</p>
 <h3>15. How companies do it</h3>
 <ul>
 <li>A platform team runs the shared monitoring (self-hosted or bought). Application teams only submit ServiceMonitors, PrometheusRules and dashboard JSON to Git, reviewed like code.</li>
@@ -2750,15 +2737,8 @@ helm uninstall mon -n monitoring     # nếu không dùng nữa</code></pre>
 <li><strong>Quyền rộng của agent.</strong> Agent gom log đọc được log của mọi Pod trên node, nên nó là mục tiêu đáng giá. Cấp đúng quyền cần (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">bài 8.1</a>) và ghim phiên bản ảnh.</li>
 </ul>
 
-<h3>14. Với cuongthai.com: một VPS thì có cần không</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS 6 GB. Smoke-test sau deploy và cron dọn đĩa là hai “phép đo + cảnh báo” làm theo cách riêng. Đối chiếu với sự cố thật:</p>
-<table><thead><tr><th>Sự cố thật</th><th>Thứ trong bài sẽ cho thấy</th><th>Thứ nó KHÔNG làm</th></tr></thead><tbody>
-<tr><td>18/08/2026: backend khởi động lại vô tận, API 502 khoảng bảy phút</td><td>Luật kiểu “khởi động lại nhiều lần” và <code>absent(up == 1)</code> có điều kiện để kêu ngay trong khoảng đó</td><td>Không chặn ảnh hỏng; việc chặn là của chốt kiểm trước khi đẩy và rollout có probe</td></tr>
-<tr><td>18/08/2026: <code>no space left on device</code>, đĩa còn 1,8 GB</td><td>Cảnh báo theo số của node-exporter báo trước khi đầy</td><td>Không tự dọn đĩa</td></tr>
-<tr><td>02/07/2026: bản build cũ không gắn route, trả 404</td><td>Tỉ lệ 404 tăng, nếu bạn đo nó</td><td>Luật 5xx của bài không bắt 404; smoke-test vẫn cần</td></tr>
-</tbody></table>
-<p><strong>Khi nào chưa đáng:</strong> bộ này là nhiều tiến trình, ăn thêm RAM và đĩa ngay trên chiếc máy đang chạy sản phẩm. Với một VPS, bắt đầu nhỏ hơn là hợp lý: log có xoay vòng, một phép kiểm từ bên ngoài, theo dõi đĩa. node-exporter và Prometheus chạy được bằng Compose, không cần Kubernetes. ServiceMonitor và kube-state-metrics chỉ có nghĩa khi bạn đã ở trên cụm.</p>
-
+<h3>14. Kiểm tra đường đi của log</h3>
+<p>Gửi yêu cầu thử với mã định danh đã biết. Tìm mã trong log ứng dụng rồi trong bộ thu thập. Nếu mất dấu, hãy kiểm tra bộ lọc giữa hai nơi.</p>
 <h3>15. Ở công ty làm thế nào</h3>
 <ul>
 <li>Một đội nền tảng vận hành bộ giám sát chung (tự chạy hoặc mua dịch vụ). Đội ứng dụng chỉ nộp ServiceMonitor, PrometheusRule, dashboard JSON vào Git, được review như mã.</li>
@@ -3514,7 +3494,8 @@ kubectl debug -n bai-9-3 -it labflow-api --image=busybox:1.36 &#92;
 <div class="pitfall co-tieu-de"><p><strong>Trap — “Permission denied means the image is broken”.</strong> The first suspect is a temporary container with a different UID/GID from the app and no <code>SYS_PTRACE</code> (or one that has no effect because the container is non-root). Type <code>id</code> inside it, compare with the app's <code>runAsUser</code>/<code>runAsGroup</code>, and only then suspect something else. Do not jump straight to <code>sysadmin</code>.</p></div>
 
 <h3>8. The app dies at startup: inspect a copy</h3>
-<p>For a Pod in <code>CrashLoopBackOff</code> (die, wait, restart, die) a temporary container helps little: there is no living app process to look at. A real cuongthai.com example: on 18 August 2026 the backend image was built with the wrong Dockerfile (Alpine/musl base but a glibc Prisma engine); the build was green, the swap was green, then it restarted forever and the API returned 502 for about seven minutes. For that kind of fault you want to <strong>start that very image without letting it run the app</strong>, then look around and run steps by hand. In production, of course, roll back first and investigate afterwards.</p>
+<p>For a Pod in <code>CrashLoopBackOff</code> (die, wait, restart, die) a temporary container helps little: there is no living app process to look at. For that kind of fault you want to <strong>start that very image without letting it run the app</strong>, then look around and run steps by hand. In production, of course, roll back first and investigate afterwards.</p>
+
 <p><code>--copy-to</code> creates a new Pod copied from the old one and lets you change the start command (<code>--container=… -- command</code>) or the image (<code>--set-image</code>). Distroless has a <code>debug-nonroot</code> tag with a busybox shell:</p>
 <pre><code class="language-bash"># inspect a copy of the distroless Pod: image with a shell, app not started
 kubectl debug -n bai-9-3 labflow-api -it --copy-to=labflow-api-soi &#92;
@@ -3542,7 +3523,6 @@ DEMO_TOKEN                 gốc: có                                     | bả
 Service labflow-api chọn   gốc: CÓ                                     | bản sao: KHÔNG</div>
 <p>The simulation only transforms the manifest the way kubectl does with <code>--profile=general</code>; it creates no Pod. In the output “gốc” is the original, “bản sao” the copy. Losing the labels is <em>deliberate</em>: a Service selects Pods by label (<a href="/courses/kubernetes/learn?lessonSlug=k8s-3-1-service">lesson 3.1</a>), so users are not sent to your test copy. Probes are removed too, so the kubelet does not kill your shell.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — “the copy is just a toy”.</strong> It keeps environment variables, Secrets and volumes: it still connects to the real database. If you copy a notification <em>worker</em> and let it run its original command, it takes real jobs and sends real messages (a worker pulls from a queue, no Service needed). And with <code>--keep-labels</code>, a Service may push users into the half-dismantled copy. For a Pod managed by a Deployment there is one more risk: the copy also keeps the <code>pod-template-hash</code> label, so it matches the ReplicaSet's selector, gets adopted by the ReplicaSet, and because there is now one replica too many a Pod will be deleted, possibly the very copy you are inspecting.</p></div>
-<p>cuongthai.com has met a relative of this: on 10 October 2026, test/dev runs on a personal machine with real storage keys left test junk in the production bucket, and an automated run sent real emails out. A “side environment” holding real keys acts for real.</p>
 
 <h3>9. When the node is suspect</h3>
 <p>A full node disk, odd system logs, a misbehaving kubelet: no container in your Pod can see these. <code>kubectl debug node/…</code> creates a Pod on that very node. What that Pod gets depends on <code>--profile</code> (per <code>profiles.go</code> in 1.34):</p>
@@ -3625,8 +3605,8 @@ kubectl auth can-i get secrets -n bai-9-3 --as=intern-lan</code></pre>
 <tr><td>Many Pods on one node fail together</td><td><code>debug node/…</code> (needs high privilege, ask whoever is on call)</td></tr>
 </tbody></table>
 
-<h3>cuongthai.com: how it works with Compose, and when you need this</h3>
-<p>cuongthai.com runs Docker Compose on one VPS. The “bring your tools in” idea already works with Docker: start a temporary container that borrows the network and PID space of a running one. (Not run in this lesson — it needs Docker; replace <code>&lt;container&gt;</code> with a name from <code>docker ps</code>.)</p>
+<h3>Debugging a single host</h3>
+<p>The “bring your tools in” idea already works with Docker: start a temporary container that borrows the network and PID space of a running one. (Not run in this lesson — it needs Docker; replace <code>&lt;container&gt;</code> with a name from <code>docker ps</code>.)</p>
 <pre><code class="language-bash">docker run --rm -it --pid=container:&lt;container&gt; --network=container:&lt;container&gt; &#92;
   --cap-add=SYS_PTRACE busybox:1.36 sh</code></pre>
 <p>The differences: <code>--rm</code> removes the container completely on exit; whoever can run <code>docker</code> on the VPS effectively has root, with no per-task RBAC layer. For one VPS and one operator that is enough. Kubernetes temporary containers pay off when many people touch the cluster: you can grant exactly the debug right, in exactly one namespace, without handing out SSH keys to servers.</p>
@@ -4207,7 +4187,8 @@ kubectl debug -n bai-9-3 -it labflow-api --image=busybox:1.36 &#92;
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — “Permission denied nghĩa là image hỏng”.</strong> Nghi phạm đầu tiên là container tạm khác UID/GID với app và không có <code>SYS_PTRACE</code> (hoặc có nhưng chạy non-root nên không có hiệu lực). Gõ <code>id</code> trong container tạm, so với <code>runAsUser</code>/<code>runAsGroup</code> của app, rồi mới nghi chuyện khác. Đừng nhảy ngay sang <code>sysadmin</code>.</p></div>
 
 <h3>8. App chết ngay khi bật: soi bằng bản sao</h3>
-<p>Pod đang <code>CrashLoopBackOff</code> (chết, chờ, bật lại, chết) thì container tạm không giúp mấy: tiến trình app đâu còn sống để nhìn. Ví dụ thật của cuongthai.com: ngày 18/08/2026, ảnh backend dựng nhầm Dockerfile (nền Alpine/musl nhưng engine Prisma bản glibc), build xanh, tráo xanh, rồi khởi động lại vô tận, API trả 502 khoảng bảy phút. Với lỗi kiểu đó, việc cần làm là <strong>bật đúng image ấy nhưng không cho nó chạy app</strong>, để vào xem và chạy tay từng bước. Dĩ nhiên trên production phải quay lui trước, điều tra sau.</p>
+<p>Pod đang <code>CrashLoopBackOff</code> (chết, chờ, bật lại, chết) thì container tạm không giúp mấy: tiến trình app đâu còn sống để nhìn. Với lỗi kiểu đó, việc cần làm là <strong>bật đúng image ấy nhưng không cho nó chạy app</strong>, để vào xem và chạy tay từng bước. Dĩ nhiên trên production phải quay lui trước, điều tra sau.</p>
+
 <p><code>--copy-to</code> tạo một Pod mới chép từ Pod cũ, cho bạn đổi lệnh khởi động (<code>--container=… -- lệnh</code>) hoặc đổi image (<code>--set-image</code>). Distroless có tag <code>debug-nonroot</code> kèm shell busybox:</p>
 <pre><code class="language-bash"># soi bản sao của Pod distroless, đổi sang image có shell và không chạy app
 kubectl debug -n bai-9-3 labflow-api -it --copy-to=labflow-api-soi &#92;
@@ -4235,7 +4216,6 @@ DEMO_TOKEN                 gốc: có                                     | bả
 Service labflow-api chọn   gốc: CÓ                                     | bản sao: KHÔNG</div>
 <p>Mô phỏng chỉ biến đổi manifest theo cách kubectl làm với <code>--profile=general</code>; nó không dựng Pod nào. Mất nhãn là <em>cố ý</em>: Service chọn Pod theo nhãn (<a href="/courses/kubernetes/learn?lessonSlug=k8s-3-1-service">bài 3.1</a>), nên khách không bị đưa vào bản thử. Probe cũng bị bỏ, để kubelet không giết cái shell của bạn.</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — “bản sao chỉ là đồ chơi”.</strong> Nó giữ nguyên biến môi trường, Secret và volume: vẫn nối vào database thật. Nếu bạn sao một <em>worker</em> gửi thông báo rồi để nó chạy đúng lệnh gốc, nó sẽ nhận việc thật và gửi thật (worker lấy việc từ hàng đợi, không cần Service). Còn thêm <code>--keep-labels</code> thì Service có thể đẩy khách vào bản đang tháo dở. Với Pod do Deployment quản lý còn thêm một rủi ro: bản sao giữ cả nhãn <code>pod-template-hash</code> nên khớp selector của ReplicaSet, bị ReplicaSet nhận nuôi, và vì dư số bản sao nên một Pod sẽ bị xoá, có thể chính là bản bạn đang soi.</p></div>
-<p>cuongthai.com đã nếm một chuyện cùng họ: ngày 10/10/2026, chạy test/dev ở máy cá nhân với khoá lưu trữ thật để lại rác test trên bucket production, và một lượt chạy tự động đã gửi email thật ra ngoài. “Môi trường phụ” cầm khoá thật thì hành động là thật.</p>
 
 <h3>9. Khi nghi lỗi ở node</h3>
 <p>Đĩa node đầy, log hệ thống lạ, kubelet trục trặc: không container nào trong Pod của bạn nhìn thấy. <code>kubectl debug node/…</code> tạo một Pod trên đúng node đó. Pod ấy được gì là tuỳ <code>--profile</code> (theo <code>profiles.go</code> bản 1.34):</p>
@@ -4318,8 +4298,8 @@ kubectl auth can-i get secrets -n bai-9-3 --as=intern-lan</code></pre>
 <tr><td>Nhiều Pod trên cùng node cùng lỗi</td><td><code>debug node/…</code> (cần quyền cao, hỏi người trực)</td></tr>
 </tbody></table>
 
-<h3>cuongthai.com: Compose thì làm thế nào, khi nào mới cần cái này</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS. Ý tưởng “mang đồ nghề vào” làm được ngay bằng Docker: chạy một container tạm mượn mạng và PID của container đang chạy. (Đoạn này không chạy trong bài — cần Docker; thay <code>&lt;container&gt;</code> bằng tên trong <code>docker ps</code>.)</p>
+<h3>Chẩn đoán trên một máy</h3>
+<p>Ý tưởng “mang đồ nghề vào” làm được ngay bằng Docker: chạy một container tạm mượn mạng và PID của container đang chạy. (Đoạn này không chạy trong bài — cần Docker; thay <code>&lt;container&gt;</code> bằng tên trong <code>docker ps</code>.)</p>
 <pre><code class="language-bash">docker run --rm -it --pid=container:&lt;container&gt; --network=container:&lt;container&gt; &#92;
   --cap-add=SYS_PTRACE busybox:1.36 sh</code></pre>
 <p>Khác biệt: <code>--rm</code> xoá sạch container sau khi thoát; ai chạy được <code>docker</code> trên VPS thì coi như đã có root, không có tầng RBAC theo từng việc. Một VPS và một người vận hành thì thế là đủ. Container tạm của Kubernetes đáng giá khi nhiều người cùng đụng vào cụm: cấp được đúng quyền gỡ lỗi, ở đúng namespace, không phải phát khoá SSH vào máy chủ.</p>
@@ -5157,11 +5137,7 @@ kubectl delete pod -n &lt;ns&gt; --field-selector status.phase=Failed</code></pr
 <table><thead><tr><th>Attack</th><th>Prevention and response</th></tr></thead><tbody><tr><td>Fill ephemeral disk so other Pods get evicted</td><td><code>ephemeral-storage</code> limits, ResourceQuota for disk, node disk alerts</td></tr><tr><td>With rights to create Pods, create many to swallow addresses</td><td>Tight rights to create Pods (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">lesson 8.1</a>), ResourceQuota on Pod count, alerts when a namespace grows unusually</td></tr><tr><td>Fire floods of DNS queries</td><td>Monitor queries per second (QPS) by source; isolate or delete the Pod causing it; add CoreDNS capacity or use NodeLocal DNSCache</td></tr></tbody></table>
 <p>NetworkPolicy (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-2-network-policy">lesson 8.2</a>) only narrows <em>which Pod may send to where</em>. It does not limit rate, so it cannot stop a flood from a Pod already allowed to call kube-dns, and a hijacked Pod usually still is.</p>
 
-<h3>13. For cuongthai.com: what one VPS does</h3>
-<div class="note-ct"><p>cuongthai.com runs Docker Compose on one VPS. On 18 August 2026 a deploy died halfway with <code>no space left on device</code> (the disk fell to 1.8 GB free while building Next.js). Earlier, the build cache had swollen to 7.6 GB on the very disk holding PostgreSQL. The current shields are building images on a home machine and a weekly disk-cleanup job.</p></div>
-<table><thead><tr><th>Done by hand today</th><th>Kubernetes can do it for you</th><th>It cannot</th></tr></thead><tbody><tr><td>Scheduled removal of old images</td><td>The kubelet removes unused images when the disk passes a threshold</td><td>Build cache (you should not build on a node)</td></tr><tr><td>One careless container eating the disk</td><td>Evicts that Pod based on its limit</td><td>PostgreSQL data growing on a persistent volume: you still monitor and expand it</td></tr></tbody></table>
-<p>Running out of IPs is hardly a problem for one VPS with a few containers, and Compose has no <code>ndots:5</code>. <strong>Do not move to Kubernetes just because a disk filled up</strong>: log rotation (<a href="/courses/docker/learn?lessonSlug=dk-11-3-log">Docker 11.3</a>), disk alerts and scheduled cleanup are enough. The mechanisms here pay off when several teams share many nodes and you cannot watch each machine.</p>
-
+<p>See also <a href="/courses/docker/learn?lessonSlug=dk-11-3-log">Docker 11.3</a>.</p>
 <h3>How it is done at a company</h3>
 <ul><li><strong>Plan the network before building the cluster:</strong> Pod range, Service range, slice size, expected node count, with no overlap with the company network. Record it in documentation and infrastructure code in Git.</li><li><strong>Default guard rails per namespace:</strong> LimitRange (defaults when a Pod forgets to declare) and ResourceQuota, reviewed like code and delivered by CI or GitOps.</li><li><strong>Early alerts:</strong> node disk percentage, the DiskPressure condition, free addresses in the subnet, CoreDNS latency and error rate.</li><li><strong>A runbook</strong> (incident handbook) with one page per case: symptom, commands to read, how to stop the bleeding, who may drain a node. On-call process will be covered in depth in the <a href="/courses/incident-response">Incident Response course</a>.</li><li><strong>Developers are usually read-only</strong> on production; changing nodes and <code>kube-system</code> belongs to the platform team.</li></ul>
 
@@ -5986,11 +5962,7 @@ kubectl delete pod -n &lt;ns&gt; --field-selector status.phase=Failed</code></pr
 <table><thead><tr><th>Kiểu phá</th><th>Cách phòng và xử lý</th></tr></thead><tbody><tr><td>Ghi đầy đĩa tạm để Pod khác bị đuổi</td><td>Limit <code>ephemeral-storage</code>, ResourceQuota cho đĩa, cảnh báo đĩa node</td></tr><tr><td>Có quyền tạo Pod thì tạo thật nhiều để ngốn địa chỉ</td><td>Quyền tạo Pod chặt (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">bài 8.1</a>), ResourceQuota số Pod, cảnh báo khi namespace tăng bất thường</td></tr><tr><td>Bắn hàng loạt câu hỏi DNS</td><td>Giám sát số truy vấn mỗi giây (QPS) theo nguồn; cô lập hoặc xoá Pod gây ra; tăng sức chứa CoreDNS hoặc dùng NodeLocal DNSCache</td></tr></tbody></table>
 <p>NetworkPolicy (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-2-network-policy">bài 8.2</a>) chỉ thu hẹp <em>Pod nào được gửi tới đâu</em>. Nó không giới hạn tốc độ, nên không chặn được dồn truy vấn từ một Pod đã được phép gọi kube-dns, mà Pod bị chiếm thường vẫn được phép.</p>
 
-<h3>13. Với cuongthai.com: một VPS thì làm thế nào</h3>
-<div class="note-ct"><p>cuongthai.com chạy Docker Compose trên một VPS. Ngày 18/08/2026, một lần deploy chết giữa chừng vì <code>no space left on device</code> (đĩa tụt còn 1,8 GB khi build Next.js). Trước đó, cache build từng phình 7,6 GB trên chính đĩa chứa PostgreSQL. Hiện lá chắn là build ảnh ở máy nhà và một job dọn đĩa hằng tuần.</p></div>
-<table><thead><tr><th>Việc đang làm tay</th><th>Kubernetes làm hộ được</th><th>Không làm hộ được</th></tr></thead><tbody><tr><td>Dọn ảnh cũ theo lịch</td><td>kubelet tự dọn ảnh không dùng khi đĩa quá ngưỡng</td><td>Cache của việc build (không nên build trên node)</td></tr><tr><td>Một container ghi bừa ăn hết đĩa</td><td>Đuổi đúng Pod theo limit</td><td>Dữ liệu PostgreSQL phình trên volume bền: vẫn phải giám sát và mở rộng</td></tr></tbody></table>
-<p>Hết IP gần như không phải chuyện của một VPS vài container, và Compose không có <code>ndots:5</code>. <strong>Đừng chuyển sang Kubernetes chỉ vì đĩa đầy</strong>: đặt xoay vòng log (<a href="/courses/docker/learn?lessonSlug=dk-11-3-log">Docker 11.3</a>), cảnh báo đĩa và dọn định kỳ là đủ. Cơ chế của bài này đáng giá khi nhiều đội chia nhau nhiều node và bạn không thể canh từng máy.</p>
-
+<p>Đọc thêm <a href="/courses/docker/learn?lessonSlug=dk-11-3-log">Docker 11.3</a>.</p>
 <h3>Ở công ty làm thế nào</h3>
 <ul><li><strong>Tính mạng trước khi dựng cụm:</strong> dải Pod, dải Service, cỡ lát, số node dự kiến, và không trùng với mạng công ty. Ghi vào tài liệu và mã hạ tầng trong Git.</li><li><strong>Rào mặc định cho mỗi namespace:</strong> LimitRange (giá trị mặc định khi Pod quên khai) và ResourceQuota, review như mã, đưa lên qua CI hoặc GitOps.</li><li><strong>Cảnh báo sớm:</strong> đĩa node theo phần trăm, điều kiện DiskPressure, số địa chỉ còn lại của subnet, thời gian trả lời và tỉ lệ lỗi của CoreDNS.</li><li><strong>Runbook</strong> (sổ tay xử lý sự cố) mỗi ca một trang: triệu chứng, lệnh đọc, cách cầm máu, ai có quyền drain node. Quy trình trực sự cố sẽ học kỹ ở <a href="/courses/incident-response">khoá Incident Response</a>.</li><li><strong>Dev thường chỉ được đọc</strong> trên production; sửa node và <code>kube-system</code> là việc của đội nền tảng.</li></ul>
 
@@ -7188,17 +7160,7 @@ CHƯA ĐẠT: 11 lỗi</div>
 <li>Rehearse IP exhaustion from lesson 9.4 on a separate kind cluster with a small address range.</li>
 </ul>
 
-<h3>9. How cuongthai.com does this, and when you do not need it</h3>
-<p>cuongthai.com runs Docker Compose on one VPS and does not use Kubernetes. Most of the spirit of this lab applies right now: <code>docker compose ps</code>, <code>docker compose logs</code>, <code>docker inspect</code> for the exit code; an evidence script; a runbook page in Git. Compared with real events:</p>
-<table><thead><tr><th>Real event</th><th>What the lab skills add</th><th>What Kubernetes does NOT do by itself</th></tr></thead><tbody>
-<tr><td>18/08/2026: image built with the wrong Dockerfile, backend restarting forever, API returned 502 for about seven minutes</td><td>Read the exit code and previous log; the runbook says "just deployed means roll back"</td><td>It cannot repair a broken image. A rollout with readiness only keeps the old version serving</td></tr>
-<tr><td>18/08/2026: a deploy died with <code>no space left on device</code></td><td>Per-Pod disk guard rails and node disk alerts</td><td><code>sizeLimit</code> does not clean build cache outside the cluster</td></tr>
-<tr><td>02/07/2026: a stale build missed a route and returned 404</td><td>A smoke test (calling the main routes after deploy) is still needed</td><td>The Pod stays Ready: a <code>/healthz</code> probe does not know a route is missing</td></tr>
-</tbody></table>
-<p>When it is not worth it yet: for one person, one VPS and a few containers, Compose, log rotation, one outside check and a one-page runbook are enough. Ephemeral containers, ServiceMonitor and eviction only matter once you are on a cluster.</p>
-<p><strong>"What if…?"</strong> If many things break at once right after a deploy, do not fix them one by one on production: roll the whole release back (<a href="/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout">2.2</a>, or revert in Git if you use <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">GitOps</a>), then investigate in a test environment. The lab lets you fix in place because it is a training ground.</p>
-<p><strong>The attacker's angle.</strong> Someone posing as a colleague asks you to "send me the whole log bundle so I can help": it may contain connection strings and tokens. Anyone allowed to add debug containers can read the app's environment and files. Defence: share only through company channels after masking; grant debug rights for a limited time (<a href="/courses/kubernetes/learn?lessonSlug=k8s-9-3-ephemeral">9.3</a>); if something leaked, rotate the secrets.</p>
-
+<p>See also <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout">2.2</a>, <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">GitOps</a>, <a href="/courses/kubernetes/learn?lessonSlug=k8s-9-3-ephemeral">9.3</a>.</p>
 <h3>How companies do it</h3>
 <ul>
 <li>Runbooks live in Git and are reviewed like code; each alert points to exactly one entry. Choosing which alerts may wake someone: <a href="/courses/observability-monitoring/learn?lessonSlug=obs-9-1-loi-hua-danh-thuc">Observability 9.1</a>. On-call practice will be covered in depth in the <a href="/courses/incident-response">Incident Response</a> course (being written).</li>
@@ -8413,17 +8375,7 @@ CHƯA ĐẠT: 11 lỗi</div>
 <li>Diễn tập hết IP theo bài 9.4 trên một cụm kind riêng có dải địa chỉ nhỏ.</li>
 </ul>
 
-<h3>9. cuongthai.com làm việc này thế nào, và khi nào không cần</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS, chưa dùng Kubernetes. Phần lớn tinh thần lab này dùng được ngay: <code>docker compose ps</code>, <code>docker compose logs</code>, <code>docker inspect</code> để xem mã thoát; một script gom bằng chứng; một tờ runbook trong Git. Đối chiếu với chuyện thật:</p>
-<table><thead><tr><th>Chuyện thật</th><th>Kỹ năng của lab giúp gì</th><th>Điều Kubernetes KHÔNG tự làm</th></tr></thead><tbody>
-<tr><td>18/08/2026: ảnh dựng nhầm Dockerfile, backend khởi động lại vô tận, API 502 khoảng bảy phút</td><td>Đọc mã thoát và log lần trước; runbook ghi “vừa deploy thì quay lui”</td><td>Không sửa được ảnh hỏng. Rollout có readiness chỉ giữ bản cũ còn phục vụ</td></tr>
-<tr><td>18/08/2026: deploy chết vì <code>no space left on device</code></td><td>Rào đĩa theo Pod và cảnh báo đĩa của node</td><td><code>sizeLimit</code> không dọn cache build ngoài cụm</td></tr>
-<tr><td>02/07/2026: bản build cũ không gắn route, trả 404</td><td>Smoke-test (gọi thử các route chính sau deploy) vẫn cần</td><td>Pod vẫn Ready: probe <code>/healthz</code> không biết route nào thiếu</td></tr>
-</tbody></table>
-<p>Khi nào chưa đáng: một người, một VPS, vài container thì Compose, xoay vòng log, một phép kiểm từ bên ngoài và một runbook một trang là đủ. Container gỡ lỗi tạm, ServiceMonitor và eviction chỉ có nghĩa khi đã ở trên cụm.</p>
-<p><strong>“Nếu… thì sao?”</strong> Nếu nhiều thứ hỏng cùng lúc ngay sau một lần deploy thì đừng sửa từng lỗi trên production: quay lui cả bản (<a href="/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout">2.2</a>, hoặc revert trong Git nếu dùng <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">GitOps</a>), rồi điều tra ở môi trường thử. Lab cho bạn sửa tại chỗ vì đây là chỗ tập.</p>
-<p><strong>Góc kẻ xấu.</strong> Người giả làm đồng nghiệp xin “gửi mình nguyên gói log để xem giúp”: gói đó có thể chứa chuỗi kết nối và token. Người có quyền thêm container gỡ lỗi có thể đọc biến môi trường và tệp của app. Phòng: chỉ gửi qua kênh của công ty sau khi che; cấp quyền gỡ lỗi có thời hạn (<a href="/courses/kubernetes/learn?lessonSlug=k8s-9-3-ephemeral">9.3</a>); lộ rồi thì đổi (rotate) bí mật.</p>
-
+<p>Đọc thêm <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout">2.2</a>, <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">GitOps</a>, <a href="/courses/kubernetes/learn?lessonSlug=k8s-9-3-ephemeral">9.3</a>.</p>
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Runbook nằm trong Git, được review như mã; mỗi cảnh báo trỏ tới đúng một mục. Cách chọn cảnh báo nào được đánh thức người: <a href="/courses/observability-monitoring/learn?lessonSlug=obs-9-1-loi-hua-danh-thuc">Observability 9.1</a>. Quy trình trực sẽ học kỹ ở khoá <a href="/courses/incident-response">Incident Response</a> (đang soạn).</li>
@@ -8843,7 +8795,6 @@ node chay/k8s-9-5-lab/02-chay-that.mjs solution</code></pre>
 </div>
 
 <div class="note-ct">
-<p><strong>And <code>cuongthai.com</code>?</strong> It runs Docker Compose on one VPS (virtual private server). On 18/08/2026 a backend image built from the wrong Dockerfile restarted endlessly and the API returned 502 for about seven minutes. Kubernetes would not make that image work; a rollout with a readiness probe (the “ready for traffic?” check) could keep the old Pods serving while the new ones fail. On one VPS the same habits are enough: container status and exit code, logs, a smoke test (a few key requests after deploy), disk alerts. Move to a cluster when several machines and teams make doing this by hand too slow.</p>
 </div>
 
 <a class="link-card" href="https://kubernetes.io/docs/concepts/containers/images/" target="_blank" rel="noopener">
@@ -8917,7 +8868,6 @@ node chay/k8s-9-5-lab/02-chay-that.mjs solution</code></pre>
 </div>
 
 <div class="note-ct">
-<p><strong>Còn <code>cuongthai.com</code>?</strong> Nó chạy Docker Compose trên một VPS (máy chủ ảo). Ngày 18/08/2026, một ảnh backend dựng nhầm Dockerfile khởi động lại vô tận và API trả 502 khoảng bảy phút. Kubernetes không làm ảnh đó chạy được; một lượt rollout (thay bản dần dần) có readiness probe (câu hỏi “nhận khách được chưa”) có thể giữ Pod cũ phục vụ trong lúc Pod mới hỏng. Với một VPS, cùng thói quen đó là đủ: xem trạng thái và mã thoát của container, đọc log, smoke-test (gọi thử vài request cốt lõi sau deploy), cảnh báo đĩa. Chỉ nên lên cụm khi nhiều máy và nhiều đội khiến việc làm tay quá chậm.</p>
 </div>
 
 <a class="link-card" href="https://kubernetes.io/docs/concepts/containers/images/" target="_blank" rel="noopener">
@@ -8963,7 +8913,7 @@ node chay/k8s-9-5-lab/02-chay-that.mjs solution</code></pre>
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "unauthorized is the registry refusing the node for lack of valid credentials. A Pod can only refer to a pull Secret in its own namespace, so create one in shop (type kubernetes.io/dockerconfigjson) and add imagePullSecrets to the template; the rollout then creates new Pods. The container has never run, so there are no logs. A memory limit does not affect logging in to a registry, and new Pods from the same template fail the same way.|||unauthorized nghĩa là registry từ chối vì node không đưa ra được thông tin đăng nhập hợp lệ. Pod chỉ trỏ được tới Secret kéo ảnh trong chính namespace của nó, nên phải tạo một cái trong shop (kiểu kubernetes.io/dockerconfigjson) và thêm imagePullSecrets vào khuôn; rollout (thay bản dần) sẽ tạo Pod mới. Container chưa chạy lần nào nên không có log. Limit bộ nhớ không liên quan tới việc đăng nhập kho, còn Pod mới từ cùng khuôn thì hỏng y như cũ."
+            "explanation": "Unauthorized is the registry refusing the node for lack of valid credentials. A Pod can only refer to a pull Secret in its own namespace, so create one in shop (type kubernetes.io/dockerconfigjson) and add imagePullSecrets to the template; the rollout then creates new Pods. The container has never run, so there are no logs. A memory limit does not affect logging in to a registry, and new Pods from the same template fail the same way.|||Unauthorized nghĩa là registry từ chối vì node không đưa ra được thông tin đăng nhập hợp lệ. Pod chỉ trỏ được tới Secret kéo ảnh trong chính namespace của nó, nên phải tạo một cái trong shop (kiểu kubernetes.io/dockerconfigjson) và thêm imagePullSecrets vào khuôn; rollout (thay bản dần) sẽ tạo Pod mới. Container chưa chạy lần nào nên không có log. Limit bộ nhớ không liên quan tới việc đăng nhập kho, còn Pod mới từ cùng khuôn thì hỏng y như cũ."
           },
           {
             "question": "room-api restarts again and again and shows CrashLoopBackOff. Last State: Completed, exit code 0. Events: \"Liveness probe failed\" (HTTP 404), then \"Killing\". The probe asks /health; the app only serves /healthz, and on SIGTERM it closes cleanly and exits 0. What should you do?|||room-api khởi động lại liên tục và hiện CrashLoopBackOff (sập lặp, chờ lâu dần). Last State (lần chạy trước): Completed, mã thoát 0. Events: \"Liveness probe failed\" (HTTP 404), rồi \"Killing\". Probe (câu hỏi thăm sức khoẻ) gọi /health; app chỉ có /healthz, và khi nhận SIGTERM (tín hiệu xin tắt) nó đóng êm rồi thoát 0. Nên làm gì?",
@@ -9004,7 +8954,7 @@ node chay/k8s-9-5-lab/02-chay-that.mjs solution</code></pre>
           {
             "question": "An intern is bound to a Role in shop that allows get/list/watch on pods, patch on pods/ephemeralcontainers and create/get on pods/attach, with nothing on secrets. Pod room-api mounts Secret db-password as a volume, and no admission rule restricts debug containers. A teammate says the password is safe. Is it?|||Một thực tập sinh được gắn Role ở namespace shop: get/list/watch trên pods, patch trên pods/ephemeralcontainers, create/get trên pods/attach, không có gì trên secrets. Pod room-api gắn Secret db-password thành volume, và không có luật admission (cửa kiểm lúc nhận) nào siết container gỡ lỗi. Bạn cùng nhóm bảo mật khẩu vẫn an toàn. Đúng không?",
             "options": [
-              "No: a debug container can mount that same volume through --custom and read the file|||Không: container gỡ lỗi gắn được đúng volume đó bằng --custom rồi đọc tệp",
+              "No: a debug container can mount that same volume through --custom and read the file|||Không. Container gỡ lỗi có thể dùng --custom để gắn đúng volume chứa tệp rồi đọc nội dung",
               "Yes: without get on secrets, no container added by the intern can see its content|||Đúng: không có quyền get secrets thì container do bạn ấy thêm không thấy được nội dung",
               "Yes: a debug container has its own filesystem and may never mount the Pod volumes|||Đúng: container gỡ lỗi có hệ tệp riêng và không bao giờ gắn được volume của Pod",
               "No: patch on pods/ephemeralcontainers silently includes get on every Secret|||Không: quyền patch pods/ephemeralcontainers ngầm kèm get trên mọi Secret"
@@ -9018,7 +8968,7 @@ node chay/k8s-9-5-lab/02-chay-that.mjs solution</code></pre>
             "options": [
               "Raise maxPods on worker-2, so the kubelet is allowed to start more Pods there|||Tăng maxPods trên worker-2, để kubelet được phép chạy thêm Pod ở đó",
               "Raise the CPU request of the Pod, so the scheduler reserves an address for it|||Tăng request CPU của Pod, để bộ lập lịch giữ sẵn cho nó một địa chỉ",
-              "Check the Pod IP range of the node or subnet; enlarge it or add a node with free addresses|||Kiểm dải IP Pod của node hoặc subnet; mở rộng dải hoặc thêm node còn địa chỉ trống",
+              "Check the Pod IP range of the node or subnet; enlarge it or add a node with free addresses|||Kiểm dải IP Pod. Mở rộng dải hoặc thêm node còn IP",
               "Fix the image name or tag and roll out again, since the container was never created|||Sửa tên hoặc tag ảnh rồi rollout lại, vì container chưa hề được tạo ra"
             ],
             "correctIndex": 2,

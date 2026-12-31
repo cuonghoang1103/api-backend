@@ -319,17 +319,8 @@ kubectl delete namespace labflow-dev</code></pre>
 <pre><code class="language-bash"><span class="tok-comment"># Delete the Deployment object while keeping its ReplicaSet and Pods alive</span>
 kubectl -n labflow-dev delete deployment labflow-api --cascade=orphan</code></pre>
 
-<h3>8. Real-world comparison: cuongthai.com, and when you do NOT need a Deployment</h3>
-<div class="note-ct">
-<p>Let us hold Kubernetes Deployment up against the real production incidents of <strong>cuongthai.com</strong> (currently Cloudflare → nginx → Docker Compose on a single 6 GB RAM VPS):</p>
-<ul>
-  <li><strong>06/07/2026 — two deploys raced and left an <code>Exited (137)</code> + orphan container:</strong> on Kubernetes, desired state lives in one central store (<code>etcd</code>) with optimistic concurrency via <code>resourceVersion</code> (each record in <code>etcd</code> carries a version number, and any write based on a stale version is rejected), and a single Deployment controller reconciles it. Two concurrent <code>kubectl apply</code> runs do not spawn "orphan Docker containers" outside controller tracking — though you still need CI/GitOps locking so two pipelines do not push conflicting image tags (<strong>Lesson 7.2</strong>, <code>k8s-7-2-gitops</code>).</li>
-  <li><strong>18/08/2026 — wrong Dockerfile (Alpine/musl with a glibc Prisma engine) caused ~7 minutes of HTTP 502:</strong> does a Deployment alone prevent this? <strong>No.</strong> If the image crashes on boot, the new Pod enters <code>CrashLoopBackOff</code> (covered in <strong>Lesson 9.1</strong>, <code>k8s-9-1-go-loi</code>). What changes on Kubernetes is that <em>when combined</em> with multiple replicas, rolling updates (<strong>Lesson 2.2</strong>, <code>k8s-2-2-rollout</code>), and a proper <code>readinessProbe</code> (<strong>Lesson 6.1</strong>, <code>k8s-6-1-probe</code>), Kubernetes refuses to terminate the old healthy Pods when the new Pod fails readiness — avoiding the 7-minute 502 outage. Still, a pre-push smoke check on the built image remains essential.</li>
-  <li><strong>03/07/2026 — database schema lagged behind the new backend image (HTTP 500):</strong> a Deployment has no concept of database migrations. Running schema migrations safely before rollout requires a dedicated step such as a Kubernetes <strong>Job</strong> (<strong>Lesson 2.4</strong>, <code>k8s-2-4-jobs</code>).</li>
-</ul>
-<p><strong>When you do NOT need Kubernetes Deployment:</strong> on cuongthai.com's single 6 GB VPS, Docker Compose with <code>restart: unless-stopped</code> already revives a crashed backend container automatically. Running 3 replicas on the <em>same</em> VPS will still go down together if that VPS crashes or runs out of disk (as happened on 18/08/2026 when disk dropped to 1.8 GB). A Kubernetes Deployment pays off once you run across <strong>multiple worker nodes</strong> (so losing a machine moves Pods to surviving machines) or operate many services that need standardized rollouts, scaling, and isolation.</p>
-</div>
-
+<h3>8. A rollout with a missing column</h3>
+<p>Giả sử LabFlow adds a booking field. The first new Pod returns 500 because its query references a column that the database does not have yet. A Deployment counts replicas. Run the migration first and wait for success, then release the code. Keep the old version compatible with the new schema until the rollout ends.</p>
 <h3>9. Attacker angle and real-world incidents</h3>
 <p><strong>What an attacker does with Deployment write access:</strong> if an attacker steals a kubeconfig or abuses an overly permissive ServiceAccount with <code>update/patch</code> rights on <code>deployments</code>, two attacks happen in seconds:</p>
 <ul>
@@ -407,7 +398,7 @@ kubectl -n labflow-dev delete deployment labflow-api --cascade=orphan</code></pr
   <li>Deployment, ReplicaSet, and Pods connect through <strong>label selectors</strong> (immutable in <code>apps/v1</code>, must match <code>template.metadata.labels</code>), <strong><code>pod-template-hash</code></strong>, and <strong><code>ownerReferences</code></strong>.</li>
   <li>Changing a Pod's label detaches it from its ReplicaSet and Service so you can debug it live without downtime; conversely, an unowned Pod matching a ReplicaSet's full selector gets adopted, causing the ReplicaSet to delete one excess Pod (often the newest or unready one, not guaranteed to be the newly created copy).</li>
   <li>A Deployment alone does not save hung processes (needs probes, Lesson 6.1), bad images (needs rolling updates + readiness + pre-push checks), or stateful databases (needs StatefulSet, Lesson 5.2).</li>
-  <li>For a single VPS like cuongthai.com, Docker Compose with <code>restart: unless-stopped</code> already handles single-host restarts; Kubernetes Deployments shine when you span multiple nodes or operate many services via GitOps.</li>
+  <li>For a single VPS, Docker Compose with <code>restart: unless-stopped</code> already handles single-host restarts; Kubernetes Deployments shine when you span multiple nodes or operate many services via GitOps.</li>
 </ul>
 
 <a class="link-card" href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" target="_blank" rel="noopener">
@@ -726,17 +717,8 @@ kubectl delete namespace labflow-dev</code></pre>
 <pre><code class="language-bash"><span class="tok-comment"># Xoá đối tượng Deployment nhưng giữ nguyên ReplicaSet và các Pod đang chạy</span>
 kubectl -n labflow-dev delete deployment labflow-api --cascade=orphan</code></pre>
 
-<h3>8. Đối chiếu thực tế với cuongthai.com — và khi nào KHÔNG cần Deployment</h3>
-<div class="note-ct">
-<p>Hãy đặt Deployment của Kubernetes cạnh chính các sự cố thật đã xảy ra trên <strong>cuongthai.com</strong> (kiến trúc hiện tại: Cloudflare → nginx → Docker Compose trên MỘT VPS 6 GB RAM):</p>
-<ul>
-  <li><strong>Sự cố 06/07/2026 — hai lượt deploy đua nhau tạo lại backend gây <code>Exited (137)</code> + container mồ côi:</strong> trên Kubernetes, trạng thái mong muốn nằm tập trung trong <code>etcd</code> với kiểm soát đồng thời lạc quan (optimistic concurrency) qua <code>resourceVersion</code> — mỗi bản ghi trong <code>etcd</code> mang một số phiên bản, nên lệnh ghi đè khi số phiên bản đã cũ sẽ bị từ chối — và chỉ một Deployment controller duy nhất điều phối theo tuần tự nên không sinh ra "container mồ côi" ngoài tầm kiểm soát như hai script SSH chạy chồng nhau. Tuy nhiên bạn vẫn cần chốt khoá ở CI/GitOps để hai pipeline không đẩy đè hai thẻ ảnh xung đột lên nhau (<strong>Bài 7.2</strong>, <code>k8s-7-2-gitops</code>).</li>
-  <li><strong>Sự cố 18/08/2026 — dựng nhầm Dockerfile (Alpine/musl với engine Prisma bản glibc) làm API chết 502 khoảng bảy phút:</strong> riêng một mình Deployment CÓ chặn được vụ này không? <strong>Không.</strong> Nếu ảnh lỗi không khởi động nổi, Pod mới vẫn rơi vào vòng lặp khởi động lại <code>CrashLoopBackOff</code> (học cách gỡ ở <strong>Bài 9.1</strong>, <code>k8s-9-1-go-loi</code>). Điểm khác biệt của Kubernetes là <em>khi kết hợp</em> nhiều bản sao + cập nhật dần (<strong>Bài 2.2</strong>, <code>k8s-2-2-rollout</code>) + <code>readinessProbe</code> (<strong>Bài 6.1</strong>, <code>k8s-6-1-probe</code>), cụm thấy Pod mới không sẵn sàng thì dừng việc tắt các Pod cũ khoẻ mạnh — giữ web sống thay vì sập 502 suốt bảy phút. Dù vậy, bài học "kiểm ảnh chạy được trước khi đẩy" vẫn không bao giờ thừa.</li>
-  <li><strong>Sự cố 03/07/2026 — schema CSDL đi sau ảnh backend mới gây lỗi 500:</strong> Deployment không hiểu gì về migration CSDL. Chạy migration an toàn trước khi bật bản mới cần một bước riêng như Kubernetes <strong>Job</strong> (<strong>Bài 2.4</strong>, <code>k8s-2-4-jobs</code>).</li>
-</ul>
-<p><strong>Khi nào KHÔNG cần Deployment của Kubernetes:</strong> với một VPS 6 GB RAM như cuongthai.com hiện nay, <code>restart: unless-stopped</code> trong Docker Compose đã đủ tự bật lại container backend khi tiến trình chết bất ngờ. Chạy 3 bản sao trên <em>cùng một VPS</em> thì lúc VPS mất nguồn hay đầy đĩa (như lần 18/08/2026 đĩa tụt còn 1,8 GB), cả 3 bản vẫn chết chung một lượt. Deployment chỉ thật sự đáng công vận hành khi bạn chạy trên <strong>nhiều worker node</strong> (mất một máy, Pod tự dạt sang máy còn sống) hoặc quản lý hàng chục dịch vụ cần chuẩn hoá cách rollout, co giãn và phân quyền.</p>
-</div>
-
+<h3>8. Triển khai khi thiếu cột</h3>
+<p>Giả sử LabFlow thêm một trường đặt phòng. Pod mới đầu tiên trả 500 vì truy vấn gọi cột chưa có trong CSDL. Deployment chỉ theo dõi số bản sao. Hãy chạy migration, chờ thành công rồi mới phát hành mã. Giữ schema mới tương thích với bản cũ đến hết lượt triển khai.</p>
 <h3>9. Góc kẻ xấu và bài học từ sự cố thật</h3>
 <p><strong>Kẻ xấu làm gì nếu chiếm được quyền ghi Deployment?</strong> Nếu lộ kubeconfig hoặc một ServiceAccount bị cấp quá tay quyền <code>update/patch</code> trên tài nguyên <code>deployments</code>, hai kịch bản tấn công xảy ra ngay tức thì:</p>
 <ul>
@@ -814,7 +796,7 @@ kubectl -n labflow-dev delete deployment labflow-api --cascade=orphan</code></pr
   <li>Ba tầng Deployment → ReplicaSet → Pod gắn kết với nhau bằng <strong>label selector</strong> (bất biến ở <code>apps/v1</code>, phải khớp <code>template.metadata.labels</code>), <strong><code>pod-template-hash</code></strong> và <strong><code>ownerReferences</code></strong>.</li>
   <li>Đổi nhãn một Pod đang chạy sẽ tách nó khỏi ReplicaSet và Service để bạn debug an toàn không downtime; ngược lại, Pod vô chủ mang đủ bộ nhãn khớp selector của ReplicaSet sẽ bị nhận nuôi, khiến ReplicaSet xoá bớt một trong các Pod đang thừa (thường là Pod mới nhất hoặc chưa Ready, không bảo đảm là chính Pod vừa tạo).</li>
   <li>Riêng Deployment không cứu được tiến trình treo cứng (cần probe — Bài 6.1), không tự chữa ảnh bị lỗi build (cần rolling update + readiness + chốt kiểm ảnh), và không dùng cho CSDL có trạng thái (cần StatefulSet — Bài 5.2).</li>
-  <li>Trên một VPS duy nhất như cuongthai.com, Docker Compose với <code>restart: unless-stopped</code> đã đủ xử lý crash trên một máy; Deployment phát huy hết sức mạnh khi cụm có nhiều worker node hoặc nhiều dịch vụ vận hành qua GitOps.</li>
+  <li>Trên một VPS duy nhất, Docker Compose với <code>restart: unless-stopped</code> đã đủ xử lý crash trên một máy; Deployment phát huy hết sức mạnh khi cụm có nhiều worker node hoặc nhiều dịch vụ vận hành qua GitOps.</li>
 </ul>
 
 <a class="link-card" href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" target="_blank" rel="noopener">
@@ -859,7 +841,7 @@ kubectl -n labflow-dev delete deployment labflow-api --cascade=orphan</code></pr
 <div class="kv"><span class="k">available</span><span class="v">A Pod that has stayed Ready for at least <code>minReadySeconds</code>.</span></div>
 <div class="kv"><span class="k">revision</span><span class="v">Each distinct Pod template is one ReplicaSet carrying a revision number.</span></div>
 </div>
-<p>On cuongthai.com today (Cloudflare → nginx → Docker Compose on one VPS), the swap is a hand-run script: pull the image, recreate the container, then smoke-test (call a few critical routes). A Deployment moves two jobs into the cluster: replacing Pods gradually, and halting when the new version does not come up. The smoke test remains your job.</p>
+<p>A Deployment replaces Pods gradually. Test the actual booking route after the rollout, even when the health check succeeds.</p>
 
 <h3>2. What actually triggers a rollout?</h3>
 <p>The rule from the official docs: a rollout happens <strong>if and only if <code>spec.template</code></strong> (the Pod template) changes, for example the image, an environment variable or a template label. Changing <code>replicas</code> is only scaling: no rollout, no new revision.</p>
@@ -1198,10 +1180,8 @@ kubectl rollout history deployment/labflow-api -n labflow-dev</code></pre>
 </ul>
 <div class="pitfall co-tieu-de"><p><strong>Trap — thinking <code>rollout undo</code> finishes the job.</strong> The cluster went back, but the YAML in Git still names the broken version. The next <code>kubectl apply</code> (yours, a teammate's or CI's) brings it back. Avoid it: treat <code>undo</code> as stopping the bleeding, then <code>git revert</code> the manifest right away. With GitOps (<a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">lesson 7.2</a>), a real rollback is a revert in Git.</p></div>
 
-<h3>11. Compared with cuongthai.com, and when you do NOT need this</h3>
-<div class="note-ct"><p><strong>18/08/2026:</strong> the backend image was built from the wrong Dockerfile; build and swap were green, then the backend restarted forever and the API returned 502 for about seven minutes. With a Deployment that has a readinessProbe and <code>maxUnavailable: 0</code>, such a new Pod never becomes available, so the old version keeps serving. <strong>03/07/2026:</strong> the schema lagged behind the new image and caused 500 errors. A rolling update does <em>not</em> fix that; migration order does. <strong>06/07/2026:</strong> two deploys raced. A cluster rolls over to whichever template arrived last, without knowing whether that code is newer; you still need a single deploy path. <strong>02/07/2026:</strong> a stale build lacked a route. A probe on <code>/</code> would stay green, so the smoke test is still needed.</p></div>
-<p>On one VPS with Compose, a swap script plus a smoke test and old image tags you can still pull are enough for an SWP391 project or a personal site that tolerates a few seconds of interruption. This mechanism pays off when you run several replicas, deploy often, cannot afford interruptions, and already have a cluster for other reasons. Building a cluster just to get <code>rollout undo</code> is not worth it.</p>
-
+<h3>11. Checking a rollback</h3>
+<p>Compare the live image with the tag in Git. If they differ, what image will the next rollout use?</p>
 <h3>12. The attacker's view and the limits of the undo button</h3>
 <p>Whoever can edit a Deployment can replace the running code: one command swaps in a strange image and Kubernetes obediently rolls it out. The change-cause line is free text that anyone can write, so it is <strong>not an audit log</strong>. Revision history also keeps old vulnerable images: rolling back can bring a patched hole back. Defences: least privilege (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">lesson 8.1</a>), allow only trusted images (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-4-chuoi-cung-ung">lesson 8.4</a>), review manifests.</p>
 <p>Remember too that <code>rollout undo</code> reverts only the <em>application</em>. On 14/03/2023 Reddit was down for hours while upgrading a cluster from 1.23 to 1.24 (the "Pi-Day" outage, listed on <a href="https://k8s.af/" target="_blank" rel="noopener">k8s.af</a>): a network configuration selected nodes by a label the new version no longer had. No rollout command reverts a cluster upgrade. Lesson: each kind of change needs its own way back, prepared in advance.</p>
@@ -1702,7 +1682,7 @@ try {
 <div class="kv"><span class="k">available (sẵn sàng thật)</span><span class="v">Pod đã Ready (sẵn sàng nhận khách) liên tục đủ <code>minReadySeconds</code> giây.</span></div>
 <div class="kv"><span class="k">revision (số phiên bản triển khai)</span><span class="v">Mỗi khuôn Pod khác nhau là một ReplicaSet mang một số revision.</span></div>
 </div>
-<p>Với cuongthai.com hôm nay (Cloudflare → nginx → Docker Compose trên một VPS), việc "tráo" là một script chạy tay: kéo ảnh về, tạo lại container, rồi smoke-test (gọi thử vài đường dẫn quan trọng). Deployment đưa vào cụm hai việc: tráo dần từng Pod, và dừng tráo khi bản mới không lên được. Smoke-test thì vẫn là việc của bạn.</p>
+<p>Deployment thay Pod dần. Sau rollout, hãy gọi thử route đặt phòng dù kiểm tra sức khoẻ đã thành công.</p>
 
 <h3>2. Cái gì mới kích hoạt một lượt rollout?</h3>
 <p>Quy tắc ngắn gọn từ tài liệu chính thức: rollout xảy ra <strong>khi và chỉ khi <code>spec.template</code></strong> (khuôn đúc Pod) thay đổi, ví dụ đổi ảnh, biến môi trường hay nhãn trong khuôn. Đổi <code>replicas</code> chỉ là co giãn: không rollout, không revision mới.</p>
@@ -2041,10 +2021,8 @@ kubectl rollout history deployment/labflow-api -n labflow-dev</code></pre>
 </ul>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — <code>rollout undo</code> xong là hết việc.</strong> Cụm đã lùi nhưng tệp YAML trong Git vẫn ghi bản hỏng. Lần <code>kubectl apply</code> kế tiếp (của bạn, đồng đội hay CI) đưa bản hỏng trở lại. Cách tránh: coi <code>undo</code> là cầm máu, rồi <code>git revert</code> manifest ngay. Với GitOps (<a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">bài 7.2</a>), quay lui đúng nghĩa là revert trong Git.</p></div>
 
-<h3>11. Đối chiếu với cuongthai.com, và khi nào KHÔNG cần</h3>
-<div class="note-ct"><p><strong>18/08/2026:</strong> ảnh backend dựng nhầm Dockerfile, build và tráo đều xanh rồi backend khởi động lại vô tận, API trả 502 khoảng bảy phút. Với Deployment có readinessProbe và <code>maxUnavailable: 0</code>, Pod mới kiểu đó không đạt available, nên bản cũ tiếp tục phục vụ. <strong>03/07/2026:</strong> schema đi sau ảnh mới gây lỗi 500. Rolling update <em>không</em> chữa được; đó là việc của thứ tự migration. <strong>06/07/2026:</strong> hai lượt deploy đua nhau. Cụm sẽ rollover sang khuôn được gửi sau cùng, nhưng không biết khuôn đó có mới hơn về mã hay không; vẫn cần một đường deploy duy nhất. <strong>02/07/2026:</strong> bản build cũ thiếu route. Probe gọi <code>/</code> vẫn xanh, nên smoke-test vẫn cần.</p></div>
-<p>Với một VPS và Compose, script tráo container cộng smoke-test và thẻ ảnh cũ còn kéo được là đủ cho đồ án SWP391 hay một web cá nhân chấp nhận vài giây gián đoạn. Cơ chế này đáng dùng khi bạn chạy nhiều bản sao, deploy thường xuyên, không được phép gián đoạn, và đã có cụm vì những lý do khác. Dựng cụm chỉ để có <code>rollout undo</code> thì không đáng.</p>
-
+<h3>11. Kiểm tra sau khi quay lui</h3>
+<p>So sánh ảnh đang chạy với thẻ trong Git. Nếu chúng khác nhau, lần triển khai tiếp theo sẽ dùng ảnh nào?</p>
 <h3>12. Góc kẻ xấu và giới hạn của nút quay lui</h3>
 <p>Ai sửa được Deployment là thay được mã đang chạy: một lệnh đổi ảnh sang ảnh lạ, và Kubernetes ngoan ngoãn rollout nó đúng nhịp. Dòng change-cause là chữ tự do, ai ghi gì cũng được, nên <strong>không phải nhật ký kiểm toán</strong>. Lịch sử revision cũng giữ cả ảnh cũ có lỗ hổng: quay lui có thể mang lỗ hổng đã vá trở lại. Cách phòng: quyền tối thiểu (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">bài 8.1</a>), chỉ cho phép ảnh tin cậy (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-4-chuoi-cung-ung">bài 8.4</a>), manifest đi qua review.</p>
 <p>Cũng nên nhớ <code>rollout undo</code> chỉ lùi <em>ứng dụng</em>. Ngày 14/03/2023, Reddit sập nhiều giờ khi nâng cụm từ 1.23 lên 1.24 (sự cố "Pi-Day", có trong danh mục <a href="https://k8s.af/" target="_blank" rel="noopener">k8s.af</a>): một cấu hình mạng chọn node theo nhãn mà bản mới không còn. Không lệnh rollout nào lùi được một lần nâng cấp cụm. Bài học: mỗi loại thay đổi cần đường lùi riêng, chuẩn bị trước.</p>
@@ -3029,10 +3007,8 @@ kubectl delete namespace labflow-release</code></pre>
 <li><strong>The canary is green but users still complain?</strong> The bug may be on a rarely called route, hidden by the majority. Measure per route, not only the total.</li>
 </ul>
 
-<h3>13. For cuongthai.com, and when you do NOT need it</h3>
-<div class="note-ct"><p>cuongthai.com runs Docker Compose on one VPS, swaps containers, then smoke-tests. On <strong>18/08/2026</strong> a backend image built from the wrong Dockerfile made the API return 502 for about seven minutes: had the new version been started beside the old one and required to pass readiness and a preview smoke test, it would never have received users. On <strong>02/07/2026</strong> a stale build lacked a route: a smoke test on a preview <em>before</em> switching catches that. On <strong>03/07/2026</strong> the schema lagged behind the new image: neither blue-green nor canary fixes that. On <strong>10/10/2026</strong> tests on a personal machine used real keys, littered the production bucket and sent real email: a preview wired to real storage and email causes the same kind of accident.</p></div>
-<p>On one VPS the blue-green idea works without Kubernetes: run two sets of containers, change the target in the nginx configuration and reload. The condition is enough memory for both at once. For a SWP391 project or a personal site, swapping containers, smoke-testing and keeping the old image tag is usually enough. Blue-green pays off when interruption and slow rollback cause real damage; canary pays off when there is enough traffic to measure and someone reads the measurements.</p>
-
+<h3>13. Checking the canary</h3>
+<p>Compare error rates by version. A healthy average can hide a high failure rate in a small group.</p>
 <h3>14. The attacker's view, and one release everywhere at once</h3>
 <ul>
 <li><strong>Slipping a Pod behind a Service.</strong> Whoever can create a Pod with labels matching the selector in the namespace may get that Pod real requests and read their data. Whoever can edit the Service can steer every user elsewhere. Defence: least privilege (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">lesson 8.1</a>), separate namespaces, reviewed manifests.</li>
@@ -3856,10 +3832,8 @@ kubectl delete namespace labflow-release</code></pre>
 <li><strong>Canary xanh nhưng người dùng vẫn kêu?</strong> Có thể lỗi chỉ ở một đường ít người gọi, bị số đông che. Đo theo từng route, không chỉ tổng.</li>
 </ul>
 
-<h3>13. Với cuongthai.com, và khi nào KHÔNG cần</h3>
-<div class="note-ct"><p>cuongthai.com chạy Docker Compose trên một VPS, tráo container rồi smoke-test. <strong>18/08/2026</strong> ảnh backend dựng nhầm Dockerfile làm API trả 502 khoảng bảy phút: nếu bản mới được dựng cạnh bản cũ và phải qua readiness cùng smoke-test trên preview, nó không bao giờ được nhận khách. <strong>02/07/2026</strong> bản build cũ thiếu route: smoke-test vào preview <em>trước khi</em> chuyển bắt được. <strong>03/07/2026</strong> schema đi sau ảnh mới: blue-green và canary không chữa được. <strong>10/10/2026</strong> test ở máy cá nhân dùng khoá thật làm rác bucket production và gửi email thật: bản preview nối kho và email thật cũng gây đúng loại tai nạn đó.</p></div>
-<p>Trên một VPS, ý tưởng blue-green vẫn làm được không cần Kubernetes: chạy hai bộ container, đổi đích trong cấu hình nginx rồi reload. Điều kiện là máy đủ bộ nhớ cho hai bản cùng lúc. Với đồ án SWP391 hay web cá nhân, tráo container, smoke-test và giữ thẻ ảnh cũ thường là đủ. Blue-green đáng khi gián đoạn và lùi chậm gây thiệt hại thật; canary đáng khi có đủ lưu lượng để đo và có người đọc số đo.</p>
-
+<h3>13. Kiểm tra bản canary</h3>
+<p>So sánh tỷ lệ lỗi theo phiên bản. Số trung bình có thể che mất tỷ lệ lỗi cao ở nhóm thử nghiệm nhỏ.</p>
 <h3>14. Góc kẻ xấu, và một lần phát hành cùng lúc khắp nơi</h3>
 <ul>
 <li><strong>Chen Pod vào sau Service.</strong> Ai tạo được Pod mang nhãn khớp selector trong namespace, Pod đó có thể được nhận request thật và đọc dữ liệu trong request. Ai sửa được Service thì lái toàn bộ khách đi chỗ khác. Phòng: quyền tối thiểu (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">bài 8.1</a>), tách namespace, review manifest.</li>
@@ -4459,7 +4433,6 @@ exit 1</code></pre>
 <div class="pitfall co-tieu-de"><p><strong>Trap — relying only on <code>kubectl wait --for=condition=complete</code>.</strong> If the Job fails, <code>complete</code> never becomes true and the command sits until <code>--timeout</code> without telling you it failed long ago. Avoid it: check both <code>Complete</code> and <code>Failed</code>, as the script does.</p></div>
 <p>What about the next version? A Job's <code>spec.template</code> <strong>cannot be changed</strong>. Change the image and apply it onto a Job of the same name and it is rejected with <code>field is immutable</code>. Apply the identical file again and nothing reruns. So: a new Job name per version. Remember too that once the TTL has deleted the Job, the next apply creates it and <strong>runs it again</strong>: one more reason for idempotent migrations. Helm and Argo CD have "hooks" for this ordering, coming in <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-1-helm">lesson 7.1</a> and <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">7.2</a>.</p>
 <p>Why not put the migration into the Deployment's <code>initContainers</code>? Because it runs <em>every time a Pod is created</em>: 4 replicas mean 4 runs, a replaced Pod adds another, and a rollback runs the old version's command.</p>
-<p><strong>A true story.</strong> On 03/07/2026 two automatic deploy processes of cuongthai.com raced each other and the feed returned 500 because the schema (database structure) lagged behind the new image. A Job plus a waiting step prevents "new app before its migration" <em>inside one chain</em>. It does <strong>not</strong> prevent two chains running side by side: two versions have two Job names and both get created. You still need a single deploy path, or a lock in CI.</p>
 
 <h3>7. Many similar tasks: completions and parallelism</h3>
 <p>Six batches of lab-room photos need thumbnails. <code>completions</code> is how many successes you need; <code>parallelism</code> is how many workers may act at once. Both default to 1. <code>completionMode: Indexed</code> hands each Pod a number from 0 through the <code>JOB_COMPLETION_INDEX</code> variable, like giving each worker a batch number.</p>
@@ -4666,8 +4639,9 @@ kubectl -n labflow-dev delete cronjob labflow-thu
 kubectl -n labflow-dev delete job tay-1 labflow-migrate-v2 labflow-migrate-hong --ignore-not-found</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no cluster) — on your kind cluster you should see:</strong> the schedule is every minute but the work takes 90 seconds, so only one Job of this CronJob runs at a time; <code>describe</code> has a <code>JobAlreadyActive</code> event. <code>create job --from</code> starts a trial run immediately, very handy for checking a new CronJob. The <code>patch</code> command is written for bash/zsh. <strong>Done when:</strong> after <code>suspend</code>, the schedule creates no more Jobs.</p></div>
 
-<h3>13. cuongthai.com: when cron on one VPS is enough</h3>
-<p>cuongthai.com runs Docker Compose on one VPS and has a weekly disk cleanup scheduled with GitHub Actions. On one machine a migration is one step in the deploy script (see <a href="/courses/docker/learn?lessonSlug=dk-10-3-api-migration">Docker 10.3</a>) and periodic work is crontab or a timer. <strong>That is enough.</strong></p>
+<h3>13. Scheduled work on one host</h3>
+<p>On one host, put the migration in the release sequence and stop if it fails.</p>
+<p>See also <a href="/courses/docker/learn?lessonSlug=dk-10-3-api-migration">Docker 10.3</a>.</p>
 <table>
 <thead><tr><th>Work</th><th>One VPS + Compose</th><th>On a cluster</th></tr></thead>
 <tbody>
@@ -5319,7 +5293,6 @@ exit 1</code></pre>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — chỉ dùng <code>kubectl wait --for=condition=complete</code>.</strong> Job hỏng thì điều kiện <code>complete</code> không bao giờ đúng, lệnh đứng chờ tới hết <code>--timeout</code> mà không nói là đã hỏng từ lâu. Cách tránh: kiểm cả <code>Complete</code> lẫn <code>Failed</code> như script trên.</p></div>
 <p>Phiên bản sau thì sao? <code>spec.template</code> của Job <strong>không sửa được</strong>. Đổi ảnh rồi <code>apply</code> lên Job cùng tên sẽ bị từ chối với lỗi <code>field is immutable</code>. Còn <code>apply</code> lại tệp y nguyên thì không có gì chạy lại. Vì vậy: mỗi phiên bản một tên Job mới. Cũng nhớ rằng khi TTL đã xoá Job, lần <code>apply</code> sau sẽ tạo và <strong>chạy lại</strong>: thêm một lý do để migration idempotent. Helm và Argo CD có cơ chế "hook" cho thứ tự này, sẽ gặp ở <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-1-helm">bài 7.1</a> và <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">7.2</a>.</p>
 <p>Vì sao không đặt migration vào <code>initContainers</code> của Deployment cho gọn? Vì nó chạy <em>mỗi khi một Pod được tạo</em>: 4 bản sao là 4 lần, Pod chết dựng lại là thêm một lần, và quay lui sẽ chạy lệnh của bản cũ.</p>
-<p><strong>Chuyện thật.</strong> Ngày 03/07/2026, hai quy trình deploy tự chạy của cuongthai.com đua nhau, feed trả lỗi 500 vì schema (cấu trúc cơ sở dữ liệu) đi sau ảnh mới. Job + bước chờ chặn được việc "app mới lên trước migration" <em>trong một dây chuyền</em>. Nó <strong>không</strong> chặn hai dây chuyền chạy song song: hai phiên bản có hai tên Job, cả hai đều được tạo. Vẫn cần một đường deploy duy nhất, hoặc một khoá ở CI.</p>
 
 <h3>7. Nhiều việc giống nhau: completions và parallelism</h3>
 <p>Có 6 lô ảnh phòng lab cần tạo ảnh thu nhỏ. <code>completions</code> là cần bao nhiêu lần thành công; <code>parallelism</code> là được bao nhiêu thợ làm cùng lúc. Cả hai mặc định 1. <code>completionMode: Indexed</code> phát cho mỗi Pod một số thứ tự từ 0 qua biến <code>JOB_COMPLETION_INDEX</code>, như phát số lô cho từng thợ.</p>
@@ -5526,8 +5499,9 @@ kubectl -n labflow-dev delete cronjob labflow-thu
 kubectl -n labflow-dev delete job tay-1 labflow-migrate-v2 labflow-migrate-hong --ignore-not-found</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có cụm) — trên cụm kind của bạn, cần thấy:</strong> lịch mỗi phút nhưng việc mất 90 giây, nên cùng lúc chỉ có một Job của CronJob đang chạy; <code>describe</code> có sự kiện <code>JobAlreadyActive</code>. <code>create job --from</code> chạy ngay một lượt thử mà không chờ lịch, rất tiện để kiểm một CronJob mới. Lệnh <code>patch</code> viết cho bash/zsh. <strong>Đạt khi:</strong> sau <code>suspend</code>, không còn Job mới do lịch tạo.</p></div>
 
-<h3>13. cuongthai.com: lúc nào cron trên một VPS vẫn đủ</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS và có một job dọn đĩa hằng tuần bằng lịch của GitHub Actions. Trên một máy, migration là một bước trong script deploy (xem <a href="/courses/docker/learn?lessonSlug=dk-10-3-api-migration">Docker 10.3</a>), việc định kỳ là crontab hoặc timer. <strong>Như vậy là đủ.</strong></p>
+<h3>13. Việc chạy theo lịch trên một máy</h3>
+<p>Trên một máy, đặt bước migration trong quy trình phát hành và dừng nếu bước đó lỗi.</p>
+<p>Đọc thêm <a href="/courses/docker/learn?lessonSlug=dk-10-3-api-migration">Docker 10.3</a>.</p>
 <table>
 <thead><tr><th>Việc</th><th>Một VPS + Compose</th><th>Trên cụm</th></tr></thead>
 <tbody>
@@ -6558,10 +6532,10 @@ kubectl --context kind-labflow -n labflow-lab2 logs job/thu-expire</code></pre>
 <p>Clean up afterwards: <code>kubectl --context kind-labflow delete namespace labflow-lab2</code>. To rerun the script after a Job has Failed, delete that Job or give it a new name: applying the same file again does not rerun it.</p>
 <p><strong>Before the next sections, go back to <code>lab-2-5</code></strong> (you are inside <code>chay/k8s-2-5-lab/myfix</code>). Every <code>chay/...</code> path from here on is relative to <code>lab-2-5</code>:</p>
 <pre><code class="language-bash">cd ../../..</code></pre>
-<h3>9. For cuongthai.com, and when you do NOT need this</h3>
-<p>cuongthai.com runs Docker Compose on one VPS and releases through a hand-run script with a fixed order and a smoke test. Compare with incidents that really happened:</p>
-<table><thead><tr><th>Real incident</th><th>What this lab's mechanism stops</th><th>What it does NOT stop</th></tr></thead><tbody><tr><td>3 July 2026: two deploy processes raced, the feed returned 500 because the schema lagged behind the new image</td><td>K9: the API changes only after the migration Job completes</td><td>Two pipelines in parallel: you need a single deploy path or a lock in CI</td></tr><tr><td>18 August 2026: a wrongly built backend image restarted endlessly, the API returned 502 for about seven minutes</td><td>K3 + K4: while new Pods are not Ready, old Pods are not removed</td><td>A bug visible only on a route the probe does not call</td></tr><tr><td>2 July 2026: a stale build lacked a route and returned 404</td><td>A smoke test on green before switching the selector</td><td>A readinessProbe on <code>/</code> stays green</td></tr></tbody></table>
-<p>You can try the last row with real servers. The program <code>04-smoke.mjs</code> starts two Node servers on 127.0.0.1, each playing a green version:</p>
+<h3>9. What to check after release</h3>
+<p>Use the lab to test the order of operations. What happens if two releases start together?</p>
+<p>A Job can order steps within one pipeline. To avoid clashes across pipelines, allow only one rollout per environment at a time.</p>
+<p>Now test a missing route with two local servers. The program <code>04-smoke.mjs</code> starts two Node servers on 127.0.0.1, each playing a green version:</p>
 <p>Save it as <code>04-smoke.mjs</code> in <code>chay/k8s-2-5-lab/</code>:</p>
 <pre><code class="language-javascript">import http from 'node:http';
 
@@ -7811,10 +7785,10 @@ kubectl --context kind-labflow -n labflow-lab2 logs job/thu-expire</code></pre>
 <p>Xong lab thì dọn: <code>kubectl --context kind-labflow delete namespace labflow-lab2</code>. Muốn chạy script lại sau khi Job đã Failed, phải xoá Job đó hoặc đặt tên mới: apply lại y nguyên không làm Job chạy lại.</p>
 <p><strong>Trước khi sang phần sau, quay về <code>lab-2-5</code></strong> (bạn đang đứng trong <code>chay/k8s-2-5-lab/myfix</code>). Mọi đường dẫn <code>chay/...</code> từ đây tính từ <code>lab-2-5</code>:</p>
 <pre><code class="language-bash">cd ../../..</code></pre>
-<h3>9. Với cuongthai.com, và khi nào KHÔNG cần</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS, phát hành bằng một script chạy tay với trình tự cố định và smoke-test. Đối chiếu các sự cố đã xảy ra:</p>
-<table><thead><tr><th>Sự cố thật</th><th>Cơ chế trong lab chặn được</th><th>Cơ chế KHÔNG chặn được</th></tr></thead><tbody><tr><td>03/07/2026: hai quy trình deploy đua nhau, feed lỗi 500 vì schema đi sau ảnh mới</td><td>K9: Job migration xong mới đổi API</td><td>Hai pipeline chạy song song: cần một đường deploy duy nhất hoặc khoá ở CI</td></tr><tr><td>18/08/2026: ảnh backend dựng nhầm, khởi động lại vô tận, API trả 502 khoảng bảy phút</td><td>K3 + K4: Pod mới không Ready thì Pod cũ không bị bớt</td><td>Lỗi chỉ lộ ở một route mà probe không gọi</td></tr><tr><td>02/07/2026: bản build cũ thiếu route, trả 404</td><td>Smoke-test trên bản green trước khi đổi selector</td><td>readinessProbe gọi <code>/</code> vẫn xanh</td></tr></tbody></table>
-<p>Dòng cuối thử được ngay bằng server thật. Chương trình <code>04-smoke.mjs</code> bật hai server Node trên 127.0.0.1, mỗi cái đóng vai một bản green:</p>
+<h3>9. Kiểm tra sau phát hành</h3>
+<p>Dùng lab để thử thứ tự thao tác. Nếu hai lượt phát hành bắt đầu cùng lúc thì sao?</p>
+<p>Job giúp sắp thứ tự trong một pipeline. Để tránh xung đột giữa các pipeline, chỉ cho phép một lượt triển khai trên mỗi môi trường tại một thời điểm.</p>
+<p>Bây giờ thử tình huống thiếu route với hai server cục bộ. Chương trình <code>04-smoke.mjs</code> bật hai server Node trên 127.0.0.1, mỗi cái đóng vai một bản green:</p>
 <p>Lưu thành <code>04-smoke.mjs</code> trong <code>chay/k8s-2-5-lab/</code>:</p>
 <pre><code class="language-javascript">import http from 'node:http';
 
@@ -8488,7 +8462,6 @@ rollout hong - quay lui
 </div>
 
 <div class="note-ct">
-<p><strong>And <code>cuongthai.com</code>?</strong> It runs Docker Compose on one VPS, released by a hand-run script in a fixed order plus a smoke test, and that remains a reasonable choice. The questions behind this chapter still apply there. On 03/07/2026 two automatic deploys raced and the feed returned HTTP 500 errors because the database schema lagged behind the new image: a migration step that must finish first helps inside one pipeline, but does not stop two pipelines running at once.</p>
 </div>
 
 <a class="link-card" href="https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/" target="_blank" rel="noopener">
@@ -8558,7 +8531,6 @@ rollout hong - quay lui
 </div>
 
 <div class="note-ct">
-<p><strong>Còn <code>cuongthai.com</code>?</strong> Web đang chạy Docker Compose trên một VPS, phát hành bằng một script chạy tay theo trình tự cố định kèm smoke-test, và đó vẫn là lựa chọn hợp lý. Câu hỏi của chương này vẫn dùng được ở đó. Ngày 03/07/2026, hai quy trình deploy tự chạy đua nhau, feed trả lỗi 500 vì schema (cấu trúc cơ sở dữ liệu) đi sau ảnh mới: một bước migration bắt buộc xong trước giúp được trong một pipeline, nhưng không chặn được hai pipeline chạy cùng lúc.</p>
 </div>
 
 <a class="link-card" href="https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/" target="_blank" rel="noopener">
@@ -8605,7 +8577,7 @@ rollout hong - quay lui
           {
             "question": "A worker node running one labflow-api Pod loses power. The Pod has no custom tolerations. One minute later, what should you expect?|||Một node (máy trong cụm) đang chạy một Pod labflow-api bị mất điện. Pod không khai toleration (mức chịu đựng) riêng. Một phút sau, bạn nên chờ đợi điều gì?",
             "options": [
-              "Possibly no replacement yet: by default eviction comes about 5 minutes after the node is flagged unreachable|||Có thể chưa có Pod bù: mặc định phải khoảng 5 phút sau khi node bị đánh dấu mất liên lạc thì Pod mới bị đuổi",
+              "Possibly no replacement yet: by default eviction comes about 5 minutes after the node is flagged unreachable|||Chưa chắc đã có Pod bù. Theo mặc định, Pod cũ chỉ bị đuổi sau khoảng 5 phút kể từ khi node bị đánh dấu mất liên lạc",
               "A replacement already runs elsewhere, since the ReplicaSet reacts to a dead node as fast as to a deleted Pod|||Pod bù đã chạy ở node khác, vì ReplicaSet phản ứng với node chết nhanh y như với Pod bị xoá",
               "The same Pod has been moved to a healthy node and kept its name and IP address while moving|||Chính Pod đó đã được dời sang một node khoẻ, và khi dời vẫn giữ nguyên tên lẫn địa chỉ IP",
               "Nothing will ever replace it until somebody deletes the dead node object from the cluster by hand|||Sẽ không bao giờ có gì thay thế, cho tới khi có người tự tay xoá đối tượng node chết khỏi cụm"
@@ -8655,7 +8627,7 @@ rollout hong - quay lui
             "options": [
               "Correct, because the Service hands out requests strictly in turn, one Pod after another|||Đúng, vì Service phát request lần lượt theo vòng, hết Pod này tới Pod kia",
               "Correct, provided every Pod has a readinessProbe, which pins each user to one version|||Đúng, miễn là Pod nào cũng có readinessProbe, vì probe sẽ giữ mỗi người ở một bản",
-              "Only roughly 10% of new connections; one user may see both versions, and long connections skew it|||Chỉ xấp xỉ 10% số kết nối mới; một người có thể gặp cả hai bản, và kết nối giữ lâu làm lệch tỉ lệ",
+              "Only roughly 10% of new connections; one user may see both versions, and long connections skew it|||Khoảng 10% kết nối mới. Một người có thể gặp cả hai bản",
               "Wrong, the canary gets 50%, because the Service splits equally between the two Deployments|||Sai, canary nhận 50%, vì Service chia đều giữa hai Deployment chứ không theo số Pod"
             ],
             "correctIndex": 2,
@@ -8666,7 +8638,7 @@ rollout hong - quay lui
             "question": "A migration Job has restartPolicy: Never, backoffLimit: 3, activeDeadlineSeconds: 300. Each try fails after 20 s. The pipeline only runs kubectl wait --for=condition=complete --timeout=600s. What happens?|||Job migration có restartPolicy: Never, backoffLimit: 3, activeDeadlineSeconds: 300. Lần thử nào cũng lỗi sau 20 giây. Pipeline chỉ chạy kubectl wait --for=condition=complete --timeout=600s. Chuyện gì xảy ra?",
             "options": [
               "The Job retries without limit until the 600 s timeout, and then kubectl deletes the Job|||Job thử lại không giới hạn cho tới mốc 600 giây, rồi kubectl xoá luôn Job đó",
-              "The Job is marked Failed after at most 4 Pods, but the wait keeps blocking until its timeout|||Job bị đánh dấu Failed sau tối đa 4 Pod, nhưng lệnh wait vẫn đứng chờ tới hết hạn của nó",
+              "The Job is marked Failed after at most 4 Pods, but the wait keeps blocking until its timeout|||Job Failed sau tối đa 4 Pod nhưng wait vẫn chờ hết hạn",
               "The Job is marked Failed after 3 Pods, and the wait returns success because the Job has ended|||Job bị đánh dấu Failed sau 3 Pod, và wait trả về thành công vì Job đã kết thúc",
               "One Pod is restarted in place 3 times, and the wait returns as soon as the first try fails|||Một Pod được khởi động lại tại chỗ 3 lần, và wait trả về ngay khi lần thử đầu lỗi"
             ],

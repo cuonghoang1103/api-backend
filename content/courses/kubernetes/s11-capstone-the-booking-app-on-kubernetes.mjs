@@ -870,10 +870,8 @@ kubectl -n labflow scale deployment worker --replicas=1</code></pre>
 </ul>
 <p>This conversion is not production ready: no hardening (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-3-pod-security">Pod Security</a>), no scheduled backups, no TLS on the Ingress.</p>
 
-<h3>17. For cuongthai.com: should it move?</h3>
-<div class="note-ct"><p>cuongthai.com runs Cloudflare → nginx → Docker Compose on one VPS with 6 GB of RAM. On 18 August 2026 a backend image built from the wrong Dockerfile was swapped in, restarted endlessly, and the API returned 502 for about seven minutes. With a Deployment using <code>maxUnavailable: 0</code> and a readiness probe, Pods of the broken image never become Ready, so the old Pods keep serving. But on 2 July 2026 production ran a half-built version missing the <code>/api/v1/gifs</code> route: a <code>/readyz</code> probe would <em>not</em> catch that, a smoke test is still needed. And on 3 July 2026 two deploy processes raced and the schema lagged behind the new image: <code>kubectl apply</code> is not a lock either, you still own the migration order.</p></div>
-<p>One VPS is still enough when one machine handles the load, downtime on machine failure is acceptable, and one person operates it. The inventory from this lesson already helps on Compose: separate secrets, separate liveness from readiness, retry in the app, shut down gracefully. Move to Kubernetes only when you truly need several machines, healing across machines, or your company already runs a cluster.</p>
-
+<h3>17. Choosing a deployment target</h3>
+<p>Start with the availability requirement. If one host can carry peak demand and a brief interruption is acceptable, Compose can be enough. If the service must survive host failure, test placement on independent nodes.</p>
 <h3>How it is done at work</h3>
 <ul>
 <li>Move one service at a time, keep the old system running, and have a way back before shifting traffic.</li>
@@ -2138,10 +2136,8 @@ kubectl -n labflow scale deployment worker --replicas=1</code></pre>
 </ul>
 <p>Bản chuyển đổi này chưa phải bản production: chưa siết quyền (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-3-pod-security">Pod Security</a>), chưa có sao lưu định kỳ, chưa có TLS ở Ingress.</p>
 
-<h3>17. Với cuongthai.com: có nên chuyển không?</h3>
-<div class="note-ct"><p>cuongthai.com chạy Cloudflare → nginx → Docker Compose trên một VPS 6 GB RAM. Ngày 18/08/2026, một ảnh backend dựng nhầm Dockerfile đã được tráo lên, khởi động lại vô tận, và API trả 502 khoảng bảy phút. Với Deployment đặt <code>maxUnavailable: 0</code> và readiness probe, Pod của ảnh hỏng không bao giờ Ready, nên Pod cũ tiếp tục phục vụ. Nhưng ngày 02/07/2026, production chạy bản dựng dở thiếu route <code>/api/v1/gifs</code>: một probe <code>/readyz</code> sẽ <em>không</em> bắt được, vẫn cần smoke-test (gọi thử các đường chính sau deploy). Và ngày 03/07/2026, hai quy trình deploy đua nhau làm schema đi sau ảnh mới: <code>kubectl apply</code> cũng không phải ổ khoá, thứ tự migration vẫn do bạn giữ.</p></div>
-<p>Một VPS vẫn đủ khi một máy chịu được tải, chấp nhận gián đoạn lúc máy hỏng, và một người vận hành. Việc kiểm kê ở bài này vẫn có ích ngay trên Compose: tách bí mật, tách liveness với readiness, để app tự thử lại, tắt êm. Chỉ chuyển sang Kubernetes khi bạn thật sự cần nhiều máy, tự lành giữa các máy, hoặc công ty đã có cụm.</p>
-
+<h3>17. Chọn nơi triển khai</h3>
+<p>Bắt đầu từ yêu cầu sẵn sàng. Nếu một máy chịu được tải đỉnh và chấp nhận gián đoạn ngắn, Compose có thể đủ. Nếu dịch vụ phải sống sót khi mất máy, hãy thử phân bố bản sao trên các node độc lập.</p>
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Chuyển từng service, chạy song song bản cũ, có kế hoạch quay lại trước khi chuyển lưu lượng.</li>
@@ -3703,13 +3699,12 @@ kubectl -n labflow delete job migrate-v1</code></pre>
 <div class="lz-layer"><span class="lz-k">CoreDNS + kube-proxy</span><span class="lz-v">Pods call <code>db</code> and <code>redis</code> by the names the chart kept.</span></div>
 </div>
 
-<h3>13. What if, and what about cuongthai.com</h3>
+<h3>13. What if</h3>
 <ul>
 <li><strong>What if the migration Job fails during an upgrade?</strong> The upgrade fails before the Deployment changes. Read <code>kubectl logs job/migrate</code>, fix, upgrade again. A half-run SQL file may already have changed part of the schema.</li>
 <li><strong>What if the new image dies on start?</strong> Add <code>--atomic</code> (Helm 4: <code>--rollback-on-failure</code>) so Helm rolls back when Pods are not Ready in time. Changed tables are not reverted.</li>
 <li><strong>What if dev and prod share a cluster?</strong> Separate namespaces are not enough isolation: you also need permissions (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">lesson 8.1</a>) and NetworkPolicy (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-2-network-policy">lesson 8.2</a>). This chart has neither.</li>
 </ul>
-<div class="note-ct"><p><strong>cuongthai.com</strong> runs Docker Compose on one VPS, so Helm has no place there. Three ideas of this lesson still apply today. One: pin exactly what gets released; on 23/09/2026 the deploy script pushed whatever <code>HEAD</code> was at push time instead of the deployed commit, and 26 undeployed commits reached GitHub. Two: one set of secrets per environment; on 10/10/2026 tests run with real R2 keys left junk in the production bucket. Three: a gate before running; on 18/08/2026 an image built from the wrong Dockerfile made the API return 502 for about seven minutes. A values schema would <em>not</em> catch that kind of fault, since the tag is valid while the image is broken: you still need to run the image and smoke-test it (call the main routes). A chart is worth writing once you have a cluster and must build the same app repeatedly.</p></div>
 
 <h3>How companies do it</h3>
 <ul>
@@ -4960,13 +4955,12 @@ kubectl -n labflow delete job migrate-v1</code></pre>
 <div class="lz-layer"><span class="lz-k">CoreDNS + kube-proxy</span><span class="lz-v">Pod gọi <code>db</code>, <code>redis</code> bằng đúng tên chart giữ nguyên.</span></div>
 </div>
 
-<h3>13. Nếu… thì sao, và với cuongthai.com</h3>
+<h3>13. Nếu… thì sao</h3>
 <ul>
 <li><strong>Nếu Job migration hỏng khi nâng?</strong> Lần nâng thất bại trước khi Deployment bị đổi. Đọc <code>kubectl logs job/migrate</code>, sửa, nâng lại. Tệp SQL chạy dở có thể đã đổi một phần bảng.</li>
 <li><strong>Nếu ảnh mới chạy là chết?</strong> Thêm <code>--atomic</code> (Helm 4: <code>--rollback-on-failure</code>) để Helm tự quay lui khi Pod không Ready trong hạn. Bảng đã đổi thì không quay lại.</li>
 <li><strong>Nếu dev và prod ở chung một cụm?</strong> Tách namespace chưa đủ cách ly: còn cần quyền (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">bài 8.1</a>) và NetworkPolicy (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-2-network-policy">bài 8.2</a>). Chart này chưa có hai thứ đó.</li>
 </ul>
-<div class="note-ct"><p><strong>cuongthai.com</strong> chạy Docker Compose trên một VPS, nên không có chỗ cho Helm. Nhưng ba ý của bài áp dụng được ngay. Một: ghim đúng thứ được phát hành; ngày 23/09/2026 script deploy đẩy <code>HEAD</code> lúc đẩy thay vì commit đã deploy, làm 26 commit chưa deploy lọt lên GitHub. Hai: mỗi môi trường một bộ bí mật; ngày 10/10/2026 chạy test với khoá R2 thật đã để rác trên bucket production. Ba: cửa chặn trước khi chạy; ngày 18/08/2026 một ảnh dựng nhầm Dockerfile làm API trả 502 khoảng bảy phút. Lược đồ values <em>không</em> bắt được lỗi kiểu đó, vì tag hợp lệ mà ảnh vẫn hỏng: vẫn phải chạy thử ảnh và smoke-test (gọi thử các đường chính). Chart đáng viết khi bạn đã có cụm và phải dựng cùng một app nhiều lần.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -5410,7 +5404,8 @@ ingress:
 <div class="callout warn"><p>Disabling the Ingress lets the exercise run end to end on kind; it is not advice for production. Without it you reach the app with <code>kubectl port-forward</code>.</p></div>
 
 <h3>6. The smoke test becomes part of the chart</h3>
-<p>A <strong>smoke test</strong> is a short check right after deployment: call a few core paths and see that they answer. cuongthai.com does this in its deploy script. A route returning 404 counts as failure, because once (02/07/2026) a half-built version did not mount <code>/api/v1/gifs</code>. Here the check travels with the chart and runs at PostSync:</p>
+<p>A <strong>smoke test</strong> is a short check right after deployment: call a few core paths and see that they answer. Here the check travels with the chart and runs at PostSync:</p>
+
 <p><strong><code>chay/k8s-11-3-gitops/them/labflow/files/smoke.mjs</code></strong></p>
 <pre><code class="language-javascript">const urls = (process.env.SMOKE_URLS ?? '').split(/&#92;s+/).filter(Boolean);
 let failed = 0;
@@ -5643,15 +5638,6 @@ argocd app history capstone-dev</code></pre>
 <li><strong>Reinstalling after deleting the Application?</strong> It depends on how you deleted it (section 4). After <code>kubectl delete -f app-dev.yaml</code> the app is still running; apply the file again and Argo CD takes over those objects once more. After a cascade delete the app is gone but the data volumes remain (<code>redisdata</code> thanks to <code>Delete=false</code>, <code>pgdata-db-0</code> because the StatefulSet created it). The database volume keeps the old password, so reuse the same old Secret, as lesson 11.2 warned.</li>
 </ul>
 <p><strong>The attacker's view.</strong> A hook is arbitrary code running in your cluster. Whoever can edit <code>templates/</code> can add a Job that reads <code>labflow-secret</code> and sends it out; Argo CD will obediently run it. An AppProject blocks foreign namespaces and repositories, but does <em>not</em> block a malicious Job in the allowed namespace. Defences: require reviewers on the config branch, give <code>templates/</code> stricter owners than <code>envs/</code>, block outbound traffic with a <a href="/courses/kubernetes/learn?lessonSlug=k8s-8-2-network-policy">NetworkPolicy</a>, and allow only images from trusted registries (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-4-chuoi-cung-ung">lesson 8.4</a>).</p>
-
-<h3>13. What about cuongthai.com, and when you do NOT need this</h3>
-<p>cuongthai.com runs Docker Compose on one VPS with 6 GB of RAM and deploys with a hand-run script: build on a home machine, the VPS pulls the image and swaps, then a smoke test.</p>
-<table><thead><tr><th>Real event</th><th>How this design helps</th><th>What it does not do</th></tr></thead><tbody>
-<tr><td>03/07/2026: two deploy processes raced, the feed returned 500 because the schema lagged behind the image</td><td>The migration has its own wave and finishes before the app</td><td>Two pipelines can still fight over writing the tag to Git</td></tr>
-<tr><td>18/08/2026: image built from the wrong Dockerfile, backend restarting endlessly, 502 for about seven minutes</td><td>With <code>maxUnavailable: 0</code> and correct readiness the old Pods stay; rolling back is one revert</td><td>It cannot know the image is broken before running it</td></tr>
-<tr><td>02/07/2026: a half-built version lacked a route and returned 404</td><td>The smoke Job catches a missing route</td><td>It only catches routes that are on its list</td></tr>
-</tbody></table>
-<p><strong>When you do not need it yet:</strong> with one VPS, one person deploying, and a script that already has guards and a smoke test, Compose is enough. Argo CD needs a Kubernetes cluster and adds several components to maintain. Ideas worth borrowing right away: a fixed order (data → migration → app → check), tags pinned in Git, rollback by commit. Argo CD pays off once you have a cluster, several people releasing, and several environments.</p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -6363,7 +6349,8 @@ ingress:
 <div class="callout warn"><p>Tắt Ingress là để bài tập đi hết đường trên kind, không phải lời khuyên cho production. Khi bỏ nó, bạn vào app bằng <code>kubectl port-forward</code>.</p></div>
 
 <h3>6. Smoke test trở thành một đối tượng của chart</h3>
-<p><strong>Smoke test</strong> (thử khói) là phép thử ngắn ngay sau triển khai: gọi vài đường dẫn cốt lõi xem còn sống không. cuongthai.com làm việc này trong script deploy. Route nào trả 404 thì coi là hỏng, vì từng có lần (02/07/2026) bản build dở không gắn route <code>/api/v1/gifs</code>. Ở đây phép thử đi cùng chart, chạy ở PostSync:</p>
+<p><strong>Smoke test</strong> (thử khói) là phép thử ngắn ngay sau triển khai: gọi vài đường dẫn cốt lõi xem còn sống không. Ở đây phép thử đi cùng chart, chạy ở PostSync:</p>
+
 <p><strong><code>chay/k8s-11-3-gitops/them/labflow/files/smoke.mjs</code></strong></p>
 <pre><code class="language-javascript">const urls = (process.env.SMOKE_URLS ?? '').split(/&#92;s+/).filter(Boolean);
 let failed = 0;
@@ -6595,15 +6582,6 @@ argocd app history capstone-dev</code></pre>
 <li><strong>Cài lại sau khi xoá Application?</strong> Tuỳ bạn xoá kiểu nào (mục 4). Xoá bằng <code>kubectl delete -f app-dev.yaml</code> thì app vẫn đang chạy; áp lại tệp là Argo CD quản tiếp các đối tượng đó. Xoá kiểu cascade thì app mất nhưng ổ dữ liệu còn (<code>redisdata</code> nhờ <code>Delete=false</code>, <code>pgdata-db-0</code> vì do StatefulSet tạo). Ổ database còn giữ mật khẩu cũ, nên dùng lại đúng Secret cũ, như bài 11.2 đã cảnh báo.</li>
 </ul>
 <p><strong>Góc kẻ xấu.</strong> Hook là mã tuỳ ý chạy trong cụm. Ai sửa được <code>templates/</code> có thể thêm một Job đọc <code>labflow-secret</code> rồi gửi ra ngoài; Argo CD sẽ chạy nó ngoan ngoãn. AppProject chặn được namespace và kho lạ, <em>không</em> chặn được một Job xấu trong đúng namespace. Phòng: bắt buộc người duyệt cho nhánh cấu hình, quy định người sở hữu cho <code>templates/</code> khắt khe hơn <code>envs/</code>, chặn đường ra mạng bằng <a href="/courses/kubernetes/learn?lessonSlug=k8s-8-2-network-policy">NetworkPolicy</a>, và chỉ cho ảnh từ kho tin cậy (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-4-chuoi-cung-ung">bài 8.4</a>).</p>
-
-<h3>13. cuongthai.com thì sao, và khi nào KHÔNG cần</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS 6 GB RAM, deploy bằng một script chạy tay: build ở máy nhà, VPS kéo ảnh và tráo, rồi smoke test.</p>
-<table><thead><tr><th>Chuyện thật</th><th>Thiết kế của bài giúp gì</th><th>Không giúp gì</th></tr></thead><tbody>
-<tr><td>03/07/2026: hai quy trình deploy đua nhau, feed lỗi 500 vì schema đi sau ảnh</td><td>Migration có đợt riêng, xong mới tới app</td><td>Hai pipeline vẫn có thể giành nhau ghi tag vào Git</td></tr>
-<tr><td>18/08/2026: ảnh dựng nhầm Dockerfile, backend khởi động lại vô tận, 502 khoảng bảy phút</td><td>Với <code>maxUnavailable: 0</code> và readiness đúng, Pod cũ được giữ; quay lui là một revert</td><td>Không biết ảnh hỏng trước khi chạy nó</td></tr>
-<tr><td>02/07/2026: bản build dở thiếu route, trả 404</td><td>Job smoke bắt được route thiếu</td><td>Chỉ bắt route có trong danh sách</td></tr>
-</tbody></table>
-<p><strong>Khi nào chưa cần:</strong> một VPS, một người deploy, script đã có chốt và smoke test thì Compose đủ. Argo CD cần cụm Kubernetes và thêm nhiều thành phần phải nuôi. Ý đáng mượn ngay: thứ tự cố định (dữ liệu → migration → app → thử), tag ghim trong Git, quay lui bằng commit. Đáng dùng Argo CD khi đã có cụm, nhiều người cùng phát hành, nhiều môi trường.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -7355,29 +7333,14 @@ kubectl -n drill delete pod nghich</code></pre>
 <p>Short on time? Work from the top down. That order is this lesson's advice, not anyone's standard.</p>
 
 <h3>14. Real incidents: what the mechanisms block, and what they do not</h3>
-<table><thead><tr><th>What happened</th><th>Kubernetes helps</th><th>Kubernetes does NOT help</th></tr></thead><tbody>
-<tr><td>cuongthai.com, 18 August 2026: image built from the wrong Dockerfile, backend restarted forever, API returned 502 for about seven minutes</td><td>RollingUpdate + readiness keep the old version serving (drill 2)</td><td>it cannot know the image is wrong before you ship it</td></tr>
-<tr><td>2 July 2026: half-built release missing a route, returning 404</td><td>Argo CD runs a smoke-test Job after every sync</td><td>a <code>/healthz</code> probe stays green; the smoke test must list the right route</td></tr>
-<tr><td>3 July 2026: two deploys raced, schema lagged behind the new image, error 500</td><td>one source of truth in Git, ordered sync</td><td>a backward-incompatible migration still breaks</td></tr>
-<tr><td>18 August 2026: disk filled up mid-deploy</td><td>kubelet cleans up and evicts Pods when a node disk runs low</td><td>it adds no disk; builds are still better off the node</td></tr>
-<tr><td>10 October 2026: tests used the real R2 key, junk landed in the production bucket</td><td>separate Secrets per namespace</td><td>if someone pastes the prod key into dev, the cluster cannot tell</td></tr>
-</tbody></table>
 <p><strong>Datadog, 8 March 2023</strong> (their official blog): a systemd security update applied itself to many virtual machines; when the operating system's network service restarted, it removed routes managed by the Cilium CNI, cutting nodes off in several regions. Checklist lesson: automatic updates of the <em>node operating system</em> are also a change and should roll out in waves.</p>
 <p><strong>Reddit, 14 March 2023</strong> ("Pi-Day", listed at k8s.af): down for hours after upgrading a cluster from 1.23 to 1.24, because network configuration selected nodes by a label that no longer existed in the new version. Lesson: rehearse <em>upgrades</em> too, on a cluster that resembles the real one.</p>
 <p><strong>The attacker's view.</strong> A drill is the moment to play them. Having taken over a web Pod, what would they try? Call <code>db</code> and <code>redis</code> directly (section 12 blocks it), read the ServiceAccount (Pod identity) token to question the API server (not mounting it blocks this), drop a malicious file into the container (<code>readOnlyRootFilesystem</code> makes it harder). The <code>labflow.dump</code> file on your laptop is the whole database too: keep it out of Git and delete it after the drill.</p>
 <p><strong>What if…?</strong> The only on-call person is asleep? Alerts need a second person. GitHub is unreachable? Argo CD cannot read new changes; running apps keep running, but fixing by commit is temporarily gone, so the runbook needs a fallback. A Secret is deleted? Running Pods do not die at once, but new Pods that read variables from it will not start.</p>
 
-<h3>15. For cuongthai.com: drilling on a single VPS</h3>
-<p>cuongthai.com runs Docker Compose on one VPS. <strong>You do not need Kubernetes to drill.</strong> On a copy at home (not production), stop Redis with <code>docker compose stop redis</code> and see what the API returns; create a temporary database and restore a backup into it; try shipping a deliberately broken image and see whether the smoke test blocks it.</p>
-<table><thead><tr><th>Done by hand today</th><th>Matching K8s mechanism</th></tr></thead><tbody>
-<tr><td>swap the container, watch whether it lives</td><td>RollingUpdate + readiness</td></tr>
-<tr><td>deploy script run by hand, fixed order</td><td>Argo CD + sync waves</td></tr>
-<tr><td>smoke test after deploy</td><td>PostSync Job</td></tr>
-<tr><td>weekly disk cleanup cron</td><td>kubelet cleans images; logs and volumes are still yours</td></tr>
-<tr><td>restart on crash</td><td>kubelet + Deployment (Compose also has <code>restart</code>)</td></tr>
-</tbody></table>
-<p>A cluster becomes worthwhile when you need several machines, several people shipping, or a dead machine must not mean a dead service. If one VPS carries the load and a few minutes of interruption are acceptable, Compose plus the habit of drilling is still a good choice. Costs are compared in <a href="/courses/kubernetes/learn?lessonSlug=k8s-10-2-chi-phi">lesson 10.2</a>.</p>
-
+<p>See also <a href="/courses/kubernetes/learn?lessonSlug=k8s-10-2-chi-phi">lesson 10.2</a>.</p>
+<h3>15. A handover test</h3>
+<p>Ask a teammate to find the last working version using only the runbook. Record the first step where they need help.</p>
 <h3>16. Defending the project</h3>
 <p>Turn every drill into a record. Program 05 points at empty fields. The sample <code>so-dien-tap.json</code> is an example for you to replace with your own observations.</p>
 <pre><code class="language-bash">node chay/k8s-11-4-tong-ket/05-cham-bien-ban.mjs</code></pre>
@@ -8356,29 +8319,14 @@ kubectl -n drill delete pod nghich</code></pre>
 <p>Thiếu thời gian thì làm theo thứ tự từ trên xuống. Thứ tự này là lời khuyên của bài, không phải chuẩn của ai.</p>
 
 <h3>14. Sự cố thật: cơ chế nào chặn, cơ chế nào không</h3>
-<table><thead><tr><th>Chuyện thật</th><th>Kubernetes giúp</th><th>Kubernetes KHÔNG giúp</th></tr></thead><tbody>
-<tr><td>cuongthai.com, 18/08/2026: dựng nhầm Dockerfile, backend khởi động lại vô tận, API 502 khoảng bảy phút</td><td>RollingUpdate + readiness giữ bản cũ phục vụ (diễn tập 2)</td><td>không biết ảnh sai trước khi bạn đưa lên</td></tr>
-<tr><td>02/07/2026: bản build dở thiếu route, trả 404</td><td>Argo CD chạy Job smoke test sau mỗi lần đồng bộ</td><td>probe <code>/healthz</code> vẫn xanh; smoke phải kể đúng route</td></tr>
-<tr><td>03/07/2026: hai deploy đua nhau, schema đi sau ảnh mới, lỗi 500</td><td>một nguồn sự thật trong Git, có thứ tự đồng bộ</td><td>migration không tương thích ngược vẫn hỏng</td></tr>
-<tr><td>18/08/2026: hết đĩa giữa lúc deploy</td><td>kubelet dọn và đuổi Pod khi đĩa node cạn</td><td>không tự thêm đĩa; build vẫn nên ở ngoài node</td></tr>
-<tr><td>10/10/2026: test với khoá R2 thật, rác lên bucket production</td><td>Secret riêng theo namespace</td><td>ai dán khoá prod vào dev thì cụm không biết</td></tr>
-</tbody></table>
 <p><strong>Datadog, 08/03/2023</strong> (blog chính thức của họ): một bản cập nhật bảo mật systemd tự áp lên nhiều máy ảo; khi dịch vụ mạng của hệ điều hành khởi động lại, nó xoá các route (đường đi) do CNI Cilium quản lý, làm các node mất liên lạc trên nhiều vùng. Bài học cho checklist: cập nhật tự động của <em>hệ điều hành node</em> cũng là một thay đổi, cần đi từng đợt.</p>
 <p><strong>Reddit, 14/03/2023</strong> ("Pi-Day", liệt kê ở k8s.af): sập nhiều giờ sau khi nâng cụm từ 1.23 lên 1.24, vì cấu hình mạng chọn node theo một nhãn không còn ở bản mới. Bài học: diễn tập cả <em>nâng cấp</em>, trên một cụm giống thật.</p>
 <p><strong>Góc kẻ xấu.</strong> Buổi diễn tập là lúc nên đóng vai họ. Chiếm được một Pod web, họ sẽ thử gì? Gọi thẳng <code>db</code> và <code>redis</code> (mục 12 chặn), đọc token của ServiceAccount (danh tính của Pod) để hỏi API server (tắt gắn token chặn), ghi thêm tệp độc vào container (<code>readOnlyRootFilesystem</code> làm khó). Tệp <code>labflow.dump</code> trên laptop cũng là toàn bộ database: đừng để nó vào Git, xoá khi tập xong.</p>
 <p><strong>Nếu… thì sao?</strong> Nếu người trực duy nhất đang ngủ? Cảnh báo cần người thứ hai. Nếu GitHub không vào được? Argo CD không đọc được thay đổi mới; app đang chạy vẫn chạy, nhưng đường sửa bằng commit tạm mất, nên runbook cần ghi đường dự phòng. Nếu Secret bị xoá? Pod đang chạy chưa chết ngay, nhưng Pod mới đọc biến từ Secret đó sẽ không khởi động được.</p>
 
-<h3>15. Với cuongthai.com: một VPS thì diễn tập thế nào</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS. <strong>Không cần Kubernetes mới diễn tập được.</strong> Trên một bản sao ở máy nhà (không phải production), bạn tắt Redis bằng <code>docker compose stop redis</code> rồi xem API trả gì; dựng một database tạm và phục hồi bản sao lưu vào đó; thử đưa lên một ảnh cố tình hỏng rồi xem smoke test có chặn không.</p>
-<table><thead><tr><th>Việc đang làm tay</th><th>Cơ chế tương ứng trên K8s</th></tr></thead><tbody>
-<tr><td>tráo container, canh xem sống không</td><td>RollingUpdate + readiness</td></tr>
-<tr><td>script deploy chạy tay, trình tự cố định</td><td>Argo CD + đợt đồng bộ</td></tr>
-<tr><td>smoke test sau deploy</td><td>Job PostSync</td></tr>
-<tr><td>cron dọn đĩa hằng tuần</td><td>kubelet dọn ảnh; log và volume vẫn phải tự quản</td></tr>
-<tr><td>khởi động lại khi chết</td><td>kubelet + Deployment (Compose cũng có <code>restart</code>)</td></tr>
-</tbody></table>
-<p>Đáng chuyển sang cụm khi bạn cần chạy trên nhiều máy, nhiều người cùng đưa bản, hoặc một máy chết không được phép làm dịch vụ chết. Còn một VPS đủ tải và chấp nhận được vài phút gián đoạn thì Compose cộng với thói quen diễn tập vẫn là lựa chọn tốt. Chi phí so sánh ở <a href="/courses/kubernetes/learn?lessonSlug=k8s-10-2-chi-phi">bài 10.2</a>.</p>
-
+<p>Đọc thêm <a href="/courses/kubernetes/learn?lessonSlug=k8s-10-2-chi-phi">bài 10.2</a>.</p>
+<h3>15. Thử bàn giao ca trực</h3>
+<p>Nhờ đồng đội tìm bản chạy tốt gần nhất chỉ bằng sổ tay. Ghi lại bước đầu tiên họ cần hỏi thêm.</p>
 <h3>16. Bảo vệ dự án</h3>
 <p>Ghi mỗi buổi diễn tập thành một biên bản. Chương trình 05 chỉ ra ô còn trống. Tệp mẫu <code>so-dien-tap.json</code> là ví dụ để bạn thay bằng quan sát của chính mình.</p>
 <pre><code class="language-bash">node chay/k8s-11-4-tong-ket/05-cham-bien-ban.mjs</code></pre>

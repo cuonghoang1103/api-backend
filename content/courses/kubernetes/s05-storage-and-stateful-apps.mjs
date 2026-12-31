@@ -727,11 +727,9 @@ kubectl -n bai-5-1 exec labflow-scratch -c reader -- cat /input/tick.log</code><
 kubectl get pv</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no cluster) — on your kind cluster you should see:</strong> the PV of <code>labflow-uploads</code> disappears (possibly with a short delay). The PV of <code>labflow-ledger</code> remains, with STATUS <code>Released</code>. <strong>Done when:</strong> exactly one PV is left (two if you switched the PV of <code>labflow-uploads</code> to <code>Retain</code> as in section 8). To practise re-binding ("Re-binding a Released PV", section 8) on the PV of <code>labflow-ledger</code>, do it now, then delete the namespace again. Clean up with <code>kubectl delete pv TEN-PV</code> and <code>kubectl delete storageclass labflow-keep</code>; with <code>Retain</code>, deleting the PV object does not delete the directory on the node.</p></div>
 
-<h3>11. cuongthai.com: does one VPS need a PVC yet?</h3>
-<p>Not yet. cuongthai.com runs Docker Compose on one VPS: PostgreSQL writes to that machine's disk, and images and videos are on Cloudflare R2. A Compose named volume is enough, because there is no second node for a Pod to move to. PVCs and StorageClasses pay off when there are several nodes, several teams asking for storage, and networked disks that can attach to another machine.</p>
-<div class="note-ct"><p><strong>A true story.</strong> On 18/08/2026 a deploy died halfway with <code>no space left on device</code> when the VPS disk dropped to 1.8 GB free. Earlier, the build cache had grown to 7.6 GB on the very disk that held PostgreSQL. What would Kubernetes help with? A separate block volume for the database keeps it apart from the disk holding container images and temporary files. What would <em>not</em> help? With a local volume on the node's disk (as in kind) it is still one disk, and the number in the PVC blocks nothing. Moving to a cluster does not clean disks for you. Revisit <a href="/courses/deploy-vps/learn?lessonSlug=deploy-8-4-day-dia">Deploy VPS 8.4 — ENOSPC</a>.</p></div>
-<p>Also, do not move user files from object storage (R2, S3) to a PVC just because you are "going Kubernetes". An application that keeps no state is far easier to replicate (<a href="/courses/system-design/learn?lessonSlug=sysd-3-4-luu-tru">System Design 3.4</a>).</p>
-
+<h3>11. Where the data lives</h3>
+<p>On a single host, check which disk holds the database and where backups go. If a disk failure takes both copies, a named volume alone gives you no recovery path.</p>
+<p>See also <a href="/courses/deploy-vps/learn?lessonSlug=deploy-8-4-day-dia">Deploy VPS 8.4 — ENOSPC</a>, <a href="/courses/system-design/learn?lessonSlug=sysd-3-4-luu-tru">System Design 3.4</a>.</p>
 <h3>How companies do it</h3>
 <ul>
 <li>A platform team defines a few StorageClasses whose names state their purpose. Application teams only write PVCs, kept in Git and reviewed like code.</li>
@@ -1501,11 +1499,9 @@ kubectl -n bai-5-1 exec labflow-scratch -c reader -- cat /input/tick.log</code><
 kubectl get pv</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có cụm) — trên cụm kind của bạn, cần thấy:</strong> PV của <code>labflow-uploads</code> biến mất (có thể trễ một chút). PV của <code>labflow-ledger</code> còn, STATUS là <code>Released</code>. <strong>Đạt khi:</strong> đúng một PV còn lại (hai, nếu bạn đã đổi PV của <code>labflow-uploads</code> sang <code>Retain</code> theo mục 8). Muốn tập gắn lại PV của <code>labflow-ledger</code> (phần "Gắn lại một PV Released", mục 8) thì làm ngay lúc này, xong xoá namespace lần nữa. Dọn bằng <code>kubectl delete pv TEN-PV</code> và <code>kubectl delete storageclass labflow-keep</code>; với <code>Retain</code>, xoá đối tượng PV chưa xoá thư mục trên node.</p></div>
 
-<h3>11. cuongthai.com: một VPS thì đã cần PVC chưa</h3>
-<p>Chưa. cuongthai.com chạy Docker Compose trên một VPS: PostgreSQL ghi vào đĩa của đúng máy đó, ảnh và video nằm trên Cloudflare R2. Named volume của Compose đủ dùng, vì không có node thứ hai để Pod chạy sang. PVC và StorageClass đáng giá khi có nhiều node, nhiều nhóm cùng xin lưu trữ, và có loại đĩa mạng gắn được sang máy khác.</p>
-<div class="note-ct"><p><strong>Chuyện thật.</strong> Ngày 18/08/2026, một lần deploy chết giữa chừng vì <code>no space left on device</code> khi đĩa VPS tụt còn 1,8 GB. Trước đó, cache build từng phình 7,6 GB trên chính đĩa chứa PostgreSQL. Trên Kubernetes, điều gì giúp? Ổ khối cấp riêng cho CSDL tách nó khỏi đĩa chứa ảnh container và tệp tạm. Điều gì <em>không</em> giúp? Dùng ổ local trên cùng đĩa node (như kind) thì vẫn chung một đĩa, và con số trong PVC không chặn được gì. Chuyển sang cụm không tự dọn đĩa cho bạn. Xem lại <a href="/courses/deploy-vps/learn?lessonSlug=deploy-8-4-day-dia">Deploy VPS 8.4 — ENOSPC</a>.</p></div>
-<p>Cũng đừng đổi tệp người dùng từ lưu trữ đối tượng (R2, S3) sang PVC chỉ vì “lên Kubernetes”. Giữ ứng dụng không trạng thái thì nhân bản dễ hơn nhiều (<a href="/courses/system-design/learn?lessonSlug=sysd-3-4-luu-tru">Thiết kế hệ thống 3.4</a>).</p>
-
+<h3>11. Dữ liệu nằm ở đâu</h3>
+<p>Trên một máy chủ, hãy xác định ổ chứa CSDL và nơi đặt bản sao. Nếu một ổ hỏng làm mất cả hai, chỉ đặt tên cho volume cũng không giúp khôi phục được dữ liệu.</p>
+<p>Đọc thêm <a href="/courses/deploy-vps/learn?lessonSlug=deploy-8-4-day-dia">Deploy VPS 8.4 — ENOSPC</a>, <a href="/courses/system-design/learn?lessonSlug=sysd-3-4-luu-tru">Thiết kế hệ thống 3.4</a>.</p>
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Đội nền tảng định nghĩa vài StorageClass có tên nói lên mục đích. Đội ứng dụng chỉ viết PVC, trong Git, được review như mã.</li>
@@ -1972,7 +1968,6 @@ thay 2   | 0:v1  1:v1  2:v2
 xong     | 0:v1  1:v1  2:v2</div>
 <p>When the new version looks good, lower the partition to 0. Since 1.37 there is also <code>rollingUpdate.maxUnavailable</code> at beta level (a later trial stage, enabled by default), default 1. Older clusters may not support it.</p>
 <h4>What if the new version is broken</h4>
-<p>A real cuongthai.com incident on 18 August 2026: the backend image was built from the wrong Dockerfile; build green, swap green, then it restarted forever and the API returned 502 for about seven minutes. With a multi-copy StatefulSet, the rolling update <strong>stops at the first Pod that is not Ready</strong> and the rest keep the old version. It only helps with two or more copies and a readiness probe that tells the truth.</p>
 <pre><code class="language-bash">node chay/k8s-5-2-statefulset/04-rollout.mjs chay/k8s-5-2-statefulset/k8s/statefulset.yaml hong</code></pre>
 <div class="out">MÔ PHỎNG (không phải Kubernetes thật) — quy tắc theo kubernetes.io/docs/concepts/workloads/controllers/statefulset/
 partition = 0; đổi template v1 -&gt; v2 (v2 là ảnh hỏng)
@@ -2181,10 +2176,8 @@ kubectl -n bai-5-2 get pvc -l app=labflow-node</code></pre>
 <li>Upgrade clusters on a schedule (each minor version is patched for about a year) and check backups first, because upgrading nodes evicts Pods. Disruption budgets are in <a href="/courses/kubernetes/learn?lessonSlug=k8s-6-4-pdb">lesson 6.4</a>.</li>
 </ul>
 
-<h3>13. For cuongthai.com: when you do not need it</h3>
-<p>cuongthai.com runs one PostgreSQL and Redis with Docker Compose on one VPS. With <em>one</em> copy, Compose already gives what this lesson is about: stable service names, data kept outside the container, and restart through the restart policy. Do not try <code>docker compose up --scale</code> on a database: the copies share one named volume instead of getting one each.</p>
-<div class="note-ct">A StatefulSet is worth it when all of these hold: you already run Kubernetes for other reasons, the software has two or more members with their own data, and the team knows how to back up, replicate and restore it. Without the third, a managed database is usually the safer choice. More in lesson 5.3.</div>
-
+<h3>13. A replacement Pod</h3>
+<p>After replacing a Pod, compare the claim name and read a record written before the restart.</p>
 <h3>14. What interviewers ask</h3>
 <h4>Intern/fresher — how is a StatefulSet different from a Deployment?</h4>
 <p><strong>Sample answer:</strong> “StatefulSet Pods have fixed numbered names, their own DNS names through a headless Service, one PVC each, and are created, deleted and updated in order by default.” <strong>Follow-up:</strong> why does a database need fixed names? Replicas must know the primary's address, and each copy must get its own disk back. <strong>Common mistake:</strong> “a Deployment cannot mount volumes” — it can, it just does not give each copy its own.</p>
@@ -2643,7 +2636,6 @@ thay 2   | 0:v1  1:v1  2:v2
 xong     | 0:v1  1:v1  2:v2</div>
 <p>Thấy bản mới ổn thì hạ vạch xuống 0. Từ 1.37 còn có <code>rollingUpdate.maxUnavailable</code> ở mức beta (thử nghiệm giai đoạn sau, bật sẵn), mặc định 1. Cụm bản cũ hơn có thể không dùng được trường này.</p>
 <h4>Bản mới hỏng thì sao</h4>
-<p>Chuyện thật của cuongthai.com ngày 18/08/2026: ảnh backend dựng nhầm Dockerfile, build xanh, tráo xanh, rồi khởi động lại vô tận, API trả 502 khoảng bảy phút. Với một StatefulSet nhiều bản, cập nhật cuốn chiếu sẽ <strong>dừng ở Pod đầu tiên không Ready</strong>, các Pod còn lại vẫn chạy bản cũ. Nó chỉ cứu được khi có từ hai bản trở lên và có readiness probe nói thật.</p>
 <pre><code class="language-bash">node chay/k8s-5-2-statefulset/04-rollout.mjs chay/k8s-5-2-statefulset/k8s/statefulset.yaml hong</code></pre>
 <div class="out">MÔ PHỎNG (không phải Kubernetes thật) — quy tắc theo kubernetes.io/docs/concepts/workloads/controllers/statefulset/
 partition = 0; đổi template v1 -&gt; v2 (v2 là ảnh hỏng)
@@ -2852,10 +2844,8 @@ kubectl -n bai-5-2 get pvc -l app=labflow-node</code></pre>
 <li>Nâng cấp cụm theo lịch (mỗi bản minor được vá khoảng một năm), kiểm sao lưu trước, vì nâng node sẽ đuổi Pod. Ngân sách gián đoạn học ở <a href="/courses/kubernetes/learn?lessonSlug=k8s-6-4-pdb">bài 6.4</a>.</li>
 </ul>
 
-<h3>13. Với cuongthai.com: khi nào không cần</h3>
-<p>cuongthai.com chạy một PostgreSQL và Redis bằng Docker Compose trên một VPS. Với <em>một</em> bản, Compose đã cho đủ thứ bài này nói: gọi nhau bằng tên service cố định, dữ liệu nằm ngoài container, chết thì khởi động lại theo chính sách restart. Đừng thử <code>docker compose up --scale</code> cho CSDL: các bản sẽ dùng chung một named volume (ổ có tên), không phải mỗi bản một ổ.</p>
-<div class="note-ct">StatefulSet đáng dùng khi cùng lúc có: bạn đã chạy Kubernetes vì lý do khác, phần mềm có từ hai thành viên trở lên với dữ liệu riêng, và nhóm biết sao lưu, nhân bản, khôi phục phần mềm đó. Thiếu điều thứ ba thì CSDL managed thường là lựa chọn an toàn hơn. Cân nhắc tiếp ở bài 5.3.</div>
-
+<h3>13. Khi Pod được thay thế</h3>
+<p>Sau khi thay Pod, đối chiếu tên PVC và đọc lại một bản ghi có từ trước khi khởi động lại.</p>
 <h3>14. Phỏng vấn viên sẽ hỏi</h3>
 <h4>Intern/fresher — StatefulSet khác Deployment ở đâu?</h4>
 <p><strong>Trả lời mẫu:</strong> “Pod của StatefulSet có tên theo số cố định, có tên DNS riêng qua headless Service, mỗi Pod một PVC riêng, và mặc định tạo, xoá, cập nhật theo thứ tự.” <strong>Đào sâu:</strong> vì sao CSDL cần tên cố định? Vì bản phụ phải biết địa chỉ bản chính, và mỗi bản phải nhận lại đúng ổ của mình. <strong>Lỗi hay gặp:</strong> “Deployment không gắn được volume” — gắn được, chỉ là không cấp riêng cho từng bản.</p>
@@ -3287,7 +3277,8 @@ spec:
               persistentVolumeClaim:
                 claimName: labflow-pg-backup</code></pre>
 <ul>
-<li><code>concurrencyPolicy: Forbid</code>: no overlapping run while the previous one is unfinished. cuongthai.com once had two deploys race each other on 03/07/2026; overlapping backups are worth preventing from the start.</li>
+<li><code>concurrencyPolicy: Forbid</code>: no overlapping run while the previous one is unfinished.</li>
+
 <li><code>timeZone</code>: without it the schedule uses the controller manager's time zone, usually not Vietnam time.</li>
 <li>Write to a <code>.tmp</code> name and rename only when everything is done. <code>set -e</code> makes the script stop at the first failing command.</li>
 <li><code>pg_dumpall --globals-only</code> writes an extra <code>.globals.sql</code> file. The reason is just below.</li>
@@ -3607,7 +3598,8 @@ spec:
         parameters:
           barmanObjectName: labflow-store
           serverName: labflow-db</code></pre>
-<p><code>targetTime</code> is the moment just before the accident, written with a time zone. The new cluster runs beside the old one; verify the data before pointing the application at it. Do not let a rehearsal cluster write WAL into the real cluster's location. cuongthai.com once ran tests on a personal machine with real R2 keys (10/10/2026) and test junk landed in the production bucket: rehearsals need their own keys and their own storage.</p>
+<p><code>targetTime</code> is the moment just before the accident, written with a time zone. The new cluster runs beside the old one; verify the data before pointing the application at it. Do not let a rehearsal cluster write WAL into the real cluster's location. </p>
+
 <div class="callout warn"><p><strong>These two files are not run in the lesson</strong> (they need a cluster, the operator, the plugin and real object storage). Program 01 only parses the YAML. Field names can change between releases: before use, compare with the documentation of the exact version you install.</p></div>
 
 <h3>9. Managed service: the database outside the cluster</h3>
@@ -3680,10 +3672,6 @@ Nhóm nhỏ có K8s, không ai rành Postgres
 <li><strong>A backup is a copy of all your data.</strong> A thief who can read the backup storage never needs to touch the database. Defence: private storage, encryption, and a Job key that cannot delete old copies.</li>
 <li><strong>Reading the Secret means reading the database.</strong> Limit permissions with RBAC, <a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">lesson 8.1</a>.</li>
 </ul>
-<table><thead><tr><th>Real cuongthai.com incident</th><th>What Kubernetes helps with</th><th>What it does not</th></tr></thead><tbody>
-<tr><td>18/08/2026: a deploy died with <code>no space left on device</code></td><td>A separate PVC keeps database storage apart from build cache (if the StorageClass really enforces size)</td><td>A full PVC still stops Postgres; kind's <code>local-path</code> does not enforce the size you request</td></tr>
-<tr><td>03/07/2026: the database schema lagged behind the new image</td><td>Make migration a one-off Job with a defined order</td><td>Two pipelines pushing at once still race</td></tr>
-</tbody></table>
 
 <h3>12. Where you are in the cluster</h3>
 <div class="lz-flow">
@@ -3787,11 +3775,9 @@ kubectl -n bai-5-3 get pods -L cnpg.io/instanceRole -w</code></pre>
 <li>Disk, backup storage and bandwidth cost are tracked per namespace.</li>
 </ul>
 
-<h3>15. For cuongthai.com: what one VPS does instead</h3>
-<p>cuongthai.com runs PostgreSQL and Redis with Docker Compose on a single 6 GB RAM VPS. Moving that database to a one-node cluster would not make it safer: still one machine, one disk, plus one more layer to understand. The worthwhile work needs no Kubernetes: scheduled dumps, copies off the machine, test restores, a disk space alert. That is taught in <a href="/courses/deploy-vps/learn?lessonSlug=deploy-10-7-ra-khoi-may">Deploy VPS 10.7</a> and <a href="/courses/docker/learn?lessonSlug=dk-7-5-sao-luu">Docker 7.5</a>.</p>
-<div class="note-ct">An operator is worth considering when all of these hold: you already run a multi-node Kubernetes for other reasons, you need less downtime than a single machine can give, and someone can operate PostgreSQL. If only the third is missing, a managed service usually fits better. In the running project, LabFlow on kind uses a one-member StatefulSet plus backups; you build that milestone in <a href="/courses/kubernetes/learn?lessonSlug=k8s-5-5-lab">lab 5.5</a>.</div>
-<p><strong>What if your SWP391 lecturer asks “why not three database copies?”</strong> Answer honestly: the demo does not need fault tolerance, and the team put backups and a working restore first. That is a reasoned decision, not an omission.</p>
-
+<p>See also <a href="/courses/deploy-vps/learn?lessonSlug=deploy-10-7-ra-khoi-may">Deploy VPS 10.7</a>, <a href="/courses/docker/learn?lessonSlug=dk-7-5-sao-luu">Docker 7.5</a>, <a href="/courses/kubernetes/learn?lessonSlug=k8s-5-5-lab">lab 5.5</a>.</p>
+<h3>15. What fits in the recovery window?</h3>
+<p>Time a restore including the download. Compare the elapsed time with the recovery target.</p>
 <h3>16. Interview questions</h3>
 <h4>Intern/fresher — With a PVC, do you still need backups?</h4>
 <p><strong>Model answer:</strong> “Yes. A PVC keeps data when a Pod dies, but it does not save you from a dropped table or a lost disk.” <strong>Follow-up:</strong> why is a replica not enough either? It copies the delete too. <strong>Common mistake:</strong> counting a disk snapshot that was never test-restored as a backup.</p>
@@ -4210,7 +4196,8 @@ spec:
               persistentVolumeClaim:
                 claimName: labflow-pg-backup</code></pre>
 <ul>
-<li><code>concurrencyPolicy: Forbid</code>: lượt trước chưa xong thì không chạy chồng. cuongthai.com từng có hai lượt deploy đua nhau ngày 03/07/2026; hai lượt sao lưu chồng nhau cũng là loại việc nên chặn từ đầu.</li>
+<li><code>concurrencyPolicy: Forbid</code>: lượt trước chưa xong thì không chạy chồng.</li>
+
 <li><code>timeZone</code>: không ghi thì lịch tính theo múi giờ của controller manager, thường không phải giờ Việt Nam.</li>
 <li>Ghi ra tên <code>.tmp</code>, xong hết mới đổi tên. <code>set -e</code> làm script dừng ngay ở lệnh lỗi.</li>
 <li><code>pg_dumpall --globals-only</code> ghi thêm tệp <code>.globals.sql</code>. Lý do ở ngay dưới.</li>
@@ -4530,7 +4517,8 @@ spec:
         parameters:
           barmanObjectName: labflow-store
           serverName: labflow-db</code></pre>
-<p><code>targetTime</code> là thời điểm ngay trước tai nạn, ghi kèm múi giờ. Cụm mới chạy cạnh cụm cũ, bạn kiểm dữ liệu rồi mới trỏ ứng dụng sang. Đừng cho cụm khôi phục thử ghi WAL vào đúng chỗ của cụm thật. cuongthai.com từng dùng khoá R2 thật khi chạy test ở máy cá nhân (10/10/2026) và rác test nằm trên bucket production: môi trường diễn tập cần khoá và chỗ cất riêng.</p>
+<p><code>targetTime</code> là thời điểm ngay trước tai nạn, ghi kèm múi giờ. Cụm mới chạy cạnh cụm cũ, bạn kiểm dữ liệu rồi mới trỏ ứng dụng sang. Đừng cho cụm khôi phục thử ghi WAL vào đúng chỗ của cụm thật. </p>
+
 <div class="callout warn"><p><strong>Hai tệp này không chạy trong bài</strong> (cần cụm, operator, plugin và kho object thật). Chương trình 01 chỉ đọc kiểm cú pháp YAML. Tên trường có thể đổi giữa các phiên bản: trước khi dùng, đối chiếu với tài liệu của đúng phiên bản bạn cài.</p></div>
 
 <h3>9. Dịch vụ quản lý: CSDL ở ngoài cụm</h3>
@@ -4598,15 +4586,11 @@ Nhóm nhỏ có K8s, không ai rành Postgres
 
 <h3>11. Góc kẻ xấu và những sự cố gần nhà</h3>
 <ul>
-<li><strong>Mở CSDL ra Internet.</strong> Đổi Service thành <code>NodePort</code> hay <code>LoadBalancer</code> “cho tiện nối từ máy nhà” là mời máy quét mật khẩu. Phòng: giữ <code>ClusterIP</code> hoặc headless, cần vào thì <code>kubectl port-forward</code>.</li>
+<li><strong>Mở CSDL ra Internet.</strong> Đổi Service thành <code>NodePort</code> hay <code>LoadBalancer</code> “cho tiện nối từ máy cá nhân” là mời máy quét mật khẩu. Phòng: giữ <code>ClusterIP</code> hoặc headless, cần vào thì <code>kubectl port-forward</code>.</li>
 <li><strong>Trong cụm không có tường sẵn.</strong> Mặc định mọi Pod nối được tới cổng 5432. Chặn bằng NetworkPolicy ở <a href="/courses/kubernetes/learn?lessonSlug=k8s-8-2-network-policy">bài 8.2</a>.</li>
 <li><strong>Bản sao lưu là bản sao của toàn bộ dữ liệu.</strong> Kẻ trộm không cần đụng CSDL nếu đọc được kho sao lưu. Phòng: kho riêng tư, mã hoá, khoá của Job không được xoá bản cũ.</li>
 <li><strong>Đọc được Secret là đọc được CSDL.</strong> Giới hạn quyền bằng RBAC, <a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">bài 8.1</a>.</li>
 </ul>
-<table><thead><tr><th>Sự cố thật của cuongthai.com</th><th>Kubernetes giúp gì</th><th>Không giúp gì</th></tr></thead><tbody>
-<tr><td>18/08/2026: deploy chết vì <code>no space left on device</code></td><td>PVC riêng tách chỗ chứa CSDL khỏi cache build (nếu StorageClass thật sự giới hạn dung lượng)</td><td>PVC đầy thì Postgres vẫn dừng; <code>local-path</code> của kind không chặn theo con số bạn xin</td></tr>
-<tr><td>03/07/2026: schema CSDL đi sau ảnh mới</td><td>Migration thành một Job chạy một lần, có thứ tự</td><td>Hai pipeline cùng đẩy vẫn đua nhau</td></tr>
-</tbody></table>
 
 <h3>12. Bạn đang ở đâu trong cụm</h3>
 <div class="lz-flow">
@@ -4710,11 +4694,9 @@ kubectl -n bai-5-3 get pods -L cnpg.io/instanceRole -w</code></pre>
 <li>Tiền ổ, kho sao lưu và băng thông được theo dõi theo namespace.</li>
 </ul>
 
-<h3>15. Với cuongthai.com: một VPS thì làm thế nào</h3>
-<p>cuongthai.com chạy PostgreSQL và Redis bằng Docker Compose trên một VPS 6 GB RAM. Chuyển CSDL đó lên một cụm một node không làm nó an toàn hơn: vẫn một máy, một ổ, và thêm một lớp phải hiểu. Việc đáng làm không cần Kubernetes: dump theo lịch, chép ra khỏi máy, khôi phục thử, cảnh báo khi ổ sắp đầy. Cách làm đã dạy ở <a href="/courses/deploy-vps/learn?lessonSlug=deploy-10-7-ra-khoi-may">Deploy VPS 10.7</a> và <a href="/courses/docker/learn?lessonSlug=dk-7-5-sao-luu">Docker 7.5</a>.</p>
-<div class="note-ct">Đáng nghĩ tới operator khi đồng thời đúng: bạn đã chạy Kubernetes nhiều node vì lý do khác, yêu cầu ngừng ít hơn mức một máy cho được, và có người vận hành được PostgreSQL. Nếu chỉ thiếu điều thứ ba, dịch vụ quản lý thường hợp hơn. Trong dự án xuyên suốt, LabFlow trên kind dùng StatefulSet một thành viên cộng sao lưu; bạn làm mốc đó ở <a href="/courses/kubernetes/learn?lessonSlug=k8s-5-5-lab">lab 5.5</a>.</div>
-<p><strong>Nếu thầy hỏi ở đồ án SWP391 “sao không chạy CSDL ba bản”?</strong> Trả lời thật: demo không cần chịu lỗi, nhóm ưu tiên có sao lưu và khôi phục được. Đó là một quyết định có lý do, không phải thiếu sót.</p>
-
+<p>Đọc thêm <a href="/courses/deploy-vps/learn?lessonSlug=deploy-10-7-ra-khoi-may">Deploy VPS 10.7</a>, <a href="/courses/docker/learn?lessonSlug=dk-7-5-sao-luu">Docker 7.5</a>, <a href="/courses/kubernetes/learn?lessonSlug=k8s-5-5-lab">lab 5.5</a>.</p>
+<h3>15. Có kịp khôi phục trong thời gian cho phép?</h3>
+<p>Đo thời gian khôi phục, tính cả lúc tải bản sao. So sánh với mục tiêu thời gian phục hồi.</p>
 <h3>16. Phỏng vấn viên sẽ hỏi</h3>
 <h4>Intern/fresher — Có PVC rồi, còn cần sao lưu không?</h4>
 <p><strong>Trả lời mẫu:</strong> “Cần. PVC giữ dữ liệu khi Pod chết, nhưng xoá nhầm bảng hay mất ổ thì PVC không cứu.” <strong>Đào sâu:</strong> vì sao replica cũng không đủ? Vì nó chép cả lệnh xoá. <strong>Lỗi hay gặp:</strong> coi ảnh chụp ổ chưa từng khôi phục thử là sao lưu.</p>
@@ -5426,7 +5408,8 @@ velero/restore.yaml    Restore/labflow-dien-tap</div>
 <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">You load the database and compare</div><div class="lz-nsub">pg_restore from the dump disk, count rows, open files, only then call it a pass.</div></div></div>
 </div>
 <p><strong>What if the whole cluster is lost?</strong> Build a new cluster, install Velero pointed at the <em>same bucket</em>, set the BSL to read-only, wait for the sync, then <code>velero restore create --from-backup &lt;name&gt;</code>. The docs advise read-only during a restore so no backup is created or deleted meanwhile. The new cluster must serve the same API versions as the backed-up objects, and you need the right FSB repository password (section 9). Auto-assigned NodePorts get new numbers.</p>
-<div class="callout danger"><p><strong>Restoring production into a test area clones the keys too.</strong> Real Secrets come along. CronJobs come along and will fire on time. The test app may send real email or write to the real bucket. On 10/10/2026 cuongthai.com ran tests on a personal machine with real R2 keys: junk landed in the production bucket (98 files removed by hand) and an automated run sent real email. That was not a Velero incident, but it is the same mechanism. Prevent it: drill in an isolated cluster, replace Secrets with fake values before the app runs, or do not restore workloads that call outside.</p></div>
+<div class="callout danger"><p><strong>Restoring production into a test area clones the keys too.</strong> Real Secrets come along. CronJobs come along and will fire on time. The test app may send real email or write to the real bucket. Prevent it: drill in an isolated cluster, replace Secrets with fake values before the app runs, or do not restore workloads that call outside.</p></div>
+
 
 <h3>9. The attacker's view: a backup is the key to the whole cluster</h3>
 <p>Velero copies Secrets into the compressed file like any other object. The documented layout is <code>resources/&lt;type&gt;/namespaces/&lt;ns&gt;/&lt;name&gt;.json</code>. The lesson builds one file in that layout so you can see what is readable:</p>
@@ -5569,10 +5552,9 @@ velero backup get                      # look for labflow-dem-…, repeat until 
 <li>Storage use is tracked per namespace, because long retention costs money.</li>
 </ul>
 
-<h3>13. For cuongthai.com: when you do NOT need Velero</h3>
-<p>cuongthai.com runs Docker Compose on one VPS, so there are no Kubernetes resources to back up. The equivalent checklist such a system <em>should have</em> (verify each line yourself): the Compose file and nginx config live in Git; PostgreSQL is dumped on a schedule and copied off the machine; secrets have a separately stored copy; images and videos on R2 are planned for separately, because a store keeps files but deleting by mistake is still deleting. On 18/08/2026 a deploy died with <code>no space left on device</code>: the companion lesson is not to keep your only backup on that same disk. Velero is worth it when you already run a cluster, the cluster holds things that cannot be rebuilt from Git (data disks, objects created by operators or users), and somebody receives the alert when it breaks.</p>
-<div class="note-ct">A project kind cluster where everything is rebuilt with <code>kubectl apply -k</code> and the data is fake does not need Velero. Do it to <em>learn restoring</em>. The chapter 5 LabFlow milestone is in <a href="/courses/kubernetes/learn?lessonSlug=k8s-5-5-lab">lab 5.5</a>.</div>
-
+<h3>13. Evidence of recovery</h3>
+<p>Keep a copy outside the failure domain. Restore it into an isolated environment and verify a known record before trusting the backup.</p>
+<p>See also <a href="/courses/kubernetes/learn?lessonSlug=k8s-5-5-lab">lab 5.5</a>.</p>
 <h3>14. What interviewers ask</h3>
 <h4>Intern/fresher — Manifests are already in Git, why back up the cluster?</h4>
 <p><strong>Sample answer:</strong> "Git keeps what I declared. It does not keep data in volumes, hand-made Secrets or objects created at run time." <strong>Follow-up:</strong> why not just commit the Secrets? Git history is hard to erase; use Sealed Secrets or External Secrets (<a href="/courses/kubernetes/learn?lessonSlug=k8s-4-3-sealed">lesson 4.3</a>). <strong>Common mistake:</strong> "we have replicas, so no backup needed".</p>
@@ -6274,7 +6256,8 @@ velero/restore.yaml    Restore/labflow-dien-tap</div>
 <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Bạn nạp CSDL và đối chiếu</div><div class="lz-nsub">pg_restore từ ổ dump, đếm dòng, mở tệp, rồi mới gọi là đạt.</div></div></div>
 </div>
 <p><strong>Nếu mất cả cụm thì sao?</strong> Dựng cụm mới, cài Velero trỏ vào <em>cùng kho</em>, đặt BSL thành chỉ đọc, chờ đồng bộ, rồi <code>velero restore create --from-backup &lt;tên&gt;</code>. Tài liệu khuyên đặt chỉ đọc trong lúc khôi phục để không có bản nào bị tạo hay xoá. Cụm mới cần phục vụ cùng phiên bản API của các đối tượng đã sao, và cần đúng mật khẩu kho FSB (mục 9). NodePort do cụm tự cấp sẽ được cấp lại.</p>
-<div class="callout danger"><p><strong>Khôi phục production vào chỗ thử là nhân bản cả chìa khoá.</strong> Secret thật đi theo. CronJob đi theo và sẽ chạy đúng giờ. App thử có thể gửi email thật hoặc ghi vào kho thật. cuongthai.com ngày 10/10/2026 đã chạy test ở máy cá nhân với khoá R2 thật: rác nằm trên bucket production (dọn tay 98 tệp), và một lượt tự động gửi email thật ra ngoài. Đó không phải sự cố Velero, nhưng cùng một cơ chế. Phòng: diễn tập trong cụm cách ly, thay Secret bằng giá trị giả trước khi cho app chạy, hoặc không khôi phục workload gọi ra ngoài.</p></div>
+<div class="callout danger"><p><strong>Khôi phục production vào chỗ thử là nhân bản cả chìa khoá.</strong> Secret thật đi theo. CronJob đi theo và sẽ chạy đúng giờ. App thử có thể gửi email thật hoặc ghi vào kho thật. Phòng: diễn tập trong cụm cách ly, thay Secret bằng giá trị giả trước khi cho app chạy, hoặc không khôi phục workload gọi ra ngoài.</p></div>
+
 
 <h3>9. Góc kẻ xấu: bản sao lưu là chìa khoá của cả cụm</h3>
 <p>Velero chép Secret vào tệp nén như mọi đối tượng khác. Bố cục tệp theo tài liệu là <code>resources/&lt;loại&gt;/namespaces/&lt;ns&gt;/&lt;tên&gt;.json</code>. Bài tự dựng một tệp theo bố cục đó để bạn thấy cái gì đọc được:</p>
@@ -6417,10 +6400,9 @@ velero backup get                      # tìm bản tên labflow-dem-…, chạy
 <li>Dung lượng kho theo namespace được theo dõi, vì giữ lâu là tốn tiền.</li>
 </ul>
 
-<h3>13. Với cuongthai.com: khi nào KHÔNG cần Velero</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS, nên không có tài nguyên Kubernetes nào để sao. Danh sách tương đương <em>nên có</em> cho kiểu hệ thống này (hãy tự kiểm từng dòng): file Compose và cấu hình nginx nằm trong Git; PostgreSQL được dump theo lịch và chép khỏi máy; bí mật có bản cất riêng; ảnh và video trên R2 được tính riêng, vì kho giữ tệp nhưng xoá nhầm vẫn là xoá. Ngày 18/08/2026 một lần deploy chết vì <code>no space left on device</code>: bài học kèm theo là đừng để bản sao lưu duy nhất nằm trên chính đĩa đó. Velero đáng dùng khi bạn đã có cụm, trong cụm có thứ không dựng lại được từ Git (ổ dữ liệu, đối tượng do operator hoặc người dùng tạo ra), và có người nhận cảnh báo khi nó hỏng.</p>
-<div class="note-ct">Cụm kind của đồ án mà mọi thứ dựng lại được bằng <code>kubectl apply -k</code> và dữ liệu là dữ liệu giả thì không cần Velero. Làm nó để <em>học khôi phục</em>. Mốc dự án LabFlow chương 5 nằm ở <a href="/courses/kubernetes/learn?lessonSlug=k8s-5-5-lab">lab 5.5</a>.</div>
-
+<h3>13. Bằng chứng khôi phục</h3>
+<p>Cất một bản sao ở nơi không chịu chung sự cố. Khôi phục vào môi trường cách ly và kiểm tra một bản ghi đã biết trước khi tin vào bản sao.</p>
+<p>Đọc thêm <a href="/courses/kubernetes/learn?lessonSlug=k8s-5-5-lab">lab 5.5</a>.</p>
 <h3>14. Phỏng vấn viên sẽ hỏi</h3>
 <h4>Intern/fresher — Manifest đã ở Git, còn sao lưu cụm làm gì?</h4>
 <p><strong>Trả lời mẫu:</strong> “Git giữ thứ tôi khai báo, không giữ dữ liệu trong volume, cũng không giữ Secret tạo tay hay đối tượng sinh lúc chạy.” <strong>Đào sâu:</strong> vì sao không đưa luôn Secret vào Git? Vì lịch sử Git khó xoá; dùng Sealed Secrets hoặc External Secrets (<a href="/courses/kubernetes/learn?lessonSlug=k8s-4-3-sealed">bài 4.3</a>). <strong>Lỗi hay gặp:</strong> “có replicas rồi nên khỏi sao lưu”.</p>
@@ -7184,16 +7166,11 @@ k -n labflow-lab5-thu get pods,pvc</code></pre>
 <table><thead><tr><th>Disk in the backup</th><th>What Velero does</th><th>In the trial namespace</th></tr></thead><tbody><tr><td><code>uploads</code>: has a PodVolumeBackup</td><td>Gets a new disk, then copies the files in</td><td>Runs, file present</td></tr><tr><td>Data and dump disks: <code>Retain</code>, no copy</td><td>Keeps the PVC pointing at the old PV</td><td>Expected Pending</td></tr><tr><td>Had they been <code>Delete</code> disks with no copy</td><td>Gets new disks, copies nothing</td><td>Runs on empty disks</td></tr></tbody></table>
 <div class="callout danger"><p><strong>Do not remove <code>claimRef</code> from the original PV to "fix" Pending.</strong> That PV holds the real data. Removing it opens the way for the trial PVC to take the disk, and the trial PostgreSQL would then write onto real data. Pending is normal here; to have database data in a trial environment, load a dump as in step C.</p></div>
 <p>Note a gap left on purpose: this Velero schedule does NOT carry the dumps in <code>labflow-pg-backup</code> to the store, because no running Pod names that volume in an annotation. In this lab the database leaves the cluster through step B. Lesson 5.4 solves it with a hook (a command run before the backup) that dumps into a volume that is copied. The trial namespace also holds a CronJob and a real Secret; remember <code>kubectl delete namespace labflow-lab5-thu</code>.</p>
-<h3>11. "What if…?", the attacker, and cuongthai.com</h3>
+<h3>11. "What if…?", the attacker</h3>
 <p><strong>What if someone deletes the whole namespace?</strong> The PVCs are gone and PVs of a Retain class turn Released. The data is still on disk but does not come back by itself. You must remove the PV's <code>claimRef</code> and create a PVC with the old name (<code>data-labflow-pg-0</code>) whose <code>volumeName</code> points to it, BEFORE applying the StatefulSet (method in lesson 5.1). The Secret is deleted with the namespace too: recreate it with the OLD password (the file <code>~/hoc-secret/lab5</code>), because the password stored in the data does not follow a new Secret.</p>
-<p><strong>What if you start a backup Job by hand just as the CronJob fires?</strong> <code>Forbid</code> only considers runs the CronJob creates on schedule; it does not block a Job you create by hand. Two runs write into one folder, and the later run's <code>.tmp</code> cleanup can delete the earlier run's unfinished file, making the earlier run fail. That failure is visible, but still avoid it. cuongthai.com met a relative of this: on 19–20/08/2026 several sessions pressed release at once, and GitHub Actions <code>concurrency:</code> only queues, it does not block duplicate work.</p>
+<p><strong>What if you start a backup Job by hand just as the CronJob fires?</strong> <code>Forbid</code> only considers runs the CronJob creates on schedule; it does not block a Job you create by hand. Two runs write into one folder, and the later run's <code>.tmp</code> cleanup can delete the earlier run's unfinished file, making the earlier run fail. That failure is visible, but still avoid it.</p>
+
 <p><strong>The attacker's view.</strong> Someone inside the namespace need not touch the database: a Pod like <code>labflow-backup-reader</code> reads every dump, password hashes included. Defend: limit who may create Pods in the data namespace (lesson 8.1), keep the outside store private and encrypted, and give the backup writer's key no permission to delete old copies.</p>
-<p><strong>For cuongthai.com</strong> (Docker Compose on one VPS): no StatefulSet or PVC is needed. What is worth doing is the part of this lab that does not depend on Kubernetes: write to a temporary file then rename, prune after success, copy off the machine, test a restore. Kubernetes pays off here when there are several nodes and someone able to run the database.</p>
-<table><thead><tr><th>Real incident</th><th>What chapter 5 helps with</th><th>What it does not help with</th></tr></thead><tbody>
-<tr><td>18/08/2026: a deploy died with <code>no space left on device</code></td><td>A separate block disk for the database, a keep-N policy for dumps</td><td>kind's local-path disks do not enforce the requested size; a full disk is still full</td></tr>
-<tr><td>03/07/2026: two deploy pipelines raced and the schema lagged behind the new image</td><td><code>concurrencyPolicy: Forbid</code> stops two scheduled runs from overlapping</td><td>Two outside pipelines pushing at once still race</td></tr>
-<tr><td>10/10/2026: tests run with real R2 keys left junk in the production bucket</td><td>A rehearsal with its own namespace and Secret</td><td>A Velero restore brings the real Secrets along: replace them yourself before the app runs</td></tr>
-</tbody></table>
 <h3>🛠 Project milestone 5 — your project's data gets a durable home and a way back</h3>
 <p>Take the topic you chose in milestone 0 and the repository after milestone 4. Submit:</p>
 <ol><li><code>k8s/base/</code>: the database as a 1-replica StatefulSet, a headless Service, <code>volumeClaimTemplates</code>; a backup CronJob using your <code>backup.sh</code>.</li><li><code>k8s/cluster/storageclass.yaml</code>: the keeping StorageClass. It belongs to the whole cluster, so keep it apart instead of repeating it per environment.</li><li><code>docs/mile-5.md</code>: a table "which data — where it lives — what is lost on Pod deletion, namespace deletion, cluster loss", target RPO/RTO, and the date and result of your restore test.</li></ol>
@@ -8578,16 +8555,11 @@ k -n labflow-lab5-thu get pods,pvc</code></pre>
 <table><thead><tr><th>Ổ trong bản sao lưu</th><th>Velero làm gì</th><th>Trong namespace thử</th></tr></thead><tbody><tr><td><code>uploads</code>: có PodVolumeBackup</td><td>Xin ổ mới rồi chép tệp vào</td><td>Chạy, có tệp</td></tr><tr><td>Ổ dữ liệu và ổ dump: <code>Retain</code>, không có bản chép</td><td>Giữ PVC trỏ vào PV cũ</td><td>Dự kiến Pending</td></tr><tr><td>Giả sử ổ hạng <code>Delete</code>, không có bản chép</td><td>Xin ổ mới, không chép gì vào</td><td>Chạy với ổ trống</td></tr></tbody></table>
 <div class="callout danger"><p><strong>Đừng gỡ <code>claimRef</code> của PV gốc để “chữa” Pending.</strong> PV đó đang giữ dữ liệu thật. Gỡ ra là mở đường cho PVC bản thử chiếm ổ, và PostgreSQL bản thử sẽ ghi lên dữ liệu thật. Pending ở đây là bình thường; muốn có dữ liệu CSDL trong môi trường thử thì nạp bản dump như Bước C.</p></div>
 <p>Chú ý một lỗ hổng cố ý để lại: lịch Velero này KHÔNG mang bản dump trong <code>labflow-pg-backup</code> ra kho, vì không Pod đang chạy nào khai ổ đó trong annotation. Ở lab này, đường ra ngoài của CSDL là Bước B. Bài 5.4 giải quyết bằng hook (lệnh chạy trước khi sao lưu) dump vào một ổ được chép. Namespace thử cũng chứa CronJob và Secret thật, xong nhớ <code>kubectl delete namespace labflow-lab5-thu</code>.</p>
-<h3>11. “Nếu… thì sao?”, kẻ xấu, và cuongthai.com</h3>
+<h3>11. “Nếu… thì sao?”, kẻ xấu</h3>
 <p><strong>Nếu ai đó xoá cả namespace?</strong> PVC mất, PV thuộc hạng Retain chuyển sang Released (đã nhả). Dữ liệu còn trên ổ nhưng không tự quay lại. Phải gỡ <code>claimRef</code> của PV và tạo PVC đúng tên cũ (<code>data-labflow-pg-0</code>) có <code>volumeName</code> trỏ vào nó, TRƯỚC khi apply StatefulSet (cách làm ở bài 5.1). Secret cũng mất theo namespace: tạo lại đúng mật khẩu CŨ (tệp <code>~/hoc-secret/lab5</code>), vì mật khẩu đã ghi trong dữ liệu không đổi theo Secret mới.</p>
-<p><strong>Nếu bạn chạy tay một Job sao lưu đúng lúc CronJob nổ?</strong> <code>Forbid</code> chỉ xét các lượt do CronJob tạo theo lịch, không chặn Job bạn tạo tay. Hai lượt cùng ghi một thư mục, và dòng dọn <code>.tmp</code> của lượt sau có thể xoá tệp dở của lượt trước, làm lượt trước báo lỗi. Lỗi đó nhìn thấy được, nhưng vẫn nên tránh. cuongthai.com từng gặp chuyện cùng họ: ngày 19–20/08/2026 nhiều phiên cùng bấm phát hành, và <code>concurrency:</code> của GitHub Actions chỉ xếp hàng chứ không chặn việc trùng.</p>
+<p><strong>Nếu bạn chạy tay một Job sao lưu đúng lúc CronJob nổ?</strong> <code>Forbid</code> chỉ xét các lượt do CronJob tạo theo lịch, không chặn Job bạn tạo tay. Hai lượt cùng ghi một thư mục, và dòng dọn <code>.tmp</code> của lượt sau có thể xoá tệp dở của lượt trước, làm lượt trước báo lỗi. Lỗi đó nhìn thấy được, nhưng vẫn nên tránh.</p>
+
 <p><strong>Góc kẻ xấu.</strong> Kẻ đã vào được namespace không cần đụng CSDL: tạo một Pod giống <code>labflow-backup-reader</code> là đọc được toàn bộ bản dump, kể cả mật khẩu băm. Phòng: giới hạn ai được tạo Pod trong namespace dữ liệu (bài 8.1), kho ngoài cụm riêng tư và có mã hoá, khoá ghi bản sao lưu không có quyền xoá bản cũ.</p>
-<p><strong>Với cuongthai.com</strong> (Docker Compose trên một VPS): không cần StatefulSet hay PVC. Việc đáng làm là đúng phần của lab không phụ thuộc Kubernetes: script ghi tạm rồi đổi tên, dọn sau khi thành công, chép khỏi máy, khôi phục thử. Kubernetes đáng giá ở đây khi đã có nhiều node và có người vận hành được CSDL.</p>
-<table><thead><tr><th>Sự cố thật</th><th>Cơ chế của chương 5 giúp được</th><th>Không giúp được</th></tr></thead><tbody>
-<tr><td>18/08/2026: deploy chết vì <code>no space left on device</code></td><td>Ổ khối riêng cho CSDL, chính sách giữ N bản cho dump</td><td>Ổ local-path của kind không chặn theo dung lượng đã xin; đĩa đầy vẫn đầy</td></tr>
-<tr><td>03/07/2026: hai quy trình deploy đua nhau, schema đi sau ảnh mới</td><td><code>concurrencyPolicy: Forbid</code> chặn hai lượt theo lịch chồng nhau</td><td>Hai pipeline bên ngoài cùng đẩy vẫn đua nhau</td></tr>
-<tr><td>10/10/2026: chạy test bằng khoá R2 thật, rác nằm trên bucket production</td><td>Diễn tập có namespace và Secret riêng</td><td>Khôi phục bằng Velero mang theo Secret thật: phải tự thay trước khi cho app chạy</td></tr>
-</tbody></table>
 <h3>🛠 Mốc dự án 5 — dữ liệu của đề tài bạn có chỗ ở bền và có đường về</h3>
 <p>Lấy đề tài đã chốt ở Mốc 0 và kho mã sau Mốc 4. Nộp:</p>
 <ol><li><code>k8s/base/</code>: CSDL là StatefulSet 1 bản, headless Service, <code>volumeClaimTemplates</code>; CronJob sao lưu dùng <code>backup.sh</code> của bạn.</li><li><code>k8s/cluster/storageclass.yaml</code>: StorageClass hạng giữ. Nó thuộc cả cụm nên để riêng, không lặp trong từng môi trường.</li><li><code>docs/mile-5.md</code>: bảng “dữ liệu nào — nằm ở đâu — mất gì khi xoá Pod, xoá namespace, mất cụm”, RPO/RTO mục tiêu, và ngày giờ + kết quả lần khôi phục thử.</li></ol>
@@ -9331,7 +9303,6 @@ starter/velero-schedule.yaml         Schedule/labflow-lab5-dem</div>
 </div>
 
 <div class="note-ct">
-<p><strong>And <code>cuongthai.com</code>?</strong> It runs Docker Compose on one VPS (virtual private server), so it needs neither StatefulSet nor PVC today. The discipline still applies: backups copied off the machine and restored for practice. On 18/08/2026 a deploy died halfway with <code>no space left on device</code>. A claim for a separate real disk could keep a database apart from build leftovers, but a local volume on kind does not enforce the requested size, and no object cleans the disk for you.</p>
 </div>
 
 <a class="link-card" href="https://kubernetes.io/docs/concepts/storage/persistent-volumes/" target="_blank" rel="noopener">
@@ -9394,7 +9365,6 @@ starter/velero-schedule.yaml         Schedule/labflow-lab5-dem</div>
 </div>
 
 <div class="note-ct">
-<p><strong>Còn <code>cuongthai.com</code>?</strong> Web chạy Docker Compose trên một VPS (máy chủ ảo), nên hiện chưa cần StatefulSet hay PVC. Kỷ luật thì vẫn áp dụng: bản sao lưu chép ra khỏi máy và khôi phục thử. Ngày 18/08/2026 một lần deploy chết giữa chừng vì <code>no space left on device</code> (hết chỗ trên đĩa). Phiếu xin một đĩa thật riêng có thể tách CSDL khỏi rác build, nhưng ổ local trên kind không chặn theo dung lượng đã xin, và không đối tượng nào tự dọn đĩa cho bạn.</p>
 </div>
 
 <a class="link-card" href="https://kubernetes.io/docs/concepts/storage/persistent-volumes/" target="_blank" rel="noopener">
@@ -9445,7 +9415,7 @@ starter/velero-schedule.yaml         Schedule/labflow-lab5-dem</div>
           {
             "question": "StatefulSet shop-queue asks for 3 replicas with the default podManagementPolicy. shop-queue-0 is Ready, shop-queue-1 is Running but never becomes Ready, and shop-queue-2 does not exist. Where do you look first?|||StatefulSet (bộ Pod có danh tính cố định) shop-queue xin 3 bản sao, podManagementPolicy (cách quản lý Pod) để mặc định. shop-queue-0 đã Ready (sẵn sàng), shop-queue-1 đang Running (đang chạy) nhưng mãi không Ready, còn shop-queue-2 không tồn tại. Bạn xem đâu trước?",
             "options": [
-              "The describe output, events and logs of shop-queue-1, the lowest Pod not Ready|||Mô tả, sự kiện và log của shop-queue-1, Pod số nhỏ nhất chưa Ready",
+              "The describe output, events and logs of shop-queue-1, the lowest Pod not Ready|||Xem mô tả, sự kiện và log của shop-queue-1, Pod có số thứ tự nhỏ nhất chưa Ready trong StatefulSet",
               "The scheduler, to learn why it found no node on which to place shop-queue-2|||Scheduler (bộ xếp chỗ), để biết vì sao không tìm được node cho shop-queue-2",
               "The policy field, switching it to Parallel on the live object to unblock Pod 2|||Trường chính sách, đổi sang Parallel (song song) trên đối tượng đang chạy cho Pod 2 lên",
               "The PVC of shop-queue-2, deleting it so that a clean one can be provisioned|||PVC của shop-queue-2, xoá đi để cụm cấp một phiếu sạch"
@@ -9459,7 +9429,7 @@ starter/velero-schedule.yaml         Schedule/labflow-lab5-dem</div>
             "options": [
               "Force delete with grace period 0, since the new Pod keeps the same name and claim|||Ép xoá với thời gian chờ 0, vì Pod mới vẫn giữ đúng tên và PVC cũ",
               "Add the out-of-service taint immediately, so the volume moves to a healthy node|||Gắn ngay taint out-of-service (dấu báo node ngừng phục vụ) để ổ chuyển sang node khoẻ",
-              "First establish that the old machine is really off or fenced, then release the Pod|||Trước hết xác minh máy cũ đã tắt hẳn hoặc bị cô lập, rồi mới giải phóng Pod",
+              "First establish that the old machine is really off or fenced, then release the Pod|||Xác nhận máy cũ đã tắt hoặc bị cô lập trước khi cho phép tạo lại Pod ở node khác",
               "Raise replicas to 2, so that shop-db-1 takes over with a copy of the same data|||Tăng replicas lên 2, để shop-db-1 tiếp quản với bản chép của đúng dữ liệu đó"
             ],
             "correctIndex": 2,

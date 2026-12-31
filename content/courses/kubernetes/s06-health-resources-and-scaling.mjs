@@ -437,10 +437,10 @@ kubectl -n bai-6-1 describe pod "$POD"</code></pre>
 <p>Clean up only after you have seen 1/1:</p>
 <pre><code class="language-bash">kubectl delete namespace bai-6-1</code></pre>
 
-<h3>14. cuongthai.com: how it works on one VPS</h3>
-<p>cuongthai.com runs Docker Compose on one VPS. Remember: with plain Docker Engine (not Swarm), a failing healthcheck only marks the container <code>unhealthy</code>; the <code>restart:</code> policy acts when the process <em>exits</em>, not when it is marked. To handle a frozen app automatically, something else must read that status, or the app must exit by itself.</p>
+<h3>14. Health checks on one host</h3>
+<p>Remember: with plain Docker Engine (not Swarm), a failing healthcheck only marks the container <code>unhealthy</code>; the <code>restart:</code> policy acts when the process <em>exits</em>, not when it is marked. To handle a frozen app automatically, something else must read that status, or the app must exit by itself.</p>
 <div class="callout warn"><p><strong>This differs from <a href="/courses/observability-monitoring/learn?lessonSlug=obs-8-2-tu-ban-vao-chan">Observability 8.2</a>:</strong> that lesson says that when the healthcheck fails, the restart policy kills the container. With plain Docker Engine that is not so: for a failing healthcheck to lead to a restart you need Swarm, another orchestrator or an external tool. The advice in 8.2 that liveness should not ask the database still holds wherever such a restart mechanism exists.</p></div>
-<p>Compare two real incidents. On 18/08/2026 a backend image built with the wrong Dockerfile restarted endlessly and the API returned 502 for about seven minutes. On Kubernetes with a <code>maxUnavailable: 0</code> rolling update and readiness, the new Pod would never be Ready, so the old Pod would keep serving. On 02/07/2026 a half-built image lacked the route <code>/api/v1/gifs</code> and returned 404: a <code>/readyz</code> returning 200 <strong>would not catch</strong> that. The smoke test (calling core routes after deploy) is still needed.</p>
+<p>Suppose <code>/readyz</code> returns 200 but the booking route returns 404. Readiness controls traffic to the Pod. A smoke test of the booking route catches the missing handler.</p>
 <div class="note-ct">When one VPS is still enough: one backend instance, a short interruption at deploy is acceptable, and you already have a healthcheck, a smoke test and outside monitoring. Kubernetes probes pay off when you have several replicas to unplug a bad one from. With a single replica, unplugging it is an outage.</div>
 
 <h3>How companies do it</h3>
@@ -1093,10 +1093,10 @@ kubectl -n bai-6-1 describe pod "$POD"</code></pre>
 <p>Thấy 1/1 rồi mới dọn dẹp:</p>
 <pre><code class="language-bash">kubectl delete namespace bai-6-1</code></pre>
 
-<h3>14. Với cuongthai.com: một VPS thì làm thế nào</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS. Một điều phải nhớ: với Docker Engine thường (không phải Swarm), healthcheck hỏng chỉ đánh dấu container là <code>unhealthy</code>; chính sách <code>restart:</code> hành động khi tiến trình <em>thoát</em>, không phải khi bị đánh dấu. Muốn tự xử một app treo, phải có thêm thứ gì đó đọc trạng thái ấy, hoặc app tự thoát.</p>
+<h3>14. Kiểm tra sức khoẻ trên một máy</h3>
+<p>Một điều phải nhớ: với Docker Engine thường (không phải Swarm), healthcheck hỏng chỉ đánh dấu container là <code>unhealthy</code>; chính sách <code>restart:</code> hành động khi tiến trình <em>thoát</em>, không phải khi bị đánh dấu. Muốn tự xử một app treo, phải có thêm thứ gì đó đọc trạng thái ấy, hoặc app tự thoát.</p>
 <div class="callout warn"><p><strong>Chỗ này khác với <a href="/courses/observability-monitoring/learn?lessonSlug=obs-8-2-tu-ban-vao-chan">Quan sát 8.2</a>:</strong> bài đó viết rằng healthcheck hỏng thì “chính sách restart giết container”. Với Docker Engine thường, điều đó không đúng: muốn healthcheck hỏng dẫn tới restart thì cần Swarm, một orchestrator (bộ điều phối) khác hoặc một công cụ bên ngoài. Lời khuyên của bài 8.2 về việc liveness không nên hỏi cơ sở dữ liệu vẫn giữ nguyên giá trị ở những nơi có cơ chế restart đó.</p></div>
-<p>Đối chiếu hai sự cố thật. Ngày 18/08/2026, ảnh backend dựng nhầm Dockerfile khởi động lại vô tận, API trả 502 khoảng bảy phút. Trên Kubernetes với rolling update <code>maxUnavailable: 0</code> và readiness, Pod mới không bao giờ Ready nên Pod cũ vẫn phục vụ. Ngày 02/07/2026, bản build dở thiếu route <code>/api/v1/gifs</code> nên trả 404: một <code>/readyz</code> trả 200 <strong>không bắt được</strong> lỗi này. Smoke-test (gọi thử các route cốt lõi sau deploy) vẫn cần.</p>
+<p>Giả sử <code>/readyz</code> trả 200 nhưng route đặt phòng trả 404. Readiness điều khiển lưu lượng tới Pod. Gọi thử route đặt phòng mới phát hiện handler bị thiếu.</p>
 <div class="note-ct">Khi nào một VPS vẫn đủ: một bản backend, chịu được gián đoạn ngắn khi deploy, đã có healthcheck, smoke-test và giám sát từ ngoài. Probe của Kubernetes đáng giá khi bạn có nhiều bản sao để ngắt khách khỏi bản hỏng. Chỉ một bản thì ngắt nó cũng là sập.</div>
 
 <h3>Ở công ty làm thế nào</h3>
@@ -1575,7 +1575,7 @@ Shell báo tiến trình bị kill -9 có mã thoát: 137</div>
 <tr><td>Pod Failed, reason Evicted</td><td>kubelet evicted it because the node is short of a resource</td><td>The message names the scarce resource</td><td>Set correct requests, inspect the node</td></tr>
 <tr><td>Pending, FailedScheduling</td><td>Scheduler: no node fits the request</td><td>Events say Insufficient cpu / memory</td><td>Lower the request or add a node</td></tr>
 </tbody></table>
-<p><strong>A real cuongthai.com story:</strong> on 06 July 2026 two deploy processes raced while recreating the backend container; it died with <code>Exited (137)</code> and left an orphan container. Another time, a build on the VPS itself was killed by the operating system for running out of RAM, also 137. Same number, completely different causes.</p>
+<p>Exit code 137 indicates SIGKILL. Check the termination reason and memory metrics before blaming a limit. A forced shutdown can give the same code.</p>
 <p>And on Kubernetes? A Deployment holds <em>one</em> desired state, so two scripts no longer fight over creating containers. But two pipelines can still overwrite each other's version, and a database migration can still lag behind the image. A limit keeps a memory hog inside its box but creates no extra RAM.</p>
 <p>Reading OOM from logs and events is covered in <a href="/courses/log-tu-a-den-z/learn?lessonSlug=log-13-2-kubernetes">Logs 13.2</a>; the kernel side in <a href="/courses/deploy-vps/learn?lessonSlug=deploy-8-1-ma-137">Deploy to a VPS 8.1</a>.</p>
 
@@ -1671,7 +1671,6 @@ kubectl delete namespace bai-6-2</code></pre>
 </ul>
 
 <h3>15. What about one VPS, and when do you need this</h3>
-<p>cuongthai.com runs Docker Compose on one VPS with 6 GB of RAM. There, memory limits in Compose already provide the "ceiling" part. Requests, placement across machines, QoS and moving work to another node have nothing to do when there is only one machine.</p>
 <p>Worth doing now without Kubernetes: cap each service, add the caps up and compare with real RAM, and keep building images elsewhere. Requests/limits pay off when several machines and several teams share resources.</p>
 
 <h3>How companies do it</h3>
@@ -2319,7 +2318,7 @@ Shell báo tiến trình bị kill -9 có mã thoát: 137</div>
 <tr><td>Pod Failed, reason Evicted</td><td>kubelet đuổi vì node thiếu tài nguyên</td><td>Thông điệp nêu tài nguyên đang thiếu</td><td>Đặt request đúng, xem node</td></tr>
 <tr><td>Pending, FailedScheduling</td><td>Scheduler: không node nào đủ request</td><td>Events ghi Insufficient cpu / memory</td><td>Giảm request hoặc thêm node</td></tr>
 </tbody></table>
-<p><strong>Chuyện thật của cuongthai.com:</strong> ngày 06/07/2026, hai quy trình deploy đua nhau khi tạo lại container backend, container chết <code>Exited (137)</code> kèm container mồ côi. Lần khác, build ngay trên VPS bị hệ điều hành giết vì hết RAM, cũng 137. Cùng con số, hai nguyên nhân khác hẳn.</p>
+<p>Mã thoát 137 báo SIGKILL. Hãy kiểm tra lý do kết thúc và số đo bộ nhớ trước khi quy lỗi cho giới hạn RAM. Tắt cưỡng bức cũng có thể cho cùng mã.</p>
 <p>Trên Kubernetes thì sao? Deployment giữ <em>một</em> trạng thái mong muốn, nên không còn hai script giành nhau tạo container. Nhưng hai pipeline vẫn có thể ghi đè phiên bản của nhau, và migration cơ sở dữ liệu vẫn có thể đi sau ảnh. Limit giữ cú ngốn RAM trong hộp, nhưng không tạo thêm RAM cho máy.</p>
 <p>Đọc sự cố OOM từ log và events đã học ở <a href="/courses/log-tu-a-den-z/learn?lessonSlug=log-13-2-kubernetes">Log 13.2</a>; phía nhân hệ điều hành ở <a href="/courses/deploy-vps/learn?lessonSlug=deploy-8-1-ma-137">Deploy VPS 8.1</a>.</p>
 
@@ -2415,7 +2414,6 @@ kubectl delete namespace bai-6-2</code></pre>
 </ul>
 
 <h3>15. Một VPS thì sao, và khi nào mới cần cơ chế này</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS 6 GB RAM. Ở đó, giới hạn bộ nhớ trong Compose đã làm được phần "chặn trần". Phần request, xếp chỗ qua nhiều máy, QoS và tự đuổi sang node khác không có việc gì để làm khi chỉ có một máy.</p>
 <p>Việc đáng làm ngay, không cần Kubernetes: đặt trần cho từng dịch vụ, cộng các trần lại so với RAM thật, và tiếp tục build ảnh ở máy khác. Request/limit đáng dùng khi có nhiều máy và nhiều đội cùng chia tài nguyên.</p>
 
 <h3>Ở công ty làm thế nào</h3>
@@ -3136,11 +3134,7 @@ kubectl logs -n kube-system deployment/metrics-server</code></pre>
 <li>Restrict who may edit the HPA with RBAC (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">lesson 8.1</a>): raising the ceiling or lowering the floor are both dangerous rights.</li>
 </ul>
 
-<h3>14. cuongthai.com: what about a single VPS?</h3>
-<p>cuongthai.com runs Docker Compose on one VPS with 6 GB of RAM. Running another backend copy on the same machine creates no extra CPU or RAM; it only re-divides them. An HPA is worth it when there is <em>room to spread into</em> (several nodes, or nodes added automatically), load clearly rises and falls, and the app keeps no state in memory.</p>
-<p>On one machine: push images and video to R2 (the site already does), cache, and measure where the real bottleneck is. The site's long AI jobs are mostly <em>waiting</em>, and Cloudflare cuts requests longer than roughly 100–125 seconds; that is a reason to stream or run in the background, not to add replicas on CPU. You will study the wider scaling picture in <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-2-3-autoscale">Operating large systems 2.3</a>.</p>
-<p><strong>SWP391 project scenario:</strong> the LabFlow team wants "autoscaling to look impressive". The honest answer at the defence: demonstrate the HPA on kind to prove you understand the mechanism, while one VPS is enough for real use unless measurements say otherwise.</p>
-
+<p>See also <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-2-3-autoscale">Operating large systems 2.3</a>.</p>
 <h3>How companies do it</h3>
 <ul>
 <li>The HPA lives in Git next to the Deployment and is reviewed like code; dev and prod differ in min/max through overlays. No hand-typed <code>kubectl autoscale</code> against production.</li>
@@ -3891,11 +3885,7 @@ kubectl logs -n kube-system deployment/metrics-server</code></pre>
 <li>Giới hạn ai được sửa HPA bằng RBAC (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">bài 8.1</a>): nâng trần hoặc hạ sàn đều là quyền nguy hiểm.</li>
 </ul>
 
-<h3>14. cuongthai.com: một VPS thì sao</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS 6 GB RAM. Chạy thêm bản backend trên cùng máy không tạo thêm CPU hay RAM; nó chỉ chia lại. HPA đáng dùng khi có <em>chỗ trống để giãn ra</em> (nhiều node, hoặc node tự thêm), tải lên xuống rõ rệt, và app không giữ trạng thái trong bộ nhớ.</p>
-<p>Còn ở một máy: đẩy ảnh và video ra R2 (trang đã làm), cache, đo xem nghẽn thật ở đâu. Việc AI chạy lâu của trang chủ yếu là <em>chờ</em>, và Cloudflare cắt request quá khoảng 100–125 giây; đó là lý do để stream hoặc chạy nền, không phải để thêm bản sao theo CPU. Bức tranh co giãn rộng hơn bạn sẽ học kỹ ở <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-2-3-autoscale">Vận hành hệ thống lớn 2.3</a>.</p>
-<p><strong>Tình huống đồ án SWP391:</strong> nhóm LabFlow muốn "có autoscaling cho oai". Câu trả lời trung thực khi bảo vệ: demo HPA trên kind để chứng minh hiểu cơ chế, còn chạy thật thì một VPS là đủ nếu chưa có số đo cho thấy ngược lại.</p>
-
+<p>Đọc thêm <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-2-3-autoscale">Vận hành hệ thống lớn 2.3</a>.</p>
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>HPA nằm trong Git cạnh Deployment, review như mã; dev và prod khác min/max bằng overlay. Không <code>kubectl autoscale</code> tay lên production.</li>
@@ -4751,11 +4741,9 @@ kubectl uncordon "$NODE"</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no cluster) — on your kind cluster you should see:</strong> <code>ALLOWED DISRUPTIONS</code> equal to 0; drain keeps reporting a budget violation and then fails on timeout. Done when: you saw that error and ran <code>uncordon</code>.</p></div>
 <pre><code class="language-bash">kubectl delete namespace bai-6-4</code></pre>
 
-<h3>15. For cuongthai.com: what one VPS does instead</h3>
-<p>cuongthai.com runs Docker Compose on one VPS; each deploy pulls a new image and swaps containers. Graceful shutdown is useful right away: <code>docker stop</code> and Compose also send a stop signal, wait (10 seconds by default, tunable with <code>stop_grace_period</code>), then SIGKILL. "Moving clients to another copy" needs two instances behind nginx, handled by your own script (<a href="/courses/deploy-vps/learn?lessonSlug=deploy-3-2-tat-tu-te">Deploy 3.2</a>). A PDB is meaningless on one machine: there is no second machine to move Pods to.</p>
-<div class="note-ct"><p>Two real incidents compared. On 06/07/2026 two deploy processes raced while recreating the backend container; the container died with <code>Exited (137)</code> (killed by SIGKILL) and an orphan container remained. In Kubernetes a Deployment is the single place holding desired state, so two scripts do not yank containers; two pipelines can still overwrite each other's version. On 18/08/2026 a broken backend image caused about seven minutes of 502: PDB and graceful shutdown would <strong>not</strong> have helped. What blocks that is a readiness probe with <code>maxUnavailable: 0</code>, keeping the old version until the new one is Ready.</p></div>
-<p>When this Kubernetes machinery pays off: two or more nodes, several replicas, and machines that must be maintained without a scheduled outage. For a student project on one VPS, a correct SIGTERM handler is enough.</p>
-
+<h3>15. A shutdown test</h3>
+<p>Suppose LabFlow accepts an export just before a Pod receives SIGTERM. Watch the request and the logs together. The process should stop accepting new work, finish the export and exit within the grace period.</p>
+<p>See also <a href="/courses/deploy-vps/learn?lessonSlug=deploy-3-2-tat-tu-te">Deploy 3.2</a>.</p>
 <h3>How companies do it</h3>
 <ul>
 <li>PDBs and shutdown settings live in the same manifest folder as the Deployment, in Git, reviewed like code; delivery goes through CI or GitOps (<a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">7.2</a>), never a hand <code>apply</code> to production.</li>
@@ -5550,11 +5538,9 @@ kubectl uncordon "$NODE"</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có cụm) — trên cụm kind của bạn, cần thấy:</strong> <code>ALLOWED DISRUPTIONS</code> bằng 0; drain liên tục báo vi phạm ngân sách rồi thất bại vì hết giờ. Đạt khi: bạn thấy lỗi đó và đã <code>uncordon</code>.</p></div>
 <pre><code class="language-bash">kubectl delete namespace bai-6-4</code></pre>
 
-<h3>15. Với cuongthai.com: một VPS thì làm thế nào</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS; mỗi lần deploy là kéo ảnh mới rồi tráo container. Tắt êm vẫn dùng được ngay: <code>docker stop</code> và Compose cũng gửi tín hiệu dừng, chờ một khoảng (mặc định 10 giây, chỉnh bằng <code>stop_grace_period</code>) rồi SIGKILL. Phần "chuyển khách sang bản khác" thì cần hai bản chạy song song sau nginx, do script của bạn tự lo (<a href="/courses/deploy-vps/learn?lessonSlug=deploy-3-2-tat-tu-te">Deploy 3.2</a>). PDB thì vô nghĩa với một máy: không có máy thứ hai để chuyển Pod sang.</p>
-<div class="note-ct"><p>Đối chiếu hai sự cố thật. Ngày 06/07/2026, hai quy trình deploy đua nhau khi tạo lại container backend, container chết <code>Exited (137)</code> (bị SIGKILL) và còn container mồ côi. Trên Kubernetes, Deployment là một nơi duy nhất giữ trạng thái mong muốn, không có hai script cùng giật container; nhưng hai pipeline vẫn có thể ghi đè bản của nhau. Ngày 18/08/2026, ảnh backend hỏng làm API trả 502 khoảng bảy phút: PDB và tắt êm <strong>không</strong> giúp gì ở đây. Thứ chặn được là readiness probe cùng <code>maxUnavailable: 0</code>, để bản cũ ở lại cho tới khi bản mới Ready.</p></div>
-<p>Khi nào đáng dùng cơ chế K8s này: khi bạn có từ hai node trở lên, nhiều bản sao, và phải bảo trì máy mà không hẹn được giờ dừng dịch vụ. Một đồ án một VPS thì viết bộ đón SIGTERM cho đúng là đủ.</p>
-
+<h3>15. Thử khi tắt Pod</h3>
+<p>Giả sử LabFlow nhận yêu cầu xuất dữ liệu ngay trước khi Pod nhận SIGTERM. Theo dõi request và log cùng lúc. Tiến trình cần ngừng nhận việc mới, hoàn thành lượt xuất rồi thoát trong thời gian ân hạn.</p>
+<p>Đọc thêm <a href="/courses/deploy-vps/learn?lessonSlug=deploy-3-2-tat-tu-te">Deploy 3.2</a>.</p>
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>PDB và cấu hình tắt êm nằm cùng thư mục manifest với Deployment, trong Git, được review như mã; deploy qua CI hoặc GitOps (<a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">7.2</a>), không <code>apply</code> tay lên production.</li>
@@ -6593,18 +6579,11 @@ k apply -k chay/k8s-6-5-lab/myfix
 k -n labflow-lab6 rollout status deployment/labflow-api</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no cluster) — on your kind cluster you should see:</strong> about 8 seconds after sending the request (3 seconds of waiting + 5 seconds of preStop), <code>wget</code> reports an error and the text <code>export xong</code> never arrives. <strong>Done when:</strong> the export is cut with the <code>bay</code> version, and after the last three commands the rollout of your fixed version succeeds.</p></div>
 <pre><code class="language-bash">k delete namespace labflow-lab6</code></pre>
-<h3>10. “What if…?”, the attacker, and cuongthai.com</h3>
+<h3>10. “What if…?”, the attacker</h3>
 <p><strong>What if the HPA has shrunk to 3 right when you drain?</strong> 1 eviction is still allowed because the PDB says <code>maxUnavailable: 1</code>, which follows the replica count. With <code>minAvailable: 3</code> the drain would hang exactly when traffic is low.</p>
 <p><strong>What if the new version never becomes Ready?</strong> With <code>maxUnavailable: 0</code> the rollout stops and old Pods keep serving. It does not roll back by itself: you run <code>rollout undo</code> or fix Git.</p>
 <p><strong>What if the shared database dies for good?</strong> All 3 Pods leave the Service and callers get errors at the entrance. No useless restarts, but no miracle either: you need an alert.</p>
 <p><strong>The attacker's angle.</strong> <code>/report</code> and <code>/export</code> are expensive routes: someone hammering them makes the HPA eagerly add Pods, which on a cloud means money. <code>maxReplicas</code> caps the damage, it does not cure it; you also need rate limiting at the entrance and authentication. A <code>/_lab/treo</code> route exposed to the Internet is an off switch for strangers: remove it from the real build.</p>
-<p><strong>For cuongthai.com</strong> (Docker Compose on one VPS): do not build a cluster just to get an HPA — on one machine more copies add no CPU. What you can take home today: the SIGTERM handling of station 3, a memory ceiling per container, and keeping the smoke test (calling the core routes after a deploy). Kubernetes becomes worth considering once you need several machines and must maintain them one by one without stopping the service.</p>
-<table><thead><tr><th>Real incident</th><th>What chapter 6 helps with</th><th>What it does not</th></tr></thead><tbody>
-<tr><td>18/08/2026: wrong backend image, endless restarts, 502 for about seven minutes</td><td>Rolling update <code>maxUnavailable: 0</code> + readiness: a new Pod that is never Ready leaves old Pods in place</td><td>It cannot fix a broken image; a pre-push check is still needed</td></tr>
-<tr><td>02/07/2026: a half-built release missed a route and returned 404</td><td>Nothing</td><td><code>/readyz</code> still returns 200; only the smoke test catches it</td></tr>
-<tr><td>06/07/2026: two deploy runs raced, a container died with code 137</td><td>A controller keeps the Pod count according to one desired state</td><td>The recorded cause was two runs racing while the container was recreated, so setting a limit is not the cure; two pipelines writing at once still overwrite each other</td></tr>
-<tr><td>18/08/2026: <code>no space left on device</code> during a build</td><td>Not a job for probes or an HPA</td><td>Building still has to happen off the serving machine, with disk cleanup</td></tr>
-</tbody></table>
 <h3>🛠 Project milestone 6 — your topic reports when it is sick, asks for the right share and stops politely</h3>
 <p>Take the topic you fixed in milestone 0 and your repository after milestone 5. Submit:</p>
 <ol><li>In <code>k8s/base/</code>: probes and <code>resources</code> for every workload (Deployment, StatefulSet); HPA and PDB for the API; preStop and grace period.</li><li>API code that handles SIGTERM and passes the four tests (replace <code>/export</code> with a slow job of your topic).</li><li><code>docs/mile-6.md</code>: a table “which number — measured how — value chosen” (start-up time, memory, CPU, longest request), the capacity sums, and the result of one drain.</li></ol>
@@ -7561,18 +7540,11 @@ k apply -k chay/k8s-6-5-lab/myfix
 k -n labflow-lab6 rollout status deployment/labflow-api</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có cụm) — trên cụm kind của bạn, cần thấy:</strong> khoảng 8 giây sau khi gửi request (3 giây chờ + 5 giây preStop), <code>wget</code> báo lỗi và không có chữ <code>export xong</code>. <strong>Đạt khi:</strong> export bị đứt với bản <code>bay</code>, và sau ba lệnh cuối thì rollout của bản đã sửa thành công.</p></div>
 <pre><code class="language-bash">k delete namespace labflow-lab6</code></pre>
-<h3>10. “Nếu… thì sao?”, kẻ xấu, và cuongthai.com</h3>
+<h3>10. “Nếu… thì sao?”, kẻ xấu</h3>
 <p><strong>Nếu HPA thu về còn 3 đúng lúc drain?</strong> Vẫn đuổi được 1 vì PDB dùng <code>maxUnavailable: 1</code>, đi theo số bản sao. Nếu viết <code>minAvailable: 3</code> thì drain kẹt đúng lúc vắng khách.</p>
 <p><strong>Nếu bản mới không bao giờ Ready?</strong> Với <code>maxUnavailable: 0</code>, rollout (đợt cập nhật dần) đứng lại, Pod cũ vẫn phục vụ. Nó không tự quay lui: bạn chạy <code>rollout undo</code> hoặc sửa trong Git.</p>
 <p><strong>Nếu cơ sở dữ liệu chung chết hẳn?</strong> Cả 3 Pod rời Service, khách nhận lỗi từ cửa vào. Không restart vô ích, nhưng cũng không có phép màu: bạn cần cảnh báo.</p>
 <p><strong>Góc kẻ xấu.</strong> <code>/report</code> và <code>/export</code> là đường đắt: kẻ phá gọi liên tục thì HPA hăng hái thêm Pod, và trên cloud là thêm tiền. <code>maxReplicas</code> là trần thiệt hại, không phải thuốc chữa; cần thêm giới hạn tần suất ở cửa vào và xác thực. <code>/_lab/treo</code> mà lọt ra Internet là nút tắt dịch vụ cho người lạ: xoá khỏi bản thật.</p>
-<p><strong>Với cuongthai.com</strong> (Docker Compose trên một VPS): đừng dựng cụm chỉ để có HPA — một máy thì thêm bản sao không thêm CPU. Việc mang về được ngay: phần đón SIGTERM của Trạm 3, đặt trần bộ nhớ cho container, và giữ smoke-test (gọi thử route cốt lõi sau deploy). Đáng nghĩ tới Kubernetes khi đã cần nhiều máy và phải bảo trì từng máy mà không tắt dịch vụ.</p>
-<table><thead><tr><th>Sự cố thật</th><th>Cơ chế chương 6 giúp được</th><th>Không giúp được</th></tr></thead><tbody>
-<tr><td>18/08/2026: ảnh backend sai, khởi động lại vô tận, 502 khoảng bảy phút</td><td>Rolling update <code>maxUnavailable: 0</code> + readiness: Pod mới không Ready thì Pod cũ còn đó</td><td>Không sửa được ảnh hỏng; vẫn cần chốt kiểm trước khi đẩy</td></tr>
-<tr><td>02/07/2026: bản dựng dở thiếu route, trả 404</td><td>Không</td><td><code>/readyz</code> vẫn trả 200; smoke-test mới bắt được</td></tr>
-<tr><td>06/07/2026: hai lượt deploy đua nhau, container chết mã 137</td><td>Controller giữ đủ số Pod theo một trạng thái mong muốn</td><td>Sự cố được ghi nhận là do hai lượt đua nhau khi tạo lại container, nên đặt limit không phải cách chữa; hai pipeline cùng ghi vẫn đè nhau</td></tr>
-<tr><td>18/08/2026: <code>no space left on device</code> khi build</td><td>Không phải việc của probe hay HPA</td><td>Build vẫn phải làm ngoài máy phục vụ và dọn đĩa</td></tr>
-</tbody></table>
 <h3>🛠 Mốc dự án 6 — đề tài của bạn biết tự báo ốm, xin đúng suất và tắt tử tế</h3>
 <p>Lấy đề tài đã chốt ở Mốc 0 và kho mã sau Mốc 5. Nộp:</p>
 <ol><li>Trong <code>k8s/base/</code>: probe và <code>resources</code> cho mọi workload (khối lượng công việc: Deployment, StatefulSet); HPA và PDB cho API; preStop và ân hạn.</li><li>Mã API đón SIGTERM, qua được bốn phép thử (đổi đường <code>/export</code> thành một việc chậm của đề tài).</li><li><code>docs/mile-6.md</code>: bảng “số nào — đo bằng gì — chọn bao nhiêu” (thời gian khởi động, bộ nhớ, CPU, request dài nhất), phép tính sức chứa, và kết quả một lần drain.</li></ol>
@@ -7944,7 +7916,6 @@ TẮT ÊM: 4/4</div>
 </div>
 
 <div class="note-ct">
-<p><strong>And <code>cuongthai.com</code>?</strong> It runs Docker Compose on one VPS (virtual private server) with 6 GB of RAM. An HPA there would only split the same machine, and a disruption budget has no second node to move Pods to. Handling the stop signal properly and setting memory ceilings are worth doing today. On 18/08/2026 a bad backend image restarted endlessly and the API returned 502 for about seven minutes. On Kubernetes, a readiness probe with a rolling update using <code>maxUnavailable: 0</code> would keep the old Pods serving; this is worth the cost once you run several copies and machines.</p>
 </div>
 
 <a class="link-card" href="https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/" target="_blank" rel="noopener">
@@ -8006,7 +7977,6 @@ TẮT ÊM: 4/4</div>
 </div>
 
 <div class="note-ct">
-<p><strong>Còn <code>cuongthai.com</code>?</strong> Web chạy Docker Compose trên một VPS (máy chủ ảo) 6 GB RAM. Ở đó, HPA chỉ chia lại đúng một cái máy, còn ngân sách gián đoạn không có node thứ hai để chuyển Pod sang. Bắt tín hiệu dừng cho đúng và đặt trần bộ nhớ thì đáng làm ngay hôm nay. Ngày 18/08/2026 một ảnh backend hỏng khởi động lại vô tận, API trả 502 khoảng bảy phút. Trên Kubernetes, readiness probe cùng rolling update (cập nhật dần) có <code>maxUnavailable: 0</code> sẽ giữ Pod cũ phục vụ tiếp; cơ chế này đáng giá khi bạn chạy nhiều bản sao trên nhiều máy.</p>
 </div>
 
 <a class="link-card" href="https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/" target="_blank" rel="noopener">
@@ -8035,7 +8005,7 @@ TẮT ÊM: 4/4</div>
             "options": [
               "Raise the liveness failureThreshold to 12 so the app gets a full two minutes to finish starting|||Tăng failureThreshold của liveness lên 12 để app có trọn hai phút cho việc khởi động rồi mới bị giết",
               "Raise the liveness timeoutSeconds to 10 so each check waits longer for a reply|||Tăng timeoutSeconds của liveness lên 10 để mỗi lần hỏi chờ trả lời lâu hơn",
-              "Add a startupProbe on /livez with periodSeconds: 5, failureThreshold: 24; keep liveness as is|||Thêm startupProbe (đã khởi động xong chưa) hỏi /livez, periodSeconds 5, failureThreshold 24; giữ nguyên liveness",
+              "Add a startupProbe on /livez with periodSeconds: 5, failureThreshold: 24; keep liveness as is|||Thêm startupProbe gọi /livez mỗi 5 giây, failureThreshold 24. Giữ nguyên liveness",
               "Add a readinessProbe with initialDelaySeconds: 90 so that checking begins only after the app has booted|||Thêm readinessProbe (sẵn sàng chưa) có initialDelaySeconds 90 để việc hỏi bắt đầu sau khi khởi động"
             ],
             "correctIndex": 2,
@@ -8045,7 +8015,7 @@ TẮT ÊM: 4/4</div>
           {
             "question": "shop-api has 3 replicas. livenessProbe (every 10 s, 3 failures) and readinessProbe (every 5 s, 2 failures) both call /health, which runs SELECT 1. The shared database is unreachable for 2 minutes. What happens, and what do you change?|||shop-api có 3 replicas (bản sao Pod). livenessProbe (10 giây một lần, hỏng 3 lần) và readinessProbe (5 giây một lần, hỏng 2 lần) cùng gọi /health, đường này chạy SELECT 1. Cơ sở dữ liệu (CSDL) dùng chung mất liên lạc 2 phút. Chuyện gì xảy ra, và bạn sửa gì?",
             "options": [
-              "Pods leave the Service, then get restarted for a fault restarting cannot fix; give liveness a path that skips the database|||Pod rời Service (địa chỉ chung), rồi bị khởi động lại vì lỗi mà khởi động lại không chữa được; cho liveness một đường riêng không đụng CSDL",
+              "Pods leave the Service, then get restarted for a fault restarting cannot fix; give liveness a path that skips the database|||Pod rời Service rồi bị khởi động lại vô ích. Tách liveness khỏi CSDL",
               "Pods leave the Service and are never restarted, because readiness fails first and pauses liveness; nothing needs to change|||Pod rời Service và không bao giờ bị khởi động lại, vì readiness hỏng trước sẽ tạm dừng liveness; không cần sửa",
               "The Pods are moved to other nodes until one can reach the database; add more nodes so there is somewhere to go|||Pod được chuyển sang node (máy của cụm) khác tới khi nối được CSDL; thêm node để có chỗ chuyển",
               "The containers restart with fresh connection pools, so recovery gets faster; lower the liveness failureThreshold to 1|||Container khởi động lại với pool (bể kết nối) mới nên hồi nhanh hơn; hạ failureThreshold của liveness xuống 1"
@@ -8060,7 +8030,7 @@ TẮT ÊM: 4/4</div>
               "The scheduler waits for a few minutes of low usage before it trusts that the CPU is free|||Scheduler (bộ xếp chỗ) chờ vài phút CPU thấp liên tục rồi mới tin là còn trống",
               "The cluster has 700m unrequested in total, so the Pod starts once the two parts are combined|||Cả cụm còn 700m chưa ai xin, nên Pod sẽ chạy khi hai phần đó được gộp lại",
               "The Pod declares no CPU limit, so the scheduler cannot work out how large it may grow|||Pod không khai CPU limit (trần), nên scheduler không biết nó có thể phình tới đâu",
-              "The scheduler adds up requests, not actual use, and neither node has 500m left on its own|||Scheduler cộng request chứ không nhìn mức dùng thật, và không node nào còn đủ 500m cho riêng nó"
+              "The scheduler adds up requests, not actual use, and neither node has 500m left on its own|||Scheduler cộng request. Dù CPU rảnh, không node nào còn đủ 500m cho Pod mới"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -8070,7 +8040,7 @@ TẮT ÊM: 4/4</div>
             "question": "A Node API has memory limit 384Mi and NODE_OPTIONS=--max-old-space-size=288. It keeps restarting. Last State shows reason Error, not OOMKilled. kubectl logs --previous ends with \"FATAL ERROR: … JavaScript heap out of memory\". What do you conclude and do?|||Một API Node có memory limit (trần bộ nhớ) 384Mi và NODE_OPTIONS=--max-old-space-size=288. Nó khởi động lại liên tục. Last State (trạng thái lần chạy trước) ghi reason (lý do) là Error, không phải OOMKilled. kubectl logs --previous kết thúc bằng \"FATAL ERROR: … JavaScript heap out of memory\". Bạn kết luận và làm gì?",
             "options": [
               "The kernel killed it at the container limit: raise the memory limit to 1Gi and keep the other settings|||Nhân Linux giết nó ở trần container: nâng memory limit (trần container) lên 1Gi, các thiết lập còn lại giữ nguyên",
-              "V8 hit its own heap ceiling first: look for a leak; if more is needed, raise heap and limit together|||V8 chạm trần heap (vùng chứa đối tượng JavaScript) của chính nó trước: tìm rò rỉ; cần thêm thật thì nâng cả heap lẫn limit",
+              "V8 hit its own heap ceiling first: look for a leak; if more is needed, raise heap and limit together|||V8 chạm trần heap. Tìm rò rỉ trước khi nâng cả heap lẫn limit",
               "A failing liveness probe killed it: raise failureThreshold so the app has time to free memory|||Liveness probe hỏng nên giết nó: tăng failureThreshold để app kịp giải phóng bộ nhớ",
               "The node ran out of memory and evicted it: raise the memory request so it is moved elsewhere|||Node cạn bộ nhớ nên đuổi nó: nâng memory request để nó được chuyển đi nơi khác"
             ],
@@ -8083,7 +8053,7 @@ TẮT ÊM: 4/4</div>
             "options": [
               "4, because 300m is still below the 400m that each Pod has requested|||4, vì 300m vẫn thấp hơn 400m mà mỗi Pod đã xin",
               "5, because the HPA adds one Pod at a time and then measures again|||5, vì HPA thêm mỗi lần một Pod rồi đo lại",
-              "6, because 75% against a 50% target gives ceil(4 × 75 / 50)|||6, vì 75% so với mục tiêu 50% cho ceil(4 × 75 / 50), ceil là làm tròn lên",
+              "6, because 75% against a 50% target gives ceil(4 × 75 / 50)|||6, vì ceil(4 × 75 / 50) = 6",
               "10, because any reading above the target sends it straight to the maximum|||10, vì cứ vượt mục tiêu là nó nhảy thẳng lên mức tối đa"
             ],
             "correctIndex": 2,
@@ -8093,7 +8063,7 @@ TẮT ÊM: 4/4</div>
           {
             "question": "The Deployment manifest in Git still says replicas: 2, and an HPA (min 2, max 10) manages the same Deployment. At peak there are 9 Pods. A hotfix is deployed with kubectl apply (client-side) and the count drops to 2 before climbing back. What is the lasting fix?|||Manifest (tệp khai báo) của Deployment trong Git vẫn ghi replicas: 2, trong khi một HPA (min 2, max 10) cũng quản Deployment đó. Giờ cao điểm đang có 9 Pod. Một bản vá được deploy bằng kubectl apply (kiểu client-side, tính khác biệt ở máy gửi) và số Pod tụt về 2 rồi mới leo lại. Cách sửa dứt điểm là gì?",
             "options": [
-              "Remove replicas from Git, after first removing it from the live object's last-applied record|||Bỏ replicas khỏi Git, sau khi đã gỡ nó khỏi bản ghi last-applied (lần apply trước) của đối tượng đang chạy",
+              "Remove replicas from Git, after first removing it from the live object's last-applied record|||Gỡ replicas khỏi last-applied của Deployment đang chạy, sau đó bỏ trường này khỏi Git để HPA giữ quyền điều chỉnh",
               "Set replicas: 9 in Git, so every later apply keeps the number the peak needed this time|||Ghi replicas: 9 vào Git, để mọi lần apply sau giữ đúng con số mà đợt cao điểm này cần",
               "Add a PodDisruptionBudget with minAvailable: 9, so an apply cannot lower the Pod count|||Thêm PodDisruptionBudget (ngân sách gián đoạn) minAvailable 9, để apply không hạ được số Pod",
               "Raise maxReplicas of the HPA to 20, so it can win back the lost Pods much more quickly|||Nâng maxReplicas của HPA lên 20, để nó giành lại số Pod đã mất nhanh hơn nhiều"
@@ -8106,7 +8076,7 @@ TẮT ÊM: 4/4</div>
             "question": "An export request takes up to 40 seconds and is cut during deploys. The Pod has preStop sleep 5, terminationGracePeriodSeconds: 30, and the app exits by itself 25 seconds after SIGTERM if work remains (DRAIN_TIMEOUT_MS=25000). New requests can still arrive during preStop. Which change lets every export finish?|||Một request xuất tệp mất tới 40 giây và bị đứt mỗi lần deploy. Pod có preStop (việc làm trước khi tắt) sleep 5, terminationGracePeriodSeconds (thời gian ân hạn) 30, còn app tự thoát sau SIGTERM (tín hiệu xin dừng) 25 giây nếu việc chưa xong (DRAIN_TIMEOUT_MS=25000). Request mới vẫn có thể tới trong lúc preStop. Thay đổi nào cho mọi lần xuất chạy xong?",
             "options": [
               "Set terminationGracePeriodSeconds to 60 and leave the other two values alone|||Đặt terminationGracePeriodSeconds thành 60, hai số còn lại giữ nguyên",
-              "Set DRAIN_TIMEOUT_MS to 45000 and terminationGracePeriodSeconds to 60|||Đặt DRAIN_TIMEOUT_MS thành 45000 và terminationGracePeriodSeconds thành 60",
+              "Set DRAIN_TIMEOUT_MS to 45000 and terminationGracePeriodSeconds to 60|||Đặt DRAIN_TIMEOUT_MS = 45000 và terminationGracePeriodSeconds = 60",
               "Set the preStop sleep to 40 and leave the other two values alone|||Đặt preStop sleep thành 40, hai số còn lại giữ nguyên",
               "Add a PodDisruptionBudget so a Pod with a running export is not removed|||Thêm PodDisruptionBudget để Pod đang xuất tệp không bị gỡ đi"
             ],

@@ -718,10 +718,12 @@ kubectl delete namespace labflow-dev labflow-prod</code></pre>
 </div>
 <p>Helm does not stand guard. If somebody runs <code>kubectl edit</code> by hand, Helm will not repair it on its own. Continuous drift detection is the job of GitOps, <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">lesson 7.2</a>.</p>
 
-<h3>13. What if…, and does cuongthai.com need it</h3>
+<h3>13. What if…</h3>
 <ul>
-<li><strong>What if</strong> the new image dies on startup? On 18 August 2026 a backend image built from the wrong Dockerfile left cuongthai.com's API returning 502 for about seven minutes. With <code>--rollback-on-failure</code> (Helm 3: <code>--atomic</code>) and a readiness probe, an upgrade whose new Pods never become Ready is rolled back when <code>--timeout</code> expires. The gradual rollout is what keeps old Pods serving. Helm cannot tell a good image from a bad one.</li>
-<li><strong>What if</strong> two people upgrade the same release? cuongthai.com once had two deploy processes racing (3 July 2026). Helm marks a release as in progress (<code>pending-upgrade</code>) and usually refuses an overlapping operation, but do not treat that as a reliable lock: you still need <em>one</em> deploy path. If a process is killed midway, a release can stay stuck; check <code>helm history</code>, then <code>helm rollback</code>.</li>
+<li><strong>What if</strong> the new image dies on startup? With <code>--rollback-on-failure</code> (Helm 3: <code>--atomic</code>) and a readiness probe, an upgrade whose new Pods never become Ready is rolled back when <code>--timeout</code> expires. The gradual rollout is what keeps old Pods serving. Helm cannot tell a good image from a bad one.</li>
+
+<li><strong>What if</strong> two people upgrade the same release? Helm marks a release as in progress (<code>pending-upgrade</code>) and usually refuses an overlapping operation, but do not treat that as a reliable lock: you still need <em>one</em> deploy path. If a process is killed midway, a release can stay stuck; check <code>helm history</code>, then <code>helm rollback</code>.</li>
+
 <li><strong>What if</strong> you pass a password with <code>--set</code>? It lands in shell history, in CI logs if commands are echoed, and in the release-log Secret (compressed and base64 encoded, <em>not</em> encrypted). Anyone who can read Secrets in the namespace can read it. Keep secrets in Sealed/External Secrets (<a href="/courses/kubernetes/learn?lessonSlug=k8s-4-3-sealed">lesson 4.3</a>) and give the chart only the Secret's <em>name</em>.</li>
 </ul>
 <table><thead><tr><th>Situation</th><th>Use</th></tr></thead><tbody>
@@ -729,7 +731,6 @@ kubectl delete namespace labflow-dev labflow-prod</code></pre>
 <tr><td>Your team's app, a few environments that differ little</td><td>Kustomize is enough (<a href="/courses/kubernetes/learn?lessonSlug=k8s-4-4-kustomize">lesson 4.4</a>)</td></tr>
 <tr><td>Packaging for many teams to install with many options</td><td>Write your own chart</td></tr>
 </tbody></table>
-<div class="note-ct"><p><strong>cuongthai.com:</strong> one VPS running Docker Compose; images are built on a home machine, the VPS pulls and swaps them, and a smoke test follows. Helm does not drive Compose, so there is nothing to add. The equivalent of "keep a log and roll back" is tagging images with the commit hash and keeping the Compose file in Git. Helm is worth it once a Kubernetes cluster exists: to install other people's software, or when the same app has to be stood up repeatedly. The smoke test is still needed: <code>--wait</code> only knows Pods are Ready, not which route returns 404.</p></div>
 
 <h3>How companies do it</h3>
 <ul>
@@ -1832,10 +1833,12 @@ kubectl delete namespace labflow-dev labflow-prod</code></pre>
 </div>
 <p>Helm không đứng canh. Ai đó <code>kubectl edit</code> tay thì Helm không tự sửa lại. Việc canh lệch liên tục là của GitOps, <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">bài 7.2</a>.</p>
 
-<h3>13. Nếu… thì sao, và cuongthai.com có cần không</h3>
+<h3>13. Nếu… thì sao</h3>
 <ul>
-<li><strong>Nếu</strong> ảnh mới chạy là chết? Ngày 18/08/2026, ảnh backend dựng nhầm Dockerfile làm API của cuongthai.com chết 502 khoảng bảy phút. Với <code>--rollback-on-failure</code> (Helm 3: <code>--atomic</code>) và readiness probe, một bản nâng mà Pod mới không bao giờ Ready sẽ bị quay lui khi hết <code>--timeout</code>. Rollout dần mới là thứ giữ Pod cũ phục vụ. Helm không biết ảnh đúng hay sai.</li>
-<li><strong>Nếu</strong> hai người cùng nâng một release? Cuongthai.com từng bị hai quy trình deploy đua nhau (03/07/2026). Helm đánh dấu release đang dở (<code>pending-upgrade</code>) và thường từ chối thao tác chen vào, nhưng đừng coi đó là khoá chắc chắn: vẫn cần <em>một</em> đường deploy duy nhất. Nếu tiến trình bị giết giữa chừng, release có thể kẹt ở trạng thái dở; xem <code>helm history</code> rồi <code>helm rollback</code>.</li>
+<li><strong>Nếu</strong> ảnh mới chạy là chết? Với <code>--rollback-on-failure</code> (Helm 3: <code>--atomic</code>) và readiness probe, một bản nâng mà Pod mới không bao giờ Ready sẽ bị quay lui khi hết <code>--timeout</code>. Rollout dần mới là thứ giữ Pod cũ phục vụ. Helm không biết ảnh đúng hay sai.</li>
+
+<li><strong>Nếu</strong> hai người cùng nâng một release? Helm đánh dấu release đang dở (<code>pending-upgrade</code>) và thường từ chối thao tác chen vào, nhưng đừng coi đó là khoá chắc chắn: vẫn cần <em>một</em> đường deploy duy nhất. Nếu tiến trình bị giết giữa chừng, release có thể kẹt ở trạng thái dở; xem <code>helm history</code> rồi <code>helm rollback</code>.</li>
+
 <li><strong>Nếu</strong> bạn truyền mật khẩu bằng <code>--set</code>? Nó nằm trong lịch sử shell, trong log CI nếu in lệnh, và trong Secret ghi sổ release (nén và mã base64, <em>không</em> mã hoá). Ai đọc được Secret trong namespace là đọc được. Để bí mật ở Sealed/External Secrets (<a href="/courses/kubernetes/learn?lessonSlug=k8s-4-3-sealed">bài 4.3</a>), chart chỉ nhận <em>tên</em> Secret.</li>
 </ul>
 <table><thead><tr><th>Tình huống</th><th>Nên dùng</th></tr></thead><tbody>
@@ -1843,7 +1846,6 @@ kubectl delete namespace labflow-dev labflow-prod</code></pre>
 <tr><td>App của đội, vài môi trường khác nhau ít</td><td>Kustomize là đủ (<a href="/courses/kubernetes/learn?lessonSlug=k8s-4-4-kustomize">bài 4.4</a>)</td></tr>
 <tr><td>Đóng gói để nhiều đội cài với nhiều tuỳ chọn</td><td>Tự viết chart</td></tr>
 </tbody></table>
-<div class="note-ct"><p><strong>cuongthai.com:</strong> một VPS chạy Docker Compose; build ảnh ở máy nhà, VPS kéo về và tráo, có smoke-test. Helm không chạy trên Compose, nên không có gì để thêm. Việc tương đương “ghi sổ và quay lui” là gắn tag ảnh theo mã commit và giữ tệp Compose trong Git. Helm đáng dùng khi đã có cụm Kubernetes: để cài phần mềm của người khác, hoặc khi cùng một app phải dựng lặp lại nhiều lần. Smoke-test vẫn cần: <code>--wait</code> chỉ biết Pod đã Ready, không biết route nào đang trả 404.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -2717,16 +2719,6 @@ project: labflow
 <li>One narrow AppProject per team; lock down the <code>default</code> project.</li>
 <li>Do not expose the Argo CD UI to the Internet unless needed; use single sign-on (SSO) instead of a shared <code>admin</code>.</li>
 </ul>
-
-<h3>12. What cuongthai.com does by hand, and when you do NOT need this</h3>
-<p>cuongthai.com runs Docker Compose on one VPS and is deployed by a script run by hand: build on the home machine, push the image, the VPS pulls and swaps, then a smoke test. Compared with its own real incidents:</p>
-<table><thead><tr><th>Real incident</th><th>What GitOps helps with</th><th>What GitOps does NOT help with</th></tr></thead><tbody>
-<tr><td>3 July 2026: two deploy pipelines raced, the feed returned 500 because the schema lagged behind the image</td><td>One controller writes to the cluster, following the latest state of the branch (it does not run commits one by one); the migration goes in PreSync</td><td>The order of two releases must still be kept at the step that writes to Git: two CI pipelines can still race to write the tag. A migration that is not backward compatible still breaks things</td></tr>
-<tr><td>23 September 2026: the script pushed <code>HEAD</code> at push time instead of the deployed commit</td><td>The direction is reversed: a commit is in Git before it is deployed, and Argo CD records the synced commit id</td><td>A commit not ready for release that reaches the tracked branch is still deployed</td></tr>
-<tr><td>18 August 2026: wrong Dockerfile, the backend restarted endlessly, about seven minutes of 502</td><td>Rollback is one revert commit; with a rolling update and a correct readiness probe the old Pods are kept</td><td>Argo CD cannot know an image is broken before it runs, and does not roll back by itself</td></tr>
-</tbody></table>
-<p><strong>When you do not need it yet:</strong> one VPS, one person deploying, and a script with guards and a smoke test: Compose is enough. Argo CD needs a Kubernetes cluster and is itself several more components to feed, upgrade and secure on a 6 GB machine already carrying the app and the database. With Compose you can still borrow the GitOps spirit: compose file and image tag in Git, deploy exactly one commit, no hand edits on the server. Argo CD earns its place once you already have a cluster, several people or teams shipping changes, several environments, and a need to answer "who changed what, when".</p>
-<p>For a SWP391 team project, setting up Argo CD on kind is a good way to learn, but do not make the demo depend on it if nobody in the team can debug it.</p>
 
 <h3>How teams do it at work</h3>
 <ul>
@@ -3682,16 +3674,6 @@ project: labflow
 <li>Mỗi đội một AppProject hẹp; khoá bớt dự án <code>default</code>.</li>
 <li>Không mở giao diện Argo CD ra Internet nếu không cần; đăng nhập một lần (SSO) thay cho <code>admin</code> chung.</li>
 </ul>
-
-<h3>12. cuongthai.com đang làm tay những gì, và khi nào KHÔNG cần</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS, deploy bằng một script chạy tay: build ở máy nhà, đẩy ảnh, VPS kéo về và tráo, rồi smoke test. Đối chiếu với các sự cố thật của chính nó:</p>
-<table><thead><tr><th>Sự cố thật</th><th>GitOps giúp gì</th><th>GitOps KHÔNG giúp gì</th></tr></thead><tbody>
-<tr><td>03/07/2026: hai quy trình deploy đua nhau, feed lỗi 500 vì schema đi sau ảnh</td><td>Một bộ điều khiển ghi vào cụm, theo trạng thái mới nhất của nhánh (không chạy từng commit một); migration đặt ở PreSync</td><td>Thứ tự hai lần phát hành vẫn phải giữ ở bước ghi vào Git: hai pipeline CI vẫn có thể đua nhau ghi tag. Migration không tương thích ngược vẫn làm hỏng</td></tr>
-<tr><td>23/09/2026: script đẩy <code>HEAD</code> lúc đẩy chứ không phải commit đã deploy</td><td>Chiều đảo lại: commit đã nằm trên Git rồi mới được deploy, và Argo CD ghi mã commit đã đồng bộ</td><td>Commit chưa nên phát hành mà đã vào nhánh theo dõi thì vẫn được triển khai</td></tr>
-<tr><td>18/08/2026: dựng nhầm Dockerfile, backend khởi động lại vô tận, 502 khoảng bảy phút</td><td>Quay lui là một commit revert; với rolling update và readiness đúng, Pod cũ được giữ lại</td><td>Argo CD không biết ảnh hỏng trước khi chạy, và không tự quay lui</td></tr>
-</tbody></table>
-<p><strong>Khi nào chưa cần:</strong> một VPS, một người deploy, một script đã có chốt và smoke test thì Compose là đủ. Argo CD cần một cụm Kubernetes và tự nó là thêm nhiều thành phần phải nuôi, nâng, bảo vệ trên máy 6 GB RAM đang chở cả app lẫn CSDL. Với Compose, bạn vẫn mượn được tinh thần GitOps: tệp compose và tag ảnh nằm trong Git, deploy đúng một commit, không sửa tay trên máy chủ. Đáng dùng Argo CD khi đã có cụm, nhiều người hoặc nhiều đội cùng đưa thay đổi, nhiều môi trường, và cần trả lời “ai đổi gì, lúc nào”.</p>
-<p>Với đồ án nhóm SWP391, dựng Argo CD trên kind là cách học tốt, nhưng đừng bắt buổi demo phụ thuộc vào nó nếu cả nhóm chưa ai gỡ lỗi được.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -5076,16 +5058,6 @@ kubectl auth can-i get secrets -n labflow-ci --as=system:serviceaccount:labflow-
 <li><strong>What if the config repo is taken over?</strong> With pull, writing to Git is almost the same as deploying. Protect the branch for real environments.</li>
 </ul>
 
-<h3>13. How cuongthai.com does this, and when you do NOT need it</h3>
-<p>cuongthai.com runs Docker Compose on one VPS. Images are built on a home machine and pushed to a registry; the VPS pulls and swaps them, then runs a smoke test. In essence that already is push-style CI/CD driven by a script. Compare four real events:</p>
-<table><thead><tr><th>What happened</th><th>What in this lesson helps</th><th>What does not</th></tr></thead><tbody>
-<tr><td>02/07/2026: a half-built release lacked a route and returned 404</td><td>Version check and smoke test of core routes</td><td>Kubernetes cannot know a route is missing if no probe asks for it</td></tr>
-<tr><td>03/07/2026: two deploys raced, schema lagged behind the image</td><td>One deploy path, queueing, blocking old builds</td><td>Migration ordering still has to be designed</td></tr>
-<tr><td>18/08/2026: image built from the wrong Dockerfile, API returned 502 for about seven minutes</td><td>Try the image before pushing; readiness with <code>maxUnavailable: 0</code> keeps old Pods</td><td>Without a readiness probe a broken Pod may briefly count as fine</td></tr>
-<tr><td>23/09/2026: the script ran <code>git push</code> on whatever HEAD was at the moment of pushing to GitHub, not the deployed commit, so 26 undeployed commits went up</td><td>Fix the SHA at the start; record digest and <code>SOURCE_SHA</code></td><td>Your own script must still pass the right variable</td></tr>
-</tbody></table>
-<p><strong>When you do not need it yet:</strong> with one VPS, one person deploying and short interruptions acceptable, keep Compose. Still borrow three habits: pin images by digest or per-commit tag, try the image before pushing, and smoke test the version. Move to a pipeline into a cluster when you actually have a cluster.</p>
-
 <h3>How companies do it</h3>
 <ul>
 <li>Manifests live in Git and change through pull requests like code. No hand-typed <code>kubectl apply</code> on production.</li>
@@ -6307,16 +6279,6 @@ kubectl auth can-i get secrets -n labflow-ci --as=system:serviceaccount:labflow-
 <li><strong>Nếu kho cấu hình bị chiếm thì sao?</strong> Với pull, ghi được vào Git gần như là deploy được. Bật bảo vệ nhánh cho môi trường thật.</li>
 </ul>
 
-<h3>13. cuongthai.com làm việc này thế nào, và khi nào KHÔNG cần</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS. Ảnh được dựng ở máy nhà, đẩy lên kho ảnh, VPS kéo về và tráo, rồi smoke test. Về bản chất đó đã là CI/CD kiểu push, chạy bằng một script. Đối chiếu bốn chuyện thật:</p>
-<table><thead><tr><th>Chuyện đã xảy ra</th><th>Cơ chế trong bài giúp được</th><th>Không giúp được</th></tr></thead><tbody>
-<tr><td>02/07/2026: bản dựng dở, thiếu route, trả 404</td><td>So phiên bản và smoke test route cốt lõi</td><td>Kubernetes không biết app thiếu route nếu probe không hỏi tới</td></tr>
-<tr><td>03/07/2026: hai deploy đua nhau, schema đi sau ảnh</td><td>Một đường deploy, xếp hàng, chặn bản cũ</td><td>Thứ tự migration vẫn phải tự thiết kế</td></tr>
-<tr><td>18/08/2026: ảnh dựng nhầm Dockerfile, API 502 khoảng bảy phút</td><td>Chạy thử ảnh trước khi đẩy; readiness với <code>maxUnavailable: 0</code> giữ Pod cũ</td><td>Không có readiness probe thì Pod hỏng vẫn có thể được coi là ổn trong chốc lát</td></tr>
-<tr><td>23/09/2026: script <code>git push</code> HEAD tại lúc push lên GitHub, không phải commit đã deploy, nên 26 commit chưa deploy lọt lên</td><td>Chốt SHA từ đầu, ghi digest và <code>SOURCE_SHA</code></td><td>Script tự viết vẫn phải truyền đúng biến</td></tr>
-</tbody></table>
-<p><strong>Khi nào chưa cần:</strong> một VPS, một người deploy, chấp nhận gián đoạn ngắn thì giữ Compose. Bạn vẫn nên mượn ba thói quen: ảnh ghim digest hoặc tag theo commit, chạy thử ảnh trước khi đẩy, và smoke test so phiên bản. Chuyển sang pipeline vào cụm khi đã thật sự có cụm.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Manifest nằm trong Git, đổi qua pull request như mã. Không <code>kubectl apply</code> tay lên production.</li>
@@ -7206,16 +7168,6 @@ kubectl -n labflow-dev describe rs   <span class="tok-comment"># read the Events
 <li><strong>Dev to prod inside one cluster.</strong> A compromised dev Pod calls the prod database directly. Namespaces do not block traffic; you need NetworkPolicy (lesson 8.2) or a separate cluster.</li>
 <li><strong>Copying prod Secrets into dev for convenience.</strong> Dev has more readers and less watching. Each environment gets its own keys (lesson <a href="/courses/kubernetes/learn?lessonSlug=k8s-4-3-sealed">4.3</a>).</li>
 </ul>
-
-<h3>14. How cuongthai.com does this, and when you do NOT need it</h3>
-<p>cuongthai.com runs Docker Compose on one VPS, deployed by a script run by hand. Compare a few things that really happened:</p>
-<table><thead><tr><th>What happened</th><th>What this lesson helps with</th><th>What it does not</th></tr></thead><tbody>
-<tr><td>10 Oct 2026: tests run on a personal machine with the real R2 keys left junk in the production bucket; an automated run sent real email outside</td><td>Separate keys and external services per environment; anything that is not prod uses a sandbox</td><td>Separate namespaces help nothing if real keys still sit in the dev config</td></tr>
-<tr><td>3 Jul 2026: two deploy processes raced, the schema lagged behind the image</td><td>A single promotion path</td><td>Migration order still has to be designed</td></tr>
-<tr><td>19–20 Aug 2026: several sessions released the desktop app at once, one version was built twice on top of itself</td><td>A version is built once and promoted by copying its identifier</td><td>Queuing (<code>concurrency</code>) does not block duplicates; a check is still needed</td></tr>
-<tr><td>18 Aug 2026: image built with the wrong Dockerfile, API returned 502 for about seven minutes</td><td>A lower environment running that same image would show it restarting over and over</td><td>Only if the same image is tried, not a different build</td></tr>
-</tbody></table>
-<p><strong>When you do not need it yet:</strong> one person, one VPS, short interruptions acceptable — you do not need three environments running all day. Good enough: Compose on your own machine as dev, a trial run of the exact image you are about to ship against a fake database, tags by commit, old images kept for rollback, real keys only on the server. Add staging and approvers when a second person deploys too, or when a prod bug costs someone else money or data.</p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -8253,16 +8205,6 @@ kubectl -n labflow-dev describe rs   <span class="tok-comment"># đọc phần E
 <li><strong>Đi từ dev sang prod trong cùng cụm.</strong> Pod dev bị chiếm gọi thẳng CSDL prod. Namespace không chặn mạng; cần NetworkPolicy (bài 8.2) hoặc cụm riêng.</li>
 <li><strong>Chép Secret prod xuống dev cho tiện.</strong> Dev có nhiều người đọc hơn, ít canh hơn. Mỗi môi trường một bộ khoá riêng (bài <a href="/courses/kubernetes/learn?lessonSlug=k8s-4-3-sealed">4.3</a>).</li>
 </ul>
-
-<h3>14. cuongthai.com làm việc này thế nào, và khi nào KHÔNG cần</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS, deploy bằng một script chạy tay. Đối chiếu vài chuyện đã xảy ra thật:</p>
-<table><thead><tr><th>Chuyện đã xảy ra</th><th>Ý của bài giúp được</th><th>Không giúp được</th></tr></thead><tbody>
-<tr><td>10/10/2026: chạy test ở máy cá nhân bằng khoá R2 thật, rác nằm trên bucket production; một lượt chạy tự động gửi email thật ra ngoài</td><td>Mỗi môi trường một bộ khoá và dịch vụ ngoài riêng; không phải prod thì dùng hộp cát</td><td>Tách namespace không giúp gì nếu khoá thật vẫn nằm trong tệp cấu hình dev</td></tr>
-<tr><td>03/07/2026: hai quy trình deploy đua nhau, schema đi sau ảnh</td><td>Một đường thăng cấp duy nhất</td><td>Thứ tự migration vẫn phải tự thiết kế</td></tr>
-<tr><td>19–20/08/2026: nhiều phiên cùng bấm phát hành app desktop, một phiên bản bị dựng hai lượt chồng nhau</td><td>Một phiên bản dựng một lần, thăng cấp bằng chép định danh</td><td>Xếp hàng (<code>concurrency</code>) không chặn việc trùng; vẫn cần chốt kiểm</td></tr>
-<tr><td>18/08/2026: ảnh dựng nhầm Dockerfile, API 502 khoảng bảy phút</td><td>Một môi trường dưới chạy đúng ảnh đó sẽ thấy nó khởi động lại liên tục</td><td>Chỉ khi cùng một ảnh được chạy thử, không phải bản dựng khác</td></tr>
-</tbody></table>
-<p><strong>Khi nào chưa cần:</strong> một người, một VPS, chấp nhận gián đoạn ngắn thì không cần ba môi trường chạy suốt ngày. Mức đủ dùng: chạy Compose ở máy mình làm dev, chạy thử đúng ảnh sắp đưa lên với cơ sở dữ liệu giả, tag theo commit, giữ ảnh cũ để quay lui, khoá thật chỉ nằm trên máy chủ. Thêm staging và người duyệt khi có người thứ hai cùng deploy, hoặc khi một lỗi trên prod làm người khác mất tiền hay mất dữ liệu.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -9444,16 +9386,8 @@ HỎNG argocd: app tên có "prod" đồng bộ tay
 <h3>🚀 Extra challenges</h3>
 <ul><li>Add rule G11: the prod digest must have appeared in staging in Git history (see <code>check-promotion.mjs</code> in lesson 7.4).</li><li>Move prod into its own AppProject with a <code>releaser</code> role and a sync window.</li><li>Write a CI workflow that records the digest in <code>values-dev.yaml</code> and opens a promotion PR, following lesson 7.3.</li><li>Rebuild this chart with Kustomize and write five lines: which one you choose for your topic, and why.</li></ul>
 
-<h3>9. How cuongthai.com does this, and when you do not need it</h3>
-<p>cuongthai.com runs Docker Compose on one VPS. Images are built on a home machine, the VPS only pulls and swaps them, then runs a smoke test (a quick check of the core routes). Compare with four things that really happened:</p>
-<table><thead><tr><th>Real event</th><th>What in this lab helps</th><th>What does not</th></tr></thead><tbody>
-<tr><td>03/07/2026: two deploy processes raced, the schema (database structure) lagged behind the new image, the feed returned 500</td><td>One single path through Git; the migration is PreSync and runs before the app</td><td>A migration that breaks compatibility still breaks the old version</td></tr>
-<tr><td>18/08/2026: an image built from the wrong Dockerfile, the API returned 502 for about seven minutes</td><td>readinessProbe + <code>maxUnavailable: 0</code> keep the old Pods</td><td>A chart cannot know an image is broken before it runs; CI still has to try it</td></tr>
-<tr><td>23/09/2026: the script pushed <code>HEAD</code> as it was at push time, so 26 undeployed commits reached GitHub</td><td><code>sourceSha</code> travels with the digest; promotion copies exactly that pair</td><td>A home-made script that passes the wrong variable is still wrong</td></tr>
-<tr><td>19–20/08/2026: several sessions released the desktop app at once; some version numbers were bumped and never released</td><td>Read the real state (Synced, Healthy, <code>/version</code>) before saying “done”</td><td>Two people editing one values file still need a PR and a reviewer</td></tr>
-</tbody></table>
-<p>With one person, one machine and short interruptions acceptable, Compose is enough. Do not install Argo CD just to “look like a company”. Borrow three habits that need no cluster first: pin images, keep configuration in Git, and practise rolling back. Helm and GitOps are worth it once you really have a cluster, several environments and several people releasing.</p>
-
+<h3>9. One release, one version</h3>
+<p>Suppose two jobs publish the same tag. A rollback by tag may pull the second image. Reserve the version once, reject a second publication and record the digest that passed the checks.</p>
 <h3>How companies do it</h3>
 <p>Charts and values live in Git and change through PRs like code. CI runs <code>helm lint</code>, the schema and rules like G1–G10 on <em>every</em> environment before allowing a merge. dev, staging and prod are separate namespaces or separate clusters. Developers usually have read-only access to production; writing is the job of Argo CD or the pipeline, and nobody runs <code>kubectl apply</code> by hand. There are runbooks (incident guides) for a red sync, CrashLoopBackOff and OOMKilled. Tools expire too: clusters, Helm and Argo CD are upgraded on a schedule (each Kubernetes release is patched for about a year), lower environments first. Cost is tracked per namespace.</p>
 
@@ -10549,16 +10483,8 @@ HỎNG argocd: app tên có "prod" đồng bộ tay
 <h3>🚀 Thử thách thêm</h3>
 <ul><li>Thêm luật G11: digest của prod phải từng xuất hiện ở staging trong lịch sử Git (xem <code>check-promotion.mjs</code> ở bài 7.4).</li><li>Tách prod sang một AppProject riêng có vai <code>releaser</code> và cửa sổ đồng bộ.</li><li>Viết workflow cho CI ghi digest vào <code>values-dev.yaml</code> rồi mở PR thăng cấp, theo khung ở bài 7.3.</li><li>Làm lại chart này bằng Kustomize và viết năm dòng: bạn chọn cái nào cho đề tài, vì sao.</li></ul>
 
-<h3>9. cuongthai.com làm việc này thế nào, và khi nào không cần</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS. Ảnh được dựng ở máy nhà, VPS chỉ kéo về và tráo, sau đó smoke test (thử nhanh các route cốt lõi). Đối chiếu bốn chuyện đã xảy ra:</p>
-<table><thead><tr><th>Chuyện thật</th><th>Phần nào của lab giúp</th><th>Phần nào không giúp</th></tr></thead><tbody>
-<tr><td>03/07/2026: hai quy trình deploy đua nhau, schema (cấu trúc CSDL) đi sau ảnh mới, feed trả 500</td><td>Một đường đi duy nhất qua Git; migration là PreSync, chạy trước app</td><td>Migration phá tương thích vẫn làm bản cũ lỗi</td></tr>
-<tr><td>18/08/2026: ảnh dựng nhầm Dockerfile, API chết 502 khoảng bảy phút</td><td>readinessProbe + <code>maxUnavailable: 0</code> giữ Pod cũ</td><td>Chart không biết ảnh hỏng trước khi chạy; vẫn cần chạy thử ảnh ở CI</td></tr>
-<tr><td>23/09/2026: script đẩy <code>HEAD</code> lúc đẩy, 26 commit chưa deploy lọt lên GitHub</td><td><code>sourceSha</code> đi cùng digest, thăng cấp chép đúng cặp đó</td><td>Script tự viết truyền sai biến thì vẫn sai</td></tr>
-<tr><td>19–20/08/2026: nhiều phiên cùng phát hành app desktop, có phiên bản tăng mà không bao giờ được phát hành</td><td>Phải đọc trạng thái thật (Synced, Healthy, <code>/version</code>) rồi mới báo xong</td><td>Hai người cùng sửa một values vẫn cần PR và người duyệt</td></tr>
-</tbody></table>
-<p>Một người, một máy, chấp nhận gián đoạn ngắn thì Compose vẫn đủ. Đừng cài Argo CD chỉ để “giống công ty”. Hãy mượn trước ba thói quen không cần cụm: ghim ảnh, cấu hình nằm trong Git, và quay lui đã tập. Helm và GitOps đáng dùng khi đã có cụm thật, nhiều môi trường và nhiều người cùng phát hành.</p>
-
+<h3>9. Một bản phát hành, một phiên bản</h3>
+<p>Giả sử hai job cùng đẩy một tag. Khi quay lui theo tag, bạn có thể kéo nhầm ảnh thứ hai. Hãy cấp phiên bản một lần, từ chối ghi đè và lưu digest đã qua kiểm tra.</p>
 <h3>Ở công ty làm thế nào</h3>
 <p>Chart và values nằm trong Git, đổi qua PR như mã. CI chạy <code>helm lint</code>, lược đồ và các luật kiểu G1–G10 trên <em>từng</em> môi trường trước khi cho trộn. dev, staging, prod tách namespace hoặc tách cụm. Lập trình viên thường chỉ đọc được production; ghi là việc của Argo CD hoặc pipeline, không ai <code>kubectl apply</code> tay. Có runbook (sổ tay xử lý) cho đồng bộ đỏ, CrashLoopBackOff và OOMKilled. Công cụ cũng có hạn dùng: cụm, Helm, Argo CD đều được nâng theo lịch (mỗi bản Kubernetes chỉ được vá khoảng một năm), thử ở môi trường dưới trước. Chi phí xem theo namespace.</p>
 
@@ -11027,7 +10953,6 @@ số commit trong lịch sử: 4</div>
 </div>
 
 <div class="note-ct">
-<p><strong>And <code>cuongthai.com</code>?</strong> It runs Docker Compose on one VPS (virtual private server) and is deployed by one script run by hand; none of these tools is needed there today. The habits still apply: identify exactly which commit and image you ship, keep one deploy path, and test after deploying. On 23/09/2026 the script pushed the HEAD of push time instead of the deployed commit, and 26 commits that had not been deployed reached GitHub. Argo CD pays off once there is a cluster, several people releasing and several environments.</p>
 </div>
 
 <a class="link-card" href="https://helm.sh/docs/" target="_blank" rel="noopener">
@@ -11090,7 +11015,6 @@ số commit trong lịch sử: 4</div>
 </div>
 
 <div class="note-ct">
-<p><strong>Còn <code>cuongthai.com</code>?</strong> Web chạy Docker Compose trên một VPS (máy chủ ảo), deploy bằng một script chạy tay; hôm nay chưa cần công cụ nào trong số này. Thói quen thì vẫn dùng được: chỉ đích danh commit và ảnh mình phát hành, giữ một đường deploy duy nhất, deploy xong phải thử. Ngày 23/09/2026, script đẩy HEAD lúc đẩy thay vì commit đã deploy, khiến 26 commit chưa deploy lọt lên GitHub. Argo CD đáng dùng khi đã có cụm, nhiều người cùng phát hành và nhiều môi trường.</p>
 </div>
 
 <a class="link-card" href="https://helm.sh/docs/" target="_blank" rel="noopener">
@@ -11118,7 +11042,7 @@ số commit trong lịch sử: 4</div>
             "question": "A chart has replicaCount: 1 in values.yaml. Release shop was installed with -f values-prod.yaml, which sets replicaCount: 4. Today a teammate runs only: helm upgrade shop ./chart --set image.tag=2.4.1 (Helm 3, no other flag). What happens to the replica count?|||Chart (gói cài) có replicaCount: 1 trong values.yaml. Release (bản cài) shop được cài bằng -f values-prod.yaml, tệp này đặt replicaCount: 4. Hôm nay một bạn chỉ gõ: helm upgrade shop ./chart --set image.tag=2.4.1 (Helm 3, không thêm cờ nào). Số bản sao Pod ra sao?",
             "options": [
               "It stays at 4, because Helm remembers the -f file of the last run and changes only the tag|||Vẫn là 4, vì Helm nhớ tệp -f của lần trước và lần này chỉ đổi đúng cái tag",
-              "It drops to 1; values are recomputed from chart defaults plus this --set, so pass -f again|||Tụt về 1; values được tính lại từ mặc định của chart cộng --set này, nên phải truyền lại -f",
+              "It drops to 1; values are recomputed from chart defaults plus this --set, so pass -f again|||Về 1 vì Helm lấy mặc định rồi áp --set. Cần truyền lại -f",
               "The upgrade is refused, because the values file used at install time was not supplied|||Lệnh nâng bị từ chối, vì tệp values dùng lúc cài đã không được đưa vào lần này",
               "It stays at 4 for the running Pods, and only Pods created later follow the default of 1|||Pod đang chạy vẫn đủ 4, chỉ những Pod được tạo về sau mới theo mặc định là 1"
             ],
@@ -11155,7 +11079,7 @@ số commit trong lịch sử: 4</div>
             "options": [
               "The ConfigMap is created first because -5 is below 0, and the migration then runs normally|||ConfigMap được tạo trước vì -5 nhỏ hơn 0, sau đó migration chạy bình thường",
               "The Job is skipped on the first install, and the Deployment is applied without a migration|||Job bị bỏ qua ở lần cài đầu, Deployment được áp mà không chạy migration",
-              "The Job cannot start: PreSync comes before Sync, so the ConfigMap does not exist yet|||Job không khởi động được: PreSync đi trước Sync nên ConfigMap chưa hề tồn tại",
+              "The Job cannot start: PreSync comes before Sync, so the ConfigMap does not exist yet|||PreSync chạy trước Sync nên Job thiếu ConfigMap",
               "Argo CD reads the envFrom reference and moves the ConfigMap ahead of the Job by itself|||Argo CD đọc tham chiếu envFrom và tự đưa ConfigMap lên đứng trước Job"
             ],
             "correctIndex": 2,
@@ -11168,7 +11092,7 @@ số commit trong lịch sử: 4</div>
               "Turn on selfHeal, so that Argo CD notices the new image in the registry and rolls it out|||Bật selfHeal, để Argo CD nhận ra ảnh mới trong kho ảnh và tự cuộn bản đó lên",
               "Delete all the Pods, so that every node is forced to download the newest stable image|||Xoá hết Pod, để node nào cũng buộc phải tải lại ảnh stable mới nhất về",
               "Raise the replica count, so that most Pods land on nodes that pull the newer build|||Tăng số bản sao, để phần lớn Pod rơi vào node kéo được mẻ dựng mới hơn",
-              "Write the digest of each build into Git, so that each release changes the manifest|||Ghi digest (mã băm) của mỗi mẻ dựng vào Git, để bản mới nào cũng đổi manifest"
+              "Write the digest of each build into Git, so that each release changes the manifest|||Ghi digest từng ảnh vào Git để manifest luôn đổi"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -11208,7 +11132,7 @@ số commit trong lịch sử: 4</div>
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "git revert adds a new commit and keeps the old one, so the digest is still in staging history. The check answers \"was it ever asked for there?\", not \"did it run well?\". Require evidence such as a successful rollout, a smoke test and a sign-off, and have the reviewer read the history. Calling the check broken is tempting, but it does what it was written to do. A forced push destroys the record, and Argo CD does not compare environments.|||git revert thêm commit mới và giữ nguyên commit cũ, nên digest vẫn nằm trong lịch sử staging. Chốt trả lời câu “đã từng được yêu cầu chạy ở đó chưa?”, không trả lời “chạy có ổn không?”. Phải đòi thêm bằng chứng: rollout thành công, smoke test (thử nhanh), chữ ký xác nhận, và người duyệt đọc lịch sử. Gọi chốt là lỗi nghe hấp dẫn, nhưng nó làm đúng điều được viết. Đẩy ép làm mất dấu vết, còn Argo CD không so môi trường này với môi trường kia."
+            "explanation": "Git revert adds a new commit and keeps the old one, so the digest is still in staging history. The check answers \"was it ever asked for there?\", not \"did it run well?\". Require evidence such as a successful rollout, a smoke test and a sign-off, and have the reviewer read the history. Calling the check broken is tempting, but it does what it was written to do. A forced push destroys the record, and Argo CD does not compare environments.|||Git revert thêm commit mới và giữ nguyên commit cũ, nên digest vẫn nằm trong lịch sử staging. Chốt trả lời câu “đã từng được yêu cầu chạy ở đó chưa?”, không trả lời “chạy có ổn không?”. Phải đòi thêm bằng chứng: rollout thành công, smoke test (thử nhanh), chữ ký xác nhận, và người duyệt đọc lịch sử. Gọi chốt là lỗi nghe hấp dẫn, nhưng nó làm đúng điều được viết. Đẩy ép làm mất dấu vết, còn Argo CD không so môi trường này với môi trường kia."
           }
         ]
       },

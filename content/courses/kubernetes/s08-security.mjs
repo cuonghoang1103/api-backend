@@ -493,10 +493,6 @@ kubectl delete -f chay/k8s-8-1-rbac/app.yaml</code></pre>
 </ul>
 <p><strong>On your first internship day</strong> you type <code>kubectl get secrets</code> and get <code>Forbidden</code>. Your machine is not broken. Run <code>kubectl auth can-i --list -n NAME</code> to see what you have, then ask for exactly what is missing: "please give me <code>get</code>, <code>list</code> on <code>pods/log</code> in staging", not "make me admin".</p>
 
-<h3>cuongthai.com, and when you do not need this</h3>
-<p>cuongthai.com runs Docker Compose on one VPS, so it has no Kubernetes RBAC. There, whoever can run Docker commands on the machine has almost every right on it. The barriers are: few people can get in, a separate key per job, production keys kept away from dev machines. The incident of 10/10/2026 (tests run on a personal machine with the real R2 key, test junk landing in the production bucket) is a least-privilege lesson <em>outside</em> a cluster: Kubernetes RBAC would not have stopped it either, because the R2 key belongs to another service.</p>
-<p>One person, one VPS: you do not need Kubernetes just for permissions. RBAC pays off when many people, teams and programs share a cluster. It also does not prevent <em>duplicates</em>: two sufficiently privileged people can still deploy on top of each other.</p>
-
 <h3>Interviewers will ask</h3>
 <p><strong>Intern/fresher: "How does a Role differ from a ClusterRole?"</strong><br>Sample: a Role lives in a namespace; a ClusterRole lives in none and may cover cluster-scoped resources. The binding decides the real scope. <em>Follow-up:</em> "A RoleBinding to a ClusterRole grants rights where?" — only in the RoleBinding's namespace. <em>Common mistake:</em> "it says Cluster, so it is cluster-wide".</p>
 <p><strong>Fresher: "Which identity does a Pod use to call the API server?"</strong><br>Sample: the Pod's ServiceAccount (<code>default</code> if unset), through an expiring token mounted by the kubelet. <em>Follow-up:</em> "Why disable automount?" — if the app never calls the API, the token is only something to steal. <em>Common mistake:</em> "the token is a permanent Secret created for every SA".</p>
@@ -1287,10 +1283,6 @@ kubectl delete -f chay/k8s-8-1-rbac/app.yaml</code></pre>
 <li>Định kỳ soát: ai gắn <code>cluster-admin</code>, binding nào trỏ người đã nghỉ, vai nào có ký tự <code>*</code> (cách lần từ binding sang vai ở mục 10). Khi cài chart Helm của người khác, đọc phần RBAC nó tạo (đã gặp ở <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-1-helm">bài 7.1</a>).</li>
 </ul>
 <p><strong>Ngày đầu OJT</strong> bạn gõ <code>kubectl get secrets</code> và nhận <code>Forbidden</code>. Đó không phải lỗi máy bạn. Hãy chạy <code>kubectl auth can-i --list -n TÊN</code> để biết mình được gì, rồi xin đúng việc mình thiếu: “cho em <code>get</code>, <code>list</code> trên <code>pods/log</code> ở namespace staging”, đừng xin “cho em admin”.</p>
-
-<h3>cuongthai.com và khi nào chưa cần</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS, nên không có RBAC của Kubernetes. Ở đó, ai chạy được lệnh Docker trên máy thì gần như có mọi quyền trên máy. Rào chắn là: ít người vào được máy, khoá riêng cho từng việc, tách khoá production khỏi máy dev. Sự cố ngày 10/10/2026 (chạy test ở máy cá nhân với khoá R2 thật, rác test rơi vào bucket production) là bài học quyền tối thiểu <em>ngoài</em> cụm: RBAC của Kubernetes cũng không chặn được, vì khoá R2 thuộc về dịch vụ khác.</p>
-<p>Một người, một VPS: chưa cần Kubernetes chỉ để phân quyền. RBAC đáng giá khi nhiều người, nhiều đội và nhiều chương trình dùng chung một cụm. Nó cũng không chặn được việc <em>trùng</em>: hai người cùng đủ quyền vẫn deploy chồng lên nhau được.</p>
 
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>Intern/fresher: “Role khác ClusterRole thế nào?”</strong><br>Mẫu: Role thuộc một namespace; ClusterRole không thuộc namespace nào và có thể chứa tài nguyên cấp cụm. Phạm vi quyền thật do binding quyết định. <em>Đào sâu:</em> “RoleBinding trỏ ClusterRole thì quyền ở đâu?” — chỉ trong namespace của RoleBinding. <em>Hay sai:</em> “có chữ Cluster là quyền toàn cụm”.</p>
@@ -2408,11 +2400,7 @@ kubectl get endpointslices -n bai-8-2</code></pre>
 <div class="lz-node"><span class="lz-badge">K</span><div class="lz-nbody"><div class="lz-ntitle">kubelet</div><div class="lz-nsub">Runs Pods and probes from the node itself. The scheduler plays no part here.</div></div></div>
 </div>
 
-<h3>cuongthai.com: how Compose does it, and when you need this</h3>
-<p>cuongthai.com runs Docker Compose on one VPS. The equivalent needs no Kubernetes: separate <strong>Compose networks</strong> (only the backend shares a network with PostgreSQL and Redis), no published database ports, and the machine's firewall (<a href="/courses/deploy-vps/learn?lessonSlug=deploy-12-3-cong-mo-ra-internet">Deploy VPS 12.3</a>). For one operator and a few containers that is reasonable.</p>
-<p>NetworkPolicy pays off when several teams or apps share a cluster, when you run third-party images, or when a customer requires network isolation and audits it.</p>
-<div class="note-ct">Real incident on 10/10/2026: tests run on a personal machine with the real R2 key put test junk into the production bucket and sent real email outside. NetworkPolicy would <strong>not</strong> have stopped it, because the tests did not run in a cluster. What does stop it is a storage and email “sandbox” for non-production. Only if tests ran <em>inside</em> a namespace with default-deny egress would the network add another barrier.</div>
-
+<p>See also <a href="/courses/deploy-vps/learn?lessonSlug=deploy-12-3-cong-mo-ra-internet">Deploy VPS 12.3</a>.</p>
 <h3>How it is done at a company</h3>
 <ul>
 <li>Policies live in Git next to the app manifests and change through pull requests. Reviewers look hard at the <code>-</code> inside <code>from</code> and at every line opening to the outside.</li>
@@ -3545,11 +3533,7 @@ kubectl get endpointslices -n bai-8-2</code></pre>
 <div class="lz-node"><span class="lz-badge">K</span><div class="lz-nbody"><div class="lz-ntitle">kubelet</div><div class="lz-nsub">Chạy Pod và probe từ chính node. Scheduler không tham gia việc này.</div></div></div>
 </div>
 
-<h3>cuongthai.com: Compose thì làm thế nào, khi nào mới cần cái này</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS. Việc tương đương làm được ngay mà không cần Kubernetes: chia <strong>mạng Compose</strong> (chỉ backend chung mạng với PostgreSQL và Redis), không công bố cổng cơ sở dữ liệu ra ngoài, và giữ tường lửa của máy (<a href="/courses/deploy-vps/learn?lessonSlug=deploy-12-3-cong-mo-ra-internet">Deploy VPS 12.3</a>). Với một người vận hành và vài container, vậy là hợp lý.</p>
-<p>NetworkPolicy đáng dùng khi nhiều đội hay nhiều ứng dụng chung một cụm, khi chạy image của bên thứ ba, hoặc khi khách hàng yêu cầu cô lập mạng và có kiểm toán.</p>
-<div class="note-ct">Sự cố thật ngày 10/10/2026: chạy test ở máy cá nhân với khoá R2 thật, rác test lên bucket production và email thật bị gửi ra ngoài. NetworkPolicy <strong>không</strong> chặn được vụ đó, vì test không chạy trong cụm. Cái chặn được là “hộp cát” lưu trữ và email cho môi trường không phải production. Nếu test chạy <em>trong</em> một namespace có default deny chiều ra thì mới thêm được một lớp chặn ở mạng.</div>
-
+<p>Đọc thêm <a href="/courses/deploy-vps/learn?lessonSlug=deploy-12-3-cong-mo-ra-internet">Deploy VPS 12.3</a>.</p>
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Policy nằm trong Git cạnh manifest của ứng dụng, đổi qua pull request. Người review nhìn kỹ dấu <code>-</code> trong <code>from</code> và mọi dòng mở rộng ra ngoài.</li>
@@ -4306,8 +4290,8 @@ kubectl describe pod root-bi-chan -n bai-8-3-chat</code></pre>
 <div class="lz-node"><span class="lz-badge">K</span><div class="lz-nbody"><div class="lz-ntitle">kubelet + container runtime + kernel</div><div class="lz-nsub">Checks runAsNonRoot, then the kernel applies UID, capabilities, seccomp, read-only disk.</div></div></div>
 </div>
 
-<h3>cuongthai.com: how Compose does it, and when you need this</h3>
-<p>cuongthai.com runs Docker Compose on one VPS. Equivalent settings work today, without Kubernetes (not run in this lesson, it needs Docker; try each line on your home machine first):</p>
+<h3>Checking the running configuration</h3>
+<p>Try these equivalent settings in a disposable Compose project.</p>
 <pre><code class="language-yaml">services:
   api:
     image: labflow-api:1.0
@@ -4319,7 +4303,6 @@ kubectl describe pod root-bi-chan -n bai-8-3-chat</code></pre>
     security_opt:
       - "no-new-privileges:true"</code></pre>
 <p>What Compose lacks is the <em>automatic door</em>: nothing rejects a compose file that forgets these lines. You review by hand. Namespace labels pay off when many people or teams put Pods on one cluster, when you run third-party images, or when a customer requires audits. For one operator with a few containers, hardening the Compose file is enough.</p>
-<div class="note-ct">On 18 August 2026 a backend image was built from the wrong Dockerfile: the build was green, the swap was green, then the backend restarted endlessly and the API returned 502 for about seven minutes. Pod Security would <strong>not</strong> have stopped this. The lesson is the same though: passing a gate does not mean it runs. Changing <code>securityContext</code> can also kill an app, so try it in staging and run a smoke test.</div>
 
 <h3>How companies do it</h3>
 <ul>
@@ -5088,8 +5071,8 @@ kubectl describe pod root-bi-chan -n bai-8-3-chat</code></pre>
 <div class="lz-node"><span class="lz-badge">K</span><div class="lz-nbody"><div class="lz-ntitle">kubelet + container runtime + kernel</div><div class="lz-nsub">Kiểm runAsNonRoot, rồi kernel áp UID, capabilities, seccomp, đĩa chỉ đọc.</div></div></div>
 </div>
 
-<h3>cuongthai.com: Compose thì làm thế nào, khi nào mới cần cái này</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS. Những thiết lập tương đương làm được ngay, không cần Kubernetes (đoạn này không chạy trong bài, cần Docker; thử từng dòng ở máy nhà trước):</p>
+<h3>Kiểm tra cấu hình đang chạy</h3>
+<p>Hãy thử cấu hình tương đương trong một dự án Compose dùng để thực hành.</p>
 <pre><code class="language-yaml">services:
   api:
     image: labflow-api:1.0
@@ -5101,7 +5084,6 @@ kubectl describe pod root-bi-chan -n bai-8-3-chat</code></pre>
     security_opt:
       - "no-new-privileges:true"</code></pre>
 <p>Cái Compose không có là <em>cánh cửa tự động</em>: không ai từ chối một tệp compose quên các dòng này. Bạn phải tự soát tay. Nhãn namespace đáng giá khi nhiều người, nhiều đội cùng đưa Pod lên một cụm, khi chạy image bên thứ ba, hoặc khi khách hàng có yêu cầu kiểm toán. Một người vận hành vài container thì siết ngay trong Compose là đủ.</p>
-<div class="note-ct">Ngày 18/08/2026, ảnh backend dựng nhầm Dockerfile: build xanh, tráo xanh, rồi backend khởi động lại vô tận và API trả 502 khoảng bảy phút. Pod Security <strong>không</strong> chặn được vụ này. Nhưng bài học giống nhau: qua được cửa kiểm chưa có nghĩa là chạy được. Đổi <code>securityContext</code> cũng có thể làm app chết, nên phải chạy thử ở staging và smoke-test.</div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -5900,11 +5882,8 @@ node chay/k8s-8-4-chuoi-cung-ung/06-webhook.mjs</code></pre>
 <div class="lz-node"><span class="lz-badge">K</span><div class="lz-nbody"><div class="lz-ntitle">kubelet + container runtime</div><div class="lz-nsub">Pull the image by exactly that digest. They do not verify signatures in this lesson's setup.</div></div></div>
 </div>
 
-<h3>cuongthai.com: how a single VPS does it, and when you need this</h3>
-<p>cuongthai.com builds images on a home machine, pushes them to a registry, and the VPS pulls them and swaps containers with Docker Compose. There is no admission gate. Worth doing (if the script does not already), in order: add a scan step to the deploy script before pushing; make Compose use <code>image: name@sha256:…</code> for exactly the image just pushed; keep the VPS registry credential pull-only.</p>
-<div class="note-ct">Two real events. On 23 September 2026 the deploy script pushed <code>HEAD</code> at push time instead of the commit that had been deployed; the fix was to freeze the SHA at the start. Pinning a digest is the same idea for images: freeze exactly what you checked. And on 18 August 2026 a backend image built with the wrong Dockerfile made the API return 502 for about seven minutes: a signature would <strong>not</strong> have stopped it, because the owner built it and would have signed it (case 4 in section 6). Test-running the image before pushing is what stops that.</div>
-<p>Signing and admission pay for themselves when several people or teams put Pods on one cluster, when those who push images are not those who operate, or when a customer requires an audit. One person who builds and deploys a single VPS gets most of the value from scanning and pinning digests.</p>
-
+<h3>Trace the running image</h3>
+<p>A tag may point to a different image tomorrow. Pin the checked digest and compare it with the image ID reported by the running Pod.</p>
 <h3>How it is done at work</h3>
 <ul>
 <li>Only CI may push to the production registry; no hand pushes.</li>
@@ -6624,11 +6603,8 @@ node chay/k8s-8-4-chuoi-cung-ung/06-webhook.mjs</code></pre>
 <div class="lz-node"><span class="lz-badge">K</span><div class="lz-nbody"><div class="lz-ntitle">kubelet + container runtime</div><div class="lz-nsub">Kéo ảnh theo đúng digest. Không tự kiểm chữ ký trong các thiết lập của bài này.</div></div></div>
 </div>
 
-<h3>cuongthai.com: một VPS thì làm thế nào, khi nào mới cần cái này</h3>
-<p>cuongthai.com build ảnh ở máy nhà, đẩy lên registry, VPS kéo về và tráo container bằng Docker Compose. Không có cửa admission nào. Việc đáng làm (nếu script chưa có), theo thứ tự: thêm bước quét vào script deploy trước khi đẩy; cho Compose dùng <code>image: tên@sha256:…</code> đúng ảnh vừa đẩy; giữ khoá registry trên VPS ở quyền chỉ kéo.</p>
-<div class="note-ct">Hai chuyện thật. Ngày 23/09/2026, script deploy đẩy <code>HEAD</code> lúc đẩy thay vì đúng commit đã deploy; cách sửa là chốt SHA ngay từ đầu. Ghim digest là cùng một ý cho ảnh: chốt đúng thứ đã kiểm. Còn ngày 18/08/2026, ảnh backend dựng nhầm Dockerfile làm API trả 502 khoảng bảy phút: chữ ký <strong>không</strong> chặn được vụ này, vì chính chủ dựng và sẽ ký nó (trường hợp 4 ở mục 6). Thứ chặn được là chạy thử ảnh trước khi đẩy.</div>
-<p>Ký ảnh và admission đáng công khi nhiều người, nhiều đội cùng đưa Pod lên một cụm, khi người đẩy ảnh không phải người vận hành, hoặc khi khách hàng yêu cầu kiểm toán. Một người tự build, tự deploy một VPS thì quét và ghim digest đã được phần lớn giá trị.</p>
-
+<h3>Truy vết ảnh đang chạy</h3>
+<p>Ngày mai một tag có thể trỏ tới ảnh khác. Ghim digest đã kiểm tra rồi đối chiếu với mã ảnh của Pod đang chạy.</p>
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Chỉ CI được đẩy vào registry production; người không đẩy tay.</li>
@@ -8149,8 +8125,8 @@ spec:
 <h3>🚀 Extra challenges</h3>
 <ul><li>Add an 8th move to <code>02-ke-xau.mjs</code>: a Pod with the fake label <code>app: api</code> calling postgres. Then decide which layer could stop it.</li><li>Write another ValidatingAdmissionPolicy refusing a Pod that uses <code>labflow-worker</code> while its <code>app</code> label is not <code>worker</code>; test it on the cluster.</li><li>Add image signing and signature verification at admission, following lesson 8.4.</li><li>Put <code>01-cham.mjs</code> into CI so a pull request that opens a layer turns red.</li></ul>
 
-<h3>9. How cuongthai.com does this, and when you do not need it</h3>
-<p>cuongthai.com runs Docker Compose on a single VPS and does not use Kubernetes yet. Much of the spirit of this lab works in Compose right away (a shortened excerpt that still lacks the settings to really run; not run in the lesson):</p>
+<h3>9. Checking the running configuration</h3>
+<p>Compare the lab with this Compose example.</p>
 <p><code>chay/k8s-8-5-lab/extra/compose.yml</code></p>
 <pre><code class="language-yaml">services:
   api:
@@ -8169,11 +8145,6 @@ networks:
   data:
     internal: true</code></pre>
 <p><code>user</code>, <code>read_only</code>, <code>cap_drop</code>, <code>no-new-privileges</code> correspond to Pod Security; an <code>internal</code> network has no route outside and postgres sits only on it, a coarser split than NetworkPolicy. Compose has no counterpart of RBAC or admission: whoever can run Docker commands on the machine has almost every power.</p>
-<table><thead><tr><th>What really happened</th><th>Which lab layer helps</th><th>Which does not</th></tr></thead><tbody>
-<tr><td>10 Oct 2026: tests on a personal machine used the real R2 keys, junk landed in the production bucket</td><td>A Secret per namespace and RBAC limiting who can read the real key, including indirectly by deploying a Pod into that namespace</td><td>No layer helps once the real key has been copied to a personal machine</td></tr>
-<tr><td>18 Aug 2026: an image built with the wrong Dockerfile, the API returned 502 for about seven minutes</td><td>No layer of chapter 8</td><td>Right repository and right digest can still be a broken image; you need to run the image and a readinessProbe</td></tr>
-<tr><td>3 Jul 2026: two deployment processes raced</td><td>RBAC can let only one identity deploy</td><td>One identity can still run two rollouts at once</td></tr>
-</tbody></table>
 <p>One person, one machine: use the Compose lines above, keep dev keys apart from real keys, and do not expose the database port to the Internet. RBAC, NetworkPolicy and admission pay off once there is a cluster, several people deploying and several apps living together.</p>
 
 <h3>How companies do it</h3>
@@ -10134,8 +10105,8 @@ spec:
 <h3>🚀 Thử thách thêm</h3>
 <ul><li>Thêm đòn thứ 8 vào <code>02-ke-xau.mjs</code>: Pod dán nhãn giả <code>app: api</code> gọi postgres. Rồi nghĩ xem lớp nào chặn được nó.</li><li>Viết thêm một ValidatingAdmissionPolicy từ chối Pod gắn <code>labflow-worker</code> mà nhãn <code>app</code> khác <code>worker</code>; thử trên cụm.</li><li>Thêm bước ký ảnh và kiểm chữ ký lúc nhận theo bài 8.4.</li><li>Đưa <code>01-cham.mjs</code> vào CI để pull request làm hở một lớp thì đỏ.</li></ul>
 
-<h3>9. cuongthai.com làm việc này thế nào, và khi nào không cần</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS, chưa dùng Kubernetes. Phần lớn tinh thần của lab làm được ngay trong Compose (đoạn rút gọn, còn thiếu cấu hình để chạy thật; không chạy trong bài):</p>
+<h3>9. Kiểm tra cấu hình đang chạy</h3>
+<p>Đối chiếu bài lab với ví dụ Compose sau.</p>
 <p><code>chay/k8s-8-5-lab/extra/compose.yml</code></p>
 <pre><code class="language-yaml">services:
   api:
@@ -10154,11 +10125,6 @@ networks:
   data:
     internal: true</code></pre>
 <p><code>user</code>, <code>read_only</code>, <code>cap_drop</code>, <code>no-new-privileges</code> tương ứng với Pod Security; mạng <code>internal</code> không có đường ra ngoài và postgres chỉ nằm trong mạng đó, một cách chia thô hơn NetworkPolicy. Compose không có thứ tương đương RBAC và cửa nhận: ai chạy được lệnh Docker trên máy thì gần như có mọi quyền.</p>
-<table><thead><tr><th>Chuyện thật</th><th>Lớp nào của lab giúp</th><th>Lớp nào không giúp</th></tr></thead><tbody>
-<tr><td>10/10/2026: chạy test ở máy cá nhân bằng khoá R2 thật, rác nằm trên bucket production</td><td>Secret riêng theo namespace và RBAC giới hạn ai đọc được khoá thật, kể cả đọc gián tiếp bằng cách triển khai Pod vào namespace đó</td><td>Không lớp nào cứu khi khoá thật đã được chép ra máy cá nhân</td></tr>
-<tr><td>18/08/2026: ảnh dựng nhầm Dockerfile, API chết 502 khoảng bảy phút</td><td>Không lớp nào của chương 8</td><td>Đúng kho, đúng digest vẫn có thể là ảnh hỏng; cần chạy thử ảnh và readinessProbe</td></tr>
-<tr><td>03/07/2026: hai quy trình deploy đua nhau</td><td>RBAC có thể chỉ để một danh tính được triển khai</td><td>Một danh tính vẫn chạy được hai lượt cùng lúc</td></tr>
-</tbody></table>
 <p>Một người, một máy: dùng các dòng Compose ở trên, tách khoá dev khỏi khoá thật, và không mở cổng CSDL ra Internet. RBAC, NetworkPolicy và cửa nhận đáng công khi đã có cụm, nhiều người triển khai và nhiều app ở chung.</p>
 
 <h3>Ở công ty làm thế nào</h3>
@@ -10949,7 +10915,6 @@ extra/lach-anh.yaml: Pod/lach-anh</div>
 </div>
 
 <div class="note-ct">
-<p><strong>And <code>cuongthai.com</code>?</strong> It runs Docker Compose on one VPS (virtual private server), so it has no RBAC, NetworkPolicy or admission of Kubernetes. The habits still apply: narrow keys, no root, publish only the ports you need, pin the exact image you checked. On 10/10/2026, tests on a personal machine used real R2 (object storage) keys and left test files in the production bucket; rules inside a cluster would not have stopped it: the tests ran on a personal machine, outside the cluster, so RBAC, NetworkPolicy and admission never see them. What stops it is a storage and email sandbox (a safe stand-in) for every non-production environment. If you do run a cluster, NetworkPolicy, Pod Security, narrow ServiceAccount rights and image checks are needed even when only one team uses it, to limit the damage when a Pod or an image is taken over and keep it from spreading; the more people share the cluster, the less optional they are.</p>
 </div>
 
 <a class="link-card" href="https://kubernetes.io/docs/reference/access-authn-authz/rbac/" target="_blank" rel="noopener">
@@ -11016,7 +10981,6 @@ extra/lach-anh.yaml: Pod/lach-anh</div>
 </div>
 
 <div class="note-ct">
-<p><strong>Còn <code>cuongthai.com</code>?</strong> Web chạy Docker Compose trên một VPS (máy chủ ảo), nên không có RBAC, NetworkPolicy hay admission của Kubernetes. Thói quen thì vẫn dùng được: khoá quyền hẹp, không chạy root, chỉ công bố cổng cần thiết, ghim đúng ảnh đã kiểm. Ngày 10/10/2026, chạy test ở máy cá nhân với khoá R2 (kho lưu tệp) thật làm rác test rơi vào bucket (thùng chứa) production; luật trong cụm không chặn được vụ đó, vì test chạy trên máy cá nhân, ngoài cụm, nên RBAC, NetworkPolicy và admission không nhìn thấy nó. Thứ chặn được là hộp cát (chỗ thử cách ly) lưu trữ và email cho môi trường không phải production. Còn khi đã chạy cụm, NetworkPolicy, Pod Security, quyền hẹp cho ServiceAccount và kiểm ảnh cần ngay cả khi chỉ một đội dùng cụm, để giới hạn thiệt hại khi một Pod hay một ảnh bị chiếm và để nó không lan ra; càng nhiều người dùng chung càng bắt buộc.</p>
 </div>
 
 <a class="link-card" href="https://kubernetes.io/docs/reference/access-authn-authz/rbac/" target="_blank" rel="noopener">
@@ -11059,7 +11023,7 @@ extra/lach-anh.yaml: Pod/lach-anh</div>
           {
             "question": "A program gets: Forbidden … User \"system:serviceaccount:shop:report\" cannot get resource \"pods/log\" in API group \"\" in the namespace \"shop\". Its Role, already bound correctly, allows get and list on pods. What is the right fix?|||Một chương trình nhận lỗi: Forbidden … User \"system:serviceaccount:shop:report\" cannot get resource \"pods/log\" in API group \"\" in the namespace \"shop\". Role của nó, đã gắn đúng, cho get và list trên pods. Sửa thế nào cho đúng?",
             "options": [
-              "Add a rule: apiGroups [\"\"], resources [\"pods/log\"], verbs [\"get\"]|||Thêm một luật: apiGroups [\"\"], resources [\"pods/log\"], verbs [\"get\"]",
+              "Add a rule: apiGroups [\"\"], resources [\"pods/log\"], verbs [\"get\"]|||Thêm luật cho apiGroups [\"\"], resources [\"pods/log\"], verbs [\"get\"]",
               "Add the verb \"logs\" to the existing rule on resources [\"pods\"]|||Thêm động từ \"logs\" vào luật đang có trên resources [\"pods\"]",
               "Bind cluster-admin to that ServiceAccount, then narrow it down later|||Gắn cluster-admin cho ServiceAccount đó, sau này rảnh thì thu hẹp lại",
               "Add a rule: apiGroups [\"\"], resources [\"logs\"], verbs [\"get\"]|||Thêm một luật: apiGroups [\"\"], resources [\"logs\"], verbs [\"get\"]"

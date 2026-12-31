@@ -25,7 +25,7 @@ export default {
 <h3>1. A ConfigMap is the menu pinned on the wall, not something the cook memorised</h3>
 <p><strong>Analogy:</strong> a restaurant chain uses the same recipe in every branch (the container image). Prices and opening hours differ per branch, so they are printed on a sheet pinned to the wall. Changing a price means replacing the sheet, not retraining the cook.</p>
 <p>A <strong>ConfigMap</strong> is a Kubernetes object holding non-secret <strong>key – value</strong> pairs (name – content). A Pod only names the ConfigMap it needs. The same Deployment manifest reads the dev ConfigMap in the dev namespace and the prod ConfigMap in the prod namespace.</p>
-<p><strong>Real situation:</strong> cuongthai.com keeps a “task → AI model” table that can be changed through environment variables without touching code. On Kubernetes that table is a natural ConfigMap candidate. The AI API keys are not: they belong in a Secret (<a href="/courses/kubernetes/learn?lessonSlug=k8s-4-2-secret">lesson 4.2</a>).</p>
+<p><strong>Hypothetical case.</strong> LabFlow keeps a “task → AI model” table that can be changed through environment variables without touching code. On Kubernetes that table is a natural ConfigMap candidate. The AI API keys are not: they belong in a Secret (<a href="/courses/kubernetes/learn?lessonSlug=k8s-4-2-secret">lesson 4.2</a>).</p>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1 · you</span><span class="lz-t">write YAML in Git</span><span class="lz-d">A ConfigMap is a text file you can review like code.</span></div>
 <div class="lz-step"><span class="lz-k">2 · API server</span><span class="lz-t">validates and accepts</span><span class="lz-d">The only door for reading and writing cluster objects.</span></div>
@@ -509,19 +509,15 @@ kubectl -n bai-4-1 exec &lt;pod-name&gt; -- cat /etc/labflow/app.json</code></pr
 </div>
 <p>How the kubelet learns about changes is one of its own settings; the default is <strong>watch</strong> (subscribe to object changes), with cache time-to-live or direct API requests as alternatives.</p>
 
-<h3>11. The attacker's view, and a real incident about configuration in the wrong place</h3>
+<h3>11. The attacker's view, and a hypothetical configuration error</h3>
 <p>A ConfigMap holds no secrets but is still a target. Whoever can <strong>read</strong> it gets a map of the system: internal addresses, feature flags, and sometimes a connection string with a password someone pasted in. Whoever can <strong>write</strong> it changes app behaviour without touching code: pointing a payment URL at their own machine, lowering checks, editing a proxy configuration file. Three defences:</p>
 <ul>
 <li>Grant ConfigMap write access only to roles that need it (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">RBAC, lesson 8.1</a>).</li>
 <li>Every change goes through Git and a reviewer.</li>
 <li>Never dump the whole <code>process.env</code> into logs to debug.</li>
 </ul>
-<div class="note-ct"><p><strong>A real cuongthai.com incident, 10/10/2026:</strong> tests/dev ran on a personal machine with the real R2 (image storage) keys, so test junk landed in the production bucket and 98 files had to be removed by hand; one automated run also sent a real report email outside. The fix was a sandbox for storage and email whenever the environment is not production.</p></div>
+<div class="note-ct"><p>Suppose a test sends a booking confirmation to a real student. Check where the mail adapter and storage client point. In development, default to a local inbox and a test bucket. Reject live credentials at startup.</p></div>
 <p><strong>How far does Kubernetes help?</strong> With separate dev and prod namespaces, each with its own ConfigMaps and Secrets, a dev manifest cannot accidentally point at prod objects (a Pod can only reference its own namespace). But if you <em>copy prod values into</em> the dev ConfigMap, or run the app outside the cluster with real keys, the cluster neither knows nor stops you. Safe defaults for non-production still have to live in the code.</p>
-
-<h3>12. For cuongthai.com: a single VPS does not need ConfigMaps yet</h3>
-<p>cuongthai.com currently runs Docker Compose on one VPS. Configuration sits in an environment file on that machine; changing a value means recreating the container. Simple, sufficient, and one person can remember it all.</p>
-<p>ConfigMaps pay off when at least one of these holds: several machines need the same configuration; several environments share manifests; several people change configuration and need history and permissions; or you want configuration changes to roll out gradually and be stopped midway when broken (this needs a <code>readinessProbe</code> as in section 7; it is not automatic). If none holds, do not build a cluster just to have ConfigMaps.</p>
 
 <h3>How companies do it</h3>
 <ul>
@@ -827,7 +823,7 @@ for (const [label, env] of [
 <h3>1. ConfigMap là tờ thực đơn dán tường, không nằm trong đầu người đầu bếp</h3>
 <p><strong>Liên tưởng:</strong> chuỗi quán ăn có một công thức nấu giống nhau ở mọi chi nhánh (ảnh container). Giá món và giờ mở cửa thì mỗi chi nhánh một khác, nên được in thành tờ dán tường. Đổi giá chỉ cần thay tờ giấy, không phải đào tạo lại đầu bếp.</p>
 <p><strong>ConfigMap</strong> là một đối tượng của Kubernetes chứa các cặp <strong>khoá – giá trị</strong> (key – value, tức “tên – nội dung”) không bí mật. Pod chỉ ghi tên ConfigMap nó cần. Cùng một manifest Deployment, ở namespace dev đọc ConfigMap của dev, ở namespace prod đọc ConfigMap của prod.</p>
-<p><strong>Tình huống thật:</strong> cuongthai.com có một bảng “việc → model AI” đổi được bằng biến môi trường mà không sửa mã. Trên Kubernetes, bảng đó là ứng viên tự nhiên cho ConfigMap. Khoá gọi AI thì không: nó thuộc về Secret (<a href="/courses/kubernetes/learn?lessonSlug=k8s-4-2-secret">bài 4.2</a>).</p>
+<p><strong>Tình huống giả định.</strong> LabFlow có một bảng “việc → model AI” đổi được bằng biến môi trường mà không sửa mã. Trên Kubernetes, bảng đó là ứng viên tự nhiên cho ConfigMap. Khoá gọi AI thì không: nó thuộc về Secret (<a href="/courses/kubernetes/learn?lessonSlug=k8s-4-2-secret">bài 4.2</a>).</p>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1 · bạn</span><span class="lz-t">viết YAML trong Git</span><span class="lz-d">ConfigMap là một tệp văn bản, review được như mã.</span></div>
 <div class="lz-step"><span class="lz-k">2 · API server</span><span class="lz-t">kiểm và nhận</span><span class="lz-d">Cửa duy nhất để đọc, ghi đối tượng trong cụm.</span></div>
@@ -1311,19 +1307,15 @@ kubectl -n bai-4-1 exec &lt;pod-name&gt; -- cat /etc/labflow/app.json</code></pr
 </div>
 <p>Kubelet biết có thay đổi bằng cách nào là một thiết lập của chính nó; mặc định là <strong>watch</strong> (đăng ký nhận báo khi đối tượng đổi), ngoài ra có kiểu theo thời hạn cache hoặc hỏi thẳng API server.</p>
 
-<h3>11. Góc kẻ xấu, và một sự cố thật về “cấu hình sai nơi”</h3>
+<h3>11. Góc kẻ xấu, và tình huống giả định về cấu hình sai đích</h3>
 <p>ConfigMap không chứa bí mật nhưng vẫn là mục tiêu. Ai <strong>đọc</strong> được thì biết bản đồ hệ thống: địa chỉ nội bộ, cờ tính năng, và đôi khi cả chuỗi kết nối có mật khẩu mà ai đó lỡ dán vào. Ai <strong>sửa</strong> được thì đổi được hành vi app mà không cần đụng mã: trỏ URL thanh toán sang máy của họ, hạ mức kiểm tra, sửa tệp cấu hình proxy. Phòng bằng ba việc:</p>
 <ul>
 <li>Chỉ cấp quyền sửa ConfigMap cho đúng vai cần sửa (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">RBAC, bài 8.1</a>).</li>
 <li>Mọi thay đổi đi qua Git và có người duyệt.</li>
 <li>Không in toàn bộ <code>process.env</code> ra log để gỡ lỗi.</li>
 </ul>
-<div class="note-ct"><p><strong>Sự cố thật của cuongthai.com, 10/10/2026:</strong> chạy test/dev ở máy cá nhân với khoá R2 (kho ảnh) thật, nên rác test nằm trên bucket production và phải dọn tay 98 tệp; một lượt chạy tự động còn gửi email báo cáo thật ra ngoài. Cách sửa là “hộp cát” cho lưu trữ và email khi không phải production.</p></div>
+<div class="note-ct"><p>Giả sử bài test gửi thư xác nhận đặt phòng cho sinh viên thật. Kiểm tra đích của bộ gửi thư và kho tệp. Khi chạy dev, mặc định dùng hộp thư cục bộ và kho thử. Từ chối khoá production ngay lúc khởi động.</p></div>
 <p><strong>Kubernetes giúp được tới đâu?</strong> Tách namespace dev và prod, mỗi bên ConfigMap và Secret riêng, thì manifest dev không vô tình trỏ vào đối tượng prod (Pod chỉ tham chiếu được trong namespace của nó). Nhưng nếu bạn <em>chép giá trị prod vào</em> ConfigMap dev, hoặc chạy app ngoài cụm với khoá thật, cụm không biết và không cản. Phần “mặc định an toàn khi không phải production” vẫn phải nằm trong mã.</p>
-
-<h3>12. Với cuongthai.com: một VPS thì chưa cần ConfigMap</h3>
-<p>Hiện nay cuongthai.com chạy Docker Compose trên một VPS. Cấu hình nằm trong tệp môi trường trên máy đó; đổi giá trị thì tạo lại container. Đơn giản, đủ dùng, một người nhớ được hết.</p>
-<p>ConfigMap đáng giá khi có ít nhất một trong các điều sau: nhiều máy cùng cần một cấu hình; nhiều môi trường dùng chung manifest; nhiều người cùng đổi cấu hình và cần lịch sử, phân quyền; hoặc muốn đổi cấu hình theo kiểu thay dần, bản hỏng bị chặn giữa chừng (cần khai <code>readinessProbe</code> như ở mục 7, không tự có). Chưa có điều nào thì đừng dựng cụm chỉ để có ConfigMap.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -2247,10 +2239,8 @@ kubectl config use-context kind-labflow</code></pre>
 <p>Attackers need not break any cipher. They look for one of the four paths of section 6: a kubeconfig (cluster login file) left on a laptop, a CI bot token printed in a log, a dashboard with <code>list secrets</code> exposed to the Internet, or an etcd backup in a public storage bucket. Sometimes the hole is in the cluster itself: <strong>CVE-2018-1002105</strong> (published 12/2018) was a flaw in how the API server handled connection upgrades, allowing privilege escalation, rated high severity. Since read access goes through the API server, a flaw there reaches Secrets too.</p>
 <p><strong>Defence:</strong> least privilege; upgrade the cluster on a schedule; enable the audit log (a record of who called which API) and watch for unusual reads of <code>secrets</code>; if you suspect a leak, <em>change the value first</em>, investigate afterwards.</p>
 
-<h3>12. For cuongthai.com: one VPS does not need Kubernetes Secrets yet</h3>
-<p>cuongthai.com runs Docker Compose on one VPS. At that scale an environment file kept outside the Git repository, mode <code>600</code>, readable by the deploy account only, is a reasonable choice. Anyone with root on the machine can read everything, and installing Kubernetes does not change that fact.</p>
-<p>Kubernetes Secrets are worth it when several nodes need the same secret, several people or teams need different permissions, you want to connect a secret management system, or you need a central audit log. Moving from <code>.env</code> to a Secret without tightening RBAC or encrypting at rest makes you <em>no safer</em>; you only moved the hiding place.</p>
-
+<h3>12. When a setting changes</h3>
+<p>A new value in a ConfigMap does not change an environment variable in a running process. Check the value in a new Pod before declaring the change complete.</p>
 <h3>How companies do it</h3>
 <ul>
 <li>Application manifests live in Git and are reviewed; secret values are <strong>not</strong> there in the clear. They use Sealed Secrets or External Secrets (<a href="/courses/kubernetes/learn?lessonSlug=k8s-4-3-sealed">lesson 4.3</a>).</li>
@@ -3205,10 +3195,8 @@ kubectl config use-context kind-labflow</code></pre>
 <p>Kẻ xấu không cần phá mã hoá. Họ tìm một trong bốn đường ở mục 6: một kubeconfig (tệp đăng nhập cụm) để quên trên laptop, token của bot CI in ra log, một bảng điều khiển có quyền <code>list secrets</code> mở ra Internet, hoặc bản sao lưu etcd nằm trên một kho lưu trữ công khai. Cũng có lúc lỗ hổng nằm ngay ở cụm: <strong>CVE-2018-1002105</strong> (công bố 12/2018) là lỗi xử lý nâng cấp kết nối ở API server, cho phép leo thang quyền, mức nghiêm trọng cao. Khi quyền đọc đi qua API server thì lỗi ở đó chạm tới cả Secret.</p>
 <p><strong>Cách phòng:</strong> cấp quyền tối thiểu; nâng cấp cụm theo lịch; bật audit log (sổ ghi ai gọi API gì) và để ý lượt đọc <code>secrets</code> lạ; khi nghi lộ thì <em>đổi giá trị trước</em>, điều tra sau.</p>
 
-<h3>12. Với cuongthai.com: một VPS thì chưa cần Secret của Kubernetes</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS. Ở quy mô đó, một tệp môi trường nằm ngoài kho Git, quyền <code>600</code>, chỉ tài khoản deploy đọc được là cách hợp lý. Ai có root trên máy đọc được hết, và dựng Kubernetes không đổi được sự thật đó.</p>
-<p>Secret của Kubernetes đáng dùng khi: nhiều node cần cùng một bí mật; nhiều người, nhiều nhóm cần quyền khác nhau; muốn nối với hệ quản lý bí mật; hoặc cần audit log tập trung. Chỉ chuyển từ <code>.env</code> sang Secret mà không siết RBAC, không mã hoá lúc lưu thì bạn <em>chưa an toàn hơn</em>, chỉ đổi chỗ cất.</p>
-
+<h3>12. Khi đổi cấu hình</h3>
+<p>Đổi giá trị trong ConfigMap không làm biến môi trường của tiến trình đang chạy đổi theo. Hãy kiểm tra giá trị trong Pod mới trước khi báo hoàn tất.</p>
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Manifest ứng dụng nằm trong Git và được review; giá trị bí mật <strong>không</strong> nằm ở đó dưới dạng trần. Dùng Sealed Secrets hoặc External Secrets (<a href="/courses/kubernetes/learn?lessonSlug=k8s-4-3-sealed">bài 4.3</a>).</li>
@@ -3936,10 +3924,7 @@ kubectl -n bai-4-3 get secret labflow-db-eso -o jsonpath='{.data.DB_PASSWORD}' |
 <p>Then change <code>key</code> in <code>fake-store.yaml</code> to another name, run the first two commands again and look at <code>kubectl -n bai-4-3 describe externalsecret labflow-db</code>. Clean up: restore the file, then <code>kubectl delete namespace bai-4-3</code> and <code>helm uninstall external-secrets -n external-secrets</code>.</p>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no cluster) — on your kind cluster you should see:</strong> after the forced sync the value is <code>FAKE-from-store-2</code>; after changing <code>key</code>, the ExternalSecret reports it cannot sync while the Secret keeps the previous value (because of <code>deletionPolicy: Retain</code>). <strong>Done when:</strong> you have seen both.</p></div>
 
-<h3>13. Does cuongthai.com need this?</h3>
-<p>cuongthai.com runs Docker Compose on <em>one</em> VPS. On one machine, a controller plus a secret manager are more things to operate, while an environment file on the server, narrowly readable, outside Git and copied somewhere safe is usually enough (general advice). The two tools start paying off when manifests are applied automatically from Git (<a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">GitOps, lesson 7.2</a>), there are several environments or clusters, and many people must change configuration without seeing passwords.</p>
-<div class="note-ct"><p><strong>A real incident on 10 Oct 2026:</strong> test/dev code ran on a personal machine with the real R2 key, so test junk landed in the production bucket (98 files cleaned by hand), and an automated run sent a real report email outside. The fix: a storage and email “sandbox” whenever not in production. <strong>On Kubernetes:</strong> one store and one identity per environment keeps the dev cluster from <em>fetching</em> production keys by itself. It does <strong>not</strong> stop a person from copying a real key onto their laptop. The guard in the code is still needed.</p></div>
-
+<p>See also <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">GitOps, lesson 7.2</a>.</p>
 <h3>How it is done at work</h3>
 <ul>
 <li>The repo contains only <code>SealedSecret</code> or <code>ExternalSecret</code>. A gate before commit and in CI rejects plain Secrets.</li>
@@ -4634,10 +4619,7 @@ kubectl -n bai-4-3 get secret labflow-db-eso -o jsonpath='{.data.DB_PASSWORD}' |
 <p>Sau đó sửa <code>key</code> trong <code>fake-store.yaml</code> thành tên khác, chạy lại hai lệnh đầu và xem <code>kubectl -n bai-4-3 describe externalsecret labflow-db</code>. Dọn dẹp: trả tệp về như cũ, rồi <code>kubectl delete namespace bai-4-3</code> và <code>helm uninstall external-secrets -n external-secrets</code>.</p>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có cụm) — trên cụm kind của bạn, cần thấy:</strong> sau lần ép đồng bộ, giá trị thành <code>FAKE-from-store-2</code>; sau khi đổi <code>key</code>, ExternalSecret báo không đồng bộ được còn Secret vẫn giữ giá trị trước đó (vì <code>deletionPolicy: Retain</code>). <strong>Đạt khi:</strong> bạn thấy cả hai.</p></div>
 
-<h3>13. cuongthai.com có cần không?</h3>
-<p>cuongthai.com chạy Docker Compose trên <em>một</em> VPS. Một máy thì thêm một controller và một kho bí mật là thêm thứ phải vận hành, trong khi tệp môi trường đặt trên máy chủ, quyền đọc hẹp, nằm ngoài Git và có bản sao ở nơi an toàn thường đã đủ (đây là lời khuyên chung). Hai công cụ này bắt đầu đáng khi manifest được áp tự động từ Git (<a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">GitOps, bài 7.2</a>), có nhiều môi trường hay nhiều cụm, và nhiều người cần đổi cấu hình mà không nên thấy mật khẩu.</p>
-<div class="note-ct"><p><strong>Sự cố thật ngày 10/10/2026:</strong> chạy test/dev ở máy cá nhân với khoá R2 thật, nên rác test nằm trên bucket (thùng chứa tệp) production (phải dọn tay 98 tệp), và một lượt chạy tự động gửi email báo cáo thật ra ngoài. Cách sửa đã làm: “hộp cát” lưu trữ và email khi không phải production. <strong>Trên Kubernetes:</strong> mỗi môi trường một kho và một danh tính giúp cụm dev <em>không tự lấy được</em> khoá production. Nhưng nó <strong>không</strong> chặn được việc một người chép khoá thật vào máy mình. Chốt chặn trong mã vẫn cần.</p></div>
-
+<p>Đọc thêm <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">GitOps, bài 7.2</a>.</p>
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>Repo chỉ chứa <code>SealedSecret</code> hoặc <code>ExternalSecret</code>. Một cửa kiểm trước commit và trong CI chặn Secret thường.</li>
@@ -5465,9 +5447,12 @@ kubectl delete -k overlays/prod</code></pre>
 
 <h3>12. What if…, and the attacker’s angle</h3>
 <ul>
-<li><strong>What if</strong> two people run <code>apply -k</code> from different branches against prod? The later one overwrites the earlier. Kustomize queues nobody. cuongthai.com hit this kind of problem outside Kubernetes: on 03/07/2026 two deploy processes raced and the feed returned error 500. The fix is in the process (a single deploy path), not in the YAML builder.</li>
-<li><strong>What if</strong> a new image builds but dies when run? Kustomize cannot know. On 18/08/2026 a backend image built with the wrong Dockerfile left the cuongthai.com API answering 502 for about seven minutes. On Kubernetes, what cushions this is a readiness probe plus <code>maxUnavailable: 0</code> in the prod patch: while the new Pod is not ready, the old ones are not removed.</li>
-<li><strong>What if</strong> the dev overlay accidentally points at a prod key? Tests write junk into real data. On 10/10/2026, running tests on a personal machine with the real R2 key left 98 junk files in the production bucket. Separate overlays help only when each has its <em>own</em> keys.</li>
+<li><strong>What if</strong> two people run <code>apply -k</code> from different branches against prod? The later one overwrites the earlier. Kustomize queues nobody. The fix is in the process (a single deploy path), not in the YAML builder.</li>
+
+<li><strong>What if</strong> a new image builds but dies when run? Kustomize cannot know. On Kubernetes, what cushions this is a readiness probe plus <code>maxUnavailable: 0</code> in the prod patch: while the new Pod is not ready, the old ones are not removed.</li>
+
+<li><strong>What if</strong> the dev overlay accidentally points at a prod key? Tests write junk into real data. Separate overlays help only when each has its <em>own</em> keys.</li>
+
 </ul>
 <p><strong>Attacker’s angle.</strong> An overlay is production code. Whoever can merge into <code>overlays/prod</code> can change the running image with three <code>images</code> lines. Kustomize also lets <code>resources</code> point at a remote Git repository. If you point at a <em>branch</em>, its owner (or whoever takes it over) changes the content and your next build takes it. Defences:</p>
 <ul>
@@ -5479,7 +5464,7 @@ kubectl delete -k overlays/prod</code></pre>
 <div class="out">[ngoai-goc] build ok: false
   security; file 'chay/k8s-4-4-kustomize/bay/outside.txt' is not in or below 'chay/k8s-4-4-kustomize/bay/ngoai-goc'</div>
 
-<h3>13. Kustomize or Helm, and does cuongthai.com need it</h3>
+<h3>13. Choosing a configuration tool</h3>
 <table><thead><tr><th></th><th>Kustomize</th><th>Helm (<a href="/courses/kubernetes/learn?lessonSlug=k8s-7-1-helm">lesson 7.1</a>)</th></tr></thead><tbody>
 <tr><td>How you change things</td><td>Patch real YAML</td><td>Fill values into templates</td></tr>
 <tr><td>Extra install</td><td>None, built into kubectl</td><td>Needs <code>helm</code></td></tr>
@@ -5487,7 +5472,6 @@ kubectl delete -k overlays/prod</code></pre>
 <tr><td>Package-level rollback</td><td>No; rely on Git</td><td>Has releases and rollback</td></tr>
 </tbody></table>
 <p>They do not exclude each other. Many teams install third-party software with Helm and manage their own app with Kustomize.</p>
-<div class="note-ct"><p><strong>cuongthai.com:</strong> one VPS running Docker Compose. At this size, if “dev differs from prod” is needed, it could be split with layered Compose files and environment files, needing neither Kubernetes nor Kustomize. Building images at home while the VPS only pulls and swaps is still enough. Kustomize pays off when you <em>already</em> run Kubernetes and have two or more environments of the same app, such as a company team with dev, staging and prod. Do not build a cluster just to use overlays.</p></div>
 
 <h3>How it is done at work</h3>
 <ul>
@@ -6415,9 +6399,12 @@ kubectl delete -k overlays/prod</code></pre>
 
 <h3>12. Nếu… thì sao, và góc kẻ xấu</h3>
 <ul>
-<li><strong>Nếu</strong> hai người cùng <code>apply -k</code> hai nhánh khác nhau lên prod? Người sau đè người trước. Kustomize không xếp hàng ai cả. cuongthai.com từng gặp đúng loại chuyện này ngoài Kubernetes: ngày 03/07/2026 hai quy trình deploy đua nhau làm feed trả lỗi 500. Cách chặn nằm ở quy trình (một đường deploy duy nhất), không ở công cụ dựng YAML.</li>
-<li><strong>Nếu</strong> ảnh mới dựng được nhưng chạy là chết? Kustomize không biết. Ngày 18/08/2026, một ảnh backend dựng bằng nhầm Dockerfile làm API của cuongthai.com chết 502 khoảng bảy phút. Trên Kubernetes, thứ đỡ được là readiness probe cùng <code>maxUnavailable: 0</code> trong bản vá prod: Pod mới không sẵn sàng thì Pod cũ chưa bị gỡ.</li>
-<li><strong>Nếu</strong> overlay dev trỏ nhầm vào khoá của prod? Test ghi rác vào dữ liệu thật. Ngày 10/10/2026, chạy test ở máy cá nhân với khoá R2 thật để lại 98 tệp rác trên bucket production. Tách overlay chỉ có ích khi mỗi overlay có khoá <em>riêng</em>.</li>
+<li><strong>Nếu</strong> hai người cùng <code>apply -k</code> hai nhánh khác nhau lên prod? Người sau đè người trước. Kustomize không xếp hàng ai cả. Cách chặn nằm ở quy trình (một đường deploy duy nhất), không ở công cụ dựng YAML.</li>
+
+<li><strong>Nếu</strong> ảnh mới dựng được nhưng chạy là chết? Kustomize không biết. Trên Kubernetes, thứ đỡ được là readiness probe cùng <code>maxUnavailable: 0</code> trong bản vá prod: Pod mới không sẵn sàng thì Pod cũ chưa bị gỡ.</li>
+
+<li><strong>Nếu</strong> overlay dev trỏ nhầm vào khoá của prod? Test ghi rác vào dữ liệu thật. Tách overlay chỉ có ích khi mỗi overlay có khoá <em>riêng</em>.</li>
+
 </ul>
 <p><strong>Góc kẻ xấu.</strong> Overlay là mã chạy production. Ai gộp được thay đổi vào <code>overlays/prod</code> thì đổi được ảnh đang chạy chỉ bằng ba dòng <code>images</code>. Kustomize còn cho <code>resources</code> trỏ tới một repo Git ở xa. Nếu bạn trỏ vào một <em>nhánh</em>, chủ repo đó (hoặc kẻ chiếm được nó) đổi nội dung là lần dựng sau của bạn nhận luôn. Phòng:</p>
 <ul>
@@ -6429,7 +6416,7 @@ kubectl delete -k overlays/prod</code></pre>
 <div class="out">[ngoai-goc] build ok: false
   security; file 'chay/k8s-4-4-kustomize/bay/outside.txt' is not in or below 'chay/k8s-4-4-kustomize/bay/ngoai-goc'</div>
 
-<h3>13. Kustomize hay Helm, và cuongthai.com có cần không</h3>
+<h3>13. Chọn công cụ cấu hình</h3>
 <table><thead><tr><th></th><th>Kustomize</th><th>Helm (<a href="/courses/kubernetes/learn?lessonSlug=k8s-7-1-helm">bài 7.1</a>)</th></tr></thead><tbody>
 <tr><td>Cách đổi</td><td>Vá lên YAML thật</td><td>Điền giá trị vào khuôn</td></tr>
 <tr><td>Cài thêm</td><td>Không, có sẵn trong kubectl</td><td>Cần <code>helm</code></td></tr>
@@ -6437,7 +6424,6 @@ kubectl delete -k overlays/prod</code></pre>
 <tr><td>Quay lui theo gói</td><td>Không; dựa vào Git</td><td>Có khái niệm release và rollback</td></tr>
 </tbody></table>
 <p>Hai thứ không loại nhau. Nhiều đội cài phần mềm của người khác bằng Helm và quản app của mình bằng Kustomize.</p>
-<div class="note-ct"><p><strong>cuongthai.com:</strong> một VPS chạy Docker Compose. Ở quy mô này, nếu cần “dev khác prod” thì có thể tách bằng tệp Compose chồng nhau và tệp môi trường, không cần Kubernetes lẫn Kustomize. Việc build ảnh ở máy nhà, VPS chỉ kéo và tráo vẫn đủ. Kustomize đáng dùng khi bạn <em>đã</em> chạy trên Kubernetes và có từ hai môi trường trở lên cùng một app, ví dụ đội ở công ty có dev, staging, prod. Đừng dựng cụm chỉ để được dùng overlay.</p></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -7457,12 +7443,10 @@ k -n labflow-lab4-dev rollout status deployment/labflow-api</code></pre>
 <p>Clean up and return to the <code>lab-4-5</code> folder:</p>
 <pre><code class="language-bash">k delete namespace labflow-lab4-dev
 cd ../..</code></pre>
-<h3>10. "What if…?", the attacker, and cuongthai.com</h3>
+<h3>10. "What if…?", the attacker</h3>
 <ul><li><strong>What if you delete <code>secret.yaml</code> and commit — done?</strong> Not yet. The old value is still in Git history. Treat it as leaked: change the password first (<a href="/courses/deploy-vps/learn?lessonSlug=deploy-4-5-xoay-bi-mat">Deploy VPS 4.5 — rotating a secret</a>), clean history afterwards.</li><li><strong>What if a new teammate applies the prod overlay but forgets the Secret?</strong> The Pod will not start. So the create-Secret step belongs in the runbook (operations handbook), or hand it to Sealed Secrets or External Secrets (lesson 4.3).</li><li><strong>What if you change the password inside the Secret?</strong> The Secret name is unchanged, so no rollout. The mounted file updates after a while, but <code>server.mjs</code> reads it only once at start-up: you need <code>rollout restart</code>. And if it is a database password, the most important step is still missing; see just below.</li></ul>
 <div class="callout danger"><p><strong>Changing the Secret does not change the password inside PostgreSQL.</strong> The Secret is only the copy of the password that the connecting side carries. The <code>postgres</code> image uses <code>POSTGRES_PASSWORD_FILE</code> only when it initialises an <strong>empty</strong> data directory; with existing data it is ignored. The right order: (1) change it in the database with <code>ALTER ROLE … PASSWORD</code> (in <code>psql</code> you can use <code>&#92;password</code> so the password does not land in command history); (2) update the Secret; (3) <code>rollout restart</code> the app. Between steps 1 and 3, new connections using the old password are refused (to avoid that, see the 3+ years question below). Once PostgreSQL has a durable disk (<a href="/courses/kubernetes/learn?lessonSlug=k8s-5-1-volume">chapter 5</a>), editing only the Secret makes the app send the wrong password.</p></div>
 <p><strong>The attacker's view.</strong> Anyone who can read the starter's repository has the password without ever touching the cluster. Anyone allowed to create Pods in the namespace can mount <code>labflow-db</code> into their own Pod and read it, even without <code>get secrets</code>. Defence: keep values out of Git, add a secret-scanning gate in CI, and grant least privilege (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">lesson 8.1</a>).</p>
-<p><strong>For cuongthai.com</strong> (Docker Compose on one VPS): an environment file kept out of Git plus a prod Compose file is enough; no ConfigMap or Kustomize needed yet. Compare two real incidents:</p>
-<table><thead><tr><th>Real incident</th><th>What chapter 4 helps with</th><th>What it does NOT help with</th></tr></thead><tbody><tr><td>10/10/2026: tests run on a personal machine with the real R2 key left test junk in the production bucket (98 files removed by hand)</td><td>Each environment has its own Secret in its own namespace; dev need not hold the prod key</td><td>Kubernetes cannot tell whether a key is "real" or "test": copy the prod key into dev and it still breaks. A sandbox outside production is still needed</td></tr><tr><td>18/08/2026: build green, swap green, then the backend restarted endlessly; the API returned 502 for about seven minutes</td><td>If the new Pod is not ready, a rolling update keeps the old Pod serving (needs a readinessProbe)</td><td>Rendering YAML does not prove the app runs. This fault was inside the image (built from the wrong Dockerfile): you must trial-run the very image you will deploy; the lab trial start (02) does not check images</td></tr></tbody></table>
 <h3>🛠 Project milestone 4 — one manifest set, two environments, no password in Git</h3>
 <p>Take the topic you fixed in milestone 0 and the files of <a href="/courses/kubernetes/learn?lessonSlug=k8s-3-5-lab">milestone 3</a>. Commit:</p>
 <ul><li><code>k8s/base/</code> plus <code>k8s/overlays/dev</code> and <code>k8s/overlays/prod</code>.</li><li>Settings through <code>configMapGenerator</code>; passwords through a Secret created outside Git (or SealedSecret, ExternalSecret).</li><li><code>docs/mile-4.md</code>: a table "which variable — secret or not — dev value — prod value — who may change it", and the command that creates the Secret (without the value).</li></ul>
@@ -8656,12 +8640,10 @@ k -n labflow-lab4-dev rollout status deployment/labflow-api</code></pre>
 <p>Dọn dẹp và quay về thư mục <code>lab-4-5</code>:</p>
 <pre><code class="language-bash">k delete namespace labflow-lab4-dev
 cd ../..</code></pre>
-<h3>10. “Nếu… thì sao?”, kẻ xấu, và cuongthai.com</h3>
+<h3>10. “Nếu… thì sao?”, kẻ xấu</h3>
 <ul><li><strong>Nếu bạn xoá <code>secret.yaml</code> rồi commit là xong?</strong> Chưa. Giá trị cũ vẫn nằm trong lịch sử Git. Coi như đã lộ: đổi mật khẩu trước (<a href="/courses/deploy-vps/learn?lessonSlug=deploy-4-5-xoay-bi-mat">Deploy VPS 4.5 — xoay bí mật</a>), dọn lịch sử sau.</li><li><strong>Nếu người mới vào nhóm áp overlay prod mà quên tạo Secret?</strong> Pod không khởi động. Vì thế bước tạo Secret phải ghi trong runbook (sổ tay thao tác), hoặc giao cho Sealed Secrets, External Secrets (bài 4.3).</li><li><strong>Nếu đổi mật khẩu trong Secret?</strong> Tên Secret không đổi nên không có rollout. Tệp gắn vào Pod sẽ được cập nhật sau một lúc, nhưng <code>server.mjs</code> chỉ đọc một lần lúc khởi động: phải <code>rollout restart</code>. Và nếu đó là mật khẩu CSDL thì còn thiếu bước quan trọng nhất, xem ngay dưới.</li></ul>
 <div class="callout danger"><p><strong>Đổi Secret không đổi mật khẩu trong PostgreSQL.</strong> Secret chỉ là bản sao mật khẩu mà phía kết nối cầm theo. Ảnh <code>postgres</code> chỉ dùng <code>POSTGRES_PASSWORD_FILE</code> khi khởi tạo một thư mục dữ liệu <strong>trống</strong>; dữ liệu đã có thì nó bỏ qua. Thứ tự đúng: (1) đổi trong CSDL bằng <code>ALTER ROLE … PASSWORD</code> (trong <code>psql</code> có thể dùng <code>&#92;password</code> để mật khẩu không nằm trong lịch sử lệnh); (2) cập nhật Secret; (3) <code>rollout restart</code> app. Giữa bước 1 và bước 3, kết nối mới dùng mật khẩu cũ sẽ bị từ chối (muốn tránh thì xem câu hỏi 3+ năm bên dưới). Khi PostgreSQL có đĩa bền (<a href="/courses/kubernetes/learn?lessonSlug=k8s-5-1-volume">chương 5</a>), chỉ sửa Secret sẽ làm app gửi sai mật khẩu.</p></div>
 <p><strong>Góc kẻ xấu.</strong> Người đọc được kho mã của bộ khởi đầu có ngay mật khẩu, không cần chạm tới cụm. Người được tạo Pod trong namespace thì gắn được <code>labflow-db</code> vào Pod của họ để đọc, dù không có quyền <code>get secrets</code>. Phòng: không để giá trị trong Git, thêm cửa quét bí mật ở CI, và cấp quyền tối thiểu (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">bài 8.1</a>).</p>
-<p><strong>Với cuongthai.com</strong> (Docker Compose trên một VPS): một tệp môi trường để ngoài Git và một tệp Compose cho prod là đủ, chưa cần ConfigMap hay Kustomize. Đối chiếu hai sự cố thật:</p>
-<table><thead><tr><th>Sự cố thật</th><th>Cơ chế của chương 4 giúp được</th><th>Cơ chế KHÔNG giúp được</th></tr></thead><tbody><tr><td>10/10/2026: chạy test ở máy cá nhân với khoá R2 thật, rác test nằm trên bucket production (dọn tay 98 tệp)</td><td>Mỗi môi trường có Secret riêng trong namespace riêng; dev không cần cầm khoá prod</td><td>Kubernetes không biết một khoá là “thật” hay “thử”: ai chép khoá prod vào dev thì vẫn hỏng. Vẫn cần hộp cát khi không phải production</td></tr><tr><td>18/08/2026: build xanh, tráo xanh, rồi backend khởi động lại vô tận, API 502 khoảng bảy phút</td><td>Pod mới không sẵn sàng thì rolling update giữ Pod cũ phục vụ (cần readinessProbe)</td><td>Dựng được YAML không chứng minh app chạy. Lỗi này nằm trong ảnh (dựng bằng nhầm Dockerfile): phải chạy thử chính ảnh sẽ deploy; khởi động thử của lab (02) không kiểm ảnh</td></tr></tbody></table>
 <h3>🛠 Mốc dự án 4 — một bộ manifest, hai môi trường, không mật khẩu trong Git</h3>
 <p>Lấy đề tài đã chốt ở Mốc 0 và các tệp của <a href="/courses/kubernetes/learn?lessonSlug=k8s-3-5-lab">Mốc 3</a>. Nộp vào kho mã:</p>
 <ul><li><code>k8s/base/</code> và <code>k8s/overlays/dev</code>, <code>k8s/overlays/prod</code>.</li><li>Cấu hình qua <code>configMapGenerator</code>; mật khẩu qua Secret tạo ngoài Git (hoặc SealedSecret, ExternalSecret).</li><li><code>docs/mile-4.md</code>: bảng “biến nào — bí mật hay không — dev bằng gì — prod bằng gì — ai được đổi”, và lệnh tạo Secret (không kèm giá trị).</li></ul>
@@ -9321,7 +9303,6 @@ Pod template ĐỔI -&gt; apply xong Deployment rollout Pod mới</div>
 </div>
 
 <div class="note-ct">
-<p><strong>And <code>cuongthai.com</code>?</strong> It runs Docker Compose on one VPS (virtual private server). At that size, an environment file kept outside Git with narrow read permissions is a reasonable fit. The objects of this chapter pay off with several machines, several environments, or several people with different rights. In the incident of 10/10/2026, tests on a personal machine used the real R2 storage key and left junk in the production bucket. Separate Secrets per environment help, but Kubernetes cannot stop someone copying a real key to a laptop; a safe sandbox in the code is still needed.</p>
 </div>
 
 <a class="link-card" href="https://kubernetes.io/docs/concepts/configuration/configmap/" target="_blank" rel="noopener">
@@ -9388,7 +9369,6 @@ Pod template ĐỔI -&gt; apply xong Deployment rollout Pod mới</div>
 </div>
 
 <div class="note-ct">
-<p><strong>Còn <code>cuongthai.com</code>?</strong> Web chạy Docker Compose trên một VPS (máy chủ ảo). Ở quy mô đó, một tệp môi trường để ngoài Git, quyền đọc hẹp, là cách hợp lý. Các đối tượng của chương đáng dùng khi có nhiều máy, nhiều môi trường, hoặc nhiều người với quyền khác nhau. Sự cố 10/10/2026: chạy test ở máy cá nhân với khoá R2 (kho ảnh) thật nên rác test nằm trên bucket (thùng chứa tệp) production. Secret riêng cho từng môi trường có giúp, nhưng Kubernetes không cản được ai đó chép khoá thật về laptop. Hộp cát an toàn trong mã vẫn cần.</p>
 </div>
 
 <a class="link-card" href="https://kubernetes.io/docs/concepts/configuration/configmap/" target="_blank" rel="noopener">

@@ -488,12 +488,8 @@ kubectl delete namespace bai-12-1</code></pre>
 <li><strong>Finalizer</strong> (a hold before deletion): an object with finalizers is only marked with <code>deletionTimestamp</code> and waits for a controller to remove the hold. If the controller has been uninstalled, the object is stuck. More in <a href="/courses/kubernetes/learn?lessonSlug=k8s-12-2-operator">lesson 12.2</a>.</li>
 </ul>
 <p><strong>The attacker's view.</strong> A controller often has wider rights than the person filling in the form. Suppose a controller reads an <code>image</code> field from a CR and creates a Pod: anyone who may create the CR can run any image through the controller's hands. Defence: grant CR creation only to those who need it; constrain values in the schema; give the controller least privilege; read the ClusterRole before installing an unknown operator.</p>
-<p><strong>A real cuongthai.com incident.</strong> On 03/07/2026 two deploy processes raced and the feed returned 500 because the database schema lagged behind the new image. CRDs have the same ordering problem: the new schema must be on the cluster <em>before</em> new code writes the new field. The other way round, the field is pruned and a client using <code>Warn</code> still believes the write succeeded. A CRD does not order this for you.</p>
 
-<h3>9. Does cuongthai.com need a CRD?</h3>
-<p><strong>No.</strong> cuongthai.com runs Docker Compose on a single VPS. The jobs done by hand today — swapping containers, smoke tests, scheduled disk cleanup — need no new object kind. Config stays in <code>.env</code> and Compose, business data in PostgreSQL, checks in an Express schema.</p>
-<p>A CRD is worth it when all three hold: you already run Kubernetes; some "thing" is declared again and again by several people; and there is (or you will write) a controller that turns declarations into action. Far more often you <em>use</em> other people's CRDs: Argo CD's Application in <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">lesson 7.2</a>, Gateway API's HTTPRoute in <a href="/courses/kubernetes/learn?lessonSlug=k8s-3-4-gateway">lesson 3.4</a>.</p>
-
+<p>See also <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">lesson 7.2</a>, <a href="/courses/kubernetes/learn?lessonSlug=k8s-3-4-gateway">lesson 3.4</a>.</p>
 <h3>How companies do it</h3>
 <ul>
 <li>CRDs live in Git and are reviewed like code. Changing a schema is changing an API contract.</li>
@@ -509,6 +505,8 @@ kubectl delete namespace bai-12-1</code></pre>
 <p><strong>(1–2 years) "What happens with a misspelled field in a CR?"</strong> Sample: "It depends on field validation. kubectl defaults to Strict and rejects; the API server defaults to Warn, accepts, prunes and warns." Follow-up: why prune? So etcd holds no undefined data that would clash with a future field of the same name. Common mistake: "the cluster always errors".</p>
 <p><strong>(3+ years) "How do you rename a field in a production CRD?"</strong> Sample: "Add a version, write a conversion webhook with round-trip tests, serve both, switch storage, rewrite objects, clean storedVersions, then turn the old one off." Follow-up: why is None not enough? It translates no data. What if the webhook dies? Operations needing conversion fail. Common mistake: editing the old version's schema in place.</p>
 
+<h3>9. Choosing the API</h3>
+<p>For a room booking, list the fields a student can set and the fields the controller should update. Which belong in spec and which in status?</p>
 <h3>10. Full source</h3>
 <p>Create the folder <code>chay/k8s-12-1-crd/</code> and copy the YAML files above plus the files below. The three remaining YAML files:</p>
 <p><strong><code>phonglab-configmap.yaml</code></strong></p>
@@ -1480,12 +1478,8 @@ kubectl delete namespace bai-12-1</code></pre>
 <li><strong>Finalizer</strong> (chốt giữ trước khi xoá): đối tượng có finalizer chỉ bị đánh dấu <code>deletionTimestamp</code> và nằm chờ controller gỡ chốt. Controller đã bị gỡ thì đối tượng kẹt mãi. Học kỹ ở <a href="/courses/kubernetes/learn?lessonSlug=k8s-12-2-operator">bài 12.2</a>.</li>
 </ul>
 <p><strong>Góc kẻ xấu.</strong> Controller thường có quyền rộng hơn người khai phiếu. Giả sử một controller đọc trường <code>image</code> trong CR rồi tạo Pod: ai được tạo CR là gián tiếp chạy được ảnh tuỳ ý bằng tay controller. Phòng: chỉ cấp quyền tạo CR cho người cần; schema bó hẹp giá trị; controller chỉ có quyền tối thiểu; đọc kỹ ClusterRole trước khi cài operator lạ từ mạng.</p>
-<p><strong>Đối chiếu sự cố thật của cuongthai.com.</strong> Ngày 03/07/2026, hai quy trình deploy đua nhau và feed trả 500 vì schema CSDL đi sau ảnh mới. CRD có đúng kiểu thứ tự ấy: schema mới phải có trên cụm <em>trước</em> khi mã mới ghi trường mới. Làm ngược thì trường mới bị cắt, và client dùng mức <code>Warn</code> vẫn tưởng đã ghi thành công. CRD không tự sắp thứ tự hộ bạn.</p>
 
-<h3>9. cuongthai.com có cần CRD không?</h3>
-<p><strong>Không.</strong> cuongthai.com chạy Docker Compose trên một VPS. Những việc đang làm tay — tráo container, smoke-test, dọn đĩa theo lịch — không cần loại đối tượng mới. Cấu hình để trong tệp <code>.env</code> và Compose, dữ liệu nghiệp vụ để trong PostgreSQL, soát bằng schema trong Express.</p>
-<p>CRD đáng dùng khi đủ cả ba: đã chạy trên Kubernetes; có một “thứ” được khai lặp lại nhiều lần bởi nhiều người; và có (hoặc sẽ viết) controller biến lời khai thành hành động. Phổ biến hơn nhiều là bạn <em>dùng</em> CRD của người khác: Application của Argo CD ở <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">bài 7.2</a>, HTTPRoute của Gateway API ở <a href="/courses/kubernetes/learn?lessonSlug=k8s-3-4-gateway">bài 3.4</a>.</p>
-
+<p>Đọc thêm <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">bài 7.2</a>, <a href="/courses/kubernetes/learn?lessonSlug=k8s-3-4-gateway">bài 3.4</a>.</p>
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li>CRD nằm trong Git, được review như mã. Đổi schema là đổi hợp đồng API.</li>
@@ -1501,6 +1495,8 @@ kubectl delete namespace bai-12-1</code></pre>
 <p><strong>(1–2 năm) “Gõ sai tên trường trong CR thì sao?”</strong> Mẫu: “Tuỳ field validation. kubectl mặc định Strict nên bị từ chối; API server mặc định Warn nên nhận, cắt trường lạ và cảnh báo.” Đào sâu: vì sao phải cắt? Để etcd không giữ dữ liệu không ai định nghĩa, sau này thêm trường cùng tên khỏi đụng rác cũ. Lỗi hay gặp: nói “cụm luôn báo lỗi”.</p>
 <p><strong>(3+ năm) “Đổi tên một trường của CRD đang chạy production thế nào?”</strong> Mẫu: “Thêm phiên bản mới, viết conversion webhook có round-trip, served cả hai, chuyển storage, ghi lại object, dọn storedVersions, rồi mới tắt bản cũ.” Đào sâu: vì sao None không đủ? Vì nó không dịch dữ liệu. Webhook chết thì sao? Đọc ghi cần chuyển đổi bị lỗi. Lỗi hay gặp: đổi thẳng schema bản cũ.</p>
 
+<h3>9. Chọn API</h3>
+<p>Với phiếu đặt phòng, hãy liệt kê trường sinh viên được điền và trường controller cập nhật. Trường nào thuộc spec, trường nào thuộc status?</p>
 <h3>10. Mã đầy đủ</h3>
 <p>Tạo thư mục <code>chay/k8s-12-1-crd/</code>, chép các tệp YAML ở trên và các tệp dưới đây. Ba tệp YAML còn lại:</p>
 <p><strong><code>phonglab-configmap.yaml</code></strong></p>
@@ -2181,7 +2177,8 @@ t= 63s  lần 7: THÀNH CÔNG → xoá bộ đếm lỗi
 <li><code>conditions</code>: a list of conditions such as <code>type: Ready</code>, <code>status: "True"</code>, with a <code>reason</code> (short code) and a <code>message</code> (a sentence for people). This shared shape lets one command wait on any CR that has <code>conditions</code>: <code>kubectl wait --for=condition=Ready phonglab/p201 -n labflow --timeout=60s</code> (as long as the status has a <code>Ready</code> condition with <code>status: "True"</code>). Do not overstate it: other tools do not understand arbitrary CRs by themselves. <code>helm --wait</code> (Helm 3) only waits for built-in kinds such as Pod, Deployment and Service; Argo CD needs a separate health check (a Lua script) per CRD to know which CR counts as healthy. Tool versions change, so read the docs of the version you use.</li>
 </ul>
 <p>Status sits in the <code>/status</code> subresource, so it is written by a separate call with a separate permission (lesson 12.1 said so: <code>phonglabs/status</code> is a different RBAC resource from <code>phonglabs</code>). This lesson's CRD (<code>crd-phonglab.yaml</code>) adds <code>phase</code>, <code>observedGeneration</code> and <code>conditions</code> to the <code>status</code> schema; fields missing from the schema are pruned, as lesson 12.1 taught.</p>
-<div class="pitfall co-tieu-de"><p><strong>Trap — letting <code>Ready=True</code> lie.</strong> This lesson's operator only knows "the ConfigMap matches the spec"; it does not know whether any service reads it and works. It is the same kind of failure as the 18 August 2026 incident on cuongthai.com: green build, green push, green swap, and still the API was dead (502) for about seven minutes, because "green" only says the steps ran, not that the system can serve. Avoid it: name the condition after what you actually checked (<code>ConfigSynced</code>, not <code>Ready</code>, if you checked nothing more), and turn <code>Ready</code> on only after a real check (for example the readiness of the Pods the operator creates).</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap — letting <code>Ready=True</code> lie.</strong> This lesson's operator only knows "the ConfigMap matches the spec"; it does not know whether any service reads it and works. Avoid it: name the condition after what you actually checked (<code>ConfigSynced</code>, not <code>Ready</code>, if you checked nothing more), and turn <code>Ready</code> on only after a real check (for example the readiness of the Pods the operator creates).</p></div>
+
 
 <h3>4. Owner reference and finalizer: cleaning up on delete</h3>
 <h4>Owner reference — owner and dependent</h4>
@@ -2234,7 +2231,8 @@ t= 63s  lần 7: THÀNH CÔNG → xoá bộ đếm lỗi
 
 <h3>5. Running several copies, permissions, and what an operator needs besides the loop</h3>
 <h4>Two copies of the operator</h4>
-<p>If the Deployment for the operator has 2 replicas for fault tolerance, both reconcile and race to write. It is the same family as the 3 July 2026 incident on cuongthai.com, when two deploy processes triggered by a push raced and produced 500 errors. Kubernetes' answer: <strong>leader election</strong> (choosing one copy as the boss) using a <code>Lease</code> object in the <code>coordination.k8s.io</code> group. The copies compete to write their name into the Lease and renew it regularly; only the copy holding the Lease runs the reconcile loop, the other waits. The Kubernetes docs use Lease for the leader election of system components. Frameworks have this option built in (Kubebuilder generates a flag to turn it on). It is the same "lease + a single schedule holder" idea you learned in the multi-machine cron lesson.</p>
+<p>If the Deployment for the operator has 2 replicas for fault tolerance, both reconcile and race to write. Kubernetes' answer: <strong>leader election</strong> (choosing one copy as the boss) using a <code>Lease</code> object in the <code>coordination.k8s.io</code> group. The copies compete to write their name into the Lease and renew it regularly; only the copy holding the Lease runs the reconcile loop, the other waits. The Kubernetes docs use Lease for the leader election of system components. Frameworks have this option built in (Kubebuilder generates a flag to turn it on). It is the same "lease + a single schedule holder" idea you learned in the multi-machine cron lesson.</p>
+
 <p>Two things to remember: (1) leader election reduces but does <em>not eliminate</em> the chance of two copies writing in the instant leadership changes, so the reconcile function must stay idempotent and rely on <code>resourceVersion</code> when writing (similar in spirit to fencing in the cron lesson — this is the lesson's own comparison; the two mechanisms are not identical). (2) When the leader dies, the other copy must wait for the Lease to expire before taking over, so there is a stretch where the operator is "silent" while the cluster keeps running: running workloads are unaffected, only new differences are not yet fixed.</p>
 <h4>Least privilege for the operator's ServiceAccount</h4>
 <p>An operator is a Pod with a ServiceAccount; every API call it makes is checked by RBAC just like a user (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">lesson 8.1</a>). The lesson's <code>rbac-operator.yaml</code> uses a <code>Role</code> (only inside the <code>labflow</code> namespace) instead of a <code>ClusterRole</code>:</p>
@@ -2381,18 +2379,6 @@ def don_dep(spec, name, **_):
 <p><strong>A lesson from a community controller that was retired:</strong> Ingress NGINX, a popular Ingress controller, was announced by SIG Network and the Security Response Committee on 11 November 2025 to be maintained on a best-effort basis only until March 2026, after which there are no releases, bug fixes or security patches; existing installs keep working. (It is a controller rather than a true operator, but the lesson is the same.) Everything you add to a cluster with a CRD and a controller has a team behind it, and that team can stop. One line in your runbook for "what do we do if operator X is no longer maintained" is far cheaper than discovering the problem in the middle of an incident. Read real failure stories in the <a href="https://k8s.af/" target="_blank" rel="noopener">k8s.af</a> catalogue.</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — <code>kubectl apply -f https://…/install.yaml</code> without reading it.</strong> One command installs a CRD, ClusterRole, ClusterRoleBinding and a Deployment that runs with cluster-wide rights. Avoid it: download the file, read the RBAC part, put it in Git to be reviewed like code (section 8), pin the image and manifest versions, and install it on a kind cluster first.</p></div>
 
-<h3>8. For cuongthai.com (one VPS + Compose): when an operator is worth it</h3>
-<p>Today cuongthai.com does by hand the jobs a controller would do: swapping containers, checking after a deploy with a smoke test, restarting on a crash, cleaning the disk with a weekly cron. Side by side:</p>
-<table><thead><tr><th>Job done by hand</th><th>Kubernetes mechanism</th><th>Operator needed?</th></tr></thead><tbody>
-<tr><td>Swap containers to a new image</td><td>The Deployment controller (rolling update, lesson 2.2)</td><td>No, built in</td></tr>
-<tr><td>Restart on a crash</td><td>The kubelet via <code>restartPolicy</code>, the ReplicaSet replaces Pods</td><td>No</td></tr>
-<tr><td>Clean the disk on a schedule</td><td>CronJob (lesson 2.4)</td><td>No</td></tr>
-<tr><td>Two deploys racing (3 July 2026)</td><td>resourceVersion stops two parties blindly overwriting <em>the same object</em>; but it does NOT stop two CI runs executing migrations on top of each other — process discipline is still needed</td><td>No</td></tr>
-<tr><td>Wrong image swapped, API 502 for seven minutes (18 August 2026)</td><td>A readiness probe plus a rolling update keeps the old Pods while the new Pod is not ready (lesson 6.1). A home-made operator would not save you either if it reports "Ready" as soon as an object is created</td><td>No</td></tr>
-<tr><td>Automatic failover and backup across many PostgreSQL instances</td><td>A PostgreSQL operator</td><td>Maybe — if you run enough instances to be worth it</td></tr>
-</tbody></table>
-<p>For one PostgreSQL on one VPS, adding an operator is one more thing to keep alive with no added value. An operator starts to pay off when you have <em>many instances</em> of the same software with complex operation (failover, backups, step-by-step upgrades) and someone on call. Writing your own operator makes sense only when no product does what you need and your team can maintain it as a product. For LabFlow, the <code>PhongLab</code> of this lesson is an exercise: with a few dozen rooms, a Helm chart or a PostgreSQL table serves you better.</p>
-
 <h3>How it is done at a company</h3>
 <ul>
 <li><strong>People use operators more than they write them.</strong> The daily work is <code>kubectl get</code>/<code>describe</code> on CRs, reading <code>status.conditions</code> and events, and reading the operator Pod's log when a CR is stuck.</li>
@@ -2409,6 +2395,8 @@ def don_dep(spec, name, **_):
 <p><strong>3. (1–2 years) "What is a finalizer for, and what happens when you delete a CR after the operator was removed?"</strong> Model answer: it keeps the object in a terminating state until the controller has cleaned up what is outside the cluster and then removed the key; if the operator is gone, the CR gets stuck. Follow-up: "Is removing the finalizer by hand a problem?" — fine if you do the cleanup yourself, otherwise you leave garbage outside. Mistake: believing <code>--force</code> solves everything.</p>
 <p><strong>4. (3+ years) "How do you evaluate an open-source operator before putting it in a production cluster?"</strong> Model answer: who maintains it, Kubernetes version compatibility, the permissions it asks for, the CRD upgrade path, how it is removed, a tested data restore, observability, and a plan if the project stops. Follow-up: "A real example?" — Ingress NGINX stopped being maintained after March 2026. Mistake: looking only at GitHub stars.</p>
 
+<h3>8. Before running the operator</h3>
+<p>Predict what happens if the controller receives the same object twice. Check whether it creates a second child resource.</p>
 <h3>9. Step-by-step on your kind cluster</h3>
 <p>You need the cluster from <a href="/courses/kubernetes/learn?lessonSlug=k8s-0-1-cum-cuc-bo">lesson 0.1</a>. Copy the files from section 10 into a folder, for example <code>phonglab/</code>. Steps 1–3 install the CRD and create a PhongLab:</p>
 <pre><code class="language-bash">kubectl create namespace labflow
@@ -3143,7 +3131,7 @@ t= 63s  lần 7: THÀNH CÔNG → xoá bộ đếm lỗi
 <li><code>conditions</code>: danh sách điều kiện kiểu <code>type: Ready</code>, <code>status: "True"</code>, kèm <code>reason</code> (mã ngắn) và <code>message</code> (câu cho người đọc). Cấu trúc chung này cho phép một lệnh chờ được mọi CR có <code>conditions</code>: <code>kubectl wait --for=condition=Ready phonglab/p201 -n labflow --timeout=60s</code> (miễn status có điều kiện <code>Ready</code> với <code>status: "True"</code>). Đừng nói quá: công cụ khác không tự hiểu CR tuỳ ý. <code>helm --wait</code> (Helm 3) chỉ chờ các loại tài nguyên có sẵn như Pod, Deployment, Service; Argo CD cần một health check (script Lua) riêng cho từng CRD để biết CR nào là “khoẻ”. Phiên bản công cụ có thể đổi, đọc tài liệu bản bạn dùng.</li>
 </ul>
 <p>Status nằm ở tài nguyên con <code>/status</code> nên ghi bằng một lời gọi riêng với quyền riêng (bài 12.1 đã nói: <code>phonglabs/status</code> là một rule RBAC khác <code>phonglabs</code>). Bản CRD của bài này (<code>crd-phonglab.yaml</code>) thêm <code>phase</code>, <code>observedGeneration</code>, <code>conditions</code> vào schema <code>status</code>; trường không có trong schema sẽ bị cắt như bài 12.1 đã dạy.</p>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — để <code>Ready=True</code> nói dối.</strong> Operator của bài chỉ biết “ConfigMap đã khớp spec”, chưa biết có dịch vụ nào đọc nó và chạy đúng chưa. Cùng loại với sự cố ngày 18/08/2026 của cuongthai.com: build xanh, đẩy xanh, tráo xanh rồi API vẫn chết 502 khoảng bảy phút, vì “xanh” chỉ nói các bước đã chạy, không nói hệ thống phục vụ được. Tránh: đặt tên điều kiện đúng điều bạn kiểm (<code>ConfigSynced</code> chứ không phải <code>Ready</code> nếu bạn chưa kiểm gì thêm), và chỉ bật <code>Ready</code> sau một phép kiểm thật (ví dụ readiness của các Pod mà operator tạo).</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — để <code>Ready=True</code> nói dối.</strong> Operator của bài chỉ biết “ConfigMap đã khớp spec”, chưa biết có dịch vụ nào đọc nó và chạy đúng chưa. Tránh: đặt tên điều kiện đúng điều bạn kiểm (<code>ConfigSynced</code> chứ không phải <code>Ready</code> nếu bạn chưa kiểm gì thêm), và chỉ bật <code>Ready</code> sau một phép kiểm thật (ví dụ readiness của các Pod mà operator tạo).</p></div>
 
 <h3>4. Owner reference và finalizer: dọn dẹp khi xoá</h3>
 <h4>Owner reference — chủ và con</h4>
@@ -3196,7 +3184,7 @@ t= 63s  lần 7: THÀNH CÔNG → xoá bộ đếm lỗi
 
 <h3>5. Chạy nhiều bản, quyền hạn, và những thứ operator cần ngoài vòng lặp</h3>
 <h4>Hai bản operator cùng chạy</h4>
-<p>Deployment cho operator đặt 2 bản để chịu lỗi thì cả hai cùng đối soát, đua nhau ghi. Cùng họ với sự cố 03/07/2026 của cuongthai.com, khi hai quy trình deploy tự chạy lúc push đua nhau và sinh lỗi 500. Cách Kubernetes giải: <strong>leader election</strong> (bầu một bản làm chủ) bằng đối tượng <code>Lease</code> trong nhóm <code>coordination.k8s.io</code>. Các bản tranh nhau ghi tên mình vào Lease và gia hạn đều đặn; chỉ bản giữ Lease được chạy vòng đối soát, bản kia đứng chờ. Tài liệu Kubernetes dùng chính Lease cho bầu leader của các thành phần hệ thống. Framework có sẵn tuỳ chọn này (Kubebuilder sinh cờ để bật). Đây là cùng ý “lease + giữ lịch duy nhất” bạn đã học ở bài cron nhiều máy.</p>
+<p>Deployment cho operator đặt 2 bản để chịu lỗi thì cả hai cùng đối soát, đua nhau ghi. Cách Kubernetes giải: <strong>leader election</strong> (bầu một bản làm chủ) bằng đối tượng <code>Lease</code> trong nhóm <code>coordination.k8s.io</code>. Các bản tranh nhau ghi tên mình vào Lease và gia hạn đều đặn; chỉ bản giữ Lease được chạy vòng đối soát, bản kia đứng chờ. Tài liệu Kubernetes dùng chính Lease cho bầu leader của các thành phần hệ thống. Framework có sẵn tuỳ chọn này (Kubebuilder sinh cờ để bật). Đây là cùng ý “lease + giữ lịch duy nhất” bạn đã học ở bài cron nhiều máy.</p>
 <p>Hai điều cần nhớ: (1) bầu leader giảm nhưng <em>không xoá</em> khả năng hai bản cùng ghi trong khoảnh khắc đổi leader, nên hàm đối soát vẫn phải idempotent và dựa vào <code>resourceVersion</code> khi ghi (giống vai trò fencing ở bài cron — đây là phép so sánh của bài này, hai cơ chế không giống hệt nhau). (2) Khi bản leader chết, bản kia phải chờ Lease hết hạn mới nhận việc, nên có một khoảng operator “im” trong lúc cụm vẫn chạy bình thường: việc đang chạy không bị ảnh hưởng, chỉ chưa ai sửa được lệch mới.</p>
 <h4>Quyền tối thiểu cho ServiceAccount của operator</h4>
 <p>Operator là một Pod có ServiceAccount; mọi lời gọi API của nó bị RBAC kiểm như người dùng (<a href="/courses/kubernetes/learn?lessonSlug=k8s-8-1-rbac">bài 8.1</a>). Bản <code>rbac-operator.yaml</code> của bài dùng <code>Role</code> (chỉ trong namespace <code>labflow</code>) thay vì <code>ClusterRole</code>:</p>
@@ -3343,18 +3331,6 @@ def don_dep(spec, name, **_):
 <p><strong>Bài học từ một controller cộng đồng bị ngừng:</strong> Ingress NGINX, controller Ingress phổ biến, được SIG Network và Security Response Committee thông báo ngày 11/11/2025 là chỉ bảo trì cố gắng tới tháng 03/2026, sau đó không còn bản phát hành, sửa lỗi hay vá bảo mật; bản đang chạy vẫn hoạt động. (Nó là một controller chứ không phải operator đúng nghĩa, nhưng bài học giống nhau.) Mọi thứ bạn cài vào cụm bằng CRD và controller đều có một nhóm người đứng sau, và nhóm đó có thể dừng. Có một dòng trong runbook “nếu operator X không còn bảo trì thì ta làm gì” rẻ hơn rất nhiều so với phát hiện ra điều đó giữa một sự cố. Bạn đọc thêm các câu chuyện thất bại thật trên danh mục <a href="https://k8s.af/" target="_blank" rel="noopener">k8s.af</a>.</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — <code>kubectl apply -f https://…/install.yaml</code> mà không đọc.</strong> Một lệnh cài CRD, ClusterRole, ClusterRoleBinding và Deployment chạy với quyền cấp cụm. Tránh: tải tệp về, đọc phần RBAC, đưa vào Git để review như mã (mục 8), ghim phiên bản ảnh và phiên bản manifest, cài thử trên cụm kind trước.</p></div>
 
-<h3>8. Với cuongthai.com (một VPS + Compose): khi nào mới cần operator</h3>
-<p>Hôm nay cuongthai.com làm tay những việc một controller sẽ làm: tráo container, kiểm sau deploy bằng smoke-test, khởi động lại khi chết, dọn đĩa bằng cron hằng tuần. Đối chiếu:</p>
-<table><thead><tr><th>Việc đang làm tay</th><th>Cơ chế Kubernetes</th><th>Cần operator không</th></tr></thead><tbody>
-<tr><td>Tráo container sang ảnh mới</td><td>Controller của Deployment (rolling update, bài 2.2)</td><td>Không, có sẵn</td></tr>
-<tr><td>Khởi động lại khi chết</td><td>kubelet theo <code>restartPolicy</code>, ReplicaSet bù Pod</td><td>Không</td></tr>
-<tr><td>Dọn đĩa theo lịch</td><td>CronJob (bài 2.4)</td><td>Không</td></tr>
-<tr><td>Hai deploy đua nhau (03/07/2026)</td><td>resourceVersion chặn hai bên ghi đè mù quáng lên <em>cùng một đối tượng</em>; nhưng KHÔNG chặn hai quy trình CI chạy migration chồng nhau — vẫn cần kỷ luật quy trình</td><td>Không</td></tr>
-<tr><td>Ảnh tráo nhầm, API chết 502 bảy phút (18/08/2026)</td><td>readiness probe + rolling update giữ Pod cũ khi Pod mới chưa sẵn sàng (bài 6.1). Operator tự viết cũng không cứu nếu nó chỉ báo “Ready” khi tạo xong object</td><td>Không</td></tr>
-<tr><td>Failover và sao lưu PostgreSQL tự động nhiều bản</td><td>Operator PostgreSQL</td><td>Có thể — nếu bạn vận hành đủ nhiều bản để đáng</td></tr>
-</tbody></table>
-<p>Một PostgreSQL trên một VPS thì thêm operator là thêm một thứ phải giữ sống mà không thêm giá trị. Operator bắt đầu đáng khi bạn có <em>nhiều bản</em> của cùng một loại phần mềm có vận hành phức tạp (failover, sao lưu, nâng cấp từng bước) và có người trực. Còn tự viết operator thì chỉ khi không có sản phẩm nào làm việc bạn cần và nhóm có người bảo trì nó như một sản phẩm. Với LabFlow, <code>PhongLab</code> ở bài này là bài tập: vài chục phòng thì một Helm chart hoặc một bảng PostgreSQL phục vụ tốt hơn.</p>
-
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li><strong>Người dùng operator nhiều hơn người viết.</strong> Việc hằng ngày là <code>kubectl get</code>/<code>describe</code> các CR, đọc <code>status.conditions</code> và events, đọc log của Pod operator khi CR kẹt.</li>
@@ -3371,6 +3347,8 @@ def don_dep(spec, name, **_):
 <p><strong>3. (1–2 năm) “Finalizer dùng để làm gì, và chuyện gì xảy ra khi xoá CR mà operator đã bị gỡ?”</strong> Mẫu: giữ đối tượng ở trạng thái terminating đến khi controller dọn xong phần ngoài cụm rồi gỡ khoá; operator mất thì CR kẹt. Đào sâu: “Gỡ finalizer bằng tay có sao không?” — được nếu tự dọn phần mà finalizer bảo vệ, nếu không để lại rác ngoài cụm. Lỗi: nghĩ rằng xoá bằng <code>--force</code> giải quyết được mọi thứ.</p>
 <p><strong>4. (3+ năm) “Bạn đánh giá thế nào trước khi đưa một operator mã nguồn mở vào cụm production?”</strong> Mẫu: ai bảo trì, tương thích phiên bản Kubernetes, quyền nó xin, đường nâng cấp CRD, cách gỡ, thử khôi phục dữ liệu, quan sát, và kế hoạch nếu dự án ngừng. Đào sâu: “Ví dụ thật?” — Ingress NGINX ngừng bảo trì sau 03/2026. Lỗi: chỉ nhìn số sao trên GitHub.</p>
 
+<h3>8. Trước khi chạy operator</h3>
+<p>Dự đoán điều gì xảy ra khi controller nhận cùng một đối tượng hai lần. Kiểm tra xem nó có tạo thêm tài nguyên con hay không.</p>
 <h3>9. Chạy thử từng bước trên cụm kind của bạn</h3>
 <p>Cần cụm dựng ở <a href="/courses/kubernetes/learn?lessonSlug=k8s-0-1-cum-cuc-bo">bài 0.1</a>. Chép các tệp ở mục 10 vào một thư mục, ví dụ <code>phonglab/</code>. Bước 1–3 cài CRD và tạo một PhongLab:</p>
 <pre><code class="language-bash">kubectl create namespace labflow
@@ -4278,10 +4256,6 @@ kubectl run curl --rm -it --image=busybox:1.36 -n khach-la -- wget -qO- -T 3 htt
 <p><strong>Datadog, 8 March 2023</strong> (<a href="https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/" target="_blank" rel="noopener">official blog</a>): a systemd security update was applied automatically to many machines; when systemd-networkd restarted it deleted the routes managed by the Cilium CNI, breaking connectivity between nodes across several regions. Lesson for a mesh: mTLS, retries and traffic splitting all sit <em>on top of</em> the cluster network. When the network itself breaks, the mesh cannot save you — it only adds one more layer to diagnose. Prevention: check node-to-node connectivity and treat operating-system changes as major events.</p>
 <p><strong>CVE-2018-1002105</strong> (<a href="https://github.com/kubernetes/kubernetes/issues/71411" target="_blank" rel="noopener">kubernetes issue #71411</a>, December 2018): a flaw in connection-upgrade handling in the API server allowed privilege escalation. A mesh cannot hide this — it protects traffic between <em>workloads</em>, not the path into the API server. Prevention: patch the cluster on schedule (the upgrade lesson) and keep RBAC tight (lesson 8.1).</p>
 <p><strong>An attacker inside the cluster:</strong> if someone takes over a <code>web</code> Pod it carries web's valid certificate, so under the rules in section 3 it can still GET/POST into the api. mTLS stops eavesdropping and impersonation from <em>outside</em> the mesh, not someone who already holds a valid identity inside. Limit the damage: narrow authorization rules (exact method, exact path), Pod Security and NetworkPolicy (chapter 8).</p>
-<p><strong>cuongthai.com's own incident:</strong> on 18 August 2026 the backend image was built with the wrong Dockerfile and the API returned 502 for about seven minutes. Ask: could a mesh have prevented it? No. The proxy forwards requests to Pods; if Pods run a broken image the error is still an error. What can prevent it is the readiness probe and rolling update (lessons 6.1, 2.2), which keep new Pods out of rotation until they are ready. The mesh adds one thing: a 10% canary would have exposed only 10% of customers and shown the error rate by version on a dashboard.</p>
-
-<h3>11. cuongthai.com: one VPS is still enough — and when it becomes worth it</h3>
-<p>cuongthai.com runs Docker Compose on one VPS: nginx in front, frontend, backend, PostgreSQL and Redis in one Docker bridge network. For each mesh job, here is how it is done there: internal encryption — not needed, because on one machine container-to-container traffic never leaves the VPS; retries and timeouts — in Node code or nginx configuration; canary splitting — hard, so you just swap containers and smoke-test; measurement — application logs and metrics. With one VPS, a one-person team and three services, a mesh adds a control plane, more proxies and one more layer to debug without solving a job that hurts today. Only with several teams, several languages, a multi-node cluster and a legal or customer requirement to encrypt and authorize every internal call by identity does a mesh start to make sense. Lesson 12.4 continues with weighing that cost.</p>
 
 <h3>How it works at a company</h3>
 <ul>
@@ -4666,10 +4640,6 @@ kubectl run curl --rm -it --image=busybox:1.36 -n khach-la -- wget -qO- -T 3 htt
 <p><strong>Datadog, 08/03/2023</strong> (<a href="https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/" target="_blank" rel="noopener">blog chính thức</a>): một bản cập nhật bảo mật của systemd tự áp lên nhiều máy; khi systemd-networkd khởi động lại nó xoá các route do CNI Cilium quản lý, làm mất kết nối giữa các node ở nhiều vùng. Bài học cho mesh: mTLS, thử lại, chia lưu lượng đều nằm <em>trên</em> mạng cụm. Khi chính mạng đứt, mesh không cứu được — nó chỉ làm cho việc chẩn đoán thêm một tầng. Phòng: kiểm tra kết nối node–node và theo dõi thay đổi hệ điều hành như sự kiện lớn.</p>
 <p><strong>CVE-2018-1002105</strong> (<a href="https://github.com/kubernetes/kubernetes/issues/71411" target="_blank" rel="noopener">issue kubernetes #71411</a>, 12/2018): lỗi xử lý nâng cấp kết nối ở API server cho phép leo thang quyền. Mesh không che được cái này — nó bảo vệ lưu lượng giữa các <em>workload</em>, không phải đường vào API server. Phòng: vá cụm đúng lịch (bài nâng cấp) và RBAC chặt (bài 8.1).</p>
 <p><strong>Kẻ xấu trong cụm:</strong> nếu ai đó chiếm một Pod của <code>web</code> thì nó mang chứng chỉ hợp lệ của danh tính web, nên với luật ở mục 3 nó vẫn được GET/POST vào api. mTLS ngăn nghe lén và mạo danh từ <em>ngoài</em> mesh, không ngăn kẻ đã vào trong danh tính hợp lệ. Giảm thiệt hại: luật phân quyền hẹp (đúng phương thức, đúng đường), Pod Security và NetworkPolicy (chương 8).</p>
-<p><strong>Sự cố của chính cuongthai.com:</strong> ngày 18/08/2026 ảnh backend dựng nhầm Dockerfile khiến API chết 502 khoảng bảy phút. Hãy hỏi: mesh có chặn được không? Không. Proxy chuyển request đến các Pod; nếu Pod chạy ảnh hỏng thì lỗi vẫn là lỗi. Cái chặn được là readiness probe và rolling update (bài 6.1, 2.2) giữ Pod mới ngoài vòng nhận khách cho đến khi sẵn sàng. Mesh bổ sung thêm: canary 10% sẽ làm lỗi chỉ chạm 10% khách và hiện rõ trên bảng tỉ lệ lỗi theo version.</p>
-
-<h3>11. cuongthai.com: một VPS vẫn đủ — và khi nào mới đáng</h3>
-<p>cuongthai.com chạy Docker Compose trên một VPS: nginx phía trước, frontend, backend, PostgreSQL, Redis trong cùng một mạng bridge của Docker. Từng việc của mesh, bạn đã làm thế nào ở đó: mã hoá nội bộ — không, vì cùng một máy, lưu lượng giữa container không ra khỏi VPS; thử lại và timeout — trong code Node hoặc cấu hình nginx; chia lưu lượng canary — khó, nên chỉ tráo container và smoke-test; đo đếm — log và metric ứng dụng. Với một VPS, một đội một người và ba service, mesh thêm một control plane, thêm proxy và thêm một tầng để gỡ lỗi mà không giải quyết việc nào đang đau. Chỉ khi bạn có nhiều đội, nhiều ngôn ngữ, cụm nhiều node, và yêu cầu pháp lý/khách hàng phải mã hoá + phân quyền theo danh tính cho mọi cuộc gọi nội bộ, mesh mới bắt đầu có lý. Bài 12.4 đi tiếp về cân đo chi phí đó.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -4763,9 +4733,8 @@ kubectl run curl --rm -it --image=busybox:1.36 -n khach-la -- wget -qO- -T 3 htt
   redis     1 Pod
 Tổng Pod: 9
 Thêm nếu mỗi Pod có sidecar: 1.80 vCPU, 540 MB RAM
-Lưu ý: 0,20 vCPU chỉ đúng ở tải 1000 req/s; Pod ít việc dùng ít hơn. RAM phụ thuộc cấu hình mesh phải nhớ.
-So với VPS 6 GB RAM của cuongthai.com: 8.8% RAM chỉ cho proxy (tính theo 6144 MB).</div>
-<p>For LabFlow mini, an extra 540 MB of RAM sounds small. But multiply by 40 services with 5 Pods each — recompute it in <code>02-chi-phi-sidecar.mjs</code>. And cuongthai.com's VPS has only 6 GB: roughly a tenth of its RAM just to run proxies. The ambient style (no sidecar, proxies shared per node) reduces this, in exchange for other components; Istio's performance page measures those separately too — read it for the version you use.</p>
+Lưu ý: 0,20 vCPU chỉ đúng ở tải 1000 req/s; Pod ít việc dùng ít hơn. RAM phụ thuộc cấu hình mesh phải nhớ.</div>
+<p>For LabFlow mini, an extra 540 MB of RAM sounds small. But multiply by 40 services with 5 Pods each — recompute it in <code>02-chi-phi-sidecar.mjs</code>. The ambient style (no sidecar, proxies shared per node) reduces this, in exchange for other components; Istio's performance page measures those separately too — read it for the version you use.</p>
 <p><strong>Latency price.</strong> Each proxy on the path is one more leg: accept a connection, read the request, pick a target, open or reuse a connection, forward. In the sidecar style a single call crosses TWO proxies (caller side and receiver side). The authoring machine has no Envoy, so below is a toy proxy written in Node: its absolute numbers do NOT represent a real mesh and only prove "more legs means more work". One run, 2000 sequential requests per line:</p>
 <div class="out">Đo trên máy soạn (macOS arm64, Node 26.8.1), một lần chạy, 2000 yêu cầu tuần tự mỗi dòng — máy bạn sẽ khác
 trực tiếp (0 hop)  p50 0.046 ms   p99 0.108 ms
@@ -4972,7 +4941,7 @@ portable-root.yaml / nginx-root: KHÔNG di động — 6 điểm
 <tr><td>RKE2</td><td>Rancher's Kubernetes build aimed at security and compliance (meets CIS, has a FIPS 140-2 mode)</td><td>Data centres that need strict security standards</td></tr>
 <tr><td>EKS, GKE, AKS</td><td>Managed clusters from cloud providers (<a href="/courses/kubernetes/learn?lessonSlug=k8s-10-1-managed">lesson 10.1</a>)</td><td>You do not want to run the control plane yourself</td></tr>
 </tbody></table>
-<p>The consequence for someone starting work: Rancher is often the "front door" — you log in there, pick a cluster, download a kubeconfig, then use <code>kubectl</code> as usual. K3s deserves a note for cuongthai.com: if one day you want to try Kubernetes on ONE small VPS, K3s was made for that size (but read section 11 first).</p>
+<p>The consequence for someone starting work: Rancher is often the "front door" — you log in there, pick a cluster, download a kubeconfig, then use <code>kubectl</code> as usual. K3s deserves a note: if one day you want to try Kubernetes on ONE small VPS, K3s was made for that size (but read section 11 first).</p>
 <p>What is true for OpenShift, Rancher and managed clusters alike: they claim to be conformant Kubernetes, so the core API (Pod, Deployment, Service…) works as you learned. What differs is the layer around it. A common beginner mistake is to assume the platform's own objects exist in other clusters — Route, SCC and ImageStream exist only on OpenShift. When writing manifests that must run in several places, use the core API (Ingress/Gateway API, Pod Security) and avoid platform-specific objects unless required.</p>
 
 <h3>8. "What if…"</h3>
@@ -5013,10 +4982,6 @@ kubectl delete namespace labflow</code></pre>
 <li><strong>CVE-2018-1002105</strong> (Kubernetes issue #71411, 12/2018): a flaw in connection-upgrade handling in the API server allowed privilege escalation, rated critical (the highest severity level). Lesson: a mesh's mTLS protects calls between application Pods; it does NOT hide a hole in the control plane itself. Prevention: apply Kubernetes patches on time (each version lives about a year).</li>
 </ul>
 <p>The attacker's corner: suppose an attacker takes over the <code>web</code> Pod. Without NetworkPolicy, it probes PostgreSQL and Redis directly. With default-deny, it can only touch the ports you opened, so the damage stays in a small radius. That is the biggest value of step 2, and a mesh does not replace it.</p>
-
-<h3>11. cuongthai.com: one VPS is still enough — and when it becomes worth it</h3>
-<p>cuongthai.com runs Cloudflare → nginx → Docker Compose on one 6 GB VPS, with Next.js, Express, PostgreSQL and Redis. Look at the table in section 3: internal calls travel over one machine's Docker network; "internal encryption" is nearly meaningless when everything sits on one machine; retries and timeouts live in the Express/Next.js code; nginx does the routing. The roughly 9 Pods × 60 MB for proxies estimated in section 2 already take about a tenth of the RAM, while the site's real incidents (exit 137 from running out of RAM, a full disk, the wrong image swapped in and a 502) are build and resource problems that a mesh cannot fix. The straight conclusion: for cuongthai.com a mesh is a cost that buys nothing. The worthwhile work is the guards you already have: a smoke test after deploy, scheduled disk cleanup, and measurement.</p>
-<p>A mesh starts to pay off when many teams build dozens of services in several languages, there are audit requirements for encryption and identity, and someone is responsible for operating it.</p>
 
 <h3>How it works at a company</h3>
 <ul>
@@ -5103,9 +5068,8 @@ kubectl delete namespace labflow</code></pre>
   redis     1 Pod
 Tổng Pod: 9
 Thêm nếu mỗi Pod có sidecar: 1.80 vCPU, 540 MB RAM
-Lưu ý: 0,20 vCPU chỉ đúng ở tải 1000 req/s; Pod ít việc dùng ít hơn. RAM phụ thuộc cấu hình mesh phải nhớ.
-So với VPS 6 GB RAM của cuongthai.com: 8.8% RAM chỉ cho proxy (tính theo 6144 MB).</div>
-<p>Ở LabFlow mini, 540 MB RAM thêm nghe nhỏ. Nhưng thử nhân với 40 service, mỗi service 5 Pod — tự tính lại trong tệp <code>02-chi-phi-sidecar.mjs</code>. Và VPS của cuongthai.com chỉ có 6 GB: cỡ một phần mười RAM chỉ để chạy proxy. Kiểu ambient (không sidecar, proxy dùng chung theo node) giảm phần này, đổi lại có thêm thành phần khác; trang hiệu năng Istio cũng đo riêng cho chúng — đọc trang đó với phiên bản bạn dùng.</p>
+Lưu ý: 0,20 vCPU chỉ đúng ở tải 1000 req/s; Pod ít việc dùng ít hơn. RAM phụ thuộc cấu hình mesh phải nhớ.</div>
+<p>Ở LabFlow mini, 540 MB RAM thêm nghe nhỏ. Nhưng thử nhân với 40 service, mỗi service 5 Pod — tự tính lại trong tệp <code>02-chi-phi-sidecar.mjs</code>. Kiểu ambient (không sidecar, proxy dùng chung theo node) giảm phần này, đổi lại có thêm thành phần khác; trang hiệu năng Istio cũng đo riêng cho chúng — đọc trang đó với phiên bản bạn dùng.</p>
 <p><strong>Giá độ trễ.</strong> Mỗi proxy trên đường đi là một chặng: nhận kết nối, đọc yêu cầu, chọn đích, mở/tái dùng kết nối, chuyển tiếp. Kiểu sidecar có HAI proxy trên một cuộc gọi (phía gọi và phía nhận). Máy soạn không có Envoy, nên dưới đây là một proxy đồ chơi viết bằng Node: số tuyệt đối KHÔNG đại diện cho mesh thật, chỉ chứng minh “thêm chặng thì thêm việc”. Một lần chạy, 2000 yêu cầu tuần tự mỗi dòng:</p>
 <div class="out">Đo trên máy soạn (macOS arm64, Node 26.8.1), một lần chạy, 2000 yêu cầu tuần tự mỗi dòng — máy bạn sẽ khác
 trực tiếp (0 hop)  p50 0.046 ms   p99 0.108 ms
@@ -5312,7 +5276,7 @@ portable-root.yaml / nginx-root: KHÔNG di động — 6 điểm
 <tr><td>RKE2</td><td>Bản Kubernetes của Rancher hướng bảo mật và tuân thủ (đáp ứng CIS, có chế độ FIPS 140-2)</td><td>Trung tâm dữ liệu cần chuẩn bảo mật chặt</td></tr>
 <tr><td>EKS, GKE, AKS</td><td>Cụm managed của nhà cung cấp cloud (<a href="/courses/kubernetes/learn?lessonSlug=k8s-10-1-managed">bài 10.1</a>)</td><td>Không muốn tự vận hành control plane</td></tr>
 </tbody></table>
-<p>Hệ quả cho người đi làm: Rancher thường gặp ở vai trò “cửa vào” — bạn đăng nhập vào đó, chọn cụm, tải kubeconfig về, rồi dùng <code>kubectl</code> như bình thường. K3s đáng chú ý với cuongthai.com: nếu một ngày bạn muốn thử Kubernetes trên MỘT VPS nhỏ thì K3s sinh ra cho cỡ đó (nhưng xem mục 11 trước khi làm).</p>
+<p>Hệ quả cho người đi làm: Rancher thường gặp ở vai trò “cửa vào” — bạn đăng nhập vào đó, chọn cụm, tải kubeconfig về, rồi dùng <code>kubectl</code> như bình thường. K3s đáng chú ý: nếu một ngày bạn muốn thử Kubernetes trên MỘT VPS nhỏ thì K3s sinh ra cho cỡ đó (nhưng xem mục 11 trước khi làm).</p>
 <p>Điều đúng cho cả OpenShift, Rancher và managed: các bản này tự nhận là Kubernetes chuẩn, nên API gốc (Pod, Deployment, Service…) hoạt động như bạn đã học. Cái khác là lớp quanh nó. Lỗi hay gặp của người mới là tưởng mọi đối tượng riêng của nền tảng cũng có ở cụm khác — Route, SCC, ImageStream chỉ có ở OpenShift. Khi viết manifest cần chạy nhiều nơi, dùng API gốc (Ingress/Gateway API, Pod Security), tránh đối tượng riêng của nền tảng trừ khi bắt buộc.</p>
 
 <h3>8. “Nếu… thì sao”</h3>
@@ -5353,10 +5317,6 @@ kubectl delete namespace labflow</code></pre>
 <li><strong>CVE-2018-1002105</strong> (issue Kubernetes #71411, 12/2018): lỗi xử lý nâng cấp kết nối ở API server cho phép leo thang quyền, mức nghiêm trọng (được xếp mức cao nhất, Critical). Bài học: mTLS của mesh bảo vệ cuộc gọi giữa các Pod ứng dụng, KHÔNG che được lỗ hổng ở chính control plane. Phòng: cập nhật bản vá Kubernetes đúng hạn (vòng đời khoảng một năm mỗi bản).</li>
 </ul>
 <p>Góc kẻ xấu: giả sử kẻ tấn công chiếm được Pod <code>web</code>. Không có NetworkPolicy, nó dò thẳng PostgreSQL và Redis. Có default-deny, nó chỉ chạm được những cổng bạn mở, nên thiệt hại giới hạn trong bán kính nhỏ. Đó là giá trị lớn nhất của bậc 2 mà mesh không thay thế.</p>
-
-<h3>11. cuongthai.com: một VPS vẫn đủ — và khi nào mới đáng</h3>
-<p>cuongthai.com chạy Cloudflare → nginx → Docker Compose trên một VPS 6 GB, với Next.js, Express, PostgreSQL, Redis. Nhìn qua bảng ở mục 3: các cuộc gọi nội bộ chạy trên mạng Docker của một máy; “mã hoá nội bộ” gần như vô nghĩa khi mọi thứ trên một máy; thử lại và timeout nằm trong mã Express/Next.js; nginx lo việc định tuyến. Cỡ 9 Pod × 60 MB cho proxy ước ở mục 2 đã chiếm cỡ một phần mười RAM, trong khi sự cố thật của site (exit 137 vì hết RAM, đĩa đầy, tráo nhầm ảnh chết 502) là vấn đề của build và tài nguyên, mesh không chữa được. Kết luận thẳng: với cuongthai.com, mesh là chi phí không mua được gì. Việc đáng làm là các chốt bạn đã có: smoke-test sau deploy, dọn đĩa theo lịch, và đo.</p>
-<p>Mesh bắt đầu đáng khi: nhiều đội cùng phát triển hàng chục service bằng nhiều ngôn ngữ, có yêu cầu kiểm toán về mã hoá và danh tính, và có người chịu trách nhiệm vận hành nó.</p>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
@@ -6058,7 +6018,7 @@ spec:
 <p>The mesh dossier:</p>
 <pre><code class="language-yaml"># Dossier "do we need a mesh" for LabFlow. The giaDinh part holds ASSUMED numbers for practice — measure again on your own cluster.
 vps:
-  ramMB: 6144                 # cuongthai.com: one VPS with 6 GB RAM (lesson 12.4 uses the same figure for comparison)
+  ramMB: 6144                 # Lab model
 giaDinh:
   cpuMoiSidecar: 0.20         # vCPU per sidecar — from the Istio performance page at 1000 req/s, as cited in lesson 12.4
   ramMBMoiSidecar: 60         # MB of RAM per sidecar — same source
@@ -6556,7 +6516,7 @@ Thử lại thêm 2 lần ở mỗi chặng — số lần gọi TỐI ĐA tới
    2 chặng: (1+2)^2 = 9
    3 chặng: (1+2)^3 = 27
 HỒ SƠ ĐỦ HÌNH THỨC: chọn "khong-mesh", 3 lý do có số, 2 điều kiện xem lại</div>
-<p>Read three numbers. Ten Pods, one sidecar each: 2.00 vCPU and 600 MB of RAM added <em>for proxies alone</em>, close to ten percent of a 6 GB VPS. Then the multiplication: retrying 2 extra times per hop means up to 3 attempts per hop; in the <strong>example chain of 3 assumed hops</strong> (<code>soChangLongNhau: 3</code>), the multiplication piles up to <code>3 × 3 × 3 = 27</code> calls on the last service for <em>one</em> user request. Note that 27 is <em>not</em> a number measured on LabFlow. The real LabFlow has only the chain web → api → Postgres, that is 2 hops, and the last hop is a database, not an HTTP service that a mesh would retry; with 2 hops the figure is only <code>(1+2)^2 = 9</code>. The 3-hop figure is an assumption so you can see how fast the multiplication grows as the chain lengthens (you may set <code>soChangLongNhau: 2</code> to match LabFlow). That is a maximum, not an average, and it is exactly why lesson <a href="/courses/kubernetes/learn?lessonSlug=k8s-12-3-service-mesh">12.3</a> warns about retries at several layers. Change <code>thuLaiThemMoiChang</code> from 2 to 1 and rerun (on a copy):</p>
+<p>Read three numbers. Ten Pods, one sidecar each: 2.00 vCPU and 600 MB of RAM added <em>for proxies alone</em>. Then the multiplication: retrying 2 extra times per hop means up to 3 attempts per hop; in the <strong>example chain of 3 assumed hops</strong> (<code>soChangLongNhau: 3</code>), the multiplication piles up to <code>3 × 3 × 3 = 27</code> calls on the last service for <em>one</em> user request. Note that 27 is <em>not</em> a number measured on LabFlow. The real LabFlow has only the chain web → api → Postgres, that is 2 hops, and the last hop is a database, not an HTTP service that a mesh would retry; with 2 hops the figure is only <code>(1+2)^2 = 9</code>. The 3-hop figure is an assumption so you can see how fast the multiplication grows as the chain lengthens (you may set <code>soChangLongNhau: 2</code> to match LabFlow). That is a maximum, not an average, and it is exactly why lesson <a href="/courses/kubernetes/learn?lessonSlug=k8s-12-3-service-mesh">12.3</a> warns about retries at several layers. Change <code>thuLaiThemMoiChang</code> from 2 to 1 and rerun (on a copy):</p>
 <div class="out">PHÉP TÍNH ƯỚC LƯỢNG (không phải đo) — mọi số nằm trong ho-so-mesh.yaml
 Pod trong namespace labflow: web 2, api 3, worker 2, phonglab-operator 1, postgres 1, redis 1 → tổng 10
 Nếu mỗi Pod thêm một sidecar: +2.00 vCPU, +600 MB RAM
@@ -6621,7 +6581,7 @@ kubectl -n labflow get phonglabs,configmaps</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no cluster) — on your kind cluster you should see:</strong> terminal B prints lines for setting the finalizer, writing the ledger, creating the ConfigMap and updating the status for p201 and p301; the first listing shows ConfigMaps <code>phong-p201</code> and <code>phong-p301</code>, and the DangDat column of the forms stays empty (the controller of lesson 12.2 does not count booked seats; it only writes <code>phase</code> and <code>observedGeneration</code>). After the delete, terminal B prints the line releasing the finalizer; the second listing no longer shows p201 or <code>phong-p201</code>, and <code>so-ngoai.json</code> no longer has the key p201. Note: this step uses the admin rights of your kubeconfig through the proxy, so it does not prove the Role is sufficient — step two does that. <strong>Done when:</strong> p201 disappears together with its ConfigMap, not stuck in Terminating.</p></div>
 <div class="callout danger"><p><strong>Where an attacker looks, and how you block it.</strong></p><ul><li><strong>The controller’s Role.</strong> If the controller is exploited (a bug in the code, a vulnerable library), the attacker holds exactly the ServiceAccount’s permissions. The starter allows reading <code>secrets</code>: the attacker reads every secret in the namespace (base64 is only a way of writing the text again, not encryption). Block it: least privilege as in the solution, verified with <code>auth can-i</code>.</li><li><strong>A CRD is a new API surface.</strong> Whoever may create a PhongLab can create forms; a schema blocks bad data but does not replace RBAC. Block it: grant permissions per kind and per namespace (lesson 12.1 section 8).</li><li><strong>The main door is the API server.</strong> CVE-2018-1002105 (issue <code>kubernetes/kubernetes#71411</code>, 12/2018) was a flaw in the API server’s connection-upgrade handling that allowed privilege escalation, high severity. Every CRD and operator goes through this door. Block it: stay on a supported Kubernetes version and upgrade on a schedule (lesson 10.1).</li></ul></div>
 
-<h3>11. The grader, the rubric and a real incident</h3>
+<h3>11. The grader, the rubric</h3>
 <p>Program 06 calls all five checkers above and prints a table. This is the starter: exactly 1/8, because only the “creates everything” part of the operator passes.</p>
 <pre><code class="language-javascript">// 06 — the GRADER for the first 8 rubric points (rules set by the LAB, not by Kubernetes). The last two points are peer-graded.
 import { thuMuc } from './lib.mjs';
@@ -6658,12 +6618,8 @@ console.log(&#96;MÁY CHẤM: &#36;{bang.filter((b) =&gt; b[2]).length}/8&#96;);
 hồ sơ mesh (chỉ kiểm hình thức, không tính điểm máy): chưa đủ hình thức
 MÁY CHẤM: 1/8</div>
 <table><thead><tr><th>Criterion</th><th>Points</th><th>Graded by</th></tr></thead><tbody><tr><td>C1–C2 (M1, M2): CRD</td><td>2</td><td>Machine</td></tr><tr><td>C3–C6 (M3–M6): operator, 1 point per scenario group</td><td>4</td><td>Machine</td></tr><tr><td>C7 (M7): RBAC</td><td>1</td><td>Machine</td></tr><tr><td>C8 (M8): NetworkPolicy</td><td>1</td><td>Machine</td></tr><tr><td>C9: mesh dossier — a choice with reasons and numbers, assumptions stated, measurable revisit conditions</td><td>1</td><td>Peer grading</td></tr><tr><td>C10: oral defence of the 3 questions in section 12</td><td>1</td><td>Peer grading</td></tr></tbody></table>
-<p>Compare with the real incidents of cuongthai.com itself (exactly as recorded), to see which cluster mechanism <strong>would stop</strong> each one and which would <strong>not</strong>:</p>
-<table><thead><tr><th>Real cuongthai.com incident</th><th>On Kubernetes</th></tr></thead><tbody>
-<tr><td>18/08/2026: image built with the wrong Dockerfile, build green, swap green, backend restarting endlessly, API 502 for about seven minutes</td><td>Mostly stopped: if the new Pod does not pass its readiness probe, a rolling update does not shut down all the old Pods (<a href="/courses/kubernetes/learn?lessonSlug=k8s-6-1-probe">lesson 6.1</a>, <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout">lesson 2.2</a>). A CRD or operator has nothing to do with this.</td></tr>
-<tr><td>03/07 and 06/07/2026: two deploy processes raced; feed returned 500 because the database schema came after the new image</td><td>NOT stopped automatically. Two pipelines running <code>kubectl apply</code> can still overwrite each other (the API has <code>resourceVersion</code> for clients that use it). The order of migrations is yours to design (a Job that runs first, <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-4-jobs">lesson 2.4</a>) and GitOps reduces the number of writers (<a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">lesson 7.2</a>).</td></tr>
-<tr><td>02/07/2026: an unfinished build ran in production, route 404</td><td>Not stopped by itself: the cluster runs exactly the image you declare. You need a post-deploy smoke test (as cuongthai.com added) or a check in the pipeline.</td></tr>
-</tbody></table>
+<p>See also <a href="/courses/kubernetes/learn?lessonSlug=k8s-6-1-probe">lesson 6.1</a>, <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout">lesson 2.2</a>.</p>
+<p>See also <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-4-jobs">lesson 2.4</a>, <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">lesson 7.2</a>.</p>
 <p>One real incident with a public source, to remember that the network layer sits <em>beneath</em> every policy you write: <strong>Datadog, 08/03/2023</strong> (Datadog’s official engineering blog). A systemd security update was applied automatically to many virtual machines; when systemd-networkd restarted (Ubuntu 22.04, systemd v249) it deleted the routes managed by the Cilium CNI, which cut connectivity between nodes in several regions. Lesson for this lab: NetworkPolicy and a mesh run on top of the cluster network, so they do not protect you from a failure in the layer below; test real connectivity after every operating-system update of a node.</p>
 
 <h3>12. The interviewer will ask — used to grade C10</h3>
@@ -6675,12 +6631,9 @@ MÁY CHẤM: 1/8</div>
 <h3>13. How it is done at a company</h3>
 <ul><li><strong>CRDs and manifests live in Git and go through review like code.</strong> A PR that changes a schema ships with a set of sample forms (like <code>mau/</code>) run in CI (a system that automatically runs checks on every change), so you know whether the new rule wrongly blocks a valid form before merging.</li><li><strong>CRDs are installed first and upgraded separately from the application.</strong> With Helm, the <code>crds/</code> folder is not upgraded or deleted with the chart (lesson 12.1 section 8), so teams usually manage CRDs in a separate step. Deleting a CRD deletes every form of that kind.</li><li><strong>An operator runs under its own ServiceAccount with a minimal Role</strong>, usually in several copies with one elected leader, with logs and metrics about reconcile errors; there are runbooks for “form stuck in Terminating” and “controller keeps reporting errors”.</li><li><strong>NetworkPolicy defaults to deny in every namespace</strong>, flows are opened by PR; verified with a “stranger” Pod after a CNI change or a node upgrade. Permissions by role: developers have read-only access to production.</li><li><strong>The mesh decision is written as a decision page</strong> (reasons, assumptions, conditions to revisit) so the next person does not have to ask again.</li><li><strong>Cluster upgrades follow a schedule</strong> because each minor version is supported for about a year; CRDs and operators are tried on staging first.</li></ul>
 
-<h3>14. cuongthai.com: one VPS is still enough — and when it becomes worth it</h3>
-<p>cuongthai.com (Cloudflare → nginx → Docker Compose on one 6 GB VPS) has no CRD, no operator and no mesh, and does <strong>not need</strong> them. What these mechanisms do, cuongthai.com does with scripts and schedules:</p>
-<ul><li><strong>A hand-made reconcile loop.</strong> The CT Work sweeper runs every 60 seconds: a lease (a time-limited claim on a job) that has expired is flagged Blocked and the owner is notified. That is exactly a loop comparing “what must be” with “what is” and fixing the difference, written in ordinary code. It needs no operator because it is one sweeping program of one application, not an API shared by many teams.</li><li><strong>“Internal walls”:</strong> on Compose, what plays the role of NetworkPolicy is a separate Docker network per group of containers and not publishing the database port outwards (see the <a href="/courses/docker">docker</a> course). That is an equivalent, not a claim about how cuongthai.com is configured.</li><li><strong>Encryption between services:</strong> traffic between containers stays on one machine and does not cross several nodes as in a cluster; the need for a mesh is therefore much smaller.</li></ul>
-<p>When it becomes worth it: a CRD pays off when <em>several teams</em> share one cluster and need a kind of form with its own schema, permissions and <code>kubectl get</code>. An operator pays off when there is long-lived work that must keep itself in line and you will repeat it for many forms. A mesh pays off when encryption and authorization between services are required beyond what a library and NetworkPolicy give, and the team has enough people to run one more system. One VPS with Compose is still enough for most course projects (<a href="/courses/kubernetes/learn?lessonSlug=k8s-10-2-chi-phi">lesson 10.2</a> counts it with numbers).</p>
-<p>Wider mechanisms such as SLOs, canary and disaster recovery belong to the course <a href="/courses/van-hanh-he-thong-lon">van-hanh-he-thong-lon</a>; deep cluster security (admission, supply chain) belongs to <a href="/courses/cloud-container-security">cloud-container-security</a>. Neither is finished yet; they are only places for you to read on.</p>
-
+<h3>14. A reconciliation exercise</h3>
+<p>Suppose LabFlow reserves equipment for a booking. The worker crashes after reserving it but before updating status. What evidence would let the next run recognise the reservation and avoid booking twice?</p>
+<p>See also <a href="/courses/docker">docker</a>, <a href="/courses/kubernetes/learn?lessonSlug=k8s-10-2-chi-phi">lesson 10.2</a>, <a href="/courses/van-hanh-he-thong-lon">van-hanh-he-thong-lon</a>, <a href="/courses/cloud-container-security">cloud-container-security</a>.</p>
 <h3>15. “What if…?”</h3>
 <ul><li><strong>What if the controller is dead for 10 minutes?</strong> The forms and ConfigMaps stay as they are in the cluster; forms changed or created meanwhile are handled when it runs again, if it was written by level (S5 in the fake cluster). While it is dead nobody reconciles for you.</li><li><strong>What if two copies of the controller run?</strong> The fake cluster does not simulate it. Two copies writing will fight; in practice a leader-election mechanism is used (lesson 12.2 section 5).</li><li><strong>What if you create a NetworkPolicy but the CNI does not enforce it?</strong> The object is created normally but does nothing. That is why you must test with a “stranger” Pod.</li><li><strong>What if you switch on strict mTLS and a Pod without a sidecar calls in?</strong> In the simulation of lesson 12.3, a non-mTLS connection is rejected. Switch it on per namespace, not for the whole cluster at once.</li><li><strong>What if you delete the CRD?</strong> Every PhongLab of that kind is deleted with it. Back up the forms first.</li></ul>
 
@@ -7737,7 +7690,7 @@ spec:
 <p>Hồ sơ mesh:</p>
 <pre><code class="language-yaml"># Hồ sơ "có cần mesh không" cho LabFlow. Phần giaDinh là số GIẢ ĐỊNH để tập tính — hãy đo lại trên cụm của bạn.
 vps:
-  ramMB: 6144                 # cuongthai.com: một VPS 6 GB RAM (bài 12.4 dùng cùng con số để so)
+  ramMB: 6144                 # Giả định cho lab
 giaDinh:
   cpuMoiSidecar: 0.20         # vCPU mỗi sidecar — số lấy từ trang hiệu năng của Istio ở tải 1000 req/s, đã nêu ở bài 12.4
   ramMBMoiSidecar: 60         # MB RAM mỗi sidecar — cùng nguồn
@@ -8235,7 +8188,7 @@ Thử lại thêm 2 lần ở mỗi chặng — số lần gọi TỐI ĐA tới
    2 chặng: (1+2)^2 = 9
    3 chặng: (1+2)^3 = 27
 HỒ SƠ ĐỦ HÌNH THỨC: chọn "khong-mesh", 3 lý do có số, 2 điều kiện xem lại</div>
-<p>Đọc ba con số. Mười Pod, mỗi Pod một sidecar: thêm 2,00 vCPU và 600 MB RAM <em>chỉ cho proxy</em>, gần mười phần trăm của một VPS 6 GB. Rồi phép nhân: mỗi chặng thử lại thêm 2 lần nghĩa là mỗi chặng có tối đa 3 lần thử; trong <strong>ví dụ chuỗi 3 chặng giả định</strong> (<code>soChangLongNhau: 3</code>), phép nhân dồn tối đa <code>3 × 3 × 3 = 27</code> lần gọi xuống dịch vụ cuối cho <em>một</em> yêu cầu của người dùng. Lưu ý: 27 <em>không phải</em> số đo trên LabFlow. LabFlow thật chỉ có chuỗi web → api → Postgres, tức 2 chặng, và chặng cuối là cơ sở dữ liệu chứ không phải dịch vụ HTTP được mesh thử lại; với 2 chặng con số chỉ là <code>(1+2)^2 = 9</code>. Con số 3 chặng là giả định để bạn thấy phép nhân tăng nhanh thế nào khi chuỗi dài ra (bạn có thể đặt lại <code>soChangLongNhau: 2</code> để khớp LabFlow). Đây là cực đại, không phải trung bình, và nó chính là lý do bài <a href="/courses/kubernetes/learn?lessonSlug=k8s-12-3-service-mesh">12.3</a> cảnh báo thử lại ở nhiều tầng. Đổi <code>thuLaiThemMoiChang</code> từ 2 xuống 1 rồi chạy lại (trên bản sao):</p>
+<p>Đọc ba con số. Mười Pod, mỗi Pod một sidecar: thêm 2,00 vCPU và 600 MB RAM <em>chỉ cho proxy</em>. Rồi phép nhân: mỗi chặng thử lại thêm 2 lần nghĩa là mỗi chặng có tối đa 3 lần thử; trong <strong>ví dụ chuỗi 3 chặng giả định</strong> (<code>soChangLongNhau: 3</code>), phép nhân dồn tối đa <code>3 × 3 × 3 = 27</code> lần gọi xuống dịch vụ cuối cho <em>một</em> yêu cầu của người dùng. Lưu ý: 27 <em>không phải</em> số đo trên LabFlow. LabFlow thật chỉ có chuỗi web → api → Postgres, tức 2 chặng, và chặng cuối là cơ sở dữ liệu chứ không phải dịch vụ HTTP được mesh thử lại; với 2 chặng con số chỉ là <code>(1+2)^2 = 9</code>. Con số 3 chặng là giả định để bạn thấy phép nhân tăng nhanh thế nào khi chuỗi dài ra (bạn có thể đặt lại <code>soChangLongNhau: 2</code> để khớp LabFlow). Đây là cực đại, không phải trung bình, và nó chính là lý do bài <a href="/courses/kubernetes/learn?lessonSlug=k8s-12-3-service-mesh">12.3</a> cảnh báo thử lại ở nhiều tầng. Đổi <code>thuLaiThemMoiChang</code> từ 2 xuống 1 rồi chạy lại (trên bản sao):</p>
 <div class="out">PHÉP TÍNH ƯỚC LƯỢNG (không phải đo) — mọi số nằm trong ho-so-mesh.yaml
 Pod trong namespace labflow: web 2, api 3, worker 2, phonglab-operator 1, postgres 1, redis 1 → tổng 10
 Nếu mỗi Pod thêm một sidecar: +2.00 vCPU, +600 MB RAM
@@ -8300,7 +8253,7 @@ kubectl -n labflow get phonglabs,configmaps</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có cụm) — trên cụm kind của bạn, cần thấy:</strong> terminal B in các dòng đặt finalizer, ghi sổ ngoài, tạo ConfigMap và cập nhật status cho p201 và p301; lần liệt kê đầu có ConfigMap <code>phong-p201</code> và <code>phong-p301</code> và cột DangDat của phiếu vẫn trống (controller của bài 12.2 chưa đếm số chỗ đang đặt, nó chỉ ghi <code>phase</code> và <code>observedGeneration</code>). Sau lệnh xoá, terminal B in dòng nhả finalizer; lần liệt kê thứ hai không còn p201 lẫn <code>phong-p201</code>, và <code>so-ngoai.json</code> không còn khoá p201. Lưu ý: bước này dùng quyền admin của kubeconfig qua proxy, nên nó chưa chứng minh Role đủ — bước hai làm việc đó. <strong>Đạt khi:</strong> p201 biến mất cùng ConfigMap của nó, không kẹt Terminating.</p></div>
 <div class="callout danger"><p><strong>Kẻ xấu nhìn vào đâu, và bạn chặn thế nào.</strong></p><ul><li><strong>Role của controller.</strong> Nếu controller bị khai thác (lỗi trong mã, thư viện có lỗ hổng), kẻ xấu có đúng quyền của ServiceAccount đó. Bản khởi đầu cho đọc <code>secrets</code>: kẻ xấu đọc được mọi bí mật trong namespace (base64 chỉ là cách viết lại, không phải mã hoá). Chặn: quyền tối thiểu như lời giải, và kiểm bằng <code>auth can-i</code>.</li><li><strong>CRD là bề mặt API mới.</strong> Ai có quyền tạo PhongLab thì tạo được phiếu; schema chặn dữ liệu xấu nhưng không thay RBAC. Chặn: chỉ cấp quyền theo đúng loại và namespace (bài 12.1 mục 8).</li><li><strong>Cửa chính là API server.</strong> CVE-2018-1002105 (issue <code>kubernetes/kubernetes#71411</code>, 12/2018) là lỗi xử lý nâng cấp kết nối ở API server cho phép leo thang quyền, mức nghiêm trọng cao. Mọi CRD và operator đều đi qua cửa này. Chặn: giữ bản Kubernetes còn được hỗ trợ và nâng cấp theo lịch (bài 10.1).</li></ul></div>
 
-<h3>11. Máy chấm, rubric và sự cố thật</h3>
+<h3>11. Máy chấm, rubric</h3>
 <p>Chương trình 06 gọi cả năm bộ ở trên và in một bảng. Đây là bản khởi đầu: đúng 1/8, vì chỉ có phần “tạo đủ” của operator đạt.</p>
 <pre><code class="language-javascript">// 06 — MÁY CHẤM 8 điểm đầu của rubric (luật do ĐỀ LAB đặt ra, không phải luật của Kubernetes). Hai điểm còn lại do bạn học chấm chéo.
 import { thuMuc } from './lib.mjs';
@@ -8337,12 +8290,8 @@ console.log(&#96;MÁY CHẤM: &#36;{bang.filter((b) =&gt; b[2]).length}/8&#96;);
 hồ sơ mesh (chỉ kiểm hình thức, không tính điểm máy): chưa đủ hình thức
 MÁY CHẤM: 1/8</div>
 <table><thead><tr><th>Tiêu chí</th><th>Điểm</th><th>Ai chấm</th></tr></thead><tbody><tr><td>C1–C2 (M1, M2): CRD</td><td>2</td><td>Máy</td></tr><tr><td>C3–C6 (M3–M6): operator, mỗi kịch bản 1 điểm</td><td>4</td><td>Máy</td></tr><tr><td>C7 (M7): RBAC</td><td>1</td><td>Máy</td></tr><tr><td>C8 (M8): NetworkPolicy</td><td>1</td><td>Máy</td></tr><tr><td>C9: hồ sơ mesh — chọn có lý do và số, nói rõ giả định, điều kiện xem lại đo được</td><td>1</td><td>Bạn học chấm chéo</td></tr><tr><td>C10: bảo vệ miệng 3 câu ở mục 12</td><td>1</td><td>Bạn học chấm chéo</td></tr></tbody></table>
-<p>Đối chiếu với sự cố thật của chính cuongthai.com (đúng như đã ghi nhận), để thấy cơ chế nào của cụm <strong>chặn được</strong> và cơ chế nào <strong>không</strong>:</p>
-<table><thead><tr><th>Sự cố thật của cuongthai.com</th><th>Trên Kubernetes</th></tr></thead><tbody>
-<tr><td>18/08/2026: ảnh dựng nhầm Dockerfile, build xanh, tráo xanh, backend khởi động lại vô tận, API 502 khoảng bảy phút</td><td>Chặn được phần lớn: Pod mới không qua readiness probe thì cập nhật dần không tắt hết Pod cũ (<a href="/courses/kubernetes/learn?lessonSlug=k8s-6-1-probe">bài 6.1</a>, <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout">bài 2.2</a>). CRD hay operator không liên quan chuyện này.</td></tr>
-<tr><td>03/07 và 06/07/2026: hai quy trình deploy đua nhau; feed lỗi 500 vì schema CSDL đi sau ảnh mới</td><td>KHÔNG chặn tự động. Hai pipeline cùng <code>kubectl apply</code> vẫn có thể ghi đè nhau (API có <code>resourceVersion</code> cho bên biết dùng). Thứ tự migration phải do bạn thiết kế (Job chạy trước, <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-4-jobs">bài 2.4</a>) và GitOps giảm số bên cùng ghi (<a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">bài 7.2</a>).</td></tr>
-<tr><td>02/07/2026: chạy nhầm bản build dựng dở, route 404</td><td>Không tự chặn: cụm chạy đúng ảnh bạn khai. Cần smoke-test sau deploy (như cuongthai.com đã thêm) hoặc kiểm trong pipeline.</td></tr>
-</tbody></table>
+<p>Đọc thêm <a href="/courses/kubernetes/learn?lessonSlug=k8s-6-1-probe">bài 6.1</a>, <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-2-rollout">bài 2.2</a>.</p>
+<p>Đọc thêm <a href="/courses/kubernetes/learn?lessonSlug=k8s-2-4-jobs">bài 2.4</a>, <a href="/courses/kubernetes/learn?lessonSlug=k8s-7-2-gitops">bài 7.2</a>.</p>
 <p>Một sự cố thật có nguồn công khai, để nhớ rằng lớp mạng nằm <em>dưới</em> mọi policy bạn viết: <strong>Datadog, 08/03/2023</strong> (blog kỹ thuật chính thức của Datadog). Một bản cập nhật bảo mật systemd tự áp lên nhiều máy ảo; khi systemd-networkd khởi động lại (Ubuntu 22.04, systemd v249) nó xoá các route do CNI Cilium quản lý, làm mất kết nối giữa các node ở nhiều vùng. Bài học cho lab: NetworkPolicy và mesh chạy trên lớp mạng của cụm, nên chúng không bảo vệ bạn khỏi sự cố ở lớp dưới; phải kiểm kết nối thật sau mỗi lần cập nhật hệ điều hành của node.</p>
 
 <h3>12. Phỏng vấn viên sẽ hỏi — dùng để chấm C10</h3>
@@ -8354,12 +8303,9 @@ MÁY CHẤM: 1/8</div>
 <h3>13. Ở công ty làm thế nào</h3>
 <ul><li><strong>CRD và manifest nằm trong Git, qua review như mã.</strong> Một PR đổi schema đi kèm bộ phiếu mẫu (như <code>mau/</code>) chạy trong CI (hệ thống tự chạy kiểm tra mỗi khi có thay đổi), để biết luật mới chặn nhầm phiếu hợp lệ ngay trước khi gộp.</li><li><strong>CRD cài trước và nâng cấp riêng khỏi ứng dụng.</strong> Với Helm, thư mục <code>crds/</code> không được nâng cấp hay xoá cùng chart (bài 12.1 mục 8), nên đội thường quản lý CRD ở một bước riêng. Xoá CRD là xoá luôn mọi phiếu của nó.</li><li><strong>Operator chạy bằng ServiceAccount riêng với Role tối thiểu</strong>, thường nhiều bản và có chọn bản dẫn đầu, có log và chỉ số về lỗi đối soát; có runbook cho “phiếu kẹt Terminating” và “controller liên tục báo lỗi”.</li><li><strong>NetworkPolicy từ chối mặc định cho mọi namespace</strong>, mở luồng bằng PR; kiểm bằng một Pod “kẻ lạ” sau khi đổi CNI hay nâng cấp node. Quyền theo vai: dev chỉ đọc production.</li><li><strong>Quyết định mesh được ghi thành một trang quyết định</strong> (lý do, giả định, điều kiện xem lại) để người sau khỏi hỏi lại.</li><li><strong>Nâng cấp cụm theo lịch</strong> vì mỗi bản minor chỉ được hỗ trợ khoảng một năm; thử CRD và operator trên staging trước.</li></ul>
 
-<h3>14. cuongthai.com: một VPS vẫn đủ — và khi nào mới đáng</h3>
-<p>cuongthai.com (Cloudflare → nginx → Docker Compose trên một VPS 6 GB) không có CRD, operator hay mesh, và <strong>không cần</strong>. Việc mà các cơ chế này làm, cuongthai.com làm bằng script và lịch:</p>
-<ul><li><strong>Vòng đối soát tay.</strong> Bộ quét của CT Work chạy mỗi 60 giây: lease (thuê việc có hạn) hết hạn thì gắn cờ Blocked và báo người phụ trách. Đó đúng là một vòng so “điều phải có” với “điều đang có” rồi sửa chỗ lệch, viết bằng mã thường. Nó không cần operator vì đó là một chương trình quét của một ứng dụng, không phải một API dùng chung cho nhiều đội.</li><li><strong>“Tường nội bộ”:</strong> trên Compose, thứ đóng vai NetworkPolicy là mạng Docker riêng cho từng nhóm container và việc không publish cổng cơ sở dữ liệu ra ngoài (xem khoá <a href="/courses/docker">docker</a>). Đây là cách tương đương, không phải điều bài khẳng định cuongthai.com đang cấu hình.</li><li><strong>Mã hoá giữa dịch vụ:</strong> luồng giữa các container đi trong cùng một máy, không đi qua nhiều node như trong cụm; nhu cầu mesh vì thế nhỏ hơn nhiều.</li></ul>
-<p>Khi nào mới đáng: CRD đáng khi <em>nhiều đội</em> dùng chung một cụm và cần một loại phiếu có schema, quyền và <code>kubectl get</code> riêng. Operator đáng khi có việc dài hạn phải tự khớp mà bạn sẽ chạy đi chạy lại cho nhiều phiếu. Mesh đáng khi có yêu cầu mã hoá và phân quyền giữa dịch vụ đến mức thư viện và NetworkPolicy không đáp ứng, và đội đủ người vận hành thêm một hệ thống. Một VPS và Compose vẫn đủ cho đa số đồ án (<a href="/courses/kubernetes/learn?lessonSlug=k8s-10-2-chi-phi">bài 10.2</a> tính bằng số).</p>
-<p>Cơ chế rộng hơn như SLO, canary, khôi phục thảm hoạ nằm ở khoá <a href="/courses/van-hanh-he-thong-lon">van-hanh-he-thong-lon</a>; bảo mật cụm chuyên sâu (admission, chuỗi cung ứng) nằm ở khoá <a href="/courses/cloud-container-security">cloud-container-security</a>. Cả hai chưa soạn xong, đây chỉ là chỗ để bạn đọc tiếp.</p>
-
+<p>Đọc thêm <a href="/courses/docker">docker</a>, <a href="/courses/kubernetes/learn?lessonSlug=k8s-10-2-chi-phi">bài 10.2</a>, <a href="/courses/van-hanh-he-thong-lon">van-hanh-he-thong-lon</a>, <a href="/courses/cloud-container-security">cloud-container-security</a>.</p>
+<h3>14. Kiểm tra thay đổi ở điểm nối</h3>
+<p>Chọn một phiếu mẫu hợp lệ. Khi đổi schema, hãy kiểm tra cả việc API nhận phiếu lẫn việc controller xử lý phiếu đó.</p>
 <h3>15. “Nếu… thì sao”</h3>
 <ul><li><strong>Nếu controller chết 10 phút?</strong> Phiếu và ConfigMap vẫn nguyên trong cụm; phiếu đổi hoặc tạo trong lúc đó được xử lý khi nó chạy lại, nếu nó viết theo mức (S5 trong cụm giả). Trong thời gian chết, không ai đối soát hộ.</li><li><strong>Nếu hai bản controller cùng chạy?</strong> Cụm giả không mô phỏng. Hai bản cùng ghi sẽ tranh nhau; thực tế dùng cơ chế chọn một bản dẫn đầu (bài 12.2 mục 5).</li><li><strong>Nếu bạn tạo NetworkPolicy mà CNI không thực thi?</strong> Đối tượng được tạo bình thường nhưng không có tác dụng gì. Đó là lý do phải kiểm bằng Pod “kẻ lạ”.</li><li><strong>Nếu bật mTLS nghiêm ngặt mà một Pod không có sidecar gọi vào?</strong> Theo mô phỏng ở bài 12.3, kết nối không phải mTLS bị từ chối. Bật theo từng namespace, không bật cả cụm một lúc.</li><li><strong>Nếu xoá CRD?</strong> Mọi PhongLab thuộc nó bị xoá theo. Sao lưu phiếu trước.</li></ul>
 
@@ -8832,7 +8778,6 @@ thiếu quyền: 0 loại → M7 đạt</div>
 </div>
 
 <div class="note-ct">
-<p><strong>And <code>cuongthai.com</code>?</strong> It runs Docker Compose on one VPS (virtual private server), so it needs no CRD, operator or mesh. What the chapter teaches still applies: on 03/07/2026 two deploys that ran on every push to main raced each other, and the fix was one script run by hand in a fixed order, which is the "one writer at a time" idea of a controller. A sidecar on every container would also eat memory on a small VPS. Reach for these tools when you manage many similar objects by hand, or when many teams share a cluster.</p>
 </div>
 
 <a class="link-card" href="https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/" target="_blank" rel="noopener">
@@ -8894,7 +8839,6 @@ thiếu quyền: 0 loại → M7 đạt</div>
 </div>
 
 <div class="note-ct">
-<p><strong>Còn <code>cuongthai.com</code>?</strong> Web chạy Docker Compose trên một VPS (máy chủ ảo), nên không cần CRD, operator hay mesh. Điều chương dạy vẫn dùng được: ngày 03/07/2026 hai quy trình deploy tự chạy mỗi lần push lên main đã đua nhau, và cách sửa là một script chạy tay theo trình tự cố định, tức ý “mỗi lúc chỉ một người ghi” của một controller. Một sidecar trên mỗi container cũng sẽ ăn bộ nhớ của một VPS nhỏ. Hãy dùng các công cụ này khi bạn quản lý bằng tay nhiều đối tượng giống nhau, hoặc nhiều đội dùng chung một cụm.</p>
 </div>
 
 <a class="link-card" href="https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/" target="_blank" rel="noopener">
@@ -8933,7 +8877,7 @@ thiếu quyền: 0 loại → M7 đạt</div>
           {
             "question": "The PhongLab schema has spec.baoTri (boolean, default false) but not spec.baotri. A ticket for room p410 containing \"baotri: true\" is sent with kubectl apply --validate=ignore. Later, kubectl get phonglab p410 -o yaml shows…|||Schema PhongLab có spec.baoTri (boolean, mặc định false) nhưng không có spec.baotri. Một phiếu phòng p410 chứa \"baotri: true\" được gửi bằng kubectl apply --validate=ignore. Sau đó kubectl get phonglab p410 -o yaml cho thấy…",
             "options": [
-              "no baotri field at all, and baoTri: false — the typo was pruned and the room looks open|||không còn trường baotri, và baoTri: false — lỗi gõ đã bị cắt và phòng trông như đang mở",
+              "no baotri field at all, and baoTri: false — the typo was pruned and the room looks open|||Mất baotri. Trường baoTri nhận mặc định false nên phòng vẫn mở",
               "baotri: true kept as a stray field, harmless because nothing reads it|||baotri: true vẫn nằm đó như trường thừa, vô hại vì không ai đọc",
               "baoTri: true, because the API server matches field names without case|||baoTri: true, vì API server khớp tên trường không phân biệt hoa thường",
               "an error 422 whatever the client options, since unknown fields are always refused|||lỗi 422 bất kể tuỳ chọn của client, vì trường lạ luôn bị từ chối"
@@ -8958,7 +8902,7 @@ thiếu quyền: 0 loại → M7 đạt</div>
             "question": "The operator was uninstalled. You run kubectl delete phonglab p201 and the command hangs (you end it with Ctrl-C, or you used --wait=false), and the object is still listed. Its metadata shows a deletionTimestamp and finalizers: [\"labflow.example.com/giu-so-ngoai\"]. Why does it stay?|||Operator đã bị gỡ. Bạn chạy kubectl delete phonglab p201, lệnh treo (bạn Ctrl-C, hoặc đã dùng --wait=false) và đối tượng vẫn còn trong danh sách. Metadata có deletionTimestamp và finalizers: [\"labflow.example.com/giu-so-ngoai\"]. Vì sao nó còn?",
             "options": [
               "etcd keeps a lock on every object that has an ownerReference|||etcd giữ khoá trên mọi đối tượng có ownerReference",
-              "The delete only marks it; the object is removed once the finalizers list is empty, and nobody is left to empty it|||Lệnh xoá chỉ đánh dấu; đối tượng bị gỡ khi danh sách finalizers rỗng, mà không còn ai để làm rỗng nó",
+              "Deletion waits for an empty finalizers list. No controller remains|||Lệnh xoá chờ finalizers rỗng nhưng không còn controller",
               "kubectl delete needs --force on custom resources, otherwise it only simulates|||kubectl delete trên tài nguyên tự định nghĩa cần --force, nếu không nó chỉ giả vờ",
               "The CRD forbids deleting objects while spec.baoTri is false|||CRD cấm xoá đối tượng khi spec.baoTri là false"
             ],
@@ -8970,7 +8914,7 @@ thiếu quyền: 0 loại → M7 đạt</div>
             "question": "Istio namespace labflow-mesh has PeerAuthentication mode STRICT and no AuthorizationPolicy. A cron Pod that is in the mesh (its own ServiceAccount) sends DELETE /phong/p201 to the booking API. A plain Pod outside the mesh sends curl to it. What happens?|||Namespace Istio labflow-mesh có PeerAuthentication mode STRICT và không có AuthorizationPolicy nào. Một Pod cron nằm trong mesh (ServiceAccount riêng) gửi DELETE /phong/p201 tới API đặt phòng. Một Pod thường ngoài mesh gửi curl tới nó. Chuyện gì xảy ra?",
             "options": [
               "Both are refused: STRICT mTLS also checks which verb each caller may use|||Cả hai bị từ chối: mTLS STRICT còn kiểm mỗi bên được dùng động từ nào",
-              "The cron call passes, the plain Pod is refused: mTLS proves who calls, it does not limit what they may do|||Lệnh của cron qua, Pod thường bị từ chối: mTLS chứng minh ai gọi, không giới hạn họ được làm gì",
+              "Cron passes, the plain Pod fails. mTLS identifies callers|||Cron qua, Pod thường bị chặn. mTLS xác minh danh tính",
               "Both pass: STRICT only encrypts traffic between sidecars and refuses nobody|||Cả hai qua: STRICT chỉ mã hoá giữa các sidecar và không từ chối ai",
               "The cron call is refused, the plain Pod passes: STRICT trusts the outside by default|||Lệnh của cron bị từ chối, Pod thường qua: STRICT mặc định tin bên ngoài"
             ],
@@ -8984,7 +8928,7 @@ thiếu quyền: 0 loại → M7 đạt</div>
               "One row: the mesh deduplicates retried requests by their body|||Một dòng: mesh tự khử trùng các yêu cầu thử lại theo nội dung",
               "One row: HTTP POST is idempotent by definition, so the extra attempts do nothing|||Một dòng: HTTP POST theo định nghĩa là idempotent nên các lần thêm không có tác dụng",
               "Three rows; the fix is to raise retries so the API recovers in time|||Ba dòng; cách sửa là tăng số lần thử để API kịp hồi phục",
-              "Three rows; the fix is an idempotency key the API honours, or retrying only idempotent requests|||Ba dòng; cách sửa là khoá chống lặp mà API tôn trọng, hoặc chỉ thử lại yêu cầu idempotent"
+              "Three rows. Use an idempotency key or retry only safe requests|||Ba dòng. Dùng khoá chống lặp hoặc chỉ thử lại yêu cầu idempotent"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -8993,7 +8937,7 @@ thiếu quyền: 0 loại → M7 đạt</div>
           {
             "question": "Namespace labflow-mesh moves from sidecars to Istio ambient mode: only the per-node ztunnel is on, no waypoint proxy. You want \"only the cron ServiceAccount may send DELETE to the booking API\". What can the mesh do now?|||Namespace labflow-mesh chuyển từ sidecar sang chế độ ambient của Istio: chỉ bật ztunnel (một proxy mỗi node), chưa có waypoint proxy. Bạn muốn \"chỉ ServiceAccount của cron được gửi DELETE tới API đặt phòng\". Lúc này mesh làm được gì?",
             "options": [
-              "It gives mTLS and can allow or refuse by caller identity, but reading the HTTP verb needs a waypoint proxy|||Nó cho mTLS và có thể cho/chặn theo danh tính bên gọi, nhưng đọc được động từ HTTP thì cần waypoint proxy",
+              "mTLS and identity rules work. HTTP verbs need a waypoint|||Có mTLS và lọc theo danh tính. Đọc động từ HTTP cần waypoint",
               "It enforces the DELETE rule as it did with sidecars, since ztunnel parses HTTP on every node|||Nó thực thi luật DELETE như hồi dùng sidecar, vì ztunnel đọc HTTP trên mọi node",
               "It does nothing: ambient has no mTLS, it only moves the sidecar into the node|||Nó không làm gì: ambient không có mTLS, chỉ chuyển sidecar vào node",
               "It enforces the rule once every Pod is restarted to receive its own sidecar|||Nó thực thi luật sau khi mọi Pod được khởi động lại để nhận sidecar riêng"
@@ -9007,7 +8951,7 @@ thiếu quyền: 0 loại → M7 đạt</div>
             "options": [
               "Only Pods labelled app=prometheus that live in giam-sat|||Chỉ Pod nhãn app=prometheus nằm trong giam-sat",
               "Every Pod in the whole cluster, since \"from\" lists no ipBlock|||Mọi Pod trong cả cụm, vì \"from\" không ghi ipBlock",
-              "Any Pod in giam-sat, or an app=prometheus Pod in labflow (not one in another namespace)|||Mọi Pod trong giam-sat, hoặc Pod app=prometheus ở labflow (không phải ở namespace khác)",
+              "Any Pod in giam-sat or app=prometheus in labflow|||Mọi Pod ở giam-sat hoặc app=prometheus ở labflow",
               "Only app=prometheus Pods, in any namespace|||Chỉ Pod app=prometheus, ở namespace nào cũng được"
             ],
             "correctIndex": 2,

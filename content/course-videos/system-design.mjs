@@ -41,5 +41,8 @@ export default {
     'sysd-0-9-bat-dau-hoc-xong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/00-system-design-la-gi/00-02-hoc-xong-lam-duoc-gi-fccc0028.mp4' }, defaultVideoTrack: 'VI' },
     'sysd-2-3-stateless-lb': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/02-tu-mot-may-den-trieu-nguoi/02-03-app-khong-trang-thai-9b117b6e.mp4' }, defaultVideoTrack: 'VI' },
     'sysd-12-1-design-doc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/12-design-doc-adr/12-01-design-doc-18b0fb72.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-0-2-yeu-cau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/00-system-design-la-gi/00-04-yeu-cau-94fe211d.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-0-3-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/00-system-design-la-gi/00-05-lab-1f96d8fa.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-1-1-uoc-luong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/01-uoc-luong-va-chi-phi/01-01-uoc-luong-a4fefc93.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

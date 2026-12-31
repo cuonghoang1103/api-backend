@@ -35,6 +35,25 @@ import bai63 from './s06-cell-shuffle.mjs';
 import bai64 from './s06-on-dinh-tinh.mjs';
 import bai65 from './s06-chaos.mjs';
 
+import bai71 from './s07-rpo-rto.mjs';
+import bai72 from './s07-bon-chien-luoc.mjs';
+import bai73 from './s07-cong-cu-dr.mjs';
+import bai74 from './s07-active-active.mjs';
+import bai75 from './s07-dien-tap.mjs';
+
+import bai81 from './s08-neu-da-hoc-bao-mat.mjs';
+import bai82 from './s08-phat-hien-tap-trung.mjs';
+import bai83 from './s08-data-perimeter.mjs';
+import bai84 from './s08-khoa-da-tai-khoan.mjs';
+import bai85 from './s08-tuan-thu.mjs';
+
+import bai91 from './s09-finops-khung.mjs';
+import bai92 from './s09-phan-bo.mjs';
+import bai93 from './s09-kinh-te-don-vi.mjs';
+import bai94 from './s09-cam-ket-gia.mjs';
+import bai95 from './s09-bay-chi-phi.mjs';
+import bai96 from './s09-ben-vung.mjs';
+
 const daViet = {
   'cloudarch-0-8-bat-dau-tai-day': lichSu,
   'cloudarch-0-9-bat-dau-lo-trinh': loTrinh,
@@ -71,10 +90,29 @@ const daViet = {
   'cloudarch-6-3-cell-shuffle': bai63,
   'cloudarch-6-4-on-dinh-tinh': bai64,
   'cloudarch-6-5-chaos': bai65,
+
+  'cloudarch-7-1-rpo-rto': bai71,
+  'cloudarch-7-2-bon-chien-luoc': bai72,
+  'cloudarch-7-3-cong-cu-dr': bai73,
+  'cloudarch-7-4-active-active': bai74,
+  'cloudarch-7-5-dien-tap': bai75,
+
+  'cloudarch-8-1-neu-da-hoc-bao-mat': bai81,
+  'cloudarch-8-2-phat-hien-tap-trung': bai82,
+  'cloudarch-8-3-data-perimeter': bai83,
+  'cloudarch-8-4-khoa-da-tai-khoan': bai84,
+  'cloudarch-8-5-tuan-thu': bai85,
+
+  'cloudarch-9-1-finops-khung': bai91,
+  'cloudarch-9-2-phan-bo': bai92,
+  'cloudarch-9-3-kinh-te-don-vi': bai93,
+  'cloudarch-9-4-cam-ket-gia': bai94,
+  'cloudarch-9-5-bay-chi-phi': bai95,
+  'cloudarch-9-6-ben-vung': bai96,
 };
 
 export function daSoan(sections) {
-  return sections.map((section, index) => index <= 6 ? {
+  return sections.map((section, index) => index <= 9 ? {
     ...section,
     lessons: section.lessons.map(lesson => daViet[lesson.slug](lesson)),
   } : section);

@@ -24,7 +24,10 @@
 const MAU = { xanh: '#1d4ed8', cam: '#c2410c', la: '#15803d', tim: '#7e22ce', hong: '#be185d', xam: '#64748b', den: '#0f172a' };
 const thoat = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const so = (n) => { if (!Number.isFinite(n)) throw new Error('hinh: toạ độ không phải số'); return +n.toFixed(1); };
-const BUOC = [0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000, 2000, 5000, 10000];
+// Trục ĐẾM (phiếu, lượt, bước…) không có nửa phiếu ⇒ vạch chỉ rơi vào số nguyên. Trục dọc chỉ để xếp hàng ⇒ bỏ số.
+const TRUC_DEM = /^(slips?|bookings?|booking pairs|shifts?|steps?|stages?|ranks?|rounds?|folds?|runs?|windows?|days?|days ahead|lead days|cases?|people|person|ticks|columns|devices|groups|sets|units|choices|readers?|rooms?|room order|room a to d|column a to c|layers?|positions?|semesters?|records?|class|k|leaf|tree|count|alerts|misses|tickets?|visits|absences|tokens|component|models?|methods?|pairs?|questions?|plan|draws|degree|splits?|audits|depth|votes|handovers|deliver(y|ies)|requests|word|approach|feature order|wednesday index|shift number|weeks?|months?)$/i;
+const TRUC_XEP_HANG = /^(stage|part|timeline|markers?|splits?|set|sets of data|depth choice|choice|approach|event)$/i;
+const BUOC = [0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000, 2000, 5000, 10000];
 
 function buocChia(khoang, soVach) { return BUOC.find((b) => khoang / b <= soVach) ?? khoang / soVach; }
 
@@ -33,7 +36,7 @@ export function svgToan({ x = [-1, 6], y = [-1, 6], rong = 420, cao, vuong = fal
   const phay = (s) => (ngonNgu ? String(s).replace(/^([^\d(]*\d+)\.(\d+\s*%?)$/, '$1,$2') : String(s));
   const chon = (c) => (Array.isArray(c) ? c[ngonNgu] : phay(c));
   // Có khai trục mà bỏ trống tên trục dọc ⇒ chiều dọc chỉ để xếp hàng, số trên đó vô nghĩa nên không vẽ.
-  const soDoc = soTruc && !(truc && !truc[2] && !truc[3]);
+  const soDoc = soTruc && !(truc && ((!truc[2] && !truc[3]) || TRUC_XEP_HANG.test(truc[2])));
   const L = soTruc ? 34 : 14, R = 14, T = truc ? 30 : 14, D = (soTruc ? 24 : 14) + (truc ? 16 : 0);
   const w = rong - L - R; const h = vuong ? (w * (y[1] - y[0])) / (x[1] - x[0]) : (cao ?? Math.round(rong * 0.62)) - T - D;
   const H = Math.round(h + T + D);
@@ -41,7 +44,8 @@ export function svgToan({ x = [-1, 6], y = [-1, 6], rong = 420, cao, vuong = fal
   const X = (v) => so(L + ((v - x[0]) / (x[1] - x[0])) * w); const Y = (v) => so(T + ((y[1] - v) / (y[1] - y[0])) * h);
   const trong = ([a, b]) => { const s = 1e-9; if (a < x[0] - s || a > x[1] + s || b < y[0] - s || b > y[1] + s) throw new Error(`hinh: điểm (${a}, ${b}) nằm ngoài khung`); return [a, b]; };
   const ra = []; const nhan = [];
-  const bx = buocChia(x[1] - x[0], 9), by = buocChia(y[1] - y[0], 8);
+  const dem = (i, k) => (truc && TRUC_DEM.test(truc[i] ?? '') ? Math.max(1, Math.ceil(k)) : k);
+  const bx = dem(0, buocChia(x[1] - x[0], 9)), by = dem(2, buocChia(y[1] - y[0], 8));
   const vach = (a, b, k) => { const r = []; for (let i = Math.ceil(a / k - 1e-9); i * k <= b + 1e-9; i++) r.push(+(i * k).toFixed(4)); return r; };
   for (const [v, ten] of tenX ?? []) nhan.push(`<text x="${X(v)}" y="${so(T + h + 15)}" text-anchor="middle" fill="#334155" font-size="12">${thoat(chon(ten))}</text>`);
   if (!tenX) for (const v of vach(x[0], x[1], bx)) { if (luoi) ra.push(`<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${so(T + h)}" stroke="#dbe4ee"/>`); if (soTruc) nhan.push(`<text x="${X(v)}" y="${so(T + h + 15)}" text-anchor="middle" fill="#475569" font-size="11">${phay(v).replace('-', '−')}</text>`); }

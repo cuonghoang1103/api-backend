@@ -32,6 +32,11 @@ import G5_3 from './fa-05-3.mjs';
 import G5_4 from './fa-05-4.mjs';
 import G5_5 from './fa-05-5.mjs';
 import G5_6 from './fa-05-6.mjs';
+import G6_1 from './fa-06-1.mjs';
+import G6_2 from './fa-06-2.mjs';
+import G6_3 from './fa-06-3.mjs';
+import G6_4 from './fa-06-4.mjs';
+import G6_5 from './fa-06-5.mjs';
 
 export const GIANG = {
   'fa-0-1-cai-dat': G0_1,
@@ -67,4 +72,9 @@ export const GIANG = {
   'fa-5-4-refresh-token': G5_4,
   'fa-5-5-bola-idor': G5_5,
   'fa-5-6-lab': G5_6,
+  'fa-6-1-background-tasks': G6_1,
+  'fa-6-2-khi-can-queue': G6_2,
+  'fa-6-3-scheduled-job': G6_3,
+  'fa-6-4-xu-ly-loi-job': G6_4,
+  'fa-6-5-lab': G6_5,
 };

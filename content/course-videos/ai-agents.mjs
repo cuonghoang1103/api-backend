@@ -27,5 +27,9 @@ export default {
     'agt-8-2-han-che-judge': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/ai-agents/08-judge-va-quan-sat/08-02-gioi-han-nguoi-cham-7350674e.mp4' }, defaultVideoTrack: 'VI' },
     'agt-0-8-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/ai-agents/00-agent-la-gi/00-01-agent-la-gi-d2a3fb07.mp4' }, defaultVideoTrack: 'VI' },
     'agt-9-1-do-chi-phi-that': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/ai-agents/09-chi-phi-do-tre/09-01-gia-that-mot-viec-0232644e.mp4' }, defaultVideoTrack: 'VI' },
+    'agt-0-1-vong-lap-agent': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/ai-agents/00-agent-la-gi/00-03-ban-dong-vai-mo-hinh-2efc28be.mp4' }, defaultVideoTrack: 'VI' },
+    'agt-0-2-khi-nao-can-agent': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/ai-agents/00-agent-la-gi/00-04-ai-chon-thu-tu-cc138839.mp4' }, defaultVideoTrack: 'VI' },
+    'agt-0-9-bat-dau-khi-khong-co': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/ai-agents/00-agent-la-gi/00-02-hong-o-dau-ef1bfb8a.mp4' }, defaultVideoTrack: 'VI' },
+    'agt-9-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/ai-agents/09-chi-phi-do-tre/09-05-lab-nua-gia-46f8f034.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

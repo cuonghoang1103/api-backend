@@ -71,5 +71,8 @@ export default {
     'sysd-12-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/12-design-doc-adr/12-05-lab-80bb6ff7.mp4' }, defaultVideoTrack: 'VI' },
     'sysd-13-2-kien-truc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/13-du-an-cuoi-khoa/13-02-kien-truc-5fab30e3.mp4' }, defaultVideoTrack: 'VI' },
     'sysd-13-4-bao-ve': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/13-du-an-cuoi-khoa/13-04-bao-ve-9914f3b6.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-9-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/09-dat-ve/09-05-lab-1b09ab93.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-10-1-tim-kiem': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/10-tim-kiem-goi-y-xep-hang/10-01-tim-kiem-0160aa4b.mp4' }, defaultVideoTrack: 'VI' },
+    'sysd-10-3-bang-xep-hang': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/system-design/10-tim-kiem-goi-y-xep-hang/10-03-bang-xep-hang-0d04e437.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

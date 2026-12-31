@@ -59,6 +59,8 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 5() { return dich('Quy trình làm việc với scikit-learn', 'The scikit-learn workflow'); },
     get 6() { return dich('Mô hình hồi quy', 'Regression models'); },
     get 7() { return dich('Mô hình phân loại', 'Classification models'); },
+    get 8() { return dich('Cây quyết định và ensemble', 'Trees and ensembles'); },
+    get 10() { return dich('Đánh giá mô hình và overfitting', 'Model evaluation and overfitting'); },
   },
   'statistics-practice': {
     get 0() { return dich('Khoa học dữ liệu là gì, và vì sao thống kê đi trước', 'What data science is, and why statistics comes first'); },

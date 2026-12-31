@@ -7,7 +7,7 @@
   "docsUrl": "https://scikit-learn.org/stable/user_guide.html",
   "status": "PUBLISHED",
   "level": "BEGINNER",
-  "description": "Luyện Chương 5 đến 7 của khoá Machine Learning Fundamentals. Bạn chia dữ liệu, huấn luyện mô hình và kiểm tra điểm số trên những ca mới bằng Python và scikit-learn.",
+  "description": "Luyện Chương 5 đến 8 và Chương 10 của khoá Machine Learning Fundamentals. Bạn chia dữ liệu, huấn luyện mô hình và kiểm tra điểm số trên những ca mới bằng Python và scikit-learn.",
   "modules": [
     {
       "slug": "ml-5-1-train-test-split",
@@ -98,6 +98,72 @@
       "name": "7.6 Support vector machines and the kernel trick",
       "level": "INTERMEDIATE",
       "description": "Cái giá của việc lấn lề · Tính điểm từ vector hỗ trợ · Hai góc đối diện · Đợt kiểm cuối ở xưởng bảo trì"
+    },
+    {
+      "slug": "ml-8-1-decision-tree",
+      "name": "8.1 Decision trees",
+      "level": "INTERMEDIATE",
+      "description": "Mốc dừng của lưỡi cắt · Chọn cách chia ít lẫn hơn · Lá chỉ có 1 mẫu"
+    },
+    {
+      "slug": "ml-8-2-random-forest",
+      "name": "8.2 Random forests",
+      "level": "INTERMEDIATE",
+      "description": "Phiếu bầu ở trại nấm · Mẫu rút có hoàn lại · Hai bản của cùng một tín hiệu"
+    },
+    {
+      "slug": "ml-8-3-gradient-boosting",
+      "name": "8.3 Gradient boosting (and a note on XGBoost/LightGBM)",
+      "level": "INTERMEDIATE",
+      "description": "Lần sửa tiếp theo · Hai lượt sửa trên cùng bảng · Dừng ở vòng tốt nhất"
+    },
+    {
+      "slug": "ml-8-4-so-sanh-mo-hinh",
+      "name": "8.4 Comparing models fairly",
+      "level": "INTERMEDIATE",
+      "description": "Danh sách ngắn ở cầu cảng · Cùng sức kiểm tra · Chênh lệch nhỏ trong đợt thử · Ba mô hình cho đội sửa đường"
+    },
+    {
+      "slug": "ml-10-1-overfit-underfit",
+      "name": "10.1 Overfitting vs underfitting",
+      "level": "INTERMEDIATE",
+      "description": "Khoảng cách điểm ở chợ cá · Giữ đề thi khi tăng số mẫu · Cây nhỏ hơn cho kho hạt giống"
+    },
+    {
+      "slug": "ml-10-2-cross-validation",
+      "name": "10.2 Cross-validation",
+      "level": "INTERMEDIATE",
+      "description": "Đến lượt từng phần kiểm · Thước đo riêng cho từng phần · Máy quét mới trên dây chuyền"
+    },
+    {
+      "slug": "ml-10-3-hyperparameter",
+      "name": "10.3 Hyperparameter tuning",
+      "level": "INTERMEDIATE",
+      "description": "Ngân sách cho các lượt học · Tìm cấu hình trên cùng cách chia · Phá thế hoà trước khi mở tập test"
+    },
+    {
+      "slug": "ml-10-4-bao-cao-ket-qua",
+      "name": "10.4 Reporting results honestly",
+      "level": "INTERMEDIATE",
+      "description": "Hai điểm trung bình ở hồ bơi · Báo cả độ phân tán · Chênh lệch sau các điểm làm tròn"
+    },
+    {
+      "slug": "ml-10-5-giai-thich-mo-hinh",
+      "name": "10.5 Explaining models: permutation importance, partial dependence and SHAP",
+      "level": "INTERMEDIATE",
+      "description": "Giải thích một lần báo động · Tráo một cột sau khi học · Đổi một giá trị trên cả bảng"
+    },
+    {
+      "slug": "ml-10-6-calibration",
+      "name": "10.6 Probability calibration: when 0.8 should mean 80%",
+      "level": "INTERMEDIATE",
+      "description": "Dự báo cho vườn cây · Kiểm từng khoảng xác suất · Giữ nguyên cây khi hiệu chỉnh"
+    },
+    {
+      "slug": "ml-10-7-chuoi-thoi-gian",
+      "name": "10.7 Machine learning on time series: lag features, time-based splits and leakage from the future",
+      "level": "INTERMEDIATE",
+      "description": "Mực nước ngày mai · Ngày bị thiếu trong sổ · Nhãn về muộn · Dự báo từng ngày cho quầy nước đá"
     }
   ]
 }

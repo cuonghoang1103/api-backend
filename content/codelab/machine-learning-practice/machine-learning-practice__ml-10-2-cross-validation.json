@@ -1,0 +1,352 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-10-2-cross-validation",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-10-2-cross-validation"
+  },
+  "exercises": [
+    {
+      "title": "A turn in each fold",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>An orchestra tests a score for spotting wrong notes. Each fold holds out one set of takes, using the others to train a fresh model. Several takes can belong to the same player.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>len(train)</code>, <code>len(set(train)&amp;set(held))</code>, <code>len(folds)-1</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dàn nhạc thử mô hình phát hiện nốt sai. Mỗi lượt giữ riêng 1 phần bản thu để kiểm, dùng các phần còn lại học mô hình mới. Một nhạc công có thể góp nhiều bản thu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>len(train)</code>, <code>len(set(train)&amp;set(held))</code>, <code>len(folds)-1</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Track one take across all fits.|||Bạn theo dõi 1 bản thu qua mọi lượt học.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "folds = [['An','Binh'],['An','Chi'],['Dung','Em']]\nheld = folds[0]\ntrain = folds[1]+folds[2]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "folds = [['An','Binh'],['An','Chi'],['Dung','Em']]\nheld = folds[0]\ntrain = folds[1]+folds[2]\n\ndef predict():\n    return (4, 1, 2)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An appears on both sides, and each take trains two models. The orchestra needs a test with unseen players before adoption. Keep all takes by one musician in the same fold.</p>",
+      "solutionExplanationHtmlVi": "<p>An có mặt ở cả hai phía và mỗi bản thu góp vào 2 lượt học. Dàn nhạc cần thử với nhạc công mới trước khi dùng mô hình. Đội nên giữ các bản thu của cùng người trong một phần.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · len(train) · Track one take across all fits.",
+              "vi": "predict()[0] · len(train) · Bạn theo dõi 1 bản thu qua mọi lượt học."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · len(set(train)&set(held)) · Track one take across all fits.",
+              "vi": "predict()[1] · len(set(train)&set(held)) · Bạn theo dõi 1 bản thu qua mọi lượt học."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · len(folds)-1 · Track one take across all fits.",
+              "vi": "predict()[2] · len(folds)-1 · Bạn theo dõi 1 bản thu qua mọi lượt học."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Track one take across all fits.",
+              "vi": "predict() · Bạn theo dõi 1 bản thu qua mọi lượt học."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(4, 1, 2)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Count takes rather than players.|||Bạn đếm bản thu theo lượt."
+        },
+        {
+          "loi": "A take can be new while the player is familiar.|||Bản thu có thể mới dù nhạc công đã quen."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A ruler for each fold",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A fish hatchery measures fry length. The technician wants to see how the training mean changes when the validation fold contains unusually long fish.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>rulers(lengths, labels)</code> in <code>main.py</code>. Lengths lists cm and labels lists matching flags 0 or 1. Each class has at least two rows when nonempty. Use StratifiedKFold with n_splits=2 and shuffle=False. Fit StandardScaler on the one-column training data in each fold. Return a list of (training mean in cm as float, list of standardised validation lengths as floats) in fold and row order. Empty inputs give [].</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round floats at the end with round(x, 3). Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import rulers; print(rulers([2,4,6,10], [0,0,1,1]))\"</code>. Expect <code>[(7.0, [-1.667, -0.333]), (4.0, [0.0, 3.0])]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trại cá giống đo chiều dài cá con. Kỹ thuật viên muốn xem trung bình tập học đổi thế nào khi phần kiểm chứa cá dài khác thường.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>rulers(lengths, labels)</code> trong <code>main.py</code>. lengths liệt kê chiều dài cm và labels gồm cờ 0 hoặc 1 tương ứng. Mỗi lớp có ít nhất 2 dòng nếu có dữ liệu. Dùng StratifiedKFold với n_splits=2 và shuffle=False. Mỗi lượt học StandardScaler trên bảng 1 cột của phần học. Trả danh sách tuple trung bình học theo cm kiểu float và danh sách chiều dài kiểm đã chuẩn hoá kiểu float, theo thứ tự lượt và dòng. Dữ liệu rỗng trả [].</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn làm tròn các số thực ở cuối bằng round(x, 3) rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import rulers; print(rulers([2,4,6,10], [0,0,1,1]))\"</code>. Kết quả cần thấy là <code>[(7.0, [-1.667, -0.333]), (4.0, [0.0, 3.0])]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "rulers([2,4,6,10], [0,0,1,1])",
+          "output": "[(7.0, [-1.667, -0.333]), (4.0, [0.0, 3.0])]",
+          "explanation": null
+        },
+        {
+          "input": "rulers([1,1,3,3], [0,1,0,1])",
+          "output": "[(3.0, [-2.0, -2.0]), (1.0, [2.0, 2.0])]",
+          "explanation": null
+        },
+        {
+          "input": "rulers([2,4,8,12], [1,0,1,0])",
+          "output": "[(10.0, [-4.0, -3.0]), (3.0, [5.0, 9.0])]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Use the validation rows only for transform.|||Bạn chỉ dùng phần kiểm ở bước transform.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rulers(lengths, labels):\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.model_selection import StratifiedKFold\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rulers(lengths, labels):\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.model_selection import StratifiedKFold\n    out = []\n    if not lengths:\n        return out\n    x = [[v] for v in lengths]\n    for train,valid in StratifiedKFold(n_splits=2,shuffle=False).split(x,labels):\n        scale = StandardScaler().fit([x[i] for i in train])\n        values = scale.transform([x[i] for i in valid]).ravel().tolist()\n        out.append((round(float(scale.mean_[0]),3),[round(v,3) for v in values]))\n    return out\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first fold learns a mean of 7 cm from lengths 4 and 10. The hatchery needs a model score before adopting this procedure. Put the scaler inside the pipeline and test it with new batches.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu học trung bình 7 cm từ 2 số đo 4 và 10 cm. Trại cần điểm mô hình trước khi áp dụng quy trình. Bạn nên đặt bộ chuẩn hoá trong pipeline và thử với các lứa mới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rulers([2,4,6,10], [0,0,1,1]) · Use the validation rows only for transform.",
+              "vi": "rulers([2,4,6,10], [0,0,1,1]) · Bạn chỉ dùng phần kiểm ở bước transform."
+            },
+            "goi": "rulers([2,4,6,10], [0,0,1,1])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(7.0, [-1.667, -0.333]), (4.0, [0.0, 3.0])]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rulers([1,1,3,3], [0,1,0,1]) · Use the validation rows only for transform.",
+              "vi": "rulers([1,1,3,3], [0,1,0,1]) · Bạn chỉ dùng phần kiểm ở bước transform."
+            },
+            "goi": "rulers([1,1,3,3], [0,1,0,1])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(3.0, [-2.0, -2.0]), (1.0, [2.0, 2.0])]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rulers([2,4,8,12], [1,0,1,0]) · Use the validation rows only for transform.",
+              "vi": "rulers([2,4,8,12], [1,0,1,0]) · Bạn chỉ dùng phần kiểm ở bước transform."
+            },
+            "goi": "rulers([2,4,8,12], [1,0,1,0])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(10.0, [-4.0, -3.0]), (3.0, [5.0, 9.0])]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rulers([], []) · Use the validation rows only for transform.",
+              "vi": "rulers([], []) · Bạn chỉ dùng phần kiểm ở bước transform."
+            },
+            "goi": "rulers([], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Fit only on the training indices.|||Bạn học theo chỉ số phần học."
+        },
+        {
+          "loi": "Preserve the class mix.|||Bạn giữ tỷ lệ lớp."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A new scanner on the line",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A factory wants to detect scratches on images from unfamiliar scanners. The engineer suspects that row splitting rewards a model for recognising a scanner. Each scanner has the same number of images.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>scanners(rows)</code> in <code>main.py</code>. Rows list (scanner ID as int, brightness on a 0 to 255 scale, scratch flag 0 or 1). There are two scanners with equal counts when nonempty. Use GroupKFold with n_splits=2 and shuffle=False. Fit a fresh pipeline of StandardScaler then DecisionTreeClassifier(max_depth=1, random_state=42) on brightness only in each fold. Return (out-of-fold integer predictions in original row order, overall accuracy as float). Empty gives None.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import scanners; print(scanners([(1,1,0),(2,9,1),(1,2,0),(2,8,1)]))\"</code>. Expect <code>([1, 0, 1, 0], 0.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà máy muốn phát hiện vết xước trên ảnh từ máy quét mới. Kỹ sư nghi cách chia theo dòng giúp mô hình ghi nhớ máy quét. Mỗi máy có cùng số ảnh.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>scanners(rows)</code> trong <code>main.py</code>. rows gồm mã máy kiểu int, độ sáng từ 0 đến 255 và cờ xước 0 hoặc 1. Có 2 máy với số ảnh bằng nhau nếu có dữ liệu. Dùng GroupKFold với n_splits=2 và shuffle=False. Mỗi lượt học pipeline mới gồm StandardScaler rồi DecisionTreeClassifier(max_depth=1, random_state=42) chỉ trên độ sáng. Trả tuple danh sách nhãn dự báo kiểu int từ lượt giữ riêng từng dòng, theo thứ tự gốc, và độ chính xác chung kiểu float. Rỗng trả None.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import scanners; print(scanners([(1,1,0),(2,9,1),(1,2,0),(2,8,1)]))\"</code>. Kết quả cần thấy là <code>([1, 0, 1, 0], 0.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "scanners([(1,1,0),(2,9,1),(1,2,0),(2,8,1)])",
+          "output": "([1, 0, 1, 0], 0.0)",
+          "explanation": null
+        },
+        {
+          "input": "scanners([(1,1,0),(2,1,0),(1,9,1),(2,9,1)])",
+          "output": "([0, 0, 1, 1], 1.0)",
+          "explanation": null
+        },
+        {
+          "input": "scanners([(1,2,0),(2,2,1),(1,9,1),(2,9,1)])",
+          "output": "([1, 0, 1, 1], 0.5)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Each prediction must come from a model that never saw its scanner.|||Mỗi dự báo phải đến từ mô hình chưa gặp máy quét ấy.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def scanners(rows):\n    from sklearn.model_selection import GroupKFold\n    from sklearn.tree import DecisionTreeClassifier\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.pipeline import make_pipeline\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def scanners(rows):\n    from sklearn.model_selection import GroupKFold\n    from sklearn.tree import DecisionTreeClassifier\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.pipeline import make_pipeline\n    if not rows:\n        return None\n    groups,x,y = zip(*rows)\n    pred = [0]*len(rows)\n    for a,b in GroupKFold(2).split(x,y,groups):\n        pipe = make_pipeline(StandardScaler(),DecisionTreeClassifier(max_depth=1,random_state=42))\n        pipe.fit([[x[i]] for i in a],[y[i] for i in a])\n        for i,p in zip(b,pipe.predict([[x[i]] for i in b]).tolist()):\n            pred[i] = p\n    return pred,sum(a==b for a,b in zip(pred,y))/len(y)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>In the first trial each training fold has just one class, so every prediction is wrong. The factory needs more scanners before deployment. Check both class counts in each fold before trying AUC.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở lần thử đầu, mỗi phần học chỉ có 1 lớp nên mọi dự báo đều sai. Nhà máy cần thêm máy quét trước khi triển khai. Kỹ sư nên kiểm số mẫu từng lớp trong mỗi phần trước khi dùng AUC.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "scanners([(1,1,0),(2,9,1),(1,2,0),(2,8,1)]) · Each prediction must come from a model that never saw its scanner.",
+              "vi": "scanners([(1,1,0),(2,9,1),(1,2,0),(2,8,1)]) · Mỗi dự báo phải đến từ mô hình chưa gặp máy quét ấy."
+            },
+            "goi": "scanners([(1,1,0),(2,9,1),(1,2,0),(2,8,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "([1, 0, 1, 0], 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "scanners([(1,1,0),(2,1,0),(1,9,1),(2,9,1)]) · Each prediction must come from a model that never saw its scanner.",
+              "vi": "scanners([(1,1,0),(2,1,0),(1,9,1),(2,9,1)]) · Mỗi dự báo phải đến từ mô hình chưa gặp máy quét ấy."
+            },
+            "goi": "scanners([(1,1,0),(2,1,0),(1,9,1),(2,9,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "([0, 0, 1, 1], 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "scanners([(1,2,0),(2,2,1),(1,9,1),(2,9,1)]) · Each prediction must come from a model that never saw its scanner.",
+              "vi": "scanners([(1,2,0),(2,2,1),(1,9,1),(2,9,1)]) · Mỗi dự báo phải đến từ mô hình chưa gặp máy quét ấy."
+            },
+            "goi": "scanners([(1,2,0),(2,2,1),(1,9,1),(2,9,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "([1, 0, 1, 1], 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "scanners([]) · Each prediction must come from a model that never saw its scanner.",
+              "vi": "scanners([]) · Mỗi dự báo phải đến từ mô hình chưa gặp máy quét ấy."
+            },
+            "goi": "scanners([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep each scanner together.|||Bạn giữ các ảnh cùng máy trong một phần."
+        },
+        {
+          "loi": "Restore the original row order.|||Bạn trả dự báo về đúng dòng gốc."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

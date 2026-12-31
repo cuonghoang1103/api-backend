@@ -1,5 +1,14 @@
 # Kiểm tra khi nhận bài
 
+## Chương 8 và 10
+
+- Máy được chỉ định dùng Python 3.14.6, NumPy 2.4.6, SciPy 1.18.0 và scikit-learn 1.8.0. Bộ xuất đã kiểm đủ 83 đề, gồm cả 48 đề cũ. Trong 35 đề mới có 19 đề Python thuần và 16 đề khai scikit-learn. Cả 70 bài sai mẫu đều trượt và 35 cách giải khác đều đạt.
+- Đã đối chiếu 151 ca mới bằng cách giải độc lập. Chạy lại lời giải qua pyHarness.mjs 2 lần cho 302 kết quả khớp. Sau khi nạp thư viện, đề chậm nhất mất 58,96 ms cho toàn bộ ca trong 1 lượt trên máy này.
+- Cần kiểm lại trên Pyodide 3.14.2, nhất là mẫu rút theo hạt giống ở 8.2.2, thứ tự xác suất ở 8.4.4, hiệu chỉnh với FrozenEstimator ở 10.6.3 và thời gian chạy. Đề 10.6.3 đặt cv=2 vì mặc định 5 phần đòi nhiều mẫu hơn trong mỗi lớp. Các đề mới dùng dữ liệu Python, không cần pandas.
+- Đã rà số trong lời Việt bằng kiểm tra tại chỗ, bỏ qua mã và số phiên bản. Công cụ so-khong.mjs ở ngoài phạm vi đọc được phép nên cần chạy lại khi nhận bài.
+
+## Ghi nhận trước đó cho Chương 5–7
+
 - Phạm vi làm việc chỉ cho phép đọc trong checkout. Python 3.15.2 trong PATH thiếu scikit-learn, NumPy và pandas. Chưa dùng được CODELAB_PY, mã nguồn sklearn và so-khong.mjs ở ngoài checkout. Đã rà cách ghi số trong văn bản tiếng Việt, bỏ qua mã và số phiên bản. Cần chạy lại công cụ gốc.
 - 28 đề thuần Python đã qua máy chấm của repo, gồm 56 bài sai mẫu bị bắt và 28 cách giải khác đạt. Đã chạy lại lời giải 2 lần, so với kết quả ghi sẵn và kiểm lệnh ví dụ. Cần kiểm thêm trên Python 3.14.2 và Pyodide.
 - 20 đề thư viện có 87 ca. Đã kiểm cú pháp và đối chiếu kết quả theo dữ kiện nhỏ, ví dụ dùng đường thẳng qua 2 điểm, hệ số Ridge trên các cột trực giao và đếm cặp để tính AUC. Các phép tính đó chỉ kiểm số mong đợi. Chưa chạy được đối tượng sklearn, các bài sai và cách giải khác của nhóm này. JSON của nhóm này được dựng từ nguồn với kết quả ghi tay bằng hàm định dạng của bộ xuất. Chạy lại bộ xuất chính thức trên máy chấm trước khi nhận.

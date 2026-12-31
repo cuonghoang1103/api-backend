@@ -1,0 +1,380 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-8-3-gradient-boosting",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-8-3-gradient-boosting"
+  },
+  "exercises": [
+    {
+      "title": "The next correction",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A laundromat estimates drying time in minutes. For half squared error the negative gradient is actual minus prediction. A tree predicts the mean of these residuals in its leaf, then the service adds a quarter of that correction.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>residual</code>, <code>new</code>, <code>actual[0]-new</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm giặt ước lượng số phút sấy. Với hàm mất mát bằng nửa bình phương sai số, gradient âm là số phút thật trừ dự báo. Cây dự đoán trung bình phần dư trong lá rồi dịch vụ cộng 1/4 mức sửa ấy.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>residual</code>, <code>new</code>, <code>actual[0]-new</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Use the current prediction for the next residual.|||Bạn lấy dự báo mới để tính phần dư tiếp theo.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "actual = [12,20]\nold = 10\nresidual = [y-old for y in actual]\nnew = old + 0.25*sum(residual)/len(actual)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "actual = [12,20]\nold = 10\nresidual = [y-old for y in actual]\nnew = old + 0.25*sum(residual)/len(actual)\n\ndef predict():\n    return ([2, 10], 11.5, 0.5)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The mean residual is 6 minutes, so the first step adds 1.5 minutes. The shop needs a check on unseen loads before promising pickup times. Compare several stages against a constant forecast.</p>",
+      "solutionExplanationHtmlVi": "<p>Phần dư trung bình là 6 phút nên bước đầu cộng 1,5 phút. Tiệm cần thử với mẻ mới trước khi hẹn giờ lấy đồ. Thợ nên so vài vòng học với dự báo cố định.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · residual · Use the current prediction for the next residual.",
+              "vi": "predict()[0] · residual · Bạn lấy dự báo mới để tính phần dư tiếp theo."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "[2, 10]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · new · Use the current prediction for the next residual.",
+              "vi": "predict()[1] · new · Bạn lấy dự báo mới để tính phần dư tiếp theo."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "11.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · actual[0]-new · Use the current prediction for the next residual.",
+              "vi": "predict()[2] · actual[0]-new · Bạn lấy dự báo mới để tính phần dư tiếp theo."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Use the current prediction for the next residual.",
+              "vi": "predict() · Bạn lấy dự báo mới để tính phần dư tiếp theo."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "([2, 10], 11.5, 0.5)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Check the sign of the correction.|||Bạn xem lại dấu của phần sửa."
+        },
+        {
+          "loi": "Apply the learning rate.|||Bạn áp dụng tốc độ học."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two passes over the same rows",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A ferry estimates fuel use in litres. The first tree groups trips by tide and the next by wind. Even a trip with zero error still counts when averaging its group.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>fuel(rows, rate)</code> in <code>main.py</code>. Rows list (tide code, wind code, actual litres) with integer codes. Start all predictions at the mean actual value. For each grouping in order, compute actual minus current prediction for every row and add rate times the group mean residual to each prediction. Rate is in (0,1]. Return the final list of floats in input order, or [] for empty rows.</li>\n  <li>Round floats at the end with round(x, 3). Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import fuel; print(fuel([(1,1,2),(1,2,6),(2,2,10)], 0.5))\"</code>. Expect <code>[3.5, 5.75, 8.75]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bến phà dự báo lượng dầu theo lít. Cây đầu gom chuyến theo thuỷ triều, cây sau gom theo gió. Chuyến có sai số bằng 0 vẫn được tính khi lấy trung bình nhóm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>fuel(rows, rate)</code> trong <code>main.py</code>. rows gồm mã triều, mã gió kiểu int và số lít thực tế. Khởi đầu mọi dự báo bằng trung bình số lít thật. Lần lượt nhóm theo triều rồi gió, mỗi lượt tính phần dư bằng số thật trừ dự báo hiện tại cho mọi dòng rồi cộng rate nhân phần dư trung bình của nhóm vào từng dự báo. rate thuộc (0,1]. Trả danh sách float cuối theo thứ tự đầu vào, rỗng trả [].</li>\n  <li>Bạn làm tròn các số thực ở cuối bằng round(x, 3) rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import fuel; print(fuel([(1,1,2),(1,2,6),(2,2,10)], 0.5))\"</code>. Kết quả cần thấy là <code>[3.5, 5.75, 8.75]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "fuel([(1,1,2),(1,2,6),(2,2,10)], 0.5)",
+          "output": "[3.5, 5.75, 8.75]",
+          "explanation": null
+        },
+        {
+          "input": "fuel([(0,0,4),(0,0,8)], 1)",
+          "output": "[6.0, 6.0]",
+          "explanation": null
+        },
+        {
+          "input": "fuel([(0,1,4),(1,1,8)], 0.5)",
+          "output": "[5.0, 7.0]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Freeze all residuals during a single pass.|||Bạn giữ nguyên phần dư trong suốt một lượt sửa.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fuel(rows, rate):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fuel(rows, rate):\n    if not rows:\n        return []\n    y = [r[2] for r in rows]\n    p = [sum(y)/len(y)]*len(y)\n    for col in (0,1):\n        errors = [a-b for a,b in zip(y,p)]\n        for group in {r[col] for r in rows}:\n            ids = [i for i,r in enumerate(rows) if r[col]==group]\n            change = rate*sum(errors[i] for i in ids)/len(ids)\n            for i in ids:\n                p[i] += change\n    return p\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first pass gives 5, 5 and 8 litres. Those fitted values cannot establish fuel savings. Test on later trips and compare errors with the mean forecast.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu cho 5, 5 và 8 lít. Đội chưa thể dùng số khớp trên tập học để kết luận tiết kiệm dầu. Bạn cần thử trên chuyến sau và so sai số với cách lấy trung bình.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fuel([(1,1,2),(1,2,6),(2,2,10)], 0.5) · Freeze all residuals during a single pass.",
+              "vi": "fuel([(1,1,2),(1,2,6),(2,2,10)], 0.5) · Bạn giữ nguyên phần dư trong suốt một lượt sửa."
+            },
+            "goi": "fuel([(1,1,2),(1,2,6),(2,2,10)], 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "[3.5, 5.75, 8.75]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fuel([(0,0,4),(0,0,8)], 1) · Freeze all residuals during a single pass.",
+              "vi": "fuel([(0,0,4),(0,0,8)], 1) · Bạn giữ nguyên phần dư trong suốt một lượt sửa."
+            },
+            "goi": "fuel([(0,0,4),(0,0,8)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "[6.0, 6.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fuel([(0,1,4),(1,1,8)], 0.5) · Freeze all residuals during a single pass.",
+              "vi": "fuel([(0,1,4),(1,1,8)], 0.5) · Bạn giữ nguyên phần dư trong suốt một lượt sửa."
+            },
+            "goi": "fuel([(0,1,4),(1,1,8)], 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "[5.0, 7.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fuel([], 1) · Freeze all residuals during a single pass.",
+              "vi": "fuel([], 1) · Bạn giữ nguyên phần dư trong suốt một lượt sửa."
+            },
+            "goi": "fuel([], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Refresh the residuals after each tree.|||Bạn cập nhật phần dư sau từng cây."
+        },
+        {
+          "loi": "Apply the rate at both stages.|||Bạn dùng tốc độ học ở cả hai lượt."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Stop at the best stage",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A weather station estimates rainfall in mm from cloud cover. The analyst wants to stop adding trees when the validation error starts to rise, using the whole sequence to find the best stage.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>rain(train, valid)</code> in <code>main.py</code>. Train and valid list (cloud cover in %, rain in mm). A missing measurement is None. Return None if either list is empty or any measurement is missing. Fit GradientBoostingRegressor on train with n_estimators=5, max_depth=1, learning_rate=0.5, loss=\"squared_error\", random_state=42. Use staged_predict on valid. Choose the lowest mean absolute error, breaking ties by earliest stage starting at 1. Return (stage int, validation error in mm as float).</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round floats at the end with round(x, 3). Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import rain; print(rain([(0,0),(100,8)], [(0,2.2),(100,5.8)]))\"</code>. Expect <code>(1, 0.2)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đài khí tượng dự báo lượng mưa theo mm từ độ che phủ mây. Kỹ sư muốn xem đủ các vòng để tìm điểm dừng khi sai số xác nhận bắt đầu tăng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>rain(train, valid)</code> trong <code>main.py</code>. train và valid gồm cặp độ che phủ mây theo % và lượng mưa mm. Ô thiếu ghi None. Một bên rỗng hoặc có ô thiếu thì trả None. Học GradientBoostingRegressor trên train với <code>n_estimators=5, max_depth=1, learning_rate=0.5, loss=\"squared_error\", random_state=42</code>. Dùng staged_predict trên valid. Chọn trung bình lỗi tuyệt đối thấp nhất, hoà lấy vòng sớm nhất, đếm từ 1. Trả tuple số vòng kiểu int và lỗi xác nhận theo mm kiểu float.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn làm tròn các số thực ở cuối bằng round(x, 3) rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import rain; print(rain([(0,0),(100,8)], [(0,2.2),(100,5.8)]))\"</code>. Kết quả cần thấy là <code>(1, 0.2)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "rain([(0,0),(100,8)], [(0,2.2),(100,5.8)])",
+          "output": "(1, 0.2)",
+          "explanation": null
+        },
+        {
+          "input": "rain([(0,0),(100,8)], [(100,7.1)])",
+          "output": "(2, 0.1)",
+          "explanation": null
+        },
+        {
+          "input": "rain([(0,0),(100,8)], [(100,8)])",
+          "output": "(5, 0.125)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Each stage includes all the earlier corrections.|||Mỗi vòng đã tính cả các lần sửa trước.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rain(train, valid):\n    from sklearn.ensemble import GradientBoostingRegressor\n    from sklearn.metrics import mean_absolute_error\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rain(train, valid):\n    from sklearn.ensemble import GradientBoostingRegressor\n    from sklearn.metrics import mean_absolute_error\n    if not train or not valid or any(None in row for row in train+valid):\n        return None\n    m = GradientBoostingRegressor(n_estimators=5,max_depth=1,learning_rate=0.5,loss='squared_error',random_state=42)\n    m.fit([[x] for x,y in train],[y for x,y in train])\n    scores = [mean_absolute_error([y for x,y in valid],p) for p in m.staged_predict([[x] for x,y in valid])]\n    return scores.index(min(scores))+1,round(float(min(scores)),3)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first stage predicts 2 and 6 mm, closer to the observations than later stages. The station needs a final period before using the forecast. Check heavy rain separately and compare a histogram model that can handle missing inputs, such as HistGradientBoostingRegressor.</p>",
+      "solutionExplanationHtmlVi": "<p>Vòng đầu dự báo 2 và 6 mm, gần số đo hơn các vòng sau. Đài cần một giai đoạn kiểm cuối trước khi dùng dự báo. Đội nên kiểm riêng ngày mưa lớn và so với biến thể chia khoảng nhận được đầu vào thiếu như HistGradientBoostingRegressor.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rain([(0,0),(100,8)], [(0,2.2),(100,5.8)]) · Each stage includes all the earlier corrections.",
+              "vi": "rain([(0,0),(100,8)], [(0,2.2),(100,5.8)]) · Mỗi vòng đã tính cả các lần sửa trước."
+            },
+            "goi": "rain([(0,0),(100,8)], [(0,2.2),(100,5.8)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 0.2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rain([(0,0),(100,8)], [(100,7.1)]) · Each stage includes all the earlier corrections.",
+              "vi": "rain([(0,0),(100,8)], [(100,7.1)]) · Mỗi vòng đã tính cả các lần sửa trước."
+            },
+            "goi": "rain([(0,0),(100,8)], [(100,7.1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 0.1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rain([(0,0),(100,8)], [(100,8)]) · Each stage includes all the earlier corrections.",
+              "vi": "rain([(0,0),(100,8)], [(100,8)]) · Mỗi vòng đã tính cả các lần sửa trước."
+            },
+            "goi": "rain([(0,0),(100,8)], [(100,8)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(5, 0.125)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rain([(0,3)], [(5,1)]) · Each stage includes all the earlier corrections.",
+              "vi": "rain([(0,3)], [(5,1)]) · Mỗi vòng đã tính cả các lần sửa trước."
+            },
+            "goi": "rain([(0,3)], [(5,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 2.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rain([(0,3)], [(None,1)]) · Each stage includes all the earlier corrections.",
+              "vi": "rain([(0,3)], [(None,1)]) · Mỗi vòng đã tính cả các lần sửa trước."
+            },
+            "goi": "rain([(0,3)], [(None,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rain([(0,None)], [(0,2)]) · Each stage includes all the earlier corrections.",
+              "vi": "rain([(0,None)], [(0,2)]) · Mỗi vòng đã tính cả các lần sửa trước."
+            },
+            "goi": "rain([(0,None)], [(0,2)])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rain([], []) · Each stage includes all the earlier corrections.",
+              "vi": "rain([], []) · Mỗi vòng đã tính cả các lần sửa trước."
+            },
+            "goi": "rain([], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choose on validation data.|||Bạn chọn theo tập xác nhận."
+        },
+        {
+          "loi": "Count the first update as stage one.|||Bạn tính lần cập nhật đầu là vòng 1."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

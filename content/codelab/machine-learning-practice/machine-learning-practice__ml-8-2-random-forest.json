@@ -1,0 +1,372 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-8-2-random-forest",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-8-2-random-forest"
+  },
+  "exercises": [
+    {
+      "title": "A vote at the mushroom farm",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>Three trees estimate the chance of mould. The forest averages probabilities, while the foreman votes by counting scores above 0.5. The trees share a blind spot if all miss the same strain.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>round(mean,2)</code>, <code>mean&gt;0.5</code>, <code>sum(p&gt;0.5 for p in scores)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>3 cây ước lượng xác suất mốc. Rừng lấy trung bình xác suất, còn quản đốc đếm số cây cho điểm trên 0,5 để bỏ phiếu. Nếu cả 3 cây đều bỏ sót cùng một giống nấm thì lấy trung bình vẫn khó sửa lỗi chung ấy.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>round(mean,2)</code>, <code>mean&gt;0.5</code>, <code>sum(p&gt;0.5 for p in scores)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "The forest uses the strength of each opinion.|||Rừng giữ cả mức độ chắc chắn của từng cây.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "scores = [0.6,0.6,0.0]\nmean = sum(scores)/len(scores)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "scores = [0.6,0.6,0.0]\nmean = sum(scores)/len(scores)\n\ndef predict():\n    return (0.4, False, 2)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two votes favour mould but the mean is only 0.4. The farm needs labelled trays before relying on this score. Check the error by strain and compare several seeds.</p>",
+      "solutionExplanationHtmlVi": "<p>Có 2 phiếu nghi mốc nhưng điểm trung bình chỉ đạt 0,4. Trại cần khay đã kiểm mốc trước khi dùng điểm này. Đội nên xem lỗi theo giống nấm và so kết quả với nhiều hạt giống ngẫu nhiên.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · round(mean,2) · The forest uses the strength of each opinion.",
+              "vi": "predict()[0] · round(mean,2) · Rừng giữ cả mức độ chắc chắn của từng cây."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · mean>0.5 · The forest uses the strength of each opinion.",
+              "vi": "predict()[1] · mean>0.5 · Rừng giữ cả mức độ chắc chắn của từng cây."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(p>0.5 for p in scores) · The forest uses the strength of each opinion.",
+              "vi": "predict()[2] · sum(p>0.5 for p in scores) · Rừng giữ cả mức độ chắc chắn của từng cây."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · The forest uses the strength of each opinion.",
+              "vi": "predict() · Rừng giữ cả mức độ chắc chắn của từng cây."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.4, False, 2)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Average scores before thresholding.|||Bạn lấy trung bình trước khi so ngưỡng."
+        },
+        {
+          "loi": "Count votes separately.|||Bạn đếm riêng số phiếu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Draws with replacement",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A bakery checks loaves for hollow centres. Each tree draws as many loaf IDs as there are loaves, replacing the slip after each draw. A loaf can appear twice or stay outside the sample.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>bootstrap(labels)</code> in <code>main.py</code>. Labels lists flags 0 or 1. Draw as many zero-based indices as there are labels using sklearn.utils.resample on list(range(len(labels))) with replace=True and random_state=42. Return (number of distinct loaves, missing indices in increasing order, float defect fraction in the draw). Empty inputs give None.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import bootstrap; print(bootstrap([1,0,0,1]))\"</code>. Expect <code>(3, [1], 0.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Lò bánh kiểm ổ bánh bị rỗng ruột. Mỗi cây rút số phiếu bằng số ổ bánh và trả phiếu sau từng lượt. Một ổ có thể xuất hiện 2 lần hoặc vắng mặt trong mẫu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>bootstrap(labels)</code> trong <code>main.py</code>. labels liệt kê cờ lỗi 0 hoặc 1. Dùng sklearn.utils.resample trên list(range(len(labels))) với replace=True và random_state=42, rút số chỉ số bằng độ dài labels. Trả tuple số ổ khác nhau kiểu int, danh sách chỉ số vắng theo thứ tự tăng và tỷ lệ lỗi trong mẫu kiểu float. Dữ liệu rỗng trả None.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import bootstrap; print(bootstrap([1,0,0,1]))\"</code>. Kết quả cần thấy là <code>(3, [1], 0.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "bootstrap([1,0,0,1])",
+          "output": "(3, [1], 0.5)",
+          "explanation": null
+        },
+        {
+          "input": "bootstrap([0,1,1])",
+          "output": "(2, [1], 0.6666666666666666)",
+          "explanation": null
+        },
+        {
+          "input": "bootstrap([0,0])",
+          "output": "(2, [], 0.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Track the IDs and the draws separately.|||Bạn theo dõi riêng mã ổ bánh và lượt rút.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def bootstrap(labels):\n    from sklearn.utils import resample\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def bootstrap(labels):\n    from sklearn.utils import resample\n    if not labels:\n        return None\n    draws = resample(list(range(len(labels))),replace=True,random_state=42)\n    seen = set(draws)\n    missing = [i for i in range(len(labels)) if i not in seen]\n    return len(seen),missing,sum(labels[i] for i in draws)/len(draws)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The third loaf counts twice and the second stays out. One sample cannot establish the bakery’s defect rate. Check new loaves and how much the trees disagree.</p>",
+      "solutionExplanationHtmlVi": "<p>Ổ thứ 3 được tính 2 lần còn ổ thứ 2 nằm ngoài mẫu. Lò chưa thể lấy mẫu này làm tỷ lệ lỗi chung. Thợ cần kiểm ổ mới và xem các cây bất đồng đến đâu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bootstrap([1,0,0,1]) · Track the IDs and the draws separately.",
+              "vi": "bootstrap([1,0,0,1]) · Bạn theo dõi riêng mã ổ bánh và lượt rút."
+            },
+            "goi": "bootstrap([1,0,0,1])",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, [1], 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bootstrap([0,1,1]) · Track the IDs and the draws separately.",
+              "vi": "bootstrap([0,1,1]) · Bạn theo dõi riêng mã ổ bánh và lượt rút."
+            },
+            "goi": "bootstrap([0,1,1])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, [1], 0.6666666666666666)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bootstrap([0,0]) · Track the IDs and the draws separately.",
+              "vi": "bootstrap([0,0]) · Bạn theo dõi riêng mã ổ bánh và lượt rút."
+            },
+            "goi": "bootstrap([0,0])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, [], 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bootstrap([0,0,0,0,1]) · Track the IDs and the draws separately.",
+              "vi": "bootstrap([0,0,0,0,1]) · Bạn theo dõi riêng mã ổ bánh và lượt rút."
+            },
+            "goi": "bootstrap([0,0,0,0,1])",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, [0, 1], 0.6)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bootstrap([]) · Track the IDs and the draws separately.",
+              "vi": "bootstrap([]) · Bạn theo dõi riêng mã ổ bánh và lượt rút."
+            },
+            "goi": "bootstrap([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep repeated draws in the rate.|||Bạn giữ lượt rút lặp khi tính tỷ lệ."
+        },
+        {
+          "loi": "Count distinct IDs.|||Bạn đếm mã khác nhau."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two copies of a signal",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A cider press records acidity twice in different units. The engineer checks whether the forest still ranks the right batches when both columns move together. Each split considers one randomly chosen feature.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>cider(train, valid)</code> in <code>main.py</code>. Train and valid list (acidity in g/L, acidity in mg/L, reject flag 0 or 1), with both classes in each nonempty list. Fit RandomForestClassifier on train with 9 trees, max_features=1, bootstrap=False, max_depth=2 and random_state=42. On valid, reverse both input columns together, keeping labels fixed. Return (original AUC, original minus reversed AUC, bool that the sum of feature_importances_ exceeds 0.9). Use class 1 probabilities and roc_auc_score, which credits half for tied pairs. Either list empty gives None.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import cider; print(cider([(1,1000,0),(3,3000,1)], [(1,1000,0),(3,3000,1)]))\"</code>. Expect <code>(1.0, 1.0, True)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng ép táo ghi độ axit bằng 2 đơn vị. Kỹ sư muốn biết rừng còn xếp đúng các mẻ không khi tráo cả hai cột cùng lúc. Mỗi lần chia, cây xét 1 đặc trưng chọn ngẫu nhiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>cider(train, valid)</code> trong <code>main.py</code>. train và valid gồm bộ độ axit g/L, độ axit mg/L và cờ loại 0 hoặc 1, đủ hai lớp nếu có dữ liệu. Học RandomForestClassifier trên train với n_estimators=9, max_features=1, bootstrap=False, max_depth=2 và random_state=42. Trên valid, đảo thứ tự hàng của cả hai cột đầu vào cùng lúc, giữ nhãn cố định. Trả tuple AUC gốc, AUC gốc trừ AUC sau đảo kiểu float và cờ bool báo tổng feature_importances_ vượt 0,9. Dùng xác suất lớp 1 và roc_auc_score, tính nửa điểm cho cặp hoà. Một bên rỗng trả None.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import cider; print(cider([(1,1000,0),(3,3000,1)], [(1,1000,0),(3,3000,1)]))\"</code>. Kết quả cần thấy là <code>(1.0, 1.0, True)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "cider([(1,1000,0),(3,3000,1)], [(1,1000,0),(3,3000,1)])",
+          "output": "(1.0, 1.0, True)",
+          "explanation": null
+        },
+        {
+          "input": "cider([(1,1000,0),(3,3000,1)], [(3,3000,0),(1,1000,1)])",
+          "output": "(0.0, -1.0, True)",
+          "explanation": null
+        },
+        {
+          "input": "cider([(1,1000,0),(3,3000,1)], [(1,1000,1),(1,1000,0)])",
+          "output": "(0.5, 0.0, True)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Keep the model fixed and compare the two rankings.|||Bạn giữ nguyên rừng rồi so hai cách xếp hạng.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cider(train, valid):\n    from sklearn.ensemble import RandomForestClassifier\n    from sklearn.metrics import roc_auc_score\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cider(train, valid):\n    from sklearn.ensemble import RandomForestClassifier\n    from sklearn.metrics import roc_auc_score\n    if not train or not valid:\n        return None\n    forest = RandomForestClassifier(n_estimators=9,max_features=1,bootstrap=False,max_depth=2,random_state=42)\n    forest.fit([r[:2] for r in train],[r[2] for r in train])\n    x = [r[:2] for r in valid]\n    y = [r[2] for r in valid]\n    def score(data):\n        return float(roc_auc_score(y,forest.predict_proba(data)[:,1]))\n    return score(x),score(x)-score(x[::-1]),bool(sum(forest.feature_importances_)>0.9)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Reversing both copies turns a perfect ranking into its reverse. The press needs more batches before using this forest. Check other permutations and test any proposed change to acidity separately.</p>",
+      "solutionExplanationHtmlVi": "<p>Đảo cả hai bản khiến thứ tự đúng hoàn toàn thành ngược hẳn. Xưởng cần thêm mẻ trước khi dùng rừng này. Đội nên thử nhiều hoán vị và kiểm riêng tác dụng của việc thay đổi độ axit.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cider([(1,1000,0),(3,3000,1)], [(1,1000,0),(3,3000,1)]) · Keep the model fixed and compare the two rankings.",
+              "vi": "cider([(1,1000,0),(3,3000,1)], [(1,1000,0),(3,3000,1)]) · Bạn giữ nguyên rừng rồi so hai cách xếp hạng."
+            },
+            "goi": "cider([(1,1000,0),(3,3000,1)], [(1,1000,0),(3,3000,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 1.0, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cider([(1,1000,0),(3,3000,1)], [(3,3000,0),(1,1000,1)]) · Keep the model fixed and compare the two rankings.",
+              "vi": "cider([(1,1000,0),(3,3000,1)], [(3,3000,0),(1,1000,1)]) · Bạn giữ nguyên rừng rồi so hai cách xếp hạng."
+            },
+            "goi": "cider([(1,1000,0),(3,3000,1)], [(3,3000,0),(1,1000,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, -1.0, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cider([(1,1000,0),(3,3000,1)], [(1,1000,1),(1,1000,0)]) · Keep the model fixed and compare the two rankings.",
+              "vi": "cider([(1,1000,0),(3,3000,1)], [(1,1000,1),(1,1000,0)]) · Bạn giữ nguyên rừng rồi so hai cách xếp hạng."
+            },
+            "goi": "cider([(1,1000,0),(3,3000,1)], [(1,1000,1),(1,1000,0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 0.0, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cider([(1,1000,0),(3,3000,1)], [(1,1000,0),(3,3000,1),(3,3000,0),(1,1000,1)]) · Keep the model fixed and compare the two rankings.",
+              "vi": "cider([(1,1000,0),(3,3000,1)], [(1,1000,0),(3,3000,1),(3,3000,0),(1,1000,1)]) · Bạn giữ nguyên rừng rồi so hai cách xếp hạng."
+            },
+            "goi": "cider([(1,1000,0),(3,3000,1)], [(1,1000,0),(3,3000,1),(3,3000,0),(1,1000,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 0.0, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cider([], []) · Keep the model fixed and compare the two rankings.",
+              "vi": "cider([], []) · Bạn giữ nguyên rừng rồi so hai cách xếp hạng."
+            },
+            "goi": "cider([], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Move both copies together.|||Bạn tráo cùng lúc cả hai bản."
+        },
+        {
+          "loi": "Keep the label order fixed.|||Bạn giữ nguyên thứ tự nhãn."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

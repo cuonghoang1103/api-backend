@@ -15,6 +15,7 @@
  *   ], truc: ['x label', 'nhãn trục x', 'y label', 'nhãn trục y'], vuong: true },
  *   'EN: what the picture shows', 'VI: hình cho thấy gì')
  *
+ * Cột theo nhóm (không phải số đo) thì đặt tên từng nhóm thay cho số ở trục ngang: tenX: [[1, ['came', 'tới']], [2, ['no-show', 'vắng']]].
  * Trục dọc chỉ để xếp hàng (không có đơn vị) thì để trống hai tên trục dọc: truc: ['Bookings', 'Lượt đặt', '', ''] ⇒ máy bỏ số ở trục dọc.
  *
  * Trả [en, vi] như mọi hàm trong _chung. Hình là <img> dữ liệu SVG (bộ lọc HTML của trang học gỡ <svg> trần) có nền giấy ô ly riêng nên đọc
@@ -27,7 +28,7 @@ const BUOC = [0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000,
 
 function buocChia(khoang, soVach) { return BUOC.find((b) => khoang / b <= soVach) ?? khoang / soVach; }
 
-export function svgToan({ x = [-1, 6], y = [-1, 6], rong = 420, cao, vuong = false, ve = [], truc, luoi = true, soTruc = true }, ngonNgu) {
+export function svgToan({ x = [-1, 6], y = [-1, 6], rong = 420, cao, vuong = false, ve = [], truc, luoi = true, soTruc = true, tenX }, ngonNgu) {
   // Nhãn chỉ khai một lần cho cả hai tiếng mà là con số thì bản Việt đổi dấu chấm thập phân thành dấu phẩy.
   const phay = (s) => (ngonNgu ? String(s).replace(/^([^\d(]*\d+)\.(\d+\s*%?)$/, '$1,$2') : String(s));
   const chon = (c) => (Array.isArray(c) ? c[ngonNgu] : phay(c));
@@ -42,7 +43,8 @@ export function svgToan({ x = [-1, 6], y = [-1, 6], rong = 420, cao, vuong = fal
   const ra = []; const nhan = [];
   const bx = buocChia(x[1] - x[0], 9), by = buocChia(y[1] - y[0], 8);
   const vach = (a, b, k) => { const r = []; for (let i = Math.ceil(a / k - 1e-9); i * k <= b + 1e-9; i++) r.push(+(i * k).toFixed(4)); return r; };
-  for (const v of vach(x[0], x[1], bx)) { if (luoi) ra.push(`<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${so(T + h)}" stroke="#dbe4ee"/>`); if (soTruc) nhan.push(`<text x="${X(v)}" y="${so(T + h + 15)}" text-anchor="middle" fill="#475569" font-size="11">${phay(v).replace('-', '−')}</text>`); }
+  for (const [v, ten] of tenX ?? []) nhan.push(`<text x="${X(v)}" y="${so(T + h + 15)}" text-anchor="middle" fill="#334155" font-size="12">${thoat(chon(ten))}</text>`);
+  if (!tenX) for (const v of vach(x[0], x[1], bx)) { if (luoi) ra.push(`<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${so(T + h)}" stroke="#dbe4ee"/>`); if (soTruc) nhan.push(`<text x="${X(v)}" y="${so(T + h + 15)}" text-anchor="middle" fill="#475569" font-size="11">${phay(v).replace('-', '−')}</text>`); }
   for (const v of vach(y[0], y[1], by)) { if (luoi && (soDoc || !soTruc)) ra.push(`<line x1="${L}" y1="${Y(v)}" x2="${so(L + w)}" y2="${Y(v)}" stroke="#dbe4ee"/>`); if (soDoc) nhan.push(`<text x="${L - 6}" y="${so(Y(v) + 4)}" text-anchor="end" fill="#475569" font-size="11">${phay(v).replace('-', '−')}</text>`); }
   if (y[0] <= 0 && y[1] >= 0) ra.push(`<line x1="${L}" y1="${Y(0)}" x2="${so(L + w)}" y2="${Y(0)}" stroke="#94a3b8" stroke-width="1.4"/>`);
   if (x[0] <= 0 && x[1] >= 0) ra.push(`<line x1="${X(0)}" y1="${T}" x2="${X(0)}" y2="${so(T + h)}" stroke="#94a3b8" stroke-width="1.4"/>`);
@@ -82,5 +84,5 @@ const goi = (svg) => 'data:image/svg+xml,' + svg.replace(/[%#<>"&?\r\n]/g, (c) =
 
 export function hinh(o, en, vi) {
   if (!en || !vi || en.length < 20 || vi.length < 20) throw new Error('hinh: thiếu lời tả hình hai tiếng (từ 20 ký tự)');
-  return [en, vi].map((t, i) => `<p style="text-align:center"><img class="hinh-toan" src="${goi(svgToan(o, i))}" alt="${thoat(t)}"><br><small>${thoat(t)}</small></p>`);
+  return [en, vi].map((t, i) => `<p style="text-align:center"><img class="hinh-toan" style="margin:0 auto 6px" src="${goi(svgToan(o, i))}" alt="${thoat(t)}"><small>${thoat(t)}</small></p>`);
 }

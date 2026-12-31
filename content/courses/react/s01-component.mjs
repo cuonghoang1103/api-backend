@@ -2772,8 +2772,8 @@ ${slide('rx-01', 28, 'Bảng tra nhanh Chương 1')}
           {
             question: 'A teammate writes function theBacSi() { return <article>BS. Nguyễn Minh An</article>; } and renders it as <theBacSi />, silencing TypeScript with @ts-expect-error. What does the page contain?|||Một bạn cùng nhóm viết function theBacSi() { return <article>BS. Nguyễn Minh An</article>; } rồi vẽ nó bằng <theBacSi />, tắt lỗi TypeScript bằng @ts-expect-error. Trang chứa gì?',
             options: [
-              'The article with the doctor’s name — React finds the function by name regardless of case|||Thẻ article có tên bác sĩ — React tìm hàm theo tên, không phân biệt hoa thường',
-              'An empty unknown element <thebacsi></thebacsi>; the function never runs, and the console shows casing warnings|||Một thẻ lạ rỗng <thebacsi></thebacsi>; hàm không hề chạy, console hiện cảnh báo về chữ hoa/thường',
+              'An article with the doctor\'s name from the function\'s return value|||Một thẻ article có tên bác sĩ do hàm trả về',
+              'An empty element named thebacsi because JSX treats the name as a tag|||Phần tử thebacsi rỗng vì JSX coi tên này là thẻ',
               'Nothing: React throws an error and the whole page goes blank|||Không có gì: React ném lỗi và cả trang trắng',
               'The text "theBacSi" printed as plain text|||Chữ "theBacSi" in ra dưới dạng văn bản thường',
             ],
@@ -2796,10 +2796,10 @@ ${slide('rx-01', 28, 'Bảng tra nhanh Chương 1')}
           {
             question: 'Inside FormSai, a teammate defines function ONhap() { return <input />; } and renders <ONhap /> next to a button that makes FormSai re-render. A user types "đau đầu" into the input, then clicks the button. What is in the input now?|||Bên trong FormSai, một bạn định nghĩa function ONhap() { return <input />; } và vẽ <ONhap /> cạnh một nút bấm làm FormSai render lại. Người dùng gõ "đau đầu" vào ô nhập rồi bấm nút. Ô nhập giờ chứa gì?',
             options: [
-              'Nothing — ONhap is a new function on every render, so React replaces the input with a new, empty one|||Trống — mỗi lần render ONhap là một hàm mới, nên React thay ô nhập bằng một ô mới, trống',
-              '"đau đầu" — an uncontrolled input keeps its own text|||"đau đầu" — ô nhập không kiểm soát tự giữ chữ của nó',
-              'React throws "components cannot be defined inside components"|||React ném lỗi "không được định nghĩa component bên trong component"',
-              '"đau đầu", but the cursor leaves the input|||"đau đầu", nhưng con trỏ rời khỏi ô nhập',
+              'The input is empty because React remounts ONhap|||Ô nhập trống vì React mount lại ONhap',
+              'The input still contains “đau đầu” because it manages its own value|||Ô nhập còn “đau đầu” vì tự quản lý giá trị',
+              'The input disappears because React rejects nested component definitions|||Ô nhập biến mất vì React từ chối định nghĩa component lồng nhau',
+              'The input keeps “đau đầu” because React only moves focus to the button|||Ô nhập giữ “đau đầu” vì React chỉ chuyển focus sang nút',
             ],
             correctIndex: 0,
             points: 1,
@@ -2808,10 +2808,10 @@ ${slide('rx-01', 28, 'Bảng tra nhanh Chương 1')}
           {
             question: 'TheBacSi has interface TheBacSiProps { bacSi: BacSi; noiBat?: boolean }. Someone writes <TheBacSi bacSi={bs} noiBat="true" />. What happens when you run npx tsc -b?|||TheBacSi có interface TheBacSiProps { bacSi: BacSi; noiBat?: boolean }. Có người viết <TheBacSi bacSi={bs} noiBat="true" />. Chạy npx tsc -b thì sao?',
             options: [
-              'Nothing — the string "true" is converted to the boolean true|||Không có gì — chuỗi "true" được đổi thành boolean true',
-              'No tsc error, but PropTypes prints a warning in the browser console|||tsc không lỗi, nhưng PropTypes in cảnh báo trên console trình duyệt',
-              'error TS2322: Type ‘string’ is not assignable to type ‘boolean | undefined’.|||error TS2322: Type ‘string’ is not assignable to type ‘boolean | undefined’.',
-              'error TS2741: Property ‘noiBat’ is missing|||error TS2741: Property ‘noiBat’ is missing',
+              'No error because JSX converts the string to a boolean|||Không lỗi vì JSX chuyển chuỗi thành boolean',
+              'A warning because PropTypes checks the value at build time|||Cảnh báo vì PropTypes kiểm tra giá trị khi build',
+              'TS2322 because a string cannot be assigned to a boolean prop|||TS2322 vì không thể gán chuỗi cho prop kiểu boolean',
+              'TS2741 because TypeScript treats noiBat as a missing required prop|||TS2741 vì TypeScript xem noiBat là prop bắt buộc bị thiếu',
             ],
             correctIndex: 2,
             points: 1,
@@ -2820,10 +2820,10 @@ ${slide('rx-01', 28, 'Bảng tra nhanh Chương 1')}
           {
             question: 'function SoLich({ soLich }: { soLich: number }) { return <div>{soLich && <p>Bạn có {soLich} lịch hẹn</p>}</div>; } is rendered with soLich={0}. What does the user see?|||function SoLich({ soLich }: { soLich: number }) { return <div>{soLich && <p>Bạn có {soLich} lịch hẹn</p>}</div>; } được vẽ với soLich={0}. Người dùng thấy gì?',
             options: [
-              'Nothing — 0 is falsy, so React renders nothing|||Không có gì — 0 là falsy nên React không vẽ gì',
-              'A lone "0"|||Một chữ "0" trơ trọi',
+              'An empty div|||Một div rỗng',
+              'A lone digit 0|||Một chữ số 0',
               'The word "false"|||Chữ "false"',
-              '"Bạn có 0 lịch hẹn"|||"Bạn có 0 lịch hẹn"',
+              'The text "Bạn có 0 lịch hẹn"|||Dòng chữ "Bạn có 0 lịch hẹn"',
             ],
             correctIndex: 1,
             points: 1,
@@ -2832,10 +2832,10 @@ ${slide('rx-01', 28, 'Bảng tra nhanh Chương 1')}
           {
             question: 'A child component receives danhSach: BacSi[] and does const sx = danhSach.sort((a, b) => b.namKinhNghiem - a.namKinhNghiem); to show the most experienced first. What happens to the parent’s array?|||Một component con nhận danhSach: BacSi[] và viết const sx = danhSach.sort((a, b) => b.namKinhNghiem - a.namKinhNghiem); để hiện người nhiều kinh nghiệm nhất trước. Mảng của cha ra sao?',
             options: [
-              'It is reordered too: sort changes the array in place, and the child holds the same array as the parent|||Cũng bị đảo thứ tự: sort sửa mảng tại chỗ, và con giữ đúng mảng của cha',
-              'Unchanged: React gives each child its own copy of props|||Không đổi: React đưa cho mỗi con một bản chép riêng của props',
-              'Unchanged, because React throws "cannot assign to read-only property"|||Không đổi, vì React ném lỗi "không gán được vào thuộc tính chỉ đọc"',
-              'tsc refuses to compile, because props are readonly in TypeScript|||tsc từ chối biên dịch, vì props là readonly trong TypeScript',
+              'It changes because sort mutates the same array that the parent still holds|||Mảng đổi vì sort sửa trực tiếp mảng mà component cha đang giữ',
+              'It stays unchanged because React copies the array when passing props|||Mảng giữ nguyên vì React sao chép mảng khi truyền props',
+              'It stays unchanged because React freezes arrays passed as props|||Mảng giữ nguyên vì React đóng băng mảng truyền qua props',
+              'It stays unchanged because TypeScript rejects sort on a prop|||Mảng giữ nguyên vì TypeScript từ chối sort trên prop',
             ],
             correctIndex: 0,
             points: 1,
@@ -2844,10 +2844,10 @@ ${slide('rx-01', 28, 'Bảng tra nhanh Chương 1')}
           {
             question: 'A list of doctors uses key={index}; each row has an uncontrolled <input> for a note. The user types "dị ứng penicillin" for BS. Nguyễn Minh An (first row), then a new doctor is inserted at the top. Where is the note now?|||Danh sách bác sĩ dùng key={index}; mỗi dòng có một <input> không kiểm soát để ghi chú. Người dùng gõ "dị ứng penicillin" cho BS. Nguyễn Minh An (dòng đầu), rồi một bác sĩ mới được chèn lên đầu. Ghi chú giờ ở đâu?',
             options: [
-              'Still next to BS. Nguyễn Minh An — React tracks the data|||Vẫn cạnh BS. Nguyễn Minh An — React bám theo dữ liệu',
-              'Gone from every row — the list is rebuilt|||Mất khỏi mọi dòng — danh sách bị dựng lại',
-              'Next to BS. Nguyễn Minh An, but React logs a key warning|||Cạnh BS. Nguyễn Minh An, nhưng React in cảnh báo về key',
-              'Next to the newly inserted doctor|||Cạnh bác sĩ vừa được chèn vào',
+              'Next to BS. Nguyễn Minh An because React tracks the data|||Bên cạnh BS. Nguyễn Minh An vì React theo dõi dữ liệu',
+              'Next to no doctor because React rebuilds all inputs from scratch|||Không cạnh bác sĩ nào vì React dựng lại mọi ô nhập từ đầu',
+              'Next to the last doctor because React moves the note to the end|||Bên cạnh bác sĩ cuối vì React chuyển ghi chú xuống cuối',
+              'Next to the new doctor because the first row keeps its key|||Bên cạnh bác sĩ mới vì dòng đầu giữ nguyên key',
             ],
             correctIndex: 3,
             points: 1,
@@ -2856,10 +2856,10 @@ ${slide('rx-01', 28, 'Bảng tra nhanh Chương 1')}
           {
             question: 'Doctors come from the clinic’s API. Doctors can be filtered, sorted and removed, and two doctors may have the same name. Which key should the list use?|||Danh sách bác sĩ đến từ API của phòng khám. Bác sĩ có thể được lọc, sắp xếp và xoá, và hai bác sĩ có thể trùng tên. Danh sách nên dùng key nào?',
             options: [
-              'key={index} — it is unique and never undefined|||key={index} — nó duy nhất và không bao giờ undefined',
-              'key={Math.random()} — it is always unique|||key={Math.random()} — lúc nào cũng duy nhất',
-              'key={bs.id} — the id from the data|||key={bs.id} — id có trong dữ liệu',
-              'key={bs.ten} — names are readable in DevTools|||key={bs.ten} — tên đọc được trong DevTools',
+              'key={index} because positions are unique|||key={index} vì vị trí không trùng nhau',
+              'key={Math.random()} because each render gets fresh keys|||key={Math.random()} vì mỗi lần render đều có key mới',
+              'key={bs.id} because it stays with the same doctor|||key={bs.id} vì key gắn với cùng một bác sĩ',
+              'key={bs.ten} because it identifies the doctor by name|||key={bs.ten} vì key nhận diện bác sĩ theo tên',
             ],
             correctIndex: 2,
             points: 1,
@@ -2868,10 +2868,10 @@ ${slide('rx-01', 28, 'Bảng tra nhanh Chương 1')}
           {
             question: 'function DongBacSi(props: { ten: string }) { return <li>{props.ten} ({props.key})</li>; } is rendered as <DongBacSi key="bs-1" ten="BS. Nguyễn Minh An" />. What happens?|||function DongBacSi(props: { ten: string }) { return <li>{props.ten} ({props.key})</li>; } được vẽ bằng <DongBacSi key="bs-1" ten="BS. Nguyễn Minh An" />. Chuyện gì xảy ra?',
             options: [
-              'It shows "BS. Nguyễn Minh An (bs-1)"|||Hiện "BS. Nguyễn Minh An (bs-1)"',
-              'tsc reports TS2339 (Property ‘key’ does not exist), and at run time key is not in props|||tsc báo TS2339 (Property ‘key’ does not exist), và lúc chạy key không có trong props',
-              'tsc accepts it because every component has a key prop|||tsc chấp nhận vì component nào cũng có prop key',
-              'React throws "key is a reserved prop"|||React ném lỗi "key là prop dành riêng"',
+              'TypeScript accepts key and displays the doctor id in parentheses|||TypeScript chấp nhận key và hiện ID bác sĩ trong ngoặc',
+              'TypeScript reports TS2339 because key is reserved and never reaches props|||TypeScript báo TS2339 vì key là thuộc tính riêng của React, không vào props',
+              'TypeScript accepts key because JSX adds it to every component\'s props|||TypeScript chấp nhận key vì JSX thêm nó vào props của mỗi component',
+              'TypeScript reports an error because key is missing from the JSX tag|||TypeScript báo lỗi vì thẻ JSX thiếu key',
             ],
             correctIndex: 1,
             points: 1,
@@ -2880,8 +2880,8 @@ ${slide('rx-01', 28, 'Bảng tra nhanh Chương 1')}
           {
             question: 'In a Vitest project (default config, globals: false), App.test.tsx has two tests that each render <App />. The second one expects 6 cards but gets 12. What is the most likely cause?|||Trong một dự án Vitest (cấu hình mặc định, globals: false), App.test.tsx có hai test, mỗi test vẽ <App />. Test thứ hai chờ 6 thẻ nhưng nhận 12. Nguyên nhân khả dĩ nhất?',
             options: [
-              'The DOM from the first test was never cleaned up: Testing Library only auto-registers cleanup when afterEach is global|||DOM của test thứ nhất không được dọn: Testing Library chỉ tự đăng ký cleanup khi afterEach là biến toàn cục',
-              'StrictMode renders every component twice, so there are always 12 cards in tests|||StrictMode vẽ mỗi component hai lần, nên trong test luôn có 12 thẻ',
+              'The first test left its cards in the DOM because cleanup was not registered|||Test đầu để lại các thẻ trong DOM vì chưa đăng ký cleanup',
+              'StrictMode mounted two copies of the card list in the second test|||StrictMode mount hai bản danh sách thẻ ở test thứ hai',
               'Vitest runs the two tests of a file in parallel in the same DOM|||Vitest chạy song song hai test của một file trong cùng một DOM',
               'The data file was imported twice, so the array has 12 doctors|||File dữ liệu bị import hai lần nên mảng có 12 bác sĩ',
             ],

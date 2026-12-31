@@ -1436,31 +1436,31 @@ ${giai('Xem lời giải (hãy tự làm trước!)', `<p>Các tệp thêm vào 
 const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ14 = [
   Q('A controller calls this.gui(...) where gui is @Async. What did the measurement show?|||Controller gọi this.gui(...) trong đó gui có @Async. Phép đo cho thấy gì?', [
-    'The email ran on task-1 and the request took 6 ms|||Email chạy trên task-1 và request mất 6 ms',
-    'The call skipped the proxy: 2,007 ms on the request thread|||Lời gọi đi vòng qua proxy: 2.007 ms trên luồng request',
+    'The task ran on task-1 and the request took 6 ms|||Tác vụ chạy trên task-1 và request mất 6 ms',
+    'The request thread ran the task for 2,007 ms|||Luồng xử lý request chạy tác vụ trong 2.007 ms',
     'Spring threw an exception at startup|||Spring ném exception lúc khởi động',
-    'The email was never sent|||Email không bao giờ được gửi',
+    'The request ended before the mail task started|||Request kết thúc trước khi tác vụ gửi mail bắt đầu',
   ], 1),
   Q('Boot 4 default async executor, 100 jobs of 1 second each. How long until all finished?|||Executor async mặc định của Boot 4, 100 việc mỗi việc 1 giây. Bao lâu thì xong hết?', [
-    '≈1 s: one thread per job|||≈1 giây: mỗi việc một luồng',
-    '≈13 s: 8 core threads, unbounded queue|||≈13 giây: 8 luồng lõi, hàng đợi vô hạn',
-    '≈4 s, and 72 jobs rejected|||≈4 giây, và 72 việc bị từ chối',
-    '≈100 s: one thread|||≈100 giây: một luồng',
+    'About 1 s with one worker per job|||Khoảng 1 giây với mỗi tác vụ một worker',
+    'About 13 s with eight workers|||Khoảng 13 giây với tám worker',
+    'About 20 s with a pool of five workers|||Khoảng 20 giây với nhóm năm worker',
+    'About 100 s with a single worker|||Khoảng 100 giây với một worker',
   ], 1),
   Q('MODE_INHERITABLETHREADLOCAL with a pool of 2 threads; An calls twice, then Bình calls. Whom did Bình\'s async job see?|||MODE_INHERITABLETHREADLOCAL với pool 2 luồng; An gọi hai lần, rồi Bình gọi. Việc async của Bình thấy ai?', [
-    'Bình|||Bình', 'null|||null', 'An|||An', 'The manager account|||Tài khoản quản lý',
+    'The user Bình|||Người dùng Bình', 'No user|||Không có người dùng', 'The user An|||Người dùng An', 'The user Mai|||Người dùng Mai',
   ], 2),
   Q('Two @Scheduled methods: a 5-second report and a 1-second heartbeat, default Boot scheduler. How often did the heartbeat run?|||Hai phương thức @Scheduled: báo cáo 5 giây và nhịp tim 1 giây, scheduler mặc định của Boot. Nhịp tim chạy bao lâu một lần?', [
-    'Every second, on its own thread|||Mỗi giây, trên luồng riêng',
-    'About every 5 seconds: one scheduler thread|||Khoảng 5 giây một lần: scheduler chỉ có một luồng',
+    'Every second because each method gets its own scheduler thread|||Mỗi giây một lần vì mỗi phương thức có luồng lập lịch riêng',
+    'About every 5 seconds on the shared thread|||Khoảng 5 giây một lần trên luồng dùng chung',
     'Never: the report blocks it forever|||Không bao giờ: báo cáo chặn nó mãi',
     'Twice per second to catch up|||Hai lần mỗi giây để bù',
   ], 1),
   Q('cron = "0 0 7 * * MON-FRI" without zone, in a container with TZ=UTC. When does it run in Vietnam time?|||cron = "0 0 7 * * MON-FRI" không có zone, trong container TZ=UTC. Nó chạy lúc mấy giờ giờ Việt Nam?', [
-    '07:00|||07:00', '00:00|||00:00', '14:00|||14:00', 'It fails at startup|||Hỏng lúc khởi động',
+    '07:00|||07:00', '00:00|||00:00', '14:00|||14:00', '21:00|||21:00',
   ], 2),
   Q('Two instances run the reminder job with ShedLock @SchedulerLock. 20 bookings to remind. How many emails?|||Hai instance chạy job nhắc lịch có @SchedulerLock của ShedLock. Có 20 lịch cần nhắc. Bao nhiêu email?', [
-    '40|||40', '20, all from one instance|||20, tất cả từ một instance', '10 from each|||Mỗi bên 10', '0: the lock blocks both|||0: khoá chặn cả hai',
+    '40, with 20 from each instance|||40 email, mỗi instance gửi 20', '20, all from one instance|||20, tất cả từ một instance', '20, with 10 from each instance|||20 email, mỗi instance gửi 10', '0: the lock blocks both|||0: khoá chặn cả hai',
   ], 1),
   Q('A @TransactionalEventListener (AFTER_COMMIT, no REQUIRES_NEW) calls repository.save(newEntity). What happened?|||Một @TransactionalEventListener (AFTER_COMMIT, không REQUIRES_NEW) gọi repository.save(entityMoi). Chuyện gì xảy ra?', [
     'The row was saved in the committed transaction|||Dòng được lưu trong giao dịch đã commit',
@@ -1469,21 +1469,21 @@ const QUIZ14 = [
     'The application refused to start|||Ứng dụng từ chối khởi động',
   ], 2),
   Q('A booking is saved and a message is sent to RabbitMQ inside the same @Transactional method; the transaction then fails. What does the consumer get?|||Lượt đặt được lưu và tin được gửi sang RabbitMQ trong cùng phương thức @Transactional; sau đó giao dịch hỏng. Bên nhận nhận gì?', [
-    'Nothing: Spring cancels the message|||Không gì: Spring huỷ tin',
+    'No message because Spring rolls back the send with the booking|||Không có tin nhắn vì Spring rollback cả lệnh gửi cùng booking',
     'A message about a booking that does not exist|||Một tin về lượt đặt không tồn tại',
     'The message after the retry succeeds|||Tin sau khi retry thành công',
     'A message in the dead-letter queue|||Một tin trong hàng chết',
   ], 1),
   Q('Two outbox relays poll the same table WITHOUT "for update skip locked". Three rounds of 200 bookings gave:|||Hai relay outbox quét cùng bảng KHÔNG có "for update skip locked". Ba lượt, mỗi lượt 200 lượt đặt, cho ra:', [
     '0 duplicates every time|||0 bản trùng mọi lần',
-    'Exactly 200 duplicates every time|||Đúng 200 bản trùng mọi lần',
-    '0, then 197, then 150 duplicates|||0, rồi 197, rồi 150 bản trùng',
-    'A deadlock on the first round|||Deadlock ngay lượt đầu',
+    '200 duplicates in each of the three rounds|||200 bản trùng ở mỗi lượt trong cả ba lượt',
+    '0 duplicates, then 197, then 150|||0 bản trùng, rồi 197 và 150',
+    '200 duplicates, then 0, then 0|||200 bản trùng, rồi 0, rồi 0',
   ], 2),
   Q('In Spring Boot 4.1.2 you set spring.rabbitmq.listener.simple.retry.max-attempts=3. What happens?|||Trong Spring Boot 4.1.2 bạn đặt spring.rabbitmq.listener.simple.retry.max-attempts=3. Chuyện gì xảy ra?', [
     'Exactly 3 attempts|||Đúng 3 lần thử',
-    'Startup fails with an unknown property|||Khởi động hỏng vì thuộc tính lạ',
-    'It is ignored; the default max-retries=3 gives 4 attempts|||Bị bỏ qua; mặc định max-retries=3 cho 4 lần thử',
+    'No attempts because the unknown property stops startup|||Không thử lần nào vì thuộc tính lạ làm ứng dụng lỗi khi khởi động',
+    'Four attempts because max-attempts is ignored|||Bốn lần thử vì max-attempts bị bỏ qua',
     'Retries become infinite|||Thử lại vô hạn',
   ], 2),
 ];

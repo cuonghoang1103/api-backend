@@ -2862,10 +2862,10 @@ ${slide('dk-07', 31, 'Bảng tra nhanh Chương 7')}
           {
             question: 'A teammate runs `docker run -d -v src:/app/src node:22-alpine npm run dev` from the project folder and the container sees an EMPTY /app/src. No error was printed. What happened?|||Một bạn cùng nhóm chạy `docker run -d -v src:/app/src node:22-alpine npm run dev` ngay trong thư mục dự án và container thấy /app/src RỖNG. Không có lỗi nào. Chuyện gì đã xảy ra?',
             options: [
-              'Docker Desktop has not been given access to that folder in its File Sharing settings, so it mounts an empty placeholder|||Docker Desktop chưa được cấp quyền thư mục đó trong mục File Sharing, nên nó gắn một thư mục giữ chỗ rỗng',
-              '`src` has no slash, so Docker treats it as a volume NAME and silently creates a new, empty named volume called src|||`src` không có dấu gạch chéo nên Docker coi nó là TÊN volume và lặng lẽ tạo một volume có tên src mới, rỗng',
-              'Bind mounts start read-only and empty until you append :rw to the target path in the -v flag|||Bind mount khởi đầu ở chế độ chỉ đọc và rỗng cho tới khi bạn thêm :rw vào sau đường dẫn đích trong cờ -v',
-              'The node:22-alpine image already has an /app/src layer that always wins over anything you mount there|||Ảnh node:22-alpine đã có sẵn tầng /app/src và tầng đó luôn thắng mọi thứ bạn gắn vào đó',
+              'Docker Desktop lacked access to the source folder and mounted an empty placeholder|||Docker Desktop thiếu quyền truy cập thư mục nguồn nên gắn thư mục rỗng thay thế',
+              'Docker read src as a volume name and created an empty named volume|||Docker hiểu src là tên volume và tạo volume rỗng mang tên đó',
+              'Bind mounts start empty until you set :rw|||Bind mount trống đến khi bạn đặt :rw',
+              'The image\'s /app/src takes priority over the mount|||Thư mục /app/src trong image được ưu tiên hơn mount',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: -v decides the type from the left side: no slash = a volume name. Docker created a volume "src" (docker volume ls shows it) and it was empty. Write ./src or "$PWD/src" for a bind mount, or use --mount type=bind, which refuses instead of guessing. File Sharing problems produce an error or an empty mount of a real path, and image layers never win over a mount.|||VI: -v quyết định kiểu theo vế trái: không có gạch chéo = tên volume. Docker đã tạo volume "src" (docker volume ls thấy ngay) và nó rỗng. Viết ./src hoặc "$PWD/src" để có bind mount, hoặc dùng --mount type=bind, vốn báo lỗi thay vì đoán. Lỗi File Sharing sinh ra thông báo lỗi hoặc gắn rỗng một đường dẫn thật, và tầng ảnh không bao giờ thắng một phép gắn.',
@@ -2873,10 +2873,10 @@ ${slide('dk-07', 31, 'Bảng tra nhanh Chương 7')}
           {
             question: 'You mount a named volume `ngx-conf` over /etc/nginx. Yesterday it worked. Today, after someone ran a container that wrote a single notes.txt into ngx-conf, a NEW volume with that one file makes nginx fail: "open() /etc/nginx/nginx.conf failed". Why?|||Bạn gắn volume có tên `ngx-conf` đè lên /etc/nginx. Hôm qua chạy tốt. Hôm nay, với một volume MỚI chỉ chứa một file notes.txt (do ai đó ghi vào), nginx chết: "open() /etc/nginx/nginx.conf failed". Vì sao?',
             options: [
-              'nginx deletes its configuration files at startup when it detects an unknown file inside /etc/nginx|||nginx xoá các file cấu hình của nó lúc khởi động khi phát hiện một file lạ trong /etc/nginx',
+              'The nginx entrypoint deletes the configuration when it finds an unknown file|||Entrypoint nginx xoá cấu hình khi gặp file lạ',
               'Volumes are mounted read-only on first use, so the image could not write its config files into it|||Volume được gắn chỉ-đọc ở lần dùng đầu, nên ảnh không ghi được file cấu hình vào đó',
-              'Docker copies the image content only the very first time an image is run on a machine, never again after that|||Docker chỉ chép nội dung ảnh ở lần ĐẦU TIÊN ảnh được chạy trên một máy, sau đó không bao giờ chép nữa',
-              'Docker copies the image’s files into a volume only if the volume is empty at mount time; one existing file blocks the copy and hides the config|||Docker chỉ chép file của ảnh vào volume nếu volume RỖNG lúc gắn; một file có sẵn là chặn việc chép và che mất cấu hình',
+              'Docker copies the files only on the first run of an image, so it skipped the second container|||Docker chỉ chép file ở lần chạy đầu của image nên bỏ qua container thứ hai',
+              'Docker copies files from the image only when the volume is empty at mount time, so notes.txt prevented the copy|||Docker chỉ chép file từ image nếu volume trống lúc gắn nên notes.txt ngăn bước sao chép',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: The rule is "copied if empty", measured in Lesson 7.1: an emptied volume is populated again, a volume holding one file is not, and the file then shadows the image’s eight config entries. "Only the first run" is a common but wrong simplification. nginx never deletes its config, and volumes are writable unless you add :ro.|||VI: Luật là "chép nếu rỗng", đã đo ở Bài 7.1: volume bị dọn trống lại được chép, volume đang có một file thì không, và file đó che mất tám mục cấu hình của ảnh. "Chỉ lần chạy đầu" là cách hiểu đơn giản hoá phổ biến nhưng SAI. nginx không bao giờ xoá cấu hình của nó, và volume ghi được trừ khi bạn thêm :ro.',
@@ -2884,8 +2884,8 @@ ${slide('dk-07', 31, 'Bảng tra nhanh Chương 7')}
           {
             question: 'The group VPS is almost full. `docker system df -v` shows a 3 GB named volume `old-uploads` with 0 LINKS. You run `docker volume prune -f`, it reports "Total reclaimed space: 0B", and old-uploads is still there. Why?|||VPS của nhóm gần đầy. `docker system df -v` cho thấy volume có tên `old-uploads` 3 GB với 0 LINKS. Bạn chạy `docker volume prune -f`, nó báo "Total reclaimed space: 0B", và old-uploads vẫn còn. Vì sao?',
             options: [
-              'Since Docker 23 a plain volume prune removes only anonymous volumes; a named one needs docker volume rm or prune -a|||Từ Docker 23 volume prune trơn chỉ xoá volume vô danh; volume có tên cần docker volume rm hoặc prune -a',
-              'Docker keeps dangling volumes for 24 hours before they become eligible for prune, as a safety net|||Docker giữ volume dangling 24 giờ rồi mới cho prune, như một tấm lưới an toàn',
+              'The default prune targets anonymous volumes, so the named volume old-uploads remains even with zero links|||Lệnh prune mặc định dọn volume vô danh nên volume có tên old-uploads vẫn còn dù không có liên kết',
+              'Docker waits 24 hours after the last container is removed before pruning a volume|||Docker chờ 24 giờ sau khi gỡ container cuối mới dọn volume',
               'Prune cannot remove anything while at least one container on the host is running, so you must stop them first|||Prune không xoá được gì khi còn ít nhất một container trên máy đang chạy, nên phải dừng chúng trước',
               'The -f flag means "filter" and without a filter value it matches nothing, so nothing was removed|||Cờ -f nghĩa là "filter" và không có giá trị lọc thì nó không khớp gì, nên không có gì bị xoá',
             ],
@@ -2896,8 +2896,8 @@ ${slide('dk-07', 31, 'Bảng tra nhanh Chương 7')}
             question: '`docker volume rm pgdata` fails with "volume is in use - [9caba9dd…]", but `docker ps` lists nothing using it. What is the right next step?|||`docker volume rm pgdata` thất bại với "volume is in use - [9caba9dd…]", nhưng `docker ps` không liệt kê gì dùng nó. Bước tiếp theo đúng là gì?',
             options: [
               'Restart Docker Desktop or dockerd, because the daemon is holding a stale reference in memory|||Khởi động lại Docker Desktop hoặc dockerd, vì tiến trình nền đang giữ một tham chiếu cũ trong bộ nhớ',
-              'Add --force to docker volume rm, which detaches the volume from whatever process still holds it|||Thêm --force cho docker volume rm, nó sẽ tách volume khỏi tiến trình nào còn đang giữ',
-              'A stopped container still references it; find it with docker ps -a --filter volume=pgdata, then decide|||Một container ĐÃ DỪNG vẫn tham chiếu tới nó; tìm bằng docker ps -a --filter volume=pgdata, rồi mới quyết',
+              'Run docker volume rm --force pgdata to detach the volume from the stopped container|||Chạy docker volume rm --force pgdata để tách volume khỏi container đã dừng',
+              'Find stopped containers with docker ps -a --filter volume=pgdata before removing anything|||Tìm container đã dừng bằng docker ps -a --filter volume=pgdata trước khi xoá',
               'The volume is corrupt; run docker volume prune -a to clear the bad entry and recreate it|||Volume bị hỏng; chạy docker volume prune -a để xoá mục hỏng rồi tạo lại',
             ],
             correctIndex: 2, points: 1,
@@ -2906,8 +2906,8 @@ ${slide('dk-07', 31, 'Bảng tra nhanh Chương 7')}
           {
             question: 'Your compose file has `- .:/app` and `- /app/node_modules`. After adding dayjs to package.json you run `docker compose up -d --build`; the logs say "Cannot find module dayjs". What fixes it?|||File compose có `- .:/app` và `- /app/node_modules`. Sau khi thêm dayjs vào package.json bạn chạy `docker compose up -d --build`; log báo "Cannot find module dayjs". Cách nào chữa được?',
             options: [
-              'Delete the empty node_modules folder on the host, because it shadows the one inside the image|||Xoá thư mục node_modules rỗng trên máy, vì nó che mất bản trong ảnh',
-              'Run docker compose up -d --build -V so the anonymous volume is recreated and filled from the new image|||Chạy docker compose up -d --build -V để volume vô danh được tạo lại và chép từ ảnh mới',
+              'Delete the host\'s node_modules folder and rebuild so it no longer hides the image\'s packages|||Xoá node_modules trên host rồi build lại để thư mục đó không che các gói trong image',
+              'Run docker compose up -d --build -V to recreate the anonymous volume with dependencies from the new image|||Chạy docker compose up -d --build -V để tạo lại volume vô danh với dependency từ image mới',
               'Replace the line with - ./node_modules:/app/node_modules so the host’s packages are used|||Thay dòng đó bằng - ./node_modules:/app/node_modules để dùng các gói của máy chủ',
               'Add read_only: true to the service so Docker cannot keep an outdated copy of the dependencies|||Thêm read_only: true cho dịch vụ để Docker không giữ được bản thư viện cũ',
             ],
@@ -2917,10 +2917,10 @@ ${slide('dk-07', 31, 'Bảng tra nhanh Chương 7')}
           {
             question: 'nginx runs with `-v ./nginx.conf:/etc/nginx/nginx.conf:ro`. The deploy script writes the new config with `mv new.conf nginx.conf`, then `nginx -t` and `nginx -s reload` both succeed — but the site behaves exactly as before. Why?|||nginx chạy với `-v ./nginx.conf:/etc/nginx/nginx.conf:ro`. Script deploy ghi cấu hình mới bằng `mv new.conf nginx.conf`, rồi `nginx -t` và `nginx -s reload` đều thành công — nhưng trang web y như cũ. Vì sao?',
             options: [
-              'A single-file bind mount is attached to the file’s inode at start; mv makes a new inode, so the container still reads the old file|||Bind mount một file đơn gắn vào inode của file lúc khởi động; mv tạo inode mới, nên container vẫn đọc file cũ',
-              'nginx keeps a compiled copy of its configuration and only rereads the file after the container restarts|||nginx giữ một bản cấu hình đã biên dịch và chỉ đọc lại file sau khi container được restart',
-              'The :ro option freezes a snapshot of the file at container start, so host changes stay invisible until restart|||Tuỳ chọn :ro đóng băng một bản chụp của file lúc container khởi động, nên thay đổi trên máy vô hình tới khi restart',
-              'nginx -s reload only reopens log files; applying new server blocks needs a full nginx restart|||nginx -s reload chỉ mở lại file log; muốn áp dụng khối server mới phải khởi động lại nginx hoàn toàn',
+              'The bind mount still references the old inode because mv replaced the file|||Bind mount vẫn trỏ tới inode cũ vì mv đã thay file',
+              'The nginx process rereads its configuration only after the container restarts|||Tiến trình nginx chỉ đọc lại cấu hình sau khi container khởi động lại',
+              'The read-only option freezes the contents until the container restarts, even for in-place edits|||Tuỳ chọn chỉ đọc giữ nguyên nội dung tới khi container khởi động lại, kể cả khi sửa tại chỗ',
+              'The reload command reopens log files but leaves the configuration untouched|||Lệnh reload mở lại file log nhưng giữ nguyên cấu hình',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: Measured in Lesson 7.3: after sed -i or mv the host name points to a new inode, the container keeps the old one, and nginx -t / reload happily use the old config. :ro only forbids writes — an in-place overwrite (cat new > file) is visible even with :ro. Reload does reread the config. Mount the folder, or overwrite in place and compare sha256 inside and outside.|||VI: Đã đo ở Bài 7.3: sau sed -i hay mv, tên trên máy trỏ tới inode mới, container giữ inode cũ, và nginx -t / reload vui vẻ dùng cấu hình cũ. :ro chỉ cấm ghi — ghi đè tại chỗ (cat new > file) vẫn thấy được kể cả khi có :ro. Reload có đọc lại cấu hình. Hãy gắn thư mục, hoặc ghi đè tại chỗ rồi so sha256 bên trong và bên ngoài.',
@@ -2928,10 +2928,10 @@ ${slide('dk-07', 31, 'Bảng tra nhanh Chương 7')}
           {
             question: 'A teammate on Windows keeps the project in C:\\Users\\an\\do-an and runs compose from WSL via /mnt/c/Users/an/do-an. Hot reload never fires and npm install is very slow. Best fix?|||Một bạn dùng Windows để dự án ở C:\\Users\\an\\do-an và chạy compose từ WSL qua /mnt/c/Users/an/do-an. Tự nạp lại không bao giờ chạy và npm install rất chậm. Cách chữa tốt nhất?',
             options: [
-              'Switch Docker Desktop’s file sharing back to gRPC-FUSE, which forwards Windows file events more reliably|||Chuyển cơ chế chia sẻ file của Docker Desktop về gRPC-FUSE, nó chuyển sự kiện file của Windows ổn định hơn',
-              'Add :z to the bind mount so the Linux VM relabels the Windows files and allows file watching|||Thêm :z vào bind mount để máy ảo Linux gán lại nhãn cho file Windows và cho phép theo dõi file',
-              'Run the container as root with -u 0 so it has permission to receive change notifications|||Chạy container bằng root với -u 0 để nó có quyền nhận thông báo thay đổi file',
-              'Clone the project inside the WSL2 filesystem (~/do-an) and run compose from there|||Clone dự án vào bên trong hệ thống file WSL2 (~/do-an) và chạy compose từ đó',
+              'Switch the file sharing backend to gRPC-FUSE to forward Windows file events into WSL2|||Đổi cơ chế chia sẻ file sang gRPC-FUSE để chuyển sự kiện file từ Windows vào WSL2',
+              'Add :z to the mount to allow file watching|||Thêm :z vào mount để cho phép theo dõi file',
+              'Run as root to receive file notifications|||Chạy bằng root để nhận thông báo thay đổi file',
+              'Move the project to the WSL2 filesystem and run Compose from there|||Chuyển dự án vào hệ file WSL2 rồi chạy Compose ở đó',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: Docker’s WSL best-practices page: containers only receive inotify events when the files are in the Linux filesystem, and bind mounts from there are much faster than from /mnt/c. gRPC-FUSE is a macOS option, :z is for SELinux, and root has nothing to do with file events.|||VI: Trang hướng dẫn WSL của Docker: container chỉ nhận sự kiện inotify khi file nằm trong hệ thống file Linux, và bind mount từ đó nhanh hơn nhiều so với từ /mnt/c. gRPC-FUSE là tuỳ chọn của macOS, :z dành cho SELinux, và root chẳng liên quan gì tới sự kiện file.',
@@ -2939,10 +2939,10 @@ ${slide('dk-07', 31, 'Bảng tra nhanh Chương 7')}
           {
             question: 'The API runs with `--memory 256m --tmpfs /tmp`. While processing a large upload it writes a 300 MB temp file; the container dies and `docker inspect` shows OOMKilled=true. What explains it?|||API chạy với `--memory 256m --tmpfs /tmp`. Khi xử lý một file tải lên lớn, nó ghi một file tạm 300 MB; container chết và `docker inspect` báo OOMKilled=true. Điều gì giải thích chuyện này?',
             options: [
-              'A tmpfs defaults to 64 MB, so the write failed with ENOSPC and Docker reports every write error as an OOM kill|||tmpfs mặc định 64 MB, nên lệnh ghi lỗi ENOSPC và Docker báo mọi lỗi ghi thành một cú giết OOM',
-              'Files written to /tmp go to the writable layer on disk, and disk usage is counted in the memory limit|||File ghi vào /tmp đi xuống tầng ghi trên đĩa, và dung lượng đĩa được tính vào trần bộ nhớ',
-              'tmpfs data is the container’s memory; with no size= it may grow past 256m, so the kernel OOM-kills a process|||Dữ liệu tmpfs là bộ nhớ của container; không có size= nó phình quá 256m, nên nhân giết một tiến trình vì OOM',
-              '/dev/shm is only 64 MB by default, and large temporary files are always staged there before /tmp|||/dev/shm mặc định chỉ 64 MB, và file tạm lớn luôn được đặt tạm ở đó trước khi vào /tmp',
+              'The tmpfs hit a 64 MB limit and Docker reported ENOSPC as an OOM kill|||tmpfs chạm giới hạn 64 MB và Docker báo ENOSPC thành OOM',
+              'The writable disk layer counts toward the memory limit, so the upload used up the available space|||Layer ghi trên đĩa tính vào giới hạn bộ nhớ nên file tải lên dùng hết dung lượng còn lại',
+              'The tmpfs uses memory charged to the container, so the upload can push it past the 256 MB limit|||tmpfs dùng bộ nhớ tính vào container nên file tải lên có thể khiến container vượt giới hạn 256 MB',
+              'The upload goes through /dev/shm and hits its default 64 MB limit|||File tải lên đi qua /dev/shm và chạm giới hạn mặc định 64 MB',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: Measured in Lesson 7.4: an uncapped tmpfs showed 3.9G (half the host’s RAM), and 125.6M written under --memory 128m ended in exit 137 with OOMKilled=true. Set size= below the memory limit (e.g. size=64m) and the same write fails with "No space left on device" while the app survives. 64 MB is the default of /dev/shm, not of --tmpfs.|||VI: Đã đo ở Bài 7.4: tmpfs không trần báo 3,9G (nửa RAM máy), và 125,6M ghi dưới --memory 128m kết thúc bằng exit 137 với OOMKilled=true. Đặt size= thấp hơn trần bộ nhớ (vd size=64m) thì cùng lệnh ghi đó báo "No space left on device" còn ứng dụng sống. 64 MB là mặc định của /dev/shm, không phải của --tmpfs.',
@@ -2950,9 +2950,9 @@ ${slide('dk-07', 31, 'Bảng tra nhanh Chương 7')}
           {
             question: 'To keep a JWT key off the disk you start the API with `--tmpfs /run/secrets` and run `docker cp jwt.key api:/run/secrets/jwt.key` (exit 0). The app says the file does not exist, and an audit finds the key on the server’s disk. Why?|||Để khoá JWT không nằm trên đĩa, bạn chạy API với `--tmpfs /run/secrets` rồi `docker cp jwt.key api:/run/secrets/jwt.key` (exit 0). Ứng dụng báo file không tồn tại, và một đợt kiểm tra thấy khoá nằm trên đĩa máy chủ. Vì sao?',
             options: [
-              'The tmpfs was created with mode 0700, so the non-root app user cannot see the file that was copied|||tmpfs được tạo với mode 0700, nên người dùng không phải root của ứng dụng không thấy file vừa chép',
-              'docker cp cannot write into a tmpfs; it wrote into the writable layer under the mount — pipe it through docker exec -i instead|||docker cp không ghi được vào tmpfs; nó ghi vào tầng ghi nằm DƯỚI phép gắn — hãy đổ qua docker exec -i thay vào đó',
-              'docker cp only works on stopped containers; on a running one it stages the file in a temporary area on disk|||docker cp chỉ chạy với container đã dừng; với container đang chạy nó đặt file tạm ở một vùng trên đĩa',
+              'The restrictive tmpfs permissions hide the copied key from the user running the API|||Quyền hạn chế của tmpfs che khoá vừa chép khỏi người dùng chạy API',
+              'The copy went to the disk layer hidden by tmpfs, so use docker exec -i to write inside the mount|||Bản chép nằm trong layer trên đĩa bị tmpfs che nên bạn dùng docker exec -i để ghi trong mount',
+              'The copy was staged on disk because the container was running, so stop it before copying|||Bản chép được lưu tạm trên đĩa vì container đang chạy nên bạn dừng container trước khi chép',
               'Every docker cp into a container clears its tmpfs mounts, so the key was erased right after being copied|||Mỗi lần docker cp vào container sẽ dọn sạch các tmpfs, nên khoá bị xoá ngay sau khi chép',
             ],
             correctIndex: 1, points: 1,
@@ -2961,8 +2961,8 @@ ${slide('dk-07', 31, 'Bảng tra nhanh Chương 7')}
           {
             question: 'For months a cron job ran `docker exec -t db pg_dump -U app -Fc appdb > db.dump`. The files have plausible sizes, but the first real restore fails: "pg_restore: error: could not read from input file". What is the cause?|||Nhiều tháng liền một việc cron chạy `docker exec -t db pg_dump -U app -Fc appdb > db.dump`. File có kích thước nghe hợp lý, nhưng lần khôi phục thật đầu tiên thất bại: "pg_restore: error: could not read from input file". Nguyên nhân là gì?',
             options: [
-              '-t gives pg_dump a pseudo-terminal, which turns \\n into \\r\\n and corrupts the binary archive; drop -t and test restores|||-t cấp cho pg_dump một terminal ảo, biến \\n thành \\r\\n và làm hỏng file nén nhị phân; bỏ -t và khôi phục thử định kỳ',
-              'A custom-format dump can only be restored by exactly the same pg_restore version that created it|||File dump định dạng custom chỉ khôi phục được bằng đúng phiên bản pg_restore đã tạo ra nó',
+              'The -t flag allocates a terminal that can change newline bytes in the binary dump|||Cờ -t cấp terminal có thể làm đổi byte xuống dòng trong bản dump nhị phân',
+              'The custom format requires the exact same pg_restore version as the original pg_dump tool|||Định dạng riêng yêu cầu pg_restore đúng phiên bản của pg_dump đã tạo bản sao',
               'The dump was taken while the database was running, so it is a torn snapshot of files in motion|||Bản dump được lấy khi CSDL đang chạy, nên nó là một ảnh chụp rách của các file đang thay đổi',
               'Custom-format dumps are gzip files and must be decompressed with gunzip before pg_restore reads them|||File dump custom là file gzip và phải giải nén bằng gunzip trước khi pg_restore đọc được',
             ],

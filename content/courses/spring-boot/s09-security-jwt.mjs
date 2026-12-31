@@ -1786,48 +1786,48 @@ const Q = (question, options, correctIndex, explanation) => ({ question, options
 const QUIZ9 = [
   Q('With only spring-boot-starter-security added and CSRF left on, a POST with the correct Basic password got 401. Why?|||Chỉ thêm spring-boot-starter-security và để CSRF bật, một lệnh POST đúng mật khẩu Basic nhận 401. Vì sao?', [
     'The password is only valid for GET|||Mật khẩu chỉ dùng được cho GET',
-    'CsrfFilter rejected it before BasicAuthenticationFilter ran, and the forward to the protected /error became 401|||CsrfFilter từ chối trước khi BasicAuthenticationFilter chạy, và lần chuyển tiếp sang /error bị bảo vệ thành 401',
-    'POST requires the ADMIN role by default|||POST mặc định cần vai trò ADMIN',
+    'CSRF blocked the POST before Basic authentication, then /error required login|||CSRF chặn POST trước bước xác thực Basic, rồi /error yêu cầu đăng nhập',
+    'Basic authentication succeeded but POST requires ADMIN by default|||Xác thực Basic thành công nhưng POST mặc định yêu cầu quyền ADMIN',
     'The generated password expired|||Mật khẩu tự sinh đã hết hạn',
   ], 1),
   Q('A filter is added with addFilterBefore(...) AND declared as a @Bean. What did one request print?|||Một filter được cài bằng addFilterBefore(...) VÀ được khai báo là @Bean. Một request in ra gì?', [
     'One line, Spring removes duplicates|||Một dòng, Spring tự bỏ trùng',
-    'Nothing, the bean replaces the chain filter|||Không gì, bean thay thế filter trong chuỗi',
-    'Two lines: once in the security chain, once as a servlet filter|||Hai dòng: một lần trong chuỗi bảo mật, một lần như filter servlet',
+    'No lines, because the bean replaces the security chain entry|||Không có dòng nào vì bean thay thế filter trong chuỗi bảo mật',
+    'Two lines, one per filter registration|||Hai dòng, mỗi lần đăng ký filter một dòng',
     'The application refuses to start|||Ứng dụng từ chối khởi động',
   ], 2),
   Q('BCrypt cost 10 took 59 ms here. Roughly how long does cost 12 take?|||BCrypt cost 10 mất 59 ms ở đây. Cost 12 mất khoảng bao lâu?', [
-    '61 ms|||61 ms', '118 ms|||118 ms', 'About 240 ms (×4)|||Khoảng 240 ms (×4)', 'About 6 seconds|||Khoảng 6 giây',
+    'About 61 ms|||Khoảng 61 ms', 'About 118 ms|||Khoảng 118 ms', 'About 240 ms|||Khoảng 240 ms', 'About 600 ms|||Khoảng 600 ms',
   ], 2),
   Q('Why did the naive login endpoint leak which usernames exist?|||Vì sao endpoint đăng nhập ngây thơ để lộ tên tài khoản nào tồn tại?', [
-    'Different error messages|||Câu báo lỗi khác nhau',
-    'It answered an unknown name in 3 ms and a known name in 62 ms|||Nó trả lời tên lạ trong 3 ms và tên có thật trong 62 ms',
+    'The endpoint returned different messages for known and unknown names|||Endpoint trả thông báo khác nhau cho tên có và không có trong hệ thống',
+    'Known usernames took longer to check|||Tên đã có mất nhiều thời gian kiểm tra hơn',
     'It returned 404 for unknown names|||Nó trả 404 cho tên lạ',
     'It logged the password|||Nó ghi log mật khẩu',
   ], 1),
   Q('What protects a JWT payload from being read by others?|||Thứ gì bảo vệ payload của JWT khỏi bị người khác đọc?', [
-    'The signature|||Chữ ký', 'Base64URL encoding|||Mã hoá Base64URL', 'Nothing: it is only encoded, keep personal data out|||Không gì cả: nó chỉ được mã hoá dạng chữ, đừng bỏ dữ liệu cá nhân vào', 'HS256|||HS256',
+    'The signature|||Chữ ký', 'Base64URL encoding of the payload before signing|||Mã hoá payload bằng Base64URL trước khi ký', 'Nothing, the payload is readable|||Không có gì, mình vẫn đọc được payload', 'HS256|||HS256',
   ], 2),
   Q('Login returned 401 although the password was right; the log showed KeyLengthException. What was wrong?|||Đăng nhập trả 401 dù đúng mật khẩu; log có KeyLengthException. Sai ở đâu?', [
-    'The HS256 secret was under 256 bits, and the protected /error turned the 500 into 401|||Bí mật HS256 dưới 256 bit, và /error bị bảo vệ biến lỗi 500 thành 401',
-    'BCrypt rejected the password|||BCrypt từ chối mật khẩu',
+    'The HS256 signing key was too short|||Khoá ký HS256 quá ngắn',
+    'The BCrypt password hash had the wrong length|||Mã băm mật khẩu BCrypt sai độ dài',
     'The token was expired|||Token đã hết hạn',
     'The user had no role|||Người dùng không có vai trò',
   ], 0),
   Q('An access token with a 3-second lifetime is sent 5 seconds after login, with Spring\'s default validator. Result?|||Access token sống 3 giây được gửi 5 giây sau khi đăng nhập, với validator mặc định của Spring. Kết quả?', [
-    '401 Jwt expired|||401 Jwt expired', '200, because the default clock skew is 60 seconds|||200, vì độ lệch đồng hồ mặc định là 60 giây', '403 insufficient_scope|||403 insufficient_scope', '500|||500',
+    '401 because the token expired two seconds earlier|||401 vì token đã hết hạn hai giây trước', '200 because the clock skew allows 60 seconds|||200 vì cho phép lệch đồng hồ 60 giây', '403 insufficient_scope|||403 insufficient_scope', '500|||500',
   ], 1),
   Q('An attacker replays a refresh token that was already rotated. What did our server do?|||Kẻ tấn công dùng lại một refresh token đã được xoay. Server của ta làm gì?', [
     'Issued a new access token to the attacker only|||Chỉ phát access token mới cho kẻ tấn công',
-    'Returned 401 and revoked the whole family, so the real user\'s newest token failed too|||Trả 401 và thu hồi cả họ, nên token mới nhất của người dùng thật cũng hỏng',
-    'Returned 401 and kept the newest token valid|||Trả 401 và giữ token mới nhất còn hiệu lực',
+    'Returned 401 and revoked the token family|||Trả 401 và thu hồi cả họ token',
+    'Returned 401 and kept the user\'s latest refresh token valid|||Trả 401 và giữ hiệu lực token làm mới mới nhất của người dùng',
     'Logged the event only|||Chỉ ghi log',
   ], 1),
   Q('With Spring\'s default JwtGrantedAuthoritiesConverter and a token carrying "roles":["ADMIN"], what does @PreAuthorize("hasRole(\'ADMIN\')") return?|||Với JwtGrantedAuthoritiesConverter mặc định của Spring và token mang "roles":["ADMIN"], @PreAuthorize("hasRole(\'ADMIN\')") trả gì?', [
-    '200 — roles are read automatically|||200 — vai trò được đọc tự động', '403 — the default reads scope/scp, so there is no ROLE_ADMIN|||403 — mặc định đọc scope/scp, nên không có ROLE_ADMIN', '401|||401', 'Startup error|||Lỗi lúc khởi động',
+    '200 because roles is mapped to ROLE_ADMIN automatically|||200 vì roles tự động được ánh xạ thành ROLE_ADMIN', '403 because the converter reads scope and scp|||403 vì bộ chuyển đổi đọc scope và scp', '401 because authentication requires a scope claim|||401 vì xác thực cần claim scope', '500 because the missing authority causes an exception|||500 vì thiếu quyền gây ngoại lệ',
   ], 1),
   Q('The /v0 cancel endpoint only required a valid token. What did student binh manage to do?|||Endpoint huỷ /v0 chỉ cần token hợp lệ. Sinh viên binh đã làm được gì?', [
-    'Nothing, authentication blocks him|||Không gì, xác thực chặn cậu ấy', 'Cancel lan\'s booking (IDOR)|||Huỷ lượt đặt của lan (IDOR)', 'Become ADMIN|||Trở thành ADMIN', 'Read the JWT secret|||Đọc được bí mật JWT',
+    'Nothing, authentication blocks him|||Không gì, xác thực chặn cậu ấy', 'Cancel lan\'s booking (IDOR)|||Huỷ lượt đặt của lan (IDOR)', 'Change his own role to ADMIN|||Đổi quyền của mình thành ADMIN', 'Read the JWT secret|||Đọc được bí mật JWT',
   ], 1),
 ];
 const L = (n, slug, en, vi, description, content) => ({

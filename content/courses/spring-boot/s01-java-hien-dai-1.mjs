@@ -2518,35 +2518,35 @@ ${OUT_LAB_NOSHOW}
 const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ1 = [
   Q('Which members does the compiler generate for record Lab(long id, String name)?|||Trình biên dịch sinh những thành viên nào cho record Lab(long id, String name)?', [
-    'Getters getId()/getName() and setters|||Getter getId()/getName() và setter',
-    'Private final fields, a canonical constructor, accessors id()/name(), equals, hashCode, toString|||Trường private final, constructor chuẩn, accessor id()/name(), equals, hashCode, toString',
+    'Private fields, a default constructor, getId(), getName(), setters and toString|||Field private, constructor mặc định, getId(), getName(), setter và toString',
+    'Final fields, a canonical constructor, id(), name(), equals, hashCode and toString|||Field final, constructor chính, id(), name(), equals, hashCode và toString',
     'Only a constructor and toString|||Chỉ constructor và toString',
     'A no-argument constructor for JPA|||Một constructor rỗng cho JPA',
   ], 1),
   Q('A record has a component List<String> slots. Someone keeps the original ArrayList and adds to it. What happens?|||Một record có thành phần List<String> slots. Ai đó giữ ArrayList gốc rồi thêm phần tử. Chuyện gì xảy ra?', [
     'Compile error|||Lỗi biên dịch',
     'UnsupportedOperationException|||UnsupportedOperationException',
-    'The record now shows the new element — records are only shallowly immutable unless you copy (List.copyOf)|||Record hiện luôn phần tử mới — record chỉ bất biến nông nếu không chép (List.copyOf)',
-    'The record silently ignores the change|||Record lặng lẽ bỏ qua thay đổi',
+    'The record shows the new element because it holds the same list|||Record có thêm phần tử vì vẫn giữ cùng một danh sách',
+    'The record keeps its old contents because it copies the list on creation|||Record giữ nội dung cũ vì nó sao chép danh sách khi khởi tạo',
   ], 2),
   Q('What is the type of list in: var list = new ArrayList<>();|||list có kiểu gì trong: var list = new ArrayList<>();', [
-    'ArrayList<String>|||ArrayList<String>', 'ArrayList<Object>|||ArrayList<Object>', 'It does not compile|||Không biên dịch được', 'It is decided at run time|||Được quyết định lúc chạy',
+    'ArrayList<String>|||ArrayList<String>', 'ArrayList<Object>|||ArrayList<Object>', 'A raw ArrayList|||ArrayList kiểu raw', 'An ArrayList of the first element’s type|||ArrayList theo kiểu phần tử đầu tiên',
   ], 1),
   Q('Why can a record not be a Hibernate entity?|||Vì sao record không làm entity Hibernate được?', [
-    'Records cannot have annotations|||Record không gắn annotation được',
-    'Records are final, have no no-arg constructor and cannot change — Hibernate needs all three|||Record là final, không có constructor rỗng và không đổi được — Hibernate cần cả ba điều đó',
+    'Records cannot carry persistence annotations on their components|||Record không thể gắn annotation JPA lên các thành phần',
+    'Records are final and lack a no-arg constructor|||Record là final và thiếu constructor không tham số',
     'Records cannot be serialised to JSON|||Record không chuyển sang JSON được',
     'Records are slower|||Record chậm hơn',
   ], 1),
   Q('You add record NoShow() to a sealed interface\'s permits list. Switch expressions over it without default now…|||Bạn thêm record NoShow() vào permits của một sealed interface. Các switch expression trên nó không có default giờ sẽ…', [
     'Fall into the first case|||Rơi vào case đầu tiên',
-    'Throw MatchException at run time|||Ném MatchException lúc chạy',
-    'Fail to compile with "does not cover all possible input values"|||Không biên dịch được với lỗi "does not cover all possible input values"',
+    'Throw MatchException when the new case reaches the switch|||Ném MatchException khi switch gặp trường hợp mới',
+    'Fail to compile because a case is missing|||Không biên dịch được vì thiếu một case',
     'Return null|||Trả null',
   ], 2),
   Q('Which statement about type erasure is true?|||Phát biểu nào về type erasure là đúng?', [
-    'List<String> and List<Integer> are the same class at run time|||List<String> và List<Integer> là cùng một class lúc chạy',
-    'You can write new T() in a generic method|||Có thể viết new T() trong phương thức generic',
+    'Both List types share a runtime class|||Hai kiểu List dùng chung class lúc chạy',
+    'A generic method can instantiate its type parameter with new T()|||Hàm generic có thể tạo đối tượng kiểu T bằng new T()',
     'Raw types are checked at run time|||Raw type được kiểm lúc chạy',
     'Erasure only applies to arrays|||Erasure chỉ áp dụng cho mảng',
   ], 0),
@@ -2557,16 +2557,16 @@ const QUIZ1 = [
     'Any Exception|||Bất kỳ Exception nào',
     'Only checked exceptions|||Chỉ checked exception',
     'RuntimeException and Error|||RuntimeException và Error',
-    'Nothing — rollback must be configured|||Không gì cả — phải cấu hình rollback',
+    'Only exceptions declared by the method|||Chỉ ngoại lệ phương thức khai báo',
   ], 2),
-  Q('A class overrides equals but not hashCode. Two equal instances are added to a HashSet. Size?|||Một class ghi đè equals nhưng không ghi đè hashCode. Thêm hai thể hiện bằng nhau vào HashSet. Kích thước?', [
-    '1|||1', '2|||2', '0|||0', 'It throws|||Ném exception',
+  Q('A class overrides equals but not hashCode. Two equal instances with different hash codes are added to a HashSet. Size?|||Một class ghi đè equals nhưng không ghi đè hashCode. Thêm hai instance bằng nhau nhưng khác mã hash vào HashSet. Kích thước là bao nhiêu?', [
+    '1|||1', '2|||2', '0|||0', '3|||3',
   ], 1),
   Q('How did Java 8 reduce the damage of HashDoS (many keys with the same hash)?|||Java 8 giảm tác hại của HashDoS (nhiều khoá cùng hash) bằng cách nào?', [
     'Random hash seeds for every String|||Seed băm ngẫu nhiên cho mọi String',
-    'Crowded buckets turn into balanced trees, which helps for Comparable keys|||Ngăn quá đông biến thành cây cân bằng, có tác dụng với khoá Comparable',
+    'HashMap turns crowded buckets into trees|||HashMap chuyển bucket đông phần tử thành cây',
     'HashMap rejects more than 10 000 keys|||HashMap từ chối quá 10 000 khoá',
-    'It switched HashMap to a TreeMap|||Đổi HashMap thành TreeMap',
+    'HashMap stores all keys in a single sorted tree|||HashMap lưu mọi key trong một cây có sắp thứ tự',
   ], 1),
 ];
 

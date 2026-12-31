@@ -2553,10 +2553,10 @@ ${slide('dk-11', 31, 'Bảng tra nhanh Chương 11')}
           {
             question: 'After an overnight kernel update the VPS rebooted. The web and API are back, but the email worker is not running and docker ps -a shows it Exited. Its compose entry has restart: on-failure. What explains it?|||Sau bản vá nhân, VPS tự khởi động lại trong đêm. Web và API đã lên lại, nhưng worker gửi email không chạy và docker ps -a hiện nó Exited. Trong compose nó có restart: on-failure. Điều gì giải thích chuyện này?',
             options: [
-              'on-failure only restarts after a crash with a non-zero exit, so a reboot left it untouched; the API also started earlier because it has a healthcheck|||on-failure chỉ khởi động lại sau cú sập có mã khác 0, nên reboot không đụng tới nó; API lên trước vì có healthcheck',
-              'on-failure containers are not started when the daemon starts; only always and unless-stopped come back after a reboot|||Container on-failure không được bật khi daemon khởi động; chỉ always và unless-stopped quay lại sau reboot',
-              'The worker depends_on the API, and Docker waited for the API to become healthy but the timeout expired during boot|||Worker depends_on API, và Docker đã chờ API khoẻ nhưng hết thời gian chờ trong lúc khởi động máy',
-              'Docker stops retrying on-failure containers after five attempts by default, and the reboot counted as those attempts|||Mặc định Docker ngừng thử lại container on-failure sau năm lần, và lần reboot đã tính vào số lần đó',
+              'The on-failure policy waits for a failed healthcheck before restarting a service after a reboot|||Chính sách on-failure chờ healthcheck thất bại mới khởi động lại service sau khi máy bật lại',
+              'The on-failure policy handles nonzero exits but does not start the worker when dockerd starts|||Chính sách on-failure xử lý mã thoát khác 0 nhưng không khởi động worker khi dockerd chạy',
+              'The dependency healthcheck timed out while Docker was booting|||Healthcheck của dependency quá hạn lúc Docker khởi động',
+              'The reboot exhausted the default five restart attempts|||Lần khởi động lại dùng hết năm lượt thử mặc định',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: When dockerd starts, it brings back containers whose policy is always or unless-stopped (unless you had stopped them yourself); no and on-failure stay down. The depends_on option is tempting, but the daemon knows nothing about it on boot — it only orders docker compose up. There is no default cap of five: on-failure retries forever unless you write on-failure:N.|||VI: Khi dockerd khởi động, nó mang về những container có chính sách always hoặc unless-stopped (trừ cái bạn đã tự dừng); no và on-failure nằm im. Phương án depends_on nghe hợp lý, nhưng lúc boot daemon không biết gì về nó — nó chỉ sắp thứ tự cho docker compose up. Cũng không có trần mặc định năm lần: on-failure thử lại mãi trừ khi bạn ghi on-failure:N.',
@@ -2564,10 +2564,10 @@ ${slide('dk-11', 31, 'Bảng tra nhanh Chương 11')}
           {
             question: 'docker ps shows "api Restarting (1) 3 seconds ago", and docker inspect -f "{{.RestartCount}} {{.State.ExitCode}} {{.State.OOMKilled}}" api prints "10 1 false". What is the most sensible next step?|||docker ps hiện "api Restarting (1) 3 seconds ago", và docker inspect -f "{{.RestartCount}} {{.State.ExitCode}} {{.State.OOMKilled}}" api in "10 1 false". Bước tiếp theo hợp lý nhất là gì?',
             options: [
-              'Raise the memory limit, because a container that keeps restarting is almost always being killed by the OOM killer|||Tăng trần bộ nhớ, vì một container cứ khởi động lại gần như luôn là bị kẻ giết OOM hạ',
-              'Wait: Docker restarts every 100 ms forever, so the loop will fix itself once the database comes up|||Chờ thôi: Docker khởi động lại mỗi 100 ms mãi mãi, nên vòng lặp sẽ tự hết khi cơ sở dữ liệu lên',
-              'Remove the restart policy so the container stays down and its logs stop growing while you investigate|||Bỏ chính sách restart để container nằm im và log thôi phình trong lúc bạn điều tra',
-              'Read docker logs --tail of the last attempt: exit 1 with OOMKilled=false means the program itself fails on start|||Đọc docker logs --tail của lần thử cuối: exit 1 kèm OOMKilled=false nghĩa là chính chương trình hỏng khi khởi động',
+              'Raise the memory limit because repeated restarts indicate an OOM kill even when the flag is false|||Tăng giới hạn bộ nhớ vì restart liên tục cho thấy OOM dù cờ báo false',
+              'Wait for Docker to retry every 100 ms until the database is ready|||Chờ Docker thử lại mỗi 100 ms đến khi cơ sở dữ liệu sẵn sàng',
+              'Disable restarts to keep the logs from growing during diagnosis|||Tắt restart để log không tăng trong lúc chẩn đoán',
+              'Inspect the latest docker logs because the process exited with code 1 and no OOM flag|||Xem docker logs mới nhất vì tiến trình thoát mã 1 và không có cờ OOM',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: Ten restarts is a loop; exit code 1 is the application choosing to fail; OOMKilled=false rules out the memory limit. So the answer is in the application logs of the newest attempt. The memory option ignores the evidence, and the "every 100 ms" option is wrong twice: the delay starts near 0.1 s and doubles (measured 0.14 → 25.6 s), capped at a minute.|||VI: Mười lần restart là một vòng lặp; mã 1 là ứng dụng tự báo lỗi; OOMKilled=false loại trừ trần bộ nhớ. Vậy câu trả lời nằm trong log của lần thử mới nhất. Phương án tăng bộ nhớ bỏ qua bằng chứng, còn phương án "mỗi 100 ms" sai hai chỗ: độ trễ bắt đầu gần 0,1 giây rồi nhân đôi (đo được 0,14 → 25,6 giây), trần một phút.',
@@ -2575,10 +2575,10 @@ ${slide('dk-11', 31, 'Bảng tra nhanh Chương 11')}
           {
             question: 'On a 6 GB VPS with no memory limits, a leaking image worker grew to 4 GB. Now Postgres and the API are down, and the worker is still running. What happened, and what prevents it?|||Trên một VPS 6 GB không đặt trần bộ nhớ, con worker xử lý ảnh bị rò phình lên 4 GB. Giờ Postgres và API chết, còn worker vẫn chạy. Chuyện gì đã xảy ra, và cái gì ngăn được?',
             options: [
-              'The host ran out of RAM and the kernel OOM killer chose the biggest process, Postgres; a limits.memory on every service makes the leaking worker the only victim|||Máy cạn RAM và kẻ giết OOM của nhân chọn tiến trình to nhất là Postgres; limits.memory cho mọi dịch vụ khiến worker rò rỉ là nạn nhân duy nhất',
+              'Host memory pressure triggered the kernel OOM killer, so set per-service memory limits to contain the worker\'s leak|||Áp lực bộ nhớ trên host kích hoạt OOM killer của kernel nên bạn đặt giới hạn từng service để khoanh vùng lỗi rò rỉ của worker',
               'Docker noticed the worker used more than half the host and paused the other containers to protect it; docker unpause fixes it|||Docker thấy worker dùng quá nửa máy nên tạm dừng các container khác để bảo vệ nó; docker unpause là xong',
-              'Postgres crashed from disk pressure caused by the worker writing swap; adding more swap to the VPS prevents it next time|||Postgres sập vì áp lực đĩa do worker ghi swap; thêm swap cho VPS sẽ ngăn được lần sau',
-              'The API depends_on Postgres, so compose stopped both when Postgres used too much memory; removing depends_on prevents it|||API depends_on Postgres, nên compose dừng cả hai khi Postgres dùng quá nhiều bộ nhớ; bỏ depends_on là ngăn được',
+              'Swap filled the disk, so add more swap space for Postgres|||Swap làm đầy đĩa nên bạn thêm swap cho Postgres',
+              'Compose stopped dependent services, so remove depends_on|||Compose dừng service phụ thuộc nên bạn bỏ depends_on',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: Without cgroup limits the only ceiling is the whole machine, and the kernel picks its victim by score — usually the largest process, often the database. With a limit, the kernel kills the worker at its own ceiling (exit 137, OOMKilled=true) and nothing else notices. More swap only makes the host slower before the same end; Docker never pauses containers on its own, and compose does not stop services at runtime.|||VI: Không có trần cgroup thì trần duy nhất là cả cái máy, và nhân chọn nạn nhân theo điểm — thường là tiến trình to nhất, rất hay là cơ sở dữ liệu. Có trần thì nhân giết worker ở trần của chính nó (exit 137, OOMKilled=true) và không ai khác hay biết. Thêm swap chỉ làm máy chậm hơn trước cùng một kết cục; Docker không bao giờ tự pause container, và compose không dừng dịch vụ lúc đang chạy.',
@@ -2586,9 +2586,9 @@ ${slide('dk-11', 31, 'Bảng tra nhanh Chương 11')}
           {
             question: 'Your Node 22 API has limits.memory: 512M and no NODE_OPTIONS. Inside the container, v8.getHeapStatistics().heap_size_limit is measured. What will you see, and what should you do?|||API Node 22 của bạn có limits.memory: 512M và không có NODE_OPTIONS. Bên trong container bạn đo v8.getHeapStatistics().heap_size_limit. Bạn sẽ thấy gì, và nên làm gì?',
             options: [
-              'About 2 GB, because Node sizes the heap from the host RAM; set --max-old-space-size below 512 or it will be OOM-killed under load|||Khoảng 2 GB, vì Node tính heap từ RAM máy chủ; đặt --max-old-space-size dưới 512 kẻo bị OOM giết khi có tải',
+              'About 2 GB because Node reads host RAM, so set the heap to the full 512 MB container limit|||Khoảng 2 GB vì Node đọc RAM của host, bạn đặt heap bằng cả giới hạn 512 MB của container',
               'Exactly 512 MB, because Docker rewrites the heap size to match the cgroup; nothing needs to be set|||Đúng 512 MB, vì Docker viết lại kích thước heap cho khớp cgroup; không cần đặt gì',
-              'About 259 MB — Node 20+ reads the cgroup limit and takes about half; set --max-old-space-size to about 75% of the limit|||Khoảng 259 MB — Node 20+ đọc trần cgroup và lấy khoảng một nửa; đặt --max-old-space-size khoảng 75% trần',
+              'About 259 MB because Node reads the cgroup limit, so tune old space while leaving room for other memory|||Khoảng 259 MB vì Node đọc giới hạn cgroup, bạn chỉnh old space và chừa chỗ cho phần bộ nhớ khác',
               'About 4 GB, because V8 always reserves 4 GB on 64-bit systems; the value is meaningless inside containers|||Khoảng 4 GB, vì V8 luôn giữ sẵn 4 GB trên hệ 64-bit; giá trị này vô nghĩa trong container',
             ],
             correctIndex: 2, points: 1,
@@ -2597,10 +2597,10 @@ ${slide('dk-11', 31, 'Bảng tra nhanh Chương 11')}
           {
             question: 'A compose service sets only deploy.resources.limits.memory: 64M. docker inspect shows Memory=67108864 and MemorySwap=134217728. On a laptop with swap, a leak in this service makes everything slow instead of an exit 137. What is the reliable fix?|||Một dịch vụ compose chỉ đặt deploy.resources.limits.memory: 64M. docker inspect hiện Memory=67108864 và MemorySwap=134217728. Trên laptop có swap, chỗ rò của dịch vụ này làm mọi thứ chậm thay vì exit 137. Cách sửa chắc chắn là gì?',
             options: [
-              'Add memswap_limit: 64M so RAM + swap equals the memory limit — the container then has no swap and dies at its ceiling|||Thêm memswap_limit: 64M để RAM + swap bằng trần bộ nhớ — container khi đó không có swap và chết đúng ở trần',
-              'Add mem_swappiness: 0, which tells the kernel never to swap this container on every current Linux|||Thêm mem_swappiness: 0, thứ bảo nhân không bao giờ swap container này trên mọi bản Linux hiện nay',
-              'Double the memory limit to 128M, because 134217728 shows the container actually needs twice as much RAM|||Tăng gấp đôi trần lên 128M, vì 134217728 cho thấy container thật sự cần gấp đôi RAM',
-              'Set reservations.memory: 64M, which turns the soft limit into a hard one and disables swap for the service|||Đặt reservations.memory: 64M, thứ biến trần mềm thành trần cứng và tắt swap cho dịch vụ',
+              'Set memswap_limit: 64M to make the combined RAM and swap limit equal the RAM limit|||Đặt memswap_limit: 64M để giới hạn tổng RAM và swap bằng giới hạn RAM',
+              'Set mem_swappiness: 0 to disable swap for this container on any current Linux kernel|||Đặt mem_swappiness: 0 để tắt swap cho container này trên mọi kernel Linux hiện nay',
+              'Double the RAM limit to match the reported MemorySwap value|||Tăng gấp đôi giới hạn RAM để khớp MemorySwap',
+              'Set reservations.memory to 64M to disable swap|||Đặt reservations.memory bằng 64M để tắt swap',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: MemorySwap is RAM + swap, so 134217728 = 64 MiB RAM + 64 MiB swap: a memory limit alone allows the same amount again in swap. memswap_limit equal to memory removes it. mem_swappiness is the tempting answer, but on cgroup v2 (current Ubuntu, Fedora, Docker Desktop) Docker prints "Memory swappiness discarded" and ignores it — measured in 11.2. Reservations are a soft hint and never disable swap.|||VI: MemorySwap là RAM + swap, nên 134217728 = 64 MiB RAM + 64 MiB swap: chỉ đặt trần bộ nhớ thì vẫn được thêm bấy nhiêu swap. memswap_limit bằng memory bỏ phần đó đi. mem_swappiness là đáp án hấp dẫn, nhưng trên cgroup v2 (Ubuntu, Fedora, Docker Desktop hiện nay) Docker in "Memory swappiness discarded" rồi bỏ qua — đã đo ở 11.2. Reservations chỉ là gợi ý mềm, không bao giờ tắt swap.',
@@ -2609,8 +2609,8 @@ ${slide('dk-11', 31, 'Bảng tra nhanh Chương 11')}
             question: 'df -h /var/lib/docker shows 94% used, but docker system df shows only a few GB, and docker ps -s reports the api container at 4.1kB. Where is the space most likely going?|||df -h /var/lib/docker báo dùng 94%, nhưng docker system df chỉ hiện vài GB, và docker ps -s báo container api chỉ 4.1kB. Chỗ trống nhiều khả năng đang đi đâu?',
             options: [
               'Into the writable layer of api, which docker ps -s under-reports when the container is running|||Vào tầng ghi của api, thứ mà docker ps -s báo thiếu khi container đang chạy',
-              'Into dangling images, which docker system df hides unless you pass -v|||Vào ảnh dangling, thứ docker system df giấu đi trừ khi bạn thêm -v',
-              'Into the container log files under /var/lib/docker/containers, which neither command counts; json-file without max-size grows forever|||Vào file log của container trong /var/lib/docker/containers, thứ mà cả hai lệnh đều không đếm; json-file không có max-size thì phình mãi',
+              'Dangling image layers accumulate but docker system df excludes them from the totals until you add -v|||Layer image mất tag tích luỹ nhưng docker system df bỏ qua khi tính tổng đến khi bạn thêm -v',
+              'Container logs can grow without rotation and are excluded from the reported writable layer size|||Log container có thể tăng khi thiếu xoay vòng và không được tính vào dung lượng layer ghi',
               'Into the swap file Docker creates for containers that have no memswap_limit|||Vào file swap mà Docker tạo cho những container không có memswap_limit',
             ],
             correctIndex: 2, points: 1,
@@ -2619,9 +2619,9 @@ ${slide('dk-11', 31, 'Bảng tra nhanh Chương 11')}
           {
             question: 'You add "log-opts": {"max-size": "10m", "max-file": "3"} to /etc/docker/daemon.json and run sudo systemctl reload docker. A week later the old api container log is still growing. Why?|||Bạn thêm "log-opts": {"max-size": "10m", "max-file": "3"} vào /etc/docker/daemon.json rồi chạy sudo systemctl reload docker. Một tuần sau log của container api cũ vẫn phình. Vì sao?',
             options: [
-              'max-size needs a unit in capitals ("10M"); lowercase is silently ignored by the json-file driver|||max-size cần đơn vị viết hoa ("10M"); viết thường thì driver json-file lặng lẽ bỏ qua',
-              'log-opts cannot be changed by a reload, and even after a restart only new containers get them — restart dockerd at a quiet time and recreate the container|||log-opts không đổi được bằng reload, và kể cả sau restart thì chỉ container mới nhận — restart dockerd lúc vắng rồi tạo lại container',
-              'daemon.json only applies to containers started with docker run, never to containers created by docker compose|||daemon.json chỉ áp cho container chạy bằng docker run, không bao giờ áp cho container do docker compose tạo',
+              'The json-file driver requires an uppercase unit such as 10M to enable log rotation|||Driver json-file cần đơn vị viết hoa như 10M để bật xoay vòng log',
+              'The daemon needs a restart and the old container must be recreated to pick up the new log options|||Daemon cần khởi động lại và container cũ cần được tạo lại để nhận tuỳ chọn log mới',
+              'The daemon settings apply to docker run only, so Compose needs the same log options in each service|||Cấu hình daemon chỉ áp dụng cho docker run nên Compose cần khai báo tuỳ chọn log ở từng service',
               'Rotation needs compress: true as well; without compression Docker keeps writing to the first file|||Xoay vòng cần thêm compress: true; không nén thì Docker cứ ghi vào file đầu tiên',
             ],
             correctIndex: 1, points: 1,
@@ -2630,10 +2630,10 @@ ${slide('dk-11', 31, 'Bảng tra nhanh Chương 11')}
           {
             question: 'Deploying a new API image with docker compose up -d, a probe calling the API every 50 ms counted 26 failed requests over 2.2 seconds, although up -d itself returned in 0.34 s and the old container stopped in 0.2 s. What does the gap measure?|||Khi deploy ảnh API mới bằng docker compose up -d, một script gọi API mỗi 50 ms đếm được 26 request lỗi trong 2,2 giây, dù bản thân up -d trả về sau 0,34 giây và container cũ dừng trong 0,2 giây. Khoảng trống đó đo cái gì?',
             options: [
-              'The time compose spends pulling the new image, which up -d does silently in the background|||Thời gian compose kéo ảnh mới, việc up -d làm âm thầm ở chế độ nền',
-              'The default 10-second grace period, shortened because the container handled SIGTERM|||Thời gian ân hạn mặc định 10 giây, được rút ngắn vì container đã bắt SIGTERM',
-              'The DNS cache of the probe, which keeps resolving the old container IP for two seconds|||Bộ đệm DNS của script thăm dò, thứ vẫn phân giải IP container cũ trong hai giây',
-              'How long the NEW container needs before it can answer — here its 2-second start-up; only a second replica or a quieter moment hides it|||Thời gian container MỚI cần trước khi trả lời được — ở đây là 2 giây khởi động của nó; chỉ một bản sao thứ hai hoặc lúc vắng người mới che được',
+              'The time Compose spends downloading the new image in the background after up returns|||Thời gian Compose tải image mới trong nền sau khi lệnh up kết thúc',
+              'The remaining grace period after the old API handled SIGTERM|||Thời gian chờ còn lại sau khi API cũ xử lý SIGTERM',
+              'The time the probe kept using the cached IP of the old container|||Thời gian lệnh kiểm vẫn dùng IP cũ trong cache',
+              'The new container\'s startup time before the API can serve requests|||Thời gian khởi động của container mới trước khi API phục vụ request',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: Recreate means stop the old one, then start the new one; between the two nothing listens on the port. With graceful shutdown the stop is short (0.2 s measured), so the gap is dominated by the new container getting ready — the demo API waits 2 s, like one connecting to a database. The grace-period option is attractive, but the grace period only matters when the app ignores SIGTERM; no pull happened because the image was already local.|||VI: Tạo lại nghĩa là dừng cái cũ rồi mới chạy cái mới; ở giữa không ai nghe cổng. Có tắt tử tế thì lúc dừng rất ngắn (đo được 0,2 giây), nên khoảng trống chủ yếu là thời gian container mới sẵn sàng — API demo chờ 2 giây, như một API phải nối cơ sở dữ liệu. Phương án thời gian ân hạn hấp dẫn, nhưng ân hạn chỉ có ý nghĩa khi app phớt lờ SIGTERM; cũng không có lượt kéo ảnh nào vì ảnh đã có sẵn trên máy.',
@@ -2641,9 +2641,9 @@ ${slide('dk-11', 31, 'Bảng tra nhanh Chương 11')}
           {
             question: 'Release 5b502fc answers HTTP 500 to everything. It contained no database migration. The previous release was e76553c, and the compose file uses image: api:${TAG}. What is the fastest safe rollback?|||Bản 5b502fc trả HTTP 500 cho mọi thứ. Nó không có migration cơ sở dữ liệu nào. Bản trước là e76553c, và file compose dùng image: api:${TAG}. Cách quay lui nhanh và an toàn nhất là gì?',
             options: [
-              'git revert 5b502fc, push, and wait for CI to build a new image before deploying it|||git revert 5b502fc, push, rồi chờ CI dựng ảnh mới trước khi deploy',
-              'docker system prune -a to remove the broken image, then docker compose up -d so compose rebuilds from source|||docker system prune -a để xoá ảnh hỏng, rồi docker compose up -d để compose dựng lại từ mã nguồn',
-              'TAG=e76553c docker compose up -d --no-build api — the previous image still exists under its commit tag|||TAG=e76553c docker compose up -d --no-build api — ảnh trước vẫn còn dưới tag commit của nó',
+              'Run git revert 5b502fc and wait for CI to build a new image before deploying it|||Chạy git revert 5b502fc rồi đợi CI build image mới trước khi triển khai',
+              'Run docker system prune -a and docker compose up -d to rebuild the previous release from source|||Chạy docker system prune -a rồi docker compose up -d để build lại bản trước từ mã nguồn',
+              'Run TAG=e76553c docker compose up -d --no-build api to reuse the previous image under its commit tag|||Chạy TAG=e76553c docker compose up -d --no-build api để dùng lại image trước theo tag commit',
               'Find the old image with docker images --filter dangling=true and docker tag it as api:latest|||Tìm ảnh cũ bằng docker images --filter dangling=true rồi docker tag nó thành api:latest',
             ],
             correctIndex: 2, points: 1,
@@ -2652,10 +2652,10 @@ ${slide('dk-11', 31, 'Bảng tra nhanh Chương 11')}
           {
             question: 'On Docker Engine 29, a stack was taken down with docker compose down (no -v), so its named volume pgdata is unused. Which command would delete pgdata?|||Trên Docker Engine 29, một stack đã bị hạ bằng docker compose down (không có -v), nên volume có tên pgdata đang không ai dùng. Lệnh nào sẽ xoá pgdata?',
             options: [
-              'docker volume prune -a — since Engine 23, only -a (all) reaches named volumes|||docker volume prune -a — từ Engine 23, chỉ -a (all) mới với tới volume có tên',
-              'docker volume prune — it removes every volume that no container uses|||docker volume prune — nó xoá mọi volume không container nào dùng',
-              'docker system prune --volumes — it removes every unused volume, named or not|||docker system prune --volumes — nó xoá mọi volume không dùng, có tên hay không',
-              'docker builder prune -a — build cache and volumes share the same storage|||docker builder prune -a — cache dựng và volume dùng chung một chỗ lưu',
+              'docker volume prune -a|||docker volume prune -a',
+              'docker volume prune -f|||docker volume prune -f',
+              'docker system prune --volumes|||docker system prune --volumes',
+              'docker builder prune -a|||docker builder prune -a',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: Tested in 11.5 with a label filter: plain volume prune removed only the anonymous volume, and pgdata went only with -a. Since API 1.42 (Engine 23) volume prune and system prune --volumes are limited to anonymous volumes — the attractive "every unused volume" answers describe older engines. Anonymous volumes still hold real data (a Postgres started without -v), so neither command is harmless.|||VI: Đã thử ở 11.5 với bộ lọc nhãn: volume prune thường chỉ xoá volume vô danh, còn pgdata chỉ đi khi có -a. Từ API 1.42 (Engine 23), volume prune và system prune --volumes chỉ giới hạn ở volume vô danh — các đáp án "mọi volume không dùng" hấp dẫn là mô tả engine cũ. Volume vô danh vẫn có thể chứa dữ liệu thật (Postgres chạy thiếu -v), nên không lệnh nào là vô hại.',

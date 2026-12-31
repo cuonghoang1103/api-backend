@@ -3007,8 +3007,8 @@ ${slide('dk-04', 31, 'Bảng tra nhanh Chương 4')}
           {
             question: 'The CI build of your Next.js app spends most of its time before the first step, and the log shows "transferring context: 397.69MB". The Dockerfile uses COPY . . and the repo has no .dockerignore. What is the right fix?|||Lượt dựng app Next.js trong CI tốn phần lớn thời gian TRƯỚC bước đầu tiên, và log ghi "transferring context: 397.69MB". Dockerfile dùng COPY . . và kho mã không có .dockerignore. Cách sửa đúng là gì?',
             options: [
-              'Move the Dockerfile into a docker/ subfolder so the builder no longer scans the whole repository|||Dời Dockerfile vào thư mục con docker/ để bộ dựng thôi quét cả kho mã',
-              'Add a .dockerignore excluding node_modules, .next, .git and .env* — they are sent, and COPY . . also puts them in the image|||Thêm .dockerignore loại node_modules, .next, .git và .env* — chúng bị gửi đi, và COPY . . còn nhét chúng vào ảnh',
+              'Move the Dockerfile to docker/ so BuildKit sends only files next to the Dockerfile|||Chuyển Dockerfile vào docker/ để BuildKit chỉ gửi file cùng thư mục với Dockerfile',
+              'Add a .dockerignore to exclude generated files, dependencies and local configuration|||Thêm .dockerignore để loại file sinh ra, dependency và cấu hình cục bộ',
               'Build with --no-cache so BuildKit stops keeping the old context between builds|||Dựng với --no-cache để BuildKit thôi giữ ngữ cảnh cũ giữa các lượt dựng',
               'Replace COPY . . with ADD . ., which streams the files instead of uploading them first|||Thay COPY . . bằng ADD . ., thứ truyền file từ từ thay vì tải lên trước',
             ],
@@ -3020,8 +3020,8 @@ ${slide('dk-04', 31, 'Bảng tra nhanh Chương 4')}
             options: [
               'Relative paths are not allowed in COPY; write the absolute host path /home/you/repo/shared/utils.js instead|||COPY không cho đường dẫn tương đối; hãy viết đường dẫn tuyệt đối của máy /home/you/repo/shared/utils.js',
               'The file must be committed to Git first, because BuildKit reads the context from the Git index|||File phải được commit vào Git trước, vì BuildKit đọc ngữ cảnh từ chỉ mục Git',
-              'Use ADD instead of COPY, because ADD is allowed to reach files outside the context directory|||Dùng ADD thay COPY, vì ADD được phép với tới file ngoài thư mục ngữ cảnh',
-              'The context is ./api and ".." is clamped to its root; build from the repo root with -f api/Dockerfile and COPY shared/utils.js|||Ngữ cảnh là ./api và ".." bị kẹp về gốc của nó; dựng từ gốc kho mã với -f api/Dockerfile và COPY shared/utils.js',
+              'The path is relative to the Dockerfile, so use ADD ../shared/utils.js to reach the parent folder|||Đường dẫn tính từ Dockerfile nên bạn dùng ADD ../shared/utils.js để tới thư mục cha',
+              'The file is outside ./api, so build from the repo root with -f api/Dockerfile and COPY shared/utils.js|||File nằm ngoài ./api nên bạn build từ gốc repo với -f api/Dockerfile và COPY shared/utils.js',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: The builder only has the uploaded context; "../shared" is resolved inside it and becomes "/shared", which is exactly the error text measured in Lesson 4.1. No path outside the context exists for the builder — absolute host paths neither. ADD has the same limit, and the context is not read from Git. Widen the context and point -f at the Dockerfile.|||VI: Bộ dựng chỉ có ngữ cảnh đã tải lên; "../shared" được phân giải bên trong nó và thành "/shared", đúng câu báo lỗi đã đo ở Bài 4.1. Với bộ dựng thì không có đường dẫn nào ngoài ngữ cảnh — đường dẫn tuyệt đối của máy cũng vậy. ADD cùng giới hạn, và ngữ cảnh không đọc từ Git. Hãy mở rộng ngữ cảnh rồi trỏ -f vào Dockerfile.',
@@ -3029,21 +3029,21 @@ ${slide('dk-04', 31, 'Bảng tra nhanh Chương 4')}
           {
             question: 'A RUN <<SCRIPT heredoc installs three packages and then prints a message; the build is green, but none of the packages is in the image. The log shows "ERROR: unable to select packages" in the middle of that step. What happened?|||Một khối RUN <<SCRIPT cài ba gói rồi in một dòng thông báo; lượt dựng xanh, nhưng không gói nào có trong ảnh. Log hiện "ERROR: unable to select packages" giữa bước đó. Chuyện gì đã xảy ra?',
             options: [
-              'The script has no set -e, so its exit code was that of its last line, which succeeded — start heredocs with set -eux|||Script không có set -e, nên mã thoát là của dòng cuối, mà dòng đó thành công — hãy mở đầu heredoc bằng set -eux',
-              'Without the # syntax line, BuildKit runs heredocs in a sandbox where errors are ignored|||Thiếu dòng # syntax thì BuildKit chạy heredoc trong một hộp cát nơi lỗi bị bỏ qua',
-              'apk only reports errors on its second run, so the step must be repeated with --no-cache to fail properly|||apk chỉ báo lỗi ở lần chạy thứ hai, nên phải chạy lại bước đó với --no-cache mới hỏng đúng',
-              'The cached layer from an earlier successful build was reused, hiding the new failure from the log|||Tầng cache từ một lượt dựng thành công trước được dùng lại, giấu lỗi mới khỏi log',
+              'The shell returned the last command\'s exit code because set -e was missing|||Shell trả mã thoát của lệnh cuối vì thiếu set -e',
+              'The default Dockerfile frontend ignores errors inside heredocs unless a syntax directive is present|||Bộ đọc Dockerfile mặc định bỏ qua lỗi trong heredoc nếu thiếu chỉ thị syntax',
+              'The package manager reports failures only on a second install attempt|||Trình quản lý gói chỉ báo lỗi ở lần cài thứ hai',
+              'BuildKit reused a successful step from cache|||BuildKit dùng lại bước thành công trong cache',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: Reproduced in Lesson 4.2: the ERROR line printed, the echo after it printed, and the step ended DONE. A shell script’s exit status is its last command’s. The syntax-line option is tempting, but Docker 29’s built-in Dockerfile frontend runs heredocs even without it (checked), and no frontend ignores errors on purpose. A cached step would show CACHED and no apk output at all.|||VI: Đã tái hiện ở Bài 4.2: dòng ERROR được in, lệnh echo sau đó cũng in, và bước đó kết thúc DONE. Mã thoát của một script là mã của lệnh cuối. Phương án dòng syntax nghe hợp lý, nhưng bộ đọc Dockerfile có sẵn của Docker 29 chạy heredoc cả khi không có dòng đó (đã kiểm), và chẳng bộ đọc nào cố ý bỏ qua lỗi. Một bước dùng cache sẽ ghi CACHED và chẳng có output nào của apk.',
           },
           {
-            question: 'docker history shows two 160MB layers in a row: "COPY /app/node_modules ./node_modules" and "RUN chown -R node:node /app". The image is 638MB instead of about 430MB. What fixes it?|||docker history hiện hai tầng 160MB liền nhau: "COPY /app/node_modules ./node_modules" và "RUN chown -R node:node /app". Ảnh nặng 638MB thay vì khoảng 430MB. Cách nào sửa được?',
+            question: 'docker history shows two 160MB layers in a row: "COPY /app/node_modules ./node_modules" and "RUN chown -R node:node /app". The image is 638MB instead of about 430MB. How can you avoid the duplicate layer while keeping node as owner?|||docker history hiện hai layer 160MB liên tiếp, "COPY /app/node_modules ./node_modules" và "RUN chown -R node:node /app". Image nặng 638MB thay vì khoảng 430MB. Làm sao tránh layer trùng mà vẫn giữ chủ file là node?',
             options: [
               'Add RUN rm -rf /app/node_modules/.cache after the chown to delete the duplicated files|||Thêm RUN rm -rf /app/node_modules/.cache sau chown để xoá các file bị nhân đôi',
               'Keep root and drop USER node, because non-root users always double the size of copied files|||Giữ root và bỏ USER node, vì user không phải root luôn nhân đôi dung lượng file được chép',
               'Use COPY --chown=node:node and delete the RUN chown; changing owners after the fact copies every file up|||Dùng COPY --chown=node:node và bỏ RUN chown; đổi chủ sở hữu về sau là chép lên mọi file',
-              'Run chown -R in the same RUN as npm ci in the deps stage, so both layers merge into one|||Chạy chown -R trong cùng RUN với npm ci ở stage deps, để hai tầng gộp làm một',
+              'Run chown in the deps stage and keep the same COPY and RUN chown in the final stage|||Chạy chown ở stage deps và giữ nguyên COPY cùng RUN chown ở stage cuối',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: Measured in Lesson 4.2: 638MB with RUN chown, 433MB with COPY --chown. A metadata change is a write, and a write copies the whole file into the new layer. Deleting files later only adds whiteouts and cannot shrink a lower layer. Chowning in the deps stage does not help: the COPY into the final stage resets ownership to root unless you pass --chown.|||VI: Đo ở Bài 4.2: 638MB với RUN chown, 433MB với COPY --chown. Đổi siêu dữ liệu là GHI, và ghi thì chép nguyên file lên tầng mới. Xoá file về sau chỉ thêm dấu whiteout, không làm nhỏ được tầng dưới. chown ở stage deps cũng không giúp: COPY vào stage cuối đặt lại chủ sở hữu thành root trừ khi bạn truyền --chown.',
@@ -3051,10 +3051,10 @@ ${slide('dk-04', 31, 'Bảng tra nhanh Chương 4')}
           {
             question: 'The same Dockerfile line, CMD node server.js, stops in 0.12 s on node:22-alpine but takes 10.19 s and exits 137 after you switch to node:22-slim. server.js does handle SIGTERM. Why?|||Cùng một dòng CMD node server.js dừng trong 0,12 s trên node:22-alpine nhưng mất 10,19 s và thoát 137 khi bạn đổi sang node:22-slim. server.js CÓ bắt SIGTERM. Vì sao?',
             options: [
-              'Debian images set a default STOPSIGNAL of SIGKILL, so node never receives a SIGTERM to handle|||Ảnh Debian đặt STOPSIGNAL mặc định là SIGKILL, nên node không bao giờ nhận được SIGTERM để xử lý',
-              'node:22-slim ships an older Node release that cannot register signal handlers when it runs as PID 1|||node:22-slim mang bản Node cũ hơn, không cài được hàm xử lý tín hiệu khi chạy làm PID 1',
-              'Busybox sh execs a single command so node is PID 1; Debian’s dash stays as PID 1 and does not forward SIGTERM|||sh của busybox exec lệnh duy nhất nên node là PID 1; dash của Debian ở lại làm PID 1 và không chuyển SIGTERM',
-              'Shell form always costs exactly ten seconds, and the Alpine measurement was too fast because of caching|||Dạng shell luôn tốn đúng mười giây, và số đo trên Alpine nhanh quá là do cache',
+              'Alpine uses SIGTERM by default, while Debian images set SIGKILL as the default stop signal|||Alpine mặc định dùng SIGTERM, còn image Debian đặt SIGKILL làm tín hiệu dừng mặc định',
+              'The slim image ships a Node version that cannot handle SIGTERM as PID 1|||Image slim có bản Node không xử lý được SIGTERM khi làm PID 1',
+              'BusyBox sh replaces itself with Node on Alpine, while dash stays as PID 1 and does not forward SIGTERM on Debian|||BusyBox sh tự thay bằng Node trên Alpine, còn dash giữ PID 1 và không chuyển tiếp SIGTERM trên Debian',
+              'The Alpine build uses a cached stop result while the Debian build waits for a fresh shutdown|||Bản Alpine dùng kết quả dừng trong cache còn bản Debian chờ dừng thật',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: Measured in Lesson 4.3 on Linux: on slim, /proc showed "1 /bin/sh -c node server.js" with node as PID 8; on Alpine, PID 1 was node. Both images use the same Node 22 and neither sets STOPSIGNAL. The "always ten seconds" option is the myth this chapter corrects — shell form is safe or unsafe by accident, which is why exec form is the rule.|||VI: Đo ở Bài 4.3 trên Linux: với slim, /proc hiện "1 /bin/sh -c node server.js" còn node là PID 8; với Alpine, PID 1 là node. Hai ảnh dùng cùng Node 22 và không cái nào đặt STOPSIGNAL. Phương án "luôn mười giây" chính là ngộ nhận mà chương này sửa — dạng shell an toàn hay không là do tình cờ, nên dạng exec mới là luật.',
@@ -3062,9 +3062,9 @@ ${slide('dk-04', 31, 'Bảng tra nhanh Chương 4')}
           {
             question: 'Your entrypoint.sh waits for the database, runs migrations, and ends with the line "$@". docker exec api ps shows "1 /bin/sh /usr/local/bin/entrypoint.sh node src/server.js" and "7 node src/server.js". What do you change?|||entrypoint.sh của bạn chờ CSDL, chạy migration, và kết thúc bằng dòng "$@". docker exec api ps hiện "1 /bin/sh /usr/local/bin/entrypoint.sh node src/server.js" và "7 node src/server.js". Bạn đổi gì?',
             options: [
-              'Make the last line exec "$@", so the shell is replaced by the CMD and node becomes PID 1|||Đổi dòng cuối thành exec "$@", để shell bị thay bằng CMD và node thành PID 1',
+              'End with exec "$@" so the shell is replaced by the command in CMD and Node becomes PID 1|||Kết thúc bằng exec "$@" để lệnh trong CMD thay shell và Node trở thành PID 1',
               'Move node src/server.js into ENTRYPOINT and delete CMD, so the script is no longer needed|||Dời node src/server.js vào ENTRYPOINT và xoá CMD, để khỏi cần script nữa',
-              'Change "$@" to $@ without quotes, so the arguments reach node as separate words|||Đổi "$@" thành $@ không có nháy, để các tham số tới node thành những từ riêng',
+              'Remove the quotes from "$@" so the shell passes the arguments separately to Node|||Bỏ dấu ngoặc kép quanh "$@" để shell chuyển từng đối số riêng cho Node',
               'Add STOPSIGNAL SIGKILL so docker stop no longer waits for the shell to react|||Thêm STOPSIGNAL SIGKILL để docker stop thôi chờ shell phản ứng',
             ],
             correctIndex: 0, points: 1,
@@ -3073,10 +3073,10 @@ ${slide('dk-04', 31, 'Bảng tra nhanh Chương 4')}
           {
             question: 'A container exits immediately with "/bin/sh: [node,: not found" and exit code 127. The build printed a yellow WARN you ignored. What is in the Dockerfile?|||Một container thoát ngay với "/bin/sh: [node,: not found" và mã thoát 127. Lượt dựng có in một dòng WARN màu vàng mà bạn bỏ qua. Trong Dockerfile có gì?',
             options: [
-              'CMD ["node", "server.js"] placed before WORKDIR, so the relative path server.js is not found|||CMD ["node", "server.js"] đặt trước WORKDIR, nên đường dẫn tương đối server.js không tìm thấy',
-              'An ENTRYPOINT in shell form, which swallows the CMD and passes the brackets on to sh|||Một ENTRYPOINT dạng shell, thứ nuốt CMD và chuyển nguyên dấu ngoặc cho sh',
-              'A base image without Node installed, so the shell cannot find any program called node|||Một ảnh nền không cài Node, nên shell không tìm thấy chương trình nào tên node',
-              "CMD ['node', 'server.js'] with single quotes: not valid JSON, so it became shell form|||CMD ['node', 'server.js'] với nháy đơn: không phải JSON hợp lệ, nên thành dạng shell",
+              'CMD ["node", "server.js"] comes before WORKDIR so the shell cannot locate server.js|||CMD ["node", "server.js"] đứng trước WORKDIR nên shell không tìm thấy server.js',
+              'An ENTRYPOINT in shell form forwarded the brackets to sh|||ENTRYPOINT dạng shell chuyển dấu ngoặc cho sh',
+              'An image without Node caused the command lookup to fail|||Image thiếu Node nên không tìm thấy lệnh',
+              "CMD ['node', 'server.js'] uses single quotes and falls back to shell form|||CMD ['node', 'server.js'] dùng nháy đơn nên chuyển sang dạng shell",
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: Reproduced in Lesson 4.3: Config.Cmd became a /bin/sh -c wrapper around the literal text [’echo’, ’hi’], sh looked for a program literally named "[echo," and exit 127 means command not found; BuildKit’s JSONArgsRecommended warning was the only hint. A missing node would say "node: not found", without the bracket and comma. WORKDIR order changes where the file is looked up, not the program name.|||VI: Đã tái hiện ở Bài 4.3: Config.Cmd thành một lớp /bin/sh -c bọc quanh đúng dòng chữ [’echo’, ’hi’], sh đi tìm chương trình tên đúng là "[echo," và exit 127 nghĩa là không tìm thấy lệnh; cảnh báo JSONArgsRecommended của BuildKit là gợi ý duy nhất. Thiếu node thì câu báo sẽ là "node: not found", không có dấu ngoặc và dấu phẩy. Thứ tự WORKDIR đổi chỗ tìm file, không đổi tên chương trình.',
@@ -3084,8 +3084,8 @@ ${slide('dk-04', 31, 'Bảng tra nhanh Chương 4')}
           {
             question: 'CI builds with --build-arg NPM_TOKEN=… and the RUN that writes .npmrc deletes it at the end of the same line. Who can read the token from the pushed image?|||CI dựng với --build-arg NPM_TOKEN=… và lệnh RUN ghi .npmrc xoá nó ở cuối cùng dòng đó. Ai đọc được token từ cái ảnh đã đẩy lên?',
             options: [
-              'Nobody — the file was created and deleted in one layer, so it never reached the image|||Không ai — file được tạo và xoá trong một tầng, nên nó chưa bao giờ vào ảnh',
-              'Anyone who can pull it: docker history shows the ARG line and "RUN |1 NPM_TOKEN=…"; use a secret mount instead|||Bất kỳ ai kéo được ảnh: docker history hiện dòng ARG và "RUN |1 NPM_TOKEN=…"; hãy dùng secret mount',
+              'Nobody because creating and deleting .npmrc in one RUN keeps the token out of the layer history|||Không ai đọc được vì tạo rồi xoá .npmrc trong một RUN giúp token không xuất hiện trong lịch sử layer',
+              'Anyone who can pull the image because docker history can expose the build argument even after .npmrc is deleted|||Ai pull được image cũng đọc được vì docker history có thể làm lộ đối số build dù .npmrc đã bị xoá',
               'Only people with push rights to the registry, because build arguments are encrypted in the manifest|||Chỉ người có quyền đẩy lên registry, vì build argument được mã hoá trong manifest',
               'Only someone who runs the container, because ARG values become environment variables at run time|||Chỉ ai chạy container, vì giá trị ARG trở thành biến môi trường lúc chạy',
             ],
@@ -3095,8 +3095,8 @@ ${slide('dk-04', 31, 'Bảng tra nhanh Chương 4')}
           {
             question: 'ARG ALPINE_VERSION=3.22 sits above the first FROM. FROM alpine:${ALPINE_VERSION} works in both stages, but RUN echo "${ALPINE_VERSION}" in the final stage prints an empty string. What is the fix?|||ARG ALPINE_VERSION=3.22 đứng trên FROM đầu tiên. FROM alpine:${ALPINE_VERSION} chạy được ở cả hai stage, nhưng RUN echo "${ALPINE_VERSION}" ở stage cuối in chuỗi rỗng. Sửa thế nào?',
             options: [
-              'Add ARG ALPINE_VERSION (no value) inside the final stage; a global ARG is only visible in FROM lines|||Thêm ARG ALPINE_VERSION (không giá trị) bên trong stage cuối; ARG toàn cục chỉ thấy được ở dòng FROM',
-              'Pass --build-arg ALPINE_VERSION=3.22 on the command line, which makes the value global to every stage|||Truyền --build-arg ALPINE_VERSION=3.22 trên dòng lệnh, thứ làm giá trị thành toàn cục cho mọi stage',
+              'Redeclare ARG ALPINE_VERSION inside the final stage to bring the value into scope|||Khai báo lại ARG ALPINE_VERSION trong stage cuối để dùng được giá trị đó',
+              'Pass --build-arg ALPINE_VERSION=3.22 to make the variable available inside each stage|||Truyền --build-arg ALPINE_VERSION=3.22 để biến có mặt trong từng stage',
               'Replace the ARG with ENV ALPINE_VERSION=3.22 above the first FROM so that all stages inherit it|||Thay ARG bằng ENV ALPINE_VERSION=3.22 phía trên FROM đầu tiên để mọi stage thừa hưởng',
               'Rename it to NODE_VERSION, a name BuildKit treats as predefined and forwards into every stage|||Đổi tên thành NODE_VERSION, cái tên BuildKit coi là có sẵn và chuyển vào mọi stage',
             ],
@@ -3106,9 +3106,9 @@ ${slide('dk-04', 31, 'Bảng tra nhanh Chương 4')}
           {
             question: 'Your Next.js standalone container answers curl localhost:3000 from the host with 200, yet its HEALTHCHECK (wget http://127.0.0.1:3000/) marks it unhealthy forever. The logs say "Network: http://d3f8c095b712:3000". What is missing?|||Container Next.js standalone của bạn trả 200 cho curl localhost:3000 từ máy chủ, vậy mà HEALTHCHECK (wget http://127.0.0.1:3000/) đánh dấu nó unhealthy mãi mãi. Log ghi "Network: http://d3f8c095b712:3000". Thiếu gì?',
             options: [
-              'EXPOSE 3000, without which the port is published to the host but not to the container itself|||EXPOSE 3000, thiếu nó thì cổng được mở ra máy chủ nhưng không mở cho chính container',
+              'EXPOSE 3000 so Docker opens that port on the loopback interface inside the container|||EXPOSE 3000 để Docker mở cổng đó trên giao diện loopback trong container',
               'The COPY of .next/static, because the health check page needs its stylesheet to render|||Dòng COPY .next/static, vì trang kiểm sức khoẻ cần file CSS mới hiển thị được',
-              'ENV HOSTNAME=0.0.0.0 — Docker sets HOSTNAME to the container ID, so server.js listens only on the container’s IP|||ENV HOSTNAME=0.0.0.0 — Docker đặt HOSTNAME bằng ID container, nên server.js chỉ nghe trên IP của container',
+              'ENV HOSTNAME=0.0.0.0 so the server listens on loopback as well as the IP assigned to the container|||ENV HOSTNAME=0.0.0.0 để server nghe cả trên loopback và IP được cấp cho container',
               'A longer --start-period, because Next.js needs about a minute before it accepts local connections|||Một --start-period dài hơn, vì Next.js cần khoảng một phút mới nhận kết nối cục bộ',
             ],
             correctIndex: 2, points: 1,

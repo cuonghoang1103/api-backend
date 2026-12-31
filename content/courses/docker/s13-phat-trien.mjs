@@ -2057,10 +2057,10 @@ ${slide('dk-13', 28, 'Bảng tra nhanh Chương 13')}
           {
             question: 'The API Dockerfile runs npm ci and the image works with docker run. A teammate adds volumes: [".:/app"] to compose for hot reload, and now the logs say Error: Cannot find module "express". What happened?|||Dockerfile của API có chạy npm ci và image chạy tốt bằng docker run. Một bạn thêm volumes: [".:/app"] vào compose để hot reload, và giờ log báo Error: Cannot find module "express". Chuyện gì đã xảy ra?',
             options: [
-              'npm ci failed silently during the build because the lockfile was out of date, so the image never contained express|||npm ci đã hỏng âm thầm lúc build vì file khoá lỗi thời, nên image chưa bao giờ có express',
-              'The bind mount covers /app completely, hiding the image’s node_modules; add an anonymous volume - /app/node_modules|||Bind mount phủ kín /app, giấu node_modules của image; thêm volume ẩn danh - /app/node_modules',
-              'express must be moved to devDependencies, because compose starts containers in development mode|||Phải chuyển express sang devDependencies, vì compose khởi động container ở chế độ development',
-              '.dockerignore excluded node_modules, so it was deleted from the image when the container started|||.dockerignore đã loại node_modules, nên nó bị xoá khỏi image khi container khởi động',
+              'The lockfile was out of date, so npm ci skipped Express while building the original image|||Lockfile đã cũ nên npm ci bỏ qua Express khi build image ban đầu',
+              'The bind mount hides the image\'s node_modules under /app, so Express is missing at runtime|||Bind mount che node_modules của image dưới /app nên khi chạy không thấy Express',
+              'The development mode requires Express to be listed in devDependencies|||Chế độ phát triển yêu cầu khai báo Express trong devDependencies',
+              'The .dockerignore rule removed node_modules from the image when the container started|||Quy tắc .dockerignore xoá node_modules khỏi image khi container chạy',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: A bind mount does not merge with the image; it covers the whole path, so the node_modules built by npm ci is still in the image but invisible. A more specific anonymous volume at /app/node_modules covers it again and starts as a copy of the image’s folder. The .dockerignore answer is tempting, but .dockerignore only controls what is sent to the build — it cannot delete anything from an image at run time, and the same image worked without the mount.|||VI: Bind mount không trộn với image; nó phủ kín cả đường dẫn, nên node_modules do npm ci tạo vẫn nằm trong image nhưng vô hình. Một volume ẩn danh cụ thể hơn ở /app/node_modules phủ lại lần nữa và khởi đầu là bản sao thư mục của image. Đáp án .dockerignore rất hấp dẫn, nhưng .dockerignore chỉ quyết định thứ gì được gửi đi build — nó không xoá được gì khỏi image lúc chạy, và chính image đó chạy tốt khi không có mount.',
@@ -2069,9 +2069,9 @@ ${slide('dk-13', 28, 'Bảng tra nhanh Chương 13')}
             question: 'With docker compose watch and action: sync+restart, every save on your Mac takes almost 5 seconds to show up. The log shows "Container … Restarting" then "Started". The API is plain node src/server.js without a SIGTERM handler. What is the cheapest fix?|||Dùng docker compose watch với action: sync+restart, mỗi lần lưu trên Mac mất gần 5 giây mới thấy. Log hiện "Container … Restarting" rồi "Started". API chạy node src/server.js trần, không có hàm xử lý SIGTERM. Cách sửa rẻ nhất là gì?',
             options: [
               'Switch file sharing from VirtioFS to gRPC FUSE, because VirtioFS delays the sync of each changed file|||Đổi chia sẻ file từ VirtioFS sang gRPC FUSE, vì VirtioFS làm chậm việc đồng bộ từng file',
-              'Lower the watch debounce in develop.watch, since Compose waits five seconds before syncing by default|||Giảm độ trễ gom sự kiện trong develop.watch, vì mặc định Compose chờ năm giây rồi mới đồng bộ',
+              'Lower the watch debounce interval because Compose waits five seconds before syncing the changed file|||Giảm khoảng chờ của watch vì Compose chờ năm giây rồi mới đồng bộ file vừa sửa',
               'Change the rule to action: rebuild, so Compose replaces the container instead of restarting it|||Đổi luật thành action: rebuild, để Compose thay container thay vì khởi động lại nó',
-              'Add init: true (or handle SIGTERM), because Node as PID 1 ignores SIGTERM and every restart waits for the stop timeout|||Thêm init: true (hoặc bắt SIGTERM), vì Node làm PID 1 phớt lờ SIGTERM và mỗi lần restart đều chờ hết hạn dừng',
+              'Add init: true so SIGTERM reaches Node instead of making each restart wait for the stop timeout|||Thêm init: true để SIGTERM tới Node thay vì mỗi lần restart phải chờ hết thời gian dừng',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: A restart is a stop plus a start, and a stop sends SIGTERM. Node running as PID 1 with no handler ignores it, so Docker waits for its timeout (about 3 s on Docker Desktop) before killing. In the lesson, init: true cut each save from 4.7 s to 1.67 s. rebuild would be slower still — it runs a build and recreates the container — and the file sync itself was not the slow part.|||VI: Restart là dừng cộng bật, và dừng thì gửi SIGTERM. Node làm PID 1 không có hàm xử lý thì phớt lờ nó, nên Docker chờ hết hạn (khoảng 3 s trên Docker Desktop) rồi mới giết. Trong bài, init: true cắt mỗi lần lưu từ 4,7 s còn 1,67 s. rebuild còn chậm hơn nữa — nó chạy build và tạo lại container — và chính khâu đồng bộ file không phải phần chậm.',
@@ -2079,10 +2079,10 @@ ${slide('dk-13', 28, 'Bảng tra nhanh Chương 13')}
           {
             question: 'You use compose watch with action: sync and command node --watch src/server.js. The first edit reloads; after that, edits never show up, although docker compose exec api cat src/msg.js prints the new content. Why?|||Bạn dùng compose watch với action: sync và lệnh node --watch src/server.js. Lần sửa đầu có nạp lại; sau đó không lần sửa nào hiện ra, dù docker compose exec api cat src/msg.js in đúng nội dung mới. Vì sao?',
             options: [
-              'Sync replaces the file by writing a new one and renaming it; node --watch follows individual files and loses track, while a directory watcher such as nodemon keeps working|||Sync thay file bằng cách ghi file mới rồi đổi tên; node --watch bám theo từng file nên mất dấu, còn trình theo dõi thư mục như nodemon vẫn chạy',
-              'Compose stops watching after the first sync until you run docker compose watch again with the --no-up flag|||Compose ngừng theo dõi sau lần đồng bộ đầu cho tới khi bạn chạy lại docker compose watch với cờ --no-up',
-              'The container ran out of inotify watches, which are limited to one per file on Docker Desktop|||Container đã cạn số lượt theo dõi inotify, vốn bị giới hạn một lượt cho mỗi file trên Docker Desktop',
-              'node --watch only reloads when package.json changes, so source edits require action: sync+restart|||node --watch chỉ nạp lại khi package.json đổi, nên sửa mã nguồn thì phải dùng action: sync+restart',
+              'Compose replaces the file on sync, so Node\'s file watcher loses track of the new inode after the first edit|||Compose thay file khi đồng bộ nên bộ theo dõi file của Node mất dấu inode mới sau lần sửa đầu',
+              'Compose stopped watching after the first sync|||Compose ngừng theo dõi sau lần đồng bộ đầu',
+              'Docker Desktop limits each container to one watch per file, so Node cannot watch it again after the first edit|||Docker Desktop giới hạn một lượt theo dõi mỗi file nên Node không theo dõi lại được sau lần sửa đầu',
+              'Node watches package.json but ignores source files|||Node theo dõi package.json nhưng bỏ qua mã nguồn',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: A watcher inside the container showed a file rename event on the first sync and only directory events afterwards: the synced file arrives as a new file swapped into place. node --watch (and --watch-path) tracked the original file and went deaf; nodemon, which watches directories, reloaded every time in about 0.65 s. Compose kept syncing — its log printed "Syncing service" for every edit — so the watcher, not the sync, was the problem.|||VI: Một trình theo dõi đặt trong container cho thấy một sự kiện đổi tên file ở lần đồng bộ đầu và từ đó chỉ còn sự kiện của thư mục: file được đồng bộ tới dưới dạng một file mới tráo vào chỗ cũ. node --watch (cả --watch-path) bám file ban đầu nên bị điếc; nodemon theo dõi thư mục nên lần nào cũng nạp lại, khoảng 0,65 s. Compose vẫn đồng bộ đều — log in "Syncing service" mỗi lần sửa — nên lỗi nằm ở trình theo dõi chứ không ở khâu đồng bộ.',
@@ -2090,9 +2090,9 @@ ${slide('dk-13', 28, 'Bảng tra nhanh Chương 13')}
           {
             question: 'You start the API with docker run -p 127.0.0.1:9229:9229 … node --inspect src/server.js. The log says "Debugger listening on ws://127.0.0.1:9229/…", but VS Code cannot attach and curl localhost:9229/json/list prints "Empty reply from server". What is wrong?|||Bạn bật API bằng docker run -p 127.0.0.1:9229:9229 … node --inspect src/server.js. Log báo "Debugger listening on ws://127.0.0.1:9229/…", nhưng VS Code không gắn vào được và curl localhost:9229/json/list in "Empty reply from server". Sai ở đâu?',
             options: [
-              'The -p flag must be 0.0.0.0:9229:9229, because Docker Desktop cannot forward ports bound to the Mac’s loopback|||Cờ -p phải là 0.0.0.0:9229:9229, vì Docker Desktop không chuyển tiếp được cổng gắn vào loopback của Mac',
+              'The host mapping listens only on loopback, so publish on 0.0.0.0:9229 instead of 127.0.0.1:9229|||Ánh xạ trên host chỉ nghe loopback nên bạn công bố trên 0.0.0.0:9229 thay cho 127.0.0.1:9229',
               'Node’s inspector refuses connections from outside the process unless --inspect-brk is used instead of --inspect|||Inspector của Node từ chối kết nối từ bên ngoài tiến trình trừ khi dùng --inspect-brk thay cho --inspect',
-              'Inside the container 127.0.0.1 is the container itself; the inspector must listen on --inspect=0.0.0.0:9229 so published traffic reaches it|||Bên trong container, 127.0.0.1 là chính container; inspector phải nghe ở --inspect=0.0.0.0:9229 thì lưu lượng từ cổng đã mở mới tới được',
+              'The inspector listens only on container loopback, so set --inspect=0.0.0.0:9229 inside the container|||Inspector chỉ nghe trên loopback của container nên bạn đặt --inspect=0.0.0.0:9229 bên trong container',
               'VS Code needs the remoteRoot setting first; without it the inspector closes connections it cannot map to files|||VS Code cần thiết lập remoteRoot trước; thiếu nó thì inspector đóng các kết nối không ánh xạ được sang file',
             ],
             correctIndex: 2, points: 1,
@@ -2101,8 +2101,8 @@ ${slide('dk-13', 28, 'Bảng tra nhanh Chương 13')}
           {
             question: 'Your compose.test.yaml uses healthcheck pg_isready -U postgres and up -d --wait. Most runs pass, but sometimes the first test fails with ECONNREFUSED or finds tables missing. What should change?|||compose.test.yaml của bạn dùng healthcheck pg_isready -U postgres và up -d --wait. Phần lớn các lần chạy đều qua, nhưng thỉnh thoảng test đầu tiên hỏng với ECONNREFUSED hoặc thấy thiếu bảng. Nên đổi gì?',
             options: [
-              'Replace --wait with sleep 10, because --wait returns as soon as the container is running, not when it is healthy|||Thay --wait bằng sleep 10, vì --wait trả về ngay khi container chạy, không phải khi nó khoẻ',
-              'Make the healthcheck use TCP (pg_isready -h 127.0.0.1), because on first boot a temporary server answers on the Unix socket while the seed is still running|||Cho healthcheck đi TCP (pg_isready -h 127.0.0.1), vì ở lần khởi động đầu một server tạm trả lời trên Unix socket trong lúc seed còn đang chạy',
+              'Use sleep 10 instead of --wait because Compose only checks that the container process started|||Dùng sleep 10 thay --wait vì Compose chỉ kiểm tra tiến trình container đã chạy',
+              'Use pg_isready -h 127.0.0.1 so the healthcheck skips the temporary server listening only on the Unix socket|||Dùng pg_isready -h 127.0.0.1 để healthcheck bỏ qua server tạm chỉ nghe trên Unix socket',
               'Move the data directory from tmpfs to a named volume, because tmpfs is erased between healthcheck probes|||Chuyển thư mục dữ liệu từ tmpfs sang named volume, vì tmpfs bị xoá giữa các lần hỏi healthcheck',
               'Increase the healthcheck interval to 30 s so Postgres has time to finish before the first probe|||Tăng interval của healthcheck lên 30 s để Postgres kịp xong trước lần hỏi đầu tiên',
             ],
@@ -2112,8 +2112,8 @@ ${slide('dk-13', 28, 'Bảng tra nhanh Chương 13')}
           {
             question: 'A classmate moved the CI test database to tmpfs and the integration suite became about 15 times faster on GitHub Actions. On her MacBook the same change made no difference. Why?|||Một bạn cùng lớp chuyển CSDL test trong CI sang tmpfs và bộ test tích hợp nhanh hơn khoảng 15 lần trên GitHub Actions. Trên MacBook của bạn ấy, cùng thay đổi đó chẳng khác gì. Vì sao?',
             options: [
-              'On Linux every COMMIT waits for fsync on a real disk and RAM removes that wait; Docker Desktop’s virtual disk already answers fsync quickly|||Trên Linux mỗi COMMIT chờ fsync trên đĩa thật và RAM xoá khoản chờ đó; đĩa ảo của Docker Desktop vốn đã trả lời fsync rất nhanh',
-              'Docker Desktop ignores --tmpfs on macOS and silently mounts a normal volume instead|||Docker Desktop bỏ qua --tmpfs trên macOS và lặng lẽ gắn một volume thường thay vào',
+              'The Linux runner waits for disk sync on each commit while Docker Desktop\'s virtual disk already handles it quickly|||Runner Linux chờ đồng bộ đĩa mỗi lần commit còn đĩa ảo Docker Desktop vốn xử lý nhanh',
+              'Docker Desktop replaces tmpfs with an ordinary volume on macOS, so the database still uses the same disk|||Docker Desktop thay tmpfs bằng volume thường trên macOS nên cơ sở dữ liệu vẫn dùng cùng ổ đĩa',
               'GitHub runners have more RAM, and tmpfs speed depends on how much free memory the machine has|||Runner GitHub có nhiều RAM hơn, và tốc độ của tmpfs phụ thuộc vào máy còn bao nhiêu bộ nhớ trống',
               'Apple chips run PostgreSQL through Rosetta, which hides the difference between disk and memory|||Chip Apple chạy PostgreSQL qua Rosetta, và Rosetta che mất khác biệt giữa đĩa và bộ nhớ',
             ],
@@ -2123,10 +2123,10 @@ ${slide('dk-13', 28, 'Bảng tra nhanh Chương 13')}
           {
             question: 'You added a new column to seed/01-schema.sql, ran docker compose -f compose.test.yaml up -d --wait again, and the tests still see the old table. The test DB mounts a named volume pgtest at /var/lib/postgresql/data. What explains it?|||Bạn thêm một cột vào seed/01-schema.sql, chạy lại docker compose -f compose.test.yaml up -d --wait, và test vẫn thấy bảng cũ. CSDL test gắn một named volume pgtest vào /var/lib/postgresql/data. Điều gì giải thích chuyện này?',
             options: [
-              'Compose caches files mounted read-only (:ro), so the seed folder must be mounted read-write to see changes|||Compose lưu đệm các file gắn chỉ-đọc (:ro), nên phải gắn thư mục seed ở chế độ đọc-ghi mới thấy thay đổi',
-              'Seed files must be named with a number higher than the last one that ran, or Postgres skips them|||File seed phải được đặt tên với số lớn hơn file đã chạy lần trước, không thì Postgres bỏ qua',
-              'up -d reuses the running container, and init scripts run only when a container is created, so docker restart is needed|||up -d dùng lại container đang chạy, và script khởi tạo chỉ chạy khi container được tạo, nên cần docker restart',
-              'Init scripts run only when the data directory is empty; the named volume already holds an initialised database, so they are skipped|||Script khởi tạo chỉ chạy khi thư mục dữ liệu trống; named volume đã chứa một CSDL được khởi tạo, nên chúng bị bỏ qua',
+              'Compose caches read-only seed files between runs|||Compose lưu cache file seed chỉ đọc giữa các lần chạy',
+              'Postgres requires a higher number in the seed filename|||Postgres yêu cầu số lớn hơn trong tên file seed',
+              'The container was reused, so restarting it will run the changed init scripts against the same volume|||Container được dùng lại nên khởi động lại sẽ chạy script khởi tạo đã sửa trên cùng volume',
+              'The named volume already has a database, so the entrypoint skips the init scripts|||Volume có tên đã chứa cơ sở dữ liệu nên entrypoint bỏ qua script khởi tạo',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: The postgres entrypoint runs /docker-entrypoint-initdb.d only for an empty data directory. A named volume survives down and up, so from the second run on every seed script is silently skipped. Use tmpfs for test databases (empty on every start) or down -v. Restarting the container would not help either: the data directory would still be initialised.|||VI: Entrypoint của postgres chỉ chạy /docker-entrypoint-initdb.d khi thư mục dữ liệu trống. Named volume sống qua down và up, nên từ lần chạy thứ hai mọi script seed đều lặng lẽ bị bỏ qua. Hãy dùng tmpfs cho CSDL test (trống ở mỗi lần khởi động) hoặc down -v. Restart container cũng không giúp gì: thư mục dữ liệu vẫn là thư mục đã khởi tạo.',
@@ -2134,9 +2134,9 @@ ${slide('dk-13', 28, 'Bảng tra nhanh Chương 13')}
           {
             question: 'Your devcontainer.json has "forwardPorts": [3000]. You start it with npx @devcontainers/cli up, run the dev server inside, and localhost:3000 on your Mac does not answer. docker ps shows an empty Ports column. Why?|||devcontainer.json của bạn có "forwardPorts": [3000]. Bạn bật nó bằng npx @devcontainers/cli up, chạy dev server bên trong, và localhost:3000 trên Mac không trả lời. docker ps hiện cột Ports rỗng. Vì sao?',
             options: [
-              'forwardPorts only accepts ports above 1024 on macOS, so 3000 must be written as "3000:3000"|||forwardPorts trên macOS chỉ nhận cổng trên 1024, nên 3000 phải viết thành "3000:3000"',
-              'The dev server must listen on 127.0.0.1 inside the container for forwarding to find it|||Dev server phải nghe ở 127.0.0.1 bên trong container thì việc chuyển cổng mới tìm thấy nó',
-              'forwardPorts is performed by the editor (VS Code), not by Docker; with the CLI use appPort or runArgs with -p|||forwardPorts do trình soạn thảo (VS Code) thực hiện, không phải Docker; dùng CLI thì phải dùng appPort hoặc runArgs với -p',
+              'The forwardPorts setting requires the host and container ports as a pair, such as "3000:3000"|||Cấu hình forwardPorts cần cặp cổng host và container như "3000:3000"',
+              'The CLI forwards only loopback traffic, so bind the dev server to 127.0.0.1 inside the container|||CLI chỉ chuyển tiếp lưu lượng loopback nên bạn cho server nghe trên 127.0.0.1 trong container',
+              'The editor handles forwardPorts, so the CLI needs appPort or a -p argument to publish a port|||Trình soạn thảo xử lý forwardPorts nên CLI cần appPort hoặc đối số -p để công bố cổng',
               'The CLI publishes forwarded ports only after postStartCommand succeeds, and none was defined|||CLI chỉ mở các cổng chuyển tiếp sau khi postStartCommand thành công, mà file không khai lệnh đó',
             ],
             correctIndex: 2, points: 1,
@@ -2145,10 +2145,10 @@ ${slide('dk-13', 28, 'Bảng tra nhanh Chương 13')}
           {
             question: 'A teammate on Windows keeps the project in C:\\Users\\an\\swp391 and runs docker compose up from PowerShell. npm ci takes minutes and nodemon never reloads after edits; on your Mac both are fine. What is the right fix?|||Một bạn dùng Windows để dự án ở C:\\Users\\an\\swp391 và chạy docker compose up từ PowerShell. npm ci mất vài phút và nodemon không bao giờ nạp lại sau khi sửa; trên Mac của bạn thì cả hai đều ổn. Cách sửa đúng là gì?',
             options: [
-              'Clone the repo inside the WSL distribution (e.g. ~/swp391) and work from there; containers only get inotify events and fast I/O for files in the Linux filesystem|||Clone repo vào trong bản phân phối WSL (vd ~/swp391) và làm việc từ đó; container chỉ nhận sự kiện inotify và I/O nhanh với file trong hệ file Linux',
-              'Switch Docker Desktop from the WSL 2 backend to Hyper-V, which shares Windows folders natively|||Chuyển Docker Desktop từ nền WSL 2 sang Hyper-V, vốn chia sẻ thư mục Windows một cách tự nhiên',
-              'Add CHOKIDAR_USEPOLLING=true and increase the VM memory, because Windows limits containers to 2 GB|||Thêm CHOKIDAR_USEPOLLING=true và tăng bộ nhớ máy ảo, vì Windows giới hạn container ở 2 GB',
-              'Write the bind mount with a Windows path (C:\\Users\\an\\swp391:/app) instead of ./ so Docker uses the fast path|||Viết bind mount bằng đường dẫn Windows (C:\\Users\\an\\swp391:/app) thay cho ./ để Docker đi đường nhanh',
+              'Move the project into the WSL filesystem to get native file events and faster I/O|||Chuyển dự án vào hệ file WSL để nhận sự kiện file trực tiếp và đọc ghi nhanh hơn',
+              'Switch to Hyper-V so the Linux VM can access Windows files without a file-sharing layer|||Chuyển sang Hyper-V để máy ảo Linux truy cập file Windows mà không cần lớp chia sẻ file',
+              'Enable polling and increase the VM memory|||Bật polling rồi tăng bộ nhớ máy ảo',
+              'Use an absolute Windows path for the bind mount|||Dùng đường dẫn Windows tuyệt đối cho bind mount',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: Docker’s WSL best-practice page says bind mounts are much faster from the Linux filesystem and that Linux containers receive inotify events only when the files are stored there. Code on C: crosses the VM boundary for every file operation. Polling can make a watcher work but burns CPU and leaves npm ci slow; a hard-coded Windows path is worse still, because the compose file then breaks on every other machine.|||VI: Trang best practice WSL của Docker nói bind mount từ hệ file Linux nhanh hơn nhiều và container Linux chỉ nhận sự kiện inotify khi file nằm ở đó. Mã để trên ổ C: phải vượt ranh giới máy ảo cho mọi thao tác file. Polling (hỏi vòng) có thể làm trình theo dõi chạy được nhưng đốt CPU và npm ci vẫn chậm; ghi cứng đường dẫn Windows còn tệ hơn, vì file compose sẽ hỏng trên mọi máy khác.',
@@ -2156,8 +2156,8 @@ ${slide('dk-13', 28, 'Bảng tra nhanh Chương 13')}
           {
             question: 'You build the API image on your M1 Mac with docker build -t ghcr.io/team/api:1 . and push it. On the amd64 VPS the container exits immediately with "exec format error". What went wrong and how do you fix it?|||Bạn build image API trên Mac M1 bằng docker build -t ghcr.io/team/api:1 . rồi đẩy lên. Trên VPS amd64, container thoát ngay với "exec format error". Sai ở đâu và sửa thế nào?',
             options: [
-              'The VPS is missing Rosetta 2; install the binfmt handler on the server so it can run arm64 binaries|||VPS thiếu Rosetta 2; cài bộ xử lý binfmt trên server để nó chạy được file nhị phân arm64',
-              'The image contains only arm64 binaries; build for the target with docker buildx build --platform linux/amd64 (or build in CI)|||Image chỉ chứa file nhị phân arm64; build cho đúng đích bằng docker buildx build --platform linux/amd64 (hoặc build trong CI)',
+              'The VPS lacks Rosetta, so install Apple\'s emulator on the server and run the arm64 image unchanged|||VPS thiếu Rosetta nên bạn cài trình giả lập của Apple trên server rồi chạy nguyên image arm64',
+              'The image targets arm64, so rebuild with docker buildx build --platform linux/amd64 for the VPS|||Image dành cho arm64 nên bạn build lại bằng docker buildx build --platform linux/amd64 cho VPS',
               'The base image uses musl and the VPS uses glibc; switch the base image from Alpine to Debian|||Image nền dùng musl còn VPS dùng glibc; đổi image nền từ Alpine sang Debian',
               'GHCR converted the image to OCI format during the push; pull it with --platform linux/arm64 on the VPS|||GHCR đã đổi image sang định dạng OCI lúc đẩy; kéo về trên VPS bằng --platform linux/arm64',
             ],

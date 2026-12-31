@@ -1906,8 +1906,8 @@ ${slide('rx-09', 27, 'Bảng tra nhanh Chương 9')}
         {
           question: "The junior doctor's card has no 'Bác sĩ lâu năm' label. A test says: expect(screen.getByText('Bác sĩ lâu năm')).not.toBeInTheDocument(). What happens?|||Thẻ của bác sĩ trẻ không có nhãn 'Bác sĩ lâu năm'. Một test viết: expect(screen.getByText('Bác sĩ lâu năm')).not.toBeInTheDocument(). Chuyện gì xảy ra?",
           options: [
-            'It passes: the label is not there, which is what the test says|||Qua: nhãn không có, đúng như test nói',
-            'It fails: getByText throws "Unable to find an element" before expect runs|||Đỏ: getByText ném "Unable to find an element" trước khi expect kịp chạy',
+            'It passes because the missing label satisfies not.toBeInTheDocument|||Test qua vì nhãn vắng mặt thoả điều kiện not.toBeInTheDocument',
+            'It fails because getByText throws before expect runs|||Test lỗi vì getByText ném lỗi trước khi chạy expect',
             'It fails: not.toBeInTheDocument cannot be used with text|||Đỏ: not.toBeInTheDocument không dùng được với chữ',
             'It waits 1000 ms, then passes|||Đợi 1000 ms rồi qua',
           ],
@@ -1916,7 +1916,7 @@ ${slide('rx-09', 27, 'Bảng tra nhanh Chương 9')}
           explanation: "EN: getBy throws the moment nothing matches — the assertion never runs (Lesson 9.1, real output: 'Unable to find an element with the text: Bác sĩ lâu năm'). The tempting answer 'it passes' is what queryByText would do: it returns null, and expect(null).not.toBeInTheDocument() passes. Nothing waits here; only findBy waits.|||VI: getBy ném lỗi ngay khi không khớp gì — phép kiểm không bao giờ chạy (Bài 9.1, output thật: 'Unable to find an element with the text: Bác sĩ lâu năm'). Phương án hấp dẫn 'qua' là việc của queryByText: nó trả null, và expect(null).not.toBeInTheDocument() qua. Ở đây không có gì đợi cả; chỉ findBy mới đợi.",
         },
         {
-          question: 'Which query should a test use to find the phone field of the booking form?|||Test nên dùng truy vấn nào để tìm ô số điện thoại của form đặt lịch?',
+          question: 'Which query checks that the phone field is associated with the visible label “Số điện thoại”?|||Truy vấn nào kiểm tra ô điện thoại có liên kết với nhãn hiển thị “Số điện thoại”?',
           options: [
             "container.querySelector('#soDienThoai')|||container.querySelector('#soDienThoai')",
             "screen.getByTestId('sdt')|||screen.getByTestId('sdt')",
@@ -1930,10 +1930,10 @@ ${slide('rx-09', 27, 'Bảng tra nhanh Chương 9')}
         {
           question: "const user = userEvent.setup(); render(<TheBacSi bacSi={bsHa} onDoiYeuThich={onDoi} />); void user.click(nut); expect(onDoi).toHaveBeenCalledTimes(1). What does Vitest print?|||const user = userEvent.setup(); render(<TheBacSi bacSi={bsHa} onDoiYeuThich={onDoi} />); void user.click(nut); expect(onDoi).toHaveBeenCalledTimes(1). Vitest in ra gì?",
           options: [
-            'expected "vi.fn()" to be called 1 times, but got 0 times|||expected "vi.fn()" to be called 1 times, but got 0 times',
+            'A failed assertion because the mock has zero calls|||Assertion thất bại vì mock chưa được gọi',
             'A TypeScript error: a Promise must be awaited|||Lỗi TypeScript: Promise phải được await',
             'The test passes: user-event clicks synchronously|||Test qua: user-event bấm đồng bộ',
-            'A warning "not wrapped in act(...)" and the test passes|||Một cảnh báo "not wrapped in act(...)" và test qua',
+            'A warning about act() because the mock ran outside the test\'s render cycle|||Cảnh báo về act() vì mock chạy ngoài chu kỳ render của test',
           ],
           correctIndex: 0,
           points: 1,
@@ -1942,10 +1942,10 @@ ${slide('rx-09', 27, 'Bảng tra nhanh Chương 9')}
         {
           question: "renderVoiRouter(<KhuBacSi />, '/bac-si'); expect(screen.getAllByRole('article')).toHaveLength(6); fails with 'Unable to find an accessible element with the role \"article\"'. The best fix?|||renderVoiRouter(<KhuBacSi />, '/bac-si'); expect(screen.getAllByRole('article')).toHaveLength(6); đỏ với 'Unable to find an accessible element with the role \"article\"'. Cách sửa tốt nhất?",
           options: [
-            'Wrap the render in act(() => …)|||Bọc render trong act(() => …)',
+            'Wrap the initial render in act to flush the pending network request|||Bọc lần render đầu trong act để chạy xong request đang chờ',
             "Raise Vitest's testTimeout to 10 s|||Nâng testTimeout của Vitest lên 10 giây",
             'Remove the skeleton from KhuBacSi in tests|||Bỏ khung xương khỏi KhuBacSi khi test',
-            "expect(await screen.findAllByRole('article')).toHaveLength(6)|||expect(await screen.findAllByRole('article')).toHaveLength(6)",
+            "Wait for the cards with findAllByRole('article')|||Chờ các thẻ bằng findAllByRole('article')",
           ],
           correctIndex: 3,
           points: 1,
@@ -1954,8 +1954,8 @@ ${slide('rx-09', 27, 'Bảng tra nhanh Chương 9')}
         {
           question: "Why does the test helper create a new QueryClient with retry: false for every test?|||Vì sao hàm phụ của test tạo một QueryClient mới với retry: false cho mỗi test?",
           options: [
-            'Because TanStack Query does not work in jsdom with retries|||Vì TanStack Query không chạy được trong jsdom khi có thử lại',
-            "Because with the app's client an error box appeared only after ~7 s (retries), and a shared client carries cached data between tests|||Vì với client của app, hộp lỗi chỉ hiện sau ~7 giây (thử lại), và client dùng chung mang dữ liệu cache từ test này sang test khác",
+            'To let TanStack Query run in jsdom, which cannot support retry timers|||Để TanStack Query chạy trong jsdom vì jsdom không hỗ trợ hẹn giờ thử lại',
+            "To skip retry delays and isolate each test's cache|||Để bỏ thời gian chờ thử lại và tách cache từng test",
             'Because retry: false makes the tests pass even when the API fails|||Vì retry: false làm test qua cả khi API hỏng',
             'Because MSW cannot answer the same request twice|||Vì MSW không trả lời cùng một request hai lần được',
           ],
@@ -1966,10 +1966,10 @@ ${slide('rx-09', 27, 'Bảng tra nhanh Chương 9')}
         {
           question: "In this project (Vitest with globals: false), a test changes a Zustand store directly while a component that reads it is on screen. Before Chapter 9, how many act warnings did React print?|||Trong dự án này (Vitest với globals: false), một test sửa thẳng store Zustand trong lúc component đọc store đó đang hiện. Trước Chương 9, React in ra bao nhiêu cảnh báo act?",
           options: [
-            'One — React always warns about updates outside act|||Một — React luôn cảnh báo cập nhật ngoài act',
-            'One per re-rendered component|||Mỗi component vẽ lại một cảnh báo',
-            'Zero — Testing Library only sets IS_REACT_ACT_ENVIRONMENT when it finds a global beforeAll, and with globals: false there is none|||Không cái nào — Testing Library chỉ bật IS_REACT_ACT_ENVIRONMENT khi thấy beforeAll toàn cục, mà globals: false thì không có',
-            'Zero — Zustand updates are always inside act|||Không cái nào — cập nhật của Zustand luôn nằm trong act',
+            'One warning for the store update|||Một cảnh báo cho lần cập nhật store',
+            'One warning per component that rendered again|||Mỗi component render lại có một cảnh báo',
+            'Zero warnings because the act environment was unset|||Không có cảnh báo vì chưa đặt môi trường act',
+            'Zero warnings because Zustand wraps each update in act|||Không có cảnh báo vì Zustand bọc mỗi lần cập nhật trong act',
           ],
           correctIndex: 2,
           points: 1,
@@ -1978,8 +1978,8 @@ ${slide('rx-09', 27, 'Bảng tra nhanh Chương 9')}
         {
           question: "vi.useFakeTimers(); const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime }); … await user.click(nutDong). The test hangs until 'Test timed out in 5000ms'. What fixes it?|||vi.useFakeTimers(); const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime }); … await user.click(nutDong). Test treo tới 'Test timed out in 5000ms'. Cách nào sửa được?",
           options: [
-            'vi.useFakeTimers({ shouldAdvanceTime: true }) — or use fireEvent while timers are fake|||vi.useFakeTimers({ shouldAdvanceTime: true }) — hoặc dùng fireEvent trong lúc đồng hồ đang giả',
-            'Remove advanceTimers from setup|||Bỏ advanceTimers khỏi setup',
+            'Enable shouldAdvanceTime in vi.useFakeTimers|||Bật shouldAdvanceTime trong vi.useFakeTimers',
+            'Remove advanceTimers so userEvent uses the real clock for clicks|||Bỏ advanceTimers để userEvent dùng đồng hồ thật khi bấm nút',
             'Call vi.advanceTimersByTime(5000) before the click|||Gọi vi.advanceTimersByTime(5000) trước cú bấm',
             'Increase the test timeout to 10000 ms|||Nâng thời hạn test lên 10000 ms',
           ],
@@ -1991,9 +1991,9 @@ ${slide('rx-09', 27, 'Bảng tra nhanh Chương 9')}
           question: "const { result } = renderHook(() => useKhungGio('bs-2', '2026-10-01'), taoWrapper()); const { isSuccess } = result.current; await waitFor(() => expect(isSuccess).toBe(true)); What happens?|||const { result } = renderHook(() => useKhungGio('bs-2', '2026-10-01'), taoWrapper()); const { isSuccess } = result.current; await waitFor(() => expect(isSuccess).toBe(true)); Chuyện gì xảy ra?",
           options: [
             'It passes after about 5 ms|||Qua sau khoảng 5 ms',
-            'It fails at once: renderHook cannot run TanStack hooks|||Đỏ ngay: renderHook không chạy được hook TanStack',
+            'It fails immediately because renderHook cannot run TanStack hooks|||Test lỗi ngay vì renderHook không chạy được hook TanStack',
             'It fails because the wrapper has no router|||Đỏ vì wrapper không có router',
-            'It times out: isSuccess is a copy from the first render and stays false|||Hết giờ: isSuccess là bản chép từ lần render đầu và mãi là false',
+            'It times out because isSuccess is a stale copy|||Test quá hạn vì isSuccess là bản sao cũ',
           ],
           correctIndex: 3,
           points: 1,
@@ -2002,10 +2002,10 @@ ${slide('rx-09', 27, 'Bảng tra nhanh Chương 9')}
         {
           question: "With React Compiler on, the booking form kept showing 'Họ tên cần ít nhất 2 ký tự' after the name became valid. Why?|||Khi bật React Compiler, form đặt lịch vẫn hiện 'Họ tên cần ít nhất 2 ký tự' sau khi họ tên đã hợp lệ. Vì sao?",
           options: [
-            'Zod validates asynchronously and the test did not wait|||Zod kiểm bất đồng bộ và test không đợi',
-            'The compiler skipped FormDatLich, so it was never memoized|||Compiler bỏ qua FormDatLich nên nó không được ghi nhớ',
-            'React Hook Form changes the errors object in place, and the compiled JSX compared it by identity, so it reused the old error paragraph|||React Hook Form sửa object errors tại chỗ, còn JSX đã biên dịch so nó bằng danh tính, nên dùng lại đoạn báo lỗi cũ',
-            'mode: onTouched never re-validates after the first blur|||mode: onTouched không bao giờ kiểm lại sau lần rời ô đầu',
+            'Zod validated asynchronously so the test ended before errors cleared|||Zod kiểm tra bất đồng bộ nên test kết thúc trước khi lỗi được xoá',
+            'The compiler skipped FormDatLich so the form stopped tracking changes|||Compiler bỏ qua FormDatLich nên form ngừng theo dõi thay đổi',
+            'React Hook Form changed errors in place so the compiler reused the old error message|||React Hook Form sửa errors tại chỗ nên compiler dùng lại thông báo lỗi cũ',
+            'The onTouched mode stopped validating the name after the first blur|||Chế độ onTouched ngừng kiểm tra tên sau lần rời ô đầu tiên',
           ],
           correctIndex: 2,
           points: 1,
@@ -2014,9 +2014,9 @@ ${slide('rx-09', 27, 'Bảng tra nhanh Chương 9')}
         {
           question: "goiApi is broken so that an HTTP 500 is no longer thrown as an error. Which tests notice?|||goiApi bị làm hỏng: HTTP 500 không còn bị ném thành lỗi nữa. Những test nào nhận ra?",
           options: [
-            'The MSW-based KhuBacSi tests that involve a 500 — the tests that vi.mock the phong-kham module stay green|||Các test KhuBacSi dùng MSW có dính lỗi 500 — còn các test vi.mock module phong-kham vẫn xanh',
+            'Only the MSW tests that exercise the 500 response|||Chỉ test MSW kiểm tra phản hồi 500',
             'Both kinds, because both render KhuBacSi|||Cả hai kiểu, vì cả hai đều vẽ KhuBacSi',
-            'Only the vi.mock tests, because they control the error directly|||Chỉ các test vi.mock, vì chúng điều khiển lỗi trực tiếp',
+            'Only the vi.mock tests that simulate a rejected API call directly|||Chỉ test vi.mock mô phỏng trực tiếp lời gọi API bị reject',
             'None: coverage stays the same, so nothing changed|||Không test nào: độ phủ giữ nguyên nên không có gì thay đổi',
           ],
           correctIndex: 0,

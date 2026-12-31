@@ -2568,8 +2568,8 @@ ${slide('dk-02', 31, 'Bảng tra nhanh Chương 2')}
             options: [
               'Port 8080 is already used by another program on the host|||Cổng 8080 đã bị một chương trình khác trên máy chủ chiếm',
               'The nginx image needs --init before it accepts a -p flag|||Ảnh nginx cần --init thì mới nhận cờ -p',
-              'Everything after the image name is the container’s command, so "-p 8080:80" was handed to the entrypoint instead of Docker|||Mọi thứ sau tên ảnh là câu lệnh của container, nên "-p 8080:80" được giao cho entrypoint chứ không phải cho Docker',
-              '-d and -p cannot be used together; publish ports in the foreground|||-d và -p không dùng chung được; phải publish cổng khi chạy ở tiền cảnh',
+              'Docker passed -p to the entrypoint because it followed the image name|||Docker chuyển -p cho entrypoint vì cờ này đứng sau tên image',
+              'Docker passed -p to nginx because detached mode disables port publishing|||Docker chuyển -p cho nginx vì chế độ chạy nền tắt tính năng công bố cổng',
             ],
             correctIndex: 2,
             points: 1,
@@ -2578,8 +2578,8 @@ ${slide('dk-02', 31, 'Bảng tra nhanh Chương 2')}
           {
             question: 'You start Postgres on the team VPS with -p 5432:5432. ufw is set to deny 5432. Can someone on the internet reach the database?|||Bạn chạy Postgres trên VPS của nhóm với -p 5432:5432. ufw được đặt chặn cổng 5432. Người ngoài internet có với tới được cơ sở dữ liệu không?',
             options: [
-              'Yes — Docker writes its own port rules that are evaluated before ufw’s; publish with -p 127.0.0.1:5432:5432 instead|||Có — Docker tự ghi luật cổng và luật đó được xét TRƯỚC luật của ufw; hãy publish bằng -p 127.0.0.1:5432:5432',
-              'No — ufw sits in front of every port on the machine, including Docker’s published ones|||Không — ufw đứng trước mọi cổng của máy, kể cả cổng Docker đã publish',
+              'Yes, Docker can forward traffic before ufw applies its input rules|||Có, Docker có thể chuyển tiếp lưu lượng trước khi ufw áp dụng luật đầu vào',
+              'No, ufw checks incoming packets before Docker forwards them to published ports|||Không, ufw kiểm tra gói tin đến trước khi Docker chuyển đến cổng đã công bố',
               'Only over IPv6, because Docker publishes IPv4 on loopback by default|||Chỉ qua IPv6, vì mặc định Docker publish IPv4 trên loopback',
               'Only if the container also runs with --network host|||Chỉ khi container còn chạy thêm với --network host',
             ],
@@ -2591,9 +2591,9 @@ ${slide('dk-02', 31, 'Bảng tra nhanh Chương 2')}
             question: 'A Python worker clearly works — rows keep appearing in the database — but docker logs worker shows nothing, even after a minute. Most likely cause?|||Một worker Python rõ ràng đang chạy — dòng mới liên tục xuất hiện trong cơ sở dữ liệu — nhưng docker logs worker chẳng hiện gì, kể cả sau một phút. Nguyên nhân khả dĩ nhất?',
             options: [
               'The json-file log driver has a size limit and already rotated the output away|||Trình ghi log json-file có giới hạn dung lượng và đã xoay vòng mất output',
-              'docker logs shows only the last 0 lines by default; add --tail all|||docker logs mặc định chỉ hiện 0 dòng cuối; phải thêm --tail all',
-              'The container needs -t so that docker logs can read its output|||Container cần -t thì docker logs mới đọc được output của nó',
-              'Python buffers stdout when it is not a terminal; set PYTHONUNBUFFERED=1 (or log to stdout from the start)|||Python đệm stdout khi nó không phải terminal; hãy đặt PYTHONUNBUFFERED=1 (hoặc ghi log ra stdout ngay từ đầu)',
+              'The logs command shows zero lines by default unless you pass --tail all|||Lệnh logs mặc định hiện 0 dòng trừ khi bạn truyền --tail all',
+              'Docker needs a terminal allocated with -t before it can capture standard output|||Docker cần cấp terminal bằng -t mới thu được dữ liệu đầu ra chuẩn',
+              'Python buffers stdout when it is not connected to a terminal, so the output is still pending|||Python giữ stdout trong bộ đệm khi không nối với terminal nên output vẫn đang chờ',
             ],
             correctIndex: 3,
             points: 1,
@@ -2602,10 +2602,10 @@ ${slide('dk-02', 31, 'Bảng tra nhanh Chương 2')}
           {
             question: 'You run docker attach api to watch its output, then press Ctrl-C to leave. The API goes down. Why, and what should you have used?|||Bạn chạy docker attach api để xem output, rồi bấm Ctrl-C để rời đi. API sập. Vì sao, và lẽ ra bạn nên dùng gì?',
             options: [
-              'Ctrl-C always stops a container, whichever command you are running; nothing else would have helped|||Ctrl-C luôn dừng container, dù bạn đang chạy lệnh nào; không lệnh nào khác giúp được',
-              'attach connects your terminal to PID 1, so Ctrl-C sent SIGINT to the application; watch with docker logs -f instead|||attach nối terminal của bạn vào PID 1, nên Ctrl-C gửi SIGINT tới ứng dụng; lẽ ra nên xem bằng docker logs -f',
-              'attach starts a second copy of the API that fights the first one for the port|||attach khởi chạy một bản thứ hai của API và nó tranh cổng với bản đầu',
-              'The container lacked --init; with tini as PID 1 the signal would have been ignored|||Container thiếu --init; có tini làm PID 1 thì tín hiệu đã bị bỏ qua',
+              'Ctrl-C stops the container regardless of the client command, so you need to watch the log file on disk|||Ctrl-C dừng container bất kể lệnh phía client nên bạn cần xem file log trên đĩa',
+              'Ctrl-C sent SIGINT to the app through attach, so use docker logs -f to watch output|||Ctrl-C gửi SIGINT tới ứng dụng qua attach, bạn dùng docker logs -f để xem output',
+              'The attach command starts a second copy of the API, so use docker exec to watch the original|||Lệnh attach chạy thêm một bản API nên bạn dùng docker exec để xem bản đầu',
+              'The missing init process caused the stop, so add --init and continue using attach|||Thiếu tiến trình init khiến container dừng nên bạn thêm --init rồi tiếp tục dùng attach',
             ],
             correctIndex: 1,
             points: 1,
@@ -2614,10 +2614,10 @@ ${slide('dk-02', 31, 'Bảng tra nhanh Chương 2')}
           {
             question: 'A CI step runs: cat data.json | docker run --rm ghcr.io/jqlang/jq .length — it prints nothing and exits 0, so the pipeline stays green. What is wrong?|||Một bước CI chạy: cat data.json | docker run --rm ghcr.io/jqlang/jq .length — nó không in gì và thoát 0, nên pipeline vẫn xanh. Sai ở đâu?',
             options: [
-              'It needs -it so that jq can read the piped data|||Cần -it để jq đọc được dữ liệu đổ vào',
-              'jq is the entrypoint, so .length must be passed with --entrypoint|||jq là entrypoint nên .length phải truyền qua --entrypoint',
-              'Without -i the container’s stdin is closed, so jq silently saw empty input; add -i (and no -t in CI)|||Không có -i thì stdin của container bị đóng, nên jq âm thầm thấy đầu vào rỗng; thêm -i (và không -t trong CI)',
-              'Files must be bind-mounted; containers can never read a pipe|||File phải được bind mount; container không bao giờ đọc được ống dẫn',
+              'Docker needs both -i and -t because jq reads piped input only from a terminal|||Docker cần cả -i và -t vì jq chỉ đọc dữ liệu từ pipe qua terminal',
+              'Docker treats .length as the command because the image does not set an entrypoint|||Docker hiểu .length là lệnh vì image thiếu entrypoint',
+              'Docker closed stdin because -i was missing, so jq read an empty stream and exited successfully|||Docker đóng stdin vì thiếu -i nên jq đọc luồng rỗng rồi thoát với mã thành công',
+              'Docker requires a bind mount for input files because container processes cannot read pipes|||Docker yêu cầu bind mount cho file đầu vào vì tiến trình container không đọc được pipe',
             ],
             correctIndex: 2,
             points: 1,
@@ -2626,10 +2626,10 @@ ${slide('dk-02', 31, 'Bảng tra nhanh Chương 2')}
           {
             question: 'db.env contains POSTGRES_PASSWORD="swp391". The backend, using swp391, gets "password authentication failed". Inside the container, the length of $POSTGRES_PASSWORD is 8. Why?|||db.env chứa POSTGRES_PASSWORD="swp391". Backend dùng swp391 thì nhận "password authentication failed". Bên trong container, độ dài của $POSTGRES_PASSWORD là 8. Vì sao?',
             options: [
-              'docker run --env-file keeps the quotes as part of the value, so the real password is "swp391" with quotes (8 characters)|||docker run --env-file giữ dấu nháy như một phần của giá trị, nên mật khẩu thật là "swp391" kèm nháy (8 ký tự)',
-              'Postgres adds two characters of salt to every password stored from the environment|||Postgres tự thêm hai ký tự muối vào mọi mật khẩu lấy từ biến môi trường',
-              'The shell in the container counts bytes, and the file was saved with Windows line endings|||Shell trong container đếm byte, và file được lưu với ký tự xuống dòng kiểu Windows',
-              '-e must be used for passwords; --env-file values are always ignored by the postgres image|||Mật khẩu phải truyền bằng -e; ảnh postgres luôn bỏ qua giá trị từ --env-file',
+              'The docker run --env-file parser keeps both quotes in the password|||Bộ đọc docker run --env-file giữ cả hai dấu ngoặc kép trong mật khẩu',
+              'The database adds two characters of salt to the password from the environment|||Cơ sở dữ liệu thêm hai ký tự salt vào mật khẩu lấy từ môi trường',
+              'The docker run --env-file parser includes the two Windows line-ending bytes|||Bộ đọc docker run --env-file giữ hai byte xuống dòng của Windows',
+              'The image adds two spaces to values provided through --env-file|||Image thêm hai dấu cách vào giá trị truyền qua --env-file',
             ],
             correctIndex: 0,
             points: 1,
@@ -2638,10 +2638,10 @@ ${slide('dk-02', 31, 'Bảng tra nhanh Chương 2')}
           {
             question: 'docker ps -a shows your API as Exited (137). Nobody ran docker stop or docker kill. Which single field tells you whether the memory limit did it?|||docker ps -a cho thấy API của bạn Exited (137). Không ai chạy docker stop hay docker kill. Trường DUY NHẤT nào cho biết có phải trần bộ nhớ gây ra không?',
             options: [
-              '.State.ExitCode — 137 on its own already means out-of-memory|||.State.ExitCode — riêng 137 đã có nghĩa là hết bộ nhớ',
-              '.RestartCount — a count above zero means the kernel killed it|||.RestartCount — con số lớn hơn 0 nghĩa là nhân đã giết nó',
-              '.HostConfig.Memory — if it is set, the limit must have been hit|||.HostConfig.Memory — nếu có đặt thì hẳn là đã chạm trần',
-              '.State.OOMKilled — 137 only means SIGKILL, and this boolean says whether the kernel’s OOM killer sent it|||.State.OOMKilled — 137 chỉ nghĩa là SIGKILL, còn boolean này nói có phải kẻ giết OOM của nhân gửi nó hay không',
+              '.State.ExitCode|||.State.ExitCode',
+              '.RestartCount|||.RestartCount',
+              '.HostConfig.Memory|||.HostConfig.Memory',
+              '.State.OOMKilled|||.State.OOMKilled',
             ],
             correctIndex: 3,
             points: 1,
@@ -2650,8 +2650,8 @@ ${slide('dk-02', 31, 'Bảng tra nhanh Chương 2')}
           {
             question: 'Your web container has --restart unless-stopped and a healthcheck. docker ps now shows "(unhealthy)". What will plain Docker do?|||Container web của bạn có --restart unless-stopped và một healthcheck. docker ps giờ hiện "(unhealthy)". Docker trần sẽ làm gì?',
             options: [
-              'Restart it after the configured number of retries, because the restart policy watches health|||Khởi động lại nó sau số lần thử đã cấu hình, vì chính sách restart theo dõi sức khoẻ',
-              'Nothing — it keeps running with RestartCount=0; restart policies react only to the process exiting|||Không gì cả — nó vẫn chạy với RestartCount=0; chính sách restart chỉ phản ứng khi tiến trình thoát',
+              'Restart it after the configured number of retries because the policy watches health|||Khởi động lại sau số lần thử đã đặt vì chính sách restart theo dõi health',
+              'Keep it running because the restart policy watches process exits|||Giữ container chạy vì chính sách restart theo dõi việc tiến trình thoát',
               'Stop it and wait for you to run docker start manually|||Dừng nó và chờ bạn tự chạy docker start',
               'Remove its published ports so no traffic reaches it|||Gỡ các cổng đã publish để không lưu lượng nào tới được nó',
             ],
@@ -2662,10 +2662,10 @@ ${slide('dk-02', 31, 'Bảng tra nhanh Chương 2')}
           {
             question: 'A script copied from a 2021 blog runs docker inspect web --format "{{.NetworkSettings.IPAddress}}". On Docker 29 it fails with "map has no entry for key IPAddress". What is the right fix?|||Một script chép từ blog năm 2021 chạy docker inspect web --format "{{.NetworkSettings.IPAddress}}". Trên Docker 29 nó hỏng với "map has no entry for key IPAddress". Sửa đúng là gì?',
             options: [
-              'Read the address per network: range over .NetworkSettings.Networks and print each .IPAddress|||Đọc địa chỉ theo từng mạng: range qua .NetworkSettings.Networks và in .IPAddress của từng cái',
-              'Start the container with --network host so that it gets a top-level IPAddress again|||Chạy container với --network host để nó có lại trường IPAddress ở cấp trên cùng',
-              'Replace --format with jq; the Go template engine was removed in Docker 29|||Thay --format bằng jq; bộ khuôn Go đã bị gỡ khỏi Docker 29',
-              'Run docker port web; it prints the container’s internal IP address|||Chạy docker port web; nó in ra địa chỉ IP bên trong của container',
+              'Read .IPAddress inside each entry in .NetworkSettings.Networks|||Đọc .IPAddress trong từng mục của .NetworkSettings.Networks',
+              'Use --network host to restore the top-level IPAddress field in inspect|||Dùng --network host để khôi phục trường IPAddress cấp trên trong inspect',
+              'Use jq because Docker 29 removed Go templates|||Dùng jq vì Docker 29 bỏ Go template',
+              'Use docker port web to print the internal address|||Dùng docker port web để in địa chỉ nội bộ',
             ],
             correctIndex: 0,
             points: 1,
@@ -2675,8 +2675,8 @@ ${slide('dk-02', 31, 'Bảng tra nhanh Chương 2')}
             question: 'On the Linux VPS, a build container wrote build/ into your project through a bind mount. Now rm -rf build fails with "Permission denied". On your Mac the same command never had this problem. Why?|||Trên VPS Linux, một container build ghi thư mục build/ vào dự án của bạn qua bind mount. Giờ rm -rf build hỏng với "Permission denied". Trên Mac cùng câu lệnh đó chưa từng gặp chuyện này. Vì sao?',
             options: [
               'The bind mount was read-only, so the files were created with read-only permissions|||Bind mount ở chế độ chỉ đọc nên file được tạo với quyền chỉ đọc',
-              'The container is still running and holds a lock on the directory|||Container vẫn đang chạy và giữ khoá trên thư mục đó',
-              'The container ran as root and there is no user-namespace remapping, so the files belong to root on the host; Docker Desktop on Mac maps ownership to you|||Container chạy dưới root và không có ánh xạ user namespace, nên file thuộc root trên máy chủ; Docker Desktop trên Mac thì đổi chủ sở hữu thành bạn',
+              'The container still has the directory open, so Linux blocks deletion until it stops|||Container vẫn mở thư mục nên Linux chặn xoá đến khi container dừng',
+              'The container wrote the files as root, so the Linux host sees root as their owner|||Container ghi file bằng root nên host Linux thấy chủ file là root',
               'Linux requires sudo to delete any file created by Docker, whoever created it|||Linux đòi sudo để xoá mọi file do Docker tạo ra, bất kể ai tạo',
             ],
             correctIndex: 2,

@@ -1894,8 +1894,8 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
         {
           question: "Section 0 · JSX. What does <TheBacSi ten=\"An\" /> become before React does anything with it?|||Mục 0 · JSX. <TheBacSi ten=\"An\" /> biến thành gì trước khi React làm gì với nó?",
           options: [
-            "An HTML string that is inserted into the page with innerHTML|||Một chuỗi HTML được chèn vào trang bằng innerHTML",
-            "A function call that returns a plain object describing the element (type TheBacSi, props { ten: 'An' })|||Một lời gọi hàm trả về một object thường mô tả element (type TheBacSi, props { ten: 'An' })",
+            "An HTML string that React inserts into the page using innerHTML|||Chuỗi HTML mà React chèn vào trang bằng innerHTML",
+            "A function call that creates a React element with type TheBacSi and props ten|||Lời gọi hàm tạo phần tử React kiểu TheBacSi với prop ten",
             "A real DOM node created with document.createElement|||Một nút DOM thật tạo bằng document.createElement",
             "A template that the browser compiles at runtime|||Một khuôn mẫu trình duyệt tự biên dịch lúc chạy",
           ],
@@ -1908,7 +1908,7 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
           options: [
             "['tuoi', 'khoa']|||['tuoi', 'khoa']",
             "{ ten: 'An', tuoi: 30, khoa: 'noi' }|||{ ten: 'An', tuoi: 30, khoa: 'noi' }",
-            "undefined, because rest only works with arrays|||undefined, vì rest chỉ dùng được với mảng",
+            "{ ten: 'An' }|||{ ten: 'An' }",
             "{ tuoi: 30, khoa: 'noi' }|||{ tuoi: 30, khoa: 'noi' }",
           ],
           correctIndex: 3,
@@ -1916,12 +1916,12 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
           explanation: "EN: Object destructuring takes ten out, and the rest pattern collects every remaining own property into a NEW object: { tuoi: 30, khoa: 'noi' }. It is the same pattern as function List({ children, ...props }) that forwards the other props to a DOM element. Rest works with objects since ES2018, not only arrays; and it gives values, not a list of keys. Review: Lesson 0.3.|||VI: Destructuring object lấy ten ra, và mẫu rest gom mọi thuộc tính còn lại vào một object MỚI: { tuoi: 30, khoa: 'noi' }. Đây chính là mẫu function List({ children, ...props }) chuyển các prop còn lại xuống thẻ DOM. Rest dùng được với object từ ES2018, không chỉ mảng; và nó cho giá trị, không phải danh sách khoá. Ôn: Bài 0.3.",
         },
         {
-          question: "Chapter 1 · Keys. A favourites list uses key={index}. The user ticks the checkbox of the 2nd doctor, then removes the 1st doctor. What happens?|||Chương 1 · Key. Danh sách yêu thích dùng key={index}. Người dùng tick ô của bác sĩ thứ 2, rồi xoá bác sĩ thứ 1. Chuyện gì xảy ra?",
+          question: "Chapter 1 · Keys. A list of three doctors uses key={index} and each row has an uncontrolled checkbox. The user ticks the second doctor and removes the first. What happens?|||Chương 1 · Key. Danh sách ba bác sĩ dùng key={index}, mỗi dòng có checkbox không kiểm soát. Bạn chọn bác sĩ thứ hai rồi xoá bác sĩ đầu tiên. Điều gì xảy ra?",
           options: [
-            "The tick now appears on the doctor who moved into position 2 — the wrong row|||Dấu tick giờ nằm ở bác sĩ vừa dời vào vị trí 2 — sai dòng",
-            "The tick stays on the right doctor, because React compares the text of each row|||Dấu tick vẫn ở đúng bác sĩ, vì React so chữ của từng dòng",
-            "React throws \"Each child in a list should have a unique key\"|||React ném lỗi \"Each child in a list should have a unique key\"",
-            "All ticks are cleared, because the list re-mounts|||Mọi dấu tick bị xoá, vì danh sách mount lại",
+            "The tick moves to the doctor now in row 2 because React preserves state by key|||Dấu chọn chuyển sang bác sĩ nay ở dòng 2 vì React giữ state theo key",
+            "The tick stays with the original doctor because React compares row text|||Dấu chọn vẫn ở bác sĩ cũ vì React so sánh nội dung dòng",
+            "The tick disappears because React treats the list as a new component|||Dấu chọn biến mất vì React xem danh sách là component mới",
+            "The tick moves to the first row because the list shifts up one place|||Dấu chọn chuyển lên dòng đầu vì danh sách dịch lên một vị trí",
           ],
           correctIndex: 0,
           points: 1,
@@ -1931,9 +1931,9 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
           question: "Chapter 2 · State. A click handler runs setDem(dem + 1) three times in a row, with dem = 0. What is shown after the click?|||Chương 2 · State. Một handler bấm chạy setDem(dem + 1) ba lần liên tiếp, với dem = 0. Sau cú bấm màn hình hiện gì?",
           options: [
             "3, because each call adds one|||3, vì mỗi lần gọi cộng một",
-            "0, because state cannot change inside a handler|||0, vì state không đổi được trong handler",
-            "1, because all three calls read the same snapshot dem = 0|||1, vì cả ba lần gọi đều đọc cùng ảnh chụp dem = 0",
-            "An infinite loop of re-renders|||Một vòng render lại vô hạn",
+            "0 because state changes are ignored inside a single event handler|||0 vì thay đổi state trong một handler bị bỏ qua",
+            "1 because all three calls read dem as 0|||1 vì cả ba lần gọi đều đọc dem bằng 0",
+            "2 because React batches only the first two updates|||2 vì React chỉ gom hai lần cập nhật đầu",
           ],
           correctIndex: 2,
           points: 1,
@@ -1942,9 +1942,9 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
         {
           question: "Chapter 3 · Forms. The booking form uses React Hook Form + a Zod schema, and the server also runs the same schema. Why validate twice?|||Chương 3 · Form. Form đặt lịch dùng React Hook Form + một schema Zod, và máy chủ cũng chạy lại chính schema đó. Vì sao kiểm hai lần?",
           options: [
-            "Because React Hook Form sometimes skips validation on slow devices|||Vì React Hook Form đôi khi bỏ qua bước kiểm trên máy chậm",
+            "The browser handles format checks and the server fills in missing fields|||Trình duyệt kiểm tra định dạng và server điền các trường còn thiếu",
             "It is a mistake; one of them should be removed|||Đó là lỗi; nên bỏ một trong hai",
-            "Because the browser check is for a good experience, and anyone can call the API directly without the form|||Vì kiểm ở trình duyệt là cho trải nghiệm tốt, còn ai cũng gọi thẳng API được mà không qua form",
+            "The browser gives quick feedback and the server checks direct API calls|||Trình duyệt phản hồi nhanh và server kiểm tra cả lời gọi API trực tiếp",
             "Because Zod only works on the server|||Vì Zod chỉ chạy được ở máy chủ",
           ],
           correctIndex: 2,
@@ -1954,9 +1954,9 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
         {
           question: "Chapter 4 · Effects. A component computes the filtered doctor list like this: useEffect(() => setDaLoc(loc(ds, q)), [ds, q]). What is the best change?|||Chương 4 · Effect. Một component tính danh sách bác sĩ đã lọc thế này: useEffect(() => setDaLoc(loc(ds, q)), [ds, q]). Nên đổi thế nào?",
           options: [
-            "Compute it during render: const daLoc = loc(ds, q) (with useMemo only if it is measured as slow)|||Tính ngay khi render: const daLoc = loc(ds, q) (chỉ thêm useMemo nếu đo thấy chậm)",
+            "Compute loc(ds, q) during render and memoise it only if profiling shows a cost|||Tính loc(ds, q) khi render và chỉ dùng memo nếu đo thấy tốn thời gian",
             "Add daLoc to the dependency array|||Thêm daLoc vào mảng dependency",
-            "Replace useEffect with useLayoutEffect so there is no flicker|||Thay useEffect bằng useLayoutEffect để khỏi nháy",
+            "Switch to useLayoutEffect to update the list before the browser paints|||Đổi sang useLayoutEffect để cập nhật danh sách trước khi trình duyệt vẽ",
             "Move the filter into a setInterval that runs every 100 ms|||Dời việc lọc vào một setInterval chạy mỗi 100 ms",
           ],
           correctIndex: 0,
@@ -1967,9 +1967,9 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
           question: "Chapter 5 · Sharing state. The specialty filter must survive F5 and be shareable as a link. Where should it live?|||Chương 5 · Chia sẻ state. Bộ lọc chuyên khoa phải sống qua F5 và chia sẻ được bằng link. Nó nên sống ở đâu?",
           options: [
             "In a React Context at the root|||Trong một React Context ở gốc",
-            "In a Zustand store with persist to localStorage|||Trong một store Zustand có persist xuống localStorage",
+            "In a Zustand store persisted to localStorage across reloads|||Trong store Zustand lưu vào localStorage qua các lần tải lại",
             "In useState of the list page|||Trong useState của trang danh sách",
-            "In the URL search params (?ck=nhi), read with useSearchParams|||Trên search params của URL (?ck=nhi), đọc bằng useSearchParams",
+            "In the URL search parameters|||Trong tham số tìm kiếm của URL",
           ],
           correctIndex: 3,
           points: 1,
@@ -1979,8 +1979,8 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
           question: "Chapter 6 · Data. After cancelling an appointment (a mutation), the list still shows it as waiting. What is the usual fix with TanStack Query?|||Chương 6 · Dữ liệu. Sau khi huỷ một lịch hẹn (mutation), danh sách vẫn hiện nó là đang chờ. Cách sửa thông thường với TanStack Query là gì?",
           options: [
             "Call window.location.reload() after the mutation|||Gọi window.location.reload() sau mutation",
-            "Invalidate the affected query keys (['lich-hen'], the doctor's time slots) in onSettled|||Invalidate các query key bị ảnh hưởng (['lich-hen'], khung giờ của bác sĩ) trong onSettled",
-            "Set staleTime: Infinity so the list never changes|||Đặt staleTime: Infinity để danh sách không bao giờ đổi",
+            "Invalidate the appointment and slot queries in onSettled to refresh both lists|||Invalidate truy vấn lịch hẹn và khung giờ trong onSettled để tải lại cả hai",
+            "Set staleTime to Infinity to keep the updated list in the cache|||Đặt staleTime thành Infinity để giữ danh sách đã cập nhật trong cache",
             "Store the list in useState and edit it by hand|||Cất danh sách vào useState và tự sửa tay",
           ],
           correctIndex: 1,
@@ -1990,9 +1990,9 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
         {
           question: "Chapter 7 · Routing. /lich-hen is wrapped in a route guard that redirects signed-out users. Is the appointment data now protected?|||Chương 7 · Định tuyến. /lich-hen được bọc trong cổng route chuyển người chưa đăng nhập đi chỗ khác. Dữ liệu lịch hẹn giờ đã được bảo vệ chưa?",
           options: [
-            "Yes, because the page component never renders for them|||Rồi, vì component trang không bao giờ render với họ",
+            "Yes, the guard prevents unauthorised users from rendering the page|||Có, guard ngăn người dùng thiếu quyền render trang",
             "Yes, as long as the guard uses replace|||Rồi, miễn là cổng dùng replace",
-            "No — the guard is UX; only the server refusing requests without a valid token (401) protects the data|||Chưa — cổng là trải nghiệm; chỉ máy chủ từ chối request thiếu token hợp lệ (401) mới bảo vệ dữ liệu",
+            "No, the server must reject unauthorised requests|||Không, server phải từ chối request thiếu quyền",
             "No, because React Router cannot redirect before render|||Chưa, vì React Router không chuyển hướng được trước khi render",
           ],
           correctIndex: 2,
@@ -2002,21 +2002,21 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
         {
           question: "Chapter 8 · Performance. A teammate wraps every component in memo and every function in useCallback \"to be safe\". What is the best response?|||Chương 8 · Hiệu năng. Đồng nghiệp bọc mọi component bằng memo và mọi hàm bằng useCallback \"cho chắc\". Phản hồi tốt nhất là gì?",
           options: [
-            "Good practice — memoising everything can only make the app faster|||Thói quen tốt — memo mọi thứ chỉ có thể làm app nhanh hơn",
+            "Keep both wrappers because stable references speed up every render|||Giữ cả hai vì tham chiếu ổn định giúp mỗi lần render nhanh hơn",
             "Remove memo but keep useCallback everywhere|||Bỏ memo nhưng giữ useCallback ở mọi nơi",
             "Replace them with useMemo, which is faster|||Thay bằng useMemo, nhanh hơn",
-            "Measure with the Profiler first and memoise only where a render is expensive and unnecessary — and with React Compiler most of it is automatic|||Đo bằng Profiler trước và chỉ memo chỗ render vừa tốn vừa thừa — và khi có React Compiler phần lớn việc này tự động",
+            "Use the Profiler to find costly, unnecessary renders first|||Dùng Profiler tìm các lần render tốn kém và dư thừa trước",
           ],
           correctIndex: 3,
           points: 1,
           explanation: "EN: Memoisation has costs — comparing props, keeping old values, harder code — and gains nothing where renders are cheap or props change every time anyway. The rule of the course: measure, then fix the component the measurement names. With React Compiler 1.0 enabled (Chapter 12) components are memoised automatically. \"Can only make it faster\" is the attractive wrong answer. Review: Lessons 8.1–8.2 and 12.4.|||VI: Memo có giá — so props, giữ giá trị cũ, mã khó đọc hơn — và không được gì ở chỗ render rẻ hoặc props đằng nào cũng đổi mỗi lần. Luật của khoá: đo, rồi sửa đúng component mà số đo chỉ ra. Khi bật React Compiler 1.0 (Chương 12) component được memo tự động. \"Chỉ có thể nhanh hơn\" là đáp án sai hấp dẫn. Ôn: Bài 8.1–8.2 và 12.4.",
         },
         {
-          question: "Chapter 9 · Testing. The doctor list loads through MSW. Which query waits for it correctly?|||Chương 9 · Test. Danh sách bác sĩ tải qua MSW. Câu truy vấn nào chờ nó đúng cách?",
+          question: "Chapter 9 · Testing. The doctor list loads asynchronously through MSW. Which query waits for the articles to appear?|||Chương 9 · Kiểm thử. Danh sách bác sĩ tải bất đồng bộ qua MSW. Truy vấn nào chờ các thẻ article xuất hiện?",
           options: [
-            "screen.getAllByRole('article') right after render|||screen.getAllByRole('article') ngay sau render",
+            "screen.getAllByRole('article')|||screen.getAllByRole('article')",
             "await screen.findAllByRole('article')|||await screen.findAllByRole('article')",
-            "await new Promise((r) => setTimeout(r, 2000)) then getAllByRole|||await new Promise((r) => setTimeout(r, 2000)) rồi getAllByRole",
+            "await screen.getAllByRole('article')|||await screen.getAllByRole('article')",
             "container.querySelectorAll('.the-bac-si')|||container.querySelectorAll('.the-bac-si')",
           ],
           correctIndex: 1,
@@ -2026,8 +2026,8 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
         {
           question: "Chapter 10 · Deploy. The built app works when you click around, but F5 on /bac-si/bs-2 shows the host's 404 page. What is missing?|||Chương 10 · Deploy. App đã build chạy tốt khi bấm qua lại, nhưng F5 ở /bac-si/bs-2 hiện trang 404 của host. Thiếu gì?",
           options: [
-            "SPA fallback: the server must answer unknown paths with index.html (but keep real 404s for missing /assets/ files)|||SPA fallback: máy chủ phải trả index.html cho đường dẫn lạ (nhưng giữ 404 thật cho file /assets/ không tồn tại)",
-            "A server-side route for every page in React Router|||Một route phía máy chủ cho từng trang trong React Router",
+            "A server fallback to index.html for app routes|||Cấu hình server trả index.html cho route của ứng dụng",
+            "A separate server-side handler for each React Router path|||Handler riêng trên server cho từng đường dẫn React Router",
             "The BrowserRouter should be replaced by MemoryRouter|||Nên thay BrowserRouter bằng MemoryRouter",
             "The bundle is too large to load on a deep link|||Bundle quá lớn nên không tải được ở deep link",
           ],
@@ -2036,10 +2036,10 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
           explanation: "EN: Clicking a link never asks the server — the router changes the URL in the browser. F5 does ask for a file named /bac-si/bs-2, which does not exist. The server must return index.html so the router can read the URL. Chapter 10 measured that falling back for /assets/ too returns HTML where JavaScript is expected, so the fallback must exclude hashed assets. On GitHub Pages the trick is 404.html (Lesson 14.3). Review: Lesson 10.4.|||VI: Bấm link không bao giờ hỏi máy chủ — router đổi URL ngay trong trình duyệt. F5 thì hỏi một file tên /bac-si/bs-2, không có. Máy chủ phải trả index.html để router đọc URL. Chương 10 đo được: fallback cả /assets/ thì trả HTML ở chỗ chờ JavaScript, nên fallback phải chừa file có mã băm. Trên GitHub Pages mẹo là 404.html (Bài 14.3). Ôn: Bài 10.4.",
         },
         {
-          question: "Chapter 11 · Under the hood. The booking form must start empty whenever the selected doctor changes. What is the simplest correct way?|||Chương 11 · Bên trong. Form đặt lịch phải trống lại mỗi khi đổi bác sĩ. Cách đơn giản và đúng nhất là gì?",
+          question: "Chapter 11 · Under the hood. How can the booking form start empty on a doctor change without rendering the new doctor with old form values even once?|||Chương 11 · Bên trong React. Khi bạn đổi bác sĩ, làm sao để form đặt lịch trống ngay từ lần render đầu với bác sĩ mới?",
           options: [
-            "Render it with key={bacSiId}, so React treats a new doctor as a new component and resets its state|||Vẽ nó với key={bacSiId}, để React coi bác sĩ mới là component mới và reset state",
-            "A useEffect that calls reset() when bacSiId changes|||Một useEffect gọi reset() khi bacSiId đổi",
+            "Render the form with key={bacSiId} to reset it on change|||Render form với key={bacSiId} để đặt lại khi đổi bác sĩ",
+            "Call reset() in a useEffect that watches bacSiId|||Gọi reset() trong useEffect theo dõi bacSiId",
             "Store the form values in localStorage and delete them|||Cất giá trị form vào localStorage rồi xoá",
             "Call window.location.reload() on change|||Gọi window.location.reload() khi đổi",
           ],
@@ -2053,7 +2053,7 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
             "useOptimistic|||useOptimistic",
             "useActionState|||useActionState",
             "useLayoutEffect|||useLayoutEffect",
-            "useDeferredValue (or wrapping the list update in startTransition)|||useDeferredValue (hoặc bọc việc cập nhật danh sách trong startTransition)",
+            "useDeferredValue|||useDeferredValue",
           ],
           correctIndex: 3,
           points: 1,
@@ -2062,10 +2062,10 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
         {
           question: "Chapter 13 · Patterns. A doctor's bio comes from the clinic's CMS as HTML with <strong> and <ul>. How should it be displayed?|||Chương 13 · Mẫu. Phần giới thiệu bác sĩ đến từ CMS của phòng khám dưới dạng HTML có <strong> và <ul>. Nên hiển thị thế nào?",
           options: [
-            "dangerouslySetInnerHTML={{ __html: bio }} — the CMS is ours, so it is trusted|||dangerouslySetInnerHTML={{ __html: bio }} — CMS là của mình nên tin được",
-            "dangerouslySetInnerHTML with DOMPurify and an allowlist of tags, sanitised right at the insertion|||dangerouslySetInnerHTML với DOMPurify và danh sách trắng thẻ, lọc ngay tại chỗ chèn",
-            "{bio} inside a <div> — React renders the formatting|||{bio} bên trong một <div> — React vẽ ra định dạng",
-            "Strip all tags with a regular expression, then use dangerouslySetInnerHTML|||Gỡ mọi thẻ bằng biểu thức chính quy, rồi dùng dangerouslySetInnerHTML",
+            "Insert the raw HTML because content from the clinic CMS is trusted|||Chèn HTML gốc vì nội dung từ CMS của phòng khám đáng tin cậy",
+            "Sanitise bio with DOMPurify before inserting the HTML|||Lọc bio bằng DOMPurify trước khi chèn HTML",
+            "Render {bio} in a div because React preserves its HTML formatting|||Render {bio} trong div vì React giữ định dạng HTML",
+            "Strip tags with a regular expression before inserting the HTML|||Bỏ thẻ bằng biểu thức chính quy trước khi chèn HTML",
           ],
           correctIndex: 1,
           points: 1,
@@ -2076,8 +2076,8 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
           options: [
             "Both in localStorage, so they survive F5|||Cả hai trong localStorage, để sống qua F5",
             "Both in an HttpOnly cookie|||Cả hai trong một cookie HttpOnly",
-            "Access token in memory (a non-persisted store); refresh token in an HttpOnly, Secure, SameSite cookie|||Access token trong bộ nhớ (một store không persist); refresh token trong cookie HttpOnly, Secure, SameSite",
-            "Access token in sessionStorage; refresh token in localStorage|||Access token trong sessionStorage; refresh token trong localStorage",
+            "Access token in memory, refresh token in an HttpOnly cookie|||Access token trong bộ nhớ, refresh token trong cookie HttpOnly",
+            "Access token in sessionStorage, refresh token in localStorage|||Access token trong sessionStorage, refresh token trong localStorage",
           ],
           correctIndex: 2,
           points: 1,
@@ -2086,10 +2086,10 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
         {
           question: "Chapter 14 · 401. Three requests hit 401 at the same time and each calls the refresh endpoint on its own. Refresh tokens rotate. What was measured?|||Chương 14 · 401. Ba request cùng nhận 401 và mỗi cái tự gọi endpoint làm mới. Refresh token xoay vòng. Đo được gì?",
           options: [
-            "200, 200, 200 — just three refresh calls instead of one|||200, 200, 200 — chỉ là ba lần gọi làm mới thay vì một",
-            "200, 401, 401 — the 2nd and 3rd refresh used a revoked token, and the user was signed out|||200, 401, 401 — lần làm mới thứ 2 và 3 dùng token đã bị thu hồi, và người dùng bị đăng xuất",
-            "An infinite loop of refresh calls|||Một vòng lặp gọi làm mới vô hạn",
-            "401, 401, 401 — refresh never works in parallel|||401, 401, 401 — làm mới không bao giờ chạy song song được",
+            "200, 200, 200|||200, 200, 200",
+            "200, 401, 401|||200, 401, 401",
+            "200, 200, 401|||200, 200, 401",
+            "401, 401, 401|||401, 401, 401",
           ],
           correctIndex: 1,
           points: 1,
@@ -2098,8 +2098,8 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
         {
           question: "Chapter 14 · Retries. A booking POST times out; in fact the server created the appointment. Without an Idempotency-Key the app retries the POST. What does the user see (as measured)?|||Chương 14 · Thử lại. Một POST đặt lịch hết giờ; thật ra máy chủ đã tạo lịch. Không có Idempotency-Key, app gửi lại POST. Người dùng thấy gì (theo số đo)?",
           options: [
-            "409 \"Khung giờ này vừa có người đặt\", although their booking succeeded|||409 \"Khung giờ này vừa có người đặt\", dù lịch của họ đã đặt thành công",
-            "Their confirmation, and exactly one appointment exists|||Xác nhận của họ, và có đúng một lịch hẹn",
+            "A 409 saying the slot is taken despite the successful booking|||Lỗi 409 báo khung giờ đã có người đặt dù đặt lịch thành công",
+            "A confirmation because the server recognises the retry from the same user|||Xác nhận thành công vì server nhận ra lần thử lại của cùng người dùng",
             "Nothing: TanStack Query never retries mutations|||Không gì cả: TanStack Query không bao giờ thử lại mutation",
             "A duplicate appointment silently created in another slot|||Một lịch trùng được tạo lặng lẽ ở khung giờ khác",
           ],
@@ -2112,8 +2112,8 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
           options: [
             "Neither: Vite encrypts environment variables|||Không cái nào: Vite mã hoá biến môi trường",
             "Both values in clear text|||Cả hai giá trị ở dạng chữ rõ",
-            "Only a reference import.meta.env.VITE_KHOA_GIPHY, resolved by the server at runtime|||Chỉ một tham chiếu import.meta.env.VITE_KHOA_GIPHY, máy chủ điền lúc chạy",
-            "gph_123 verbatim, and void 0 in place of KHOA_DB|||gph_123 nguyên văn, và void 0 thay cho KHOA_DB",
+            "A reference to VITE_KHOA_GIPHY resolved by the server at runtime|||Tham chiếu VITE_KHOA_GIPHY do server xử lý lúc chạy",
+            "The value gph_123 and void 0 for KHOA_DB|||Giá trị gph_123 và void 0 thay cho KHOA_DB",
           ],
           correctIndex: 3,
           points: 1,
@@ -2122,9 +2122,9 @@ ${slide('rx-14', 29, 'Thi cuối khoá: 20 câu, 30 phút, Mục 0 → Chương 
         {
           question: "Chapter 14 · Deploy. nginx has the CSP header in server { } and add_header Cache-Control inside each location. What does curl -sI show for /bac-si/bs-2?|||Chương 14 · Deploy. nginx đặt header CSP trong server { } và add_header Cache-Control trong từng location. curl -sI cho /bac-si/bs-2 hiện gì?",
           options: [
-            "Both headers, because nginx merges add_header from all levels|||Cả hai header, vì nginx gộp add_header của mọi cấp",
+            "Both headers because nginx combines directives from server and location|||Cả hai header vì nginx gộp chỉ thị từ server và location",
             "Only the CSP header|||Chỉ header CSP",
-            "Only Cache-Control: a location with its own add_header inherits none from the server level|||Chỉ Cache-Control: location có add_header riêng thì không thừa hưởng gì từ cấp server",
+            "Only Cache-Control because the location defines add_header|||Chỉ Cache-Control vì location có add_header",
             "Neither, and nginx -t reports an error|||Không cái nào, và nginx -t báo lỗi",
           ],
           correctIndex: 2,

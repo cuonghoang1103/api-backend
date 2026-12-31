@@ -2906,10 +2906,10 @@ ${slide('dk-09', 31, 'Bảng tra nhanh Chương 9')}
           {
             question: 'docker compose up -d prints six green ticks, including "✔ Container blog-api-1 Started", yet the site returns 502 and docker compose ps does not list api at all. What is going on?|||docker compose up -d in ra sáu dấu tích xanh, có cả "✔ Container blog-api-1 Started", vậy mà trang web trả 502 và docker compose ps không hề liệt kê api. Chuyện gì đang xảy ra?',
             options: [
-              'Compose still starts api in the background after up returns, so it will show up in ps a little later|||Compose vẫn đang khởi động api ngầm sau khi up trả về, nên lát nữa nó sẽ hiện trong ps',
-              '"Started" only means the start command succeeded; api has since exited — ps -a and logs api show why|||"Started" chỉ nghĩa là lệnh khởi động thành công; api đã thoát sau đó — ps -a và logs api cho biết vì sao',
+              'The API is still starting in the background, so wait for it to appear in compose ps|||API vẫn đang khởi động trong nền nên bạn chờ nó xuất hiện trong compose ps',
+              'The API started and then exited, so check docker compose ps -a and docker compose logs api|||API đã chạy rồi thoát, bạn kiểm tra docker compose ps -a và docker compose logs api',
               'The api container was created on a network that ps cannot see, because it is marked as internal: true|||Container api được tạo trên một mạng mà ps không nhìn thấy, vì mạng đó được đánh dấu internal: true',
-              'ps lists only services with published ports, and api publishes none, so it is hidden by design|||ps chỉ liệt kê dịch vụ có công bố cổng, mà api không công bố cổng nào, nên nó bị ẩn theo thiết kế',
+              'The ps command hides services without published ports, so the API is still running|||Lệnh ps ẩn service chưa công bố cổng nên API vẫn chạy',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: Measured on the course Mac: all ticks green, then ps -a showed api "Exited (1) 2 seconds ago" with ECONNREFUSED in its logs. ps without -a hides dead containers. up does not keep working in the background, and neither networks nor ports decide what ps lists.|||VI: Đo trên máy Mac của khoá: dấu tích xanh hết, rồi ps -a cho api "Exited (1) 2 seconds ago" với ECONNREFUSED trong log. ps không có -a thì giấu container đã chết. up không làm tiếp ngầm, và mạng hay cổng đều không quyết định ps liệt kê gì.',
@@ -2917,10 +2917,10 @@ ${slide('dk-09', 31, 'Bảng tra nhanh Chương 9')}
           {
             question: 'A teammate clones the repo into swp391-be instead of backend and runs docker compose up -d. The seeded rows are gone. The file has no name: key. What is true?|||Một bạn clone repo vào thư mục swp391-be thay vì backend rồi chạy docker compose up -d. Dữ liệu mẫu biến mất. File không có khoá name:. Điều gì đúng?',
             options: [
-              'Compose noticed the new folder and wiped the old volume to avoid two copies of the same database|||Compose nhận ra thư mục mới và xoá volume cũ để tránh hai bản sao của cùng một cơ sở dữ liệu',
-              'The volume path is stored relative to the folder, so the old data is now unreachable and lost|||Đường dẫn volume được lưu tương đối theo thư mục, nên dữ liệu cũ giờ không với tới được và đã mất',
-              'Postgres refuses to reuse a volume created by another project, so it re-initialised the old one|||Postgres từ chối dùng lại volume do dự án khác tạo, nên nó khởi tạo lại chính volume cũ',
-              'The project name changed, so a new empty volume was created; the old one still exists under the old name|||Tên dự án đổi nên một volume rỗng mới được tạo; volume cũ vẫn còn nguyên dưới tên cũ',
+              'Compose removed the original volume when it detected the same configuration in a different directory|||Compose xoá volume cũ khi thấy cùng cấu hình ở thư mục khác',
+              'The data lives in a path relative to the old folder|||Dữ liệu nằm ở đường dẫn tương đối với thư mục cũ',
+              'Postgres reinitialised the volume for the new project|||Postgres khởi tạo lại volume cho dự án mới',
+              'The project name changed, so Compose created a new volume and kept the old one|||Tên dự án đổi nên Compose tạo volume mới và giữ volume cũ',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: Project name = folder name by default, and every volume is prefixed with it: dk09-shop_data and dk09-shop-api_data existed side by side after the rename. Nothing deletes volumes except down -v or volume rm. Adding name: dk09-shop re-attached the old volume and the note came back.|||VI: Tên dự án = tên thư mục theo mặc định, và mọi volume mang tiền tố đó: sau khi đổi tên, dk09-shop_data và dk09-shop-api_data nằm cạnh nhau. Không gì xoá volume ngoài down -v hay volume rm. Thêm name: dk09-shop là gắn lại volume cũ và dữ liệu quay về.',
@@ -2928,10 +2928,10 @@ ${slide('dk-09', 31, 'Bảng tra nhanh Chương 9')}
           {
             question: 'db has healthcheck interval: 5s and start_period: 30s. Its logs say Postgres is ready 0.9 s after start, but Compose reports "Healthy 5.8s" every time. Why, and what fixes it?|||db có healthcheck interval: 5s và start_period: 30s. Log nói Postgres sẵn sàng 0,9 giây sau khi khởi động, nhưng lần nào Compose cũng báo "Healthy 5.8s". Vì sao, và sửa thế nào?',
             options: [
-              'The first check only runs after one interval; start_interval: 1s checks often during start_period|||Lần kiểm đầu chỉ chạy sau một interval; start_interval: 1s cho kiểm dày trong start_period',
-              'start_period forces Compose to wait at least that long; lowering it to 5s would make it faster|||start_period ép Compose chờ ít nhất khoảng đó; hạ xuống 5s sẽ làm nó nhanh hơn',
-              'pg_isready itself needs about five seconds to connect, so a faster check command is needed|||Bản thân pg_isready cần khoảng năm giây để kết nối, nên cần một lệnh kiểm nhanh hơn',
-              'Compose adds a fixed five-second safety delay after any container that declares a healthcheck|||Compose thêm một khoảng chờ an toàn cố định năm giây sau mọi container có khai healthcheck',
+              'The first probe waits for an interval, so set start_interval: 1s during startup|||Lần kiểm tra đầu chờ hết một chu kỳ nên bạn đặt start_interval: 1s lúc khởi động',
+              'The grace period delays the first probe, so reduce start_period to 5s for faster startup|||Thời gian ân hạn trì hoãn lần kiểm tra đầu nên bạn giảm start_period xuống 5 giây để khởi động nhanh hơn',
+              'The probe takes five seconds to connect, so replace pg_isready with a faster command|||Lệnh kiểm tra mất năm giây để kết nối nên bạn thay pg_isready bằng lệnh nhanh hơn',
+              'The Compose client adds a fixed delay, so shorten the healthcheck interval|||Compose thêm độ trễ cố định nên bạn giảm chu kỳ healthcheck',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: Measured: with interval 5s the first check ran at 5.00 s and db was healthy at 5.03 s; adding start_interval: 1s moved both to about 1 s. start_period is a grace window, not a minimum wait (a passing check ends it early), pg_isready answers in milliseconds, and there is no fixed delay.|||VI: Đo thật: với interval 5s, lần kiểm đầu chạy lúc 5,00 s và db healthy lúc 5,03 s; thêm start_interval: 1s kéo cả hai về khoảng 1 s. start_period là cửa sổ ân hạn chứ không phải thời gian chờ tối thiểu (kiểm đạt là kết thúc sớm), pg_isready trả lời trong vài mili giây, và không có khoảng chờ cố định nào.',
@@ -2939,10 +2939,10 @@ ${slide('dk-09', 31, 'Bảng tra nhanh Chương 9')}
           {
             question: 'Your db healthcheck is pg_isready -U postgres -d blog. On fresh volumes the API very occasionally still gets ECONNREFUSED right after db turns healthy. Most likely cause?|||Healthcheck của db là pg_isready -U postgres -d blog. Với volume mới, thỉnh thoảng API vẫn ăn ECONNREFUSED ngay sau khi db chuyển healthy. Nguyên nhân khả dĩ nhất?',
             options: [
-              'The API resolves db to a stale IP address cached from the previous run of the same stack|||API phân giải db ra một địa chỉ IP cũ được cache từ lần chạy trước của cùng stack',
-              'retries is too low, so one lucky check is enough to mark the container as healthy too early|||retries quá thấp, nên chỉ một lần kiểm may mắn là đủ đánh dấu container healthy quá sớm',
-              'initdb runs a temporary server that answers on the Unix socket only; check TCP with -h 127.0.0.1|||initdb chạy một máy chủ tạm chỉ trả lời qua unix socket; hãy kiểm TCP bằng -h 127.0.0.1',
-              'service_healthy is ignored when the dependency also has a restart policy set to unless-stopped|||service_healthy bị bỏ qua khi bên phụ thuộc cũng có chính sách restart là unless-stopped',
+              'The API uses a stale IP address cached from a previous run|||API dùng IP cũ lưu từ lần chạy trước',
+              'One successful check is enough to pass, so increase retries to require several successes|||Một lần kiểm tra thành công là đủ nên bạn tăng retries để yêu cầu nhiều lần thành công',
+              'A temporary server answers over a Unix socket, so probe the TCP port with -h 127.0.0.1 instead|||Server tạm trả lời qua Unix socket nên bạn kiểm tra cổng TCP bằng -h 127.0.0.1',
+              'The restart policy overrides service_healthy|||Chính sách restart ghi đè service_healthy',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: Polling both ways on a new container showed two checks where the socket said "accepting connections" while 127.0.0.1 said "no response". retries counts failures before unhealthy, not successes; DNS is not cached that way; restart policies do not disable conditions.|||VI: Hỏi cả hai cách trên một container mới cho thấy hai lần kiểm mà socket nói "accepting connections" trong khi 127.0.0.1 nói "no response". retries đếm số lần hỏng trước khi unhealthy, không đếm lần đạt; DNS không cache kiểu đó; chính sách restart không tắt điều kiện phụ thuộc.',
@@ -2950,10 +2950,10 @@ ${slide('dk-09', 31, 'Bảng tra nhanh Chương 9')}
           {
             question: 'api depends on migrate with condition: service_completed_successfully. The migration SQL fails. What does the stack look like afterwards?|||api phụ thuộc migrate với condition: service_completed_successfully. Câu SQL migration bị lỗi. Sau đó stack trông thế nào?',
             options: [
-              'api starts anyway after a timeout, because a failed dependency only produces a warning line|||api vẫn khởi động sau một khoảng chờ, vì phụ thuộc hỏng chỉ sinh ra một dòng cảnh báo',
-              'Compose retries migrate forever until it succeeds, keeping up blocked in the foreground|||Compose thử lại migrate mãi cho tới khi thành công, giữ lệnh up treo ở tiền cảnh',
-              'migrate is Exited (1), api stays Created and never runs, and docker compose up exits with code 1|||migrate ở Exited (1), api nằm ở Created và không chạy, còn docker compose up thoát với mã 1',
-              'Compose rolls back the database to the state before migrate ran and then starts api normally|||Compose quay cơ sở dữ liệu về trạng thái trước khi migrate chạy rồi khởi động api bình thường',
+              'migrate exits with 1, api starts after a timeout and compose up prints a warning|||migrate thoát với mã 1, api chạy sau khi hết thời gian chờ và compose up in cảnh báo',
+              'migrate keeps restarting and api waits until the migration succeeds|||migrate liên tục khởi động lại và api chờ đến khi migration thành công',
+              'migrate exits with 1, api stays Created and docker compose up returns a failure code|||migrate thoát với mã 1, api vẫn Created và docker compose up trả mã lỗi',
+              'migrate rolls back the schema and api starts with the old tables|||migrate rollback schema và api chạy với bảng cũ',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: Exactly what the course run printed: service "migrate" didn’t complete successfully: exit 1, ps -a showed api Created, and echo $? gave 1 — so set -e in a deploy script stops there. Compose has no rollback and does not retry a job with restart: "no".|||VI: Đúng như lượt chạy của khoá in ra: service "migrate" didn’t complete successfully: exit 1, ps -a cho api ở Created, và echo $? ra 1 — nên set -e trong script deploy dừng ngay đó. Compose không có quay lui và không thử lại một job có restart: "no".',
@@ -2961,10 +2961,10 @@ ${slide('dk-09', 31, 'Bảng tra nhanh Chương 9')}
           {
             question: 'HTTP_PORT=18096 lives only in api.env (the service’s env_file), and the YAML says ports: ["${HTTP_PORT}:80"]. What happens on up?|||HTTP_PORT=18096 chỉ nằm trong api.env (env_file của dịch vụ), còn YAML ghi ports: ["${HTTP_PORT}:80"]. Chuyện gì xảy ra khi up?',
             options: [
-              'A warning that HTTP_PORT is not set; the mapping becomes ":80", so Docker picks a random host port|||Một cảnh báo rằng HTTP_PORT chưa đặt; ánh xạ thành ":80", nên Docker chọn một cổng máy ngẫu nhiên',
-              'Compose reads api.env for interpolation as well, so the service is published on port 18096|||Compose cũng đọc api.env để nội suy, nên dịch vụ được công bố ở cổng 18096',
-              'Compose refuses to start with an error, because ports may never contain an empty variable|||Compose từ chối khởi động kèm lỗi, vì ports không bao giờ được chứa biến rỗng',
-              'The port falls back to the EXPOSE line of the image, so nginx is published on port 80|||Cổng rơi về dòng EXPOSE của ảnh, nên nginx được công bố ở cổng 80',
+              'Compose warns about the missing variable and Docker chooses a host port|||Compose cảnh báo thiếu biến rồi Docker chọn cổng host',
+              'Compose uses the service\'s env_file for interpolation and publishes the port on 18096|||Compose dùng env_file của service để thay biến rồi công bố cổng 18096',
+              'Compose rejects the empty port variable|||Compose từ chối biến cổng rỗng',
+              'Docker publishes port 80 from EXPOSE|||Docker công bố cổng 80 theo EXPOSE',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: Measured: level=warning msg="The \\"HTTP_PORT\\" variable is not set", then ps showed 0.0.0.0:58721->80/tcp while the container still had HTTP_PORT=18096 in its environment. Only the shell, --env-file or the project .env feed interpolation; use ${HTTP_PORT:?…} to make it an error.|||VI: Đo thật: level=warning msg="The \\"HTTP_PORT\\" variable is not set", rồi ps cho 0.0.0.0:58721->80/tcp trong khi container vẫn có HTTP_PORT=18096 trong môi trường. Chỉ shell, --env-file hoặc .env của dự án nuôi phép nội suy; dùng ${HTTP_PORT:?…} để biến nó thành lỗi.',
@@ -2972,10 +2972,10 @@ ${slide('dk-09', 31, 'Bảng tra nhanh Chương 9')}
           {
             question: '.env sets TAG=1.4.2 and GREETING=hello; .env.prod sets only TAG=2.0.0. The YAML uses ${TAG:-latest} and ${GREETING:-from-yaml}. What does docker compose --env-file .env.prod config show?|||.env đặt TAG=1.4.2 và GREETING=hello; .env.prod chỉ đặt TAG=2.0.0. YAML dùng ${TAG:-latest} và ${GREETING:-from-yaml}. docker compose --env-file .env.prod config cho ra gì?',
             options: [
-              'TAG 2.0.0 and GREETING hello, because --env-file is merged on top of the default .env file|||TAG 2.0.0 và GREETING hello, vì --env-file được gộp chồng lên file .env mặc định',
+              'TAG 2.0.0 and GREETING hello because Compose merges .env.prod over .env|||TAG 2.0.0 và GREETING hello vì Compose gộp .env.prod lên .env',
               'TAG 1.4.2 and GREETING hello, because the default .env always has the final word here|||TAG 1.4.2 và GREETING hello, vì .env mặc định luôn là tiếng nói cuối cùng ở đây',
               'An error, because the two env files disagree about the value of TAG and Compose cannot choose|||Một lỗi, vì hai file env mâu thuẫn về giá trị của TAG và Compose không chọn được',
-              'TAG 2.0.0 and GREETING from-yaml, because --env-file replaces .env instead of adding to it|||TAG 2.0.0 và GREETING from-yaml, vì --env-file thay thế .env chứ không cộng thêm vào nó',
+              'TAG 2.0.0 and GREETING from-yaml because --env-file replaces .env rather than merging with it|||TAG 2.0.0 và GREETING from-yaml vì --env-file thay .env thay vì gộp với nó',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: Measured with the same shape: --env-file .env.prod gave image …:2.0.0 and GREETING from the YAML default. To combine, pass both: --env-file .env --env-file .env.prod (later wins). The shell would beat both files.|||VI: Đo với đúng dạng này: --env-file .env.prod cho image …:2.0.0 và GREETING lấy mặc định trong YAML. Muốn kết hợp thì truyền cả hai: --env-file .env --env-file .env.prod (file sau thắng). Shell thì thắng cả hai file.',
@@ -2983,10 +2983,10 @@ ${slide('dk-09', 31, 'Bảng tra nhanh Chương 9')}
           {
             question: 'The compose file has environment: { APP_VERSION: 1.10, UMASK: 0755 } without quotes. What does the container actually receive with Compose v5?|||File compose có environment: { APP_VERSION: 1.10, UMASK: 0755 } không bọc nháy. Với Compose v5 container thật sự nhận gì?',
             options: [
-              'Exactly 1.10 and 0755, because every environment value is always passed through as raw text|||Đúng 1.10 và 0755, vì mọi giá trị environment luôn được chuyển nguyên văn dạng chữ',
-              'APP_VERSION=1.1 and UMASK=493: YAML parsed them as numbers, 0755 as octal, before Compose stringified them|||APP_VERSION=1.1 và UMASK=493: YAML đọc chúng thành số, 0755 là bát phân, trước khi Compose đổi lại thành chữ',
-              'Nothing: Compose rejects the file, because environment values are not allowed to be numbers|||Không gì cả: Compose từ chối file, vì giá trị environment không được phép là số',
-              'APP_VERSION=1.10 but UMASK=755, because only a leading zero is stripped from integer values|||APP_VERSION=1.10 nhưng UMASK=755, vì chỉ số 0 đứng đầu bị bỏ khỏi giá trị số nguyên',
+              'APP_VERSION=1.10 and UMASK=0755 because Compose reads environment values as text|||APP_VERSION=1.10 và UMASK=0755 vì Compose đọc giá trị môi trường dưới dạng văn bản',
+              'APP_VERSION=1.1 and UMASK=493 because YAML parsed the decimal and octal values as numbers|||APP_VERSION=1.1 và UMASK=493 vì YAML đọc hai số theo hệ thập phân và bát phân',
+              'Compose rejects both numeric values|||Compose từ chối cả hai giá trị số',
+              'APP_VERSION=1.10 and UMASK=755 after removing the leading zero|||APP_VERSION=1.10 và UMASK=755 sau khi bỏ số 0 đầu',
             ],
             correctIndex: 1, points: 1,
             explanation: 'EN: Measured with docker compose exec web env: H_VER=1.1 and E_OCT=493 (7×64 + 5×8 + 5). Numbers are accepted, not rejected — they are converted. Quote such values: "1.10", "0755". The famous 22:22 base-60 trap, on the other hand, no longer happens in Compose v2+.|||VI: Đo bằng docker compose exec web env: H_VER=1.1 và E_OCT=493 (7×64 + 5×8 + 5). Số được chấp nhận chứ không bị từ chối — chúng bị chuyển đổi. Hãy bọc nháy: "1.10", "0755". Còn cái bẫy 22:22 hệ 60 nổi tiếng thì không còn xảy ra ở Compose v2+.',
@@ -2994,8 +2994,8 @@ ${slide('dk-09', 31, 'Bảng tra nhanh Chương 9')}
           {
             question: 'compose.yaml publishes "18098:3000". compose.prod.yaml, meant to move the API to another port, says ports: ["18097:3000"]. After deploying with both files, which host ports are open?|||compose.yaml công bố "18098:3000". compose.prod.yaml, định dời API sang cổng khác, ghi ports: ["18097:3000"]. Sau khi deploy với cả hai file, cổng máy chủ nào đang mở?',
             options: [
-              'Both 18098 and 18097 — ports merge by (ip, target, published, protocol); use ports: !override to replace|||Cả 18098 và 18097 — cổng được gộp theo (ip, target, published, protocol); dùng ports: !override để thay',
-              'Only 18097, because a list in a later file always replaces the whole list from the base file|||Chỉ 18097, vì danh sách trong file sau luôn thay trọn danh sách của file nền',
+              'Both ports because Compose keeps mappings with different published ports even for the same target|||Cả hai cổng vì Compose giữ các ánh xạ khác cổng công bố dù cùng cổng đích',
+              'Only 18097 because the override file replaces the whole list of port mappings|||Chỉ 18097 vì file ghi đè thay cả danh sách ánh xạ cổng',
               'Neither: up fails with a duplicate-port error because two mappings share container port 3000|||Không cổng nào: up hỏng với lỗi trùng cổng vì hai ánh xạ dùng chung cổng container 3000',
               'Only 18098, because the base file always wins for ports and the override is silently ignored|||Chỉ 18098, vì file nền luôn thắng với ports và file ghi đè bị lặng lẽ bỏ qua',
             ],
@@ -3005,10 +3005,10 @@ ${slide('dk-09', 31, 'Bảng tra nhanh Chương 9')}
           {
             question: 'You started the stack with docker compose --profile tools up -d (db + adminer). Later you run plain docker compose down. What do you see?|||Bạn dựng stack bằng docker compose --profile tools up -d (db + adminer). Sau đó bạn chạy docker compose down trơn. Bạn thấy gì?',
             options: [
-              'Everything is removed, because down always removes every container that carries the project label|||Mọi thứ bị xoá, vì down luôn xoá mọi container mang nhãn dự án',
-              'Nothing is removed until you also pass --profile tools, because down refuses to run partially|||Không gì bị xoá cho tới khi bạn truyền thêm --profile tools, vì down từ chối chạy một phần',
-              'db is removed, adminer keeps running, and the network reports "Resource is still in use"|||db bị xoá, adminer vẫn chạy, và mạng báo "Resource is still in use"',
-              'adminer is removed first and db is kept, because profiled services are always torn down first|||adminer bị xoá trước còn db được giữ, vì dịch vụ có profile luôn bị dọn trước',
+              'Both services stop and Compose removes the network because they share a project label|||Cả hai service dừng và Compose xoá mạng vì chúng dùng chung nhãn dự án',
+              'Compose refuses to stop a subset of services|||Compose từ chối dừng một phần các service',
+              'Compose removes db but keeps adminer running, so the network reports that it is still in use|||Compose gỡ db nhưng adminer vẫn chạy nên mạng báo còn được sử dụng',
+              'Compose removes adminer first and leaves db running|||Compose gỡ adminer trước và giữ db chạy',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: Exactly the course run: "✔ Container dk09-prof-db-1 Removed", "! Network dk09-prof_default Resource is still in use", and docker ps still listed dk09-prof-adminer-1. A command without --profile only sees the services active without it; docker compose --profile "*" down removes all of them.|||VI: Đúng như lượt chạy của khoá: "✔ Container dk09-prof-db-1 Removed", "! Network dk09-prof_default Resource is still in use", và docker ps vẫn liệt kê dk09-prof-adminer-1. Lệnh không kèm --profile chỉ thấy dịch vụ đang bật khi không có profile; docker compose --profile "*" down xoá tất cả.',

@@ -2479,8 +2479,8 @@ ${slide('dk-00', 39, 'Bảng tra nhanh Mục 0')}
             question: 'A teammate says: "A container is a small virtual machine, so I will SSH into our running api container and apt install the libraries we are missing." What should you tell them?|||Một bạn cùng nhóm nói: "Container là máy ảo nhỏ, nên mình sẽ SSH vào container api đang chạy rồi apt install mấy thư viện còn thiếu." Bạn nên nói gì?',
             options: [
               'Fine, but run apt upgrade too, because a container has its own kernel that needs updating separately|||Được, nhưng nhớ apt upgrade luôn, vì container có nhân riêng cần cập nhật riêng',
-              'A container is a fenced-off process started from an image; changes made inside it are lost when it is recreated, so add the libraries to the Dockerfile and rebuild|||Container là một tiến trình bị rào lại, khởi động từ image; thứ sửa bên trong sẽ mất khi nó được tạo lại, nên hãy thêm thư viện vào Dockerfile rồi dựng lại',
-              'It works and persists forever, because every container automatically saves its changes back into its image|||Làm vậy được và giữ mãi, vì mọi container tự động lưu thay đổi ngược vào image của nó',
+              'Add the libraries to the Dockerfile and rebuild, since recreating the container loses manual installs|||Thêm thư viện vào Dockerfile rồi build lại vì tạo lại container sẽ mất phần cài tay',
+              'Install the libraries in the container and restart it, since Docker saves the changes back to the image|||Cài thư viện trong container rồi khởi động lại vì Docker lưu thay đổi ngược vào image',
               'It is impossible, because containers are read-only and no command can write anything inside them|||Không thể làm, vì container chỉ đọc và không lệnh nào ghi được gì vào bên trong',
             ],
             correctIndex: 1, points: 1,
@@ -2489,10 +2489,10 @@ ${slide('dk-00', 39, 'Bảng tra nhanh Mục 0')}
           {
             question: 'The upload feature works on a laptop with Node 20 but crashes on the school server: "was compiled against a different Node.js version using NODE_MODULE_VERSION 115. This version requires NODE_MODULE_VERSION 108." What is the lasting fix?|||Chức năng upload chạy trên laptop Node 20 nhưng sập trên máy chủ của trường: "was compiled against a different Node.js version using NODE_MODULE_VERSION 115. This version requires NODE_MODULE_VERSION 108." Cách sửa lâu dài là gì?',
             options: [
-              'Copy the laptop’s node_modules folder to the server so the compiled module matches|||Chép thư mục node_modules của laptop lên máy chủ cho khớp mô-đun đã biên dịch',
-              'Delete package-lock.json on the server and reinstall until the error disappears|||Xoá package-lock.json trên máy chủ rồi cài lại tới khi hết lỗi',
-              'Ask everyone in the team to downgrade their laptops to Node 18 like the server|||Bảo cả nhóm hạ laptop về Node 18 cho giống máy chủ',
-              'Build an image with a pinned Node version and run that same image on laptops, in CI and on the server|||Dựng một image ghim phiên bản Node và chạy đúng image đó trên laptop, trong CI và trên máy chủ',
+              'Copy node_modules from the laptop so the server uses the same compiled native module|||Chép node_modules từ laptop để server dùng cùng module native đã biên dịch',
+              'Reinstall on the server without the lockfile|||Cài lại trên server mà bỏ lockfile',
+              'Downgrade the team\'s laptops to Node 18|||Hạ laptop cả nhóm về Node 18',
+              'Build one image with a pinned Node version and reuse it in every environment|||Build một image với phiên bản Node cố định rồi dùng ở mọi môi trường',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: 115 is Node 20’s ABI and 108 is Node 18’s: the environment differs, not the code. Pinning Node inside an image makes the environment part of the artifact. Copying node_modules is the tempting shortcut, but it just moves a module compiled for 115 onto a runtime that needs 108 — the same error. Downgrading laptops only moves the drift somewhere else.|||VI: 115 là số ABI của Node 20, 108 là của Node 18: môi trường khác nhau, không phải mã. Ghim Node trong image biến môi trường thành một phần của hiện vật. Chép node_modules là lối tắt hấp dẫn, nhưng nó chỉ mang một mô-đun dịch cho 115 sang một runtime cần 108 — vẫn đúng lỗi đó. Hạ laptop thì chỉ dời chỗ lệch sang nơi khác.',
@@ -2500,8 +2500,8 @@ ${slide('dk-00', 39, 'Bảng tra nhanh Mục 0')}
           {
             question: 'On a Mac, docker version prints the Client section, then: "failed to connect to the docker API at unix:///…/docker.sock; check if the path is correct and if the daemon is running". What is wrong?|||Trên máy Mac, docker version in phần Client, rồi báo: "failed to connect to the docker API at unix:///…/docker.sock; check if the path is correct and if the daemon is running". Chuyện gì sai?',
             options: [
-              'The Engine is not running — the CLI is fine; start Docker Desktop (on Linux: systemctl start docker)|||Engine chưa chạy — CLI không sao; mở Docker Desktop (trên Linux: systemctl start docker)',
-              'The docker CLI is corrupted and must be reinstalled before any command can work|||CLI docker bị hỏng và phải cài lại thì lệnh nào mới chạy được',
+              'The CLI is running but the Engine is unavailable, so start Docker Desktop|||CLI đang chạy nhưng chưa kết nối được Engine, bạn mở Docker Desktop',
+              'The client files are damaged, so reinstall the Docker CLI before starting the Engine|||File của client bị hỏng, bạn cài lại Docker CLI trước khi mở Engine',
               'You are not logged in to Docker Hub, so the daemon refuses every command|||Bạn chưa đăng nhập Docker Hub nên daemon từ chối mọi lệnh',
               'The Mac has no internet connection, so the Client cannot reach the Server|||Máy Mac mất mạng Internet nên Client không với tới được Server',
             ],
@@ -2511,9 +2511,9 @@ ${slide('dk-00', 39, 'Bảng tra nhanh Mục 0')}
           {
             question: 'On a Linux server, an ordinary user in the docker group runs docker run --rm -v /etc:/h:ro alpine wc -l /h/shadow and gets "54 /h/shadow", although wc -l /etc/shadow gives "Permission denied". Why?|||Trên máy chủ Linux, một người dùng thường trong nhóm docker chạy docker run --rm -v /etc:/h:ro alpine wc -l /h/shadow và nhận "54 /h/shadow", dù wc -l /etc/shadow báo "Permission denied". Vì sao?',
             options: [
-              'The :ro flag gives read access to any file, whatever its permissions|||Cờ :ro cấp quyền đọc mọi file, bất kể quyền của file đó',
+              'The read-only mount gives the caller read access even when file permissions deny it|||Gắn ở chế độ chỉ đọc cho phép người gọi đọc file dù quyền trên file không cho phép',
               'Alpine ships its own /etc/shadow, so the count comes from the image, not the host|||Alpine có sẵn /etc/shadow riêng, nên con số đến từ image chứ không phải máy chủ',
-              'The daemon runs as root and does what anyone in the docker group asks, so the group is effectively root|||Daemon chạy bằng root và làm theo bất kỳ ai trong nhóm docker, nên nhóm đó thực chất là root',
+              'The daemon mounts the host directory as root and the container runs wc as root|||Daemon gắn thư mục host bằng root và container cũng chạy wc bằng root',
               'Docker temporarily adds the user to sudoers while the container is running|||Docker tạm thêm người dùng vào sudoers trong lúc container chạy',
             ],
             correctIndex: 2, points: 1,
@@ -2522,8 +2522,8 @@ ${slide('dk-00', 39, 'Bảng tra nhanh Mục 0')}
           {
             question: 'Your Mac has 32 GB of RAM, but docker info reports MemTotal 8319504384 and next build inside a container keeps dying with exit 137. What is the most likely explanation?|||Máy Mac của bạn có 32 GB RAM, nhưng docker info báo MemTotal 8319504384 và next build trong container cứ chết với exit 137. Giải thích nào hợp lý nhất?',
             options: [
-              'docker info is buggy on macOS; the container really has 32 GB available|||docker info bị lỗi trên macOS; container thật ra có đủ 32 GB',
-              'Containers run inside Docker Desktop’s Linux VM, which has about 7.7 GiB; raise it in Settings → Resources|||Container chạy trong máy ảo Linux của Docker Desktop, máy ảo đó có khoảng 7,7 GiB; tăng ở Settings → Resources',
+              'Docker reports the current usage, so the build can still allocate the rest of the Mac\'s 32 GB|||Docker báo mức đang dùng nên lúc build vẫn có thể cấp phát phần còn lại trong 32 GB của Mac',
+              'The Linux VM has only about 7.7 GiB for containers, so the build can hit its limit|||Máy ảo Linux chỉ có khoảng 7,7 GiB cho container nên lúc build có thể chạm giới hạn',
               'Exit 137 means a syntax error in next.config.js, unrelated to memory|||Exit 137 nghĩa là lỗi cú pháp trong next.config.js, không liên quan bộ nhớ',
               'Apple silicon cannot run Node containers, so the build is killed on purpose|||Chip Apple không chạy được container Node, nên build bị giết có chủ đích',
             ],
@@ -2533,10 +2533,10 @@ ${slide('dk-00', 39, 'Bảng tra nhanh Mục 0')}
           {
             question: 'docker run -d --name web -p 80:8080 nginx:1.27-alpine starts fine, but curl localhost:80 gets "connection refused" / an empty reply. What is wrong?|||docker run -d --name web -p 80:8080 nginx:1.27-alpine khởi động bình thường, nhưng curl localhost:80 bị từ chối kết nối / không có trả lời. Sai ở đâu?',
             options: [
-              'The order is host:container, so this forwards host 80 to container port 8080, where nginx is not listening; use -p 8080:80|||Thứ tự là máy:container, nên lệnh này chuyển cổng 80 của máy vào cổng 8080 của container, nơi nginx không nghe; dùng -p 8080:80',
-              'Port 80 is reserved on every machine, so Docker silently ignores any -p that uses it|||Cổng 80 bị giữ trên mọi máy, nên Docker lặng lẽ bỏ qua mọi -p dùng nó',
-              'nginx needs a few minutes to start inside a container, so wait and try curl again|||nginx cần vài phút để khởi động trong container, hãy đợi rồi curl lại',
-              'The -d flag hides the published port; run it without -d to make the port reachable|||Cờ -d giấu cổng đã publish; chạy không có -d thì cổng mới gọi được',
+              'Docker maps host port 80 to container port 8080, where nginx has no listener|||Docker ánh xạ cổng 80 của host tới cổng 8080 trong container, nơi nginx không nghe',
+              'Docker forwards host port 8080 to container port 80, so the request should use localhost:8080|||Docker chuyển cổng 8080 của host tới cổng 80 trong container nên bạn cần gọi localhost:8080',
+              'Wait a few minutes for nginx to start listening on the mapped port|||Chờ vài phút để nginx bắt đầu nghe trên cổng đã ánh xạ',
+              'Remove -d so Docker exposes the published port to the host|||Bỏ -d để Docker mở cổng đã công bố cho host',
             ],
             correctIndex: 0, points: 1,
             explanation: 'EN: -p is always host:container. nginx listens on 80 inside, so the right side must be 80. Waiting is the tempting answer, but nginx starts in well under a second — nothing will ever answer on container port 8080. -d only detaches your terminal.|||VI: -p luôn là máy:container. nginx nghe ở cổng 80 bên trong, nên vế phải phải là 80. Chờ thêm là câu trả lời hấp dẫn, nhưng nginx khởi động trong chưa tới một giây — sẽ chẳng bao giờ có ai trả lời ở cổng 8080 của container. -d chỉ tách terminal ra thôi.',
@@ -2544,10 +2544,10 @@ ${slide('dk-00', 39, 'Bảng tra nhanh Mục 0')}
           {
             question: 'A classmate reads the headline "Kubernetes drops Docker" (Kubernetes 1.24, 2022) and says your team must rebuild all its images with another tool before deploying to a Kubernetes cluster. Are they right?|||Một bạn cùng lớp đọc tít báo “Kubernetes bỏ Docker” (Kubernetes 1.24, 2022) và bảo nhóm phải dựng lại mọi image bằng công cụ khác trước khi deploy lên cụm Kubernetes. Bạn ấy đúng không?',
             options: [
-              'Yes: images built by Docker use a private format that only the Docker Engine can run|||Đúng: image dựng bằng Docker dùng định dạng riêng mà chỉ Docker Engine chạy được',
+              'Yes, Docker images require dockershim to translate their layers for containerd|||Có, image Docker cần dockershim chuyển đổi các layer để containerd đọc được',
               'Yes: Kubernetes now accepts only images built with Podman|||Đúng: Kubernetes giờ chỉ nhận image dựng bằng Podman',
               'No: Kubernetes never ran containers from images at all, only from source code|||Không: Kubernetes chưa bao giờ chạy container từ image, chỉ chạy từ mã nguồn',
-              'No: Kubernetes removed dockershim and talks to containerd directly; Docker images are OCI images and run unchanged|||Không: Kubernetes bỏ dockershim và nói thẳng với containerd; image Docker là image OCI và chạy nguyên vẹn',
+              'No, Kubernetes removed dockershim but still runs Docker images|||Không, Kubernetes bỏ dockershim nhưng vẫn chạy image Docker',
             ],
             correctIndex: 3, points: 1,
             explanation: 'EN: Since the Open Container Initiative (2015), the image format is an open standard. Kubernetes 1.24 removed the dockershim adapter for the Docker Engine as a runtime, not support for the images; the Kubernetes FAQ says so explicitly. The tempting "private format" answer describes the world before OCI.|||VI: Từ khi có Open Container Initiative (2015), định dạng image là một chuẩn mở. Kubernetes 1.24 bỏ bộ chuyển dockershim dùng Docker Engine làm runtime, chứ không bỏ hỗ trợ image; bản FAQ của Kubernetes nói rõ điều đó. Câu “định dạng riêng” hấp dẫn là mô tả thế giới trước khi có OCI.',
@@ -2555,10 +2555,10 @@ ${slide('dk-00', 39, 'Bảng tra nhanh Mục 0')}
           {
             question: 'nginx runs with -v "$PWD/nginx.conf:/etc/nginx/nginx.conf:ro". A deploy script writes nginx.conf.new, then mv nginx.conf.new nginx.conf, then reloads nginx. The script reports success, but nothing changes. What is going on?|||nginx chạy với -v "$PWD/nginx.conf:/etc/nginx/nginx.conf:ro". Một script deploy ghi nginx.conf.new, rồi mv nginx.conf.new nginx.conf, rồi reload nginx. Script báo thành công, nhưng không có gì thay đổi. Chuyện gì đang xảy ra?',
             options: [
-              ':ro makes Docker ignore every change to the file until the host reboots|||:ro khiến Docker bỏ qua mọi thay đổi của file cho tới khi máy chủ khởi động lại',
-              'nginx caches its config forever, so reload never re-reads the file|||nginx đệm cấu hình vĩnh viễn, nên reload không bao giờ đọc lại file',
-              'A single-file bind mount follows the original inode; mv puts a new inode at that path, so the container still reads the old file — mount the directory or write in place|||Bind mount file lẻ bám theo inode ban đầu; mv đặt một inode mới vào đường dẫn đó, nên container vẫn đọc file cũ — hãy gắn thư mục hoặc ghi đè tại chỗ',
-              'The container needs docker commit after every config change|||Container cần docker commit sau mỗi lần đổi cấu hình',
+              'The read-only mount shows a snapshot taken when Docker started the container|||Mount chỉ đọc hiển thị bản chụp của file lúc Docker khởi động container',
+              'The reload command reopens log files but leaves the active configuration unchanged|||Lệnh reload mở lại file log nhưng giữ nguyên cấu hình đang dùng',
+              'The file mount still points to the original inode after mv replaces the path|||Mount file vẫn trỏ tới inode cũ sau khi mv thay file ở đường dẫn đó',
+              'The container needs a new image layer to apply edits made to the mounted file|||Container cần layer image mới để áp dụng thay đổi trên file đã gắn',
             ],
             correctIndex: 2, points: 1,
             explanation: 'EN: This is the student project’s real incident. A file bind mount is attached to the inode at start; mv replaces the path with a new inode that the container never sees (on a Mac the file may even vanish, giving 404). Blaming :ro is tempting, but :ro only blocks writes from inside. Mount the folder, or overwrite in place and check from inside the container.|||VI: Đây là sự cố thật của dự án sinh viên. Bind mount file được gắn vào inode lúc khởi động; mv thay đường dẫn bằng một inode mới mà container không bao giờ thấy (trên Mac file còn có thể biến mất, trả 404). Đổ cho :ro thì hấp dẫn, nhưng :ro chỉ chặn ghi từ bên trong. Hãy gắn thư mục, hoặc ghi đè tại chỗ và kiểm tra từ bên trong container.',
@@ -2566,8 +2566,8 @@ ${slide('dk-00', 39, 'Bảng tra nhanh Mục 0')}
           {
             question: 'You ran postgres:16-alpine as db with no -v, created tables, then docker rm -f db and started a new db the same way. The tables are gone, yet docker volume ls lists a volume with a long random name. What happened?|||Bạn chạy postgres:16-alpine tên db, không có -v, tạo vài bảng, rồi docker rm -f db và chạy một db mới y như cũ. Các bảng biến mất, nhưng docker volume ls vẫn có một volume mang tên ngẫu nhiên dài. Chuyện gì đã xảy ra?',
             options: [
-              'The data sits in the old anonymous volume that rm -f left behind; the new container got a new empty one — name your volume next time|||Dữ liệu nằm trong volume vô danh cũ mà rm -f bỏ lại; container mới nhận một volume rỗng mới — lần sau hãy đặt tên volume',
-              'The tables were in the writable layer and are gone forever; the volume is just Docker’s cache|||Các bảng nằm ở tầng ghi và mất vĩnh viễn; volume kia chỉ là cache của Docker',
+              'The old anonymous volume still holds the data and the new container got a fresh volume|||Volume vô danh cũ vẫn chứa dữ liệu và container mới nhận volume khác',
+              'The tables were in the writable layer and the anonymous volume only held PostgreSQL\'s cache|||Các bảng nằm trong layer ghi còn volume vô danh chỉ chứa cache của PostgreSQL',
               'PostgreSQL deletes its data on every restart unless POSTGRES_DB is set|||PostgreSQL xoá dữ liệu mỗi lần khởi động lại trừ khi đặt POSTGRES_DB',
               'The volume belongs to Docker Hub and syncs your tables back after a few minutes|||Volume đó thuộc về Docker Hub và sẽ đồng bộ bảng về sau vài phút',
             ],
@@ -2578,8 +2578,8 @@ ${slide('dk-00', 39, 'Bảng tra nhanh Mục 0')}
             question: 'After the Section 0 practice you want to remove the thu-web and thu-db containers and thu-db’s anonymous volume. The same laptop also runs another course’s database in Docker. Which command is right?|||Sau bài thực hành Mục 0, bạn muốn xoá container thu-web, thu-db và volume vô danh của thu-db. Cùng laptop đó còn chạy CSDL của một môn khác bằng Docker. Lệnh nào đúng?',
             options: [
               'docker system prune -a --volumes|||docker system prune -a --volumes',
-              'docker rm -f $(docker ps -aq)|||docker rm -f $(docker ps -aq)',
-              'docker rm -f thu-web thu-db, then docker volume prune|||docker rm -f thu-web thu-db, rồi docker volume prune',
+              'docker rm -fv $(docker ps -aq)|||docker rm -fv $(docker ps -aq)',
+              'docker rm -f thu-web thu-db|||docker rm -f thu-web thu-db',
               'docker rm -fv thu-web thu-db|||docker rm -fv thu-web thu-db',
             ],
             correctIndex: 3, points: 1,

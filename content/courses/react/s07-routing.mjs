@@ -2067,10 +2067,10 @@ ${slide('rx-07', 28, 'Bảng tra nhanh Chương 7')}
           {
             question: 'Your project uses react-router 8.4.0. You paste `import { Link } from "react-router-dom"` from an old tutorial and run `npm install react-router-dom`. The first render shows "Unexpected Application Error! Cannot destructure property ‘basename’ of …useContext(…) as it is null". What is the real cause?|||Dự án dùng react-router 8.4.0. Bạn dán `import { Link } from "react-router-dom"` từ một bài hướng dẫn cũ và chạy `npm install react-router-dom`. Lần render đầu hiện "Unexpected Application Error! Cannot destructure property ‘basename’ of …useContext(…) as it is null". Nguyên nhân thật là gì?',
             options: [
-              'react-router-dom is frozen at 7.18.4 and brings its own react-router@7.18.4, so there are two routers with two separate contexts; the v7 Link finds no router of its own|||react-router-dom đứng ở 7.18.4 và kéo theo react-router@7.18.4 riêng, nên có hai router với hai context tách biệt; Link bản 7 không thấy router nào của nó',
+              'The v7 Link reads a different context from the v8 provider because two versions are installed|||Link v7 đọc context khác với provider v8 vì có hai phiên bản cùng được cài',
               'The Link is rendered outside RouterProvider; moving it inside the layout fixes it|||Link được vẽ ngoài RouterProvider; dời nó vào trong layout là hết',
               'React Router 8 renamed Link to NavLink, so the old name no longer exists|||React Router 8 đổi tên Link thành NavLink nên tên cũ không còn tồn tại',
-              'The route table was created inside a component, so the context is recreated on every render|||Bảng route được tạo bên trong component nên context bị tạo lại mỗi lần render',
+              'The route table is recreated on every render, losing the context value|||Bảng route được tạo lại mỗi lần render nên mất giá trị context',
             ],
             correctIndex: 0,
             points: 1,
@@ -2079,10 +2079,10 @@ ${slide('rx-07', 28, 'Bảng tra nhanh Chương 7')}
           {
             question: 'In the browser test project, "Tăng bộ đếm" (a useState counter in the layout) was pressed 3 times. Then the user clicks a plain `<a href="/bac-si">`. What does the measurement show?|||Trong dự án thử trên trình duyệt, nút "Tăng bộ đếm" (bộ đếm useState trong layout) được bấm 3 lần. Rồi người dùng bấm một thẻ `<a href="/bac-si">` trần. Phép đo cho thấy gì?',
             options: [
-              '0 network requests and the counter stays at 3, because React Router intercepts every anchor|||0 request mạng và bộ đếm vẫn là 3, vì React Router chặn mọi thẻ a',
-              'Only the JavaScript bundle is requested again; the counter stays at 3|||Chỉ gói JavaScript được tải lại; bộ đếm vẫn là 3',
-              '3 requests (document, JS, CSS), page loads goes from 1 to 2 and the counter is back to 0|||3 request (tài liệu, JS, CSS), số lần tải trang từ 1 lên 2 và bộ đếm về 0',
-              'The browser shows a 404 because /bac-si is not a file on the server|||Trình duyệt báo 404 vì /bac-si không phải một file trên máy chủ',
+              'Zero requests and the counter stays at 3 because the router intercepts the link|||Không có request và bộ đếm vẫn là 3 vì router chặn liên kết',
+              'One request for the JavaScript bundle and the counter stays at 3|||Một request lấy bundle JavaScript và bộ đếm vẫn là 3',
+              'Three requests for the document, script and CSS, and the counter resets to 0|||Ba request lấy tài liệu, script và CSS, bộ đếm về 0',
+              'The browser returns 404 and the counter resets to 0|||Trình duyệt trả 404 và bộ đếm về 0',
             ],
             correctIndex: 2,
             points: 1,
@@ -2091,10 +2091,10 @@ ${slide('rx-07', 28, 'Bảng tra nhanh Chương 7')}
           {
             question: 'You write `const { id } = useParams<"id">(); const bacSi = timBacSi(id);` where `function timBacSi(id: string)`. What does `npx tsc` say?|||Bạn viết `const { id } = useParams<"id">(); const bacSi = timBacSi(id);` với `function timBacSi(id: string)`. `npx tsc` nói gì?',
             options: [
-              'Nothing: the route is /bac-si/:id, so TypeScript knows id is a string|||Không gì cả: route là /bac-si/:id nên TypeScript biết id là string',
-              'TS2345: Argument of type "string | undefined" is not assignable to parameter of type "string"|||TS2345: Argument of type "string | undefined" is not assignable to parameter of type "string"',
-              'TS2307: Cannot find module "react-router"|||TS2307: Cannot find module "react-router"',
-              'An error only at runtime, when the URL has no id|||Chỉ lỗi lúc chạy, khi URL không có id',
+              'No error because the route guarantees a string id|||Không lỗi vì route đảm bảo id là chuỗi',
+              'TS2345 because id may be undefined but timBacSi requires a string|||TS2345 vì id có thể là undefined nhưng timBacSi cần chuỗi',
+              'TS2307 because the module react-router is missing|||TS2307 vì thiếu module react-router',
+              'No error because useParams checks the parameter at runtime|||Không lỗi vì useParams kiểm tra tham số lúc chạy',
             ],
             correctIndex: 1,
             points: 1,
@@ -2103,10 +2103,10 @@ ${slide('rx-07', 28, 'Bảng tra nhanh Chương 7')}
           {
             question: 'The built app is served by `python3 -m http.server`. Clicking from "/" to "/bac-si/bs-2" works. The user presses F5 on /bac-si/bs-2. What happens, and what is the fix?|||Bản build được phục vụ bằng `python3 -m http.server`. Bấm từ "/" sang "/bac-si/bs-2" chạy bình thường. Người dùng bấm F5 ở /bac-si/bs-2. Chuyện gì xảy ra, chữa thế nào?',
             options: [
-              'The router shows its own 404 page; add a path: "*" route|||Router hiện trang 404 của nó; thêm route path: "*"',
+              'The router returns 404, so add a catch-all route for unknown paths|||Router trả 404 nên cần thêm route khớp mọi đường dẫn chưa biết',
               'The page reloads normally, because the router saved the URL in sessionStorage|||Trang tải lại bình thường, vì router đã lưu URL vào sessionStorage',
               'A blank page, because React Router needs HydrateFallback on reload|||Trang trắng, vì React Router cần HydrateFallback khi tải lại',
-              'The server answers 404 (no file named bac-si) and the app never loads; configure the server to return index.html for unknown paths|||Máy chủ trả 404 (không có file tên bac-si) và app không kịp tải; cấu hình máy chủ trả index.html cho đường dẫn lạ',
+              'The server returns 404, so configure an index.html fallback for unknown paths|||Server trả 404 nên cần cấu hình trả index.html khi không tìm thấy đường dẫn',
             ],
             correctIndex: 3,
             points: 1,
@@ -2115,10 +2115,10 @@ ${slide('rx-07', 28, 'Bảng tra nhanh Chương 7')}
           {
             question: 'Guard flow: start at "/", click "Lịch hẹn" (protected), get redirected to the login page, log in, arrive at "/lich-hen". Both redirects are written WITHOUT replace. How many Back presses to reach "/" (measured)?|||Luồng gác cổng: bắt đầu ở "/", bấm "Lịch hẹn" (cần đăng nhập), bị chuyển sang trang đăng nhập, đăng nhập, tới "/lich-hen". Cả hai lần chuyển hướng đều KHÔNG có replace. Phải bấm Back mấy lần mới về "/" (đo thật)?',
             options: [
-              '1 — React Router removes the login page from history automatically|||1 — React Router tự gỡ trang đăng nhập khỏi lịch sử',
-              '2 — once for the login page, once for the protected page|||2 — một lần cho trang đăng nhập, một lần cho trang được bảo vệ',
-              '3 — Back goes /dang-nhap, then /lich-hen, then /|||3 — Back lần lượt về /dang-nhap, /lich-hen, rồi mới /',
-              'Never — the guard sends Back to the login page forever|||Không bao giờ — cổng đẩy Back về trang đăng nhập mãi mãi',
+              '1 press|||1 lần',
+              '2 presses|||2 lần',
+              '3 presses|||3 lần',
+              '4 presses|||4 lần',
             ],
             correctIndex: 2,
             points: 1,
@@ -2127,10 +2127,10 @@ ${slide('rx-07', 28, 'Bảng tra nhanh Chương 7')}
           {
             question: 'A protected route has a loader that fetches the user’s appointments. A logged-out user opens it. The guard is either (a) a layout component rendering <Navigate>, or (b) a route middleware that throws redirect(). How many times does the loader run?|||Một route cần đăng nhập có loader tải lịch hẹn của người dùng. Người chưa đăng nhập mở nó. Cổng là (a) một layout component vẽ <Navigate>, hoặc (b) một middleware của route ném redirect(). Loader chạy mấy lần?',
             options: [
-              '(a) once, (b) zero times — loaders run before rendering, middleware runs before loaders|||(a) một lần, (b) không lần nào — loader chạy trước khi vẽ, middleware chạy trước loader',
-              '(a) zero, (b) zero — both stop the navigation before any data is loaded|||(a) không, (b) không — cả hai đều chặn trước khi tải dữ liệu',
-              '(a) zero, (b) once — middleware runs after loaders|||(a) không, (b) một lần — middleware chạy sau loader',
-              '(a) twice in StrictMode, (b) once|||(a) hai lần trong StrictMode, (b) một lần',
+              '(a) once, (b) zero times|||(a) một lần, (b) không lần nào',
+              '(a) zero times, (b) zero times|||(a) không lần nào, (b) không lần nào',
+              '(a) zero times, (b) once|||(a) không lần nào, (b) một lần',
+              '(a) twice, (b) once|||(a) hai lần, (b) một lần',
             ],
             correctIndex: 0,
             points: 1,
@@ -2139,10 +2139,10 @@ ${slide('rx-07', 28, 'Bảng tra nhanh Chương 7')}
           {
             question: 'The app’s tsconfig.app.json has "paths": { "@/*": ["./src/*"] } and vite.config.ts has no resolve.tsconfigPaths. What did the chapter measure?|||tsconfig.app.json có "paths": { "@/*": ["./src/*"] } còn vite.config.ts không có resolve.tsconfigPaths. Chương đã đo được gì?',
             options: [
-              'Everything works: Vite always reads tsconfig paths|||Mọi thứ đều chạy: Vite luôn đọc paths của tsconfig',
-              'vite build passes, but the dev server answers 500 and Vitest fails all 20 test files ("Failed to resolve import")|||vite build qua, nhưng dev server trả 500 và Vitest hỏng cả 20 file test ("Failed to resolve import")',
-              'tsc fails with TS2307 because paths needs baseUrl|||tsc hỏng với TS2307 vì paths cần baseUrl',
-              'Nothing works, including the build; the alias must be declared again in resolve.alias|||Không gì chạy, kể cả build; alias phải khai lại trong resolve.alias',
+              'The build, dev server and tests all resolve the alias through tsconfig|||Build, dev server và test đều nhận alias từ tsconfig',
+              'The build passes but dev and Vitest fail to resolve imports|||Build qua nhưng dev và Vitest không tìm được đường dẫn import',
+              'The type checker fails because paths requires baseUrl in tsconfig|||Bước kiểm tra kiểu lỗi vì paths cần baseUrl trong tsconfig',
+              'The build fails along with dev and Vitest because the alias is missing|||Build, dev và Vitest đều lỗi vì thiếu alias',
             ],
             correctIndex: 1,
             points: 1,
@@ -2151,10 +2151,10 @@ ${slide('rx-07', 28, 'Bảng tra nhanh Chương 7')}
           {
             question: 'features/lich-hen imports benhNhanSchema from "@/features/dat-lich" and uses it at module top level; features/dat-lich imports from "@/features/lich-hen". tsc: 0 errors. Vitest: 94 tests green. Which tool reported the problem before a user saw a blank page?|||features/lich-hen import benhNhanSchema từ "@/features/dat-lich" và dùng ngay ở cấp cao nhất của module; features/dat-lich import từ "@/features/lich-hen". tsc: 0 lỗi. Vitest: 94 test xanh. Công cụ nào báo lỗi trước khi người dùng thấy trang trắng?',
             options: [
-              'vite build — it refuses to bundle circular imports|||vite build — nó từ chối đóng gói import vòng tròn',
-              'React, with a warning "circular dependency detected" in the console|||React, bằng cảnh báo "circular dependency detected" trong console',
-              'oxlint’s import/no-cycle rule, with one error per file in the cycle|||luật import/no-cycle của oxlint, mỗi file trong vòng một lỗi',
-              'None — only the dev server in the browser shows it|||Không công cụ nào — chỉ dev server trên trình duyệt mới lộ ra',
+              'Vite reported the circular imports when it tried to build the bundle|||Vite báo import vòng khi tạo bundle',
+              'React reported the cycle in a warning during the first render|||React cảnh báo vòng phụ thuộc trong lần render đầu tiên',
+              'Oxlint reported one import/no-cycle error per file involved in the cycle|||Oxlint báo một lỗi import/no-cycle cho mỗi file trong vòng phụ thuộc',
+              'The browser reported the cycle only after loading the page|||Trình duyệt chỉ báo vòng phụ thuộc sau khi tải trang',
             ],
             correctIndex: 2,
             points: 1,
@@ -2164,9 +2164,9 @@ ${slide('rx-07', 28, 'Bảng tra nhanh Chương 7')}
             question: 'You move a Vite component that uses useState and onClick into app/thu-loi/page.tsx of a Next.js 16 project, without adding anything. What does `npx next build` do?|||Bạn chép một component Vite dùng useState và onClick vào app/thu-loi/page.tsx của một dự án Next.js 16, không thêm gì. `npx next build` làm gì?',
             options: [
               'Builds fine; the page is rendered in the browser like in Vite|||Build bình thường; trang được vẽ ở trình duyệt như bên Vite',
-              'Builds, but the button does nothing because the page is static|||Build được, nhưng nút không làm gì vì trang là tĩnh',
+              'The build succeeds but the static button ignores its click handler|||Build thành công nhưng nút tĩnh bỏ qua handler khi bấm',
               'Fails because every page must be an async function|||Hỏng vì mọi trang phải là hàm async',
-              'Fails: "You’re importing a module that depends on useState into a React Server Component module…", fix by adding "use client" to the file|||Hỏng: "You’re importing a module that depends on useState into a React Server Component module…", chữa bằng cách thêm "use client" vào file',
+              'The build fails because a Server Component uses useState|||Build lỗi vì Server Component dùng useState',
             ],
             correctIndex: 3,
             points: 1,
@@ -2175,8 +2175,8 @@ ${slide('rx-07', 28, 'Bảng tra nhanh Chương 7')}
           {
             question: 'On /lich-hen (behind a component guard) the "Đăng xuất" button runs `dangXuat(); navigate("/", { replace: true });`. Where does the user end up (measured), and what is the fix?|||Ở /lich-hen (sau một cổng bằng component), nút "Đăng xuất" chạy `dangXuat(); navigate("/", { replace: true });`. Người dùng kết thúc ở đâu (đo thật), chữa thế nào?',
             options: [
-              'At "/" — navigate always wins because it is called last|||Ở "/" — navigate luôn thắng vì nó được gọi sau cùng',
-              'At "/dang-nhap": clearing the store makes the guard re-render and redirect first; fix with `await navigate("/", { replace: true }); dangXuat();`|||Ở "/dang-nhap": xoá store làm cổng vẽ lại và chuyển hướng trước; chữa bằng `await navigate("/", { replace: true }); dangXuat();`',
+              'At /, so keep clearing the store before calling navigate|||Tới /, nên tiếp tục xoá store trước khi gọi navigate',
+              'At /dang-nhap, so navigate before clearing the store|||Tới /dang-nhap, nên chuyển trang trước khi xoá store',
               'At "/lich-hen" — the page does not react to store changes|||Ở "/lich-hen" — trang không phản ứng khi store đổi',
               'An infinite loop between "/" and "/dang-nhap"|||Một vòng lặp vô hạn giữa "/" và "/dang-nhap"',
             ],

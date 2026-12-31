@@ -34,6 +34,11 @@ import G06_2 from './kfk-06-2.mjs';
 import G06_3 from './kfk-06-3.mjs';
 import G06_4 from './kfk-06-4.mjs';
 import G06_5 from './kfk-06-5.mjs';
+import G07_1 from './kfk-07-1.mjs';
+import G07_2 from './kfk-07-2.mjs';
+import G07_3 from './kfk-07-3.mjs';
+import G07_4 from './kfk-07-4.mjs';
+import G07_5 from './kfk-07-5.mjs';
 
 export const GIANG = {
   'kafka-0-1-mo-hinh': G00_1,
@@ -71,4 +76,9 @@ export const GIANG = {
   'kafka-6-3-node-kafkajs': G06_3,
   'kafka-6-4-test': G06_4,
   'kafka-6-5-lab': G06_5,
+  'kafka-7-1-connect': G07_1,
+  'kafka-7-2-cdc-debezium': G07_2,
+  'kafka-7-3-outbox': G07_3,
+  'kafka-7-4-sink': G07_4,
+  'kafka-7-5-lab': G07_5,
 };

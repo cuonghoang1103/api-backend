@@ -79,6 +79,47 @@ describe('soChuongCuaModule', () => {
     }
   });
 
+  it('Toán cho ML gom Mục 0 và Chương 1–6, nhận slug có tiền tố math-ml', () => {
+    const track = 'math-for-ml-practice';
+    const ml = dungMucLuc(track, [
+      mod(0, 'math-ml-0-8-bat-dau-tai-day', 'Start here (1/2)'),
+      mod(1, 'math-ml-0-1-cai-dat', '0.1 Set up your tools'),
+      mod(2, 'math-ml-1-1-ky-hieu', '1.1 Reading math: notation, functions, exponentials and logs'),
+      mod(3, 'math-ml-2-1-vector-la-gi', '2.1 Vectors'),
+      mod(4, 'math-ml-3-1-ma-tran-la-gi', '3.1 Matrices'),
+      mod(5, 'math-ml-4-1-doc-lap-hang', '4.1 Deeper linear algebra: rank, eigenvectors, SVD and PCA'),
+      mod(6, 'math-ml-5-1-gioi-han', '5.1 Single-variable calculus'),
+      mod(7, 'math-ml-6-1-dao-ham-rieng', '6.1 Multivariable calculus and backpropagation'),
+    ]);
+    assert.equal(soChuongTuSlug('math-ml-4-5-chuan-ma-tran'), 4);
+    assert.deepEqual(ml.nhom.map(g => g.ten), [
+      'Mục 0 — Vì sao cần toán cho ML, và học không sợ',
+      'Chương 1 — Đọc toán: ký hiệu, hàm số, mũ và logarit',
+      'Chương 2 — Vector',
+      'Chương 3 — Ma trận',
+      'Chương 4 — Đại số tuyến tính sâu hơn: hạng, vector riêng, SVD và PCA',
+      'Chương 5 — Giải tích một biến',
+      'Chương 6 — Giải tích nhiều biến và backpropagation',
+    ]);
+    assert.deepEqual(ml.nhom[0].dong.map(d => d.module.slug), ['math-ml-0-8-bat-dau-tai-day', 'math-ml-0-1-cai-dat']);
+    assert.equal(duongBaiHoc(track, 'math-ml-3-2-nhan-ma-tran'),
+      '/code-lab/math-for-ml-practice?bai=math-ml-3-2-nhan-ma-tran&khoa=math-for-ml');
+    datNgonDich('en');
+    try {
+      assert.deepEqual([0, 1, 2, 3, 4, 5, 6].map(n => tenChuong(track, n)), [
+        'Section 0 — Why math for ML, and how to learn it without fear',
+        'Chapter 1 — Reading math: notation, functions, exponentials and logs',
+        'Chapter 2 — Vectors',
+        'Chapter 3 — Matrices',
+        'Chapter 4 — Deeper linear algebra: rank, eigenvectors, SVD and PCA',
+        'Chapter 5 — Single-variable calculus',
+        'Chapter 6 — Multivariable calculus and backpropagation',
+      ]);
+    } finally {
+      datNgonDich('vi');
+    }
+  });
+
   it('Thống kê gom hai bài mở đầu và nhận slug có tiền tố stats-ds', () => {
     const track = 'statistics-practice';
     const ml = dungMucLuc(track, [

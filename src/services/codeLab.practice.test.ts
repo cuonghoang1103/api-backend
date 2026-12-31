@@ -97,6 +97,51 @@ describe('practiceTrackSlugFor / isPracticeCourse', () => {
     ]);
   });
 
+  it('nối Toán cho Machine Learning với đúng mọi bài từ Mục 0 đến Chương 6', () => {
+    const courseSlug = 'math-for-ml';
+    const trackSlug = 'math-for-ml-practice';
+    assert.equal(isPracticeCourse(courseSlug), true);
+    assert.equal(practiceTrackSlugFor(courseSlug), trackSlug);
+    const track = JSON.parse(readFileSync('content/codelab/math-for-ml-practice/_track.json', 'utf8'));
+    const moduleSlugs = track.modules.map((m: { slug: string }) => m.slug);
+    assert.deepEqual(moduleSlugs, [
+      'math-ml-0-8-bat-dau-tai-day',
+      'math-ml-0-9-bat-dau-hoc-xong',
+      'math-ml-0-1-cai-dat',
+      'math-ml-0-2-neu-da-hoc-ml',
+      'math-ml-1-1-ky-hieu',
+      'math-ml-1-2-ham-so',
+      'math-ml-1-3-mu-log',
+      'math-ml-1-4-tap-hop-logic',
+      'math-ml-2-1-vector-la-gi',
+      'math-ml-2-2-phep-toan-vector',
+      'math-ml-2-3-tich-vo-huong',
+      'math-ml-2-4-chieu',
+      'math-ml-3-1-ma-tran-la-gi',
+      'math-ml-3-2-nhan-ma-tran',
+      'math-ml-3-3-chuyen-vi-nghich-dao',
+      'math-ml-3-4-he-phuong-trinh',
+      'math-ml-3-5-tensor',
+      'math-ml-4-1-doc-lap-hang',
+      'math-ml-4-2-tri-rieng',
+      'math-ml-4-3-svd',
+      'math-ml-4-4-pca-tu-dau',
+      'math-ml-4-5-chuan-ma-tran',
+      'math-ml-5-1-gioi-han',
+      'math-ml-5-2-dao-ham',
+      'math-ml-5-3-quy-tac',
+      'math-ml-5-4-cuc-tri',
+      'math-ml-5-5-tich-phan',
+      'math-ml-6-1-dao-ham-rieng',
+      'math-ml-6-2-jacobian-hessian',
+      'math-ml-6-3-chuoi-nhieu-bien',
+      'math-ml-6-4-backprop-tay',
+    ]);
+    assert.deepEqual(PRACTICE_CATALOG.filter(m => m.courseSlug === courseSlug), [
+      { loai: 'course', ten: 'Math for Machine Learning', courseSlug, trackSlug, moduleSlugs },
+    ]);
+  });
+
   it('nối khoá Thống kê và Khoa học dữ liệu với bộ luyện riêng', () => {
     const courseSlug = 'statistics-data-science';
     assert.equal(isPracticeCourse(courseSlug), true);

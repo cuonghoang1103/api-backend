@@ -45,6 +45,7 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
   'rag-practice': 'rag-vector-search',
   'agents-practice': 'ai-agents',
   'machine-learning-practice': 'machine-learning',
+  'math-for-ml-practice': 'math-for-ml',
   'statistics-practice': 'statistics-data-science',
   'fastapi-practice': 'fastapi',
 });
@@ -68,6 +69,15 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 9() { return dich('Phân cụm và giảm chiều', 'Clustering and dimensionality reduction'); },
     get 10() { return dich('Đánh giá mô hình và overfitting', 'Model evaluation and overfitting'); },
     get 11() { return dich('Feature engineering và dự án cuối khoá', 'Feature engineering and capstone'); },
+  },
+  'math-for-ml-practice': {
+    get 0() { return dich('Vì sao cần toán cho ML, và học không sợ', 'Why math for ML, and how to learn it without fear'); },
+    get 1() { return dich('Đọc toán: ký hiệu, hàm số, mũ và logarit', 'Reading math: notation, functions, exponentials and logs'); },
+    get 2() { return dich('Vector', 'Vectors'); },
+    get 3() { return dich('Ma trận', 'Matrices'); },
+    get 4() { return dich('Đại số tuyến tính sâu hơn: hạng, vector riêng, SVD và PCA', 'Deeper linear algebra: rank, eigenvectors, SVD and PCA'); },
+    get 5() { return dich('Giải tích một biến', 'Single-variable calculus'); },
+    get 6() { return dich('Giải tích nhiều biến và backpropagation', 'Multivariable calculus and backpropagation'); },
   },
   'statistics-practice': {
     get 0() { return dich('Khoa học dữ liệu là gì, và vì sao thống kê đi trước', 'What data science is, and why statistics comes first'); },
@@ -464,7 +474,7 @@ export function soChuongCuaModule(m: Pick<ModuleToc, 'name' | 'slug'>, trackSlug
 
 /** Số chương của một slug bài học/module (`wf-3-0-slides` ⇒ 3) — dùng cho bộ "cả chương". */
 export function soChuongTuSlug(slug: string): number | null {
-  const s = /^(?:stats-ds|[a-z][a-z0-9]*)-(\d{1,2})[a-z]?-/.exec(slug || '');
+  const s = /^(?:stats-ds|math-ml|[a-z][a-z0-9]*)-(\d{1,2})[a-z]?-/.exec(slug || '');
   return s ? Number(s[1]) : null;
 }
 
@@ -481,7 +491,7 @@ export function soBaiTrongTen(name: string): string | null {
 
 export function tenChuong(trackSlug: string, so: number): string {
   const ten = TEN_CHUONG[trackSlug]?.[so];
-  if (['java-core-practice', 'fastapi-practice', 'statistics-practice', 'machine-learning-practice'].includes(trackSlug) && so === 0) return dich(`Mục 0 — ${ten}`, `Section 0 — ${ten}`);
+  if (['java-core-practice', 'fastapi-practice', 'statistics-practice', 'machine-learning-practice', 'math-for-ml-practice'].includes(trackSlug) && so === 0) return dich(`Mục 0 — ${ten}`, `Section 0 — ${ten}`);
   return ten ? dich(`Chương ${so} — ${ten}`, `Chapter ${so} — ${ten}`) : dich(`Chương ${so}`, `Chapter ${so}`);
 }
 

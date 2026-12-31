@@ -140,6 +140,36 @@
       "name": "4.5 Matrix norms, condition number and numerical stability",
       "level": "INTERMEDIATE",
       "description": "Ba con số nói về một hộp số · Hai nhiệt kế trong một lò bánh · Gam, tấn và bộ giải hay giật mình · Khám sức khoẻ cho một bảng mới"
+    },
+    {
+      "slug": "math-ml-5-1-gioi-han",
+      "name": "5.1 Limits and continuity, just enough",
+      "level": "INTERMEDIATE",
+      "description": "Giá giữ hộ hành lý nhảy bậc lúc trưa · Nhìn cửa âu thuyền từ hai phía · Chữ \"có\" mong manh ở phòng khám mắt"
+    },
+    {
+      "slug": "math-ml-5-2-dao-ham",
+      "name": "5.2 The derivative: slope, rate of change and numerical derivatives",
+      "level": "INTERMEDIATE",
+      "description": "Thang máy trong mỏ muối cổ · Quá to, quá nhỏ, vừa đẹp · Độ dốc bạn tính có thật không?"
+    },
+    {
+      "slug": "math-ml-5-3-quy-tac",
+      "name": "5.3 Derivative rules and the chain rule",
+      "level": "INTERMEDIATE",
+      "description": "Nơ-ron buồn ngủ trên đoạn phẳng · Núm chỉnh đèn có một chuỗi bên trong · Lời thì thầm qua hai mươi căn phòng"
+    },
+    {
+      "slug": "math-ml-5-4-cuc-tri",
+      "name": "5.4 Minima, maxima and convexity in one dimension",
+      "level": "INTERMEDIATE",
+      "description": "Những chỗ phẳng trên đường trượt ván · Đoán mực nước hồ ngày mai · Làm mấy chiếc đèn cho đêm hội?"
+    },
+    {
+      "slug": "math-ml-5-5-tich-phan",
+      "name": "5.5 Integrals as area and expectation (intuition only)",
+      "level": "INTERMEDIATE",
+      "description": "Đếm khách nhà kính bằng diện tích · Thùng hứng mưa và cảm biến lười · Người ngắm sao chổi ngủ gật lúc nào? · Hộp đen của đoàn tàu chạy thử"
     }
   ]
 }

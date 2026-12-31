@@ -1,0 +1,397 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-5-4-cuc-tri",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-5-4-cuc-tri"
+  },
+  "exercises": [
+    {
+      "title": "Flat spots on a skate track",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Where a curve is flat, its slope f'(x) is 0. That can be the bottom of a bowl, the top of a hill or just a flat step on the way down. The second derivative f''(x), \"how the slope changes\", tells the first two apart: positive means bowl, negative means hill. When it is 0 you know nothing yet.</p>\n<p>A bowl everywhere is called convex. Test it with a string between two points of the curve: the string never runs below the curve.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>look(1)</code>, <code>look(-1)</code>, <code>kind(3 * 0**2, 6 * 0)</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chỗ nào đường cong nằm phẳng thì độ dốc f'(x) bằng 0. Đó có thể là đáy lòng chảo, đỉnh đồi, hoặc chỉ là một bậc phẳng trên đường đi xuống. Đạo hàm bậc hai f''(x), tức \"độ dốc đang đổi ra sao\", phân biệt hai loại đầu: dương là lòng chảo, âm là đỉnh đồi. Nếu nó bằng 0 thì bạn chưa biết gì.</p>\n<p>Hàm mà chỗ nào cũng là lòng chảo gọi là hàm lồi. Muốn thử, bạn căng một sợi dây giữa hai điểm của đường cong: sợi dây không bao giờ chạy dưới đường cong.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>look(1)</code>, <code>look(-1)</code>, <code>kind(3 * 0**2, 6 * 0)</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Put the number into both formulas and then follow the function from top to bottom.|||Bạn thay số vào cả hai công thức rồi đi theo hàm từ trên xuống.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def kind(slope, bend):\n    if slope != 0:\n        return 'keep moving'\n    if bend > 0:\n        return 'bowl'\n    if bend < 0:\n        return 'hill'\n    return 'unsure'\n\n# f(x) = x**3 - 3*x   slope: 3*x**2 - 3   bend: 6*x\ndef look(x):\n    return kind(3*x**2 - 3, 6*x)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def kind(slope, bend):\n    if slope != 0:\n        return 'keep moving'\n    if bend > 0:\n        return 'bowl'\n    if bend < 0:\n        return 'hill'\n    return 'unsure'\n\n# f(x) = x**3 - 3*x   slope: 3*x**2 - 3   bend: 6*x\ndef look(x):\n    return kind(3*x**2 - 3, 6*x)\n\ndef predict():\n    return ('bowl', 'hill', 'unsure')\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>x³ - 3x has a bowl at 1 and a hill at -1. The plain x³ is flat at 0 but goes up on both sides of it, so \"slope is 0\" alone does not promise a minimum.</p>\n<p>Where this lives in a real model: training stops where the slope is almost 0. Linear regression has a convex loss, so that place is the best one. The loss of a network is not convex, so it may only be a flat step.</p>",
+      "solutionExplanationHtmlVi": "<p>x³ - 3x có lòng chảo tại 1 và đỉnh đồi tại -1. Riêng x³ thì phẳng tại 0 nhưng đi lên ở cả hai bên, nên chỉ biết \"độ dốc bằng 0\" thì chưa chắc đã là cực tiểu.</p>\n<p>Trong một mô hình thật: huấn luyện dừng ở nơi độ dốc gần bằng 0. Hồi quy tuyến tính có mất mát lồi nên chỗ đó là tốt nhất. Mất mát của mạng nơ-ron thì không lồi, nên có khi đó chỉ là một bậc phẳng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · look(1) · Put the number into both formulas and then follow the function from top to bottom.",
+              "vi": "predict()[0] · look(1) · Bạn thay số vào cả hai công thức rồi đi theo hàm từ trên xuống."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "'bowl'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · look(-1) · Put the number into both formulas and then follow the function from top to bottom.",
+              "vi": "predict()[1] · look(-1) · Bạn thay số vào cả hai công thức rồi đi theo hàm từ trên xuống."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "'hill'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · kind(3 * 0**2, 6 * 0) · Put the number into both formulas and then follow the function from top to bottom.",
+              "vi": "predict()[2] · kind(3 * 0**2, 6 * 0) · Bạn thay số vào cả hai công thức rồi đi theo hàm từ trên xuống."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "'unsure'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "('bowl', 'hill', 'unsure')"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The slope is 0 and the bend is 6, which is positive.|||Độ dốc bằng 0 và độ cong là 6, số dương."
+        },
+        {
+          "loi": "At -1 the bend is -6.|||Tại -1 độ cong là -6."
+        },
+        {
+          "loi": "This is x³ at 0: flat, yet neither a bowl nor a hill.|||Đây là x³ tại 0: phẳng mà không phải lòng chảo, cũng không phải đỉnh đồi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Guessing the lake level for tomorrow",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>The keeper of a mountain lake knows today's level, how fast it rises, and how this speed itself is changing. With these three numbers he can guess the level a few days ahead. This is a Taylor approximation: near a point, replace a complicated curve by a simple one.</p>\n<p>First order uses the speed only: <code>f + f'·d</code>. Second order adds the bend: <code>f + f'·d + f''·d²/2</code>. Here d is the number of days ahead.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>guess_level(level, speed, bend, d, real)</code> in <code>main.py</code>.</li>\n  <li><code>level</code>, <code>speed</code>, <code>bend</code> are the values f, f', f'' today. <code>d</code> is the number of days ahead, <code>real</code> the level that was measured that day. All are numbers.</li>\n  <li>Return <code>(first, second, closer)</code>: both guesses as floats, and which one is closer to <code>real</code>, as the int 1 or 2. On a tie return 1, the simpler one.</li>\n  <li>By hand: level 10, speed 2, bend 1, d = 2: first 14, second 10 + 4 + 2 = 16.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import guess_level; print(guess_level(10, 2, 1, 2, 16.5))\"</code>. You should see <code>(14.0, 16.0, 2)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Người trông hồ trên núi biết mực nước hôm nay, nước đang dâng nhanh cỡ nào, và chính tốc độ đó đang đổi ra sao. Có ba con số ấy, ông đoán được mực nước vài ngày tới. Đây là xấp xỉ Taylor: ở gần một điểm, thay đường cong phức tạp bằng một đường đơn giản.</p>\n<p>Bậc một chỉ dùng tốc độ: <code>f + f'·d</code>. Bậc hai thêm độ cong: <code>f + f'·d + f''·d²/2</code>. Ở đây d là số ngày tính từ hôm nay.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>guess_level(level, speed, bend, d, real)</code> trong <code>main.py</code>.</li>\n  <li><code>level</code>, <code>speed</code>, <code>bend</code> là các giá trị f, f', f'' của hôm nay. <code>d</code> là số ngày tính tới, <code>real</code> là mực nước đo được vào ngày đó. Tất cả đều là số.</li>\n  <li>Bạn trả <code>(first, second, closer)</code>: hai con số đoán kiểu số thực, và số nguyên 1 hoặc 2 cho biết bậc nào gần <code>real</code> hơn. Bằng nhau thì trả 1, tức cách đơn giản hơn.</li>\n  <li>Tính tay: mực nước 10, tốc độ 2, độ cong 1, d = 2: bậc một 14, bậc hai 10 + 4 + 2 = 16.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import guess_level; print(guess_level(10, 2, 1, 2, 16.5))\"</code>. Màn hình phải hiện <code>(14.0, 16.0, 2)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "guess_level(10, 2, 1, 2, 16.5)",
+          "output": "(14.0, 16.0, 2)",
+          "explanation": null
+        },
+        {
+          "input": "guess_level(1, 1, 1, 1, 2.718)",
+          "output": "(2.0, 2.5, 2)",
+          "explanation": null
+        },
+        {
+          "input": "guess_level(8, 0, -4, 3, 7)",
+          "output": "(8.0, -10.0, 1)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "The second guess is the first guess plus one more term.|||Con số đoán thứ hai bằng con số thứ nhất cộng thêm một phần.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def guess_level(level, speed, bend, d, real):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def guess_level(level, speed, bend, d, real):\n    first = float(level + speed * d)\n    second = float(first + bend * d**2 / 2)\n    closer = 1 if abs(first - real) <= abs(second - real) else 2\n    return first, second, closer\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>For e^x the guesses at 1 are 2 and 2.5, on the way to 2.718. The third call shows the price: with d = 3 the squared term runs away. A Taylor guess is a local tool and fails when you step too far.</p>\n<p>Where this lives in a real model: gradient descent trusts the first order and therefore takes small steps. XGBoost uses the second order as well, that is why it asks for both gradient and hessian.</p>",
+      "solutionExplanationHtmlVi": "<p>Với e^x, hai con số đoán tại 1 là 2 và 2,5, đang tiến dần tới 2,718. Lời gọi thứ ba cho thấy mặt trái: với d = 3 thì phần bình phương chạy xa mất. Xấp xỉ Taylor chỉ dùng ở gần, bước quá xa là hỏng.</p>\n<p>Trong một mô hình thật: gradient descent tin vào bậc một nên phải bước nhỏ. XGBoost dùng cả bậc hai, vì vậy nó đòi cả gradient lẫn hessian.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "guess_level(10, 2, 1, 2, 16.5) · The second guess is the first guess plus one more term.",
+              "vi": "guess_level(10, 2, 1, 2, 16.5) · Con số đoán thứ hai bằng con số thứ nhất cộng thêm một phần."
+            },
+            "goi": "guess_level(10, 2, 1, 2, 16.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(14.0, 16.0, 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "guess_level(1, 1, 1, 1, 2.718) · This is e^x around 0: all three numbers are 1 there.",
+              "vi": "guess_level(1, 1, 1, 1, 2.718) · Đây là e^x quanh số 0: ở đó cả ba con số đều bằng 1."
+            },
+            "goi": "guess_level(1, 1, 1, 1, 2.718)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 2.5, 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "guess_level(8, 0, -4, 3, 7) · Far away the second order can be worse than the first.",
+              "vi": "guess_level(8, 0, -4, 3, 7) · Đi xa quá thì bậc hai có thể tệ hơn cả bậc một."
+            },
+            "goi": "guess_level(8, 0, -4, 3, 7)",
+            "saiSo": 1e-8,
+            "mongDoi": "(8.0, -10.0, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "guess_level(5, 3, 0, 4, 20) · No bend: both guesses agree.",
+              "vi": "guess_level(5, 3, 0, 4, 20) · Không cong thì hai con số đoán như nhau."
+            },
+            "goi": "guess_level(5, 3, 0, 4, 20)",
+            "saiSo": 1e-8,
+            "mongDoi": "(17.0, 17.0, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "guess_level(10, 2, 2, -1, 9) · d = -1 looks back at yesterday.",
+              "vi": "guess_level(10, 2, 2, -1, 9) · d = -1 là nhìn lại hôm qua."
+            },
+            "goi": "guess_level(10, 2, 2, -1, 9)",
+            "saiSo": 1e-8,
+            "mongDoi": "(8.0, 9.0, 2)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The bend term is divided by 2.|||Phần độ cong phải chia cho 2."
+        },
+        {
+          "loi": "Square the days, not the bend.|||Bạn bình phương số ngày, đừng bình phương độ cong."
+        },
+        {
+          "loi": "On a tie the first order wins.|||Bằng nhau thì bậc một thắng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "How many lanterns for the night fair?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A lantern maker knows that his loss for x lanterns follows <code>a·x² + b·x + c</code> with a &gt; 0, a bowl. The slope is <code>2a·x + b</code>, so the bottom lies at <code>x = -b / (2a)</code>. Done? Not yet. He can make only whole lanterns, and his table has room for a limited number.</p>\n<p>Where the bottom lies outside the allowed range, the best place is at the edge. Where it is not a whole number, a neighbour wins.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>best_count(a, b, c, low, high)</code> in <code>main.py</code>.</li>\n  <li><code>a</code>, <code>b</code>, <code>c</code> are ints with a &gt; 0. <code>low</code> and <code>high</code> are ints with low ≤ high.</li>\n  <li>x must be an int with low ≤ x ≤ high. Find the x with the smallest loss a·x² + b·x + c. When two values of x give the same smallest loss, take the smaller x.</li>\n  <li>Return <code>(x, loss, place)</code>, x and loss as ints. <code>place</code> is <code>'inside'</code> when low &lt; -b/(2a) &lt; high, otherwise <code>'edge'</code>.</li>\n  <li>The range can hold a thousand million numbers, so do not try them all. Two or three candidates are enough.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import best_count; print(best_count(1, -8, 20, 0, 10))\"</code>. You should see <code>(4, 4, 'inside')</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Người làm đèn lồng biết khoản lỗ khi làm x chiếc đi theo <code>a·x² + b·x + c</code> với a &gt; 0, tức hình lòng chảo. Độ dốc là <code>2a·x + b</code>, nên đáy nằm ở <code>x = -b / (2a)</code>. Xong chưa? Chưa đâu. Ông chỉ làm được số đèn nguyên, và bàn chỉ bày được một số lượng nhất định.</p>\n<p>Đáy nằm ngoài khoảng cho phép thì chỗ tốt nhất là ở mép. Đáy không phải số nguyên thì một trong hai số bên cạnh thắng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>best_count(a, b, c, low, high)</code> trong <code>main.py</code>.</li>\n  <li><code>a</code>, <code>b</code>, <code>c</code> là số nguyên với a &gt; 0. <code>low</code> và <code>high</code> là số nguyên, low ≤ high.</li>\n  <li>x phải là số nguyên thoả low ≤ x ≤ high. Bạn tìm x cho khoản lỗ a·x² + b·x + c nhỏ nhất. Nếu hai giá trị x cùng cho mức nhỏ nhất thì lấy x nhỏ hơn.</li>\n  <li>Bạn trả <code>(x, loss, place)</code>, x và loss là số nguyên. <code>place</code> là <code>'inside'</code> khi low &lt; -b/(2a) &lt; high, còn lại là <code>'edge'</code>.</li>\n  <li>Khoảng này có thể chứa cả tỉ con số nên bạn đừng thử hết. Hai ba ứng viên là đủ.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import best_count; print(best_count(1, -8, 20, 0, 10))\"</code>. Màn hình phải hiện <code>(4, 4, 'inside')</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "best_count(1, -8, 20, 0, 10)",
+          "output": "(4, 4, 'inside')",
+          "explanation": null
+        },
+        {
+          "input": "best_count(1, -8, 20, 6, 10)",
+          "output": "(6, 8, 'edge')",
+          "explanation": null
+        },
+        {
+          "input": "best_count(2, -7, 0, 0, 5)",
+          "output": "(2, -6, 'inside')",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Find the bottom, take the whole numbers next to it, then push them into the range.|||Bạn tìm đáy, lấy các số nguyên sát nó, rồi ép chúng vào trong khoảng.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def best_count(a, b, c, low, high):\n    import math\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def best_count(a, b, c, low, high):\n    import math\n    bottom = -b / (2 * a)\n    def loss(x):\n        return a * x * x + b * x + c\n    candidates = []\n    for x in (math.floor(bottom), math.ceil(bottom)):\n        candidates.append(min(max(x, low), high))\n    best = min(candidates, key=lambda x: (loss(x), x))\n    return best, loss(best), 'inside' if low < bottom < high else 'edge'\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Because the curve is a single bowl, values only get worse as you walk away from the bottom. So the best allowed number is the one nearest to it. Setting the slope to 0 finds the bottom, the edges and whole numbers still need their own check.</p>\n<p>Where this lives in a real model: many choices around a model are whole numbers with limits: trees, layers, batch size. Their curve is not known, so people try values, but the best one sitting at the edge still means: widen the range.</p>",
+      "solutionExplanationHtmlVi": "<p>Vì đường cong chỉ có một lòng chảo nên càng rời xa đáy thì giá trị càng tệ. Vậy số tốt nhất trong khoảng cho phép là số gần đáy nhất. Cho độ dốc bằng 0 thì tìm ra đáy, còn mép và số nguyên vẫn phải xét riêng.</p>\n<p>Trong một mô hình thật: nhiều lựa chọn quanh mô hình là số nguyên có giới hạn: số cây, số tầng, cỡ lô. Đường cong của chúng thì không biết trước nên người ta phải thử, nhưng hễ giá trị tốt nhất nằm ở mép thì vẫn nên nới khoảng ra.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_count(1, -8, 20, 0, 10) · Find the bottom, take the whole numbers next to it, then push them into the range.",
+              "vi": "best_count(1, -8, 20, 0, 10) · Bạn tìm đáy, lấy các số nguyên sát nó, rồi ép chúng vào trong khoảng."
+            },
+            "goi": "best_count(1, -8, 20, 0, 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "(4, 4, 'inside')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_count(1, -8, 20, 6, 10) · The bottom at 4 is not allowed.",
+              "vi": "best_count(1, -8, 20, 6, 10) · Đáy ở 4 thì không được phép."
+            },
+            "goi": "best_count(1, -8, 20, 6, 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "(6, 8, 'edge')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_count(2, -7, 0, 0, 5) · The bottom is 1.75. Compare 1 and 2.",
+              "vi": "best_count(2, -7, 0, 0, 5) · Đáy ở 1,75. Bạn so 1 với 2."
+            },
+            "goi": "best_count(2, -7, 0, 0, 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, -6, 'inside')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_count(1, -5, 0, 0, 9) · 2 and 3 give the same loss.",
+              "vi": "best_count(1, -5, 0, 0, 9) · 2 và 3 cho cùng một khoản lỗ."
+            },
+            "goi": "best_count(1, -5, 0, 0, 9)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, -6, 'inside')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_count(3, 6, 1, 0, 4) · Find the bottom, take the whole numbers next to it, then push them into the range.",
+              "vi": "best_count(3, 6, 1, 0, 4) · Bạn tìm đáy, lấy các số nguyên sát nó, rồi ép chúng vào trong khoảng."
+            },
+            "goi": "best_count(3, 6, 1, 0, 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 1, 'edge')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_count(1, -1000000000, 0, 0, 1000000000) · Do not walk through the whole range.",
+              "vi": "best_count(1, -1000000000, 0, 0, 1000000000) · Bạn đừng đi hết cả khoảng."
+            },
+            "goi": "best_count(1, -1000000000, 0, 0, 1000000000)",
+            "saiSo": 1e-8,
+            "mongDoi": "(500000000, -250000000000000000, 'inside')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "best_count(4, -11, 0, 0, 3) · The bottom is 1.375, so 1 is better than 2.",
+              "vi": "best_count(4, -11, 0, 0, 3) · Đáy ở 1,375 nên 1 tốt hơn 2."
+            },
+            "goi": "best_count(4, -11, 0, 0, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, -7, 'inside')"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Respect the allowed range.|||Bạn phải ở trong khoảng cho phép."
+        },
+        {
+          "loi": "Check both neighbours of the bottom, not only the lower one.|||Bạn xét cả hai số bên cạnh đáy, đừng chỉ xét số dưới."
+        },
+        {
+          "loi": "The bottom is at -b / (2a).|||Đáy nằm ở -b / (2a)."
+        },
+        {
+          "loi": "On a tie take the smaller x.|||Bằng nhau thì lấy x nhỏ hơn."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

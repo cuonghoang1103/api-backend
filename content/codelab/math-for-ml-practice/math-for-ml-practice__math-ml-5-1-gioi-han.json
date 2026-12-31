@@ -1,0 +1,354 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-5-1-gioi-han",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-5-1-gioi-han"
+  },
+  "exercises": [
+    {
+      "title": "The parking fee jumps at noon",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A luggage room charges 2 per hour, and from hour 3 on it adds a fixed fee of 4. What happens right at hour 3? The limit from the left asks: which value do you get closer and closer to when you come from below 3? The limit from the right asks the same from above.</p>\n<p>If both agree with the value at the point, the function is continuous there: no jump. ReLU, the function <code>max(0, x)</code>, has a corner at 0, but no jump.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>round(fee(3 - h), 3)</code>, <code>round(fee(3 + h), 3)</code>, <code>round(relu(0 - h) - relu(0 + h), 3) == 0</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phòng giữ hành lý tính 2 đồng một giờ, và từ giờ thứ 3 trở đi thì cộng thêm khoản cố định 4 đồng. Ngay tại giờ thứ 3 chuyện gì xảy ra? Giới hạn trái hỏi: đi từ phía dưới 3 lên thì giá trị tiến sát về đâu? Giới hạn phải hỏi y như vậy khi đi từ phía trên xuống.</p>\n<p>Nếu cả hai trùng với giá trị tại điểm đó thì hàm liên tục ở đấy, tức không có bước nhảy. ReLU, hàm <code>max(0, x)</code>, có một góc gãy ở 0 nhưng không có bước nhảy.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>round(fee(3 - h), 3)</code>, <code>round(fee(3 + h), 3)</code>, <code>round(relu(0 - h) - relu(0 + h), 3) == 0</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "h is one millionth. Put 3 - h and 3 + h into the right branch.|||h là một phần triệu. Bạn đưa 3 - h và 3 + h vào đúng nhánh.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fee(hours):\n    if hours < 3:\n        return 2 * hours\n    return 2 * hours + 4\n\ndef relu(x):\n    return max(0.0, x)\n\nh = 0.000001\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fee(hours):\n    if hours < 3:\n        return 2 * hours\n    return 2 * hours + 4\n\ndef relu(x):\n    return max(0.0, x)\n\nh = 0.000001\n\ndef predict():\n    return (6.0, 10.0, True)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The left limit is 6, the right limit is 10, so the fee jumps by 4 at hour 3. ReLU arrives at 0 from both sides. It is continuous, only its slope changes suddenly.</p>\n<p>Where this lives in a real model: training needs functions without jumps, since a jump gives no hint about which way to move. ReLU works well because it has only a corner.</p>",
+      "solutionExplanationHtmlVi": "<p>Giới hạn trái là 6, giới hạn phải là 10, nên giá nhảy lên 4 đồng ở giờ thứ 3. ReLU thì đi về 0 từ cả hai phía. Nó liên tục, chỉ có độ dốc là đổi đột ngột.</p>\n<p>Trong một mô hình thật: huấn luyện cần những hàm không có bước nhảy, vì bước nhảy không mách được nên đi hướng nào. ReLU dùng tốt vì nó chỉ có một góc gãy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · round(fee(3 - h), 3) · h is one millionth. Put 3 - h and 3 + h into the right branch.",
+              "vi": "predict()[0] · round(fee(3 - h), 3) · h là một phần triệu. Bạn đưa 3 - h và 3 + h vào đúng nhánh."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "6.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · round(fee(3 + h), 3) · h is one millionth. Put 3 - h and 3 + h into the right branch.",
+              "vi": "predict()[1] · round(fee(3 + h), 3) · h là một phần triệu. Bạn đưa 3 - h và 3 + h vào đúng nhánh."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "10.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · round(relu(0 - h) - relu(0 + h), 3) == 0 · h is one millionth. Put 3 - h and 3 + h into the right branch.",
+              "vi": "predict()[2] · round(relu(0 - h) - relu(0 + h), 3) == 0 · h là một phần triệu. Bạn đưa 3 - h và 3 + h vào đúng nhánh."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(6.0, 10.0, True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Just below 3 the extra fee is not added yet.|||Ngay dưới 3 thì khoản cố định chưa được cộng."
+        },
+        {
+          "loi": "From 3 on you pay 2 × 3 + 4.|||Từ 3 trở đi bạn trả 2 × 3 + 4."
+        },
+        {
+          "loi": "On both sides of 0, ReLU is almost 0.|||Ở cả hai phía của số 0, ReLU đều gần bằng 0."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Watching the lock gate from both sides",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A canal lock lets boats move between two water levels. The control program has a formula for the water level at each position, and at the gate the formula may jump or may even fail with a division by zero. You want to know what the level tends to on each side.</p>\n<p>Walk towards the gate in smaller and smaller steps: 0.1, 0.01, 0.001 and so on. When the values settle, that is the limit. Here the last step <code>h = 0.000001</code> is close enough.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>gate_limit(f, a)</code> in <code>main.py</code>.</li>\n  <li><code>f</code> is a function of one number. It works everywhere near <code>a</code>, but calling f(a) itself may raise an error, so never call it.</li>\n  <li>left is f(a - h) and right is f(a + h) with h = 0.000001, both rounded to 3 decimals with <code>round(value, 3)</code>.</li>\n  <li>Return <code>(left, right, limit)</code>. <code>limit</code> is left when the two rounded numbers are equal, otherwise <code>None</code>: the function has no limit at a.</li>\n  <li>By hand: f(x) = (x² - 4) / (x - 2) breaks at 2, but near 2 it behaves like x + 2, so the limit is 4.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import gate_limit; print(gate_limit(lambda x: (x*x - 4) / (x - 2), 2))\"</code>. You should see <code>(4.0, 4.0, 4.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Âu thuyền giúp tàu đi giữa hai mực nước. Chương trình điều khiển có công thức tính mực nước tại từng vị trí, và ngay ở cửa âu thì công thức có thể nhảy bậc, thậm chí hỏng vì chia cho 0. Bạn muốn biết mỗi bên mực nước tiến về đâu.</p>\n<p>Bạn đi về phía cửa bằng những bước nhỏ dần: 0,1, rồi 0,01, rồi 0,001 và cứ thế. Khi các giá trị đứng lại thì đó là giới hạn. Ở đây bước cuối <code>h = 0.000001</code> là đủ gần.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>gate_limit(f, a)</code> trong <code>main.py</code>.</li>\n  <li><code>f</code> là hàm của một con số. Ở quanh <code>a</code> nó đều chạy được, nhưng gọi đúng f(a) thì có thể báo lỗi, nên bạn đừng gọi.</li>\n  <li>left là f(a - h), right là f(a + h) với h = 0.000001, cả hai làm tròn 3 chữ số bằng <code>round(value, 3)</code>.</li>\n  <li>Bạn trả <code>(left, right, limit)</code>. <code>limit</code> bằng left khi hai số đã làm tròn bằng nhau, còn khác nhau thì là <code>None</code>: tại a hàm không có giới hạn.</li>\n  <li>Tính tay: f(x) = (x² - 4) / (x - 2) hỏng tại 2, nhưng ở gần 2 nó cư xử như x + 2, nên giới hạn là 4.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import gate_limit; print(gate_limit(lambda x: (x*x - 4) / (x - 2), 2))\"</code>. Màn hình phải hiện <code>(4.0, 4.0, 4.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "gate_limit(lambda x: (x*x - 4) / (x - 2), 2)",
+          "output": "(4.0, 4.0, 4.0)",
+          "explanation": null
+        },
+        {
+          "input": "gate_limit(lambda x: 1.5 if x < 7 else 4.0, 7)",
+          "output": "(1.5, 4.0, None)",
+          "explanation": null
+        },
+        {
+          "input": "gate_limit(lambda x: abs(x - 3) + 2.0, 3)",
+          "output": "(2.0, 2.0, 2.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Print f(a - h) for h = 0.1, 0.01 and 0.001 and watch the numbers settle.|||Bạn in f(a - h) với h = 0,1, 0,01 và 0,001 rồi xem các con số đứng lại ở đâu.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def gate_limit(f, a):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def gate_limit(f, a):\n    h = 0.000001\n    left = round(f(a - h), 3)\n    right = round(f(a + h), 3)\n    limit = left if left == right else None\n    return left, right, limit\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A limit does not ask what happens at the point, only what happens on the way to it. That is why (x² - 4) / (x - 2) can have the limit 4 at 2 although it has no value there. Rounding to 3 decimals hides the tiny rest of the last step.</p>\n<p>Where this lives in a real model: a slope is defined as such a limit: a small change divided by a small step, which would be 0 / 0 at the point itself. You need this in the very next exercise.</p>",
+      "solutionExplanationHtmlVi": "<p>Giới hạn không hỏi chuyện gì xảy ra ở đúng điểm đó, chỉ hỏi chuyện gì xảy ra trên đường đi tới. Vì vậy (x² - 4) / (x - 2) có giới hạn 4 tại 2 dù ở đó nó không có giá trị. Làm tròn 3 chữ số che đi phần lẻ rất nhỏ của bước cuối.</p>\n<p>Trong một mô hình thật: độ dốc được định nghĩa bằng chính một giới hạn như vậy: thay đổi nhỏ chia cho bước nhỏ, mà ngay tại điểm thì sẽ là 0 / 0. Ở đề kế tiếp bạn cần tới nó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gate_limit(lambda x: (x*x - 4) / (x - 2), 2) · f(2) itself would divide by 0.",
+              "vi": "gate_limit(lambda x: (x*x - 4) / (x - 2), 2) · Gọi thẳng f(2) là chia cho 0."
+            },
+            "goi": "gate_limit(lambda x: (x*x - 4) / (x - 2), 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(4.0, 4.0, 4.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gate_limit(lambda x: 1.5 if x < 7 else 4.0, 7) · Print f(a - h) for h = 0.1, 0.01 and 0.001 and watch the numbers settle.",
+              "vi": "gate_limit(lambda x: 1.5 if x < 7 else 4.0, 7) · Bạn in f(a - h) với h = 0,1, 0,01 và 0,001 rồi xem các con số đứng lại ở đâu."
+            },
+            "goi": "gate_limit(lambda x: 1.5 if x < 7 else 4.0, 7)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.5, 4.0, None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gate_limit(lambda x: abs(x - 3) + 2.0, 3) · A corner is not a jump.",
+              "vi": "gate_limit(lambda x: abs(x - 3) + 2.0, 3) · Góc gãy khác với bước nhảy."
+            },
+            "goi": "gate_limit(lambda x: abs(x - 3) + 2.0, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 2.0, 2.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gate_limit(lambda x: x / abs(x) + 5, 0) · Print f(a - h) for h = 0.1, 0.01 and 0.001 and watch the numbers settle.",
+              "vi": "gate_limit(lambda x: x / abs(x) + 5, 0) · Bạn in f(a - h) với h = 0,1, 0,01 và 0,001 rồi xem các con số đứng lại ở đâu."
+            },
+            "goi": "gate_limit(lambda x: x / abs(x) + 5, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "(4.0, 6.0, None)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Do not call f at the point itself.|||Bạn đừng gọi f ở đúng điểm đó."
+        },
+        {
+          "loi": "Different sides mean that there is no limit, not the average.|||Hai bên khác nhau nghĩa là không có giới hạn, đừng lấy trung bình."
+        },
+        {
+          "loi": "Go close to a. A step of 0.1 is too far.|||Bạn phải đi sát vào a. Bước 0,1 còn quá xa."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Fragile yes or no at the clinic",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>An eye clinic uses a model that gives each photo a probability. From the threshold on, the letter says \"please come in\"; below it, the letter says \"all fine\". The probability moves smoothly, the letter jumps. A photo at 0.4999 and one at 0.5001 are almost the same, yet the two people read opposite letters.</p>\n<p>The doctor wants a list of the fragile cases: those where a tiny wobble of the probability could flip the letter.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>fragile_letters(probs, limit, wobble)</code> in <code>main.py</code>.</li>\n  <li><code>probs</code> is a list of numbers from 0 to 1, <code>limit</code> is the threshold, <code>wobble</code> is a positive number.</li>\n  <li>The letter for p is <code>'come'</code> when p ≥ limit, otherwise <code>'fine'</code>.</li>\n  <li>A case is fragile when the letters for p - wobble and for p + wobble are different. The tests keep p - wobble and p + wobble away from the threshold itself.</li>\n  <li>Return <code>(letters, fragile)</code>: the letters for all p in order, and the positions of the fragile cases, counted from 0.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import fragile_letters; print(fragile_letters([0.1, 0.49, 0.5, 0.52, 0.9], 0.5, 0.015))\"</code>. You should see <code>(['fine', 'fine', 'come', 'come', 'come'], [1, 2])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một phòng khám mắt dùng mô hình cho mỗi tấm ảnh một xác suất. Từ ngưỡng trở lên thì thư ghi \"mời đến khám\", dưới ngưỡng thì thư ghi \"bình thường\". Xác suất thay đổi êm, còn lá thư thì nhảy bậc. Ảnh 0,4999 và ảnh 0,5001 gần như giống nhau, vậy mà hai người nhận hai lá thư trái ngược.</p>\n<p>Bác sĩ cần danh sách những ca mong manh: chỉ cần xác suất rung nhẹ là lá thư đổi nội dung.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>fragile_letters(probs, limit, wobble)</code> trong <code>main.py</code>.</li>\n  <li><code>probs</code> là danh sách số từ 0 tới 1, <code>limit</code> là ngưỡng, <code>wobble</code> là một số dương.</li>\n  <li>Lá thư ứng với p là <code>'come'</code> khi p ≥ limit, còn lại là <code>'fine'</code>.</li>\n  <li>Một ca là mong manh khi lá thư ứng với p - wobble và lá thư ứng với p + wobble khác nhau. Trong bộ chấm, p - wobble và p + wobble không bao giờ nằm đúng ngay ngưỡng.</li>\n  <li>Bạn trả <code>(letters, fragile)</code>: các lá thư cho mọi p theo thứ tự, và vị trí của những ca mong manh, đếm từ 0.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import fragile_letters; print(fragile_letters([0.1, 0.49, 0.5, 0.52, 0.9], 0.5, 0.015))\"</code>. Màn hình phải hiện <code>(['fine', 'fine', 'come', 'come', 'come'], [1, 2])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "fragile_letters([0.1, 0.49, 0.5, 0.52, 0.9], 0.5, 0.015)",
+          "output": "(['fine', 'fine', 'come', 'come', 'come'], [1, 2])",
+          "explanation": null
+        },
+        {
+          "input": "fragile_letters([0.28, 0.31, 0.36], 0.3, 0.05)",
+          "output": "(['fine', 'come', 'come'], [0, 1])",
+          "explanation": null
+        },
+        {
+          "input": "fragile_letters([0.2, 0.8], 0.5, 0.1)",
+          "output": "(['fine', 'come'], [])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write a small helper that turns one probability into a letter, then call it three times.|||Bạn viết một hàm nhỏ đổi một xác suất thành lá thư rồi gọi nó ba lần.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fragile_letters(probs, limit, wobble):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fragile_letters(probs, limit, wobble):\n    def letter(p):\n        return 'come' if p >= limit else 'fine'\n    letters = [letter(p) for p in probs]\n    fragile = [i for i, p in enumerate(probs) if letter(p - wobble) != letter(p + wobble)]\n    return letters, fragile\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The probability is continuous, the decision is a step. All fragile cases sit within one wobble of the step. Nothing is wrong with the model there; the jump comes from our rule.</p>\n<p>Where this lives in a real model: people send such cases to a human instead of trusting the letter. For the same reason models are trained on the smooth probability and never on the final yes or no.</p>",
+      "solutionExplanationHtmlVi": "<p>Xác suất thì liên tục, còn quyết định là một bậc thang. Mọi ca mong manh đều nằm cách bậc thang chưa tới một wobble. Ở đó mô hình không sai gì; bước nhảy là do luật của chúng ta.</p>\n<p>Trong một mô hình thật: người ta chuyển những ca này cho con người xem thay vì tin lá thư. Cũng vì lý do đó, mô hình được huấn luyện trên xác suất vốn thay đổi êm, còn chữ có hay không thì để dành cho bước cuối.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fragile_letters([0.1, 0.49, 0.5, 0.52, 0.9], 0.5, 0.015) · 0.5 itself already gets the letter \"come\".",
+              "vi": "fragile_letters([0.1, 0.49, 0.5, 0.52, 0.9], 0.5, 0.015) · Đúng 0,5 thì đã nhận thư \"come\"."
+            },
+            "goi": "fragile_letters([0.1, 0.49, 0.5, 0.52, 0.9], 0.5, 0.015)",
+            "saiSo": 1e-8,
+            "mongDoi": "(['fine', 'fine', 'come', 'come', 'come'], [1, 2])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fragile_letters([0.28, 0.31, 0.36], 0.3, 0.05) · The threshold is 0.3 here, not 0.5.",
+              "vi": "fragile_letters([0.28, 0.31, 0.36], 0.3, 0.05) · Ở đây ngưỡng là 0,3 chứ không phải 0,5."
+            },
+            "goi": "fragile_letters([0.28, 0.31, 0.36], 0.3, 0.05)",
+            "saiSo": 1e-8,
+            "mongDoi": "(['fine', 'come', 'come'], [0, 1])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fragile_letters([0.2, 0.8], 0.5, 0.1) · Write a small helper that turns one probability into a letter, then call it three times.",
+              "vi": "fragile_letters([0.2, 0.8], 0.5, 0.1) · Bạn viết một hàm nhỏ đổi một xác suất thành lá thư rồi gọi nó ba lần."
+            },
+            "goi": "fragile_letters([0.2, 0.8], 0.5, 0.1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(['fine', 'come'], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fragile_letters([], 0.5, 0.1) · Write a small helper that turns one probability into a letter, then call it three times.",
+              "vi": "fragile_letters([], 0.5, 0.1) · Bạn viết một hàm nhỏ đổi một xác suất thành lá thư rồi gọi nó ba lần."
+            },
+            "goi": "fragile_letters([], 0.5, 0.1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([], [])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "At the threshold itself the letter is \"come\".|||Đúng ngay ngưỡng thì thư là \"come\"."
+        },
+        {
+          "loi": "The threshold is given. It is not always 0.5.|||Ngưỡng được cho sẵn, không phải lúc nào cũng là 0,5."
+        },
+        {
+          "loi": "Look to both sides, not only upwards.|||Bạn nhìn cả hai phía, đừng chỉ nhìn lên."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

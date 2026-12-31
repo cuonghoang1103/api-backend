@@ -114,7 +114,7 @@ after 20 10 revision 2
 <p><strong>Basic.</strong> Shorten the lease to two seconds. Does the final machine stop sooner?</p>
 <details><summary>See the result</summary><p>Change <code>lease=4</code> to <code>lease=2</code>. The disconnected machine stops at second 2. My guarded run makes 400 calls after the command, down from 500. The last connected machine still needs until second 7.</p></details>
 <p><strong>Advanced.</strong> Give the disconnected machine a six-second delivery delay instead. Explain why the number of calls goes up even though all four machines now receive the update.</p>
-<details><summary>Show one solution</summary><p>Replace <code>delays[-1] = None</code> with <code>delays[-1] = 6</code>. It keeps renewing permission while waiting for revision 2. My guarded run made 700 calls after the command and first went quiet at second 8. The machine remained enabled for four more seconds than in the original run, adding 4 × 50 calls.</p></details>
+<details><summary>Show one solution</summary><p>Replace <code>delays[-1] = None</code> with <code>delays[-1] = 6</code>. The last machine keeps renewing permission while it waits. At second 8 the code forces incoming = 1, so this machine makes another 50 calls. It receives revision 2 at second 9. The guarded run goes quiet at second 9 with 500 + 5 × 50 = 750 calls after the command.</p></details>
 <p><strong>LabFlow.</strong> Choose one optional feature and write a short operating card for its switch. Include the owner, safe default, evidence that the work has stopped and conditions for restoring it. Try the card with a second person who has only read access.</p>
 
 <h3>Check your judgement</h3>
@@ -193,8 +193,8 @@ after 20 10 revision 2
 <h3>Bài tự làm</h3>
 <p><strong>Cơ bản.</strong> Rút hạn xuống hai giây. Máy cuối cùng có dừng sớm hơn không?</p>
 <details><summary>Xem kết quả</summary><p>Đổi <code>lease=4</code> thành <code>lease=2</code>. Máy mất liên lạc dừng ở giây 2. Lần có bảo vệ còn 400 lượt sau lệnh, giảm từ 500. Máy cuối còn kết nối vẫn cần tới giây 7.</p></details>
-<p><strong>Nâng cao.</strong> Cho máy mất liên lạc nhận được lệnh sau sáu giây. Vì sao số lượt tăng dù giờ cả bốn máy đều nhận được bản mới?</p>
-<details><summary>Xem cách làm</summary><p>Đổi <code>delays[-1] = None</code> thành <code>delays[-1] = 6</code>. Máy vẫn gia hạn trong lúc chờ bản 2. Mình chạy lần có bảo vệ thấy 700 lượt sau lệnh, đến giây 8 mới im hẳn. Máy này chạy thêm bốn giây so với lần chưa sửa, tức thêm 4 × 50 lượt.</p></details>
+<p><strong>Nâng cao.</strong> Thay máy mất liên lạc bằng một máy có độ trễ chuyển lệnh sáu giây. Giữ nguyên bước gửi bản cũ ở giây 8. Vì sao số lượt tăng dù giờ cả bốn máy đều nhận được bản mới?</p>
+<details><summary>Xem cách làm</summary><p>Đổi <code>delays[-1] = None</code> thành <code>delays[-1] = 6</code>. Máy cuối vẫn gia hạn trong lúc chờ. Đúng giây 8, mã ép incoming = 1 nên máy này gọi thêm 50 lượt. Sang giây 9 nó mới nhận bản 2. Lần có bảo vệ im từ giây 9, tổng cộng 500 + 5 × 50 = 750 lượt sau lệnh.</p></details>
 <p><strong>Áp vào LabFlow.</strong> Chọn một tính năng phụ, viết tờ hướng dẫn vận hành công tắc. Ghi người phụ trách, mặc định an toàn, bằng chứng đã dừng và điều kiện bật lại. Gợi ý là nhờ người thứ hai chỉ có quyền xem thử làm theo.</p>
 
 <h3>Tự kiểm tra</h3>

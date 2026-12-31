@@ -29,13 +29,13 @@ pending 1
        preserve evidence → scope people and fields
                                   ↓
                       notification and recovery checks</code></pre>
-<p>A delayed queue may still contain work created earlier. Stopping the scheduler prevents new work but does not necessarily stop existing workers. Check the queue, the sender and the receiving service. A quiet scheduler is only one observation.</p>
+<p>A delayed queue may still contain work created earlier. Disabling a schedule stops it from creating more jobs. Other sources can still add jobs and existing workers may keep running. Check the queue, the sender and the receiving service. A quiet scheduler is only one observation.</p>
 <h3>Which credentials need attention?</h3>
 <p>If the affected integration used an exposed credential, revoke it and issue a replacement through the approved path. Review active sessions and any other credentials that grant equivalent access. A password change can leave an existing session available.</p>
 <p>Do not rotate unrelated keys simply because an incident is underway. Start with the identities that could read or transmit the affected data. Check whether the service accepts the old version and whether a deliberately revoked test session is refused. Keep a working route for the authorised response team.</p>
 <p>The human response process belongs in <a href="/courses/incident-response/learn?lessonSlug=ir-6-3-khoanh-vung-bao-mat">Incident Response 6.3</a>. Your job here is to provide a clear technical picture and make the containment decision verifiable.</p>
 <h3>Count what you can establish</h3>
-<p>Suppose the export log contains 540 successful deliveries and 420 distinct student references. The difference is 120 extra delivery events beyond one per person. It does not tell you how many people received more than one message. One person could account for several repeats.</p>
+<p>Suppose each delivery logs one ID for the student whose data was sent. Across 540 successful deliveries there are 420 distinct student IDs. That leaves 120 repeat appearances. One ID can appear many times. These counts do not tell you how many people received the data.</p>
 <p>Separate the number of records involved from the people described by those records. A successful send is evidence of delivery to a destination. It does not establish who opened the file. If you have no reliable recipient-side evidence, record that uncertainty and avoid claiming a precise readership.</p>
 <h3>A small containment exercise</h3>
 <p>The SQLite database contains four invented delivery events, two sessions and an export control. Three deliveries completed and one remains pending. The script switches off the sender, invalidates the sessions and increments the credential generation inside one transaction. It leaves the evidence table intact.</p>
@@ -96,13 +96,13 @@ pending 1
        giữ bằng chứng → xác định người và trường dữ liệu
                                  ↓
                        thông báo và kiểm phục hồi</code></pre>
-<p>Hàng đợi có thể còn việc tạo trước đó. Tắt lịch ngăn việc mới nhưng worker cũ có thể vẫn chạy. Kiểm hàng đợi, bên gửi và dịch vụ nhận. Lịch im ắng mới là một dấu hiệu.</p>
+<p>Hàng đợi có thể còn việc tạo trước đó. Tắt lịch chỉ ngăn lịch ấy tạo thêm việc. Nguồn khác vẫn có thể thêm việc và worker cũ vẫn có thể chạy. Kiểm hàng đợi, bên gửi và dịch vụ nhận. Lịch im ắng mới là một dấu hiệu.</p>
 <h3>Thông tin đăng nhập nào cần xử lý?</h3>
 <p>Nếu kết nối bị ảnh hưởng dùng thông tin đăng nhập đã lộ, thu hồi rồi cấp bản thay thế qua đường đã duyệt. Rà phiên đang mở và thông tin khác có quyền tương đương. Đổi mật khẩu có thể vẫn để phiên cũ hoạt động.</p>
 <p>Đừng xoay cả những khoá không liên quan chỉ vì đang có sự cố. Bắt đầu từ danh tính có thể đọc hoặc gửi dữ liệu bị ảnh hưởng. Kiểm dịch vụ còn nhận bản cũ không và phiên thử đã thu hồi có bị từ chối không. Giữ đường làm việc cho đội ứng cứu được phép.</p>
 <p>Quy trình phối hợp đã có ở <a href="/courses/incident-response/learn?lessonSlug=ir-6-3-khoanh-vung-bao-mat">Incident Response 6.3</a>. Việc của bạn ở đây là cung cấp tình hình kỹ thuật rõ ràng và để người khác kiểm được quyết định khoanh vùng.</p>
 <h3>Đếm điều xác định được</h3>
-<p>Giả sử nhật ký có 540 lần gửi thành công và 420 mã sinh viên riêng biệt. Chênh 120 lần gửi ngoài lượt đầu của mỗi người. Bạn vẫn chưa biết có bao nhiêu người nhận hơn một thư. Một người có thể nhận nhiều lần.</p>
+<p>Giả sử mỗi lần gửi gắn với một mã sinh viên có dữ liệu được gửi đi. Trong 540 lần gửi thành công có 420 mã riêng biệt. Vậy có 120 lần lặp mã sau lần đầu. Một mã có thể lặp nhiều lần. Các số này chưa cho biết có bao nhiêu người nhận.</p>
 <p>Tách số bản ghi liên quan khỏi số người được mô tả. Gửi thành công là bằng chứng đã chuyển tới một đích. Nó chưa cho biết ai mở tệp. Nếu thiếu bằng chứng đáng tin từ bên nhận, ghi rõ điều chưa biết, tránh khẳng định chính xác số người đã đọc.</p>
 <h3>Một buổi thử khoanh vùng</h3>
 <p>Cơ sở dữ liệu SQLite có bốn sự kiện gửi giả, hai phiên và công tắc xuất. Ba lượt đã gửi, một lượt còn chờ. Mã tắt bên gửi, vô hiệu phiên và tăng phiên bản thông tin đăng nhập trong một giao dịch. Bảng bằng chứng được giữ nguyên.</p>

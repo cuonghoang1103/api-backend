@@ -41,7 +41,7 @@ ingest_30d 225.0
 <p>For logs, a similar decision arises when a service emits a line for every successful request. A team might retain aggregate counts for all requests and a sample of detailed records for investigation. Keep security and audit records under their own policy. A diagnostic sampling rule should not quietly remove evidence needed for accountability.</p>
 <p>The <a href="/courses/observability-monitoring/learn?lessonSlug=obs-6-3-lay-mau">Observability lesson on sampling</a> covers the basic probability calculation. Here you will compare the effect on one particular investigation.</p>
 <h3>Run the comparison</h3>
-<p>The script builds the actual sets of label combinations and counts them. It then creates a fixed sequence of a thousand traces. Two traces end in error. The head policy keeps every tenth trace. The tail policy keeps both errors and fills the remaining allowance with ordinary traces.</p>
+<p>The script builds the actual sets of label combinations and counts them. It then creates a fixed sequence of a thousand traces. Two traces end in error. The head policy starts at index 0 and keeps every tenth trace from there, at indices 0, 10, 20 and so on. The tail policy keeps both errors and fills the remaining allowance with ordinary traces.</p>
 <p>Save the code as <code>chi-phi-quan-sat.py</code> and run the command below.</p>
 <!-- lab -->
 <p>Both policies save a hundred traces. The head sample contains no errors, while the tail sample contains both. The fixture deliberately places errors outside the head sample. It demonstrates a possible loss. It does not establish that one in ten sampling always loses every rare error.</p>
@@ -64,7 +64,7 @@ ingest_30d 225.0
 <h3>Practice</h3>
 <p><strong>Basic.</strong> How many samples does one continuously active series produce per day at a thirty-second interval?</p>
 <details><summary>Show the calculation</summary><p>Divide 86,400 by thirty. The result is 2,880 samples. Sixty series produce 172,800 samples per day.</p></details>
-<p><strong>Advanced.</strong> Place the two errors at trace numbers 310 and 740. What changes?</p>
+<p><strong>Advanced.</strong> Number the traces from 0. Move the two errors to indices 310 and 740. What changes?</p>
 <details><summary>One solution</summary><p>Replace 317 and 742 in the fixture. Both numbers are divisible by ten. The head sample now keeps both errors, as does the tail sample. The result depends on which traces were selected.</p></details>
 <p><strong>LabFlow.</strong> Estimate the volume of booking logs for a busy day. Choose a retention tier for diagnostics and a separate policy for audit evidence. Show which fields you would remove before exporting them.</p>
 <h3>Check your understanding</h3>
@@ -103,7 +103,7 @@ ingest_30d 225.0
 <p>Với nhật ký, bạn gặp quyết định tương tự khi dịch vụ ghi một dòng mỗi lượt thành công. Đội có thể giữ số đếm chung của mọi lượt và chọn một phần bản ghi chi tiết để điều tra. Nhật ký bảo mật và kiểm toán cần chính sách riêng. Đừng để luật lấy mẫu chẩn đoán âm thầm bỏ bằng chứng trách nhiệm.</p>
 <p>Phép tính xác suất cơ bản đã có ở <a href="/courses/observability-monitoring/learn?lessonSlug=obs-6-3-lay-mau">Observability 6.3</a>. Ở đây bạn sẽ so tác động lên một cuộc điều tra cụ thể.</p>
 <h3>Chạy phép so</h3>
-<p>Mã dựng tập tổ hợp nhãn thật rồi đếm. Sau đó tạo dãy cố định một nghìn dấu vết. Hai dấu vết kết thúc bằng lỗi. Cách lấy mẫu đầu giữ mỗi lượt thứ mười. Cách lấy mẫu cuối giữ cả hai lỗi rồi lấp phần còn lại bằng lượt thường.</p>
+<p>Mã dựng tập tổ hợp nhãn thật rồi đếm. Sau đó tạo dãy cố định một nghìn dấu vết. Hai dấu vết kết thúc bằng lỗi. Cách lấy mẫu đầu giữ các dấu vết có chỉ số chia hết cho mười, bắt đầu từ 0, 10, 20 và cứ thế tiếp tục. Cách lấy mẫu cuối giữ cả hai lỗi rồi lấp phần còn lại bằng lượt thường.</p>
 <p>Lưu mã thành <code>chi-phi-quan-sat.py</code> rồi chạy lệnh dưới đây.</p>
 <!-- lab -->
 <p>Cả hai giữ một trăm dấu vết. Mẫu đầu không có lỗi, mẫu cuối giữ đủ hai. Dữ liệu giả cố ý đặt lỗi ngoài mẫu đầu. Kết quả cho thấy một khả năng mất dấu, chưa chứng minh cứ lấy một trên mười là mất hết lỗi hiếm.</p>
@@ -126,7 +126,7 @@ ingest_30d 225.0
 <h3>Bài tự làm</h3>
 <p><strong>Cơ bản.</strong> Một chuỗi chạy liên tục, mỗi ba mươi giây lấy mẫu, một ngày có bao nhiêu mẫu?</p>
 <details><summary>Xem cách tính</summary><p>Lấy 86.400 chia ba mươi, được 2.880 mẫu. Sáu mươi chuỗi cho 172.800 mẫu mỗi ngày.</p></details>
-<p><strong>Nâng cao.</strong> Chuyển hai lỗi sang dấu vết số 310 và 740. Điều gì đổi?</p>
+<p><strong>Nâng cao.</strong> Đánh số dấu vết từ 0. Chuyển hai lỗi sang chỉ số 310 và 740. Điều gì đổi?</p>
 <details><summary>Xem cách làm</summary><p>Thay 317 và 742 trong dữ liệu mẫu. Cả hai số mới đều chia hết cho mười. Mẫu đầu giờ giữ cả hai lỗi, mẫu cuối cũng vậy. Kết quả phụ thuộc những lượt được chọn.</p></details>
 <p><strong>Áp vào LabFlow.</strong> Ước tính lượng nhật ký đặt phòng trong ngày đông. Chọn tầng giữ dữ liệu chẩn đoán và chính sách riêng cho kiểm toán. Ghi trường nào cần bỏ trước khi xuất.</p>
 <h3>Tự kiểm tra</h3>

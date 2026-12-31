@@ -66,7 +66,7 @@ adapted passed 2 of 2
 <p><strong>Basic.</strong> Why does the next version fail even though the seat count is correct?</p>
 <details><summary>See the result</summary><p>The caller expects seats. The new object contains available. The contract compares the full shape, so both test cases fail.</p></details>
 <p><strong>Advanced.</strong> Replace the adapter's seat expression with a default of one whenever available is falsy. Which test fails?</p>
-<details><summary>One solution</summary><p>Use result.available </p></details>
+<details><summary>One solution</summary><p>Try <code>result.available || 1</code>. Room A fails because 0 gets replaced with 1. Room B keeps its 7 seats and passes. Use <code>result.available</code> as in the original adapter to preserve zero.</p></details>
 <p><strong>LabFlow.</strong> Choose a runtime upgrade and a feature that uses a native dependency. Record the baseline, intermediate builds and one operation that must succeed in the final image. Include a rollback condition.</p>
 <h3>Check your understanding</h3>
 <p>1. Which test detects the renamed field? A. A process check. B. A caller contract. C. A disk check.</p>
@@ -129,7 +129,7 @@ adapted passed 2 of 2
 <p><strong>Cơ bản.</strong> Vì sao bản sau trượt dù số ghế đúng?</p>
 <details><summary>Xem kết quả</summary><p>Bên gọi cần seats, đối tượng mới có available. Hợp đồng so cả cấu trúc nên hai trường hợp đều trượt.</p></details>
 <p><strong>Nâng cao.</strong> Đổi đoạn chuyển đổi để khi available được coi là sai thì lấy mặc định một. Trường hợp nào lỗi?</p>
-<details><summary>Xem cách làm</summary><p>Dùng result.available </p></details>
+<details><summary>Xem cách làm</summary><p>Thử dùng <code>result.available || 1</code>. Phòng A trượt vì số 0 bị thay bằng 1. Phòng B vẫn giữ 7 chỗ và qua phép kiểm. Muốn giữ cả số 0, dùng <code>result.available</code> như mã ban đầu.</p></details>
 <p><strong>Áp vào LabFlow.</strong> Chọn đợt nâng môi trường và tính năng dùng phụ thuộc native. Ghi bản gốc, các lần dựng trung gian và thao tác phải qua trên ảnh cuối. Thêm điều kiện lùi.</p>
 <h3>Tự kiểm tra</h3>
 <p>1. Phép nào bắt được trường đổi tên? A. Kiểm tiến trình. B. Hợp đồng bên gọi. C. Kiểm đĩa.</p>

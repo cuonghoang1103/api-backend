@@ -54,6 +54,33 @@ import bai94 from './s09-cam-ket-gia.mjs';
 import bai95 from './s09-bay-chi-phi.mjs';
 import bai96 from './s09-ben-vung.mjs';
 
+import bai101 from './s10-1-quan-sat-da-tk.mjs';
+import bai102 from './s10-2-platform-engineering.mjs';
+import bai103 from './s10-3-chinh-sach-ma.mjs';
+import bai104 from './s10-4-thay-doi.mjs';
+
+import bai111 from './s11-1-bang-doi-chieu.mjs';
+import bai112 from './s11-2-danh-tinh-khac.mjs';
+import bai113 from './s11-3-khi-nao-da-cloud.mjs';
+import bai114 from './s11-4-cloud-viet-nam.mjs';
+
+import bai121 from './s12-1-bay-r.mjs';
+import bai122 from './s12-2-kham-pha-tco.mjs';
+import bai123 from './s12-3-song-di-chuyen.mjs';
+import bai124 from './s12-4-di-chuyen-du-lieu.mjs';
+import bai125 from './s12-5-strangler.mjs';
+
+import bai131 from './s13-1-saa.mjs';
+import bai132 from './s13-2-sap.mjs';
+import bai133 from './s13-3-azure-gcp-cert.mjs';
+import bai134 from './s13-4-phong-van.mjs';
+
+import bai141 from './s14-1-yeu-cau.mjs';
+import bai142 from './s14-2-landing-zone.mjs';
+import bai143 from './s14-3-trien-khai.mjs';
+import bai144 from './s14-4-dr-chi-phi.mjs';
+import bai145 from './s14-5-bao-ve.mjs';
+
 const daViet = {
   'cloudarch-0-8-bat-dau-tai-day': lichSu,
   'cloudarch-0-9-bat-dau-lo-trinh': loTrinh,
@@ -109,10 +136,32 @@ const daViet = {
   'cloudarch-9-4-cam-ket-gia': bai94,
   'cloudarch-9-5-bay-chi-phi': bai95,
   'cloudarch-9-6-ben-vung': bai96,
+  'cloudarch-10-1-quan-sat-da-tk': bai101,
+  'cloudarch-10-2-platform-engineering': bai102,
+  'cloudarch-10-3-chinh-sach-ma': bai103,
+  'cloudarch-10-4-thay-doi': bai104,
+  'cloudarch-11-1-bang-doi-chieu': bai111,
+  'cloudarch-11-2-danh-tinh-khac': bai112,
+  'cloudarch-11-3-khi-nao-da-cloud': bai113,
+  'cloudarch-11-4-cloud-viet-nam': bai114,
+  'cloudarch-12-1-bay-r': bai121,
+  'cloudarch-12-2-kham-pha-tco': bai122,
+  'cloudarch-12-3-song-di-chuyen': bai123,
+  'cloudarch-12-4-di-chuyen-du-lieu': bai124,
+  'cloudarch-12-5-strangler': bai125,
+  'cloudarch-13-1-saa': bai131,
+  'cloudarch-13-2-sap': bai132,
+  'cloudarch-13-3-azure-gcp-cert': bai133,
+  'cloudarch-13-4-phong-van': bai134,
+  'cloudarch-14-1-yeu-cau': bai141,
+  'cloudarch-14-2-landing-zone': bai142,
+  'cloudarch-14-3-trien-khai': bai143,
+  'cloudarch-14-4-dr-chi-phi': bai144,
+  'cloudarch-14-5-bao-ve': bai145,
 };
 
 export function daSoan(sections) {
-  return sections.map((section, index) => index <= 9 ? {
+  return sections.map((section, index) => index <= 14 ? {
     ...section,
     lessons: section.lessons.map(lesson => daViet[lesson.slug](lesson)),
   } : section);

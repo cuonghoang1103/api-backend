@@ -65,6 +65,8 @@ import G11_1 from './agt-11-1.mjs';
 import G11_2 from './agt-11-2.mjs';
 import G11_3 from './agt-11-3.mjs';
 import G11_4 from './agt-11-4.mjs';
+import G12_1 from './agt-12-1.mjs';
+import G12_3 from './agt-12-3.mjs';
 
 export const GIANG = {
   'agt-0-1-vong-lap-agent': G00_1,
@@ -133,4 +135,6 @@ export const GIANG = {
   'agt-11-2-dung-mot-lan': G11_2,
   'agt-11-3-cho-duyet-qua-dem': G11_3,
   'agt-11-4-lab': G11_4,
+  'agt-12-1-phong-van': G12_1,
+  'agt-12-3-mo-ngan-keo': G12_3,
 };

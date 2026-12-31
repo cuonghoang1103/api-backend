@@ -6,7 +6,7 @@ export default bai({
     h("Where to start reading",
       "Đọc phần nào trước?"),
     p("Open <a href=\"https://arxiv.org/html/1706.03762v7\">the paper by Vaswani and colleagues</a>, first posted on arXiv in June 2017 and published at NeurIPS 2017. The original task is machine translation. Picture a source sentence such as “phòng đã đầy” and a target sentence “the room is full.” Their lengths differ, which matters when we start counting matrix dimensions.",
-      "Mở <a href=\"https://arxiv.org/html/1706.03762v7\">bản bài báo của Vaswani và cộng sự</a>, bạn sẽ thấy công trình đăng trên arXiv tháng 6 5 2017 và công bố tại NeurIPS 2017. Bài toán gốc là dịch máy, nên ta có thể hình dung đầu vào là câu “phòng đã đầy” và đầu ra là “the room is full”. Hai câu có độ dài khác nhau, điều rất đáng nhớ khi đọc kích thước bảng."),
+      "Mở <a href=\"https://arxiv.org/html/1706.03762v7\">bản bài báo của Vaswani và cộng sự</a>, bạn sẽ thấy công trình đăng trên arXiv tháng 6 năm 2017 và công bố tại NeurIPS 2017. Bài toán gốc là dịch máy, nên ta có thể hình dung đầu vào là câu “phòng đã đầy” và đầu ra là “the room is full”. Hai câu có độ dài khác nhau, điều rất đáng nhớ khi đọc kích thước bảng."),
     p("On the first pass, read the abstract for the claim and the architecture diagram for the data flow. The introduction and background explain why the authors wanted to avoid the sequential dependency of recurrent networks. Leave the names of comparison systems for a later pass, when you know which comparison matters to you.",
       "Ở lượt đầu, đọc tóm tắt để biết nhóm tác giả tuyên bố đã làm gì, rồi nhìn hình kiến trúc để biết dữ liệu đi đâu. Phần mở đầu và bối cảnh giải thích vì sao họ muốn bỏ sự phụ thuộc vào việc xử lý tuần tự trong mạng hồi tiếp. Ta có thể để các tên hệ thống đối chiếu sang lượt sau, khi đã biết mình muốn so điều gì."),
     p("Read the architecture from the bottom up. The encoder on the left turns source words into contextual representations. The decoder on the right uses the translation so far and information from the source to predict the next word. Follow the two branches to their meeting point. This is where self-attention within a sentence gives way to attention across sentences.",
@@ -36,7 +36,7 @@ export default bai({
     h("A small test of our interpretation",
       "Một đoạn mã để kiểm cách đọc"),
     p("Try two queries and 3 keys of width 4. The first query activates only the first slot. The middle key contains two there, so division by the square root of four yields 1. The second query asks about the second slot, which is 0 in all three keys. It therefore averages the values 2, eight and 5 to get 5.",
-      "Ta thử bảng 2 câu hỏi và ba nhãn, mỗi hàng rộng 4. Câu đầu chỉ bật ô thứ nhất, nhãn giữa có số 2 ở ô ấy, nên chia cho căn 4 ta được điểm 1. Câu thứ 2 hỏi ô thứ 2, nơi cả ba nhãn đều bằng 0, nên nhận trung bình ba giá trị 2, 8 và 5 là 5."),
+      "Ta thử bảng 2 câu hỏi và ba nhãn, mỗi hàng rộng 4. Câu đầu chỉ bật ô thứ nhất, nhãn giữa có số 2 ở ô ấy, nên chia cho căn 4 ta được điểm 1. Câu thứ 2 hỏi ô thứ hai, nơi cả ba nhãn đều bằng 0, nên nhận trung bình ba giá trị 2, 8 và 5 là 5."),
     chay(`import numpy as np
 
 q = np.eye(4)[:2]
@@ -78,13 +78,13 @@ for length in (3, 6, 12):
   may: true, phut: 35,
   viec: [
     ["Write a reading note with a question, the relevant section, a hand calculation and one remaining measurement. Change the toy width to 9 while keeping the middle raw score at 2 and measure its new share.", "Viết một phiếu đọc gồm câu hỏi, mục chứa bằng chứng, phép tính tay và điều còn phải đo. Thử thay chiều rộng ví dụ bằng 9, giữ điểm thô ở nhãn giữa bằng 2 rồi đo lại phần chia."],
-    ["If you use an AI tutor, show it the formula and ask why the second row gives 5. Ask for 1 change that would alter that result, then run the experiment yourself.", "Nếu dùng AI làm gia sư, hãy đưa đoạn công thức và hỏi vì sao hàng thứ 2 cho 5. Yêu cầu gia sư chỉ ra 1 thay đổi làm kết quả ấy khác đi, sau đó tự chạy để xác minh."],
+    ["If you use an AI tutor, show it the formula and ask why the second row gives 5. Ask for 1 change that would alter that result, then run the experiment yourself.", "Nếu dùng AI làm gia sư, hãy đưa đoạn công thức và hỏi vì sao hàng thứ hai cho 5. Yêu cầu gia sư chỉ ra 1 thay đổi làm kết quả ấy khác đi, sau đó tự chạy để xác minh."],
   ],
   giai: [
     p("The square root of nine is 3, so the middle score becomes 2/3 and its weight is about 0.493. Append five columns of zeros to both matrices to preserve dot products. Your note should say that this isolates the scaling factor without retraining a model.",
       "Căn 9 bằng 3 nên điểm giữa còn 2/3, phần chia của nó khoảng 0,493. Có thể nối thêm 5 cột toàn 0 vào cả hai bảng để giữ nguyên tích vô hướng. Ghi chú nên chỉ rõ ta vừa thử tác dụng của hệ số chia, không hề huấn luyện lại mô hình."),
     p("Set the second entry of the middle key to 2 and the second query favors the value 8. The result now matches the original first row. If a tutor claims that changing V alters the scores, check the score line, which never reads V.",
-      "Đổi ô thứ 2 của nhãn giữa thành 2 làm câu hỏi thứ 2 ưu tiên giá trị 8. Kết quả mới bằng kết quả hàng đầu trong mã gốc. Nếu gia sư bảo đổi V sẽ làm bảng điểm thay đổi, hãy đối chiếu dòng scores vì dòng ấy chưa dùng V."),
+      "Đổi ô thứ hai của nhãn giữa thành 2 làm câu hỏi thứ 2 ưu tiên giá trị 8. Kết quả mới bằng kết quả hàng đầu trong mã gốc. Nếu gia sư bảo đổi V sẽ làm bảng điểm thay đổi, hãy đối chiếu dòng scores vì dòng ấy chưa dùng V."),
   ],
   tuKiem: [
     [["Where is the attention formula?", "Tìm công thức attention ở đâu?"], ["Section 3.2 describes scoring and mixing values. Section 4 addresses how cost changes with length.", "Mục 3.2 mô tả cách tính điểm và trộn nội dung. Mục 4 giúp đọc chi phí theo độ dài."]],

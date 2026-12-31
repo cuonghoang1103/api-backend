@@ -1,7 +1,7 @@
 import { bai, h, p, loi, bang, chay, hinh, link } from './_chung.mjs';
 
 export default bai({
-  lead: ["The LabFlow coordinator wants to know whether to enable alerts next week. You have two models, but attractive results on a single overload are hardly enough to decide. In this final stage, verify your implementations against scikit-learn, evaluate the frozen configurations on the test period and explain the outcome in a reproducible report.", "Người trực LabFlow hỏi có nên bật cảnh báo từ tuần sau. Bạn đã có hai mô hình, nhưng kết quả đẹp trên một đợt quá tải chưa đủ để trả lời. Chặng cuối yêu cầu kiểm bản tự viết với scikit-learn, mở tập kiểm đúng một lần cho cấu hình đã chốt và kể lại điều đã xảy ra bằng 1 báo cáo chạy lại được."],
+  lead: ["The LabFlow coordinator wants to know whether to enable alerts next week. You have two models, but attractive results on a single overload are hardly enough to decide. In this final stage, verify your implementations against scikit-learn, evaluate the frozen configurations on the test period and explain the outcome in a reproducible report.", "Người trực LabFlow hỏi có nên bật cảnh báo từ tuần sau. Bạn đã có hai mô hình, nhưng kết quả đẹp trên một đợt quá tải chưa đủ để trả lời. Chặng cuối yêu cầu kiểm bản tự viết với scikit-learn, mở tập kiểm đúng một lần cho cấu hình đã chốt và kể lại điều đã xảy ra bằng một báo cáo chạy lại được."],
   noiDung: [
     h("What to freeze before opening the answers",
       "Chốt những gì trước khi mở đáp án?"),
@@ -33,7 +33,7 @@ print("different decisions", np.flatnonzero((a >= .01) != (b >= .01)))`,
       `max gap 0.000002
 different decisions [0]`, "python"),
     p("Arrays a and b hold scores for the same three hours from 2 implementations. The first print takes pairwise differences, discards the signs and reports the largest gap. The last line answers the coordinator’s question by comparing decisions at 0.01. It identifies index 0 as the disputed hour. For PCA, substitute the distance arrays and use a cutoff of 4.",
-      "Dãy a và b ghi điểm của cùng 3 giờ từ 2 bản cài đặt. Dòng in đầu lấy hiệu từng cặp, bỏ dấu rồi tìm chênh lệch lớn nhất. Dòng cuối mới trả lời câu hỏi của người trực, vì nó so quyết định ở ngưỡng 0,01 và chỉ ra giờ có chỉ số 0 là nơi hai bản bất đồng. Với PCA, bạn cần thay cả dãy điểm lẫn ngưỡng bằng khoảng cách và mức 4."),
+      "Dãy a và b ghi điểm của cùng 3 giờ từ hai bản cài đặt. Dòng in đầu lấy hiệu từng cặp, bỏ dấu rồi tìm chênh lệch lớn nhất. Dòng cuối mới trả lời câu hỏi của người trực, vì nó so quyết định ở ngưỡng 0,01 và chỉ ra giờ có chỉ số 0 là nơi hai bản bất đồng. Với PCA, bạn cần thay cả dãy điểm lẫn ngưỡng bằng khoảng cách và mức 4."),
     h("Open the test set and examine the silence",
       "Mở tập kiểm và đọc cả những giờ máy im lặng"),
     p("Now evaluate the final 480 hours. Report the four hourly counts, precision, recall, detected episodes and time to first detection. Put validation and test results next to each other so the reader can see that the fault type changed.",
@@ -49,7 +49,7 @@ different decisions [0]`, "python"),
       "Three identical temperature readings starting at 14:00 on December 14.",
       "Ba số đo nhiệt độ giống hệt nhau từ 14 giờ ngày 14/12."),
     p("Propose a history-based rule, such as alerting from the third consecutive repetition of both temperature and humidity. Use only current and past readings and never backdate the alert to the first two hours. Since we devised this rule after seeing the final episode, its result only illustrates a possible future experiment.",
-      "Hãy đề xuất một quy tắc dùng lịch sử, chẳng hạn báo từ lần thứ 3 liên tiếp khi cả nhiệt độ và độ ẩm đều lặp lại. Quy tắc này chỉ được dùng giờ hiện tại và quá khứ, không được quay lại gắn cảnh báo cho 2 giờ đầu. Vì ta nghĩ ra nó sau khi xem đợt cuối, kết quả chỉ là minh hoạ để thiết kế thử nghiệm mới."),
+      "Hãy đề xuất một quy tắc dùng lịch sử, chẳng hạn báo từ lần thứ ba liên tiếp khi cả nhiệt độ và độ ẩm đều lặp lại. Quy tắc này chỉ được dùng giờ hiện tại và quá khứ, không được quay lại gắn cảnh báo cho 2 giờ đầu. Vì ta nghĩ ra nó sau khi xem đợt cuối, kết quả chỉ là minh hoạ để thiết kế thử nghiệm mới."),
     h("Make the report reproducible and open to questions",
       "Để người khác chạy lại và hỏi tiếp"),
     p("Submit a notebook that runs from an empty state, or a sequential Python script with a report if Jupyter is unavailable. Record package versions, data name, generation method, parameters and execution order. Separate training from evaluation so a reader can verify that final labels never entered fitting. If Jupyter is unavailable, treat the notebook instructions as reading material. The reference ran as a sequential Python script, so you can still check each stage against its results.",

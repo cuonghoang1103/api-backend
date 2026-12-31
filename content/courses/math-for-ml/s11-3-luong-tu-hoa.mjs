@@ -21,7 +21,7 @@ export default bai({
     p("Decode with x̂ = s(q−z), subtracting the zero-point and multiplying the difference by the scale. Seven is 2 steps away from 5, so we recover 0.4. Real 0 comes back exactly on this scale, which helps when empty entries carry a 0 value.",
       "Đọc ngược bằng x̂ = s(q−z), nghĩa là trừ mã số 0 rồi nhân với bước. Mã 7 cách mã 5 hai bước nên khôi phục thành 0,4. Số 0 luôn về đúng 0 ở thước này, tiện cho những ô trống trong dữ liệu."),
     p("We need a convention for exact midpoints. Here we round the scaled value before adding z and choose the even integer in a tie. Dividing 0.5 by 0.2 gives 2.5, which rounds to 2, then becomes 7. Adding five before rounding would give 7.5 and therefore 8.",
-      "Quy tắc ở đúng giữa 2 vạch cần được thống nhất. Trong ví dụ ta làm tròn phần đã chia trước khi cộng z, nếu hoà thì chọn số nguyên chẵn. Với 0,5 chia 0,2 được 2,5, ta chọn 2 rồi cộng 5 thành 7. Nếu cộng 5 trước khi làm tròn, 7,5 lại thành 8."),
+      "Quy tắc ở đúng giữa hai vạch cần được thống nhất. Trong ví dụ ta làm tròn phần đã chia trước khi cộng z, nếu hoà thì chọn số nguyên chẵn. Với 0,5 chia 0,2 được 2,5, ta chọn 2 rồi cộng 5 thành 7. Nếu cộng 5 trước khi làm tròn, 7,5 lại thành 8."),
     p("Feed the ruler 2.6. Division gives 13 and the offset brings the code to 18, but the largest allowed code is 15. The decoded value is 2. Follow the reconstruction curve below, especially where it flattens beyond the last mark.",
       "Thử đưa vào thước số 2,6. Chia ra được 13, cộng 5 thành 18 nhưng mã cao nhất chỉ là 15, nên ta đọc lại 2. Nhìn đồ thị khôi phục bên dưới, nhất là đoạn nằm ngang sau vạch cuối."),
     hinh({x:[-1.5,3],y:[-1.5,3],vuong:true,truc:["Original","Số gốc","Decoded","Đọc lại"],ve:[{doan:[[-1.5,-1.5],[3,3]],net:"dut"},{gay:[[-1.5,-1],...Array.from({length:15},(_,i)=>[[-.9+i*.2,-1+i*.2],[-.9+i*.2,-.8+i*.2]]).flat(),[3,2]]},{diem:[[2.6,2]],mau:"cam"}]},
@@ -34,7 +34,7 @@ export default bai({
     p("LabFlow ranks rooms by adding schedule and equipment scores. A gets 0.31 for each, while B gets 0.49 for scheduling and 0.19 for equipment. A’s total of 0.62 trails B’s 0.68. Round each entry on our four-bit scale and A gets 0.4 + 0.4 = 0.8 while B gets only 0.4 + 0.2 = 0.6.",
       "LabFlow cộng điểm giờ học với điểm thiết bị để xếp phòng. Phòng A nhận 0,31 ở cả hai mục, còn B nhận 0,49 cho giờ học và 0,19 cho thiết bị. Trên giấy A có 0,62, thua B ở mức 0,68. Nhưng khi làm tròn từng mục trên thước 4 bit, A được 0,4 + 0,4 = 0,8 còn B chỉ được 0,4 + 0,2 = 0,6."),
     p("With eight bits the same span of three units has 255 gaps of roughly 0.0118 each. Signed integers run from minus 128 to 127. 0 sits 85 steps from the first mark, so its code is minus 43. The numbering changes but the ruler still has 256 marks.",
-      "Khi chuyển sang 8 bit, cùng dải 3 đơn vị chia thành 255 khoảng, mỗi bước khoảng 0,0118. Nếu dùng số nguyên có dấu từ −128 tới 127, mã số 0 là −43 vì từ đầu thước tới 0 là 85 bước. Cách đánh số thay đổi nhưng thước vẫn có 256 vạch."),
+      "Khi chuyển sang 8 bit, cùng dải ba đơn vị chia thành 255 khoảng, mỗi bước khoảng 0,0118. Nếu dùng số nguyên có dấu từ −128 tới 127, mã số 0 là −43 vì từ đầu thước tới 0 là 85 bước. Cách đánh số thay đổi nhưng thước vẫn có 256 vạch."),
     chay(`import numpy as np
 
 x = np.array([[.31, .31], [.49, .19]])
@@ -84,7 +84,7 @@ max error 0.00412`, "python"),
       "1.000 mã ghép đôi chiếm 500 byte, 10 nhóm thêm 50 byte, tổng là 550 byte nếu bỏ qua phần đệm. Mảng int8 cần 1.000 byte riêng cho mã và vẫn phải giữ thông tin giải mã."),
   ],
   tuKiem: [
-    [["Why do sixteen marks give fifteen intervals?", "Vì sao 16 vạch chỉ có 15 khoảng?"], ["Each interval sits between adjacent marks. Both endpoints already count as marks.", "Mỗi khoảng nằm giữa 2 vạch kề nhau. Hai đầu thước đều đã được tính vào số vạch."]],
+    [["Why do sixteen marks give fifteen intervals?", "Vì sao 16 vạch chỉ có 15 khoảng?"], ["Each interval sits between adjacent marks. Both endpoints already count as marks.", "Mỗi khoảng nằm giữa hai vạch kề nhau. Hai đầu thước đều đã được tính vào số vạch."]],
     [["Is the zero-point always 0?", "Zero-point có luôn bằng 0?"], ["It is the code representing real 0. On our first ruler that code is 5.", "Không, nó là mã đại diện cho số thật bằng 0. Với thước đầu bài mã đó là 5."]],
     [["Is error always below half a step?", "Sai số có luôn dưới 0,5 bước?"], ["The bound applies to rounding within the range. Clipping an outlier can cause a much larger error.", "Chỉ có giới hạn ấy khi làm tròn trong dải. Chặn giá trị ngoài dải có thể gây sai số lớn hơn."]],
     [["Why measure the room order?", "Vì sao cần đo thứ tự phòng?"], ["Average scores can stay close even when the winner changes. Users see the ranking, so evaluate it directly.", "Điểm trung bình có thể gần đúng mà lựa chọn đầu vẫn đổi. Người dùng thấy thứ tự gợi ý nên cần đo chính thứ tự ấy."]],

@@ -17,7 +17,7 @@ export default bai({
       "The first key is perpendicular to the query.",
       "Nhãn thứ nhất vuông góc với câu hỏi."),
     p("Switch the question to the second slot and the keys exchange roles. But with dozens of slots even random queries can produce large scores. Before allocating attention, we need to understand how much those scores can fluctuate.",
-      "Nếu đổi câu hỏi sang ô thứ 2 thì vai trò hai nhãn đảo lại. Nhưng khi tăng số ô từ 2 lên hàng chục, ngay cả những câu hỏi ngẫu nhiên cũng có thể tạo điểm rất lớn. Đó là lý do ta phải xem điểm khớp dao động ra sao trước khi chia phần chú ý."),
+      "Nếu đổi câu hỏi sang ô thứ hai thì vai trò hai nhãn đảo lại. Nhưng khi tăng số ô từ 2 lên hàng chục, ngay cả những câu hỏi ngẫu nhiên cũng có thể tạo điểm rất lớn. Đó là lý do ta phải xem điểm khớp dao động ra sao trước khi chia phần chú ý."),
     h("Why divide by a square root?",
       "Vì sao chia cho căn bậc 2?"),
     p("Imagine four people flipping separate fair coins, each adding 1 for heads and subtracting 1 for tails. Each contribution averages 0 and its square is always 1. The total can reach 4 or −4, so why use 2 as the typical size of its fluctuations?",
@@ -42,13 +42,13 @@ export default bai({
     p("Stack queries into Q, keys into K and values into V. The formula in <a href=\"https://arxiv.org/html/1706.03762v7\">Attention Is All You Need</a> is softmax(QKᵀ/√dₖ)V. The transpose turns key rows into columns. Multiply to score all pairs, scale by the square root of key width, normalize each row and multiply by the value table.",
       "Gom câu hỏi thành bảng Q, nhãn thành K và nội dung thành V. Công thức trong <a href=\"https://arxiv.org/html/1706.03762v7\">Attention Is All You Need</a> là softmax(QKᵀ/√dₖ)V. Ta đổi hàng nhãn thành cột bằng T, nhân để có mọi cặp điểm, chia cho căn số ô, chia phần theo từng hàng rồi nhân bảng nội dung."),
     p("When reading left to right, the first position can see only itself and the second can see the first two cards. We set entries above the diagonal to negative infinity before softmax so their weights become 0. This triangular pattern is called a causal mask because it keeps future information out.",
-      "Trong bản tự đọc theo thứ tự, phiếu đầu chỉ được nhìn chính nó, phiếu thứ 2 được nhìn hai phiếu đầu. Ta che các ô phía trên đường chéo bằng âm vô cực trước softmax để phần chia ở đó bằng 0. Bảng tam giác ấy gọi là mặt nạ nhân quả vì nó giữ thông tin tương lai ở ngoài."),
+      "Trong bản tự đọc theo thứ tự, phiếu đầu chỉ được nhìn chính nó, phiếu thứ hai được nhìn hai phiếu đầu. Ta che các ô phía trên đường chéo bằng âm vô cực trước softmax để phần chia ở đó bằng 0. Bảng tam giác ấy gọi là mặt nạ nhân quả vì nó giữ thông tin tương lai ở ngoài."),
     bang([["Query", "Hỏi từ"], ["Room", "Tên"], ["Status", "Tình trạng"], ["Action", "Thao tác"]],
       [["Room", "Tên"], "1", "0", "0"],
       [["Status", "Tình trạng"], "<strong>¼</strong>", "<strong>¾</strong>", "0"],
       [["Action", "Thao tác"], "⅓", "⅓", "⅓"]),
     p("To reproduce this table, give the status key a scaled score of ln 3 in row two and all other visible entries 0. The exponential of ln 3 is 3, so the first two cards split the weight 1 to 3. The last query contains two zeros and matches every label equally.",
-      "Để nhận đúng bảng này, ta cho điểm tình trạng sau chia bằng ln 3 ở hàng 2, các điểm được phép khác bằng 0. Mũ của ln 3 bằng 3, nên hai phiếu đầu chia 1 phần và ba phần. Hàng cuối hỏi bằng 2 số 0 nên cả ba nhãn đều khớp ngang nhau."),
+      "Để nhận đúng bảng này, ta cho điểm tình trạng sau chia bằng ln 3 ở hàng 2, các điểm được phép khác bằng 0. Mũ của ln 3 bằng 3, nên hai phiếu đầu chia một phần và ba phần. Hàng cuối hỏi bằng hai số 0 nên cả ba nhãn đều khớp ngang nhau."),
     chay(`import numpy as np
 
 Q = np.array([[0., 1.], [1., 0.], [0., 0.]])
@@ -78,7 +78,7 @@ print(attention(Q, K, V)[1].ravel())`,
     p("The return statement exposes both the allocation and the mixed values. Ravel flattens the result for easy reading. The last print changes the future message from 5 to fifty. Only the last output moves, exactly what we expect from a left-to-right text generator. When moving to PyTorch, check what True means before reusing the mask. In <a href=\"https://docs.pytorch.org/docs/2.16/generated/torch.nn.functional.scaled_dot_product_attention.html\">scaled_dot_product_attention</a>, True allows attention. In the attention mask for nn.MultiheadAttention it blocks attention. Use <code>~mask</code> to invert a Boolean mask.",
       "Dòng return trả cả phần chia và nội dung đã trộn. Ravel trải cột ra để dễ đọc, còn lần in cuối thay nội dung tương lai từ 5 thành 50. Chỉ kết quả cuối đổi, đúng điều ta muốn ở 1 bộ sinh văn bản đọc từ trái sang phải. Nếu chuyển sang PyTorch, hãy kiểm ý nghĩa của True trước khi dùng lại mặt nạ. Với <a href=\"https://docs.pytorch.org/docs/2.16/generated/torch.nn.functional.scaled_dot_product_attention.html\">scaled_dot_product_attention</a>, True nghĩa là được nhìn, còn với mặt nạ attention của nn.MultiheadAttention thì True nghĩa là bị che. Đổi giữa hai cách bằng <code>~mask</code> với mặt nạ boolean."),
     loi("Putting 0 in a masked slot still gives the future a share because exp(0) = 1. When adding padding, check whether each row has any visible positions left. Masking everything would make the maximum subtraction a difference of two negative infinities, producing NaN.",
-      "Nếu điền 0 vào ô bị che vì nghĩ như thế là bỏ qua, phiếu tương lai vẫn nhận phần chú ý vì exp(0) = 1. Khi thêm ô đệm, bạn cũng cần xem từng hàng còn chỗ nào được phép nhìn không. Nếu che hết, phép trừ mức cao nhất sẽ thành trừ 2 số âm vô cực và sinh NaN."),
+      "Nếu điền 0 vào ô bị che vì nghĩ như thế là bỏ qua, phiếu tương lai vẫn nhận phần chú ý vì exp(0) = 1. Khi thêm ô đệm, bạn cũng cần xem từng hàng còn chỗ nào được phép nhìn không. Nếu che hết, phép trừ mức cao nhất sẽ thành trừ hai số âm vô cực và sinh NaN."),
   ],
   may: true, phut: 30,
   viec: [

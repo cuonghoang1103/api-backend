@@ -1,14 +1,14 @@
 import { bai, h, p, loi, chay, hinh, link } from './_chung.mjs';
 
 export default bai({
-  lead: ["The coordinator confirmed a cooling failure when the room became both hotter and more humid. This time we’ll learn directly from those labels and ask whether experience with that fault transfers to overloads. Submit a logistic classifier, your own Adam updates and a threshold comparison on later observations.", "Khi phòng nóng và ẩm lên cùng lúc, người trực đã xác nhận máy lạnh hỏng. Lần này ta dùng chính nhãn ấy để học cách cảnh báo, rồi xem liệu kinh nghiệm từ 1 kiểu hỏng có giúp nhận ra quá tải hay không. Bạn cần nộp mô hình logistic, bộ cập nhật Adam tự viết và bảng thử ngưỡng trên dữ liệu đến sau."],
+  lead: ["The coordinator confirmed a cooling failure when the room became both hotter and more humid. This time we’ll learn directly from those labels and ask whether experience with that fault transfers to overloads. Submit a logistic classifier, your own Adam updates and a threshold comparison on later observations.", "Khi phòng nóng và ẩm lên cùng lúc, người trực đã xác nhận máy lạnh hỏng. Lần này ta dùng chính nhãn ấy để học cách cảnh báo, rồi xem liệu kinh nghiệm từ một kiểu hỏng có giúp nhận ra quá tải hay không. Bạn cần nộp mô hình logistic, bộ cập nhật Adam tự viết và bảng thử ngưỡng trên dữ liệu đến sau."],
   noiDung: [
     h("A different use for labels",
       "Đổi cách dùng nhãn"),
     p("Return to sensors.csv from Lesson 0.1 and use the time ranges from Lesson 13.1. The previous model learned the shape of ordinary hours. This time all ten cooling-failure hours participate in training. Compute means and standard deviations on the first 1,800 rows, dividing by 1,800 for the variances.",
       "Mở lại sensors.csv từ bài 0.1 và dùng các khoảng giờ của bài 13.1. Mô hình trước học hình dáng của giờ bình thường, còn lần này cả 10 giờ hỏng máy lạnh đều tham gia học. Trên 1.800 dòng đầu, hãy tính trung bình và độ lệch chuẩn của ba cột số đo, dùng mẫu số 1.800 khi tính phương sai."),
     p("Prepend a one to each standardized row to learn a baseline. The training table has four columns in order: baseline, temperature, humidity and power. Each row has one label, positive for a confirmed fault and 0 otherwise.",
-      "Mỗi hàng sau chuẩn hoá có thêm số 1 ở đầu để học mức nền. Bảng học có 4 cột theo thứ tự mức nền, nhiệt độ, độ ẩm và công suất. Mỗi dòng có một nhãn riêng, bằng 1 khi người trực xác nhận sự cố và bằng 0 trong trường hợp còn lại."),
+      "Mỗi hàng sau chuẩn hoá có thêm số 1 ở đầu để học mức nền. Bảng học có 4 cột theo thứ tự mức nền, nhiệt độ, độ ẩm và công suất. Mỗi dòng có một nhãn riêng, bằng một khi người trực xác nhận sự cố và bằng 0 trong trường hợp còn lại."),
     p("With all coefficients initialized to 0, the forecast is 0.5 for every hour. The ten fault hours each contribute a shortfall of half a point. Each of the 1,790 normal hours contributes an excess of half a point. That creates a strong downward pull on the baseline immediately.",
       "Nếu tất cả hệ số ban đầu bằng 0, dự báo cho mỗi giờ là 1/2. Trong 10 giờ lỗi máy đoán thiếu 0,5 điểm mỗi giờ, còn trong 1.790 giờ bình thường máy đoán dư 0,5 điểm mỗi giờ. Vì thế ngay bước đầu, mức nền chịu sức kéo xuống rất mạnh."),
     h("A score and a penalty",
@@ -25,7 +25,7 @@ export default bai({
     p("Ten fault hours create a particular risk. If a line separates the classes perfectly, increasing coefficient magnitudes can keep reducing the loss without a finite optimum. We’ll add an L2 penalty to restrain all four coefficients, including the baseline in this exercise.",
       "Có 1 điểm cần lưu ý khi chỉ có 10 giờ lỗi. Nếu một đường chia tách được hai lớp hoàn hảo, việc phóng to các hệ số có thể tiếp tục giảm loss mà không tìm được mức hữu hạn tốt nhất. Vì vậy ta thêm khoản phạt L2 để ghìm cả 4 hệ số, kể cả mức nền trong bài tập này."),
     p("For example, coefficients of 3 and 4 with two zeros give a sum of squares of 25. With 1,800 rows we add 25 divided by 3,600 to the mean loss. Read J = L + (w·w)/(2n) as mean log loss L plus the squared weight length divided by twice the row count n.",
-      "Ví dụ hai hệ số bằng 3 và 4, hai hệ số khác bằng 0, tổng bình phương là 25. Với 1.800 dòng ta cộng thêm 25 chia 3.600 vào loss trung bình. Viết J = L + (w·w)/(2n), ta đọc là mục tiêu J bằng log loss trung bình L cộng tổng bình phương trọng số chia 2 lần số dòng n."),
+      "Ví dụ hai hệ số bằng 3 và 4, hai hệ số khác bằng 0, tổng bình phương là 25. Với 1.800 dòng ta cộng thêm 25 chia 3.600 vào loss trung bình. Viết J = L + (w·w)/(2n), ta đọc là mục tiêu J bằng log loss trung bình L cộng tổng bình phương trọng số chia hai lần số dòng n."),
     h("Test the optimizer before the full run",
       "Kiểm bộ cập nhật trước khi chạy đủ bước"),
     p("For a positive example with prediction 0.5 and standardized temperature 2, the temperature coefficient receives a slope of minus 1. That’s prediction minus label times the feature. Average each column’s contributions over training, then add the derivative of the penalty, the current weight divided by 1,800.",

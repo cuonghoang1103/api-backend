@@ -91,7 +91,7 @@ ${rubric([
   ['M4', 'Background jobs: <code>&amp;</code>, <code>jobs</code>, <code>Done</code> message, no zombie left', '2', '1 case'],
   ['M5', 'Signals: the job has its own process group; SIGINT to it kills the job (status 130), SIGINT to the shell is ignored', '1.5', '1 case'],
   ['M6', 'Hygiene: <code>exit n</code>; no fd leak in the shell after 200 pipelines', '1', '2 cases'],
-], ['Requirement', 'Marks', 'Total'])}
+], ['Requirement', 'Marks', 'Tests', 'Total'])}
 <p><strong>5. Milestones</strong> — one per sitting, each backed by a lesson you have already done:</p>
 <ol>
 <li><strong>Day 1 — M1 + M2.</strong> Tokenizer with quotes; <code>$?</code>/<code>$$</code>; redirection = <code>open</code> + <code>dup2</code> + <code>close</code> in the <em>child</em>, after <code>fork</code>, before <code>execvp</code> (${a('os-9-5-fd', 'lesson 9.2')}).</li>
@@ -218,7 +218,7 @@ ${rubric([
   ['M4', 'Việc chạy nền: <code>&amp;</code>, <code>jobs</code>, thông báo <code>Done</code>, không còn zombie', '2', '1 ca'],
   ['M5', 'Tín hiệu: job có nhóm tiến trình riêng; SIGINT vào nhóm đó giết job (mã 130), SIGINT vào shell bị bỏ qua', '1.5', '1 ca'],
   ['M6', 'Ngăn nắp: <code>exit n</code>; shell không rò fd sau 200 ống dẫn', '1', '2 ca'],
-], ['Yêu cầu', 'Điểm', 'Tổng'])}
+], ['Yêu cầu', 'Điểm', 'Phép thử', 'Tổng'])}
 <p><strong>5. Các mốc</strong> — mỗi buổi một mốc, mỗi mốc dựa trên một bài bạn đã học:</p>
 <ol>
 <li><strong>Ngày 1 — M1 + M2.</strong> Bộ tách từ hiểu dấu nháy; <code>$?</code>/<code>$$</code>; chuyển hướng = <code>open</code> + <code>dup2</code> + <code>close</code> trong tiến trình <em>con</em>, sau <code>fork</code>, trước <code>execvp</code> (${a('os-9-5-fd', 'bài 9.2')}).</li>
@@ -335,7 +335,7 @@ ${rubric([
   ['S4', 'Timeout: a silent client gets 408 after ~T ms and the only worker serves the next request', '1.5', '1 case'],
   ['S5', 'Graceful shutdown: refused after SIGTERM, the in-flight request finishes with 200, exit 0', '2', '3 cases'],
   ['S6', 'No fd leak after thousands of requests (200, 404 and 503 paths)', '1', '1 case'],
-], ['Requirement', 'Marks', 'Total'])}
+], ['Requirement', 'Marks', 'Tests', 'Total'])}
 <p><strong>5. Milestones.</strong></p>
 <ol>
 <li><strong>Day 1 — socket + one thread.</strong> <code>socket/bind/listen/accept</code>, parse the request line, answer with <em>one</em> write (header + body together — the 41 ms Nagle trap of ${a('os-11-2-strace-ltrace', 'lesson 11.3')}). S1 passes.</li>
@@ -450,7 +450,7 @@ ${rubric([
   ['S4', 'Timeout: khách im lặng nhận 408 sau ~T ms và luồng duy nhất phục vụ request kế tiếp', '1.5', '1 ca'],
   ['S5', 'Tắt êm: sau SIGTERM bị từ chối, request đang chạy vẫn xong với 200, thoát 0', '2', '3 ca'],
   ['S6', 'Không rò fd sau hàng nghìn request (cả nhánh 200, 404 và 503)', '1', '1 ca'],
-], ['Yêu cầu', 'Điểm', 'Tổng'])}
+], ['Yêu cầu', 'Điểm', 'Phép thử', 'Tổng'])}
 <p><strong>5. Các mốc.</strong></p>
 <ol>
 <li><strong>Ngày 1 — socket + một luồng.</strong> <code>socket/bind/listen/accept</code>, tách dòng request, trả lời bằng <em>một</em> lần ghi (header + thân cùng lúc — bẫy Nagle 41 ms của ${a('os-11-2-strace-ltrace', 'bài 11.3')}). Qua S1.</li>
@@ -573,7 +573,7 @@ ${rubric([
   ['3', 'worker: log disk below 50 %, no deleted-but-open file, no failed job', '2', '<code>df</code>, <code>/proc/*/fd</code>, health endpoint'],
   ['4', 'billing: 100 simultaneous opposite transfers finish within 10 s, total money unchanged', '2', 'parallel curl, <code>/total</code>'],
   ['5', 'audit: median store time &lt; 10 ms over 30 events, no malformed line in the log', '2', '"stored in" times, regex over <code>/data/audit.log</code>'],
-], ['Health condition', 'Marks', 'Measured with'])}
+], ['Health condition', 'Marks', 'Measured with', 'Total'])}
 <p>And by hand, for the report you hand in (it feeds the postmortem of 17.4): ☐ every incident has a number in its symptom · ☐ every root cause is backed by OS evidence, not by reading code · ☐ every fix keeps the service’s promise (the audit log must stay durable; the cache must stay a cache) · ☐ every prevention item is concrete (which limit, which alert, which test).</p>
 <p><strong>6. Milestones.</strong> Hour 1: triage all five, write one line each. Hours 2–4: one incident at a time — evidence, root cause. Hour 5: fixes, <code>check.sh</code> until 10/10. Day 2: the postmortem (17.4).</p>
 
@@ -697,7 +697,7 @@ ${rubric([
   ['3', 'worker: ổ log dưới 50 %, không có file đã xoá mà vẫn mở, không có việc lỗi', '2', '<code>df</code>, <code>/proc/*/fd</code>, trang sức khoẻ'],
   ['4', 'billing: 100 lệnh chuyển ngược chiều cùng lúc xong trong 10 s, tổng tiền không đổi', '2', 'curl song song, <code>/total</code>'],
   ['5', 'audit: trung vị thời gian lưu &lt; 10 ms trên 30 sự kiện, không có dòng hỏng trong log', '2', 'thời gian "stored in", regex trên <code>/data/audit.log</code>'],
-], ['Điều kiện sức khoẻ', 'Điểm', 'Đo bằng'])}
+], ['Điều kiện sức khoẻ', 'Điểm', 'Đo bằng', 'Tổng'])}
 <p>Và chấm tay, cho bản báo cáo bạn nộp (nó là nguyên liệu của báo cáo sự cố ở 17.4): ☐ mỗi sự cố có một con số trong triệu chứng · ☐ mỗi nguyên nhân gốc dựa trên bằng chứng từ hệ điều hành, không phải đọc mã · ☐ mỗi cách sửa giữ đúng lời hứa của dịch vụ (log kiểm toán phải vẫn bền; cache phải vẫn là cache) · ☐ mỗi mục phòng ngừa cụ thể (giới hạn nào, cảnh báo nào, phép kiểm nào).</p>
 <p><strong>6. Các mốc.</strong> Giờ 1: phân loại cả năm, mỗi cái một dòng. Giờ 2–4: từng sự cố một — bằng chứng, nguyên nhân gốc. Giờ 5: sửa, chạy <code>check.sh</code> tới 10/10. Ngày 2: báo cáo sự cố (17.4).</p>
 
@@ -816,7 +816,7 @@ ${rubric([
   ['P4', 'No blame: no names, no "human error" as a cause', '1', 'reviewer'],
   ['P5', 'Action items: each has an owner, a date and a type (prevent / detect / mitigate), at least one of each', '2', 'reviewer'],
   ['P6', 'Interview story: under 2 minutes, one number in the problem, one in the result', '1', 'peer, timed'],
-], ['Criterion', 'Marks', 'Graded by'])}
+], ['Criterion', 'Marks', 'Graded by', 'Total'])}
 
 <h3>Blameless, but not vague</h3>
 <p>"Blameless" comes from site reliability engineering: assume everyone acted reasonably with what they knew at the time, and ask <em>why the system made the mistake easy</em>. A log level left at <code>DEBUG</code> is not a person’s failure; it is a system that ships whatever level was last set, with no alert on disk use and a rotation script nobody reviewed. Blameless is not soft, though: every sentence must survive the question "how do you know?"</p>
@@ -926,7 +926,7 @@ ${rubric([
   ['P4', 'Không đổ lỗi: không tên người, không "lỗi con người" làm nguyên nhân', '1', 'người chấm'],
   ['P5', 'Việc cần làm: mỗi việc có người phụ trách, hạn và loại (ngăn / phát hiện / giảm nhẹ), mỗi loại ít nhất một việc', '2', 'người chấm'],
   ['P6', 'Câu chuyện phỏng vấn: dưới 2 phút, một con số ở vấn đề, một ở kết quả', '1', 'bạn học, bấm giờ'],
-], ['Tiêu chí', 'Điểm', 'Ai chấm'])}
+], ['Tiêu chí', 'Điểm', 'Ai chấm', 'Tổng'])}
 
 <h3>Không đổ lỗi, nhưng không mơ hồ</h3>
 <p>"Không đổ lỗi" (blameless) đến từ nghề vận hành tin cậy (SRE): giả định ai cũng đã hành động hợp lý với những gì họ biết lúc đó, và hỏi <em>vì sao hệ thống làm cho sai lầm trở nên dễ dàng</em>. Một mức log bị bỏ quên ở <code>DEBUG</code> không phải thất bại của một người; đó là một hệ thống phát hành bất cứ mức log nào được đặt sau cùng, không có cảnh báo về dung lượng đĩa, và một kịch bản xoay log không ai duyệt. Nhưng không đổ lỗi không có nghĩa là nhẹ tay: câu nào cũng phải sống sót qua câu hỏi "sao bạn biết?"</p>
@@ -1063,7 +1063,7 @@ ${rubric([
   ['C6', 'pids.max: a fork storm is refused and reported', '1', '20 × <code>sleep &amp;</code> under 10'],
   ['C7', 'Capabilities: <code>CAP_SYS_ADMIN</code> gone, <code>mount</code> refused inside', '1', '<code>CapBnd</code>, <code>mount</code>'],
   ['C8', 'Exit code passed through; every cgroup removed', '1', '<code>exit 7</code>, <code>ls /sys/fs/cgroup</code>'],
-], ['Requirement', 'Marks', 'Checked with'])}
+], ['Requirement', 'Marks', 'Checked with', 'Total'])}
 <p><strong>5. Milestones.</strong> Day 1: <code>clone</code> with PID + UTS namespaces, run a command, pass C1, C2, C8. Day 2: mount namespace + <code>pivot_root</code> + <code>/proc</code>, pass C3, C4. Day 3: cgroup before exec, capabilities, reports; pass C5–C7.</p>
 <p><strong>6. Acceptance tests</strong> — in a throwaway privileged lab container:</p>
 ${cmd('docker run --rm --privileged --label oslab=1 --name os-ctr -v "$PWD":/lab -w /lab/ch17 os-lab ctr/test-ctr.sh /lab/ch17/mine')}
@@ -1161,7 +1161,7 @@ ${rubric([
   ['C6', 'pids.max: cơn bão fork bị từ chối và được báo', '1', '20 × <code>sleep &amp;</code> dưới 10'],
   ['C7', 'Capability: mất <code>CAP_SYS_ADMIN</code>, <code>mount</code> bị từ chối bên trong', '1', '<code>CapBnd</code>, <code>mount</code>'],
   ['C8', 'Chuyển nguyên mã thoát; mọi cgroup được xoá', '1', '<code>exit 7</code>, <code>ls /sys/fs/cgroup</code>'],
-], ['Yêu cầu', 'Điểm', 'Kiểm bằng'])}
+], ['Yêu cầu', 'Điểm', 'Kiểm bằng', 'Tổng'])}
 <p><strong>5. Các mốc.</strong> Ngày 1: <code>clone</code> với PID + UTS namespace, chạy một lệnh, qua C1, C2, C8. Ngày 2: mount namespace + <code>pivot_root</code> + <code>/proc</code>, qua C3, C4. Ngày 3: cgroup trước exec, capability, các thông báo; qua C5–C7.</p>
 <p><strong>6. Kiểm nghiệm thu</strong> — trong một container lab đặc quyền vứt đi:</p>
 ${cmd('docker run --rm --privileged --label oslab=1 --name os-ctr -v "$PWD":/lab -w /lab/ch17 os-lab ctr/test-ctr.sh /lab/ch17/mine')}

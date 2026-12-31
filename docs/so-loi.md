@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 01/01/2027 — Web — Khoá học — Tên bài kế tiếp hiện chữ "undefined" (WEB-151)
+- **Triệu chứng:** 16 bài của khoá MLOps và 7 chỗ ở hai khoá cũ (bảng điểm dự án Hệ điều hành, bảng ở bài 2.5 khoá 5 vai) hiện chữ "undefined". Bộ kiểm nội dung vẫn báo xanh. Khoá MLOps chưa lên web.
+- **Nguyên nhân:** `link()` trong `content/courses/mlops-llmops/_chung.mjs` nhận tên bài ở hai tham số, một nhóm bài lại truyền một cặp `[EN, VI]`. Hàm `rubric` ở `s17-du-an-cuoi-khoa.mjs` cần 4 tiêu đề mà chỗ gọi đưa 3. Bài 2.5 gọi `t()` thiếu câu tiếng Việt.
+- **Cách sửa (commit cùng mục này):** `link()` nhận cả hai cách gọi, bổ sung tiêu đề và câu còn thiếu. `course-content-check.mjs` báo lỗi khi liên kết hoặc ô bảng chứa "undefined" hay "[object Object]", và khi đoạn văn lồng đoạn văn. Đã chạy lại mọi khoá, đã thử với bản cũ và bộ kiểm báo đỏ đúng 16 bài.
+- **Ảnh hưởng:** người học khoá Hệ điều hành và khoá 5 vai thấy một ô lạ trong bảng. Không mất dữ liệu.
+- **Bài học:** kiểm số thẻ và số tiếng chưa đủ, phải soi cả chữ mà mã sinh ra.
+
 ### 01/01/2027 — Web — Trang học — khung CuongMini đè mép video, robot che nút Gửi góp ý trên điện thoại (WEB-150)
 - **Triệu chứng:** mở CuongMini ở trang học trên máy tính thì trang đã lùi sang trái nhưng khung vẫn nổi, che nút toàn màn hình của video. Trên điện thoại, robot và bong bóng lời nhắn đứng đúng chỗ nút "Gửi góp ý".
 - **Nguyên nhân:** `ChatModal.tsx` chừa lề theo `benPhai`, nhưng khung gia sư bài lại truyền cứng `false` nên không ghim cạnh phải. Robot ở góc không biết có form đang mở dưới chân nó.

@@ -23,6 +23,7 @@ export function mau(loai, en, vi = en) {
 }
 
 export function link(khoa, slug, en, vi) {
+  if (Array.isArray(en)) [en, vi] = en; // nhận cả cặp ['EN', 'VI']
   return [en, vi].map(s => `<a href="/courses/${khoa}/learn?lessonSlug=${slug}">${s}</a>`);
 }
 

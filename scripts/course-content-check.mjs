@@ -76,6 +76,12 @@ for (const sec of sections) {
     if (co !== cc) errs.push(`code ${co}/${cc}`);
     const so = cnt(c, /<span\b/g), sc = cnt(c, /<\/span>/g);
     if (so !== sc) errs.push(`span ${so}/${sc}`);
+    // 01/01/2027: 15 bài MLOps hiện "Bài kế tiếp undefined" vì hàm dựng liên kết nhận thiếu tham số.
+    // Chữ undefined trong câu giảng (<strong>undefined</strong>, <code>) là hợp lệ, nên chỉ bắt ở chỗ mã sinh ra.
+    const than = c.replace(/<(pre|code)\b[\s\S]*?<\/\1>/g, '');
+    const hong = than.match(/<a\b[^>]*>(?:undefined|\[object Object\])<\/a>|<(?:td|th|h[1-6])>(?:<strong>)?\s*(?:undefined|\[object Object\])/g);
+    if (hong) errs.push(`mã sinh ra chữ hỏng ×${hong.length}: ${hong[0].slice(-60)}`);
+    if (/<p>\s*<p>/.test(than)) errs.push('đoạn văn lồng đoạn văn (<p><p>)');
     if (!l.title.includes('|||')) errs.push('title thiếu |||');
     // 26/11: seed prod CHẾT câm 2 bài — lesson.title VarChar(255) (P2000) và ký tự NUL trong content (Postgres 22021)
     if (l.title.length > 255) errs.push(`title ${l.title.length} ký tự > 255 (VarChar) — seed sẽ bỏ bài này`);

@@ -2213,11 +2213,11 @@ ${slide('lx-05', 29, 'Bảng tra nhanh Chương 5 (2/2)')}
         timeLimitSeconds: 900,
         questions: [
           {
-            question: "You run: bash -c 'pkill -f \"sleep 9999\"; echo done' — and no process called “sleep 9999” exists. What happens?|||Bạn chạy: bash -c 'pkill -f \"sleep 9999\"; echo done' — và không hề có tiến trình nào tên “sleep 9999”. Chuyện gì xảy ra?",
+            question: "In a test shell, you run bash -c 'pkill -f \"sleep 9999\"; echo done'. Only this bash and pkill have the pattern in their command lines. What happens?|||Trong shell thử nghiệm, bạn chạy bash -c 'pkill -f \"sleep 9999\"; echo done'. Chỉ bash này và pkill có mẫu đó trong dòng lệnh. Chuyện gì xảy ra?",
             options: [
               'It prints "done" and the exit status is 0|||In ra "done" và trạng thái thoát là 0',
               'It prints "pkill: no process found", then "done"|||In ra "pkill: no process found", rồi "done"',
-              'Nothing is printed and the status is 143 — pkill matched the bash -c whose command line contains the pattern, and sent it SIGTERM|||Không in gì cả và trạng thái là 143 — pkill khớp trúng chính cái bash -c có dòng lệnh chứa mẫu, và gửi SIGTERM cho nó',
+              'No output. Bash exits with status 143 after SIGTERM.|||Không in gì. Bash nhận SIGTERM và trả mã 143.',
               'It prints "done" and the status is 1 because nothing matched|||In ra "done" và trạng thái là 1 vì không khớp gì',
             ],
             correctIndex: 2,
@@ -2227,8 +2227,8 @@ ${slide('lx-05', 29, 'Bảng tra nhanh Chương 5 (2/2)')}
           {
             question: 'In a container started with "docker run … sleep infinity", ps shows eight lines like "2930  1 Z [sleep] <defunct>", all with PPID 1. What actually removes them for good?|||Trong một container khởi động bằng "docker run … sleep infinity", ps hiện tám dòng kiểu "2930  1 Z [sleep] <defunct>", tất cả có PPID 1. Cái gì mới dọn được chúng vĩnh viễn?',
             options: [
-              'Recreate the container with --init (or init: true), so PID 1 is tini, which calls wait() on every orphan|||Tạo lại container với --init (hoặc init: true), để PID 1 là tini, thứ gọi wait() cho mọi đứa mồ côi',
-              'kill -9 each zombie PID|||kill -9 từng PID xác sống',
+              'Recreate it with --init so PID 1 reaps orphaned children.|||Tạo lại container với --init để PID 1 thu dọn tiến trình con mồ côi.',
+              'Send SIGKILL to each zombie PID to release its process slot.|||Gửi SIGKILL tới từng PID zombie để giải phóng chỗ trong bảng tiến trình.',
               'kill -CONT each zombie so it can finish exiting|||kill -CONT từng xác sống để nó thoát cho xong',
               'Raise ulimit -u so the process table has more room|||Nâng ulimit -u để bảng tiến trình có thêm chỗ',
             ],
@@ -2239,21 +2239,21 @@ ${slide('lx-05', 29, 'Bảng tra nhanh Chương 5 (2/2)')}
           {
             question: 'A server shows "load average: 6.0, 6.2, 5.9", nproc prints 12, and the %Cpu line shows 45 us, 0.0 wa, 0.0 st. What is the right reading?|||Một máy chủ hiện "load average: 6.0, 6.2, 5.9", nproc in 12, và dòng %Cpu cho 45 us, 0.0 wa, 0.0 st. Đọc thế nào mới đúng?',
             options: [
-              'Overloaded six times — add CPUs|||Quá tải sáu lần — thêm CPU',
+              'The server has six times the load it can handle, so add CPUs.|||Tải gấp sáu lần khả năng xử lý nên bạn cần thêm CPU.',
               'An I/O bottleneck, because the load is above 1|||Nghẽn I/O, vì tải lớn hơn 1',
               'Something started failing one minute ago|||Có gì đó vừa bắt đầu hỏng một phút trước',
-              'About half the cores are busy, steadily, with no waiting on disk — healthy|||Khoảng một nửa số nhân đang bận, đều đặn, không chờ đĩa — khoẻ mạnh',
+              'Load is steady at about half the CPU count, with little I/O wait.|||Tải ổn định ở mức khoảng nửa số CPU, thời gian chờ I/O thấp.',
             ],
             correctIndex: 3,
             points: 1,
-            explanation: 'EN: Load counts runnable (and D-state) tasks: 6 on 12 CPUs is half capacity; the three numbers are flat, and wa = 0 rules out disk. "Overloaded six times" forgets to divide by nproc; a spike one minute ago would look like 6.0, 1.3, 0.9.|||VI: Tải đếm số việc đang chạy được (và trạng thái D): 6 trên 12 CPU là một nửa công suất; ba con số đi ngang, và wa = 0 loại trừ đĩa. "Quá tải sáu lần" là quên chia cho nproc; một cú tăng từ một phút trước sẽ trông như 6.0, 1.3, 0.9.',
+            explanation: 'EN: Load includes runnable tasks and tasks in uninterruptible sleep. Compare 6 with 12 CPUs, not with 1. The three averages are close, and 45% user CPU suggests spare capacity. Zero iowait in this sample does not rule out a disk problem.|||VI: Load tính cả tác vụ sẵn sàng chạy và tác vụ đang ngủ không ngắt được. Bạn so 6 với 12 CPU. Ba mức trung bình gần nhau và CPU chạy mã người dùng ở mức 45%, nên máy có vẻ còn dư sức. Chỉ số iowait bằng 0 tại thời điểm này vẫn chưa đủ để loại trừ lỗi đĩa.',
           },
           {
             question: 'free -h shows: total 31Gi, used 13Gi, free 884Mi, buff/cache 16Gi, available 17Gi. Which number should a monitoring alert watch?|||free -h hiện: total 31Gi, used 13Gi, free 884Mi, buff/cache 16Gi, available 17Gi. Cảnh báo giám sát nên theo dõi con số nào?',
             options: [
-              'free — 884Mi is under 3%, so alert now|||free — 884Mi là dưới 3%, nên báo động ngay',
-              'available — what a new program can get without swapping; 17Gi is plenty|||available — phần một chương trình mới lấy được mà không phải tráo swap; 17Gi là dư dả',
-              'buff/cache — it should be dropped to free memory|||buff/cache — nên xả nó đi để có bộ nhớ trống',
+              'free, because only the unused 884 MiB can be allocated|||free vì chỉ 884 MiB chưa dùng mới cấp được cho chương trình',
+              'available, the RAM estimate for new programs without swapping|||available, lượng RAM ước tính cho chương trình mới mà không cần swap',
+              'buff/cache, because the cache must be cleared before reuse|||buff/cache vì cần xoá cache trước khi dùng lại RAM',
               'used plus buff/cache, because both are in use|||used cộng buff/cache, vì cả hai đều đang bị dùng',
             ],
             correctIndex: 1,
@@ -2264,7 +2264,7 @@ ${slide('lx-05', 29, 'Bảng tra nhanh Chương 5 (2/2)')}
             question: 'An API run by systemd logs "OSError: [Errno 24] Too many open files" under load. On that server, "ulimit -n" in your SSH session prints 1024. What is the correct fix?|||Một API chạy bởi systemd ghi log "OSError: [Errno 24] Too many open files" khi tải cao. Trên máy đó, "ulimit -n" trong phiên SSH của bạn in ra 1024. Cách sửa đúng là gì?',
             options: [
               'Run "ulimit -n 65535" in your SSH session and restart nothing|||Chạy "ulimit -n 65535" trong phiên SSH của bạn và không khởi động lại gì',
-              'Check /proc/PID/fd for a leak, then set LimitNOFILE= in the service unit and restart it|||Kiểm /proc/PID/fd xem có rò rỉ không, rồi đặt LimitNOFILE= trong unit của dịch vụ và khởi động lại nó',
+              'Check for descriptor leaks. Adjust LimitNOFILE= and restart if needed.|||Tìm chỗ rò rỉ descriptor rồi chỉnh LimitNOFILE= và restart nếu cần.',
               'Add RAM, because Errno 24 means the machine is out of memory|||Thêm RAM, vì Errno 24 nghĩa là máy hết bộ nhớ',
               'Send kill -HUP so the service reloads with a new limit|||Gửi kill -HUP để dịch vụ nạp lại với trần mới',
             ],
@@ -2273,35 +2273,35 @@ ${slide('lx-05', 29, 'Bảng tra nhanh Chương 5 (2/2)')}
             explanation: 'EN: Limits are per process and inherited at start. Your shell’s ulimit affects your shell and its children, not a service systemd already started; its limit comes from LimitNOFILE= (read the live value in /proc/PID/limits). Errno 24 is EMFILE — descriptors, not memory — and a steadily growing fd count means a leak a bigger limit only postpones.|||VI: Giới hạn là theo từng tiến trình và được thừa kế lúc khởi động. ulimit trong shell của bạn chỉ tác động shell đó và con của nó, không phải một dịch vụ systemd đã khởi động sẵn; giới hạn của nó đến từ LimitNOFILE= (đọc giá trị thật trong /proc/PID/limits). Errno 24 là EMFILE — bộ mô tả file, không phải bộ nhớ — và số fd tăng đều nghĩa là rò rỉ, nâng trần chỉ hoãn cú sập.',
           },
           {
-            question: 'A script (not an interactive shell, no set -m) runs: sleep 100 & p=$!; kill -INT $p; wait $p; echo $? — what is printed, and when?|||Một script (không phải shell tương tác, không có set -m) chạy: sleep 100 & p=$!; kill -INT $p; wait $p; echo $? — nó in gì, và khi nào?',
+            question: 'On Ubuntu 24.04 a Bash script with job control off runs sleep 100 & p=$!; sleep 0.1; kill -INT "$p"; wait "$p"; echo $?. The first sleep has started by the time kill runs. What is printed, and when?|||Trên Ubuntu 24.04, script Bash tắt job control chạy sleep 100 & p=$!; sleep 0.1; kill -INT "$p"; wait "$p"; echo $?. Khi kill chạy, lệnh sleep đầu tiên đã bắt đầu. Script in gì và khi nào?',
             options: [
-              '130, immediately|||130, ngay lập tức',
-              '2, immediately|||2, ngay lập tức',
-              '143, immediately|||143, ngay lập tức',
-              '0, after about 100 seconds — background jobs of a non-interactive shell start with SIGINT ignored|||0, sau khoảng 100 giây — job nền của một shell không tương tác khởi động với SIGINT bị lờ đi',
+              '130 immediately, because SIGINT ends sleep|||130 ngay vì SIGINT kết thúc sleep',
+              '2 immediately, the number of the signal sent|||2 ngay, tức số hiệu tín hiệu vừa gửi',
+              '143 immediately, because kill defaults to TERM|||143 ngay vì kill mặc định gửi TERM',
+              '0 after about 100 seconds, because sleep ignores SIGINT|||0 sau khoảng 100 giây vì sleep bỏ qua SIGINT',
             ],
             correctIndex: 3,
             points: 1,
             explanation: 'EN: Measured while writing this chapter: without job control, bash starts background jobs with SIGINT and SIGQUIT ignored (visible in SigIgn), so the sleep simply finishes and exits 0. With set -m, or from an interactive shell, the same code prints 130 = 128+2 — the tempting answer. Use TERM to stop a script’s helpers.|||VI: Đo thật khi viết chương này: không có điều khiển job, bash khởi động job nền với SIGINT và SIGQUIT bị lờ (thấy được trong SigIgn), nên sleep cứ thế chạy hết và thoát với 0. Có set -m, hoặc từ shell tương tác, cùng đoạn mã in ra 130 = 128+2 — đáp án hấp dẫn. Hãy dùng TERM để dừng tiến trình phụ của script.',
           },
           {
-            question: "Your Next.js server holds port 3000. pkill -f 'next start' returns 1 and the port is still busy. Which command stops it?|||Server Next.js của bạn giữ cổng 3000. pkill -f 'next start' trả về 1 và cổng vẫn bận. Lệnh nào dừng được nó?",
+            question: "On Ubuntu your Next.js process named next-server listens on TCP port 3000. pkill -f 'next start' returns 1. Which command sends TERM to the listener by port?|||Trên Ubuntu, tiến trình Next.js tên next-server đang nghe cổng TCP 3000. pkill -f 'next start' trả mã 1. Lệnh nào tìm theo cổng và gửi TERM tới tiến trình đang nghe?",
             options: [
-              'lsof -ti:3000 | xargs -r kill|||lsof -ti:3000 | xargs -r kill',
-              'pkill -f "next start" -9|||pkill -f "next start" -9',
-              'killall next|||killall next',
-              'kill -l 3000|||kill -l 3000',
+              'lsof -tiTCP:3000 -sTCP:LISTEN | xargs -r kill',
+              'pkill -9 -f "next start"|||pkill -9 -f "next start"',
+              'lsof -tiTCP:3000 -sTCP:ESTABLISHED | xargs -r kill',
+              'lsof -tiTCP:3000 -sTCP:LISTEN | xargs -r kill -l',
             ],
             correctIndex: 0,
             points: 1,
-            explanation: 'EN: The process renamed itself (process.title = "next-server (v…)"), so no pattern containing "next start" matches — adding -9 changes the signal, not the match, and killall needs the exact name. A port has exactly one owner: lsof -t prints its PID and xargs -r sends TERM only if one was found. kill -l 3000 just asks for a signal name.|||VI: Tiến trình đã tự đổi tên (process.title = "next-server (v…)"), nên mẫu nào chứa "next start" cũng không khớp — thêm -9 chỉ đổi tín hiệu chứ không đổi việc khớp, còn killall cần đúng tên. Một cổng chỉ có đúng một chủ: lsof -t in PID của nó và xargs -r chỉ gửi TERM khi tìm thấy. kill -l 3000 chỉ hỏi tên một tín hiệu.',
+            explanation: 'EN: The process title no longer contains “next start”. Changing the signal does not fix the match. lsof selects TCP listeners on port 3000 and -t prints their PIDs. xargs -r runs kill only when it gets a PID. ESTABLISHED selects active connections, and kill -l lists signals.|||VI: Tên tiến trình giờ không còn “next start”. Đổi tín hiệu vẫn không giúp khớp tên. lsof chọn tiến trình đang nghe TCP ở cổng 3000, còn -t in PID. xargs -r chỉ chạy kill khi nhận được PID. ESTABLISHED chọn kết nối đang hoạt động, còn kill -l liệt kê tín hiệu.',
           },
           {
             question: 'In an interactive bash you start: "sleep 501 &", "nohup sleep 502 &", "sleep 503 &" followed by "disown -h %3", and "setsid sleep 504 &". Then the terminal hangs up (SIGHUP). Which sleeps are still running?|||Trong bash tương tác bạn chạy: "sleep 501 &", "nohup sleep 502 &", "sleep 503 &" rồi "disown -h %3", và "setsid sleep 504 &". Sau đó terminal gác máy (SIGHUP). Những sleep nào còn chạy?',
             options: [
-              'None — a hang-up kills everything started from that terminal|||Không cái nào — gác máy giết mọi thứ khởi động từ terminal đó',
+              'None, because closing the terminal ends every job it started|||Không còn lệnh nào vì đóng terminal sẽ dừng hết job đã chạy',
               'Only 504, because only setsid really detaches|||Chỉ 504, vì chỉ setsid mới thật sự tách rời',
-              '502, 503 and 504 — only the plain & job dies|||502, 503 và 504 — chỉ job & trơn là chết',
+              '502, 503 and 504 survive. Bash sends SIGHUP to the plain background job.|||502, 503 và 504 còn chạy. Bash gửi SIGHUP cho job chỉ chạy nền bằng &.',
               'All four, because background jobs do not receive SIGHUP|||Cả bốn, vì job nền không nhận SIGHUP',
             ],
             correctIndex: 2,
@@ -2309,10 +2309,10 @@ ${slide('lx-05', 29, 'Bảng tra nhanh Chương 5 (2/2)')}
             explanation: 'EN: Recorded in a real pty: bash forwards SIGHUP to its jobs; nohup makes 502 ignore it, disown -h stops bash from sending it to 503, and setsid put 504 in a session of its own. Only 501 died. "All four" is the classic misconception that & means detached.|||VI: Ghi trong một pty thật: bash chuyển tiếp SIGHUP tới các job của nó; nohup làm 502 lờ nó đi, disown -h khiến bash không gửi nó tới 503, còn setsid đặt 504 vào một phiên riêng. Chỉ 501 chết. "Cả bốn" là ngộ nhận kinh điển rằng & nghĩa là đã tách rời.',
           },
           {
-            question: 'A script starts three background jobs saving p1, p2, p3 from $! (in that order; p1 succeeded, p3 exited with status 3), then runs a bare "wait", then "wait $p1". What does "wait $p1" do?|||Một script khởi động ba job nền, lưu p1, p2, p3 từ $! (theo thứ tự đó; p1 thành công, p3 thoát với trạng thái 3), rồi chạy "wait" trần, rồi "wait $p1". "wait $p1" làm gì?',
+            question: 'In Bash 5.2 on Ubuntu, a script starts three background jobs, saving p1, p2, p3 from $! in that order. The first succeeds and the third exits with status 3. The script runs a bare wait, then wait "$p1". What does the second wait do?|||Trong Bash 5.2 trên Ubuntu, script chạy ba job nền, lần lượt lưu $! vào p1, p2, p3. Job đầu thành công, job thứ ba trả mã 3. Script chạy wait không đối số, rồi wait "$p1". Lệnh wait thứ hai làm gì?',
             options: [
               'Returns 0, the status of p1|||Trả về 0, trạng thái của p1',
-              'Prints "wait: pid … is not a child of this shell" and returns 127|||In "wait: pid … is not a child of this shell" và trả về 127',
+              'It says p1 is not a child and returns 127.|||Báo p1 không phải tiến trình con, mã 127.',
               'Returns 3, the status of the failed job p3|||Trả về 3, trạng thái của job hỏng p3',
               'Blocks forever, because p1 has already finished|||Chặn mãi mãi, vì p1 đã xong từ trước',
             ],
@@ -2323,10 +2323,10 @@ ${slide('lx-05', 29, 'Bảng tra nhanh Chương 5 (2/2)')}
           {
             question: 'A container whose PID 1 is "sleep 300" (no --init, no signal handler) is stopped with "docker stop -t 10". What do you observe?|||Một container có PID 1 là "sleep 300" (không --init, không bộ xử lý tín hiệu) bị dừng bằng "docker stop -t 10". Bạn quan sát thấy gì?',
             options: [
-              'It takes the full 10 seconds and exits with 137|||Nó mất trọn 10 giây và thoát với mã 137',
-              'It stops at once with 143|||Nó dừng ngay với mã 143',
-              'It stops at once with 0|||Nó dừng ngay với mã 0',
-              'It stops at once with 130|||Nó dừng ngay với mã 130',
+              'After about 10 seconds, exit status 137|||Sau khoảng 10 giây, mã thoát 137',
+              'Immediately with 143 after SIGTERM|||Thoát ngay với mã 143 sau SIGTERM',
+              'Immediately with 0 after a clean shutdown|||Thoát ngay với mã 0 khi dừng bình thường',
+              'Immediately with 130 after SIGINT|||Thoát ngay với mã 130 sau SIGINT',
             ],
             correctIndex: 0,
             points: 1,

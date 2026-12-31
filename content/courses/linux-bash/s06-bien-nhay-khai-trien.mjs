@@ -2882,8 +2882,8 @@ ${slide('lx-06', 30, 'Bảng tra nhanh Chương 6')}
             question: 'n=3; for i in {1..$n}; do echo "$i"; done — what does bash print?|||n=3; for i in {1..$n}; do echo "$i"; done — bash in ra gì?',
             options: [
               '1, 2 and 3 on three lines|||1, 2 và 3 trên ba dòng',
-              'Nothing — the loop runs zero times|||Không gì cả — vòng lặp chạy 0 lần',
-              'One line: {1..3}|||Một dòng: {1..3}',
+              'No output because the loop runs zero times|||Không in gì vì vòng lặp chạy 0 lần',
+              'One line containing the text {1..3}|||Một dòng chứa nguyên văn {1..3}',
               'An error: bad substitution|||Một lỗi: bad substitution',
             ],
             correctIndex: 2,
@@ -2927,10 +2927,10 @@ ${slide('lx-06', 30, 'Bảng tra nhanh Chương 6')}
             explanation: 'EN: %% removes the LONGEST match of .* from the right, i.e. everything from the first dot: backup. # removes the SHORTEST match of *. from the left, i.e. up to the first dot: tar.gz (tested). "backup.tar" is the single-% result, "gz" is ##*. — the doubled/single and #/% pairs are exactly what the question tests.|||VI: %% gỡ chỗ khớp DÀI NHẤT của .* tính từ phải, tức mọi thứ từ dấu chấm đầu tiên: còn backup. # gỡ chỗ khớp NGẮN NHẤT của *. tính từ trái, tức tới dấu chấm đầu tiên: còn tar.gz (đã thử). "backup.tar" là kết quả của một dấu %, "gz" là của ##*. — câu này kiểm đúng hai cặp đơn/đôi và #/%.',
           },
           {
-            question: 'The .env on the server contains DATABASE_URL= (empty). The script begins with : "${DATABASE_URL?missing}". What happens?|||File .env trên máy chủ có DATABASE_URL= (rỗng). Script mở đầu bằng : "${DATABASE_URL?missing}". Chuyện gì xảy ra?',
+            question: 'A Bash script loads a configuration file that sets DATABASE_URL= (empty). It then runs : "${DATABASE_URL?missing}". What happens?|||Script Bash nạp file cấu hình có dòng DATABASE_URL= (giá trị rỗng). Sau đó script chạy : "${DATABASE_URL?missing}". Chuyện gì xảy ra?',
             options: [
               'The script stops with "DATABASE_URL: missing"|||Script dừng với "DATABASE_URL: missing"',
-              'Nothing is caught: the variable is set (to empty), so the script carries on with an empty URL|||Không bắt được gì: biến ĐÃ đặt (bằng rỗng), nên script chạy tiếp với URL rỗng',
+              'The script continues with an empty URL.|||Script chạy tiếp với DATABASE_URL rỗng.',
               'DATABASE_URL becomes the string "missing"|||DATABASE_URL thành chuỗi "missing"',
               'A syntax error, because ? needs a colon|||Lỗi cú pháp, vì ? cần dấu hai chấm',
             ],
@@ -2943,7 +2943,7 @@ ${slide('lx-06', 30, 'Bảng tra nhanh Chương 6')}
             options: [
               'Nothing is printed, because "10" sorts before "9"|||Không in gì, vì "10" đứng trước "9" theo thứ tự chuỗi',
               'bash: [: integer expression expected',
-              'It prints "lon" — and a file named 9 appears in the directory|||In ra "lon" — và trong thư mục xuất hiện một file tên 9',
+              'It prints "lon" and creates a file named 9.|||In "lon" và tạo file tên 9.',
               'It prints "lon" because 10 > 9|||In ra "lon" vì 10 > 9',
             ],
             correctIndex: 2,
@@ -2965,10 +2965,10 @@ ${slide('lx-06', 30, 'Bảng tra nhanh Chương 6')}
           {
             question: 'In a function: local out=$(git rev-parse HEAD) || return 1 — run outside any git repository. What happens?|||Trong một hàm: local out=$(git rev-parse HEAD) || return 1 — chạy ở chỗ không phải kho git. Chuyện gì xảy ra?',
             options: [
-              'The function returns 1|||Hàm trả về 1',
-              'The whole script exits|||Cả script thoát',
+              'The function returns 1 because git fails.|||Hàm trả mã 1 vì git thất bại.',
+              'The script exits as soon as git reports an error.|||Script thoát ngay khi git báo lỗi.',
               'out holds the error message and the function returns 1|||out chứa thông báo lỗi và hàm trả về 1',
-              'return 1 never runs: $? comes from local, which succeeded; out is empty and the function carries on|||return 1 không bao giờ chạy: $? là của lệnh local, vốn thành công; out rỗng và hàm chạy tiếp',
+              'out is empty and execution continues past the line.|||out rỗng và hàm chạy tiếp sau dòng đó.',
             ],
             correctIndex: 3,
             points: 1,
@@ -2990,9 +2990,9 @@ ${slide('lx-06', 30, 'Bảng tra nhanh Chương 6')}
             question: 'deploy.sh contains env=${1,,} and works on the Ubuntu VPS. On your Mac you run /bin/bash deploy.sh PROD. What happens?|||deploy.sh có dòng env=${1,,} và chạy tốt trên VPS Ubuntu. Trên Mac bạn chạy /bin/bash deploy.sh PROD. Chuyện gì xảy ra?',
             options: [
               'It works: env becomes prod|||Chạy được: env thành prod',
-              'deploy.sh: … ${1,,}: bad substitution — /bin/bash on macOS is 3.2, and case conversion arrived in bash 4|||deploy.sh: … ${1,,}: bad substitution — /bin/bash của macOS là bản 3.2, còn đổi hoa thường có từ bash 4',
-              'zsh: bad substitution, because the Mac always runs zsh|||zsh: bad substitution, vì Mac lúc nào cũng chạy zsh',
-              'env is silently empty|||env âm thầm rỗng',
+              'Bash reports bad substitution for ${1,,}.|||Bash báo bad substitution cho ${1,,}.',
+              'zsh reports bad substitution because it is the default shell.|||zsh báo bad substitution vì nó là shell mặc định.',
+              'Bash sets env to an empty string and continues.|||Bash gán chuỗi rỗng cho env rồi chạy tiếp.',
             ],
             correctIndex: 1,
             points: 1,

@@ -2581,10 +2581,10 @@ ${slide('lx-10', 27, 'Bảng tra nhanh Chương 10 (2/2)')}
           {
             question: 'On the server, touch /data/sess/new fails with "No space left on device", yet df -h /data prints "tmpfs 64M 0 64M 0% /data". Which command shows the cause?|||Trên máy chủ, touch /data/sess/new hỏng với "No space left on device", vậy mà df -h /data in ra "tmpfs 64M 0 64M 0% /data". Lệnh nào cho thấy nguyên nhân?',
             options: [
-              'du -sh /data — it will show which files use the 64M|||du -sh /data — nó sẽ cho thấy file nào đang dùng 64M',
-              'lsof +L1 — a deleted file is still open|||lsof +L1 — có một file đã xoá mà vẫn đang mở',
-              'df -i /data — it prints IUse% 100%: the inode table is full while the bytes are free|||df -i /data — nó in IUse% 100%: bảng inode đầy trong khi byte còn trống',
-              'sudo tune2fs -m 1 — the root reserve is blocking ordinary users|||sudo tune2fs -m 1 — phần dự trữ cho root đang chặn người dùng thường',
+              'du -sh /data to find the files using all 64 MiB|||du -sh /data để tìm file dùng hết 64 MiB',
+              'lsof +L1 to check for deleted files still open|||lsof +L1 để tìm file đã xoá nhưng còn mở',
+              'df -i /data to check whether the inode count is exhausted|||df -i /data để kiểm tra xem đã hết inode chưa',
+              'tune2fs -m 1 to reduce the space reserved for root|||tune2fs -m 1 để giảm dung lượng dành riêng cho root',
             ],
             correctIndex: 2,
             points: 1,
@@ -2615,19 +2615,19 @@ ${slide('lx-10', 27, 'Bảng tra nhanh Chương 10 (2/2)')}
             explanation: 'EN: Without -h, sort compares text character by character: "1…" < "2…" < "3…" < "4…", so the measured order was 165M, 207M, 3.1M, 40M and tail -1 takes 40M var/log. "207M var" is what sort -h would put last (the total), and 165M var/lib is the real answer the script wanted. Use sort -h whenever du -h produced the sizes.|||VI: Thiếu -h, sort so theo CHỮ từng ký tự: "1…" < "2…" < "3…" < "4…", nên thứ tự đo được là 165M, 207M, 3.1M, 40M và tail -1 lấy 40M var/log. "207M var" là thứ sort -h sẽ đặt cuối (dòng tổng), còn 165M var/lib mới là đáp án script muốn tìm. Hễ du -h sinh ra kích thước thì dùng sort -h.',
           },
           {
-            question: 'The deploy guard is: free_gb=$(df -BG --output=avail / | tail -1 | tr -dc 0-9); (( free_gb >= 5 )) || die "only ${free_gb}GB". The disk has 4.01 GB free. What happens?|||Chốt chặn deploy là: free_gb=$(df -BG --output=avail / | tail -1 | tr -dc 0-9); (( free_gb >= 5 )) || die "only ${free_gb}GB". Đĩa còn 4,01 GB trống. Chuyện gì xảy ra?',
+            question: 'The deploy guard is free_gb=$(df -BG --output=avail / | tail -1 | tr -dc 0-9); (( free_gb >= 5 )) || die "only ${free_gb}GB". GNU df sees 4.01 GiB available. What happens?|||Script deploy kiểm tra dung lượng bằng free_gb=$(df -BG --output=avail / | tail -1 | tr -dc 0-9); (( free_gb >= 5 )) || die "only ${free_gb}GB". GNU df thấy còn trống 4,01 GiB. Chuyện gì xảy ra?',
             options: [
               'die runs: "only 4GB"|||die chạy: "only 4GB"',
-              'The guard passes: df -BG rounds up and prints 5G|||Chốt cho qua: df -BG làm tròn lên và in ra 5G',
+              'The guard passes because df -BG rounds up to 5G.|||Điều kiện đạt vì df -BG làm tròn lên 5G.',
               'bash reports a syntax error because 4.01 is not an integer|||bash báo lỗi cú pháp vì 4.01 không phải số nguyên',
               'df prints 4.01G and tr turns it into 401, so the guard passes|||df in 4.01G và tr biến nó thành 401, nên chốt cho qua',
             ],
             correctIndex: 1,
             points: 1,
-            explanation: 'EN: GNU df rounds block counts UP to the unit: measured, a filesystem with 2 MB free printed "1G" with -BG and "2M" with -BM. So 4.01 GB becomes 5, the test passes and the deploy starts on a disk that may fill mid-build. df -BG never prints decimals, which rules out the other two. Compare in MB (-BM) or bytes (-B1).|||VI: GNU df làm tròn số khối LÊN theo đơn vị: đo thật, một hệ thống file còn 2 MB in "1G" với -BG và "2M" với -BM. Nên 4,01 GB thành 5, phép kiểm qua và deploy khởi chạy trên một cái đĩa có thể đầy giữa lúc dựng. df -BG không bao giờ in số thập phân, nên hai phương án còn lại bị loại. Hãy so bằng MB (-BM) hoặc byte (-B1).',
+            explanation: 'EN: GNU df -BG reports available space in units of 1 GiB and rounds up. With 4.01 GiB free it prints 5G, so tr leaves 5 and the guard passes. It does not print a decimal fraction. Use -B1 and compare bytes for an exact threshold.|||VI: GNU df -BG báo dung lượng trống theo đơn vị 1 GiB và làm tròn lên. Khi còn 4,01 GiB, lệnh in 5G nên tr giữ lại 5 và điều kiện đạt. Lệnh không in phần thập phân. Bạn dùng -B1 rồi so sánh số byte nếu cần ngưỡng chính xác.',
           },
           {
-            question: 'After apt-get remove -y nginx-light, dpkg -l still lists "ii nginx" and "ii nginx-common", and /etc/nginx still exists. Which one command removes those leftover packages AND their configuration?|||Sau apt-get remove -y nginx-light, dpkg -l vẫn còn "ii nginx" và "ii nginx-common", và /etc/nginx vẫn còn đó. Lệnh nào gỡ được các gói còn sót ĐỒNG THỜI cả cấu hình của chúng?',
+            question: 'After apt-get remove -y nginx-light, apt reports that nginx and nginx-common were installed automatically and are no longer required. Which command also removes their package configuration?|||Sau apt-get remove -y nginx-light, apt báo nginx và nginx-common được cài tự động và giờ không còn cần nữa. Lệnh nào gỡ cả hai gói lẫn cấu hình của chúng?',
             options: [
               'apt-get remove -y nginx-light again|||apt-get remove -y nginx-light thêm lần nữa',
               'apt clean|||apt clean',
@@ -2651,7 +2651,7 @@ ${slide('lx-10', 27, 'Bảng tra nhanh Chương 10 (2/2)')}
             explanation: 'EN: The version is offered by noble-security, and "kept back" is exactly how a hold looks in the measurement. Holds never expire and unattended-upgrades skips held packages too, so the fix waits for a human. full-upgrade also respects holds; "kept back" can mean a dependency problem in general, but here the hold is the known cause. Audit with apt-mark showhold.|||VI: Phiên bản đó do noble-security cung cấp, và "kept back" chính là hình dạng của một lệnh giữ trong phép đo. Lệnh giữ không bao giờ hết hạn và unattended-upgrades cũng bỏ qua gói bị giữ, nên bản vá chờ một con người. full-upgrade cũng tôn trọng lệnh giữ; "kept back" nói chung có thể do phụ thuộc, nhưng ở đây nguyên nhân đã biết là lệnh giữ. Hãy rà bằng apt-mark showhold.',
           },
           {
-            question: 'On a Mac, a script runs: sha256sum -c --ignore-missing SHA256SUMS && echo "OK, flashing the ISO". Because of a typo, none of the files named in SHA256SUMS is present. What happens (measured on macOS 27)?|||Trên Mac, một script chạy: sha256sum -c --ignore-missing SHA256SUMS && echo "OK, flashing the ISO". Do gõ nhầm, không file nào có tên trong SHA256SUMS có mặt. Chuyện gì xảy ra (đo trên macOS 27)?',
+            question: 'On macOS 27, a script runs /sbin/sha256sum -c --ignore-missing SHA256SUMS && echo "OK, flashing the ISO". The checksum list is valid but none of its files are present. What happens?|||Trên macOS 27, script chạy /sbin/sha256sum -c --ignore-missing SHA256SUMS && echo "OK, flashing the ISO". Danh sách checksum hợp lệ nhưng không có file nào trong danh sách ở đó. Chuyện gì xảy ra?',
             options: [
               'sha256sum prints "no file was verified", exits 1, and the echo does not run|||sha256sum in "no file was verified", thoát 1, và echo không chạy',
               'sha256sum prints nothing, exits 0, and "OK, flashing the ISO" is printed|||sha256sum chẳng in gì, thoát 0, và "OK, flashing the ISO" được in ra',
@@ -2663,11 +2663,11 @@ ${slide('lx-10', 27, 'Bảng tra nhanh Chương 10 (2/2)')}
             explanation: 'EN: macOS has a BSD sha256sum (/sbin/sha256sum, "sha256sum (Darwin) 1.0") that accepts GNU-format lists; measured with --ignore-missing and no file present, it printed nothing and exited 0. Option A is what GNU sha256sum on Linux does — which is why the difference is dangerous. On a Mac use shasum -a 256 -c --ignore-missing, which exits 1 ("no file was verified").|||VI: macOS có một sha256sum bản BSD (/sbin/sha256sum, "sha256sum (Darwin) 1.0") đọc được danh sách định dạng GNU; đo với --ignore-missing và không file nào có mặt, nó không in gì và thoát 0. Phương án A là thứ GNU sha256sum trên Linux làm — chính vì vậy khác biệt này nguy hiểm. Trên Mac hãy dùng shasum -a 256 -c --ignore-missing, lệnh này thoát 1 ("no file was verified").',
           },
           {
-            question: 'The worker service died overnight. journalctl -u worker -p err prints "-- No entries --", and the service is inactive. What is the most likely explanation, and the next command?|||Dịch vụ worker chết trong đêm. journalctl -u worker -p err in "-- No entries --", và dịch vụ đang inactive. Giải thích khả dĩ nhất và lệnh tiếp theo là gì?',
+            question: 'The worker hit its MemoryMax overnight. You can read the persistent journal, but journalctl -u worker -p err prints "-- No entries --". What could explain the missing entries, and what do you check next?|||Đêm qua worker chạm giới hạn MemoryMax. Bạn đọc được journal lưu trên đĩa, nhưng journalctl -u worker -p err in "-- No entries --". Vì sao có thể thiếu log và bạn kiểm tra gì tiếp?',
             options: [
               'The journal is volatile and was lost; nothing can be recovered|||Journal chỉ nằm trong RAM và đã mất; chẳng khôi phục được gì',
               'The service logs to a file, so journalctl cannot see it; read /var/log/worker.log|||Dịch vụ ghi ra file nên journalctl không thấy; hãy đọc /var/log/worker.log',
-              'It was killed, and systemd logs the OOM kill at notice (5) and the exit at warning (4); drop -p, and check journalctl -k|||Nó bị giết, và systemd ghi lần OOM ở mức notice (5), dòng thoát ở mức warning (4); bỏ -p, và kiểm journalctl -k',
+              'The filter can hide OOM events. Drop -p and check journalctl -k.|||Bộ lọc có thể che sự kiện OOM. Bỏ -p và xem journalctl -k.',
               'journalctl needs sudo to show error-level lines|||journalctl cần sudo mới hiện được các dòng mức lỗi',
             ],
             correctIndex: 2,
@@ -2677,7 +2677,7 @@ ${slide('lx-10', 27, 'Bảng tra nhanh Chương 10 (2/2)')}
           {
             question: 'Your app opens app.log once and keeps writing. logrotate uses "rotate 3 / create 0640 root root" with no postrotate. After a forced rotation, wc -l shows app.log at 0 lines and app.log.1 growing from 10 to 20. What fixes it?|||Ứng dụng của bạn mở app.log một lần rồi cứ thế ghi. logrotate dùng "rotate 3 / create 0640 root root" và không có postrotate. Sau một lần ép xoay vòng, wc -l cho thấy app.log đứng ở 0 dòng còn app.log.1 tăng từ 10 lên 20. Cách nào sửa được?',
             options: [
-              'Add a postrotate that sends the app a signal it handles by reopening the file (or use copytruncate)|||Thêm một postrotate gửi cho ứng dụng một tín hiệu mà nó xử lý bằng cách mở lại file (hoặc dùng copytruncate)',
+              'Use postrotate to tell the app to reopen app.log.|||Dùng postrotate để yêu cầu ứng dụng mở lại app.log.',
               'Add compress so the old file stops growing|||Thêm compress để file cũ thôi lớn lên',
               'Change create 0640 to create 0666 so the app can write to the new file|||Đổi create 0640 thành create 0666 để ứng dụng ghi được vào file mới',
               'Add missingok and notifempty|||Thêm missingok và notifempty',
@@ -2689,14 +2689,14 @@ ${slide('lx-10', 27, 'Bảng tra nhanh Chương 10 (2/2)')}
           {
             question: 'A backup job in a container has cron "0 7 * * *", meant for 07:00 Vietnam time, but runs at 14:00. docker run --rm -e TZ=Asia/Ho_Chi_Minh ubuntu:24.04 date prints "Mon Sep 28 15:23:57 Asia 2026" while the Mac says 22:23. What is going on?|||Một việc sao lưu trong container có cron "0 7 * * *", định chạy lúc 07:00 giờ Việt Nam, nhưng lại chạy lúc 14:00. docker run --rm -e TZ=Asia/Ho_Chi_Minh ubuntu:24.04 date in "Mon Sep 28 15:23:57 Asia 2026" trong khi Mac báo 22:23. Chuyện gì đang xảy ra?',
             options: [
-              'The image has no tzdata, so TZ=Asia/Ho_Chi_Minh is silently ignored and the clock stays UTC; install tzdata (or write the cron in UTC: 0 0 * * *)|||Ảnh không có tzdata, nên TZ=Asia/Ho_Chi_Minh bị lặng lẽ bỏ qua và đồng hồ vẫn là UTC; cài tzdata (hoặc viết cron theo UTC: 0 0 * * *)',
+              'Without tzdata, the image lacks the zone file and uses UTC.|||Thiếu tzdata nên image không có file múi giờ và dùng UTC.',
               'The time zone is right; "Asia" is just how date abbreviates it|||Múi giờ đúng rồi; "Asia" chỉ là cách date viết tắt nó',
               'TZ only takes effect after the container restarts twice|||TZ chỉ có hiệu lực sau khi container khởi động lại hai lần',
               'Use TZ=UTC+7, the POSIX way to say Vietnam time|||Dùng TZ=UTC+7, cách viết giờ Việt Nam theo POSIX',
             ],
             correctIndex: 0,
             points: 1,
-            explanation: 'EN: 15:23 is exactly UTC when the Mac shows 22:23 (+07), so nothing was converted — the label "Asia" appears because the zone file does not exist and date falls back to UTC with no error. 07:00 UTC is 14:00 in Vietnam, which matches the symptom. TZ=UTC+7 is the tempting trap: POSIX signs are reversed, and it measured 08:23, fourteen hours away from Vietnam.|||VI: 15:23 đúng bằng giờ UTC khi Mac hiện 22:23 (+07), nên chẳng có gì được đổi — nhãn "Asia" hiện ra vì file múi giờ không tồn tại và date rơi về UTC mà không báo lỗi. 07:00 UTC là 14:00 ở Việt Nam, khớp đúng triệu chứng. TZ=UTC+7 là cái bẫy hấp dẫn: dấu của POSIX bị ngược, và đo ra 08:23, lệch mười bốn tiếng so với Việt Nam.',
+            explanation: 'EN: The image lacks the zone file for Asia/Ho_Chi_Minh. The clock shows UTC even though the label says Asia. A 07:00 UTC job runs at 14:00 in Vietnam. Install tzdata and configure the timezone for cron, or schedule 00:00 UTC for 07:00 in Vietnam. POSIX TZ offsets use the opposite sign, so UTC+7 gives UTC−7.|||VI: Image thiếu file múi giờ Asia/Ho_Chi_Minh. Đồng hồ hiện giờ UTC dù nhãn là Asia. Job chạy lúc 07:00 UTC tương ứng 14:00 ở Việt Nam. Bạn cài tzdata rồi đặt múi giờ cho cron, hoặc hẹn 00:00 UTC để chạy lúc 07:00 ở Việt Nam. POSIX dùng dấu ngược cho độ lệch TZ nên UTC+7 cho giờ UTC−7.',
           },
         ],
       },

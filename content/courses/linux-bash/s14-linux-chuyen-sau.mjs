@@ -2582,16 +2582,16 @@ ${slide('lx-14', 31, 'Bảng tra nhanh Chương 14 (2/2)')}
         timeLimitSeconds: 900,
         questions: [
           {
-            question: 'A script runs for i in $(seq 100000); do echo "$i" >> out.txt; done and is slow. strace -f -c shows about 100,000 openat, 100,000 write and 200,000 close calls. Which rewrite makes the FEWEST system calls?|||Một script chạy for i in $(seq 100000); do echo "$i" >> out.txt; done và chậm. strace -f -c cho thấy khoảng 100.000 openat, 100.000 write và 200.000 close. Cách viết lại nào tạo ÍT system call NHẤT?',
+            question: 'A script runs for i in $(seq 100000); do echo "$i" >> out.txt; done. strace -f -c shows about 100,000 openat, 100,000 write and 200,000 close calls. Which rewrite appends the same lines with the fewest system calls?|||Script chạy for i in $(seq 100000); do echo "$i" >> out.txt; done. strace -f -c cho thấy khoảng 100.000 lần openat, 100.000 lần write và 200.000 lần close. Cách nào nối thêm đúng các dòng đó với ít lời gọi hệ thống nhất?',
             options: [
               'Keep the loop and add sync after done|||Giữ vòng lặp và thêm sync sau done',
               'Replace echo with printf "%s\\n" "$i" inside the same loop|||Thay echo bằng printf "%s\\n" "$i" trong cùng vòng lặp',
-              'seq 100000 > out.txt',
-              'Move the redirection after the loop: done > out.txt|||Dời chuyển hướng ra sau vòng lặp: done > out.txt',
+              'Run seq 100000 >> out.txt instead of the loop.|||Dùng seq 100000 >> out.txt thay cho vòng lặp.',
+              'Move the redirection after the loop: done >> out.txt|||Chuyển phần ghi file ra sau vòng lặp bằng done >> out.txt',
             ],
             correctIndex: 2,
             points: 1,
-            explanation: 'EN: Measured: seq 100000 > out.txt made 143 write calls in total, because seq buffers its output and writes 4 KiB at a time. Moving the redirection after done (the tempting answer) removes the open/close pairs but bash still writes each line separately — about 100,143 writes. printf changes nothing about the count, and sync adds calls.|||VI: Đo thật: seq 100000 > out.txt chỉ tốn tổng cộng 143 lần write, vì seq gom output vào bộ đệm và ghi mỗi lần 4 KiB. Dời chuyển hướng ra sau done (phương án hấp dẫn) bỏ được các cặp open/close nhưng bash vẫn ghi từng dòng một — khoảng 100.143 lần write. printf không đổi được số lần gọi, còn sync thì thêm lời gọi.',
+            explanation: 'EN: seq 100000 >> out.txt appends the numbers directly. seq buffers its output, so it can write many lines per system call. Moving >> after done avoids reopening the file on each iteration, but Bash still writes the lines individually. Changing echo to printf inside the loop keeps the repeated opens. sync adds work.|||VI: seq 100000 >> out.txt nối trực tiếp các số vào file. seq dùng bộ đệm nên ghi được nhiều dòng trong một lần gọi hệ thống. Đưa >> ra sau done giúp tránh mở lại file mỗi lượt, nhưng Bash vẫn ghi từng dòng. Thay echo bằng printf trong vòng lặp vẫn mở file nhiều lần. sync còn thêm việc cho hệ thống.',
           },
           {
             question: 'You load an nftables ruleset: policy drop on input, then iif "lo" accept and tcp dport { 22, 80, 443 } accept. Your SSH session still works, but apt update hangs and curl https://example.com ends with exit 28. Which line is missing?|||Bạn nạp một bộ luật nftables: policy drop ở input, rồi iif "lo" accept và tcp dport { 22, 80, 443 } accept. Phiên SSH vẫn chạy, nhưng apt update treo và curl https://example.com kết thúc với exit 28. Thiếu dòng nào?',
@@ -2606,35 +2606,35 @@ ${slide('lx-14', 31, 'Bảng tra nhanh Chương 14 (2/2)')}
             explanation: 'EN: Replies to connections the server opens (DNS answers, the web server answering curl) arrive on the input hook with a random local port, so policy drop discards them; measured: curl exit 28 with the rule missing, 200 after nft flush ruleset. SSH still works only because your incoming port 22 is explicitly accepted. ICMP (the tempting answer) is useful but not what carries HTTP or DNS replies.|||VI: Gói trả lời cho các kết nối do máy chủ mở ra (câu trả lời DNS, web server trả lời curl) đi vào móc input tới một cổng ngẫu nhiên, nên policy drop vứt chúng; đo thật: thiếu dòng này thì curl exit 28, nft flush ruleset xong thì 200. SSH vẫn chạy chỉ vì cổng 22 đi vào được cho phép rõ ràng. ICMP (phương án hấp dẫn) có ích nhưng không phải thứ mang gói trả lời HTTP hay DNS.',
           },
           {
-            question: 'A container restarts several times a day with Exited (137) and nothing in its log. Inside it, cat /sys/fs/cgroup/memory.events shows oom_kill 3. What killed it?|||Một container khởi động lại vài lần mỗi ngày với Exited (137) và log không có gì. Bên trong nó, cat /sys/fs/cgroup/memory.events cho thấy oom_kill 3. Cái gì đã giết nó?',
+            question: 'A container exits with status 137. The oom_kill counter in its cgroup memory.events rises from 2 to 3 at the same time. Which explanation fits both observations?|||Container thoát với mã 137. Cùng lúc đó, bộ đếm oom_kill trong memory.events của cgroup tăng từ 2 lên 3. Giải thích nào khớp với cả hai dấu hiệu?',
             options: [
               'docker stop timing out after 10 seconds and sending SIGKILL|||docker stop hết 10 giây chờ rồi gửi SIGKILL',
               'A segmentation fault in the application|||Một lỗi segmentation fault trong ứng dụng',
               'The host machine running out of RAM|||Máy chủ cạn RAM',
-              'The container reaching its own cgroup memory limit (memory.max, set by --memory)|||Container chạm trần bộ nhớ cgroup của chính nó (memory.max, do --memory đặt)',
+              'An OOM kill in the container’s cgroup|||Tiến trình trong cgroup bị OOM killer dừng',
             ],
             correctIndex: 3,
             points: 1,
-            explanation: 'EN: memory.events belongs to the container’s own cgroup; oom_kill counts kills inside that group because memory.max was hit (measured: 64M limit, 200 MB allocation → exit 137, oom_kill 1). A host-wide OOM would show in journalctl -k without the group limit being the cause; docker stop also gives 137 but does not touch oom_kill; a segfault is signal 11, exit 139.|||VI: memory.events thuộc cgroup riêng của container; oom_kill đếm những lần bị giết bên trong nhóm vì chạm memory.max (đo thật: trần 64M, xin 200 MB → exit 137, oom_kill 1). OOM của cả máy sẽ hiện trong journalctl -k chứ không phải do trần của nhóm; docker stop cũng cho 137 nhưng không làm tăng oom_kill; segfault là tín hiệu 11, mã 139.',
+            explanation: 'EN: An OOM killer killed a process in the cgroup. A Docker stop timeout can also give 137, but it does not increment oom_kill. A segmentation fault normally gives 139. Check the kernel log to distinguish a cgroup limit from host-wide memory pressure. The counter alone does not identify which limit was reached.|||VI: OOM killer đã dừng một tiến trình trong cgroup. Docker stop quá thời gian cũng có thể cho mã 137 nhưng không tăng oom_kill. Lỗi segmentation fault thường cho mã 139. Bạn xem log kernel để phân biệt giới hạn cgroup với tình trạng thiếu RAM trên cả máy chủ. Chỉ nhìn bộ đếm thì chưa biết giới hạn nào đã bị chạm.',
           },
           {
             question: 'An API container is slow, yet the host shows 30% CPU. cat /sys/fs/cgroup/cpu.stat inside the container shows nr_throttled rising by hundreds per minute. What is the most likely cause?|||Một container API chạy chậm, nhưng máy chủ chỉ 30% CPU. cat /sys/fs/cgroup/cpu.stat trong container cho thấy nr_throttled tăng hàng trăm mỗi phút. Nguyên nhân khả dĩ nhất?',
             options: [
-              'The disk is saturated|||Đĩa đang bão hoà',
-              'Its CPU quota (cpu.max, e.g. from --cpus) is used up each period and the kernel pauses it|||Hạn mức CPU của nó (cpu.max, ví dụ do --cpus) bị tiêu hết mỗi chu kỳ và nhân tạm dừng nó',
-              'Too many open files|||Mở quá nhiều file',
-              'The host needs more cores|||Máy chủ cần thêm lõi',
+              'The disk is saturated, so requests queue for reads.|||Đĩa quá tải nên yêu cầu đọc phải xếp hàng.',
+              'The container uses up its CPU quota each period.|||Container dùng hết hạn mức CPU mỗi chu kỳ.',
+              'The app has hit its limit on open file descriptors.|||Ứng dụng đã chạm giới hạn số file được mở.',
+              'The host runs out of cores during each request.|||Máy chủ thiếu lõi CPU mỗi khi xử lý yêu cầu.',
             ],
             correctIndex: 1,
             points: 1,
             explanation: 'EN: nr_throttled counts periods in which the group exhausted its quota and was paused (measured: cpu.max 20000/100000 gave 1.02 s of CPU in 5 s and nr_throttled 51). The host has idle CPU, so more cores (the tempting answer) would change nothing — the limit is artificial. Disk and file-descriptor problems do not increase this counter.|||VI: nr_throttled đếm số chu kỳ mà nhóm tiêu hết hạn mức và bị dừng (đo thật: cpu.max 20000/100000 cho 1,02 giây CPU trong 5 giây và nr_throttled 51). Máy chủ vẫn còn CPU rảnh, nên thêm lõi (phương án hấp dẫn) chẳng đổi được gì — cái trần là nhân tạo. Đĩa và bộ mô tả file không làm bộ đếm này tăng.',
           },
           {
-            question: 'On a 10-core VPS, top says the CPU is about 90% idle, but requests are slow. mpstat -P ALL 2 1 shows all 10.26 %usr and core 5 at 100.00 %usr; pidstat shows one python3 at 100% CPU. What will moving to a 20-core VPS do?|||Trên VPS 10 lõi, top nói CPU rảnh khoảng 90%, nhưng request chậm. mpstat -P ALL 2 1 cho thấy all 10.26 %usr và lõi 5 ở 100.00 %usr; pidstat cho thấy một tiến trình python3 100% CPU. Chuyển sang VPS 20 lõi sẽ ra sao?',
+            question: 'A single-threaded Python app runs on a 10-core VPS. top shows about 90% idle CPU, mpstat shows one core at 100% user time and pidstat shows python3 at 100%. What will doubling the core count alone do for this workload?|||Ứng dụng Python một luồng chạy trên VPS 10 lõi. top báo CPU rảnh khoảng 90%, mpstat cho thấy một lõi chạy mã người dùng ở mức 100% và pidstat báo python3 dùng 100% CPU. Nếu chỉ tăng gấp đôi số lõi thì tác vụ này sẽ ra sao?',
             options: [
               'Twice as fast, because there are twice as many cores|||Nhanh gấp đôi, vì gấp đôi số lõi',
               'Faster, because the idle cores absorb the load|||Nhanh hơn, vì các lõi rảnh sẽ gánh bớt tải',
-              'Almost nothing: the app is single-threaded and already uses one full core|||Gần như chẳng gì: ứng dụng chạy đơn luồng và đã dùng hết một lõi',
+              'Little change. The single worker already fills one core.|||Ít thay đổi vì một worker đã dùng hết một lõi.',
               'Slower, because of more context switches|||Chậm hơn, vì nhiều lần chuyển ngữ cảnh hơn',
             ],
             correctIndex: 2,
@@ -2644,7 +2644,7 @@ ${slide('lx-14', 31, 'Bảng tra nhanh Chương 14 (2/2)')}
           {
             question: 'During a burst, vmstat 1 shows r = 20 on a 10-core machine, /proc/pressure/cpu shows some avg10=31.37, and the 1-minute load average is only 1.94. What is the correct reading?|||Giữa một đợt tải, vmstat 1 cho thấy r = 20 trên máy 10 lõi, /proc/pressure/cpu cho thấy some avg10=31.37, còn load average 1 phút chỉ 1.94. Đọc thế nào mới đúng?',
             options: [
-              'The CPU is saturated: about half the runnable tasks wait, and tasks were stalled 31% of the last 10 s; the load average lags behind a burst|||CPU đang bão hoà: khoảng một nửa số tác vụ sẵn sàng phải chờ, và tác vụ bị treo 31% trong 10 giây qua; load average trễ so với một đợt tải đột ngột',
+              'CPU contention during a burst. Load averages lag.|||Nhiều tác vụ tranh CPU. Load phản ánh chậm.',
               'No problem: a load of 1.94 on 10 cores is low|||Không sao: load 1.94 trên 10 lõi là thấp',
               'Memory pressure, because PSI is above zero|||Áp lực bộ nhớ, vì PSI lớn hơn 0',
               'The disk is the bottleneck, because r counts I/O waits|||Đĩa là nút thắt, vì r đếm cả việc chờ I/O',
@@ -2654,12 +2654,12 @@ ${slide('lx-14', 31, 'Bảng tra nhanh Chương 14 (2/2)')}
             explanation: 'EN: r counts running plus runnable tasks (blocked I/O is column b), so 20 on 10 cores means a queue. PSI’s some avg10 reacts within seconds; the load average is an exponentially damped average that barely moved three seconds into the burst — trusting it (the tempting answer) is Gregg’s averaging trap. This PSI line is from /proc/pressure/cpu, not memory.|||VI: r đếm tác vụ đang chạy cộng sẵn sàng chạy (chờ I/O là cột b), nên 20 trên 10 lõi là có hàng chờ. some avg10 của PSI phản ứng trong vài giây; load average là trung bình giảm dần theo hàm mũ, ba giây sau khi tải ập tới gần như chưa nhúc nhích — tin vào nó (phương án hấp dẫn) là cái bẫy trung bình của Gregg. Dòng PSI này lấy từ /proc/pressure/cpu, không phải bộ nhớ.',
           },
           {
-            question: 'The database volume is at 100%. You run lvextend -L +10G vg_app/lv_db, it prints "successfully resized", yet df -h /srv/db still shows the old size at 100%. What now?|||Ổ của cơ sở dữ liệu đầy 100%. Bạn chạy lvextend -L +10G vg_app/lv_db, nó báo "successfully resized", vậy mà df -h /srv/db vẫn hiện cỡ cũ ở 100%. Giờ làm gì?',
+            question: 'The ext4 database volume is full. You run lvextend -L +10G vg_app/lv_db and it reports success, but df -h /srv/db still shows the old size at 100%. What now?|||Volume ext4 của cơ sở dữ liệu đã đầy. Bạn chạy lvextend -L +10G vg_app/lv_db và lệnh báo thành công, nhưng df -h /srv/db vẫn báo dung lượng cũ đã dùng 100%. Bạn làm gì tiếp?',
             options: [
               'Reboot so the kernel re-reads the partition table|||Khởi động lại để nhân đọc lại bảng phân vùng',
-              'Unmount /srv/db and remount it|||Tháo /srv/db rồi gắn lại',
+              'Unmount and remount /srv/db to detect the new size.|||Unmount rồi mount lại /srv/db để nhận kích thước mới.',
               'Run vgextend to add the space to the volume group|||Chạy vgextend để thêm chỗ vào nhóm ổ',
-              'Grow the filesystem too: resize2fs /dev/vg_app/lv_db (or use lvextend -r next time)|||Nới cả hệ thống file: resize2fs /dev/vg_app/lv_db (hoặc lần sau dùng lvextend -r)',
+              'Grow the ext4 filesystem with resize2fs /dev/vg_app/lv_db.|||Mở rộng hệ thống file ext4 bằng resize2fs /dev/vg_app/lv_db.',
             ],
             correctIndex: 3,
             points: 1,
@@ -2669,7 +2669,7 @@ ${slide('lx-14', 31, 'Bảng tra nhanh Chương 14 (2/2)')}
             question: 'You add UUID=… /mnt/backup ext4 defaults 0 2 to /etc/fstab for an external backup disk. A month later the disk dies and the VPS is rebooted. What happens, and what would have prevented it?|||Bạn thêm UUID=… /mnt/backup ext4 defaults 0 2 vào /etc/fstab cho một đĩa sao lưu gắn ngoài. Một tháng sau đĩa hỏng và VPS được khởi động lại. Chuyện gì xảy ra, và điều gì đã ngăn được nó?',
             options: [
               'Nothing: a missing disk is skipped automatically|||Không sao: đĩa thiếu được tự động bỏ qua',
-              'Boot waits for the device, then drops to emergency mode before SSH starts; nofail (and findmnt --verify before rebooting) prevents it|||Khởi động chờ thiết bị rồi rơi vào chế độ khẩn cấp trước khi SSH lên; nofail (và findmnt --verify trước khi khởi động lại) ngăn được chuyện này',
+              'Boot can enter emergency mode. Add nofail to the mount options.|||Máy có thể vào emergency mode. Thêm nofail vào tuỳ chọn mount.',
               'fsck repairs the missing disk because the last field is 2|||fsck sửa cái đĩa bị thiếu vì trường cuối là 2',
               'systemd mounts an empty tmpfs at /mnt/backup instead|||systemd gắn một tmpfs trống vào /mnt/backup thay thế',
             ],
@@ -2680,17 +2680,17 @@ ${slide('lx-14', 31, 'Bảng tra nhanh Chương 14 (2/2)')}
           {
             question: 'sudoers contains an ALL=(root) NOPASSWD: /usr/bin/less /var/log/* "so an can read logs". What does sudo less /var/log/../../etc/shadow | head -1 print when run by an?|||sudoers có dòng an ALL=(root) NOPASSWD: /usr/bin/less /var/log/* "để an đọc log". Khi an chạy sudo less /var/log/../../etc/shadow | head -1 thì in ra gì?',
             options: [
-              'The first line of /etc/shadow, e.g. root:*:20707:0:99999:7:::|||Dòng đầu của /etc/shadow, ví dụ root:*:20707:0:99999:7:::',
-              'Sorry, user an is not allowed to execute … as root|||Sorry, user an is not allowed to execute … as root',
-              'less: /var/log/../../etc/shadow: Permission denied',
-              'sudo: a password is required',
+              'The first line of /etc/shadow|||Dòng đầu tiên của /etc/shadow',
+              'A sudo error denying access|||Lỗi sudo từ chối truy cập',
+              'A Permission denied error from less|||Lỗi Permission denied từ less',
+              'A request for the user’s password|||Lời nhắc nhập mật khẩu của người dùng',
             ],
             correctIndex: 0,
             points: 1,
-            explanation: 'EN: In sudoers, * matches any characters including / and .., so the path matches the rule and less runs as root — measured: it printed root:*:20707:0:99999:7:::. The "not allowed" message (the tempting answer) is what you would expect from a careful matcher, but sudo’s wildcard is not one. Grant exact paths, use sudoedit for editing, and check GTFOBins (less can also run !sh).|||VI: Trong sudoers, * khớp mọi ký tự kể cả / và .., nên đường dẫn khớp luật và less chạy bằng root — đo thật: in ra root:*:20707:0:99999:7:::. Câu "not allowed" (phương án hấp dẫn) là điều bạn chờ đợi ở một bộ so khớp cẩn thận, nhưng ký tự đại diện của sudo không phải như vậy. Hãy cấp đúng đường dẫn, dùng sudoedit để sửa file, và tra GTFOBins (less còn chạy được !sh).',
+            explanation: 'EN: In a sudoers argument pattern, * can match slashes and .. components. The path therefore matches the rule, and less can read the file as root. A rule meant to allow only log files can expose other files too. Restrict the permitted paths and avoid granting a privileged interactive pager.|||VI: Trong mẫu đối số của sudoers, * có thể khớp cả dấu / và thành phần .. trong đường dẫn. Vì vậy đường dẫn khớp quy tắc và less đọc được file với quyền root. Quy tắc định cho đọc log có thể làm lộ file khác. Bạn nên giới hạn đường dẫn được phép và tránh cấp quyền cao cho trình xem tương tác.',
           },
           {
-            question: 'On Fedora (SELinux enforcing) you build a site in ~/site, then sudo mv ~/site/* /var/www/html/. The files are 644, the directories 755, and nginx still returns 403. What fixes it properly?|||Trên Fedora (SELinux enforcing) bạn dựng trang trong ~/site rồi sudo mv ~/site/* /var/www/html/. File là 644, thư mục 755, vậy mà nginx vẫn trả 403. Cách sửa đúng?',
+            question: 'On Fedora with SELinux enforcing, you move files from ~/site into /var/www/html on the same filesystem. Files are 644, directories 755. nginx returns 403 and the audit log shows a denial for files labelled user_home_t. Which fix preserves enforcement?|||Trên Fedora bật SELinux enforcing, bạn chuyển file từ ~/site vào /var/www/html trên cùng hệ thống file. File có quyền 644, thư mục 755. nginx trả 403 và log audit báo từ chối đọc file có nhãn user_home_t. Cách nào sửa lỗi mà vẫn giữ chế độ enforcing?',
             options: [
               'sudo chmod -R 777 /var/www/html',
               'sudo restorecon -Rv /var/www/html',

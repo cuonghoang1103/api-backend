@@ -2511,8 +2511,8 @@ ${slide('lx-15', 31, 'Bảng tra nhanh Chương 15 (2/2): Windows, WSL, CRLF, Po
             question: 'On a Mac (Apple\'s own tools), you run: printf \'mode=yes\\n\' > m.conf; sed -i \'s/yes/no/\' m.conf — what happens?|||Trên Mac (công cụ của chính Apple), bạn chạy: printf \'mode=yes\\n\' > m.conf; sed -i \'s/yes/no/\' m.conf — chuyện gì xảy ra?',
             options: [
               'm.conf now contains mode=no, same as on Ubuntu|||m.conf giờ chứa mode=no, y như trên Ubuntu',
-              'sed: illegal option -- i',
-              'sed: 1: "m.conf": invalid command code m — the file is unchanged|||sed: 1: "m.conf": invalid command code m — file không đổi',
+              'sed reports illegal option -- i and leaves the file unchanged.|||sed báo illegal option -- i và giữ nguyên file.',
+              'sed reports invalid command code m and leaves the file unchanged.|||sed báo invalid command code m và giữ nguyên file.',
               'm.conf is edited and a backup m.confs/yes/no/ is created|||m.conf được sửa và một bản sao lưu m.confs/yes/no/ được tạo',
             ],
             correctIndex: 2,
@@ -2522,7 +2522,7 @@ ${slide('lx-15', 31, 'Bảng tra nhanh Chương 15 (2/2): Windows, WSL, CRLF, Po
           {
             question: 'deploy-helper.sh starts with #!/bin/bash and uses declare -A. It works on the Ubuntu VPS; on a teammate\'s Mac it fails with "declare: -A: invalid option". Which change fixes it properly for the whole team?|||deploy-helper.sh mở đầu bằng #!/bin/bash và dùng declare -A. Nó chạy trên VPS Ubuntu; trên Mac của một bạn cùng nhóm thì hỏng với "declare: -A: invalid option". Thay đổi nào sửa đúng cho cả nhóm?',
             options: [
-              'Change the shebang to #!/usr/bin/env bash, have Mac users brew install bash, and add a BASH_VERSINFO check that exits with a clear message|||Đổi shebang thành #!/usr/bin/env bash, người dùng Mac brew install bash, và thêm phép kiểm BASH_VERSINFO thoát kèm thông báo rõ',
+              'Install Bash 4 or later and use #!/usr/bin/env bash.|||Cài Bash 4 trở lên rồi dùng #!/usr/bin/env bash.',
               'Tell the teammate to run chsh -s /bin/zsh so the script runs in zsh|||Bảo bạn đó chạy chsh -s /bin/zsh để script chạy trong zsh',
               'Run it with sh deploy-helper.sh, which is more portable|||Chạy bằng sh deploy-helper.sh cho dễ chuyển máy hơn',
               'Add set -euo pipefail at the top|||Thêm set -euo pipefail ở đầu file',
@@ -2544,10 +2544,10 @@ ${slide('lx-15', 31, 'Bảng tra nhanh Chương 15 (2/2): Windows, WSL, CRLF, Po
             explanation: 'EN: zsh arrays start at index 1 by default, so ${arr[1]} is the first element, tao (measured with zsh 5.9). "cam" is the bash answer — bash starts at 0. The empty answer would be ${arr[0]} in zsh. setopt KSH_ARRAYS makes zsh count from 0 like bash.|||VI: Mảng của zsh mặc định bắt đầu từ chỉ số 1, nên ${arr[1]} là phần tử đầu, tao (đo bằng zsh 5.9). "cam" là đáp án của bash — bash bắt đầu từ 0. Dòng trống là kết quả của ${arr[0]} trong zsh. setopt KSH_ARRAYS bắt zsh đếm từ 0 như bash.',
           },
           {
-            question: 'A LaunchAgent on your Mac runs a backup script that calls jq (installed by Homebrew). It works when you run the script in Terminal, but launchctl print shows last exit code = 127. Which fix is right?|||Một LaunchAgent trên Mac chạy script sao lưu có gọi jq (cài bằng Homebrew). Chạy script trong Terminal thì được, nhưng launchctl print báo last exit code = 127. Cách sửa nào đúng?',
+            question: 'A LaunchAgent runs a backup script on your Mac. It works in Terminal, but launchctl print shows exit code 127 and the log says jq: command not found. Homebrew installed jq in /opt/homebrew/bin. Which fix works?|||LaunchAgent chạy script backup trên máy Mac. Script chạy được trong Terminal, nhưng launchctl print báo mã 127 và log ghi jq: command not found. Homebrew cài jq trong /opt/homebrew/bin. Cách nào sửa được lỗi?',
             options: [
               'Add export PATH="/opt/homebrew/bin:$PATH" to ~/.zshrc|||Thêm export PATH="/opt/homebrew/bin:$PATH" vào ~/.zshrc',
-              'Call /opt/homebrew/bin/jq by its absolute path in the script, or set PATH in the plist\'s EnvironmentVariables|||Gọi /opt/homebrew/bin/jq bằng đường tuyệt đối trong script, hoặc đặt PATH trong EnvironmentVariables của plist',
+              'Call /opt/homebrew/bin/jq directly in the script.|||Gọi trực tiếp /opt/homebrew/bin/jq trong script.',
               'Reload it with launchctl load -w so launchd rereads your profile|||Nạp lại bằng launchctl load -w để launchd đọc lại profile của bạn',
               'Set RunAtLoad to true in the plist|||Đặt RunAtLoad thành true trong plist',
             ],
@@ -2560,7 +2560,7 @@ ${slide('lx-15', 31, 'Bảng tra nhanh Chương 15 (2/2): Windows, WSL, CRLF, Po
             options: [
               'Give the VM more RAM with memory=8GB in .wslconfig|||Cho máy ảo thêm RAM bằng memory=8GB trong .wslconfig',
               'Set networkingMode=mirrored in .wslconfig|||Đặt networkingMode=mirrored trong .wslconfig',
-              'Clone the repo into the Linux file system (for example ~/swp391) and open it from VS Code connected to WSL|||Clone repo vào hệ thống file của Linux (ví dụ ~/swp391) và mở nó từ VS Code nối vào WSL',
+              'Clone the repo into WSL’s Linux filesystem at ~/swp391.|||Clone repo vào hệ thống file Linux của WSL ở ~/swp391.',
               'chmod -R 777 /mnt/c/Users/an/swp391',
             ],
             correctIndex: 2,
@@ -2570,9 +2570,9 @@ ${slide('lx-15', 31, 'Bảng tra nhanh Chương 15 (2/2): Windows, WSL, CRLF, Po
           {
             question: 'On the Ubuntu VPS, ./deploy.sh prints "cannot execute: required file not found" and bash deploy.sh prints "$\'\\r\': command not found". It was last edited on a teammate\'s Windows laptop. Which action stops this happening again for the whole team?|||Trên VPS Ubuntu, ./deploy.sh báo "cannot execute: required file not found" còn bash deploy.sh báo "$\'\\r\': command not found". Lần sửa gần nhất là trên laptop Windows của một bạn. Hành động nào ngăn chuyện này lặp lại cho cả nhóm?',
             options: [
-              'Commit a .gitattributes with *.sh text eol=lf and run git add --renormalize . once|||Commit một .gitattributes có *.sh text eol=lf và chạy git add --renormalize . một lần',
+              'Commit *.sh text eol=lf in .gitattributes and renormalize.|||Commit *.sh text eol=lf trong .gitattributes rồi chuẩn hoá lại.',
               'Ask everyone to set git config core.autocrlf true|||Nhờ mọi người đặt git config core.autocrlf true',
-              'Add dos2unix deploy.sh at the start of every deploy on the server|||Thêm dos2unix deploy.sh vào đầu mỗi lần deploy trên máy chủ',
+              'Run dos2unix deploy.sh on the server before each deployment.|||Chạy dos2unix deploy.sh trên máy chủ trước mỗi lần deploy.',
               'Run chmod +x deploy.sh on the server|||Chạy chmod +x deploy.sh trên máy chủ',
             ],
             correctIndex: 0,
@@ -2585,7 +2585,7 @@ ${slide('lx-15', 31, 'Bảng tra nhanh Chương 15 (2/2): Windows, WSL, CRLF, Po
               'The repository stores CRLF and your working copy has been converted to LF|||Kho lưu CRLF và bản làm việc của bạn đã được đổi sang LF',
               'A .gitattributes rule forces LF in the index and CRLF on disk|||Một luật .gitattributes ép LF trong index và CRLF trên đĩa',
               'The file is binary, so git does not touch its line endings|||File là nhị phân nên git không đụng tới kiểu xuống dòng',
-              'The repository stores LF, the copy on this machine has CRLF, and no .gitattributes rule applies|||Kho lưu LF, bản trên máy này có CRLF, và không có luật .gitattributes nào áp dụng',
+              'The index has LF, the working copy CRLF, and attr/ is empty.|||Index dùng LF, bản trên đĩa dùng CRLF, mục attr/ trống.',
             ],
             correctIndex: 3,
             points: 1,
@@ -2604,21 +2604,21 @@ ${slide('lx-15', 31, 'Bảng tra nhanh Chương 15 (2/2): Windows, WSL, CRLF, Po
             explanation: 'EN: && and || (PowerShell 7+) look at $? — whether the command succeeded — not at the value it output. Test-Path ran fine and output False, so $? is True, && runs "co", and || is skipped. Measured on PowerShell 7.6.6: "False" then "co". "khong" is what a bash user expects; use if (Test-Path /khongco) { … } else { … } to branch on the value. && has existed since PowerShell 7.|||VI: && và || (PowerShell 7+) nhìn vào $? — lệnh có thành công không — chứ không nhìn vào giá trị nó in ra. Test-Path chạy tốt và in False, nên $? là True, && chạy "co", còn || bị bỏ qua. Đo trên PowerShell 7.6.6: "False" rồi "co". "khong" là đáp án người quen bash chờ đợi; muốn rẽ nhánh theo giá trị thì dùng if (Test-Path /khongco) { … } else { … }. && có từ PowerShell 7.',
           },
           {
-            question: 'Which PowerShell line does the same job as the bash pipeline  ls -l logs | sort -k5 -n | tail -1 | awk \'{print $9}\'  (name of the largest file)?|||Dòng PowerShell nào làm cùng việc với ống dẫn bash  ls -l logs | sort -k5 -n | tail -1 | awk \'{print $9}\'  (tên file lớn nhất)?',
+            question: 'The logs directory contains only regular files with simple names and distinct sizes. Which PowerShell pipeline returns the name of the largest, like ls -l logs | sort -k5 -n | tail -1 | awk \'{print $9}\'?|||Thư mục logs chỉ có file thường, tên không chứa dấu cách và kích thước khác nhau. Pipeline PowerShell nào trả về tên file lớn nhất như ls -l logs | sort -k5 -n | tail -1 | awk \'{print $9}\'?',
             options: [
-              'Select-String -Path logs -Pattern Length | Select-Object -Last 1',
+              'Get-ChildItem logs -File | Sort-Object Name | Select-Object -Last 1 -ExpandProperty Name',
               'Get-Content logs | Sort-Object -Property 5 | Select-Object -Last 1',
-              'Get-ChildItem logs | Sort-Object Length | Select-Object -Last 1 | ForEach-Object Name',
+              'Get-ChildItem logs -File | Sort-Object Length | Select-Object -Last 1 -ExpandProperty Name',
               'Get-ChildItem logs | Measure-Object Length -Maximum',
             ],
             correctIndex: 2,
             points: 1,
-            explanation: 'EN: Get-ChildItem emits FileInfo objects; Sort-Object sorts by the Length property, Select-Object -Last 1 takes the largest, and ForEach-Object Name extracts its name — measured, it printed big.log, same as the bash line. Measure-Object -Maximum is tempting but returns only the size, not which file; Sort-Object -Property 5 treats "5" as a property name, not a column; Select-String searches text inside files.|||VI: Get-ChildItem phát ra đối tượng FileInfo; Sort-Object sắp theo thuộc tính Length, Select-Object -Last 1 lấy cái lớn nhất, và ForEach-Object Name rút ra tên của nó — đo thật in big.log, y như dòng bash. Measure-Object -Maximum nghe hấp dẫn nhưng chỉ trả về con số kích thước, không cho biết file nào; Sort-Object -Property 5 hiểu "5" là tên thuộc tính chứ không phải cột; Select-String tìm chữ bên trong file.',
+            explanation: 'EN: Get-ChildItem -File emits file objects. Sort-Object Length sorts by size and Select-Object -Last 1 takes the largest. -ExpandProperty Name extracts its name. Sorting by Name picks the last filename alphabetically. Measure-Object -Maximum reports a size, while Get-Content reads text rather than file metadata.|||VI: Get-ChildItem -File trả về các đối tượng file. Sort-Object Length sắp theo kích thước và Select-Object -Last 1 chọn file lớn nhất. -ExpandProperty Name lấy tên file. Sắp theo Name sẽ chọn tên cuối theo thứ tự chữ cái. Measure-Object -Maximum cho biết kích thước, còn Get-Content đọc nội dung văn bản.',
           },
           {
             question: 'A teammate on Windows (Windows PowerShell 5.1, default settings) runs .\\setup.ps1, a script they wrote themselves, and is told running scripts is disabled on this system. What is the proportionate fix?|||Một bạn dùng Windows (Windows PowerShell 5.1, thiết lập mặc định) chạy .\\setup.ps1, script chính bạn ấy viết, và nhận thông báo việc chạy script bị tắt trên máy. Cách sửa vừa tầm là gì?',
             options: [
-              'Set-ExecutionPolicy RemoteSigned -Scope CurrentUser (and Unblock-File for a script downloaded from the internet)|||Set-ExecutionPolicy RemoteSigned -Scope CurrentUser (và Unblock-File cho script tải từ Internet)',
+              'Set-ExecutionPolicy RemoteSigned -Scope CurrentUser',
               'Set-ExecutionPolicy Unrestricted -Scope LocalMachine as Administrator|||Set-ExecutionPolicy Unrestricted -Scope LocalMachine bằng Administrator',
               'Rename it to setup.sh and run it in Git Bash|||Đổi tên thành setup.sh rồi chạy trong Git Bash',
               'Run sudo .\\setup.ps1|||Chạy sudo .\\setup.ps1',

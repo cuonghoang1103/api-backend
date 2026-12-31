@@ -122,7 +122,7 @@ export default {
           "Buy one with twice the memory|||Mua máy có RAM gấp đôi",
           "Delete the swap files first and then measure again|||Xoá các tệp swap trước rồi đo lại",
           "Run First Aid|||Chạy First Aid",
-          "Do not buy for this reason; memory is fine now|||Đừng mua vì lý do này; lúc này RAM đang đủ"
+          "Check the cause of the slowdown first.|||Tìm nguyên nhân máy chậm trước."
         ],
         "correctIndex": 3,
         "explanation": "EN: Swap remembers an earlier squeeze. Green pressure describes the present. Look for the real reason it feels slow.|||VI: Swap nhớ một lần chật trước đó. Màu xanh nói về hiện tại. Hãy tìm lý do thật khiến máy chậm.",
@@ -155,10 +155,10 @@ export default {
       {
         "question": "Network shows /api/orders 200, but the Console says \"Unexpected token '<'\". What do you check?|||Network ghi /api/orders 200, nhưng Console báo \"Unexpected token '<'\". Kiểm gì?",
         "options": [
-          "Response: it is probably an HTML page, perhaps the sign-in page|||Thẻ Response: nhiều khả năng là trang HTML, có khi là trang đăng nhập",
+          "Check Response for HTML, such as a sign-in page.|||Xem Response có trả HTML như trang đăng nhập không.",
           "Nothing, 200 means that the server did everything right|||Không cần kiểm, 200 nghĩa là máy chủ đã làm đúng hết",
           "The network cable|||Dây mạng",
-          "The CORS settings|||Cài đặt CORS"
+          "Check CORS to see whether the browser blocked the response.|||Kiểm tra CORS xem trình duyệt có chặn phản hồi không."
         ],
         "correctIndex": 0,
         "explanation": "EN: The code wanted JSON and got something beginning with <. An expired session often redirects to a sign-in page, with status 200.|||VI: Code chờ JSON mà nhận thứ bắt đầu bằng <. Phiên hết hạn hay bị chuyển tới trang đăng nhập, và trang đó trả 200.",

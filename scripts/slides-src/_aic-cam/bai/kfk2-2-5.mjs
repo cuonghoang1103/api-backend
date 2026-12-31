@@ -3,7 +3,7 @@ const m = M; export const { canh, them } = taoCanh();
 // Bài 2.5 — lab: sửa producer hỏng bốn trạm, rồi Mốc 2 của LabFlow. Số: bộ kiểm và Mốc 2 của bài chữ (mô phỏng, tất định). Chỉ nói đề, cách nghĩ và tiêu chí, KHÔNG đưa lời giải. Kiểm 31/12/2026.
 export const meta = { so: '2.5', slug: '02-05-lab-cuu-producer', web: 'kafka-2-5-lab', ten: 'Phiếu việc số hai trăm lẻ một', en: 'Ticket LF-201', icon: '🧰', moc: 'Lab: cứu phía người gửi', sau: '3.1 · Consumer đọc tin ra sao', chuong: CH[2],
   bar: [['clipboard-list', 'The ticket'], ['search', 'How to look'], ['phone-off', 'Stop 1'], ['key-round', 'Stop 2'], ['timer', 'Stop 3'], ['copy-x', 'Stop 4'], ['blocks', 'LabFlow'], ['flag', 'Hand it in']],
-  lienKet: [['Gỡ lỗi', 'cuongthai.com/courses/debugging-chuyen-sau', 'cach'], ['SWP391', 'cuongthai.com/courses/software-development-project', 'moc2']],
+  lienKet: [['Gỡ lỗi', 'cuongthai.com/courses/debug-co-phuong-phap', 'cach'], ['SWP391', 'cuongthai.com/courses/software-development-project', 'moc2']],
   hoi: ['Mình sửa cả bốn chỗ một lượt cho nhanh được không?', 'Đừng. Sửa một chỗ, chạy lại, xem đúng con số đó có đổi không.', 'Sửa bốn chỗ mà số đẹp lên thì bạn không biết nhờ cái nào.'] };
 
 them('on', 'Nồi canh mặn', ['Có lần nấu canh bị mặn. Mẹ thêm nước, chị thêm đường, ba bỏ thêm rau. Canh hết mặn thật, nhưng hỏi nhờ ai thì chịu.', 'Hôm sau nấu lại, vẫn mặn y vậy. Vì không ai biết đã sửa đúng cái gì.', 'Sửa phần mềm mà vặn bốn chỗ một lượt cũng thế. Hôm nay bạn nhận phiếu việc thật, và mình sẽ sửa từng chỗ, nếm từng lần.'],

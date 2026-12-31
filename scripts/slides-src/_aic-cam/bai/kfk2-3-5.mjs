@@ -3,7 +3,7 @@ const m = M; export const { canh, them } = taoCanh();
 // Bài 3.5 — Lab 3 (phiếu LF-301) và Mốc 3 của LabFlow: nhóm gửi thư, nhóm thống kê, bảng tin tồn. Số: kết quả tham khảo trong bài chữ (mô phỏng, tất định). Kiểm 31/12/2026.
 export const meta = { so: '3.5', slug: '03-05-lab-nhom-doc', web: 'kafka-3-5-lab', ten: 'Bàn giao kiểu “chạy ngon lắm anh ơi”', en: '“It works great, trust me”', icon: '🔧', moc: 'Lab: hai nhóm đọc của LabFlow', sau: '4.1 · Ba kiểu giao tin', chuong: CH[3],
   bar: [['ticket', 'The ticket'], ['skip-forward', 'Where to start'], ['users', 'Who reads'], ['save', 'Save and speed'], ['hammer', 'Milestone 3'], ['building-2', 'At work'], ['shield-alert', 'Attackers'], ['flag', 'Your turn']],
-  lienKet: [['Observability', 'cuongthai.com/courses/observability-monitoring', 'suckhoe'], ['Java', 'cuongthai.com/courses/java', 'moc3']],
+  lienKet: [['Observability', 'cuongthai.com/courses/observability-monitoring', 'suckhoe'], ['Java', 'cuongthai.com/courses/java-core-chuyen-sau', 'moc3']],
   hoi: ['Mình sửa hết bốn chỗ cùng lúc cho nhanh được không?', 'Được, nhưng bạn sẽ không biết dòng nào đã cứu mình. Sửa một chỗ, chạy lại, nhìn con số nào nhúc nhích.', 'Ra công ty, cái thói quen đó đáng tiền hơn cả phần code.'] };
 
 them('on', 'Chạy ngon lắm anh ơi', ['Bạn đồng nghiệp nghỉ việc, để lại dịch vụ gửi thư của LabFlow với đúng một câu bàn giao: chạy ngon lắm anh ơi.', 'Tối đó mở đăng ký phòng lab. Người được hai lá thư, người không được lá nào. Bảng theo dõi thì xanh lè.', 'Bài này bạn cầm phiếu sửa, đi qua bốn chỗ hỏng, rồi xây nhóm đọc của riêng mình.'],

@@ -3,7 +3,7 @@ const m = M; export const { canh, them } = taoCanh();
 // Bài 2.1 — đường đi của một lệnh send, ba kiểu gửi. Số: Demo 1–2 của bài chữ (mô phỏng, thời gian đo một lần chạy). Mặc định client Java: tài liệu Kafka 4.4. Kiểm 31/12/2026.
 export const meta = { so: '2.1', slug: '02-01-producer-gui-mot-tin', web: 'kafka-2-1-producer-co-ban', ten: 'Bấm gửi rồi, mà tin đã đi chưa?', en: 'You pressed send. Did it leave?', icon: '📨', moc: 'Producer: gửi một tin đi đường nào', sau: '2.2 · Khoá và partition', chuong: CH[2],
   bar: [['route', 'The road'], ['binary', 'Bytes'], ['send', 'Three ways'], ['receipt', 'The receipt'], ['triangle-alert', 'Errors'], ['power', 'Open and close'], ['shield-alert', 'Attackers'], ['flag', 'Your turn']],
-  lienKet: [['Node.js', 'cuongthai.com/courses/nodejs', 'node'], ['Java Core', 'cuongthai.com/courses/java-core', 'byte']],
+  lienKet: [['Node.js', 'cuongthai.com/courses/nodejs', 'node'], ['Java Core', 'cuongthai.com/courses/java-core-chuyen-sau', 'byte']],
   hoi: ['Lệnh gửi chạy xong mà không báo lỗi, vậy là tin đã tới Kafka?', 'Chưa chắc. Nó chỉ có nghĩa là tin đã nằm trong bộ nhớ của app bạn. Muốn biết đã tới chưa thì phải đợi giấy báo nhận.', 'Tắt app lúc này là mất.'] };
 
 them('on', 'Tấm ảnh trong thang máy', ['Bạn đứng trong thang máy, gửi cho mẹ một tấm ảnh. Ảnh trượt lên màn hình ngay. Trông như đã gửi, mà bên cạnh có vòng tròn nhỏ đang xoay.', 'Bạn tắt điện thoại, bỏ vào túi. Tối về mẹ hỏi: ảnh đâu con?', 'Lệnh gửi của Kafka y như vậy đó. Bài trước mình hẹn sẽ mở nó ra xem có mấy chặng. Đi thôi.'],

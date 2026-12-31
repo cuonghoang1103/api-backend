@@ -3,7 +3,7 @@ const m = M; export const { canh, them } = taoCanh();
 // Bài 0.9 — khi nào cần Kafka. Số đo: ba mô phỏng của bài chữ (60 lượt đặt, việc nặng 6,5 s, bảng tính dung lượng). max.poll.interval.ms mặc định 5 phút: tài liệu Kafka 4.4. Kiểm 31/12/2026.
 export const meta = { so: '0.9', slug: '00-02-co-can-kafka-khong', web: 'kafka-0-9-bat-dau-khi-nao-can', ten: 'Cái máy in kẹt giấy và cả hàng người đứng chờ', en: 'One jammed printer, one long queue', icon: '⚖️', moc: 'Khi nào cần Kafka, khi nào không', sau: '0.1 · Hàng đợi, pub/sub và cuốn nhật ký', chuong: CH[0],
   bar: [['printer', 'The jam'], ['link', 'A chain'], ['table', 'Measured'], ['hourglass', 'Lag'], ['timer', 'Slow jobs'], ['wallet', 'The price'], ['shield-alert', 'Attackers'], ['flag', 'Your turn']],
-  lienKet: [['Queues & Background Jobs', 'cuongthai.com/courses/queues-background-jobs', 'giaoviec'], ['PostgreSQL', 'cuongthai.com/courses/postgresql', 'labflow']],
+  lienKet: [['Queues & Background Jobs', 'cuongthai.com/courses/background-jobs', 'giaoviec'], ['PostgreSQL', 'cuongthai.com/courses/postgresql', 'labflow']],
   hoi: ['Đồ án nhóm có nên cài Kafka cho sang không?', 'Chạy thật cho người dùng thì đừng. Một máy chết là hết, mà lại thêm một thứ phải trông.', 'Nhưng chạy Kafka trên máy mình để học thì nên, càng sớm càng tốt.'] };
 
 them('on', 'Sáu bàn làm thẻ sinh viên', ['Chào bạn. Ngày nhập học, làm thẻ sinh viên phải qua sáu cái bàn: nộp giấy, chụp ảnh, in thẻ, đóng dấu, và cứ thế.', 'Mười giờ sáng, máy in ở bàn số năm kẹt giấy. Nửa tiếng sau, người đứng ngoài cổng cũng không nhích được bước nào.', 'Phần mềm cũng kẹt đúng kiểu đó. Bài này xem Kafka gỡ được chỗ nào, và bao giờ thì chưa cần tới nó.'],

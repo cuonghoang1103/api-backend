@@ -3,7 +3,7 @@ const m = M; export const { canh, them } = taoCanh();
 // Bài 3.1 — consumer đầu tiên: poll, tin độc, auto.offset.reset, tắt êm. Số: Demo 1–3 của bài chữ (mô phỏng, tất định). Mặc định client Java: tài liệu Kafka 4.4. Kiểm 31/12/2026.
 export const meta = { so: '3.1', slug: '03-01-consumer-dau-tien', web: 'kafka-3-1-consumer-co-ban', ten: 'Người đọc tự đi lấy tin', en: 'The reader goes and gets it', icon: '📥', moc: 'Consumer: đọc tin ra sao', sau: '3.2 · Nhóm consumer chia việc', chuong: CH[3],
   bar: [['hand', 'Pull'], ['refresh-cw', 'The loop'], ['biohazard', 'Bad record'], ['bookmark', 'Where to start'], ['power', 'Leaving'], ['building-2', 'At work'], ['shield-alert', 'Attackers'], ['flag', 'Your turn']],
-  lienKet: [['Hàng đợi & việc nền', 'cuongthai.com/courses/queues-background-jobs', 'keo'], ['Node.js', 'cuongthai.com/courses/nodejs', 'node']],
+  lienKet: [['Hàng đợi & việc nền', 'cuongthai.com/courses/background-jobs', 'keo'], ['Node.js', 'cuongthai.com/courses/nodejs', 'node']],
   hoi: ['Muốn đọc lại từ đầu, mình đổi auto offset reset thành earliest là xong?', 'Không đâu. Nhóm đã có kẹp sách thì dòng đó bị bỏ qua hoàn toàn.', 'Phải dừng nhóm, tua kẹp sách lại, hoặc dùng một nhóm mới tinh.'] };
 
 them('on', 'Tiệc buffet và mâm cỗ', ['Đi ăn cỗ, người ta bưng ra liên tục. Món này chưa xong đã tới món kia, chén của bạn chất như núi.', 'Đi buffet thì khác. Bạn tự đứng dậy, lấy vừa đủ, ăn xong lại đi. Quầy có trăm món cũng chẳng ai ép.', 'LabFlow đã gửi tin đàng hoàng. Giờ mình qua phía người đọc, và Kafka chọn kiểu buffet.'],

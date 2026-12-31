@@ -3,7 +3,7 @@ const m = M; export const { canh, them } = taoCanh();
 // Bài 2.3 — acks, min.insync.replicas, thử lại, trùng và đảo thứ tự. Số: Demo 1–4 của bài chữ (mô phỏng, tất định). Mặc định client Java: tài liệu Kafka 4.4. Kiểm 31/12/2026.
 export const meta = { so: '2.3', slug: '02-03-acks-va-thu-lai', web: 'kafka-2-3-acks-retry', ten: 'Bài nộp nằm trong ba lô bỏ quên', en: 'The homework left on the bus', icon: '🎒', moc: 'acks, thử lại và độ bền', sau: '2.4 · Idempotence và gom lô', chuong: CH[2],
   bar: [['hand', 'Three receipts'], ['skull', 'Leader dies'], ['copy', 'How many copies'], ['timer', 'Retry clock'], ['copy-plus', 'Doubles'], ['building-2', 'At work'], ['shield-alert', 'Attackers'], ['flag', 'Your turn']],
-  lienKet: [['Distributed Systems', 'cuongthai.com/courses/distributed-systems', 'bon'], ['Site Reliability', 'cuongthai.com/courses/sre', 'chong']],
+  lienKet: [['Distributed Systems', 'cuongthai.com/courses/distributed-systems', 'bon'], ['Giám sát hệ thống', 'cuongthai.com/courses/observability-monitoring', 'chong']],
   hoi: ['Đặt acks bằng all rồi thì còn mất tin được không?', 'Còn. All nghĩa là mọi bản sao đang theo kịp, mà lúc xui thì chỉ còn đúng một. Phải đặt thêm mức tối thiểu là hai.', 'Và nhớ đọc kết quả gửi, đừng gửi xong rồi quay đi.'] };
 
 them('on', 'Ba lô trên xe buýt', ['Hạn nộp bài là năm giờ. Bạn đưa bài cho lớp trưởng, bạn ấy cười: nhận rồi nha. Bạn yên tâm về ngủ.', 'Lớp trưởng leo lên xe buýt, ngủ gật, xuống bến và quên ba lô trên ghế. Trong đó có bài của cả tổ.', 'Lời nhận rồi đó không hề dối. Nó chỉ chưa đủ. Bài trước mình hẹn đi tìm bốn tin bị mất, và chúng mất đúng kiểu này.'],

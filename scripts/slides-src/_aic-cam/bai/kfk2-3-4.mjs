@@ -3,7 +3,7 @@ const m = M; export const { canh, them } = taoCanh();
 // Bài 3.4 — rebalance: dừng cả nhóm hay chỉ phần đổi chủ, hai đồng hồ, bão, giữ chỗ. Số: Demo 1–3 của bài chữ (mô phỏng, tất định). Mặc định client Java 4.4 (session 45 s, max.poll.interval 5 phút, max.poll.records 500, group.protocol=classic). Kiểm 31/12/2026.
 export const meta = { so: '3.4', slug: '03-04-rebalance', web: 'kafka-3-4-rebalance', ten: 'Một bạn mới, cả lớp đứng dậy', en: 'One new kid, the whole class stands up', icon: '🪑', moc: 'Rebalance', sau: '3.5 · Lab: hai người đọc', chuong: CH[3],
   bar: [['armchair', 'Who stops'], ['alarm-clock', 'Two clocks'], ['tornado', 'The storm'], ['wrench', 'The fix'], ['backpack', 'Keep a seat'], ['building-2', 'At work'], ['shield-alert', 'Attackers'], ['flag', 'Your turn']],
-  lienKet: [['Hàng đợi & việc nền', 'cuongthai.com/courses/queues-background-jobs', 'haidongho'], ['Observability', 'cuongthai.com/courses/observability-monitoring', 'cty']],
+  lienKet: [['Hàng đợi & việc nền', 'cuongthai.com/courses/background-jobs', 'haidongho'], ['Observability', 'cuongthai.com/courses/observability-monitoring', 'cty']],
   hoi: ['Vậy cứ tăng thời gian chờ lên thật dài cho khỏi bị loại?', 'Đừng. Lúc có máy treo thật, bạn phải chờ đúng ngần ấy thời gian mới có người thay.', 'Giảm số tin mỗi lần lấy trước, rồi mới đụng tới đồng hồ.'] };
 
 them('on', 'Bạn mới vào lớp', ['Có bạn mới chuyển vào lớp. Thầy bảo: cả lớp ôm cặp ra hành lang, để thầy xếp lại chỗ.', 'Bốn chục đứa đứng ngoài nắng, vì đúng một cái ghế.', 'Mười phút sau vào học tiếp. Hôm sau lại có một bạn nghỉ. Mời cả lớp ra hành lang.', 'Nhóm người đọc Kafka cũng xếp lại chỗ, gọi là rebalance. Hôm nay mình học cách để người đang ngồi yên thì cứ ngồi yên.'],

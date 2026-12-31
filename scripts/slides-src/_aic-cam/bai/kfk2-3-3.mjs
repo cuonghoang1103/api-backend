@@ -4,7 +4,7 @@ const m = M; export const { canh, them } = taoCanh();
 const moc5 = (x, y, m2) => `<path data-hinh="1" d="M${x - 34} ${y - 110} H${x + 34} V${y} L${x} ${y - 34} L${x - 34} ${y} Z" fill="${m2}"/>`;
 export const meta = { so: '3.3', slug: '03-03-commit-offset', web: 'kafka-3-3-commit-offset', ten: 'Lưu game trước hay sau khi đánh trùm?', en: 'Save before or after the boss?', icon: '💾', moc: 'Commit offset', sau: '3.4 · Rebalance', chuong: CH[3],
   bar: [['bookmark', 'Which number'], ['timer', 'Auto-save'], ['scale', 'Lost or twice'], ['refresh-cw', 'Wait or not'], ['undo-2', 'When it fails'], ['building-2', 'At work'], ['shield-alert', 'Attackers'], ['flag', 'Your turn']],
-  lienKet: [['Redis', 'cuongthai.com/courses/redis', 'songsong'], ['Hàng đợi & việc nền', 'cuongthai.com/courses/queues-background-jobs', 'bonkieu']],
+  lienKet: [['Redis', 'cuongthai.com/courses/redis', 'songsong'], ['Hàng đợi & việc nền', 'cuongthai.com/courses/background-jobs', 'bonkieu']],
   hoi: ['Lưu trước hay lưu sau thì đúng hơn?', 'Tuỳ bạn chịu được mất hay chịu được trùng. Đa số nơi chọn lưu sau, rồi chặn trùng ở nơi ghi dữ liệu.', 'Muốn không mất, không trùng mà chỉ chỉnh mỗi chỗ lưu thì không có cách nào.'] };
 
 them('on', 'Cúp điện giữa trận', ['Bạn chơi game cả tối, hạ được con trùm, đang nhảy múa ăn mừng. Phụt, cúp điện. Mở lại, con trùm vẫn đứng đó cười.', 'Game chưa kịp lưu. Còn nếu nó lưu trước khi đánh thì sao? Có khi bạn mất luôn phần thưởng.', 'Người đọc Kafka cũng có nút lưu, gọi là commit. Bấm lúc nào quyết định bạn mất tin hay làm hai lần.'],

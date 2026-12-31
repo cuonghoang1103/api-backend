@@ -3,7 +3,7 @@ const m = M; export const { canh, them } = taoCanh();
 // Bài 2.4 — producer idempotent, gom lô, nén. Số: Demo 1–4 của bài chữ (mô phỏng, tất định). Mặc định client Java: tài liệu Kafka 4.4. Kiểm 31/12/2026.
 export const meta = { so: '2.4', slug: '02-04-idempotence-va-gom-lo', web: 'kafka-2-4-idempotent-batch', ten: 'Bấm thanh toán hai lần', en: 'You pressed Pay twice', icon: '🧾', moc: 'Chống trùng, gom lô và nén', sau: '2.5 · Lab: cứu phía người gửi', chuong: CH[2],
   bar: [['hash', 'The number'], ['shield-off', 'Its limits'], ['settings', 'Settings'], ['bus', 'Full or on time'], ['package-minus', 'Squeeze'], ['building-2', 'At work'], ['shield-alert', 'Attackers'], ['flag', 'Your turn']],
-  lienKet: [['Thiết kế API', 'cuongthai.com/courses/backend-api-design', 'khoa'], ['Distributed Systems', 'cuongthai.com/courses/distributed-systems', 'chan']],
+  lienKet: [['Thiết kế API', 'cuongthai.com/courses/api-design', 'khoa'], ['Distributed Systems', 'cuongthai.com/courses/distributed-systems', 'chan']],
   hoi: ['Bật idempotence rồi, khách bấm mua hai lần có bị tính hai đơn không?', 'Có đó. Nó chỉ nhận ra bản gửi lại của chính Kafka. Hai lần bấm là hai tin khác nhau.', 'Muốn chặn thì mỗi đơn phải có mã riêng, sinh từ lúc mở trang.'] };
 
 them('on', 'Vòng tròn quay mãi', ['Bạn bấm thanh toán. Vòng tròn quay, quay hoài. Mạng yếu quá. Bạn bấm lần nữa cho chắc.', 'Lát sau điện thoại rung hai cái. Hai tin nhắn trừ tiền.', 'Bài trước mình nói idempotence dọn được bản trùng. Vậy nó có cứu được cú này không? Trả lời ở giữa bài, còn giờ xem nó làm việc đã.'],

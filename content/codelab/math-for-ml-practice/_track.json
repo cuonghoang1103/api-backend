@@ -56,6 +56,30 @@
       "name": "1.4 Sets, logic and proofs you actually need (very little)",
       "level": "BEGINNER",
       "description": "Vé đêm ở vườn đèn lồng · Một tấm ảnh nằm ở cả hai ngăn · Nội quy hồ bơi và câu nói ngược · Cánh cửa nhà bướm"
+    },
+    {
+      "slug": "math-ml-2-1-vector-la-gi",
+      "name": "2.1 What a vector is: arrows, lists of numbers and data points",
+      "level": "BEGINNER",
+      "description": "Con robot quét sân khấu · Theo dấu con rùa biển · Hai người chăm, một con hươu cao cổ"
+    },
+    {
+      "slug": "math-ml-2-2-phep-toan-vector",
+      "name": "2.2 Vector addition, scaling and linear combinations",
+      "level": "BEGINNER",
+      "description": "Hai xô sơn · Pha men cho bộ ấm trà · Chó con với chó, mèo con với gì?"
+    },
+    {
+      "slug": "math-ml-2-3-tich-vo-huong",
+      "name": "2.3 Dot product, length (norms) and angle",
+      "level": "BEGINNER",
+      "description": "Hoá đơn mua đồ của gánh xiếc · Hai con mèo cùng khẩu vị · Tiệm đồ câu lúc nào cũng gợi ý lưới"
+    },
+    {
+      "slug": "math-ml-2-4-chieu",
+      "name": "2.4 Projection: the shadow of one vector on another",
+      "level": "BEGINNER",
+      "description": "Bóng của cột cờ · Gió thổi chéo đường băng · Ảnh mèo chụp giữa trưa · Mảnh vải vụn này từ cây nào?"
     }
   ]
 }

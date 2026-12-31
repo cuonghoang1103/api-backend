@@ -1,0 +1,387 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-7-3-momentum-adam",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-7-3-momentum-adam"
+  },
+  "exercises": [
+    {
+      "title": "The sledge that keeps gliding",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>You give a sledge one push and then stop pushing. It still glides for a while. Momentum gives gradient descent the same memory: instead of the newest slope alone, it uses m, a mix of the old m and the new slope.</p>\n<p>Here the mix is half and half: new m = 0.5 × old m + 0.5 × slope, and m starts at 0.</p>\n<p>Because of this start at 0, the first values of m are too small. The repair is to divide by <code>1 - 0.5 ** t</code>, where t is the number of slopes seen so far. After 2 slopes that is 1 - 0.25 = 0.75.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>memory([8, 0])</code>, <code>memory([8]) / (1 - 0.5 ** 1)</code>, <code>memory([8, 0, 0]) &gt; 0</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn đẩy xe trượt tuyết một cái rồi thôi. Nó vẫn trôi thêm một đoạn. Momentum cho gradient descent trí nhớ giống vậy: thay vì chỉ dùng độ dốc mới nhất, nó dùng m, một hỗn hợp của m cũ và độ dốc mới.</p>\n<p>Ở đây pha theo tỷ lệ một nửa, một nửa: m mới = 0,5 × m cũ + 0,5 × độ dốc, và m bắt đầu từ 0.</p>\n<p>Vì xuất phát từ 0 nên mấy giá trị m đầu tiên bị nhỏ quá. Cách chữa là chia cho <code>1 - 0.5 ** t</code>, với t là số độ dốc đã thấy. Sau 2 độ dốc, số chia là 1 - 0,25 = 0,75.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>memory([8, 0])</code>, <code>memory([8]) / (1 - 0.5 ** 1)</code>, <code>memory([8, 0, 0]) &gt; 0</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Make a small table: one row per slope, with the old m and the new m.|||Bạn kẻ bảng nhỏ: mỗi độ dốc một hàng, ghi m cũ và m mới.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def memory(slopes):\n    m = 0.0\n    for s in slopes:\n        m = 0.5 * m + 0.5 * s\n    return m\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def memory(slopes):\n    m = 0.0\n    for s in slopes:\n        m = 0.5 * m + 0.5 * s\n    return m\n\ndef predict():\n    return (2.0, 8.0, True)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>With momentum a slope of 0 does not mean standing still: the memory still pushes. The repaired value after one slope is 8, exactly the slope that was seen, so the first step is not timid any more.</p>\n<p>Where this lives in a real model: the setting <code>momentum=0.9</code> of the SGD optimiser keeps nine tenths of the old memory. It helps the weights to roll through flat places.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi có momentum, độ dốc bằng 0 chưa có nghĩa là đứng yên: trí nhớ vẫn đẩy. Giá trị đã chữa sau một độ dốc là 8, đúng bằng độ dốc vừa thấy, nên bước đầu không còn rụt rè.</p>\n<p>Trong một mô hình thật: tham số <code>momentum=0.9</code> của bộ tối ưu SGD giữ lại chín phần mười trí nhớ cũ. Nhờ đó trọng số trôi qua được những chỗ phẳng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · memory([8, 0]) · Make a small table: one row per slope, with the old m and the new m.",
+              "vi": "predict()[0] · memory([8, 0]) · Bạn kẻ bảng nhỏ: mỗi độ dốc một hàng, ghi m cũ và m mới."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "2.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · memory([8]) / (1 - 0.5 ** 1) · Make a small table: one row per slope, with the old m and the new m.",
+              "vi": "predict()[1] · memory([8]) / (1 - 0.5 ** 1) · Bạn kẻ bảng nhỏ: mỗi độ dốc một hàng, ghi m cũ và m mới."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "8.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · memory([8, 0, 0]) > 0 · Make a small table: one row per slope, with the old m and the new m.",
+              "vi": "predict()[2] · memory([8, 0, 0]) > 0 · Bạn kẻ bảng nhỏ: mỗi độ dốc một hàng, ghi m cũ và m mới."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 8.0, True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "After the first slope m is 4. The second slope is 0, so half of 4 is left.|||Sau độ dốc đầu, m là 4. Độ dốc sau bằng 0 nên còn lại một nửa của 4."
+        },
+        {
+          "loi": "m is 4 after one slope. Dividing by 0.5 doubles it.|||Sau một độ dốc, m là 4. Chia cho 0,5 tức là gấp đôi."
+        },
+        {
+          "loi": "Half of a positive number is still positive.|||Một nửa của số dương vẫn là số dương."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The mule on the mountain path",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>An experienced mule keeps two things in mind on a mountain path. One is the usual direction. The other is how rough the ground usually is. On rough ground it takes short steps, on gentle ground longer ones. This is the idea of the optimiser Adam.</p>\n<p>m remembers the average slope, v remembers the average squared slope. Both start at 0, so both are repaired by a division. The move is then: rate × m / (√v + tiny), where tiny = 0.00000001 only protects against a division by 0.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>mule_moves(slopes, rate, b1, b2)</code> in <code>main.py</code>.</li>\n  <li>For slope number t (t = 1, 2, 3…), in this order: m = b1 × m + (1 - b1) × slope, then v = b2 × v + (1 - b2) × slope².</li>\n  <li>Repair both: M = m / (1 - b1 to the power t) and V = v / (1 - b2 to the power t). Keep the unrepaired m and v for the next round.</li>\n  <li>The move is rate × M / (√V + 1e-8). Return the list of all moves, one float per slope. An empty list of slopes gives an empty list.</li>\n  <li>By hand: one slope 3, rate = 0.1, b1 = 0.9, b2 = 0.999. m = 0.3 and M = 0.3 / 0.1 = 3. v = 0.009 and V = 0.009 / 0.001 = 9. The move is 0.1 × 3 / 3 = 0.1.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import mule_moves; print(mule_moves([3], 0.1, 0.9, 0.999))\"</code>. You should see about <code>[0.0999999997]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Con la già dặn trên đường núi luôn nhớ hai điều. Một là hướng đi quen thuộc. Hai là mặt đất thường gồ ghề cỡ nào. Đất gồ ghề thì nó bước ngắn, đất thoai thoải thì bước dài hơn. Đó là ý tưởng của bộ tối ưu Adam.</p>\n<p>m nhớ độ dốc trung bình, v nhớ trung bình của độ dốc bình phương. Cả hai bắt đầu từ 0 nên cả hai đều được chữa bằng một phép chia. Bước đi khi đó là: rate × m / (√v + tiny), trong đó tiny = 0,00000001 chỉ để tránh chia cho 0.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>mule_moves(slopes, rate, b1, b2)</code> trong <code>main.py</code>.</li>\n  <li>Với độ dốc thứ t (t = 1, 2, 3…), bạn làm theo thứ tự: m = b1 × m + (1 - b1) × độ dốc, rồi v = b2 × v + (1 - b2) × độ dốc².</li>\n  <li>Chữa cả hai: M = m / (1 - b1 mũ t) và V = v / (1 - b2 mũ t). Vòng sau vẫn dùng m và v chưa chữa.</li>\n  <li>Bước đi là rate × M / (√V + 1e-8). Bạn trả danh sách mọi bước đi, mỗi độ dốc một số thực. Danh sách độ dốc rỗng thì trả danh sách rỗng.</li>\n  <li>Tính tay: một độ dốc 3, rate = 0.1, b1 = 0.9, b2 = 0.999. m = 0,3 và M = 0,3 / 0,1 = 3. v = 0,009 và V = 0,009 / 0,001 = 9. Bước đi là 0,1 × 3 / 3 = 0,1.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import mule_moves; print(mule_moves([3], 0.1, 0.9, 0.999))\"</code>. Màn hình phải hiện xấp xỉ <code>[0.0999999997]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "mule_moves([3], 0.1, 0.9, 0.999)",
+          "output": "≈ [0.0999999997]",
+          "explanation": null
+        },
+        {
+          "input": "mule_moves([4, 4, -4, -4], 0.2, 0.9, 0.999)",
+          "output": "≈ [0.1999999995, 0.1999999995, 0.0523985239, -0.0209944751]",
+          "explanation": null
+        },
+        {
+          "input": "mule_moves([0.002, 1], 0.1, 0.9, 0.999)",
+          "output": "≈ [0.0999995, 0.074547477]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compare the first move with the example. If it is too small or too large by a fixed factor, the repair is missing in one of the two.|||Bạn so bước đầu với ví dụ. Nếu nó nhỏ hay lớn hơn theo một tỷ lệ cố định thì một trong hai chỗ đang thiếu phép chữa.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def mule_moves(slopes, rate, b1, b2):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def mule_moves(slopes, rate, b1, b2):\n    m = v = 0.0\n    moves = []\n    for t, slope in enumerate(slopes, start=1):\n        m = b1 * m + (1 - b1) * slope\n        v = b2 * v + (1 - b2) * slope * slope\n        M = m / (1 - b1 ** t)\n        V = v / (1 - b2 ** t)\n        moves.append(rate * M / (V ** 0.5 + 1e-8))\n    return moves\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first move is always about as long as the rate, for a slope of 3, of -7 or of 0.002. Only the sign of the slope matters there. That is why one rate can serve weights whose slopes have very different sizes.</p>\n<p>Where this lives in a real model: <code>torch.optim.Adam</code> runs these lines for every single weight, with b1 = 0.9 and b2 = 0.999 as default. So it stores two extra numbers per weight.</p>",
+      "solutionExplanationHtmlVi": "<p>Bước đầu luôn dài cỡ bằng rate, dù độ dốc là 3, là -7 hay là 0,002. Lúc ấy chỉ có dấu của độ dốc là quan trọng. Nhờ vậy, một tốc độ phục vụ được những trọng số có độ dốc rất khác nhau.</p>\n<p>Trong một mô hình thật: <code>torch.optim.Adam</code> chạy đúng mấy dòng này cho từng trọng số, mặc định b1 = 0.9 và b2 = 0.999. Vì vậy nó phải lưu thêm hai con số cho mỗi trọng số.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mule_moves([3], 0.1, 0.9, 0.999) · Compare the first move with the example. If it is too small or too large by a fixed factor, the repair is missing in one of the two.",
+              "vi": "mule_moves([3], 0.1, 0.9, 0.999) · Bạn so bước đầu với ví dụ. Nếu nó nhỏ hay lớn hơn theo một tỷ lệ cố định thì một trong hai chỗ đang thiếu phép chữa."
+            },
+            "goi": "mule_moves([3], 0.1, 0.9, 0.999)",
+            "saiSo": 1e-8,
+            "mongDoi": "[0.09999999966666669]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mule_moves([4, 4, -4, -4], 0.2, 0.9, 0.999) · At the third slope the direction flips, but the memory still pushes the old way.",
+              "vi": "mule_moves([4, 4, -4, -4], 0.2, 0.9, 0.999) · Tới độ dốc thứ ba, hướng đã đảo, nhưng trí nhớ vẫn đẩy theo hướng cũ."
+            },
+            "goi": "mule_moves([4, 4, -4, -4], 0.2, 0.9, 0.999)",
+            "saiSo": 1e-8,
+            "mongDoi": "[0.19999999950000003, 0.19999999949999858, 0.052398523854243526, -0.02099447508563525]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mule_moves([0.002, 1], 0.1, 0.9, 0.999) · A tiny slope gives almost the same first move as a large one.",
+              "vi": "mule_moves([0.002, 1], 0.1, 0.9, 0.999) · Độ dốc bé tí vẫn cho bước đầu gần bằng bước của độ dốc lớn."
+            },
+            "goi": "mule_moves([0.002, 1], 0.1, 0.9, 0.999)",
+            "saiSo": 1e-8,
+            "mongDoi": "[0.09999950000249999, 0.0745474769852331]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mule_moves([0, 5], 0.1, 0.5, 0.5) · Compare the first move with the example. If it is too small or too large by a fixed factor, the repair is missing in one of the two.",
+              "vi": "mule_moves([0, 5], 0.1, 0.5, 0.5) · Bạn so bước đầu với ví dụ. Nếu nó nhỏ hay lớn hơn theo một tỷ lệ cố định thì một trong hai chỗ đang thiếu phép chữa."
+            },
+            "goi": "mule_moves([0, 5], 0.1, 0.5, 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "[0.0, 0.0816496578927726]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mule_moves([-7], 0.01, 0.9, 0.999) · Compare the first move with the example. If it is too small or too large by a fixed factor, the repair is missing in one of the two.",
+              "vi": "mule_moves([-7], 0.01, 0.9, 0.999) · Bạn so bước đầu với ví dụ. Nếu nó nhỏ hay lớn hơn theo một tỷ lệ cố định thì một trong hai chỗ đang thiếu phép chữa."
+            },
+            "goi": "mule_moves([-7], 0.01, 0.9, 0.999)",
+            "saiSo": 1e-8,
+            "mongDoi": "[-0.009999999985714287]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "mule_moves([], 0.1, 0.9, 0.999) · Compare the first move with the example. If it is too small or too large by a fixed factor, the repair is missing in one of the two.",
+              "vi": "mule_moves([], 0.1, 0.9, 0.999) · Bạn so bước đầu với ví dụ. Nếu nó nhỏ hay lớn hơn theo một tỷ lệ cố định thì một trong hai chỗ đang thiếu phép chữa."
+            },
+            "goi": "mule_moves([], 0.1, 0.9, 0.999)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Repair m and v before you use them.|||Bạn chữa m và v trước khi dùng."
+        },
+        {
+          "loi": "v remembers squared slopes.|||v nhớ độ dốc bình phương."
+        },
+        {
+          "loi": "Take the square root of V.|||Bạn lấy căn bậc hai của V."
+        },
+        {
+          "loi": "The power is the number of the slope, and it starts at 1.|||Số mũ là thứ tự của độ dốc, bắt đầu từ 1."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Power cut at the observatory",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>The observatory trains a model all night. At some moment the power fails. In the morning somebody loads the saved weights and continues, but nobody saved the memory of the optimiser. You want to show how much this matters.</p>\n<p>The memory is m: it starts at 0 and with every slope becomes b × m + (1 - b) × slope. The direction is m divided by <code>1 - b ** t</code>, where t is the number of slopes that this memory has seen.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>after_power_cut(slopes, cut, b)</code> in <code>main.py</code>.</li>\n  <li><code>slopes</code> is the list of all slopes of the night. The power failed after the first <code>cut</code> slopes. At least one slope comes after the cut, and <code>cut</code> may be 0.</li>\n  <li><code>kept</code> is the direction at the end when the memory was saved: it has seen all slopes. <code>lost</code> is the direction at the end when the memory starts from 0 after the cut: it has seen only the later slopes, and its t also starts again.</li>\n  <li>Return <code>(kept, lost, opposite)</code>: two floats and a bool that is True when one direction is above 0 and the other below 0.</li>\n  <li>By hand: slopes [6, 0], cut = 1, b = 0.5. With memory m goes 3, 1.5, and 1.5 / 0.75 = 2. Without memory only the slope 0 was seen, so the direction is 0.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import after_power_cut; print(after_power_cut([6, 0], 1, 0.5))\"</code>. You should see <code>(2.0, 0.0, False)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đài thiên văn huấn luyện mô hình suốt đêm. Giữa chừng thì mất điện. Sáng ra có người nạp lại trọng số đã lưu rồi chạy tiếp, nhưng chẳng ai lưu trí nhớ của bộ tối ưu. Bạn muốn cho thấy chuyện này ảnh hưởng tới đâu.</p>\n<p>Trí nhớ là m: nó bắt đầu từ 0, và cứ gặp một độ dốc thì thành b × m + (1 - b) × độ dốc. Hướng đi là m chia cho <code>1 - b ** t</code>, với t là số độ dốc mà trí nhớ này đã thấy.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>after_power_cut(slopes, cut, b)</code> trong <code>main.py</code>.</li>\n  <li><code>slopes</code> là danh sách mọi độ dốc trong đêm. Mất điện xảy ra sau <code>cut</code> độ dốc đầu tiên. Sau lúc đó còn ít nhất một độ dốc, và <code>cut</code> có thể bằng 0.</li>\n  <li><code>kept</code> là hướng đi ở cuối khi trí nhớ được lưu: nó đã thấy mọi độ dốc. <code>lost</code> là hướng đi ở cuối khi trí nhớ bắt đầu lại từ 0 sau lúc mất điện: nó chỉ thấy các độ dốc về sau, và t của nó cũng đếm lại.</li>\n  <li>Bạn trả <code>(kept, lost, opposite)</code>: hai số thực và một bool, bool là True khi một hướng lớn hơn 0 còn hướng kia nhỏ hơn 0.</li>\n  <li>Tính tay: slopes là [6, 0], cut = 1, b = 0.5. Còn trí nhớ thì m đi 3 rồi 1,5, và 1,5 / 0,75 = 2. Mất trí nhớ thì chỉ thấy độ dốc 0 nên hướng đi là 0.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import after_power_cut; print(after_power_cut([6, 0], 1, 0.5))\"</code>. Màn hình phải hiện <code>(2.0, 0.0, False)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "after_power_cut([6, 0], 1, 0.5)",
+          "output": "(2.0, 0.0, False)",
+          "explanation": null
+        },
+        {
+          "input": "after_power_cut([4, 4, -4, -4], 2, 0.5)",
+          "output": "≈ (-2.4, -4.0, False)",
+          "explanation": null
+        },
+        {
+          "input": "after_power_cut([8, 4, 2], 2, 0.5)",
+          "output": "≈ (3.4285714286, 2.0, False)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write one helper that takes a list of slopes and returns the direction. Call it twice.|||Bạn viết một hàm con nhận danh sách độ dốc và trả hướng đi, rồi gọi nó hai lần.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def after_power_cut(slopes, cut, b):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def after_power_cut(slopes, cut, b):\n    def direction(seen):\n        m = 0.0\n        for slope in seen:\n            m = b * m + (1 - b) * slope\n        return m / (1 - b ** len(seen))\n    kept = direction(slopes)\n    lost = direction(slopes[cut:])\n    return kept, lost, kept * lost < 0\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>In the last example three slopes pointed one way before the cut. The saved memory still leans that way after one contrary slope, 0.8. The empty memory believes the single slope it knows and turns to -2.</p>\n<p>Where this lives in a real model: a proper checkpoint stores <code>optimizer.state_dict()</code> next to <code>model.state_dict()</code>. Without it the loss often jumps right after a restart.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở ví dụ cuối, trước lúc mất điện có ba độ dốc cùng chỉ một hướng. Trí nhớ được lưu vẫn nghiêng về hướng ấy sau một độ dốc trái chiều, ra 0,8. Trí nhớ trống thì tin luôn độ dốc duy nhất nó biết và quay sang -2.</p>\n<p>Trong một mô hình thật: một checkpoint đúng cách lưu <code>optimizer.state_dict()</code> bên cạnh <code>model.state_dict()</code>. Thiếu nó, mất mát hay nhảy vọt ngay sau khi chạy lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "after_power_cut([6, 0], 1, 0.5) · Write one helper that takes a list of slopes and returns the direction. Call it twice.",
+              "vi": "after_power_cut([6, 0], 1, 0.5) · Bạn viết một hàm con nhận danh sách độ dốc và trả hướng đi, rồi gọi nó hai lần."
+            },
+            "goi": "after_power_cut([6, 0], 1, 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 0.0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "after_power_cut([4, 4, -4, -4], 2, 0.5) · Write one helper that takes a list of slopes and returns the direction. Call it twice.",
+              "vi": "after_power_cut([4, 4, -4, -4], 2, 0.5) · Bạn viết một hàm con nhận danh sách độ dốc và trả hướng đi, rồi gọi nó hai lần."
+            },
+            "goi": "after_power_cut([4, 4, -4, -4], 2, 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(-2.4, -4.0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "after_power_cut([8, 4, 2], 2, 0.5) · Write one helper that takes a list of slopes and returns the direction. Call it twice.",
+              "vi": "after_power_cut([8, 4, 2], 2, 0.5) · Bạn viết một hàm con nhận danh sách độ dốc và trả hướng đi, rồi gọi nó hai lần."
+            },
+            "goi": "after_power_cut([8, 4, 2], 2, 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(3.4285714285714284, 2.0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "after_power_cut([1, 2, 3], 0, 0.5) · The power failed before the first slope, so nothing was lost.",
+              "vi": "after_power_cut([1, 2, 3], 0, 0.5) · Mất điện trước độ dốc đầu tiên nên chẳng mất gì."
+            },
+            "goi": "after_power_cut([1, 2, 3], 0, 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.4285714285714284, 2.4285714285714284, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "after_power_cut([4, 4, 4, -2], 3, 0.5) · With memory the training still walks one way, without memory it turns around.",
+              "vi": "after_power_cut([4, 4, 4, -2], 3, 0.5) · Còn trí nhớ thì huấn luyện vẫn đi hướng cũ, mất trí nhớ thì nó quay đầu."
+            },
+            "goi": "after_power_cut([4, 4, 4, -2], 3, 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.8, -2.0, True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The count t also starts again after the cut.|||Sau lúc mất điện, số đếm t cũng bắt đầu lại."
+        },
+        {
+          "loi": "The lost memory sees only the slopes after the cut.|||Trí nhớ bị mất chỉ thấy các độ dốc sau lúc mất điện."
+        },
+        {
+          "loi": "Opposite means different signs, not different sizes.|||Ngược hướng là khác dấu, không phải khác độ lớn."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

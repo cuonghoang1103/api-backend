@@ -1,0 +1,387 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-7-4-loi-khong-loi",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-7-4-loi-khong-loi"
+  },
+  "exercises": [
+    {
+      "title": "A rope across two valleys",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Two climbers stand in two valleys and pull a rope tight between them. If somewhere the ground is higher than the rope, there is a hill in between. A landscape where the ground never rises above such a rope, wherever the climbers stand, is called convex: it has the shape of one bowl.</p>\n<p>The rope in the middle is as high as the average of its two ends. For ends at heights 2 and 6 the middle of the rope is at 4.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>rope_middle(-1, 1)</code>, <code>ground(0)</code>, <code>ground(2) &lt;= rope_middle(1, 3)</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hai người leo núi đứng ở hai thung lũng và căng một sợi dây giữa họ. Nếu có chỗ mặt đất cao hơn dây thì ở giữa có đồi. Vùng đất mà dù hai người đứng đâu, mặt đất cũng không bao giờ nhô lên trên dây, được gọi là lồi (convex): nó có dạng một chiếc bát.</p>\n<p>Giữa sợi dây cao bằng trung bình của hai đầu dây. Hai đầu cao 2 và 6 thì giữa dây cao 4.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>rope_middle(-1, 1)</code>, <code>ground(0)</code>, <code>ground(2) &lt;= rope_middle(1, 3)</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Work out the height of the ground at each of the two ends, then the average.|||Bạn tính độ cao mặt đất ở từng đầu dây, rồi lấy trung bình.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def ground(w):\n    return (w * w - 1) ** 2\n\ndef rope_middle(a, b):\n    return (ground(a) + ground(b)) / 2\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def ground(w):\n    return (w * w - 1) ** 2\n\ndef rope_middle(a, b):\n    return (ground(a) + ground(b)) / 2\n\ndef predict():\n    return (0.0, 1, True)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Between -1 and 1 the ground rises to 1 while the rope lies at 0. One such rope is enough: this landscape is not convex. Between 1 and 3 it does behave like a bowl, and that proves nothing about the rest.</p>\n<p>Where this lives in a real model: the losses of linear and logistic regression are convex, so every valley found is the best one. The loss of a network with hidden layers is not.</p>",
+      "solutionExplanationHtmlVi": "<p>Giữa -1 và 1, mặt đất nhô lên 1 trong khi dây nằm ở 0. Chỉ cần một sợi dây như thế là đủ kết luận: vùng đất này không lồi. Từ 1 tới 3 thì nó giống một chiếc bát, nhưng điều đó chẳng chứng minh gì cho phần còn lại.</p>\n<p>Trong một mô hình thật: mất mát của hồi quy tuyến tính và hồi quy logistic là hàm lồi, nên thung lũng nào tìm được cũng là tốt nhất. Mất mát của mạng có tầng ẩn thì không như vậy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · rope_middle(-1, 1) · Work out the height of the ground at each of the two ends, then the average.",
+              "vi": "predict()[0] · rope_middle(-1, 1) · Bạn tính độ cao mặt đất ở từng đầu dây, rồi lấy trung bình."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · ground(0) · Work out the height of the ground at each of the two ends, then the average.",
+              "vi": "predict()[1] · ground(0) · Bạn tính độ cao mặt đất ở từng đầu dây, rồi lấy trung bình."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · ground(2) <= rope_middle(1, 3) · Work out the height of the ground at each of the two ends, then the average.",
+              "vi": "predict()[2] · ground(2) <= rope_middle(1, 3) · Bạn tính độ cao mặt đất ở từng đầu dây, rồi lấy trung bình."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 1, True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Both climbers stand at height 0, so the rope lies at 0.|||Cả hai người đều đứng ở độ cao 0 nên dây nằm ở 0."
+        },
+        {
+          "loi": "At w = 0 you get (0 - 1)², and a square is not negative.|||Tại w = 0, bạn được (0 - 1)², mà bình phương thì không âm."
+        },
+        {
+          "loi": "ground(1) = 0, ground(3) = 64, so the rope is at 32. ground(2) = 9.|||ground(1) = 0, ground(3) = 64 nên dây ở 32. ground(2) = 9."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Where does the ground rise above the rope?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A surveyor measured the height of the ground every 100 metres along a line. You check whether the line is convex, that is, whether it has the shape of one bowl. Take any two measuring points and stretch a rope between them. If the ground in between is higher than the rope, the line is not convex.</p>\n<p>Also report the worst spot: the largest height of the ground above a rope.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>rope_test(heights)</code> in <code>main.py</code>.</li>\n  <li><code>heights</code> is a list of at least 2 numbers, one per measuring point, evenly spaced.</li>\n  <li>For ends i &lt; j and a point k between them, the rope at k has the height heights[i] + (heights[j] - heights[i]) × (k - i) / (j - i). In words: walk the same part of the way from the first height to the second.</li>\n  <li>Return <code>(convex, worst)</code>. <code>worst</code> is the largest value of heights[k] minus rope, over all i, j and k; use 0.0 when it is never above 0.000000001 (this ignores rounding noise). <code>convex</code> is True exactly when <code>worst</code> is 0.0.</li>\n  <li>By hand: [0, 2, 3, 0] with a rope from the first to the last point lies at 0 everywhere. The ground reaches 3 there, so the answer is (False, 3.0).</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import rope_test; print(rope_test([0, 2, 3, 0]))\"</code>. You should see <code>(False, 3.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Người đo đạc ghi độ cao mặt đất cứ mỗi 100 mét dọc một tuyến. Bạn kiểm xem tuyến này có lồi không, tức là có dạng một chiếc bát không. Hãy lấy hai điểm đo bất kỳ và căng một sợi dây giữa chúng. Nếu mặt đất ở giữa cao hơn dây thì tuyến không lồi.</p>\n<p>Bạn cũng báo chỗ tệ nhất: mặt đất cao hơn dây nhiều nhất là bao nhiêu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>rope_test(heights)</code> trong <code>main.py</code>.</li>\n  <li><code>heights</code> là danh sách có ít nhất 2 số, mỗi điểm đo một số, các điểm cách đều nhau.</li>\n  <li>Với hai đầu i &lt; j và điểm k nằm giữa, dây tại k cao heights[i] + (heights[j] - heights[i]) × (k - i) / (j - i). Nói bằng lời: đi được mấy phần đường thì đổi bấy nhiêu phần từ độ cao đầu sang độ cao cuối.</li>\n  <li>Bạn trả <code>(convex, worst)</code>. <code>worst</code> là giá trị lớn nhất của heights[k] trừ độ cao dây, xét mọi i, j và k; ghi 0.0 nếu không bao giờ vượt quá 0,000000001 (để bỏ qua nhiễu làm tròn). <code>convex</code> là True đúng khi <code>worst</code> bằng 0.0.</li>\n  <li>Tính tay: với [0, 2, 3, 0], dây từ điểm đầu tới điểm cuối nằm ở 0 suốt. Mặt đất lên tới 3, nên đáp số là (False, 3.0).</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import rope_test; print(rope_test([0, 2, 3, 0]))\"</code>. Màn hình phải hiện <code>(False, 3.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "rope_test([0, 2, 3, 0])",
+          "output": "(False, 3.0)",
+          "explanation": null
+        },
+        {
+          "input": "rope_test([4, 1, 0, 1, 4])",
+          "output": "(True, 0.0)",
+          "explanation": null
+        },
+        {
+          "input": "rope_test([9, 0, 1, 0, 9])",
+          "output": "(False, 1.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Three loops are fine here: the two ends, and the point in between.|||Ba vòng lặp là ổn: hai đầu dây và điểm ở giữa.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rope_test(heights):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rope_test(heights):\n    n = len(heights)\n    worst = 0.0\n    for i in range(n):\n        for j in range(i + 2, n):\n            for k in range(i + 1, j):\n                rope = heights[i] + (heights[j] - heights[i]) * (k - i) / (j - i)\n                worst = max(worst, heights[k] - rope)\n    if worst <= 1e-9:\n        worst = 0.0\n    return worst == 0.0, float(worst)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The line [9, 0, 1, 0, 9] looks like a bowl from far away. Only a rope between the two valleys shows the small hill. A test of a few pairs can prove \"not convex\", but it can never prove \"convex\" for all points that were not measured.</p>\n<p>Where this lives in a real model: researchers draw the loss along a line between two trained networks and look for a hill in the same way. No hill means that the two solutions lie in one connected valley.</p>",
+      "solutionExplanationHtmlVi": "<p>Tuyến [9, 0, 1, 0, 9] nhìn từ xa giống một chiếc bát. Chỉ có sợi dây giữa hai thung lũng mới cho thấy quả đồi nhỏ. Thử vài cặp có thể chứng minh \"không lồi\", nhưng không bao giờ chứng minh được \"lồi\" cho những điểm chưa đo.</p>\n<p>Trong một mô hình thật: giới nghiên cứu cũng vẽ mất mát dọc một đường nối hai mạng đã huấn luyện rồi tìm đồi theo cách này. Không có đồi nghĩa là hai lời giải nằm chung một thung lũng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rope_test([0, 2, 3, 0]) · Three loops are fine here: the two ends, and the point in between.",
+              "vi": "rope_test([0, 2, 3, 0]) · Ba vòng lặp là ổn: hai đầu dây và điểm ở giữa."
+            },
+            "goi": "rope_test([0, 2, 3, 0])",
+            "saiSo": 1e-8,
+            "mongDoi": "(False, 3.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rope_test([4, 1, 0, 1, 4]) · These are the squares of -2, -1, 0, 1, 2: one bowl.",
+              "vi": "rope_test([4, 1, 0, 1, 4]) · Đây là bình phương của -2, -1, 0, 1, 2: một chiếc bát."
+            },
+            "goi": "rope_test([4, 1, 0, 1, 4])",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rope_test([9, 0, 1, 0, 9]) · The two outer points see nothing. The rope between the two valleys does.",
+              "vi": "rope_test([9, 0, 1, 0, 9]) · Hai điểm ngoài cùng không thấy gì. Dây giữa hai thung lũng mới lộ ra."
+            },
+            "goi": "rope_test([9, 0, 1, 0, 9])",
+            "saiSo": 1e-8,
+            "mongDoi": "(False, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rope_test([0, 0, 0, 3, 3]) · Three loops are fine here: the two ends, and the point in between.",
+              "vi": "rope_test([0, 0, 0, 3, 3]) · Ba vòng lặp là ổn: hai đầu dây và điểm ở giữa."
+            },
+            "goi": "rope_test([0, 0, 0, 3, 3])",
+            "saiSo": 1e-8,
+            "mongDoi": "(False, 1.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rope_test([1, 2, 3, 4, 5, 6, 7]) · A straight slope lies exactly on every rope. That still counts as convex.",
+              "vi": "rope_test([1, 2, 3, 4, 5, 6, 7]) · Dốc thẳng nằm đúng trên mọi sợi dây. Như vậy vẫn được tính là lồi."
+            },
+            "goi": "rope_test([1, 2, 3, 4, 5, 6, 7])",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rope_test([7, 2]) · Three loops are fine here: the two ends, and the point in between.",
+              "vi": "rope_test([7, 2]) · Ba vòng lặp là ổn: hai đầu dây và điểm ở giữa."
+            },
+            "goi": "rope_test([7, 2])",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, 0.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Try every pair of ends, not only the first and the last point.|||Bạn thử mọi cặp hai đầu, đừng chỉ thử điểm đầu và điểm cuối."
+        },
+        {
+          "loi": "The rope is a slanted line, not simply the average of both ends.|||Dây là đường nghiêng, không phải lúc nào cũng bằng trung bình hai đầu."
+        },
+        {
+          "loi": "Ground above the rope breaks the bowl, not ground below it.|||Mặt đất cao hơn dây mới phá dạng chiếc bát, thấp hơn thì không."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Fog over two valleys",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Thick fog lies over a landscape with several valleys. A drone put down somewhere rolls downhill and stops in the nearest valley, which may not be the deepest. So you send several drones from different places and keep the best result.</p>\n<p>There is a second trap: a drone put down exactly on a hilltop feels no slope and never moves.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>search_in_fog(loss, slope, starts, rate, steps)</code> in <code>main.py</code>.</li>\n  <li><code>loss</code> and <code>slope</code> are functions of one number: the height of the ground, and how steep it is. <code>starts</code> is a non-empty list of start points.</li>\n  <li>From every start make <code>steps</code> moves: new w = w - rate × slope(w).</li>\n  <li>Return <code>(best_w, best_loss, stuck)</code>. The best run is the one with the smallest loss at its end; on a tie take the earlier start. Both numbers are floats. <code>stuck</code> is the list of start points where the slope is exactly 0, in their order.</li>\n  <li>By hand: loss w², slope 2w, starts [4, 0], rate = 0.25, one step. 4 goes to 4 - 0.25 × 8 = 2 with loss 4. The start 0 stays at 0 with loss 0. The answer is (0.0, 0.0, [0]).</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import search_in_fog; print(search_in_fog(lambda w: w**2, lambda w: 2 * w, [4, 0], 0.25, 1))\"</code>. You should see <code>(0.0, 0.0, [0])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Sương mù dày đặc phủ một vùng có nhiều thung lũng. Một thiết bị thả xuống sẽ lăn xuống dốc và dừng ở thung lũng gần nhất, chưa chắc là chỗ sâu nhất. Vì vậy bạn thả vài thiết bị ở nhiều nơi rồi giữ kết quả tốt nhất.</p>\n<p>Còn một cái bẫy nữa: thiết bị thả đúng đỉnh đồi thì không cảm thấy độ dốc nào và đứng yên mãi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>search_in_fog(loss, slope, starts, rate, steps)</code> trong <code>main.py</code>.</li>\n  <li><code>loss</code> và <code>slope</code> là hai hàm nhận một con số: độ cao mặt đất và độ dốc ở đó. <code>starts</code> là danh sách điểm xuất phát, không rỗng.</li>\n  <li>Từ mỗi điểm xuất phát, bạn đi <code>steps</code> bước: w mới = w - rate × slope(w).</li>\n  <li>Bạn trả <code>(best_w, best_loss, stuck)</code>. Lượt tốt nhất là lượt có mất mát cuối nhỏ nhất; bằng nhau thì lấy điểm xuất phát đứng trước. Cả hai con số là số thực. <code>stuck</code> là danh sách những điểm xuất phát có độ dốc đúng bằng 0, giữ thứ tự.</li>\n  <li>Tính tay: loss là w², slope là 2w, starts là [4, 0], rate = 0.25, một bước. 4 về 4 - 0,25 × 8 = 2, mất mát 4. Điểm 0 đứng yên ở 0, mất mát 0. Đáp số là (0.0, 0.0, [0]).</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import search_in_fog; print(search_in_fog(lambda w: w**2, lambda w: 2 * w, [4, 0], 0.25, 1))\"</code>. Màn hình phải hiện <code>(0.0, 0.0, [0])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "search_in_fog(lambda w: w**2, lambda w: 2 * w, [4, 0], 0.25, 1)",
+          "output": "(0.0, 0.0, [0])",
+          "explanation": null
+        },
+        {
+          "input": "search_in_fog(lambda w: (w*w - 1)**2, lambda w: 4*w*(w*w - 1), [0], 0.0625, 3)",
+          "output": "(0.0, 1.0, [0])",
+          "explanation": null
+        },
+        {
+          "input": "search_in_fog(lambda w: (w*w - 1)**2, lambda w: 4*w*(w*w - 1), [0, 2, 0.5], 0.0625, 1)",
+          "output": "≈ (0.59375, 0.4192056656, [0])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "First write the walk for a single start and check it by hand. Then loop over the starts.|||Bạn viết đường đi cho một điểm xuất phát trước và kiểm bằng tay. Sau đó mới lặp qua các điểm.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def search_in_fog(loss, slope, starts, rate, steps):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def search_in_fog(loss, slope, starts, rate, steps):\n    best = None\n    for start in starts:\n        w = float(start)\n        for _ in range(steps):\n            w -= rate * slope(w)\n        if best is None or loss(w) < best[1]:\n            best = (w, float(loss(w)))\n    return best[0], best[1], [s for s in starts if slope(s) == 0]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>From 0.9 the walk ends in a valley of depth 0.25, although a deeper one with -0.25 lies on the other side. More starts raise the chance of finding it, but they give no guarantee.</p>\n<p>Where this lives in a real model: people train the same network with several random seeds and report the best or the average. If all weights started at one equal point, hidden units would stay copies of each other, a kind of hilltop.</p>",
+      "solutionExplanationHtmlVi": "<p>Xuất phát từ 0,9, đường đi dừng ở thung lũng có đáy 0,25, dù bên kia có thung lũng sâu hơn với đáy -0,25. Thả ở nhiều điểm hơn thì dễ tìm ra nó hơn, nhưng không có gì bảo đảm.</p>\n<p>Trong một mô hình thật: người ta huấn luyện cùng một mạng với vài hạt giống ngẫu nhiên rồi báo kết quả tốt nhất hoặc trung bình. Nếu mọi trọng số xuất phát từ cùng một chỗ, các nút ẩn sẽ mãi là bản sao của nhau, cũng là một kiểu đỉnh đồi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "search_in_fog(lambda w: w**2, lambda w: 2 * w, [4, 0], 0.25, 1) · A stuck start can still be the best place, if it is the bottom of the bowl.",
+              "vi": "search_in_fog(lambda w: w**2, lambda w: 2 * w, [4, 0], 0.25, 1) · Điểm đứng yên vẫn có thể là chỗ tốt nhất, nếu nó là đáy bát."
+            },
+            "goi": "search_in_fog(lambda w: w**2, lambda w: 2 * w, [4, 0], 0.25, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 0.0, [0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "search_in_fog(lambda w: (w*w - 1)**2, lambda w: 4*w*(w*w - 1), [0], 0.0625, 3) · The only drone sits on the hilltop at height 1 and never moves.",
+              "vi": "search_in_fog(lambda w: (w*w - 1)**2, lambda w: 4*w*(w*w - 1), [0], 0.0625, 3) · Thiết bị duy nhất nằm trên đỉnh đồi cao 1 và đứng yên mãi."
+            },
+            "goi": "search_in_fog(lambda w: (w*w - 1)**2, lambda w: 4*w*(w*w - 1), [0], 0.0625, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 1.0, [0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "search_in_fog(lambda w: (w*w - 1)**2, lambda w: 4*w*(w*w - 1), [0, 2, 0.5], 0.0625, 1) · First write the walk for a single start and check it by hand. Then loop over the starts.",
+              "vi": "search_in_fog(lambda w: (w*w - 1)**2, lambda w: 4*w*(w*w - 1), [0, 2, 0.5], 0.0625, 1) · Bạn viết đường đi cho một điểm xuất phát trước và kiểm bằng tay. Sau đó mới lặp qua các điểm."
+            },
+            "goi": "search_in_fog(lambda w: (w*w - 1)**2, lambda w: 4*w*(w*w - 1), [0, 2, 0.5], 0.0625, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.59375, 0.4192056655883789, [0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "search_in_fog(lambda w: (w*w - 1)**2 + w/4, lambda w: 4*w*(w*w - 1) + 0.25, [0.9], 0.1, 60) · This drone ends in the shallow valley. It has no way to know.",
+              "vi": "search_in_fog(lambda w: (w*w - 1)**2 + w/4, lambda w: 4*w*(w*w - 1) + 0.25, [0.9], 0.1, 60) · Thiết bị này dừng ở thung lũng nông. Nó không có cách nào biết được."
+            },
+            "goi": "search_in_fog(lambda w: (w*w - 1)**2 + w/4, lambda w: 4*w*(w*w - 1) + 0.25, [0.9], 0.1, 60)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.96714893788303, 0.24596335780479503, [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "search_in_fog(lambda w: (w*w - 1)**2 + w/4, lambda w: 4*w*(w*w - 1) + 0.25, [0.9, -0.9, 0.5], 0.1, 60) · First write the walk for a single start and check it by hand. Then loop over the starts.",
+              "vi": "search_in_fog(lambda w: (w*w - 1)**2 + w/4, lambda w: 4*w*(w*w - 1) + 0.25, [0.9, -0.9, 0.5], 0.1, 60) · Bạn viết đường đi cho một điểm xuất phát trước và kiểm bằng tay. Sau đó mới lặp qua các điểm."
+            },
+            "goi": "search_in_fog(lambda w: (w*w - 1)**2 + w/4, lambda w: 4*w*(w*w - 1) + 0.25, [0.9, -0.9, 0.5], 0.1, 60)",
+            "saiSo": 1e-8,
+            "mongDoi": "(-1.0298959850506604, -0.25379123722046887, [])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep the smallest loss of all runs.|||Bạn giữ mất mát nhỏ nhất trong mọi lượt."
+        },
+        {
+          "loi": "Compare the losses, not the positions.|||Bạn so mất mát, đừng so vị trí."
+        },
+        {
+          "loi": "Stuck means slope 0 at the start point.|||Đứng yên là độ dốc bằng 0 ngay tại điểm xuất phát."
+        },
+        {
+          "loi": "Go downhill.|||Bạn đi xuống dốc."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

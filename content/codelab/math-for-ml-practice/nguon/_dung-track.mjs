@@ -5,7 +5,9 @@ const day = new URL('./', import.meta.url);
 const files = fs.readdirSync(day).filter(f => f.startsWith('math-ml-') && f.endsWith('.mjs'));
 const mods = [];
 // Bài mở đầu và cài đặt có ít việc viết mã hơn các bài còn lại.
-const rieng = { 'math-ml-0-8-bat-dau-tai-day': 2, 'math-ml-0-9-bat-dau-hoc-xong': 2, 'math-ml-0-1-cai-dat': 2 };
+const rieng = { 'math-ml-0-8-bat-dau-tai-day': 2, 'math-ml-0-9-bat-dau-hoc-xong': 2, 'math-ml-0-1-cai-dat': 2,
+  // Chương 12 là chương ôn: mỗi bài 1–2 đề.
+  'math-ml-12-1-doc-paper': 2, 'math-ml-12-2-phong-van': 2, 'math-ml-12-3-hoc-tiep': 2 };
 const chuong = l => l?.slug.split('-')[2];
 const thieu = process.argv.includes('--dang-soan'); // cho phép dựng khi mới xong vài chương
 for (const [i, l] of baiHoc.entries()) {
@@ -20,9 +22,9 @@ const track = {
   groupSlug: 'cuongthai', slug: 'math-for-ml-practice', name: 'Math for Machine Learning',
   language: 'python', color: '#5B4BC4', docsUrl: 'https://numpy.org/doc/stable/user/absolute_beginners.html',
   status: 'PUBLISHED', level: 'BEGINNER',
-  description: 'Luyện từ Mục 0 đến Chương 6 của khoá Toán cho Machine Learning. Mỗi ký hiệu được viết lại thành vài dòng Python: cộng dồn, logarit, vector, ma trận, vector riêng, SVD, đạo hàm, rồi tự tính tay một lượt lan truyền ngược.',
+  description: 'Luyện trọn khoá Toán cho Machine Learning. Mỗi ký hiệu được viết lại thành vài dòng Python: cộng dồn, logarit, vector, ma trận, SVD, đạo hàm, lan truyền ngược, gradient descent, xác suất, entropy, attention và sai số của số thực, rồi ghép lại thành một dự án phát hiện bất thường.',
   modules: mods.map(m => ({
-    slug: m.slug, name: m.ten, level: /^math-ml-[4-6]-/.test(m.slug) ? 'INTERMEDIATE' : 'BEGINNER',
+    slug: m.slug, name: m.ten, level: /^math-ml-([4-9]|1\d)-/.test(m.slug) ? 'INTERMEDIATE' : 'BEGINNER',
     description: m.de.map(d => d.tieuDe.vi).join(' · '),
   })),
 };

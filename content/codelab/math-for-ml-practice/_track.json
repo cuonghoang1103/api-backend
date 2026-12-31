@@ -7,7 +7,7 @@
   "docsUrl": "https://numpy.org/doc/stable/user/absolute_beginners.html",
   "status": "PUBLISHED",
   "level": "BEGINNER",
-  "description": "Luyện từ Mục 0 đến Chương 6 của khoá Toán cho Machine Learning. Mỗi ký hiệu được viết lại thành vài dòng Python: cộng dồn, logarit, vector, ma trận, vector riêng, SVD, đạo hàm, rồi tự tính tay một lượt lan truyền ngược.",
+  "description": "Luyện trọn khoá Toán cho Machine Learning. Mỗi ký hiệu được viết lại thành vài dòng Python: cộng dồn, logarit, vector, ma trận, SVD, đạo hàm, lan truyền ngược, gradient descent, xác suất, entropy, attention và sai số của số thực, rồi ghép lại thành một dự án phát hiện bất thường.",
   "modules": [
     {
       "slug": "math-ml-0-8-bat-dau-tai-day",
@@ -194,6 +194,42 @@
       "name": "6.4 Backpropagation by hand for a tiny network",
       "level": "INTERMEDIATE",
       "description": "Hai người giúp việc trên cầu kéo · Giật dây con rối · Những người gác bảo tàng ngủ mãi · Robot bắn cung chỉnh lại đường ngắm"
+    },
+    {
+      "slug": "math-ml-7-1-gradient-descent",
+      "name": "7.1 Gradient descent from scratch, and the learning rate",
+      "level": "INTERMEDIATE",
+      "description": "Chiếc đèn phải treo ở độ cao 6 mét · Viên bi trong chiếc bát hình bầu dục · Hai nhân viên dùng chung một tốc độ học"
+    },
+    {
+      "slug": "math-ml-7-2-sgd-minibatch",
+      "name": "7.2 Stochastic and mini-batch gradient descent",
+      "level": "INTERMEDIATE",
+      "description": "Năm hũ mật ong trong hai thùng · Nhạc trưởng nghe từng nhóm nhỏ · Nhật ký huấn luyện của xưởng tàu điện"
+    },
+    {
+      "slug": "math-ml-7-3-momentum-adam",
+      "name": "7.3 Momentum, RMSProp and Adam — the math behind the optimizers",
+      "level": "INTERMEDIATE",
+      "description": "Chiếc xe trượt tuyết vẫn trôi · Con la trên đường núi · Mất điện ở đài thiên văn"
+    },
+    {
+      "slug": "math-ml-7-4-loi-khong-loi",
+      "name": "7.4 Convex vs non-convex problems, local minima and saddle points",
+      "level": "INTERMEDIATE",
+      "description": "Sợi dây căng qua hai thung lũng · Mặt đất nhô cao hơn dây ở đâu? · Sương mù trên hai thung lũng"
+    },
+    {
+      "slug": "math-ml-7-5-rang-buoc",
+      "name": "7.5 Constrained optimization and Lagrange multipliers",
+      "level": "INTERMEDIATE",
+      "description": "Con dê buộc dây · Con dê đi từng bước nhỏ · Hàng rào hay tiền phạt ở chợ đêm"
+    },
+    {
+      "slug": "math-ml-7-6-khoi-tao-bac-hai",
+      "name": "7.6 Weight initialization and second-order optimization: Xavier/He, Newton's method and L-BFGS",
+      "level": "INTERMEDIATE",
+      "description": "Tám tay trống, hai micro · Bản photo của bản photo · Một cú nhảy tới ga thấp nhất · Bàn huấn luyện cho máy in vé"
     }
   ]
 }

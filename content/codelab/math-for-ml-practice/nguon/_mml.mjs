@@ -8,9 +8,9 @@ import khoa from '../../../courses/math-for-ml.mjs';
  *   viet  viết một hàm · ca: [tham số, kết quả, gợi ý?]
  *         kết quả '~2.718'  ⇒ số lẻ dài, _dung-track.mjs so với JSON sau khi xuất (lệch ≤ 1e-6)
  *         tham số '=biểu thức' ⇒ chấm tính chất (vector riêng, SVD…), không so từng số
- * Đợt này chỉ có Mục 0 đến Chương 6.
+ * Có đủ mọi bài lý thuyết, từ Mục 0 đến Chương 13.
  */
-export const baiHoc = khoa.sections.flatMap(s => s.lessons.filter(l => l.type === 'LESSON' && /^math-ml-[0-6]-/.test(l.slug)));
+export const baiHoc = khoa.sections.flatMap(s => s.lessons.filter(l => l.type === 'LESSON' && /^math-ml-\d+-/.test(l.slug)));
 export function modun(slug, ...de) {
   const bai = baiHoc.find(l => l.slug === slug);
   if (!bai) throw Error('Không có bài ' + slug);
@@ -27,7 +27,7 @@ function thay(code, cu, moi) {
   return code.replace(cu, moi);
 }
 const ham = (ten, b) => 'def ' + ten + ':\n' + b.trim().split('\n').map(d => (d ? '    ' + d : d)).join('\n') + '\n';
-const PHIEN_BAN = { numpy: 'numpy 2.4.6' };
+const PHIEN_BAN = { numpy: 'numpy 2.4.6', scipy: 'scipy 1.18.0' };
 const TRONG_MO_HINH = ['Where this lives in a real model: ', 'Trong một mô hình thật: '];
 
 function dung({ ten, mo, yeu, dau, giai, ca, sai, khac, goiY, gt, mau, kho, phut, goi, truoc }) {

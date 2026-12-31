@@ -40,7 +40,7 @@ registration window can open at all — benefit 7, penalty 9.
 | **FE-3** Enrollment transaction | The system exists to make this one transaction work |
 | **CO-1** University SSO | Corporate security policy |
 | **CO-6** Catalog-year rule versioning | Academic Regulations §9.1 |
-| **OR-1** Personal data retention | Decree 13/2023/ND-CP |
+| **OR-1** Personal data retention | Law 91/2025/QH15 and Decree 356/2025/ND-CP |
 
 Thirteen features were scored in a single pass, because every percentage in the sheet
 is a share of the column total.

@@ -3,7 +3,7 @@
  * "The FINTECH Book" (Chishti/Barberis); "Regulatory Technology"; Nghị định
  * sandbox Fintech Việt Nam; tài liệu NHNN. 8 chương: tổng quan & vì sao cần
  * quản lý, khung pháp lý (giấy phép/sandbox/NHNN), bảo vệ NTD tài chính, bảo
- * mật dữ liệu (GDPR/NĐ 13), AML/KYC, đạo đức AI/thuật toán tài chính, quy
+ * mật dữ liệu (GDPR/Luật 91/2025), AML/KYC, đạo đức AI/thuật toán tài chính, quy
  * định crypto/tài sản ảo, RegTech & xu hướng toàn cầu. Song ngữ + quiz.
  * Giữ NGUYÊN slug/semester/thumb(v3). ⚠️ KHÔNG backtick/${; "\n"→\\n.
  */
@@ -25,7 +25,7 @@ const taiLieu = doc('fre201-0-0-tai-lieu', '📚 Course materials & references||
 <h3>🇻🇳 Official Vietnam documentation</h3>
 <ul>
 <li><a href="https://sbv.gov.vn/" target="_blank" rel="noopener">State Bank of Vietnam (SBV) — official site</a></li>
-<li><a href="https://thuvienphapluat.vn/van-ban/Tien-te-Ngan-hang/Nghi-dinh-13-2023-ND-CP-bao-ve-du-lieu-ca-nhan-543619.aspx" target="_blank" rel="noopener">Decree 13/2023/NĐ-CP — personal data protection</a></li>
+<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Search for Law 91/2025, Decree 356/2025 and Chapter VII of Decree 392/2026</a></li>
 <li><a href="https://thuvienphapluat.vn/" target="_blank" rel="noopener">thuvienphapluat.vn — Vietnamese legal documents</a></li>
 </ul>
 <h3>🌐 International / official documentation</h3>
@@ -58,7 +58,7 @@ const taiLieu = doc('fre201-0-0-tai-lieu', '📚 Course materials & references||
 <h3>🇻🇳 Tài liệu chính thức Việt Nam</h3>
 <ul>
 <li><a href="https://sbv.gov.vn/" target="_blank" rel="noopener">Ngân hàng Nhà nước Việt Nam (NHNN) — trang chính thức</a></li>
-<li><a href="https://thuvienphapluat.vn/van-ban/Tien-te-Ngan-hang/Nghi-dinh-13-2023-ND-CP-bao-ve-du-lieu-ca-nhan-543619.aspx" target="_blank" rel="noopener">Nghị định 13/2023/NĐ-CP — bảo vệ dữ liệu cá nhân</a></li>
+<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Tra Luật 91/2025, Nghị định 356/2025 và Chương VII Nghị định 392/2026</a></li>
 <li><a href="https://thuvienphapluat.vn/" target="_blank" rel="noopener">Thư viện Pháp luật — văn bản pháp luật Việt Nam</a></li>
 </ul>
 <h3>🌐 Tài liệu quốc tế / chính thức</h3>
@@ -104,7 +104,7 @@ const intro = doc('fre201-0-1-overview', 'Course overview: Fintech Regulations a
 </code></pre>
 <p>Every rule in this course trades off between these three corners. A sandbox leans toward innovation; a hard KYC rule leans toward stability/protection.</p>
 <h3>Roadmap</h3>
-<p>Legal framework &amp; sandbox (NHNN) → consumer protection → data privacy (GDPR, Decree 13) → AML/KYC → AI/algorithmic ethics → crypto &amp; virtual assets → RegTech &amp; global trends. Bilingual, with real Vietnamese and international cases and a quiz per chapter.</p>`,
+<p>Legal framework &amp; sandbox (NHNN) → consumer protection → data privacy (GDPR, Law 91/2025) → AML/KYC → AI/algorithmic ethics → crypto &amp; virtual assets → RegTech &amp; global trends. Bilingual, with real Vietnamese and international cases and a quiz per chapter.</p>`,
     `<span class="eyebrow">FRE201 · Bài 0.1 · Tổng quan</span>
 <h2>Quy định pháp lý và Đạo đức trong Fintech</h2>
 <p class="lead">Môn này giải thích <strong>fintech được quản lý ra sao, và vì sao</strong> — từ cấp phép và sandbox, đến bảo vệ người tiêu dùng &amp; dữ liệu, chống rửa tiền, đạo đức của các quyết định thuật toán, quy định crypto, và các công cụ RegTech giúp tuân thủ được ở quy mô lớn.</p>
@@ -125,7 +125,7 @@ const intro = doc('fre201-0-1-overview', 'Course overview: Fintech Regulations a
 </code></pre>
 <p>Mọi quy định trong môn này đều đánh đổi giữa ba góc đó. Một sandbox nghiêng về đổi mới; một quy tắc KYC chặt nghiêng về ổn định/bảo vệ.</p>
 <h3>Lộ trình</h3>
-<p>Khung pháp lý &amp; sandbox (NHNN) → bảo vệ người tiêu dùng → bảo mật dữ liệu (GDPR, NĐ 13) → AML/KYC → đạo đức AI/thuật toán → crypto &amp; tài sản ảo → RegTech &amp; xu hướng toàn cầu. Song ngữ, có ca thực tế tại Việt Nam và quốc tế, quiz mỗi chương.</p>`,
+<p>Khung pháp lý &amp; sandbox (NHNN) → bảo vệ người tiêu dùng → bảo mật dữ liệu (GDPR, Luật 91/2025) → AML/KYC → đạo đức AI/thuật toán → crypto &amp; tài sản ảo → RegTech &amp; xu hướng toàn cầu. Song ngữ, có ca thực tế tại Việt Nam và quốc tế, quiz mỗi chương.</p>`,
   ]]);
 
 const c1 = doc('fre201-1-1-fintech-and-regulation', '1.1 — What is fintech, and why regulate it|||1.1 — Fintech là gì và vì sao cần quản lý',
@@ -290,10 +290,11 @@ const c3q = quiz('fre201-quiz-3', 'Quiz 3 — Consumer protection|||Quiz 3 — B
 ]);
 
 const c4 = doc('fre201-4-1-data-privacy', '4.1 — Data privacy: GDPR & Decree 13/2023|||4.1 — Bảo mật dữ liệu: GDPR & Nghị định 13/2023',
-  'Nguyên tắc GDPR (tối thiểu hoá dữ liệu, đồng ý, quyền được xoá, thông báo vi phạm 72h, mức phạt); Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân Việt Nam (dữ liệu cơ bản/nhạy cảm, ĐTĐL, chuyển dữ liệu ra nước ngoài).',
+  'Nguyên tắc GDPR (tối thiểu hoá dữ liệu, đồng ý, quyền được xoá, thông báo vi phạm 72h, mức phạt); Luật 91/2025 về bảo vệ dữ liệu cá nhân Việt Nam (dữ liệu cơ bản/nhạy cảm, đánh giá tác động, chuyển dữ liệu ra nước ngoài).',
   [[
     `<span class="eyebrow">FRE201 · Chapter 4 · Lesson 4.1</span>
 <h2>Data privacy: GDPR &amp; Decree 13/2023</h2>
+<p>The title reflects the earlier framework. An exam may still refer to Decree 13/2023, which Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP replaced on 1 January 2026. Check Chapter VII of Decree 392/2026 for the amendments effective from 15 November 2026.</p>
 <h3>Why fintech is a special data-privacy risk</h3>
 <p>A fintech app routinely holds identity documents, income, spending patterns, and sometimes location and biometric data. That combination is uniquely attractive to attackers and uniquely damaging when leaked — which is why privacy law treats financial data with extra care.</p>
 <h3>GDPR — the global reference standard (EU)</h3>
@@ -301,25 +302,26 @@ const c4 = doc('fre201-4-1-data-privacy', '4.1 — Data privacy: GDPR & Decree 1
 <li><strong>Data minimisation</strong> — collect only what's strictly needed for the stated purpose.</li>
 <li><strong>Lawful basis / consent</strong> — a real, informed, freely-given consent — not a pre-ticked box.</li>
 <li><strong>Right to erasure ("right to be forgotten")</strong> — a user can demand deletion of their data, with narrow exceptions (e.g. legal retention duties).</li>
-<li><strong>Breach notification</strong> — the regulator must be told within <strong>72 hours</strong> of discovering a breach.</li>
+<li><strong>Breach notification</strong> — where notice is required, the GDPR benchmark is 72 hours from awareness where feasible.</li>
 <li><strong>Fines</strong> — up to <strong>4% of global annual revenue</strong> or €20M, whichever is higher — large enough that privacy became a board-level risk, not just a legal footnote.</li>
 </ul>
-<h3>Vietnam — Decree 13/2023/NĐ-CP on Personal Data Protection</h3>
+<h3>Vietnam — a fintech app using cloud storage</h3>
 <ul>
-<li>Splits data into <strong>basic personal data</strong> and <strong>sensitive personal data</strong> (the latter includes financial account data, biometrics, health, location history — subject to stricter rules).</li>
-<li>Requires a <strong>Data Protection Impact Assessment (DPIA)</strong> document for processing that carries higher risk, filed with the Ministry of Public Security.</li>
-<li>Regulates <strong>cross-border data transfer</strong> — transferring Vietnamese users' personal data abroad has its own assessment and notification requirements.</li>
-<li>Requires clear, specific consent — similar spirit to GDPR, but the mechanics (forms, filing duties) differ and must be checked directly against the decree text.</li>
+<li><strong>Classification</strong> — under Articles 3 and 4 of Decree 356, a phone number is basic data. Bank card details and bank account transaction history are sensitive.</li>
+<li><strong>Processing</strong> — when filing is required, the controller submits the assessment within 60 days of first processing (Law 91, Article 21).</li>
+<li><strong>Transfer</strong> — storing personal data collected in Vietnam on a foreign provider’s cloud counts as a cross-border transfer (Decree 356, Article 17). Where required, the transferring party files a separate assessment within 60 days of the first transfer (Law 91, Article 20(2)).</li>
+<li><strong>Consent</strong> — check the legal basis for each use. If consent is required, record the customer’s choice for each purpose. Ask counsel to review any exemptions from filing.</li>
 </ul>
-<pre><code>GDPR                          Decree 13/2023 (Vietnam)
-- "personal data" (1 tier)     - "basic" vs "sensitive" (2 tiers)
-- DPIA encouraged/required     - DPIA (ĐTĐL) required, filed with MPS
-- breach notice: 72h           - notice duty exists, check current text
-- fine: up to 4% revenue       - administrative fines, case-by-case
+<pre><code>GDPR                         Vietnam (Law 91/2025)
+High-risk processing          Check the duty to file under Articles 20 and 21
+DPIA before processing        Two separate 60-day periods where filing applies
+Notice where required         Article 23(1) sets 72 hours from discovery
+Check the infringement        Check Decree 330/2026 for administrative penalties
 </code></pre>
-<div class="callout"><span class="badge">Exam angle</span> Financial account numbers and transaction history fall under "sensitive personal data" in the Vietnamese framework — a fintech handling them faces the stricter tier, not the basic one.</div>`,
+<div class="callout">If a leak could harm customers’ property, the controller must notify the specialised authority within 72 hours of discovery. Record that time separately from the time of the leak.</div>`,
     `<span class="eyebrow">FRE201 · Chương 4 · Bài 4.1</span>
 <h2>Bảo mật dữ liệu: GDPR &amp; Nghị định 13/2023</h2>
+<p>Tiêu đề nhắc đến khung pháp lý cũ. Đề thi có thể vẫn hỏi về Nghị định 13/2023, nhưng từ 01/01/2026, văn bản này đã được thay bằng Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP. Hãy đọc thêm Chương VII Nghị định 392/2026 về các sửa đổi từ 15/11/2026.</p>
 <h3>Vì sao fintech là rủi ro dữ liệu đặc biệt</h3>
 <p>Một app fintech thường lưu giấy tờ định danh, thu nhập, thói quen chi tiêu, và đôi khi cả vị trí và dữ liệu sinh trắc học. Sự kết hợp đó đặc biệt hấp dẫn với kẻ tấn công và đặc biệt gây hại khi bị lộ — vì vậy luật bảo mật dữ liệu đối xử với dữ liệu tài chính cẩn trọng hơn.</p>
 <h3>GDPR — chuẩn tham chiếu toàn cầu (EU)</h3>
@@ -327,29 +329,29 @@ const c4 = doc('fre201-4-1-data-privacy', '4.1 — Data privacy: GDPR & Decree 1
 <li><strong>Tối thiểu hoá dữ liệu</strong> — chỉ thu thập những gì thực sự cần cho mục đích đã nêu.</li>
 <li><strong>Cơ sở pháp lý / sự đồng ý</strong> — đồng ý thật, được thông báo đầy đủ, tự nguyện — không phải ô tick sẵn.</li>
 <li><strong>Quyền được xoá ("quyền được lãng quên")</strong> — người dùng có thể yêu cầu xoá dữ liệu, trừ một số ngoại lệ hẹp (vd nghĩa vụ lưu trữ pháp lý).</li>
-<li><strong>Thông báo vi phạm</strong> — cơ quan quản lý phải được báo trong <strong>72 giờ</strong> kể từ khi phát hiện vi phạm.</li>
+<li><strong>Thông báo vi phạm</strong> — khi phải báo, mốc theo GDPR là 72 giờ kể từ lúc biết, nếu khả thi.</li>
 <li><strong>Mức phạt</strong> — tới <strong>4% doanh thu toàn cầu hằng năm</strong> hoặc 20 triệu euro, tuỳ mức nào cao hơn — đủ lớn để bảo mật dữ liệu trở thành rủi ro cấp hội đồng quản trị, không chỉ là ghi chú pháp lý.</li>
 </ul>
-<h3>Việt Nam — Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân</h3>
+<h3>Việt Nam — ứng dụng fintech dùng lưu trữ đám mây</h3>
 <ul>
-<li>Chia dữ liệu thành <strong>dữ liệu cá nhân cơ bản</strong> và <strong>dữ liệu cá nhân nhạy cảm</strong> (nhóm sau gồm dữ liệu tài khoản tài chính, sinh trắc học, sức khoẻ, lịch sử vị trí — chịu quy tắc chặt hơn).</li>
-<li>Yêu cầu tài liệu <strong>Đánh giá tác động xử lý dữ liệu cá nhân (ĐTĐL)</strong> cho việc xử lý mang rủi ro cao hơn, nộp cho Bộ Công an.</li>
-<li>Quản lý <strong>chuyển dữ liệu ra nước ngoài</strong> — chuyển dữ liệu cá nhân của người dùng Việt Nam ra nước ngoài có yêu cầu đánh giá và thông báo riêng.</li>
-<li>Yêu cầu sự đồng ý rõ ràng, cụ thể — cùng tinh thần với GDPR, nhưng cơ chế (mẫu biểu, nghĩa vụ nộp hồ sơ) khác nhau và phải đối chiếu trực tiếp với văn bản nghị định.</li>
+<li><strong>Phân loại</strong> — theo Điều 3 và 4 Nghị định 356, số điện thoại thuộc nhóm cơ bản, còn thông tin thẻ ngân hàng và lịch sử giao dịch tài khoản ngân hàng thuộc nhóm nhạy cảm.</li>
+<li><strong>Xử lý</strong> — khi phải nộp hồ sơ, bên kiểm soát nộp đánh giá tác động trong 60 ngày kể từ ngày đầu xử lý (Điều 21 Luật 91).</li>
+<li><strong>Chuyển dữ liệu</strong> — lưu dữ liệu cá nhân thu thập tại Việt Nam trên cloud của nhà cung cấp nước ngoài là chuyển xuyên biên giới (Điều 17 Nghị định 356). Khi phải nộp hồ sơ, bên chuyển nộp đánh giá riêng trong 60 ngày từ lần chuyển đầu tiên (khoản 2 Điều 20 Luật 91).</li>
+<li><strong>Đồng ý</strong> — hãy kiểm tra căn cứ cho từng cách sử dụng. Khi cần xin đồng ý, hãy lưu lựa chọn của khách cho từng mục đích. Nhờ pháp chế kiểm tra các trường hợp miễn lập hồ sơ.</li>
 </ul>
-<pre><code>GDPR                            Nghị định 13/2023 (VN)
-- "dữ liệu cá nhân" (1 mức)      - "cơ bản" vs "nhạy cảm" (2 mức)
-- DPIA khuyến khích/yêu cầu      - ĐTĐL bắt buộc, nộp cho Bộ Công an
-- báo vi phạm: 72 giờ            - có nghĩa vụ báo, cần đối chiếu văn bản hiện hành
-- phạt: tới 4% doanh thu         - phạt hành chính, tuỳ từng trường hợp
+<pre><code>GDPR                         Việt Nam (Luật 91/2025)
+Xử lý có rủi ro cao          Tra nghĩa vụ nộp hồ sơ theo Điều 20 và 21
+DPIA trước khi xử lý         Hai mốc 60 ngày riêng nếu phải nộp
+Báo khi đủ điều kiện         Khoản 1 Điều 23 tính 72 giờ từ lúc phát hiện
+Xem hành vi vi phạm          Tra Nghị định 330/2026 về xử phạt hành chính
 </code></pre>
-<div class="callout"><span class="badge">Góc nhìn thi</span> Số tài khoản tài chính và lịch sử giao dịch thuộc "dữ liệu cá nhân nhạy cảm" trong khung Việt Nam — một fintech xử lý chúng chịu mức quy tắc chặt hơn, không phải mức cơ bản.</div>`,
+<div class="callout">Nếu vụ lộ dữ liệu có thể gây hại đến tài sản của khách, bên kiểm soát phải báo cơ quan chuyên trách trong 72 giờ từ lúc phát hiện. Hãy ghi riêng mốc này và lúc dữ liệu bị lộ.</div>`,
   ]]);
 
 const c4q = quiz('fre201-quiz-4', 'Quiz 4 — Data privacy|||Quiz 4 — Bảo mật dữ liệu', [
-  { id: 'q1', question: 'GDPR yêu cầu thông báo vi phạm dữ liệu cho cơ quan quản lý trong bao lâu?', options: ['24 giờ', '72 giờ', '30 ngày', 'Không có thời hạn cụ thể'], correctIndex: 1, explanation: 'GDPR quy định thông báo vi phạm trong 72 giờ kể từ khi phát hiện.' },
-  { id: 'q2', question: 'Nghị định 13/2023/NĐ-CP chia dữ liệu cá nhân thành mấy nhóm?', options: ['Một nhóm duy nhất', 'Hai nhóm: cơ bản và nhạy cảm', 'Ba nhóm theo độ tuổi', 'Không phân nhóm'], correctIndex: 1, explanation: 'Nghị định 13/2023 phân biệt dữ liệu cá nhân cơ bản và dữ liệu cá nhân nhạy cảm.' },
-  { id: 'q3', question: 'Số tài khoản tài chính của khách hàng thuộc nhóm dữ liệu nào theo khung Việt Nam?', options: ['Dữ liệu cơ bản', 'Dữ liệu nhạy cảm', 'Không được xem là dữ liệu cá nhân', 'Dữ liệu công khai'], correctIndex: 1, explanation: 'Dữ liệu tài khoản tài chính thuộc nhóm dữ liệu cá nhân nhạy cảm, chịu quy tắc chặt hơn.' },
+  { id: 'q1', question: 'Theo khoản 1 Điều 23 Luật 91/2025, bên kiểm soát có bao lâu để báo cơ quan chuyên trách kể từ khi phát hiện vi phạm có thể gây hại đến tài sản của khách?', options: ['24 giờ', '72 giờ', '30 ngày', '60 ngày'], correctIndex: 1, explanation: 'Hạn báo là 72 giờ kể từ lúc phát hiện. Mốc 60 ngày liên quan đến hồ sơ đánh giá tác động.' },
+  { id: 'q2', question: 'Theo Nghị định 356/2025, dữ liệu cá nhân được chia thành những nhóm nào?', options: ['Công khai và nội bộ', 'Cơ bản và nhạy cảm', 'Tài chính và y tế', 'Trực tiếp và gián tiếp'], correctIndex: 1, explanation: 'Điều 3 liệt kê dữ liệu cá nhân cơ bản, còn Điều 4 liệt kê dữ liệu cá nhân nhạy cảm.' },
+  { id: 'q3', question: 'Theo Điều 4 Nghị định 356/2025, lịch sử giao dịch tài khoản ngân hàng của khách thuộc nhóm nào?', options: ['Dữ liệu cơ bản', 'Dữ liệu nhạy cảm', 'Dữ liệu vô danh', 'Dữ liệu công khai'], correctIndex: 1, explanation: 'Điểm k khoản 1 Điều 4 nêu rõ lịch sử giao dịch tài khoản ngân hàng thuộc nhóm dữ liệu cá nhân nhạy cảm.' },
 ]);
 
 const c5 = doc('fre201-5-1-aml-kyc', '5.1 — Anti-money-laundering: AML/KYC in fintech|||5.1 — Phòng chống rửa tiền: AML/KYC trong fintech',
@@ -568,9 +570,9 @@ export default {
     syncOrder: true,
     pruneSections: true,
     thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3/FRE201.webp',
-    shortDescription: 'How fintech is regulated & its ethics — legal framework & sandbox, consumer protection, data privacy (GDPR, Decree 13), AML/KYC, AI/credit-scoring ethics, crypto rules, RegTech & global trends. Bilingual, with real cases & quizzes.|||Fintech được quản lý ra sao và đạo đức đằng sau nó — khung pháp lý & sandbox, bảo vệ NTD, bảo mật dữ liệu (GDPR, NĐ 13), AML/KYC, đạo đức AI/chấm tín dụng, quy định crypto, RegTech & xu hướng toàn cầu. Song ngữ, có ca thực tế & quiz.',
-    description: 'Môn <strong>FRE201 — Fintech Regulations and Ethics</strong> (kỳ 8, khối Quản trị Kinh doanh) giúp hiểu <strong>fintech được quản lý ra sao, và vì sao</strong>. Từ <strong>tổng quan &amp; vì sao cần quản lý</strong> (case ICO 2017, Terra/FTX) → <strong>khung pháp lý &amp; sandbox</strong> (giấy phép trung gian thanh toán, NHNN) → <strong>bảo vệ người tiêu dùng tài chính</strong> → <strong>bảo mật dữ liệu</strong> (GDPR, Nghị định 13/2023) → <strong>AML/KYC</strong> (FATF, STR) → <strong>đạo đức AI/thuật toán tài chính</strong> (chấm điểm tín dụng, case Apple Card) → <strong>quy định crypto &amp; tài sản ảo</strong> → <strong>RegTech &amp; xu hướng toàn cầu</strong> (Open Banking, sandbox quốc tế). Bám giáo trình FLM, song ngữ, có ca thực tế Việt Nam &amp; quốc tế, quiz mỗi chương.',
-    whatYouLearn: 'Vì sao fintech cần quản lý (tam giác đổi mới–ổn định–bảo vệ); khung pháp lý VN (NHNN, giấy phép trung gian thanh toán, sandbox); bảo vệ người tiêu dùng tài chính (minh bạch phí, công bằng hợp đồng); bảo mật dữ liệu (GDPR, Nghị định 13/2023 — dữ liệu cơ bản/nhạy cảm, ĐTĐL); AML/KYC (FATF, CDD/EDD, STR, Luật PCRT 2022); đạo đức AI trong chấm điểm tín dụng (thiên lệch, nguyên tắc FAT, quyền giải thích); quy định crypto/tài sản ảo (VN vs EU MiCA); RegTech (eKYC, giám sát AI, báo cáo tự động) & xu hướng Open Banking, sandbox toàn cầu.',
+    shortDescription: 'How fintech is regulated & its ethics — legal framework & sandbox, consumer protection, data privacy (GDPR, Law 91/2025), AML/KYC, AI/credit-scoring ethics, crypto rules, RegTech & global trends. Bilingual, with real cases & quizzes.|||Fintech được quản lý ra sao và đạo đức đằng sau nó — khung pháp lý & sandbox, bảo vệ NTD, bảo mật dữ liệu (GDPR, Luật 91/2025), AML/KYC, đạo đức AI/chấm tín dụng, quy định crypto, RegTech & xu hướng toàn cầu. Song ngữ, có ca thực tế & quiz.',
+    description: 'Môn <strong>FRE201 — Fintech Regulations and Ethics</strong> (kỳ 8, khối Quản trị Kinh doanh) giúp hiểu <strong>fintech được quản lý ra sao, và vì sao</strong>. Từ <strong>tổng quan &amp; vì sao cần quản lý</strong> (case ICO 2017, Terra/FTX) → <strong>khung pháp lý &amp; sandbox</strong> (giấy phép trung gian thanh toán, NHNN) → <strong>bảo vệ người tiêu dùng tài chính</strong> → <strong>bảo mật dữ liệu</strong> (GDPR, Luật 91/2025) → <strong>AML/KYC</strong> (FATF, STR) → <strong>đạo đức AI/thuật toán tài chính</strong> (chấm điểm tín dụng, case Apple Card) → <strong>quy định crypto &amp; tài sản ảo</strong> → <strong>RegTech &amp; xu hướng toàn cầu</strong> (Open Banking, sandbox quốc tế). Bám giáo trình FLM, song ngữ, có ca thực tế Việt Nam &amp; quốc tế, quiz mỗi chương.',
+    whatYouLearn: 'Vì sao fintech cần quản lý (tam giác đổi mới–ổn định–bảo vệ); khung pháp lý VN (NHNN, giấy phép trung gian thanh toán, sandbox); bảo vệ người tiêu dùng tài chính (minh bạch phí, công bằng hợp đồng); bảo mật dữ liệu (GDPR, Luật 91/2025 — dữ liệu cơ bản/nhạy cảm, đánh giá tác động); AML/KYC (FATF, CDD/EDD, STR, Luật PCRT 2022); đạo đức AI trong chấm điểm tín dụng (thiên lệch, nguyên tắc FAT, quyền giải thích); quy định crypto/tài sản ảo (VN vs EU MiCA); RegTech (eKYC, giám sát AI, báo cáo tự động) & xu hướng Open Banking, sandbox toàn cầu.',
     requirements: 'Không yêu cầu kiến thức pháp lý trước. Nên có hiểu biết cơ bản về dịch vụ tài chính/ngân hàng (đã học các môn nền BBA) và quan tâm tới công nghệ tài chính.',
   },
   sections: [
@@ -579,7 +581,7 @@ export default {
     { title: 'Chapter 1 — Fintech overview & regulation|||Chương 1 — Tổng quan fintech & quản lý', description: 'Nhóm fintech, case ICO/Terra/FTX, ba mục tiêu quản lý.', lessons: [c1, c1q] },
     { title: 'Chapter 2 — Legal framework & sandbox|||Chương 2 — Khung pháp lý & sandbox', description: 'NHNN, giấy phép trung gian thanh toán, cơ chế sandbox.', lessons: [c2, c2q] },
     { title: 'Chapter 3 — Consumer protection|||Chương 3 — Bảo vệ người tiêu dùng tài chính', description: 'Minh bạch phí, công bằng hợp đồng, Luật BVQLNTD 2023.', lessons: [c3, c3q] },
-    { title: 'Chapter 4 — Data privacy|||Chương 4 — Bảo mật dữ liệu & quyền riêng tư', description: 'GDPR, Nghị định 13/2023, dữ liệu nhạy cảm.', lessons: [c4, c4q] },
+    { title: 'Chapter 4 — Data privacy|||Chương 4 — Bảo mật dữ liệu & quyền riêng tư', description: 'GDPR, Luật 91/2025, dữ liệu nhạy cảm.', lessons: [c4, c4q] },
     { title: 'Chapter 5 — AML/KYC|||Chương 5 — AML/KYC trong fintech', description: 'FATF, CDD/EDD, STR, Luật PCRT 2022.', lessons: [c5, c5q] },
     { title: 'Chapter 6 — AI ethics in finance|||Chương 6 — Đạo đức AI/thuật toán tài chính', description: 'Thiên lệch chấm điểm tín dụng, case Apple Card, nguyên tắc FAT.', lessons: [c6, c6q] },
     { title: 'Chapter 7 — Crypto & virtual assets|||Chương 7 — Quy định crypto & tài sản ảo', description: 'Định nghĩa, vị trí VN, EU MiCA.', lessons: [c7, c7q] },

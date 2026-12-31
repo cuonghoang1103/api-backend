@@ -646,7 +646,7 @@ const c5 = doc('rmb301-2-2-research-design', '2.2 — Ch 5: Formulating the rese
   ]]);
 
 const c6 = doc('rmb301-2-3-access-ethics', '2.3 — Ch 6: Negotiating access and research ethics|||2.3 — Ch 6: Đàm phán quyền tiếp cận và đạo đức nghiên cứu',
-  'Các kiểu và cấp độ tiếp cận, người gác cổng, chiến lược giành quyền tiếp cận, các nguyên tắc đạo đức nghiên cứu, đồng thuận có hiểu biết, bảo mật và ẩn danh, bảo vệ dữ liệu cá nhân (GDPR, Nghị định 13/2023/NĐ-CP — kiểm văn bản hiện hành), đạo đức khi dùng AI; câu hỏi ôn Phần 2.',
+  'Các kiểu và cấp độ tiếp cận, người gác cổng, chiến lược giành quyền tiếp cận, các nguyên tắc đạo đức nghiên cứu, đồng thuận có hiểu biết, bảo mật và ẩn danh, bảo vệ dữ liệu cá nhân (GDPR, Luật 91/2025), đạo đức khi dùng AI; câu hỏi ôn Phần 2.',
   [[
     `<span class="eyebrow">RMB301 · Part 2 · Lesson 2.3</span>
 <h2>Negotiating access and research ethics</h2>
@@ -679,7 +679,7 @@ const c6 = doc('rmb301-2-3-access-ethics', '2.3 — Ch 6: Negotiating access and
 <h3>Informed consent in practice</h3>
 <p>Prepare a <strong>participant information sheet</strong> (who you are, purpose, what participation involves, time needed, risks and benefits, voluntary nature, right to withdraw, confidentiality, data storage, contact details) and a <strong>consent form</strong>. For an online questionnaire, the first screen can serve this purpose, with a clear "I agree" option.</p>
 <h3>Personal data protection</h3>
-<p>Saunders discusses the EU General Data Protection Regulation (GDPR). In Vietnam, <strong>Decree 13/2023/ND-CP</strong> on personal data protection (effective from 1 July 2023) set out rules such as consent that is voluntary and specific, extra care for sensitive personal data (for example health, religion or financial information), and rights of data subjects. The framework has since been raised to the level of a dedicated law, reported as taking effect in 2026 — <strong>check the text currently in force</strong> on the official legal database (vbpl.vn) and your university’s rules before collecting data. In practice: collect only the personal data you need, separate identifiers from answers, anonymise early, store files securely, and delete them when the retention period ends.</p>
+<p>Saunders discusses the EU’s GDPR. Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP replaced Decree 13/2023 on 1 January 2026. An exam based on older material may still refer to that decree. If a survey asks about health status, Article 4 of Decree 356 classifies the answer as sensitive. Separate names from answers and restrict access to the link between them. Before collecting data, check the university’s rules and ask counsel to review the study.</p>
 <h3>Ethics and AI</h3>
 <p>Do not upload interview transcripts or survey files containing identifiable information to public AI tools; do not let AI invent data, quotes or references; and report honestly how AI supported your work.</p>
 <h3>Review and discussion questions — Part 2</h3>
@@ -727,7 +727,7 @@ const c6 = doc('rmb301-2-3-access-ethics', '2.3 — Ch 6: Negotiating access and
 <h3>Đồng thuận có hiểu biết trong thực tế</h3>
 <p>Chuẩn bị <strong>phiếu thông tin cho người tham gia</strong> (bạn là ai, mục đích, việc tham gia gồm những gì, thời gian cần, rủi ro và lợi ích, tính tự nguyện, quyền rút lui, bảo mật, cách lưu trữ dữ liệu, thông tin liên hệ) và <strong>phiếu đồng thuận</strong>. Với bảng hỏi trực tuyến, màn hình đầu tiên có thể đảm nhận vai trò này, kèm lựa chọn "Tôi đồng ý" rõ ràng.</p>
 <h3>Bảo vệ dữ liệu cá nhân</h3>
-<p>Saunders bàn về Quy định chung về bảo vệ dữ liệu của EU (GDPR). Ở Việt Nam, <strong>Nghị định 13/2023/NĐ-CP</strong> về bảo vệ dữ liệu cá nhân (hiệu lực từ 01/7/2023) đặt ra các quy tắc như sự đồng ý phải tự nguyện và cụ thể, cẩn trọng hơn với dữ liệu cá nhân nhạy cảm (ví dụ sức khoẻ, tôn giáo, thông tin tài chính), và các quyền của chủ thể dữ liệu. Khung pháp lý này sau đó được nâng lên thành một đạo luật riêng, theo thông tin công bố là có hiệu lực từ năm 2026 — <strong>hãy kiểm văn bản đang có hiệu lực</strong> trên cơ sở dữ liệu văn bản pháp luật chính thức (vbpl.vn) và quy định của trường trước khi thu thập dữ liệu. Trong thực hành: chỉ thu dữ liệu cá nhân cần thiết, tách thông tin định danh khỏi câu trả lời, ẩn danh sớm, lưu trữ an toàn và xoá khi hết thời hạn lưu giữ.</p>
+<p>Saunders bàn về GDPR của EU. Tại Việt Nam, Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP thay Nghị định 13/2023 từ 01/01/2026. Đề thi dựa trên tài liệu cũ có thể vẫn nhắc nghị định này. Nếu khảo sát hỏi về tình trạng sức khoẻ, câu trả lời thuộc nhóm nhạy cảm theo Điều 4 Nghị định 356. Hãy tách tên khỏi câu trả lời và giới hạn người được xem bảng nối hai phần. Trước khi thu dữ liệu, hãy kiểm tra quy định của trường và nhờ pháp chế rà soát đề tài.</p>
 <h3>Đạo đức và AI</h3>
 <p>Không tải bản ghi phỏng vấn hay tệp khảo sát chứa thông tin nhận diện được lên công cụ AI công cộng; không để AI bịa dữ liệu, trích dẫn lời nói hay tài liệu tham khảo; và báo cáo trung thực AI đã hỗ trợ công việc của bạn thế nào.</p>
 <h3>Câu hỏi ôn tập và thảo luận — Phần 2</h3>

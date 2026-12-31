@@ -4,7 +4,7 @@
  * MÔN rộng, phủ cả LUẬT lẫn ĐẠO ĐỨC truyền thông/báo chí.
  * Nguồn chuẩn: Pember & Calvert "Mass Media Law"; Overbeck "Major Principles of
  * Media Law"; SPJ Code of Ethics; + Luật Báo chí VN 2016, Luật An ninh mạng,
- * Luật Sở hữu trí tuệ VN, Nghị định 13/2023. Song ngữ + điều luật + vụ việc thật.
+ * Luật Sở hữu trí tuệ VN, Luật 91/2025. Song ngữ + điều luật + vụ việc thật.
  * Giữ NGUYÊN slug/semester/thumb(v3). ⚠️ KHÔNG backtick/${; "\n"→\\n.
  */
 const bi = (en, vi) => `<div class="ml-en">${en}</div>\n<div class="ml-vi">${vi}</div>`;
@@ -26,7 +26,7 @@ const taiLieu = doc('lae101-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>⚖️ Vietnamese law (official text)</h3>
 <ul>
-<li><a href="https://vanban.chinhphu.vn" target="_blank" rel="noopener">Government portal of legal documents (Cổng thông tin văn bản QPPL Chính phủ)</a> — Press Law 2016, Law on Cybersecurity 2018, Law on Intellectual Property, Decree 13/2023.</li>
+<li><a href="https://vanban.chinhphu.vn" target="_blank" rel="noopener">Government portal of legal documents (Cổng thông tin văn bản QPPL Chính phủ)</a> — Press Law 2016, Law on Cybersecurity 116/2025, Law on Intellectual Property, Law 91/2025.</li>
 <li><a href="https://mic.gov.vn" target="_blank" rel="noopener">Ministry of Information &amp; Communications</a> — rules on managing the press and media.</li>
 </ul>
 <h3>🧭 Codes of ethics</h3>
@@ -53,7 +53,7 @@ const taiLieu = doc('lae101-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>⚖️ Luật Việt Nam (văn bản gốc)</h3>
 <ul>
-<li><a href="https://vanban.chinhphu.vn" target="_blank" rel="noopener">Cổng thông tin văn bản QPPL Chính phủ</a> — Luật Báo chí 2016, Luật An ninh mạng 2018, Luật Sở hữu trí tuệ, Nghị định 13/2023.</li>
+<li><a href="https://vanban.chinhphu.vn" target="_blank" rel="noopener">Cổng thông tin văn bản QPPL Chính phủ</a> — Luật Báo chí 2016, Luật An ninh mạng 116/2025, Luật Sở hữu trí tuệ, Luật 91/2025.</li>
 <li><a href="https://mic.gov.vn" target="_blank" rel="noopener">Bộ Thông tin &amp; Truyền thông</a> — quy định quản lý báo chí, truyền thông.</li>
 </ul>
 <h3>🧭 Bộ quy tắc đạo đức</h3>
@@ -83,7 +83,7 @@ const intro = doc('lae101-0-1-overview', 'Course overview: Law & ethics in media
 <li>Law vs ethics; free speech &amp; its limits.</li>
 <li>Vietnam's press &amp; media legal framework (Press Law 2016).</li>
 <li>Defamation &amp; protecting reputation.</li>
-<li>Privacy &amp; the right to one's own image (Decree 13/2023 on personal data).</li>
+<li>Privacy &amp; the right to one's own image (Law 91/2025 on personal data).</li>
 <li>Intellectual property in media (copyright, fair quotation).</li>
 <li>Professional ethics (SPJ / PRSA codes).</li>
 <li>Sensitive content &amp; responsibility (fake news, hate speech, ads, children, cybersecurity).</li>
@@ -100,7 +100,7 @@ const intro = doc('lae101-0-1-overview', 'Course overview: Law & ethics in media
 <li>Luật vs đạo đức; tự do ngôn luận &amp; giới hạn.</li>
 <li>Khung pháp lý báo chí &amp; truyền thông VN (Luật Báo chí 2016).</li>
 <li>Phỉ báng &amp; bảo vệ danh dự.</li>
-<li>Quyền riêng tư &amp; quyền với hình ảnh của mình (Nghị định 13/2023 về dữ liệu cá nhân).</li>
+<li>Quyền riêng tư &amp; quyền với hình ảnh của mình (Luật 91/2025 về dữ liệu cá nhân).</li>
 <li>Sở hữu trí tuệ trong truyền thông (bản quyền, trích dẫn hợp lý).</li>
 <li>Đạo đức nghề nghiệp (bộ quy tắc SPJ / PRSA).</li>
 <li>Nội dung nhạy cảm &amp; trách nhiệm (tin giả, ngôn từ thù ghét, quảng cáo, trẻ em, an ninh mạng).</li>
@@ -182,7 +182,7 @@ const c2 = doc('lae101-2-1-vn-framework', '2.1 — Vietnam\'s press & media lega
   ]]);
 
 const c2q = quiz('lae101-quiz-2', 'Quiz 2 — VN legal framework|||Quiz 2 — Khung pháp lý VN', [
-  { id: 'q1', question: 'Vietnam\'s backbone press statute is?|||Đạo luật xương sống của báo chí VN hiện hành là?', options: ['Press Law 1989|||Luật Báo chí 1989', 'Press Law 2016|||Luật Báo chí 2016', 'Cybersecurity Law 2018|||Luật An ninh mạng 2018', 'Advertising Law 2012|||Luật Quảng cáo 2012'], correctIndex: 1, explanation: 'Luật Báo chí 2016 là đạo luật hiện hành điều chỉnh hoạt động báo chí.' },
+  { id: 'q1', question: 'Vietnam\'s backbone press statute is?|||Đạo luật xương sống của báo chí VN hiện hành là?', options: ['Press Law 1989|||Luật Báo chí 1989', 'Press Law 2016|||Luật Báo chí 2016', 'Cybersecurity Law 116/2025|||Luật An ninh mạng 116/2025', 'Advertising Law 2012|||Luật Quảng cáo 2012'], correctIndex: 1, explanation: 'Luật Báo chí 2016 là đạo luật hiện hành điều chỉnh hoạt động báo chí.' },
   { id: 'q2', question: 'Which is NOT a journalist\'s duty under the Press Law?|||Đâu KHÔNG phải nghĩa vụ của nhà báo theo Luật Báo chí?', options: ['Report truthfully and accurately|||Thông tin trung thực, chính xác', 'Protect sources|||Bảo vệ nguồn tin', 'Correct errors|||Cải chính khi đưa tin sai', 'Publish anything without limit|||Đăng bất cứ thứ gì không giới hạn'], correctIndex: 3, explanation: 'Tự do báo chí đi kèm nghĩa vụ; không được lạm dụng gây hại lợi ích hợp pháp.' },
   { id: 'q3', question: 'State-issued document evidencing a journalist\'s standing?|||Giấy tờ chứng nhận tư cách hành nghề do nhà nước cấp cho nhà báo là?', options: ['Press card|||Thẻ nhà báo', 'Driving licence|||Giấy phép lái xe', 'ID card|||Chứng minh thư', 'Club membership|||Thẻ hội viên câu lạc bộ'], correctIndex: 0, explanation: 'Thẻ nhà báo do cơ quan quản lý nhà nước về báo chí cấp.' },
 ]);
@@ -225,7 +225,7 @@ const c3q = quiz('lae101-quiz-3', 'Quiz 3 — Defamation|||Quiz 3 — Phỉ bán
 ]);
 
 const c4 = doc('lae101-4-1-privacy-image', '4.1 — Privacy & the right to one\'s image|||4.1 — Quyền riêng tư & hình ảnh cá nhân',
-  'Quyền riêng tư & bí mật đời tư (Điều 21 Hiến pháp, Điều 38 BLDS), quyền với hình ảnh của mình (Điều 32 BLDS 2015 — cần đồng ý), bảo vệ dữ liệu cá nhân theo Nghị định 13/2023.',
+  'Quyền riêng tư & bí mật đời tư (Điều 21 Hiến pháp, Điều 38 BLDS), quyền với hình ảnh của mình (Điều 32 BLDS 2015 — cần đồng ý), bảo vệ dữ liệu cá nhân theo Luật 91/2025.',
   [[
     `<span class="eyebrow">LAE101 · Chapter 4 · Lesson 4.1</span>
 <h2>Privacy &amp; the right to one's image</h2>
@@ -233,8 +233,8 @@ const c4 = doc('lae101-4-1-privacy-image', '4.1 — Privacy & the right to one\'
 <p>Privacy protects a person's private life, secrets, correspondence and personal space. Vietnam's Constitution 2013 (Article 21) and the Civil Code 2015 (Article 38) protect <strong>private life, personal &amp; family secrets</strong>. Collecting, storing or publishing such information generally needs the person's <strong>consent</strong>.</p>
 <h3>The right to your own image</h3>
 <p>Under <strong>Article 32, Civil Code 2015 (Bộ luật Dân sự)</strong>, an individual holds the right to their own image — using someone's photo <em>requires their consent</em>. Exceptions exist for images taken at public events or in the national/community interest, but the default is: ask first.</p>
-<h3>Personal data protection — Decree 13/2023</h3>
-<p><strong>Decree 13/2023/NĐ-CP</strong> (Vietnam's first comprehensive personal-data-protection decree) requires a <strong>lawful basis and consent</strong> to process personal data, gives data subjects rights (access, correction, deletion), and obliges controllers to secure the data and report breaches.</p>
+<h3>Personal data protection in reporting</h3>
+<p>A photo may reveal a patient’s health status, which Article 4 of Decree 356/2025 treats as sensitive. Under Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP, check the purpose and basis for publication with counsel. For a request to correct or delete data, consult Article 5 of the decree.</p>
 <pre><code>Before using a person's photo or data, ask:
   Did they CONSENT?          (explicit, informed)
   Is there a PUBLIC-interest / public-event exception?
@@ -247,8 +247,8 @@ const c4 = doc('lae101-4-1-privacy-image', '4.1 — Privacy & the right to one\'
 <p>Quyền riêng tư bảo vệ đời sống riêng, bí mật, thư tín và không gian cá nhân. Hiến pháp 2013 (Điều 21) và Bộ luật Dân sự 2015 (Điều 38) bảo vệ <strong>đời sống riêng tư, bí mật cá nhân &amp; gia đình</strong>. Thu thập, lưu giữ hay công bố thông tin đó thường cần <strong>sự đồng ý</strong> của người liên quan.</p>
 <h3>Quyền với hình ảnh của mình</h3>
 <p>Theo <strong>Điều 32, Bộ luật Dân sự 2015</strong>, cá nhân có quyền đối với hình ảnh của mình — dùng ảnh của một người <em>phải được người đó đồng ý</em>. Có ngoại lệ cho ảnh chụp tại sự kiện công cộng hoặc vì lợi ích quốc gia/cộng đồng, nhưng mặc định là: hỏi trước đã.</p>
-<h3>Bảo vệ dữ liệu cá nhân — Nghị định 13/2023</h3>
-<p><strong>Nghị định 13/2023/NĐ-CP</strong> (nghị định đầu tiên về bảo vệ dữ liệu cá nhân của VN) yêu cầu có <strong>căn cứ hợp pháp và sự đồng ý</strong> khi xử lý dữ liệu cá nhân, trao cho chủ thể dữ liệu các quyền (truy cập, chỉnh sửa, xoá), và buộc bên kiểm soát phải bảo mật và báo cáo khi rò rỉ.</p>
+<h3>Bảo vệ dữ liệu cá nhân khi đưa tin</h3>
+<p>Ảnh có thể tiết lộ tình trạng sức khoẻ của bệnh nhân, một loại dữ liệu nhạy cảm theo Điều 4 Nghị định 356/2025. Hãy cùng pháp chế đối chiếu mục đích và căn cứ công bố với Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP. Khi nhận yêu cầu sửa hoặc xoá dữ liệu, hãy tra Điều 5 của nghị định.</p>
 <pre><code>Trước khi dùng ảnh/dữ liệu của một người, hãy hỏi:
   Họ đã ĐỒNG Ý chưa?        (rõ ràng, được thông báo)
   Có ngoại lệ LỢI ÍCH CÔNG / sự kiện công cộng không?
@@ -259,7 +259,7 @@ const c4 = doc('lae101-4-1-privacy-image', '4.1 — Privacy & the right to one\'
 
 const c4q = quiz('lae101-quiz-4', 'Quiz 4 — Privacy & image|||Quiz 4 — Riêng tư & hình ảnh', [
   { id: 'q1', question: 'What does Article 32 of VN Civil Code 2015 say about a person\'s image?|||Điều 32 Bộ luật Dân sự 2015 nói gì về hình ảnh cá nhân?', options: ['Images are public property|||Ảnh là tài sản công', 'Using a person\'s image needs their consent|||Dùng hình ảnh của một người cần sự đồng ý của họ', 'Journalists may use any image|||Nhà báo được dùng mọi ảnh', 'Only children\'s photos need permission|||Chỉ ảnh trẻ em mới cần xin phép'], correctIndex: 1, explanation: 'Điều 32 BLDS 2015: cá nhân có quyền với hình ảnh, dùng phải được đồng ý.' },
-  { id: 'q2', question: 'Vietnam\'s first comprehensive personal-data-protection instrument?|||Văn bản đầu tiên của VN về bảo vệ dữ liệu cá nhân toàn diện là?', options: ['Nghị định 13/2023/NĐ-CP', 'Luật Báo chí 2016', 'Nghị định 15/2020', 'Luật SHTT 2005'], correctIndex: 0, explanation: 'Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.' },
+  { id: 'q2', question: 'Which law protects personal data in Vietnam?|||Luật nào của Việt Nam quy định về bảo vệ dữ liệu cá nhân?', options: ['Law 91/2025|||Luật 91/2025', 'Press Law 2016|||Luật Báo chí 2016', 'Law 116/2025|||Luật 116/2025', 'IP Law|||Luật SHTT'], correctIndex: 0, explanation: 'Luật 91/2025/QH15 quy định về bảo vệ dữ liệu cá nhân. Điều 4 Nghị định 356/2025 liệt kê dữ liệu nhạy cảm.' },
   { id: 'q3', question: 'Publishing a hospital patient\'s photo without consent mainly violates?|||Đăng ảnh một bệnh nhân trong viện mà không xin phép chủ yếu vi phạm?', options: ['Copyright|||Bản quyền', 'Privacy & right to one\'s image|||Quyền riêng tư & hình ảnh cá nhân', 'Advertising law|||Luật quảng cáo', 'Nothing|||Không vi phạm gì'], correctIndex: 1, explanation: 'Đây là vi phạm riêng tư/hình ảnh dù bức ảnh có thật.' },
 ]);
 
@@ -344,7 +344,7 @@ const c6q = quiz('lae101-quiz-6', 'Quiz 6 — Professional ethics|||Quiz 6 — �
 ]);
 
 const c7 = doc('lae101-7-1-sensitive-content', '7.1 — Sensitive content & responsibility|||7.1 — Nội dung nhạy cảm & trách nhiệm',
-  'Tin giả (Nghị định 15/2020 phạt), ngôn từ thù ghét, quảng cáo (Luật Quảng cáo 2012), bảo vệ trẻ em (Luật Trẻ em 2016), và Luật An ninh mạng 2018.',
+  'Tin giả (Nghị định 15/2020 phạt), ngôn từ thù ghét, quảng cáo (Luật Quảng cáo 2012), bảo vệ trẻ em (Luật Trẻ em 2016), và Luật An ninh mạng 116/2025.',
   [[
     `<span class="eyebrow">LAE101 · Chapter 7 · Lesson 7.1</span>
 <h2>Sensitive content &amp; responsibility</h2>
@@ -358,7 +358,7 @@ const c7 = doc('lae101-7-1-sensitive-content', '7.1 — Sensitive content & resp
 <li><strong>Children's Law 2016 (Luật Trẻ em)</strong> protects children's privacy and image and bans content harmful to them; publishing a child's information needs special care and consent.</li>
 </ul>
 <h3>Cybersecurity</h3>
-<p>The <strong>Cybersecurity Law 2018 (Luật An ninh mạng)</strong> governs online conduct — it prohibits using cyberspace to spread prohibited content, and imposes duties on platforms and users regarding data and harmful information.</p>
+<p>Vietnam’s <strong>Cybersecurity Law 116/2025</strong> replaced Law 24/2018 on 1 July 2026. For an online publication, ask counsel to check the rules governing the content and the platform’s role.</p>
 <div class="callout"><span class="badge">Duty of care</span> Reach = responsibility. The bigger your audience, the more a careless or harmful post can spread before it can be corrected.</div>`,
     `<span class="eyebrow">LAE101 · Chương 7 · Bài 7.1</span>
 <h2>Nội dung nhạy cảm &amp; trách nhiệm</h2>
@@ -372,14 +372,14 @@ const c7 = doc('lae101-7-1-sensitive-content', '7.1 — Sensitive content & resp
 <li><strong>Luật Trẻ em 2016</strong> bảo vệ bí mật đời tư và hình ảnh của trẻ, cấm nội dung gây hại cho trẻ; đăng thông tin của trẻ cần đặc biệt thận trọng và có sự đồng ý.</li>
 </ul>
 <h3>An ninh mạng</h3>
-<p><strong>Luật An ninh mạng 2018</strong> điều chỉnh ứng xử trên mạng — cấm dùng không gian mạng để phát tán nội dung bị cấm, và đặt nghĩa vụ cho nền tảng lẫn người dùng về dữ liệu và thông tin gây hại.</p>
+<p><strong>Luật An ninh mạng 116/2025</strong> thay Luật 24/2018 từ 01/07/2026. Khi đăng bài trực tuyến, hãy nhờ pháp chế kiểm tra quy định về nội dung và vai trò của nền tảng.</p>
 <div class="callout"><span class="badge">Nghĩa vụ cẩn trọng</span> Độ phủ = trách nhiệm. Khán giả càng lớn, một bài đăng cẩu thả hay gây hại càng lan xa trước khi kịp sửa.</div>`,
   ]]);
 
 const c7q = quiz('lae101-quiz-7', 'Quiz 7 — Sensitive content|||Quiz 7 — Nội dung nhạy cảm', [
   { id: 'q1', question: 'Which VN instrument fines posting/sharing alarming fake news?|||Văn bản nào ở VN phạt hành chính việc đăng/chia sẻ tin giả gây hoang mang?', options: ['Nghị định 15/2020/NĐ-CP', 'Luật SHTT 2005', 'Điều 32 BLDS', 'Luật Quảng cáo 2012'], correctIndex: 0, explanation: 'Nghị định 15/2020 quy định phạt hành chính với tin sai sự thật gây hoang mang.' },
   { id: 'q2', question: 'Publishing a child\'s information/image is chiefly governed by?|||Đăng thông tin, hình ảnh của trẻ em chủ yếu chịu điều chỉnh của?', options: ['Children\'s Law 2016|||Luật Trẻ em 2016', 'Press Law 1989|||Luật Báo chí 1989', 'Land Law|||Luật Đất đai', 'No law|||Không luật nào'], correctIndex: 0, explanation: 'Luật Trẻ em 2016 bảo vệ bí mật đời tư, hình ảnh và cấm nội dung hại trẻ.' },
-  { id: 'q3', question: 'The Cybersecurity Law 2018 mainly governs?|||Luật An ninh mạng 2018 chủ yếu điều chỉnh điều gì?', options: ['Electricity prices|||Giá điện', 'Conduct and content in cyberspace|||Ứng xử và nội dung trên không gian mạng', 'Music copyright|||Bản quyền âm nhạc', 'Outdoor advertising|||Quảng cáo ngoài trời'], correctIndex: 1, explanation: 'Luật An ninh mạng điều chỉnh ứng xử, nội dung và dữ liệu trên mạng.' },
+  { id: 'q3', question: 'Which law replaced Vietnam’s Cybersecurity Law 24/2018?|||Luật nào thay Luật An ninh mạng 24/2018 của Việt Nam?', options: ['Law 91/2025|||Luật 91/2025', 'Law 116/2025|||Luật 116/2025', 'Law 134/2025|||Luật 134/2025', 'Law 39/2026|||Luật 39/2026'], correctIndex: 1, explanation: 'Luật An ninh mạng 116/2025 có hiệu lực từ 01/07/2026. Luật 91/2025 về bảo vệ dữ liệu cá nhân và Luật 134/2025 về AI có phạm vi riêng. Luật An ninh dữ liệu 39/2026/QH16 có hiệu lực từ 01/07/2027.' },
 ]);
 
 const c8 = doc('lae101-8-1-digital-ai-ethics', '8.1 — Digital & AI ethics|||8.1 — Đạo đức số & AI',
@@ -390,7 +390,7 @@ const c8 = doc('lae101-8-1-digital-ai-ethics', '8.1 — Digital & AI ethics|||8.
 <h3>Deepfakes &amp; synthetic media</h3>
 <p>AI can now fabricate realistic faces, voices and video. A <strong>deepfake</strong> that puts false words in a real person's mouth can defame, deceive voters, or commit fraud — and may violate image rights, defamation and cybersecurity law at once. The ethical rule: <strong>label synthetic media clearly</strong> and never pass it off as real.</p>
 <h3>Data privacy in the AI era</h3>
-<p>AI systems are trained on, and generate, personal data. The principles of Decree 13/2023 still apply: <strong>lawful basis, consent, minimisation, security</strong>. Feeding a private person's data into a public AI tool can itself be a privacy breach.</p>
+<p>A reporter who pastes interview notes into a public AI service may expose a source. Before sharing any identifying details, check the purpose and recipient with legal counsel under Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP. For the AI system itself, consult AI Law 134/2025.</p>
 <h3>Social media ethics</h3>
 <ul>
 <li>Do not spread the unverified — a share is a publication.</li>
@@ -405,7 +405,7 @@ const c8 = doc('lae101-8-1-digital-ai-ethics', '8.1 — Digital & AI ethics|||8.
 <h3>Deepfake &amp; nội dung tổng hợp</h3>
 <p>AI giờ có thể tạo ra khuôn mặt, giọng nói và video giống thật. Một <strong>deepfake</strong> đặt lời giả vào miệng một người thật có thể phỉ báng, đánh lừa cử tri, hay lừa đảo — và có thể vi phạm cùng lúc quyền hình ảnh, phỉ báng và luật an ninh mạng. Nguyên tắc đạo đức: <strong>ghi nhãn rõ nội dung tổng hợp</strong> và không bao giờ trưng nó ra như thật.</p>
 <h3>Riêng tư dữ liệu thời AI</h3>
-<p>Hệ thống AI được huấn luyện trên, và sinh ra, dữ liệu cá nhân. Các nguyên tắc của Nghị định 13/2023 vẫn áp dụng: <strong>căn cứ hợp pháp, sự đồng ý, tối thiểu hoá, bảo mật</strong>. Đưa dữ liệu của một người riêng tư vào một công cụ AI công cộng tự nó có thể là vi phạm riêng tư.</p>
+<p>Phóng viên dán ghi chép phỏng vấn vào công cụ AI công cộng có thể làm lộ nguồn tin. Trước khi chia sẻ thông tin nhận diện, hãy cùng pháp chế đối chiếu mục đích và bên nhận với Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP. Về hệ thống AI, hãy tra Luật AI 134/2025.</p>
 <h3>Đạo đức mạng xã hội</h3>
 <ul>
 <li>Đừng lan truyền thứ chưa kiểm chứng — một lượt chia sẻ là một lần xuất bản.</li>
@@ -419,7 +419,7 @@ const c8 = doc('lae101-8-1-digital-ai-ethics', '8.1 — Digital & AI ethics|||8.
 
 const c8q = quiz('lae101-quiz-8', 'Quiz 8 — Digital & AI ethics|||Quiz 8 — Đạo đức số & AI', [
   { id: 'q1', question: 'Core ethical rule for synthetic/deepfake media?|||Nguyên tắc đạo đức cốt lõi khi dùng nội dung tổng hợp/deepfake là?', options: ['Hide it so it looks more real|||Giấu để trông thật hơn', 'Label it clearly and never pass it as real|||Ghi nhãn rõ và không trưng ra như thật', 'Use it only for ads|||Chỉ dùng cho quảng cáo', 'No rule needed|||Không cần quy tắc nào'], correctIndex: 1, explanation: 'Deepfake phải được ghi nhãn rõ, không trưng ra như nội dung thật.' },
-  { id: 'q2', question: 'Feeding another person\'s data into a public AI tool may violate?|||Đưa dữ liệu cá nhân của người khác vào công cụ AI công cộng có thể vi phạm?', options: ['Personal-data protection principles (Decree 13/2023)|||Nguyên tắc bảo vệ dữ liệu cá nhân (NĐ 13/2023)', 'Traffic law|||Luật giao thông', 'Nothing|||Không gì cả', 'Copyright only|||Chỉ bản quyền'], correctIndex: 0, explanation: 'Nguyên tắc căn cứ hợp pháp, đồng ý, bảo mật của NĐ 13/2023 vẫn áp dụng.' },
+  { id: 'q2', question: 'What risk arises when a reporter uploads identifiable interview notes to a public AI service?|||Phóng viên đưa ghi chép có tên người trả lời lên công cụ AI công cộng thì có rủi ro gì?', options: ['Exposing the source|||Lộ danh tính nguồn tin', 'Losing the original|||Mất bản gốc ghi chép', 'Changing the date|||Đổi ngày phỏng vấn', 'Deleting the recording|||Xoá bản ghi âm'], correctIndex: 0, explanation: 'Nhà cung cấp có thể nhận thông tin nhận diện nguồn tin. Hãy kiểm tra mục đích và bên nhận theo Luật 91/2025.' },
   { id: 'q3', question: 'When using AI to draft news, who is ultimately accountable for what is published?|||Khi dùng AI để soạn tin bài, ai chịu trách nhiệm cuối cùng cho nội dung đăng?', options: ['The AI tool|||Công cụ AI', 'The human (journalist/editor) must verify and be accountable|||Con người (nhà báo/biên tập) phải kiểm chứng và chịu trách nhiệm', 'No one|||Không ai', 'The reader|||Độc giả'], correctIndex: 1, explanation: 'AI hỗ trợ, nhưng con người phải kiểm chứng và chịu trách nhiệm.' },
 ]);
 
@@ -435,10 +435,10 @@ export default {
     syncOrder: true,
     pruneSections: true,
     thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3/LAE101.webp',
-    shortDescription: 'Law & ethics in media & communication — law vs ethics, VN Press Law 2016, defamation, privacy & image (Decree 13/2023), copyright, ethics codes (SPJ), fake news & cybersecurity, digital & AI ethics. Bilingual, cases & quizzes.|||Luật & đạo đức truyền thông, báo chí — luật vs đạo đức, Luật Báo chí 2016, phỉ báng, riêng tư & hình ảnh (NĐ 13/2023), bản quyền, đạo đức nghề (SPJ), tin giả & an ninh mạng, đạo đức số & AI. Song ngữ, có vụ việc & quiz.',
-    description: 'Môn <strong>LAE101 — Law and Ethics in Media and Communication</strong> (Kỳ 3, khối Công nghệ Truyền thông) là môn nhập môn rộng, phủ cả <strong>luật</strong> lẫn <strong>đạo đức</strong> của người làm truyền thông, báo chí. Từ <strong>phân biệt luật vs đạo đức &amp; tự do ngôn luận</strong> → <strong>khung pháp lý VN</strong> (Luật Báo chí 2016) → <strong>phỉ báng, quyền riêng tư &amp; hình ảnh</strong> (BLDS, Nghị định 13/2023) → <strong>sở hữu trí tuệ</strong> (bản quyền, trích dẫn hợp lý) → <strong>đạo đức nghề</strong> (SPJ/PRSA) → <strong>nội dung nhạy cảm</strong> (tin giả, trẻ em, an ninh mạng) → <strong>đạo đức số &amp; AI</strong>. Nguồn chuẩn quốc tế (Pember &amp; Calvert, Overbeck) kết hợp luật Việt Nam. Song ngữ, có điều luật cụ thể, vụ việc thật và quiz mỗi chương.',
-    whatYouLearn: 'Phân biệt luật vs đạo đức &amp; giới hạn tự do ngôn luận; Luật Báo chí 2016 (quyền/nghĩa vụ nhà báo, thẻ nhà báo); phỉ báng, libel/slander, vu khống (Điều 156 BLHS), cải chính; quyền riêng tư &amp; hình ảnh (Điều 32 BLDS, Nghị định 13/2023); bản quyền &amp; trích dẫn hợp lý (Luật SHTT); bốn nguyên tắc SPJ, xung đột lợi ích, bảo vệ nguồn tin; tin giả (NĐ 15/2020), quảng cáo, trẻ em, an ninh mạng; đạo đức deepfake &amp; AI trong báo chí.',
-    requirements: 'Không cần kiến thức pháp lý trước. Nên đọc song song văn bản luật gốc (Luật Báo chí 2016, Nghị định 13/2023) và bộ quy tắc SPJ khi học từng chương.',
+    shortDescription: 'Law & ethics in media & communication — law vs ethics, VN Press Law 2016, defamation, privacy & image (Law 91/2025), copyright, ethics codes (SPJ), fake news & cybersecurity, digital & AI ethics. Bilingual, cases & quizzes.|||Luật & đạo đức truyền thông, báo chí — luật vs đạo đức, Luật Báo chí 2016, phỉ báng, riêng tư & hình ảnh (Luật 91/2025), bản quyền, đạo đức nghề (SPJ), tin giả & an ninh mạng, đạo đức số & AI. Song ngữ, có vụ việc & quiz.',
+    description: 'Môn <strong>LAE101 — Law and Ethics in Media and Communication</strong> (Kỳ 3, khối Công nghệ Truyền thông) là môn nhập môn rộng, phủ cả <strong>luật</strong> lẫn <strong>đạo đức</strong> của người làm truyền thông, báo chí. Từ <strong>phân biệt luật vs đạo đức &amp; tự do ngôn luận</strong> → <strong>khung pháp lý VN</strong> (Luật Báo chí 2016) → <strong>phỉ báng, quyền riêng tư &amp; hình ảnh</strong> (BLDS, Luật 91/2025) → <strong>sở hữu trí tuệ</strong> (bản quyền, trích dẫn hợp lý) → <strong>đạo đức nghề</strong> (SPJ/PRSA) → <strong>nội dung nhạy cảm</strong> (tin giả, trẻ em, an ninh mạng) → <strong>đạo đức số &amp; AI</strong>. Nguồn chuẩn quốc tế (Pember &amp; Calvert, Overbeck) kết hợp luật Việt Nam. Song ngữ, có điều luật cụ thể, vụ việc thật và quiz mỗi chương.',
+    whatYouLearn: 'Phân biệt luật vs đạo đức &amp; giới hạn tự do ngôn luận; Luật Báo chí 2016 (quyền/nghĩa vụ nhà báo, thẻ nhà báo); phỉ báng, libel/slander, vu khống (Điều 156 BLHS), cải chính; quyền riêng tư &amp; hình ảnh (Điều 32 BLDS, Luật 91/2025); bản quyền &amp; trích dẫn hợp lý (Luật SHTT); bốn nguyên tắc SPJ, xung đột lợi ích, bảo vệ nguồn tin; tin giả (NĐ 15/2020), quảng cáo, trẻ em, an ninh mạng; đạo đức deepfake &amp; AI trong báo chí.',
+    requirements: 'Không cần kiến thức pháp lý trước. Nên đọc song song văn bản luật gốc (Luật Báo chí 2016, Luật 91/2025) và bộ quy tắc SPJ khi học từng chương.',
   },
   sections: [
     { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách chuẩn quốc tế, văn bản luật VN, bộ quy tắc đạo đức, lộ trình.', lessons: [taiLieu] },
@@ -446,7 +446,7 @@ export default {
     { title: 'Chapter 1 — What are law & ethics|||Chương 1 — Luật & đạo đức là gì', description: 'Phân biệt luật/đạo đức, tự do ngôn luận & giới hạn.', lessons: [c1, c1q] },
     { title: 'Chapter 2 — VN legal framework|||Chương 2 — Khung pháp lý VN', description: 'Luật Báo chí 2016, quyền/nghĩa vụ nhà báo, quản lý nhà nước.', lessons: [c2, c2q] },
     { title: 'Chapter 3 — Defamation|||Chương 3 — Phỉ báng & danh dự', description: 'Libel/slander, vu khống, cải chính, actual malice.', lessons: [c3, c3q] },
-    { title: 'Chapter 4 — Privacy & image|||Chương 4 — Riêng tư & hình ảnh', description: 'Quyền riêng tư, hình ảnh cá nhân, dữ liệu (NĐ 13/2023).', lessons: [c4, c4q] },
+    { title: 'Chapter 4 — Privacy & image|||Chương 4 — Riêng tư & hình ảnh', description: 'Quyền riêng tư, hình ảnh cá nhân, dữ liệu (Luật 91/2025).', lessons: [c4, c4q] },
     { title: 'Chapter 5 — Intellectual property|||Chương 5 — Sở hữu trí tuệ', description: 'Bản quyền, trích dẫn hợp lý, nhạc/hình, đạo văn.', lessons: [c5, c5q] },
     { title: 'Chapter 6 — Professional ethics|||Chương 6 — Đạo đức nghề nghiệp', description: 'Bộ quy tắc SPJ/PRSA, xung đột lợi ích, nguồn tin.', lessons: [c6, c6q] },
     { title: 'Chapter 7 — Sensitive content|||Chương 7 — Nội dung nhạy cảm', description: 'Tin giả, ngôn từ thù ghét, quảng cáo, trẻ em, an ninh mạng.', lessons: [c7, c7q] },

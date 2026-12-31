@@ -803,11 +803,13 @@ làm IL-1 và IL-2 trở nên lỗi thời chứ không chỉ là thiếu sót.
 
 | # | Yêu cầu |
 |---|---|
-| OR-1 | Hệ thống phải lưu giữ dữ liệu cá nhân theo đúng Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân, và phải cho phép xoá dữ liệu cá nhân của một khách khỏi các đơn đã lưu trữ lâu dài khi có yêu cầu (DA-6). |
+| OR-1 | Hệ thống phải lưu giữ dữ liệu cá nhân theo Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP. Với đơn hàng đã lưu trữ lâu dài (DA-6), hệ thống phải hỗ trợ xoá dữ liệu khi yêu cầu đủ điều kiện và theo dõi riêng hạn phản hồi, hạn thực hiện theo Điều 5 của nghị định. |
 | OR-2 | Hệ thống phải cài đặt được vào một môi trường mới từ cấu hình đã đưa vào quản lý phiên bản, không có bước thủ công nào chưa được tài liệu hoá. |
 | OR-3 | Hệ thống phải được bàn giao kèm sổ tay vận hành mà bộ phận hỗ trợ CNTT của NRG cần để chẩn đoán việc nhận đơn thất bại, việc công bố thất bại và các lô giao đứng im. |
 | OR-4 | Hệ thống phải cho phép thực thi việc chuyển đổi dữ liệu lặp lại nhiều lần trên một môi trường không phải production mà không còn dư lại gì từ các lần chạy trước. |
 | OR-5 | Mọi thư viện của bên thứ ba được dùng đều phải mang một giấy phép tương thích với việc dùng nội bộ có tính thương mại; không được dùng các giấy phép copyleft đòi phải phân phối mã nguồn. |
+
+Các mốc DA-4 đến DA-6 là chính sách của dự án mẫu. Khi triển khai, hãy nhờ pháp chế kiểm tra căn cứ lưu giữ và các ngoại lệ khi xoá theo Điều 14 Luật 91/2025.
 
 ---
 

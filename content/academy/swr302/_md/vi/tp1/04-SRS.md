@@ -743,11 +743,13 @@ kiến, không phải một yêu cầu.
 
 | # | Yêu cầu |
 |---|---|
-| OR-1 | Hệ thống phải lưu giữ và xoá dữ liệu cá nhân theo đúng Nghị định 13/2023/NĐ-CP và lịch lưu trữ hồ sơ của trường (DA-4 tới DA-6). |
+| OR-1 | Hệ thống phải áp dụng lịch lưu trữ hồ sơ của trường (DA-4 tới DA-6) phù hợp với Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP. Với yêu cầu xoá, hệ thống phải theo dõi riêng hạn phản hồi và hạn thực hiện theo Điều 5 của nghị định. |
 | OR-2 | Hệ thống phải cài đặt được vào một môi trường mới từ cấu hình đã đưa vào quản lý phiên bản, không có bước thủ công nào chưa được tài liệu hoá. |
 | OR-3 | Hệ thống phải được bàn giao kèm một sổ tay vận hành phủ việc mở cửa sổ, các sự cố về tải và phương án ghi danh thủ công dự phòng. |
 | OR-4 | Việc chuyển đổi dữ liệu ở DA-1 phải lặp lại được trên một môi trường không phải production mà không còn dư lại gì từ các lần chạy trước. |
 | OR-5 | Hệ thống phải cung cấp một phương án dự phòng thủ công đã được tài liệu hoá, cho phép Nhân viên học vụ ghi nhận một lượt ghi danh đơn lẻ trong lúc có sự cố, có đối soát về sau. |
+
+Các mốc DA-4 đến DA-6 là chính sách của dự án mẫu. Khi triển khai, hãy nhờ pháp chế kiểm tra căn cứ lưu giữ và các ngoại lệ khi xoá theo Điều 14 Luật 91/2025.
 
 ---
 

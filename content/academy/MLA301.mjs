@@ -363,7 +363,7 @@ const c5q = quiz('mla301-quiz-5', 'Quiz 5 — Explainability|||Quiz 5 — Giải
 ]);
 
 const c6 = doc('mla301-6-1-privacy', '6.1 — Privacy, data security & compliance|||6.1 — Quyền riêng tư, bảo mật dữ liệu & tuân thủ',
-  'Dữ liệu cá nhân (PII), ẩn danh/giả danh, differential privacy, tối thiểu hoá dữ liệu, sự đồng ý; GDPR và Nghị định 13/2023 Việt Nam.',
+  'Dữ liệu cá nhân (PII), ẩn danh/giả danh, differential privacy, tối thiểu hoá dữ liệu, sự đồng ý; GDPR và Luật 91/2025 Việt Nam.',
   [[
     `<span class="eyebrow">MLA301 · Chapter 6 · Lesson 6.1</span>
 <h2>Privacy, data security &amp; compliance</h2>
@@ -381,8 +381,9 @@ const c6 = doc('mla301-6-1-privacy', '6.1 — Privacy, data security & complianc
 <h3>Two legal frameworks to know</h3>
 <ul>
 <li><strong>GDPR</strong> (EU) — the reference standard: consent, right to access/delete, breach notification, and rules for automated decision-making.</li>
-<li><strong>Decree 13/2023/NĐ-CP</strong> (Vietnam) — the domestic personal data protection decree; applies to any business processing Vietnamese users' personal data, ML systems included.</li>
+<li><strong>Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP</strong> — when a training set contains identifiable people, check the purpose and the legal basis for reusing the data. A record of someone’s health status is sensitive under Article 4 of Decree 356.</li>
 </ul>
+<p>For example, a clinic may have collected appointment details for scheduling. Check the proposed use before training a model. Ask legal counsel to check the rules for your project.</p>
 <div class="callout"><span class="badge">Practical link to Ch.3–5</span> Privacy and fairness pull in different directions: removing a sensitive field for privacy can also remove the ability to <em>measure</em> fairness for that group — a real trade-off teams must document.</div>`,
     `<span class="eyebrow">MLA301 · Chương 6 · Bài 6.1</span>
 <h2>Quyền riêng tư, bảo mật dữ liệu &amp; tuân thủ</h2>
@@ -400,15 +401,16 @@ const c6 = doc('mla301-6-1-privacy', '6.1 — Privacy, data security & complianc
 <h3>Hai khung pháp lý cần biết</h3>
 <ul>
 <li><strong>GDPR</strong> (EU) — chuẩn tham chiếu: sự đồng ý, quyền truy cập/xoá, thông báo vi phạm, và quy tắc cho quyết định tự động hoá.</li>
-<li><strong>Nghị định 13/2023/NĐ-CP</strong> (Việt Nam) — nghị định bảo vệ dữ liệu cá nhân trong nước; áp dụng cho bất kỳ doanh nghiệp nào xử lý dữ liệu cá nhân người dùng Việt Nam, gồm cả hệ thống ML.</li>
+<li><strong>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP</strong> — nếu tập huấn luyện có dữ liệu nhận diện được người dùng, hãy kiểm tra mục đích và căn cứ sử dụng lại. Thông tin về tình trạng sức khoẻ thuộc nhóm nhạy cảm theo Điều 4 Nghị định 356.</li>
 </ul>
+<p>Chẳng hạn, phòng khám có thể đã thu thông tin để xếp lịch khám. Hãy kiểm tra mục đích mới trước khi huấn luyện mô hình. Khi làm dự án thật, hãy nhờ pháp chế kiểm tra quy định áp dụng.</p>
 <div class="callout"><span class="badge">Liên kết thực tế với Ch.3–5</span> Quyền riêng tư và công bằng đôi khi kéo về hai hướng khác nhau: xoá một trường nhạy cảm để bảo vệ riêng tư cũng có thể xoá luôn khả năng <em>đo</em> công bằng cho nhóm đó — một đánh đổi thật cần được ghi lại rõ ràng.</div>`,
   ]]);
 
 const c6q = quiz('mla301-quiz-6', 'Quiz 6 — Privacy & compliance|||Quiz 6 — Quyền riêng tư & tuân thủ', [
   { id: 'q1', question: 'Vì sao "giả danh" (pseudonymization) vẫn được tính là dữ liệu cá nhân?', options: ['Vì nó không dùng mã hoá', 'Vì bảng ánh xạ vẫn tồn tại nên có thể khôi phục lại danh tính', 'Vì nó luôn công khai', 'Vì nó không liên quan đến PII'], correctIndex: 1, explanation: 'Giả danh chỉ thay định danh bằng mã, nhưng còn giữ ánh xạ để đảo ngược — khác với ẩn danh thật sự không thể khôi phục.' },
   { id: 'q2', question: 'Differential privacy đảm bảo điều gì?', options: ['Mô hình luôn chính xác 100%', 'Kết quả hầu như không đổi dù có hay không dữ liệu của một cá nhân cụ thể, nhờ nhiễu được tính toán', 'Dữ liệu được mã hoá bằng RSA', 'Không cần xin sự đồng ý của người dùng'], correctIndex: 1, explanation: 'Nhiễu calib giúp không ai bị nhận diện riêng lẻ từ kết quả công bố, ngay cả khi có thêm dữ liệu ngoài.' },
-  { id: 'q3', question: 'Nghị định 13/2023/NĐ-CP liên quan đến điều gì?', options: ['Quy định thuế doanh nghiệp', 'Bảo vệ dữ liệu cá nhân tại Việt Nam, áp dụng cho hệ thống ML xử lý dữ liệu người dùng Việt Nam', 'Tiêu chuẩn an toàn điện', 'Luật sở hữu trí tuệ'], correctIndex: 1, explanation: 'Đây là nghị định bảo vệ dữ liệu cá nhân trong nước, tương tự vai trò của GDPR ở EU, áp dụng cho cả hệ thống ML.' },
+  { id: 'q3', question: 'Theo Điều 4 Nghị định 356/2025/NĐ-CP, trường nào trong tập huấn luyện thuộc nhóm dữ liệu cá nhân nhạy cảm?', options: ['Tên dòng sản phẩm', 'Tình trạng sức khoẻ', 'Ngày nhập hàng vào kho', 'Mã cửa hàng bán lẻ'], correctIndex: 1, explanation: 'Tình trạng sức khoẻ là dữ liệu cá nhân nhạy cảm. Ba trường còn lại mô tả sản phẩm hoặc cửa hàng.' },
 ]);
 
 const c7 = doc('mla301-7-1-governance', '7.1 — AI governance, legal frameworks & accountability|||7.1 — Quản trị AI, khung pháp lý & trách nhiệm giải trình',
@@ -529,7 +531,7 @@ export default {
     thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3/MLA301.webp',
     shortDescription: 'Responsible AI for business ML: quick MLOps review, algorithmic bias, fairness metrics, explainability (SHAP/LIME), privacy & compliance, AI governance (EU AI Act, NIST AI RMF), real case studies. Builds on MCL201.|||AI có trách nhiệm cho ML kinh doanh: ôn nhanh MLOps, thiên lệch dữ liệu/thuật toán, chỉ số công bằng, khả năng giải thích (SHAP/LIME), quyền riêng tư & tuân thủ, quản trị AI (EU AI Act, NIST AI RMF), tình huống thực tế. Xây trên nền MCL201.',
     description: 'Môn <strong>MLA301 — Machine Learning and Responsible AI for Business Applications</strong> (kỳ 5) nhấn vào <strong>AI có trách nhiệm</strong> cho ứng dụng kinh doanh, xây trên nền MCL201 (ML cơ bản). Từ <strong>ML trong kinh doanh</strong> &amp; MLOps → <strong>thiên lệch dữ liệu/thuật toán</strong> → <strong>công bằng &amp; chỉ số</strong> → <strong>giải thích được</strong> (SHAP/LIME) → <strong>quyền riêng tư &amp; tuân thủ</strong> → <strong>quản trị AI</strong> (EU AI Act, NIST AI RMF) → <strong>tình huống thực tế</strong>. Bám giáo trình FLM, song ngữ, có ví dụ mã Python và quiz mỗi chương.',
-    whatYouLearn: 'ML trong kinh doanh & rủi ro khi thiếu trách nhiệm; ôn MLOps (giám sát, trôi dạt, tái huấn luyện); nguồn thiên lệch (lịch sử, mẫu, đo lường, nhãn) & biến đại diện; chỉ số công bằng (demographic parity, equal opportunity, equalized odds, predictive parity); giải thích được với SHAP/LIME; PII, ẩn danh, differential privacy, GDPR & Nghị định 13/2023; EU AI Act, NIST AI RMF & model card; danh sách kiểm tra & tình huống kinh doanh thực tế.',
+    whatYouLearn: 'ML trong kinh doanh & rủi ro khi thiếu trách nhiệm; ôn MLOps (giám sát, trôi dạt, tái huấn luyện); nguồn thiên lệch (lịch sử, mẫu, đo lường, nhãn) & biến đại diện; chỉ số công bằng (demographic parity, equal opportunity, equalized odds, predictive parity); giải thích được với SHAP/LIME; PII, ẩn danh, differential privacy, GDPR & Luật 91/2025; EU AI Act, NIST AI RMF & model card; danh sách kiểm tra & tình huống kinh doanh thực tế.',
     requirements: 'Đã học ML cơ bản (khuyến nghị MCL201): quy trình huấn luyện/đánh giá mô hình, các thuật toán phổ biến. Biết Python cơ bản để đọc ví dụ SHAP.',
   },
   sections: [
@@ -540,7 +542,7 @@ export default {
     { title: 'Chapter 3 — Data & algorithmic bias|||Chương 3 — Thiên lệch dữ liệu & thuật toán', description: 'Nguồn thiên lệch, biến đại diện, vòng lặp phản hồi.', lessons: [c3, c3q] },
     { title: 'Chapter 4 — Fairness & fairness metrics|||Chương 4 — Công bằng & chỉ số đo lường', description: 'Demographic parity, equal opportunity, equalized odds, predictive parity.', lessons: [c4, c4q] },
     { title: 'Chapter 5 — Explainability (XAI)|||Chương 5 — Giải thích được (XAI)', description: 'Toàn cục vs cục bộ, SHAP, LIME.', lessons: [c5, c5q] },
-    { title: 'Chapter 6 — Privacy, security & compliance|||Chương 6 — Quyền riêng tư, bảo mật & tuân thủ', description: 'PII, ẩn danh, differential privacy, GDPR, Nghị định 13/2023.', lessons: [c6, c6q] },
+    { title: 'Chapter 6 — Privacy, security & compliance|||Chương 6 — Quyền riêng tư, bảo mật & tuân thủ', description: 'PII, ẩn danh, differential privacy, GDPR, Luật 91/2025.', lessons: [c6, c6q] },
     { title: 'Chapter 7 — AI governance & legal frameworks|||Chương 7 — Quản trị AI & khung pháp lý', description: 'EU AI Act, NIST AI RMF, trách nhiệm giải trình, model card.', lessons: [c7, c7q] },
     { title: 'Chapter 8 — Business applications & case studies|||Chương 8 — Ứng dụng thực tế & tình huống kinh doanh', description: 'Danh sách kiểm tra, tình huống thực tế, red-teaming.', lessons: [c8, c8q] },
   ],

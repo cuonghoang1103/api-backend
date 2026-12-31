@@ -23,7 +23,7 @@ const taiLieu = doc('ccp301-0-0-tai-lieu', '📚 Course materials & references||
 <li><strong>Competition Law 2018</strong> (Law on Competition No. 23/2018/QH14, in force 01/07/2019).</li>
 <li><strong>Law on Protection of Consumer Rights 2023</strong> (Law No. 19/2023/QH15, in force 01/07/2024).</li>
 <li><strong>Law on Advertising 2012</strong> (Law on Advertising No. 16/2012/QH13) &amp; guiding decrees.</li>
-<li><strong>Decree 13/2023/NĐ-CP</strong> — personal data protection.</li>
+<li><strong>Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP</strong> govern personal data protection.</li>
 </ul>
 <h3>🏛️ Regulators &amp; guidance</h3>
 <ul>
@@ -48,7 +48,7 @@ const taiLieu = doc('ccp301-0-0-tai-lieu', '📚 Course materials & references||
 <li><strong>Luật Cạnh tranh 2018</strong> (số 23/2018/QH14, hiệu lực 01/07/2019).</li>
 <li><strong>Luật Bảo vệ quyền lợi người tiêu dùng 2023</strong> (số 19/2023/QH15, hiệu lực 01/07/2024).</li>
 <li><strong>Luật Quảng cáo 2012</strong> (số 16/2012/QH13) &amp; các nghị định hướng dẫn.</li>
-<li><strong>Nghị định 13/2023/NĐ-CP</strong> — bảo vệ dữ liệu cá nhân.</li>
+<li><strong>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP</strong> là căn cứ về bảo vệ dữ liệu cá nhân.</li>
 </ul>
 <h3>🏛️ Cơ quan quản lý &amp; hướng dẫn</h3>
 <ul>
@@ -321,7 +321,7 @@ const c6q = quiz('ccp301-quiz-6', 'Quiz 6 — Seller duties|||Quiz 6 — Trách 
 ]);
 
 const c7 = doc('ccp301-7-1-digital', '7.1 — Consumer protection in the digital space|||7.1 — Bảo vệ NTD trên môi trường số',
-  'Giao dịch từ xa & thương mại điện tử (Luật BVQLNTD 2023), nền tảng số trung gian, và bảo vệ dữ liệu cá nhân theo Nghị định 13/2023/NĐ-CP.',
+  'Giao dịch từ xa & thương mại điện tử (Luật BVQLNTD 2023), nền tảng số trung gian, và bảo vệ dữ liệu cá nhân theo Luật 91/2025.',
   [[
     `<span class="eyebrow">CCP301 · Chapter 7 · Lesson 7.1</span>
 <h2>Consumer protection in the digital space</h2>
@@ -330,9 +330,9 @@ const c7 = doc('ccp301-7-1-digital', '7.1 — Consumer protection in the digital
 <p>For <strong>distance transactions</strong> (online, app, phone), the seller must give clear pre-contract information, the total price, and terms <em>before</em> the buyer commits — and must confirm the order. Dark patterns that hide costs or trap subscriptions breach this.</p>
 <h3>Digital intermediary platforms</h3>
 <p>Marketplaces and platforms carry <strong>their own duties</strong>: publish rules, let consumers rate/report, and cooperate in resolving disputes — they can't hide behind "we're just the platform".</p>
-<h3>Personal data — Decree 13/2023/NĐ-CP</h3>
-<p>Vietnam's <strong>Personal Data Protection Decree</strong> requires a lawful basis and, generally, the data subject's <strong>consent</strong> before processing personal data. Marketing databases, retargeting pixels and email lists all fall under it.</p>
-<div class="callout"><span class="badge">Marketing lens</span> A "free trial" that silently auto-charges, or an email list built without consent, is now a legal violation — not a growth hack.</div>`,
+<h3>Personal data in online marketing</h3>
+<p>Under Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP, a shop that collects email addresses to confirm orders must check the basis for any new use. Article 28 of the Law requires consent for processing customer data to provide advertising services. Customers must be able to stop receiving ads.</p>
+<div class="callout"><span class="badge">Marketing lens</span> Give customers a separate choice about promotional emails and test whether opting out actually stops the next mailing. Ask legal counsel to review the flow before launch.</div>`,
     `<span class="eyebrow">CCP301 · Chương 7 · Bài 7.1</span>
 <h2>Bảo vệ NTD trên môi trường số</h2>
 <p>Luật 2023 hiện đại hoá việc bảo vệ người mua trực tuyến — chính là môi trường sinh viên truyền thông &amp; marketing sẽ làm việc nhiều nhất.</p>
@@ -340,13 +340,13 @@ const c7 = doc('ccp301-7-1-digital', '7.1 — Consumer protection in the digital
 <p>Với <strong>giao dịch từ xa</strong> (trực tuyến, app, điện thoại), bên bán phải cung cấp thông tin trước giao kết rõ ràng, tổng giá và điều khoản <em>trước khi</em> người mua cam kết — và phải xác nhận đơn hàng. Các "dark pattern" giấu chi phí hay bẫy gia hạn là vi phạm.</p>
 <h3>Nền tảng số trung gian</h3>
 <p>Sàn và nền tảng có <strong>nghĩa vụ riêng</strong>: công bố quy tắc, cho NTD đánh giá/phản ánh, và phối hợp giải quyết tranh chấp — không được núp sau câu "chúng tôi chỉ là nền tảng".</p>
-<h3>Dữ liệu cá nhân — Nghị định 13/2023/NĐ-CP</h3>
-<p><strong>Nghị định bảo vệ dữ liệu cá nhân</strong> yêu cầu có căn cứ hợp pháp và, thông thường, <strong>sự đồng ý</strong> của chủ thể dữ liệu trước khi xử lý dữ liệu cá nhân. Cơ sở dữ liệu marketing, pixel retarget và danh sách email đều thuộc phạm vi này.</p>
-<div class="callout"><span class="badge">Góc marketing</span> Một "dùng thử miễn phí" âm thầm tự thu tiền, hay một danh sách email dựng không có đồng ý, giờ là vi phạm pháp luật — không phải mẹo tăng trưởng.</div>`,
+<h3>Dữ liệu cá nhân trong tiếp thị trực tuyến</h3>
+<p>Theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP, cửa hàng thu email để xác nhận đơn hàng cần kiểm tra căn cứ trước khi dùng cho mục đích mới. Điều 28 của Luật yêu cầu khách đồng ý khi dữ liệu của họ được xử lý để kinh doanh dịch vụ quảng cáo. Khách phải có cách yêu cầu ngừng nhận quảng cáo.</p>
+<div class="callout"><span class="badge">Góc marketing</span> Hãy để khách chọn riêng việc nhận thư quảng cáo rồi thử xem sau khi họ từ chối, hệ thống có dừng gửi đợt tiếp theo không. Trước khi triển khai, nhờ pháp chế rà soát quy trình.</div>`,
   ]]);
 
 const c7q = quiz('ccp301-quiz-7', 'Quiz 7 — Digital protection|||Quiz 7 — Bảo vệ trên môi trường số', [
-  { id: 'q1', question: 'What does Decree 13/2023 govern?|||Nghị định 13/2023/NĐ-CP điều chỉnh vấn đề gì?', options: ['Personal data protection|||Bảo vệ dữ liệu cá nhân', 'Income tax|||Thuế thu nhập', 'Traffic|||Giao thông', 'Music copyright|||Bản quyền âm nhạc'], correctIndex: 0, explanation: 'Nghị định 13/2023/NĐ-CP là nghị định bảo vệ dữ liệu cá nhân của Việt Nam.' },
+  { id: 'q1', question: 'What does Law 91/2025/QH15 cover?|||Luật 91/2025/QH15 điều chỉnh lĩnh vực nào?', options: ['Personal data protection|||Bảo vệ dữ liệu cá nhân', 'Consumer credit|||Tín dụng tiêu dùng', 'Online payments|||Thanh toán trực tuyến', 'Music copyright|||Bản quyền âm nhạc'], correctIndex: 0, explanation: 'Luật 91/2025/QH15 bảo vệ dữ liệu cá nhân. Điều 28 nêu yêu cầu khi dùng dữ liệu khách hàng để kinh doanh dịch vụ quảng cáo.' },
   { id: 'q2', question: 'In distance sales, terms must be given when?|||Trong giao dịch từ xa, bên bán phải cung cấp giá & điều khoản khi nào?', options: ['After charging|||Sau khi thu tiền', 'Before the buyer commits|||Trước khi người mua cam kết', 'Not required|||Không cần', 'Only in a dispute|||Chỉ khi có tranh chấp'], correctIndex: 1, explanation: 'Thông tin, tổng giá, điều khoản phải rõ ràng trước khi người mua cam kết.' },
   { id: 'q3', question: 'Can a marketplace hide behind "just a platform"?|||Sàn thương mại điện tử trung gian có thể chối bỏ trách nhiệm bằng "chúng tôi chỉ là nền tảng"?', options: ['Yes, always|||Có, luôn được', 'No — platforms carry their own duties|||Không — nền tảng có nghĩa vụ riêng', 'Only on holidays|||Chỉ ngày lễ', 'Depends on rivals|||Tuỳ đối thủ'], correctIndex: 1, explanation: 'Nền tảng số trung gian có nghĩa vụ công bố quy tắc, xử lý phản ánh và phối hợp giải quyết tranh chấp.' },
 ]);
@@ -406,7 +406,7 @@ export default {
     thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3/CCP301.webp',
     shortDescription: 'Vietnam competition & consumer-protection law for media & marketing — anti-competitive practices, unfair competition, ad law, the 8 consumer rights, seller duties, digital protection & disputes. Bilingual + real VN cases.|||Luật cạnh tranh & bảo vệ NTD cho truyền thông & marketing — hạn chế cạnh tranh, cạnh tranh không lành mạnh, luật quảng cáo, 8 quyền NTD, trách nhiệm bên bán, môi trường số & tranh chấp. Song ngữ + vụ việc thật.',
     description: 'Môn <strong>CCP301 — Competition Law and Consumer Protection (Luật cạnh tranh và bảo vệ quyền lợi người tiêu dùng)</strong> thuộc khối Công nghệ Truyền thông (kỳ 7), nhìn dưới góc độ <strong>truyền thông &amp; marketing</strong>. Từ <strong>nền tảng &amp; cơ quan quản lý</strong> (Luật Cạnh tranh 2018, Luật BVQLNTD 2023, Uỷ ban Cạnh tranh Quốc gia) → <strong>hành vi hạn chế cạnh tranh</strong> (cartel, lạm dụng thống lĩnh, tập trung kinh tế) → <strong>cạnh tranh không lành mạnh</strong> → <strong>quảng cáo &amp; cạnh tranh</strong> (so sánh, gian dối, khuyến mại) → <strong>quyền NTD</strong> → <strong>trách nhiệm bên bán</strong> → <strong>bảo vệ trên môi trường số</strong> → <strong>giải quyết tranh chấp &amp; chế tài</strong>. Song ngữ, kèm điều luật VN cụ thể, vụ việc thật và quiz mỗi chương.',
-    whatYouLearn: 'Vai trò luật cạnh tranh &amp; bảo vệ NTD trong kinh tế thị trường; ba nhóm hành vi hạn chế cạnh tranh và ngưỡng thị phần thống lĩnh; năm hành vi cạnh tranh không lành mạnh (Điều 45); giới hạn quảng cáo so sánh &amp; quảng cáo gian dối (Luật Quảng cáo 2012); 8 quyền cơ bản của NTD (Luật BVQLNTD 2023); trách nhiệm cung cấp thông tin, bảo hành, thu hồi, hợp đồng mẫu &amp; điều khoản vô hiệu; bảo vệ NTD trên TMĐT và dữ liệu cá nhân (NĐ 13/2023); bốn phương thức giải quyết tranh chấp, xử phạt &amp; bồi thường.',
+    whatYouLearn: 'Vai trò luật cạnh tranh &amp; bảo vệ NTD trong kinh tế thị trường; ba nhóm hành vi hạn chế cạnh tranh và ngưỡng thị phần thống lĩnh; năm hành vi cạnh tranh không lành mạnh (Điều 45); giới hạn quảng cáo so sánh &amp; quảng cáo gian dối (Luật Quảng cáo 2012); 8 quyền cơ bản của NTD (Luật BVQLNTD 2023); trách nhiệm cung cấp thông tin, bảo hành, thu hồi, hợp đồng mẫu &amp; điều khoản vô hiệu; bảo vệ NTD trên TMĐT và dữ liệu cá nhân (Luật 91/2025); bốn phương thức giải quyết tranh chấp, xử phạt &amp; bồi thường.',
     requirements: 'Không cần kiến thức pháp lý trước. Nên đọc song song văn bản gốc: Luật Cạnh tranh 2018, Luật BVQLNTD 2023, Luật Quảng cáo 2012 trên FLM / cổng pháp luật.',
   },
   sections: [
@@ -418,7 +418,7 @@ export default {
     { title: 'Chapter 4 — Advertising & competition|||Chương 4 — Quảng cáo & cạnh tranh', description: 'Quảng cáo so sánh, gian dối, khuyến mại cạnh tranh.', lessons: [c4, c4q] },
     { title: 'Chapter 5 — Consumer rights|||Chương 5 — Quyền của NTD', description: '8 quyền cơ bản, nghĩa vụ, thông tin minh bạch.', lessons: [c5, c5q] },
     { title: 'Chapter 6 — Duties of businesses|||Chương 6 — Trách nhiệm bên bán', description: 'Thông tin, bảo hành, thu hồi, hợp đồng mẫu, điều khoản vô hiệu.', lessons: [c6, c6q] },
-    { title: 'Chapter 7 — Digital space|||Chương 7 — Môi trường số', description: 'TMĐT, giao dịch từ xa, dữ liệu cá nhân (NĐ 13/2023).', lessons: [c7, c7q] },
+    { title: 'Chapter 7 — Digital space|||Chương 7 — Môi trường số', description: 'TMĐT, giao dịch từ xa, dữ liệu cá nhân (Luật 91/2025).', lessons: [c7, c7q] },
     { title: 'Chapter 8 — Disputes & penalties|||Chương 8 — Tranh chấp & chế tài', description: 'Thương lượng, hoà giải, trọng tài, toà án, xử phạt, bồi thường.', lessons: [c8, c8q] },
   ],
 };

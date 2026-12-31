@@ -68,8 +68,8 @@ ${cl('warn', t(
 
 <h3>${t('The law, in one paragraph', 'Luật, trong một đoạn')}</h3>
 <p>${t(
-    'Vietnam\'s Law on Personal Data Protection No. 91/2025/QH15 was passed on 26 June 2025 and took effect on 1 January 2026, replacing the framework of Decree 13/2023/ND-CP; health data is in the sensitive category. A Japanese customer\'s data is also governed by Japan\'s APPI, a European customer\'s by GDPR. As an employee you do not interpret these laws — you follow the project rules built on them, and you report when data turns up where it should not be. In depth: ',
-    'Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 được thông qua ngày 26/06/2025, có hiệu lực từ 01/01/2026, thay cho khung Nghị định 13/2023/NĐ-CP; dữ liệu sức khoẻ thuộc nhóm nhạy cảm. Dữ liệu của khách Nhật còn chịu luật APPI của Nhật, khách châu Âu chịu GDPR. Là nhân viên, bạn không tự diễn giải các luật này — bạn làm theo quy định dự án được xây trên chúng, và báo cáo khi thấy dữ liệu nằm ở nơi không nên. Chuyên sâu: ')}${cs('privacy-data-law', 'pdl-3-1-tong-quan', t('Privacy 3.1', 'Quyền riêng tư 3.1'))}.</p>
+    'Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP replaced Decree 13/2023 on 1 January 2026. In the clinic example, health status is sensitive data under Article 4 of Decree 356. Ask legal counsel to confirm which rules apply to the project, including any relevant overseas requirements. Follow the approved process and report any misplaced data promptly. In depth: ',
+    'Từ 01/01/2026, Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP thay Nghị định 13/2023. Trong ví dụ phòng khám, tình trạng sức khoẻ là dữ liệu nhạy cảm theo Điều 4 Nghị định 356. Hãy nhờ pháp chế xác định quy định áp dụng cho dự án, kể cả quy định của nước ngoài nếu có. Bạn làm theo quy trình đã duyệt và báo ngay khi thấy dữ liệu nằm sai chỗ. Chuyên sâu: ')}${cs('privacy-data-law', 'pdl-3-1-tong-quan', t('Privacy 3.1', 'Quyền riêng tư 3.1'))}.</p>
 
 <h3>${t('Hacker\'s corner: data that wanders is data that gets found', 'Góc hacker: dữ liệu đi lạc là dữ liệu bị tìm thấy')}</h3>
 <p>${t(
@@ -115,6 +115,6 @@ ${tomTat([
     t('Check before you paste; a checker is a seatbelt, not permission.', 'Soát trước khi dán; bộ soát là dây an toàn, không phải giấy phép.'),
     t('Develop with synthetic or pseudonymised data; plain hashes are reversible by guessing.', 'Phát triển bằng dữ liệu tổng hợp hoặc giả danh; băm trần đoán ngược được.'),
   ], en)}
-<p>${t('Next', 'Tiếp theo')}: ${ag('agl-10-4-thiet-bi', t('10.4 — devices and networks', '10.4 — thiết bị và mạng'))}.</p>
+<p>${t('Next', 'Tiếp theo')}: ${ag('agl-10-4-thiet-bi', t('10.4 — Devices and networks: USB, VPN, public Wi-Fi — and losing your laptop', '10.4 — Thiết bị và mạng: USB, VPN, Wi-Fi công cộng — và khi mất laptop'))}.</p>
 `);
 };

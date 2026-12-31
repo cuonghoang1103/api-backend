@@ -744,11 +744,13 @@ opinion, not a requirement.
 
 | # | Requirement |
 |---|---|
-| OR-1 | The system shall retain and erase personal data in accordance with Decree 13/2023/ND-CP and the university records retention schedule (DA-4 to DA-6). |
+| OR-1 | The system shall apply the university’s retention schedule (DA-4 to DA-6) subject to Law 91/2025/QH15 and Decree 356/2025/ND-CP. It shall track the response and completion deadlines for deletion requests separately under Article 5 of the decree. |
 | OR-2 | The system shall be installable into a new environment from version-controlled configuration with no undocumented manual step. |
 | OR-3 | The system shall be delivered with an operational runbook covering window opening, load incidents and the manual enrollment fallback. |
 | OR-4 | The migration in DA-1 shall be repeatable against a non-production environment without residue from previous runs. |
 | OR-5 | The system shall provide a documented manual fallback permitting Academic Office Staff to record a single enrollment during an incident, with reconciliation afterwards. |
+
+The periods in DA-4 to DA-6 are project policy. Before implementation, ask counsel to check the basis for retention and the exceptions to deletion under Article 14 of Law 91/2025.
 
 ---
 

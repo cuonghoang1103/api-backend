@@ -549,15 +549,15 @@ const L82 = {
 <li><strong>How</strong> — from scratch (generators such as Faker), or by extracting and transforming production data.</li>
 <li><strong>Who</strong> — developers and testers (in system and/or acceptance testing).</li>
 <li><strong>Performance &amp; reliability testing</strong> — especially useful there, because those tests need very large volumes of realistic data.</li>
-<li><strong>Anonymising</strong> — masking production data so it conforms to data-protection rules such as GDPR or Vietnam's Decree 13/2023 on personal data protection.</li>
+<li><strong>Anonymising</strong> — test whether a person can still be identified by combining fields. Masking names alone can leave a unique combination of dates and addresses. For Vietnam, check Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP with legal counsel before using production records.</li>
 </ul>
 <p class="ghi-chu">Slide typo: "can be used <em>be</em> developers" → by.</p>`,
         `<p class="y-chinh">🎯 Công cụ chuẩn bị dữ liệu test tạo, chọn hoặc biến đổi dữ liệu test — từ đầu hoặc từ dữ liệu thật.</p>
 <ul>
 <li><strong>Cách làm</strong> — từ đầu (bộ sinh như Faker), hoặc trích và biến đổi dữ liệu thật.</li>
 <li><strong>Ai dùng</strong> — developer và tester (trong system và/hoặc acceptance testing).</li>
-<li><strong>Test hiệu năng &amp; độ tin cậy</strong> — đặc biệt có ích ở đây, vì các test này cần khối lượng dữ liệu thật lớn và giống thật.</li>
-<li><strong>Ẩn danh hoá</strong> — che dữ liệu thật cho đúng các quy định bảo vệ dữ liệu như GDPR hay Nghị định 13/2023 của Việt Nam về bảo vệ dữ liệu cá nhân.</li>
+<li><strong>Test hiệu năng &amp; độ tin cậy</strong> — đặc biệt có ích ở đây, vì các test này cần khối lượng lớn dữ liệu giống thật.</li>
+<li><strong>Ẩn danh hoá</strong> — hãy thử kết hợp các trường để xem còn nhận diện được người nào không. Che tên vẫn có thể để lộ một tổ hợp ngày tháng và địa chỉ duy nhất. Trước khi dùng dữ liệu thật tại Việt Nam, hãy cùng pháp chế tra Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.</li>
 </ul>
 <p class="ghi-chu">Lỗi đánh máy trên slide: "can be used <em>be</em> developers" → by.</p>`],
       [19, 'Test design & implementation — TDD tools (D)',

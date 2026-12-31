@@ -11,8 +11,8 @@ Khi đăng ký khoá: thêm slug vào nhánh `bao-mat` trong `src/config/bangHoc
 ## Ranh giới nội dung (bắt buộc giữ khi soạn)
 Khoá dạy **hiểu + tự bảo vệ + hiểu cách cơ quan chức năng làm việc qua thủ tục pháp lý**. KHÔNG hướng dẫn: theo dõi/định vị người khác,
 dùng dịch vụ tra cứu thuê bao trái phép, dựng trạm giả, khai thác SS7, chiếm SIM. Những phần "góc hacker" mô tả **cơ chế + vụ thật đã công bố +
-cách phòng**, không phải công thức làm. Mỗi chương có khung "Pháp luật Việt Nam nói gì" (Luật Viễn thông 2023, Luật An ninh mạng 2018,
-Nghị định 13/2023 về dữ liệu cá nhân, BLHS điều 288/290 — kiểm nguồn khi soạn).
+cách phòng**, không phải công thức làm. Mỗi chương có khung "Pháp luật Việt Nam nói gì" (Luật Viễn thông 2023, Luật An ninh mạng 116/2025,
+Luật 91/2025 và Nghị định 356/2025 về dữ liệu cá nhân, đối chiếu Chương VII Nghị định 392/2026, BLHS điều 288/290 — kiểm nguồn khi soạn).
 
 ## 0. Mục 0 — 6 ý mở đầu (luật feedback_mo_dau_khoa_6_y)
 1. **Là gì + lịch sử:** từ 1G analog (1980s) → 2G GSM (1991, SIM ra đời, SMS) → 3G → 4G LTE (toàn IP) → 5G (2019+), VoLTE; VN tắt 2G (2024–2026, kiểm mốc).

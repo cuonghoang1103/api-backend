@@ -47,7 +47,7 @@ số vô nghĩa. Các mục bị loại (xem sheet *Must-do (not scored)*):
 | **FE-1** Nhận đơn từ nhiều kênh | Không thứ gì khác trong OMFS chạy được nếu không có bản ghi đơn hàng |
 | **CO-1** Nhà cung cấp định danh của tập đoàn | Chính sách an ninh của tập đoàn |
 | **CO-5** Không lưu dữ liệu thẻ thanh toán | Giữ cho OMFS nằm ngoài phạm vi PCI |
-| **OR-1** Lưu trữ và xoá dữ liệu cá nhân | Nghị định 13/2023/NĐ-CP |
+| **OR-1** Lưu trữ và xoá dữ liệu cá nhân | Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP |
 
 Còn lại mười ba tính năng, được chấm trong một lượt duy nhất — điều này quan trọng vì mọi
 phần trăm trong bảng tính đều là tỉ lệ trên tổng của cột.

@@ -467,7 +467,7 @@ const c7q = quiz('prs201-quiz-7', 'Quiz 7 — Controls & compliance|||Quiz 7 —
 ]);
 
 const c8 = doc('prs201-8-1-bcp-ir-legal', '8.1 — Continuity, incident response & VN law|||8.1 — Liên tục kinh doanh, ứng phó sự cố & pháp lý VN',
-  'BCP/DRP & BIA (RTO/RPO); quy trình ứng phó sự cố (chuẩn bị→phát hiện→ngăn chặn→diệt→khôi phục→bài học); pháp lý Việt Nam (Luật An ninh mạng 2018, Nghị định 13/2023 bảo vệ dữ liệu cá nhân).',
+  'BCP/DRP & BIA (RTO/RPO); quy trình ứng phó sự cố (chuẩn bị→phát hiện→ngăn chặn→diệt→khôi phục→bài học); pháp lý Việt Nam (Luật An ninh mạng 116/2025, Luật 91/2025 bảo vệ dữ liệu cá nhân).',
   [[
     `<span class="eyebrow">PRS201 · Chapter 8 · Lesson 8.1</span>
 <h2>Continuity, incident response &amp; Vietnamese law</h2>
@@ -488,9 +488,10 @@ DRP : recover the IT / TECHNOLOGY (systems, data, backups)
 </code></pre>
 <h3>Vietnamese legal context</h3>
 <ul>
-<li><strong>Luật An ninh mạng 2018</strong> (Cybersecurity Law) — data localization, incident reporting, responsibilities of service providers.</li>
-<li><strong>Decree 13/2023/NĐ-CP</strong> — Personal Data Protection (PDPD): consent, data-subject rights, impact assessment, breach handling.</li>
+<li><strong>Cybersecurity Law 116/2025</strong> — check domestic storage obligations under Articles 19 and 20 of Decree 333/2026.</li>
+<li><strong>Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP</strong> — check consent, rights and impact assessments. Read Chapter VII of Decree 392/2026 for amendments.</li>
 </ul>
+<p>Suppose a controller discovers a violation that could harm someone’s health. Under Article 23(1) of Law 91/2025, the controller must notify the specialised personal data protection authority within 72 hours of discovery. If the processor discovers the violation, it must promptly alert the controller or the party that both controls and processes the data. Ask legal counsel to check the rules for your project.</p>
 <div class="callout"><span class="badge">Tie it together</span> Risk management, policy, controls, continuity and legal compliance are one continuous cycle — identify, protect, detect, respond, recover — and then feed the lessons back into the next round of risk assessment.</div>`,
     `<span class="eyebrow">PRS201 · Chương 8 · Bài 8.1</span>
 <h2>Liên tục kinh doanh, ứng phó sự cố &amp; pháp lý VN</h2>
@@ -511,16 +512,17 @@ DRP : khôi phục CÔNG NGHỆ/CNTT (hệ thống, dữ liệu, sao lưu)
 </code></pre>
 <h3>Bối cảnh pháp lý Việt Nam</h3>
 <ul>
-<li><strong>Luật An ninh mạng 2018</strong> — nội địa hoá dữ liệu, báo cáo sự cố, trách nhiệm của nhà cung cấp dịch vụ.</li>
-<li><strong>Nghị định 13/2023/NĐ-CP</strong> — Bảo vệ dữ liệu cá nhân (PDPD): sự đồng ý, quyền của chủ thể dữ liệu, đánh giá tác động, xử lý vi phạm.</li>
+<li><strong>Luật An ninh mạng 116/2025</strong> — tra Điều 19, 20 Nghị định 333/2026 để xác định nghĩa vụ lưu dữ liệu trong nước.</li>
+<li><strong>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP</strong> — kiểm tra sự đồng ý, quyền của chủ thể và hồ sơ đánh giá tác động. Đọc thêm Chương VII Nghị định 392/2026 về các sửa đổi.</li>
 </ul>
+<p>Giả sử bên kiểm soát phát hiện vi phạm có thể gây hại đến sức khoẻ của một người. Theo khoản 1 Điều 23 Luật 91/2025, bên này phải báo cơ quan chuyên trách bảo vệ dữ liệu cá nhân trong 72 giờ kể từ khi phát hiện. Nếu bên xử lý phát hiện vi phạm, họ phải báo kịp thời cho bên kiểm soát hoặc bên vừa kiểm soát vừa xử lý. Khi làm dự án thật, hãy nhờ pháp chế kiểm tra quy định áp dụng.</p>
 <div class="callout"><span class="badge">Ghép lại toàn cảnh</span> Quản lý rủi ro, chính sách, kiểm soát, liên tục kinh doanh và tuân thủ pháp lý là một chu trình liên tục — nhận diện, bảo vệ, phát hiện, ứng phó, khôi phục — rồi đưa bài học trở lại vòng đánh giá rủi ro kế tiếp.</div>`,
   ]]);
 
 const c8q = quiz('prs201-quiz-8', 'Quiz 8 — Continuity & law|||Quiz 8 — Liên tục & pháp lý', [
   { id: 'q1', question: 'RPO (Recovery Point Objective) trả lời câu hỏi nào?', options: ['Bao lâu hệ thống phải hoạt động trở lại', 'Chấp nhận mất tối đa bao nhiêu dữ liệu', 'Chi phí một sự cố là bao nhiêu', 'Ai chịu trách nhiệm ứng phó'], correctIndex: 1, explanation: 'RPO xác định lượng dữ liệu tối đa có thể mất (tính theo thời gian); RTO mới là thời gian phải khôi phục hoạt động.' },
   { id: 'q2', question: 'Trong vòng đời ứng phó sự cố, bước "Ngăn chặn (Containment)" nhằm?', options: ['Loại bỏ hẳn nguyên nhân gốc', 'Ngăn sự cố lan rộng thêm ("cầm máu")', 'Rút ra bài học', 'Chuẩn bị công cụ trước sự cố'], correctIndex: 1, explanation: 'Containment là "cầm máu" — hạn chế phạm vi lan rộng; diệt trừ (eradication) mới loại bỏ nguyên nhân gốc.' },
-  { id: 'q3', question: 'Văn bản pháp luật Việt Nam nào điều chỉnh việc bảo vệ dữ liệu cá nhân?', options: ['Nghị định 13/2023/NĐ-CP', 'ISO/IEC 27005', 'NIST SP 800-30', 'PCI DSS'], correctIndex: 0, explanation: 'Nghị định 13/2023/NĐ-CP về Bảo vệ dữ liệu cá nhân (PDPD); các mục còn lại là tiêu chuẩn/khung quốc tế, không phải luật Việt Nam.' },
+  { id: 'q3', question: 'Đội ứng phó cần tra văn bản nào để biết khi nào phải báo vi phạm về dữ liệu cá nhân tại Việt Nam?', options: ['Luật 91/2025/QH15', 'ISO/IEC 27005', 'NIST SP 800-30', 'PCI DSS'], correctIndex: 0, explanation: 'Điều 23 Luật 91/2025/QH15 quy định về thông báo vi phạm. Khi thuộc khoản 1, hạn 72 giờ tính từ lúc phát hiện.' },
 ]);
 
 export default {
@@ -537,7 +539,7 @@ export default {
     thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3/PRS201.webp',
     shortDescription: 'Manage information risk, not just buy tools — CIA triad, frameworks (NIST RMF, ISO 27005, COBIT), asset/threat/vulnerability ID, qualitative & quantitative assessment (SLE/ARO/ALE), risk treatment, policy, controls, BCP/DRP. Bilingual, with quizzes.|||Quản lý rủi ro thông tin, không chỉ mua công cụ — bộ ba CIA, khung (NIST RMF, ISO 27005, COBIT), nhận diện tài sản/đe doạ/lỗ hổng, đánh giá định tính & định lượng (SLE/ARO/ALE), xử lý rủi ro, chính sách, kiểm soát, BCP/DRP. Song ngữ, có quiz.',
     description: 'Môn <strong>PRS201 — Policy and Risk Management in Information Systems</strong> (kỳ 3) dạy cách <strong>bảo vệ thông tin của tổ chức</strong> bằng quản lý rủi ro và chính sách, không chỉ bằng công cụ. Từ <strong>quản trị &amp; rủi ro cơ bản</strong> (CIA, tài sản/đe doạ/lỗ hổng) → <strong>khung chuẩn</strong> (NIST RMF, ISO 27005, COBIT) → <strong>nhận diện &amp; đánh giá rủi ro</strong> (định tính, định lượng SLE/ARO/ALE) → <strong>xử lý rủi ro</strong> (giảm/chuyển/chấp nhận/tránh) → <strong>chính sách bảo mật</strong> → <strong>kiểm soát, giám sát &amp; tuân thủ</strong> → <strong>liên tục kinh doanh, ứng phó sự cố &amp; pháp lý Việt Nam</strong>. Bám giáo trình Whitman/Mattord và chuẩn NIST/ISO/COBIT, song ngữ, có ví dụ tính toán và quiz mỗi chương.',
-    whatYouLearn: 'Quản trị khác quản lý &amp; bộ ba CIA; rủi ro = tài sản × đe doạ × lỗ hổng; NIST RMF 7 bước, ISO 27005, COBIT; kiểm kê &amp; định giá tài sản, tra CVE/CWE/CVSS; ma trận rủi ro định tính; tính SLE = AV × EF, ARO, ALE = SLE × ARO; bốn cách xử lý rủi ro &amp; rủi ro còn lại; phân tầng policy/standard/guideline/procedure, EISP/ISSP/SysSP; kiểm soát phòng ngừa/phát hiện/khắc phục, KRI, audit, tuân thủ; BCP/DRP, RTO/RPO, ứng phó sự cố; Luật An ninh mạng 2018 &amp; Nghị định 13/2023.',
+    whatYouLearn: 'Quản trị khác quản lý &amp; bộ ba CIA; rủi ro = tài sản × đe doạ × lỗ hổng; NIST RMF 7 bước, ISO 27005, COBIT; kiểm kê &amp; định giá tài sản, tra CVE/CWE/CVSS; ma trận rủi ro định tính; tính SLE = AV × EF, ARO, ALE = SLE × ARO; bốn cách xử lý rủi ro &amp; rủi ro còn lại; phân tầng policy/standard/guideline/procedure, EISP/ISSP/SysSP; kiểm soát phòng ngừa/phát hiện/khắc phục, KRI, audit, tuân thủ; BCP/DRP, RTO/RPO, ứng phó sự cố; Luật An ninh mạng 116/2025 &amp; Luật 91/2025.',
     requirements: 'Hiểu biết cơ bản về hệ thống thông tin &amp; mạng máy tính. Không cần lập trình; cần tư duy phân tích và làm quen với khái niệm bảo mật thông tin.',
   },
   sections: [
@@ -550,6 +552,6 @@ export default {
     { title: 'Chapter 5 — Risk treatment|||Chương 5 — Xử lý rủi ro', description: 'Giảm/chuyển/chấp nhận/tránh, chi phí-lợi ích, rủi ro còn lại.', lessons: [c5, c5q] },
     { title: 'Chapter 6 — Security policy|||Chương 6 — Chính sách bảo mật', description: 'Policy/standard/guideline/procedure, EISP/ISSP/SysSP, vòng đời.', lessons: [c6, c6q] },
     { title: 'Chapter 7 — Controls & compliance|||Chương 7 — Kiểm soát & tuân thủ', description: 'Loại kiểm soát, KRI, audit, tuân thủ, phòng thủ nhiều lớp.', lessons: [c7, c7q] },
-    { title: 'Chapter 8 — Continuity & law|||Chương 8 — Liên tục & pháp lý', description: 'BCP/DRP, RTO/RPO, ứng phó sự cố, luật ANM 2018 & NĐ 13/2023.', lessons: [c8, c8q] },
+    { title: 'Chapter 8 — Continuity & law|||Chương 8 — Liên tục & pháp lý', description: 'BCP/DRP, RTO/RPO, ứng phó sự cố, luật ANM 116/2025 & Luật 91/2025.', lessons: [c8, c8q] },
   ],
 };

@@ -25,8 +25,8 @@ second_extension rejected
 <p class="lead">On Friday a student asks LabFlow to stop sending promotional messages and delete her account. Support sends a reply on Monday and closes the ticket. On Tuesday a scheduled export sends her address to the mailing provider again. The team has answered the student, but nobody has completed the work.</p>
 <p>You will turn a request into a set of dates, identify who must act and keep evidence that the action actually reached the service. You will also distinguish the clock for an individual request from the clock for reporting a violation.</p>
 <h3>Which texts apply?</h3>
-<p>Vietnam's Law on Personal Data Protection, No. 91/2025/QH15, took effect on 1 January 2026 under Article 38. Decree 356/2025/ND-CP of 31 December 2025 took effect on the same day and replaced Decree 13/2023. Decree 330/2026/ND-CP of 19 August 2026 took effect that day and addresses administrative penalties in cybersecurity and personal data protection.</p>
-<p>Updated 31 December 2026. This is background for engineers and does not replace legal advice. Search by document number in the <a href="https://vbpl.moj.gov.vn/">national legal database</a>.</p>
+<p>Vietnam's Law on Personal Data Protection, No. 91/2025/QH15, took effect on 1 January 2026 under Article 38. Decree 356/2025/ND-CP of 31 December 2025 took effect on the same day and replaced Decree 13/2023. Chapter VII of Decree 392/2026 amended Decree 356 on 15 November 2026. Decree 330/2026/ND-CP of 19 August 2026 took effect that day and addresses administrative penalties in cybersecurity and personal data protection.</p>
+<p>Updated 31 December 2026. Ask legal counsel to check the rules for your project. Search by document number in the <a href="https://vbpl.moj.gov.vn/">national legal database</a>.</p>
 <p>Article 2 distinguishes the person described by the data from the organisations involved. A controller decides why and how to process the data. A processor acts under an agreement on behalf of the controller or the party that both controls and processes it. An organisation can decide and carry out the work itself. Record the roles for each flow. A mailing provider's role depends on what it actually does under the agreement.</p>
 <h3>What did the student agree to?</h3>
 <p>Article 9 requires a voluntary, informed choice that can be verified. Explain the data, each purpose, the party responsible and the person's rights and obligations. Give the student a separate choice for each purpose. Silence or a missing response cannot count as agreement. Do not require agreement to an unrelated purpose as a condition of the booking.</p>
@@ -60,7 +60,7 @@ delete                           20       30         20</code></pre>
 <p>The exemption is unavailable to businesses selling personal data processing services, directly processing sensitive data or reaching the threshold of 100,000 data subjects. Count people rather than records. A school with 2,000 students and 100,000 bookings does not reach that threshold from those bookings alone.</p>
 <h3>What the penalties mean</h3>
 <p>Article 8 sets maximum administrative fines for organisations. Most other violations have a ceiling of VND 3 billion. Buying or selling personal data can carry a maximum of ten times the proceeds. Violating cross-border transfer rules can carry a maximum of five percent of the previous year's revenue. Where the relevant amount is absent or the calculation falls below the general ceiling, Article 8 applies the general rule. Individuals face half the organisational maximum for the same conduct.</p>
-<p>According to EY's October 2026 legal bulletin on Decree 330, treating silence as consent or continuing processing after consent is withdrawn can attract fines of VND 50–70 million. Failing to fulfil a request on time can attract up to VND 40 million. The bulletin also describes age verification before processing children's data. Check the actual provision and circumstances before applying a figure to a case.</p>
+<p>Use Decree 330 to distinguish three cases. Article 43(2)(b) covers treating silence as consent when collecting or processing data. Article 44(3) covers missed deadlines for requests. For continued processing after withdrawal, check Article 45(1)(b) and the exceptions in Article 19 of the Law. Identify the actor and the conduct before looking up the penalty.</p>
 <h3>Common mistakes</h3>
 <p>Closing a ticket after replying hides unfinished work. Require evidence for each destination and keep an escalation path for missed deadlines. Counting the notification period in working days can also delay action beyond the limit.</p>
 <h3>When volume grows tenfold</h3>
@@ -87,14 +87,14 @@ delete                           20       30         20</code></pre>
 <p>“I'd record the purpose, identify each consumer and verify the change at the external provider. I'd track the reply separately from completion.”</p>
 <p><strong>“When would you start the incident clock?”</strong></p>
 <p>“I'd preserve the discovery time immediately and get the responsible team to assess Article 23. I would not wait for a complete investigation.”</p>
-<p>Next, <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-7-6-xoa-an-danh">Lesson 7.6</a> follows a deletion through every copy.</p>
+<p>Next, <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-7-6-xoa-an-danh">7.6 — Retention, deletion and anonymisation: logs, backups and test environments</a> follows a deletion through every copy.</p>
 `,
   vi: `
 <p class="lead">Thứ sáu, một bạn yêu cầu LabFlow ngừng gửi quảng cáo và xoá tài khoản. Thứ hai bên hỗ trợ trả lời rồi đóng phiếu. Thứ ba, việc xuất dữ liệu theo lịch lại đưa địa chỉ của bạn ấy sang bên gửi thư. Đội đã trả lời mà chưa làm xong.</p>
 <p>Bạn sẽ biến yêu cầu thành các mốc thời gian, tìm người chịu trách nhiệm và giữ bằng chứng việc đã tới từng dịch vụ. Bạn cũng sẽ phân biệt đồng hồ xử lý yêu cầu với đồng hồ thông báo vi phạm.</p>
 <h3>Đang áp dụng văn bản nào?</h3>
-<p>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 có hiệu lực từ 01/01/2026 theo Điều 38. Nghị định 356/2025/NĐ-CP ngày 31/12/2025 quy định chi tiết, có hiệu lực cùng ngày với Luật và thay Nghị định 13/2023. Nghị định 330/2026/NĐ-CP ngày 19/8/2026 có hiệu lực ngay, quy định xử phạt hành chính trong lĩnh vực an ninh mạng và bảo vệ dữ liệu cá nhân.</p>
-<p>Cập nhật ngày 31/12/2026. Đây là kiến thức nền cho người làm kỹ thuật, không thay cho tư vấn của luật sư. Tra số hiệu văn bản trên <a href="https://vbpl.moj.gov.vn/">Cơ sở dữ liệu quốc gia về văn bản pháp luật</a>.</p>
+<p>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 có hiệu lực từ 01/01/2026 theo Điều 38. Nghị định 356/2025/NĐ-CP ngày 31/12/2025 quy định chi tiết, có hiệu lực cùng ngày với Luật và thay Nghị định 13/2023. Chương VII Nghị định 392/2026 sửa đổi Nghị định 356 từ 15/11/2026. Nghị định 330/2026/NĐ-CP ngày 19/8/2026 có hiệu lực ngay, quy định xử phạt hành chính trong lĩnh vực an ninh mạng và bảo vệ dữ liệu cá nhân.</p>
+<p>Cập nhật ngày 31/12/2026. Hãy nhờ pháp chế kiểm tra quy định áp dụng cho dự án. Tra số hiệu văn bản trên <a href="https://vbpl.moj.gov.vn/">Cơ sở dữ liệu quốc gia về văn bản pháp luật</a>.</p>
 <p>Điều 2 phân biệt người được dữ liệu phản ánh với những bên tham gia. Bên kiểm soát quyết định mục đích và phương tiện xử lý. Bên xử lý làm theo yêu cầu trên cơ sở hợp đồng với bên kiểm soát hoặc bên vừa kiểm soát vừa xử lý. Một tổ chức có thể tự quyết định và trực tiếp làm. Ghi vai trò theo từng luồng. Nhà cung cấp gửi thư thuộc vai nào còn tuỳ công việc thực tế theo hợp đồng.</p>
 <h3>Sinh viên đã đồng ý việc gì?</h3>
 <p>Điều 9 yêu cầu lựa chọn tự nguyện, có đủ thông tin và kiểm chứng được. Giải thích dữ liệu nào, dùng vào từng mục đích gì, ai chịu trách nhiệm và người dùng có quyền, nghĩa vụ gì. Để sinh viên chọn riêng từng mục đích. Im lặng hoặc không trả lời không được tính là đồng ý. Đừng buộc người ta chấp nhận mục đích khác để được đặt phòng.</p>
@@ -128,7 +128,7 @@ xoá                                20           30               20</code></pre
 <p>Các nhóm trên không được miễn nếu kinh doanh dịch vụ xử lý dữ liệu cá nhân, trực tiếp xử lý dữ liệu nhạy cảm hoặc đạt ngưỡng 100.000 chủ thể dữ liệu. Đếm người. Trường có 2.000 sinh viên và 100.000 lượt đặt thì riêng số lượt đặt chưa đưa trường tới ngưỡng ấy.</p>
 <h3>Đọc mức phạt thế nào?</h3>
 <p>Điều 8 đặt trần phạt hành chính cho tổ chức. Phần lớn vi phạm khác có trần ba tỷ đồng. Mua bán dữ liệu cá nhân có thể tới mười lần khoản thu từ vi phạm. Vi phạm quy định chuyển xuyên biên giới có thể tới năm phần trăm doanh thu năm liền trước. Nếu không có khoản thu hoặc doanh thu tương ứng, hoặc tính ra thấp hơn trần chung, Điều 8 áp dụng mức chung. Cá nhân cùng hành vi có trần bằng một nửa tổ chức.</p>
-<p>Theo bản tin pháp lý tháng 10/2026 của EY về Nghị định 330, coi im lặng là đồng ý hoặc vẫn xử lý sau khi rút đồng ý có thể bị phạt 50–70 triệu đồng. Không thực hiện yêu cầu đúng hạn có thể tới 40 triệu đồng. Bản tin cũng nêu yêu cầu xác minh tuổi trước khi xử lý dữ liệu trẻ em. Hãy kiểm điều khoản và tình tiết cụ thể trước khi áp số vào vụ việc.</p>
+<p>Hãy phân biệt ba tình huống trong Nghị định 330. Điểm b khoản 2 Điều 43 quy định về việc thu thập hoặc xử lý dữ liệu khi tự coi im lặng là đồng ý. Khoản 3 Điều 44 đề cập việc trễ hạn thực hiện yêu cầu. Nếu vẫn xử lý sau khi người dùng rút lại sự đồng ý, hãy tra điểm b khoản 1 Điều 45 và ngoại lệ tại Điều 19 của Luật. Trước khi tra mức phạt, cần xác định bên thực hiện và hành vi cụ thể.</p>
 <h3>Lỗi hay gặp</h3>
 <p>Đóng phiếu sau khi trả lời che mất việc còn dở. Yêu cầu bằng chứng từng nơi và có đường báo khi trễ. Tính thời hạn báo vi phạm bằng ngày làm việc cũng có thể khiến đội quá hạn.</p>
 <h3>Khi quy mô lớn hơn 10 lần thì đổi gì?</h3>
@@ -155,6 +155,6 @@ xoá                                20           30               20</code></pre
 <p>“Em ghi mục đích, tìm từng nơi dùng và kiểm kết quả ở nhà cung cấp. Em theo dõi phản hồi và hoàn thành riêng.”</p>
 <p><strong>“Em bắt đầu tính giờ sự cố lúc nào?”</strong></p>
 <p>“Em giữ mốc phát hiện ngay và báo đội phụ trách đánh giá Điều 23. Em không đợi điều tra xong.”</p>
-<p>Sang <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-7-6-xoa-an-danh">Bài 7.6</a>, bạn sẽ theo dấu yêu cầu xoá qua từng bản sao.</p>
+<p>Sang <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-7-6-xoa-an-danh">7.6 — Giữ, xoá và ẩn danh hoá: log, bản sao lưu và môi trường thử nghiệm</a>, bạn sẽ theo dấu yêu cầu xoá qua từng bản sao.</p>
 `,
 });

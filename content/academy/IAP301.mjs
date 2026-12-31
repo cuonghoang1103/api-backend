@@ -33,6 +33,7 @@ const taiLieu = doc('iap301-0-0-tai-lieu', '📚 Course materials & references||
 <h3>⚖️ Law &amp; regulation</h3>
 <ul>
 <li><a href="https://gdpr.eu/" target="_blank" rel="noopener">GDPR — EU General Data Protection Regulation</a></li>
+<li>Vietnam’s Law 91/2025 and Decree 356/2025 on personal data protection. See Chapter VII of Decree 392/2026 for amendments.</li>
 <li><a href="https://www.pcisecuritystandards.org/" target="_blank" rel="noopener">PCI Security Standards Council (PCI-DSS)</a></li>
 </ul>
 <h3>▶️ YouTube</h3>
@@ -67,7 +68,7 @@ const taiLieu = doc('iap301-0-0-tai-lieu', '📚 Course materials & references||
 <h3>⚖️ Pháp luật &amp; quy định</h3>
 <ul>
 <li><a href="https://gdpr.eu/" target="_blank" rel="noopener">GDPR — Quy định bảo vệ dữ liệu EU</a></li>
-<li>Luật An ninh mạng Việt Nam 2018 &amp; Nghị định 13/2023 về bảo vệ dữ liệu cá nhân.</li>
+<li>Luật An ninh mạng Việt Nam 116/2025 &amp; Luật 91/2025 và Nghị định 356/2025 về bảo vệ dữ liệu cá nhân, đối chiếu Chương VII Nghị định 392/2026.</li>
 <li><a href="https://www.pcisecuritystandards.org/" target="_blank" rel="noopener">PCI Security Standards Council (PCI-DSS)</a></li>
 </ul>
 <h3>▶️ YouTube</h3>
@@ -498,7 +499,7 @@ const c6q = quiz('iap301-quiz-6', 'Quiz 6 — Incident & continuity|||Quiz 6 —
 ]);
 
 const c7 = doc('iap301-7-1-compliance-ethics', '7.1 — Legal compliance & ethics|||7.1 — Tuân thủ pháp lý & đạo đức',
-  'GDPR (nguyên tắc, quyền chủ thể dữ liệu, phạt); Luật An ninh mạng VN 2018 & Nghị định 13/2023 về dữ liệu cá nhân; PCI-DSS cho dữ liệu thẻ; đạo đức nghề nghiệp và ánh xạ tuân thủ thành kiểm soát.',
+  'GDPR (nguyên tắc, quyền chủ thể dữ liệu, phạt); Luật An ninh mạng VN 116/2025 & Luật 91/2025 về dữ liệu cá nhân; PCI-DSS cho dữ liệu thẻ; đạo đức nghề nghiệp và ánh xạ tuân thủ thành kiểm soát.',
   [[
     `<span class="eyebrow">IAP301 · Chapter 7 · Lesson 7.1</span>
 <h2>Legal compliance &amp; ethics</h2>
@@ -512,9 +513,10 @@ const c7 = doc('iap301-7-1-compliance-ethics', '7.1 — Legal compliance & ethic
 </ul>
 <h3>Vietnam</h3>
 <ul>
-<li><strong>Cybersecurity Law 2018</strong> — data localization &amp; obligations for online services.</li>
-<li><strong>Decree 13/2023 (PDPD)</strong> — personal data protection: consent, data-subject rights, impact assessment.</li>
+<li><strong>Cybersecurity Law 116/2025</strong> took effect on 1 July 2026. For domestic storage, check the provider and the data against Articles 19 and 20 of Decree 333/2026.</li>
+<li><strong>Vietnam’s Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/NĐ-CP</strong> — map each purpose to a control. For example, a consent record should identify the purpose and preserve the customer’s choice. Ask legal counsel to confirm the project’s obligations.</li>
 </ul>
+<p>Suppose a controller discovers a violation that could harm someone’s health. Under Article 23(1) of Law 91/2025, the controller must notify the specialised personal data protection authority within 72 hours of discovery. If the processor discovers the violation, it must promptly alert the controller or the party that both controls and processes the data. Ask legal counsel to check the rules for your project.</p>
 <h3>PCI-DSS</h3>
 <p>A contractual standard for anyone storing/processing <strong>payment card data</strong> — build a secure network, protect cardholder data, restrict access, monitor and test. Non-compliance risks fines and losing the ability to take cards.</p>
 <h3>Ethics</h3>
@@ -532,9 +534,10 @@ const c7 = doc('iap301-7-1-compliance-ethics', '7.1 — Legal compliance & ethic
 </ul>
 <h3>Việt Nam</h3>
 <ul>
-<li><strong>Luật An ninh mạng 2018</strong> — nội địa hoá dữ liệu &amp; nghĩa vụ với dịch vụ trực tuyến.</li>
-<li><strong>Nghị định 13/2023 (PDPD)</strong> — bảo vệ dữ liệu cá nhân: sự đồng ý, quyền chủ thể dữ liệu, đánh giá tác động.</li>
+<li><strong>Luật An ninh mạng 116/2025</strong> có hiệu lực từ 01/07/2026. Để xác định nghĩa vụ lưu dữ liệu trong nước, hãy đối chiếu loại hình nhà cung cấp và dữ liệu với Điều 19, 20 Nghị định 333/2026.</li>
+<li><strong>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP</strong> — với mỗi mục đích xử lý, hãy chọn một biện pháp kiểm soát. Ví dụ, bản ghi đồng ý cần nêu mục đích và lưu lựa chọn của khách. Nhờ pháp chế xác định nghĩa vụ của dự án.</li>
 </ul>
+<p>Giả sử bên kiểm soát phát hiện vi phạm có thể gây hại đến sức khoẻ của một người. Theo khoản 1 Điều 23 Luật 91/2025, bên này phải báo cơ quan chuyên trách bảo vệ dữ liệu cá nhân trong 72 giờ kể từ khi phát hiện. Nếu bên xử lý phát hiện vi phạm, họ phải báo kịp thời cho bên kiểm soát hoặc bên vừa kiểm soát vừa xử lý. Khi làm dự án thật, hãy nhờ pháp chế kiểm tra quy định áp dụng.</p>
 <h3>PCI-DSS</h3>
 <p>Tiêu chuẩn hợp đồng cho ai lưu/xử lý <strong>dữ liệu thẻ thanh toán</strong> — dựng mạng an toàn, bảo vệ dữ liệu chủ thẻ, hạn chế truy cập, giám sát và kiểm thử. Không tuân thủ có thể bị phạt và mất quyền chấp nhận thẻ.</p>
 <h3>Đạo đức</h3>
@@ -543,9 +546,9 @@ const c7 = doc('iap301-7-1-compliance-ethics', '7.1 — Legal compliance & ethic
   ]]);
 
 const c7q = quiz('iap301-quiz-7', 'Quiz 7 — Compliance & ethics|||Quiz 7 — Tuân thủ & đạo đức', [
-  { id: 'q1', question: 'GDPR yêu cầu thông báo vi phạm dữ liệu trong bao lâu?', options: ['24 giờ', '72 giờ', '7 ngày', '30 ngày'], correctIndex: 1, explanation: 'GDPR yêu cầu thông báo cho cơ quan giám sát trong vòng 72 giờ; phạt tới 4% doanh thu toàn cầu.' },
+  { id: 'q1', question: 'Theo khoản 1 Điều 23 Luật 91/2025, khi phát hiện vi phạm có thể gây hại đến sức khoẻ của người dùng, bên kiểm soát phải báo cơ quan chuyên trách trong bao lâu?', options: ['24 giờ', '72 giờ', '7 ngày', '30 ngày'], correctIndex: 1, explanation: 'Mốc 72 giờ tính từ lúc phát hiện vi phạm. Bên xử lý phát hiện vi phạm phải báo kịp thời cho bên kiểm soát hoặc bên vừa kiểm soát vừa xử lý.' },
   { id: 'q2', question: 'Tiêu chuẩn nào áp dụng cho tổ chức lưu/xử lý DỮ LIỆU THẺ thanh toán?', options: ['ISO 9001', 'PCI-DSS', 'GDPR', 'COBIT'], correctIndex: 1, explanation: 'PCI-DSS là tiêu chuẩn hợp đồng cho dữ liệu thẻ thanh toán.' },
-  { id: 'q3', question: 'Văn bản nào của Việt Nam tập trung vào BẢO VỆ DỮ LIỆU CÁ NHÂN?', options: ['Nghị định 13/2023 (PDPD)', 'PCI-DSS', 'NIST SP 800-53', 'ISO 27002'], correctIndex: 0, explanation: 'Nghị định 13/2023 (PDPD) quy định bảo vệ dữ liệu cá nhân; Luật An ninh mạng 2018 rộng hơn.' },
+  { id: 'q3', question: 'Văn bản nào của Việt Nam tập trung vào bảo vệ dữ liệu cá nhân?', options: ['Luật 91/2025/QH15', 'Luật 116/2025/QH15', 'NIST SP 800-53', 'ISO 27002'], correctIndex: 0, explanation: 'Luật 91/2025/QH15 quy định về bảo vệ dữ liệu cá nhân, còn Luật 116/2025/QH15 điều chỉnh an ninh mạng.' },
 ]);
 
 const c8 = doc('iap301-8-1-awareness-audit-metrics', '8.1 — Awareness, audit & measuring the program|||8.1 — Đào tạo nhận thức, audit & đo lường hiệu quả',
@@ -617,7 +620,7 @@ export default {
     thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3/IAP301.webp',
     shortDescription: 'Governance & the CIA triad, standards (ISO 27001, NIST CSF, COBIT), risk, writing policy, access control & data classification, incident response & BCP/DRP, compliance (GDPR, PCI-DSS) & audit. Bilingual, with quizzes.|||Quản trị & bộ ba CIA, tiêu chuẩn (ISO 27001, NIST CSF, COBIT), rủi ro, viết chính sách, kiểm soát truy cập & phân loại dữ liệu, ứng phó sự cố & BCP/DRP, tuân thủ (GDPR, Luật ANM VN, PCI-DSS) & audit. Song ngữ, có quiz.',
     description: 'Môn <strong>IAP301 — Policy Development in Information Assurance</strong> (Xây dựng chính sách trong Đảm bảo an toàn thông tin, kỳ 7) dạy cách <strong>quản trị an toàn bằng chính sách viết ra</strong>. Từ <strong>quản trị &amp; bộ ba CIA</strong> → <strong>khung &amp; tiêu chuẩn</strong> (ISO 27001, NIST CSF, COBIT) → <strong>quản lý rủi ro</strong> → <strong>viết policy/standard/procedure/guideline</strong> → <strong>kiểm soát truy cập &amp; phân loại dữ liệu</strong> → <strong>ứng phó sự cố &amp; BCP/DRP</strong> → <strong>tuân thủ pháp lý &amp; đạo đức</strong> (GDPR, Luật ANM VN, PCI-DSS) → <strong>đào tạo, audit &amp; đo lường</strong>. Bám giáo trình Whitman/Mattord và các tiêu chuẩn NIST/ISO/COBIT, song ngữ, có mẫu chính sách và quiz mỗi chương.',
-    whatYouLearn: 'Quản trị so với quản lý &amp; bộ ba CIA; ánh xạ ISO 27001, NIST CSF, NIST 800-53 và COBIT; quy trình rủi ro (SLE/ARO/ALE, xử lý rủi ro, rủi ro tồn dư); kim tự tháp policy/standard/procedure/guideline và EISP/ISSP/SysSP; AAA, DAC/MAC/RBAC/ABAC, least privilege &amp; separation of duties, phân loại dữ liệu; vòng đời ứng phó sự cố, BIA, RTO/RPO/MTD, BCP so với DRP; GDPR, Luật ANM VN &amp; Nghị định 13/2023, PCI-DSS, đạo đức; SETA, audit, KPI/KRI và vòng PDCA.',
+    whatYouLearn: 'Quản trị so với quản lý &amp; bộ ba CIA; ánh xạ ISO 27001, NIST CSF, NIST 800-53 và COBIT; quy trình rủi ro (SLE/ARO/ALE, xử lý rủi ro, rủi ro tồn dư); kim tự tháp policy/standard/procedure/guideline và EISP/ISSP/SysSP; AAA, DAC/MAC/RBAC/ABAC, least privilege &amp; separation of duties, phân loại dữ liệu; vòng đời ứng phó sự cố, BIA, RTO/RPO/MTD, BCP so với DRP; GDPR, Luật ANM VN &amp; Luật 91/2025, PCI-DSS, đạo đức; SETA, audit, KPI/KRI và vòng PDCA.',
     requirements: 'Không cần lập trình. Nên có hiểu biết cơ bản về hệ thống thông tin/mạng và làm quen với thuật ngữ CNTT.',
   },
   sections: [
@@ -629,7 +632,7 @@ export default {
     { title: 'Chapter 4 — Writing policy|||Chương 4 — Viết chính sách', description: 'Policy/standard/procedure/guideline, EISP/ISSP/SysSP, cấu trúc.', lessons: [c4, c4q] },
     { title: 'Chapter 5 — Access control & classification|||Chương 5 — Kiểm soát truy cập & phân loại', description: 'AAA, DAC/MAC/RBAC/ABAC, least privilege, phân loại dữ liệu.', lessons: [c5, c5q] },
     { title: 'Chapter 6 — Incident & continuity|||Chương 6 — Sự cố & liên tục kinh doanh', description: 'Vòng đời ứng phó sự cố, BIA, RTO/RPO/MTD, BCP/DRP.', lessons: [c6, c6q] },
-    { title: 'Chapter 7 — Compliance & ethics|||Chương 7 — Tuân thủ & đạo đức', description: 'GDPR, Luật ANM VN & NĐ 13/2023, PCI-DSS, đạo đức nghề.', lessons: [c7, c7q] },
+    { title: 'Chapter 7 — Compliance & ethics|||Chương 7 — Tuân thủ & đạo đức', description: 'GDPR, Luật ANM VN & Luật 91/2025, PCI-DSS, đạo đức nghề.', lessons: [c7, c7q] },
     { title: 'Chapter 8 — Awareness, audit & metrics|||Chương 8 — Nhận thức, audit & đo lường', description: 'SETA, kiểm toán, KPI/KRI, vòng PDCA cải tiến liên tục.', lessons: [c8, c8q] },
   ],
 };

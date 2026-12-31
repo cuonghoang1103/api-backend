@@ -805,11 +805,13 @@ IL-1 and IL-2 obsolete rather than merely incomplete.
 
 | # | Requirement |
 |---|---|
-| OR-1 | The system shall retain personal data in accordance with Decree 13/2023/ND-CP on personal data protection, and shall permit the erasure of a customer's personal data from archived orders on request (DA-6). |
+| OR-1 | The system shall retain personal data under Law 91/2025/QH15 and Decree 356/2025/ND-CP. For archived orders (DA-6), it shall support deletion on eligible requests and track the response and completion deadlines separately under Article 5 of the decree. |
 | OR-2 | The system shall be installable into a new environment from version-controlled configuration, with no manual step that is not documented. |
 | OR-3 | The system shall be delivered with the operational runbook needed by the NRG IT service desk to diagnose failed ingestion, failed publication and stalled shipments. |
 | OR-4 | The system shall permit data migration to be executed repeatedly against a non-production environment without residue from previous runs. |
 | OR-5 | Every third-party library used shall carry a licence compatible with commercial internal use; copyleft licences requiring source distribution shall not be used. |
+
+The periods in DA-4 to DA-6 are project policy. Before implementation, ask counsel to check the basis for retention and the exceptions to deletion under Article 14 of Law 91/2025.
 
 ---
 

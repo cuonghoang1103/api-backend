@@ -31,7 +31,7 @@
 | 2.4 | Ai được truy cập dữ liệu? | Kỹ sư chính của studio và những người khách chấp thuận bằng văn bản; quyền theo đúng phần việc, thu hồi khi xong. |
 | 2.5 | Bên xử lý phụ (sub-processors) | Chốt trong DPA, khách duyệt từng bên; thêm bên mới phải báo trước để khách có quyền phản đối. Danh sách bên mà sản phẩm của chính studio đang dùng: xem mục 6. |
 | 2.6 | Xử lý dữ liệu khi kết thúc hợp đồng | Trả lại theo định dạng thoả thuận → xoá mọi bản sao phía studio (kể cả bản sao lưu) → thu hồi khoá, tài khoản → lập biên bản xoá dữ liệu có chữ ký. Phần luật buộc lưu giữ được ghi rõ trong biên bản. Mẫu: `/quy-trinh/mau/ke-hoach-ngung-he-thong.md`. |
-| 2.7 | Căn cứ pháp lý tại Việt Nam | Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP (hiệu lực 01/01/2026, thay thế Nghị định 13/2023/NĐ-CP) — yêu cầu xoá hợp lệ: phản hồi trong 2 ngày làm việc, hoàn tất trong 20 ngày. Luật An ninh mạng 2018 (24/2018/QH14) và văn bản hướng dẫn/thay thế hiện hành. |
+| 2.7 | Căn cứ pháp lý tại Việt Nam | Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP thay Nghị định 13/2023 từ 01/01/2026. Đối chiếu Chương VII Nghị định 392/2026. Với yêu cầu xoá hợp lệ, khoản 4 Điều 5 Nghị định 356 quy định phản hồi trong 2 ngày làm việc và thực hiện trong 20 ngày, hoặc 30 ngày nếu cần yêu cầu bên xử lý hay bên thứ ba thực hiện. Kiểm tra điều kiện gia hạn và ngoại lệ. Về an ninh mạng, áp dụng Luật 116/2025/QH15 và tra Điều 19, 20 Nghị định 333/2026 về lưu dữ liệu trong nước. |
 
 ## 3. Kiểm soát kỹ thuật (trên sản phẩm của chính studio)
 

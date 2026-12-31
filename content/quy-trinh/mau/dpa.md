@@ -13,8 +13,9 @@
 ## Căn cứ (cần luật sư cập nhật)
 - Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (hiệu lực 01/01/2026);
 - Nghị định 356/2025/NĐ-CP quy định chi tiết Luật Bảo vệ dữ liệu cá nhân (thay thế Nghị định 13/2023/NĐ-CP);
+- Nghị định 392/2026/NĐ-CP, Chương VII, sửa đổi Nghị định 356/2025/NĐ-CP (hiệu lực 15/11/2026); Nghị định 330/2026/NĐ-CP về xử phạt vi phạm hành chính (hiệu lực 19/08/2026);
 - Nghị định 13/2023/NĐ-CP — khung tham chiếu gốc của mẫu này (đã được thay thế);
-- Bộ luật Dân sự 2015; Luật An ninh mạng 2018 (24/2018/QH14) [luật sư xác nhận phạm vi áp dụng];
+- Bộ luật Dân sự 2015 và Luật An ninh mạng 116/2025/QH15 (thay Luật 24/2018/QH14 từ 01/07/2026). Về lưu dữ liệu trong nước, đối chiếu Điều 19, 20 Nghị định 333/2026 từ 19/08/2026 [luật sư xác nhận phạm vi áp dụng];
 - Hợp đồng khung (MSA) số [...] và SOW số [...] giữa hai bên.
 
 ## Các bên & vai trò
@@ -84,13 +85,13 @@
 ## Điều 6. Thông báo vi phạm (Personal data breach notification)
 - Bên B thông báo cho đầu mối của Bên A **ngay khi phát hiện, chậm nhất [...] giờ** kể từ khi phát hiện vi phạm hoặc nghi ngờ vi phạm (luật sư đề xuất con số — phải đủ sớm để Bên A kịp làm nghĩa vụ của mình với cơ quan chức năng).
 - Nội dung thông báo tối thiểu: mô tả sự việc, thời điểm, loại và số lượng dữ liệu / chủ thể bị ảnh hưởng, hậu quả có thể xảy ra, biện pháp đã và sẽ thực hiện, đầu mối liên hệ. Thông tin chưa đủ thì báo phần đã có và bổ sung dần.
-- Bên A, với vai trò Bên Kiểm soát, thông báo cho **cơ quan chuyên trách bảo vệ dữ liệu cá nhân (Bộ Công an)** theo thời hạn luật định. Ghi chú truy vết: **Nghị định 13/2023/NĐ-CP, Điều 23** quy định Bên Kiểm soát thông báo **chậm nhất 72 giờ** sau khi xảy ra hành vi vi phạm, và Bên Xử lý thông báo cho Bên Kiểm soát nhanh nhất có thể. Thời hạn và thủ tục theo Luật 91/2025/QH15 + Nghị định 356/2025/NĐ-CP: [luật sư điền].
+- Bên A ghi riêng thời điểm xảy ra và thời điểm phát hiện. Khi phát hiện vi phạm có thể gây tổn hại đến quốc phòng, an ninh quốc gia, trật tự, an toàn xã hội hoặc xâm phạm tính mạng, sức khoẻ, danh dự, nhân phẩm, tài sản của chủ thể dữ liệu, Bên A báo cơ quan chuyên trách bảo vệ dữ liệu cá nhân chậm nhất 72 giờ kể từ khi phát hiện theo khoản 1 Điều 23 Luật 91/2025/QH15. Bên B báo kịp thời cho Bên A. Hai bên đối chiếu thêm các trường hợp tại khoản 3 và lập biên bản theo khoản 2. [luật sư xác nhận]
 - Bên B phối hợp điều tra, khắc phục, lưu bằng chứng; không tự công bố ra ngoài khi chưa thống nhất với Bên A (trừ khi pháp luật buộc).
 - Hai bên lập biên bản sự cố / postmortem (xem mẫu `bao-cao-su-co-postmortem.md`).
 
 ## Điều 7. Chuyển dữ liệu cá nhân ra nước ngoài (Cross-border transfer)
 - Bên B **không** chuyển / lưu / cho truy cập dữ liệu cá nhân từ ngoài lãnh thổ Việt Nam, trừ các trường hợp ghi trong bảng bên xử lý phụ ở Điều 5 và đã được Bên A chấp thuận.
-- Trường hợp có chuyển ra nước ngoài (kể cả dùng cloud / API đặt máy chủ ở nước ngoài): bên chuyển dữ liệu phải lập **hồ sơ đánh giá tác động chuyển dữ liệu cá nhân ra nước ngoài** và thực hiện thủ tục với cơ quan chức năng theo quy định. Ghi chú truy vết: Nghị định 13/2023/NĐ-CP, Điều 25. Thủ tục, thời hạn nộp và trường hợp miễn theo văn bản hiện hành: [luật sư điền].
+- Đưa dữ liệu cá nhân thu thập tại Việt Nam lên cloud của nhà cung cấp nước ngoài là chuyển xuyên biên giới theo Điều 17 Nghị định 356. Nếu thuộc diện phải lập hồ sơ, bên chuyển nộp hồ sơ đánh giá tác động chuyển dữ liệu trong 60 ngày kể từ ngày chuyển lần đầu theo khoản 2 Điều 20 Luật 91. Bên A theo dõi riêng hồ sơ đánh giá tác động xử lý, với hạn 60 ngày kể từ ngày đầu xử lý theo Điều 21 khi thuộc diện phải nộp. Kiểm tra ngoại lệ và thủ tục theo Điều 18, 19 Nghị định 356 đã được sửa đổi. [luật sư xác nhận]
 - Bên B cung cấp cho Bên A thông tin cần cho hồ sơ: bên nhận ở nước ngoài, quốc gia, loại dữ liệu, mục đích, biện pháp bảo vệ.
 
 ## Điều 8. Kết thúc: trả và xoá dữ liệu (Return & deletion)

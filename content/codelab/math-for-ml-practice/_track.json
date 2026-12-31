@@ -350,6 +350,24 @@
       "name": "11.4 Counting FLOPs and memory: how big a model fits on your GPU",
       "level": "INTERMEDIATE",
       "description": "Hai loại gigabyte · Sơ đồ dây cho rạp múa rối · Nhiều khách, một chiếc bàn dài · Trình dịch cho đội cứu hộ núi"
+    },
+    {
+      "slug": "math-ml-12-1-doc-paper",
+      "name": "12.1 Reading an ML paper: \"Attention Is All You Need\" section by section",
+      "level": "INTERMEDIATE",
+      "description": "Bài báo khoa học là bản kê linh kiện · Dịch một dòng trong bài báo"
+    },
+    {
+      "slug": "math-ml-12-2-phong-van",
+      "name": "12.2 Math interview questions for AI/ML and Data Science roles",
+      "level": "INTERMEDIATE",
+      "description": "Câu hỏi một: cái nào giống hơn? · Câu hỏi hai: đừng dùng vòng lặp nhé"
+    },
+    {
+      "slug": "math-ml-12-3-hoc-tiep",
+      "name": "12.3 Where to go next: real courses and books (there is no \"math for ML\" certificate)",
+      "level": "INTERMEDIATE",
+      "description": "Giảng lại quy tắc cho em trai · Mỗi ngày tung bóng đóng vai người lạ một lần"
     }
   ]
 }

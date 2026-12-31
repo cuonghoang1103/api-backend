@@ -1,0 +1,252 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-12-2-phong-van",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-12-2-phong-van"
+  },
+  "exercises": [
+    {
+      "title": "Question one: which one is more similar?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>In an interview you are shown the taste list of a guest, [1, 1], and two dishes: A = [2, 2] and B = [9, 1]. \"Which dish fits better?\" A good answer begins with a question: how do we measure?</p>\n<p>The dot product multiplies position by position and adds up. Large dishes have an advantage. The cosine divides the dot product by both lengths, so only the direction counts: 1 means exactly the same mixture.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>dot(guest, A)</code>, <code>dot(guest, B)</code>, <code>cosine(guest, A) &gt; cosine(guest, B)</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trong buổi phỏng vấn, người ta cho bạn xem danh sách khẩu vị của một vị khách, [1, 1], và hai món: A = [2, 2] và B = [9, 1]. \"Món nào hợp hơn?\" Câu trả lời hay bắt đầu bằng một câu hỏi: đo bằng cách nào?</p>\n<p>Tích vô hướng nhân từng vị trí rồi cộng lại. Món nào số lớn thì có lợi thế. Cosine chia tích vô hướng cho cả hai độ dài, nên chỉ còn hướng: bằng 1 nghĩa là tỷ lệ pha trộn y hệt.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>dot(guest, A)</code>, <code>dot(guest, B)</code>, <code>cosine(guest, A) &gt; cosine(guest, B)</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Draw the three arrows on paper. Which two point the same way?|||Bạn vẽ ba mũi tên ra giấy. Hai mũi tên nào chỉ cùng hướng?",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from math import hypot\n\nguest, A, B = [1, 1], [2, 2], [9, 1]\n\ndef dot(p, q):\n    return p[0] * q[0] + p[1] * q[1]\n\ndef cosine(p, q):\n    return dot(p, q) / (hypot(*p) * hypot(*q))\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from math import hypot\n\nguest, A, B = [1, 1], [2, 2], [9, 1]\n\ndef dot(p, q):\n    return p[0] * q[0] + p[1] * q[1]\n\ndef cosine(p, q):\n    return dot(p, q) / (hypot(*p) * hypot(*q))\n\ndef predict():\n    return (4, 10, True)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Dot product says B, cosine says A, and both are right. A strong candidate names the difference: does size carry meaning here (how popular, how much), or only the mixture?</p>\n<p>Where this lives in a real model: search by meaning compares lists in this way. If all lists are first brought to length 1, dot product and cosine give the same ranking.</p>",
+      "solutionExplanationHtmlVi": "<p>Tích vô hướng nói B, cosine nói A, và cả hai đều đúng. Ứng viên giỏi nói ra khác biệt: ở đây độ lớn có ý nghĩa gì không (phổ biến cỡ nào, nhiều cỡ nào), hay chỉ có tỷ lệ pha trộn?</p>\n<p>Trong một mô hình thật: tìm kiếm theo ý nghĩa so các danh sách theo cách này. Nếu đưa mọi danh sách về độ dài 1 trước thì tích vô hướng và cosine cho cùng thứ hạng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · dot(guest, A) · Draw the three arrows on paper. Which two point the same way?",
+              "vi": "predict()[0] · dot(guest, A) · Bạn vẽ ba mũi tên ra giấy. Hai mũi tên nào chỉ cùng hướng?"
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · dot(guest, B) · Draw the three arrows on paper. Which two point the same way?",
+              "vi": "predict()[1] · dot(guest, B) · Bạn vẽ ba mũi tên ra giấy. Hai mũi tên nào chỉ cùng hướng?"
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "10"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · cosine(guest, A) > cosine(guest, B) · Draw the three arrows on paper. Which two point the same way?",
+              "vi": "predict()[2] · cosine(guest, A) > cosine(guest, B) · Bạn vẽ ba mũi tên ra giấy. Hai mũi tên nào chỉ cùng hướng?"
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(4, 10, True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "1 × 2 + 1 × 2."
+        },
+        {
+          "loi": "1 × 9 + 1 × 1."
+        },
+        {
+          "loi": "A has the same half-and-half mixture as the guest, B leans to one side.|||A pha nửa nọ nửa kia đúng như vị khách, còn B nghiêng hẳn một bên."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Question two: no loops, please",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A classic at the whiteboard: \"Given many points A and many points B, compute all squared distances without a Python loop.\" It sounds nasty, but one school formula solves it. For numbers you know (a - b)² = a² - 2ab + b². For lists it is the same:</p>\n<p><code>distance² = |a|² - 2 × (a · b) + |b|²</code></p>\n<p>Here |a|² is the sum of the squares of a, and a · b the dot product. For all pairs at once: a column of all |a|², minus 2 × A @ Bᵀ, plus a row of all |b|².</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>all_distances(A, B)</code> in <code>main.py</code>.</li>\n  <li><code>A</code> (m × d) and <code>B</code> (k × d) are nested lists with at least one row each.</li>\n  <li><code>table</code> is a nested list of floats with m rows and k columns: row i, column j holds the squared distance between A[i] and B[j]. Tiny negative numbers caused by rounding must become 0.</li>\n  <li><code>nearest</code> lists for every A[i] the position of the nearest B (int). There are no ties.</li>\n  <li>Return <code>(table, nearest)</code>. By hand: a = [3, 4], b = [1, 1]: |a|² = 25, a · b = 7, |b|² = 2, so 25 - 14 + 2 = 13. Check: (3 - 1)² + (4 - 1)² = 4 + 9 = 13.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import all_distances; print(all_distances([[0, 0], [3, 4]], [[3, 4], [0, 0], [1, 1]]))\"</code>. You should see <code>([[25.0, 0.0, 2.0], [0.0, 25.0, 13.0]], [1, 0])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một câu kinh điển trước bảng trắng: \"Cho nhiều điểm A và nhiều điểm B, hãy tính mọi khoảng cách bình phương mà không dùng vòng lặp Python.\" Nghe hiểm hóc, nhưng một hằng đẳng thức ở trường là đủ. Với số, bạn đã biết (a - b)² = a² - 2ab + b². Với danh sách cũng y như vậy:</p>\n<p><code>khoảng cách² = |a|² - 2 × (a · b) + |b|²</code></p>\n<p>Trong đó |a|² là tổng bình phương các số trong a, còn a · b là tích vô hướng. Tính mọi cặp một lượt: một cột gồm mọi |a|², trừ 2 × A @ Bᵀ, cộng một hàng gồm mọi |b|².</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>all_distances(A, B)</code> trong <code>main.py</code>.</li>\n  <li><code>A</code> (m × d) và <code>B</code> (k × d) là danh sách lồng nhau, mỗi cái có ít nhất một hàng.</li>\n  <li><code>table</code> là danh sách lồng nhau gồm số thực, có m hàng và k cột: hàng i, cột j là khoảng cách bình phương giữa A[i] và B[j]. Số âm bé tí do làm tròn phải đổi thành 0.</li>\n  <li><code>nearest</code> ghi cho mỗi A[i] vị trí của điểm B gần nhất (số nguyên). Không có trường hợp bằng nhau.</li>\n  <li>Bạn trả <code>(table, nearest)</code>. Tính tay: a = [3, 4], b = [1, 1]: |a|² = 25, a · b = 7, |b|² = 2, vậy 25 - 14 + 2 = 13. Kiểm lại: (3 - 1)² + (4 - 1)² = 4 + 9 = 13.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import all_distances; print(all_distances([[0, 0], [3, 4]], [[3, 4], [0, 0], [1, 1]]))\"</code>. Màn hình phải hiện <code>([[25.0, 0.0, 2.0], [0.0, 25.0, 13.0]], [1, 0])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "all_distances([[0, 0], [3, 4]], [[3, 4], [0, 0], [1, 1]])",
+          "output": "([[25.0, 0.0, 2.0], [0.0, 25.0, 13.0]], [1, 0])",
+          "explanation": null
+        },
+        {
+          "input": "all_distances([[-1, 2], [0.5, 0]], [[1, 1], [2, -3]])",
+          "output": "([[5.0, 34.0], [1.25, 11.25]], [0, 0])",
+          "explanation": null
+        },
+        {
+          "input": "all_distances([[1, 2, 3]], [[1, 2, 3]])",
+          "output": "([[0.0]], [0])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Check the shapes: (m, 1) - (m, k) + (1, k). Broadcasting fills the gaps.|||Bạn kiểm shape: (m, 1) - (m, k) + (1, k). Broadcasting sẽ tự lấp chỗ trống.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def all_distances(A, B):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def all_distances(A, B):\n    import numpy as np\n    A, B = np.array(A, dtype=float), np.array(B, dtype=float)\n    a2 = (A ** 2).sum(axis=1)[:, None]\n    b2 = (B ** 2).sum(axis=1)[None, :]\n    table = np.maximum(a2 - 2 * (A @ B.T) + b2, 0)\n    return table.tolist(), table.argmin(axis=1).tolist()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>In the interview, say the formula aloud, check one pair by hand, then name the weak point: for two nearly equal points two large numbers are subtracted, and rounding may even give a value below 0.</p>\n<p>Where this lives in a real model: k-means and nearest-neighbour search do this for millions of pairs. The matrix product is the part that a graphics card does extremely fast.</p>",
+      "solutionExplanationHtmlVi": "<p>Trong buổi phỏng vấn, bạn đọc to công thức, kiểm tay một cặp, rồi nêu luôn điểm yếu: với hai điểm gần trùng nhau, ta trừ hai số lớn cho nhau, và làm tròn có thể cho ra cả giá trị dưới 0.</p>\n<p>Trong một mô hình thật: k-means và tìm láng giềng gần nhất làm việc này cho hàng triệu cặp. Phép nhân ma trận chính là phần mà card đồ hoạ làm cực nhanh.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "all_distances([[0, 0], [3, 4]], [[3, 4], [0, 0], [1, 1]]) · Check the shapes: (m, 1) - (m, k) + (1, k). Broadcasting fills the gaps.",
+              "vi": "all_distances([[0, 0], [3, 4]], [[3, 4], [0, 0], [1, 1]]) · Bạn kiểm shape: (m, 1) - (m, k) + (1, k). Broadcasting sẽ tự lấp chỗ trống."
+            },
+            "goi": "all_distances([[0, 0], [3, 4]], [[3, 4], [0, 0], [1, 1]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[25.0, 0.0, 2.0], [0.0, 25.0, 13.0]], [1, 0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "all_distances([[-1, 2], [0.5, 0]], [[1, 1], [2, -3]]) · Check the shapes: (m, 1) - (m, k) + (1, k). Broadcasting fills the gaps.",
+              "vi": "all_distances([[-1, 2], [0.5, 0]], [[1, 1], [2, -3]]) · Bạn kiểm shape: (m, 1) - (m, k) + (1, k). Broadcasting sẽ tự lấp chỗ trống."
+            },
+            "goi": "all_distances([[-1, 2], [0.5, 0]], [[1, 1], [2, -3]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[5.0, 34.0], [1.25, 11.25]], [0, 0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "all_distances([[1, 2, 3]], [[1, 2, 3]]) · Check the shapes: (m, 1) - (m, k) + (1, k). Broadcasting fills the gaps.",
+              "vi": "all_distances([[1, 2, 3]], [[1, 2, 3]]) · Bạn kiểm shape: (m, 1) - (m, k) + (1, k). Broadcasting sẽ tự lấp chỗ trống."
+            },
+            "goi": "all_distances([[1, 2, 3]], [[1, 2, 3]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[0.0]], [0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "all_distances([[2]], [[5], [1], [9]]) · One point against three gives one row with three columns.",
+              "vi": "all_distances([[2]], [[5], [1], [9]]) · Một điểm so với ba điểm cho ra một hàng ba cột."
+            },
+            "goi": "all_distances([[2]], [[5], [1], [9]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([[9.0, 1.0, 49.0]], [1])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "(lambda t: min(t[0][0]) >= 0 and max(t[0][0]) < 0.001)(all_distances([[0.1, 0.7, 1234.567]], [[0.1, 0.7, 1234.567]])) · A squared distance is never negative.",
+              "vi": "(lambda t: min(t[0][0]) >= 0 and max(t[0][0]) < 0.001)(all_distances([[0.1, 0.7, 1234.567]], [[0.1, 0.7, 1234.567]])) · Khoảng cách bình phương không bao giờ âm."
+            },
+            "goi": "(lambda t: min(t[0][0]) >= 0 and max(t[0][0]) < 0.001)(all_distances([[0.1, 0.7, 1234.567]], [[0.1, 0.7, 1234.567]]))",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The middle term has the factor 2.|||Hạng tử ở giữa có hệ số 2."
+        },
+        {
+          "loi": "The rows belong to A, the columns to B.|||Hàng thuộc về A, cột thuộc về B."
+        },
+        {
+          "loi": "For every row, search among the columns.|||Với mỗi hàng, bạn tìm trong các cột."
+        },
+        {
+          "loi": "The square of a difference is not the difference of the squares.|||Bình phương của hiệu không phải là hiệu của các bình phương."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

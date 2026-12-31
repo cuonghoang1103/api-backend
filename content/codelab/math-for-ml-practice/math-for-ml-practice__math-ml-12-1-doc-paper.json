@@ -1,0 +1,249 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-12-1-doc-paper",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-12-1-doc-paper"
+  },
+  "exercises": [
+    {
+      "title": "A paper is a parts list",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>You open a famous paper and read: \"We use d_model = 512 and h = 8 heads, with d_k = d_model / h. Scores are divided by √d_k. Each position may attend to itself and to all earlier positions.\"</p>\n<p>Do not be scared. Every symbol is just the name of a number. d_model is the length of the list that describes one word. h is how many heads share this list. d_k is the length that remains for one head.</p>\n<p>Let us also count the last sentence: position 1 sees 1 word, position 2 sees 2, and so on.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>d_k</code>, <code>sqrt(d_k)</code>, <code>sum(range(1, n + 1))</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn mở một bài báo nổi tiếng và đọc: \"Chúng tôi dùng d_model = 512 và h = 8 head, với d_k = d_model / h. Điểm được chia cho √d_k. Mỗi vị trí được chú ý tới chính nó và mọi vị trí đứng trước.\"</p>\n<p>Bạn đừng sợ. Mỗi ký hiệu chỉ là tên của một con số. d_model là độ dài danh sách mô tả một từ. h là số head chia nhau danh sách này. d_k là độ dài còn lại cho mỗi head.</p>\n<p>Ta đếm luôn câu cuối: vị trí 1 thấy 1 từ, vị trí 2 thấy 2 từ, và cứ thế.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>d_k</code>, <code>sqrt(d_k)</code>, <code>sum(range(1, n + 1))</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Put the numbers from the text into the formulas, nothing more.|||Bạn chỉ cần thay các con số trong đoạn văn vào công thức.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from math import sqrt\n\nd_model, h = 512, 8\nd_k = d_model // h\nn = 4  # words in the sentence\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from math import sqrt\n\nd_model, h = 512, 8\nd_k = d_model // h\nn = 4  # words in the sentence\n\ndef predict():\n    return (64, 8.0, 10)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three short sentences of a paper, three lines of code. When you read, write a small table: symbol, meaning, size. Half of the difficulty is gone after that.</p>\n<p>Where this lives in a real model: these are the real numbers of the first Transformer. The causal rule belongs to its decoder and to every model of the GPT kind.</p>",
+      "solutionExplanationHtmlVi": "<p>Ba câu ngắn trong bài báo, ba dòng mã. Khi đọc, bạn lập một bảng nhỏ: ký hiệu, ý nghĩa, kích thước. Làm xong là hết một nửa cái khó.</p>\n<p>Trong một mô hình thật: đây là các con số thật của Transformer đầu tiên. Quy định chỉ nhìn về trước thuộc về bộ giải mã của nó và mọi mô hình kiểu GPT.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · d_k · Put the numbers from the text into the formulas, nothing more.",
+              "vi": "predict()[0] · d_k · Bạn chỉ cần thay các con số trong đoạn văn vào công thức."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "64"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sqrt(d_k) · Put the numbers from the text into the formulas, nothing more.",
+              "vi": "predict()[1] · sqrt(d_k) · Bạn chỉ cần thay các con số trong đoạn văn vào công thức."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "8.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(range(1, n + 1)) · Put the numbers from the text into the formulas, nothing more.",
+              "vi": "predict()[2] · sum(range(1, n + 1)) · Bạn chỉ cần thay các con số trong đoạn văn vào công thức."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "10"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(64, 8.0, 10)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "512 shared among 8 heads.|||512 chia cho 8 head."
+        },
+        {
+          "loi": "8 × 8 = 64."
+        },
+        {
+          "loi": "1 + 2 + 3 + 4 pairs, fewer than the 16 without the rule.|||1 + 2 + 3 + 4 cặp, ít hơn 16 cặp khi không có quy định đó."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "One line from a paper, translated",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>In a paper about language models you find this line, and nobody explains it:</p>\n<p><code>y_i = γ_i · (x_i - μ) / √(σ² + ε) + β_i</code></p>\n<p>Translate it bit by bit. x is the list for one word, and i is a position in it. μ (\"mu\") is the average of the list. σ² (\"sigma squared\") is the average of the squared distances to μ. ε (\"epsilon\") is a tiny number that prevents a division by 0. γ (\"gamma\") and β (\"beta\") are two learned lists: one stretches, one shifts, position by position.</p>\n<p>In words: bring the list to average 0 and normal spread, then stretch and shift it.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>paper_line(x, gamma, beta, eps)</code> in <code>main.py</code>.</li>\n  <li><code>x</code>, <code>gamma</code> and <code>beta</code> are lists of the same length of at least 1. <code>eps</code> is 0 or more; σ² + ε is never 0.</li>\n  <li>σ² divides by the number of values n, not by n - 1. ε is added inside the root.</li>\n  <li>Return y as a list of floats. By hand: x = [1, 3], gamma = [1, 1], beta = [0, 0], eps = 0: μ = 2, σ² = (1 + 1) / 2 = 1, so y = [-1, 1].</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import paper_line; print(paper_line([1, 3], [1, 1], [0, 0], 0))\"</code>. You should see <code>[-1.0, 1.0]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trong một bài báo về mô hình ngôn ngữ, bạn gặp dòng này mà chẳng ai giải thích:</p>\n<p><code>y_i = γ_i · (x_i - μ) / √(σ² + ε) + β_i</code></p>\n<p>Bạn dịch từng mẩu. x là danh sách mô tả một từ, i là một vị trí trong đó. μ (đọc là \"muy\") là trung bình của danh sách. σ² (\"xích-ma bình phương\") là trung bình của bình phương khoảng cách tới μ. ε (\"ép-xi-lon\") là số bé tí để khỏi chia cho 0. γ (\"gam-ma\") và β (\"bê-ta\") là hai danh sách học được: một cái kéo giãn, một cái dịch chuyển, theo từng vị trí.</p>\n<p>Nói bằng lời: đưa danh sách về trung bình 0 và độ trải chuẩn, rồi kéo giãn và dịch nó đi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>paper_line(x, gamma, beta, eps)</code> trong <code>main.py</code>.</li>\n  <li><code>x</code>, <code>gamma</code> và <code>beta</code> là ba danh sách dài bằng nhau, có ít nhất 1 phần tử. <code>eps</code> từ 0 trở lên; σ² + ε không bao giờ bằng 0.</li>\n  <li>σ² chia cho số phần tử n, không phải n - 1. ε được cộng vào bên trong căn.</li>\n  <li>Bạn trả y dạng danh sách số thực. Tính tay: x = [1, 3], gamma = [1, 1], beta = [0, 0], eps = 0: μ = 2, σ² = (1 + 1) / 2 = 1, nên y = [-1, 1].</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import paper_line; print(paper_line([1, 3], [1, 1], [0, 0], 0))\"</code>. Màn hình phải hiện <code>[-1.0, 1.0]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "paper_line([1, 3], [1, 1], [0, 0], 0)",
+          "output": "[-1.0, 1.0]",
+          "explanation": null
+        },
+        {
+          "input": "paper_line([2, 4, 4, 4, 5, 5, 7, 9], [1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0], 0)",
+          "output": "[-1.5, -0.5, -0.5, -0.5, 0.0, 0.0, 1.0, 2.0]",
+          "explanation": null
+        },
+        {
+          "input": "paper_line([1, 2, 3], [2, 1, -1], [0, 10, 0.5], 0.1)",
+          "output": "≈ [-2.2841609629, 10.0, -0.6420804814]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "One line of code per symbol, in this order: mu, var, root, y.|||Mỗi ký hiệu một dòng mã, theo thứ tự này: mu, var, root, y.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def paper_line(x, gamma, beta, eps):\n    from math import sqrt\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def paper_line(x, gamma, beta, eps):\n    from math import sqrt\n    n = len(x)\n    mu = sum(x) / n\n    var = sum((v - mu) ** 2 for v in x) / n\n    root = sqrt(var + eps)\n    return [g * (v - mu) / root + b for v, g, b in zip(x, gamma, beta)]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>You have just written layer normalisation without anybody explaining it to you. This is how to read a formula: name every symbol, test it with a list of two numbers, and only then write the general version.</p>\n<p>Where this lives in a real model: this is <code>nn.LayerNorm</code>. It stands in front of or behind every attention block and keeps the numbers from drifting apart. Many newer models use a shorter version without μ and β, called RMSNorm.</p>",
+      "solutionExplanationHtmlVi": "<p>Bạn vừa viết layer normalization mà chẳng cần ai giảng. Đọc công thức là như vậy: gọi tên từng ký hiệu, thử với danh sách hai số, rồi mới viết bản tổng quát.</p>\n<p>Trong một mô hình thật: đây là <code>nn.LayerNorm</code>. Nó đứng trước hoặc sau mỗi khối attention và giữ cho các con số khỏi trôi dạt. Nhiều mô hình mới dùng bản ngắn hơn, bỏ μ và β, gọi là RMSNorm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "paper_line([1, 3], [1, 1], [0, 0], 0) · One line of code per symbol, in this order: mu, var, root, y.",
+              "vi": "paper_line([1, 3], [1, 1], [0, 0], 0) · Mỗi ký hiệu một dòng mã, theo thứ tự này: mu, var, root, y."
+            },
+            "goi": "paper_line([1, 3], [1, 1], [0, 0], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "[-1.0, 1.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "paper_line([2, 4, 4, 4, 5, 5, 7, 9], [1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0], 0) · One line of code per symbol, in this order: mu, var, root, y.",
+              "vi": "paper_line([2, 4, 4, 4, 5, 5, 7, 9], [1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0], 0) · Mỗi ký hiệu một dòng mã, theo thứ tự này: mu, var, root, y."
+            },
+            "goi": "paper_line([2, 4, 4, 4, 5, 5, 7, 9], [1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "[-1.5, -0.5, -0.5, -0.5, 0.0, 0.0, 1.0, 2.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "paper_line([1, 2, 3], [2, 1, -1], [0, 10, 0.5], 0.1) · Every position has its own stretch and its own shift.",
+              "vi": "paper_line([1, 2, 3], [2, 1, -1], [0, 10, 0.5], 0.1) · Mỗi vị trí có mức kéo giãn và mức dịch riêng."
+            },
+            "goi": "paper_line([1, 2, 3], [2, 1, -1], [0, 10, 0.5], 0.1)",
+            "saiSo": 1e-8,
+            "mongDoi": "[-2.284160962880643, 10.0, -0.6420804814403216]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "paper_line([5, 5], [3, 3], [1, 2], 0.01) · All values are equal, so only the shift remains. ε saves us from 0 / 0.",
+              "vi": "paper_line([5, 5], [3, 3], [1, 2], 0.01) · Mọi giá trị bằng nhau nên chỉ còn mức dịch. ε cứu ta khỏi 0 / 0."
+            },
+            "goi": "paper_line([5, 5], [3, 3], [1, 2], 0.01)",
+            "saiSo": 1e-8,
+            "mongDoi": "[1.0, 2.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "paper_line([10, 20, 30], [1, 1, 1], [0, 0, 0], 0.00001) · One line of code per symbol, in this order: mu, var, root, y.",
+              "vi": "paper_line([10, 20, 30], [1, 1, 1], [0, 0, 0], 0.00001) · Mỗi ký hiệu một dòng mã, theo thứ tự này: mu, var, root, y."
+            },
+            "goi": "paper_line([10, 20, 30], [1, 1, 1], [0, 0, 0], 0.00001)",
+            "saiSo": 1e-8,
+            "mongDoi": "[-1.224744779535734, 0.0, 1.224744779535734]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Divide the squares by n.|||Bạn chia tổng bình phương cho n."
+        },
+        {
+          "loi": "ε stands inside the root.|||ε nằm bên trong căn."
+        },
+        {
+          "loi": "First stretch, then shift. The shift is not stretched.|||Kéo giãn trước rồi mới dịch. Mức dịch không bị kéo giãn."
+        },
+        {
+          "loi": "The spread is the root of σ².|||Độ trải là căn của σ²."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-11-3-ung-dung-du-lieu",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-11-3-ung-dung-du-lieu"
+  },
+  "exercises": [
+    {
+      "title": "One small channel",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A language game shows completed lessons by channel. The All view must count each learner once, using their assigned channel.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>sum(users)</code>, <code>sum(done)/sum(users)</code>, <code>done[0]/users[0]</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trò chơi học tiếng hiện số người hoàn thành bài theo kênh. Mục All phải đếm mỗi người một lần theo kênh được gán.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>sum(users)</code>, <code>sum(done)/sum(users)</code>, <code>done[0]/users[0]</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Use the count for the selected channel.|||Bạn dùng số người của đúng kênh được chọn.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "done = [1, 3]\nusers = [2, 18]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "done = [1, 3]\nusers = [2, 18]\n\ndef predict():\n    return (20, 0.2, 0.5)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The small channel shows half completing but the overall rate is 20%. The trainer can check that All restores 20 learners. One extra completion would move the small channel much more.</p>",
+      "solutionExplanationHtmlVi": "<p>Kênh nhỏ có tỷ lệ hoàn thành 50 % nhưng tỷ lệ chung chỉ 20 % nên người hướng dẫn có thể kiểm mục All đã trả lại đủ 20 người. Chỉ thêm một lượt hoàn thành cũng khiến tỷ lệ kênh nhỏ đổi mạnh hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · sum(users) · Use the count for the selected channel.",
+              "vi": "predict()[0] · sum(users) · Bạn dùng số người của đúng kênh được chọn."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "20"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sum(done)/sum(users) · Use the count for the selected channel.",
+              "vi": "predict()[1] · sum(done)/sum(users) · Bạn dùng số người của đúng kênh được chọn."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · done[0]/users[0] · Use the count for the selected channel.",
+              "vi": "predict()[2] · done[0]/users[0] · Bạn dùng số người của đúng kênh được chọn."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Use the count for the selected channel.",
+              "vi": "predict() · Bạn dùng số người của đúng kênh được chọn."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(20, 0.2, 0.5)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "All includes both channels.|||Mục All gồm cả hai kênh."
+        },
+        {
+          "loi": "The first channel has its own denominator.|||Kênh đầu có mẫu số riêng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A filtered export",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A ceramics studio lets staff switch between workshops. The downloaded summary must carry the selection and snapshot so a colleague can read it later.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>export(rows, choice, snapshot)</code> in <code>main.py</code>. Rows lists (class string, completion flag 0 or 1), one per student. Choice is a class or \"All\" for every class. Return (snapshot string, choice string, completed count, selected count, completion fraction as float or None if no matches). Empty rows give zero counts.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import export; print(export([(\"a\", 1), (\"b\", 0), (\"a\", 0)], \"a\", \"v1\"))\"</code>. Expect <code>('v1', 'a', 1, 2, 0.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng gốm cho nhân viên chuyển qua lại giữa các lớp. Bản tải về cần ghi lựa chọn và mã bản chụp để đồng nghiệp đọc lại sau này.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>export(rows, choice, snapshot)</code> trong <code>main.py</code>. <code>rows</code> gồm cặp (tên lớp dạng chuỗi, cờ hoàn thành 0 hoặc 1), mỗi học viên một dòng. <code>choice</code> là tên lớp hoặc \"All\" để lấy mọi lớp. Trả tuple gồm chuỗi <code>snapshot</code>, chuỗi <code>choice</code>, số hoàn thành, tổng số được chọn và tỷ lệ hoàn thành kiểu float từ 0 đến 1 hoặc None nếu thiếu người khớp. Rỗng cho hai số đếm bằng 0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import export; print(export([(\"a\", 1), (\"b\", 0), (\"a\", 0)], \"a\", \"v1\"))\"</code>. Kết quả cần thấy là <code>('v1', 'a', 1, 2, 0.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "export([(\"a\", 1), (\"b\", 0), (\"a\", 0)], \"a\", \"v1\")",
+          "output": "('v1', 'a', 1, 2, 0.5)"
+        },
+        {
+          "input": "export([(\"a\", 1), (\"b\", 0)], \"All\", \"v2\")",
+          "output": "('v2', 'All', 1, 2, 0.5)"
+        },
+        {
+          "input": "export([], \"b\", \"v3\")",
+          "output": "('v3', 'b', 0, 0, None)"
+        }
+      ],
+      "hintsJson": [
+        "Count the students left after applying the choice.|||Bạn đếm số học viên còn lại sau khi lọc.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def export(rows, choice, snapshot):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def export(rows, choice, snapshot):\n    flags = [f for name, f in rows if choice == \"All\" or name == choice]\n    n = len(flags)\n    return snapshot, choice, sum(flags), n, sum(flags)/n if n else None\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One of two students finished class a. The teacher can use the export to follow up with that class. The snapshot tells her which list to open.</p>",
+      "solutionExplanationHtmlVi": "<p>Lớp a có 1 trong 2 học viên hoàn thành nên giáo viên có thể dùng bản xuất để theo dõi lớp này. Mã bản chụp chỉ cho chị biết cần mở danh sách nào.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "export([(\"a\", 1), (\"b\", 0), (\"a\", 0)], \"a\", \"v1\") · Count the students left after applying the choice.",
+              "vi": "export([(\"a\", 1), (\"b\", 0), (\"a\", 0)], \"a\", \"v1\") · Bạn đếm số học viên còn lại sau khi lọc."
+            },
+            "goi": "export([(\"a\", 1), (\"b\", 0), (\"a\", 0)], \"a\", \"v1\")",
+            "saiSo": 1e-8,
+            "mongDoi": "('v1', 'a', 1, 2, 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "export([(\"a\", 1), (\"b\", 0)], \"All\", \"v2\") · Count the students left after applying the choice.",
+              "vi": "export([(\"a\", 1), (\"b\", 0)], \"All\", \"v2\") · Bạn đếm số học viên còn lại sau khi lọc."
+            },
+            "goi": "export([(\"a\", 1), (\"b\", 0)], \"All\", \"v2\")",
+            "saiSo": 1e-8,
+            "mongDoi": "('v2', 'All', 1, 2, 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "export([], \"b\", \"v3\") · Count the students left after applying the choice.",
+              "vi": "export([], \"b\", \"v3\") · Bạn đếm số học viên còn lại sau khi lọc."
+            },
+            "goi": "export([], \"b\", \"v3\")",
+            "saiSo": 1e-8,
+            "mongDoi": "('v3', 'b', 0, 0, None)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The denominator follows the filter.|||Mẫu số phải theo bộ lọc."
+        },
+        {
+          "loi": "All needs every class.|||Mục All cần lấy mọi lớp."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A shared cache",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A rehearsal studio displays private practice totals. A new file can have the same name, and the next visitor may be a different musician.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>hits(requests)</code> in <code>main.py</code>. Requests lists triples (user ID, file name, content ID), all nonempty strings. Each request needs a calculation unless the same user and content ID have appeared together earlier. Return a list of bools in order, True for a cache hit. Empty gives [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import hits; print(hits([(\"a\",\"x\",\"1\"), (\"b\",\"x\",\"1\"), (\"a\",\"x\",\"2\"), (\"a\",\"y\",\"1\")]))\"</code>. Expect <code>[False, False, False, True]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phòng tập nhạc hiện tổng thời gian tập riêng. Tệp mới có thể trùng tên, còn người mở trang tiếp theo có thể là nhạc công khác.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>hits(requests)</code> trong <code>main.py</code>. <code>requests</code> gồm bộ ba chuỗi không rỗng (mã người dùng, tên tệp, mã nội dung). Chỉ dùng lại kết quả nếu cùng người và cùng mã nội dung đã xuất hiện trong một lượt trước. Trả danh sách bool theo thứ tự, True khi dùng lại. Rỗng cho [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import hits; print(hits([(\"a\",\"x\",\"1\"), (\"b\",\"x\",\"1\"), (\"a\",\"x\",\"2\"), (\"a\",\"y\",\"1\")]))\"</code>. Kết quả cần thấy là <code>[False, False, False, True]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "hits([(\"a\",\"x\",\"1\"), (\"b\",\"x\",\"1\"), (\"a\",\"x\",\"2\"), (\"a\",\"y\",\"1\")])",
+          "output": "[False, False, False, True]"
+        },
+        {
+          "input": "hits([(\"u\",\"f\",\"a\"), (\"u\",\"f\",\"a\")])",
+          "output": "[False, True]"
+        },
+        {
+          "input": "hits([])",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Track the owner and the data version separately.|||Bạn theo dõi riêng chủ dữ liệu và phiên bản nội dung.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def hits(requests):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def hits(requests):\n    seen = set()\n    out = []\n    for user, name, content in requests:\n        key = (user, content)\n        out.append(key in seen)\n        seen.add(key)\n    return out\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Only the last request in the first sequence can reuse a result. The studio can avoid showing another musician’s total. A new version requires a fresh calculation.</p>",
+      "solutionExplanationHtmlVi": "<p>Trong chuỗi đầu chỉ lượt cuối được dùng lại kết quả. Phòng tập có thể tránh hiện nhầm số của nhạc công khác và tính lại khi nội dung thay đổi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "hits([(\"a\",\"x\",\"1\"), (\"b\",\"x\",\"1\"), (\"a\",\"x\",\"2\"), (\"a\",\"y\",\"1\")]) · Track the owner and the data version separately.",
+              "vi": "hits([(\"a\",\"x\",\"1\"), (\"b\",\"x\",\"1\"), (\"a\",\"x\",\"2\"), (\"a\",\"y\",\"1\")]) · Bạn theo dõi riêng chủ dữ liệu và phiên bản nội dung."
+            },
+            "goi": "hits([(\"a\",\"x\",\"1\"), (\"b\",\"x\",\"1\"), (\"a\",\"x\",\"2\"), (\"a\",\"y\",\"1\")])",
+            "saiSo": 1e-8,
+            "mongDoi": "[False, False, False, True]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "hits([(\"u\",\"f\",\"a\"), (\"u\",\"f\",\"a\")]) · Track the owner and the data version separately.",
+              "vi": "hits([(\"u\",\"f\",\"a\"), (\"u\",\"f\",\"a\")]) · Bạn theo dõi riêng chủ dữ liệu và phiên bản nội dung."
+            },
+            "goi": "hits([(\"u\",\"f\",\"a\"), (\"u\",\"f\",\"a\")])",
+            "saiSo": 1e-8,
+            "mongDoi": "[False, True]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "hits([]) · Track the owner and the data version separately.",
+              "vi": "hits([]) · Bạn theo dõi riêng chủ dữ liệu và phiên bản nội dung."
+            },
+            "goi": "hits([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "File names may stay the same.|||Tên tệp có thể giữ nguyên."
+        },
+        {
+          "loi": "Private results need user scope.|||Kết quả riêng cần tách theo người dùng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

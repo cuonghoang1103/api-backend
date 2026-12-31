@@ -1,0 +1,332 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-10-2-tu-tuong-quan",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-10-2-tu-tuong-quan"
+  },
+  "exercises": [
+    {
+      "title": "A repeating hum",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A pump alternates between two speeds. For this ACF, divide the sum of paired deviations at lag k by the sum of all squared deviations from the full mean. For lag 2 the partial autocorrelation (PACF) removes lag 1 using (ACF(2) − ACF(1)²)/(1 − ACF(1)²).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>acf(0)</code>, <code>acf(1)</code>, <code>(acf(2)-acf(1)**2)/(1-acf(1)**2)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy bơm chạy luân phiên ở hai tốc độ. Để tính ACF ở độ trễ k, bạn cộng tích các độ lệch từng cặp rồi chia cho tổng bình phương mọi độ lệch so với trung bình cả dãy. Ở độ trễ 2, tự tương quan riêng phần PACF loại ảnh hưởng của độ trễ 1 theo công thức (ACF(2) − ACF(1)²)/(1 − ACF(1)²).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>acf(0)</code>, <code>acf(1)</code>, <code>(acf(2)-acf(1)**2)/(1-acf(1)**2)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Count the overlapping pairs and check the sign of each product.|||Bạn đếm số cặp trùng rồi xét dấu từng tích.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "rpm = [80, 120, 80, 120]\nd = [x-100 for x in rpm]\ndef acf(k):\n    return sum(a*b for a,b in zip(d,d[k:])) / sum(a*a for a in d)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "rpm = [80, 120, 80, 120]\nd = [x-100 for x in rpm]\ndef acf(k):\n    return sum(a*b for a,b in zip(d,d[k:])) / sum(a*a for a in d)\n\ndef predict():\n    return (1.0, -0.75, -0.14285714285714285)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The raw lag-two ACF is 0.5, but the partial value is about −0.14. The mechanic can check the controller schedule first. Four readings give little evidence about a longer cycle.</p>",
+      "solutionExplanationHtmlVi": "<p>ACF ở độ trễ 2 là 0,5 nhưng PACF chỉ khoảng −0,14. Thợ máy có thể kiểm lịch bộ điều khiển trước khi dùng thêm độ trễ 2 để dự báo. Với 4 số đo, anh còn ít căn cứ để nhận ra chu kỳ dài hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · acf(0) · Count the overlapping pairs and check the sign of each product.",
+              "vi": "predict()[0] · acf(0) · Bạn đếm số cặp trùng rồi xét dấu từng tích."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · acf(1) · Count the overlapping pairs and check the sign of each product.",
+              "vi": "predict()[1] · acf(1) · Bạn đếm số cặp trùng rồi xét dấu từng tích."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "-0.75"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · (acf(2)-acf(1)**2)/(1-acf(1)**2) · Count the overlapping pairs and check the sign of each product.",
+              "vi": "predict()[2] · (acf(2)-acf(1)**2)/(1-acf(1)**2) · Bạn đếm số cặp trùng rồi xét dấu từng tích."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "-0.14285714285714285"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Count the overlapping pairs and check the sign of each product.",
+              "vi": "predict() · Bạn đếm số cặp trùng rồi xét dấu từng tích."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, -0.75, -0.14285714285714285)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A shorter overlap keeps the full denominator.|||Phần trùng ngắn hơn vẫn dùng mẫu số toàn dãy."
+        },
+        {
+          "loi": "The raw lag-two correlation still includes lag one.|||Tương quan thô ở độ trễ 2 còn chứa ảnh hưởng của độ trễ 1."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The old timetable",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A cable car adds seats every season. An analyst checks whether subtracting the same slot last season removes the rise in the typical count.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>check(counts, period, p)</code> in <code>main.py</code>. Counts is a list of daily integers, period a positive number of days. Return (seasonal differences in order, reject unit root) where the second item is a bool. The supplied ADF p-value tests the unit root null on the differences at level 0.05. Reject for p below 0.05. For fewer than two differences return None as the second item and still return all available differences.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import check; print(check([5, 9, 7, 11, 9], 2, 0.01))\"</code>. Expect <code>([2, 2, 2], True)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tuyến cáp treo thêm ghế mỗi mùa. Bạn phân tích thử trừ số khách cùng khung giờ mùa trước để xem mức tăng điển hình còn lại bao nhiêu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>check(counts, period, p)</code> trong <code>main.py</code>. <code>counts</code> là danh sách số khách nguyên theo ngày, <code>period</code> là số ngày nguyên dương. Trả tuple gồm danh sách hiệu số khách hôm nay trừ số cách <code>period</code> ngày theo thứ tự và cờ bool bác bỏ giả thuyết gốc có nghiệm đơn vị. Giá trị <code>p</code> của ADF trên dãy hiệu cho phép bác bỏ nếu p &lt; 0,05. Nếu có dưới 2 hiệu, kể cả khi rỗng, vẫn trả danh sách hiệu nhưng thay cờ bằng None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import check; print(check([5, 9, 7, 11, 9], 2, 0.01))\"</code>. Kết quả cần thấy là <code>([2, 2, 2], True)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "check([5, 9, 7, 11, 9], 2, 0.01)",
+          "output": "([2, 2, 2], True)"
+        },
+        {
+          "input": "check([8, 1, 2, 6], 1, 0.3)",
+          "output": "([-7, 1, 4], False)"
+        },
+        {
+          "input": "check([2, 9, 3], 2, None)",
+          "output": "([1], None)"
+        }
+      ],
+      "hintsJson": [
+        "Pair entries one full cycle apart and read the test decision separately.|||Bạn ghép số cách nhau một chu kỳ rồi xét riêng quyết định kiểm định.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def check(counts, period, p):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def check(counts, period, p):\n    diff = [counts[i] - counts[i-period] for i in range(period, len(counts))]\n    return diff, p < 0.05 if len(diff) >= 2 else None\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first series gains 2 riders per cycle. The planner can use that rise to review capacity. A small p-value alone cannot establish stable variance or a stable mean.</p>",
+      "solutionExplanationHtmlVi": "<p>Dãy đầu tăng 2 khách mỗi chu kỳ nên người xếp lịch có thể xem lại sức chứa. Chỉ riêng p nhỏ chưa đủ để khẳng định trung bình và phương sai ổn định.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "check([5, 9, 7, 11, 9], 2, 0.01) · Pair entries one full cycle apart and read the test decision separately.",
+              "vi": "check([5, 9, 7, 11, 9], 2, 0.01) · Bạn ghép số cách nhau một chu kỳ rồi xét riêng quyết định kiểm định."
+            },
+            "goi": "check([5, 9, 7, 11, 9], 2, 0.01)",
+            "saiSo": 1e-8,
+            "mongDoi": "([2, 2, 2], True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "check([8, 1, 2, 6], 1, 0.3) · Pair entries one full cycle apart and read the test decision separately.",
+              "vi": "check([8, 1, 2, 6], 1, 0.3) · Bạn ghép số cách nhau một chu kỳ rồi xét riêng quyết định kiểm định."
+            },
+            "goi": "check([8, 1, 2, 6], 1, 0.3)",
+            "saiSo": 1e-8,
+            "mongDoi": "([-7, 1, 4], False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "check([2, 9, 3], 2, None) · Pair entries one full cycle apart and read the test decision separately.",
+              "vi": "check([2, 9, 3], 2, None) · Bạn ghép số cách nhau một chu kỳ rồi xét riêng quyết định kiểm định."
+            },
+            "goi": "check([2, 9, 3], 2, None)",
+            "saiSo": 1e-8,
+            "mongDoi": "([1], None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "check([], 7, None) · Pair entries one full cycle apart and read the test decision separately.",
+              "vi": "check([], 7, None) · Bạn ghép số cách nhau một chu kỳ rồi xét riêng quyết định kiểm định."
+            },
+            "goi": "check([], 7, None)",
+            "saiSo": 1e-8,
+            "mongDoi": "([], None)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adjacent differences may retain the cycle.|||Hiệu liền ngày có thể giữ lại nhịp mùa vụ."
+        },
+        {
+          "loi": "A large p-value gives weak evidence against the null.|||Giá trị p lớn cho ít bằng chứng chống giả thuyết gốc."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A delayed count",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>An orchard forecasts tomorrow’s harvest at the end of today. An intern shuffled the rows and used weights that the scale operator only confirmed later.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>split(kg, lag, delay, cut)</code> in <code>main.py</code>. Kg lists daily integer weights from day 0. A weight for day i arrives at the end of day i+delay, with delay a nonnegative integer. For every target day t from 1 onward, form (t, weight at t−lag, weight at t). Lag is positive. Skip rows if the lag falls before day 0 or is unavailable by the end of t−1. Return two lists in a tuple, training targets before cut and test targets from cut onward, in order. Empty input gives ([], []).</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import split; print(split([4, 8, 1, 6, 9], 2, 1, 3))\"</code>. Expect <code>([(2, 4, 1)], [(3, 8, 6), (4, 1, 9)])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Vườn cây dự báo sản lượng ngày mai vào cuối ngày hôm nay. Bạn thực tập đã xáo dòng rồi dùng số cân mà nhân viên chỉ xác nhận sau đó.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>split(kg, lag, delay, cut)</code> trong <code>main.py</code>. <code>kg</code> ghi khối lượng nguyên theo ngày từ ngày 0. Số cân ngày i đến cuối ngày i + <code>delay</code>, với <code>delay</code> nguyên không âm. Với mỗi ngày đích t từ 1, lập bộ (t, kg ngày t − <code>lag</code>, kg ngày t), trong đó <code>lag</code> nguyên dương. Bỏ dòng nếu mốc trễ trước ngày 0 hoặc chưa có số cân vào cuối ngày t − 1. Trả tuple hai danh sách theo thứ tự ngày, tập học có đích trước <code>cut</code> và tập kiểm từ <code>cut</code> trở đi. Rỗng cho ([], []).</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import split; print(split([4, 8, 1, 6, 9], 2, 1, 3))\"</code>. Kết quả cần thấy là <code>([(2, 4, 1)], [(3, 8, 6), (4, 1, 9)])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "split([4, 8, 1, 6, 9], 2, 1, 3)",
+          "output": "([(2, 4, 1)], [(3, 8, 6), (4, 1, 9)])"
+        },
+        {
+          "input": "split([4, 5, 8], 1, 1, 2)",
+          "output": "([], [])"
+        },
+        {
+          "input": "split([], 1, 0, 1)",
+          "output": "([], [])"
+        }
+      ],
+      "hintsJson": [
+        "Check the arrival day against the forecast day before assigning the target.|||Bạn so ngày nhận số cân với ngày dự báo trước khi chia theo ngày đích.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def split(kg, lag, delay, cut):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def split(kg, lag, delay, cut):\n    train, test = [], []\n    for t in range(lag, len(kg)):\n        if t - lag + delay <= t - 1:\n            group = train if t < cut else test\n            group.append((t, kg[t-lag], kg[t]))\n    return train, test\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first test target is day 3, using day 1. The grower can reproduce that forecast at the end of day 2. With a one-day delay, yesterday’s weight for tomorrow is too recent.</p>",
+      "solutionExplanationHtmlVi": "<p>Đích kiểm đầu tiên là ngày 3, dùng số cân ngày 1 nên chủ vườn có thể dựng lại dự báo vào cuối ngày 2. Khi số cân đến trễ 1 ngày, chị chưa thể dùng số hôm nay để đoán ngày mai.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "split([4, 8, 1, 6, 9], 2, 1, 3) · Check the arrival day against the forecast day before assigning the target.",
+              "vi": "split([4, 8, 1, 6, 9], 2, 1, 3) · Bạn so ngày nhận số cân với ngày dự báo trước khi chia theo ngày đích."
+            },
+            "goi": "split([4, 8, 1, 6, 9], 2, 1, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "([(2, 4, 1)], [(3, 8, 6), (4, 1, 9)])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "split([4, 5, 8], 1, 1, 2) · Check the arrival day against the forecast day before assigning the target.",
+              "vi": "split([4, 5, 8], 1, 1, 2) · Bạn so ngày nhận số cân với ngày dự báo trước khi chia theo ngày đích."
+            },
+            "goi": "split([4, 5, 8], 1, 1, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "([], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "split([], 1, 0, 1) · Check the arrival day against the forecast day before assigning the target.",
+              "vi": "split([], 1, 0, 1) · Bạn so ngày nhận số cân với ngày dự báo trước khi chia theo ngày đích."
+            },
+            "goi": "split([], 1, 0, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([], [])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Availability is checked at issue time.|||Cần kiểm lúc phát hành dự báo."
+        },
+        {
+          "loi": "Alternating dates mixes future targets into training.|||Chia xen kẽ đưa ngày sau vào tập học."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

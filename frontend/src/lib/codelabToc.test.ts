@@ -45,6 +45,9 @@ describe('soChuongCuaModule', () => {
       mod(9, 'stats-ds-7-1-tu-duy-bayes', '7.1 Bayesian thinking'),
       mod(10, 'stats-ds-8-1-vi-sao-ab', '8.1 A/B testing and online experiments'),
       mod(11, 'stats-ds-9-1-neu-da-hoc-tuong-quan', '9.1 Potential outcomes'),
+      mod(12, 'stats-ds-10-1-thanh-phan', '10.1 Components of a time series'),
+      mod(13, 'stats-ds-11-1-ke-chuyen', '11.1 Data storytelling'),
+      mod(14, 'stats-ds-12-1-cau-hoi-thong-ke', '12.1 Statistics interview questions'),
     ]);
     assert.equal(soChuongTuSlug('stats-ds-4-0-slides'), 4);
     assert.equal(duongBaiHoc(track, 'stats-ds-0-8-bat-dau-tai-day'),
@@ -58,6 +61,9 @@ describe('soChuongCuaModule', () => {
       'Chương 7 — Thống kê Bayes',
       'Chương 8 — A/B test và thí nghiệm trực tuyến',
       'Chương 9 — Suy luận nhân quả từ dữ liệu quan sát',
+      'Chương 10 — Chuỗi thời gian và dự báo',
+      'Chương 11 — Truyền đạt bằng dữ liệu',
+      'Chương 12 — Nghề nghiệp, phỏng vấn và chứng chỉ',
     ]);
     datNgonDich('en');
     try {
@@ -66,6 +72,9 @@ describe('soChuongCuaModule', () => {
       assert.equal(tenChuong(track, 6), 'Chapter 6 — Regression for explanation');
       assert.equal(tenChuong(track, 7), 'Chapter 7 — Bayesian statistics');
       assert.equal(tenChuong(track, 9), 'Chapter 9 — Causal inference from observational data');
+      assert.equal(tenChuong(track, 10), 'Chapter 10 — Time series and forecasting');
+      assert.equal(tenChuong(track, 11), 'Chapter 11 — Communicating with data');
+      assert.equal(tenChuong(track, 12), 'Chapter 12 — Careers, interviews and certificates');
       assert.equal(tenChuong(track, 8), 'Chapter 8 — A/B testing and online experiments');
     } finally {
       datNgonDich('vi');

@@ -7,7 +7,7 @@
   "docsUrl": "https://docs.python.org/3/library/statistics.html",
   "status": "PUBLISHED",
   "level": "BEGINNER",
-  "description": "Luyện Mục 0 và Chương 1 đến 9 của khoá Thống kê và Khoa học dữ liệu. Bạn đọc số, viết hàm Python, kiểm tra báo cáo và thử lại trên máy mình. Mỗi chương kết thúc bằng một bài tổng hợp.",
+  "description": "Luyện Mục 0 và Chương 1 đến 12 của khoá Thống kê và Khoa học dữ liệu. Bạn đọc số, viết hàm Python, kiểm tra báo cáo và thử lại trên máy mình. Mỗi chương kết thúc bằng một bài tổng hợp.",
   "modules": [
     {
       "slug": "stats-ds-0-8-bat-dau-tai-day",
@@ -302,6 +302,78 @@
       "name": "9.5 Doing it in Python with DoWhy, and running refutation tests",
       "level": "INTERMEDIATE",
       "description": "Thử bằng nhãn giả · Điều chỉnh theo khối lượng việc · Thiên lệch bao nhiêu thì đổi kế hoạch? · Thử làn ưu tiên"
+    },
+    {
+      "slug": "stats-ds-10-1-thanh-phan",
+      "name": "10.1 Components of a time series: trend, seasonality, noise; resampling in pandas",
+      "level": "INTERMEDIATE",
+      "description": "Ca trực vắng khách · Đêm ngắn hơn thường lệ · Bảng kê đến muộn"
+    },
+    {
+      "slug": "stats-ds-10-2-tu-tuong-quan",
+      "name": "10.2 Autocorrelation, stationarity and why random splits are wrong for time",
+      "level": "INTERMEDIATE",
+      "description": "Tiếng ù lặp lại · Lịch chạy cũ · Số đếm đến trễ"
+    },
+    {
+      "slug": "stats-ds-10-3-mo-hinh-du-bao",
+      "name": "10.3 Forecasting models: naive baselines, ETS, ARIMA and Prophet",
+      "level": "INTERMEDIATE",
+      "description": "Lễ hội đã có lịch · Chốt lịch hai tuần một lượt · Chỗ dự phòng ngày đông khách"
+    },
+    {
+      "slug": "stats-ds-10-4-danh-gia-bat-thuong",
+      "name": "10.4 Evaluating forecasts with backtesting, and anomaly detection on time series",
+      "level": "INTERMEDIATE",
+      "description": "Quầy nghỉ bán · Diễn tập theo cửa sổ trượt · Ngưỡng cảnh báo thay đổi · Chuyến giao cuối kỳ"
+    },
+    {
+      "slug": "stats-ds-11-1-ke-chuyen",
+      "name": "11.1 Data storytelling: from analysis to a decision",
+      "level": "INTERMEDIATE",
+      "description": "Con số trên tiêu đề · Câu đề xuất đầu báo cáo · Cột bị kéo dài"
+    },
+    {
+      "slug": "stats-ds-11-2-bao-cao-tai-lap",
+      "name": "11.2 Reproducible reports with Quarto and notebooks that rerun cleanly",
+      "level": "INTERMEDIATE",
+      "description": "Bộ nhớ của sổ tay · Từ phiếu gốc đến bản in · Hai tệp trùng tên"
+    },
+    {
+      "slug": "stats-ds-11-3-ung-dung-du-lieu",
+      "name": "11.3 Small data apps with Streamlit for stakeholders",
+      "level": "INTERMEDIATE",
+      "description": "Kênh ít người dùng · Bản xuất sau khi lọc · Bộ nhớ đệm dùng chung"
+    },
+    {
+      "slug": "stats-ds-11-4-dao-duc",
+      "name": "11.4 Ethics, privacy and honest reporting",
+      "level": "INTERMEDIATE",
+      "description": "Tổ hợp hiếm · Quy tắc khi thiếu giờ · Ô bị che · Duyệt bản công bố"
+    },
+    {
+      "slug": "stats-ds-12-1-cau-hoi-thong-ke",
+      "name": "12.1 Statistics interview questions and how to answer them",
+      "level": "INTERMEDIATE",
+      "description": "Mức thay đổi nhỏ hơn · Hai phía của phép kiểm · Thứ hạng khi gộp"
+    },
+    {
+      "slug": "stats-ds-12-2-product-case",
+      "name": "12.2 Product sense and analytics case interviews",
+      "level": "INTERMEDIATE",
+      "description": "Giảm 10 % · Dịch chuyển nguồn khách · Trước khi gửi lời nhắc"
+    },
+    {
+      "slug": "stats-ds-12-3-sql-take-home",
+      "name": "12.3 SQL rounds and take-home assignments",
+      "level": "INTERMEDIATE",
+      "description": "Cửa sổ trên nhật ký · Quay lại đúng ngày thứ 7 · Phễu qua nhiều lần thử"
+    },
+    {
+      "slug": "stats-ds-12-4-chung-chi",
+      "name": "12.4 Real certificates worth knowing, and a portfolio that beats them",
+      "level": "INTERMEDIATE",
+      "description": "Bằng chứng cho vị trí ứng tuyển · Một nhận định trong README · Chạy lại dự án trong hồ sơ · Mục nào được công khai?"
     }
   ]
 }

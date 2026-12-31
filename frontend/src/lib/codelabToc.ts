@@ -65,6 +65,9 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 7() { return dich('Thống kê Bayes', 'Bayesian statistics'); },
     get 8() { return dich('A/B test và thí nghiệm trực tuyến', 'A/B testing and online experiments'); },
     get 9() { return dich('Suy luận nhân quả từ dữ liệu quan sát', 'Causal inference from observational data'); },
+    get 10() { return dich('Chuỗi thời gian và dự báo', 'Time series and forecasting'); },
+    get 11() { return dich('Truyền đạt bằng dữ liệu', 'Communicating with data'); },
+    get 12() { return dich('Nghề nghiệp, phỏng vấn và chứng chỉ', 'Careers, interviews and certificates'); },
   },
   'fastapi-practice': {
     get 0() { return dich('Vì sao FastAPI', 'Why FastAPI'); },

@@ -16,9 +16,9 @@ const track = {
   groupSlug: 'cuongthai', slug: 'statistics-practice', name: 'Thống kê và Khoa học dữ liệu',
   language: 'python', color: '#087E83', docsUrl: 'https://docs.python.org/3/library/statistics.html',
   status: 'PUBLISHED', level: 'BEGINNER',
-  description: 'Luyện Mục 0 và Chương 1 đến 9 của khoá Thống kê và Khoa học dữ liệu. Bạn đọc số, viết hàm Python, kiểm tra báo cáo và thử lại trên máy mình. Mỗi chương kết thúc bằng một bài tổng hợp.',
+  description: 'Luyện Mục 0 và Chương 1 đến 12 của khoá Thống kê và Khoa học dữ liệu. Bạn đọc số, viết hàm Python, kiểm tra báo cáo và thử lại trên máy mình. Mỗi chương kết thúc bằng một bài tổng hợp.',
   modules: mods.map(m => ({
-    slug: m.slug, name: m.ten, level: /^stats-ds-[3-9]-/.test(m.slug) ? 'INTERMEDIATE' : 'BEGINNER',
+    slug: m.slug, name: m.ten, level: /^stats-ds-(?:[3-9]|1[0-2])-/.test(m.slug) ? 'INTERMEDIATE' : 'BEGINNER',
     description: m.de.map(d => d.tieuDe.vi).join(' · '),
   })),
 };

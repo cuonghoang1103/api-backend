@@ -1,0 +1,332 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-10-3-mo-hinh-du-bao",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-10-3-mo-hinh-du-bao"
+  },
+  "exercises": [
+    {
+      "title": "A festival on the calendar",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A tram operator adds a known festival effect to a forecast. The level starts at 40 rides and keeps a quarter of the surprise in the first observation. The next day has a trend gain of 2 and a seasonal drop of 6. A separate ARIMA model predicts the weekly change as half yesterday’s weekly change, then adds it to last week’s count for that day.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>updated</code>, <code>week_ago + 0.5*change</code>, <code>normal + festival</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tuyến xe điện cộng thêm tác động dự kiến của lễ hội vào dự báo. Mức nền ban đầu là 40 lượt, sau lần quan sát đầu thì giữ lại 1/4 phần bất ngờ. Ngày sau có xu hướng tăng 2 lượt và mùa vụ làm giảm 6 lượt. Một mô hình ARIMA riêng dự báo mức thay đổi so với tuần trước bằng 1/2 mức thay đổi cùng kiểu của hôm qua, rồi cộng vào số lượt cùng thứ tuần trước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>updated</code>, <code>week_ago + 0.5*change</code>, <code>normal + festival</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Start with the error against the old level.|||Bạn tính sai số so với mức nền cũ trước.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "level = 40\nactual = 52\nupdated = level + 0.25*(actual-level)\nnormal = updated + 2 - 6\nfestival = 15\nweek_ago = 38\nchange = 6\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "level = 40\nactual = 52\nupdated = level + 0.25*(actual-level)\nnormal = updated + 2 - 6\nfestival = 15\nweek_ago = 38\nchange = 6\n\ndef predict():\n    return (43.0, 41.0, 54.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The usual forecast is 39 rides, while ARIMA adds 3 to 38. The operator can plan for 54 on festival day if the extra 15 is credible. With only one past festival, she should also try a lower estimate.</p>",
+      "solutionExplanationHtmlVi": "<p>Dự báo thường là 39 lượt, còn ARIMA cho 38 + 3 = 41 lượt. Với cách đầu tiên, điều độ viên có thể chuẩn bị cho 54 lượt nếu tin mức tăng 15. Khi chỉ có dữ liệu một kỳ lễ hội, chị nên thử thêm kịch bản thấp hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · updated · Start with the error against the old level.",
+              "vi": "predict()[0] · updated · Bạn tính sai số so với mức nền cũ trước."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "43.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · week_ago + 0.5*change · Start with the error against the old level.",
+              "vi": "predict()[1] · week_ago + 0.5*change · Bạn tính sai số so với mức nền cũ trước."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "41.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · normal + festival · Start with the error against the old level.",
+              "vi": "predict()[2] · normal + festival · Bạn tính sai số so với mức nền cũ trước."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "54.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Start with the error against the old level.",
+              "vi": "predict() · Bạn tính sai số so với mức nền cũ trước."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(43.0, 41.0, 54.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep only a share of the surprise.|||Chỉ giữ một phần chênh lệch bất ngờ."
+        },
+        {
+          "loi": "The calendar adjustment adds to the usual forecast.|||Điều chỉnh theo lịch được cộng vào dự báo thường lệ."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two weeks at once",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A pool orders towels for the next block before any new swimmers arrive. The manager wants two simple benchmarks and a score for a proposed forecast.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>scores(history, actual, candidate, period)</code> in <code>main.py</code>. History and actual are lists of daily towel counts in time order. Candidate has one prediction per actual day. For positive integer period, return three float MAEs in towels for repeating the last count, cycling through the last period counts from oldest to newest, and using candidate. Each MAE is the mean of absolute errors. Return None if history is shorter than period or actual is empty.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import scores; print(scores([1, 8, 2], [9, 2, 6, 1], [8, 4, 8, 2], 2))\"</code>. Expect <code>(3.0, 1.0, 1.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bể bơi đặt khăn cho cả đợt tới trước khi có khách mới. Quản lý muốn so dự báo đề xuất với hai mốc đơn giản.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>scores(history, actual, candidate, period)</code> trong <code>main.py</code>. <code>history</code> và <code>actual</code> ghi số khăn từng ngày theo thứ tự, <code>candidate</code> có một dự báo cho mỗi ngày trong <code>actual</code>. Với chu kỳ <code>period</code> nguyên dương, trả tuple 3 MAE kiểu float tính theo chiếc khăn. Lần lượt dùng số cuối cho mọi ngày, lặp lại <code>period</code> số cuối từ cũ đến mới và dùng <code>candidate</code>. MAE là trung bình các sai số tuyệt đối. Trả None nếu lịch sử ngắn hơn chu kỳ hoặc <code>actual</code> rỗng.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import scores; print(scores([1, 8, 2], [9, 2, 6, 1], [8, 4, 8, 2], 2))\"</code>. Kết quả cần thấy là <code>(3.0, 1.0, 1.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "scores([1, 8, 2], [9, 2, 6, 1], [8, 4, 8, 2], 2)",
+          "output": "(3.0, 1.0, 1.5)"
+        },
+        {
+          "input": "scores([1], [2], [4], 2)",
+          "output": "None"
+        },
+        {
+          "input": "scores([1], [], [], 1)",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Check the first day of the second cycle against the frozen history.|||Bạn so ngày đầu chu kỳ thứ hai với lịch sử đã chốt.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def scores(history, actual, candidate, period):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def scores(history, actual, candidate, period):\n    if len(history) < period or not actual:\n        return None\n    def mae(pred):\n        return sum(abs(y-x) for y,x in zip(actual,pred)) / len(actual)\n    cycle = [history[i % period - period] for i in range(len(actual))]\n    return mae([history[-1]] * len(actual)), mae(cycle), mae(candidate)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The candidate beats the last count but loses to the cycle by half a towel per day. The manager can keep the simpler seasonal rule for this block. A fresh block can test whether that advantage lasts.</p>",
+      "solutionExplanationHtmlVi": "<p>Dự báo đề xuất thắng cách chép số cuối nhưng lệch hơn mốc mùa vụ 0,5 khăn mỗi ngày. Quản lý có thể giữ quy tắc mùa vụ cho đợt này rồi kiểm lại lợi thế ấy ở đợt mới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "scores([1, 8, 2], [9, 2, 6, 1], [8, 4, 8, 2], 2) · Check the first day of the second cycle against the frozen history.",
+              "vi": "scores([1, 8, 2], [9, 2, 6, 1], [8, 4, 8, 2], 2) · Bạn so ngày đầu chu kỳ thứ hai với lịch sử đã chốt."
+            },
+            "goi": "scores([1, 8, 2], [9, 2, 6, 1], [8, 4, 8, 2], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(3.0, 1.0, 1.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "scores([1], [2], [4], 2) · Check the first day of the second cycle against the frozen history.",
+              "vi": "scores([1], [2], [4], 2) · Bạn so ngày đầu chu kỳ thứ hai với lịch sử đã chốt."
+            },
+            "goi": "scores([1], [2], [4], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "scores([1], [], [], 1) · Check the first day of the second cycle against the frozen history.",
+              "vi": "scores([1], [], [], 1) · Bạn so ngày đầu chu kỳ thứ hai với lịch sử đã chốt."
+            },
+            "goi": "scores([1], [], [], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "scores([7], [3], [3], 1) · Check the first day of the second cycle against the frozen history.",
+              "vi": "scores([7], [3], [3], 1) · Bạn so ngày đầu chu kỳ thứ hai với lịch sử đã chốt."
+            },
+            "goi": "scores([7], [3], [3], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(4.0, 4.0, 0.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Later observations were unavailable at issue time.|||Lúc chốt lịch chưa có số thực tế về sau."
+        },
+        {
+          "loi": "The most recent count is the plain baseline.|||Mốc thường dùng số mới nhất."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Room for a busy day",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A climbing hall reviews daily prediction intervals for a model of weekly differences. A coach wants to know when the upper end would exceed the staffed capacity.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>review(rows, capacity)</code> in <code>main.py</code>. Rows are (actual, lower, upper) in visitors with ordered bounds. Return (fraction inside inclusive intervals as float, mean width in visitors as float, list of zero-based days with upper above capacity). Empty gives (None, None, []).</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import review; print(review([(9, 3, 8), (5, 4, 10), (4, 2, 6)], 7))\"</code>. Expect <code>(0.6666666666666666, 5.0, [0, 1])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà tập leo núi xem lại khoảng dự báo từng ngày của mô hình dùng hiệu cách nhau một tuần. Huấn luyện viên muốn biết khi nào cận trên vượt sức chứa theo ca trực.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>review(rows, capacity)</code> trong <code>main.py</code>. <code>rows</code> gồm các bộ (số khách thực, cận dưới, cận trên) với cận đã xếp đúng. Trả tuple gồm tỷ lệ ngày nằm trong khoảng kể cả hai đầu kiểu float từ 0 đến 1, độ rộng trung bình tính theo khách kiểu float và danh sách chỉ số ngày từ 0 có cận trên vượt <code>capacity</code> khách. Rỗng cho (None, None, []).</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import review; print(review([(9, 3, 8), (5, 4, 10), (4, 2, 6)], 7))\"</code>. Kết quả cần thấy là <code>(0.6666666666666666, 5.0, [0, 1])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "review([(9, 3, 8), (5, 4, 10), (4, 2, 6)], 7)",
+          "output": "(0.6666666666666666, 5.0, [0, 1])"
+        },
+        {
+          "input": "review([(7, 7, 8)], 8)",
+          "output": "(1.0, 1.0, [])"
+        },
+        {
+          "input": "review([], 5)",
+          "output": "(None, None, [])"
+        }
+      ],
+      "hintsJson": [
+        "Count coverage separately from days needing a staffing check.|||Bạn đếm riêng số ngày được khoảng bao phủ và ngày cần xem lại ca trực.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def review(rows, capacity):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def review(rows, capacity):\n    if not rows:\n        return None, None, []\n    hits = sum(lo <= y <= hi for y, lo, hi in rows)\n    width = sum(hi - lo for y, lo, hi in rows)\n    risk = [i for i, (_, _, hi) in enumerate(rows) if hi > capacity]\n    return hits / len(rows), width / len(rows), risk\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two of three days were covered. The coach can review staffing on days 0 and 1. Daily coverage does not guarantee coverage for the whole block.</p>",
+      "solutionExplanationHtmlVi": "<p>Khoảng bao phủ 2 trong 3 ngày nên huấn luyện viên có thể xem lại ca trực ngày 0 và 1 theo cận trên. Tỷ lệ bao phủ từng ngày chưa đảm bảo cả đợt đều nằm trong các khoảng đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "review([(9, 3, 8), (5, 4, 10), (4, 2, 6)], 7) · Count coverage separately from days needing a staffing check.",
+              "vi": "review([(9, 3, 8), (5, 4, 10), (4, 2, 6)], 7) · Bạn đếm riêng số ngày được khoảng bao phủ và ngày cần xem lại ca trực."
+            },
+            "goi": "review([(9, 3, 8), (5, 4, 10), (4, 2, 6)], 7)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.6666666666666666, 5.0, [0, 1])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "review([(7, 7, 8)], 8) · Count coverage separately from days needing a staffing check.",
+              "vi": "review([(7, 7, 8)], 8) · Bạn đếm riêng số ngày được khoảng bao phủ và ngày cần xem lại ca trực."
+            },
+            "goi": "review([(7, 7, 8)], 8)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 1.0, [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "review([], 5) · Count coverage separately from days needing a staffing check.",
+              "vi": "review([], 5) · Bạn đếm riêng số ngày được khoảng bao phủ và ngày cần xem lại ca trực."
+            },
+            "goi": "review([], 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(None, None, [])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The lower endpoint counts as covered.|||Cận dưới vẫn thuộc khoảng."
+        },
+        {
+          "loi": "Staffing depends on the upper end.|||Xếp ca cần xét cận trên."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

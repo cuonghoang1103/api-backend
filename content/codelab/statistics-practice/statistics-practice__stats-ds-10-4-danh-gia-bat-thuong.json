@@ -1,0 +1,485 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-10-4-danh-gia-bat-thuong",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-10-4-danh-gia-bat-thuong"
+  },
+  "exercises": [
+    {
+      "title": "A closed counter",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A theatre checks ticket sales. MAE averages absolute errors. WAPE divides their sum by total sales and multiplies by 100. MAPE needs positive sales every day.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>sum(errors)/len(sold)</code>, <code>100*sum(errors)/sum(sold)</code>, <code>all(sold)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Rạp hát kiểm dự báo số vé bán. MAE lấy trung bình sai số tuyệt đối, còn WAPE chia tổng sai số tuyệt đối cho tổng vé bán rồi nhân 100. MAPE cần số vé bán mỗi ngày lớn hơn 0.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>sum(errors)/len(sold)</code>, <code>100*sum(errors)/sum(sold)</code>, <code>all(sold)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Check each denominator.|||Bạn kiểm mẫu số riêng cho từng chỉ số.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "sold = [0, 5, 15]\nplan = [2, 4, 16]\nerrors = [abs(y-x) for x,y in zip(plan, sold)]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "sold = [0, 5, 15]\nplan = [2, 4, 16]\nerrors = [abs(y-x) for x,y in zip(plan, sold)]\n\ndef predict():\n    return (1.3333333333333333, 20.0, False)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The total error is 4 tickets. The manager can report WAPE of 20% across the block. She should leave MAPE out because of the closure.</p>",
+      "solutionExplanationHtmlVi": "<p>Tổng độ lệch là 4 vé nên quản lý có thể báo WAPE 20 % cho cả đợt. Chị cần bỏ MAPE vì có ngày quầy đóng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · sum(errors)/len(sold) · Check each denominator.",
+              "vi": "predict()[0] · sum(errors)/len(sold) · Bạn kiểm mẫu số riêng cho từng chỉ số."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.3333333333333333"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · 100*sum(errors)/sum(sold) · Check each denominator.",
+              "vi": "predict()[1] · 100*sum(errors)/sum(sold) · Bạn kiểm mẫu số riêng cho từng chỉ số."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "20.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · all(sold) · Check each denominator.",
+              "vi": "predict()[2] · all(sold) · Bạn kiểm mẫu số riêng cho từng chỉ số."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check each denominator.",
+              "vi": "predict() · Bạn kiểm mẫu số riêng cho từng chỉ số."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.3333333333333333, 20.0, False)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Signed errors can cancel.|||Sai số có dấu có thể triệt tiêu nhau."
+        },
+        {
+          "loi": "A positive total can hide a zero.|||Tổng dương vẫn có thể chứa ngày bán 0 vé."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A rolling rehearsal",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A dairy replays daily orders. Each evening the planner predicts one day ahead using the mean so far.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>replay(orders, w)</code> in <code>main.py</code>. Orders lists daily bottle counts. For positive integer w, start at index w. Use the mean of the previous w days and separately of all earlier days. Return the two float MAEs in this order, averaging absolute errors in bottles. No targets gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import replay; print(replay([0, 6, 6, 9], 2))\"</code>. Expect <code>(3.0, 4.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trạm sữa diễn lại đơn hàng từng ngày. Mỗi tối người lập kế hoạch lấy trung bình lịch sử để dự báo ngày sau.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>replay(orders, w)</code> trong <code>main.py</code>. <code>orders</code> ghi số chai từng ngày. Với <code>w</code> nguyên dương, bắt đầu chấm ở chỉ số <code>w</code>. Mỗi ngày đích, lấy trung bình <code>w</code> ngày liền trước rồi tính riêng trung bình mọi ngày trước đó. Trả tuple 2 MAE kiểu float tính bằng chai theo thứ tự trên, mỗi MAE là trung bình độ lệch tuyệt đối so với các đích. Trả None nếu thiếu ngày đích, kể cả khi rỗng.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import replay; print(replay([0, 6, 6, 9], 2))\"</code>. Kết quả cần thấy là <code>(3.0, 4.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "replay([0, 6, 6, 9], 2)",
+          "output": "(3.0, 4.0)"
+        },
+        {
+          "input": "replay([2, 4, 1], 1)",
+          "output": "(2.5, 2.0)"
+        },
+        {
+          "input": "replay([1], 1)",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Write down the history before the final target.|||Bạn ghi lại lịch sử ngay trước ngày đích cuối.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def replay(orders, w):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def replay(orders, w):\n    if len(orders) <= w:\n        return None\n    short = full = 0\n    for i in range(w, len(orders)):\n        short += abs(orders[i] - sum(orders[i-w:i])/w)\n        full += abs(orders[i] - sum(orders[:i])/i)\n    n = len(orders) - w\n    return short/n, full/n\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The last forecasts are 6 and 4 bottles. The planner can try the shorter window after its lower MAE here. A separate block should check the choice.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai dự báo cuối là 6 và 4 chai. Người lập kế hoạch có thể thử cửa sổ ngắn hơn vì MAE thấp hơn ở đây rồi kiểm lựa chọn trên đợt riêng trước khi dùng thường xuyên.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "replay([0, 6, 6, 9], 2) · Write down the history before the final target.",
+              "vi": "replay([0, 6, 6, 9], 2) · Bạn ghi lại lịch sử ngay trước ngày đích cuối."
+            },
+            "goi": "replay([0, 6, 6, 9], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(3.0, 4.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "replay([2, 4, 1], 1) · Write down the history before the final target.",
+              "vi": "replay([2, 4, 1], 1) · Bạn ghi lại lịch sử ngay trước ngày đích cuối."
+            },
+            "goi": "replay([2, 4, 1], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.5, 2.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "replay([1], 1) · Write down the history before the final target.",
+              "vi": "replay([1], 1) · Bạn ghi lại lịch sử ngay trước ngày đích cuối."
+            },
+            "goi": "replay([1], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "replay([], 3) · Write down the history before the final target.",
+              "vi": "replay([], 3) · Bạn ghi lại lịch sử ngay trước ngày đích cuối."
+            },
+            "goi": "replay([], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Including the target leaks its value.|||Đưa ngày đích vào cửa sổ làm lộ đáp án."
+        },
+        {
+          "loi": "A growing window keeps the oldest day.|||Cửa sổ mở rộng giữ cả ngày đầu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A moving limit",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A cold store tracks power. A technician suspects the dashboard includes each spike in its own limit.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>alarms(rows, w)</code> in <code>main.py</code>. Rows are daily pairs (actual, forecast) in kW. For positive integer w, alert from index w when the absolute error exceeds twice the mean absolute error of the previous w days. Return a list of (index from 0, signed actual minus forecast in kW) in order. Empty or short input gives [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import alarms; print(alarms([(8, 7), (5, 7), (1, 7), (17, 7)], 2))\"</code>. Expect <code>[(2, -6), (3, 10)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kho lạnh theo dõi công suất. Kỹ thuật viên nghi bảng theo dõi đã đưa chính đỉnh đang xét vào ngưỡng cảnh báo.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>alarms(rows, w)</code> trong <code>main.py</code>. <code>rows</code> gồm cặp (thực tế, dự báo) theo ngày tính bằng kW. Với <code>w</code> nguyên dương, từ chỉ số <code>w</code> báo động khi độ lệch tuyệt đối vượt 2 lần trung bình độ lệch tuyệt đối của <code>w</code> ngày liền trước. Trả danh sách cặp (chỉ số từ 0, thực tế − dự báo có dấu tính bằng kW) theo thứ tự cảnh báo. Rỗng hoặc thiếu ngày thì trả [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import alarms; print(alarms([(8, 7), (5, 7), (1, 7), (17, 7)], 2))\"</code>. Kết quả cần thấy là <code>[(2, -6), (3, 10)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "alarms([(8, 7), (5, 7), (1, 7), (17, 7)], 2)",
+          "output": "[(2, -6), (3, 10)]"
+        },
+        {
+          "input": "alarms([(2, 2), (2, 2), (3, 2)], 2)",
+          "output": "[(2, 1)]"
+        },
+        {
+          "input": "alarms([(5, 4), (6, 4)], 1)",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Compare each gap before updating the window.|||Bạn so độ lệch với các ngày trước rồi mới cập nhật cửa sổ.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def alarms(rows, w):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def alarms(rows, w):\n    errors = [y-x for y,x in rows]\n    out = []\n    for i in range(w, len(errors)):\n        limit = 2 * sum(abs(e) for e in errors[i-w:i]) / w\n        if abs(errors[i]) > limit:\n            out.append((i, errors[i]))\n    return out\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first alert is a drop of 6 kW. The technician can check for a missing reading before assuming a shutdown. The rise needs a look at the load log.</p>",
+      "solutionExplanationHtmlVi": "<p>Cảnh báo đầu là mức giảm 6 kW nên kỹ thuật viên có thể kiểm tra bản ghi thiếu trước khi kết luận máy đã dừng. Với lần tăng sau, anh cần xem riêng nhật ký tải.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "alarms([(8, 7), (5, 7), (1, 7), (17, 7)], 2) · Compare each gap before updating the window.",
+              "vi": "alarms([(8, 7), (5, 7), (1, 7), (17, 7)], 2) · Bạn so độ lệch với các ngày trước rồi mới cập nhật cửa sổ."
+            },
+            "goi": "alarms([(8, 7), (5, 7), (1, 7), (17, 7)], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "[(2, -6), (3, 10)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "alarms([(2, 2), (2, 2), (3, 2)], 2) · Compare each gap before updating the window.",
+              "vi": "alarms([(2, 2), (2, 2), (3, 2)], 2) · Bạn so độ lệch với các ngày trước rồi mới cập nhật cửa sổ."
+            },
+            "goi": "alarms([(2, 2), (2, 2), (3, 2)], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "[(2, 1)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "alarms([(5, 4), (6, 4)], 1) · Compare each gap before updating the window.",
+              "vi": "alarms([(5, 4), (6, 4)], 1) · Bạn so độ lệch với các ngày trước rồi mới cập nhật cửa sổ."
+            },
+            "goi": "alarms([(5, 4), (6, 4)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "alarms([], 1) · Compare each gap before updating the window.",
+              "vi": "alarms([], 1) · Bạn so độ lệch với các ngày trước rồi mới cập nhật cửa sổ."
+            },
+            "goi": "alarms([], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep the spike outside the window.|||Đỉnh đang xét phải nằm ngoài cửa sổ tính ngưỡng."
+        },
+        {
+          "loi": "A sudden drop also needs review.|||Cú giảm mạnh cũng cần kiểm tra."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The last delivery round",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A florist sends a van on a repeating route. Before hiring a vehicle, the owner wants to test two forecasts and find unusual stops. She seals the final round during selection.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>dispatch(counts, p, limit)</code> in <code>main.py</code>. Counts lists nonnegative integer boxes per stop in order, with positive integer p stops per round. Return None unless there are at least four whole rounds and no partial round. From round three through the penultimate, forecast all stops at once by copying the previous round or averaging the two previous rounds by stop. Choose the smaller total absolute error over those rounds, using \"last\" on ties and \"mean\" for the average. Apply the winner to the final round. Return (rule string, final mean absolute error in boxes as float, final WAPE as float or None if total actual is 0, list of positions from 0 within the final round with absolute error above limit boxes). WAPE is 100 times total absolute error divided by total actual.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import dispatch; print(dispatch([2, 8, 6, 4, 4, 6, 10, 5], 2, 3))\"</code>. Expect <code>('mean', 2.5, 33.333333333333336, [0])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm hoa giao hàng theo tuyến lặp lại. Trước khi thuê thêm xe, chủ tiệm muốn so hai dự báo và tìm các điểm dừng bất thường. Chị giữ kín vòng cuối khi chọn quy tắc.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>dispatch(counts, p, limit)</code> trong <code>main.py</code>. <code>counts</code> ghi số thùng nguyên không âm theo điểm dừng, mỗi vòng có <code>p</code> điểm với <code>p</code> nguyên dương. Trả None nếu thiếu 4 vòng đủ hoặc có vòng dở, kể cả khi rỗng. Từ vòng thứ 3 đến áp chót, dự báo cả vòng một lượt bằng cách chép vòng trước hoặc lấy trung bình 2 vòng trước theo từng điểm. Chọn cách có tổng sai số tuyệt đối nhỏ hơn trên các vòng này, dùng chuỗi \"last\" khi chép hoặc hoà và \"mean\" khi chọn trung bình. Áp dụng cách đã chọn cho vòng cuối. Trả tuple gồm tên cách, MAE vòng cuối kiểu float tính bằng thùng, WAPE vòng cuối kiểu float tính theo % hoặc None nếu tổng thực tế bằng 0, và danh sách vị trí từ 0 trong vòng cuối có sai số tuyệt đối vượt <code>limit</code> thùng. MAE là trung bình sai số tuyệt đối, WAPE = 100 · tổng sai số tuyệt đối / tổng thực tế.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import dispatch; print(dispatch([2, 8, 6, 4, 4, 6, 10, 5], 2, 3))\"</code>. Kết quả cần thấy là <code>('mean', 2.5, 33.333333333333336, [0])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "dispatch([2, 8, 6, 4, 4, 6, 10, 5], 2, 3)",
+          "output": "('mean', 2.5, 33.333333333333336, [0])"
+        },
+        {
+          "input": "dispatch([2, 6, 5, 10], 1, 2)",
+          "output": "('last', 5.0, 50.0, [0])"
+        },
+        {
+          "input": "dispatch([2, 4, 4, 0], 1, 3)",
+          "output": "('last', 4.0, None, [0])"
+        }
+      ],
+      "hintsJson": [
+        "Keep the selection totals separate from the final gaps.|||Bạn tách tổng dùng để chọn cách khỏi các độ lệch dùng cho báo cáo cuối.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def dispatch(counts, p, limit):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def dispatch(counts, p, limit):\n    n = len(counts)\n    if n < 4*p or n % p:\n        return None\n    def errors(i, rule):\n        prev = counts[i-p]\n        forecast = prev if rule == \"last\" else (prev + counts[i-2*p])/2\n        return abs(counts[i] - forecast)\n    def loss(rule):\n        return sum(errors(i, rule) for i in range(2*p, n-p))\n    rule = \"last\" if loss(\"last\") <= loss(\"mean\") else \"mean\"\n    gaps = [errors(i, rule) for i in range(n-p, n)]\n    total = sum(counts[-p:])\n    wape = 100 * sum(gaps) / total if total else None\n    return rule, sum(gaps)/p, wape, [j for j, gap in enumerate(gaps) if gap > limit]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The mean rule predicts 5 boxes at both stops. The owner can check the extra 5 boxes at stop 0 before hiring a van. The 33.3% error rate alone cannot identify that stop.</p>",
+      "solutionExplanationHtmlVi": "<p>Cách lấy trung bình dự báo 5 thùng ở mỗi điểm trong vòng cuối. Chủ tiệm có thể kiểm tra 5 thùng phát sinh ở điểm 0 trước khi thuê xe. Chỉ nhìn tỷ lệ sai số khoảng 33,3 % thì chị chưa biết cần hỏi điểm nào.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dispatch([2, 8, 6, 4, 4, 6, 10, 5], 2, 3) · Keep the selection totals separate from the final gaps.",
+              "vi": "dispatch([2, 8, 6, 4, 4, 6, 10, 5], 2, 3) · Bạn tách tổng dùng để chọn cách khỏi các độ lệch dùng cho báo cáo cuối."
+            },
+            "goi": "dispatch([2, 8, 6, 4, 4, 6, 10, 5], 2, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "('mean', 2.5, 33.333333333333336, [0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dispatch([2, 6, 5, 10], 1, 2) · Keep the selection totals separate from the final gaps.",
+              "vi": "dispatch([2, 6, 5, 10], 1, 2) · Bạn tách tổng dùng để chọn cách khỏi các độ lệch dùng cho báo cáo cuối."
+            },
+            "goi": "dispatch([2, 6, 5, 10], 1, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "('last', 5.0, 50.0, [0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dispatch([2, 4, 4, 0], 1, 3) · Keep the selection totals separate from the final gaps.",
+              "vi": "dispatch([2, 4, 4, 0], 1, 3) · Bạn tách tổng dùng để chọn cách khỏi các độ lệch dùng cho báo cáo cuối."
+            },
+            "goi": "dispatch([2, 4, 4, 0], 1, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "('last', 4.0, None, [0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dispatch([4, 4, 4, 6], 1, 3) · Keep the selection totals separate from the final gaps.",
+              "vi": "dispatch([4, 4, 4, 6], 1, 3) · Bạn tách tổng dùng để chọn cách khỏi các độ lệch dùng cho báo cáo cuối."
+            },
+            "goi": "dispatch([4, 4, 4, 6], 1, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "('last', 2.0, 33.333333333333336, [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dispatch([1, 2, 3, 4, 5], 1, 2) · Keep the selection totals separate from the final gaps.",
+              "vi": "dispatch([1, 2, 3, 4, 5], 1, 2) · Bạn tách tổng dùng để chọn cách khỏi các độ lệch dùng cho báo cáo cuối."
+            },
+            "goi": "dispatch([1, 2, 3, 4, 5], 1, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "('last', 1.0, 20.0, [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dispatch([1, 2, 3, 4, 5], 2, 2) · Keep the selection totals separate from the final gaps.",
+              "vi": "dispatch([1, 2, 3, 4, 5], 2, 2) · Bạn tách tổng dùng để chọn cách khỏi các độ lệch dùng cho báo cáo cuối."
+            },
+            "goi": "dispatch([1, 2, 3, 4, 5], 2, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dispatch([], 1, 2) · Keep the selection totals separate from the final gaps.",
+              "vi": "dispatch([], 1, 2) · Bạn tách tổng dùng để chọn cách khỏi các độ lệch dùng cho báo cáo cuối."
+            },
+            "goi": "dispatch([], 1, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep the final round out of selection.|||Vòng cuối phải nằm ngoài bước chọn cách."
+        },
+        {
+          "loi": "Use the actual load as denominator.|||Mẫu số là tổng hàng thực tế."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

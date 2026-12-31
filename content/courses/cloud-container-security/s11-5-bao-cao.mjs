@@ -1,0 +1,112 @@
+import { bai, h, p, loi, soDo, chay, link, bang } from "./_chung.mjs";
+
+export default bai({
+  lead: ["The LabFlow team has ten minutes for a security review. One person wants a score for the booking server, another asks whether the reminder worker can still send messages, and the product owner wants to know what could still go wrong. Bring the evidence from your project together in a report that lets them make a decision.",
+      "Đội LabFlow có mười phút review bảo mật. Một người muốn biết điểm máy đặt phòng, người khác hỏi worker còn gửi được lời nhắc không, còn chủ sản phẩm muốn biết chuyện gì vẫn có thể xảy ra. Bạn gom bằng chứng từ dự án thành báo cáo để cả đội ra quyết định."],
+  noiDung: [
+    h("What you may put in the report", "Điều được đưa vào báo cáo"),
+    p("This exercise uses local files and fictional data. A rented server, a cloud service or a retained volume can generate charges even after a test ends, so keep the project offline. At the end, keep your sanitized notes and remove the disposable test files you created in your own workspace.",
+      "Bài thực hành dùng tệp cục bộ và dữ liệu giả. Máy thuê, dịch vụ cloud hay ổ đĩa còn giữ có thể phát sinh phí cả sau lượt thử, nên bạn làm dự án ngoại tuyến. Cuối buổi, bạn giữ ghi chú đã lọc thông tin nhạy cảm và xoá các tệp thử tạm do mình tạo trong thư mục riêng."),
+    p("Work from your own LabFlow notes and local test results. The project has a Compose host, a k3s cluster and R2 storage behind a Cloudflare web edge. For the cloud assessment, add a fictional AWS archive to the model if you want to include AWS checks, and make the extra assumption visible to the reader.",
+      "Bạn dùng ghi chú LabFlow và kết quả thử trên máy của mình. Dự án có máy chạy Compose, cụm k3s và lưu trữ R2 cùng lớp web Cloudflare. Với đánh giá cloud, bạn có thể thêm kho lưu trữ AWS giả định để xét các phép kiểm AWS và ghi rõ giả định thêm cho người đọc."),
+    p("Prepare a one-page summary for the product owner and an evidence appendix for the engineers. Use a label for each observation that distinguishes a real local run, a simulated result and an outstanding test. Keep any references to credentials symbolic and omit sensitive details from the material you would present.",
+      "Bạn chuẩn bị bản tóm tắt một trang cho chủ sản phẩm và phụ lục bằng chứng cho kỹ sư. Mỗi quan sát cần nhãn phân biệt lượt chạy thật trên máy, kết quả giả lập và phép thử còn chờ. Bạn dùng ký hiệu cho thông tin xác thực và bỏ chi tiết nhạy cảm khỏi phần trình bày."),
+    h("Build two comparable snapshots", "Lập hai bản chụp so được với nhau"),
+    p("A baseline is the recorded state you will use for comparison. For each component, specify the tool, release, benchmark edition, profile, scope and time of the baseline and follow-up. If any of these changed, explain how that affects your ability to compare the results.",
+      "Baseline là trạng thái đã ghi để làm mốc so sánh. Với từng thành phần, bạn ghi công cụ, bản phát hành, bản chuẩn, profile, phạm vi và thời gian của mốc đầu cùng lượt sau. Nếu có gì thay đổi, bạn giải thích điều đó ảnh hưởng khả năng so kết quả thế nào."),
+    p("Include a before and after section for kube-bench on the cluster and Docker Bench for Security on the Compose host. Add a Prowler section for the cloud scope you chose and verify that the tool covers the provider and resource types you want to assess. If a tool does not cover a component, name the missing evidence and propose a separate review.",
+      "Bạn có phần trước và sau cho kube-bench trên cụm cùng Docker Bench for Security trên máy Compose. Bạn thêm phần Prowler cho phạm vi cloud đã chọn rồi xác minh công cụ bao phủ nhà cung cấp và loại tài nguyên cần đánh giá. Nếu công cụ không bao phủ thành phần nào, bạn ghi bằng chứng thiếu và đề xuất đợt xem riêng."),
+    p("When you lack actual reports, prepare two small fictional snapshots and label them as simulated throughout the appendix. Include a change in coverage and at least one finding that remains open. A reviewer should be able to reproduce your calculations from the rows you include.",
+      "Khi thiếu báo cáo thật, bạn chuẩn bị hai bản chụp giả nhỏ và ghi rõ là giả lập xuyên suốt phụ lục. Bạn đưa vào một thay đổi độ bao phủ và ít nhất một phát hiện còn mở. Người review phải tính lại được từ các dòng bạn đưa."),
+    soDo("F[Finding in inventory] --> P[Proposed change]\n  P --> B[Before and after evidence]\n  B --> D[Review decision]\n  D --> N[Next review]",
+      "F[Phát hiện trong kiểm kê] --> P[Thay đổi đề xuất]\n  P --> B[Bằng chứng trước và sau]\n  B --> D[Quyết định review]\n  D --> N[Lần xét tới]"),
+    h("Make the score interpretable", "Làm cho điểm số có nghĩa"),
+    p("Define a score for each supported scope and state exactly which outcomes count in the numerator and denominator. Show counts for passed, failed, manual, skipped and missing checks where applicable. Explain how you handle each tool’s own status names and preserve a reference to the original observation.",
+      "Bạn định nghĩa điểm cho từng phạm vi được hỗ trợ rồi ghi chính xác kết quả nào tính vào tử và mẫu. Bạn trình bày số mục đạt, trượt, cần kiểm tay, bỏ qua và thiếu khi có. Giải thích cách xử lý tên trạng thái riêng của từng công cụ và giữ tham chiếu tới quan sát ban đầu."),
+    loi("A team drops an unreachable node from its second report because it wants to compare only successful runs. The score improves while the team loses visibility into that node. Your reader should be able to see a change in coverage even when the percentage appears reassuring.",
+      "Đội bỏ node không tới được khỏi báo cáo sau vì muốn chỉ so lượt chạy thành công. Điểm tăng trong lúc đội mất khả năng quan sát node ấy. Người đọc cần thấy độ bao phủ thay đổi kể cả khi tỷ lệ phần trăm trông yên tâm."),
+    h("Ask for a decision about what remains", "Xin quyết định về phần còn lại"),
+    p("Residual risk is the harm that could still occur after a control is in place. Pick one such risk from your design and describe the possible impact, the people affected and the reason a team might accept it for a limited period. Name the person who would have authority to accept it and the evidence that would trigger a fresh decision.",
+      "Rủi ro còn lại là thiệt hại vẫn có thể xảy ra sau khi có biện pháp kiểm soát. Bạn chọn một rủi ro như vậy trong thiết kế rồi mô tả tác động, người chịu ảnh hưởng và lý do đội có thể chấp nhận trong thời gian giới hạn. Bạn nêu người có thẩm quyền chấp nhận và bằng chứng khiến họ phải quyết định lại."),
+    p("For another finding, propose a repair and a way to confirm that the service still works. Include the effect on booking, storage or notification delivery and state what would cause you to reverse the change. Refer to the original inventory item so the reader can follow the reasoning across the project.",
+      "Với phát hiện khác, bạn đề xuất bản sửa và cách xác nhận dịch vụ vẫn hoạt động. Bạn nêu tác động tới đặt lịch, lưu trữ hay gửi thông báo và điều khiến bạn phải quay lui. Bạn dẫn mục kiểm kê ban đầu để người đọc lần theo lập luận xuyên dự án."),
+    h("Hand the work over", "Bàn giao công việc"),
+    p("Prepare a maintenance schedule covering scans, credential rotation and checks after infrastructure changes. For each task, name the owner, frequency or trigger, evidence of completion and escalation route if the task is late. Include a way to verify that a replaced credential has stopped working.",
+      "Bạn lập lịch bảo trì gồm quét, xoay vòng thông tin xác thực và kiểm sau thay đổi hạ tầng. Mỗi việc cần người phụ trách, tần suất hoặc điều kiện kích hoạt, bằng chứng hoàn tất và đường báo cấp trên nếu trễ. Bạn thêm cách xác minh thông tin đã thay không còn dùng được."),
+    h("Your worksheet", "Bảng để bạn điền"),
+    bang([["Scope and source","Phạm vi và nguồn"],["Before","Trước"],["After","Sau"],["Evidence quality","Chất lượng bằng chứng"],["Decision and owner","Quyết định và người nhận"],["Next check","Lần kiểm tới"]],
+      ["…","…","…","…","…","…"],
+      ["…","…","…","…","…","…"]),
+    p("Use the worksheet for changes and keep a second copy for open risks. Practice explaining one row to a product owner in ordinary language, then give an engineer the reference needed to inspect the underlying check.",
+      "Bạn dùng bảng cho thay đổi rồi giữ bản thứ hai cho rủi ro còn mở. Bạn tập giải thích một dòng bằng lời thường cho chủ sản phẩm, sau đó đưa kỹ sư tham chiếu cần để xem phép kiểm bên dưới."),
+    h("Maintenance calendar", "Lịch bảo trì"),
+    bang([['Task', 'Công việc'], ['When', 'Khi nào'], ['Owner', 'Người nhận'], ['Evidence', 'Bằng chứng'], ['If overdue', 'Nếu quá hạn']],
+      ['…', '…', '…', '…', '…'],
+      ['…', '…', '…', '…', '…']),
+    p("Fill in a row for a recurring task and another for a check triggered by a change. Ask the next operator to use the calendar to explain what they would do if a scheduled task produced no report.",
+      "Bạn điền một dòng cho việc định kỳ và một dòng cho phép kiểm do thay đổi kích hoạt. Bạn nhờ người trực kế tiếp dùng lịch để giải thích họ sẽ làm gì nếu việc định kỳ không có báo cáo.")
+  ],
+  may: true, phut: 35, duAn: true,
+  viec: [
+    ["Collect the four earlier worksheets and choose an issue that appears in more than one of them. Write the opening paragraph of the report around the decision it requires, then check that you can trace the evidence back to the inventory.",
+      "Bạn gom bốn bảng trước rồi chọn vấn đề xuất hiện ở hơn một bảng. Viết đoạn mở báo cáo xoay quanh quyết định cần đưa ra rồi kiểm xem có lần được bằng chứng về kiểm kê không."],
+    ["Save the sample as score.cjs and run node score.cjs. Replace the counts with numbers from one scope and explain how a change in the number of recorded checks affects your reading of the score. Keep the simulated numbers labeled when you present them.",
+      "Bạn lưu mẫu thành score.cjs rồi chạy node score.cjs. Thay số đếm bằng số của một phạm vi rồi giải thích thay đổi số phép kiểm có bản ghi ảnh hưởng cách đọc điểm ra sao. Bạn giữ nhãn giả lập cho số liệu mô phỏng khi trình bày."],
+    ["Rehearse a short review with a partner or record yourself. Ask for one decision and a date for the next review, then revise the report if a listener could mistake a proposed change for a completed one.",
+      "Bạn tập review ngắn cùng bạn học hoặc tự ghi âm. Xin một quyết định và ngày xét lại rồi sửa báo cáo nếu người nghe có thể hiểu nhầm thay đổi đề xuất thành việc đã xong."]
+  ],
+  giai: [
+    h("Check the arithmetic", "Kiểm phép tính"),
+    chay(`const rows = JSON.parse('[["before",6,8,10],["after",6,6,10]]');
+for (const [time, passed, recorded, expected] of rows) {
+  const rate = recorded ? (100 * passed / recorded).toFixed(0) + "%" : "unknown";
+  console.log(time, rate, "coverage", recorded + "/" + expected);
+}`,
+      `before 75% coverage 8/10
+after 100% coverage 6/10`),
+    p("The sample uses one local scoring convention. The first number counts passes, the second counts recorded results and the third counts expected checks. The script rounds the share of recorded results that passed and prints the coverage beside it, so you can see what happens when the number of passes stays fixed.",
+      "Mẫu dùng một quy ước tính điểm cục bộ. Số đầu đếm mục đạt, số thứ hai đếm kết quả đã ghi, số thứ ba đếm phép kiểm dự kiến. Script làm tròn tỷ lệ đạt trên kết quả đã ghi rồi in độ bao phủ bên cạnh để bạn thấy điều gì xảy ra khi số mục đạt giữ nguyên."),
+    h("Score your submission out of 20", "Tự chấm trên thang 20"),
+    p("Award one point for each of the four parts of a row that a reviewer can locate in your submission. For simulated evidence, the label must survive into the summary and the presentation to earn the point for traceability.",
+      "Bạn chấm một điểm cho mỗi phần trong bốn phần của một dòng mà người review tìm được trong bài nộp. Với bằng chứng giả lập, nhãn phải còn trong bản tóm tắt và phần trình bày để được điểm truy vết."),
+    bang([["Evidence to look for","Bằng chứng cần tìm"],["Points","Điểm"],["Your score","Bạn chấm"]],
+      [["Scope, tool versions, paired snapshots and evidence labels","Phạm vi, bản công cụ, cặp bản chụp và nhãn bằng chứng"],"4","…"],
+      [["Score definition, counts, coverage and comparison limits","Định nghĩa điểm, số đếm, độ bao phủ và giới hạn so sánh"],"4","…"],
+      [["Residual risk, impact, acceptance rationale and review trigger","Rủi ro còn lại, tác động, lý do chấp nhận và điều kiện xét lại"],"4","…"],
+      [["Scan schedule, rotation plan, task owners and escalation","Lịch quét, kế hoạch xoay vòng, người nhận việc và báo cấp trên"],"4","…"],
+      [["Summary, traceability, service test and decision request","Tóm tắt, truy vết, thử dịch vụ và đề nghị quyết định"],"4","…"])
+  ],
+  tuKiem: [
+    [["Why keep a separate score for each scope?",
+      "Vì sao giữ điểm riêng từng phạm vi?"],
+     ["Each tool can assess different controls and use different status labels. A single average would conceal which system still needs attention.",
+      "Mỗi công cụ có thể xét kiểm soát khác và dùng nhãn trạng thái khác. Một số trung bình chung sẽ che hệ thống còn cần xử lý."]],
+    [["Who should accept a residual risk?",
+      "Ai nên chấp nhận rủi ro còn lại?"],
+     ["Identify the person accountable for the affected service or data under the team’s policy. That person needs enough evidence to weigh the impact and duration of the decision.",
+      "Bạn xác định người chịu trách nhiệm dịch vụ hay dữ liệu theo chính sách đội. Người ấy cần đủ bằng chứng để cân nhắc tác động và thời hạn quyết định."]],
+    [["What if the scanner changed its rules?",
+      "Nếu máy quét đổi luật thì sao?"],
+     ["Identify which checks still have comparable meanings and mark the rest separately. You may need a new baseline to report a trend honestly.",
+      "Bạn xác định phép kiểm nào còn cùng ý nghĩa rồi đánh dấu riêng phần còn lại. Có thể cần mốc mới để báo xu hướng trung thực."]],
+    [["What distinguishes a maintenance schedule from a wish list?",
+      "Điều gì phân biệt lịch bảo trì với danh sách mong muốn?"],
+     ["A schedule gives the team a trigger, an owner and an observation that establishes completion. A missed task should also have a clear route for follow-up.",
+      "Lịch cho đội điều kiện bắt đầu, người phụ trách và quan sát chứng minh hoàn tất. Việc bị lỡ cũng cần đường theo dõi rõ."]]
+  ],
+  phongVan: [
+    [["How would you present an improved score?",
+      "Bạn trình bày điểm tăng thế nào?"],
+     ["“I’d show how many checks passed and how many we expected to run. In my local example the pass count stayed at six, so the percentage alone would have given a misleading impression.”",
+      "“Em đưa số phép kiểm đạt và số dự kiến phải chạy. Trong ví dụ trên máy số mục đạt vẫn là sáu nên chỉ nói tỷ lệ phần trăm sẽ gây hiểu lầm.”"]],
+    [["What would you say about a simulated assessment?",
+      "Bạn nói gì về bản đánh giá giả lập?"],
+     ["“I’d describe the model and show the evidence I actually collected on my machine. I’d tell the interviewer which conclusions need a real environment before anyone can rely on them.”",
+      "“Em mô tả mô hình rồi đưa bằng chứng thực sự thu được trên máy. Em nói rõ kết luận nào cần môi trường thật trước khi có thể dựa vào.”"]]
+  ],
+  tiep: link("cloud-container-security", "ccs-12-1-cks", "12.1 — Preparing for CKS", "12.1 — Luyện thi CKS"),
+  lien: [
+    link("cloud-container-security", "ccs-10-2-kube-bench", "Reading benchmark reports", "Đọc báo cáo benchmark"),
+    link("cloud-container-security", "ccs-10-3-cspm", "Cloud posture management", "Quản lý tư thế bảo mật cloud")
+  ],
+});

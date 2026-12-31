@@ -1967,10 +1967,10 @@ ${slide('ga-14', 28, 'Bảng tra nhanh Chương 14')}
           {
             question: 'A summary job has needs: [lint, test, e2e-dem] and no if:. On a pull request, test fails and e2e-dem is skipped because the PR has no label. The summary job is the only required check. What happens?|||Một job tổng hợp có needs: [lint, test, e2e-dem] và không có if:. Trên một PR, test đỏ và e2e-dem bị skip vì PR không có nhãn. Job tổng hợp là check bắt buộc duy nhất. Chuyện gì xảy ra?',
             options: [
-              'The summary job fails, so the pull request is blocked|||Job tổng hợp đỏ, nên PR bị chặn',
-              'The summary job is skipped, which counts as success, so the pull request can be merged|||Job tổng hợp bị skip, được tính là thành công, nên PR merge được',
-              'The summary job succeeds because lint passed first|||Job tổng hợp xanh vì lint đã qua trước',
-              'The summary job is cancelled and the check stays pending|||Job tổng hợp bị huỷ và check nằm ở trạng thái chờ',
+              'The summary fails and the pull request is blocked|||Summary lỗi và pull request bị chặn',
+              'The summary skips and the required check passes|||Summary bị bỏ qua và phép kiểm được tính là qua',
+              'The summary runs because lint finished successfully|||Summary chạy vì lint hoàn tất thành công',
+              'The summary is cancelled and the check stays pending|||Summary bị huỷ và phép kiểm vẫn chờ',
             ],
             correctIndex: 1,
             points: 1,
@@ -1979,10 +1979,10 @@ ${slide('ga-14', 28, 'Bảng tra nhanh Chương 14')}
           {
             question: 'backend-test is a required check. It comes from a workflow with on.pull_request.paths: [\"ch14/backend/**\"]. A pull request changes only ch14/docs/README.md. What does the pull request show?|||backend-test là check bắt buộc. Nó đến từ một workflow có on.pull_request.paths: [\"ch14/backend/**\"]. Một PR chỉ sửa ch14/docs/README.md. PR hiện gì?',
             options: [
-              'backend-test: Skipped — the pull request can be merged|||backend-test: Skipped — PR merge được',
-              'backend-test: Success, because nothing relevant changed|||backend-test: Success, vì không có gì liên quan bị đổi',
-              'Expected — Waiting for status to be reported; the pull request cannot be merged|||Expected — Waiting for status to be reported; PR không merge được',
-              'The workflow runs anyway because required checks override path filters|||Workflow vẫn chạy vì check bắt buộc đè lên bộ lọc đường dẫn',
+              'The check is skipped and the merge is allowed|||Phép kiểm bị bỏ qua và cho phép merge',
+              'The check passes because backend files are unchanged|||Phép kiểm qua vì tệp backend không đổi',
+              'The check stays pending and blocks the merge|||Phép kiểm vẫn chờ và chặn merge',
+              'The check runs because required checks override filters|||Phép kiểm chạy vì phép kiểm bắt buộc ghi đè bộ lọc',
             ],
             correctIndex: 2,
             points: 1,
@@ -1991,10 +1991,10 @@ ${slide('ga-14', 28, 'Bảng tra nhanh Chương 14')}
           {
             question: 'A step must print the pull-request title, which anyone opening a PR can set. Which version is safe?|||Một bước cần in tiêu đề PR, thứ mà ai mở PR cũng đặt được. Cách viết nào an toàn?',
             options: [
-              'env: { TIEU_DE: ${{ github.event.pull_request.title }} } and run: echo "Tieu de - $TIEU_DE"|||env: { TIEU_DE: ${{ github.event.pull_request.title }} } và run: echo "Tieu de - $TIEU_DE"',
-              'run: echo "Tieu de - ${{ github.event.pull_request.title }}" with the expression inside double quotes|||run: echo "Tieu de - ${{ github.event.pull_request.title }}" với biểu thức nằm trong nháy kép',
-              'run: echo \"Tieu de - ${{ toJSON(github.event.pull_request.title) }}\"|||run: echo \"Tieu de - ${{ toJSON(github.event.pull_request.title) }}\"',
-              'Any form is safe as long as the job has permissions: {}|||Cách nào cũng an toàn miễn là job có permissions: {}',
+              'Pass the title via env and quote "$TIEU_DE" in run|||Truyền tiêu đề qua env và đặt "$TIEU_DE" trong ngoặc kép ở run',
+              'Paste the expression inside double quotes in run|||Chèn biểu thức trong ngoặc kép ở run',
+              'Wrap the expression in toJSON before inserting it in run|||Bọc biểu thức trong toJSON trước khi chèn vào run',
+              'Paste the expression directly in run with permissions: {}|||Chèn trực tiếp biểu thức vào run với permissions: {}',
             ],
             correctIndex: 0,
             points: 1,
@@ -2003,22 +2003,22 @@ ${slide('ga-14', 28, 'Bảng tra nhanh Chương 14')}
           {
             question: 'ch14-prt.yml uses on: pull_request_target with branches: [ch14-chat-luong] and exists only on that branch, not on main. Five pull requests are opened into ch14-chat-luong. How many pull_request_target runs appear?|||ch14-prt.yml dùng on: pull_request_target với branches: [ch14-chat-luong] và chỉ tồn tại ở nhánh đó, không có ở main. Năm PR được mở vào ch14-chat-luong. Có bao nhiêu run pull_request_target?',
             options: [
-              'Five — one per pull request, with secrets available|||Năm — mỗi PR một run, có secret',
-              'Five, but each fails with a startup error about the default branch|||Năm, nhưng run nào cũng hỏng lúc khởi động với lỗi về nhánh mặc định',
-              'One — pull_request_target runs only for the first pull request|||Một — pull_request_target chỉ chạy cho PR đầu tiên',
-              'Zero — the workflow is read from the default branch, where it does not exist|||Không — workflow được đọc từ nhánh mặc định, nơi nó không tồn tại',
+              'Five successful runs|||Năm lượt chạy thành công',
+              'Five failed runs|||Năm lượt chạy thất bại',
+              'One run|||Một lượt chạy',
+              'Zero runs|||Không có lượt chạy',
             ],
             correctIndex: 3,
             points: 1,
             explanation: 'EN: pull_request_target takes the workflow file from the default branch; that is what makes granting it secrets safe. The runs list filtered by event pull_request_target returned total_count 0. “Five with secrets” is tempting because the branches: filter matches — but the file that would be evaluated is the one on main. It also means you cannot test such a workflow from a pull request.|||VI: pull_request_target lấy tệp workflow từ nhánh mặc định; chính điều đó làm việc cấp secret cho nó an toàn. Danh sách run lọc theo sự kiện pull_request_target trả về total_count 0. “Năm run có secret” hấp dẫn vì bộ lọc branches: khớp — nhưng tệp được đánh giá là tệp ở main. Điều đó cũng có nghĩa bạn không thể thử một workflow như thế bằng một PR.',
           },
           {
-            question: 'A gate runs zizmor and then checks [ $? -eq 1 ] to decide whether to fail. On a workflow with a template-injection finding, what happens?|||Một cổng chạy zizmor rồi kiểm [ $? -eq 1 ] để quyết có đỏ không. Với một workflow có phát hiện template-injection, chuyện gì xảy ra?',
+            question: 'In the lesson’s test, a shell without errexit checks [ $? -eq 1 ] after zizmor reports a high-severity finding. It fails the gate only if that test is true. What happens?|||Trong phép thử của bài, shell không bật errexit kiểm [ $? -eq 1 ] sau khi zizmor báo lỗi mức cao. Gate chỉ thất bại nếu điều kiện đúng. Kết quả ra sao?',
             options: [
-              'The gate fails correctly, because any finding exits with 1|||Cổng đỏ đúng, vì phát hiện nào cũng thoát với mã 1',
-              'The gate passes — zizmor exited with 14 for a high-severity finding, not 1|||Cổng xanh — zizmor thoát với mã 14 cho phát hiện mức high, không phải 1',
-              'The gate passes because zizmor only reports, it never exits non-zero|||Cổng xanh vì zizmor chỉ báo, không bao giờ thoát khác 0',
-              'The gate fails, but only if --persona=pedantic is set|||Cổng đỏ, nhưng chỉ khi đặt --persona=pedantic',
+              'The gate fails because zizmor exits with 1|||Gate lỗi vì zizmor thoát với mã 1',
+              'The gate passes because zizmor exits with 14|||Gate qua vì zizmor thoát với mã 14',
+              'The gate passes because zizmor exits with 0|||Gate qua vì zizmor thoát với mã 0',
+              'The gate fails because zizmor exits with 14|||Gate lỗi vì zizmor thoát với mã 14',
             ],
             correctIndex: 1,
             points: 1,
@@ -2027,7 +2027,7 @@ ${slide('ga-14', 28, 'Bảng tra nhanh Chương 14')}
           {
             question: 'actions/dependency-review-action fails on every pull request, including ones that change no dependency, with “Dependency review is not supported on this repository”. What is the fix?|||actions/dependency-review-action đỏ ở mọi PR, kể cả PR không đổi phụ thuộc nào, với “Dependency review is not supported on this repository”. Sửa thế nào?',
             options: [
-              'Enable the dependency graph in the repository’s security settings|||Bật dependency graph trong phần cài đặt bảo mật của kho',
+              'Enable the dependency graph in repository security settings|||Bật dependency graph trong phần bảo mật repo',
               'Add a .github/dependabot.yml file on the default branch|||Thêm tệp .github/dependabot.yml ở nhánh mặc định',
               'Give the job permissions: pull-requests: write|||Cho job quyền permissions: pull-requests: write',
               'Pin the action to a SHA instead of a tag|||Ghim action vào SHA thay vì thẻ',
@@ -2039,10 +2039,10 @@ ${slide('ga-14', 28, 'Bảng tra nhanh Chương 14')}
           {
             question: 'A repository has two release lines: semantic-release tags ch14-sr-vX and a job that runs gh release create ch14-v0.1.N --generate-notes. The notes of ch14-v0.1.2 read “Full Changelog: ch14-sr-v1.0.0...ch14-v0.1.2”. What is the right fix?|||Một kho có hai dòng phát hành: semantic-release gắn thẻ ch14-sr-vX và một job chạy gh release create ch14-v0.1.N --generate-notes. Notes của ch14-v0.1.2 ghi “Full Changelog: ch14-sr-v1.0.0...ch14-v0.1.2”. Sửa đúng là gì?',
             options: [
-              'Add --latest so GitHub knows which release is newest|||Thêm --latest để GitHub biết bản nào mới nhất',
-              'Mark the gh releases as pre-releases so they are compared separately|||Đánh dấu các release của gh là pre-release để chúng được so riêng',
-              'Pass --notes-start-tag with the previous tag of the same line|||Truyền --notes-start-tag là thẻ trước của cùng dòng',
-              'Use fetch-depth: 0 in the release job|||Dùng fetch-depth: 0 trong job phát hành',
+              'Set --latest to choose the base for the changelog|||Đặt --latest để chọn mốc so sánh cho changelog',
+              'Set --prerelease to separate the release histories|||Đặt --prerelease để tách lịch sử phát hành',
+              'Set --notes-start-tag to the preceding tag in that line|||Đặt --notes-start-tag thành tag trước cùng dòng',
+              'Set fetch-depth: 0 to change the automatic comparison|||Đặt fetch-depth: 0 để đổi cách so sánh tự động',
             ],
             correctIndex: 2,
             points: 1,
@@ -2052,7 +2052,7 @@ ${slide('ga-14', 28, 'Bảng tra nhanh Chương 14')}
             question: 'A job logs in to ghcr.io with github.actor and github.token and runs docker/build-push-action with push: true, in the same repository. Which permission must the job have for the push?|||Một job đăng nhập ghcr.io bằng github.actor và github.token rồi chạy docker/build-push-action với push: true, trong cùng kho. Job phải có quyền nào để đẩy được?',
             options: [
               'contents: write|||contents: write',
-              'A personal access token with write:packages stored as a secret|||Một personal access token có write:packages lưu trong secret',
+              'pull-requests: write|||pull-requests: write',
               'id-token: write|||id-token: write',
               'packages: write|||packages: write',
             ],
@@ -2063,10 +2063,10 @@ ${slide('ga-14', 28, 'Bảng tra nhanh Chương 14')}
           {
             question: 'An npm tarball was attested with actions/attest. Someone copies it, appends one byte, renames the copy back to the original file name, and runs gh attestation verify on it. What is the result?|||Một tệp tarball npm đã được chứng thực bằng actions/attest. Ai đó chép nó, nối thêm một byte, đổi tên bản sao về đúng tên tệp gốc, rồi chạy gh attestation verify trên nó. Kết quả là gì?',
             options: [
-              'Verification fails: no attestation exists for the new digest (HTTP 404)|||Kiểm chứng thất bại: không có attestation nào cho digest mới (HTTP 404)',
-              'Verification succeeds, because attestations are looked up by file name|||Kiểm chứng thành công, vì attestation được tra theo tên tệp',
-              'Verification succeeds with a warning that the signature is stale|||Kiểm chứng thành công kèm cảnh báo chữ ký đã cũ',
-              'Verification fails with “certificate expired”, because the certificate lived ten minutes|||Kiểm chứng thất bại với “certificate expired”, vì chứng chỉ chỉ sống mười phút',
+              'Verification fails because the digest changed|||Xác minh lỗi vì digest đã đổi',
+              'Verification succeeds because the filename matches|||Xác minh thành công vì tên tệp khớp',
+              'Verification succeeds with a stale signature warning|||Xác minh thành công kèm cảnh báo chữ ký cũ',
+              'Verification fails because the certificate expired|||Xác minh lỗi vì chứng chỉ hết hạn',
             ],
             correctIndex: 0,
             points: 1,
@@ -2075,10 +2075,10 @@ ${slide('ga-14', 28, 'Bảng tra nhanh Chương 14')}
           {
             question: 'On pushes to a long-lived branch, dorny/paths-filter with default settings reports backend, frontend and desktop as changed every time, even for a commit that touches only the backend. Why?|||Với các lần push vào một nhánh sống lâu, dorny/paths-filter để mặc định lần nào cũng báo backend, frontend và desktop đều đổi, kể cả với commit chỉ đụng backend. Vì sao?',
             options: [
-              'fetch-depth: 1 hides the previous commit, so everything looks new|||fetch-depth: 1 giấu commit trước, nên mọi thứ trông như mới',
-              'On push its base defaults to the default branch, so it compares the whole branch with main; set base: ${{ github.ref }}|||Khi push, base mặc định là nhánh mặc định, nên nó so cả nhánh với main; hãy đặt base: ${{ github.ref }}',
-              'The shared file ch14/kiem-ma.js is listed in every filter, so any change selects all three|||Tệp dùng chung ch14/kiem-ma.js nằm trong mọi bộ lọc, nên thay đổi nào cũng chọn cả ba',
-              'paths-filter only works on pull_request events and returns true for everything on push|||paths-filter chỉ chạy với sự kiện pull_request và trả true cho mọi thứ khi push',
+              'It treats all files as new in a shallow checkout|||Nó coi mọi tệp là mới khi checkout nông',
+              'It compares the branch with the default branch|||Nó so sánh nhánh hiện tại với nhánh mặc định',
+              'It combines every filter into one shared pattern|||Nó gộp mọi bộ lọc thành một mẫu dùng chung',
+              'It marks every path as changed on push events|||Nó đánh dấu mọi đường dẫn đã đổi khi có push',
             ],
             correctIndex: 1,
             points: 1,

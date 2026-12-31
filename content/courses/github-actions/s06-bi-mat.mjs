@@ -85,11 +85,10 @@ run: |
 <p>GitHub masks the value it was given: the base64 string. What lands in the file is a different string entirely. How different?</p>
 
 <div class="out">GitHub LUU (va che) chuoi nay:
-  LS0tLS1CRUdJTiBPUEVOU1NIIFBSSVZBVEUgS0VZLS0tLS0KYjNCbGJuTnphQzFy...
+  LS0tLS1CRUdJTiB... (chuoi base64, da cat ngan)
 
 Sau &#96;base64 -d&#96;, gia tri THAT trong tep la:
-  -----BEGIN OPENSSH PRIVATE KEY-----
-  b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gt
+  &lt;khoa SSH doc duoc nguyen van, da che trong bai&gt;
   ...
 
 so chuoi con 9-ky-tu CHUNG giua hai ban: 0</div>
@@ -287,11 +286,10 @@ run: |
 <p>GitHub che cái giá trị nó ĐƯỢC ĐƯA: chuỗi base64. Thứ rơi vào tệp là một chuỗi hoàn toàn khác. Khác tới đâu?</p>
 
 <div class="out">GitHub LUU (va che) chuoi nay:
-  LS0tLS1CRUdJTiBPUEVOU1NIIFBSSVZBVEUgS0VZLS0tLS0KYjNCbGJuTnphQzFy...
+  LS0tLS1CRUdJTiB... (chuoi base64, da cat ngan)
 
 Sau &#96;base64 -d&#96;, gia tri THAT trong tep la:
-  -----BEGIN OPENSSH PRIVATE KEY-----
-  b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gt
+  &lt;khoa SSH doc duoc nguyen van, da che trong bai&gt;
   ...
 
 so chuoi con 9-ky-tu CHUNG giua hai ban: 0</div>
@@ -1964,22 +1962,22 @@ ${slide('ga-06', 29, 'Bảng tra nhanh Chương 6')}
           {
             question: 'To check which token was loaded, a step runs `echo "starts with \${TOKEN:0:8}"`, where TOKEN comes from a repository secret. What does the log show?|||Để xem token nào đã được nạp, một bước chạy `echo "bat dau bang \${TOKEN:0:8}"`, với TOKEN lấy từ một secret của kho. Log hiện gì?',
             options: [
-              '`starts with ***`, because the runner masks any part of a registered secret|||`bat dau bang ***`, vì runner che mọi phần của một secret đã đăng ký',
-              'The first eight characters in clear, because a substring is not the registered value|||Tám ký tự đầu, rõ nguyên văn, vì chuỗi con không phải giá trị đã đăng ký',
-              'Nothing: the runner refuses to execute a step that slices a secret|||Không gì cả: runner từ chối chạy bước có cắt chuỗi secret',
-              'A warning "may contain secret" and an empty string in place of the value|||Một cảnh báo "may contain secret" và chuỗi rỗng ở chỗ giá trị',
+              'A masked value in place of the first eight characters|||Giá trị đã che thay cho tám ký tự đầu',
+              'The first eight characters in plain text|||Tám ký tự đầu ở dạng rõ',
+              'An empty line because slicing a secret is blocked|||Dòng trống vì thao tác cắt secret bị chặn',
+              'A warning that the output may contain a secret|||Cảnh báo output có thể chứa secret',
             ],
             correctIndex: 1,
             points: 1,
-            explanation: 'EN: Masking replaces exact registered strings (plus a few encodings such as plain base64). The measured run printed `gia-tri-` for the first eight characters of the fake secret. The tempting answer “***” assumes masking understands parts of a value; it does not. Print a short hash instead of a prefix.|||VI: Che thay đúng chuỗi đã đăng ký (cộng vài dạng mã hoá như base64 trơn). Run đo được in ra `gia-tri-` cho tám ký tự đầu của secret giả. Phương án hấp dẫn “***” giả định bộ che hiểu được từng phần của giá trị; nó không hiểu. Hãy in một đoạn mã băm ngắn thay vì tiền tố.',
+            explanation: 'The runner masks registered values, but a prefix is a different string. In the test the first eight characters appeared in the log. Check whether the variable is present without printing any part of its value.|||Runner che các giá trị đã đăng ký, nhưng tiền tố là chuỗi khác. Trong phép thử, tám ký tự đầu xuất hiện trong log. Hãy kiểm tra biến có giá trị hay không mà không in bất kỳ phần nào của giá trị đó.',
           },
           {
             question: 'A step decodes a four-line PEM key into KHOA and runs `echo "::add-mask::$KHOA"` once, then uses the key. What happens?|||Một bước giải mã một khoá PEM bốn dòng vào KHOA rồi chạy `echo "::add-mask::$KHOA"` một lần, sau đó dùng khoá. Chuyện gì xảy ra?',
             options: [
-              'All four lines are registered and nothing leaks|||Cả bốn dòng được đăng ký, không có gì lọt',
-              'Nothing is registered, because add-mask rejects values that contain newlines|||Không có gì được đăng ký, vì add-mask từ chối giá trị có xuống dòng',
-              'All four lines are registered, but only for output of later steps|||Cả bốn dòng được đăng ký, nhưng chỉ cho output của các bước sau',
-              'Only line one is registered; lines two to four are printed to the log by that same command|||Chỉ dòng một được đăng ký; dòng hai tới bốn bị chính lệnh đó in ra log',
+              'All four lines are masked before they reach the log|||Cả bốn dòng được che trước khi vào log',
+              'All four lines are rejected by the mask command|||Lệnh che giá trị từ chối cả bốn dòng',
+              'All four lines are masked only in subsequent steps|||Cả bốn dòng chỉ được che ở các bước sau',
+              'The first line is masked and the other three leak|||Dòng đầu được che, ba dòng còn lại bị lộ',
             ],
             correctIndex: 3,
             points: 1,
@@ -1988,22 +1986,22 @@ ${slide('ga-06', 29, 'Bảng tra nhanh Chương 6')}
           {
             question: 'Job A writes a secret into $GITHUB_OUTPUT and declares it as a job output. Job B (needs: A) prints `needs.A.outputs.x`. What does job B print?|||Job A ghi một secret vào $GITHUB_OUTPUT và khai nó thành output của job. Job B (needs: A) in `needs.A.outputs.x`. Job B in ra gì?',
             options: [
-              'An empty string — job A logged “Skip output ‘x’ since it may contain secret” and did not pass it on|||Chuỗi rỗng — job A ghi “Skip output ‘x’ since it may contain secret” và không chuyển nó đi',
-              '***, because job B re-registers every value it receives from another job|||***, vì job B đăng ký lại mọi giá trị nhận từ job khác',
-              'The secret in clear, because masking does not survive the job boundary|||Secret rõ nguyên văn, vì việc che không sống sót qua ranh giới job',
-              'Job B fails with an expression error because outputs cannot hold secrets|||Job B hỏng với lỗi biểu thức vì output không được chứa secret',
+              'An empty string because the output was skipped|||Chuỗi rỗng vì output bị bỏ qua',
+              'A masked string because job B registers the value|||Chuỗi đã che vì job B đăng ký giá trị',
+              'The secret in clear because masking is local to job A|||Secret dạng rõ vì việc che chỉ áp dụng trong job A',
+              'An expression error because outputs cannot hold secrets|||Lỗi biểu thức vì output không chứa được secret',
             ],
             correctIndex: 0,
             points: 1,
-            explanation: 'EN: Measured at “Complete job” of the sandbox run: the runner skipped the output with that warning, and the next job printed an empty string. Option C is the most tempting because add-mask really does not survive into another job — but the runner blocks the output before that question arises. Pass the secret’s name, not its value.|||VI: Đo ở mục “Complete job” của run trên sân tập: runner bỏ output kèm cảnh báo đó, và job sau in chuỗi rỗng. Phương án C hấp dẫn nhất vì add-mask thật sự không sống sang job khác — nhưng runner đã chặn output trước khi câu hỏi đó kịp đặt ra. Hãy truyền TÊN secret, không truyền giá trị.',
+            explanation: 'EN: Measured at “Complete job” of the sandbox run: the runner skipped the output with that warning, and the next job printed an empty string. “The secret in clear because masking is local to job A” is the most tempting because add-mask really does not survive into another job — but the runner blocks the output before that question arises. Pass the secret’s name, not its value.|||VI: Đo ở mục “Complete job” của run trên sân tập: runner bỏ output kèm cảnh báo đó, và job sau in chuỗi rỗng. “Secret dạng rõ vì việc che chỉ áp dụng trong job A” hấp dẫn nhất vì add-mask thật sự không sống sang job khác — nhưng runner đã chặn output trước khi câu hỏi đó kịp đặt ra. Hãy truyền TÊN secret, không truyền giá trị.',
           },
           {
             question: 'The workflow declares `permissions: { contents: read, statuses: write }`. One job adds `permissions: { issues: read }` and then creates a commit status. Result?|||Workflow khai `permissions: { contents: read, statuses: write }`. Một job thêm `permissions: { issues: read }` rồi tạo commit status. Kết quả?',
             options: [
-              'HTTP 201: the job has contents read, statuses write and issues read combined|||HTTP 201: job có gộp contents read, statuses write và issues read',
-              'HTTP 201: statuses is inherited because the job did not mention it|||HTTP 201: statuses được kế thừa vì job không nhắc tới nó',
-              'HTTP 403: the job block replaces the workflow block, leaving only Issues: read and Metadata: read|||HTTP 403: khối job thay thế khối workflow, chỉ còn Issues: read và Metadata: read',
-              'The workflow is rejected as invalid because permissions appears twice|||Workflow bị từ chối là không hợp lệ vì permissions xuất hiện hai lần',
+              'HTTP 201 because both permission sets are combined|||HTTP 201 vì hai tập quyền được gộp',
+              'HTTP 201 because statuses is inherited automatically|||HTTP 201 vì tự động kế thừa quyền statuses',
+              'HTTP 403 because the job replaces the permission set|||HTTP 403 vì job thay thế tập quyền',
+              'HTTP 422 because permissions appears at two levels|||HTTP 422 vì permissions có mặt ở hai cấp',
             ],
             correctIndex: 2,
             points: 1,
@@ -2012,74 +2010,74 @@ ${slide('ga-06', 29, 'Bảng tra nhanh Chương 6')}
           {
             question: 'You tightened permissions and everything is still green. Where do you read the scopes the token of a job actually had?|||Bạn vừa siết quyền và mọi thứ vẫn xanh. Đọc quyền THẬT của token trong một job ở đâu?',
             options: [
-              'In Settings → Actions → General, which shows the effective scopes per job|||Ở Settings → Actions → General, nơi hiện quyền thực tế theo từng job',
-              'In the “GITHUB_TOKEN Permissions” group of the job’s Set up job log|||Trong nhóm “GITHUB_TOKEN Permissions” ở log Set up job của job',
-              'By running `echo $GITHUB_TOKEN | base64 -d` in a step|||Bằng cách chạy `echo $GITHUB_TOKEN | base64 -d` trong một bước',
-              'Only in the workflow file, since the file fully determines the scopes|||Chỉ trong tệp workflow, vì tệp quyết định trọn vẹn các quyền',
+              'The repository’s Settings → Actions → General page|||Trang Settings → Actions → General của repo',
+              'The job’s Set up job log under GITHUB_TOKEN Permissions|||Log Set up job của job ở mục GITHUB_TOKEN Permissions',
+              'The workflow run’s list of environment variables|||Danh sách biến môi trường của lượt chạy workflow',
+              'The workflow file’s top-level permissions block|||Khối permissions cấp cao nhất trong tệp workflow',
             ],
             correctIndex: 1,
             points: 1,
             explanation: 'EN: The runner prints the final result of all four layers (repository default, workflow, job, fork downgrade) in Set up job. The settings page shows only the repository default; the file alone is not enough because the default and the fork rule also apply; and decoding the token is neither possible nor something to print.|||VI: Runner in kết quả cuối cùng của cả bốn lớp (mặc định của kho, workflow, job, hạ cấp cho fork) trong Set up job. Trang cài đặt chỉ hiện mặc định của kho; chỉ đọc tệp là chưa đủ vì mặc định và luật fork cũng áp vào; còn giải mã token thì vừa không làm được vừa không nên in ra.',
           },
           {
-            question: 'On a PUBLIC repository, a job with `permissions: {}` runs `actions/checkout` and then reads the issue list with the token. What was measured?|||Trên một kho CÔNG KHAI, một job `permissions: {}` chạy `actions/checkout` rồi đọc danh sách issue bằng token. Đo được gì?',
+            question: 'In the lesson’s public repository trial, a job with permissions: {} runs actions/checkout and reads the public issue list. What happened?|||Trong phép thử repo công khai của bài, job với permissions: {} chạy actions/checkout và đọc danh sách issue công khai. Kết quả ra sao?',
             options: [
-              'Both succeed: none removes writes and private reads, not access to public data|||Cả hai thành công: none bỏ quyền ghi và đọc riêng tư, không bỏ quyền đọc dữ liệu công khai',
-              'Checkout fails with 403 because contents is none|||Checkout hỏng với 403 vì contents là none',
-              'Checkout succeeds but reading issues returns 403 because issues is none|||Checkout thành công nhưng đọc issue trả 403 vì issues là none',
-              'The job is skipped because a job must have at least one scope|||Job bị bỏ qua vì job phải có ít nhất một quyền',
+              'Both succeed because the data is public|||Cả hai thành công vì dữ liệu công khai',
+              'Checkout fails because contents is none|||Checkout lỗi vì contents là none',
+              'Checkout succeeds but the issues request gets 403|||Checkout thành công nhưng yêu cầu issues nhận 403',
+              'Both fail because the token has no read scopes|||Cả hai lỗi vì token không có quyền đọc',
             ],
             correctIndex: 0,
             points: 1,
             explanation: 'EN: Run 36006295870: the `{}` job checked out the code and the `issues: none` job read the issue list (`1`). A token with fewer scopes is never less able than an anonymous visitor, who can read a public repository. On a private repository the checkout would need `contents: read` — which is why you still list it.|||VI: Run 36006295870: job `{}` checkout được mã và job `issues: none` đọc được danh sách issue (`1`). Token ít quyền không bao giờ kém hơn một khách vô danh, mà khách vô danh đọc được kho công khai. Với kho riêng tư thì checkout cần `contents: read` — lý do bạn vẫn nên liệt kê nó.',
           },
           {
-            question: 'An AWS role trusts GitHub OIDC with the condition `sub` like `repo:my-org/app:*`. Why is this a problem?|||Một vai trò AWS tin OIDC của GitHub với điều kiện `sub` dạng `repo:my-org/app:*`. Vì sao đó là vấn đề?',
+            question: 'An AWS role trusts GitHub OIDC with sub matching repo:my-org/app:* and the usual token requirements. What is the risk?|||AWS role tin cậy GitHub OIDC với sub khớp repo:my-org/app:* và các điều kiện token thông thường. Rủi ro là gì?',
             options: [
-              'It is not: the repository name already limits access to trusted people|||Không phải vấn đề: tên kho đã giới hạn cho người đáng tin',
-              'The wildcard makes AWS skip the signature check|||Ký tự đại diện khiến AWS bỏ qua bước kiểm chữ ký',
-              'It only works for pull requests, so pushes to main cannot deploy|||Nó chỉ chạy với pull request, nên push lên main không deploy được',
-              'Any branch, pull request context or environment of that repository can assume the role — anyone who can push a branch|||Mọi nhánh, ngữ cảnh pull request hay environment của kho đó đều nhận được vai trò — ai push được một nhánh cũng vậy',
+              'The wildcard limits access to the default branch|||Wildcard giới hạn truy cập ở nhánh mặc định',
+              'The wildcard disables OIDC signature verification|||Wildcard tắt xác minh chữ ký OIDC',
+              'The wildcard permits pull requests but no pushes|||Wildcard cho phép pull request nhưng không cho push',
+              'The wildcard permits subjects from any branch|||Wildcard cho phép subject từ mọi nhánh',
             ],
             correctIndex: 3,
             points: 1,
             explanation: 'EN: The part after the repository is the context (`ref:…`, `environment:…`, `pull_request`). A wildcard accepts all of them. Pin it to `environment:production` (or a protected ref) and check `aud`. The signature is still verified — the problem is what the verified token is allowed to do.|||VI: Phần sau tên kho là ngữ cảnh (`ref:…`, `environment:…`, `pull_request`). Ký tự đại diện nhận tất cả. Hãy ghim tới `environment:production` (hoặc một ref được bảo vệ) và kiểm `aud`. Chữ ký vẫn được kiểm — vấn đề là token đã kiểm ấy được phép làm gì.',
           },
           {
-            question: 'A repository created in September 2026 requests an OIDC token on a push to branch `dev`. Which `sub` does it get by default?|||Một kho tạo tháng 9/2026 xin token OIDC khi push lên nhánh `dev`. Mặc định nó nhận `sub` nào?',
+            question: 'In the lesson’s example with immutable subject claims enabled, what sub is issued for a push to dev without an environment?|||Trong ví dụ của bài khi bật subject claim bất biến, sub nào được cấp cho push lên dev không dùng environment?',
             options: [
-              '`repo:owner/repo:ref:refs/heads/dev`|||`repo:owner/repo:ref:refs/heads/dev`',
-              '`repo:owner/repo:branch:dev`|||`repo:owner/repo:branch:dev`',
-              '`repo:owner@<owner-id>/repo@<repo-id>:ref:refs/heads/dev`|||`repo:owner@<ID-chủ-kho>/repo@<ID-kho>:ref:refs/heads/dev`',
-              '`https://github.com/owner/repo@dev`|||`https://github.com/owner/repo@dev`',
+              'repo:owner/repo:ref:refs/heads/dev|||repo:owner/repo:ref:refs/heads/dev',
+              'repo:owner/repo:branch:dev|||repo:owner/repo:branch:dev',
+              'repo:owner@<owner-id>/repo@<repo-id>:ref:refs/heads/dev|||repo:owner@<owner-id>/repo@<repo-id>:ref:refs/heads/dev',
+              'repo:owner@<owner-id>/repo@<repo-id>:environment:dev|||repo:owner@<owner-id>/repo@<repo-id>:environment:dev',
             ],
             correctIndex: 2,
             points: 1,
-            explanation: 'EN: Repositories created after 15/07/2026 carry immutable owner and repository IDs in `sub` (GitHub changelog 23/04/2026); the sandbox returned `repo:cuonghoang1103@125522434/ga-san-tap@1385223175:ref:refs/heads/ch06-bi-mat`. Option A is the classic format — still correct for older repositories such as api-backend, which is why it is tempting.|||VI: Kho tạo sau 15/07/2026 mang ID bất biến của chủ kho và kho trong `sub` (changelog GitHub 23/04/2026); sân tập trả về `repo:cuonghoang1103@125522434/ga-san-tap@1385223175:ref:refs/heads/ch06-bi-mat`. Phương án A là dạng cổ điển — vẫn đúng với kho cũ như api-backend, nên mới hấp dẫn.',
+            explanation: 'With immutable subject claims enabled, the subject contains both names and stable IDs. A branch push without an environment uses ref:refs/heads/dev. The environment form would apply to a job targeting that environment.|||Khi bật subject claim bất biến, subject chứa cả tên và ID ổn định. Push lên nhánh mà không dùng environment có phần ref:refs/heads/dev. Dạng environment dành cho job nhắm tới môi trường đó.',
           },
           {
             question: 'CH06_TRUNG exists as a repository secret (26 characters) and as a secret of environment `production` (33 characters). A job declares `environment: production`. What does it receive?|||CH06_TRUNG có ở dạng secret của kho (26 ký tự) và secret của environment `production` (33 ký tự). Một job khai `environment: production`. Nó nhận gì?',
             options: [
-              'The environment value (33) — the most specific level wins; a job without the environment gets the repository value (26)|||Giá trị của environment (33) — cấp cụ thể nhất thắng; job không khai environment nhận giá trị của kho (26)',
-              'The repository value (26), because repository secrets are read first when the run is queued|||Giá trị của kho (26), vì secret của kho được đọc trước lúc run xếp hàng',
-              'An empty string, because duplicate names cancel each other|||Chuỗi rỗng, vì trùng tên thì triệt tiêu nhau',
-              'The run fails at queue time with a duplicate-secret error|||Run hỏng ngay lúc xếp hàng với lỗi trùng secret',
+              'The environment value of 33 characters|||Giá trị 33 ký tự của environment',
+              'The repository value of 26 characters|||Giá trị 26 ký tự của repo',
+              'An empty string for the duplicated name|||Chuỗi rỗng vì tên bị trùng',
+              'A queue error for the duplicated name|||Lỗi hàng đợi vì tên bị trùng',
             ],
             correctIndex: 0,
             points: 1,
-            explanation: 'EN: Measured in run 36006295900 by printing the length: `khong-env` saw 26, `co-env` saw 33. Option B mixes up two true facts — repository secrets are read at queue time, environment secrets at job start — but the later, more specific value is what the job gets.|||VI: Đo ở run 36006295900 bằng cách in độ dài: `khong-env` thấy 26, `co-env` thấy 33. Phương án B trộn hai sự thật đúng — secret của kho đọc lúc xếp hàng, secret của environment đọc lúc job bắt đầu — nhưng thứ job nhận là giá trị cụ thể hơn, đọc sau.',
+            explanation: 'EN: Measured in run 36006295900 by printing the length: `khong-env` saw 26, `co-env` saw 33. “The repository value of 26 characters” mixes up two true facts — repository secrets are read at queue time, environment secrets at job start — but the later, more specific value is what the job gets.|||VI: Đo ở run 36006295900 bằng cách in độ dài: `khong-env` thấy 26, `co-env` thấy 33. “Giá trị 26 ký tự của repo” trộn hai sự thật đúng — secret của kho đọc lúc xếp hàng, secret của environment đọc lúc job bắt đầu — nhưng thứ job nhận là giá trị cụ thể hơn, đọc sau.',
           },
           {
-            question: 'The chapter’s grep audit reports 0 injection risks in api-backend; zizmor reports 4 high-confidence template-injection findings. Which explanation is right?|||Script soát bằng grep của chương báo 0 rủi ro injection ở api-backend; zizmor báo 4 phát hiện template-injection độ tin cao. Giải thích nào đúng?',
+            question: 'A grep audit checks github.event.* in a sample repo and reports no risks. zizmor finds four template injections. What explains the difference?|||Một lượt kiểm bằng grep tìm github.event.* trong repo mẫu và báo không có rủi ro. zizmor phát hiện bốn lỗi chèn biểu thức vào script. Vì sao?',
             options: [
-              'zizmor is wrong: only github.event.* can ever be attacker-controlled|||zizmor sai: chỉ github.event.* mới có thể do kẻ tấn công điều khiển',
-              'The grep script only searches for github.event.*; zizmor flags `\${{ inputs.version }}` expanded inside run: in desktop-release.yml|||Script grep chỉ tìm github.event.*; zizmor bắt `\${{ inputs.version }}` nở bên trong run: ở desktop-release.yml',
-              'The grep script missed them because of the macOS wc -l padding|||Script grep bỏ sót vì phần đệm của wc -l trên macOS',
-              'They are the 27 direct interpolations of the owner’s secrets from Lesson 6.1|||Đó là 27 lượt nội suy trực tiếp secret của chủ kho ở bài 6.1',
+              'zizmor checked only github.event values|||zizmor chỉ kiểm tra giá trị github.event',
+              'grep missed inputs.version inside run|||grep bỏ sót inputs.version trong run',
+              'grep missed lines due to the output of wc -l|||grep bỏ sót dòng do đầu ra của wc -l',
+              'zizmor flagged every reference to a secret|||zizmor đánh dấu mọi tham chiếu tới secret',
             ],
             correctIndex: 1,
             points: 1,
-            explanation: 'EN: zizmor treats any expression expanded into a shell script as a potential injection and rates confidence; the four findings are `inputs.version` in desktop-release.yml. The practical risk is low (only people with write access can dispatch), but the fix — move it to env: and use "$VER" — is cheap. The padding bug (C) affects alignment only, and secrets (D) are not attacker-controlled.|||VI: zizmor coi mọi biểu thức nở vào script shell là injection tiềm năng và chấm độ tin; bốn phát hiện là `inputs.version` ở desktop-release.yml. Rủi ro thực tế thấp (chỉ người có quyền ghi mới dispatch được), nhưng cách vá — đưa vào env: rồi dùng "$VER" — rất rẻ. Lỗi đệm (C) chỉ ảnh hưởng thẳng hàng, và secret (D) không do kẻ tấn công điều khiển.',
+            explanation: 'The grep pattern covers event fields but misses inputs.version. Directly inserting a workflow input into run can change the shell script before execution. The two checks cover different expressions.|||Mẫu grep tìm các trường sự kiện nhưng bỏ sót inputs.version. Chèn trực tiếp input của workflow vào run có thể thay đổi script shell trước khi thực thi. Hai phép kiểm bao quát các biểu thức khác nhau.',
           },
         ],
       },

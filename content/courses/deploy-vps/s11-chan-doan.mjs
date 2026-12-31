@@ -2723,10 +2723,10 @@ ${slide('dv-11', 30, 'Bảng tra nhanh Chương 11 (2/2): tài nguyên và nghi�
           {
             question: 'The deploy script exited 0. readlink -f /srv/app/hien-tai prints /srv/app/ban/v2, readlink /proc/$PID/cwd for the running app prints /srv/app/ban/v1, and the front door serves v1. In the four-step model, which step failed?|||Script deploy thoát 0. readlink -f /srv/app/hien-tai in ra /srv/app/ban/v2, readlink /proc/$PID/cwd của app đang chạy in ra /srv/app/ban/v1, và cửa trước phục vụ v1. Theo mô hình bốn bước, bước nào đã hỏng?',
             options: [
-              'Build — the v2 artifact was never produced|||Dựng — tạo tác v2 chưa bao giờ được tạo ra',
-              'Move — the v2 files never reached the server|||Chuyển — các tệp v2 chưa bao giờ tới máy chủ',
-              'Swap — the symlink moved but the process was never restarted, so it still runs from v1’s directory|||Tráo — symlink đã đổi nhưng tiến trình chưa được khởi động lại, nên nó vẫn chạy từ thư mục của v1',
-              'Prove — the smoke test is pointed at the wrong URL|||Chứng minh — phép kiểm khói đang chĩa sai URL',
+              'Build failed because no v2 artifact was created|||Build lỗi vì chưa tạo artifact v2',
+              'Transport failed because v2 never arrived|||Vận chuyển lỗi vì v2 chưa tới máy chủ',
+              'Swap failed because the app still runs from v1|||Bước tráo bản lỗi vì app vẫn chạy từ v1',
+              'Verification failed because the test used a wrong URL|||Xác minh lỗi vì test dùng sai URL',
             ],
             correctIndex: 2,
             points: 1,
@@ -2735,10 +2735,10 @@ ${slide('dv-11', 30, 'Bảng tra nhanh Chương 11 (2/2): tài nguyên và nghi�
           {
             question: 'You run npm ci on your Mac (arm64) and rsync the whole folder, node_modules included, to the Ubuntu VPS (amd64). The app crashes at start with an error about a native module built for the wrong platform. Which step is wrong, and what fixes it?|||Bạn chạy npm ci trên Mac (arm64) rồi rsync cả thư mục, kể cả node_modules, lên VPS Ubuntu (amd64). App sập ngay khi khởi động với lỗi một module native dựng cho sai nền tảng. Bước nào sai, và chữa bằng gì?',
             options: [
-              'Step 1, the artifact: build it for the target — npm ci on Linux (the VPS or CI) or an image built with --platform linux/amd64 — and never ship node_modules from a laptop|||Bước 1, tạo tác: dựng nó cho máy đích — npm ci trên Linux (VPS hoặc CI) hoặc ảnh dựng với --platform linux/amd64 — và đừng bao giờ gửi node_modules từ laptop',
-              'Step 2, transport: rsync damaged the binary files; add --checksum|||Bước 2, vận chuyển: rsync làm hỏng tệp nhị phân; thêm --checksum',
-              'Step 3, swap: the service must be restarted after rsync|||Bước 3, tráo: phải khởi động lại dịch vụ sau rsync',
-              'Step 4, prove: the smoke test ran before the app was ready|||Bước 4, chứng minh: kiểm khói chạy trước khi app sẵn sàng',
+              'Build the artifact for Linux amd64 on the target or in CI|||Build artifact cho Linux amd64 trên máy đích hoặc CI',
+              'Change transport to rsync --checksum to protect native files|||Đổi khâu vận chuyển sang rsync --checksum để bảo vệ tệp native',
+              'Restart the app after swapping the active release directory|||Khởi động lại app sau khi tráo thư mục bản đang chạy',
+              'Delay the smoke test until the application reports readiness|||Hoãn smoke test tới khi ứng dụng báo sẵn sàng',
             ],
             correctIndex: 0,
             points: 1,
@@ -2747,22 +2747,22 @@ ${slide('dv-11', 30, 'Bảng tra nhanh Chương 11 (2/2): tài nguyên và nghi�
           {
             question: 'An rsync straight into the live directory is cut by a network drop after 4 seconds. Users now get a mix of old and new files and some pages crash. Which design prevents this whole class of failure?|||Một lần rsync thẳng vào thư mục đang chạy bị mạng cắt sau 4 giây. Người dùng giờ nhận một mớ tệp cũ lẫn mới và vài trang sập. Thiết kế nào ngăn được cả lớp hỏng này?',
             options: [
-              'Add rsync --partial so an interrupted copy can resume|||Thêm rsync --partial để lần chép bị ngắt có thể chép tiếp',
-              'Use scp instead of rsync, since it copies whole files|||Dùng scp thay rsync, vì nó chép nguyên tệp',
-              'Add -z so the transfer finishes before the network drops|||Thêm -z để việc truyền xong trước khi mạng rớt',
-              'Upload into a new release directory, verify it, and only then switch with one atomic step such as a symlink swap|||Tải lên một thư mục bản phát hành MỚI, kiểm nó, rồi mới chuyển bằng MỘT bước nguyên tử như tráo symlink',
+              'Use --partial to resume the interrupted transfer in place|||Dùng --partial để tiếp tục truyền tại chỗ sau khi gián đoạn',
+              'Use scp to copy whole files directly into the live tree|||Dùng scp chép cả tệp trực tiếp vào cây đang chạy',
+              'Enable compression to reduce the duration of the transfer|||Bật nén để rút ngắn thời gian truyền',
+              'Stage and verify a new directory before an atomic switch|||Chép và kiểm tra thư mục mới trước khi chuyển bằng thao tác nguyên tử',
             ],
             correctIndex: 3,
             points: 1,
             explanation: 'EN: Interruptions will happen; the fix is making what users see change only at one atomic moment, after the copy is complete (Chapter 2 measured the half-old, half-new directory). --partial is tempting, but while the copy is resuming the live directory is still half old and half new; scp and -z only change how bytes travel, not when users see them.|||VI: Việc bị ngắt rồi sẽ xảy ra; cách chữa là làm cho thứ người dùng thấy chỉ đổi tại MỘT thời điểm nguyên tử, sau khi bản chép đã xong (Chương 2 đo thư mục nửa cũ nửa mới). --partial nghe hấp dẫn, nhưng trong lúc chép tiếp thì thư mục đang chạy vẫn nửa cũ nửa mới; scp và -z chỉ đổi cách byte đi, không đổi lúc người dùng thấy chúng.',
           },
           {
-            question: 'Every deploy restarts the app in place, and your request loop shows about 1.5 s of 502s — the time the app needs to boot. A teammate proposes shrinking the image so it boots in 0.8 s. Why is that not the fix, and what is?|||Mỗi lần deploy khởi động lại app tại chỗ, và vòng lặp request của bạn thấy khoảng 1,5 giây toàn 502 — đúng thời gian app cần để lên. Bạn cùng nhóm đề xuất thu nhỏ ảnh để app lên trong 0,8 giây. Vì sao đó không phải cách chữa, và cách chữa là gì?',
+            question: 'An in-place restart causes 1.5 seconds of HTTP 502. Which change removes the gap while the new app starts?|||Restart tại chỗ gây lỗi HTTP 502 trong 1,5 giây. Thay đổi nào loại bỏ khoảng gián đoạn khi ứng dụng mới khởi động?',
             options: [
-              'It is the fix: under one second, users do not notice|||Đó chính là cách chữa: dưới một giây thì người dùng không nhận ra',
-              'It only shortens the gap; start the new version alongside the old one, wait for its health check, switch the proxy, then drain the old one|||Nó chỉ rút ngắn khoảng trống; khởi động bản mới SONG SONG với bản cũ, chờ phép kiểm sức khoẻ của nó, chuyển proxy, rồi mới cho bản cũ chạy nốt',
-              'Set Restart=always so systemd brings the app back sooner|||Đặt Restart=always để systemd đưa app lên lại sớm hơn',
-              'Raise proxy_read_timeout so nginx waits for the new process|||Tăng proxy_read_timeout để nginx chờ tiến trình mới',
+              'Reduce startup time until users stop noticing the gap|||Rút ngắn thời gian khởi động tới khi người dùng không nhận ra',
+              'Run both versions until the new one is ready to serve|||Chạy song song hai bản tới khi bản mới sẵn sàng',
+              'Set Restart=always to reduce the delay before startup|||Đặt Restart=always để giảm độ trễ trước khi khởi động',
+              'Raise proxy_read_timeout so nginx waits for startup|||Tăng proxy_read_timeout để nginx chờ khởi động',
             ],
             correctIndex: 1,
             points: 1,
@@ -2771,10 +2771,10 @@ ${slide('dv-11', 30, 'Bảng tra nhanh Chương 11 (2/2): tài nguyên và nghi�
           {
             question: 'v2 renamed the environment variable DB_URL to DATABASE_URL in /opt/app/.env. v2 turns out broken, so you roll the artifact back to v1 in 140 ms — and v1 now exits 1 on start with "DB_URL undefined". What does this show?|||v2 đổi tên biến môi trường DB_URL thành DATABASE_URL trong /opt/app/.env. v2 hoá ra bị hỏng, nên bạn lùi tạo tác về v1 trong 140 ms — và giờ v1 thoát 1 ngay khi khởi động với "DB_URL undefined". Điều này cho thấy gì?',
             options: [
-              'The rollback script has a bug|||Script lùi bản có lỗi',
-              'The v1 artifact was corrupted on disk|||Tạo tác v1 bị hỏng trên đĩa',
-              'Configuration lives outside the artifact and did not roll back with it; rename config the expand/contract way, keeping both names until no running release needs the old one|||Cấu hình nằm NGOÀI tạo tác và không lùi theo nó; đổi tên cấu hình theo kiểu mở rộng/thu hẹp, giữ cả hai tên cho tới khi không bản nào đang chạy còn cần tên cũ',
-              'Environment variables should be baked into the image so they roll back together|||Biến môi trường nên được nướng vào ảnh để lùi cùng nhau',
+              'The rollback script restored the wrong artifact version|||Script rollback khôi phục sai phiên bản artifact',
+              'The previous artifact was damaged on the server disk|||Artifact trước bị hỏng trên đĩa máy chủ',
+              'The external config still uses the new variable name|||Cấu hình bên ngoài vẫn dùng tên biến mới',
+              'The image already contains the old variable value|||Image đã chứa giá trị biến cũ',
             ],
             correctIndex: 2,
             points: 1,
@@ -2783,7 +2783,7 @@ ${slide('dv-11', 30, 'Bảng tra nhanh Chương 11 (2/2): tài nguyên và nghi�
           {
             question: 'During a deploy the whole site freezes. pg_stat_activity shows your migration’s ALTER TABLE waiting for a lock held by a long report query, and dozens of ordinary SELECTs waiting behind the ALTER. What prevents this next time?|||Trong lúc deploy, cả website đứng hình. pg_stat_activity cho thấy câu ALTER TABLE của migration đang chờ một cái khoá do một truy vấn báo cáo dài giữ, và hàng chục câu SELECT bình thường xếp hàng sau câu ALTER. Điều gì ngăn được chuyện này lần sau?',
             options: [
-              'SET lock_timeout for the migration (a few seconds) so it gives up and retries instead of queueing everyone behind it|||SET lock_timeout cho migration (vài giây) để nó bỏ cuộc rồi thử lại thay vì bắt mọi người xếp hàng sau nó',
+              'Set a short lock_timeout on the migration’s database session|||Đặt lock_timeout ngắn cho phiên cơ sở dữ liệu của migration',
               'Give the migration a higher statement_timeout so it has time to finish|||Cho migration statement_timeout cao hơn để nó có thời gian chạy xong',
               'Restart PostgreSQL whenever a migration hangs|||Khởi động lại PostgreSQL mỗi khi migration bị treo',
               'Add an index on the table first|||Thêm một chỉ mục cho bảng trước',
@@ -2793,12 +2793,12 @@ ${slide('dv-11', 30, 'Bảng tra nhanh Chương 11 (2/2): tài nguyên và nghi�
             explanation: 'EN: ALTER TABLE needs an exclusive lock; while it waits, every later query on that table queues behind it, so one slow report freezes the site (Chapter 5 measured a 2,606 ms ALTER blocking 5 of 60 writes). lock_timeout bounds the damage. A higher statement_timeout is the tempting option, but it lets the ALTER wait even longer — the queue grows. Restarting the database turns a freeze into an outage.|||VI: ALTER TABLE cần khoá độc quyền; trong lúc nó chờ, mọi truy vấn sau đó trên bảng ấy xếp hàng sau nó, nên một báo cáo chậm làm đứng cả website (Chương 5 đo một câu ALTER 2.606 ms chặn 5 trên 60 lệnh ghi). lock_timeout giới hạn thiệt hại. statement_timeout cao hơn là phương án hấp dẫn, nhưng nó để câu ALTER chờ còn lâu hơn — hàng đợi càng dài. Khởi động lại CSDL biến đứng hình thành sập hẳn.',
           },
           {
-            question: 'v2’s migration dropped a column that v1 reads, and v2 is now writing wrong data. A teammate wants to roll back to v1 at once — "roll back first, diagnose later". What do you do?|||Migration của v2 đã XOÁ một cột mà v1 đọc, và v2 đang ghi dữ liệu sai. Bạn cùng nhóm muốn lùi về v1 ngay — "lùi trước, chẩn đoán sau". Bạn làm gì?',
+            question: 'v2 dropped a column that v1 needs and now writes bad data. Writes are paused. How do you recover without losing later valid records?|||v2 đã xoá cột v1 cần và đang ghi sai dữ liệu. Đã tạm dừng ghi. Làm sao khôi phục mà không mất bản ghi hợp lệ mới hơn?',
             options: [
-              'Roll back anyway — the rule has no exceptions|||Cứ lùi — quy tắc không có ngoại lệ',
-              'Restore last night’s database backup over production|||Phục hồi bản sao lưu CSDL đêm qua đè lên production',
-              'Stop the database until a fix is ready|||Dừng CSDL cho tới khi có bản sửa',
-              'This is the one exception: v1 cannot run on the current schema, so roll forward — ship a fix or re-add the column with a new migration — then clean the bad rows|||Đây là ngoại lệ DUY NHẤT: v1 không chạy được trên lược đồ hiện tại, nên đi tới — phát hành bản sửa hoặc thêm lại cột bằng một migration mới — rồi dọn các dòng sai',
+              'Restore v1 immediately against the current schema|||Khôi phục v1 ngay trên schema hiện tại',
+              'Restore last night’s backup over the live database|||Khôi phục backup đêm qua đè lên cơ sở dữ liệu đang chạy',
+              'Stop the database and keep the broken code running|||Dừng cơ sở dữ liệu và giữ mã lỗi đang chạy',
+              'Ship a compatible fix before repairing the data|||Đưa bản sửa tương thích lên trước khi sửa dữ liệu',
             ],
             correctIndex: 3,
             points: 1,
@@ -2807,10 +2807,10 @@ ${slide('dv-11', 30, 'Bảng tra nhanh Chương 11 (2/2): tài nguyên và nghi�
           {
             question: 'Your deploy script’s smoke test has passed on every deploy for three months, yet last week users got a broken page after a deploy. Before trusting the smoke test again, what is the single most useful thing to do?|||Phép kiểm khói trong script deploy đã đạt ở mọi lần deploy suốt ba tháng, vậy mà tuần trước người dùng vẫn gặp trang hỏng sau một lần deploy. Trước khi tin lại phép kiểm khói, việc hữu ích NHẤT là gì?',
             options: [
-              'Add more routes to the list|||Thêm nhiều route hơn vào danh sách',
-              'Break its target on purpose — stop the app, deploy a build missing a route — and confirm it turns red and the script rolls back|||Cố ý làm hỏng thứ nó kiểm — dừng app, deploy một bản thiếu route — và xác nhận nó chuyển ĐỎ và script lùi bản',
-              'Run it twice on every deploy|||Chạy nó hai lần mỗi lần deploy',
-              'Switch every check to curl -sf so any HTTP error fails it|||Chuyển mọi phép kiểm sang curl -sf để lỗi HTTP nào cũng làm nó hỏng',
+              'Add more routes without testing the failure path|||Thêm route mà không thử nhánh thất bại',
+              'Induce a failure and verify that the test catches it|||Chủ động gây lỗi rồi xác nhận test phát hiện được',
+              'Run the same smoke test twice after every deploy|||Chạy cùng smoke test hai lần sau mỗi deploy',
+              'Use curl -sf for every endpoint regardless of status|||Dùng curl -sf cho mọi endpoint bất kể mã trạng thái',
             ],
             correctIndex: 1,
             points: 1,
@@ -2819,10 +2819,10 @@ ${slide('dv-11', 30, 'Bảng tra nhanh Chương 11 (2/2): tài nguyên và nghi�
           {
             question: 'Pages take four seconds, /health is green, and the load average is modest. vmstat 1 shows si and so both in the thousands on every line after the first. What is happening, and what helps?|||Trang mất bốn giây, /health xanh, load average ở mức vừa phải. vmstat 1 cho thấy si và so đều hàng nghìn ở mọi dòng sau dòng đầu. Chuyện gì đang xảy ra, và cái gì giúp được?',
             options: [
-              'Swap thrashing: the working set no longer fits in RAM — cut memory use or add RAM; more CPU will not help|||Quẫy swap: tập dữ liệu đang dùng không còn vừa RAM — giảm dùng bộ nhớ hoặc thêm RAM; thêm CPU không giúp gì',
-              'CPU saturation: add cores|||Nghẽn CPU: thêm nhân',
-              'A failing disk: replace it|||Đĩa sắp hỏng: thay đĩa',
-              'Network latency: move the server closer to users|||Độ trễ mạng: dời máy chủ lại gần người dùng',
+              'Swap thrashing. Reduce memory use or add RAM.|||Swap liên tục. Giảm mức dùng bộ nhớ hoặc thêm RAM.',
+              'Disk failure. Replace the storage volume.|||Đĩa hỏng. Thay volume lưu trữ.',
+              'Network latency. Move closer to the users.|||Độ trễ mạng. Chuyển máy tới gần người dùng.',
+              'Network latency: move the server closer to users.|||Độ trễ mạng: dời máy chủ lại gần người dùng.',
             ],
             correctIndex: 0,
             points: 1,
@@ -2831,10 +2831,10 @@ ${slide('dv-11', 30, 'Bảng tra nhanh Chương 11 (2/2): tài nguyên và nghi�
           {
             question: 'The nightly backup job exits 0, the file has a plausible size, and pg_restore --list reads it without error. The group wants to write "backups: OK" in the hand-over checklist. What does "OK" actually require?|||Tác vụ sao lưu hằng đêm thoát 0, tệp có kích thước hợp lý, và pg_restore --list đọc nó không lỗi. Nhóm muốn ghi "sao lưu: OK" vào checklist bàn giao. "OK" thật sự đòi hỏi gì?',
             options: [
-              'Nothing more — three independent checks already passed|||Không gì thêm — ba phép kiểm độc lập đã đạt',
-              'Encrypting the file before storing it|||Mã hoá tệp trước khi cất',
-              'Keeping at least seven copies|||Giữ ít nhất bảy bản',
-              'A timed restore into a separate database, compared table by table against the source — a truncated dump once passed all three checks above and restored a 400,170-row table as empty|||Một lần phục hồi CÓ BẤM GIỜ vào một CSDL riêng, đối chiếu từng bảng với nguồn — một bản dump bị cắt cụt từng qua cả ba phép kiểm trên và phục hồi một bảng 400.170 dòng thành RỖNG',
+              'Verify the exit status and the archive’s listing|||Kiểm tra mã thoát và danh sách trong archive',
+              'Encrypt the file and verify the encrypted checksum|||Mã hoá tệp rồi xác minh checksum của bản mã hoá',
+              'Retain seven copies and compare their file sizes|||Giữ bảy bản sao rồi so sánh kích thước tệp',
+              'Restore separately and compare the recovered data|||Khôi phục riêng rồi đối chiếu dữ liệu đã phục hồi',
             ],
             correctIndex: 3,
             points: 1,

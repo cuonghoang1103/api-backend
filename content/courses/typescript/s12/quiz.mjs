@@ -21,10 +21,10 @@ export default {
       {
         question: 'A component is typed FC<{ code: string; seats: number }> and its body reads props.name. What does tsc say?|||Một component kiểu FC<{ code: string; seats: number }> và thân nó đọc props.name. tsc nói gì?',
         options: [
-          'TS2339: name does not exist on the props type — a typed component only exposes its declared props.|||TS2339: name không tồn tại trên kiểu props — một component có kiểu chỉ phơi các prop đã khai.',
-          'Nothing — props is always any.|||Không gì — props luôn là any.',
-          'TS2322.|||TS2322.',
-          'A runtime undefined.|||Một undefined lúc chạy.',
+          'TS2339 because props has no name field|||TS2339 vì props thiếu trường name',
+          'No error because props has type any|||Không lỗi vì props có kiểu any',
+          'TS2322 because name is optional|||TS2322 vì name là tuỳ chọn',
+          'TS18048 because props may be undefined|||TS18048 vì props có thể là undefined',
         ],
         correctIndex: 0,
         points: 1,
@@ -33,10 +33,10 @@ export default {
       {
         question: 'What is FC<Props> in this model?|||FC<Props> trong mô hình này là gì?',
         options: [
-          'A class that extends React.Component.|||Một class kế thừa React.Component.',
-          'A function taking one typed props object and returning an element — a component is just a function.|||Một hàm nhận một object props có kiểu và trả về một element — một component chỉ là một hàm.',
-          'A decorator on the props.|||Một decorator trên props.',
-          'Nothing at compile time.|||Không gì lúc biên dịch.',
+          'A class extending React.Component with typed props|||Class kế thừa React.Component với props đã định kiểu',
+          'A function from typed props to an element|||Hàm nhận props đã định kiểu và trả về phần tử',
+          'A function that returns a new props object|||Hàm trả về object props mới',
+          'A constructor for the component’s initial state|||Constructor tạo state ban đầu của component',
         ],
         correctIndex: 1,
         points: 1,
@@ -45,10 +45,10 @@ export default {
       {
         question: 'A component typed FC<{ code: string; seats: number }> is called with only { code }. What does tsc say?|||Một component kiểu FC<{ code: string; seats: number }> được gọi với chỉ { code }. tsc nói gì?',
         options: [
-          'Nothing — extra props are optional.|||Không gì — prop thừa là tuỳ chọn.',
-          'TS2339.|||TS2339.',
-          'TS2741: seats is missing — the props type enforces every required prop at the call site.|||TS2741: thiếu seats — kiểu props ép mọi prop bắt buộc tại chỗ gọi.',
-          'A runtime error only.|||Chỉ một lỗi lúc chạy.',
+          'No error because props are optional|||Không lỗi vì props là tuỳ chọn',
+          'TS2339 because code is not declared|||TS2339 vì code chưa được khai báo',
+          'TS2741 because seats is missing|||TS2741 vì thiếu seats',
+          'TS2353 because code is an extra prop|||TS2353 vì code là prop thừa',
         ],
         correctIndex: 2,
         points: 1,
@@ -57,10 +57,10 @@ export default {
       {
         question: 'const [count, setCount] = useState(0); setCount("three"). What does tsc say?|||const [count, setCount] = useState(0); setCount("three"). tsc nói gì?',
         options: [
-          'Nothing — the setter accepts anything.|||Không gì — setter nhận gì cũng được.',
-          'It converts "three" to a number.|||Nó ép "three" thành số.',
-          'TS2322.|||TS2322.',
-          'TS2345: string is not assignable to number — the setter is typed from the initial value.|||TS2345: string không gán được cho number — setter được gõ kiểu từ giá trị đầu.',
+          'No error because the setter accepts any|||Không lỗi vì setter nhận any',
+          'No error because the setter coerces strings|||Không lỗi vì setter tự chuyển chuỗi',
+          'TS2322 on the initial state|||TS2322 ở giá trị ban đầu',
+          'TS2345 on the string passed to the setter|||TS2345 ở chuỗi truyền vào setter',
         ],
         correctIndex: 3,
         points: 1,
@@ -69,10 +69,10 @@ export default {
       {
         question: 'const [user] = useState<User | null>(null); then user.name. What does tsc say?|||const [user] = useState<User | null>(null); rồi user.name. tsc nói gì?',
         options: [
-          'TS18047: user is possibly null — the loading state must be handled before you read the user.|||TS18047: user có thể là null — trạng thái loading phải được xử lý trước khi đọc user.',
-          'Nothing — user is a User.|||Không gì — user là một User.',
-          'TS2339.|||TS2339.',
-          'A runtime crash only.|||Chỉ một cú sập lúc chạy.',
+          'TS18047 because user may be null|||TS18047 vì user có thể là null',
+          'No error because user has type User|||Không lỗi vì user có kiểu User',
+          'TS2339 because User lacks name|||TS2339 vì User thiếu name',
+          'TS18048 because user may be undefined|||TS18048 vì user có thể là undefined',
         ],
         correctIndex: 0,
         points: 1,
@@ -81,10 +81,10 @@ export default {
       {
         question: 'Why write useState<User | null>(null) instead of useState(null)?|||Vì sao viết useState<User | null>(null) thay vì useState(null)?',
         options: [
-          'They are identical.|||Chúng giống hệt.',
-          'useState(null) infers the type as just null, so the setter rejects every real user; the explicit generic allows a User later.|||useState(null) suy kiểu chỉ là null, nên setter từ chối mọi user thật; generic tường minh cho phép một User về sau.',
-          'null is not allowed as an initial value.|||null không được phép làm giá trị đầu.',
-          'To make it run faster.|||Để nó chạy nhanh hơn.',
+          'Both forms infer User from future calls to the setter|||Cả hai dạng đều suy ra User từ các lần gọi setter sau',
+          'The explicit union lets the setter accept a User later|||Union tường minh cho phép setter nhận User về sau',
+          'The explicit union converts null to an empty User|||Union tường minh chuyển null thành User rỗng',
+          'The explicit union prevents the state from becoming null|||Union tường minh ngăn state trở thành null',
         ],
         correctIndex: 1,
         points: 1,
@@ -93,10 +93,10 @@ export default {
       {
         question: 'For e: ChangeEvent, a handler does const n: number = e.target.value. What does tsc say?|||Với e: ChangeEvent, một handler làm const n: number = e.target.value. tsc nói gì?',
         options: [
-          'Nothing — value is a number.|||Không gì — value là một number.',
-          'TS2339.|||TS2339.',
-          'TS2322: string is not assignable to number — an input value is always a string, so parse it with Number().|||TS2322: string không gán được cho number — value của một input luôn là một string, nên phân tích bằng Number().',
-          'A runtime error only.|||Chỉ một lỗi lúc chạy.',
+          'No error because value is numeric|||Không lỗi vì value là số',
+          'TS2339 because target lacks value|||TS2339 vì target thiếu value',
+          'TS2322 because value is a string|||TS2322 vì value là chuỗi',
+          'TS18048 because target is optional|||TS18048 vì target là tuỳ chọn',
         ],
         correctIndex: 2,
         points: 1,
@@ -105,10 +105,10 @@ export default {
       {
         question: 'For e: ChangeEvent, a handler reads e.value (not e.target.value). What does tsc say?|||Với e: ChangeEvent, một handler đọc e.value (không phải e.target.value). tsc nói gì?',
         options: [
-          'Nothing — value is on the event.|||Không gì — value nằm trên sự kiện.',
-          'TS2322.|||TS2322.',
-          'A runtime undefined.|||Một undefined lúc chạy.',
-          'TS2339: value does not exist on ChangeEvent — the value is nested under target.|||TS2339: value không tồn tại trên ChangeEvent — value nằm trong target.',
+          'No error because e has a value field|||Không lỗi vì e có trường value',
+          'TS2322 because value is a string|||TS2322 vì value là chuỗi',
+          'TS18048 because e may be undefined|||TS18048 vì e có thể là undefined',
+          'TS2339 because e lacks value|||TS2339 vì e thiếu value',
         ],
         correctIndex: 3,
         points: 1,
@@ -117,10 +117,10 @@ export default {
       {
         question: 'const ctx = createContext<Theme | null>(null); const t = useContext(ctx); then t.color. What does tsc say?|||const ctx = createContext<Theme | null>(null); const t = useContext(ctx); rồi t.color. tsc nói gì?',
         options: [
-          'TS18047: t is possibly null — you must handle the no-provider case before reading the value.|||TS18047: t có thể là null — phải xử lý trường hợp không-provider trước khi đọc giá trị.',
-          'Nothing — the default is always present.|||Không gì — mặc định luôn có.',
-          'TS2322.|||TS2322.',
-          'It returns undefined at runtime.|||Nó trả undefined lúc chạy.',
+          'TS18047 because t may be null|||TS18047 vì t có thể là null',
+          'No error because the default is a Theme|||Không lỗi vì mặc định là Theme',
+          'TS2322 because color must be a string|||TS2322 vì color phải là chuỗi',
+          'TS18048 because t may be undefined|||TS18048 vì t có thể là undefined',
         ],
         correctIndex: 0,
         points: 1,
@@ -129,10 +129,10 @@ export default {
       {
         question: 'In <List items={[1, 2, 3]} render={(n) => ...} /> with List<T>, what is n’s type?|||Trong <List items={[1, 2, 3]} render={(n) => ...} /> với List<T>, kiểu của n là gì?',
         options: [
-          'any.|||any.',
-          'unknown.|||unknown.',
-          'number — T is inferred from items, so the render callback is typed to match.|||number — T được suy từ items, nên callback render được gõ kiểu khớp theo.',
-          'string.|||string.',
+          'any|||any',
+          'unknown|||unknown',
+          'number|||number',
+          'string|||string',
         ],
         correctIndex: 2,
         points: 1,

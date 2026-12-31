@@ -1,0 +1,360 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-4-1-doc-du-lieu",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-4-1-doc-du-lieu"
+  },
+  "exercises": [
+    {
+      "title": "The zeros that vanished",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A pharmacy exports medicine codes that start with zeros. One reading lets pandas guess the types, the other keeps the codes as text. One weight is missing in the file.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>guessed.code.tolist()</code>, <code>kept.code.tolist()</code>, <code>(len(kept), int(kept.weight.count()))</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà thuốc xuất mã thuốc có số 0 ở đầu. Một lần đọc để pandas tự đoán kiểu, lần kia giữ mã ở dạng chữ. Trong tệp có 1 khối lượng bị trống.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>guessed.code.tolist()</code>, <code>kept.code.tolist()</code>, <code>(len(kept), int(kept.weight.count()))</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Look at how each call treats the code column.|||Bạn xem mỗi lệnh đọc xử lý cột code thế nào.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from io import StringIO\nimport pandas as pd\ntext = \"code,weight\\n007,2.5\\n012,\\n040,1.5\\n\"\nguessed = pd.read_csv(StringIO(text))\nkept = pd.read_csv(StringIO(text), dtype={\"code\": str})\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from io import StringIO\nimport pandas as pd\ntext = \"code,weight\\n007,2.5\\n012,\\n040,1.5\\n\"\nguessed = pd.read_csv(StringIO(text))\nkept = pd.read_csv(StringIO(text), dtype={\"code\": str})\n\ndef predict():\n    return ([7, 12, 40], ['007', '012', '040'], (3, 2))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>After guessing, 7 no longer matches 007 in the stock table and the join finds nothing. The file is fine, the reading was wrong. Declare identifiers as text, then compare the number of rows with the source before any modelling.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi để máy tự đoán, mã 7 không còn khớp với 007 trong bảng kho nên ghép bảng chẳng ra gì. Tệp vẫn tốt, lỗi nằm ở cách đọc. Bạn khai báo cột mã là chữ rồi so số dòng với nguồn trước khi làm mô hình.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "pandas"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · guessed.code.tolist() · Look at how each call treats the code column.",
+              "vi": "predict()[0] · guessed.code.tolist() · Bạn xem mỗi lệnh đọc xử lý cột code thế nào."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "[7, 12, 40]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · kept.code.tolist() · Look at how each call treats the code column.",
+              "vi": "predict()[1] · kept.code.tolist() · Bạn xem mỗi lệnh đọc xử lý cột code thế nào."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "['007', '012', '040']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · (len(kept), int(kept.weight.count())) · Look at how each call treats the code column.",
+              "vi": "predict()[2] · (len(kept), int(kept.weight.count())) · Bạn xem mỗi lệnh đọc xử lý cột code thế nào."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Look at how each call treats the code column.",
+              "vi": "predict() · Bạn xem mỗi lệnh đọc xử lý cột code thế nào."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "([7, 12, 40], ['007', '012', '040'], (3, 2))"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "pandas reads unquoted digits as numbers here.|||Ở đây pandas đọc dãy chữ số thành số."
+        },
+        {
+          "loi": "count skips the missing weight.|||count bỏ qua khối lượng bị trống."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "An export with semicolons",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A cheese market sends a file separated by semicolons. A first reading put everything into one column. The team wants a short check sheet before anyone uses the numbers.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>check_sheet(text)</code> in <code>main.py</code>. text is a CSV text with a header line, the separator ; and exactly the columns code, day, kg. code must stay text. day is written YYYY-MM-DD. kg is a decimal number written with a dot and may be empty.</li>\n  <li>Return (codes, rows, measured, first day, total kg). codes is the list of codes in file order. rows is the number of data rows. measured is the number of rows with a kg value.</li>\n  <li>first day is the earliest day as text YYYY-MM-DD. total kg is the sum of the measured values as a float.</li>\n  <li>There is at least one data row and at least one kg value.</li>\n  <li>Already installed: pandas 3.0.2.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import check_sheet; print(check_sheet('code;day;kg\\n0071;2026-03-09;1.5\\n0105;2026-03-02;\\n0071;2026-04-01;2.25'))\"</code>. Expect <code>(['0071', '0105', '0071'], 3, 2, '2026-03-02', 3.75)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chợ phô mai gửi tệp ngăn cách bằng dấu chấm phẩy. Lần đọc đầu dồn mọi thứ vào một cột. Đội cần một phiếu kiểm ngắn trước khi ai đó dùng số liệu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>check_sheet(text)</code> trong <code>main.py</code>. text là văn bản CSV có dòng tiêu đề, dấu ngăn cách ; và đúng 3 cột code, day, kg. code phải giữ ở dạng chữ. day viết theo dạng YYYY-MM-DD. kg là số thập phân dùng dấu chấm và có thể trống.</li>\n  <li>Trả tuple (danh sách mã, số dòng, số dòng có cân, ngày đầu, tổng kg). Danh sách mã theo thứ tự trong tệp. Số dòng đếm các dòng dữ liệu. Số dòng có cân đếm các dòng có giá trị kg.</li>\n  <li>Ngày đầu là ngày sớm nhất, viết dạng chữ YYYY-MM-DD. Tổng kg là tổng các giá trị đã đo, kiểu float.</li>\n  <li>Luôn có ít nhất 1 dòng dữ liệu và ít nhất 1 giá trị kg.</li>\n  <li>Đã cài sẵn pandas 3.0.2.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import check_sheet; print(check_sheet('code;day;kg\\n0071;2026-03-09;1.5\\n0105;2026-03-02;\\n0071;2026-04-01;2.25'))\"</code>. Kết quả cần thấy là <code>(['0071', '0105', '0071'], 3, 2, '2026-03-02', 3.75)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "check_sheet('code;day;kg\\n0071;2026-03-09;1.5\\n0105;2026-03-02;\\n0071;2026-04-01;2.25')",
+          "output": "(['0071', '0105', '0071'], 3, 2, '2026-03-02', 3.75)",
+          "explanation": null
+        },
+        {
+          "input": "check_sheet('code;day;kg\\n9;2026-12-31;4')",
+          "output": "(['9'], 1, 1, '2026-12-31', 4.0)",
+          "explanation": null
+        },
+        {
+          "input": "check_sheet('code;day;kg\\n00;2027-01-02;0\\n01;2026-02-28;0.5\\n02;2026-11-05;')",
+          "output": "(['00', '01', '02'], 3, 2, '2026-02-28', 0.5)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Tell the reader the separator before anything else.|||Bạn báo dấu ngăn cách cho lệnh đọc trước tiên.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def check_sheet(text):\n    from io import StringIO\n    import pandas as pd\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def check_sheet(text):\n    from io import StringIO\n    import pandas as pd\n    df = pd.read_csv(StringIO(text), sep=';', dtype={'code': str}, parse_dates=['day'])\n    first = df['day'].min().strftime('%Y-%m-%d')\n    return df['code'].tolist(), len(df), int(df['kg'].count()), first, float(df['kg'].sum())\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three rows arrived and only two have a weight. A mean over two values is not a mean over the market. Before training, the team should ask why the weight is missing and keep that row visible in the report.</p>",
+      "solutionExplanationHtmlVi": "<p>Có 3 dòng mà chỉ 2 dòng ghi khối lượng. Trung bình trên 2 giá trị chưa phải trung bình của cả chợ. Trước khi dạy mô hình, đội nên hỏi vì sao thiếu số cân và giữ dòng đó trong báo cáo.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "pandas"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "check_sheet('code;day;kg\\n0071;2026-03-09;1.5\\n0105;2026-03-02;\\n0071;2026-04-01;2.25') · Tell the reader the separator before anything else.",
+              "vi": "check_sheet('code;day;kg\\n0071;2026-03-09;1.5\\n0105;2026-03-02;\\n0071;2026-04-01;2.25') · Bạn báo dấu ngăn cách cho lệnh đọc trước tiên."
+            },
+            "goi": "check_sheet('code;day;kg\\n0071;2026-03-09;1.5\\n0105;2026-03-02;\\n0071;2026-04-01;2.25')",
+            "saiSo": 1e-8,
+            "mongDoi": "(['0071', '0105', '0071'], 3, 2, '2026-03-02', 3.75)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "check_sheet('code;day;kg\\n9;2026-12-31;4') · Tell the reader the separator before anything else.",
+              "vi": "check_sheet('code;day;kg\\n9;2026-12-31;4') · Bạn báo dấu ngăn cách cho lệnh đọc trước tiên."
+            },
+            "goi": "check_sheet('code;day;kg\\n9;2026-12-31;4')",
+            "saiSo": 1e-8,
+            "mongDoi": "(['9'], 1, 1, '2026-12-31', 4.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "check_sheet('code;day;kg\\n00;2027-01-02;0\\n01;2026-02-28;0.5\\n02;2026-11-05;') · Tell the reader the separator before anything else.",
+              "vi": "check_sheet('code;day;kg\\n00;2027-01-02;0\\n01;2026-02-28;0.5\\n02;2026-11-05;') · Bạn báo dấu ngăn cách cho lệnh đọc trước tiên."
+            },
+            "goi": "check_sheet('code;day;kg\\n00;2027-01-02;0\\n01;2026-02-28;0.5\\n02;2026-11-05;')",
+            "saiSo": 1e-8,
+            "mongDoi": "(['00', '01', '02'], 3, 2, '2026-02-28', 0.5)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep the codes as text.|||Bạn giữ mã ở dạng chữ."
+        },
+        {
+          "loi": "A measured 0 still counts, an empty cell does not.|||Số cân bằng 0 vẫn được đếm, ô trống thì chưa."
+        },
+        {
+          "loi": "Find the earliest day, not the first line.|||Bạn tìm ngày sớm nhất, không lấy dòng đầu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two exports, one collection",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A museum receives the same collection from two systems, in different row orders. A quick look says they differ. The curator wants to know whether anything really changed.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>compare_exports(a, b)</code> in <code>main.py</code>. a and b are CSV texts with the header id,room and comma separators. Read both columns as text. Every id appears once within a text and no cell is empty.</li>\n  <li>Return (same, only in a, only in b, moved). only in a and only in b list the ids found in just one text. moved lists the ids found in both with different rooms. All three lists are sorted as text.</li>\n  <li>same is True when all three lists are empty. Row order never matters.</li>\n  <li>Already installed: pandas 3.0.2.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import compare_exports; print(compare_exports('id,room\\n012,East\\n007,West\\n100,Hall', 'id,room\\n007,West\\n100,Attic\\n12,East'))\"</code>. Expect <code>(False, ['012'], ['12'], ['100'])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bảo tàng nhận cùng một bộ sưu tập từ hai hệ thống, thứ tự dòng khác nhau. Nhìn lướt thì tưởng khác. Người phụ trách muốn biết có gì thật sự thay đổi không.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>compare_exports(a, b)</code> trong <code>main.py</code>. a và b là văn bản CSV có tiêu đề id,room và dấu phẩy ngăn cách. Bạn đọc cả hai cột dưới dạng chữ. Trong mỗi văn bản, mỗi id chỉ xuất hiện 1 lần và ô nào cũng có giá trị.</li>\n  <li>Trả tuple (giống nhau, chỉ có ở a, chỉ có ở b, đổi phòng). Hai danh sách giữa gồm các id chỉ có ở một bên. Danh sách đổi phòng gồm các id có ở cả hai bên nhưng khác room. Cả 3 danh sách xếp theo thứ tự chữ.</li>\n  <li>Cờ giống nhau là True khi cả 3 danh sách đều rỗng. Thứ tự dòng không ảnh hưởng.</li>\n  <li>Đã cài sẵn pandas 3.0.2.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import compare_exports; print(compare_exports('id,room\\n012,East\\n007,West\\n100,Hall', 'id,room\\n007,West\\n100,Attic\\n12,East'))\"</code>. Kết quả cần thấy là <code>(False, ['012'], ['12'], ['100'])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "compare_exports('id,room\\n012,East\\n007,West\\n100,Hall', 'id,room\\n007,West\\n100,Attic\\n12,East')",
+          "output": "(False, ['012'], ['12'], ['100'])",
+          "explanation": null
+        },
+        {
+          "input": "compare_exports('id,room\\n2,A\\n1,B', 'id,room\\n1,B\\n2,A')",
+          "output": "(True, [], [], [])",
+          "explanation": null
+        },
+        {
+          "input": "compare_exports('id,room\\n5,A\\n3,B', 'id,room\\n5,A')",
+          "output": "(False, ['3'], [], [])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Use the id as the key for every comparison.|||Bạn dùng id làm khoá cho mọi phép so.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def compare_exports(a, b):\n    from io import StringIO\n    import pandas as pd\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def compare_exports(a, b):\n    from io import StringIO\n    import pandas as pd\n    left, right = (pd.read_csv(StringIO(t), dtype=str).set_index('id')['room'] for t in (a, b))\n    only_a = sorted(set(left.index)-set(right.index))\n    only_b = sorted(set(right.index)-set(left.index))\n    both = left.index.intersection(right.index)\n    moved = sorted(i for i in both if left[i] != right[i])\n    return not (only_a or only_b or moved), only_a, only_b, moved\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One object changed rooms, and one code lost its zero on the way. A model joined on that code would lose the object’s history. The curator should fix the export and keep this comparison as a check that runs before every training job.</p>",
+      "solutionExplanationHtmlVi": "<p>Một hiện vật đổi phòng, và một mã bị rơi số 0 trên đường đi. Mô hình ghép bảng theo mã đó sẽ mất lịch sử của hiện vật. Người phụ trách nên sửa bản xuất và giữ phép so này làm bước kiểm trước mỗi lần dạy mô hình.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "pandas"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_exports('id,room\\n012,East\\n007,West\\n100,Hall', 'id,room\\n007,West\\n100,Attic\\n12,East') · Use the id as the key for every comparison.",
+              "vi": "compare_exports('id,room\\n012,East\\n007,West\\n100,Hall', 'id,room\\n007,West\\n100,Attic\\n12,East') · Bạn dùng id làm khoá cho mọi phép so."
+            },
+            "goi": "compare_exports('id,room\\n012,East\\n007,West\\n100,Hall', 'id,room\\n007,West\\n100,Attic\\n12,East')",
+            "saiSo": 1e-8,
+            "mongDoi": "(False, ['012'], ['12'], ['100'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_exports('id,room\\n2,A\\n1,B', 'id,room\\n1,B\\n2,A') · Use the id as the key for every comparison.",
+              "vi": "compare_exports('id,room\\n2,A\\n1,B', 'id,room\\n1,B\\n2,A') · Bạn dùng id làm khoá cho mọi phép so."
+            },
+            "goi": "compare_exports('id,room\\n2,A\\n1,B', 'id,room\\n1,B\\n2,A')",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, [], [], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_exports('id,room\\n5,A\\n3,B', 'id,room\\n5,A') · Use the id as the key for every comparison.",
+              "vi": "compare_exports('id,room\\n5,A\\n3,B', 'id,room\\n5,A') · Bạn dùng id làm khoá cho mọi phép so."
+            },
+            "goi": "compare_exports('id,room\\n5,A\\n3,B', 'id,room\\n5,A')",
+            "saiSo": 1e-8,
+            "mongDoi": "(False, ['3'], [], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_exports('id,room\\n1,01', 'id,room\\n1,1') · Use the id as the key for every comparison.",
+              "vi": "compare_exports('id,room\\n1,01', 'id,room\\n1,1') · Bạn dùng id làm khoá cho mọi phép so."
+            },
+            "goi": "compare_exports('id,room\\n1,01', 'id,room\\n1,1')",
+            "saiSo": 1e-8,
+            "mongDoi": "(False, [], [], ['1'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_exports('id,room\\n1,A', 'id,room\\n1,A\\n10,B\\n9,C') · Use the id as the key for every comparison.",
+              "vi": "compare_exports('id,room\\n1,A', 'id,room\\n1,A\\n10,B\\n9,C') · Bạn dùng id làm khoá cho mọi phép so."
+            },
+            "goi": "compare_exports('id,room\\n1,A', 'id,room\\n1,A\\n10,B\\n9,C')",
+            "saiSo": 1e-8,
+            "mongDoi": "(False, [], ['10', '9'], [])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "012 and 12 are different codes.|||012 và 12 là hai mã khác nhau."
+        },
+        {
+          "loi": "Row order alone is not a change.|||Chỉ khác thứ tự dòng thì chưa phải thay đổi."
+        },
+        {
+          "loi": "Match rooms by id, not by position.|||Bạn so phòng theo id, không theo vị trí."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

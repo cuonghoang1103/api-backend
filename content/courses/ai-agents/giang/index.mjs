@@ -61,6 +61,10 @@ import G10_1 from './agt-10-1.mjs';
 import G10_2 from './agt-10-2.mjs';
 import G10_3 from './agt-10-3.mjs';
 import G10_4 from './agt-10-4.mjs';
+import G11_1 from './agt-11-1.mjs';
+import G11_2 from './agt-11-2.mjs';
+import G11_3 from './agt-11-3.mjs';
+import G11_4 from './agt-11-4.mjs';
 
 export const GIANG = {
   'agt-0-1-vong-lap-agent': G00_1,
@@ -125,4 +129,8 @@ export const GIANG = {
   'agt-10-2-xay-agent': G10_2,
   'agt-10-3-xay-eval': G10_3,
   'agt-10-4-tong-ket': G10_4,
+  'agt-11-1-luu-va-chay-tiep': G11_1,
+  'agt-11-2-dung-mot-lan': G11_2,
+  'agt-11-3-cho-duyet-qua-dem': G11_3,
+  'agt-11-4-lab': G11_4,
 };

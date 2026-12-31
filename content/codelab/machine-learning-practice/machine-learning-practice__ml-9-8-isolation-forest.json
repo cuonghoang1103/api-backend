@@ -1,0 +1,487 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-9-8-isolation-forest",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-9-8-isolation-forest"
+  },
+  "exercises": [
+    {
+      "title": "How strange is this rattle?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>An escalator normally vibrates at levels 10 to 12. The technician turns each new reading into a z-score with the mean and spread of normal days, and checks readings whose size is above 3.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>z(15)</code>, <code>z(8)</code>, <code>[abs(z(x)) &gt; 3 for x in (15, 8, 7)]</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Thang cuốn thường rung ở mức 10 tới 12. Thợ đổi mỗi số đo mới thành điểm z bằng trung bình và độ trải của những ngày bình thường, rồi kiểm các số đo có độ lớn vượt 3.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>z(15)</code>, <code>z(8)</code>, <code>[abs(z(x)) &gt; 3 for x in (15, 8, 7)]</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Find the mean and the spread before scoring anything.|||Bạn tìm trung bình và độ trải trước khi chấm số nào.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "normal = [10, 10, 12, 12]\nmean = sum(normal)/len(normal)\nspread = (sum((x - mean)**2 for x in normal)/len(normal))**0.5\ndef z(x):\n    return (x - mean)/spread\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "normal = [10, 10, 12, 12]\nmean = sum(normal)/len(normal)\nspread = (sum((x - mean)**2 for x in normal)/len(normal))**0.5\ndef z(x):\n    return (x - mean)/spread\n\ndef predict():\n    return (4.0, -3.0, [True, False, True])\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Readings 15 and 7 are checked and 8 just escapes. The limit of 3 is a habit, not a law of machines. Four normal readings are far too few, and an escalator stuck at 11 for hours would never be flagged by this rule.</p>",
+      "solutionExplanationHtmlVi": "<p>Số đo 15 và 7 được kiểm, còn 8 vừa đủ thoát. Mốc 3 là thói quen chứ không phải quy luật của máy móc. Bốn số đo bình thường là quá ít, và một chiếc thang bị treo ở mức 11 suốt nhiều giờ cũng chẳng bao giờ bị luật này gọi tên.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · z(15) · Find the mean and the spread before scoring anything.",
+              "vi": "predict()[0] · z(15) · Bạn tìm trung bình và độ trải trước khi chấm số nào."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "4.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · z(8) · Find the mean and the spread before scoring anything.",
+              "vi": "predict()[1] · z(8) · Bạn tìm trung bình và độ trải trước khi chấm số nào."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "-3.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · [abs(z(x)) > 3 for x in (15, 8, 7)] · Find the mean and the spread before scoring anything.",
+              "vi": "predict()[2] · [abs(z(x)) > 3 for x in (15, 8, 7)] · Bạn tìm trung bình và độ trải trước khi chấm số nào."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "[True, False, True]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Find the mean and the spread before scoring anything.",
+              "vi": "predict() · Bạn tìm trung bình và độ trải trước khi chấm số nào."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(4.0, -3.0, [True, False, True])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A quiet escalator has a negative z-score.|||Thang rung ít hơn thường lệ có điểm z âm."
+        },
+        {
+          "loi": "A size of exactly 3 is not above 3.|||Độ lớn đúng bằng 3 thì chưa vượt 3."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Six alarms, one broken door",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A cold truck sends an alarm every few minutes while its door is open. The night guard can check only a few cases, and one door has already filled the whole list.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>cases(alarms, quiet)</code> in <code>main.py</code>. alarms is a list of (truck, minute) in any order, minute is an int. quiet is a positive int.</li>\n  <li>Two alarms of the same truck that follow each other in time belong to one case when the later minute minus the earlier minute is at most quiet. Otherwise a new case starts. Different trucks never share a case. Repeated identical alarms count separately.</li>\n  <li>Return a list of (truck, first minute, last minute, number of alarms), sorted by first minute, then by truck name.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import cases; print(cases([('T2',30),('T1',5),('T1',9),('T1',40),('T1',14),('T2',31)], 5))\"</code>. Expect <code>[('T1', 5, 14, 3), ('T2', 30, 31, 2), ('T1', 40, 40, 1)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xe đông lạnh cứ vài phút lại báo động khi cửa còn hở. Người trực đêm chỉ kiểm được vài vụ, mà một cánh cửa đã chiếm hết cả danh sách.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>cases(alarms, quiet)</code> trong <code>main.py</code>. alarms là danh sách cặp (xe, phút) theo thứ tự bất kỳ, phút là int. quiet là số nguyên dương.</li>\n  <li>Hai lần báo liền nhau theo thời gian của cùng một xe thuộc một vụ khi phút sau trừ phút trước không quá quiet. Ngược lại thì bắt đầu vụ mới. Xe khác nhau không bao giờ chung vụ. Các lần báo trùng hệt nhau được đếm riêng.</li>\n  <li>Trả danh sách bộ bốn (xe, phút đầu, phút cuối, số lần báo), xếp theo phút đầu rồi tới tên xe.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import cases; print(cases([('T2',30),('T1',5),('T1',9),('T1',40),('T1',14),('T2',31)], 5))\"</code>. Kết quả cần thấy là <code>[('T1', 5, 14, 3), ('T2', 30, 31, 2), ('T1', 40, 40, 1)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "cases([('T2',30),('T1',5),('T1',9),('T1',40),('T1',14),('T2',31)], 5)",
+          "output": "[('T1', 5, 14, 3), ('T2', 30, 31, 2), ('T1', 40, 40, 1)]",
+          "explanation": null
+        },
+        {
+          "input": "cases([('b',1),('a',1),('b',4)], 2)",
+          "output": "[('a', 1, 1, 1), ('b', 1, 1, 1), ('b', 4, 4, 1)]",
+          "explanation": null
+        },
+        {
+          "input": "cases([('x',7),('x',7),('x',17)], 10)",
+          "output": "[('x', 7, 17, 3)]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Sort by truck and time before you group.|||Bạn xếp theo xe và thời gian trước khi gom.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cases(alarms, quiet):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cases(alarms, quiet):\n    found = []\n    last = None\n    for truck, minute in sorted(alarms):\n        if last and last[0] == truck and minute-last[2] <= quiet:\n            last[2] = minute\n            last[3] += 1\n        else:\n            last = [truck, minute, minute, 1]\n            found.append(last)\n    return sorted((tuple(c) for c in found), key=lambda c: (c[1], c[0]))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Six alarms become three cases, so the guard has room for the other truck. Precision should be counted per case, because repeats would make the detector look better or worse than it is. The company must agree on the quiet time with the drivers.</p>",
+      "solutionExplanationHtmlVi": "<p>Sáu lần báo còn lại 3 vụ nên người trực có chỗ cho chiếc xe kia. Tỷ lệ báo đúng nên tính theo vụ, vì các lần lặp khiến máy trông giỏi hơn hoặc dở hơn thực tế. Công ty cần thống nhất khoảng quiet với các tài xế.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cases([('T2',30),('T1',5),('T1',9),('T1',40),('T1',14),('T2',31)], 5) · Sort by truck and time before you group.",
+              "vi": "cases([('T2',30),('T1',5),('T1',9),('T1',40),('T1',14),('T2',31)], 5) · Bạn xếp theo xe và thời gian trước khi gom."
+            },
+            "goi": "cases([('T2',30),('T1',5),('T1',9),('T1',40),('T1',14),('T2',31)], 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "[('T1', 5, 14, 3), ('T2', 30, 31, 2), ('T1', 40, 40, 1)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cases([('b',1),('a',1),('b',4)], 2) · Sort by truck and time before you group.",
+              "vi": "cases([('b',1),('a',1),('b',4)], 2) · Bạn xếp theo xe và thời gian trước khi gom."
+            },
+            "goi": "cases([('b',1),('a',1),('b',4)], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "[('a', 1, 1, 1), ('b', 1, 1, 1), ('b', 4, 4, 1)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cases([('x',7),('x',7),('x',17)], 10) · Sort by truck and time before you group.",
+              "vi": "cases([('x',7),('x',7),('x',17)], 10) · Bạn xếp theo xe và thời gian trước khi gom."
+            },
+            "goi": "cases([('x',7),('x',7),('x',17)], 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "[('x', 7, 17, 3)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cases([], 3) · Sort by truck and time before you group.",
+              "vi": "cases([], 3) · Bạn xếp theo xe và thời gian trước khi gom."
+            },
+            "goi": "cases([], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cases([('x',0),('x',6),('x',12),('x',18)], 6) · Sort by truck and time before you group.",
+              "vi": "cases([('x',0),('x',6),('x',12),('x',18)], 6) · Bạn xếp theo xe và thời gian trước khi gom."
+            },
+            "goi": "cases([('x',0),('x',6),('x',12),('x',18)], 6)",
+            "saiSo": 1e-8,
+            "mongDoi": "[('x', 0, 18, 4)]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Compare with the previous alarm, not the first one.|||Bạn so với lần báo ngay trước, không so với lần đầu."
+        },
+        {
+          "loi": "A gap equal to quiet stays in the same case.|||Khoảng cách đúng bằng quiet vẫn thuộc cùng một vụ."
+        },
+        {
+          "loi": "Two trucks are two cases.|||Hai xe là hai vụ."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "400 degrees, same score as 260",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A pizza oven is watched by an isolation forest trained on normal heat. The boss sees the same score for a slightly hot oven and for an oven on fire, and asks for a plain limit beside the model.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>oven_check(train, a, b, low, high)</code> in <code>main.py</code>. train is a list of at least 20 normal temperatures, not all equal. a and b are two new temperatures. low &lt;= high are the limits written in the oven manual.</li>\n  <li>Fit IsolationForest(n_estimators=25, random_state=0) on train only, with the temperature as the single column. Compare score_samples for a and b.</li>\n  <li>Return (same score, a outside, b outside) as three bools. same score is True when the two scores differ by less than 1e-9. A temperature is outside when it is below low or above high.</li>\n  <li>The test data is chosen so that the first answer does not depend on random_state.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import oven_check; print(oven_check(list(range(220,250)), 260, 400, 200, 280))\"</code>. Expect <code>(True, False, True)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Lò pizza được theo dõi bằng Isolation Forest học từ nhiệt độ bình thường. Sếp thấy lò hơi nóng và lò đang cháy nhận cùng một điểm, nên yêu cầu thêm một giới hạn rõ ràng cạnh mô hình.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>oven_check(train, a, b, low, high)</code> trong <code>main.py</code>. train là danh sách ít nhất 20 nhiệt độ bình thường, có ít nhất 2 giá trị khác nhau. a và b là hai nhiệt độ mới. low &lt;= high là giới hạn ghi trong sổ tay của lò.</li>\n  <li>Bạn cho IsolationForest(n_estimators=25, random_state=0) học chỉ trên train, với nhiệt độ là cột duy nhất. So score_samples của a và b.</li>\n  <li>Trả tuple (cùng điểm, a vượt giới hạn, b vượt giới hạn) gồm 3 bool. Cờ cùng điểm là True khi hai điểm lệch nhau dưới 1e-9. Nhiệt độ vượt giới hạn khi thấp hơn low hoặc cao hơn high.</li>\n  <li>Dữ liệu chấm được chọn sao cho câu trả lời đầu không phụ thuộc random_state.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import oven_check; print(oven_check(list(range(220,250)), 260, 400, 200, 280))\"</code>. Kết quả cần thấy là <code>(True, False, True)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "oven_check(list(range(220,250)), 260, 400, 200, 280)",
+          "output": "(True, False, True)",
+          "explanation": null
+        },
+        {
+          "input": "oven_check(list(range(220,250)), 235, 400, 200, 280)",
+          "output": "(False, False, True)",
+          "explanation": null
+        },
+        {
+          "input": "oven_check(list(range(220,250)), 20, 150, 200, 280)",
+          "output": "(True, True, True)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Beyond the hottest training day, every tree sends the reading down the same path.|||Vượt quá ngày nóng nhất đã học, cây nào cũng đưa số đo theo cùng một đường.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def oven_check(train, a, b, low, high):\n    from sklearn.ensemble import IsolationForest\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def oven_check(train, a, b, low, high):\n    from sklearn.ensemble import IsolationForest\n    forest = IsolationForest(n_estimators=25, random_state=0).fit([[t] for t in train])\n    first, second = forest.score_samples([[a], [b]]).tolist()\n    def outside(t):\n        return t < low or t > high\n    return abs(first-second) < 1e-9, outside(a), outside(b)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The forest has never seen anything above 249, so 260 and 400 look the same to it. The plain limit catches the dangerous one. Keep both checks, review old alarms with the cooks, and retrain when the oven or the season changes.</p>",
+      "solutionExplanationHtmlVi": "<p>Rừng cây chưa từng thấy số nào trên 249 nên với nó 260 và 400 y như nhau. Giới hạn đơn giản bắt được ca nguy hiểm. Bạn nên giữ cả hai phép kiểm, xem lại các lần báo cũ cùng đầu bếp và dạy lại khi đổi lò hay đổi mùa.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "oven_check(list(range(220,250)), 260, 400, 200, 280) · Beyond the hottest training day, every tree sends the reading down the same path.",
+              "vi": "oven_check(list(range(220,250)), 260, 400, 200, 280) · Vượt quá ngày nóng nhất đã học, cây nào cũng đưa số đo theo cùng một đường."
+            },
+            "goi": "oven_check(list(range(220,250)), 260, 400, 200, 280)",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, False, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "oven_check(list(range(220,250)), 235, 400, 200, 280) · Beyond the hottest training day, every tree sends the reading down the same path.",
+              "vi": "oven_check(list(range(220,250)), 235, 400, 200, 280) · Vượt quá ngày nóng nhất đã học, cây nào cũng đưa số đo theo cùng một đường."
+            },
+            "goi": "oven_check(list(range(220,250)), 235, 400, 200, 280)",
+            "saiSo": 1e-8,
+            "mongDoi": "(False, False, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "oven_check(list(range(220,250)), 20, 150, 200, 280) · Beyond the hottest training day, every tree sends the reading down the same path.",
+              "vi": "oven_check(list(range(220,250)), 20, 150, 200, 280) · Vượt quá ngày nóng nhất đã học, cây nào cũng đưa số đo theo cùng một đường."
+            },
+            "goi": "oven_check(list(range(220,250)), 20, 150, 200, 280)",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, True, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "oven_check(list(range(180,200))*2, 280, 280, 200, 280) · Beyond the hottest training day, every tree sends the reading down the same path.",
+              "vi": "oven_check(list(range(180,200))*2, 280, 280, 200, 280) · Vượt quá ngày nóng nhất đã học, cây nào cũng đưa số đo theo cùng một đường."
+            },
+            "goi": "oven_check(list(range(180,200))*2, 280, 280, 200, 280)",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, False, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "oven_check(list(range(220,250)), 250, 199, 200, 249) · Beyond the hottest training day, every tree sends the reading down the same path.",
+              "vi": "oven_check(list(range(220,250)), 250, 199, 200, 249) · Vượt quá ngày nóng nhất đã học, cây nào cũng đưa số đo theo cùng một đường."
+            },
+            "goi": "oven_check(list(range(220,250)), 250, 199, 200, 249)",
+            "saiSo": 1e-8,
+            "mongDoi": "(False, True, True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The two new readings must stay out of training.|||Hai số đo mới phải nằm ngoài phần học."
+        },
+        {
+          "loi": "A temperature equal to a limit is allowed.|||Nhiệt độ đúng bằng giới hạn vẫn được phép."
+        },
+        {
+          "loi": "Use the manual’s limits, not the hottest training day.|||Bạn dùng giới hạn trong sổ tay, không dùng ngày nóng nhất đã học."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Normal speed, normal heat, wrong pair",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A cable factory watches motors whose heat rises with speed. A failing motor can be hot at low speed while both numbers stay inside the usual range. The team compares two detectors on checked cases, then reports once on the final batch.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>motor_watch(train, valid, test, k)</code> in <code>main.py</code>. train is a list of (speed, heat) from normal motors. valid and test are lists of (speed, heat, faulty), faulty is 0 or 1. k is at least 1 and not larger than the length of valid or test.</li>\n  <li>Fit StandardScaler on train and scale every row with it. Detector 'range' scores a row with the larger absolute value of its two scaled numbers. Detector 'lof' is LocalOutlierFactor(n_neighbors=5, novelty=True) fitted on the scaled train rows, and its score for a row is minus score_samples.</li>\n  <li>For each detector, inspect the k rows of valid with the highest scores, equal scores keep the order of the list. Choose the detector that finds more faulty motors, and 'range' on a tie. Do not refit.</li>\n  <li>Inspect k rows of test with the chosen detector in the same way.</li>\n  <li>Return (chosen name, faulty found in valid, faulty found in test, share of the k test inspections that were faulty, faulty motors missed in test) with ints for the counts and a float for the share.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import motor_watch; print(motor_watch([(i, 2*i+i%3) for i in range(30)], [(5,40,1),(25,12,1),(28,57,0),(1,3,0),(15,31,0)], [(3,30,1),(29,58,0),(26,20,1),(10,21,0),(0,1,0),(12,25,1)], 2))\"</code>. Expect <code>('lof', 2, 2, 1.0, 1)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà máy cáp theo dõi các động cơ có nhiệt tăng theo tốc độ. Động cơ sắp hỏng có thể nóng ở tốc độ thấp trong khi cả hai con số vẫn nằm trong khoảng quen thuộc. Đội so hai cách phát hiện trên các ca đã kiểm rồi báo cáo đúng một lần trên đợt cuối.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>motor_watch(train, valid, test, k)</code> trong <code>main.py</code>. train là danh sách cặp (tốc độ, nhiệt) của động cơ bình thường. valid và test là danh sách bộ ba (tốc độ, nhiệt, hỏng), hỏng là 0 hoặc 1. k ít nhất là 1 và không vượt quá độ dài của valid hay test.</li>\n  <li>Bạn cho StandardScaler học trên train rồi chuẩn hoá mọi dòng bằng bộ đó. Cách 'range' chấm mỗi dòng bằng trị tuyệt đối lớn hơn trong hai số đã chuẩn hoá. Cách 'lof' là LocalOutlierFactor(n_neighbors=5, novelty=True) học trên các dòng train đã chuẩn hoá, điểm của một dòng là số đối của score_samples.</li>\n  <li>Với mỗi cách, kiểm k dòng của valid có điểm cao nhất, bằng điểm thì giữ thứ tự trong danh sách. Chọn cách tìm được nhiều động cơ hỏng hơn, hoà thì chọn 'range'. Chọn xong không học lại.</li>\n  <li>Kiểm k dòng của test bằng cách đã chọn theo đúng quy tắc đó.</li>\n  <li>Trả tuple (tên cách đã chọn, số hỏng tìm được trong valid, số hỏng tìm được trong test, tỷ lệ hỏng trong k lượt kiểm của test, số động cơ hỏng bị bỏ sót trong test), các số đếm kiểu int, tỷ lệ kiểu float.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import motor_watch; print(motor_watch([(i, 2*i+i%3) for i in range(30)], [(5,40,1),(25,12,1),(28,57,0),(1,3,0),(15,31,0)], [(3,30,1),(29,58,0),(26,20,1),(10,21,0),(0,1,0),(12,25,1)], 2))\"</code>. Kết quả cần thấy là <code>('lof', 2, 2, 1.0, 1)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "motor_watch([(i, 2*i+i%3) for i in range(30)], [(5,40,1),(25,12,1),(28,57,0),(1,3,0),(15,31,0)], [(3,30,1),(29,58,0),(26,20,1),(10,21,0),(0,1,0),(12,25,1)], 2)",
+          "output": "('lof', 2, 2, 1.0, 1)",
+          "explanation": null
+        },
+        {
+          "input": "motor_watch([(i, 2*i+i%3) for i in range(30)], [(60,120,1),(14,29,0),(2,5,0)], [(80,161,1),(5,30,1),(7,15,0)], 1)",
+          "output": "('range', 1, 1, 1.0, 1)",
+          "explanation": null
+        },
+        {
+          "input": "motor_watch([(i, 2*i+i%3) for i in range(30)], [(4,38,1),(29,59,0),(0,0,0)], [(6,13,0),(20,8,0),(9,19,0)], 1)",
+          "output": "('lof', 1, 0, 0.0, 0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Plot speed against heat and find the two faulty motors by eye.|||Bạn vẽ nhiệt theo tốc độ rồi tìm hai động cơ hỏng bằng mắt.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def motor_watch(train, valid, test, k):\n    from sklearn.neighbors import LocalOutlierFactor\n    from sklearn.preprocessing import StandardScaler\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def motor_watch(train, valid, test, k):\n    from sklearn.neighbors import LocalOutlierFactor\n    from sklearn.preprocessing import StandardScaler\n    scaler = StandardScaler().fit(train)\n    lof = LocalOutlierFactor(n_neighbors=5, novelty=True).fit(scaler.transform(train))\n    def found(name, rows):\n        Z = scaler.transform([r[:2] for r in rows])\n        if name == 'range':\n            score = abs(Z).max(axis=1).tolist()\n        else:\n            score = (-lof.score_samples(Z)).tolist()\n        top = sorted(range(len(rows)), key=lambda i: -score[i])[:k]\n        return sum(rows[i][2] for i in top)\n    hits = {name: found(name, valid) for name in ('range', 'lof')}\n    chosen = 'lof' if hits['lof'] > hits['range'] else 'range'\n    caught = found(chosen, test)\n    return chosen, hits[chosen], caught, caught/k, sum(r[2] for r in test)-caught\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The range rule inspects fast healthy motors, while the neighbour method finds both odd pairs. Its two test inspections are right, yet one faulty motor with ordinary numbers is missed. Before relying on it, the factory needs more confirmed faults and a small random check of motors that raised no alarm.</p>",
+      "solutionExplanationHtmlVi": "<p>Luật theo khoảng lại đi kiểm động cơ khoẻ chạy nhanh, còn cách so hàng xóm tìm ra cả hai cặp số lạ. Hai lượt kiểm ở đợt cuối đều trúng, vậy mà vẫn sót 1 động cơ hỏng có số đo bình thường. Trước khi dựa vào cách này, nhà máy cần thêm ca hỏng đã xác nhận và nên kiểm ngẫu nhiên vài động cơ chưa bị báo.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "motor_watch([(i, 2*i+i%3) for i in range(30)], [(5,40,1),(25,12,1),(28,57,0),(1,3,0),(15,31,0)], [(3,30,1),(29,58,0),(26,20,1),(10,21,0),(0,1,0),(12,25,1)], 2) · Plot speed against heat and find the two faulty motors by eye.",
+              "vi": "motor_watch([(i, 2*i+i%3) for i in range(30)], [(5,40,1),(25,12,1),(28,57,0),(1,3,0),(15,31,0)], [(3,30,1),(29,58,0),(26,20,1),(10,21,0),(0,1,0),(12,25,1)], 2) · Bạn vẽ nhiệt theo tốc độ rồi tìm hai động cơ hỏng bằng mắt."
+            },
+            "goi": "motor_watch([(i, 2*i+i%3) for i in range(30)], [(5,40,1),(25,12,1),(28,57,0),(1,3,0),(15,31,0)], [(3,30,1),(29,58,0),(26,20,1),(10,21,0),(0,1,0),(12,25,1)], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "('lof', 2, 2, 1.0, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "motor_watch([(i, 2*i+i%3) for i in range(30)], [(60,120,1),(14,29,0),(2,5,0)], [(80,161,1),(5,30,1),(7,15,0)], 1) · Plot speed against heat and find the two faulty motors by eye.",
+              "vi": "motor_watch([(i, 2*i+i%3) for i in range(30)], [(60,120,1),(14,29,0),(2,5,0)], [(80,161,1),(5,30,1),(7,15,0)], 1) · Bạn vẽ nhiệt theo tốc độ rồi tìm hai động cơ hỏng bằng mắt."
+            },
+            "goi": "motor_watch([(i, 2*i+i%3) for i in range(30)], [(60,120,1),(14,29,0),(2,5,0)], [(80,161,1),(5,30,1),(7,15,0)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "('range', 1, 1, 1.0, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "motor_watch([(i, 2*i+i%3) for i in range(30)], [(4,38,1),(29,59,0),(0,0,0)], [(6,13,0),(20,8,0),(9,19,0)], 1) · Plot speed against heat and find the two faulty motors by eye.",
+              "vi": "motor_watch([(i, 2*i+i%3) for i in range(30)], [(4,38,1),(29,59,0),(0,0,0)], [(6,13,0),(20,8,0),(9,19,0)], 1) · Bạn vẽ nhiệt theo tốc độ rồi tìm hai động cơ hỏng bằng mắt."
+            },
+            "goi": "motor_watch([(i, 2*i+i%3) for i in range(30)], [(4,38,1),(29,59,0),(0,0,0)], [(6,13,0),(20,8,0),(9,19,0)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "('lof', 1, 0, 0.0, 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choose the detector on the checked cases, not on the final batch.|||Bạn chọn cách phát hiện trên ca đã kiểm, không chọn trên đợt cuối."
+        },
+        {
+          "loi": "A tie keeps the simpler detector.|||Hoà thì giữ cách đơn giản hơn."
+        },
+        {
+          "loi": "Inspect the strangest motors first.|||Bạn kiểm động cơ lạ nhất trước."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

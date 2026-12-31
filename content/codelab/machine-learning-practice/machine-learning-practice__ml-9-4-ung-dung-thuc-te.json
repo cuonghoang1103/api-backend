@@ -1,0 +1,348 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-9-4-ung-dung-thuc-te",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-9-4-ung-dung-thuc-te"
+  },
+  "exercises": [
+    {
+      "title": "Undecided or simply far away?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A flower courier has two depots on one road, at kilometres 0 and 10. For each address the planner looks at two numbers: the distance to the nearest depot, and the gap between the two distances.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>(nearest(4), gap(4))</code>, <code>(nearest(14), gap(14))</code>, <code>nearest(24) &gt; nearest(5)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đội giao hoa có hai kho trên cùng một con đường, ở km 0 và km 10. Với mỗi địa chỉ, người điều phối nhìn hai con số: quãng tới kho gần nhất và độ chênh giữa hai quãng đường.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>(nearest(4), gap(4))</code>, <code>(nearest(14), gap(14))</code>, <code>nearest(24) &gt; nearest(5)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Write both distances for each address before comparing.|||Bạn ghi cả hai quãng đường của mỗi địa chỉ rồi mới so.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "depots = [0, 10]\ndef nearest(x):\n    return min(abs(x - d) for d in depots)\ndef gap(x):\n    a, b = sorted(abs(x - d) for d in depots)\n    return b - a\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "depots = [0, 10]\ndef nearest(x):\n    return min(abs(x - d) for d in depots)\ndef gap(x):\n    a, b = sorted(abs(x - d) for d in depots)\n    return b - a\n\ndef predict():\n    return ((4, 2), (4, 10), True)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Addresses 4 and 14 look equal by distance, yet only address 4 could go to either depot. A small gap means the choice is unclear, a large distance means no depot really fits. The planner should send the two lists to different people for review.</p>",
+      "solutionExplanationHtmlVi": "<p>Địa chỉ 4 và 14 giống nhau về quãng đường, nhưng chỉ địa chỉ 4 mới giao cho kho nào cũng được. Độ chênh nhỏ nghĩa là khó chọn, quãng đường lớn nghĩa là chẳng kho nào hợp. Người điều phối nên chuyển hai danh sách này cho hai người khác nhau xem lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · (nearest(4), gap(4)) · Write both distances for each address before comparing.",
+              "vi": "predict()[0] · (nearest(4), gap(4)) · Bạn ghi cả hai quãng đường của mỗi địa chỉ rồi mới so."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "(4, 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · (nearest(14), gap(14)) · Write both distances for each address before comparing.",
+              "vi": "predict()[1] · (nearest(14), gap(14)) · Bạn ghi cả hai quãng đường của mỗi địa chỉ rồi mới so."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "(4, 10)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · nearest(24) > nearest(5) · Write both distances for each address before comparing.",
+              "vi": "predict()[2] · nearest(24) > nearest(5) · Bạn ghi cả hai quãng đường của mỗi địa chỉ rồi mới so."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Write both distances for each address before comparing.",
+              "vi": "predict() · Bạn ghi cả hai quãng đường của mỗi địa chỉ rồi mới so."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "((4, 2), (4, 10), True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Address 14 is close to one depot only.|||Địa chỉ 14 chỉ gần một kho."
+        },
+        {
+          "loi": "Address 24 is 14 km from the nearest depot.|||Địa chỉ 24 cách kho gần nhất 14 km."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Three numbers for every tailor’s customer",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A tailor wants to group customers by behaviour on one closing day. A helper wrote 0 days since the last order for people who never ordered, and they all became the freshest customers.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>rfm(customers, orders, closing)</code> in <code>main.py</code>. customers is a list of different names. orders is a list of (name, day, amount), day is an int. Use only orders with day &lt;= closing whose name is in customers.</li>\n  <li>Return (table, never). table is a dict from name to (recency, frequency, money): closing minus the day of the latest order, the number of orders, and the sum of amounts as a float.</li>\n  <li>Customers without any used order do not appear in table. never lists their names in alphabetical order.</li>\n  <li>Already installed: pandas 3.0.2.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import rfm; print(rfm(['Tam','An','Vy'], [('An',3,20),('An',9,30),('Tam',12,5),('Leo',2,9)], 10))\"</code>. Expect <code>({'An': (1, 2, 50.0)}, ['Tam', 'Vy'])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm may muốn chia nhóm khách theo thói quen tính tới một ngày chốt sổ. Người phụ việc ghi 0 ngày kể từ đơn cuối cho người chưa từng đặt, thế là họ thành nhóm khách mới nhất.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>rfm(customers, orders, closing)</code> trong <code>main.py</code>. customers là danh sách các tên khác nhau. orders là danh sách bộ ba (tên, ngày, số tiền), ngày là int. Chỉ dùng đơn có ngày &lt;= closing và có tên nằm trong customers.</li>\n  <li>Trả tuple (bảng, chưa từng đặt). Bảng là dict từ tên sang (recency, frequency, money): closing trừ ngày của đơn gần nhất, số đơn, và tổng số tiền kiểu float.</li>\n  <li>Khách chưa có đơn nào được dùng thì không nằm trong bảng. Danh sách chưa từng đặt ghi tên họ theo bảng chữ cái.</li>\n  <li>Đã cài sẵn pandas 3.0.2.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import rfm; print(rfm(['Tam','An','Vy'], [('An',3,20),('An',9,30),('Tam',12,5),('Leo',2,9)], 10))\"</code>. Kết quả cần thấy là <code>({'An': (1, 2, 50.0)}, ['Tam', 'Vy'])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "rfm(['Tam','An','Vy'], [('An',3,20),('An',9,30),('Tam',12,5),('Leo',2,9)], 10)",
+          "output": "({'An': (1, 2, 50.0)}, ['Tam', 'Vy'])",
+          "explanation": null
+        },
+        {
+          "input": "rfm(['x'], [('x',10,1.5),('x',10,2)], 10)",
+          "output": "({'x': (0, 2, 3.5)}, [])",
+          "explanation": null
+        },
+        {
+          "input": "rfm(['b','a'], [], 5)",
+          "output": "({}, ['a', 'b'])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Drop the future orders first, then summarise each customer.|||Bạn bỏ các đơn tương lai trước rồi mới tóm tắt từng khách.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rfm(customers, orders, closing):\n    import pandas as pd\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rfm(customers, orders, closing):\n    import pandas as pd\n    df = pd.DataFrame(orders, columns=['name', 'day', 'amount'])\n    df = df[(df['day'] <= closing) & df['name'].isin(customers)]\n    g = df.groupby('name').agg(last=('day', 'max'), n=('day', 'size'), money=('amount', 'sum'))\n    table = {name: (int(closing-last), int(n), float(m)) for name, last, n, m in g.itertuples()}\n    return table, sorted(set(customers)-set(table))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An ordered twice and Tam’s order comes after the closing day, so Tam belongs with people who have not ordered yet. A separate rule for them is easier to explain than an invented number. The tailor should name groups by what was observed, not by what it hopes will happen.</p>",
+      "solutionExplanationHtmlVi": "<p>An đặt 2 đơn, còn đơn của Tam tới sau ngày chốt nên Tam thuộc nhóm chưa đặt. Dùng luật riêng cho nhóm này dễ giải thích hơn một con số bịa ra. Tiệm nên đặt tên nhóm theo điều đã quan sát, không theo điều mình mong sẽ xảy ra.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "pandas"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rfm(['Tam','An','Vy'], [('An',3,20),('An',9,30),('Tam',12,5),('Leo',2,9)], 10) · Drop the future orders first, then summarise each customer.",
+              "vi": "rfm(['Tam','An','Vy'], [('An',3,20),('An',9,30),('Tam',12,5),('Leo',2,9)], 10) · Bạn bỏ các đơn tương lai trước rồi mới tóm tắt từng khách."
+            },
+            "goi": "rfm(['Tam','An','Vy'], [('An',3,20),('An',9,30),('Tam',12,5),('Leo',2,9)], 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "({'An': (1, 2, 50.0)}, ['Tam', 'Vy'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rfm(['x'], [('x',10,1.5),('x',10,2)], 10) · Drop the future orders first, then summarise each customer.",
+              "vi": "rfm(['x'], [('x',10,1.5),('x',10,2)], 10) · Bạn bỏ các đơn tương lai trước rồi mới tóm tắt từng khách."
+            },
+            "goi": "rfm(['x'], [('x',10,1.5),('x',10,2)], 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "({'x': (0, 2, 3.5)}, [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rfm(['b','a'], [], 5) · Drop the future orders first, then summarise each customer.",
+              "vi": "rfm(['b','a'], [], 5) · Bạn bỏ các đơn tương lai trước rồi mới tóm tắt từng khách."
+            },
+            "goi": "rfm(['b','a'], [], 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "({}, ['a', 'b'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rfm(['m','n'], [('n',1,4),('m',7,8),('n',2,6)], 8) · Drop the future orders first, then summarise each customer.",
+              "vi": "rfm(['m','n'], [('n',1,4),('m',7,8),('n',2,6)], 8) · Bạn bỏ các đơn tương lai trước rồi mới tóm tắt từng khách."
+            },
+            "goi": "rfm(['m','n'], [('n',1,4),('m',7,8),('n',2,6)], 8)",
+            "saiSo": 1e-8,
+            "mongDoi": "({'m': (1, 1, 8.0), 'n': (6, 2, 10.0)}, [])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "An order after the closing day is not known.|||Đơn sau ngày chốt sổ thì chưa biết."
+        },
+        {
+          "loi": "The latest order decides recency.|||Đơn gần nhất quyết định recency."
+        },
+        {
+          "loi": "The closing day itself counts.|||Ngày chốt sổ cũng được tính."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Time for a few water meters",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A water company groups meters by daily use and by night use. An inspector can visit only a few new meters, so the company sends the ones that fit no known group.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>meters_to_visit(train, new, k)</code> in <code>main.py</code>. train and new are nonempty lists of (day use, night use). Fit make_pipeline(StandardScaler(), KMeans(n_clusters=2, n_init=10, random_state=0)) on train only.</li>\n  <li>The oddness of a new meter is its distance to the nearest centre in scaled units. The transform method of the fitted pipeline gives the distances to both centres.</li>\n  <li>Return (visits, oddness). visits lists the positions of the k most odd meters, the largest first and the smaller position on a tie. If there are fewer than k meters, list all. oddness lists the values in the order of new.</li>\n  <li>The two groups in train are always clearly separated.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round only the oddness values with round(x, 3) at the end. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import meters_to_visit; print(meters_to_visit([(10,1),(12,1.2),(11,0.8),(90,9),(94,9.4),(92,8.6)], [(11,1),(50,5),(90,1),(93,9)], 2))\"</code>. Expect <code>([2, 1], [0.0, 1.386, 1.95, 0.025])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Công ty nước chia đồng hồ theo lượng dùng ban ngày và ban đêm. Nhân viên chỉ kịp ghé vài đồng hồ mới, nên công ty chọn những chiếc chẳng giống nhóm nào đã biết.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>meters_to_visit(train, new, k)</code> trong <code>main.py</code>. train và new là danh sách không rỗng gồm các cặp (lượng ban ngày, lượng ban đêm). Bạn cho make_pipeline(StandardScaler(), KMeans(n_clusters=2, n_init=10, random_state=0)) học chỉ trên train.</li>\n  <li>Độ lạ của một đồng hồ mới là khoảng cách tới tâm gần nhất theo đơn vị đã chuẩn hoá. Phương thức transform của pipeline đã học trả khoảng cách tới cả hai tâm.</li>\n  <li>Trả tuple (danh sách ghé thăm, các độ lạ). Danh sách ghé thăm gồm vị trí của k đồng hồ lạ nhất, lớn nhất đứng trước, bằng nhau thì vị trí nhỏ hơn đứng trước. Có ít hơn k chiếc thì liệt kê hết. Các độ lạ theo thứ tự của new.</li>\n  <li>Hai nhóm trong train luôn tách nhau rõ.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn chỉ làm tròn các độ lạ bằng round(x, 3) ở bước cuối rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import meters_to_visit; print(meters_to_visit([(10,1),(12,1.2),(11,0.8),(90,9),(94,9.4),(92,8.6)], [(11,1),(50,5),(90,1),(93,9)], 2))\"</code>. Kết quả cần thấy là <code>([2, 1], [0.0, 1.386, 1.95, 0.025])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "meters_to_visit([(10,1),(12,1.2),(11,0.8),(90,9),(94,9.4),(92,8.6)], [(11,1),(50,5),(90,1),(93,9)], 2)",
+          "output": "([2, 1], [0.0, 1.386, 1.95, 0.025])",
+          "explanation": null
+        },
+        {
+          "input": "meters_to_visit([(0,0),(2,0),(20,10),(22,10)], [(1,0),(21,10),(21,0)], 1)",
+          "output": "([2], [0.0, 0.0, 1.99])",
+          "explanation": null
+        },
+        {
+          "input": "meters_to_visit([(0,0),(2,0),(20,10),(22,10)], [(1,20)], 3)",
+          "output": "([0], [2.821])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Look for a row that has two distances and keep the smaller one.|||Bạn tìm hàng có hai khoảng cách rồi giữ số nhỏ hơn.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def meters_to_visit(train, new, k):\n    from sklearn.cluster import KMeans\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def meters_to_visit(train, new, k):\n    from sklearn.cluster import KMeans\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    pipe = make_pipeline(StandardScaler(), KMeans(n_clusters=2, n_init=10, random_state=0)).fit(train)\n    odd = pipe.transform(new).min(axis=1).tolist()\n    visits = sorted(range(len(new)), key=lambda i: (-odd[i], i))[:k]\n    return visits, [round(x, 3) for x in odd]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Meter 2 uses much water by day and almost none at night, so it fits neither group and gets the first visit. A list of k meters always has k names, even on a normal day. Record what the inspector finds, because only that tells the company whether the list is useful.</p>",
+      "solutionExplanationHtmlVi": "<p>Đồng hồ 2 dùng nhiều ban ngày mà gần như ngưng hẳn ban đêm, chẳng hợp nhóm nào nên được ghé đầu tiên. Danh sách k chiếc lúc nào cũng đủ k tên, kể cả ngày bình thường. Công ty cần ghi lại nhân viên thấy gì, vì chỉ điều đó mới cho biết danh sách có ích không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "meters_to_visit([(10,1),(12,1.2),(11,0.8),(90,9),(94,9.4),(92,8.6)], [(11,1),(50,5),(90,1),(93,9)], 2) · Look for a row that has two distances and keep the smaller one.",
+              "vi": "meters_to_visit([(10,1),(12,1.2),(11,0.8),(90,9),(94,9.4),(92,8.6)], [(11,1),(50,5),(90,1),(93,9)], 2) · Bạn tìm hàng có hai khoảng cách rồi giữ số nhỏ hơn."
+            },
+            "goi": "meters_to_visit([(10,1),(12,1.2),(11,0.8),(90,9),(94,9.4),(92,8.6)], [(11,1),(50,5),(90,1),(93,9)], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "([2, 1], [0.0, 1.386, 1.95, 0.025])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "meters_to_visit([(0,0),(2,0),(20,10),(22,10)], [(1,0),(21,10),(21,0)], 1) · Look for a row that has two distances and keep the smaller one.",
+              "vi": "meters_to_visit([(0,0),(2,0),(20,10),(22,10)], [(1,0),(21,10),(21,0)], 1) · Bạn tìm hàng có hai khoảng cách rồi giữ số nhỏ hơn."
+            },
+            "goi": "meters_to_visit([(0,0),(2,0),(20,10),(22,10)], [(1,0),(21,10),(21,0)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([2], [0.0, 0.0, 1.99])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "meters_to_visit([(0,0),(2,0),(20,10),(22,10)], [(1,20)], 3) · Look for a row that has two distances and keep the smaller one.",
+              "vi": "meters_to_visit([(0,0),(2,0),(20,10),(22,10)], [(1,20)], 3) · Bạn tìm hàng có hai khoảng cách rồi giữ số nhỏ hơn."
+            },
+            "goi": "meters_to_visit([(0,0),(2,0),(20,10),(22,10)], [(1,20)], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0], [2.821])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Use the nearest centre, not the farthest one.|||Bạn dùng tâm gần nhất, không dùng tâm xa nhất."
+        },
+        {
+          "loi": "Learn the groups from known meters only.|||Nhóm chỉ học từ đồng hồ đã biết."
+        },
+        {
+          "loi": "Visit the most odd meters first.|||Bạn ghé chiếc lạ nhất trước."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

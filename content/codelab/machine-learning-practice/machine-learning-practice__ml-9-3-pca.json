@@ -1,0 +1,348 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-9-3-pca",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-9-3-pca"
+  },
+  "exercises": [
+    {
+      "title": "One direction for a pumpkin",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A farm summarises two centred pumpkin sizes by one number: the shadow of the point on a direction of length 1. Projecting back gives a point on that direction, and some information is lost.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>shadow((3, 4))</code>, <code>round(lost((3, 4)), 6)</code>, <code>round(lost((4, -3)), 6)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nông trại gộp hai số đo đã trừ trung bình của quả bí thành một con số: hình chiếu của điểm lên một hướng dài 1. Chiếu ngược lại được một điểm trên hướng đó, và có phần thông tin bị mất.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>shadow((3, 4))</code>, <code>round(lost((3, 4)), 6)</code>, <code>round(lost((4, -3)), 6)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Draw the arrow (0.6, 0.8) and place both points.|||Bạn vẽ mũi tên (0.6, 0.8) rồi đặt hai điểm lên hình.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "direction = (0.6, 0.8)\ndef shadow(p):\n    return p[0]*direction[0] + p[1]*direction[1]\ndef lost(p):\n    s = shadow(p)\n    return (p[0] - s*direction[0])**2 + (p[1] - s*direction[1])**2\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "direction = (0.6, 0.8)\ndef shadow(p):\n    return p[0]*direction[0] + p[1]*direction[1]\ndef lost(p):\n    s = shadow(p)\n    return (p[0] - s*direction[0])**2 + (p[1] - s*direction[1])**2\n\ndef predict():\n    return (5.0, 0.0, 25.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first pumpkin survives the summary completely and the second one vanishes, although both have length 5. A high share of kept variance is an average over many pumpkins. The farm should also look at the pumpkins with the largest loss.</p>",
+      "solutionExplanationHtmlVi": "<p>Quả bí thứ nhất giữ trọn thông tin, quả thứ hai biến mất hẳn, dù cả hai đều dài 5. Tỷ lệ phương sai giữ lại chỉ là trung bình trên nhiều quả. Nông trại nên xem thêm những quả mất thông tin nhiều nhất.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · shadow((3, 4)) · Draw the arrow (0.6, 0.8) and place both points.",
+              "vi": "predict()[0] · shadow((3, 4)) · Bạn vẽ mũi tên (0.6, 0.8) rồi đặt hai điểm lên hình."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "5.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · round(lost((3, 4)), 6) · Draw the arrow (0.6, 0.8) and place both points.",
+              "vi": "predict()[1] · round(lost((3, 4)), 6) · Bạn vẽ mũi tên (0.6, 0.8) rồi đặt hai điểm lên hình."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · round(lost((4, -3)), 6) · Draw the arrow (0.6, 0.8) and place both points.",
+              "vi": "predict()[2] · round(lost((4, -3)), 6) · Bạn vẽ mũi tên (0.6, 0.8) rồi đặt hai điểm lên hình."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "25.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Draw the arrow (0.6, 0.8) and place both points.",
+              "vi": "predict() · Bạn vẽ mũi tên (0.6, 0.8) rồi đặt hai điểm lên hình."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(5.0, 0.0, 25.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "(3, 4) lies exactly on the direction.|||Điểm (3, 4) nằm đúng trên hướng này."
+        },
+        {
+          "loi": "The shadow of (4, -3) is 0, so everything is lost.|||Hình chiếu của (4, -3) bằng 0 nên mất hết."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "How many directions are enough?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A soap maker logs several sensor columns that mostly repeat each other. She wants to know how many principal components keep a promised share of the variation, after giving every sensor an equal voice.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>components_needed(X, goal)</code> in <code>main.py</code>. X is a list of rows of numbers, with more rows than columns and no constant column. Fit StandardScaler on X, then PCA() with all components on the scaled rows.</li>\n  <li>Return (ratios, needed). ratios is the list of explained_variance_ratio_ values in the order given by PCA.</li>\n  <li>needed is the smallest number of leading components whose unrounded ratios add up to at least goal, where 0 &lt; goal &lt; 1.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round each float with round(x, 3) at the very end. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import components_needed; print(components_needed([[1,200,5],[2,410,1],[3,590,4],[4,805,2],[5,1000,3]], 0.9))\"</code>. Expect <code>([0.721, 0.279, 0.0], 2)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng xà phòng ghi nhiều cột cảm biến mà phần lớn lặp lại nhau. Chủ xưởng muốn biết cần bao nhiêu thành phần chính để giữ được tỷ lệ biến động đã hứa, sau khi cho mọi cảm biến tiếng nói ngang nhau.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>components_needed(X, goal)</code> trong <code>main.py</code>. X là danh sách các hàng số, số hàng nhiều hơn số cột và cột nào cũng có ít nhất 2 giá trị khác nhau. Bạn cho StandardScaler học trên X, rồi cho PCA() với đủ mọi thành phần học trên các hàng đã chuẩn hoá.</li>\n  <li>Trả tuple (các tỷ lệ, số cần). Các tỷ lệ là danh sách explained_variance_ratio_ theo đúng thứ tự PCA đưa ra.</li>\n  <li>Số cần là số thành phần đầu ít nhất sao cho tổng các tỷ lệ chưa làm tròn đạt từ goal trở lên, với 0 &lt; goal &lt; 1.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn làm tròn từng số thực bằng round(x, 3) ở bước cuối rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import components_needed; print(components_needed([[1,200,5],[2,410,1],[3,590,4],[4,805,2],[5,1000,3]], 0.9))\"</code>. Kết quả cần thấy là <code>([0.721, 0.279, 0.0], 2)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "components_needed([[1,200,5],[2,410,1],[3,590,4],[4,805,2],[5,1000,3]], 0.9)",
+          "output": "([0.721, 0.279, 0.0], 2)",
+          "explanation": null
+        },
+        {
+          "input": "components_needed([[1,2],[2,1],[3,4],[4,3]], 0.7)",
+          "output": "([0.8, 0.2], 1)",
+          "explanation": null
+        },
+        {
+          "input": "components_needed([[1,2],[2,1],[3,4],[4,3]], 0.85)",
+          "output": "([0.8, 0.2], 2)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Add the ratios from the first component until you reach the goal.|||Bạn cộng tỷ lệ từ thành phần đầu tới khi đạt mức cần.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def components_needed(X, goal):\n    from sklearn.decomposition import PCA\n    from sklearn.preprocessing import StandardScaler\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def components_needed(X, goal):\n    from sklearn.decomposition import PCA\n    from sklearn.preprocessing import StandardScaler\n    pca = PCA().fit(StandardScaler().fit_transform(X))\n    ratios = pca.explained_variance_ratio_.tolist()\n    total, needed = 0.0, 0\n    while total < goal and needed < len(ratios):\n        total += ratios[needed]\n        needed += 1\n    return [round(r, 3) for r in ratios], needed\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two directions keep almost everything because two sensors tell the same story. Keeping variance is not the same as keeping what predicts bad soap. If a later model needs a label, compare its score with and without PCA on separate batches.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai hướng giữ gần như tất cả vì có 2 cảm biến kể cùng một chuyện. Giữ được phương sai chưa có nghĩa là giữ được thứ báo trước mẻ xà phòng hỏng. Nếu sau này có mô hình dùng nhãn, bạn so điểm có và chưa dùng PCA trên các mẻ để riêng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "components_needed([[1,200,5],[2,410,1],[3,590,4],[4,805,2],[5,1000,3]], 0.9) · Add the ratios from the first component until you reach the goal.",
+              "vi": "components_needed([[1,200,5],[2,410,1],[3,590,4],[4,805,2],[5,1000,3]], 0.9) · Bạn cộng tỷ lệ từ thành phần đầu tới khi đạt mức cần."
+            },
+            "goi": "components_needed([[1,200,5],[2,410,1],[3,590,4],[4,805,2],[5,1000,3]], 0.9)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.721, 0.279, 0.0], 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "components_needed([[1,2],[2,1],[3,4],[4,3]], 0.7) · Add the ratios from the first component until you reach the goal.",
+              "vi": "components_needed([[1,2],[2,1],[3,4],[4,3]], 0.7) · Bạn cộng tỷ lệ từ thành phần đầu tới khi đạt mức cần."
+            },
+            "goi": "components_needed([[1,2],[2,1],[3,4],[4,3]], 0.7)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.8, 0.2], 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "components_needed([[1,2],[2,1],[3,4],[4,3]], 0.85) · Add the ratios from the first component until you reach the goal.",
+              "vi": "components_needed([[1,2],[2,1],[3,4],[4,3]], 0.85) · Bạn cộng tỷ lệ từ thành phần đầu tới khi đạt mức cần."
+            },
+            "goi": "components_needed([[1,2],[2,1],[3,4],[4,3]], 0.85)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.8, 0.2], 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "components_needed([[0,900,1],[1,100,1],[0,300,0],[1,700,0]], 0.6) · Add the ratios from the first component until you reach the goal.",
+              "vi": "components_needed([[0,900,1],[1,100,1],[0,300,0],[1,700,0]], 0.6) · Bạn cộng tỷ lệ từ thành phần đầu tới khi đạt mức cần."
+            },
+            "goi": "components_needed([[0,900,1],[1,100,1],[0,300,0],[1,700,0]], 0.6)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.439, 0.333, 0.228], 2)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Large units must not win by themselves.|||Cột có đơn vị lớn không được tự thắng."
+        },
+        {
+          "loi": "Add the ratios one after another.|||Bạn cộng dồn các tỷ lệ."
+        },
+        {
+          "loi": "needed counts components, starting at 1.|||Số cần đếm số thành phần, bắt đầu từ 1."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A panel that breaks the pattern",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>In a solar field, light and power rise together. A broken panel shows a normal light value and a normal power value that do not fit each other. The team measures how far each new reading lies from the learned line.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>panel_errors(train, new)</code> in <code>main.py</code>. train and new are nonempty lists of (light, power). train has at least three rows and no constant column.</li>\n  <li>Fit StandardScaler on train, then PCA(n_components=1) on the scaled train rows. Scale new with the same scaler, project it with transform and bring it back with inverse_transform.</li>\n  <li>The error of a row is the straight-line distance between its scaled values and the values brought back.</li>\n  <li>Return (errors, worst). errors is the list of errors in the order of new. worst is the position of the largest unrounded error, the smaller position on a tie.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round each float with round(x, 3) at the very end. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import panel_errors; print(panel_errors([(100,21),(200,39),(300,62),(400,78)], [(250,50),(380,25),(900,180)]))\"</code>. Expect <code>([0.0, 1.635, 0.118], 1)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ở cánh đồng pin mặt trời, ánh sáng và công suất cùng tăng. Một tấm hỏng có ánh sáng bình thường, công suất cũng bình thường, chỉ là hai số chẳng hợp nhau. Đội đo xem mỗi số đo mới nằm cách đường đã học bao xa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>panel_errors(train, new)</code> trong <code>main.py</code>. train và new là danh sách không rỗng gồm các cặp (ánh sáng, công suất). train có ít nhất 3 hàng và cột nào cũng có giá trị khác nhau.</li>\n  <li>Bạn cho StandardScaler học trên train, rồi cho PCA(n_components=1) học trên các hàng train đã chuẩn hoá. Chuẩn hoá new bằng đúng bộ đó, chiếu bằng transform rồi dựng lại bằng inverse_transform.</li>\n  <li>Sai số của một hàng là khoảng cách đường thẳng giữa giá trị đã chuẩn hoá và giá trị dựng lại.</li>\n  <li>Trả tuple (các sai số, tệ nhất). Các sai số theo thứ tự của new. Tệ nhất là vị trí có sai số chưa làm tròn lớn nhất, bằng nhau thì lấy vị trí nhỏ hơn.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn làm tròn từng số thực bằng round(x, 3) ở bước cuối rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import panel_errors; print(panel_errors([(100,21),(200,39),(300,62),(400,78)], [(250,50),(380,25),(900,180)]))\"</code>. Kết quả cần thấy là <code>([0.0, 1.635, 0.118], 1)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "panel_errors([(100,21),(200,39),(300,62),(400,78)], [(250,50),(380,25),(900,180)])",
+          "output": "([0.0, 1.635, 0.118], 1)",
+          "explanation": null
+        },
+        {
+          "input": "panel_errors([(1,2),(2,4),(3,6)], [(2,4),(3,2)])",
+          "output": "([0.0, 1.732], 1)",
+          "explanation": null
+        },
+        {
+          "input": "panel_errors([(1,1),(2,3),(3,2),(4,4)], [(4,2),(1,4),(2,2)])",
+          "output": "([1.265, 1.897, 0.0], 1)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "A row on the learned line has an error close to 0, however far it goes.|||Hàng nằm trên đường đã học có sai số gần 0, dù ở xa tới đâu.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def panel_errors(train, new):\n    import numpy as np\n    from sklearn.decomposition import PCA\n    from sklearn.preprocessing import StandardScaler\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def panel_errors(train, new):\n    import numpy as np\n    from sklearn.decomposition import PCA\n    from sklearn.preprocessing import StandardScaler\n    scaler = StandardScaler().fit(train)\n    pca = PCA(n_components=1).fit(scaler.transform(train))\n    Z = scaler.transform(new)\n    back = pca.inverse_transform(pca.transform(Z))\n    errors = np.sqrt(((Z-back)**2).sum(axis=1))\n    return [round(float(e), 3) for e in errors], int(errors.argmax())\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Panel 1 has ordinary numbers in both columns and still gets the largest error. The very bright third row fits the line, so this method alone would miss an impossible brightness. Keep simple range checks beside it and send the top cases to a technician.</p>",
+      "solutionExplanationHtmlVi": "<p>Tấm số 1 có cả hai con số đều bình thường mà sai số vẫn lớn nhất. Hàng thứ ba rất sáng lại nằm gần đường thẳng, nên chỉ dùng cách này thì sẽ bỏ sót một độ sáng vô lý. Bạn nên giữ thêm phép kiểm khoảng giá trị và chuyển các ca đứng đầu cho thợ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "panel_errors([(100,21),(200,39),(300,62),(400,78)], [(250,50),(380,25),(900,180)]) · A row on the learned line has an error close to 0, however far it goes.",
+              "vi": "panel_errors([(100,21),(200,39),(300,62),(400,78)], [(250,50),(380,25),(900,180)]) · Hàng nằm trên đường đã học có sai số gần 0, dù ở xa tới đâu."
+            },
+            "goi": "panel_errors([(100,21),(200,39),(300,62),(400,78)], [(250,50),(380,25),(900,180)])",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.0, 1.635, 0.118], 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "panel_errors([(1,2),(2,4),(3,6)], [(2,4),(3,2)]) · A row on the learned line has an error close to 0, however far it goes.",
+              "vi": "panel_errors([(1,2),(2,4),(3,6)], [(2,4),(3,2)]) · Hàng nằm trên đường đã học có sai số gần 0, dù ở xa tới đâu."
+            },
+            "goi": "panel_errors([(1,2),(2,4),(3,6)], [(2,4),(3,2)])",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.0, 1.732], 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "panel_errors([(1,1),(2,3),(3,2),(4,4)], [(4,2),(1,4),(2,2)]) · A row on the learned line has an error close to 0, however far it goes.",
+              "vi": "panel_errors([(1,1),(2,3),(3,2),(4,4)], [(4,2),(1,4),(2,2)]) · Hàng nằm trên đường đã học có sai số gần 0, dù ở xa tới đâu."
+            },
+            "goi": "panel_errors([(1,1),(2,3),(3,2),(4,4)], [(4,2),(1,4),(2,2)])",
+            "saiSo": 1e-8,
+            "mongDoi": "([1.265, 1.897, 0.0], 1)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Learn the scale and the line from train only.|||Thang đo và đường thẳng chỉ học từ train."
+        },
+        {
+          "loi": "Measure against the values brought back.|||Bạn đo so với giá trị dựng lại."
+        },
+        {
+          "loi": "Scale new readings with the saved scaler.|||Số đo mới phải chuẩn hoá bằng bộ đã lưu."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-9-1-unsupervised-vs-supervised",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-9-1-unsupervised-vs-supervised"
+  },
+  "exercises": [
+    {
+      "title": "Which stone is a twin?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A stone carver records hardness and colour depth of three stones and has no labels. Two assistants look for the closest pair and disagree, because each uses different columns.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>closest(\"a\", [0])</code>, <code>closest(\"a\", [1])</code>, <code>closest(\"a\", [0, 1])</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Thợ khắc đá ghi độ cứng và độ đậm màu của ba viên, chưa viên nào có nhãn. Hai người phụ tìm viên giống nhất mà cãi nhau, vì mỗi người dùng cột khác.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>closest(\"a\", [0])</code>, <code>closest(\"a\", [1])</code>, <code>closest(\"a\", [0, 1])</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Compute the gap to b and to c for each choice of columns.|||Bạn tính khoảng lệch tới b và tới c cho từng cách chọn cột.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "stones = {\"a\": (1, 50), \"b\": (2, 10), \"c\": (9, 48)}\ndef closest(name, columns):\n    here = stones[name]\n    def gap(other):\n        return sum(abs(here[j] - stones[other][j]) for j in columns)\n    return min((s for s in stones if s != name), key=gap)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "stones = {\"a\": (1, 50), \"b\": (2, 10), \"c\": (9, 48)}\ndef closest(name, columns):\n    here = stones[name]\n    def gap(other):\n        return sum(abs(here[j] - stones[other][j]) for j in columns)\n    return min((s for s in stones if s != name), key=gap)\n\ndef predict():\n    return ('b', 'c', 'c')\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Nobody is wrong here, because there is no label to say which pair is right. The columns decide the answer. Before grouping stones, the carver must say what the groups are for, and then check them with someone who handles the stones.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở đây chẳng ai sai, vì chưa có nhãn nào cho biết cặp nào đúng. Cột được chọn quyết định câu trả lời. Trước khi chia nhóm, thợ phải nói rõ chia để làm gì, rồi nhờ người cầm đá hằng ngày xem lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · closest(\"a\", [0]) · Compute the gap to b and to c for each choice of columns.",
+              "vi": "predict()[0] · closest(\"a\", [0]) · Bạn tính khoảng lệch tới b và tới c cho từng cách chọn cột."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "'b'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · closest(\"a\", [1]) · Compute the gap to b and to c for each choice of columns.",
+              "vi": "predict()[1] · closest(\"a\", [1]) · Bạn tính khoảng lệch tới b và tới c cho từng cách chọn cột."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "'c'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · closest(\"a\", [0, 1]) · Compute the gap to b and to c for each choice of columns.",
+              "vi": "predict()[2] · closest(\"a\", [0, 1]) · Bạn tính khoảng lệch tới b và tới c cho từng cách chọn cột."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "'c'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Compute the gap to b and to c for each choice of columns.",
+              "vi": "predict() · Bạn tính khoảng lệch tới b và tới c cho từng cách chọn cột."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "('b', 'c', 'c')"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Only hardness is used in the first call.|||Lệnh đầu chỉ dùng độ cứng."
+        },
+        {
+          "loi": "With both columns, the colour gap is much larger.|||Khi dùng cả hai cột, khoảng lệch màu lớn hơn hẳn."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Are these groups useful?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A floating market grouped its boats by size without using any label. Months later it learns which boats arrived late. The manager asks whether the groups say anything about being late.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>group_value(rows, least)</code> in <code>main.py</code>. rows is a list of (group, late), late is 0 or 1. least is a positive int.</li>\n  <li>Return (table, spread). table lists (group, number of rows, late share) sorted by group name, with the share as a float.</li>\n  <li>spread is the highest late share minus the lowest one, using only groups with at least least rows. spread is None when fewer than two groups are large enough.</li>\n  <li>Already installed: pandas 3.0.2.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import group_value; print(group_value([('big',1),('big',0),('small',0),('small',0),('small',1),('small',0),('tiny',1)], 2))\"</code>. Expect <code>([('big', 2, 0.5), ('small', 4, 0.25), ('tiny', 1, 1.0)], 0.25)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chợ nổi chia thuyền thành nhóm theo kích cỡ mà chưa dùng nhãn nào. Vài tháng sau mới biết thuyền nào tới trễ. Quản lý hỏi các nhóm có nói được gì về chuyện trễ không.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>group_value(rows, least)</code> trong <code>main.py</code>. rows là danh sách cặp (nhóm, trễ), trễ là 0 hoặc 1. least là số nguyên dương.</li>\n  <li>Trả tuple (bảng, độ chênh). Bảng gồm các bộ ba (nhóm, số dòng, tỷ lệ trễ) xếp theo tên nhóm, tỷ lệ kiểu float.</li>\n  <li>Độ chênh bằng tỷ lệ trễ cao nhất trừ tỷ lệ thấp nhất, chỉ tính các nhóm có từ least dòng trở lên. Có ít hơn 2 nhóm đủ lớn thì độ chênh là None.</li>\n  <li>Đã cài sẵn pandas 3.0.2.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import group_value; print(group_value([('big',1),('big',0),('small',0),('small',0),('small',1),('small',0),('tiny',1)], 2))\"</code>. Kết quả cần thấy là <code>([('big', 2, 0.5), ('small', 4, 0.25), ('tiny', 1, 1.0)], 0.25)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "group_value([('big',1),('big',0),('small',0),('small',0),('small',1),('small',0),('tiny',1)], 2)",
+          "output": "([('big', 2, 0.5), ('small', 4, 0.25), ('tiny', 1, 1.0)], 0.25)",
+          "explanation": null
+        },
+        {
+          "input": "group_value([('b',1),('a',0),('b',1)], 1)",
+          "output": "([('a', 1, 0.0), ('b', 2, 1.0)], 1.0)",
+          "explanation": null
+        },
+        {
+          "input": "group_value([('b',1),('a',0),('b',1)], 2)",
+          "output": "([('a', 1, 0.0), ('b', 2, 1.0)], None)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Build the full table first, then choose the groups for spread.|||Bạn dựng bảng đầy đủ trước, rồi mới chọn nhóm để tính độ chênh.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def group_value(rows, least):\n    import pandas as pd\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def group_value(rows, least):\n    import pandas as pd\n    df = pd.DataFrame(rows, columns=['group', 'late'])\n    g = df.groupby('group')['late'].agg(['size', 'mean'])\n    table = [(name, int(n), float(m)) for name, n, m in g.itertuples()]\n    big = [m for name, n, m in table if n >= least]\n    return table, max(big)-min(big) if len(big) >= 2 else None\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Large boats are late twice as often as small ones, while the single tiny boat proves nothing. The late label was not used to form the groups, so this is an honest check. The market should repeat it next season before it changes any berth.</p>",
+      "solutionExplanationHtmlVi": "<p>Thuyền lớn trễ gấp đôi thuyền nhỏ, còn chiếc tí hon duy nhất chưa chứng minh được gì. Nhãn trễ chưa hề tham gia lúc chia nhóm nên phép kiểm này công bằng. Chợ nên làm lại vào mùa sau rồi mới đổi chỗ neo.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "pandas"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "group_value([('big',1),('big',0),('small',0),('small',0),('small',1),('small',0),('tiny',1)], 2) · Build the full table first, then choose the groups for spread.",
+              "vi": "group_value([('big',1),('big',0),('small',0),('small',0),('small',1),('small',0),('tiny',1)], 2) · Bạn dựng bảng đầy đủ trước, rồi mới chọn nhóm để tính độ chênh."
+            },
+            "goi": "group_value([('big',1),('big',0),('small',0),('small',0),('small',1),('small',0),('tiny',1)], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "([('big', 2, 0.5), ('small', 4, 0.25), ('tiny', 1, 1.0)], 0.25)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "group_value([('b',1),('a',0),('b',1)], 1) · Build the full table first, then choose the groups for spread.",
+              "vi": "group_value([('b',1),('a',0),('b',1)], 1) · Bạn dựng bảng đầy đủ trước, rồi mới chọn nhóm để tính độ chênh."
+            },
+            "goi": "group_value([('b',1),('a',0),('b',1)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([('a', 1, 0.0), ('b', 2, 1.0)], 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "group_value([('b',1),('a',0),('b',1)], 2) · Build the full table first, then choose the groups for spread.",
+              "vi": "group_value([('b',1),('a',0),('b',1)], 2) · Bạn dựng bảng đầy đủ trước, rồi mới chọn nhóm để tính độ chênh."
+            },
+            "goi": "group_value([('b',1),('a',0),('b',1)], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "([('a', 1, 0.0), ('b', 2, 1.0)], None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "group_value([('m',0),('n',0),('m',0),('n',0)], 2) · Build the full table first, then choose the groups for spread.",
+              "vi": "group_value([('m',0),('n',0),('m',0),('n',0)], 2) · Bạn dựng bảng đầy đủ trước, rồi mới chọn nhóm để tính độ chênh."
+            },
+            "goi": "group_value([('m',0),('n',0),('m',0),('n',0)], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "([('m', 2, 0.0), ('n', 2, 0.0)], 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "group_value([], 1) · Build the full table first, then choose the groups for spread.",
+              "vi": "group_value([], 1) · Bạn dựng bảng đầy đủ trước, rồi mới chọn nhóm để tính độ chênh."
+            },
+            "goi": "group_value([], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([], None)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "One boat alone must not create a large spread.|||Một chiếc thuyền lẻ không được tạo ra độ chênh lớn."
+        },
+        {
+          "loi": "Small groups still belong in the table.|||Nhóm nhỏ vẫn phải có trong bảng."
+        },
+        {
+          "loi": "A group with exactly least rows is large enough.|||Nhóm có đúng least dòng là đủ lớn."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Boards for one violin",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A violin maker looks for the board most similar to a given one. Weight is in grams and stiffness is a small number, so the raw distance only sees the weight.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>violin_match(boards, i)</code> in <code>main.py</code>. boards is a list of (weight, stiffness) with at least two boards, and neither column is constant. i is the position of the given board.</li>\n  <li>Return (closest by raw numbers, closest after scaling) as two positions. Use the ordinary straight-line distance between two boards, over both columns.</li>\n  <li>For the second answer, fit StandardScaler on all boards and measure between the scaled rows.</li>\n  <li>A board is never its own answer. Equal distances go to the smaller position.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import violin_match; print(violin_match([(400,1.0),(403,3.0),(420,1.1),(480,2.9)], 0))\"</code>. Expect <code>(1, 2)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Thợ làm vĩ cầm tìm tấm gỗ giống nhất với một tấm cho trước. Khối lượng tính bằng gam còn độ cứng là một số nhỏ, nên khoảng cách thô chỉ nhìn thấy khối lượng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>violin_match(boards, i)</code> trong <code>main.py</code>. boards là danh sách các cặp (khối lượng, độ cứng), có ít nhất 2 tấm và chẳng cột nào giống hệt nhau từ đầu tới cuối. i là vị trí của tấm cho trước.</li>\n  <li>Trả tuple (tấm gần nhất theo số thô, tấm gần nhất sau khi chuẩn hoá) gồm 2 vị trí. Khoảng cách là khoảng cách đường thẳng thông thường giữa hai tấm, tính trên cả hai cột.</li>\n  <li>Với đáp án thứ hai, bạn cho StandardScaler học trên mọi tấm rồi đo giữa các hàng đã chuẩn hoá.</li>\n  <li>Một tấm không bao giờ là đáp án của chính nó. Khoảng cách bằng nhau thì lấy vị trí nhỏ hơn.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import violin_match; print(violin_match([(400,1.0),(403,3.0),(420,1.1),(480,2.9)], 0))\"</code>. Kết quả cần thấy là <code>(1, 2)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "violin_match([(400,1.0),(403,3.0),(420,1.1),(480,2.9)], 0)",
+          "output": "(1, 2)",
+          "explanation": null
+        },
+        {
+          "input": "violin_match([(400,1.0),(403,3.0),(420,1.1),(480,2.9)], 3)",
+          "output": "(2, 1)",
+          "explanation": null
+        },
+        {
+          "input": "violin_match([(10,1),(20,2)], 1)",
+          "output": "(0, 0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compare the two gaps in each column with the usual spread of that column.|||Bạn so khoảng lệch ở mỗi cột với độ trải thường gặp của cột đó.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def violin_match(boards, i):\n    from math import dist\n    from sklearn.preprocessing import StandardScaler\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def violin_match(boards, i):\n    from math import dist\n    from sklearn.preprocessing import StandardScaler\n    def closest(rows):\n        others = [j for j in range(len(rows)) if j != i]\n        return min(others, key=lambda j: dist(rows[i], rows[j]))\n    return closest(boards), closest(StandardScaler().fit_transform(boards).tolist())\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>By raw numbers board 1 wins because 3 grams looks tiny, although its stiffness is three times higher. After scaling, board 2 wins. Scaling is also a decision, so the maker should tap both boards and listen before trusting either answer.</p>",
+      "solutionExplanationHtmlVi": "<p>Theo số thô thì tấm 1 thắng vì lệch 3 gam trông rất nhỏ, dù độ cứng gấp ba. Sau khi chuẩn hoá thì tấm 2 thắng. Chuẩn hoá cũng là một lựa chọn, nên thợ hãy gõ thử cả hai tấm và lắng nghe rồi mới tin đáp án nào.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "violin_match([(400,1.0),(403,3.0),(420,1.1),(480,2.9)], 0) · Compare the two gaps in each column with the usual spread of that column.",
+              "vi": "violin_match([(400,1.0),(403,3.0),(420,1.1),(480,2.9)], 0) · Bạn so khoảng lệch ở mỗi cột với độ trải thường gặp của cột đó."
+            },
+            "goi": "violin_match([(400,1.0),(403,3.0),(420,1.1),(480,2.9)], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "violin_match([(400,1.0),(403,3.0),(420,1.1),(480,2.9)], 3) · Compare the two gaps in each column with the usual spread of that column.",
+              "vi": "violin_match([(400,1.0),(403,3.0),(420,1.1),(480,2.9)], 3) · Bạn so khoảng lệch ở mỗi cột với độ trải thường gặp của cột đó."
+            },
+            "goi": "violin_match([(400,1.0),(403,3.0),(420,1.1),(480,2.9)], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "violin_match([(10,1),(20,2)], 1) · Compare the two gaps in each column with the usual spread of that column.",
+              "vi": "violin_match([(10,1),(20,2)], 1) · Bạn so khoảng lệch ở mỗi cột với độ trải thường gặp của cột đó."
+            },
+            "goi": "violin_match([(10,1),(20,2)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "violin_match([(300,5),(310,5.2),(340,5),(305,9)], 0) · Compare the two gaps in each column with the usual spread of that column.",
+              "vi": "violin_match([(300,5),(310,5.2),(340,5),(305,9)], 0) · Bạn so khoảng lệch ở mỗi cột với độ trải thường gặp của cột đó."
+            },
+            "goi": "violin_match([(300,5),(310,5.2),(340,5),(305,9)], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, 1)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Measure the second answer on scaled rows.|||Đáp án thứ hai phải đo trên hàng đã chuẩn hoá."
+        },
+        {
+          "loi": "A board cannot match itself.|||Tấm gỗ không thể tự ghép với chính nó."
+        },
+        {
+          "loi": "Use both columns for the raw distance.|||Khoảng cách thô cũng dùng cả hai cột."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-2-2-xac-suat-co-ban",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-2-2-xac-suat-co-ban"
+  },
+  "exercises": [
+    {
+      "title": "The alarm and the fire",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A fire station reviews 1,000 nights of a smoke detector. The box says it catches 90 percent of fires. The crew asks a different question: when it rings, how often is there a fire?</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>rang_and_fire/(rang_and_fire + silent_and_fire)</code>, <code>rang_and_fire/(rang_and_fire + rang_no_fire)</code>, <code>(rang_and_fire + silent_and_fire)/nights</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trạm cứu hoả xem lại 1.000 đêm của một máy dò khói. Vỏ hộp ghi máy bắt được 90 phần trăm đám cháy. Đội trực lại hỏi câu khác: khi chuông reo thì bao nhiêu lần có cháy thật?</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>rang_and_fire/(rang_and_fire + silent_and_fire)</code>, <code>rang_and_fire/(rang_and_fire + rang_no_fire)</code>, <code>(rang_and_fire + silent_and_fire)/nights</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Ask which nights belong in the denominator.|||Bạn tự hỏi những đêm nào nằm ở mẫu số.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "rang_and_fire = 18\nrang_no_fire = 42\nsilent_and_fire = 2\nnights = 1000\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "rang_and_fire = 18\nrang_no_fire = 42\nsilent_and_fire = 2\nnights = 1000\n\ndef predict():\n    return (0.9, 0.3, 0.02)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The detector finds 90 percent of fires, yet only 30 percent of rings are real. Both numbers are true and answer different questions. The crew should plan for false rings and test another building before trusting either number there.</p>",
+      "solutionExplanationHtmlVi": "<p>Máy bắt được 90 phần trăm đám cháy, nhưng chỉ 30 phần trăm lần reo là thật. Cả hai con số đều đúng và trả lời hai câu hỏi khác nhau. Đội trực nên tính trước các lần reo nhầm và thử ở toà nhà khác rồi mới tin số nào ở đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · rang_and_fire/(rang_and_fire + silent_and_fire) · Ask which nights belong in the denominator.",
+              "vi": "predict()[0] · rang_and_fire/(rang_and_fire + silent_and_fire) · Bạn tự hỏi những đêm nào nằm ở mẫu số."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.9"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · rang_and_fire/(rang_and_fire + rang_no_fire) · Ask which nights belong in the denominator.",
+              "vi": "predict()[1] · rang_and_fire/(rang_and_fire + rang_no_fire) · Bạn tự hỏi những đêm nào nằm ở mẫu số."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · (rang_and_fire + silent_and_fire)/nights · Ask which nights belong in the denominator.",
+              "vi": "predict()[2] · (rang_and_fire + silent_and_fire)/nights · Bạn tự hỏi những đêm nào nằm ở mẫu số."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.02"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Ask which nights belong in the denominator.",
+              "vi": "predict() · Bạn tự hỏi những đêm nào nằm ở mẫu số."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.9, 0.3, 0.02)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "When it rings, divide by all the rings.|||Khi chuông reo, bạn chia cho mọi lần reo."
+        },
+        {
+          "loi": "The share of fire nights includes the missed fires.|||Tỷ lệ đêm có cháy tính cả đám cháy bị bỏ sót."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The same test in another town",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A vet clinic checked a rapid test on local dogs. Other towns want to use it, but the illness is rarer there. The clinic wants to know how much a positive result would mean in each town.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>other_towns(tp, fn, fp, tn, bases)</code> in <code>main.py</code>. tp, fn, fp, tn are counts from the local check: sick with a positive result, sick with a negative result, healthy with a positive result, healthy with a negative result.</li>\n  <li>Let hit = tp/(tp + fn) and wrong = fp/(fp + tn). Assume both stay the same in every town. For a town where a share p of dogs is sick, the share of sick dogs among positive results is p*hit / (p*hit + (1 - p)*wrong).</li>\n  <li>bases is a list of p values. Return one float per town in the same order, or None for a town where that denominator is 0.</li>\n  <li>Return None instead of a list when the local check had no sick dogs or no healthy dogs.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import other_towns; print(other_towns(45, 5, 10, 90, [0.5,0.1,0.01]))\"</code>. Expect <code>[0.9, 0.5, 0.08333333333333333]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phòng khám thú y đã kiểm một bộ thử nhanh trên chó ở địa phương. Các thị trấn khác muốn dùng, nhưng bệnh ở đó hiếm hơn. Phòng khám muốn biết kết quả dương tính ở mỗi nơi đáng tin tới đâu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>other_towns(tp, fn, fp, tn, bases)</code> trong <code>main.py</code>. tp, fn, fp, tn là số đếm từ đợt kiểm ở địa phương: chó bệnh có kết quả dương, chó bệnh có kết quả âm, chó khoẻ có kết quả dương, chó khoẻ có kết quả âm.</li>\n  <li>Đặt hit = tp/(tp + fn) và wrong = fp/(fp + tn). Coi như hai số này giữ nguyên ở mọi thị trấn. Ở nơi có tỷ lệ chó bệnh là p, tỷ lệ chó thật sự bệnh trong số kết quả dương bằng p*hit / (p*hit + (1 - p)*wrong).</li>\n  <li>bases là danh sách các giá trị p. Trả mỗi thị trấn một float theo đúng thứ tự, nơi nào mẫu số đó bằng 0 thì trả None ở vị trí ấy.</li>\n  <li>Nếu đợt kiểm địa phương không có chó bệnh hoặc không có chó khoẻ thì trả None thay cho cả danh sách.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import other_towns; print(other_towns(45, 5, 10, 90, [0.5,0.1,0.01]))\"</code>. Kết quả cần thấy là <code>[0.9, 0.5, 0.08333333333333333]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "other_towns(45, 5, 10, 90, [0.5,0.1,0.01])",
+          "output": "[0.9, 0.5, 0.08333333333333333]",
+          "explanation": null
+        },
+        {
+          "input": "other_towns(9, 1, 0, 20, [0.2,0])",
+          "output": "[1.0, None]",
+          "explanation": null
+        },
+        {
+          "input": "other_towns(8, 2, 5, 5, [0,1])",
+          "output": "[0.0, 1.0]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Imagine 1,000 dogs in the new town and count them.|||Bạn hình dung 1.000 con chó ở thị trấn mới rồi đếm.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def other_towns(tp, fn, fp, tn, bases):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def other_towns(tp, fn, fp, tn, bases):\n    if tp+fn == 0 or fp+tn == 0:\n        return None\n    hit, wrong = tp/(tp+fn), fp/(fp+tn)\n    answers = []\n    for p in bases:\n        positive = p*hit + (1-p)*wrong\n        answers.append(p*hit/positive if positive else None)\n    return answers\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A positive result means 90 percent in a town where half the dogs are sick, and about 8 percent where one in a hundred is. The test did not change, the population did. Each town should confirm positives with a second test.</p>",
+      "solutionExplanationHtmlVi": "<p>Kết quả dương đáng tin 90 phần trăm ở nơi có nửa số chó bị bệnh, và chỉ khoảng 8 phần trăm ở nơi một trăm con mới có một con bệnh. Bộ thử vẫn vậy, chỉ đàn chó khác đi. Mỗi thị trấn nên xác nhận kết quả dương bằng phép thử thứ hai.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "other_towns(45, 5, 10, 90, [0.5,0.1,0.01]) · Imagine 1,000 dogs in the new town and count them.",
+              "vi": "other_towns(45, 5, 10, 90, [0.5,0.1,0.01]) · Bạn hình dung 1.000 con chó ở thị trấn mới rồi đếm."
+            },
+            "goi": "other_towns(45, 5, 10, 90, [0.5,0.1,0.01])",
+            "saiSo": 1e-8,
+            "mongDoi": "[0.9, 0.5, 0.08333333333333333]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "other_towns(9, 1, 0, 20, [0.2,0]) · Imagine 1,000 dogs in the new town and count them.",
+              "vi": "other_towns(9, 1, 0, 20, [0.2,0]) · Bạn hình dung 1.000 con chó ở thị trấn mới rồi đếm."
+            },
+            "goi": "other_towns(9, 1, 0, 20, [0.2,0])",
+            "saiSo": 1e-8,
+            "mongDoi": "[1.0, None]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "other_towns(8, 2, 5, 5, [0,1]) · Imagine 1,000 dogs in the new town and count them.",
+              "vi": "other_towns(8, 2, 5, 5, [0,1]) · Bạn hình dung 1.000 con chó ở thị trấn mới rồi đếm."
+            },
+            "goi": "other_towns(8, 2, 5, 5, [0,1])",
+            "saiSo": 1e-8,
+            "mongDoi": "[0.0, 1.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "other_towns(3, 0, 1, 3, [0.25]) · Imagine 1,000 dogs in the new town and count them.",
+              "vi": "other_towns(3, 0, 1, 3, [0.25]) · Bạn hình dung 1.000 con chó ở thị trấn mới rồi đếm."
+            },
+            "goi": "other_towns(3, 0, 1, 3, [0.25])",
+            "saiSo": 1e-8,
+            "mongDoi": "[0.5714285714285714]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "other_towns(0, 0, 2, 8, [0.1]) · Imagine 1,000 dogs in the new town and count them.",
+              "vi": "other_towns(0, 0, 2, 8, [0.1]) · Bạn hình dung 1.000 con chó ở thị trấn mới rồi đếm."
+            },
+            "goi": "other_towns(0, 0, 2, 8, [0.1])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "other_towns(4, 1, 0, 0, [0.1]) · Imagine 1,000 dogs in the new town and count them.",
+              "vi": "other_towns(4, 1, 0, 0, [0.1]) · Bạn hình dung 1.000 con chó ở thị trấn mới rồi đếm."
+            },
+            "goi": "other_towns(4, 1, 0, 0, [0.1])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Use the sick share of the new town.|||Bạn dùng tỷ lệ bệnh của thị trấn mới."
+        },
+        {
+          "loi": "Healthy dogs make up 1 - p of the town.|||Chó khoẻ chiếm phần 1 - p."
+        },
+        {
+          "loi": "wrong is counted among healthy dogs.|||wrong tính trên số chó khoẻ."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Room for three inspections",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>An auction house scores paintings for the risk of being fake. Experts can inspect only a few each month. The threshold must be fixed on last month’s scores before this month’s paintings arrive.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>fix_threshold(old, new, capacity)</code> in <code>main.py</code>. old and new are lists of scores. A painting is inspected when its score &gt;= threshold. capacity is an int, 0 or more.</li>\n  <li>Candidates for the threshold are the distinct scores in old. Choose the lowest candidate that inspects at most capacity paintings in old.</li>\n  <li>Return (threshold, inspected in old, inspected in new), where the last two are ints. When no candidate fits, return (None, 0, 0).</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import fix_threshold; print(fix_threshold([0.9,0.4,0.7,0.7,0.2], [0.8,0.7,0.95,0.71,0.1], 3))\"</code>. Expect <code>(0.7, 3, 4)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà đấu giá chấm điểm nguy cơ tranh giả. Mỗi tháng chuyên gia chỉ giám định được vài bức. Ngưỡng phải chốt theo điểm tháng trước, trước khi tranh tháng này tới.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>fix_threshold(old, new, capacity)</code> trong <code>main.py</code>. old và new là danh sách điểm. Một bức được giám định khi điểm &gt;= ngưỡng. capacity là số nguyên, bằng 0 hoặc lớn hơn.</li>\n  <li>Các ngưỡng để thử là những điểm khác nhau có trong old. Chọn ngưỡng thấp nhất mà số bức phải giám định trong old không vượt capacity.</li>\n  <li>Trả tuple (ngưỡng, số bức giám định trong old, số bức giám định trong new), hai số sau kiểu int. Không ngưỡng nào vừa sức thì trả (None, 0, 0).</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import fix_threshold; print(fix_threshold([0.9,0.4,0.7,0.7,0.2], [0.8,0.7,0.95,0.71,0.1], 3))\"</code>. Kết quả cần thấy là <code>(0.7, 3, 4)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "fix_threshold([0.9,0.4,0.7,0.7,0.2], [0.8,0.7,0.95,0.71,0.1], 3)",
+          "output": "(0.7, 3, 4)",
+          "explanation": null
+        },
+        {
+          "input": "fix_threshold([0.9,0.4,0.7,0.7,0.2], [0.8,0.9], 2)",
+          "output": "(0.9, 1, 1)",
+          "explanation": null
+        },
+        {
+          "input": "fix_threshold([0.6,0.6,0.6], [0.9], 2)",
+          "output": "(None, 0, 0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Start from the highest score and lower the threshold.|||Bạn bắt đầu từ điểm cao nhất rồi hạ dần ngưỡng.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fix_threshold(old, new, capacity):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fix_threshold(old, new, capacity):\n    fits = [t for t in set(old) if sum(s >= t for s in old) <= capacity]\n    if not fits:\n        return None, 0, 0\n    t = min(fits)\n    return t, sum(s >= t for s in old), sum(s >= t for s in new)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The threshold used three places last month and asks for four this month. A threshold fixed on old data never guarantees the new workload. The house needs a rule for the extra painting, and labels to learn how many flagged paintings are truly fake.</p>",
+      "solutionExplanationHtmlVi": "<p>Ngưỡng này dùng 3 suất tháng trước nhưng tháng này đòi 4 suất. Ngưỡng chốt trên dữ liệu cũ không bảo đảm khối lượng việc mới. Nhà đấu giá cần cách xử lý bức dư ra, và cần nhãn thật để biết trong số tranh bị nghi có bao nhiêu bức giả.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fix_threshold([0.9,0.4,0.7,0.7,0.2], [0.8,0.7,0.95,0.71,0.1], 3) · Start from the highest score and lower the threshold.",
+              "vi": "fix_threshold([0.9,0.4,0.7,0.7,0.2], [0.8,0.7,0.95,0.71,0.1], 3) · Bạn bắt đầu từ điểm cao nhất rồi hạ dần ngưỡng."
+            },
+            "goi": "fix_threshold([0.9,0.4,0.7,0.7,0.2], [0.8,0.7,0.95,0.71,0.1], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.7, 3, 4)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fix_threshold([0.9,0.4,0.7,0.7,0.2], [0.8,0.9], 2) · Start from the highest score and lower the threshold.",
+              "vi": "fix_threshold([0.9,0.4,0.7,0.7,0.2], [0.8,0.9], 2) · Bạn bắt đầu từ điểm cao nhất rồi hạ dần ngưỡng."
+            },
+            "goi": "fix_threshold([0.9,0.4,0.7,0.7,0.2], [0.8,0.9], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.9, 1, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fix_threshold([0.6,0.6,0.6], [0.9], 2) · Start from the highest score and lower the threshold.",
+              "vi": "fix_threshold([0.6,0.6,0.6], [0.9], 2) · Bạn bắt đầu từ điểm cao nhất rồi hạ dần ngưỡng."
+            },
+            "goi": "fix_threshold([0.6,0.6,0.6], [0.9], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(None, 0, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fix_threshold([0.5,0.3], [0.2,0.3], 9) · Start from the highest score and lower the threshold.",
+              "vi": "fix_threshold([0.5,0.3], [0.2,0.3], 9) · Bạn bắt đầu từ điểm cao nhất rồi hạ dần ngưỡng."
+            },
+            "goi": "fix_threshold([0.5,0.3], [0.2,0.3], 9)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.3, 2, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fix_threshold([0.5], [0.5], 0) · Start from the highest score and lower the threshold.",
+              "vi": "fix_threshold([0.5], [0.5], 0) · Bạn bắt đầu từ điểm cao nhất rồi hạ dần ngưỡng."
+            },
+            "goi": "fix_threshold([0.5], [0.5], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "(None, 0, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fix_threshold([], [0.4], 3) · Start from the highest score and lower the threshold.",
+              "vi": "fix_threshold([], [0.4], 3) · Bạn bắt đầu từ điểm cao nhất rồi hạ dần ngưỡng."
+            },
+            "goi": "fix_threshold([], [0.4], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(None, 0, 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Do not choose the threshold on this month’s scores.|||Bạn không chọn ngưỡng bằng điểm tháng này."
+        },
+        {
+          "loi": "A score equal to the threshold is inspected.|||Điểm bằng ngưỡng vẫn được giám định."
+        },
+        {
+          "loi": "Use the lowest threshold that fits.|||Bạn lấy ngưỡng thấp nhất còn vừa sức."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

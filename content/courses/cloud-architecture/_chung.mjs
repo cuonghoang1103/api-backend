@@ -12,8 +12,8 @@ ${dong.map(d => hang(d, 'td', i)).join('\n')}
 </tbody></table>`);
 }
 
-export function chay(code, output) {
-  const html = `<pre><code class="language-js">${esc(code)}</code></pre>
+export function chay(code, output, language = 'js') {
+  const html = `<pre><code class="language-${language}">${esc(code)}</code></pre>
 <div class="out">${esc(output)}</div>`;
   return [html, html];
 }
@@ -26,18 +26,26 @@ export function link(khoa, slug, en, vi) {
   return [en, vi].map(s => `<a href="/courses/${khoa}/learn?lessonSlug=${slug}">${s}</a>`);
 }
 
-export function bai({ lead, noiDung, phut, viec, giai, tuKiem, phongVan, tiep, lien }) {
+export function soDo(en, vi) {
+  return mau('mermaid', ...[en, vi].map(s => `graph TD
+  ${s}`));
+}
+
+export function bai({ lead, noiDung, phut, viec, giai, tuKiem, phongVan, tiep, lien, may }) {
   return (lesson) => {
+    const [, chuong, so] = lesson.slug.match(/-(\d+)-(\d+)-/);
     const mot = (i) => {
+      const muc = chuong === '0' ? (i ? 'Mục 0' : 'Section 0') : (i ? 'Chương ' : 'Chapter ') + chuong;
+      const thucHanh = may ? (i ? 'Thực hành trên máy' : 'Hands-on exercise') : (i ? 'Thực hành trên giấy' : 'Paper exercise');
       const khoi = ds => ds.map(d => d[i]).join('\n');
       const hoi = ds => ds.map(([q, a]) =>
         `<details><summary>${q[i]}</summary><p>${a[i]}</p></details>`).join('\n');
       return `<div class="ml-${i ? 'vi' : 'en'}">
-<span class="eyebrow">${i ? 'Chương 1 · Bài' : 'Chapter 1 · Lesson'} ${lesson.title.slice(0, 3)}</span>
+<span class="eyebrow">${muc} · ${i ? 'Bài' : 'Lesson'} ${chuong}.${so}</span>
 <h2>${lesson.title.split('|||')[i]}</h2>
 <p class="lead">${lead[i]}</p>
 ${khoi(noiDung)}
-<h3>${i ? 'Thực hành trên giấy' : 'Paper exercise'} · ${phut} ${i ? 'phút' : 'minutes'}</h3>
+<h3>${thucHanh} · ${phut} ${i ? 'phút' : 'minutes'}</h3>
 <ol>${viec.map(v => `<li>${v[i]}</li>`).join('\n')}</ol>
 <details><summary>${i ? 'Mở lời giải và đối chiếu kết quả mẫu' : 'Compare your work with a sample solution'}</summary>
 ${khoi(giai)}

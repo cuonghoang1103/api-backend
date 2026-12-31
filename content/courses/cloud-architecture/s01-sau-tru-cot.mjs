@@ -1,4 +1,4 @@
-import { bai, h, p, bang, loi, link, mau } from './_chung.mjs';
+import { soDo, bai, h, p, bang, loi, link, mau } from './_chung.mjs';
 
 export default bai({
   lead: [
@@ -32,6 +32,14 @@ export default bai({
       'Sáu nhóm câu hỏi có mã OPS, SEC, REL, PERF, COST và SUS theo thứ tự các trụ cột vừa nêu. Mỗi câu dẫn tới những thực hành cụ thể. Chẳng hạn, SEC 02 hỏi về quản lý danh tính, còn REL 09 xét cả việc thử khôi phục từ bản sao lưu. Bạn dùng mã để tra hướng dẫn rồi mang bằng chứng của hệ thống mình ra thảo luận. Ngày 16/11/2026, AWS sắp xếp lại bộ khung. Những quyết định cho cả tổ chức như tài khoản, mạng và nhật ký tập trung được gom vào phần Cloud Foundations. Sáu trụ cột ở bài này thuộc phần Cloud Workloads, nên bài viết và video cũ hơn có thể trình bày khác.'),
     loi('A reviewer marks every practice as complete because a green report looks reassuring. The first restore then takes place during an outage, when nobody knows whether the backup is usable. Record the missing test and its impact while there is still time to run it.',
       'Người rà soát đánh dấu đạt hết vì nghĩ báo cáo toàn màu xanh sẽ khiến mọi người yên tâm. Đến khi xảy ra sự cố, cả đội mới khôi phục lần đầu và chẳng ai biết bản sao có dùng được không. Hãy ghi rõ phép thử còn thiếu và hậu quả khi chưa làm để đội kịp xử lý.'),
+    soDo(`A[Backup] --> B[Restore]
+  B[Restore] --> C[Check booking]
+  C[Check booking] --> D[Pass]
+  B[Restore] --> E[Failure]`,
+      `A[Bản sao] --> B[Phục hồi]
+  B[Phục hồi] --> C[Đối chiếu lịch]
+  C[Đối chiếu lịch] --> D[Đạt]
+  B[Phục hồi] --> E[Lỗi]`),
     h('The price of keeping a spare machine ready', 'Giữ một máy dự phòng chạy sẵn tốn bao nhiêu?'),
     p('A trade-off is a deliberate choice between competing goals. A second zone may improve reliability at extra cost. A web application firewall (WAF) and encryption add protection, so measure their effect on latency. Keeping machines warm helps with sudden peaks but consumes energy overnight. Writing IaC slows the first release and can save hours on every rebuild.',
       'Đánh đổi (trade-off) là chủ động lựa chọn khi các mục tiêu kéo ngược nhau. Thêm một AZ có thể tăng độ tin cậy và chi phí. Tường lửa ứng dụng web (WAF) và mã hoá tăng khả năng bảo vệ, nên bạn cần đo ảnh hưởng tới độ trễ. Giữ máy chạy sẵn giúp đón tải đột biến nhưng tốn điện cả đêm. Viết IaC mất công lúc đầu nhưng có thể tiết kiệm nhiều giờ mỗi lần dựng lại.'),

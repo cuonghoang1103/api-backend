@@ -1,4 +1,4 @@
-import { bai, h, p, bang, loi, link, mau } from './_chung.mjs';
+import { soDo, bai, h, p, bang, loi, link, mau } from './_chung.mjs';
 
 const doi = ['Team', 'Đội bạn'];
 const hang = ['Provider', 'Nhà cung cấp'];
@@ -38,6 +38,16 @@ export default bai({
     p('Now repeat the exercise for operations. Who gets the disk alert? Who patches Linux tonight? Who checks whether yesterday’s backup can be restored? A provider can keep its platform healthy while your users are unable to book. Put a name next to each action and identify the person who will escalate a provider incident.',
       'Khi chia việc vận hành, bạn cần biết ai nhận cảnh báo ổ đĩa, ai vá Linux và ai thử phục hồi bản sao hôm qua. Nền tảng có thể vẫn khoẻ trong lúc người dùng không đặt được phòng. Hãy ghi tên người nhận từng việc và người báo sự cố cho nhà cung cấp.'),
     h('PostgreSQL on a VM or as a managed service?', 'Tự cài PostgreSQL hay dùng dịch vụ được quản lý?'),
+    soDo(`A[Team] --> B[VM backup]
+  A[Team] --> D[Set RDS schedule]
+  D --> E[RDS backup]
+  E --> C[Restore test]
+  B --> C`,
+      `A[Đội bạn] --> B[Bản sao VM]
+  A[Đội bạn] --> D[Đặt lịch RDS]
+  D --> E[Bản sao RDS]
+  E --> C[Thử phục hồi]
+  B --> C`),
     p('On EC2 you install PostgreSQL, patch the host, configure replicas, schedule backups and test recovery. You also watch storage growth and decide how to switch to a replica if the primary fails. These jobs recur even when the product has no new features to release.',
       'Trên EC2, đội bạn cài PostgreSQL, vá máy, cấu hình bản sao, lên lịch sao lưu và thử phục hồi. Đội còn theo dõi dung lượng và quyết định cách chuyển sang bản sao khi máy chính hỏng. Công việc cứ lặp lại ngay cả khi sản phẩm chưa có tính năng mới để phát hành.'),
     p('A managed database such as Amazon RDS or Google Cloud SQL takes on much of the underlying maintenance. Depending on the configuration, the provider can run scheduled backups and handle failover. Your team chooses the retention period and the level of redundancy, plans maintenance windows and verifies that recovery meets the business target.',

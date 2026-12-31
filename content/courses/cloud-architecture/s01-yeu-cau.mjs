@@ -1,4 +1,4 @@
-import { bai, h, p, bang, loi, link, mau } from './_chung.mjs';
+import { soDo, bai, h, p, bang, loi, link, mau } from './_chung.mjs';
 
 export default bai({
   lead: [
@@ -20,6 +20,12 @@ export default bai({
       [['Data restrictions?', 'Dữ liệu bị ràng buộc gì?'], ['Approved region, 90 days of audit logs', 'Vùng đã duyệt, nhật ký kiểm toán 90 ngày']],
       [['Monthly ceiling?', 'Trần mỗi tháng?'], ['USD 20 including backups', '20 USD gồm cả sao lưu']]),
     h('Count requests, then time the trip', 'Đếm lượt gọi rồi đo thời gian đi về'),
+    soDo(`A[Click] --> B[API] --> C[Booking ID]
+  B[API] --> D[Queue]
+  D[Queue] --> E[Email]`,
+      `A[Bấm đặt] --> B[API] --> C[Mã đặt]
+  B[API] --> D[Hàng đợi]
+  D[Hàng đợi] --> E[Thư]`),
     p('Load has two useful measures. Concurrent users are people using the system at the same time. Requests per second (RPS) count the calls they actually make. A hundred students reading a timetable can generate less traffic than ten browsers refreshing it every second. Ask how often the page refreshes and how many calls a single click triggers.',
       'Tải (load) gồm số người dùng đồng thời và số yêu cầu mỗi giây (requests per second, RPS). Một trăm sinh viên đang đọc lịch có khi tạo ít lưu lượng hơn mười trình duyệt cứ mỗi giây lại tải lịch một lần. Hãy hỏi trang tự làm mới bao lâu một lần và mỗi cú bấm phát sinh mấy lượt gọi.'),
     p('Course registration is quiet most days and can surge when the gate opens. A load balancer spreads requests across instances. Auto Scaling adds or removes capacity as demand changes, while a queue lets workers catch up on email later. If everyone arrives in the same second, check whether the new instances will be ready in time.',

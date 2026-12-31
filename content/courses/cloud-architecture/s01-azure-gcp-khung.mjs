@@ -1,4 +1,4 @@
-import { bai, h, p, bang, loi, link } from './_chung.mjs';
+import { soDo, bai, h, p, bang, loi, link } from './_chung.mjs';
 
 export default bai({
   lead: [
@@ -44,6 +44,14 @@ export default bai({
     p('Read each row as a starting point for investigation. Entra ID identifies the caller, while Azure role-based access control (RBAC) determines what the caller can do at a given scope. When translating a role, write down the identity, the operation and the target resource before looking up a role name.',
       'Mỗi dòng là điểm bắt đầu để tra cứu. Entra ID xác định ai đang gọi, còn kiểm soát truy cập theo vai trò (Azure RBAC) xác định người đó được làm gì trong phạm vi cụ thể. Khi chuyển một vai trò, bạn hãy ghi danh tính, thao tác và tài nguyên đích trước khi tìm tên quyền.'),
     h('Two traps on the LabFlow drawing', 'Hai cái bẫy trên bản vẽ LabFlow'),
+    soDo(`A[AWS East] --> B[VPC A]
+  G[AWS West] --> C[VPC B]
+  D[Google VPC] --> E[Subnet East]
+  D[Google VPC] --> F[Subnet West]`,
+      `A[AWS Đông] --> B[VPC A]
+  G[AWS Tây] --> C[VPC B]
+  D[VPC Google] --> E[Mạng con Đông]
+  D[VPC Google] --> F[Mạng con Tây]`),
     p('An AWS VPC belongs to a region and each subnet belongs to one availability zone. An Azure virtual network (VNet) is regional too. A Google Cloud VPC network can span regions, with regional subnets available across zones in each region. Draw the intended communication paths before deciding how many networks to create.',
       'VPC trên AWS thuộc một vùng, mỗi mạng con (subnet) thuộc một vùng khả dụng. Mạng ảo Azure (VNet) cũng theo vùng. VPC của Google Cloud có thể trải qua nhiều vùng, còn mỗi subnet dùng được ở các zone trong vùng của nó. Bạn hãy vẽ các đường liên lạc cần thiết rồi mới quyết định tạo bao nhiêu mạng.'),
     loi('A team copies two regional AWS networks into Google Cloud because it assumes every region needs a separate VPC. It adds an unnecessary connection and accidentally gives the test network a route toward production. If both regions need one trust boundary, consider a single VPC with two regional subnets and explicit traffic rules.',

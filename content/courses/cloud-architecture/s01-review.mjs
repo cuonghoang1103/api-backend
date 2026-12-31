@@ -1,4 +1,4 @@
-import { bai, h, p, bang, loi, link, chay } from './_chung.mjs';
+import { soDo, bai, h, p, bang, loi, link, chay } from './_chung.mjs';
 
 export default bai({
   lead: [
@@ -40,6 +40,12 @@ export default bai({
     p('For An’s ticket, start the clock when the simulated outage begins. Stop it when a known booking is visible and the calendar matches. A restore that finishes in 24 minutes leaves six minutes against the target. A database that starts in 24 minutes but needs another ten for verification misses it by four.',
       'Với thẻ của An, bạn bấm giờ từ khi bắt đầu giả lập sự cố. Chỉ dừng khi thấy lượt đặt đã biết và lịch phòng khớp. Nếu phục hồi xong trong 24 phút thì còn dư sáu phút. Nếu cơ sở dữ liệu khởi động sau 24 phút nhưng cần thêm mười phút kiểm tra thì đội trễ bốn phút.'),
     h('Two snapshots, two weeks apart', 'Hai dấu mốc cách nhau hai tuần'),
+    soDo(`A[M1] --> B[Fix] --> C[Verify]
+  C[Verify] -->|Pass| D[M2]
+  C[Verify] -->|Fail| E[Reopen]`,
+      `A[M1] --> B[Sửa] --> C[Kiểm tra]
+  C[Kiểm tra] -->|Đạt| D[M2]
+  C[Kiểm tra] -->|Lỗi| E[Mở lại]`),
     p('A milestone captures the answers and risks at a point in time. Save M1 after the review and M2 after verifying the fixes. The following local Node.js example uses invented records. Each label represents one outstanding issue. Save it as review.js and run <code>node review.js</code>. It just counts the issues the team has already classified.',
       'Dấu mốc (milestone) lưu câu trả lời và rủi ro tại một thời điểm. Bạn lưu M1 sau khi rà soát và M2 sau khi kiểm chứng các cách sửa. Ví dụ Node.js chạy cục bộ dưới đây dùng dữ liệu giả định. Mỗi nhãn đại diện cho một vấn đề còn mở. Bạn lưu vào review.js rồi chạy <code>node review.js</code>. Chương trình chỉ đếm theo phân loại có sẵn của đội.'),
     chay(`const milestones = [
@@ -57,7 +63,7 @@ M2 HRI: 0 MRI: 2`),
     p('Configuration drift happens when running systems gradually diverge from the design. The public exposure reported by Toyota illustrates how long a mistake can go unnoticed. Schedule another review quarterly or twice a year, and revisit the workload after a serious incident, before a major release or when the architecture changes.',
       'Trôi cấu hình (configuration drift) xảy ra khi hệ thống đang chạy dần lệch khỏi thiết kế. Sự cố dữ liệu bị mở công khai mà Toyota công bố cho thấy một sai sót có thể tồn tại rất lâu. Bạn có thể hẹn rà soát mỗi quý hoặc nửa năm, đồng thời xem lại sau sự cố nghiêm trọng, trước đợt phát hành lớn hoặc khi đổi kiến trúc.'),
   ],
-  phut: 30,
+  may: true, phut: 30,
   viec: [
     ['Choose one lens and write three questions for LabFlow. Use the table as the initial evidence and record one justified exclusion.', 'Chọn một thấu kính và viết ba câu hỏi cho LabFlow. Dùng bảng làm bằng chứng ban đầu và ghi lý do loại một nội dung khỏi phạm vi.'],
     ['Classify the four findings. Draft two P0 tickets with owners, deadlines and a way to verify each fix. Decide when the other two belong on the calendar.', 'Phân loại bốn phát hiện. Viết hai thẻ P0 có người phụ trách, hạn chót và cách kiểm chứng. Xếp lịch cho hai việc còn lại.'],

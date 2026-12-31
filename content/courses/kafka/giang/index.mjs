@@ -9,6 +9,11 @@ import G01_2 from './kfk-01-2.mjs';
 import G01_3 from './kfk-01-3.mjs';
 import G01_4 from './kfk-01-4.mjs';
 import G01_5 from './kfk-01-5.mjs';
+import G02_1 from './kfk-02-1.mjs';
+import G02_2 from './kfk-02-2.mjs';
+import G02_3 from './kfk-02-3.mjs';
+import G02_4 from './kfk-02-4.mjs';
+import G02_5 from './kfk-02-5.mjs';
 
 export const GIANG = {
   'kafka-0-1-mo-hinh': G00_1,
@@ -21,4 +26,9 @@ export const GIANG = {
   'kafka-1-3-replication': G01_3,
   'kafka-1-4-luu-tru': G01_4,
   'kafka-1-5-lab': G01_5,
+  'kafka-2-1-producer-co-ban': G02_1,
+  'kafka-2-2-key-partition': G02_2,
+  'kafka-2-3-acks-retry': G02_3,
+  'kafka-2-4-idempotent-batch': G02_4,
+  'kafka-2-5-lab': G02_5,
 };

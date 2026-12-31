@@ -190,7 +190,7 @@ export default {
     'lnx-22-2-task-manager': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/22-cong-cu-co-san-tren-may/22-02-task-manager-675c726d.mp4' }, defaultVideoTrack: 'VI' },
     'lnx-22-3-event-viewer-services': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/22-cong-cu-co-san-tren-may/22-03-event-viewer-services-028be71d.mp4' }, defaultVideoTrack: 'VI' },
     'lnx-22-4-cong-cu-macos': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/22-cong-cu-co-san-tren-may/22-04-cong-cu-macos-718162ae.mp4' }, defaultVideoTrack: 'VI' },
-    'lnx-22-5-linux-co-man-hinh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/22-cong-cu-co-san-tren-may/22-05-linux-co-man-hinh-551febbb.mp4' }, defaultVideoTrack: 'VI' },
+    'lnx-22-5-linux-co-man-hinh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/22-cong-cu-co-san-tren-may/22-05-linux-co-man-hinh-5366ecdc.mp4' }, defaultVideoTrack: 'VI' },
     'lnx-22-6-log-may-chu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/22-cong-cu-co-san-tren-may/22-06-log-may-chu-c1670288.mp4' }, defaultVideoTrack: 'VI' },
     'lnx-22-7-devtools': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/22-cong-cu-co-san-tren-may/22-07-devtools-190a6c7e.mp4' }, defaultVideoTrack: 'VI' },
     'lnx-22-8-cong-cu-cai-them': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/22-cong-cu-co-san-tren-may/22-08-cong-cu-cai-them-f5817547.mp4' }, defaultVideoTrack: 'VI' },

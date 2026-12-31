@@ -42,6 +42,7 @@
  * redis xanh từ 30/12 (video 0.3, 4.1, 7.2 đã quay lại đúng số; slide bản v2). tailwind-css xanh từ 30/12 (đã đủ slide Chương 5–11).
  * 30/12/2026 (chiều) TRẢ LẠI xanh năm khoá vừa đủ video: linux-bash (134/134), software-requirements (132/132), front-end-web-development-with-react (45/45), spring-boot (127/127), introduction-to-databases (92/92).
  * 30/12/2026 (tối) TRẢ LẠI đúng màu cũ: object-oriented-programming (xanh, 94/94), software-development-project (đỏ, 72/72). Ba khoá mới đủ video nhưng CHƯA gắn vì bài chữ chưa có slide: infrastructure-as-code, devsecops, web-security.
+ * 31/12/2026 THÊM ai-coding (đỏ): đếm trên cây phát hành, 69 bài giảng đều có slide và video giọng mới, 13 chương đều có quiz.
  */
 export type MauDone = 'xanh' | 'do';
 
@@ -89,6 +90,7 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'prisma-orm': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '65/65 bài giảng có video giọng mới · Code Lab 160 đề · quiz 13 chương · đề FE/PE/PT' },
   'nextjs': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '103/103 bài giảng có video giọng mới · Code Lab 165 đề · quiz 20 chương · 5 đề FE, 10 đề PE, đủ PT' },
   // ── 🔴 Đủ video giọng mới + slide, còn bổ sung bài tập / đề (soát lại toàn bộ 23/12/2026 bằng kiem-done-khoa.mjs + kiểm bài chữ) ──
+  'ai-coding': { mau: 'do', ngay: '31/12/2026', ghiChu: '69/69 bài giảng có video giọng mới · slide đủ · quiz 13 chương; chưa có Code Lab và đề thi' },
   'api-gateway': { mau: 'do', ngay: '30/12/2026', ghiChu: '35/35 bài giảng có video giọng mới; chưa có slide, Code Lab, đề' },
   'academic-skills-for-university-success': { mau: 'do', ngay: '23/12/2026', ghiChu: '30/30 bài giảng có video giọng mới' },
   'agile-teamwork': { mau: 'do', ngay: '23/12/2026', ghiChu: '71/71 bài giảng có video giọng mới (đề thi có giờ để sau)' },

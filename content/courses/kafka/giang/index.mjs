@@ -19,6 +19,11 @@ import G03_2 from './kfk-03-2.mjs';
 import G03_3 from './kfk-03-3.mjs';
 import G03_4 from './kfk-03-4.mjs';
 import G03_5 from './kfk-03-5.mjs';
+import G04_1 from './kfk-04-1.mjs';
+import G04_2 from './kfk-04-2.mjs';
+import G04_3 from './kfk-04-3.mjs';
+import G04_4 from './kfk-04-4.mjs';
+import G04_5 from './kfk-04-5.mjs';
 
 export const GIANG = {
   'kafka-0-1-mo-hinh': G00_1,
@@ -41,4 +46,9 @@ export const GIANG = {
   'kafka-3-3-commit-offset': G03_3,
   'kafka-3-4-rebalance': G03_4,
   'kafka-3-5-lab': G03_5,
+  'kafka-4-1-ba-muc': G04_1,
+  'kafka-4-2-idempotent-consumer': G04_2,
+  'kafka-4-3-transaction': G04_3,
+  'kafka-4-4-thu-tu-dlq': G04_4,
+  'kafka-4-5-lab': G04_5,
 };

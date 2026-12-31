@@ -84,5 +84,5 @@ const goi = (svg) => 'data:image/svg+xml,' + svg.replace(/[%#<>"&?\r\n]/g, (c) =
 
 export function hinh(o, en, vi) {
   if (!en || !vi || en.length < 20 || vi.length < 20) throw new Error('hinh: thiếu lời tả hình hai tiếng (từ 20 ký tự)');
-  return [en, vi].map((t, i) => `<p style="text-align:center"><img class="hinh-toan" src="${goi(svgToan(o, i))}" alt="${thoat(t)}"><br><small>${thoat(t)}</small></p>`);
+  return [en, vi].map((t, i) => `<p style="text-align:center"><img class="hinh-toan" style="margin:0 auto 6px" src="${goi(svgToan(o, i))}" alt="${thoat(t)}"><small>${thoat(t)}</small></p>`);
 }

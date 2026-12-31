@@ -7,6 +7,7 @@
  */
 import { khung } from './_chung/khung.mjs';
 import { daSoan } from './kafka/_da-soan.mjs';
+import { GIANG } from './kafka/giang/index.mjs'; // phần "học theo slide" đặt ngay đầu bài
 
 export default {
   category: { slug: 'backend', name: 'Backend', icon: 'Server', sortOrder: 1 },
@@ -98,5 +99,5 @@ export default {
       ['van-hanh', 'Running, monitoring and breaking it on purpose', 'Chạy, giám sát và cố tình làm hỏng', 'Compose cả cụm · Grafana lag · Tắt broker giữa chừng'],
       ['tong-ket', 'Review and interview story', 'Tổng kết và câu chuyện phỏng vấn', 'Checklist cả khoá · Kể dự án trong phỏng vấn'],
     ]],
-  ])),
+  ])).map((sec) => ({ ...sec, lessons: sec.lessons.map((l) => (GIANG[l.slug] ? { ...l, content: GIANG[l.slug] + l.content } : l)) })),
 };

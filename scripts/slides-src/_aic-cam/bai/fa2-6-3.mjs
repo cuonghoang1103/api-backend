@@ -83,9 +83,9 @@ them('ghi', 'Hẹn gửi chứ chưa gửi', [
   'Vậy trong lúc còn giữ ô, mình đếm các đơn đã quá hẹn mà vẫn đang chờ hoặc đang trên xe.',
   '{1}Mỗi tiệm có đơn trễ được thêm một việc gửi thư, rồi mình {a}lưu chung với dấu ngày.',
   'Nếu giao dịch hỏng thì cả dấu lẫn việc đều không được lưu và mình có thể thử lại.',
-  'Mẫu này ghi mã tiệm, còn chương trình gửi bài trước đọc địa chỉ ở trường khác.',
-  '{2}Mình phải tra địa chỉ rồi điền đúng trường nhận thư trước khi ghép hai mẫu.'],
-  'A single commit saves the mark and the jobs', term(115,230,1690,400,'morning.py',m.lam,['    shops = Counter(db.scalars(late))','    …','        text = f"{number} late on {day}"','        …',{b:1,s:'    «v#a:db.commit()»'}])+b(1,phan(145,730,980,135,[['Day mark',1,m.lam],['Mail jobs',1,m.luc]]))+b(2,mt(1150,800,1320,800)+ghi(1575,800,'shop → to',m.nau)), 4);
+  'Chương trình gửi ở bài trước cần địa chỉ chứ không cần mã tiệm.',
+  '{2}Vì vậy mình tra địa chỉ của tiệm rồi điền vào đúng trường nhận thư.'],
+  'A single commit saves the mark and the jobs', term(115,230,1690,400,'morning.py',m.lam,['    shops = Counter(db.scalars(late))','    …','        to = people()[shop]["email"]','        …',{b:1,s:'    «v#a:db.commit()»'}])+b(1,phan(145,730,980,135,[['Day mark',1,m.lam],['Mail jobs',1,m.luc]]))+b(2,mt(1150,800,1320,800)+ghi(1575,800,'shop → email',m.nau)), 4);
 
 them('ba', 'Đọc ba dòng kết quả', [
   'Ngày hai mươi tư tháng mười hai, lần gọi đầu trong lab tạo bảy việc gửi thư, lần sau báo đã làm.',

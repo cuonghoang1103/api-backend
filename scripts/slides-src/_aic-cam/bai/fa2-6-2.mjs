@@ -141,7 +141,7 @@ them('bt', 'Báo cáo cần chờ', [
   'Khi nhận yêu cầu, bạn trả ngay mã việc và địa chỉ tra cứu tiến độ.',
   'Tiếp đó, bạn đếm đơn theo trạng thái rồi cất kết quả ngay trong dòng việc.',
   'Thử hỏi lần lượt cùng một kho hai lần khi còn chờ, rồi so mã với lần hỏi sau khi xong.',
-  'Nếu hai yêu cầu đến cùng lúc, cả hai có thể cùng thấy chưa có việc và tạo hai báo cáo.'],
+  'Nếu hai yêu cầu đến cùng lúc, cả hai có thể cùng thấy chưa có việc và tạo hai báo cáo, nên hãy lấy khoá của kho rồi mới nhìn.'],
   'Let the caller come back for a report', viec('A report for one depot',['Return 202 and a status URL','Store counts on the job','Compare job IDs before and after'],'coder/viet'), 8);
 
 them('tom', 'Sổ vẫn mở', [

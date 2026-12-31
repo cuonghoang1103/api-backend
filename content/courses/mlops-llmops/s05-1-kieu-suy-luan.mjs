@@ -5,19 +5,23 @@ export default bai({
   noiDung: [
     h("Three deadlines for one model",
       "Ba thời hạn cho cùng một model"),
-    p("Inference is the work of applying a trained model to new inputs. The same model can answer a question in three different ways depending on when the result is needed. Start by asking what happens if the answer is late and how often the underlying facts change.",
-      "Suy luận (inference) là việc áp model đã huấn luyện vào đầu vào mới. Cùng một model có thể trả lời theo ba cách tuỳ lúc cần kết quả. Bạn hỏi trước xem trả lời muộn thì chuyện gì xảy ra và dữ kiện bên dưới thay đổi thường xuyên tới đâu."),
+    p("Suppose the same booking appears on a staff list, an edit screen and a reminder queue. Each feature needs a score, but only the edit screen needs it before the user can see the result of saving. That deadline tells us when to perform inference, the work of applying a trained model to new inputs.",
+      "Giả sử cùng một lượt đặt xuất hiện trong danh sách nhân viên, màn hình sửa lịch và hàng chờ nhắc. Cả ba nơi đều cần điểm, nhưng chỉ màn hình sửa lịch cần điểm trước khi người dùng thấy kết quả lưu. Thời hạn ấy giúp ta chọn lúc suy luận (inference), tức lúc áp model đã huấn luyện vào đầu vào mới."),
+
     p("For the morning list, a batch job can score all eligible bookings together and write the results into a table. The application reads by booking identifier instead of calling a model for every page view. That saves repeated work when the same list is opened often, but a booking created just after the job finishes must wait for another run.",
       "Với danh sách buổi sáng, công việc theo lô (batch) chấm chung các lượt đủ điều kiện rồi ghi vào bảng. Ứng dụng tra theo mã lượt đặt thay vì gọi model mỗi lần mở trang. Cách này đỡ tính lại khi nhiều người mở cùng danh sách, nhưng lượt đặt vừa tạo sau khi chạy xong phải chờ đợt sau."),
     p("For the edit screen, online inference means calculating the score as part of the request. The browser sends an edit, the application obtains current features and the prediction API returns a result before the screen updates. The entire chain has to fit within the time the user is willing to wait.",
       "Với màn hình sửa lịch, suy luận trực tuyến (online) tính điểm ngay trong yêu cầu. Trình duyệt gửi thay đổi, ứng dụng lấy đặc trưng mới nhất rồi API dự đoán trả kết quả trước khi màn hình cập nhật. Cả chuỗi phải xong trong thời gian người dùng chịu chờ."),
     p("For changes that should reach the reminder queue within a few seconds, streaming inference processes a sequence of events as they arrive. The edit can finish before the score is ready, and a background consumer updates the stored prediction. This works when the next action can tolerate a short delay.",
       "Với thay đổi cần tới hàng đợi nhắc lịch trong vài giây, suy luận theo luồng (streaming) xử lý chuỗi sự kiện khi chúng tới. Việc sửa lịch có thể xong trước khi có điểm, còn tiến trình đọc ở nền cập nhật dự đoán đã lưu. Cách này hợp khi hành động kế tiếp chấp nhận trễ một chút."),
+    p("What if the LabFlow assistant needs a minute to read a manual? With asynchronous inference the caller submits a job and receives an identifier for checking back later, or gets a webhook, a notification sent to an agreed endpoint. This works for long language model calls, image generation and document processing, while a quick booking score gains little from making the caller poll repeatedly.",
+      "Nếu trợ lý LabFlow cần một phút đọc tài liệu thì sao? Với suy luận bất đồng bộ, bên gọi gửi việc rồi nhận mã để hỏi lại sau hoặc nhận webhook, tức thông báo gửi tới địa chỉ đã thoả thuận. Cách này hợp với lời gọi model ngôn ngữ dài, tạo ảnh và đọc tài liệu, còn điểm đặt phòng tính nhanh thì bắt khách hỏi lại chỉ thêm phiền."),
     soDo("A[Booking change] --> B[Event stream] --> C[Feature lookup] --> D[Prediction] --> E[Versioned table]", "A[Đổi lượt đặt] --> B[Luồng sự kiện] --> C[Tra đặc trưng] --> D[Dự đoán] --> E[Bảng có phiên bản]"),
     bang([["Pattern", "Kiểu"], ["Deadline in this example", "Hạn trong ví dụ"], ["Main cost", "Chi phí chính"]],
       [["Batch", "Theo lô"], ["Before the morning list opens", "Trước khi mở danh sách sáng"], ["Scoring rows that nobody reads", "Chấm cả dòng chẳng ai đọc"]],
       [["Online", "Trực tuyến"], ["Before the edit screen responds", "Trước khi màn hình sửa phản hồi"], ["Capacity for peak traffic", "Đủ công suất lúc cao điểm"]],
-      [["Streaming", "Theo luồng"], ["Within seconds of an update", "Vài giây sau thay đổi"], ["Keeping consumers and state available", "Duy trì tiến trình đọc và trạng thái"]]),
+      [["Streaming", "Theo luồng"], ["Within seconds of an update", "Vài giây sau thay đổi"], ["Keeping consumers and state available", "Duy trì tiến trình đọc và trạng thái"]],
+      [["Asynchronous", "Bất đồng bộ"], ["After a submitted job finishes", "Khi việc đã gửi hoàn tất"], ["Tracking job status and delivery", "Theo dõi trạng thái và giao kết quả"]]),
     h("How stale is the answer?",
       "Câu trả lời cũ tới đâu?"),
     p("A nightly job that finishes at midnight can be nearly a day behind by the next run. Store the time of the input snapshot, the booking revision and the model version with each score. The time of the latest table write alone can make an old prediction appear fresh after a retry.",
@@ -67,8 +71,9 @@ online 0.2990
 event 2 stored 2 0.2990
 event 2 stored 2 0.2990
 event 1 stored 2 0.2990`, 'python'),
-    p("The batch call pairs each booking identifier with its score in a dictionary. The copied first row lets us reverse the reminder flag without changing the original batch. Scoring that row immediately produces 0.2990 instead of 0.1847 for the same identifier.",
-      "Lần gọi theo lô ghép mã từng lượt đặt với điểm trong từ điển. Bản chép dòng đầu cho phép đảo cờ đã nhắc mà giữ nguyên lô gốc. Chấm ngay dòng ấy cho điểm 0,2990 thay vì 0,1847 với cùng mã lượt."),
+    p("The script fits the logistic model, takes three September rows and calls predict_proba once. Pairing the booking identifiers with column one of the result gives us a lookup table for absences. The next lines copy the first row and reverse the reminder flag, so a fresh call for the same identifier now returns 0.2990 instead of the stored 0.1847.",
+      "Script huấn luyện model logistic, lấy ba dòng tháng 9 rồi gọi predict_proba một lần. Ghép mã lượt đặt với cột chỉ số một của kết quả cho ta bảng tra xác suất vắng. Mấy dòng tiếp theo chép lượt đầu rồi đảo cờ đã nhắc, nên lần gọi mới cho cùng mã trả 0,2990 thay vì 0,1847 đã lưu."),
+
     p("The state dictionary models a table that already contains revision one. Revision two replaces it, the duplicate leaves it alone and the late revision one fails the comparison. Without the guard, the final event restores the old score and the table looks current to a reader who checks only its write time.",
       "Từ điển state mô phỏng bảng đã có lần sửa thứ nhất. Lần hai thay thế nó, bản trùng giữ nguyên còn lần một tới muộn trượt phép so. Nếu bỏ điều kiện, sự kiện cuối khôi phục điểm cũ và người chỉ nhìn giờ ghi sẽ tưởng bảng đã cập nhật."),
     p("This is a local simulation of event delivery and storage. A live Kafka consumer and database writes are reading material here and have not been run. For a real migration, build a second table and replay edits since the snapshot before switching the application to it.",

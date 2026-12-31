@@ -5,12 +5,14 @@ export default bai({
   noiDung: [
     h("What exactly did we approve?",
       "Hôm qua mình đã duyệt thứ gì?"),
-    p("A training run is a record of an attempt, including parameters, measurements and files. Those files are called artifacts because they are the things the run produced. A single run might produce a chart, a fitted pipeline and a report, so even a run identifier alone leaves a deployment engineer with a choice to make.",
-      "Một lượt huấn luyện (run) ghi lại lần thử với các tham số, số đo và tệp sinh ra. Những tệp ấy gọi là artifact, tức sản phẩm của lượt chạy. Cùng một run có thể có biểu đồ, bộ xử lý đã khớp dữ liệu và báo cáo, nên đưa mỗi mã run cho người triển khai thì họ vẫn phải chọn tệp."),
+    p("When the reminder team asks which model it approved, the first place to look is the training run. That record holds the settings and measurements, and its artifacts include files such as charts and reports. Since MLflow 3, log_model creates a separate LoggedModel with its own identifier under models/&lt;model_id&gt;, so follow the link from the run and use the returned URI instead of guessing an artifact path.",
+      "Khi đội nhắc lịch hỏi hôm qua đã duyệt model nào, bạn bắt đầu từ hồ sơ lần huấn luyện (run). Trong đó có thiết lập, số đo và các tệp kết quả (artifact) như biểu đồ, báo cáo. Từ MLflow 3, log_model tạo đối tượng LoggedModel riêng có mã riêng ở models/&lt;model_id&gt;, nên bạn lần theo liên kết từ run rồi dùng URI hàm trả về thay vì tự ghép đường dẫn tới artifact."),
+
     p("The model registry gives the team a shared name for a particular job. Under labflow-noshow, registering a fitted pipeline creates a numbered version with a reference to the model and its origin. Treat the bytes behind that reference as immutable, and protect the artifact store accordingly, since a version number cannot prevent someone with write access from replacing a file.",
       "Kho đăng ký model (model registry) cho cả đội một cái tên chung cho một công việc. Dưới tên labflow-noshow, mỗi lần đăng ký bộ dự đoán đã huấn luyện sẽ tạo một phiên bản có số riêng, trỏ về model và nguồn gốc của nó. Bạn cần giữ nguyên nội dung ở nơi đó và giới hạn quyền ghi, vì đánh số phiên bản vẫn chẳng ngăn được người có quyền thay tệp."),
-    p("A service owner often needs a short answer to a different question. Which version should the next deployment use? An alias is a movable name that points to one version of a registered model, so the team can change the answer without renaming any files.",
-      "Người quản lý dịch vụ thường hỏi một câu khác. Đợt triển khai tới nên lấy phiên bản nào? Bí danh (alias) là tên có thể chuyển từ phiên bản này sang phiên bản khác trong cùng một model, nhờ vậy đội đổi lựa chọn mà không phải đổi tên tệp."),
+    p("Suppose the reviewer approves version two today but wants to keep version one available overnight. The deployment job needs a name it can look up tomorrow without knowing which number won the review. An alias gives the team that movable name, so it can point champion at version two while leaving both files exactly where they are.",
+      "Giả sử hôm nay người duyệt chọn bản hai nhưng vẫn muốn giữ bản một để dùng qua đêm. Công việc triển khai ngày mai cần một cái tên tra được mà không phải biết trước bản nào đã thắng vòng duyệt. Bí danh (alias) cho đội cái tên ấy, nên họ có thể chuyển champion sang bản hai mà vẫn giữ nguyên vị trí cả hai tệp."),
+
     soDo("A[Training run] --> B[Registered version] --> C[Review] --> D[Champion alias] --> E[Deployment]", "A[Lượt huấn luyện] --> B[Phiên bản đăng ký] --> C[Duyệt] --> D[Bí danh champion] --> E[Triển khai]"),
     bang([["Record", "Bản ghi"], ["Question it answers", "Câu hỏi cần trả lời"]],
       [["Run metric", "Chỉ số của run"], ["How well did the experiment score?", "Lần thử đạt kết quả nào?"]],
@@ -70,6 +72,8 @@ if __name__ == "__main__":
       "Run giữ bằng chứng còn kho đăng ký giữ lựa chọn. Muốn tìm lại lý do lượt huấn luyện tháng 7 dùng các thiết lập ấy, bạn bắt đầu từ <a href=\"/courses/mlops-llmops/learn?lessonSlug=mlops-2-2-mlflow-tracking\">2.2 — Theo dõi thí nghiệm với MLflow: tham số, chỉ số, artifact</a>. Khi xử lý sự cố trên dịch vụ, bạn bắt đầu từ phiên bản tiến trình đã ghi nhận rồi lần ngược về lượt chạy."),
     p("The registry exercise uses MLflow 3.19 with a temporary local database. The review threshold is an example for this lab, and the exercise uses a rounded tag to make the comparison visible. In a release gate, compare the full metric from the linked run against the threshold.",
       "Bài tập kho đăng ký dùng MLflow 3.19 với cơ sở dữ liệu cục bộ tạm thời. Ngưỡng duyệt là ví dụ cho bài này, ta dùng thẻ đã làm tròn để dễ nhìn phép so. Khi kiểm trước phát hành, bạn so chỉ số đầy đủ từ run liên kết với ngưỡng."),
+    p("MLflow 3.19 uses skops by default for scikit-learn, but loading older pickles can still execute code. Test your service before setting MLFLOW_ALLOW_MODEL_CODE_EXECUTION=false because it blocks models carrying code and all pyfunc loads. The older MLFLOW_ALLOW_PICKLE_DESERIALIZATION setting is deprecated.",
+      "MLflow 3.19 mặc định dùng skops cho scikit-learn, nhưng nạp pickle cũ vẫn có thể chạy mã. Bạn thử dịch vụ trước khi đặt MLFLOW_ALLOW_MODEL_CODE_EXECUTION=false vì biến này chặn model mang mã chạy kèm và mọi lần nạp qua pyfunc. Biến cũ MLFLOW_ALLOW_PICKLE_DESERIALIZATION đã ngừng được khuyến nghị."),
   ],
   may: true, phut: 30,
   viec: [
@@ -126,10 +130,12 @@ with TemporaryDirectory() as folder:
 champion 1
 champion 2
 champion 1`, 'python'),
-    p("The temporary folder holds a local SQLite database and the artifacts, so every run starts with an empty registry. The client creates an experiment and a registered name, then each training result gets its own run. The input example describes the expected columns, and the explicit tree type is trusted here only because we built both objects locally.",
-      "Thư mục tạm chứa cơ sở dữ liệu SQLite và artifact nên lần nào chạy cũng bắt đầu với kho trống. Client tạo thí nghiệm và tên đăng ký, sau đó mỗi kết quả huấn luyện có một run riêng. Ví dụ đầu vào mô tả các cột cần có, còn kiểu cây được cho phép cụ thể ở đây vì chính ta vừa tạo cả hai đối tượng."),
-    p("The logged model supplies its own URI, a reference MLflow can resolve to the saved files. Registering it yields a version, and the two tags expose the rounded score and review state. The library may print diagnostics and generated identifiers separately from the program output shown here.",
-      "Model đã ghi cung cấp URI riêng, tức địa chỉ MLflow dùng để tìm tệp đã lưu. Đăng ký địa chỉ ấy cho ta một phiên bản, hai thẻ cho biết điểm làm tròn và tình trạng duyệt. Thư viện có thể in thêm thông báo cùng mã sinh tự động bên ngoài kết quả chương trình ở đây."),
+    p("Read the registry script from the temporary directory down. Both clients point to the same SQLite database, and the experiment specifies where to keep files, so the next run starts clean. Inside the loop we score September first, log the full AUC, then save each fitted object with two example rows so MLflow can infer its input schema.",
+      "Bạn đọc script từ chỗ tạo thư mục tạm. Cả hai địa chỉ đều trỏ vào cùng cơ sở dữ liệu SQLite, còn thí nghiệm chỉ rõ nơi cất tệp, nên chạy lại sẽ bắt đầu với kho trống. Trong vòng lặp, ta chấm tháng 9 trước, ghi AUC đầy đủ rồi lưu từng đối tượng đã huấn luyện cùng hai hàng mẫu để MLflow suy ra các cột đầu vào."),
+
+    p("The explicit tree type tells skops which unfamiliar object to accept from our own training code. The next line takes the URI from the logged model and registers it under labflow-noshow, giving us a version number for the rounded score and pending review tags. Generated identifiers and library diagnostics may appear separately from the output below.",
+      "Ta chỉ cho skops nhận kiểu cây lạ vì biết chính mã huấn luyện của mình đã tạo nó. Dòng tiếp theo lấy URI từ model vừa ghi rồi đăng ký dưới tên labflow-noshow, nhờ vậy có số phiên bản để gắn điểm làm tròn và trạng thái chờ duyệt. Mã sinh tự động và thông báo của thư viện có thể xuất hiện riêng ngoài kết quả chương trình."),
+
     p("The calls to approve stand in for an authorized reviewer in this exercise. The lookup of challenger identifies the candidate and the test checks its linked run and displayed score before switching. At 0.78 the middle switch disappears, leaving two prints of champion one because the final call still restores the saved target.",
       "Các lần gọi approve thay cho người có quyền duyệt trong bài tập. Ta tra challenger để biết ứng viên rồi kiểm run liên kết và điểm hiển thị trước khi đổi. Với ngưỡng 0,78, lần chuyển ở giữa biến mất, chỉ còn hai lần in champion một vì lệnh cuối vẫn khôi phục đích đã lưu."),
   ],

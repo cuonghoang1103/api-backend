@@ -14,7 +14,7 @@
  *   • Sculley et al., "Hidden Technical Debt in Machine Learning Systems", NeurIPS 2015.
  * Ranh giới (theo đầu tệp mlops-llmops.mjs): kiểm định thống kê NỀN thuộc statistics-data-science Ch5 (đang soạn) — ở
  * đây dạy đủ phần cần dùng ngay tại chỗ để bài tự đứng được; chỉ số/cảnh báo chung thuộc observability-monitoring Ch4, Ch9.
- * Bài 8.3–8.5 vẫn là khung (chưa soạn). GIỮ slug bài (seeder neo chương bằng slug bài đầu).
+ * Bài 8.3–8.5 được gắn qua _bai-b.mjs. GIỮ slug bài (seeder neo chương bằng slug bài đầu).
  */
 
 const NGUON_EN = `
@@ -55,7 +55,7 @@ const B81 = {
 
 <h3>2. The three kinds, precisely</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">Data drift (covariate shift)</span><span class="v">P(X) changes, P(Y | X) stays. <small>A new batch of sensors reads 1.5 °C higher on average. The rule "very high temperature ⇒ anomaly" is still right, but the model now sees inputs it rarely saw in training.</small></span></div>
+  <div class="kv"><span class="k">Data drift (covariate shift)</span><span class="v">P(X) changes, P(Y | X) stays. <small>Three new labs open on a hotter top floor. The sensors are accurate and the rule still holds, but the model now sees temperatures it rarely saw in training.</small></span></div>
   <div class="kv"><span class="k">Label shift (prior shift)</span><span class="v">P(Y) changes, P(X | Y) stays. <small>Anomalies used to be 1% of readings; during an aircon failure week they are 8%. Each anomaly still "looks" the same.</small></span></div>
   <div class="kv"><span class="k">Concept drift</span><span class="v">P(Y | X) changes. <small>The lab installs a cryogenic freezer: −80 °C next to it is now <em>normal</em>. Same input, different correct answer. Only fresh labels reveal this.</small></span></div>
 </div>
@@ -70,7 +70,7 @@ const B81 = {
 
 <h3>4. Real situations</h3>
 <ul>
-<li><strong>2020, the pandemic.</strong> MIT Technology Review (11 May 2020) reported models for inventory, fraud and recommendations misbehaving when buying behaviour changed almost overnight — a textbook case where P(X) and P(Y | X) moved at the same time. Teams that monitored inputs saw it in days; others found out from business numbers weeks later.</li>
+<li><strong>2020, the pandemic.</strong> MIT Technology Review (11 May 2020) described a sauce seller whose inventory forecasts broke when unusually large orders arrived. Featurespace’s fraud detection system was much less affected, so the lesson for an operator is to check the traffic each model actually sees before deciding to retrain it.</li>
 <li><strong>Fraud is adversarial concept drift.</strong> 🕵️ Attackers change their behaviour precisely <em>because</em> the model catches the old pattern. The fraud still happens, it just no longer looks like your training examples. Defence: monitor, keep a human review queue, retrain on recent labelled cases, and never assume last quarter's rule still holds.</li>
 <li><strong>Data poisoning.</strong> 🕵️ If you retrain automatically on user feedback, someone can feed you bad labels on purpose so the next model learns their pattern as "normal". This is why lesson 8.5 insists that retraining may be automatic but promotion to production has a human gate.</li>
 </ul>
@@ -123,7 +123,7 @@ const B81 = {
 
 <h3>2. Ba kiểu trôi dạt, nói cho chính xác</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">Data drift (dịch chuyển đầu vào)</span><span class="v">P(X) đổi, P(Y | X) giữ nguyên. <small>Lô cảm biến mới đo cao hơn trung bình 1,5 °C. Quy luật "nhiệt độ rất cao ⇒ bất thường" vẫn đúng, nhưng model giờ gặp những đầu vào hiếm thấy lúc huấn luyện.</small></span></div>
+  <div class="kv"><span class="k">Data drift (dịch chuyển đầu vào)</span><span class="v">P(X) đổi, P(Y | X) giữ nguyên. <small>Trường mở thêm ba phòng lab ở tầng áp mái nóng hơn. Cảm biến vẫn đo đúng, quy luật cũ vẫn đúng, nhưng model gặp nhiều nhiệt độ cao hơn lúc huấn luyện.</small></span></div>
   <div class="kv"><span class="k">Label shift (dịch chuyển nhãn)</span><span class="v">P(Y) đổi, P(X | Y) giữ nguyên. <small>Bất thường thường chiếm 1% số đo; tuần điều hoà hỏng thì lên 8%. Mỗi ca bất thường vẫn "trông" như trước.</small></span></div>
   <div class="kv"><span class="k">Concept drift (trôi khái niệm)</span><span class="v">P(Y | X) đổi. <small>Lab lắp tủ âm sâu: −80 °C cạnh nó giờ là <em>bình thường</em>. Cùng đầu vào, đáp án đúng đã khác. Chỉ nhãn mới mới lộ ra điều này.</small></span></div>
 </div>
@@ -138,7 +138,7 @@ const B81 = {
 
 <h3>4. Tình huống thật</h3>
 <ul>
-<li><strong>2020, đại dịch.</strong> MIT Technology Review (11/05/2020) kể các model dự báo tồn kho, phát hiện gian lận và gợi ý sản phẩm chạy sai khi hành vi mua sắm đổi gần như sau một đêm — ví dụ kinh điển khi P(X) và P(Y | X) cùng dịch một lúc. Đội nào giám sát đầu vào thì thấy sau vài ngày; đội khác biết qua số liệu kinh doanh sau nhiều tuần.</li>
+<li><strong>2020, đại dịch.</strong> MIT Technology Review (11/05/2020) kể chuyện một công ty bán nước xốt gặp lỗi dự báo tồn kho khi nhận đơn hàng lớn bất thường. Hệ thống phát hiện gian lận của Featurespace lại ít bị ảnh hưởng, nên trước khi huấn luyện lại bạn cần xem từng model thực sự gặp loại dữ liệu nào.</li>
 <li><strong>Gian lận là concept drift có chủ đích.</strong> 🕵️ Kẻ gian đổi cách làm chính <em>vì</em> model đã bắt được cách cũ. Gian lận vẫn xảy ra, chỉ là không còn giống ví dụ huấn luyện. Cách phòng: giám sát, giữ hàng đợi để người duyệt, huấn luyện lại bằng ca có nhãn gần đây, và đừng bao giờ coi quy luật quý trước là còn đúng.</li>
 <li><strong>Đầu độc dữ liệu (data poisoning).</strong> 🕵️ Nếu bạn tự huấn luyện lại bằng phản hồi người dùng, ai đó có thể cố ý đưa nhãn sai để model sau học mẫu của họ thành "bình thường". Vì vậy bài 8.5 nhấn mạnh: huấn luyện lại có thể tự động, nhưng đưa lên production phải có người duyệt.</li>
 </ul>
@@ -217,7 +217,7 @@ const B82 = {
 <h3>3. KS — the largest gap between two cumulative curves</h3>
 <p>The <strong>empirical cumulative distribution function</strong> (ECDF) answers "what share of values is ≤ x?". Draw it for both windows; the KS statistic D is the biggest vertical gap between the two curves (0 = identical, 1 = no overlap at all).</p>
 <p><strong>Worked example.</strong> Reference = [1, 2, 3, 4, 5], current = [3, 4, 5, 6, 7]. At x = 2 the reference ECDF is 2/5 = 0.4 and the current is 0/5 = 0, a gap of 0.4. Check other points: at x = 3 it is 0.6 vs 0.2 (gap 0.4), at x = 5 it is 1.0 vs 0.6 (gap 0.4). So <strong>D = 0.4</strong>.</p>
-<p>scipy's <code>ks_2samp</code> also returns a p-value: the probability of seeing a gap this large if both samples came from the same distribution. With 5 values per side even D = 0.4 is not significant — run it and see. Evidently uses the KS test by default for numeric columns when the reference has ≤ 1000 rows and flags drift when p &lt; 0.05.</p>
+<p>scipy's <code>ks_2samp</code> also returns a p-value: the probability of seeing a gap at least this large if both samples came from the same distribution. With 5 values per side even D = 0.4 is not significant — run it and see. Evidently uses the KS test by default for numeric columns when the reference has ≤ 1000 rows and flags drift when p ≤ 0.05.</p>
 <div class="callout warn"><p><strong>Trap: big data makes everything "significant".</strong> With a million rows a p-value is tiny for a shift nobody cares about. That is why Evidently switches, above 1000 reference rows, from p-value tests to <em>distances</em> with a fixed threshold. Always ask "how big is the change?", not only "is it non-zero?".</p></div>
 
 <h3>4. Wasserstein — how far you must move the dirt</h3>
@@ -242,6 +242,7 @@ print(res.statistic)                                   # hand: 0.4
 w = wasserstein_distance(ref, cur)
 print(w, w / max(np.std(ref), 0.001))                  # hand: 2.0 and about 1.414</code></pre>
 <p>And with Evidently 0.7 (API checked against the official quickstart and the <code>Report.run</code> source on 21/12/2026: <code>report.run(current, reference)</code>; plain pandas DataFrames are accepted and column types are inferred — to fix types yourself, wrap each frame with <code>Dataset.from_pandas(df, data_definition=DataDefinition(...))</code> as the quickstart does):</p>
+<p>In a separate environment use <code>pip install "evidently==0.7.23" "pandas&lt;3.1"</code>. With pandas 3.1.2 the import fails because Evidently still expects <code>infer_dtype_from_object</code>. The reviewer verified this combination with pandas 3.0.6.</p>
 <pre><code class="language-python">import pandas as pd
 from evidently import Report
 from evidently.presets import DataDriftPreset
@@ -252,7 +253,8 @@ current   = pd.read_parquet("sensor_last_24h.parquet")
 report = Report([DataDriftPreset()])
 snapshot = report.run(current, reference)    # first argument = current, second = reference
 snapshot.save_html("drift_report.html")</code></pre>
-<div class="callout ok"><p><strong>Evidently defaults (docs, library 0.7.x).</strong> Reference ≤ 1000 rows: KS for numeric, chi-squared for categorical, z-test for binary, drift if p &lt; 0.05. Reference &gt; 1000 rows: normed Wasserstein for numeric, Jensen–Shannon for categorical, drift if score ≥ 0.1. Dataset-level drift: you choose the share of drifted columns (e.g. 50%). You can switch any column to PSI with <code>method="psi"</code>.</p></div>
+<div class="callout ok"><p><strong>Evidently defaults (docs, library 0.7.x).</strong> Reference ≤ 1000 rows: KS for numeric, chi-squared for categorical, z-test for binary, drift if p ≤ 0.05. Reference &gt; 1000 rows: normed Wasserstein for numeric, Jensen–Shannon for categorical, drift if score ≥ 0.1. Dataset-level drift: you choose the share of drifted columns (e.g. 50%). You can switch any column to PSI with <code>method="psi"</code>.</p></div>
+<p>For a concrete comparison the reviewer ran the preset on LabFlow bookings, with July and August as reference and all rows from October 1 as current. Of three columns only <code>lead_hours</code> exceeded the 0.1 threshold, with a normalized Wasserstein score of 5.68. The same measure gave 0.0425 for <code>start_hour</code>, while Jensen–Shannon gave 0.0127 for <code>minutes</code>.</p>
 
 <h3>6. Choosing which score to alert on</h3>
 <ul>
@@ -316,7 +318,7 @@ ${NGUON_EN}
 <h3>3. KS — khoảng hở lớn nhất giữa hai đường tích luỹ</h3>
 <p><strong>Hàm phân phối tích luỹ thực nghiệm</strong> (ECDF) trả lời "bao nhiêu phần giá trị ≤ x?". Vẽ nó cho cả hai cửa sổ; thống kê KS là D = khoảng hở theo chiều dọc lớn nhất giữa hai đường (0 = trùng khít, 1 = không chồng lên nhau chút nào).</p>
 <p><strong>Ví dụ.</strong> Tham chiếu = [1, 2, 3, 4, 5], hiện tại = [3, 4, 5, 6, 7]. Tại x = 2, ECDF tham chiếu là 2/5 = 0,4, hiện tại là 0/5 = 0, hở 0,4. Kiểm các điểm khác: x = 3 là 0,6 với 0,2 (hở 0,4), x = 5 là 1,0 với 0,6 (hở 0,4). Vậy <strong>D = 0,4</strong>.</p>
-<p><code>ks_2samp</code> của scipy còn trả p-value: xác suất thấy khoảng hở lớn cỡ này nếu hai mẫu đến từ cùng một phân phối. Mỗi bên chỉ 5 giá trị thì D = 0,4 vẫn chưa có ý nghĩa thống kê — hãy chạy để tự thấy. Evidently mặc định dùng kiểm định KS cho cột số khi tham chiếu ≤ 1000 dòng và báo drift khi p &lt; 0,05.</p>
+<p><code>ks_2samp</code> của scipy còn trả p-value: xác suất thấy khoảng hở lớn ít nhất cỡ này nếu hai mẫu đến từ cùng một phân phối. Mỗi bên chỉ 5 giá trị thì D = 0,4 vẫn chưa có ý nghĩa thống kê — hãy chạy để tự thấy. Evidently mặc định dùng kiểm định KS cho cột số khi tham chiếu ≤ 1000 dòng và báo drift khi p ≤ 0,05.</p>
 <div class="callout warn"><p><strong>Bẫy: dữ liệu lớn làm mọi thứ "có ý nghĩa".</strong> Với một triệu dòng, p-value rất nhỏ ngay cả khi độ dịch chẳng ai quan tâm. Vì thế trên 1000 dòng tham chiếu, Evidently chuyển từ kiểm định p-value sang <em>khoảng cách</em> với ngưỡng cố định. Luôn hỏi "đổi bao nhiêu?", không chỉ "có khác 0 không?".</p></div>
 
 <h3>4. Wasserstein — phải xúc cát đi bao xa</h3>
@@ -341,6 +343,7 @@ print(res.statistic)                                   # tính tay: 0.4
 w = wasserstein_distance(ref, cur)
 print(w, w / max(np.std(ref), 0.001))                  # tính tay: 2.0 và khoảng 1.414</code></pre>
 <p>Và bằng Evidently 0.7 (API đối chiếu với quickstart chính thức và mã nguồn <code>Report.run</code> ngày 21/12/2026: <code>report.run(current, reference)</code>; nhận thẳng DataFrame của pandas và tự suy kiểu cột — muốn tự định kiểu thì bọc từng bảng bằng <code>Dataset.from_pandas(df, data_definition=DataDefinition(...))</code> như quickstart):</p>
+<p>Trong môi trường riêng, bạn dùng <code>pip install "evidently==0.7.23" "pandas&lt;3.1"</code>. Với pandas 3.1.2, lệnh import báo lỗi vì Evidently vẫn cần <code>infer_dtype_from_object</code>. Người duyệt đã chạy được với pandas 3.0.6.</p>
 <pre><code class="language-python">import pandas as pd
 from evidently import Report
 from evidently.presets import DataDriftPreset
@@ -351,7 +354,8 @@ current   = pd.read_parquet("sensor_last_24h.parquet")
 report = Report([DataDriftPreset()])
 snapshot = report.run(current, reference)    # tham số đầu = hiện tại, tham số sau = tham chiếu
 snapshot.save_html("drift_report.html")</code></pre>
-<div class="callout ok"><p><strong>Mặc định của Evidently (tài liệu, thư viện 0.7.x).</strong> Tham chiếu ≤ 1000 dòng: KS cho cột số, chi-squared cho cột phân loại, z-test cho cột nhị phân, drift khi p &lt; 0,05. Tham chiếu &gt; 1000 dòng: Wasserstein chuẩn hoá cho cột số, Jensen–Shannon cho cột phân loại, drift khi điểm ≥ 0,1. Drift cả bộ dữ liệu: bạn tự chọn tỉ lệ cột drift (vd 50%). Đổi bất kỳ cột nào sang PSI bằng <code>method="psi"</code>.</p></div>
+<div class="callout ok"><p><strong>Mặc định của Evidently (tài liệu, thư viện 0.7.x).</strong> Tham chiếu ≤ 1000 dòng: KS cho cột số, chi-squared cho cột phân loại, z-test cho cột nhị phân, drift khi p ≤ 0,05. Tham chiếu &gt; 1000 dòng: Wasserstein chuẩn hoá cho cột số, Jensen–Shannon cho cột phân loại, drift khi điểm ≥ 0,1. Drift cả bộ dữ liệu: bạn tự chọn tỉ lệ cột drift (vd 50%). Đổi bất kỳ cột nào sang PSI bằng <code>method="psi"</code>.</p></div>
+<p>Để đối chiếu, người duyệt chạy bộ kiểm này trên lượt đặt LabFlow, lấy tháng 7–8 làm mốc và mọi dòng từ 01/10 làm dữ liệu mới. Trong ba cột chỉ <code>lead_hours</code> vượt ngưỡng 0,1 với Wasserstein chuẩn hoá 5,68. Cùng phép đo cho <code>start_hour</code> là 0,0425, còn Jensen–Shannon của <code>minutes</code> là 0,0127.</p>
 
 <h3>6. Chọn điểm số nào để cảnh báo</h3>
 <ul>
@@ -407,6 +411,7 @@ const LAB = {
 
 <h3>1. Setup (starter code)</h3>
 <p>Python 3.11+ with <code>numpy</code>, <code>pandas</code>, <code>scipy</code>, <code>evidently</code> (0.7.x; check with <code>pip show evidently</code>). Everything uses a fixed seed so your numbers are repeatable.</p>
+<p>In a separate environment use <code>pip install "evidently==0.7.23" "pandas&lt;3.1"</code>. With pandas 3.1.2 the import fails because Evidently still expects <code>infer_dtype_from_object</code>. The reviewer verified this combination with pandas 3.0.6.</p>
 <pre><code class="language-python">import numpy as np, pandas as pd
 rng = np.random.default_rng(42)
 N = 5000
@@ -468,6 +473,7 @@ current_C = scenario_C(reference.sample(2000, random_state=3), rng)</code></pre>
 
 <h3>1. Chuẩn bị (code khởi đầu)</h3>
 <p>Python 3.11+ với <code>numpy</code>, <code>pandas</code>, <code>scipy</code>, <code>evidently</code> (0.7.x; kiểm bằng <code>pip show evidently</code>). Mọi thứ dùng seed cố định nên số của bạn lặp lại được.</p>
+<p>Trong môi trường riêng, bạn dùng <code>pip install "evidently==0.7.23" "pandas&lt;3.1"</code>. Với pandas 3.1.2, lệnh import báo lỗi vì Evidently vẫn cần <code>infer_dtype_from_object</code>. Người duyệt đã chạy được với pandas 3.0.6.</p>
 <pre><code class="language-python">import numpy as np, pandas as pd
 rng = np.random.default_rng(42)
 N = 5000

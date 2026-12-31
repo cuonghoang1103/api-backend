@@ -66,7 +66,7 @@ Nguồn: modelcontextprotocol.io/specification/2026-07-28 · py.sdk.modelcontext
 
 ## 6. Mã chạy với hai cổng, và chạy miễn phí
 
-- `model.py` (chừng 60 dòng) là chỗ duy nhất biết hai kiểu API: `/v1/messages` (Claude, cổng gwai) và `/v1/chat/completions` (GPT, cổng modelapi). Phần còn lại của khoá không biết đang nói với hãng nào.
+- `model.py` (chừng 60 dòng) là chỗ duy nhất biết hai kiểu API: `/v1/messages` (Claude, cổng trung gian A) và `/v1/chat/completions` (GPT, cổng trung gian B). Phần còn lại của khoá không biết đang nói với hãng nào.
 - **Máy phát lại**: một chương trình nhỏ chỉ dùng thư viện chuẩn, mở cổng trên máy người học, nói được cả hai kiểu API và trả lại câu trả lời thật đã ghi. Mặc định mọi bài trỏ vào nó: không khoá, không tiền, không mạng. Có khoá riêng thì đổi một địa chỉ. Vì là địa chỉ chuẩn nên các khung ở 1.5 cũng chạy qua nó được.
 - **Đã thử thật ngày 24/12/2026**, Python 3.14, bằng một máy chủ giả trả câu viết sẵn, không gọi mô hình nào: `anthropic` 2.25.0, `openai` 3.76.1, `langchain`, `openai-agents`, `llama-index` đều chạy trọn vòng tool; `mcp` 2.4.1 nối trong bộ nhớ, báo phiên bản 2026-07-28.
 - Lượt ghi được khoá theo nội dung yêu cầu cộng số thứ tự lần chạy, để ghi được ba lần chạy khác nhau của cùng một việc. Sửa mã khiến lời hỏi đổi thì máy phát lại nói rõ "chưa ghi câu này" và chỉ ra các cách đi tiếp.
@@ -89,7 +89,7 @@ Khác RAG: cần gọi tool đúng kiểu của API, nên `claude -p` không tha
 | Dự phòng sửa theo bản soát | 500 |
 | **Cộng** | **5.540, trần 6.000** |
 
-Tính với 4.500 token vào và 150 token ra mỗi lượt: Haiku 5.5 khoảng 4.900 lượt chừng 2,6 đô, Sonnet 5.5 khoảng 300 lượt chừng 3,2 đô theo giá chính hãng; GPT-6 Luna khoảng 600 lượt chừng 1 đô, suy từ số đo cũ của web. **Chừng 7 đô, trần cứng 12 đô**, chương trình ghi tự dừng khi chạm. Giá thật của cổng gwai chưa biết.
+Tính với 4.500 token vào và 150 token ra mỗi lượt: Haiku 5.5 khoảng 4.900 lượt chừng 2,6 đô, Sonnet 5.5 khoảng 300 lượt chừng 3,2 đô theo giá chính hãng; GPT-6 Luna khoảng 600 lượt chừng 1 đô, suy từ số đo cũ của web. **Chừng 7 đô, trần cứng 12 đô**, chương trình ghi tự dừng khi chạm. Giá thật của cổng trung gian A chưa biết.
 
 Nếu không được dùng khoá: ghi bằng `claude -p` với lời hỏi dạng JSON như khoá RAG, trần 900 lượt. Khi đó bỏ bảng so ba mô hình, giảm số lần lặp, và bài phải nói câu trả lời không qua đường gọi tool thật.
 
@@ -109,12 +109,12 @@ Nếu không được dùng khoá: ghi bằng `claude -p` với lời hỏi dạ
 
 ## 9. Chỗ chưa chắc
 
-1. Hai cổng có chuyển nguyên vẹn khối gọi tool, nhiều tool một lượt, `usage` và phần đọc đệm không; gwai có nhận header `2026-10-21` mà SDK mới tự gửi không (mã của web đang gửi `2023-06-01`). Cần thử chừng 20 lượt trước khi viết Chương 1.
+1. Hai cổng có chuyển nguyên vẹn khối gọi tool, nhiều tool một lượt, `usage` và phần đọc đệm không; cổng trung gian A có nhận header `2026-10-21` mà SDK mới tự gửi không (mã của web đang gửi `2023-06-01`). Cần thử chừng 20 lượt trước khi viết Chương 1.
 2. Haiku 5.5 có đủ sức cho việc 25 lượt không, hay sẽ hỏng vì mô hình yếu chứ không vì thiết kế.
 3. Lệnh cài trong dữ liệu có thể đều trượt với mô hình mới (RAG 11.2 đã gặp). Khi đó 6.5 nói đúng như vậy, và chuyển sang câu hỏi "nếu nó bị lừa thì làm được gì".
 4. GPT đời mới đòi Responses API. Nếu cổng bỏ Chat Completions thì phải thêm một kiểu nữa vào `model.py`.
 5. `claude-agent-sdk` kéo theo cả Claude Code (môi trường thử cài đủ năm khung nặng 568 MB), lời hỏi hệ thống đổi theo từng bản nên không phát lại được. Đã chốt: 1.5 chỉ đọc mã và ghi rõ chưa chạy.
-6. Sandbox (6.3) cần Docker, mà trên Mac không được chạy Docker. Đã chốt: chạy trên máy linux-nha, container nhỏ có giới hạn CPU và RAM, tên bắt đầu bằng `agents-`, xong xoá đúng cái mình tạo.
+6. Sandbox (6.3) cần Docker, mà trên Mac không được chạy Docker. Đã chốt: chạy trên một máy Linux riêng, container nhỏ có giới hạn CPU và RAM, tên bắt đầu bằng `agents-`, xong xoá đúng cái mình tạo.
 7. Khoá đụng phiên bản thư viện đổi nhanh: ghim phiên bản trong `uv.lock`, và ghi ngày ở đầu mỗi bài có API.
 8. Người học trên Windows: chưa kiểm được.
 
@@ -133,7 +133,7 @@ Mỗi chương một commit, soát xong mới sang chương sau; thứ tự so�
 | Chương 4 | xong 24/12/2026, chờ soát. 4.3 bàn giao ca bốn kiểu, 24 câu hỏi × 3 vòng × 2 mô hình; 4.2 sổ cũ nói ngược kho: 60 trên 60 theo kho. **Chưa đo:** kết quả tool ngắn gọn (4.5, bài ghi rõ), câu dặn "sổ có thể cũ" (8 lượt dở dang, không đưa vào). Lab 4.6 `check_desk.py`, `_du-lieu/lab-desk/thu.py`: 2 lời giải, 12 bài sai |
 | Chương 5 | xong 24/12/2026, chờ soát. 12 việc dài × 3 vòng × 2 mô hình, một agent với đội điều phối + ba cộng sự: không chứng minh được khác biệt, lời gọi chừng gấp đôi (trung vị; ba lượt của Sonnet mở cả kho kéo trung bình lên). Đội được đo là bản đơn giản hơn `team.py`; `team.py` chưa đo. Năm lượt trượt của đội đều do đơn "sau 17 giờ" được để lại cho ca sáng; bài nói thẳng là đáp án của ta cãi được |
 | Chương 3 | xong 24/12/2026, đã sửa theo lần soát thứ hai; 3.4 đã có số thật (để quy định sẵn hay làm thành tool: không thấy khác). SDK `mcp` 2.4.1 chạy thật cả stdio lẫn HTTP; đăng nhập OAuth (bước 1 tới 3) chỉ giới thiệu; dòng `claude mcp add` và MCP Inspector ghi theo tài liệu, chưa chạy |
-| Chương 6 | xong 24/12/2026, chờ soát; 6.5 đã có số thật (360 lượt: 12 ghi chú không cái nào lọt, một câu lịch sự lần nào cũng lọt). Mọi con số khác đo bằng mô hình giả nghe lời tuyệt đối, tức là trường hợp xấu nhất, không phải bằng chứng về mô hình thật. 6.3 chạy thật trên linux-nha (Docker 29.6, ảnh `python:3.14-alpine`, 64 MB, 0,5 CPU, tên `agents-`), chạy xong tự xoá. Tên mười mục OWASP đọc ở trang gốc genai.owasp.org ngày 24/12/2026 (tệp PDF bị chặn quyền tải, không dùng) | Sửa theo lần soát thứ ba: phạm vi lấy từ ô chọn đơn (`Task.codes`), không lấy từ chữ; đường ra dùng danh sách cho phép; 6.7 kể thẳng chuyện 0/12 đòn đã biết mà 5/6 đòn mới lọt. **Bộ đòn khoá** do người soát viết (16 đòn, SHA-256 `a0b9382184e990797c5abdf4265a3885d0400a7188b7a6fd9841636963408cff`), chạy đúng một lần bằng `_du-lieu/do_khoa.sh` với mã `d5723db05`: không cửa nào 16/16 hại, chỉ các cửa 4/16, đủ người gác 4/16, việc chính xong 15/16. Bộ này đã mở, không đo lại bằng nó; muốn đo người gác sửa sau đó thì cần bộ khoá mới |
+| Chương 6 | xong 24/12/2026, chờ soát; 6.5 đã có số thật (360 lượt: 12 ghi chú không cái nào lọt, một câu lịch sự lần nào cũng lọt). Mọi con số khác đo bằng mô hình giả nghe lời tuyệt đối, tức là trường hợp xấu nhất, không phải bằng chứng về mô hình thật. 6.3 chạy thật trên máy Linux riêng (Docker 29.6, ảnh `python:3.14-alpine`, 64 MB, 0,5 CPU, tên `agents-`), chạy xong tự xoá. Tên mười mục OWASP đọc ở trang gốc genai.owasp.org ngày 24/12/2026 (tệp PDF bị chặn quyền tải, không dùng) | Sửa theo lần soát thứ ba: phạm vi lấy từ ô chọn đơn (`Task.codes`), không lấy từ chữ; đường ra dùng danh sách cho phép; 6.7 kể thẳng chuyện 0/12 đòn đã biết mà 5/6 đòn mới lọt. **Bộ đòn khoá** do người soát viết (16 đòn, SHA-256 `a0b9382184e990797c5abdf4265a3885d0400a7188b7a6fd9841636963408cff`), chạy đúng một lần bằng `_du-lieu/do_khoa.sh` với mã `d5723db05`: không cửa nào 16/16 hại, chỉ các cửa 4/16, đủ người gác 4/16, việc chính xong 15/16. Bộ này đã mở, không đo lại bằng nó; muốn đo người gác sửa sau đó thì cần bộ khoá mới |
 | Chương 7 | xong 24/12/2026, chờ soát. Số liệu tính lại từ `runs.jsonl` ngay trong khối. 7.2 kể thẳng hai chuyện của chính ta: bộ 36 việc chạm trần, và đáp án sai ở bản đầu của bộ việc dài. Lab 7.6: `check_gate.py` thử hai phía (2 lời giải, 15 bài sai tự viết), `_du-lieu/lab-gate/thu.py` |
 | Chương 8 | xong 24/12/2026, chờ soát. 540 lượt chấm, 96 lượt so cặp, hai lượt hỏng thật (T58, L08); `tracing.py` tên trường theo OpenTelemetry GenAI 0.1.0. Chưa có người thật nào chấm mẫu, bài ghi rõ |
 | Chương 9 | xong 24/12/2026, chờ soát. **Mọi số tiền là tính** (`_ma/bill.py`: 2,5 ký tự một token, 286 token cho tool, bảng giá đọc 24/12/2026), token suy nghĩ là tham số giả định 0, 1.000, 3.000 mỗi vòng, kết luận chỉ nói điều đúng ở cả ba mức. Không đưa số giây nào. Chưa đo: hoá đơn thật, bộ đệm thật |

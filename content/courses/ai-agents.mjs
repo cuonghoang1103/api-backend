@@ -5,6 +5,7 @@
  */
 import { khung } from './_chung/khung.mjs';
 import { ghep } from './ai-agents/_chung.mjs';
+import { GIANG } from './ai-agents/giang/index.mjs'; // phần "học theo slide" đặt ngay đầu bài
 import SOAN from './ai-agents/_cac-chuong.mjs'; // bài đã soạn thật; bài còn lại hiện đề cương "Đang soạn". Xem ai-agents/_KE-HOACH.md
 
 export default {
@@ -131,5 +132,5 @@ export default {
       ['de-cuoi-khoa', 'Final exam', 'Đề cuối khoá', '40 câu có giải thích'],
       ['mo-ngan-keo', 'The locked jobs, and what you tell the company', 'Mở phần việc khoá, và nói gì với công ty', 'Dự đoán trước, đo một lần, viết báo cáo trung thực'],
     ]],
-  ]).map((sec, i) => (SOAN[i] ? ghep(sec, SOAN[i]) : sec)),
+  ]).map((sec, i) => (SOAN[i] ? ghep(sec, SOAN[i]) : sec)).map((sec) => ({ ...sec, lessons: sec.lessons.map((l) => (GIANG[l.slug] ? { ...l, content: GIANG[l.slug] + l.content } : l)) })),
 };

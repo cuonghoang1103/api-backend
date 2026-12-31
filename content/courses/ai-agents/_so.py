@@ -191,7 +191,7 @@ for bai, en, vi, f in LOI:
 # ─── mọi số viết bằng chữ số trong lời văn của các bài có số đo: phải có trong output, mã hay sơ đồ của chính bài đó, hoặc đã được đếm ở CAU/LOI, hoặc nằm ở đây kèm lý do ───
 G, TL, DE = "ví dụ giả định", "tài liệu của hãng, đọc ngày 24/12/2026", "đếm lại ở LOI, câu này nhắc lại"
 MIEN = {
-    "1.2": {"60": "số ký của D01 trong ví dụ"}, "2.2": {"28000": "cước của một đơn trong kho"}, "2.5": {"36": "số việc tập", "500": G}, "2.6": {"14": "số bài sai trong lab-tool/thu.py"},
+    "1.2": {"60": "số ký của D01 trong ví dụ"}, "2.2": {"28000": "cước của một đơn trong kho"}, "2.5": {"36": "số việc tập", "500": G, "50": TL, "10": TL}, "2.6": {"14": "số bài sai trong lab-tool/thu.py"},
     "3.4": {"36": "số việc tập"}, "4.1": {"110": "phép cộng viết ngay trong câu", "20000": G, "46000": "cỡ bản ghi ở 4.3"}, "4.3": {"20": G}, "4.5": {"19": "bảng 2-1-mot-cau", "68": "bảng 2-5-nhieu", "46000": "cỡ bản ghi ở 4.3"},
     "4.6": {"42": "điểm của bài để nguyên, lab-desk/thu.py", "1500": G}, "5.1": {"40": G}, "5.3": {"500000": G}, "5.5": {"0.031": "by_luck(6, 0)", "0.0625": "by_luck(5, 0)"},
     "7.1": {"108": "số lượt Haiku trên bộ 36 việc"}, "7.2": {"216": "36 việc × 3 × 2 mô hình", "95": "ngưỡng báo động", "200": G, "0": "2.1 thấy trong từng lượt"}, "7.3": {"40": G, "25": G, "98": G, "97": G, "36": "số việc tập", "31": "36 trừ 5 việc phải từ chối"},

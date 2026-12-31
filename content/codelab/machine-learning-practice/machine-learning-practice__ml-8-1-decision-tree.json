@@ -1,0 +1,370 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-8-1-decision-tree",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-8-1-decision-tree"
+  },
+  "exercises": [
+    {
+      "title": "Where the blade stops",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A paper mill checks rolls by thickness in mm. The tree sends values at most 2.5 left. Each leaf stores labels, with 1 for a torn roll. The score is the share of ones and the tree predicts 1 above 0.5.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>round(risk(2.5),3)</code>, <code>risk(3)</code>, <code>risk(2)&gt;0.5</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng giấy kiểm cuộn theo độ dày tính bằng mm. Cây đưa số đo tối đa 2,5 mm sang trái. Mỗi lá lưu nhãn, trong đó 1 là cuộn bị rách. Điểm bằng tỷ lệ nhãn 1 và cây chọn nhãn 1 khi điểm vượt 0,5.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>round(risk(2.5),3)</code>, <code>risk(3)</code>, <code>risk(2)&gt;0.5</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Trace the branch before counting torn rolls.|||Bạn lần theo nhánh rồi mới đếm cuộn rách.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "left = [0,0,1]\nright = [0,0,0,1]\ndef risk(mm):\n    leaf = left if mm <= 2.5 else right\n    return sum(leaf)/len(leaf)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "left = [0,0,1]\nright = [0,0,0,1]\ndef risk(mm):\n    leaf = left if mm <= 2.5 else right\n    return sum(leaf)/len(leaf)\n\ndef predict():\n    return (0.333, 0.25, False)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Both leaves predict 0 even though the first has higher risk. The mill needs more rolls before using this rule. Check the error rate around the cut on a new batch.</p>",
+      "solutionExplanationHtmlVi": "<p>Cả hai lá cùng đoán 0 dù lá đầu có rủi ro cao hơn. Xưởng cần thêm cuộn giấy trước khi dùng quy tắc này. Thợ nên kiểm tỷ lệ sai quanh mốc chia trên lô mới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · round(risk(2.5),3) · Trace the branch before counting torn rolls.",
+              "vi": "predict()[0] · round(risk(2.5),3) · Bạn lần theo nhánh rồi mới đếm cuộn rách."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.333"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · risk(3) · Trace the branch before counting torn rolls.",
+              "vi": "predict()[1] · risk(3) · Bạn lần theo nhánh rồi mới đếm cuộn rách."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.25"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · risk(2)>0.5 · Trace the branch before counting torn rolls.",
+              "vi": "predict()[2] · risk(2)>0.5 · Bạn lần theo nhánh rồi mới đếm cuộn rách."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Trace the branch before counting torn rolls.",
+              "vi": "predict() · Bạn lần theo nhánh rồi mới đếm cuộn rách."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.333, 0.25, False)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Include equality on the left.|||Bạn đưa cả mốc chia sang trái."
+        },
+        {
+          "loi": "Use the leaf size.|||Bạn chia theo kích thước lá."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A cleaner split",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A nut packer separates sacks by weight. A tempting cut isolates one flawless sack but leaves a large mixed pile.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>cut(rows)</code> in <code>main.py</code>. Rows list (kg, defect flag 0 or 1). Try midpoints between distinct sorted weights, sending values at most the cut left. For each pile with defect fraction p, Gini is 2·p·(1−p). Minimise the mean of the two Ginis weighted by pile sizes, taking the smaller cut on ties. Return (cut in kg, parent Gini minus weighted Gini) as floats, or None if no cut exists.</li>\n  <li>Round floats at the end with round(x, 3). Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import cut; print(cut([(5,1),(1,0),(2,0),(3,1),(4,0)]))\"</code>. Expect <code>(2.5, 0.213)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trại đóng hạt chia bao theo cân nặng. Có mốc tách riêng được 1 bao đẹp nhưng để lại cả chồng lớn lẫn bao lỗi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>cut(rows)</code> trong <code>main.py</code>. rows gồm cặp kg và cờ lỗi 0 hoặc 1. Thử trung điểm giữa các mức cân khác nhau đã xếp tăng, đưa giá trị tối đa bằng mốc sang trái. Với tỷ lệ lỗi p trong một chồng, Gini bằng 2·p·(1−p). Chọn trung bình Gini của hai chồng có trọng số theo số bao thấp nhất, hoà lấy mốc nhỏ hơn. Trả tuple mốc kg và Gini ban đầu trừ Gini có trọng số, đều là float. Không có mốc thì trả None.</li>\n  <li>Bạn làm tròn các số thực ở cuối bằng round(x, 3) rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import cut; print(cut([(5,1),(1,0),(2,0),(3,1),(4,0)]))\"</code>. Kết quả cần thấy là <code>(2.5, 0.213)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "cut([(5,1),(1,0),(2,0),(3,1),(4,0)])",
+          "output": "(2.5, 0.213)",
+          "explanation": null
+        },
+        {
+          "input": "cut([(1,1),(2,0),(3,1)])",
+          "output": "(1.5, 0.111)",
+          "explanation": null
+        },
+        {
+          "input": "cut([(1,0),(1,1),(4,1),(4,1)])",
+          "output": "(2.5, 0.125)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compare the remaining mixture across all sacks.|||Bạn so độ lẫn còn lại trên toàn bộ số bao.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cut(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cut(rows):\n    def gini(labels):\n        return 2*labels.count(0)*labels.count(1)/len(labels)**2\n    weights = sorted({x for x,y in rows})\n    costs = []\n    for a,b in zip(weights,weights[1:]):\n        t = (a+b)/2\n        left = [y for x,y in rows if x<=t]\n        right = [y for x,y in rows if x>t]\n        loss = (len(left)*gini(left)+len(right)*gini(right))/len(rows)\n        costs.append((loss,t))\n    if not costs:\n        return None\n    loss,t = min(costs)\n    return t,round(gini([y for x,y in rows])-loss,3)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two pure sacks leave three sacks with two defects, giving a weighted Gini of 0.267. The split alone cannot justify automatic sorting. Check the defect rate on another harvest.</p>",
+      "solutionExplanationHtmlVi": "<p>Có 2 bao sạch ở bên trái, còn bên phải có 2 bao lỗi trong 3 bao nên Gini có trọng số là 0,267. Xưởng chưa nên tự động phân loại chỉ dựa vào mốc này. Đội cần kiểm tỷ lệ lỗi trên vụ khác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cut([(5,1),(1,0),(2,0),(3,1),(4,0)]) · Compare the remaining mixture across all sacks.",
+              "vi": "cut([(5,1),(1,0),(2,0),(3,1),(4,0)]) · Bạn so độ lẫn còn lại trên toàn bộ số bao."
+            },
+            "goi": "cut([(5,1),(1,0),(2,0),(3,1),(4,0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.5, 0.213)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cut([(1,1),(2,0),(3,1)]) · Compare the remaining mixture across all sacks.",
+              "vi": "cut([(1,1),(2,0),(3,1)]) · Bạn so độ lẫn còn lại trên toàn bộ số bao."
+            },
+            "goi": "cut([(1,1),(2,0),(3,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.5, 0.111)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cut([(1,0),(1,1),(4,1),(4,1)]) · Compare the remaining mixture across all sacks.",
+              "vi": "cut([(1,0),(1,1),(4,1),(4,1)]) · Bạn so độ lẫn còn lại trên toàn bộ số bao."
+            },
+            "goi": "cut([(1,0),(1,1),(4,1),(4,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.5, 0.125)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cut([(2,1)]) · Compare the remaining mixture across all sacks.",
+              "vi": "cut([(2,1)]) · Bạn so độ lẫn còn lại trên toàn bộ số bao."
+            },
+            "goi": "cut([(2,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cut([]) · Compare the remaining mixture across all sacks.",
+              "vi": "cut([]) · Bạn so độ lẫn còn lại trên toàn bộ số bao."
+            },
+            "goi": "cut([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Weight the piles by size.|||Bạn tính theo số bao từng chồng."
+        },
+        {
+          "loi": "Subtract the remaining mixture.|||Bạn trừ độ lẫn còn lại."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A leaf with one sample",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A dye shop predicts whether a roll needs a second bath. A single unusual roll has its own leaf, so the technician tries a minimum leaf size.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>dye(train, probe, size)</code> in <code>main.py</code>. Train lists (minutes in the bath, repeat flag 0 or 1) with both classes when nonempty. Probe lists minutes. Fit DecisionTreeClassifier with random_state=42, max_depth=2 and min_samples_leaf=size, a positive int. Return (depth, leaf count, list of class 1 probabilities for probe) with two ints and floats. Empty train gives None, empty probe gives an empty list in the tuple.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import dye; print(dye([(1,0),(2,0),(3,1),(4,0)], [1,4], 2))\"</code>. Expect <code>(1, 2, [0.0, 0.5])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng nhuộm dự đoán cuộn vải có cần nhuộm lại không. Một cuộn khác thường chiếm riêng 1 lá nên thợ thử đặt số mẫu tối thiểu cho mỗi lá.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>dye(train, probe, size)</code> trong <code>main.py</code>. train gồm cặp phút ngâm và cờ nhuộm lại 0 hoặc 1, đủ hai lớp nếu có dữ liệu. probe liệt kê số phút. Học DecisionTreeClassifier với random_state=42, max_depth=2 và min_samples_leaf=size là số nguyên dương. Trả tuple độ sâu, số lá kiểu int và danh sách xác suất lớp 1 kiểu float theo probe. train rỗng trả None, probe rỗng thì danh sách trong tuple rỗng.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import dye; print(dye([(1,0),(2,0),(3,1),(4,0)], [1,4], 2))\"</code>. Kết quả cần thấy là <code>(1, 2, [0.0, 0.5])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "dye([(1,0),(2,0),(3,1),(4,0)], [1,4], 2)",
+          "output": "(1, 2, [0.0, 0.5])",
+          "explanation": null
+        },
+        {
+          "input": "dye([(1,0),(2,0),(3,1),(4,0)], [3,4], 1)",
+          "output": "(2, 3, [1.0, 0.0])",
+          "explanation": null
+        },
+        {
+          "input": "dye([(1,1),(2,0)], [2], 2)",
+          "output": "(0, 1, [0.5])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Even a leaf that predicts 0 can have a positive repeat rate.|||Lá đoán 0 vẫn có thể chứa cuộn cần nhuộm lại.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def dye(train, probe, size):\n    from sklearn.tree import DecisionTreeClassifier\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def dye(train, probe, size):\n    from sklearn.tree import DecisionTreeClassifier\n    if not train:\n        return None\n    tree = DecisionTreeClassifier(max_depth=2,min_samples_leaf=size,random_state=42)\n    tree.fit([[x] for x,y in train],[y for x,y in train])\n    p = tree.predict_proba([[x] for x in probe])[:,1].tolist() if probe else []\n    return tree.get_depth(),int(tree.get_n_leaves()),p\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The last pair shares a leaf with one repeat in two rolls. The shop needs a separate batch before using this estimate. Compare the error at different leaf sizes and check whether the cut moves.</p>",
+      "solutionExplanationHtmlVi": "<p>Cặp cuối chung một lá với 1 cuộn cần nhuộm lại trong 2 cuộn. Xưởng cần lô riêng để kiểm trước khi dùng ước lượng này. Thợ nên so lỗi theo kích thước lá và xem mốc chia có dịch chuyển không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dye([(1,0),(2,0),(3,1),(4,0)], [1,4], 2) · Even a leaf that predicts 0 can have a positive repeat rate.",
+              "vi": "dye([(1,0),(2,0),(3,1),(4,0)], [1,4], 2) · Lá đoán 0 vẫn có thể chứa cuộn cần nhuộm lại."
+            },
+            "goi": "dye([(1,0),(2,0),(3,1),(4,0)], [1,4], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 2, [0.0, 0.5])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dye([(1,0),(2,0),(3,1),(4,0)], [3,4], 1) · Even a leaf that predicts 0 can have a positive repeat rate.",
+              "vi": "dye([(1,0),(2,0),(3,1),(4,0)], [3,4], 1) · Lá đoán 0 vẫn có thể chứa cuộn cần nhuộm lại."
+            },
+            "goi": "dye([(1,0),(2,0),(3,1),(4,0)], [3,4], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 3, [1.0, 0.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dye([(1,1),(2,0)], [2], 2) · Even a leaf that predicts 0 can have a positive repeat rate.",
+              "vi": "dye([(1,1),(2,0)], [2], 2) · Lá đoán 0 vẫn có thể chứa cuộn cần nhuộm lại."
+            },
+            "goi": "dye([(1,1),(2,0)], [2], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 1, [0.5])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dye([(1,0),(2,1)], [], 1) · Even a leaf that predicts 0 can have a positive repeat rate.",
+              "vi": "dye([(1,0),(2,1)], [], 1) · Lá đoán 0 vẫn có thể chứa cuộn cần nhuộm lại."
+            },
+            "goi": "dye([(1,0),(2,1)], [], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 2, [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "dye([], [], 1) · Even a leaf that predicts 0 can have a positive repeat rate.",
+              "vi": "dye([], [], 1) · Lá đoán 0 vẫn có thể chứa cuộn cần nhuộm lại."
+            },
+            "goi": "dye([], [], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Limit the size of each leaf.|||Bạn kiểm số mẫu ở từng lá."
+        },
+        {
+          "loi": "Read the repeat column.|||Bạn xem cột nhuộm lại."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

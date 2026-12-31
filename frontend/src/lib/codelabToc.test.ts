@@ -36,18 +36,23 @@ describe('soChuongCuaModule', () => {
       mod(0, 'ml-5-1-train-test-split', '5.1 Train/test split and why it matters'),
       mod(1, 'ml-6-1-linear-regression', '6.1 Linear regression'),
       mod(2, 'ml-7-1-logistic-regression', '7.1 Logistic regression'),
+      mod(3, 'ml-8-1-decision-tree', '8.1 Decision trees'),
+      mod(4, 'ml-10-1-overfit-underfit', '10.1 Overfitting vs underfitting'),
     ]);
     assert.deepEqual(ml.nhom.map(g => g.ten), [
       'Chương 5 — Quy trình làm việc với scikit-learn',
       'Chương 6 — Mô hình hồi quy',
       'Chương 7 — Mô hình phân loại',
+      'Chương 8 — Cây quyết định và ensemble',
+      'Chương 10 — Đánh giá mô hình và overfitting',
     ]);
     assert.equal(duongBaiHoc(track, 'ml-5-1-train-test-split'),
       '/code-lab/machine-learning-practice?bai=ml-5-1-train-test-split&khoa=machine-learning');
     datNgonDich('en');
     try {
-      assert.deepEqual([5, 6, 7].map(n => tenChuong(track, n)), [
+      assert.deepEqual([5, 6, 7, 8, 10].map(n => tenChuong(track, n)), [
         'Chapter 5 — The scikit-learn workflow', 'Chapter 6 — Regression models', 'Chapter 7 — Classification models',
+        'Chapter 8 — Trees and ensembles', 'Chapter 10 — Model evaluation and overfitting',
       ]);
     } finally {
       datNgonDich('vi');

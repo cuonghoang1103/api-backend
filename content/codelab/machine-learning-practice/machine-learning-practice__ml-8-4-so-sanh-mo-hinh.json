@@ -1,0 +1,486 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-8-4-so-sanh-mo-hinh",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-8-4-so-sanh-mo-hinh"
+  },
+  "exercises": [
+    {
+      "title": "A short list for the dock",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A diver can inspect only one buoy. Scores are listed from highest to lowest, and 1 means the chain is loose. AUC counts the fraction of loose and sound pairs with the loose chain first. There are no ties.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>round(auc(a),3)</code>, <code>auc(b)</code>, <code>b[0]-a[0]</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Thợ lặn chỉ kiểm được 1 phao. Nhãn đã xếp theo điểm giảm dần, trong đó 1 là xích lỏng. AUC tính tỷ lệ cặp xích lỏng và xích chắc mà xích lỏng đứng trước. Các điểm đều khác nhau.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>round(auc(a),3)</code>, <code>auc(b)</code>, <code>b[0]-a[0]</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "The diver sees only the first entry.|||Thợ lặn chỉ xem phao đứng đầu.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "a = [0,1,1,0,0]\nb = [1,0,0,0,1]\ndef auc(labels):\n    return sum(1 for i,y in enumerate(labels) if y for z in labels[i+1:] if not z)/6\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "a = [0,1,1,0,0]\nb = [1,0,0,0,1]\ndef auc(labels):\n    return sum(1 for i,y in enumerate(labels) if y for z in labels[i+1:] if not z)/6\n\ndef predict():\n    return (0.667, 0.5, 1)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The better overall ranking misses the first inspection. The harbour needs results from more buoys before choosing. Measure how often the top pick really needs repair.</p>",
+      "solutionExplanationHtmlVi": "<p>Bảng xếp hạng tốt hơn xét toàn cục lại hụt ngay lượt kiểm đầu. Cảng cần thêm kết quả từ các phao khác trước khi chọn. Đội nên đo tỷ lệ phao đứng đầu thực sự cần sửa.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · round(auc(a),3) · The diver sees only the first entry.",
+              "vi": "predict()[0] · round(auc(a),3) · Thợ lặn chỉ xem phao đứng đầu."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.667"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · auc(b) · The diver sees only the first entry.",
+              "vi": "predict()[1] · auc(b) · Thợ lặn chỉ xem phao đứng đầu."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · b[0]-a[0] · The diver sees only the first entry.",
+              "vi": "predict()[2] · b[0]-a[0] · Thợ lặn chỉ xem phao đứng đầu."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · The diver sees only the first entry.",
+              "vi": "predict() · Thợ lặn chỉ xem phao đứng đầu."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.667, 0.5, 1)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Compare all pairs.|||Bạn so tất cả các cặp."
+        },
+        {
+          "loi": "Read the first rank for the diver.|||Bạn xem vị trí đầu cho thợ lặn."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The same inspection budget",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A fruit stall checks its top crates for bruising. Two suppliers send scores in the same order as the crates. The owner wants the number of hits and the expected count for a random draw.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>crates(labels, scores, k)</code> in <code>main.py</code>. Labels lists flags 0 or 1. Each list in scores has one risk score per crate. For integer k from 1 to len(labels), take the k highest scores per list, ties by earlier index. Return (list of integer hit counts, expected random hits as float k·sum(labels)/len(labels)). Return None for empty labels, empty scores or invalid k.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import crates; print(crates([1,0,1,0], [[4,4,2,1],[1,3,4,2]], 1))\"</code>. Expect <code>([1, 1], 0.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Quầy trái cây kiểm các thùng dễ bị dập nhất. Hai nhà cung cấp gửi điểm theo cùng thứ tự thùng. Chủ quầy muốn biết số thùng dập tìm được và số kỳ vọng khi chọn ngẫu nhiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>crates(labels, scores, k)</code> trong <code>main.py</code>. labels gồm cờ dập 0 hoặc 1. Mỗi danh sách trong scores có 1 điểm rủi ro cho mỗi thùng. Với k nguyên từ 1 đến len(labels), lấy k điểm cao nhất mỗi bảng, hoà lấy chỉ số sớm hơn. Trả tuple danh sách số thùng dập kiểu int và số kỳ vọng khi chọn ngẫu nhiên kiểu float bằng k·sum(labels)/len(labels). labels hoặc scores rỗng hay k sai thì trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import crates; print(crates([1,0,1,0], [[4,4,2,1],[1,3,4,2]], 1))\"</code>. Kết quả cần thấy là <code>([1, 1], 0.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "crates([1,0,1,0], [[4,4,2,1],[1,3,4,2]], 1)",
+          "output": "([1, 1], 0.5)",
+          "explanation": null
+        },
+        {
+          "input": "crates([0,1,1], [[0,2,3],[3,2,1]], 2)",
+          "output": "([2, 1], 1.3333333333333333)",
+          "explanation": null
+        },
+        {
+          "input": "crates([0,1], [[1,1]], 1)",
+          "output": "([0], 0.5)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Keep each score attached to its own crate.|||Bạn giữ từng điểm đi cùng thùng gốc.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def crates(labels, scores, k):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def crates(labels, scores, k):\n    if not scores or not 1<=k<=len(labels):\n        return None\n    hits = []\n    for row in scores:\n        order = sorted(range(len(row)),key=lambda i:-row[i])\n        hits.append(sum(labels[i] for i in order[:k]))\n    return hits,k*sum(labels)/len(labels)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Both lists find a bruised crate against half a crate in expectation. The stall needs more shipments before choosing a supplier. Track how many bruised fruits the inspection actually saves.</p>",
+      "solutionExplanationHtmlVi": "<p>Cả hai bảng tìm được 1 thùng dập so với kỳ vọng 0,5 thùng. Quầy cần thêm chuyến hàng trước khi chọn nhà cung cấp. Chủ quầy nên theo dõi số quả thực sự cứu được nhờ kiểm tra.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "crates([1,0,1,0], [[4,4,2,1],[1,3,4,2]], 1) · Keep each score attached to its own crate.",
+              "vi": "crates([1,0,1,0], [[4,4,2,1],[1,3,4,2]], 1) · Bạn giữ từng điểm đi cùng thùng gốc."
+            },
+            "goi": "crates([1,0,1,0], [[4,4,2,1],[1,3,4,2]], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([1, 1], 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "crates([0,1,1], [[0,2,3],[3,2,1]], 2) · Keep each score attached to its own crate.",
+              "vi": "crates([0,1,1], [[0,2,3],[3,2,1]], 2) · Bạn giữ từng điểm đi cùng thùng gốc."
+            },
+            "goi": "crates([0,1,1], [[0,2,3],[3,2,1]], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "([2, 1], 1.3333333333333333)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "crates([0,1], [[1,1]], 1) · Keep each score attached to its own crate.",
+              "vi": "crates([0,1], [[1,1]], 1) · Bạn giữ từng điểm đi cùng thùng gốc."
+            },
+            "goi": "crates([0,1], [[1,1]], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0], 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "crates([1], [], 1) · Keep each score attached to its own crate.",
+              "vi": "crates([1], [], 1) · Bạn giữ từng điểm đi cùng thùng gốc."
+            },
+            "goi": "crates([1], [], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "crates([], [], 0) · Keep each score attached to its own crate.",
+              "vi": "crates([], [], 0) · Bạn giữ từng điểm đi cùng thùng gốc."
+            },
+            "goi": "crates([], [], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep the original order for ties.|||Bạn giữ thứ tự gốc khi hoà."
+        },
+        {
+          "loi": "Scale the random expectation by the budget.|||Bạn tính kỳ vọng theo số lượt kiểm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A small lead in the trial",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A bicycle rental shop ranks bikes for a brake check. A manager wants the biggest gain in one week, but the mechanic needs to know how often the new list beats the old one on the same bikes.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>gains(weeks)</code> in <code>main.py</code>. Weeks lists pairs (old hits, new hits) of integer counts under the same budget. Return (mean new minus old as float, smallest and largest weekly gains as ints, number of weeks with a strict gain as int). Empty gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import gains; print(gains([(3,5),(4,3),(2,2)]))\"</code>. Expect <code>(0.3333333333333333, -1, 2, 1)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Điểm thuê xe đạp xếp xe để kiểm phanh. Quản lý muốn nêu mức tăng cao nhất trong 1 tuần, còn thợ cần biết bảng mới thắng bao nhiêu lần khi cả hai bảng cùng chấm một nhóm xe.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>gains(weeks)</code> trong <code>main.py</code>. weeks gồm cặp số xe lỗi tìm được theo bảng cũ và mới, đều là int với cùng số lượt kiểm. Trả tuple trung bình chênh lệch mới trừ cũ kiểu float, chênh lệch nhỏ nhất và lớn nhất từng tuần kiểu int, số tuần tăng thực sự kiểu int. Rỗng trả None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import gains; print(gains([(3,5),(4,3),(2,2)]))\"</code>. Kết quả cần thấy là <code>(0.3333333333333333, -1, 2, 1)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "gains([(3,5),(4,3),(2,2)])",
+          "output": "(0.3333333333333333, -1, 2, 1)",
+          "explanation": null
+        },
+        {
+          "input": "gains([(1,1)])",
+          "output": "(0.0, 0, 0, 0)",
+          "explanation": null
+        },
+        {
+          "input": "gains([(3,1),(4,1)])",
+          "output": "(-2.5, -3, -2, 0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Subtract within each week before summarising.|||Bạn trừ trong từng tuần rồi mới tổng hợp.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def gains(weeks):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def gains(weeks):\n    if not weeks:\n        return None\n    diff = [new-old for old,new in weeks]\n    return sum(diff)/len(diff),min(diff),max(diff),sum(d>0 for d in diff)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The new list wins once, loses once and ties once. The shop needs a longer trial before replacing the old list. Check whether the gain covers the cost of running the new model.</p>",
+      "solutionExplanationHtmlVi": "<p>Bảng mới thắng 1 tuần, thua 1 tuần và hoà 1 tuần. Tiệm cần thử lâu hơn trước khi thay bảng cũ. Chủ tiệm nên xem phần tăng có đủ bù chi phí chạy mô hình mới không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gains([(3,5),(4,3),(2,2)]) · Subtract within each week before summarising.",
+              "vi": "gains([(3,5),(4,3),(2,2)]) · Bạn trừ trong từng tuần rồi mới tổng hợp."
+            },
+            "goi": "gains([(3,5),(4,3),(2,2)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.3333333333333333, -1, 2, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gains([(1,1)]) · Subtract within each week before summarising.",
+              "vi": "gains([(1,1)]) · Bạn trừ trong từng tuần rồi mới tổng hợp."
+            },
+            "goi": "gains([(1,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 0, 0, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gains([(3,1),(4,1)]) · Subtract within each week before summarising.",
+              "vi": "gains([(3,1),(4,1)]) · Bạn trừ trong từng tuần rồi mới tổng hợp."
+            },
+            "goi": "gains([(3,1),(4,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(-2.5, -3, -2, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gains([]) · Subtract within each week before summarising.",
+              "vi": "gains([]) · Bạn trừ trong từng tuần rồi mới tổng hợp."
+            },
+            "goi": "gains([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep losses in the average.|||Bạn tính cả tuần thua."
+        },
+        {
+          "loi": "Separate ties from improvements.|||Bạn tách tuần hoà khỏi tuần thắng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Three models for a repair crew",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A road crew can inspect only k sections per shift. The crew will compare three models on the same survey, pick a shortlist by actual cracks found and check the winner on a later survey.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>roads(train, valid, test, k)</code> in <code>main.py</code>. Each list holds (vibration in mm, crack flag 0 or 1). Nonempty train has both classes. Return None for any empty list or k outside 1 to the smaller of the valid and test sizes. Fit three models on train with random_state=42. In order use StandardScaler then LogisticRegression in a pipeline, RandomForestClassifier with 11 trees and max_depth=2, then GradientBoostingClassifier with 7 trees, max_depth=1 and learning_rate=0.2. Use other defaults. Rank by class 1 probability, ties by earlier row. Count cracks among the top k. Choose the largest valid count, ties by model order. Return (list of three valid counts, zero-based winner, test count, test count for the first k rows without sorting), all ints.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import roads; print(roads([(1,0)]*5+[(9,1)]*5, [(1,0),(9,1)], [(1,0),(9,1)], 1))\"</code>. Expect <code>([1, 1, 1], 0, 1, 0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đội sửa đường chỉ kiểm được k đoạn mỗi ca. Đội so 3 mô hình trên cùng đợt khảo sát, chọn theo số đoạn nứt tìm được rồi kiểm mô hình thắng trên đợt sau.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>roads(train, valid, test, k)</code> trong <code>main.py</code>. Mỗi danh sách gồm cặp độ rung mm và cờ nứt 0 hoặc 1. train có đủ hai lớp nếu có dữ liệu. Trả None nếu có danh sách rỗng hoặc k ngoài khoảng từ 1 đến kích thước nhỏ hơn của valid và test. Học 3 mô hình trên train với random_state=42. Theo thứ tự dùng pipeline StandardScaler rồi LogisticRegression, RandomForestClassifier với n_estimators=11 và max_depth=2, cuối cùng GradientBoostingClassifier với <code>n_estimators=7, max_depth=1, learning_rate=0.2</code>. Giữ các mặc định khác. Xếp theo xác suất lớp 1 giảm dần, hoà lấy dòng sớm hơn. Đếm số đoạn nứt trong k dòng đầu. Chọn số đếm valid cao nhất, hoà lấy mô hình đứng trước. Trả tuple danh sách 3 số đếm valid, chỉ số thắng từ 0, số đếm test của mô hình thắng và số đếm trên k dòng đầu test khi chưa xếp, đều là int.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import roads; print(roads([(1,0)]*5+[(9,1)]*5, [(1,0),(9,1)], [(1,0),(9,1)], 1))\"</code>. Kết quả cần thấy là <code>([1, 1, 1], 0, 1, 0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "roads([(1,0)]*5+[(9,1)]*5, [(1,0),(9,1)], [(1,0),(9,1)], 1)",
+          "output": "([1, 1, 1], 0, 1, 0)",
+          "explanation": null
+        },
+        {
+          "input": "roads([(1,0)]*5+[(9,1)]*5, [(9,0),(1,1)], [(9,1),(1,0)], 1)",
+          "output": "([0, 0, 0], 0, 1, 1)",
+          "explanation": null
+        },
+        {
+          "input": "roads([(1,1)]*5+[(9,0)]*5, [(9,0),(1,1)], [(1,0),(1,1),(9,0)], 1)",
+          "output": "([1, 1, 1], 0, 0, 0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Use the same inspection limit for every model.|||Bạn giữ cùng số lượt kiểm cho mọi mô hình.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def roads(train, valid, test, k):\n    from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.linear_model import LogisticRegression\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def roads(train, valid, test, k):\n    from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    from sklearn.linear_model import LogisticRegression\n    if not train or not 1<=k<=min(len(valid),len(test)):\n        return None\n    models = [make_pipeline(StandardScaler(),LogisticRegression(random_state=42)),\n              RandomForestClassifier(n_estimators=11,max_depth=2,random_state=42),\n              GradientBoostingClassifier(n_estimators=7,max_depth=1,learning_rate=0.2,random_state=42)]\n    for m in models:\n        m.fit([[x] for x,y in train],[y for x,y in train])\n    def hits(m,rows):\n        p = m.predict_proba([[x] for x,y in rows])[:,1]\n        order = sorted(range(len(rows)),key=lambda i:-p[i])\n        return sum(rows[i][1] for i in order[:k])\n    counts = [hits(m,valid) for m in models]\n    winner = counts.index(max(counts))\n    return counts,winner,hits(models[winner],test),sum(y for x,y in test[:k])\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>All three find the crack in the first survey, so the first model wins the tie. One later hit cannot justify deployment. The crew needs more shifts and a record of the cost of missed cracks.</p>",
+      "solutionExplanationHtmlVi": "<p>Cả 3 mô hình đều tìm được vết nứt trong đợt đầu nên mô hình đứng trước thắng khi hoà. Chỉ 1 lần tìm đúng ở đợt sau chưa đủ để triển khai. Đội cần thêm ca làm và số liệu về chi phí bỏ sót vết nứt.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "roads([(1,0)]*5+[(9,1)]*5, [(1,0),(9,1)], [(1,0),(9,1)], 1) · Use the same inspection limit for every model.",
+              "vi": "roads([(1,0)]*5+[(9,1)]*5, [(1,0),(9,1)], [(1,0),(9,1)], 1) · Bạn giữ cùng số lượt kiểm cho mọi mô hình."
+            },
+            "goi": "roads([(1,0)]*5+[(9,1)]*5, [(1,0),(9,1)], [(1,0),(9,1)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([1, 1, 1], 0, 1, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "roads([(1,0)]*5+[(9,1)]*5, [(9,0),(1,1)], [(9,1),(1,0)], 1) · Use the same inspection limit for every model.",
+              "vi": "roads([(1,0)]*5+[(9,1)]*5, [(9,0),(1,1)], [(9,1),(1,0)], 1) · Bạn giữ cùng số lượt kiểm cho mọi mô hình."
+            },
+            "goi": "roads([(1,0)]*5+[(9,1)]*5, [(9,0),(1,1)], [(9,1),(1,0)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0, 0, 0], 0, 1, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "roads([(1,1)]*5+[(9,0)]*5, [(9,0),(1,1)], [(1,0),(1,1),(9,0)], 1) · Use the same inspection limit for every model.",
+              "vi": "roads([(1,1)]*5+[(9,0)]*5, [(9,0),(1,1)], [(1,0),(1,1),(9,0)], 1) · Bạn giữ cùng số lượt kiểm cho mọi mô hình."
+            },
+            "goi": "roads([(1,1)]*5+[(9,0)]*5, [(9,0),(1,1)], [(1,0),(1,1),(9,0)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([1, 1, 1], 0, 0, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "roads([(1,0)]*4+[(5,1)]*8+[(9,0)]*6, [(1,0),(5,1),(9,0)], [(9,1),(5,0)], 1) · Use the same inspection limit for every model.",
+              "vi": "roads([(1,0)]*4+[(5,1)]*8+[(9,0)]*6, [(1,0),(5,1),(9,0)], [(9,1),(5,0)], 1) · Bạn giữ cùng số lượt kiểm cho mọi mô hình."
+            },
+            "goi": "roads([(1,0)]*4+[(5,1)]*8+[(9,0)]*6, [(1,0),(5,1),(9,0)], [(9,1),(5,0)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0, 1, 1], 1, 0, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "roads([], [], [], 1) · Use the same inspection limit for every model.",
+              "vi": "roads([], [], [], 1) · Bạn giữ cùng số lượt kiểm cho mọi mô hình."
+            },
+            "goi": "roads([], [], [], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Pick before opening the last survey.|||Bạn chọn trước khi xem khảo sát cuối."
+        },
+        {
+          "loi": "Use the crack probability.|||Bạn dùng xác suất nứt."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

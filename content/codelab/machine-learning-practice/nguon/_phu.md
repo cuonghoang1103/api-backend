@@ -1,4 +1,4 @@
-# Machine Learning Fundamentals, Chương 5–7
+# Machine Learning Fundamentals, Chương 5–8 và 10
 
 Số cuối chỉ đề trong từng bài. Đề 1 đọc số, đề 2 viết hàm, đề 3 xử lý tình huống công việc. Đề 4 ghép các bước cuối chương.
 
@@ -21,3 +21,21 @@ Số cuối chỉ đề trong từng bài. Đề 1 đọc số, đề 2 viết h
 | 7.6 | 7.6.1 Lề mềm, vi phạm và giá C. 7.6.2 Tổng có dấu trên vector hỗ trợ, khoảng cách bình phương và gamma. 7.6.3 Chuẩn hoá rồi khớp RBF trên các góc đối diện. 7.6.4 Cân lớp, chọn kernel trên tập xác nhận, báo chi phí và recall trên tập kiểm. |
 
 Các đề tập trung vào phép tính và quyết định vận hành. Phần đồ thị, chuyển đổi định dạng ngoài Python và kiểm kiểu skops thực tế nằm ở bài giảng. Đề 7.5.2 dùng Python chuẩn để thấy từng số hạng trước khi đối chiếu với thư viện.
+
+## Chương 8 và 10
+
+| Bài | Nội dung luyện |
+| --- | --- |
+| 8.1 | 8.1.1 Lần theo nhánh tại mốc chia, phân biệt nhãn và xác suất lá. 8.1.2 Tìm trung điểm, tính Gini có trọng số và mức giảm. 8.1.3 Giới hạn độ sâu, số mẫu tối thiểu, số lá và độ nhạy với mẫu lẻ. |
+| 8.2 | 8.2.1 Trung bình xác suất, bỏ phiếu và lỗi chung. 8.2.2 Lấy mẫu có hoàn lại, đếm lượt lặp và mẫu vắng. 8.2.3 Chọn đặc trưng ngẫu nhiên, tráo chung hai cột trùng tín hiệu, so AUC với tỷ trọng giảm độ lẫn. |
+| 8.3 | 8.3.1 Gradient âm và tốc độ học. 8.3.2 Sửa phần dư qua 2 lượt, giữ cả dòng đã đoán đúng. 8.3.3 Chọn số vòng bằng MAE xác nhận, xử lý dữ liệu thiếu và cân nhắc biến thể chia khoảng. |
+| 8.4 | 8.4.1 AUC và vị trí đầu. 8.4.2 Số ca trúng trong ngân sách, xử lý hoà và mốc ngẫu nhiên. 8.4.3 So chênh lệch cùng kỳ và phân biệt phát hiện với tác dụng can thiệp ở 8.4.2. 8.4.4 So logistic, rừng và boosting trên cùng khảo sát, chốt bằng valid rồi kiểm trên test. |
+| 10.1 | 10.1.1 Nhận diện học chưa tới và học thuộc. 10.1.2 Đường học tập trên phần xác nhận cố định, thay đổi số mẫu và cân nhắc thời điểm lấy mẫu. 10.1.3 Chọn độ sâu trong mức chấp nhận được và giữ riêng phép kiểm cuối. |
+| 10.2 | 10.2.1 Số lượt học và người trùng giữa hai phần. 10.2.2 StratifiedKFold và thước chuẩn hoá riêng từng lượt. 10.2.3 GroupKFold, pipeline, dự báo ngoài phần học theo thứ tự gốc và kiểm số lớp trước khi tính AUC. |
+| 10.3 | 10.3.1 Tham số học được, siêu tham số và ngân sách tìm theo lưới hoặc lấy mẫu. 10.3.2 GridSearchCV, học lại và chấm trên tập cuối. 10.3.3 Phá hoà theo độ ổn định và số trang truy xuất. |
+| 10.4 | 10.4.1 Điểm trung bình và khoảng quan sát. 10.4.2 Điểm từng kỳ, độ lệch chuẩn tổng thể, khoảng dao động và giới hạn khi diễn giải độ bất định. 10.4.3 Tính chênh lệch trước khi làm tròn và đếm số kỳ thắng. |
+| 10.5 | 10.5.1 Đọc đóng góp SHAP cho một dự báo. 10.5.2 Tỷ trọng giảm độ lẫn và mức giảm điểm sau hoán vị, kể cả mức âm. 10.5.3 Phụ thuộc từng phần, tổ hợp ít gặp và giới hạn suy luận nhân quả. |
+| 10.6 | 10.6.1 Số ca kỳ vọng và Brier. 10.6.2 So xác suất với tần suất từng khoảng, đếm mẫu và bỏ khoảng rỗng. 10.6.3 Giữ cây cố định, hiệu chỉnh sigmoid và isotonic trên tập riêng rồi kiểm Brier trên ca mới. |
+| 10.7 | 10.7.1 Độ trễ và cửa sổ lẫn đích. 10.7.2 Ngày thiếu và số đo 0. 10.7.3 Chia theo thời gian, chừa khoảng trống và lọc nhãn về muộn. 10.7.4 Dự báo từng ngày, so MAE hồi quy với số hôm qua và trung bình đích học. |
+
+Đề 8.2.3 tắt bootstrap để cô lập tác động của việc tráo cột. Đề 8.2.2 luyện riêng cách rút mẫu. Đề 8.3.3 dùng dữ liệu số và đề 10.5.1 đọc đóng góp có sẵn. Bài giảng trình bày thêm cách chọn thư viện boosting, xử lý cột phân loại và tính SHAP.

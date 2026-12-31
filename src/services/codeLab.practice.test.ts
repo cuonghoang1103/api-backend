@@ -25,7 +25,7 @@ import {
 } from './codeLab.practice.js';
 
 describe('practiceTrackSlugFor / isPracticeCourse', () => {
-  it('nối Machine Learning Fundamentals với đúng các bài Chương 5–7', () => {
+  it('nối Machine Learning Fundamentals với đúng các bài Chương 5–8 và 10', () => {
     const courseSlug = 'machine-learning';
     const trackSlug = 'machine-learning-practice';
     assert.equal(isPracticeCourse(courseSlug), true);
@@ -48,6 +48,17 @@ describe('practiceTrackSlugFor / isPracticeCourse', () => {
       'ml-7-4-knn-svm',
       'ml-7-5-naive-bayes',
       'ml-7-6-svm-kernel',
+      'ml-8-1-decision-tree',
+      'ml-8-2-random-forest',
+      'ml-8-3-gradient-boosting',
+      'ml-8-4-so-sanh-mo-hinh',
+      'ml-10-1-overfit-underfit',
+      'ml-10-2-cross-validation',
+      'ml-10-3-hyperparameter',
+      'ml-10-4-bao-cao-ket-qua',
+      'ml-10-5-giai-thich-mo-hinh',
+      'ml-10-6-calibration',
+      'ml-10-7-chuoi-thoi-gian',
     ]);
     assert.deepEqual(PRACTICE_CATALOG.filter(m => m.courseSlug === courseSlug), [
       { loai: 'course', ten: 'Machine Learning Fundamentals', courseSlug, trackSlug, moduleSlugs },

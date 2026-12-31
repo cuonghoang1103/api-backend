@@ -1,0 +1,352 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-10-5-giai-thich-mo-hinh",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-10-5-giai-thich-mo-hinh"
+  },
+  "exercises": [
+    {
+      "title": "One alarm explained",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A greenhouse estimates the risk of a broken vent. A local SHAP explanation gives signed contributions on the probability scale for one vent. Add them to the baseline to recover its prediction.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>base+wind+age+service</code>, <code>wind+age+service</code>, <code>service&lt;0</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà kính ước lượng nguy cơ hỏng cửa thông gió. Bảng SHAP cho riêng một cửa ghi các phần đóng góp có dấu trên thang xác suất. Bạn cộng chúng vào mức nền để khôi phục dự báo.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>base+wind+age+service</code>, <code>wind+age+service</code>, <code>service&lt;0</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "The sum of contributions measures a change from the baseline.|||Tổng đóng góp đo mức lệch so với nền.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "base = 0.25\nwind,age,service = 0.125,0.25,-0.125\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "base = 0.25\nwind,age,service = 0.125,0.25,-0.125\n\ndef predict():\n    return (0.5, 0.25, True)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The service term lowers this score by 0.125. This explanation alone cannot approve the alarm. Check other vents and test whether maintenance actually changes failure rates.</p>",
+      "solutionExplanationHtmlVi": "<p>Phần bảo dưỡng kéo điểm này xuống 0,125. Lời giải thích riêng lẻ chưa đủ để duyệt báo động. Đội cần kiểm các cửa khác và thử xem bảo dưỡng có thật sự đổi tỷ lệ hỏng không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · base+wind+age+service · The sum of contributions measures a change from the baseline.",
+              "vi": "predict()[0] · base+wind+age+service · Tổng đóng góp đo mức lệch so với nền."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · wind+age+service · The sum of contributions measures a change from the baseline.",
+              "vi": "predict()[1] · wind+age+service · Tổng đóng góp đo mức lệch so với nền."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.25"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · service<0 · The sum of contributions measures a change from the baseline.",
+              "vi": "predict()[2] · service<0 · Tổng đóng góp đo mức lệch so với nền."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · The sum of contributions measures a change from the baseline.",
+              "vi": "predict() · Tổng đóng góp đo mức lệch so với nền."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 0.25, True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep the baseline in the prediction.|||Bạn tính cả mức nền trong dự báo."
+        },
+        {
+          "loi": "Preserve the sign of each contribution.|||Bạn giữ dấu từng phần đóng góp."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Shuffle a column after training",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A cinema predicts whether a screening will sell out. The engineer compares the tree’s training split credit with the loss of accuracy after rearranging one column on new screenings.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>cinema(train, valid)</code> in <code>main.py</code>. Train and valid list (advance sales in tickets, running time in minutes, sellout flag 0 or 1). Fit DecisionTreeClassifier(max_depth=2, random_state=42) on train. For each column separately reverse its valid values, keeping the other column and labels unchanged. Return (original validation accuracy, list of two original minus shuffled accuracies, list of two feature_importances_ values) as floats in input column order. Either list empty gives None.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import cinema; print(cinema([(1,90,0),(9,90,1)], [(1,80,0),(9,110,1)]))\"</code>. Expect <code>(1.0, [1.0, 0.0], [1.0, 0.0])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Rạp phim dự đoán suất chiếu có bán hết vé không. Kỹ sư so tỷ trọng giảm độ lẫn khi cây học với mức giảm độ chính xác sau khi tráo một cột ở các suất mới.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>cinema(train, valid)</code> trong <code>main.py</code>. train và valid gồm số vé bán trước, thời lượng phút và cờ hết vé 0 hoặc 1. Học DecisionTreeClassifier(max_depth=2, random_state=42) trên train. Với từng cột riêng, đảo thứ tự giá trị cột ấy trên valid, giữ cột còn lại và nhãn theo thứ tự gốc. Trả tuple độ chính xác xác nhận gốc, danh sách 2 mức giảm bằng điểm gốc trừ điểm sau đảo và danh sách 2 giá trị feature_importances_, đều kiểu float theo thứ tự cột đầu vào. Một bên rỗng trả None.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import cinema; print(cinema([(1,90,0),(9,90,1)], [(1,80,0),(9,110,1)]))\"</code>. Kết quả cần thấy là <code>(1.0, [1.0, 0.0], [1.0, 0.0])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "cinema([(1,90,0),(9,90,1)], [(1,80,0),(9,110,1)])",
+          "output": "(1.0, [1.0, 0.0], [1.0, 0.0])",
+          "explanation": null
+        },
+        {
+          "input": "cinema([(1,90,0),(1,110,1)], [(1,110,0),(2,90,1)])",
+          "output": "(0.0, [0.0, -1.0], [0.0, 1.0])",
+          "explanation": null
+        },
+        {
+          "input": "cinema([(1,90,1),(9,80,1)], [(1,80,0),(9,110,1)])",
+          "output": "(0.5, [0.0, 0.0], [0.0, 0.0])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Start each shuffle from the original table.|||Bạn bắt đầu mỗi lần tráo từ bảng gốc.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cinema(train, valid):\n    from sklearn.tree import DecisionTreeClassifier\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cinema(train, valid):\n    from sklearn.tree import DecisionTreeClassifier\n    if not train or not valid:\n        return None\n    m = DecisionTreeClassifier(max_depth=2,random_state=42)\n    m.fit([r[:2] for r in train],[r[2] for r in train])\n    x = [r[:2] for r in valid]\n    y = [r[2] for r in valid]\n    base = float(m.score(x,y))\n    losses = []\n    for j in (0,1):\n        changed = [list(r) for r in x]\n        for a,b in zip(changed,reversed(x)):\n            a[j] = b[j]\n        losses.append(base-float(m.score(changed,y)))\n    return base,losses,m.feature_importances_.tolist()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Reversing advance sales costs a full point in the first trial. The cinema needs more screenings before using this tree. Check several shuffles and investigate correlated columns before interpreting the ranking.</p>",
+      "solutionExplanationHtmlVi": "<p>Đảo số vé bán trước làm mất 1 điểm trọn vẹn ở lần thử đầu. Rạp cần thêm suất chiếu trước khi dùng cây. Đội nên thử nhiều cách tráo và xem các cột tương quan trước khi diễn giải thứ hạng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cinema([(1,90,0),(9,90,1)], [(1,80,0),(9,110,1)]) · Start each shuffle from the original table.",
+              "vi": "cinema([(1,90,0),(9,90,1)], [(1,80,0),(9,110,1)]) · Bạn bắt đầu mỗi lần tráo từ bảng gốc."
+            },
+            "goi": "cinema([(1,90,0),(9,90,1)], [(1,80,0),(9,110,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, [1.0, 0.0], [1.0, 0.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cinema([(1,90,0),(1,110,1)], [(1,110,0),(2,90,1)]) · Start each shuffle from the original table.",
+              "vi": "cinema([(1,90,0),(1,110,1)], [(1,110,0),(2,90,1)]) · Bạn bắt đầu mỗi lần tráo từ bảng gốc."
+            },
+            "goi": "cinema([(1,90,0),(1,110,1)], [(1,110,0),(2,90,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, [0.0, -1.0], [0.0, 1.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cinema([(1,90,1),(9,80,1)], [(1,80,0),(9,110,1)]) · Start each shuffle from the original table.",
+              "vi": "cinema([(1,90,1),(9,80,1)], [(1,80,0),(9,110,1)]) · Bạn bắt đầu mỗi lần tráo từ bảng gốc."
+            },
+            "goi": "cinema([(1,90,1),(9,80,1)], [(1,80,0),(9,110,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, [0.0, 0.0], [0.0, 0.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cinema([], []) · Start each shuffle from the original table.",
+              "vi": "cinema([], []) · Bạn bắt đầu mỗi lần tráo từ bảng gốc."
+            },
+            "goi": "cinema([], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keep negative losses.|||Bạn giữ cả mức giảm âm."
+        },
+        {
+          "loi": "Keep the fitted tree fixed.|||Bạn giữ nguyên cây đã học."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A change across the whole table",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A marina predicts whether a boat needs towing from wind speed and load. The owner wants a partial dependence check for two wind settings. The engineer also counts how often each setting appears in the reference table.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>marina(train, ref, grid)</code> in <code>main.py</code>. Train lists (wind in km/h, load in kg, tow flag 0 or 1) with both classes when nonempty. Ref lists (wind, load) in those units. Fit DecisionTreeClassifier(max_depth=2, random_state=42) on train. For each wind value in grid, replace wind in every ref row with that value, keeping loads fixed. Return a list of (mean class 1 probability as float, number of original ref rows with that wind as int) in grid order. Any empty list gives [].</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round floats at the end with round(x, 3). Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import marina; print(marina([(1,1,0),(1,9,0),(9,1,0),(9,9,1)], [(1,9),(1,1)], [9,1]))\"</code>. Expect <code>[(0.5, 0), (0.0, 2)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bến du thuyền dự báo thuyền có cần kéo không dựa vào tốc độ gió và tải. Chủ bến muốn xem phụ thuộc từng phần ở 2 mức gió. Kỹ sư cũng đếm số lượt thực sự có từng mức gió trong bảng tham chiếu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>marina(train, ref, grid)</code> trong <code>main.py</code>. train gồm tốc độ gió km/h, tải kg và cờ kéo 0 hoặc 1, đủ hai lớp nếu có dữ liệu. ref gồm cặp gió và tải cùng đơn vị. Học DecisionTreeClassifier(max_depth=2, random_state=42) trên train. Với mỗi mức gió trong grid, thay gió ở mọi dòng ref bằng mức ấy, giữ nguyên tải. Trả danh sách tuple xác suất lớp 1 trung bình kiểu float và số dòng ref gốc có mức gió ấy kiểu int theo thứ tự grid. Có danh sách rỗng thì trả [].</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn làm tròn các số thực ở cuối bằng round(x, 3) rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import marina; print(marina([(1,1,0),(1,9,0),(9,1,0),(9,9,1)], [(1,9),(1,1)], [9,1]))\"</code>. Kết quả cần thấy là <code>[(0.5, 0), (0.0, 2)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "marina([(1,1,0),(1,9,0),(9,1,0),(9,9,1)], [(1,9),(1,1)], [9,1])",
+          "output": "[(0.5, 0), (0.0, 2)]",
+          "explanation": null
+        },
+        {
+          "input": "marina([(1,1,1),(9,1,0)], [(9,1)], [1,9])",
+          "output": "[(1.0, 0), (0.0, 1)]",
+          "explanation": null
+        },
+        {
+          "input": "marina([(1,1,0),(1,9,1)], [(1,1),(1,9),(1,9)], [1])",
+          "output": "[(0.667, 3)]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Average over the same loads at every wind speed.|||Bạn lấy trung bình trên cùng các mức tải ở mọi tốc độ gió.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def marina(train, ref, grid):\n    from sklearn.tree import DecisionTreeClassifier\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def marina(train, ref, grid):\n    from sklearn.tree import DecisionTreeClassifier\n    if not train or not ref:\n        return []\n    tree = DecisionTreeClassifier(max_depth=2,random_state=42)\n    tree.fit([r[:2] for r in train],[r[2] for r in train])\n    out = []\n    for w in grid:\n        probes = [[w,load] for wind,load in ref]\n        p = tree.predict_proba(probes)[:,1]\n        out.append((round(float(p.mean()),3),sum(wind==w for wind,load in ref)))\n    return out\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>At 9 km/h the mean rises to 0.5 even though that wind is absent from the reference rows. The marina needs more observations before acting. Check whether these wind and load combinations occur and avoid reading the change as a causal effect.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở 9 km/h, trung bình tăng lên 0,5 dù bảng tham chiếu thiếu mức gió ấy. Bến cần thêm quan sát trước khi hành động. Đội nên kiểm các tổ hợp gió và tải có xuất hiện thật không, vì mức thay đổi này chưa chứng minh quan hệ nhân quả.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "marina([(1,1,0),(1,9,0),(9,1,0),(9,9,1)], [(1,9),(1,1)], [9,1]) · Average over the same loads at every wind speed.",
+              "vi": "marina([(1,1,0),(1,9,0),(9,1,0),(9,9,1)], [(1,9),(1,1)], [9,1]) · Bạn lấy trung bình trên cùng các mức tải ở mọi tốc độ gió."
+            },
+            "goi": "marina([(1,1,0),(1,9,0),(9,1,0),(9,9,1)], [(1,9),(1,1)], [9,1])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(0.5, 0), (0.0, 2)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "marina([(1,1,1),(9,1,0)], [(9,1)], [1,9]) · Average over the same loads at every wind speed.",
+              "vi": "marina([(1,1,1),(9,1,0)], [(9,1)], [1,9]) · Bạn lấy trung bình trên cùng các mức tải ở mọi tốc độ gió."
+            },
+            "goi": "marina([(1,1,1),(9,1,0)], [(9,1)], [1,9])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(1.0, 0), (0.0, 1)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "marina([(1,1,0),(1,9,1)], [(1,1),(1,9),(1,9)], [1]) · Average over the same loads at every wind speed.",
+              "vi": "marina([(1,1,0),(1,9,1)], [(1,1),(1,9),(1,9)], [1]) · Bạn lấy trung bình trên cùng các mức tải ở mọi tốc độ gió."
+            },
+            "goi": "marina([(1,1,0),(1,9,1)], [(1,1),(1,9),(1,9)], [1])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(0.667, 3)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "marina([], [], []) · Average over the same loads at every wind speed.",
+              "vi": "marina([], [], []) · Bạn lấy trung bình trên cùng các mức tải ở mọi tốc độ gió."
+            },
+            "goi": "marina([], [], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Change wind in every row.|||Bạn đổi gió ở mọi dòng."
+        },
+        {
+          "loi": "Count support in the original table.|||Bạn đếm trên bảng gốc."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

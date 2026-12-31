@@ -1,0 +1,360 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-10-1-overfit-underfit",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-10-1-overfit-underfit"
+  },
+  "exercises": [
+    {
+      "title": "A gap at the fish market",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A fish market predicts which lots will sell before noon. Each pair gives training and validation accuracy on the same split. The team suspects underfitting when both scores stay low and overfitting when training pulls far ahead of validation.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>round(deep[0]-deep[1],2)</code>, <code>shallow[1]&gt;middle[1]</code>, <code>max(shallow[1],deep[1],middle[1])</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chợ cá dự đoán lô nào bán hết trước trưa. Mỗi cặp ghi độ chính xác khi học và khi xác nhận trên cùng cách chia. Đội nghi mô hình học chưa tới khi cả hai điểm đều thấp và nghi học thuộc khi điểm học bỏ xa điểm xác nhận.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>round(deep[0]-deep[1],2)</code>, <code>shallow[1]&gt;middle[1]</code>, <code>max(shallow[1],deep[1],middle[1])</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Check both the gap and the level of the scores.|||Bạn xem cả khoảng cách lẫn mức điểm.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "shallow = (0.55,0.54)\ndeep = (1.0,0.6)\nmiddle = (0.81,0.79)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "shallow = (0.55,0.54)\ndeep = (1.0,0.6)\nmiddle = (0.81,0.79)\n\ndef predict():\n    return (0.4, False, 0.79)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The middle tree leads on validation while the deep tree has the largest gap. The market needs a final sample before using the winner. Check whether the same pattern holds on busy weekends.</p>",
+      "solutionExplanationHtmlVi": "<p>Cây vừa dẫn đầu trên tập xác nhận, còn cây sâu có khoảng cách lớn nhất. Chợ cần mẫu kiểm cuối trước khi dùng cây thắng. Đội nên xem kết quả có lặp lại vào cuối tuần đông khách không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · round(deep[0]-deep[1],2) · Check both the gap and the level of the scores.",
+              "vi": "predict()[0] · round(deep[0]-deep[1],2) · Bạn xem cả khoảng cách lẫn mức điểm."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · shallow[1]>middle[1] · Check both the gap and the level of the scores.",
+              "vi": "predict()[1] · shallow[1]>middle[1] · Bạn xem cả khoảng cách lẫn mức điểm."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · max(shallow[1],deep[1],middle[1]) · Check both the gap and the level of the scores.",
+              "vi": "predict()[2] · max(shallow[1],deep[1],middle[1]) · Bạn xem cả khoảng cách lẫn mức điểm."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.79"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check both the gap and the level of the scores.",
+              "vi": "predict() · Bạn xem cả khoảng cách lẫn mức điểm."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.4, False, 0.79)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Compare training with validation.|||Bạn so điểm học với điểm xác nhận."
+        },
+        {
+          "loi": "Use only validation to choose.|||Bạn dùng điểm xác nhận để chọn."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A fixed exam for growing samples",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A parcel locker predicts whether a compartment will stay occupied overnight. The engineer wants a learning curve as more records arrive, with the same validation cases at every step.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>curve(train, valid, sizes)</code> in <code>main.py</code>. Train and valid list (hours since delivery, overnight flag 0 or 1). Sizes lists positive integers up to len(train). For each size fit a fresh DecisionTreeClassifier with max_depth=2, random_state=42 on the first size training rows. Return a list of (training accuracy, validation accuracy, training minus validation) as floats in sizes order. Any empty list gives [].</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import curve; print(curve([(1,0),(2,0),(5,1),(6,1)], [(1,0),(5,1)], [2,4]))\"</code>. Expect <code>[(1.0, 0.5, 0.5), (1.0, 1.0, 0.0)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tủ nhận hàng dự đoán ngăn nào còn đồ qua đêm. Kỹ sư muốn đọc đường học tập khi có thêm bản ghi và giữ nguyên các ca xác nhận ở mọi bước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>curve(train, valid, sizes)</code> trong <code>main.py</code>. train và valid gồm cặp số giờ từ khi giao và cờ còn đồ qua đêm 0 hoặc 1. sizes gồm số nguyên dương tối đa len(train). Với mỗi cỡ, học DecisionTreeClassifier mới có max_depth=2, random_state=42 trên đúng số dòng đầu train. Trả danh sách tuple độ chính xác học, độ chính xác xác nhận và điểm học trừ điểm xác nhận kiểu float theo thứ tự sizes. Có danh sách rỗng thì trả [].</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import curve; print(curve([(1,0),(2,0),(5,1),(6,1)], [(1,0),(5,1)], [2,4]))\"</code>. Kết quả cần thấy là <code>[(1.0, 0.5, 0.5), (1.0, 1.0, 0.0)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "curve([(1,0),(2,0),(5,1),(6,1)], [(1,0),(5,1)], [2,4])",
+          "output": "[(1.0, 0.5, 0.5), (1.0, 1.0, 0.0)]",
+          "explanation": null
+        },
+        {
+          "input": "curve([(1,0),(1,1)], [(1,0)], [2])",
+          "output": "[(0.5, 1.0, -0.5)]",
+          "explanation": null
+        },
+        {
+          "input": "curve([(1,1),(2,0)], [(1,1)], [2,1])",
+          "output": "[(1.0, 1.0, 0.0), (1.0, 1.0, 0.0)]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "A single-class prefix can still train a tree.|||Cây vẫn học được khi phần đầu chỉ có 1 lớp.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def curve(train, valid, sizes):\n    from sklearn.tree import DecisionTreeClassifier\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def curve(train, valid, sizes):\n    from sklearn.tree import DecisionTreeClassifier\n    if not train or not valid:\n        return []\n    def score(m,rows):\n        return float(m.score([[x] for x,y in rows],[y for x,y in rows]))\n    out = []\n    for n in sizes:\n        part = train[:n]\n        m = DecisionTreeClassifier(max_depth=2,random_state=42)\n        m.fit([[x] for x,y in part],[y for x,y in part])\n        a,b = score(m,part),score(m,valid)\n        out.append((a,b,a-b))\n    return out\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first two rows teach only class 0, so the validation score improves once class 1 appears. The locker needs a separate final check before release. Compare windows of equal size to see whether the time period matters.</p>",
+      "solutionExplanationHtmlVi": "<p>2 dòng đầu chỉ có lớp 0 nên điểm xác nhận tăng khi cây gặp thêm lớp 1. Đội cần đợt kiểm cuối riêng trước khi đưa mô hình vào tủ. Bạn nên so các khoảng có cùng số mẫu để xem thời điểm thu thập có ảnh hưởng không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "curve([(1,0),(2,0),(5,1),(6,1)], [(1,0),(5,1)], [2,4]) · A single-class prefix can still train a tree.",
+              "vi": "curve([(1,0),(2,0),(5,1),(6,1)], [(1,0),(5,1)], [2,4]) · Cây vẫn học được khi phần đầu chỉ có 1 lớp."
+            },
+            "goi": "curve([(1,0),(2,0),(5,1),(6,1)], [(1,0),(5,1)], [2,4])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(1.0, 0.5, 0.5), (1.0, 1.0, 0.0)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "curve([(1,0),(1,1)], [(1,0)], [2]) · A single-class prefix can still train a tree.",
+              "vi": "curve([(1,0),(1,1)], [(1,0)], [2]) · Cây vẫn học được khi phần đầu chỉ có 1 lớp."
+            },
+            "goi": "curve([(1,0),(1,1)], [(1,0)], [2])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(0.5, 1.0, -0.5)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "curve([(1,1),(2,0)], [(1,1)], [2,1]) · A single-class prefix can still train a tree.",
+              "vi": "curve([(1,1),(2,0)], [(1,1)], [2,1]) · Cây vẫn học được khi phần đầu chỉ có 1 lớp."
+            },
+            "goi": "curve([(1,1),(2,0)], [(1,1)], [2,1])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(1.0, 1.0, 0.0), (1.0, 1.0, 0.0)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "curve([], [], []) · A single-class prefix can still train a tree.",
+              "vi": "curve([], [], []) · Cây vẫn học được khi phần đầu chỉ có 1 lớp."
+            },
+            "goi": "curve([], [], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Fit only the current prefix.|||Bạn chỉ học trên phần đầu đang xét."
+        },
+        {
+          "loi": "Keep the validation cases separate.|||Bạn giữ riêng các ca xác nhận."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A smaller tree for the seed bank",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A seed bank predicts germination from shelf time. An analyst sends several tree scores and asks which tree to test next. The lab accepts a small loss in validation score for a shallower tree.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>choose(rows, tolerance)</code> in <code>main.py</code>. Rows list (unique positive integer depth, training accuracy, validation accuracy) with scores from 0 to 1. Pick the smallest depth whose validation score is at least the best validation score minus tolerance, a nonnegative number. Return (depth int, chosen validation score, signed training minus validation gap) with float scores. Empty gives None.</li>\n  <li>Round floats at the end with round(x, 3). Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import choose; print(choose([(6,1.0,0.7),(2,0.8,0.78),(4,0.9,0.8)], 0.03))\"</code>. Expect <code>(2, 0.78, 0.02)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kho hạt giống dự báo khả năng nảy mầm từ thời gian lưu kho. Kỹ sư gửi điểm của nhiều cây và hỏi nên thử tiếp cây nào. Phòng thí nghiệm chấp nhận giảm nhẹ điểm xác nhận để chọn cây nông hơn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>choose(rows, tolerance)</code> trong <code>main.py</code>. rows gồm độ sâu nguyên dương duy nhất, độ chính xác học và độ chính xác xác nhận từ 0 đến 1. Chọn độ sâu nhỏ nhất có điểm xác nhận ít nhất bằng điểm xác nhận cao nhất trừ tolerance ≥ 0. Trả tuple độ sâu kiểu int, điểm xác nhận của cây đã chọn và chênh lệch có dấu giữa điểm học và điểm xác nhận kiểu float. Rỗng trả None.</li>\n  <li>Bạn làm tròn các số thực ở cuối bằng round(x, 3) rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import choose; print(choose([(6,1.0,0.7),(2,0.8,0.78),(4,0.9,0.8)], 0.03))\"</code>. Kết quả cần thấy là <code>(2, 0.78, 0.02)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "choose([(6,1.0,0.7),(2,0.8,0.78),(4,0.9,0.8)], 0.03)",
+          "output": "(2, 0.78, 0.02)",
+          "explanation": null
+        },
+        {
+          "input": "choose([(1,0.6,0.5),(3,0.8,0.9)], 0.1)",
+          "output": "(3, 0.9, -0.1)",
+          "explanation": null
+        },
+        {
+          "input": "choose([(4,0.9,0.8),(2,0.8,0.8)], 0)",
+          "output": "(2, 0.8, 0.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Find the allowed score range before choosing a depth.|||Bạn tìm khoảng điểm chấp nhận được rồi mới chọn độ sâu.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def choose(rows, tolerance):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def choose(rows, tolerance):\n    if not rows:\n        return None\n    best = max(v for d,t,v in rows)\n    d,t,v = min(r for r in rows if r[2]>=best-tolerance)\n    return d,round(float(v),3),round(t-v,3)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Depth 2 trails the best validation score by 0.02, within the allowed loss. The lab still needs a final trial before using the tree. Check a new seed lot and record the cost of rejecting viable seeds.</p>",
+      "solutionExplanationHtmlVi": "<p>Cây sâu 2 kém điểm xác nhận tốt nhất 0,02, nằm trong mức cho phép. Phòng thí nghiệm vẫn cần đợt thử cuối trước khi dùng cây. Đội nên kiểm lô hạt mới và ghi chi phí loại nhầm hạt còn tốt.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "choose([(6,1.0,0.7),(2,0.8,0.78),(4,0.9,0.8)], 0.03) · Find the allowed score range before choosing a depth.",
+              "vi": "choose([(6,1.0,0.7),(2,0.8,0.78),(4,0.9,0.8)], 0.03) · Bạn tìm khoảng điểm chấp nhận được rồi mới chọn độ sâu."
+            },
+            "goi": "choose([(6,1.0,0.7),(2,0.8,0.78),(4,0.9,0.8)], 0.03)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 0.78, 0.02)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "choose([(1,0.6,0.5),(3,0.8,0.9)], 0.1) · Find the allowed score range before choosing a depth.",
+              "vi": "choose([(1,0.6,0.5),(3,0.8,0.9)], 0.1) · Bạn tìm khoảng điểm chấp nhận được rồi mới chọn độ sâu."
+            },
+            "goi": "choose([(1,0.6,0.5),(3,0.8,0.9)], 0.1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, 0.9, -0.1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "choose([(4,0.9,0.8),(2,0.8,0.8)], 0) · Find the allowed score range before choosing a depth.",
+              "vi": "choose([(4,0.9,0.8),(2,0.8,0.8)], 0) · Bạn tìm khoảng điểm chấp nhận được rồi mới chọn độ sâu."
+            },
+            "goi": "choose([(4,0.9,0.8),(2,0.8,0.8)], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 0.8, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "choose([(1,0.98,0.55),(2,0.8,0.79)], 0.05) · Find the allowed score range before choosing a depth.",
+              "vi": "choose([(1,0.98,0.55),(2,0.8,0.79)], 0.05) · Bạn tìm khoảng điểm chấp nhận được rồi mới chọn độ sâu."
+            },
+            "goi": "choose([(1,0.98,0.55),(2,0.8,0.79)], 0.05)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 0.79, 0.01)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "choose([], 0) · Find the allowed score range before choosing a depth.",
+              "vi": "choose([], 0) · Bạn tìm khoảng điểm chấp nhận được rồi mới chọn độ sâu."
+            },
+            "goi": "choose([], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Compare validation scores.|||Bạn so điểm xác nhận."
+        },
+        {
+          "loi": "Report the gap of the selected tree.|||Bạn báo khoảng cách của cây được chọn."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

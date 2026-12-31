@@ -1,7 +1,7 @@
 import { ham as hamPy } from '../../python-practice/nguon/_py.mjs';
 import khoa from '../../../courses/machine-learning.mjs';
 
-export const baiHoc = khoa.sections.slice(5, 8)
+export const baiHoc = [5, 6, 7, 8, 10].map(i => khoa.sections[i])
   .flatMap(s => s.lessons.filter(l => l.type === 'LESSON'));
 export function modun(slug, ...de) {
   const bai = baiHoc.find(l => l.slug === slug);

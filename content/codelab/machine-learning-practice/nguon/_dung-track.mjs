@@ -16,9 +16,9 @@ const track = {
   groupSlug: 'cuongthai', slug: 'machine-learning-practice', name: 'Machine Learning Fundamentals',
   language: 'python', color: '#087E83', docsUrl: 'https://scikit-learn.org/stable/user_guide.html',
   status: 'PUBLISHED', level: 'BEGINNER',
-  description: 'Luyện Chương 5 đến 7 của khoá Machine Learning Fundamentals. Bạn chia dữ liệu, huấn luyện mô hình và kiểm tra điểm số trên những ca mới bằng Python và scikit-learn.',
+  description: 'Luyện Chương 5 đến 8 và Chương 10 của khoá Machine Learning Fundamentals. Bạn chia dữ liệu, huấn luyện mô hình và kiểm tra điểm số trên những ca mới bằng Python và scikit-learn.',
   modules: mods.map(m => ({
-    slug: m.slug, name: m.ten, level: /^ml-[67]-/.test(m.slug) ? 'INTERMEDIATE' : 'BEGINNER',
+    slug: m.slug, name: m.ten, level: /^ml-(?:[6-8]|10)-/.test(m.slug) ? 'INTERMEDIATE' : 'BEGINNER',
     description: m.de.map(d => d.tieuDe.vi).join(' · '),
   })),
 };

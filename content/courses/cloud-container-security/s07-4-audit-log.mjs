@@ -5,16 +5,16 @@ export const lesson = bai({
   noiDung: [
     h("From possible access to a recorded request",
       "Từ quyền có thể dùng tới yêu cầu đã ghi"),
-    p("The API server can record a structured audit event as a request moves through it. Think of a receptionist recording who asked for a file, which file they requested and whether it was handed over. A record from the moment the request arrived tells you something different from a record written after the response.",
-      "API server có thể ghi sự kiện kiểm toán có cấu trúc khi xử lý yêu cầu. Bạn hình dung nhân viên trực ghi ai xin hồ sơ nào và hồ sơ đã được giao chưa. Bản ghi lúc yêu cầu vừa đến cho biết chuyện khác với bản ghi sau khi đã trả lời."),
+    p("The four identities in the access review tell you who could have asked for the database password. To see who actually asked, you need the audit events recorded by the API server as it handled the request. On a self-managed cluster, the server records no audit events without <code>--audit-policy-file</code>, so first check whether the team had enabled it before 02:00.",
+      "Bốn danh tính trong bảng rà quyền cho biết ai có thể xin mật khẩu cơ sở dữ liệu. Muốn biết ai đã xin thật, bạn cần sự kiện kiểm toán mà API server ghi khi xử lý yêu cầu. Với cụm tự dựng, thiếu <code>--audit-policy-file</code> thì máy chủ không ghi sự kiện kiểm toán nào, nên trước hết bạn xem đội đã bật từ trước hai giờ sáng chưa."),
     soDo("A[Request arrives] --> B[Policy selects detail]; B --> C[Response recorded]; C --> D[Collector]; D --> E[Search and alert]",
       "A[Yêu cầu tới] --> B[Chính sách chọn độ chi tiết]; B --> C[Ghi phản hồi]; C --> D[Bộ thu]; D --> E[Tra cứu và cảnh báo]"),
     p("The stage called RequestReceived captures arrival. ResponseStarted is relevant to long-running requests such as a watch, which keeps a connection open to receive changes. ResponseComplete marks completion, while Panic records a failure of the handler. Events for one request share an audit identifier, so counting every stage as a separate access can inflate the incident total.",
       "Giai đoạn RequestReceived ghi lúc yêu cầu tới. ResponseStarted hữu ích với yêu cầu kéo dài như watch, vốn giữ kết nối để nhận thay đổi. ResponseComplete đánh dấu hoàn tất, còn Panic ghi lỗi nghiêm trọng ở bộ xử lý. Các sự kiện của cùng yêu cầu dùng chung mã kiểm toán, nên đếm từng giai đoạn thành một lượt truy cập sẽ làm số liệu phình ra."),
     h("How much should the receptionist write down?",
       "Nên ghi chi tiết đến đâu?"),
-    p("The audit level None skips the matching request. Metadata keeps details such as the caller, operation, object reference and outcome without the request or response body. Request adds the request body where applicable, and RequestResponse can include both bodies. That last choice is useful for some changes but dangerous when a successful read returns credentials.",
-      "Mức kiểm toán None bỏ qua yêu cầu khớp luật. Metadata giữ thông tin như bên gọi, thao tác, đối tượng và kết quả mà không lấy thân yêu cầu hay phản hồi. Request thêm thân yêu cầu khi có, còn RequestResponse có thể chứa cả hai phần thân. Lựa chọn cuối hữu ích với một số thay đổi nhưng nguy hiểm khi lượt đọc thành công trả về thông tin xác thực."),
+    p("How much of the request should the team keep? None skips it entirely, while Metadata records who asked, what they asked for and the outcome without saving either body. Request adds what the caller sent, and RequestResponse can also save what came back. That is where a successful Secret read could put the password into the logs.",
+      "Đội nên giữ lại bao nhiêu thông tin của yêu cầu? None bỏ qua hẳn, còn Metadata ghi ai hỏi, hỏi gì và kết quả mà bỏ phần thân của cả yêu cầu lẫn phản hồi. Request ghi thêm nội dung bên gọi gửi lên, còn RequestResponse có thể lưu cả thứ máy chủ trả về. Chính lúc ấy một lượt đọc Secret thành công có thể đưa mật khẩu vào log."),
     mau("yaml", `apiVersion: audit.k8s.io/v1
 kind: Policy
 omitStages: ["RequestReceived"]
@@ -22,19 +22,21 @@ rules:
   - level: Metadata
     resources:
       - group: ""
-        resources: ["secrets"]
+        resources: ["secrets", "configmaps", "serviceaccounts/token"]
+      - group: authentication.k8s.io
+        resources: ["tokenreviews"]
   - level: Request
     verbs: ["create", "update", "patch"]
     resources:
       - group: rbac.authorization.k8s.io
-        resources: ["rolebindings", "clusterrolebindings"]
+        resources: ["roles", "clusterroles", "rolebindings", "clusterrolebindings"]
   - level: Metadata`),
     p("The first two lines identify an audit policy for the API server. The next removes the arrival stage to reduce duplication, which also means losing evidence of requests that never reach a later stage. Decide whether that trade is acceptable for your incident requirements before copying it.",
       "Hai dòng đầu xác định chính sách kiểm toán cho API server. Dòng tiếp bỏ giai đoạn tiếp nhận để giảm trùng lặp, đồng thời mất dấu yêu cầu chưa tới được giai đoạn sau. Bạn cân nhắc xem yêu cầu điều tra của đội có cho phép đánh đổi ấy trước khi chép cấu hình."),
-    p("Rules are evaluated from top to bottom and the first match wins. The empty group identifies the core API, and the Secret rule covers all verbs there, including reads and writes. Keeping the rule broad avoids accidentally logging the body of a new Secret when a developer creates it.",
-      "Các luật được xét từ trên xuống và luật khớp đầu tiên thắng. Nhóm rỗng chỉ API lõi, còn luật Secret bao phủ mọi động từ ở đó, kể cả đọc lẫn ghi. Để luật rộng như vậy giúp tránh vô tình ghi thân Secret mới khi lập trình viên tạo nó."),
-    p("The next rule records the submitted change when someone creates, updates or patches a binding. A reviewer can see which subjects the caller proposed to add, though a patch may show only part of the new object. The final Metadata rule covers remaining requests, including deletions, and prevents a gap for operations the team forgot to enumerate.",
-      "Luật tiếp ghi nội dung gửi lên khi ai đó tạo, cập nhật hoặc sửa một phần bản gắn. Người duyệt thấy những chủ thể được đề nghị thêm, dù bản vá có thể chỉ thể hiện một phần đối tượng mới. Luật Metadata cuối bao phủ yêu cầu còn lại, kể cả xoá, giúp giữ dấu các thao tác đội quên liệt kê."),
+    p("Kubernetes takes the first matching rule, so put sensitive resources first. The empty group covers core resources, including Secrets, ConfigMaps that may contain sensitive values and requests for service account tokens. The authentication group adds TokenReviews, whose request can carry a token. All of these stay at Metadata even if a later rule is made more detailed.",
+      "Kubernetes lấy luật khớp đầu tiên nên bạn đặt tài nguyên nhạy cảm lên trước. Nhóm rỗng bao gồm tài nguyên lõi như Secret, ConfigMap có thể chứa dữ liệu nhạy cảm và yêu cầu cấp token cho tài khoản máy. Nhóm xác thực bổ sung TokenReview vì thân yêu cầu có thể mang token. Tất cả đều giữ ở mức Metadata kể cả khi sau này bạn tăng độ chi tiết của luật phía dưới."),
+    p("The Request rule covers creation, updates and patches in the RBAC group. A binding can give release an existing permission, but editing the Role itself can also extend what release can do, so both kinds of roles and both kinds of bindings belong here. The final Metadata rule records remaining operations such as deletion without saving their bodies.",
+      "Luật Request xét tạo mới, cập nhật và sửa từng phần trong nhóm RBAC. Bản gắn có thể cấp cho release quyền đã có sẵn, nhưng sửa chính Role cũng có thể làm release thêm quyền, nên bạn đưa cả hai loại vai trò và hai loại bản gắn vào đây. Luật Metadata cuối ghi các thao tác còn lại như xoá mà không lưu phần thân."),
     loi("A team puts a general RequestResponse rule first because it wants the most complete investigation record. The Secret exception farther down never runs, and anyone allowed to search the logs might encounter credentials. Move the sensitive rule first and check the actual events produced in a test environment using harmless values.",
       "Đội đặt luật RequestResponse tổng quát lên đầu vì muốn hồ sơ điều tra đầy đủ nhất. Ngoại lệ dành cho Secret phía dưới chẳng bao giờ chạy, khiến người được tra log có thể gặp thông tin xác thực. Bạn đưa luật nhạy cảm lên trước rồi kiểm sự kiện sinh ra ở môi trường thử với giá trị vô hại."),
     h("What did the caller receive?",
@@ -49,8 +51,10 @@ rules:
   "objectRef": {"resource": "secrets", "namespace": "prod", "name": "database"},
   "responseStatus": {"code": 200}
 }`),
-    p("The identifier joins related stages. The verb and object reference say that the release account fetched the named Secret in prod, and the completed response with status 200 indicates success. The event does not identify the human behind an automated job, so correlate the time with deployment records and the workload using that account.",
-      "Mã định danh nối các giai đoạn liên quan. Động từ và tham chiếu đối tượng cho biết tài khoản release lấy Secret có tên trong prod, còn phản hồi hoàn tất với mã 200 cho thấy thành công. Sự kiện chưa chỉ ra người đứng sau tác vụ tự động, nên bạn đối chiếu thời gian với hồ sơ triển khai và workload dùng tài khoản ấy."),
+    p("Start with auditID to link the stages of request a. The completed get came from the release account and targeted the database Secret in prod, and status 200 shows that it succeeded. To find out which job used the account, compare the time of the full event with the release schedule and the workload records.",
+      "Bạn bắt đầu từ auditID để nối các giai đoạn của yêu cầu a. Lượt get đã hoàn tất do tài khoản release gửi tới Secret database trong prod, còn mã 200 cho biết yêu cầu thành công. Muốn biết tác vụ nào dùng tài khoản ấy, bạn so giờ trong sự kiện đầy đủ với lịch phát hành và hồ sơ workload."),
+    p("How did release get permission in the first place? In the full event, look for the annotations <code>authorization.k8s.io/decision</code> and <code>authorization.k8s.io/reason</code>. The first records the authorization decision and the second can point you to the grant that allowed it, which gives you a binding to investigate in the access review.",
+      "Ban đầu release có quyền ấy bằng cách nào? Trong sự kiện đầy đủ, bạn tìm hai chú thích <code>authorization.k8s.io/decision</code> và <code>authorization.k8s.io/reason</code>. Chú thích đầu ghi quyết định xét quyền, còn lý do ở chú thích sau có thể chỉ ra quyền nào đã cho yêu cầu đi qua để bạn lần về bản gắn trong bảng rà quyền."),
     p("A successful list can return several objects in one response, and a watch can deliver many changes over time. Keep both actions in the review even if the object name is missing. A 403 is evidence of a refusal, while an incomplete record should stay in a separate queue until you have more evidence.",
       "Một lượt list thành công có thể trả nhiều đối tượng, còn watch có thể chuyển nhiều thay đổi theo thời gian. Bạn giữ cả hai trong đợt rà soát dù thiếu tên đối tượng. Mã 403 là dấu hiệu bị từ chối, còn bản ghi chưa đủ dữ kiện nên được xếp riêng để chờ thêm bằng chứng."),
     h("How many days can you afford to keep?",
@@ -59,6 +63,8 @@ rules:
       "Bộ thu có thể chuyển sự kiện tới hệ thống quản lý thông tin và sự kiện bảo mật (SIEM) để đội tra cứu nhiều nguồn. Bạn giữ thời gian gốc, danh tính cụm và mã kiểm toán để khỏi nhầm hai cụm có cùng tên tài khoản. Kho lưu cũng cần giới hạn quyền vì ngay cả metadata cũng tiết lộ tên nội bộ và hoạt động."),
     p("At 40 events per second and an average of 900 bytes per event, one day produces about 3.1 GB before indexing or replication. A week takes roughly 22 GB in raw form. Before enabling a paid destination, estimate ingestion and retention charges, set a limit for the trial and remove the test index and forwarding configuration afterwards.",
       "Với 40 sự kiện mỗi giây và trung bình 900 byte mỗi sự kiện, một ngày sinh khoảng 3,1 GB trước khi lập chỉ mục hoặc nhân bản. Một tuần cần chừng 22 GB dữ liệu thô. Trước khi bật đích có tính phí, bạn ước tính phí nhận và giữ log, đặt giới hạn cho đợt thử rồi dọn chỉ mục thử cùng cấu hình chuyển tiếp."),
+    p("On Amazon EKS, all control plane log types start out disabled. Before enabling the audit stream, budget for CloudWatch Logs ingestion and retention, then enable the audit type for the cluster. If this is a temporary trial, turn off the trial stream and remove its test records under the agreed retention policy when you finish.",
+      "Trên Amazon EKS, mọi loại log của tầng điều khiển đều tắt sẵn. Trước khi bật luồng kiểm toán, bạn tính phí nhận và giữ dữ liệu của CloudWatch Logs rồi bật loại audit cho cụm. Nếu chỉ thử tạm, khi xong bạn tắt luồng thử và dọn bản ghi thử theo chính sách lưu đã thống nhất."),
     p("Check the actual delivery path from every API server. A quiet dashboard could mean that nobody read a Secret, or that a collector stopped forwarding at midnight. A harmless scheduled request with a known identity gives the on-call engineer a way to distinguish those cases.",
       "Bạn kiểm đường chuyển log từ từng API server. Bảng theo dõi yên ắng có thể do chẳng ai đọc Secret, cũng có thể bộ thu ngừng chuyển từ nửa đêm. Một yêu cầu vô hại chạy định kỳ bằng danh tính đã biết giúp người trực phân biệt hai trường hợp."),
     p("For LabFlow, the first useful alert is a production read by the release account outside the deployment window. Before paging anyone, check whether a scheduled controller also uses the account. If it does, give that controller a separate identity so that the next event can be attributed without guessing from the clock.",

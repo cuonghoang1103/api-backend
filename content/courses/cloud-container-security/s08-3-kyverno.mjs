@@ -21,33 +21,36 @@ export const lesson = bai({
       "Đội âm thầm đổi latest thành thẻ phát hành ưa dùng vì muốn giảm số lần triển khai bị từ chối. Lập trình viên tưởng đang chạy một bản dựng trong khi cụm khởi động bản khác, khiến việc gỡ lỗi khó hơn nhiều. Bạn từ chối tham chiếu mơ hồ kèm lý do rõ ràng rồi để tác vụ phát hành chọn đúng sản phẩm."),
     h("Read a policy for the first trial",
       "Đọc chính sách cho đợt thử đầu"),
-    p("The example uses the classic Kyverno ClusterPolicy format to illustrate a validation rule. Check the installed policy APIs before using the example, since newer policy types can express conditions in CEL, the Common Expression Language. CEL evaluates expressions against structured data, which makes it useful for checking fields without writing a separate service.",
-      "Ví dụ dùng định dạng ClusterPolicy cổ điển của Kyverno để minh hoạ luật kiểm. Bạn đối chiếu API chính sách đã cài trước khi dùng vì loại chính sách mới có thể diễn đạt điều kiện bằng CEL (Common Expression Language). CEL tính biểu thức trên dữ liệu có cấu trúc nên tiện kiểm trường mà không cần viết dịch vụ riêng."),
-    mau("yaml", `apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+    p("If you inherit a ClusterPolicy, migrate it before upgrading. Kyverno deprecated that type in 1.19 and removed the old engine in 1.20, so confirming the Helm upgrade prompt means accepting that those rules will stop working. New objects of that type are blocked, leftover policies show NotReady and removal of the old resource definition is planned for 1.21.",
+      "Nếu tiếp quản ClusterPolicy, bạn chuyển đổi trước khi nâng cấp. Kyverno khai tử loại này ở 1.19 và gỡ bộ máy cũ ở 1.20, nên xác nhận cho qua chốt của Helm đồng nghĩa chấp nhận luật cũ ngừng thực thi. Tạo mới loại này bị chặn, chính sách còn sót hiện NotReady và định nghĩa tài nguyên cũ dự kiến bị xoá ở 1.21."),
+    p("For LabFlow, the new ValidatingPolicy uses CEL, the Common Expression Language, to inspect the proposed Pod directly. The example below is for reading only and has not been run here. It checks one specific case so that you can see precisely what happens when an API image ends in the latest tag.",
+      "Với LabFlow, ValidatingPolicy mới dùng CEL (Common Expression Language) để xét trực tiếp Pod được gửi lên. Mẫu dưới đây dùng để đọc hiểu, chưa chạy. Nó kiểm một trường hợp cụ thể để bạn thấy chính xác chuyện gì xảy ra khi tên ảnh API kết thúc bằng thẻ latest."),
+    mau("yaml", `apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
 metadata: {name: labflow-image-tags}
 spec:
-  background: true
-  rules:
-    - name: reject-explicit-latest
-      match:
-        any:
-          - resources:
-              kinds: ["Pod"]
-              namespaces: ["labflow"]
-      validate:
-        failureAction: Audit
-        message: "Choose a release image instead of the latest tag."
-        pattern:
-          spec:
-            containers:
-              - image: "!*:latest"`),
-    p("The header names a cluster-level policy, while the match block limits this rule to Pods in labflow. Background scanning asks Kyverno to evaluate applicable existing objects for reporting. The rule name describes the narrow condition, and the message tells the developer what to change.",
-      "Phần đầu đặt tên chính sách cấp cụm, còn khối match giới hạn luật ở Pod trong labflow. Quét nền yêu cầu Kyverno xét các đối tượng hiện có phù hợp để báo cáo. Tên luật mô tả điều kiện hẹp, còn thông báo chỉ cho lập trình viên chỗ cần đổi."),
-    p("The pattern under spec checks ordinary container image strings against a negated wildcard ending in the explicit latest tag. Audit records violations without blocking the request in this example. Before moving to Enforce, test multiple containers, controller-generated Pods and the exact policy syntax supported by your installation.",
-      "Mẫu dưới spec kiểm chuỗi ảnh của container thường bằng điều kiện phủ định mẫu kết thúc với thẻ latest được ghi rõ. Audit ghi vi phạm mà không chặn yêu cầu trong ví dụ này. Trước khi chuyển sang Enforce, bạn thử nhiều container, Pod do bộ điều khiển tạo và cú pháp chính sách mà bản cài hỗ trợ."),
-    p("An image reference can omit its tag entirely, which can imply latest. A registry address may also contain a colon for its port, so checking for any colon anywhere in the string would miss that case. Review the final path component and handle digest references separately, then extend coverage to init and debugging containers wherever the installed policy API supports it.",
-      "Tham chiếu ảnh có thể bỏ hẳn thẻ, khi đó hệ thống có thể hiểu là latest. Địa chỉ kho ảnh cũng có thể chứa dấu hai chấm cho cổng, nên tìm dấu ấy ở bất kỳ đâu sẽ bỏ sót trường hợp này. Bạn xem thành phần cuối của đường dẫn và xử lý riêng tham chiếu theo digest, rồi mở rộng sang container khởi tạo và gỡ lỗi theo khả năng của API đã cài."),
+  validationActions: [Audit]
+  evaluation:
+    background: {enabled: true}
+  matchConstraints:
+    namespaceSelector:
+      matchLabels: {kubernetes.io/metadata.name: labflow}
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods]
+  validations:
+    - message: "Choose a release image instead of the latest tag."
+      expression: "object.spec.containers.all(c, !c.image.endsWith(':latest'))"`),
+    p("The header names the policy labflow-image-tags. Under spec, validationActions starts with Audit so that the team can see failures without blocking a release, and evaluation enables background checks on existing objects. The namespace selector limits the trial to labflow, then the resource rule selects creation and updates of core v1 Pods.",
+      "Phần đầu đặt tên chính sách labflow-image-tags. Dưới spec, validationActions bắt đầu bằng Audit để đội thấy lỗi mà chưa chặn phát hành, còn evaluation bật kiểm tra nền trên đối tượng hiện có. Bộ chọn namespace giới hạn đợt thử ở labflow, rồi luật tài nguyên chọn thao tác tạo và cập nhật Pod thuộc API lõi v1."),
+    p("The message tells the developer what to change. The expression reads the ordinary container list and asks whether every image avoids the explicit latest suffix. One offending container is enough to fail the check, so test a Pod with two containers before changing validationActions to <code>[Deny]</code>.",
+      "Thông báo chỉ cho lập trình viên biết cần sửa gì. Biểu thức đọc danh sách container thường rồi hỏi có phải mọi ảnh đều tránh phần đuôi latest ghi rõ hay không. Chỉ một container vi phạm là cả phép kiểm trượt, nên bạn thử Pod có hai container trước khi đổi validationActions thành <code>[Deny]</code>."),
+    p("What if the developer submits just the image name? The expression above misses that case, and a colon in the registry address may indicate a port. The official Kyverno example linked below checks ordinary, init and ephemeral containers together and requires a tag or digest, so use it as the starting point for a complete rule.",
+      "Nếu lập trình viên chỉ gửi tên ảnh thì sao? Biểu thức trên bỏ sót trường hợp ấy, còn dấu hai chấm ở địa chỉ kho ảnh có thể chỉ là cổng. Mẫu chính thức của Kyverno ở liên kết bên dưới xét cả container thường, khởi tạo và gỡ lỗi, đồng thời đòi có thẻ hoặc digest. Bạn dùng mẫu ấy làm điểm xuất phát cho luật đầy đủ."),
+    p('<a href="https://github.com/kyverno/policies/blob/main/best-practices-vpol/disallow-latest-tag/disallow-latest-tag.yaml">Official Kyverno example for image tags</a>',
+      '<a href="https://github.com/kyverno/policies/blob/main/best-practices-vpol/disallow-latest-tag/disallow-latest-tag.yaml">Mẫu chính thức của Kyverno về thẻ ảnh</a>'),
     h("Which artifact did the signer approve?",
       "Bên ký đã duyệt sản phẩm nào?"),
     p("A digest identifies image content, while a tag can point to different content tomorrow. A signature gives the verifier evidence that a trusted signer approved a particular artifact. The team must define the trusted key or signing identity, its issuer where applicable and the repositories covered by the policy.",
@@ -62,8 +65,8 @@ spec:
       "Bạn chuyển từng vi phạm cho đội sở hữu mẫu rồi thử lại với Pod thay thế. Cách xử lý lỗi dịch vụ cần được quyết định riêng với vi phạm chính sách. Chặn khi xác minh lỗi giúp bảo vệ ranh giới phát hành nhưng đòi kế hoạch phục hồi khi gián đoạn, gồm thủ tục khẩn cấp có phạm vi hẹp và được duyệt."),
     p("The LabFlow release team also needs a way to tell an admission refusal from a failed image pull during a rollout. In the first case the controller may have no new Pod to inspect, so start with its events and the policy report. In the second case a Pod exists and the node has trouble retrieving the image. Giving developers both examples prevents a registry outage from being misreported as a policy violation.",
       "Đội phát hành còn cần phân biệt việc bị từ chối ở khâu kiểm duyệt với lỗi kéo ảnh. Trường hợp đầu có thể chưa có Pod mới để xem, nên bạn bắt đầu từ sự kiện của bộ điều khiển và báo cáo chính sách. Trường hợp sau đã có Pod nhưng node gặp khó khi lấy ảnh. Hai ví dụ giúp lập trình viên tránh báo nhầm sự cố kho ảnh thành vi phạm chính sách."),
-    p("In the classic policy format, look for a verifyImages rule alongside the tag check. Read its image matching scope first, then the trusted signer requirements and the settings for digest verification. A rule that only matches the API repository leaves a worker from another repository outside its scope.",
-      "Trong định dạng chính sách cổ điển, bạn tìm luật verifyImages bên cạnh phép kiểm thẻ. Đọc phạm vi ảnh được chọn trước rồi xem yêu cầu về bên ký tin cậy và thiết lập kiểm digest. Luật chỉ khớp kho API sẽ bỏ qua worker từ kho khác."),
+    p("In Kyverno 1.20, use a separate ImageValidatingPolicy for signature verification. Start with matchImageReferences to see which repositories it covers, then read attestors to identify the trusted signers. Under validationConfigurations, check whether mutateDigest pins the resolved digest, verifyDigest checks it and required makes verification mandatory. A rule limited to the API repository still misses a worker from another repository.",
+      "Từ Kyverno 1.20, bạn dùng ImageValidatingPolicy riêng để xác minh chữ ký. Bắt đầu với matchImageReferences để biết luật xét kho nào rồi đọc attestors để xác định bên ký được tin cậy. Dưới validationConfigurations, bạn xem mutateDigest có cố định digest đã phân giải, verifyDigest có kiểm digest và required có bắt buộc xác minh hay không. Luật chỉ xét kho API vẫn bỏ sót worker từ kho khác."),
   ],
   may: true, phut: 30,
   viec: [
@@ -91,15 +94,15 @@ for (const release of releases) {
 registry.example:5000/api ambiguous tag
 registry.example/api:release untrusted
 registry.example/api:stable sample checks passed`),
-    p("The script isolates the last path component before checking tags. A registry port therefore cannot satisfy the tag check, and a missing verification result gets its own warning. The script reads supplied decisions and performs no cryptographic verification.",
-      "Script tách phần cuối đường dẫn trước khi kiểm thẻ. Cổng kho ảnh vì vậy không thể làm phép kiểm thẻ đạt, còn kết quả xác minh bị thiếu có cảnh báo riêng. Script đọc quyết định có sẵn và không thực hiện xác minh mật mã."),
+    p("Look at the first two lines of output. The first image explicitly uses latest, but the second has only a registry port, so the local script flags both. That makes the script stricter on omitted tags than the short CEL example. Its signer result comes from the fixture, so it never verifies a signature itself.",
+      "Bạn nhìn hai dòng kết quả đầu. Ảnh thứ nhất ghi rõ latest, còn ảnh thứ hai chỉ có cổng kho ảnh nên script cục bộ đánh dấu cả hai. Với thẻ bị bỏ trống, script kiểm chặt hơn mẫu CEL ngắn. Kết quả về bên ký lấy từ dữ liệu mẫu nên script không tự xác minh chữ ký."),
     p("For the acceptance test, compare the verified digest with the resolved image identifier of the running container using the platform’s documented format. A matching tag alone cannot demonstrate that both records refer to the same content.",
       "Trong phép thử nghiệm thu, bạn so digest đã xác minh với mã ảnh thực tế của container đang chạy theo định dạng nền tảng công bố. Riêng thẻ trùng nhau chưa chứng minh được hai bản ghi chỉ cùng nội dung."),
   ],
   tuKiem: [
     [["What is the difference between validate and mutate?","Validate khác mutate ở đâu?"],["Validation checks a requirement and can reject a request. Mutation changes the object, so review what the final object contains before relying on it.","Validate kiểm yêu cầu và có thể từ chối. Mutate sửa đối tượng nên bạn cần xem đối tượng cuối chứa gì trước khi dựa vào nó."]],
     [["Does banning latest guarantee a stable artifact?","Cấm latest có bảo đảm sản phẩm ổn định không?"],["Other tags can move as well. Pinning a digest lets the release refer to specific content.","Các thẻ khác cũng có thể đổi đích. Cố định digest giúp bản phát hành trỏ tới nội dung cụ thể."]],
-    [["Why start with Audit?","Vì sao bắt đầu bằng Audit?"],["The team can find existing violations and repair release templates before blocking replacements. A quiet report still needs a deliberate negative test.","Đội có thể tìm vi phạm hiện có và sửa mẫu trước khi chặn bản thay thế. Báo cáo yên ắng vẫn cần phép thử chủ động tạo trường hợp trượt."]],
+    [["Why start with Audit?","Vì sao bắt đầu bằng Audit?"],["Audit lets the team find violations and repair templates before replacements are blocked. Once the test Pod produces the expected report, change validationActions to Deny and confirm that the same request is rejected.","Audit giúp đội tìm vi phạm và sửa mẫu trước khi bản thay thế bị chặn. Khi Pod thử sinh đúng báo cáo dự kiến, bạn đổi validationActions sang Deny rồi xác nhận cùng yêu cầu ấy bị từ chối."]],
     [["What happens if a generated policy arrives late?","Nếu chính sách sinh ra đến muộn thì sao?"],["The first workload may start before its protection exists. Confirm the resource is ready before allowing the namespace to receive workloads.","Workload đầu có thể chạy trước khi được bảo vệ. Bạn xác nhận tài nguyên đã sẵn sàng trước khi cho namespace nhận workload."]],
   ],
   phongVan: [

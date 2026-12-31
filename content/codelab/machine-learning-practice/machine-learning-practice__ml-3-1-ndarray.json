@@ -1,0 +1,360 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-3-1-ndarray",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-3-1-ndarray"
+  },
+  "exercises": [
+    {
+      "title": "Three trays in the hatchery",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A chick hatchery stores temperatures as a table: one row per tray, one column per hour. The code reads the second hour in two ways that look almost the same.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>X[:, 1].tolist()</code>, <code>X[:, 1].shape</code>, <code>X[:, 1:2].shape</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Lò ấp gà lưu nhiệt độ thành bảng, mỗi khay một hàng, mỗi giờ một cột. Đoạn mã đọc giờ thứ hai theo hai cách nhìn gần như giống hệt.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>X[:, 1].tolist()</code>, <code>X[:, 1].shape</code>, <code>X[:, 1:2].shape</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Count rows first and columns second.|||Bạn đếm hàng trước, cột sau.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import numpy as np\nX = np.array([[37, 38, 37, 36],\n              [38, 39, 38, 38],\n              [36, 37, 37, 37]])\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import numpy as np\nX = np.array([[37, 38, 37, 36],\n              [38, 39, 38, 38],\n              [36, 37, 37, 37]])\n\ndef predict():\n    return ([38, 39, 37], (3,), (3, 1))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One reading is a flat list of three values and the other is a table with one column. scikit-learn expects the table for X. Printing the shape before fit saves an hour of guessing, and it still does not check whether the column is the right hour.</p>",
+      "solutionExplanationHtmlVi": "<p>Một cách trả dãy phẳng 3 giá trị, cách kia trả bảng có 1 cột. scikit-learn cần dạng bảng cho X. In kích thước trước khi fit giúp đỡ mất cả giờ mò lỗi, dù vậy nó vẫn chưa cho biết cột đó có đúng giờ cần dùng không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · X[:, 1].tolist() · Count rows first and columns second.",
+              "vi": "predict()[0] · X[:, 1].tolist() · Bạn đếm hàng trước, cột sau."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "[38, 39, 37]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · X[:, 1].shape · Count rows first and columns second.",
+              "vi": "predict()[1] · X[:, 1].shape · Bạn đếm hàng trước, cột sau."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "(3,)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · X[:, 1:2].shape · Count rows first and columns second.",
+              "vi": "predict()[2] · X[:, 1:2].shape · Bạn đếm hàng trước, cột sau."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Count rows first and columns second.",
+              "vi": "predict() · Bạn đếm hàng trước, cột sau."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "([38, 39, 37], (3,), (3, 1))"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Column 1 is the second hour, counted from 0.|||Cột 1 là giờ thứ hai, vì đếm từ 0."
+        },
+        {
+          "loi": "A slice keeps the column axis.|||Lát cắt vẫn giữ trục cột."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Three lists, one filter",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A shrimp farm removes readings taken when the pond was too warm. The colleague filtered the table of readings but forgot the labels and the pond codes, so every label moved to a wrong row.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>cool_rows(X, y, ids, limit)</code> in <code>main.py</code>. X is a list of rows of numbers, y a list of labels, ids a list of codes. The three have the same length and row i belongs together everywhere. Column 0 of X is the temperature.</li>\n  <li>Keep only the rows whose temperature is at most limit.</li>\n  <li>Return (kept X, kept y, kept ids) as three lists in the original order, with the original numbers. If nothing is kept, return ([], [], []).</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import cool_rows; print(cool_rows([[31,7],[28,6],[30,8]], [1,0,1], ['p1','p2','p3'], 30))\"</code>. Expect <code>([[28, 6], [30, 8]], [0, 1], ['p2', 'p3'])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trại tôm bỏ các số đo lúc ao quá nóng. Đồng nghiệp lọc bảng số đo mà quên lọc nhãn và mã ao, thế là nhãn nào cũng lệch sang dòng khác.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>cool_rows(X, y, ids, limit)</code> trong <code>main.py</code>. X là danh sách các hàng số, y là danh sách nhãn, ids là danh sách mã. Ba danh sách dài bằng nhau và dòng i ở cả ba thuộc về nhau. Cột 0 của X là nhiệt độ.</li>\n  <li>Chỉ giữ các dòng có nhiệt độ không quá limit.</li>\n  <li>Trả tuple (X giữ lại, y giữ lại, ids giữ lại) gồm 3 danh sách theo thứ tự cũ, giữ nguyên các con số. Dòng nào cũng bị bỏ thì trả ([], [], []).</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import cool_rows; print(cool_rows([[31,7],[28,6],[30,8]], [1,0,1], ['p1','p2','p3'], 30))\"</code>. Kết quả cần thấy là <code>([[28, 6], [30, 8]], [0, 1], ['p2', 'p3'])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "cool_rows([[31,7],[28,6],[30,8]], [1,0,1], ['p1','p2','p3'], 30)",
+          "output": "([[28, 6], [30, 8]], [0, 1], ['p2', 'p3'])",
+          "explanation": null
+        },
+        {
+          "input": "cool_rows([[29.5,7.5],[33.5,6.5]], [0,1], [12,15], 31)",
+          "output": "([[29.5, 7.5]], [0], [12])",
+          "explanation": null
+        },
+        {
+          "input": "cool_rows([[33,1]], [1], ['z'], 20)",
+          "output": "([], [], [])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Build one True or False answer per row and reuse it.|||Bạn tạo một đáp án True hoặc False cho mỗi dòng rồi dùng lại cho cả ba.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cool_rows(X, y, ids, limit):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cool_rows(X, y, ids, limit):\n    import numpy as np\n    if not X:\n        return [], [], []\n    A = np.array(X)\n    mask = A[:, 0] <= limit\n    return A[mask].tolist(), np.array(y)[mask].tolist(), np.array(ids)[mask].tolist()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Rows p2 and p3 stay together with their own labels. A model trained on shifted labels still runs and may even print a normal score. The farm should compare a few rows by code with the paper log before training.</p>",
+      "solutionExplanationHtmlVi": "<p>Dòng p2 và p3 vẫn đi cùng nhãn của mình. Mô hình học trên nhãn bị lệch vẫn chạy và có khi còn in ra điểm bình thường. Trại nên lấy mã ao, so vài dòng với sổ giấy trước khi dạy mô hình.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cool_rows([[31,7],[28,6],[30,8]], [1,0,1], ['p1','p2','p3'], 30) · Build one True or False answer per row and reuse it.",
+              "vi": "cool_rows([[31,7],[28,6],[30,8]], [1,0,1], ['p1','p2','p3'], 30) · Bạn tạo một đáp án True hoặc False cho mỗi dòng rồi dùng lại cho cả ba."
+            },
+            "goi": "cool_rows([[31,7],[28,6],[30,8]], [1,0,1], ['p1','p2','p3'], 30)",
+            "saiSo": 1e-8,
+            "mongDoi": "([[28, 6], [30, 8]], [0, 1], ['p2', 'p3'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cool_rows([[29.5,7.5],[33.5,6.5]], [0,1], [12,15], 31) · Build one True or False answer per row and reuse it.",
+              "vi": "cool_rows([[29.5,7.5],[33.5,6.5]], [0,1], [12,15], 31) · Bạn tạo một đáp án True hoặc False cho mỗi dòng rồi dùng lại cho cả ba."
+            },
+            "goi": "cool_rows([[29.5,7.5],[33.5,6.5]], [0,1], [12,15], 31)",
+            "saiSo": 1e-8,
+            "mongDoi": "([[29.5, 7.5]], [0], [12])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cool_rows([[33,1]], [1], ['z'], 20) · Build one True or False answer per row and reuse it.",
+              "vi": "cool_rows([[33,1]], [1], ['z'], 20) · Bạn tạo một đáp án True hoặc False cho mỗi dòng rồi dùng lại cho cả ba."
+            },
+            "goi": "cool_rows([[33,1]], [1], ['z'], 20)",
+            "saiSo": 1e-8,
+            "mongDoi": "([], [], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cool_rows([], [], [], 30) · Build one True or False answer per row and reuse it.",
+              "vi": "cool_rows([], [], [], 30) · Bạn tạo một đáp án True hoặc False cho mỗi dòng rồi dùng lại cho cả ba."
+            },
+            "goi": "cool_rows([], [], [], 30)",
+            "saiSo": 1e-8,
+            "mongDoi": "([], [], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cool_rows([[5,9],[6,1],[4,9]], [2,1,2], ['a','b','c'], 5) · Build one True or False answer per row and reuse it.",
+              "vi": "cool_rows([[5,9],[6,1],[4,9]], [2,1,2], ['a','b','c'], 5) · Bạn tạo một đáp án True hoặc False cho mỗi dòng rồi dùng lại cho cả ba."
+            },
+            "goi": "cool_rows([[5,9],[6,1],[4,9]], [2,1,2], ['a','b','c'], 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "([[5, 9], [4, 9]], [2, 2], ['a', 'c'])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The labels need the same filter.|||Nhãn phải đi qua cùng bộ lọc."
+        },
+        {
+          "loi": "A temperature equal to the limit is kept.|||Nhiệt độ bằng limit vẫn được giữ."
+        },
+        {
+          "loi": "Filter by the temperature column only.|||Bạn chỉ lọc theo cột nhiệt độ."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The raw table changed by itself",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A museum converts one column of its table from metres to centimetres. Later the team finds that the raw data changed too, because the new array shared the same memory.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>convert(table, column, factor)</code> in <code>main.py</code>. table is a nonempty list of rows with equal length. column is a valid position counted from 0.</li>\n  <li>Put the table into a numpy array of floats called raw, then make a second array in which only that column is multiplied by factor. raw must keep its original values.</li>\n  <li>Return (second array, raw) as two lists of rows of floats.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import convert; print(convert([[1.5,2],[0.25,3]], 0, 100))\"</code>. Expect <code>([[150.0, 2.0], [25.0, 3.0]], [[1.5, 2.0], [0.25, 3.0]])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một bảo tàng đổi đơn vị một cột từ mét sang cm. Sau đó đội thấy dữ liệu gốc cũng đổi theo, vì mảng mới dùng chung bộ nhớ với mảng cũ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>convert(table, column, factor)</code> trong <code>main.py</code>. table là danh sách không rỗng gồm các hàng dài bằng nhau. column là vị trí hợp lệ, đếm từ 0.</li>\n  <li>Bạn đưa table vào mảng numpy kiểu float tên raw, rồi tạo mảng thứ hai trong đó chỉ cột ấy được nhân với factor. raw phải giữ nguyên giá trị ban đầu.</li>\n  <li>Trả tuple (mảng thứ hai, raw) gồm 2 danh sách các hàng kiểu float.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import convert; print(convert([[1.5,2],[0.25,3]], 0, 100))\"</code>. Kết quả cần thấy là <code>([[150.0, 2.0], [25.0, 3.0]], [[1.5, 2.0], [0.25, 3.0]])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "convert([[1.5,2],[0.25,3]], 0, 100)",
+          "output": "([[150.0, 2.0], [25.0, 3.0]], [[1.5, 2.0], [0.25, 3.0]])",
+          "explanation": null
+        },
+        {
+          "input": "convert([[1,2,3]], 2, 10)",
+          "output": "([[1.0, 2.0, 30.0]], [[1.0, 2.0, 3.0]])",
+          "explanation": null
+        },
+        {
+          "input": "convert([[4],[5]], 0, 0.5)",
+          "output": "([[2.0], [2.5]], [[4.0], [5.0]])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Ask whether the second name points to its own memory.|||Bạn tự hỏi cái tên thứ hai có bộ nhớ riêng không.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def convert(table, column, factor):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def convert(table, column, factor):\n    import numpy as np\n    raw = np.array(table, float)\n    new = raw.copy()\n    new[:, column] *= factor\n    return new.tolist(), raw.tolist()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Both tables come back with the right values because the copy owns its memory. If raw changed silently, running the cell twice would multiply by 100 twice. Keep raw data read-only and compare it with the source file after preparation.</p>",
+      "solutionExplanationHtmlVi": "<p>Cả hai bảng đều đúng giá trị vì bản sao có bộ nhớ riêng. Nếu raw âm thầm đổi thì chạy ô đó 2 lần sẽ nhân 100 tới 2 lần. Bạn nên coi dữ liệu gốc là chỉ đọc và so lại với tệp nguồn sau khi chuẩn bị xong.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "convert([[1.5,2],[0.25,3]], 0, 100) · Ask whether the second name points to its own memory.",
+              "vi": "convert([[1.5,2],[0.25,3]], 0, 100) · Bạn tự hỏi cái tên thứ hai có bộ nhớ riêng không."
+            },
+            "goi": "convert([[1.5,2],[0.25,3]], 0, 100)",
+            "saiSo": 1e-8,
+            "mongDoi": "([[150.0, 2.0], [25.0, 3.0]], [[1.5, 2.0], [0.25, 3.0]])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "convert([[1,2,3]], 2, 10) · Ask whether the second name points to its own memory.",
+              "vi": "convert([[1,2,3]], 2, 10) · Bạn tự hỏi cái tên thứ hai có bộ nhớ riêng không."
+            },
+            "goi": "convert([[1,2,3]], 2, 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "([[1.0, 2.0, 30.0]], [[1.0, 2.0, 3.0]])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "convert([[4],[5]], 0, 0.5) · Ask whether the second name points to its own memory.",
+              "vi": "convert([[4],[5]], 0, 0.5) · Bạn tự hỏi cái tên thứ hai có bộ nhớ riêng không."
+            },
+            "goi": "convert([[4],[5]], 0, 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "([[2.0], [2.5]], [[4.0], [5.0]])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Assigning a name does not copy the numbers.|||Đặt thêm tên mới chưa tạo ra bản sao."
+        },
+        {
+          "loi": "A full slice is only a view.|||Lát cắt toàn bảng chỉ là một cách nhìn vào cùng bộ nhớ."
+        },
+        {
+          "loi": "Change a column, not a row.|||Bạn đổi một cột, không đổi một hàng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

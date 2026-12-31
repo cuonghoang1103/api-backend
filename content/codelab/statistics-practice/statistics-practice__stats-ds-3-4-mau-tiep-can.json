@@ -1,0 +1,322 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-3-4-mau-tiep-can",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-3-4-mau-tiep-can"
+  },
+  "exercises": [
+    {
+      "title": "An answer in gray",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A print shop removes the color from a chart. The editor checks whether the three symbols still distinguish shortfall, target and excess.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>signs[0]</code>, <code>signs[1]</code>, <code>len(set(signs))</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng in bỏ màu khỏi biểu đồ. Biên tập viên kiểm xem ba ký hiệu còn phân biệt được mức thiếu, đạt và vượt mục tiêu không.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>signs[0]</code>, <code>signs[1]</code>, <code>len(set(signs))</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Follow each branch for a value at the target.|||Bạn theo từng nhánh khi giá trị vừa đạt mục tiêu.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "gaps = [-2, 0, 3]\nsigns = [\"-\" if x < 0 else \"+\" if x > 0 else \"=\" for x in gaps]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "gaps = [-2, 0, 3]\nsigns = [\"-\" if x < 0 else \"+\" if x > 0 else \"=\" for x in gaps]\n\ndef predict():\n    return ('-', '=', 3)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>All three states keep a distinct sign. The editor can share the chart in gray. A legend should explain what the target measures.</p>",
+      "solutionExplanationHtmlVi": "<p>Cả ba trạng thái giữ được ký hiệu riêng. Biên tập viên có thể phát bản in xám. Chú giải cần nêu rõ mục tiêu đo đại lượng gì.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · signs[0] · Follow each branch for a value at the target.",
+              "vi": "predict()[0] · signs[0] · Bạn theo từng nhánh khi giá trị vừa đạt mục tiêu."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "'-'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · signs[1] · Follow each branch for a value at the target.",
+              "vi": "predict()[1] · signs[1] · Bạn theo từng nhánh khi giá trị vừa đạt mục tiêu."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "'='"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · len(set(signs)) · Follow each branch for a value at the target.",
+              "vi": "predict()[2] · len(set(signs)) · Bạn theo từng nhánh khi giá trị vừa đạt mục tiêu."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Follow each branch for a value at the target.",
+              "vi": "predict() · Bạn theo từng nhánh khi giá trị vừa đạt mục tiêu."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "('-', '=', 3)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A shortfall needs the negative sign.|||Mức thiếu cần dấu âm."
+        },
+        {
+          "loi": "Zero has a separate mark.|||Mốc 0 có ký hiệu riêng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A palette for the board",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>An aquarium posts species names, water depth and temperature departures from target. The designer needs a palette type for each field.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>palette(fields)</code> in <code>main.py</code>. Given a list of strings, map <code>species</code> to <code>categorical</code>, <code>depth</code> to <code>sequential</code> and <code>gap</code> to <code>diverging</code>. Return the list of strings in order. Only those keys occur. Empty gives [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import palette; print(palette(['gap', 'depth', 'species']))\"</code>. Expect <code>['diverging', 'sequential', 'categorical']</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Thuỷ cung đăng tên loài, độ sâu nước và độ lệch nhiệt độ so với mục tiêu. Người thiết kế cần chọn loại bảng màu cho từng trường.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>palette(fields)</code> trong <code>main.py</code>. <code>fields</code> là danh sách chuỗi chỉ gồm <code>species</code>, <code>depth</code> và <code>gap</code>. Trả danh sách chuỗi theo thứ tự, dùng <code>categorical</code> cho tên loài, <code>sequential</code> cho độ sâu và <code>diverging</code> cho độ lệch. Rỗng cho [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import palette; print(palette(['gap', 'depth', 'species']))\"</code>. Kết quả cần thấy là <code>['diverging', 'sequential', 'categorical']</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "palette(['gap', 'depth', 'species'])",
+          "output": "['diverging', 'sequential', 'categorical']"
+        },
+        {
+          "input": "palette(['depth', 'depth'])",
+          "output": "['sequential', 'sequential']"
+        },
+        {
+          "input": "palette([])",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Look for order and a meaningful center.|||Bạn xem dữ liệu có thứ tự và mốc giữa ý nghĩa hay không.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def palette(fields):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def palette(fields):\n    rules = {\"species\": \"categorical\", \"depth\": \"sequential\", \"gap\": \"diverging\"}\n    return [rules[k] for k in fields]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The gap has a center at zero. The designer can use two directions around that target. Species need distinct labels without a rank.</p>",
+      "solutionExplanationHtmlVi": "<p>Độ lệch có tâm ở 0. Người thiết kế có thể dùng hai hướng màu quanh mục tiêu. Tên loài cần nhãn riêng và không mang thứ hạng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "palette(['gap', 'depth', 'species']) · Look for order and a meaningful center.",
+              "vi": "palette(['gap', 'depth', 'species']) · Bạn xem dữ liệu có thứ tự và mốc giữa ý nghĩa hay không."
+            },
+            "goi": "palette(['gap', 'depth', 'species'])",
+            "saiSo": 1e-8,
+            "mongDoi": "['diverging', 'sequential', 'categorical']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "palette(['depth', 'depth']) · Look for order and a meaningful center.",
+              "vi": "palette(['depth', 'depth']) · Bạn xem dữ liệu có thứ tự và mốc giữa ý nghĩa hay không."
+            },
+            "goi": "palette(['depth', 'depth'])",
+            "saiSo": 1e-8,
+            "mongDoi": "['sequential', 'sequential']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "palette([]) · Look for order and a meaningful center.",
+              "vi": "palette([]) · Bạn xem dữ liệu có thứ tự và mốc giữa ý nghĩa hay không."
+            },
+            "goi": "palette([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A single ramp hides the target center.|||Một dải sáng tối sẽ che mốc giữa."
+        },
+        {
+          "loi": "Ranking names assigns an artificial order.|||Xếp hạng tên loài tạo thứ tự giả."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Text on a colored bar",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A theatre tests labels for a dark screen. The team sets its own pass mark of 4.5 for the contrast ratio of text and background.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>readable(pairs)</code> in <code>main.py</code>. Each pair gives relative luminances of text and background from 0 to 1. Return a list of bools for whether (lighter + 0.05)/(darker + 0.05) reaches 4.5. Compare without rounding. Empty gives [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import readable; print(readable([(0, 1), (0.5, 0.5), (0.4, 0.05)]))\"</code>. Expect <code>[True, False, True]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Rạp thử nhãn trên màn hình tối. Đội tự đặt ngưỡng đạt là 4,5 cho tỷ số tương phản giữa chữ và nền.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>readable(pairs)</code> trong <code>main.py</code>. Mỗi cặp trong <code>pairs</code> cho độ chói tương đối của chữ và nền từ 0 đến 1. Trả danh sách bool cho biết (mức sáng hơn + 0,05)/(mức tối hơn + 0,05) có đạt 4,5 không. So trước khi làm tròn. Rỗng cho [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import readable; print(readable([(0, 1), (0.5, 0.5), (0.4, 0.05)]))\"</code>. Kết quả cần thấy là <code>[True, False, True]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "readable([(0, 1), (0.5, 0.5), (0.4, 0.05)])",
+          "output": "[True, False, True]"
+        },
+        {
+          "input": "readable([(0.39, 0.05)])",
+          "output": "[False]"
+        },
+        {
+          "input": "readable([])",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Order the luminances before dividing.|||Bạn xếp hai độ chói trước khi chia.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def readable(pairs):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def readable(pairs):\n    return [(max(a, b) + 0.05) / (min(a, b) + 0.05) >= 4.5 for a, b in pairs]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first pair has contrast 21 and the second only 1. The theatre can replace the second label style. A phone preview still matters for text size and spacing.</p>",
+      "solutionExplanationHtmlVi": "<p>Cặp đầu có tỷ số 21 còn cặp sau chỉ đạt 1. Rạp có thể đổi kiểu nhãn thứ hai. Bản xem trên điện thoại vẫn cần thiết để kiểm cỡ chữ và khoảng cách.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "readable([(0, 1), (0.5, 0.5), (0.4, 0.05)]) · Order the luminances before dividing.",
+              "vi": "readable([(0, 1), (0.5, 0.5), (0.4, 0.05)]) · Bạn xếp hai độ chói trước khi chia."
+            },
+            "goi": "readable([(0, 1), (0.5, 0.5), (0.4, 0.05)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[True, False, True]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "readable([(0.39, 0.05)]) · Order the luminances before dividing.",
+              "vi": "readable([(0.39, 0.05)]) · Bạn xếp hai độ chói trước khi chia."
+            },
+            "goi": "readable([(0.39, 0.05)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[False]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "readable([]) · Order the luminances before dividing.",
+              "vi": "readable([]) · Bạn xếp hai độ chói trước khi chia."
+            },
+            "goi": "readable([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Assuming text is lighter misses dark text.|||Giả định chữ sáng hơn sẽ bỏ sót chữ tối."
+        },
+        {
+          "loi": "Strict comparison rejects a label at the threshold.|||So lớn hơn sẽ loại nhãn đúng ngưỡng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

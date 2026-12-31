@@ -1,0 +1,322 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-2-1-thong-ke-mo-ta",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-2-1-thong-ke-mo-ta"
+  },
+  "exercises": [
+    {
+      "title": "One heavy parcel",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A runner carries four parcels in kg. The last parcel is unusually heavy, so the team checks how it affects the usual load.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>sum(kg) / len(kg)</code>, <code>mid</code>, <code>median(abs(x - mid) for x in kg)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhân viên giao hàng mang bốn kiện có khối lượng tính bằng kg. Kiện cuối nặng bất thường nên cả đội xem nó ảnh hưởng thế nào tới mức điển hình.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>sum(kg) / len(kg)</code>, <code>mid</code>, <code>median(abs(x - mid) for x in kg)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Sort the distances to the median separately.|||Bạn xếp riêng các khoảng cách đến trung vị.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from statistics import median\nkg = [1, 2, 3, 18]\nmid = median(kg)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from statistics import median\nkg = [1, 2, 3, 18]\nmid = median(kg)\n\ndef predict():\n    return (6.0, 2.5, 1.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The middle weights give 2.5 kg, and the middle distances give a MAD of 1 kg. The team can plan for a typical parcel near 2.5 kg. It still needs a plan for the 18 kg load.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai số cân giữa cho 2,5 kg, còn trung vị các khoảng cách cho MAD 1 kg. Đội giao hàng có thể lấy 2,5 kg làm mức điển hình. Riêng kiện 18 kg vẫn cần phương án vận chuyển.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · sum(kg) / len(kg) · Sort the distances to the median separately.",
+              "vi": "predict()[0] · sum(kg) / len(kg) · Bạn xếp riêng các khoảng cách đến trung vị."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "6.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · mid · Sort the distances to the median separately.",
+              "vi": "predict()[1] · mid · Bạn xếp riêng các khoảng cách đến trung vị."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "2.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · median(abs(x - mid) for x in kg) · Sort the distances to the median separately.",
+              "vi": "predict()[2] · median(abs(x - mid) for x in kg) · Bạn xếp riêng các khoảng cách đến trung vị."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Sort the distances to the median separately.",
+              "vi": "predict() · Bạn xếp riêng các khoảng cách đến trung vị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(6.0, 2.5, 1.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Taking only the lower middle misses the even case.|||Lấy riêng số giữa phía dưới sẽ sai khi có số chẵn kiện."
+        },
+        {
+          "loi": "The largest distance is not the median distance.|||Khoảng cách lớn nhất khác trung vị các khoảng cách."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Edges of the box",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A print shop prepares a box plot of drying times. The designer needs the five-number summary and the width of the middle half.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>box(times)</code> in <code>main.py</code>. Given a list of minutes, return a tuple of floats (minimum, Q1, median, Q3, maximum, IQR). For each quartile interpolate linearly at zero-based index p·(n−1) in sorted data, with p = 0.25, 0.5, 0.75. IQR is Q3 minus Q1. Empty gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import box; print(box([9, 1, 5, 3]))\"</code>. Expect <code>(1.0, 2.5, 4.0, 6.0, 9.0, 3.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng in chuẩn bị biểu đồ hộp cho thời gian khô mực. Người thiết kế cần bản tóm tắt 5 số cùng độ rộng của nửa giữa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>box(times)</code> trong <code>main.py</code>. Danh sách <code>times</code> chứa số phút. Trả tuple float gồm nhỏ nhất, Q1, trung vị, Q3, lớn nhất và IQR. Với mỗi tứ phân vị, nội suy tuyến tính ở chỉ số p·(n−1) tính từ 0 trên dãy đã xếp, với p lần lượt là 0,25, 0,5 và 0,75. IQR = Q3 − Q1. Rỗng cho None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import box; print(box([9, 1, 5, 3]))\"</code>. Kết quả cần thấy là <code>(1.0, 2.5, 4.0, 6.0, 9.0, 3.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "box([9, 1, 5, 3])",
+          "output": "(1.0, 2.5, 4.0, 6.0, 9.0, 3.5)"
+        },
+        {
+          "input": "box([7])",
+          "output": "(7.0, 7.0, 7.0, 7.0, 7.0, 0.0)"
+        },
+        {
+          "input": "box([])",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "The first position is three quarters of the way from index 0 to 1 for four readings.|||Với 4 số đo, vị trí đầu nằm cách chỉ số 0 một đoạn bằng 3/4 quãng đường đến chỉ số 1.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def box(times):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def box(times):\n    if not times:\n        return None\n    x = sorted(times)\n    def quantile(p):\n        pos = p * (len(x) - 1)\n        i = int(pos)\n        return float(x[i] + (pos - i) * (x[min(i + 1, len(x) - 1)] - x[i]))\n    a, b, c = map(quantile, (0.25, 0.5, 0.75))\n    return float(x[0]), a, b, c, float(x[-1]), c - a\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The middle half runs from 2.5 to 6 minutes. The printer can use this span for routine planning. The maximum of 9 minutes matters for a tight deadline.</p>",
+      "solutionExplanationHtmlVi": "<p>Nửa giữa trải từ 2,5 đến 6 phút. Xưởng in có thể dùng khoảng này để lên lịch thường ngày. Khi sát hạn giao hàng, người quản lý cần để ý mức cao nhất 9 phút.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "box([9, 1, 5, 3]) · The first position is three quarters of the way from index 0 to 1 for four readings.",
+              "vi": "box([9, 1, 5, 3]) · Với 4 số đo, vị trí đầu nằm cách chỉ số 0 một đoạn bằng 3/4 quãng đường đến chỉ số 1."
+            },
+            "goi": "box([9, 1, 5, 3])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 2.5, 4.0, 6.0, 9.0, 3.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "box([7]) · The first position is three quarters of the way from index 0 to 1 for four readings.",
+              "vi": "box([7]) · Với 4 số đo, vị trí đầu nằm cách chỉ số 0 một đoạn bằng 3/4 quãng đường đến chỉ số 1."
+            },
+            "goi": "box([7])",
+            "saiSo": 1e-8,
+            "mongDoi": "(7.0, 7.0, 7.0, 7.0, 7.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "box([]) · The first position is three quarters of the way from index 0 to 1 for four readings.",
+              "vi": "box([]) · Với 4 số đo, vị trí đầu nằm cách chỉ số 0 một đoạn bằng 3/4 quãng đường đến chỉ số 1."
+            },
+            "goi": "box([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Rounding the index loses interpolation.|||Làm tròn chỉ số sẽ mất phần nội suy."
+        },
+        {
+          "loi": "Using the full range includes the tails.|||Lấy toàn khoảng sẽ tính cả hai đuôi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "An extra digit",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A bakery checks a possible typo in the largest order. The owner wants ordinary and trimmed averages before deciding whether to change tomorrow’s batch.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>trim(orders)</code> in <code>main.py</code>. Given a list of integer loaf counts, return (mean, trimmed mean) as floats. Sort and remove floor(n/10) values from each end for the second mean only. Empty gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import trim; print(trim([92, 2, 2, 2, 2, 2, 2, 2, 2, 0]))\"</code>. Expect <code>(10.8, 2.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Lò bánh nghi đơn lớn nhất bị gõ thừa một chữ số. Chủ lò muốn so trung bình thường với trung bình cắt trước khi đổi mẻ bánh ngày mai.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>trim(orders)</code> trong <code>main.py</code>. Danh sách <code>orders</code> chứa số ổ bánh kiểu int. Trả tuple trung bình thường và trung bình cắt kiểu float. Riêng số thứ hai, xếp dãy rồi bỏ phần nguyên của n/10 phần tử ở mỗi đầu. Rỗng cho None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import trim; print(trim([92, 2, 2, 2, 2, 2, 2, 2, 2, 0]))\"</code>. Kết quả cần thấy là <code>(10.8, 2.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "trim([92, 2, 2, 2, 2, 2, 2, 2, 2, 0])",
+          "output": "(10.8, 2.0)"
+        },
+        {
+          "input": "trim([1, 9])",
+          "output": "(5.0, 5.0)"
+        },
+        {
+          "input": "trim([])",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Check the number left after trimming both ends.|||Bạn đếm số đơn còn lại sau khi cắt hai đầu.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def trim(orders):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def trim(orders):\n    if not orders:\n        return None\n    n = len(orders)\n    k = n // 10\n    middle = sorted(orders)[k:n-k]\n    return sum(orders) / n, sum(middle) / len(middle)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Removing 0 and 92 leaves eight orders of 2. The baker can use 2 loaves for a typical order. She should verify the order of 92 before planning total stock.</p>",
+      "solutionExplanationHtmlVi": "<p>Bỏ 0 và 92 thì còn 8 đơn, mỗi đơn 2 ổ. Chủ lò có thể lấy 2 ổ làm mức điển hình. Chị cần xác minh đơn 92 ổ trước khi tính tổng nguyên liệu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "trim([92, 2, 2, 2, 2, 2, 2, 2, 2, 0]) · Check the number left after trimming both ends.",
+              "vi": "trim([92, 2, 2, 2, 2, 2, 2, 2, 2, 0]) · Bạn đếm số đơn còn lại sau khi cắt hai đầu."
+            },
+            "goi": "trim([92, 2, 2, 2, 2, 2, 2, 2, 2, 0])",
+            "saiSo": 1e-8,
+            "mongDoi": "(10.8, 2.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "trim([1, 9]) · Check the number left after trimming both ends.",
+              "vi": "trim([1, 9]) · Bạn đếm số đơn còn lại sau khi cắt hai đầu."
+            },
+            "goi": "trim([1, 9])",
+            "saiSo": 1e-8,
+            "mongDoi": "(5.0, 5.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "trim([]) · Check the number left after trimming both ends.",
+              "vi": "trim([]) · Bạn đếm số đơn còn lại sau khi cắt hai đầu."
+            },
+            "goi": "trim([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Cutting just the high end gives an uneven trim.|||Chỉ cắt đầu cao sẽ làm lệch phép cắt."
+        },
+        {
+          "loi": "Using the original count understates the trimmed mean.|||Dùng số lượng ban đầu làm trung bình cắt thấp đi."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

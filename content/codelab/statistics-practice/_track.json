@@ -1,0 +1,157 @@
+{
+  "groupSlug": "cuongthai",
+  "slug": "statistics-practice",
+  "name": "Thống kê và Khoa học dữ liệu",
+  "language": "python",
+  "color": "#087E83",
+  "docsUrl": "https://docs.python.org/3/library/statistics.html",
+  "status": "PUBLISHED",
+  "level": "BEGINNER",
+  "description": "Luyện từ Mục 0 đến Chương 4 của khoá Thống kê và Khoa học dữ liệu. Bạn đọc số, viết hàm Python, kiểm tra báo cáo và thử lại trên máy mình. Mỗi chương kết thúc bằng một bài tổng hợp.",
+  "modules": [
+    {
+      "slug": "stats-ds-0-8-bat-dau-tai-day",
+      "name": "Start here (1/2) Data science in everyday words, its history, and famous failures of reasoning with data",
+      "level": "BEGINNER",
+      "description": "Ai trả lời phiếu? · Lượt tìm và lượt sửa · Hàng cuối bị bỏ sót"
+    },
+    {
+      "slug": "stats-ds-0-9-bat-dau-hoc-xong",
+      "name": "Start here (2/2) What you can do after this course, the Data Scientist roadmap, and how to study",
+      "level": "BEGINNER",
+      "description": "Trước khi chạy mô hình · Câu hỏi của đội sản phẩm · Thử mô hình dự báo"
+    },
+    {
+      "slug": "stats-ds-0-1-cai-dat",
+      "name": "0.1 Your analysis lab: Jupyter, pandas, Polars, DuckDB, seaborn, statsmodels, SciPy, PyMC and Quarto",
+      "level": "BEGINNER",
+      "description": "Mở lại sổ tay · Bản xuất của trạm cân · Chạy lại từ đầu"
+    },
+    {
+      "slug": "stats-ds-0-2-neu-da-hoc-pandas",
+      "name": "0.2 If you already know pandas from Python Ch10 or ML Ch4: the five habits this course adds",
+      "level": "BEGINNER",
+      "description": "Ai biến mất khỏi bảng? · Số phút trên hoá đơn · Hai báo cáo lệch nhau · Báo cáo ca chạy lại được"
+    },
+    {
+      "slug": "stats-ds-1-1-loai-cau-hoi",
+      "name": "1.1 Six kinds of questions: descriptive, exploratory, inferential, predictive, causal, mechanistic",
+      "level": "BEGINNER",
+      "description": "Tín hiệu đến muộn · Sáu yêu cầu của quản lý · Lệch cơ cấu tuyến giao"
+    },
+    {
+      "slug": "stats-ds-1-2-loai-du-lieu",
+      "name": "1.2 Types of data and measurement scales",
+      "level": "BEGINNER",
+      "description": "Đổi thang đo, điều gì giữ nguyên? · Mức đánh giá trên phiếu · Qua ngày ở cổng kho"
+    },
+    {
+      "slug": "stats-ds-1-3-sinh-du-lieu",
+      "name": "1.3 How data is generated: sampling, selection bias and survivorship bias",
+      "level": "BEGINNER",
+      "description": "Chỉ thấy người về đích · Rút phiếu không hoàn lại · Những máy vắng khỏi sổ sửa"
+    },
+    {
+      "slug": "stats-ds-1-4-tidy-data",
+      "name": "1.4 Tidy data and a reproducible project layout",
+      "level": "BEGINNER",
+      "description": "Phép nối làm tăng số dòng · Mỗi dòng một lần đo · Số người bị đếm trùng"
+    },
+    {
+      "slug": "stats-ds-1-5-khao-sat",
+      "name": "1.5 Designing surveys and questionnaires: sampling frames, question wording and response bias",
+      "level": "BEGINNER",
+      "description": "Điểm giữa che hai ý kiến · Câu hỏi được bỏ qua · Câu hỏi khen sẵn · Khán giả chưa trả lời"
+    },
+    {
+      "slug": "stats-ds-2-1-thong-ke-mo-ta",
+      "name": "2.1 Descriptive statistics that survive outliers: median, IQR, MAD, trimmed mean",
+      "level": "BEGINNER",
+      "description": "Một kiện hàng nặng · Hai mép hộp · Một chữ số thừa"
+    },
+    {
+      "slug": "stats-ds-2-2-phan-phoi-ngoai-le",
+      "name": "2.2 Distributions, skew and outliers: errors or the most important rows?",
+      "level": "BEGINNER",
+      "description": "Bậc thang ở ngưỡng tải · Dời mép cột · Máy chạy chậm"
+    },
+    {
+      "slug": "stats-ds-2-3-du-lieu-thieu",
+      "name": "2.3 Missing data: MCAR, MAR, MNAR and what to do about each",
+      "level": "BEGINNER",
+      "description": "Ô đo bỏ trống · Điền theo nhóm · Thời gian chờ bị giấu"
+    },
+    {
+      "slug": "stats-ds-2-4-hai-bien",
+      "name": "2.4 Relationships between two variables, and Simpson’s paradox",
+      "level": "BEGINNER",
+      "description": "Đường đáp ứng cong · Hai số đo cùng lượt · Đội thắng khi gộp"
+    },
+    {
+      "slug": "stats-ds-2-5-eda-sql",
+      "name": "2.5 EDA in SQL with PostgreSQL and DuckDB",
+      "level": "BEGINNER",
+      "description": "Bộ lọc bên ngoài · Chia khoảng như truy vấn · Khoảng trống trên lịch"
+    },
+    {
+      "slug": "stats-ds-2-6-du-lieu-lon",
+      "name": "2.6 EDA when data is bigger than RAM: DuckDB, Polars, sampling and chunked reading",
+      "level": "BEGINNER",
+      "description": "Hai lô dữ liệu · Một chỗ trong mẫu kiểm · Nhóm nhỏ trong đợt kiểm · Kiểm chất lượng theo luồng"
+    },
+    {
+      "slug": "stats-ds-3-1-ngu-phap-do-hoa",
+      "name": "3.1 The grammar of graphics: data, aesthetics, geometry",
+      "level": "INTERMEDIATE",
+      "description": "Mỗi cửa hàng một điểm · Mỗi trạm một chấm · Các ô dùng chung thước"
+    },
+    {
+      "slug": "stats-ds-3-2-chon-bieu-do",
+      "name": "3.2 Choosing a chart for the question: comparison, distribution, relationship, composition, change",
+      "level": "INTERMEDIATE",
+      "description": "Ngày nào đông hơn? · Chọn hình theo câu hỏi · Đường giới hạn sức chứa"
+    },
+    {
+      "slug": "stats-ds-3-3-bieu-do-noi-doi",
+      "name": "3.3 How charts lie: truncated axes, dual axes, cherry-picked ranges",
+      "level": "INTERMEDIATE",
+      "description": "Cột cao gấp đôi? · Hai thước trên cùng trang · Chọn ngày đầu có lợi"
+    },
+    {
+      "slug": "stats-ds-3-4-mau-tiep-can",
+      "name": "3.4 Color, labels and accessibility",
+      "level": "INTERMEDIATE",
+      "description": "Đọc được khi in xám · Bảng màu cho bảng tin · Chữ trên cột màu"
+    },
+    {
+      "slug": "stats-ds-3-5-tuong-tac",
+      "name": "3.5 Interactive charts with Plotly and a note on dashboards",
+      "level": "INTERMEDIATE",
+      "description": "Phóng to hay lọc? · Nhãn khi trỏ vào điểm · Con số cạnh bộ lọc · Bảng theo dõi thời gian giao"
+    },
+    {
+      "slug": "stats-ds-4-1-phan-phoi-mau",
+      "name": "4.1 Sampling distributions by simulation",
+      "level": "INTERMEDIATE",
+      "description": "Mọi cặp có thể rút · Phân phối của các trung bình · Ước lượng lệch bao nhiêu lần?"
+    },
+    {
+      "slug": "stats-ds-4-2-clt",
+      "name": "4.2 The central limit theorem and the standard error",
+      "level": "INTERMEDIATE",
+      "description": "Trung bình ổn định hơn · Từ độ phân tán tới sai số chuẩn · Sự cố hiếm kéo dài"
+    },
+    {
+      "slug": "stats-ds-4-3-bootstrap",
+      "name": "4.3 The bootstrap: confidence intervals without formulas",
+      "level": "INTERMEDIATE",
+      "description": "Một lượt trả hàng hiếm gặp · Hai đầu khoảng bootstrap · Một phiếu làm đổi kết quả"
+    },
+    {
+      "slug": "stats-ds-4-4-khoang-tin-cay",
+      "name": "4.4 Confidence intervals: what \"95%\" really means",
+      "level": "INTERMEDIATE",
+      "description": "Khoảng nào chứa giá trị thật? · Bốn lần kiểm chưa thấy lỗi · Mức tăng đủ để triển khai? · Ước lượng chính xác đến đâu?"
+    }
+  ]
+}

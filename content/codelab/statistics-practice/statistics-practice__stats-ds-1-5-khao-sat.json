@@ -1,0 +1,435 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-1-5-khao-sat",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-1-5-khao-sat"
+  },
+  "exercises": [
+    {
+      "title": "A quiet middle",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A library asks readers to rate lighting from 1 to 5. The central choice is 3. The two branches send every answer to the manager.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>sum(a) == sum(b)</code>, <code>a.count(3)</code>, <code>b.count(3)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Thư viện mời độc giả chấm ánh sáng từ 1 đến 5, với 3 là mức giữa. Hai chi nhánh gửi đủ phiếu cho quản lý.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>sum(a) == sum(b)</code>, <code>a.count(3)</code>, <code>b.count(3)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Separate the score from its frequency.|||Bạn tách điểm số khỏi số lần xuất hiện.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "a = [3, 3, 3, 3]\nb = [1, 1, 5, 5]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "a = [3, 3, 3, 3]\nb = [1, 1, 5, 5]\n\ndef predict():\n    return (True, 4, 0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Both means are 3, yet nobody in B picked 3. The manager can look for uneven lighting in B. A single mean would hide that split.</p>",
+      "solutionExplanationHtmlVi": "<p>Cả hai trung bình đều là 3 nhưng ở B chẳng ai chọn 3. Quản lý có thể kiểm tra xem ánh sáng ở B có chỗ quá tối hoặc quá sáng không. Chỉ nhìn trung bình sẽ bỏ qua sự phân cực này.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · sum(a) == sum(b) · Separate the score from its frequency.",
+              "vi": "predict()[0] · sum(a) == sum(b) · Bạn tách điểm số khỏi số lần xuất hiện."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · a.count(3) · Separate the score from its frequency.",
+              "vi": "predict()[1] · a.count(3) · Bạn tách điểm số khỏi số lần xuất hiện."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · b.count(3) · Separate the score from its frequency.",
+              "vi": "predict()[2] · b.count(3) · Bạn tách điểm số khỏi số lần xuất hiện."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Separate the score from its frequency.",
+              "vi": "predict() · Bạn tách điểm số khỏi số lần xuất hiện."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, 4, 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Different distributions can have equal sums.|||Hai phân bố khác nhau vẫn có thể cùng tổng."
+        },
+        {
+          "loi": "A mean need not appear in the answers.|||Trung bình có thể vắng khỏi các câu trả lời."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A skipped question",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A canoe rental survey asks about the life jacket only if the customer wore one. The owner wants to distinguish a skipped question from silence after seeing it.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>tally(forms)</code> in <code>main.py</code>. Each tuple has (wore as bool, score as int 1 to 5 or None). Ignore scores for nonwearers. Return (eligible, unanswered among eligible, counts for scores 1 to 5) with two ints and a list of five ints. Empty gives zeros.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import tally; print(tally([(False, None), (True, None), (True, 3)]))\"</code>. Expect <code>(2, 1, [0, 0, 1, 0, 0])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phiếu thuê xuồng chỉ hỏi về áo phao nếu khách đã mặc. Chủ bến muốn tách trường hợp bỏ qua theo hướng dẫn khỏi trường hợp thấy câu hỏi mà không trả lời.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>tally(forms)</code> trong <code>main.py</code>. Mỗi bộ trong <code>forms</code> gồm cờ đã mặc áo kiểu bool và điểm nguyên từ 1 đến 5 hoặc None. Bỏ qua điểm của người chưa mặc. Trả tuple số người đủ điều kiện, số người trong nhóm đó bỏ trống và danh sách số phiếu ở từng mức từ 1 đến 5, tất cả là int. Rỗng cho các số đếm 0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import tally; print(tally([(False, None), (True, None), (True, 3)]))\"</code>. Kết quả cần thấy là <code>(2, 1, [0, 0, 1, 0, 0])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "tally([(False, None), (True, None), (True, 3)])",
+          "output": "(2, 1, [0, 0, 1, 0, 0])"
+        },
+        {
+          "input": "tally([(True, 5), (True, 5)])",
+          "output": "(2, 0, [0, 0, 0, 0, 2])"
+        },
+        {
+          "input": "tally([])",
+          "output": "(0, 0, [0, 0, 0, 0, 0])"
+        }
+      ],
+      "hintsJson": [
+        "Apply the skip rule before counting blanks.|||Bạn áp dụng quy tắc bỏ qua trước khi đếm ô trống.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def tally(forms):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def tally(forms):\n    scores = [s for wore, s in forms if wore]\n    return len(scores), scores.count(None), [scores.count(i) for i in range(1, 6)]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Only one of two eligible customers answered. The owner can report a 50% item response rate. She should check why the other wearer left the item blank.</p>",
+      "solutionExplanationHtmlVi": "<p>Chỉ 1/2 khách đủ điều kiện trả lời. Chủ bến có thể báo tỷ lệ trả lời câu này là 50 %. Chị cần hỏi vì sao người còn lại bỏ trống.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tally([(False, None), (True, None), (True, 3)]) · Apply the skip rule before counting blanks.",
+              "vi": "tally([(False, None), (True, None), (True, 3)]) · Bạn áp dụng quy tắc bỏ qua trước khi đếm ô trống."
+            },
+            "goi": "tally([(False, None), (True, None), (True, 3)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 1, [0, 0, 1, 0, 0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tally([(True, 5), (True, 5)]) · Apply the skip rule before counting blanks.",
+              "vi": "tally([(True, 5), (True, 5)]) · Bạn áp dụng quy tắc bỏ qua trước khi đếm ô trống."
+            },
+            "goi": "tally([(True, 5), (True, 5)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 0, [0, 0, 0, 0, 2])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tally([]) · Apply the skip rule before counting blanks.",
+              "vi": "tally([]) · Bạn áp dụng quy tắc bỏ qua trước khi đếm ô trống."
+            },
+            "goi": "tally([])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0, [0, 0, 0, 0, 0])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Including everyone adds ineligible blanks.|||Tính mọi người sẽ thêm ô trống do bỏ qua đúng hướng dẫn."
+        },
+        {
+          "loi": "Filling blanks with 3 adds neutral votes.|||Điền 3 vào ô trống sẽ thêm phiếu trung lập."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A glowing question",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A gym asks “How good were our excellent towels and showers?” A pilot splits the question into two neutral items about the last visit. The manager wants separate results.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>rates(forms)</code> in <code>main.py</code>. Each tuple is (towel, shower), with 1 for good, 0 for poor and None for no reply. Return a tuple of two float shares of good answers among replies to each item. Use None for an item with no replies, including empty input.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import rates; print(rates([(1, 0), (None, 1)]))\"</code>. Expect <code>(1.0, 0.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phòng tập hỏi “Bạn thấy khăn và vòi tắm tuyệt vời của chúng tôi tốt đến đâu?” Khi thử phiếu, nhân viên tách thành hai câu trung tính về lần đến gần nhất. Quản lý muốn xem riêng từng kết quả.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>rates(forms)</code> trong <code>main.py</code>. Mỗi bộ trong <code>forms</code> gồm đánh giá khăn rồi vòi tắm, với 1 là tốt, 0 là kém và None là chưa trả lời. Trả tuple hai tỷ lệ tốt kiểu float trên số người trả lời từng câu. Câu vắng trả lời nhận None, kể cả khi đầu vào rỗng.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import rates; print(rates([(1, 0), (None, 1)]))\"</code>. Kết quả cần thấy là <code>(1.0, 0.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "rates([(1, 0), (None, 1)])",
+          "output": "(1.0, 0.5)"
+        },
+        {
+          "input": "rates([(0, None)])",
+          "output": "(0.0, None)"
+        },
+        {
+          "input": "rates([])",
+          "output": "(None, None)"
+        }
+      ],
+      "hintsJson": [
+        "Keep a denominator for each item.|||Bạn giữ mẫu số riêng cho từng câu.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rates(forms):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rates(forms):\n    def share(i):\n        replies = [f[i] for f in forms if f[i] is not None]\n        return sum(replies) / len(replies) if replies else None\n    return share(0), share(1)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One towel reply is positive, while only half the shower replies are. The manager can inspect showers first. The towel figure rests on a single answer.</p>",
+      "solutionExplanationHtmlVi": "<p>Phiếu duy nhất về khăn đánh giá tốt, còn vòi tắm chỉ đạt 50 %. Quản lý có thể kiểm tra vòi tắm trước. Chị cần thêm phản hồi về khăn để có cơ sở quyết định.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rates([(1, 0), (None, 1)]) · Keep a denominator for each item.",
+              "vi": "rates([(1, 0), (None, 1)]) · Bạn giữ mẫu số riêng cho từng câu."
+            },
+            "goi": "rates([(1, 0), (None, 1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rates([(0, None)]) · Keep a denominator for each item.",
+              "vi": "rates([(0, None)]) · Bạn giữ mẫu số riêng cho từng câu."
+            },
+            "goi": "rates([(0, None)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rates([]) · Keep a denominator for each item.",
+              "vi": "rates([]) · Bạn giữ mẫu số riêng cho từng câu."
+            },
+            "goi": "rates([])",
+            "saiSo": 1e-8,
+            "mongDoi": "(None, None)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "All forms include unanswered items.|||Đếm mọi phiếu sẽ tính cả câu bỏ trống."
+        },
+        {
+          "loi": "A truth test drops poor ratings.|||Kiểm đúng sai sẽ bỏ đánh giá kém."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The silent audience",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A puppet theatre wants to know whether first-time visitors found the entrance. The ticket list includes everyone, but a survey reached only people who stayed for the show.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>entrance(roster, forms)</code> in <code>main.py</code>. The roster is a list of unique text IDs. Forms are (ID, answer) pairs, at most one per ID, with 1 for easy, 0 for hard and None for skipped. Ignore outside IDs. Return (missing IDs in roster order as a list, reply share, easy share among replies, lowest and highest possible easy shares for the roster). The four shares are floats. Use None when a denominator is zero.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import entrance; print(entrance(['B', 'A', 'C', 'D'], [('A', 1), ('C', 0), ('B', None), ('X', 1)]))\"</code>. Expect <code>(['B', 'D'], 0.5, 0.5, 0.25, 0.75)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà hát múa rối muốn biết khách lần đầu có tìm được lối vào không. Danh sách vé có đủ mọi người, còn phiếu khảo sát chỉ tới tay khách ở lại xem.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>entrance(roster, forms)</code> trong <code>main.py</code>. <code>roster</code> là danh sách mã chuỗi duy nhất. <code>forms</code> gồm các cặp mã và câu trả lời, tối đa một phiếu mỗi mã, với 1 là dễ, 0 là khó và None là bỏ trống. Bỏ qua mã ngoài danh sách. Trả tuple gồm danh sách mã thiếu câu trả lời theo thứ tự gốc, tỷ lệ trả lời, tỷ lệ dễ trong số trả lời, cận dưới và cận trên có thể có của tỷ lệ dễ trên toàn danh sách. Bốn tỷ lệ là float, dùng None khi mẫu số bằng 0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import entrance; print(entrance(['B', 'A', 'C', 'D'], [('A', 1), ('C', 0), ('B', None), ('X', 1)]))\"</code>. Kết quả cần thấy là <code>(['B', 'D'], 0.5, 0.5, 0.25, 0.75)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "entrance(['B', 'A', 'C', 'D'], [('A', 1), ('C', 0), ('B', None), ('X', 1)])",
+          "output": "(['B', 'D'], 0.5, 0.5, 0.25, 0.75)"
+        },
+        {
+          "input": "entrance(['A'], [])",
+          "output": "(['A'], 0.0, None, 0.0, 1.0)"
+        },
+        {
+          "input": "entrance([], [])",
+          "output": "([], None, None, None, None)"
+        }
+      ],
+      "hintsJson": [
+        "Try assigning all unknown answers first to hard and then to easy.|||Bạn thử xếp toàn bộ câu chưa biết vào mức khó rồi chuyển hết sang mức dễ.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def entrance(roster, forms):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def entrance(roster, forms):\n    answers = dict(forms)\n    missing = [k for k in roster if answers.get(k) is None]\n    n = len(roster)\n    if not n:\n        return [], None, None, None, None\n    replied = n - len(missing)\n    yes = sum(answers.get(k) == 1 for k in roster)\n    return missing, replied / n, yes / replied if replied else None, yes / n, (yes + len(missing)) / n\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One of four visitors said easy and two answers are missing. The theatre can only bound the full share between 25% and 75%. A follow-up with B and D could narrow the range.</p>",
+      "solutionExplanationHtmlVi": "<p>Có 1/4 khách chọn dễ và 2 người chưa trả lời. Nhà hát chỉ có thể khoanh tỷ lệ toàn nhóm từ 25 % đến 75 %. Liên hệ lại B và D sẽ giúp thu hẹp khoảng này.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "entrance(['B', 'A', 'C', 'D'], [('A', 1), ('C', 0), ('B', None), ('X', 1)]) · Try assigning all unknown answers first to hard and then to easy.",
+              "vi": "entrance(['B', 'A', 'C', 'D'], [('A', 1), ('C', 0), ('B', None), ('X', 1)]) · Bạn thử xếp toàn bộ câu chưa biết vào mức khó rồi chuyển hết sang mức dễ."
+            },
+            "goi": "entrance(['B', 'A', 'C', 'D'], [('A', 1), ('C', 0), ('B', None), ('X', 1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(['B', 'D'], 0.5, 0.5, 0.25, 0.75)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "entrance(['A'], []) · Try assigning all unknown answers first to hard and then to easy.",
+              "vi": "entrance(['A'], []) · Bạn thử xếp toàn bộ câu chưa biết vào mức khó rồi chuyển hết sang mức dễ."
+            },
+            "goi": "entrance(['A'], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "(['A'], 0.0, None, 0.0, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "entrance([], []) · Try assigning all unknown answers first to hard and then to easy.",
+              "vi": "entrance([], []) · Bạn thử xếp toàn bộ câu chưa biết vào mức khó rồi chuyển hết sang mức dễ."
+            },
+            "goi": "entrance([], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "([], None, None, None, None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "entrance(['X'], [('X', 0)]) · Try assigning all unknown answers first to hard and then to easy.",
+              "vi": "entrance(['X'], [('X', 0)]) · Bạn thử xếp toàn bộ câu chưa biết vào mức khó rồi chuyển hết sang mức dễ."
+            },
+            "goi": "entrance(['X'], [('X', 0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "([], 1.0, 0.0, 0.0, 0.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting only absent forms loses skipped items.|||Chỉ đếm phiếu vắng sẽ bỏ sót câu trống."
+        },
+        {
+          "loi": "Using replies as the lower-bound denominator ignores silent visitors.|||Chia cho số trả lời ở cận dưới sẽ bỏ qua người im lặng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

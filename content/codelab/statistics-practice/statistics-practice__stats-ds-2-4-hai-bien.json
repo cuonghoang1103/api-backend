@@ -1,0 +1,342 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-2-4-hai-bien",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-2-4-hai-bien"
+  },
+  "exercises": [
+    {
+      "title": "A curved response",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A music technician turns a dial through three levels. Pearson measures a linear link, while Spearman uses the ranks of the same pairs. The meter rises each time, but the steps in power vary.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>y[2] - y[1]</code>, <code>round(correlation(x, y), 2)</code>, <code>round(correlation(x, ranks), 2)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kỹ thuật viên âm thanh xoay núm qua ba mức. Pearson đo quan hệ tuyến tính, còn Spearman dùng thứ hạng của cùng các cặp số. Công suất luôn tăng nhưng mỗi bước tăng một lượng khác nhau.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>y[2] - y[1]</code>, <code>round(correlation(x, y), 2)</code>, <code>round(correlation(x, ranks), 2)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Compare the raw gaps with the gaps between ranks.|||Bạn so khoảng cách giữa số đo gốc với khoảng cách giữa các hạng.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from statistics import correlation\nx = [1, 2, 3]\ny = [2, 4, 10]\nranks = [sorted(y).index(v) + 1 for v in y]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from statistics import correlation\nx = [1, 2, 3]\ny = [2, 4, 10]\nranks = [sorted(y).index(v) + 1 for v in y]\n\ndef predict():\n    return (6, 0.96, 1.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The ranks match, but the power steps are 2 and 6. The technician can use the rank order on these points. A straight-line rule would miss the larger second jump.</p>",
+      "solutionExplanationHtmlVi": "<p>Thứ hạng trùng nhau dù công suất tăng lần lượt 2 và 6 đơn vị. Kỹ thuật viên có thể dùng thứ hạng để so ba mức này. Quy luật tuyến tính sẽ bỏ qua bước nhảy lớn hơn ở lần thứ hai.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · y[2] - y[1] · Compare the raw gaps with the gaps between ranks.",
+              "vi": "predict()[0] · y[2] - y[1] · Bạn so khoảng cách giữa số đo gốc với khoảng cách giữa các hạng."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "6"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · round(correlation(x, y), 2) · Compare the raw gaps with the gaps between ranks.",
+              "vi": "predict()[1] · round(correlation(x, y), 2) · Bạn so khoảng cách giữa số đo gốc với khoảng cách giữa các hạng."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.96"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · round(correlation(x, ranks), 2) · Compare the raw gaps with the gaps between ranks.",
+              "vi": "predict()[2] · round(correlation(x, ranks), 2) · Bạn so khoảng cách giữa số đo gốc với khoảng cách giữa các hạng."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Compare the raw gaps with the gaps between ranks.",
+              "vi": "predict() · Bạn so khoảng cách giữa số đo gốc với khoảng cách giữa các hạng."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(6, 0.96, 1.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Equal dial steps need not give equal power steps.|||Bước xoay đều chưa chắc cho công suất tăng đều."
+        },
+        {
+          "loi": "Ranks can match on a curve.|||Thứ hạng vẫn có thể trùng nhau trên đường cong."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Paired readings",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A distillery compares an old meter and a new meter on each batch. The technician wants Pearson correlation on batches measured by both.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>pearson(pairs)</code> in <code>main.py</code>. Pairs contain readings in liters as numbers or None. Drop incomplete pairs. Return Pearson’s r as a float, or None for fewer than two pairs or either constant column.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import pearson; print(pearson([(1, 3), (2, 2), (3, 1), (None, 5)]))\"</code>. Expect <code>-1.0</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng chưng cất so đồng hồ cũ và mới trên từng mẻ. Kỹ thuật viên cần hệ số tương quan Pearson với những mẻ có đủ hai số đo.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>pearson(pairs)</code> trong <code>main.py</code>. Mỗi cặp trong <code>pairs</code> gồm hai số đo theo lít hoặc None. Bỏ cặp thiếu. Trả hệ số Pearson r kiểu float hoặc None nếu còn dưới 2 cặp hay một cột có giá trị cố định.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import pearson; print(pearson([(1, 3), (2, 2), (3, 1), (None, 5)]))\"</code>. Kết quả cần thấy là <code>-1.0</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "pearson([(1, 3), (2, 2), (3, 1), (None, 5)])",
+          "output": "-1.0"
+        },
+        {
+          "input": "pearson([(1, 1), (2, 4), (3, 1)])",
+          "output": "0.0"
+        },
+        {
+          "input": "pearson([(2, 1), (2, 4)])",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Center each column and normalize the sum of paired products.|||Bạn trừ trung bình từng cột rồi chuẩn hoá tổng tích theo cặp.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def pearson(pairs):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def pearson(pairs):\n    data = [(x, y) for x, y in pairs if x is not None and y is not None]\n    if len(data) < 2:\n        return None\n    a, b = zip(*data)\n    avg_a, avg_b = sum(a) / len(a), sum(b) / len(b)\n    u = [x - avg_a for x in a]\n    v = [y - avg_b for y in b]\n    scale = (sum(x*x for x in u) * sum(y*y for y in v)) ** 0.5\n    return sum(x*y for x, y in zip(u, v)) / scale if scale else None\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The complete pairs lie on a falling line. The technician should check whether one meter is wired backwards. Correlation alone cannot tell which reading is correct.</p>",
+      "solutionExplanationHtmlVi": "<p>Các cặp đủ số đo nằm trên đường thẳng đi xuống. Kỹ thuật viên có thể kiểm tra xem có đồng hồ nào đấu ngược không. Hệ số tương quan riêng lẻ chưa cho biết đồng hồ nào đo đúng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "pearson([(1, 3), (2, 2), (3, 1), (None, 5)]) · Center each column and normalize the sum of paired products.",
+              "vi": "pearson([(1, 3), (2, 2), (3, 1), (None, 5)]) · Bạn trừ trung bình từng cột rồi chuẩn hoá tổng tích theo cặp."
+            },
+            "goi": "pearson([(1, 3), (2, 2), (3, 1), (None, 5)])",
+            "saiSo": 1e-8,
+            "mongDoi": "-1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "pearson([(1, 1), (2, 4), (3, 1)]) · Center each column and normalize the sum of paired products.",
+              "vi": "pearson([(1, 1), (2, 4), (3, 1)]) · Bạn trừ trung bình từng cột rồi chuẩn hoá tổng tích theo cặp."
+            },
+            "goi": "pearson([(1, 1), (2, 4), (3, 1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "0.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "pearson([(2, 1), (2, 4)]) · Center each column and normalize the sum of paired products.",
+              "vi": "pearson([(2, 1), (2, 4)]) · Bạn trừ trung bình từng cột rồi chuẩn hoá tổng tích theo cặp."
+            },
+            "goi": "pearson([(2, 1), (2, 4)])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "pearson([]) · Center each column and normalize the sum of paired products.",
+              "vi": "pearson([]) · Bạn trừ trung bình từng cột rồi chuẩn hoá tổng tích theo cặp."
+            },
+            "goi": "pearson([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using raw products ignores each column’s center.|||Nhân số đo gốc sẽ bỏ qua tâm từng cột."
+        },
+        {
+          "loi": "Sorting a column breaks the pairs.|||Sắp riêng một cột sẽ phá cặp số đo."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The pooled winner",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>Two repair crews handle easy and hard faults in different proportions. The manager wants to see whether the pooled success gap reverses when each fault type gets equal weight.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>crews(rows)</code> in <code>main.py</code>. Each row gives integer counts (A successes, A jobs, B successes, B jobs) for one fault type, with positive job counts. Return (pooled A minus B, equal-weight mean of type gaps) as float fractions. Empty gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import crews; print(crews([(2, 2, 6, 8), (2, 8, 0, 2)]))\"</code>. Expect <code>(-0.2, 0.25)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hai đội sửa máy nhận tỷ lệ ca dễ và khó khác nhau. Quản lý muốn xem chênh lệch tỷ lệ sửa thành công có đổi dấu khi mỗi loại lỗi có trọng số bằng nhau không.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>crews(rows)</code> trong <code>main.py</code>. Mỗi bộ trong <code>rows</code> cho số ca thành công và tổng ca của A rồi của B theo một loại lỗi, đều là int với tổng ca dương. Trả tuple chênh lệch tỷ lệ A trừ B khi gộp và trung bình đều các chênh lệch theo loại, kiểu float. Rỗng cho None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import crews; print(crews([(2, 2, 6, 8), (2, 8, 0, 2)]))\"</code>. Kết quả cần thấy là <code>(-0.2, 0.25)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "crews([(2, 2, 6, 8), (2, 8, 0, 2)])",
+          "output": "(-0.2, 0.25)"
+        },
+        {
+          "input": "crews([(1, 2, 1, 4)])",
+          "output": "(0.25, 0.25)"
+        },
+        {
+          "input": "crews([(1, 1, 0, 1), (0, 3, 0, 3)])",
+          "output": "(0.25, 0.5)"
+        }
+      ],
+      "hintsJson": [
+        "Check the two success rates within each type first.|||Bạn kiểm tỷ lệ thành công của từng đội trong mỗi loại lỗi trước.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def crews(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def crews(rows):\n    if not rows:\n        return None\n    s, n, t, m = map(sum, zip(*rows))\n    return (s * m - t * n) / (n * m), sum(a / x - b / y for a, x, b, y in rows) / len(rows)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A leads by 25 points in each type, yet trails by 20 points overall. The manager can compare the crews at a common mix. The pooled ranking alone would reward the crew with easier jobs.</p>",
+      "solutionExplanationHtmlVi": "<p>A dẫn 25 điểm phần trăm ở từng loại nhưng thua 20 điểm khi gộp. Quản lý có thể so hai đội với cùng cơ cấu ca. Nếu chỉ xếp hạng theo số gộp, đội nhận nhiều ca dễ sẽ được lợi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "crews([(2, 2, 6, 8), (2, 8, 0, 2)]) · Check the two success rates within each type first.",
+              "vi": "crews([(2, 2, 6, 8), (2, 8, 0, 2)]) · Bạn kiểm tỷ lệ thành công của từng đội trong mỗi loại lỗi trước."
+            },
+            "goi": "crews([(2, 2, 6, 8), (2, 8, 0, 2)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(-0.2, 0.25)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "crews([(1, 2, 1, 4)]) · Check the two success rates within each type first.",
+              "vi": "crews([(1, 2, 1, 4)]) · Bạn kiểm tỷ lệ thành công của từng đội trong mỗi loại lỗi trước."
+            },
+            "goi": "crews([(1, 2, 1, 4)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.25, 0.25)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "crews([(1, 1, 0, 1), (0, 3, 0, 3)]) · Check the two success rates within each type first.",
+              "vi": "crews([(1, 1, 0, 1), (0, 3, 0, 3)]) · Bạn kiểm tỷ lệ thành công của từng đội trong mỗi loại lỗi trước."
+            },
+            "goi": "crews([(1, 1, 0, 1), (0, 3, 0, 3)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.25, 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "crews([]) · Check the two success rates within each type first.",
+              "vi": "crews([]) · Bạn kiểm tỷ lệ thành công của từng đội trong mỗi loại lỗi trước."
+            },
+            "goi": "crews([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Averaging type rates first loses the actual mix.|||Lấy trung bình tỷ lệ theo loại trước sẽ mất cơ cấu thật."
+        },
+        {
+          "loi": "Weighting by A jobs changes the comparison.|||Lấy số ca của A làm trọng số sẽ đổi phép so."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

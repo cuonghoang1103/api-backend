@@ -1,0 +1,322 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-1-2-loai-du-lieu",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-1-2-loai-du-lieu"
+  },
+  "exercises": [
+    {
+      "title": "What survives a change of scale?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A greenhouse records two temperatures in degrees Celsius and two watering times in minutes. The assistant adds 10 degrees to both readings for a scale test and converts both times into seconds.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>(b + 10) - (a + 10)</code>, <code>(b + 10) / (a + 10)</code>, <code>(60 * y) / (60 * x)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà kính ghi hai nhiệt độ theo °C và hai thời lượng tưới theo phút. Nhân viên thử dời cả hai mốc nhiệt thêm 10 °C rồi đổi thời lượng sang giây.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>(b + 10) - (a + 10)</code>, <code>(b + 10) / (a + 10)</code>, <code>(60 * y) / (60 * x)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Compare adding a constant with multiplying by one.|||Bạn so việc cộng cùng một hằng số với nhân cùng một hệ số.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "a, b = 10, 20\nx, y = 2, 4\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "a, b = 10, 20\nx, y = 2, 4\n\ndef predict():\n    return (10, 1.5, 2.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The temperature gap stays at 10, but its ratio changes. The grower can compare temperature differences on this interval scale. Watering time has a true zero, so twice as long still makes sense.</p>",
+      "solutionExplanationHtmlVi": "<p>Chênh lệch nhiệt vẫn là 10 °C dù tỷ số đã đổi. Chủ vườn có thể so hiệu nhiệt độ trên thang khoảng này. Thời gian tưới có mốc 0 thực nên cách nói lâu gấp đôi vẫn có nghĩa.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · (b + 10) - (a + 10) · Compare adding a constant with multiplying by one.",
+              "vi": "predict()[0] · (b + 10) - (a + 10) · Bạn so việc cộng cùng một hằng số với nhân cùng một hệ số."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "10"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · (b + 10) / (a + 10) · Compare adding a constant with multiplying by one.",
+              "vi": "predict()[1] · (b + 10) / (a + 10) · Bạn so việc cộng cùng một hằng số với nhân cùng một hệ số."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · (60 * y) / (60 * x) · Compare adding a constant with multiplying by one.",
+              "vi": "predict()[2] · (60 * y) / (60 * x) · Bạn so việc cộng cùng một hằng số với nhân cùng một hệ số."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "2.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Compare adding a constant with multiplying by one.",
+              "vi": "predict() · Bạn so việc cộng cùng một hằng số với nhân cùng một hệ số."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(10, 1.5, 2.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A shift cancels in a difference.|||Dời cùng một lượng sẽ giữ nguyên hiệu."
+        },
+        {
+          "loi": "A shift changes the ratio.|||Dời mốc làm đổi tỷ số."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Levels on a form",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A choir asks singers about rehearsal pace using ordered labels. Unlike the names of the voice sections, the pace labels have a rank. The conductor wants the middle response even if the codes change.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>middle(labels)</code> in <code>main.py</code>. Given a list of strings ordered by meaning <code>slow</code>, <code>fine</code>, <code>fast</code> from low to high, return the middle label after sorting by that order. For even size take the lower middle. Empty gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import middle; print(repr(middle(['fast', 'slow', 'fine'])))\"</code>. Expect <code>'fine'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dàn hợp xướng hỏi ca sĩ về tốc độ tập. Tên bè chỉ dùng để phân loại, còn các nhãn tốc độ có thứ tự. Nhạc trưởng muốn tìm câu trả lời ở giữa kể cả khi đổi mã nhãn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>middle(labels)</code> trong <code>main.py</code>. Danh sách <code>labels</code> chỉ chứa các chuỗi <code>slow</code>, <code>fine</code>, <code>fast</code> theo thứ tự ý nghĩa từ thấp đến cao. Trả nhãn giữa sau khi xếp theo thứ tự này. Nếu số lượng chẵn, lấy nhãn thấp hơn trong hai nhãn giữa. Rỗng cho None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import middle; print(repr(middle(['fast', 'slow', 'fine'])))\"</code>. Kết quả cần thấy là <code>'fine'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "middle(['fast', 'slow', 'fine'])",
+          "output": "'fine'"
+        },
+        {
+          "input": "middle(['fast', 'slow'])",
+          "output": "'slow'"
+        },
+        {
+          "input": "middle([])",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Use the stated rank rather than the spelling.|||Bạn dựa vào thứ hạng của nhãn thay vì cách viết.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def middle(labels):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def middle(labels):\n    order = [\"slow\", \"fine\", \"fast\"]\n    ranked = sorted(labels, key=order.index)\n    return ranked[(len(ranked) - 1) // 2] if ranked else None\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The middle singer chooses fine. The conductor can keep the pace for now. The two extremes still deserve a look before the next rehearsal.</p>",
+      "solutionExplanationHtmlVi": "<p>Phiếu giữa ghi tốc độ vừa phải. Nhạc trưởng có thể tạm giữ nhịp tập. Trước buổi sau, anh nên xem thêm hai ý kiến ở hai đầu thang.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "middle(['fast', 'slow', 'fine']) · Use the stated rank rather than the spelling.",
+              "vi": "middle(['fast', 'slow', 'fine']) · Bạn dựa vào thứ hạng của nhãn thay vì cách viết."
+            },
+            "goi": "middle(['fast', 'slow', 'fine'])",
+            "saiSo": 1e-8,
+            "mongDoi": "'fine'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "middle(['fast', 'slow']) · Use the stated rank rather than the spelling.",
+              "vi": "middle(['fast', 'slow']) · Bạn dựa vào thứ hạng của nhãn thay vì cách viết."
+            },
+            "goi": "middle(['fast', 'slow'])",
+            "saiSo": 1e-8,
+            "mongDoi": "'slow'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "middle([]) · Use the stated rank rather than the spelling.",
+              "vi": "middle([]) · Bạn dựa vào thứ hạng của nhãn thay vì cách viết."
+            },
+            "goi": "middle([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Alphabetical order changes the ranking.|||Xếp theo chữ cái làm đổi thứ hạng."
+        },
+        {
+          "loi": "The upper middle changes even cases.|||Lấy nhãn giữa phía trên làm đổi kết quả khi số phiếu chẵn."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Midnight at the gate",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A depot counts drivers by local day, but its event log uses UTC. Several scans can belong to one driver on the same day.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>drivers(events)</code> in <code>main.py</code>. Each pair is (text driver ID, integer minutes since UTC midnight on day 0). Local time is UTC plus 7 hours. Return a dict from integer local day to distinct driver count as int. Empty gives {}.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import drivers; print(drivers([('A', 1019), ('A', 1020), ('A', 1100), ('B', 1200)]))\"</code>. Expect <code>{0: 1, 1: 2}</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kho đếm tài xế theo ngày địa phương nhưng nhật ký quét thẻ dùng giờ UTC. Một tài xế có thể quét thẻ nhiều lần trong ngày.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>drivers(events)</code> trong <code>main.py</code>. Mỗi cặp trong <code>events</code> gồm mã tài xế dạng chuỗi và số phút nguyên kể từ 0 giờ UTC ngày 0. Giờ địa phương là UTC+7. Trả dict nối số ngày địa phương kiểu int với số tài xế riêng biệt kiểu int. Rỗng cho {}.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import drivers; print(drivers([('A', 1019), ('A', 1020), ('A', 1100), ('B', 1200)]))\"</code>. Kết quả cần thấy là <code>{0: 1, 1: 2}</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "drivers([('A', 1019), ('A', 1020), ('A', 1100), ('B', 1200)])",
+          "output": "{0: 1, 1: 2}"
+        },
+        {
+          "input": "drivers([('X', 2460)])",
+          "output": "{2: 1}"
+        },
+        {
+          "input": "drivers([])",
+          "output": "{}"
+        }
+      ],
+      "hintsJson": [
+        "Convert the clock before making driver-day pairs.|||Bạn đổi giờ trước khi ghép tài xế với ngày.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def drivers(events):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def drivers(events):\n    days = {}\n    for code, minute in events:\n        days.setdefault((minute + 420) // 1440, set()).add(code)\n    return {day: len(ids) for day, ids in days.items()}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Minute 1020 begins local day 1. The depot needs space for 2 drivers that day. Counting scans would suggest 3 arrivals.</p>",
+      "solutionExplanationHtmlVi": "<p>Phút 1020 mở đầu ngày 1 tại kho. Quản lý cần chuẩn bị chỗ cho 2 tài xế trong ngày đó. Đếm lượt quét sẽ khiến anh tưởng có 3 người đến.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "drivers([('A', 1019), ('A', 1020), ('A', 1100), ('B', 1200)]) · Convert the clock before making driver-day pairs.",
+              "vi": "drivers([('A', 1019), ('A', 1020), ('A', 1100), ('B', 1200)]) · Bạn đổi giờ trước khi ghép tài xế với ngày."
+            },
+            "goi": "drivers([('A', 1019), ('A', 1020), ('A', 1100), ('B', 1200)])",
+            "saiSo": 1e-8,
+            "mongDoi": "{0: 1, 1: 2}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "drivers([('X', 2460)]) · Convert the clock before making driver-day pairs.",
+              "vi": "drivers([('X', 2460)]) · Bạn đổi giờ trước khi ghép tài xế với ngày."
+            },
+            "goi": "drivers([('X', 2460)])",
+            "saiSo": 1e-8,
+            "mongDoi": "{2: 1}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "drivers([]) · Convert the clock before making driver-day pairs.",
+              "vi": "drivers([]) · Bạn đổi giờ trước khi ghép tài xế với ngày."
+            },
+            "goi": "drivers([])",
+            "saiSo": 1e-8,
+            "mongDoi": "{}"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "UTC puts late scans on the wrong date.|||Giữ UTC sẽ xếp lượt quét muộn vào sai ngày."
+        },
+        {
+          "loi": "Counting scans repeats drivers.|||Đếm lượt quét sẽ tính trùng tài xế."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

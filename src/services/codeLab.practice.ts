@@ -70,6 +70,7 @@ export const PRACTICE_TRACK_BY_COURSE: Readonly<Record<string, string>> = Object
   'rag-vector-search': 'rag-practice',
   // Courses (24/12/2026): ai-agents — Python thuần (máy chấm 'py'), mô hình giả, content/codelab/agents-practice.
   'ai-agents': 'agents-practice',
+  'statistics-data-science': 'statistics-practice',
   fastapi: 'fastapi-practice',
 });
 
@@ -119,6 +120,7 @@ export const PRACTICE_CATALOG: readonly MucDanhMuc[] = Object.freeze([
   { loai: 'course', ten: 'Docker', courseSlug: 'docker', trackSlug: 'docker-practice' },
   { loai: 'course', ten: 'RAG & Vector Search', courseSlug: 'rag-vector-search', trackSlug: 'rag-practice' },
   { loai: 'course', ten: 'AI Agents', courseSlug: 'ai-agents', trackSlug: 'agents-practice' },
+  { loai: 'course', ten: 'Thống kê và Khoa học dữ liệu', courseSlug: 'statistics-data-science', trackSlug: 'statistics-practice' },
   { loai: 'course', ten: 'FastAPI', courseSlug: 'fastapi', trackSlug: 'fastapi-practice' },
   { loai: 'course', ten: 'Node.js', courseSlug: 'nodejs', trackSlug: 'nodejs-practice' },
   { loai: 'course', ten: 'Forward Deployed Engineer', courseSlug: 'forward-deployed-engineer', trackSlug: 'forward-deployed-engineer-practice' },

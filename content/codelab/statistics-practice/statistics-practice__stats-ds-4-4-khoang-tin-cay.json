@@ -1,0 +1,455 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-4-4-khoang-tin-cay",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-4-4-khoang-tin-cay"
+  },
+  "exercises": [
+    {
+      "title": "Which intervals cover the target?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A calibration lab knows a test block weighs 10 grams. Three repeated trials produce intervals in grams. The technician counts both endpoints as covered.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>hits[0]</code>, <code>sum(hits)</code>, <code>len(hits) - sum(hits)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phòng hiệu chuẩn biết quả cân thử nặng 10 g. Ba lần thử cho ba khoảng theo gam. Kỹ thuật viên tính cả hai đầu khi kiểm xem khoảng có chứa giá trị thật không.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>hits[0]</code>, <code>sum(hits)</code>, <code>len(hits) - sum(hits)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Check the same fixed target in each trial.|||Bạn kiểm cùng một giá trị cố định trong từng lần thử.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "target = 10\nintervals = [(8, 10), (11, 14), (9, 13)]\nhits = [a <= target <= b for a, b in intervals]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "target = 10\nintervals = [(8, 10), (11, 14), (9, 13)]\nhits = [a <= target <= b for a, b in intervals]\n\ndef predict():\n    return (True, 2, 1)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two intervals cover the block weight. The technician can use repeated trials to check the procedure. A 95% confidence level describes long-run coverage under the assumptions, with no probability assigned to this fixed weight in one finished interval.</p>",
+      "solutionExplanationHtmlVi": "<p>Có 2 khoảng chứa khối lượng thật. Kỹ thuật viên có thể lặp nhiều lần để kiểm quy trình. Mức tin cậy 95 % mô tả tỷ lệ bao phủ dài hạn theo giả định của phương pháp, còn khối lượng thật đã cố định khi ta xét một khoảng cụ thể.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · hits[0] · Check the same fixed target in each trial.",
+              "vi": "predict()[0] · hits[0] · Bạn kiểm cùng một giá trị cố định trong từng lần thử."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sum(hits) · Check the same fixed target in each trial.",
+              "vi": "predict()[1] · sum(hits) · Bạn kiểm cùng một giá trị cố định trong từng lần thử."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · len(hits) - sum(hits) · Check the same fixed target in each trial.",
+              "vi": "predict()[2] · len(hits) - sum(hits) · Bạn kiểm cùng một giá trị cố định trong từng lần thử."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the same fixed target in each trial.",
+              "vi": "predict() · Bạn kiểm cùng một giá trị cố định trong từng lần thử."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, 2, 1)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The upper endpoint counts.|||Cận trên cũng được tính."
+        },
+        {
+          "loi": "Counting all intervals ignores misses.|||Đếm mọi khoảng sẽ bỏ qua lần trượt."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "No defects in four checks",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A glass workshop checks independent pieces for cracks. Its old report gives a zero-width interval when no cracks appear. The inspector now uses a Wilson interval with z = 2.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>wilson(cracks, n)</code> in <code>main.py</code>. Given integer counts 0 ≤ cracks ≤ n, return a tuple of float lower and upper proportions, or None when n is 0. Let p = cracks/n and d = 1 + 4/n. Use center (p + 2/n)/d and half-width 2·√(p·(1−p)/n + 1/n²)/d.</li>\n  <li>Round only the endpoints with round(value, 4).</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import wilson; print(wilson(0, 4))\"</code>. Expect <code>(0.0, 0.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng kính kiểm nứt trên các sản phẩm độc lập. Báo cáo cũ cho khoảng rộng 0 khi chưa thấy vết nứt. Nhân viên chuyển sang khoảng Wilson với z = 2.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>wilson(cracks, n)</code> trong <code>main.py</code>. Với số đếm nguyên 0 ≤ <code>cracks</code> ≤ <code>n</code>, trả tuple cận dưới và trên của tỷ lệ kiểu float, hoặc None khi n = 0. Đặt p = cracks/n và d = 1 + 4/n. Dùng tâm (p + 2/n)/d và nửa độ rộng 2·√(p·(1−p)/n + 1/n²)/d.</li>\n  <li>Bạn chỉ làm tròn hai cận bằng round(value, 4) ở bước cuối.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import wilson; print(wilson(0, 4))\"</code>. Kết quả cần thấy là <code>(0.0, 0.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "wilson(0, 4)",
+          "output": "(0.0, 0.5)"
+        },
+        {
+          "input": "wilson(4, 4)",
+          "output": "(0.5, 1.0)"
+        },
+        {
+          "input": "wilson(2, 4)",
+          "output": "(0.1464, 0.8536)"
+        }
+      ],
+      "hintsJson": [
+        "Check the term that remains under the root when the observed rate is zero.|||Bạn xem trong căn còn hạng tử nào khi tỷ lệ quan sát là 0.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def wilson(cracks, n):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def wilson(cracks, n):\n    if not n:\n        return None\n    p = cracks / n\n    d = 1 + 4 / n\n    center = (p + 2 / n) / d\n    margin = 2 * (p * (1 - p) / n + 1 / n**2)**0.5 / d\n    return round(center - margin, 4), round(center + margin, 4)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>With no cracks, the center and half-width are both 0.25. The inspector can report an upper endpoint of 50%. Four checks give little assurance that defects are rare.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi chưa thấy vết nứt, tâm và nửa độ rộng đều bằng 0,25. Nhân viên có thể báo cận trên 50 %. Bốn lần kiểm còn quá ít để yên tâm rằng lỗi hiếm gặp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "wilson(0, 4) · Check the term that remains under the root when the observed rate is zero.",
+              "vi": "wilson(0, 4) · Bạn xem trong căn còn hạng tử nào khi tỷ lệ quan sát là 0."
+            },
+            "goi": "wilson(0, 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "wilson(4, 4) · Check the term that remains under the root when the observed rate is zero.",
+              "vi": "wilson(4, 4) · Bạn xem trong căn còn hạng tử nào khi tỷ lệ quan sát là 0."
+            },
+            "goi": "wilson(4, 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "wilson(2, 4) · Check the term that remains under the root when the observed rate is zero.",
+              "vi": "wilson(2, 4) · Bạn xem trong căn còn hạng tử nào khi tỷ lệ quan sát là 0."
+            },
+            "goi": "wilson(2, 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.1464, 0.8536)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "wilson(0, 0) · Check the term that remains under the root when the observed rate is zero.",
+              "vi": "wilson(0, 0) · Bạn xem trong căn còn hạng tử nào khi tỷ lệ quan sát là 0."
+            },
+            "goi": "wilson(0, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using the observed rate as center drops the correction.|||Dùng tỷ lệ quan sát làm tâm sẽ mất phần hiệu chỉnh."
+        },
+        {
+          "loi": "Ignoring the correction inside the root collapses the interval.|||Bỏ phần hiệu chỉnh trong căn sẽ làm khoảng co lại."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A gain worth shipping?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A ticket office tests two independent checkout flows. The manager needs at least 2 extra payments per 100 visitors and asks for the interval for the difference.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>gain(new, old)</code> in <code>main.py</code>. Each pair is (successes, visitors) as ints with 0 ≤ successes ≤ visitors. Return None if either count of visitors is zero. Otherwise return (lower, upper, meets goal) for new minus old, with float bounds in percentage points and a bool. Use the large-sample approximation with z = 2. For rates p and q and sizes n and m, use SE = √(p·(1−p)/n + q·(1−q)/m). The goal is met if the unrounded lower bound is at least 2 points.</li>\n  <li>Use round(value, 2) only for the final bounds.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import gain; print(gain((600, 1000), (400, 1000)))\"</code>. Expect <code>(15.62, 24.38, True)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Quầy vé thử hai quy trình thanh toán độc lập. Quản lý cần tăng ít nhất 2 lượt thanh toán trên 100 khách và hỏi khoảng cho hiệu hai tỷ lệ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>gain(new, old)</code> trong <code>main.py</code>. <code>new</code> và <code>old</code> là các cặp số nguyên (lượt thành công, số khách) với số thành công từ 0 tới số khách. Trả None nếu một nhóm có 0 khách. Nếu có đủ hai nhóm, trả tuple cận dưới, cận trên kiểu float theo điểm phần trăm và cờ bool đạt mục tiêu cho hiệu mới trừ cũ. Dùng xấp xỉ mẫu lớn với z = 2. Hai tỷ lệ p, q và cỡ nhóm n, m cho SE = √(p·(1−p)/n + q·(1−q)/m). Đạt nếu cận dưới chưa làm tròn từ 2 điểm trở lên.</li>\n  <li>Bạn chỉ làm tròn hai cận cuối bằng round(value, 2).</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import gain; print(gain((600, 1000), (400, 1000)))\"</code>. Kết quả cần thấy là <code>(15.62, 24.38, True)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "gain((600, 1000), (400, 1000))",
+          "output": "(15.62, 24.38, True)"
+        },
+        {
+          "input": "gain((500, 1000), (500, 1000))",
+          "output": "(-4.47, 4.47, False)"
+        },
+        {
+          "input": "gain((0, 0), (3, 5))",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Combine variances before taking the square root.|||Bạn cộng phương sai trước khi lấy căn.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def gain(new, old):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def gain(new, old):\n    a, n = new\n    b, m = old\n    if not n or not m:\n        return None\n    p, q = a / n, b / m\n    se = (p * (1 - p) / n + q * (1 - q) / m)**0.5\n    low = 100 * (p - q - 2 * se)\n    high = 100 * (p - q + 2 * se)\n    return round(low, 2), round(high, 2), low >= 2\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first gap is 20 points and its lower bound is 15.62. The office can meet its rule in this trial. With a gap of 4 points in the last trial, the lower bound falls short.</p>",
+      "solutionExplanationHtmlVi": "<p>Chênh lệch đầu là 20 điểm phần trăm, cận dưới đạt 15,62 điểm. Quầy vé có thể triển khai theo quy tắc đã đặt. Ở lần thử cuối, chênh lệch 4 điểm vẫn cho cận dưới thấp hơn yêu cầu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gain((600, 1000), (400, 1000)) · Combine variances before taking the square root.",
+              "vi": "gain((600, 1000), (400, 1000)) · Bạn cộng phương sai trước khi lấy căn."
+            },
+            "goi": "gain((600, 1000), (400, 1000))",
+            "saiSo": 1e-8,
+            "mongDoi": "(15.62, 24.38, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gain((500, 1000), (500, 1000)) · Combine variances before taking the square root.",
+              "vi": "gain((500, 1000), (500, 1000)) · Bạn cộng phương sai trước khi lấy căn."
+            },
+            "goi": "gain((500, 1000), (500, 1000))",
+            "saiSo": 1e-8,
+            "mongDoi": "(-4.47, 4.47, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gain((0, 0), (3, 5)) · Combine variances before taking the square root.",
+              "vi": "gain((0, 0), (3, 5)) · Bạn cộng phương sai trước khi lấy căn."
+            },
+            "goi": "gain((0, 0), (3, 5))",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gain((520, 1000), (480, 1000)) · Combine variances before taking the square root.",
+              "vi": "gain((520, 1000), (480, 1000)) · Bạn cộng phương sai trước khi lấy căn."
+            },
+            "goi": "gain((520, 1000), (480, 1000))",
+            "saiSo": 1e-8,
+            "mongDoi": "(-0.47, 8.47, False)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding standard errors overstates the margin.|||Cộng sai số chuẩn sẽ làm biên quá rộng."
+        },
+        {
+          "loi": "Testing the point estimate ignores uncertainty.|||So riêng ước lượng điểm sẽ bỏ qua độ bất định."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "How precise is the estimate?",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A bike shop samples independent repair times. The owner wants the mean, its estimated error, a t interval and a separate bootstrap check. A colleague supplies the t multiplier for the sample size.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>report(times, t, b, seed)</code> in <code>main.py</code>. Times is a list of minutes, t is a positive multiplier, b is a positive integer and seed an integer. Below two times return None. Return (mean, SE, t interval, bootstrap range), all floats in minutes with the last two items pairs. Use sample SD with n−1 and SE = SD/√n. The t interval is mean ± t·SE. Use one Random(seed) for b consecutive samples of n draws with replacement, index int(random() * n). Return the smallest and largest resampled means as a diagnostic range.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import report; print(report([4, 8], 2, 3, 1))\"</code>. Expect <code>(6.0, 2.0, (2.0, 10.0), (4.0, 6.0))</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm xe lấy mẫu thời gian sửa độc lập. Chủ tiệm muốn xem trung bình, sai số ước tính, khoảng t và phép kiểm bootstrap riêng. Đồng nghiệp cung cấp hệ số t ứng với cỡ mẫu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>report(times, t, b, seed)</code> trong <code>main.py</code>. <code>times</code> là danh sách số phút, <code>t</code> là hệ số dương, <code>b</code> nguyên dương và <code>seed</code> nguyên. Dưới 2 số đo trả None. Trả tuple trung bình, SE, khoảng t và khoảng dao động bootstrap, đều là float theo phút, với hai mục cuối là cặp. Dùng độ lệch chuẩn mẫu SD với n−1 và SE = SD/√n. Khoảng t là trung bình ± t·SE. Dùng một bộ sinh <code>Random(seed)</code> cho <code>b</code> mẫu liên tiếp, mỗi mẫu rút n lần có hoàn lại theo chỉ số <code>int(random() * n)</code>. Lấy trung bình rút lại nhỏ nhất và lớn nhất để xem độ dao động.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import report; print(report([4, 8], 2, 3, 1))\"</code>. Kết quả cần thấy là <code>(6.0, 2.0, (2.0, 10.0), (4.0, 6.0))</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "report([4, 8], 2, 3, 1)",
+          "output": "(6.0, 2.0, (2.0, 10.0), (4.0, 6.0))"
+        },
+        {
+          "input": "report([5, 5, 5], 3, 2, 4)",
+          "output": "(5.0, 0.0, (5.0, 5.0), (5.0, 5.0))"
+        },
+        {
+          "input": "report([7], 2, 3, 1)",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Compute the error from the original sample before drawing any replacements.|||Bạn tính sai số từ mẫu ban đầu trước khi rút lại.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from random import Random\n\ndef report(times, t, b, seed):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from random import Random\n\ndef report(times, t, b, seed):\n    n = len(times)\n    if n < 2:\n        return None\n    mean = sum(times) / n\n    se = (sum((x - mean)**2 for x in times) / (n * (n - 1)))**0.5\n    r = Random(seed)\n    samples = []\n    for _ in range(b):\n        total = sum(times[int(r.random() * n)] for _ in range(n))\n        samples.append(total / n)\n    return mean, se, (mean - t * se, mean + t * se), (min(samples), max(samples))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The two repairs average 6 minutes with a standard error of 2. The owner can see that the t interval spans 2 to 10 minutes for this multiplier. The range of three resampled means is a diagnostic, and more repairs would give a better basis for planning.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai lượt sửa trung bình 6 phút với sai số chuẩn 2 phút. Chủ tiệm thấy khoảng t trải từ 2 đến 10 phút với hệ số đã cho. Khoảng dao động của ba trung bình rút lại chỉ giúp kiểm tra, còn kế hoạch nhân sự cần thêm số liệu sửa xe.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "report([4, 8], 2, 3, 1) · Compute the error from the original sample before drawing any replacements.",
+              "vi": "report([4, 8], 2, 3, 1) · Bạn tính sai số từ mẫu ban đầu trước khi rút lại."
+            },
+            "goi": "report([4, 8], 2, 3, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(6.0, 2.0, (2.0, 10.0), (4.0, 6.0))"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "report([5, 5, 5], 3, 2, 4) · Compute the error from the original sample before drawing any replacements.",
+              "vi": "report([5, 5, 5], 3, 2, 4) · Bạn tính sai số từ mẫu ban đầu trước khi rút lại."
+            },
+            "goi": "report([5, 5, 5], 3, 2, 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "(5.0, 0.0, (5.0, 5.0), (5.0, 5.0))"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "report([7], 2, 3, 1) · Compute the error from the original sample before drawing any replacements.",
+              "vi": "report([7], 2, 3, 1) · Bạn tính sai số từ mẫu ban đầu trước khi rút lại."
+            },
+            "goi": "report([7], 2, 3, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "report([], 2, 1, 1) · Compute the error from the original sample before drawing any replacements.",
+              "vi": "report([], 2, 1, 1) · Bạn tính sai số từ mẫu ban đầu trước khi rút lại."
+            },
+            "goi": "report([], 2, 1, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using SD for SE overstates the uncertainty.|||Dùng SD thay SE sẽ phóng đại độ bất định."
+        },
+        {
+          "loi": "Resetting the generator repeats the first resample.|||Khởi tạo bộ sinh lại sẽ lặp mẫu đầu."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

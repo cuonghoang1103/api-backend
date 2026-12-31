@@ -1,0 +1,322 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-1-1-loai-cau-hoi",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-1-1-loai-cau-hoi"
+  },
+  "exercises": [
+    {
+      "title": "A late signal",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A train dispatcher predicts delays at noon. Each feature has the hour when it becomes available. A feature can be used at noon if it is ready by then.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>ready[\"delay\"] &lt;= 12</code>, <code>ready[\"load\"] &lt;= 12</code>, <code>sum(t &lt;= 12 for t in ready.values())</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Điều độ viên dự báo tàu trễ lúc 12 giờ. Mỗi biến có giờ xuất hiện, nên anh chỉ dùng được những biến đã có tới thời điểm dự báo.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>ready[\"delay\"] &lt;= 12</code>, <code>ready[\"load\"] &lt;= 12</code>, <code>sum(t &lt;= 12 for t in ready.values())</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Compare each time with the decision time.|||Bạn so giờ ghi nhận với giờ quyết định.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "ready = {'rain': 9, 'load': 12, 'delay': 15}\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "ready = {'rain': 9, 'load': 12, 'delay': 15}\n\ndef predict():\n    return (False, True, 2)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Rain and load arrive by noon. The dispatcher can use both to predict delays. He can save the later delay for checking accuracy.</p>",
+      "solutionExplanationHtmlVi": "<p>Mưa và lượng khách đều có số liệu trước hoặc đúng 12 giờ. Điều độ viên có thể dùng cả hai để dự báo. Anh sẽ giữ số phút trễ ghi sau đó để kiểm độ chính xác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · ready[\"delay\"] <= 12 · Compare each time with the decision time.",
+              "vi": "predict()[0] · ready[\"delay\"] <= 12 · Bạn so giờ ghi nhận với giờ quyết định."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · ready[\"load\"] <= 12 · Compare each time with the decision time.",
+              "vi": "predict()[1] · ready[\"load\"] <= 12 · Bạn so giờ ghi nhận với giờ quyết định."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(t <= 12 for t in ready.values()) · Compare each time with the decision time.",
+              "vi": "predict()[2] · sum(t <= 12 for t in ready.values()) · Bạn so giờ ghi nhận với giờ quyết định."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Compare each time with the decision time.",
+              "vi": "predict() · Bạn so giờ ghi nhận với giờ quyết định."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(False, True, 2)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using the outcome leaks future data.|||Dùng kết quả sẽ làm lộ dữ liệu tương lai."
+        },
+        {
+          "loi": "Excluding noon loses a valid input.|||Bỏ mốc 12 giờ sẽ mất đầu vào hợp lệ."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Six requests",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A theatre manager sends six requests about ticket sales. The team tags each one so it can ask for the right evidence.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>classify(tasks)</code> in <code>main.py</code>. Map a list of requests to a list of strings in order. Use <code>describe</code> for totals in the file, <code>explore</code> for finding odd patterns, <code>infer</code> for estimating all visitors from a sample, <code>predict</code> for tomorrow, <code>cause</code> for the effect of changing prices, <code>mechanism</code> for how price affects choices. Inputs are only <code>total, odd, population, tomorrow, effect, how</code> respectively. Empty gives [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import classify; print(classify(['total', 'odd', 'population']))\"</code>. Expect <code>['describe', 'explore', 'infer']</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Quản lý rạp gửi sáu yêu cầu về vé. Đội phân tích gắn nhãn từng yêu cầu để biết cần tìm bằng chứng gì.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>classify(tasks)</code> trong <code>main.py</code>. Trả danh sách chuỗi theo thứ tự yêu cầu trong <code>tasks</code>. Với <code>total</code> (tổng trong tệp) dùng <code>describe</code>, <code>odd</code> (tìm mẫu lạ) dùng <code>explore</code>, <code>population</code> (ước lượng toàn bộ khách từ mẫu) dùng <code>infer</code>, <code>tomorrow</code> (dự báo ngày mai) dùng <code>predict</code>, <code>effect</code> (tác động của đổi giá) dùng <code>cause</code>, <code>how</code> (giá tác động qua con đường nào) dùng <code>mechanism</code>. Đầu vào chỉ gồm các mã này, rỗng cho [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import classify; print(classify(['total', 'odd', 'population']))\"</code>. Kết quả cần thấy là <code>['describe', 'explore', 'infer']</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "classify(['total', 'odd', 'population'])",
+          "output": "['describe', 'explore', 'infer']"
+        },
+        {
+          "input": "classify(['tomorrow', 'how', 'effect'])",
+          "output": "['predict', 'mechanism', 'cause']"
+        },
+        {
+          "input": "classify([])",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Ask whether the request goes beyond recorded sales.|||Bạn xem yêu cầu có vượt ra ngoài số vé đã ghi không.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def classify(tasks):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def classify(tasks):\n    labels = dict(total=\"describe\", odd=\"explore\", population=\"infer\",\n                  tomorrow=\"predict\", effect=\"cause\", how=\"mechanism\")\n    return [labels[t] for t in tasks]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The last request in the first call asks about all visitors. The manager needs a sampling plan for that estimate. To test a price change she could randomly assign offers.</p>",
+      "solutionExplanationHtmlVi": "<p>Yêu cầu cuối trong ví dụ đầu nhắm đến toàn bộ khách. Quản lý cần kế hoạch lấy mẫu để ước lượng cho nhóm này. Để thử tác động của giá, chị có thể phân ngẫu nhiên các mức ưu đãi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "classify(['total', 'odd', 'population']) · Ask whether the request goes beyond recorded sales.",
+              "vi": "classify(['total', 'odd', 'population']) · Bạn xem yêu cầu có vượt ra ngoài số vé đã ghi không."
+            },
+            "goi": "classify(['total', 'odd', 'population'])",
+            "saiSo": 1e-8,
+            "mongDoi": "['describe', 'explore', 'infer']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "classify(['tomorrow', 'how', 'effect']) · Ask whether the request goes beyond recorded sales.",
+              "vi": "classify(['tomorrow', 'how', 'effect']) · Bạn xem yêu cầu có vượt ra ngoài số vé đã ghi không."
+            },
+            "goi": "classify(['tomorrow', 'how', 'effect'])",
+            "saiSo": 1e-8,
+            "mongDoi": "['predict', 'mechanism', 'cause']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "classify([]) · Ask whether the request goes beyond recorded sales.",
+              "vi": "classify([]) · Bạn xem yêu cầu có vượt ra ngoài số vé đã ghi không."
+            },
+            "goi": "classify([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A sample estimate goes beyond the file.|||Ước lượng từ mẫu mở rộng ra ngoài tệp."
+        },
+        {
+          "loi": "An effect and its path are different questions.|||Độ lớn tác động và con đường tác động là hai câu hỏi riêng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "An uneven route mix",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A courier compares two teams. Each route has a different workload, so the supervisor wants a gap at a common mix of routes.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>gap(routes)</code> in <code>main.py</code>. Each tuple holds (number of trips, A mean, B mean) for a route. Counts are positive ints and means are minutes. Return the float gap A minus B weighted by each route’s share of trips. Empty gives None.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import gap; print(gap([(3, 8, 6), (1, 12, 14)]))\"</code>. Expect <code>1.0</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đội giao hàng so thời gian của hai nhóm trên các tuyến có tải khác nhau. Trưởng đội muốn biết chênh lệch nếu hai nhóm cùng chạy theo một cơ cấu tuyến.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>gap(routes)</code> trong <code>main.py</code>. Mỗi bộ trong <code>routes</code> gồm số chuyến nguyên dương và thời gian trung bình của A, B theo phút trên một tuyến. Trả chênh lệch A trừ B kiểu float theo phút, lấy tỷ trọng chuyến của từng tuyến làm trọng số. Rỗng cho None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import gap; print(gap([(3, 8, 6), (1, 12, 14)]))\"</code>. Kết quả cần thấy là <code>1.0</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "gap([(3, 8, 6), (1, 12, 14)])",
+          "output": "1.0"
+        },
+        {
+          "input": "gap([(2, 4, 9)])",
+          "output": "-5.0"
+        },
+        {
+          "input": "gap([])",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Multiply each gap by its trip count.|||Bạn nhân chênh lệch từng tuyến với số chuyến tương ứng.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def gap(routes):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def gap(routes):\n    n = sum(r[0] for r in routes)\n    return sum(k * (a - b) for k, a, b in routes) / n if n else None\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The weighted gap is (3·2 − 2)/4 = 1 minute. The supervisor can compare teams at this mix. Other differences such as cargo weight may still explain the gap.</p>",
+      "solutionExplanationHtmlVi": "<p>Chênh lệch có trọng số là (3·2 − 2)/4 = 1 phút. Trưởng đội có thể so hai nhóm ở cơ cấu này. Khối lượng hàng vẫn có thể góp phần tạo ra chênh lệch.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gap([(3, 8, 6), (1, 12, 14)]) · Multiply each gap by its trip count.",
+              "vi": "gap([(3, 8, 6), (1, 12, 14)]) · Bạn nhân chênh lệch từng tuyến với số chuyến tương ứng."
+            },
+            "goi": "gap([(3, 8, 6), (1, 12, 14)])",
+            "saiSo": 1e-8,
+            "mongDoi": "1.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gap([(2, 4, 9)]) · Multiply each gap by its trip count.",
+              "vi": "gap([(2, 4, 9)]) · Bạn nhân chênh lệch từng tuyến với số chuyến tương ứng."
+            },
+            "goi": "gap([(2, 4, 9)])",
+            "saiSo": 1e-8,
+            "mongDoi": "-5.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gap([]) · Multiply each gap by its trip count.",
+              "vi": "gap([]) · Bạn nhân chênh lệch từng tuyến với số chuyến tương ứng."
+            },
+            "goi": "gap([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Equal weights ignore workload.|||Chia trọng số đều sẽ bỏ qua tải từng tuyến."
+        },
+        {
+          "loi": "B minus A reverses the gap.|||Lấy B trừ A sẽ đảo dấu."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -24,6 +24,15 @@ import {
 } from './codeLab.practice.js';
 
 describe('practiceTrackSlugFor / isPracticeCourse', () => {
+  it('nối khoá Thống kê và Khoa học dữ liệu với bộ luyện riêng', () => {
+    const courseSlug = 'statistics-data-science';
+    assert.equal(isPracticeCourse(courseSlug), true);
+    assert.equal(practiceTrackSlugFor(courseSlug), 'statistics-practice');
+    assert.deepEqual(PRACTICE_CATALOG.filter(m => m.courseSlug === courseSlug), [
+      { loai: 'course', ten: 'Thống kê và Khoa học dữ liệu', courseSlug, trackSlug: 'statistics-practice' },
+    ]);
+  });
+
   it('FastAPI có bộ luyện riêng theo bài học', () => {
     assert.equal(isPracticeCourse('fastapi'), true);
     assert.equal(practiceTrackSlugFor('fastapi'), 'fastapi-practice');

@@ -1,0 +1,322 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-0-9-bat-dau-hoc-xong",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-0-9-bat-dau-hoc-xong"
+  },
+  "exercises": [
+    {
+      "title": "Before the model",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A data engineer sends parcel IDs to a sorting team. The analyst checks the export before a model can use it.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>len(ids)</code>, <code>len(set(ids))</code>, <code>ids.count(\"C\")</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kỹ sư dữ liệu gửi mã kiện hàng cho đội phân loại. Người phân tích kiểm tra bản xuất trước khi chuyển dữ liệu cho mô hình.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>len(ids)</code>, <code>len(set(ids))</code>, <code>ids.count(\"C\")</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Which operation removes duplicates?|||Thao tác nào gộp các mã trùng nhau?",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "ids = ['A', 'C', 'C', 'D']\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "ids = ['A', 'C', 'C', 'D']\n\ndef predict():\n    return (4, 3, 2)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>C occurs twice, leaving 3 distinct IDs. The analyst can ask for the event key. The model team needs that key to avoid counting one package twice.</p>",
+      "solutionExplanationHtmlVi": "<p>Mã C có 2 lượt ghi nên chỉ có 3 mã riêng. Người phân tích có thể hỏi thêm mã sự kiện. Đội mô hình cần mã ấy để tránh tính trùng một kiện.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · len(ids) · Which operation removes duplicates?",
+              "vi": "predict()[0] · len(ids) · Thao tác nào gộp các mã trùng nhau?"
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · len(set(ids)) · Which operation removes duplicates?",
+              "vi": "predict()[1] · len(set(ids)) · Thao tác nào gộp các mã trùng nhau?"
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · ids.count(\"C\") · Which operation removes duplicates?",
+              "vi": "predict()[2] · ids.count(\"C\") · Thao tác nào gộp các mã trùng nhau?"
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Which operation removes duplicates?",
+              "vi": "predict() · Thao tác nào gộp các mã trùng nhau?"
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(4, 3, 2)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Rows can repeat a parcel.|||Một kiện có thể xuất hiện nhiều dòng."
+        },
+        {
+          "loi": "Counting distinct codes hides repeats.|||Đếm mã riêng làm mất lượt lặp."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A product question",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A music app tests a shorter sign-up form. The product analyst sets a fixed end date and one measure before the test. She includes visitors who leave halfway in the denominator.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>finish(flags)</code> in <code>main.py</code>. Each visitor has an int flag, 1 for done and 0 for left. Return a float fraction or None for an empty list.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import finish; print(finish([1, 0, 0, 1]))\"</code>. Expect <code>0.5</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ứng dụng nghe nhạc thử rút ngắn mẫu đăng ký. Người phân tích sản phẩm chốt ngày kết thúc và một thước đo trước khi thử. Chị tính cả khách rời đi giữa chừng vào mẫu số.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>finish(flags)</code> trong <code>main.py</code>. Mỗi khách có một cờ int trong <code>flags</code>, 1 nếu hoàn tất và 0 nếu bỏ dở. Trả tỷ lệ kiểu float hoặc None khi danh sách rỗng.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import finish; print(finish([1, 0, 0, 1]))\"</code>. Kết quả cần thấy là <code>0.5</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "finish([1, 0, 0, 1])",
+          "output": "0.5"
+        },
+        {
+          "input": "finish([0, 0])",
+          "output": "0.0"
+        },
+        {
+          "input": "finish([])",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Separate visitors from successful visits.|||Bạn đếm khách và lượt hoàn tất riêng.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def finish(flags):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def finish(flags):\n    return sum(flags) / len(flags) if flags else None\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two of four visitors finish. The team can use 50% as a baseline for a comparison group. Waiting for the fixed end date avoids stopping at the first favorable result.</p>",
+      "solutionExplanationHtmlVi": "<p>Có 2/4 khách hoàn tất. Đội sản phẩm có thể lấy 50 % làm mốc để so với nhóm đối chiếu. Chờ đến ngày đã định giúp đội tránh dừng ngay khi thấy kết quả thuận lợi đầu tiên.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "finish([1, 0, 0, 1]) · Separate visitors from successful visits.",
+              "vi": "finish([1, 0, 0, 1]) · Bạn đếm khách và lượt hoàn tất riêng."
+            },
+            "goi": "finish([1, 0, 0, 1])",
+            "saiSo": 1e-8,
+            "mongDoi": "0.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "finish([0, 0]) · Separate visitors from successful visits.",
+              "vi": "finish([0, 0]) · Bạn đếm khách và lượt hoàn tất riêng."
+            },
+            "goi": "finish([0, 0])",
+            "saiSo": 1e-8,
+            "mongDoi": "0.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "finish([]) · Separate visitors from successful visits.",
+              "vi": "finish([]) · Bạn đếm khách và lượt hoàn tất riêng."
+            },
+            "goi": "finish([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting exits measures loss.|||Đếm người bỏ dở sẽ cho tỷ lệ rời đi."
+        },
+        {
+          "loi": "Dividing by completions excludes departures.|||Chia cho số hoàn tất sẽ bỏ qua người rời đi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A model on trial",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A florist already orders the same number of stems each morning. Before automating orders, the data scientist compares a new forecast with that simple rule on days held back for testing.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>compare(days)</code> in <code>main.py</code>. Each tuple contains (actual, old, new) in stems. Return the two total absolute errors as an int tuple in old, new order. No days gives (0, 0).</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import compare; print(compare([(8, 10, 7), (12, 10, 12)]))\"</code>. Expect <code>(4, 1)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm hoa đặt cùng một số cành mỗi sáng. Trước khi tự động đặt hàng, người làm khoa học dữ liệu đem dự báo mới so với cách cũ trên những ngày để riêng cho việc kiểm tra.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>compare(days)</code> trong <code>main.py</code>. Mỗi bộ trong <code>days</code> gồm số cành thực tế, dự báo cũ và dự báo mới, đều là int. Trả tuple tổng sai số tuyệt đối của cách cũ rồi cách mới, với (0, 0) nếu chưa có ngày nào.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import compare; print(compare([(8, 10, 7), (12, 10, 12)]))\"</code>. Kết quả cần thấy là <code>(4, 1)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "compare([(8, 10, 7), (12, 10, 12)])",
+          "output": "(4, 1)"
+        },
+        {
+          "input": "compare([(1, 3, 5)])",
+          "output": "(2, 4)"
+        },
+        {
+          "input": "compare([])",
+          "output": "(0, 0)"
+        }
+      ],
+      "hintsJson": [
+        "Measure each forecast against the same day.|||Bạn so mỗi dự báo với số thực tế cùng ngày.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def compare(days):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def compare(days):\n    return tuple(sum(abs(d[i] - d[0]) for d in days) for i in (1, 2))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The new forecast misses by 1 stem in total versus 4. The florist has a reason to try it for another week. The engineer can then check the same measure after launch.</p>",
+      "solutionExplanationHtmlVi": "<p>Dự báo mới lệch tổng cộng 1 cành so với 4 cành của cách cũ. Chủ tiệm có lý do để thử thêm một tuần. Sau khi đưa vào sử dụng, kỹ sư có thể theo dõi lại chính thước đo này.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare([(8, 10, 7), (12, 10, 12)]) · Measure each forecast against the same day.",
+              "vi": "compare([(8, 10, 7), (12, 10, 12)]) · Bạn so mỗi dự báo với số thực tế cùng ngày."
+            },
+            "goi": "compare([(8, 10, 7), (12, 10, 12)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(4, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare([(1, 3, 5)]) · Measure each forecast against the same day.",
+              "vi": "compare([(1, 3, 5)]) · Bạn so mỗi dự báo với số thực tế cùng ngày."
+            },
+            "goi": "compare([(1, 3, 5)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 4)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare([]) · Measure each forecast against the same day.",
+              "vi": "compare([]) · Bạn so mỗi dự báo với số thực tế cùng ngày."
+            },
+            "goi": "compare([])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Signed gaps cancel.|||Sai số có dấu có thể triệt tiêu nhau."
+        },
+        {
+          "loi": "Comparing the forecasts to each other misses demand.|||So hai dự báo với nhau sẽ bỏ qua nhu cầu thực."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

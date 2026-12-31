@@ -30,6 +30,33 @@ const WF: ModuleToc[] = [
 ];
 
 describe('soChuongCuaModule', () => {
+  it('Thống kê gom hai bài mở đầu và nhận slug có tiền tố stats-ds', () => {
+    const track = 'statistics-practice';
+    const ml = dungMucLuc(track, [
+      mod(0, 'stats-ds-0-8-bat-dau-tai-day', 'Start here (1/2)'),
+      mod(1, 'stats-ds-0-9-bat-dau-hoc-xong', 'Start here (2/2)'),
+      mod(2, 'stats-ds-0-1-cai-dat', '0.1 Your analysis lab'),
+      mod(3, 'stats-ds-1-1-loai-cau-hoi', '1.1 Six kinds of questions'),
+      mod(4, 'stats-ds-2-1-thong-ke-mo-ta', '2.1 Descriptive statistics'),
+      mod(5, 'stats-ds-3-1-ngu-phap-do-hoa', '3.1 The grammar of graphics'),
+      mod(6, 'stats-ds-4-1-phan-phoi-mau', '4.1 Sampling distributions'),
+    ]);
+    assert.equal(soChuongTuSlug('stats-ds-4-0-slides'), 4);
+    assert.equal(duongBaiHoc(track, 'stats-ds-0-8-bat-dau-tai-day'),
+      '/code-lab/statistics-practice?bai=stats-ds-0-8-bat-dau-tai-day&khoa=statistics-data-science');
+    assert.deepEqual(ml.nhom.map(g => g.ten), [
+      'Mục 0 — Khoa học dữ liệu là gì, và vì sao thống kê đi trước',
+      'Chương 1 — Dữ liệu và câu hỏi', 'Chương 2 — Phân tích khám phá dữ liệu (EDA)',
+      'Chương 3 — Trực quan hoá không nói dối', 'Chương 4 — Lấy mẫu, bootstrap và khoảng tin cậy',
+    ]);
+    datNgonDich('en');
+    try {
+      assert.equal(tenChuong(track, 4), 'Chapter 4 — Sampling, the bootstrap and confidence intervals');
+    } finally {
+      datNgonDich('vi');
+    }
+  });
+
   it('FastAPI nối bài mở đầu và mười bốn chương với khoá học', () => {
     const track = 'fastapi-practice';
     const ml = dungMucLuc(track, [

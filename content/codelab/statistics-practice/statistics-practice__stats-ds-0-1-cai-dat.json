@@ -1,0 +1,342 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-0-1-cai-dat",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-0-1-cai-dat"
+  },
+  "exercises": [
+    {
+      "title": "A fresh notebook",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A gardener tests a seed generator for a notebook. The first two calls with seed 1 give about 0.134 and 0.847. A second cell starts a fresh generator.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>a &lt; 0.5</code>, <code>b &lt; 0.5</code>, <code>a == c</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Người làm vườn thử bộ sinh số trong sổ tay. Với hạt giống 1, hai lượt rút đầu lần lượt xấp xỉ 0,134 và 0,847. Ô tiếp theo khởi tạo lại bộ sinh.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>a &lt; 0.5</code>, <code>b &lt; 0.5</code>, <code>a == c</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Trace which calls use the same object.|||Bạn xem những lượt nào dùng chung một đối tượng.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from random import Random\nr = Random(1)\na, b = r.random(), r.random()\nc = Random(1).random()\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from random import Random\nr = Random(1)\na, b = r.random(), r.random()\nc = Random(1).random()\n\ndef predict():\n    return (True, False, True)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The new object repeats the first draw. The gardener can reproduce the trial from a clean notebook. A different seed would test how much the plan depends on the draw.</p>",
+      "solutionExplanationHtmlVi": "<p>Bộ sinh mới lặp lại lượt rút đầu. Người làm vườn có thể dựng lại thử nghiệm từ sổ tay sạch. Đổi hạt giống giúp anh xem kế hoạch phụ thuộc vào lượt rút đến mức nào.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · a < 0.5 · Trace which calls use the same object.",
+              "vi": "predict()[0] · a < 0.5 · Bạn xem những lượt nào dùng chung một đối tượng."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · b < 0.5 · Trace which calls use the same object.",
+              "vi": "predict()[1] · b < 0.5 · Bạn xem những lượt nào dùng chung một đối tượng."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · a == c · Trace which calls use the same object.",
+              "vi": "predict()[2] · a == c · Bạn xem những lượt nào dùng chung một đối tượng."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Trace which calls use the same object.",
+              "vi": "predict() · Bạn xem những lượt nào dùng chung một đối tượng."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, False, True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The second call advances the stream.|||Lượt rút thứ hai dùng số tiếp theo."
+        },
+        {
+          "loi": "Restarting repeats the first draw.|||Khởi tạo lại sẽ lặp lượt rút đầu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A small CSV",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A weigh station sends text copied from a CSV file. A colleague wants to check the import before moving the data into a larger table.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>weigh(text)</code> in <code>main.py</code>. The string has header <code>id,kg</code> and rows with a text ID and an integer weight in kg. Return (row count, total kg) as ints. Empty text or header alone gives (0, 0).</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import weigh; print(weigh('id,kg\\nA,3\\nB,11'))\"</code>. Expect <code>(2, 14)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trạm cân gửi đoạn văn bản chép từ tệp CSV. Đồng nghiệp muốn kiểm tra bước đọc trước khi đưa dữ liệu vào bảng lớn hơn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>weigh(text)</code> trong <code>main.py</code>. Chuỗi <code>text</code> có dòng đầu <code>id,kg</code>, sau đó là mã dạng chuỗi và khối lượng nguyên tính bằng kg. Trả tuple số dòng dữ liệu và tổng kg kiểu int. Chuỗi rỗng hoặc chỉ có tiêu đề cho (0, 0).</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import weigh; print(weigh('id,kg\\nA,3\\nB,11'))\"</code>. Kết quả cần thấy là <code>(2, 14)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "weigh('id,kg\\nA,3\\nB,11')",
+          "output": "(2, 14)"
+        },
+        {
+          "input": "weigh('id,kg\\n007,0')",
+          "output": "(1, 0)"
+        },
+        {
+          "input": "weigh('')",
+          "output": "(0, 0)"
+        }
+      ],
+      "hintsJson": [
+        "The header names the fields. Convert weights before adding.|||Dòng tiêu đề đặt tên trường, còn khối lượng cần đổi kiểu trước khi cộng.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import csv\nimport io\n\ndef weigh(text):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import csv\nimport io\n\ndef weigh(text):\n    rows = list(csv.DictReader(io.StringIO(text)))\n    return len(rows), sum(int(row[\"kg\"]) for row in rows)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The two records add up to 14 kg. The station can compare both figures after a format change. A mismatch calls for checking the import script against the original export.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai lượt cân cộng lại được 14 kg. Trạm có thể đối chiếu cả hai số sau khi đổi định dạng tệp. Nếu lệch, người phụ trách cần kiểm tra mã đọc tệp với bản xuất gốc.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "weigh('id,kg\\nA,3\\nB,11') · The header names the fields. Convert weights before adding.",
+              "vi": "weigh('id,kg\\nA,3\\nB,11') · Dòng tiêu đề đặt tên trường, còn khối lượng cần đổi kiểu trước khi cộng."
+            },
+            "goi": "weigh('id,kg\\nA,3\\nB,11')",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 14)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "weigh('id,kg\\n007,0') · The header names the fields. Convert weights before adding.",
+              "vi": "weigh('id,kg\\n007,0') · Dòng tiêu đề đặt tên trường, còn khối lượng cần đổi kiểu trước khi cộng."
+            },
+            "goi": "weigh('id,kg\\n007,0')",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "weigh('') · The header names the fields. Convert weights before adding.",
+              "vi": "weigh('') · Dòng tiêu đề đặt tên trường, còn khối lượng cần đổi kiểu trước khi cộng."
+            },
+            "goi": "weigh('')",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "weigh('id,kg') · The header names the fields. Convert weights before adding.",
+              "vi": "weigh('id,kg') · Dòng tiêu đề đặt tên trường, còn khối lượng cần đổi kiểu trước khi cộng."
+            },
+            "goi": "weigh('id,kg')",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting the header adds a row.|||Tính tiêu đề sẽ thừa một dòng."
+        },
+        {
+          "loi": "Using the last weight loses earlier loads.|||Chỉ lấy lần cân cuối sẽ mất các kiện trước."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A clean rerun",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A film club receives two exports of one screening. The report should show whether the second file preserves each ticket and its price, even if the rows move.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>changes(raw, copy)</code> in <code>main.py</code>. Each list holds (unique ticket ID, price in cents as int). Return a sorted list of text IDs missing from either file or with different prices. Two empty files give [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import changes; print(changes([('A', 5), ('B', 8)], [('A', 8), ('B', 5)]))\"</code>. Expect <code>['A', 'B']</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Câu lạc bộ phim nhận hai bản xuất của cùng một buổi chiếu. Người lập báo cáo cần kiểm tra từng vé và giá vé, kể cả khi các dòng đổi chỗ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>changes(raw, copy)</code> trong <code>main.py</code>. Mỗi danh sách gồm các cặp mã vé duy nhất dạng chuỗi và giá nguyên tính bằng xu. Trả danh sách mã đã sắp tăng dần nếu vé thiếu ở một bên hoặc giá khác nhau. Hai tệp rỗng cho [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import changes; print(changes([('A', 5), ('B', 8)], [('A', 8), ('B', 5)]))\"</code>. Kết quả cần thấy là <code>['A', 'B']</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "changes([('A', 5), ('B', 8)], [('A', 8), ('B', 5)])",
+          "output": "['A', 'B']"
+        },
+        {
+          "input": "changes([('Z', 0)], [('A', 0)])",
+          "output": "['A', 'Z']"
+        },
+        {
+          "input": "changes([('A', 3), ('B', 2)], [('B', 2), ('A', 3)])",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Check the union of ticket IDs.|||Bạn xét hợp các mã vé của cả hai bản.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def changes(raw, copy):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def changes(raw, copy):\n    a, b = dict(raw), dict(copy)\n    return sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The prices of A and B were swapped, leaving the total intact. The club can hold the report until both rows are fixed. Keeping the raw file, script and environment details makes the next check repeatable.</p>",
+      "solutionExplanationHtmlVi": "<p>Giá vé A và B bị đổi chỗ khiến tổng tiền vẫn giữ nguyên. Câu lạc bộ có thể hoãn gửi báo cáo đến khi sửa đủ hai dòng. Giữ tệp gốc, mã xử lý và thông tin môi trường giúp đội chạy lại phép kiểm lần sau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "changes([('A', 5), ('B', 8)], [('A', 8), ('B', 5)]) · Check the union of ticket IDs.",
+              "vi": "changes([('A', 5), ('B', 8)], [('A', 8), ('B', 5)]) · Bạn xét hợp các mã vé của cả hai bản."
+            },
+            "goi": "changes([('A', 5), ('B', 8)], [('A', 8), ('B', 5)])",
+            "saiSo": 1e-8,
+            "mongDoi": "['A', 'B']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "changes([('Z', 0)], [('A', 0)]) · Check the union of ticket IDs.",
+              "vi": "changes([('Z', 0)], [('A', 0)]) · Bạn xét hợp các mã vé của cả hai bản."
+            },
+            "goi": "changes([('Z', 0)], [('A', 0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "['A', 'Z']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "changes([('A', 3), ('B', 2)], [('B', 2), ('A', 3)]) · Check the union of ticket IDs.",
+              "vi": "changes([('A', 3), ('B', 2)], [('B', 2), ('A', 3)]) · Bạn xét hợp các mã vé của cả hai bản."
+            },
+            "goi": "changes([('A', 3), ('B', 2)], [('B', 2), ('A', 3)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "changes([], []) · Check the union of ticket IDs.",
+              "vi": "changes([], []) · Bạn xét hợp các mã vé của cả hai bản."
+            },
+            "goi": "changes([], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking only shared tickets misses lost rows.|||Chỉ xét vé chung sẽ bỏ sót dòng mất."
+        },
+        {
+          "loi": "A default zero hides a missing free ticket.|||Mặc định giá 0 sẽ che mất vé miễn phí bị thiếu."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

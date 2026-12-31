@@ -1,0 +1,445 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-2-6-du-lieu-lon",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-2-6-du-lieu-lon"
+  },
+  "exercises": [
+    {
+      "title": "Two batches",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A laundry reads bags of linen in batches. A query takes only the weight column from each batch and returns its count and total kg. The manager checks a report that averages batch means.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>totals[0] / counts[0]</code>, <code>totals[1] / counts[1]</code>, <code>sum(totals) / sum(counts)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng giặt đọc số cân theo từng lô túi vải. Truy vấn chỉ lấy cột khối lượng ở mỗi lô rồi trả số túi và tổng kg. Quản lý kiểm báo cáo lấy trung bình của các trung bình lô.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>totals[0] / counts[0]</code>, <code>totals[1] / counts[1]</code>, <code>sum(totals) / sum(counts)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Count bags across both batches.|||Bạn đếm túi của cả hai lô.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "counts = [1, 3]\ntotals = [8, 12]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "counts = [1, 3]\ntotals = [8, 12]\n\ndef predict():\n    return (8.0, 4.0, 5.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The second batch has three times as many bags. The manager can use 5 kg per bag for the full load. The unweighted 6 kg would overstate it.</p>",
+      "solutionExplanationHtmlVi": "<p>Lô thứ hai có số túi gấp 3 lần lô đầu. Quản lý có thể dùng 5 kg mỗi túi cho toàn chuyến. Mức 6 kg khi chia đều trọng số sẽ cao hơn thực tế.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · totals[0] / counts[0] · Count bags across both batches.",
+              "vi": "predict()[0] · totals[0] / counts[0] · Bạn đếm túi của cả hai lô."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "8.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · totals[1] / counts[1] · Count bags across both batches.",
+              "vi": "predict()[1] · totals[1] / counts[1] · Bạn đếm túi của cả hai lô."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "4.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(totals) / sum(counts) · Count bags across both batches.",
+              "vi": "predict()[2] · sum(totals) / sum(counts) · Bạn đếm túi của cả hai lô."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "5.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Count bags across both batches.",
+              "vi": "predict() · Bạn đếm túi của cả hai lô."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(8.0, 4.0, 5.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A batch total is not a per-bag weight.|||Tổng lô khác khối lượng mỗi túi."
+        },
+        {
+          "loi": "Equal batch weights ignore the number of bags.|||Cho mỗi lô trọng số bằng nhau sẽ bỏ qua số túi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "One slot for an audit",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A radio station checks one request from a stream of unknown length. The team stores the chosen ID alongside the seed because the stream can be reordered.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>pick(stream, seed)</code> in <code>main.py</code>. The iterable yields text IDs. Keep the first, then for each later ID at position i starting at 2 replace the saved ID if the next Random(seed).random() draw is below 1/i. Use one generator with integer seed and no draw for the first ID. Return the saved string or None if empty.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import pick; print(repr(pick(['A', 'B', 'C'], 1)))\"</code>. Expect <code>'B'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đài phát thanh kiểm tra một yêu cầu trong luồng chưa biết độ dài. Đội lưu mã đã chọn cùng hạt giống vì thứ tự luồng có thể thay đổi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>pick(stream, seed)</code> trong <code>main.py</code>. <code>stream</code> lần lượt cho mã chuỗi. Giữ mã đầu, sau đó với mỗi mã ở vị trí i từ 2, thay mã đang giữ nếu số rút tiếp theo nhỏ hơn 1/i. Dùng một bộ sinh <code>Random(seed)</code> với <code>seed</code> nguyên, gọi <code>random()</code> mỗi lượt sau mã đầu. Trả chuỗi đang giữ hoặc None nếu rỗng.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import pick; print(repr(pick(['A', 'B', 'C'], 1)))\"</code>. Kết quả cần thấy là <code>'B'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "pick(['A', 'B', 'C'], 1)",
+          "output": "'B'"
+        },
+        {
+          "input": "pick(['A', 'B', 'C'], 2)",
+          "output": "'A'"
+        },
+        {
+          "input": "pick([], 1)",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "The first ID starts in the slot without a draw.|||Mã đầu vào chỗ trống mà chưa cần rút số.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from random import Random\n\ndef pick(stream, seed):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from random import Random\n\ndef pick(stream, seed):\n    rng = Random(seed)\n    kept = None\n    for i, code in enumerate(stream, 1):\n        if i == 1 or rng.random() < 1 / i:\n            kept = code\n    return kept\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Seed 1 replaces A with B and keeps B at the third step. The station can audit B. Under independent uniform draws each request has a one-in-three chance here.</p>",
+      "solutionExplanationHtmlVi": "<p>Hạt giống 1 thay A bằng B rồi giữ B ở bước thứ ba. Đài có thể kiểm tra yêu cầu B. Với các lượt rút đều và độc lập, mỗi yêu cầu ở đây có xác suất 1/3 được chọn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "pick(['A', 'B', 'C'], 1) · The first ID starts in the slot without a draw.",
+              "vi": "pick(['A', 'B', 'C'], 1) · Mã đầu vào chỗ trống mà chưa cần rút số."
+            },
+            "goi": "pick(['A', 'B', 'C'], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "'B'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "pick(['A', 'B', 'C'], 2) · The first ID starts in the slot without a draw.",
+              "vi": "pick(['A', 'B', 'C'], 2) · Mã đầu vào chỗ trống mà chưa cần rút số."
+            },
+            "goi": "pick(['A', 'B', 'C'], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "'A'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "pick([], 1) · The first ID starts in the slot without a draw.",
+              "vi": "pick([], 1) · Mã đầu vào chỗ trống mà chưa cần rút số."
+            },
+            "goi": "pick([], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "pick(['D'], 3) · The first ID starts in the slot without a draw.",
+              "vi": "pick(['D'], 3) · Mã đầu vào chỗ trống mà chưa cần rút số."
+            },
+            "goi": "pick(['D'], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "'D'"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using a fixed chance favors late IDs.|||Xác suất cố định ưu ái mã đến sau."
+        },
+        {
+          "loi": "Drawing for the first ID shifts the stream.|||Rút số cho mã đầu sẽ dịch cả chuỗi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Small groups in a review",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A parcel depot checks the same number of parcels from each lane. The supervisor needs an estimate for all parcels, giving each lane its actual share of work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>weighted(lanes)</code> in <code>main.py</code>. Each pair is (positive int lane size, nonempty list of sampled weights in kg). Return the float mean kg weighted by lane size, or None if there are no lanes.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import weighted; print(weighted([(10, [2, 4]), (30, [6, 8])]))\"</code>. Expect <code>6.0</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kho kiểm số kiện như nhau ở mỗi làn. Trưởng kho cần ước lượng cho toàn bộ kiện theo tỷ trọng công việc thực của từng làn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>weighted(lanes)</code> trong <code>main.py</code>. Mỗi cặp trong <code>lanes</code> gồm số kiện nguyên dương của làn và danh sách mẫu khối lượng theo kg có ít nhất một số. Trả trung bình kg kiểu float có trọng số theo số kiện từng làn. Rỗng cho None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import weighted; print(weighted([(10, [2, 4]), (30, [6, 8])]))\"</code>. Kết quả cần thấy là <code>6.0</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "weighted([(10, [2, 4]), (30, [6, 8])])",
+          "output": "6.0"
+        },
+        {
+          "input": "weighted([(5, [4])])",
+          "output": "4.0"
+        },
+        {
+          "input": "weighted([])",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Estimate each lane mean before applying its population share.|||Bạn tính trung bình từng làn trước khi nhân tỷ trọng tổng thể.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def weighted(lanes):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def weighted(lanes):\n    if not lanes:\n        return None\n    return sum(n * sum(xs) / len(xs) for n, xs in lanes) / sum(n for n, xs in lanes)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The large lane has three quarters of the parcels and averages 7 kg. The supervisor can plan around an estimate of 6 kg overall. A larger audit could check how stable that estimate is.</p>",
+      "solutionExplanationHtmlVi": "<p>Làn lớn chứa 75 % số kiện và có trung bình mẫu 7 kg. Trưởng kho có thể lấy 6 kg làm ước lượng chung. Kiểm thêm kiện sẽ giúp đánh giá độ ổn định của ước lượng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "weighted([(10, [2, 4]), (30, [6, 8])]) · Estimate each lane mean before applying its population share.",
+              "vi": "weighted([(10, [2, 4]), (30, [6, 8])]) · Bạn tính trung bình từng làn trước khi nhân tỷ trọng tổng thể."
+            },
+            "goi": "weighted([(10, [2, 4]), (30, [6, 8])])",
+            "saiSo": 1e-8,
+            "mongDoi": "6.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "weighted([(5, [4])]) · Estimate each lane mean before applying its population share.",
+              "vi": "weighted([(5, [4])]) · Bạn tính trung bình từng làn trước khi nhân tỷ trọng tổng thể."
+            },
+            "goi": "weighted([(5, [4])])",
+            "saiSo": 1e-8,
+            "mongDoi": "4.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "weighted([]) · Estimate each lane mean before applying its population share.",
+              "vi": "weighted([]) · Bạn tính trung bình từng làn trước khi nhân tỷ trọng tổng thể."
+            },
+            "goi": "weighted([])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Equal weights overstate small lanes.|||Trọng số đều làm nhóm nhỏ ảnh hưởng quá mức."
+        },
+        {
+          "loi": "Adding sampled weights without averaging counts samples twice.|||Cộng số cân mẫu mà chưa lấy trung bình sẽ tính thừa."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A streaming quality report",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A canning line exports batches of weights. The foreman needs counts by band, missing readings and the overall mean. A single extreme reading may be a real fault, so keep it and count it separately.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>quality(batches)</code> in <code>main.py</code>. Batches is an iterable of lists of integer grams or None. Read each batch once. Return (missing count, three counts, mean, flagged count). The list of int counts covers below 95, [95, 105), and at least 105 g. Flag readings outside [90, 110] g. All counts are ints. The mean of all known readings is float or None if none are known. Empty gives (0, [0, 0, 0], None, 0).</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import quality; print(quality([[None, 90], [95, 105, 110, 120]]))\"</code>. Expect <code>(1, [1, 1, 3], 104.0, 1)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dây chuyền đóng hộp xuất số cân theo lô. Quản đốc cần số hộp theo dải cân, số đo thiếu và trung bình chung. Số đo cực đoan có thể là lỗi sản xuất thật nên vẫn phải tính và đếm riêng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>quality(batches)</code> trong <code>main.py</code>. <code>batches</code> lần lượt cho các danh sách số gam nguyên hoặc None. Đọc mỗi lô một lần. Trả tuple số thiếu, danh sách 3 số đếm, trung bình và số bị đánh dấu. Ba dải cân là dưới 95, [95, 105) và từ 105 g. Đánh dấu số đo ngoài [90, 110] g. Các số đếm là int. Trung bình mọi số đo đã biết là float hoặc None nếu thiếu hết. Rỗng cho (0, [0, 0, 0], None, 0).</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import quality; print(quality([[None, 90], [95, 105, 110, 120]]))\"</code>. Kết quả cần thấy là <code>(1, [1, 1, 3], 104.0, 1)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "quality([[None, 90], [95, 105, 110, 120]])",
+          "output": "(1, [1, 1, 3], 104.0, 1)"
+        },
+        {
+          "input": "quality([[None], []])",
+          "output": "(1, [0, 0, 0], None, 0)"
+        },
+        {
+          "input": "quality([])",
+          "output": "(0, [0, 0, 0], None, 0)"
+        }
+      ],
+      "hintsJson": [
+        "Keep running totals and check the two sets of boundaries separately.|||Bạn cộng dồn theo lô và kiểm riêng hai bộ ngưỡng.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def quality(batches):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def quality(batches):\n    missing = total = flagged = 0\n    counts = [0, 0, 0]\n    for batch in batches:\n        for g in batch:\n            if g is None:\n                missing += 1\n                continue\n            counts[0 if g < 95 else 1 if g < 105 else 2] += 1\n            total += g\n            flagged += g < 90 or g > 110\n    n = sum(counts)\n    return missing, counts, total / n if n else None, flagged\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The five weights sum to 520 g, including one at 120 g. The foreman can compare the 104 g mean with the 105 g median from the small trial. To see whether defects cluster on a machine, he needs its ID beside each weight.</p>",
+      "solutionExplanationHtmlVi": "<p>Năm số đo cộng lại được 520 g, gồm một hộp 120 g. Quản đốc có thể so trung bình 104 g với trung vị 105 g của lần thử nhỏ. Muốn biết lỗi có tập trung ở một máy hay không, anh cần thêm mã máy cạnh mỗi số cân.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "quality([[None, 90], [95, 105, 110, 120]]) · Keep running totals and check the two sets of boundaries separately.",
+              "vi": "quality([[None, 90], [95, 105, 110, 120]]) · Bạn cộng dồn theo lô và kiểm riêng hai bộ ngưỡng."
+            },
+            "goi": "quality([[None, 90], [95, 105, 110, 120]])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, [1, 1, 3], 104.0, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "quality([[None], []]) · Keep running totals and check the two sets of boundaries separately.",
+              "vi": "quality([[None], []]) · Bạn cộng dồn theo lô và kiểm riêng hai bộ ngưỡng."
+            },
+            "goi": "quality([[None], []])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, [0, 0, 0], None, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "quality([]) · Keep running totals and check the two sets of boundaries separately.",
+              "vi": "quality([]) · Bạn cộng dồn theo lô và kiểm riêng hai bộ ngưỡng."
+            },
+            "goi": "quality([])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, [0, 0, 0], None, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "quality([[80], [100, 100, 100]]) · Keep running totals and check the two sets of boundaries separately.",
+              "vi": "quality([[80], [100, 100, 100]]) · Bạn cộng dồn theo lô và kiểm riêng hai bộ ngưỡng."
+            },
+            "goi": "quality([[80], [100, 100, 100]])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, [1, 3, 0], 95.0, 1)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Dropping flagged weights biases the mean.|||Bỏ số bị đánh dấu làm lệch trung bình."
+        },
+        {
+          "loi": "Including both boundary values as faults overcounts.|||Đánh dấu cả hai biên sẽ đếm thừa."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

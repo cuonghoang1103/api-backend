@@ -1,0 +1,322 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-2-5-eda-sql",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-2-5-eda-sql"
+  },
+  "exercises": [
+    {
+      "title": "The outer query",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A cinema computes a two-row moving average of ticket sales, then shows only the final two rows. The analyst checks what happens if the date filter moves inside.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>sum(sales[:2]) / 2</code>, <code>short[0] / 1</code>, <code>sum(short) / 2</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Rạp tính trung bình trượt theo 2 dòng vé bán rồi chỉ hiện 2 dòng cuối. Người phân tích kiểm tra xem kết quả đổi thế nào nếu lọc ngày trước khi tính.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>sum(sales[:2]) / 2</code>, <code>short[0] / 1</code>, <code>sum(short) / 2</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Track which rows are visible when the mean is formed.|||Bạn xem những dòng nào còn hiện diện lúc tính trung bình.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "sales = [4, 10, 2]\nshort = sales[-2:]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "sales = [4, 10, 2]\nshort = sales[-2:]\n\ndef predict():\n    return (7.0, 10.0, 6.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first displayed mean changes from 7 to 10 after early filtering. The manager can keep the date filter outside the window query. The last mean stays at 6 in either case.</p>",
+      "solutionExplanationHtmlVi": "<p>Trung bình đầu tiên trên báo cáo đổi từ 7 thành 10 khi lọc sớm. Quản lý có thể đặt bộ lọc ngày bên ngoài truy vấn tính cửa sổ. Trung bình cuối vẫn là 6 ở cả hai cách.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · sum(sales[:2]) / 2 · Track which rows are visible when the mean is formed.",
+              "vi": "predict()[0] · sum(sales[:2]) / 2 · Bạn xem những dòng nào còn hiện diện lúc tính trung bình."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "7.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · short[0] / 1 · Track which rows are visible when the mean is formed.",
+              "vi": "predict()[1] · short[0] / 1 · Bạn xem những dòng nào còn hiện diện lúc tính trung bình."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "10.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(short) / 2 · Track which rows are visible when the mean is formed.",
+              "vi": "predict()[2] · sum(short) / 2 · Bạn xem những dòng nào còn hiện diện lúc tính trung bình."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "6.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Track which rows are visible when the mean is formed.",
+              "vi": "predict() · Bạn xem những dòng nào còn hiện diện lúc tính trung bình."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(7.0, 10.0, 6.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Filtering early removes the prior row.|||Lọc sớm sẽ mất dòng trước."
+        },
+        {
+          "loi": "The full window has two rows.|||Cửa sổ đầy đủ có 2 dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Bins from a query",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A mill uses a database to group flour weights. The operator wants a Python check for the lower and upper boundaries before accepting the totals.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>bucket(kg)</code> in <code>main.py</code>. Given a list of integer kg values, return a list of four int counts for the intervals below 10, [10, 20), [20, 30), and at least 30 kg. Empty gives four zeros.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import bucket; print(bucket([9, 10, 19, 20, 30]))\"</code>. Expect <code>[1, 2, 1, 1]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà máy xay bột nhóm khối lượng bao bằng truy vấn cơ sở dữ liệu. Người vận hành cần một phép kiểm Python ở hai biên trước khi nhận bảng tổng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>bucket(kg)</code> trong <code>main.py</code>. Danh sách <code>kg</code> chứa số kg nguyên. Trả danh sách 4 số đếm kiểu int cho các khoảng dưới 10, [10, 20), [20, 30) và từ 30 kg trở lên. Rỗng cho 4 số 0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import bucket; print(bucket([9, 10, 19, 20, 30]))\"</code>. Kết quả cần thấy là <code>[1, 2, 1, 1]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "bucket([9, 10, 19, 20, 30])",
+          "output": "[1, 2, 1, 1]"
+        },
+        {
+          "input": "bucket([0, 99, 21])",
+          "output": "[1, 0, 1, 1]"
+        },
+        {
+          "input": "bucket([])",
+          "output": "[0, 0, 0, 0]"
+        }
+      ],
+      "hintsJson": [
+        "Test each boundary with a value exactly on it.|||Bạn thử từng biên bằng một giá trị đúng tại mép.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def bucket(kg):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def bucket(kg):\n    counts = [0] * 4\n    for x in kg:\n        counts[min(3, max(0, x // 10))] += 1\n    return counts\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The bag at 30 kg is in the last group. The operator can check that one heavy bag separately. Keeping the edges fixed makes later batches comparable.</p>",
+      "solutionExplanationHtmlVi": "<p>Bao 30 kg thuộc nhóm cuối. Người vận hành có thể kiểm riêng bao nặng này. Giữ nguyên các mép giúp so được các mẻ sau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bucket([9, 10, 19, 20, 30]) · Test each boundary with a value exactly on it.",
+              "vi": "bucket([9, 10, 19, 20, 30]) · Bạn thử từng biên bằng một giá trị đúng tại mép."
+            },
+            "goi": "bucket([9, 10, 19, 20, 30])",
+            "saiSo": 1e-8,
+            "mongDoi": "[1, 2, 1, 1]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bucket([0, 99, 21]) · Test each boundary with a value exactly on it.",
+              "vi": "bucket([0, 99, 21]) · Bạn thử từng biên bằng một giá trị đúng tại mép."
+            },
+            "goi": "bucket([0, 99, 21])",
+            "saiSo": 1e-8,
+            "mongDoi": "[1, 0, 1, 1]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bucket([]) · Test each boundary with a value exactly on it.",
+              "vi": "bucket([]) · Bạn thử từng biên bằng một giá trị đúng tại mép."
+            },
+            "goi": "bucket([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[0, 0, 0, 0]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Including the right edge moves exact tens.|||Nhận mép phải sẽ chuyển các bội của 10."
+        },
+        {
+          "loi": "Capping at 2 hides overflow.|||Chặn ở 2 sẽ che nhóm vượt biên."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A gap in the calendar",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A water station reports the mean volume over the last three calendar days. A query using the last three rows gave a different answer after an outage.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>recent(rows)</code> in <code>main.py</code>. Rows are (day number, liters) pairs of ints with distinct days in increasing order. Return a list of floats for the last two recorded days, or all if fewer. For day d average available rows from d−2 through d inclusive. Empty gives [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import recent; print(recent([(1, 6), (2, 12), (4, 4), (5, 8)]))\"</code>. Expect <code>[8.0, 6.0]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trạm nước báo lưu lượng trung bình trong 3 ngày lịch gần nhất. Sau lần mất điện, truy vấn lấy 3 dòng gần nhất cho kết quả khác.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>recent(rows)</code> trong <code>main.py</code>. <code>rows</code> gồm các cặp số ngày và số lít kiểu int, ngày riêng biệt tăng dần. Trả danh sách float cho 2 ngày có bản ghi cuối cùng hoặc tất cả nếu ít hơn. Với ngày d, lấy trung bình các dòng có từ d−2 đến d, kể cả hai đầu. Rỗng cho [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import recent; print(recent([(1, 6), (2, 12), (4, 4), (5, 8)]))\"</code>. Kết quả cần thấy là <code>[8.0, 6.0]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "recent([(1, 6), (2, 12), (4, 4), (5, 8)])",
+          "output": "[8.0, 6.0]"
+        },
+        {
+          "input": "recent([(1, 8), (8, 2)])",
+          "output": "[8.0, 2.0]"
+        },
+        {
+          "input": "recent([])",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Use the calendar to decide which rows enter the window.|||Bạn dùng mốc ngày để chọn dòng vào cửa sổ.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def recent(rows):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def recent(rows):\n    out = []\n    for day, _ in rows[-2:]:\n        values = [v for d, v in rows if day - 2 <= d <= day]\n        out.append(sum(values) / len(values))\n    return out\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Day 4 uses days 2 and 4, giving 8 liters. The station can report the mean of observed days. It should mark day 3 as missing before comparing shifts.</p>",
+      "solutionExplanationHtmlVi": "<p>Ngày 4 dùng số liệu ngày 2 và 4, cho 8 lít. Trạm có thể báo trung bình của những ngày đo được. Trước khi so các ca, trạm cần đánh dấu ngày 3 bị thiếu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "recent([(1, 6), (2, 12), (4, 4), (5, 8)]) · Use the calendar to decide which rows enter the window.",
+              "vi": "recent([(1, 6), (2, 12), (4, 4), (5, 8)]) · Bạn dùng mốc ngày để chọn dòng vào cửa sổ."
+            },
+            "goi": "recent([(1, 6), (2, 12), (4, 4), (5, 8)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[8.0, 6.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "recent([(1, 8), (8, 2)]) · Use the calendar to decide which rows enter the window.",
+              "vi": "recent([(1, 8), (8, 2)]) · Bạn dùng mốc ngày để chọn dòng vào cửa sổ."
+            },
+            "goi": "recent([(1, 8), (8, 2)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[8.0, 2.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "recent([]) · Use the calendar to decide which rows enter the window.",
+              "vi": "recent([]) · Bạn dùng mốc ngày để chọn dòng vào cửa sổ."
+            },
+            "goi": "recent([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Filtering the source first loses history.|||Lọc nguồn trước sẽ mất lịch sử."
+        },
+        {
+          "loi": "Dividing by three treats blank days as zero.|||Chia cho 3 sẽ coi ngày thiếu là 0."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

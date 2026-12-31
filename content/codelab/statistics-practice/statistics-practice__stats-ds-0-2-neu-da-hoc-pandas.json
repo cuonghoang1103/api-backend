@@ -1,0 +1,435 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-0-2-neu-da-hoc-pandas",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-0-2-neu-da-hoc-pandas"
+  },
+  "exercises": [
+    {
+      "title": "Who left the table?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A pool records minutes per swimmer. A zero means the swimmer stayed on the deck, while None means the clock failed.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>len(minutes)</code>, <code>sum(x is not None for x in minutes)</code>, <code>sum(bool(x) for x in minutes)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bể bơi ghi số phút dưới nước của từng người. Giá trị 0 cho biết khách chỉ ngồi trên bờ, còn None báo đồng hồ hỏng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>len(minutes)</code>, <code>sum(x is not None for x in minutes)</code>, <code>sum(bool(x) for x in minutes)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Check how Python treats zero.|||Bạn xem Python coi 0 là đúng hay sai.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "minutes = [0, None, 6, 9]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "minutes = [0, None, 6, 9]\n\ndef predict():\n    return (4, 3, 2)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three times are known but only two are positive. The pool can report 2 swimmers in the water. It should ask about the broken clock before counting everyone.</p>",
+      "solutionExplanationHtmlVi": "<p>Có 3 thời lượng đã biết và 2 giá trị dương. Bể bơi có thể xác nhận 2 người xuống nước. Nhân viên cần kiểm tra đồng hồ hỏng trước khi chốt số khách.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · len(minutes) · Check how Python treats zero.",
+              "vi": "predict()[0] · len(minutes) · Bạn xem Python coi 0 là đúng hay sai."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sum(x is not None for x in minutes) · Check how Python treats zero.",
+              "vi": "predict()[1] · sum(x is not None for x in minutes) · Bạn xem Python coi 0 là đúng hay sai."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(bool(x) for x in minutes) · Check how Python treats zero.",
+              "vi": "predict()[2] · sum(bool(x) for x in minutes) · Bạn xem Python coi 0 là đúng hay sai."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check how Python treats zero.",
+              "vi": "predict() · Bạn xem Python coi 0 là đúng hay sai."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(4, 3, 2)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Treating zero as missing loses a swimmer.|||Coi 0 là thiếu sẽ mất một người."
+        },
+        {
+          "loi": "A truth test also drops zero.|||Kiểm đúng sai sẽ loại cả 0."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Minutes on the invoice",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A recording studio gives you durations in seconds. The billing team needs minutes and a count of rows left out of the bill.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>bill(seconds)</code> in <code>main.py</code>. The list holds nonnegative int seconds and None for failed recordings. Return (missing count as int, total minutes as float). Empty gives (0, 0.0).</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import bill; print(bill([0, None, 90]))\"</code>. Expect <code>(1, 1.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phòng thu gửi thời lượng tính bằng giây. Đội lập hoá đơn cần số phút cùng số dòng bị loại khỏi hoá đơn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>bill(seconds)</code> trong <code>main.py</code>. Danh sách <code>seconds</code> gồm số giây nguyên không âm và None khi ghi âm lỗi. Trả tuple số dòng thiếu kiểu int và tổng số phút kiểu float. Danh sách rỗng cho <code>(0, 0.0)</code>.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import bill; print(bill([0, None, 90]))\"</code>. Kết quả cần thấy là <code>(1, 1.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "bill([0, None, 90])",
+          "output": "(1, 1.5)"
+        },
+        {
+          "input": "bill([30, 30])",
+          "output": "(0, 1.0)"
+        },
+        {
+          "input": "bill([])",
+          "output": "(0, 0.0)"
+        }
+      ],
+      "hintsJson": [
+        "Add in the source unit first.|||Bạn cộng theo đơn vị gốc trước.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def bill(seconds):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def bill(seconds):\n    kept = [s for s in seconds if s is not None]\n    return len(seconds) - len(kept), sum(kept) / 60\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The known recordings cover 90 seconds. The cashier can bill 1.5 minutes now. One failed recording needs a separate check.</p>",
+      "solutionExplanationHtmlVi": "<p>Các bản thu có số đo cộng lại được 90 giây. Thu ngân có thể tính tiền 1,5 phút. Còn một bản thu lỗi cần kiểm tra riêng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bill([0, None, 90]) · Add in the source unit first.",
+              "vi": "bill([0, None, 90]) · Bạn cộng theo đơn vị gốc trước."
+            },
+            "goi": "bill([0, None, 90])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 1.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bill([30, 30]) · Add in the source unit first.",
+              "vi": "bill([30, 30]) · Bạn cộng theo đơn vị gốc trước."
+            },
+            "goi": "bill([30, 30])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bill([]) · Add in the source unit first.",
+              "vi": "bill([]) · Bạn cộng theo đơn vị gốc trước."
+            },
+            "goi": "bill([])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Dropping zero counts a valid row as lost.|||Loại 0 làm tăng số dòng thiếu."
+        },
+        {
+          "loi": "Whole minutes discard seconds.|||Chia nguyên làm mất phần giây lẻ."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two reports disagree",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A bike rental desk compares a Python report with a database query. The query kept only riders who returned a bike, so the analyst wants both denominators.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>means(rides)</code> in <code>main.py</code>. Each tuple holds (minutes, returned) with int minutes and a bool flag. Return (all mean, returners’ mean) in minutes as floats. Use None for a group with no rows.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import means; print(means([(6, True), (10, False)]))\"</code>. Expect <code>(8.0, 6.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Quầy thuê xe so báo cáo Python với truy vấn cơ sở dữ liệu. Truy vấn chỉ giữ người đã trả xe, nên người phân tích muốn thấy cả hai mẫu số.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>means(rides)</code> trong <code>main.py</code>. Mỗi bộ trong <code>rides</code> có số phút nguyên và cờ đã trả xe kiểu bool. Trả tuple trung bình phút của mọi lượt rồi của lượt đã trả, kiểu float. Nhóm rỗng nhận None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import means; print(means([(6, True), (10, False)]))\"</code>. Kết quả cần thấy là <code>(8.0, 6.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "means([(6, True), (10, False)])",
+          "output": "(8.0, 6.0)"
+        },
+        {
+          "input": "means([(4, False)])",
+          "output": "(4.0, None)"
+        },
+        {
+          "input": "means([])",
+          "output": "(None, None)"
+        }
+      ],
+      "hintsJson": [
+        "Build each group before dividing.|||Bạn lập từng nhóm trước khi chia.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def means(rides):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def means(rides):\n    def avg(xs):\n        return sum(xs) / len(xs) if xs else None\n    return avg([m for m, r in rides]), avg([m for m, r in rides if r])\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The open rental adds 4 minutes over the closed one. The manager can explain the gap between 8 and 6 minutes. A report on all rentals must include open ones.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt chưa trả dài hơn lượt đã trả 4 phút. Quản lý có thể giải thích vì sao hai báo cáo ghi 8 và 6 phút. Báo cáo về mọi lượt thuê cần tính cả lượt đang mở.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "means([(6, True), (10, False)]) · Build each group before dividing.",
+              "vi": "means([(6, True), (10, False)]) · Bạn lập từng nhóm trước khi chia."
+            },
+            "goi": "means([(6, True), (10, False)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(8.0, 6.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "means([(4, False)]) · Build each group before dividing.",
+              "vi": "means([(4, False)]) · Bạn lập từng nhóm trước khi chia."
+            },
+            "goi": "means([(4, False)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(4.0, None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "means([]) · Build each group before dividing.",
+              "vi": "means([]) · Bạn lập từng nhóm trước khi chia."
+            },
+            "goi": "means([])",
+            "saiSo": 1e-8,
+            "mongDoi": "(None, None)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Filtering both groups loses open rentals.|||Lọc cả hai nhóm sẽ mất lượt chưa trả."
+        },
+        {
+          "loi": "Using every ride twice hides the filter.|||Dùng toàn bộ lượt cho cả hai số sẽ che mất phép lọc."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A repeatable shift report",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A repair desk exports jobs in small batches. The supervisor needs a report on all attempts and a separate figure for completed work. An incomplete export once made the desk look faster.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>shift(batches)</code> in <code>main.py</code>. Each batch is a list of (unique text ID, seconds, done) with nonnegative int seconds or None and a bool flag. Return (jobs, missing times, completed jobs, mean minutes for completed jobs with known time). Counts are ints. The mean is a float or None if no time qualifies. No batches gives (0, 0, 0, None).</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import shift; print(shift([[('A', 0, True), ('B', None, True)], [('C', 180, True), ('D', 60, False)]]))\"</code>. Expect <code>(4, 1, 3, 1.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Quầy sửa đồ xuất phiếu theo từng lô nhỏ. Trưởng ca cần báo cáo mọi lượt nhận việc và một số riêng cho việc hoàn tất. Một lần xuất thiếu từng khiến quầy có vẻ làm nhanh hơn thực tế.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>shift(batches)</code> trong <code>main.py</code>. Mỗi lô trong <code>batches</code> là danh sách bộ gồm mã phiếu duy nhất dạng chuỗi, số giây nguyên không âm hoặc None và cờ hoàn tất kiểu bool. Trả tuple gồm tổng phiếu, số phiếu thiếu thời gian, số phiếu hoàn tất và trung bình phút của phiếu hoàn tất có số đo. Các số đếm là int, trung bình là float hoặc None nếu thiếu số đo phù hợp. Không có lô nào thì trả (0, 0, 0, None).</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import shift; print(shift([[('A', 0, True), ('B', None, True)], [('C', 180, True), ('D', 60, False)]]))\"</code>. Kết quả cần thấy là <code>(4, 1, 3, 1.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "shift([[('A', 0, True), ('B', None, True)], [('C', 180, True), ('D', 60, False)]])",
+          "output": "(4, 1, 3, 1.5)"
+        },
+        {
+          "input": "shift([[('A', 120, False)], []])",
+          "output": "(1, 0, 0, None)"
+        },
+        {
+          "input": "shift([])",
+          "output": "(0, 0, 0, None)"
+        }
+      ],
+      "hintsJson": [
+        "Keep a separate count for each filter and convert seconds only at the end.|||Bạn giữ số đếm riêng cho từng phép lọc rồi mới đổi giây sang phút.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def shift(batches):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def shift(batches):\n    n = lost = done = total = measured = 0\n    for batch in batches:\n        for code, seconds, ok in batch:\n            n += 1\n            lost += seconds is None\n            done += ok\n            if ok and seconds is not None:\n                total += seconds\n                measured += 1\n    return n, lost, done, total / (60 * measured) if measured else None\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Only two completed jobs have a time, giving 180/2 seconds each. The supervisor can report 1.5 minutes for those jobs. The missing time matters before she uses this figure for staffing.</p>",
+      "solutionExplanationHtmlVi": "<p>Chỉ hai phiếu hoàn tất có số đo, mỗi phiếu trung bình 180/2 giây. Trưởng ca có thể báo 1,5 phút cho nhóm này. Chị cần hỏi lại về phiếu thiếu giờ trước khi dùng số đó để xếp người.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "shift([[('A', 0, True), ('B', None, True)], [('C', 180, True), ('D', 60, False)]]) · Keep a separate count for each filter and convert seconds only at the end.",
+              "vi": "shift([[('A', 0, True), ('B', None, True)], [('C', 180, True), ('D', 60, False)]]) · Bạn giữ số đếm riêng cho từng phép lọc rồi mới đổi giây sang phút."
+            },
+            "goi": "shift([[('A', 0, True), ('B', None, True)], [('C', 180, True), ('D', 60, False)]])",
+            "saiSo": 1e-8,
+            "mongDoi": "(4, 1, 3, 1.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "shift([[('A', 120, False)], []]) · Keep a separate count for each filter and convert seconds only at the end.",
+              "vi": "shift([[('A', 120, False)], []]) · Bạn giữ số đếm riêng cho từng phép lọc rồi mới đổi giây sang phút."
+            },
+            "goi": "shift([[('A', 120, False)], []])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 0, 0, None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "shift([]) · Keep a separate count for each filter and convert seconds only at the end.",
+              "vi": "shift([]) · Bạn giữ số đếm riêng cho từng phép lọc rồi mới đổi giây sang phút."
+            },
+            "goi": "shift([])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 0, 0, None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "shift([[('K', None, True)]]) · Keep a separate count for each filter and convert seconds only at the end.",
+              "vi": "shift([[('K', None, True)]]) · Bạn giữ số đếm riêng cho từng phép lọc rồi mới đổi giây sang phút."
+            },
+            "goi": "shift([[('K', None, True)]])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 1, 1, None)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Dividing by all completed jobs includes missing times.|||Chia cho mọi phiếu hoàn tất sẽ tính cả phiếu thiếu giờ."
+        },
+        {
+          "loi": "A truth test discards a measured zero.|||Kiểm giá trị đúng sai sẽ bỏ số đo 0."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "trackSlug": "statistics-practice",
+  "moduleSlug": "stats-ds-3-2-chon-bieu-do",
+  "lesson": {
+    "course": "statistics-data-science",
+    "slug": "stats-ds-3-2-chon-bieu-do"
+  },
+  "exercises": [
+    {
+      "title": "Which day is busier?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A park has three Monday counts and two Friday counts. The guide wants bars for a typical day of each kind, so the plot uses means.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>sum(mon) &gt; sum(fri)</code>, <code>sum(mon) / len(mon)</code>, <code>sum(fri) / len(fri)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Công viên có số khách của ba ngày thứ Hai và hai ngày thứ Sáu. Hướng dẫn viên muốn cột biểu diễn một ngày điển hình của mỗi loại nên dùng trung bình.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>sum(mon) &gt; sum(fri)</code>, <code>sum(mon) / len(mon)</code>, <code>sum(fri) / len(fri)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Compare the number of days behind each total.|||Bạn so số ngày đứng sau mỗi tổng.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "mon = [8, 8, 8]\nfri = [10, 10]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "mon = [8, 8, 8]\nfri = [10, 10]\n\ndef predict():\n    return (True, 8.0, 10.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Monday leads on total but Friday has 10 visitors per day. The guide can schedule more help on Fridays. The chart title should say visitors per day.</p>",
+      "solutionExplanationHtmlVi": "<p>Thứ Hai dẫn về tổng, còn thứ Sáu đạt 10 khách mỗi ngày. Hướng dẫn viên có thể xếp thêm người vào thứ Sáu. Tiêu đề biểu đồ cần ghi rõ số khách mỗi ngày.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · sum(mon) > sum(fri) · Compare the number of days behind each total.",
+              "vi": "predict()[0] · sum(mon) > sum(fri) · Bạn so số ngày đứng sau mỗi tổng."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · sum(mon) / len(mon) · Compare the number of days behind each total.",
+              "vi": "predict()[1] · sum(mon) / len(mon) · Bạn so số ngày đứng sau mỗi tổng."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "8.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(fri) / len(fri) · Compare the number of days behind each total.",
+              "vi": "predict()[2] · sum(fri) / len(fri) · Bạn so số ngày đứng sau mỗi tổng."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "10.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Compare the number of days behind each total.",
+              "vi": "predict() · Bạn so số ngày đứng sau mỗi tổng."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(True, 8.0, 10.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The longer list can win on total.|||Danh sách dài hơn có thể thắng về tổng."
+        },
+        {
+          "loi": "A total answers a different question.|||Tổng trả lời câu hỏi khác."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Five questions for a chart",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A fish market wants a chart for each question on its morning board. The editor agrees on five simple choices.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>charts(tasks)</code> in <code>main.py</code>. Given a list of task strings, return a list of chart names in order. Use <code>bar</code> for <code>compare</code> stalls, <code>histogram</code> for <code>spread</code> of weights, <code>scatter</code> for <code>pair</code> of price and weight, <code>stack</code> for <code>share</code> of a whole, <code>line</code> for <code>time</code> in date order. Only these tasks occur. Empty gives [].</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import charts; print(charts(['time', 'compare', 'share']))\"</code>. Expect <code>['line', 'bar', 'stack']</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chợ cá cần biểu đồ cho từng câu hỏi trên bảng tin sáng. Biên tập viên thống nhất năm lựa chọn đơn giản.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>charts(tasks)</code> trong <code>main.py</code>. <code>tasks</code> là danh sách mã câu hỏi dạng chuỗi. Trả danh sách tên biểu đồ theo thứ tự. Dùng <code>bar</code> cho <code>compare</code> (so quầy), <code>histogram</code> cho <code>spread</code> (phân bố cân nặng), <code>scatter</code> cho <code>pair</code> (cặp giá và cân nặng), <code>stack</code> cho <code>share</code> (cơ cấu), <code>line</code> cho <code>time</code> (diễn biến theo ngày). Đầu vào chỉ gồm các mã này. Rỗng cho [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import charts; print(charts(['time', 'compare', 'share']))\"</code>. Kết quả cần thấy là <code>['line', 'bar', 'stack']</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "charts(['time', 'compare', 'share'])",
+          "output": "['line', 'bar', 'stack']"
+        },
+        {
+          "input": "charts(['spread', 'pair', 'pair'])",
+          "output": "['histogram', 'scatter', 'scatter']"
+        },
+        {
+          "input": "charts([])",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Look for time order and paired observations.|||Bạn tìm thứ tự thời gian và số đo theo cặp.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def charts(tasks):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def charts(tasks):\n    mapping = dict(compare=\"bar\", spread=\"histogram\", pair=\"scatter\", share=\"stack\", time=\"line\")\n    return [mapping[t] for t in tasks]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first request calls for a line in date order. The editor can use aligned bars to rank stalls. A stacked bar can show how a whole divides into parts.</p>",
+      "solutionExplanationHtmlVi": "<p>Yêu cầu đầu cần đường nối theo ngày. Biên tập viên có thể dùng các cột chung gốc để xếp hạng quầy. Cột chồng giúp thể hiện cơ cấu của tổng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "charts(['time', 'compare', 'share']) · Look for time order and paired observations.",
+              "vi": "charts(['time', 'compare', 'share']) · Bạn tìm thứ tự thời gian và số đo theo cặp."
+            },
+            "goi": "charts(['time', 'compare', 'share'])",
+            "saiSo": 1e-8,
+            "mongDoi": "['line', 'bar', 'stack']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "charts(['spread', 'pair', 'pair']) · Look for time order and paired observations.",
+              "vi": "charts(['spread', 'pair', 'pair']) · Bạn tìm thứ tự thời gian và số đo theo cặp."
+            },
+            "goi": "charts(['spread', 'pair', 'pair'])",
+            "saiSo": 1e-8,
+            "mongDoi": "['histogram', 'scatter', 'scatter']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "charts([]) · Look for time order and paired observations.",
+              "vi": "charts([]) · Bạn tìm thứ tự thời gian và số đo theo cặp."
+            },
+            "goi": "charts([])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Joining stalls suggests a time order.|||Nối các quầy dễ gợi ra thứ tự thời gian."
+        },
+        {
+          "loi": "A histogram loses the pairing.|||Biểu đồ tần số làm mất cặp số đo."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A capacity line",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "statistics",
+        "python"
+      ],
+      "problemHtml": "<p>A climbing gym sees similar average visits across shifts. The owner wants a chart showing how often each shift exceeds capacity.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>capacity(shifts, limit)</code> in <code>main.py</code>. Shifts maps text names to lists of integer visitor counts per session. Limit is an int in visitors. Return a dict with the same names and (mean visitors, share strictly over limit) as floats. Empty lists give (None, None). Empty dict gives {}.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import capacity; print(capacity({'A': [4, 8], 'B': [6, 6]}, 6))\"</code>. Expect <code>{'A': (6.0, 0.5), 'B': (6.0, 0.0)}</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phòng leo núi thấy số khách trung bình các ca gần bằng nhau. Chủ phòng muốn biểu đồ cho biết từng ca vượt sức chứa thường xuyên đến đâu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>capacity(shifts, limit)</code> trong <code>main.py</code>. <code>shifts</code> nối tên ca dạng chuỗi với danh sách số khách nguyên mỗi buổi. <code>limit</code> là sức chứa nguyên tính theo khách. Trả dict cùng tên với tuple trung bình khách và tỷ lệ vượt hẳn ngưỡng, kiểu float. Danh sách rỗng cho (None, None), dict rỗng cho {}.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import capacity; print(capacity({'A': [4, 8], 'B': [6, 6]}, 6))\"</code>. Kết quả cần thấy là <code>{'A': (6.0, 0.5), 'B': (6.0, 0.0)}</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "capacity({'A': [4, 8], 'B': [6, 6]}, 6)",
+          "output": "{'A': (6.0, 0.5), 'B': (6.0, 0.0)}"
+        },
+        {
+          "input": "capacity({'C': []}, 5)",
+          "output": "{'C': (None, None)}"
+        },
+        {
+          "input": "capacity({}, 0)",
+          "output": "{}"
+        }
+      ],
+      "hintsJson": [
+        "Compare each session with the limit before aggregating.|||Bạn so từng buổi với giới hạn trước khi gộp.",
+        "Try the first call by hand, then check what changes for an empty input.|||Bạn thử tính tay với lời gọi đầu tiên rồi xem kết quả đổi thế nào khi đầu vào rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def capacity(shifts, limit):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def capacity(shifts, limit):\n    return {k: (sum(v) / len(v), sum(x > limit for x in v) / len(v))\n            if v else (None, None) for k, v in shifts.items()}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Both shifts average 6 visitors, but A exceeds capacity half the time. The owner can add a reservation rule for A. The mean chart alone would hide this need.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai ca đều trung bình 6 khách nhưng A vượt sức chứa trong 50 % số buổi. Chủ phòng có thể thêm quy định đặt chỗ cho A. Biểu đồ trung bình riêng lẻ sẽ che mất nhu cầu này.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "capacity({'A': [4, 8], 'B': [6, 6]}, 6) · Compare each session with the limit before aggregating.",
+              "vi": "capacity({'A': [4, 8], 'B': [6, 6]}, 6) · Bạn so từng buổi với giới hạn trước khi gộp."
+            },
+            "goi": "capacity({'A': [4, 8], 'B': [6, 6]}, 6)",
+            "saiSo": 1e-8,
+            "mongDoi": "{'A': (6.0, 0.5), 'B': (6.0, 0.0)}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "capacity({'C': []}, 5) · Compare each session with the limit before aggregating.",
+              "vi": "capacity({'C': []}, 5) · Bạn so từng buổi với giới hạn trước khi gộp."
+            },
+            "goi": "capacity({'C': []}, 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "{'C': (None, None)}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "capacity({}, 0) · Compare each session with the limit before aggregating.",
+              "vi": "capacity({}, 0) · Bạn so từng buổi với giới hạn trước khi gộp."
+            },
+            "goi": "capacity({}, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "{}"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting equal values includes full but safe sessions.|||Tính cả điểm bằng ngưỡng sẽ thêm buổi vừa đủ chỗ."
+        },
+        {
+          "loi": "Using the mean hides individual peaks.|||Dùng trung bình sẽ che đỉnh từng buổi."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

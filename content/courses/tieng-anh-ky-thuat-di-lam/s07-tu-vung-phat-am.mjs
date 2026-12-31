@@ -866,65 +866,65 @@ ${lienKet('/language', '📒', en ? 'CT Language — IT notebook and pronunciati
 
 /* ═════════════ 7.5 — Kiểm tra ═════════════ */
 const QUIZ7 = [
-  Q('tak7-1', 'Where is the stress in "deploy"?|||Trọng âm của "deploy" ở đâu?', [
+  Q('tak7-1', 'Which spelling marks the stressed syllable of "deploy" in capitals?|||Cách viết nào dùng chữ hoa để đánh dấu âm tiết nhấn trong "deploy"?', [
     'DE-ploy|||DE-ploy',
     'de-PLOY|||de-PLOY',
-    'Both syllables equally|||Hai âm tiết bằng nhau',
-    'It depends on the accent|||Tuỳ giọng',
+    'DE-PLOY|||DE-PLOY',
+    'de-ploy|||de-ploy',
   ], 1, '/dɪˈplɔɪ/. Stressed on the first syllable, Whisper heard "The Lawyer". Lesson 7.2.|||/dɪˈplɔɪ/. Nhấn âm đầu thì Whisper nghe thành "The Lawyer". Bài 7.2.'),
   Q('tak7-2', 'Search is slow but still works. Which word fits the status update?|||Chức năng tìm kiếm chậm nhưng vẫn chạy. Từ nào hợp với bản cập nhật trạng thái?', [
-    'Search is down.|||Search is down.',
-    'Search has an outage.|||Search has an outage.',
+    'Search is unavailable.|||Search is unavailable.',
+    'Search is offline.|||Search is offline.',
     'Search is degraded.|||Search is degraded.',
-    'Search is die.|||Search is die.',
+    'Search is down.|||Search is down.',
   ], 2, 'Degraded = working badly; down/outage = not working. Lesson 7.1.|||Degraded = chạy kém; down/outage = không chạy. Bài 7.1.'),
-  Q('tak7-3', 'Which sentence is correct?|||Câu nào đúng?', [
-    'I will rollback to 2.2.4.|||I will rollback to 2.2.4.',
-    'I will roll back to 2.2.4. The rollback takes 3 minutes.|||I will roll back to 2.2.4. The rollback takes 3 minutes.',
-    'The roll back takes 3 minutes.|||The roll back takes 3 minutes.',
-    'I will rolled back to 2.2.4.|||I will rolled back to 2.2.4.',
+  Q('tak7-3', 'Which option uses both the verb and the noun correctly?|||Phương án nào dùng đúng cả động từ và danh từ?', [
+    'We will rollback. The roll back takes 3 minutes.|||We will rollback. The roll back takes 3 minutes.',
+    'We will roll back. The rollback takes 3 minutes.|||We will roll back. The rollback takes 3 minutes.',
+    'We will roll back. The roll back takes 3 minutes.|||We will roll back. The roll back takes 3 minutes.',
+    'We will rollback. The rollback takes 3 minutes.|||We will rollback. The rollback takes 3 minutes.',
   ], 1, 'Verb = two words, noun = one word (set up/setup, log in/login). Lesson 7.1.|||Động từ = hai chữ, danh từ = một chữ (set up/setup, log in/login). Bài 7.1.'),
   Q('tak7-4', 'Which sentence is correct?|||Câu nào đúng?', [
-    'Thanks for your feedbacks and advices.|||Thanks for your feedbacks and advices.',
-    'We need more informations about the equipments.|||We need more informations about the equipments.',
-    'Thanks for your feedback. Could you share more information about the equipment?|||Thanks for your feedback. Could you share more information about the equipment?',
-    'Please send an information.|||Please send an information.',
+    'Thanks for the feedbacks on our equipment.|||Thanks for the feedbacks on our equipment.',
+    'Thanks for the feedback on our equipments.|||Thanks for the feedback on our equipments.',
+    'Thanks for the feedback on our equipment.|||Thanks for the feedback on our equipment.',
+    'Thanks for a feedback on our new equipment.|||Thanks for a feedback on our new equipment.',
   ], 2, 'feedback, advice, information, equipment, software, documentation are uncountable. Lesson 7.1.|||feedback, advice, information, equipment, software, documentation không đếm được. Bài 7.1.'),
   Q('tak7-5', 'Your team rolled back production first and reverted the bad commit later. Why in that order?|||Đội bạn roll back production trước rồi mới revert commit lỗi. Vì sao theo thứ tự đó?', [
-    'Revert is not allowed on production.|||Không được revert trên production.',
-    'Rolling back is the fastest way to stop the damage; the revert is a new commit that still has to be built and deployed.|||Roll back là cách nhanh nhất để chặn thiệt hại; revert là một commit mới vẫn phải build và deploy.',
-    'They mean the same thing.|||Hai từ cùng nghĩa.',
-    'Revert deletes the history.|||Revert xoá lịch sử.',
-  ], 1, 'Mitigate first, fix later — CrowdStrike, GitHub and Cloudflare all did it. Lesson 7.1.|||Giảm thiệt hại trước, sửa sau — CrowdStrike, GitHub, Cloudflare đều làm vậy. Bài 7.1.'),
-  Q('tak7-6', 'Said alone and correctly, "cache" was written by Whisper as "CASH". What is the lesson?|||Nói riêng và đúng, "cache" vẫn bị Whisper ghi thành "CASH". Bài học là gì?', [
-    'Whisper is broken.|||Whisper bị hỏng.',
-    'Say "catch" instead.|||Hãy nói "catch".',
-    'Cache and cash are homophones: always say a term inside a phrase ("the browser cache").|||Cache và cash đồng âm: luôn nói thuật ngữ trong một cụm ("the browser cache").',
-    'Never use the word cache.|||Đừng bao giờ dùng chữ cache.',
+    'Revert changes production without a new deployment|||Revert đổi production mà không cần deploy mới',
+    'Rollback restores service while the revert still needs a build|||Rollback khôi phục dịch vụ khi bản revert còn cần build',
+    'Rollback removes the faulty commit from Git history|||Rollback xoá commit lỗi khỏi lịch sử Git',
+    'Revert and rollback both restore a previous running build|||Revert và rollback đều khôi phục bản build đang chạy trước đó',
+  ], 1, 'In this workflow, rollback switches to an existing build. Reverting creates a new commit that must be built and deployed.|||Trong quy trình này, rollback chuyển về bản build đã có. Revert tạo commit mới cần build và deploy.'),
+  Q('tak7-6', 'Cache and cash sound alike. How can you make the intended meaning clearer in a technical call?|||Cache và cash phát âm giống nhau. Làm sao giúp người nghe hiểu đúng trong cuộc gọi kỹ thuật?', [
+    'Repeat the word alone at a slower speed|||Lặp lại từ riêng lẻ với tốc độ chậm hơn',
+    'Change the final sound to match "catch"|||Đổi âm cuối cho giống "catch"',
+    'Use a phrase such as "the browser cache"|||Dùng cụm như "the browser cache"',
+    'Spell the word aloud without any context|||Đánh vần từ đó mà không nêu ngữ cảnh',
   ], 2, 'Also suite = sweet, queue = Q, CORS = cores. Lessons 7.2, 7.4.|||Còn có suite = sweet, queue = Q, CORS = cores. Bài 7.2, 7.4.'),
-  Q('tak7-7', 'Which mispronunciation is the MOST dangerous in a meeting?|||Lỗi phát âm nào NGUY HIỂM NHẤT trong buổi họp?', [
-    'One that the listener cannot understand at all.|||Lỗi khiến người nghe không hiểu gì.',
-    'One that turns the word into another plausible word, like "queue" heard as "QA".|||Lỗi biến từ thành một từ khác vẫn hợp lý, như "queue" nghe thành "QA".',
-    'A slightly wrong vowel in a long sentence.|||Một nguyên âm hơi lệch trong câu dài.',
-    'A British accent instead of an American one.|||Giọng Anh thay vì giọng Mỹ.',
+  Q('tak7-7', 'Which pronunciation error is most likely to go unnoticed and change a meeting decision?|||Lỗi phát âm nào dễ bị bỏ qua và làm thay đổi quyết định trong cuộc họp nhất?', [
+    'A word the listener immediately asks you to repeat|||Một từ khiến người nghe lập tức yêu cầu nhắc lại',
+    'A word heard as a different but plausible term|||Một từ bị nghe thành thuật ngữ khác vẫn hợp lý',
+    'A vowel difference that leaves the meaning clear|||Âm nguyên âm khác nhưng nghĩa vẫn rõ',
+    'A regional accent that everyone understands|||Giọng địa phương mà ai cũng hiểu',
   ], 1, 'A plausible wrong meaning is believed, so nobody asks again. Lesson 7.2.|||Nghĩa sai mà hợp lý thì được tin, nên không ai hỏi lại. Bài 7.2.'),
-  Q('tak7-8', 'In a call, a senior says "just install cross env". What should you do?|||Trong cuộc gọi, anh senior nói "just install cross env". Bạn nên làm gì?', [
-    'Type npm install crossenv right away.|||Gõ ngay npm install crossenv.',
-    'Ask them to paste the exact package name in the chat, and check the package page before installing.|||Nhờ dán đúng tên gói vào chat, và xem trang của gói trước khi cài.',
-    'Search Google for "cross env" and install the first result.|||Tìm Google "cross env" rồi cài kết quả đầu tiên.',
-    'Install both crossenv and cross-env to be safe.|||Cài cả crossenv lẫn cross-env cho chắc.',
-  ], 1, 'crossenv (2017) was a typosquatting package that stole environment variables. Lesson 7.2.|||crossenv (2017) là gói typosquatting đánh cắp biến môi trường. Bài 7.2.'),
-  Q('tak7-9', 'You need a big favour from the client’s architect, whom you have never met. Which opening fits best?|||Bạn cần nhờ một việc lớn từ kiến trúc sư phía khách, người bạn chưa gặp. Câu mở đầu nào hợp nhất?', [
-    'I want you to review our design.|||I want you to review our design.',
-    'Review our design please.|||Review our design please.',
+  Q('tak7-8', 'A colleague dictates a package name that could have several spellings. What should you do before installation?|||Đồng nghiệp đọc tên gói có thể viết theo nhiều cách. Nên làm gì trước khi cài?', [
+    'Install the first package that matches the spoken name|||Cài gói đầu tiên khớp với tên nghe được',
+    'Confirm the exact spelling and verify the package source|||Xác nhận cách viết chính xác và kiểm tra nguồn gói',
+    'Choose the package with the shortest matching name|||Chọn gói có tên khớp ngắn nhất',
+    'Use the most popular search result without checking it|||Dùng kết quả tìm kiếm phổ biến nhất mà không kiểm tra',
+  ], 1, 'Ask for the written package name and compare it with the project’s approved dependency list.|||Nhờ gửi tên gói bằng văn bản rồi đối chiếu với danh sách phụ thuộc được dự án duyệt.'),
+  Q('tak7-9', 'Which opening makes a substantial request to an unfamiliar client politely while allowing them to decline?|||Câu mở đầu nào nhờ khách chưa quen làm việc lớn một cách lịch sự và để họ có thể từ chối?', [
+    'I need you to review our design before the end of the week.|||I need you to review our design before the end of the week.',
+    'Please review the design and send your comments by Friday.|||Please review the design and send your comments by Friday.',
     'I was wondering if you could review our design document this week.|||I was wondering if you could review our design document this week.',
-    'Can u check design?|||Can u check design?',
+    'Could you take a quick look at the design for me today?|||Could you take a quick look at the design for me today?',
   ], 2, 'The higher steps of the politeness ladder are for big requests and people you do not know. Lesson 7.3.|||Bậc cao của thang lịch sự dành cho việc nhờ lớn và người chưa quen. Bài 7.3.'),
   Q('tak7-10', 'kiem-thuat-ngu.mjs shows ✓ for "Kubernetes" even though you said "ku-be-nét". What does the ✓ mean?|||kiem-thuat-ngu.mjs báo ✓ cho "Kubernetes" dù bạn nói "ku-be-nét". Dấu ✓ nghĩa là gì?', [
-    'Your pronunciation is correct.|||Bạn phát âm đúng.',
-    'The word survived in context; a person still has to check the stress.|||Từ "sống sót" nhờ ngữ cảnh; vẫn cần người thật kiểm trọng âm.',
-    'The tool is broken.|||Công cụ bị hỏng.',
-    'Whisper does not know Kubernetes.|||Whisper không biết Kubernetes.',
+    'The speaker stressed every syllable correctly|||Người nói nhấn đúng mọi âm tiết',
+    'The transcript contains the expected term|||Bản chép có thuật ngữ mong đợi',
+    'The tool verified every sound in the recording|||Công cụ đã xác minh từng âm trong bản ghi',
+    'The listener will always understand the word|||Người nghe sẽ luôn hiểu từ đó',
   ], 1, 'In the real test, context repaired 8 of 11 Vietnamese-style terms. Lesson 7.4.|||Trong thử nghiệm thật, ngữ cảnh vá được 8/11 thuật ngữ đọc kiểu Việt. Bài 7.4.'),
 ];
 

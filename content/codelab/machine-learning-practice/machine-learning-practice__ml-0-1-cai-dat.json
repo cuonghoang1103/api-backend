@@ -1,0 +1,245 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-0-1-cai-dat",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-0-1-cai-dat"
+  },
+  "exercises": [
+    {
+      "title": "A notebook with an old total",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A candle maker runs notebook cells one at a time. She raises the price in the first cell but forgets to run the cell that computes the total again. The code below runs in the same order.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>total</code>, <code>price*3</code>, <code>total == price*3</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Thợ làm nến chạy sổ tay theo từng ô. Chị sửa giá ở ô đầu nhưng quên chạy lại ô tính tổng. Đoạn mã dưới đây chạy đúng theo thứ tự đó.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>total</code>, <code>price*3</code>, <code>total == price*3</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Follow the lines from top to bottom.|||Bạn đọc lần lượt từ trên xuống dưới.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "price = 10\ntotal = price*3\nprice = 12\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "price = 10\ntotal = price*3\nprice = 12\n\ndef predict():\n    return (30, 36, False)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The notebook shows a new price beside an old total. Restart the kernel and run every cell in order before sharing any score. A result that appears only after a lucky order of clicks cannot be repeated by a teammate.</p>",
+      "solutionExplanationHtmlVi": "<p>Sổ tay hiện giá mới nằm cạnh tổng cũ. Trước khi gửi điểm số cho ai, bạn khởi động lại kernel rồi chạy mọi ô theo thứ tự. Kết quả chỉ có khi bấm đúng một thứ tự may mắn thì đồng nghiệp không lặp lại được.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · total · Follow the lines from top to bottom.",
+              "vi": "predict()[0] · total · Bạn đọc lần lượt từ trên xuống dưới."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "30"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · price*3 · Follow the lines from top to bottom.",
+              "vi": "predict()[1] · price*3 · Bạn đọc lần lượt từ trên xuống dưới."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "36"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · total == price*3 · Follow the lines from top to bottom.",
+              "vi": "predict()[2] · total == price*3 · Bạn đọc lần lượt từ trên xuống dưới."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Follow the lines from top to bottom.",
+              "vi": "predict() · Bạn đọc lần lượt từ trên xuống dưới."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(30, 36, False)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The total was computed before the price changed.|||Tổng đã được tính trước khi đổi giá."
+        },
+        {
+          "loi": "The two numbers disagree now.|||Hai con số lúc này lệch nhau."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "It worked on my bench",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A clock repairer sends a project folder to a colleague. The lock file lists the package versions used in the shop, yet the colleague’s score is different. She compares both machines.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>compare_env(lock, installed)</code> in <code>main.py</code>. lock and installed are dicts mapping a package name to a version string. Compare names and versions exactly as written.</li>\n  <li>Return (missing, changed, ready). missing lists locked names that are not installed. changed lists names present in both with different versions. Both lists are in alphabetical order.</li>\n  <li>ready is True when both lists are empty. Extra packages in installed do not matter.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import compare_env; print(compare_env({'numpy':'2.4.6','pandas':'3.0.2','scipy':'1.18.0'}, {'numpy':'2.3.0','pandas':'3.0.2','rich':'14.0'}))\"</code>. Expect <code>(['scipy'], ['numpy'], False)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Thợ sửa đồng hồ gửi thư mục dự án cho đồng nghiệp. Tệp khoá ghi phiên bản các gói đã dùng ở tiệm, vậy mà điểm bên kia vẫn khác. Chị so hai máy với nhau.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>compare_env(lock, installed)</code> trong <code>main.py</code>. lock và installed là dict từ tên gói sang chuỗi phiên bản. Bạn so tên và phiên bản đúng như chữ đã ghi.</li>\n  <li>Trả tuple (thiếu, lệch, sẵn sàng). Danh sách thiếu gồm tên có trong lock mà chưa được cài. Danh sách lệch gồm tên có ở cả hai bên nhưng khác phiên bản. Hai danh sách xếp theo bảng chữ cái.</li>\n  <li>Cờ sẵn sàng là True khi cả hai danh sách đều rỗng. Gói cài thêm ngoài lock không ảnh hưởng.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import compare_env; print(compare_env({'numpy':'2.4.6','pandas':'3.0.2','scipy':'1.18.0'}, {'numpy':'2.3.0','pandas':'3.0.2','rich':'14.0'}))\"</code>. Kết quả cần thấy là <code>(['scipy'], ['numpy'], False)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "compare_env({'numpy':'2.4.6','pandas':'3.0.2','scipy':'1.18.0'}, {'numpy':'2.3.0','pandas':'3.0.2','rich':'14.0'})",
+          "output": "(['scipy'], ['numpy'], False)",
+          "explanation": null
+        },
+        {
+          "input": "compare_env({'numpy':'2.4.6'}, {'numpy':'2.4.6','rich':'14.0'})",
+          "output": "([], [], True)",
+          "explanation": null
+        },
+        {
+          "input": "compare_env({'b':'1.10','a':'1.0'}, {'b':'1.1','a':'1.00'})",
+          "output": "([], ['a', 'b'], False)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Walk through the lock file, not through everything installed.|||Bạn đi theo tệp khoá, không đi theo mọi gói đã cài.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def compare_env(lock, installed):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def compare_env(lock, installed):\n    missing = sorted(set(lock)-set(installed))\n    changed = sorted(name for name in lock if name in installed and installed[name] != lock[name])\n    return missing, changed, not missing and not changed\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One package is missing and numpy is older than the locked version. A fixed random seed cannot repair that. Install from the lock file and rerun before comparing model scores between two machines.</p>",
+      "solutionExplanationHtmlVi": "<p>Máy bên kia thiếu 1 gói và numpy cũ hơn bản đã khoá. Cố định seed ngẫu nhiên không sửa được chuyện này. Bạn cài lại theo tệp khoá rồi chạy lại, sau đó mới so điểm mô hình giữa hai máy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_env({'numpy':'2.4.6','pandas':'3.0.2','scipy':'1.18.0'}, {'numpy':'2.3.0','pandas':'3.0.2','rich':'14.0'}) · Walk through the lock file, not through everything installed.",
+              "vi": "compare_env({'numpy':'2.4.6','pandas':'3.0.2','scipy':'1.18.0'}, {'numpy':'2.3.0','pandas':'3.0.2','rich':'14.0'}) · Bạn đi theo tệp khoá, không đi theo mọi gói đã cài."
+            },
+            "goi": "compare_env({'numpy':'2.4.6','pandas':'3.0.2','scipy':'1.18.0'}, {'numpy':'2.3.0','pandas':'3.0.2','rich':'14.0'})",
+            "saiSo": 1e-8,
+            "mongDoi": "(['scipy'], ['numpy'], False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_env({'numpy':'2.4.6'}, {'numpy':'2.4.6','rich':'14.0'}) · Walk through the lock file, not through everything installed.",
+              "vi": "compare_env({'numpy':'2.4.6'}, {'numpy':'2.4.6','rich':'14.0'}) · Bạn đi theo tệp khoá, không đi theo mọi gói đã cài."
+            },
+            "goi": "compare_env({'numpy':'2.4.6'}, {'numpy':'2.4.6','rich':'14.0'})",
+            "saiSo": 1e-8,
+            "mongDoi": "([], [], True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_env({'b':'1.10','a':'1.0'}, {'b':'1.1','a':'1.00'}) · Walk through the lock file, not through everything installed.",
+              "vi": "compare_env({'b':'1.10','a':'1.0'}, {'b':'1.1','a':'1.00'}) · Bạn đi theo tệp khoá, không đi theo mọi gói đã cài."
+            },
+            "goi": "compare_env({'b':'1.10','a':'1.0'}, {'b':'1.1','a':'1.00'})",
+            "saiSo": 1e-8,
+            "mongDoi": "([], ['a', 'b'], False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_env({'z':'1','m':'2'}, {}) · Walk through the lock file, not through everything installed.",
+              "vi": "compare_env({'z':'1','m':'2'}, {}) · Bạn đi theo tệp khoá, không đi theo mọi gói đã cài."
+            },
+            "goi": "compare_env({'z':'1','m':'2'}, {})",
+            "saiSo": 1e-8,
+            "mongDoi": "(['m', 'z'], [], False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "compare_env({}, {}) · Walk through the lock file, not through everything installed.",
+              "vi": "compare_env({}, {}) · Bạn đi theo tệp khoá, không đi theo mọi gói đã cài."
+            },
+            "goi": "compare_env({}, {})",
+            "saiSo": 1e-8,
+            "mongDoi": "([], [], True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "An extra package is allowed.|||Gói cài thêm vẫn được phép."
+        },
+        {
+          "loi": "Having the same names is not enough.|||Trùng tên thôi thì chưa đủ."
+        },
+        {
+          "loi": "Versions are text, not decimal numbers.|||Phiên bản là chữ, không phải số thập phân."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

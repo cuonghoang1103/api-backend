@@ -1,0 +1,505 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-0-2-quy-trinh-ml",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-0-2-quy-trinh-ml"
+  },
+  "exercises": [
+    {
+      "title": "Four hives, four pairs",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A beekeeper scores how likely each hive is to swarm. She pairs every hive that swarmed with every hive that stayed. Ranking the swarming hive higher earns 1 point and a tie earns half a point.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>pair(0.4, 0.8)</code>, <code>pair(0.4, 0.4)</code>, <code>sum(pair(a, b) for a in swarmed for b in stayed)/4</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Người nuôi ong chấm điểm khả năng chia đàn của từng tổ. Chị ghép mỗi tổ đã chia đàn với mỗi tổ ở lại. Xếp tổ chia đàn cao hơn được 1 điểm, bằng nhau được nửa điểm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>pair(0.4, 0.8)</code>, <code>pair(0.4, 0.4)</code>, <code>sum(pair(a, b) for a in swarmed for b in stayed)/4</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Write the four pairs on paper first.|||Bạn viết 4 cặp ra giấy trước.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "swarmed = [0.8, 0.4]\nstayed = [0.4, 0.1]\ndef pair(a, b):\n    return float(a > b) + 0.5*(a == b)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "swarmed = [0.8, 0.4]\nstayed = [0.4, 0.1]\ndef pair(a, b):\n    return float(a > b) + 0.5*(a == b)\n\ndef predict():\n    return (0.0, 0.5, 0.875)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A share of 0.875 is the ROC AUC for these hives. Always giving the same score would earn 0.5. Two swarms are too few to trust it, and the beekeeper still needs to know how many hives she can visit each day.</p>",
+      "solutionExplanationHtmlVi": "<p>Tỷ lệ 0,875 chính là ROC AUC của nhóm tổ này. Cho mọi tổ cùng một điểm thì chỉ được 0,5. Hai tổ chia đàn là quá ít để tin, và người nuôi ong còn phải biết mỗi ngày mình thăm được bao nhiêu tổ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · pair(0.4, 0.8) · Write the four pairs on paper first.",
+              "vi": "predict()[0] · pair(0.4, 0.8) · Bạn viết 4 cặp ra giấy trước."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · pair(0.4, 0.4) · Write the four pairs on paper first.",
+              "vi": "predict()[1] · pair(0.4, 0.4) · Bạn viết 4 cặp ra giấy trước."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(pair(a, b) for a in swarmed for b in stayed)/4 · Write the four pairs on paper first.",
+              "vi": "predict()[2] · sum(pair(a, b) for a in swarmed for b in stayed)/4 · Bạn viết 4 cặp ra giấy trước."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.875"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Write the four pairs on paper first.",
+              "vi": "predict() · Bạn viết 4 cặp ra giấy trước."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 0.5, 0.875)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A tie is worth half a point.|||Hoà được nửa điểm."
+        },
+        {
+          "loi": "Divide the points by all four pairs.|||Bạn chia tổng điểm cho cả 4 cặp."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Split by the calendar",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A lighthouse keeps a log of nights when the lamp failed. The keeper wants to learn from early nights, choose settings on later ones, and judge the choice on the latest nights.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>calendar_split(rows, first, second)</code> in <code>main.py</code>. rows is a list of (night number, failed), where failed is 0 or 1. Rows may be in any order. first and second are night numbers with first &lt; second.</li>\n  <li>Nights before first are train. Nights from first up to but not including second are validation. All other nights are test.</li>\n  <li>Return ([(rows, failures) for train, validation, test in that order], baseline). baseline is the accuracy on test of always predicting the more common label in train, and when both labels are equally common in train, always predict label 0.</li>\n  <li>baseline is None when train or test is empty.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import calendar_split; print(calendar_split([(5,0),(1,0),(2,1),(3,0),(4,1),(6,1),(7,0),(8,0)], 4, 6))\"</code>. Expect <code>([(3, 1), (2, 1), (3, 1)], 0.6666666666666666)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ngọn hải đăng ghi lại những đêm đèn bị hỏng. Người gác muốn học từ các đêm đầu, chọn cấu hình trên các đêm sau rồi chấm lựa chọn trên những đêm mới nhất.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>calendar_split(rows, first, second)</code> trong <code>main.py</code>. rows là danh sách cặp (số thứ tự đêm, hỏng), hỏng là 0 hoặc 1. Các dòng có thể xếp lộn xộn. first và second là số thứ tự đêm, first &lt; second.</li>\n  <li>Đêm trước first thuộc tập học. Đêm từ first đến trước second thuộc tập xác nhận. Các đêm còn lại thuộc tập kiểm.</li>\n  <li>Trả tuple gồm danh sách 3 cặp (số dòng, số đêm hỏng) theo thứ tự tập học, tập xác nhận, tập kiểm, rồi đến baseline. baseline là tỷ lệ đúng trên tập kiểm khi luôn đoán nhãn nhiều hơn trong tập học, hai nhãn nhiều như nhau thì luôn đoán nhãn 0.</li>\n  <li>baseline là None khi tập học hoặc tập kiểm rỗng.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import calendar_split; print(calendar_split([(5,0),(1,0),(2,1),(3,0),(4,1),(6,1),(7,0),(8,0)], 4, 6))\"</code>. Kết quả cần thấy là <code>([(3, 1), (2, 1), (3, 1)], 0.6666666666666666)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "calendar_split([(5,0),(1,0),(2,1),(3,0),(4,1),(6,1),(7,0),(8,0)], 4, 6)",
+          "output": "([(3, 1), (2, 1), (3, 1)], 0.6666666666666666)",
+          "explanation": null
+        },
+        {
+          "input": "calendar_split([(1,1),(2,1),(3,0),(9,1)], 3, 5)",
+          "output": "([(2, 2), (1, 0), (1, 1)], 1.0)",
+          "explanation": null
+        },
+        {
+          "input": "calendar_split([(1,1),(2,0),(7,0),(8,1)], 3, 7)",
+          "output": "([(2, 1), (0, 0), (2, 1)], 0.5)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Decide the part of a row from its night number, not its place in the list.|||Bạn xếp dòng theo số đêm, không theo vị trí trong danh sách.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def calendar_split(rows, first, second):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def calendar_split(rows, first, second):\n    parts = [[], [], []]\n    for night, failed in rows:\n        parts[(night >= first)+(night >= second)].append(failed)\n    train, valid, test = parts\n    usual = int(sum(train)*2 > len(train))\n    baseline = None\n    if train and test:\n        baseline = sum(y == usual for y in test)/len(test)\n    return [(len(p), sum(p)) for p in parts], baseline\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Always saying the lamp will work scores about 0.667 on the latest nights. A model must beat that number on the same nights. The keeper also needs more failures in test before the comparison means much.</p>",
+      "solutionExplanationHtmlVi": "<p>Luôn đoán đèn chạy tốt đạt khoảng 0,667 trên các đêm mới nhất. Mô hình phải vượt con số này trên đúng những đêm ấy. Tập kiểm cũng cần thêm đêm hỏng thì phép so mới đáng tin.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "calendar_split([(5,0),(1,0),(2,1),(3,0),(4,1),(6,1),(7,0),(8,0)], 4, 6) · Decide the part of a row from its night number, not its place in the list.",
+              "vi": "calendar_split([(5,0),(1,0),(2,1),(3,0),(4,1),(6,1),(7,0),(8,0)], 4, 6) · Bạn xếp dòng theo số đêm, không theo vị trí trong danh sách."
+            },
+            "goi": "calendar_split([(5,0),(1,0),(2,1),(3,0),(4,1),(6,1),(7,0),(8,0)], 4, 6)",
+            "saiSo": 1e-8,
+            "mongDoi": "([(3, 1), (2, 1), (3, 1)], 0.6666666666666666)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "calendar_split([(1,1),(2,1),(3,0),(9,1)], 3, 5) · Decide the part of a row from its night number, not its place in the list.",
+              "vi": "calendar_split([(1,1),(2,1),(3,0),(9,1)], 3, 5) · Bạn xếp dòng theo số đêm, không theo vị trí trong danh sách."
+            },
+            "goi": "calendar_split([(1,1),(2,1),(3,0),(9,1)], 3, 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "([(2, 2), (1, 0), (1, 1)], 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "calendar_split([(1,1),(2,0),(7,0),(8,1)], 3, 7) · Decide the part of a row from its night number, not its place in the list.",
+              "vi": "calendar_split([(1,1),(2,0),(7,0),(8,1)], 3, 7) · Bạn xếp dòng theo số đêm, không theo vị trí trong danh sách."
+            },
+            "goi": "calendar_split([(1,1),(2,0),(7,0),(8,1)], 3, 7)",
+            "saiSo": 1e-8,
+            "mongDoi": "([(2, 1), (0, 0), (2, 1)], 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "calendar_split([(4,1),(5,0)], 4, 5) · Decide the part of a row from its night number, not its place in the list.",
+              "vi": "calendar_split([(4,1),(5,0)], 4, 5) · Bạn xếp dòng theo số đêm, không theo vị trí trong danh sách."
+            },
+            "goi": "calendar_split([(4,1),(5,0)], 4, 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "([(0, 0), (1, 1), (1, 0)], None)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "calendar_split([(1,1),(2,1),(3,0),(6,0),(7,0),(8,1)], 3, 5) · Decide the part of a row from its night number, not its place in the list.",
+              "vi": "calendar_split([(1,1),(2,1),(3,0),(6,0),(7,0),(8,1)], 3, 5) · Bạn xếp dòng theo số đêm, không theo vị trí trong danh sách."
+            },
+            "goi": "calendar_split([(1,1),(2,1),(3,0),(6,0),(7,0),(8,1)], 3, 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "([(2, 2), (1, 0), (3, 1)], 0.3333333333333333)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "calendar_split([(1,0),(2,0)], 3, 4) · Decide the part of a row from its night number, not its place in the list.",
+              "vi": "calendar_split([(1,0),(2,0)], 3, 4) · Bạn xếp dòng theo số đêm, không theo vị trí trong danh sách."
+            },
+            "goi": "calendar_split([(1,0),(2,0)], 3, 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "([(2, 0), (0, 0), (0, 0)], None)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Night second belongs to test.|||Đêm second thuộc tập kiểm."
+        },
+        {
+          "loi": "Night first already belongs to validation.|||Đêm first đã thuộc tập xác nhận."
+        },
+        {
+          "loi": "Learn the usual label from train.|||Nhãn phổ biến phải học từ tập học."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Who gets the reminder call?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A barber shop can phone only a few customers a day. The owner asks whether the new model finds more no-shows than her old habit of calling whoever booked earliest.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>calls(rows, k)</code> in <code>main.py</code>. rows is a list of (id, score, days ahead, missed). id is a unique int, score a float, days ahead an int, missed 0 or 1. k is a positive int.</li>\n  <li>The model calls the k rows with the highest score. The old habit calls the k rows with the most days ahead. In both lists, ties go to the smaller id. If there are fewer than k rows, call all of them.</li>\n  <li>Return (ids called by the model in calling order, no-shows found by the model, no-shows found by the habit).</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import calls; print(calls([(4,0.9,2,1),(1,0.3,9,0),(3,0.6,5,1),(2,0.6,9,1)], 2))\"</code>. Expect <code>([4, 2], 2, 1)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm cắt tóc mỗi ngày chỉ gọi nhắc được vài khách. Chủ tiệm hỏi mô hình mới có tìm được nhiều người vắng hơn thói quen cũ là gọi người đặt sớm nhất không.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>calls(rows, k)</code> trong <code>main.py</code>. rows là danh sách bộ bốn (id, score, số ngày đặt trước, vắng). id là số nguyên không trùng, score là số thực, số ngày đặt trước là int, vắng là 0 hoặc 1. k là số nguyên dương.</li>\n  <li>Mô hình gọi k dòng có score cao nhất. Thói quen cũ gọi k dòng đặt trước nhiều ngày nhất. Ở cả hai cách, bằng nhau thì gọi id nhỏ hơn trước. Có ít hơn k dòng thì gọi hết.</li>\n  <li>Trả tuple (danh sách id mô hình gọi theo thứ tự gọi, số người vắng mô hình tìm được, số người vắng thói quen cũ tìm được).</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import calls; print(calls([(4,0.9,2,1),(1,0.3,9,0),(3,0.6,5,1),(2,0.6,9,1)], 2))\"</code>. Kết quả cần thấy là <code>([4, 2], 2, 1)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "calls([(4,0.9,2,1),(1,0.3,9,0),(3,0.6,5,1),(2,0.6,9,1)], 2)",
+          "output": "([4, 2], 2, 1)",
+          "explanation": null
+        },
+        {
+          "input": "calls([(8,0.5,1,0),(7,0.5,1,1),(6,0.2,7,1)], 1)",
+          "output": "([7], 1, 1)",
+          "explanation": null
+        },
+        {
+          "input": "calls([(5,0.1,3,1),(9,0.4,8,0)], 5)",
+          "output": "([9, 5], 1, 1)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Both lists must have the same number of calls.|||Hai danh sách phải có cùng số cuộc gọi.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def calls(rows, k):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def calls(rows, k):\n    def pick(column):\n        return sorted(rows, key=lambda r: (-r[column], r[0]))[:k]\n    model, habit = pick(1), pick(2)\n    return [r[0] for r in model], sum(r[3] for r in model), sum(r[3] for r in habit)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>With two calls the model finds two no-shows and the habit finds one. That says the list is better, not that a call changes anyone’s mind. The shop should compare a week of calls with a week without them.</p>",
+      "solutionExplanationHtmlVi": "<p>Với 2 cuộc gọi, mô hình tìm được 2 người vắng, thói quen cũ tìm được 1. Kết quả này cho biết danh sách tốt hơn, chưa cho biết cuộc gọi có làm khách đổi ý. Tiệm nên so một tuần có gọi với một tuần không gọi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "calls([(4,0.9,2,1),(1,0.3,9,0),(3,0.6,5,1),(2,0.6,9,1)], 2) · Both lists must have the same number of calls.",
+              "vi": "calls([(4,0.9,2,1),(1,0.3,9,0),(3,0.6,5,1),(2,0.6,9,1)], 2) · Hai danh sách phải có cùng số cuộc gọi."
+            },
+            "goi": "calls([(4,0.9,2,1),(1,0.3,9,0),(3,0.6,5,1),(2,0.6,9,1)], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "([4, 2], 2, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "calls([(8,0.5,1,0),(7,0.5,1,1),(6,0.2,7,1)], 1) · Both lists must have the same number of calls.",
+              "vi": "calls([(8,0.5,1,0),(7,0.5,1,1),(6,0.2,7,1)], 1) · Hai danh sách phải có cùng số cuộc gọi."
+            },
+            "goi": "calls([(8,0.5,1,0),(7,0.5,1,1),(6,0.2,7,1)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([7], 1, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "calls([(5,0.1,3,1),(9,0.4,8,0)], 5) · Both lists must have the same number of calls.",
+              "vi": "calls([(5,0.1,3,1),(9,0.4,8,0)], 5) · Hai danh sách phải có cùng số cuộc gọi."
+            },
+            "goi": "calls([(5,0.1,3,1),(9,0.4,8,0)], 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "([9, 5], 1, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "calls([(3,0.2,1,1),(1,0.2,4,0),(2,0.7,4,1)], 2) · Both lists must have the same number of calls.",
+              "vi": "calls([(3,0.2,1,1),(1,0.2,4,0),(2,0.7,4,1)], 2) · Hai danh sách phải có cùng số cuộc gọi."
+            },
+            "goi": "calls([(3,0.2,1,1),(1,0.2,4,0),(2,0.7,4,1)], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "([2, 1], 1, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "calls([], 3) · Both lists must have the same number of calls.",
+              "vi": "calls([], 3) · Hai danh sách phải có cùng số cuộc gọi."
+            },
+            "goi": "calls([], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "([], 0, 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Equal scores go to the smaller id.|||Bằng điểm thì gọi id nhỏ hơn trước."
+        },
+        {
+          "loi": "Call the highest scores first.|||Bạn gọi điểm cao nhất trước."
+        },
+        {
+          "loi": "Count no-shows, not calls.|||Bạn đếm người vắng, không đếm cuộc gọi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The canoe rental trial",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A canoe rental wants to know which groups will return late. The team tries a logistic regression against a one-line rule, chooses on the middle weeks, then reports once on the latest weeks.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>canoe_trial(rows, first, second, k)</code> in <code>main.py</code>. rows is a list of (week, group size, hours booked, late), late is 0 or 1. Week &lt; first is train, first &lt;= week &lt; second is validation, the rest is test. All three parts contain both labels.</li>\n  <li>Candidate 'rule' uses hours booked itself as the score. Candidate 'model' is make_pipeline(StandardScaler(), LogisticRegression()) fitted on group size and hours booked from train only. Its score is the probability of late = 1.</li>\n  <li>Measure each candidate with roc_auc_score on validation. Choose the larger value and choose 'rule' on a tie. Do not refit after choosing.</li>\n  <li>On test, take the k highest scores of the chosen candidate. Equal scores keep the order of rows. k is not larger than the number of test rows.</li>\n  <li>Return (chosen name, validation AUC of the chosen candidate, its test AUC, late groups among the k, late share of all test rows) with four numbers after the name. Floats are not rounded.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import canoe_trial; print(canoe_trial([(1,2,3,0),(1,8,2,1),(2,3,4,0),(2,7,4,1),(3,2,2,0),(3,9,3,1),(4,2,4,0),(4,8,3,1),(5,3,3,0),(5,7,2,1),(6,9,4,1),(6,2,4,0),(7,3,3,0),(7,8,2,0),(8,7,3,1)], 4, 6, 2))\"</code>. Expect <code>('model', 1.0, 0.8333333333333334, 1, 0.4)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bến cho thuê thuyền muốn biết nhóm nào sẽ trả trễ. Đội thử hồi quy logistic với một luật chỉ dùng 1 cột, chọn trên các tuần giữa rồi báo cáo đúng một lần trên các tuần mới nhất.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>canoe_trial(rows, first, second, k)</code> trong <code>main.py</code>. rows là danh sách bộ bốn (tuần, số người, số giờ đặt, trễ), trễ là 0 hoặc 1. Tuần &lt; first là tập học, first &lt;= tuần &lt; second là tập xác nhận, còn lại là tập kiểm. Cả 3 tập đều có đủ 2 nhãn.</li>\n  <li>Phương án 'rule' lấy luôn số giờ đặt làm điểm. Phương án 'model' là make_pipeline(StandardScaler(), LogisticRegression()), chỉ học từ số người và số giờ đặt của tập học. Điểm của nó là xác suất trễ = 1.</li>\n  <li>Bạn chấm mỗi phương án bằng roc_auc_score trên tập xác nhận. Chọn giá trị lớn hơn, bằng nhau thì chọn 'rule'. Chọn xong không học lại.</li>\n  <li>Trên tập kiểm, lấy k điểm cao nhất của phương án đã chọn. Điểm bằng nhau thì giữ thứ tự trong rows. k không vượt quá số dòng tập kiểm.</li>\n  <li>Trả tuple (tên phương án, AUC xác nhận của nó, AUC trên tập kiểm của nó, số nhóm trễ trong k dòng, tỷ lệ trễ trên cả tập kiểm), sau tên là 4 con số. Các số thực không làm tròn.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import canoe_trial; print(canoe_trial([(1,2,3,0),(1,8,2,1),(2,3,4,0),(2,7,4,1),(3,2,2,0),(3,9,3,1),(4,2,4,0),(4,8,3,1),(5,3,3,0),(5,7,2,1),(6,9,4,1),(6,2,4,0),(7,3,3,0),(7,8,2,0),(8,7,3,1)], 4, 6, 2))\"</code>. Kết quả cần thấy là <code>('model', 1.0, 0.8333333333333334, 1, 0.4)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "canoe_trial([(1,2,3,0),(1,8,2,1),(2,3,4,0),(2,7,4,1),(3,2,2,0),(3,9,3,1),(4,2,4,0),(4,8,3,1),(5,3,3,0),(5,7,2,1),(6,9,4,1),(6,2,4,0),(7,3,3,0),(7,8,2,0),(8,7,3,1)], 4, 6, 2)",
+          "output": "('model', 1.0, 0.8333333333333334, 1, 0.4)",
+          "explanation": null
+        },
+        {
+          "input": "canoe_trial([(1,4,1,0),(1,4,2,0),(2,4,6,1),(2,4,7,1),(3,4,2,0),(3,4,6,1),(4,4,1,0),(4,4,8,1),(4,4,3,1)], 3, 4, 1)",
+          "output": "('rule', 1.0, 1.0, 1, 0.6666666666666666)",
+          "explanation": null
+        },
+        {
+          "input": "canoe_trial([(5,2,5,1),(1,2,3,0),(1,8,2,1),(2,3,4,0),(2,7,4,1),(3,2,4,0),(3,8,3,1),(4,9,1,1),(4,2,6,0)], 3, 4, 2)",
+          "output": "('model', 1.0, 1.0, 2, 0.6666666666666666)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write one scoring function and use it on both later parts.|||Bạn viết 1 hàm chấm điểm rồi dùng cho cả hai tập sau.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def canoe_trial(rows, first, second, k):\n    from sklearn.linear_model import LogisticRegression\n    from sklearn.metrics import roc_auc_score\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def canoe_trial(rows, first, second, k):\n    from sklearn.linear_model import LogisticRegression\n    from sklearn.metrics import roc_auc_score\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    train = [r for r in rows if r[0] < first]\n    valid = [r for r in rows if first <= r[0] < second]\n    test = [r for r in rows if r[0] >= second]\n    model = make_pipeline(StandardScaler(), LogisticRegression())\n    model.fit([r[1:3] for r in train], [r[3] for r in train])\n    def scores(name, part):\n        if name == 'rule':\n            return [r[2] for r in part]\n        return model.predict_proba([r[1:3] for r in part])[:, 1].tolist()\n    def auc(name, part):\n        return float(roc_auc_score([r[3] for r in part], scores(name, part)))\n    chosen = 'model' if auc('model', valid) > auc('rule', valid) else 'rule'\n    risk = scores(chosen, test)\n    top = sorted(range(len(test)), key=lambda i: -risk[i])[:k]\n    late = [r[3] for r in test]\n    return chosen, auc(chosen, valid), auc(chosen, test), sum(late[i] for i in top), sum(late)/len(late)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The model is perfect on four validation groups, then drops on test and finds one late group in two visits. The team should report the test number, not the perfect one. More weeks and a cost for each wrong warning are needed before staff rely on the list.</p>",
+      "solutionExplanationHtmlVi": "<p>Mô hình đúng tuyệt đối trên 4 nhóm xác nhận, sang tập kiểm thì tụt và chỉ tìm được 1 nhóm trễ trong 2 lượt. Đội phải báo con số trên tập kiểm, không báo con số tuyệt đối. Cần thêm nhiều tuần dữ liệu và chi phí cho mỗi lần nhắc nhầm trước khi nhân viên dựa vào danh sách.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "canoe_trial([(1,2,3,0),(1,8,2,1),(2,3,4,0),(2,7,4,1),(3,2,2,0),(3,9,3,1),(4,2,4,0),(4,8,3,1),(5,3,3,0),(5,7,2,1),(6,9,4,1),(6,2,4,0),(7,3,3,0),(7,8,2,0),(8,7,3,1)], 4, 6, 2) · Write one scoring function and use it on both later parts.",
+              "vi": "canoe_trial([(1,2,3,0),(1,8,2,1),(2,3,4,0),(2,7,4,1),(3,2,2,0),(3,9,3,1),(4,2,4,0),(4,8,3,1),(5,3,3,0),(5,7,2,1),(6,9,4,1),(6,2,4,0),(7,3,3,0),(7,8,2,0),(8,7,3,1)], 4, 6, 2) · Bạn viết 1 hàm chấm điểm rồi dùng cho cả hai tập sau."
+            },
+            "goi": "canoe_trial([(1,2,3,0),(1,8,2,1),(2,3,4,0),(2,7,4,1),(3,2,2,0),(3,9,3,1),(4,2,4,0),(4,8,3,1),(5,3,3,0),(5,7,2,1),(6,9,4,1),(6,2,4,0),(7,3,3,0),(7,8,2,0),(8,7,3,1)], 4, 6, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "('model', 1.0, 0.8333333333333334, 1, 0.4)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "canoe_trial([(1,4,1,0),(1,4,2,0),(2,4,6,1),(2,4,7,1),(3,4,2,0),(3,4,6,1),(4,4,1,0),(4,4,8,1),(4,4,3,1)], 3, 4, 1) · Write one scoring function and use it on both later parts.",
+              "vi": "canoe_trial([(1,4,1,0),(1,4,2,0),(2,4,6,1),(2,4,7,1),(3,4,2,0),(3,4,6,1),(4,4,1,0),(4,4,8,1),(4,4,3,1)], 3, 4, 1) · Bạn viết 1 hàm chấm điểm rồi dùng cho cả hai tập sau."
+            },
+            "goi": "canoe_trial([(1,4,1,0),(1,4,2,0),(2,4,6,1),(2,4,7,1),(3,4,2,0),(3,4,6,1),(4,4,1,0),(4,4,8,1),(4,4,3,1)], 3, 4, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "('rule', 1.0, 1.0, 1, 0.6666666666666666)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "canoe_trial([(5,2,5,1),(1,2,3,0),(1,8,2,1),(2,3,4,0),(2,7,4,1),(3,2,4,0),(3,8,3,1),(4,9,1,1),(4,2,6,0)], 3, 4, 2) · Write one scoring function and use it on both later parts.",
+              "vi": "canoe_trial([(5,2,5,1),(1,2,3,0),(1,8,2,1),(2,3,4,0),(2,7,4,1),(3,2,4,0),(3,8,3,1),(4,9,1,1),(4,2,6,0)], 3, 4, 2) · Bạn viết 1 hàm chấm điểm rồi dùng cho cả hai tập sau."
+            },
+            "goi": "canoe_trial([(5,2,5,1),(1,2,3,0),(1,8,2,1),(2,3,4,0),(2,7,4,1),(3,2,4,0),(3,8,3,1),(4,9,1,1),(4,2,6,0)], 3, 4, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "('model', 1.0, 1.0, 2, 0.6666666666666666)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "canoe_trial([(1,2,3,0),(1,8,2,1),(2,3,4,0),(2,7,4,1),(3,2,2,0),(3,9,5,1),(4,9,1,1),(4,2,6,0)], 3, 4, 1) · Write one scoring function and use it on both later parts.",
+              "vi": "canoe_trial([(1,2,3,0),(1,8,2,1),(2,3,4,0),(2,7,4,1),(3,2,2,0),(3,9,5,1),(4,9,1,1),(4,2,6,0)], 3, 4, 1) · Bạn viết 1 hàm chấm điểm rồi dùng cho cả hai tập sau."
+            },
+            "goi": "canoe_trial([(1,2,3,0),(1,8,2,1),(2,3,4,0),(2,7,4,1),(3,2,2,0),(3,9,5,1),(4,9,1,1),(4,2,6,0)], 3, 4, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "('rule', 1.0, 0.0, 0, 0.5)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choose on validation, before opening test.|||Bạn chọn trên tập xác nhận, trước khi mở tập kiểm."
+        },
+        {
+          "loi": "A tie keeps the simple rule.|||Bằng điểm thì giữ luật đơn giản."
+        },
+        {
+          "loi": "The last number covers every test row, not only the k chosen.|||Con số cuối tính trên cả tập kiểm, không chỉ k dòng đã chọn."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-9-6-goi-y-phan-ra-ma-tran",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-9-6-goi-y-phan-ra-ma-tran"
+  },
+  "exercises": [
+    {
+      "title": "Two hidden tastes",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A tea house gives each guest and each tea a short list of two hidden numbers. The predicted rating is the dot product. After a real rating arrives, one learning step moves the guest’s numbers a little.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>(guess, error)</code>, <code>round(moved[0], 2)</code>, <code>round(sum(g*t for g, t in zip(moved, tea)), 3)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Quán trà gán cho mỗi khách và mỗi loại trà một danh sách ngắn gồm 2 con số ẩn. Điểm dự đoán là tích vô hướng. Khi có điểm thật, một bước học nhích các số của khách đi một chút.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>(guess, error)</code>, <code>round(moved[0], 2)</code>, <code>round(sum(g*t for g, t in zip(moved, tea)), 3)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Find the error before moving anything.|||Bạn tính error trước khi nhích số nào.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "guest = [1.0, 2.0]\ntea = [3.0, 0.5]\nrating = 5\nrate = 0.1\nguess = sum(g*t for g, t in zip(guest, tea))\nerror = rating - guess\nmoved = [g + rate*error*t for g, t in zip(guest, tea)]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "guest = [1.0, 2.0]\ntea = [3.0, 0.5]\nrating = 5\nrate = 0.1\nguess = sum(g*t for g, t in zip(guest, tea))\nerror = rating - guess\nmoved = [g + rate*error*t for g, t in zip(guest, tea)]\n\ndef predict():\n    return ((4.0, 1.0), 1.3, 4.925)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One step lifts the guess from 4 to about 4.925. The hidden numbers have no names, so nobody should call them sweetness without checking. The tea house must hide some ratings and test there, because known ratings always become easier to match.</p>",
+      "solutionExplanationHtmlVi": "<p>Một bước đưa điểm đoán từ 4 lên khoảng 4,925. Các con số ẩn chưa có tên, nên đừng vội gọi một số là độ ngọt khi chưa kiểm. Quán phải giấu bớt vài điểm để thử, vì điểm đã biết thì càng học càng dễ khớp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · (guess, error) · Find the error before moving anything.",
+              "vi": "predict()[0] · (guess, error) · Bạn tính error trước khi nhích số nào."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "(4.0, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · round(moved[0], 2) · Find the error before moving anything.",
+              "vi": "predict()[1] · round(moved[0], 2) · Bạn tính error trước khi nhích số nào."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · round(sum(g*t for g, t in zip(moved, tea)), 3) · Find the error before moving anything.",
+              "vi": "predict()[2] · round(sum(g*t for g, t in zip(moved, tea)), 3) · Bạn tính error trước khi nhích số nào."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "4.925"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Find the error before moving anything.",
+              "vi": "predict() · Bạn tính error trước khi nhích số nào."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "((4.0, 1.0), 1.3, 4.925)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The step is rate times error times the tea number.|||Bước đi bằng rate nhân error nhân số của trà."
+        },
+        {
+          "loi": "The new guess moves toward 5 but does not reach it.|||Điểm đoán mới tiến về 5 nhưng chưa chạm tới."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Both sides move together",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A vinyl shop trains hidden numbers for customers and records. The programmer updated the customer first and then used the new customer to update the record, so the two sides chased each other.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>sgd_step(u, v, rating, rate, reg)</code> in <code>main.py</code>. u and v are lists of floats of equal length, for one customer and one record. The guess is the sum of u[j]*v[j] and error = rating - guess, using the old u and v.</li>\n  <li>For every position j: new u[j] = u[j] + rate*(error*v[j] - reg*u[j]) and new v[j] = v[j] + rate*(error*u[j] - reg*v[j]). The right-hand sides use only old values.</li>\n  <li>When rating is None the record was never rated, so return copies of u and v without any change.</li>\n  <li>Return (new u, new v) as two lists of floats.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import sgd_step; print(sgd_step([1.0,2.0], [3.0,0.5], 5, 0.5, 0))\"</code>. Expect <code>([2.5, 2.25], [3.5, 1.5])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm đĩa than học các con số ẩn cho khách và cho đĩa. Người viết chương trình sửa phần của khách trước, rồi lấy luôn phần vừa sửa để tính cho đĩa, nên hai bên cứ đuổi theo nhau.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>sgd_step(u, v, rating, rate, reg)</code> trong <code>main.py</code>. u và v là 2 danh sách float dài bằng nhau, của một khách và một đĩa. Điểm đoán là tổng các u[j]*v[j], error = rating - điểm đoán, đều tính bằng u và v cũ.</li>\n  <li>Với mọi vị trí j: u[j] mới = u[j] + rate*(error*v[j] - reg*u[j]) và v[j] mới = v[j] + rate*(error*u[j] - reg*v[j]). Vế phải chỉ dùng giá trị cũ.</li>\n  <li>Khi rating là None nghĩa là đĩa chưa được chấm, bạn trả bản sao của u và v, giữ nguyên các số.</li>\n  <li>Trả tuple (u mới, v mới) gồm 2 danh sách float.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import sgd_step; print(sgd_step([1.0,2.0], [3.0,0.5], 5, 0.5, 0))\"</code>. Kết quả cần thấy là <code>([2.5, 2.25], [3.5, 1.5])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "sgd_step([1.0,2.0], [3.0,0.5], 5, 0.5, 0)",
+          "output": "([2.5, 2.25], [3.5, 1.5])",
+          "explanation": null
+        },
+        {
+          "input": "sgd_step([1.0,2.0], [3.0,0.5], 5, 0.5, 0.5)",
+          "output": "([2.25, 1.75], [2.75, 1.375])",
+          "explanation": null
+        },
+        {
+          "input": "sgd_step([2.0], [2.0], 4, 0.25, 0.5)",
+          "output": "([1.75], [1.75])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compute the error once and keep it for both lines.|||Bạn tính error một lần rồi dùng cho cả hai dòng.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def sgd_step(u, v, rating, rate, reg):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def sgd_step(u, v, rating, rate, reg):\n    if rating is None:\n        return list(u), list(v)\n    error = rating-sum(a*b for a, b in zip(u, v))\n    new_u = [a+rate*(error*b-reg*a) for a, b in zip(u, v)]\n    new_v = [b+rate*(error*a-reg*b) for a, b in zip(u, v)]\n    return new_u, new_v\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The error is 1, so both lists move toward a better guess while the unrated record stays untouched. One step proves only that the arithmetic is right. The shop needs many passes, a hold-out set, and a watch on the point where the hold-out error starts to rise.</p>",
+      "solutionExplanationHtmlVi": "<p>error bằng 1 nên cả hai danh sách nhích về phía đoán đúng hơn, còn đĩa chưa chấm thì đứng yên. Một bước chỉ chứng minh phép tính đúng. Tiệm cần nhiều lượt học, một tập để riêng và phải để ý lúc sai số trên tập đó bắt đầu tăng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sgd_step([1.0,2.0], [3.0,0.5], 5, 0.5, 0) · Compute the error once and keep it for both lines.",
+              "vi": "sgd_step([1.0,2.0], [3.0,0.5], 5, 0.5, 0) · Bạn tính error một lần rồi dùng cho cả hai dòng."
+            },
+            "goi": "sgd_step([1.0,2.0], [3.0,0.5], 5, 0.5, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "([2.5, 2.25], [3.5, 1.5])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sgd_step([1.0,2.0], [3.0,0.5], 5, 0.5, 0.5) · Compute the error once and keep it for both lines.",
+              "vi": "sgd_step([1.0,2.0], [3.0,0.5], 5, 0.5, 0.5) · Bạn tính error một lần rồi dùng cho cả hai dòng."
+            },
+            "goi": "sgd_step([1.0,2.0], [3.0,0.5], 5, 0.5, 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "([2.25, 1.75], [2.75, 1.375])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sgd_step([2.0], [2.0], 4, 0.25, 0.5) · Compute the error once and keep it for both lines.",
+              "vi": "sgd_step([2.0], [2.0], 4, 0.25, 0.5) · Bạn tính error một lần rồi dùng cho cả hai dòng."
+            },
+            "goi": "sgd_step([2.0], [2.0], 4, 0.25, 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "([1.75], [1.75])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sgd_step([1.0,4.0], [0.5,1.0], None, 0.5, 1) · Compute the error once and keep it for both lines.",
+              "vi": "sgd_step([1.0,4.0], [0.5,1.0], None, 0.5, 1) · Bạn tính error một lần rồi dùng cho cả hai dòng."
+            },
+            "goi": "sgd_step([1.0,4.0], [0.5,1.0], None, 0.5, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([1.0, 4.0], [0.5, 1.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sgd_step([1.0], [1.0], 0, 0.5, 0) · Compute the error once and keep it for both lines.",
+              "vi": "sgd_step([1.0], [1.0], 0, 0.5, 0) · Bạn tính error một lần rồi dùng cho cả hai dòng."
+            },
+            "goi": "sgd_step([1.0], [1.0], 0, 0.5, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.5], [0.5])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Update the record from the old customer.|||Bạn sửa đĩa bằng số cũ của khách."
+        },
+        {
+          "loi": "An unrated record is not a rating of 0.|||Đĩa chưa chấm không phải là điểm 0."
+        },
+        {
+          "loi": "reg pulls each number toward 0.|||reg kéo từng số về phía 0."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Can hidden numbers beat simple habits?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>An escape-room chain plans a matrix model. The boss first wants two cheap guesses on hidden ratings: one constant, and one that knows strict guests and popular rooms.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>cheap_guesses(train, test)</code> in <code>main.py</code>. train and test are nonempty lists of (guest, room, rating). Learn only from train, in this order.</li>\n  <li>m is the mean rating. The room bias is the mean of (rating - m) over the train rows of that room. The guest bias is the mean of (rating - m - room bias) over the train rows of that guest.</li>\n  <li>The constant guess is m. The habit guess is m + room bias + guest bias, where a room or guest missing from train has bias 0.</li>\n  <li>Return (error of the constant guess, error of the habit guess) on test. The error is the square root of the mean of (rating - guess)**2.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import cheap_guesses; print(cheap_guesses([('An','crypt',5),('An','lab',3),('Bo','crypt',4),('Bo','lab',2),('Cy','crypt',3)], [('Cy','lab',1),('Di','crypt',4),('An','attic',4)]))\"</code>. Expect <code>(1.469693845669907, 0.3013856886670855)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chuỗi phòng giải đố định làm mô hình phân rã ma trận. Sếp muốn xem trước hai cách đoán rẻ tiền trên các điểm được giấu: một hằng số, và một cách biết ai khó tính, phòng nào được yêu thích.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>cheap_guesses(train, test)</code> trong <code>main.py</code>. train và test là danh sách không rỗng gồm bộ ba (khách, phòng, điểm). Chỉ học từ train, theo thứ tự sau.</li>\n  <li>m là điểm trung bình. Độ lệch của phòng là trung bình của (điểm - m) trên các dòng train của phòng đó. Độ lệch của khách là trung bình của (điểm - m - độ lệch của phòng) trên các dòng train của khách đó.</li>\n  <li>Cách hằng số luôn đoán m. Cách thói quen đoán m + độ lệch của phòng + độ lệch của khách, phòng hay khách chưa có trong train thì độ lệch là 0.</li>\n  <li>Trả tuple (sai số của cách hằng số, sai số của cách thói quen) trên test. Sai số là căn bậc hai của trung bình (điểm - điểm đoán)**2.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import cheap_guesses; print(cheap_guesses([('An','crypt',5),('An','lab',3),('Bo','crypt',4),('Bo','lab',2),('Cy','crypt',3)], [('Cy','lab',1),('Di','crypt',4),('An','attic',4)]))\"</code>. Kết quả cần thấy là <code>(1.469693845669907, 0.3013856886670855)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "cheap_guesses([('An','crypt',5),('An','lab',3),('Bo','crypt',4),('Bo','lab',2),('Cy','crypt',3)], [('Cy','lab',1),('Di','crypt',4),('An','attic',4)])",
+          "output": "(1.469693845669907, 0.3013856886670855)",
+          "explanation": null
+        },
+        {
+          "input": "cheap_guesses([('a','x',2),('a','y',4)], [('a','x',2),('a','y',4)])",
+          "output": "(1.0, 0.0)",
+          "explanation": null
+        },
+        {
+          "input": "cheap_guesses([('a','x',3)], [('b','z',5),('b','x',1)])",
+          "output": "(2.0, 2.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Work out m, then rooms, then guests, in that order.|||Bạn tính m, rồi tới phòng, rồi tới khách, đúng thứ tự đó.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cheap_guesses(train, test):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cheap_guesses(train, test):\n    def mean(v):\n        return sum(v)/len(v)\n    def by(index, values):\n        box = {}\n        for row, x in zip(train, values):\n            box.setdefault(row[index], []).append(x)\n        return {k: mean(v) for k, v in box.items()}\n    m = mean([r for g, room, r in train])\n    rooms = by(1, [r-m for g, room, r in train])\n    guests = by(0, [r-m-rooms[room] for g, room, r in train])\n    def error(guess):\n        return mean([(r-guess(g, room))**2 for g, room, r in test])**0.5\n    return error(lambda g, room: m), error(lambda g, room: m+rooms.get(room, 0)+guests.get(g, 0))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Knowing strict guests and popular rooms cuts the error sharply without any hidden number. A matrix model must beat this, not the constant. With three hidden ratings the ranking could change tomorrow, so test on more guests and on later weeks.</p>",
+      "solutionExplanationHtmlVi": "<p>Chỉ cần biết ai khó tính và phòng nào được yêu thích là sai số giảm hẳn, chưa cần số ẩn nào. Mô hình phân rã phải thắng cách này chứ không phải thắng hằng số. Mới giấu 3 điểm thì thứ hạng có thể đổi vào ngày mai, nên hãy thử trên nhiều khách hơn và trên các tuần sau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cheap_guesses([('An','crypt',5),('An','lab',3),('Bo','crypt',4),('Bo','lab',2),('Cy','crypt',3)], [('Cy','lab',1),('Di','crypt',4),('An','attic',4)]) · Work out m, then rooms, then guests, in that order.",
+              "vi": "cheap_guesses([('An','crypt',5),('An','lab',3),('Bo','crypt',4),('Bo','lab',2),('Cy','crypt',3)], [('Cy','lab',1),('Di','crypt',4),('An','attic',4)]) · Bạn tính m, rồi tới phòng, rồi tới khách, đúng thứ tự đó."
+            },
+            "goi": "cheap_guesses([('An','crypt',5),('An','lab',3),('Bo','crypt',4),('Bo','lab',2),('Cy','crypt',3)], [('Cy','lab',1),('Di','crypt',4),('An','attic',4)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.469693845669907, 0.3013856886670855)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cheap_guesses([('a','x',2),('a','y',4)], [('a','x',2),('a','y',4)]) · Work out m, then rooms, then guests, in that order.",
+              "vi": "cheap_guesses([('a','x',2),('a','y',4)], [('a','x',2),('a','y',4)]) · Bạn tính m, rồi tới phòng, rồi tới khách, đúng thứ tự đó."
+            },
+            "goi": "cheap_guesses([('a','x',2),('a','y',4)], [('a','x',2),('a','y',4)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cheap_guesses([('a','x',3)], [('b','z',5),('b','x',1)]) · Work out m, then rooms, then guests, in that order.",
+              "vi": "cheap_guesses([('a','x',3)], [('b','z',5),('b','x',1)]) · Bạn tính m, rồi tới phòng, rồi tới khách, đúng thứ tự đó."
+            },
+            "goi": "cheap_guesses([('a','x',3)], [('b','z',5),('b','x',1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 2.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cheap_guesses([('a','x',1),('b','x',5)], [('a','q',2),('b','q',5)]) · Work out m, then rooms, then guests, in that order.",
+              "vi": "cheap_guesses([('a','x',1),('b','x',5)], [('a','q',2),('b','q',5)]) · Bạn tính m, rồi tới phòng, rồi tới khách, đúng thứ tự đó."
+            },
+            "goi": "cheap_guesses([('a','x',1),('b','x',5)], [('a','q',2),('b','q',5)])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1.5811388300841898, 0.7071067811865476)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A new guest has bias 0, not a rating of 0.|||Khách mới có độ lệch 0, không phải bị đoán điểm 0."
+        },
+        {
+          "loi": "Judge both guesses on hidden ratings.|||Bạn chấm cả hai cách trên điểm được giấu."
+        },
+        {
+          "loi": "Remove the room effect before looking at guests.|||Bạn trừ ảnh hưởng của phòng trước khi xét khách."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

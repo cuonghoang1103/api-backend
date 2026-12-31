@@ -7,8 +7,128 @@
   "docsUrl": "https://scikit-learn.org/stable/user_guide.html",
   "status": "PUBLISHED",
   "level": "BEGINNER",
-  "description": "Luyện Chương 5 đến 8 và Chương 10 của khoá Machine Learning Fundamentals. Bạn chia dữ liệu, huấn luyện mô hình và kiểm tra điểm số trên những ca mới bằng Python và scikit-learn.",
+  "description": "Luyện từ Mục 0 đến Chương 11 của khoá Machine Learning Fundamentals. Bạn ôn toán vừa đủ, xử lý bảng bằng numpy và pandas, chia dữ liệu, huấn luyện mô hình rồi kiểm tra điểm số trên những ca mới bằng scikit-learn.",
   "modules": [
+    {
+      "slug": "ml-0-8-bat-dau-tai-day",
+      "name": "Start here (1/2) What ML is, a short history, and why it is not magic",
+      "level": "BEGINNER",
+      "description": "Luật học được từ bãi đỗ xe · Trí nhớ hoàn hảo"
+    },
+    {
+      "slug": "ml-0-9-bat-dau-khi-khong-co",
+      "name": "Start here (2/2) When rules beat ML, and how to study this course",
+      "level": "BEGINNER",
+      "description": "Máy soi xu im lặng · Đồi chè có cần mô hình không? · Ai đã mở hộp niêm phong?"
+    },
+    {
+      "slug": "ml-0-1-cai-dat",
+      "name": "0.1 Setting up: uv, numpy, pandas, scikit-learn",
+      "level": "BEGINNER",
+      "description": "Sổ tay còn giữ tổng cũ · Máy tôi chạy được mà"
+    },
+    {
+      "slug": "ml-0-2-quy-trinh-ml",
+      "name": "0.2 The ML workflow at a glance",
+      "level": "BEGINNER",
+      "description": "Bốn tổ ong, bốn cặp so sánh · Chia theo lịch · Gọi nhắc ai trước? · Đợt thử ở bến thuyền"
+    },
+    {
+      "slug": "ml-1-1-vector-matrix",
+      "name": "1.1 Quick review: vectors and matrices (in depth → Math for ML)",
+      "level": "BEGINNER",
+      "description": "Hai con số ngồi nhầm chỗ · Một bảng giá cho nhiều bó hoa · Chiếc cân mới của tiệm gia vị"
+    },
+    {
+      "slug": "ml-1-2-dao-ham-truc-giac",
+      "name": "1.2 Quick review: derivatives as \"which way is downhill\"",
+      "level": "BEGINNER",
+      "description": "Độ dốc của nồi nước dùng · Hai núm chỉnh của máy rang · Dừng ngay trên đỉnh"
+    },
+    {
+      "slug": "ml-1-3-gradient-descent-truc-giac",
+      "name": "1.3 Quick review: gradient descent, intuitively",
+      "level": "BEGINNER",
+      "description": "Ba cách vặn núm · Ghi xong rồi mới đi · Cuộc đua tốc độ thiếu công bằng"
+    },
+    {
+      "slug": "ml-1-4-khi-nao-can-toan",
+      "name": "1.4 How much math this course needs — and when to take Math for ML first",
+      "level": "BEGINNER",
+      "description": "Đọc hoá đơn phòng hát · Từ chối đoán bừa · Khí đốt cho lò thuỷ tinh · Tự tìm đường thẳng cho máy nổ bỏng"
+    },
+    {
+      "slug": "ml-2-1-phan-phoi",
+      "name": "2.1 Quick review: distributions and summary statistics",
+      "level": "BEGINNER",
+      "description": "Một lần kẹt ở máy rút tiền · Hai cây thước trên ruộng muối · Người leo núi không có thật"
+    },
+    {
+      "slug": "ml-2-2-xac-suat-co-ban",
+      "name": "2.2 Quick review: the probability a classifier needs",
+      "level": "BEGINNER",
+      "description": "Chuông reo và đám cháy · Cùng phép thử ở thị trấn khác · Chỉ đủ chỗ cho vài lượt giám định"
+    },
+    {
+      "slug": "ml-2-3-tuong-quan",
+      "name": "2.3 Quick review: correlation vs causation",
+      "level": "BEGINNER",
+      "description": "Giám khảo giỏi hơn lại thua · Một tỷ lệ chung cho mọi mô hình · Cây càng cao càng ít mủ?"
+    },
+    {
+      "slug": "ml-2-4-lay-mau",
+      "name": "2.4 Quick review: sampling and why training data must be representative",
+      "level": "BEGINNER",
+      "description": "Gấp mười lần vẫn lệch như cũ · Những hội viên đi tập nhiều nhất · Khách lạ ở nhà trọ · Lều cho mùa lễ hội"
+    },
+    {
+      "slug": "ml-3-1-ndarray",
+      "name": "3.1 ndarray: shape, dtype, indexing",
+      "level": "BEGINNER",
+      "description": "Ba khay trong lò ấp · Ba danh sách, một bộ lọc · Bảng gốc tự dưng thay đổi"
+    },
+    {
+      "slug": "ml-3-2-broadcasting",
+      "name": "3.2 Broadcasting and vectorized operations",
+      "level": "BEGINNER",
+      "description": "Bảng vuông chẳng ai cần · Giá cho từng bức tường · Con số sai số dám đem công bố"
+    },
+    {
+      "slug": "ml-3-3-aggregation",
+      "name": "3.3 Aggregations: mean, sum, axis",
+      "level": "BEGINNER",
+      "description": "Trung bình đi theo chiều nào? · Cảm biến bỏ mất một ngày · Hai tỷ lệ đúng trong một bảng chim"
+    },
+    {
+      "slug": "ml-3-4-random-seed",
+      "name": "3.4 Random numbers and reproducibility",
+      "level": "BEGINNER",
+      "description": "Bốc thăm trúng thưởng · Vị trí không phải là mã · Khách quen quán cờ · Tự viết bộ phân loại theo tâm gần nhất"
+    },
+    {
+      "slug": "ml-4-1-doc-du-lieu",
+      "name": "4.1 Loading data: CSV, JSON, SQL",
+      "level": "BEGINNER",
+      "description": "Những số 0 biến mất · Bản xuất dùng dấu chấm phẩy · Hai bản xuất, một bộ sưu tập"
+    },
+    {
+      "slug": "ml-4-2-lam-sach",
+      "name": "4.2 Cleaning: missing values and duplicates",
+      "level": "BEGINNER",
+      "description": "Dọn luôn cả bằng chứng · Ô trống có gắn cờ · Cùng mã, hai câu chuyện"
+    },
+    {
+      "slug": "ml-4-3-bien-doi-loc",
+      "name": "4.3 Filtering, selecting and transforming",
+      "level": "BEGINNER",
+      "description": "Nằm đúng trên vạch · Quầy khinh khí cầu biết gì lúc đó · Một câu lọc hiểu hai cách"
+    },
+    {
+      "slug": "ml-4-4-groupby-merge",
+      "name": "4.4 GroupBy and merging datasets",
+      "level": "BEGINNER",
+      "description": "Ba tấm vé bỗng nhiều lên · Sáng hôm đó tài xế biết gì · Khán giả chưa có thẻ · Bảng huấn luyện của khách sạn mèo"
+    },
     {
       "slug": "ml-5-1-train-test-split",
       "name": "5.1 Train/test split and why it matters",
@@ -124,6 +244,54 @@
       "description": "Danh sách ngắn ở cầu cảng · Cùng sức kiểm tra · Chênh lệch nhỏ trong đợt thử · Ba mô hình cho đội sửa đường"
     },
     {
+      "slug": "ml-9-1-unsupervised-vs-supervised",
+      "name": "9.1 Unsupervised vs supervised learning",
+      "level": "INTERMEDIATE",
+      "description": "Viên đá nào là cặp đôi? · Nhóm này có ích gì không? · Hai tấm gỗ cho một cây vĩ cầm"
+    },
+    {
+      "slug": "ml-9-2-kmeans",
+      "name": "9.2 k-means clustering",
+      "level": "INTERMEDIATE",
+      "description": "Hai xe đồ ăn, bốn vị khách · Tự làm một vòng k-means · Có mấy kiểu vườn dừa?"
+    },
+    {
+      "slug": "ml-9-3-pca",
+      "name": "9.3 PCA for dimensionality reduction",
+      "level": "INTERMEDIATE",
+      "description": "Một hướng cho quả bí ngô · Bao nhiêu hướng là đủ? · Tấm pin lệch nhịp"
+    },
+    {
+      "slug": "ml-9-4-ung-dung-thuc-te",
+      "name": "9.4 Real use cases: segmentation and anomaly hints",
+      "level": "INTERMEDIATE",
+      "description": "Lưỡng lự hay chỉ là ở quá xa? · Ba con số cho mỗi khách may đo · Chỉ kịp xem vài đồng hồ điện"
+    },
+    {
+      "slug": "ml-9-5-goi-y-co-ban",
+      "name": "9.5 Recommender systems (1): popularity, content-based and collaborative filtering",
+      "level": "INTERMEDIATE",
+      "description": "Ô trống không phải điểm kém · Đường mòn hợp gu · Bạn cùng sở thích xếp hình"
+    },
+    {
+      "slug": "ml-9-6-goi-y-phan-ra-ma-tran",
+      "name": "9.6 Recommender systems (2): matrix factorization and embeddings",
+      "level": "INTERMEDIATE",
+      "description": "Hai khẩu vị ẩn · Hai bên cùng nhích một lúc · Số ẩn có thắng nổi thói quen đơn giản?"
+    },
+    {
+      "slug": "ml-9-7-goi-y-danh-gia-trien-khai",
+      "name": "9.7 Recommender systems (3): evaluation, cold start and the retrieval–ranking architecture at scale",
+      "level": "INTERMEDIATE",
+      "description": "Ba mồi câu trên quầy · Báo cáo cho từng người nghe · Mất từ trước khi xếp hạng"
+    },
+    {
+      "slug": "ml-9-8-isolation-forest",
+      "name": "9.8 Anomaly detection with Isolation Forest and Local Outlier Factor",
+      "level": "INTERMEDIATE",
+      "description": "Tiếng rung này lạ tới đâu? · Sáu chuông báo, một cánh cửa hỏng · 400 độ mà điểm y như 260 độ · Tốc độ ổn, nhiệt ổn, ghép lại thì sai"
+    },
+    {
       "slug": "ml-10-1-overfit-underfit",
       "name": "10.1 Overfitting vs underfitting",
       "level": "INTERMEDIATE",
@@ -164,6 +332,30 @@
       "name": "10.7 Machine learning on time series: lag features, time-based splits and leakage from the future",
       "level": "INTERMEDIATE",
       "description": "Mực nước ngày mai · Ngày bị thiếu trong sổ · Nhãn về muộn · Dự báo từng ngày cho quầy nước đá"
+    },
+    {
+      "slug": "ml-11-1-feature-engineering",
+      "name": "11.1 Feature engineering techniques",
+      "level": "INTERMEDIATE",
+      "description": "Phòng chiếu mới ở nhà thiên văn · Hai lần vắng chưa chắc như nhau · Sẵn sàng cho con lạc đà lạ"
+    },
+    {
+      "slug": "ml-11-2-chon-du-lieu-capstone",
+      "name": "11.2 Choosing a real dataset for the project",
+      "level": "INTERMEDIATE",
+      "description": "Sai số tự bù nhau · Bảng này có làm dự án được không? · Củi cho tuần sau"
+    },
+    {
+      "slug": "ml-11-3-xay-quy-trinh",
+      "name": "11.3 Building the full pipeline end to end",
+      "level": "INTERMEDIATE",
+      "description": "Danh sách gọi bị lộn ngược · Mỗi vé đúng một điểm · Cột nào giúp được trường cờ?"
+    },
+    {
+      "slug": "ml-11-4-tong-ket",
+      "name": "11.4 Wrap-up: what this took, and where Deep Learning goes further",
+      "level": "INTERMEDIATE",
+      "description": "Giải thích danh sách cho thuyền trưởng · Mỗi ngày mười cuộc gọi · Báo cáo cuối của thư viện dụng cụ"
     }
   ]
 }

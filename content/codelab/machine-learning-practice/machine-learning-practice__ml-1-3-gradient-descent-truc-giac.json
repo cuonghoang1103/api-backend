@@ -1,0 +1,384 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-1-3-gradient-descent-truc-giac",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-1-3-gradient-descent-truc-giac"
+  },
+  "exercises": [
+    {
+      "title": "Three hands on the dial",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A hot spring keeps its dial near the target of 6. Each move goes against the slope, multiplied by a learning rate. The code tries one step from 2 with three rates.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>step(2, 0.25)</code>, <code>step(2, 1.0)</code>, <code>step(2, 1.25)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Suối nước nóng giữ núm chỉnh gần mức đích là 6. Mỗi lần vặn đi ngược độ dốc, nhân với tốc độ học. Đoạn mã thử một bước từ mức 2 với ba tốc độ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>step(2, 0.25)</code>, <code>step(2, 1.0)</code>, <code>step(2, 1.25)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Find the slope at 2 before you move.|||Bạn tính độ dốc tại 2 trước khi đi.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def step(t, rate):\n    slope = 2*(t - 6)\n    return t - rate*slope\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def step(t, rate):\n    slope = 2*(t - 6)\n    return t - rate*slope\n\ndef predict():\n    return (4.0, 10.0, 12.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The small rate goes halfway to the target. A rate of 1 lands equally far on the other side and 1.25 lands farther away. The spring needs a run of several steps, and a check on another day, before fixing a rate.</p>",
+      "solutionExplanationHtmlVi": "<p>Tốc độ nhỏ đi được nửa đường tới đích. Tốc độ 1 rơi sang phía bên kia với khoảng cách y như cũ, còn 1,25 rơi ra xa hơn. Suối nước nóng cần chạy thử nhiều bước và kiểm vào ngày khác rồi mới chốt tốc độ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · step(2, 0.25) · Find the slope at 2 before you move.",
+              "vi": "predict()[0] · step(2, 0.25) · Bạn tính độ dốc tại 2 trước khi đi."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "4.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · step(2, 1.0) · Find the slope at 2 before you move.",
+              "vi": "predict()[1] · step(2, 1.0) · Bạn tính độ dốc tại 2 trước khi đi."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "10.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · step(2, 1.25) · Find the slope at 2 before you move.",
+              "vi": "predict()[2] · step(2, 1.25) · Bạn tính độ dốc tại 2 trước khi đi."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "12.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Find the slope at 2 before you move.",
+              "vi": "predict() · Bạn tính độ dốc tại 2 trước khi đi."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(4.0, 10.0, 12.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Moving against a negative slope raises the dial.|||Đi ngược độ dốc âm thì núm tăng lên."
+        },
+        {
+          "loi": "A rate of 1 jumps to the other side.|||Tốc độ 1 nhảy hẳn sang phía bên kia."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Write it down, then move",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A fruit dryer panel looks for its best setting and keeps a diary. The engineer found that every loss in the diary was written beside the wrong setting.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>descend(start, target, rate, steps)</code> in <code>main.py</code>. The loss at t is (t - target)**2 and its slope is 2*(t - target). One step replaces t by t - rate*slope.</li>\n  <li>Run exactly steps steps from start. Before each step, record (t, loss at that t).</li>\n  <li>Return (records, final t), where records is a list of pairs of floats and final t is the float after the last step. steps is 0 or more.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import descend; print(descend(2, 10, 0.25, 3))\"</code>. Expect <code>([(2.0, 64.0), (6.0, 16.0), (8.0, 4.0)], 9.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bảng điều khiển lò sấy trái cây tự tìm mức tốt nhất và ghi nhật ký. Kỹ sư phát hiện mọi độ sai trong nhật ký đều nằm cạnh nhầm mức chỉnh.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>descend(start, target, rate, steps)</code> trong <code>main.py</code>. Độ sai tại t là (t - target)**2, độ dốc là 2*(t - target). Mỗi bước thay t bằng t - rate*độ dốc.</li>\n  <li>Bạn đi đúng steps bước từ start. Trước mỗi bước, ghi lại cặp (t, độ sai tại chính t đó).</li>\n  <li>Trả tuple (nhật ký, t cuối), nhật ký là danh sách các cặp float, t cuối là float sau bước cuối cùng. steps bằng 0 hoặc lớn hơn.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import descend; print(descend(2, 10, 0.25, 3))\"</code>. Kết quả cần thấy là <code>([(2.0, 64.0), (6.0, 16.0), (8.0, 4.0)], 9.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "descend(2, 10, 0.25, 3)",
+          "output": "([(2.0, 64.0), (6.0, 16.0), (8.0, 4.0)], 9.0)",
+          "explanation": null
+        },
+        {
+          "input": "descend(9, 1, 0.5, 2)",
+          "output": "([(9.0, 64.0), (1.0, 0.0)], 1.0)",
+          "explanation": null
+        },
+        {
+          "input": "descend(0, 4, 1, 3)",
+          "output": "([(0.0, 16.0), (8.0, 16.0), (0.0, 16.0)], 8.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "The first record belongs to the starting point.|||Dòng nhật ký đầu thuộc về điểm xuất phát.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def descend(start, target, rate, steps):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def descend(start, target, rate, steps):\n    t = float(start)\n    records = []\n    for _ in range(steps):\n        records.append((t, (t-target)**2))\n        t = t - rate*2*(t-target)\n    return records, t\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The loss drops 64, 16, 4, a quarter each time. A rate of 1 bounces between 0 and 8 forever. The panel should keep both the setting and its loss in every log line so a later review compares the right pair.</p>",
+      "solutionExplanationHtmlVi": "<p>Độ sai giảm 64, 16, 4, mỗi lần còn một phần tư. Tốc độ 1 thì nảy qua lại giữa 0 và 8 mãi. Bảng điều khiển nên ghi cả mức chỉnh lẫn độ sai trong từng dòng để lần xem lại so đúng cặp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "descend(2, 10, 0.25, 3) · The first record belongs to the starting point.",
+              "vi": "descend(2, 10, 0.25, 3) · Dòng nhật ký đầu thuộc về điểm xuất phát."
+            },
+            "goi": "descend(2, 10, 0.25, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "([(2.0, 64.0), (6.0, 16.0), (8.0, 4.0)], 9.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "descend(9, 1, 0.5, 2) · The first record belongs to the starting point.",
+              "vi": "descend(9, 1, 0.5, 2) · Dòng nhật ký đầu thuộc về điểm xuất phát."
+            },
+            "goi": "descend(9, 1, 0.5, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "([(9.0, 64.0), (1.0, 0.0)], 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "descend(0, 4, 1, 3) · The first record belongs to the starting point.",
+              "vi": "descend(0, 4, 1, 3) · Dòng nhật ký đầu thuộc về điểm xuất phát."
+            },
+            "goi": "descend(0, 4, 1, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "([(0.0, 16.0), (8.0, 16.0), (0.0, 16.0)], 8.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "descend(3, 3, 0.125, 1) · The first record belongs to the starting point.",
+              "vi": "descend(3, 3, 0.125, 1) · Dòng nhật ký đầu thuộc về điểm xuất phát."
+            },
+            "goi": "descend(3, 3, 0.125, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([(3.0, 0.0)], 3.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "descend(5, 2, 0.25, 0) · The first record belongs to the starting point.",
+              "vi": "descend(5, 2, 0.25, 0) · Dòng nhật ký đầu thuộc về điểm xuất phát."
+            },
+            "goi": "descend(5, 2, 0.25, 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "([], 5.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Record the setting before moving.|||Bạn ghi mức chỉnh trước khi đi."
+        },
+        {
+          "loi": "Move against the slope.|||Bạn đi ngược chiều độ dốc."
+        },
+        {
+          "loi": "The slope carries a factor of 2.|||Độ dốc có hệ số 2."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "An unfair race of rates",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A kite workshop compares learning rates for its string-length model. A colleague let each rate continue from where the previous one stopped, so the last rate always looked best.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>race(rates, start, target, steps)</code> in <code>main.py</code>. For each rate in rates, start again from start and take exactly steps steps, steps &gt;= 1. The loss at t is (t - target)**2 and one step replaces t by t - rate*2*(t - target).</li>\n  <li>Compare the final loss with the loss at start: 'down' when smaller, 'same' when equal, 'up' when larger. Compare the two numbers directly, with no tolerance.</li>\n  <li>Return (best rate, statuses). statuses follows the order of rates. best rate has the smallest final loss, and ties go to the earlier rate. An empty rates gives (None, []).</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import race; print(race([0.125,0.25,1,1.25], 0, 8, 2))\"</code>. Expect <code>(0.25, ['down', 'down', 'same', 'up'])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng làm diều so các tốc độ học cho mô hình tính độ dài dây. Một đồng nghiệp để tốc độ sau chạy tiếp từ chỗ tốc độ trước dừng lại, nên tốc độ cuối lúc nào cũng trông tốt nhất.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>race(rates, start, target, steps)</code> trong <code>main.py</code>. Với mỗi tốc độ trong rates, bạn bắt đầu lại từ start và đi đúng steps bước, steps &gt;= 1. Độ sai tại t là (t - target)**2, mỗi bước thay t bằng t - rate*2*(t - target).</li>\n  <li>So độ sai cuối với độ sai tại start: nhỏ hơn là 'down', bằng nhau là 'same', lớn hơn là 'up'. So thẳng hai con số, không đặt ngưỡng sai số.</li>\n  <li>Trả tuple (tốc độ tốt nhất, danh sách trạng thái) theo thứ tự của rates. Tốc độ tốt nhất có độ sai cuối nhỏ nhất, bằng nhau thì lấy tốc độ đứng trước. rates rỗng trả (None, []).</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import race; print(race([0.125,0.25,1,1.25], 0, 8, 2))\"</code>. Kết quả cần thấy là <code>(0.25, ['down', 'down', 'same', 'up'])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "race([0.125,0.25,1,1.25], 0, 8, 2)",
+          "output": "(0.25, ['down', 'down', 'same', 'up'])",
+          "explanation": null
+        },
+        {
+          "input": "race([1.5,1], 4, 2, 3)",
+          "output": "(1, ['up', 'same'])",
+          "explanation": null
+        },
+        {
+          "input": "race([0.25,0.75], 1, 3, 1)",
+          "output": "(0.25, ['down', 'down'])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Put the starting point inside the loop.|||Bạn đặt điểm xuất phát bên trong vòng lặp.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def race(rates, start, target, steps):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def race(rates, start, target, steps):\n    if not rates:\n        return None, []\n    first = (start-target)**2\n    finals = []\n    for rate in rates:\n        t = start\n        for _ in range(steps):\n            t = t - rate*2*(t-target)\n        finals.append((t-target)**2)\n    status = ['down' if x < first else 'same' if x == first else 'up' for x in finals]\n    return rates[finals.index(min(finals))], status\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>From the same start, 0.25 wins and 1.25 moves away. Two steps on one target only rule out bad rates. The workshop should run longer, watch the loss on separate kites, and keep the choice away from the final test.</p>",
+      "solutionExplanationHtmlVi": "<p>Xuất phát cùng chỗ thì 0,25 thắng còn 1,25 đi xa dần. Hai bước với 1 mục tiêu chỉ đủ loại các tốc độ tệ. Xưởng nên chạy lâu hơn, theo dõi độ sai trên những con diều để riêng và không dùng tập kiểm cuối để chọn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "race([0.125,0.25,1,1.25], 0, 8, 2) · Put the starting point inside the loop.",
+              "vi": "race([0.125,0.25,1,1.25], 0, 8, 2) · Bạn đặt điểm xuất phát bên trong vòng lặp."
+            },
+            "goi": "race([0.125,0.25,1,1.25], 0, 8, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.25, ['down', 'down', 'same', 'up'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "race([1.5,1], 4, 2, 3) · Put the starting point inside the loop.",
+              "vi": "race([1.5,1], 4, 2, 3) · Bạn đặt điểm xuất phát bên trong vòng lặp."
+            },
+            "goi": "race([1.5,1], 4, 2, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, ['up', 'same'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "race([0.25,0.75], 1, 3, 1) · Put the starting point inside the loop.",
+              "vi": "race([0.25,0.75], 1, 3, 1) · Bạn đặt điểm xuất phát bên trong vòng lặp."
+            },
+            "goi": "race([0.25,0.75], 1, 3, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.25, ['down', 'down'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "race([0.75,0.5,0.25], 6, 2, 1) · Put the starting point inside the loop.",
+              "vi": "race([0.75,0.5,0.25], 6, 2, 1) · Bạn đặt điểm xuất phát bên trong vòng lặp."
+            },
+            "goi": "race([0.75,0.5,0.25], 6, 2, 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.5, ['down', 'down', 'down'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "race([0.25,1], 5, 5, 4) · Put the starting point inside the loop.",
+              "vi": "race([0.25,1], 5, 5, 4) · Bạn đặt điểm xuất phát bên trong vòng lặp."
+            },
+            "goi": "race([0.25,1], 5, 5, 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.25, ['same', 'same'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "race([], 1, 2, 3) · Put the starting point inside the loop.",
+              "vi": "race([], 1, 2, 3) · Bạn đặt điểm xuất phát bên trong vòng lặp."
+            },
+            "goi": "race([], 1, 2, 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(None, [])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Every rate starts from the same point.|||Mọi tốc độ phải xuất phát từ cùng một chỗ."
+        },
+        {
+          "loi": "Pick the smallest loss, not the largest rate.|||Bạn chọn độ sai nhỏ nhất, không chọn tốc độ lớn nhất."
+        },
+        {
+          "loi": "An equal loss is not progress.|||Độ sai y như cũ thì chưa tiến bộ."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

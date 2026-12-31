@@ -25,7 +25,7 @@ import {
 } from './codeLab.practice.js';
 
 describe('practiceTrackSlugFor / isPracticeCourse', () => {
-  it('nối Machine Learning Fundamentals với đúng các bài Chương 5–8 và 10', () => {
+  it('nối Machine Learning Fundamentals với đúng mọi bài từ Mục 0 đến Chương 11', () => {
     const courseSlug = 'machine-learning';
     const trackSlug = 'machine-learning-practice';
     assert.equal(isPracticeCourse(courseSlug), true);
@@ -33,6 +33,26 @@ describe('practiceTrackSlugFor / isPracticeCourse', () => {
     const track = JSON.parse(readFileSync('content/codelab/machine-learning-practice/_track.json', 'utf8'));
     const moduleSlugs = track.modules.map((m: { slug: string }) => m.slug);
     assert.deepEqual(moduleSlugs, [
+      'ml-0-8-bat-dau-tai-day',
+      'ml-0-9-bat-dau-khi-khong-co',
+      'ml-0-1-cai-dat',
+      'ml-0-2-quy-trinh-ml',
+      'ml-1-1-vector-matrix',
+      'ml-1-2-dao-ham-truc-giac',
+      'ml-1-3-gradient-descent-truc-giac',
+      'ml-1-4-khi-nao-can-toan',
+      'ml-2-1-phan-phoi',
+      'ml-2-2-xac-suat-co-ban',
+      'ml-2-3-tuong-quan',
+      'ml-2-4-lay-mau',
+      'ml-3-1-ndarray',
+      'ml-3-2-broadcasting',
+      'ml-3-3-aggregation',
+      'ml-3-4-random-seed',
+      'ml-4-1-doc-du-lieu',
+      'ml-4-2-lam-sach',
+      'ml-4-3-bien-doi-loc',
+      'ml-4-4-groupby-merge',
       'ml-5-1-train-test-split',
       'ml-5-2-fit-predict',
       'ml-5-3-pipeline',
@@ -52,6 +72,14 @@ describe('practiceTrackSlugFor / isPracticeCourse', () => {
       'ml-8-2-random-forest',
       'ml-8-3-gradient-boosting',
       'ml-8-4-so-sanh-mo-hinh',
+      'ml-9-1-unsupervised-vs-supervised',
+      'ml-9-2-kmeans',
+      'ml-9-3-pca',
+      'ml-9-4-ung-dung-thuc-te',
+      'ml-9-5-goi-y-co-ban',
+      'ml-9-6-goi-y-phan-ra-ma-tran',
+      'ml-9-7-goi-y-danh-gia-trien-khai',
+      'ml-9-8-isolation-forest',
       'ml-10-1-overfit-underfit',
       'ml-10-2-cross-validation',
       'ml-10-3-hyperparameter',
@@ -59,6 +87,10 @@ describe('practiceTrackSlugFor / isPracticeCourse', () => {
       'ml-10-5-giai-thich-mo-hinh',
       'ml-10-6-calibration',
       'ml-10-7-chuoi-thoi-gian',
+      'ml-11-1-feature-engineering',
+      'ml-11-2-chon-du-lieu-capstone',
+      'ml-11-3-xay-quy-trinh',
+      'ml-11-4-tong-ket',
     ]);
     assert.deepEqual(PRACTICE_CATALOG.filter(m => m.courseSlug === courseSlug), [
       { loai: 'course', ten: 'Machine Learning Fundamentals', courseSlug, trackSlug, moduleSlugs },

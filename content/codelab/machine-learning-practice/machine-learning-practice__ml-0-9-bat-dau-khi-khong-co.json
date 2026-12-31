@@ -1,0 +1,384 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-0-9-bat-dau-khi-khong-co",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-0-9-bat-dau-khi-khong-co"
+  },
+  "exercises": [
+    {
+      "title": "A silent coin checker",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A coin machine meets 2 fake coins among 40. One program never warns anyone. The other program warns about 4 coins and catches one fake.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>accuracy(silent)</code>, <code>accuracy(trained)</code>, <code>(caught(silent), caught(trained))</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy đếm xu gặp 2 đồng giả trong 40 đồng. Một chương trình không bao giờ báo. Chương trình kia báo 4 đồng và bắt được 1 đồng giả.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>accuracy(silent)</code>, <code>accuracy(trained)</code>, <code>(caught(silent), caught(trained))</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Count the fake coins and the genuine coins separately.|||Bạn đếm riêng đồng giả và đồng thật.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "fake = [1, 1] + [0]*38\nsilent = [0]*40\ntrained = [1, 0] + [1]*3 + [0]*35\ndef accuracy(guess):\n    return sum(a == b for a, b in zip(fake, guess))/len(fake)\ndef caught(guess):\n    return sum(a == b == 1 for a, b in zip(fake, guess))\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "fake = [1, 1] + [0]*38\nsilent = [0]*40\ntrained = [1, 0] + [1]*3 + [0]*35\ndef accuracy(guess):\n    return sum(a == b for a, b in zip(fake, guess))/len(fake)\ndef caught(guess):\n    return sum(a == b == 1 for a, b in zip(fake, guess))\n\ndef predict():\n    return (0.95, 0.9, (0, 1))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The silent program wins on accuracy and catches nothing. A shop that only reads accuracy would pick the wrong one. Report how many fakes are caught and how many false alarms a clerk must check.</p>",
+      "solutionExplanationHtmlVi": "<p>Chương trình im lặng thắng về tỷ lệ đúng mà không bắt được đồng nào. Cửa hàng chỉ nhìn tỷ lệ đúng sẽ chọn nhầm. Báo cáo cần có số xu giả bắt được và số lần báo nhầm mà nhân viên phải kiểm lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · accuracy(silent) · Count the fake coins and the genuine coins separately.",
+              "vi": "predict()[0] · accuracy(silent) · Bạn đếm riêng đồng giả và đồng thật."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.95"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · accuracy(trained) · Count the fake coins and the genuine coins separately.",
+              "vi": "predict()[1] · accuracy(trained) · Bạn đếm riêng đồng giả và đồng thật."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.9"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · (caught(silent), caught(trained)) · Count the fake coins and the genuine coins separately.",
+              "vi": "predict()[2] · (caught(silent), caught(trained)) · Bạn đếm riêng đồng giả và đồng thật."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Count the fake coins and the genuine coins separately.",
+              "vi": "predict() · Bạn đếm riêng đồng giả và đồng thật."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.95, 0.9, (0, 1))"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Silence is still right for every real coin.|||Im lặng vẫn đúng với mọi đồng thật."
+        },
+        {
+          "loi": "A genuine coin flagged by mistake does not count as caught.|||Báo nhầm đồng thật thì chưa tính là bắt được đồng giả."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Does the tea garden need a model?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A tea garden already follows a written rule for picking day. A new model promises to do better. The owner accepts the extra upkeep only when the model removes enough mistakes.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>rule_or_model(rows, least)</code> in <code>main.py</code>. rows is a list of (rule answer, model answer, truth), each 0 or 1. least is a positive integer.</li>\n  <li>A mistake is an answer that differs from the truth. Choose 'model' only when the rule has at least least more mistakes than the model. Otherwise choose 'rule'.</li>\n  <li>Return (choice, rule mistakes, model mistakes) as a string and two ints. An empty list gives ('rule', 0, 0).</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import rule_or_model; print(rule_or_model([(1,1,1),(0,1,1),(1,0,0),(0,0,1)], 2))\"</code>. Expect <code>('model', 3, 1)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đồi chè đã có luật viết sẵn để chọn ngày hái. Mô hình mới hứa sẽ chọn tốt hơn. Chủ vườn chỉ nhận thêm công bảo trì khi mô hình bớt được đủ nhiều lỗi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>rule_or_model(rows, least)</code> trong <code>main.py</code>. rows là danh sách bộ ba (luật trả lời, mô hình trả lời, sự thật), mỗi giá trị là 0 hoặc 1. least là số nguyên dương.</li>\n  <li>Câu trả lời khác sự thật là một lỗi. Chỉ chọn 'model' khi số lỗi của luật nhiều hơn số lỗi của mô hình ít nhất least lỗi. Còn lại chọn 'rule'.</li>\n  <li>Trả tuple (lựa chọn, số lỗi của luật, số lỗi của mô hình) gồm 1 chuỗi và 2 int. Danh sách rỗng trả ('rule', 0, 0).</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import rule_or_model; print(rule_or_model([(1,1,1),(0,1,1),(1,0,0),(0,0,1)], 2))\"</code>. Kết quả cần thấy là <code>('model', 3, 1)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "rule_or_model([(1,1,1),(0,1,1),(1,0,0),(0,0,1)], 2)",
+          "output": "('model', 3, 1)",
+          "explanation": null
+        },
+        {
+          "input": "rule_or_model([(1,1,1),(0,1,1),(1,0,0),(0,0,1)], 3)",
+          "output": "('rule', 3, 1)",
+          "explanation": null
+        },
+        {
+          "input": "rule_or_model([(1,0,1),(0,0,0)], 1)",
+          "output": "('rule', 0, 1)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compare each answer with the truth on the same day.|||Bạn so từng câu trả lời với sự thật của đúng ngày đó.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rule_or_model(rows, least):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rule_or_model(rows, least):\n    rule = sum(r != t for r, m, t in rows)\n    model = sum(m != t for r, m, t in rows)\n    return ('model' if rule-model >= least else 'rule'), rule, model\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The model removes two mistakes, so it passes a limit of two and fails a limit of three. Four days are far too few to decide. Collect a full season of new days before the garden depends on the model.</p>",
+      "solutionExplanationHtmlVi": "<p>Mô hình bớt được 2 lỗi nên đạt mức yêu cầu 2 và trượt mức yêu cầu 3. Bốn ngày là quá ít để quyết định. Vườn nên ghi đủ một mùa ngày mới rồi mới dựa vào mô hình.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rule_or_model([(1,1,1),(0,1,1),(1,0,0),(0,0,1)], 2) · Compare each answer with the truth on the same day.",
+              "vi": "rule_or_model([(1,1,1),(0,1,1),(1,0,0),(0,0,1)], 2) · Bạn so từng câu trả lời với sự thật của đúng ngày đó."
+            },
+            "goi": "rule_or_model([(1,1,1),(0,1,1),(1,0,0),(0,0,1)], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "('model', 3, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rule_or_model([(1,1,1),(0,1,1),(1,0,0),(0,0,1)], 3) · Compare each answer with the truth on the same day.",
+              "vi": "rule_or_model([(1,1,1),(0,1,1),(1,0,0),(0,0,1)], 3) · Bạn so từng câu trả lời với sự thật của đúng ngày đó."
+            },
+            "goi": "rule_or_model([(1,1,1),(0,1,1),(1,0,0),(0,0,1)], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "('rule', 3, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rule_or_model([(1,0,1),(0,0,0)], 1) · Compare each answer with the truth on the same day.",
+              "vi": "rule_or_model([(1,0,1),(0,0,0)], 1) · Bạn so từng câu trả lời với sự thật của đúng ngày đó."
+            },
+            "goi": "rule_or_model([(1,0,1),(0,0,0)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "('rule', 0, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rule_or_model([(0,1,1),(0,0,0)], 1) · Compare each answer with the truth on the same day.",
+              "vi": "rule_or_model([(0,1,1),(0,0,0)], 1) · Bạn so từng câu trả lời với sự thật của đúng ngày đó."
+            },
+            "goi": "rule_or_model([(0,1,1),(0,0,0)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "('model', 1, 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rule_or_model([], 1) · Compare each answer with the truth on the same day.",
+              "vi": "rule_or_model([], 1) · Bạn so từng câu trả lời với sự thật của đúng ngày đó."
+            },
+            "goi": "rule_or_model([], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "('rule', 0, 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A gain equal to the limit is enough.|||Bớt đúng bằng mức yêu cầu là đủ."
+        },
+        {
+          "loi": "Subtract the model’s mistakes from the rule’s.|||Bạn lấy lỗi của luật trừ lỗi của mô hình."
+        },
+        {
+          "loi": "Ignoring the required gain accepts tiny wins.|||Bỏ qua mức yêu cầu thì thắng rất ít cũng nhận."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Who opened the sealed box?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A cheese cellar keeps a sealed set of wheels to judge its model once. The final report looks great, so the owner asks to see the work log.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>seal(log)</code> in <code>main.py</code>. log is a list of steps in the order they happened. Each step is 'fit', 'tune' or 'test'.</li>\n  <li>Return (first test, later changes, clean). first test is the position of the first 'test' counting from 1, or None when there is none. later changes is the number of 'fit' or 'tune' steps after that first 'test', or 0 when there is no 'test'.</li>\n  <li>clean is True only when 'test' appears exactly once and is the last step.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import seal; print(seal(['fit','test','tune','fit','test']))\"</code>. Expect <code>(2, 2, False)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hầm ủ phô mai giữ riêng một nhóm bánh niêm phong để chấm mô hình đúng một lần. Báo cáo cuối rất đẹp nên chủ hầm xin xem nhật ký làm việc.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>seal(log)</code> trong <code>main.py</code>. log là danh sách các bước theo đúng thứ tự đã làm. Mỗi bước là 'fit', 'tune' hoặc 'test'.</li>\n  <li>Trả tuple (vị trí mở đầu tiên, số lần sửa sau đó, sạch). Vị trí mở đầu tiên là vị trí của 'test' đầu tiên, đếm từ 1, không có 'test' thì là None. Số lần sửa sau đó là số bước 'fit' hoặc 'tune' đứng sau 'test' đầu tiên, không có 'test' thì là 0.</li>\n  <li>Cờ sạch chỉ là True khi 'test' xuất hiện đúng 1 lần và là bước cuối cùng.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import seal; print(seal(['fit','test','tune','fit','test']))\"</code>. Kết quả cần thấy là <code>(2, 2, False)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "seal(['fit','test','tune','fit','test'])",
+          "output": "(2, 2, False)",
+          "explanation": null
+        },
+        {
+          "input": "seal(['fit','tune','test'])",
+          "output": "(3, 0, True)",
+          "explanation": null
+        },
+        {
+          "input": "seal(['fit','test','test'])",
+          "output": "(2, 0, False)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Find the first opening before counting anything else.|||Bạn tìm lần mở đầu tiên trước khi đếm các bước khác.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def seal(log):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def seal(log):\n    if 'test' not in log:\n        return None, 0, False\n    first = log.index('test')\n    later = sum(step != 'test' for step in log[first+1:])\n    return first+1, later, log.count('test') == 1 and log[-1] == 'test'\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The team opened the box at step 2, then changed the model twice. The second score has been tuned to those wheels. The cellar needs a fresh sealed set before it trusts any number in the report.</p>",
+      "solutionExplanationHtmlVi": "<p>Đội mở hộp ở bước 2 rồi còn sửa mô hình 2 lần. Điểm lần sau đã được chỉnh theo chính các bánh đó. Hầm cần một nhóm niêm phong mới trước khi tin con số nào trong báo cáo.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "seal(['fit','test','tune','fit','test']) · Find the first opening before counting anything else.",
+              "vi": "seal(['fit','test','tune','fit','test']) · Bạn tìm lần mở đầu tiên trước khi đếm các bước khác."
+            },
+            "goi": "seal(['fit','test','tune','fit','test'])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 2, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "seal(['fit','tune','test']) · Find the first opening before counting anything else.",
+              "vi": "seal(['fit','tune','test']) · Bạn tìm lần mở đầu tiên trước khi đếm các bước khác."
+            },
+            "goi": "seal(['fit','tune','test'])",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, 0, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "seal(['fit','test','test']) · Find the first opening before counting anything else.",
+              "vi": "seal(['fit','test','test']) · Bạn tìm lần mở đầu tiên trước khi đếm các bước khác."
+            },
+            "goi": "seal(['fit','test','test'])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "seal(['test','fit']) · Find the first opening before counting anything else.",
+              "vi": "seal(['test','fit']) · Bạn tìm lần mở đầu tiên trước khi đếm các bước khác."
+            },
+            "goi": "seal(['test','fit'])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 1, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "seal(['fit','tune']) · Find the first opening before counting anything else.",
+              "vi": "seal(['fit','tune']) · Bạn tìm lần mở đầu tiên trước khi đếm các bước khác."
+            },
+            "goi": "seal(['fit','tune'])",
+            "saiSo": 1e-8,
+            "mongDoi": "(None, 0, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "seal([]) · Find the first opening before counting anything else.",
+              "vi": "seal([]) · Bạn tìm lần mở đầu tiên trước khi đếm các bước khác."
+            },
+            "goi": "seal([])",
+            "saiSo": 1e-8,
+            "mongDoi": "(None, 0, False)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Opening the box twice is not clean.|||Mở hộp 2 lần thì không còn sạch."
+        },
+        {
+          "loi": "Positions here start at 1.|||Vị trí ở đây đếm từ 1."
+        },
+        {
+          "loi": "Another look at the box is not a change to the model.|||Mở hộp thêm lần nữa thì chưa phải một lần sửa mô hình."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

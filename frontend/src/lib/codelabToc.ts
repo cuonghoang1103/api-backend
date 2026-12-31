@@ -56,11 +56,18 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
  */
 export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>>>> = Object.freeze({
   'machine-learning-practice': {
+    get 0() { return dich('Machine learning thực chất là gì', 'What machine learning actually is'); },
+    get 1() { return dich('Toán vừa đủ: vector và đạo hàm', 'Just enough math: vectors and derivatives'); },
+    get 2() { return dich('Xác suất và thống kê thiết yếu', 'Probability and statistics essentials'); },
+    get 3() { return dich('Nền tảng numpy', 'numpy fundamentals'); },
+    get 4() { return dich('pandas để xử lý dữ liệu', 'pandas for data wrangling'); },
     get 5() { return dich('Quy trình làm việc với scikit-learn', 'The scikit-learn workflow'); },
     get 6() { return dich('Mô hình hồi quy', 'Regression models'); },
     get 7() { return dich('Mô hình phân loại', 'Classification models'); },
     get 8() { return dich('Cây quyết định và ensemble', 'Trees and ensembles'); },
+    get 9() { return dich('Phân cụm và giảm chiều', 'Clustering and dimensionality reduction'); },
     get 10() { return dich('Đánh giá mô hình và overfitting', 'Model evaluation and overfitting'); },
+    get 11() { return dich('Feature engineering và dự án cuối khoá', 'Feature engineering and capstone'); },
   },
   'statistics-practice': {
     get 0() { return dich('Khoa học dữ liệu là gì, và vì sao thống kê đi trước', 'What data science is, and why statistics comes first'); },
@@ -474,7 +481,7 @@ export function soBaiTrongTen(name: string): string | null {
 
 export function tenChuong(trackSlug: string, so: number): string {
   const ten = TEN_CHUONG[trackSlug]?.[so];
-  if (['java-core-practice', 'fastapi-practice', 'statistics-practice'].includes(trackSlug) && so === 0) return dich(`Mục 0 — ${ten}`, `Section 0 — ${ten}`);
+  if (['java-core-practice', 'fastapi-practice', 'statistics-practice', 'machine-learning-practice'].includes(trackSlug) && so === 0) return dich(`Mục 0 — ${ten}`, `Section 0 — ${ten}`);
   return ten ? dich(`Chương ${so} — ${ten}`, `Chapter ${so} — ${ten}`) : dich(`Chương ${so}`, `Chapter ${so}`);
 }
 

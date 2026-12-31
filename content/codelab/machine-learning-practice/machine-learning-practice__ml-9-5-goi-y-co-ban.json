@@ -1,0 +1,364 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-9-5-goi-y-co-ban",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-9-5-goi-y-co-ban"
+  },
+  "exercises": [
+    {
+      "title": "An empty cell is not a zero",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A cooking app stores ratings from 1 to 5, and None when a person never tried the dish. A quick script replaced None with 0 before taking the mean.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>(mean_known(noodles), mean_known(rice))</code>, <code>mean_zero(noodles)</code>, <code>sum(x is not None for x in noodles)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ứng dụng nấu ăn lưu điểm từ 1 tới 5, còn None khi người đó chưa thử món. Một đoạn mã viết vội đã thay None bằng 0 rồi mới lấy trung bình.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>(mean_known(noodles), mean_known(rice))</code>, <code>mean_zero(noodles)</code>, <code>sum(x is not None for x in noodles)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Leave the empty cells out of both the sum and the count.|||Bạn bỏ ô trống khỏi cả tổng lẫn số người.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "noodles = [5, None, 4, None]\nrice = [4, 4, 3, 4]\ndef mean_known(r):\n    known = [x for x in r if x is not None]\n    return sum(known)/len(known)\ndef mean_zero(r):\n    return sum(x or 0 for x in r)/len(r)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "noodles = [5, None, 4, None]\nrice = [4, 4, 3, 4]\ndef mean_known(r):\n    known = [x for x in r if x is not None]\n    return sum(known)/len(known)\ndef mean_zero(r):\n    return sum(x or 0 for x in r)/len(r)\n\ndef predict():\n    return ((4.5, 3.75), 2.25, 2)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The noodles lead with 4.5 when empty cells are ignored, and lose badly when they are read as zeros. Yet 4.5 comes from two people only. Show the number of ratings beside the mean, and require a minimum before a dish reaches the front page.</p>",
+      "solutionExplanationHtmlVi": "<p>Bỏ qua ô trống thì món mì dẫn đầu với 4,5, còn đọc ô trống thành số 0 thì mì thua đậm. Dù vậy 4,5 chỉ đến từ 2 người. Ứng dụng nên ghi số lượt chấm cạnh điểm trung bình và đặt mức tối thiểu trước khi đưa món lên trang đầu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · (mean_known(noodles), mean_known(rice)) · Leave the empty cells out of both the sum and the count.",
+              "vi": "predict()[0] · (mean_known(noodles), mean_known(rice)) · Bạn bỏ ô trống khỏi cả tổng lẫn số người."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "(4.5, 3.75)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · mean_zero(noodles) · Leave the empty cells out of both the sum and the count.",
+              "vi": "predict()[1] · mean_zero(noodles) · Bạn bỏ ô trống khỏi cả tổng lẫn số người."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "2.25"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · sum(x is not None for x in noodles) · Leave the empty cells out of both the sum and the count.",
+              "vi": "predict()[2] · sum(x is not None for x in noodles) · Bạn bỏ ô trống khỏi cả tổng lẫn số người."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Leave the empty cells out of both the sum and the count.",
+              "vi": "predict() · Bạn bỏ ô trống khỏi cả tổng lẫn số người."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "((4.5, 3.75), 2.25, 2)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Only two people rated the noodles.|||Chỉ có 2 người chấm món mì."
+        },
+        {
+          "loi": "Count people who gave a rating.|||Bạn đếm người đã chấm điểm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Trails that share a taste",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A hiking app recommends trails from tags. A guest in a wheelchair received a steep trail, because the program treated the wheelchair tag as just another point.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>suggest_trails(liked, trails, must, k)</code> in <code>main.py</code>. liked is a list of different tags. trails is a list of (name, tags), names are different and tags is a list of different tags. must is a tag or None. k is a positive int.</li>\n  <li>When must is not None, drop every trail that does not have that tag. The score of a trail is the number of its tags that are in liked. Drop trails with score 0.</li>\n  <li>Return the names of the k trails with the highest score. Ties go to the name that comes first alphabetically. Return fewer names when fewer trails remain.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import suggest_trails; print(suggest_trails(['lake','forest','birds'], [('Mist',['lake','forest','birds','steep']),('Fern',['lake','wheelchair']),('Oak',['forest','birds','wheelchair']),('Dune',['sand','wheelchair'])], 'wheelchair', 3))\"</code>. Expect <code>['Oak', 'Fern']</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ứng dụng đi bộ gợi ý đường mòn theo nhãn. Một khách dùng xe lăn lại nhận được đường dốc, vì chương trình coi nhãn xe lăn chỉ như một điểm cộng bình thường.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>suggest_trails(liked, trails, must, k)</code> trong <code>main.py</code>. liked là danh sách các nhãn khác nhau. trails là danh sách cặp (tên, nhãn), tên không trùng, nhãn là danh sách các nhãn khác nhau. must là một nhãn hoặc None. k là số nguyên dương.</li>\n  <li>Khi must khác None, bạn bỏ mọi đường mòn chưa mang nhãn đó. Điểm của một đường mòn là số nhãn của nó nằm trong liked. Bỏ các đường có điểm 0.</li>\n  <li>Trả tên của k đường mòn điểm cao nhất. Bằng điểm thì tên đứng trước theo bảng chữ cái được chọn trước. Còn lại ít hơn k đường thì trả bấy nhiêu tên.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import suggest_trails; print(suggest_trails(['lake','forest','birds'], [('Mist',['lake','forest','birds','steep']),('Fern',['lake','wheelchair']),('Oak',['forest','birds','wheelchair']),('Dune',['sand','wheelchair'])], 'wheelchair', 3))\"</code>. Kết quả cần thấy là <code>['Oak', 'Fern']</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "suggest_trails(['lake','forest','birds'], [('Mist',['lake','forest','birds','steep']),('Fern',['lake','wheelchair']),('Oak',['forest','birds','wheelchair']),('Dune',['sand','wheelchair'])], 'wheelchair', 3)",
+          "output": "['Oak', 'Fern']",
+          "explanation": null
+        },
+        {
+          "input": "suggest_trails(['lake','forest'], [('Mist',['lake']),('Ash',['forest']),('Bay',['lake','forest'])], None, 2)",
+          "output": "['Bay', 'Ash']",
+          "explanation": null
+        },
+        {
+          "input": "suggest_trails(['cave'], [('Mist',['lake'])], None, 5)",
+          "output": "[]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Filter first, score second, sort last.|||Bạn lọc trước, chấm điểm sau, xếp hạng cuối cùng.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def suggest_trails(liked, trails, must, k):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def suggest_trails(liked, trails, must, k):\n    scored = []\n    for name, tags in trails:\n        if must is not None and must not in tags:\n            continue\n        score = len(set(tags) & set(liked))\n        if score:\n            scored.append((-score, name))\n    return [name for _, name in sorted(scored)[:k]]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Mist shares the most tags but is steep, so it never enters the list for this guest. Tag overlap knows nothing about weather or whether the last walk was enjoyed. Watch which suggestions guests open, and keep the safety filter outside any learned model.</p>",
+      "solutionExplanationHtmlVi": "<p>Mist trùng nhiều nhãn nhất nhưng dốc nên không vào danh sách của vị khách này. Số nhãn trùng chẳng biết gì về thời tiết hay chuyến đi trước có vui không. Ứng dụng nên theo dõi khách mở gợi ý nào, và giữ bộ lọc an toàn nằm ngoài mọi mô hình học được.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "suggest_trails(['lake','forest','birds'], [('Mist',['lake','forest','birds','steep']),('Fern',['lake','wheelchair']),('Oak',['forest','birds','wheelchair']),('Dune',['sand','wheelchair'])], 'wheelchair', 3) · Filter first, score second, sort last.",
+              "vi": "suggest_trails(['lake','forest','birds'], [('Mist',['lake','forest','birds','steep']),('Fern',['lake','wheelchair']),('Oak',['forest','birds','wheelchair']),('Dune',['sand','wheelchair'])], 'wheelchair', 3) · Bạn lọc trước, chấm điểm sau, xếp hạng cuối cùng."
+            },
+            "goi": "suggest_trails(['lake','forest','birds'], [('Mist',['lake','forest','birds','steep']),('Fern',['lake','wheelchair']),('Oak',['forest','birds','wheelchair']),('Dune',['sand','wheelchair'])], 'wheelchair', 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "['Oak', 'Fern']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "suggest_trails(['lake','forest'], [('Mist',['lake']),('Ash',['forest']),('Bay',['lake','forest'])], None, 2) · Filter first, score second, sort last.",
+              "vi": "suggest_trails(['lake','forest'], [('Mist',['lake']),('Ash',['forest']),('Bay',['lake','forest'])], None, 2) · Bạn lọc trước, chấm điểm sau, xếp hạng cuối cùng."
+            },
+            "goi": "suggest_trails(['lake','forest'], [('Mist',['lake']),('Ash',['forest']),('Bay',['lake','forest'])], None, 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "['Bay', 'Ash']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "suggest_trails(['cave'], [('Mist',['lake'])], None, 5) · Filter first, score second, sort last.",
+              "vi": "suggest_trails(['cave'], [('Mist',['lake'])], None, 5) · Bạn lọc trước, chấm điểm sau, xếp hạng cuối cùng."
+            },
+            "goi": "suggest_trails(['cave'], [('Mist',['lake'])], None, 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "suggest_trails(['lake'], [('A',['lake'])], 'dog', 1) · Filter first, score second, sort last.",
+              "vi": "suggest_trails(['lake'], [('A',['lake'])], 'dog', 1) · Bạn lọc trước, chấm điểm sau, xếp hạng cuối cùng."
+            },
+            "goi": "suggest_trails(['lake'], [('A',['lake'])], 'dog', 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "suggest_trails(['x','dog'], [('B',['dog']),('A',['dog','y'])], 'dog', 1) · Filter first, score second, sort last.",
+              "vi": "suggest_trails(['x','dog'], [('B',['dog']),('A',['dog','y'])], 'dog', 1) · Bạn lọc trước, chấm điểm sau, xếp hạng cuối cùng."
+            },
+            "goi": "suggest_trails(['x','dog'], [('B',['dog']),('A',['dog','y'])], 'dog', 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "['A']"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A required tag filters, it does not add points.|||Nhãn bắt buộc dùng để lọc, không dùng để cộng điểm."
+        },
+        {
+          "loi": "A trail with nothing in common is not a suggestion.|||Đường mòn chẳng có điểm chung thì không gợi ý."
+        },
+        {
+          "loi": "The highest score comes first.|||Điểm cao nhất đứng trước."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Puzzle friends",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A jigsaw club guesses how much a member will enjoy a puzzle from people with similar ratings. The first program trusted anyone who shared a single puzzle.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>puzzle_guess(ratings, person, puzzle)</code> in <code>main.py</code>. ratings is a dict from member to a dict from puzzle to a number. person is a member who has not rated puzzle.</li>\n  <li>Another member is a neighbour when all three hold: they rated puzzle; they share at least two rated puzzles with person; and on every shared puzzle the two ratings differ by at most 1.</li>\n  <li>Return (guess, neighbours). neighbours lists the neighbours in alphabetical order. guess is the mean of their ratings for puzzle as a float, or None when there is no neighbour.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import puzzle_guess; print(puzzle_guess({'Ha':{'sea':5,'cat':3},'Bo':{'sea':4,'cat':3,'map':5},'An':{'sea':5,'cat':2,'map':4},'Vu':{'sea':5,'map':1},'Ky':{'sea':5,'cat':5,'map':1}}, 'Ha', 'map'))\"</code>. Expect <code>(4.5, ['An', 'Bo'])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Câu lạc bộ xếp hình đoán một thành viên sẽ thích bộ nào nhờ những người chấm điểm giống họ. Chương trình đầu tiên tin luôn cả người chỉ có chung đúng 1 bộ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>puzzle_guess(ratings, person, puzzle)</code> trong <code>main.py</code>. ratings là dict từ thành viên sang một dict từ bộ xếp hình sang điểm số. person là thành viên chưa chấm bộ puzzle.</li>\n  <li>Một thành viên khác là hàng xóm khi đủ cả 3 điều: đã chấm bộ puzzle; có chung với person ít nhất 2 bộ đã chấm; và ở mọi bộ chung, hai điểm lệch nhau không quá 1.</li>\n  <li>Trả tuple (điểm đoán, hàng xóm). Danh sách hàng xóm xếp theo bảng chữ cái. Điểm đoán là trung bình điểm họ chấm cho bộ puzzle, kiểu float, chưa có hàng xóm nào thì là None.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import puzzle_guess; print(puzzle_guess({'Ha':{'sea':5,'cat':3},'Bo':{'sea':4,'cat':3,'map':5},'An':{'sea':5,'cat':2,'map':4},'Vu':{'sea':5,'map':1},'Ky':{'sea':5,'cat':5,'map':1}}, 'Ha', 'map'))\"</code>. Kết quả cần thấy là <code>(4.5, ['An', 'Bo'])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "puzzle_guess({'Ha':{'sea':5,'cat':3},'Bo':{'sea':4,'cat':3,'map':5},'An':{'sea':5,'cat':2,'map':4},'Vu':{'sea':5,'map':1},'Ky':{'sea':5,'cat':5,'map':1}}, 'Ha', 'map')",
+          "output": "(4.5, ['An', 'Bo'])",
+          "explanation": null
+        },
+        {
+          "input": "puzzle_guess({'a':{'x':1,'y':2},'b':{'x':1,'y':2}}, 'a', 'z')",
+          "output": "(None, [])",
+          "explanation": null
+        },
+        {
+          "input": "puzzle_guess({'a':{'x':1,'y':2,'w':5},'b':{'x':2,'y':2,'w':3,'z':4},'c':{'x':1,'y':1,'w':4,'z':2}}, 'a', 'z')",
+          "output": "(2.0, ['c'])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Check the three conditions one by one for each member.|||Bạn kiểm lần lượt 3 điều kiện cho từng thành viên.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def puzzle_guess(ratings, person, puzzle):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def puzzle_guess(ratings, person, puzzle):\n    mine = ratings[person]\n    friends = []\n    for other, theirs in ratings.items():\n        if other == person or puzzle not in theirs:\n            continue\n        shared = set(mine) & set(theirs)\n        if len(shared) >= 2 and all(abs(mine[p]-theirs[p]) <= 1 for p in shared):\n            friends.append(other)\n    friends.sort()\n    if not friends:\n        return None, []\n    return sum(ratings[f][puzzle] for f in friends)/len(friends), friends\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An and Bo agree with Ha on two puzzles, so the guess is 4.5. Vu shares one puzzle only and Ky disagrees about the cat. Two neighbours make a weak guess. Hide some known ratings, predict them, and compare the error with the plain mean of each puzzle.</p>",
+      "solutionExplanationHtmlVi": "<p>An và Bo hợp với Ha ở 2 bộ nên điểm đoán là 4,5. Vu chỉ có chung 1 bộ, còn Ky lệch hẳn ở bộ con mèo. Hai hàng xóm cho một phỏng đoán còn yếu. Câu lạc bộ nên giấu vài điểm đã biết, đoán lại rồi so sai số với điểm trung bình của từng bộ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "puzzle_guess({'Ha':{'sea':5,'cat':3},'Bo':{'sea':4,'cat':3,'map':5},'An':{'sea':5,'cat':2,'map':4},'Vu':{'sea':5,'map':1},'Ky':{'sea':5,'cat':5,'map':1}}, 'Ha', 'map') · Check the three conditions one by one for each member.",
+              "vi": "puzzle_guess({'Ha':{'sea':5,'cat':3},'Bo':{'sea':4,'cat':3,'map':5},'An':{'sea':5,'cat':2,'map':4},'Vu':{'sea':5,'map':1},'Ky':{'sea':5,'cat':5,'map':1}}, 'Ha', 'map') · Bạn kiểm lần lượt 3 điều kiện cho từng thành viên."
+            },
+            "goi": "puzzle_guess({'Ha':{'sea':5,'cat':3},'Bo':{'sea':4,'cat':3,'map':5},'An':{'sea':5,'cat':2,'map':4},'Vu':{'sea':5,'map':1},'Ky':{'sea':5,'cat':5,'map':1}}, 'Ha', 'map')",
+            "saiSo": 1e-8,
+            "mongDoi": "(4.5, ['An', 'Bo'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "puzzle_guess({'a':{'x':1,'y':2},'b':{'x':1,'y':2}}, 'a', 'z') · Check the three conditions one by one for each member.",
+              "vi": "puzzle_guess({'a':{'x':1,'y':2},'b':{'x':1,'y':2}}, 'a', 'z') · Bạn kiểm lần lượt 3 điều kiện cho từng thành viên."
+            },
+            "goi": "puzzle_guess({'a':{'x':1,'y':2},'b':{'x':1,'y':2}}, 'a', 'z')",
+            "saiSo": 1e-8,
+            "mongDoi": "(None, [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "puzzle_guess({'a':{'x':1,'y':2,'w':5},'b':{'x':2,'y':2,'w':3,'z':4},'c':{'x':1,'y':1,'w':4,'z':2}}, 'a', 'z') · Check the three conditions one by one for each member.",
+              "vi": "puzzle_guess({'a':{'x':1,'y':2,'w':5},'b':{'x':2,'y':2,'w':3,'z':4},'c':{'x':1,'y':1,'w':4,'z':2}}, 'a', 'z') · Bạn kiểm lần lượt 3 điều kiện cho từng thành viên."
+            },
+            "goi": "puzzle_guess({'a':{'x':1,'y':2,'w':5},'b':{'x':2,'y':2,'w':3,'z':4},'c':{'x':1,'y':1,'w':4,'z':2}}, 'a', 'z')",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, ['c'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "puzzle_guess({'a':{'x':3},'b':{'x':3,'z':5}}, 'a', 'z') · Check the three conditions one by one for each member.",
+              "vi": "puzzle_guess({'a':{'x':3},'b':{'x':3,'z':5}}, 'a', 'z') · Bạn kiểm lần lượt 3 điều kiện cho từng thành viên."
+            },
+            "goi": "puzzle_guess({'a':{'x':3},'b':{'x':3,'z':5}}, 'a', 'z')",
+            "saiSo": 1e-8,
+            "mongDoi": "(None, [])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "One shared puzzle is too little evidence.|||Chung 1 bộ là quá ít bằng chứng."
+        },
+        {
+          "loi": "Every shared puzzle must agree.|||Mọi bộ chung đều phải hợp nhau."
+        },
+        {
+          "loi": "Average only the neighbours.|||Bạn chỉ lấy trung bình trên hàng xóm."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

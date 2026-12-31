@@ -1,0 +1,356 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-11-2-chon-du-lieu-capstone",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-11-2-chon-du-lieu-capstone"
+  },
+  "exercises": [
+    {
+      "title": "Errors that cancel out",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A plum jam maker always guesses 20 jars. The boss saw an average error of zero in the report and wanted to stop looking for a better model.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>sum(signed)/len(signed)</code>, <code>round(sum(abs(e) for e in signed)/len(signed), 3)</code>, <code>target in inputs</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng mứt mận lúc nào cũng đoán 20 hũ. Sếp thấy báo cáo ghi sai số trung bình bằng 0 nên định ngừng tìm mô hình tốt hơn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>sum(signed)/len(signed)</code>, <code>round(sum(abs(e) for e in signed)/len(signed), 3)</code>, <code>target in inputs</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "List the three signed errors first.|||Bạn ghi ra ba sai số có dấu trước.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "jars = [10, 20, 30]\nguess = 20\nsigned = [guess - j for j in jars]\ninputs = [\"plums\", \"sugar\", \"jars\"]\ntarget = \"jars\"\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "jars = [10, 20, 30]\nguess = 20\nsigned = [guess - j for j in jars]\ninputs = [\"plums\", \"sugar\", \"jars\"]\ntarget = \"jars\"\n\ndef predict():\n    return (0.0, 6.667, True)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The signed average is 0.0 because +10 and -10 cancel, while a typical day is wrong by about 6.7 jars. The last line is worse: the answer is an input, so any model would look perfect. Fix both before showing a score to the boss.</p>",
+      "solutionExplanationHtmlVi": "<p>Trung bình có dấu bằng 0,0 vì +10 và -10 bù nhau, trong khi trung bình mỗi ngày lệch khoảng 6,7 hũ. Dòng cuối còn tệ hơn: đáp án nằm trong đầu vào nên mô hình nào trông cũng hoàn hảo. Bạn hãy sửa cả hai rồi mới đưa điểm cho sếp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · sum(signed)/len(signed) · List the three signed errors first.",
+              "vi": "predict()[0] · sum(signed)/len(signed) · Bạn ghi ra ba sai số có dấu trước."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · round(sum(abs(e) for e in signed)/len(signed), 3) · List the three signed errors first.",
+              "vi": "predict()[1] · round(sum(abs(e) for e in signed)/len(signed), 3) · Bạn ghi ra ba sai số có dấu trước."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "6.667"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · target in inputs · List the three signed errors first.",
+              "vi": "predict()[2] · target in inputs · Bạn ghi ra ba sai số có dấu trước."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · List the three signed errors first.",
+              "vi": "predict() · Bạn ghi ra ba sai số có dấu trước."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 6.667, True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Drop the signs before the second average.|||Bạn bỏ dấu trước khi lấy trung bình lần hai."
+        },
+        {
+          "loi": "The answer column sits among the inputs.|||Cột đáp án đang nằm giữa các cột đầu vào."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Is this table fit for a project?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>Learners at a ski school bring tables for their final project. The teacher checks five dangers by hand every year and wants the check to be the same for everyone.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>table_problems(rows, target, unit, inputs, after)</code> in <code>main.py</code>. rows is a nonempty list of dicts that all have the same keys. target and unit are keys of the rows. inputs is a list of keys. after is a list of keys whose values are known only after the prediction moment.</li>\n  <li>Return a list with the names of the problems found, always in this order:</li>\n  <li>'target used' when target is in inputs.</li>\n  <li>'late input' when an input other than target is in after.</li>\n  <li>'missing target' when at least one row has None as target.</li>\n  <li>'repeated unit' when two rows have the same value in unit.</li>\n  <li>'one answer' when the target values that are not None contain fewer than two different values.</li>\n  <li>Return [] when nothing is wrong.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import table_problems; print(table_problems([{'id':1,'age':9,'hurt':0,'came':1},{'id':2,'age':12,'hurt':1,'came':0}], 'came', 'id', ['age'], ['hurt','came']))\"</code>. Expect <code>[]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Học viên trường trượt tuyết mang bảng dữ liệu tới làm dự án cuối khoá. Năm nào thầy cũng dò tay năm mối nguy và muốn ai cũng được kiểm như nhau.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>table_problems(rows, target, unit, inputs, after)</code> trong <code>main.py</code>. rows là danh sách không rỗng gồm các dict có cùng bộ khoá. target và unit là khoá của các dòng. inputs là danh sách khoá. after là danh sách khoá mà giá trị chỉ được biết sau thời điểm dự đoán.</li>\n  <li>Trả danh sách tên các vấn đề tìm thấy, luôn theo thứ tự sau:</li>\n  <li>'target used' khi target nằm trong inputs.</li>\n  <li>'late input' khi có một cột đầu vào khác target nằm trong after.</li>\n  <li>'missing target' khi có ít nhất 1 dòng mang None ở cột target.</li>\n  <li>'repeated unit' khi có 2 dòng cùng giá trị ở cột unit.</li>\n  <li>'one answer' khi các giá trị target khác None có ít hơn 2 giá trị khác nhau.</li>\n  <li>Chẳng có vấn đề nào thì trả [].</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import table_problems; print(table_problems([{'id':1,'age':9,'hurt':0,'came':1},{'id':2,'age':12,'hurt':1,'came':0}], 'came', 'id', ['age'], ['hurt','came']))\"</code>. Kết quả cần thấy là <code>[]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "table_problems([{'id':1,'age':9,'hurt':0,'came':1},{'id':2,'age':12,'hurt':1,'came':0}], 'came', 'id', ['age'], ['hurt','came'])",
+          "output": "[]",
+          "explanation": null
+        },
+        {
+          "input": "table_problems([{'id':1,'age':9,'hurt':0,'came':1},{'id':1,'age':12,'hurt':1,'came':None}], 'came', 'id', ['age','hurt'], ['hurt','came'])",
+          "output": "['late input', 'missing target', 'repeated unit', 'one answer']",
+          "explanation": null
+        },
+        {
+          "input": "table_problems([{'id':1,'age':9,'came':1},{'id':2,'age':12,'came':0}], 'came', 'id', ['came','age'], ['came'])",
+          "output": "['target used']",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Write one yes-or-no test for each name in the list.|||Bạn viết một phép thử đúng hay sai cho mỗi tên trong danh sách.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def table_problems(rows, target, unit, inputs, after):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def table_problems(rows, target, unit, inputs, after):\n    answers = [r[target] for r in rows]\n    known = {a for a in answers if a is not None}\n    units = [r[unit] for r in rows]\n    checks = [\n        ('target used', target in inputs),\n        ('late input', any(c in after for c in inputs if c != target)),\n        ('missing target', None in answers),\n        ('repeated unit', len(set(units)) < len(units)),\n        ('one answer', len(known) < 2),\n    ]\n    return [name for name, bad in checks if bad]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The second table has four problems at once, and the injury column is the most dangerous because it is filled in after the lesson. A clean list only means that these five dangers are absent. The learner must still explain who will use the prediction and when.</p>",
+      "solutionExplanationHtmlVi": "<p>Bảng thứ hai dính bốn vấn đề cùng lúc, và cột chấn thương nguy hiểm nhất vì được điền sau buổi học. Danh sách trống chỉ nói rằng 5 mối nguy này vắng mặt. Học viên vẫn phải giải thích ai sẽ dùng dự đoán và dùng lúc nào.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "table_problems([{'id':1,'age':9,'hurt':0,'came':1},{'id':2,'age':12,'hurt':1,'came':0}], 'came', 'id', ['age'], ['hurt','came']) · Write one yes-or-no test for each name in the list.",
+              "vi": "table_problems([{'id':1,'age':9,'hurt':0,'came':1},{'id':2,'age':12,'hurt':1,'came':0}], 'came', 'id', ['age'], ['hurt','came']) · Bạn viết một phép thử đúng hay sai cho mỗi tên trong danh sách."
+            },
+            "goi": "table_problems([{'id':1,'age':9,'hurt':0,'came':1},{'id':2,'age':12,'hurt':1,'came':0}], 'came', 'id', ['age'], ['hurt','came'])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "table_problems([{'id':1,'age':9,'hurt':0,'came':1},{'id':1,'age':12,'hurt':1,'came':None}], 'came', 'id', ['age','hurt'], ['hurt','came']) · Write one yes-or-no test for each name in the list.",
+              "vi": "table_problems([{'id':1,'age':9,'hurt':0,'came':1},{'id':1,'age':12,'hurt':1,'came':None}], 'came', 'id', ['age','hurt'], ['hurt','came']) · Bạn viết một phép thử đúng hay sai cho mỗi tên trong danh sách."
+            },
+            "goi": "table_problems([{'id':1,'age':9,'hurt':0,'came':1},{'id':1,'age':12,'hurt':1,'came':None}], 'came', 'id', ['age','hurt'], ['hurt','came'])",
+            "saiSo": 1e-8,
+            "mongDoi": "['late input', 'missing target', 'repeated unit', 'one answer']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "table_problems([{'id':1,'age':9,'came':1},{'id':2,'age':12,'came':0}], 'came', 'id', ['came','age'], ['came']) · Write one yes-or-no test for each name in the list.",
+              "vi": "table_problems([{'id':1,'age':9,'came':1},{'id':2,'age':12,'came':0}], 'came', 'id', ['came','age'], ['came']) · Bạn viết một phép thử đúng hay sai cho mỗi tên trong danh sách."
+            },
+            "goi": "table_problems([{'id':1,'age':9,'came':1},{'id':2,'age':12,'came':0}], 'came', 'id', ['came','age'], ['came'])",
+            "saiSo": 1e-8,
+            "mongDoi": "['target used']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "table_problems([{'id':1,'came':0},{'id':2,'came':0}], 'came', 'id', [], []) · Write one yes-or-no test for each name in the list.",
+              "vi": "table_problems([{'id':1,'came':0},{'id':2,'came':0}], 'came', 'id', [], []) · Bạn viết một phép thử đúng hay sai cho mỗi tên trong danh sách."
+            },
+            "goi": "table_problems([{'id':1,'came':0},{'id':2,'came':0}], 'came', 'id', [], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "['one answer']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "table_problems([{'id':1,'came':0},{'id':2,'came':1},{'id':3,'came':None}], 'came', 'id', [], []) · Write one yes-or-no test for each name in the list.",
+              "vi": "table_problems([{'id':1,'came':0},{'id':2,'came':1},{'id':3,'came':None}], 'came', 'id', [], []) · Bạn viết một phép thử đúng hay sai cho mỗi tên trong danh sách."
+            },
+            "goi": "table_problems([{'id':1,'came':0},{'id':2,'came':1},{'id':3,'came':None}], 'came', 'id', [], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "['missing target']"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "An empty answer is not a second class.|||Đáp án trống không phải là lớp thứ hai."
+        },
+        {
+          "loi": "The target alone does not count as a late input.|||Riêng cột target thì không tính là cột tới muộn."
+        },
+        {
+          "loi": "The same unit twice needs a warning.|||Một đơn vị xuất hiện hai lần thì cần cảnh báo."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Firewood for next week",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A lake sauna predicts how much wood it burns from the outside temperature. The first report mixed old and new days, so the boss asks for a test on the latest days with a simple guess beside it.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>sauna_report(rows, days)</code> in <code>main.py</code>. rows is a list of (day, temperature, wood) in any order, all days are different. The last days rows with the largest day numbers are the test part and every other row is train. days is a positive int, train has at least two different temperatures.</li>\n  <li>Fit LinearRegression on train with temperature as the only column. The simple guess is the mean wood of train.</li>\n  <li>Return (MAE of the simple guess, MAE of the model, mean of (model prediction - real wood)), all measured on the test part. MAE is the mean absolute error.</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round the three numbers with round(x, 3) at the very end. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import sauna_report; print(sauna_report([(6,-4,52),(1,10,20),(3,0,40),(2,5,30),(5,-2,45),(4,8,24)], 2))\"</code>. Expect <code>(20.0, 2.5, -2.5)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà xông hơi bên hồ đoán lượng củi cần đốt từ nhiệt độ ngoài trời. Bản báo cáo đầu trộn lẫn ngày cũ với ngày mới, nên sếp yêu cầu thử trên những ngày gần nhất và đặt cạnh một cách đoán đơn giản.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>sauna_report(rows, days)</code> trong <code>main.py</code>. rows là danh sách bộ ba (ngày, nhiệt độ, lượng củi) theo thứ tự bất kỳ, các ngày đều khác nhau. Phần thử gồm days dòng có số ngày lớn nhất, mọi dòng còn lại là phần học. days là số nguyên dương, phần học có ít nhất 2 mức nhiệt độ khác nhau.</li>\n  <li>Bạn cho LinearRegression học trên phần học với nhiệt độ là cột duy nhất. Cách đoán đơn giản là lượng củi trung bình của phần học.</li>\n  <li>Trả tuple (MAE của cách đơn giản, MAE của mô hình, trung bình của (dự đoán của mô hình - củi thật)), đều đo trên phần thử. MAE là trung bình trị tuyệt đối của sai số.</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn làm tròn ba số bằng round(x, 3) ở bước cuối rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import sauna_report; print(sauna_report([(6,-4,52),(1,10,20),(3,0,40),(2,5,30),(5,-2,45),(4,8,24)], 2))\"</code>. Kết quả cần thấy là <code>(20.0, 2.5, -2.5)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "sauna_report([(6,-4,52),(1,10,20),(3,0,40),(2,5,30),(5,-2,45),(4,8,24)], 2)",
+          "output": "(20.0, 2.5, -2.5)",
+          "explanation": null
+        },
+        {
+          "input": "sauna_report([(1,0,10),(2,10,0),(3,5,9),(4,2,5)], 2)",
+          "output": "(2.0, 3.5, -0.5)",
+          "explanation": null
+        },
+        {
+          "input": "sauna_report([(9,1,4),(8,3,8),(7,1,4)], 1)",
+          "output": "(2.0, 0.0, 0.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Sort by day, cut once, and only then fit anything.|||Bạn xếp theo ngày, cắt một lần rồi mới học.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def sauna_report(rows, days):\n    from sklearn.linear_model import LinearRegression\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def sauna_report(rows, days):\n    from sklearn.linear_model import LinearRegression\n    rows = sorted(rows)\n    train, test = rows[:-days], rows[-days:]\n    model = LinearRegression().fit([[t] for _, t, _ in train], [w for _, _, w in train])\n    pred = model.predict([[t] for _, t, _ in test]).tolist()\n    real = [w for _, _, w in test]\n    base = sum(w for _, _, w in train)/len(train)\n    def mean(v):\n        return sum(v)/len(v)\n    return (round(mean([abs(base-w) for w in real]), 3),\n            round(mean([abs(p-w) for p, w in zip(pred, real)]), 3),\n            round(mean([p-w for p, w in zip(pred, real)]), 3))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The model is far closer than the simple guess, but both errors point the same way: it guesses too little on cold days. Those days are colder than anything in train. The sauna should keep a wood reserve and test again after a full winter.</p>",
+      "solutionExplanationHtmlVi": "<p>Mô hình sát hơn hẳn cách đơn giản, nhưng cả hai lần đều lệch cùng một phía: đoán thiếu củi vào ngày lạnh. Những ngày đó lạnh hơn mọi ngày đã học. Nhà xông hơi nên giữ củi dự phòng và thử lại sau trọn một mùa đông.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sauna_report([(6,-4,52),(1,10,20),(3,0,40),(2,5,30),(5,-2,45),(4,8,24)], 2) · Sort by day, cut once, and only then fit anything.",
+              "vi": "sauna_report([(6,-4,52),(1,10,20),(3,0,40),(2,5,30),(5,-2,45),(4,8,24)], 2) · Bạn xếp theo ngày, cắt một lần rồi mới học."
+            },
+            "goi": "sauna_report([(6,-4,52),(1,10,20),(3,0,40),(2,5,30),(5,-2,45),(4,8,24)], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(20.0, 2.5, -2.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sauna_report([(1,0,10),(2,10,0),(3,5,9),(4,2,5)], 2) · Sort by day, cut once, and only then fit anything.",
+              "vi": "sauna_report([(1,0,10),(2,10,0),(3,5,9),(4,2,5)], 2) · Bạn xếp theo ngày, cắt một lần rồi mới học."
+            },
+            "goi": "sauna_report([(1,0,10),(2,10,0),(3,5,9),(4,2,5)], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 3.5, -0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sauna_report([(9,1,4),(8,3,8),(7,1,4)], 1) · Sort by day, cut once, and only then fit anything.",
+              "vi": "sauna_report([(9,1,4),(8,3,8),(7,1,4)], 1) · Bạn xếp theo ngày, cắt một lần rồi mới học."
+            },
+            "goi": "sauna_report([(9,1,4),(8,3,8),(7,1,4)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 0.0, 0.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The newest days belong to the test part.|||Những ngày mới nhất thuộc phần thử."
+        },
+        {
+          "loi": "The simple guess may only use train.|||Cách đơn giản chỉ được dùng phần học."
+        },
+        {
+          "loi": "Prediction minus real shows the direction.|||Lấy dự đoán trừ số thật mới thấy hướng lệch."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

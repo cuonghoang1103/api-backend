@@ -1,0 +1,370 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-4-2-lam-sach",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-4-2-lam-sach"
+  },
+  "exercises": [
+    {
+      "title": "Cleaning away the evidence",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A quarry predicts which drills will break. Drills that broke often have no temperature because the sensor died with them. The assistant proposes deleting every row with a gap.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>len(clean)</code>, <code>(int(df.broke.sum()), int(clean.broke.sum()))</code>, <code>df.isna().any().tolist()</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỏ đá dự báo mũi khoan nào sẽ gãy. Mũi đã gãy hay thiếu nhiệt độ vì cảm biến hỏng theo. Người phụ việc đề nghị xoá mọi dòng có ô trống.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>len(clean)</code>, <code>(int(df.broke.sum()), int(clean.broke.sum()))</code>, <code>df.isna().any().tolist()</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Mark the rows that dropna removes, then look at their labels.|||Bạn đánh dấu dòng bị dropna xoá rồi nhìn nhãn của chúng.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import pandas as pd\ndf = pd.DataFrame({\"temp\": [61.0, None, 70.0, None, 58.0],\n                   \"broke\": [0, 1, 0, 1, 1]})\nclean = df.dropna()\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import pandas as pd\ndf = pd.DataFrame({\"temp\": [61.0, None, 70.0, None, 58.0],\n                   \"broke\": [0, 1, 0, 1, 1]})\nclean = df.dropna()\n\ndef predict():\n    return (3, (3, 1), [True, False])\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Deleting gaps throws away two of the three breakages, exactly what the model must learn. The missing value is itself a clue here. Keep the row, add a flag for the gap, and check that the same gap also exists at prediction time.</p>",
+      "solutionExplanationHtmlVi": "<p>Xoá ô trống làm mất 2 trong 3 lần gãy, đúng thứ mô hình cần học. Ở đây, việc thiếu số đo tự nó là một dấu hiệu. Bạn nên giữ dòng, thêm cột đánh dấu ô trống và kiểm xem lúc dự đoán thật thì ô ấy có trống như vậy không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "pandas"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · len(clean) · Mark the rows that dropna removes, then look at their labels.",
+              "vi": "predict()[0] · len(clean) · Bạn đánh dấu dòng bị dropna xoá rồi nhìn nhãn của chúng."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · (int(df.broke.sum()), int(clean.broke.sum())) · Mark the rows that dropna removes, then look at their labels.",
+              "vi": "predict()[1] · (int(df.broke.sum()), int(clean.broke.sum())) · Bạn đánh dấu dòng bị dropna xoá rồi nhìn nhãn của chúng."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · df.isna().any().tolist() · Mark the rows that dropna removes, then look at their labels.",
+              "vi": "predict()[2] · df.isna().any().tolist() · Bạn đánh dấu dòng bị dropna xoá rồi nhìn nhãn của chúng."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "[True, False]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Mark the rows that dropna removes, then look at their labels.",
+              "vi": "predict() · Bạn đánh dấu dòng bị dropna xoá rồi nhìn nhãn của chúng."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, (3, 1), [True, False])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Two rows have a missing temperature.|||Có 2 dòng thiếu nhiệt độ."
+        },
+        {
+          "loi": "Two of the three broken drills disappear with the gaps.|||Hai trong ba mũi gãy biến mất cùng ô trống."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A gap with a flag",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A tyre shop fills missing tread depths before training. The helper used the median of all tyres, including those kept for the test, and nobody could later tell which values were invented.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>fill_tread(train, new)</code> in <code>main.py</code>. train and new are lists of numbers, a missing value is None. train has at least one real value.</li>\n  <li>Compute the median of the real values in train. For an even count, the median is the mean of the two middle values.</li>\n  <li>Return (median, filled train, filled new). The median is a float. Each filled list holds one pair (value, was missing) per item in the original order: the real value or the median as a float, then 1 if the item was missing and 0 otherwise.</li>\n  <li>Already installed: pandas 3.0.2.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import fill_tread; print(fill_tread([4,None,8,6], [None,20]))\"</code>. Expect <code>(6.0, [(4.0, 0), (6.0, 1), (8.0, 0), (6.0, 0)], [(6.0, 1), (20.0, 0)])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm lốp điền độ sâu gai bị thiếu trước khi dạy mô hình. Người phụ việc dùng trung vị của mọi chiếc lốp, kể cả lốp để dành kiểm, và về sau chẳng ai biết số nào là số điền.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>fill_tread(train, new)</code> trong <code>main.py</code>. train và new là danh sách số, giá trị thiếu là None. train có ít nhất 1 giá trị thật.</li>\n  <li>Tính trung vị của các giá trị thật trong train. Số lượng chẵn thì trung vị là trung bình của hai giá trị ở giữa.</li>\n  <li>Trả tuple (trung vị, train đã điền, new đã điền). Trung vị kiểu float. Mỗi danh sách đã điền có một cặp (giá trị, từng thiếu) cho mỗi phần tử theo thứ tự cũ: giá trị thật hoặc trung vị, kiểu float, rồi tới 1 nếu phần tử đó bị thiếu, 0 nếu có đủ.</li>\n  <li>Đã cài sẵn pandas 3.0.2.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import fill_tread; print(fill_tread([4,None,8,6], [None,20]))\"</code>. Kết quả cần thấy là <code>(6.0, [(4.0, 0), (6.0, 1), (8.0, 0), (6.0, 0)], [(6.0, 1), (20.0, 0)])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "fill_tread([4,None,8,6], [None,20])",
+          "output": "(6.0, [(4.0, 0), (6.0, 1), (8.0, 0), (6.0, 0)], [(6.0, 1), (20.0, 0)])",
+          "explanation": null
+        },
+        {
+          "input": "fill_tread([1,9], [None,None,3])",
+          "output": "(5.0, [(1.0, 0), (9.0, 0)], [(5.0, 1), (5.0, 1), (3.0, 0)])",
+          "explanation": null
+        },
+        {
+          "input": "fill_tread([None,2.5], [])",
+          "output": "(2.5, [(2.5, 1), (2.5, 0)], [])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compute the median before you touch any gap.|||Bạn tính trung vị trước khi điền ô nào.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fill_tread(train, new):\n    import pandas as pd\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def fill_tread(train, new):\n    import pandas as pd\n    a, b = pd.Series(train, dtype=float), pd.Series(new, dtype=float)\n    median = float(a.median())\n    def fill(s):\n        return list(zip(s.fillna(median).tolist(), s.isna().astype(int).tolist()))\n    return median, fill(a), fill(b)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The new tyre gets 6, the median learned from training tyres, and a flag of 1. The flag lets the model treat measured and invented depths differently. The shop still needs to see how large the errors are on tyres with a gap.</p>",
+      "solutionExplanationHtmlVi": "<p>Chiếc lốp mới nhận 6, trung vị học từ lốp trong train, kèm cờ 1. Nhờ cờ này, mô hình phân biệt được số đo thật với số điền vào. Tiệm vẫn cần xem riêng sai số trên những chiếc lốp bị thiếu số.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "pandas"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fill_tread([4,None,8,6], [None,20]) · Compute the median before you touch any gap.",
+              "vi": "fill_tread([4,None,8,6], [None,20]) · Bạn tính trung vị trước khi điền ô nào."
+            },
+            "goi": "fill_tread([4,None,8,6], [None,20])",
+            "saiSo": 1e-8,
+            "mongDoi": "(6.0, [(4.0, 0), (6.0, 1), (8.0, 0), (6.0, 0)], [(6.0, 1), (20.0, 0)])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fill_tread([1,9], [None,None,3]) · Compute the median before you touch any gap.",
+              "vi": "fill_tread([1,9], [None,None,3]) · Bạn tính trung vị trước khi điền ô nào."
+            },
+            "goi": "fill_tread([1,9], [None,None,3])",
+            "saiSo": 1e-8,
+            "mongDoi": "(5.0, [(1.0, 0), (9.0, 0)], [(5.0, 1), (5.0, 1), (3.0, 0)])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fill_tread([None,2.5], []) · Compute the median before you touch any gap.",
+              "vi": "fill_tread([None,2.5], []) · Bạn tính trung vị trước khi điền ô nào."
+            },
+            "goi": "fill_tread([None,2.5], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.5, [(2.5, 1), (2.5, 0)], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fill_tread([0,None,0,3], [0]) · Compute the median before you touch any gap.",
+              "vi": "fill_tread([0,None,0,3], [0]) · Bạn tính trung vị trước khi điền ô nào."
+            },
+            "goi": "fill_tread([0,None,0,3], [0])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, [(0.0, 0), (0.0, 1), (0.0, 0), (3.0, 0)], [(0.0, 0)])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Learn the median from train only.|||Trung vị chỉ học từ train."
+        },
+        {
+          "loi": "Set the flag from the original gaps.|||Cờ phải lấy từ ô trống ban đầu."
+        },
+        {
+          "loi": "A real value of 0 is not missing.|||Giá trị thật bằng 0 không phải là ô trống."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Same code, different story",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A second-hand bookshop finds repeated order codes. Some rows are simple copies. Others disagree about the price, and the assistant wants to keep the first one without telling anyone.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>tidy(rows)</code> in <code>main.py</code>. rows is a list of (code, price). Two rows are copies when both code and price are equal. A code is disputed when it appears with at least two different prices.</li>\n  <li>Return (clean, disputed). clean lists (code, price) once for each code that is not disputed, in order of first appearance. disputed lists the disputed codes in alphabetical order and none of their rows appear in clean.</li>\n  <li>Already installed: pandas 3.0.2.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import tidy; print(tidy([('b7',30),('a2',12),('b7',30),('c1',9),('a2',15)]))\"</code>. Expect <code>([('b7', 30), ('c1', 9)], ['a2'])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm sách cũ thấy nhiều mã đơn lặp lại. Có dòng chỉ là bản sao. Có dòng lại ghi giá khác nhau, và người phụ việc định giữ dòng đầu mà chẳng nói với ai.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>tidy(rows)</code> trong <code>main.py</code>. rows là danh sách cặp (mã, giá). Hai dòng là bản sao của nhau khi trùng cả mã lẫn giá. Một mã bị coi là mâu thuẫn khi xuất hiện với ít nhất 2 giá khác nhau.</li>\n  <li>Trả tuple (sạch, mâu thuẫn). Danh sách sạch ghi (mã, giá) đúng 1 lần cho mỗi mã không mâu thuẫn, theo thứ tự xuất hiện đầu tiên. Danh sách mâu thuẫn ghi các mã mâu thuẫn theo bảng chữ cái, và dòng của các mã đó không nằm trong danh sách sạch.</li>\n  <li>Đã cài sẵn pandas 3.0.2.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import tidy; print(tidy([('b7',30),('a2',12),('b7',30),('c1',9),('a2',15)]))\"</code>. Kết quả cần thấy là <code>([('b7', 30), ('c1', 9)], ['a2'])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "tidy([('b7',30),('a2',12),('b7',30),('c1',9),('a2',15)])",
+          "output": "([('b7', 30), ('c1', 9)], ['a2'])",
+          "explanation": null
+        },
+        {
+          "input": "tidy([('x',5),('x',5),('x',5)])",
+          "output": "([('x', 5)], [])",
+          "explanation": null
+        },
+        {
+          "input": "tidy([('m',1),('k',2),('m',3),('k',4),('m',1)])",
+          "output": "([], ['k', 'm'])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Collect every price seen for a code before deciding.|||Bạn gom mọi giá của một mã rồi mới quyết định.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def tidy(rows):\n    import pandas as pd\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def tidy(rows):\n    import pandas as pd\n    df = pd.DataFrame(rows, columns=['code', 'price']).drop_duplicates()\n    bad = df['code'].duplicated(keep=False)\n    clean = df[~bad]\n    return list(zip(clean['code'].tolist(), clean['price'].tolist())), sorted(set(df.loc[bad, 'code'].tolist()))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Code b7 was copied and code a2 has two prices, so only a person can say which is right. Keeping the first row would hide the problem in the training data. Ask the shop, record the answer, and count how many orders were left out.</p>",
+      "solutionExplanationHtmlVi": "<p>Mã b7 chỉ bị chép lại, còn mã a2 có 2 giá nên phải hỏi người mới biết giá nào đúng. Giữ đại dòng đầu sẽ giấu lỗi vào dữ liệu học. Bạn nên hỏi tiệm, ghi lại câu trả lời và đếm xem có bao nhiêu đơn bị để ngoài.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "pandas"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tidy([('b7',30),('a2',12),('b7',30),('c1',9),('a2',15)]) · Collect every price seen for a code before deciding.",
+              "vi": "tidy([('b7',30),('a2',12),('b7',30),('c1',9),('a2',15)]) · Bạn gom mọi giá của một mã rồi mới quyết định."
+            },
+            "goi": "tidy([('b7',30),('a2',12),('b7',30),('c1',9),('a2',15)])",
+            "saiSo": 1e-8,
+            "mongDoi": "([('b7', 30), ('c1', 9)], ['a2'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tidy([('x',5),('x',5),('x',5)]) · Collect every price seen for a code before deciding.",
+              "vi": "tidy([('x',5),('x',5),('x',5)]) · Bạn gom mọi giá của một mã rồi mới quyết định."
+            },
+            "goi": "tidy([('x',5),('x',5),('x',5)])",
+            "saiSo": 1e-8,
+            "mongDoi": "([('x', 5)], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tidy([('m',1),('k',2),('m',3),('k',4),('m',1)]) · Collect every price seen for a code before deciding.",
+              "vi": "tidy([('m',1),('k',2),('m',3),('k',4),('m',1)]) · Bạn gom mọi giá của một mã rồi mới quyết định."
+            },
+            "goi": "tidy([('m',1),('k',2),('m',3),('k',4),('m',1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "([], ['k', 'm'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tidy([('p',7),('q',7)]) · Collect every price seen for a code before deciding.",
+              "vi": "tidy([('p',7),('q',7)]) · Bạn gom mọi giá của một mã rồi mới quyết định."
+            },
+            "goi": "tidy([('p',7),('q',7)])",
+            "saiSo": 1e-8,
+            "mongDoi": "([('p', 7), ('q', 7)], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tidy([]) · Collect every price seen for a code before deciding.",
+              "vi": "tidy([]) · Bạn gom mọi giá của một mã rồi mới quyết định."
+            },
+            "goi": "tidy([])",
+            "saiSo": 1e-8,
+            "mongDoi": "([], [])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Do not silently keep the first price.|||Không âm thầm giữ giá đầu tiên."
+        },
+        {
+          "loi": "Remove plain copies before looking for conflicts.|||Bạn bỏ bản sao trước khi tìm mâu thuẫn."
+        },
+        {
+          "loi": "Equal prices on different codes are fine.|||Hai mã khác nhau trùng giá là chuyện bình thường."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

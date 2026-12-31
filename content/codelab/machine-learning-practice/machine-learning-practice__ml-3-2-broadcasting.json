@@ -1,0 +1,380 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-3-2-broadcasting",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-3-2-broadcasting"
+  },
+  "exercises": [
+    {
+      "title": "A square table nobody asked for",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A sugar mill compares three predictions with three true values. The predictions arrive as a column, the truth as a flat list. All three predictions are exactly right, yet the error is not 0.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>gap.shape</code>, <code>round(float((gap**2).mean()), 3)</code>, <code>(pred[:, 0] - truth).tolist()</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà máy đường so 3 dự đoán với 3 giá trị thật. Dự đoán tới dưới dạng cột, giá trị thật là dãy phẳng. Cả 3 dự đoán đều đúng tuyệt đối mà sai số vẫn khác 0.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>gap.shape</code>, <code>round(float((gap**2).mean()), 3)</code>, <code>(pred[:, 0] - truth).tolist()</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Write the shapes under each other and align them on the right.|||Bạn viết hai kích thước chồng lên nhau, canh theo bên phải.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import numpy as np\npred = np.array([[1], [2], [3]])\ntruth = np.array([1, 2, 3])\ngap = pred - truth\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import numpy as np\npred = np.array([[1], [2], [3]])\ntruth = np.array([1, 2, 3])\ngap = pred - truth\n\ndef predict():\n    return ((3, 3), 1.333, [0, 0, 0])\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>numpy stretched both arrays into a 3 by 3 table and gave a wrong error without any warning. The mill almost rejected a perfect model. Check that predictions and truth have the same shape before every metric.</p>",
+      "solutionExplanationHtmlVi": "<p>numpy kéo giãn cả hai mảng thành bảng 3 nhân 3 rồi cho ra sai số sai mà chẳng cảnh báo gì. Nhà máy suýt loại một mô hình đúng tuyệt đối. Trước mỗi phép chấm, bạn kiểm xem dự đoán và giá trị thật có cùng kích thước không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · gap.shape · Write the shapes under each other and align them on the right.",
+              "vi": "predict()[0] · gap.shape · Bạn viết hai kích thước chồng lên nhau, canh theo bên phải."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, 3)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · round(float((gap**2).mean()), 3) · Write the shapes under each other and align them on the right.",
+              "vi": "predict()[1] · round(float((gap**2).mean()), 3) · Bạn viết hai kích thước chồng lên nhau, canh theo bên phải."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "1.333"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · (pred[:, 0] - truth).tolist() · Write the shapes under each other and align them on the right.",
+              "vi": "predict()[2] · (pred[:, 0] - truth).tolist() · Bạn viết hai kích thước chồng lên nhau, canh theo bên phải."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "[0, 0, 0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Write the shapes under each other and align them on the right.",
+              "vi": "predict() · Bạn viết hai kích thước chồng lên nhau, canh theo bên phải."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "((3, 3), 1.333, [0, 0, 0])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Every prediction meets every true value.|||Mỗi dự đoán bị so với mọi giá trị thật."
+        },
+        {
+          "loi": "Nine squared gaps go into this mean.|||Trung bình này tính trên 9 ô."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A price for every wall",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A paint shop quotes every wall with every paint. The table should have one row per wall and one column per paint, including the mixing fee of that paint.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>quotes(areas, rates, fees)</code> in <code>main.py</code>. areas lists wall areas in square metres. rates lists the price per square metre of each paint, and fees lists the mixing fee of each paint in the same order.</li>\n  <li>The value in row i, column j is areas[i]*rates[j] + fees[j].</li>\n  <li>Return the table as a list of rows of floats. areas and rates are not empty, and fees has the same length as rates.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import quotes; print(quotes([10,4,2], [3,5], [1,0]))\"</code>. Expect <code>[[31.0, 50.0], [13.0, 20.0], [7.0, 10.0]]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm sơn báo giá mỗi bức tường với từng loại sơn. Bảng cần có mỗi tường một hàng, mỗi loại sơn một cột, tính cả phí pha của loại sơn đó.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>quotes(areas, rates, fees)</code> trong <code>main.py</code>. areas ghi diện tích các bức tường theo mét vuông. rates ghi giá mỗi mét vuông của từng loại sơn, fees ghi phí pha của từng loại theo cùng thứ tự.</li>\n  <li>Giá trị ở hàng i, cột j là areas[i]*rates[j] + fees[j].</li>\n  <li>Trả bảng dưới dạng danh sách các hàng kiểu float. areas và rates không rỗng, fees dài bằng rates.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import quotes; print(quotes([10,4,2], [3,5], [1,0]))\"</code>. Kết quả cần thấy là <code>[[31.0, 50.0], [13.0, 20.0], [7.0, 10.0]]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "quotes([10,4,2], [3,5], [1,0])",
+          "output": "[[31.0, 50.0], [13.0, 20.0], [7.0, 10.0]]",
+          "explanation": null
+        },
+        {
+          "input": "quotes([2,3], [10,1], [5,7])",
+          "output": "[[25.0, 9.0], [35.0, 10.0]]",
+          "explanation": null
+        },
+        {
+          "input": "quotes([1.5], [2,4,6], [0,1,0])",
+          "output": "[[3.0, 7.0, 9.0]]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Turn the walls into a column before multiplying.|||Bạn biến dãy tường thành một cột trước khi nhân.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def quotes(areas, rates, fees):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def quotes(areas, rates, fees):\n    import numpy as np\n    walls = np.array(areas, float)[:, None]\n    return (walls*np.array(rates, float) + np.array(fees, float)).tolist()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three walls and two paints give six prices without a loop. The same trick computes the distance from every row to every cluster centre later. Check one cell by hand first, because a table with swapped axes can still look reasonable.</p>",
+      "solutionExplanationHtmlVi": "<p>Ba bức tường và 2 loại sơn cho 6 mức giá mà chưa cần vòng lặp. Về sau, mẹo này tính khoảng cách từ mọi dòng tới mọi tâm cụm. Bạn nên tự tính tay một ô trước, vì bảng bị đảo trục trông vẫn có vẻ hợp lý.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "quotes([10,4,2], [3,5], [1,0]) · Turn the walls into a column before multiplying.",
+              "vi": "quotes([10,4,2], [3,5], [1,0]) · Bạn biến dãy tường thành một cột trước khi nhân."
+            },
+            "goi": "quotes([10,4,2], [3,5], [1,0])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[31.0, 50.0], [13.0, 20.0], [7.0, 10.0]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "quotes([2,3], [10,1], [5,7]) · Turn the walls into a column before multiplying.",
+              "vi": "quotes([2,3], [10,1], [5,7]) · Bạn biến dãy tường thành một cột trước khi nhân."
+            },
+            "goi": "quotes([2,3], [10,1], [5,7])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[25.0, 9.0], [35.0, 10.0]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "quotes([1.5], [2,4,6], [0,1,0]) · Turn the walls into a column before multiplying.",
+              "vi": "quotes([1.5], [2,4,6], [0,1,0]) · Bạn biến dãy tường thành một cột trước khi nhân."
+            },
+            "goi": "quotes([1.5], [2,4,6], [0,1,0])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[3.0, 7.0, 9.0]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "quotes([2,4], [0.5], [3]) · Turn the walls into a column before multiplying.",
+              "vi": "quotes([2,4], [0.5], [3]) · Bạn biến dãy tường thành một cột trước khi nhân."
+            },
+            "goi": "quotes([2,4], [0.5], [3])",
+            "saiSo": 1e-8,
+            "mongDoi": "[[4.0], [5.0]]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Each wall needs its own row.|||Mỗi bức tường cần một hàng riêng."
+        },
+        {
+          "loi": "The fee is not multiplied by the area.|||Phí pha không nhân với diện tích."
+        },
+        {
+          "loi": "Rows are walls and columns are paints.|||Hàng là tường, cột là loại sơn."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "An error score that is safe to publish",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A bamboo workshop receives predicted lengths from two programs. One sends a flat list, the other sends a column. The report must give the same error for both and refuse lists that do not match.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>safe_mse(pred, truth)</code> in <code>main.py</code>. pred is either a flat list of numbers or a list of one-element lists. truth is a flat list of numbers.</li>\n  <li>Return the mean of (prediction - truth)**2 as a float, pairing values by position.</li>\n  <li>Return None when the counts differ or when truth is empty.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import safe_mse; print(safe_mse([[2],[4],[9]], [2,5,7]))\"</code>. Expect <code>1.6666666666666667</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng tre nhận chiều dài dự đoán từ hai chương trình. Một bên gửi dãy phẳng, bên kia gửi dạng cột. Báo cáo phải cho cùng sai số với cả hai và từ chối khi hai bên lệch số lượng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>safe_mse(pred, truth)</code> trong <code>main.py</code>. pred là dãy phẳng gồm các số, hoặc danh sách các danh sách 1 phần tử. truth là dãy phẳng gồm các số.</li>\n  <li>Trả trung bình của (dự đoán - giá trị thật)**2 kiểu float, ghép theo vị trí.</li>\n  <li>Trả None khi hai bên khác số lượng hoặc truth rỗng.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import safe_mse; print(safe_mse([[2],[4],[9]], [2,5,7]))\"</code>. Kết quả cần thấy là <code>1.6666666666666667</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "safe_mse([[2],[4],[9]], [2,5,7])",
+          "output": "1.6666666666666667",
+          "explanation": null
+        },
+        {
+          "input": "safe_mse([2,4,9], [2,5,7])",
+          "output": "1.6666666666666667",
+          "explanation": null
+        },
+        {
+          "input": "safe_mse([[3],[3]], [1])",
+          "output": "None",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Make both sides flat, then compare their lengths.|||Bạn trải phẳng cả hai bên rồi so độ dài.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def safe_mse(pred, truth):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def safe_mse(pred, truth):\n    import numpy as np\n    p = np.array(pred, float).reshape(-1)\n    t = np.array(truth, float)\n    if len(p) != len(t) or len(t) == 0:\n        return None\n    return float(((p-t)**2).mean())\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Both formats give about 1.667, so the format no longer changes the verdict. A single number still says nothing about which bamboo lengths go wrong. Keep the individual gaps and look at the largest ones before accepting the program.</p>",
+      "solutionExplanationHtmlVi": "<p>Cả hai dạng đều cho khoảng 1,667 nên cách gửi không còn làm đổi kết luận. Riêng một con số vẫn chưa cho biết loại chiều dài nào hay bị đoán sai. Xưởng nên giữ từng khoảng lệch và xem các khoảng lớn nhất trước khi nhận chương trình.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "safe_mse([[2],[4],[9]], [2,5,7]) · Make both sides flat, then compare their lengths.",
+              "vi": "safe_mse([[2],[4],[9]], [2,5,7]) · Bạn trải phẳng cả hai bên rồi so độ dài."
+            },
+            "goi": "safe_mse([[2],[4],[9]], [2,5,7])",
+            "saiSo": 1e-8,
+            "mongDoi": "1.6666666666666667"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "safe_mse([2,4,9], [2,5,7]) · Make both sides flat, then compare their lengths.",
+              "vi": "safe_mse([2,4,9], [2,5,7]) · Bạn trải phẳng cả hai bên rồi so độ dài."
+            },
+            "goi": "safe_mse([2,4,9], [2,5,7])",
+            "saiSo": 1e-8,
+            "mongDoi": "1.6666666666666667"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "safe_mse([[3],[3]], [1]) · Make both sides flat, then compare their lengths.",
+              "vi": "safe_mse([[3],[3]], [1]) · Bạn trải phẳng cả hai bên rồi so độ dài."
+            },
+            "goi": "safe_mse([[3],[3]], [1])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "safe_mse([5], [1,2,3]) · Make both sides flat, then compare their lengths.",
+              "vi": "safe_mse([5], [1,2,3]) · Bạn trải phẳng cả hai bên rồi so độ dài."
+            },
+            "goi": "safe_mse([5], [1,2,3])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "safe_mse([[1.5]], [1]) · Make both sides flat, then compare their lengths.",
+              "vi": "safe_mse([[1.5]], [1]) · Bạn trải phẳng cả hai bên rồi so độ dài."
+            },
+            "goi": "safe_mse([[1.5]], [1])",
+            "saiSo": 1e-8,
+            "mongDoi": "0.25"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "safe_mse([], []) · Make both sides flat, then compare their lengths.",
+              "vi": "safe_mse([], []) · Bạn trải phẳng cả hai bên rồi so độ dài."
+            },
+            "goi": "safe_mse([], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A column must be flattened first.|||Dạng cột phải được trải phẳng trước."
+        },
+        {
+          "loi": "One value must not be stretched over many.|||Một giá trị không được kéo giãn cho nhiều dòng."
+        },
+        {
+          "loi": "Square each gap before averaging.|||Bạn bình phương từng khoảng lệch rồi mới lấy trung bình."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

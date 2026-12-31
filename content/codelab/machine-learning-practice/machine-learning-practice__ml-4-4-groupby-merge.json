@@ -1,0 +1,501 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-4-4-groupby-merge",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-4-4-groupby-merge"
+  },
+  "exercises": [
+    {
+      "title": "Three tickets became more",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A steam-train museum joins its ticket table with a table of visits. Each table has two rows for guest A. The report suddenly shows more tickets than the museum sold.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>len(inner)</code>, <code>len(left)</code>, <code>(int(tickets.price.sum()), int(left.price.sum()))</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bảo tàng xe lửa hơi nước ghép bảng vé với bảng lượt thăm. Bảng nào cũng có 2 dòng của khách A. Báo cáo bỗng ghi nhiều vé hơn số vé đã bán.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>len(inner)</code>, <code>len(left)</code>, <code>(int(tickets.price.sum()), int(left.price.sum()))</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Draw lines between equal guests and count them.|||Bạn nối các dòng trùng khách rồi đếm số đường nối.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import pandas as pd\ntickets = pd.DataFrame({\"guest\": [\"A\", \"A\", \"B\"], \"price\": [5, 7, 4]})\nvisits = pd.DataFrame({\"guest\": [\"A\", \"A\", \"C\"], \"day\": [1, 2, 3]})\ninner = tickets.merge(visits, on=\"guest\")\nleft = tickets.merge(visits, on=\"guest\", how=\"left\")\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import pandas as pd\ntickets = pd.DataFrame({\"guest\": [\"A\", \"A\", \"B\"], \"price\": [5, 7, 4]})\nvisits = pd.DataFrame({\"guest\": [\"A\", \"A\", \"C\"], \"day\": [1, 2, 3]})\ninner = tickets.merge(visits, on=\"guest\")\nleft = tickets.merge(visits, on=\"guest\", how=\"left\")\n\ndef predict():\n    return (4, 5, (16, 28))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The join turned 16 of income into 28 without a single new ticket. A model trained on this table would count guest A twice. Make one row per guest on the right side first, and check that the number of rows stays the same after every join.</p>",
+      "solutionExplanationHtmlVi": "<p>Phép ghép biến doanh thu 16 thành 28 dù chưa bán thêm vé nào. Mô hình học trên bảng này sẽ tính khách A nhiều lần. Bạn gom bảng bên phải còn mỗi khách một dòng trước, và sau mỗi lần ghép thì kiểm xem số dòng có giữ nguyên không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "pandas"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · len(inner) · Draw lines between equal guests and count them.",
+              "vi": "predict()[0] · len(inner) · Bạn nối các dòng trùng khách rồi đếm số đường nối."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · len(left) · Draw lines between equal guests and count them.",
+              "vi": "predict()[1] · len(left) · Bạn nối các dòng trùng khách rồi đếm số đường nối."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · (int(tickets.price.sum()), int(left.price.sum())) · Draw lines between equal guests and count them.",
+              "vi": "predict()[2] · (int(tickets.price.sum()), int(left.price.sum())) · Bạn nối các dòng trùng khách rồi đếm số đường nối."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "(16, 28)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Draw lines between equal guests and count them.",
+              "vi": "predict() · Bạn nối các dòng trùng khách rồi đếm số đường nối."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(4, 5, (16, 28))"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Each ticket of A meets both visits of A.|||Mỗi vé của A gặp cả 2 lượt thăm của A."
+        },
+        {
+          "loi": "A left join keeps guest B as well.|||Ghép trái giữ cả khách B."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "What the driver knew that morning",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A taxi firm wants each rider’s history as model input. The first version counted trips that happened after the prediction day, and the test score looked wonderful.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>rider_history(trips, cutoff)</code> in <code>main.py</code>. trips is a list of (rider, day, fare, cancelled), day is an int and cancelled is 0 or 1. Use only trips with day &lt; cutoff.</li>\n  <li>Return a dict from rider to (number of trips, total fare, share cancelled) as an int and two floats.</li>\n  <li>Riders without any earlier trip do not appear in the dict. No earlier trip at all gives {}.</li>\n  <li>Already installed: pandas 3.0.2.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import rider_history; print(rider_history([('Lan',1,10,0),('Minh',2,6,1),('Lan',5,8,1),('Lan',9,50,1),('Hoa',7,3,0)], 7))\"</code>. Expect <code>{'Lan': (2, 18.0, 0.5), 'Minh': (1, 6.0, 1.0)}</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hãng taxi muốn đưa lịch sử của từng khách vào mô hình. Bản đầu tiên đếm cả những cuốc xe diễn ra sau ngày dự đoán, và điểm kiểm đẹp như mơ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>rider_history(trips, cutoff)</code> trong <code>main.py</code>. trips là danh sách bộ bốn (khách, ngày, tiền xe, huỷ), ngày là int, huỷ là 0 hoặc 1. Chỉ dùng các cuốc có ngày &lt; cutoff.</li>\n  <li>Trả dict từ khách sang bộ ba (số cuốc, tổng tiền xe, tỷ lệ huỷ) gồm 1 int và 2 float.</li>\n  <li>Khách chưa có cuốc nào trước đó thì không xuất hiện trong dict. Chưa có cuốc nào trước cutoff thì trả {}.</li>\n  <li>Đã cài sẵn pandas 3.0.2.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import rider_history; print(rider_history([('Lan',1,10,0),('Minh',2,6,1),('Lan',5,8,1),('Lan',9,50,1),('Hoa',7,3,0)], 7))\"</code>. Kết quả cần thấy là <code>{'Lan': (2, 18.0, 0.5), 'Minh': (1, 6.0, 1.0)}</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "rider_history([('Lan',1,10,0),('Minh',2,6,1),('Lan',5,8,1),('Lan',9,50,1),('Hoa',7,3,0)], 7)",
+          "output": "{'Lan': (2, 18.0, 0.5), 'Minh': (1, 6.0, 1.0)}",
+          "explanation": null
+        },
+        {
+          "input": "rider_history([('a',3,2.5,0),('a',1,1.5,0),('a',2,0,1)], 4)",
+          "output": "{'a': (3, 4.0, 0.3333333333333333)}",
+          "explanation": null
+        },
+        {
+          "input": "rider_history([('a',3,2,0),('b',3,4,1)], 3)",
+          "output": "{}",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Filter by day before grouping.|||Bạn lọc theo ngày trước khi gom nhóm.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rider_history(trips, cutoff):\n    import pandas as pd\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def rider_history(trips, cutoff):\n    import pandas as pd\n    df = pd.DataFrame(trips, columns=['rider', 'day', 'fare', 'cancelled'])\n    past = df[df['day'] < cutoff]\n    g = past.groupby('rider').agg(n=('fare', 'size'), total=('fare', 'sum'), share=('cancelled', 'mean'))\n    return {r: (int(n), float(t), float(s)) for r, n, t, s in g.itertuples()}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Lan has two earlier trips, one cancelled, and the expensive trip on day 9 stays out. Without the filter the model would peek at the future. In production, recompute this table for each prediction day and give new riders their own flag.</p>",
+      "solutionExplanationHtmlVi": "<p>Lan có 2 cuốc trước đó, 1 cuốc bị huỷ, còn cuốc đắt tiền ở ngày 9 nằm ngoài. Thiếu bước lọc thì mô hình được nhìn trước tương lai. Khi chạy thật, hãng cần tính lại bảng này cho từng ngày dự đoán và đánh dấu riêng khách mới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "pandas"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rider_history([('Lan',1,10,0),('Minh',2,6,1),('Lan',5,8,1),('Lan',9,50,1),('Hoa',7,3,0)], 7) · Filter by day before grouping.",
+              "vi": "rider_history([('Lan',1,10,0),('Minh',2,6,1),('Lan',5,8,1),('Lan',9,50,1),('Hoa',7,3,0)], 7) · Bạn lọc theo ngày trước khi gom nhóm."
+            },
+            "goi": "rider_history([('Lan',1,10,0),('Minh',2,6,1),('Lan',5,8,1),('Lan',9,50,1),('Hoa',7,3,0)], 7)",
+            "saiSo": 1e-8,
+            "mongDoi": "{'Lan': (2, 18.0, 0.5), 'Minh': (1, 6.0, 1.0)}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rider_history([('a',3,2.5,0),('a',1,1.5,0),('a',2,0,1)], 4) · Filter by day before grouping.",
+              "vi": "rider_history([('a',3,2.5,0),('a',1,1.5,0),('a',2,0,1)], 4) · Bạn lọc theo ngày trước khi gom nhóm."
+            },
+            "goi": "rider_history([('a',3,2.5,0),('a',1,1.5,0),('a',2,0,1)], 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "{'a': (3, 4.0, 0.3333333333333333)}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rider_history([('a',3,2,0),('b',3,4,1)], 3) · Filter by day before grouping.",
+              "vi": "rider_history([('a',3,2,0),('b',3,4,1)], 3) · Bạn lọc theo ngày trước khi gom nhóm."
+            },
+            "goi": "rider_history([('a',3,2,0),('b',3,4,1)], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "{}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rider_history([('b',1,4,1),('a',2,9,0),('b',6,4,0)], 6) · Filter by day before grouping.",
+              "vi": "rider_history([('b',1,4,1),('a',2,9,0),('b',6,4,0)], 6) · Bạn lọc theo ngày trước khi gom nhóm."
+            },
+            "goi": "rider_history([('b',1,4,1),('a',2,9,0),('b',6,4,0)], 6)",
+            "saiSo": 1e-8,
+            "mongDoi": "{'a': (1, 9.0, 0.0), 'b': (1, 4.0, 1.0)}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rider_history([], 5) · Filter by day before grouping.",
+              "vi": "rider_history([], 5) · Bạn lọc theo ngày trước khi gom nhóm."
+            },
+            "goi": "rider_history([], 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "{}"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A trip on the cutoff day is not known yet.|||Cuốc xe đúng ngày cutoff thì chưa biết."
+        },
+        {
+          "loi": "Later trips leak the future into the table.|||Cuốc xe về sau làm lộ tương lai vào bảng."
+        },
+        {
+          "loi": "Report a share, not a count.|||Bạn báo tỷ lệ, không báo số lần."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Members without a card",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A circus attaches a member level to every ticket order. Some orders have no card number, and the member file contains one test line without a number. pandas matched the two empties and made strangers gold members.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>attach_level(orders, members)</code> in <code>main.py</code>. orders is a list of (order number, card). members is a list of (card, level). A card is text or None, None means unknown. Every level is text.</li>\n  <li>An order with card None, or with a card missing from members, gets level None. Lines of members with card None are ignored.</li>\n  <li>If any other card appears more than once in members, return None.</li>\n  <li>Otherwise return (attached, unmatched). attached lists (order number, level) in the order of orders, one line per order. unmatched is the number of orders with level None.</li>\n  <li>Already installed: pandas 3.0.2.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import attach_level; print(attach_level([(1,'k1'),(2,None),(3,'k9'),(4,'k1')], [('k1','silver'),(None,'gold'),('k2','gold')]))\"</code>. Expect <code>([(1, 'silver'), (2, None), (3, None), (4, 'silver')], 2)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Rạp xiếc gắn hạng thành viên vào từng đơn vé. Có đơn chưa ghi số thẻ, còn tệp thành viên lại có một dòng thử cũng để trống số thẻ. pandas ghép hai chỗ trống với nhau và biến người lạ thành khách hạng vàng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>attach_level(orders, members)</code> trong <code>main.py</code>. orders là danh sách cặp (số đơn, thẻ). members là danh sách cặp (thẻ, hạng). Thẻ là chữ hoặc None, None nghĩa là chưa biết. Hạng luôn là chữ.</li>\n  <li>Đơn có thẻ None, hoặc có thẻ không nằm trong members, thì nhận hạng None. Dòng của members có thẻ None bị bỏ qua.</li>\n  <li>Nếu có thẻ nào khác xuất hiện nhiều hơn 1 lần trong members thì trả None.</li>\n  <li>Còn lại trả tuple (đã gắn, chưa khớp). Danh sách đã gắn gồm (số đơn, hạng) theo thứ tự của orders, mỗi đơn một dòng. Số chưa khớp đếm các đơn có hạng None.</li>\n  <li>Đã cài sẵn pandas 3.0.2.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import attach_level; print(attach_level([(1,'k1'),(2,None),(3,'k9'),(4,'k1')], [('k1','silver'),(None,'gold'),('k2','gold')]))\"</code>. Kết quả cần thấy là <code>([(1, 'silver'), (2, None), (3, None), (4, 'silver')], 2)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "attach_level([(1,'k1'),(2,None),(3,'k9'),(4,'k1')], [('k1','silver'),(None,'gold'),('k2','gold')])",
+          "output": "([(1, 'silver'), (2, None), (3, None), (4, 'silver')], 2)",
+          "explanation": null
+        },
+        {
+          "input": "attach_level([(7,'a')], [('a','gold'),('b','silver'),('a','silver')])",
+          "output": "None",
+          "explanation": null
+        },
+        {
+          "input": "attach_level([(5,'b'),(6,'a')], [('a','gold'),('b','silver'),(None,'x'),(None,'y')])",
+          "output": "([(5, 'silver'), (6, 'gold')], 0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Handle the empty cards before you join anything.|||Bạn xử lý các thẻ trống trước khi ghép.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def attach_level(orders, members):\n    import pandas as pd\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def attach_level(orders, members):\n    import pandas as pd\n    left = pd.DataFrame(orders, columns=['order', 'card'])\n    right = pd.DataFrame(members, columns=['card', 'level']).dropna(subset=['card'])\n    if right['card'].duplicated().any():\n        return None\n    full = left.merge(right, on='card', how='left')\n    levels = [None if pd.isna(x) else x for x in full['level'].tolist()]\n    return list(zip(full['order'].tolist(), levels)), levels.count(None)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Order 2 stays unknown instead of becoming gold. Two orders without a level is information, and the count should appear in the data report. Before a model uses the level, ask how many orders lack it each month and whether that number is growing.</p>",
+      "solutionExplanationHtmlVi": "<p>Đơn 2 vẫn là chưa biết chứ không hoá thành hạng vàng. Có 2 đơn chưa rõ hạng là một thông tin, và con số này nên nằm trong báo cáo dữ liệu. Trước khi mô hình dùng cột hạng, bạn hỏi xem mỗi tháng có bao nhiêu đơn thiếu và con số đó có tăng không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "pandas"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "attach_level([(1,'k1'),(2,None),(3,'k9'),(4,'k1')], [('k1','silver'),(None,'gold'),('k2','gold')]) · Handle the empty cards before you join anything.",
+              "vi": "attach_level([(1,'k1'),(2,None),(3,'k9'),(4,'k1')], [('k1','silver'),(None,'gold'),('k2','gold')]) · Bạn xử lý các thẻ trống trước khi ghép."
+            },
+            "goi": "attach_level([(1,'k1'),(2,None),(3,'k9'),(4,'k1')], [('k1','silver'),(None,'gold'),('k2','gold')])",
+            "saiSo": 1e-8,
+            "mongDoi": "([(1, 'silver'), (2, None), (3, None), (4, 'silver')], 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "attach_level([(7,'a')], [('a','gold'),('b','silver'),('a','silver')]) · Handle the empty cards before you join anything.",
+              "vi": "attach_level([(7,'a')], [('a','gold'),('b','silver'),('a','silver')]) · Bạn xử lý các thẻ trống trước khi ghép."
+            },
+            "goi": "attach_level([(7,'a')], [('a','gold'),('b','silver'),('a','silver')])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "attach_level([(5,'b'),(6,'a')], [('a','gold'),('b','silver'),(None,'x'),(None,'y')]) · Handle the empty cards before you join anything.",
+              "vi": "attach_level([(5,'b'),(6,'a')], [('a','gold'),('b','silver'),(None,'x'),(None,'y')]) · Bạn xử lý các thẻ trống trước khi ghép."
+            },
+            "goi": "attach_level([(5,'b'),(6,'a')], [('a','gold'),('b','silver'),(None,'x'),(None,'y')])",
+            "saiSo": 1e-8,
+            "mongDoi": "([(5, 'silver'), (6, 'gold')], 0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "attach_level([(8,None)], [(None,'gold')]) · Handle the empty cards before you join anything.",
+              "vi": "attach_level([(8,None)], [(None,'gold')]) · Bạn xử lý các thẻ trống trước khi ghép."
+            },
+            "goi": "attach_level([(8,None)], [(None,'gold')])",
+            "saiSo": 1e-8,
+            "mongDoi": "([(8, None)], 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "attach_level([(2,'z'),(1,'z')], [('z','gold')]) · Handle the empty cards before you join anything.",
+              "vi": "attach_level([(2,'z'),(1,'z')], [('z','gold')]) · Bạn xử lý các thẻ trống trước khi ghép."
+            },
+            "goi": "attach_level([(2,'z'),(1,'z')], [('z','gold')])",
+            "saiSo": 1e-8,
+            "mongDoi": "([(2, 'gold'), (1, 'gold')], 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Two empty cards are not the same card.|||Hai chỗ trống không phải cùng một thẻ."
+        },
+        {
+          "loi": "An order without a match must stay in the report.|||Đơn chưa khớp vẫn phải nằm trong báo cáo."
+        },
+        {
+          "loi": "A repeated card would multiply orders.|||Thẻ lặp lại sẽ nhân số đơn lên."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The cat hotel training table",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A cat hotel wants one clean row per booking to predict which cats never arrive. The raw files have copied lines, empty room sizes and past stays that were not yet known when the booking was made.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>cat_table(bookings, stays)</code> in <code>main.py</code>. bookings is a nonempty list of (id, cat, booked day, stay day, size). size is a number or None and at least one size is known. Lines with the same id are always exact copies, so keep one line per id.</li>\n  <li>stays is a list of (cat, day, missed), missed is 0 or 1. For a booking, its history is every line of stays with the same cat and day &lt; booked day.</li>\n  <li>ahead = stay day - booked day. Replace a missing size by the median of the known sizes over the kept bookings, one value per id. For an even count the median is the mean of the two middle values.</li>\n  <li>Return a list of (id, ahead, size, size_missing, past, missed_share, is_new), sorted by id. size and missed_share are floats, the others are ints. past counts the history lines. missed_share is the mean of missed in the history, or 0.0 when it is empty. size_missing and is_new are 1 or 0, and is_new is 1 when past is 0.</li>\n  <li>Already installed: pandas 3.0.2.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import cat_table; print(cat_table([(3,'Mun',10,14,None),(1,'Mun',5,6,2),(2,'Bi',8,8,4),(1,'Mun',5,6,2),(4,'Mun',2,9,6)], [('Mun',2,1),('Mun',5,0),('Mun',9,1),('Bi',8,1),('Kem',1,1)]))\"</code>. Expect <code>[(1, 1, 2.0, 0, 1, 1.0, 0), (2, 0, 4.0, 0, 0, 0.0, 1), (3, 4, 4.0, 1, 3, 0.6666666666666666, 0), (4, 7, 6.0, 0, 0, 0.0, 1)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Khách sạn mèo cần mỗi đơn đặt một dòng sạch để đoán chú mèo nào sẽ không tới. Tệp thô có dòng bị chép lại, ô cỡ phòng để trống và cả những lượt ở mà lúc đặt chưa ai biết kết quả.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>cat_table(bookings, stays)</code> trong <code>main.py</code>. bookings là danh sách không rỗng gồm các bộ năm (id, mèo, ngày đặt, ngày ở, cỡ phòng). Cỡ phòng là số hoặc None, có ít nhất 1 cỡ phòng đã biết. Các dòng trùng id luôn là bản sao y hệt nên chỉ giữ 1 dòng cho mỗi id.</li>\n  <li>stays là danh sách bộ ba (mèo, ngày, vắng), vắng là 0 hoặc 1. Lịch sử của một đơn gồm mọi dòng trong stays có cùng mèo và ngày &lt; ngày đặt.</li>\n  <li>ahead = ngày ở - ngày đặt. Cỡ phòng trống được thay bằng trung vị của các cỡ phòng đã biết trên các đơn giữ lại, mỗi id một giá trị. Số lượng chẵn thì trung vị là trung bình của hai giá trị ở giữa.</li>\n  <li>Trả danh sách bộ bảy (id, ahead, size, size_missing, past, missed_share, is_new), xếp theo id tăng dần. size và missed_share kiểu float, các cột khác kiểu int. past đếm số dòng lịch sử. missed_share là trung bình của vắng trong lịch sử, lịch sử rỗng thì là 0.0. size_missing và is_new là 1 hoặc 0, trong đó is_new bằng 1 khi past bằng 0.</li>\n  <li>Đã cài sẵn pandas 3.0.2.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import cat_table; print(cat_table([(3,'Mun',10,14,None),(1,'Mun',5,6,2),(2,'Bi',8,8,4),(1,'Mun',5,6,2),(4,'Mun',2,9,6)], [('Mun',2,1),('Mun',5,0),('Mun',9,1),('Bi',8,1),('Kem',1,1)]))\"</code>. Kết quả cần thấy là <code>[(1, 1, 2.0, 0, 1, 1.0, 0), (2, 0, 4.0, 0, 0, 0.0, 1), (3, 4, 4.0, 1, 3, 0.6666666666666666, 0), (4, 7, 6.0, 0, 0, 0.0, 1)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "cat_table([(3,'Mun',10,14,None),(1,'Mun',5,6,2),(2,'Bi',8,8,4),(1,'Mun',5,6,2),(4,'Mun',2,9,6)], [('Mun',2,1),('Mun',5,0),('Mun',9,1),('Bi',8,1),('Kem',1,1)])",
+          "output": "[(1, 1, 2.0, 0, 1, 1.0, 0), (2, 0, 4.0, 0, 0, 0.0, 1), (3, 4, 4.0, 1, 3, 0.6666666666666666, 0), (4, 7, 6.0, 0, 0, 0.0, 1)]",
+          "explanation": null
+        },
+        {
+          "input": "cat_table([(1,'a',1,2,3)], [])",
+          "output": "[(1, 1, 3.0, 0, 0, 0.0, 1)]",
+          "explanation": null
+        },
+        {
+          "input": "cat_table([(9,'a',7,7,1),(9,'a',7,7,1),(9,'a',7,7,1),(5,'b',7,9,5),(6,'b',9,9,None)], [('a',6,0),('b',8,1),('b',1,0)])",
+          "output": "[(5, 2, 5.0, 0, 1, 0.0, 0), (6, 0, 3.0, 1, 2, 0.5, 0), (9, 0, 1.0, 0, 1, 0.0, 0)]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Remove copies first, then add the features one at a time.|||Bạn bỏ bản sao trước, rồi thêm từng cột một.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cat_table(bookings, stays):\n    import pandas as pd\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def cat_table(bookings, stays):\n    import pandas as pd\n    b = pd.DataFrame(bookings, columns=['id', 'cat', 'booked', 'stay', 'size']).drop_duplicates('id')\n    s = pd.DataFrame(stays, columns=['cat', 'day', 'missed'])\n    b['size'] = b['size'].astype(float)\n    b['size_missing'] = b['size'].isna().astype(int)\n    b['size'] = b['size'].fillna(b['size'].median())\n    b['ahead'] = b['stay']-b['booked']\n    pairs = b[['id', 'cat', 'booked']].merge(s, on='cat')\n    pairs = pairs[pairs['day'] < pairs['booked']]\n    history = pairs.groupby('id', as_index=False).agg(past=('missed', 'size'), missed_share=('missed', 'mean'))\n    full = b.merge(history, on='id', how='left', validate='one_to_one').sort_values('id')\n    full['past'] = full['past'].fillna(0).astype(int)\n    full['missed_share'] = full['missed_share'].fillna(0).astype(float)\n    full['is_new'] = (full['past'] == 0).astype(int)\n    columns = ['id', 'ahead', 'size', 'size_missing', 'past', 'missed_share', 'is_new']\n    return list(zip(*(full[c].tolist() for c in columns)))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Four bookings give four rows, and the stay on day 5 stays out of booking 1. Each number was known when the guest booked. For a real test, learn the median from training bookings only, then compare the model with always saying that the cat arrives.</p>",
+      "solutionExplanationHtmlVi": "<p>Bốn đơn cho đúng 4 dòng, và lượt ở ngày 5 không lọt vào đơn 1. Con số nào cũng biết được lúc khách đặt. Khi thử thật, bạn chỉ học trung vị từ các đơn dùng để học, rồi so mô hình với cách luôn đoán mèo sẽ tới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "pandas"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cat_table([(3,'Mun',10,14,None),(1,'Mun',5,6,2),(2,'Bi',8,8,4),(1,'Mun',5,6,2),(4,'Mun',2,9,6)], [('Mun',2,1),('Mun',5,0),('Mun',9,1),('Bi',8,1),('Kem',1,1)]) · Remove copies first, then add the features one at a time.",
+              "vi": "cat_table([(3,'Mun',10,14,None),(1,'Mun',5,6,2),(2,'Bi',8,8,4),(1,'Mun',5,6,2),(4,'Mun',2,9,6)], [('Mun',2,1),('Mun',5,0),('Mun',9,1),('Bi',8,1),('Kem',1,1)]) · Bạn bỏ bản sao trước, rồi thêm từng cột một."
+            },
+            "goi": "cat_table([(3,'Mun',10,14,None),(1,'Mun',5,6,2),(2,'Bi',8,8,4),(1,'Mun',5,6,2),(4,'Mun',2,9,6)], [('Mun',2,1),('Mun',5,0),('Mun',9,1),('Bi',8,1),('Kem',1,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(1, 1, 2.0, 0, 1, 1.0, 0), (2, 0, 4.0, 0, 0, 0.0, 1), (3, 4, 4.0, 1, 3, 0.6666666666666666, 0), (4, 7, 6.0, 0, 0, 0.0, 1)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cat_table([(1,'a',1,2,3)], []) · Remove copies first, then add the features one at a time.",
+              "vi": "cat_table([(1,'a',1,2,3)], []) · Bạn bỏ bản sao trước, rồi thêm từng cột một."
+            },
+            "goi": "cat_table([(1,'a',1,2,3)], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(1, 1, 3.0, 0, 0, 0.0, 1)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cat_table([(9,'a',7,7,1),(9,'a',7,7,1),(9,'a',7,7,1),(5,'b',7,9,5),(6,'b',9,9,None)], [('a',6,0),('b',8,1),('b',1,0)]) · Remove copies first, then add the features one at a time.",
+              "vi": "cat_table([(9,'a',7,7,1),(9,'a',7,7,1),(9,'a',7,7,1),(5,'b',7,9,5),(6,'b',9,9,None)], [('a',6,0),('b',8,1),('b',1,0)]) · Bạn bỏ bản sao trước, rồi thêm từng cột một."
+            },
+            "goi": "cat_table([(9,'a',7,7,1),(9,'a',7,7,1),(9,'a',7,7,1),(5,'b',7,9,5),(6,'b',9,9,None)], [('a',6,0),('b',8,1),('b',1,0)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(5, 2, 5.0, 0, 1, 0.0, 0), (6, 0, 3.0, 1, 2, 0.5, 0), (9, 0, 1.0, 0, 1, 0.0, 0)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cat_table([(2,'c',4,5,8),(1,'c',4,6,None)], [('c',4,1),('c',5,1)]) · Remove copies first, then add the features one at a time.",
+              "vi": "cat_table([(2,'c',4,5,8),(1,'c',4,6,None)], [('c',4,1),('c',5,1)]) · Bạn bỏ bản sao trước, rồi thêm từng cột một."
+            },
+            "goi": "cat_table([(2,'c',4,5,8),(1,'c',4,6,None)], [('c',4,1),('c',5,1)])",
+            "saiSo": 1e-8,
+            "mongDoi": "[(1, 2, 8.0, 1, 0, 0.0, 1), (2, 1, 8.0, 0, 0, 0.0, 1)]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A stay on the booking day is not known yet.|||Lượt ở đúng ngày đặt thì chưa biết kết quả."
+        },
+        {
+          "loi": "A cat without history still needs a row.|||Chú mèo chưa có lịch sử vẫn cần một dòng."
+        },
+        {
+          "loi": "Copied lines must not count twice in the median.|||Dòng chép lại không được tính nhiều lần trong trung vị."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

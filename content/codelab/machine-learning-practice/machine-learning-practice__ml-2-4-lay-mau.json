@@ -1,0 +1,516 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-2-4-lay-mau",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-2-4-lay-mau"
+  },
+  "exercises": [
+    {
+      "title": "Ten times more of the same",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A company forecasts power from wind towers. One tower in five stands on a mountain, but the data team collected records almost only from the coast. Someone suggests collecting ten times more in the same way.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>share(towers, 'mountain')</code>, <code>share(records, 'mountain')</code>, <code>share(bigger, 'mountain') == share(records, 'mountain')</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Công ty dự báo điện từ các tháp gió. Cứ 5 tháp thì có 1 tháp trên núi, nhưng đội dữ liệu gần như chỉ lấy số ở ven biển. Có người đề nghị lấy thêm gấp 10 lần theo đúng cách cũ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>share(towers, 'mountain')</code>, <code>share(records, 'mountain')</code>, <code>share(bigger, 'mountain') == share(records, 'mountain')</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Divide each place by the total of its own table.|||Bạn chia mỗi nơi cho tổng của chính bảng đó.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "towers = {'coast': 80, 'mountain': 20}\nrecords = {'coast': 98, 'mountain': 2}\nbigger = {place: n*10 for place, n in records.items()}\ndef share(table, place):\n    return table[place]/sum(table.values())\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "towers = {'coast': 80, 'mountain': 20}\nrecords = {'coast': 98, 'mountain': 2}\nbigger = {place: n*10 for place, n in records.items()}\ndef share(table, place):\n    return table[place]/sum(table.values())\n\ndef predict():\n    return (0.2, 0.02, True)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A bigger sample from the same places keeps the same gap: 2 percent instead of 20. A high score on these records says little about mountain towers. The company should record more mountain days and report that group separately.</p>",
+      "solutionExplanationHtmlVi": "<p>Lấy thêm ở đúng những nơi cũ thì khoảng lệch vẫn y như vậy: 2 phần trăm thay vì 20. Điểm cao trên các bản ghi này nói rất ít về tháp trên núi. Công ty nên ghi thêm ngày ở vùng núi và báo điểm riêng cho nhóm đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · share(towers, 'mountain') · Divide each place by the total of its own table.",
+              "vi": "predict()[0] · share(towers, 'mountain') · Bạn chia mỗi nơi cho tổng của chính bảng đó."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · share(records, 'mountain') · Divide each place by the total of its own table.",
+              "vi": "predict()[1] · share(records, 'mountain') · Bạn chia mỗi nơi cho tổng của chính bảng đó."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.02"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · share(bigger, 'mountain') == share(records, 'mountain') · Divide each place by the total of its own table.",
+              "vi": "predict()[2] · share(bigger, 'mountain') == share(records, 'mountain') · Bạn chia mỗi nơi cho tổng của chính bảng đó."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Divide each place by the total of its own table.",
+              "vi": "predict() · Bạn chia mỗi nơi cho tổng của chính bảng đó."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.2, 0.02, True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Only 2 of 100 records come from the mountain.|||Chỉ 2 trong 100 bản ghi đến từ vùng núi."
+        },
+        {
+          "loi": "Both counts grew by the same factor.|||Cả hai số đếm cùng tăng một hệ số."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The gym’s loudest members",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A gym trains a model on one row per visit. A few members come every day, so their habits fill the table. The coach wants to see the difference between counting visits and counting people.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>gym_mix(visits)</code> in <code>main.py</code>. visits is a list of (person, kind). Each person always has the same kind.</li>\n  <li>Return (people, share by visits, share by people). people is the number of different persons. Each share is a dict from every kind in visits to a float: the fraction of visits with that kind, and the fraction of different persons with that kind.</li>\n  <li>Empty visits give (0, {}, {}).</li>\n  <li>Already installed: pandas 3.0.2.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import gym_mix; print(gym_mix([('An','lifter'),('An','lifter'),('An','lifter'),('Bo','runner'),('Chi','runner'),('An','lifter')]))\"</code>. Expect <code>(3, {'lifter': 0.6666666666666666, 'runner': 0.3333333333333333}, {'runner': 0.6666666666666666, 'lifter': 0.3333333333333333})</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phòng gym dạy mô hình trên bảng mỗi lượt tập một dòng. Vài hội viên ngày nào cũng đến nên thói quen của họ lấp đầy bảng. Huấn luyện viên muốn thấy khác biệt giữa đếm lượt và đếm người.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>gym_mix(visits)</code> trong <code>main.py</code>. visits là danh sách cặp (người, loại). Mỗi người luôn thuộc đúng 1 loại.</li>\n  <li>Trả tuple (số người, tỷ lệ theo lượt, tỷ lệ theo người). Số người đếm những người khác nhau. Mỗi tỷ lệ là dict từ từng loại có trong visits sang một float: phần lượt tập thuộc loại đó, và phần người thuộc loại đó.</li>\n  <li>visits rỗng trả (0, {}, {}).</li>\n  <li>Đã cài sẵn pandas 3.0.2.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import gym_mix; print(gym_mix([('An','lifter'),('An','lifter'),('An','lifter'),('Bo','runner'),('Chi','runner'),('An','lifter')]))\"</code>. Kết quả cần thấy là <code>(3, {'lifter': 0.6666666666666666, 'runner': 0.3333333333333333}, {'runner': 0.6666666666666666, 'lifter': 0.3333333333333333})</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "gym_mix([('An','lifter'),('An','lifter'),('An','lifter'),('Bo','runner'),('Chi','runner'),('An','lifter')])",
+          "output": "(3, {'lifter': 0.6666666666666666, 'runner': 0.3333333333333333}, {'runner': 0.6666666666666666, 'lifter': 0.3333333333333333})",
+          "explanation": null
+        },
+        {
+          "input": "gym_mix([('x','a'),('y','b'),('y','b'),('z','c')])",
+          "output": "(3, {'b': 0.5, 'a': 0.25, 'c': 0.25}, {'a': 0.3333333333333333, 'b': 0.3333333333333333, 'c': 0.3333333333333333})",
+          "explanation": null
+        },
+        {
+          "input": "gym_mix([(7,'a'),(7,'a')])",
+          "output": "(1, {'a': 1.0}, {'a': 1.0})",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Build a second table with one row per person.|||Bạn dựng bảng thứ hai mỗi người một dòng.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def gym_mix(visits):\n    import pandas as pd\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def gym_mix(visits):\n    import pandas as pd\n    df = pd.DataFrame(visits, columns=['person', 'kind'])\n    people = df.drop_duplicates('person')\n    def mix(part):\n        return part['kind'].value_counts(normalize=True).to_dict()\n    return len(people), mix(df), mix(people)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Lifters make two thirds of the visits but only one third of the people. A score per row would mostly describe one person. Split train and test by person, and report how the model does for people it has never seen.</p>",
+      "solutionExplanationHtmlVi": "<p>Người tập tạ chiếm hai phần ba số lượt nhưng chỉ một phần ba số người. Chấm theo từng dòng thì điểm chủ yếu nói về 1 người. Bạn nên chia tập học và tập kiểm theo người, rồi báo kết quả trên những người mô hình chưa từng gặp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "pandas"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gym_mix([('An','lifter'),('An','lifter'),('An','lifter'),('Bo','runner'),('Chi','runner'),('An','lifter')]) · Build a second table with one row per person.",
+              "vi": "gym_mix([('An','lifter'),('An','lifter'),('An','lifter'),('Bo','runner'),('Chi','runner'),('An','lifter')]) · Bạn dựng bảng thứ hai mỗi người một dòng."
+            },
+            "goi": "gym_mix([('An','lifter'),('An','lifter'),('An','lifter'),('Bo','runner'),('Chi','runner'),('An','lifter')])",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, {'lifter': 0.6666666666666666, 'runner': 0.3333333333333333}, {'runner': 0.6666666666666666, 'lifter': 0.3333333333333333})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gym_mix([('x','a'),('y','b'),('y','b'),('z','c')]) · Build a second table with one row per person.",
+              "vi": "gym_mix([('x','a'),('y','b'),('y','b'),('z','c')]) · Bạn dựng bảng thứ hai mỗi người một dòng."
+            },
+            "goi": "gym_mix([('x','a'),('y','b'),('y','b'),('z','c')])",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, {'b': 0.5, 'a': 0.25, 'c': 0.25}, {'a': 0.3333333333333333, 'b': 0.3333333333333333, 'c': 0.3333333333333333})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gym_mix([(7,'a'),(7,'a')]) · Build a second table with one row per person.",
+              "vi": "gym_mix([(7,'a'),(7,'a')]) · Bạn dựng bảng thứ hai mỗi người một dòng."
+            },
+            "goi": "gym_mix([(7,'a'),(7,'a')])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, {'a': 1.0}, {'a': 1.0})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "gym_mix([]) · Build a second table with one row per person.",
+              "vi": "gym_mix([]) · Bạn dựng bảng thứ hai mỗi người một dòng."
+            },
+            "goi": "gym_mix([])",
+            "saiSo": 1e-8,
+            "mongDoi": "(0, {}, {})"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Count each person once.|||Mỗi người chỉ được đếm một lần."
+        },
+        {
+          "loi": "Two people of the same kind are still two people.|||Hai người cùng loại vẫn là 2 người."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "New guests at the hostel",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A hostel’s booking model was trained last winter. This summer the guests come from other places. The owner wants a short list of languages whose share has moved too far.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>moved(train, live, limit)</code> in <code>main.py</code>. train and live are nonempty lists of language names, one per booking. limit is a number of percentage points.</li>\n  <li>For each language in either list, change = round(100*share in live - 100*share in train, 1), where a language missing from a list has share 0.</li>\n  <li>Return a list of (language, change) for every language whose absolute change is greater than limit. Sort by absolute change from largest to smallest, then by language name.</li>\n  <li>Already installed: pandas 3.0.2.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import moved; print(moved(['vi']*6+['en']*3+['th'], ['vi']*4+['en']*3+['ko']*3, 10))\"</code>. Expect <code>[('ko', 30.0), ('vi', -20.0)]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mô hình đặt phòng của nhà trọ học từ mùa đông trước. Mùa hè này khách tới từ nhiều nơi khác. Chủ nhà muốn danh sách ngắn các ngôn ngữ có tỷ lệ đổi quá nhiều.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>moved(train, live, limit)</code> trong <code>main.py</code>. train và live là danh sách không rỗng ghi tên ngôn ngữ, mỗi lượt đặt một tên. limit tính bằng điểm phần trăm.</li>\n  <li>Với mỗi ngôn ngữ có ở ít nhất 1 danh sách, change = round(100*tỷ lệ trong live - 100*tỷ lệ trong train, 1). Ngôn ngữ vắng mặt ở danh sách nào thì tỷ lệ ở đó là 0.</li>\n  <li>Trả danh sách cặp (ngôn ngữ, change) cho mọi ngôn ngữ có trị tuyệt đối của change lớn hơn limit. Xếp theo trị tuyệt đối từ lớn đến nhỏ, bằng nhau thì theo tên ngôn ngữ.</li>\n  <li>Đã cài sẵn pandas 3.0.2.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import moved; print(moved(['vi']*6+['en']*3+['th'], ['vi']*4+['en']*3+['ko']*3, 10))\"</code>. Kết quả cần thấy là <code>[('ko', 30.0), ('vi', -20.0)]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "moved(['vi']*6+['en']*3+['th'], ['vi']*4+['en']*3+['ko']*3, 10)",
+          "output": "[('ko', 30.0), ('vi', -20.0)]",
+          "explanation": null
+        },
+        {
+          "input": "moved(['vi','en'], ['vi','en'], 0)",
+          "output": "[]",
+          "explanation": null
+        },
+        {
+          "input": "moved(['a']*5+['z']*5, ['a']*4+['z']*2+['k']*4, 5)",
+          "output": "[('k', 40.0), ('z', -30.0), ('a', -10.0)]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compare shares, not raw counts, because the lists have different lengths.|||Bạn so tỷ lệ chứ không so số đếm, vì hai danh sách dài khác nhau.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def moved(train, live, limit):\n    import pandas as pd\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def moved(train, live, limit):\n    import pandas as pd\n    old = pd.Series(train).value_counts(normalize=True)\n    now = pd.Series(live).value_counts(normalize=True)\n    change = (100*now).sub(100*old, fill_value=0).round(1)\n    kept = [(name, float(c)) for name, c in change.items() if abs(c) > limit]\n    return sorted(kept, key=lambda p: (-abs(p[1]), p[0]))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Korean appears for the first time and takes 30 points of the bookings. An old test score says nothing about these guests. The hostel should score the model on recent bookings and wait for enough of them before retraining.</p>",
+      "solutionExplanationHtmlVi": "<p>Tiếng Hàn xuất hiện lần đầu và chiếm 30 điểm phần trăm số lượt đặt. Điểm kiểm cũ không nói gì về nhóm khách này. Nhà trọ nên chấm mô hình trên các lượt gần đây và đợi đủ số lượt rồi mới dạy lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "pandas"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "moved(['vi']*6+['en']*3+['th'], ['vi']*4+['en']*3+['ko']*3, 10) · Compare shares, not raw counts, because the lists have different lengths.",
+              "vi": "moved(['vi']*6+['en']*3+['th'], ['vi']*4+['en']*3+['ko']*3, 10) · Bạn so tỷ lệ chứ không so số đếm, vì hai danh sách dài khác nhau."
+            },
+            "goi": "moved(['vi']*6+['en']*3+['th'], ['vi']*4+['en']*3+['ko']*3, 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "[('ko', 30.0), ('vi', -20.0)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "moved(['vi','en'], ['vi','en'], 0) · Compare shares, not raw counts, because the lists have different lengths.",
+              "vi": "moved(['vi','en'], ['vi','en'], 0) · Bạn so tỷ lệ chứ không so số đếm, vì hai danh sách dài khác nhau."
+            },
+            "goi": "moved(['vi','en'], ['vi','en'], 0)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "moved(['a']*5+['z']*5, ['a']*4+['z']*2+['k']*4, 5) · Compare shares, not raw counts, because the lists have different lengths.",
+              "vi": "moved(['a']*5+['z']*5, ['a']*4+['z']*2+['k']*4, 5) · Bạn so tỷ lệ chứ không so số đếm, vì hai danh sách dài khác nhau."
+            },
+            "goi": "moved(['a']*5+['z']*5, ['a']*4+['z']*2+['k']*4, 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "[('k', 40.0), ('z', -30.0), ('a', -10.0)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "moved(['a']*3+['b'], ['b'], 5) · Compare shares, not raw counts, because the lists have different lengths.",
+              "vi": "moved(['a']*3+['b'], ['b'], 5) · Bạn so tỷ lệ chứ không so số đếm, vì hai danh sách dài khác nhau."
+            },
+            "goi": "moved(['a']*3+['b'], ['b'], 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "[('a', -75.0), ('b', 75.0)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "moved(['x','y','z'], ['x','x','z'], 20) · Compare shares, not raw counts, because the lists have different lengths.",
+              "vi": "moved(['x','y','z'], ['x','x','z'], 20) · Bạn so tỷ lệ chứ không so số đếm, vì hai danh sách dài khác nhau."
+            },
+            "goi": "moved(['x','y','z'], ['x','x','z'], 20)",
+            "saiSo": 1e-8,
+            "mongDoi": "[('x', 33.3), ('y', -33.3)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "moved(['m']*7+['n'], ['m']*6+['n']*2, 12.5) · Compare shares, not raw counts, because the lists have different lengths.",
+              "vi": "moved(['m']*7+['n'], ['m']*6+['n']*2, 12.5) · Bạn so tỷ lệ chứ không so số đếm, vì hai danh sách dài khác nhau."
+            },
+            "goi": "moved(['m']*7+['n'], ['m']*6+['n']*2, 12.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "moved(['m']*7+['n'], ['m']*6+['n']*2, 12.4) · Compare shares, not raw counts, because the lists have different lengths.",
+              "vi": "moved(['m']*7+['n'], ['m']*6+['n']*2, 12.4) · Bạn so tỷ lệ chứ không so số đếm, vì hai danh sách dài khác nhau."
+            },
+            "goi": "moved(['m']*7+['n'], ['m']*6+['n']*2, 12.4)",
+            "saiSo": 1e-8,
+            "mongDoi": "[('m', -12.5), ('n', 12.5)]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A language missing from train still counts.|||Ngôn ngữ chưa có trong train vẫn phải tính."
+        },
+        {
+          "loi": "A drop matters as much as a rise.|||Giảm cũng quan trọng như tăng."
+        },
+        {
+          "loi": "Put the largest move first.|||Bạn đặt thay đổi lớn nhất lên đầu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Tents for the festival season",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A tent rental company tested its damage model on a mix of town and beach events. Next month has a very different mix. The manager wants to know how many inspections to plan and how many damaged tents they should find.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>plan_tents(valid, live, threshold)</code> in <code>main.py</code>. valid is a list of (place, score, damaged), damaged is 0 or 1. live is a dict from place to the number of rentals next month. A tent is inspected when score &gt;= threshold.</li>\n  <li>For each place with rows in valid, compute two shares of its rows: inspected, and inspected with damaged = 1. Assume both shares stay the same next month. A place in live without any row in valid is unknown and takes part in no other number.</li>\n  <li>planned is the sum over known live places of (live number * inspected share). found is the sum of (live number * inspected and damaged share). precision is found/planned, or None when planned is 0.</li>\n  <li>naive is the total live number of known places times the inspected share over all rows of valid, as if places did not matter. naive is 0.0 when there is no known place.</li>\n  <li>Return (planned, found, precision, naive, unknown places in alphabetical order). The first, second and fourth are floats.</li>\n  <li>Already installed: pandas 3.0.2.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import plan_tents; print(plan_tents([('town',0.9,1),('town',0.2,0),('town',0.1,0),('town',0.3,0),('beach',0.8,1),('beach',0.7,0)], {'town':20,'beach':100,'lake':5}, 0.5))\"</code>. Expect <code>(105.0, 55.0, 0.5238095238095238, 60.0, ['lake'])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Công ty cho thuê lều đã thử mô hình đoán lều hỏng trên các sự kiện ở phố và ở biển. Tháng tới cơ cấu sự kiện rất khác. Quản lý muốn biết cần chuẩn bị bao nhiêu lượt kiểm và sẽ tìm được bao nhiêu lều hỏng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>plan_tents(valid, live, threshold)</code> trong <code>main.py</code>. valid là danh sách bộ ba (nơi, điểm, hỏng), hỏng là 0 hoặc 1. live là dict từ nơi sang số lượt thuê tháng tới. Lều được kiểm khi điểm &gt;= threshold.</li>\n  <li>Với mỗi nơi có dòng trong valid, tính 2 tỷ lệ trên số dòng của nơi đó: tỷ lệ được kiểm, và tỷ lệ vừa được kiểm vừa có hỏng = 1. Coi như hai tỷ lệ này giữ nguyên trong tháng tới. Nơi có trong live mà chưa có dòng nào trong valid là nơi chưa biết và không tham gia vào con số nào khác.</li>\n  <li>planned là tổng của (số lượt trong live * tỷ lệ được kiểm) trên các nơi đã biết của live. found là tổng của (số lượt trong live * tỷ lệ vừa kiểm vừa hỏng). precision là found/planned, planned bằng 0 thì là None.</li>\n  <li>naive bằng tổng số lượt trong live của các nơi đã biết nhân tỷ lệ được kiểm trên toàn bộ valid, như thể nơi nào cũng như nhau. Chưa có nơi nào đã biết thì naive là 0.0.</li>\n  <li>Trả tuple (planned, found, precision, naive, danh sách nơi chưa biết theo bảng chữ cái). Số thứ nhất, thứ hai và thứ tư là float.</li>\n  <li>Đã cài sẵn pandas 3.0.2.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import plan_tents; print(plan_tents([('town',0.9,1),('town',0.2,0),('town',0.1,0),('town',0.3,0),('beach',0.8,1),('beach',0.7,0)], {'town':20,'beach':100,'lake':5}, 0.5))\"</code>. Kết quả cần thấy là <code>(105.0, 55.0, 0.5238095238095238, 60.0, ['lake'])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "plan_tents([('town',0.9,1),('town',0.2,0),('town',0.1,0),('town',0.3,0),('beach',0.8,1),('beach',0.7,0)], {'town':20,'beach':100,'lake':5}, 0.5)",
+          "output": "(105.0, 55.0, 0.5238095238095238, 60.0, ['lake'])",
+          "explanation": null
+        },
+        {
+          "input": "plan_tents([('a',0.5,1),('a',0.4,1),('b',0.6,0),('b',0.1,0)], {'a':10,'b':30}, 0.5)",
+          "output": "(20.0, 5.0, 0.25, 20.0, [])",
+          "explanation": null
+        },
+        {
+          "input": "plan_tents([('a',0.2,1),('b',0.9,1)], {'a':8}, 0.5)",
+          "output": "(0.0, 0.0, None, 4.0, [])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Make one small table per place before you use next month’s numbers.|||Bạn lập bảng nhỏ cho từng nơi trước khi dùng số của tháng tới.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def plan_tents(valid, live, threshold):\n    import pandas as pd\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def plan_tents(valid, live, threshold):\n    import pandas as pd\n    df = pd.DataFrame(valid, columns=['place', 'score', 'damaged'])\n    df['seen'] = (df['score'] >= threshold).astype(int)\n    df['hit'] = df['seen']*df['damaged']\n    shares = df.groupby('place')[['seen', 'hit']].mean()\n    known = [p for p in live if p in shares.index]\n    planned = float(sum(live[p]*shares.loc[p, 'seen'] for p in known))\n    found = float(sum(live[p]*shares.loc[p, 'hit'] for p in known))\n    naive = float(sum(live[p] for p in known)*df['seen'].mean()) if known else 0.0\n    unknown = sorted(p for p in live if p not in shares.index)\n    return planned, found, found/planned if planned else None, naive, unknown\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The beach-heavy month needs 105 inspections, not the 60 suggested by the old mix, and nearly half of them will find nothing. Six test rows make these figures very rough. The company should gather more beach events and has no evidence at all for the lake.</p>",
+      "solutionExplanationHtmlVi": "<p>Tháng nhiều sự kiện biển cần 105 lượt kiểm, không phải 60 như tính theo cơ cấu cũ, và gần nửa số lượt sẽ không thấy lều hỏng. Sáu dòng thử khiến các con số này còn rất thô. Công ty nên ghi thêm sự kiện ở biển, còn vùng hồ thì chưa có chút bằng chứng nào.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "pandas"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "plan_tents([('town',0.9,1),('town',0.2,0),('town',0.1,0),('town',0.3,0),('beach',0.8,1),('beach',0.7,0)], {'town':20,'beach':100,'lake':5}, 0.5) · Make one small table per place before you use next month’s numbers.",
+              "vi": "plan_tents([('town',0.9,1),('town',0.2,0),('town',0.1,0),('town',0.3,0),('beach',0.8,1),('beach',0.7,0)], {'town':20,'beach':100,'lake':5}, 0.5) · Bạn lập bảng nhỏ cho từng nơi trước khi dùng số của tháng tới."
+            },
+            "goi": "plan_tents([('town',0.9,1),('town',0.2,0),('town',0.1,0),('town',0.3,0),('beach',0.8,1),('beach',0.7,0)], {'town':20,'beach':100,'lake':5}, 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(105.0, 55.0, 0.5238095238095238, 60.0, ['lake'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "plan_tents([('a',0.5,1),('a',0.4,1),('b',0.6,0),('b',0.1,0)], {'a':10,'b':30}, 0.5) · Make one small table per place before you use next month’s numbers.",
+              "vi": "plan_tents([('a',0.5,1),('a',0.4,1),('b',0.6,0),('b',0.1,0)], {'a':10,'b':30}, 0.5) · Bạn lập bảng nhỏ cho từng nơi trước khi dùng số của tháng tới."
+            },
+            "goi": "plan_tents([('a',0.5,1),('a',0.4,1),('b',0.6,0),('b',0.1,0)], {'a':10,'b':30}, 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(20.0, 5.0, 0.25, 20.0, [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "plan_tents([('a',0.2,1),('b',0.9,1)], {'a':8}, 0.5) · Make one small table per place before you use next month’s numbers.",
+              "vi": "plan_tents([('a',0.2,1),('b',0.9,1)], {'a':8}, 0.5) · Bạn lập bảng nhỏ cho từng nơi trước khi dùng số của tháng tới."
+            },
+            "goi": "plan_tents([('a',0.2,1),('b',0.9,1)], {'a':8}, 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 0.0, None, 4.0, [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "plan_tents([('a',0.9,1)], {'z':3,'c':4}, 0.5) · Make one small table per place before you use next month’s numbers.",
+              "vi": "plan_tents([('a',0.9,1)], {'z':3,'c':4}, 0.5) · Bạn lập bảng nhỏ cho từng nơi trước khi dùng số của tháng tới."
+            },
+            "goi": "plan_tents([('a',0.9,1)], {'z':3,'c':4}, 0.5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 0.0, None, 0.0, ['c', 'z'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "plan_tents([('a',0.9,1),('a',0.9,1),('a',0.1,0),('a',0.8,0),('c',0.9,0)], {'a':40}, 0.8) · Make one small table per place before you use next month’s numbers.",
+              "vi": "plan_tents([('a',0.9,1),('a',0.9,1),('a',0.1,0),('a',0.8,0),('c',0.9,0)], {'a':40}, 0.8) · Bạn lập bảng nhỏ cho từng nơi trước khi dùng số của tháng tới."
+            },
+            "goi": "plan_tents([('a',0.9,1),('a',0.9,1),('a',0.1,0),('a',0.8,0),('c',0.9,0)], {'a':40}, 0.8)",
+            "saiSo": 1e-8,
+            "mongDoi": "(30.0, 20.0, 0.6666666666666666, 32.0, [])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Weigh each place by next month’s rentals.|||Bạn nhân mỗi nơi với số lượt thuê tháng tới."
+        },
+        {
+          "loi": "A score equal to the threshold is inspected.|||Điểm bằng threshold vẫn được kiểm."
+        },
+        {
+          "loi": "found counts damaged tents that were inspected.|||found chỉ đếm lều hỏng đã được kiểm."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-1-1-vector-matrix",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-1-1-vector-matrix"
+  },
+  "exercises": [
+    {
+      "title": "Two numbers in the wrong seats",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A fishing boat describes a trip as [number of crew, hours at sea]. Each position has its own weight, and the fuel estimate adds the products. A clerk once typed the two numbers in the opposite order.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>dot(weights, trip)</code>, <code>dot(weights, trip[::-1])</code>, <code>len([trip, [3, 5], [6, 9]])</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tàu cá mô tả một chuyến bằng [số người, số giờ trên biển]. Mỗi vị trí có hệ số riêng, và lượng dầu dự tính là tổng các tích. Có lần nhân viên gõ ngược thứ tự hai con số.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>dot(weights, trip)</code>, <code>dot(weights, trip[::-1])</code>, <code>len([trip, [3, 5], [6, 9]])</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Match position with position, then add.|||Bạn ghép đúng vị trí rồi mới cộng.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "weights = [2, 10]\ntrip = [4, 7]\ndef dot(a, b):\n    return sum(x*y for x, y in zip(a, b))\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "weights = [2, 10]\ntrip = [4, 7]\ndef dot(a, b):\n    return sum(x*y for x, y in zip(a, b))\n\ndef predict():\n    return (78, 54, 3)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The swapped trip gives 54 instead of 78 and raises no error. A model cannot know that crew and hours changed places. Store the column names beside the weights and check them before every prediction.</p>",
+      "solutionExplanationHtmlVi": "<p>Chuyến bị đảo cho 54 thay vì 78 mà chương trình không báo lỗi gì. Mô hình không thể biết số người và số giờ đã đổi chỗ. Bạn nên lưu tên cột cạnh hệ số và kiểm lại trước mỗi lần dự đoán.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · dot(weights, trip) · Match position with position, then add.",
+              "vi": "predict()[0] · dot(weights, trip) · Bạn ghép đúng vị trí rồi mới cộng."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "78"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · dot(weights, trip[::-1]) · Match position with position, then add.",
+              "vi": "predict()[1] · dot(weights, trip[::-1]) · Bạn ghép đúng vị trí rồi mới cộng."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "54"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · len([trip, [3, 5], [6, 9]]) · Match position with position, then add.",
+              "vi": "predict()[2] · len([trip, [3, 5], [6, 9]]) · Bạn ghép đúng vị trí rồi mới cộng."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Match position with position, then add.",
+              "vi": "predict() · Bạn ghép đúng vị trí rồi mới cộng."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(78, 54, 3)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Multiply the numbers that share a position.|||Bạn nhân các số cùng vị trí."
+        },
+        {
+          "loi": "Swapping the trip changes the estimate.|||Đảo thứ tự chuyến đi thì kết quả đổi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "One price list, many bouquets",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A florist prices bouquets with one weight per flower type. Some order sheets arrive with a missing column, and the shop would rather stop than send a wrong price.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>price_all(X, w)</code> in <code>main.py</code>. X is a list of rows, one row of counts per bouquet. w is a list of prices, one per column.</li>\n  <li>Return a list with one float per row: the sum of count times price over all columns.</li>\n  <li>Return None when any row does not have exactly as many values as w. An empty X gives [].</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import price_all; print(price_all([[3,1],[0,4],[2,2]], [5,2.5]))\"</code>. Expect <code>[17.5, 10.0, 15.0]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm hoa tính giá bó hoa bằng một hệ số cho mỗi loại hoa. Có phiếu đặt gửi tới bị thiếu cột, và tiệm thà dừng lại còn hơn báo giá sai.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>price_all(X, w)</code> trong <code>main.py</code>. X là danh sách các hàng, mỗi hàng ghi số bông từng loại của một bó. w là danh sách giá, mỗi cột một giá.</li>\n  <li>Trả danh sách mỗi hàng một float, bằng tổng các tích số bông với giá trên mọi cột.</li>\n  <li>Trả None khi có hàng không đủ hoặc thừa số lượng giá trị so với w. X rỗng trả [].</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import price_all; print(price_all([[3,1],[0,4],[2,2]], [5,2.5]))\"</code>. Kết quả cần thấy là <code>[17.5, 10.0, 15.0]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "price_all([[3,1],[0,4],[2,2]], [5,2.5])",
+          "output": "[17.5, 10.0, 15.0]",
+          "explanation": null
+        },
+        {
+          "input": "price_all([[3,1],[4]], [5,2])",
+          "output": "None",
+          "explanation": null
+        },
+        {
+          "input": "price_all([[1,2,3]], [1,10,100])",
+          "output": "[321.0]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Check the shape before multiplying.|||Bạn kiểm kích thước trước khi nhân.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def price_all(X, w):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def price_all(X, w):\n    import numpy as np\n    if any(len(row) != len(w) for row in X):\n        return None\n    if not X:\n        return []\n    return (np.array(X, float) @ np.array(w, float)).tolist()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three bouquets with two flower types make a table of shape (3, 2), so the answer has three prices. A matching shape is not proof that the columns are in the right order. The florist should also compare a few prices with old receipts.</p>",
+      "solutionExplanationHtmlVi": "<p>Ba bó hoa với 2 loại hoa tạo thành bảng 3 hàng 2 cột nên kết quả có 3 giá. Kích thước khớp chưa chứng minh các cột đúng thứ tự. Tiệm nên so thêm vài giá với hoá đơn cũ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "price_all([[3,1],[0,4],[2,2]], [5,2.5]) · Check the shape before multiplying.",
+              "vi": "price_all([[3,1],[0,4],[2,2]], [5,2.5]) · Bạn kiểm kích thước trước khi nhân."
+            },
+            "goi": "price_all([[3,1],[0,4],[2,2]], [5,2.5])",
+            "saiSo": 1e-8,
+            "mongDoi": "[17.5, 10.0, 15.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "price_all([[3,1],[4]], [5,2]) · Check the shape before multiplying.",
+              "vi": "price_all([[3,1],[4]], [5,2]) · Bạn kiểm kích thước trước khi nhân."
+            },
+            "goi": "price_all([[3,1],[4]], [5,2])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "price_all([[1,2,3]], [1,10,100]) · Check the shape before multiplying.",
+              "vi": "price_all([[1,2,3]], [1,10,100]) · Bạn kiểm kích thước trước khi nhân."
+            },
+            "goi": "price_all([[1,2,3]], [1,10,100])",
+            "saiSo": 1e-8,
+            "mongDoi": "[321.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "price_all([[3,1,1],[1,1,1]], [5,2]) · Check the shape before multiplying.",
+              "vi": "price_all([[3,1,1],[1,1,1]], [5,2]) · Bạn kiểm kích thước trước khi nhân."
+            },
+            "goi": "price_all([[3,1,1],[1,1,1]], [5,2])",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "price_all([], [5,2]) · Check the shape before multiplying.",
+              "vi": "price_all([], [5,2]) · Bạn kiểm kích thước trước khi nhân."
+            },
+            "goi": "price_all([], [5,2])",
+            "saiSo": 1e-8,
+            "mongDoi": "[]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Every row must have one count per price.|||Mỗi hàng phải có đủ một số cho mỗi giá."
+        },
+        {
+          "loi": "The weights belong to columns.|||Hệ số đi theo cột."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The new kitchen scale",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A spice shop learned prices from weights in kilograms. The new scale sends grams, and the old model suddenly quotes huge prices. The manager asks for corrected weights and wants to see how bad the mistake was.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>change_units(w, factors, X_new)</code> in <code>main.py</code>. w lists the learned weights, one per column. factors lists positive numbers: each new value in column j equals the old value times factors[j]. X_new is a list of rows already in the new units, with one value per column.</li>\n  <li>Return (new_w, gap). new_w lists floats that make every prediction on X_new equal to the old prediction on the same item in old units.</li>\n  <li>gap is the largest absolute difference between predictions on X_new using w and using new_w, as a float. Use 0.0 for an empty X_new. A prediction is the sum of value times weight, with no constant term.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import change_units; print(change_units([80,5], [1000,1], [[250,2],[500,0]]))\"</code>. Expect <code>([0.08, 5.0], 39960.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm gia vị học cách tính giá từ khối lượng theo kg. Chiếc cân mới gửi số theo gam nên mô hình cũ bỗng báo giá rất cao. Quản lý cần bộ hệ số đã sửa và muốn biết lỗi lớn tới đâu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>change_units(w, factors, X_new)</code> trong <code>main.py</code>. w là danh sách hệ số đã học, mỗi cột một số. factors là danh sách số dương: giá trị mới ở cột j bằng giá trị cũ nhân factors[j]. X_new là danh sách các hàng đã theo đơn vị mới, mỗi cột một giá trị.</li>\n  <li>Trả tuple (new_w, gap). new_w là danh sách float sao cho mọi dự đoán trên X_new bằng đúng dự đoán cũ của cùng món hàng theo đơn vị cũ.</li>\n  <li>gap là khoảng lệch tuyệt đối lớn nhất giữa dự đoán trên X_new dùng w và dùng new_w, kiểu float. X_new rỗng thì gap là 0.0. Dự đoán là tổng các tích giá trị với hệ số, không cộng hằng số.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import change_units; print(change_units([80,5], [1000,1], [[250,2],[500,0]]))\"</code>. Kết quả cần thấy là <code>([0.08, 5.0], 39960.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "change_units([80,5], [1000,1], [[250,2],[500,0]])",
+          "output": "([0.08, 5.0], 39960.0)",
+          "explanation": null
+        },
+        {
+          "input": "change_units([4,-6], [2,0.5], [[10,1]])",
+          "output": "([2.0, -12.0], 26.0)",
+          "explanation": null
+        },
+        {
+          "input": "change_units([3,7], [1,1], [[2,9]])",
+          "output": "([3.0, 7.0], 0.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Ask what one old unit has become.|||Bạn tự hỏi một đơn vị cũ nay thành bao nhiêu đơn vị mới.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def change_units(w, factors, X_new):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def change_units(w, factors, X_new):\n    new_w = [a/f for a, f in zip(w, factors)]\n    def predict(row, weights):\n        return sum(x*a for x, a in zip(row, weights))\n    gap = max((abs(predict(row, w)-predict(row, new_w)) for row in X_new), default=0.0)\n    return new_w, float(gap)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Dividing the first weight by 1000 brings the quotes back. The old weights would have overcharged one order by 39,960. A price model needs the unit stored with each column, and an alert when values leave their usual range.</p>",
+      "solutionExplanationHtmlVi": "<p>Chia hệ số đầu cho 1.000 thì báo giá trở lại bình thường. Giữ hệ số cũ sẽ tính dư cho một đơn tới 39.960. Mô hình tính giá cần lưu đơn vị cạnh mỗi cột và báo động khi số đo ra khỏi khoảng quen thuộc.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "change_units([80,5], [1000,1], [[250,2],[500,0]]) · Ask what one old unit has become.",
+              "vi": "change_units([80,5], [1000,1], [[250,2],[500,0]]) · Bạn tự hỏi một đơn vị cũ nay thành bao nhiêu đơn vị mới."
+            },
+            "goi": "change_units([80,5], [1000,1], [[250,2],[500,0]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.08, 5.0], 39960.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "change_units([4,-6], [2,0.5], [[10,1]]) · Ask what one old unit has become.",
+              "vi": "change_units([4,-6], [2,0.5], [[10,1]]) · Bạn tự hỏi một đơn vị cũ nay thành bao nhiêu đơn vị mới."
+            },
+            "goi": "change_units([4,-6], [2,0.5], [[10,1]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([2.0, -12.0], 26.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "change_units([3,7], [1,1], [[2,9]]) · Ask what one old unit has become.",
+              "vi": "change_units([3,7], [1,1], [[2,9]]) · Bạn tự hỏi một đơn vị cũ nay thành bao nhiêu đơn vị mới."
+            },
+            "goi": "change_units([3,7], [1,1], [[2,9]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([3.0, 7.0], 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "change_units([8,1], [4,1], [[4,0],[-8,0]]) · Ask what one old unit has become.",
+              "vi": "change_units([8,1], [4,1], [[4,0],[-8,0]]) · Bạn tự hỏi một đơn vị cũ nay thành bao nhiêu đơn vị mới."
+            },
+            "goi": "change_units([8,1], [4,1], [[4,0],[-8,0]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([2.0, 1.0], 48.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "change_units([9], [3], []) · Ask what one old unit has become.",
+              "vi": "change_units([9], [3], []) · Bạn tự hỏi một đơn vị cũ nay thành bao nhiêu đơn vị mới."
+            },
+            "goi": "change_units([9], [3], [])",
+            "saiSo": 1e-8,
+            "mongDoi": "([3.0], 0.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Bigger numbers need smaller weights.|||Số đo lớn lên thì hệ số phải nhỏ đi."
+        },
+        {
+          "loi": "Report the worst row by size, whatever the direction.|||Bạn báo hàng lệch nhiều nhất, dù lệch về phía nào."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-3-3-aggregation",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-3-3-aggregation"
+  },
+  "exercises": [
+    {
+      "title": "Which way does the mean go?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>An aquarium records water readings as a table, one row per tank and one column per sensor. The keeper wants a number per sensor, a number per tank, and one number for the whole table.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>M.mean(axis=0).tolist()</code>, <code>M.sum(axis=1).tolist()</code>, <code>int(M.max())</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Thuỷ cung ghi số đo nước thành bảng, mỗi bể một hàng, mỗi cảm biến một cột. Người chăm cá cần một số cho từng cảm biến, một số cho từng bể và một số cho cả bảng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>M.mean(axis=0).tolist()</code>, <code>M.sum(axis=1).tolist()</code>, <code>int(M.max())</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Name the axis that disappears.|||Bạn gọi tên trục sẽ biến mất.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import numpy as np\nM = np.array([[2, 4], [6, 8], [10, 12]])\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import numpy as np\nM = np.array([[2, 4], [6, 8], [10, 12]])\n\ndef predict():\n    return ([6.0, 8.0], [6, 14, 22], 12)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two sensors give two means and three tanks give three sums. The length of the answer tells you which axis remained. Standardising with the wrong axis would mix sensors that use different units, and the code would not complain.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai cảm biến cho 2 trung bình, ba bể cho 3 tổng. Độ dài kết quả cho biết trục nào còn lại. Nếu chuẩn hoá nhầm trục thì các cảm biến khác đơn vị bị trộn vào nhau mà chương trình vẫn chạy êm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · M.mean(axis=0).tolist() · Name the axis that disappears.",
+              "vi": "predict()[0] · M.mean(axis=0).tolist() · Bạn gọi tên trục sẽ biến mất."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "[6.0, 8.0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · M.sum(axis=1).tolist() · Name the axis that disappears.",
+              "vi": "predict()[1] · M.sum(axis=1).tolist() · Bạn gọi tên trục sẽ biến mất."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "[6, 14, 22]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · int(M.max()) · Name the axis that disappears.",
+              "vi": "predict()[2] · int(M.max()) · Bạn gọi tên trục sẽ biến mất."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "12"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Name the axis that disappears.",
+              "vi": "predict() · Bạn gọi tên trục sẽ biến mất."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "([6.0, 8.0], [6, 14, 22], 12)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "axis=0 walks down the rows and leaves the columns.|||axis=0 đi dọc các hàng và để lại các cột."
+        },
+        {
+          "loi": "axis=1 leaves one sum per tank.|||axis=1 để lại một tổng cho mỗi bể."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A sensor that skipped a day",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A silkworm house has gaps in its readings. A helper replaced each gap with 0 and the averages collapsed. The house wants averages over real readings only, then a table centred on them.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>centre(table)</code> in <code>main.py</code>. table is a nonempty list of rows with equal length. A missing reading is None. Every column has at least one real reading.</li>\n  <li>For each column compute the mean and the count of its real readings.</li>\n  <li>Build a centred table: a real reading becomes reading - mean of its column, and a missing one becomes 0.0.</li>\n  <li>Return (list of means as floats, list of counts as ints, centred table as rows of floats).</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import centre; print(centre([[20,5],[None,7],[26,None]]))\"</code>. Expect <code>([23.0, 6.0], [2, 2], [[-3.0, -1.0], [0.0, 1.0], [3.0, 0.0]])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà nuôi tằm có vài ô số đo bị trống. Người phụ việc điền số 0 vào ô trống và trung bình tụt hẳn xuống. Chủ nhà muốn lấy trung bình trên số đo thật, rồi dựng bảng đã trừ trung bình.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>centre(table)</code> trong <code>main.py</code>. table là danh sách không rỗng gồm các hàng dài bằng nhau. Ô trống là None. Cột nào cũng có ít nhất 1 số đo thật.</li>\n  <li>Với mỗi cột, bạn tính trung bình và số lượng của các số đo thật.</li>\n  <li>Dựng bảng đã trừ trung bình: số đo thật thành số đo - trung bình của cột, ô trống thành 0.0.</li>\n  <li>Trả tuple (danh sách trung bình kiểu float, danh sách số lượng kiểu int, bảng đã trừ gồm các hàng kiểu float).</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import centre; print(centre([[20,5],[None,7],[26,None]]))\"</code>. Kết quả cần thấy là <code>([23.0, 6.0], [2, 2], [[-3.0, -1.0], [0.0, 1.0], [3.0, 0.0]])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "centre([[20,5],[None,7],[26,None]])",
+          "output": "([23.0, 6.0], [2, 2], [[-3.0, -1.0], [0.0, 1.0], [3.0, 0.0]])",
+          "explanation": null
+        },
+        {
+          "input": "centre([[1,2],[3,4]])",
+          "output": "([2.0, 3.0], [2, 2], [[-1.0, -1.0], [1.0, 1.0]])",
+          "explanation": null
+        },
+        {
+          "input": "centre([[None,0,9],[4,0,None]])",
+          "output": "([4.0, 0.0, 9.0], [1, 2, 1], [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0]])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Count the real readings before dividing.|||Bạn đếm số đo thật trước khi chia.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def centre(table):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def centre(table):\n    import numpy as np\n    A = np.array(table, dtype=float)\n    means = np.nanmean(A, axis=0)\n    counts = (~np.isnan(A)).sum(axis=0)\n    centred = np.where(np.isnan(A), 0.0, A-means)\n    return means.tolist(), counts.tolist(), centred.tolist()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first column averages 23 over two real readings, not 15.33 over three. Centring gives a gap the value of an average day, which is a choice and not a fact. Keep a flag column for gaps and learn the means from training days only.</p>",
+      "solutionExplanationHtmlVi": "<p>Cột đầu có trung bình 23 trên 2 số đo thật, không phải 15,33 khi chia cho 3. Sau khi trừ, ô trống mang giá trị của một ngày trung bình, và đó là lựa chọn của mình chứ không phải sự thật. Nhà nuôi tằm nên giữ một cột đánh dấu ô trống và chỉ học trung bình từ các ngày dùng để học.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "centre([[20,5],[None,7],[26,None]]) · Count the real readings before dividing.",
+              "vi": "centre([[20,5],[None,7],[26,None]]) · Bạn đếm số đo thật trước khi chia."
+            },
+            "goi": "centre([[20,5],[None,7],[26,None]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([23.0, 6.0], [2, 2], [[-3.0, -1.0], [0.0, 1.0], [3.0, 0.0]])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "centre([[1,2],[3,4]]) · Count the real readings before dividing.",
+              "vi": "centre([[1,2],[3,4]]) · Bạn đếm số đo thật trước khi chia."
+            },
+            "goi": "centre([[1,2],[3,4]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([2.0, 3.0], [2, 2], [[-1.0, -1.0], [1.0, 1.0]])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "centre([[None,0,9],[4,0,None]]) · Count the real readings before dividing.",
+              "vi": "centre([[None,0,9],[4,0,None]]) · Bạn đếm số đo thật trước khi chia."
+            },
+            "goi": "centre([[None,0,9],[4,0,None]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([4.0, 0.0, 9.0], [1, 2, 1], [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0]])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "centre([[8]]) · Count the real readings before dividing.",
+              "vi": "centre([[8]]) · Bạn đếm số đo thật trước khi chia."
+            },
+            "goi": "centre([[8]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([8.0], [1], [[0.0]])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A gap is not a reading of 0.|||Ô trống không phải là số đo bằng 0."
+        },
+        {
+          "loi": "Average down each column.|||Bạn lấy trung bình dọc từng cột."
+        },
+        {
+          "loi": "A real reading of 0 still counts.|||Số đo thật bằng 0 vẫn được đếm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two accuracies in one bird table",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A bird station lets a program name birds from their songs. The volunteer divided the table the wrong way and praised the program for a species it often misses.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>bird_rates(table)</code> in <code>main.py</code>. table is a square list of rows of counts. Row i holds the recordings whose true species is i, column j those that the program named j.</li>\n  <li>For species i, found is table[i][i] divided by the total of row i, and trusted is table[i][i] divided by the total of column i.</li>\n  <li>Return (list of found values, list of trusted values). Use None where the total is 0. The table has at least one species.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import bird_rates; print(bird_rates([[8,2],[6,4]]))\"</code>. Expect <code>([0.8, 0.4], [0.5714285714285714, 0.6666666666666666])</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trạm quan sát chim cho chương trình đoán loài qua tiếng hót. Tình nguyện viên chia bảng nhầm chiều nên khen chương trình ở đúng loài nó hay bỏ sót.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>bird_rates(table)</code> trong <code>main.py</code>. table là bảng vuông gồm các hàng số đếm. Hàng i chứa các bản thu có loài thật là i, cột j chứa các bản thu được chương trình gọi là j.</li>\n  <li>Với loài i, found bằng table[i][i] chia cho tổng của hàng i, trusted bằng table[i][i] chia cho tổng của cột i.</li>\n  <li>Trả tuple (danh sách found, danh sách trusted). Tổng nào bằng 0 thì ghi None ở vị trí đó. Bảng có ít nhất 1 loài.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import bird_rates; print(bird_rates([[8,2],[6,4]]))\"</code>. Kết quả cần thấy là <code>([0.8, 0.4], [0.5714285714285714, 0.6666666666666666])</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "bird_rates([[8,2],[6,4]])",
+          "output": "([0.8, 0.4], [0.5714285714285714, 0.6666666666666666])",
+          "explanation": null
+        },
+        {
+          "input": "bird_rates([[5,0,0],[1,3,0],[2,0,0]])",
+          "output": "([1.0, 0.75, 0.0], [0.625, 1.0, None])",
+          "explanation": null
+        },
+        {
+          "input": "bird_rates([[0,0],[1,3]])",
+          "output": "([None, 0.75], [0.0, 1.0])",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Say aloud what a row means before you add it up.|||Bạn nói thành lời mỗi hàng nghĩa là gì rồi mới cộng.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def bird_rates(table):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def bird_rates(table):\n    import numpy as np\n    T = np.array(table)\n    right = np.diag(T)\n    def divide(total):\n        return [int(r)/int(n) if n else None for r, n in zip(right, total)]\n    return divide(T.sum(axis=1)), divide(T.sum(axis=0))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The program finds 80 percent of the first species and only 40 percent of the second. An overall accuracy of 60 percent would hide that. The station needs more songs of the rare species and a person who listens before a sighting is recorded.</p>",
+      "solutionExplanationHtmlVi": "<p>Chương trình tìm ra 80 phần trăm loài thứ nhất nhưng chỉ 40 phần trăm loài thứ hai. Tỷ lệ đúng chung 60 phần trăm sẽ che mất điều đó. Trạm cần thêm tiếng hót của loài hiếm và cần người nghe lại trước khi ghi nhận.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bird_rates([[8,2],[6,4]]) · Say aloud what a row means before you add it up.",
+              "vi": "bird_rates([[8,2],[6,4]]) · Bạn nói thành lời mỗi hàng nghĩa là gì rồi mới cộng."
+            },
+            "goi": "bird_rates([[8,2],[6,4]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.8, 0.4], [0.5714285714285714, 0.6666666666666666])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bird_rates([[5,0,0],[1,3,0],[2,0,0]]) · Say aloud what a row means before you add it up.",
+              "vi": "bird_rates([[5,0,0],[1,3,0],[2,0,0]]) · Bạn nói thành lời mỗi hàng nghĩa là gì rồi mới cộng."
+            },
+            "goi": "bird_rates([[5,0,0],[1,3,0],[2,0,0]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([1.0, 0.75, 0.0], [0.625, 1.0, None])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bird_rates([[0,0],[1,3]]) · Say aloud what a row means before you add it up.",
+              "vi": "bird_rates([[0,0],[1,3]]) · Bạn nói thành lời mỗi hàng nghĩa là gì rồi mới cộng."
+            },
+            "goi": "bird_rates([[0,0],[1,3]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([None, 0.75], [0.0, 1.0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "bird_rates([[7]]) · Say aloud what a row means before you add it up.",
+              "vi": "bird_rates([[7]]) · Bạn nói thành lời mỗi hàng nghĩa là gì rồi mới cộng."
+            },
+            "goi": "bird_rates([[7]])",
+            "saiSo": 1e-8,
+            "mongDoi": "([1.0], [1.0])"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "found uses the row of the true species.|||found chia cho hàng của loài thật."
+        },
+        {
+          "loi": "Do not divide every species by the grand total.|||Không chia mọi loài cho tổng cả bảng."
+        },
+        {
+          "loi": "A total of 0 gives no rate.|||Tổng bằng 0 thì chưa có tỷ lệ."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

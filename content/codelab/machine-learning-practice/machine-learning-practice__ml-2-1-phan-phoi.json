@@ -1,0 +1,372 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-2-1-phan-phoi",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-2-1-phan-phoi"
+  },
+  "exercises": [
+    {
+      "title": "One jam at the cash machine",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A bank branch records how long five customers waited. One machine jam made a customer wait 30 minutes. The team needs a constant guess that a future model must beat.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>(mean, median)</code>, <code>total_error(median)</code>, <code>total_error(mean) &gt; total_error(median)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chi nhánh ngân hàng ghi thời gian chờ của 5 khách. Một lần kẹt máy làm 1 khách chờ tới 30 phút. Đội cần một con số đoán cố định để mô hình sau này phải vượt qua.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>(mean, median)</code>, <code>total_error(median)</code>, <code>total_error(mean) &gt; total_error(median)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Sort the waits and look at the middle one.|||Bạn xếp các lượt chờ rồi nhìn số ở giữa.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "minutes = [4, 5, 5, 6, 30]\nmean = sum(minutes)/len(minutes)\nmedian = sorted(minutes)[2]\ndef total_error(guess):\n    return sum(abs(x - guess) for x in minutes)\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "minutes = [4, 5, 5, 6, 30]\nmean = sum(minutes)/len(minutes)\nmedian = sorted(minutes)[2]\ndef total_error(guess):\n    return sum(abs(x - guess) for x in minutes)\n\ndef predict():\n    return ((10.0, 5), 27, True)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Guessing 5 is wrong by 27 minutes in total, guessing 10 by 40. For absolute error, the median is the harder constant to beat. A model must be compared with it on new customers, and the jam deserves its own investigation.</p>",
+      "solutionExplanationHtmlVi": "<p>Đoán 5 thì lệch tổng cộng 27 phút, đoán 10 thì lệch 40. Với sai số tuyệt đối, trung vị là mốc cố định khó vượt hơn. Mô hình phải thắng mốc này trên khách mới, còn lần kẹt máy cần được tìm nguyên nhân riêng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · (mean, median) · Sort the waits and look at the middle one.",
+              "vi": "predict()[0] · (mean, median) · Bạn xếp các lượt chờ rồi nhìn số ở giữa."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "(10.0, 5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · total_error(median) · Sort the waits and look at the middle one.",
+              "vi": "predict()[1] · total_error(median) · Bạn xếp các lượt chờ rồi nhìn số ở giữa."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "27"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · total_error(mean) > total_error(median) · Sort the waits and look at the middle one.",
+              "vi": "predict()[2] · total_error(mean) > total_error(median) · Bạn xếp các lượt chờ rồi nhìn số ở giữa."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Sort the waits and look at the middle one.",
+              "vi": "predict() · Bạn xếp các lượt chờ rồi nhìn số ở giữa."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "((10.0, 5), 27, True)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The jam pulls the mean up, not the median.|||Lần kẹt kéo trung bình lên, còn trung vị đứng yên."
+        },
+        {
+          "loi": "Add all five distances.|||Bạn cộng đủ 5 khoảng lệch."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two rulers in the salt field",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>Two engineers scale the same brine reading and get different numbers. One used numpy with its default setting, the other used pandas. The salt field wants to see both before choosing one.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>two_rulers(train, reading)</code> in <code>main.py</code>. train is a list of numbers. The scaled value is (reading - mean of train) / standard deviation of train.</li>\n  <li>The standard deviation is the square root of S/d, where S is the sum of squared distances to the mean. The numpy default uses d = n. The pandas default uses d = n - 1. n is the number of values in train.</li>\n  <li>Return (scaled value with d = n, scaled value with d = n - 1) as two floats. Return None when train has fewer than two values or all its values are equal.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import two_rulers; print(two_rulers([2,4,4,4,5,5,7,9], 9))\"</code>. Expect <code>(2.0, 1.8708286933869707)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hai kỹ sư chuẩn hoá cùng một số đo nước chạt mà ra hai kết quả. Một người dùng numpy với thiết lập mặc định, người kia dùng pandas. Chủ ruộng muối muốn xem cả hai trước khi chọn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>two_rulers(train, reading)</code> trong <code>main.py</code>. train là danh sách số. Giá trị đã chuẩn hoá bằng (reading - trung bình của train) / độ lệch chuẩn của train.</li>\n  <li>Độ lệch chuẩn là căn bậc hai của S/d, S là tổng bình phương khoảng lệch so với trung bình. Mặc định của numpy dùng d = n. Mặc định của pandas dùng d = n - 1. n là số giá trị trong train.</li>\n  <li>Trả tuple (giá trị chuẩn hoá với d = n, giá trị chuẩn hoá với d = n - 1) gồm 2 float. train có ít hơn 2 giá trị hoặc mọi giá trị bằng nhau thì trả None.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import two_rulers; print(two_rulers([2,4,4,4,5,5,7,9], 9))\"</code>. Kết quả cần thấy là <code>(2.0, 1.8708286933869707)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "two_rulers([2,4,4,4,5,5,7,9], 9)",
+          "output": "(2.0, 1.8708286933869707)",
+          "explanation": null
+        },
+        {
+          "input": "two_rulers([1,3], 5)",
+          "output": "(3.0, 2.1213203435596424)",
+          "explanation": null
+        },
+        {
+          "input": "two_rulers([10,20,30], 20)",
+          "output": "(0.0, 0.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compute the sum of squared distances once and divide it twice.|||Bạn tính tổng bình phương một lần rồi chia theo 2 cách.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def two_rulers(train, reading):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def two_rulers(train, reading):\n    import numpy as np\n    if len(set(train)) < 2:\n        return None\n    a = np.array(train, float)\n    gap = reading-a.mean()\n    return float(gap/a.std()), float(gap/a.std(ddof=1))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>With eight readings the two scales differ by about 6 percent. Neither is a disaster, but a model trained with one and served with the other sees shifted inputs. Save the fitted scaler and use that same object in the field.</p>",
+      "solutionExplanationHtmlVi": "<p>Với 8 số đo, hai thang lệch nhau khoảng 6 phần trăm. Cách nào cũng dùng được, nhưng học bằng thang này rồi chạy bằng thang kia thì đầu vào bị lệch. Bạn nên lưu bộ chuẩn hoá đã học và dùng đúng nó ngoài ruộng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two_rulers([2,4,4,4,5,5,7,9], 9) · Compute the sum of squared distances once and divide it twice.",
+              "vi": "two_rulers([2,4,4,4,5,5,7,9], 9) · Bạn tính tổng bình phương một lần rồi chia theo 2 cách."
+            },
+            "goi": "two_rulers([2,4,4,4,5,5,7,9], 9)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 1.8708286933869707)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two_rulers([1,3], 5) · Compute the sum of squared distances once and divide it twice.",
+              "vi": "two_rulers([1,3], 5) · Bạn tính tổng bình phương một lần rồi chia theo 2 cách."
+            },
+            "goi": "two_rulers([1,3], 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "(3.0, 2.1213203435596424)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two_rulers([10,20,30], 20) · Compute the sum of squared distances once and divide it twice.",
+              "vi": "two_rulers([10,20,30], 20) · Bạn tính tổng bình phương một lần rồi chia theo 2 cách."
+            },
+            "goi": "two_rulers([10,20,30], 20)",
+            "saiSo": 1e-8,
+            "mongDoi": "(0.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two_rulers([6,8], 3) · Compute the sum of squared distances once and divide it twice.",
+              "vi": "two_rulers([6,8], 3) · Bạn tính tổng bình phương một lần rồi chia theo 2 cách."
+            },
+            "goi": "two_rulers([6,8], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(-4.0, -2.82842712474619)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two_rulers([7,7,7], 9) · Compute the sum of squared distances once and divide it twice.",
+              "vi": "two_rulers([7,7,7], 9) · Bạn tính tổng bình phương một lần rồi chia theo 2 cách."
+            },
+            "goi": "two_rulers([7,7,7], 9)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two_rulers([5], 5) · Compute the sum of squared distances once and divide it twice.",
+              "vi": "two_rulers([5], 5) · Bạn tính tổng bình phương một lần rồi chia theo 2 cách."
+            },
+            "goi": "two_rulers([5], 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "None"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The second engineer divides by n - 1.|||Kỹ sư thứ hai chia cho n - 1."
+        },
+        {
+          "loi": "The mean comes from train only.|||Trung bình chỉ lấy từ train."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The climber who does not exist",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A climbing gym plans staff around the average visit. Children stay briefly and club members stay for hours, so the manager suspects that almost nobody makes an average visit.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>visits(rows, near)</code> in <code>main.py</code>. rows is a nonempty list of (group name, minutes). near is a positive number.</li>\n  <li>Return (overall mean, group means, share near). group means is a dict from group name to the mean minutes of that group. share near is the fraction of rows whose minutes differ from the overall mean by at most near.</li>\n  <li>All means and the share are floats.</li>\n  <li>Already installed: pandas 3.0.2.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import visits; print(visits([('kid',20),('kid',30),('club',150),('club',160)], 40))\"</code>. Expect <code>(90.0, {'club': 155.0, 'kid': 25.0}, 0.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phòng leo núi xếp nhân viên theo thời gian chơi trung bình. Trẻ em chơi rất ngắn, còn hội viên ở lại hàng giờ, nên quản lý ngờ rằng gần như chẳng ai chơi đúng mức trung bình.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>visits(rows, near)</code> trong <code>main.py</code>. rows là danh sách không rỗng gồm các cặp (tên nhóm, số phút). near là số dương.</li>\n  <li>Trả tuple (trung bình chung, trung bình từng nhóm, tỷ lệ ở gần). Trung bình từng nhóm là dict từ tên nhóm sang số phút trung bình của nhóm đó. Tỷ lệ ở gần là phần số dòng có số phút lệch trung bình chung không quá near.</li>\n  <li>Mọi trung bình và tỷ lệ đều là float.</li>\n  <li>Đã cài sẵn pandas 3.0.2.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import visits; print(visits([('kid',20),('kid',30),('club',150),('club',160)], 40))\"</code>. Kết quả cần thấy là <code>(90.0, {'club': 155.0, 'kid': 25.0}, 0.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "visits([('kid',20),('kid',30),('club',150),('club',160)], 40)",
+          "output": "(90.0, {'club': 155.0, 'kid': 25.0}, 0.0)",
+          "explanation": null
+        },
+        {
+          "input": "visits([('a',10),('b',20),('b',30)], 10)",
+          "output": "(20.0, {'a': 10.0, 'b': 25.0}, 1.0)",
+          "explanation": null
+        },
+        {
+          "input": "visits([('kid',10),('kid',10),('kid',10),('club',90)], 20)",
+          "output": "(30.0, {'club': 90.0, 'kid': 10.0}, 0.75)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Compare each visit with the overall mean, not with its group.|||Bạn so từng lượt với trung bình chung, không so với nhóm của nó.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def visits(rows, near):\n    import pandas as pd\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def visits(rows, near):\n    import pandas as pd\n    df = pd.DataFrame(rows, columns=['group', 'minutes'])\n    mean = df['minutes'].mean()\n    groups = df.groupby('group')['minutes'].mean().to_dict()\n    close = (df['minutes']-mean).abs() <= near\n    return float(mean), groups, float(close.mean())\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The mean is 90 minutes and nobody stays close to it. One single number hides two kinds of visitors. Before training a model, the gym should add the group as a column and check errors for each group.</p>",
+      "solutionExplanationHtmlVi": "<p>Trung bình là 90 phút mà không ai ở gần mức đó. Chỉ nhìn một con số thì không thấy có hai kiểu khách. Trước khi dạy mô hình, phòng tập nên thêm cột nhóm và xem sai số riêng của từng nhóm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "pandas"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "visits([('kid',20),('kid',30),('club',150),('club',160)], 40) · Compare each visit with the overall mean, not with its group.",
+              "vi": "visits([('kid',20),('kid',30),('club',150),('club',160)], 40) · Bạn so từng lượt với trung bình chung, không so với nhóm của nó."
+            },
+            "goi": "visits([('kid',20),('kid',30),('club',150),('club',160)], 40)",
+            "saiSo": 1e-8,
+            "mongDoi": "(90.0, {'club': 155.0, 'kid': 25.0}, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "visits([('a',10),('b',20),('b',30)], 10) · Compare each visit with the overall mean, not with its group.",
+              "vi": "visits([('a',10),('b',20),('b',30)], 10) · Bạn so từng lượt với trung bình chung, không so với nhóm của nó."
+            },
+            "goi": "visits([('a',10),('b',20),('b',30)], 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "(20.0, {'a': 10.0, 'b': 25.0}, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "visits([('kid',10),('kid',10),('kid',10),('club',90)], 20) · Compare each visit with the overall mean, not with its group.",
+              "vi": "visits([('kid',10),('kid',10),('kid',10),('club',90)], 20) · Bạn so từng lượt với trung bình chung, không so với nhóm của nó."
+            },
+            "goi": "visits([('kid',10),('kid',10),('kid',10),('club',90)], 20)",
+            "saiSo": 1e-8,
+            "mongDoi": "(30.0, {'club': 90.0, 'kid': 10.0}, 0.75)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "visits([('x',5)], 1) · Compare each visit with the overall mean, not with its group.",
+              "vi": "visits([('x',5)], 1) · Bạn so từng lượt với trung bình chung, không so với nhóm của nó."
+            },
+            "goi": "visits([('x',5)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(5.0, {'x': 5.0}, 1.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A distance exactly equal to near counts.|||Lệch đúng bằng near vẫn được tính."
+        },
+        {
+          "loi": "Weigh every visit once, not every group.|||Mỗi lượt chơi được tính một lần, không tính mỗi nhóm một lần."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

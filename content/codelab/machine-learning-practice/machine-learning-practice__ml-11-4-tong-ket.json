@@ -1,0 +1,356 @@
+{
+  "trackSlug": "machine-learning-practice",
+  "moduleSlug": "ml-11-4-tong-ket",
+  "lesson": {
+    "course": "machine-learning",
+    "slug": "ml-11-4-tong-ket"
+  },
+  "exercises": [
+    {
+      "title": "Explain the list to the captain",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A houseboat company flags bookings that may be cancelled. The captain asks two plain questions about each threshold: how many calls must we make, and how many cancellations will we catch?</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the data in <code>main.py</code>. Predict the results of <code>report(0.5)</code>, <code>report(0.3)</code>, <code>right/len(scores)</code> in that order. Return a tuple of 3 values from <code>predict()</code>. Keep the types and apply only the rounding shown.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code> to check the tuple.</li>\n</ul>",
+      "problemHtmlVi": "<p>Công ty nhà thuyền đánh dấu các phiếu có thể bị huỷ. Thuyền trưởng hỏi hai câu đơn giản về mỗi ngưỡng: phải gọi bao nhiêu cuộc và bắt được bao nhiêu phiếu huỷ?</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ dữ liệu trong <code>main.py</code>, bạn đoán kết quả của <code>report(0.5)</code>, <code>report(0.3)</code>, <code>right/len(scores)</code> theo thứ tự này. Hàm <code>predict()</code> trả tuple gồm 3 giá trị, giữ nguyên kiểu và chỉ làm tròn theo biểu thức đã cho.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code> để xem tuple vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Mark the flags under the scores for each limit.|||Bạn đánh dấu cờ dưới từng điểm số cho mỗi ngưỡng.",
+        "Check the type of each result before you put it in the tuple.|||Bạn kiểm kiểu của từng kết quả trước khi đặt vào tuple."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "scores = [0.9, 0.6, 0.35, 0.3, 0.1]\ncancelled = [1, 0, 1, 0, 1]\ndef report(limit):\n    flags = [s >= limit for s in scores]\n    found = sum(f and c == 1 for f, c in zip(flags, cancelled))\n    return sum(flags), found\nright = sum((s >= 0.5) == (c == 1) for s, c in zip(scores, cancelled))\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "scores = [0.9, 0.6, 0.35, 0.3, 0.1]\ncancelled = [1, 0, 1, 0, 1]\ndef report(limit):\n    flags = [s >= limit for s in scores]\n    found = sum(f and c == 1 for f, c in zip(flags, cancelled))\n    return sum(flags), found\nright = sum((s >= 0.5) == (c == 1) for s, c in zip(scores, cancelled))\n\ndef predict():\n    return ((2, 1), (4, 2), 0.4)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Lowering the limit doubles the calls and finds one more cancellation, and one with score 0.1 still slips through. Accuracy answers neither question of the captain. Report calls, catches and misses together, on bookings that were not used to choose the limit.</p>",
+      "solutionExplanationHtmlVi": "<p>Hạ ngưỡng làm số cuộc gọi tăng gấp đôi và bắt thêm 1 phiếu huỷ, còn phiếu có điểm 0,1 vẫn lọt. Độ chính xác chẳng trả lời câu nào của thuyền trưởng. Bạn hãy báo số cuộc gọi, số bắt được và số bỏ sót cùng nhau, trên các phiếu chưa dùng để chọn ngưỡng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · report(0.5) · Mark the flags under the scores for each limit.",
+              "vi": "predict()[0] · report(0.5) · Bạn đánh dấu cờ dưới từng điểm số cho mỗi ngưỡng."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · report(0.3) · Mark the flags under the scores for each limit.",
+              "vi": "predict()[1] · report(0.3) · Bạn đánh dấu cờ dưới từng điểm số cho mỗi ngưỡng."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "(4, 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · right/len(scores) · Mark the flags under the scores for each limit.",
+              "vi": "predict()[2] · right/len(scores) · Bạn đánh dấu cờ dưới từng điểm số cho mỗi ngưỡng."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "0.4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Mark the flags under the scores for each limit.",
+              "vi": "predict() · Bạn đánh dấu cờ dưới từng điểm số cho mỗi ngưỡng."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "((2, 1), (4, 2), 0.4)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A score equal to the limit is flagged too.|||Điểm bằng đúng ngưỡng cũng được đánh dấu."
+        },
+        {
+          "loi": "Accuracy counts all five bookings.|||Độ chính xác tính trên cả 5 phiếu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Ten calls a day",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>An eye clinic can phone a fixed number of patients per day. The report proudly says that the list finds most missed visits, but on quiet days the nurse calls almost everybody anyway.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>call_plan(rows, per_day)</code> in <code>main.py</code>. rows is a nonempty list of (day, created, id, score, missed), missed is 0 or 1 and all ids are different strings. per_day is a positive int.</li>\n  <li>For each day call the per_day rows with the highest score. Ties go to the smaller created, then to the id that comes first alphabetically. When a day has fewer rows, call all of them.</li>\n  <li>Return (calls, found, share, luck). calls is the total number of calls. found is the number of called rows with missed 1. share is found divided by all rows with missed 1, or 0.0 when there are none.</li>\n  <li>luck is calls divided by the number of rows, the share that random calls would reach on average.</li>\n  <li>Keep full precision. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import call_plan; print(call_plan([(1,5,'a',0.9,1),(1,3,'b',0.4,0),(1,2,'c',0.4,1),(1,9,'d',0.1,1),(2,1,'e',0.2,0),(3,4,'f',0.7,0),(3,4,'g',0.7,1),(3,8,'h',0.3,0)], 2))\"</code>. Expect <code>(5, 3, 0.75, 0.625)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phòng khám mắt mỗi ngày chỉ gọi được một số bệnh nhân nhất định. Báo cáo khoe danh sách tìm được phần lớn ca vắng, trong khi ngày vắng khách thì y tá gọi gần hết mọi người.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>call_plan(rows, per_day)</code> trong <code>main.py</code>. rows là danh sách không rỗng gồm bộ năm (day, created, id, score, missed), missed là 0 hoặc 1 và các id là chuỗi khác nhau. per_day là số nguyên dương.</li>\n  <li>Mỗi ngày, gọi per_day dòng có score cao nhất. Bằng điểm thì ưu tiên created nhỏ hơn, rồi tới id đứng trước theo bảng chữ cái. Ngày nào có ít dòng hơn thì gọi hết.</li>\n  <li>Trả tuple (calls, found, share, luck). calls là tổng số cuộc gọi. found là số dòng được gọi có missed bằng 1. share bằng found chia cho số dòng có missed bằng 1, chẳng có dòng nào như vậy thì là 0.0.</li>\n  <li>luck bằng calls chia cho tổng số dòng, là tỷ lệ mà gọi ngẫu nhiên đạt được tính trung bình.</li>\n  <li>Bạn giữ nguyên độ chính xác và trả về giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import call_plan; print(call_plan([(1,5,'a',0.9,1),(1,3,'b',0.4,0),(1,2,'c',0.4,1),(1,9,'d',0.1,1),(2,1,'e',0.2,0),(3,4,'f',0.7,0),(3,4,'g',0.7,1),(3,8,'h',0.3,0)], 2))\"</code>. Kết quả cần thấy là <code>(5, 3, 0.75, 0.625)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "call_plan([(1,5,'a',0.9,1),(1,3,'b',0.4,0),(1,2,'c',0.4,1),(1,9,'d',0.1,1),(2,1,'e',0.2,0),(3,4,'f',0.7,0),(3,4,'g',0.7,1),(3,8,'h',0.3,0)], 2)",
+          "output": "(5, 3, 0.75, 0.625)",
+          "explanation": null
+        },
+        {
+          "input": "call_plan([(1,1,'b',0.5,1),(1,1,'a',0.5,0)], 1)",
+          "output": "(1, 0, 0.0, 0.5)",
+          "explanation": null
+        },
+        {
+          "input": "call_plan([(4,1,'x',0.2,0),(5,1,'y',0.1,0)], 3)",
+          "output": "(2, 0, 0.0, 1.0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Make one ordered list for every day.|||Bạn lập một danh sách có thứ tự cho mỗi ngày.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def call_plan(rows, per_day):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def call_plan(rows, per_day):\n    days = {}\n    for row in rows:\n        days.setdefault(row[0], []).append(row)\n    called = []\n    for group in days.values():\n        group.sort(key=lambda r: (-r[3], r[1], r[2]))\n        called += group[:per_day]\n    found = sum(r[4] for r in called)\n    total = sum(r[4] for r in rows)\n    return len(called), found, found/total if total else 0.0, len(called)/len(rows)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The list finds 75 percent of the missed visits, and random calling would reach about 62.5 percent with the same effort. The gap is the real value of the model. The clinic should also ask whether a phone call changes anything, which only a careful trial can show.</p>",
+      "solutionExplanationHtmlVi": "<p>Danh sách tìm được 75% số ca vắng, còn gọi ngẫu nhiên với cùng công sức đạt khoảng 62,5%. Phần chênh mới là giá trị thật của mô hình. Phòng khám cũng nên hỏi cuộc gọi có thay đổi được gì không, điều đó chỉ một đợt thử cẩn thận mới cho biết.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "call_plan([(1,5,'a',0.9,1),(1,3,'b',0.4,0),(1,2,'c',0.4,1),(1,9,'d',0.1,1),(2,1,'e',0.2,0),(3,4,'f',0.7,0),(3,4,'g',0.7,1),(3,8,'h',0.3,0)], 2) · Make one ordered list for every day.",
+              "vi": "call_plan([(1,5,'a',0.9,1),(1,3,'b',0.4,0),(1,2,'c',0.4,1),(1,9,'d',0.1,1),(2,1,'e',0.2,0),(3,4,'f',0.7,0),(3,4,'g',0.7,1),(3,8,'h',0.3,0)], 2) · Bạn lập một danh sách có thứ tự cho mỗi ngày."
+            },
+            "goi": "call_plan([(1,5,'a',0.9,1),(1,3,'b',0.4,0),(1,2,'c',0.4,1),(1,9,'d',0.1,1),(2,1,'e',0.2,0),(3,4,'f',0.7,0),(3,4,'g',0.7,1),(3,8,'h',0.3,0)], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(5, 3, 0.75, 0.625)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "call_plan([(1,1,'b',0.5,1),(1,1,'a',0.5,0)], 1) · Make one ordered list for every day.",
+              "vi": "call_plan([(1,1,'b',0.5,1),(1,1,'a',0.5,0)], 1) · Bạn lập một danh sách có thứ tự cho mỗi ngày."
+            },
+            "goi": "call_plan([(1,1,'b',0.5,1),(1,1,'a',0.5,0)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, 0, 0.0, 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "call_plan([(4,1,'x',0.2,0),(5,1,'y',0.1,0)], 3) · Make one ordered list for every day.",
+              "vi": "call_plan([(4,1,'x',0.2,0),(5,1,'y',0.1,0)], 3) · Bạn lập một danh sách có thứ tự cho mỗi ngày."
+            },
+            "goi": "call_plan([(4,1,'x',0.2,0),(5,1,'y',0.1,0)], 3)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 0, 0.0, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "call_plan([(1,2,'a',0.6,0),(1,1,'z',0.6,1),(1,3,'k',0.8,1)], 2) · Make one ordered list for every day.",
+              "vi": "call_plan([(1,2,'a',0.6,0),(1,1,'z',0.6,1),(1,3,'k',0.8,1)], 2) · Bạn lập một danh sách có thứ tự cho mỗi ngày."
+            },
+            "goi": "call_plan([(1,2,'a',0.6,0),(1,1,'z',0.6,1),(1,3,'k',0.8,1)], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 2, 1.0, 0.6666666666666666)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "call_plan([(1,1,'a',0.9,1),(1,2,'b',0.8,1),(2,1,'c',0.1,0),(2,2,'d',0.05,1)], 1) · Make one ordered list for every day.",
+              "vi": "call_plan([(1,1,'a',0.9,1),(1,2,'b',0.8,1),(2,1,'c',0.1,0),(2,2,'d',0.05,1)], 1) · Bạn lập một danh sách có thứ tự cho mỗi ngày."
+            },
+            "goi": "call_plan([(1,1,'a',0.9,1),(1,2,'b',0.8,1),(2,1,'c',0.1,0),(2,2,'d',0.05,1)], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 1, 0.3333333333333333, 0.5)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The limit is per day, not for the whole list.|||Giới hạn tính theo từng ngày, không tính cho cả danh sách."
+        },
+        {
+          "loi": "Older bookings go first on a tie.|||Bằng điểm thì phiếu tạo trước được gọi trước."
+        },
+        {
+          "loi": "Compare found with every missed visit.|||Bạn so số tìm được với mọi ca vắng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The tool library’s final report",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "machine-learning",
+        "python"
+      ],
+      "problemHtml": "<p>A tool library lends drills and ladders. It wants to remind the borrowers most likely to return late. You build the whole path: features from the past, a split by time, a simple rule beside a model, one choice, and one final report.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>tool_report(rows, dev_day, test_day, k)</code> in <code>main.py</code>. rows is a list of (day, member, length, late) sorted by day, late is 0 or 1. Days may repeat.</li>\n  <li>For each row, past means the rows of the same member with a strictly smaller day. Its three features are [late rows in past/(number of past rows + 1), 1 if past is empty else 0, length].</li>\n  <li>Split: train has day &lt; dev_day, dev has dev_day &lt;= day &lt; test_day, test has day &gt;= test_day. All three parts contain both classes.</li>\n  <li>'rule' scores a row with its first feature. 'model' is make_pipeline(StandardScaler(), LogisticRegression()) fitted on the features of train, and its score is the probability of class 1.</li>\n  <li>Compute roc_auc_score of both on dev. Choose 'model' only when its AUC is strictly higher, otherwise 'rule'. If the model is chosen, fit a new pipeline on train and dev together.</li>\n  <li>On test, remind the k rows with the highest score, equal scores keep the order of rows. k is between 1 and the length of test.</li>\n  <li>Return (chosen name, rule AUC on dev, model AUC on dev, late rows reminded in test, late rows missed in test).</li>\n  <li>Use the installed packages scikit-learn with scikit-learn 1.8.0.</li>\n  <li>Round only the two AUC values with round(x, 3) at the very end. Return plain Python values.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import tool_report; print(tool_report([(d, 'ABCDE'[d%5], 1+(d*3)%7, int((d*3)%7 &gt; 3 or d%5 == 0)) for d in range(70)], 35, 52, 6))\"</code>. Expect <code>('model', 0.629, 0.909, 6, 2)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Thư viện dụng cụ cho mượn khoan và thang. Nơi này muốn nhắc trước những người dễ trả trễ nhất. Bạn dựng trọn đường đi: đặc trưng lấy từ quá khứ, chia theo thời gian, một luật đơn giản đứng cạnh mô hình, một lần chọn và một báo cáo cuối.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>tool_report(rows, dev_day, test_day, k)</code> trong <code>main.py</code>. rows là danh sách bộ bốn (day, member, length, late) đã xếp theo ngày, late là 0 hoặc 1. Ngày có thể trùng nhau.</li>\n  <li>Với mỗi dòng, quá khứ là các dòng của cùng người mượn có ngày nhỏ hơn hẳn. Ba đặc trưng của dòng là [số lần trễ trong quá khứ/(số dòng quá khứ + 1), 1 nếu quá khứ rỗng, ngược lại 0, length].</li>\n  <li>Cách chia: phần học có day &lt; dev_day, phần chọn có dev_day &lt;= day &lt; test_day, phần cuối có day &gt;= test_day. Cả ba phần đều có đủ hai lớp.</li>\n  <li>'rule' chấm mỗi dòng bằng đặc trưng đầu tiên. 'model' là make_pipeline(StandardScaler(), LogisticRegression()) học trên đặc trưng của phần học, điểm là xác suất của lớp 1.</li>\n  <li>Tính roc_auc_score của cả hai trên phần chọn. Chỉ chọn 'model' khi AUC của nó cao hơn hẳn, còn lại chọn 'rule'. Nếu chọn mô hình, học một pipeline mới trên phần học và phần chọn gộp lại.</li>\n  <li>Ở phần cuối, nhắc k dòng có điểm cao nhất, bằng điểm thì giữ thứ tự trong rows. k từ 1 tới số dòng của phần cuối.</li>\n  <li>Trả tuple (tên đã chọn, AUC của luật trên phần chọn, AUC của mô hình trên phần chọn, số ca trễ được nhắc ở phần cuối, số ca trễ bị bỏ sót ở phần cuối).</li>\n  <li>Bạn dùng các gói scikit-learn đã cài sẵn, với scikit-learn 1.8.0.</li>\n  <li>Bạn chỉ làm tròn hai giá trị AUC bằng round(x, 3) ở bước cuối rồi trả giá trị Python thông thường.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import tool_report; print(tool_report([(d, 'ABCDE'[d%5], 1+(d*3)%7, int((d*3)%7 &gt; 3 or d%5 == 0)) for d in range(70)], 35, 52, 6))\"</code>. Kết quả cần thấy là <code>('model', 0.629, 0.909, 6, 2)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "tool_report([(d, 'ABCDE'[d%5], 1+(d*3)%7, int((d*3)%7 > 3 or d%5 == 0)) for d in range(70)], 35, 52, 6)",
+          "output": "('model', 0.629, 0.909, 6, 2)",
+          "explanation": null
+        },
+        {
+          "input": "tool_report([(d//2, 'ABCD'[d%4], 1+(d*5)%3, int(d%4 == 1 or d%13 == 0)) for d in range(60)], 14, 22, 5)",
+          "output": "('rule', 0.818, 0.8, 4, 1)",
+          "explanation": null
+        },
+        {
+          "input": "tool_report([(d, 'PQR'[d%3], (d*4)%9, int(d%3 == 2 and d%4 > 0 or (d*4)%9 == 8)) for d in range(64)], 30, 46, 7)",
+          "output": "('model', 0.846, 0.923, 6, 0)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Build and check the features of one member before anything else.|||Bạn dựng và kiểm đặc trưng của một người mượn trước mọi việc khác.",
+        "Trace the first call, then try a smaller input.|||Bạn lần theo lời gọi đầu tiên rồi thử với dữ liệu ít hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def tool_report(rows, dev_day, test_day, k):\n    from sklearn.linear_model import LogisticRegression\n    from sklearn.metrics import roc_auc_score\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def tool_report(rows, dev_day, test_day, k):\n    from sklearn.linear_model import LogisticRegression\n    from sklearn.metrics import roc_auc_score\n    from sklearn.pipeline import make_pipeline\n    from sklearn.preprocessing import StandardScaler\n    def features(row):\n        past = [r[3] for r in rows if r[1] == row[1] and r[0] < row[0]]\n        return [sum(past)/(len(past)+1), int(not past), row[2]]\n    def fit(part):\n        pipe = make_pipeline(StandardScaler(), LogisticRegression())\n        return pipe.fit([features(r) for r in part], [r[3] for r in part])\n    def rule(part):\n        return [features(r)[0] for r in part]\n    def score(model, part):\n        return model.predict_proba([features(r) for r in part])[:, 1].tolist()\n    train = [r for r in rows if r[0] < dev_day]\n    dev = [r for r in rows if dev_day <= r[0] < test_day]\n    test = [r for r in rows if r[0] >= test_day]\n    y = [r[3] for r in dev]\n    a = float(roc_auc_score(y, rule(dev)))\n    b = float(roc_auc_score(y, score(fit(train), dev)))\n    chosen = 'model' if b > a else 'rule'\n    s = score(fit(train+dev), test) if b > a else rule(test)\n    order = sorted(range(len(test)), key=lambda i: -s[i])\n    caught = sum(test[i][3] for i in order[:k])\n    return chosen, round(a, 3), round(b, 3), caught, sum(r[3] for r in test)-caught\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The report shows the choice, both scores, and what the reminders would have caught and missed. That is enough for an honest meeting, not for a launch. Before that, check that late returns were really recorded by the next loan, watch new members, and test whether a reminder changes behaviour.</p>",
+      "solutionExplanationHtmlVi": "<p>Báo cáo cho thấy lựa chọn, cả hai điểm số, số ca trễ được nhắc và số ca bị sót. Chừng đó đủ cho một buổi họp trung thực, chưa đủ để đưa vào chạy. Trước đó, bạn cần kiểm ca trễ đã được ghi trước lần mượn kế tiếp hay chưa, để ý người mượn mới, và thử xem lời nhắc có đổi được thói quen không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "scikit-learn"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tool_report([(d, 'ABCDE'[d%5], 1+(d*3)%7, int((d*3)%7 > 3 or d%5 == 0)) for d in range(70)], 35, 52, 6) · Build and check the features of one member before anything else.",
+              "vi": "tool_report([(d, 'ABCDE'[d%5], 1+(d*3)%7, int((d*3)%7 > 3 or d%5 == 0)) for d in range(70)], 35, 52, 6) · Bạn dựng và kiểm đặc trưng của một người mượn trước mọi việc khác."
+            },
+            "goi": "tool_report([(d, 'ABCDE'[d%5], 1+(d*3)%7, int((d*3)%7 > 3 or d%5 == 0)) for d in range(70)], 35, 52, 6)",
+            "saiSo": 1e-8,
+            "mongDoi": "('model', 0.629, 0.909, 6, 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tool_report([(d//2, 'ABCD'[d%4], 1+(d*5)%3, int(d%4 == 1 or d%13 == 0)) for d in range(60)], 14, 22, 5) · Build and check the features of one member before anything else.",
+              "vi": "tool_report([(d//2, 'ABCD'[d%4], 1+(d*5)%3, int(d%4 == 1 or d%13 == 0)) for d in range(60)], 14, 22, 5) · Bạn dựng và kiểm đặc trưng của một người mượn trước mọi việc khác."
+            },
+            "goi": "tool_report([(d//2, 'ABCD'[d%4], 1+(d*5)%3, int(d%4 == 1 or d%13 == 0)) for d in range(60)], 14, 22, 5)",
+            "saiSo": 1e-8,
+            "mongDoi": "('rule', 0.818, 0.8, 4, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tool_report([(d, 'PQR'[d%3], (d*4)%9, int(d%3 == 2 and d%4 > 0 or (d*4)%9 == 8)) for d in range(64)], 30, 46, 7) · Build and check the features of one member before anything else.",
+              "vi": "tool_report([(d, 'PQR'[d%3], (d*4)%9, int(d%3 == 2 and d%4 > 0 or (d*4)%9 == 8)) for d in range(64)], 30, 46, 7) · Bạn dựng và kiểm đặc trưng của một người mượn trước mọi việc khác."
+            },
+            "goi": "tool_report([(d, 'PQR'[d%3], (d*4)%9, int(d%3 == 2 and d%4 > 0 or (d*4)%9 == 8)) for d in range(64)], 30, 46, 7)",
+            "saiSo": 1e-8,
+            "mongDoi": "('model', 0.846, 0.923, 6, 0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Today’s own result is not part of the past.|||Kết quả của chính hôm nay không thuộc quá khứ."
+        },
+        {
+          "loi": "Choose on dev, then open test once.|||Bạn chọn trên phần chọn rồi mới mở phần cuối một lần."
+        },
+        {
+          "loi": "Remind the highest scores first.|||Bạn nhắc người có điểm cao nhất trước."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

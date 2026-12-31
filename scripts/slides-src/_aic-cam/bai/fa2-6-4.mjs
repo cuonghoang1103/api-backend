@@ -113,7 +113,7 @@ them('do', 'Đếm và đo tuổi', [
   '{2}Kiểm lúc mười một giờ rưỡi, lấy ba mươi trừ mười tám ra {a}mười hai phút trễ.',
   'Nếu hàng rỗng thì chẳng có hạn để trừ, còn hạn ở tương lai sẽ cho số âm.',
   'Cả hai trường hợp đều chưa có việc trễ, nên mình báo độ trễ bằng không.'],
-  'How far past due is the earliest deadline?', term(110,240,1700,315,'health.py · overdue example',m.lam,['    …','    waited = now - db.scalar(oldest)'],{c:59})+b(1,chu(410,645,'3 stopped',m.do,70)+chu(1260,645,'23:18 → 23:30',m.lam,65))+b(2,md('a',chu(960,760,'30 − 18 = 12 min overdue',m.nau,60)+chu(960,895,'Empty or future only → no overdue jobs',m.luc,53))), 6);
+  'How far past due is the earliest deadline?', term(110,240,1700,315,'health.py · overdue example',m.lam,['    …','    waited = now - oldest if oldest else "no time"'],{c:59})+b(1,chu(410,645,'3 stopped',m.do,70)+chu(1260,645,'23:18 → 23:30',m.lam,65))+b(2,md('a',chu(960,760,'30 − 18 = 12 min overdue',m.nau,60)+chu(960,895,'Empty or future only → no overdue jobs',m.luc,53))), 6);
 
 them('cty', 'Ai xem khay riêng', [
   'Ở Sao Mai Express, mình hỏi nhóm trực xem khi có việc ngừng thử thì ai nhận thông báo.',

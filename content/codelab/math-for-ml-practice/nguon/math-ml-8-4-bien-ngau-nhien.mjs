@@ -8,7 +8,7 @@ export default modun('math-ml-8-4-bien-ngau-nhien',
     hoi: ['mean', 'mean_of_squares', 'mean_of_squares - mean ** 2'], dap: ['1.0', '10.0', '9.0'],
     sai: [['10 coins shared over ten fields.¦10 xu chia cho mười ô.', 0, '5.0'], ['Square first, then average: 100 / 10.¦Bình phương trước rồi mới lấy trung bình: 100 / 10.', 1, '1.0'], ['The average of the squares is 10, the square of the average is 1.¦Trung bình của bình phương là 10, bình phương của trung bình là 1.', 2, '0.0']],
     goiY: 'Nine fields add nothing. Only the golden one matters in both sums.¦Chín ô không góp gì. Trong cả hai tổng chỉ có ô vàng là đáng kể.',
-    gt: 'No spin ever pays 1 coin, and still 1 is the fair price of a spin. The variance of 9 (a typical distance of 3) says that single spins jump around a lot.¦Không lần quay nào trả 1 xu, vậy mà 1 xu vẫn là giá công bằng cho một lần quay. Phương sai 9 (khoảng cách điển hình là 3) cho biết từng lần quay nhảy rất mạnh.',
+    gt: 'No spin ever pays 1 coin, and still 1 is the fair price of a spin. The variance of 9 (a typical distance of 3) says that single spins jump around a lot.¦Chẳng lần quay nào trả đúng 1 xu, vậy mà 1 xu vẫn là giá công bằng cho một lần quay. Phương sai 9 (khoảng cách điển hình là 3) cho biết từng lần quay nhảy rất mạnh.',
     mau: 'the loss that we minimise in training is an expected value too: the average miss over all rows that could come.¦mất mát mà ta tối thiểu hoá khi huấn luyện cũng là một kỳ vọng: độ lệch trung bình trên mọi hàng có thể gặp.',
   }),
   viet({

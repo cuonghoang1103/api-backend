@@ -76,5 +76,5 @@ def tied(xs, ys):
 return [(a, b) for a, b in combinations(table, 2) if tied(table[a], table[b])]`,
     goiY: 'Write a helper that answers True or False for two lists. Then try all pairs of columns.¦Bạn viết một hàm con trả True hoặc False cho hai danh sách, rồi thử mọi cặp cột.',
     gt: 'Correlation only sees straight lines. Counting pairs sees every kind of tie between two columns. Yet the fourth test shows its limit: three columns can be tied together although no two of them are.¦Hệ số tương quan chỉ thấy đường thẳng. Đếm cặp thì thấy mọi kiểu liên hệ giữa hai cột. Tuy vậy, ca thứ tư cho thấy giới hạn của nó: ba cột có thể ràng buộc nhau dù không cặp nào phụ thuộc.',
-    mau: 'real tables are samples, so the equation is never met exactly. The chi-square test asks whether the difference is larger than chance would explain.¦bảng thật là mẫu lấy ngẫu nhiên nên đẳng thức không bao giờ khớp tuyệt đối. Kiểm định chi bình phương hỏi xem độ lệch có lớn hơn mức may rủi giải thích được không.',
+    mau: 'real tables are samples, so the equation is never met exactly. The chi-square test asks whether the difference is larger than chance would explain.¦bảng thật là mẫu lấy ngẫu nhiên nên đẳng thức không bao giờ khớp tuyệt đối. Kiểm định chi bình phương cho biết độ lệch đã vượt mức mà may rủi giải thích được hay chưa.',
   }));

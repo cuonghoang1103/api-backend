@@ -49,7 +49,7 @@
         }
       ],
       "solutionExplanationHtml": "<p>No spin ever pays 1 coin, and still 1 is the fair price of a spin. The variance of 9 (a typical distance of 3) says that single spins jump around a lot.</p>\n<p>Where this lives in a real model: the loss that we minimise in training is an expected value too: the average miss over all rows that could come.</p>",
-      "solutionExplanationHtmlVi": "<p>Không lần quay nào trả 1 xu, vậy mà 1 xu vẫn là giá công bằng cho một lần quay. Phương sai 9 (khoảng cách điển hình là 3) cho biết từng lần quay nhảy rất mạnh.</p>\n<p>Trong một mô hình thật: mất mát mà ta tối thiểu hoá khi huấn luyện cũng là một kỳ vọng: độ lệch trung bình trên mọi hàng có thể gặp.</p>",
+      "solutionExplanationHtmlVi": "<p>Chẳng lần quay nào trả đúng 1 xu, vậy mà 1 xu vẫn là giá công bằng cho một lần quay. Phương sai 9 (khoảng cách điển hình là 3) cho biết từng lần quay nhảy rất mạnh.</p>\n<p>Trong một mô hình thật: mất mát mà ta tối thiểu hoá khi huấn luyện cũng là một kỳ vọng: độ lệch trung bình trên mọi hàng có thể gặp.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {

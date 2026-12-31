@@ -49,17 +49,17 @@ return table`,
     mo: 'A radio program guesses the next word of a speaker. For each word that was really spoken you know the chance the program had given it. Good programs give high chances to what really happens.\nPerplexity sums this up in one number: between how many equally likely words did the program hesitate on average? If it always gave 1/8, the perplexity is 8. The formula: take the average of log(chance) over all words, turn the sign around, and apply exp.¦Một chương trình của đài đoán từ kế tiếp của người nói. Với mỗi từ được nói ra thật, bạn biết chương trình đã cho nó khả năng bao nhiêu. Chương trình giỏi cho khả năng cao với những gì thật sự xảy ra.\nPerplexity gom lại thành một con số: trung bình chương trình phân vân giữa bao nhiêu từ có khả năng như nhau? Nếu lúc nào nó cũng cho 1/8 thì perplexity là 8. Công thức: lấy trung bình của log(khả năng) trên mọi từ, đổi dấu, rồi áp exp.',
     spec: ['`speeches` is a list of speeches. Each is a list of chances between 0 and 1, one per spoken word. A speech may be empty, but there is at least one word in total.¦`speeches` là danh sách bài nói. Mỗi bài là danh sách khả năng từ 0 tới 1, mỗi từ đã nói một số. Có thể có bài rỗng, nhưng tổng cộng có ít nhất một từ.',
       'Every word counts the same, whichever speech it belongs to: pool all words before you average.¦Từ nào cũng nặng như nhau, dù thuộc bài nào: bạn gom hết các từ lại rồi mới lấy trung bình.',
-      "If any chance is 0, the program had called something impossible that really happened. Return `float('inf')` then.¦Nếu có khả năng bằng 0, tức là chương trình đã cho rằng một chuyện không thể xảy ra mà nó lại xảy ra. Khi đó bạn trả `float('inf')`.",
+      'If any chance is 0, the program had called something impossible that really happened, and no finite number describes that. Return `None` then.¦Nếu có khả năng bằng 0, tức là chương trình đã cho rằng một chuyện không thể xảy ra mà nó lại xảy ra. Không số hữu hạn nào tả được điều đó, nên bạn trả `None`.',
       'Return the perplexity as a float. By hand: chances 1/2 and 1/8. The logs average to log(1/4), because 1/2 × 1/8 = 1/16 and the square root of 1/16 is 1/4. So the perplexity is 4.¦Bạn trả perplexity, kiểu số thực. Tính tay: khả năng 1/2 và 1/8. Trung bình logarit là log(1/4), vì 1/2 × 1/8 = 1/16 và căn bậc hai của 1/16 là 1/4. Vậy perplexity bằng 4.'],
     ham: 'perplexity(speeches)',
     giai: `
 from math import exp, log
 words = [p for speech in speeches for p in speech]
 if 0 in words:
-    return float('inf')
+    return None
 return exp(-sum(log(p) for p in words) / len(words))`,
     ca: [['[[0.5, 0.125]]', '~4.0'], ['[[0.5], [0.125, 0.125, 0.125]]', '~5.6568542495', 'Three of the four words are hard. Averaging one result per speech would give 4 and hide that.¦Ba trong bốn từ là khó. Lấy trung bình mỗi bài một kết quả thì ra 4 và che mất điều đó.'], ['[[1.0], [], [0.25, 0.25]]', '~2.5198420998'],
-      ['[[0.9, 0.0], [0.5]]', 'inf', 'One impossible word that happened ruins everything.¦Chỉ một từ "không thể" mà lại xảy ra là hỏng tất cả.'], ['[[0.1] * 400]', '~10.0', 'Do not multiply 400 small numbers. The product becomes 0.¦Bạn đừng nhân 400 số nhỏ. Tích sẽ thành 0.']],
+      ['[[0.9, 0.0], [0.5]]', 'None', 'One impossible word that happened ruins everything.¦Chỉ một từ "không thể" mà lại xảy ra là hỏng tất cả.'], ['[[0.1] * 400]', '~10.0', 'Do not multiply 400 small numbers. The product becomes 0.¦Bạn đừng nhân 400 số nhỏ. Tích sẽ thành 0.']],
     sai: [['Pool the words first.¦Bạn gom các từ lại trước.', 'return exp(-sum(log(p) for p in words) / len(words))', 'full = [s for s in speeches if s]\nreturn exp(-sum(sum(log(p) for p in s) / len(s) for s in full) / len(full))'],
       ['Turn the sign around before exp.¦Bạn đổi dấu trước khi áp exp.', 'exp(-sum', 'exp(sum'],
       ['Divide by the number of words.¦Bạn chia cho số từ.', ' / len(words))', ')']],
@@ -68,7 +68,7 @@ import math
 from itertools import chain
 flat = list(chain.from_iterable(speeches))
 if min(flat) == 0:
-    return math.inf
+    return None
 # the same in bits: 2 to the power of the average surprise
 bits = math.fsum(-math.log2(p) for p in flat) / len(flat)
 return 2.0 ** bits`,

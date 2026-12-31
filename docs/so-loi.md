@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Web — Khoá học kể sự cố vận hành riêng của trang (WEB-144)
+- **Triệu chứng:** nhiều bài công khai kể sự cố, ngày giờ và cấu hình máy chủ thật của trang làm ví dụ.
+- **Nguyên nhân:** bài soạn từ sổ lỗi nội bộ, không có bước đổi thành tình huống giả định trước khi đăng.
+- **Cách sửa:** viết lại thành tình huống giả định ở System Design, Background Jobs và Software Architecture (commit cùng mục này). Kafka đã xong trước đó, các khoá hạ tầng khác làm tiếp theo đợt.
+- **Ảnh hưởng:** người đọc biết nhiều hơn mức cần thiết về cách trang vận hành. Kiến thức trong bài không sai.
+- **Bài học:** ví dụ lấy từ sự cố thật phải bỏ ngày, tên máy, nhà cung cấp và số đo riêng trước khi vào bài.
+
+### 31/12/2026 — Web — Khoá Kafka: bài 2.3, 4.3 và 4.4 thiếu điều kiện áp dụng từ Kafka 4.0–4.4 (WEB-107)
+- **Triệu chứng:** bài 2.3 ghi sai mức log và điều kiện lỗi khi số yêu cầu đang chờ vượt 5. Bài 4.3 mô tả giao thức giao dịch cũ. Bài 4.4 khẳng định chung rằng broker không theo dõi ACK từng tin và không có DLQ.
+- **Nguyên nhân:** bài lấy hành vi của một phiên bản giao thức hoặc một loại nhóm đọc làm quy tắc cho mọi trường hợp. Một số bảng và câu hỏi cũng bỏ qua điều kiện bầu leader khi bật ELR.
+- **Cách sửa:** đối chiếu [ProducerConfig 4.1](https://github.com/apache/kafka/blob/4.1.0/clients/src/main/java/org/apache/kafka/clients/producer/ProducerConfig.java#L533-L567), [KIP-890](https://kafka.apache.org/44/operations/transaction-protocol/) và [hướng dẫn nâng cấp](https://kafka.apache.org/44/getting-started/upgrade/). Sửa cả hai bản ngôn ngữ, ghi rõ demo dùng giao thức cũ, phân biệt consumer group với share group và đổi hai cờ sang `--command-property`.
+- **Ảnh hưởng:** người học có thể lọc nhầm log `WARN`, đoán sai lúc epoch tăng, bỏ sót DLQ của share group hoặc tưởng partition luôn ngừng phục vụ khi ISR trống.
+- **Bài học:** khi mô tả hành vi của Kafka, hãy ghi rõ phiên bản client, tính năng đang bật trên cụm và loại nhóm đọc. Đối chiếu cả ví dụ, bảng và lời giải quiz với các điều kiện đó.
+
 ### 31/12/2026 — Web — Khoá Git — bài công khai ghi danh tính thật của bạn cùng nhóm (WEB-143)
 - **Triệu chứng:** chương "Làm việc nhóm từ số 0" và bộ slide git-17 in họ tên, tài khoản GitHub của một người ngoài.
 - **Nguyên nhân:** chương viết từ chuyện thật và chép nguyên lệnh, không có bước đổi tên trước khi đăng.

@@ -3,7 +3,7 @@ const m = M; export const { canh, them } = taoCanh();
 // Bài 0.1 — hàng đợi, pub/sub, nhật ký. Số đo: Demo 1–3 của bài chữ (Demo 2 chạy trên Redis 8.2.2 thật). Share group: tài liệu Kafka 4.4 (KIP-932, dùng thật từ 4.2). Kiểm 31/12/2026.
 export const meta = { so: '0.1', slug: '00-03-mo-hinh-nhan-tin', web: 'kafka-0-1-mo-hinh', ten: 'Máy bấm số, cái loa và cuốn sổ', en: 'A ticket machine, a loudspeaker, a book', icon: '🎫', moc: 'Hàng đợi, pub/sub, nhật ký', sau: '0.2 · Chạy Kafka trên máy bạn', chuong: CH[0],
   bar: [['ticket', 'Queue'], ['megaphone', 'Pub/sub'], ['notebook-pen', 'The log'], ['users', 'Groups'], ['arrow-left-right', 'Push or pull'], ['rotate-ccw', 'Replay'], ['shield-alert', 'Attackers'], ['flag', 'Your turn']],
-  lienKet: [['Queues & Background Jobs', 'cuongthai.com/courses/queues-background-jobs', 'hangdoi'], ['Redis', 'cuongthai.com/courses/redis', 'loa']],
+  lienKet: [['Queues & Background Jobs', 'cuongthai.com/courses/background-jobs', 'hangdoi'], ['Redis', 'cuongthai.com/courses/redis', 'loa']],
   hoi: ['Có Kafka rồi thì bỏ RabbitMQ với BullMQ được chưa?', 'Chưa nên. Hẹn giờ, ưu tiên, huỷ từng việc thì hàng đợi làm gọn hơn nhiều.', 'Nhiều công ty chạy cả hai: Kafka kể chuyện đã xảy ra, hàng đợi lo việc phải làm.'] };
 
 them('on', 'Ba cách báo tin', ['Chào bạn. Có ba cách báo tin mà bạn gặp cả đời rồi: máy bấm số ở ngân hàng, cái loa ở bến xe, và cuốn sổ ở quầy trực.', 'Dân lập trình gọi chúng là hàng đợi, pub sub, và nhật ký.', 'Lạ một chỗ: Kafka chỉ có cuốn sổ, mà đóng được vai của cả hai thứ kia. Xem nó làm thế nào nhé.'],

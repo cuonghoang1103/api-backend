@@ -309,7 +309,7 @@ public interface OrderContracts {
 
 <p>Compare the TypeScript interfaces and Java 21 <code>record</code> classes line by line: identical field names (<code>orderId</code>, <code>customerId</code>, <code>unitPriceVnd</code>, <code>totalVnd</code>, <code>occurredAt</code>), identical integer money units (<code>long</code> in Java, integer <code>number</code> in JS), and the same 7 Kafka headers carried outside the JSON body. In <a href="/courses/kafka/learn?lessonSlug=kafka-11-2-xay-dung">Lesson 11.2</a>, you will wire these contracts to Spring Boot <code>KafkaTemplate</code> / <code>@KafkaListener</code>, Node.js KafkaJS, transactional outbox + Debezium CDC, and real PostgreSQL idempotency tables.</p>
 
-<h3>6. "What if…", real-world evidence, cuongthai.com lessons and attacker mindset</h3>
+<h3>6. "What if…", real-world evidence and attacker mindset</h3>
 <p><strong>Four "What if…" stress-tests against your blueprint before coding:</strong></p>
 <ol>
 <li><strong>What if <code>payment-service</code> goes down for 30 minutes during a flash sale?</strong> Thanks to Kafka's temporal decoupling, <code>order-service</code> and <code>inventory-service</code> keep accepting orders and reserving stock; <code>shopflow.inventory.events.v1</code> buffers <code>InventoryReserved</code> safely until <code>payment-service</code> recovers and resumes from its committed offset. However, because we enforce a <strong>15-minute reservation TTL</strong> so stalled checkouts automatically return stock to the pool, stock reserved 25 minutes ago may already have expired and been sold to another buyer. Therefore, <strong>mandatory rule:</strong> before charging the customer, <code>payment-service</code> must check <code>now &lt; expiresAt</code> on the <code>InventoryReserved</code> payload; if the reservation has already expired (<code>now &gt;= expiresAt</code>), it must skip charging and publish <code>PaymentFailed(reason=RESERVATION_EXPIRED)</code> so <code>order-service</code> cleanly closes the order as <code>OrderCancelled</code>.</li>
@@ -324,10 +324,6 @@ public interface OrderContracts {
 <li>In Cloudflare's follow-up post <em>"Intelligent, automatic restarts for unhealthy Kafka consumers"</em> (24/01/2023), they explain that naive liveness checks (only verifying broker connectivity) miss "stuck but connected" consumers, so they moved to offset/lag-progression checks on Kubernetes — a principle we will apply when monitoring ShopFlow in <a href="/courses/kafka/learn?lessonSlug=kafka-11-3-van-hanh">Lesson 11.3</a>.</li>
 </ul>
 
-<div class="note-ct"><strong>Lessons from cuongthai.com (real production incidents):</strong><br>
-• On <strong>03/07/2026</strong> and <strong>06/07/2026</strong>, two deploy workflows triggered on push raced each other — causing 500 errors because the database schema lagged behind the new image, plus an <code>Exited (137)</code> container. On <strong>19–20/08/2026</strong>, overlapping desktop release sessions bumped versions 11 times in 4.5 hours and built one release twice. In an event-driven architecture where four services deploy independently, backward-compatible schemas and idempotent consumers are the exact safeguards that keep overlapping releases from corrupting state.<br>
-• In a very common mishap, running dev/test with live Cloudflare R2 keys left test files in the production bucket and sent real report emails to fake addresses. That is why ShopFlow's design explicitly requires a <strong>sandbox mode</strong> for <code>notification-service</code> (and separate non-prod topics/credentials) so local tests never email real customers.<br>
-• Remember scale: <code>cuongthai.com</code> itself runs cleanly on a single 6 GB RAM VPS (where Cloudflare cuts HTTP requests at ~100–125 seconds with error 524, and CT Work tracks background AI tasks with a lease + heartbeat + 60-second scanner). Do not spin up a 4-service Kafka cluster for a tiny solo project — learn this capstone blueprint so you are ready for multi-team, high-traffic systems and backend interviews.</div>
 
 <div class="callout danger"><p><strong>Attacker mindset (hypothetical scenarios — how someone abuses a sloppy event design):</strong><br>
 <strong>1. Event Spoofing (Rogue Producer):</strong> Suppose the team leaves Kafka without ACLs (<a href="/courses/kafka/learn?lessonSlug=kafka-9-2-bao-mat">Lesson 9.2</a>) and a compromised reporting tool or misconfigured dev service publishes a forged <code>PaymentCaptured</code> event onto <code>shopflow.payment.events.v1</code>. <code>order-service</code> trusts the topic blindly, flips the order to <code>CONFIRMED</code>, and ships merchandise for 0 VND! <em>Defense:</em> enforce TLS + SASL + strict topic-prefix ACLs (notice the trailing dot <code>shopflow.payment.</code> from Demo 1!) so <strong>only</strong> <code>payment-service</code> holds <code>WRITE</code> permission on <code>shopflow.payment.events.v1</code>, and keep payment gateway transaction IDs verifiable.<br>
@@ -716,7 +712,7 @@ public interface OrderContracts {
 
 <p>Hãy so hai khối mã TypeScript và Java 21 song song: cùng tên trường (<code>orderId</code>, <code>customerId</code>, <code>unitPriceVnd</code>, <code>totalVnd</code>, <code>occurredAt</code>), cùng kiểu số nguyên cho tiền (<code>long</code> bên Java, số nguyên <code>number</code> bên JS), và cùng 7 Kafka header đi ngoài thân JSON. Ở <a href="/courses/kafka/learn?lessonSlug=kafka-11-2-xay-dung">Bài 11.2</a>, bạn sẽ nối thẳng hai hợp đồng này vào Spring Boot <code>KafkaTemplate</code> / <code>@KafkaListener</code>, Node.js KafkaJS, Outbox + Debezium CDC và bảng chống trùng PostgreSQL thật.</p>
 
-<h3>6. "Nếu… thì sao", bằng chứng thực tế có nguồn, bài học từ cuongthai.com và góc kẻ xấu</h3>
+<h3>6. "Nếu… thì sao", bằng chứng thực tế có nguồn và góc kẻ xấu</h3>
 <p><strong>Bốn tình huống "Nếu… thì sao" để kiểm thử bản vẽ trước khi code:</strong></p>
 <ol>
 <li><strong>Nếu <code>payment-service</code> sập suốt 30 phút giữa giờ flash sale thì sao?</strong> Nhờ tách rời thời gian của Kafka, <code>order-service</code> và <code>inventory-service</code> vẫn tiếp nhận đơn và giữ hàng; <code>shopflow.inventory.events.v1</code> đệm toàn bộ <code>InventoryReserved</code> an toàn tới khi <code>payment-service</code> sống lại đọc tiếp từ committed offset. Tuy nhiên, vì ta đặt <strong>hạn giữ kho (reservation TTL) 15 phút</strong> để hàng giữ cho đơn kẹt tự động trả về kho, một suất hàng giữ từ 25 phút trước có thể đã hết hạn và bán cho khách khác ở phút thứ 15. Do đó có <strong>quy tắc bắt buộc:</strong> trước khi thu tiền, <code>payment-service</code> phải kiểm <code>now &lt; expiresAt</code> trên <code>InventoryReserved</code>; nếu đã quá hạn (<code>now &gt;= expiresAt</code>) thì bỏ qua thu tiền và phát <code>PaymentFailed(reason=RESERVATION_EXPIRED)</code> để <code>order-service</code> chốt <code>OrderCancelled</code> sạch sẽ.</li>
@@ -731,10 +727,6 @@ public interface OrderContracts {
 <li>Trong bài blog kế tiếp <em>"Intelligent, automatic restarts for unhealthy Kafka consumers"</em> (24/01/2023), Cloudflare chỉ ra kiểm tra sức khoẻ kiểu cũ (chỉ xem còn kết nối broker không) bỏ sót những consumer "kẹt mà vẫn khoẻ", nên họ chuyển sang theo dõi tiến triển committed offset và consumer lag trên Kubernetes — đúng thứ bạn sẽ thực hành ở <a href="/courses/kafka/learn?lessonSlug=kafka-11-3-van-hanh">Bài 11.3</a>.</li>
 </ul>
 
-<div class="note-ct"><strong>Bài học thật từ cuongthai.com:</strong><br>
-• Ngày <strong>03/07/2026</strong> và <strong>06/07/2026</strong>, hai quy trình deploy tự chạy khi push lên <code>main</code> đua nhau ⇒ feed trả 500 vì schema CSDL đi sau ảnh mới và container backend chết <code>Exited (137)</code>. Ngày <strong>19–20/08/2026</strong>, nhiều phiên phát hành app desktop bấm chồng nhau gây 11 lần tăng phiên bản trong 4,5 giờ và dựng đè một bản hai lượt. Trong hệ 4 dịch vụ triển khai độc lập, schema tương thích ngược (<code>BACKWARD</code>) và consumer idempotent chính là hai chốt chặn để những lượt deploy gối đầu không làm hỏng dữ liệu.<br>
-• Một lỗi rất hay gặp là chạy dev/test bằng khoá Cloudflare R2 thật đã bỏ lại tệp rác trên bucket production và bắn email báo cáo thật tới địa chỉ giả. Vì thế bản vẽ <code>notification-service</code> của ShopFlow bắt buộc có <strong>chế độ hộp cát (sandbox)</strong> và tách sạch topic/khoá môi trường test để không bao giờ gửi email/SMS thật ra ngoài khi đang test.<br>
-• Nhớ bài học quy mô: chính <code>cuongthai.com</code> hiện chạy ổn trên một VPS 6 GB RAM (Cloudflare cắt request quá ~100–125 giây bằng lỗi 524; CT Work dùng lease + heartbeat + bộ quét 60 giây cho việc nền). Đừng vội dựng cụm 4 dịch vụ Kafka cho đồ án cá nhân nhỏ; học bản thiết kế dự án cuối khoá này để sẵn sàng cho hệ thống nhiều đội tải lớn và các vòng phỏng vấn backend.</div>
 
 <div class="callout danger"><p><strong>Góc kẻ xấu (kịch bản giả định — thiết kế cẩu thả bị lợi dụng ra sao):</strong><br>
 <strong>1. Giả mạo sự kiện thanh toán (Event Spoofing / Rogue Producer):</strong> Giả sử nhóm quên bật ACL trên Kafka (<a href="/courses/kafka/learn?lessonSlug=kafka-9-2-bao-mat">Bài 9.2</a>), một công cụ báo cáo bị chiếm quyền hoặc dịch vụ dev cấu hình nhầm bắn thẳng bản ghi giả <code>PaymentCaptured</code> vào <code>shopflow.payment.events.v1</code>. <code>order-service</code> tin tưởng tuyệt đối, duyệt đơn <code>CONFIRMED</code> và xuất kho giao hàng 0 đồng! <em>Cách phòng:</em> bật TLS + SASL + ACL tiền tố có dấu chấm cuối (như <code>shopflow.payment.</code> đã chứng minh ở Demo 1) sao cho <strong>duy nhất</strong> principal <code>payment-service</code> có quyền <code>WRITE</code> lên <code>shopflow.payment.events.v1</code>, kèm mã giao dịch đối soát từ cổng thanh toán (bạn sẽ học kỹ về cổng thanh toán và webhook an toàn ở <a href="/courses/online-payments">Online Payments</a>).<br>
@@ -1642,7 +1634,7 @@ Thông báo: retry 5s thành công=1 | trùng=0 | sandboxLogs=12 | realEmailsSen
 
 <p>Everything is now implemented and verified in isolation — in <a href="/courses/kafka/learn?lessonSlug=kafka-11-3-van-hanh">Lesson 11.3</a>, you will wire all four services, PostgreSQL, Debezium and a multi-broker Kafka cluster into Docker Compose, graph consumer lag in Grafana and intentionally kill a broker mid-checkout.</p>
 
-<h3>6. "What if…", real-world evidence, cuongthai.com lessons and the attacker&#39;s angle</h3>
+<h3>6. "What if…", real-world evidence and the attacker&#39;s angle</h3>
 <p><strong>Four "What if…" stress-tests on your ShopFlow implementation:</strong></p>
 <ol>
 <li><strong>What if Debezium stays down for 20 minutes while orders keep pouring in?</strong> Your PostgreSQL replication slot (<code>shopflow_order_outbox_slot</code>) pins every WAL segment since Debezium&#39;s last confirmed LSN. If disk fills up, PostgreSQL crashes! Always configure <code>max_slot_wal_keep_size</code> in PostgreSQL, add a Debezium heartbeat table for quiet periods, and alert immediately when <code>pg_replication_slots.active = false</code> or slot lag grows (<a href="/courses/kafka/learn?lessonSlug=kafka-7-2-cdc-debezium">Lesson 7.2</a>, <a href="/courses/kafka/learn?lessonSlug=kafka-9-1-giam-sat">Lesson 9.1</a>).</li>
@@ -1657,11 +1649,6 @@ Thông báo: retry 5s thành công=1 | trùng=0 | sandboxLogs=12 | realEmailsSen
 <li>In Cloudflare&#39;s follow-up <em>"Intelligent, automatic restarts for unhealthy Kafka consumers"</em> (24/01/2023), they explain that Kubernetes liveness probes checking only broker connectivity miss consumers that are stuck internally while still holding a TCP connection. Monitoring committed-offset progression and lag catches silent stalls in services like <code>inventory-service</code> or <code>payment-service</code>.</li>
 </ul>
 
-<div class="note-ct"><strong>Real lessons from cuongthai.com:</strong><br>
-• On <strong>18/08/2026</strong>, building the backend Docker image with the wrong Dockerfile (Alpine/musl paired with a glibc Prisma engine) passed CI build, push and swap, then entered a crash loop causing ~7 minutes of 502 errors. When you containerize Node.js and Spring Boot services in Lesson 11.3, remember: "green build does not mean the service runs" — always run a startup smoke-test against the built image.<br>
-• On <strong>19–20/08/2026</strong>, overlapping desktop release sessions bumped versions 11 times in 4.5 hours and built one release twice because CI <code>concurrency:</code> only queues runs instead of deduplicating them — the same reason Kafka consumer concurrency needs real database <code>UNIQUE</code> idempotency keys, not just queuing.<br>
-• In a very common mishap, running dev/test with real Cloudflare R2 and email credentials left test files on the production bucket and sent real emails to fake addresses. That incident is why <code>notification-service</code> enforces <code>NOTIFY_SANDBOX=true</code> whenever <code>NODE_ENV !== 'production'</code>.<br>
-• Notice how CT Work on <code>cuongthai.com</code> protects AI agent tasks using timed leases + heartbeats + a 60-second sweeper that flags expired leases — the exact same mechanism behind ShopFlow&#39;s 15-minute <code>stock_reservations.expires_at</code> sweeper.</div>
 
 <div class="callout danger"><p><strong>Attacker&#39;s angle (hypothetical scenarios — how sloppy service code gets exploited):</strong><br>
 <strong>1. Outbox Table Injection &amp; Forged Payments:</strong> If a shared reporting account or a SQL-injection bug in an admin endpoint has <code>INSERT</code> privilege on <code>outbox_events</code>, an attacker can insert a fake <code>PaymentCaptured</code> row directly into PostgreSQL — Debezium dutifully forwards it to <code>shopflow.payment.events.v1</code>, bypassing the payment gateway completely. <em>Defense:</em> give each service its own least-privilege PostgreSQL role (only the service role can write its own <code>outbox_events</code>), grant the Debezium role <code>REPLICATION</code> + <code>SELECT</code> only on <code>outbox_events</code>, and enforce SQL <code>CHECK (aggregatetype IN (...))</code> constraints.<br>
@@ -2560,7 +2547,7 @@ Thông báo: retry 5s thành công=1 | trùng=0 | sandboxLogs=12 | realEmailsSen
 
 <p>Toàn bộ 4 dịch vụ đã dựng xong và kiểm chứng đầy đủ cơ chế — sang <a href="/courses/kafka/learn?lessonSlug=kafka-11-3-van-hanh">Bài 11.3</a>, bạn sẽ đóng gói cả cụm vào Docker Compose, dựng bảng Grafana theo dõi consumer lag và cố tình tắt broker giữa lúc đặt hàng.</p>
 
-<h3>6. "Nếu… thì sao", bằng chứng thực tế có nguồn, bài học từ cuongthai.com và góc kẻ xấu</h3>
+<h3>6. "Nếu… thì sao", bằng chứng thực tế có nguồn và góc kẻ xấu</h3>
 <p><strong>Bốn tình huống "Nếu… thì sao" để thử độ bền mã nguồn ShopFlow:</strong></p>
 <ol>
 <li><strong>Nếu Debezium sập suốt 20 phút giữa lúc đơn hàng đổ về ầm ầm thì sao?</strong> Replication slot PostgreSQL (<code>shopflow_order_outbox_slot</code>) sẽ ghim mọi phân đoạn WAL kể từ vị trí LSN cuối Debezium xác nhận. Nếu đĩa đầy, PostgreSQL sập theo! Luôn đặt <code>max_slot_wal_keep_size</code> trên PostgreSQL, cấu hình bảng heartbeat cho giờ vắng khách, và bật cảnh báo ngay khi <code>pg_replication_slots.active = false</code> hoặc độ trễ slot tăng cao (<a href="/courses/kafka/learn?lessonSlug=kafka-7-2-cdc-debezium">Bài 7.2</a>, <a href="/courses/kafka/learn?lessonSlug=kafka-9-1-giam-sat">Bài 9.1</a>).</li>
@@ -2575,11 +2562,6 @@ Thông báo: retry 5s thành công=1 | trùng=0 | sandboxLogs=12 | realEmailsSen
 <li>Trong bài blog <em>"Intelligent, automatic restarts for unhealthy Kafka consumers"</em> (24/01/2023), Cloudflare chỉ ra bài học đắt giá: liveness probe trên Kubernetes chỉ kiểm xem còn kết nối tới broker hay không sẽ bỏ lọt những consumer kẹt ngầm bên trong. Theo dõi tiến triển committed offset và consumer lag mới bắt được consumer đứng hình ở <code>inventory-service</code> hay <code>payment-service</code>.</li>
 </ul>
 
-<div class="note-ct"><strong>Bài học thật từ cuongthai.com:</strong><br>
-• Ngày <strong>18/08/2026</strong>, dựng ảnh backend bằng nhầm Dockerfile (nền Alpine/musl nhưng engine Prisma bản glibc) ⇒ build xanh, đẩy xanh, tráo xanh rồi container khởi động lại vô tận làm API chết 502 khoảng 7 phút. Khi đóng gói dịch vụ Node.js và Spring Boot ở Bài 11.3, hãy luôn nhớ: "build xanh chưa chắc ảnh chạy được" — phải chạy cửa kiểm khởi động trên đúng ảnh vừa dựng.<br>
-• Ngày <strong>19–20/08/2026</strong>, nhiều phiên phát hành app desktop bấm chồng nhau gây 11 lần tăng phiên bản trong 4,5 giờ và dựng đè một bản hai lượt vì <code>concurrency:</code> của CI chỉ xếp hàng chứ không khử trùng — y hệt lý do hệ Kafka phải có khoá <code>UNIQUE</code> chống trùng trong CSDL chứ không thể chỉ trông vào thứ tự hàng đợi.<br>
-• Một lỗi rất hay gặp là chạy dev/test bằng khoá Cloudflare R2 và email thật để lại tệp rác trên bucket production và bắn email thật tới địa chỉ giả. Đó là lý do cứng buộc <code>notification-service</code> khoá <code>NOTIFY_SANDBOX=true</code> mọi lúc <code>NODE_ENV !== 'production'</code>.<br>
-• Để ý cách CT Work trên <code>cuongthai.com</code> giao việc cho agent AI bằng lease có hạn + heartbeat + bộ quét 60 giây gắn cờ Blocked khi hết hạn — đó chính xác là nguyên lý của cột <code>stock_reservations.expires_at</code> 15 phút trong ShopFlow.</div>
 
 <div class="callout danger"><p><strong>Góc kẻ xấu (kịch bản giả định — mã dịch vụ sơ hở bị khai thác thế nào):</strong><br>
 <strong>1. Chèn giả vào bảng Outbox &amp; Giả mạo thanh toán:</strong> Nếu tài khoản báo cáo dùng chung hoặc lỗi SQL injection ở một API quản trị có quyền <code>INSERT</code> trên bảng <code>outbox_events</code>, kẻ xấu chỉ cần chèn một dòng <code>PaymentCaptured</code> giả thẳng vào PostgreSQL — Debezium lập tức đẩy lên <code>shopflow.payment.events.v1</code>, qua mặt hoàn toàn cổng thanh toán. <em>Cách phòng:</em> tách role PostgreSQL theo nguyên tắc đặc quyền tối thiểu (duy nhất role của chính dịch vụ đó được <code>INSERT</code> vào <code>outbox_events</code> của mình), role Debezium chỉ có quyền <code>REPLICATION</code> + <code>SELECT</code> trên <code>outbox_events</code>, và đặt ràng buộc <code>CHECK (aggregatetype IN (...))</code> ngay trong SQL.<br>
@@ -2762,7 +2744,7 @@ x-kafka-common: &amp;kafka-common
     KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "2"
     KAFKA_CONTROLLED_SHUTDOWN_ENABLE: "true"
   healthcheck:
-    test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 &gt;/dev/null 2&gt;&amp;1"]
+    test: ["CMD-SHELL", "/opt/kafka/bin/kafka-cluster.sh api-versions --bootstrap-server localhost:9092 &gt; /dev/null 2&gt;&amp;1"]
     interval: 10s
     timeout: 5s
     retries: 10
@@ -3246,7 +3228,7 @@ public class KafkaProgressHealthIndicator implements HealthIndicator {
   }
 }</code></pre>
 
-<h3>5. "What if…", real-world evidence, cuongthai.com lessons and attacker mindset</h3>
+<h3>5. "What if…", real-world evidence and attacker mindset</h3>
 <p>Before you trust your operational playbook, stress-test it with four "what if" edge cases:</p>
 <ol>
 <li><strong>What if <code>kafka-2</code> comes back with a wiped disk (empty volume) instead of its old log segments?</strong> Because <code>RF=3</code> and <code>kafka-1</code>/<code>kafka-3</code> still hold full copies in ISR, <code>kafka-2</code> rejoins with a fresh log dir and streams all segments back from the leaders until <code>URP</code> returns to <code>0</code>. However, remember from <a href="/courses/kafka/learn?lessonSlug=kafka-9-3-mo-rong">Lesson 9.3</a>: copying gigabytes back at full NIC speed can saturate production traffic unless you apply replication throttling (<code>leader.replication.throttled.rate</code> / <code>follower.replication.throttled.rate</code>) and remember to remove the throttle afterward.</li>
@@ -3262,12 +3244,10 @@ public class KafkaProgressHealthIndicator implements HealthIndicator {
 <li><strong>Google SRE Book</strong> — <em>"Addressing Cascading Failures"</em> (<a href="https://sre.google/sre-book/addressing-cascading-failures/" target="_blank" rel="noopener">sre.google</a>) explains how retry storms and unhealthy healthchecks amplify a single slow node into a cluster-wide outage unless you cap retries, monitor saturation, and practice recovery drills before real traffic hits.</li>
 </ul>
 
-<div class="note-ct"><strong>Real operational lessons from <code>cuongthai.com</code> applied to ShopFlow:</strong>
+<div class="note-ct"><strong>Two checks for the ShopFlow rehearsal</strong>
 <ul>
-<li><strong>02/07/2026 (missing route 404 → mandatory smoke-test gate)</strong>: an incomplete build shipped without mounting <code>/api/v1/gifs</code>, returning 404 after deploy — which led to adding a post-deploy smoke-test. In ShopFlow (Demo 1 Wave 5), we do the exact same thing: never declare <code>docker compose up</code> green until a canary order travels through Outbox → Kafka → Inventory → Payment → <code>CONFIRMED</code>.</li>
-<li><strong>18/08/2026 (wrong Dockerfile Alpine/musl → 7-minute 502 outage &amp; <code>no space left on device</code> at 1.8 GB)</strong>: "build green does not mean container runs cleanly," and building heavy images on the same 6 GB RAM VPS that hosts PostgreSQL caused OOM kills (<code>Exit 137</code>) and disk exhaustion. On ShopFlow, build images cleanly, set memory/disk hygiene, and monitor broker/PostgreSQL disk headroom alongside lag.</li>
-<li><strong>03/07/2026 &amp; 06/07/2026 (racing deploys → 500 errors &amp; <code>Exited (137)</code>)</strong>: two concurrent deploy workflows raced each other and left orphaned containers. That is why ShopFlow uses a single deterministic startup wave order and explicit <code>stop_grace_period</code> instead of overlapping restarts.</li>
-<li>Test keys in the wrong place (<strong>real R2 &amp; real email credentials in dev/test → stray files &amp; bounced emails)</strong>: running local tests against live keys polluted production. In ShopFlow's Compose file, <code>NOTIFY_SANDBOX=true</code> is hard-locked in local/test so chaos drills can fire thousands of test orders with <strong>0 real emails sent</strong>.</li>
+<li><strong>Follow one order end to end.</strong> In Demo 1 Wave 5, never declare <code>docker compose up</code> green until a canary order travels through Outbox → Kafka → Inventory → Payment → <code>CONFIRMED</code>.</li>
+<li><strong>Check notifications.</strong> In ShopFlow's Compose file, <code>NOTIFY_SANDBOX=true</code> is hard-locked in local/test so chaos drills can fire thousands of test orders with <strong>0 real emails sent</strong>.</li>
 </ul>
 </div>
 
@@ -3460,7 +3440,7 @@ x-kafka-common: &amp;kafka-common
     KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "2"
     KAFKA_CONTROLLED_SHUTDOWN_ENABLE: "true"
   healthcheck:
-    test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 &gt;/dev/null 2&gt;&amp;1"]
+    test: ["CMD-SHELL", "/opt/kafka/bin/kafka-cluster.sh api-versions --bootstrap-server localhost:9092 &gt; /dev/null 2&gt;&amp;1"]
     interval: 10s
     timeout: 5s
     retries: 10
@@ -3944,7 +3924,7 @@ public class KafkaProgressHealthIndicator implements HealthIndicator {
   }
 }</code></pre>
 
-<h3>5. "Nếu… thì sao", bằng chứng thực tế có nguồn, bài học từ cuongthai.com và góc kẻ xấu</h3>
+<h3>5. "Nếu… thì sao", bằng chứng thực tế có nguồn và góc kẻ xấu</h3>
 <p>Trước khi coi sổ tay vận hành của mình là hoàn chỉnh, hãy tự hỏi 4 tình huống oái oăm sau:</p>
 <ol>
 <li><strong>Nếu <code>kafka-2</code> sống lại với ổ đĩa trống trơn (mất volume cũ) thì sao?</strong> Nhờ <code>RF=3</code> và <code>kafka-1</code>/<code>kafka-3</code> vẫn còn đủ bản sao trong ISR, <code>kafka-2</code> sẽ gia nhập lại và kéo toàn bộ segment log từ các leader về cho tới khi <code>URP</code> tụt về <code>0</code>. Tuy nhiên, nhớ bài học <a href="/courses/kafka/learn?lessonSlug=kafka-9-3-mo-rong">Bài 9.3</a>: chép lại hàng chục gigabyte hết tốc lực card mạng có thể bóp nghẹt lưu lượng production nếu bạn không bóp băng thông nhân bản (<code>leader.replication.throttled.rate</code> / <code>follower.replication.throttled.rate</code>) — và nhớ gỡ chốt bóp băng thông ngay sau khi đuổi kịp!</li>
@@ -3960,12 +3940,10 @@ public class KafkaProgressHealthIndicator implements HealthIndicator {
 <li><strong>Sách Google SRE</strong> — chương <em>"Addressing Cascading Failures"</em> (<a href="https://sre.google/sre-book/addressing-cascading-failures/" target="_blank" rel="noopener">sre.google</a>) phân tích rõ cách bão thử lại (retry storm) và kiểm sống sai lệch khuếch đại lỗi của một nút đơn lẻ thành sập dây chuyền toàn cụm nếu đội ngũ không giới hạn thử lại và diễn tập phục hồi trước giờ cao điểm.</li>
 </ul>
 
-<div class="note-ct"><strong>Bài học vận hành THẬT từ <code>cuongthai.com</code> áp thẳng vào cụm ShopFlow:</strong>
+<div class="note-ct"><strong>Hai bước kiểm tra khi diễn tập ShopFlow</strong>
 <ul>
-<li><strong>02/07/2026 (thiếu route trả 404 → thêm cửa kiểm khói smoke-test)</strong>: production từng chạy nhầm bản dựng dở không gắn route <code>/api/v1/gifs</code> gây 404, dẫn tới quy tắc bắt buộc chạy smoke-test sau mỗi lần deploy. Ở ShopFlow (Demo 1 Đợt 5), ta áp đúng kỷ luật đó: chưa coi <code>docker compose up</code> là thành công cho tới khi 1 đơn thử chạy xuyên Outbox → Kafka → Kho → Thanh toán → <code>CONFIRMED</code>.</li>
-<li><strong>18/08/2026 (nhầm Dockerfile Alpine/musl → API chết 502 ~7 phút &amp; <code>no space left on device</code> khi đĩa còn 1,8 GB)</strong>: "build xanh không đồng nghĩa ảnh chạy được", và dựng ảnh nặng ngay trên VPS 6 GB RAM chung với PostgreSQL từng gây OOM (<code>Exit 137</code>) lẫn cạn đĩa. Với ShopFlow, phải kiểm ảnh chạy thật, giới hạn tài nguyên container và giám sát dung lượng đĩa broker/PostgreSQL song song với consumer lag.</li>
-<li><strong>03/07/2026 &amp; 06/07/2026 (hai luồng deploy đua nhau → lỗi 500 &amp; <code>Exited (137)</code>)</strong>: hai tiến trình deploy tự động chạy chồng tạo container mồ côi. Vì vậy cụm ShopFlow dùng thứ tự khởi động 5 đợt tất định và <code>stop_grace_period</code> rõ ràng thay vì khởi động chồng chéo.</li>
-<li>Khoá thật lọt vào test (<strong>chạy dev/test bằng khoá R2 &amp; email thật → tệp rác &amp; thư trả về)</strong>: test chạm vào dịch vụ thật làm bẩn production. Trong tệp Compose của ShopFlow, <code>NOTIFY_SANDBOX=true</code> được khoá cứng ở môi trường học/test để bạn tha hồ bắn hàng nghìn đơn diễn tập chaos mà <strong>0 email thật bị gửi ra ngoài</strong>.</li>
+<li><strong>Theo dõi một đơn hàng từ đầu đến cuối.</strong> Trong Đợt 5 của Demo 1, chưa coi <code>docker compose up</code> là thành công cho tới khi 1 đơn thử chạy xuyên Outbox → Kafka → Kho → Thanh toán → <code>CONFIRMED</code>.</li>
+<li><strong>Kiểm tra thông báo.</strong> Trong tệp Compose của ShopFlow, <code>NOTIFY_SANDBOX=true</code> được khoá cứng ở môi trường học/test để bạn tha hồ bắn hàng nghìn đơn diễn tập chaos mà <strong>0 email thật bị gửi ra ngoài</strong>.</li>
 </ul>
 </div>
 
@@ -4119,7 +4097,7 @@ public class KafkaProgressHealthIndicator implements HealthIndicator {
 <tr><td><strong>G09</strong></td><td>Ch 5</td><td>Domain-named topics, integer money fields, no raw PII in events, Schema Registry <code>BACKWARD</code> compatibility enforced in CI.</td><td>Producer deploys break downstream consumers on deserialization, or sensitive user PII leaks into long-retention logs.</td><td><a href="/courses/kafka/learn?lessonSlug=kafka-5-1-thiet-ke-su-kien">5.1</a>, <a href="/courses/kafka/learn?lessonSlug=kafka-5-3-schema">5.3</a></td></tr>
 <tr><td><strong>G10</strong></td><td>Ch 7, 11</td><td>Transactional Outbox + Debezium <code>pgoutput</code> + <code>OutboxEventRouter</code> (<code>transforms.outbox.table.field.event.key=aggregateid</code>) + PostgreSQL <code>max_slot_wal_keep_size</code>.</td><td>Dual-write creates ghost events on rollback; unmonitored Debezium outage pins WAL until the PostgreSQL disk fills up.</td><td><a href="/courses/kafka/learn?lessonSlug=kafka-7-2-cdc-debezium">7.2</a>, <a href="/courses/kafka/learn?lessonSlug=kafka-7-3-outbox">7.3</a></td></tr>
 <tr><td><strong>G11</strong></td><td>Ch 9, 11</td><td>Grafana tracks per-partition lag, Time Lag SLO, URP, and DLT rate; liveness probe checks <em>offset progress</em> (not just broker TCP).</td><td>Aggregate lag masks one frozen partition; TCP-only liveness leaves wedged consumers marked "Healthy" indefinitely.</td><td><a href="/courses/kafka/learn?lessonSlug=kafka-9-1-giam-sat">9.1</a>, <a href="/courses/kafka/learn?lessonSlug=kafka-11-3-van-hanh">11.3</a></td></tr>
-<tr><td><strong>G12</strong></td><td>Ch 9, 11</td><td>TLS + SASL + least-privilege prefix ACLs; Kafka Connect <code>:8083</code> and Prometheus never exposed publicly; <code>NOTIFY_SANDBOX=true</code> locked in dev/test.</td><td>Rogue producers inject fake <code>PaymentCaptured</code> events, or dev tests blast real customer emails and pollute production buckets.</td><td><a href="/courses/kafka/learn?lessonSlug=kafka-9-2-bao-mat">9.2</a>, <a href="/courses/kafka/learn?lessonSlug=kafka-11-2-xay-dung">11.2</a></td></tr>
+<tr><td><strong>G12</strong></td><td>Ch 9, 11</td><td>TLS + SASL + least-privilege prefix ACLs; Kafka Connect <code>:8083</code> and Prometheus never exposed publicly; <code>NOTIFY_SANDBOX=true</code> locked in dev/test.</td><td>Rogue producers inject fake <code>PaymentCaptured</code> events, or a test order triggers a notification to a real customer.</td><td><a href="/courses/kafka/learn?lessonSlug=kafka-9-2-bao-mat">9.2</a>, <a href="/courses/kafka/learn?lessonSlug=kafka-11-2-xay-dung">11.2</a></td></tr>
 </tbody>
 </table>
 
@@ -4245,7 +4223,7 @@ docker exec shopflow-connect curl -sf http://localhost:8083/connectors/shopflow-
 <div class="lz-step"><span class="lz-k">Beat 1 · 15s</span><span class="lz-t">Honest Scope &amp; Problem</span><span class="lz-d">State what the project is (capstone / 4 services / 3 KRaft brokers) and what fails if services call each other synchronously.</span></div>
 <div class="lz-step"><span class="lz-k">Beat 2 · 30s</span><span class="lz-t">2–3 Engineering Decisions</span><span class="lz-d">Highlight <code>key=orderId</code> (avoiding hot SKU partition), Transactional Outbox + Debezium, and 3-layer idempotency.</span></div>
 <div class="lz-step"><span class="lz-k">Beat 3 · 30s</span><span class="lz-t">One Failure Drill &amp; Proof</span><span class="lz-d">Walk through killing a broker or consumer mid-batch, watching URP/lag in Grafana, and reconciling DB state to 0 drift.</span></div>
-<div class="lz-step"><span class="lz-k">Beat 4 · 15s</span><span class="lz-t">Trade-off &amp; Boundary</span><span class="lz-d">Name a real limitation (WAL slot disk risk, EOS boundary) and why you did <em>not</em> put Kafka on your 6 GB VPS site.</span></div>
+<div class="lz-step"><span class="lz-k">Beat 4 · 15s</span><span class="lz-t">Trade-off &amp; Boundary</span><span class="lz-d">Name a real limitation (WAL slot disk risk, EOS boundary) and explain when a small site with one worker can use a job queue.</span></div>
 </div>
 
 <h4>Demo 2 (live simulation): Interview Story Scorer &amp; 4 Follow-Up Trap Checker</h4>
@@ -4311,7 +4289,7 @@ reconciliation confirmed zero lost orders, zero double charges, and zero stock d
 
 4. Trade-off &amp; Honesty (15s):
 "I also know its limits: a paused Debezium connector can grow Postgres WAL without
-max_slot_wal_keep_size. And on my real personal site running on one 6 GB VPS, I
+max_slot_wal_keep_size. For a small site that only needs a job queue, I
 intentionally do not run Kafka — PostgreSQL and Redis are simpler and safer at that scale."</code></pre>
 
 <p>And if the interviewer asks for a <strong>3-minute STAR incident story</strong> (<em>"Tell me about a tough bug or design challenge you solved in this project"</em>), map it cleanly:</p>
@@ -4327,19 +4305,19 @@ intentionally do not run Kafka — PostgreSQL and Redis are simpler and safer at
 </tbody>
 </table>
 
-<h3>4. Knowing when NOT to use Kafka — real judgment on cuongthai.com, team project, and your next roadmap</h3>
+<h3>4. Knowing when NOT to use Kafka — a small site, a team project and your next steps</h3>
 <p>Surprisingly, one of the fastest ways to look like a senior-minded intern or junior engineer is to say <strong>"Here is why I did NOT put Kafka into this project."</strong> Think of Kafka like a freight train: phenomenal when you have multiple cargo lines, replayable schedules, and thousands of tons moving every hour — completely absurd when you just need to carry groceries three blocks home.</p>
 
-<p>Look at real systems in your own life: <strong>cuongthai.com</strong> runs live on <strong>one 6 GB RAM VPS</strong> (Cloudflare → nginx → Docker Compose with Next.js, Express/TypeScript, PostgreSQL, Redis, and Cloudflare R2). On that VPS, building Next.js locally on the box once triggered an OS out-of-memory kill (<code>Exit 137</code>) and disk exhaustion (down to 1.8 GB). Cramming three JVM Kafka brokers, Debezium Connect, and Prometheus onto that same 6 GB VPS would starve PostgreSQL and crash the live site. Similarly, a 12-week student capstone (team project) with one 4-person team and low traffic rarely needs Kafka in production unless the team's explicit learning goal is practicing event-driven architecture.</p>
+<p>Suppose a small web app has one worker, low traffic and no need for replay. A queue can deliver its jobs without adding another service to monitor. Similarly, a 12-week student capstone (team project) with one 4-person team and low traffic rarely needs Kafka in production unless the team's explicit learning goal is practicing event-driven architecture.</p>
 
 <h4>Demo 3 (live simulation): Architecture Decision Engine ("Should this project use Kafka?")</h4>
-<p>Run this pure Node.js decision simulator to score four concrete projects — including <code>cuongthai.com</code>, a student team project, a multi-team e-commerce platform, and your own custom project via environment variables:</p>
+<p>Run this pure Node.js decision simulator to score four concrete projects — including a hypothetical small site, a student team project, a multi-team e-commerce platform, and your own custom project via environment variables:</p>
 <pre><code class="language-bash">node chay/kafka-11-4-tong-ket/03-mo-phong-quyet-dinh-kien-truc-va-lo-trinh.mjs</code></pre>
-<p>Measured on the authoring machine (macOS arm64, Node v26.8.1):</p>
+<p>Sample output from the simulation. The first row describes a hypothetical site on one server.</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 Bộ chấm quyết định kiến trúc: Có nên đưa Apache Kafka vào dự án không?
 
-=== 1. cuongthai.com (1 VPS 6 GB RAM: Next.js + Express + Postgres + Redis) ===
+=== 1. Web nhỏ giả định (1 máy chủ) ===
   Thông số: đội=1 | consumerGroups=1 | replay=false | tải=20/s | RAM=6 GB
   Điểm phù hợp Kafka: 0/10 | Cảnh báo RAM tự dựng 3 broker: CÓ (nguy cơ OOM)
     +0 điểm: chỉ 1 người tiêu thụ (hàng đợi việc BullMQ/SQS gọn hơn)
@@ -4376,7 +4354,7 @@ Bộ chấm quyết định kiến trúc: Có nên đưa Apache Kafka vào dự 
   Khuyến nghị: CẦN KAFKA NHƯNG THIẾU RAM TỰ VẬN HÀNH -&gt; THUÊ MANAGED HOẶC NÂNG HẠ TẦNG
 
 === TÓM TẮT 4 KỊCH BẢN ===
-  - 1. cuongthai.com: 0/10 -&gt; KHÔNG DÙNG KAFKA -&gt; DÙNG POSTGRESQL + REDIS/BULLMQ (tránh tự tăng gánh vận hành)
+  - 1. Web nhỏ giả định: 0/10 -&gt; KHÔNG DÙNG KAFKA -&gt; DÙNG POSTGRESQL + REDIS/BULLMQ (tránh tự tăng gánh vận hành)
   - 2. Đồ án nhóm LabFlow: 1/10 -&gt; KHÔNG DÙNG KAFKA -&gt; DÙNG POSTGRESQL + REDIS/BULLMQ (tránh tự tăng gánh vận hành)
   - 3. Sàn TMĐT đa dịch vụ kiểu ShopFlow ở quy mô công ty: 10/10 -&gt; NÊN DÙNG KAFKA (3 broker KRaft hoặc Managed MSK/Confluent Cloud)
   - 4. Dự án tuỳ biến của bạn: 8/10 -&gt; CẦN KAFKA NHƯNG THIẾU RAM TỰ VẬN HÀNH -&gt; THUÊ MANAGED HOẶC NÂNG HẠ TẦNG</div>
@@ -4393,7 +4371,7 @@ Bộ chấm quyết định kiến trúc: Có nên đưa Apache Kafka vào dự 
 <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Event Architecture &amp; Data Pipelines (Upcoming courses)</div><div class="lz-nsub">To go beyond Kafka into full Event Sourcing/CQRS/Saga patterns or lakehouse analytics, you will study those deeply in <a href="/courses/software-architecture">Software Architecture</a> (Ch 8–9), <a href="/courses/data-engineering">Data Engineering</a>, <a href="/courses/spark-lakehouse">Apache Spark &amp; Lakehouse</a>, and <a href="/roadmap/data-engineer">/roadmap/data-engineer</a>.</div></div></div>
 </div>
 
-<h3>5. "What if…", verified production evidence, cuongthai.com lessons, and the attacker's angle</h3>
+<h3>5. "What if…", verified production evidence, and the attacker's angle</h3>
 
 <h4>Four "What if…" interview curveballs you must handle calmly</h4>
 <ul>
@@ -4410,13 +4388,7 @@ Bộ chấm quyết định kiến trúc: Có nên đưa Apache Kafka vào dự 
 <li><strong>Cloudflare (official engineering blog, 24/01/2023 — "Intelligent, automatic restarts for unhealthy Kafka consumers"):</strong> Running Kafka consumers on Kubernetes, Cloudflare discovered that traditional liveness checks verifying only broker connectivity left wedged consumers reported as "healthy". Switching to <strong>offset/lag progress checks</strong> allowed Kubernetes to restart stuck consumers automatically — the exact principle behind Gate G11 in our checklist.</li>
 </ul>
 
-<div class="note-ct"><strong>Real lessons from cuongthai.com you can weave honestly into interviews:</strong> You do not need to pretend <code>cuongthai.com</code> runs Kafka to use its real operational scars in interviews! Three verified production incidents from <code>cuongthai.com</code> teach the exact distributed-systems mindset interviewers look for:
-<ul>
-<li><strong>03/07/2026 &amp; 06/07/2026 (racing auto-deploys → HTTP 500 &amp; Exit 137)</strong> and <strong>19–20/08/2026 (11 desktop release bumps in 4.5 hours because GitHub Actions <code>concurrency:</code> queues rather than deduplicates):</strong> real proof that concurrency without idempotency and single-writer locks corrupts state — the exact problem solved by <code>Idempotency-Key</code> and <code>processed_events</code> in ShopFlow.</li>
-<li><strong>18/08/2026 (Alpine/musl Dockerfile mismatch → green build, 7-minute 502 outage)</strong> and <strong>02/07/2026 (missing route 404 → added post-deploy smoke-test):</strong> real proof that "build green" does not equal "running healthy" — the exact reason Gate G11 and our post-boot canary smoke-test exist.</li>
-<li>Test keys in the wrong place (<strong>dev/test using real R2 keys and email → test files on production bucket and bounced real emails):</strong> real proof why Gate G12 hard-locks <code>NOTIFY_SANDBOX=true</code> outside production. And <strong>CT Work's agent lease + heartbeat + 60-second scanner</strong> mirrors the exact heartbeat/timeout philosophy of Kafka consumer groups.</li>
-</ul>
-</div>
+<div class="note-ct"><strong>Tell the interviewer what you observed.</strong> Choose an incident you handled or a failure you reproduced in ShopFlow. Fill in “In [project or exercise], [symptom] affected [workflow]. I was responsible for [task]. I traced [evidence] to [cause] and changed [step]. After rerunning [test], I measured [result].” If you ran a drill, name the fault you injected.</div>
 
 <div class="callout danger">
 <p><strong>Attacker's angle (hypothetical scenarios) — How public portfolio repos and live interview demos get compromised:</strong></p>
@@ -4494,7 +4466,7 @@ Bộ chấm quyết định kiến trúc: Có nên đưa Apache Kafka vào dự 
 <li>Passing a local happy-path test is never production readiness: verify all 12 gates across Chapters 0–11 (KRaft quorum, <code>auto.create.topics.enable=false</code>, <code>RF=3</code> + <code>min.insync.replicas=2</code> + <code>__consumer_offsets RF=3</code>, <code>acks=all</code> + idempotence, manual commit + <code>processed_events</code>, DLT, Schema Registry <code>BACKWARD</code>, Outbox + WAL cap, per-partition lag + offset-progress probe, TLS/SASL/ACL + sandbox).</li>
 <li>Package your ShopFlow or LabFlow capstone with a scannable <code>README.md</code>, explicit Architecture Decision Records (ADRs), and a <code>GAMEDAY-REPORT.md</code> so recruiters and tech leads see real engineering judgment in 60 seconds.</li>
 <li>Tell your interview story in four honest beats — Scope, Key Decisions, Verified Failure Drill, and Real Trade-offs — and never exaggerate laptop capstone scale or confuse producer idempotence with end-to-end exactly-once.</li>
-<li>Knowing when <em>not</em> to use Kafka (such as on a single 6 GB VPS like <code>cuongthai.com</code> or a small student monolith) signals stronger engineering maturity than forcing Kafka everywhere.</li>
+<li>Knowing when <em>not</em> to use Kafka (such as on a small site with a single worker or a small student monolith) signals stronger engineering maturity than forcing Kafka everywhere.</li>
 <li>Continue your million-user operations journey by combining this Kafka foundation with <a href="/courses/interview-prep">IT Interview Prep</a>, <a href="/courses/system-design">System Design</a>, <a href="/courses/observability-monitoring">Observability</a>, and upcoming courses like <a href="/courses/kubernetes">Kubernetes</a> and <a href="/courses/distributed-systems">Distributed Systems</a>.</li>
 </ul>
 
@@ -4559,7 +4531,7 @@ Bộ chấm quyết định kiến trúc: Có nên đưa Apache Kafka vào dự 
 <tr><td><strong>G09</strong></td><td>Ch 5</td><td>Đặt tên topic theo miền, tiền dùng số nguyên, cấm PII thô (email/SĐT/CCCD) trong sự kiện, Schema Registry chế độ <code>BACKWARD</code> kiểm trong CI.</td><td>Producer đổi cấu trúc làm sập consumer khi giải mã, hoặc dữ liệu cá nhân lọt vào nhật ký lưu dài ngày khó xoá.</td><td><a href="/courses/kafka/learn?lessonSlug=kafka-5-1-thiet-ke-su-kien">5.1</a>, <a href="/courses/kafka/learn?lessonSlug=kafka-5-3-schema">5.3</a></td></tr>
 <tr><td><strong>G10</strong></td><td>Ch 7, 11</td><td>Transactional Outbox + Debezium <code>pgoutput</code> + <code>OutboxEventRouter</code> (<code>transforms.outbox.table.field.event.key=aggregateid</code>) + đặt trần <code>max_slot_wal_keep_size</code> trên PostgreSQL.</td><td>Ghi kép (dual-write) sinh sự kiện ma khi DB rollback; Debezium dừng lâu mà không có trần sẽ ghim WAL làm đầy ổ đĩa PostgreSQL.</td><td><a href="/courses/kafka/learn?lessonSlug=kafka-7-2-cdc-debezium">7.2</a>, <a href="/courses/kafka/learn?lessonSlug=kafka-7-3-outbox">7.3</a></td></tr>
 <tr><td><strong>G11</strong></td><td>Ch 9, 11</td><td>Grafana soi lag theo từng partition, Time Lag theo SLO, URP, tốc độ DLT; healthcheck liveness đo <em>tiến triển offset</em> (không chỉ kiểm TCP).</td><td>Tổng lag che mất một partition bị kẹt; liveness chỉ kiểm TCP để mặc consumer treo cứng báo "khoẻ" suốt nhiều giờ.</td><td><a href="/courses/kafka/learn?lessonSlug=kafka-9-1-giam-sat">9.1</a>, <a href="/courses/kafka/learn?lessonSlug=kafka-11-3-van-hanh">11.3</a></td></tr>
-<tr><td><strong>G12</strong></td><td>Ch 9, 11</td><td>TLS + SASL + ACL tối thiểu theo tiền tố; không mở cổng Connect <code>:8083</code> / Prometheus ra ngoài; khoá cứng <code>NOTIFY_SANDBOX=true</code> ở dev/test.</td><td>Producer lạ giả mạo sự kiện <code>PaymentCaptured</code>, hoặc chạy test ở máy cá nhân bắn email thật tới khách hàng và xả rác lên bucket production.</td><td><a href="/courses/kafka/learn?lessonSlug=kafka-9-2-bao-mat">9.2</a>, <a href="/courses/kafka/learn?lessonSlug=kafka-11-2-xay-dung">11.2</a></td></tr>
+<tr><td><strong>G12</strong></td><td>Ch 9, 11</td><td>TLS + SASL + ACL tối thiểu theo tiền tố; không mở cổng Connect <code>:8083</code> / Prometheus ra ngoài; khoá cứng <code>NOTIFY_SANDBOX=true</code> ở dev/test.</td><td>Producer lạ giả mạo sự kiện <code>PaymentCaptured</code>, hoặc một đơn thử kích hoạt thông báo cho khách hàng thật.</td><td><a href="/courses/kafka/learn?lessonSlug=kafka-9-2-bao-mat">9.2</a>, <a href="/courses/kafka/learn?lessonSlug=kafka-11-2-xay-dung">11.2</a></td></tr>
 </tbody>
 </table>
 
@@ -4685,7 +4657,7 @@ docker exec shopflow-connect curl -sf http://localhost:8083/connectors/shopflow-
 <div class="lz-step"><span class="lz-k">Nhịp 1 · 15 giây</span><span class="lz-t">Phạm vi trung thực &amp; Bài toán</span><span class="lz-d">Nói rõ đây là dự án 4 dịch vụ trên cụm 3 broker KRaft cục bộ, giải bài toán gì mà gọi REST nối đuôi bị vỡ.</span></div>
 <div class="lz-step"><span class="lz-k">Nhịp 2 · 30 giây</span><span class="lz-t">2–3 quyết định kỹ thuật</span><span class="lz-d">Chốt <code>key=orderId</code> tránh partition nóng, Transactional Outbox + Debezium, và chống trùng 3 lớp.</span></div>
 <div class="lz-step"><span class="lz-k">Nhịp 3 · 30 giây</span><span class="lz-t">Một bài phá chaos &amp; Số đo</span><span class="lz-d">Kể cảnh giết broker và consumer giữa lô, soi URP/lag trên Grafana rồi chạy SQL đối soát ra 0 lệch kho.</span></div>
-<div class="lz-step"><span class="lz-k">Nhịp 4 · 15 giây</span><span class="lz-t">Đánh đổi &amp; Điểm dừng</span><span class="lz-d">Nêu rõ giới hạn thật (rủi ro WAL slot, biên giới EOS) và lý do KHÔNG nhét Kafka vào web cá nhân VPS 6 GB.</span></div>
+<div class="lz-step"><span class="lz-k">Nhịp 4 · 15 giây</span><span class="lz-t">Đánh đổi &amp; Điểm dừng</span><span class="lz-d">Nêu rõ giới hạn thật (rủi ro WAL slot, biên giới EOS) và giải thích khi nào hàng đợi việc đã đủ cho web nhỏ chỉ có một worker.</span></div>
 </div>
 
 <h4>Demo 2 (mô phỏng chạy thật): Bộ chấm điểm câu chuyện phỏng vấn &amp; 4 câu hỏi đào sâu</h4>
@@ -4751,7 +4723,7 @@ reconciliation confirmed zero lost orders, zero double charges, and zero stock d
 
 4. Trade-off &amp; Honesty (15s):
 "I also know its limits: a paused Debezium connector can grow Postgres WAL without
-max_slot_wal_keep_size. And on my real personal site running on one 6 GB VPS, I
+max_slot_wal_keep_size. For a small site that only needs a job queue, I
 intentionally do not run Kafka — PostgreSQL and Redis are simpler and safer at that scale."</code></pre>
 
 <p>Còn khi người phỏng vấn hỏi sâu dạng <strong>câu chuyện STAR 3 phút</strong> (<em>"Kể cho anh một lỗi khó hoặc quyết định thiết kế đáng nhớ nhất trong dự án này"</em>), hãy xếp đúng bốn ngăn:</p>
@@ -4767,19 +4739,19 @@ intentionally do not run Kafka — PostgreSQL and Redis are simpler and safer at
 </tbody>
 </table>
 
-<h3>4. Biết khi nào KHÔNG dùng Kafka — bài toán thật của cuongthai.com, đồ án nhóm và lộ trình học tiếp</h3>
+<h3>4. Biết khi nào KHÔNG dùng Kafka — web nhỏ, đồ án nhóm và lộ trình học tiếp</h3>
 <p>Một điều làm nhiều bạn sinh viên bất ngờ: cách nhanh nhất để ghi điểm chững chạc trong mắt kỹ sư senior là biết nói <strong>"Đây là lý do em KHÔNG dùng Kafka cho dự án kia."</strong> Hãy liên tưởng Kafka như một đoàn tàu hoả chở hàng: cực kỳ đáng giá khi có nhiều tuyến nhận hàng độc lập, cần giữ nhật ký chuyến hàng nhiều ngày và chở khối lượng khổng lồ — nhưng cực kỳ cồng kềnh nếu bạn chỉ cần đi chợ cách nhà ba trăm mét.</p>
 
-<p>Nhìn ngay vào hệ thống thật bạn đang vận hành: <strong>cuongthai.com</strong> chạy trên <strong>một VPS 6 GB RAM</strong> (Cloudflare → nginx → Docker Compose gồm Next.js, Express/TypeScript, PostgreSQL, Redis và Cloudflare R2). Trên đúng con VPS đó, việc build Next.js tại chỗ từng bị hệ điều hành giết vì hết RAM (<code>Exit 137</code>) và đĩa từng tụt còn 1,8 GB. Nếu cố nhét cụm 3 broker Kafka JVM, Debezium Connect và Prometheus lên cùng con VPS 6 GB đó, chính PostgreSQL sẽ nghẹt RAM và web thật sẽ sập. Tương tự, đồ án nhóm<strong> LabFlow</strong> (1 nhóm 4 sinh viên, làm trong 12 tuần) thường chỉ cần PostgreSQL + Redis/BullMQ là gọn và ổn định nhất, trừ khi nhóm chủ đích làm phiên bản thực hành kiến trúc sự kiện.</p>
+<p>Giả sử một web nhỏ có một worker, lưu lượng thấp và không cần phát lại sự kiện. Một hàng đợi việc đã đủ để giao việc cho worker. Tương tự, đồ án nhóm<strong> LabFlow</strong> (1 nhóm 4 sinh viên, làm trong 12 tuần) thường chỉ cần PostgreSQL + Redis/BullMQ là gọn và ổn định nhất, trừ khi nhóm chủ đích làm phiên bản thực hành kiến trúc sự kiện.</p>
 
 <h4>Demo 3 (mô phỏng chạy thật): Bộ chấm quyết định "Dự án tiếp theo có nên dùng Kafka không?"</h4>
-<p>Chạy script Node.js thuần dưới đây để chấm điểm 4 bối cảnh rất gần với bạn — từ <code>cuongthai.com</code>, đồ án nhóm, tới sàn TMĐT đa đội ngũ và một dự án tuỳ biến qua biến môi trường:</p>
+<p>Chạy script Node.js thuần dưới đây để chấm điểm 4 bối cảnh rất gần với bạn — từ một web nhỏ giả định, đồ án nhóm, tới sàn TMĐT đa đội ngũ và một dự án tuỳ biến qua biến môi trường:</p>
 <pre><code class="language-bash">node chay/kafka-11-4-tong-ket/03-mo-phong-quyet-dinh-kien-truc-va-lo-trinh.mjs</code></pre>
-<p>Đo trên máy soạn (macOS arm64, Node v26.8.1):</p>
+<p>Kết quả mẫu của mô phỏng. Dòng đầu mô tả một web nhỏ giả định chạy trên một máy chủ.</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 Bộ chấm quyết định kiến trúc: Có nên đưa Apache Kafka vào dự án không?
 
-=== 1. cuongthai.com (1 VPS 6 GB RAM: Next.js + Express + Postgres + Redis) ===
+=== 1. Web nhỏ giả định (1 máy chủ) ===
   Thông số: đội=1 | consumerGroups=1 | replay=false | tải=20/s | RAM=6 GB
   Điểm phù hợp Kafka: 0/10 | Cảnh báo RAM tự dựng 3 broker: CÓ (nguy cơ OOM)
     +0 điểm: chỉ 1 người tiêu thụ (hàng đợi việc BullMQ/SQS gọn hơn)
@@ -4816,7 +4788,7 @@ Bộ chấm quyết định kiến trúc: Có nên đưa Apache Kafka vào dự 
   Khuyến nghị: CẦN KAFKA NHƯNG THIẾU RAM TỰ VẬN HÀNH -&gt; THUÊ MANAGED HOẶC NÂNG HẠ TẦNG
 
 === TÓM TẮT 4 KỊCH BẢN ===
-  - 1. cuongthai.com: 0/10 -&gt; KHÔNG DÙNG KAFKA -&gt; DÙNG POSTGRESQL + REDIS/BULLMQ (tránh tự tăng gánh vận hành)
+  - 1. Web nhỏ giả định: 0/10 -&gt; KHÔNG DÙNG KAFKA -&gt; DÙNG POSTGRESQL + REDIS/BULLMQ (tránh tự tăng gánh vận hành)
   - 2. Đồ án nhóm LabFlow: 1/10 -&gt; KHÔNG DÙNG KAFKA -&gt; DÙNG POSTGRESQL + REDIS/BULLMQ (tránh tự tăng gánh vận hành)
   - 3. Sàn TMĐT đa dịch vụ kiểu ShopFlow ở quy mô công ty: 10/10 -&gt; NÊN DÙNG KAFKA (3 broker KRaft hoặc Managed MSK/Confluent Cloud)
   - 4. Dự án tuỳ biến của bạn: 8/10 -&gt; CẦN KAFKA NHƯNG THIẾU RAM TỰ VẬN HÀNH -&gt; THUÊ MANAGED HOẶC NÂNG HẠ TẦNG</div>
@@ -4833,7 +4805,7 @@ Bộ chấm quyết định kiến trúc: Có nên đưa Apache Kafka vào dự 
 <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Kiến trúc sự kiện nâng cao &amp; Đường ống dữ liệu (Sẽ học kỹ ở các khoá tới)</div><div class="lz-nsub">Để đào sâu Event Sourcing/CQRS/Saga hoặc đường ống dữ liệu lớn, bạn sẽ học kỹ ở <a href="/courses/software-architecture">Software Architecture</a> (Chương 8–9), <a href="/courses/data-engineering">Data Engineering</a>, <a href="/courses/spark-lakehouse">Apache Spark &amp; Lakehouse</a> và <a href="/roadmap/data-engineer">/roadmap/data-engineer</a>.</div></div></div>
 </div>
 
-<h3>5. "Nếu… thì sao", bằng chứng thật có nguồn, bài học từ cuongthai.com và góc kẻ xấu</h3>
+<h3>5. "Nếu… thì sao", bằng chứng thật có nguồn và góc kẻ xấu</h3>
 
 <h4>Bốn cú bẻ lái "Nếu… thì sao" trong phòng phỏng vấn</h4>
 <ul>
@@ -4850,13 +4822,7 @@ Bộ chấm quyết định kiến trúc: Có nên đưa Apache Kafka vào dự 
 <li><strong>Cloudflare (blog kỹ thuật chính thức, 24/01/2023 — "Intelligent, automatic restarts for unhealthy Kafka consumers"):</strong> Khi chạy consumer Kafka trên Kubernetes, họ phát hiện kiểm tra sống (liveness) kiểu cũ chỉ xem còn kết nối tới broker nên consumer bị kẹt vẫn báo "khoẻ". Họ chuyển sang kiểm dựa trên <strong>tiến triển offset/lag</strong> để Kubernetes tự khởi động lại consumer kẹt — đúng nguyên lý Chốt G11 trong checklist của chúng ta.</li>
 </ul>
 
-<div class="note-ct"><strong>Bài học thật từ cuongthai.com bạn có thể kể rất tự nhiên trong phỏng vấn:</strong> Bạn không cần giả vờ <code>cuongthai.com</code> đang chạy Kafka mới kể được kinh nghiệm vận hành! Chính các sự cố thật trên <code>cuongthai.com</code> là bằng chứng đắt giá về tư duy hệ thống phân tán:
-<ul>
-<li><strong>03/07/2026 &amp; 06/07/2026 (hai quy trình auto-deploy đua nhau ⇒ lỗi 500 &amp; <code>Exited (137)</code>)</strong> và <strong>19–20/08/2026 (11 lần tăng phiên bản app desktop trong 4,5 giờ vì <code>concurrency:</code> của GitHub Actions chỉ xếp hàng chứ không khử trùng):</strong> bằng chứng đời thật cho thấy chạy đồng thời thiếu idempotency và khoá đơn luồng sẽ phá dữ liệu — đúng bài toán mà <code>Idempotency-Key</code> và <code>processed_events</code> giải quyết trong ShopFlow.</li>
-<li><strong>18/08/2026 (nhầm Dockerfile Alpine/musl với engine Prisma glibc ⇒ build xanh nhưng API 502 khoảng 7 phút)</strong> và <strong>02/07/2026 (bản build cũ thiếu route trả 404 ⇒ thêm cửa kiểm smoke-test):</strong> bằng chứng "build xanh chưa chắc chạy khoẻ" — đúng lý do tồn tại Chốt G11 và đơn kiểm khói sau khởi động.</li>
-<li>Khoá thật lọt vào test (<strong>chạy test/dev dùng khoá R2 và email thật ⇒ tệp rác trên bucket production và hàng chục email bị trả về):</strong> lý do Chốt G12 khoá cứng <code>NOTIFY_SANDBOX=true</code> ngoài production. Còn cơ chế <strong>lease + heartbeat + bộ quét 60 giây của CT Work</strong> chính là tư duy heartbeat/timeout của Kafka consumer group.</li>
-</ul>
-</div>
+<div class="note-ct"><strong>Kể lại điều bạn quan sát được.</strong> Hãy chọn sự cố bạn từng xử lý hoặc lỗi bạn tự tái hiện trong ShopFlow. Điền vào mẫu “Trong [dự án hoặc bài tập], [triệu chứng] ảnh hưởng đến [luồng xử lý]. Em phụ trách [nhiệm vụ]. Từ [dấu vết], em tìm ra [nguyên nhân] và sửa [bước cụ thể]. Khi chạy lại [phép thử], em đo được [kết quả].” Nếu đây là buổi diễn tập, hãy nói rõ bạn đã chủ động tạo lỗi nào.</div>
 
 <div class="callout danger">
 <p><strong>Góc kẻ xấu (kịch bản giả định) — Kho GitHub portfolio và bản demo phỏng vấn bị khai thác thế nào:</strong></p>
@@ -4934,7 +4900,7 @@ Bộ chấm quyết định kiến trúc: Có nên đưa Apache Kafka vào dự 
 <li>Chạy suôn sẻ trên laptop không phải sẵn sàng production: hãy rà đủ 12 chốt xuyên Mục 0–Chương 11 (KRaft 3+ node, <code>auto.create.topics.enable=false</code>, <code>RF=3</code> + <code>min.insync.replicas=2</code> + <code>__consumer_offsets RF=3</code>, <code>acks=all</code> + idempotence, commit tay + <code>processed_events</code>, DLT, Schema Registry <code>BACKWARD</code>, Outbox + trần WAL, lag từng partition + offset-progress probe, TLS/SASL/ACL + hộp cát sandbox).</li>
 <li>Đóng gói dự án ShopFlow hoặc LabFlow bằng <code>README.md</code> súc tích, các quyết định kiến trúc (ADR) rõ lý do và <code>GAMEDAY-REPORT.md</code> có số đo thật để nhà tuyển dụng thấy năng lực kỹ sư chỉ trong 60 giây.</li>
 <li>Kể câu chuyện phỏng vấn theo 4 nhịp trung thực — Phạm vi, Quyết định kỹ thuật, Diễn tập sự cố có số đo, và Đánh đổi — tuyệt đối không thổi phồng quy mô triệu người dùng hay nhầm producer idempotent với exactly-once toàn hệ thống.</li>
-<li>Biết chỉ rõ khi nào <em>không</em> dùng Kafka (như trên con VPS 6 GB của <code>cuongthai.com</code> hay đồ án monolith nhỏ) thể hiện độ chín kỹ thuật cao hơn nhiều so với việc ép Kafka vào mọi chỗ.</li>
+<li>Biết chỉ rõ khi nào <em>không</em> dùng Kafka (như trên web nhỏ chỉ có một worker hay đồ án monolith nhỏ) thể hiện độ chín kỹ thuật cao hơn nhiều so với việc ép Kafka vào mọi chỗ.</li>
 <li>Tiếp nối lộ trình vận hành hệ thống lớn bằng cách ghép nền tảng Kafka vừa xong với <a href="/courses/interview-prep">IT Interview Prep</a>, <a href="/courses/system-design">System Design</a>, <a href="/courses/observability-monitoring">Observability</a>, và chuẩn bị cho các khoá tiếp theo như <a href="/courses/kubernetes">Kubernetes</a> và <a href="/courses/distributed-systems">Distributed Systems</a>.</li>
 </ul>
 

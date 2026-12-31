@@ -68,25 +68,19 @@ ${G00_8}
 
 <div class="callout warn"><p><strong>Do not misread history as a mandatory ladder.</strong> Microservices were invented to let dozens or hundreds of engineers deploy without stepping on each other — not because a monolith is slow. For a 3-to-8-person team or a student startup, a well-structured modular monolith on a modest VPS or managed cloud tier is usually faster, cheaper, and far easier to debug (we examine this honestly in <a href="/courses/system-design/learn?lessonSlug=sysd-12-3-monolith-micro">Lesson 12.3</a>).</p></div>
 
-<h3>Launches that collapsed — and real incidents from a live student platform</h3>
-<p>When teams treat system design as an afterthought, reality collects the bill on launch day. Look at three famous public collapses alongside real incidents from the platform you are reading right now:</p>
+<h3>Launches that collapsed</h3>
+<p>When teams treat system design as an afterthought, reality collects the bill on launch day. Look at three famous public collapses and compare their causes:</p>
 <ul>
   <li><strong>HealthCare.gov (launched 1 October 2013):</strong> On opening day, the United States federal health insurance marketplace became nearly unusable. Users could not create accounts, pages timed out, and enrollment stalled. The architecture stitched together complex subsystems built by multiple contractors without realistic end-to-end load testing, creating cascading bottlenecks at authentication and data integration layers the moment real citizens arrived simultaneously.</li>
   <li><strong>Ticketmaster Taylor Swift tour presale (15 November 2022):</strong> During the presale opening, massive concurrent demand from fans combined with automated scalper bots overwhelmed queues, froze checkouts, and forced cancellations of later sales stages. Notice the shape of the problem: monthly average traffic is tiny compared to the first minutes of a ticket drop — a classic <em>flash-sale spike</em> where admission control, virtual waiting rooms, and inventory locking are the entire system (studied in depth in <a href="/courses/system-design/learn?lessonSlug=sysd-9-1-bai-toan">Chapter 9</a>).</li>
   <li><strong>Twitter's early "Fail Whale":</strong> In Twitter's early growth years, users frequently met an illustration of a whale lifted by tiny birds whenever the service went down. The initial monolithic web app sent surging timeline reads and writes straight into a strained database layer that could not keep pace with sudden global events. That pain pushed Twitter to re-architect around asynchronous fan-out, caching, and distributed ID generation such as Snowflake (2010).</li>
 </ul>
 
-<div class="note-ct"><p><strong>Real incidents on cuongthai.com (a live single-VPS production system):</strong> You do not need millions of users to hit system design failures. This platform runs Cloudflare (DNS + proxy) → nginx → Docker Compose on a single 6 GB RAM VPS (Next.js + Express/TypeScript + PostgreSQL/Prisma + Redis), with media on Cloudflare R2.</p>
-<ul>
-  <li><strong>18/08/2026 — 502 outage (~7 minutes) from a mismatched runtime:</strong> The backend Docker image was accidentally built with an Alpine/musl Dockerfile while the Prisma engine targeted glibc. The build passed, the push passed, the container swap passed — and the backend entered an infinite restart loop, leaving the API returning 502 for about seven minutes. Lesson: "a green build does not mean a runnable image" — add a <strong>pre-push runtime check</strong> (boot the newly built container locally and confirm the app starts and loads the Prisma engine before pushing to the registry or swapping on the VPS), paired with post-deploy smoke tests.</li>
-  <li><strong>18/08/2026 — Disk full on a shared VPS:</strong> Running Docker builds directly on the VPS previously caused out-of-memory kills (<code>exit 137</code>, see <a href="/courses/deploy-vps/learn?lessonSlug=deploy-8-1-ma-137">Deploy VPS 8.1</a>), and Docker build cache grew to <strong>7.6 GB</strong> on the same disk holding PostgreSQL, dropping free space to <strong>1.8 GB</strong> and failing a deploy with <code>no space left on device</code>. Architectural fix: separate build from run — build images on a home machine (12 cores / 31 GB RAM), push to a registry, let the VPS only pull and swap, plus a weekly scheduled disk cleanup job.</li>
-  <li><strong>Cloudflare ~100–125 second timeout (HTTP 524):</strong> Any synchronous request running long AI generation past Cloudflare's proxy timeout gets severed with 524. Long work must move to streaming or background queues, never held open on a normal HTTP call.</li>
-  <li><strong>10/10/2026 — Missing environment isolation:</strong> Running local tests with production R2 keys leaked test garbage into the live bucket (98 files cleaned by hand) and triggered real automated report emails to fake addresses. Fix: enforce automatic storage and email sandboxes whenever the environment is not production.</li>
-</ul></div>
+<div class="note-ct"><p><strong>Imagine a small site on one server.</strong> A student opens the timetable during a build. The page stalls and a database process disappears. Check the memory limit and kernel logs before blaming the query. Separate build and serving workloads so a release cannot consume the memory reserved for bookings. See <a href="/courses/deploy-vps/learn?lessonSlug=deploy-8-1-ma-137">Deploy VPS 8.1</a>.</p></div>
 
 <p><strong>The common thread across all four stories:</strong> the design did not match real load or real operating constraints. Every outage happened when an unspoken assumption ("traffic arrives evenly", "builds do not compete with the database disk", "a request finishes quickly", "a green build runs safely") collided with reality.</p>
 
-<div class="callout danger"><p><strong>Attacker angle — when spikes are intentional:</strong> Real traffic spikes are hard enough; malicious actors deliberately create artificial ones. During ticket drops, <strong>scalper bots</strong> flood checkout endpoints in milliseconds to grab inventory before humans can click. Against everyday apps, an <strong>application-layer DoS</strong> (resource exhaustion) targets your most expensive endpoints — unpaginated search queries, password hashing on login, or uncapped LLM prompts — to saturate CPU, database connections, or your credit card bill using only a handful of machines. Defense belongs in the architecture itself: multi-layer rate limiting (edge + app), virtual waiting rooms for flash sales, async queues for heavy tasks, and hard daily spending caps (just like cuongthai.com's soft/hard daily AI cost ceilings and per-user/IP question limits).</p></div>
+<div class="callout danger"><p><strong>Attacker angle — when spikes are intentional:</strong> Real traffic spikes are hard enough; malicious actors deliberately create artificial ones. During ticket drops, <strong>scalper bots</strong> flood checkout endpoints in milliseconds to grab inventory before humans can click. Against everyday apps, an <strong>application-layer DoS</strong> (resource exhaustion) targets your most expensive endpoints — unpaginated search queries, password hashing on login, or uncapped LLM prompts — to saturate CPU, database connections, or your credit card bill using only a handful of machines. Defense belongs in the architecture itself: multi-layer rate limiting (edge + app), virtual waiting rooms for flash sales, async queues for heavy tasks, and hard daily spending caps.</p></div>
 
 <h3>Run it yourself: numbers first, boxes second (Node 22+)</h3>
 <p>In this course, every architectural decision starts with runnable code, not hand-waving. Both scripts below use pure Node.js with zero external packages (run on macOS, Windows, or Linux with Node 22+; outputs below were captured on the authoring machine: macOS arm64, Node v26.8.1 — your machine's execution speed may differ, while the math and seeded simulation remain reproducible).</p>
@@ -375,7 +369,7 @@ SLO 99.99% / thang 30 ngay (43,200 phut) -&gt; duoc phep gian doan toi da: 4.32 
 
 <div class="kv-grid">
   <div class="kv"><span class="k">1. LabFlow AI at scale (Default)</span><span class="v">Multi-campus lab room booking without double-booking, IoT sensor ingestion, equipment checkout, notifications, chat, search, lab video delivery, and capped AI assistant.</span></div>
-  <div class="kv"><span class="k">2. Learning &amp; student social platform</span><span class="v">Scale a platform like cuongthai.com beyond one VPS: courses, adaptive HLS video on R2/CDN, social feed, real-time notifications, and a double-entry points wallet.</span></div>
+  <div class="kv"><span class="k">2. Learning &amp; student social platform</span><span class="v">Scale a platform beyond one VPS: courses, adaptive HLS video on R2/CDN, social feed, real-time notifications, and a double-entry points wallet.</span></div>
   <div class="kv"><span class="k">3. Event ticketing &amp; clinic booking</span><span class="v">Flash-sale ticket drops or specialist appointment slots with timed holds, virtual waiting rooms, atomic seat locking, and webhook-safe payments.</span></div>
   <div class="kv"><span class="k">4. Peak-hour food delivery &amp; table booking</span><span class="v">Order state machine, real-time rider/kitchen tracking, surge protection during lunch/dinner peaks, and store search with typeahead.</span></div>
   <div class="kv"><span class="k">5. URL shortener &amp; multi-tenant file sharing</span><span class="v">Edge-cached short links surviving viral spikes, direct-to-R2/S3 multipart uploads, async click analytics, and distributed rate limits.</span></div>
@@ -389,7 +383,7 @@ SLO 99.99% / thang 30 ngay (43,200 phut) -&gt; duoc phep gian doan toi da: 4.32 
 <ul>
   <li><strong>Write a short Design Doc before coding:</strong> Typically 2–5 pages covering context, goals, non-goals, traffic/cost estimates, API &amp; schema sketch, alternatives rejected (and why), rollout plan, and rollback plan (practiced in <a href="/courses/system-design/learn?lessonSlug=sysd-12-1-design-doc">Lesson 12.1</a>).</li>
   <li><strong>Hold a Design Review:</strong> Peers and senior engineers poke holes in your failure paths ("what if Redis dies?", "what if the webhook arrives twice?") while changing the design costs five lines of text instead of three weeks of refactoring.</li>
-  <li><strong>Record ADRs (Architecture Decision Records):</strong> Short, immutable notes capturing <em>why</em> a major choice was made (for example, why cuongthai.com builds Docker images on a home machine rather than on the VPS) so future teammates do not blindly undo a hard-won fix.</li>
+  <li><strong>Record ADRs (Architecture Decision Records):</strong> Short, immutable notes capturing <em>why</em> a major choice was made so future teammates do not blindly undo a hard-won fix.</li>
   <li><strong>Estimate cost before asking for budget:</strong> Compute VPS/cloud compute, database storage, egress bandwidth, and third-party API spend per 1,000 users up front so finance and leadership see the trade-off clearly.</li>
   <li><strong>Rehearse spikes and rollbacks before launch:</strong> Run realistic load tests against staging, verify smoke tests, set alert thresholds, and keep a tested one-step rollback ready for launch day.</li>
 </ul>
@@ -439,7 +433,7 @@ SLO 99.99% / thang 30 ngay (43,200 phut) -&gt; duoc phep gian doan toi da: 4.32 
 <ul>
   <li>System design is like scaling a kitchen from 10 to 10,000 meals/day: every pattern (cache, queue, load balancer, sharding, rate limiter) solves a concrete physical bottleneck and carries a price.</li>
   <li>Backend architectures evolved from mainframes → client-server → three-tier web → cloud (AWS S3/EC2 in 2006) → microservices and SRE practices — choose the simplest stage that matches your real load and team size.</li>
-  <li>Collapsed launches (HealthCare.gov 2013, Ticketmaster Taylor Swift presale 2022, Twitter's early Fail Whale) and real single-VPS incidents on cuongthai.com share one root cause: designs that do not match real peak load or runtime constraints.</li>
+  <li>Collapsed launches (HealthCare.gov 2013, Ticketmaster Taylor Swift presale 2022, Twitter's early Fail Whale)  share one root cause: designs that do not match real peak load or runtime constraints.</li>
   <li>Average QPS hides launch spikes (23.15 req/s average vs 694.44 req/s peak); capping FIFO queue depth within the client timeout budget (guided by service capacity and Little's Law) turns a 90.4% timeout collapse into 0% timeouts on the exact same server.</li>
   <li>This course goes beyond 45-minute interview scripts into schemas, cost models, failure plans, design docs, and runnable prototypes — anchored by your course-long capstone project.</li>
   <li>Register your capstone topic now so every chapter milestone builds directly toward your Chapter 13 defense.</li>
@@ -481,7 +475,7 @@ SLO 99.99% / thang 30 ngay (43,200 phut) -&gt; duoc phep gian doan toi da: 4.32 
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Bắt đầu tại đây (1/2) · System design thật ra là gì</span>
 <h2>System design không phải là vẽ hộp — là ra quyết định có con số để hệ thống không sập khi tải thật ập tới</h2>
-<p class="lead">Nếu bạn đã từng dựng và đưa lên mạng một ứng dụng web có cơ sở dữ liệu (CSDL), bạn thật ra <em>đã</em> có một thiết kế hệ thống — chỉ là có thể chưa viết nó thành giấy. Trong bài mở đầu này, bạn sẽ hiểu system design (thiết kế hệ thống) bằng hình ảnh đời thường, nắm lịch sử kiến trúc từ mainframe tới cloud và microservices, mổ xẻ những lần ra mắt sập nổi tiếng cùng sự cố thật trên cuongthai.com, tự tay chạy hai mô phỏng bằng Node.js chứng minh vì sao "tải trung bình" hay đánh lừa người thiết kế, và chọn đề tài dự án xuyên suốt khoá học.</p>
+<p class="lead">Nếu bạn đã từng dựng và đưa lên mạng một ứng dụng web có cơ sở dữ liệu (CSDL), bạn thật ra <em>đã</em> có một thiết kế hệ thống — chỉ là có thể chưa viết nó thành giấy. Trong bài mở đầu này, bạn sẽ hiểu system design (thiết kế hệ thống) bằng hình ảnh đời thường, nắm lịch sử kiến trúc từ mainframe tới cloud và microservices, mổ xẻ những lần ra mắt sập nổi tiếng cùng sự cố thật, tự tay chạy hai mô phỏng bằng Node.js chứng minh vì sao "tải trung bình" hay đánh lừa người thiết kế, và chọn đề tài dự án xuyên suốt khoá học.</p>
 <p>Đây là phần 1 của cửa vào hai bài. Phần 2 (<a href="/courses/system-design/learn?lessonSlug=sysd-0-9-bat-dau-hoc-xong">Bắt đầu tại đây 2/2</a>) đi sâu vào khác biệt giữa khoá này với luyện phỏng vấn 45 phút, nhịp học hằng tuần để không nản, và cách gom từng chương thành hồ sơ thiết kế nộp được.</p>
 
 <div class="callout ok"><p>↪ Đã học ở <a href="/courses/api-design/learn?lessonSlug=api-11-1-khung">API &amp; System Design — 11.1 Khung trả lời phỏng vấn thiết kế API</a> và <a href="/courses/interview-prep/learn?lessonSlug=pv-7-3-system-design">Luyện phỏng vấn IT — 7.3 System design cho junior</a>: bạn đã nắm khung 4–5 bước nói trong 45 phút và cách vẽ hợp đồng API cơ bản. Khoá này không lặp lại khung phỏng vấn đó — ở đây bạn đi thẳng vào con số đo thật, thiết kế schema (lược đồ bảng), mô hình chi phí, sự cố thực tế và dựng thử chạy được trên máy.</p></div>
@@ -523,25 +517,19 @@ SLO 99.99% / thang 30 ngay (43,200 phut) -&gt; duoc phep gian doan toi da: 4.32 
 
 <div class="callout warn"><p><strong>Đừng hiểu nhầm lịch sử thành "nấc thang ai cũng phải leo".</strong> Microservices (kiến trúc vi dịch vụ) ra đời để hàng chục hay hàng trăm lập trình viên deploy mà không giẫm chân lên nhau — không phải vì ứng dụng nguyên khối (monolith) chạy chậm. Với một đội 3–8 người hay đồ án sinh viên, một modular monolith (nguyên khối chia mô-đun gọn gàng) trên một VPS hoặc gói cloud vừa phải thường nhanh hơn, rẻ hơn và dễ sửa lỗi hơn nhiều (ta sẽ mổ xẻ thẳng thắn ở <a href="/courses/system-design/learn?lessonSlug=sysd-12-3-monolith-micro">Bài 12.3</a>).</p></div>
 
-<h3>Những lần ra mắt sập nổi tiếng — và bài học từ chính cuongthai.com</h3>
-<p>Khi coi nhẹ thiết kế hệ thống, thực tế sẽ gửi hoá đơn ngay trong ngày ra mắt. Hãy nhìn ba cú sập nổi tiếng trên thế giới đặt cạnh những sự cố có thật ngay trên nền tảng bạn đang đọc:</p>
+<h3>Những lần ra mắt sập nổi tiếng</h3>
+<p>Khi coi nhẹ thiết kế hệ thống, thực tế sẽ gửi hoá đơn ngay trong ngày ra mắt. Hãy nhìn ba cú sập nổi tiếng trên thế giới và so sánh nguyên nhân:</p>
 <ul>
   <li><strong>HealthCare.gov (ra mắt ngày 01/10/2013):</strong> Ngay ngày mở cửa, cổng đăng ký bảo hiểm y tế liên bang Mỹ gần như không thể sử dụng — người dân không tạo được tài khoản, trang treo kéo dài và luồng đăng ký tắc nghẽn. Nguyên nhân nằm ở việc ghép nhiều hệ thống con phức tạp do nhiều nhà thầu dựng nhưng thiếu kiểm thử tải toàn tuyến (end-to-end load testing), khiến tầng xác thực và tích hợp dữ liệu sụp đổ dây chuyền khi người dùng thật truy cập đồng loạt.</li>
   <li><strong>Ticketmaster mở bán trước vé tour Taylor Swift (ngày 15/11/2022):</strong> Đợt bán trước (presale) quá tải nặng nề khi nhu cầu khổng lồ từ người hâm mộ cộng thêm làn sóng bot đầu cơ tràn vào cùng lúc, làm kẹt hàng chờ, đứng trang thanh toán và buộc huỷ đợt mở bán tiếp theo. Hãy nhìn vào hình dạng tải: lưu lượng trung bình cả tháng chẳng thấm vào đâu so với vài phút đầu mở cổng — một <em>flash-sale spike</em> (cú sốc mở bán đột biến) mà kiểm soát lượt vào, phòng chờ ảo và chống đặt trùng chính là xương sống của hệ thống (phân tích kỹ ở <a href="/courses/system-design/learn?lessonSlug=sysd-9-1-bai-toan">Chương 9</a>).</li>
   <li><strong>"Fail whale" (chú cá voi lỗi) của Twitter những năm đầu:</strong> Trong giai đoạn tăng trưởng đầu tiên, người dùng Twitter thường xuyên bắt gặp hình chú cá voi được đàn chim nhỏ nhấc lên mỗi khi dịch vụ quá tải. Ứng dụng nguyên khối ban đầu dồn thẳng lưu lượng đọc và ghi dòng thời gian đang tăng vọt vào tầng CSDL trung tâm, khiến hệ thống gục mỗi khi có sự kiện lớn. Nỗi đau đó buộc Twitter phải thiết kế lại theo hướng toả bài bất đồng bộ (fan-out), cache dòng thời gian và sinh mã định danh phân tán như Snowflake (2010).</li>
 </ul>
 
-<div class="note-ct"><p><strong>Sự cố có thật trên cuongthai.com (một hệ thống production một VPS):</strong> Bạn không cần tới hàng triệu người dùng mới gặp lỗi thiết kế hệ thống. Chính trang web này đang chạy Cloudflare (DNS + proxy) → nginx → Docker Compose trên một VPS 6 GB RAM (Next.js + Express/TypeScript + PostgreSQL qua Prisma + Redis), còn ảnh/video đặt trên Cloudflare R2.</p>
-<ul>
-  <li><strong>18/08/2026 — API chết 502 khoảng 7 phút vì lệch môi trường chạy:</strong> Ảnh backend vô tình được dựng bằng nhầm Dockerfile (nền Alpine/musl trong khi Prisma engine cần glibc). Build báo xanh, đẩy ảnh báo xanh, tráo container báo xanh — rồi backend khởi động lại vô tận, khiến API trả 502 suốt khoảng bảy phút. Bài học: "build xanh không có nghĩa là ảnh chạy được" — phải thêm <strong>chốt kiểm chạy thử ảnh trước khi đẩy</strong> lên registry (<em>pre-push runtime check</em>: khởi chạy container vừa dựng để xác nhận ứng dụng lên được và nạp đúng Prisma engine trước khi đẩy/tráo trên VPS), phối hợp cùng cửa kiểm sau deploy (smoke-test).</li>
-  <li><strong>18/08/2026 — Đầy đĩa trên VPS dùng chung:</strong> Build Docker trực tiếp trên VPS từng bị hệ điều hành giết vì hết RAM (<code>exit 137</code>, xem <a href="/courses/deploy-vps/learn?lessonSlug=deploy-8-1-ma-137">Deploy lên VPS 8.1</a>), và bộ đệm build Docker phình tới <strong>7,6 GB</strong> trên chính ổ đĩa chứa PostgreSQL, kéo dung lượng trống tụt còn <strong>1,8 GB</strong> gây lỗi <code>no space left on device</code>. Cách sửa ở mức kiến trúc: tách hẳn việc build về máy nhà (12 nhân / 31 GB RAM), đẩy ảnh lên registry, VPS chỉ kéo ảnh về tráo — kèm job dọn đĩa tự động hằng tuần.</li>
-  <li><strong>Cloudflare cắt request quá ~100–125 giây (lỗi 524):</strong> Mọi tác vụ AI chạy lâu mà giữ kết nối HTTP đồng bộ đều bị lớp proxy cắt ngang. Việc nặng bắt buộc phải chuyển sang stream (truyền từng mảnh) hoặc hàng đợi chạy nền.</li>
-  <li><strong>10/10/2026 — Thiếu cô lập môi trường:</strong> Chạy test/dev trên máy cá nhân với khoá R2 thật làm rác test lọt vào bucket production (phải dọn tay 98 tệp) và tự động gửi email báo cáo thật ra ngoài tới địa chỉ giả. Cách sửa: bắt buộc bật "hộp cát" (sandbox) lưu trữ và email khi không phải production.</li>
-</ul></div>
+<div class="note-ct"><p><strong>Giả sử một web nhỏ chạy trên một máy chủ.</strong> Sinh viên mở thời khoá biểu đúng lúc nhóm dựng bản mới. Trang đứng im, một tiến trình CSDL biến mất. Kiểm tra giới hạn bộ nhớ và log hệ điều hành trước khi quy lỗi cho truy vấn. Tách việc dựng khỏi máy phục vụ để bản phát hành không chiếm RAM dành cho đặt chỗ. Xem <a href="/courses/deploy-vps/learn?lessonSlug=deploy-8-1-ma-137">Deploy lên VPS 8.1</a>.</p></div>
 
 <p><strong>Điểm chung của cả bốn câu chuyện:</strong> thiết kế không khớp với tải thật và điều kiện vận hành thật. Mọi cú sập đều nổ ra ngay khoảnh khắc một giả định ngầm ("khách vào rải đều cả ngày", "build không tranh đĩa với CSDL", "request nào cũng xong trong vài giây", "build xanh là chạy ổn") va vào thực tế.</p>
 
-<div class="callout danger"><p><strong>Góc kẻ xấu — khi cú sốc lưu lượng là cố ý:</strong> Tải thật tăng đột biến đã đủ khó; kẻ xấu còn chủ động tạo ra cú sốc nhân tạo. Trong các đợt mở bán vé, <strong>scalper bot</strong> (bot săn vé đầu cơ) dội hàng nghìn yêu cầu trong tích tắc để ôm sạch chỗ trước khi người thật kịp bấm. Với ứng dụng web bình thường, tấn công <strong>DoS tầng ứng dụng</strong> (làm cạn kiệt tài nguyên) nhắm thẳng vào những endpoint nặng nhất — tìm kiếm không giới hạn trang, đăng nhập băm mật khẩu tốn CPU, hay gọi AI không trần chi phí — để đánh sập máy chủ hoặc đốt sạch ví tiền chỉ bằng vài chục máy. Phòng thủ phải nằm ngay trong kiến trúc: rate limit (giới hạn tần suất) đa tầng ở biên mạng và ứng dụng, phòng chờ ảo cho đợt mở bán, tách việc nặng ra hàng đợi, và đặt trần chi phí cứng/mềm theo ngày (như cuongthai.com đang áp cho cổng AI và giới hạn câu hỏi theo người/IP).</p></div>
+<div class="callout danger"><p><strong>Góc kẻ xấu — khi cú sốc lưu lượng là cố ý:</strong> Tải thật tăng đột biến đã đủ khó; kẻ xấu còn chủ động tạo ra cú sốc nhân tạo. Trong các đợt mở bán vé, <strong>scalper bot</strong> (bot săn vé đầu cơ) dội hàng nghìn yêu cầu trong tích tắc để ôm sạch chỗ trước khi người thật kịp bấm. Với ứng dụng web bình thường, tấn công <strong>DoS tầng ứng dụng</strong> (làm cạn kiệt tài nguyên) nhắm thẳng vào những endpoint nặng nhất — tìm kiếm không giới hạn trang, đăng nhập băm mật khẩu tốn CPU, hay gọi AI không trần chi phí — để đánh sập máy chủ hoặc đốt sạch ví tiền chỉ bằng vài chục máy. Phòng thủ phải nằm ngay trong kiến trúc: rate limit (giới hạn tần suất) đa tầng ở biên mạng và ứng dụng, phòng chờ ảo cho đợt mở bán, tách việc nặng ra hàng đợi, và đặt trần chi phí cứng/mềm theo ngày.</p></div>
 
 <h3>Chạy thử từng bước: con số trước, sơ đồ sau (Node 22+)</h3>
 <p>Trong khoá này, mọi quyết định kiến trúc đều bắt đầu bằng mã chạy được thay vì phán cảm tính. Hai chương trình dưới đây viết bằng Node.js thuần, không cần cài gói ngoài (chạy được trên macOS, Windows, Linux với Node 22+; kết quả bên dưới đo trên máy soạn macOS arm64, Node v26.8.1 — máy bạn có thể khác tốc độ thực thi, còn phép tính ước lượng và mô phỏng có hạt giống cố định sẽ khớp con số).</p>
@@ -830,7 +818,7 @@ SLO 99.99% / thang 30 ngay (43,200 phut) -&gt; duoc phep gian doan toi da: 4.32 
 
 <div class="kv-grid">
   <div class="kv"><span class="k">1. LabFlow AI quy mô lớn (Mặc định)</span><span class="v">Đặt phòng lab chống đặt trùng, mượn thiết bị, thu nhận dữ liệu IoT, thông báo, chat nhóm, tìm kiếm tài liệu, phát video bài lab và trợ lý AI có trần chi phí.</span></div>
-  <div class="kv"><span class="k">2. Nền tảng học trực tuyến &amp; cộng đồng sinh viên</span><span class="v">Mở rộng mô hình kiểu cuongthai.com vượt khỏi 1 VPS: khoá học, video HLS trên R2/CDN, news feed, thông báo thời gian thực và ví điểm bút toán kép.</span></div>
+  <div class="kv"><span class="k">2. Nền tảng học trực tuyến &amp; cộng đồng sinh viên</span><span class="v">Mở rộng mô hình kiểu LabFlow vượt khỏi 1 VPS: khoá học, video HLS trên R2/CDN, news feed, thông báo thời gian thực và ví điểm bút toán kép.</span></div>
   <div class="kv"><span class="k">3. Đặt vé sự kiện &amp; lịch khám chống đặt trùng</span><span class="v">Mở bán vé flash-sale hoặc khung giờ khám có giữ chỗ hết hạn, phòng chờ ảo, khoá ghế nguyên tử và thanh toán an toàn với webhook.</span></div>
   <div class="kv"><span class="k">4. Ứng dụng giao đồ ăn &amp; đặt bàn giờ cao điểm</span><span class="v">Máy trạng thái đơn hàng, theo dõi tài xế/bếp thời gian thực, chống sập khung trưa–tối và tìm kiếm quán có gợi ý gõ (typeahead).</span></div>
   <div class="kv"><span class="k">5. Rút gọn link &amp; chia sẻ tệp đa người dùng</span><span class="v">Link ngắn chịu đột biến click ở biên mạng, tải tệp lớn dạng multipart thẳng lên R2/S3, thống kê bất đồng bộ và rate limit phân tán.</span></div>
@@ -844,7 +832,7 @@ SLO 99.99% / thang 30 ngay (43,200 phut) -&gt; duoc phep gian doan toi da: 4.32 
 <ul>
   <li><strong>Viết Design Doc ngắn trước khi code:</strong> Thường dài 2–5 trang gồm bối cảnh, mục tiêu, phi mục tiêu, bảng ước lượng tải/chi phí, phác thảo API và schema, các phương án đã loại (kèm lý do), kế hoạch triển khai và kế hoạch quay lui (rollback — thực hành ở <a href="/courses/system-design/learn?lessonSlug=sysd-12-1-design-doc">Bài 12.1</a>).</li>
   <li><strong>Tổ chức Design Review (phản biện thiết kế):</strong> Đồng nghiệp và anh chị senior sẽ đặt câu hỏi khó vào các nhánh hỏng ("Redis chết thì sao?", "webhook tới hai lần thì sao?") lúc sửa chỉ tốn vài dòng chữ thay vì đập đi viết lại hàng tuần.</li>
-  <li><strong>Ghi lại ADR (Architecture Decision Record — nhật ký quyết định kiến trúc):</strong> Ghi ngắn gọn <em>vì sao</em> đội chọn phương án A thay vì B (ví dụ: vì sao cuongthai.com build Docker ở máy nhà thay vì build trên VPS) để người vào sau hiểu bối cảnh và không vô tình gỡ bỏ hàng rào an toàn.</li>
+  <li><strong>Ghi lại ADR (Architecture Decision Record — nhật ký quyết định kiến trúc):</strong> Ghi ngắn gọn <em>vì sao</em> đội chọn phương án A thay vì B để người vào sau hiểu bối cảnh và không vô tình gỡ bỏ hàng rào an toàn.</li>
   <li><strong>Ước lượng chi phí trước khi xin ngân sách:</strong> Tính rõ tiền máy chủ, dung lượng lưu trữ, băng thông ra (egress) và chi phí API bên thứ ba theo mỗi 1.000 người dùng để quản lý nhìn thấy bài toán kinh tế ngay từ đầu.</li>
   <li><strong>Diễn tập tải và chuẩn bị rollback trước ngày mở cửa:</strong> Chạy thử tải trên môi trường staging, kiểm smoke-test, cài cảnh báo ngưỡng đĩa/lỗi và giữ sẵn đường quay lui một bước khi trực sự cố ngày ra mắt.</li>
 </ul>
@@ -894,7 +882,7 @@ SLO 99.99% / thang 30 ngay (43,200 phut) -&gt; duoc phep gian doan toi da: 4.32 
 <ul>
   <li>Thiết kế hệ thống giống mở rộng một bếp ăn từ 10 lên 10.000 suất/ngày: mỗi khối (cache, hàng đợi, load balancer, sharding, rate limiter) giải quyết một nút thắt thật và đều có cái giá phải trả.</li>
   <li>Kiến trúc backend đi qua năm chặng: mainframe → client-server → web 3 tầng → cloud (AWS S3/EC2 năm 2006) → microservices và SRE — hãy chọn mức đơn giản nhất khớp với tải thật và cỡ đội ngũ của bạn.</li>
-  <li>Những vụ ra mắt sập nổi tiếng (HealthCare.gov 10/2013, Ticketmaster bán vé Taylor Swift 11/2022, Fail whale của Twitter) cùng các sự cố thật của cuongthai.com đều chung một gốc: thiết kế không khớp tải thật và điều kiện chạy thật.</li>
+  <li>Những vụ ra mắt sập nổi tiếng (HealthCare.gov 10/2013, Ticketmaster bán vé Taylor Swift 11/2022, Fail whale của Twitter) đều chung một gốc: thiết kế không khớp tải thật và điều kiện chạy thật.</li>
   <li>QPS trung bình che giấu cú sốc mở cổng (23,15 req/s trung bình so với 694,44 req/s lúc đỉnh); chỉ riêng việc đặt trần hàng đợi FIFO trong ngân sách timeout của client (dựa trên công suất phục vụ và Định luật Little) đã kéo tỉ lệ timeout từ 90,4% về 0% trên đúng cùng một máy chủ.</li>
   <li>Khoá học này đi sâu hơn hẳn khung phỏng vấn 45 phút: có con số đo, schema CSDL, mô hình chi phí, sự cố thật, design doc và mã dựng thử chạy được, gắn liền với dự án xuyên suốt khoá.</li>
   <li>Hãy đăng ký đề tài dự án cuối khoá ngay hôm nay để mọi bài Lab/Mốc dự án ở các chương sau tích luỹ thẳng cho buổi bảo vệ ở Chương 13.</li>
@@ -977,15 +965,9 @@ ${G00_9}
   <div class="lz-layer"><span class="lz-k">Layer 5 · Spike &amp; Ops Plan</span><span class="lz-v">A small runnable prototype proving the trickiest claim, paired with migration order, smoke tests, monitoring, and one-step rollback.</span></div>
 </div>
 
-<h3>What breaks when you stop at "drawing boxes" — real incidents from student platforms to production</h3>
-<p>When a team draws clean boxes on a slide deck and skips Layers 2 through 5, production quickly exposes every missing detail. Look at three real operational failures from <code>cuongthai.com</code> that never appear on a standard interview diagram:</p>
+<h3>What breaks when you stop at "drawing boxes"</h3>
+<p>When a team draws clean boxes on a slide deck and skips Layers 2 through 5, production quickly exposes every missing detail.</p>
 
-<div class="note-ct"><p><strong>Three real "missing layer" incidents on cuongthai.com (exact operational facts):</strong></p>
-<ul>
-  <li><strong>Racing deploys (03/07/2026 &amp; 06/07/2026):</strong> On a whiteboard, CI/CD is a single tidy arrow: <em>Git push → Build → Deploy VPS</em>. In reality, two automatic deploy workflows triggered by pushes to <code>main</code> raced each other. On 03/07/2026, the feed returned HTTP 500 because the database schema lagged behind the new container image; on 06/07/2026, two runs raced to recreate the backend container, leaving an <code>Exited (137)</code> crash and an orphan container. Fix: remove deploy-on-push completely and deploy through a single manual script with a fixed step order.</li>
-  <li><strong>Desktop release collisions (19–20/08/2026) &amp; wrong Git push (23/09/2026):</strong> Multiple working sessions clicked release concurrently, producing <strong>11 version bumps in 4.5 hours</strong> — some bumped versions were never published (everyone assumed another session finished them), while one version was built twice on top of the same release because GitHub Actions <code>concurrency:</code> <em>queues</em> duplicate runs rather than <em>blocking</em> them. A month later (23/09/2026), the deploy script pushed <code>HEAD</code> at push time rather than the exact deployed commit SHA, leaking 26 undeployed commits to GitHub. Fix: lock the exact commit SHA at deploy start, enforce a single release script that checks no build is running and the version was never published, verify the uploaded artifact list, and add a second workflow-level guard blocking overwrites.</li>
-  <li><strong>The LLM pricing illusion &amp; unguarded background jobs:</strong> On paper, a cheap per-request LLM rate looks harmless. Real measurements on cuongthai.com's AI gateway revealed that a model with a cheaper unit price actually cost <em>several times more</em> inside an agent tool loop because the gateway wrapped thousands of hidden tokens per loop; GPT reasoning models also bill hidden <code>reasoning_tokens</code> the user never sees, and one model (later dropped) completely ignored <code>max_tokens</code>, rendering token ceilings useless. Meanwhile, a forgotten environment variable once left scheduled morning AI posts running and billing automatically. Fix: background AI jobs default to <strong>OFF</strong>, paired with two-tier daily dollar ceilings (soft cap disables background jobs, hard cap pauses all AI calls) and per-user/IP question limits.</li>
-</ul></div>
 
 <div class="callout warn"><p><strong>What if…?</strong> (1) <em>"What if during my SWP391 capstone defense for LabFlow, a lecturer looks at my architecture slide and asks: 'Two student teams click Book on room LAB-302 at 07:00:00.005 — walk me through which line stops double-booking'?"</em> Saying "we check in Express if the room is free" will fail that question on the spot; showing the database <code>UNIQUE</code> / exclusion constraint and idempotency key wins full marks. (2) <em>"What if during OJT at FPT Software, my tech lead asks how much extra cloud bill my new video/AI feature adds at 20,000 users?"</em> Knowing how to build a 30-line cost script turns a guess into a professional engineering estimate.</p></div>
 
@@ -1463,7 +1445,7 @@ Gia dinh don gia: egress = $0.09/GB | AI 1 luot = $0.002/cau | he so agent loop 
 <h3>📌 Summary</h3>
 <ul>
   <li>A 45-minute interview sketch (<a href="/courses/api-design/learn?lessonSlug=api-11-1-khung">api-design 11.1</a> / <a href="/courses/interview-prep/learn?lessonSlug=pv-7-3-system-design">interview-prep 7.3</a>) covers only the visible 20%; real system design adds schema invariants, failure guards, cost ceilings, and runnable prototypes.</li>
-  <li>Skipping those deeper layers causes real outages even on a single VPS — from racing deploys and release collisions to unguarded AI loops and double-booking races.</li>
+  <li>Skipping those deeper layers causes real outages even on a single VPS.</li>
   <li>Demo 1 (<code>node:sqlite</code>) proved why app-level <code>SELECT</code>-then-<code>INSERT</code> allows double-booking and broken retries, whereas <code>UNIQUE (room_id, slot_key)</code> + per-student <code>UNIQUE (student_id, idempotency_key)</code> + parameter matching + SQLite's <code>BEGIN IMMEDIATE</code> enforce correctness atomically.</li>
   <li>Demo 2 proved why variable costs (media egress and multi-turn AI agent loops) can dwarf server costs: zero-egress storage (R2) serves 100% of media at $0 egress, while a hard daily AI cap acts as a financial circuit breaker — serving full AI demand at scale also requires lowering cost per question and funding a budget proportional to DAU.</li>
   <li>The three-course arc moves from HTTP contracts (<a href="/courses/api-design">api-design</a>) → distributed rules (<a href="/courses/distributed-systems">distributed-systems</a>) → full production blueprints (this course, completely self-contained from zero).</li>
@@ -1528,15 +1510,9 @@ Gia dinh don gia: egress = $0.09/GB | AI 1 luot = $0.002/cau | he so agent loop 
   <div class="lz-layer"><span class="lz-k">Tầng 5 · Dựng thử &amp; Vận hành</span><span class="lz-v">Một lát cắt nhỏ chạy thật chứng minh giả thuyết khó nhất, cùng thứ tự chạy migration (di trú CSDL), smoke-test, giám sát và rollback một bước.</span></div>
 </div>
 
-<h3>Chuyện gì xảy ra khi chỉ dừng ở "vẽ hộp" — sự cố thật từ hệ thống sinh viên tới production</h3>
-<p>Khi một đội chỉ vẽ sơ đồ thật đẹp trên slide rồi bỏ qua Tầng 2 đến Tầng 5, môi trường chạy thật sẽ đòi nợ rất nhanh. Dưới đây là ba nhóm sự cố <em>có thật</em> đã xảy ra trên chính <code>cuongthai.com</code> — những thứ không bao giờ xuất hiện trong một sơ đồ bảng trắng 45 phút:</p>
+<h3>Chuyện gì xảy ra khi chỉ dừng ở "vẽ hộp"</h3>
+<p>Khi một đội chỉ vẽ sơ đồ thật đẹp trên slide rồi bỏ qua Tầng 2 đến Tầng 5, môi trường chạy thật sẽ đòi nợ rất nhanh.</p>
 
-<div class="note-ct"><p><strong>Ba sự cố "thiếu tầng chìm" có thật trên cuongthai.com (đúng dữ liệu vận hành thực tế):</strong></p>
-<ul>
-  <li><strong>Hai luồng deploy tự động đua nhau (03/07/2026 &amp; 06/07/2026):</strong> Trên bảng trắng, CI/CD chỉ là một mũi tên sạch sẽ: <em>Git push → Build → Deploy VPS</em>. Ngoài đời thật, hai quy trình deploy tự kích hoạt khi push lên nhánh <code>main</code> đã chạy đua nhau. Ngày 03/07/2026, feed trả lỗi 500 vì schema CSDL đi sau ảnh mới; ngày 06/07/2026, hai luồng lại đua tạo lại container backend gây chết <code>Exited (137)</code> kèm container mồ côi. Cách sửa mang tính kiến trúc: bỏ hoàn toàn deploy-khi-push, chỉ deploy bằng một script chạy tay theo trình tự cố định.</li>
-  <li><strong>Đua phát hành app desktop (19–20/08/2026) &amp; đẩy nhầm <code>HEAD</code> (23/09/2026):</strong> Nhiều phiên làm việc cùng bấm phát hành đã tạo ra <strong>11 lần tăng số phiên bản chỉ trong 4,5 giờ</strong> — có phiên bản tăng số xong không bao giờ được phát hành (ai cũng tưởng bên kia làm xong rồi), có bản lại bị dựng hai lượt chồng lên cùng một bản phát hành vì từ khoá <code>concurrency:</code> của GitHub Actions chỉ <em>xếp hàng</em> chứ không <em>chặn trùng</em>. Một tháng sau (23/09/2026), script deploy đẩy <code>HEAD</code> tại thời điểm đẩy thay vì đúng mã commit (SHA) đã deploy, làm lọt 26 commit chưa deploy lên GitHub. Cách sửa: chốt đúng SHA ngay đầu quy trình deploy; với app desktop thì chỉ cho phép một script phát hành duy nhất kiểm "không có lượt dựng nào đang chạy", "số phiên bản chưa từng công bố", kiểm lại danh sách tệp sau khi dựng và gắn chốt thứ hai ngay trong workflow chặn dựng đè.</li>
-  <li><strong>Ảo giác giá rẻ của AI &amp; việc chạy nền không có công tắc mặc định tắt:</strong> Nhìn bảng giá lẻ một lượt gọi LLM trên giấy thường thấy rất rẻ. Nhưng đo thật trên cổng AI của cuongthai.com cho thấy một model rẻ hơn theo bảng giá lẻ lại đắt gấp nhiều lần trong vòng lặp agent gọi tool vì cổng bọc thêm hàng nghìn token ẩn mỗi vòng; model GPT có suy luận tính tiền cả <code>reasoning_tokens</code> (token suy luận người dùng không thấy), và thậm chí từng có model (đã loại) phớt lờ hoàn toàn <code>max_tokens</code> khiến mọi giới hạn độ dài vô tác dụng. Cùng lúc đó, chỉ vì quên đặt một biến môi trường mà việc AI chạy nền (bản tin tự sinh mỗi sáng) tự chạy và tự tính tiền. Cách sửa: việc AI chạy nền <strong>mặc định TẮT</strong>, gắn trần tiền theo ngày hai mức (mức mềm cắt việc chạy nền, mức cứng cắt tất cả) và giới hạn số câu hỏi theo người/IP.</li>
-</ul></div>
 
 <div class="callout warn"><p><strong>Nếu… thì sao?</strong> (1) <em>"Nếu hôm bảo vệ đồ án SWP391 (LabFlow), giảng viên chỉ vào slide kiến trúc và hỏi: 'Hai nhóm sinh viên bấm đặt cùng phòng LAB-302 lúc 07:00:00.005 thì dòng nào ngăn đặt trùng?'"</em> Trả lời "code Express kiểm tra trước khi lưu" sẽ bị bắt bẻ ngay tại chỗ; nhưng mở đúng ràng buộc <code>UNIQUE</code> / exclusion constraint trong schema kèm idempotency key thì câu trả lời chặt không kẽ hở. (2) <em>"Nếu vào kỳ OJT ở FPT Software, anh tech lead hỏi tính năng tải video bài lab và trợ lý AI của em sẽ tốn thêm bao nhiêu tiền mỗi tháng khi có 20.000 người dùng?"</em> Tự viết được bảng tính chi phí 30 dòng sẽ biến một câu đoán mò thành một bản đề xuất kỹ thuật có trọng lượng.</p></div>
 
@@ -2014,7 +1990,7 @@ Gia dinh don gia: egress = $0.09/GB | AI 1 luot = $0.002/cau | he so agent loop 
 <h3>📌 Tóm tắt</h3>
 <ul>
   <li>Bản vẽ phỏng vấn 45 phút (<a href="/courses/api-design/learn?lessonSlug=api-11-1-khung">api-design 11.1</a> / <a href="/courses/interview-prep/learn?lessonSlug=pv-7-3-system-design">interview-prep 7.3</a>) mới là 20% phần nổi; thiết kế hệ thống thực chiến đi xuống bốn tầng chìm: ràng buộc schema, chốt chặn sự cố, trần chi phí và bản dựng chạy thật.</li>
-  <li>Bỏ qua các tầng chìm gây ra sự cố thật ngay cả trên một VPS — từ hai luồng deploy đua nhau, phát hành chồng phiên bản tới vòng lặp AI đội chi phí và lỗi đặt trùng.</li>
+  <li>Bỏ qua các tầng chìm gây ra sự cố thật ngay cả trên một VPS.</li>
   <li>Demo 1 (<code>node:sqlite</code>) chứng minh kiểm tra <code>SELECT</code> rồi <code>INSERT</code> ở app để lọt đặt trùng và hỏng khi retry, trong khi <code>UNIQUE (room_id, slot_key)</code> + <code>UNIQUE (student_id, idempotency_key)</code> + đối chiếu tham số + lệnh <code>BEGIN IMMEDIATE</code> của SQLite khoá chặt dữ liệu nguyên tử.</li>
   <li>Demo 2 chứng minh chi phí biến đổi (egress media và vòng lặp agent AI) dễ vượt xa tiền máy chủ nhiều lần: kho zero-egress (R2) phục vụ đủ 100% media với $0 egress, còn trần AI theo ngày là cầu dao chống cháy túi — muốn phục vụ thật ở quy mô lớn cần giảm chi phí mỗi câu và đặt ngân sách tương xứng DAU.</li>
   <li>Lộ trình ba khoá đi từ hợp đồng API (<a href="/courses/api-design">api-design</a>) → quy luật phân tán (<a href="/courses/distributed-systems">distributed-systems</a>) → bản thiết kế hoàn chỉnh (khoá này, tự đủ từ số 0).</li>
@@ -2096,14 +2072,14 @@ ${G00_1}
   <div class="lz-layer"><span class="lz-k">Level 4 · Code</span><span class="lz-v">Class diagrams, interfaces, or database table columns. Rarely drawn by hand because code changes daily — let your IDE or schema tools generate it when needed.</span></div>
 </div>
 
-<p>In day-to-day system design work, most high-impact decisions live at <strong>Level 1 (Context)</strong> and <strong>Level 2 (Container)</strong>. Here is a real <strong>Mermaid</strong> C4-style Container diagram for our local workbench (modeled after <code>cuongthai.com</code> and LabFlow) that you can paste directly into a Markdown Design Doc on GitHub (illustrative diagram source — does not execute in Node; preview it in GitHub, VS Code Mermaid Preview, or the Mermaid Live Editor):</p>
+<p>In day-to-day system design work, most high-impact decisions live at <strong>Level 1 (Context)</strong> and <strong>Level 2 (Container)</strong>. Here is a real <strong>Mermaid</strong> C4-style Container diagram for our local workbench that you can paste directly into a Markdown Design Doc on GitHub (illustrative diagram source — does not execute in Node; preview it in GitHub, VS Code Mermaid Preview, or the Mermaid Live Editor):</p>
 
 <pre><code class="language-text"><span class="tok-comment">%% docs/architecture/labflow-container.mmd (Mermaid flowchart styled as C4 Level 2 Container)</span>
 flowchart LR
   Student["Student / Browser&lt;br/&gt;(HTTPS / Web UI)"]
   K6["k6 Load Runner&lt;br/&gt;(Local stress script)"]
 
-  subgraph LocalStack["LabFlow / cuongthai.com Local Sandbox (Docker Compose)"]
+  subgraph LocalStack["LabFlow Local Sandbox (Docker Compose)"]
     Nginx["nginx Reverse Proxy&lt;br/&gt;(Port 8080 - routing, headers, timeouts)"]
     Api["Backend API Container&lt;br/&gt;(Express TS :3000 or Spring Boot :8080)"]
     PG[("PostgreSQL 16&lt;br/&gt;(Primary relational data)")]
@@ -2155,7 +2131,7 @@ const DAYS_IN_5_YEARS = 365 * 5;
 <span class="tok-comment">// Illustrative unit prices (assumptions for cost-model comparison - replace with live pricing)</span>
 const ASSUMED_PAID_EGRESS_PER_GB_USD = 0.09;
 const ASSUMED_STORAGE_PER_GB_MONTH_USD = 0.015;
-const ASSUMED_VPS_RAM_GB = 6; <span class="tok-comment">// matches cuongthai.com's 6 GB RAM VPS</span>
+const ASSUMED_VPS_RAM_GB = 6; <span class="tok-comment">// model assumption</span>
 
 function estimateSystem(cfg) {
   <span class="tok-comment">// 1. Traffic (QPS)</span>
@@ -2255,7 +2231,7 @@ const scenarios = hasCustomEnv
         avgResponseKb: 10, avgRowBytes: 512, mediaMbPerUserDay: 2, uploadMbPerUserDay: 0.2,
       },
       {
-        name: 'Kich ban 2: cuongthai.com tang truong (20,000 DAU, hoc video/anh)',
+        name: 'Kich ban 2: LabFlow tang truong (20,000 DAU, hoc video/anh)',
         dau: 20_000, reqPerUserDay: 45, peakFactor: 5, writePercent: 5,
         avgResponseKb: 16, avgRowBytes: 1024, mediaMbPerUserDay: 15, uploadMbPerUserDay: 0.1,
       },
@@ -2286,7 +2262,7 @@ Gia dinh: DAU=5,000 | req/user/ngay=30 | he so dinh=x8 | ghi=10% | media doc=2 M
   8. Chi phi luu tru+egress (gia dinh minh hoa): Zero-egress ~$5.35/thang vs Tinh egress ($0.09/GB) ~$35.58/thang
   -&gt; Goi y kien truc     : Giai doan 1: 1 VPS (6 GB RAM) + Docker Compose du tai; uu tien backup &amp; R2/CDN
 
-=== Kich ban 2: cuongthai.com tang truong (20,000 DAU, hoc video/anh) ===
+=== Kich ban 2: LabFlow tang truong (20,000 DAU, hoc video/anh) ===
 Gia dinh: DAU=20,000 | req/user/ngay=45 | he so dinh=x5 | ghi=5% | media doc=15 MB/user/ngay
   1. QPS trung binh      : 10.42 req/s
   2. QPS dinh (x5)      : 52.08 req/s (doc 49.48 / ghi 2.60)
@@ -2349,15 +2325,10 @@ Gia dinh: DAU=50,000 | req/user/ngay=40 | he so dinh=x10 | ghi=10% | media doc=8
 
 <p>Think of <strong>MinIO</strong> as an <strong>indoor diving pool before entering the open ocean</strong>. You wear the exact same diving gear (your S3 SDK, SigV4 signing, presigned PUT/GET URLs, bucket/key model), so your application code barely changes between local dev and Cloudflare R2 in production — just swap <code>S3_ENDPOINT</code> and credentials. Yet if a test script goes rogue and uploads 5,000 garbage files, you wipe the local Docker volume in one second without touching a single production byte.</p>
 
-<div class="note-ct"><p><strong>Two real incidents on cuongthai.com that prove why this local stack + smoke check is non-negotiable:</strong></p>
-<ul>
-  <li><strong>10/10/2026 (storage &amp; email sandbox breach):</strong> running local dev/tests with real Cloudflare R2 credentials dumped test garbage onto the production bucket (requiring manual cleanup of <strong>98 files</strong>), while an automated run fired real report emails outside and triggered dozens of bounces to fake addresses. The permanent fix was a mandatory local storage + email sandbox whenever the environment is not production.</li>
-  <li><strong>02/07/2026 (silent 404 from stale build):</strong> production once ran an older, partially built image that never mounted the <code>/api/v1/gifs</code> route, returning HTTP 404. The fix was adding a post-deploy <strong>smoke-test gate</strong> that calls core GET endpoints and immediately flags any 404 as a broken deploy — the exact same habit you should run right after <code>docker compose up -d</code>.</li>
-</ul></div>
 
 <p>Below is the complete <code>compose.yml</code> and matching <code>nginx.conf</code> for your local system design lab (these configuration blocks do not run inside this lesson's authoring sandbox because Docker is not available here; run them on your own machine with Docker Desktop/Engine — the equivalent environment guard logic runs live in Demo 2 right below):</p>
 
-<pre><code class="language-yaml"><span class="tok-comment"># compose.yml — Local System Design Workbench (mirrors cuongthai.com / LabFlow)</span>
+<pre><code class="language-yaml"><span class="tok-comment"># compose.yml — Local System Design Workbench</span>
 <span class="tok-comment"># Start: docker compose up -d --build  |  Stop &amp; clean: docker compose down -v</span>
 services:
   nginx:
@@ -2486,7 +2457,7 @@ server {
 
 <p>Notice one subtle detail if you also practice with <a href="/courses/spring-boot">Spring Boot</a>: you do <strong>not</strong> need a second infrastructure stack. Keep the exact same <code>nginx</code>, <code>postgres</code>, <code>redis</code>, and <code>minio</code> services, swap only the <code>api</code> container and upstream port, and run the exact same estimation and load-test scripts against both Node.js and Java to compare real p95 latency and RAM usage side by side.</p>
 
-<div class="pitfall co-tieu-de"><p><strong>Trap — copying production <code>.env</code> to your laptop or publishing ports on <code>0.0.0.0</code>.</strong> Developers often paste production R2 or SMTP credentials into local <code>.env</code> "just for five minutes to debug." Five minutes later, a test suite deletes objects or emails real users (just like the 10/10/2026 incident). Equally dangerous: writing <code>ports: ["6379:6379"]</code> without <code>127.0.0.1:</code> binds Redis and MinIO to every network interface — on public café or campus Wi-Fi, anyone on the same subnet can connect directly to your unauthenticated local Redis.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap — copying production <code>.env</code> to your laptop or publishing ports on <code>0.0.0.0</code>.</strong> Developers often paste production R2 or SMTP credentials into local <code>.env</code> "just for five minutes to debug." Five minutes later, a test suite deletes objects or emails real users. Equally dangerous: writing <code>ports: ["6379:6379"]</code> without <code>127.0.0.1:</code> binds Redis and MinIO to every network interface — on public café or campus Wi-Fi, anyone on the same subnet can connect directly to your unauthenticated local Redis.</p></div>
 
 <h3>4. Lightweight load testing with k6 — set pass/fail thresholds and catch "fake fast" results</h3>
 
@@ -2562,15 +2533,15 @@ function validateSandboxConfig(env) {
   return { ok: errors.length === 0, errors };
 }
 
-console.log('=== PHAN A: KIEM TRA CHOT HOP CAT CUC BO (PHONG SU CO 10/10/2026) ===');
+console.log('=== PHAN A: KIEM TRA CHOT HOP CAT CUC BO ===');
 const envConfigs = [
   {
     label: 'Cau hinh 1 (Nguy hiem - copy .env production ve may dev)',
     env: {
       APP_ENV: 'development',
-      DATABASE_URL: 'postgres://produser:secret@db.prod.cuongthai.internal:5432/labflow',
+      DATABASE_URL: 'postgres://produser:secret@db.prod.example.test:5432/labflow',
       S3_ENDPOINT: 'https://account123.r2.cloudflarestorage.com',
-      S3_BUCKET: 'cuongthai-media-prod',
+      S3_BUCKET: 'labflow-demo-prod',
       MAIL_DRIVER: 'smtp-live',
     },
   },
@@ -2693,11 +2664,11 @@ for (const run of k6Runs) {
   }
 }</code></pre>
 
-<div class="out">=== PHAN A: KIEM TRA CHOT HOP CAT CUC BO (PHONG SU CO 10/10/2026) ===
+<div class="out">=== PHAN A: KIEM TRA CHOT HOP CAT CUC BO ===
 
 [BLOCKED] Cau hinh 1 (Nguy hiem - copy .env production ve may dev)
   - CHAN: S3_ENDPOINT="https://account123.r2.cloudflarestorage.com" KHONG phai MinIO/local (nguy co ghi rac vao R2 production!)
-  - CHAN: S3_BUCKET="cuongthai-media-prod" thieu tien to local-/dev- (de ghi nham bucket that)
+  - CHAN: S3_BUCKET="labflow-demo-prod" thieu tien to local-/dev- (de ghi nham bucket that)
   - CHAN: MAIL_DRIVER="smtp-live" co the ban email that ra ngoai trong luc dev/test
 
 [PASS] Cau hinh 2 (An toan - Stack Docker Compose + MinIO cuc bo)
@@ -2725,7 +2696,6 @@ Nguong dat ra: p95 &lt;= 200ms | p99 &lt;= 500ms | non-2xx &lt;= 1%
   - LY DO FAIL: ti le loi=1.2% &gt; nguong 1.0%
   - LY DO FAIL: co tien trinh nang chay chong tren cung may -&gt; so do KHONG hop le</div>
 
-<div class="note-ct"><p><strong>Real measurement lesson from cuongthai.com (overlapping load):</strong> an error <code>Upstream stream ended without a terminal response event</code> was nearly logged as "the AI model is broken." Investigation revealed that another heavy benchmark was running concurrently on the same machine — re-running on an idle box succeeded cleanly. Before blaming your Express API, Spring Boot service, or database for a bad k6 tail latency (like Run 3 above where <code>p95</code> looked calm at <code>49.0ms</code> while <code>p99</code> spiked to <code>1230.0ms</code>), always check whether a Docker build, backup, or second load test is competing on the same CPU and disk.</p></div>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — celebrating a fast p95/QPS without reading status codes, or misreading Little's Law when <code>sleep &gt; 0</code>.</strong> Look closely at Run 2 above: throughput hit <code>2565.0 req/s</code>, <code>p95</code> was a blazing <code>4.0ms</code>, and even Little's Law matched cleanly (<code>10.00</code> vs <code>10 VUs</code>)! Yet <code>97.2%</code> of those responses were HTTP <code>429 Too Many Requests</code> rejected at the gate — only HTTP status codes and k6 <code>checks</code>/<code>http_req_failed</code> catch the "fake fast" 429 trap. Meanwhile, use closed-loop Little's Law (<code>VUs ≈ λ × (W + sleep)</code>) for its real job: spotting a bottlenecked load generator (when client loop overhead drops <code>λ × (W + sleep)</code> well below <code>VUs</code>) or avoiding false alarms when <code>sleep &gt; 0</code> (as in Run 1, where <code>L = λ × W = 4.35</code> in-flight server requests is completely healthy because each of the 25 VUs sleeps <code>200ms</code>). Never report QPS or p95 without reporting the HTTP status breakdown alongside it.</p></div>
 
@@ -2746,7 +2716,7 @@ Nguong dat ra: p95 &lt;= 200ms | p99 &lt;= 500ms | non-2xx &lt;= 1%
   <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Lock assumptions &amp; run the estimation sheet</div><div class="lz-nsub">Write down DAU, peak multiplier, read/write ratio, and media size in code; capture peak QPS, 5-year DB GB, and egress cost before drawing a single box.</div></div></div>
   <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Sketch fast, then commit C4 Level 1–2 in Mermaid</div><div class="lz-nsub">Explore ideas in Excalidraw if needed, then save clean Context and Container diagrams as text in your Git Design Doc folder.</div></div></div>
   <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Boot the local Docker stack behind the sandbox guard</div><div class="lz-nsub">Start nginx + Express/Spring Boot + PostgreSQL + Redis + MinIO bound to <code>127.0.0.1</code>; verify the startup guard confirms local storage and mail sandbox.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Run a smoke test to catch missing routes</div><div class="lz-nsub">Hit core health and GET endpoints through nginx and confirm zero 404/502 surprises (the 02/07/2026 lesson) before measuring performance.</div></div></div>
+  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Run a smoke test to catch missing routes</div><div class="lz-nsub">Hit core health and GET endpoints through nginx and confirm zero 404/502 surprises before measuring performance.</div></div></div>
   <div class="lz-node"><span class="lz-badge">5</span><div class="lz-nbody"><div class="lz-ntitle">Run lightweight k6 with strict thresholds</div><div class="lz-nsub">Verify nothing else heavy is running on your machine, check HTTP 2xx rate, inspect p95/p99, and sanity-check closed-loop concurrency with <code>VUs ≈ λ × (W + sleep)</code> (remembering that <code>L = λ × W</code> counts only in-flight server requests and equals <code>VUs</code> only when <code>sleep = 0</code>).</div></div></div>
 </div>
 
@@ -2767,7 +2737,7 @@ Nguong dat ra: p95 &lt;= 200ms | p99 &lt;= 500ms | non-2xx &lt;= 1%
 
   <li><strong>[Intern / Fresher → 1 year] "Your production app stores files on Cloudflare R2 or AWS S3. How do you develop and run automated tests locally without polluting production buckets?"</strong><br>
   <em>Model answer:</em> "I run MinIO inside Docker Compose locally because it exposes an S3-compatible API. The app uses the same S3 SDK and only changes <code>S3_ENDPOINT</code> and path-style settings via environment variables, plus a startup sandbox check that refuses to boot in non-production if the endpoint points to a live R2/S3 host."<br>
-  <em>Follow-up "why?":</em> "Why add a startup guard if developers already have a <code>.env.example</code>?" → Because under deadline pressure, someone eventually copies a production <code>.env</code> locally (causing real incidents like test files landing in production buckets); code-enforced guardrails beat human memory.<br>
+  <em>Follow-up "why?":</em> "Why add a startup guard if developers already have a <code>.env.example</code>?" → Because under deadline pressure, someone eventually copies a production <code>.env</code> locally; code-enforced guardrails beat human memory.<br>
   <em>Common mistake:</em> Mocking file uploads with local filesystem <code>fs.writeFile</code> in dev — that hides real presigned URL, CORS, and content-type bugs until production.</li>
 
   <li><strong>[1–2 years] "Your k6 test reports 400 req/s with a 3 ms median latency. How do you verify those numbers are trustworthy?"</strong><br>
@@ -2809,7 +2779,7 @@ Nguong dat ra: p95 &lt;= 200ms | p99 &lt;= 500ms | non-2xx &lt;= 1%
   <li>Match the diagram tool to the job: <strong>Excalidraw</strong> for fast sketching, <strong>Mermaid</strong> for living Design Docs in Git, and <strong>draw.io</strong> for formal icon-rich slides — organized by <strong>C4 Level 1 (Context)</strong> and <strong>Level 2 (Container)</strong>.</li>
   <li>Keep your estimation sheet in code (<code>01-bang-uoc-luong.mjs</code>) so changing DAU, peak multipliers, or media size updates QPS, 5-year storage, egress cost, and architecture triggers in one second.</li>
   <li>Mirror production locally with a 6-service Docker Compose stack (<code>nginx</code> → <code>Express</code> or <code>Spring Boot</code> → <code>PostgreSQL</code> + <code>Redis</code> + <code>MinIO</code>) bound strictly to <code>127.0.0.1</code>.</li>
-  <li>Never trust human discipline alone to protect production: enforce a startup sandbox guard (blocking live R2/SMTP in dev, preventing 10/10/2026-style incidents) and run a smoke test after every boot (preventing 02/07/2026-style 404 surprises).</li>
+  <li>Never trust human discipline alone to protect production: enforce a startup sandbox guard and run a smoke test after every boot.</li>
   <li>Use <strong>k6</strong> with ramped <code>stages</code>, <code>checks</code>, and <code>thresholds</code> for lightweight load verification, and always inspect HTTP status codes, p99 tail latency, competing host jobs, and Little's Law before trusting any benchmark.</li>
   <li>Next up in <a href="/courses/system-design/learn?lessonSlug=sysd-0-2-yeu-cau">Lesson 0.2</a>: turning vague product ideas into crisp functional requirements, non-functional constraints, and measurable SLOs.</li>
 </ul>
@@ -2879,14 +2849,14 @@ Nguong dat ra: p95 &lt;= 200ms | p99 &lt;= 500ms | non-2xx &lt;= 1%
   <div class="lz-layer"><span class="lz-k">Tầng 4 · Code (Mã nguồn)</span><span class="lz-v">Sơ đồ class, interface hoặc cột bảng CSDL. Hiếm khi vẽ bằng tay vì code đổi mỗi ngày — để IDE hoặc công cụ sinh tự động từ schema khi thật sự cần.</span></div>
 </div>
 
-<p>Khi làm thiết kế hệ thống hằng ngày, phần lớn quyết định quan trọng nằm ở <strong>Tầng 1 (Context)</strong> và <strong>Tầng 2 (Container)</strong>. Dưới đây là sơ đồ C4 Tầng 2 viết bằng <strong>Mermaid</strong> cho đúng bộ đồ nghề cục bộ của chúng ta (mô phỏng kiến trúc <code>cuongthai.com</code> và LabFlow) — bạn dán thẳng vào tệp Markdown trên GitHub là tự thành hình (đoạn mã sơ đồ minh hoạ này không chạy bằng Node; xem trực tiếp trên GitHub, tiện ích Mermaid Preview của VS Code hoặc Mermaid Live Editor):</p>
+<p>Khi làm thiết kế hệ thống hằng ngày, phần lớn quyết định quan trọng nằm ở <strong>Tầng 1 (Context)</strong> và <strong>Tầng 2 (Container)</strong>. Dưới đây là sơ đồ C4 Tầng 2 viết bằng <strong>Mermaid</strong> cho đúng bộ đồ nghề cục bộ của chúng ta — bạn dán thẳng vào tệp Markdown trên GitHub là tự thành hình (đoạn mã sơ đồ minh hoạ này không chạy bằng Node; xem trực tiếp trên GitHub, tiện ích Mermaid Preview của VS Code hoặc Mermaid Live Editor):</p>
 
 <pre><code class="language-text"><span class="tok-comment">%% docs/architecture/labflow-container.mmd (Mermaid phong cach C4 Tang 2 - Container)</span>
 flowchart LR
   Student["Sinh vien / Trinh duyet&lt;br/&gt;(HTTPS / Giao dien Web)"]
   K6["May phat tai k6&lt;br/&gt;(Kich ban thu tai cuc bo)"]
 
-  subgraph LocalStack["Hop cat cuc bo LabFlow / cuongthai.com (Docker Compose)"]
+  subgraph LocalStack["Hop cat cuc bo LabFlow (Docker Compose)"]
     Nginx["nginx Reverse Proxy&lt;br/&gt;(Cong 8080 - dinh tuyen, header, timeout)"]
     Api["Backend API Container&lt;br/&gt;(Express TS :3000 hoac Spring Boot :8080)"]
     PG[("PostgreSQL 16&lt;br/&gt;(CSDL quan he chinh)")]
@@ -2938,7 +2908,7 @@ const DAYS_IN_5_YEARS = 365 * 5;
 <span class="tok-comment">// Don gia minh hoa (gia dinh de so sanh mo hinh chi phi - thay bang gia thuc te khi lap du toan)</span>
 const ASSUMED_PAID_EGRESS_PER_GB_USD = 0.09;
 const ASSUMED_STORAGE_PER_GB_MONTH_USD = 0.015;
-const ASSUMED_VPS_RAM_GB = 6; <span class="tok-comment">// giong VPS 6 GB RAM cua cuongthai.com</span>
+const ASSUMED_VPS_RAM_GB = 6; <span class="tok-comment">// giả định mô hình</span>
 
 function estimateSystem(cfg) {
   <span class="tok-comment">// 1. Luu luong (QPS)</span>
@@ -3038,7 +3008,7 @@ const scenarios = hasCustomEnv
         avgResponseKb: 10, avgRowBytes: 512, mediaMbPerUserDay: 2, uploadMbPerUserDay: 0.2,
       },
       {
-        name: 'Kich ban 2: cuongthai.com tang truong (20,000 DAU, hoc video/anh)',
+        name: 'Kich ban 2: LabFlow tang truong (20,000 DAU, hoc video/anh)',
         dau: 20_000, reqPerUserDay: 45, peakFactor: 5, writePercent: 5,
         avgResponseKb: 16, avgRowBytes: 1024, mediaMbPerUserDay: 15, uploadMbPerUserDay: 0.1,
       },
@@ -3069,7 +3039,7 @@ Gia dinh: DAU=5,000 | req/user/ngay=30 | he so dinh=x8 | ghi=10% | media doc=2 M
   8. Chi phi luu tru+egress (gia dinh minh hoa): Zero-egress ~$5.35/thang vs Tinh egress ($0.09/GB) ~$35.58/thang
   -&gt; Goi y kien truc     : Giai doan 1: 1 VPS (6 GB RAM) + Docker Compose du tai; uu tien backup &amp; R2/CDN
 
-=== Kich ban 2: cuongthai.com tang truong (20,000 DAU, hoc video/anh) ===
+=== Kich ban 2: LabFlow tang truong (20,000 DAU, hoc video/anh) ===
 Gia dinh: DAU=20,000 | req/user/ngay=45 | he so dinh=x5 | ghi=5% | media doc=15 MB/user/ngay
   1. QPS trung binh      : 10.42 req/s
   2. QPS dinh (x5)      : 52.08 req/s (doc 49.48 / ghi 2.60)
@@ -3132,15 +3102,10 @@ Gia dinh: DAU=50,000 | req/user/ngay=40 | he so dinh=x10 | ghi=10% | media doc=8
 
 <p>Hãy hình dung <strong>MinIO</strong> như một <strong>hồ bơi tập lặn trong nhà trước khi ra biển thật</strong>. Bạn mặc đúng bộ đồ lặn thật (AWS SDK v3 của Node hoặc AWS SDK Java, chữ ký SigV4, presigned PUT/GET URL, mô hình bucket/key), nên code ứng dụng gần như không đổi khi lên Cloudflare R2 ngoài production — chỉ đổi <code>S3_ENDPOINT</code> và khoá truy cập. Nhưng nếu một script test bị lỗi bơm 5.000 tệp rác, bạn chỉ cần xoá volume Docker trong một giây mà không chạm một byte nào của khách thật.</p>
 
-<div class="note-ct"><p><strong>Hai sự cố thật trên cuongthai.com chứng minh vì sao stack cục bộ + smoke-test là bắt buộc:</strong></p>
-<ul>
-  <li><strong>10/10/2026 (rác test lọt sang kho R2 thật &amp; email thật):</strong> chạy dev/test trên máy cá nhân với khoá Cloudflare R2 thật khiến rác test nằm thẳng trên bucket production (phải dọn tay <strong>98 tệp</strong>), còn một lượt chạy tự động gửi email báo cáo thật ra ngoài gây hàng chục thư bị trả về tới địa chỉ giả. Cách sửa dứt điểm là buộc có hộp cát lưu trữ + email tự bật ở mọi môi trường không phải production.</li>
-  <li><strong>02/07/2026 (lỗi 404 âm thầm do ảnh cũ):</strong> production từng chạy nhầm một bản build cũ dựng dở không gắn route <code>/api/v1/gifs</code> dẫn tới trả 404. Bài học là phải có cửa kiểm <strong>smoke-test (kiểm tra nhanh sau khởi động)</strong> gọi các route GET cốt lõi và coi mọi mã 404 là hỏng ngay — thói quen bạn nên chạy ngay sau mỗi lệnh <code>docker compose up -d</code>.</li>
-</ul></div>
 
 <p>Dưới đây là tệp <code>compose.yml</code> và <code>nginx.conf</code> hoàn chỉnh cho phòng lab System Design trên máy bạn (hai đoạn cấu hình này không chạy trong bài vì máy soạn không có Docker; bạn chạy trên máy cá nhân đã cài Docker Desktop/Engine — còn phần chốt bảo vệ hộp cát tương đương đã chạy thật ở Demo 2 ngay bên dưới):</p>
 
-<pre><code class="language-yaml"><span class="tok-comment"># compose.yml — Ban lam viec System Design cuc bo (mo phong cuongthai.com / LabFlow)</span>
+<pre><code class="language-yaml"><span class="tok-comment"># compose.yml — Ban lam viec System Design cuc bo</span>
 <span class="tok-comment"># Bat: docker compose up -d --build  |  Tat &amp; don: docker compose down -v</span>
 services:
   nginx:
@@ -3269,7 +3234,7 @@ server {
 
 <p>Một điểm rất tiện nếu bạn đang học thêm <a href="/courses/spring-boot">Spring Boot</a> song song chuyên ngành Node.js: bạn <strong>không cần</strong> dựng hai cụm hạ tầng khác nhau. Giữ nguyên <code>nginx</code>, <code>postgres</code>, <code>redis</code> và <code>minio</code>, chỉ đổi container <code>api</code> và cổng upstream là bạn chạy được đúng cùng một kịch bản thử tải cho cả Express lẫn Spring Boot để so sánh tận mắt độ trễ p95 và lượng RAM tiêu thụ.</p>
 
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — copy nguyên tệp <code>.env</code> production về laptop hoặc mở cổng <code>0.0.0.0</code>.</strong> Nhiều bạn quen tay dán khoá R2 hoặc SMTP thật vào máy cá nhân "để debug 5 phút thôi". Năm phút sau, bộ test tự động chạy qua và đẩy rác lên kho thật hoặc gửi thư tới khách thật (đúng bài học 10/10/2026). Nguy hiểm không kém: ghi <code>ports: ["6379:6379"]</code> thiếu tiền tố <code>127.0.0.1:</code> sẽ mở Redis và MinIO ra mọi card mạng — ngồi ở quán cà phê hay Wi-Fi trường, bất kỳ máy nào cùng mạng cũng có thể kết nối thẳng vào Redis không mật khẩu của bạn.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — copy nguyên tệp <code>.env</code> production về laptop hoặc mở cổng <code>0.0.0.0</code>.</strong> Nhiều bạn quen tay dán khoá R2 hoặc SMTP thật vào máy cá nhân "để debug 5 phút thôi". Năm phút sau, bộ test tự động chạy qua và đẩy rác lên kho thật hoặc gửi thư tới khách thật. Nguy hiểm không kém: ghi <code>ports: ["6379:6379"]</code> thiếu tiền tố <code>127.0.0.1:</code> sẽ mở Redis và MinIO ra mọi card mạng — ngồi ở quán cà phê hay Wi-Fi trường, bất kỳ máy nào cùng mạng cũng có thể kết nối thẳng vào Redis không mật khẩu của bạn.</p></div>
 
 <h3>4. Thử tải nhẹ bằng k6 — đặt ngưỡng rõ và bắt bẫy "nhanh giả"</h3>
 
@@ -3314,7 +3279,7 @@ export default function () {
 <p><strong>Chạy thử từng bước — Demo 2 (chốt bảo vệ hộp cát + bộ chấm ngưỡng kiểu k6 &amp; Định luật Little vòng kín bằng Node 22+):</strong> Lưu toàn bộ mã nguồn dưới đây vào <code>chay/sysd-0-1-cai-dat/02-kiem-hop-cat-va-nguong-tai.mjs</code> rồi chạy. Phần A chứng minh một hàm 20 dòng đặt lúc khởi động app sẽ chặn đứng ngay tệp <code>.env</code> trỏ nhầm R2/SMTP production. Phần B chấm 3 lượt đo mẫu (stack khoẻ 25 VUs có <code>sleep(0.2)</code> giống <code>load-smoke.js</code>, bẫy 429 "nhanh giả", và máy bị hàng xóm ồn ào chạy chồng) theo ngưỡng kiểu k6 và đối chiếu Định luật Little vòng kín: <code>VUs ≈ λ × (W + sleep)</code>, trong đó <code>L = λ × W</code> chỉ là số request đang xử lý trên server (chỉ bằng <code>VUs</code> khi <code>sleep = 0</code>). Output đo thật trên máy soạn (macOS arm64, Node v26.8.1):</p>
 
 <pre><code class="language-javascript"><span class="tok-comment">// chay/sysd-0-1-cai-dat/02-kiem-hop-cat-va-nguong-tai.mjs</span>
-<span class="tok-comment">// Phan A: Chot bao ve hop cat cuc bo (chan nham bucket R2/SMTP production - bai hoc 10/10/2026)</span>
+<span class="tok-comment">// Phan A: Chot bao ve hop cat cuc bo</span>
 <span class="tok-comment">// Phan B: Bo cham nguong kieu k6 + kiem tra Dinh luat Little vong kin (bat bay 429 &amp; chay chong)</span>
 
 function validateSandboxConfig(env) {
@@ -3345,15 +3310,15 @@ function validateSandboxConfig(env) {
   return { ok: errors.length === 0, errors };
 }
 
-console.log('=== PHAN A: KIEM TRA CHOT HOP CAT CUC BO (PHONG SU CO 10/10/2026) ===');
+console.log('=== PHAN A: KIEM TRA CHOT HOP CAT CUC BO ===');
 const envConfigs = [
   {
     label: 'Cau hinh 1 (Nguy hiem - copy .env production ve may dev)',
     env: {
       APP_ENV: 'development',
-      DATABASE_URL: 'postgres://produser:secret@db.prod.cuongthai.internal:5432/labflow',
+      DATABASE_URL: 'postgres://produser:secret@db.prod.example.test:5432/labflow',
       S3_ENDPOINT: 'https://account123.r2.cloudflarestorage.com',
-      S3_BUCKET: 'cuongthai-media-prod',
+      S3_BUCKET: 'labflow-demo-prod',
       MAIL_DRIVER: 'smtp-live',
     },
   },
@@ -3476,11 +3441,11 @@ for (const run of k6Runs) {
   }
 }</code></pre>
 
-<div class="out">=== PHAN A: KIEM TRA CHOT HOP CAT CUC BO (PHONG SU CO 10/10/2026) ===
+<div class="out">=== PHAN A: KIEM TRA CHOT HOP CAT CUC BO ===
 
 [BLOCKED] Cau hinh 1 (Nguy hiem - copy .env production ve may dev)
   - CHAN: S3_ENDPOINT="https://account123.r2.cloudflarestorage.com" KHONG phai MinIO/local (nguy co ghi rac vao R2 production!)
-  - CHAN: S3_BUCKET="cuongthai-media-prod" thieu tien to local-/dev- (de ghi nham bucket that)
+  - CHAN: S3_BUCKET="labflow-demo-prod" thieu tien to local-/dev- (de ghi nham bucket that)
   - CHAN: MAIL_DRIVER="smtp-live" co the ban email that ra ngoai trong luc dev/test
 
 [PASS] Cau hinh 2 (An toan - Stack Docker Compose + MinIO cuc bo)
@@ -3508,7 +3473,6 @@ Nguong dat ra: p95 &lt;= 200ms | p99 &lt;= 500ms | non-2xx &lt;= 1%
   - LY DO FAIL: ti le loi=1.2% &gt; nguong 1.0%
   - LY DO FAIL: co tien trinh nang chay chong tren cung may -&gt; so do KHONG hop le</div>
 
-<div class="note-ct"><p><strong>Bài học đo đạc thật từ cuongthai.com (tải chạy chồng):</strong> lỗi <code>Upstream stream ended without a terminal response event</code> từng suýt bị ghi thành "model AI hỏng". Kiểm tra kỹ mới thấy lúc đó có một phép đo khác đang chạy chồng trên cùng máy — đo lại lúc máy vắng thì chạy hoàn toàn bình thường. Trước khi đổ lỗi cho Express, Spring Boot hay PostgreSQL mỗi lúc thấy đuôi p99 vọt cao (như Lượt 3 ở trên: <code>p95</code> tưởng êm ở <code>49,0ms</code> mà <code>p99</code> vọt lên <code>1230,0ms</code>), hãy luôn kiểm xem có lệnh build Docker, sao lưu hay bài đo khác đang tranh CPU/đĩa hay không.</p></div>
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — thấy p95 đẹp và QPS cao là vội kết luận hệ nhanh mà quên đọc mã HTTP, hoặc đối chiếu sai Định luật Little khi có <code>sleep</code>.</strong> Nhìn kỹ Lượt 2 ở trên: thông lượng vọt lên tới <code>2565,0 req/s</code>, <code>p95</code> chỉ <code>4,0ms</code>, thậm chí Định luật Little vẫn khớp gọn (<code>10,00</code> so với <code>10 VUs</code>)! Nhưng tới <code>97,2%</code> phản hồi là mã <code>429 Too Many Requests</code> bị chặn ngay ngoài cửa — chỉ bảng mã HTTP và <code>checks</code>/<code>http_req_failed</code> của k6 mới bắt được bẫy 429 "nhanh giả". Còn Định luật Little vòng kín (<code>VUs ≈ λ × (W + sleep)</code>) dùng cho đúng việc của nó: phát hiện máy phát tải bị nghẽn (khi chi phí vòng lặp phía client làm <code>λ × (W + sleep)</code> hụt hẳn so với <code>VUs</code>) hoặc tránh tưởng nhầm khi quên tính <code>sleep</code> (như Lượt 1, <code>L = λ × W = 4,35</code> request đang xử lý trên server là hoàn toàn khoẻ vì mỗi VU trong 25 VUs nghỉ <code>200ms</code>). Không bao giờ báo cáo QPS hay p95 mà thiếu bảng phân bố mã HTTP đi kèm.</p></div>
 
@@ -3529,7 +3493,7 @@ Nguong dat ra: p95 &lt;= 200ms | p99 &lt;= 500ms | non-2xx &lt;= 1%
   <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Chốt giả định &amp; chạy bảng ước lượng</div><div class="lz-nsub">Ghi rõ DAU, hệ số đỉnh, tỉ lệ đọc/ghi và dung lượng media vào mã; lấy ra QPS đỉnh, dung lượng CSDL 5 năm và chi phí egress trước khi vẽ một hộp nào.</div></div></div>
   <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Phác nhanh rồi commit C4 Tầng 1–2 bằng Mermaid</div><div class="lz-nsub">Nháp ý tưởng trên Excalidraw nếu cần, sau đó lưu sơ đồ Context và Container dạng chữ thuần vào thư mục Design Doc trên Git.</div></div></div>
   <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Bật stack Docker cục bộ có chốt hộp cát</div><div class="lz-nsub">Khởi động nginx + Express/Spring Boot + PostgreSQL + Redis + MinIO gắn vào <code>127.0.0.1</code>; đảm bảo hàm kiểm khởi động xác nhận kho tệp và email đều ở chế độ hộp cát.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Chạy smoke-test chặn lỗi 404/502</div><div class="lz-nsub">Gọi các route sức khoẻ và GET cốt lõi đi qua nginx để chắc chắn không thiếu route (bài học 02/07/2026) trước khi bước vào đo tải.</div></div></div>
+  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Chạy smoke-test chặn lỗi 404/502</div><div class="lz-nsub">Gọi các route sức khoẻ và GET cốt lõi đi qua nginx để chắc chắn không thiếu route trước khi bước vào đo tải.</div></div></div>
   <div class="lz-node"><span class="lz-badge">5</span><div class="lz-nbody"><div class="lz-ntitle">Chạy k6 thử tải nhẹ kèm ngưỡng đạt/trượt</div><div class="lz-nsub">Kiểm chắc máy không có việc nặng chạy chồng, đọc tỉ lệ HTTP 2xx, soi p95/p99 và kiểm chéo vòng kín bằng <code>VUs ≈ λ × (W + sleep)</code> (nhớ rằng <code>L = λ × W</code> chỉ là số request đang xử lý trên server, chỉ bằng <code>VUs</code> khi <code>sleep = 0</code>).</div></div></div>
 </div>
 
@@ -3550,7 +3514,7 @@ Nguong dat ra: p95 &lt;= 200ms | p99 &lt;= 500ms | non-2xx &lt;= 1%
 
   <li><strong>[Intern / Fresher → 1 năm] "Production dùng Cloudflare R2 hoặc AWS S3, vậy ở máy cá nhân em code và chạy test tự động thế nào để không làm bẩn kho thật?"</strong><br>
   <em>Trả lời mẫu:</em> "Em chạy MinIO trong Docker Compose vì nó tương thích chuẩn API S3. Ứng dụng dùng đúng một bộ SDK S3, chỉ đổi <code>S3_ENDPOINT</code> và cờ path-style qua biến môi trường, kèm chốt kiểm lúc khởi động từ chối chạy ở môi trường dev nếu endpoint trỏ tới máy chủ R2/S3 thật."<br>
-  <em>Đào sâu "vì sao?":</em> "Đã có tệp <code>.env.example</code> rồi sao còn cần chốt kiểm trong code?" → Vì lúc gấp deadline vẫn có người copy nhầm <code>.env</code> production về máy (từng gây sự cố đẩy hàng chục tệp rác lên bucket thật); rào chắn bằng mã đáng tin hơn trí nhớ con người.<br>
+  <em>Đào sâu "vì sao?":</em> "Đã có tệp <code>.env.example</code> rồi sao còn cần chốt kiểm trong code?" → Vì lúc gấp deadline vẫn có người copy nhầm <code>.env</code> production về máy; rào chắn bằng mã đáng tin hơn trí nhớ con người.<br>
   <em>Lỗi hay gặp:</em> Dùng tạm <code>fs.writeFile</code> ghi ra ổ cứng khi dev — cách đó che mất hết lỗi presigned URL, CORS và chữ ký S3 cho tới tận lúc lên production mới nổ.</li>
 
   <li><strong>[1–2 năm] "Chạy k6 thấy 400 req/s và độ trễ trung vị chỉ 3 ms. Làm sao em chắc kết quả đó đáng tin?"</strong><br>
@@ -3592,7 +3556,7 @@ Nguong dat ra: p95 &lt;= 200ms | p99 &lt;= 500ms | non-2xx &lt;= 1%
   <li>Chọn đúng công cụ sơ đồ theo việc: <strong>Excalidraw</strong> để phác nhanh, <strong>Mermaid</strong> để lưu Design Doc sống trong Git, <strong>draw.io</strong> cho slide trang trọng — và luôn tổ chức theo <strong>C4 Tầng 1 (Context)</strong> và <strong>Tầng 2 (Container)</strong>.</li>
   <li>Giữ bảng ước lượng bằng mã (<code>01-bang-uoc-luong.mjs</code>) để chỉ cần đổi DAU, hệ số đỉnh hay lượng media là cập nhật ngay QPS, dung lượng 5 năm, chi phí egress và gợi ý giai đoạn kiến trúc.</li>
   <li>Dựng stack Docker Compose 6 thành phần giống production (<code>nginx</code> → <code>Express</code> hoặc <code>Spring Boot</code> → <code>PostgreSQL</code> + <code>Redis</code> + <code>MinIO</code>) và luôn gắn cổng vào <code>127.0.0.1</code>.</li>
-  <li>Đừng chỉ tin vào trí nhớ con người để bảo vệ production: đặt chốt hộp cát ngay lúc khởi động (chặn R2/SMTP thật ở môi trường dev như bài học 10/10/2026) và chạy smoke-test sau mỗi lần bật cụm (chặn lỗi 404 như bài học 02/07/2026).</li>
+  <li>Đừng chỉ tin vào trí nhớ con người để bảo vệ production: đặt chốt hộp cát ngay lúc khởi động và chạy smoke-test sau mỗi lần bật cụm.</li>
   <li>Dùng <strong>k6</strong> với <code>stages</code>, <code>checks</code> và <code>thresholds</code> để thử tải nhẹ; luôn đọc bảng mã HTTP, p99, tiến trình chạy chồng và kiểm chéo Định luật Little trước khi tin bất kỳ con số đo tải nào.</li>
   <li>Bước tiếp theo ở <a href="/courses/system-design/learn?lessonSlug=sysd-0-2-yeu-cau">Bài 0.2</a>: biến một ý tưởng mơ hồ thành bộ yêu cầu chức năng, phi chức năng và SLO đo được.</li>
 </ul>
@@ -3745,15 +3709,15 @@ unspoken_guardrails:
   <li><strong>Long background jobs</strong> (CSV/PDF export, video transcoding, batch grading): return <code>202 Accepted</code> within <code>p99 &lt;= 300 ms</code> and measure job completion time separately (e.g., 95% finished within 2 minutes).</li>
 </ul>
 
-<div class="note-ct"><p><strong>Real lesson from <code>cuongthai.com</code> (timeouts &amp; "fake streaming"):</strong> Cloudflare cuts any origin HTTP request that runs past <strong>~100–125 seconds</strong> with a <code>524</code> timeout error. That single infrastructure constraint immediately rules out synchronous long-running AI requests — they <em>must</em> either stream or run asynchronously in a background queue. Worse, real measurements on an LLM gateway uncovered a subtle trap: <strong>"fake streaming"</strong>, where an upstream provider spoke the streaming protocol but buffered everything and dumped a hundred chunks in the exact same millisecond at the very end. The HTTP status was <code>200</code>, yet the user stared at a frozen screen the entire time. That is why measuring <strong>TTFT</strong> at the client matters far more than trusting a vendor's "supports streaming" checkbox.</p></div>
+<div class="note-ct"><p>Suppose LabFlow returns HTTP 200 but the first text appears only after the full answer is ready. The upstream buffered all chunks. Measure time to first token at the browser and check the gaps between chunks.</p></div>
 
 <h4>Pillar B — Availability (SLI, SLO, SLA) and the true cost of every "9"</h4>
 <p>Before picking a percentage, separate three terms that engineers use every day: an <strong>SLI (Service Level Indicator)</strong> is the actual metric you measure — either <em>time-based</em> (percentage of minutes the service stays reachable, as in the downtime table below) or <em>request-based</em> (percentage of good requests finishing within threshold without 5xx errors, which you will measure directly in Demo 2). An <strong>SLO (Service Level Objective)</strong> is your internal target on that SLI over a rolling window (e.g., <code>99.9%</code> over 30 days) that governs engineering priorities and error budgets. An <strong>SLA (Service Level Agreement)</strong> is the external legal contract with customers carrying financial credits or penalties when missed — so teams always keep their internal SLO stricter than their external SLA.</p>
-<p>Adding one more "9" to your availability SLO cuts your allowed downtime by <strong>10×</strong>, while multiplying infrastructure and operational complexity far faster. Look at the numbers across a 30-day month (43,200 minutes) and compare them against a real incident — the ~7-minute 502 outage on <code>cuongthai.com</code> on 18/08/2026 caused by building with an Alpine/musl Dockerfile while Prisma expected glibc:</p>
+<p>Adding one more "9" to your availability SLO cuts your allowed downtime by <strong>10×</strong>, while multiplying infrastructure and operational complexity far faster. Look at the numbers across a 30-day month (43,200 minutes) against a hypothetical seven-minute interruption:</p>
 
 <table>
   <thead>
-    <tr><th>Availability SLO</th><th>Max downtime / 30 days</th><th>Max downtime / year</th><th>How many ~7-min 502 outages fit/month?</th><th>Architecture &amp; ops reality (what you pay)</th></tr>
+    <tr><th>Availability SLO</th><th>Max downtime / 30 days</th><th>Max downtime / year</th><th>How many 7-minute interruptions fit per month?</th><th>Architecture &amp; ops reality (what you pay)</th></tr>
   </thead>
   <tbody>
     <tr><td><strong>99.0%</strong> ("two nines")</td><td>7.2 hours (432 min)</td><td>3.65 days</td><td>~61 incidents</td><td>Single VPS, manual restarts, fine for internal tools or class prototypes.</td></tr>
@@ -3795,10 +3759,10 @@ unspoken_guardrails:
 
 <table>
   <thead>
-    <tr><th>Dimension</th><th>Profile A: SWP391 LabFlow (Student Capstone)</th><th>Profile B: <code>cuongthai.com</code> (Solo Prod Web)</th><th>Profile C: Enterprise SaaS (50 Universities)</th></tr>
+    <tr><th>Dimension</th><th>Profile A: SWP391 LabFlow (Student Capstone)</th><th>Profile B: StudyDesk (Solo Prod Web)</th><th>Profile C: Enterprise SaaS (50 Universities)</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Monthly budget</strong></td><td>$10–$20 (student VPS + free/cheap R2 tier)</td><td>Low fixed VPS (1 machine, 6 GB RAM) + zero-egress R2 + home build PC (12 cores / 31 GB)</td><td>$2,000–$8,000+/month (managed DB, multi-AZ, observability)</td></tr>
+    <tr><td><strong>Monthly budget</strong></td><td>$10–$20 (student VPS + free/cheap R2 tier)</td><td>Low fixed VPS + zero-egress R2 + CI runner</td><td>$2,000–$8,000+/month (managed DB, multi-AZ, observability)</td></tr>
     <tr><td><strong>Team &amp; skills</strong></td><td>4 FPTU students (Node.js/TS or Spring Boot, PostgreSQL, Redis)</td><td>1 operator who also develops features and studies</td><td>8–12 engineers (backend, frontend, DevOps/SRE rotation)</td></tr>
     <tr><td><strong>Timeline</strong></td><td>10 weeks hard defense deadline</td><td>Continuous solo shipping without breaking prod</td><td>6 months to launch, 3-year SLA contracts</td></tr>
     <tr><td><strong>Right architecture</strong></td><td>Modular monolith + 1 PostgreSQL + 1 Redis + Docker Compose + daily backup to R2</td><td>Cloudflare → nginx → Docker Compose on 1 VPS, R2 for media, build off-VPS, strict deploy script + smoke-test + weekly disk cleanup</td><td>Stateless app cluster behind LB, managed PostgreSQL HA + read replicas, queues, multi-tenant isolation, 24/7 alerts</td></tr>
@@ -3806,7 +3770,6 @@ unspoken_guardrails:
   </tbody>
 </table>
 
-<div class="note-ct"><p><strong>Real constraint-driven architecture on <code>cuongthai.com</code>:</strong> running on a single <strong>6 GB RAM VPS</strong> meant building Docker images directly on the VPS triggered Linux OOM kills (<code>exit 137</code>) and let build caches swell to <strong>7.6 GB</strong> on the same disk as PostgreSQL (once shrinking free disk to <strong>1.8 GB</strong>). Instead of paying 5× more for a huge cloud server, the architecture respected the budget constraint: compile Docker images on the <strong>12-core / 31 GB home PC</strong>, push to a registry, and let the VPS only pull and swap containers — plus a weekly GitHub Actions cron job to clean VPS disk space, zero-egress <strong>Cloudflare R2</strong> for media, and two-tier daily AI spending caps (soft cap stops background jobs; hard cap stops all calls, with background AI jobs <strong>OFF by default</strong>).</p></div>
 
 <p><strong>Run it yourself — Demo 1 (Requirements, SLO &amp; Constraint Feasibility Checker in Node 22+):</strong> Before pitching a design to a lecturer, manager, or interviewer, run your target SLO, RPO/RTO, geography, and constraints through a feasibility script to catch contradictions on Day 1. Save this file as <code>chay/sysd-0-2-yeu-cau/01-kiem-tra-yeu-cau-va-slo.mjs</code> and run it (outputs below were produced on the authoring machine: macOS arm64, Node v26.8.1; note that cost thresholds like <code>$10/$35/$120/$200</code> are <em>illustrative heuristics</em> to surface conflicts early, not fixed vendor quotes):</p>
 
@@ -3818,7 +3781,7 @@ unspoken_guardrails:
 
 const MINUTES_PER_30_DAYS = 30 * 24 * 60; <span class="tok-comment">// 43,200 minutes</span>
 const MINUTES_PER_YEAR = 365 * 24 * 60;   <span class="tok-comment">// 525,600 minutes</span>
-const EXAMPLE_INCIDENT_MIN = 7;           <span class="tok-comment">// references ~7-min 502 outage on cuongthai.com (18/08/2026)</span>
+const EXAMPLE_INCIDENT_MIN = 7;           <span class="tok-comment">// model assumption</span>
 
 function formatDuration(minutes) {
   if (minutes &gt;= 60) {
@@ -3942,7 +3905,7 @@ function printEvaluation(r) {
   console.log(&#96;  2. Ngan sach chet 1 nam   : &#36;{formatDuration(r.downtimeYearMin)}&#96;);
   console.log(
     &#96;  3. So su co 7 phut toi da : &#36;{r.allowed7MinIncidents.toFixed(2)} lan/thang &#96; +
-    &#96;(tham chieu su co 502 ~7 phut tren cuongthai.com)&#96;
+    &#96;(gia dinh 7 phut)&#96;
   );
   console.log(&#96;  4. Goi y do ben du lieu   : &#36;{r.durability.tier} -&gt; &#36;{r.durability.infraHint}&#96;);
   console.log(&#96;  -&gt; KET LUAN               : &#36;{r.verdict}&#96;);
@@ -3974,7 +3937,7 @@ const specs = hasEnv
         sloPercent: 99.5, coreReadP99Ms: 300, rpoMinutes: 1440, rtoMinutes: 120, syncAiP99Ms: null,
       },
       {
-        name: 'Ho so 2: Web tu van hanh kieu cuongthai.com (1 nguoi, 1 VPS 6 GB + R2)',
+        name: 'Ho so 2: Web tu van hanh (1 nguoi, 1 may chu)',
         dau: 5000, peakConcurrency: 200, regions: 1, teamSize: 1,
         budgetMonthlyUsd: 35, timelineWeeks: 16,
         sloPercent: 99.9, coreReadP99Ms: 250, rpoMinutes: 15, rtoMinutes: 30, syncAiP99Ms: null,
@@ -4000,16 +3963,16 @@ Ho so: DAU=2,000 | dinh dong thoi=150 | khu vuc=1 | doi=4 nguoi | ngan sach=$20/
 Muc tieu: SLO=99.5% | doc p99&lt;=300ms | RPO=1440 phut | RTO=120 phut | AI: stream/async
   1. Ngan sach chet 30 ngay : 216.0 phut (3.60 gio)
   2. Ngan sach chet 1 nam   : 2628.0 phut (43.80 gio)
-  3. So su co 7 phut toi da : 30.86 lan/thang (tham chieu su co 502 ~7 phut tren cuongthai.com)
+  3. So su co 7 phut toi da : 30.86 lan/thang (gia dinh 7 phut)
   4. Goi y do ben du lieu   : Daily Snapshot Backup -&gt; pg_dump theo lich hang ngay day len R2 + kiem thu khoi phuc dinh ky
   -&gt; KET LUAN               : FEASIBLE (KHA THI)
 
-=== Ho so 2: Web tu van hanh kieu cuongthai.com (1 nguoi, 1 VPS 6 GB + R2) ===
+=== Ho so 2: Web tu van hanh (1 nguoi, 1 may chu) ===
 Ho so: DAU=5,000 | dinh dong thoi=200 | khu vuc=1 | doi=1 nguoi | ngan sach=$35/thang | han=16 tuan
 Muc tieu: SLO=99.9% | doc p99&lt;=250ms | RPO=15 phut | RTO=30 phut | AI: stream/async
   1. Ngan sach chet 30 ngay : 43.20 phut (2592 giay)
   2. Ngan sach chet 1 nam   : 525.6 phut (8.76 gio)
-  3. So su co 7 phut toi da : 6.17 lan/thang (tham chieu su co 502 ~7 phut tren cuongthai.com)
+  3. So su co 7 phut toi da : 6.17 lan/thang (gia dinh 7 phut)
   4. Goi y do ben du lieu   : Point-in-Time Recovery (PITR) -&gt; PostgreSQL sao luu goc + day WAL lien tuc len R2/S3 (khong can multi-node sync)
   -&gt; KET LUAN               : FEASIBLE (KHA THI)
 
@@ -4018,7 +3981,7 @@ Ho so: DAU=10,000 | dinh dong thoi=500 | khu vuc=2 | doi=2 nguoi | ngan sach=$30
 Muc tieu: SLO=99.99% | doc p99&lt;=100ms | RPO=0 phut | RTO=1 phut | AI dong bo p99&lt;=500ms
   1. Ngan sach chet 30 ngay : 4.32 phut (259 giay)
   2. Ngan sach chet 1 nam   : 52.56 phut (3154 giay)
-  3. So su co 7 phut toi da : 0.62 lan/thang (tham chieu su co 502 ~7 phut tren cuongthai.com)
+  3. So su co 7 phut toi da : 0.62 lan/thang (gia dinh 7 phut)
   4. Goi y do ben du lieu   : Zero-loss (Synchronous Replication) -&gt; It nhat 2 nut CSDL dong bo (primary + sync standby) + tu dong chuyen mach (failover)
   -&gt; KET LUAN               : CONFLICT (CAN CHOT LAI YEU CAU)
      [XUNG DOT] SLO 99.99% chi cho phep chet 4.32 phut/thang, nhung ngan sach $30/thang va doi 2 nguoi KHONG du van hanh HA multi-AZ + truc on-call 24/7.
@@ -4038,7 +4001,7 @@ Ho so: DAU=5,000 | dinh dong thoi=300 | khu vuc=1 | doi=2 nguoi | ngan sach=$40/
 Muc tieu: SLO=99.95% | doc p99&lt;=250ms | RPO=5 phut | RTO=20 phut | AI: stream/async
   1. Ngan sach chet 30 ngay : 21.60 phut (1296 giay)
   2. Ngan sach chet 1 nam   : 262.8 phut (4.38 gio)
-  3. So su co 7 phut toi da : 3.09 lan/thang (tham chieu su co 502 ~7 phut tren cuongthai.com)
+  3. So su co 7 phut toi da : 3.09 lan/thang (gia dinh 7 phut)
   4. Goi y do ben du lieu   : Point-in-Time Recovery (PITR) -&gt; PostgreSQL sao luu goc + day WAL lien tuc len R2/S3 (khong can multi-node sync)
   -&gt; KET LUAN               : FEASIBLE WITH RISKS
      [CANH BAO] Thoi han 10 tuan ma theo duoi SLO 99.95% de lam doi sa lay vao ha tang, tre tinh nang cot loi.</div>
@@ -4058,18 +4021,13 @@ Muc tieu: SLO=99.95% | doc p99&lt;=250ms | RPO=5 phut | RTO=20 phut | AI: stream
   <div class="lz-node"><span class="lz-badge">6</span><div class="lz-nbody"><div class="lz-ntitle">Safe deployability, rollback &amp; data lifecycle</div><div class="lz-nsub">Backward-compatible DB migrations, post-deploy smoke tests, sandbox isolation from production, and privacy/retention rules for user data deletion.</div></div></div>
 </div>
 
-<div class="note-ct"><p><strong>Two unspoken requirements learned the hard way on <code>cuongthai.com</code> and CT Work:</strong></p>
-<ul>
-  <li><strong>Stuck-task recovery (CT Work lease + heartbeat):</strong> the spoken requirement was simple — <em>"let an AI agent claim a project task and work on it."</em> The unspoken requirement was: <em>"what if the agent crashes or hangs halfway through?"</em> Without a safeguard, the task stays <code>IN_PROGRESS</code> forever and nobody notices. CT Work solved it by giving every claimed task a time-limited <strong>lease</strong> renewed via <strong>heartbeats</strong>, plus a <strong>60-second scanner</strong> that automatically marks expired leases <code>BLOCKED</code> and alerts the human owner.</li>
-  <li><strong>Unspoken input &amp; cost boundaries (PDF &amp; LLM tokens):</strong> the spoken requirement was <em>"let students ask AI about PDF files."</em> Reality revealed two hidden requirements: (a) none of the gateway models accepted raw PDF binaries, so the backend had to extract plain text first (losing tables/images — a product trade-off you must clarify upfront!), and (b) one tested model ignored <code>max_tokens</code> and output dozens of times the requested length, while GPT models billed hidden <code>reasoning_tokens</code> — proving that spending caps must live <strong>outside</strong> the model.</li>
-</ul></div>
 
-<p><strong>Run it yourself — Demo 2 (Real SLI tail latency &amp; unspoken lease/heartbeat recovery on <code>node:sqlite</code>):</strong> Both parts below execute for real inside Node's built-in <code>node:sqlite</code> (<code>DatabaseSync</code> — available without flags since Node 22.13 / 23.4; zero external packages). Part A seeds 20,000 multi-tenant booking rows and measures real query times to show how a tiny 2% unindexed query keeps <code>avg</code> and <code>p95</code> looking spotless while blowing <code>p99</code> and failing the 99% SLO. Part B implements the exact CT Work lease + heartbeat + 60-second scanner contract and verifies that a crashed "zombie" agent waking up late cannot corrupt a <code>BLOCKED</code> task:</p>
+<p><strong>Run it yourself — Demo 2 (Real SLI tail latency &amp; unspoken lease/heartbeat recovery on <code>node:sqlite</code>):</strong> Both parts below execute for real inside Node's built-in <code>node:sqlite</code> (<code>DatabaseSync</code> — available without flags since Node 22.13 / 23.4; zero external packages). Part A seeds 20,000 multi-tenant booking rows and measures real query times to show how a tiny 2% unindexed query keeps <code>avg</code> and <code>p95</code> looking spotless while blowing <code>p99</code> and failing the 99% SLO. Part B implements the exact LabFlow lease + heartbeat + 60-second scanner contract and verifies that a crashed "zombie" agent waking up late cannot corrupt a <code>BLOCKED</code> task:</p>
 
 <pre><code class="language-javascript"><span class="tok-comment">// chay/sysd-0-2-yeu-cau/02-do-sli-phan-vi-va-lease.mjs</span>
 <span class="tok-comment">// Real runnable demo using built-in node:sqlite (DatabaseSync, zero external packages):</span>
 <span class="tok-comment">//   Part A: Measure SLI &amp; tail latency (p50/p95/p99) when 2% of queries miss an index.</span>
-<span class="tok-comment">//   Part B: Enforce an unspoken requirement (lease + heartbeat + 60s scanner, CT Work style).</span>
+<span class="tok-comment">//   Part B: Enforce an unspoken requirement.</span>
 <span class="tok-comment">// Run: node chay/sysd-0-2-yeu-cau/02-do-sli-phan-vi-va-lease.mjs</span>
 
 import { DatabaseSync } from 'node:sqlite';
@@ -4177,7 +4135,7 @@ for (const [label, r] of [
 }
 
 <span class="tok-comment">// ============================================================================</span>
-<span class="tok-comment">// PART B: UNSPOKEN REQUIREMENT - LEASE + HEARTBEAT + 60s SCANNER (CT WORK)</span>
+<span class="tok-comment">// PART B: UNSPOKEN REQUIREMENT - LEASE + HEARTBEAT + 60s SCANNER</span>
 <span class="tok-comment">// ============================================================================</span>
 db.exec(&#96;
   CREATE TABLE agent_tasks (
@@ -4365,7 +4323,7 @@ Trang thai cuoi cung trong CSDL:
 <ul>
   <li>Never draw architecture boxes from a vague sentence: lock down <strong>Functional Requirements</strong>, explicit <strong>Non-Goals</strong>, and a concrete <strong>Who / How many / Where</strong> profile (separating total accounts, DAU, and peak concurrency).</li>
   <li>Assign latency SLOs per workflow (<code>p99</code> for reads/writes, <strong>TTFT</strong> for streaming AI, <code>202 Accepted</code> for long jobs) — averages and even <code>p95</code> hide a 2% unindexed query that breaks your 99% SLO.</li>
-  <li>Every extra "9" of availability cuts monthly downtime budget by 10× (<code>99.9%</code> = 43.2 min; <code>99.99%</code> = 4.32 min — smaller than one 7-minute 502 outage) and multiplies operational complexity.</li>
+  <li>Every extra "9" of availability cuts monthly downtime budget by 10× (<code>99.9%</code> = 43.2 min; <code>99.99%</code> = 4.32 min) and multiplies operational complexity.</li>
   <li>Never confuse <strong>Availability</strong> (shop open hours) with <strong>Durability</strong> (fireproof safe): pair each data tier with Disaster Recovery targets — <strong>RPO</strong> (acceptable data loss, tied to Durability) and <strong>RTO</strong> (recovery downtime, tied to Availability) — so you pay for PITR or sync replication only where data value justifies it.</li>
   <li>Treat <strong>budget, team, and timeline</strong> as first-class architecture inputs, validate targets with a feasibility check before coding, and always write down a quantitative <strong>revisit trigger</strong>.</li>
   <li>Surface the 6 groups of <strong>unspoken requirements</strong> upfront (tenant auth, idempotency, observability, cost caps, lease/heartbeat recovery, safe deploys) — next up, put your entire Section 0 toolbox and requirements sheet to work in <a href="/courses/system-design/learn?lessonSlug=sysd-0-3-lab">Lab 0</a> and then move into real measurements in <a href="/courses/system-design/learn?lessonSlug=sysd-1-1-uoc-luong">Chapter 1</a>.</li>
@@ -4510,15 +4468,15 @@ unspoken_guardrails:
   <li><strong>Tác vụ nền dài</strong> (xuất CSV/PDF, chuyển mã video, chấm bài hàng loạt): trả ngay mã <code>202 Accepted</code> trong <code>p99 &lt;= 300 ms</code>, rồi đặt mục tiêu riêng cho thời gian hoàn tất job (ví dụ 95% xong trong vòng 2 phút).</li>
 </ul>
 
-<div class="note-ct"><p><strong>Bài học thật từ <code>cuongthai.com</code> (cắt timeout &amp; "stream giả"):</strong> Cloudflare tự động cắt mọi request chạy quá <strong>~100–125 giây</strong> bằng lỗi <code>524</code>. Chỉ riêng ràng buộc hạ tầng này đã loại bỏ phương án gọi AI lâu theo kiểu chờ đồng bộ — bắt buộc phải stream hoặc đẩy sang hàng đợi chạy nền. Đáng sợ hơn, khi đo thật trên cổng LLM còn lộ ra bẫy <strong>"stream giả"</strong>: một cổng vẫn nói giao thức stream nhưng giữ hết trong bộ đệm rồi nhả cả trăm mẩu (chunk) về trong CÙNG một mili-giây ở cuối lượt. Mã HTTP vẫn là <code>200</code>, nhưng người dùng nhìn màn hình đơ cứng cả chục giây. Vì vậy, đo <strong>TTFT</strong> ở phía người dùng quan trọng hơn nhiều so với tin vào dòng quảng cáo "có hỗ trợ stream".</p></div>
+<div class="note-ct"><p>Giả sử LabFlow trả HTTP 200 nhưng chữ đầu tiên chỉ hiện khi đã có cả câu trả lời. Dịch vụ phía sau đã gom các đoạn vào bộ đệm. Hãy đo thời gian tới token đầu tiên ở trình duyệt và kiểm tra khoảng cách giữa các đoạn.</p></div>
 
 <h4>Trụ cột B — Tính sẵn sàng (SLI, SLO, SLA) và cái giá thật của mỗi "con số 9"</h4>
 <p>Trước khi chốt con số phần trăm, cần phân biệt gọn ba khái niệm đi liền nhau: <strong>SLI (Service Level Indicator — chỉ số mức dịch vụ)</strong> là con số đo thật từ hệ thống, thường tính theo một trong hai cách — theo <em>tỉ lệ thời gian sống</em> (tỉ lệ phút hệ thống phục vụ bình thường, như bảng quy đổi thời gian chết bên dưới) hoặc theo <em>tỉ lệ request tốt</em> (tỉ lệ request thành công dưới ngưỡng độ trễ, như cách bạn sẽ tự đo ở Demo 2). <strong>SLO (Service Level Objective — mục tiêu mức dịch vụ)</strong> là ngưỡng mục tiêu nội bộ đội kỹ thuật đặt trên SLI trong một khung thời gian (ví dụ <code>99,9%</code> trong 30 ngày) để dẫn hướng ưu tiên và quản trị ngân sách lỗi. Còn <strong>SLA (Service Level Agreement — cam kết mức dịch vụ)</strong> là điều khoản hợp đồng với khách hàng có chế tài phạt hoặc hoàn tiền nếu vi phạm — vì vậy đội ngũ luôn đặt SLO nội bộ chặt hơn SLA cam kết ra ngoài.</p>
-<p>Thêm một chữ "9" vào mục tiêu SLO tính sẵn sàng cắt ngân sách thời gian chết đi đúng <strong>10 lần</strong>, nhưng làm độ phức tạp hạ tầng và chi phí vận hành tăng vọt. Hãy nhìn bảng quy đổi trong một tháng 30 ngày (43.200 phút) đối chiếu trực tiếp với một sự cố thật — vụ API <code>cuongthai.com</code> chết 502 khoảng <strong>7 phút</strong> ngày 18/08/2026 vì build nhầm Dockerfile nền Alpine/musl trong khi Prisma cần glibc:</p>
+<p>Thêm một chữ "9" vào mục tiêu SLO tính sẵn sàng cắt ngân sách thời gian chết đi đúng <strong>10 lần</strong>, nhưng làm độ phức tạp hạ tầng và chi phí vận hành tăng vọt. Hãy nhìn bảng quy đổi trong một tháng 30 ngày (43.200 phút) với giả định dịch vụ gián đoạn 7 phút:</p>
 
 <table>
   <thead>
-    <tr><th>Mục tiêu SLO sẵn sàng</th><th>Chết tối đa / 30 ngày</th><th>Chết tối đa / năm</th><th>Chịu được mấy vụ 502 ~7 phút/tháng?</th><th>Thực tế kiến trúc &amp; vận hành (cái giá phải trả)</th></tr>
+    <tr><th>Mục tiêu SLO sẵn sàng</th><th>Chết tối đa / 30 ngày</th><th>Chết tối đa / năm</th><th>Chịu được mấy lần gián đoạn 7 phút mỗi tháng?</th><th>Thực tế kiến trúc &amp; vận hành (cái giá phải trả)</th></tr>
   </thead>
   <tbody>
     <tr><td><strong>99,0%</strong> ("hai số 9")</td><td>7,2 giờ (432 phút)</td><td>3,65 ngày</td><td>~61 vụ</td><td>Một VPS, khởi động lại bằng tay; hợp với công cụ nội bộ hoặc bản dựng thử môn học.</td></tr>
@@ -4552,7 +4510,7 @@ unspoken_guardrails:
 <h4>Trụ cột D — Tính nhất quán (Consistency) ở mức yêu cầu</h4>
 <p>Trước khi vẽ kiến trúc, hãy dán nhãn cho từng luồng đọc/ghi xem nó cần <strong>nhất quán mạnh (strong consistency)</strong> ("hai sinh viên TUYỆT ĐỐI không được đặt trùng cùng một khung giờ, và vừa đặt xong tải lại trang phải thấy ngay lịch của mình") hay chấp nhận <strong>nhất quán cuối cùng (eventual consistency)</strong> ("quản lý vừa đổi tên phòng hoặc sinh viên vừa xem bài học, số liệu/tên cập nhật chậm 30–60 giây vẫn hoàn toàn ổn"). Chỉ trả giá bằng khoá và độ trễ của nhất quán mạnh ở nơi nghiệp vụ bắt buộc — lý thuyết sâu về các mô hình nhất quán bạn sẽ học kỹ ở khoá <a href="/courses/distributed-systems">Hệ thống phân tán (Distributed Systems)</a>.</p>
 
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — tiện tay viết "99,99% uptime, RPO = 0 và p99 &lt; 100 ms cho mọi API" theo quán tính.</strong> Ghi con số thật oai vào tài liệu không làm nó miễn phí. Đòi 99,99% trên một VPS $20 nghĩa là chỉ một sự cố deploy 7 phút đã đốt hết 162% ngân sách lỗi cả tháng. Đòi nhất quán mạnh cho bộ đếm lượt xem làm mất sạch lợi ích của cache. Mọi chỉ số NFR phải gắn với đúng luồng nghiệp vụ và phải kiểm xem tiền cùng đội ngũ có gánh nổi không.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — tiện tay viết "99,99% uptime, RPO = 0 và p99 &lt; 100 ms cho mọi API" theo quán tính.</strong> Ghi con số thật oai vào tài liệu không làm nó miễn phí. Đòi 99,99% trên một VPS $20 nghĩa là chỉ một lần gián đoạn giả định 7 phút đã đốt hết 162% ngân sách lỗi cả tháng. Đòi nhất quán mạnh cho bộ đếm lượt xem làm mất sạch lợi ích của cache. Mọi chỉ số NFR phải gắn với đúng luồng nghiệp vụ và phải kiểm xem tiền cùng đội ngũ có gánh nổi không.</p></div>
 
 <h3>3. Ràng buộc thực tế: tiền, đội ngũ và thời gian định hình kiến trúc ra sao?</h3>
 
@@ -4560,18 +4518,17 @@ unspoken_guardrails:
 
 <table>
   <thead>
-    <tr><th>Chiều ràng buộc</th><th>Hồ sơ A: SWP391 LabFlow (Đồ án sinh viên)</th><th>Hồ sơ B: <code>cuongthai.com</code> (1 người vận hành)</th><th>Hồ sơ C: Sản phẩm công ty (50 trường đại học)</th></tr>
+    <tr><th>Chiều ràng buộc</th><th>Hồ sơ A: SWP391 LabFlow (Đồ án sinh viên)</th><th>Hồ sơ B: StudyDesk (1 người vận hành)</th><th>Hồ sơ C: Sản phẩm công ty (50 trường đại học)</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Ngân sách/tháng</strong></td><td>$10–$20 (1 VPS sinh viên + gói R2 rẻ/miễn phí)</td><td>Chi phí cố định thấp: 1 VPS 6 GB RAM + R2 miễn phí egress + máy nhà 12 nhân / 31 GB để build</td><td>$2.000–$8.000+/tháng (CSDL managed, đa vùng, giám sát đầy đủ)</td></tr>
+    <tr><td><strong>Ngân sách/tháng</strong></td><td>$10–$20 (1 VPS sinh viên + gói R2 rẻ/miễn phí)</td><td>Chi phí cố định thấp: một máy chủ và kho đối tượng</td><td>$2.000–$8.000+/tháng (CSDL managed, đa vùng, giám sát đầy đủ)</td></tr>
     <tr><td><strong>Đội ngũ &amp; kỹ năng</strong></td><td>4 sinh viên FPTU (Node.js/TS hoặc Spring Boot, PostgreSQL, Redis)</td><td>1 người vừa code tính năng, vừa vận hành, vừa đi học</td><td>8–12 kỹ sư (backend, frontend, DevOps/SRE chia ca trực)</td></tr>
     <tr><td><strong>Thời hạn</strong></td><td>10 tuần chốt cứng ngày bảo vệ</td><td>Ra tính năng liên tục một mình mà không làm chết production</td><td>6 tháng ra mắt, hợp đồng SLA theo năm</td></tr>
-    <tr><td><strong>Kiến trúc phù hợp</strong></td><td>Modular monolith + 1 PostgreSQL + 1 Redis + Docker Compose + sao lưu hằng ngày lên R2</td><td>Cloudflare → nginx → Docker Compose trên 1 VPS, ảnh/video lên R2, build ở máy nhà, script deploy cố định + smoke-test + dọn đĩa hằng tuần</td><td>Cụm app stateless sau Load Balancer, PostgreSQL HA managed + bản sao đọc, hàng đợi, cách ly đa trường, cảnh báo 24/7</td></tr>
+    <tr><td><strong>Kiến trúc phù hợp</strong></td><td>Modular monolith + 1 PostgreSQL + 1 Redis + Docker Compose + sao lưu hằng ngày lên R2</td><td>Cloudflare → nginx → Docker Compose trên 1 VPS, ảnh/video lên R2, build ở CI runner, script deploy cố định + smoke-test + dọn đĩa hằng tuần</td><td>Cụm app stateless sau Load Balancer, PostgreSQL HA managed + bản sao đọc, hàng đợi, cách ly đa trường, cảnh báo 24/7</td></tr>
     <tr><td><strong>Ngưỡng xem lại (Revisit trigger)</strong></td><td>Chỉ nâng kiến trúc nếu triển khai toàn trường (&gt; 10.000 DAU)</td><td>Tách CSDL khỏi VPS khi RAM/đĩa căng kéo dài hoặc doanh thu đủ trả CSDL managed</td><td>Chia theo kiến trúc cell khi vùng ảnh hưởng sự cố hoặc QPS ghi chạm trần một cụm</td></tr>
   </tbody>
 </table>
 
-<div class="note-ct"><p><strong>Kiến trúc sinh ra từ ràng buộc thật trên <code>cuongthai.com</code>:</strong> vì chạy trên đúng một <strong>VPS 6 GB RAM</strong>, việc build ảnh Docker ngay trên VPS từng bị hệ điều hành giết do hết RAM (<code>exit 137</code>) và làm bộ đệm build phình <strong>7,6 GB</strong> ngay trên ổ đĩa chứa PostgreSQL (từng khiến đĩa tụt còn <strong>1,8 GB</strong>). Thay vì vung tiền gấp 5 lần thuê máy chủ cloud khổng lồ, kiến trúc tôn trọng ràng buộc ngân sách: build ảnh trên <strong>máy nhà 12 nhân / 31 GB</strong> rồi đẩy lên registry để VPS chỉ kéo về tráo container — kèm job GitHub Actions dọn đĩa hằng tuần, lưu media trên <strong>Cloudflare R2</strong> miễn phí egress, và chốt trần chi phí AI hai mức theo ngày (mức mềm cắt job nền, mức cứng cắt toàn bộ, mọi job AI chạy nền <strong>mặc định TẮT</strong>).</p></div>
 
 <p><strong>Chạy thử từng bước — Demo 1 (Bộ kiểm tra khả thi Yêu cầu, SLO &amp; Ràng buộc bằng Node 22+):</strong> Trước khi đem thiết kế đi trình bày với giảng viên, quản lý hay nhà tuyển dụng, hãy chạy mục tiêu SLO, RPO/RTO, khu vực địa lý và ràng buộc qua một script kiểm chéo để bắt mâu thuẫn ngay ngày đầu tiên. Lưu đoạn mã sau thành <code>chay/sysd-0-2-yeu-cau/01-kiem-tra-yeu-cau-va-slo.mjs</code> rồi chạy thử (output bên dưới đo thật trên máy soạn: macOS arm64, Node v26.8.1; lưu ý các mốc chi phí <code>$10/$35/$120/$200</code> là <em>ngưỡng giả định minh hoạ</em> giúp phát hiện xung đột sớm, không phải bảng giá niêm yết của nhà cung cấp nào):</p>
 
@@ -4583,7 +4540,7 @@ unspoken_guardrails:
 
 const MINUTES_PER_30_DAYS = 30 * 24 * 60; <span class="tok-comment">// 43,200 phut</span>
 const MINUTES_PER_YEAR = 365 * 24 * 60;   <span class="tok-comment">// 525,600 phut</span>
-const EXAMPLE_INCIDENT_MIN = 7;           <span class="tok-comment">// tham chieu su co 502 ~7 phut tren cuongthai.com (18/08/2026)</span>
+const EXAMPLE_INCIDENT_MIN = 7;           <span class="tok-comment">// giả định mô hình</span>
 
 function formatDuration(minutes) {
   if (minutes &gt;= 60) {
@@ -4707,7 +4664,7 @@ function printEvaluation(r) {
   console.log(&#96;  2. Ngan sach chet 1 nam   : &#36;{formatDuration(r.downtimeYearMin)}&#96;);
   console.log(
     &#96;  3. So su co 7 phut toi da : &#36;{r.allowed7MinIncidents.toFixed(2)} lan/thang &#96; +
-    &#96;(tham chieu su co 502 ~7 phut tren cuongthai.com)&#96;
+    &#96;(gia dinh 7 phut)&#96;
   );
   console.log(&#96;  4. Goi y do ben du lieu   : &#36;{r.durability.tier} -&gt; &#36;{r.durability.infraHint}&#96;);
   console.log(&#96;  -&gt; KET LUAN               : &#36;{r.verdict}&#96;);
@@ -4739,7 +4696,7 @@ const specs = hasEnv
         sloPercent: 99.5, coreReadP99Ms: 300, rpoMinutes: 1440, rtoMinutes: 120, syncAiP99Ms: null,
       },
       {
-        name: 'Ho so 2: Web tu van hanh kieu cuongthai.com (1 nguoi, 1 VPS 6 GB + R2)',
+        name: 'Ho so 2: Web tu van hanh (1 nguoi, 1 may chu)',
         dau: 5000, peakConcurrency: 200, regions: 1, teamSize: 1,
         budgetMonthlyUsd: 35, timelineWeeks: 16,
         sloPercent: 99.9, coreReadP99Ms: 250, rpoMinutes: 15, rtoMinutes: 30, syncAiP99Ms: null,
@@ -4765,16 +4722,16 @@ Ho so: DAU=2,000 | dinh dong thoi=150 | khu vuc=1 | doi=4 nguoi | ngan sach=$20/
 Muc tieu: SLO=99.5% | doc p99&lt;=300ms | RPO=1440 phut | RTO=120 phut | AI: stream/async
   1. Ngan sach chet 30 ngay : 216.0 phut (3.60 gio)
   2. Ngan sach chet 1 nam   : 2628.0 phut (43.80 gio)
-  3. So su co 7 phut toi da : 30.86 lan/thang (tham chieu su co 502 ~7 phut tren cuongthai.com)
+  3. So su co 7 phut toi da : 30.86 lan/thang (gia dinh 7 phut)
   4. Goi y do ben du lieu   : Daily Snapshot Backup -&gt; pg_dump theo lich hang ngay day len R2 + kiem thu khoi phuc dinh ky
   -&gt; KET LUAN               : FEASIBLE (KHA THI)
 
-=== Ho so 2: Web tu van hanh kieu cuongthai.com (1 nguoi, 1 VPS 6 GB + R2) ===
+=== Ho so 2: Web tu van hanh (1 nguoi, 1 may chu) ===
 Ho so: DAU=5,000 | dinh dong thoi=200 | khu vuc=1 | doi=1 nguoi | ngan sach=$35/thang | han=16 tuan
 Muc tieu: SLO=99.9% | doc p99&lt;=250ms | RPO=15 phut | RTO=30 phut | AI: stream/async
   1. Ngan sach chet 30 ngay : 43.20 phut (2592 giay)
   2. Ngan sach chet 1 nam   : 525.6 phut (8.76 gio)
-  3. So su co 7 phut toi da : 6.17 lan/thang (tham chieu su co 502 ~7 phut tren cuongthai.com)
+  3. So su co 7 phut toi da : 6.17 lan/thang (gia dinh 7 phut)
   4. Goi y do ben du lieu   : Point-in-Time Recovery (PITR) -&gt; PostgreSQL sao luu goc + day WAL lien tuc len R2/S3 (khong can multi-node sync)
   -&gt; KET LUAN               : FEASIBLE (KHA THI)
 
@@ -4783,7 +4740,7 @@ Ho so: DAU=10,000 | dinh dong thoi=500 | khu vuc=2 | doi=2 nguoi | ngan sach=$30
 Muc tieu: SLO=99.99% | doc p99&lt;=100ms | RPO=0 phut | RTO=1 phut | AI dong bo p99&lt;=500ms
   1. Ngan sach chet 30 ngay : 4.32 phut (259 giay)
   2. Ngan sach chet 1 nam   : 52.56 phut (3154 giay)
-  3. So su co 7 phut toi da : 0.62 lan/thang (tham chieu su co 502 ~7 phut tren cuongthai.com)
+  3. So su co 7 phut toi da : 0.62 lan/thang (gia dinh 7 phut)
   4. Goi y do ben du lieu   : Zero-loss (Synchronous Replication) -&gt; It nhat 2 nut CSDL dong bo (primary + sync standby) + tu dong chuyen mach (failover)
   -&gt; KET LUAN               : CONFLICT (CAN CHOT LAI YEU CAU)
      [XUNG DOT] SLO 99.99% chi cho phep chet 4.32 phut/thang, nhung ngan sach $30/thang va doi 2 nguoi KHONG du van hanh HA multi-AZ + truc on-call 24/7.
@@ -4803,7 +4760,7 @@ Ho so: DAU=5,000 | dinh dong thoi=300 | khu vuc=1 | doi=2 nguoi | ngan sach=$40/
 Muc tieu: SLO=99.95% | doc p99&lt;=250ms | RPO=5 phut | RTO=20 phut | AI: stream/async
   1. Ngan sach chet 30 ngay : 21.60 phut (1296 giay)
   2. Ngan sach chet 1 nam   : 262.8 phut (4.38 gio)
-  3. So su co 7 phut toi da : 3.09 lan/thang (tham chieu su co 502 ~7 phut tren cuongthai.com)
+  3. So su co 7 phut toi da : 3.09 lan/thang (gia dinh 7 phut)
   4. Goi y do ben du lieu   : Point-in-Time Recovery (PITR) -&gt; PostgreSQL sao luu goc + day WAL lien tuc len R2/S3 (khong can multi-node sync)
   -&gt; KET LUAN               : FEASIBLE WITH RISKS
      [CANH BAO] Thoi han 10 tuan ma theo duoi SLO 99.95% de lam doi sa lay vao ha tang, tre tinh nang cot loi.</div>
@@ -4823,18 +4780,13 @@ Muc tieu: SLO=99.95% | doc p99&lt;=250ms | RPO=5 phut | RTO=20 phut | AI: stream
   <div class="lz-node"><span class="lz-badge">6</span><div class="lz-nbody"><div class="lz-ntitle">Triển khai an toàn, đường lùi &amp; vòng đời dữ liệu</div><div class="lz-nsub">Migration CSDL tương thích ngược, smoke-test sau deploy, hộp cát tách khỏi production và quy định lưu giữ/xoá dữ liệu cá nhân.</div></div></div>
 </div>
 
-<div class="note-ct"><p><strong>Hai yêu cầu không nói ra rút ra từ thực chiến <code>cuongthai.com</code> và CT Work:</strong></p>
-<ul>
-  <li><strong>Giải cứu tác vụ treo (lease + heartbeat trên CT Work):</strong> yêu cầu nói ra rất ngắn — <em>"cho agent AI nhận việc trong dự án và làm."</em> Yêu cầu không nói ra là: <em>"nếu agent chết giữa chừng hoặc bị treo thì sao?"</em> Không có lá chắn, đầu việc đó nằm im ở trạng thái <code>IN_PROGRESS</code> mãi mãi chẳng ai biết. CT Work giải bằng cơ chế <strong>lease (thuê việc có hạn)</strong> phải gia hạn bằng <strong>heartbeat (nhịp tim báo còn sống)</strong>, kèm <strong>bộ quét chạy mỗi 60 giây</strong>: lease hết hạn là tự gắn cờ <code>BLOCKED</code> và báo người phụ trách.</li>
-  <li><strong>Ranh giới đầu vào &amp; chi phí ngầm (PDF và token LLM):</strong> yêu cầu nói ra là <em>"cho sinh viên hỏi AI về tệp PDF."</em> Thực tế làm lộ hai yêu cầu ngầm: (a) không model nào của cổng đọc được tệp PDF gốc nên backend phải tự rút chữ trước (mất bố cục/ảnh — cần báo rõ cho người dùng ngay từ bước yêu cầu!), và (b) từng có model bỏ qua <code>max_tokens</code> (trả dài gấp hàng chục lần) trong khi model GPT tính tiền cả <code>reasoning_tokens</code> (token suy luận ẩn) — chứng minh chốt trần chi phí phải đặt <strong>bên ngoài</strong> model.</li>
-</ul></div>
 
-<p><strong>Chạy thử từng bước — Demo 2 (Đo thật đuôi độ trễ SLI p99 &amp; cơ chế lease/heartbeat trên <code>node:sqlite</code>):</strong> Cả hai phần dưới đây chạy thật hoàn toàn bằng mô-đun có sẵn <code>node:sqlite</code> (<code>DatabaseSync</code> — dùng không cần cờ từ Node 22.13 / 23.4, không phải cài gói ngoài). Phần A nạp 20.000 dòng lịch đặt phòng nhiều trường rồi bấm giờ thật để cho thấy chỉ cần 2% request dính truy vấn không chỉ mục là <code>avg</code> và <code>p95</code> trông vẫn cực đẹp nhưng <code>p99</code> nổ tung và trượt SLO 99%. Phần B dựng đúng cơ chế lease + heartbeat + bộ quét 60 giây kiểu CT Work và chứng minh một agent "xác sống" (zombie) tỉnh dậy muộn không thể ghi đè lên việc đã bị đánh dấu <code>BLOCKED</code>:</p>
+<p><strong>Chạy thử từng bước — Demo 2 (Đo thật đuôi độ trễ SLI p99 &amp; cơ chế lease/heartbeat trên <code>node:sqlite</code>):</strong> Cả hai phần dưới đây chạy thật hoàn toàn bằng mô-đun có sẵn <code>node:sqlite</code> (<code>DatabaseSync</code> — dùng không cần cờ từ Node 22.13 / 23.4, không phải cài gói ngoài). Phần A nạp 20.000 dòng lịch đặt phòng nhiều trường rồi bấm giờ thật để cho thấy chỉ cần 2% request dính truy vấn không chỉ mục là <code>avg</code> và <code>p95</code> trông vẫn cực đẹp nhưng <code>p99</code> nổ tung và trượt SLO 99%. Phần B dựng đúng cơ chế lease + heartbeat + bộ quét 60 giây kiểu LabFlow và chứng minh một agent "xác sống" (zombie) tỉnh dậy muộn không thể ghi đè lên việc đã bị đánh dấu <code>BLOCKED</code>:</p>
 
 <pre><code class="language-javascript"><span class="tok-comment">// chay/sysd-0-2-yeu-cau/02-do-sli-phan-vi-va-lease.mjs</span>
 <span class="tok-comment">// Demo chay that bang node:sqlite (DatabaseSync, khong can cai goi ngoai):</span>
 <span class="tok-comment">//   Phan A: Do SLI &amp; do tre phan vi (p50/p95/p99) khi 2% request dinh truy van khong chi muc -&gt; thay trung binh noi doi.</span>
-<span class="tok-comment">//   Phan B: Kiem chung yeu cau KHONG NOI RA (lease + heartbeat + bo quet 60s chong tac vu treo, kieu CT Work).</span>
+<span class="tok-comment">//   Phan B: Kiem chung yeu cau KHONG NOI RA.</span>
 <span class="tok-comment">// Chay: node chay/sysd-0-2-yeu-cau/02-do-sli-phan-vi-va-lease.mjs</span>
 
 import { DatabaseSync } from 'node:sqlite';
@@ -4942,7 +4894,7 @@ for (const [label, r] of [
 }
 
 <span class="tok-comment">// ============================================================================</span>
-<span class="tok-comment">// PHAN B: YEU CAU KHONG NOI RA - LEASE + HEARTBEAT + BO QUET 60s (CT WORK)</span>
+<span class="tok-comment">// PHAN B: YEU CAU KHONG NOI RA - LEASE + HEARTBEAT + BO QUET 60s</span>
 <span class="tok-comment">// ============================================================================</span>
 db.exec(&#96;
   CREATE TABLE agent_tasks (
@@ -5130,7 +5082,7 @@ Trang thai cuoi cung trong CSDL:
 <ul>
   <li>Không bao giờ vẽ hộp kiến trúc từ một câu ý tưởng mơ hồ: chốt trước <strong>Yêu cầu chức năng</strong>, mục <strong>Phi mục tiêu (Non-Goals)</strong> và chân dung <strong>Ai / Bao nhiêu / Ở đâu</strong> (tách rạch ròi tổng tài khoản, DAU và đỉnh đồng thời).</li>
   <li>Đặt SLO độ trễ riêng cho từng luồng (<code>p99</code> cho đọc/ghi, <strong>TTFT</strong> cho AI stream, <code>202 Accepted</code> cho việc dài) — số trung bình và ngay cả <code>p95</code> đều che giấu một truy vấn quét toàn bảng chiếm 2% làm trượt SLO 99%.</li>
-  <li>Mỗi "con số 9" tính sẵn sàng thêm vào cắt ngân sách thời gian chết đi 10 lần (<code>99,9%</code> = 43,2 phút; <code>99,99%</code> = 4,32 phút — nhỏ hơn cả một sự cố 502 kéo dài 7 phút) và kéo theo chi phí vận hành tăng mạnh.</li>
+  <li>Mỗi "con số 9" tính sẵn sàng thêm vào cắt ngân sách thời gian chết đi 10 lần (<code>99,9%</code> = 43,2 phút; <code>99,99%</code> = 4,32 phút) và kéo theo chi phí vận hành tăng mạnh.</li>
   <li>Không bao giờ nhầm <strong>Availability</strong> (giờ mở cửa) với <strong>Durability</strong> (két sắt giữ tiền): chốt cặp chỉ số khôi phục thảm hoạ theo từng tầng dữ liệu — <strong>RPO</strong> (lượng dữ liệu chấp nhận mất, gắn với Durability) và <strong>RTO</strong> (thời gian khôi phục dịch vụ, gắn với Availability) — để chỉ trả tiền cho PITR hay nhân bản đồng bộ ở nơi dữ liệu thật sự xứng đáng.</li>
   <li>Coi <strong>tiền, đội ngũ và thời hạn</strong> là đầu vào kiến trúc hạng nhất, kiểm chéo xung đột bằng mã trước khi code, và luôn ghi kèm <strong>ngưỡng xem lại kiến trúc (revisit trigger)</strong>.</li>
   <li>Chủ động săn đủ 6 nhóm <strong>yêu cầu không nói ra</strong> (phân quyền tenant, idempotency, quan sát được, trần chi phí, giải cứu tác vụ treo bằng lease/heartbeat, deploy an toàn) — bước tiếp theo, áp trọn bộ đồ nghề Mục 0 và bản yêu cầu này vào <a href="/courses/system-design/learn?lessonSlug=sysd-0-3-lab">Lab 0</a> rồi sang đo đạc thật ở <a href="/courses/system-design/learn?lessonSlug=sysd-1-1-uoc-luong">Chương 1</a>.</li>
@@ -5357,7 +5309,7 @@ console.log('Ket luan: Ma khoi dau bo lot tat ca rui ro — hay sua 4 ham TODO!'
 4. Dung thu SQLite: {"lockerA12ActiveRows":2,"lookupP99Ms":0.487}
 Ket luan: Ma khoi dau bo lot tat ca rui ro — hay sua 4 ham TODO!</div>
 
-<p>Look at line 4: <code>lockerA12ActiveRows: 2</code> means two different students both received a confirmation for the exact same physical locker <code>LOCKER-A12</code> — one student walks away with the other's exam notes! Meanwhile line 3 happily returns <code>allowed: true</code> even though local dev code is pointed straight at <code>uniprint-prod-files</code> and live SendGrid SMTP (repeating the real 10/10/2026 incident on <code>cuongthai.com</code> where dev tests dumped 98 junk files into production R2 and fired live emails).</p>
+<p>Look at line 4: <code>lockerA12ActiveRows: 2</code> means two different students both received a confirmation for the exact same physical locker <code>LOCKER-A12</code> — one student walks away with the other's exam notes! Meanwhile line 3 happily returns <code>allowed: true</code> even though local dev code is pointed straight at <code>uniprint-prod-files</code> and live SendGrid SMTP.</p>
 
 <h3>3. Three-tier hints (try first before reading the next tier)</h3>
 <p>Copy <code>01-khung-bat-dau.mjs</code> to your own file and try fixing the four <code>TODO</code> blocks yourself. Only read the next hint tier when you are genuinely stuck:</p>
@@ -5365,7 +5317,7 @@ Ket luan: Ma khoi dau bo lot tat ca rui ro — hay sua 4 ham TODO!</div>
 <div class="callout ok"><p><strong>Hint Tier 1 — Direction of thinking:</strong></p>
 <ul>
   <li><strong>Gate 1:</strong> Separate <em>write QPS</em> from <em>read QPS</em>, multiply by <code>peakFactor</code>, then plug total peak QPS into Little's Law (<code>L = λ × W</code>). Separate <em>binary PDF retention</em> (needs a lifecycle expiry rule!) from <em>5-year metadata</em> (small rows × 2 for indexes/WAL).</li>
-  <li><strong>Gate 2:</strong> Convert <code>99.99%</code> into minutes over 30 days (<code>43,200</code> minutes). Ask whether a 2-person team on <code>$30/month</code> can survive a single 7-minute deploy hiccup (like the 18/08/2026 502 outage on <code>cuongthai.com</code>) or run multi-AZ synchronous replication for <code>RPO = 0</code>.</li>
+  <li><strong>Gate 2:</strong> Convert <code>99.99%</code> into minutes over 30 days (<code>43,200</code> minutes). Ask whether a 2-person team on <code>$30/month</code> can survive a single 7-minute deploy hiccup or run multi-AZ synchronous replication for <code>RPO = 0</code>.</li>
   <li><strong>Gate 3:</strong> Treat non-production safety as a <em>fail-closed</em> startup check: if a developer accidentally pastes a prod bucket name or SMTP key into <code>.env</code>, the app must refuse to boot.</li>
   <li><strong>Gate 4:</strong> Application-level <code>SELECT</code>-then-<code>INSERT</code> always loses races under async interleaving or multiple instances. Move uniqueness to the database engine and scope idempotency keys by <code>student_id</code>.</li>
 </ul></div>
@@ -5401,7 +5353,7 @@ Ket luan: Ma khoi dau bo lot tat ca rui ro — hay sua 4 ham TODO!</div>
   </tbody>
 </table>
 
-<div class="callout warn"><p><strong>What if…? &amp; Attacker's angle on UniPrint:</strong> (1) <em>What if you keep PDFs for 30 days on R2?</em> Look at the math below: 30 days = <code>1,172 GB</code> (~<code>$17.58/month</code> assumed storage), leaving very little room inside a <code>$30/month</code> total budget once you pay for the VPS. Cutting PDF retention to <strong>7 days</strong> (students collect prints the same week) slashes storage to ~<code>273 GB</code> (~<code>$4.10/month</code>)! (2) <em>Attacker's angle — Denial of Wallet &amp; IDOR:</em> A malicious script could upload 50 MB junk PDFs in a loop and spam "AI summarize" to burn your storage and LLM credits, or guess sequential locker codes (<code>LOCKER-A01</code>, <code>A02</code>) and another student's idempotency key to steal pickup PINs. Defense: enforce file-size caps (e.g., <code>&lt;= 20 MB</code>), per-student/IP rate limits, a two-tier daily AI dollar cap (the exact pattern used on <code>cuongthai.com</code>), and always scope both idempotency keys and locker pickup authorization to the authenticated <code>student_id</code>.</p></div>
+<div class="callout warn"><p><strong>What if…? &amp; Attacker's angle on UniPrint:</strong> (1) <em>What if you keep PDFs for 30 days on R2?</em> Look at the math below: 30 days = <code>1,172 GB</code> (~<code>$17.58/month</code> assumed storage), leaving very little room inside a <code>$30/month</code> total budget once you pay for the VPS. Cutting PDF retention to <strong>7 days</strong> (students collect prints the same week) slashes storage to ~<code>273 GB</code> (~<code>$4.10/month</code>)! (2) <em>Attacker's angle — Denial of Wallet &amp; IDOR:</em> A malicious script could upload 50 MB junk PDFs in a loop and spam "AI summarize" to burn your storage and LLM credits, or guess sequential locker codes (<code>LOCKER-A01</code>, <code>A02</code>) and another student's idempotency key to steal pickup PINs. Defense: enforce file-size caps (e.g., <code>&lt;= 20 MB</code>), per-student/IP rate limits, a two-tier daily AI dollar cap, and always scope both idempotency keys and locker pickup authorization to the authenticated <code>student_id</code>.</p></div>
 
 <h3>✅ Reference solution (read only after trying)</h3>
 <p>First, here is the <strong>Stage-1 C4 Level-2 (Container) diagram in Mermaid</strong> matching the negotiated UniPrint requirements. Notice how every arrow reflects a numerical decision: PDFs bypass the VPS via presigned URLs straight into Cloudflare R2 (zero egress), locker holds commit atomically in PostgreSQL, and AI summarization runs asynchronously via a queue so Cloudflare's ~100–125 s timeout (error 524) never kills the request <em>(this Mermaid diagram is pasted into GitHub or Mermaid Live to render — it does not run in Node)</em>:</p>
@@ -5795,7 +5747,7 @@ console.log(&#96;  - Tra cuu 15.000 dong CO index    (nguong &lt;=&#36;{proto.sl
 <h3>🚀 Stretch challenges (for going further)</h3>
 <ul>
   <li><strong>Challenge 1 — Close the $30/month budget gap:</strong> In the output above, 30-day PDF storage alone costs ~<code>$17.58/month</code>, and a <code>$3/day</code> AI cap without a lower monthly ceiling (reaching <code>$90/month</code> if maxed out daily) still breaks the <code>$30/month</code> cap even before counting the 6 GB VPS! Modify <code>02-loi-giai-tham-khao.mjs</code> to add a <code>retentionDays</code> parameter (test <code>7</code> days → ~<code>$4.10/month</code>) plus a monthly total cost check (VPS + R2 storage + max AI monthly cap) that flags a conflict whenever total worst-case spend exceeds <code>budgetMonthlyUsd</code>.</li>
-  <li><strong>Challenge 2 — Printer-jam lease + 60-second sweeper:</strong> Borrow the CT Work pattern from <a href="/courses/system-design/learn?lessonSlug=sysd-0-2-yeu-cau">Lesson 0.2</a>: give each printer agent a 60-second lease on a print job with heartbeats. If a printer jams and stops sending heartbeats, the sweeper flips the job to <code>REASSIGNED</code> and blocks the jammed printer's late completion write with a conditional <code>UPDATE ... WHERE lease_owner = ?</code>.</li>
+  <li><strong>Challenge 2 — Printer-jam lease + 60-second sweeper:</strong> Borrow the LabFlow pattern from <a href="/courses/system-design/learn?lessonSlug=sysd-0-2-yeu-cau">Lesson 0.2</a>: give each printer agent a 60-second lease on a print job with heartbeats. If a printer jams and stops sending heartbeats, the sweeper flips the job to <code>REASSIGNED</code> and blocks the jammed printer's late completion write with a conditional <code>UPDATE ... WHERE lease_owner = ?</code>.</li>
   <li><strong>Challenge 3 — Draft ADR-001 (1 page):</strong> Write <code>docs/12-adrs/001-stage1-single-vps-r2.md</code> justifying why UniPrint Stage 1 stays on 1 VPS + R2 + 7-day retention instead of microservices + S3, including three concrete numerical <em>Revisit triggers</em>.</li>
 </ul>
 
@@ -6103,7 +6055,7 @@ console.log('Ket luan: Ma khoi dau bo lot tat ca rui ro — hay sua 4 ham TODO!'
 4. Dung thu SQLite: {"lockerA12ActiveRows":2,"lookupP99Ms":0.487}
 Ket luan: Ma khoi dau bo lot tat ca rui ro — hay sua 4 ham TODO!</div>
 
-<p>Nhìn ngay dòng số 4: <code>lockerA12ActiveRows: 2</code> nghĩa là hai sinh viên khác nhau cùng nhận mã mở <strong>cùng một ngăn tủ vật lý <code>LOCKER-A12</code></strong> — người tới trước có thể cầm nhầm bài in của người tới sau! Còn dòng số 3 vẫn thản nhiên trả <code>allowed: true</code> dù máy dev đang trỏ thẳng vào bucket <code>uniprint-prod-files</code> và cổng SendGrid gửi thư thật (lặp lại đúng sự cố ngày 10/10/2026 trên <code>cuongthai.com</code> khi chạy test ở máy cá nhân làm rơi 98 tệp rác lên bucket R2 production và bắn email thật ra ngoài).</p>
+<p>Nhìn ngay dòng số 4: <code>lockerA12ActiveRows: 2</code> nghĩa là hai sinh viên khác nhau cùng nhận mã mở <strong>cùng một ngăn tủ vật lý <code>LOCKER-A12</code></strong> — người tới trước có thể cầm nhầm bài in của người tới sau! Còn dòng số 3 vẫn thản nhiên trả <code>allowed: true</code> dù máy dev đang trỏ thẳng vào bucket <code>uniprint-prod-files</code> và cổng SendGrid gửi thư thật.</p>
 
 <h3>3. Gợi ý theo 3 bậc (tự làm trước khi đọc bậc tiếp theo)</h3>
 <p>Hãy sao chép <code>01-khung-bat-dau.mjs</code> thành tệp riêng của bạn và tự sửa bốn khối <code>TODO</code> trước. Chỉ đọc sang bậc gợi ý tiếp theo khi bạn thật sự bị kẹt:</p>
@@ -6111,7 +6063,7 @@ Ket luan: Ma khoi dau bo lot tat ca rui ro — hay sua 4 ham TODO!</div>
 <div class="callout ok"><p><strong>Gợi ý Bậc 1 — Hướng nghĩ:</strong></p>
 <ul>
   <li><strong>Cửa 1:</strong> Tách riêng <em>QPS ghi</em> và <em>QPS đọc</em>, nhân với <code>peakFactor</code> rồi đưa tổng QPS đỉnh vào Định luật Little (<code>L = λ × W</code>). Tách riêng <em>tệp PDF nhị phân</em> (bắt buộc có chính sách xoá sau N ngày) với <em>dữ liệu siêu dữ liệu (metadata) 5 năm</em> (bản ghi nhỏ × 2 cho chỉ mục/WAL).</li>
-  <li><strong>Cửa 2:</strong> Đổi <code>99,99%</code> ra số phút chết trong 30 ngày (<code>43.200</code> phút). Tự hỏi xem một đội 2 người với <code>$30/tháng</code> có chịu nổi dù chỉ một sự cố deploy 502 dài ~7 phút (như vụ 18/08/2026 của <code>cuongthai.com</code>) hay đủ tiền chạy nhân bản đồng bộ đa vùng sẵn sàng (<em>multi-AZ synchronous replication</em>) cho <code>RPO = 0</code> không.</li>
+  <li><strong>Cửa 2:</strong> Đổi <code>99,99%</code> ra số phút chết trong 30 ngày (<code>43.200</code> phút). Tự hỏi xem một đội 2 người với <code>$30/tháng</code> có chịu nổi dù chỉ một lần gián đoạn giả định kéo dài 7 phút hay đủ tiền chạy nhân bản đồng bộ đa vùng sẵn sàng (<em>multi-AZ synchronous replication</em>) cho <code>RPO = 0</code> không.</li>
   <li><strong>Cửa 3:</strong> Coi chốt hộp cát như cầu dao <em>đóng an toàn khi lỗi (fail-closed)</em> lúc khởi động app: nếu lập trình viên lỡ copy nhầm tên bucket prod hay khoá SMTP thật vào <code>.env</code>, chương trình phải từ chối chạy ngay.</li>
   <li><strong>Cửa 4:</strong> Kiểm tra bằng <code>SELECT</code> rồi mới <code>INSERT</code> ở tầng app luôn thua khi có bất đồng bộ <code>await</code> hoặc chạy nhiều bản ứng dụng. Hãy đẩy tính duy nhất xuống thẳng CSDL và gắn khoá idempotency theo từng <code>student_id</code>.</li>
 </ul></div>
@@ -6147,7 +6099,7 @@ Ket luan: Ma khoi dau bo lot tat ca rui ro — hay sua 4 ham TODO!</div>
   </tbody>
 </table>
 
-<div class="callout warn"><p><strong>Nếu… thì sao? &amp; Góc kẻ xấu trên UniPrint:</strong> (1) <em>Nếu giữ PDF 30 ngày trên R2 thì sao?</em> Nhìn số đo ở phần lời giải bên dưới: 30 ngày = <code>1.172 GB</code> (~<code>$17,58/tháng</code> tiền lưu trữ giả định), gần như ăn hết ngân sách <code>$30/tháng</code> khi cộng thêm VPS. Giảm vòng đời PDF xuống còn <strong>7 ngày</strong> (sinh viên nhận bài in ngay trong tuần) kéo dung lượng xuống còn ~<code>273 GB</code> (~<code>$4,10/tháng</code>)! (2) <em>Góc kẻ xấu — Đốt ví (Denial of Wallet) &amp; Truy cập chéo (IDOR):</em> Kẻ xấu có thể viết vòng lặp tải lên hàng trăm tệp PDF rác 50 MB rồi bấm "AI tóm tắt" liên tục để đốt sạch tiền lưu trữ và hạn mức LLM, hoặc dò mã tủ tuần tự (<code>LOCKER-A01</code>, <code>A02</code>) và đoán <code>idempotency_key</code> của sinh viên khác để xem mã lấy bài. Cách phòng: giới hạn cỡ tệp (ví dụ <code>&lt;= 20 MB</code>), đặt rate limit theo tài khoản sinh viên/IP, áp trần tiền AI theo ngày hai mức (đúng cách vận hành thật của <code>cuongthai.com</code>), và luôn gắn cả <code>idempotency_key</code> lẫn quyền xem mã mở tủ vào đúng <code>student_id</code> đã xác thực.</p></div>
+<div class="callout warn"><p><strong>Nếu… thì sao? &amp; Góc kẻ xấu trên UniPrint:</strong> (1) <em>Nếu giữ PDF 30 ngày trên R2 thì sao?</em> Nhìn số đo ở phần lời giải bên dưới: 30 ngày = <code>1.172 GB</code> (~<code>$17,58/tháng</code> tiền lưu trữ giả định), gần như ăn hết ngân sách <code>$30/tháng</code> khi cộng thêm VPS. Giảm vòng đời PDF xuống còn <strong>7 ngày</strong> (sinh viên nhận bài in ngay trong tuần) kéo dung lượng xuống còn ~<code>273 GB</code> (~<code>$4,10/tháng</code>)! (2) <em>Góc kẻ xấu — Đốt ví (Denial of Wallet) &amp; Truy cập chéo (IDOR):</em> Kẻ xấu có thể viết vòng lặp tải lên hàng trăm tệp PDF rác 50 MB rồi bấm "AI tóm tắt" liên tục để đốt sạch tiền lưu trữ và hạn mức LLM, hoặc dò mã tủ tuần tự (<code>LOCKER-A01</code>, <code>A02</code>) và đoán <code>idempotency_key</code> của sinh viên khác để xem mã lấy bài. Cách phòng: giới hạn cỡ tệp (ví dụ <code>&lt;= 20 MB</code>), đặt rate limit theo tài khoản sinh viên/IP, áp trần tiền AI theo ngày hai mức, và luôn gắn cả <code>idempotency_key</code> lẫn quyền xem mã mở tủ vào đúng <code>student_id</code> đã xác thực.</p></div>
 
 <h3>✅ Lời giải tham khảo (làm xong mới đọc)</h3>
 <p>Trước hết là <strong>sơ đồ C4 Tầng 2 (Container) bằng Mermaid</strong> khớp đúng với bộ yêu cầu UniPrint Giai đoạn 1 sau khi thương lượng. Chú ý từng mũi tên đều gắn với một con số: tệp PDF đi thẳng từ trình duyệt lên Cloudflare R2 qua presigned URL để không ngốn RAM/đĩa VPS và không tốn egress, thao tác giữ tủ locker khoá nguyên tử ở PostgreSQL, còn tóm tắt AI đẩy sang hàng đợi + Worker nền để không bao giờ bị Cloudflare cắt kết nối sau ~100–125 giây (lỗi 524) <em>(đoạn Mermaid này dán vào GitHub hoặc Mermaid Live để dựng hình — không chạy bằng Node)</em>:</p>
@@ -6541,7 +6493,7 @@ console.log(&#96;  - Tra cuu 15.000 dong CO index    (nguong &lt;=&#36;{proto.sl
 <h3>🚀 Thử thách thêm (cho người muốn đi xa hơn)</h3>
 <ul>
   <li><strong>Thử thách 1 — Khoá chặt bài toán ngân sách $30/tháng:</strong> Nhìn kỹ output trên: lưu trữ PDF 30 ngày đã tốn ~<code>$17,58/tháng</code>, còn trần AI <code>$3/ngày</code> không kèm trần tháng thấp hơn (lên tới <code>$90/tháng</code> nếu chạy kịch trần mỗi ngày) vẫn làm vượt trần <code>$30/tháng</code> ngay cả khi chưa tính VPS 6 GB! Hãy sửa <code>02-loi-giai-tham-khao.mjs</code> thêm biến <code>retentionDays</code> (thử <code>7 ngày</code> → lưu trữ tụt còn ~<code>$4,10/tháng</code>) và thêm phép cộng tổng chi phí tháng kịch trần (VPS + lưu trữ R2 + trần AI tháng) để tự động báo xung đột hễ vượt <code>budgetMonthlyUsd</code>.</li>
-  <li><strong>Thử thách 2 — Lease 60 giây &amp; bộ quét máy in kẹt giấy:</strong> Mượn bài học CT Work từ <a href="/courses/system-design/learn?lessonSlug=sysd-0-2-yeu-cau">Bài 0.2</a>: mỗi máy in nhận lệnh bằng một <em>lease</em> (thuê việc có hạn) 60 giây kèm <em>heartbeat</em> (nhịp tim báo sống). Nếu máy in bị kẹt giấy hoặc rớt mạng quá 60 giây, bộ quét chuyển lệnh sang <code>REASSIGNED</code> cho máy in bên cạnh nhận, đồng thời chặn mọi lệnh ghi muộn từ máy in cũ bằng <code>UPDATE ... WHERE lease_owner = ?</code>.</li>
+  <li><strong>Thử thách 2 — Lease 60 giây &amp; bộ quét máy in kẹt giấy:</strong> Mượn bài học LabFlow từ <a href="/courses/system-design/learn?lessonSlug=sysd-0-2-yeu-cau">Bài 0.2</a>: mỗi máy in nhận lệnh bằng một <em>lease</em> (thuê việc có hạn) 60 giây kèm <em>heartbeat</em> (nhịp tim báo sống). Nếu máy in bị kẹt giấy hoặc rớt mạng quá 60 giây, bộ quét chuyển lệnh sang <code>REASSIGNED</code> cho máy in bên cạnh nhận, đồng thời chặn mọi lệnh ghi muộn từ máy in cũ bằng <code>UPDATE ... WHERE lease_owner = ?</code>.</li>
   <li><strong>Thử thách 3 — Viết bản ADR-001 (1 trang):</strong> Soạn tệp <code>docs/12-adrs/001-stage1-single-vps-r2.md</code> giải thích vì sao UniPrint Giai đoạn 1 chọn 1 VPS + R2 + giữ file 7 ngày thay vì tách microservices + S3, kèm đúng 3 <em>ngưỡng xem lại quyết định (Revisit triggers)</em> có con số.</li>
 </ul>
 
@@ -6767,7 +6719,7 @@ console.log(&#96;  - Tra cuu 15.000 dong CO index    (nguong &lt;=&#36;{proto.sl
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "B is right: at 50 req/s capacity and a 4-second client timeout, the server can finish at most 50 × 4 = 200 requests before a newly queued request expires. Bounding the queue inside that budget and shedding excess load early (HTTP 503 + Retry-After) prevents wasting CPU on already-abandoned requests. The most tempting wrong option is A: raising client timeout to 60s does not raise server capacity (still 50 req/s), and users still click Refresh, multiplying the queue collapse.|||B đúng: với công suất 50 req/s và timeout client 4 giây, máy chủ chỉ kịp xử lý tối đa 50 × 4 = 200 yêu cầu trước khi yêu cầu mới vào hàng đợi bị hết hạn. Đặt trần hàng đợi trong ngưỡng này và xả tải sớm (HTTP 503 + Retry-After) giúp mọi yêu cầu được nhận đều thành công thay vì đốt CPU cho yêu cầu khách đã bỏ cuộc. Phương án dễ chọn nhầm nhất là A: tăng timeout lên 60 giây không làm máy chủ nhanh hơn (vẫn 50 req/s), mà sinh viên vẫn bấm F5 liên tục khiến hàng đợi phình và sập dây chuyền."
+            "explanation": "At 50 req/s capacity and a 4-second client timeout, the server can finish at most 50 × 4 = 200 requests before a newly queued request expires. Bounding the queue inside that budget and shedding excess load early (HTTP 503 + Retry-After) prevents wasting CPU on already-abandoned requests. The most tempting wrong option is A: raising client timeout to 60s does not raise server capacity (still 50 req/s), and users still click Refresh, multiplying the queue collapse.|||Với công suất 50 req/s và timeout client 4 giây, máy chủ chỉ kịp xử lý tối đa 50 × 4 = 200 yêu cầu trước khi yêu cầu mới vào hàng đợi bị hết hạn. Đặt trần hàng đợi trong ngưỡng này và xả tải sớm (HTTP 503 + Retry-After) giúp mọi yêu cầu được nhận đều thành công thay vì đốt CPU cho yêu cầu khách đã bỏ cuộc. Phương án dễ chọn nhầm nhất là A: tăng timeout lên 60 giây không làm máy chủ nhanh hơn (vẫn 50 req/s), mà sinh viên vẫn bấm F5 liên tục khiến hàng đợi phình và sập dây chuyền."
           },
           {
             "question": "You review a Node.js + Express endpoint POST /api/bookings for LabFlow:\n\nconst existing = await db.findBooking(roomId, slotKey);\nif (existing) return res.status(409).json({ error: 'Taken' });\nconst row = await db.insertBooking({ roomId, slotKey, studentId });\nreturn res.status(201).json(row);\n\nTwo students click Book on LAB-201 at 07:00 simultaneously, and later a student on flaky campus Wi-Fi retries their own request after a dropped response. What fails here, and what is the production fix?|||Bạn duyệt đoạn mã Node.js + Express cho endpoint POST /api/bookings của LabFlow:\n\nconst existing = await db.findBooking(roomId, slotKey);\nif (existing) return res.status(409).json({ error: 'Taken' });\nconst row = await db.insertBooking({ roomId, slotKey, studentId });\nreturn res.status(201).json(row);\n\nHai sinh viên cùng bấm đặt phòng LAB-201 khung 07:00 cùng một mili-giây, và sau đó một sinh viên dùng Wi-Fi chập chờn gửi lại đúng yêu cầu vừa mất phản hồi. Đoạn mã này hỏng ở đâu và cách sửa chuẩn production là gì?",
@@ -6779,22 +6731,22 @@ console.log(&#96;  - Tra cuu 15.000 dong CO index    (nguong &lt;=&#36;{proto.sl
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "D is right: every await in Node.js yields to the event loop (and production may run multiple instances), creating a TOCTOU race between SELECT and INSERT, while a retry of an already-committed booking hits existing and falsely gets 409. Enforcing UNIQUE(room_id, slot_key) stops double-booking at the database layer, and UNIQUE(student_id, idempotency_key) with payload comparison returns the original booking on retry (and 422 if the key is reused for a different room). The most tempting wrong option is A: Node.js being single-threaded does NOT serialize async I/O across await points.|||D đúng: mỗi lệnh await trong Node.js đều nhường quyền cho vòng lặp sự kiện (và production có thể chạy nhiều bản sao), tạo kẽ hở tranh chấp giữa SELECT và INSERT; đồng thời lượt gửi lại của sinh viên đã đặt thành công sẽ đụng nhánh if (existing) và nhận nhầm 409. Ràng buộc UNIQUE(room_id, slot_key) khoá chặt chống đặt trùng ngay trong CSDL, còn UNIQUE(student_id, idempotency_key) kèm đối chiếu tham số giúp trả lại kết quả cũ khi retry (và báo 422 nếu tái dùng khoá cho phòng khác). Phương án dễ chọn nhầm nhất là A: Node.js đơn luồng KHÔNG chạy tuần tự xuyên qua các điểm await I/O."
+            "explanation": "Every await in Node.js yields to the event loop (and production may run multiple instances), creating a TOCTOU race between SELECT and INSERT, while a retry of an already-committed booking hits existing and falsely gets 409. Enforcing UNIQUE(room_id, slot_key) stops double-booking at the database layer, and UNIQUE(student_id, idempotency_key) with payload comparison returns the original booking on retry (and 422 if the key is reused for a different room). The most tempting wrong option is A: Node.js being single-threaded does NOT serialize async I/O across await points.|||Mỗi lệnh await trong Node.js đều nhường quyền cho vòng lặp sự kiện (và production có thể chạy nhiều bản sao), tạo kẽ hở tranh chấp giữa SELECT và INSERT; đồng thời lượt gửi lại của sinh viên đã đặt thành công sẽ đụng nhánh if (existing) và nhận nhầm 409. Ràng buộc UNIQUE(room_id, slot_key) khoá chặt chống đặt trùng ngay trong CSDL, còn UNIQUE(student_id, idempotency_key) kèm đối chiếu tham số giúp trả lại kết quả cũ khi retry (và báo 422 nếu tái dùng khoá cho phòng khác). Phương án dễ chọn nhầm nhất là A: Node.js đơn luồng KHÔNG chạy tuần tự xuyên qua các điểm await I/O."
           },
           {
-            "question": "A 2-person student team budgets $30/month for a study app (10,000 DAU). They reason: 'Our VPS is $15/month and one LLM API call costs $0.002, so we are well under budget.' After launch, the bill explodes past $300/month while VPS CPU stays below 15%. Based on Lesson 0.9 and cuongthai.com's real measurements, what is the MOST likely hidden cost driver and the right guardrail?|||Một nhóm sinh viên 2 người đặt ngân sách $30/tháng cho ứng dụng học tập (10.000 DAU). Nhóm tính nhẩm: 'VPS chỉ tốn $15/tháng và một lần gọi LLM lẻ giá $0,002 nên dư dả ngân sách.' Sau khi ra mắt, hoá đơn vọt qua $300/tháng dù CPU của VPS vẫn dưới 15%. Dựa trên Bài 0.9 và số đo thật từ cuongthai.com, đâu là nguyên nhân đội chi phí âm thầm khả dĩ NHẤT và chốt chặn đúng?",
+            "question": "A 2-person student team budgets $30/month for a study app (10,000 DAU). They reason: 'Our VPS is $15/month and one LLM API call costs $0.002, so we are well under budget.' After launch, the bill explodes past $300/month while VPS CPU stays below 15%. Based on Lesson 0.9 and the cost model, what is the MOST likely hidden cost driver and the right guardrail?|||Một nhóm sinh viên 2 người đặt ngân sách $30/tháng cho ứng dụng học tập (10.000 DAU). Nhóm tính nhẩm: 'VPS chỉ tốn $15/tháng và một lần gọi LLM lẻ giá $0,002 nên dư dả ngân sách.' Sau khi ra mắt, hoá đơn vọt qua $300/tháng dù CPU của VPS vẫn dưới 15%. Dựa trên Bài 0.9 và mô hình chi phí, đâu là nguyên nhân đội chi phí âm thầm khả dĩ NHẤT và chốt chặn đúng?",
             "options": [
-              "Variable costs dominate: AI tool loops multiply hidden/reasoning tokens and S3 egress scales with traffic; switch to zero-egress R2, default background AI OFF, and add soft/hard daily caps.|||Chi phí biến đổi lấn át tiền máy: vòng lặp tool AI nhân token ẩn/reasoning_tokens và egress S3 tăng theo tải; cần dùng R2 miễn egress, tắt mặc định job AI nền và đặt trần tiền mềm/cứng.",
+              "Variable costs dominate: AI tool loops multiply hidden/reasoning tokens and S3 egress scales with traffic; switch to zero-egress R2, default background AI OFF, and add soft/hard daily caps to limit the spend on each day’s traffic.|||Chi phí biến đổi lấn át tiền máy: vòng lặp tool AI nhân token ẩn/reasoning_tokens và egress S3 tăng theo tải; cần dùng R2 miễn egress, tắt mặc định job AI nền và đặt trần tiền mềm/cứng.",
               "Idle PostgreSQL rows incur per-row hourly billing on a VPS even with zero queries; upgrading to a 16 GB RAM server and disabling automated database backups eliminates the unexpected monthly bill.|||Các dòng dữ liệu nằm yên trong PostgreSQL trên VPS vẫn bị tính phí theo giờ ngay cả khi không có truy vấn; nâng lên VPS 16 GB RAM và tắt sao lưu tự động sẽ triệt tiêu khoản phí phát sinh.",
               "Setting max_tokens on every LLM call is strictly enforced by all providers to cap monthly bills, so any $300 spike on a small stack must come from reverse-proxy nginx commercial licensing fees.|||Tham số max_tokens trong mỗi lệnh gọi LLM luôn được mọi nhà cung cấp tuân thủ tuyệt đối để khoá hoá đơn, nên khoản đội tiền $300 chắc chắn đến từ phí bản quyền thương mại của nginx.",
-              "Docker Compose images trigger cloud egress charges every time a student loads the login page; moving image builds from a home PC directly onto the 6 GB VPS eliminates all variable bandwidth fees.|||Ảnh Docker Compose bị tính phí egress mỗi lần sinh viên mở trang đăng nhập; chuyển bước build ảnh từ máy nhà sang chạy trực tiếp trên VPS 6 GB sẽ xoá sạch mọi khoản phí băng thông biến đổi."
+              "Docker Compose images trigger cloud egress charges every time a student loads the login page; building the image on the server removes those charges.|||Ảnh Docker Compose bị tính phí egress mỗi lần sinh viên mở trang đăng nhập; dựng ảnh trên máy chủ sẽ xoá khoản phí này."
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "A is right: fixed VPS rent is small compared to variable costs (media egress on S3 vs zero-egress R2, plus AI agent loops wrapping thousands of hidden tokens per round and billing reasoning_tokens). Keeping background AI jobs OFF by default and enforcing two-tier daily caps (soft cap stops background jobs, hard cap stops all AI calls) prevents bill shock. The most tempting wrong option is C: cuongthai.com's real testing found a model that ignored max_tokens completely, and nginx is open-source — relying on max_tokens alone is not a billing guardrail.|||A đúng: tiền thuê VPS cố định rất nhỏ so với chi phí biến đổi (phí băng thông ra egress của S3 so với R2 miễn phí egress, cùng vòng lặp AI agent bọc thêm hàng nghìn token ẩn mỗi vòng và tính phí cả reasoning_tokens). Để job AI nền mặc định TẮT và áp trần tiền hai mức (mức mềm cắt job nền, mức cứng cắt toàn bộ) là cầu dao chống cháy túi. Phương án dễ chọn nhầm nhất là C: đo thật trên cuongthai.com từng gặp model phớt lờ hoàn toàn max_tokens nên chỉ đặt max_tokens không đủ làm chốt chặn tiền, còn nginx không tính phí bản quyền như vậy."
+            "explanation": "Fixed VPS rent is small compared to variable costs (media egress on S3 vs zero-egress R2, plus AI agent loops wrapping thousands of hidden tokens per round and billing reasoning_tokens). Keeping background AI jobs OFF by default and enforcing two-tier daily caps (soft cap stops background jobs, hard cap stops all AI calls) prevents bill shock. The most tempting wrong option is C: a provider may ignore max_tokens, and nginx is open-source — relying on max_tokens alone is not a billing guardrail.|||Tiền thuê VPS cố định rất nhỏ so với chi phí biến đổi (phí băng thông ra egress của S3 so với R2 miễn phí egress, cùng vòng lặp AI agent bọc thêm hàng nghìn token ẩn mỗi vòng và tính phí cả reasoning_tokens). Để job AI nền mặc định TẮT và áp trần tiền hai mức (mức mềm cắt job nền, mức cứng cắt toàn bộ) là cầu dao chống cháy túi. Phương án dễ chọn nhầm nhất là C: nhà cung cấp có thể bỏ qua max_tokens nên chỉ đặt max_tokens không đủ làm chốt chặn tiền, còn nginx không tính phí bản quyền như vậy."
           },
           {
-            "question": "Before starting a new LabFlow feature, you set up architecture diagrams and a local Docker Compose stack (nginx, Express, PostgreSQL, Redis, MinIO). Which setup follows the engineering practices from Lesson 0.1 and prevents incidents like cuongthai.com's 10/10/2026 test-data leak?|||Trước khi làm tính năng mới cho LabFlow, bạn chuẩn bị sơ đồ kiến trúc và cụm Docker Compose cục bộ (nginx, Express, PostgreSQL, Redis, MinIO). Cách bố trí nào tuân đúng chuẩn bộ đồ nghề ở Bài 0.1 và chặn được sự cố rò dữ liệu test như ngày 10/10/2026 của cuongthai.com?",
+            "question": "Before starting a new LabFlow feature, you set up architecture diagrams and a local Docker Compose stack (nginx, Express, PostgreSQL, Redis, MinIO). Which setup follows the engineering practices from Lesson 0.1 and prevents incidents?|||Trước khi làm tính năng mới cho LabFlow, bạn chuẩn bị sơ đồ kiến trúc và cụm Docker Compose cục bộ (nginx, Express, PostgreSQL, Redis, MinIO). Cách bố trí nào tuân đúng chuẩn bộ đồ nghề ở Bài 0.1 và chặn được sự cố rò dữ liệu test?",
             "options": [
               "Export an Excalidraw PNG into Notion, delete the source file, hand-draw all TypeScript classes at C4 Level 4, and copy production .env (real R2 and SMTP keys) to localhost for realistic testing.|||Xuất ảnh PNG từ Excalidraw dán vào Notion rồi xoá tệp gốc, vẽ tay mọi lớp TypeScript ở C4 Tầng 4, và chép nguyên .env production (khoá R2 và SMTP thật) về laptop để test cho giống thật.",
               "Bind local Compose ports on 0.0.0.0 so classmates on campus Wi-Fi can inspect Redis and MinIO directly, and require every C4 Container box to map strictly one-to-one with a Docker container only.|||Mở cổng Compose trên địa chỉ 0.0.0.0 để bạn cùng lớp trên Wi-Fi trường vào xem thẳng Redis và MinIO, đồng thời quy định mỗi hộp C4 Container chỉ được ánh xạ đúng một Docker container.",
@@ -6803,7 +6755,7 @@ console.log(&#96;  - Tra cuu 15.000 dong CO index    (nguong &lt;=&#36;{proto.sl
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "C is right: Mermaid in Git keeps C4 Level 1–2 diagrams versioned and reviewable in PRs; binding ports to 127.0.0.1 avoids exposing dev services on public Wi-Fi; and an automated startup sandbox guard prevents human mistakes like cuongthai.com's 10/10/2026 incident (98 test files uploaded to production R2 and real report emails sent out). The most tempting wrong option is D: relying on human memory or a subfolder inside the production bucket still lets automated tests pollute production.|||C đúng: lưu Mermaid trong Git giúp sơ đồ C4 Tầng 1–2 luôn được cập nhật cùng PR; gắn cổng 127.0.0.1 tránh lộ dịch vụ dev trên Wi-Fi công cộng; và chốt hộp cát tự động lúc khởi động chặn sai sót con người như vụ 10/10/2026 trên cuongthai.com (98 tệp rác rơi vào bucket R2 production và gửi nhầm email báo cáo thật). Phương án dễ chọn nhầm nhất là D: đặt thư mục /test trong chính bucket production và trông chờ trí nhớ con người vẫn để test tự động làm bẩn môi trường thật."
+            "explanation": "Mermaid in Git keeps C4 Level 1–2 diagrams versioned and reviewable in PRs; binding ports to 127.0.0.1 avoids exposing dev services on public Wi-Fi; and an automated startup sandbox guard prevents human mistakes. The most tempting wrong option is D: relying on human memory or a subfolder inside the production bucket still lets automated tests pollute production.|||Lưu Mermaid trong Git giúp sơ đồ C4 Tầng 1–2 luôn được cập nhật cùng PR; gắn cổng 127.0.0.1 tránh lộ dịch vụ dev trên Wi-Fi công cộng; và chốt hộp cát tự động lúc khởi động chặn sai sót con người. Phương án dễ chọn nhầm nhất là D: đặt thư mục /test trong chính bucket production và trông chờ trí nhớ con người vẫn để test tự động làm bẩn môi trường thật."
           },
           {
             "question": "You run a local k6 load test with 10 virtual users (VUs = 10, sleep = 0) and see this summary:\n\nthroughput: 2,565 req/s | p95: 4.0 ms | HTTP 200: 2.8% | HTTP 429: 97.2%\n\nA teammate says: '2,565 req/s at 4 ms p95 — our PostgreSQL database is blazingly fast!' What is actually happening, and what must you fix?|||Bạn chạy bài thử tải k6 cục bộ với 10 người dùng ảo (VUs = 10, sleep = 0) và nhận bản tóm tắt:\n\nthroughput: 2,565 req/s | p95: 4.0 ms | HTTP 200: 2.8% | HTTP 429: 97.2%\n\nMột bạn cùng nhóm reo lên: '2.565 req/s mà p95 chỉ 4 ms — PostgreSQL của nhóm mình nhanh khủng khiếp!' Chuyện gì đang thật sự xảy ra và bạn phải sửa gì?",
@@ -6815,7 +6767,7 @@ console.log(&#96;  - Tra cuu 15.000 dong CO index    (nguong &lt;=&#36;{proto.sl
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "A is right: rejecting a request at the edge/rate-limiter middleware with HTTP 429 takes only a few milliseconds and skips PostgreSQL completely, which artificially inflates throughput and makes p95 look tiny. Always pair latency thresholds with HTTP status checks and failure-rate thresholds in k6. The most tempting wrong option is D: a noisy-neighbor process slows down latency (e.g., p99 spiking past 1,000 ms) rather than producing ultra-fast 4 ms HTTP 429 rejections.|||A đúng: từ chối yêu cầu ngay ở tầng rate limiter bằng HTTP 429 chỉ mất vài mili-giây và bỏ qua hoàn toàn PostgreSQL, khiến thông lượng bị thổi phồng và p95 trông cực đẹp. Luôn phải ghép ngưỡng độ trễ với kiểm tra mã HTTP và ngưỡng tỉ lệ lỗi trong k6. Phương án dễ chọn nhầm nhất là D: tiến trình chạy chồng (noisy neighbor) làm độ trễ tăng vọt (ví dụ p99 vượt 1.000 ms) chứ không tạo ra hàng loạt phản hồi HTTP 429 nhanh 4 ms."
+            "explanation": "Rejecting a request at the edge/rate-limiter middleware with HTTP 429 takes only a few milliseconds and skips PostgreSQL completely, which artificially inflates throughput and makes p95 look tiny. Always pair latency thresholds with HTTP status checks and failure-rate thresholds in k6. The most tempting wrong option is D: a noisy-neighbor process slows down latency (e.g., p99 spiking past 1,000 ms) rather than producing ultra-fast 4 ms HTTP 429 rejections.|||Từ chối yêu cầu ngay ở tầng rate limiter bằng HTTP 429 chỉ mất vài mili-giây và bỏ qua hoàn toàn PostgreSQL, khiến thông lượng bị thổi phồng và p95 trông cực đẹp. Luôn phải ghép ngưỡng độ trễ với kiểm tra mã HTTP và ngưỡng tỉ lệ lỗi trong k6. Phương án dễ chọn nhầm nhất là D: tiến trình chạy chồng (noisy neighbor) làm độ trễ tăng vọt (ví dụ p99 vượt 1.000 ms) chứ không tạo ra hàng loạt phản hồi HTTP 429 nhanh 4 ms."
           },
           {
             "question": "An API endpoint has an SLO of '99% of requests finish under 100 ms'. Across 1,500,000 rows, 98% of traffic hits an indexed lookup (~1 ms), while 2% runs an unindexed LIKE '%keyword%' full table scan (~280–380 ms). Your dashboard reports: avg = 8 ms | p50 = 1 ms | p95 = 4 ms | p99 = 350 ms. Which conclusion is accurate?|||Một API đặt SLO là '99% yêu cầu hoàn tất dưới 100 ms'. Trên bảng 1,5 triệu dòng, 98% lưu lượng dùng truy vấn có chỉ mục (~1 ms), còn 2% chạy truy vấn LIKE '%keyword%' không có chỉ mục phải quét toàn bảng (~280–380 ms). Bảng đo hiển thị: avg = 8 ms | p50 = 1 ms | p95 = 4 ms | p99 = 350 ms. Kết luận nào dưới đây là chính xác?",
@@ -6827,7 +6779,7 @@ console.log(&#96;  - Tra cuu 15.000 dong CO index    (nguong &lt;=&#36;{proto.sl
             ],
             "correctIndex": 2,
             "points": 1,
-            "explanation": "C is right: an SLO of 99% under 100 ms means at most 1% may exceed 100 ms (equivalently p99 <= 100 ms). Here 2% are slow, so SLI = 98% < 99% and p99 = 350 ms fails the target even though p50 (1 ms), p95 (4 ms), and avg (8 ms) look spotless. The most tempting wrong option is B: with heavy-tailed distributions (2% very slow queries), avg CAN easily exceed p95 — the exact pattern measured in Lesson 0.2 Demo 2.|||C đúng: SLO 99% dưới 100 ms nghĩa là tối đa chỉ 1% yêu cầu được vượt 100 ms (tương đương p99 <= 100 ms). Ở đây có 2% bị chậm nên SLI chỉ đạt 98% < 99% và p99 = 350 ms trượt mục tiêu dù p50 (1 ms), p95 (4 ms) và avg (8 ms) nhìn rất đẹp. Phương án dễ chọn nhầm nhất là B: với phân bố có đuôi dài (2% truy vấn rất chậm), giá trị trung bình hoàn toàn CÓ THỂ lớn hơn p95 — đúng như số đo thật ở Demo 2 Bài 0.2."
+            "explanation": "An SLO of 99% under 100 ms means at most 1% may exceed 100 ms (equivalently p99 <= 100 ms). Here 2% are slow, so SLI = 98% < 99% and p99 = 350 ms fails the target even though p50 (1 ms), p95 (4 ms), and avg (8 ms) look spotless. The most tempting wrong option is B: with heavy-tailed distributions (2% very slow queries), avg CAN easily exceed p95 — the exact pattern measured in Lesson 0.2 Demo 2.|||SLO 99% dưới 100 ms nghĩa là tối đa chỉ 1% yêu cầu được vượt 100 ms (tương đương p99 <= 100 ms). Ở đây có 2% bị chậm nên SLI chỉ đạt 98% < 99% và p99 = 350 ms trượt mục tiêu dù p50 (1 ms), p95 (4 ms) và avg (8 ms) nhìn rất đẹp. Phương án dễ chọn nhầm nhất là B: với phân bố có đuôi dài (2% truy vấn rất chậm), giá trị trung bình hoàn toàn CÓ THỂ lớn hơn p95 — đúng như số đo thật ở Demo 2 Bài 0.2."
           },
           {
             "question": "A product owner asks a 2-person team running one $20 VPS behind Cloudflare to commit to: (1) 99.99% monthly availability, (2) RPO = 0 for all data, and (3) a synchronous HTTP endpoint returning an AI report that takes up to 150 seconds. Which design-review comment catches ALL THREE flaws accurately?|||Một quản lý sản phẩm yêu cầu nhóm 2 người chạy trên một VPS $20 sau Cloudflare phải cam kết: (1) tính sẵn sàng 99,99%/tháng, (2) RPO = 0 cho mọi dữ liệu, và (3) một API HTTP đồng bộ chờ chạy báo cáo AI mất tới 150 giây rồi mới trả kết quả. Nhận xét review thiết kế nào bắt trúng CẢ BA lỗ hổng?",
@@ -6835,23 +6787,23 @@ console.log(&#96;  - Tra cuu 15.000 dong CO index    (nguong &lt;=&#36;{proto.sl
               "99.99% gives 43.2 minutes of downtime per 30 days so one VPS easily fits, RPO = 0 is satisfied by a daily midnight pg_dump cron job, and Cloudflare waits indefinitely for HTTP responses when keep-alive is turned on.|||99,99% cho phép 43,2 phút chết mỗi 30 ngày nên một VPS dư sức đáp ứng, RPO = 0 chỉ cần chạy cron pg_dump lúc nửa đêm mỗi ngày, và Cloudflare sẽ chờ vô hạn nếu bật HTTP keep-alive trên máy chủ.",
               "Availability and Durability measure the exact same thing, so hitting 99.99% monthly uptime automatically guarantees RPO = 0 for PostgreSQL; only the 150-second AI report needs a faster VPS CPU to pass cleanly.|||Availability và Durability đo cùng một đại lượng nên đạt 99,99% thời gian sống hằng tháng sẽ tự đảm bảo RPO = 0 cho PostgreSQL; chỉ riêng báo cáo AI 150 giây cần nâng CPU VPS mạnh hơn để chạy kịp.",
               "99.99% is straightforward on one VPS once you add a local Redis cache, RPO = 0 is built in for free whenever you attach Cloudflare R2, and returning HTTP 200 after 150s works fine if nginx proxy_read_timeout is 180s.|||99,99% rất dễ đạt trên một VPS khi gắn thêm Redis cục bộ, RPO = 0 được miễn phí sẵn nhờ Cloudflare R2, và trả HTTP 200 sau 150 giây vẫn chạy ổn miễn là chỉnh proxy_read_timeout của nginx lên 180 giây.",
-              "99.99% allows just 4.32 min/30 days (blown by one 7-min 502 deploy bug), RPO = 0 means zero data loss (Durability, needing costly sync replication), and Cloudflare cuts ~100–125s requests (524) so use 202 + async/stream.|||99,99% chỉ còn 4,32 phút/30 ngày (vỡ ngay bởi một vụ 502 kéo dài 7 phút), RPO = 0 là mất dữ liệu bằng 0 (Durability, cần nhân bản đồng bộ đắt đỏ), còn Cloudflare cắt sau ~100–125s (524) nên phải dùng 202/stream."
+              "99.99% allows 4.32 min/month. RPO = 0 requires synchronous durability. For long tasks use 202 + async or streaming to avoid Cloudflare 524.|||99,99% cho phép ngừng 4,32 phút/tháng. RPO = 0 cần ghi bền đồng bộ. Dùng 202 + xử lý nền hoặc stream để tránh lỗi 524."
             ],
             "correctIndex": 3,
             "points": 1,
-            "explanation": "D is right: 30 days = 43,200 minutes, so 99.99% leaves only 4.32 minutes/month (43.2 minutes is 99.9%, not 99.99%); RPO belongs to Durability (zero data loss cannot be met by a daily backup); and Cloudflare cuts long requests around 100–125s with HTTP 524 regardless of nginx timeout. The most tempting wrong option is C: raising nginx proxy_read_timeout to 180s cannot stop Cloudflare in front of nginx from returning 524 around 100–125s.|||D đúng: 30 ngày = 43.200 phút nên 99,99% chỉ còn 4,32 phút chết/tháng (43,2 phút là của 99,9%, không phải 99,99%); RPO thuộc về độ bền dữ liệu Durability (không thể đạt RPO = 0 bằng bản sao lưu hằng ngày); và Cloudflare cắt request lâu khoảng 100–125 giây trả lỗi 524 bất kể timeout của nginx. Phương án dễ chọn nhầm nhất là C: tăng proxy_read_timeout ở nginx lên 180 giây không ngăn được Cloudflare đứng phía trước cắt kết nối bằng lỗi 524."
+            "explanation": "30 days = 43,200 minutes, so 99.99% leaves only 4.32 minutes/month (43.2 minutes is 99.9%, not 99.99%); RPO belongs to Durability (zero data loss cannot be met by a daily backup); and Cloudflare cuts long requests around 100–125s with HTTP 524 regardless of nginx timeout. The most tempting wrong option is C: raising nginx proxy_read_timeout to 180s cannot stop Cloudflare in front of nginx from returning 524 around 100–125s.|||30 ngày = 43.200 phút nên 99,99% chỉ còn 4,32 phút chết/tháng (43,2 phút là của 99,9%, không phải 99,99%); RPO thuộc về độ bền dữ liệu Durability (không thể đạt RPO = 0 bằng bản sao lưu hằng ngày); và Cloudflare cắt request lâu khoảng 100–125 giây trả lỗi 524 bất kể timeout của nginx. Phương án dễ chọn nhầm nhất là C: tăng proxy_read_timeout ở nginx lên 180 giây không ngăn được Cloudflare đứng phía trước cắt kết nối bằng lỗi 524."
           },
           {
             "question": "In a Lab 0-style audit (campus PDF printing kiosk), peak traffic is tiny (~3 req/s, L ≈ 1.2 concurrent requests), so one 6 GB VPS easily handles API CPU. Yet 8,000 PDFs/day × 5 MB are uploaded and downloaded, lockers are reused after each print job finishes, and printer workers occasionally crash mid-job. Which trio of design decisions prevents the real failures taught across Chapter 0?|||Trong một bài kiểm toán kiểu Lab 0 (ki-ốt in PDF trong trường), lưu lượng đỉnh rất nhỏ (~3 req/s, L ≈ 1,2 yêu cầu đồng thời) nên một VPS 6 GB dư sức xử lý CPU của API. Tuy nhiên mỗi ngày có 8.000 tệp PDF × 5 MB được tải lên và tải xuống, ngăn tủ lấy tài liệu được tái sử dụng sau khi xong việc, và worker máy in thỉnh thoảng treo giữa chừng. Bộ ba quyết định thiết kế nào chặn đúng các lỗi thật đã học suốt Chương 0?",
             "options": [
               "Move immediately to a 5-node Kubernetes cluster for the 3 req/s API load, retain every student PDF forever on S3 for audit convenience, and place a plain UNIQUE(locker_id) constraint so each locker is locked to one row permanently.|||Chuyển ngay lên cụm Kubernetes 5 nút cho tải 3 req/s, giữ vĩnh viễn mọi tệp PDF trên S3 để tiện kiểm tra về sau, và đặt ràng buộc UNIQUE(locker_id) thường khoá cứng mỗi ngăn tủ chỉ dùng một lần duy nhất.",
-              "Use presigned uploads to zero-egress R2 with a 7–30 day deletion lifecycle, enforce a partial unique index WHERE status = 'HELD' for safe locker reuse, and guard jobs with timed lease + heartbeat + periodic sweeper (like CT Work).|||Dùng presigned upload lên R2 miễn egress kèm xoá tệp sau 7–30 ngày, đặt partial unique index WHERE status = 'HELD' để tái dùng ngăn tủ không trùng, và bảo vệ job bằng lease + heartbeat + bộ quét định kỳ (như CT Work).",
+              "Use presigned uploads to zero-egress R2 with a 7–30 day deletion lifecycle, enforce a partial unique index WHERE status = 'HELD' for safe locker reuse, and guard jobs with timed lease + heartbeat + periodic sweeper.|||Dùng presigned upload lên R2 miễn egress kèm xoá tệp sau 7–30 ngày, đặt partial unique index WHERE status = 'HELD' để tái dùng ngăn tủ không trùng, và bảo vệ job bằng lease + heartbeat + bộ quét định kỳ.",
               "Stream every 5 MB PDF through Express into PostgreSQL BYTEA columns to simplify backups, rely on if (!busy) checks in Node.js before assigning lockers, and leave crashed printer jobs in IN_PROGRESS until an admin restarts the DB.|||Đẩy mọi tệp PDF 5 MB qua Express vào cột BYTEA của PostgreSQL cho dễ sao lưu, dựa vào kiểm tra if (!busy) trong Node.js trước khi gán ngăn tủ, và để job máy in bị treo ở trạng thái IN_PROGRESS tới khi admin khởi động lại DB.",
               "Lower the availability SLO to 90% so failed student uploads are acceptable, remove Idempotency-Key handling to save PostgreSQL RAM, and ignore egress fees completely because 3 req/s guarantees monthly bandwidth cost stays near zero.|||Hạ SLO tính sẵn sàng xuống 90% để chấp nhận lượt tải lên lỗi, bỏ kiểm tra Idempotency-Key nhằm tiết kiệm RAM cho PostgreSQL, và bỏ qua phí egress vì tải 3 req/s luôn đồng nghĩa tiền băng thông hằng tháng gần bằng không."
             ],
             "correctIndex": 1,
             "points": 1,
-            "explanation": "B is right: even at ~3 req/s, 8,000 PDFs × 5 MB/day produces ~39.1 GB/day — without a retention lifecycle and zero-egress R2, storage and S3 egress blow past a small budget; a partial unique index on WHERE status = 'HELD' prevents double-booking active holds while letting completed lockers be reused; and lease + heartbeat + periodic sweeper recovers zombie jobs when a worker crashes. The most tempting wrong option is A: Kubernetes over-engineers 3 req/s, keeping PDFs forever on S3 blows the budget, and plain UNIQUE(locker_id) breaks locker reuse after the first job.|||B đúng: dù chỉ ~3 req/s, 8.000 PDF × 5 MB/ngày vẫn sinh khoảng 39,1 GB/ngày — thiếu quy tắc xoá tệp cũ và kho zero-egress R2 sẽ làm vỡ ngân sách lưu trữ và egress S3; partial unique index theo WHERE status = 'HELD' vừa chặn đặt trùng ngăn đang giữ vừa cho phép tái sử dụng sau khi hoàn tất; còn lease + heartbeat + bộ quét định kỳ giúp giải cứu việc bị treo (zombie) khi worker chết giữa chừng. Phương án dễ chọn nhầm nhất là A: dùng Kubernetes cho 3 req/s là vẽ quá tay, lưu PDF vĩnh viễn trên S3 làm nổ hoá đơn, và UNIQUE(locker_id) thường làm ngăn tủ không thể tái sử dụng sau lần đầu."
+            "explanation": "Even at ~3 req/s, 8,000 PDFs × 5 MB/day produces ~39.1 GB/day — without a retention lifecycle and zero-egress R2, storage and S3 egress blow past a small budget; a partial unique index on WHERE status = 'HELD' prevents double-booking active holds while letting completed lockers be reused; and lease + heartbeat + periodic sweeper recovers zombie jobs when a worker crashes. The most tempting wrong option is A: Kubernetes over-engineers 3 req/s, keeping PDFs forever on S3 blows the budget, and plain UNIQUE(locker_id) breaks locker reuse after the first job.|||Dù chỉ ~3 req/s, 8.000 PDF × 5 MB/ngày vẫn sinh khoảng 39,1 GB/ngày — thiếu quy tắc xoá tệp cũ và kho zero-egress R2 sẽ làm vỡ ngân sách lưu trữ và egress S3; partial unique index theo WHERE status = 'HELD' vừa chặn đặt trùng ngăn đang giữ vừa cho phép tái sử dụng sau khi hoàn tất; còn lease + heartbeat + bộ quét định kỳ giúp giải cứu việc bị treo (zombie) khi worker chết giữa chừng. Phương án dễ chọn nhầm nhất là A: dùng Kubernetes cho 3 req/s là vẽ quá tay, lưu PDF vĩnh viễn trên S3 làm nổ hoá đơn, và UNIQUE(locker_id) thường làm ngăn tủ không thể tái sử dụng sau lần đầu."
           }
         ]
       },

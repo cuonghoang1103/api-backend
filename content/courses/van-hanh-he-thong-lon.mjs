@@ -20,6 +20,7 @@
  */
 import { khung } from './_chung/khung.mjs';
 import { daSoan } from './van-hanh-he-thong-lon/_da-soan.mjs';
+import { GIANG } from './van-hanh-he-thong-lon/giang/index.mjs'; // phần "học theo slide" đặt ngay đầu bài
 
 export default {
   category: { slug: 'devops', name: 'DevOps & Vận hành', icon: 'Server', sortOrder: 4 },
@@ -130,5 +131,5 @@ export default {
       ['dien-tap', 'The drill: primary failure, a leaked key and a dead cache — timed', 'Buổi diễn tập: CSDL chính chết, một khoá bị lộ và bộ đệm chết — có bấm giờ', 'Người dẫn gây lỗi bí mật · Chuyển dự phòng CSDL và đo RTO · Xoay khoá bị lộ · Bộ đệm chết giữa đỉnh tải · Ghi dòng thời gian'],
       ['postmortem-bao-ve', 'Postmortem, operations report and defending your work', 'Postmortem, báo cáo vận hành và bảo vệ dự án', 'Postmortem không đổ lỗi cho buổi diễn tập · Báo cáo SLO, chi phí, năng lực · Việc cần làm có người và hạn · Bảo vệ trước hội đồng hoặc nhà tuyển dụng · Rubric chấm'],
     ]],
-  ])),
+  ])).map((sec) => ({ ...sec, lessons: sec.lessons.map((l) => (GIANG[l.slug] ? { ...l, content: GIANG[l.slug] + l.content } : l)) })),
 };

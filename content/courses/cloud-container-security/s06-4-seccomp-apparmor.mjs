@@ -1,0 +1,103 @@
+import { bai, h, p, loi, mau, chay, soDo, link } from './_chung.mjs';
+
+export const hamBai = bai({
+  lead: ["A LabFlow worker passes its startup checks on Ubuntu, then fails when it tries to write a report on a second host. Both deployments use the same UID and have dropped every capability. You’ll distinguish a blocked system call from a denied file access and design a test that preserves the protections on both hosts.","Worker LabFlow qua phép kiểm khởi động trên Ubuntu rồi lỗi khi ghi báo cáo trên máy thứ hai. Hai triển khai cùng UID và đã bỏ mọi capability. Bạn sẽ phân biệt lời gọi hệ thống bị chặn với truy cập tệp bị từ chối và thiết kế phép thử giữ được lớp bảo vệ trên cả hai máy."],
+  noiDung: [
+    h("The menu and the building rules",
+      "Thực đơn và nội quy toà nhà"),
+    p("A capability resembles a key to a particular utility room. A system call, or syscall, is a request a program makes to the kernel, such as opening a file or creating a directory. A process can make many ordinary requests without special keys, so the team needs another way to limit which requests reach the kernel’s implementation.",
+      "Capability giống chìa khoá phòng kỹ thuật. Lời gọi hệ thống (syscall) là yêu cầu chương trình gửi xuống nhân, chẳng hạn mở tệp hoặc tạo thư mục. Tiến trình có thể gửi nhiều yêu cầu thường mà không cần chìa đặc biệt nên đội cần cách khác để giới hạn yêu cầu nào tới phần xử lý của nhân."),
+    p("Think of seccomp as the menu in the building’s kitchen. A filter can inspect the system call number and selected argument values before allowing the operation. The building also has rules about who may enter each room, which is where mandatory access control comes in.",
+      "Bạn hình dung seccomp như thực đơn trong bếp của toà nhà. Bộ lọc có thể xét số hiệu lời gọi và một số giá trị đối số trước khi cho phép thao tác. Toà nhà còn có nội quy ai được vào từng phòng, đó là chỗ kiểm soát truy cập bắt buộc tham gia."),
+    soDo("A[Worker request] --> B[System call filter]\n  B --> C[Resource access policy]\n  C --> D[File operation]",
+      "A[Yêu cầu worker] --> B[Lọc lời gọi hệ thống]\n  B --> C[Chính sách truy cập tài nguyên]\n  C --> D[Thao tác tệp]"),
+    h("Reading the default filter",
+      "Đọc bộ lọc mặc định"),
+    p("Secure computing mode, or seccomp, can use a small filter program based on BPF to decide how to handle a call. Docker’s default profile generally allows common application operations while restricting sensitive calls such as mounting filesystems and changing namespace arrangements. The exact rules depend on the profile, architecture and capabilities.",
+      "Chế độ tính toán an toàn (seccomp) có thể dùng chương trình lọc nhỏ dựa trên BPF để quyết định xử lý lời gọi. Hồ sơ mặc định Docker thường cho phép thao tác ứng dụng phổ biến và hạn chế lời gọi nhạy cảm như gắn hệ thống tệp và thay đổi bố trí namespace. Luật cụ thể phụ thuộc hồ sơ, kiến trúc và capability."),
+    p("A process status field named <code>Seccomp</code> can tell you whether a filter is active. A value of two indicates filter mode. It gives no inventory of the allowed calls, so compare the actual profile with the policy you intended to deploy.",
+      "Trường trạng thái tiến trình <code>Seccomp</code> cho biết bộ lọc có hoạt động không. Giá trị hai chỉ chế độ lọc. Nó không liệt kê lời gọi được phép nên bạn so hồ sơ thực tế với chính sách dự định triển khai."),
+    mau("json", "{\n  \"defaultAction\": \"SCMP_ACT_ERRNO\",\n  \"syscalls\": [\n    {\"names\": [\"read\", \"write\"], \"action\": \"SCMP_ACT_ALLOW\"},\n    {\"names\": [\"close\"], \"action\": \"SCMP_ACT_ALLOW\"}\n  ]\n}"),
+    p("This JSON excerpt is a reading exercise and is incomplete for a real process. The default action returns an error for calls outside the list. The first rule permits reading and writing through file descriptors, while the second permits closing them. A running service needs additional calls for startup, memory management and other tasks.",
+      "Đoạn JSON này dùng để đọc hiểu và chưa đủ cho tiến trình thật. Hành động mặc định trả lỗi cho lời gọi ngoài danh sách. Luật đầu cho đọc ghi qua mã mô tả tệp, còn luật thứ hai cho đóng chúng. Dịch vụ đang chạy cần thêm lời gọi để khởi động, quản lý bộ nhớ và thực hiện việc khác."),
+    p("A syscall filter cannot reliably impose a policy such as allowing writes only under the reports directory. A path argument can be a pointer to memory, and the filter sees the pointer value. Use a resource access policy for that part of the design.",
+      "Bộ lọc syscall không thể áp đáng tin chính sách kiểu chỉ cho ghi trong thư mục báo cáo. Đối số đường dẫn có thể là con trỏ tới bộ nhớ và bộ lọc thấy giá trị con trỏ. Bạn dùng chính sách truy cập tài nguyên cho phần này."),
+    h("Building a profile from observed work",
+      "Dựng hồ sơ từ hành vi quan sát được"),
+    p("Begin with a known-good workload in a test environment. Trace startup, normal requests, an empty queue, retry paths and graceful shutdown. A trace from a single successful request may miss calls used only when a connection fails or a worker rotates its output file.",
+      "Bạn bắt đầu với ứng dụng đã biết hoạt động đúng trong môi trường thử. Bạn ghi lúc khởi động, yêu cầu bình thường, hàng chờ trống, đường thử lại và tắt êm. Dấu vết từ một yêu cầu thành công có thể thiếu lời gọi chỉ dùng khi kết nối hỏng hoặc worker đổi tệp kết quả."),
+    p("Generate a candidate list and review why each call appears. In staging, a supported logging action such as <code>SCMP_ACT_LOG</code> can allow and record calls that the candidate would otherwise reject. Keep the test environment isolated because logging alone does not enforce the proposed restriction.",
+      "Bạn tạo danh sách ứng viên rồi rà lý do từng lời gọi xuất hiện. Ở staging, hành động ghi log được hỗ trợ như <code>SCMP_ACT_LOG</code> có thể cho phép và ghi lại lời gọi mà hồ sơ ứng viên sẽ từ chối. Bạn giữ môi trường thử cô lập vì chỉ ghi log chưa thực thi hạn chế dự kiến."),
+    p("Review the audit evidence with the target architecture in mind, since syscall numbers can differ across platforms. Test the restrictive version against the same cases before rollout. If a production update breaks the service, restore the last approved profile and investigate the missing operation in staging.",
+      "Bạn rà bằng chứng kiểm toán theo kiến trúc đích vì số hiệu syscall có thể khác giữa nền tảng. Bạn thử bản hạn chế với cùng tình huống trước khi triển khai. Nếu cập nhật production làm dịch vụ hỏng, bạn khôi phục hồ sơ đã duyệt gần nhất rồi điều tra thao tác thiếu ở staging."),
+    p("A failure during testing can be useful even when the service appears to recover. Some libraries try a newer system call and fall back to an older one if the first is unavailable. Check whether the fallback preserves the intended operation and whether a change in the returned error would affect that behavior. The team can then decide whether the missing call really belongs in the profile.",
+      "Lỗi trong lúc thử có thể cung cấp thông tin ngay cả khi dịch vụ có vẻ tự phục hồi. Một số thư viện thử lời gọi mới rồi quay về lời gọi cũ nếu lời gọi đầu không có. Bạn kiểm phương án dự phòng có giữ đúng thao tác dự kiến không và liệu thay đổi lỗi trả về có ảnh hưởng hành vi đó không. Sau đó đội quyết định lời gọi thiếu có thực sự cần trong hồ sơ không."),
+    p("Treat a runtime upgrade as a reason to repeat the exercise. The application source might stay unchanged while a new library version selects a different system call for the same operation. Compare the traces for the old and new builds, and keep the profile revision with the release record so the team can reproduce the decision.",
+      "Bạn coi lần nâng môi trường chạy là dịp lặp lại phép thử. Mã ứng dụng có thể giữ nguyên trong khi thư viện mới chọn lời gọi khác cho cùng thao tác. Bạn so dấu vết của hai bản dựng rồi lưu phiên bản hồ sơ cùng hồ sơ phát hành để đội có thể tái hiện quyết định."),
+    h("AppArmor on Ubuntu",
+      "AppArmor trên Ubuntu"),
+    p("Mandatory access control, or MAC, applies a system policy even when ordinary ownership and file modes would allow access. AppArmor commonly uses path-based rules to describe what a confined program may read, write or execute. A worker can have permission to read templates and write reports while another directory stays outside its profile.",
+      "Kiểm soát truy cập bắt buộc (MAC) áp chính sách hệ thống ngay cả khi quyền sở hữu và chế độ tệp thông thường cho phép truy cập. AppArmor thường dùng luật theo đường dẫn để mô tả chương trình bị giới hạn được đọc, ghi hoặc chạy gì. Worker có thể đọc mẫu và ghi báo cáo trong khi thư mục khác nằm ngoài hồ sơ."),
+    p("Check which profile the host has loaded and which one the process actually uses. A profile in enforce mode applies restrictions, while complain mode is intended to help find missing rules through logging. Explicit deny rules can still matter in complain mode, so inspect the policy before interpreting an observed failure.",
+      "Bạn kiểm hồ sơ máy chủ đã nạp và hồ sơ tiến trình thực sự dùng. Chế độ enforce áp hạn chế, còn complain giúp tìm luật thiếu qua nhật ký. Luật từ chối rõ ràng vẫn có thể tác động trong complain nên bạn xem chính sách trước khi diễn giải lỗi."),
+    h("SELinux on the RHEL family",
+      "SELinux trên họ RHEL"),
+    p("SELinux associates security labels with processes and objects. A context includes a user, role, type and level. The policy can permit a container process type to access a suitable data type while keeping host system files outside the permitted set.",
+      "SELinux gắn nhãn bảo mật cho tiến trình và đối tượng. Ngữ cảnh gồm người dùng, vai trò, kiểu và mức. Chính sách có thể cho kiểu tiến trình container truy cập kiểu dữ liệu phù hợp trong khi giữ tệp hệ thống máy chủ ngoài tập cho phép."),
+    p("Multi-Category Security, or MCS, can distinguish workloads that otherwise share a type. A private data directory should carry categories matching its intended container. For a supported bind mount, a lowercase <code>:z</code> requests shared labeling and uppercase <code>:Z</code> requests private labeling.",
+      "Bảo mật đa danh mục (MCS) có thể phân biệt các ứng dụng cùng kiểu. Thư mục dữ liệu riêng cần mang danh mục khớp container dự kiến. Với bind mount được hỗ trợ, hậu tố <code>:z</code> yêu cầu nhãn dùng chung còn <code>:Z</code> yêu cầu nhãn riêng."),
+    loi("An engineer broadens file permissions because the worker receives a permission error. The denial comes from SELinux, so the change leaves the failure in place and grants other users unnecessary access. Inspect the access denial record, often called an AVC event, and check the labels on the dedicated data directory.",
+      "Kỹ sư mở rộng quyền tệp vì worker gặp lỗi truy cập. Lệnh từ chối đến từ SELinux nên thay đổi vẫn để nguyên lỗi và cấp quyền thừa cho người khác. Bạn xem bản ghi từ chối truy cập, thường gọi là sự kiện AVC, rồi kiểm nhãn trên thư mục dữ liệu riêng."),
+    p("For example, a worker that can read templates but cannot write its output may have the correct process label and the wrong directory label. Compare the two before requesting a change to the policy.",
+      "Chẳng hạn worker đọc được mẫu nhưng không ghi được kết quả có thể mang nhãn tiến trình đúng và nhãn thư mục sai. Bạn so hai nhãn trước khi xin sửa chính sách."),
+    p("Relabeling a system directory can disrupt the host’s own services. Limit any relabeling to a dedicated application path after checking whether other workloads share it. A denial should lead to a specific policy decision and a repeatable test.",
+      "Đổi nhãn thư mục hệ thống có thể làm hỏng dịch vụ trên máy chủ. Bạn giới hạn đổi nhãn vào đường dẫn ứng dụng riêng sau khi kiểm có ứng dụng khác dùng chung không. Một lần từ chối cần dẫn tới quyết định chính sách cụ thể và phép thử lặp lại được."),
+  ],
+  may: true,
+  phut: 30,
+  viec: [
+    ["Save <code>review.js</code> and run <code>node review.js</code>. The JSON contains normalized observations from a fictional staging run.","Lưu <code>review.js</code> rồi chạy <code>node review.js</code>. JSON chứa quan sát đã chuẩn hoá từ lượt chạy staging giả định."],
+    ["Find the missing calls and the denied path. Add a retry event and decide what evidence would justify a new rule.","Bạn tìm lời gọi thiếu và đường dẫn bị từ chối. Thêm sự kiện thử lại rồi quyết định bằng chứng nào đủ để thêm luật."],
+    ["Write a test plan for the approved changes that includes a case which must still fail.","Viết kế hoạch thử thay đổi đã duyệt, gồm trường hợp vẫn phải thất bại."],
+  ],
+  giai: [
+    chay(`const sample = JSON.parse(\`{
+  "allowed":["read","write","close"],
+  "events":[
+    {"phase":"request","call":"read","path":"template","access":"allowed"},
+    {"phase":"report","call":"write","path":"reports","access":"denied"},
+    {"phase":"shutdown","call":"fsync"}
+  ]
+}\`);
+for (const event of sample.events) {
+  if (!sample.allowed.includes(event.call)) console.log(event.phase, "review call", event.call);
+  if (event.access === "denied") console.log(event.phase, "review path", event.path);
+}`,
+      `report review path reports
+shutdown review call fsync`),
+    p("For the retry case, compare the call with a documented operation in the application and repeat the test with the same input. An unfamiliar call in a trace deserves investigation before it becomes an allowed operation.", "Với tình huống thử lại, bạn đối chiếu lời gọi với thao tác đã ghi nhận trong ứng dụng rồi thử lại cùng đầu vào. Lời gọi lạ trong dấu vết cần được điều tra trước khi đưa vào danh sách cho phép."),
+    p("The shutdown path uses a call missing from the candidate list. The report denial needs a separate label review, while the template read succeeds. Verify the intended report write and confirm that a different private directory remains inaccessible.", "Đường tắt dịch vụ dùng lời gọi thiếu trong danh sách ứng viên. Lần từ chối báo cáo cần rà nhãn riêng, còn đọc mẫu thành công. Bạn xác minh ghi báo cáo đúng nơi và kiểm thư mục riêng khác vẫn không truy cập được."),
+  ],
+  tuKiem: [
+    [["Does filter mode prove the right profile is active?","Chế độ lọc chứng minh đúng hồ sơ đang chạy sao?"],
+      ["No. The mode indicates filtering, so inspect the selected rules separately.","Không. Chế độ cho biết có lọc nên bạn kiểm luật đã chọn riêng."]],
+    [["Why test shutdown?","Vì sao thử tắt dịch vụ?"],
+      ["Shutdown may use calls absent from ordinary requests. A short trace can miss them.","Lúc tắt có thể dùng lời gọi vắng trong yêu cầu thường. Dấu vết ngắn có thể bỏ sót."]],
+    [["What distinguishes AppArmor and SELinux here?","Điểm khác giữa AppArmor và SELinux ở đây là gì?"],
+      ["AppArmor commonly matches paths. SELinux uses security contexts and policy relationships between labels.","AppArmor thường khớp đường dẫn. SELinux dùng ngữ cảnh bảo mật và quan hệ chính sách giữa nhãn."]],
+    [["When is private labeling appropriate?","Khi nào dùng nhãn riêng?"],
+      ["Use it for a dedicated directory with a single intended workload. A shared directory needs a separate review.","Bạn dùng cho thư mục riêng của một ứng dụng. Thư mục dùng chung cần rà riêng."]],
+  ],
+  phongVan: [
+    [["How do you investigate a denied write?","Bạn điều tra lần ghi bị từ chối thế nào?"],
+      ["“I’d check the path and identity, then look for a syscall denial or a MAC event. That tells me whether to review the filter, the resource policy or ordinary permissions.”","“Em kiểm đường dẫn và danh tính rồi tìm lần chặn syscall hoặc sự kiện MAC. Nhờ vậy em biết cần rà bộ lọc, chính sách tài nguyên hay quyền thông thường.”"]],
+    [["How do you roll out a custom profile?","Bạn triển khai hồ sơ riêng thế nào?"],
+      ["“I’d collect representative behavior in staging and review each addition. Then I’d test enforcement and keep the previous approved profile ready for rollback.”","“Em thu hành vi tiêu biểu ở staging rồi rà từng phần bổ sung. Sau đó em thử thực thi và giữ hồ sơ đã duyệt trước đó để quay lui.”"]],
+  ],
+  tiep: link('cloud-container-security', 'ccs-6-5-read-only', "6.5 — Kubernetes security recap", "6.5 — Ôn bảo mật Kubernetes"),
+  lien: [
+    link("cloud-container-security", "ccs-8-1-pod-security", "Pod Security Admission", "Pod Security Admission"),
+    link("docker", "dk-1-1-container-la-gi", "Docker · What is a container?", "Docker · Container là gì?"),
+    link("docker", "dk-1-5-ngan-xep-runtime", "Docker · Runtime stack", "Docker · Ngăn xếp runtime"),
+  ],
+});

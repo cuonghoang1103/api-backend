@@ -186,7 +186,7 @@ print(httpx2.get("http://127.0.0.1:9000/meter").json())
 ` }, lenh: 'uv run four.py' }),
     bang([['Clock', 'Đồng hồ'], ['Guards against', 'Đề phòng'], ['Typical', 'Thường đặt']],
       ['`connect=`', ['the model’s house is not there', 'nhà của mô hình không có ở đó'], ['2 to 5 s', '2 tới 5 s']],
-      ['`read=`', ['it falls silent in the middle; it starts again with each word', 'nó im bặt giữa chừng; mỗi từ tới thì đếm lại từ đầu'], ['15 to 30 s, some models think for a while first', '15 tới 30 s, có mô hình nghĩ một lúc mới nói']],
+      ['`read=`', ['it falls silent in the middle; it starts again whenever something arrives', 'nó im bặt giữa chừng; có dữ liệu tới thì đếm lại từ đầu'], ['15 to 30 s, some models think for a while first', '15 tới 30 s, có mô hình nghĩ một lúc mới nói']],
       ['`asyncio.timeout_at`', ['it never stops talking', 'nó nói mãi không thôi'], ['1 to 3 minutes', '1 tới 3 phút']]),
     p('And why no automatic retry here, as in Lesson 6.4? Because the reader already has half a sentence on the screen. Before the first word you may quietly try again once; afterwards you can only say honestly that it broke off, and offer a button.', 'Sao ở đây không tự thử lại như Bài 6.4? Vì trên màn hình của người đọc đã có nửa câu. Trước từ đầu tiên thì bạn có thể lặng lẽ thử lại một lần; sau đó chỉ còn cách nói thật là bị đứt, và đưa ra một cái nút.'),
     bay(['a timeout around the `yield`', 'đặt giới hạn giờ bọc quanh `yield`'], '`async with asyncio.timeout(4):` around the whole loop looks shorter. But while your generator is resting at `yield`, the time runs on in somebody else’s code, and the cancellation can strike there. Put the clock only around the waiting, as above, and leave the `yield` outside.', '`async with asyncio.timeout(4):` bọc cả vòng lặp thì trông gọn hơn. Nhưng khi generator của bạn đang nghỉ ở `yield`, thời gian vẫn chạy trong mã của người khác, và lệnh huỷ có thể rơi trúng chỗ đó. Chỉ đặt đồng hồ quanh lúc chờ, như ở trên, và để `yield` ở ngoài.'),
@@ -530,7 +530,7 @@ export async function ask(text, { onWord, signal } = {}) {
       body: JSON.stringify({ text }),
       signal,
     });
-    if (!response.ok) return 'refused';
+    if (response.status !== 200) return 'refused';
     const letters = response.body.pipeThrough(new TextDecoderStream());
     const reader = letters.getReader();
     let rest = '';
@@ -591,8 +591,8 @@ async def speak(text: str):
 
 @app.post("/chat")
 async def chat(question: Question):
-    answer = speak(question.text)
-    return StreamingResponse(answer, media_type="text/event-stream")
+    answer, status = speak(question.text), 202 if question.text == "202" else 200
+    return StreamingResponse(answer, status, media_type="text/event-stream")
 
 
 @app.get("/open")
@@ -630,6 +630,7 @@ app.frontend("/", directory="web")
   await row('fail', 'fail');
   await row('cut', 'cut');
   await row('empty question', '');
+  await row('202, not 200', '202');
   await row('stop after 2', 'where', 2);
   const real = window.fetch;
   window.fetch = async (address, more) => {

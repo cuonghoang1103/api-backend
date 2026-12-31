@@ -64,7 +64,7 @@ for depot in ("HUE", "HUE", "HUE", "HN"):
     answer = httpx2.get(f"http://127.0.0.1:8000/board/{depot}")
     print(answer.headers["x-cache"], answer.headers["x-took"], answer.json())
 ` }, lenh: 'uv run look.py' }),
-    p('These milliseconds were measured with the **pretend Redis** that comes with the lesson, in the same process and on the same machine. A real one is reached over the network and will show other numbers. What stays is the proportion: half a second against almost nothing. To try it with a real Redis, set `REDIS_URL` as `shelf.py` says; we have not run that here.', 'Mấy con số mili giây này đo với **Redis giả** đi kèm bài học, chạy ngay trong cùng tiến trình, cùng một máy. Redis thật thì phải qua mạng, con số sẽ khác. Thứ không đổi là tỉ lệ: nửa giây so với gần như không. Muốn thử với Redis thật thì đặt `REDIS_URL` như `shelf.py` dặn; ở đây chúng tôi chưa chạy cách đó.'),
+    p('These milliseconds were measured with the **pretend Redis** that comes with the lesson, in the same process and on the same machine. A real one is reached over the network and will show other numbers. What matters is the order of magnitude: half a second of counting against one short question to Redis. To try it with a real Redis, set `REDIS_URL` as `shelf.py` says; we have not run that here.', 'Mấy con số mili giây này đo với **Redis giả** đi kèm bài học, chạy ngay trong cùng tiến trình, cùng một máy. Redis thật thì phải qua mạng, con số sẽ khác. Thứ đáng nhìn là độ chênh: nửa giây đi đếm so với một câu hỏi ngắn tới Redis. Muốn thử với Redis thật thì đặt `REDIS_URL` như `shelf.py` dặn; ở đây chúng tôi chưa chạy cách đó.'),
     p('**hit** means found, **miss** means not there. The name of the key follows a fixed plan, from the large to the small: whose program, what, which one. And think about the lifetime as a promise: “this figure may be up to 60 seconds old”. For a board on the wall that is fine. For the amount a driver has to collect it is not, and then you do not cache at all.', '**hit** là tìm thấy, **miss** là không có. Tên khoá đi theo một quy ước cố định, từ lớn tới nhỏ: chương trình nào, cái gì, cụ thể là cái nào. Và hãy xem tuổi thọ là một lời hứa: “con số này có thể cũ tới 60 giây”. Với bảng treo tường thì được. Với số tiền tài xế phải thu thì không, và khi đó bạn đừng cache.'),
     h('2. Threw it away, and it is still old', '2. Vứt đi rồi mà vẫn cũ'),
     p('Whoever cannot wait 60 seconds throws the note away as soon as something changes: `delete` after the commit. That is right, and it still leaves a gap. Somebody may just have been on the way back with the old number:', 'Ai không chờ được 60 giây thì vứt mẩu giấy đi ngay khi có thay đổi: `delete` sau khi commit. Như vậy là đúng, mà vẫn còn một kẽ hở. Có thể lúc đó ai đó đang trên đường quay về với con số cũ:'),
@@ -134,12 +134,15 @@ asyncio.run(story())
     p('A popular note expires, and in the same second fifty people ask. All of them see nothing, all of them count. This is a **stampede**, and it hits the database exactly when there is most going on. The cure: one takes the pencil, the others wait beside the telephone. The pencil is a key that only one can create, `SET … NX`:', 'Mẩu giấy ai cũng cần vừa hết hạn, và đúng giây đó năm mươi người hỏi. Ai cũng thấy trống, ai cũng đi đếm. Đó là **giẫm đạp** (stampede), và nó đánh vào cơ sở dữ liệu đúng lúc đông nhất. Cách chữa: một người cầm bút, những người khác đứng chờ cạnh điện thoại. Cây bút là một khoá mà chỉ một người tạo được, `SET … NX`:'),
     chay({ id: '8-6-dam', o: '8-6-herd', co: ['shelf.py'], tep: { 'herd.py': `
 import asyncio
+import secrets
+from contextlib import suppress
 
 import redis.asyncio as redis
 
 import shelf
 
 store = redis.from_url(shelf.URL, decode_responses=True)
+PENCIL = "board:pencil"
 counted = 0
 
 
@@ -158,15 +161,26 @@ async def plain() -> int:
     return int(note)
 
 
+async def put_back(mine: str) -> None:
+    async with store.pipeline() as line:
+        await line.watch(PENCIL)  # ⟦touched by somebody from here on: no delete|||từ đây có ai đụng vào thì không xoá⟧
+        if await line.get(PENCIL) == mine:
+            line.multi()
+            line.delete(PENCIL)
+            with suppress(redis.WatchError):
+                await line.execute()
+
+
 async def with_pencil() -> int:
+    mine = secrets.token_hex(8)  # ⟦my mark on the pencil|||dấu riêng của tôi trên cây bút⟧
     for _ in range(100):
-        pencil = await store.set("board:pencil", "1", nx=True, ex=10)
+        pencil = await store.set(PENCIL, mine, nx=True, ex=10)
         note = await store.get("board")  # ⟦look AFTER reaching for the pencil|||nhìn SAU khi với lấy bút⟧
         if note is None and pencil:
             note = await count()
             await store.set("board", note, ex=60)
         if pencil:
-            await store.delete("board:pencil")
+            await put_back(mine)
         if note is not None:
             return int(note)
         await asyncio.sleep(0.05)
@@ -184,7 +198,7 @@ async def story():
 shelf.start()
 asyncio.run(story())
 ` }, lenh: 'uv run herd.py' }),
-    p('The pencil has a lifetime too (`ex=10`), because its owner may die with it in his hand. And the note is looked at **after** reaching for the pencil. The other way round, somebody sees an empty desk, meanwhile the first one finishes and puts the pencil back, and the second takes it and counts once more. Two more ways, for very large sites: [Redis 6.3](/courses/redis/learn?lessonSlug=rd-6-3-giam-dap).', 'Cây bút cũng có tuổi thọ (`ex=10`), vì người cầm có thể chết khi bút còn trong tay. Và phải nhìn mẩu giấy **sau khi** với lấy bút. Làm ngược lại thì có người thấy bàn trống, đúng lúc đó người thứ nhất làm xong và trả bút, người thứ hai cầm lên và đếm thêm lần nữa. Còn hai cách nữa cho trang rất lớn: [Redis 6.3](/courses/redis/learn?lessonSlug=rd-6-3-giam-dap).'),
+    p('The pencil has a lifetime too (`ex=10`), because its owner may die with it in his hand. But then somebody slow may come back when the pencil has long expired and is in the hand of the next one, and a plain `delete` would take it from him. That is why everyone writes a mark of their own on it, and `put_back` only deletes a pencil with that mark; comparing and deleting count as **one** step thanks to `watch`. (On a real Redis, `store.lock("board:pencil", timeout=10)` from redis-py does the same.) And the note is looked at **after** reaching for the pencil. The other way round, somebody sees an empty desk, meanwhile the first one finishes and puts the pencil back, and the second takes it and counts once more. Two more ways, for very large sites: [Redis 6.3](/courses/redis/learn?lessonSlug=rd-6-3-giam-dap).', 'Cây bút cũng có tuổi thọ (`ex=10`), vì người cầm có thể chết khi bút còn trong tay. Nhưng thế thì có người làm chậm, quay lại lúc bút đã hết hạn và đang ở tay người sau, mà một lệnh `delete` trơn sẽ giật mất bút của người đó. Vì vậy ai cũng ghi dấu riêng lên bút, và `put_back` chỉ xoá cây bút mang đúng dấu đó; nhờ `watch` mà so và xoá được tính là **một** bước. (Với Redis thật, `store.lock("board:pencil", timeout=10)` của redis-py làm đúng việc này.) Và phải nhìn mẩu giấy **sau khi** với lấy bút. Làm ngược lại thì có người thấy bàn trống, đúng lúc đó người thứ nhất làm xong và trả bút, người thứ hai cầm lên và đếm thêm lần nữa. Còn hai cách nữa cho trang rất lớn: [Redis 6.3](/courses/redis/learn?lessonSlug=rd-6-3-giam-dap).'),
     bay(['the cache as a new way to die', 'cache thành thêm một cách để chết'], 'Redis is down, and your route answers 500, although the database is in perfect health. A cache is a help, not a condition: catch `redis.RedisError`, count yourself, and give the connection a short deadline (`socket_connect_timeout=0.2, socket_timeout=0.2`), otherwise every request hangs before it notices. The second surprise comes with a crowd: from its 101st connection on, the client of today reports `Too many connections` instead of waiting. With `redis.BlockingConnectionPool.from_url(…)` the call waits in line. And test once what happens to your database **without** the cache; if it cannot bear that, the note has long become a load-bearing wall.', 'Redis sập, và đường của bạn trả 500, dù cơ sở dữ liệu vẫn khoẻ mạnh. Cache là người giúp việc, không phải điều kiện: bắt `redis.RedisError`, tự đi đếm, và cho kết nối một thời hạn ngắn (`socket_connect_timeout=0.2, socket_timeout=0.2`), không thì yêu cầu nào cũng treo một lúc rồi mới biết. Bất ngờ thứ hai đến khi đông người: từ kết nối thứ 101, client hiện nay báo `Too many connections` chứ không chờ. Dùng `redis.BlockingConnectionPool.from_url(…)` thì lời gọi sẽ xếp hàng. Và hãy thử một lần xem cơ sở dữ liệu ra sao khi **không có** cache; nếu nó không chịu nổi thì mẩu giấy đã thành bức tường chịu lực từ lâu rồi.'),
     h('4. Notes with answers of the model', '4. Mẩu giấy ghi câu trả lời của mô hình'),
     p('An answer of a language model takes seconds and costs money, and people ask the same things: “Where is my parcel?” An ideal case for a cache, and the most dangerous one. What the key does **not** contain, the cache regards as irrelevant. Three keys, two customers, a pretend model:', 'Câu trả lời của mô hình ngôn ngữ mất vài giây và tốn tiền, mà người ta thì hỏi những câu giống nhau: “Hàng của tôi đâu rồi?” Trường hợp lý tưởng cho cache, và cũng nguy hiểm nhất. Thứ gì **không** nằm trong khoá thì cache coi như không quan trọng. Ba kiểu khoá, hai khách hàng, một mô hình giả:'),
@@ -252,7 +266,7 @@ async def story():
 shelf.start()
 asyncio.run(story())
 ` }, lenh: 'uv run answers.py' }),
-    ul(['Into the key belongs **everything the answer depends on**: the model, the version of your prompt, the facts, the question. If a parcel changes its status, the facts are different, and the old note simply is not found any more. You do not even have to throw it away.', 'Trong khoá phải có **mọi thứ mà câu trả lời phụ thuộc vào**: mô hình, phiên bản prompt, dữ kiện, câu hỏi. Đơn đổi trạng thái thì dữ kiện khác đi, và mẩu giấy cũ đơn giản là không được tìm thấy nữa. Bạn còn chẳng phải vứt nó.'],
+    ul(['Into the key belongs **everything the answer depends on**: the model, the version of your prompt, the facts, the question. If An moves, the address in the facts is different, and the old note simply is not found any more; you do not even have to throw it away. But that only holds for what is **in** the facts: our example does not contain the status, so an answer that mentions the status needs it in there as well.', 'Trong khoá phải có **mọi thứ mà câu trả lời phụ thuộc vào**: mô hình, phiên bản prompt, dữ kiện, câu hỏi. An đổi địa chỉ thì dữ kiện khác đi, và mẩu giấy cũ đơn giản là không được tìm thấy nữa; bạn còn chẳng phải vứt nó. Nhưng chỉ đúng với thứ **có** trong dữ kiện: ví dụ này chưa có trạng thái đơn, nên câu trả lời nào nhắc tới trạng thái thì phải đưa cả trạng thái vào.'],
       ['Do not cache what was broken off or failed: half an answer, served for an hour, is worse than a second attempt.', 'Đừng cache câu bị đứt giữa chừng hay bị lỗi: nửa câu trả lời mà phát đi suốt một giờ thì tệ hơn là hỏi lại lần nữa.'],
       ['There are also caches that find “similar” questions by their meaning. “Can I still cancel?” and “Can I no longer cancel?” are very similar. Only with measurements, never for anything that concerns one person.', 'Cũng có loại cache tìm câu hỏi “na ná” theo nghĩa. “Tôi còn huỷ được không?” và “Tôi hết huỷ được rồi à?” rất giống nhau. Chỉ dùng khi đã đo đạc, và không bao giờ dùng cho chuyện của riêng một người.']),
     kexau('The first two lines of the output are no invented horror: Bo reads the name and the address of An. Nobody has broken in, the program itself has handed it over, and it does so to everybody who asks the same question. The same happens one floor further out: if your answer passes a CDN or the cache of a company network, **that** one also has a key, usually only the address. `GET /me` with `Cache-Control: public`, and the next one sees the profile of the previous one.\nDefence: ask of every key “who may see this?”, and if the answer is not “everybody”, then the person belongs in it. Write `Cache-Control: private, no-store` on personal answers yourself, do not leave it to chance. And save as JSON, not with `pickle`: whoever can write into your Redis could otherwise let your server run any code the moment it reads the note.', 'Hai dòng đầu của output không phải chuyện bịa để doạ: Bo đọc được tên và địa chỉ của An. Chẳng ai đột nhập cả, chính chương trình đưa ra, và nó đưa cho bất kỳ ai hỏi đúng câu đó. Ra ngoài thêm một tầng cũng vậy: câu trả lời của bạn đi qua CDN hay bộ đệm của mạng công ty thì **nó** cũng có khoá, thường chỉ là địa chỉ. `GET /me` mà mang `Cache-Control: public` là người sau thấy hồ sơ của người trước.\nCách phòng: với mỗi khoá hãy hỏi “ai được xem cái này?”, và nếu câu trả lời không phải “mọi người” thì phải có người đó trong khoá. Tự tay ghi `Cache-Control: private, no-store` lên các câu trả lời riêng tư, đừng phó mặc. Và lưu bằng JSON, đừng dùng `pickle`: không thì ai ghi được vào Redis của bạn là khiến máy chủ chạy mã tuỳ ý ngay lúc nó đọc mẩu giấy.'),
@@ -261,34 +275,45 @@ asyncio.run(story())
     ['Build a cache that the whole project can use. In `cached.py`: a class `Cache(store, name)` with `await cache.get_or_make(key, make, seconds=60)`. `make` is a function without parameters that has to be awaited; what it returns can be written as JSON. The note lies under `name:key`.', 'Dựng một cái cache cho cả dự án dùng chung. Trong `cached.py`: lớp `Cache(store, name)` có `await cache.get_or_make(key, make, seconds=60)`. `make` là một hàm không tham số, phải await; thứ nó trả về ghi được thành JSON. Mẩu giấy nằm ở khoá `name:key`.'],
     ['Fifty at once: `make` runs a single time. If it takes longer than two seconds, whoever is waiting does the work himself.', 'Năm mươi người cùng lúc: `make` chỉ chạy một lần. Nếu nó lâu hơn hai giây thì ai đang chờ sẽ tự làm lấy.'],
     ['“There is no such parcel” (`None`) is an answer as well and gets a note, but one that lasts 5 seconds at most. Otherwise a stranger only needs to ask for invented codes, and each one goes through to the database.', '“Không có đơn đó” (`None`) cũng là một câu trả lời và cũng được ghi giấy, nhưng tờ đó sống tối đa 5 giây. Không thì người lạ chỉ việc hỏi mã bịa, và lần nào cũng lọt tới cơ sở dữ liệu.'],
-    ['If `make` raises an exception, nothing is noted, the pencil is back at once, and the next one tries for himself.', '`make` ném ngoại lệ thì không ghi gì cả, bút được trả lại ngay, và người kế tiếp tự thử.'],
+    ['If `make` raises an exception, nothing is noted, the pencil is back at once, and the next one tries for himself. Only ever put back your **own** pencil: whoever took longer than its 10 seconds must not delete the one of his successor.', '`make` ném ngoại lệ thì không ghi gì cả, bút được trả lại ngay, và người kế tiếp tự thử. Chỉ trả cây bút **của mình**: ai làm lâu hơn 10 giây tuổi thọ của bút thì không được xoá nhầm bút của người sau.'],
     ['If Redis is away, whether before, or while `make` is running, there is still an answer.', 'Redis đi vắng, dù từ trước hay ngay trong lúc `make` đang chạy, thì vẫn có câu trả lời.'],
   ], dat: ['`try_it.py` gives the output below.', '`try_it.py` ra đúng kết quả bên dưới.'],
   giai: [chay({ id: '8-6-lab', o: '8-6-lab', co: ['shelf.py'], tep: { 'cached.py': `
 import asyncio
 import json
+import secrets
 from collections.abc import Awaitable, Callable
 from contextlib import suppress
 
-from redis import RedisError
+from redis import RedisError, WatchError
 
 
 class Cache:
     def __init__(self, store, name: str):
         self.store, self.name = store, name
 
+    async def put_back(self, pencil: str, mark: str) -> None:
+        """⟦Only our own: if it has expired, it may be somebody else's by now.|||Chỉ bút của mình: bút hết hạn thì giờ có thể là của người khác.⟧"""
+        async with self.store.pipeline() as line:
+            await line.watch(pencil)
+            if await line.get(pencil) == mark:
+                line.multi()
+                line.delete(pencil)
+                with suppress(WatchError):
+                    await line.execute()
+
     async def get_or_make(
         self, key: str, make: Callable[[], Awaitable], seconds: int = 60
     ):
         note, pencil = f"{self.name}:{key}", f"{self.name}:{key}:pencil"
-        mine = False
+        mark, mine = secrets.token_hex(8), False
         try:
             for _ in range(40):
-                mine = await self.store.set(pencil, "1", nx=True, ex=10)
+                mine = await self.store.set(pencil, mark, nx=True, ex=10)
                 text = await self.store.get(note)
                 if text is not None:
                     if mine:
-                        await self.store.delete(pencil)
+                        await self.put_back(pencil, mark)
                     return json.loads(text)
                 if mine:
                     break
@@ -305,7 +330,7 @@ class Cache:
         finally:
             if mine:
                 with suppress(RedisError):
-                    await self.store.delete(pencil)
+                    await self.put_back(pencil, mark)
 `, 'try_it.py': `
 #---
 import asyncio
@@ -363,17 +388,22 @@ async def story():
     await tell("the next one", get("bad", maker("fine")))
     await tell("slow, 2.5 s", *(get("slow", maker("late", 2.5)) for _ in range(3)))
 
+    async def too_long():  # ⟦meanwhile our pencil expires, the next one takes it|||trong lúc đó bút hết hạn, người sau cầm lên⟧
+        for key in await store.keys("*sleepy*"):
+            await store.set(key, "somebody else", ex=10)
+        return "done"
+
+    await get("sleepy", too_long)
+    left = [await store.get(key) for key in await store.keys("*sleepy*")]
+    print("their pencil      ", "stays" if "somebody else" in left else "gone!")
+
     nobody = Cache(away, "tradon")
     await tell("Redis is away", nobody.get_or_make("board", board))
 
     async def pull_the_plug():
         global made
         made += 1
-
-        async def gone(*_, **__):
-            raise redis.ConnectionError("gone")
-
-        store.set = store.get = store.delete = gone
+        store.connection_pool = away.connection_pool
         return "made anyway"
 
     await tell("goes meanwhile", get("plug", pull_the_plug))

@@ -31,7 +31,7 @@ LOI = [
     ("a", "trả 200 khi tạo", A, 'status_code=201, ', ''),
     ("a", "không có location", A, '    response.headers["location"] = f"/v1/parcels/{code}"\n', ''),
     ("a", "location thiếu /v1", A, 'f"/v1/parcels/{code}"', 'f"/parcels/{code}"'),
-    ("a", "ngày hẹn sai", A, '2026-12-27', '2026-12-26'),
+    ("a", "ngày hẹn sai", A, 'days=3', 'days=2'),
     ("a", "mã dùng lại sau khi huỷ", A, 'next(NUMBERS)', 'max(int(c[3:]) for c in PARCELS) + 1'),
     ("a", "không giữ đơn mới", A, 'PARCELS[code] = new', 'PARCELS["x" + code] = new'),
     ("a", "huỷ cả đơn đã giao", A, 'if status != "waiting"', 'if False'),

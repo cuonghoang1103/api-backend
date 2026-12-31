@@ -33,6 +33,8 @@ LOI = [
     ("a", "vé chỉ ghi vẫn đọc danh sách", M, 'def every(me: Reader', 'def every(me: Me'),
     ("a", "vé chỉ ghi vẫn đọc thẻ", M, 'def show(code: str, me: Reader', 'def show(code: str, me: Me'),
     ("a", "đổi phiếu thì được đủ quyền", M, 'set(old.scope.split()) & ROLES[role]', 'ROLES[role]'),
+    ("a", "phiếu mới giữ quyền đã mất", M, 'keys.new_slip(db, person, scope, old.family)', 'keys.new_slip(db, person, old.scope, old.family)'),
+    ("b", "phiếu mới giữ quyền đã mất, bản b", M, '    await c.execute(update(sessions).where(sessions.c.id == session).values(scope=left))\n', ''),
     ("b", "phạm vi không cắt theo vai trò hôm nay", M, ' & set(SCOPES.get(row["role"], "").split())', ''),
     # ---- cửa
     ("a", "một đường quên khoá", M, '@app.get("/v1/health")', '@app.get("/v1/drivers")\ndef drivers(db: Db) -> list[str]:\n    return list(db.scalars(select(Person.name).where(Person.role == "driver")))\n\n\n@app.get("/v1/health")'),

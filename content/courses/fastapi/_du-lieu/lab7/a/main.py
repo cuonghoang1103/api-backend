@@ -42,6 +42,8 @@ class Answer:
         self.timer = asyncio.get_running_loop().call_later(GRACE, self.task.cancel)
 
     def add(self, kind: str, data: object) -> None:
+        if self.finished:
+            return  # ⟦only the first end counts|||chỉ kết thúc đầu tiên được tính⟧
         self.events.append((kind, data))
         self.bell.set()  # ⟦wakes everybody who is waiting|||đánh thức mọi người đang chờ⟧
         self.bell = asyncio.Event()

@@ -120,7 +120,7 @@ for path in ("/usual", "/early"):
 ` }, lenh: 'uv run order.py 2> errors.txt' }),
     ul(['**The caller hears 200, no matter what.** The answer had left before the second task failed. The error only stands in the log (here in `errors.txt`).', '**Bên gọi nghe thấy 200, dù thế nào đi nữa.** Câu trả lời đã đi trước khi việc thứ hai hỏng. Lỗi chỉ nằm trong nhật ký (ở đây là `errors.txt`).'],
       ['**The third task never happened.** One failure ends the whole list, and nobody tries again.', '**Việc thứ ba chưa từng xảy ra.** Một việc hỏng là hết cả danh sách, và không ai thử lại.'],
-      ['**The session stays open while the letters are written.** With the usual `Depends(get_db)` the dependency closes only after the last task. A connection from the pool sits next to you at the post office. With `scope="function"` it goes back first (Lesson 3.2).', '**Session vẫn mở trong lúc gửi thư.** Với `Depends(get_db)` bình thường, dependency chỉ đóng sau việc cuối cùng. Một kết nối của bể ngồi chờ cùng bạn ở bưu điện. Dùng `scope="function"` thì nó được trả trước (Bài 3.2).']),
+      ['**The session stays open while the letters are written.** With the usual `Depends(get_db)` the dependency closes only after the last task. If you have asked the database something and not committed yet, a connection from the pool sits next to you at the post office. With `scope="function"` it goes back first (Lesson 3.2).', '**Session vẫn mở trong lúc gửi thư.** Với `Depends(get_db)` bình thường, dependency chỉ đóng sau việc cuối cùng. Nếu bạn đã hỏi cơ sở dữ liệu mà chưa commit thì một kết nối của bể cũng ngồi chờ cùng bạn ở bưu điện. Dùng `scope="function"` thì nó được trả trước (Bài 3.2).']),
     bay(['passing the session on', 'đưa luôn session cho việc nền'], '`tasks.add_task(send_mail, parcel, db)` works on your computer and then, some day, with `scope="function"`, no longer: the session is closed and the parcel is a shell that cannot load anything any more. Give the task plain values (`parcel.code`, an address) and let it open its own session if it needs one.', '`tasks.add_task(send_mail, parcel, db)` chạy được trên máy bạn, rồi một ngày, khi có `scope="function"`, thì hết chạy: session đã đóng và `parcel` chỉ còn là cái vỏ, không nạp thêm được gì. Hãy đưa cho việc nền các giá trị trơn (`parcel.code`, một địa chỉ), và để nó tự mở session nếu cần.'),
     h('3. Eighty letters at once', '3. Tám mươi lá thư cùng lúc'),
     p('A truck comes back and reports eighty deliveries. Each answer goes out at once, wonderful. And then somebody asks a perfectly harmless question:', 'Một chiếc xe về kho và báo tám mươi đơn đã giao. Câu trả lời nào cũng đi ngay, tuyệt vời. Rồi có người hỏi một câu hoàn toàn vô hại:'),
@@ -248,7 +248,7 @@ print("done:", done)
 for line in lines:
     print(line)
 print("address in the log:", any("lan" in line for line in lines))
-` }, lenh: 'uv run try_later.py' }), p('Why not the text? `ValueError("bad address: lan@…")` would carry the address straight back into the log. The details still exist, at the level `debug`, which nobody switches on in production.', 'Vì sao không ghi nội dung? `ValueError("bad address: lan@…")` sẽ mang thẳng địa chỉ trở lại nhật ký. Chi tiết vẫn còn đó, ở mức `debug`, mức mà không ai bật khi chạy thật.')] },
+` }, lenh: 'uv run try_later.py' }), p('Why not the text? `ValueError("bad address: lan@…")` would carry the address straight back into the log. The details still exist, at the level `debug`, which is normally switched off in production; whoever switches it on lets the addresses in again.', 'Vì sao không ghi nội dung? `ValueError("bad address: lan@…")` sẽ mang thẳng địa chỉ trở lại nhật ký. Chi tiết vẫn còn đó, ở mức `debug`, mức thường tắt khi chạy thật; ai bật nó lên là cho địa chỉ vào nhật ký trở lại.')] },
   tu: [['background task', 'Work after the answer, in the same process.', 'Việc làm sau khi đã trả lời, trong cùng tiến trình.', 'việc nền'], ['fire and forget', 'Start it and never ask how it ended.', 'Cho chạy rồi không bao giờ hỏi kết cục.', 'bắn rồi quên']],
   chot: [['For small work that may get lost without harm.', 'Dành cho việc nhỏ, lỡ mất cũng không sao.'], ['The 200 has gone out before anybody knows whether it worked.', 'Số 200 đã đi trước khi ai biết việc có thành hay không.'], ['Same process, same threads: it can hold up everything.', 'Cùng tiến trình, cùng các luồng: nó có thể làm nghẽn tất cả.']],
   nguon: [['FastAPI: Background Tasks', ['Also with the caveat about larger tools.', 'Có cả lời dặn về công cụ lớn hơn.'], `${DOC}/tutorial/background-tasks/`]],
@@ -523,7 +523,7 @@ from tables import Parcel, engine
   lab: { phut: 45, viec: [
     ['A report takes seconds, and this time the caller **wants** the result. In `reports.py` (folder `6-jobs`) a router with `POST /reports` and `{"depot": "HN"}`: it writes a job of the kind `report` and answers at once with **202 Accepted**, `{"job": 7}` and the header `Location: /jobs/7`.', 'Một báo cáo mất vài giây, và lần này bên gọi **muốn** có kết quả. Trong `reports.py` (thư mục `6-jobs`), viết một router có `POST /reports` nhận `{"depot": "HN"}`: nó ghi một việc loại `report` rồi trả ngay **202 Accepted**, `{"job": 7}` và header `Location: /jobs/7`.'],
     ['`GET /jobs/{number}` says `{"state": "waiting"}` and, once done, `{"state": "done", "result": …}`; 404 for unknown numbers.', '`GET /jobs/{number}` trả `{"state": "waiting"}`, và khi xong thì `{"state": "done", "result": …}`; số không có thì 404.'],
-    ['Write `do_one(db)`, which carries out a job of the kind `report` (the number of parcels per status in this depot) and stores the result in the job itself, not in a new column of `jobs`. (`Parcel` in `tables.py` needs the field `depot` for this; `start.py` fills it by itself.) Two reports for the same depot, asked while the first is still waiting: the second question gets the number of the first.', 'Viết `do_one(db)` để làm một việc loại `report` (số đơn theo từng trạng thái của kho đó) và cất kết quả ngay trong việc đó, không thêm cột mới vào `jobs`. (`Parcel` trong `tables.py` cần có thêm trường `depot`; `start.py` tự đổ dữ liệu vào.) Hai báo cáo cho cùng một kho, hỏi trong lúc cái đầu còn đang chờ: câu hỏi thứ hai nhận số của cái đầu.'],
+    ['Write `do_one(db)`, which carries out a job of the kind `report` (the number of parcels per status in this depot) and stores the result in the job itself, not in a new column of `jobs`. (`Parcel` in `tables.py` needs the field `depot` for this; `start.py` fills it by itself.) Two reports for the same depot, asked while the first is still waiting: the second question gets the number of the first, even if ten ask at the same moment (Lesson 4.5).', 'Viết `do_one(db)` để làm một việc loại `report` (số đơn theo từng trạng thái của kho đó) và cất kết quả ngay trong việc đó, không thêm cột mới vào `jobs`. (`Parcel` trong `tables.py` cần có thêm trường `depot`; `start.py` tự đổ dữ liệu vào.) Hai báo cáo cho cùng một kho, hỏi trong lúc cái đầu còn đang chờ: câu hỏi thứ hai nhận số của cái đầu, kể cả khi mười người hỏi cùng một lúc (Bài 4.5).'],
   ], dat: ['the test gives the output below.', 'bài test ra đúng kết quả bên dưới.'],
   giai: [chay({ id: '6-2-lab', o: '6-jobs', co: ['world.py', 'pg.py', 'stock.py'], tep: { 'tables.py': TABLES_6.replace('    sender: Mapped[str]\n', '    sender: Mapped[str]\n    depot: Mapped[str]\n'), 'reports.py': `
 from datetime import UTC, datetime
@@ -547,6 +547,8 @@ class Order(BaseModel):
 
 @router.post("/reports", status_code=202)
 def order(form: Order, out: Response, db: Db):
+    # ⟦looking and writing must be one step: one order per depot at a time|||nhìn và ghi phải là một bước: mỗi kho từng người một⟧
+    db.execute(select(func.pg_advisory_xact_lock(func.hashtext(form.depot))))
     same = select(Job.id).where(*OPEN, Job.data["depot"].astext == form.depot)
     number = db.scalar(same.limit(1))
     if number is None:
@@ -582,6 +584,9 @@ def do_one(db: Session) -> bool:
     return True
 `, 'try_reports.py': `
 #---
+import asyncio
+
+import httpx2
 import start  # noqa: F401
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
@@ -608,6 +613,18 @@ with Session(engine) as db:
     print("done:", do_one(db), client.get(second).json()["state"])
     print("done:", do_one(db))
 print("a new one now:", order("HN") != first)
+
+
+async def ten_at_once() -> set[int]:
+    way = httpx2.ASGITransport(app)
+    home = "http://localhost"
+    async with httpx2.AsyncClient(transport=way, base_url=home) as desk:
+        form = {"depot": "SG"}
+        jobs = (desk.post("/reports", json=form) for _ in range(10))
+        return {answer.json()["job"] for answer in await asyncio.gather(*jobs)}
+
+
+print("ten at once, different numbers:", len(asyncio.run(ten_at_once())))
 print(client.get("/jobs/99").status_code)
 ` }, lenh: 'uv run try_reports.py' })] },
   tu: [['queue', 'A list of open work that lives outside the program.', 'Danh sách việc còn dở, nằm ngoài chương trình.', 'hàng đợi'], ['worker', 'A second program that picks up work and does it.', 'Chương trình thứ hai, nhặt việc ra làm.', 'thợ làm việc nền'], ['at least once', 'Nothing gets lost, but something may happen twice.', 'Không mất gì, nhưng có thứ có thể xảy ra hai lần.', 'ít nhất một lần']],

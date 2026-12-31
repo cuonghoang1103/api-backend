@@ -122,6 +122,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from tables import Job, Parcel, Run, engine
+from world import people
 
 HOME = ZoneInfo("Asia/Ho_Chi_Minh")
 
@@ -140,8 +141,8 @@ def remind(db: Session, day: date) -> int | None:
     )
     shops = Counter(db.scalars(late))
     for shop, number in sorted(shops.items()):
-        text = f"{number} late on {day}"
-        db.add(Job(kind="mail", data={"shop": shop, "text": text}))
+        to, text = people()[shop]["email"], f"{number} late on {day}"
+        db.add(Job(kind="mail", data={"to": to, "text": text}))
     db.commit()  # ⟦the mark and the letters: both or neither|||dấu và thư: có cả hai hoặc không có gì⟧
     return len(shops)
 
@@ -531,8 +532,9 @@ with Session(engine) as db:
     db.add(Job(kind="mail", data={"to": "x"}, due=now.replace(minute=18)))
     db.flush()
     dead = select(func.count()).where(Job.state == "dead")
-    oldest = select(func.min(Job.due)).where(Job.state == "waiting")
-    waited = now - db.scalar(oldest)
+    open_now = (Job.state == "waiting", Job.due <= now)
+    oldest = db.scalar(select(func.min(Job.due)).where(*open_now))
+    waited = now - oldest if oldest else "no time"  # ⟦None: nothing is due|||None: chưa có gì tới hạn⟧
     print("dead jobs:", db.scalar(dead))
     print("the oldest has been waiting for", waited)
 ` }, lenh: ['uv run health.py'] }),

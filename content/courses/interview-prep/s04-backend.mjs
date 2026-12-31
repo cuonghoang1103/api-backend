@@ -1504,21 +1504,21 @@ const Q47 = {
     questions: [
       cau('Every endpoint of a Node API, including /health, becomes slow at the same moment while one CPU core sits at 100%. What is the most likely cause?|||Mọi endpoint của một API Node, kể cả /health, cùng chậm một lúc trong khi một nhân CPU chạy 100%. Nguyên nhân khả dĩ nhất là gì?', [
         'The database connection pool is too small|||Pool kết nối CSDL quá nhỏ',
-        'Synchronous CPU-heavy work is blocking the event loop|||Một việc đồng bộ nặng CPU đang chặn event loop',
+        'Synchronous CPU work blocks the event loop for every route|||Tác vụ CPU đồng bộ chặn event loop của mọi route',
         'The network between client and server is congested|||Mạng giữa client và server bị nghẽn',
-        'Too many Promises are pending at once|||Có quá nhiều Promise đang chờ cùng lúc',
+        'Pending promises take up all the available space in the event loop|||Promise đang chờ chiếm hết chỗ trong event loop',
       ], 1, 'EN: "Everything slow together" plus one core at 100% is the signature of a blocked loop. A small pool would slow database routes, not /health. Pending Promises cost almost nothing while they wait.|||VI: "Mọi thứ cùng chậm" cộng một nhân 100% là chữ ký của event loop bị chặn. Pool nhỏ chỉ làm chậm route dùng CSDL, không làm chậm /health. Promise đang chờ gần như không tốn gì.'),
-      cau('In the main module: console.log(1); setTimeout(() => log(2)); Promise.resolve().then(() => log(3)); process.nextTick(() => log(4)); console.log(5). Which prefix of the output is guaranteed?|||Ở module chính: console.log(1); setTimeout(() => log(2)); Promise.resolve().then(() => log(3)); process.nextTick(() => log(4)); console.log(5). Phần đầu nào của output được bảo đảm?', [
+      cau('In a Node CommonJS entry file, console.log(1); setTimeout(() => console.log(2)); Promise.resolve().then(() => console.log(3)); process.nextTick(() => console.log(4)); console.log(5). What are the first four numbers?|||Trong file CommonJS chạy trực tiếp bằng Node, console.log(1); setTimeout(() => console.log(2)); Promise.resolve().then(() => console.log(3)); process.nextTick(() => console.log(4)); console.log(5). Bốn số đầu là gì?', [
         '1 5 3 4',
-        '1 2 3 4 5',
+        '1 5 2 4|||1 5 2 4',
         '1 5 4 3',
         '1 4 3 5',
-      ], 2, 'EN: Synchronous code first (1, 5), then the nextTick queue (4) before Promise microtasks (3), then the timer (2). "1 5 3 4" is tempting but puts Promises before nextTick.|||VI: Mã đồng bộ trước (1, 5), rồi hàng nextTick (4) trước microtask của Promise (3), rồi mới tới timer (2). "1 5 3 4" hấp dẫn nhưng đặt Promise trước nextTick.'),
-      cau('There is an index on users(email), yet EXPLAIN shows a sequential scan for WHERE lower(email) = $1. Why?|||Có chỉ mục trên users(email), nhưng EXPLAIN cho thấy quét tuần tự với WHERE lower(email) = $1. Vì sao?', [
+      ], 2, 'EN: In a CommonJS entry file the synchronous lines print 1 and 5. Node processes nextTick before Promise callbacks, so 4 precedes 3. The timer prints 2 later. An ES module can give a different order.|||VI: Trong file CommonJS chạy trực tiếp, code đồng bộ in 1 và 5. Node xử lý nextTick trước callback Promise nên 4 đứng trước 3. Timer in 2 sau đó. Module ES có thể cho thứ tự khác.'),
+      cau('In PostgreSQL the only index on users is a B-tree on email. Why can\'t it directly look up a value for WHERE lower(email) = $1?|||Trong PostgreSQL, bảng users chỉ có index B-tree trên email. Vì sao index này không tra trực tiếp được giá trị cho WHERE lower(email) = $1?', [
         'The table statistics are always wrong for text columns|||Thống kê bảng luôn sai với cột text',
         'B-tree indexes cannot store text|||Chỉ mục B-tree không lưu được text',
-        'The query needs ORDER BY to use an index|||Truy vấn phải có ORDER BY mới dùng được chỉ mục',
-        'The function wraps the column, so the index on the raw column cannot be used — create an index on lower(email)|||Hàm bọc lấy cột nên chỉ mục trên cột gốc không dùng được — hãy tạo chỉ mục trên lower(email)',
+        'PostgreSQL needs an ORDER BY clause before using an index on a text column|||PostgreSQL cần ORDER BY mới dùng index trên cột văn bản',
+        'The index covers email rather than the expression lower(email)|||Index áp dụng cho email thay vì biểu thức lower(email)',
       ], 3, 'EN: The index stores email values, not lower(email) values. An expression index (or storing a normalised column) fixes it. Statistics can be stale, but they are not the reason here.|||VI: Chỉ mục lưu giá trị email, không lưu giá trị lower(email). Chỉ mục biểu thức (hoặc lưu sẵn một cột đã chuẩn hoá) sẽ sửa được. Thống kê có thể cũ, nhưng không phải lý do ở đây.'),
       cau('A report must list ALL customers with their number of PAID orders, including customers with zero. Which query is correct?|||Báo cáo phải liệt kê MỌI khách kèm số đơn ĐÃ THANH TOÁN, kể cả khách có 0 đơn. Truy vấn nào đúng?', [
         'LEFT JOIN orders o ON o.customer_id = c.id AND o.status = \'PAID\', then COUNT(o.id)',
@@ -1526,39 +1526,39 @@ const Q47 = {
         'INNER JOIN orders o ON o.customer_id = c.id AND o.status = \'PAID\', then COUNT(*)',
         'LEFT JOIN orders o ON o.customer_id = c.id AND o.status = \'PAID\', then COUNT(*)',
       ], 0, 'EN: The status filter must be in ON so unmatched customers survive, and COUNT(o.id) counts 0 for them. Putting it in WHERE turns the LEFT JOIN into an INNER JOIN; COUNT(*) would count 1 for a customer with no orders.|||VI: Điều kiện status phải ở ON để khách không khớp vẫn còn, và COUNT(o.id) đếm ra 0 cho họ. Đặt ở WHERE biến LEFT JOIN thành INNER JOIN; COUNT(*) sẽ đếm 1 cho khách không có đơn.'),
-      cau('Two students book the last oscilloscope at the same moment. The code runs SELECT available, checks it is > 0 in Java, then UPDATE — inside @Transactional with the default isolation. What happens?|||Hai sinh viên cùng đặt chiếc máy hiện sóng cuối cùng đúng một lúc. Mã chạy SELECT available, kiểm > 0 trong Java, rồi UPDATE — bên trong @Transactional với mức cô lập mặc định. Chuyện gì xảy ra?', [
-        'The transaction prevents it; one of them gets an error|||Giao dịch chặn được; một người nhận lỗi',
+      cau('Two students book the last oscilloscope simultaneously. PostgreSQL uses READ COMMITTED. Each transaction reads available, checks it is positive in Java and writes the new count without a version or availability condition. What can happen?|||Hai sinh viên cùng đặt máy hiện sóng cuối. PostgreSQL dùng READ COMMITTED. Mỗi transaction đọc available, kiểm tra số dương trong Java rồi ghi số mới mà không kiểm tra version hay số còn lại. Điều gì có thể xảy ra?', [
+        'The transaction locks the row at SELECT so the second request fails|||Transaction khoá dòng ngay khi SELECT nên request sau lỗi',
         'PostgreSQL detects the conflict and retries automatically|||PostgreSQL phát hiện xung đột và tự thử lại',
-        'Both can succeed — use an atomic conditional UPDATE, SELECT … FOR UPDATE, a version column or a constraint|||Cả hai có thể cùng thành công — hãy dùng UPDATE nguyên tử có điều kiện, SELECT … FOR UPDATE, cột version hoặc một ràng buộc',
+        'Both requests can read the same available count before either updates the row|||Cả hai request có thể đọc cùng số lượng trước khi bên nào cập nhật dòng',
         'Only the first one can read the row|||Chỉ người đầu đọc được dòng đó',
       ], 2, 'EN: At READ COMMITTED both transactions can read "1" before either writes. "The transaction prevents it" is the most common wrong answer in real interviews.|||VI: Ở READ COMMITTED, cả hai giao dịch có thể đọc ra "1" trước khi bên nào ghi. "Giao dịch chặn được" là câu trả lời sai hay gặp nhất trong phỏng vấn thật.'),
-      cau('After a deploy, an unauthenticated curl to a protected route returns 404 instead of the expected 401. What does it most likely mean?|||Sau deploy, curl không đăng nhập vào một route cần xác thực trả 404 thay vì 401 như mong đợi. Điều đó nhiều khả năng nghĩa là gì?', [
-        'The route is not mounted in the running build — suspect a stale or partial build|||Route không được gắn trên bản đang chạy — nghi bản build cũ hoặc dở dang',
-        'Authentication works correctly|||Xác thực đang chạy đúng',
+      cau('A sample API returns 401 for anonymous calls to a protected route. After a new build, the same request returns 404. What should you check first?|||API mẫu trả 401 khi gọi route cần đăng nhập mà không có thông tin xác thực. Sau bản build mới, cùng request trả 404. Bạn kiểm tra gì trước?', [
+        'Whether the running build includes the route|||Bản đang chạy có chứa route không',
+        'Whether the user supplied the correct password during authentication|||Người dùng có nhập đúng mật khẩu khi xác thực không',
         'The database is down|||CSDL đang sập',
         'The user does not exist|||Người dùng không tồn tại',
-      ], 0, 'EN: 401 would prove the route exists and is protected; 404 says the router does not know the path at all. A database outage would usually produce 500 or 503, not 404.|||VI: 401 sẽ chứng minh route tồn tại và được bảo vệ; 404 nói bộ định tuyến hoàn toàn không biết đường dẫn đó. CSDL sập thường ra 500 hoặc 503, không ra 404.'),
+      ], 0, 'EN: Compare the running route table with the expected build. The change from 401 to 404 suggests the request stopped reaching the authentication check. A routing or proxy change could also explain it.|||VI: Bạn đối chiếu bảng route đang chạy với bản build dự kiến. Mã đổi từ 401 sang 404 gợi ý request không còn tới bước xác thực. Thay đổi định tuyến hoặc proxy cũng có thể gây ra lỗi này.'),
       cau('GET /bookings/:id requires login, but any logged-in user can read any booking by changing the id. Which fix is right?|||GET /bookings/:id cần đăng nhập, nhưng ai đã đăng nhập cũng đọc được mọi lượt đặt bằng cách đổi id. Cách sửa nào đúng?', [
-        'Switch ids to UUIDs|||Đổi id sang UUID',
+        'Replace sequential ids with UUIDs to make bookings harder to guess|||Thay ID tuần tự bằng UUID để khó đoán lượt đặt hơn',
         'Add CORS so only our frontend can call it|||Thêm CORS để chỉ frontend của mình gọi được',
         'Hide the id from the URL and send it in the body|||Giấu id khỏi URL và gửi trong body',
-        'Put the ownership condition in the query (id AND userId) and return 404 when not found|||Đặt điều kiện sở hữu trong truy vấn (id VÀ userId) và trả 404 khi không thấy',
+        'Filter by booking id and owner id in the database query|||Lọc theo ID lịch và ID chủ sở hữu trong truy vấn cơ sở dữ liệu',
       ], 3, 'EN: This is BOLA; only an ownership check fixes it. UUIDs make guessing harder but do not stop someone who has an id; CORS does not stop curl or scripts at all.|||VI: Đây là BOLA; chỉ kiểm sở hữu mới sửa được. UUID làm khó đoán hơn nhưng không chặn người đã có id; CORS hoàn toàn không chặn curl hay script.'),
       cau('Users get logged out after exactly 24 hours although the cookie lives 7 days. The JWT expires at 24h and the frontend calls a refresh route that does not exist. What is the best fix?|||Người dùng bị đăng xuất sau đúng 24 giờ dù cookie sống 7 ngày. JWT hết hạn sau 24 giờ và frontend gọi một route làm mới không tồn tại. Cách sửa tốt nhất?', [
-        'Make the JWT last 7 days|||Cho JWT sống 7 ngày',
-        'Implement a real refresh endpoint and have the client refresh once on 401, then retry|||Làm endpoint làm mới thật và để client làm mới một lần khi gặp 401, rồi gửi lại',
+        'Extend the JWT lifetime to match the cookie so refresh is unnecessary|||Kéo dài hạn JWT bằng hạn cookie để khỏi làm mới',
+        'Implement refresh and retry once on 401|||Triển khai làm mới rồi thử lại một lần khi gặp 401',
         'Shorten the cookie to 24 hours|||Rút cookie xuống 24 giờ',
         'Store the token in localStorage instead|||Chuyển token sang localStorage',
       ], 1, 'EN: A refresh path keeps access tokens short-lived and sessions alive. A 7-day JWT "works" but widens the damage window if it leaks; a 24h cookie just makes the logout official; localStorage adds XSS risk and fixes nothing.|||VI: Có đường làm mới thì access token vẫn sống ngắn mà phiên vẫn còn. JWT 7 ngày thì "chạy" nhưng nới rộng khoảng thiệt hại nếu bị lộ; cookie 24 giờ chỉ biến việc đăng xuất thành chính thức; localStorage thêm rủi ro XSS mà không sửa gì.'),
-      cau('Your unit tests mock every Prisma call and are all green, yet a wrong WHERE clause reached production. What would have caught it?|||Unit test của bạn mock mọi lời gọi Prisma và đều xanh, vậy mà một mệnh đề WHERE sai vẫn lọt lên production. Cái gì đã có thể bắt được nó?', [
-        'More mocks with stricter call assertions|||Thêm mock với assertion về lời gọi chặt hơn',
+      cau('In a test project every Prisma call is mocked. A query returns rows for the wrong customer because of a faulty WHERE clause. What would best catch it?|||Trong dự án mẫu, mọi lời gọi Prisma đều được mock. Truy vấn trả dòng của sai khách hàng vì mệnh đề WHERE lỗi. Phép kiểm nào dễ phát hiện nhất?', [
+        'A mock that checks the Prisma method name and the number of calls|||Mock kiểm tra tên phương thức Prisma và số lần gọi',
         'Raising coverage to 100%|||Nâng độ phủ lên 100%',
-        'An integration test against a real test database|||Một integration test chạy với CSDL test thật',
+        'An integration test that exercises the real query against a test database|||Test tích hợp chạy truy vấn thật trên cơ sở dữ liệu thử nghiệm',
         'Running the tests twice in CI|||Chạy test hai lần trên CI',
       ], 2, 'EN: Only a real database executes the real SQL. Stricter mocks still test your assumptions about the query, and 100% coverage can be reached by the same mocked tests.|||VI: Chỉ CSDL thật mới chạy SQL thật. Mock chặt hơn vẫn chỉ kiểm giả định của bạn về truy vấn, và 100% độ phủ có thể đạt bằng chính những test đã mock đó.'),
-      cau('A Spring service method calls this.saveAll() — annotated @Transactional — from inside the same class, and a failure halfway does not roll back. Why?|||Một phương thức service Spring gọi this.saveAll() — có @Transactional — từ bên trong cùng lớp, và lỗi giữa chừng không quay lui. Vì sao?', [
-        'Self-invocation bypasses the Spring proxy, so no transaction was started|||Tự gọi trong cùng lớp đi vòng qua proxy của Spring, nên không giao dịch nào được mở',
-        '@Transactional only works on repositories|||@Transactional chỉ chạy trên repository',
+      cau('A Spring service outside a transaction calls this.saveAll() inside the same class. The method has @Transactional and a runtime exception occurs halfway. With default proxy mode, why might earlier writes remain?|||Service Spring đang ngoài transaction gọi this.saveAll() trong cùng class. Phương thức có @Transactional và gặp runtime exception giữa chừng. Với proxy mặc định, vì sao dữ liệu ghi trước đó có thể vẫn còn?', [
+        'The internal call bypasses the Spring transaction proxy|||Lời gọi nội bộ bỏ qua proxy giao dịch của Spring',
+        'The service needs a repository method to start a transaction|||Service cần phương thức repository mới mở được transaction',
         'PostgreSQL does not support rollbacks for batch inserts|||PostgreSQL không hỗ trợ quay lui cho chèn hàng loạt',
         'The method must also be annotated @Service|||Phương thức phải gắn thêm @Service',
       ], 0, 'EN: Transactions are applied by the proxy around the bean; this.saveAll() calls the raw object. Move the method to another bean or call it through the proxy. The other options describe rules that do not exist.|||VI: Giao dịch được áp bởi proxy bọc quanh bean; this.saveAll() gọi thẳng object gốc. Chuyển phương thức sang bean khác hoặc gọi qua proxy. Các phương án còn lại mô tả những luật không có thật.'),

@@ -42,9 +42,9 @@ export default {
       {
         question: 'An sends a request to LabFlow ID every 15 minutes from 07:00. Bình signs in at 07:00 and walks away. With idle 30 min and absolute 12 h, what did demo3/timeouts.mjs show?|||An gửi request tới LabFlow ID mỗi 15 phút từ 07:00. Bình đăng nhập lúc 07:00 rồi bỏ đi. Với nhàn rỗi 30 phút và tuyệt đối 12 giờ, demo3/timeouts.mjs cho thấy gì?',
         options: [
-          'Both stay signed in until 19:00, because each has a valid cookie with Max-Age=43200|||Cả hai đăng nhập tới 19:00, vì mỗi người có cookie hợp lệ với Max-Age=43200',
-          'Bình is signed out at 07:31 (idle); An is signed out at 19:00 even though she was active (absolute)|||Bình bị đăng xuất lúc 07:31 (nhàn rỗi); An bị đăng xuất lúc 19:00 dù vẫn hoạt động (tuyệt đối)',
-          'An is never signed out, because every request extends the session|||An không bao giờ bị đăng xuất, vì mỗi request đều kéo dài phiên',
+          'Both sessions last until 19:00 because the cookies have a twelve-hour lifetime|||Cả hai phiên kéo dài đến 19:00 vì cookie có hạn 12 giờ',
+          'Bình expires at 07:31 for inactivity and An at 19:00 at the absolute limit|||Phiên Bình hết lúc 07:31 và An lúc 19:00',
+          'An stays signed in past 19:00 because each request resets both timers|||An vẫn đăng nhập sau 19:00 vì mỗi request đặt lại cả hai bộ đếm',
           'Both are signed out at 07:30, because the idle timeout is counted from sign-in|||Cả hai bị đăng xuất lúc 07:30, vì mốc nhàn rỗi tính từ lúc đăng nhập',
         ],
         correctIndex: 1,
@@ -54,10 +54,10 @@ export default {
       {
         question: 'A teammate updates last_seen_at on every authenticated request. In lesson 3.1, 1,000 GET /me requests caused how many updates of the sessions table, and what fixes it?|||Một bạn cùng nhóm cập nhật last_seen_at ở mọi request có xác thực. Ở bài 3.1, 1.000 request GET /me gây ra bao nhiêu lần cập nhật bảng sessions, và cách sửa là gì?',
         options: [
-          'None — PostgreSQL skips updates that write the same row|||Không lần nào — PostgreSQL bỏ qua cập nhật ghi cùng một dòng',
-          '1 — PostgreSQL batches updates of one row automatically|||1 — PostgreSQL tự gộp các lần cập nhật cùng một dòng',
-          '500 — every second request, because of connection pooling|||500 — cứ hai request một lần, do connection pooling',
-          '1,000; touching at most once a minute brought it to 0, with an idle check only ±60 s less precise|||1.000; chạm tối đa mỗi phút một lần đưa nó về 0, phép kiểm nhàn rỗi chỉ lệch ±60 s',
+          '0 updates, rely on PostgreSQL to skip redundant writes|||0 lần cập nhật, dựa vào PostgreSQL để bỏ qua lần ghi thừa',
+          '1 update, rely on PostgreSQL to batch all writes to the same row|||1 lần cập nhật, dựa vào PostgreSQL để gom các lần ghi cùng dòng',
+          '500 updates, reuse a pooled connection for pairs of requests|||500 lần cập nhật, dùng lại kết nối trong pool cho mỗi cặp request',
+          '1,000 updates, limit writes to once a minute|||1.000 lần cập nhật, giới hạn mỗi phút một lần',
         ],
         correctIndex: 3,
         points: 1,
@@ -66,32 +66,32 @@ export default {
       {
         question: 'Users of a new LabFlow sub-app “cannot stay signed in”. Its server sends Set-Cookie: __Host-lab=…; Path=/labs; HttpOnly; Secure. No error appears anywhere. Why?|||Người dùng một ứng dụng con mới của LabFlow "không giữ được đăng nhập". Máy chủ của nó gửi Set-Cookie: __Host-lab=…; Path=/labs; HttpOnly; Secure. Không có lỗi nào ở đâu cả. Vì sao?',
         options: [
-          'A __Host- cookie must have Path=/; Chromium drops this one silently — the cookie matrix showed host_path “stored? no”|||Cookie __Host- phải có Path=/; Chromium âm thầm bỏ cookie này — ma trận cookie cho thấy host_path "stored? no"',
+          'The browser rejects a __Host- cookie with a path other than /|||Trình duyệt từ chối cookie __Host- có đường dẫn khác /',
           'HttpOnly prevents the browser from sending the cookie back|||HttpOnly ngăn trình duyệt gửi cookie trở lại',
-          'Secure cookies are never accepted on http://localhost|||Cookie Secure không bao giờ được nhận trên http://localhost',
-          'The cookie needs Domain=labflow.example to work on a sub-app|||Cookie cần Domain=labflow.example mới chạy được trên ứng dụng con',
+          'The browser rejects Secure cookies on http://localhost|||Trình duyệt từ chối cookie Secure trên http://localhost',
+          'The sub-app needs a Domain attribute to share the cookie with the main app|||Ứng dụng con cần thuộc tính Domain để dùng chung cookie với ứng dụng chính',
         ],
         correctIndex: 0,
         points: 1,
-        explanation: 'EN: __Host- requires Secure, Path=/ and no Domain; a violation is not an error, the cookie is just absent. Secure on localhost is accepted by Chromium (host_ok was stored), and adding Domain would also break __Host- — and widen the session to every subdomain.|||VI: __Host- đòi Secure, Path=/ và không Domain; phạm luật không sinh lỗi, cookie chỉ đơn giản không có mặt. Chromium nhận Secure trên localhost (host_ok được lưu), còn thêm Domain cũng làm hỏng __Host- — và nới phiên ra mọi subdomain. (Bài 3.2)',
+        explanation: 'EN: __Host- requires Secure, Path=/ and no Domain; a violation is not an error, the cookie is just absent. Secure on localhost is accepted by Chromium (host_ok was stored), and adding Domain would also break __Host-, and widen the session to every subdomain.|||VI: __Host- đòi Secure, Path=/ và không Domain; phạm luật không sinh lỗi, cookie chỉ đơn giản không có mặt. Chromium nhận Secure trên localhost (host_ok được lưu), còn thêm Domain cũng làm hỏng __Host-, và nới phiên ra mọi subdomain. (Bài 3.2)',
       },
       {
         question: 'An XSS is found in one LabFlow ID page. The session cookie is HttpOnly. What did demo3/httponly-xss.mjs show the injected script could do?|||Phát hiện một lỗ XSS trên một trang LabFlow ID. Cookie phiên có HttpOnly. demo3/httponly-xss.mjs cho thấy đoạn script chèn vào làm được gì?',
         options: [
           'Nothing: HttpOnly blocks every request made by scripts|||Không gì cả: HttpOnly chặn mọi request do script tạo',
-          'Read the token through document.cookie and send it to the attacker|||Đọc token qua document.cookie và gửi cho kẻ tấn công',
-          'Not read the token (document.cookie was ""), but change An’s email with a same-origin fetch that carried the cookie|||Không đọc được token (document.cookie là ""), nhưng đổi được email của An bằng một fetch cùng origin có mang cookie',
+          'Read the session token from document.cookie and send it to another site|||Đọc token phiên từ document.cookie và gửi tới trang khác',
+          'Change An\'s email through a same-origin request without reading the cookie|||Đổi email của An qua request cùng origin mà không đọc cookie',
           'Only change data if SameSite were set to None|||Chỉ đổi được dữ liệu nếu SameSite đặt None',
         ],
         correctIndex: 2,
         points: 1,
-        explanation: 'EN: HttpOnly hides the cookie from scripts but the browser still attaches it to their requests: the email became attacker@evil.example. SameSite is irrelevant here — the request is same-origin. Fixing the XSS is the real defence.|||VI: HttpOnly giấu cookie khỏi script nhưng trình duyệt vẫn đính nó vào request của chúng: email thành attacker@evil.example. SameSite không liên quan ở đây — request là cùng origin. Vá XSS mới là lớp phòng thật. (Bài 3.2)',
+        explanation: 'EN: HttpOnly hides the cookie from scripts but the browser still attaches it to their requests: the email became attacker@evil.example. SameSite is irrelevant here, the request is same-origin. Fixing the XSS is the real defence.|||VI: HttpOnly giấu cookie khỏi script nhưng trình duyệt vẫn đính nó vào request của chúng: email thành attacker@evil.example. SameSite không liên quan ở đây, request là cùng origin. Vá XSS mới là lớp phòng thật. (Bài 3.2)',
       },
       {
         question: 'On Chromium 156, LabFlow’s old app sets its session cookie with no SameSite attribute. An attacker page on another site auto-submits a POST form to it. What happens?|||Trên Chromium 156, ứng dụng cũ của LabFlow đặt cookie phiên không khai SameSite. Một trang kẻ tấn công ở site khác tự submit một form POST tới nó. Chuyện gì xảy ra?',
         options: [
-          'The cookie is never sent, because missing SameSite means Strict|||Cookie không bao giờ được gửi, vì thiếu SameSite nghĩa là Strict',
-          'Within 2 minutes of the cookie being set it is sent and the email changes; after that it is not (treated as Lax)|||Trong 2 phút sau khi cookie được đặt, nó được gửi và email bị đổi; sau đó thì không (coi như Lax)',
+          'The cookie is blocked because the browser treats an omitted SameSite as Strict|||Cookie bị chặn vì trình duyệt xem thiếu SameSite là Strict',
+          'The cookie is sent within two minutes of creation|||Cookie được gửi trong hai phút đầu sau khi tạo',
           'It is always sent, because missing SameSite means None|||Luôn được gửi, vì thiếu SameSite nghĩa là None',
           'It is sent only if the form uses GET|||Chỉ được gửi nếu form dùng GET',
         ],
@@ -102,10 +102,10 @@ export default {
       {
         question: 'demo3/fixation-naive.js writes the user id into the anonymous session at sign-in. The attacker planted his anonymous sid in An’s browser before she signed in. What did his GET /me return, and what is the fix?|||demo3/fixation-naive.js ghi user id vào phiên ẩn danh khi đăng nhập. Kẻ tấn công đã cài sid ẩn danh của hắn vào trình duyệt An trước khi cô đăng nhập. GET /me của hắn trả gì, và cách sửa là gì?',
         options: [
-          '401, because the sid was anonymous when he got it|||401, vì sid còn ẩn danh lúc hắn lấy nó',
+          '401 because the original session was anonymous, keep its id after login|||401 vì phiên ban đầu là khách, giữ ID đó sau đăng nhập',
           '403, because the sid came from another browser|||403, vì sid đến từ một trình duyệt khác',
           '200 as An only if he also knew her password|||200 với tư cách An chỉ khi hắn biết cả mật khẩu của cô',
-          '200 as An; fix: destroy the old session and issue a new id at sign-in — v0.3 then answered 401 for the planted id|||200 với tư cách An; cách sửa: huỷ phiên cũ và cấp id mới khi đăng nhập — v0.3 khi đó trả 401 cho id bị cài',
+          '200 as An, destroy the old session and issue a fresh id at sign-in|||200 với danh tính An, huỷ phiên cũ rồi cấp ID mới lúc đăng nhập',
         ],
         correctIndex: 3,
         points: 1,
@@ -114,21 +114,21 @@ export default {
       {
         question: 'Cô Lan changes her password on her laptop while also signed in on her phone. What should LabFlow ID do, as in demo3/change-password.sh?|||Cô Lan đổi mật khẩu trên laptop trong khi cũng đang đăng nhập trên điện thoại. LabFlow ID nên làm gì, như demo3/change-password.sh?',
         options: [
-          'Require her current password, end every session of hers (2 here), and give the laptop a new session|||Đòi mật khẩu hiện tại, kết thúc mọi phiên của cô (ở đây 2), và cấp cho laptop một phiên mới',
-          'Change the password and keep every session, so she is not annoyed|||Đổi mật khẩu và giữ mọi phiên, để cô không phiền',
+          'Verify her password and replace all sessions with one new session|||Kiểm tra mật khẩu rồi thay các phiên cũ bằng một phiên mới',
+          'Verify her password and retain both sessions to avoid interrupting the phone|||Kiểm tra mật khẩu rồi giữ cả hai phiên để điện thoại không bị gián đoạn',
           'Sign her out on the laptop only|||Chỉ đăng xuất cô trên laptop',
           'Accept the change without the current password, since she is already signed in|||Chấp nhận việc đổi mà không cần mật khẩu hiện tại, vì cô đã đăng nhập rồi',
         ],
         correctIndex: 0,
         points: 1,
-        explanation: 'EN: A wrong current password got 403 REAUTH_FAILED (a stolen cookie is not enough); success returned signedOutSessions 2 and a fresh cookie. Keeping other sessions would keep a thief’s session alive — the reason she changed the password.|||VI: Sai mật khẩu hiện tại nhận 403 REAUTH_FAILED (cookie bị trộm là chưa đủ); thành công trả signedOutSessions 2 và một cookie mới. Giữ các phiên khác là giữ luôn phiên của kẻ trộm — đúng lý do cô đổi mật khẩu. (Bài 3.3)',
+        explanation: 'EN: A wrong current password got 403 REAUTH_FAILED (a stolen cookie is not enough); success returned signedOutSessions 2 and a fresh cookie. Keeping other sessions would keep a thief’s session alive, the reason she changed the password.|||VI: Sai mật khẩu hiện tại nhận 403 REAUTH_FAILED (cookie bị trộm là chưa đủ); thành công trả signedOutSessions 2 và một cookie mới. Giữ các phiên khác là giữ luôn phiên của kẻ trộm, đúng lý do cô đổi mật khẩu. (Bài 3.3)',
       },
       {
         question: 'A teammate says: “Our API only allows CORS from our own origin, so CSRF is impossible.” Which row of the CSRF matrix disproves it?|||Một bạn cùng nhóm nói: "API chỉ cho CORS từ origin của mình, nên CSRF là không thể." Hàng nào của ma trận CSRF bác bỏ điều đó?',
         options: [
-          'Lax, none: both attacks got 401|||Lax, none: cả hai đòn nhận 401',
+          'Lax, none: both requests reached the API and were refused with 401|||Lax, none: cả hai request tới API và bị từ chối với 401',
           'None, token: both attacks got 403|||None, token: cả hai đòn nhận 403',
-          'None, none: the attacker’s no-cors fetch got an opaque response, yet the server answered 200 and the email CHANGED|||None, none: fetch no-cors của kẻ tấn công nhận phản hồi mờ đục, vậy mà máy chủ trả 200 và email CHANGED',
+          'None, none: the email changed despite an opaque response|||None, none: email đổi dù phản hồi là opaque',
           'None, fetch-metadata: An’s own form got 200|||None, fetch-metadata: form của chính An nhận 200',
         ],
         correctIndex: 2,
@@ -138,10 +138,10 @@ export default {
       {
         question: 'v0.3’s csrf() receives a POST with a valid session cookie and Sec-Fetch-Site: same-site (from blog.labflow.example). What does it answer, and why?|||csrf() của v0.3 nhận một POST có cookie phiên hợp lệ và Sec-Fetch-Site: same-site (từ blog.labflow.example). Nó trả gì, và vì sao?',
         options: [
-          '200, because same-site means the request comes from LabFlow|||200, vì same-site nghĩa là request đến từ LabFlow',
+          '200 because a sibling subdomain counts as the same origin|||200 vì tên miền con cùng cấp được tính là cùng origin',
           '401, because SameSite=Lax cookies are not sent from subdomains|||401, vì cookie SameSite=Lax không được gửi từ subdomain',
           '200, because the Origin header is missing|||200, vì thiếu header Origin',
-          '403 — a sibling subdomain is the same site, so SameSite cannot separate it; only same-origin (or none) passes|||403 — subdomain anh em là cùng site, nên SameSite không tách được nó; chỉ same-origin (hoặc none) được qua',
+          '403 because a sibling subdomain shares the site but has a different origin|||403 vì tên miền con cùng cấp chung site nhưng khác origin',
         ],
         correctIndex: 3,
         points: 1,
@@ -150,8 +150,8 @@ export default {
       {
         question: 'demo3/where.mjs signs An out everywhere, then asks each store again. Which answer is right?|||demo3/where.mjs đăng xuất An khỏi mọi nơi, rồi hỏi lại từng kho. Câu nào đúng?',
         options: [
-          'All three return null; the signed cookie checks a revocation flag automatically|||Cả ba trả null; cookie có ký tự kiểm một cờ thu hồi',
-          'PostgreSQL and Redis return null; the signed cookie still verifies until its own expiry — revoking it needs a denylist, i.e. a lookup again|||PostgreSQL và Redis trả null; cookie có ký vẫn hợp lệ tới hạn của nó — muốn thu hồi cần danh sách chặn, tức là lại phải tra',
+          'All three return null because the cookie automatically checks the session table|||Cả ba trả null vì cookie tự kiểm tra bảng phiên',
+          'Both stores return null but the signed cookie still verifies|||Cả hai kho trả null nhưng cookie đã ký vẫn qua kiểm tra',
           'Only PostgreSQL returns null; Redis keeps the key until its TTL ends|||Chỉ PostgreSQL trả null; Redis giữ khoá tới khi hết TTL',
           'Redis returns null; PostgreSQL keeps the row until VACUUM runs|||Redis trả null; PostgreSQL giữ dòng tới khi VACUUM chạy',
         ],

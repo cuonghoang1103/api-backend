@@ -15,10 +15,12 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { Loader2, NotebookPen, ExternalLink } from 'lucide-react';
+import { Loader2, NotebookPen, ExternalLink, MessageSquareText } from 'lucide-react';
 import { ghiNhanhApi, type DoanDaLuu } from '@/lib/api';
 import { useAuthStore } from '@/store/authStore';
 import { useTranslation } from '@/hooks/useTranslation';
+import { CHU_GOP_Y_CHAT } from '@/lib/gopYKhoa';
+import { moGopYBai } from '@/store/giaSuBaiStore';
 
 interface Props {
   courseSlug: string;
@@ -28,6 +30,8 @@ interface Props {
 interface ViTri { top: number; left: number; text: string; laCode: boolean }
 
 const MAX_CHU = 5000;
+/** Bề rộng ước lượng của thanh hai nút khi bôi đen — để kẹp trong màn hình. */
+const RONG_THANH = 310;
 
 function vungBaiHoc(node: Node | null): HTMLElement | null {
   const el = node ? (node.nodeType === Node.ELEMENT_NODE ? (node as HTMLElement) : node.parentElement) : null;
@@ -71,7 +75,7 @@ export default function LuuVaoSoTay({ courseSlug, lessonId }: Props) {
         const top = cham ? r.bottom + 10 : r.top - 44;
         setViTri({
           top: Math.max(8, Math.min(window.innerHeight - 48, top)),
-          left: Math.max(8, Math.min(window.innerWidth - 190, r.left + r.width / 2 - 90)),
+          left: Math.max(8, Math.min(window.innerWidth - RONG_THANH - 8, r.left + r.width / 2 - RONG_THANH / 2)),
           text: text.slice(0, MAX_CHU),
           laCode,
         });
@@ -147,18 +151,23 @@ export default function LuuVaoSoTay({ courseSlug, lessonId }: Props) {
   return (
     <>
       {viTri && (
-        <button
-          type="button"
+        <div
           // mousedown mặc định sẽ XOÁ vùng chọn trước khi click chạy.
           onMouseDown={(e) => e.preventDefault()}
-          onClick={() => void luu()}
-          disabled={dangLuu}
-          className="fixed z-[60] flex items-center gap-1.5 rounded-full bg-violet-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xl hover:bg-violet-500 disabled:opacity-70"
+          className="fixed z-[60] flex overflow-hidden rounded-full bg-violet-600 text-xs font-semibold text-white shadow-xl"
           style={{ top: viTri.top, left: viTri.left }}
         >
-          {dangLuu ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <span aria-hidden>📝</span>}
-          {L('Lưu vào sổ tay', 'Save to notebook')}
-        </button>
+          <button type="button" onClick={() => void luu()} disabled={dangLuu}
+            className="flex items-center gap-1.5 whitespace-nowrap py-2.5 pl-3.5 pr-3 hover:bg-violet-500 disabled:opacity-70">
+            {dangLuu ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <span aria-hidden>📝</span>}
+            {L('Lưu vào sổ tay', 'Save to notebook')}
+          </button>
+          <button type="button" onClick={() => { moGopYBai(lessonId, { trich: viTri.text }); setViTri(null); }}
+            className="flex items-center gap-1.5 whitespace-nowrap border-l border-white/25 py-2.5 pl-3 pr-3.5 hover:bg-violet-500">
+            <MessageSquareText className="h-3.5 w-3.5" aria-hidden />
+            {CHU_GOP_Y_CHAT[laEn ? 'en' : 'vi'].nutBoiDen}
+          </button>
+        </div>
       )}
 
       <section ref={mucRef} className="bg-darkcard border border-darkborder/50 rounded-2xl p-5 mb-8" aria-label={L('Ghi chú của bạn cho bài này', 'Your notes for this lesson')}>

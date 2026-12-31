@@ -11,7 +11,7 @@
  *  • nút Chép câu trả lời; sau câu trả lời cuối có gợi ý hỏi tiếp ("Giải thích chậm và dễ hơn"…).
  */
 import { useState, type MouseEvent } from 'react';
-import { Check, Copy, Languages, RefreshCw } from 'lucide-react';
+import { Check, Copy, Languages, MessageSquareText, RefreshCw } from 'lucide-react';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
 import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import type { LuotGiaSu, NguCanhHoi } from '@/store/giaSuBaiStore';
@@ -19,6 +19,7 @@ import { giayTuURL, themLienKet } from '@/lib/mocThoiGian';
 import { nhanDoan } from '@/lib/mucLucVideo';
 import { cauHienThi } from './cauHienThi';
 import { useChuGiaSu, useNgonNguGiaSu } from './chuGiaSu';
+import { CHU_GOP_Y_CHAT } from '@/lib/gopYKhoa';
 import DangSoanCau from './DangSoanCau';
 import { TheTraLoi } from '@/components/cuongmini/NoiRieng';
 import { gonLienKet } from '@/lib/cuongmini/lienKetTraLoi';
@@ -66,7 +67,7 @@ function NutChep({ chu }: { chu: string }) {
 }
 
 export default function TinNhanGiaSu({
-  turns, asking, coVideo, onTua, onHoiTiep, onTiengAnh, onHoiLaiMoi, onHuy, coTiengAnh = true,
+  turns, asking, coVideo, onTua, onHoiTiep, onTiengAnh, onHoiLaiMoi, onHuy, onGopY, coTiengAnh = true,
 }: {
   turns: LuotGiaSu[];
   asking: boolean;
@@ -79,6 +80,8 @@ export default function TinNhanGiaSu({
   onHoiLaiMoi: (i: number) => void;
   /** Huỷ câu đang xếp hàng. */
   onHuy?: () => void;
+  /** Trả lời rồi mà vẫn chưa rõ ⇒ góp ý cho bài, kèm câu hỏi. Bỏ trống ⇒ không hiện. */
+  onGopY?: (cauHoi?: string) => void;
   coTiengAnh?: boolean;
 }) {
   const iCuoi = turns.length - 1;
@@ -144,6 +147,11 @@ export default function TinNhanGiaSu({
                   )}
                   {t.srcQuestion && (
                     <button type="button" onClick={() => onHoiLaiMoi(i)} disabled={asking}><RefreshCw size={11} /> {c.hoiLaiMoi}</button>
+                  )}
+                  {onGopY && (
+                    <button type="button" onClick={() => onGopY(t.srcQuestion ? cauHienThi(boDuoiNguCanh(t.srcQuestion), ngon) : undefined)}>
+                      <MessageSquareText size={12} /> {CHU_GOP_Y_CHAT[ngon].nutTraLoi}
+                    </button>
                   )}
                 </div>
               )}

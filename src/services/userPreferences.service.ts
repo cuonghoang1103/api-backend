@@ -69,6 +69,7 @@ export const NOTIFY_TYPES = [
   'WORK_MENTION',
   'WORK_ALERT',
   'GAME_INVITE',
+  'FORUM',
 ] as const;
 export type NotifyType = (typeof NOTIFY_TYPES)[number];
 

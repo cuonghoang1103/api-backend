@@ -207,3 +207,28 @@ html.theme-dark .gsb { --gsb-nhan-chu: color-mix(in srgb, var(--gsb-nhan) 66%, #
 .gsb-nut-slide:hover { background: var(--neon-violet, #8b5cf6); color: #fff; }
 
 @media (prefers-reduced-motion: reduce) { .gsb-con-tro { animation: none; } }
+
+/* ── Góp ý bài học trong chat (31/12/2026) ── */
+.gsb-gop-y-nut { flex-shrink: 0; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 2px 10px; border-top: 1px solid var(--gsb-vien); background: var(--gsb-nen); font-size: 12px; }
+.gsb-gop-y-nut span { display: inline-flex; align-items: center; gap: 4px; margin-right: auto; color: var(--gsb-chu-2); }
+.gsb-gop-y-nut button { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 6px; border: 0; background: none; color: var(--gsb-chu-2); cursor: pointer; }
+.gsb-gop-y-nut button:hover { color: var(--gsb-nhan-chu); }
+.gsb-gop-y-nut + .gsb-soan { border-top: 0; padding-top: 2px; }
+.gsb-gop-y { flex-shrink: 0; max-height: 62%; overflow-y: auto; display: grid; gap: 9px; padding: 10px 12px 12px; border-top: 1px solid var(--gsb-vien); background: var(--gsb-nen); color: var(--gsb-chu); }
+.gsb-gop-y-dau { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+.gsb-gop-y .gsb-goi-y button { min-height: 32px; }
+.gsb-gop-y .gsb-goi-y button[aria-pressed='true'] { border-color: var(--gsb-nhan-vien); background: var(--gsb-nhan-nhat); color: var(--gsb-nhan-chu); }
+.gsb-gop-y textarea { width: 100%; box-sizing: border-box; resize: vertical; min-height: 76px; padding: 9px 11px; border-radius: 12px; border: 1px solid var(--gsb-vien); background: var(--gsb-nen-2); color: var(--gsb-chu); font: inherit; font-size: 14px; line-height: 1.55; outline: none; }
+.gsb-gop-y textarea:focus { border-color: var(--gsb-nhan-vien); box-shadow: 0 0 0 3px var(--gsb-nhan-nhat); }
+.gsb-gop-y textarea::placeholder { color: var(--gsb-chu-3); }
+.gsb-gop-y-kem { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--gsb-chu-2); }
+.gsb-gop-y-kem li { display: flex; align-items: flex-start; gap: 6px; padding-left: 9px; border-left: 2px solid var(--gsb-nhan-vien); }
+.gsb-gop-y-kem span { flex: 1; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; line-height: 1.45; }
+.gsb-gop-y-kem button { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 24px; border: 0; background: none; color: var(--gsb-chu-3); cursor: pointer; }
+.gsb-gop-y-loi { margin: 0; font-size: 12.5px; color: #dc2626; }
+html.theme-dark .gsb-gop-y-loi { color: #fca5a5; }
+.gsb-gop-y-cuoi { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--gsb-chu-3); }
+.gsb-gop-y-cuoi button { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 16px; border: 0; border-radius: 10px; background: color-mix(in srgb, var(--gsb-nhan) 84%, #1b0d4a); color: #fff; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.gsb-gop-y-cuoi button:disabled { opacity: 0.4; cursor: default; }
+/* iOS phóng to trang khi chạm ô chữ < 16px. */
+@media (max-width: 640px) { .gsb-gop-y textarea { font-size: 16px; } }

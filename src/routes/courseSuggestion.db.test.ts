@@ -311,6 +311,49 @@ describe('Góp ý & bổ sung khoá học (HTTP + DB thật)', { skip: !RUN }, (
     assert.equal(adThay.body.data.laAdmin, true);
   });
 
+  it('có kết luận ⇒ người gửi nhận MỘT thông báo mở đúng góp ý; tự xử lý góp ý của mình / ẩn ⇒ không báo', async () => {
+    const dem = (u: number) => prisma.socialNotification.findMany({ where: { receiverId: u, payload: { path: ['loai'], equals: 'GOP_Y_KHOA_KET_QUA' } }, orderBy: { id: 'desc' } });
+    await new Promise((r) => setTimeout(r, 200));
+    const tuTruoc = await prisma.courseSuggestion.findUnique({ where: { id: gyId }, select: { userId: true } });
+    const truoc = await dem(tuTruoc.userId);
+    assert.equal(truoc.length, 1, 'DA_CO báo một lần, AN không báo');
+    assert.equal(truoc[0].payload.url, `/courses/${slug}/gop-y?id=${gyId}`);
+    assert.match(truoc[0].payload.title, /^Phần này đã có trong bài: 1\.1 Mở đầu$/);
+
+    const cuaAdmin = await call(admin, 'POST', `/courses/${slug}/suggestions`, { nhanh: true, lessonId: baiId, loai: 'SAI_SOT', noiDung: 'Admin tự ghi một chỗ sai' });
+    assert.equal(cuaAdmin.status, 201, JSON.stringify(cuaAdmin.body));
+    await call(admin, 'PATCH', `/admin/course-suggestions/${cuaAdmin.body.data.id}`, { trangThai: 'DA_BO_SUNG' });
+    await new Promise((r) => setTimeout(r, 200));
+    const u = await prisma.courseSuggestion.findUnique({ where: { id: cuaAdmin.body.data.id }, select: { userId: true } });
+    assert.equal((await dem(u.userId)).length, 0);
+    await prisma.courseSuggestion.delete({ where: { id: cuaAdmin.body.data.id } });
+  });
+
+  it('danh sách gộp "tat-ca" công khai: có góp ý khoá đang hiện, không có của khoá riêng admin; bảng tổng chỉ admin xem', async () => {
+    const g = await call(null, 'GET', '/courses/tat-ca/suggestions?limit=100');
+    assert.equal(g.status, 200);
+    assert.ok(g.body.data.items.some((x: any) => x.course.slug === slug));
+    assert.ok(!g.body.data.items.some((x: any) => x.trangThai === 'AN'));
+    await prisma.course.update({ where: { id: courseId }, data: { status: 'ADMIN_ONLY', isPublished: false } });
+    const g2 = await call(null, 'GET', '/courses/tat-ca/suggestions?limit=100');
+    await prisma.course.update({ where: { id: courseId }, data: { status: 'PUBLISHED', isPublished: true } });
+    assert.ok(!g2.body.data.items.some((x: any) => x.course.slug === slug));
+
+    assert.equal((await call(hv, 'GET', '/admin/course-suggestions/tong-quan')).status, 403);
+    const tq = await call(admin, 'GET', '/admin/course-suggestions/tong-quan');
+    assert.equal(tq.status, 200, JSON.stringify(tq.body));
+    assert.ok(tq.body.data.chuaXuLy >= 1);
+    assert.ok(tq.body.data.khoaConCho.some((k: any) => k.slug === slug && k.so >= 1));
+  });
+
+  it('góp ý nhanh cùng một câu ở HAI bài khác nhau ⇒ nhận cả hai (trước đây bài thứ hai bị 409)', async () => {
+    const bai2 = await prisma.lesson.create({ data: { title: 'Bài 2', slug: `${tag}-n-2`, section: { connect: { id: (await prisma.lesson.findUnique({ where: { id: baiNhanhId } })).sectionId } } } });
+    const gui = (lessonId: number) => call(admin, 'POST', `/courses/${slugNhanh}/suggestions`, { nhanh: true, lessonId, loai: 'KHONG_HIEU', noiDung: 'Chưa hiểu chỗ này' });
+    assert.equal((await gui(baiNhanhId)).status, 201);
+    assert.equal((await gui(bai2.id)).status, 201);
+    assert.equal((await gui(bai2.id)).status, 409);
+  });
+
   it('internal: thiếu/sai token ⇒ 404; liệt kê kèm course + lesson; ghi đối chiếu (mặc định Claude); đăng AI_AGENT', async () => {
     assert.equal((await call(null, 'GET', '/internal/course-suggestions')).status, 404);
     assert.equal((await call(null, 'GET', '/internal/course-suggestions', undefined, { 'x-internal-token': 'sai' })).status, 404);

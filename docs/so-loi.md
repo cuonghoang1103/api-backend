@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Web — Diễn đàn, CuongMini — CuongMini chưa biết trang Tìm nhóm (WEB-148)
+- **Triệu chứng:** hai phép kiểm "bản đồ đường dẫn" và "danh sách trang" đỏ; hỏi CuongMini chỗ tìm đồng đội thì nó không chỉ được trang mới.
+- **Nguyên nhân:** thêm `/forum/tim-nhom` mà chưa sinh lại `src/config/duongWeb.gen.ts` và `trangWeb.gen.ts`.
+- **Cách sửa (commit cùng mục này):** chạy `scripts/sinh-duong-web.ts` và `scripts/sinh-trang-web.ts`; tả trang đăng bài trong `sinh-trang-web.ts` và thêm cách hỏi ở `trangHoi.ts`.
+- **Ảnh hưởng:** chưa lên web, bắt được ở bộ kiểm của nhánh.
+- **Bài học:** thêm trang mới hoặc đổi tên mục menu thì sinh lại hai tệp này ngay trong commit đó.
+
+### 31/12/2026 — Web — Góp ý bài học: gửi xong không ai rà, người gửi không biết kết quả (WEB-147)
+- **Triệu chứng:** góp ý "đọc sai RETURN TABLE" ở bài PostgreSQL 12.1 nằm trạng thái Mới từ 28/11 tới 31/12. Hai bài khác nhau cùng gửi "Chưa hiểu chỗ này" thì bài sau bị báo trùng (409).
+- **Nguyên nhân:** API admin gộp mọi khoá có từ 14/11 nhưng không trang nào gọi, `/admin/gop-y` chỉ hiện góp ý về trang web; `ghiDoiChieu` không báo ai; vân tay chống trùng của góp ý nhanh không có mốc thì bỏ sót id bài (`courseSuggestion.service.ts`).
+- **Cách sửa (commit cùng mục này):** mục "Bài học" trong `/admin/gop-y`; có kết luận thì chuông báo người gửi; vân tay góp ý nhanh luôn gồm bài; thêm nút góp ý trong chat CuongMini, dưới mỗi câu trả lời và khi bôi đen; `GET /courses/tat-ca/suggestions` để rà mọi khoá bằng một lần gọi.
+- **Ảnh hưởng:** mọi khoá; cả web mới có 3 góp ý nên chỉ một cái bị bỏ quên.
+- **Bài học:** làm lối gửi thì phải làm luôn lối xem và lối trả lời. Việc định kỳ rà góp ý phải nằm trong script kiểm hằng giờ, không chỉ trong ghi nhớ.
+
 ### 31/12/2026 — Video — Khoá Dự án một mình 5 vai: tiêu đề dài mất chữ cuối vì khung bên dưới che (WEB-146)
 - **Triệu chứng:** vài trang trong 11 video có tiêu đề xuống dòng thứ hai, dòng đó nằm khuất sau bảng hoặc khung code. Bài 12.4 và 12.7 còn có hai khung chồng mép.
 - **Nguyên nhân:** `TieuDe` trong `canh.tsx` của từng bài (kho video) đặt cỡ chữ cố định, vị trí tuyệt đối. Tiêu đề cộng dòng phụ rộng hơn 1.700 px là tự xuống dòng.

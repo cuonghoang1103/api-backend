@@ -10,6 +10,15 @@ trước/sau): 4 chip **🔊 Đọc sai / vấp · 🤔 Chưa hiểu chỗ này 
 (mọi người, mới nhất trước, trạng thái + kết quả đối chiếu, "của bạn"); bấm mốc ⇒ tua video tới đó. Mục đích: điều phối
 sửa đúng BÀI, đúng VỊ TRÍ (tập video + câu lời đọc) — xem "Xử lý góp ý có mốc video" bên dưới.
 
+**Từ chat CuongMini (31/12/2026)** — nút **"Góp ý bài này"** trên ô hỏi (robot nổi + mục cuối bài, ai đăng nhập cũng
+dùng được, không cần Pro), **"Vẫn chưa rõ? Góp ý"** dưới mỗi câu trả lời, và **"Góp ý đoạn này"** khi bôi đen chữ trong
+bài. Form `GopYTrongChat.tsx` tự kèm câu đã hỏi / đoạn bôi đen / mốc video (bỏ được từng dòng), ghi vào CÙNG bảng với
+`nhanh: true`, danh sách dưới bài thêm ngay (sự kiện `gop-y-bai:moi`).
+
+**Xem và trả lời:** `/admin/gop-y?muc=bai-hoc` (mọi khoá, mặc định việc chưa xử lý). Lưu kết luận ⇒ người gửi nhận
+thông báo chuông mở đúng góp ý (`baoGopYKhoaDaXuLy`; trạng thái Mới / Đang đối chiếu / Ẩn và tự xử lý góp ý của mình thì
+không báo). Rà định kỳ không cần khoá: `GET /api/v1/courses/tat-ca/suggestions?trangThai=MOI,DANG_DOI_CHIEU`.
+
 Việc quan trọng nhất là **ĐỐI CHIẾU**: góp ý đó đã có trong bài chưa (bài nào), có đúng không, có đáng bổ sung không
 ⇒ lên kế hoạch nâng cấp khoá. Người đối chiếu đầu tiên là **Claude điều phối**, qua `scripts/gop-y/*`.
 
@@ -31,11 +40,13 @@ Việc quan trọng nhất là **ĐỐI CHIẾU**: góp ý đó đã có trong b
 | Tuyến | Ai | Ghi chú |
 |---|---|---|
 | `GET /api/v1/courses/:slug/suggestions` | ai cũng được (AI bên ngoài đọc ở đây) | `?trangThai=A,B&loai=&lessonId=&page=&limit=≤100&sapXep=moi\|phieu`; ẩn `AN` trừ admin; không lộ email |
+| `GET /api/v1/courses/tat-ca/suggestions` | ai cũng được | gộp mọi khoá đang công khai (không có khoá nháp / riêng admin) |
 | `GET /api/v1/courses/:slug/suggestions/dem` | ai cũng được | `{ tong, theoTrangThai }` |
 | `GET /api/v1/courses/:slug/suggestions/:id` | ai cũng được | link sâu `?id=` |
 | `POST /api/v1/courses/:slug/suggestions` | đăng nhập | `{ vaiTro, laAi?, tenAi?, loai, noiDung (10–5000), nguon? (http/https), lessonId?\|lessonSlug?, thoiDiemGiay? (0–86400), nguonVideo? (VI\|EN\|YT), tuSai? (≤300), nenDoc? (≤300) }` ⇒ 409 `GOP_Y_KHOA_TRUNG` nếu trùng nội dung trong khoá, 429 sau 5 góp ý/giờ. **`nhanh: true`** (ô trong trang học): bắt buộc `lessonId\|lessonSlug`; `noiDung` 0–2000 — trống được nếu có mốc hoặc `tuSai` (máy chủ tự soạn `Đọc sai "X" — nên đọc "Y" ở 3:12` / `Chưa hiểu ở 3:12`), còn không thì ≥ 3 ký tự; trần 20/giờ |
 | `POST /api/v1/courses/:slug/suggestions/:id/vote` | đăng nhập | bật/tắt "Tôi cũng thấy cần" ⇒ `{ daBau, soPhieu }` |
 | `GET /api/v1/admin/course-suggestions` | admin | mọi khoá, `?courseSlug=` |
+| `GET /api/v1/admin/course-suggestions/tong-quan` | admin | đếm theo trạng thái + khoá còn góp ý chờ |
 | `PATCH /api/v1/admin/course-suggestions/:id` | admin | `{ trangThai?, ketQuaDoiChieu?, bangChung?, nguoiDoiChieu? }` |
 | `GET/PATCH/POST /api/v1/internal/course-suggestions[/:id]` | `x-internal-token` | như trên; POST đăng dạng `AI_AGENT` (bắt buộc `tenAi`, `courseSlug`) |
 

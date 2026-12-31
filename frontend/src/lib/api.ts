@@ -7,7 +7,7 @@ import { gopLuotGoi } from './gopLuotGoi';
 import { cauQuaNhanh, giayPhaiCho, laTranChung } from './loiTam';
 import type { ApiResponse, AuthResponse, NoteFull, ChuongTrinhDaoTao } from '@/types';
 import type { ReactionType, ReactionBreakdown } from '@/types/social';
-import type { GopYKhoa, TrangGopYKhoa, GuiGopYKhoa, DoiChieuGopYKhoa } from '@/lib/gopYKhoa';
+import type { GopYKhoa, TongQuanGopYKhoa, TrangGopYKhoa, GuiGopYKhoa, DoiChieuGopYKhoa } from '@/lib/gopYKhoa';
 import type { DuAnTraVe, PhienBaoVe } from '@/lib/duAn';
 
 const DEFAULT_UPLOAD_CATEGORY = 'images';
@@ -2417,6 +2417,9 @@ export const courseSuggestionsApi = {
   // Admin — đổi trạng thái / ghi kết quả đối chiếu (requireAdmin + MFA step-up như mọi tuyến admin).
   review: (id: number, data: DoiChieuGopYKhoa) =>
     api.patch<{ success: boolean; data: GopYKhoa }>(`/admin/course-suggestions/${id}`, data),
+  adminList: (params: { trangThai?: string; loai?: string; courseSlug?: string; page?: number; limit?: number; sapXep?: 'moi' | 'phieu' }) =>
+    api.get<{ success: boolean; data: TrangGopYKhoa }>('/admin/course-suggestions', { params }),
+  adminTongQuan: () => api.get<{ success: boolean; data: TongQuanGopYKhoa }>('/admin/course-suggestions/tong-quan'),
 };
 
 // Dự án xuyên suốt khoá (21/11/2026) — src/routes/courseProject.routes.ts. Mọi lệnh ghi trả lại toàn bộ `DuAnTraVe`.
@@ -3146,7 +3149,7 @@ export type PrefSoundKind =
 export type PrefNotifyType =
   | 'NEW_POST' | 'NEW_REACTION' | 'NEW_COMMENT' | 'NEW_REPLY' | 'NEW_MENTION'
   | 'NEW_MESSAGE' | 'FRIEND_REQUEST' | 'FRIEND_ACCEPT' | 'NEW_FOLLOW'
-  | 'NOTE_SHARE' | 'NOTE_COMMENT' | 'NOTE_REPLY' | 'NOTE_MENTION' | 'HUB_SHARE' | 'ADMIN_ANNOUNCEMENT' | 'GAME_INVITE'
+  | 'NOTE_SHARE' | 'NOTE_COMMENT' | 'NOTE_REPLY' | 'NOTE_MENTION' | 'HUB_SHARE' | 'ADMIN_ANNOUNCEMENT' | 'GAME_INVITE' | 'FORUM'
   | 'WORK_INVITE' | 'WORK_ASSIGN' | 'WORK_COMMENT' | 'WORK_MENTION' | 'WORK_ALERT';
 
 export interface ServerPreferences {

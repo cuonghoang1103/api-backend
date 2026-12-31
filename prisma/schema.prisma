@@ -217,6 +217,12 @@ model User {
   advisorCommentReports       AdvisorCommentReport[]
   gamePlays                   GamePlay[]
   announcements               Announcement[]         @relation("AnnouncementAuthor")
+  forumTopics                 ForumTopic[]           @relation("ForumTopicAuthor")
+  forumReplies                ForumReply[]           @relation("ForumReplyAuthor")
+  forumApplications           ForumApplication[]     @relation("ForumApplicant")
+  forumThanks                 ForumThank[]           @relation("ForumThankUser")
+  forumMarks                  ForumMark[]            @relation("ForumMarkUser")
+  forumReports                ForumReport[]          @relation("ForumReportUser")
 
   cyberProfile   CyberProfile?
   cyberTasks     CyberTask[]
@@ -19143,4 +19149,163 @@ model KenhPodcast {
 
   @@unique([userId, url], map: "uk_kenh_podcast")
   @@map("kenh_podcast")
+}
+
+// ─── Diễn đàn: tìm nhóm đồ án (31/12/2026) ─────────────────────
+// Bài chia ô sẵn (không phải một khối chữ) để bài nào hiện ra cũng gọn. Số thành viên = have + tổng filled của các vị trí, không lưu riêng.
+model ForumTopic {
+  id           Int       @id @default(autoincrement())
+  authorId     Int       @map("author_id")
+  title        String    @db.VarChar(140)
+  subject      String    @db.VarChar(20)
+  city         String?   @db.VarChar(60)
+  hours        String?   @db.VarChar(40)
+  meet         String?   @db.VarChar(80)
+  deadline     DateTime? @db.Date
+  have         Int       @default(1)
+  intro        String    @db.Text
+  teamInfo     String?   @map("team_info") @db.Text
+  workInfo     String?   @map("work_info") @db.Text
+  goal         String?   @db.Text
+  applyInfo    String?   @map("apply_info") @db.Text
+  // OPEN | CLOSED
+  status       String    @default("OPEN") @db.VarChar(10)
+  hiddenAt     DateTime? @map("hidden_at")
+  hiddenReason String?   @map("hidden_reason") @db.VarChar(200)
+  replyCount   Int       @default(0) @map("reply_count")
+  activeAt     DateTime  @default(now()) @map("active_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  author       User               @relation("ForumTopicAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  roles        ForumRole[]
+  replies      ForumReply[]
+  applications ForumApplication[]
+  thanks       ForumThank[]
+  marks        ForumMark[]
+  reports      ForumReport[]
+
+  @@index([hiddenAt, status, activeAt(sort: Desc)], name: "idx_forum_topic_list")
+  @@index([authorId, createdAt], name: "idx_forum_topic_author")
+  @@index([subject], name: "idx_forum_topic_subject")
+  @@map("forum_topics")
+}
+
+model ForumRole {
+  id       Int     @id @default(autoincrement())
+  topicId  Int     @map("topic_id")
+  // FE | BE | MOBILE | DESIGN | MARKETING | BA | TEST | AI | OTHER
+  code     String  @db.VarChar(12)
+  name     String? @db.VarChar(60)
+  slots    Int     @default(1)
+  filled   Int     @default(0)
+  priority Boolean @default(false)
+  needs    String? @db.Text
+  position Int     @default(0)
+
+  topic        ForumTopic         @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  applications ForumApplication[]
+
+  @@index([topicId], name: "idx_forum_role_topic")
+  @@index([code], name: "idx_forum_role_code")
+  @@map("forum_roles")
+}
+
+model ForumReply {
+  id           Int       @id @default(autoincrement())
+  topicId      Int       @map("topic_id")
+  authorId     Int       @map("author_id")
+  body         String    @db.Text
+  hiddenAt     DateTime? @map("hidden_at")
+  hiddenReason String?   @map("hidden_reason") @db.VarChar(200)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  topic   ForumTopic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  author  User          @relation("ForumReplyAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  thanks  ForumThank[]
+  reports ForumReport[]
+
+  @@index([topicId, id], name: "idx_forum_reply_topic")
+  @@index([authorId, createdAt], name: "idx_forum_reply_author")
+  @@map("forum_replies")
+}
+
+// Lời nhắn ứng tuyển chỉ người đăng bài, chính người gửi và admin đọc được.
+model ForumApplication {
+  id        Int       @id @default(autoincrement())
+  topicId   Int       @map("topic_id")
+  roleId    Int       @map("role_id")
+  userId    Int       @map("user_id")
+  message   String    @db.VarChar(1000)
+  // PENDING | ACCEPTED | DECLINED
+  status    String    @default("PENDING") @db.VarChar(10)
+  createdAt DateTime  @default(now()) @map("created_at")
+  decidedAt DateTime? @map("decided_at")
+
+  topic ForumTopic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  role  ForumRole  @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  user  User       @relation("ForumApplicant", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([topicId, userId], name: "uk_forum_application")
+  @@index([userId, createdAt], name: "idx_forum_application_user")
+  @@index([roleId], name: "idx_forum_application_role")
+  @@map("forum_applications")
+}
+
+// Cảm ơn bài (replyId null) hoặc một trả lời. Khoá chống trùng là target: "t12" / "r34" (UNIQUE với cột null không chặn được trùng).
+model ForumThank {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  topicId   Int      @map("topic_id")
+  replyId   Int?     @map("reply_id")
+  target    String   @db.VarChar(16)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user  User        @relation("ForumThankUser", fields: [userId], references: [id], onDelete: Cascade)
+  topic ForumTopic  @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  reply ForumReply? @relation(fields: [replyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, target], name: "uk_forum_thank")
+  @@index([topicId], name: "idx_forum_thank_topic")
+  @@index([replyId], name: "idx_forum_thank_reply")
+  @@map("forum_thanks")
+}
+
+model ForumMark {
+  topicId Int     @map("topic_id")
+  userId  Int     @map("user_id")
+  follow  Boolean @default(false)
+  saved   Boolean @default(false)
+
+  topic ForumTopic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  user  User       @relation("ForumMarkUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([topicId, userId])
+  @@index([userId], name: "idx_forum_mark_user")
+  @@map("forum_marks")
+}
+
+model ForumReport {
+  id         Int       @id @default(autoincrement())
+  topicId    Int       @map("topic_id")
+  replyId    Int?      @map("reply_id")
+  target     String    @db.VarChar(16)
+  userId     Int       @map("user_id")
+  // SPAM | SCAM | ABUSE | WRONG_PLACE | OTHER
+  reason     String    @db.VarChar(20)
+  note       String?   @db.VarChar(500)
+  createdAt  DateTime  @default(now()) @map("created_at")
+  resolvedAt DateTime? @map("resolved_at")
+  resolvedBy Int?      @map("resolved_by")
+
+  topic ForumTopic  @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  reply ForumReply? @relation(fields: [replyId], references: [id], onDelete: Cascade)
+  user  User        @relation("ForumReportUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, target], name: "uk_forum_report")
+  @@index([resolvedAt, createdAt], name: "idx_forum_report_open")
+  @@index([topicId], name: "idx_forum_report_topic")
+  @@index([replyId], name: "idx_forum_report_reply")
+  @@map("forum_reports")
 }

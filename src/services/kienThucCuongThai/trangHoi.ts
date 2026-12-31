@@ -86,6 +86,7 @@ export const TRANG_HOI: Readonly<Record<string, readonly string[]>> = {
   '/music/khong-gian': ['không gian học và thư giãn', 'tiếng mưa để ngồi học', 'âm thanh nền tập trung học', 'study space with ambient sound'],
   '/academy/tu-van-nganh': ['tư vấn chọn ngành hẹp fpt', 'nên chọn chuyên ngành hẹp nào ở fpt', 'which fpt specialisation should i pick'],
   '/code-lab/phong-lab': ['tự lập lộ trình thực hành code', 'phòng lab của tôi', 'đặt mục tiêu số dòng code', 'my lab rooms'],
+  '/forum/tim-nhom/dang': ['đăng bài tìm nhóm đồ án', 'viết bài tuyển thành viên nhóm', 'post a team request'],
   '/code-lab/phong-van': ['luyện thuật toán kiểu leetcode', 'luyện đề code phỏng vấn', 'coding interview practice'],
   '/code-lab/su-co': ['xem lỗi người khác từng gặp khi code', 'chia sẻ sự cố khi code', 'bảng sự cố và lỗi', 'common bugs other learners hit'],
   '/cv/import': ['nhập cv có sẵn vào', 'đưa cv cũ lên web', 'import my existing cv'],

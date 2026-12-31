@@ -1130,6 +1130,7 @@ for route in \
     snippets \
     video-categories \
     announcements \
+    forum/topics \
     my-language \
     finance/wallets \
     interview/tracks \

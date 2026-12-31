@@ -32,6 +32,7 @@ import HoiAICauLuyen from '@/components/academy/HoiAICauLuyen';
 import { cauHoiSlide, khoaCacheSlide, type Slide } from '@/components/academy/docSlide';
 import TinNhanGiaSu from '@/components/academy/giaSu/TinNhanGiaSu';
 import KhungSoanGiaSu from '@/components/academy/giaSu/KhungSoanGiaSu';
+import GopYTrongChat from '@/components/courses/gop-y/GopYTrongChat';
 import { cauHienThi } from '@/components/academy/giaSu/cauHienThi';
 import { CHU_GIA_SU, useChuGiaSu } from '@/components/academy/giaSu/chuGiaSu';
 import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
@@ -65,11 +66,16 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
   const phien = useHoiCauLuyenStore((s) => s.phien);
   const [the, datThe] = useState<'cau' | 'bai'>('cau');
   useEffect(() => { if (phien?.khoa) datThe('cau'); }, [phien?.khoa]);
+  /* Bấm "Góp ý đoạn này" lúc đang luyện quiz ⇒ sang thẻ Bài học, nơi có form. */
+  const gopYMo = useGiaSuBaiStore((s) => s.gopY?.noi === 'robot' && s.gopY.lessonId === bai.lessonId);
+  useEffect(() => { if (gopYMo) datThe('bai'); }, [gopYMo]);
   const cauPhien = phien ? phien.dsCau[phien.idx] : undefined;
 
   const g = useGiaSuBai({ lessonId: bai.lessonId, nhanCauCho: 'robot' });
   const { turns, asking, hoi, hoiTiengAnh, hoiLaiMoi, nhoLaiCauCu, ghim, coVideo, videoBai } = g;
   const datGhim = useGiaSuBaiStore((s) => s.datGhim);
+  const datGopY = useGiaSuBaiStore((s) => s.datGopY);
+  const gopY = isAuthed && bai.courseSlug ? <GopYTrongChat courseSlug={bai.courseSlug} lessonId={bai.lessonId} noi="robot" /> : null;
   const faq = useFaqGiaSu(`/courses/lessons/${bai.lessonId}/ai/asks`, bai.lessonId);
 
   const cuoi = turns[turns.length - 1];
@@ -145,6 +151,7 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
             </>
           )}
         </div>
+        {gopY}
       </div>
     );
   }
@@ -277,12 +284,14 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
           onTiengAnh={hoiTiengAnh}
           onHoiLaiMoi={hoiLaiMoi}
           onHuy={g.huyHoi}
+          onGopY={gopY ? (cauHoi) => datGopY({ lessonId: bai.lessonId, noi: 'robot', ...(cauHoi ? { cauHoi } : {}) }) : undefined}
         />
         {g.biChan && <HetLuot loi={g.biChan.loi} coTep={g.biChan.coAnh} onDungTiep={g.dungTiep} />}
         <div ref={cuoiRef} />
       </div>
 
       <TuyetKhung lan={asking ? 0 : turns.length} />
+      {gopY}
       <KhungSoanGiaSu
         duoi={co ? <ChonModel khoa={asking} /> : undefined}
         question={g.question}

@@ -42,7 +42,7 @@ export const ALL_NOTIFY_TYPES: NotifyType[] = [
   'FRIEND_REQUEST', 'FRIEND_ACCEPT', 'NEW_FOLLOW',
   'NOTE_SHARE', 'NOTE_COMMENT', 'NOTE_REPLY', 'NOTE_MENTION', 'HUB_SHARE', 'NEW_POST', 'ADMIN_ANNOUNCEMENT',
   'WORK_INVITE', 'WORK_ASSIGN', 'WORK_COMMENT', 'WORK_MENTION', 'WORK_ALERT',
-  'GAME_INVITE',
+  'GAME_INVITE', 'FORUM',
 ];
 
 export interface NotifyTypeMeta {
@@ -74,6 +74,7 @@ export const NOTIFY_TYPE_META: Record<NotifyType, NotifyTypeMeta> = {
   WORK_MENTION: { label: 'CT Work: mentioned', description: 'Someone @mentioned you in an issue', icon: 'AtSign' },
   WORK_ALERT: { label: 'CT Work: alerts', description: 'Automation rules and due-date reminders', icon: 'Bell' },
   GAME_INVITE: { get label() { return dich('Lời mời chơi đối kháng', 'Game invitations'); }, get description() { return dich('Bạn bè mời bạn vào phòng cờ / bài khi bạn đang offline', 'A friend invites you to a board or card game while you are offline'); }, icon: 'UserPlus' },
+  FORUM: { get label() { return dich('Diễn đàn tìm nhóm', 'Team forum'); }, get description() { return dich('Có người ứng tuyển, trả lời, hoặc nhóm trả lời đơn của bạn', 'Someone applied, replied, or a team answered your application'); }, icon: 'MessageSquare' },
 };
 
 export interface SoundKindMeta {

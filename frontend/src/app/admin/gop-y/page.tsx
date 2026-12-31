@@ -3,7 +3,7 @@
 /**
  * /admin/gop-y (08/11/2026) — mọi góp ý, báo lỗi và lượt chấm sao của người dùng.
  * Lọc theo trạng thái/loại, tìm chữ, mở một góp ý để đổi trạng thái, TRẢ LỜI (người gửi thấy ở /gop-y +
- * nhận thông báo chuông) và ghi chú nội bộ. Góp ý mới cũng vào Hộp thư (/admin/thong-bao) + Telegram + email.
+ * nhận thông báo chuông) và ghi chú nội bộ. Mục thứ hai `?muc=bai-hoc`: góp ý cho bài học của mọi khoá. Góp ý mới cũng vào Hộp thư (/admin/thong-bao) + Telegram + email.
  */
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -13,8 +13,9 @@ import {
   Reply, StickyNote, ChevronLeft, ChevronRight, Monitor, Mail,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { adminGopYApi, type GopYAdmin, type ThongKeGopY, type TrangThaiGopY } from '@/lib/api';
+import { adminGopYApi, courseSuggestionsApi, type GopYAdmin, type ThongKeGopY, type TrangThaiGopY } from '@/lib/api';
 import { cn } from '@/lib/utils';
+import GopYBaiHocAdmin from '@/components/admin/GopYBaiHocAdmin';
 
 const LOAI: Record<string, { ten: string; icon: typeof Bug; mau: string }> = {
   BUG: { ten: 'Báo lỗi', icon: Bug, mau: 'text-rose-300' },
@@ -264,6 +265,27 @@ function TrangAdminGopY() {
   );
 }
 
+function HaiMuc() {
+  const router = useRouter();
+  const baiHoc = useSearchParams().get('muc') === 'bai-hoc';
+  const [choBaiHoc, setChoBaiHoc] = useState(0);
+  useEffect(() => { courseSuggestionsApi.adminTongQuan().then((r) => setChoBaiHoc(r.data.data.chuaXuLy)).catch(() => {}); }, []);
+  return (
+    <div className="space-y-4">
+      <div className="flex gap-1 border-b border-white/[0.08]" role="tablist" aria-label="Loại góp ý">
+        {([[false, 'Trang web', 0], [true, 'Bài học', choBaiHoc]] as const).map(([la, ten, so]) => (
+          <button key={ten} type="button" role="tab" aria-selected={baiHoc === la}
+            onClick={() => router.replace(la ? '/admin/gop-y?muc=bai-hoc' : '/admin/gop-y', { scroll: false })}
+            className={cn('-mb-px min-h-[40px] border-b-2 px-4 text-[14px] font-semibold', baiHoc === la ? 'border-indigo-400 text-text-primary' : 'border-transparent text-text-muted hover:text-text-primary')}>
+            {ten}{so > 0 && <span className="ml-1.5 rounded-full bg-indigo-500/20 px-1.5 py-0.5 text-[11.5px] text-indigo-200">{so}</span>}
+          </button>
+        ))}
+      </div>
+      {baiHoc ? <GopYBaiHocAdmin onDem={setChoBaiHoc} /> : <TrangAdminGopY />}
+    </div>
+  );
+}
+
 export default function Page() {
-  return <Suspense fallback={null}><TrangAdminGopY /></Suspense>;
+  return <Suspense fallback={null}><HaiMuc /></Suspense>;
 }

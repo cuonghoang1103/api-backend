@@ -14,6 +14,11 @@ import G02_2 from './kfk-02-2.mjs';
 import G02_3 from './kfk-02-3.mjs';
 import G02_4 from './kfk-02-4.mjs';
 import G02_5 from './kfk-02-5.mjs';
+import G03_1 from './kfk-03-1.mjs';
+import G03_2 from './kfk-03-2.mjs';
+import G03_3 from './kfk-03-3.mjs';
+import G03_4 from './kfk-03-4.mjs';
+import G03_5 from './kfk-03-5.mjs';
 
 export const GIANG = {
   'kafka-0-1-mo-hinh': G00_1,
@@ -31,4 +36,9 @@ export const GIANG = {
   'kafka-2-3-acks-retry': G02_3,
   'kafka-2-4-idempotent-batch': G02_4,
   'kafka-2-5-lab': G02_5,
+  'kafka-3-1-consumer-co-ban': G03_1,
+  'kafka-3-2-consumer-group': G03_2,
+  'kafka-3-3-commit-offset': G03_3,
+  'kafka-3-4-rebalance': G03_4,
+  'kafka-3-5-lab': G03_5,
 };

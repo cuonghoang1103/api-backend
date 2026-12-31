@@ -1,4 +1,4 @@
-import { bai, h, p, loi, bang, chay, link, soDo } from './_chung.mjs';
+import { bai, h, p, loi, bang, chay, link, soDo, mau } from './_chung.mjs';
 
 export const bai66 = bai({
   lead: ["The LabFlow assistant loses its primary model halfway through an answer. A developer proposes retrying on a second provider, but the visitor has already read a cancellation deadline and the request contains a private note. You’ll design a gateway that knows when to switch, when to stop and what it may reuse.", "Trợ lý LabFlow mất kết nối với model chính khi đang trả lời dở. Một bạn đề nghị thử lại ở nhà cung cấp thứ hai, nhưng khách đã đọc thấy hạn huỷ phòng và lời gọi có ghi chú riêng. Bạn sẽ thiết kế gateway biết khi nào được chuyển tuyến, khi nào phải dừng và có thể dùng lại thông tin nào."],
@@ -7,12 +7,24 @@ export const bai66 = bai({
       "Một địa chỉ cho nhiều dịch vụ"),
     p("A gateway is the entry point that receives a request, checks who may make it and chooses a destination. The application can ask for the booking assistant by a stable name while operators change the actual model behind that name. This gives the team one place to enforce a rule that would otherwise have to be copied into every client.",
       "Gateway là đầu mối nhận lời gọi, kiểm tra ai được phép gọi và chọn đích đến. Ứng dụng có thể gọi trợ lý đặt phòng bằng một tên ổn định trong khi người vận hành đổi model thật phía sau. Nhóm nhờ đó có một chỗ thực thi quy định vốn phải chép vào từng ứng dụng gọi."),
-    p("LiteLLM is an example of a gateway that can present a common API across providers and self-hosted models. The deployment described here is for reading only, untested. Define a route for the private assistant and a separate route for public questions. For each destination check the conversation format, streaming behaviour and whether it can honour the required output structure.",
-      "LiteLLM là ví dụ gateway có thể đưa ra một API chung cho nhiều nhà cung cấp và model tự host. Phần triển khai ở đây chỉ để đọc hiểu, chưa chạy. Bạn cần định nghĩa tuyến riêng cho trợ lý xử lý dữ liệu kín và tuyến cho câu hỏi công khai. Với mỗi đích, kiểm tra định dạng hội thoại, cách gửi dần và khả năng giữ cấu trúc đầu ra bắt buộc."),
+    p("The following LiteLLM 1.116.0 configuration is for reading only, untested. It gives the public assistant two destinations. The names and addresses are examples, and the private assistant stays on a separate route with no external fallback.",
+      "Cấu hình LiteLLM 1.116.0 dưới đây chỉ để đọc hiểu, chưa chạy. Trợ lý công khai có hai nơi nhận yêu cầu. Tên và địa chỉ đều là ví dụ, còn trợ lý xử lý dữ liệu kín đi theo tuyến riêng không có dự phòng ra ngoài."),
+    mau('yaml', `model_list:
+  - model_name: public
+    litellm_params:
+      model: openai/labflow
+      api_base: http://worker.example/v1
+  - model_name: public-backup
+    litellm_params:
+      model: openai/labflow-backup
+      api_base: https://backup.example/v1
+litellm_settings:
+  fallbacks:
+    - public: [public-backup]`),
     soDo("A[Authenticated request] --> B[Check permitted routes]; B --> C[Look for reusable answer]; C --> D[Reserve budget]; D --> E[Call primary]; E --> F[Retry only if eligible]",
       "A[Lời gọi đã xác thực] --> B[Kiểm tuyến được phép]; B --> C[Tìm câu trả lời dùng lại được]; C --> D[Giữ ngân sách]; D --> E[Gọi tuyến chính]; E --> F[Chỉ thử lại khi đủ điều kiện]"),
-    p("A route is a decision made for the entire assembled request. If the application adds a private note, the gateway needs a trustworthy classification from the service that assembled it. A value supplied by the browser alone could let a visitor label a private conversation public. Keep the classification with the request through every attempt.",
-      "Tuyến được quyết định cho toàn bộ lời gọi sau khi ghép. Nếu ứng dụng thêm ghi chú riêng, gateway cần phân loại đáng tin cậy từ dịch vụ đã ghép nội dung. Chỉ dựa vào giá trị trình duyệt gửi lên có thể cho phép khách gắn nhãn công khai cho cuộc trò chuyện riêng. Giữ phân loại đi cùng yêu cầu qua mọi lần thử."),
+    p("Under <code>model_list</code>, the first name sends public questions to the local server and the second names the backup. The <code>fallbacks</code> rule connects only those two routes. For each virtual key issued to a client, set <code>max_budget</code> and <code>budget_duration</code> to limit spending over a period. The application must classify the assembled prompt before it can select the public route.",
+      "Trong <code>model_list</code>, tên đầu đưa câu hỏi công khai tới máy nội bộ, tên thứ hai chỉ nơi dự phòng. Quy tắc <code>fallbacks</code> chỉ nối hai tuyến ấy. Khi cấp khoá ảo cho ứng dụng gọi, đặt <code>max_budget</code> và <code>budget_duration</code> để giới hạn tiền trong một kỳ. Ứng dụng phải phân loại prompt đã ghép xong mới được chọn tuyến công khai."),
     h("What counts as a recoverable failure?",
       "Lỗi nào có thể thử lại?"),
     p("Fallback means using a different eligible destination when the first one fails. A temporary outage before any text arrives is a plausible reason. An invalid message needs correction, and a refusal to disclose a booking should remain a refusal. Otherwise a chain of providers can become a way to bypass the original access decision.",
@@ -47,8 +59,8 @@ for case in [(False, False, 12, 3, 8), (True, False, 12, 3, 8),
 staff 9
 stop stream 9
 budget stop 7`, 'python'),
-    p("The function deducts the first attempt even if it failed. It checks whether text has appeared before checking privacy and the remaining budget. Only the first row reaches the backup. In the last row the remaining seven units cannot cover the reservation, so the gateway stops without spending them.",
-      "Hàm trừ tiền lần đầu kể cả khi lần đó thất bại. Nó kiểm tra đã hiện chữ chưa trước khi xét quyền riêng tư và ngân sách còn lại. Chỉ dòng đầu tới được tuyến dự phòng. Ở dòng cuối, bảy đơn vị còn lại không đủ để giữ chỗ nên gateway dừng mà chưa tiêu khoản ấy."),
+    p("Take the first tuple. The function subtracts three from twelve, checks that the stream has not started and that the question is public, then reserves eight of the nine remaining units. The next two tuples each fail a different check. In the last one, seven units remain, so the gateway stops without spending them.",
+      "Bạn thử lần theo bộ đầu tiên. Hàm lấy mười hai trừ ba, kiểm tra chưa gửi chữ và câu hỏi là công khai rồi giữ tám trong chín đơn vị còn lại. Hai bộ tiếp theo mỗi bộ trượt một phép kiểm khác nhau. Đến bộ cuối chỉ còn bảy đơn vị nên gateway dừng mà chưa tiêu khoản ấy."),
     p("A timeout makes the accounting less certain. If the provider has yet to report usage, keep the reservation pending and settle it when the record arrives. Releasing it immediately can give the user a second budget for work that has already been billed. A separate deadline for the whole request also keeps two slow attempts from doubling the wait a visitor agreed to tolerate.",
       "Khi quá hạn, việc tính tiền khó chắc chắn hơn. Nếu nhà cung cấp chưa báo mức dùng, giữ khoản dự phòng ở trạng thái chờ và quyết toán khi có bản ghi. Trả lại ngay có thể cấp thêm ngân sách cho công việc đã tính tiền. Một hạn chót chung cho cả lời gọi cũng giúp hai lần thử chậm không làm khách đợi gấp đôi thời gian đã thoả thuận."),
     h("When two similar questions need different answers",
@@ -59,6 +71,10 @@ budget stop 7`, 'python'),
       "Trước hết giới hạn tìm kiếm trong cùng khách hàng, phạm vi quyền, bản quy định và tác vụ. Sau đó xác nhận các đối tượng như phòng và ngày trước khi trả lời. Thời hạn ngắn giới hạn tuổi mục đệm, còn đổi bản quy định giúp loại đáp án cũ ngay. Với trạng thái còn phòng theo thời gian thực, tôi sẽ hỏi dịch vụ đặt phòng mỗi lần."),
     p("For every attempt, record the route, elapsed time, reason for switching and final disposition. These fields let an operator distinguish an outage from a budget stop without storing the private note itself.",
       "Với mỗi lần thử, ghi tuyến, thời gian đã qua, lý do chuyển và kết quả cuối. Các trường này giúp người vận hành phân biệt sự cố với việc chạm trần mà không cần lưu ghi chú riêng."),
+    p("On 24 March 2026, malicious code appeared in LiteLLM releases 1.82.7 and 1.82.8 on PyPI. On 21 October it happened again in 1.107.0. A gateway can read several providers’ credentials, so one compromised installation can expose them all.",
+      "Ngày 24/03/2026, mã độc xuất hiện trong hai bản LiteLLM 1.82.7 và 1.82.8 trên PyPI. Đến 21/10, sự cố lặp lại với bản 1.107.0. Gateway đọc được thông tin xác thực của nhiều nhà cung cấp nên chỉ một lần cài bản bị chèn mã cũng có thể làm lộ tất cả."),
+    p("Pin the release and image digest, and read the security notices before upgrading. If a machine ever ran one of those releases, rotate every credential it could read. An unattended job that always installs the newest release would bypass that review.",
+      "Bạn ghim phiên bản và mã băm ảnh rồi đọc thông báo bảo mật trước khi nâng cấp. Nếu máy từng chạy một trong các bản trên, hãy thay toàn bộ khoá mà máy đọc được. Tác vụ tự cài bản mới nhất sẽ bỏ qua bước duyệt này."),
     loi("The team increases the cache hit rate by lowering the similarity threshold. The dashboard improves while visitors start getting answers for another date. Review a sample of actual hits against current facts and count incorrect reuse alongside the savings.",
       "Nhóm hạ ngưỡng tương đồng để tăng tỷ lệ tìm thấy trong đệm. Bảng giám sát đẹp hơn nhưng khách bắt đầu nhận câu trả lời dành cho ngày khác. Lấy mẫu các lượt dùng lại thật để so với dữ kiện hiện hành rồi đếm cả lỗi dùng nhầm bên cạnh khoản tiết kiệm."),
   ],
@@ -110,6 +126,11 @@ miss A R2 2 guest`, 'python'),
   ],
   tiep: link("mlops-llmops", "mlops-7-1-khi-nao-fine-tune", "7.1 — When to fine-tune", "7.1 — Khi nào nên fine-tune"),
   lien: [
+    ["<a href=\"https://docs.litellm.ai/docs/proxy/reliability\">LiteLLM · Fallbacks</a>", "<a href=\"https://docs.litellm.ai/docs/proxy/reliability\">LiteLLM · Fallbacks</a>"],
+    ["<a href=\"https://docs.litellm.ai/docs/proxy/users\">LiteLLM · Budgets</a>", "<a href=\"https://docs.litellm.ai/docs/proxy/users\">LiteLLM · Budgets</a>"],
+    ["<a href=\"https://docs.litellm.ai/blog/security-update-march-2026\">LiteLLM · March 2026</a>", "<a href=\"https://docs.litellm.ai/blog/security-update-march-2026\">LiteLLM · March 2026</a>"],
+    ["<a href=\"https://docs.litellm.ai/blog\">LiteLLM · October 2026</a>", "<a href=\"https://docs.litellm.ai/blog\">LiteLLM · October 2026</a>"],
+
     link("llm-apps", "llm-6-3-rate-limit", "Rate limits", "Giới hạn tần suất"),
     link("llm-apps", "llm-7-2-phong-thu", "Application safeguards", "Phòng thủ ở ứng dụng"),
   ],

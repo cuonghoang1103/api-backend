@@ -1,4 +1,4 @@
-import { bai, h, p, loi, bang, chay, link, soDo } from './_chung.mjs';
+import { bai, h, p, loi, bang, chay, link, soDo, mau } from './_chung.mjs';
 
 export const bai76 = bai({
   lead: ["LabFlow has one assistant for booking visitors and another for staff who handle support tickets. Both use the same language model and a different learned update. The team wants to share a GPU without letting visitors receive staff replies. You’ll design the routing and retirement rules for those updates.", "LabFlow có một trợ lý cho khách đặt phòng và một trợ lý cho nhân viên xử lý phiếu hỗ trợ. Cả hai dùng cùng model ngôn ngữ nhưng có phần cập nhật đã học khác nhau. Nhóm muốn dùng chung GPU mà không để khách nhận câu trả lời dành cho nhân viên. Bạn sẽ thiết kế quy tắc định tuyến và gỡ các bản cập nhật ấy."],
@@ -45,16 +45,21 @@ base [2, 3]`, 'python'),
       "Phiên bản gốc mới khiến phân biệt này đặc biệt quan trọng. Giả sử đội nền tảng thay base1 bằng base2 để cải thiện tiếng Việt. Adapter đặt phòng vẫn trỏ tới base1 nên chỉ một lần đổi model chung có thể âm thầm ảnh hưởng mọi khách hàng. Lập danh sách tương thích cho base2, đánh giá từng adapter trên tác vụ riêng rồi chuyển từng cặp đã duyệt. Giữ model cũ sẵn dùng khi các cặp còn lại vẫn phụ thuộc nó."),
     h("Loading and retiring an update",
       "Nạp và gỡ một bản cập nhật"),
-    p("The vLLM deployment discussion is for reading only, untested here. Check the installed engine’s support for multiple adapters, maximum ranks and simultaneous active adapters. Some configurations allow runtime loading and unloading. Keep those operations behind a trusted administrative boundary and accept only packages from the approved registry.",
-      "Phần triển khai vLLM chỉ để đọc hiểu, chưa chạy ở đây. Kiểm tra engine đã cài có hỗ trợ nhiều adapter, hạng tối đa và số adapter hoạt động đồng thời ra sao. Một số cấu hình cho phép nạp và gỡ lúc chạy. Đặt thao tác ấy sau ranh giới quản trị đáng tin cậy và chỉ nhận gói từ registry đã duyệt."),
-    p("Before switching the booking alias, load the replacement and send a synthetic missing-room question. If it passes, route new requests to the replacement while the old one finishes existing conversations. Count active references to the old revision and unload it only after the last one leaves. Coordinate these actions across workers so a late request cannot acquire a retired version.",
-      "Trước khi đổi tên trỏ của tuyến đặt phòng, nạp bản thay thế rồi gửi câu giả lập thiếu phòng. Nếu đạt, chuyển lượt mới sang bản thay thế trong khi bản cũ hoàn thành hội thoại đang chạy. Đếm tham chiếu đang dùng bản cũ rồi chỉ gỡ sau khi lượt cuối rời đi. Phối hợp các tiến trình để yêu cầu đến muộn không lấy được bản đã nghỉ."),
-    p("The GPU also needs space for the active adapters, their working buffers and conversation caches. If the service keeps evicting a popular adapter to load a rare one, visitors may wait for repeated transfers. Measure the wait for a cold adapter separately from the typical warm request and consider reserving space for frequently used tasks.",
-      "GPU còn cần chỗ cho adapter đang hoạt động, vùng làm việc và bộ đệm hội thoại. Nếu dịch vụ cứ đẩy adapter phổ biến ra để nạp bản hiếm, khách có thể phải chờ chuyển dữ liệu nhiều lần. Đo riêng thời gian chờ adapter chưa nạp với lượt thông thường đã nạp sẵn và cân nhắc dành chỗ cho tác vụ hay dùng."),
+    p("The following vLLM 0.36.0 command is for reading only, untested. It starts a server with one approved adapter already declared. Substitute the exact base revision and check that the directory contains the adapter evaluated with that base.",
+      "Lệnh vLLM 0.36.0 dưới đây chỉ để đọc hiểu, chưa chạy. Nó khởi động máy chủ với một adapter đã duyệt được khai báo trước. Bạn thay đúng phiên bản model gốc rồi kiểm thư mục có chứa adapter đã đánh giá cùng bản ấy."),
+    mau('bash', `vllm serve <model-gốc> --enable-lora \\
+  --lora-modules labflow-v3=/adapters/labflow-v3 \\
+  --max-loras 2 --max-cpu-loras 8 --max-lora-rank 16`),
+    p("The first line enables LoRA for the base. The second maps the name labflow-v3 to its directory, so the gateway can select it through the request’s <code>model</code> field. The last line allows two adapters in a batch and eight in CPU memory. Set <code>--max-lora-rank</code> at least as high as the largest adapter rank. Reserving much more than needed wastes memory.",
+      "Dòng đầu bật LoRA cho model gốc. Dòng hai nối tên labflow-v3 với thư mục để gateway chọn qua trường <code>model</code> của lời gọi. Dòng cuối cho phép hai adapter trong một lô và tám trong bộ nhớ CPU. Đặt <code>--max-lora-rank</code> ít nhất bằng hạng lớn nhất của các adapter. Đặt dư quá nhiều sẽ phí bộ nhớ."),
+    p("Runtime loading requires <code>VLLM_ALLOW_RUNTIME_LORA_UPDATING=True</code>. The documentation warns against enabling it in production except in a fully trusted, isolated environment. For LabFlow, declare the adapter at startup and replace workers one at a time. Route new requests only after the replacement passes a test question, and let the old worker finish its streams before retiring it.",
+      "Muốn nạp lúc chạy phải bật <code>VLLM_ALLOW_RUNTIME_LORA_UPDATING=True</code>. Tài liệu cảnh báo tránh bật trên production trừ môi trường cô lập và tin cậy hoàn toàn. Với LabFlow, bạn khai báo adapter lúc khởi động rồi thay từng tiến trình. Chỉ chuyển lượt mới khi bản thay thế trả lời đúng câu thử, còn tiến trình cũ gửi xong các luồng mới được gỡ."),
     p("Now consider a failed load on one worker. If the router sends every request to that worker as soon as the registry changes, some visitors receive errors while others succeed. Wait for each worker to report the loaded revision and pass the same short check. Route only to ready workers, and hold the switch if the ready group cannot handle the expected load.",
       "Giờ xét trường hợp một tiến trình nạp thất bại. Nếu bộ định tuyến gửi yêu cầu tới tiến trình đó ngay khi registry đổi, một số khách gặp lỗi trong khi những người khác vẫn thành công. Đợi từng tiến trình báo phiên bản đã nạp và qua cùng phép kiểm ngắn. Chỉ gửi tới tiến trình sẵn sàng, hoãn chuyển nếu nhóm sẵn sàng chưa đủ sức chịu tải dự kiến."),
     p("A useful incident record includes the selected base, adapter and worker for each request. That lets you tell whether a wrong answer followed a particular adapter revision or appeared only on one machine with a stale deployment.",
       "Bản ghi sự cố hữu ích cần có model gốc, adapter và tiến trình đã chọn cho từng lời gọi. Nhờ vậy bạn biết câu trả lời sai đi theo phiên bản adapter nào hay chỉ xuất hiện trên một máy đang chạy bản cũ."),
+    p("Suppose the team has only one GPU and cannot keep both revisions loaded during the switch. In that case, stop admitting new work, let the active requests finish and replace the worker during a quiet period. A brief planned pause gives the operator time to verify the replacement without interrupting a visitor halfway through a booking question.",
+      "Giả sử nhóm chỉ có một GPU và không thể giữ cả hai bản trong bộ nhớ lúc chuyển. Bạn ngừng nhận việc mới, đợi các lượt đang chạy xong rồi thay tiến trình vào giờ vắng. Một quãng dừng ngắn có kế hoạch cho người vận hành thời gian kiểm bản thay thế mà không ngắt ngang câu hỏi đặt phòng của khách."),
     loi("The team keys its response cache only by the question because all tasks share the same base. A support summary can then appear in the visitor interface. Include access scope, task and resolved adapter revision in the cache decision, and keep private support material out of shared entries.",
       "Nhóm chỉ lấy câu hỏi làm khoá bộ đệm câu trả lời vì mọi tác vụ dùng chung model gốc. Bản tóm tắt hỗ trợ có thể hiện trong giao diện khách. Đưa phạm vi truy cập, tác vụ và phiên bản adapter đã tra vào quyết định dùng đệm, đồng thời giữ nội dung hỗ trợ riêng tư khỏi mục dùng chung."),
   ],
@@ -114,6 +119,8 @@ busy`, 'python'),
   ],
   tiep: link("mlops-llmops", "mlops-8-1-loai-drift", "8.1 — Kinds of drift", "8.1 — Các kiểu trôi dạt"),
   lien: [
+    ["<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/features/lora.md\">vLLM · LoRA</a>", "<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/features/lora.md\">vLLM · LoRA</a>"],
+
     link("deep-learning", "dl-8-3-lora-peft", "LoRA and PEFT", "LoRA và PEFT"),
     link("llm-apps", "llm-7-2-phong-thu", "Application safeguards", "Phòng thủ ở ứng dụng"),
   ],

@@ -1,4 +1,4 @@
-import { bai, h, p, loi, bang, chay, link, soDo } from './_chung.mjs';
+import { bai, h, p, loi, bang, chay, link, soDo, mau } from './_chung.mjs';
 
 export const bai114 = bai({
   lead: ["The LabFlow assistant runs on a GPU at home while a virtual private server keeps the booking API online. One morning the home machine is off and visitors still need help. You’ll design the connection, decide what can safely fall back to a rented API and test the outage with a local replay.", "Trợ lý LabFlow chạy trên GPU ở nhà trong khi máy chủ riêng ảo giữ API đặt phòng hoạt động. Một buổi sáng máy nhà tắt mà khách vẫn cần trợ giúp. Bạn sẽ thiết kế đường kết nối, quyết định việc nào được chuyển sang API thuê và thử tình huống mất máy bằng lượt phát lại cục bộ."],
@@ -13,10 +13,16 @@ export const bai114 = bai({
       "A[Khách] --> B[API và gateway trên VPS]; B --> C[Dịch vụ đặt phòng]; B --> D[Đường hầm riêng tới GPU ở nhà]; B --> E[Tuyến dự phòng công khai đã duyệt]"),
     h("A private path between the two machines",
       "Đường riêng giữa hai máy"),
-    p("The network setup is for reading only, untested here. A tunnel carries traffic between two endpoints through an authenticated and encrypted connection. With reverse SSH forwarding, the home machine initiates the connection to the VPS and makes its local model endpoint reachable from the VPS side. Restrict the listening endpoint to the local gateway rather than publishing the model to the internet.",
-      "Thiết lập mạng chỉ để đọc hiểu, chưa chạy ở đây. Đường hầm (tunnel) chuyển lưu lượng giữa hai đầu qua kết nối đã xác thực và mã hoá. Với chuyển tiếp ngược qua SSH, máy nhà khởi tạo kết nối tới VPS rồi cho phép phía VPS gọi điểm phục vụ model nội bộ. Giới hạn đầu nhận ở gateway cục bộ thay vì công bố model ra internet."),
-    p("Tailscale is another option for creating a private network between devices. Give the gateway access only to the required service and check that an unrelated device cannot reach it. A tunnel protects traffic in transit. The application still needs to decide whether a particular visitor may read the booking that prompted the request.",
-      "Tailscale là lựa chọn khác để tạo mạng riêng giữa các thiết bị. Chỉ cấp gateway quyền tới dịch vụ cần dùng rồi kiểm tra thiết bị không liên quan không truy cập được. Đường hầm bảo vệ lưu lượng khi truyền. Ứng dụng vẫn phải quyết định khách cụ thể có quyền đọc lượt đặt được hỏi tới hay không."),
+    p("How can the VPS reach a machine behind a home router? With reverse SSH forwarding the home machine opens an authenticated, encrypted connection out to the VPS. That creates a tunnel for requests travelling back to the model without opening a router port. The command below is for reading only, untested.",
+      "VPS gọi được máy sau router nhà bằng cách nào? Với chuyển tiếp ngược qua SSH, máy nhà mở kết nối đã xác thực và mã hoá ra VPS. Nhờ đó yêu cầu đi ngược về model qua đường hầm mà không cần mở cổng router. Lệnh dưới đây chỉ để đọc hiểu, chưa chạy."),
+    mau('bash', `# Run at home under systemd with Restart=always
+ssh -N -R 127.0.0.1:8000:127.0.0.1:8000 \\
+  -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \\
+  -o ExitOnForwardFailure=yes tunnel@vps`),
+    p("The home machine runs SSH with <code>-N</code> because it needs no remote shell. The first address after <code>-R</code> listens on the VPS loopback and the second points to the home model. The next line checks the connection every thirty seconds and gives up after three unanswered checks. The last line names the account and host and makes SSH exit if forwarding fails, so systemd can restart it.",
+      "Máy nhà chạy SSH với <code>-N</code> vì không cần mở phiên lệnh từ xa. Địa chỉ đầu sau <code>-R</code> lắng nghe trên loopback của VPS, địa chỉ sau trỏ tới model ở nhà. Dòng tiếp kiểm kết nối mỗi ba mươi giây và bỏ cuộc sau ba lần không có phản hồi. Dòng cuối nêu tài khoản, máy đích và yêu cầu SSH thoát khi chuyển tiếp thất bại để systemd có thể bật lại."),
+    p("Keep the forwarded port on loopback. Enabling <code>GatewayPorts</code> can expose the model to the internet, while a gateway inside a container sees its own loopback at 127.0.0.1. Check where the gateway actually runs before changing the binding. Tailscale offers another way to connect the machines privately, with access restricted to the required service.",
+      "Giữ cổng chuyển tiếp trên loopback. Bật <code>GatewayPorts</code> có thể đưa model ra internet, còn gateway trong container thấy 127.0.0.1 là chính container. Kiểm tra gateway chạy ở đâu trước khi đổi địa chỉ lắng nghe. Tailscale là cách khác để nối riêng hai máy và giới hạn quyền tới dịch vụ cần dùng."),
     p("A connection can remain open while the model process is loading weights or has run out of memory. A readiness check asks whether the service can handle a request now. Use a small synthetic question with a deadline and verify the expected model revision. Record the time of the last success so a stale result cannot keep the route open indefinitely.",
       "Kết nối có thể vẫn mở khi tiến trình model đang nạp trọng số hoặc đã hết bộ nhớ. Phép kiểm sẵn sàng (readiness check) hỏi liệu dịch vụ có xử lý được yêu cầu ngay lúc này không. Dùng câu hỏi giả lập nhỏ có hạn chờ rồi xác nhận đúng phiên bản model. Ghi giờ thành công gần nhất để kết quả cũ không giữ tuyến mở mãi."),
     h("What still fits on the VPS?",
@@ -40,8 +46,8 @@ for name, part in [("Sep", data[month == 9]), ("Oct onward", data[month >= 10])]
     score = model.predict_proba(part[features])[:, 1]
     print(name, len(part), round(roc_auc_score(part["no_show"], score), 3))`, `Sep 2880 0.764
 Oct onward 3169 0.857`, 'python'),
-    p("The feature list selects booking details and past history. The pipeline learns the scaling of each column from training rows and fits logistic regression to estimate absence probability. The last loop takes the probability of class one and reports AUC, a measure of how often a randomly chosen absence ranks above a randomly chosen attendance, with half credit for ties.",
-      "Danh sách đặc trưng chọn chi tiết đặt phòng và lịch sử trước đó. Pipeline học cách chuẩn hoá từng cột từ dòng huấn luyện rồi khớp hồi quy logistic để ước lượng xác suất vắng. Vòng lặp cuối lấy xác suất lớp một và báo AUC, thước đo mức thường xuyên một lượt vắng chọn ngẫu nhiên xếp trên lượt có mặt chọn ngẫu nhiên, tính nửa điểm khi hoà."),
+    p("The script reads booking dates and selects seven features available at booking time. It fits the scaler and logistic regression on July and August only. The last loop takes the probability of class one and computes AUC. This measures how often a randomly chosen absence ranks above a randomly chosen attendance, with half credit for ties.",
+      "Script đọc ngày đặt rồi chọn bảy đặc trưng có lúc đặt phòng. Nó chỉ học cách chuẩn hoá và khớp hồi quy logistic trên tháng bảy và tám. Vòng lặp cuối lấy xác suất lớp một để tính AUC. Chỉ số này đo mức thường xuyên một lượt vắng chọn ngẫu nhiên xếp trên lượt có mặt chọn ngẫu nhiên, tính nửa điểm khi hoà."),
     p("The ranking score changes after the booking window expands in October. That score alone cannot tell us whether the probabilities are accurate or whether reminders help. For placement, the key observation is that this small pipeline ran locally without the home GPU. Test the exported package on the VPS before moving the live predictor there.",
       "Điểm xếp hạng đổi sau khi cửa sổ đặt phòng mở rộng vào tháng mười. Chỉ nhìn điểm này chưa biết xác suất có chính xác hay lời nhắc có ích không. Về vị trí chạy, quan sát chính là pipeline nhỏ đã chạy cục bộ mà không cần GPU ở nhà. Kiểm gói đã xuất trên VPS trước khi chuyển model dự đoán thật sang đó."),
     p("When a new predictor is ready, send the approved package to the VPS along with the feature order and a synthetic test row. Compare the prediction on both machines before changing the live route. A column order mismatch can produce a plausible number for the wrong input, so a successful file transfer by itself gives little assurance. Keep the previous package available for a quick return.",
@@ -111,7 +117,10 @@ remaining 0`, 'python'),
   ],
   tiep: link("mlops-llmops", "mlops-12-1-ml-system-design", "12.1 — ML system design interviews", "12.1 — Phỏng vấn thiết kế hệ thống ML"),
   lien: [
-    link("mlops-llmops", "mlops-0-1-cai-dat", "LabFlow dataset", "Bộ dữ liệu LabFlow"),
+    ["<a href=\"https://man.openbsd.org/ssh\">OpenSSH · ssh</a>", "<a href=\"https://man.openbsd.org/ssh\">OpenSSH · ssh</a>"],
+    ["<a href=\"https://man.openbsd.org/sshd_config\">OpenSSH · sshd_config</a>", "<a href=\"https://man.openbsd.org/sshd_config\">OpenSSH · sshd_config</a>"],
+
+    link("mlops-llmops", "mlops-0-1-cai-dat", "The lab: Docker Compose with MLflow, S3-compatible object storage, PostgreSQL, Prometheus/Grafana — and a GPU if you have one", "Phòng lab: Docker Compose gồm MLflow, kho đối tượng tương thích S3, PostgreSQL, Prometheus/Grafana — và GPU nếu có"),
     link("cloud-architecture", "cloudarch-6-1-mien-loi", "Failure domains", "Miền lỗi"),
     link("observability-monitoring", "obs-8-1-bon-luot-tham-do", "Service probes", "Thăm dò dịch vụ"),
   ],

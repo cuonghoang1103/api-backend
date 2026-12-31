@@ -1,4 +1,4 @@
-import { bai, h, p, loi, bang, chay, link, soDo } from './_chung.mjs';
+import { bai, h, p, loi, bang, chay, link, soDo, mau } from './_chung.mjs';
 
 export const bai65 = bai({
   lead: ["The LabFlow assistant streams a short reply quickly in a demo. During a booking rush, visitors watch an empty box while the dashboard reports excellent throughput. You’ll reconstruct the delay from timestamps, then estimate how many conversations can fit on a GPU before arranging a load test.", "Trong buổi trình diễn, trợ lý LabFlow gửi dần câu trả lời ngắn khá nhanh. Đến giờ cao điểm đặt phòng, khách nhìn ô trống trong khi bảng giám sát báo thông lượng rất tốt. Bạn sẽ dựng lại độ trễ từ các mốc thời gian rồi ước lượng GPU chứa được bao nhiêu hội thoại trước khi tổ chức kiểm tải."],
@@ -30,16 +30,19 @@ print("TPOT", np.round(gaps, 2).tolist())
 print("tokens/s", sum(len(t) for _, t in rows) * 1000 / elapsed)`, `TTFT [120, 200, 400, 100] p95 400
 TPOT [60.0, 50.0, 66.67]
 tokens/s 20.0`, 'python'),
-    p("The first list subtracts arrivals from first token times. The second skips the single-token response, and its last value comes from 200 milliseconds across three gaps. The final line counts ten tokens in half a second. Summing four individual response durations would count overlapping time more than once.",
-      "Danh sách đầu lấy mốc token đầu trừ mốc bắt đầu. Danh sách thứ hai bỏ qua câu một token, giá trị cuối đến từ 200 mili giây chia cho ba khoảng. Dòng cuối đếm mười token trong nửa giây. Cộng thời lượng của cả bốn lời gọi sẽ tính phần trùng thời gian nhiều lần."),
+    p("Start with the first row. The script subtracts the arrival time from the first token timestamp to get 120 milliseconds, then divides the remaining 120 milliseconds by two gaps. It skips the one-token reply when calculating gaps. For throughput it uses the entire interval from the first arrival to the last finish, so overlapping requests contribute ten tokens in half a second.",
+      "Bạn thử tính dòng đầu. Script lấy mốc token đầu trừ giờ bắt đầu được 120 mili giây rồi chia 120 mili giây còn lại cho hai khoảng. Khi tính khoảng cách, nó bỏ qua câu chỉ có một token. Để tính thông lượng, script lấy cả quãng từ lượt đầu đến lúc lượt cuối xong nên các lời gọi chồng nhau đóng góp mười token trong nửa giây."),
     p("A percentile describes a position in sorted observations. With the higher convention used here, the 95th percentile, or p95, selects the upper neighbour when the position falls between observations. In this small sample it selects 400 milliseconds. Record the convention when comparing tools, and collect many more requests before treating the tail as stable.",
       "Phân vị cho biết một vị trí trong dãy quan sát đã sắp xếp. Với quy ước higher ở đây, phân vị 95 hay p95 chọn giá trị phía trên khi vị trí nằm giữa hai quan sát. Mẫu nhỏ này cho ra 400 mili giây. Ghi lại quy ước khi so công cụ và thu nhiều lượt hơn trước khi coi nhóm chậm nhất đã ổn định."),
     h("What should a benchmark reproduce?",
       "Phép đo tải cần tái hiện điều gì?"),
-    p("The vLLM benchmark procedure is for reading only, untested here. Prepare a synthetic request file with the observed mix of short questions, long policy excerpts and expected reply lengths. Record the server revision, model package, cache settings and the client’s location. Consult the installed benchmark tool for the options supported by that release.",
-      "Quy trình đo bằng công cụ của vLLM chỉ để đọc hiểu, chưa chạy ở đây. Chuẩn bị tệp lời gọi giả lập theo tỷ lệ quan sát được giữa câu hỏi ngắn, đoạn quy định dài và các độ dài trả lời dự kiến. Ghi bản máy chủ, gói model, thiết lập bộ đệm và vị trí ứng dụng gọi. Xem công cụ đo đã cài để biết bản đó hỗ trợ tuỳ chọn nào."),
-    p("Start with one request to check the response format. Warm the service separately, then send traffic at increasing arrival rates while keeping the question mix fixed. A client that always waits for its last response before sending another will naturally slow down when the server struggles. A timed arrival schedule reveals the queue that such a client can hide.",
-      "Bắt đầu bằng một lời gọi để kiểm tra định dạng trả lời. Làm nóng dịch vụ riêng rồi gửi tải với nhịp đến tăng dần trong khi giữ nguyên tỷ lệ câu hỏi. Ứng dụng cứ đợi câu trước xong mới gửi câu sau sẽ tự chậm lại khi máy chủ quá tải. Lịch gửi theo giờ định sẵn giúp lộ hàng đợi mà cách gọi kia có thể che mất."),
+    p("The following vLLM 0.36.0 command is for reading only, untested. It sends synthetic requests to an already running server. Substitute the served model name and use this controlled workload to establish a baseline before replaying the actual mix of LabFlow question lengths.",
+      "Lệnh vLLM 0.36.0 dưới đây chỉ để đọc hiểu, chưa chạy. Nó gửi yêu cầu giả lập đến máy chủ đang hoạt động. Bạn thay tên model đang phục vụ rồi dùng tải có kiểm soát này làm mốc trước khi phát lại các độ dài câu hỏi thường gặp ở LabFlow."),
+    mau('bash', `vllm bench serve --model <tên-model> --dataset-name random \\
+  --random-input-len 1024 --random-output-len 128 \\
+  --request-rate 4 --num-prompts 400`),
+    p("The first line selects the serving benchmark and random dataset. The second sets input and output lengths to 1,024 and 128 tokens. The last schedules 400 prompts at four requests per second. If you repeat the test on the same server, cached prefixes can make the second run look faster. Restart or clear the cache between cold runs, and measure warm runs separately.",
+      "Dòng đầu chọn phép đo phục vụ và tập dữ liệu ngẫu nhiên. Dòng hai đặt độ dài vào và ra là 1.024 và 128 token. Dòng cuối lên lịch 400 prompt với nhịp bốn lượt mỗi giây. Nếu đo lại trên cùng máy, tiền tố lưu sẵn có thể làm lượt sau có vẻ nhanh hơn. Khởi động lại hoặc xoá đệm giữa các lượt đo nguội rồi đo riêng khi đệm đã nóng."),
     p("At each rate, compare p95 TTFT, typical TPOT, completed requests and failed or timed-out calls. If you drop failures before computing the percentiles, the server can appear faster simply by rejecting slow work. Keep a separate count of requests that met both the quality and time targets.",
       "Ở mỗi mức tải, so p95 TTFT, TPOT điển hình, số lượt hoàn tất và số lượt lỗi hoặc quá hạn. Nếu bỏ lượt lỗi trước khi tính phân vị, máy có thể trông nhanh hơn chỉ vì từ chối việc chậm. Đếm riêng số lời gọi đạt cả mục tiêu chất lượng và thời gian."),
     p("Consider a report that shows 30 completed answers per second at one rate and 32 at the next. If the second run also leaves a growing queue, the extra two completions per second cannot cover the extra arrivals. Watch the queue at the start and end of the measurement window. A steady service should eventually finish work as quickly as new work arrives, apart from bursts that it can drain within the agreed wait.",
@@ -82,8 +85,8 @@ for capacity in (24, 48, 80):
 80 7 62.96 125
 80 13 51.79 103
 80 70 -54.39 0`, 'python'),
-    p("The loop prints capacity, billions of weights, spare GiB and conversation count. The factor of two converts parameter count to bytes. Each conversation consumes half a GiB, and rounding down prevents the last partial slot from being sold as a complete one.",
-      "Vòng lặp in dung lượng, số tỷ trọng số, GiB còn lại và số hội thoại. Hệ số hai đổi số tham số sang byte. Mỗi hội thoại chiếm nửa GiB, làm tròn xuống để tránh tính phần chỗ còn thiếu thành một chỗ trọn vẹn."),
+    p("For each capacity the inner loop converts billions of weights to bytes and then to GiB. Subtracting that amount and the four GiB reserve leaves space for the cache. The next line converts the remainder back to bytes, divides by the cost of 4,096 tokens and rounds down. If the weights already exceed the budget, the result is zero slots.",
+      "Với từng dung lượng, vòng lặp trong đổi số tỷ trọng số sang byte rồi sang GiB. Trừ khoản ấy và bốn GiB dành riêng sẽ ra chỗ còn cho bộ đệm. Dòng tiếp theo đổi phần dư về byte, chia cho dung lượng của 4.096 token rồi làm tròn xuống. Nếu trọng số đã vượt ngân sách thì kết quả là không còn chỗ."),
     p("The 24 GiB example fits thirteen full conversations for 7B under this budget. Block rounding and extra workspace can reduce that number, and a real model may have different numbers of layers and KV heads. I would test the longest expected prompts with simultaneous arrivals and stop increasing concurrency when the response target fails.",
       "Ví dụ 24 GiB chứa được mười ba hội thoại trọn vẹn với 7B theo ngân sách này. Làm tròn khối và vùng làm việc bổ sung có thể làm số đó giảm, model thật cũng có thể khác số tầng và số đầu KV. Tôi sẽ cho các prompt dài nhất dự kiến đến cùng lúc rồi ngừng tăng số lượt đồng thời khi không đạt mục tiêu trả lời."),
   ],
@@ -99,6 +102,8 @@ for capacity in (24, 48, 80):
   ],
   tiep: link("mlops-llmops", "mlops-6-6-gateway", "6.6 — Routing requests through a gateway", "6.6 — Định tuyến qua gateway"),
   lien: [
+    ["<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/benchmarking/cli.md\">vLLM · Benchmarking</a>", "<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/benchmarking/cli.md\">vLLM · Benchmarking</a>"],
+
     link("observability-monitoring", "obs-9-1-loi-hua-danh-thuc", "Service objectives", "Mục tiêu dịch vụ"),
     link("deep-learning", "dl-7-1-device-management", "Device management", "Quản lý thiết bị"),
   ],

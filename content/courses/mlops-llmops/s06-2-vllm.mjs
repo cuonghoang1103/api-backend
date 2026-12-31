@@ -1,20 +1,20 @@
-import { bai, h, p, loi, bang, chay, link, soDo } from './_chung.mjs';
+import { bai, h, p, loi, bang, chay, link, soDo, mau } from './_chung.mjs';
 
 export const bai62 = bai({
   lead: ["Three people ask the LabFlow assistant about opening hours while a fourth asks for a detailed explanation of a booking rejection. The short answers finish quickly, yet the next visitor waits for the long one. You’ll use a memory calculation and a scheduling trace to see what vLLM can change about that wait.", "Ba người hỏi trợ lý LabFlow về giờ mở cửa, người thứ tư muốn nghe giải thích chi tiết vì sao lượt đặt bị từ chối. Ba câu ngắn xong nhanh nhưng khách tiếp theo vẫn phải đợi câu dài. Bạn sẽ tính bộ nhớ và lần theo lịch xử lý để thấy vLLM có thể rút ngắn quãng chờ ấy ở đâu."],
   noiDung: [
     h("What stays on the GPU between words?",
       "Giữa hai lần sinh chữ, GPU giữ lại gì?"),
-    p("The service first reads the input tokens together. This stage is called prefill because it prepares the information the model will reuse. During decoding, the model chooses the next token, adds it to the conversation and repeats the process. That gives a server a chance to change who gets a turn between successive steps.",
-      "Dịch vụ đọc các token đầu vào cùng nhau trước. Giai đoạn này gọi là prefill vì nó chuẩn bị thông tin model sẽ dùng lại. Khi giải mã (decode), model chọn token tiếp theo, thêm vào hội thoại rồi lặp lại. Giữa hai bước liên tiếp, máy chủ có cơ hội thay đổi những ai được xử lý cùng nhau."),
+    p("When someone asks about tomorrow’s opening hours, the server first reads the question and the timetable. This first pass, called prefill, prepares information the model will need again. During decoding the model adds one token at a time to the answer, giving the server a chance to let another visitor in between steps.",
+      "Khi khách hỏi giờ mở cửa ngày mai, máy chủ đọc cả câu hỏi lẫn lịch phòng trước. Lượt đọc đầu này gọi là prefill vì nó chuẩn bị thông tin model sẽ cần dùng lại. Đến lúc giải mã (decode), model thêm từng token vào câu trả lời nên giữa hai bước máy chủ có thể cho một khách khác vào xử lý cùng."),
     p("Think of the word “there” in “Can I go there tomorrow?” To resolve it, the model needs to look back at the earlier mention of a room. Attention is the operation that weighs earlier positions when building a representation for the current one. Each layer prepares a key for matching and a value for carrying information from each position.",
       "Thử đọc chữ “đó” trong câu “Ngày mai tôi đến đó được không?”. Muốn hiểu chữ này, model phải nhìn lại chỗ trước đó có nhắc đến phòng nào. Cơ chế chú ý (attention) tính mức đóng góp của các vị trí trước khi tạo biểu diễn cho vị trí hiện tại. Mỗi tầng chuẩn bị một khoá (key) để so khớp và một giá trị (value) mang thông tin từ mỗi vị trí."),
     p("Recalculating all those keys and values for every new token would repeat much of the work. The server keeps them in a key-value cache, usually shortened to KV cache. The model weights serve everyone, but this cache grows with the number of live tokens across conversations. A long input starts consuming space before the first answer appears.",
       "Nếu cứ sinh một token mới lại tính hết các khoá và giá trị ấy thì máy phải lặp lại nhiều việc. Máy chủ giữ chúng trong bộ đệm khoá và giá trị (KV cache). Trọng số model dùng chung cho mọi người, còn bộ đệm tăng theo số token đang được giữ trong các hội thoại. Đầu vào dài đã chiếm chỗ từ trước khi câu trả lời đầu tiên xuất hiện."),
     h("How much space does one token take?",
       "Một token chiếm bao nhiêu chỗ?"),
-    p("A head is one group of coordinates used by attention. In this synthetic model, every layer stores eight groups of keys and values, each with 128 numbers. Use the number of heads that actually store keys and values, since several query heads can share them. Each number takes two bytes in our example.",
-      "Một đầu chú ý (head) là một nhóm toạ độ dùng trong phép chú ý. Trong model giả lập này, mỗi tầng giữ tám nhóm khoá và giá trị, mỗi nhóm có 128 số. Bạn cần đếm số đầu thực sự lưu khoá và giá trị vì nhiều đầu đặt truy vấn có thể dùng chung chúng. Ví dụ này dùng hai byte cho mỗi số."),
+    p("How many numbers must LabFlow keep for one token? In our example each of 32 layers stores keys and values for eight attention heads, each with 128 coordinates of two bytes apiece. With grouped-query attention, several query heads share one set of keys and values, so count the KV heads. Using the query count would overstate the memory bill.",
+      "LabFlow phải giữ bao nhiêu số cho một token? Trong ví dụ này, mỗi tầng trong 32 tầng lưu khoá và giá trị cho tám đầu chú ý, mỗi đầu có 128 toạ độ, mỗi toạ độ chiếm hai byte. Khi dùng chú ý theo nhóm truy vấn (grouped-query attention), nhiều đầu truy vấn dùng chung một bộ khoá và giá trị nên phải đếm đầu KV. Đếm đầu truy vấn sẽ tính dư bộ nhớ."),
     chay(`from math import ceil
 
 layers, heads, width, bytes_per_value = 32, 8, 128, 2
@@ -28,8 +28,8 @@ print("static slots", len(lengths) * 128)`, `KiB per token 128
 16 144 30 18
 32 160 46 20
 static slots 384`, 'python'),
-    p("The first factor of two counts key and value. Multiplying by layers, heads, coordinates and bytes gives 131,072 bytes per token, or 128 KiB because one KiB is 1,024 bytes. At that rate, a conversation of 4,096 tokens occupies half a GiB just for its KV cache.",
-      "Hệ số hai đầu tiên đếm khoá và giá trị. Nhân tiếp với số tầng, số đầu, số toạ độ và số byte ta được 131.072 byte cho mỗi token, tức 128 KiB vì một KiB bằng 1.024 byte. Với mức này, hội thoại 4.096 token chiếm nửa GiB chỉ riêng cho KV cache."),
+    p("The first factor of two counts keys and values. Multiplying by layers, heads, coordinates and bytes gives 131,072 bytes per token, or 128 KiB. That makes a 4,096-token conversation half a GiB before any temporary workspace. The loop then rounds each of the three lengths up to whole blocks to find how many slots the server must reserve.",
+      "Hệ số hai đầu tiên đếm khoá và giá trị. Nhân tiếp với số tầng, số đầu, số toạ độ và số byte ta được 131.072 byte mỗi token, tức 128 KiB. Vậy hội thoại 4.096 token chiếm nửa GiB chưa kể vùng nhớ tạm. Vòng lặp tiếp theo làm tròn từng độ dài lên số khối nguyên để tính số chỗ máy phải giữ."),
     h("How pages make room for the next visitor",
       "Chia trang để dành chỗ cho khách tiếp theo"),
     p("Imagine reserving a contiguous run of 128 slots for each of three conversations. The last line shows the resulting reservation of 384 slots, though the three conversations currently contain just 114 tokens. If the first one grows beyond its reservation, finding a larger uninterrupted space can mean moving data around.",
@@ -51,16 +51,23 @@ static slots 384`, 'python'),
       ["2", "A", "A C"],
       ["3", "A", "A C"],
       ["4", "A", "A D"]),
-    p("All four rows assume the answers need five, one, two and one decoding steps respectively. The continuous schedule gives C its first token three steps earlier. Real engines also need to fit the initial reading of C into the schedule, so the improvement in elapsed time depends on input length and available compute.",
-      "Bốn dòng này giả định các câu trả lời lần lượt cần năm, một, hai và một bước giải mã. Lịch liên tục cho C token đầu sớm hơn ba bước. Engine thật còn phải xếp cả việc đọc đầu vào của C vào lịch nên mức giảm thời gian thực phụ thuộc độ dài đầu vào và năng lực tính toán."),
-    p("In a busy service, a very long prefill can delay the next token for everyone else. One option is to split the input into chunks and interleave that work with decoding. That gives other visitors more regular updates at the cost of potentially delaying the new visitor’s first token.",
-      "Khi dịch vụ đông khách, một lượt prefill dài có thể làm mọi người khác chờ token tiếp theo. Một cách xử lý là chia đầu vào thành nhiều đoạn rồi xen kẽ việc đọc với giải mã. Khách đang đọc thấy chữ hiện đều hơn, đổi lại khách mới có thể phải đợi token đầu lâu hơn."),
+    p("Follow C beyond the four rows in the table. In the static batch, A holds the group open for five steps, so C starts at step six. With continuous batching B frees a slot after step one and C starts at step two, four steps earlier. The simulation counts steps, while the real server must also find time to read C’s prompt.",
+      "Bạn thử theo dõi C qua cả bốn dòng trong bảng. Với lô tĩnh, A giữ cả nhóm suốt năm bước nên C bắt đầu ở bước sáu. Khi ghép liên tục, B trả chỗ sau bước đầu và C bắt đầu ở bước hai, sớm hơn bốn bước. Mô phỏng chỉ đếm bước, còn máy thật phải dành thêm thời gian đọc prompt của C."),
+    p("What happens if C brings a long timetable? By default vLLM 0.36.0 splits the initial reading into chunks and gives priority to requests already generating text. When the KV cache fills, it can suspend a request and recompute its context later. Track these interruptions, called preemptions, because the visitor may see a long pause without an error.",
+      "Nếu C mang theo cả lịch phòng dài thì sao? Theo mặc định, vLLM 0.36.0 chia lượt đọc đầu thành nhiều đoạn (chunked prefill) và ưu tiên những lượt đang sinh chữ. Khi KV cache đầy, máy có thể tạm đẩy một lượt ra rồi tính lại ngữ cảnh của lượt ấy. Theo dõi số lần bị ngắt như vậy (preemption) vì khách có thể thấy máy khựng lâu mà không báo lỗi."),
     h("Where the server sits",
       "Đặt máy chủ ở đâu?"),
-    p("The Docker and GPU setup here is for reading only, untested. On a GPU host, choose a compatible vLLM image, expose the assigned GPU to its container and mount the approved weights read-only. Keep the service on a private network and let the application reach it through the gateway. The Docker lesson linked below covers device access.",
-      "Phần Docker và GPU này chỉ để đọc hiểu, chưa chạy. Trên máy có GPU, chọn ảnh vLLM tương thích, cấp GPU được phân cho container và gắn bộ trọng số đã duyệt ở chế độ chỉ đọc. Đặt dịch vụ trong mạng riêng rồi cho ứng dụng gọi qua gateway. Bài Docker bên dưới hướng dẫn cách cấp quyền dùng thiết bị."),
-    p("An OpenAI-compatible server accepts familiar request shapes so a client can usually change its destination and model identifier. Test a short conversation, a streamed reply and a cancellation before switching traffic. A compatible interface can still differ in how it handles optional parameters and how the model formats chat messages.",
-      "Máy chủ tương thích OpenAI nhận cấu trúc yêu cầu quen thuộc nên ứng dụng thường có thể đổi địa chỉ đích và mã model. Trước khi chuyển khách sang, thử hội thoại ngắn, câu trả lời gửi dần và thao tác huỷ. Giao diện tương thích vẫn có thể khác cách xử lý tham số tuỳ chọn và cách model định dạng tin nhắn."),
+    p("The Docker example below is for reading only, untested. Replace the placeholder with an approved model name before using it on a GPU host. The Docker lesson below explains how to grant access to a device.",
+      "Lệnh Docker dưới đây chỉ để đọc hiểu, chưa chạy. Trước khi thử trên máy có GPU, bạn thay phần giữ chỗ bằng tên model đã duyệt. Bài Docker bên dưới hướng dẫn cách cấp quyền dùng thiết bị."),
+    mau('bash', `docker run --rm --gpus all --ipc=host \\
+  -v ~/.cache/huggingface:/root/.cache/huggingface \\
+  -p 127.0.0.1:8000:8000 \\
+  vllm/vllm-openai:v0.36.0 \\
+  --model <tên-model> --max-model-len 8192 --gpu-memory-utilization 0.90`),
+    p("Docker removes the container on exit, exposes all GPUs and shares host interprocess memory. The next line mounts the download cache so a restart can reuse files. The port mapping listens only on 127.0.0.1, and the image tag pins a release instead of following the latest build. The last line selects the model, caps the context at 8,192 tokens and sets a GPU memory target of 90 percent.",
+      "Docker xoá container khi thoát, cấp toàn bộ GPU và cho dùng chung vùng giao tiếp giữa các tiến trình trên máy. Dòng tiếp theo gắn thư mục đệm để lần bật sau dùng lại tệp đã tải. Cổng chỉ nghe trên 127.0.0.1, còn thẻ ảnh ghim một bản cụ thể thay vì chạy theo bản mới nhất. Dòng cuối chọn model, giới hạn ngữ cảnh ở 8.192 token và đặt mục tiêu dùng 90% bộ nhớ GPU."),
+    p("An OpenAI-compatible client can send a familiar chat request to the new address. Keep vLLM on a private network behind a gateway that permits only the paths LabFlow uses. The server’s <code>--api-key</code> covers groups such as <code>/v1</code>, while <code>/invocations</code>, <code>/pooling</code> and <code>/adapters</code> can remain open.",
+      "Ứng dụng tương thích OpenAI có thể gửi lời gọi chat quen thuộc tới địa chỉ mới. Bạn đặt vLLM trong mạng riêng sau gateway chỉ cho qua những đường LabFlow cần. Khoá <code>--api-key</code> của máy chủ bảo vệ các nhóm như <code>/v1</code>, còn <code>/invocations</code>, <code>/pooling</code> và <code>/adapters</code> vẫn có thể mở."),
     loi("A team sets the maximum context to the largest number the model supports because one long conversation worked. Several such conversations arrive together and exhaust the cache. Budget for simultaneous live tokens and bound the queue before raising the limit.",
       "Nhóm đặt giới hạn ngữ cảnh bằng mức lớn nhất model hỗ trợ vì thử một hội thoại dài thấy chạy được. Vài hội thoại như vậy đến cùng lúc làm cạn bộ đệm. Bạn cần tính chỗ cho các token đang tồn tại đồng thời và giới hạn hàng đợi trước khi nâng trần."),
   ],
@@ -124,6 +131,10 @@ steps 7`, 'python'),
   ],
   tiep: link("mlops-llmops", "mlops-6-3-engine-khac", "6.3 — Choosing an inference engine", "6.3 — Chọn engine suy luận"),
   lien: [
+    ["<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/configuration/optimization.md\">vLLM · Optimization</a>", "<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/configuration/optimization.md\">vLLM · Optimization</a>"],
+    ["<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/deployment/docker.md\">vLLM · Docker</a>", "<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/deployment/docker.md\">vLLM · Docker</a>"],
+    ["<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/usage/security.md\">vLLM · Security</a>", "<a href=\"https://github.com/vllm-project/vllm/blob/main/docs/usage/security.md\">vLLM · Security</a>"],
+
     link("docker", "dk-14-4-gpu-ai", "GPUs in containers", "GPU trong container"),
     link("deep-learning", "dl-6-2-transformer-block", "Inside a transformer block", "Bên trong khối transformer"),
   ],

@@ -1,0 +1,500 @@
+{
+  "trackSlug": "math-for-ml-practice",
+  "moduleSlug": "math-ml-4-5-chuan-ma-tran",
+  "lesson": {
+    "course": "math-for-ml",
+    "slug": "math-ml-4-5-chuan-ma-tran"
+  },
+  "exercises": [
+    {
+      "title": "Three numbers about one gear box",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>How \"big\" is a matrix? There are several honest answers. The Frobenius norm squares every cell, adds up and takes the root. The spectral norm is the largest stretch: how many times longer the luckiest arrow of length 1 becomes. The condition number is the largest stretch divided by the smallest. When it is huge, a tiny error in the input can become a huge error in the answer.</p>\n<p>For a matrix with numbers only on the diagonal, the stretches are simply these numbers.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the data and code in <code>main.py</code>. Work out <code>frobenius</code>, <code>float(stretches[0])</code>, <code>float(np.linalg.cond(worn))</code> by hand, in that order, and return the 3 results as a tuple from <code>predict()</code>.</li>\n  <li>Keep the type of each result: <code>2</code> is an int, <code>2.0</code> is a float. A float passes when it is within 0.00000001 of the real result.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import predict; print(predict())\"</code>. You should see your tuple of 3 values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một ma trận \"to\" bao nhiêu? Có vài câu trả lời, câu nào cũng đúng. Chuẩn Frobenius bình phương mọi ô, cộng lại rồi lấy căn. Chuẩn phổ là mức giãn lớn nhất: mũi tên may mắn nhất trong những mũi tên dài 1 sẽ dài ra mấy lần. Số điều kiện là mức giãn lớn nhất chia cho mức giãn nhỏ nhất. Khi nó khổng lồ, một sai số bé tí ở đầu vào có thể thành sai số khổng lồ trong đáp án.</p>\n<p>Với ma trận chỉ có số trên đường chéo thì các mức giãn chính là những con số đó.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn đọc dữ liệu và mã trong <code>main.py</code>, tính tay <code>frobenius</code>, <code>float(stretches[0])</code>, <code>float(np.linalg.cond(worn))</code> theo đúng thứ tự này rồi cho <code>predict()</code> trả về tuple gồm 3 kết quả.</li>\n  <li>Bạn giữ đúng kiểu của từng kết quả: <code>2</code> là số nguyên, <code>2.0</code> là số thực. Số thực lệch không quá 0,00000001 vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import predict; print(predict())\"</code>. Màn hình phải hiện tuple 3 giá trị bạn vừa điền.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1, 3 / 2, 5 > 6",
+          "output": "(2, 1.5, False)",
+          "explanation": "Keep the order and type of each result.|||Giữ thứ tự và kiểu của từng kết quả."
+        }
+      ],
+      "hintsJson": [
+        "No theory needed: 4² + 3², then the larger one, then 4 divided by 0.5.|||Không cần lý thuyết: 4² + 3², rồi số lớn hơn, rồi 4 chia cho 0,5.",
+        "Write each small step on paper before you type the result.|||Bạn viết từng bước nhỏ ra giấy rồi mới gõ kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import numpy as np\n\ngears = np.array([[4.0, 0.0],\n                  [0.0, 3.0]])\nworn = np.array([[4.0, 0.0],\n                 [0.0, 0.5]])\n\nfrobenius = float(np.sqrt((gears**2).sum()))\nstretches = np.linalg.svd(gears)[1]\n\ndef predict():\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import numpy as np\n\ngears = np.array([[4.0, 0.0],\n                  [0.0, 3.0]])\nworn = np.array([[4.0, 0.0],\n                 [0.0, 0.5]])\n\nfrobenius = float(np.sqrt((gears**2).sum()))\nstretches = np.linalg.svd(gears)[1]\n\ndef predict():\n    return (5.0, 4.0, 8.0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Frobenius counts everything, 5. The spectral norm looks at the best direction only, 4. The worn gear box stretches one direction 8 times more than the other, so errors along the weak direction are blown up 8 times more when you undo it.</p>\n<p>Where this lives in a real model: weight decay adds the squared Frobenius norm of the weights to the loss. A large condition number of the data table explains training that crawls or weights that jump.</p>",
+      "solutionExplanationHtmlVi": "<p>Frobenius tính tất cả, được 5. Chuẩn phổ chỉ nhìn hướng tốt nhất, được 4. Hộp số bị mòn giãn hướng này gấp 8 lần hướng kia, nên khi gỡ ngược lại, sai số dọc hướng yếu bị phóng to thêm 8 lần.</p>\n<p>Trong một mô hình thật: weight decay cộng bình phương chuẩn Frobenius của trọng số vào mất mát. Số điều kiện lớn của bảng dữ liệu giải thích vì sao huấn luyện ì ạch hoặc trọng số nhảy loạn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[0] · frobenius · No theory needed: 4² + 3², then the larger one, then 4 divided by 0.5.",
+              "vi": "predict()[0] · frobenius · Không cần lý thuyết: 4² + 3², rồi số lớn hơn, rồi 4 chia cho 0,5."
+            },
+            "goi": "predict()[0]",
+            "saiSo": 1e-8,
+            "mongDoi": "5.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[1] · float(stretches[0]) · No theory needed: 4² + 3², then the larger one, then 4 divided by 0.5.",
+              "vi": "predict()[1] · float(stretches[0]) · Không cần lý thuyết: 4² + 3², rồi số lớn hơn, rồi 4 chia cho 0,5."
+            },
+            "goi": "predict()[1]",
+            "saiSo": 1e-8,
+            "mongDoi": "4.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict()[2] · float(np.linalg.cond(worn)) · No theory needed: 4² + 3², then the larger one, then 4 divided by 0.5.",
+              "vi": "predict()[2] · float(np.linalg.cond(worn)) · Không cần lý thuyết: 4² + 3², rồi số lớn hơn, rồi 4 chia cho 0,5."
+            },
+            "goi": "predict()[2]",
+            "saiSo": 1e-8,
+            "mongDoi": "8.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "predict() · Check the order and the type of the 3 values.",
+              "vi": "predict() · Bạn xem lại thứ tự và kiểu của 3 giá trị."
+            },
+            "goi": "predict()",
+            "saiSo": 1e-8,
+            "mongDoi": "(5.0, 4.0, 8.0)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The root of 16 + 9.|||Căn của 16 + 9."
+        },
+        {
+          "loi": "The largest stretch is the larger number on the diagonal.|||Mức giãn lớn nhất là số lớn hơn trên đường chéo."
+        },
+        {
+          "loi": "Divide 4 by 0.5.|||Bạn lấy 4 chia cho 0,5."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two thermometers in one oven",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A baker has two thermometers in the same oven, and they show almost the same number. A plain regression answers with weights like 900 and -899: the predictions look fine, yet one tiny wobble throws the weights somewhere else. The cure is ridge: next to the squared misses, also pay for large weights. The best weights then solve <code>(XᵀX + λI)·w = Xᵀy</code>.</p>\n<p>Here Xᵀ is X flipped, I is the identity matrix (1 on the diagonal, 0 elsewhere), and λ (\"lambda\") is how much you charge for large weights.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>calm_weights(X, y, lam)</code> in <code>main.py</code>.</li>\n  <li><code>X</code> is a list of rows of numbers, <code>y</code> a list with one number per row, <code>lam</code> a number greater than 0. There is no extra b in this exercise and nothing has to be centred.</li>\n  <li>Return <code>(w, size)</code>. <code>w</code> solves (XᵀX + lam·I)·w = Xᵀy, as a list of floats. <code>size</code> is the length of w, the root of the sum of its squares, a float.</li>\n  <li>Hint for the tool: <code>np.linalg.solve(M, r)</code> finds the w with M @ w = r.</li>\n  <li>By hand: X = [[1], [1]], y = [3, 5], lam = 2: (2 + 2)·w = 8, so w = [2].</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import calm_weights; print(calm_weights([[1], [1]], [3, 5], 2))\"</code>. You should see about <code>([2.0], 2.0)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chủ lò bánh cắm hai nhiệt kế vào cùng một lò, và chúng chỉ gần như cùng một con số. Hồi quy thường trả về trọng số kiểu 900 và -899: dự báo trông vẫn ổn, vậy mà chỉ rung nhẹ là trọng số nhảy đi nơi khác. Cách chữa là ridge: ngoài các độ lệch bình phương, phải trả giá cho cả trọng số lớn. Bộ trọng số tốt nhất khi đó là nghiệm của <code>(XᵀX + λI)·w = Xᵀy</code>.</p>\n<p>Ở đây Xᵀ là X đã lật, I là ma trận đơn vị (đường chéo toàn 1, chỗ khác toàn 0), còn λ (đọc là \"lam-đa\") là mức phạt cho trọng số lớn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>calm_weights(X, y, lam)</code> trong <code>main.py</code>.</li>\n  <li><code>X</code> là danh sách các hàng số, <code>y</code> là danh sách mỗi hàng một con số, <code>lam</code> là số lớn hơn 0. Đề này không có phần b cộng thêm và không cần trừ trung bình.</li>\n  <li>Bạn trả <code>(w, size)</code>. <code>w</code> là nghiệm của (XᵀX + lam·I)·w = Xᵀy, dạng danh sách số thực. <code>size</code> là độ dài của w, tức căn của tổng các bình phương, kiểu số thực.</li>\n  <li>Công cụ dùng được: <code>np.linalg.solve(M, r)</code> tìm w thoả M @ w = r.</li>\n  <li>Tính tay: X = [[1], [1]], y = [3, 5], lam = 2: (2 + 2)·w = 8, vậy w = [2].</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import calm_weights; print(calm_weights([[1], [1]], [3, 5], 2))\"</code>. Màn hình phải hiện xấp xỉ <code>([2.0], 2.0)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "calm_weights([[1], [1]], [3, 5], 2)",
+          "output": "≈ ([2.0], 2.0)",
+          "explanation": null
+        },
+        {
+          "input": "calm_weights([[1, 1], [2, 2]], [2, 4], 10)",
+          "output": "≈ ([0.5, 0.5], 0.7071067812)",
+          "explanation": null
+        },
+        {
+          "input": "calm_weights([[3, 0], [0, 1], [0, 0]], [20, 6, 9], 1)",
+          "output": "≈ ([6.0, 3.0], 6.7082039325)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Build the matrix on the left and print it. Only the diagonal may differ from XᵀX.|||Bạn dựng ma trận bên trái rồi in ra. Chỉ đường chéo được khác với XᵀX.",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def calm_weights(X, y, lam):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def calm_weights(X, y, lam):\n    import numpy as np\n    X = np.array(X, dtype=float)\n    y = np.array(y, dtype=float)\n    left = X.T @ X + lam * np.eye(X.shape[1])\n    w = np.linalg.solve(left, X.T @ y)\n    return w.tolist(), float(np.sqrt((w**2).sum()))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>With two identical columns XᵀX has determinant 0 and cannot be solved. Adding λ on the diagonal lifts every direction a little, so the answer exists and is unique. The price is a small pull towards 0, stronger for weak directions.</p>\n<p>Where this lives in a real model: this is Ridge in scikit-learn, where λ is called alpha and is chosen on validation data. In neural networks the same idea is called weight decay.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai cột y hệt nhau thì XᵀX có định thức bằng 0 và không giải được. Cộng λ vào đường chéo nâng mọi hướng lên một chút nên đáp án tồn tại và duy nhất. Cái giá là trọng số bị kéo nhẹ về 0, hướng càng yếu càng bị kéo mạnh.</p>\n<p>Trong một mô hình thật: đây là Ridge trong scikit-learn, ở đó λ mang tên alpha và được chọn trên dữ liệu kiểm định. Trong mạng nơ-ron, ý này gọi là weight decay.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "calm_weights([[1], [1]], [3, 5], 2) · Build the matrix on the left and print it. Only the diagonal may differ from XᵀX.",
+              "vi": "calm_weights([[1], [1]], [3, 5], 2) · Bạn dựng ma trận bên trái rồi in ra. Chỉ đường chéo được khác với XᵀX."
+            },
+            "goi": "calm_weights([[1], [1]], [3, 5], 2)",
+            "saiSo": 1e-8,
+            "mongDoi": "([2.0], 2.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "calm_weights([[1, 1], [2, 2]], [2, 4], 10) · Two identical thermometers. Plain regression has no single answer, ridge shares the weight equally.",
+              "vi": "calm_weights([[1, 1], [2, 2]], [2, 4], 10) · Hai nhiệt kế y hệt nhau. Hồi quy thường không có đáp án duy nhất, còn ridge chia đều trọng số."
+            },
+            "goi": "calm_weights([[1, 1], [2, 2]], [2, 4], 10)",
+            "saiSo": 1e-8,
+            "mongDoi": "([0.5, 0.5], 0.7071067811865476)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "calm_weights([[3, 0], [0, 1], [0, 0]], [20, 6, 9], 1) · The weak column is pulled down more: 6 becomes 3, while 6.67 becomes 6.",
+              "vi": "calm_weights([[3, 0], [0, 1], [0, 0]], [20, 6, 9], 1) · Cột yếu bị kéo xuống nhiều hơn: 6 còn 3, trong khi 6,67 chỉ còn 6."
+            },
+            "goi": "calm_weights([[3, 0], [0, 1], [0, 0]], [20, 6, 9], 1)",
+            "saiSo": 1e-8,
+            "mongDoi": "([6.0, 3.0], 6.708203932499369)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "calm_weights([[1, 0], [1, 2]], [4, 8], 4) · Build the matrix on the left and print it. Only the diagonal may differ from XᵀX.",
+              "vi": "calm_weights([[1, 0], [1, 2]], [4, 8], 4) · Bạn dựng ma trận bên trái rồi in ra. Chỉ đường chéo được khác với XᵀX."
+            },
+            "goi": "calm_weights([[1, 0], [1, 2]], [4, 8], 4)",
+            "saiSo": 1e-8,
+            "mongDoi": "([1.4545454545454544, 1.6363636363636367], 2.1893808325076902)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "lam goes on the diagonal only.|||lam chỉ cộng vào đường chéo."
+        },
+        {
+          "loi": "The penalty λ belongs in the equation.|||Mức phạt λ phải có mặt trong phương trình."
+        },
+        {
+          "loi": "Adding λ makes the weights smaller. Check the sign.|||Cộng λ thì trọng số nhỏ đi. Bạn xem lại dấu."
+        },
+        {
+          "loi": "The size is a root of the sum of squares.|||Độ dài là căn của tổng bình phương."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Grams, tonnes and a nervous solver",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>A cheese dairy sends a table with salt in grams and milk in tonnes. One column holds thousands, the other holds numbers near 1. The solver complains about an ill-conditioned matrix. Before you blame the data, bring the columns to the same size and look again: often the trouble was only the units.</p>\n<p>The condition number of a table is its largest strength σ divided by its smallest, and <code>np.linalg.cond(X)</code> computes it. A value near 1 is comfortable.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>blame_units(X)</code> in <code>main.py</code>.</li>\n  <li><code>X</code> is a list of rows of numbers with more rows than columns or equally many. No column is all zeros and the columns are independent.</li>\n  <li>Divide every column by its own length, the root of the sum of its squares. Do not take averages away.</li>\n  <li>Return <code>(before, after, verdict)</code>: the condition number of X, the condition number of the scaled table, both floats, and a verdict. The verdict is <code>'units'</code> when before &gt; 100 and after ≤ 100, <code>'columns'</code> when after &gt; 100, and <code>'fine'</code> otherwise. No test sits on the limit.</li>\n  <li>By hand: [[1000, 0], [0, 1]] has 1000 / 1 = 1000 before and 1 after.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import blame_units; print(blame_units([[1000, 0], [0, 1]]))\"</code>. You should see <code>(1000.0, 1.0, 'units')</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng phô mai gửi một bảng ghi muối theo gam và sữa theo tấn. Một cột toàn hàng nghìn, cột kia chỉ quanh số 1. Bộ giải kêu ma trận có số điều kiện xấu. Trước khi đổ lỗi cho dữ liệu, bạn đưa các cột về cùng độ lớn rồi nhìn lại: nhiều khi rắc rối chỉ do đơn vị.</p>\n<p>Số điều kiện của một bảng là độ mạnh σ lớn nhất chia cho độ mạnh nhỏ nhất, và <code>np.linalg.cond(X)</code> tính giúp bạn. Gần 1 là thoải mái.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>blame_units(X)</code> trong <code>main.py</code>.</li>\n  <li><code>X</code> là danh sách các hàng số, số hàng nhiều hơn hoặc bằng số cột. Không cột nào toàn số 0 và các cột độc lập với nhau.</li>\n  <li>Bạn chia mỗi cột cho độ dài của chính nó, tức căn của tổng bình phương. Đừng trừ trung bình.</li>\n  <li>Bạn trả <code>(before, after, verdict)</code>: số điều kiện của X, số điều kiện của bảng đã chỉnh, cả hai là số thực, rồi tới kết luận. Kết luận là <code>'units'</code> khi before &gt; 100 và after ≤ 100, là <code>'columns'</code> khi after &gt; 100, còn lại là <code>'fine'</code>. Không ca nào nằm đúng ngay mức 100.</li>\n  <li>Tính tay: [[1000, 0], [0, 1]] có trước khi chỉnh là 1000 / 1 = 1000, sau khi chỉnh là 1.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import blame_units; print(blame_units([[1000, 0], [0, 1]]))\"</code>. Màn hình phải hiện <code>(1000.0, 1.0, 'units')</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "blame_units([[1000, 0], [0, 1]])",
+          "output": "(1000.0, 1.0, 'units')",
+          "explanation": null
+        },
+        {
+          "input": "blame_units([[3, 0], [0, 6], [0, 0]])",
+          "output": "(2.0, 1.0, 'fine')",
+          "explanation": null
+        },
+        {
+          "input": "blame_units([[1000, 1], [1000, -1], [1000, 1], [1000, -1]])",
+          "output": "≈ (1000.0, 1.0, 'units')",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Scale one column by hand: [3, 4] has length 5 and becomes [0.6, 0.8].|||Bạn chỉnh tay thử một cột: [3, 4] dài 5 nên thành [0,6; 0,8].",
+        "Trace the first call on paper, then compare with your code.|||Bạn tính tay lời gọi đầu tiên rồi so với mã của mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def blame_units(X):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def blame_units(X):\n    import numpy as np\n    X = np.array(X, dtype=float)\n    lengths = np.sqrt((X**2).sum(axis=0))\n    before = float(np.linalg.cond(X))\n    after = float(np.linalg.cond(X / lengths))\n    if after > 100:\n        return before, after, 'columns'\n    return before, after, 'units' if before > 100 else 'fine'\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>In the third table one column holds 1000 and the other ±1, yet they point in completely different directions. Scaling brings the number from 1000 to 1. In the last table the columns say almost the same thing, and no choice of units can repair that.</p>\n<p>Where this lives in a real model: StandardScaler in front of a linear model or a network does this job, and training becomes faster. If the number stays large, drop a column, merge the two or use ridge.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở bảng thứ ba, một cột chứa 1000 còn cột kia chứa ±1, nhưng chúng chỉ hai hướng hoàn toàn khác nhau. Chỉnh thang đưa con số từ 1000 về 1. Ở bảng cuối, hai cột nói gần như cùng một điều, và đổi đơn vị kiểu nào cũng không cứu được.</p>\n<p>Trong một mô hình thật: StandardScaler đặt trước mô hình tuyến tính hay mạng nơ-ron làm đúng việc này, nhờ vậy huấn luyện nhanh hơn. Nếu con số vẫn lớn thì bỏ bớt một cột, gộp hai cột lại hoặc dùng ridge.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "blame_units([[1000, 0], [0, 1]]) · Scale one column by hand: [3, 4] has length 5 and becomes [0.6, 0.8].",
+              "vi": "blame_units([[1000, 0], [0, 1]]) · Bạn chỉnh tay thử một cột: [3, 4] dài 5 nên thành [0,6; 0,8]."
+            },
+            "goi": "blame_units([[1000, 0], [0, 1]])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1000.0, 1.0, 'units')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "blame_units([[3, 0], [0, 6], [0, 0]]) · Scale one column by hand: [3, 4] has length 5 and becomes [0.6, 0.8].",
+              "vi": "blame_units([[3, 0], [0, 6], [0, 0]]) · Bạn chỉnh tay thử một cột: [3, 4] dài 5 nên thành [0,6; 0,8]."
+            },
+            "goi": "blame_units([[3, 0], [0, 6], [0, 0]])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2.0, 1.0, 'fine')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "blame_units([[1000, 1], [1000, -1], [1000, 1], [1000, -1]]) · Scale one column by hand: [3, 4] has length 5 and becomes [0.6, 0.8].",
+              "vi": "blame_units([[1000, 1], [1000, -1], [1000, 1], [1000, -1]]) · Bạn chỉnh tay thử một cột: [3, 4] dài 5 nên thành [0,6; 0,8]."
+            },
+            "goi": "blame_units([[1000, 1], [1000, -1], [1000, 1], [1000, -1]])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1000.0000000000001, 1.0, 'units')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "blame_units([[10, 10.01], [10, 9.99]]) · Two columns that are almost the same stay a problem after scaling.",
+              "vi": "blame_units([[10, 10.01], [10, 9.99]]) · Hai cột gần như giống hệt nhau thì chỉnh thang xong vẫn còn rắc rối."
+            },
+            "goi": "blame_units([[10, 10.01], [10, 9.99]])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2000.0005000004098, 2000.0004999999546, 'columns')"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "One length for the whole table changes nothing. Use one per column.|||Chia cả bảng cho một độ dài chung thì không đổi gì. Mỗi cột phải có độ dài riêng."
+        },
+        {
+          "loi": "Columns, not rows: sum along axis 0.|||Chia theo cột, đừng chia theo hàng: cộng theo trục 0."
+        },
+        {
+          "loi": "Similar columns are not a matter of units. Look at the number after scaling.|||Hai cột na ná nhau thì không phải do đơn vị. Bạn nhìn con số sau khi chỉnh."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Health check for a new table",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "math-for-ml",
+        "python"
+      ],
+      "problemHtml": "<p>Every Monday a new sensor table arrives from the wind farm. Before anybody trains on it, you run the same four checks from this chapter and print one line: how many columns say something new, how nervous the table is, and how many directions are enough to describe it.</p>\n<p>All of this comes from one list, the strengths σ of the centred table: <code>np.linalg.svd(C, compute_uv=False)</code>, where C is the table after each column has lost its own average.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>table_check(X)</code> in <code>main.py</code>.</li>\n  <li><code>X</code> is a list of rows of numbers, with more rows than columns. At least one column changes from row to row.</li>\n  <li><code>rank</code> (int): how many σ are larger than 0.000001 times the largest σ.</li>\n  <li><code>cond</code> (float): largest σ divided by smallest σ. When rank is smaller than the number of columns, use <code>None</code> instead.</li>\n  <li><code>k</code> (int): the smallest number of leading directions whose share of the total variance is at least 0.9. The share of direction i is σᵢ² / (sum of all σ²). No test sits on the limit.</li>\n  <li>Return <code>(rank, cond, k)</code>.</li>\n  <li>Already installed: numpy 2.4.6.</li>\n  <li>Do not round. A float passes when it is within 0.00000001 of the expected value.</li>\n  <li>On your machine, save <code>main.py</code> and run <code>python3 -c \"from main import table_check; print(table_check([[5, 0], [1, 0], [3, 1], [3, -1]]))\"</code>. You should see about <code>(2, 2.0, 2)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Sáng thứ hai nào cũng có một bảng cảm biến mới từ trại điện gió. Trước khi ai đó đem huấn luyện, bạn chạy bốn phép kiểm của chương này rồi in ra một dòng: có mấy cột mang tin mới, bảng nhạy cảm tới mức nào, và cần mấy hướng là đủ để mô tả nó.</p>\n<p>Tất cả đều rút ra từ một danh sách, các độ mạnh σ của bảng đã trừ trung bình: <code>np.linalg.svd(C, compute_uv=False)</code>, trong đó C là bảng sau khi từng cột đã trừ trung bình của chính nó.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bạn viết <code>table_check(X)</code> trong <code>main.py</code>.</li>\n  <li><code>X</code> là danh sách các hàng số, số hàng nhiều hơn số cột. Có ít nhất một cột thay đổi giữa các hàng.</li>\n  <li><code>rank</code> (số nguyên): có bao nhiêu σ lớn hơn 0,000001 lần σ lớn nhất.</li>\n  <li><code>cond</code> (số thực): σ lớn nhất chia cho σ nhỏ nhất. Khi rank nhỏ hơn số cột thì ghi <code>None</code>.</li>\n  <li><code>k</code> (số nguyên): số hướng đầu ít nhất sao cho tổng tỷ lệ phương sai của chúng đạt ít nhất 0,9. Tỷ lệ của hướng thứ i là σᵢ² / (tổng mọi σ²). Không ca nào nằm đúng ngay mức này.</li>\n  <li>Bạn trả <code>(rank, cond, k)</code>.</li>\n  <li>Đã cài sẵn numpy 2.4.6.</li>\n  <li>Bạn đừng làm tròn. Số thực lệch không quá 0,00000001 so với kết quả mong đợi vẫn được tính là đúng.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code> rồi chạy <code>python3 -c \"from main import table_check; print(table_check([[5, 0], [1, 0], [3, 1], [3, -1]]))\"</code>. Màn hình phải hiện xấp xỉ <code>(2, 2.0, 2)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "table_check([[5, 0], [1, 0], [3, 1], [3, -1]])",
+          "output": "≈ (2, 2.0, 2)",
+          "explanation": null
+        },
+        {
+          "input": "table_check([[14, 100], [6, 100], [10, 101], [10, 99]])",
+          "output": "≈ (2, 4.0, 1)",
+          "explanation": null
+        },
+        {
+          "input": "table_check([[1, 2, 3], [2, 0, 2], [4, 1, 5], [0, 3, 3]])",
+          "output": "(2, None, 2)",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Get the list σ once, then answer the three questions from it one after the other.|||Bạn lấy danh sách σ một lần, rồi từ đó trả lời lần lượt ba câu hỏi.",
+        "Print s for the table with the sum column. The last number should be almost 0.|||Bạn in s của bảng có cột tổng. Con số cuối phải gần bằng 0."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def table_check(X):\n    import numpy as np\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "def table_check(X):\n    import numpy as np\n    X = np.array(X, dtype=float)\n    s = np.linalg.svd(X - X.mean(axis=0), compute_uv=False)\n    rank = int((s > 1e-6 * s[0]).sum())\n    cond = float(s[0] / s[-1]) if rank == X.shape[1] else None\n    share = np.cumsum(s**2) / (s**2).sum()\n    k = int((share < 0.9).sum()) + 1\n    return rank, cond, k\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One decomposition answers everything. The second table looks alarming because its second column sits near 100, but after centring it is calm: condition 4 and one direction is enough. Numbers near 0 are compared with the largest σ because \"small\" has a meaning only next to something.</p>\n<p>Where this lives in a real model: teams put such a check in front of the training job. A rank that drops overnight usually means that somebody added a copied column or that a sensor froze.</p>",
+      "solutionExplanationHtmlVi": "<p>Một lần phân rã trả lời được tất cả. Bảng thứ hai trông đáng ngại vì cột sau nằm quanh 100, nhưng trừ trung bình xong thì hiền lành: số điều kiện là 4 và một hướng là đủ. Số gần 0 được so với σ lớn nhất, vì \"nhỏ\" chỉ có nghĩa khi đặt cạnh một thứ khác.</p>\n<p>Trong một mô hình thật: các nhóm đặt phép kiểm này ngay trước bước huấn luyện. Hạng tụt sau một đêm thường có nghĩa là ai đó thêm một cột chép lại, hoặc một cảm biến bị đứng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "numpy"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "table_check([[5, 0], [1, 0], [3, 1], [3, -1]]) · Centred, the first column has squares 4 + 4 and the second 1 + 1, so the shares are 0.8 and 0.2.",
+              "vi": "table_check([[5, 0], [1, 0], [3, 1], [3, -1]]) · Trừ trung bình xong, cột đầu có bình phương 4 + 4, cột sau 1 + 1, nên tỷ lệ là 0,8 và 0,2."
+            },
+            "goi": "table_check([[5, 0], [1, 0], [3, 1], [3, -1]])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 2.0, 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "table_check([[14, 100], [6, 100], [10, 101], [10, 99]]) · Get the list σ once, then answer the three questions from it one after the other.",
+              "vi": "table_check([[14, 100], [6, 100], [10, 101], [10, 99]]) · Bạn lấy danh sách σ một lần, rồi từ đó trả lời lần lượt ba câu hỏi."
+            },
+            "goi": "table_check([[14, 100], [6, 100], [10, 101], [10, 99]])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, 4.0, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "table_check([[1, 2, 3], [2, 0, 2], [4, 1, 5], [0, 3, 3]]) · The third column is the sum of the first two.",
+              "vi": "table_check([[1, 2, 3], [2, 0, 2], [4, 1, 5], [0, 3, 3]]) · Cột thứ ba là tổng của hai cột đầu."
+            },
+            "goi": "table_check([[1, 2, 3], [2, 0, 2], [4, 1, 5], [0, 3, 3]])",
+            "saiSo": 1e-8,
+            "mongDoi": "(2, None, 2)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "table_check([[1, 7], [2, 7], [6, 7]]) · A column that never changes says nothing after centring.",
+              "vi": "table_check([[1, 7], [2, 7], [6, 7]]) · Cột không đổi thì trừ trung bình xong chẳng còn nói gì."
+            },
+            "goi": "table_check([[1, 7], [2, 7], [6, 7]])",
+            "saiSo": 1e-8,
+            "mongDoi": "(1, None, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "table_check([[14, 5, 5], [6, 5, 5], [10, 7, 5], [10, 3, 5], [10, 5, 6], [10, 5, 4]]) · Get the list σ once, then answer the three questions from it one after the other.",
+              "vi": "table_check([[14, 5, 5], [6, 5, 5], [10, 7, 5], [10, 3, 5], [10, 5, 6], [10, 5, 4]]) · Bạn lấy danh sách σ một lần, rồi từ đó trả lời lần lượt ba câu hỏi."
+            },
+            "goi": "table_check([[14, 5, 5], [6, 5, 5], [10, 7, 5], [10, 3, 5], [10, 5, 6], [10, 5, 4]])",
+            "saiSo": 1e-8,
+            "mongDoi": "(3, 4.0, 2)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Centre the columns first.|||Bạn trừ trung bình từng cột trước."
+        },
+        {
+          "loi": "Shares of variance use the squares of σ.|||Tỷ lệ phương sai tính bằng bình phương của σ."
+        },
+        {
+          "loi": "A smallest σ near 0 gives a meaningless huge number. Report None.|||σ nhỏ nhất gần bằng 0 thì ra một số khổng lồ vô nghĩa. Bạn ghi None."
+        },
+        {
+          "loi": "Count the direction that crosses 0.9 as well.|||Bạn tính cả hướng làm tổng vượt mức 0,9."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

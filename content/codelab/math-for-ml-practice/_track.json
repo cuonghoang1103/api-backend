@@ -110,6 +110,36 @@
       "name": "3.5 From matrices to tensors: batches, images and attention shapes",
       "level": "BEGINNER",
       "description": "Vẫn các con số đó mà hình rối tung · Bẫy ảnh ghi theo thứ tự khác · Phiên dịch nào nghe ai? · Bàn dự báo của hãng phà"
+    },
+    {
+      "slug": "math-ml-4-1-doc-lap-hang",
+      "name": "4.1 Linear independence, basis, dimension and rank",
+      "level": "INTERMEDIATE",
+      "description": "Ba cột mà chỉ có hai tin · Địa chỉ trong khu phố cổ xiên · Những cột không nói thêm điều gì"
+    },
+    {
+      "slug": "math-ml-4-2-tri-rieng",
+      "name": "4.2 Eigenvalues and eigenvectors, visually",
+      "level": "INTERMEDIATE",
+      "description": "Mũi tên không đổi hướng · Mặt trống giãn mạnh nhất theo hướng nào · Chòi nào trên núi sẽ đông?"
+    },
+    {
+      "slug": "math-ml-4-3-svd",
+      "name": "4.3 Singular Value Decomposition (SVD)",
+      "level": "INTERMEDIATE",
+      "description": "Ép nhỏ tấm vé đã quét · Ảnh X-quang vỏ ốc · Gửi bản đồ qua sóng vô tuyến yếu"
+    },
+    {
+      "slug": "math-ml-4-4-pca-tu-dau",
+      "name": "4.4 PCA from scratch: covariance, eigenvectors and explained variance",
+      "level": "INTERMEDIATE",
+      "description": "Chim cánh cụt lên cân · Bốn cây thước đo lá phong · Ghi lại dáng đi của chó dẫn đường"
+    },
+    {
+      "slug": "math-ml-4-5-chuan-ma-tran",
+      "name": "4.5 Matrix norms, condition number and numerical stability",
+      "level": "INTERMEDIATE",
+      "description": "Ba con số nói về một hộp số · Hai nhiệt kế trong một lò bánh · Gam, tấn và bộ giải hay giật mình · Khám sức khoẻ cho một bảng mới"
     }
   ]
 }

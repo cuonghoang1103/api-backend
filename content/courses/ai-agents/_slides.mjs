@@ -10,7 +10,7 @@
 export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/AGT';
 
 /** Deck nào đã phải dựng lại thì ghi phiên bản ở đây, vd { 'agt-01-1': 'v2' }. */
-const VER = {};
+const VER = { 'agt-01-1': 'v2' };
 
 const pad = (n) => String(n).padStart(3, '0');
 const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!(?:[a-z][a-z0-9]*|#x?[0-9a-f]+);)/gi, '&amp;').replace(/"/g, '&quot;');

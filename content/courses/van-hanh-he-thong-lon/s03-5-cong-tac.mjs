@@ -156,7 +156,7 @@ after 20 10 revision 2
                      báo phiên bản và số lượt gọi thật</code></pre>
 <p>Với cách hỏi định kỳ (polling), mỗi tiến trình tự hỏi bản mới nhất. Nếu cứ năm giây hỏi một lần, lệnh vừa ban ra sau lúc lấy thành công có thể đợi gần năm giây. Cộng thêm thời gian lấy, kiểm tra và áp dụng. Nếu đẩy tin tới máy, bản mới có thể tới sớm hơn. Bạn vẫn cần cách lấy lại phần bị lỡ khi mất kết nối.</p>
 <p>Trên đường phục vụ khách, đọc giá trị đã kiểm tra trong bộ nhớ. Nếu cứ kiểm tra cờ là gọi qua mạng, mọi lượt thanh toán đều phải đi qua dịch vụ cấu hình. Nó chậm đúng lúc cần tắt gợi ý thì bạn lại có thêm một dịch vụ cần cứu.</p>
-<p>Khi diễn tập, tôi sẽ hỏi ba mốc. Người trực ra lệnh lúc nào? Máy cuối áp dụng lúc nào? Cuộc gọi tốn sức cuối cùng kết thúc lúc nào? Nếu tắt lúc 10:04:00, máy cuối áp dụng lúc 10:04:05 thì lệnh mất năm giây để lan hết. Cuộc gọi vừa bắt đầu trước đó có thể giữ kết nối tới 10:04:07. Bạn ghi riêng thời gian lan lệnh và thời gian đợi việc cũ kết thúc trong báo cáo.</p>
+<p>Khi diễn tập, mình sẽ hỏi ba mốc. Người trực ra lệnh lúc nào? Máy cuối áp dụng lúc nào? Cuộc gọi tốn sức cuối cùng kết thúc lúc nào? Nếu tắt lúc 10:04:00, máy cuối áp dụng lúc 10:04:05 thì lệnh mất năm giây để lan hết. Cuộc gọi vừa bắt đầu trước đó có thể giữ kết nối tới 10:04:07. Bạn ghi riêng thời gian lan lệnh và thời gian đợi việc cũ kết thúc trong báo cáo.</p>
 
 <h3>Khi một máy không nghe được lệnh</h3>
 <p>Giả sử máy C trong hình mất liên lạc. Nó vẫn giữ bản cấu hình hợp lệ từ hôm qua. Bạn cho nó tiếp tục gợi ý tới bao giờ? Với tính năng phụ này, bạn có thể cấp quyền chạy trong một khoảng ngắn, chỉ gia hạn sau lần kiểm tra thành công. Quyền có hạn như vậy gọi là <strong>lease</strong>.</p>

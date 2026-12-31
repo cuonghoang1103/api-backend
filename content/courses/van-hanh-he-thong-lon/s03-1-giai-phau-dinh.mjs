@@ -122,7 +122,7 @@ attempts 21903 later_peak 2563 people_done 9876 unserved 124
 `,
   vi: `
 <p class="lead">Đúng 0 giờ, một cửa hàng mở bán lô tai nghe giảm giá. Mới qua một phút, bạn trực nhận được tin nhắn của bên chăm sóc khách hàng. Có người đặt một chiếc mà trong tài khoản hiện hai mã đơn, hộp thư thì trống trơn. Bạn nhìn sang màn hình bên cạnh, số yêu cầu mỗi giây vẫn tăng dù đội tiếp thị đã ngừng gửi thông báo. Có thêm bao nhiêu khách mới vào mua vậy?</p>
-<p>Tôi sẽ xin xem lịch sử của một người mua trước khi gọi thêm máy. Bạn sẽ đếm số lượt gọi phát sinh, phân biệt F5 với lần thử tự động khi có đủ dấu vết và đo xem sau khi sửa, bao nhiêu khách nhận được câu trả lời.</p>
+<p>Mình sẽ xin xem lịch sử của một người mua trước khi gọi thêm máy. Bạn sẽ đếm số lượt gọi phát sinh, phân biệt F5 với lần thử tự động khi có đủ dấu vết và đo xem sau khi sửa, bao nhiêu khách nhận được câu trả lời.</p>
 
 <h3>Giữa hai mã đơn đã xảy ra chuyện gì?</h3>
 <p>Đơn đầu đã ghi vào cơ sở dữ liệu. Điện thoại đợi mãi nên hiện nút “Thử lại”. Khách bấm, ứng dụng lập đơn mới. Nhật ký ghi hai yêu cầu hợp lệ, còn khách chỉ định mua một chiếc.</p>
@@ -142,7 +142,7 @@ attempts 21903 later_peak 2563 people_done 9876 unserved 124
 <p>Vòng lặp ấy gọi là <strong>bão thử lại</strong> (retry storm). Câu trả lời tới chậm khiến người ta hỏi thêm, rồi vì có thêm người hỏi mà câu trả lời sau càng chậm. Trang tin cũng có thể gặp chuyện tương tự lúc có tin nóng. Nếu bạn đọc cứ thấy tiêu đề của hôm qua, họ sẽ bấm tải lại. Trước khi chọn nhịp tự cập nhật cho trang, bạn nên hỏi toà soạn xem bài viết thực tế thay đổi bao lâu một lần.</p>
 <p>Chỗ khó thấy là từng đội đều có thể đặt giới hạn rất dè sẻn. Ứng dụng điện thoại thử tối đa hai lần tính cả lần đầu. Cổng API thử hai lần cho mỗi cuộc gọi, dịch vụ đặt hàng lại hỏi bên kho tối đa ba lần. Vậy một lần mua có thể sinh ra 2 × 2 × 3 = 12 lượt hỏi kho. Đó là mức tối đa khi mọi lượt đều đi tới kho. Nếu công việc cũ còn chạy, những lượt này có thể chồng lên nhau.</p>
 
-<h3>Tôi sẽ xin những gì trong nhật ký?</h3>
+<h3>Mình sẽ xin những gì trong nhật ký?</h3>
 <p>Quanh giờ mở bán, đếm lượt đầu và lượt gọi lại theo giây trên từng đường API. Mã thao tác theo suốt hành trình, mỗi lần thử có mã yêu cầu riêng. Ghi số lần cổng API gọi xuống dưới, đối chiếu với lý do thử lại từ điện thoại nếu có.</p>
 <p>Máy trung gian có thể tự gọi lại mà trình duyệt chẳng hay biết. Hãy ghép sự kiện phía người dùng với dấu vết phía máy chủ. Thiếu bằng chứng thì ghi là chưa rõ. Giới hạn quyền xem nhật ký có mã riêng từng người. Cách chọn chỉ số đã có ở <a href="/courses/observability-monitoring/learn?lessonSlug=obs-4-5-thu-thap-cai-gi">Observability 4.5</a>.</p>
 <p>Chia số lượt gọi cho số thao tác riêng biệt của cùng nhóm người trên một đường API. Giả sử mười nghìn lần mua sinh ra 26.000 lượt gọi. <strong>Hệ số khuếch đại</strong> (amplification factor) bằng 2,6, tức có thêm 16.000 lượt. Dùng số đơn thành công làm mẫu số sẽ khiến đợt nhiều lỗi trông tệ hơn dù chính sách thử lại giống hệt. Hãy đếm riêng số người còn chờ.</p>
@@ -163,14 +163,14 @@ attempts 21903 later_peak 2563 people_done 9876 unserved 124
 <p>Lưu nguyên khối mã vào một tệp, chạy bằng Node 22 trở lên. Hàm dùng chung mở cổng tạm trên 127.0.0.1, gửi yêu cầu rồi đóng máy chủ trong finally. Mình chạy ba lần với Node 26.8.1 đều ra kết quả dưới đây.</p>
 <!-- real -->
 <p>Mười hai lượt dùng chung K. Lượt cuối dùng L để kiểm tra khách vẫn mua thêm được. Bật chống trùng thì chỉ có hai lần ghi, mỗi lần mua một đơn. Với K, số kết quả khác nhau giảm từ mười hai xuống một. Bài thử cố định tài khoản và giỏ hàng nên biết rõ K chỉ việc gì.</p>
-<p>Khi có nhiều máy, tôi sẽ đặt ràng buộc duy nhất trên cặp tài khoản và khoá thao tác, lưu dấu vết nội dung giỏ và ghi kết quả cùng giao dịch tạo đơn. Thử cho máy đầu chết sau khi ghi nhưng trước lúc trả lời. Máy thứ hai phải trả đúng mã đơn cũ, dù cả hai lần đều có thể báo thành công.</p>
+<p>Khi có nhiều máy, mình sẽ đặt ràng buộc duy nhất trên cặp tài khoản và khoá thao tác, lưu dấu vết nội dung giỏ và ghi kết quả cùng giao dịch tạo đơn. Thử cho máy đầu chết sau khi ghi nhưng trước lúc trả lời. Máy thứ hai phải trả đúng mã đơn cũ, dù cả hai lần đều có thể báo thành công.</p>
 <h3>Lỗi hay gặp khi sửa ứng dụng</h3>
 <p>Thấy hết giờ chờ, cả đội tăng gấp đôi timeout ở mọi tầng vì nghĩ cơ sở dữ liệu sẽ kịp làm xong. Kết quả là khách phải đợi lâu hơn, máy chủ cũng giữ thêm kết nối. Nếu bên gọi chỉ còn 600 mili giây mà một lần hỏi phía sau mất 400 mili giây, bạn đâu còn đủ giờ cho lần thứ hai. Hãy truyền hạn chót xuống dưới, chừa giờ trả lời và huỷ việc có thể dừng an toàn.</p>
 <p>Một lỗi khác là để ứng dụng và cổng API tự đặt luật thử lại riêng. Chọn một nơi chịu trách nhiệm cho mỗi thao tác và cấp <strong>ngân sách thử lại</strong> (retry budget). Chẳng hạn, cứ 1.000 lượt đầu trong một khoảng đo thì cho phép thêm 50 lượt. Hết phần đó, ứng dụng báo trạng thái đang biết và hẹn lúc kiểm tra tiếp. Nhớ thử cả bản ứng dụng cũ vì nhiều người vẫn dùng bản gọi lại ngay.</p>
 
 <h3>Khi quy mô lớn hơn 10 lần thì đổi gì?</h3>
 <p>Một trăm nghìn người, mỗi người hỏi trạng thái đúng một lần trong mười giây, đã là 10.000 lượt đọc mỗi giây tính trung bình. Bạn cần đường tra cứu nhẹ, có xác thực, và rải giờ hỏi. Xem giây bận nhất ở từng vùng rồi kiểm tra xem mọi vùng có cùng hỏi một dịch vụ kho hay không. Nếu dịch vụ chung chỉ chịu được 4.000 lượt mỗi giây, rải trong mười giây vẫn thiếu sức xử lý trung bình 6.000 lượt mỗi giây.</p>
-<p>Với cửa hàng nhỏ, tôi sẽ bắt đầu từ một nơi quản lý việc thử lại và đường tra theo mã đơn. Khi có hàng chục đội làm chung, tôi còn cho diễn tập với một dịch vụ phụ thuộc bị làm chậm có chủ đích. Đếm số lần từng dịch vụ gọi xuống dưới trên mỗi yêu cầu ban đầu, bạn sẽ biết nên ngồi với đội nào trước.</p>
+<p>Với cửa hàng nhỏ, mình sẽ bắt đầu từ một nơi quản lý việc thử lại và đường tra theo mã đơn. Khi có hàng chục đội làm chung, mình còn cho diễn tập với một dịch vụ phụ thuộc bị làm chậm có chủ đích. Đếm số lần từng dịch vụ gọi xuống dưới trên mỗi yêu cầu ban đầu, bạn sẽ biết nên ngồi với đội nào trước.</p>
 
 <h3>Góc bị tấn công hoặc lạm dụng và cách phòng</h3>
 <p>Bot săn vé có thể giữ ghế mà chẳng định mua. Hãy theo dõi tỉ lệ lượt giữ hết hạn mà không thanh toán theo từng sự kiện và nhóm tài khoản, xem có ai liên tục giữ lại cùng món hàng đang khan hiếm không. Khách thật cũng có lúc bỏ giỏ, nên bạn cần giới hạn số lượt giữ đang mở, trả chỗ khi hết hạn và có cách xem xét lại trường hợp bị chặn nhầm. Trong lab, nhãn bot là điều ta biết chắc vì đã tự tạo dữ liệu.</p>

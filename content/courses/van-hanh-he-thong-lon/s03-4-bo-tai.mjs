@@ -152,7 +152,7 @@ ${code('yaml',source('suc-may.yml'))}
 
 <h3>Khi quy mô lớn hơn 10 lần thì đổi gì?</h3>
 <p>Mười máy, mỗi máy nhận mười việc, có thể có một trăm việc chạy cùng lúc. Cơ sở dữ liệu chung chỉ phục vụ được sáu mươi việc, mỗi việc cần một kết nối, vậy có thể dư tới bốn mươi việc so với sức chịu. Tạm chia sáu chỗ cho mỗi máy thì vừa sáu mươi. Bạn còn phải trừ phần dành cho dịch vụ khác và thử lúc bộ cân bằng tải dồn khách vào vài máy.</p>
-<p>Ở quy mô ấy, tôi sẽ để từng máy quyết định nhanh tại chỗ và chia riêng phần tài nguyên dùng chung. Một máy biến mất thì chỉ thu hồi phần của nó khi việc cũ đã xong hoặc quyền sử dụng đã hết hạn an toàn. Máy mới nên nhận phần nhỏ trong lúc làm nóng.</p>
+<p>Ở quy mô ấy, mình sẽ để từng máy quyết định nhanh tại chỗ và chia riêng phần tài nguyên dùng chung. Một máy biến mất thì chỉ thu hồi phần của nó khi việc cũ đã xong hoặc quyền sử dụng đã hết hạn an toàn. Máy mới nên nhận phần nhỏ trong lúc làm nóng.</p>
 
 <h3>Góc bị tấn công hoặc lạm dụng và cách phòng</h3>
 <p>Ai cũng có thể tự nhận việc của mình khẩn cấp nếu ứng dụng tin lời bên gọi. Bạn phân loại theo danh tính đã xác thực và thao tác thực tế trên máy chủ. Một dòng tiêu đề do khách gửi lên ghi “khẩn” khó đủ căn cứ để lấy chỗ của người khác. Giới hạn việc tốn sức trong từng nhóm, thử xem một tài khoản có chiếm được hết chỗ dành cho đặt phòng không.</p>

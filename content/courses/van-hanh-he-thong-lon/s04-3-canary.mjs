@@ -108,7 +108,7 @@ severe stop
 <!-- lab -->
 <p>Đọc lần lượt tên nhóm, tỉ lệ dự kiến, số lượt hoàn tất, số lượt xấu và quyết định. Cả hai bản đều không lỗi trong năm mươi lượt đầu. Cả hai phải đợi. Tới 500 lượt, luật cho phép mở rộng.</p>
 <p>Ở bậc mười phần trăm, bản ổn định có chín lượt xấu trên 5.000, tức 0,18%, thấp hơn mốc so sánh. Bản có lỗi phát sinh thêm (regression) có 113 trên 5.000, tức 2,26%. SLI còn 97,74%, chênh lệch tỉ lệ lỗi là 2,06 điểm phần trăm. Luật dừng trước khi mở cho tất cả.</p>
-<p>Hai dòng cuối cho thấy một lựa chọn có chủ đích. Một lỗi trong hai lượt thì chờ. Năm lỗi trong hai mươi lượt thì dừng. Nếu xác minh được một lần thu tiền trùng hay lộ quyền truy cập, tôi sẽ dừng ngay cả khi mới gặp một lần. Luật ấy cần tín hiệu riêng và người chịu trách nhiệm điều tra.</p>
+<p>Hai dòng cuối cho thấy một lựa chọn có chủ đích. Một lỗi trong hai lượt thì chờ. Năm lỗi trong hai mươi lượt thì dừng. Nếu xác minh được một lần thu tiền trùng hay lộ quyền truy cập, mình sẽ dừng ngay cả khi mới gặp một lần. Luật ấy cần tín hiệu riêng và người chịu trách nhiệm điều tra.</p>
 <h3>Đưa vào hệ thống thật</h3>
 <p>Lưu đoạn tiếp theo thành <code>chon-nhom.mjs</code>, chạy bằng Node 22 trở lên. Mã gán mỗi tài khoản trong mười nghìn tài khoản thử một số từ 0 tới 9.999. Mã đợt phát hành giữ nguyên qua các bậc. Mình chạy ba lần đều được cùng nhóm.</p>
 <!-- real -->

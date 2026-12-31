@@ -17,3 +17,11 @@ Số đo trong lab thuộc các tình huống giả định. Bài 3.1 dùng số
 - 4.3 CrowdStrike 07/2024: bản cập nhật nội dung Channel File 291, máy Windows. Khớp báo cáo nguyên nhân gốc của hãng.
 - 4.4 SQL: chạy lại trên PostgreSQL 17.12. Thêm cột chặn đọc và ghi, chỉ mục thường chỉ chặn ghi, chỉ mục đồng thời hợp lệ, lấp 205 dòng ra 100, 100, 5, 0.
 - 4.5 Cloudflare 18/11/2025: đổi quyền cơ sở dữ liệu, truy vấn trả dòng trùng, tệp phình to vượt giới hạn, không phải tấn công. Khớp các bản phân tích sau sự cố.
+
+## Chương 5 và 6
+
+| Bài | Điều cần đối chiếu | Trang chính thức nên mở |
+| --- | --- | --- |
+| 5.3 | Cấu hình tham khảo PgBouncer, chưa chạy. Kiểm tra `pool_mode`, `max_client_conn`, `default_pool_size`, `reserve_pool_size` và cách thư viện ứng dụng dùng câu lệnh chuẩn bị sẵn. | pgbouncer.org, Configuration và Features |
+| 6.3 | Tên bốn mức phục hồi. Chi phí và thời gian trong bảng là ví dụ giả định. | AWS Well-Architected Reliability Pillar, Disaster recovery strategies |
+| 6.4 | Ngày 31/01/2017, thao tác xoá nhầm trên máy chính lúc xử lý nhân bản, các đường phục hồi không dùng được và bản chụp được dùng để khôi phục. | GitLab, Postmortem of database outage of January 31, GitLab.com |

@@ -125,7 +125,7 @@ ${code('nginx', source('cua.conf'))}
 
 <h3>Địa chỉ mà người trực nhìn thấy</h3>
 <p>Cả hội trường dùng chung một IP. Đặt giới hạn tần suất (rate limit) hai mươi lượt mỗi giây theo IP thì hai mươi lượt đầu đã dùng hết phần của cả hội trường. Giả sử có bốn mươi người, mỗi người gửi ba lượt. Giới hạn mỗi tài khoản đã xác thực một lượt đặt phòng mỗi giây sẽ cho cả bốn mươi người thử một lần. Còn máy chủ có chịu nổi bốn mươi lệnh ghi hay không thì phải tính tiếp.</p>
-<p>Tôi sẽ dành riêng một phần cho đường tra trạng thái. Bạn vừa gửi yêu cầu đặt phòng cần biết kết quả ra sao, kể cả khi hệ thống đã từ chối cho đặt tiếp. Gom các đường API theo hành động để đặt phòng trên web hay điện thoại đều tính vào phần của cùng tài khoản. Trước lúc đăng nhập, bạn có ít căn cứ hơn, nên có thể dùng giới hạn rộng theo mạng và thêm một trần riêng cho thao tác tốn sức.</p>
+<p>Mình sẽ dành riêng một phần cho đường tra trạng thái. Bạn vừa gửi yêu cầu đặt phòng cần biết kết quả ra sao, kể cả khi hệ thống đã từ chối cho đặt tiếp. Gom các đường API theo hành động để đặt phòng trên web hay điện thoại đều tính vào phần của cùng tài khoản. Trước lúc đăng nhập, bạn có ít căn cứ hơn, nên có thể dùng giới hạn rộng theo mạng và thêm một trần riêng cho thao tác tốn sức.</p>
 <p>Khi một người dùng hết lượt, mã 429 có thể báo cho ứng dụng biết phải đợi. Hãy gửi khoảng chờ có ích và kiểm tra xem giao diện có thật sự đợi không. Cách xác định địa chỉ nào đáng tin để đặt giới hạn đã có trong <a href="/courses/nginx/learn?lessonSlug=nginx-7-2-khoa-gioi-han">nginx 7.2</a>.</p>
 
 <h3>Mỗi giây cho vào bao nhiêu người?</h3>

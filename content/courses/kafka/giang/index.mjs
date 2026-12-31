@@ -44,6 +44,11 @@ import G08_2 from './kfk-08-2.mjs';
 import G08_3 from './kfk-08-3.mjs';
 import G08_4 from './kfk-08-4.mjs';
 import G08_5 from './kfk-08-5.mjs';
+import G09_1 from './kfk-09-1.mjs';
+import G09_2 from './kfk-09-2.mjs';
+import G09_3 from './kfk-09-3.mjs';
+import G09_4 from './kfk-09-4.mjs';
+import G09_5 from './kfk-09-5.mjs';
 
 export const GIANG = {
   'kafka-0-1-mo-hinh': G00_1,
@@ -91,4 +96,9 @@ export const GIANG = {
   'kafka-8-3-ksqldb-flink': G08_3,
   'kafka-8-4-event-sourcing': G08_4,
   'kafka-8-5-lab': G08_5,
+  'kafka-9-1-giam-sat': G09_1,
+  'kafka-9-2-bao-mat': G09_2,
+  'kafka-9-3-mo-rong': G09_3,
+  'kafka-9-4-managed': G09_4,
+  'kafka-9-5-lab': G09_5,
 };

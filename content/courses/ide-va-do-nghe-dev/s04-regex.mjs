@@ -984,11 +984,11 @@ ${giai(en ? 'Model answers' : 'Gợi ý trả lời', DAP_PV4(en))}
 
 /* ═════════════ 4.7 — Kiểm tra Chương 4 ═════════════ */
 const QUIZ4 = [
-  Q('ide-4-1', 'In the 24/11 log, grep -c 500 returns 103 but only 24 requests failed with status 500. Which pattern counts exactly the 24?|||Trong log ngày 24/11, grep -c 500 trả về 103 nhưng chỉ có 24 request lỗi 500. Mẫu nào đếm đúng 24?', [
-    '\\b500\\b|||\\b500\\b',
-    '500ms|||500ms',
+  Q('ide-4-1', 'In the sample log, grep -c 500 counts 103 lines. Which JavaScript regex matches the 24 lines with HTTP status 500?|||Trong log mẫu, grep -c 500 đếm 103 dòng. Regex JavaScript nào khớp đúng 24 dòng có mã HTTP 500?', [
+    '^\\S+ [A-Z]+\\s+[A-Z]+ \\S+.*\\b500\\b',
+    '^\\S+ [A-Z]+\\s+[A-Z]+ \\S+ 500ms',
     '^\\S+ [A-Z]+\\s+[A-Z]+ \\S+ 500 |||^\\S+ [A-Z]+\\s+[A-Z]+ \\S+ 500 ',
-    '.*500.*|||.*500.*',
+    '^\\S+ [A-Z]+\\s+[A-Z]+ \\S+ 50\\d0\\s',
   ], 2, 'EN: \\b500\\b still matches user=500 and /tasks/500 (= and / are not word characters). Anchoring to the column structure gave 24 with zero false hits.|||VI: \\b500\\b vẫn khớp user=500 và /tasks/500 (= và / không phải ký tự từ). Neo theo cấu trúc cột cho đúng 24, không khớp nhầm.'),
   Q('ide-4-2', 'On the line title="Viet API" status="TODO", what does the first group of "(.*)" capture?|||Trên dòng title="Viet API" status="TODO", nhóm đầu của "(.*)" bắt được gì?', [
     'Viet API|||Viet API',
@@ -998,52 +998,52 @@ const QUIZ4 = [
   ], 1, 'EN: Greedy .* runs to the last quote on the line. Use "([^"]*)" (or the lazy "(.*?)").|||VI: .* tham lam chạy tới dấu nháy cuối cùng trên dòng. Dùng "([^"]*)" (hoặc bản lười "(.*?)").'),
   Q('ide-4-3', 'A Java search box uses Pattern.compile("(?i)" + keyword). A user types đức; the database has ĐỨC. What happens?|||Ô tìm kiếm Java dùng Pattern.compile("(?i)" + tuKhoa). Người dùng gõ đức; cơ sở dữ liệu có ĐỨC. Chuyện gì xảy ra?', [
     'Found — (?i) ignores case for every language|||Tìm thấy — (?i) bỏ qua hoa/thường cho mọi ngôn ngữ',
-    'Not found — (?i) is ASCII-only in Java; (?iu) is needed (and the keyword should be quoted)|||Không thấy — (?i) của Java chỉ áp cho ASCII; cần (?iu) (và từ khoá nên được Pattern.quote)',
-    'PatternSyntaxException|||PatternSyntaxException',
-    'Found only on Java 21|||Chỉ tìm thấy trên Java 21',
-  ], 1, 'EN: Measured in lesson 4.1: (?i)đức → false, (?iu)đức → true. Raw user text in a pattern is also a ReDoS risk: wrap it in Pattern.quote.|||VI: Đã đo ở bài 4.1: (?i)đức → false, (?iu)đức → true. Đưa chữ người dùng thẳng vào mẫu còn có rủi ro ReDoS: bọc bằng Pattern.quote.'),
+    'Not found, (?i) alone folds ASCII case|||Không khớp vì (?i) chỉ xử lý hoa thường ASCII',
+    'An exception because (?i) forbids non-ASCII letters|||Báo lỗi vì (?i) không cho phép chữ ngoài ASCII',
+    'Found on Java 21 because UTF-8 enables Unicode folding|||Khớp trên Java 21 vì UTF-8 bật so khớp Unicode',
+  ], 1, 'EN: Java\'s (?i) alone does not fold the case of đ or ứ. Use (?iu) for Unicode case matching and Pattern.quote for literal search text.|||VI: Trong Java, riêng (?i) chưa xử lý hoa thường của đ hay ứ. Dùng (?iu) để so khớp Unicode và Pattern.quote để tìm nguyên văn.'),
   Q('ide-4-4', 'rg -n "(?<!await )fetchUser\\(" src fails with “look-around … is not supported”. What do you do?|||rg -n "(?<!await )fetchUser\\(" src báo lỗi “look-around … is not supported”. Bạn làm gì?', [
     'Lookbehind is impossible in rg; use grep|||rg không làm được lookbehind; dùng grep',
     'Escape the < with a backslash|||Thoát dấu < bằng gạch ngược',
     'Add -P to switch rg to the PCRE2 engine|||Thêm -P để rg chuyển sang bộ máy PCRE2',
     'Add -uu|||Thêm -uu',
   ], 2, 'EN: rg’s default engine is linear-time and has no lookaround or backreferences; -P (PCRE2) has both. VS Code switches automatically.|||VI: Bộ máy mặc định của rg chạy tuyến tính, không có lookaround hay tham chiếu ngược; -P (PCRE2) có cả hai. VS Code tự chuyển.'),
-  Q('ide-4-5', 'Pattern.compile("(?<=user=\\\\d+)$") works on your Java 21 laptop. What happens on the Java 8 test server?|||Pattern.compile("(?<=user=\\\\d+)$") chạy được trên laptop Java 21. Trên máy chủ test Java 8 thì sao?', [
-    'Same result|||Kết quả như nhau',
-    'PatternSyntaxException: Look-behind group does not have an obvious maximum length|||PatternSyntaxException: Look-behind group does not have an obvious maximum length',
+  Q('ide-4-5', 'Pattern.compile("(?<=user=\\\\d+)$") works on Java 21. What happens on Java 8?|||Pattern.compile("(?<=user=\\\\d+)$") chạy được trên Java 21. Java 8 thì sao?', [
+    'Compilation succeeds because \\d matches one digit|||Biên dịch thành công vì \\d khớp một chữ số',
+    'Compilation fails because the lookbehind is unbounded|||Biên dịch lỗi vì lookbehind không có giới hạn độ dài',
     'It matches but returns the wrong position|||Khớp nhưng trả sai vị trí',
-    'Java 8 has no lookbehind at all|||Java 8 hoàn toàn không có lookbehind',
-  ], 1, 'EN: Both runs are in lesson 4.2. Give lookbehinds an explicit bound such as \\d{1,6}, and test on the server’s JDK.|||VI: Cả hai lần chạy ở bài 4.2. Cho lookbehind giới hạn rõ như \\d{1,6}, và test bằng đúng JDK của máy chủ.'),
-  Q('ide-4-6', 'Which origin check is safe?|||Cách kiểm origin nào an toàn?', [
-    '/https:\\/\\/cuongthai.com/.test(origin)|||/https:\\/\\/cuongthai.com/.test(origin)',
-    'origin.endsWith("cuongthai.com")|||origin.endsWith("cuongthai.com")',
-    'origin.includes("https://cuongthai.com")|||origin.includes("https://cuongthai.com")',
-    'new Set(["https://cuongthai.com", "https://www.cuongthai.com"]).has(new URL(origin).origin)|||new Set(["https://cuongthai.com", "https://www.cuongthai.com"]).has(new URL(origin).origin)',
-  ], 3, 'EN: The regex accepted cuongthai.com.evil.io and cuongthaixcom.io in our run; endsWith accepts evilcuongthai.com; includes accepts any URL containing the text. Exact allow-list wins.|||VI: Regex nhận cả cuongthai.com.evil.io và cuongthaixcom.io trong lần chạy; endsWith nhận evilcuongthai.com; includes nhận URL nào chứa đoạn chữ đó. Danh sách cho phép so nguyên văn là đúng.'),
+    'Compilation fails because Java 8 lacks lookbehind|||Biên dịch lỗi vì Java 8 chưa hỗ trợ lookbehind',
+  ], 1, 'EN: Java 8 rejects an unbounded lookbehind with PatternSyntaxException. The \\d+ part has no fixed upper length.|||VI: Java 8 báo PatternSyntaxException khi lookbehind không có giới hạn trên. Phần \\d+ có thể khớp số chữ số tuỳ ý.'),
+  Q('ide-4-6', 'For an arbitrary valid URL string, which JS check accepts only the normalized HTTPS origin https://example.com?|||Với chuỗi URL hợp lệ bất kỳ, phép kiểm JS nào chỉ nhận origin HTTPS đã chuẩn hoá https://example.com?', [
+    '/^https:\\/\\/example.com/.test(origin)',
+    'new URL(origin).hostname === "example.com"',
+    'origin.includes("https://example.com")',
+    'new URL(origin).origin === "https://example.com"',
+  ], 3, 'EN: Comparing the parsed origin checks the scheme, host and port. A hostname check alone also accepts HTTP, and a substring can match a longer domain.|||VI: So origin sau khi parse kiểm tra cả giao thức, host và cổng. Chỉ so hostname thì HTTP cũng qua, còn tìm chuỗi con có thể khớp tên miền dài hơn.'),
   Q('ide-4-7', 'In Java, "Giá: GIA".replaceAll("GIA", "$100") throws IndexOutOfBoundsException: No group 1. Best fix when the price comes from the database?|||Trong Java, "Giá: GIA".replaceAll("GIA", "$100") ném IndexOutOfBoundsException: No group 1. Cách sửa tốt nhất khi giá lấy từ cơ sở dữ liệu?', [
-    'Catch the exception and skip the row|||Bắt lỗi rồi bỏ qua dòng đó',
-    'Use replace("GIA", gia), or replaceAll with Matcher.quoteReplacement(gia)|||Dùng replace("GIA", gia), hoặc replaceAll với Matcher.quoteReplacement(gia)',
-    'Write $$100|||Viết $$100',
-    'Use split instead|||Dùng split thay thế',
+    'Escape the search term with Pattern.quote("GIA")|||Escape chuỗi tìm bằng Pattern.quote("GIA")',
+    'Use replace("GIA", gia)|||Dùng replace("GIA", gia)',
+    'Use replaceAll("GIA", "$$100")|||Dùng replaceAll("GIA", "$$100")',
+    'Convert the price to a String before replaceAll|||Đổi giá sang String trước khi gọi replaceAll',
   ], 1, 'EN: In a Java replacement $1 is a group reference. $$ is the JavaScript escape, not Java’s (Java uses \\$).|||VI: Trong chuỗi thay của Java, $1 là tham chiếu nhóm. $$ là cách thoát của JavaScript, không phải Java (Java dùng \\$).'),
-  Q('ide-4-8', 'A module has const CHAN = /<script/gi; and a middleware rejects when CHAN.test(body). The same malicious body is sent four times. Result?|||Một module có const CHAN = /<script/gi; và middleware từ chối khi CHAN.test(body). Cùng một thân độc hại được gửi bốn lần. Kết quả?', [
-    'Blocked four times|||Bị chặn cả bốn lần',
-    'Blocked, passed, blocked, passed — the g flag makes test() continue from lastIndex|||Chặn, lọt, chặn, lọt — cờ g làm test() tiếp tục từ lastIndex',
-    'Passed four times because of the i flag|||Lọt cả bốn lần vì cờ i',
-    'TypeError on the second call|||TypeError ở lần gọi thứ hai',
-  ], 1, 'EN: Reproduced in lesson 4.3. Never put g on a regex used with test(); and blocklists are no substitute for output encoding + CSP.|||VI: Đã tái hiện ở bài 4.3. Đừng gắn g cho regex dùng với test(); và bộ lọc chặn không thay được mã hoá đầu ra + CSP.'),
-  Q('ide-4-9', 'You must rename getUserById across kho-cu. Which command is safe?|||Bạn phải đổi tên getUserById trên toàn kho-cu. Lệnh nào an toàn?', [
+  Q('ide-4-8', 'A middleware reuses /<script/gi with test(). Each of four identical requests contains exactly one match. What happens?|||Middleware dùng lại /<script/gi với test(). Mỗi request trong bốn request giống nhau có đúng một chỗ khớp. Kết quả ra sao?', [
+    'Blocked, blocked, blocked, blocked|||Chặn, chặn, chặn, chặn',
+    'Blocked, passed, blocked, passed|||Chặn, qua, chặn, qua',
+    'Passed, blocked, passed, blocked|||Qua, chặn, qua, chặn',
+    'Blocked, passed, passed, passed|||Chặn, qua, qua, qua',
+  ], 1, 'EN: With g, test() advances lastIndex on a match. The next call starts after the only match and fails, resetting lastIndex to zero.|||VI: Với cờ g, test() cập nhật lastIndex khi khớp. Lần sau tìm từ sau chỗ khớp duy nhất nên thất bại và đưa lastIndex về 0.'),
+  Q('ide-4-9', 'On a clean tree with filenames containing only letters, digits, dots, slashes, dashes and underscores, which command edits whole-word matches in src and test before review?|||Cây làm việc sạch, tên file chỉ có chữ, số, dấu chấm, gạch chéo, gạch ngang và gạch dưới. Lệnh nào sửa các chỗ khớp nguyên từ trong src và test trước khi review?', [
     'grep -rl getUserById . | xargs sed -i "s/getUserById/findUserById/g"|||grep -rl getUserById . | xargs sed -i "s/getUserById/findUserById/g"',
     'rg -w getUserById -r findUserById src test|||rg -w getUserById -r findUserById src test',
-    'rg -lw getUserById src test | xargs perl -pi -e "s/\\bgetUserById\\b/findUserById/g" on a clean tree, then git diff --stat and tests|||rg -lw getUserById src test | xargs perl -pi -e "s/\\bgetUserById\\b/findUserById/g" trên cây sạch, rồi git diff --stat và chạy test',
+    'rg -lw getUserById src test | xargs perl -pi -e "s/\\bgetUserById\\b/findUserById/g"|||rg -lw getUserById src test | xargs perl -pi -e "s/\\bgetUserById\\b/findUserById/g"',
     'sed -i "s/getUserById/findUserById/g" src/*.js|||sed -i "s/getUserById/findUserById/g" src/*.js',
-  ], 2, 'EN: Option 1 rewrote CHANGELOG, node_modules and the neighbours getUserByIdOrNull/getUserByIds; option 2 only prints (rg -r never writes); option 4 misses subfolders and neighbours again.|||VI: Phương án 1 sửa cả CHANGELOG, node_modules và hàng xóm getUserByIdOrNull/getUserByIds; phương án 2 chỉ in ra (rg -r không bao giờ ghi); phương án 4 sót thư mục con và lại dính hàng xóm.'),
+  ], 2, 'EN: rg -lw lists files containing the whole word. The boundaries in the Perl substitution protect longer names such as getUserByIds. A plain rg -r prints replacements without writing files. Review the diff and run tests before committing.|||VI: rg -lw liệt kê file có từ khớp nguyên vẹn. Ranh giới từ trong lệnh Perl bảo vệ tên dài hơn như getUserByIds. rg -r chỉ in kết quả thay thế ra màn hình. Hãy xem diff và chạy test trước khi commit.'),
   Q('ide-4-10', 'Which validator pattern is a ReDoS risk on a 30-character input such as "aaaa…a!"?|||Mẫu validator nào có rủi ro ReDoS với đầu vào 30 ký tự kiểu "aaaa…a!"?', [
     '^[A-Za-z][A-Za-z0-9]*$|||^[A-Za-z][A-Za-z0-9]*$',
     '^([A-Z][a-z0-9]*)+$|||^([A-Z][a-z0-9]*)+$',
     '^(\\w+\\s?)+$|||^(\\w+\\s?)+$',
     '^\\d{4}-\\d{2}-\\d{2}$|||^\\d{4}-\\d{2}-\\d{2}$',
-  ], 2, 'EN: \\w+ inside ( )+ with an optional separator lets "aaaa" be split many ways: 26 characters took 2.9 s in Node 22. Option 2 looks similar but every repetition must start with an upper-case letter, so the split is unique (measured: 30,000 characters in about 1 ms).|||VI: \\w+ trong ( )+ với dấu phân cách tuỳ chọn cho phép chia "aaaa" theo nhiều cách: 26 ký tự mất 2,9 s trên Node 22. Phương án 2 trông giống nhưng mỗi lần lặp phải bắt đầu bằng chữ in hoa nên cách chia là duy nhất (đo: 30.000 ký tự khoảng 1 ms).'),
+  ], 2, 'EN: The nested quantifiers in ^(\\w+\\s?)+$ let the engine split a run of letters many ways when the final ! prevents a match. In ^([A-Z][a-z0-9]*)+$ each repetition starts with a capital letter, so the boundaries are fixed.|||VI: Các lượng từ lồng nhau trong ^(\\w+\\s?)+$ cho phép engine chia chuỗi chữ theo nhiều cách khi dấu ! cuối làm phép khớp thất bại. Với ^([A-Z][a-z0-9]*)+$, mỗi lần lặp bắt đầu bằng chữ in hoa nên ranh giới đã rõ.'),
 ];
 
 const L7 = (en) => `

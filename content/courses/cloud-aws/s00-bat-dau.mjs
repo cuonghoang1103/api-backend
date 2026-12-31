@@ -1506,16 +1506,16 @@ const Q = (question, options, correctIndex, explanation) => ({ question, options
 const QUIZ0 = [
   Q('According to the shared responsibility model, who is responsible for making sure an S3 bucket is not public?|||Theo mô hình trách nhiệm chung, ai chịu trách nhiệm đảm bảo một bucket S3 không bị công khai?', [
     'AWS, because S3 is a managed service|||AWS, vì S3 là dịch vụ được quản lý',
-    'The customer — it is security IN the cloud|||Khách hàng — đó là bảo mật TRONG cloud',
-    'The Internet service provider|||Nhà mạng',
-    'Nobody: buckets are always private|||Không ai cả: bucket luôn riêng tư',
-  ], 1),
+    'The customer configuring the bucket|||Khách hàng cấu hình bucket',
+    'The owner of the AWS data center|||Chủ trung tâm dữ liệu AWS',
+    'The provider of the network connection|||Nhà cung cấp kết nối mạng',
+  ], 1, 'EN: AWS protects the storage infrastructure. The customer configures bucket policies and public access settings.|||VI: AWS bảo vệ hạ tầng lưu trữ. Khách hàng cấu hình bucket policy và các thiết lập truy cập công khai.'),
   Q('You pushed an AWS access key to a public GitHub repo, then deleted the file in the next commit. What must you do FIRST?|||Bạn đẩy access key AWS lên kho GitHub công khai, rồi xoá tệp ở commit sau. Việc phải làm ĐẦU TIÊN là gì?', [
-    'Nothing — the file is deleted|||Không cần gì — tệp đã xoá rồi',
+    'Remove the key from every commit in the repository|||Xoá key khỏi mọi commit trong repo',
     'Make the repository private|||Chuyển kho sang riêng tư',
-    'Deactivate and delete the key in IAM, then check CloudTrail|||Vô hiệu hoá và xoá khoá trong IAM, rồi xem CloudTrail',
+    'Deactivate the exposed key in IAM|||Vô hiệu hoá key bị lộ trong IAM',
     'Rewrite Git history with a force push|||Viết lại lịch sử Git rồi force push',
-  ], 2),
+  ], 2, 'EN: Removing the file leaves the old commit accessible. Disable the key immediately, then check CloudTrail for use and remove the exposed credential from history.|||VI: Xoá file vẫn để lại commit cũ. Hãy vô hiệu hoá key ngay, sau đó kiểm tra CloudTrail xem key đã được dùng chưa rồi dọn thông tin bị lộ khỏi lịch sử.'),
   Q('What does an AWS Budget do when actual cost passes 100% of the limit (with no actions configured)?|||Khi chi phí thật vượt 100% hạn mức, AWS Budget (không cấu hình action) làm gì?', [
     'Stops all running resources|||Tắt mọi tài nguyên đang chạy',
     'Sends the configured notifications only|||Chỉ gửi thông báo đã cấu hình',
@@ -1525,8 +1525,8 @@ const QUIZ0 = [
   Q('Which statement about the root user is TRUE?|||Câu nào về user root là ĐÚNG?', [
     'IAM policies can restrict it like any user|||Policy IAM giới hạn được nó như mọi user',
     'It should have access keys for the CLI|||Nên tạo access key cho nó để dùng CLI',
-    'It should have MFA and be used only for the few tasks that require it|||Nên bật MFA và chỉ dùng cho vài việc bắt buộc',
-    'It is created per region|||Mỗi region có một root riêng',
+    'Use MFA and reserve root for required tasks|||Bật MFA và chỉ dùng root khi cần',
+    'Create a separate root user for each AWS region|||Tạo user root riêng cho từng region AWS',
   ], 2),
   Q('From the lesson 0.2 calculation, which resource cost more per month than an RDS Single-AZ db.t4g.micro just by existing?|||Theo phép tính bài 0.2, tài nguyên nào chỉ cần tồn tại đã tốn tiền tháng hơn cả RDS Single-AZ db.t4g.micro?', [
     'An S3 bucket with 20 GB|||Một bucket S3 chứa 20 GB',
@@ -1535,11 +1535,11 @@ const QUIZ0 = [
     'A budget|||Một budget',
   ], 1),
   Q('Your account shows ap-southeast-1a. Another account also shows ap-southeast-1a. Are they the same physical zone?|||Tài khoản bạn có ap-southeast-1a. Tài khoản khác cũng có ap-southeast-1a. Có phải cùng một vùng vật lý không?', [
-    'Always yes|||Luôn luôn đúng',
-    'Not necessarily — compare AZ IDs such as apse1-az1|||Chưa chắc — so AZ ID như apse1-az1',
-    'Never|||Không bao giờ',
-    'Only in us-east-1|||Chỉ ở us-east-1',
-  ], 1),
+    'Yes, AZ letters always identify physical zones|||Có, chữ cái AZ luôn định danh vùng vật lý',
+    'Not necessarily, compare AZ IDs|||Chưa chắc, hãy so AZ ID',
+    'No, accounts never share physical zones|||Không, các tài khoản luôn ở vùng vật lý khác nhau',
+    'Only if both accounts use the same IAM role|||Chỉ khi hai tài khoản dùng cùng IAM role',
+  ], 1, 'EN: A zone letter can map to different physical zones in different accounts. Compare the AZ IDs to identify the same zone.|||VI: Chữ cái của AZ có thể chỉ những vùng vật lý khác nhau giữa các tài khoản. Hãy so AZ ID để nhận diện cùng vùng.'),
   Q('Which of these services is GLOBAL rather than regional?|||Dịch vụ nào là TOÀN CẦU chứ không theo region?', [
     'Amazon EC2|||Amazon EC2',
     'Amazon RDS|||Amazon RDS',
@@ -1548,22 +1548,22 @@ const QUIZ0 = [
   ], 2),
   Q('Which is the BEST first criterion when choosing a region for an app storing Vietnamese citizens\' personal data?|||Tiêu chí NÊN xét đầu tiên khi chọn region cho ứng dụng lưu dữ liệu cá nhân công dân Việt Nam?', [
     'The cheapest region|||Region rẻ nhất',
-    'Legal and data-residency requirements|||Yêu cầu pháp lý và nơi lưu dữ liệu',
+    'Data residency requirements|||Yêu cầu về nơi lưu dữ liệu',
     'The region with the most services|||Region nhiều dịch vụ nhất',
     'us-east-1 because it is the default|||us-east-1 vì là mặc định',
   ], 1),
-  Q('An old key in AWS_ACCESS_KEY_ID is set in your shell, and you also configured an SSO profile. Which identity does the CLI use by default?|||Shell của bạn còn khoá cũ trong AWS_ACCESS_KEY_ID, và bạn cũng đã cấu hình profile SSO. Mặc định CLI dùng danh tính nào?', [
-    'The SSO profile, because it is newer|||Profile SSO, vì mới hơn',
-    'The environment-variable key — it comes first in the provider chain|||Khoá trong biến môi trường — nó đứng trước trong provider chain',
-    'Neither: the CLI fails|||Không cái nào: CLI báo lỗi',
+  Q('A shell has valid AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY. The default profile uses SSO. With no CLI flags, which credentials win?|||Shell có AWS_ACCESS_KEY_ID và AWS_SECRET_ACCESS_KEY hợp lệ. Profile mặc định dùng SSO. Nếu không truyền cờ CLI, bộ thông tin nào được ưu tiên?', [
+    'The SSO profile selected in the config file|||Profile SSO chọn trong file config',
+    'The environment credentials|||Thông tin xác thực từ biến môi trường',
+    'The credentials with the longest remaining lifetime|||Bộ thông tin xác thực còn hạn lâu nhất',
     'The root user|||User root',
-  ], 1),
-  Q('After a Terraform lab on a real account, what proves you are clean?|||Sau một bài lab Terraform trên tài khoản thật, điều gì chứng minh bạn đã dọn sạch?', [
-    'Closing the browser tab|||Đóng tab trình duyệt',
-    'terraform destroy succeeded AND a sweep across regions plus the bill by service/region shows nothing left|||terraform destroy thành công VÀ lượt quét các region cùng hoá đơn theo dịch vụ/region không còn gì',
-    'Deleting the .tf files|||Xoá các tệp .tf',
-    'Waiting until the end of the month|||Chờ tới cuối tháng',
-  ], 1),
+  ], 1, 'EN: With the default profile and no explicit flags, the CLI checks credentials in the environment before the profile\'s SSO credentials.|||VI: Khi dùng profile mặc định và không truyền cờ, CLI xét thông tin xác thực trong môi trường trước thông tin SSO của profile.'),
+  Q('After terraform destroy, how do you check for resources left outside the lab state?|||Sau terraform destroy, làm sao kiểm tra tài nguyên còn sót ngoài state của lab?', [
+    'Read the output of the last terraform apply|||Đọc output của lần terraform apply trước',
+    'Check resources and charges across regions|||Kiểm tra tài nguyên và chi phí ở các region',
+    'Inspect the local state for remaining resource addresses|||Xem state cục bộ còn địa chỉ tài nguyên nào không',
+    'Wait for the next billing cycle to see the total|||Chờ kỳ thanh toán sau để xem tổng tiền',
+  ], 1, 'EN: terraform destroy covers the resources tracked in the current state. Check other regions and services for leftovers. Billing data can lag behind resource changes.|||VI: terraform destroy xử lý tài nguyên được theo dõi trong state hiện tại. Hãy rà các region và dịch vụ khác để tìm tài nguyên còn sót. Dữ liệu tính phí có thể cập nhật chậm.'),
 ];
 
 /* ═════ 0.6 — Bản đồ cloud (MỚI 20/11/2026, phiên 24 — yêu cầu chủ kênh qua điều phối) ═════ */

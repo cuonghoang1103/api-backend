@@ -2476,7 +2476,7 @@ To eliminate this warning, add "type": "module" to /…/package.json.
             question: 'Your front-end teammate asks: "When I call POST /bookings and the room is already taken, what status and what JSON do I get back?" What is she really asking about?|||Bạn front-end cùng nhóm hỏi: "Khi mình gọi POST /bookings mà phòng đã có người đặt, mình nhận về mã gì và JSON gì?" Thật ra bạn ấy đang hỏi về cái gì?',
             options: [
               'The route function in your Express code|||Hàm route trong code Express của bạn',
-              'The API contract: what that endpoint promises to return, including errors|||Hợp đồng API: endpoint đó hứa trả về gì, kể cả khi lỗi',
+              'The API contract for booking conflicts|||Hợp đồng API khi lịch đặt bị trùng',
               'The database table that stores bookings|||Bảng cơ sở dữ liệu lưu các lượt đặt',
               'The HTTP version the server uses|||Phiên bản HTTP mà server dùng',
             ],
@@ -2489,8 +2489,8 @@ To eliminate this warning, add "type": "module" to /…/package.json.
             options: [
               'POST requests cannot carry a body in HTTP/1.1|||Request POST không được mang body trong HTTP/1.1',
               'JSON bodies must be sent with PUT, not POST|||Body JSON phải gửi bằng PUT, không được gửi bằng POST',
-              'express.json() only works on port 3000|||express.json() chỉ chạy ở cổng 3000',
-              'With -d alone curl labels the body as a form, and express.json() only parses bodies labelled JSON|||Chỉ có -d thì curl dán nhãn body là form, mà express.json() chỉ phân tích body được dán nhãn JSON',
+              'Express only parses JSON when a client sends an Accept header|||Express chỉ parse JSON khi client gửi header Accept',
+              'curl sends form data by default with -d, so express.json() skips it|||curl mặc định gửi kiểu form với -d nên express.json() bỏ qua',
             ],
             correctIndex: 3,
             points: 1,
@@ -2499,7 +2499,7 @@ To eliminate this warning, add "type": "module" to /…/package.json.
           {
             question: 'In curl -v output, what do the lines that start with ">" show?|||Trong output của curl -v, những dòng bắt đầu bằng ">" cho thấy điều gì?',
             options: [
-              'The request exactly as curl sent it|||Request đúng như curl đã gửi đi',
+              'The outgoing request line and headers|||Dòng request và header gửi đi',
               'The response headers from the server|||Các header response từ server',
               'Errors that curl hit while connecting|||Các lỗi curl gặp khi kết nối',
               'The body of the response|||Body của response',
@@ -2524,8 +2524,8 @@ To eliminate this warning, add "type": "module" to /…/package.json.
             question: 'A client receives 503 Service Unavailable. What should the client developer conclude first?|||Một client nhận về 503 Service Unavailable. Người viết client nên kết luận điều gì trước tiên?',
             options: [
               'Their request is malformed and must be fixed before retrying|||Request của họ sai định dạng, phải sửa rồi mới gửi lại',
-              'The server side is failing or overloaded; the request itself may be fine, so retrying later can make sense|||Phía server đang lỗi hoặc quá tải; bản thân request có thể vẫn đúng, nên thử lại sau là hợp lý',
-              'They are not logged in|||Họ chưa đăng nhập',
+              'The service may be temporarily unavailable|||Dịch vụ có thể tạm thời không dùng được',
+              'The credentials expired and must be refreshed|||Thông tin xác thực hết hạn và cần làm mới',
               'The resource has been deleted for good|||Tài nguyên đã bị xoá vĩnh viễn',
             ],
             correctIndex: 1,
@@ -2533,24 +2533,24 @@ To eliminate this warning, add "type": "module" to /…/package.json.
             explanation: 'EN: The first digit 5 means the server failed. 503 in particular means temporarily unavailable — overloaded or under maintenance. "Malformed request" is a 4xx idea (400); "not logged in" is 401; "gone for good" is 410.|||VI: Chữ số đầu là 5 nghĩa là server bị lỗi. Riêng 503 là tạm thời không phục vụ được — quá tải hoặc đang bảo trì. "Request sai định dạng" là chuyện của 4xx (400); "chưa đăng nhập" là 401; "mất vĩnh viễn" là 410.',
           },
           {
-            question: 'In the USPS 2018 incident, any logged-in user could look up other users’ details. Which design rule would have prevented it?|||Trong sự cố USPS 2018, bất kỳ ai đã đăng nhập cũng tra được thông tin của người khác. Luật thiết kế nào lẽ ra đã chặn được?',
+            question: 'In a demo API, any signed-in user can read another user\'s details by changing the ID. Which rule prevents this?|||Trong API mẫu, người đã đăng nhập có thể đọc thông tin người khác bằng cách đổi ID. Quy tắc nào ngăn được?',
             options: [
-              'Check on every request that this caller may access this specific record|||Ở mọi request, kiểm tra người gọi này có được truy cập đúng bản ghi này không',
-              'Move the API from HTTP/1.1 to HTTP/2|||Chuyển API từ HTTP/1.1 sang HTTP/2',
-              'Return 200 for every request to hide errors|||Trả 200 cho mọi request để giấu lỗi',
-              'Rename the endpoints so they are harder to guess|||Đổi tên endpoint cho khó đoán hơn',
+              'Check the caller\'s access to each requested record|||Kiểm tra quyền của người gọi trên từng bản ghi',
+              'Require a valid login before reading any profile|||Yêu cầu đăng nhập hợp lệ trước khi đọc hồ sơ',
+              'Hide sensitive profile fields in the frontend|||Ẩn trường nhạy cảm trong hồ sơ ở frontend',
+              'Replace sequential IDs with hard-to-guess IDs|||Thay ID tuần tự bằng ID khó đoán',
             ],
             correctIndex: 0,
             points: 1,
             explanation: 'EN: Users were authenticated, but the API never authorised access per record — the OWASP number one, BOLA (Chapter 6). Hard-to-guess names only hide the hole; anyone who finds the URL still gets everything.|||VI: Người dùng đã được xác thực, nhưng API không bao giờ phân quyền theo từng bản ghi — lỗi số một của OWASP, BOLA (Chương 6). Đặt tên khó đoán chỉ che lỗ hổng; ai tìm ra URL vẫn lấy được hết.',
           },
           {
-            question: 'Twitter changed its developer terms in January 2023 and third-party apps such as Tweetbot stopped working with no advance notice. Which practice is about exactly this problem?|||Tháng 1/2023 Twitter đổi điều khoản cho nhà phát triển và các app bên thứ ba như Tweetbot ngừng chạy mà không được báo trước. Thực hành nào nói đúng về vấn đề này?',
+            question: 'A provider plans to remove an endpoint used by partner apps. What helps partners migrate before it stops working?|||Nhà cung cấp định bỏ endpoint mà ứng dụng đối tác đang dùng. Làm gì để đối tác chuyển đổi kịp trước khi endpoint ngừng hoạt động?',
             options: [
-              'Rate limiting each client|||Giới hạn tần suất từng client',
-              'Returning JSON for 404 errors|||Trả JSON cho lỗi 404',
-              'Using curl instead of a browser|||Dùng curl thay cho trình duyệt',
-              'Versioning, deprecation notices and a sunset timeline for breaking changes|||Quản lý phiên bản, thông báo ngừng hỗ trợ và lộ trình kết thúc cho thay đổi phá vỡ',
+              'Set a separate request quota for each client|||Đặt quota request riêng cho từng client',
+              'Return a consistent JSON error after removal|||Trả lỗi JSON thống nhất sau khi bỏ endpoint',
+              'Publish the new endpoint on the removal date|||Công bố endpoint mới vào ngày bỏ endpoint cũ',
+              'Announce deprecation and a retirement date|||Thông báo deprecation và ngày ngừng hỗ trợ',
             ],
             correctIndex: 3,
             points: 1,
@@ -2561,7 +2561,7 @@ To eliminate this warning, add "type": "module" to /…/package.json.
             options: [
               'Tell the mobile team to catch JSON parse errors|||Bảo đội mobile bắt lỗi khi phân tích JSON',
               'Return 200 with an empty object for unknown URLs|||Trả 200 kèm object rỗng cho URL lạ',
-              'Add a catch-all app.use((req, res) => res.status(404).json(…)) after all routes|||Thêm lưới hứng app.use((req, res) => res.status(404).json(…)) sau mọi route',
+              'Register a JSON 404 handler after the existing routes|||Đăng ký handler trả JSON 404 sau các route hiện có',
               'Put the catch-all at the top of app.js so it runs first|||Đặt lưới hứng ở đầu app.js để nó chạy trước',
             ],
             correctIndex: 2,
@@ -2571,8 +2571,8 @@ To eliminate this warning, add "type": "module" to /…/package.json.
           {
             question: 'HTTP is stateless. What does that mean for an API that needs to know who the user is?|||HTTP không giữ trạng thái (stateless). Điều đó nghĩa là gì với một API cần biết người dùng là ai?',
             options: [
-              'Every request must carry the credential (for example an Authorization header)|||Mọi request phải mang thông tin xác thực (ví dụ header Authorization)',
-              'The server remembers the user after the first request on the same connection|||Server nhớ người dùng sau request đầu tiên trên cùng kết nối',
+              'Each request must include a credential|||Mỗi request phải mang thông tin xác thực',
+              'The first request authenticates the entire connection|||Request đầu xác thực cho cả kết nối',
               'Only GET requests can be authenticated|||Chỉ request GET mới xác thực được',
               'Users must log in again after every response|||Người dùng phải đăng nhập lại sau mỗi response',
             ],
@@ -2583,9 +2583,9 @@ To eliminate this warning, add "type": "module" to /…/package.json.
           {
             question: 'A classmate on Windows PowerShell 5.1 runs the lesson’s curl -i command and gets output and errors that look nothing like the lesson. What is the most likely cause and fix?|||Một bạn dùng Windows PowerShell 5.1 chạy lệnh curl -i trong bài và nhận output, lỗi chẳng giống bài chút nào. Nguyên nhân và cách sửa khả dĩ nhất là gì?',
             options: [
-              'Windows cannot send HTTP requests; use a Mac|||Windows không gửi được request HTTP; hãy dùng Mac',
-              'In PowerShell 5.1 "curl" is an alias for Invoke-WebRequest; type curl.exe (or use Git Bash/WSL)|||Trong PowerShell 5.1 "curl" là bí danh của Invoke-WebRequest; hãy gõ curl.exe (hoặc dùng Git Bash/WSL)',
-              'The LabFlow server only accepts requests from macOS|||Server LabFlow chỉ nhận request từ macOS',
+              'PowerShell hides response headers, so add -Verbose|||PowerShell ẩn header phản hồi, hãy thêm -Verbose',
+              'curl aliases Invoke-WebRequest, so use curl.exe|||curl là alias của Invoke-WebRequest, hãy dùng curl.exe',
+              'The server requires a Windows user agent, so set -A|||Server yêu cầu user agent Windows, hãy đặt -A',
               'The -i flag must be written in upper case on Windows|||Trên Windows cờ -i phải viết hoa',
             ],
             correctIndex: 1,

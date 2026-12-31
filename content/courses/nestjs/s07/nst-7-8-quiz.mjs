@@ -43,12 +43,12 @@ export default {
     timeLimitSeconds: 900,
     questions: [
       {
-        question: 'A guard uses jwtService.decode(token) instead of verifyAsync. Which tokens get 200?|||Một guard dùng jwtService.decode(token) thay cho verifyAsync. Những token nào nhận 200?',
+        question: 'In the lesson\'s guard that only decodes the payload, which of the tested tokens got 200?|||Với guard trong bài chỉ decode payload, token nào trong phép thử nhận 200?',
         options: [
           'Only the correctly signed token|||Chỉ token ký đúng',
           'The correct token and the expired one, but not forged ones|||Token đúng và token hết hạn, không có token giả',
-          'The correct token, an edited payload with roles admin, alg none, another audience and an expired token|||Token đúng, payload sửa thành roles admin, alg none, audience khác và token hết hạn',
-          'None — decode throws without a secret|||Không token nào — decode ném lỗi khi không có khoá',
+          'All decodable tokens including edited and expired ones|||Mọi token decode được kể cả token bị sửa và hết hạn',
+          'None because decoding requires the signing secret|||Không token nào vì decode cần secret dùng để ký',
         ],
         correctIndex: 2, points: 1,
         explanation: 'EN: Lesson 7.1: with GUARD=decode, "đổi roles → admin", "alg: none", "aud của dịch vụ khác" and "hết hạn 1 s" all returned 200. decode only reads base64.|||VI: Bài 7.1: với GUARD=decode, "đổi roles → admin", "alg: none", "aud của dịch vụ khác" và "hết hạn 1 s" đều trả 200. decode chỉ đọc base64.',
@@ -67,9 +67,9 @@ export default {
       {
         question: 'The same seven tokens go through a hand-written guard and through AuthGuard(\'jwt\') from Passport. What differs?|||Cùng bảy token đi qua guard tự viết và qua AuthGuard(\'jwt\') của Passport. Khác nhau ở đâu?',
         options: [
-          'Only the error body: Passport answers a bare "Unauthorized", the hand-written guard shows the reason|||Chỉ thân lỗi: Passport trả "Unauthorized" trơn, guard tự viết hiện lý do',
+          'Only the error bodies differ, with Passport returning a generic message|||Chỉ body lỗi khác nhau, Passport trả thông báo chung',
           'Passport accepts alg none, the hand-written guard does not|||Passport nhận alg none, guard tự viết thì không',
-          'Passport rejects the correct token without a session|||Passport từ chối token đúng nếu không có session',
+          'Only Passport requires a server-side session|||Chỉ Passport yêu cầu session phía server',
           'The hand-written guard skips the expiry check|||Guard tự viết bỏ qua kiểm hạn dùng',
         ],
         correctIndex: 0, points: 1,
@@ -79,20 +79,20 @@ export default {
         question: 'Login returns the same message for unknown email and wrong password, but skips argon2.verify when the email does not exist. What can an attacker learn?|||Đăng nhập trả cùng câu cho email lạ và sai mật khẩu, nhưng bỏ qua argon2.verify khi email không tồn tại. Kẻ tấn công biết được gì?',
         options: [
           'Nothing — the message is identical|||Không gì cả — câu báo giống hệt',
-          'The password hash parameters|||Tham số của hàm băm mật khẩu',
-          'The JWT secret|||Khoá JWT',
-          'Which emails have accounts, from the response time (79 ms vs 2 ms)|||Email nào có tài khoản, qua thời gian trả lời (79 ms so với 2 ms)',
+          'Which algorithm produced the stored password hash|||Thuật toán nào tạo password hash đang lưu',
+          'Which credentials the server uses to sign JWTs|||Server dùng thông tin nào để ký JWT',
+          'Whether an email has an account|||Email đó có tài khoản hay không',
         ],
         correctIndex: 3, points: 1,
         explanation: 'EN: Lesson 7.2: LOGIN=ngay-tho measured 79.3 ms (existing email) vs 2.3 ms (unknown). Verifying against a dummy hash made both ~57–65 ms.|||VI: Bài 7.2: LOGIN=ngay-tho đo được 79,3 ms (email có) so với 2,3 ms (email lạ). Verify với chuỗi băm giả làm cả hai còn ~57–65 ms.',
       },
       {
-        question: 'A user logs out (refresh token revoked). Ten seconds later the old access token (15-minute JWT) calls GET /auth/me. Result?|||Người dùng đăng xuất (refresh token bị thu hồi). Mười giây sau, access token cũ (JWT 15 phút) gọi GET /auth/me. Kết quả?',
+        question: 'Logout revokes only the refresh token. The guard checks the access JWT signature and expiry only. Ten seconds later a still-valid access token calls GET /auth/me. Result?|||Đăng xuất chỉ thu hồi refresh token. Guard chỉ kiểm chữ ký và hạn của access JWT. Mười giây sau, access token còn hạn gọi GET /auth/me. Kết quả?',
         options: [
           '401 — logout revokes every token|||401 — logout thu hồi mọi token',
-          '200 — the JWT stays valid until exp unless the server checks something per request|||200 — JWT vẫn hợp lệ tới exp, trừ khi máy chủ kiểm thêm ở mỗi request',
+          '200 because the access token remains valid|||200 vì access token còn hiệu lực',
           '403 — the user is known but logged out|||403 — biết người dùng nhưng đã đăng xuất',
-          '440 — session expired|||440 — phiên hết hạn',
+          '440 because the browser session has expired|||440 vì session trình duyệt đã hết hạn',
         ],
         correctIndex: 1, points: 1,
         explanation: 'EN: Lesson 7.2: "GET /me bằng access SAU logout → 200". Milestone 7 adds a tokenVersion check per request for immediate revocation.|||VI: Bài 7.2: "GET /me bằng access SAU logout → 200". Mốc 7 thêm kiểm tokenVersion ở mỗi request để thu hồi ngay.',
@@ -100,9 +100,9 @@ export default {
       {
         question: 'R1 is rotated into R2. Then R1 is presented again. With reuse detection, what happens to R2?|||R1 đã được đổi thành R2. Sau đó R1 lại được gửi lên. Có phát hiện tái dùng, R2 ra sao?',
         options: [
-          'Nothing — only R1 is refused|||Không sao — chỉ R1 bị từ chối',
+          'R2 remains valid because only R1 was reused|||R2 vẫn hợp lệ vì chỉ R1 bị dùng lại',
           'R2 is extended because the owner is active|||R2 được gia hạn vì chủ đang hoạt động',
-          'R2 is revoked too: the whole family dies and the owner must log in again|||R2 cũng bị thu hồi: cả họ token chết và chủ phải đăng nhập lại',
+          'R2 is revoked along with the rest of the token family|||R2 bị thu hồi cùng toàn bộ dòng token',
           'R1 is accepted once more for compatibility|||R1 được nhận thêm một lần cho tương thích',
         ],
         correctIndex: 2, points: 1,
@@ -111,21 +111,21 @@ export default {
       {
         question: 'providers: [{ provide: APP_GUARD, useClass: AccessGuard }, { provide: APP_GUARD, useClass: JwtAuthGuard }] — AccessGuard reads req.user.roles. What do protected routes return?|||providers: [{ provide: APP_GUARD, useClass: AccessGuard }, { provide: APP_GUARD, useClass: JwtAuthGuard }] — AccessGuard đọc req.user.roles. Các route được bảo vệ trả gì?',
         options: [
-          '500 for everyone, admin included — req.user does not exist yet|||500 với tất cả, kể cả admin — req.user chưa tồn tại',
+          '500 because req.user is missing|||500 vì thiếu req.user',
           'Correct results — Nest sorts guards by dependency|||Kết quả đúng — Nest tự xếp guard theo phụ thuộc',
-          '401 for everyone|||401 với tất cả',
-          '200 for everyone|||200 với tất cả',
+          '401 because the JWT guard runs first|||401 vì JWT guard chạy trước',
+          '200 because Nest skips the access guard|||200 vì Nest bỏ qua access guard',
         ],
         correctIndex: 0, points: 1,
         explanation: 'EN: Lesson 7.3, THU_TU=nguoc: every protected route returned 500 with "Cannot read properties of undefined (reading \'roles\')"; only @Public /health stayed 200. Global guards run in providers order.|||VI: Bài 7.3, THU_TU=nguoc: mọi route được bảo vệ trả 500 với "Cannot read properties of undefined (reading \'roles\')"; chỉ /health @Public còn 200. Guard toàn cục chạy theo thứ tự providers.',
       },
       {
-        question: 'Roles are copied into a 15-minute JWT. An admin demotes a lecturer at 8:05. At 8:06 the lecturer approves a booking with the old token. Result?|||Vai trò được chép vào JWT 15 phút. Admin hạ một giảng viên lúc 8:05. Lúc 8:06 giảng viên duyệt lịch bằng token cũ. Kết quả?',
+        question: 'A lecturer\'s valid JWT includes the lecturer role. A guard checks only token claims. The account is demoted at 8:05. What happens at 8:06 when the old token is used to approve a booking?|||JWT còn hạn chứa role giảng viên. Guard chỉ kiểm claims. Tài khoản bị hạ quyền lúc 8:05. Lúc 8:06 dùng token cũ duyệt lịch thì sao?',
         options: [
           '403 — Nest re-reads roles on every request|||403 — Nest tự đọc lại vai trò ở mỗi request',
           '401 — the token is invalid after any change|||401 — token mất hiệu lực sau mọi thay đổi',
           '409 — the role changed during the request|||409 — vai trò đổi trong lúc xử lý request',
-          '200 — unless the guard checks the current role or a tokenVersion from the database|||200 — trừ khi guard kiểm vai trò hiện tại hoặc tokenVersion từ cơ sở dữ liệu',
+          '200 because the token still grants the role|||200 vì token vẫn cấp role đó',
         ],
         correctIndex: 3, points: 1,
         explanation: 'EN: Lesson 7.3, KICH=ha-vai-tro: "PATCH /bookings/6/approve gv → 200"; with VAI_TRO=csdl → 401 "Phiên đã bị thu hồi".|||VI: Bài 7.3, KICH=ha-vai-tro: "PATCH /bookings/6/approve gv → 200"; với VAI_TRO=csdl → 401 "Phiên đã bị thu hồi".',
@@ -135,7 +135,7 @@ export default {
         options: [
           '200 — An is logged in|||200 — An đã đăng nhập',
           '403 — to tell An the booking is someone else\'s|||403 — để báo An đây là lịch của người khác',
-          '404 — An may not even learn that booking 102 exists|||404 — An không được biết cả việc lịch 102 tồn tại',
+          '404 to hide the booking\'s existence|||404 để giấu việc lịch đặt tồn tại',
           '401 — An\'s token does not cover other users|||401 — token của An không bao người dùng khác',
         ],
         correctIndex: 2, points: 1,
@@ -145,12 +145,12 @@ export default {
         question: 'Nest runs behind one nginx that appends the client IP to X-Forwarded-For. app.set(\'trust proxy\', true). An attacker sends a new fake X-Forwarded-For with every request. What happens to a 3-per-minute IP limit?|||Nest chạy sau một nginx nối IP client vào X-Forwarded-For. app.set(\'trust proxy\', true). Kẻ tấn công gửi X-Forwarded-For giả mới ở mỗi request. Giới hạn 3 lần/phút theo IP ra sao?',
         options: [
           'It works — nginx overwrites the header|||Vẫn chạy — nginx ghi đè header',
-          'It is bypassed — req.ip is the leftmost, client-written entry (4/4 passed)|||Bị vượt qua — req.ip là mục bên trái nhất do client viết (lọt 4/4)',
-          'Everyone shares one bucket and the real user is blocked|||Mọi người chung một xô và người thật bị chặn',
+          'The attacker bypasses the limit by changing the leftmost IP|||Kẻ tấn công vượt giới hạn bằng cách đổi IP ngoài cùng bên trái',
+          'All users share the proxy address as the key|||Mọi user dùng chung địa chỉ proxy làm key',
           'Nest rejects requests with more than one X-Forwarded-For entry|||Nest từ chối request có nhiều hơn một mục X-Forwarded-For',
         ],
         correctIndex: 1, points: 1,
-        explanation: 'EN: Lesson 7.5, TRUST_PROXY=true: 4/4 attacker requests 200. Without trust proxy everyone shared one bucket (option C); with trust proxy = 1 only the attacker was limited.|||VI: Bài 7.5, TRUST_PROXY=true: 4/4 request của kẻ tấn công 200. Không đặt trust proxy thì mọi người chung một xô (phương án C); trust proxy = 1 thì chỉ kẻ tấn công bị chặn.',
+        explanation: 'EN: With trust proxy set to true, Express used the leftmost address and all four requests passed. With one trusted hop, the proxy\'s appended client address identified the caller.|||VI: Khi trust proxy là true, Express dùng địa chỉ ngoài cùng bên trái nên cả bốn request đều qua. Khi chỉ tin một hop, địa chỉ client do proxy thêm vào giúp nhận diện người gọi.',
       },
     ],
   },

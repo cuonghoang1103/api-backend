@@ -1956,11 +1956,11 @@ ETag: "iss_1-v2"</div>
         timeLimitSeconds: 900,
         questions: [
           {
-            question: "The first POST /v2/bookings ended with “curl: (52) Empty reply from server”. What do you know about the booking?|||POST /v2/bookings đầu tiên kết thúc bằng “curl: (52) Empty reply from server”. Bạn biết gì về lượt đặt?",
+            question: "The first POST /v2/bookings ended with “curl: (52) Empty reply from server”. From this error alone, what do you know?|||POST /v2/bookings đầu tiên kết thúc với “curl: (52) Empty reply from server”. Chỉ dựa vào lỗi này, bạn biết gì?",
             options: [
-              "Nothing for sure — it may have been created before the connection was cut; in LabFlow it was (bk_9)|||Không chắc gì cả — nó có thể đã được tạo trước khi kết nối bị cắt; ở LabFlow nó đã được tạo (bk_9)",
+              "The booking may already exist|||Lịch đặt có thể đã được tạo",
               "It was not created, because the client got no 201|||Chưa được tạo, vì client không nhận được 201",
-              "It was created twice|||Đã được tạo hai lần",
+              "The booking was saved twice before the connection closed|||Lịch đã được lưu hai lần trước khi mất kết nối",
               "The server rolled it back automatically|||Server đã tự động huỷ nó",
             ],
             correctIndex: 0,
@@ -1970,9 +1970,9 @@ ETag: "iss_1-v2"</div>
           {
             question: "The retry WITHOUT a key returned 409 BOOKING_CONFLICT with bk_9. Why is that misleading?|||Lần thử lại KHÔNG có khoá trả 409 BOOKING_CONFLICT với bk_9. Vì sao điều đó gây hiểu nhầm?",
             options: [
-              "The slot is “taken” by the user’s own booking from the lost attempt|||Ca đó “đã có người đặt” chính là lượt đặt của người dùng từ lần bị mất",
+              "The first request already booked the slot|||Request đầu đã đặt khung giờ đó",
               "409 is the wrong status for any conflict|||409 là mã sai cho mọi xung đột",
-              "bk_9 belongs to another student|||bk_9 thuộc về một sinh viên khác",
+              "Another user had booked the slot between attempts|||Người khác đã đặt khung giờ đó giữa hai lần thử",
               "The server should have answered 500|||Server lẽ ra phải trả 500",
             ],
             correctIndex: 0,
@@ -1980,7 +1980,7 @@ ETag: "iss_1-v2"</div>
             explanation: "EN: A business rule caught the duplicate, with a message that tells An her room is taken — by herself. Endpoints without such a rule simply do the work twice.|||VI: Một luật nghiệp vụ bắt được bản trùng, với thông báo nói phòng của An đã bị đặt — bởi chính cô. Endpoint không có luật như vậy thì đơn giản là làm hai lần.",
           },
           {
-            question: "Same Idempotency-Key, different body. What does LabFlow (and draft-08) answer?|||Cùng Idempotency-Key, khác body. LabFlow (và draft-08) trả gì?",
+            question: "A completed LabFlow request used an Idempotency-Key. What happens if a client reuses it with a different body?|||Một request LabFlow đã hoàn tất với Idempotency-Key. Nếu client dùng lại key đó với body khác thì sao?",
             options: [
               "201 with the stored result of the first request|||201 với kết quả đã lưu của request đầu",
               "422 — the key belongs to another request|||422 — khoá thuộc về một request khác",
@@ -1995,8 +1995,8 @@ ETag: "iss_1-v2"</div>
             question: "When should a client generate a new idempotency key?|||Khi nào client tạo idempotency key mới?",
             options: [
               "Before every HTTP attempt|||Trước mỗi lần gửi HTTP",
-              "Once per app start|||Một lần mỗi khi mở app",
-              "Once per user intention (one tap of “Book”), reused for all its retries|||Một lần cho mỗi ý định của người dùng (một lần bấm “Đặt”), dùng lại cho mọi lần thử lại",
+              "Once for all bookings in a login session|||Một lần cho mọi lượt đặt trong phiên đăng nhập",
+              "Once for each new booking intent|||Một lần cho mỗi ý định đặt lịch mới",
               "Only after a 5xx response|||Chỉ sau một response 5xx",
             ],
             correctIndex: 2,
@@ -2018,7 +2018,7 @@ ETag: "iss_1-v2"</div>
           {
             question: "50 clients after an outage: exponential backoff WITHOUT jitter took 16.3 s, with full jitter 4.0 s. Why?|||50 client sau sự cố: lùi dần KHÔNG jitter mất 16,3 s, có full jitter mất 4,0 s. Vì sao?",
             options: [
-              "Without jitter the clients stay synchronised, every wave hits the capacity limit together|||Không jitter thì các client vẫn đồng bộ, đợt nào cũng cùng đụng trần năng lực",
+              "Clients without jitter retry in synchronized waves|||Client không có jitter thử lại thành từng đợt đồng loạt",
               "Jitter makes each request faster on the server|||Jitter làm mỗi request chạy nhanh hơn trên server",
               "Backoff without jitter sends fewer requests, so it is slower|||Lùi dần không jitter gửi ít request hơn nên chậm hơn",
               "The server prefers random clients|||Server ưu tiên client ngẫu nhiên",
@@ -2030,9 +2030,9 @@ ETag: "iss_1-v2"</div>
           {
             question: "Lan’s 6th booking within a minute returned 429 with Retry-After: 12. Where does 12 come from?|||Lượt đặt thứ 6 trong một phút của cô Lan trả 429 kèm Retry-After: 12. Số 12 từ đâu ra?",
             options: [
-              "The bucket refills 5 tokens per 60 s — one token every 12 s|||Xô rót lại 5 token mỗi 60 giây — cứ 12 giây một token",
+              "The bucket refills one token every 12 seconds|||Bucket nạp một token mỗi 12 giây",
               "It is a fixed penalty for every 429|||Đó là án phạt cố định cho mọi 429",
-              "The server is 12 seconds behind|||Server chậm 12 giây",
+              "The server adds a fixed 12-second delay to all writes|||Server thêm độ trễ cố định 12 giây cho mọi thao tác ghi",
               "Express adds it by default|||Express tự thêm vào",
             ],
             correctIndex: 0,
@@ -2040,12 +2040,12 @@ ETag: "iss_1-v2"</div>
             explanation: "EN: Token bucket with capacity 5 and window 60 s: perSec = 5/60, waiting for one token takes 12 s (lesson 5.3).|||VI: Xô token sức chứa 5, cửa sổ 60 giây: tốc độ 5/60 mỗi giây, chờ một token mất 12 giây (bài 5.3).",
           },
           {
-            question: "Behind one nginx, which trust proxy setting gives correct, non-spoofable client IPs?|||Sau một nginx, thiết lập trust proxy nào cho địa chỉ client đúng và không giả được?",
+            question: "Only one nginx proxy can reach Express. It appends the actual peer IP to X-Forwarded-For. Which trust proxy hop count should Express use?|||Chỉ một proxy nginx truy cập được Express. Proxy thêm IP peer thật vào cuối X-Forwarded-For. Express nên đặt số hop tin cậy là bao nhiêu?",
             options: [
-              "true — trust the whole X-Forwarded-For|||true — tin cả X-Forwarded-For",
-              "false — never trust the header|||false — không bao giờ tin header",
-              "1 — trust exactly one hop, our own proxy|||1 — tin đúng một chặng, là proxy của mình",
-              "'loopback' plus true|||'loopback' cộng true",
+              "0",
+              "2",
+              "1",
+              "3",
             ],
             correctIndex: 2,
             points: 1,
@@ -2057,7 +2057,7 @@ ETag: "iss_1-v2"</div>
               "200 and the phone’s changes win|||200 và thay đổi của điện thoại thắng",
               "409 Conflict with both versions merged|||409 Conflict với hai phiên bản đã gộp",
               "428 Precondition Required|||428 Precondition Required",
-              "412 Precondition Failed, nothing changed, currentETag \"dev_3-v2\"|||412 Precondition Failed, không đổi gì, currentETag \"dev_3-v2\"",
+              "412 Precondition Failed, with no update|||412 Precondition Failed, không cập nhật",
             ],
             correctIndex: 3,
             points: 1,
@@ -2067,7 +2067,7 @@ ETag: "iss_1-v2"</div>
             question: "Why does LabFlow keep If-Match OPTIONAL on PATCH /v2/devices/:id?|||Vì sao LabFlow để If-Match là TUỲ CHỌN trên PATCH /v2/devices/:id?",
             options: [
               "Optimistic locking is only a recommendation in HTTP|||Khoá lạc quan chỉ là khuyến nghị trong HTTP",
-              "Requiring it would break existing v1/v2 clients that never sent it|||Bắt buộc nó sẽ làm vỡ các client v1/v2 đang có chưa từng gửi nó",
+              "Requiring it would break older clients|||Bắt buộc sẽ làm hỏng client cũ",
               "ETags only work for GET|||ETag chỉ dùng được cho GET",
               "Express cannot answer 428|||Express không trả được 428",
             ],

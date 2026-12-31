@@ -2679,10 +2679,10 @@ exit=0</div>
           {
             question: "In LabFlow’s OpenAPI 3.1 document, how is “purpose may be null” written?|||Trong tài liệu OpenAPI 3.1 của LabFlow, “purpose có thể là null” được viết thế nào?",
             options: [
-              "nullable: true — the same as in every OpenAPI version|||nullable: true — giống mọi phiên bản OpenAPI",
-              "type: [string, 'null'] — 3.1 uses JSON Schema 2020-12 types|||type: [string, 'null'] — 3.1 dùng kiểu của JSON Schema 2020-12",
-              "required: false — a field that is not required can be null|||required: false — trường không bắt buộc thì có thể null",
-              "default: null — the default value makes it nullable|||default: null — giá trị mặc định làm nó nhận null",
+              "type: string, nullable: true|||type: string, nullable: true",
+              "type: [string, 'null']|||type: [string, 'null']",
+              "type: string, required: false|||type: string, required: false",
+              "type: string, default: null|||type: string, default: null",
             ],
             correctIndex: 1,
             points: 1,
@@ -2691,8 +2691,8 @@ exit=0</div>
           {
             question: "The description “Search in the name, accent-insensitive” inside a { … } flow mapping produced what?|||Mô tả “Search in the name, accent-insensitive” nằm trong kiểu viết { … } đã gây ra gì?",
             options: [
-              "A valid YAML file with an extra key accent-insensitive, caught only by the OpenAPI linter|||Một tệp YAML hợp lệ có thêm khoá accent-insensitive, chỉ bộ lint OpenAPI bắt được",
-              "A YAML parse error at the comma that stopped every tool immediately|||Một lỗi cú pháp YAML ở dấu phẩy làm mọi công cụ dừng ngay",
+              "A valid YAML mapping with an unintended extra key|||Mapping YAML hợp lệ có key thừa",
+              "A YAML syntax error that blocked parsing immediately|||Lỗi cú pháp YAML chặn parse ngay lập tức",
               "Nothing at all, because commas are allowed inside description text|||Không gì cả, vì dấu phẩy được phép trong phần mô tả",
               "A runtime 400 from the server for every request to the /labs path|||Một lỗi 400 lúc chạy từ server cho mọi request tới /labs",
             ],
@@ -2705,7 +2705,7 @@ exit=0</div>
             options: [
               "The document forgot to say that cancel needs a JSON body with a reason field|||Tài liệu quên ghi rằng huỷ cần body JSON có trường lý do",
               "The checker sent text/plain on purpose to test the 415 path of the server|||Bộ kiểm cố ý gửi text/plain để thử nhánh 415 của server",
-              "fetch() sends Content-Length: 0 on a body-less POST, and LabFlow treated it as a body of the wrong type|||fetch() gửi Content-Length: 0 khi POST không body, và LabFlow coi đó là body sai kiểu",
+              "LabFlow treated Content-Length: 0 as a body|||LabFlow coi Content-Length: 0 là có body",
               "Ajv could not validate the response because 415 is not a JSON status code|||Ajv không kiểm được câu trả lời vì 415 không phải mã trạng thái JSON",
             ],
             correctIndex: 2,
@@ -2727,10 +2727,10 @@ exit=0</div>
           {
             question: "A client generated with openapi-typescript writes data.purpose.length. What does tsc say?|||Một client sinh bằng openapi-typescript viết data.purpose.length. tsc nói gì?",
             options: [
-              "Nothing — types are only comments and are erased at run time|||Không gì — kiểu chỉ là chú thích và bị xoá lúc chạy",
+              "No error because the generator removes nullable types|||Không lỗi vì trình sinh mã bỏ kiểu nullable",
               "Property 'purpose' does not exist, because purpose is optional|||Property 'purpose' does not exist, vì purpose là tuỳ chọn",
               "An error only after the server returns a null purpose at run time|||Chỉ báo lỗi sau khi server trả purpose null lúc chạy",
-              "'data.purpose' is possibly 'null' — the schema says string or null|||'data.purpose' is possibly 'null' — schema nói chuỗi hoặc null",
+              "'data.purpose' is possibly 'null'|||'data.purpose' có thể là 'null'",
             ],
             correctIndex: 3,
             points: 1,
@@ -2753,7 +2753,7 @@ exit=0</div>
             options: [
               "Prism ignores the Prefer header unless it is started in dynamic mode|||Prism bỏ qua header Prefer trừ khi chạy ở chế độ dynamic",
               "The document had no 409 response for POST /bookings at that time|||Lúc đó tài liệu không có câu trả lời 409 cho POST /bookings",
-              "curl --json sent Accept: application/json, and the 409 exists only as application/problem+json|||curl --json gửi Accept: application/json, mà 409 chỉ có dạng application/problem+json",
+              "The Accept header excluded application/problem+json|||Header Accept loại application/problem+json",
               "The mock needed a valid JWT before it would return an error code|||Mock cần một JWT hợp lệ rồi mới trả mã lỗi",
             ],
             correctIndex: 2,
@@ -2761,7 +2761,7 @@ exit=0</div>
             explanation: "EN: Measured in 7.4: with Accept: application/json, application/problem+json the same request got the 409. Content negotiation decides which documented responses are possible.|||VI: Đo ở 7.4: thêm Accept: application/json, application/problem+json thì cùng request nhận 409. Chọn định dạng (content negotiation) quyết định câu trả lời nào được dùng.",
           },
           {
-            question: "Which change does LabFlow’s diff gate report as BREAKING?|||Thay đổi nào bị cổng so phiên bản của LabFlow báo là PHÁ VỠ?",
+            question: "Which change does the course's diff gate report as breaking in the examples?|||Trong các ví dụ, bộ kiểm diff của khoá báo thay đổi nào phá tương thích?",
             options: [
               "Making purpose required in BookingCreate|||Bắt buộc purpose trong BookingCreate",
               "Adding an optional seats field to the request and the response|||Thêm trường seats tuỳ chọn vào request và response",
@@ -2773,12 +2773,12 @@ exit=0</div>
             explanation: "EN: Old clients that do not send purpose would get 400 — breaking (exit 1). A new enum value in a response is only a warning: it breaks clients that crash on unknown values (4.1).|||VI: Client cũ không gửi purpose sẽ nhận 400 — phá vỡ (mã thoát 1). Giá trị enum mới trong response chỉ là cảnh báo: nó làm gãy client sập khi gặp giá trị lạ (4.1).",
           },
           {
-            question: "The dashboard GraphQL query made 7 database calls; with DataLoader 3. What does DataLoader NOT fix?|||Query GraphQL của bảng điều khiển hỏi CSDL 7 lần; có DataLoader còn 3. DataLoader KHÔNG chữa được gì?",
+            question: "In the dashboard example, DataLoader reduced database calls from 7 to 3. What remained a risk?|||Trong ví dụ dashboard, DataLoader giảm số truy vấn database từ 7 xuống 3. Rủi ro nào vẫn còn?",
             options: [
-              "The N+1 calls of the resolvers for devices and bookings of each lab|||N+1 lần gọi của resolver thiết bị và lượt đặt cho từng phòng",
-              "Data leaking between users, because its cache is global by design|||Rò dữ liệu giữa người dùng, vì cache của nó toàn cục theo thiết kế",
-              "The 7 REST round trips that the same data needed over /v2|||7 lượt đi-về REST mà cùng dữ liệu đó cần qua /v2",
-              "A deep client query still produced 385 KB — cost needs depth/complexity limits|||Một query sâu của client vẫn tạo 385 KB — chi phí cần giới hạn độ sâu/độ phức tạp",
+              "The original N+1 problem on the batched resolvers|||Lỗi N+1 ban đầu ở resolver đã gộp truy vấn",
+              "Cross-user leaks from a shared request-local cache|||Lộ dữ liệu giữa người dùng do cache cục bộ theo request",
+              "Extra round trips from the previous REST implementation|||Các lượt gọi thêm do bản REST trước đó",
+              "Large responses from deeply nested queries|||Phản hồi lớn do truy vấn lồng nhiều tầng",
             ],
             correctIndex: 3,
             points: 1,
@@ -2789,7 +2789,7 @@ exit=0</div>
             options: [
               "gRPC is 10 times faster than REST, so every LabFlow endpoint should move|||gRPC nhanh gấp 10 REST, nên mọi endpoint LabFlow nên chuyển sang",
               "Protobuf messages are always larger than JSON because of the field numbers|||Thông điệp Protobuf luôn lớn hơn JSON vì có số của trường",
-              "Protobuf was 53% of JSON but nearly equal after gzip; REST also did auth and validation|||Protobuf bằng 53% JSON nhưng gần ngang sau gzip; REST còn làm xác thực và validate",
+              "Protobuf was smaller before gzip, but nearly equal after|||Protobuf nhỏ hơn trước gzip nhưng gần bằng sau đó",
               "Browsers can call gRPC directly, so the web app could switch tomorrow|||Trình duyệt gọi thẳng được gRPC, nên web app đổi được ngay mai",
             ],
             correctIndex: 2,

@@ -2872,7 +2872,7 @@ Quá tải: tối đa 2 lượt tính cùng lúc mỗi instance ⇒ 503 OVERLOAD
             question: "Server-Timing on login showed validate;dur=0.11, scrypt;dur=31.19, total;dur=32.00. What is the right next step to make login faster?|||Server-Timing của đăng nhập ghi validate;dur=0.11, scrypt;dur=31.19, total;dur=32.00. Bước tiếp theo đúng để đăng nhập nhanh hơn là gì?",
             options: [
               "Make the Zod validation faster, because it runs on every request|||Làm bước kiểm Zod nhanh hơn, vì nó chạy ở mọi request",
-              "Accept that 97% is scrypt, which is slow on purpose; protect it (async, limits) instead of trimming the other 3%|||Chấp nhận 97% là scrypt, vốn chậm có chủ đích; bảo vệ nó (bất đồng bộ, giới hạn) thay vì gọt 3% còn lại",
+              "Keep the hash cost and move work off the event loop|||Giữ chi phí hash và chuyển việc khỏi event loop",
               "Lower scrypt’s cost until login takes under 1 ms|||Giảm độ khó của scrypt cho tới khi đăng nhập dưới 1 ms",
               "Cache the login response for 60 seconds per email|||Cache câu trả lời đăng nhập 60 giây theo email",
             ],
@@ -2881,7 +2881,7 @@ Quá tải: tối đa 2 lượt tính cùng lúc mỗi instance ⇒ 503 OVERLOAD
             explanation: "EN: Lessons 8.1–8.2. Attack the biggest leg — but this one is a security feature (6.1); weakening it helps attackers. Make it non-blocking and limit concurrency. Validation is 0.11 ms of 32.|||VI: Bài 8.1–8.2. Nhắm chặng lớn nhất — nhưng chặng này là tính năng bảo mật (6.1); làm yếu nó là giúp kẻ tấn công. Hãy làm nó không chặn và giới hạn số lượt cùng lúc. Bước kiểm chỉ 0,11 trong 32 ms.",
           },
           {
-            question: "autocannon on GET /v2/labs reported 8,258 req/s, 116 2xx and 82,460 non-2xx. What did the test measure?|||autocannon vào GET /v2/labs báo 8.258 req/s, 116 lần 2xx và 82.460 lần không phải 2xx. Bài test đã đo gì?",
+            question: "In the rate-limited test, autocannon reports 8,258 req/s, 116 responses in the 2xx range and 82,460 outside it. What did the test mainly measure?|||Trong phép thử có giới hạn tần suất, autocannon báo 8.258 request/s, 116 phản hồi 2xx và 82.460 phản hồi ngoài 2xx. Phép thử chủ yếu đo gì?",
             options: [
               "LabFlow’s real capacity for the lab list: about 8,000 requests per second|||Sức chịu thật của danh sách phòng: khoảng 8.000 request mỗi giây",
               "The speed of autocannon itself, unrelated to LabFlow|||Tốc độ của bản thân autocannon, không liên quan LabFlow",
@@ -2895,9 +2895,9 @@ Quá tải: tối đa 2 lượt tính cùng lúc mỗi instance ⇒ 503 OVERLOAD
           {
             question: "With scryptSync and 10 connections logging in, GET /v2/labs went from p99 3.3 ms to 463 ms. Why?|||Với scryptSync và 10 kết nối đăng nhập liên tục, GET /v2/labs từ p99 3,3 ms lên 463 ms. Vì sao?",
             options: [
-              "Node’s single JavaScript thread was busy 31 ms per login, so the lab list waited in the queue|||Luồng JavaScript duy nhất của Node bận 31 ms mỗi lượt đăng nhập, nên danh sách phòng phải xếp hàng",
+              "Synchronous hashing blocked the JavaScript thread during login|||Hash đồng bộ chặn luồng JavaScript trong lúc đăng nhập",
               "The database was overloaded by logins|||CSDL bị đăng nhập làm quá tải",
-              "The lab list also hashes a password on each request|||Danh sách phòng cũng băm mật khẩu ở mỗi request",
+              "The lab list ran a separate hash for each logged-in user|||Danh sách lab hash riêng cho từng người đăng nhập",
               "The libuv threadpool had only 4 threads|||Threadpool của libuv chỉ có 4 luồng",
             ],
             correctIndex: 0,
@@ -2907,8 +2907,8 @@ Quá tải: tối đa 2 lượt tính cùng lúc mỗi instance ⇒ 503 OVERLOAD
           {
             question: "Through a simulated 1 Mbit/s link with 40 ms each way, 100 bookings took 319 ms uncompressed and 103 ms with gzip. Which statement is right?|||Qua đường truyền giả lập 1 Mbit/s, trễ 40 ms mỗi chiều, 100 lượt đặt mất 319 ms khi không nén và 103 ms khi có gzip. Câu nào đúng?",
             options: [
-              "Compression made the server faster|||Nén làm server nhanh hơn",
-              "Transfer time is size ÷ bandwidth: 25,501 B ≈ 204 ms vs 1,688 B ≈ 14 ms, plus 80 ms of delay; the server spent 2–3 ms|||Thời gian truyền = kích thước ÷ băng thông: 25.501 B ≈ 204 ms so với 1.688 B ≈ 14 ms, cộng 80 ms trễ; server chỉ tốn 2–3 ms",
+              "Compression shortened the database query itself|||Nén dữ liệu rút ngắn thời gian truy vấn database",
+              "A smaller response reduced time on the slow network link|||Phản hồi nhỏ hơn giảm thời gian truyền qua đường mạng chậm",
               "On localhost the same difference would be visible|||Trên localhost cũng thấy được chênh lệch đó",
               "gzip should also be applied to the 101-byte lab|||Nên gzip cả phòng lab 101 byte",
             ],
@@ -2917,7 +2917,7 @@ Quá tải: tối đa 2 lượt tính cùng lúc mỗi instance ⇒ 503 OVERLOAD
             explanation: "EN: Lesson 8.3. The contract got cheaper, not the server faster. On localhost the 25 KB answer took 3 ms. Bodies under the 1 KB threshold are sent as is.|||VI: Bài 8.3. Hợp đồng rẻ đi, server không nhanh hơn. Trên localhost câu trả lời 25 KB mất 3 ms. Body dưới ngưỡng 1 KB được gửi nguyên.",
           },
           {
-            question: "Two LabFlow instances behind round-robin: which of these kept working WITHOUT any change?|||Hai bản LabFlow sau bộ chia lần lượt: thứ nào vẫn chạy mà KHÔNG cần sửa gì?",
+            question: "Two LabFlow processes share the same JWT verification configuration but keep bookings and rate limits in separate memory. What worked unchanged in the round-robin test?|||Hai tiến trình LabFlow dùng cùng cấu hình xác minh JWT nhưng lưu lượt đặt và giới hạn tần suất trong RAM riêng. Trong phép thử round-robin, phần nào hoạt động như cũ?",
             options: [
               "The booking limit of 5 per minute per user|||Giới hạn 5 lượt đặt mỗi phút mỗi người",
               "Idempotency-Key replays|||Phát lại theo Idempotency-Key",
@@ -2931,8 +2931,8 @@ Quá tải: tối đa 2 lượt tính cùng lúc mỗi instance ⇒ 503 OVERLOAD
           {
             question: "Why does the shared idempotency table claim a key with INSERT … ON CONFLICT DO NOTHING instead of SELECT then INSERT?|||Vì sao bảng idempotency dùng chung giành khoá bằng INSERT … ON CONFLICT DO NOTHING thay vì SELECT rồi INSERT?",
             options: [
-              "Between a SELECT and an INSERT another instance can do the same and both proceed; one statement on a primary key lets exactly one win|||Giữa SELECT và INSERT, một bản khác có thể làm y hệt và cả hai cùng đi tiếp; một câu lệnh trên khoá chính chỉ cho đúng một bên thắng",
-              "It is shorter to write|||Viết ngắn hơn",
+              "A single insert lets only one instance claim the key|||Một lệnh insert chỉ cho một instance nhận key",
+              "A single insert makes all retries share a connection|||Một lệnh insert khiến mọi lần thử lại dùng chung kết nối",
               "PostgreSQL does not allow SELECT on tables with jsonb columns|||PostgreSQL không cho SELECT trên bảng có cột jsonb",
               "It makes the key expire after 24 hours|||Nó làm khoá hết hạn sau 24 giờ",
             ],
@@ -2941,24 +2941,24 @@ Quá tải: tối đa 2 lượt tính cùng lúc mỗi instance ⇒ 503 OVERLOAD
             explanation: "EN: Lesson 8.4. The atomic claim is the whole fix: B created bk_1, A replayed it with Idempotent-Replayed: true. Expiry is a separate DELETE.|||VI: Bài 8.4. Giành khoá nguyên tử chính là toàn bộ cách sửa: B tạo bk_1, A phát lại với Idempotent-Replayed: true. Hết hạn là một câu DELETE riêng.",
           },
           {
-            question: "A booking synchronously depends on a balancer (99.99%), LabFlow (99.95%), PostgreSQL (99.95%) and an e-mail provider (99.9%). Its best possible availability is…|||Một lượt đặt phụ thuộc ĐỒNG BỘ vào bộ cân bằng tải (99,99%), LabFlow (99,95%), PostgreSQL (99,95%) và nhà cung cấp email (99,9%). Tính sẵn sàng tốt nhất có thể của nó là…",
+            question: "Assume independent failures and all four services required. With availability 99.99%, 99.95%, 99.95% and 99.9%, what is the combined availability?|||Giả sử lỗi độc lập và cần cả bốn dịch vụ. Với độ sẵn sàng 99,99%, 99,95%, 99,95% và 99,9%, độ sẵn sàng chung là bao nhiêu?",
             options: [
-              "99.99%, the best component|||99,99%, thành phần tốt nhất",
-              "99.9%, the worst component|||99,9%, thành phần tệ nhất",
-              "About 99.79% — about 1.5 hours of failure per 30 days|||Khoảng 99,79% — khoảng 1,5 giờ hỏng mỗi 30 ngày",
-              "100%, because there are two LabFlow instances|||100%, vì có hai bản LabFlow",
+              "About 99.99%|||Khoảng 99,99%",
+              "About 99.90%|||Khoảng 99,90%",
+              "About 99.79%|||Khoảng 99,79%",
+              "About 99.95%|||Khoảng 99,95%",
             ],
             correctIndex: 2,
             points: 1,
             explanation: "EN: Lesson 8.5. Availabilities in a chain multiply, so the whole is worse than any part. Sending the e-mail later from a queue lifts it to 99.89%.|||VI: Bài 8.5. Tính sẵn sàng nối tiếp thì nhân với nhau, nên tổng thể tệ hơn mọi thành phần. Gửi email sau qua hàng đợi nâng lên 99,89%.",
           },
           {
-            question: "Without load shedding, 200 users logging in gave 12 answered logins/s and Lan waited 13 s after the test ended. What happened?|||Không bỏ bớt tải, 200 người đăng nhập cho 12 lượt được trả lời mỗi giây và cô Lan chờ 13 giây sau khi bài test kết thúc. Chuyện gì đã xảy ra?",
+            question: "In the lesson's load test without shedding, 200 users logged in and one request waited 13 seconds after the test ended. What happened?|||Trong phép thử tải của bài không giới hạn công việc đang xử lý, 200 người đăng nhập và một request chờ thêm 13 giây sau khi test kết thúc. Chuyện gì xảy ra?",
             options: [
               "The server crashed and restarted|||Server sập rồi khởi động lại",
               "The threadpool grew to 200 threads and ran out of memory|||Threadpool tăng lên 200 luồng và hết bộ nhớ",
               "The per-email login limit blocked most students|||Giới hạn đăng nhập theo email chặn phần lớn sinh viên",
-              "Congestion collapse: the server kept computing scrypt for requests whose clients had already timed out|||Sụp vì nghẽn: server vẫn tính scrypt cho những request mà client đã bỏ đi vì hết giờ",
+              "The server kept hashing after clients timed out|||Server tiếp tục hash sau khi client hết thời gian chờ",
             ],
             correctIndex: 3,
             points: 1,
@@ -2968,7 +2968,7 @@ Quá tải: tối đa 2 lượt tính cùng lúc mỗi instance ⇒ 503 OVERLOAD
             question: "In Lab 8, limitInflight(2) on the slow synchronous report shed nothing and helped nothing. Why?|||Trong Lab 8, limitInflight(2) trên báo cáo đồng bộ chậm không từ chối gì và không giúp gì. Vì sao?",
             options: [
               "2 is too high; it should be 1|||2 là quá cao; phải là 1",
-              "A synchronous handler finishes before the next request is read, so “in flight” never exceeds one; shedding protects work that waits|||Handler đồng bộ làm xong trước khi request kế tiếp được đọc, nên “đang xử lý” không bao giờ quá một; bỏ bớt tải bảo vệ việc có chờ",
+              "The synchronous handler finished before the next request was read|||Handler đồng bộ xong trước khi đọc request tiếp theo",
               "limitInflight only works on POST|||limitInflight chỉ chạy với POST",
               "The rate limit ran first and rejected the extra requests|||Giới hạn tần suất chạy trước và đã từ chối các request dư",
             ],
@@ -2979,10 +2979,10 @@ Quá tải: tối đa 2 lượt tính cùng lúc mỗi instance ⇒ 503 OVERLOAD
           {
             question: "The database is down. Which design does LabFlow’s contract choose?|||CSDL sập. Hợp đồng của LabFlow chọn thiết kế nào?",
             options: [
-              "Lab list: 200 with the last good copy + Age + LabFlow-Degraded; booking: 503 DEPENDENCY_DOWN + Retry-After; /ready 503, /health 200|||Danh sách phòng: 200 với bản tốt gần nhất + Age + LabFlow-Degraded; đặt phòng: 503 DEPENDENCY_DOWN + Retry-After; /ready 503, /health 200",
-              "Bookings return 201 and are saved later|||Đặt phòng trả 201 rồi lưu sau",
-              "/health returns 503 so the platform restarts every instance|||/health trả 503 để nền tảng khởi động lại mọi bản",
-              "Every endpoint returns 500 until the database is back|||Mọi endpoint trả 500 cho tới khi CSDL trở lại",
+              "Serve cached labs, reject bookings with 503|||Trả danh sách lab từ cache, từ chối đặt lịch với 503",
+              "Accept bookings with 201 and save them later|||Nhận đặt lịch với 201 rồi lưu sau",
+              "Return 503 on /health and restart every instance|||Trả 503 ở /health rồi khởi động lại mọi instance",
+              "Return 500 on all routes until the database recovers|||Trả 500 ở mọi route đến khi database phục hồi",
             ],
             correctIndex: 0,
             points: 1,

@@ -1695,64 +1695,64 @@ ${tl('https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manag
 const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ4 = [
   Q('In `t4g.micro`, what does the letter “g” after the generation number mean?|||Trong `t4g.micro`, chữ “g” sau số thế hệ nghĩa là gì?', [
-    'It has a GPU|||Máy có GPU',
-    'It runs on AWS Graviton (ARM) processors|||Máy chạy bộ xử lý AWS Graviton (ARM)',
+    'It includes a graphics processing unit|||Nó có bộ xử lý đồ hoạ',
+    'It runs on AWS Graviton processors based on ARM|||Nó chạy trên AWS Graviton dùng ARM',
     'It is a general-purpose family|||Đây là họ đa dụng',
     'It has more network bandwidth|||Máy có băng thông mạng lớn hơn',
   ], 1),
   Q('What is the safest way for a script to choose the Amazon Linux 2023 AMI?|||Cách an toàn nhất để script chọn AMI Amazon Linux 2023 là gì?', [
     'Copy the AMI ID from a blog post into the script|||Chép ID AMI từ một bài blog vào script',
     'Use the same AMI ID in every region|||Dùng cùng một ID AMI cho mọi region',
-    'Read the public SSM parameter /aws/service/ami-amazon-linux-latest/…|||Đọc tham số SSM công khai /aws/service/ami-amazon-linux-latest/…',
-    'Pick the oldest image so nothing changes|||Chọn ảnh cũ nhất cho khỏi thay đổi',
+    'Read the regional public SSM parameter|||Đọc tham số SSM công khai theo region',
+    'Choose the oldest available image in the region|||Chọn image cũ nhất có sẵn trong region',
   ], 2),
-  Q('Termination protection is on and you run `terminate-instances`. What happens?|||Đang bật chống xoá mà bạn chạy `terminate-instances`. Chuyện gì xảy ra?', [
-    'OperationNotPermitted — switch disableApiTermination off first|||OperationNotPermitted — phải tắt disableApiTermination trước',
-    'The instance stops instead|||Máy bị stop thay vì terminate',
-    'It is terminated after a 24-hour delay|||Máy bị terminate sau 24 giờ',
-    'The root volume is deleted but the instance stays|||Ổ gốc bị xoá nhưng máy ở lại',
-  ], 0),
-  Q('An instance is stopped. What are you still billed for?|||Một máy đang ở trạng thái stopped. Bạn vẫn bị tính tiền gì?', [
-    'Nothing at all|||Không gì cả',
-    'Compute at half price|||Tiền máy với nửa giá',
-    'Its EBS volumes (and any Elastic IP)|||Các ổ EBS của nó (và Elastic IP nếu có)',
-    'Only data transfer|||Chỉ tiền truyền dữ liệu',
+  Q('API termination protection is on. What happens when you call terminate-instances directly?|||Đã bật bảo vệ khỏi thao tác terminate qua API. Gọi trực tiếp terminate-instances thì sao?', [
+    'The API returns OperationNotPermitted|||API trả OperationNotPermitted',
+    'The API stops the instance instead|||API chuyển sang dừng instance',
+    'The API schedules termination after a delay|||API hẹn terminate sau một khoảng chờ',
+    'The API detaches the root volume first|||API tháo root volume trước',
+  ], 0, 'EN: API termination protection blocks the direct call. Changing disableApiTermination controls this protection.|||VI: Bảo vệ terminate qua API chặn lời gọi trực tiếp. Thuộc tính disableApiTermination điều khiển chế độ bảo vệ này.'),
+  Q('For a stopped On-Demand instance with EBS storage and no public IP, which charge continues?|||Với instance On-Demand đã stop, dùng EBS và không có IP public, khoản nào vẫn tính phí?', [
+    'The operating system license|||Giấy phép hệ điều hành',
+    'The hourly compute charge|||Phí compute theo giờ',
+    'The attached EBS storage|||Dung lượng EBS đang gắn',
+    'The instance\'s network bandwidth|||Băng thông mạng của instance',
   ], 2),
-  Q('When does a user data shell script run by default?|||Mặc định script user data chạy khi nào?', [
+  Q('On Amazon Linux with default cloud-init settings, when does a user data shell script run?|||Trên Amazon Linux với cấu hình cloud-init mặc định, user data shell script chạy khi nào?', [
     'On every reboot, as ec2-user|||Mỗi lần reboot, bằng ec2-user',
-    'Once per instance at first boot, as root, via cloud-init|||Một lần cho mỗi instance ở lần khởi động đầu, bằng root, qua cloud-init',
+    'Once at first boot as root|||Một lần khi boot đầu tiên với quyền root',
     'Only when you SSH in for the first time|||Chỉ khi bạn SSH vào lần đầu',
-    'Every hour, like cron|||Mỗi giờ, như cron',
+    'On each start after the instance was stopped|||Mỗi lần start sau khi instance đã stop',
   ], 1),
   Q('The instance is “running” but the API from user data is not answering. Where do you look first?|||Máy “running” mà API trong user data không trả lời. Bạn xem đâu trước?', [
-    'The EC2 console billing page|||Trang tính tiền trong console EC2',
-    'Reboot until it works|||Reboot tới khi chạy',
-    'cloud-init status --long and /var/log/cloud-init-output.log|||cloud-init status --long và /var/log/cloud-init-output.log',
-    'The AMI description|||Mô tả của AMI',
-  ], 2),
-  Q('You attached a second EBS volume, then terminated the instance. What happened to that volume?|||Bạn gắn thêm một ổ EBS rồi terminate máy. Ổ đó ra sao?', [
+    'The instance\'s CPU and network graphs in CloudWatch|||Biểu đồ CPU và mạng của instance trong CloudWatch',
+    'The launch template\'s default instance type and AMI|||Loại instance và AMI mặc định của launch template',
+    'cloud-init status --long and the cloud-init output log|||cloud-init status --long và log output của cloud-init',
+    'The EC2 instance\'s system status check history|||Lịch sử kiểm tra trạng thái hệ thống của EC2',
+  ], 2, 'EN: The EC2 running state says little about the bootstrap script. Inspect cloud-init status --long and /var/log/cloud-init-output.log for the command that failed.|||VI: Trạng thái running của EC2 chưa cho biết script khởi tạo đã chạy xong chưa. Xem cloud-init status --long và /var/log/cloud-init-output.log để tìm lệnh lỗi.'),
+  Q('A second EBS volume has DeleteOnTermination=false. What happens when you terminate the instance?|||Volume EBS thứ hai có DeleteOnTermination=false. Khi terminate instance thì sao?', [
     'It is deleted with the instance|||Bị xoá cùng máy',
-    'It becomes available and keeps billing until you delete it|||Thành available và vẫn tính tiền tới khi bạn xoá',
-    'It moves to S3 automatically|||Tự chuyển sang S3',
+    'It stays available and billable|||Volume còn dùng được và vẫn tính phí',
+    'It becomes an automatic snapshot in S3|||Volume tự chuyển thành snapshot trong S3',
     'It becomes instance store|||Thành instance store',
   ], 1),
-  Q('Why does IMDSv2 stop a typical SSRF from stealing role credentials?|||Vì sao IMDSv2 chặn được SSRF thông thường lấy khoá của role?', [
+  Q('Why does IMDSv2 block an SSRF primitive limited to GET without custom headers?|||Vì sao IMDSv2 chặn được SSRF chỉ gửi GET và không thêm header tuỳ chỉnh?', [
     'It moves the service off 169.254.169.254|||Nó dời dịch vụ khỏi 169.254.169.254',
     'It encrypts the credentials with your password|||Nó mã hoá khoá bằng mật khẩu của bạn',
-    'It needs a PUT for a session token and a token header on every GET|||Nó cần PUT để lấy token phiên và header token ở mọi GET',
-    'It only answers requests from the AWS console|||Nó chỉ trả lời yêu cầu từ console AWS',
+    'It requires a token from PUT on each GET|||Nó yêu cầu token lấy qua PUT trong mỗi GET',
+    'It accepts requests only from the AWS console|||Nó chỉ nhận request từ AWS console',
   ], 2),
-  Q('How much warning does a Spot instance get before AWS reclaims it?|||Máy Spot được báo trước bao lâu trước khi AWS thu hồi?', [
-    'Two minutes, via spot/instance-action in the metadata service|||Hai phút, qua spot/instance-action trong dịch vụ metadata',
-    'None|||Không báo',
-    'One hour by email|||Một giờ, qua email',
-    'Seven days|||Bảy ngày',
+  Q('In the lesson\'s Spot termination case, how much warning does an instance normally receive?|||Trong trường hợp terminate Spot của bài, instance thường được báo trước bao lâu?', [
+    'Two minutes|||Hai phút',
+    'Thirty seconds|||Ba mươi giây',
+    'One hour|||Một giờ',
+    'Five minutes|||Năm phút',
   ], 0),
   Q('Your first g5.xlarge launch fails with VcpuLimitExceeded. What is the fix?|||Lần đầu bật g5.xlarge bị lỗi VcpuLimitExceeded. Sửa thế nào?', [
-    'Choose a bigger GPU instance|||Chọn máy GPU to hơn',
-    'Request a vCPU quota increase for G instances in Service Quotas|||Xin nâng hạn mức vCPU cho máy G trong Service Quotas',
-    'Enable IMDSv2|||Bật IMDSv2',
-    'Delete your snapshots|||Xoá các snapshot',
+    'Choose a larger GPU instance in the same family|||Chọn instance GPU lớn hơn trong cùng nhóm',
+    'Request a higher regional G instance vCPU quota|||Xin tăng quota vCPU nhóm G trong region',
+    'Increase the maximum size of the Auto Scaling group|||Tăng kích thước tối đa của Auto Scaling group',
+    'Raise the quota for EBS storage in the same region|||Tăng quota lưu trữ EBS trong cùng region',
   ], 1),
 ];
 

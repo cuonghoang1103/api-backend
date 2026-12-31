@@ -2324,7 +2324,7 @@ ràng buộc trong CSDL: đúng 1.</code></pre>
           {
             question: "The interviewer asks how much load LabFlow must handle. Which answer best follows the chapter's framework?|||Người phỏng vấn hỏi LabFlow phải chịu tải bao nhiêu. Câu trả lời nào theo đúng khung của chương nhất?",
             options: [
-              "“Peak ≈ 500 reads/s and 50 logins/s at 07:00; one process measured ~8,000 reads/s, logins use 44% of 114/s — the risk is the login spike”|||“Đỉnh ≈ 500 lượt đọc/s và 50 lượt đăng nhập/s lúc 07:00; một tiến trình đo ~8.000 lượt đọc/s, đăng nhập dùng 44% của 114/s — rủi ro là cú dồn đăng nhập”",
+              "“Peak is 500 reads/s and 50 logins/s. Compare both with measured capacity.”|||“Đỉnh là 500 lượt đọc/s và 50 đăng nhập/s. So cả hai với năng lực đã đo.”",
               "“About 0.8 requests per second on average over a day, so one small server is clearly enough for everything”|||“Trung bình khoảng 0,8 request mỗi giây trong ngày, nên một server nhỏ rõ ràng đủ cho mọi thứ”",
               "“It must scale to millions of users, so we start with microservices, Kafka and a sharded database”|||“Phải scale tới hàng triệu người dùng, nên bắt đầu bằng microservice, Kafka và CSDL phân mảnh”",
               "“30,000 students × 86,400 seconds gives the total requests per day, which sizes the cluster”|||“30.000 sinh viên × 86.400 giây cho tổng request mỗi ngày, từ đó tính cụm máy”",
@@ -2337,7 +2337,7 @@ ràng buộc trong CSDL: đúng 1.</code></pre>
             question: "A candidate proposes “MD5 the URL and keep 6 characters — then codes are unique”. What did the one-million-link experiment show?|||Ứng viên đề xuất “MD5 URL rồi giữ 6 ký tự — thế là mã duy nhất”. Thí nghiệm một triệu link cho thấy gì?",
             options: [
               "Hashing gave zero collisions because the same URL always produces the same code|||Băm cho 0 lần trùng vì cùng URL luôn ra cùng mã",
-              "Hashing collided like random codes — 8 per million at 6 characters — so a uniqueness check is still needed|||Băm trùng y như mã ngẫu nhiên — 8 lần mỗi triệu với 6 ký tự — nên vẫn phải kiểm duy nhất",
+              "Both methods produced collisions, so a uniqueness check is still needed|||Cả hai cách đều có va chạm nên vẫn cần kiểm tra tính duy nhất",
               "Hashing collided far more than random codes because MD5 is a weak hash|||Băm trùng nhiều hơn hẳn mã ngẫu nhiên vì MD5 là hàm băm yếu",
               "Hashing only collides when two users shorten exactly the same URL at the same time|||Băm chỉ trùng khi hai người rút gọn đúng cùng URL vào cùng một lúc",
             ],
@@ -2350,7 +2350,7 @@ ràng buộc trong CSDL: đúng 1.</code></pre>
             options: [
               "Its codes grow to 12 characters after only a few million links|||Mã của nó dài tới 12 ký tự chỉ sau vài triệu link",
               "It is the slowest of the three methods measured in the lesson|||Nó chậm nhất trong ba cách đã đo ở bài",
-              "Anyone who sees 4C92 can guess 4C91 and 4C93 and walk through other people's links|||Ai thấy 4C92 cũng đoán được 4C91, 4C93 và duyệt link của người khác",
+              "A visitor can predict neighboring codes from a single known code|||Người truy cập có thể đoán mã liền kề từ một mã đã biết",
               "Two servers using the same counter always produce the same code at the same time|||Hai server dùng chung bộ đếm luôn sinh cùng mã cùng lúc",
             ],
             correctIndex: 2,
@@ -2372,7 +2372,7 @@ ràng buộc trong CSDL: đúng 1.</code></pre>
           {
             question: "Counting clicks with one UPDATE per redirect on a local PostgreSQL row versus appending to a Redis Stream. What did the load test show?|||Đếm lượt bấm bằng một câu UPDATE mỗi lần chuyển hướng trên một dòng PostgreSQL cục bộ so với thêm vào Redis Stream. Test tải cho thấy gì?",
             options: [
-              "UPDATE cost 21–39% of throughput and is one hot row; the stream append cost much less (0–12%)|||UPDATE tốn 21–39% thông lượng và là một dòng nóng; thêm vào stream tốn ít hơn hẳn (0–12%)",
+              "The shared UPDATE cost more throughput than XADD|||UPDATE trên dòng chung làm giảm throughput nhiều hơn XADD",
               "UPDATE was ten times slower and lost increments under 50 concurrent connections|||UPDATE chậm gấp mười lần và đánh mất lượt cộng dưới 50 kết nối đồng thời",
               "Both were equally fast because PostgreSQL ran on the same laptop as the API|||Cả hai nhanh như nhau vì PostgreSQL chạy cùng laptop với API",
               "The stream was slower, because every XADD waits for a worker to aggregate it|||Stream chậm hơn, vì mỗi lệnh XADD phải chờ worker gộp xong",
@@ -2385,7 +2385,7 @@ ràng buộc trong CSDL: đúng 1.</code></pre>
             question: "The official page has 100,000 followers. With fan-out on write, one of its posts cost…|||Trang chính thức có 100.000 người theo dõi. Với fan-out khi ghi, một bài của nó tốn…",
             options: [
               "one ZADD, because Redis copies the post to every timeline internally|||một lệnh ZADD, vì Redis tự chép bài vào mọi timeline bên trong",
-              "200,000 Redis commands, about half a second and 7.1 MB of new timeline entries|||200.000 lệnh Redis, khoảng nửa giây và 7,1 MB mục timeline mới",
+              "200,000 Redis commands and 7.1 MB of entries|||200.000 lệnh Redis và 7,1 MB bản ghi",
               "100,000 commands and 16.7 ms, the same as one read of a 1,000-follow feed|||100.000 lệnh và 16,7 ms, bằng một lần đọc feed theo dõi 1.000 tài khoản",
               "nothing until each follower opens the app, because timelines are built lazily|||chưa tốn gì cho tới khi từng người theo dõi mở app, vì timeline được dựng lười",
             ],
@@ -2398,7 +2398,7 @@ ràng buộc trong CSDL: đúng 1.</code></pre>
             options: [
               "Page 2 skipped one post, because the new post pushed it into page 1|||Trang 2 bỏ sót một bài, vì bài mới đẩy nó lên trang 1",
               "Nothing changed, because Redis sorted sets are ordered by score|||Không có gì thay đổi, vì sorted set của Redis sắp theo điểm",
-              "Post 1000021 appeared on both pages; the cursor “older than 1000021” repeated nothing|||Bài 1000021 xuất hiện ở cả hai trang; cursor “cũ hơn 1000021” không lặp bài nào",
+              "Post 1000021 appeared on both pages|||Bài 1000021 xuất hiện ở cả hai trang",
               "Page 2 returned an error, because the offset no longer matched the set size|||Trang 2 báo lỗi, vì offset không còn khớp kích thước tập",
             ],
             correctIndex: 2,
@@ -2411,19 +2411,19 @@ ràng buộc trong CSDL: đúng 1.</code></pre>
               "Nothing — TCP already guarantees that each message is delivered once|||Không gì — TCP đã đảm bảo mỗi tin được giao một lần",
               "It reduced the retries from 66 to 0, because the server answered faster|||Nó giảm số lần gửi lại từ 66 xuống 0, vì server trả lời nhanh hơn",
               "It prevented duplicates only for the laptop, whose clock was correct|||Nó chỉ chặn trùng cho laptop, máy có đồng hồ đúng",
-              "Duplicates went from 66 of 200 to 0; retries were answered 200 with Idempotent-Replayed|||Tin trùng từ 66/200 xuống 0; lần gửi lại nhận 200 kèm Idempotent-Replayed",
+              "Duplicates dropped from 66 to zero while retries still occurred|||Số bản trùng từ 66 về 0 dù vẫn có lần thử lại",
             ],
             correctIndex: 3,
             points: 1,
             explanation: "EN: Lesson 11.5. Retries still happened (50 lost responses) — the network did not change; the server's memory of (conversation, clientMessageId) turned them into replays. TCP cannot know whether a response reached the app.|||VI: Bài 11.5. Vẫn có gửi lại (50 phản hồi bị mất) — mạng không đổi; trí nhớ của server về (cuộc trò chuyện, clientMessageId) biến chúng thành lần phát lại. TCP không biết response có tới app hay không.",
           },
           {
-            question: "Fifty handlers book lab 1, 14:00–16:00, at once with “SELECT overlap, then INSERT” in Read Committed. How many bookings were stored?|||Năm mươi handler cùng đặt phòng lab 1, 14:00–16:00 bằng “SELECT chồng lịch rồi INSERT” ở mức Read Committed. Bao nhiêu lượt đặt được lưu?",
+            question: "In the lesson's three Read Committed trials, 50 handlers tried “SELECT overlap, then INSERT” for the same slot. How many bookings were stored per trial?|||Trong ba phép thử Read Committed của bài, 50 handler cùng chạy “SELECT overlap, then INSERT” cho một khung giờ. Mỗi lần lưu được bao nhiêu lượt đặt?",
             options: [
-              "1 — the transaction makes the check and the insert atomic|||1 — transaction làm bước kiểm và bước chèn thành nguyên tử",
-              "50 in each of three runs; a lab-row lock, SERIALIZABLE or an exclusion constraint gave 1|||50 ở cả ba lần chạy; khoá dòng phòng, SERIALIZABLE hay ràng buộc loại trừ đều cho 1",
-              "about 25 — half of the handlers saw the other half's uncommitted rows|||khoảng 25 — một nửa handler thấy dòng chưa commit của nửa kia",
-              "0 — PostgreSQL detects the conflict and rolls every transaction back|||0 — PostgreSQL phát hiện xung đột và huỷ mọi transaction",
+              "1 per trial|||Mỗi lần 1",
+              "50 per trial|||Mỗi lần 50",
+              "About 25 per trial|||Mỗi lần khoảng 25",
+              "0 per trial|||Mỗi lần 0",
             ],
             correctIndex: 1,
             points: 1,
@@ -2434,7 +2434,7 @@ ràng buộc trong CSDL: đúng 1.</code></pre>
             options: [
               "Add now() to the constraint's WHERE so expired holds stop counting|||Thêm now() vào WHERE của ràng buộc để chỗ giữ hết hạn thôi được tính",
               "Run a cron job every minute that deletes expired holds|||Chạy cron mỗi phút để xoá chỗ giữ hết hạn",
-              "In the inserting transaction, mark that lab's expired holds EXPIRED, then insert|||Trong transaction chèn, đánh dấu EXPIRED các chỗ giữ đã hết hạn của phòng đó, rồi chèn",
+              "Mark expired holds before inserting in the same transaction|||Đánh dấu lượt giữ hết hạn rồi insert trong cùng transaction",
               "Retry Bình's insert with exponential backoff until the hold disappears|||Thử lại lệnh chèn của Bình với lùi dần cho tới khi chỗ giữ biến mất",
             ],
             correctIndex: 2,

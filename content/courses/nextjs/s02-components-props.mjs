@@ -1681,10 +1681,10 @@ npm run dev                 <span class="tok-comment">  # /thuan lần nữa: s�
         timeLimitSeconds: 660,
         questions: [
           {
-            question: 'In which direction does data flow between React components by default?|||Mặc định, dữ liệu chảy theo hướng nào giữa các component React?',
+            question: 'In which direction do props flow between React components?|||Props truyền giữa các component React theo hướng nào?',
             options: [
-              'Up, from child to parent|||Lên, từ con sang cha',
-              'Down, from parent to child, one way|||Xuống, từ cha sang con, một chiều',
+              'From child to parent through props|||Từ con lên cha qua props',
+              'From parent to child|||Từ cha xuống con',
               'Sideways, between siblings|||Ngang, giữa các anh em',
               'Any direction, freely|||Bất kỳ hướng nào, tự do',
             ],
@@ -1695,12 +1695,13 @@ npm run dev                 <span class="tok-comment">  # /thuan lần nữa: s�
             question: 'A child component does items.push(x) on an array it received as a prop. What is wrong?|||Một component con làm items.push(x) trên một mảng nó nhận qua prop. Sai chỗ nào?',
             options: [
               'Nothing, that is how you update props|||Không sao, đó là cách cập nhật props',
-              'Props are read-only; mutating them corrupts the parent\'s data|||Props chỉ đọc; mutate chúng làm hỏng dữ liệu của cha',
-              'push is too slow|||push quá chậm',
-              'You must use items.pop() instead|||Phải dùng items.pop() thay thế',
+              'It mutates the parent\'s array through the prop reference|||Nó sửa mảng của cha qua tham chiếu trong prop',
+              'It triggers an extra render for each pushed item|||Mỗi phần tử thêm vào gây thêm một lần render',
+              'It replaces the array with its new length|||Nó thay mảng bằng độ dài mới',
             ],
             correctIndex: 1,
             points: 1,
+            explanation: 'EN: The child receives the same array reference as the parent. push changes that array in place. To request an update, call a parent callback with a new array.|||VI: Component con nhận cùng tham chiếu mảng với cha. push sửa trực tiếp mảng đó. Để yêu cầu cập nhật, hãy gọi callback của cha với mảng mới.',
           },
           {
             question: 'What arrives as the children prop of <Panel><p>Hi</p></Panel>?|||Cái gì tới dưới dạng prop children của <Panel><p>Hi</p></Panel>?',
@@ -1714,11 +1715,11 @@ npm run dev                 <span class="tok-comment">  # /thuan lần nữa: s�
             points: 1,
           },
           {
-            question: 'Two sibling components need to share the same data. Where should it live?|||Hai component anh em cần chia sẻ cùng dữ liệu. Nó nên nằm ở đâu?',
+            question: 'Two sibling components must share one query state through props. Where should it live?|||Hai component ngang hàng cần dùng chung state truy vấn qua props. Nên đặt state ở đâu?',
             options: [
               'Duplicated in both siblings|||Nhân đôi trong cả hai anh em',
               'In a global variable|||Trong một biến toàn cục',
-              'In their nearest common parent, passed down to both|||Ở cha chung gần nhất, truyền xuống cho cả hai',
+              'In their nearest common parent|||Ở component cha chung gần nhất',
               'One sibling passes it directly to the other|||Một anh em truyền thẳng cho anh em kia',
             ],
             correctIndex: 2,
@@ -1728,19 +1729,20 @@ npm run dev                 <span class="tok-comment">  # /thuan lần nữa: s�
             question: 'How does a child tell its parent that a button was clicked?|||Một con báo cho cha rằng một nút đã được click bằng cách nào?',
             options: [
               'It mutates the parent\'s state directly|||Nó mutate state của cha trực tiếp',
-              'The parent passes a function prop (e.g. onClick) that the child calls|||Cha truyền một hàm prop (vd onClick) mà con gọi',
-              'It cannot — data only flows down|||Không thể — dữ liệu chỉ chảy xuống',
+              'It calls the callback the parent supplied through a function prop|||Nó gọi callback mà cha truyền xuống qua prop',
+              'It emits a React event that updates parent state automatically|||Nó phát sự kiện React tự cập nhật state của cha',
               'Through a global event bus, always|||Qua một event bus toàn cục, luôn luôn',
             ],
             correctIndex: 1,
             points: 1,
+            explanation: 'EN: The parent passes a function such as onClick as a prop. The child calls it when the click occurs, and the parent decides how to update state.|||VI: Cha truyền hàm như onClick qua prop. Con gọi hàm khi có click, còn cha quyết định cách cập nhật state.',
           },
           {
             question: 'React\'s official guidance on reuse is to prefer…|||Hướng dẫn chính thức của React về tái dùng là ưu tiên…',
             options: [
               'class inheritance (extends)|||kế thừa class (extends)',
-              'composition (wrapping and children) over inheritance|||ghép (bọc và children) hơn kế thừa',
-              'copy-pasting components|||sao chép component',
+              'composition via children|||Cách ghép component qua children',
+              'duplicating JSX in each component|||Cách chép JSX vào từng component',
               'one giant component with many props|||một component khổng lồ nhiều props',
             ],
             correctIndex: 1,
@@ -1749,9 +1751,9 @@ npm run dev                 <span class="tok-comment">  # /thuan lần nữa: s�
           {
             question: 'What does {...rest} do in function Input({ label, ...rest }) { return <input {...rest} /> }?|||{...rest} làm gì trong function Input({ label, ...rest }) { return <input {...rest} /> }?',
             options: [
-              'Forwards every prop except label onto the <input>|||Chuyển tiếp mọi prop trừ label lên <input>',
+              'Forwards all props except label to the input element|||Truyền mọi prop ngoài label xuống phần tử input',
               'Deletes the label prop|||Xoá prop label',
-              'Creates a copy of the Input component|||Tạo bản sao của component Input',
+              'Copies the component\'s local state into the input|||Chép state cục bộ của component vào input',
               'Passes only the label to <input>|||Chỉ truyền label cho <input>',
             ],
             correctIndex: 0,
@@ -1760,21 +1762,21 @@ npm run dev                 <span class="tok-comment">  # /thuan lần nữa: s�
           {
             question: 'Which is NOT allowed during a component\'s render?|||Cái nào KHÔNG được phép trong lúc render một component?',
             options: [
-              'Reading its props|||Đọc props của nó',
+              'Reading the current props and state|||Đọc props và state hiện tại',
               'Computing a new array from its props|||Tính một mảng mới từ props',
-              'Starting a network request or mutating a prop|||Khởi động một request mạng hoặc mutate một prop',
-              'Returning JSX|||Trả về JSX',
+              'Mutating an array received as a prop|||Sửa trực tiếp mảng nhận qua prop',
+              'Returning JSX based on a condition|||Trả về JSX theo điều kiện',
             ],
             correctIndex: 2,
             points: 1,
           },
           {
-            question: 'You should name a component by…|||Bạn nên đặt tên một component theo…',
+            question: 'Which name identifies a component by its role in a comments feature?|||Tên nào thể hiện vai trò của component trong tính năng bình luận?',
             options: [
-              'how it looks, e.g. BlueRoundedBox|||nó trông thế nào, vd BlueRoundedBox',
-              'what it is / its data, e.g. CommentList|||nó là gì / dữ liệu của nó, vd CommentList',
-              'the colour of its border|||màu viền của nó',
-              'a random unique id|||một id ngẫu nhiên duy nhất',
+              'BlueRoundedBox',
+              'CommentList',
+              'BorderedContainer',
+              'Widget42',
             ],
             correctIndex: 1,
             points: 1,

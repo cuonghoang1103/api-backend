@@ -2566,15 +2566,15 @@ Keep-Alive: timeout=5
             ],
             correctIndex: 2,
             points: 1,
-            explanation: "EN: The new booking took position 1, everything moved down by one, and “skip 5” skipped one old booking fewer — bk_196 repeated (lesson 3.1). Option A is what the cursor version showed in lesson 3.2.|||VI: Lượt đặt mới chiếm vị trí 1, mọi thứ tụt xuống một bậc, và \"bỏ qua 5\" bỏ qua ít hơn một lượt cũ — bk_196 bị lặp (bài 3.1). Phương án A là kết quả của phiên bản con trỏ ở bài 3.2.",
+            explanation: "EN: The new booking moved all earlier rows down one position. Skipping five now skips only four of the original rows, so bk_196 repeats.|||VI: Lượt đặt mới đẩy các dòng cũ xuống một vị trí. Bỏ qua năm dòng lúc này chỉ bỏ qua bốn dòng cũ nên bk_196 xuất hiện lại.",
           },
           {
             question: "On a million rows, OFFSET 900000 LIMIT 20 took 78 ms but OFFSET 0 took 0.05 ms. Why?|||Trên một triệu dòng, OFFSET 900000 LIMIT 20 mất 78 ms còn OFFSET 0 chỉ 0,05 ms. Vì sao?",
             options: [
-              "The database walks every skipped row (rows=900020 in the plan) before returning 20|||Cơ sở dữ liệu đi qua mọi dòng bị bỏ qua (rows=900020 trong kế hoạch) rồi mới trả 20 dòng",
+              "The database reads skipped rows before returning 20|||Database đọc dòng bị bỏ qua trước khi trả 20 dòng",
               "The index is only built for the first 100 000 rows|||Index chỉ được dựng cho 100 000 dòng đầu",
               "Deep pages are cached less by PostgreSQL|||PostgreSQL ít cache các trang sâu hơn",
-              "OFFSET disables the use of indexes|||OFFSET tắt việc dùng index",
+              "The planner always disables indexes for deep offsets|||Planner luôn tắt index khi offset lớn",
             ],
             correctIndex: 0,
             points: 1,
@@ -2596,8 +2596,8 @@ Keep-Alive: timeout=5
             question: "What does LabFlow’s booking cursor contain after lesson 3.4?|||Sau bài 3.4, con trỏ lượt đặt của LabFlow chứa gì?",
             options: [
               "The page number and the limit|||Số trang và limit",
-              "The value of the current sort key, the id of the last item, and a fingerprint of filters and sort|||Giá trị khoá sắp hiện tại, id của phần tử cuối, và dấu vân tay của bộ lọc và sort",
-              "The offset of the next page, encrypted|||Offset của trang sau, đã mã hoá",
+              "The sort value, last ID and filter/sort fingerprint|||Giá trị sort, ID cuối và fingerprint của bộ lọc và sort",
+              "The encrypted offset plus the page size and order|||Offset đã mã hoá cùng kích thước trang và thứ tự",
               "The ids of every item already returned|||Id của mọi phần tử đã trả về",
             ],
             correctIndex: 1,
@@ -2607,9 +2607,9 @@ Keep-Alive: timeout=5
           {
             question: "The same 20 rows at depth 900 000 took 0.064 ms with WHERE (created_at, id) < (…). What made the difference?|||Cùng 20 dòng ở độ sâu 900 000 chỉ mất 0,064 ms với WHERE (created_at, id) < (…). Điều gì tạo ra khác biệt?",
             options: [
-              "The row comparison lets the index jump to the bookmark; only 20 rows are read|||Phép so sánh cả hàng cho index nhảy tới bookmark; chỉ 20 dòng được đọc",
+              "The index seeks directly to the cursor's saved position|||Index tìm thẳng đến vị trí đã lưu trong cursor",
               "The query result was cached from the OFFSET run|||Kết quả được cache từ lần chạy OFFSET",
-              "WHERE clauses always run in parallel|||Mệnh đề WHERE luôn chạy song song",
+              "The database runs each WHERE condition in parallel|||Database chạy song song từng điều kiện WHERE",
               "The cursor skipped the sort|||Con trỏ bỏ qua bước sắp xếp",
             ],
             correctIndex: 0,
@@ -2629,7 +2629,7 @@ Keep-Alive: timeout=5
             explanation: "EN: The cursor carries a fingerprint of the filters; a mismatch would otherwise return a page starting at a meaningless position, silently (lesson 3.3).|||VI: Con trỏ mang dấu vân tay của bộ lọc; không có nó, một con trỏ lệch sẽ lặng lẽ trả một trang bắt đầu ở vị trí vô nghĩa (bài 3.3).",
           },
           {
-            question: "GET /bookings?from=2026-11-03T07:00:00+07:00&… returned 400 for from, although the time is valid. The most likely cause?|||GET /bookings?from=2026-11-03T07:00:00+07:00&… trả 400 cho from, dù thời điểm hợp lệ. Nguyên nhân khả dĩ nhất?",
+            question: "GET /bookings?from=2026-11-03T07:00:00+07:00 returned 400 for from. What is the likely cause?|||GET /bookings?from=2026-11-03T07:00:00+07:00 trả 400 cho from. Nguyên nhân có thể là gì?",
             options: [
               "LabFlow does not accept offsets in query strings|||LabFlow không nhận độ lệch múi giờ trong query string",
               "from must be in UTC with Z|||from phải ở UTC với Z",
@@ -2641,11 +2641,11 @@ Keep-Alive: timeout=5
             explanation: "EN: In a query string + means a space, so the server sees \"07:00:00 07:00\". The lesson’s request uses %2B (lesson 3.3).|||VI: Trong query string, + nghĩa là dấu cách, nên server thấy \"07:00:00 07:00\". Request trong bài dùng %2B (bài 3.3).",
           },
           {
-            question: "Why is fields=startAt,passwordHash refused with 400 instead of returning the hash?|||Vì sao fields=startAt,passwordHash bị từ chối bằng 400 thay vì trả mã băm?",
+            question: "LabFlow's fields parameter allows only members of the booking view. Why does fields=startAt,passwordHash return 400?|||Tham số fields của LabFlow chỉ cho chọn trường trong view lượt đặt. Vì sao fields=startAt,passwordHash trả 400?",
             options: [
               "Because passwordHash is too long for a query string|||Vì passwordHash quá dài cho query string",
-              "fields is validated against the members of the view, so it can only remove members, never add|||fields được kiểm theo các trường của view, nên chỉ bớt được trường, không bao giờ thêm",
-              "Because fields only accepts one value|||Vì fields chỉ nhận một giá trị",
+              "fields can select only members of the view|||fields chỉ chọn được trường có trong view",
+              "fields accepts exactly one member per request|||fields chỉ nhận một trường trong mỗi request",
               "Because bookings never have a passwordHash, so it is a typo|||Vì lượt đặt không có passwordHash, nên đó là lỗi gõ",
             ],
             correctIndex: 1,
@@ -2655,7 +2655,7 @@ Keep-Alive: timeout=5
           {
             question: "include=lab for 20 bookings: what is the N+1 problem and how does LabFlow avoid it?|||include=lab cho 20 lượt đặt: vấn đề N+1 là gì và LabFlow tránh nó thế nào?",
             options: [
-              "One lookup per booking (N) plus the page query; LabFlow builds one Map of labs per page|||Mỗi lượt đặt một lần tra (N) cộng truy vấn trang; LabFlow dựng một Map phòng cho mỗi trang",
+              "One lookup per booking, avoided with a map per page|||Mỗi lượt đặt tra một lần, tránh bằng map theo trang",
               "N+1 bookings are returned instead of N; LabFlow trims the last one|||Trả N+1 lượt đặt thay vì N; LabFlow cắt bớt cái cuối",
               "The cursor needs N+1 values; LabFlow stores only one|||Con trỏ cần N+1 giá trị; LabFlow chỉ lưu một",
               "Each lab is sent N+1 times; LabFlow deduplicates the JSON|||Mỗi phòng bị gửi N+1 lần; LabFlow gộp trùng JSON",
@@ -2665,12 +2665,12 @@ Keep-Alive: timeout=5
             explanation: "EN: Against PostgreSQL the N+1 pattern took 2.16 ms in 21 queries vs 0.25 ms for one JOIN, on localhost; over a network each query adds a round trip (lesson 3.4).|||VI: Trên PostgreSQL, kiểu N+1 mất 2,16 ms cho 21 truy vấn so với 0,25 ms cho một JOIN, ngay trên localhost; qua mạng mỗi truy vấn còn thêm một lượt đi-về (bài 3.4).",
           },
           {
-            question: "Lab 3: sort=-severity must give HIGH, MEDIUM, LOW. What breaks if you compare the strings?|||Lab 3: sort=-severity phải ra HIGH, MEDIUM, LOW. So chuỗi thì hỏng gì?",
+            question: "Lab 3: sort=-severity should give HIGH, MEDIUM, LOW. What order does descending alphabetical sorting produce?|||Lab 3: sort=-severity cần cho HIGH, MEDIUM, LOW. Sắp xếp chữ cái giảm dần cho thứ tự nào?",
             options: [
-              "Nothing — alphabetical order happens to match|||Không gì — thứ tự bảng chữ cái tình cờ khớp",
-              "The cursor becomes longer than 200 characters|||Con trỏ dài quá 200 ký tự",
-              "Descending alphabetical is MEDIUM, LOW, HIGH — sort by a business rank instead|||Bảng chữ cái giảm dần là MEDIUM, LOW, HIGH — phải sắp theo thứ hạng nghiệp vụ",
-              "Zod refuses enum values in sort|||Zod từ chối giá trị enum trong sort",
+              "The result is HIGH, MEDIUM, LOW|||Kết quả là HIGH, MEDIUM, LOW",
+              "The result is LOW, MEDIUM, HIGH|||Kết quả là LOW, MEDIUM, HIGH",
+              "The result is MEDIUM, LOW, HIGH|||Kết quả là MEDIUM, LOW, HIGH",
+              "The result is HIGH, LOW, MEDIUM|||Kết quả là HIGH, LOW, MEDIUM",
             ],
             correctIndex: 2,
             points: 1,

@@ -1743,36 +1743,36 @@ ${tl('https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-scenarios.htm
 const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ3 = [
   Q('How many usable IPv4 addresses does a /24 subnet give you on AWS?|||Subnet /24 trên AWS cho bạn bao nhiêu địa chỉ IPv4 dùng được?', [
-    '256|||256',
-    '254, like a home network|||254, như mạng ở nhà',
-    '251, because AWS reserves five addresses|||251, vì AWS giữ năm địa chỉ',
-    '250|||250',
-  ], 2),
+    'The full 256 addresses|||Đủ 256 địa chỉ',
+    'The usual 254 usable addresses|||254 địa chỉ dùng được như thường lệ',
+    'The 251 addresses left after AWS reservations|||251 địa chỉ còn lại sau phần AWS giữ',
+    'The 250 addresses left after reserving six|||250 địa chỉ còn lại sau khi giữ sáu',
+  ], 2, 'EN: A /24 has 256 addresses. AWS reserves the first four and the last one, leaving 251.|||VI: Dải /24 có 256 địa chỉ. AWS giữ bốn địa chỉ đầu và địa chỉ cuối, còn lại 251.'),
   Q('Why is choosing 172.17.0.0/16 for a VPC risky for a backend team?|||Vì sao chọn 172.17.0.0/16 cho VPC là rủi ro với nhóm backend?', [
-    'It is not a private range|||Nó không phải dải riêng',
-    'It overlaps Docker’s default bridge network, so containers may not reach parts of the VPC|||Nó trùng mạng bridge mặc định của Docker, nên container có thể không tới được một phần VPC',
+    'It falls outside the private IPv4 address ranges|||Nó nằm ngoài các dải IPv4 riêng',
+    'It overlaps the default Docker bridge address range|||Nó trùng dải địa chỉ bridge mặc định của Docker',
     'AWS reserves it for the default VPC in every account|||AWS giữ nó cho VPC mặc định ở mọi tài khoản',
-    'It is larger than /16|||Nó lớn hơn /16',
+    'It exceeds the maximum allowed VPC prefix size|||Nó vượt giới hạn kích thước dải VPC',
   ], 1),
-  Q('What makes a subnet "public"?|||Điều gì làm một subnet thành "public"?', [
+  Q('Which route makes an IPv4 subnet public in a VPC?|||Route nào khiến subnet IPv4 trong VPC trở thành public?', [
     'A checkbox "public" when creating the subnet|||Ô đánh dấu "public" khi tạo subnet',
-    'Its route table sends 0.0.0.0/0 to an Internet gateway (and resources get public IPs)|||Bảng định tuyến của nó đưa 0.0.0.0/0 tới Internet gateway (và tài nguyên có IP công khai)',
+    'A default route pointing to an Internet gateway|||Route mặc định trỏ tới Internet gateway',
     'It is in the first Availability Zone|||Nó nằm ở Availability Zone đầu tiên',
-    'Its NACL allows all traffic|||NACL của nó cho phép mọi lưu lượng',
+    'A NACL allowing all inbound and outbound traffic|||NACL cho phép mọi lưu lượng vào và ra',
   ], 1),
   Q('You add 0.0.0.0/0 → igw to the MAIN route table. What is the danger?|||Bạn thêm 0.0.0.0/0 → igw vào bảng định tuyến MAIN. Nguy hiểm ở đâu?', [
     'None, the main table is only used by the VPC router|||Không có, bảng main chỉ dành cho router của VPC',
-    'Every subnet without an explicit association, including future ones, becomes public|||Mọi subnet không gắn bảng riêng, kể cả subnet tạo sau này, đều thành public',
-    'The Internet gateway is detached|||Internet gateway bị tháo ra',
+    'Subnets using the main table gain a public route|||Subnet dùng bảng chính có thêm route ra Internet',
+    'The Internet gateway disconnects from the whole VPC|||Internet gateway ngắt khỏi toàn bộ VPC',
     'NAT gateways stop working|||NAT gateway ngừng chạy',
   ], 1),
-  Q('A NACL allows inbound 443, but HTTPS requests time out. What is missing?|||NACL cho 443 chiều vào, nhưng yêu cầu HTTPS bị chờ hết giờ. Thiếu gì?', [
-    'An inbound rule for port 80|||Luật chiều vào cho cổng 80',
-    'An outbound rule to the clients’ ephemeral ports (1024–65535), because NACLs are stateless|||Luật chiều ra tới cổng tạm của máy khách (1024–65535), vì NACL là stateless',
-    'A security group deny rule|||Một luật deny trong security group',
-    'A NAT gateway|||Một NAT gateway',
-  ], 1),
-  Q('How should the database security group allow the API, without hard-coding IPs?|||Security group của cơ sở dữ liệu nên cho API vào thế nào mà không ghi cứng IP?', [
+  Q('A stateless NACL allows inbound TCP 443 and denies all outbound traffic. What rule lets HTTPS replies reach clients?|||NACL stateless cho TCP 443 vào và chặn mọi gói ra. Cần rule nào để phản hồi HTTPS tới client?', [
+    'Allow inbound TCP from client ephemeral ports|||Cho TCP từ cổng tạm của client đi vào',
+    'Allow outbound TCP to client ephemeral ports|||Cho TCP ra cổng tạm của client',
+    'Allow outbound TCP only to destination port 443|||Chỉ cho TCP ra cổng đích 443',
+    'Allow inbound TCP 80 for protocol negotiation|||Cho TCP 80 vào để thương lượng giao thức',
+  ], 1, 'EN: A NACL is stateless. The reply starts at port 443 on the server and goes to the client\'s temporary source port, so the outbound rule must cover that destination.|||VI: NACL hoạt động stateless. Gói trả lời đi từ cổng 443 của server đến cổng nguồn tạm thời của client nên rule outbound phải cho phép cổng đích đó.'),
+  Q('The API and PostgreSQL are in one VPC. Which database security group rule allows only the API group without fixed IPs?|||API và PostgreSQL cùng VPC. Rule security group nào của database chỉ cho nhóm API truy cập mà không cần IP cố định?', [
     'Allow 5432 from 0.0.0.0/0 and rely on the password|||Cho 5432 từ 0.0.0.0/0 và dựa vào mật khẩu',
     'Allow 5432 from the VPC CIDR|||Cho 5432 từ CIDR của VPC',
     'Allow 5432 with the API’s security group as the source|||Cho 5432 với nguồn là security group của API',
@@ -1780,27 +1780,27 @@ const QUIZ3 = [
   ], 2),
   Q('In the NAT lab, which source address did the outside nginx server log?|||Trong lab NAT, máy chủ nginx bên ngoài ghi địa chỉ nguồn nào?', [
     'The private machine’s 10.143.1.10|||Địa chỉ 10.143.1.10 của máy private',
-    'The NAT box’s outside address 10.143.200.254|||Địa chỉ phía ngoài của hộp NAT 10.143.200.254',
-    '127.0.0.1|||127.0.0.1',
+    'The NAT gateway\'s external address 10.143.200.254|||Địa chỉ ngoài của NAT 10.143.200.254',
+    'The loopback address 127.0.0.1|||Địa chỉ loopback 127.0.0.1',
     'Nothing, the request failed|||Không gì cả, yêu cầu thất bại',
   ], 1),
   Q('What is the cheapest way for private subnets to reach S3 without a NAT gateway?|||Cách rẻ nhất để subnet private tới S3 mà không cần NAT gateway?', [
-    'An S3 gateway endpoint on the private route table (free)|||Gateway endpoint S3 gắn vào bảng định tuyến private (miễn phí)',
-    'An interface endpoint in every AZ|||Interface endpoint ở mọi AZ',
+    'An S3 gateway endpoint|||S3 gateway endpoint',
+    'An S3 interface endpoint in each AZ|||S3 interface endpoint ở từng AZ',
     'A Transit Gateway|||Một Transit Gateway',
     'Public IPs on the private instances|||IP công khai cho các máy private',
   ], 0),
-  Q('VPC A is peered with B, and B with C. Can A reach C?|||VPC A peering với B, B peering với C. A tới được C không?', [
+  Q('With only A–B and B–C VPC peering, can A reach C through B?|||Chỉ có VPC peering A–B và B–C, A có thể tới C qua B không?', [
     'Yes, through B automatically|||Có, tự động qua B',
     'Yes, if A adds a route to C via the A–B peering|||Có, nếu A thêm route tới C qua peering A–B',
-    'No, peering is not transitive; peer A–C or use a Transit Gateway|||Không, peering không bắc cầu; peering A–C hoặc dùng Transit Gateway',
-    'Only if all three share one CIDR|||Chỉ khi cả ba dùng chung một CIDR',
-  ], 2),
-  Q('Which is the best way to give engineers a shell on private EC2 instances?|||Cách tốt nhất để kỹ sư vào shell của máy EC2 private?', [
-    'Open port 22 to 0.0.0.0/0 with strong passwords|||Mở cổng 22 cho 0.0.0.0/0 với mật khẩu mạnh',
-    'Session Manager: no inbound port, IAM-controlled, sessions logged in CloudTrail|||Session Manager: không cổng vào, quản bằng IAM, phiên ghi trong CloudTrail',
-    'Give every instance a public IP|||Cấp IP công khai cho mọi máy',
-    'A NAT gateway with port forwarding|||NAT gateway có chuyển tiếp cổng',
+    'No, peering is not transitive|||Không, peering không có tính bắc cầu',
+    'Yes, if B has routes back to both A and C|||Có, nếu B có route về cả A và C',
+  ], 2, 'EN: Peering supports direct communication between the two peers. A and C need their own peering connection or a transit service.|||VI: Peering cho phép hai VPC kết nối trực tiếp. A và C cần peering riêng hoặc dịch vụ trung chuyển.'),
+  Q('With SSM connectivity and instance permissions configured, how can engineers open a shell without inbound ports?|||Đã cấu hình kết nối SSM và quyền cho instance, kỹ sư mở shell thế nào mà không cần cổng vào?', [
+    'Use SSH with an inbound rule limited to office IPs|||Dùng SSH với rule inbound chỉ cho IP văn phòng',
+    'Use Systems Manager Session Manager|||Dùng Systems Manager Session Manager',
+    'Assign public IPs and connect over SSH|||Gán IP public rồi kết nối qua SSH',
+    'Set up port forwarding on a NAT gateway|||Cấu hình chuyển tiếp cổng trên NAT gateway',
   ], 1),
 ];
 

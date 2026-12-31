@@ -1574,13 +1574,14 @@ node chu-jsx.mjs               <span class="tok-comment">  # // so với {/* */}
           {
             question: 'Why does calling setCount(count+1) three times only reach 1?|||Vì sao gọi setCount(count+1) ba lần chỉ tới 1?',
             options: [
-              'React ignores duplicate calls|||React bỏ qua các lời gọi trùng',
-              'count is a snapshot fixed for this render; all three read the same 0|||count là một ảnh chụp cố định cho lần render này; cả ba đọc cùng số 0',
+              'React drops repeated calls to the same setter|||React bỏ qua các lần gọi lặp lại cùng setter',
+              'All three calls read the same count from this render|||Cả ba lần gọi đều đọc cùng giá trị count của lần render này',
               'setCount is asynchronous and only the last wins|||setCount bất đồng bộ và chỉ cái cuối thắng',
-              'It is a bug in React|||Đó là một lỗi của React',
+              'React increments state only once per click|||React chỉ tăng state một lần mỗi lượt click',
             ],
             correctIndex: 1,
             points: 1,
+            explanation: 'EN: Each setCount(count + 1) reads the same snapshot, 0, and queues 1. Functional updaters receive the previous queued result instead.|||VI: Mỗi lần gọi setCount(count + 1) đều đọc cùng giá trị 0 và đưa 1 vào hàng đợi. Hàm updater nhận kết quả của lần cập nhật trước trong hàng đợi.',
           },
           {
             question: 'Which reliably increments by 3 across three calls?|||Cái nào tăng đúng 3 qua ba lời gọi?',
@@ -1594,15 +1595,16 @@ node chu-jsx.mjs               <span class="tok-comment">  # // so với {/* */}
             points: 1,
           },
           {
-            question: 'You do user.age = 21; setUser(user). The screen does not update. Why?|||Bạn làm user.age = 21; setUser(user). Màn hình không cập nhật. Vì sao?',
+            question: 'A component stores user in state. After user.age = 21 and setUser(user), why can React skip the update?|||Component lưu user trong state. Sau user.age = 21 và setUser(user), vì sao React có thể bỏ qua cập nhật?',
             options: [
-              'age must be a string|||age phải là chuỗi',
-              'You passed the same object reference; React sees no change with Object.is|||Bạn truyền cùng tham chiếu object; React thấy không đổi qua Object.is',
-              'setUser only works with numbers|||setUser chỉ chạy với số',
+              'React only tracks changes to string properties|||React chỉ theo dõi thay đổi ở thuộc tính chuỗi',
+              'The same object reference still compares equal|||Cùng tham chiếu object nên phép so vẫn cho kết quả bằng nhau',
+              'React compares the object\'s fields after mutation|||React so từng trường của object sau khi sửa',
               'You need two setUser calls|||Bạn cần hai lời gọi setUser',
             ],
             correctIndex: 1,
             points: 1,
+            explanation: 'EN: React compares the next state with the previous state using Object.is. Mutating user.age leaves the reference unchanged, so use a new object for the update.|||VI: React dùng Object.is để so state mới với state cũ. Sửa user.age giữ nguyên tham chiếu nên hãy tạo object mới khi cập nhật.',
           },
           {
             question: 'Correct way to add an item to a todos array in state?|||Cách đúng để thêm một món vào mảng todos trong state?',
@@ -1627,9 +1629,9 @@ node chu-jsx.mjs               <span class="tok-comment">  # // so với {/* */}
             question: 'You have items in state and need the count. Best approach?|||Bạn có items trong state và cần số lượng. Cách tốt nhất?',
             options: [
               'Add a separate count state and update both|||Thêm một state count riêng và cập nhật cả hai',
-              'Derive it during render: const count = items.length|||Suy ra trong lúc render: const count = items.length',
+              'Read items.length during render|||Đọc items.length khi render',
               'Store count in a ref|||Lưu count trong một ref',
-              'Recompute it in a useEffect|||Tính lại nó trong một useEffect',
+              'Update a second state variable in useEffect|||Cập nhật thêm một biến state trong useEffect',
             ],
             correctIndex: 1,
             points: 1,
@@ -1637,16 +1639,16 @@ node chu-jsx.mjs               <span class="tok-comment">  # // so với {/* */}
           {
             question: 'Two sibling components need the same query value. Where should it live?|||Hai component anh em cần cùng giá trị query. Nó nên nằm ở đâu?',
             options: [
-              'In each sibling separately|||Trong mỗi anh em riêng',
-              'In their nearest common parent, passed down (lifting state up)|||Ở cha chung gần nhất, truyền xuống (nâng state lên)',
+              'In separate state variables in each sibling|||Trong từng biến state riêng của hai component',
+              'In their nearest common parent|||Trong component cha chung gần nhất',
               'In a module-level variable|||Trong một biến cấp module',
-              'It cannot be shared|||Không thể chia sẻ',
+              'In a ref owned by the first sibling|||Trong ref của component thứ nhất',
             ],
             correctIndex: 1,
             points: 1,
           },
           {
-            question: 'Calling a state setter does what, besides saving the value?|||Gọi một setter state làm gì, ngoài việc lưu giá trị?',
+            question: 'What does a state setter normally do when the next value differs from the previous one?|||Setter của state thường làm gì khi giá trị mới khác giá trị trước?',
             options: [
               'Nothing else|||Không gì thêm',
               'Schedules a re-render of the component|||Lên lịch render lại component',
@@ -1659,13 +1661,14 @@ node chu-jsx.mjs               <span class="tok-comment">  # // so với {/* */}
           {
             question: 'Why must hooks like useState be called at the top level, never inside an if?|||Vì sao hook như useState phải gọi ở cấp cao nhất, không bao giờ trong một if?',
             options: [
-              'It is just a style preference|||Chỉ là sở thích phong cách',
-              'React tracks state by call order; a conditional hook shifts the order and corrupts later hooks|||React theo dõi state theo thứ tự gọi; một hook có điều kiện làm lệch thứ tự và hỏng các hook sau',
-              'if statements are banned in components|||Câu if bị cấm trong component',
+              'React evaluates all hook calls before any conditions|||React chạy mọi hook trước khi xét điều kiện',
+              'React identifies hook state by call order|||React nhận diện state của hook theo thứ tự gọi',
+              'React stores hook state by the variable name|||React lưu state của hook theo tên biến',
               'Hooks are slower inside conditions|||Hook chạy chậm hơn trong điều kiện',
             ],
             correctIndex: 1,
             points: 1,
+            explanation: 'EN: Skipping a useState call changes the order of later hooks. Keep the calls stable and put the condition inside the logic that uses their results.|||VI: Bỏ qua một lần gọi useState làm đổi thứ tự các hook sau đó. Giữ thứ tự gọi ổn định và đặt điều kiện trong phần xử lý kết quả.',
           },
         ],
       },

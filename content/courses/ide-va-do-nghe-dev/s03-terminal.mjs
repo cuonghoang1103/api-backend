@@ -814,8 +814,8 @@ ${giai(en ? 'Model answers' : 'Gợi ý trả lời', DAP_PV3(en))}
 /* ═════════════ 3.5 — Kiểm tra Chương 3 ═════════════ */
 const QUIZ3 = [
   Q('ide-3-1', 'In labflow-mini (with web/node_modules and web/dist), grep -rn useEffect . prints 182 lines and rg -n useEffect prints 2. Why?|||Trong labflow-mini (có web/node_modules và web/dist), grep -rn useEffect . in 182 dòng còn rg -n useEffect in 2. Vì sao?', [
-    'rg only searches files changed since the last commit|||rg chỉ tìm các file đã đổi kể từ commit cuối',
-    'rg skips paths listed in .gitignore, hidden files and binaries by default|||Mặc định rg bỏ qua đường dẫn trong .gitignore, file ẩn và file nhị phân',
+    'rg searches only the files changed since the last commit|||rg chỉ tìm trong các file thay đổi từ commit gần nhất',
+    'rg skips ignored paths by default|||Mặc định rg bỏ qua đường dẫn bị ignore',
     'grep counts every match twice when -n is used|||grep đếm mỗi kết quả hai lần khi dùng -n',
     'rg stops after the first two matches|||rg dừng sau hai kết quả đầu tiên',
   ], 1, 'EN: node_modules/ and dist/ are git-ignored, so rg never opens them; grep -r reads everything, including a 52,001-character minified line.|||VI: node_modules/ và dist/ nằm trong .gitignore nên rg không mở chúng; grep -r đọc hết, kể cả một dòng nén dài 52.001 ký tự.'),
@@ -826,33 +826,33 @@ const QUIZ3 = [
     'rg -F JWT_SECRET labflow-mini|||rg -F JWT_SECRET labflow-mini',
   ], 2, 'EN: .env is hidden and git-ignored; --hidden lifts only the first filter, -uu lifts both. For secret audits, always search with -uu.|||VI: .env vừa ẩn vừa bị ignore; --hidden chỉ gỡ lớp đầu, -uu gỡ cả hai. Khi kiểm tra bí mật, luôn tìm bằng -uu.'),
   Q('ide-3-3', 'A CI step runs rg -n "// TODO" (no path). On your laptop it works; in CI it hangs until the job times out. What is the fix?|||Một bước CI chạy rg -n "// TODO" (không có đường dẫn). Trên laptop chạy được; lên CI thì treo tới khi job hết giờ. Sửa thế nào?', [
-    'Add . (or another path) at the end of the command|||Thêm . (hoặc một đường dẫn) vào cuối lệnh',
+    'Pass . as the search path|||Truyền . làm đường dẫn tìm kiếm',
     'Add -uu so rg searches more files|||Thêm -uu để rg tìm nhiều file hơn',
     'Replace the quotes with single quotes|||Đổi nháy kép thành nháy đơn',
-    'Run it with sudo|||Chạy bằng sudo',
+    'Run rg with a larger timeout in the CI job|||Tăng thời gian chờ cho rg trong job CI',
   ], 0, 'EN: Without a path, rg searches standard input when stdin is not a terminal; in CI stdin is a pipe. With a closed pipe you get exit 1 and silence instead — also wrong.|||VI: Không có đường dẫn, rg tìm trong đầu vào chuẩn khi stdin không phải terminal; trong CI stdin là một ống. Nếu ống đã đóng thì ra mã 1 và im lặng — cũng sai.'),
   Q('ide-3-4', 'alias cong2="lsof -nP -iTCP: -sTCP:LISTEN" then cong2 41300 fails with “unacceptable port specification”. Why?|||alias cong2="lsof -nP -iTCP: -sTCP:LISTEN" rồi cong2 41300 lỗi “unacceptable port specification”. Vì sao?', [
-    'lsof needs sudo to see ports|||lsof cần sudo mới thấy cổng',
-    'An alias only pastes text at the front; 41300 lands after the whole text, not after TCP:|||Alias chỉ dán chữ ở đầu; 41300 rơi vào sau cả đoạn, không phải ngay sau TCP:',
-    'Aliases cannot contain colons|||Alias không được chứa dấu hai chấm',
+    'lsof needs elevated privileges to filter by port|||lsof cần quyền cao hơn để lọc theo cổng',
+    'The argument goes after the alias expansion|||Đối số nằm sau toàn bộ phần khai triển alias',
+    'The shell treats the colon as an argument separator|||Shell coi dấu hai chấm là dấu tách đối số',
     'The alias was defined in zsh and run in bash|||Alias được định nghĩa trong zsh mà chạy trong bash',
   ], 1, 'EN: Anything with an argument in the middle needs a function: cong() { lsof -nP -iTCP:"$1" -sTCP:LISTEN; }|||VI: Có đối số ở giữa thì phải viết hàm: cong() { lsof -nP -iTCP:"$1" -sTCP:LISTEN; }'),
-  Q('ide-3-5', 'Ctrl+R, typing spring: the second Ctrl+R shows exactly the same command again, the third says failed. What does that tell you?|||Ctrl+R, gõ spring: lần Ctrl+R thứ hai hiện lại y hệt lệnh cũ, lần thứ ba báo failed. Điều đó cho biết gì?', [
-    'History is corrupted and must be deleted|||Lịch sử bị hỏng, phải xoá đi',
+  Q('ide-3-5', 'In Bash, reverse search for spring finds the same command twice, then fails. What explains this?|||Trong Bash, tìm ngược với từ spring ra cùng lệnh hai lần rồi hết kết quả. Vì sao?', [
+    'The search wraps around when it reaches the first match|||Tìm kiếm quay vòng khi đến kết quả đầu tiên',
     'Ctrl+R only searches the last two commands|||Ctrl+R chỉ tìm hai lệnh gần nhất',
-    'The same command is stored twice; HISTCONTROL=erasedups or fzf’s list view avoids the wasted press|||Cùng một lệnh được lưu hai lần; HISTCONTROL=erasedups hoặc danh sách của fzf tránh phím bấm thừa',
-    'bash cannot search for words containing a hyphen|||bash không tìm được từ có dấu gạch nối',
+    'The command appears twice in history|||Lệnh xuất hiện hai lần trong lịch sử',
+    'The search reads one copy from each open terminal|||Tìm kiếm đọc một bản từ mỗi terminal đang mở',
   ], 2, 'EN: ignoredups only drops consecutive duplicates; the command was run in the morning and again after lunch.|||VI: ignoredups chỉ bỏ bản trùng liền nhau; lệnh đó được chạy buổi sáng và lại chạy sau trưa.'),
   Q('ide-3-6', 'Which command prints only the titles (no quotes) of tasks whose status is TODO?|||Lệnh nào chỉ in tiêu đề (không kèm nháy) của các task có status là TODO?', [
     'curl -s localhost:41300/tasks | jq \'.[].title | select("TODO")\'|||curl -s localhost:41300/tasks | jq \'.[].title | select("TODO")\'',
     'curl -s localhost:41300/tasks | jq -c \'.[] | .status == "TODO"\'|||curl -s localhost:41300/tasks | jq -c \'.[] | .status == "TODO"\'',
     'curl -s localhost:41300/tasks | rg TODO|||curl -s localhost:41300/tasks | rg TODO',
-    'curl -s localhost:41300/tasks | jq -r \'.[] | select(.status == "TODO") | .title\'|||curl -s localhost:41300/tasks | jq -r \'.[] | select(.status == "TODO") | .title\'',
-  ], 3, 'EN: .[] streams each task, select keeps the ones where the condition is true, .title picks the field, -r drops the quotes. Option 2 prints true/false.|||VI: .[] tách từng task, select giữ task có điều kiện đúng, .title lấy field, -r bỏ nháy. Phương án 2 chỉ in true/false.'),
+    'curl -s localhost:41300/tasks | jq -r \'.[]|select(.status=="TODO")|.title\'|||curl -s localhost:41300/tasks | jq -r \'.[]|select(.status=="TODO")|.title\'',
+  ], 3, 'EN: .[] streams tasks, select filters by status and .title extracts the field. The -r flag removes quotes. Testing the condition alone prints booleans.|||VI: .[] tách từng task, select lọc theo trạng thái và .title lấy tiêu đề. Cờ -r bỏ nháy. Chỉ kiểm tra điều kiện thì kết quả là các giá trị boolean.'),
   Q('ide-3-7', 'curl -s localhost:41300/task | jq prints “parse error: Invalid numeric literal at line 1, column 10”. Most likely cause?|||curl -s localhost:41300/task | jq báo “parse error: Invalid numeric literal at line 1, column 10”. Nguyên nhân khả dĩ nhất?', [
-    'The response is not JSON — here an HTML 404 page for a mistyped URL|||Phản hồi không phải JSON — ở đây là trang 404 HTML vì gõ nhầm URL',
+    'The server returned an HTML error page instead of JSON|||Server trả về trang lỗi HTML thay vì JSON',
     'jq cannot read numbers larger than 32 bits|||jq không đọc được số lớn hơn 32 bit',
-    'The JSON uses single quotes|||JSON dùng nháy đơn',
+    'The server returned JSON with single-quoted keys|||Server trả về JSON có key dùng nháy đơn',
     'jq needs the -s flag for API responses|||jq cần cờ -s cho phản hồi API',
   ], 0, 'EN: Check with curl -s -o /dev/null -w "%{http_code} %{content_type}" before debugging the filter.|||VI: Kiểm bằng curl -s -o /dev/null -w "%{http_code} %{content_type}" trước khi gỡ lỗi bộ lọc.'),
   Q('ide-3-8', 'On zsh configured like macOS’s default /etc/zshrc, you type  export DB_PASSWORD=… with a leading space. Is it saved to ~/.zsh_history?|||Trên zsh cấu hình như /etc/zshrc mặc định của macOS, bạn gõ  export DB_PASSWORD=… có dấu cách ở đầu. Nó có vào ~/.zsh_history không?', [
@@ -861,18 +861,18 @@ const QUIZ3 = [
     'No — zsh never saves export commands|||Không — zsh không bao giờ lưu lệnh export',
     'Only if the terminal is inside tmux|||Chỉ khi terminal nằm trong tmux',
   ], 1, 'EN: Measured in lesson 3.3: saved by default, skipped after HIST_IGNORE_SPACE. Ubuntu bash skips it because its .bashrc sets HISTCONTROL=ignoreboth.|||VI: Đã đo ở bài 3.3: mặc định bị lưu, chỉ bỏ qua khi có HIST_IGNORE_SPACE. bash của Ubuntu bỏ qua vì .bashrc đặt HISTCONTROL=ignoreboth.'),
-  Q('ide-3-9', 'On a shared test server you start java -jar app.jar --spring.datasource.password=S3cret. What can another, unprivileged user see?|||Trên máy test dùng chung, bạn chạy java -jar app.jar --spring.datasource.password=S3cret. Một người dùng khác, không có quyền đặc biệt, thấy được gì?', [
-    'Nothing — other users cannot see your processes|||Không gì cả — người dùng khác không thấy tiến trình của bạn',
-    'The password only if they are root|||Chỉ thấy mật khẩu nếu họ là root',
-    'The full command line with the password (ps, /proc/<pid>/cmdline), but not your environment variables|||Toàn bộ dòng lệnh kèm mật khẩu (ps, /proc/<pid>/cmdline), nhưng không thấy biến môi trường của bạn',
+  Q('ide-3-9', 'On Linux with default /proc visibility, you pass --spring.datasource.password=… as a Java argument. What can another unprivileged user see via ps?|||Trên Linux với quyền xem /proc mặc định, bạn truyền --spring.datasource.password=… làm đối số Java. Người dùng thường khác thấy gì qua ps?', [
+    'The command line with sensitive flags masked|||Dòng lệnh đã che các cờ chứa thông tin nhạy cảm',
+    'The JAR name and only the JVM options|||Tên JAR và các tuỳ chọn của JVM',
+    'The command line including the password|||Dòng lệnh có cả mật khẩu',
     'Only the process name java|||Chỉ thấy tên tiến trình java',
   ], 2, 'EN: cmdline is world-readable (-r--r--r--), environ is owner-only (-r--------). Pass secrets via SPRING_DATASOURCE_PASSWORD or a protected file.|||VI: cmdline ai cũng đọc được (-r--r--r--), environ chỉ chủ sở hữu (-r--------). Truyền bí mật qua SPRING_DATASOURCE_PASSWORD hoặc file được bảo vệ.'),
   Q('ide-3-10', 'Your tmux script runs split-window twice, then send-keys -t labflow:dev.2 "curl …". The curl ends up in the test pane instead of the new bottom pane. Why?|||Script tmux của bạn chạy split-window hai lần, rồi send-keys -t labflow:dev.2 "curl …". Lệnh curl lại rơi vào ô test thay vì ô dưới mới tạo. Vì sao?', [
-    'send-keys always targets the first pane|||send-keys luôn nhắm vào ô đầu tiên',
-    'tmux numbers panes by position, so the indexes shifted after the second split; use the pane_id returned by -P -F \'#{pane_id}\'|||tmux đánh số ô theo vị trí nên số thứ tự bị dịch sau lần chia thứ hai; hãy dùng pane_id trả về từ -P -F \'#{pane_id}\'',
-    'The bottom pane was not ready yet|||Ô dưới chưa sẵn sàng',
+    'send-keys targets the first pane of the active window|||send-keys gửi vào pane đầu của cửa sổ đang mở',
+    'Splitting changed the pane indexes|||Thao tác chia đã đổi số thứ tự pane',
+    'tmux queues input for the last pane that ran a command|||tmux xếp lệnh vào pane vừa chạy lệnh gần nhất',
     'Pane numbers start at 1, not 0|||Số ô bắt đầu từ 1, không phải 0',
-  ], 1, 'EN: This exact bug happened while writing the lesson. Pane IDs like %3 never change for the life of the pane.|||VI: Lỗi này đã xảy ra thật khi soạn bài. Mã ô dạng %3 không đổi trong suốt đời của ô.'),
+  ], 1, 'EN: Pane indexes may shift after another split. Capture the new pane ID with split-window -P -F \'#{pane_id}\' and target that ID with send-keys.|||VI: Số thứ tự pane có thể đổi sau khi chia tiếp. Lấy ID pane mới bằng split-window -P -F \'#{pane_id}\' rồi dùng ID đó với send-keys.'),
 ];
 
 const L5 = (en) => `

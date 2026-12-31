@@ -1606,41 +1606,41 @@ const Q = (question, options, correctIndex, explanation) => {
   return { question, options: opts, correctIndex: t, points: 1, ...(explanation ? { explanation } : {}) };
 };
 const QUIZ6 = [
-  Q('From a laptop on the Internet, psql to an RDS instance in a private subnet. What happens?|||Từ laptop ngoài Internet, chạy psql tới một RDS trong subnet private. Chuyện gì xảy ra?', [
+  Q('A laptop on the public Internet has no VPN or tunnel to a private RDS instance. What happens when psql connects?|||Laptop trên Internet không có VPN hay tunnel tới RDS riêng tư. Khi psql kết nối thì sao?', [
     'Password authentication failed|||Báo sai mật khẩu',
-    'The connection times out — there is no route|||Kết nối hết giờ chờ — không có đường nào',
+    'The connection times out|||Kết nối hết thời gian chờ',
     'It works if sslmode=require|||Chạy được nếu sslmode=require',
-    'RDS answers 403 Forbidden|||RDS trả 403 Forbidden',
+    'The server rejects the SSL handshake|||Server từ chối bắt tay SSL',
   ], 1),
   Q('How do you encrypt an existing unencrypted RDS instance?|||Mã hoá một instance RDS đang chạy chưa mã hoá bằng cách nào?', [
-    'modify-db-instance --storage-encrypted|||modify-db-instance --storage-encrypted',
-    'Snapshot, copy the snapshot with a KMS key, restore a new instance, switch the app|||Snapshot, chép snapshot kèm khoá KMS, restore ra instance mới, chuyển app',
-    'Reboot with rds.force_ssl=1|||Khởi động lại với rds.force_ssl=1',
-    'It is impossible; you must dump and reload by hand|||Không thể; phải dump rồi nạp lại bằng tay',
+    'Enable storage encryption on the running instance|||Bật mã hoá lưu trữ trên instance đang chạy',
+    'Restore a new instance from an encrypted snapshot copy|||Khôi phục instance mới từ bản sao snapshot đã mã hoá',
+    'Enable rds.force_ssl and reboot the instance|||Bật rds.force_ssl rồi khởi động lại instance',
+    'Choose a KMS key in the DB parameter group|||Chọn KMS key trong DB parameter group',
   ], 1),
-  Q('Someone ran DROP TABLE bookings on the primary. Which tool brings the table back?|||Có người chạy DROP TABLE bookings trên máy chính. Công cụ nào lấy lại được bảng?', [
-    'The read replica|||Bản đọc (read replica)',
-    'Point-in-time restore to the second before the DROP|||Khôi phục theo thời điểm về giây trước lệnh DROP',
-    'The Multi-AZ standby|||Bản chờ Multi-AZ',
-    'Rebooting with --force-failover|||Khởi động lại với --force-failover',
+  Q('A DROP TABLE bookings replicated to the standby and replicas. Automated backups cover the time before the drop. How do you recover the table?|||Lệnh DROP TABLE bookings đã đồng bộ sang standby và replica. Backup tự động có dữ liệu trước lúc xoá. Khôi phục bảng thế nào?', [
+    'Promote the read replica to primary|||Promote read replica thành primary',
+    'Restore to a point before the drop|||Khôi phục tới thời điểm trước khi xoá',
+    'Switch traffic to the Multi-AZ standby|||Chuyển lưu lượng sang standby Multi-AZ',
+    'Reboot the primary with --force-failover|||Khởi động lại primary với --force-failover',
   ], 1),
   Q('Which statement about Multi-AZ (one standby) is true?|||Câu nào đúng về Multi-AZ (một bản chờ)?', [
     'The standby can serve read queries|||Bản chờ phục vụ được truy vấn đọc',
-    'Synchronous standby, same endpoint, automatic failover typically 60–120 s|||Bản chờ đồng bộ, cùng endpoint, tự chuyển dự phòng thường 60–120 giây',
-    'It replaces automated backups|||Nó thay thế sao lưu tự động',
-    'It has its own endpoint for the app|||Nó có endpoint riêng cho app',
+    'The standby provides automatic failover at the same endpoint|||Standby cho phép failover tự động ở cùng endpoint',
+    'The standby replaces all automated backups|||Standby thay thế mọi bản backup tự động',
+    'The standby has its own read endpoint for clients|||Standby có endpoint đọc riêng cho client',
   ], 1),
-  Q('A Dockerfile has COPY .env then RUN rm .env. Is the secret gone from the image?|||Dockerfile có COPY .env rồi RUN rm .env. Bí mật đã biến khỏi ảnh chưa?', [
-    'Yes, rm deletes it everywhere|||Rồi, rm xoá nó khỏi mọi nơi',
-    'No, the COPY layer still contains the file|||Chưa, lớp COPY vẫn chứa tệp đó',
-    'Only if the image is public|||Chỉ khi ảnh để công khai',
-    'Yes, if BuildKit is used|||Rồi, nếu dùng BuildKit',
+  Q('A single-stage Dockerfile has COPY .env then RUN rm .env. Can the file still be extracted from the image?|||Dockerfile một stage có COPY .env rồi RUN rm .env. Vẫn có thể lấy file từ image không?', [
+    'No, rm rewrites all previous filesystem layers|||Không, rm ghi lại mọi layer hệ thống file trước đó',
+    'Yes, the COPY layer still contains it|||Có, layer COPY vẫn chứa file',
+    'Yes, but only if the registry is public|||Có, nhưng chỉ khi registry công khai',
+    'No, BuildKit removes deleted files from old layers|||Không, BuildKit xoá file đã xoá khỏi layer cũ',
   ], 1),
-  Q('After put-secret-value, which label points to the old version?|||Sau put-secret-value, nhãn nào trỏ tới phiên bản cũ?', [
+  Q('After put-secret-value moves AWSCURRENT to a new version, which label follows the previous current version?|||Sau khi put-secret-value chuyển AWSCURRENT sang phiên bản mới, nhãn nào theo phiên bản hiện hành trước đó?', [
     'AWSCURRENT|||AWSCURRENT',
     'AWSPREVIOUS|||AWSPREVIOUS',
     'AWSPENDING|||AWSPENDING',
-    'The old version is deleted|||Phiên bản cũ bị xoá',
+    'No label|||Không có nhãn',
   ], 1),
   Q('You need DB credentials rotated automatically. Which service?|||Cần thông tin đăng nhập DB được xoay tự động. Dùng dịch vụ nào?', [
     'Parameter Store String|||Parameter Store String',
@@ -1648,23 +1648,23 @@ const QUIZ6 = [
     'An encrypted environment variable in the task definition|||Biến môi trường mã hoá trong task definition',
     'S3 with SSE-KMS|||S3 với SSE-KMS',
   ], 1),
-  Q('20 clients put the same booking with attribute_not_exists(pk) at the same instant. Result?|||20 client cùng ghi một lượt đặt với attribute_not_exists(pk) cùng lúc. Kết quả?', [
-    'All 20 succeed; the last write wins|||Cả 20 thành công; lần ghi cuối thắng',
-    'Exactly one succeeds; 19 get ConditionalCheckFailedException|||Đúng một thành công; 19 nhận ConditionalCheckFailedException',
-    'All fail with a throttling error|||Tất cả lỗi vì bị bóp băng thông',
-    'It depends on the client clock|||Tuỳ đồng hồ của client',
-  ], 1),
-  Q('A scan with a filter returns Count 1, ScannedCount 6. What are you billed for?|||Một lần scan có filter trả Count 1, ScannedCount 6. Bạn bị tính tiền cho gì?', [
+  Q('An empty DynamoDB table receives 20 conditional PutItem requests for the same pk with attribute_not_exists(pk). None are throttled. How many writes pass?|||Bảng DynamoDB trống nhận 20 yêu cầu PutItem có điều kiện attribute_not_exists(pk) trên cùng pk, không bị throttle. Bao nhiêu lượt ghi qua điều kiện?', [
+    'All 20 writes|||Cả 20 lượt ghi',
+    'Exactly one write|||Đúng một lượt ghi',
+    'No writes|||Không lượt nào',
+    'Two concurrent writes|||Hai lượt ghi đồng thời',
+  ], 1, 'EN: DynamoDB evaluates the condition as part of the write. After the first success the key exists, so the other 19 fail with ConditionalCheckFailedException.|||VI: DynamoDB kiểm tra điều kiện ngay trong thao tác ghi. Sau lượt thành công đầu tiên, key đã tồn tại nên 19 lượt còn lại lỗi ConditionalCheckFailedException.'),
+  Q('A DynamoDB Scan filter returns Count 1 and ScannedCount 6. Which items contribute to consumed read capacity?|||Scan trên DynamoDB có filter trả Count 1 và ScannedCount 6. Những item nào tính vào dung lượng đọc đã dùng?', [
     'The 1 item returned|||1 item trả về',
     'The 6 items read|||6 item đã đọc',
     'Nothing, scans are free|||Không gì, scan miễn phí',
     'Only the filter expression|||Chỉ biểu thức filter',
   ], 1),
-  Q('"Reduce repeated read load on RDS, answers in under a millisecond." Best fit?|||"Giảm tải đọc lặp lại trên RDS, trả lời dưới một mili giây." Hợp nhất là gì?', [
-    'A second Multi-AZ standby|||Thêm một bản chờ Multi-AZ',
-    'ElastiCache (Valkey) with cache-aside|||ElastiCache (Valkey) với cache-aside',
+  Q('Which service fits a cache-aside layer for repeated RDS reads with a sub-millisecond target?|||Dịch vụ nào phù hợp làm lớp cache-aside cho các lượt đọc RDS lặp lại với mục tiêu dưới một mili giây?', [
+    'An RDS Multi-AZ standby|||Standby RDS Multi-AZ',
+    'ElastiCache for Valkey|||ElastiCache cho Valkey',
     'DynamoDB Global Tables|||DynamoDB Global Tables',
-    'A bigger gp3 volume|||Ổ gp3 lớn hơn',
+    'An RDS read replica with gp3 storage|||Read replica RDS dùng gp3',
   ], 1),
 ];
 

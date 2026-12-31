@@ -1,0 +1,21 @@
+# Mục cần đối chiếu trước khi xuất bản nhóm D
+
+Các trang dưới đây là nơi cần mở khi rà soát. Bản thảo được viết ngoại tuyến. Các bài 9–10 chạy ví dụ Python giả lập, còn bài 13 giao người học tự tạo bằng chứng.
+
+| Bài | Câu hoặc đoạn cần đối chiếu | Điều cần kiểm | Trang chính thức |
+| --- | --- | --- | --- |
+| 9.1, 9.6 | Quy ước GenAI về model yêu cầu, model thực chạy và token | Trạng thái ổn định, phiên bản quy ước, tên và ý nghĩa trường, cách ghi mức dùng khi phát theo luồng | [OpenTelemetry GenAI](https://opentelemetry.io/docs/specs/semconv/gen-ai/) |
+| 9.1, 9.6, 13.4 | Tự host Langfuse, gắn kết quả chấm vào trace | Thành phần triển khai theo phiên bản, quyền xem, trường thu tự động, cách xuất và xoá kết quả chấm | [Langfuse](https://langfuse.com/docs) |
+| 9.2 | Dùng model chấm câu trả lời trên lưu lượng thật | Với nhà cung cấp dự kiến, xác minh phạm vi dữ liệu được chuyển, thời gian lưu và điều kiện sử dụng dữ liệu cho đánh giá | [Langfuse](https://langfuse.com/docs) và tài liệu chính thức của nhà cung cấp được chọn |
+| 9.3, 13.2 | Quy trình kiểm khi có đề xuất thay đổi, cổng trước khi gộp mã | Sự kiện kích hoạt, quyền của tiến trình chạy, yêu cầu kiểm bắt buộc và cách xử lý thay đổi từ nguồn chưa tin cậy | [GitHub Actions](https://docs.github.com/en/actions) |
+| 9.4, 9.5 | Ghim phiên bản, lịch ngừng model, token suy luận, chi phí cache và lần thử lỗi | Đối chiếu từng model và hợp đồng thực tế. Giá trong bài là điểm giả lập. Kiểm cách báo mức dùng khi ngắt luồng và cách tính token ẩn trước khi lập sổ | [OpenAI](https://platform.openai.com/docs/), [Anthropic](https://docs.anthropic.com/) hoặc tài liệu của bên được chọn |
+| 9.6 | Bảng thử Langfuse, Phoenix, Helicone | Kiểm khả năng tích hợp, hình thức lưu trữ, cách nhận trace và xuất phản hồi theo từng phiên bản, gói dịch vụ | [Langfuse](https://langfuse.com/docs), [Phoenix](https://arize.com/docs/phoenix), [Helicone](https://docs.helicone.ai/) |
+| 10.1 | Mười dòng checklist theo danh sách 2025 | Đối chiếu thứ tự, tên và phạm vi từng rủi ro với bản 2025. Xem bản mới hơn trước khi đổi mốc năm | [OWASP GenAI Security Project](https://genai.owasp.org/) |
+| 10.2 | Llama Guard làm bộ phân loại | Kiểm nhóm nhãn, hỗ trợ tiếng Việt, định dạng đầu vào và điều kiện sử dụng của đúng phiên bản dự kiến | [Meta Llama](https://www.llama.com/) |
+| 10.3 | Quy định EU 2024/1689, phân loại rủi ro và minh bạch | Đọc bản đang áp dụng, phụ lục và văn bản sửa đổi. Xác minh phạm vi, vai trò, mốc áp dụng và trường hợp ngoại lệ trước khi phân loại tình huống phân thiết bị | [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) |
+| 10.3 | Luật về trí tuệ nhân tạo của Việt Nam | Xác minh tên chính thức, số hiệu, ngày hiệu lực, phạm vi, điều khoản chuyển tiếp và văn bản hướng dẫn. Bản thảo chỉ nêu sự tồn tại của luật | [Cơ sở dữ liệu quốc gia về văn bản pháp luật](https://vbpl.vn/), [Cổng văn bản Chính phủ](https://vanban.chinhphu.vn/) |
+| 10.3, 10.5 | Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP theo đề cương, việc lưu và xoá log | Đối chiếu số hiệu, tên, hiệu lực, văn bản sửa đổi và quy định liên quan đến xử lý, chuyển dữ liệu, sao lưu và thời hạn lưu. Mốc 7 và 30 ngày chỉ là giả định bài tập | [Cơ sở dữ liệu quốc gia về văn bản pháp luật](https://vbpl.vn/), [Cổng văn bản Chính phủ](https://vanban.chinhphu.vn/) |
+| 10.3 | NIST AI RMF 1.0 năm 2023 và bốn chức năng | Kiểm bản công bố, tính tự nguyện, tên chức năng và bản cập nhật nếu có | [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) |
+| 13.2, 13.5 | MLflow, MinIO, bí danh và quay lui | Kiểm khả năng lưu artifact, quyền truy cập, môi trường registry và cách tiến trình phục vụ nạp lại bản đã đổi bí danh | [MLflow](https://mlflow.org/docs/latest/), [MinIO](https://min.io/docs/) |
+| 13.3 | vLLM trên GPU máy nhà, LiteLLM chuyển tuyến | Kiểm giấy phép và định dạng model, hỗ trợ phần cứng, lỗi đủ điều kiện chuyển tuyến, hạn mức và xử lý luồng bị ngắt | [vLLM](https://docs.vllm.ai/), [LiteLLM](https://docs.litellm.ai/) |
+| 13.4 | Lịch Evidently, Grafana, thông báo Telegram hoặc email | Kiểm phiên bản tương thích, cách đặt lịch, nguồn chỉ số GPU, kênh thông báo và điều kiện gửi. Bài dùng tệp cục bộ để thử | [Evidently](https://docs.evidentlyai.com/), [Grafana](https://grafana.com/docs/), [Telegram](https://core.telegram.org/bots/api) |

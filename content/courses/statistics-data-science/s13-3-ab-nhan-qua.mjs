@@ -1,4 +1,5 @@
-import { bai, h, p, loi, soDo, bang, chay, link } from './_chung.mjs';
+import { bai, hinh, h, p, loi, soDo, bang, chay, link } from './_chung.mjs';
+import { daySo } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The manager has two proposals for the same meeting. The desk can randomise a reminder next month, while a maintenance programme has already started on selected machines. You’ll submit two separate assessments, one based on a simulated experiment and one based on a comparison of changes over time.","Quản lý có hai đề xuất cho cùng cuộc họp. Quầy có thể chia ngẫu nhiên lời nhắc tháng tới, còn chương trình bảo trì đã bắt đầu trên một số máy. Bạn nộp hai đánh giá riêng, một dựa vào thí nghiệm mô phỏng và một dựa vào so sánh thay đổi theo thời gian."],
@@ -27,6 +28,17 @@ export const lesson = bai({
       "Điều gì có thể sai trước tin đầu tiên?"),
     p("Suppose a fair assignment gives a group of ten people six reminders and four controls. That is ordinary variation. A similar imbalance across thousands of assignments deserves closer scrutiny. Sample ratio mismatch, or SRM, means the observed allocation is surprisingly far from the planned proportions under the assignment procedure.",
       "Giả sử chia công bằng cho mười người được sáu nhận nhắc và bốn đối chứng. Đó là dao động bình thường. Mất cân đối tương tự trên hàng nghìn lượt cần xem kỹ. Lệch tỷ lệ mẫu (SRM) nghĩa là phân bổ quan sát cách tỷ lệ dự kiến xa bất thường theo quy trình chia."),
+    p('Find the mark crossing the halfway line.', 'Tìm dấu vượt vạch chia đôi.'),
+    hinh({
+      x: [-.6, 10.6], y: [0, 2], cao: 160, luoi: false, soTruc: false,
+      ve: [
+        { diem: daySo([1, 1, 1, 1, 1, 1], .5), chu: ['Reminder · 6', 'Nhắc · 6'], lech: [-88, -18] },
+        { diem: daySo([1, 1, 1, 1], 6.5), chu: ['Control · 4', 'Đối chứng · 4'], lech: [-62, -18], mau: 'cam', kieu: 'x' },
+        { doan: [[5, .35], [5, 1.65]], net: 'dut', mau: 'den' },
+      ],
+    },
+      'Illustrative six–four assignment against an even split.', 'Minh hoạ chia sáu–bốn so với mốc chia đều.'),
+    p('One person switching sides would balance the groups.', 'Chỉ một người đổi bên là hai nhóm bằng nhau.'),
     p("Using the usual five percent threshold could raise a false alarm in about one healthy experiment in twenty. For SRM, choose a stricter threshold such as 0.001 or 0.0005 in advance and specify which assignments you will count and what happens if the check fails. Even a good allocation can lose records of people who never arrive, so check follow-up coverage separately.",
       "Nếu cứ dùng ngưỡng 5 phần trăm như lúc so hiệu quả, bạn có thể báo động nhầm khoảng một trong hai mươi thí nghiệm lành. Với SRM, hãy chốt trước một ngưỡng chặt hơn như 0,001 hoặc 0,0005 rồi ghi rõ sẽ kiểm những người nào và sẽ làm gì khi có báo động. Ngay cả khi phân nhóm đúng tỷ lệ, quầy vẫn có thể mất bản ghi của người không đến, nên cần kiểm riêng xem đã theo dõi đủ chưa."),
     loi("A designer removes users who ignored a reminder because they received no benefit. This selects people by behaviour after assignment and can make the message look more effective than it was. Decide in advance whether the question concerns offering a reminder or reading one.",
@@ -59,6 +71,21 @@ export const lesson = bai({
       "Bạn thử chuyển ngày can thiệp về giai đoạn trước khi cả hai nhóm chưa được bảo trì. Hỏi hiệu ứng có vẻ xuất hiện khi ấy có nghĩa gì. Với lời nhắc, bạn tạo lỗi phân bổ trong mô phỏng riêng rồi xem phép chẩn đoán có phát hiện không."),
     p("The sensor table has thousands of rows, but only eight of 24 machines received maintenance. Even standard errors clustered by machine, which allow days on the same machine to move together, can be too small with so few clusters. Try shuffling machine labels while keeping each machine’s entire history intact. Since selection followed a rule, explain when those labels could be exchangeable and when the exercise serves only as a sensitivity check.",
       "Dù bảng cảm biến có hàng nghìn dòng, chương trình chỉ chọn tám trong 24 máy. Khi tính sai số chuẩn theo cụm máy, tức coi các ngày của cùng máy là một nhóm có thể cùng biến động, số cụm ít như vậy vẫn dễ khiến khoảng quá hẹp. Hãy thử xáo nhãn ở cấp máy, giữ nguyên cả lịch sử của từng máy rồi xem mức chênh quan sát có hiếm không. Vì nhóm được chọn theo quy tắc, bạn cần nói rõ khi nào có thể coi các nhãn là hoán đổi được và khi nào phép thử chỉ để tham khảo."),
+    p('Compare the solid target line with the dashed comparison.', 'So đường liền nhóm đích với đường đứt nhóm so sánh.'),
+    hinh({
+      x: [-.4, 1.4], y: [3, 11], soTruc: false, luoi: false, truc: ['', '', 'Failure days (%)', 'Tỷ lệ ngày máy hỏng (%)'],
+      ve: [
+        { chu: ['Before', 'Trước'], tai: [0, 3.55] },
+        { chu: ['After', 'Sau'], tai: [1, 3.55] },
+        { gay: [[0, 9.75], [1, 5.92]] },
+        { gay: [[0, 5.38], [1, 7.52]], mau: 'cam', net: 'dut' },
+        ...[[9.75, 5.92], [5.38, 7.52]].flatMap((pair, i) => pair.map((v, j) => ({
+          diem: [[j, v]], chu: String(v), lech: [j ? 28 : -28, 5], mau: i ? 'cam' : 'xanh',
+        }))),
+      ],
+    },
+      'Observed machine-day failure rates before and from June 1, 2026.', 'Tỷ lệ ngày máy hỏng quan sát trước và từ 1/6/2026.'),
+    p('Do two time averages establish parallel pre-trends?', 'Hai trung bình theo kỳ đã đủ kiểm xu hướng song song trước bảo trì chưa?'),
     h('Self-assessment out of 20', 'Tự chấm trên 20 điểm'),
     p("Award one point for each of the four checks in a row. Give partial credit only for evidence a reviewer can locate in your submission. Write the page or file beside your score and use the missing checks to plan the next revision.", "Mỗi dòng có bốn việc cần kiểm, mỗi việc một điểm. Bạn chỉ tính điểm khi người duyệt tìm được bằng chứng trong bài nộp. Ghi trang hoặc tệp cạnh điểm rồi dùng các mục còn thiếu để lên kế hoạch sửa."),
     bang([["Evidence to find","Bằng chứng cần tìm"],["Max","Tối đa"],["Score","Điểm"]],

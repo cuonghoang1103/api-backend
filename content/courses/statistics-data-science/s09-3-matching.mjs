@@ -1,4 +1,5 @@
-import { bai, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { cotSo, thuoc } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The instructor wants to know whether the briefing helped those who attended. She can name an experienced visitor who attended and another who skipped it, but the two worked on very different tasks. You will build a comparison for every participant, check the quality of the matches and use weighting to answer a second question about the whole lab.","Người hướng dẫn muốn biết buổi học có giúp những người đã tham dự không. Cô có thể kể tên một khách nhiều kinh nghiệm đã tham dự và một người khác bỏ qua, nhưng hai người làm những việc rất khác nhau. Bạn sẽ tìm người so sánh cho từng người tham dự, kiểm chất lượng ghép và dùng trọng số để trả lời câu hỏi thứ hai về cả phòng."],
@@ -72,6 +73,10 @@ trained\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20
       "Cho quan sát hiếm trọng lượng lớn hơn"),
     p("Imagine a background shared by ten visitors, eight of whom attend. Each of the two controls can stand in for five people with that background, while each attendee represents ten divided by eight people. Both weighted groups then represent ten visitors.",
       "Bạn hình dung mười người có chung hoàn cảnh, trong đó tám người tham dự. Mỗi người trong hai đối chứng có thể đại diện cho năm người có hoàn cảnh ấy, còn mỗi người tham dự đại diện cho mười chia tám người. Cả hai nhóm sau khi gán trọng số đều đại diện cho mười người."),
+    p('Compare one person from each group.', 'So một người ở mỗi nhóm.'),
+    hinh(cotSo(['Weight per person', 'Trọng số mỗi người'], [[['Attendee', 'Tham dự'], 1.25], [['Control', 'Đối chứng'], 5]]),
+      'Illustrative inverse weights for eight attendees and two controls.', 'Minh hoạ trọng số nghịch đảo cho tám người học và hai đối chứng.'),
+    p('Multiply each height by its group size. Both give ten.', 'Nhân chiều cao với cỡ nhóm tương ứng. Cả hai đều bằng mười.'),
     p("This is <strong>inverse probability weighting</strong> (IPW). For a participant use one divided by the probability of attending, and for a control use one divided by the probability of skipping. Comparing the weighted groups targets the whole population if the measured variables suffice and the probability model is adequate.",
       "Đây là <strong>trọng số nghịch đảo xác suất</strong> (inverse probability weighting, IPW). Với người tham dự, bạn dùng một chia xác suất tham dự, còn với đối chứng dùng một chia xác suất bỏ qua. So hai nhóm có trọng số nhắm đến toàn bộ tổng thể nếu biến đã đo đủ và mô hình xác suất phù hợp."),
     p("If the probability of attendance is almost zero, a single rare attendee could receive a huge weight. Inspect the largest weights and consider whether the data support the question. Changing or trimming weights can change the comparison and needs a stated rationale.",
@@ -104,7 +109,11 @@ error_score -2.195 -0.96 -1.013
     p("The raw gaps are 1.305 semesters and 0.095 in the risky share. To compare scales, divide each gap by a reference standard deviation to get a standardized mean difference. A gap of 0.2 semesters with a spread of two semesters gives 0.1, a common benchmark for the absolute value. Matching brings both raw gaps to zero, while weighting leaves 0.014 semesters and 0.004 in the share.",
       "Trước khi ghép, hai nhóm lệch 1,305 học kỳ và 0,095 về tỷ lệ làm việc rủi ro. Hai số này khó so trực tiếp, nên trong báo cáo người ta chia chênh lệch cho độ lệch chuẩn tham chiếu để có chênh lệch trung bình chuẩn hoá (standardized mean difference). Ví dụ lệch 0,2 học kỳ với độ lệch chuẩn hai học kỳ cho 0,1, đúng mốc mà nhiều đội muốn trị tuyệt đối nằm dưới. Sau ghép, cả hai chênh lệch thô về không, còn gán trọng số để lại 0,014 học kỳ và 0,004 về tỷ lệ."),
     p("The matched result is minus 0.96 and the weighted result is minus 1.013, both close to the generator’s reduction of one point. The two questions happen to have similar answers because the generator applies the same change before rounding. In real records, motivation could still affect both registration and mistakes even after the measured characteristics balance.",
-      "Kết quả ghép là âm 0,96 và kết quả có trọng số là âm 1,013, đều gần mức giảm một điểm của bộ sinh. Hai câu hỏi tình cờ có đáp án tương tự vì bộ sinh áp cùng thay đổi trước khi làm tròn. Trong hồ sơ thật, động lực vẫn có thể tác động đến cả đăng ký và lỗi dù các đặc điểm đã đo cân bằng.")
+      "Kết quả ghép là âm 0,96 và kết quả có trọng số là âm 1,013, đều gần mức giảm một điểm của bộ sinh. Hai câu hỏi tình cờ có đáp án tương tự vì bộ sinh áp cùng thay đổi trước khi làm tròn. Trong hồ sơ thật, động lực vẫn có thể tác động đến cả đăng ký và lỗi dù các đặc điểm đã đo cân bằng."),
+    p('Locate the adjusted estimates around −1.', 'Tìm hai ước lượng đã chỉnh quanh −1.'),
+    hinh(thuoc([-2.5, 0], ['Error gap', 'Chênh điểm lỗi'], [[['Raw', 'Thô'], -2.195], [['Matched', 'Ghép cặp'], -.96], [['Weighted', 'Có trọng số'], -1.013]], -1),
+      'Raw, matched and weighted differences in error scores.', 'Chênh điểm lỗi thô, sau ghép và sau gán trọng số.'),
+    p('Close estimates can still refer to different populations.', 'Hai số gần nhau vẫn có thể nói về hai tổng thể khác nhau.'),
   ],
   tuKiem: [
     [["What does the propensity score predict?","Điểm xu hướng dự đoán điều gì?"],["It predicts attendance given the measured background. The outcome of interest remains the later error score.","Nó dự đoán việc tham dự khi biết đặc điểm nền đã đo. Kết quả quan tâm vẫn là điểm lỗi về sau."]],

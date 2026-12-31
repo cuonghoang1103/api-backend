@@ -1,4 +1,5 @@
-import { bai, h, p, loi, soDo, bang, chay, link } from './_chung.mjs';
+import { bai, hinh, h, p, loi, soDo, bang, chay, link } from './_chung.mjs';
+import { cotSo, daySo } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The lab manager has ten minutes for your findings. A teacher wants to try a different room in the app, and the engineering team wants a feature it can compute before a machine fails. Your final submission brings those requests together in a five-page report, a tested app and a short handover.","Quản lý phòng dành mười phút nghe kết quả. Giảng viên muốn thử phòng khác trong ứng dụng, còn đội kỹ thuật muốn đặc trưng tính được trước khi máy hỏng. Bài nộp cuối kết hợp các yêu cầu ấy trong báo cáo năm trang, ứng dụng đã thử và bản bàn giao ngắn."],
@@ -39,14 +40,30 @@ export const lesson = bai({
       "35808 24 11520\n[1, 2, 3, 4] ['meter', 'scope']", 'python'),
     p("The first three lines read requests, the register and sensor readings, parsing dates in the two dated files so you can filter by calendar. The first print gives three reference totals for the reset button, 35,808 requests, 24 machines and 11,520 machine-days. The last line sorts the distinct rooms and device types in the register so you can compare them with the selectors.",
       "Ba dòng đầu đọc tệp yêu cầu, danh mục và số đo, trong đó hai tệp có ngày được chuyển sang kiểu ngày tháng để bạn còn lọc theo lịch. Dòng in đầu cho ba mốc để kiểm nút đặt lại, lần lượt là 35.808 yêu cầu, 24 máy và 11.520 ngày máy. Dòng cuối lấy các phòng và loại máy riêng biệt từ danh mục rồi xếp theo thứ tự để bạn đối chiếu với hộp chọn."),
-    p("Imagine a teacher selecting room 4 and then changing the equipment type. If requests change while machine-days stay fixed, you may have filtered only the first table. Record the counts after each selection and compare each table with its own source to locate the problem. Returning to the full view should restore all three initial totals.",
-      "Thử hình dung giảng viên chọn phòng 4 rồi đổi loại máy. Nếu số yêu cầu thay đổi mà tổng ngày máy vẫn đứng yên, có thể bạn chỉ lọc bảng đầu. Để tìm chỗ sai, hãy ghi lại số đếm ngay sau mỗi lần chọn rồi đối chiếu từng bảng với đúng nguồn của nó. Khi người dùng trở về chế độ xem tất cả, ba số đếm phải trở lại như lúc mở trang."),
+    p("Imagine a teacher selecting room 4 and then changing the equipment type. Switching from meter to scope keeps 1,440 machine-days in each case (three machines over 480 days). Check that the machine IDs change. Record the counts after each selection and compare each table with its own source to locate the problem. Returning to the full view should restore all three initial totals.",
+      "Thử hình dung giảng viên chọn phòng 4 rồi đổi loại máy. Đổi từ meter sang scope vẫn cho 1.440 ngày máy mỗi loại (ba máy trong 480 ngày). Hãy kiểm xem mã máy có đổi không. Để tìm chỗ sai, hãy ghi lại số đếm ngay sau mỗi lần chọn rồi đối chiếu từng bảng với đúng nguồn của nó. Khi người dùng trở về chế độ xem tất cả, ba số đếm phải trở lại như lúc mở trang."),
+    p('Compare the two filter results.', 'So hai kết quả lọc.'),
+    hinh(cotSo(['Room 4 requests', 'Yêu cầu phòng 4'], [['meter', 20], ['scope', 16]]),
+      'Room 4 request counts by equipment code.', 'Số yêu cầu phòng 4 theo mã loại máy.'),
+    p('Both types still have three machines each.', 'Mỗi loại vẫn có ba máy.'),
     loi("The app displays a zero failure rate for an empty selection because the developer fills every blank with zero. The teacher could interpret that as a perfect safety record. Distinguish an observed zero from an unavailable estimate and test both states.",
       "Ứng dụng hiện tỷ lệ hỏng bằng 0 cho lựa chọn rỗng vì người làm điền mọi ô thiếu bằng 0. Giảng viên có thể hiểu nhầm đó là hồ sơ an toàn hoàn hảo. Bạn phân biệt số 0 quan sát với ước lượng không có rồi thử cả hai trạng thái."),
     h("What the next team needs to know",
       "Đội tiếp theo cần biết gì?"),
     p("Suppose the engineering team wants to know tonight which machines might fail tomorrow. The number of hot days in the past week could be a feature, an input to that prediction. Including tomorrow’s temperature might make the model look excellent on historical data, but tonight the desk has no such reading. The handover therefore needs both the cutoff and the actual arrival time of each reading.",
       "Giả sử đội kỹ thuật muốn biết tối nay máy nào có nguy cơ hỏng ngày mai. Họ có thể dùng số ngày máy báo nóng trong tuần qua làm một đặc trưng (feature), tức thông tin đầu vào giúp dự đoán. Nếu bạn tính cả nhiệt độ ngày mai thì lúc thử trên tệp cũ mô hình có vẻ rất giỏi, nhưng đến tối nay quầy chẳng có số ấy để đưa vào. Vì vậy bản bàn giao cần nói rõ giờ chốt và lúc từng số đo thực sự đến."),
+    p('Count the days inside the shaded window.', 'Đếm ngày trong vùng tô.'),
+    hinh({
+      x: [-7, 2], y: [0, 2], cao: 158, luoi: false, soTruc: false,
+      ve: [
+        { vung: [[-6.5, .5], [.5, .5], [.5, 1.5], [-6.5, 1.5]] },
+        { diem: daySo([1, 1, 1, 1, 1, 1, 1], -6), chu: ['Tonight', 'Tối nay'], lech: [-18, -15] },
+        { doan: [[.5, .2], [.5, 1.8]], net: 'dut', mau: 'den' },
+        { diem: [[1, 1]], kieu: 'x', chu: ['Tomorrow', 'Ngày mai'], lech: [0, 24], mau: 'cam' },
+      ],
+    },
+      'Illustrative seven-day feature window ending tonight.', 'Minh hoạ cửa sổ đặc trưng bảy ngày kết thúc tối nay.'),
+    p('Which reading would leak the future?', 'Số đo nào khiến lộ tương lai?'),
     p("The linked MLOps lesson covers how a feature store can serve consistent values. Your handover should include a definition, a key, the observation window and a rule for late readings. Give the team a way to reproduce a historical value using only records available at the time. If the file lacks arrival timestamps, state the assumption you made.",
       "Bài MLOps bên dưới nói cách kho đặc trưng cung cấp giá trị nhất quán. Bản bàn giao của bạn cần định nghĩa, khoá, cửa sổ quan sát và luật cho số đo đến muộn. Bạn cho đội cách tái lập giá trị quá khứ chỉ từ bản ghi có sẵn lúc ấy. Nếu tệp thiếu giờ đến, nêu giả định đã dùng."),
     bang([["Feature","Đặc trưng"],["Key","Khoá"],["Available at","Có lúc"],["Window","Cửa sổ"],["Missing policy","Quy tắc thiếu"],["Check","Phép kiểm"]],

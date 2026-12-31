@@ -1,4 +1,5 @@
-import { bai, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { cotSo, thuoc } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The product lead has five minutes to decide whether to expand the new booking screen. Your slides begin with a discussion of randomisation, and by the time you reach the result the meeting is over. You’ll turn the experiment into a recommendation that can stand on its own and still survive a careful question.","Trưởng nhóm sản phẩm có năm phút để quyết định mở rộng màn hình đặt phòng mới. Bạn mở đầu bằng cách chia ngẫu nhiên, đến khi chiếu kết quả thì cuộc họp đã hết giờ. Bài này giúp bạn biến thí nghiệm thành đề xuất có thể đọc độc lập mà vẫn chịu được câu hỏi kỹ."],
@@ -21,6 +22,10 @@ export const lesson = bai({
       "Con số hấp dẫn là ba trên bốn, tức 75 phần trăm. Rắc rối ở chỗ người mở màn hình có thể vốn rất tích cực. Bạn thiếu quy tắc chọn tương đương cho nhóm cũ, mà bản mới cũng có thể làm thay đổi ai mở màn hình. Quyết định cung cấp cho mọi người cần phép so giữa cả mười người được phân vào mỗi bản."),
     p("That comparison gives 30 versus 20 percent, a difference of ten percentage points. The relative increase is half the old rate, or 50 percent. Both statements describe the same example, yet the second can sound much larger. Try reading them aloud to someone who has to plan for a hundred people and ask how many extra bookings they expect.",
       "Phép so ấy cho 30 so với 20 phần trăm, chênh mười điểm phần trăm. Mức tăng tương đối bằng nửa tỷ lệ cũ, tức 50 phần trăm. Cả hai câu cùng mô tả một ví dụ nhưng câu sau nghe lớn hơn nhiều. Bạn thử đọc cho người phải lập kế hoạch cho trăm người rồi hỏi họ dự kiến thêm bao nhiêu lượt."),
+    p('Keep the numerator fixed for the first two bars.', 'Giữ nguyên tử số khi xem hai cột đầu.'),
+    hinh(cotSo(['Return rate (%)', 'Tỷ lệ đặt lại (%)'], [['3/4', 75], ['3/10', 30], ['2/10', 20]]),
+      'Illustration with openers, all new assignments and all old assignments.', 'Minh hoạ người mở bản mới, toàn nhóm mới và toàn nhóm cũ.'),
+    p('Only the last two bars use all assignments.', 'Chỉ hai cột cuối tính đủ người được chia.'),
     p("In the lesson 0.1 experiment.csv, each row represents one assigned user and booked_again records whether that person booked again. The file supports a comparison by assigned version. It gives no count of screen views or repeat visits per person, so the careful wording is “people who booked again”. That wording stays useful when the result travels from a notebook to an email.",
       "Trong experiment.csv của bài 0.1, mỗi dòng là một người được phân nhóm, booked_again ghi người ấy có đặt lại hay không. Tệp cho phép so theo phiên bản được phân. Tệp thiếu số lần xem màn hình và số lần quay lại của từng người nên cách nói cẩn thận là “người có đặt lại”. Cách nói ấy vẫn hữu ích khi kết quả đi từ notebook sang email."),
     h("How many more people might return?",
@@ -55,6 +60,10 @@ export const lesson = bai({
       "         sum  size    mean\nvariant                   \nnew      714  3039  0.2349\nold      607  2961  0.2050\n9.9", 'python'),
     p("After checking for one row per user, we group by version and print repeat bookers, total users and the rate. The last line scales the difference to a thousand people and subtracts the threshold of twenty. The observed gain clears it by 9.9 people, but the interval from 9 to 50.9 still includes twenty. The desk cannot yet count on a gain large enough to cover the work.",
       "Sau khi kiểm mỗi người chỉ có một dòng, ta nhóm theo phiên bản rồi in số người đặt lại, tổng số người và tỷ lệ. Dòng cuối quy chênh lệch về mỗi nghìn người rồi trừ ngưỡng 20, cho thấy mức tăng quan sát cao hơn ngưỡng 9,9 người. Nhưng khoảng từ 9 đến 50,9 vẫn chứa 20, nên quầy chưa thể chắc rằng mức tăng đủ bù công."),
+    p('Find the threshold relative to the dot.', 'Tìm ngưỡng so với chấm.'),
+    hinh(thuoc([0, 60], ['Extra people per 1,000', 'Người tăng thêm mỗi 1.000'], [[['Gain', 'Mức tăng'], 29.9, 9, 50.9]], 20),
+      'Estimated gain and 95% interval per thousand.', 'Mức tăng ước lượng và khoảng tin cậy 95% trên mỗi nghìn.'),
+    p('Can the desk rely on twenty extra bookings by distinct people?', 'Quầy đã chắc có thêm hai mươi người đặt lại chưa?'),
     p("A possible memo reads “Keep the rollout limited while we check cancellations. About thirty more people per thousand booked again with the new screen, with a plausible range of roughly nine to fifty-one. Ask the desk to compare cancellation rates before the next release meeting.”",
       "Bản ghi nhớ có thể viết “Giữ phạm vi triển khai nhỏ trong khi kiểm lượt huỷ. Với màn hình mới, khoảng ba mươi người thêm trên mỗi nghìn có đặt lại, khoảng hợp lý từ chín đến năm mươi mốt. Nhờ quầy so tỷ lệ huỷ trước cuộc họp phát hành tới.”"),
   ],

@@ -1,4 +1,5 @@
-import { bai, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { cotSo } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The coordinator keeps asking for the same table, first for everyone and then for mobile users. Each reply takes an analyst away from other work, and the copies soon disagree. You’ll give the coordinator one small Streamlit app with a filter, a visible denominator and a test that checks what happens when the selection changes.","Điều phối viên liên tục xin cùng bảng, lúc cho mọi người, lúc chỉ cho người dùng di động. Mỗi lần trả lời bạn phải bỏ dở việc khác, các bản sao sớm lệch nhau. Bạn sẽ đưa cho điều phối viên ứng dụng Streamlit nhỏ có bộ lọc, mẫu số hiện rõ và phép thử khi lựa chọn thay đổi."],
@@ -61,6 +62,10 @@ export const lesson = bai({
       "Phép thử giữ bản sao bảng đầu trước khi đổi widget. Mỗi lần chạy góp một số người vào danh sách. Phép so cuối kiểm cả bảng gồm chỉ mục nên đặt lại mà tráo nhãn phiên bản sẽ lỗi dù tổng đúng."),
     p("The mobile table shows 279 returning users out of 1,201 assigned to the new version and 235 out of 1,199 assigned to the old one. The sum of the two denominators is 2,400, which agrees with the mobile total. That reconciliation gives the coordinator a simple way to check the table after a filter change.",
       "Bảng di động cho 279 người quay lại trong 1.201 người nhận bản mới và 235 trong 1.199 người nhận bản cũ. Cộng hai mẫu số được 2.400, khớp tổng di động. Phép đối chiếu ấy cho điều phối viên cách đơn giản để kiểm bảng sau khi đổi bộ lọc."),
+    p('Check each mobile denominator below its bar.', 'Kiểm mẫu số di động dưới từng cột.'),
+    hinh(cotSo(['Mobile repeat bookers (%)', 'Tỷ lệ đặt lại trên di động (%)'], [['235/1199', 19.6], ['279/1201', 23.23]]),
+      'Old and new rates after filtering to mobile.', 'Tỷ lệ cũ và mới khi lọc riêng di động.'),
+    p('Do the denominators still sum to 2,400?', 'Hai mẫu số còn cộng thành 2.400 không?'),
     p("The coordinator can see how many people returned on each device. To claim that the new screen works better on one device, you would need to compare the two effects with their uncertainty and check how device was recorded.",
       "Điều phối viên thấy bao nhiêu người quay lại trên từng thiết bị. Muốn nói màn hình mới hiệu quả hơn trên một thiết bị, bạn cần so hai hiệu ứng cùng độ bất định và kiểm cách ghi thiết bị."),
   ],

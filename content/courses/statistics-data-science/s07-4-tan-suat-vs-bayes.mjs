@@ -1,4 +1,5 @@
-import { bai, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { cotSo, thuoc } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The product team has a choice to make by Friday. A new screen costs enough effort to maintain that it needs to bring back at least two extra people per hundred. The analyst has a confidence interval and the product lead wants a probability of clearing that threshold. You will answer both questions with the same file and explain why the answers can lead to different decisions.","Đội sản phẩm cần quyết định trước thứ Sáu. Màn hình mới tốn công bảo trì đến mức phải kéo thêm ít nhất hai người quay lại trên mỗi trăm người mới đáng làm. Chuyên viên phân tích đã có khoảng tin cậy, còn trưởng nhóm muốn biết xác suất vượt ngưỡng ấy. Bạn sẽ trả lời cả hai câu hỏi từ cùng một tệp và giải thích vì sao hai câu trả lời có thể dẫn tới quyết định khác nhau."],
@@ -46,6 +47,10 @@ old      607  2961  0.2050
       "Đọc dòng đầu của bảng, bạn thấy 714 trong 3.039 người dùng màn hình mới quay lại. Hàm nhận số người quay lại rồi tổng số người của từng nhóm theo thứ tự mới trước, cũ sau. Tên phương pháp là Newcombe nhưng statsmodels viết tuỳ chọn là <code>newcomb</code>, thiếu chữ e cuối. Dòng in cuối nhân hai đầu mút với một trăm để đổi sang điểm phần trăm."),
     p("The observed gain is about three points, and the interval runs from 0.90 to 5.09 points. A zero improvement falls outside this interval, but a one-point gain fits comfortably inside. The team can see evidence of improvement while remaining unsure about the size needed to justify the work.",
       "Mức tăng quan sát gần ba điểm, khoảng trải từ 0,90 đến 5,09 điểm. Mức cải thiện bằng không nằm ngoài khoảng, nhưng mức tăng một điểm nằm gọn bên trong. Đội có bằng chứng về cải thiện mà vẫn chưa chắc mức tăng đủ bù công sức."),
+    p('Locate two points inside the interval.', 'Tìm mốc hai điểm trong khoảng.'),
+    hinh(thuoc([0, 6], ['Gain (pp)', 'Mức tăng (điểm %)'], [['Newcombe', 2.99, .9, 5.09]], 2),
+      'Observed gain and 95% confidence interval against the target.', 'Mức tăng quan sát và khoảng tin cậy 95% so với mục tiêu.'),
+    p('The interval clears zero but straddles two.', 'Khoảng vượt hẳn số không nhưng vắt qua mốc hai.'),
     h("Where would a probability come from?",
       "Xác suất đến từ đâu?"),
     p("Before looking at the trial, imagine that both screens usually bring back one person in five. Use independent Beta priors for the two rates and update each one with its own returns and misses. Then draw a pair of plausible rates and subtract old from new.",
@@ -89,6 +94,10 @@ for strength in [2, 10, 1000]:
       "Bộ sinh bắt đầu ở 74. Với mỗi trọng lượng, hàm cộng một phần năm vào số người quay lại và bốn phần năm vào số người vắng rồi rút mẫu từ phân phối đã cập nhật của nhóm ấy. Phép trừ ghép từng cặp mẫu rồi nhân một trăm để biểu diễn mức tăng theo điểm."),
     p("The final print gives the weight, the two quantiles and the share of differences above two. The two weak settings both give about 82 percent, whereas the strong setting gives about 61 percent. That prior gives substantial weight to similar rates in both groups.",
       "Dòng in cuối cho trọng lượng, hai phân vị và phần chênh lệch vượt hai điểm. Hai lựa chọn yếu đều cho khoảng 82%, còn lựa chọn mạnh cho khoảng 61%. Tiên nghiệm mạnh dành trọng lượng đáng kể cho khả năng hai nhóm có tỷ lệ gần nhau."),
+    p('Read prior weights below the bars.', 'Đọc trọng lượng tiên nghiệm dưới cột.'),
+    hinh(cotSo(['Chance above 2 pp (%)', 'Xác suất vượt 2 điểm (%)'], [['2', 82.4], ['10', 82.2], ['1000', 60.9]], 80),
+      'Posterior chances against the 80% approval rule.', 'Xác suất hậu nghiệm so với ngưỡng duyệt 80%.'),
+    p('Only the strongest prior changes the vote.', 'Chỉ tiên nghiệm mạnh nhất làm đổi quyết định.'),
     p("I would proceed under the agreed rule if the team can justify a weak prior. The observed gain is about three points with a 95 percent confidence interval from 0.90 to 5.09, and the ten-unit prior gives an estimated 82.2 percent chance of exceeding two points. I would reopen the decision if we had strong historical evidence supporting the heavier prior.",
       "Tôi sẽ triển khai theo quy tắc đã thống nhất nếu đội có căn cứ dùng tiên nghiệm yếu. Mức tăng quan sát gần ba điểm với khoảng tin cậy 95% từ 0,90 đến 5,09 điểm, còn tiên nghiệm trọng lượng mười cho khả năng vượt hai điểm khoảng 82,2%. Tôi sẽ xem lại quyết định nếu có bằng chứng lịch sử mạnh ủng hộ tiên nghiệm nặng hơn."),
     p("The generator adds three points to the return probability, which falls inside all the reported intervals. In a live trial we would never see that answer, so we would document the assumptions and the decision rule before reading the results.",

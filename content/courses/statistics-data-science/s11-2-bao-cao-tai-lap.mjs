@@ -1,4 +1,5 @@
-import { bai, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { cotSo } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The coordinator opens your report on Friday and asks for the same numbers with the latest export. You rerun the last notebook cell and get a figure that nobody can explain. This lesson turns the booking comparison into a report that a colleague can rebuild from a clean session and trace to a specific input.","Điều phối viên mở báo cáo thứ Sáu rồi xin tính lại với tệp mới nhất. Bạn chạy ô cuối notebook và nhận con số chẳng ai giải thích được. Bài này giúp bạn biến phép so lượt đặt thành báo cáo mà đồng nghiệp dựng lại được từ phiên sạch và lần về đúng đầu vào."],
@@ -35,6 +36,10 @@ export const lesson = bai({
       "Nếu quầy gửi trùng một người hoặc dùng mã khác 0 và 1, phép kiểm đầu sẽ dừng ngay sau khi đọc tệp. Tiếp đó NumPy khởi tạo bộ sinh với seed 42, rồi vòng lặp xếp người theo mã trước khi chia theo phiên bản. Nhờ vậy, khi quầy đảo dòng, cùng vị trí được rút vẫn ứng với cùng người. Lệnh choice lấy 200 người mỗi nhóm, với replace=False để mỗi người chỉ được chọn một lần trong mẫu kiểm."),
     p("Summing the return flags gives 54 repeat bookers in the new sample versus 714 in the full group. For the old version the counts are 45 and 607. The sample checks the draw, so use both full groups for the effect estimate. The final assertion requires all 6,000 people before printing the seed and total for the reviewer.",
       "Khi cộng các cờ đặt lại, ta thấy mẫu bản mới có 54 người quay lại trong khi toàn nhóm có 714. Với bản cũ, hai số ấy là 45 và 607. Mẫu nhỏ chỉ giúp kiểm cách rút, nên khi báo cáo hiệu ứng ta vẫn dùng cả hai nhóm đầy đủ. Phép kiểm cuối đòi đủ 6.000 người rồi mới in seed và tổng để người nhận biết mình đang chạy đúng bài."),
+    p('Compare each sample with its full group.', 'So mỗi mẫu với cả nhóm tương ứng.'),
+    hinh(cotSo(['Repeat bookers (%)', 'Người đặt lại (%)'], [[['New 200', 'Mới 200'], 27], [['New all', 'Toàn bộ mới'], 23.49], [['Old 200', 'Cũ 200'], 22.5], [['Old all', 'Toàn bộ cũ'], 20.5]]),
+      'Seed 42 samples of 200 versus complete groups.', 'Mẫu 200 người với seed 42 so với toàn nhóm.'),
+    p('Both samples overstate their group rates this time.', 'Lần này cả hai mẫu đều cho tỷ lệ cao hơn nhóm gốc.'),
     p("When the two runs agree, ask a colleague to try the same instructions from a clean folder. A hidden dependency can survive both of your tests if you ran them in a directory that already contained a file created by an earlier notebook.",
       "Khi hai lần chạy khớp, bạn nhờ đồng nghiệp thử cùng hướng dẫn từ thư mục sạch. Phụ thuộc ẩn có thể qua cả hai phép thử nếu bạn chạy trong thư mục đã chứa tệp do notebook trước tạo ra."),
     h("From a notebook to HTML and PDF",

@@ -1,4 +1,5 @@
-import { bai, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { cotSo, thuoc } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The booking experiment is halfway through when the dashboard turns green. A developer also notices that the new screen has more users than the old one. The team wants to launch this afternoon. You will check whether the split looks credible, simulate the cost of watching the dashboard and identify two ways a real improvement could disappear after launch.","Thí nghiệm đặt phòng chạy được nửa chặng thì bảng theo dõi chuyển xanh. Một lập trình viên còn thấy màn hình mới có nhiều người dùng hơn màn hình cũ. Đội muốn triển khai ngay chiều nay. Bạn sẽ kiểm tra cách chia nhóm, mô phỏng cái giá của việc xem kết quả liên tục và nhận ra hai lý do khiến cải thiện thật có thể biến mất sau khi triển khai."],
@@ -40,6 +41,10 @@ print(round(float(chisquare([2900, 2961]).pvalue), 3))`,
       "Hai dòng nạp lấy công cụ đọc bảng và kiểm định số đếm. Mã đếm từng phiên bản, sắp thứ tự rõ ràng rồi truyền số kỳ vọng vào hàm. Dòng in đầu hiển thị số đếm, thống kê và xác suất làm tròn ba chữ số."),
     p("A probability of 0.314 makes the observed difference quite ordinary under the plan. The final line simulates losing 139 new-screen records and tests for equal allocation at the smaller total. The probability actually rises to 0.426 because the missing records make the groups look more alike.",
       "Xác suất 0,314 cho thấy chênh lệch quan sát khá bình thường theo kế hoạch. Dòng cuối mô phỏng mất 139 bản ghi màn hình mới rồi kiểm cách chia đều với tổng nhỏ hơn. Xác suất lại tăng lên 0,426 vì mất bản ghi khiến hai nhóm trông giống nhau hơn."),
+    p('Compare both new counts with the old count.', 'So cả hai số mới với số cũ.'),
+    hinh(thuoc([2850, 3100], ['Accounts', 'Tài khoản'], [[['Old', 'Cũ'], 2961], [['New', 'Mới'], 3039], [['New after loss', 'Mới sau khi mất'], 2900]]),
+      'Counts before and after losing 139 records.', 'Số tài khoản trước và sau khi mất 139 bản ghi.'),
+    p('The gap shrinks from 78 to 61 despite data loss.', 'Dù mất dữ liệu, độ lệch giảm từ 78 xuống 61.'),
     p("That example shows why passing the ratio check leaves work to do. Reconcile the account list with the assignment service and inspect missing events by device and time. A screen that fails to load on one phone model could hide an important problem behind a reassuring aggregate.",
       "Ví dụ ấy cho thấy qua phép kiểm tỷ lệ vẫn còn việc phải làm. Bạn cần đối chiếu danh sách tài khoản với dịch vụ chia nhóm rồi xem sự kiện thiếu theo thiết bị và thời điểm. Màn hình không tải được trên một mẫu điện thoại có thể che giấu vấn đề quan trọng sau số tổng hợp trông yên tâm."),
     h("Why the dashboard keeps offering a win",
@@ -86,6 +91,10 @@ for looks in [1, 5, 20]:
       "Ngưỡng chừa 2,5 phần trăm ở mỗi đuôi, nên trị tuyệt đối bắt được cả hai chiều. Vòng lặp lấy các cột cuối theo yêu cầu rồi kiểm từng hàng có lần nào vượt ngưỡng không. Trung bình các cờ ấy cho tần suất báo động giả."),
     p("One look gives 4.94 percent and five looks give 8.35 percent. With twenty looks the rate reaches 24.9 percent, about one trial in four. These figures belong to this particular schedule and two-sided rule.",
       "Một lần xem cho 4,94 phần trăm và năm lần cho 8,35 phần trăm. Với hai mươi lần xem, tỷ lệ đạt 24,9 phần trăm, khoảng một đợt trong bốn đợt. Những số này ứng với lịch xem và quy tắc hai phía cụ thể ở đây."),
+    p('Read the number of looks below each bar.', 'Đọc số lần xem dưới mỗi cột.'),
+    hinh(cotSo(['False alarms (%)', 'Báo động giả (%)'], [['1', 4.94], ['5', 8.35], ['20', 24.9]], 5),
+      'Simulated false alarms by monitoring schedule.', 'Tỷ lệ báo động giả mô phỏng theo lịch xem.'),
+    p('Which schedule stays near five percent?', 'Lịch nào giữ tỷ lệ gần năm phần trăm?'),
     p("I would keep the planned analysis date and compare assignment records with the original eligible list. The simulation assumes no effect throughout, so it tells us how often a rule fails under that assumption. It cannot tell us whether this particular screen helps.",
       "Tôi sẽ giữ ngày phân tích dự kiến rồi so bản ghi chia nhóm với danh sách đủ điều kiện ban đầu. Mô phỏng giả định hiệu ứng bằng không suốt đợt nên cho biết quy tắc sai thường xuyên đến đâu dưới giả định ấy. Nó chưa cho biết màn hình cụ thể này có ích không.")
   ],

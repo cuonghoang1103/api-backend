@@ -1,4 +1,5 @@
-import { bai, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { daySo } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["Someone at LabFlow has a forecast that looks excellent on a random sample of dates. When the desk asks for next Monday’s count, the analyst discovers that the predictor needs Tuesday’s bookings. You’ll trace that leak and check which relationships survive when the calendar runs forward.","Có người ở LabFlow dự báo rất tốt trên mẫu ngày chọn ngẫu nhiên. Khi quầy hỏi số lượt thứ Hai tới, bạn ấy phát hiện bộ dự báo cần số lượt thứ Ba. Bạn sẽ lần theo chỗ rò rỉ ấy rồi kiểm xem quan hệ nào còn đứng vững khi lịch chạy xuôi."],
@@ -33,10 +34,30 @@ export const lesson = bai({
       "Sau khi kiểm lịch và nạp ba hàm, ta cất riêng 28 ngày cuối để những con số sắp in không ảnh hưởng đến cách chọn mô hình. Vòng lặp chạy trên chuỗi gốc rồi trên hiệu cách bảy ngày, bỏ bảy ô đầu vì chưa có tuần trước để trừ. Hai hàm đầu tính đến độ trễ 14, còn ADF dùng hằng số và đúng bảy độ trễ của sai phân. Phần tử thứ hai của kết quả ADF là p-value, tức xác suất thấy kết quả ít nhất cực đoan như vậy nếu giả thuyết nghiệm đơn vị đúng và các giả định của phép kiểm được thoả mãn."),
     p("The print statement picks lags one and seven from both correlation arrays and gives the p-value to three significant figures. If you want to see whether the weekly peak repeats a fortnight later, the value at index 14 is already available.",
       "Dòng in chỉ lấy độ trễ một và bảy từ hai dãy tương quan, rồi viết p-value bằng ba chữ số có nghĩa. Nếu muốn biết đỉnh có lặp lại sau hai tuần hay không, bạn đã có sẵn phần tử số 14 để xem tiếp."),
+    p('Compare lags seven and fourteen.', 'So độ trễ bảy và mười bốn.'),
+    hinh({
+      x: [0, 15], y: [-.6, 1], truc: ['Lag (days)', 'Độ trễ (ngày)', 'ACF', 'ACF'],
+      ve: [
+        { cot: daySo([0.51, 0.06, -0.08, -0.1, -0.01, 0.41, 0.8, 0.38, -0.06, -0.18, -0.18, -0.07, 0.36, 0.76]), be: .58 },
+        { diem: [[7, 0.8]], chu: '0.8', mau: 'cam', lech: [0, -10] },
+      ],
+    },
+      'Training ACF for daily counts.', 'ACF của số lượt ngày trong tập huấn luyện.'),
+    p('Both weekly peaks stand out.', 'Cả hai đỉnh cách tuần đều nổi bật.'),
     p("On this training period the raw series has an ACF of 0.80 at lag seven and an ADF p-value below 0.01. Both can happen together. A recurring weekday pattern gives a strong weekly association even when the test finds evidence against a unit root. The two diagnostics answer different questions.",
       "Trong giai đoạn huấn luyện này, chuỗi gốc có ACF 0,80 tại trễ bảy và p-value ADF dưới 0,01. Hai chuyện có thể cùng xảy ra. Mẫu theo thứ lặp cho liên hệ tuần mạnh ngay khi phép kiểm tìm thấy bằng chứng chống nghiệm đơn vị. Hai chẩn đoán trả lời hai câu hỏi khác nhau."),
     p("A small p-value gives evidence against the unit root in that specification. It cannot certify that weekday effects have vanished or that the variance stays constant. Compare the two rows and ask which weekly structure remains after differencing. A negative lag-seven correlation can arise simply because consecutive weekly differences share one count with opposite signs.",
       "P-value nhỏ cho bằng chứng chống nghiệm đơn vị trong đặc tả đó. Nó không đảm bảo ảnh hưởng theo thứ đã biến mất hay phương sai ổn định. Bạn so hai dòng rồi hỏi còn cấu trúc tuần nào sau sai phân. Tương quan âm ở độ trễ bảy có thể xuất hiện đơn giản vì hai hiệu tuần liên tiếp dùng chung một số đếm với dấu ngược nhau."),
+    p('Return to the seventh bar.', 'Nhìn lại cột thứ bảy.'),
+    hinh({
+      x: [0, 15], y: [-.6, 1], truc: ['Lag (days)', 'Độ trễ (ngày)', 'ACF', 'ACF'],
+      ve: [
+        { cot: daySo([0.6, 0.51, 0.35, 0.16, -0.05, -0.14, -0.43, -0.32, -0.29, -0.29, -0.22, -0.13, -0.12, -0.09]), be: .58 },
+        { diem: [[7, -0.43]], chu: '-0.43', mau: 'cam', lech: [0, 17] },
+      ],
+    },
+      'Training ACF after weekly differencing.', 'ACF tập huấn luyện sau sai phân tuần.'),
+    p('The weekly peak becomes a trough.', 'Đỉnh tuần đã thành đáy.'),
     loi("The analyst shuffles rows because each date seems like a separate observation. A training row from Tuesday can then carry Monday’s test answer as its lagged feature. The reported accuracy rewards access to the future, so freeze the training period first and build features from information available at each forecast origin.",
       "Bạn phân tích xáo dòng vì tưởng mỗi ngày là một quan sát riêng. Dòng huấn luyện thứ Ba có thể mang đáp án kiểm tra thứ Hai trong biến trễ. Độ chính xác khi ấy thưởng cho việc biết trước tương lai, nên bạn chốt giai đoạn học trước rồi dựng biến từ thông tin có tại mỗi mốc dự báo."),
     h("Does a date tell you when the data arrived?",

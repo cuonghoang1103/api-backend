@@ -1,4 +1,5 @@
-import { bai, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { cotSo } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["A visitor opens LabFlow twice and sees the same screen both times. The event log contains two views, one booking and a delayed confirmation. Your task is to produce a report in which that visitor counts once and the analyst can trace the result back to the original assignment. You will build a small version of that pipeline with Python and DuckDB.","Một khách mở LabFlow hai lần và thấy cùng màn hình. Nhật ký có hai lượt xem, một lượt đặt và một xác nhận đến muộn. Bạn cần làm báo cáo trong đó khách chỉ được tính một lần và người phân tích có thể lần ngược kết quả về lần chia nhóm ban đầu. Bạn sẽ dựng đường ống nhỏ như vậy bằng Python và DuckDB."],
@@ -51,6 +52,16 @@ for user in [1, 2, 1, 3]:
       "Bản ghi kết quả cần mã sự kiện riêng, mã tài khoản và dấu thời gian. Bạn quyết định quay lại nghĩa là tạo lượt đặt hay hoàn tất lượt đặt, rồi xác định cửa sổ quan sát tính từ lúc chia. Xác nhận đến muộn cần được xử lý theo quy tắc dữ liệu trễ đã thống nhất trước phân tích."),
     p("Imagine a visitor with two views and three bookings. Joining both raw tables on the account would create six rows and count each booking twice. Reduce each source to the required unit before joining, and check the number of accounts again afterward.",
       "Bạn hình dung một khách có hai lượt xem và ba lượt đặt. Nối trực tiếp hai bảng thô theo tài khoản sẽ tạo sáu hàng và đếm mỗi lượt đặt hai lần. Bạn cần thu gọn từng nguồn về đơn vị mong muốn trước khi nối rồi kiểm lại số tài khoản sau đó."),
+    p('Count each booking vertically.', 'Đếm mỗi lượt đặt theo chiều dọc.'),
+    hinh({
+      x: [0, 4], y: [0, 3], cao: 185, soTruc: false, luoi: false,
+      ve: [1, 2].flatMap(i => [
+        { chu: i === 1 ? ['View 2', 'Xem 2'] : ['View 1', 'Xem 1'], tai: [.42, i] },
+        ...[1, 2, 3].map(j => ({ diem: [[j, i]], chu: ['Booking ' + j, 'Đặt ' + j], mau: i === 1 ? 'cam' : 'xanh' })),
+      ]),
+    },
+      'Illustration of a raw join for one account.', 'Minh hoạ nối bảng thô của một tài khoản.'),
+    p('Every booking appears once per view.', 'Mỗi lần xem lại kéo theo đủ ba lượt đặt.'),
     h("A small analysis you can reproduce",
       "Phân tích nhỏ có thể chạy lại"),
     p(...link("statistics-data-science", "stats-ds-0-1-cai-dat", "The dataset from lesson 0.1", "Bộ dữ liệu ở bài 0.1").map((ref, i) => ref + " " + ["contains experiment.csv with one assignment and one return flag per account. It has no event times or exposure records. We will simulate a successful exposure for everyone and add a duplicate for account one to test the join.","có tệp experiment.csv với một lần chia và một cờ quay lại cho mỗi tài khoản. Tệp thiếu thời gian sự kiện và bản ghi tiếp xúc. Ta sẽ mô phỏng mọi người đều thấy màn hình rồi thêm bản ghi trùng cho tài khoản một để thử phép nối."][i])),
@@ -107,6 +118,10 @@ print(round(float(chi2_contingency(table).pvalue), 4))`,
       "Phép nối trái giữ mọi người được chia, truy vấn nhóm đếm hàng, tài khoản khớp và cờ dương. Sắp theo variant đưa new lên trước. Dòng in đầu xác nhận lượt xem trùng không làm phình số 3.039 người nhóm mới và 2.961 người nhóm cũ."),
     p("The next two lines extract the return counts and totals by position. Dividing each pair gives 0.2349 and 0.2050 after rounding, a gain of about 2.99 percentage points. The table then adds the misses by subtracting successes from totals.",
       "Hai dòng tiếp theo lấy số quay lại và tổng theo vị trí. Chia từng cặp cho 0,2349 và 0,2050 sau khi làm tròn, tăng khoảng 2,99 điểm phần trăm. Bảng sau đó thêm số người vắng bằng cách trừ số thành công khỏi tổng."),
+    p('Compare rates after deduplication.', 'So tỷ lệ sau khi khử trùng lặp.'),
+    hinh(cotSo(['Return rate (%)', 'Tỷ lệ quay lại (%)'], [[['Old', 'Cũ'], 20.5], [['New', 'Mới'], 23.49]]),
+      'Repeat bookers per hundred assigned accounts.', 'Người đặt lại trên mỗi trăm tài khoản được chia.'),
+    p('The gap is about three per hundred.', 'Chênh lệch khoảng ba người trên một trăm.'),
     p("To put a range on the gain, pass the same counts and totals to Newcombe’s method, with the new screen first. The final line converts the limits to percentage points and prints two decimals.",
       "Muốn biết mức tăng có thể dao động trong khoảng nào, ta truyền lại số người quay lại và tổng số người của từng nhóm cho hàm Newcombe, vẫn đặt màn hình mới trước. Dòng cuối đổi hai đầu mút sang điểm phần trăm rồi in hai chữ số thập phân."),
     chay(`from statsmodels.stats.proportion import confint_proportions_2indep

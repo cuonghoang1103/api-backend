@@ -1,4 +1,4 @@
-import { bai, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, p, h, loi, soDo, chay, link } from './_chung.mjs';
 
 export const lesson = bai({
   lead: ["The safety team cannot assign briefings at random, but it has three ideas. It could introduce the program in one group first, use a qualification cutoff or send invitations when seats become available. You will examine what each rule lets you learn and build a small rehearsal that exposes the assumptions behind all three.","Đội an toàn không thể chia ngẫu nhiên buổi hướng dẫn nhưng có ba ý tưởng. Họ có thể triển khai trước ở một nhóm, dùng ngưỡng đủ điều kiện hoặc gửi lời mời khi còn chỗ. Bạn sẽ xem mỗi quy tắc cho phép học được gì rồi dựng lần tập nhỏ để thấy các giả định đằng sau cả ba."],
@@ -28,6 +28,22 @@ export const lesson = bai({
       "Bạn hình dung hai phòng có trung bình tám và sáu điểm lỗi. Nâng cấp thiết bị chung giảm nửa điểm ở cả hai phòng, còn hướng dẫn mới giảm thêm một điểm ở phòng đầu. Sau đó điểm là 6,5 và 5,5, vẫn lệch một điểm dù phòng đầu đã hưởng lợi."),
     p("<strong>Difference-in-differences</strong> (DiD) subtracts the comparison group’s change from the treated group’s change. The first room changed by minus 1.5 and the second by minus 0.5, so the difference in changes is minus one. The original gap drops out because each room is compared with its own earlier score.",
       "<strong>Sai khác kép</strong> (difference-in-differences, DiD) lấy thay đổi của nhóm nhận can thiệp trừ thay đổi của nhóm so sánh. Phòng đầu thay đổi âm 1,5 và phòng sau âm 0,5, nên chênh lệch giữa các thay đổi là âm một. Khoảng cách ban đầu mất đi vì mỗi phòng được so với điểm trước đây của chính mình."),
+    p('Follow the upper room along both paths.', 'Dò cả hai hướng từ phòng có tám điểm.'),
+    hinh({
+      x: [-.4, 1.4], y: [4.5, 8.5], soTruc: false, luoi: false, truc: ['', '', 'Errors', 'Điểm lỗi'],
+      ve: [
+        { chu: ['Before', 'Trước'], tai: [0, 4.85] },
+        { chu: ['After', 'Sau'], tai: [1, 4.85] },
+        { doan: [[0, 8], [1, 7.5]], mau: 'xam', net: 'dut', chu: '7.5', lech: [104, -9] },
+        { gay: [[0, 8], [1, 6.5]] },
+        { gay: [[0, 6], [1, 5.5]], mau: 'cam', net: 'dut' },
+        ...[[8, 6.5], [6, 5.5]].flatMap((pair, i) => pair.map((v, j) => ({
+          diem: [[j, v]], chu: String(v), lech: [j ? 28 : -28, 5], mau: i ? 'cam' : 'xanh',
+        }))),
+      ],
+    },
+      'Illustration with the shared decline projected to 7.5.', 'Minh hoạ mức giảm chung đưa phòng đầu tới 7,5.'),
+    p('The distance from 7.5 to 6.5 isolates the extra drop.', 'Từ 7,5 xuống 6,5 là phần giảm thêm.'),
     p("The key assumption is <strong>parallel trends</strong>. Without the briefing, average changes would have been the same across groups. Earlier measurements can reveal different trends before launch, but agreement in the past cannot guarantee that a later shock affects both groups equally.",
       "Giả định quan trọng là <strong>xu hướng song song</strong> (parallel trends). Nếu thiếu buổi hướng dẫn, thay đổi trung bình sẽ giống nhau giữa các nhóm. Phép đo trước đây có thể phát hiện xu hướng khác nhau trước khi triển khai, nhưng quá khứ giống nhau chưa bảo đảm biến cố sau đó ảnh hưởng đều lên hai nhóm."),
     p("In 1994 Card and Krueger published a study of a minimum wage increase in New Jersey using neighboring Pennsylvania for comparison. Their survey of 410 fast-food restaurants found no relative decline in employment, but Neumark and Wascher challenged the finding using payroll records. Consult the original studies to see how the choice of restaurants and the measurement of employment shaped the comparison.",
@@ -101,6 +117,17 @@ print(round(float(gap(outcome) / gap(take)), 3))`,
       "Các dòng đầu nạp NumPy và trải điểm đều từ âm một đến một. Điều kiện bắt đầu ở không, kết quả giảm đều theo điểm và giảm thêm một điểm khi đủ điều kiện. Vòng lặp khớp đường thẳng mỗi bên rồi in độ dốc và tung độ gốc."),
     p("Both slopes are minus one, and the intercepts at zero are seven and six. The jump is therefore minus one. The simulation builds in smoothness, while real exam data would require checks near the threshold and an uncertainty estimate.",
       "Cả hai độ dốc đều âm một, còn tung độ tại không là bảy và sáu. Bước nhảy vì thế là âm một. Mô phỏng đã cài tính trơn tru, còn dữ liệu thi thật cần phép kiểm gần ngưỡng và ước lượng độ bất định."),
+    p('Read the two fitted heights at zero.', 'Đọc hai độ cao đường khớp tại số không.'),
+    hinh({
+      x: [-1, 1], y: [4, 9], truc: ['Centered score', 'Điểm quanh ngưỡng', 'Errors', 'Điểm lỗi'],
+      ve: [
+        { doan: [[-1, 8], [0, 7]] }, { doan: [[0, 6], [1, 5]], mau: 'cam' },
+        { doan: [[0, 7], [0, 6]], net: 'dut', mau: 'den', chu: '−1', lech: [22, 4] },
+        { diem: [[0, 6]], mau: 'cam' },
+      ],
+    },
+      'Fitted limits on either side of eligibility.', 'Giới hạn của đường khớp hai phía ngưỡng đủ điều kiện.'),
+    p('The slopes agree, yet the level drops one point.', 'Hai độ dốc bằng nhau, nhưng mức giảm một điểm.'),
     p("The offer flag tests account parity and the take flag requires both an offer and sufficient experience. The function subtracts the uninvited mean from the invited mean. The prints give the attendance gap of 0.659, the error gap of minus 0.636 and their ratio of minus 0.965.",
       "Cờ offer kiểm tính chẵn lẻ của tài khoản, còn take yêu cầu cả lời mời và đủ kinh nghiệm. Hàm lấy trung bình người được mời trừ trung bình người không được mời. Các dòng in cho chênh lệch tham dự 0,659, chênh lệch lỗi âm 0,636 và tỷ số âm 0,965."),
     p("To see how much the ratio moves, start a seeded generator and an empty list. Each shuffle preserves the number of invitations, then we rebuild attendance and scores before saving the ratio. The last line prints the sample standard deviation across the thousand runs.",

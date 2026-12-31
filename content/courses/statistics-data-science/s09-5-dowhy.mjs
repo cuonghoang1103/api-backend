@@ -1,4 +1,5 @@
-import { bai, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { thuoc } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The safety manager is ready to send a report saying the briefing prevents about one error point per visitor. A reviewer asks how you chose the adjustment variables and whether the same analysis would discover an effect from a meaningless label. You will use DoWhy to make the assumptions visible, run two challenges to the estimate and write a report the reviewer can reproduce.","Quản lý an toàn sắp gửi báo cáo nói rằng buổi hướng dẫn giúp giảm khoảng một điểm lỗi trên mỗi khách. Người duyệt hỏi bạn chọn biến điều chỉnh thế nào và liệu cùng phép phân tích có tìm ra hiệu ứng từ một nhãn vô nghĩa không. Bạn sẽ dùng DoWhy để trình bày giả định, thử thách ước lượng bằng hai phép kiểm rồi viết báo cáo có thể chạy lại."],
@@ -55,6 +56,10 @@ print(round(float(effect.value), 3))`,
       "Dòng ước lượng truyền mục tiêu đã nhận dạng vào phương pháp hồi quy tuyến tính điều chỉnh cửa sau. Giá trị trả về là chênh lệch điểm ước lượng giữa tham dự và vắng mặt. Dòng in làm tròn ba chữ số thập phân, cho âm 1,005."),
     p("Compare that result with the unadjusted gap of minus 2.195 from the earlier analysis. Much of that gap came from who signed up. The generator removes one point before rounding and clipping, which lets us see how closely the adjusted estimate recovers the intended change.",
       "Bạn so kết quả ấy với chênh lệch chưa điều chỉnh âm 2,195 trong phân tích trước. Phần lớn khoảng cách ấy đến từ việc ai đăng ký. Bộ sinh trừ một điểm trước khi làm tròn và chặn điểm, giúp ta xem ước lượng đã điều chỉnh khôi phục thay đổi dự kiến gần đến đâu."),
+    p('Compare distances from zero.', 'So khoảng cách đến số không.'),
+    hinh(thuoc([-2.5, .5], ['Error score', 'Điểm lỗi'], [[['Raw', 'Thô'], -2.195], ['DoWhy', -1.005]], 0),
+      'Adjustment for experience and risk reduces the apparent benefit.', 'Điều chỉnh kinh nghiệm và rủi ro làm lợi ích biểu kiến nhỏ đi.'),
+    p('How much of the raw gap remains?', 'Còn lại bao nhiêu phần chênh lệch thô?'),
     loi("A team reports the adjusted value as proof that its graph is correct because it matches a result from another regression package. Both calculations can depend on the same missing variable. Inspect the causal assumptions and the sampling uncertainty separately from agreement between implementations.",
       "Có đội báo giá trị điều chỉnh là bằng chứng đồ thị đúng vì nó khớp kết quả từ gói hồi quy khác. Cả hai phép tính có thể cùng bỏ sót một biến. Bạn cần xem giả định nhân quả và độ bất định do lấy mẫu riêng với việc hai cách triển khai có khớp nhau không."),
     h("What should happen when we shake the model?",
@@ -87,6 +92,10 @@ placebo_treatment_refuter -0.023`, 'python'),
       "Vòng lặp gọi tên hai phương pháp DoWhy rồi truyền cùng mục tiêu và ước lượng cho mỗi phương pháp. Số mô phỏng điều khiển số lần lặp, hạt giống cố định chuỗi ngẫu nhiên và một tiến trình thực hiện lần lượt. Tuỳ chọn cuối tắt thanh tiến độ."),
     p("The print takes the new effect from each result and rounds it. Adding a random common cause gives minus 1.006, close to the original minus 1.005. The placebo gives minus 0.023, close to zero as expected. A large placebo estimate would make me inspect the treatment column and check for information leaking into the analysis.",
       "Dòng in lấy hiệu ứng mới từ mỗi kết quả rồi làm tròn. Thêm nguyên nhân chung ngẫu nhiên cho âm 1,006, gần giá trị ban đầu âm 1,005. Can thiệp giả cho âm 0,023, gần không như dự kiến. Ước lượng giả lớn sẽ khiến tôi xem cột can thiệp và kiểm xem thông tin có bị rò vào phân tích không."),
+    p('Find the point closest to zero.', 'Tìm chấm gần số không nhất.'),
+    hinh(thuoc([-1.3, .3], ['Effect', 'Hiệu ứng'], [[['Original', 'Gốc'], -1.005], [['Random cause', 'Nguyên nhân giả'], -1.006], [['Placebo', 'Can thiệp giả'], -.023]], 0),
+      'Estimates after two DoWhy refutations.', 'Ước lượng sau hai phép bác bỏ của DoWhy.'),
+    p('Only the placebo estimate falls near zero.', 'Chỉ ước lượng với can thiệp giả về gần không.'),
     p("For the three thousand visitors, we estimate that attendance reduces error points by about one on average compared with absence. This interpretation assumes that experience and task risk account for common causes, both options are available in each background group, the briefing is consistent and visitors do not affect each other’s outcomes.",
       "Với ba nghìn khách, ta ước lượng tham dự giúp giảm khoảng một điểm lỗi trung bình so với vắng mặt. Cách diễn giải ấy giả định kinh nghiệm và rủi ro công việc đã bao quát nguyên nhân chung, cả hai lựa chọn đều có thể xảy ra ở mỗi nhóm nền, buổi hướng dẫn thống nhất và khách không ảnh hưởng kết quả của nhau."),
     p("The estimate uses a linear model with a shared effect. Two simulation checks behaved as expected, and the earlier regression gave a 95 percent interval from minus 1.124 to minus 0.887 under its uncertainty assumptions. I would investigate whether supervision and motivation influence both registration and errors before using the result to justify a wider program.",

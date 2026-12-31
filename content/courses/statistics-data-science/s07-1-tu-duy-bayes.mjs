@@ -1,4 +1,9 @@
-import { bai, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, p, h, loi, soDo, chay, link } from './_chung.mjs';
+
+// Beta(716, 2333) theo đơn vị điểm phần trăm. Tính trên thang log để tránh tràn số.
+let logC = Math.log(716 / 100);
+for (let k = 1; k <= 716; k++) logC += Math.log((2332 + k) / k);
+const matDo = x => Math.exp(logC + 715 * Math.log(x / 100) + 2332 * Math.log1p(-x / 100));
 
 export const lesson = bai({
   lead: ["The booking team has a spare afternoon to redesign the confirmation screen. Before spending it, they want to know how likely the current screen is to bring back more than 22 people in every hundred. You have ten pilot users and a much larger trial on the way. By the end of this lesson you can give the team a probability, explain where it came from and show what would make you change your mind.","Đội đặt phòng còn trống một buổi chiều để sửa màn hình xác nhận. Trước khi dành thời gian cho việc ấy, họ muốn biết khả năng màn hình hiện tại kéo được hơn 22 người quay lại trên mỗi trăm người là bao nhiêu. Bạn có kết quả thử trên mười người và sắp nhận được dữ liệu của đợt thử lớn hơn nhiều. Học xong bài này, bạn có thể đưa ra một xác suất, giải thích nó đến từ đâu và nói rõ điều gì sẽ khiến bạn đổi ý."],
@@ -36,6 +41,16 @@ export const lesson = bai({
       "Khi mỗi người có cùng xác suất quay lại và các kết quả độc lập, số người quay lại trong một nhóm có cỡ cố định tuân theo <strong>phân phối nhị thức</strong> (Binomial). Cặp phân phối này tiện ở chỗ hậu nghiệm vẫn là Beta. Bạn cộng số người quay lại vào a và số người vắng vào b."),
     p("With three returns in ten, that gives five and fifteen, so the new mean is one quarter. The data alone suggest three tenths, and the earlier expectation pulls the answer back toward one fifth. What happens when thousands of people have tried the screen?",
       "Ba trong mười người quay lại thì hai tham số mới là năm và mười lăm, cho trung bình một phần tư. Riêng dữ liệu gợi ý ba phần mười, còn kỳ vọng ban đầu kéo kết quả về phía một phần năm. Vậy khi đã có hàng nghìn người thử màn hình thì sao?"),
+    p('Follow the peaks after three returns.', 'Nhìn hai đỉnh sau ba lượt quay lại.'),
+    hinh({
+      x: [0, 1], y: [0, 5], truc: ['Return rate', 'Tỷ lệ quay lại', 'Density', 'Mật độ'],
+      ve: [
+        { ham: x => 72 * x * (1 - x) ** 7, chu: ['Prior', 'Tiên nghiệm'], nhanO: .12, net: 'dut' },
+        { ham: x => 58140 * x ** 4 * (1 - x) ** 14, chu: ['Posterior', 'Hậu nghiệm'], nhanO: .35, lech: [46, -6], mau: 'cam' },
+      ],
+    },
+      'The dashed Beta(2, 8) prior updates to Beta(5, 15).', 'Đường đứt Beta(2, 8) cập nhật thành đường liền Beta(5, 15).'),
+    p('The peak moves right. Is it at the mean?', 'Đỉnh dịch sang phải. Nó có trùng với trung bình không?'),
     chay(`import pandas as pd
 from scipy.stats import beta
 d = pd.read_csv("experiment.csv")
@@ -59,6 +74,17 @@ print(f"{post.sf(.22):.4f}")`,
       "Giữa hai mốc ấy là <strong>khoảng khả tín</strong> (credible interval) 95%. Với tiên nghiệm, mô hình và dữ liệu vừa dùng, bạn có thể nói xác suất tỷ lệ quay lại nằm trong khoảng ấy là 95%. Hai đầu mút làm tròn thành 22% và 25%, nên nếu muốn biết khả năng vượt đúng 22% thì phải quay lại phân phối chưa làm tròn."),
     p("The last line uses the survival function, which returns the probability above a cutoff. The result is about 97.5 percent for a rate above 22 percent. That gives the team a way to discuss the redesign alongside its other priorities.",
       "Dòng cuối gọi hàm tính xác suất nằm trên một ngưỡng (survival function). Kết quả cho biết khả năng tỷ lệ vượt 22 phần trăm vào khoảng 97,5 phần trăm. Giờ đội có thể cân nhắc việc sửa màn hình cùng những việc đang chờ khác."),
+    p('Look right of the dashed line.', 'Nhìn sang phải vạch đứt.'),
+    hinh({
+      x: [20, 27], y: [0, .6], truc: ['Return rate (%)', 'Tỷ lệ quay lại (%)', 'Density per point', 'Mật độ mỗi điểm %'],
+      ve: [
+        { vung: [[22, 0], ...Array.from({ length: 101 }, (_, i) => [22 + i / 20, matDo(22 + i / 20)]), [27, 0]] },
+        { ham: matDo },
+        { doan: [[22, 0], [22, .48]], net: 'dut', mau: 'cam', chu: '22%', lech: [-24, 0] },
+      ],
+    },
+      'Detail of Beta(716, 2333) above the target, shaded up to 27%.', 'Phóng to Beta(716, 2333), tô phần vượt mục tiêu tới 27%.'),
+    p('The area beyond 22% gives the probability. Count the tiny tail off the page too.', 'Diện tích bên phải 22% cho xác suất cần tìm. Nhớ tính cả đuôi rất nhỏ ngoài khung.'),
     loi("People sometimes enter 22 because the target is written as 22 percent. The distribution lives between zero and one, so the program returns zero and the team may abandon a working screen. Convert the target to a fraction before asking for the tail probability.",
       "Có người nhập 22 vì mục tiêu ghi là 22 phần trăm. Phân phối chỉ trải từ không đến một nên chương trình trả về số không, khiến đội có thể bỏ một màn hình đang hoạt động tốt. Bạn đổi mục tiêu thành số thập phân trước khi tính xác suất ở phần đuôi."),
     h("What that probability buys you",

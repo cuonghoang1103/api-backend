@@ -1,4 +1,5 @@
-import { bai, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, h, p, loi, soDo, chay, link } from './_chung.mjs';
+import { cotSo } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The desk wants to publish an experiment table with names removed. A colleague recognises a particular user from the combination of device and hours booked before the trial. You’ll test how much the remaining columns reveal, examine an allocation rule and write a result that includes an inconvenient uncertainty.","Quầy muốn công bố bảng thí nghiệm sau khi bỏ tên. Đồng nghiệp nhận ra một người từ tổ hợp thiết bị và số giờ đặt trước thử nghiệm. Bạn sẽ kiểm các cột còn lại tiết lộ bao nhiêu, xem xét quy tắc phân bổ và viết kết quả có cả điều bất định khó nói."],
@@ -19,6 +20,10 @@ export const lesson = bai({
       "Sau khi kiểm mỗi người chỉ có một dòng và cờ đặt lại hợp lệ, vòng lặp thử hai cách nhóm. Lần đầu ta đếm người dùng cùng thiết bị và có cùng số giờ trước thử nghiệm, lần sau thêm cả số giờ về sau. Mỗi dòng in lần lượt cho số trường dùng để nhóm, số nhóm tạo ra và số nhóm chỉ có một người. Nhờ vậy ta thấy rủi ro mà không cần in mã của họ."),
     p("With two fields, 28 people stand alone. Adding a third raises that count to 4,018, even though the table still contains the same 6,000 people. Think about a reader who knows someone’s hours from a shared calendar. If that reader can locate the row, the outcome column answers a private question the calendar never answered.",
       "Với hai trường, 28 người đứng riêng. Thêm trường thứ ba kéo số đó lên 4.018 dù bảng vẫn chứa đúng 6.000 người. Bạn nghĩ tới người đọc biết số giờ của ai đó qua lịch chung. Nếu họ tìm được dòng ấy thì cột kết quả trả lời câu hỏi riêng tư mà lịch chưa từng trả lời."),
+    p('Compare the bars for the same six thousand people.', 'So hai cột trên cùng sáu nghìn người.'),
+    hinh(cotSo(['Unique individuals', 'Người đứng riêng'], [[['2 fields', '2 trường'], 28], [['3 fields', '3 trường'], 4018]]),
+      'Individuals alone in their group as one field is added.', 'Số người đứng riêng khi thêm một trường.'),
+    p('How much protection does removing names offer here?', 'Bỏ tên bảo vệ được bao nhiêu trong trường hợp này?'),
     p("If every person should blend into a group of at least five, we are asking for k-anonymity with k set to five. Device and earlier hours alone leave 182 people in groups smaller than five. Even a group of ten can reveal a return if all ten booked again. That is why we also check l-diversity, which asks whether the group contains enough distinct outcomes.",
       "Nếu muốn mỗi người lẫn được vào nhóm ít nhất năm người, ta đang đặt yêu cầu k-ẩn danh (k-anonymity) với k bằng năm. Chỉ dùng thiết bị và giờ trước thôi đã có 182 người nằm trong nhóm dưới năm. Nhưng ngay cả nhóm mười người cũng có thể lộ chuyện đặt lại nếu cả mười đều quay lại. Đó là lý do cần xét thêm l-đa dạng (l-diversity), tức xem trong nhóm có đủ kết quả khác nhau hay không."),
     p("Beyond the 28 singletons, 45 groups of two or more share a single outcome, exposing it for 180 people. Rounding hours to whole numbers and grouping values of three or less and fourteen or more leaves 24 groups. The smallest has 73 people and every group contains both outcomes. This reduces risk in this table, but adding later hours would require a fresh review.",
@@ -63,6 +68,10 @@ export const lesson = bai({
       "Mỗi phép so đúng sai đánh dấu người đủ hay thiếu điều kiện. Tổng đếm người đủ, size đếm mọi người được phân nhóm và trung bình cho tỷ lệ đủ. Hạ ngưỡng nhận thêm người từ tám đến dưới mười giờ vì người đúng mười đã đủ trước đó."),
     p("At ten hours the eligible counts are 910 and 602. At eight hours they rise to 1,814 and 1,160, so the lower threshold admits 904 more desktop users and 558 more mobile users. The additional counts describe access under the rule, while the proportions account for the different sizes of the two device groups.",
       "Ở mười giờ, số đủ điều kiện là 910 và 602. Tại tám giờ, số tăng lên 1.814 và 1.160 nên ngưỡng thấp nhận thêm 904 người dùng máy tính và 558 người dùng di động. Số tăng mô tả cơ hội theo quy tắc, còn tỷ lệ tính đến cỡ hai nhóm thiết bị khác nhau."),
+    p('Compare devices within each threshold.', 'So thiết bị ở cùng ngưỡng.'),
+    hinh(cotSo(['Eligible (%)', 'Đủ điều kiện (%)'], [[['PC 10h', 'Máy tính 10h'], 25.3], [['Phone 10h', 'Di động 10h'], 25.1], [['PC 8h', 'Máy tính 8h'], 50.4], [['Phone 8h', 'Di động 8h'], 48.3]]),
+      'Eligibility rates at ten and eight hours.', 'Tỷ lệ đủ điều kiện ở mười và tám giờ.'),
+    p('Which threshold shows the wider gap?', 'Ngưỡng nào cho chênh lệch lớn hơn?'),
     p("A cautious note says that the device rates look similar in this simulation and that the file does not measure urgency or people denied access before enrolment. The desk needs evidence on those people before calling the priority rule fair.",
       "Ghi chú thận trọng nói tỷ lệ theo thiết bị trông gần nhau trong mô phỏng này, còn tệp thiếu độ cấp bách và người bị từ chối trước tuyển chọn. Quầy cần bằng chứng về họ trước khi gọi quy tắc ưu tiên là công bằng."),
   ],

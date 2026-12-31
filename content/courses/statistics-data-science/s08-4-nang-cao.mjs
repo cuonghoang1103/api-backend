@@ -1,4 +1,5 @@
-import { bai, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { cotSo } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The team has enough bookings to run a comparison, but a month of waiting for every new group makes each design iteration slow. A colleague suggests watching the results every day and sending more visitors to whichever screen looks better. You will try three ways to address that pressure and decide which question each one can answer.","Đội có đủ lượt đặt để so sánh nhưng chờ cả tháng cho mỗi nhóm mới khiến việc sửa thiết kế chậm lại. Đồng nghiệp đề nghị xem kết quả hằng ngày rồi chuyển thêm khách sang màn hình đang có vẻ tốt hơn. Bạn sẽ thử ba cách xử lý sức ép ấy và quyết định mỗi cách trả lời được câu hỏi nào."],
@@ -47,6 +48,16 @@ for values in [y, adjusted]:
       "Dòng in đầu cho hệ số và phần phương sai tổng đã loại được. Vòng lặp lần lượt chọn hai nhóm cho giờ gốc và giờ điều chỉnh. Mỗi lần mã in chênh lệch trung bình và thống kê kiểm định."),
     p("The estimated gain barely moves from 0.3226 to 0.3236 hours, yet the test statistic rises from 4.18 to 6.88. Earlier and later hours tend to move together, so removing the predictable part cuts variance by 62.6%. For this linear adjustment the reduction equals the squared correlation between periods. If historical data show a similar relationship, you can plan for roughly 37% of the original sample size at the same precision.",
       "Nhìn hai dòng cuối, bạn thấy mức tăng chỉ nhích từ 0,3226 lên 0,3236 giờ, nhưng thống kê kiểm định vọt từ 4,18 lên 6,88. Vì sao? Giờ trước và sau thường cùng tăng, nên khi trừ phần dự đoán được, ta loại được 62,6% phương sai. Với phép chỉnh tuyến tính này, mức giảm bằng bình phương hệ số tương quan giữa hai giai đoạn, nên nếu lịch sử cho kết quả tương tự, bạn có thể dự tính chỉ cần khoảng 37% số người để đạt cùng độ chính xác."),
+    p('Trace two extra baseline hours down to the line.', 'Từ hai giờ vượt mốc nền, dóng xuống đường thẳng.'),
+    hinh({
+      x: [-3, 3], y: [-3, 3], truc: ['Baseline deviation (h)', 'Giờ lệch mốc nền', 'Change to Y (h)', 'Điều chỉnh Y (giờ)'],
+      ve: [
+        { ham: x => -.792 * x },
+        { diem: [[-2, 1.584], [0, 0], [2, -1.584]], chu: '−1.58', lech: [25, -8], mau: 'cam' },
+      ],
+    },
+      'CUPED adjustment using the printed slope of 0.792.', 'Mức điều chỉnh CUPED theo hệ số 0,792 đã in.'),
+    p('A high baseline means subtracting hours. What happens below average?', 'Trên trung bình thì trừ giờ. Dưới trung bình thì sao?'),
     p("This example estimates the slope on the pooled trial data and uses a simple approximate test. For a formal analysis you can estimate the adjustment beforehand on separate data or fit an outcome regression with treatment and baseline together, accounting for the estimation uncertainty. Verify that the historical field exists for the entire assigned population.",
       "Ví dụ này ước lượng độ dốc trên dữ liệu thí nghiệm gộp rồi dùng kiểm định xấp xỉ đơn giản. Khi phân tích chính thức, bạn có thể ước lượng điều chỉnh trước trên dữ liệu riêng hoặc hồi quy kết quả theo cả phương án thử và mốc nền, có tính đến độ bất định khi ước lượng. Bạn cần xác nhận trường lịch sử có mặt cho toàn bộ người được chia nhóm."),
     loi("A team uses hours from the first week after assignment because those hours predict the monthly total well. If the screen already affects the first week, the adjustment can subtract some of the very benefit the team wants to measure. Freeze the baseline before anyone sees the change.",
@@ -91,6 +102,10 @@ for cutoff in [.05, .05 / 20]:
       "Bộ sinh bắt đầu ở 84 và tạo hai mươi nghìn đường đi. Tổng luỹ kế chia cho căn bậc hai số ngày đã qua cho tổng chuẩn hoá. Dòng tiếp theo nhân đôi xác suất đuôi trên của trị tuyệt đối để tính p-value hai phía ở mỗi lần xem."),
     p("The loop finds each path’s smallest p-value and counts how often it meets the cutoff. The ordinary rule gives 25.09 percent false alarms, while the divided budget gives 1.88 percent. The latter can fall well below five percent because neighboring looks share evidence.",
       "Vòng lặp tìm p-value nhỏ nhất từng đường rồi đếm số lần đạt ngưỡng. Quy tắc thường cho 25,09 phần trăm báo động giả, còn chia ngân sách cho 1,88 phần trăm. Kết quả sau có thể thấp hơn nhiều so với năm phần trăm vì những lần xem gần nhau dùng chung bằng chứng."),
+    p('Compare the two cutoffs below the bars.', 'So hai ngưỡng dưới cột.'),
+    hinh(cotSo(['False alarms (%)', 'Báo động giả (%)'], [['5%', 25.09], ['0.25%', 1.88]], 5),
+      'Simulated risk across twenty looks by cutoff per look.', 'Rủi ro mô phỏng qua hai mươi lần xem theo ngưỡng mỗi lần.'),
+    p('The tighter cutoff leaves some budget unused.', 'Ngưỡng chặt hơn còn dư ngân sách sai lầm.'),
     p("I would use the pre-assignment hours and a planned comparison for the monthly gain. If the team must monitor continuously, I would choose a valid sequential design before enrollment. For a short-lived choice among several booking prompts with immediate feedback, a bandit could help more people during the run.",
       "Tôi sẽ dùng giờ trước chia nhóm và phép so theo kế hoạch cho mức tăng tháng. Nếu đội phải theo dõi liên tục, tôi sẽ chọn thiết kế tuần tự hợp lệ trước khi nhận người. Với lựa chọn ngắn hạn giữa vài lời nhắc đặt phòng có phản hồi tức thời, bandit có thể giúp nhiều người hơn trong đợt chạy.")
   ],

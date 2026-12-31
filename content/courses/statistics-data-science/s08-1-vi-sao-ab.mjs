@@ -1,4 +1,5 @@
-import { bai, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { thuoc, daySo } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The LabFlow team has two designs for the booking page. The highest-paid person in the room likes the one with a large calendar, while the support team thinks a shorter form will get more people into the lab. You will turn that disagreement into a comparison, read the evidence and decide when an experiment would be the wrong way to settle it.","Đội LabFlow có hai thiết kế cho trang đặt phòng. Người nhận lương cao nhất trong phòng họp thích lịch lớn, còn đội hỗ trợ cho rằng mẫu ngắn sẽ giúp nhiều người đến phòng lab hơn. Bạn sẽ biến bất đồng ấy thành phép so sánh, đọc bằng chứng và nhận ra khi nào thí nghiệm là cách giải quyết thiếu phù hợp."],
@@ -33,6 +34,16 @@ export const lesson = bai({
       "Năm 2009, khi rời Google, Douglas Bowman kể chuyện công ty thử 41 sắc xanh để chọn màu. Muốn thấy vì sao một màu có thể thắng nhờ may mắn, thử tưởng tượng bạn lấy một màu làm chuẩn rồi so 40 màu còn lại với nó. Riêng ví dụ tính tay dưới đây giả sử các phép so độc lập và mọi màu đều hiệu quả như nhau."),
     p("Each test has a 95% chance of avoiding a false alarm. For two independent tests that gives 0.95 times 0.95, or 90.25%, for avoiding both. With forty tests the chance of at least one false alarm is 1 − 0.95⁴⁰, one minus the product of forty factors of 0.95, or about 87%. The lesson on multiple testing in Chapter 5 shows how to handle that problem.",
       "Mỗi phép kiểm ở mức 5% có 95% cơ hội tránh báo động giả. Với hai phép độc lập, cơ hội tránh cả hai là 0,95 nhân 0,95, tức 90,25%. Làm tương tự cho 40 phép, xác suất có ít nhất một báo động giả là 1 − 0,95⁴⁰, tức lấy một trừ đi 40 lần nhân thừa số 0,95, được khoảng 87%. Đây là lý do bài kiểm định bội ở Chương 5 bàn cách xử lý nhiều phép so cùng lúc."),
+    p('Follow the rise from one test to forty.', 'Dò từ một phép kiểm tới bốn mươi.'),
+    hinh({
+      x: [0, 42], y: [0, 100], truc: ['Tests', 'Số phép kiểm', 'Risk (%)', 'Rủi ro (%)'],
+      ve: [
+        { gay: daySo(Array.from({ length: 41 }, (_, n) => 100 * (1 - .95 ** n)), 0) },
+        { diem: [[1, 5], [2, 9.75], [40, 100 * (1 - .95 ** 40)]], chu: '87%', mau: 'cam' },
+      ],
+    },
+      'Illustration of at least one false alarm under independent true nulls.', 'Minh hoạ xác suất báo nhầm ít nhất một lần khi các phép kiểm độc lập và mọi H₀ đều đúng.'),
+    p('Does the overall risk stay at 5%?', 'Rủi ro chung có còn là 5% không?'),
     h("The booking page gets its turn",
       "Đến lượt trang đặt phòng"),
     p(...link("statistics-data-science", "stats-ds-0-1-cai-dat", "The dataset from lesson 0.1", "Bộ dữ liệu ở bài 0.1").map((ref, i) => ref + " " + ["contains experiment.csv, with one row for each randomized user. The new and old labels identify the screens, and hours_after measures time spent using a room in the following month. The generator adds 0.35 hours for the new screen before rounding and limiting hours to nonnegative values.","có tệp experiment.csv, mỗi hàng là một người được chia ngẫu nhiên. Nhãn new và old xác định màn hình, còn hours_after đo thời gian dùng phòng trong tháng tiếp theo. Bộ sinh cộng 0,35 giờ cho màn hình mới trước khi làm tròn và chặn số giờ âm."][i])),
@@ -91,7 +102,11 @@ mobile 1201 1199 0.195
     p("The last line rounds the interval endpoints, giving 0.171 to 0.474 hours. The simulated gain of 0.35 lies inside that range. I would tell the team the experiment supports a gain in hours and ask how much of that gain could persist with shared rooms at capacity.",
       "Dòng cuối làm tròn đầu mút khoảng, từ 0,171 đến 0,474 giờ. Mức tăng mô phỏng 0,35 nằm trong khoảng này. Tôi sẽ báo cho đội rằng thí nghiệm ủng hộ mức tăng giờ và hỏi mức tăng ấy còn giữ được bao nhiêu khi các phòng chung kín chỗ."),
     p("Desktop gained 0.407 hours and mobile gained 0.195, a difference of 0.212 hours. A regression interaction term measures whether the effect of switching screens changes with the device. Its 95% interval runs from −0.097 to 0.520 hours and includes zero, with p = 0.18, so the evidence falls short of supporting a desktop-only launch.",
-      "Máy tính tăng 0,407 giờ, di động tăng 0,195 giờ, vậy chênh giữa hai mức tăng là 0,212 giờ. Muốn biết khoảng cách ấy có thể do may rủi không, ta dùng số hạng tương tác (interaction), tức phần hồi quy đo xem đổi thiết bị có làm đổi tác động của màn hình không. Khoảng 95% từ −0,097 đến 0,520 giờ chứa số không, với p = 0,18, nên chưa đủ căn cứ để ưu tiên riêng máy tính.")
+      "Máy tính tăng 0,407 giờ, di động tăng 0,195 giờ, vậy chênh giữa hai mức tăng là 0,212 giờ. Muốn biết khoảng cách ấy có thể do may rủi không, ta dùng số hạng tương tác (interaction), tức phần hồi quy đo xem đổi thiết bị có làm đổi tác động của màn hình không. Khoảng 95% từ −0,097 đến 0,520 giờ chứa số không, với p = 0,18, nên chưa đủ căn cứ để ưu tiên riêng máy tính."),
+    p('Find zero between the endpoints.', 'Tìm số không giữa hai đầu mút.'),
+    hinh(thuoc([-.2, .6], ['Hours', 'Giờ'], [[['Difference', 'Chênh lệch'], .212, -.097, .520]], 0),
+      'Desktop minus mobile gains with a 95% interval.', 'Mức tăng máy tính trừ mức tăng di động và khoảng tin cậy 95%.'),
+    p('Either device could have the larger gain.', 'Thiết bị nào cũng có thể tăng nhiều hơn.'),
   ],
   tuKiem: [
     [["Why run both screens during the same week?","Vì sao chạy cả hai màn hình trong cùng tuần?"],["Both groups face the same events and seasonal patterns. That makes it harder for a workshop to masquerade as a design effect.","Hai nhóm cùng gặp các sự kiện và nhịp mùa vụ giống nhau. Nhờ vậy buổi thực hành khó bị nhầm thành tác động của thiết kế."]],

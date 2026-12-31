@@ -1,4 +1,4 @@
-import { mau, bai, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { mau, bai, hinh, p, h, loi, soDo, chay, link } from './_chung.mjs';
 
 export const lesson = bai({
   lead: ["A room with five reviews has climbed to the top of the LabFlow list. The facilities team wants to use that ranking to decide which room to show newcomers, but a single unhappy visitor could send the winner tumbling. You will borrow information from other rooms, measure how much the ranking depends on that choice and explain what a small sample can support.","Một phòng có năm lượt đánh giá vừa đứng đầu danh sách LabFlow. Đội quản lý muốn dựa vào bảng xếp hạng để giới thiệu phòng cho người mới, nhưng chỉ một khách không hài lòng cũng có thể khiến phòng dẫn đầu tụt hạng. Bạn sẽ mượn thông tin từ các phòng khác, đo xem thứ hạng phụ thuộc vào lựa chọn ấy đến đâu và giải thích mẫu nhỏ cho phép kết luận gì."],
@@ -54,6 +54,16 @@ lab_id\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20
       "Viết bằng ký hiệu thì trọng lượng là w = n / (n + (s / t)²). Ở đây n đếm lượt chấm phòng, s đo nhiễu giữa khách và t đo dao động giữa các phòng. Ước lượng bắt đầu ở tâm chung rồi đi một phần w của quãng đường tới trung bình phòng."),
     p("That movement toward the center is called <strong>shrinkage</strong>. When the room has ninety reviews, the same calculation gives it about 93 percent of the weight. The room has enough evidence to keep most of its original score.",
       "Sự dịch chuyển về tâm ấy gọi là <strong>co về trung bình</strong> (shrinkage). Khi phòng có chín mươi lượt, phép tính tương tự cho trọng lượng riêng khoảng 93 phần trăm. Phòng đã có đủ bằng chứng để giữ phần lớn điểm ban đầu."),
+    p('Compare the slope at five and ninety ratings.', 'So độ dốc ở năm và chín mươi lượt.'),
+    hinh({
+      x: [0, 100], y: [0, 100], truc: ['Ratings', 'Lượt chấm', 'Own weight (%)', 'Trọng lượng riêng (%)'],
+      ve: [
+        { ham: n => 100 * n / (n + (.9 / .35) ** 2) },
+        ...[5, 90].map(n => ({ diem: [[n, 100 * n / (n + (.9 / .35) ** 2)]], mau: 'cam', chu: n === 5 ? '43%' : '93%', lech: [21, 12] })),
+      ],
+    },
+      'The room gains weight fastest at the start.', 'Trọng lượng riêng tăng nhanh nhất lúc đầu.'),
+    p('Which room gains more from one more rating?', 'Thêm một lượt thì phòng nào tăng trọng lượng nhiều hơn?'),
     p("The same problem came up in Rubin’s 1981 example of SAT coaching at eight schools. Each school had its own estimate of the coaching effect, with a different amount of sampling uncertainty. Picking the largest estimate could reward a lucky result, much as we might promote room 5 on the strength of five reviews.",
       "Chuyện này từng khiến người nghiên cứu luyện thi SAT đau đầu. Trong ví dụ tám trường học của Rubin năm 1981, mỗi trường có một ước lượng riêng về tác dụng của việc luyện thi, nhưng mức dao động do lấy mẫu cũng khác nhau. Nếu chỉ nhìn trường có mức tăng cao nhất, người ta dễ khen nhầm một chương trình gặp may, giống như khi chọn phòng 5 chỉ vì năm lượt chấm đẹp."),
     loi("A team assumes every room is comparable because the ratings use the same scale. If one room hosts difficult experiments and another hosts short demonstrations, borrowing across them may penalize the first room. Check what visitors are rating and consider separate groups before publishing a ranking.",
@@ -97,7 +107,18 @@ for lab in [g["size"].idxmin(), g["size"].idxmax()]:
     p("Room 2 moves from 4.0 to 3.959 under the first assumption, while room 7 moves from 4.111 to 4.099. Doubling tau gives both rooms more freedom to differ, so the intervals widen. The effect is especially visible for room 2.",
       "Phòng 2 đi từ 4,0 về 3,959 theo giả định đầu, còn phòng 7 đi từ 4,111 về 4,099. Nhân đôi tau cho phép hai phòng khác nhau nhiều hơn nên các khoảng rộng ra. Thay đổi này đặc biệt rõ ở phòng 2."),
     p("What happened to room 5? With a spread of 0.35 it falls from 4.60 to 4.217 stars, with a standard deviation of 0.264, dropping from first to fourth. Room 17 leads with forty reviews and an adjusted 4.397, down from 4.475, just ahead of room 14 at 4.388 with ninety reviews. I would show counts and intervals alongside the ranking because a bell-shaped model can even assign scores above five.",
-      "Vậy phòng 5 đi đâu sau khi điều chỉnh? Với độ phân tán 0,35, phòng này giảm từ 4,60 còn 4,217 sao, độ lệch chuẩn 0,264, tụt từ hạng nhất xuống hạng tư. Phòng 17 có 40 lượt, từ 4,475 về 4,397 và lên đầu, ngay trước phòng 14 có 90 lượt với điểm mới 4,388. Tôi sẽ công bố số lượt cùng khoảng ước lượng, vì mô hình hình chuông còn cho phép điểm vượt quá năm sao.")
+      "Vậy phòng 5 đi đâu sau khi điều chỉnh? Với độ phân tán 0,35, phòng này giảm từ 4,60 còn 4,217 sao, độ lệch chuẩn 0,264, tụt từ hạng nhất xuống hạng tư. Phòng 17 có 40 lượt, từ 4,475 về 4,397 và lên đầu, ngay trước phòng 14 có 90 lượt với điểm mới 4,388. Tôi sẽ công bố số lượt cùng khoảng ước lượng, vì mô hình hình chuông còn cho phép điểm vượt quá năm sao."),
+    p('Follow each score to its arrowhead.', 'Dò từng điểm đến đầu mũi tên.'),
+    hinh({
+      x: [4, 4.8], y: [0, 3], cao: 185, truc: ['Stars', 'Sao', '', ''], luoi: false, soTruc: false,
+      ve: [
+        { mui: [[4.6, 2], [4.217, 2]], chu: ['Room 5', 'Phòng 5'], giua: true },
+        { mui: [[4.475, 1], [4.397, 1]], mau: 'cam', chu: ['Room 17', 'Phòng 17'], giua: true },
+        ...[[4.6, 2], [4.217, 2], [4.475, 1], [4.397, 1]].map(tai => ({ chu: String(tai[0]), tai: [tai[0] + (tai[0] > 4.4 ? .018 : -.018), tai[1]], neo: tai[0] > 4.4 ? 'trai' : 'phai' })),
+      ],
+    },
+      'Raw and adjusted stars on one scale.', 'Điểm sao gốc và đã điều chỉnh trên cùng thang.'),
+    p('Room 5 moves far enough to fall behind room 17.', 'Phòng 5 lùi xa đến mức đứng sau phòng 17.'),
   ],
   tuKiem: [
     [["Why does the whole building have two averages?","Vì sao cả toà nhà có hai trung bình?"],["One gives each review equal weight and the other gives each room equal weight. The difference arises because some rooms receive far more reviews than others.","Một cách cho mỗi lượt chấm trọng lượng bằng nhau, cách kia cho mỗi phòng trọng lượng bằng nhau. Chênh lệch xuất hiện vì vài phòng nhận được nhiều lượt hơn hẳn."]],

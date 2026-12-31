@@ -1,4 +1,5 @@
-import { bai, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { bai, hinh, p, h, loi, soDo, chay, link } from './_chung.mjs';
+import { thuoc } from './_hinh.mjs';
 
 export const lesson = bai({
   lead: ["The lab manager wants to offer a safety briefing to everyone after seeing that participants make fewer mistakes. An instructor points out that experienced users are also the ones who sign up most often. You will define the effect the manager wants, distinguish it from the observed gap and simulate what random assignment could have changed.","Quản lý phòng muốn mời mọi người dự buổi hướng dẫn an toàn sau khi thấy người tham dự mắc ít lỗi hơn. Người hướng dẫn lưu ý rằng khách nhiều kinh nghiệm cũng hay đăng ký nhất. Bạn sẽ xác định hiệu ứng quản lý muốn biết, phân biệt nó với chênh lệch quan sát và mô phỏng điều có thể thay đổi nếu chia ngẫu nhiên."],
@@ -29,6 +30,10 @@ export const lesson = bai({
       "<strong>Hiệu ứng điều trị trung bình</strong> (average treatment effect, ATE) lấy trung bình Y(1) trừ Y(0) trên tổng thể mục tiêu. Nó trả lời chuyện gì xảy ra nếu mọi người đều được hướng dẫn so với khi không ai được hướng dẫn. Bạn phải nêu rõ tổng thể vì thành phần khách khác đi có thể làm đáp án thay đổi."),
     p("The <strong>average treatment effect on the treated</strong> (ATT) averages that same difference only among those who actually attended. It is useful for evaluating an existing voluntary program. Extending the program to people who currently skip it would require information about those people too.",
       "<strong>Hiệu ứng trung bình trên người đã nhận can thiệp</strong> (average treatment effect on the treated, ATT) lấy trung bình cùng chênh lệch ấy chỉ trên người thực sự tham dự. Nó hữu ích khi đánh giá chương trình tự nguyện hiện tại. Muốn mở rộng chương trình tới người đang bỏ qua, bạn còn cần thông tin về những người ấy."),
+    p('Find the only attendee on the bottom row.', 'Tìm người duy nhất tham dự ở hàng cuối.'),
+    hinh(thuoc([-3, 1], ['Score change', 'Thay đổi điểm'], [[['Guest 1', 'Khách 1'], 0], [['Guest 2', 'Khách 2'], -1], [['Guest 3', 'Khách 3'], -2]], -1),
+      'Illustrative individual effects with the population mean dashed.', 'Minh hoạ hiệu ứng từng người, vạch đứt ở trung bình cả nhóm.'),
+    p('The attendee improves twice as much as the average.', 'Người tham dự cải thiện gấp đôi trung bình chung.'),
     p("In this example the manager may want to offer the briefing rather than require attendance. An offer can have a smaller effect than attendance if many people decline it. Define exactly what action the team could take before choosing an effect to estimate.",
       "Trong ví dụ này, quản lý có thể muốn mời tham dự thay vì bắt buộc. Lời mời có thể tác động ít hơn việc tham dự nếu nhiều người từ chối. Bạn cần xác định hành động đội có thể thực hiện trước khi chọn hiệu ứng để ước lượng."),
     h("What the records reveal",
@@ -87,6 +92,10 @@ print(round(float((base - 1 - base).mean()), 3))`,
       "Trừ cờ hiện tại cho kết quả từng tình huống. Dòng in so hai trung bình nhóm, còn dòng cuối lấy trung bình chênh lệch giữa hai điểm tiềm năng của mọi khách. Phép tính cuối cho âm một vì ta đã cài hiệu ứng vào lần diễn lại."),
     p("The original gap is minus 2.195 and the shuffled gap is minus 1.078. A single shuffle still leaves some chance imbalance. The generator subtracts one point before rounding and clipping, so the replay simplifies the original mechanism by imposing exactly one point on every row.",
       "Chênh lệch ban đầu là âm 2,195 và chênh lệch sau xáo là âm 1,078. Một lần xáo vẫn có thể lệch do may rủi. Bộ sinh trừ một điểm trước khi làm tròn và chặn điểm, nên lần diễn lại đơn giản hoá cơ chế gốc bằng cách áp đúng một điểm cho mỗi hàng."),
+    p('Compare distances to the imposed effect.', 'So khoảng cách tới hiệu ứng đã đặt.'),
+    hinh(thuoc([-2.5, 0], ['Error gap', 'Chênh điểm lỗi'], [[['Original', 'Ban đầu'], -2.195], [['Shuffled', 'Đã xáo'], -1.078]], -1),
+      'Two group gaps in the replay with a fixed effect of −1.', 'Hai chênh lệch nhóm khi diễn lại với hiệu ứng cố định −1.'),
+    p('Shuffling brings the comparison closer this time.', 'Lần này xáo thẻ đưa phép so tới gần đáp án hơn.'),
     p("I would ask whether experience and task type explain who signs up, and whether motivation or supervision also affects attendance and mistakes. The replay assumes the effect we want to learn. It helps us understand the comparison but supplies no independent evidence about its size.",
       "Tôi sẽ hỏi liệu kinh nghiệm và loại công việc có giải thích ai đăng ký không, và liệu động lực hay giám sát cũng ảnh hưởng tới tham dự và lỗi không. Lần diễn lại giả định chính hiệu ứng ta muốn tìm hiểu. Nó giúp ta hiểu phép so nhưng chưa cung cấp bằng chứng độc lập về độ lớn.")
   ],

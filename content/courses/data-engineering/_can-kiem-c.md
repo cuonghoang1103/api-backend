@@ -1,0 +1,18 @@
+# Chương 6–8 · Đối chiếu khi duyệt bài
+
+Mình chạy bài tập với DuckDB 2.0.1, dbt Core 1.12.0, dbt-duckdb 1.12.0, Airflow 3.4.1 và Dagster 1.13.35. Metadata gói và manifest do dbt sinh ra đều ghi dbt Core 1.12.0, khác bản 1.12.8 trong mô tả phòng lab. Các trang bên dưới là nơi tra cứu khi duyệt bản mới. Lượt soạn này làm việc ngoại tuyến.
+
+| Bài | Câu hoặc ví dụ cần kiểm | Điều cần đối chiếu | Trang chính thức |
+| --- | --- | --- | --- |
+| 6.1–6.2 | Cấu hình DuckDB và chiến lược `delete+insert` | Kiểm hỗ trợ theo phiên bản bộ kết nối khi chuyển sang hệ khác. Phần chuyển sang PostgreSQL và ClickHouse dành để đọc hiểu, chưa chạy. | [dbt-duckdb](https://github.com/duckdb/dbt-duckdb) · [dbt adapters](https://docs.getdbt.com/docs/supported-data-platforms) |
+| 6.3 | `data_tests`, `arguments` và `dbt docs serve` | Đã sinh manifest và catalog, đã chạy kiểm đỏ rồi sửa. Giao diện tương tác dành để đọc hiểu, chưa chạy. Kiểm cú pháp YAML khi đổi bản dbt. | [Data tests](https://docs.getdbt.com/docs/build/data-tests) · [Documentation](https://docs.getdbt.com/docs/build/documentation) |
+| 6.4 | Gói dbt-utils và phép kiểm tổ hợp cột | Đọc hiểu, chưa chạy phần tải gói. Kiểm tên phép kiểm và bản tương thích. | [dbt-utils](https://github.com/dbt-labs/dbt-utils) · [Packages](https://docs.getdbt.com/docs/build/packages) |
+| 6.5 | GitHub Actions và chuyển tham chiếu | Đã kiểm chọn theo manifest cục bộ. Workflow GitHub và deferral dành để đọc hiểu, chưa chạy. Kiểm phiên bản action, ảnh runner, tệp phụ thuộc và quy tắc bắt buộc job trước khi gộp. | [GitHub Actions](https://docs.github.com/en/actions) · [dbt deferral](https://docs.getdbt.com/reference/node-selection/defer) |
+| 7.2 | Ngày logic, khoảng dữ liệu, sensor và Docker | Đã chạy `airflow dags test` với ngày truyền rõ ràng. Kiểm cách suy ra khoảng khi chạy thủ công ở bản khác. Phần triển khai Docker và lịch chạy thường trực dành để đọc hiểu, chưa chạy. | [DAG runs](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html) · [Docker Compose](https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html) |
+| 7.3 | Tích hợp dagster-dbt và so sánh Prefect | Đã chạy asset Python gọi dbt qua tiến trình con. Gói dagster-dbt và Prefect dành để đọc hiểu, chưa chạy. Kiểm cách lấy asset từ manifest và cách khai báo luồng. | [Dagster và dbt](https://docs.dagster.io/integrations/libraries/dbt) · [Prefect](https://docs.prefect.io/) |
+| 7.4 | Báo trễ lúc 06:05 | Đã chạy mô phỏng với đồng hồ cố định. Kênh báo thật và giám sát máy từ xa dành để đọc hiểu, chưa chạy. | [Dagster](https://docs.dagster.io/) · [Airflow monitoring](https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/logging-monitoring/index.html) |
+| 8.1 | Sự cố bảng tính ở Anh năm 2020 | Đối chiếu số ca báo trễ và mô tả giới hạn tệp với thông báo của cơ quan y tế khi cập nhật ví dụ. | [GOV.UK](https://www.gov.uk/government/organisations/public-health-england) |
+| 8.2 | Bộ kỳ vọng Great Expectations và kiểm SodaCL | Đọc hiểu, chưa chạy hai tích hợp. Kiểm tên khái niệm và cách chạy phép kiểm trên bản hiện hành. | [Great Expectations](https://docs.greatexpectations.io/) · [Soda](https://docs.soda.io/) |
+| 8.4 | Phân quyền theo cột | Đã kiểm cột hiện ra trong view DuckDB. Phần cấp quyền theo vai trò dành để đọc hiểu, chưa chạy. Kiểm quyền trực tiếp và quyền kế thừa trên hệ đích. | [PostgreSQL GRANT](https://www.postgresql.org/docs/current/sql-grant.html) |
+
+Với phần pháp lý ở bài 8.4, dùng bài `pdl-3-1-tong-quan` trong khoá `privacy-data-law` để đối chiếu văn bản. Ngưỡng mười người chỉ phục vụ thí nghiệm.

@@ -80,4 +80,4 @@ Luật 91/2025/QH15 đã đối chiếu với bản văn do người biên soạ
 - 12.1 và 12.3 đã đối chiếu báo cáo gốc, các mốc giờ khớp. Chín lab Chương 11–12 đã chạy lại.
 - 0.1 đã kiểm hai bản mã dựng cụm tạm với PostgreSQL 18.4. Số đo cũ giữ nguyên phiên bản đã đo.
 - 3.2 cần chạy lại lệnh kiểm `cua.conf` trong ảnh `nginx:1.30-alpine`. Lần kiểm trước dùng 1.27.
-- 13.1–13.3 bãi tập đã chạy với Node 26.8.1 và Python 3 trên macOS. Cần kiểm thêm Node 22.13 trên Linux, đặc biệt cờ `--experimental-sqlite`, thao tác dừng và đọc lệnh từ terminal.
+- 13.1–13.3 bãi tập đã chạy với Node 26.8.1 và Python 3 trên macOS. Đã chạy lại đủ hai phiên năm phút trên Node 22.23.3, macOS, khi không có bàn phím (bản đầu tự thoát im lặng, đã sửa). Cần kiểm thêm Linux, đặc biệt cờ `--experimental-sqlite`, thao tác dừng và đọc lệnh từ terminal.

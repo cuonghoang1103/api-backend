@@ -77,6 +77,7 @@ def run():
     number = 0
     pending = []
     commands = b""
+    listening = True
     events = []
     with ThreadPoolExecutor(max_workers=12) as pool:
         for second in range(60 * args.minutes):
@@ -96,10 +97,14 @@ def run():
                 while pending and pending[0].done():
                     writer.writerow(pending.pop(0).result())
                 sys.stdout.flush()
-                if select.select([sys.stdin], [], [], 0.05)[0]:
+                if not listening:
+                    time.sleep(0.05)
+                elif select.select([sys.stdin], [], [], 0.05)[0]:
                     data = os.read(sys.stdin.fileno(), 1024)
                     if not data:
-                        return
+                        listening = False
+                        print("no keyboard input, traffic continues", file=sys.stderr)
+                        continue
                     commands += data
                     while b"\n" in commands:
                         line, commands = commands.split(b"\n", 1)

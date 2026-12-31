@@ -272,18 +272,18 @@ Các số trong bài tập là giả định để tính trên giấy. Đối ch
 
 Chưa chạy SQL trên Athena, AWS CLI hoặc triển khai chính sách trên AWS. Đã đọc 9 mẫu JSON, mô phỏng 7 trường hợp điều kiện ở 8.3 và chạy lại 5 script Node hai lần. Các mã ISO và SOC 2 vẫn là điểm bắt đầu để người đánh giá đối chiếu bản chuẩn.
 
-## Chương 10 · Chưa đối chiếu trực tuyến
+## Chương 10 · Danh sách rà soát ban đầu
 
 Các số trong tình huống là giả định.
 
 | Bài | Đoạn | Điều cần kiểm | Trang chính thức nên mở |
 | --- | --- | --- | --- |
 | 10.1 | Gom tín hiệu, chính sách điểm nhận, phí | Phạm vi vùng, chuyển tiếp, loại tài nguyên, điều kiện Null, lọc nhóm log, giá nạp và truy vấn, lấy mẫu | [OAM](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html) · [API](https://docs.aws.amazon.com/OAM/latest/APIReference/Welcome.html) · [Giá](https://aws.amazon.com/cloudwatch/pricing/) · [OpenTelemetry](https://opentelemetry.io/docs/) |
-| 10.2 | Cổng và đo trải nghiệm | Tên tính năng, phiên bản catalog, cách phân loại DORA, SPACE và DevEx | [Backstage](https://backstage.io/docs/) · [DORA](https://dora.dev/guides/dora-metrics-four-keys/) · [Microsoft Research](https://www.microsoft.com/en-us/research/) |
+| 10.2 | Cổng và đo trải nghiệm | Tên tính năng, phiên bản catalog, cách phân loại DORA, SPACE và DevEx | [Backstage](https://backstage.io/docs/) · [DORA](https://dora.dev/guides/dora-metrics/) · [Microsoft Research](https://www.microsoft.com/en-us/research/) |
 | 10.3 | Camera và trôi cấu hình | Tên luật, phạm vi ghi, Guard, giá, mã thoát và hỗ trợ phát hiện trôi | [Config](https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html) · [Giá](https://aws.amazon.com/config/pricing/) · [Terraform](https://developer.hashicorp.com/terraform/cli/commands/plan) · [CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html) |
 | 10.4 | Đường hồi phục | Ngày, phạm vi và nguyên nhân sự cố us-east-1, cách phân đợt | [AWS 07/12/2021](https://aws.amazon.com/message/12721/) · [Builders Library](https://aws.amazon.com/builders-library/) |
 
-## Chương 11 · Chưa đối chiếu trực tuyến
+## Chương 11 · Danh sách rà soát ban đầu
 
 Các số trong tình huống là giả định.
 
@@ -292,32 +292,32 @@ Các số trong tình huống là giả định.
 | 11.1 | Bảng dịch vụ và luồng đặt lịch | Tên hiện hành, vùng, chế độ cân bằng tải, tên kho, phiên bản, Redis và vòng đời Azure Cache for Redis, tên Cloud Run functions, phí truyền và điểm cuối | [AWS](https://aws.amazon.com/products/) · [Azure](https://learn.microsoft.com/azure/architecture/aws-professional/services) · [Azure Managed Redis](https://learn.microsoft.com/azure/redis/) · [Google Cloud](https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison) · [Cloud Run](https://cloud.google.com/run/docs) |
 | 11.2 | Danh tính và mẫu quyền | Phạm vi quyền đọc, kế thừa, điều kiện tin cậy, cách đổi thẻ từng nguồn | [IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html) · [Azure RBAC](https://learn.microsoft.com/azure/role-based-access-control/overview) · [Google Cloud](https://cloud.google.com/iam/docs/workload-identity-federation) |
 | 11.3 | Phân tích đêm, đường truyền và tính di động | BigQuery, phí thực từng tuyến, hỗ trợ Ingress theo bộ điều khiển | [BigQuery](https://cloud.google.com/bigquery/docs) · [AWS](https://aws.amazon.com/ec2/pricing/on-demand/) · [Kubernetes](https://kubernetes.io/docs/concepts/services-networking/ingress/) |
-| 11.4 | Danh sách ứng viên, khung pháp lý | Xác nhận thương hiệu, pháp nhân, trạng thái bán, thông số, SLA và chứng nhận theo gói. Rà văn bản, sửa đổi, hiệu lực và đối tượng áp dụng, đối chiếu bài 5.5 | [Viettel IDC](https://viettelidc.com.vn/) · [FPT Cloud](https://fptcloud.com/) · [VNG Cloud](https://www.vngcloud.vn/) · [CMC](https://cmctelecom.vn/) · [Văn bản Chính phủ](https://vanban.chinhphu.vn/) |
+| 11.4 | Danh sách ứng viên, khung pháp lý | Xác nhận thương hiệu, pháp nhân, trạng thái bán, thông số, SLA và chứng nhận theo gói. Rà văn bản, sửa đổi, hiệu lực và đối tượng áp dụng, đối chiếu bài 5.5 | [Viettel IDC](https://viettelidc.com.vn/) · [FPT Cloud](https://fptcloud.com/) · [GreenNode](https://greennode.ai/) · [CMC](https://cmctelecom.vn/) · [Văn bản Chính phủ](https://vanban.chinhphu.vn/) |
 
-## Chương 12 · Chưa đối chiếu trực tuyến
+## Chương 12 · Danh sách rà soát ban đầu
 
 Các số trong tình huống là giả định.
 
 | Bài | Đoạn | Điều cần kiểm | Trang chính thức nên mở |
 | --- | --- | --- | --- |
 | 12.1 | Bảy chiến lược, dời cụm | Thuật ngữ, điều kiện hỗ trợ nền ảo hoá, giấy phép và khả năng tiếp nhận khách mới của giải pháp dời nguyên cụm | [AWS Prescriptive Guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html) · [AWS Migration](https://aws.amazon.com/migration/) |
-| 12.2 | Kiểm kê hàng trăm máy | Bài dùng bản xuất và luồng thay vì khuyến nghị công cụ chưa kiểm. Rà thông báo ngừng nhận khách mới và sản phẩm thay thế cho Application Discovery Service, Migration Hub, Migration Evaluator và Azure Migrate | [Discovery](https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html) · [Migration Hub](https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html) · [Evaluator](https://aws.amazon.com/migration-evaluator/) · [Azure](https://learn.microsoft.com/azure/migrate/) |
+| 12.2 | Kiểm kê hàng trăm máy | Rà tình trạng dịch vụ và hỗ trợ từng loại nguồn trước khi chuyển. Xem mục đối chiếu lần bốn. | [AWS Transform](https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html) · [Azure Catalyst](https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview) |
 | 12.3 | Cửa sổ chuyển và DNS | Kiểm giới hạn TTL, độ trễ cập nhật, chính sách bộ nhớ đệm, phí chạy song song. Xác minh trạng thái dịch vụ hỗ trợ chuyển máy trước khi đề xuất | [Route 53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-values-basic.html) · [Application Migration Service](https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html) |
 | 12.4 | DMS, nạp và kiểm dữ liệu | Xác minh tên, trạng thái nhận khách mới, phiên bản nguồn đích, chế độ, giá, kiểm chứng và công cụ đổi lược đồ AWS SCT so với DMS Schema Conversion. Kiểm slot, WAL và sequence theo phiên bản | [DMS](https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html) · [Giá](https://aws.amazon.com/dms/pricing/) · [SCT](https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html) · [PostgreSQL](https://www.postgresql.org/docs/current/logical-replication-restrictions.html) |
 | 12.5 | Cửa vào và chia luồng | Rà hành vi khi nhóm đích rỗng, cấu hình proxy, giới hạn và phí theo loại cân bằng tải | [ALB](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html) · [Nginx](https://nginx.org/en/docs/http/ngx_http_split_clients_module.html) |
 
-## Chương 13 · Chưa đối chiếu trực tuyến
+## Chương 13 · Danh sách rà soát ban đầu
 
 Các số trong tình huống là giả định.
 
 | Bài | Đoạn | Điều cần kiểm | Trang chính thức nên mở |
 | --- | --- | --- | --- |
-| 13.1 | Thông tin đăng ký SAA-C03 và bốn mảng ôn | Chưa kiểm ngày 31/12/2026 do không gọi mạng. Cần ghi ngày kiểm thực tế, mã, số câu, thời lượng, giá theo nơi thi, điểm đạt, trọng số, phạm vi, giá điểm cuối S3 và NAT | [AWS Associate](https://aws.amazon.com/certification/certified-solutions-architect-associate/) · [Đề cương](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html) · [VPC](https://aws.amazon.com/vpc/pricing/) |
-| 13.2 | SAP-C03 thay SAP-C02 ngày 17/11/2026 theo yêu cầu biên soạn | Chưa kiểm ngày 31/12/2026. Xác minh ngày chuyển, mã, số câu, thời lượng, giá, điểm đạt, điều kiện, miền mới, hỗ trợ DMS và phí trạm trung chuyển. Ghi ngày kiểm thật | [AWS Professional](https://aws.amazon.com/certification/certified-solutions-architect-professional/) · [AWS Certification](https://aws.amazon.com/certification/) · [DMS](https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html) |
-| 13.3 | Lộ trình AZ-104, AZ-305 và Professional Cloud Architect | Chưa kiểm ngày 31/12/2026. Ghi ngày đối chiếu thật cho từng kỳ, mã, số câu, thời gian, giá, điểm đạt hoặc tình trạng công bố, điều kiện và tài liệu cho phép. Rà hồ sơ tình huống, dịch vụ dữ liệu, phạm vi chính sách vùng | [Microsoft Expert](https://learn.microsoft.com/credentials/certifications/azure-solutions-architect/) · [AZ-104](https://learn.microsoft.com/credentials/certifications/exams/az-104/) · [AZ-305](https://learn.microsoft.com/credentials/certifications/exams/az-305/) · [Google PCA](https://cloud.google.com/learn/certification/cloud-architect) · [Google Cloud](https://cloud.google.com/products) |
+| 13.1 | Thông tin đăng ký SAA-C03 và bốn mảng ôn | Xem kết quả lần bốn. Khi làm lab, kiểm giá điểm cuối S3 và NAT | [AWS Associate](https://aws.amazon.com/certification/certified-solutions-architect-associate/) · [Đề cương](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html) · [VPC](https://aws.amazon.com/vpc/pricing/) |
+| 13.2 | SAP-C03 thay SAP-C02 ngày 17/11/2026 đã xác nhận. Rà hỗ trợ DMS và phí trạm trung chuyển trước khi triển khai | [AWS Professional](https://aws.amazon.com/certification/certified-solutions-architect-professional/) · [AWS Certification](https://aws.amazon.com/certification/) · [DMS](https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html) |
+| 13.3 | Lộ trình AZ-104, AZ-305 và Professional Cloud Architect | Xem kết quả lần bốn. Rà dịch vụ dữ liệu, phạm vi chính sách vùng | [Microsoft Expert](https://learn.microsoft.com/credentials/certifications/azure-solutions-architect/) · [AZ-104](https://learn.microsoft.com/credentials/certifications/exams/az-104/) · [AZ-305](https://learn.microsoft.com/credentials/certifications/exams/az-305/) · [Google PCA](https://cloud.google.com/learn/certification/cloud-architect) · [Google Cloud](https://cloud.google.com/products) |
 | 13.4 | Phỏng vấn trên bảng | Thời lượng, tải và ngân sách là giả định luyện tập. Nếu báo giá cần xác minh phí PostgreSQL quản lý, cân bằng tải, bản sao và truyền dữ liệu | [AWS Pricing Calculator](https://calculator.aws/) |
 
-## Chương 14 · Chưa đối chiếu trực tuyến
+## Chương 14 · Danh sách rà soát ban đầu
 
 Các số trong tình huống là giả định.
 
@@ -328,3 +328,28 @@ Các số trong tình huống là giả định.
 | 14.3 | Nền chạy, dữ liệu và thu nhận | Kiểm giá, giới hạn, kết nối, loại Multi-AZ, IoT, hàng đợi, OAC và URL ký sẵn | [ECS](https://aws.amazon.com/ecs/) · [EKS](https://aws.amazon.com/eks/) · [RDS](https://aws.amazon.com/rds/) · [IoT Core](https://aws.amazon.com/iot-core/) · [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) |
 | 14.4 | Diễn tập và báo cáo | Giá trong bài là đơn vị giả định. Trước thử thật cần kiểm biểu phí cả hai vùng, thời gian giữ tài nguyên, thẻ phân bổ và độ trễ hoá đơn | [AWS Pricing](https://aws.amazon.com/pricing/) · [Thẻ chi phí](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html) |
 | 14.5 | Hồ sơ thiết kế | Kiểm cách gọi các tầng C4 và thuật ngữ Well-Architected | [C4](https://c4model.com/) · [AWS](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) |
+
+## Đối chiếu lần bốn · Chương 10–14 · 31/12/2026
+
+Đã áp dụng đủ 12 điểm cho cả hai bản đọc. Ngày kiểm và nguồn dưới đây lấy từ báo cáo đối chiếu ngày 31/12/2026. Các bảng trước là danh sách rà soát ban đầu. Số liệu tình huống là giả định. Trước khi đăng ký thi, xem lại trang chính thức và lệ phí tại nơi thi.
+
+| Điểm | Bài | Nội dung đã sửa | Nguồn |
+| --- | --- | --- | --- |
+| 1 | 10.1 | X-Ray chép trace tới tối đa năm tài khoản giám sát. Bản đầu miễn phí, bản sau tính cho nguồn. OAM đọc log và chỉ số tại nguồn. | [X-Ray](https://docs.aws.amazon.com/xray/latest/devguide/xray-console-crossaccount.html) · [CloudWatch](https://aws.amazon.com/cloudwatch/pricing/) |
+| 2 | 12.2 | AWS Transform để khảo sát và chia đợt, AWS Transform MGN để chuyển máy. Migration Hub và Application Discovery Service ngừng nhận khách mới 07/11/2025, dự kiến dừng 31/03/2027. Fleet Advisor đã dừng 20/05/2026. Azure Migrate đổi tên thành Azure Catalyst. | [Migration Hub](https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html) · [Discovery](https://docs.aws.amazon.com/application-discovery/latest/userguide/application-discovery-service-availability-change.html) · [Transform](https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html) · [MGN](https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html) · [Dịch vụ đã dừng](https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html) · [Azure Catalyst](https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview) |
+| 3 | 12.4 | Bên phát từ PostgreSQL 19 có thể công bố sequence để bên nhận cập nhật khi được yêu cầu. Nguồn cũ cần tự đặt lại. | [Giới hạn](https://www.postgresql.org/docs/current/logical-replication-restrictions.html) · [Đồng bộ sequence](https://www.postgresql.org/docs/current/logical-replication-sequences.html) |
+| 4 | 10.2 | DORA gồm ba chỉ số thông lượng và hai chỉ số bất ổn, có tỷ lệ triển khai làm lại. | [DORA](https://dora.dev/guides/dora-metrics/) |
+| 5 | 11.4 | VNG Cloud hợp nhất vào GreenNode tháng 12/2025. Hỏi rõ pháp nhân và bảng điều khiển cho khách mới. | [GreenNode](https://greennode.ai/vng-cloud-is-now-part-of-greennode) · [Hỏi đáp](https://greennode.ai/blog/cau-hoi-thuong-gap-khi-vng-cloud-hop-nhat-voi-greennode) |
+| 6 | 13.1 | SAA-C03, đề cương 1.1 ngày 29/10/2026. Đã cập nhật bốn trọng số, số câu tính điểm, thời lượng, phí, điểm đạt và hiệu lực. | [Đề cương](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html) · [AWS Associate](https://aws.amazon.com/certification/certified-solutions-architect-associate/) |
+| 7 | 13.2 | SAP-C03 thay SAP-C02 ngày 17/11/2026. Đã cập nhật năm miền, tích hợp AI và học máy cùng thông tin thi. | [Đề cương](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html) · [So sánh phiên bản](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/sap-03-comparison.html) · [AWS Professional](https://aws.amazon.com/certification/certified-solutions-architect-professional/) |
+| 8 | 13.3 | AZ-104, AZ-305 và Google Professional Cloud Architect. Bảng phân biệt thông số riêng với khoảng chung. Đã ghi điều kiện nhận chứng chỉ Expert, thời hạn gia hạn và tỷ trọng hồ sơ Google. | [AZ-305](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305) · [AZ-104](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104) · [Thời lượng](https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience) · [Gia hạn](https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification) · [Google PCA](https://cloud.google.com/learn/certification/cloud-architect) |
+| 9 | 11.4 | Đã bổ sung dữ liệu sức khoẻ nhạy cảm, chuyển xuyên biên giới, hạn nộp hồ sơ và mốc Luật An ninh dữ liệu. Thông tư 13/2025/TT-BYT chỉ có bản đăng lại. | [Luật 91](https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/6/45578/57730-1-2025971-97291-2025-qh15.pdf) · [Nghị định 356](https://congbaocdn.chinhphu.vn/180507251028987904/2026/1/17/356signed-1768638052103952849513.pdf) · [Luật 39](https://chinhphu.vn/?pageid=27160&docid=220652&classid=1&orggroupid=1) · [LuatVietnam · nguồn thứ cấp](https://luatvietnam.vn/y-te/thong-tu-13-2025-tt-byt-huong-dan-trien-khai-ho-so-benh-an-dien-tu-tu-bo-y-te-402396-d1.html) |
+| 10 | 11.2 | Giữ cách dùng yêu cầu AWS đã ký với Google Cloud. Bổ sung GetWebIdentityToken và đường liên kết tới Microsoft Entra ID. | [AWS IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound.html) · [Google Cloud](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds) · [Microsoft Entra](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation) |
+| 11 | 11.3 | Tín dụng phí truyền Internet khi rời AWS hoặc một dịch vụ cần xin trước ít nhất hai tháng và được duyệt trước khi chuyển. Không áp dụng cho lưu lượng thường xuyên. | [AWS · chuyển đi](https://aws.amazon.com/ec2/faqs/) |
+| 12 | 10.1 | Luật gom log xuyên tài khoản và vùng chỉ chép sự kiện mới. Bản đầu miễn phí truyền và nạp, mỗi bản chịu phí lưu. | [Gom log](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs_Centralization.html) · [Giá CloudWatch](https://aws.amazon.com/cloudwatch/pricing/) |
+
+### Giới hạn của lượt đối chiếu
+
+- 10.1 và 10.2 chưa đối chiếu bài gốc về W3C Trace Context, SPACE và DevEx. Bảng 11.1 chưa kiểm trang riêng của từng dịch vụ. Bài 11.3 chỉ nêu chính sách rời hãng của AWS.
+- 11.4 chưa xác minh nội dung công bố của Viettel IDC và Viettel Cloud. Pháp chế cần kiểm bản chính thức, sửa đổi và phạm vi áp dụng của Thông tư 13/2025/TT-BYT cho từng phòng khám. Hướng dẫn không thay ý kiến pháp lý.
+- 13.3 chưa xác nhận thời lượng riêng của AZ-305. Khoảng 100 hoặc 120 phút lấy từ bảng chung của Microsoft. Số câu Azure là khoảng thường gặp. Chưa xác nhận lệ phí tại Việt Nam.

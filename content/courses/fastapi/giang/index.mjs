@@ -10,6 +10,11 @@ import G1_4 from './fa-01-4.mjs';
 import G1_5 from './fa-01-5.mjs';
 import G1_6 from './fa-01-6.mjs';
 import G1_7 from './fa-01-7.mjs';
+import G2_1 from './fa-02-1.mjs';
+import G2_2 from './fa-02-2.mjs';
+import G2_3 from './fa-02-3.mjs';
+import G2_4 from './fa-02-4.mjs';
+import G2_5 from './fa-02-5.mjs';
 import G3_1 from './fa-03-1.mjs';
 import G3_2 from './fa-03-2.mjs';
 import G3_3 from './fa-03-3.mjs';
@@ -28,6 +33,11 @@ export const GIANG = {
   'fa-1-5-openapi-versioning': G1_5,
   'fa-1-6-def-hay-async': G1_6,
   'fa-1-7-lab': G1_7,
+  'fa-2-1-validator': G2_1,
+  'fa-2-2-kieu-nang-cao': G2_2,
+  'fa-2-3-settings': G2_3,
+  'fa-2-4-serialize-json': G2_4,
+  'fa-2-5-lab': G2_5,
   'fa-3-1-depends-co-ban': G3_1,
   'fa-3-2-db-session-dep': G3_2,
   'fa-3-3-auth-dep': G3_3,
